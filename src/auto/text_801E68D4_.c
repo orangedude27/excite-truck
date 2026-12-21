@@ -93,7 +93,7 @@ void freeAnimBufferPool(void) {
     } while (index < 8);
 }
 extern s32 *findMRBNGroup(void);
-extern s32 fn_801E5990(void *);
+extern s32 getMRBNRecordCount(void *);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void *operatorNew(s32, const char *);
 extern void *memset(void *, int, unsigned long);
@@ -122,7 +122,7 @@ extern float lbl_80562D7C;
     }
     result = operatorNew(0x73C, (const char *)&lbl_8055AEF8);
     memset(result, 0, 0x73C);
-    *(s32 *)((u8 *)result + 8) = fn_801E5990(entry);
+    *(s32 *)((u8 *)result + 8) = getMRBNRecordCount(entry);
     fInit = 0.0f;
     *(s32 **)((u8 *)result + 4) = entry;
     *(s32 *)result = handle;

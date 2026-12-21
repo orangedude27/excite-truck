@@ -40,7 +40,7 @@ void fn_801E598C(void) {
 }
 
 /* Return the record count stored in the MRBN table header. */
-s32 fn_801E5990(void *header) {
+s32 getMRBNRecordCount(void *header) {
     return ((struct SrcHdr *)header)->count;
 }
 
@@ -63,15 +63,10 @@ s32 fn_801E5E24(volatile long arg0, void *arg1, s32 arg2, void *arg3)
   register float ONE = 1.0f;
   register float ZERO = 0.0f;
   register float NEG = -1.0f;
-  float m00;
-  float m01;
-  float m02;
-  float m10;
-  float m11;
-  float m12;
-  float m20;
-  float m21;
-  float m22;
+  float m[9];
+  float a[9];
+  float c[9];
+  float b[3];
   float qy;
   float qx;
   float qz;
@@ -84,37 +79,10 @@ s32 fn_801E5E24(volatile long arg0, void *arg1, s32 arg2, void *arg3)
   float xy2;
   float xz2;
   float yz2;
-  float a00;
-  float a01;
-  float a02;
-  float a10;
-  float a11;
-  float a12;
-  float a20;
-  float a21;
-  float a22;
-  float b00;
-  float b01;
-  float c11;
-  float b02;
-  float c00;
-  float c01;
-  float c02;
-  float c10;
   float yy2;
-  float c12;
-  float c20;
-  float c21;
-  float c22;
-  float t0;
-  float t1;
-  float t2;
-  float s0;
-  float s1;
-  float s2;
-  float v0;
-  float v1;
-  float v2;
+  float t[3];
+  float s[3];
+  float v[3];
   float bufA[384];
   float bufB[384];
   float tmpM[12];
@@ -147,121 +115,84 @@ s32 fn_801E5E24(volatile long arg0, void *arg1, s32 arg2, void *arg3)
       wx2 = qw * (qx + qx);
       wy2 = qw * (qy + qy);
       wz2 = qw * (qz + qz);
-      m00 = ONE - (yy2 + zz2);
-      m01 = xy2 - wz2;
-      m02 = xz2 + wy2;
-      m10 = xy2 + wz2;
-      m11 = ONE - (zz2 + xx2);
-      m12 = yz2 - wx2;
-      m20 = xz2 - wy2;
-      m21 = yz2 + wx2;
-      m22 = ONE - ((0, xx2 + yy2));
+      m[0] = ONE - (yy2 + zz2);
+      m[1] = xy2 - wz2;
+      m[2] = xz2 + wy2;
+      m[3] = xy2 + wz2;
+      m[4] = ONE - (zz2 + xx2);
+      m[5] = yz2 - wx2;
+      m[6] = xz2 - wy2;
+      m[7] = yz2 + wx2;
+      m[8] = ONE - ((0, xx2 + yy2));
       idx = ((s32 *) curRec)[12];
-      a00 = curRec[0 * 0];
-      a01 = curRec[1];
-      a02 = curRec[2];
-      a10 = curRec[3];
-      a11 = curRec[4];
-      a12 = curRec[5];
-      a20 = curRec[6];
-      a21 = curRec[7];
-      a22 = curRec[8];
-      b00 = curRec[9];
-      b01 = curRec[10];
-      b02 = curRec[11];
+      a[0] = curRec[0 * 0];
+      a[1] = curRec[1];
+      a[2] = curRec[2];
+      a[3] = curRec[3];
+      a[4] = curRec[4];
+      a[5] = curRec[5];
+      a[6] = curRec[6];
+      a[7] = curRec[7];
+      a[8] = curRec[8];
+      b[0] = curRec[9];
+      b[1] = curRec[10];
+      b[2] = curRec[11];
       if ((idx < 1) ^ 0)
       {
-        c00 = ONE;
-        c01 = ZERO;
-        c02 = ZERO;
-        c10 = ZERO;
-        c11 = ONE;
-        c12 = ZERO;
-        c20 = ZERO;
-        c21 = ZERO;
-        c22 = ONE;
+        c[0] = ONE;
+        c[1] = ZERO;
+        c[2] = ZERO;
+        c[3] = ZERO;
+        c[4] = ONE;
+        c[5] = ZERO;
+        c[6] = ZERO;
+        c[7] = ZERO;
+        c[8] = ONE;
       }
       else
       {
         float *src = (float *) (((u8 *) bufB) + (idx * 0x30));
-        c00 = src[0];
-        c01 = src[1];
-        c02 = src[2];
-        c10 = src[3];
-        c11 = src[4];
-        c12 = src[5];
-        c20 = src[6];
-        c21 = src[7];
-        c22 = src[8];
+        c[0] = src[0];
+        c[1] = src[1];
+        c[2] = src[2];
+        c[3] = src[3];
+        c[4] = src[4];
+        c[5] = src[5];
+        c[6] = src[6];
+        c[7] = src[7];
+        c[8] = src[8];
       }
-      if (ONE || xy2)
-      {
-        t0 = dotProduct3(m00, a00, m01, a10, m02, a20);
-        t1 = dotProduct3(m00, a01, m01, a11, m02, a21);
-        t2 = dotProduct3(m00, a02, m01, a12, m02, a22);
-        s0 = dotProduct3(m10, a00, m11, a10, m12, a20);
-        s1 = dotProduct3(m10, a01, m11, a11, m12, a21);
-        s2 = dotProduct3(m10, a02, m11, a12, m12, a22);
-        v0 = dotProduct3(m20, a00, m21, a10, m22, a20);
-        v1 = dotProduct3(m20, a01, m21, a11, m22, a21);
-        v2 = dotProduct3(m20, a02, m21, a12, m22, a22);
-        tmpR[0] = t0;
-        tmpR[1] = s0;
-        tmpR[2] = v0;
-        tmpR[3] = t1;
-        tmpR[4] = s1;
-        tmpR[5] = v1;
-        tmpR[6] = t2;
-        tmpR[7] = s2;
-        tmpR[8] = v2;
-        tmpV[0] = (b02 * v2) + ((t0 * b00) + (b01 * s0));
-        tmpV[1] = (b02 * s2) + ((t1 * b00) + (b01 * s1));
-        tmpV[2] = (b02 * v2) + ((b00 * v0) + (b01 * v1));
-        tmpV[0] *= NEG;
-        tmpV[1] *= NEG;
-        tmpV[2] *= NEG;
-        transformPoint(tmpM, tmpV, tmpR);
-        mat33Mul(tmpV, tmpR, tmpR);
-        transformPoint((void *) (((u8 *) curDst) + 0x24), tmpM, tmpR);
-        mat33Mul(curDst, tmpV, tmpR);
-        curRec += 14;
-        curQ += 4;
-        curDst += 12;
-      }
-      else
-      {
-        t0 = dotProduct3(m00, a00, m01, a10, m02, a20);
-        t1 = dotProduct3(m00, a01, m01, a11, m02, a21);
-        t2 = dotProduct3(m00, a02, m01, a12, m02, a22);
-        s0 = dotProduct3(m10, a00, m11, a10, m12, a20);
-        s1 = dotProduct3(m10, a01, m11, a11, m12, a21);
-        s2 = dotProduct3(m10, a02, m11, a12, m12, a22);
-        v0 = dotProduct3(m20, a00, m21, a10, m22, a20);
-        v1 = dotProduct3(m20, a01, m21, a11, m22, a21);
-        v2 = dotProduct3(m20, a02, m21, a12, m22, a22);
-        tmpR[0] = t0;
-        tmpR[1] = s0;
-        tmpR[2] = v0;
-        tmpR[3] = t1;
-        tmpR[4] = s1;
-        tmpR[5] = v1;
-        tmpR[6] = t2;
-        tmpR[7] = s2;
-        tmpR[8] = v2;
-        tmpV[0] = (b02 * v2) + ((t0 * b00) + (b01 * s0));
-        tmpV[1] = (b02 * s2) + ((t1 * b00) + (b01 * s1));
-        tmpV[2] = (b02 * v2) + ((b00 * v0) + (b01 * v1));
-        tmpV[0] *= NEG;
-        tmpV[1] *= NEG;
-        tmpV[2] *= NEG;
-        transformPoint(tmpM, tmpV, tmpR);
-        mat33Mul(tmpV, tmpR, tmpR);
-        transformPoint((void *) (((u8 *) curDst) + 0x24), tmpM, tmpR);
-        mat33Mul(curDst, tmpV, tmpR);
-        curRec += 14;
-        curQ += 4;
-        curDst += 12;
-      }
+      t[0] = dotProduct3(m[0], a[0], m[1], a[3], m[2], a[6]);
+      t[1] = dotProduct3(m[0], a[1], m[1], a[4], m[2], a[7]);
+      t[2] = dotProduct3(m[0], a[2], m[1], a[5], m[2], a[8]);
+      s[0] = dotProduct3(m[3], a[0], m[4], a[3], m[5], a[6]);
+      s[1] = dotProduct3(m[3], a[1], m[4], a[4], m[5], a[7]);
+      s[2] = dotProduct3(m[3], a[2], m[4], a[5], m[5], a[8]);
+      v[0] = dotProduct3(m[6], a[0], m[7], a[3], m[8], a[6]);
+      v[1] = dotProduct3(m[6], a[1], m[7], a[4], m[8], a[7]);
+      v[2] = dotProduct3(m[6], a[2], m[7], a[5], m[8], a[8]);
+      tmpR[0] = t[0];
+      tmpR[1] = s[0];
+      tmpR[2] = v[0];
+      tmpR[3] = t[1];
+      tmpR[4] = s[1];
+      tmpR[5] = v[1];
+      tmpR[6] = t[2];
+      tmpR[7] = s[2];
+      tmpR[8] = v[2];
+      tmpV[0] = (b[2] * v[2]) + ((t[0] * b[0]) + (b[1] * s[0]));
+      tmpV[1] = (b[2] * s[2]) + ((t[1] * b[0]) + (b[1] * s[1]));
+      tmpV[2] = (b[2] * v[2]) + ((b[0] * v[0]) + (b[1] * v[1]));
+      tmpV[0] *= NEG;
+      tmpV[1] *= NEG;
+      tmpV[2] *= NEG;
+      transformPoint(tmpM, tmpV, tmpR);
+      mat33Mul(tmpV, tmpR, tmpR);
+      transformPoint((void *) (((u8 *) curDst) + 0x24), tmpM, tmpR);
+      mat33Mul(curDst, tmpV, tmpR);
+      curRec += 14;
+      curQ += 4;
+      curDst += 12;
     }
 
   }
