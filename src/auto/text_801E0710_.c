@@ -926,7 +926,7 @@ void fn_801E1710(void *arg0) {
     }
 }
 /* No-op stub. */
-void fn_801E1868(void) {
+void noopBoostManMethod(void) {
 
 }
 
