@@ -236,7 +236,7 @@ void *acquireRenderEntry(int slot, void *record) {
 #pragma push
 #pragma scheduling invalid_target
 
-extern void *fn_802B59CC();
+extern void *getGlobalParameters();
 extern void boundedSprintf(void *, int, const char *, ...);
 extern int lbl_804C004C[];
 extern const float lbl_80564CC0;
@@ -248,7 +248,7 @@ extern char lbl_8034A990[];
 #pragma cplusplus on
 /* Takes the next free record out of the road-record pool at lbl_804C004C
  * ({ records, count }) and fills it in from the game's config access
- * (fn_802B59CC): the entry named "road<road+1>", or plain "road" when that one
+ * (getGlobalParameters): the entry named "road<road+1>", or plain "road" when that one
  * is missing, supplies this road's texture scale ("tex_scale_v", default
  * lbl_80564CC0) and draw priority ("prio", default 0).  The record's first
  * word is a placeholder the caller replaces.
@@ -309,7 +309,7 @@ extern "C" void *acquireRoadRecord(int road) {
     record->prio = defaultPrio;
     record->texScaleV = defaultTexScaleV;
 
-    rawConfig = fn_802B59CC();
+    rawConfig = getGlobalParameters();
     boundedSprintf(name, 0x20, (const char *)&lbl_8055CED4, road + 1);
 
     config = (ETConfigAccess *)rawConfig;
@@ -581,7 +581,7 @@ void fn_802B9108(short arg0) {
                             ((s32 *)glist)[1] = gc + 1;
                             arr[gc] = item;
                             if (((u32 *)item)[2] == 2U) {
-                                void *obj = ((void *(*)(void))fn_802B59CC)();
+                                void *obj = ((void *(*)(void))getGlobalParameters)();
                                 if (((s32 (**)(void *, void *, s32))(*(void **)obj))[12](obj, lbl_8034AA90, 1) != 0) {
                                     flag = 1;
                                 }
@@ -1295,9 +1295,7 @@ extern "C" void buildFallbackRoadObjectList(void) {
     }
     entry = operatorNew(0x10, lbl_8034A9E4);
     if (entry != 0) {
-        int sz = total * 0x54;
-        char *tag = lbl_8034A9E4;
-        buffer = ((void *(*)(int, char *))operatorNewArray)(sz + 0x10, tag);
+        buffer = ((void *(*)(int, void *))operatorNewArray)(total * 0x54 + 0x10, lbl_8034A9E4);
         items = constructNewArray(buffer, (void *)initRoadObjectRecord, 0, 0x54, total);
         *(void **)entry = items;
         *(int *)((char *)entry + 8) = total;
@@ -1306,7 +1304,7 @@ extern "C" void buildFallbackRoadObjectList(void) {
     }
     lbl_8055FA78 = entry;
     for (j = 0, off = 0; j < s.count; off = (void *)((int)off + 4), j++)
-        fn_802BA010(*(void **)((char *)s.data + (int)off), j);
+        do { fn_802BA010(*(void **)((char *)s.data + (int)off), j); } while (0);
     s.data = 0;
     s.count = 0;
     s.cap = 0;
@@ -1399,17 +1397,15 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     *(int *)(result+8)=1;
     name=((Object *)arg0)->name(&lbl_8055CEF8);
     for (index = 0; index < *(volatile int *)(sRenderEntryList + 4); index++) {
-        int *temp;
-        temp = (*(int ***)sRenderEntryList)[index];
-        cand = temp;
+        cand = ((*(int ***)sRenderEntryList)[index]);
         if (stricmp((char *)cand[0], name) == 0) {
             entry = cand;
             goto found;
         }
     }
     {
-        int byteOff = (*(volatile int *)(sRenderEntryList + 4))++ << 2;
         char *items = *(char **)sRenderEntryList;
+        int byteOff = (*(volatile int *)(sRenderEntryList + 4))++ << 2;
         entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
             entry[0] = (int)name;

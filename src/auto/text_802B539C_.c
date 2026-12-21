@@ -3,7 +3,7 @@
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (itemIsUnifiedMaterialSet), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (initUMat), shutdownUMat, collectMaterialSets
-// (collectUMatSets), getMaterialSet (getMaterialSetAt), fn_802B59CC.
+// (collectUMatSets), getMaterialSet (getMaterialSetAt), getGlobalParameters.
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -360,7 +360,7 @@ outer_test:
 
 #pragma scheduling reset
 /* Returns the archive's cached "global_parameters" item (s_globalParametersItem). */
-void* fn_802B59CC(void) {
+void* getGlobalParameters(void) {
     return sGlobalParameters;
 }
 #pragma scheduling invalid_target

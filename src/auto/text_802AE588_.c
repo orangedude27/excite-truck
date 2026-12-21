@@ -93,7 +93,7 @@ extern void initTreeSystems(void);
 extern void loadBoatModels(void);
 extern void initWaterSystem(void);
 extern void collectUMatSets(void);
-extern void *fn_802B59CC(void);
+extern void *getGlobalParameters(void);
 extern void initDefaultFanGridCells(void);
 #pragma cplusplus on
 class ETConfigAccess {
@@ -303,11 +303,11 @@ void initObjectGridPool(void);
         initWaterSystem(); /* no swlmap texture: fall back */
     collectUMatSets();
     {
-        ETConfigAccess *config = (ETConfigAccess *)fn_802B59CC();
+        ETConfigAccess *config = (ETConfigAccess *)getGlobalParameters();
         gWaterLayerMode = config->lookup(lbl_8034A02C, -1); /* "water_layer" */
     }
     {
-        ETConfigAccess *config = (ETConfigAccess *)fn_802B59CC();
+        ETConfigAccess *config = (ETConfigAccess *)getGlobalParameters();
         sCrystalMode = config->status(lbl_8034A038, 0); /* "crystal_mode" */
     }
     footing[0] = lbl_80564B40 * (lbl_80564B44 * gridCellSize);

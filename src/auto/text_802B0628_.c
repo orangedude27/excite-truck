@@ -38,7 +38,7 @@ void *resetAndFreeBlockObject(void *, int);
 void fn_80128668(void *);
 int isResourceRegistered(void);
 int RegisterTextureByName(int, int);
-void **fn_802B59CC(void);
+void **getGlobalParameters(void);
 extern char lbl_8034A078[];
 extern char sLastGmatTrisName[], sLastWmapTrisName[];
 extern int gLastGmatTrisCount, gLastWmapTrisCount;
@@ -103,7 +103,7 @@ extern "C" int isCrystalModeEnabled(void) {
         virtual int status(void *, int);
     };
     /* Ask the game's config access object for the "crystal_mode" flag (default 0). */
-    return ((ETConfigAccess *)fn_802B59CC())->status(lbl_8034A078, 0);
+    return ((ETConfigAccess *)getGlobalParameters())->status(lbl_8034A078, 0);
 }
 #pragma scheduling on
 #pragma cplusplus off
