@@ -21,11 +21,9 @@ DECL_WEAK void OSReport(const char* msg, ...) {
     va_end(list);
 }
 
-asm void __VprintfThunk(void) {
-    // clang-format off
-    nofralloc
-    b vprintf
-    // clang-format on
+/* C-linkage entry point to MSL's vprintf for the C++ units that log through it. */
+void __VprintfThunk(const char* fmt, va_list list) {
+    vprintf(fmt, list);
 }
 
 /* Print a formatted panic message with source location, dump a stack backtrace, then halt. */
