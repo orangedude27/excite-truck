@@ -228,7 +228,7 @@ extern unsigned char creditsItemList[];
     extern char lbl_8055C45C[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
     extern void *operatorNew(unsigned int, void *);
     extern void initCreditsFiretextItem(void *), initCreditsExtraDelayItem(void *), constructCreditsObject(void *);
-    extern void fillFiretextCreditsItem(void *, int, char *, float), setCreditsExtraDelay(void *, float), fn_80265610(void *, float);
+    extern void fillFiretextCreditsItem(void *, int, char *, float), setCreditsExtraDelay(void *, float), setCreditsCountdownStartValue(void *, float);
     char *strings=lbl_80346338;
     char *type;
     PropertyReader802640C4 *props = (PropertyReader802640C4 *)entry;
@@ -268,7 +268,7 @@ extern unsigned char creditsItemList[];
         keyItem=operatorNew(0x24,strings+0x12c);
         if(keyItem) keyItem=((void *(*)(void *))constructCreditsObject)(keyItem);
         timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
-        fn_80265610(keyItem,timer);
+        setCreditsCountdownStartValue(keyItem,timer);
         ADD_CREDITS_ITEM(keyItem);
         *(int *)item=0;
         assignCreditsItemType(item,5);
@@ -1098,7 +1098,7 @@ extern float sCreditsTimer;
 
 typedef float f32;
 /* Set the countdown timer's starting value (offset 0x1C), copied into the countdown on reset. */
-void fn_80265610(void *timer, f32 startValue) { *(f32 *)((char *)timer + 0x1C) = startValue; }
+void setCreditsCountdownStartValue(void *timer, f32 startValue) { *(f32 *)((char *)timer + 0x1C) = startValue; }
 
 /* Reset a countdown timer: clear the completion flag at +0x20 and copy the
  * starting value at +0x1C into the countdown at +0x18. */
