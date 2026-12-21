@@ -2686,7 +2686,7 @@ void updateModelEntriesIfNoneActive(void *container) {
     }
 }
 
-s32 getFixedConstant5128(void) { return 0x1408; /* fixed constant 0x1408 (5128) */ }
+/* Returns the fixed constant 0x1408 (5128); no direct callers, reached via a callback table. */ s32 getFixedConstant5128(void) { return 0x1408; /* fixed constant 0x1408 (5128) */ }
 
 extern void *getTrackRootObject(void);
 extern char fmt_start_pos[];
