@@ -4213,7 +4213,7 @@ extern "C" void constructZstmClass(void);
 
 /* Forward to the "zstm" class registrar (constructZstmClass), which installs the
  * class's vtable in its registry slot; kept as a separate entry point. */
-extern "C" void fn_80143214(void) {
+extern "C" void constructZstmClassAlias(void) {
     constructZstmClass();
 }
 
