@@ -2030,7 +2030,7 @@ extern void queueInputEvent(int, int, int);
 }
 
 /* Return the unsigned byte field at offset 0x58 of this object. */
-int fn_8018176C(void *object) {
+int getHornFlag(void *object) {
     return *(unsigned char *)((char *)object + 0x58);
 }
 
