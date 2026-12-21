@@ -13,15 +13,15 @@ void fn_801293C4(void) {
 
 }
 
-extern void *lbl_8055DFC0;
+extern void *sAXDspInitDone;
 void fn_801293C8(void* flag) {
     /* Set the AX DSP initialization flag global (sAXDspInitFlag). */
-    lbl_8055DFC0 = flag;
+    sAXDspInitDone = flag;
 }
 
 /* AX DSP init callback: clear the DSP init flag so the next init pass starts fresh. */
 void __AXDSPInitCallback_801293D0(void) {
-    lbl_8055DFC0 = 0;
+    sAXDspInitDone = 0;
 }
 
 /* Copy the AX DSP DMA work buffer (0x4000 bytes) out to dst; inverse of writeAXDmaBuffer. */ void readAXDmaBuffer(void *dst) {
