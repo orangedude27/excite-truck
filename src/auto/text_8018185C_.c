@@ -3016,7 +3016,7 @@ f32 returnConstantZero_8018AE44(void) {
 }
 
 extern f32 getDefaultOffsetZ(void);
-f32 getDefaultOffsetZ(void) {
+/* Default virtual getter: this base object holds no offset, so it returns 0.0f. Third of the four consecutive 0.0f getters at 0x8018AE3C/44/4C/54; callers add the value to the z component of a position vector. */ f32 getDefaultOffsetZ(void) {
     return F_0;
 }
 
