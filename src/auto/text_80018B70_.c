@@ -190,7 +190,7 @@ get_next:
 
 #pragma push
 #pragma dont_inline on
-s32 readCurrentPlayerScore(void) {
+/* Tail-call thunk reading the current player's lifetime score; isUnlockableAllowed gates car unlockables on it. */ s32 readCurrentPlayerScore(void) {
 #define GetCurrentPlayerScore readScoreAchievementCounter
     /* GetCurrentPlayerCarUnlockMode: tail-call thunk forwarding to the current
        player's lifetime "score" achievement read, whose result gates car unlockables. */
