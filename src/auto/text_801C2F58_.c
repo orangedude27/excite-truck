@@ -1793,8 +1793,8 @@ void fn_801C6CB0(void) {
     sSavedFov = sCurrentFov;
 }
 
-void fn_801C7288(void);
-void fn_801C7288(void) {
+void closeDebugTextEntry(void);
+void closeDebugTextEntry(void) {
     /* Menu callback: close the on-screen text-entry field. */
     set_text_entry(0);
 }
@@ -2781,7 +2781,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x20)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7288;
+  items[1].callback = (void *) closeDebugTextEntry;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2795,7 +2795,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x200)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7288;
+  items[1].callback = (void *) closeDebugTextEntry;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
