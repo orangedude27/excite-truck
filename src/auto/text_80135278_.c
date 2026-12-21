@@ -91,7 +91,7 @@ typedef struct WorldVec {
 s32 setPathFollowerResource(Unk_80135278 *, s32);
 void resetPathFollower(Unk_80135278 *);
 void fn_801355C0(void *, s32, s32, void *, s32);
-s32 fn_801357A4();
+s32 pathFollowerStep();
 
 extern void *getSceneCallbackSingleton(void);
 
@@ -180,7 +180,7 @@ float fn_80135278(float *a, float *b, float *c) {
     follower->unk_4 = startNode;
     follower->unk_8 = fraction;
     fn_801355C0(follower, point, hint, &follower->unk_4, 0);
-    fn_801357A4(follower, point);
+    pathFollowerStep(follower, point);
 }
 // The circular list of stretches the samplers search: only its first stretch
 // is read here.  (The searches below walk it with findPathStretch's own loads.)
@@ -284,10 +284,10 @@ void *findPathStretch(float *point, void *unused, void *list) {
     return bestNode;
 }
 #pragma pop
-/* Thin alias for fn_801357A4: tail-calls the path-follower step routine that advances a path
+/* Thin alias for pathFollowerStep: tail-calls the path-follower step routine that advances a path
  * tracker toward a target point (callers pass r3=tracker, r4=point straight through). */
 s32 fn_801353C4(void) {
-    return fn_801357A4();
+    return pathFollowerStep();
 }
 
 /* Default point/state hook: allow the operation to continue by always returning 0. */
@@ -352,7 +352,7 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
 }
 
 #pragma ctrloop on
-s32 fn_801357A4(Unk_80135278 *self, const float *point)
+s32 pathFollowerStep(Unk_80135278 *self, const float *point)
 {
   extern double mslSqrt(float);
   extern float lbl_80561334;
