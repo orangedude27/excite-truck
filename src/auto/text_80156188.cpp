@@ -580,8 +580,8 @@ void* __dt__Q28PSSystem7SeqHeapFv_80156AC4(void* this_, s32 shouldDelete) {
 extern "C" void fn_80156AC0(void) {
 }
 
-/* No-op virtual method at slot +0x14 of the PSSystem::SeqHeap vtable
- * lbl_8032E448; its body is empty and calling it does nothing. */
+/* PSSystem::SeqHeap vtable (lbl_8032E448) slot +0x14: an empty virtual
+ * stub, so calling it does nothing; kept to keep the vtable layout whole. */
 extern "C" void seqHeapNoopSlot0x14(void) {
 }
 
