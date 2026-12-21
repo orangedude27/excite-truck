@@ -4331,9 +4331,10 @@ char *getTriggerASENameTable(void) {
     return kTriggerASENameTable;
 }
 
-/* Return the current state field (+0x4) of the effect object. */
-int getTriggerAseState(void *object) {
-    return ((UnkStruct_801D701C *)object)->state;
+/* Trigger_ASE state(): report the cue's state field (+0x04), which its
+ * start()/update() methods step through (see enum TimedEffectState). */
+int getTriggerAseState(AseElementHeader *trigger) {
+    return trigger->state;
 }
 
 /* Starts a ready Trigger_ASE cue: switches its state from READY to RUNNING and stamps
