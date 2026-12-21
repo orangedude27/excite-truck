@@ -851,7 +851,7 @@ void setRenderScaleXSquared(f32 scale) {
 extern f32 s_floatEpsilon[];
 extern f32 lbl_80562E74;
 extern f32 sFloat255;
-extern f32 lbl_80562E7C;
+extern f32 sFloatTwo;
 extern double cos(double);
 extern double sin(double);
 extern double fabs(double);
@@ -929,7 +929,7 @@ extern double __fabs(double);
             l.rotMtx[6] = sine;
             l.rotMtx[7] = lbl_80562E74;
             l.rotMtx[8] = cosine;
-            tmp = lbl_80562E7C * *(f32 *)(entry + 0xD8);
+            tmp = sFloatTwo * *(f32 *)(entry + 0xD8);
             DrawList_setAlpha(scaleOne < tmp ? scaleOne : tmp);
             MRModel_SetInstanceTransform(gSoundModelHandle, l.rotMtx);
             DrawList_resetAlpha();
