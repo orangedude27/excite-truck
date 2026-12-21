@@ -27,7 +27,7 @@ s32 fn_80144E38(s32 arg0, s32 arg1, s8 *arg2) {
     return ((s32 *)(base + (arg1 << 5) + 0x1514))[arg0];
 }
 #pragma pop
-char countsHudEnabled(void) {
+/* Returns the flag byte gating the race HUD's counts element. */ char countsHudEnabled(void) {
     /* Return the flag byte that gates drawing of the HUD's counts element. */
     return gCountsHudFlag;
 }
