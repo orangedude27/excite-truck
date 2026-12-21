@@ -4810,7 +4810,7 @@ s32 alwaysZeroStatusStub(void) { return 0; }
 
 /* Third of the four empty default handlers at 0x80154744-0x80154750 (no-op: nothing
  * to do for this slot).  No source references it, so it is taken by pointer. */
-void fn_8015474C(void) {
+void noOpHandlerC(void) {
 
 }
 

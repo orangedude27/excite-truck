@@ -9,7 +9,7 @@ extern "C" void fn_8015536C(s32 arg0 = 0);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8015474C(void);
+extern void noOpHandlerC(void);
 extern s32 fn_80128668(void);
 extern void fn_80128668(void*);
 extern void releaseCachedObjectRef(void* this_, u32 a);
@@ -56,12 +56,12 @@ public:
 } // namespace ebi
 
 extern "C" {
-extern "C" void fn_8015474C(s32);
-/* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty no-op handler fn_8015474C. */ void adjustThisMinus4CallEmptyHandler(s32 subobjectThis) {
+extern "C" void noOpHandlerC(s32);
+/* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty no-op handler noOpHandlerC. */ void adjustThisMinus4CallEmptyHandler(s32 subobjectThis) {
     /* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset to
      * recover the base subobject's `this`, then forward to the no-op method
-     * fn_8015474C. */
-    fn_8015474C(subobjectThis - 4);
+     * noOpHandlerC. */
+    noOpHandlerC(subobjectThis - 4);
 }
 
 extern "C" void noOpHandlerD(s32);
