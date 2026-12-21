@@ -127,8 +127,9 @@ extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
  * table with releaseValueFile. */
 Unk131588 *getValueFile(const char *fileName) { return fn_80131588((void *)fileName, 0); }
 
+/* Load the named value data with failure reports suppressed (silent flag 1): parses the
+ * block via the shared value-file loader and returns nothing if the data is absent. */
 void getQuietValueFile(s32 data) {
-    /* Parse this data block through fn_80131588 with the silent flag (1), suppressing the failure report. */
     fn_80131588((void *)data, 1);
 }
 
