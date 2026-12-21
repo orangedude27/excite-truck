@@ -1069,7 +1069,7 @@ void voiceSndSetPan(VoiceSnd *snd, f32 pan) {
 }
 
 /* Set the surround-pan field (offset 0x28, the rear balance used in surround mode) of a VoiceSnd. */
-void fn_8020BC70(void *snd, f32 surroundPan) {
+void voiceSndSetSurroundPan(void *snd, f32 surroundPan) {
     *(f32 *)((signed char *)snd + 0x28) = surroundPan;
 }
 
