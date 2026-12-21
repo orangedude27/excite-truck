@@ -161,25 +161,26 @@ extern char strBadReal64Value[]; /* "Bad real64 value \"%s\" for \"%s\" i" */
     return 0;
 }
 #pragma scheduling invalid_target
-void* fn_8013184C(void) {
-    if (lbl_8055E060 == 0) {
-        void *tmp = (void*)lbl_8032B64C;
-        ((void* volatile*)lbl_8042F53C)[0] = tmp;
-        tmp = (void*)lbl_8032B574;
-        ((void* volatile*)lbl_8042F53C)[0] = tmp;
-        ((void* volatile*)lbl_8042F53C)[5] = 0;
-        tmp = (void*)&lbl_80559B0C;
-        ((void* volatile*)lbl_8042F53C)[1] = tmp;
-        ((void* volatile*)lbl_8042F53C)[2] = &lbl_80559B08;
-        ((void* volatile*)lbl_8042F53C)[3] = 0;
-        ((void* volatile*)lbl_8042F53C)[4] = 0;
-        ((void* volatile*)lbl_8042F53C)[5] = 0;
-        ((void* volatile*)lbl_8042F53C)[6] = 0;
-        tmp = (void*)freeRing3CppObjectOnDelete;
-        __register_global_object(lbl_8042F53C, (void (*)(void*))tmp, lbl_8042F530);
-        lbl_8055E060 = 1;
-    }
-    return lbl_8042F53C;
+void *fn_8013184C(void)
+{
+  if (lbl_8055E060 == 0)
+  {
+    void *tmp = (void *) lbl_8032B64C;
+    ((void * volatile *) lbl_8042F53C)[0] = tmp;
+    tmp = (void *) lbl_8032B574;
+    ((void * volatile *) lbl_8042F53C)[5] = 0; ((void * volatile *) lbl_8042F53C)[0] = tmp;
+    tmp = (void *) (&lbl_80559B0C);
+    ((void * volatile *) lbl_8042F53C)[1] = tmp;
+    ((void * volatile *) lbl_8042F53C)[2] = &lbl_80559B08;
+    ((void * volatile *) lbl_8042F53C)[3] = 0;
+    ((void * volatile *) lbl_8042F53C)[4] = 0;
+    ((void * volatile *) lbl_8042F53C)[5] = 0;
+    ((void * volatile *) lbl_8042F53C)[6] = 0;
+    tmp = (void *) freeRing3CppObjectOnDelete;
+    __register_global_object(lbl_8042F53C, (void (*)(void *)) ((0, tmp)), lbl_8042F530);
+    lbl_8055E060 = 1;
+  }
+  return lbl_8042F53C;
 }
 #pragma scheduling on
 /* CodeWarrior deleting-destructor helper: free the object with operator delete (fn_80128668, MemFreeRing mode 3)
@@ -1028,7 +1029,7 @@ typedef signed long s32;
 
 /* ValueTable integer accessor: a virtual hook that simply yields the default
  * integer value 0 (it ignores any dispatch arguments). */
-s32 fn_80132C48(void) { return 0; }
+s32 valueTableGetDefaultInt(void) { return 0; }
 
 // Returns a pointer (as s32) to the 0x1C-byte record at `index` in the table,
 // or 0 if it is past the end (count at +8, record array at +0xC).
