@@ -681,8 +681,8 @@ void gxResetAlphaCompare(void) {
 void setVideoParam(void) {
 }
 
+/* No-op hook in the global teardown path (shutdownDrawAndTextureState); nothing to release. */
 void gxShutdownNoop(void) {
-    /* No-op hook in the global teardown path (shutdownDrawAndTextureState); nothing to release. */
 }
 
 #pragma opt_lifetimes on
