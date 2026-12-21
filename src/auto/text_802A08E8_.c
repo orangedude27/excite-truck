@@ -71,7 +71,7 @@ void initChainLinkFence(void) {
     Event_RegisterHandler((int)chainLinkEventHandler, 6);
 }
 #pragma pop
-void noopChainLinkRecordInit(void) {
+/* No-op per-element initializer for initChainLinkFence's 64 chain-link record array; compiles to a bare blr. */ void noopChainLinkRecordInit(void) {
     /* Empty per-element initializer callback passed to constructNewArray when
        initChainLinkFence allocates the 64-element array of 0x54-byte chain-link
        records (chainLinkRecords).  Invoked once per element, it does nothing;
