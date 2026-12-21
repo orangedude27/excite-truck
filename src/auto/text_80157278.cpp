@@ -3661,7 +3661,7 @@ extern "C" f32 gNoGainValue;
     return score;
 }
 /* Empty stub; does nothing. */
-extern "C" void fn_8015CDD8(void) {
+extern "C" void bonusTrackerNoopStub8015CDD8(void) {
 }
 
 #pragma scheduling invalid_target
