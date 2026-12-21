@@ -1950,7 +1950,7 @@ extern void mrModelClearNameOverrides(void);
 extern void StackAlloc_queueMtx(void);
 /* Tail-call thunk: forward to StackAlloc_queueMtx, the model stack-record allocator
    (records of 0x30 bytes per element, tagged kind 7). */
-void fn_802C7A38(void) { StackAlloc_queueMtx(); }
+void queueMtxThunk(void) { StackAlloc_queueMtx(); }
 
 extern void queueBoneVec3(void);
 /* Tail-call thunk: branches to the stack-allocator helper queueBoneVec3, which

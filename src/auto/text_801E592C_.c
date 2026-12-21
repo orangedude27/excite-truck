@@ -5,7 +5,7 @@ extern void *mrModelGetInstanceGroupList(void);
 extern float dotProduct3(float, float, float, float, float, float);
 extern void transformPoint(void *, void *, void *);
 extern void mat33Mul(void *, void *, void *);
-extern void fn_802C7A38(s32, void *, s32);
+extern void queueMtxThunk(s32, void *, s32);
 struct Rec14 { s32 v[14]; };
 struct Rec8 { s32 v[8][14]; };
 typedef union { struct Rec14 r; s32 w[14]; } U14;
@@ -232,7 +232,7 @@ s32 fn_801E5E24(volatile long arg0, void *arg1, s32 arg2, void *arg3)
       src += 12;
     }
 
-    fn_802C7A38(0, bufA, n);
+    queueMtxThunk(0, bufA, n);
   }
   return 0;
 }
@@ -244,7 +244,7 @@ extern void addVec3(void *, void *, void *);
 extern void vec3_sub(void *, void *, void *);
 extern void transpose3x3Matrix(void *);
 extern void Mtx33MultVec(void *, void *, void *);
-extern void fn_802C7A38(s32, void *, s32);
+extern void queueMtxThunk(s32, void *, s32);
 #pragma push
 #pragma use_lmw_stmw off
 void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
@@ -288,7 +288,7 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
         b++;
         a++;
     }
-    fn_802C7A38(0, out, n);
+    queueMtxThunk(0, out, n);
 }
 #pragma pop
 /* Mtx3MultVec: transform the vector in by the 3x3 matrix m (three rows of three
