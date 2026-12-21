@@ -4,7 +4,7 @@
 // auto/text_802E1720_.c pending a promotion pass.
 #include <types.h>
 extern char setStreamPcmHooks[];
-extern void fn_80119214(void *, void *);
+extern void installAxfxMemoryHooks(void *, void *);
 extern void registerInitCallback(void *, void *);
 extern void setHeapPendingSize(u32);
 extern void selectHeapRing(void);
@@ -966,14 +966,14 @@ extern void binkSetLayoutDesc(s32, void *);
 }
 
 /* Initialize the global SimpleHeap: install simpleHeapAlloc/simpleHeapFree as the
-   memory hooks (fn_80119214) and hand the same pair to the Bink-layer registration
+   memory hooks (installAxfxMemoryHooks) and hand the same pair to the Bink-layer registration
    (registerInitCallback via setStreamPcmHooks), set the pending heap allocation size to 0x80 and
    pick the secondary ring (setHeapPendingSize/selectHeapRing), then allocate the 0x600000-byte
    backing memory ("bmemory") and the 0x10-byte heap header ("bheap") and link the
    backing memory in as the heap's single free block, alignment mask 0x1F. */
 void initSimpleHeap(void) {
     SimpleHeap *heap;
-    fn_80119214((void *)simpleHeapAlloc, (void *)simpleHeapFree);
+    installAxfxMemoryHooks((void *)simpleHeapAlloc, (void *)simpleHeapFree);
     registerInitCallback(&setStreamPcmHooks, &sSimpleHeapHooks);
     setHeapPendingSize(0x80);
     selectHeapRing();
@@ -1321,7 +1321,7 @@ void drawBinkMovieFrame(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
   }
 }
 extern void Abend_Log(const char *, ...);
-extern void fn_80119214(void *, void *);
+extern void installAxfxMemoryHooks(void *, void *);
 extern void registerInitCallback(void *, void *);
 extern void setHeapPendingSize(u32);
 extern void selectHeapRing(void);
