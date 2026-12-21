@@ -166,7 +166,7 @@ extern void *operatorNewArray(int, const char *);
 extern void *constructNewArray(void (*)(void), int, int, int);
 /* No-op element-initializer callback for the static-shadow record array: passed
  * to constructNewArray when that table is created; records need no per-element setup. */
-void noopStaticShadowRecordInit(void) {}
+/* Intentionally empty init hook in the static-shadow lifecycle sequence; does nothing in this build. */ void noopStaticShadowRecordInit(void) {}
 
 /* Release every static shadow's model instance, hand the "static shadows" block
    back to the heap and leave the list empty. */
