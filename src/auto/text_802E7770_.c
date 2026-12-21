@@ -4,7 +4,7 @@
 
 /* No-op SPU idle hook: called once just before spuRegisterResetCallback
  * registers the SPU reset callback; this build leaves it empty. */
-void spuIdleNoop(void) {}
+/* Final no-op teardown hook in the kernel shutdown sequence (KERNEL_Shutdown); empty in this build. */ void spuIdleNoop(void) {}
 
 /* Invokes callback if it is non-null, then returns 0; spu.c calls this
  * invokeCallback. */
