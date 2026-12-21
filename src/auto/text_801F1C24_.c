@@ -2059,7 +2059,7 @@ extern void MlistSetObjectDraw(int, int, float *);
 }
 #pragma scheduling on
 /* Empty stub. */
-void fn_801F49F4(void) {
+void noopSpinDrawStub(void) {
 
 }
 
