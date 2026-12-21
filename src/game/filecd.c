@@ -27,7 +27,7 @@ public:
     virtual int readAsync(void *dst, int len);    // 0x10 FileDisk_readAsync
     virtual int isReadDone(void);                 // 0x14 FileDisk_isReadDone
     virtual int getLength(void);                  // 0x18 FileDisk_getLength
-    virtual int tell(void);                       // 0x1C fn_802E4680
+    virtual int tell(void);                       // 0x1C FileDisk_getCursor
     virtual int seek(int pos);                    // 0x20 FileDisk_seek
     virtual void seekRelative(int delta);         // 0x24 FileDisk_seekRelative
     virtual void flush(void);                     // 0x28 fn_802E46A0
@@ -489,7 +489,7 @@ int FileDisk_readAsync(void *file, void *dst, int len) {
 }
 #pragma scheduling on
 /* Return the current read position (FileDisk::cursor at offset 0x88) of the DVD file node. */
-int fn_802E4680(void *file) {
+int FileDisk_getCursor(void *file) {
     return *(int *)((char *)file + 0x88);
 }
 
