@@ -2240,7 +2240,7 @@ u32 alwaysTrueStubG(void) {
 }
 
 /* No operation. */
-void noopDeityStub(void) {
+/* Empty placeholder in the Deity request module; no callers found. */ void noopDeityStub(void) {
 
 }
 #pragma cplusplus on
