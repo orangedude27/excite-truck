@@ -1217,7 +1217,8 @@ extern "C" int showCreditsPage(void *valueList) {
 #pragma pop
 extern char sFadeInTrailName[8]; /* "fade_in" */
 extern void activateTrailByName(void *queue);
-/* Start the "fade_in" trail: activate its named table entry and clear its group. */
+/* Start the "fade_in" trail: activate its named trail entry (which clears the
+ * other entries of its group) and leave it to updateFadeInTrail to finish. */
 void startFadeInTrail(void) {
     activateTrailByName(sFadeInTrailName);
 }
