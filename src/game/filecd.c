@@ -489,8 +489,8 @@ int FileDisk_readAsync(void *file, void *dst, int len) {
 }
 #pragma scheduling on
 /* Return the current read position (FileDisk::cursor at offset 0x88) of the DVD file node. */
-int FileDisk_getCursor(void *file) {
-    return *(int *)((char *)file + 0x88);
+/* FileDisk::getCursor: returns the current read position stored on the node at +0x88. */ int FileDisk_getCursor(void *node) {
+    return *(int *)((char *)node + 0x88);
 }
 
 #pragma cplusplus on
