@@ -3232,7 +3232,7 @@ void refreshIntTextReadout(void);
 void constructAnimatedImageWidget(void *, int, int, int);
 extern "C" void refreshIntTextReadout(void);
 /* Tail-call alias for refreshIntTextReadout (numeric text-readout widget update); callers pass the widget pointer through. */
-extern "C" void fn_8021D040(void) { refreshIntTextReadout(); }
+extern "C" void refreshIntTextReadoutAlias(void) { refreshIntTextReadout(); }
 
 /* Initializes a multi-choice list UI object: sets base fields/vtable, copies the packed
  * string options into an allocated table, selects the initial string, and computes an id. */
