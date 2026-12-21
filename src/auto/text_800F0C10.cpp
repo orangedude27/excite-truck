@@ -381,7 +381,8 @@ extern "C" s32 getSeqSoundSubobjectAtD8(s32 base) {
 
 extern "C" u32* getSndPointerAddr(void) {
 #define gpSndPointer lbl_8055DE48
-    /* Return the address of the global nw4r sound-library pointer (gpSndPointer). */
+    /* Address of the global nw4r sound-library pointer (gpSndPointer), which
+       initSndLibraryPointer aims at the shared sndDummyValue. */
     return &gpSndPointer;
 #undef gpSndPointer
 }
