@@ -85,7 +85,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void addVec3(float *, float *, float *);
   extern void buildOrthonormalBasis(char *, float *, FV3 *);
   extern void composeTransformInv(float *, const float *, const float *, int);
-  extern int fn_801BF754(int);
+  extern int field124Addr(int);
   extern float lbl_805628C0;
   extern float lbl_805628C4;
   extern float lbl_805628C8;
@@ -309,7 +309,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     }
     fn_801C1CBC(*((int *) (((char *) found) + 0x214)), 4, frame.spE0, 6, frame.sp130, arg5, frame.sp38);
     {
-      int r26v = fn_801BF754(arg0);
+      int r26v = field124Addr(arg0);
       int r25v = field3CAddr(arg0);
       fn_801C256C(*((int *) (((char *) found) + 0x214)), getTriggerParamField118(arg0), r25v + 0x24, r26v);
     }
@@ -318,7 +318,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   return 0;
 }
 #pragma pop
-int fn_801BF754(int object) {
+int field124Addr(int object) {
     /* Field-offset helper: return a pointer to the field at +0x124 of the given object. */
     return object + 0x124;
 }
