@@ -2258,7 +2258,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
 
 #pragma scheduling on
 /* Stub getter: reports zero in this build, paired with the flag setters at 0x802571F8/0x80257204. */
-s32 enabledFlagQueryStub(void) { return 0; }
+/* Flag query that always reports false in this build (the ROM body is a bare `return 0`); pairs with setFlagEnabled/clearFlagEnabled, which write the flag byte at object+0x18. */ s32 enabledFlagQueryStub(void) { return 0; }
 
 /* Set the object's boolean flag at offset 0x18 to true; clearFlagEnabled clears it. */
 void setFlagEnabled(void *obj) { *(u8 *)((u8 *)obj + 0x18) = 1; }
