@@ -3349,7 +3349,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_800EF804(void* self,
     OSRestoreInterrupts(level);
 }
 
-/* Returns the f32 field at offset 0x40 of a sequence player (the value set by setSeqPlayerParam0x40Atomic). */
+/* SeqPlayer getter: return the f32 parameter stored at byte +0x40, the value set by setSeqPlayerParam0x40Atomic. */
 extern "C" f32 getSeqPlayerField40(void* seqPlayer) {
     return *(f32*)((u8*)seqPlayer + 0x40);
 }
