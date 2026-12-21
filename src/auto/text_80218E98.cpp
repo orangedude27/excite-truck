@@ -3438,7 +3438,7 @@ checked:
     drawMenuTextWidget(widget, canvas);
 }
 #pragma dont_inline reset
-extern "C" void optionWidgetPointerDownStub(void *widget, s32 x, s32 y) {
+/* OptionWidget's empty onPress(widget, x, y) override at vtable slot +0x3C; it does not react to a press. */ extern "C" void optionWidgetPointerDownStub(void *widget, s32 x, s32 y) {
     /* OptionWidget's override of the base widget's onPress(widget, x, y) virtual
      * (widgetDefaultPointerPressedStub) at vtable slot +0x3C, called by UiGroup_PointerDown / UiGroup_PointerPress
      * when the pointer goes down on the widget. The option widget does not react
