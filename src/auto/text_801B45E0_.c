@@ -667,7 +667,7 @@ void activateReplayStateMachine(void) {
 }
 
 /* No operation. */
-void fn_801B5360(void) {
+void noopEventRecordAppend(void) {
 
 }
 

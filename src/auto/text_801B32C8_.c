@@ -56,7 +56,7 @@ extern f32 PSVECMag(void *);
 extern s32 gFrameCount;
 extern void velocityAtPoint(void *, void *, void *);
 extern void appendEventRecord(s32, void *, s32);
-extern void fn_801B5360(s32, void *, s32);
+extern void noopEventRecordAppend(s32, void *, s32);
 extern void forwardContactToArenaMaster(void *, void *, void *, void *);
 extern void dispatchEntityContact(void *, void *, void *, void *);
 extern f32 lbl_80562620, lbl_80562628, lbl_8056262C, lbl_80562634, lbl_80562638, lbl_8056263C, lbl_80562640, lbl_80562644, lbl_80562648;
@@ -376,7 +376,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     cp1.w3 = s->w3;
     cp1.w4 = s->w4;
     cp1.w5 = s->w5;
-    fn_801B5360(0xF, &cp1, 0x38);
+    noopEventRecordAppend(0xF, &cp1, 0x38);
     if (r26 != 0)
     {
       ev.a.x *= lbl_80562620;
@@ -394,7 +394,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
       cp2.w3 = s->w3;
       cp2.w4 = s->w4;
       cp2.w5 = s->w5;
-      fn_801B5360(0xF, &cp2, 0x38);
+      noopEventRecordAppend(0xF, &cp2, 0x38);
     }
   }
   if ((PSVECDotProduct(&p1, &p1) > lbl_80562634) && (fn_801B32C8(arg0, arg5) != 0))
@@ -483,7 +483,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
     e14.p = (*((volatile V3_801B34DC *) (&t)) = *pos);
     e14.w = f;
     e14.id = 0x4D2;
-    fn_801B5360(1, &e14, 0x14);
+    noopEventRecordAppend(1, &e14, 0x14);
     fn_801B3E24((void *) collisionSoundManager, pos, arg0, (s32) arg1, arg5, f);
   }
 }
