@@ -1563,7 +1563,7 @@ void fn_801F3D34(void *arg0, int arg1, void *arg2) {
 }
 
 /* No-op stub. */
-void noopStub801F3E64(void) {
+/* Unreferenced empty stub (blr only); second of a pair of no-ops before indexToBitMask. */ void noopStub801F3E64(void) {
 
 }
 
