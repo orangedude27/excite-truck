@@ -323,9 +323,9 @@ extern "C" void updateArenaEventMode(void) {
         modeTimer = zeroF32;
 }
 #pragma cplusplus off
-/* No operation. */
+/* No-op stub in the arena-event unit: nothing references it and the body is
+ * empty in this build. */
 void noopStub801B8488(void) {
-
 }
 
 #pragma cplusplus on
