@@ -3380,7 +3380,7 @@ s32 consoleTextKey(s32 key) {
     return 1;
 }
 /* No operation. */
-void noopTextFieldDraw(void) {
+/* No-op text-field draw stub, called from the debug overlay when sTextFieldFlag says a text field is in use. */ void noopTextFieldDraw(void) {
     return;
 }
 
