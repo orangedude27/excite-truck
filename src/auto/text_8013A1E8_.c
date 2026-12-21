@@ -7,7 +7,7 @@
 
 }
 
-void aiShutdownNoopHook(void) {
+/* Empty no-op hook in shutdownAiCarInfo's sequence (between releaseObstacleParamData and clearAiSkillSpeedTableBuilt); the shipped game leaves it doing nothing. */ void aiShutdownNoopHook(void) {
 
 }
 
