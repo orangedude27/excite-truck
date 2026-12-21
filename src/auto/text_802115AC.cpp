@@ -2528,7 +2528,7 @@ extern "C" s32 confirmPendingPrompt(void *prompt, u32 expectedId) {
 
 /* Default (empty) virtual hook in the VfWidget method group: does nothing, so a
  * subclass that doesn't override it simply gets no behaviour. */
-extern "C" void vfWidgetEmptyVirtualStub0C(void) {
+/* Empty default virtual at sUiWidgetVtable slot 0x0C; subclasses that don't override it get no behaviour. */ extern "C" void vfWidgetEmptyVirtualStub0C(void) {
 
 }
 
