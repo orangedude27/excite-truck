@@ -2627,8 +2627,8 @@ void btm_discovery_db_reset(void)
                         0xFA0, 1, (tSDP_UUID *)(btmControlBlock + 0x674), 0, 0);
 }
 
+/* No-op BTU timer handler: btu_task_msg_handler dispatches timer event type 8 here, and there is nothing to do when it fires. */
 void noopBtuTimerType8(void) {
-    /* No-op callback for BTU timer event type 8 in btu_task: nothing to do when it fires. */
 }
 
 extern void btsndHcicWriteInquiryScanActivity(u8 *, u16, u16);
