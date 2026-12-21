@@ -1786,7 +1786,7 @@ extern "C" s32 getCursorIconState(void *widgetObject) {
 #pragma dont_inline reset
 /* Reports a default value of 0 for the cursor-icon widget code: takes no
  * input and has no side effects. */
-extern "C" s32 cursorIconWidgetZeroQuery(void) { return 0; }
+/* Zero-returning query stub in the cursor-icon widget group: always answers 0 (counterpart of defaultWidgetZeroQuery). */ extern "C" s32 cursorIconWidgetZeroQuery(void) { return 0; }
 
 #pragma push
 #pragma scheduling 603
