@@ -297,7 +297,7 @@ void fn_8018C50C(void) {
 }
 
 /* No-op stub (empty function). */
-void resetHookNoop(void) {
+/* Empty no-op hook; called first by teardownAudioAndPhysics during global teardown. */ void resetHookNoop(void) {
 }
 
 extern float gBodyPartDefs[16];
@@ -1863,16 +1863,12 @@ void fn_8018F2C0(void *arg0, void *arg1) {
     *(int *)(d + 0x268C) = *(int *)(s + 0x298);
     *(float *)(d + 0x2698) = *(float *)(s + 0x294);
     for (i = 0; i < *(int *)((char *)arg0 + 0x5F8); i++) {
-        float r, g, b;
-        r = Chan_8018F2C0(p[0]);
-        *(float *)(d + 0x5FC) = r;
-        g = Chan_8018F2C0(p[1]);
-        *(float *)(d + 0x600) = g;
-        b = Chan_8018F2C0(p[2]);
-        *(float *)(d + 0x604) = b;
+        *(float *)(d + 0x5FC) = Chan_8018F2C0(p[0]);
+        *(float *)(d + 0x600) = Chan_8018F2C0(p[1]);
+        *(float *)(d + 0x604) = Chan_8018F2C0(p[2]);
         *(float *)(d + 0xD94) = *(float *)(d + 0x5FC);
         *(float *)(d + 0xD98) = *(float *)(d + 0x600);
-        *(float *)(d + 0xD9C) = b;
+        *(float *)(d + 0xD9C) = *(float *)(d + 0x604);
         p += 4;
         d += 0xC;
     }
@@ -1902,12 +1898,14 @@ extern float lbl_8056203C;
 extern float lbl_80562040;
 #pragma scheduling invalid_target
 void fn_8018F538(void *arg0, void *arg1) {
+    f32 __repair_pin_0;
     unsigned char *src;
     unsigned char *dst;
     float v;
     int i;
-    float lo = 0.0f;
     float hi = 255.0f;
+    float one = 1.0f;
+    float lo = 0.0f;
 
     src = (unsigned char *)arg0;
     dst = (unsigned char *)arg1;
@@ -1916,17 +1914,17 @@ void fn_8018F538(void *arg0, void *arg1) {
     *(int *)(dst + 0x298) = *(int *)(src + 0x268C);
 
     for (i = 0; i < *(int *)((unsigned char *)arg0 + 0x5F8); i++) {
-        v = (*(float *)(src + 0x5FC) - -0.508f) / 1.016f;
+        v = (*(float *)(src + 0x5FC) - -0.508f) / (__repair_pin_0 = 1.016f);
         v = (1.0f < v) ? 1.0f : v;
         v = (v > lo) ? v : lo;
         dst[0] = (unsigned char)(int)(0.5f + (lo + v * hi));
 
-        v = (*(float *)(src + 0x600) - -0.508f) / 1.016f;
+        v = (*(float *)(src + 0x600) - -0.508f) / (__repair_pin_0 = 1.016f);
         v = (1.0f < v) ? 1.0f : v;
         v = (v > lo) ? v : lo;
         dst[1] = (unsigned char)(int)(0.5f + (lo + v * hi));
 
-        v = (*(float *)(src + 0x604) - -0.508f) / 1.016f;
+        v = (*(float *)(src + 0x604) - -0.508f) / (__repair_pin_0 = 1.016f);
         v = (1.0f < v) ? 1.0f : v;
         v = (v > lo) ? v : lo;
         dst[2] = (unsigned char)(int)(0.5f + (lo + v * hi));
