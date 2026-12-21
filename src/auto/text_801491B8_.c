@@ -20,7 +20,7 @@ extern void appendNodeToList(void *, void *);
 extern void stampNodeTimestamp(void *);
 extern void removeNodeFromList(void *);
 extern s32 iterGetCurrentNode(void *);
-extern s32 fn_8014AEC0(void *);
+extern s32 getEventType(void *);
 extern f32 fn_8014AEC8(void *);
 extern f32 fn_8014AED8(void *);
 extern u8 fn_8014AEE0(void *);
@@ -907,7 +907,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
               if (!isNearlyZero(fn_8014AEC8(it)))
               {
                 fn_8014AF58(it);
-                if (fn_8014AEC0(it) == 0xD)
+                if (getEventType(it) == 0xD)
                 {
                   *((u8 *) (r24 + 0x1260)) = 0;
                   *((s32 *) (r24 + 0x1254)) = iterGetCurrentNode(it);
@@ -1156,7 +1156,7 @@ extern f32 sCurrentGameTime;
 /* Return the current node (the s32 word at +4) of this linked-list iterator. */ s32 iterGetCurrentNode(void *iter) { return ((s32 *)iter)[1]; }
 
 /* Return the s32 type/id field at offset 0x10C of this event object. */
-s32 fn_8014AEC0(void *event) { return *(s32 *)((u8 *)event + 0x10C); }
+s32 getEventType(void *event) { return *(s32 *)((u8 *)event + 0x10C); }
 
 /* Return the floating-point field at offset 0x2690 of this event object. */
 f32 fn_8014AEC8(void *event) { return *(f32 *)((u8 *)event + 0x2690); }
@@ -1492,7 +1492,7 @@ void copyDrawRectDescriptor(void *dst, void *drawDesc) {
 }
 
 /* Return the current node pointer (the word at +4) of a linked-list iterator.
- * The caller uses it as the event object read by fn_8014AED8 / fn_8014AEC0. */
+ * The caller uses it as the event object read by fn_8014AED8 / getEventType. */
 int fn_8014C9CC(void *it) {
     return ((int *)it)[1];
 }
@@ -1611,7 +1611,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 if (src != 0) {
                     copyDrawRectDescriptor(&r120, src);
                     r120.x = r120.x - r120.w * f26 - f25 * r120.w * f26;
-                    if (idMatchesEntry(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0((void *)fn_8014C9CC(it))) != 0 && shown[k] == 0) {
+                    if (idMatchesEntry(&((Slot *)lbl_802F9410)[k].id, getEventType((void *)fn_8014C9CC(it))) != 0 && shown[k] == 0) {
                         Text *t;
                         boundedSprintf(name60, 0x20, strings + 0x1e0, slot->num);
                         t = (Text *)mgr->text(name60);
@@ -1703,7 +1703,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     f24 = remapRange(lbl_80561648, lbl_80561658, lbl_80561648, sOneScale, f25);
                     found = 0;
                     for (k = 0; k < 6; k++) {
-                        if (idMatchesEntry(&((Slot *)lbl_802F9410)[k].id, fn_8014AEC0(p8)) != 0) {
+                        if (idMatchesEntry(&((Slot *)lbl_802F9410)[k].id, getEventType(p8)) != 0) {
                             ((int (*)(char *, const char *, ...))sprintf)(name100, lbl_80559F10, ((Slot *)lbl_802F9410)[k].num);
                             found = (Rect *)mgr->rect(name100);
                             break;
