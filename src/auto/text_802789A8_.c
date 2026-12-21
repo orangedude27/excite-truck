@@ -5,8 +5,8 @@
  * (InitGameMenuSubsystems); this build leaves it empty. */
 /* Empty game/menu subsystem init hook called from InitGameMenuSubsystems. */ void noopGameMenuInitHook(void) {}
 
-/* No-op subsystem hook: called near the end of the main game/menu init
- * sequence (InitGameMenuSubsystems), after the scene handlers are registered. */
+/* Empty init hook: called at the end of InitGameMenuSubsystems, right after the scene-callback
+   registrations, and paired with the no-op teardown hook menuShutdownEmptyHook in ShutdownGameMenuSubsystems. */
 void noopSceneCallbackInitHook(void) {}
 
 /* No-op subsystem hook: called during the game/menu shutdown sequence
