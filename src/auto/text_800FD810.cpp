@@ -2271,9 +2271,9 @@ extern "C" void setStrmPlayerSurroundPan(void *strmPlayer, f32 value) {
     *(float *)((char *)player + 0x450) = pitch;
 }
 
-/* Set this sound player's float field at +0x43C (paired with getter getStrmPlayerVolume). */
-extern "C" void setStrmPlayerVolume(void *player, float value) {
-    *(float *)((char *)player + 0x43C) = value;
+/* Store the volume into StrmPlayer::mExtVolume (+0x43C). */
+extern "C" void setStrmPlayerVolume(void *strmPlayer, float value) {
+    *(float *)((char *)strmPlayer + 0x43C) = value;
 }
 
 /* Return nonzero when the sound stream player is paused (its flag at +0x4B). */
