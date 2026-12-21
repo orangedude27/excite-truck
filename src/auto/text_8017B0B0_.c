@@ -1215,7 +1215,7 @@ void fn_8017D358(void) {
 
 /* Vtable accessor: returns the fixed 0x20-byte size of the transform key record
  * written by the sibling fn_8017D160/writeTransformKeyRecord record writers. */
-int getTransformKeyRecordSize(void) {
+/* Vtable accessor returning the fixed 0x20-byte size of the transform key record written by the record writers. */ int getTransformKeyRecordSize(void) {
     return 0x20;
 }
 
