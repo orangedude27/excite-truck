@@ -101,7 +101,7 @@ void shutdownTerrainSolids(void) {
 
 }
 
-int fn_80204024(void) {
+int isGameActive(void) {
     /* One of this unit's run of trivial virtual-method stubs: it answers 0/false
      * and callers use it as an "active/running" flag that never actually stops
      * the loop (e.g. the main-loop checks in text_8023B764_/text_8000AC98_). */
@@ -132,7 +132,7 @@ void fn_80204038(void) {
 }
 
 int fn_8020403C(void) {
-    /* A stub from the same run of virtual-method defaults as fn_80204024/2C, but
+    /* A stub from the same run of virtual-method defaults as isGameActive/2C, but
      * this one always answers 1/true.  Callers use it as an enable flag (the debug
      * draw pass in text_802BC334_), so that path is always taken. */
     return 1;

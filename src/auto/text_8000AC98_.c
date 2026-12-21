@@ -192,7 +192,7 @@ void fn_8000AEC4(void) {
     ALLOWED_COUNT = 1;
 }
 #pragma pop
-extern int fn_80204024(void);
+extern int isGameActive(void);
 extern int beginRaceScene(void *);
 extern void setShutdownHook(void (*)(void), void *);
 extern void WaitForNamedResource(void *);
@@ -225,7 +225,7 @@ void fn_8000AF1C(void *arg0)
   void *startupMessage;
   gLastInputTick = zero;
   lbl_8055D3E8 = zero;
-  active = fn_80204024();
+  active = isGameActive();
   gGameStateIndex = zero;
   beginRaceScene(arg0);
   callback = fn_8000AEC4;
@@ -984,7 +984,7 @@ extern "C" void runGameLoop(void *arg0, int arg1) {
      * until the running flag clears (or a frame limit expires), submits the
      * frame result through the optional callback interface, handles post-frame
      * transitions, and may restart; finally tears down via arg0. */
-    isActive = fn_80204024();
+    isActive = isGameActive();
     fn_8000AF1C(arg0);
     requestPhysicsMode(0x1200, 0);
     if (arg1 != 0) {

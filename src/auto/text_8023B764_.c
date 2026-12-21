@@ -139,7 +139,7 @@ void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
 
 extern s32 getHeapRingAllocBytes(s32);
 extern s32 fn_80265D58(void);
-extern s32 fn_80204024(void);
+extern s32 isGameActive(void);
 extern void fn_8012BF28(void);
 extern void resetEventContext(void *);
 extern void Abend_Log(const char *, ...);
@@ -183,7 +183,7 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
         frame.resource0 = getHeapRingAllocBytes(0);
         frame.resource1 = getHeapRingAllocBytes(1);
         frame.resource2 = fn_80265D58();
-        if (fn_80204024() != 0)
+        if (isGameActive() != 0)
             fn_8012BF28();
         resetEventContext(&frame.context);
         MSingle_BeginEventFrame(&frame.context, cupIndex, eventIndex, mirrorMode);
@@ -195,7 +195,7 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
         }
         MSingle_RunEventFrame(&frame.context, (void *)resultBuffer, resetFlag);
         MSingle_EndEventFrame((s32)&frame.context);
-    } while (fn_80204024() != 0);
+    } while (isGameActive() != 0);
     setActiveController(0);
     if (wasEventActive != 0)
         playUiSingleMovie();
