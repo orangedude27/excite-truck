@@ -156,7 +156,7 @@ public:
 /* Callback wrapper: forwards to firePendingTriggers with the pointer backed up to its enclosing structure (userDataPtr - 4). */ void firePendingTriggersCallback(int userDataPtr) { firePendingTriggers(userDataPtr - 4); }
 
 /* Callback wrapper: forward to resetTriggerFiredFlags with the pointer backed up to its enclosing structure (userData - 4). */
-void resetTriggerFiredFlagsCallback(int userData) { resetTriggerFiredFlags(userData - 4); }
+/* Callback wrapper: forwards to firePendingTriggers' reset helper with the pointer backed up to its enclosing structure (userDataPtr - 4). */ void resetTriggerFiredFlagsCallback(int userData) { resetTriggerFiredFlags(userData - 4); }
 
 /* Callback wrapper: forward to loadTechDemoActZones with the pointer backed up to its enclosing structure (userData - 4). */
 /* Callback wrapper: forward to loadTechDemoActZones with the pointer backed up to its enclosing structure (userData - 4). */ void loadTechDemoActZonesCallback(int userData) { loadTechDemoActZones(userData - 4); }
