@@ -334,7 +334,7 @@ void restartPhysicsFade(void) {
 #pragma pop
 /* Public entry point for the physics fade-in: tail-call the shared fade setup
  * that arms the fade-in callback (completeRaceRestartFadeOut). */
-void triggerRaceRestartFade(void) {
+/* Public entry point for the race-restart fade: tail-call startRaceRestartFadeOut (arms the fade-out with completeRaceRestartFadeOut as done handler). */ void triggerRaceRestartFade(void) {
     startRaceRestartFadeOut();
 }
 
