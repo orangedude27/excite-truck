@@ -1373,7 +1373,7 @@ void copyDrawDesc(void *dst, void *srcObj) {
 /* Return the red channel (lowest byte) of a packed RGBA8888 color. */
 unsigned char getRedChannel(unsigned char packedColor) { return packedColor; }
 
-/* Extract the green channel (byte at bits 8-15) of a packed RGBA8888 color. */
+/* Return the green channel (byte at bits 8-15) of a packed RGBA8888 color. */
 unsigned char getGreenChannel(unsigned int color) { return (unsigned char)(color >> 8); }
 
 /* Extract the red channel (byte at bits 16-23) of a packed RGBA8888 color. */
