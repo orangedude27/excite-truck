@@ -1789,7 +1789,7 @@ void panicWaterObjectUnsupported(void *unused, void *water) {
 }
 
 /* Empty stub. */
-void fn_801F4330(void) {
+void noopWaterObjectStub(void) {
 
 }
 
