@@ -23,6 +23,7 @@ volatile static s32 Reschedule = 0;
 volatile static BOOL RunQueueHint = FALSE;
 volatile static u32 RunQueueBits = 0;
 
+/* SDK default switch-thread callback: no extra work, the scheduler just swaps the current thread. */
 static void DefaultSwitchThreadCallback(OSThread* currThread,
                                         OSThread* newThread) {
 #pragma unused(currThread)
