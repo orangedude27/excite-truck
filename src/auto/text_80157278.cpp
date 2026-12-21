@@ -2609,7 +2609,7 @@ extern "C" void initBonusTrackerSlots(void *tracker, void *countSource, s32 mode
 #undef SET_SLOT
 }
 #pragma pop
-extern "C" s32 getBonusTrackerRecordCapacity(void) {
+/* Capacity of a bonus tracker's record table: the 10 fixed 0x38-byte records every tracker constructor zeroes and stores at +0x10. */ extern "C" s32 getBonusTrackerRecordCapacity(void) {
     /* Fixed-count accessor: reports 10 (e.g. the item/slot limit used by callers). */
     return 10;
 }
