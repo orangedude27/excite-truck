@@ -6700,7 +6700,7 @@ void decodeCoreAccDpdReport(s32 chan, u8* data)
  * sensor / classic-controller extension data into the channel's control
  * block); nothing is ever done in this one.
  */
-void noopHidReportParserHook(void) {
+/* No-op stub (single blr) among the HID report parsers; fn_80066634 below decodes extension data, this one does nothing. */ void noopHidReportParserHook(void) {
     //
 }
 
