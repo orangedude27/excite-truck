@@ -4804,7 +4804,7 @@ s32 alwaysZeroStatusStub(void) { return 0; }
 
 /* Second of the four empty default handlers at 0x80154744-0x80154750; reached only
  * through a handler/vtable pointer, so it has no callers in the sources. */
-void fn_80154748(void) {
+void noOpHandlerB(void) {
 
 }
 
