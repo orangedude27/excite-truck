@@ -4,7 +4,7 @@
 #include <types.h>
 extern char lbl_80488228[];
 extern void BoneHandleAlloc_markInitialized(void);
-extern int fn_802C7A40(int, void *, int, int, void *, int);
+extern int newPartKeyThunk(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern u8 gModelInstanceVTable[];
 extern void *memset(void *, int, unsigned int);
@@ -152,7 +152,7 @@ void submitObjectModelInstance(void *object) {
         BoneHandleAlloc_markInitialized();
         keyParams[0] = *(s32 *)((char *)object + 0x78);
         keyParams[1] = -0x100;
-        partKey = fn_802C7A40(1, lbl_80488228, 0x50, 1, keyParams, 2);
+        partKey = newPartKeyThunk(1, lbl_80488228, 0x50, 1, keyParams, 2);
     }
     MRModel_SubmitInstanceAt(*(s32 *)((char *)object + 0x70), (char *)object + 4, partKey, *(s32 *)((char *)object + 0x74));
 }
@@ -229,7 +229,7 @@ extern void *DrawList_getCurrentMatrix(void);
 extern float PSVECDotProduct(float *, float *, float);
 extern void copyTransformFields();
 extern void BoneHandleAlloc_markInitialized(void);
-extern int fn_802C7A40(int, void *, int, int, void *, int);
+extern int newPartKeyThunk(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
 extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);

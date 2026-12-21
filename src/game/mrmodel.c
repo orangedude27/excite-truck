@@ -1965,7 +1965,7 @@ extern void fn_802DA550(void);
 /* Tail-call thunk: branches straight to fn_802DA550, the stack-allocator helper
  * callers know as NewPartKey, which allocates a part-name key record. All six
  * arguments pass through unchanged; callers declare this with the same signature. */
-void fn_802C7A40(void) { fn_802DA550(); }
+void newPartKeyThunk(void) { fn_802DA550(); }
 
 extern s8 gModelBatchActive;
 extern void mrModelResetDisplayEntries(void);

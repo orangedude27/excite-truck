@@ -631,7 +631,7 @@ void UpdateMenuPreviewDrawState(void *arg0) {
     extern void initDefaultModelDrawFlags(s32 *);
     extern void submitSelectedWheelModel(s32, void *);
     extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
-    extern s32 fn_802C7A40(s32, void *, s32, s32, s32 *, s32);
+    extern s32 newPartKeyThunk(s32, void *, s32, s32, s32 *, s32);
     extern void *memset(void *, int, unsigned long);
     extern void fn_802543FC(void *);
     extern float lbl_80563A04, lbl_80563A10, lbl_80563A14, lbl_80563A20, lbl_80563A24, lbl_80563A28;
@@ -675,7 +675,7 @@ void UpdateMenuPreviewDrawState(void *arg0) {
         easedT = easedT - currentTime;
     }
     spC = lerpPackedColor(*(s32 *)((u8 *)arg0 + 0xC), *(s32 *)((u8 *)arg0 + 8), easedT);
-    previewHandle = fn_802C7A40(1, sp10, 0x50, 1, &spC, 1);
+    previewHandle = newPartKeyThunk(1, sp10, 0x50, 1, &spC, 1);
     initDefaultModelDrawFlags(&sp8);
     drawFlags = sp8 | 0x10000000;
     sp8 = drawFlags;

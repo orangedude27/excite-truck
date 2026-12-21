@@ -695,7 +695,7 @@ void drawVehicleParts(void *vehicleRender) {
     extern void *getSceneState(void);   /* the render state's flags block */
     extern void drawLeftoverVehicleParts(void *);
     extern void BoneHandleAlloc_markInitialized(void);
-    extern int fn_802C7A40(int, void *, int, int, void *, int);
+    extern int newPartKeyThunk(int, void *, int, int, void *, int);
     extern void MRModel_SubmitInstanceAt(int, void *, int, int);
     extern float lbl_80562E94, lbl_80562E98;
     extern unsigned char lbl_8055E614;
@@ -709,7 +709,7 @@ void drawVehicleParts(void *vehicleRender) {
     #define PartKeyParam    lbl_8055EBC0    /* the second word of every part key */
     #define SetDrawScale    applyOwnerDrawScaleToRender     /* this model's scale for the pass */
     #define ResetPartKeys   BoneHandleAlloc_markInitialized     /* start the part-key arena over */
-    #define NewPartKey      fn_802C7A40     /* a key: a part name and two words */
+    #define NewPartKey      newPartKeyThunk     /* a key: a part name and two words */
     #define DrawPart        MRModel_SubmitInstanceAt     /* a part, with its pose and its bits */
     #define DrawLeftOver    drawLeftoverVehicleParts     /* what the pass leaves over */
 
