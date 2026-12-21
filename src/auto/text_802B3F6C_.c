@@ -711,7 +711,7 @@ void resetSkagTableSelectionFilter(void) {
 
 /* Set the skag-table selection filter (see getSkagbagTable): -1 accepts every
    entry, otherwise only entries whose selector matches this value. */
-void setSkagTableSelectionFilter(void* selector) {
+/* Sets the skag-table selection filter used by getSkagbagTable: (void*)-1 accepts every entry, otherwise only entries whose selector matches. */ void setSkagTableSelectionFilter(void* selector) {
     skagTableSelectionFilter = selector;
 }
 
