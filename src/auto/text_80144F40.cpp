@@ -2442,7 +2442,7 @@ extern "C" void fn_80148244(void) {
    builds).  That sub-object forwards most of its calls to its owner (kept at
    +4, see adapterForwardsToOwner) and answers the rest with defaults (-1 index,
    DISABLED_ITEM_COLOR); this query has nothing to report, so it says no. */
-extern "C" s32 adapterDefaultFalseQuery(void) {
+/* Default answer for virtual slot 0x34 of sAdapterVtable: the adapter sub-object has nothing to report, so this query returns FALSE (0). */ extern "C" s32 adapterDefaultFalseQuery(void) {
     return 0;
 }
 
