@@ -135,7 +135,7 @@ s32 nullStrmBankQuery24(void) {
 }
 
 /* Null manager's query slot (+0x28): no value to report, so answer 0. */
-s32 nullStrmBankQuery28(void) {
+/* Null stream-bank manager's query slot (+0x28): no value to report, so answer 0. */ s32 nullStrmBankQuery28(void) {
     return 0;
 }
 
