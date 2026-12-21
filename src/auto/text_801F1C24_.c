@@ -2115,7 +2115,7 @@ void drawMlistModelsWithDistanceFade(void *modelList, int drawContext) {
 /* Stub: always returns the fixed value 3; no callers found in the project. */ int returnConstant3(void) { return 3; }
 
 /* Empty stub. */
-void fn_801F4B14(void) {
+void noopInterfaceMethod(void) {
 
 }
 
