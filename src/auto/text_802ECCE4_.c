@@ -192,7 +192,7 @@ void *movieOpen(void *movieName, s32 mode) {
     return stricmp(baseName, recordName) == 0;
 }
 /* Advance/play, for this frame, the movie whose handle the MoviePlayInfo record holds. */
-void moviePlay(MoviePlayInfo *record) {
+/* Advance/play, for this frame, the movie whose handle the MoviePlayInfo record holds (via BinkMovie_Update). */ void moviePlay(MoviePlayInfo *record) {
     BinkMovie_Update(record->handle);
 }
 
