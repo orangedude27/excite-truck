@@ -767,7 +767,7 @@ extern double ceil(double);
 // No-op identity callback: invoked through its `void *(*)(void *)` cast at the
 // call site, it leaves the node pointer in r3 untouched, so the bounds reader
 // receives the very same node that was passed in.
-void identityNodeSelector(void) {
+/* Identity node-selector callback for the road-grid builder: readRoadObjectBounds calls it through a void*(*)(void*) cast and it leaves the node pointer in r3 untouched, so the bounds reader uses the node passed in. */ void identityNodeSelector(void) {
 }
 
 /* Return the kind discriminator at offset 0x8 of a road-object node; callers switch on it (0/1 use object bounds, 2 uses grid coords). */
