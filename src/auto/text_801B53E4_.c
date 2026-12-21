@@ -485,7 +485,7 @@ extern u8 lbl_80335EC8[];
 extern u8 lbl_80335ED4[];
 extern u8 lbl_8055A8C8[1];
 extern void *operatorNewArray(s32, void *);
-extern void *fn_801284E8(void *, s32);
+extern void *taggedMemAlloc(void *, s32);
 extern void freeNewArrayBlock(void *);
 #pragma dont_inline on
 void *fn_801B5D30(s32 *arg0)
@@ -519,7 +519,7 @@ void *fn_801B5D30(s32 *arg0)
   {
     ((void (*)(void *, void *(*)(void *, s32))) freeArrayWithCallback)((void *) tmp1[2], destroyQuadSquare);
   }
-  obj = (QuadNode *) fn_801284E8(lbl_8055A8C8, (((gQuadTreeLeafTotal << 1) + (sQuadNodeCount << 3)) + size) + 0x18);
+  obj = (QuadNode *) taggedMemAlloc(lbl_8055A8C8, (((gQuadTreeLeafTotal << 1) + (sQuadNodeCount << 3)) + size) + 0x18);
   obj->count = count;
   p = ((u8 *) obj) + 0x18;
   ec = gQuadTreeLeafTotal;

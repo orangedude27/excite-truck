@@ -1057,7 +1057,7 @@ extern void __AXDSPInitCallback_801D32D0(void);
 extern void getRaceStateBlock(void);
 extern int *fn_801769D8(void);
 extern int PumpSystemTasks(void);
-extern int fn_801284E8(void *, int);
+extern int taggedMemAlloc(void *, int);
 extern int operatorNewArray(int, void *);
 extern void seedRngSlot(int, int, int);
 extern int MemStreamPtr_create(int);
@@ -1243,7 +1243,7 @@ void fn_80178DD4(int arg0)
   raceCarCount = value;
   activeRacerCount = (void *) value;
   Camera_Init();
-  gameStateBlock = fn_801284E8(table + 0x23C, physicsDebugStreamOffset + 0x2EE8);
+  gameStateBlock = taggedMemAlloc(table + 0x23C, physicsDebugStreamOffset + 0x2EE8);
   fn_801AD5EC();
   PumpSystemTasks();
   Deity_snapshotScheduleBaseTime();

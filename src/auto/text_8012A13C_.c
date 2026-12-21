@@ -18,7 +18,7 @@ void *objectPoolConstruct(void *self, int name, int count, int blockSize) {
     objectPoolInit(self, name, count, blockSize, 0);
     return self;
 }
-extern s32 fn_801284E8(s32, s32);
+extern s32 taggedMemAlloc(s32, s32);
 extern void objectPoolRebuildFreeList(void *);
 s32 objectPoolInit(void *pool, s32 name, s32 count, s32 blockSize, s32 userBuffer) {
     #pragma scheduling 603
@@ -31,7 +31,7 @@ s32 objectPoolInit(void *pool, s32 name, s32 count, s32 blockSize, s32 userBuffe
     *(s32 *)(base + 0x18) = count;
     *(s32 *)(base + 8) = name;
     if (userBuffer == 0) {
-        *(s32 *)(base + 0xC) = fn_801284E8(name, count * blockSize);
+        *(s32 *)(base + 0xC) = taggedMemAlloc(name, count * blockSize);
     } else {
         *(s32 *)(base + 0xC) = userBuffer;
     }

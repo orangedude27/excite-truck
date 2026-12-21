@@ -6,7 +6,7 @@ extern int identRecordCount;  /* IdentInfo: how many entries the resource table 
 extern int lbl_80558A88;
 extern unsigned char lbl_8055D470;
 extern char lbl_802FC240[];
-extern int fn_801284E8(const char *, int);
+extern int taggedMemAlloc(const char *, int);
 extern void MemcardRegisterChunk(int, int, int, int, void *);
 extern void resetIdentInfoTable(void);
 extern void selectIdentSlot(int);
@@ -66,7 +66,7 @@ void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
 
     *(volatile unsigned char *)&lbl_8055D470 = 1;
     MemcardRegisterChunk(0x49646E74, 2,
-        (*(volatile int *)&identInfoBlock = fn_801284E8(lbl_802FC240, stackSize)),
+        (*(volatile int *)&identInfoBlock = taggedMemAlloc(lbl_802FC240, stackSize)),
         lbl_80558A88, handleIdentInfoEvent);
     identSlots = (int *)identInfoBlock;
     resetIdentInfoTable();

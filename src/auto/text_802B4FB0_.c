@@ -8,7 +8,7 @@ extern void freeRingAllocBlock(void *);
 extern int checkTgaFile(void *, int *, int *);
 extern void *allocSimpleTgaBuffer(int, int);
 extern int readTgaPixelData(int, int, int);
-extern void *fn_801284E8(void *, int);
+extern void *taggedMemAlloc(void *, int);
 
 /* The image files this module reads and writes carry the 18-byte header of an
  * uncompressed true-color TGA (Targa):
@@ -118,7 +118,7 @@ out:
 /* Allocate a simple 2D buffer (e.g. TGA/image grid) with header: width, height, and pointer to data after header. */
 /* Allocate a 32-bit TGA image buffer: a 12-byte header (width, height, data pointer) followed by width*height RGBA pixels. */ void *allocSimpleTgaBuffer(int width, int height) {
     int pixelBytes = width * height * 4;
-    char *image = fn_801284E8(lbl_8034A4E0, pixelBytes + 0xC);
+    char *image = taggedMemAlloc(lbl_8034A4E0, pixelBytes + 0xC);
 
     *(int *)image = width;
     *(int *)(image + 4) = height;

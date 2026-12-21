@@ -12,7 +12,7 @@ extern void gxCanvasCopy32to16(s32,s32,s32,s32,s32,s32,s32,s32);
 
 extern u8 gDefaultPixelFormat;
 extern u8 lbl_8055D000;
-extern void *fn_801284E8(void *, s32);
+extern void *taggedMemAlloc(void *, s32);
 void fn_802C2CE8(void *, s32, s32, s8);
 void gxCanvasResetClipRect(void *);
 
@@ -107,7 +107,7 @@ void fn_802C2CE8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     s32 prod = arg1 * arg2;
     c->format = arg3;
     c->flags = 0x82;
-    c->pixels = fn_801284E8(&lbl_8055D000, prod * ((arg3 == 5) ? 4 : 2));
+    c->pixels = taggedMemAlloc(&lbl_8055D000, prod * ((arg3 == 5) ? 4 : 2));
     c->width = arg1;
     c->height = arg2;
     c->rowBytes = arg1 * ((arg3 == 5) ? 4 : 2);

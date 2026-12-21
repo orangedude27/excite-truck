@@ -3,7 +3,7 @@
 #include "types.h"
 
 extern double mslSqrt(float, float, float);
-extern void *fn_801284E8(void *, s32);
+extern void *taggedMemAlloc(void *, s32);
 __declspec(section ".data") extern unsigned int lbl_8032C108;
 extern f32 lbl_80562C78;
 extern f32 lbl_80562C7C;
@@ -490,7 +490,7 @@ float getVec2Distance(const void *pointA, const void *pointB) {
     headerCount = pointCount;
     byteSize = (pointCount << 3) + 8;
     boostArenaHeader = (void *)&lbl_8032C108;
-    quad = fn_801284E8(boostArenaHeader, byteSize);
+    quad = taggedMemAlloc(boostArenaHeader, byteSize);
     *(int *)((char *)quad + 4) = headerCount;
     *(int *)quad = headerCount;
     return quad;

@@ -30,7 +30,7 @@ __declspec(section ".rodata") extern int lbl_8034D898;
 __declspec(section ".rodata") extern int lbl_8034D8A8;
 extern int setHeapPendingSize(int);
 extern int selectHeapRing(void);
-extern int fn_801284E8(void *, int);
+extern int taggedMemAlloc(void *, int);
 extern int gWpadAllocHandles[];
 extern int wpadAllocTag;
 extern int gWpadAllocCount;
@@ -156,7 +156,7 @@ void RjoyUpdateRumble(int arg0) {
 }
 extern int setHeapPendingSize(int);
 extern int selectHeapRing(void);
-extern int fn_801284E8(void *, int);
+extern int taggedMemAlloc(void *, int);
 extern int gWpadAllocHandles[];
 extern int wpadAllocTag;
 extern int gWpadAllocCount;
@@ -168,7 +168,7 @@ void wpadAlloc(int size) {
     int block;
     setHeapPendingSize(0x80);
     selectHeapRing();
-    block = fn_801284E8(&wpadAllocTag, size);
+    block = taggedMemAlloc(&wpadAllocTag, size);
     gWpadAllocHandles[gWpadAllocCount++] = block;
 }
 #pragma scheduling on

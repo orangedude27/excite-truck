@@ -8,7 +8,7 @@ int freeRingAllocBlock(int);
 unsigned short OSGetFontEncode(void);
 int OSInitFont(void);
 int setHeapPendingSize(int);
-int fn_801284E8(const void *, int);
+int taggedMemAlloc(const void *, int);
 int drCreateTexture(void *, void *);
 void *OSGetFontTexture(void *, int *, int *, int *, int *);
 int Abend_Log(const char *, ...);
@@ -36,7 +36,7 @@ void fn_802DACD4(void) {
  } else {
   font=0x120F00;
  }
- gDebugFontTextBlock=fn_801284E8((void *)message,font);
+ gDebugFontTextBlock=taggedMemAlloc((void *)message,font);
  font=OSInitFont();
  if (OSGetFontEncode()==0x120F00) Abend_Log(message+0xC);
  if (font==0) {

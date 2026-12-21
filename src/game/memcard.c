@@ -16,7 +16,7 @@ extern void *writeMemCardSaveImage(void);
 extern int Abend_Log(const char *, ...);
 extern char memcardChunkLogFormat[];
 extern int lbl_8055D200;
-extern void *fn_801284E8(void *, int);
+extern void *taggedMemAlloc(void *, int);
 extern void freeRingAllocBlock(void *);
 extern unsigned int computeCRC32(void *, int);
 extern void *nandBeginWrite(int, void *, int);
@@ -118,7 +118,7 @@ int loadMemCardSaveData(void)
   void (*callback)(int);
   size = getMemCardSaveImageSize();
   payloadSize = size - 0x20D0;
-  allocation = (unsigned char *) fn_801284E8(messages + 0x40, size);
+  allocation = (unsigned char *) taggedMemAlloc(messages + 0x40, size);
   memset(allocation, 0, 0x20D0);
   memset(allocation + 0x20D0, 0, payloadSize);
   flags[0] = 0; flags[1] = 0; flags[2] = 0; flags[3] = 0; flags[4] = 0;
@@ -278,7 +278,7 @@ void *writeMemCardSaveImage(void) {
     unsigned int entrySize;
     void (*entryCallback)(int);
     void *writeResult;
-    saveImage = (unsigned char *)fn_801284E8(lbl_8034D6B8, imageSize);
+    saveImage = (unsigned char *)taggedMemAlloc(lbl_8034D6B8, imageSize);
     memset(saveImage, 0, 0x20D0);
     *(unsigned int *)(saveImage + 0x2040) = 0x4D435348; /* 'MCSH' */
     *(unsigned int *)(saveImage + 0x2044) = 4;

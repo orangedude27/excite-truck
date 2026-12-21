@@ -417,7 +417,7 @@ void Spu_Init(void) {
     extern char lbl_8055FFA5;
     extern void selectHeapRing(void);
     extern void setHeapPendingSize(int);
-    extern int fn_801284E8(char *, int);
+    extern int taggedMemAlloc(char *, int);
     extern void *operatorNewArray(void *, char *);
     extern void DCInvalidateRange(void *, unsigned int);
     extern void TRKPostEvent(int);
@@ -445,7 +445,7 @@ void Spu_Init(void) {
     gAramSize = SPU_ARAM_SIZE;
     selectHeapRing();
     /* the whole of ARAM, held under the name "aram_buf" */
-    aram = fn_801284E8(sAramBufName, gAramSize);
+    aram = taggedMemAlloc(sAramBufName, gAramSize);
     gMixBuffer = (void *)aram;
     gAramBase = aram;
     gAramPos = aram;

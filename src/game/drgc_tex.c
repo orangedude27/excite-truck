@@ -44,7 +44,7 @@ extern void *drAllocTexSlot(void *queue);
 extern char lbl_8034C4F8[];
 extern char lbl_8034C528[];
 extern void selectHeapRing(void);
-extern void *fn_801284E8(void *, int);
+extern void *taggedMemAlloc(void *, int);
 extern char lbl_8034C4DC[];
 extern char lbl_8034C4E8[];
 extern void setHeapPendingSize(int);
@@ -446,12 +446,13 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   char *buf;
   char *name = (char *) arg1;
   format = -1;
-  if ((*((u32 *) obj) == 0x47) || (*((u32 *) obj) == 3))
+  type = *((u32 *) obj);
+  if ((type == 0x47) || (type == 3))
   {
     format = 6;
   }
   else
-    if ((*((u32 *) obj) == 0x45) || (*((u32 *) obj) == 2))
+    if ((type == 0x45) || (type == 2))
   {
     format = 4;
   }
@@ -509,7 +510,7 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   {
     selectHeapRing();
     setHeapPendingSize(0x80);
-    buf = (char *) fn_801284E8(lbl_8034C528, (int) size);
+    buf = (char *) taggedMemAlloc(lbl_8034C528, (int) size);
     *((char **) (((char *) texture) + 0xE8)) = buf;
   }
   else
@@ -821,7 +822,7 @@ copied_name:
         GXInitTexObjLOD((char *)texture + 0x24, 5, 1, lbl_80565018,
                         (float)(*(int *)((char *)arg0 + 0x20) - 1), lbl_8056501C, 1, 1, 0);
     }
-    GXInvalidateTexAll();
+    do { GXInvalidateTexAll(); } while (0);
     drApplyTexDescState(texture, arg0);
     return texture;
 }

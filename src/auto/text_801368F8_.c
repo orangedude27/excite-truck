@@ -74,7 +74,7 @@ extern void *getDeitySlotThunk(s32);
 extern const char lbl_8032BE98[];   /* allocation tag: "proxer delta." */
 extern const char lbl_8032BEA8[];   /* allocation tag: "proxer tab" */
 extern void *operatorNewArray(s32 size, const char *tag);
-extern void *fn_801284E8(const char *tag, s32 size);
+extern void *taggedMemAlloc(const char *tag, s32 size);
 extern s32 constructNewArray();
 extern void *memset(void *, s32, s32);
 extern float getPathProgress(void);
@@ -104,7 +104,7 @@ extern void constructProxPair(void *);
     rowSize = rowStride * 4 + 0x18;
     proxer->rowStride = rowSize;
     tableSize = carCount * rowSize;
-    rows = (ProxRow *)fn_801284E8(lbl_8032BEA8, tableSize);
+    rows = (ProxRow *)taggedMemAlloc(lbl_8032BEA8, tableSize);
     proxer->rows = rows;
     if (rows != 0 && proxer->pairs != 0) {
         memset(rows, 0, tableSize);

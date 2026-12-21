@@ -203,14 +203,14 @@ void fn_80253258(void)
     extern void resetUiCarObject(void *);
     extern float getActiveTimeSeconds(void);
     extern int fn_801F0008(void);
-    extern int fn_801284E8(char *, int);
+    extern int taggedMemAlloc(char *, int);
     extern char gStringPool[], lbl_803447CC[];
     resetUiCarObject(obj);
     *(float *)((u8 *)obj + 4) = getActiveTimeSeconds();
     *(s32 *)((u8 *)obj + 0xC) = 0;
     *(s32 *)((u8 *)obj + 8) = 0;
-    *(s32 *)((u8 *)obj + 0x20) = fn_801284E8(gStringPool, fn_801F0008());
-    *(s32 *)((u8 *)obj + 0x24) = fn_801284E8(lbl_803447CC, fn_801F0008());
+    *(s32 *)((u8 *)obj + 0x20) = taggedMemAlloc(gStringPool, fn_801F0008());
+    *(s32 *)((u8 *)obj + 0x24) = taggedMemAlloc(lbl_803447CC, fn_801F0008());
     return obj;
 }
 
