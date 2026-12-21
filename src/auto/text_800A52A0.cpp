@@ -953,7 +953,7 @@ extern "C" s32 acquireResourceSlot(void *, s32 *);
 }
 
 /* Wrapper: forward a resource handle to releaseResourceSlot, which validates and releases its slot; nonzero means failure. */
-extern "C" s32 releaseResourceSlotThunk(s32 handle) {
+/* Forward a resource handle to releaseResourceSlot, which validates and releases the slot; nonzero means failure. */ extern "C" s32 releaseResourceSlotThunk(s32 handle) {
     return releaseResourceSlot((void *)handle);
 }
 /* Register a handle for loader with the given parameter, store it through outHandle, and return the status code. */
