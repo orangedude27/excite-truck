@@ -38,7 +38,7 @@ void createCarelemgrSecond(void) {
 extern float sEngineZero;
 void initCarEngineSound();
 /* Tail-call trampoline into initCarEngineSound. */
-void initCarEngineSoundThunk(void) {
+/* Tail-call trampoline into initCarEngineSound. */ void initCarEngineSoundThunk(void) {
     initCarEngineSound();
 }
 
