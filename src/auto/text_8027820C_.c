@@ -124,7 +124,7 @@ void endCscriptMovieRecording(void) {
 #pragma scheduling on
 /* Returns cscriptRecording (sRecording): nonzero while replay keyframes are being
  * captured. */
-char fn_80278358(void) {
+char isCscriptRecordingActive(void) {
     return cscriptRecording;
 }
 
@@ -225,9 +225,10 @@ void fn_8027847C(void *arg0) {
             Abend_Log(base+0x90);
         }
         if (*(unsigned char *)&moviePlayingBack && gFrameCount!=lbl_8055F5C4) {
+            register int start = playStartTick;
             lbl_8055F5C4=gFrameCount;
-            frame=gFrameCount-playStartTick;
-            if (!(frame<0 || frame>playEndTick-playStartTick || playStartTick>playEndTick || frame%2!=0)) {
+            frame=gFrameCount-start;
+            if (frame>=0 && frame<=playEndTick-start && start<=playEndTick && frame%2==0) {
                 Abend_Log(base+0xa8,frame);
                 boundedSprintf(buffer,256,base+0xd0,sPendingMovieName,frame/2);
                 gxSetTileGrid(2,2,1);

@@ -136,7 +136,7 @@ extern float lbl_805601E0;
 extern float lbl_805601E4;
 extern void beginCscriptMovieRecording(void);
 extern void endCscriptMovieRecording(void);
-extern int fn_80278358(void);
+extern int isCscriptRecordingActive(void);
 extern void queueMoviePlayback(char *);
 extern void resetMoviePlaybackState(void);
 extern void fn_8027888C(int);
@@ -611,17 +611,17 @@ void fn_80008F98(void)
       var_f24 = (var_f29 * ((float) sScreenHeight)) - var_f30;
       drawUITextf(-1, 10, lbl_805589F0, lbl_805601B8, var_f25, var_f24, var_f1);
       var_f24 += var_f31;
-      if (fn_80278358() != 0)
+      if (isCscriptRecordingActive() != 0)
       {
         drawUITextf((int) 0xFFFF0000, 10, lbl_805589F8, lbl_805601B8, var_f25, var_f24);
       }
       var_f24 += var_f31;
-      if (fn_80278358() == 0)
+      if (isCscriptRecordingActive() == 0)
       {
         drawUITextf((int) 0xFF8040FF, 10, p27 + 0x1C0, lbl_805601B8, var_f25, var_f24, spC);
       }
       var_f24 += var_f31;
-      if (fn_80278358() == 0)
+      if (isCscriptRecordingActive() == 0)
       {
         drawUITextf((int) 0xFF4080FF, 10, p27 + 0x1CC, lbl_805601B8, var_f25, var_f24, sp8);
       }
