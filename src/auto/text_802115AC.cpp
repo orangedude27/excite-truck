@@ -3175,7 +3175,7 @@ extern "C" void timedUiGroupDefaultSlot48(void *controller) {
  * 1.5 s expiry tick (slot 0x1C) and the still-running test (slot 0x58), so
  * none of the three vtables overrides this slot and the default does
  * nothing. */
-extern "C" void fn_80215CDC(void *controller) {
+extern "C" void timedUiGroupSlot4CStub(void *controller) {
 
 }
 
