@@ -369,8 +369,8 @@ extern "C" void clearSeqSoundHandleBackref(void* sound) {
     clearSoundBackref(*(s32*)((u8*)sound + 0x1E0));
 }
 
+/* Address adjuster: return the pointer to the member/subobject at offset 0xD8 of the sound object. */
 extern "C" s32 getSeqSoundSubobjectAtD8(s32 base) {
-    /* Return the address of the member/subobject at offset 0xD8 within the sound object `base`. */
     return base + 0xD8;
 }
 
