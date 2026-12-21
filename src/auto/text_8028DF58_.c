@@ -2119,7 +2119,7 @@ void clearEffectStateFlag(void *object) {
 
 /* Read the object's boolean flag at offset 0x11C (set by setEffectStateFlag, cleared by
  * clearEffectStateFlag; the value next to it at +0x118 is read by fn_802916F8). */
-unsigned char getEffectStateFlag(void *object) {
+/* Read the object's boolean state flag at offset 0x11C (set by setEffectStateFlag, cleared by clearEffectStateFlag). */ unsigned char getEffectStateFlag(void *object) {
     return *((unsigned char *)object + 0x11C);
 }
 
