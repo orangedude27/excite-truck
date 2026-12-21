@@ -878,7 +878,7 @@ extern "C" void widgetPreDrawHook(void) {
  * widget class claims no message, so it always answers 0 ("not handled");
  * derived widgets' handlers call it as the fallback for every key they do not
  * use themselves (see cursorIconOnMessage, soundListOnMessage and the text field's handler). */
-extern "C" s32 baseWidgetOnMessage(void *widget, s32 message) { return 0; }
+/* Base widget message handler (sUiWidgetVtable slot 0x64): the base class claims no message, so it always answers 0 ("not handled"); derived handlers call it as their fallback. */ extern "C" s32 baseWidgetOnMessage(void *widget, s32 message) { return 0; }
 extern "C" int memcmp(const void *, const void *, size_t);
 extern "C" void *memcpy(void *, const void *, size_t);
 #pragma use_lmw_stmw off
