@@ -495,7 +495,7 @@ int fn_8020921C(void) {
  * SoundCreateNullSource).  Slot +0x20 is the mixer's per-frame tick -- the voice backend
  * implements it as VoiceMixerDevice_Update, which walks its sound list and updates every
  * playing sound.  The null backend has no sounds and no hardware to act on, so
- * this method does nothing; fn_8020927C is the same no-op for slot +0x24
+ * this method does nothing; nullMixerDeviceNoopSlot24 is the same no-op for slot +0x24
  * (the voice backend's shutdown/release-all, endVoiceMixer). */
 /* Null Mixer's slot +0x20 method (the mixer per-frame tick): no sounds, no hardware, so it does nothing. */ void nullMixerDeviceNoopSlot20(void) {
 	return;
@@ -505,7 +505,7 @@ int fn_8020921C(void) {
  * The voice backend's slot +0x24 (endVoiceMixer) reports every sound still left in
  * its 512-entry sound list at shutdown and frees that list; the null backend
  * allocates no list and has no hardware to stop, so there is nothing to release. */
-void fn_8020927C(void) {
+void nullMixerDeviceNoopSlot24(void) {
 
 }
 
