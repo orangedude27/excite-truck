@@ -1722,11 +1722,9 @@ int FileOpenSecondary(unsigned char *);
 #undef tileModeFlag
 }
 
-/* GX render-enable flag: cleared just before the end-of-frame flush (endFrameFlush) and set again after. */
+/* Sets the GX render-enable flag that renderGameFrame clears just before the end-of-frame flush and restores after. */
 void setRenderEnabled(unsigned char enabled) {
-#define renderEnabled gRenderEnabled
-    renderEnabled = enabled;
-#undef renderEnabled
+    gRenderEnabled = enabled;
 }
 
 /* Map the app's cull-mode selector (1 front, 2 back, 0 or other none) to a GX cull mode and apply it via GXSetCullMode. */
