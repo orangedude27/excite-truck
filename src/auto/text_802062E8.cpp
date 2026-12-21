@@ -89,7 +89,7 @@ extern "C" float PSVECMag(void*);
 
 /* How many entries the sound-group table below is searched through; the scene
  * setup hands it its object count (setSoundGroupCount). */
-extern void *gSoundGroupCount;
+extern long gSoundGroupCount;
 extern "C" void shutdownMusic(void);
 extern "C" void shutdownMixer(int);
 extern unsigned char lbl_8055ED84;
@@ -178,9 +178,9 @@ extern "C" void pauseSoundManager(void) {
     ((struct SoundManagerFlags *)gSoundManager)->paused = 0;
 }
 
-extern "C" void setSoundGroupCount(void *soundGroupCount) {
-    /* Set the number of scene sound-group table entries searched by Sound3D_setAuxGroup (carried as a pointer value). */
-    gSoundGroupCount = soundGroupCount;
+extern "C" void setSoundGroupCount(long entryCount) {
+    /* Set the number of scene sound-group table entries searched by Sound3D_setAuxGroup. */
+    gSoundGroupCount = entryCount;
 }
 
 extern "C" void setSoundGroupTableEntry(long, long);
