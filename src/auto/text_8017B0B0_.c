@@ -1220,7 +1220,7 @@ void fn_8017D358(void) {
 }
 
 /* Vtable query stub: always answers 1 (true/enabled) in this build. */
-unsigned int alwaysEnabledQueryStub(void) {
+/* Vtable query stub that always answers 1 (enabled/true) in this build. */ unsigned int alwaysEnabledQueryStub(void) {
     return 1;
 }
 
