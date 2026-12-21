@@ -1615,7 +1615,7 @@ extern void fn_802C10C8(void);
 void fn_802B05D8(void) { fn_802C10C8(); }
 
 /* Get the "water_layer" handle from game config (gWaterLayerMode, -1 if none). */
-void* getWaterLayerMode(void) {
+/* Return the water-layer handle stored in gWaterLayerMode. */ void* getWaterLayerMode(void) {
     return gWaterLayerMode;
 }
 
