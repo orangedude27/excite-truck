@@ -1,4 +1,4 @@
-extern unsigned char lbl_80313E90[];
+extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char lbl_803935C8[];
 extern unsigned char lbl_803C3AF0[];
 extern unsigned char lbl_803C0A50[];

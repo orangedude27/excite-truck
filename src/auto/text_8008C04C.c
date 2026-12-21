@@ -1,4 +1,4 @@
-extern unsigned char lbl_80313E90[];
+extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char lbl_803935C8[];
 extern unsigned char lbl_803C3AF0[];
 extern unsigned char lbl_803C0A50[];
@@ -29328,11 +29328,11 @@ u8 WUDGetLinkNumber(void) {
 
 void fn_8006CAA8(u32 event, u8 *data) {
     u8 *base = wudCB;
-    u8 *strings = lbl_80313E90;
+    u8 *strings = btaHhEnableEvtLogStr;
     u8 *pInfo;
     switch (event) {
     case 0:
-        debugPrint((char *)lbl_80313E90);
+        debugPrint((char *)btaHhEnableEvtLogStr);
         *(u32 *)(base + 0x6C0) |= 1;
         break;
     case 1:
