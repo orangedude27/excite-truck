@@ -123,11 +123,6 @@ extern "C" void* initRemoteSpeaker(void*);
 extern u8 lbl_804127A8[];
 extern u8 lbl_8055DE40;
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-extern "C" void* OSGetAlarmUserData(void*);
-extern "C" void* initRemoteSpeaker(void*);
-extern u8 lbl_804127A8[];
-extern u8 lbl_8055DE40;
-extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 
 namespace nw4hbm { namespace snd {
 class MemorySoundArchive {
