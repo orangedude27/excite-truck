@@ -1263,7 +1263,7 @@ struct TreeGroup {
     int *list;
     struct TreePoint *point;
     BeginCpuLighting();
-    if (isDebugDrawEnabled() != 0) {
+    if (debugDrawEnabledFlag() != 0) {
         float one = kOne;
         float minWeight = kZero;
         float falloff;
