@@ -188,8 +188,8 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8(voi
 /* Detach this stream sound from its SoundHandle: pass the handle stored at
  * +0x5F4 to SoundHandle::DetachSound (detachSoundHandle), which clears the handle
  * and the sound's back-reference to it. */
-extern "C" void detachStrmSoundTempSpecialHandle(void* sound) {
-    detachSoundHandle(*(void**)((u8*)sound + 0x5F4));
+/* StrmSound vtable slot 0x54 DetachTempSpecialHandle: detaches mTempSpecialHandle (+0x5F4) from its SoundHandle. */ extern "C" void detachStrmSoundTempSpecialHandle(void* strmSound) {
+    detachSoundHandle(*(void**)((u8*)strmSound + 0x5F4));
 }
 
 /* Return the address of the embedded StrmPlayer (at +0xD8 of the StrmSound object). */
