@@ -86,7 +86,7 @@ done:
 /* Wrapper around the car-class registry lookup by class type (findCarClassEntryByType):
  * the class type arrives in r3 and the matching 12-byte entry pointer leaves
  * in r3, so this is a plain tail call. */
-void *getCarClassEntry(int classType) {
+/* Tail-call wrapper: looks up the car-class registry entry for classType via findCarClassEntryByType. */ void *getCarClassEntry(int classType) {
     return findCarClassEntryByType(classType);
 }
 
