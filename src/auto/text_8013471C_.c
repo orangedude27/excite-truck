@@ -4,7 +4,7 @@ extern void *operatorNew(u32, const void *);
 extern f32 aiRateScale;
 extern void *aiCarInfoSlots[]; // 8 "AI::AICarInfo" slots: { s32 carIndex; u8 needsReset; }, built by fn_8013477C
 extern void *currentProxer;   // global "Proxer" object (createProxer/buildProxerTable): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
-extern f32 lbl_80561304;
+extern f32 BASE_AI_LIST_LENGTH;
 extern void *aiCarCount;
 extern f32 lbl_80560108, lbl_8056010C;
 extern f64 lbl_80561308, lbl_80561310;
@@ -451,7 +451,7 @@ f32 getAiBaseDistance(void) {
 /* Number of AI cars in the fn_8013477C table (aiCarInfoSlots); kept in sync by fn_8013477C. */
 #define AI_CAR_COUNT ((s32)aiCarCount)
 /* Layout steps of calcFallbackAiListLength / getBaseAiListLength; every one of them holds 4.0f in this build. */
-#define LAYOUT_BASE  lbl_80561304 /* the list's own share */
+#define LAYOUT_BASE  BASE_AI_LIST_LENGTH /* the list's own share */
 #define LAYOUT_EXTRA lbl_80560108 /* per unit answered by getExtraAiLayoutUnits */
 #define LAYOUT_PAIR  lbl_8056010C /* per pair of AI cars */
 
@@ -495,7 +495,7 @@ extern f32 getAiListLength(void);
 extern void *aiCarCount;
 extern f32 lbl_80560108;
 extern f32 lbl_8056010C;
-extern f32 lbl_80561304;
+extern f32 BASE_AI_LIST_LENGTH;
 extern f64 lbl_80561308;
 extern f64 lbl_80561310;
 #pragma push
