@@ -3536,7 +3536,7 @@ extern f32 defaultSubTaskValue(void);
 }
 
 /* Empty stub. */
-void fn_80165248(void) {
+void levelSelectMenuNoopSlot0x40(void) {
 
 }
 
