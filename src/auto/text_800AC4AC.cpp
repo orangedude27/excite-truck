@@ -400,7 +400,7 @@ extern "C" s16 cp932UnicodeCharWidth(s32);
 extern "C" s32 fn_800B72E4(void);
 extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
-extern "C" void fn_800B0748(void);
+extern "C" void initVfFileSystemThunk(void);
 extern "C" void fn_800B78EC(void);
 extern "C" void fn_800B78F0(void);
 extern "C" s32 getCurrentTaskId(s32 *);
@@ -4304,12 +4304,12 @@ fetch:
     return 0;
 }
 
-extern "C" void fn_800B0748(void);
+extern "C" void initVfFileSystemThunk(void);
 /* Tail-call thunk into the VF file-system/CP932 code-page manager startup
  * initializeVfFileSystem: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
-void fn_800B0748(void) {
+void initVfFileSystemThunk(void) {
     ((void (*)(void))initializeVfFileSystem)();
 }
 

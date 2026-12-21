@@ -400,7 +400,7 @@ extern "C" s16 cp932UnicodeCharWidth(s32);
 extern "C" s32 fn_800B72E4(void);
 extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
-extern "C" void fn_800B0748(void);
+extern "C" void initVfFileSystemThunk(void);
 extern "C" void fn_800B78EC(void);
 extern "C" void fn_800B78F0(void);
 extern "C" s32 getCurrentTaskId(s32 *);
@@ -1874,8 +1874,8 @@ extern "C" s32 VFiPFFAT_SetEntry32Page(void *volume, u32 cluster, u32 entryValue
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *volume, s32 cluster, u32 *outEntry, void *page);
 
 
-extern "C" void fn_800B0748(void);
-extern void fn_800B0748(void);
+extern "C" void initVfFileSystemThunk(void);
+extern void initVfFileSystemThunk(void);
 
 
 extern "C" s32 VFiPFFILE_ReadWholeSectors(void *cursor, s32 dest, u32 length, u32 *bytesReadOut);
@@ -2805,9 +2805,9 @@ extern "C" void vfFindNextFileHandler(OSAlarm *alarm, OSContext *ctx) {
 
 #pragma dont_inline on
 /* VF init step from initVfSystem: runs the VFiP DSP-table setup, invokes the completion hook on success, and folds the status into a 0/-1 mask. */ extern "C" s32 initVfiP(s32 flags, s32 callback) {
-    /* VFiP init wrapper: flags/callback reach the DSP-table setup through the fn_800B0748 tail call;
+    /* VFiP init wrapper: flags/callback reach the DSP-table setup through the initVfFileSystemThunk tail call;
        on success run the completion hook, then normalize the status to a mask. */
-    s32 status = ((s32 (*)(void))fn_800B0748)();
+    s32 status = ((s32 (*)(void))initVfFileSystemThunk)();
     if (status == 0) {
         fn_800B78EC();
     }
