@@ -3148,7 +3148,7 @@ extern "C" void timedUiGroupSlot38Stub(void) {
 
 }
 
-extern "C" void fn_80215CD0(void) {
+extern "C" void timedUiGroupSlot40Stub(void) {
     /* Empty no-op: an unoverridden default vtable method with no behaviour. */
 }
 
