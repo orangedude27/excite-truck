@@ -57,7 +57,7 @@ extern "C" static inline void *callGetCamera(void *manager) {
 
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_80271624(int, void *);
+extern void updateCameraFromRegionGroup(int, void *);
 extern int stricmp(const char *, const char *);
 extern char *camTypeNames[];
 #define sCamTypeNames camTypeNames
@@ -716,7 +716,7 @@ extern "C" void transformPoint(void *, float *, void *);
 extern "C" void mat33Mul(void *, float *, void *);
 extern "C" float PSVECDotProduct(const float *, const float *);
 struct W12 { int w[12]; };
-extern "C" void fn_80271624(int mode, void *arg1)
+extern "C" void updateCameraFromRegionGroup(int mode, void *arg1)
 {
   void *s;
   struct Ent
@@ -1839,7 +1839,7 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
     loadCameraValTables();
 }
 extern int lbl_8055F54C;
-/* The CamType the last camera update applied: fn_80271624 compares it with the camera
+/* The CamType the last camera update applied: updateCameraFromRegionGroup compares it with the camera
  * entry's mode and re-applies the camera setup when it differs, then stores it back.
  * Writing CAM_TYPE_COUNT (out of range of every real mode) invalidates the cache. */
 #define sLastCamType lbl_8055F54C
@@ -1888,9 +1888,9 @@ clear:
     gRegionGate = 0;
 }
 
-/* Tail-call wrapper: forwards the mode and object to the camera/event update fn_80271624. */
+/* Tail-call wrapper: forwards the mode and object to the camera/event update updateCameraFromRegionGroup. */
 void fn_80273490(int mode, void *obj) {
-    fn_80271624(mode, obj);
+    updateCameraFromRegionGroup(mode, obj);
 }
 
 #pragma dont_inline on
