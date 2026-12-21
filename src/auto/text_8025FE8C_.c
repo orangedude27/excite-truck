@@ -532,7 +532,7 @@ extern void setDbgMenuObjectItem(void *, s32, s32);
 extern void initDbgValueMenuItem(void *, s32, s32, s32);
 extern void setDbgMenuCallbackItem(void *, s32);
 extern void addDebugMenuItemCallback(void *, s32);
-extern void fn_80261AE8(s32 *, s32);
+extern void storeS32Value(s32 *, s32);
 extern void fn_80261AF0(s32 *, s32);
 extern void Selector_buildWidgetLists(s32 *);
 extern void initInlineBufferList3(void *);
@@ -620,7 +620,7 @@ extern "C" void fn_80260954(s32 arg0) {
               }
           }
       
-          fn_80261AE8(&sp8, frame.header[4]);
+          storeS32Value(&sp8, frame.header[4]);
           addDebugMenuItemCallback(&frame.objects[0], (s32)selectorHideAllWindowGroups);
           setDbgMenuCallbackItem(&frame.objects[1], (s32)selectChallengeOption);
       
@@ -1313,7 +1313,7 @@ extern u8 lbl_8055C420;
 #pragma pop
 
 /* Store `value` into the s32 pointed to by `dst`. */
-void fn_80261AE8(s32 *dst, s32 value) { *dst = value; }
+void storeS32Value(s32 *dst, s32 value) { *dst = value; }
 
 #pragma cplusplus on
 extern "C" void fn_80261AF0(s32 *arg0, s32 arg1)
