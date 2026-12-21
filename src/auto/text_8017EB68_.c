@@ -2044,9 +2044,9 @@ int getAirliftFlag(void *driver) {
     return ((struct Di718 *)driver)->flag68;
 }
 
-/* Return the unsigned control-flag byte at offset 0x5A of this object. */
-int getDriverReverseFlag(void *object) {
-    return ((struct Di718 *)object)->flag5A;
+/* Return this driver's reverse flag (Di718 offset 0x5A). */
+int getDriverReverseFlag(void *driver) {
+    return ((struct Di718 *)driver)->flag5A;
 }
 
 /* Return the driver interface's "help" control flag (offset 0x5B). */
