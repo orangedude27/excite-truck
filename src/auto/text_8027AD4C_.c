@@ -84,7 +84,7 @@ extern char gEventPathGroups[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
+extern "C" unsigned char loadEventGoalEntry(char *a0, void *arg1) {
 #pragma scheduling 603
 #pragma pool_data on
     static char s0[] = "event_goal";
@@ -180,14 +180,14 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma pop
-/* Return the "event_goal" entry's +0x11 flag, which fn_8027AD4C filled from the
+/* Return the "event_goal" entry's +0x11 flag, which loadEventGoalEntry filled from the
  * contest name via dispatchContestEventByName (the event-path query result). */
 unsigned char fn_8027AF84(void *entry) {
     return *((unsigned char *)entry + 0x11);
 }
 
 #pragma dont_inline on
-/* Return the event_goal object's +0x10 byte, which fn_8027AD4C filled from the
+/* Return the event_goal object's +0x10 byte, which loadEventGoalEntry filled from the
  * contest name via isContestGradeRequirementMet: whether the contest's save record has reached
  * its passing grade. */
 unsigned char fn_8027AF8C(void *eventGoal) { return *((unsigned char *)eventGoal + 0x10); }
@@ -246,7 +246,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
                 long n = *(volatile long *)(a0 + 0x1C);
                 char *list = *(char **)(a0 + 0x18);
                 *(volatile long *)(a0 + 0x1C) = 1 + n;
-                if (((long (*)(char *, void *))fn_8027AD4C)(list + n * 0x3C, obj) == 0) {
+                if (((long (*)(char *, void *))loadEventGoalEntry)(list + n * 0x3C, obj) == 0) {
                     register long idx = *(volatile long *)(a0 + 0x1C) - 1;
                     if (idx >= 0) {
                         long cnt = *(volatile long *)(a0 + 0x1C);
@@ -305,7 +305,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
 #pragma cplusplus reset
 #pragma pop
 
-/* Return the event_goal object's +0x12 byte, which fn_8027AD4C filled from the
+/* Return the event_goal object's +0x12 byte, which loadEventGoalEntry filled from the
  * contest name via hasContestRecord (the event-path / grade-derived flag). */
 unsigned char fn_8027B280(void *goal) {
     return *((unsigned char *)goal + 0x12);
@@ -1772,9 +1772,9 @@ long isContestGradeRequirementMet(long contestName) {
 
 /* EventPath query for a contest name: looks the contest up in the manager's contest-event
  * array and asks the handler for its event-path type (0 = career, 1 = challenge) whether
- * the contest has a save record whose grade is still zero.  fn_8027AD4C stores the answer
+ * the contest has a save record whose grade is still zero.  loadEventGoalEntry stores the answer
  * at +0x12 of the "event_goal" object it is reading. */
-/* EventPath query for a contest name: looks the contest up in the manager's contest-event array and asks the career/challenge handler (hasCareerContestRecord / hasChallengeContestRecord) whether it has a save record whose grade is still zero; fn_8027AD4C stores the answer at +0x12 of the "event_goal" object. */ long hasContestRecord(long contestName) {
+/* EventPath query for a contest name: looks the contest up in the manager's contest-event array and asks the career/challenge handler (hasCareerContestRecord / hasChallengeContestRecord) whether it has a save record whose grade is still zero; loadEventGoalEntry stores the answer at +0x12 of the "event_goal" object. */ long hasContestRecord(long contestName) {
     struct ContestEvent *event = (struct ContestEvent *)findContestEvent(gEventPathOracle, contestName);
     long pathType = event->eventId;
     switch (pathType) {
@@ -1794,7 +1794,7 @@ long isContestGradeRequirementMet(long contestName) {
  * current context (stageIndex -1), then follows that grade's info record
  * through the contest slot's stage-props object (virtual slot 21).  Returns
  * the first non-negative grade value (0..4) from the record, or 0 when the
- * record holds none.  fn_8027AD4C stores the answer at +0x2C of the
+ * record holds none.  loadEventGoalEntry stores the answer at +0x2C of the
  * "event_goal" object it is reading. */
 extern "C" long getContestGrade(long contestName) {
     long *entry = findContestEvent(gEventPathOracle, contestName);
@@ -1823,7 +1823,7 @@ extern "C" long getContestGrade(long contestName) {
  * record before it and runs that path's goal check (isCareerPathCleared) on it -- a first
  * bracket of a path has nothing to clear -- while the challenge handler
  * (challengeBracketReachedHandler) is always reached, its brackets being open from the start.
- * fn_8027AD4C stores the answer at +0x1F1 of the "event_path" object it is reading,
+ * loadEventGoalEntry stores the answer at +0x1F1 of the "event_path" object it is reading,
  * next to the "every goal cleared" answer of isEventPathBracketCleared; an unknown type is
  * reported and counted as reached.  The record pointer is still in r3 when the
  * handler is called, which is why the call is written as taking no argument. */
