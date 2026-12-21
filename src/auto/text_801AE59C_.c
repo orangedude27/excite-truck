@@ -4,7 +4,7 @@
 typedef signed long s32;
 
 /* Default stub accessor: always reports zero. */
-s32 fn_801AE59C(void) {
+s32 zeroResultHook(void) {
     return 0;
 }
 
