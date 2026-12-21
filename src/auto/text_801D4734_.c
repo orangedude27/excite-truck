@@ -3796,7 +3796,7 @@ struct SurfaceChangeAse {
 
 /* State getter of a SurfaceChange_ASE action: 1 = idle, 2 = running
  * (startSurfaceChangeAse starts it, clearSurfaceChangeOverrides resets it, updateSurfaceChangeAse steps it while 2). */
-int getSurfaceChangeAseState(struct SurfaceChangeAse *action) {
+/* State getter of a SurfaceChange_ASE action: 1 = idle, 2 = running. */ int getSurfaceChangeAseState(struct SurfaceChangeAse *action) {
     return action->state;
 }
 
