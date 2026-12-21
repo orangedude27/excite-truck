@@ -53,7 +53,7 @@ extern void *lbl_8055F19C;
 extern void *lbl_8055F190;
 extern void applyControlDefaults(void *, int, int);
 extern void refreshControlBindings(void *);
-  extern void *lbl_8055F18C;
+  extern void *gControlScheme;
   extern s32 resetControlDefaults(void);
   extern char gDefaultControls[];
   extern s32 stricmp(const char *, const char *);
@@ -142,7 +142,7 @@ void fn_8023D4B8(int arg0) {
     uiTableDestroy(ctx, 0);
 }
 void* getControlScheme(void) {
-#define controlScheme lbl_8055F18C
+#define controlScheme gControlScheme
     /* RealName: GetControlScheme - return the currently selected control scheme (0..3). */
     return controlScheme;
 #undef controlScheme
@@ -156,9 +156,9 @@ extern unsigned long __AXGetStackHead_80137CFC(long);
 extern char gControlOptions[0x400];
 extern long gSavedStackHeadCount;
 extern long gSavedStackHeads[];
-/* Set the currently selected control scheme (0..3), stored in lbl_8055F18C. */
+/* Set the currently selected control scheme (0..3), stored in gControlScheme. */
 void setControlScheme(long scheme) {
-    lbl_8055F18C = (void *)scheme;
+    gControlScheme = (void *)scheme;
 }
 
 #pragma use_lmw_stmw off
