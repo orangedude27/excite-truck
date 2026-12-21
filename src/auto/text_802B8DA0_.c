@@ -19,7 +19,7 @@ void *destroyRenderEntryRecord(void *, s32);
 void insertRoadObjectIntoGrid(void *, s32, s32, s32);
 float ceilFloat(float);
 void *findGridCell(s32, s32, s32);
-void fn_802B9960(void);
+void identityGridNodeSelector(void);
 void identityNodeSelector(void);
 int alwaysAcceptRecordFilter(void);
 void freeStoredBufferAndClear(void *);
@@ -442,7 +442,7 @@ void fn_802B9108(short arg0) {
             {
                 void *node = *(void **)((char *)entry + 0xC);
                 while (node != 0) {
-                    void *pp = ((void *(*)(void *))fn_802B9960)(node);
+                    void *pp = ((void *(*)(void *))identityGridNodeSelector)(node);
                     if (frame.sz == (s16)gridCellSizeForCoord(getRoadObjectGridX(pp))) {
                         s16 y = (s16)getRoadObjectGridY(pp);
                         insertRoadObjectIntoGrid(&frame.sz, (s32)node, getRoadObjectGridX(pp), y);
@@ -658,7 +658,7 @@ short getRoadObjectGridX(void *roadObject) {
     return (short)((int *)roadObject)[5];
 }
 
-void fn_802B9960(void) {
+void identityGridNodeSelector(void) {
     /* No-op overridable hook: returns without touching any register. */
 }
 
