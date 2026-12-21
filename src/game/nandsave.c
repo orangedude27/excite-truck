@@ -362,7 +362,7 @@ void NandSaveShutdown(void) {
 
 extern void *gActiveNandSaveInterface;
 /* Set the active NAND-save interface object pointer (gNandSaveInterface); 0 clears it. */
-void setActiveSaveInterface(void* saveInterface) {
+/* Set the active NAND-save interface object pointer (gActiveNandSaveInterface); 0 clears it. */ void setActiveSaveInterface(void* saveInterface) {
     gActiveNandSaveInterface = saveInterface;
 }
 
