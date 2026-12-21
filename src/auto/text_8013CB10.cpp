@@ -4761,7 +4761,7 @@ extern "C" s32 unimplementedZoneStubFalse(void) { return 0; }
 /* Empty virtual slot closing the zone system's run of unimplemented callbacks
  * (zoneMasterSlot14Noop..zoneNoopCallbackStub7); the next stub, alwaysTrueZoneStub, always returns 1.
  * Calling it does nothing; it compiles to a bare 'blr'. */
-extern "C" void zoneNoopCallbackStub7(void) {
+/* Empty no-op callback closing the ZoneMaster unimplemented-callback run (next stub alwaysTrueZoneStub returns 1); compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub7(void) {
 }
 
 /* Zone-system vtable callback stub (run zoneMasterSlot14Noop..alwaysTrueZoneStub): always reports one (true). */
