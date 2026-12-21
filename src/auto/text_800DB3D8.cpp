@@ -3694,7 +3694,7 @@ extern "C" u8 GetColorElement__Q36nw4hbm3lyt4PaneCFUl(void* self, u32 index) {
  * set one of this pane's animation-target colour elements. An out-of-range
  * index trips the assert; the last element (index 0x10) is the pane's own
  * byte at +0xCD, and indices 0..0xF are delegated to the subclass hook in
- * vtable slot 0x38 (the base Pane hook fn_800DB960 stores nothing). */
+ * vtable slot 0x38 (the base Pane hook SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc stores nothing). */
 extern "C" void SetColorElement__Q36nw4hbm3lyt4PaneFUlUc(void* self, u32 index, u8 color) {
     extern const char lbl_8031FF90[]; /* "lyt_pane.cpp" */
     extern const char lbl_80320090[]; /* "NW4HBM:Failed assertion idx < ANIMTARGET_PANE_COLOR_MAX" */
@@ -3721,7 +3721,7 @@ extern "C" void SetColorElement__Q36nw4hbm3lyt4PaneFUlUc(void* self, u32 index, 
 /* Return 0xFF, the default/invalid sentinel used by nw4hbm::lyt panes (color-element indices are 0..0x10). */
 /* Return the 0xFF not-found sentinel used by nw4hbm::lyt pane color-element lookups (valid indices are 0..0x10). */ extern "C" s32 getNotFoundSentinel(void) { return 0xFF; }
 
-extern "C" void fn_800DB960(void) {
+extern "C" void SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc(void) {
     /* Base nw4hbm::lyt::Pane virtual color-element setter (vtable slot 12, the
      * target of SetColorElement()'s call for indices 0..0xF): the base class
      * stores nothing, so this override does nothing. Subclasses override it. */
