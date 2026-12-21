@@ -28,7 +28,7 @@ extern s32 sScreenWidth, sScreenHeight;
 extern void updateActiveUiWidgets(void);
 extern void UiMenu_RenderChildren(void *);
 extern void initDefaultViewMatrix(void *);
-extern void fn_8023108C(s32);
+extern void setUiAnimEnabled(s32);
 extern void DrawList_loadMatrix(void *);
 extern void setSavedFadeColor(u32);
 extern void DrawList_setViewport(s32, s32, s32, s32);
@@ -334,12 +334,12 @@ s32 drawUiWindowGroups(void)
       matrix[10] += pos[1];
       matrix[11] += pos[2];
       DrawList_loadMatrix(matrix);
-      fn_8023108C(obj == sPrimaryUiGroup);
+      setUiAnimEnabled(obj == sPrimaryUiGroup);
       UiMenu_RenderChildren(obj);
     }
   }
 
-  fn_8023108C(1);
+  setUiAnimEnabled(1);
 }
 #pragma pop
 extern s32 PumpAndPopPointerEvent(void *);

@@ -591,7 +591,7 @@ extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_8056366
 }
 #pragma dont_inline reset
 /* Set the global flag that enables time-based value computation in getUiAnimPhase. */
-void fn_8023108C(u8 enabled) {
+void setUiAnimEnabled(u8 enabled) {
     sUiAnimEnabled = enabled;
 }
 
