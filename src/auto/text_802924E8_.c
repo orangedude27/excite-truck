@@ -375,11 +375,11 @@ extern double __fabs(double);
 #pragma opt_lifetimes off
 int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
     float delta[3];
-    float y = arg2[1];
     float x = arg2[0];
+    float y = arg2[1];
+    float z = arg2[2];
     float a0 = arg0[0];
     float t0 = a0 - x;
-    float z = arg2[2];
     float t1;
     float t2;
     double absd;
@@ -391,7 +391,7 @@ int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
     t2 = arg0[2] - z;
     delta[2] = t2;
     firstDot = PSVECDotProduct(delta, arg3);
-    if (firstDot < 0.0f) {
+    if (firstDot < lbl_805644D8) {
         secondDot = PSVECDotProduct(arg1, arg3);
         absd = __fabs((double)secondDot);
         nx = arg3[0];
@@ -399,7 +399,7 @@ int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
         ay = arg3[1];
         az = arg3[2];
         abs2 = (float)absd;
-        k = 0.4f;
+        k = lbl_805644E8;
         arg0[0] += nx * s1;
         arg0[1] += ay * s1;
         arg0[2] += az * s1;
@@ -866,7 +866,7 @@ void updateCarChunks(void *arg0)
     unsigned int copy[9];
   };
   extern void fn_801E9DD4(void *, void *, float, float);
-  extern void fn_801E9DD8();
+  extern void noopTerrainChunkHook();
   extern int fn_80292BA8(float *, float *, float *, float *);
   extern float lbl_805644D4;
   extern float lbl_805644D8;
@@ -1058,7 +1058,7 @@ void updateCarChunks(void *arg0)
   }
 
   *((int *) (((unsigned char *) arg0) + 0x2FAC)) = kept;
-  fn_801E9DD8();
+  noopTerrainChunkHook();
 }
 #pragma pop
 
@@ -1295,7 +1295,7 @@ void updateTerrainChunks(void *effect)
         unsigned char pad1;
     };
     extern void fn_801E9DD4(void *, void *, float, float); /* empty stub in the ROM */
-    extern void fn_801E9DD8(void);                         /* empty stub in the ROM */
+    extern void noopTerrainChunkHook(void);                         /* empty stub in the ROM */
     extern int fn_80292BA8(float *, float *, float *, float *); /* pushes pos/vel off the plane (arg2 point, arg3 normal) */
     extern void *lbl_8055C958;
     extern void *lbl_8055C964;
@@ -1435,7 +1435,7 @@ void updateTerrainChunks(void *effect)
     }
 
     *((int *) (((unsigned char *) effect) + 0x4C2C)) = kept;
-    fn_801E9DD8();
+    noopTerrainChunkHook();
 }
 
 #pragma cplusplus on

@@ -417,7 +417,7 @@ extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
 
 struct Vec3f { float x, y, z; };
 extern "C" void fn_801E9DD4(int, int);
-extern "C" void fn_801E9DD8(void);
+extern "C" void noopTerrainChunkHook(void);
 extern "C" int probeGroundSurface(void*, float*);
 extern "C" float PSVECDotProduct(const float*, const float*);
 extern "C" double fabs(double);
@@ -455,10 +455,10 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
     p2[0] = b0; p2[1] = b1; p2[2] = b2;
     fn_801E9DD4(lbl_8055CA70, lbl_8055CA7C);
     if (probeGroundSurface(ctx, p0) == 0 || probeGroundSurface(ctx, p1) == 0 || probeGroundSurface(ctx, p2) == 0) {
-        fn_801E9DD8();
+        noopTerrainChunkHook();
         return 0;
     }
-    fn_801E9DD8();
+    noopTerrainChunkHook();
     e1[0] = p1[0] - p0[0]; e1[1] = p1[1] - p0[1]; e1[2] = p1[2] - p0[2];
     e2[0] = p2[0] - p0[0]; e2[1] = p2[1] - p0[1]; e2[2] = p2[2] - p0[2];
     if ((float)fabs(PSVECDotProduct(e1, e1)) <= s_floatEpsilon || (float)fabs(PSVECDotProduct(e2, e2)) <= s_floatEpsilon) {
@@ -888,7 +888,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
 
 extern float getGameTimeSeconds(int);
 extern void fn_801E9DD4(int, int, float, float, float, float, float, float, float, float, float, float, float, float, float);
-extern void fn_801E9DD8(void);
+extern void noopTerrainChunkHook(void);
 extern void probeGroundSurface(short *, float *);
 extern int fn_802996B0(int *);
 extern int lbl_8055CA70, lbl_8055CA7C;
@@ -980,7 +980,7 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
     }
     while (i < 4);
   }
-  fn_801E9DD8();
+  noopTerrainChunkHook();
 }
 #pragma pop
   extern "C" float getGameTimeSeconds(void);
@@ -2398,7 +2398,7 @@ extern "C" void fn_8029B43C(void*, void*, unsigned char, float, float, float, fl
 #pragma use_lmw_stmw off
 extern "C" void fn_8029B824(void *arg0)
 {
-  unsigned int value;
+  int value;
   char *item;
   int i;
   char *entry;
@@ -2429,10 +2429,10 @@ extern "C" void fn_8029B824(void *arg0)
         transformPoint(item + 0x24, ((char *) object) + 0x24, value);
         mat33Mul(item, object, value);
         scale = *((float *) (entry + 0x30));
-        az = (*((float *) (item + 0x14))) * scale;
+        z = (*((float *) (item + 0x2C))) + ((*((float *) (item + 0x14))) * scale);
         x = (*((float *) (item + 0x24))) + ((*((float *) (item + 0x0C))) * scale);
-        z = (*((float *) (item + 0x2C))) + az;
         y = (*((float *) (item + 0x28))) + ((*((float *) (item + 0x10))) * scale);
+        az = (*((float *) (item + 0x14))) * scale;
         scratch[6] = x;
         scratch[1] = y;
         scratch[5] = z;
@@ -2538,8 +2538,7 @@ extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg
         return;
     record = (char *)arg0 + index * 0x14;
     flag = *(u32 *)(record + 4) & 0xF;
-    enum State { kWait = 1, kBig = 0x80000000U };
-    switch ((State)flag) {
+    switch (flag) {
     case 1:
         info = getNoteTrack(index);
         index = ((const Args *)arg1)->index;
