@@ -2806,7 +2806,7 @@ extern "C" void finalizeBonusIfPending(Unk8015A368C* bonus) {
 }
 #pragma scheduling on
 /* Return the fixed constant 12 (0xC) used by this subsystem. */
-extern "C" s32 getFixedConstant12(void) { return 0xC; }
+/* Return the fixed constant 12 (0xC) used by this subsystem. */ extern "C" s32 getFixedConstant12(void) { return 0xC; }
 
 extern "C" void resetCarHitBonusTracker(Unk801577F0* tracker) {
     /* Reset the car-hit bonus tracker: clear the three counters and value float of every
