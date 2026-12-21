@@ -53,7 +53,7 @@ void fn_80204008(void) {
  * instance initTextureResourceDefaults registers for destruction): always answers 0/false.  No
  * code in the decomp calls it directly, so it is only reached through the
  * object's table of methods. */
-int alwaysZeroInterfaceStub(void) {
+/* Trivial virtual-method stub of this unit's default run: always answers 0/false, reached only through its owner's method table. */ int alwaysZeroInterfaceStub(void) {
     return 0;
 }
 
