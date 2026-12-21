@@ -1083,7 +1083,7 @@ void resetCarToSavedPose(void *object) {
 }
 
 extern float lbl_80561D90, lbl_80561D94, lbl_80561D98;
-extern void updateVehicleScale(void *, float), clearTrailerCarPendingFlag(void *), fn_8018B0D0(void *, int);
+extern void updateVehicleScale(void *, float), clearTrailerCarPendingFlag(void *), setObjectGameState(void *, int);
 extern int setVehicleSlotPendingFlag(int, int), isReplayPlayback(void);
 extern void resetSceneLights(void *), dispatchStartPlacement(void *, int, int), clearPathUpdateFlag(void *);
 extern void *getDeitySlotThunk(int);
@@ -1161,7 +1161,7 @@ extern "C" void resetVehicleState(void *veh) {
     *(float *)(p + 0x26fc) = 0.0f;
     clearTrailerCarPendingFlag(p);
     *(int *)(p + 0x24) = *(int *)(p + 0x28);
-    fn_8018B0D0(p, 0);
+    setObjectGameState(p, 0);
 
     *(float *)(p + 0x25e8) = 0.0f;
     *(float *)(p + 0x25d8) = 0.0f;
@@ -3147,7 +3147,7 @@ extern "C" void resetCarToDefaultAppearance(void *car) {
 }
 
 /* Set this object's integer field at offset 0x2610 to value. */
-void fn_8018B0D0(void *object, int value) {
+void setObjectGameState(void *object, int value) {
     *(int *)((unsigned char *)object + 0x2610) = value;
 }
 

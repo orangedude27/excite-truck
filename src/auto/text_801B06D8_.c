@@ -806,7 +806,7 @@ void updateWrongWayFlag(void *vehicle) {
 }
 
 extern void fn_8000D7F8(s32, f32);
-extern void fn_8018B0D0(s32, s32);
+extern void setObjectGameState(s32, s32);
 extern void queuePlayerAward(s32, s32);
 extern void refreshParticipantFlag(s32);
 #pragma cplusplus off
@@ -877,7 +877,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                 resource = *(s32 *)(state + 0x5C);
                 *(state + 0x79) = one;
                 *(s32 *)(state + 0x28) = 3;
-                fn_8018B0D0(resource, 3);
+                setObjectGameState(resource, 3);
 
                 ((Manager *)getArenaMaster())->complete(
                     *(s32 *)(state + 0x5C), *(s32 *)(state + 8));
@@ -1576,7 +1576,7 @@ extern char sDeityGreenFlagMsg[];
             setRacePhase(1);
             for (entryIndex = 0, entryOffset = 0; entryIndex < (s32)sDeitySlotCount; entryOffset += 0x80, entryIndex++) {
                 slot = (u8 *)sDeitySlotTable + entryOffset;
-                fn_8018B0D0(*(s32 *)((u8 *)slot + 0x5C), 2);
+                setObjectGameState(*(s32 *)((u8 *)slot + 0x5C), 2);
                 clearRacerFlagIfAllowed(*(s32 *)((u8 *)slot + 0x60));
             }
         }
@@ -1870,7 +1870,7 @@ extern "C" void fn_801B2910(void) {
     *(u8 *)((char *)slot + 0x79) = 0;
     *(s32 *)((char *)slot + 0x7C) = 0;
     *(s32 *)((char *)slot + 0x64) = 0;
-    fn_8018B0D0(resource, 0);
+    setObjectGameState(resource, 0);
     refreshParticipantFlag(*(s32 *)((char *)slot + 0x60));
     *(s32 *)((char *)slot + 0x28) = 1;
 }
