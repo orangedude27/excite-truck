@@ -3,7 +3,7 @@
 
 extern char sDtorRecord_8012F314[4];
 extern void fn_8000D838(void *queue);
-void registerDtorRecord_8012F314(void) {
+/* Static initializer (.ctors entry): chain this module's static-destructor record (sDtorRecord_8012F314) onto the global list. */ void registerDtorRecord_8012F314(void) {
 #define RegisterStaticDtor fn_8000D838
 #define s_dtorRecord sDtorRecord_8012F314
     /* C++ static initializer (a .ctors entry): chain this module's
