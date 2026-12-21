@@ -1016,7 +1016,7 @@ __repair_literal = 4;
     }
 }
 #pragma pop
-void fn_8018ADCC(void *, float);
+void setTruckFloat25EC(void *, float);
 void fn_8018ADC4(void *, float);
 void resetCarGearDir(void *);
 void setTruckSteerValue(void *, float);
@@ -1075,7 +1075,7 @@ void fn_801C56AC(void)
       return;
     }
     var_f23 = *((float *) (cfg + 8));
-    fn_8018ADCC(obj, lbl_80562970);
+    setTruckFloat25EC(obj, lbl_80562970);
     fn_8018ADC4(obj, sOneFloat);
     resetCarGearDir(obj);
     setTruckSteerValue(obj, lbl_80562970);
@@ -1251,7 +1251,7 @@ void fn_801C56AC(void)
       {
         setTruckSteeringField25E0(obj, lbl_80562970);
         setTruckBrakeValue(obj, sOneFloat);
-        fn_8018ADCC(obj, lbl_80562970);
+        setTruckFloat25EC(obj, lbl_80562970);
         fn_8018ADC4(obj, sOneFloat);
         resetCarGearDir(obj);
       }

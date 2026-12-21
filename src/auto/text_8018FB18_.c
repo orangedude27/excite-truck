@@ -2034,7 +2034,7 @@ extern M2C_UNK fn_8002EFB4(f32, f64);
 extern s32 getGlobalModeFlagPrevFrame(void);
 extern s32 getMenuHoldsGamePrevFrame(void);
 extern void fn_8018ADC4(void *, f32);
-extern void fn_8018ADCC(void *);
+extern void setTruckFloat25EC(void *);
 extern void setCarGearDir(void *, s32);
 extern void resetCarGearDir(void *);
 extern void fn_8018AE24(void *, s32);
@@ -2351,7 +2351,7 @@ void fn_80191AB4(void *arg0) {
     }
     temp_r3_11 = (*(void ***)((char *)(arg0) + 0x38));
     (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x1C))((*(void ***)((char *)(arg0) + 0x38)));
-    fn_8018ADCC((*(void **)((char *)(arg0) + 0x34)));
+    setTruckFloat25EC((*(void **)((char *)(arg0) + 0x34)));
     temp_r3_12 = (*(void ***)((char *)(arg0) + 0x38));
     (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x44))((*(void ***)((char *)(arg0) + 0x38)));
     setCarFloat2600((*(void **)((char *)(arg0) + 0x34)));

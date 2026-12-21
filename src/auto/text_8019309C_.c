@@ -3834,7 +3834,7 @@ void handleSlotCountOverflow(void *arg0) {
 extern float lbl_805621A0, lbl_80562268, lbl_80562274;
 extern float lbl_805622A8, lbl_805622AC, lbl_805622B0, lbl_805622B4, lbl_805622B8, lbl_805622BC, lbl_805622C4, lbl_805622C8;
 extern void resetCarStateRecordField8(void *);
-extern void fn_8018ADCC(void *, float);
+extern void setTruckFloat25EC(void *, float);
 extern char s_floatEpsilon[];
 extern float lbl_805622B4, lbl_805622C0, lbl_805622C4, lbl_805622C8;
 extern void PSVECCrossProduct(void *, void *, void *);
@@ -4016,11 +4016,11 @@ void fn_80198530(AIDriver *o)
   if ((o->flags & 0x140) == 0x140)
   {
     updateVehicleAIDriving(o, 0);
-    fn_8018ADCC(o->vehicle, 1.0f);
+    setTruckFloat25EC(o->vehicle, 1.0f);
   }
   else
   {
-    fn_8018ADCC(o->vehicle, f31);
+    setTruckFloat25EC(o->vehicle, f31);
   }
   {
     int v = 0;
