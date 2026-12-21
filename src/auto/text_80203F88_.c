@@ -31,7 +31,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
 /* Empty end-of-pass hook: updateStageDistanceAnims calls this after walking the nearby-object
  * lists (switching each object's animation on/off by distance).  Like the other
  * stubs of this unit it is linked in but does nothing in this build. */
-void endStageDistanceAnimHook(void) {
+/* Empty end-of-pass hook called by updateStageDistanceAnims after the nearby-object walk. */ void endStageDistanceAnimHook(void) {
 
 }
 
