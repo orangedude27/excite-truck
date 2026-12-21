@@ -128,11 +128,11 @@ extern "C" void VirtualMemory_forward(void *vmem) {
 
 /* Empty stub: vtable slot 0x14 of the VirtualMemory object (VirtualMemory_vtable),
    paired with the slot-0x18 stub fn_802E4D70. Does nothing. */
-void fn_802E4D6C(void) {
+void virtualMemorySlot14Stub(void) {
 }
 
 /* Empty stub: vtable slot 0x18 of the VirtualMemory object (VirtualMemory_vtable),
-   paired with the slot-0x14 stub fn_802E4D6C. */
+   paired with the slot-0x14 stub virtualMemorySlot14Stub. */
 void fn_802E4D70(void) {
 }
 
