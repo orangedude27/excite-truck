@@ -2040,7 +2040,7 @@ int getThrottlePressedFlag(void *driver) {
 }
 
 /* Return the flag68 byte (offset 0x68) of this audio-driver object. */
-int fn_8018177C(void *object) {
+int getAirliftFlag(void *object) {
     return ((struct Di718 *)object)->flag68;
 }
 
