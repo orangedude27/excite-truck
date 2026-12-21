@@ -1575,7 +1575,7 @@ void CarUIModel_setResourceName(void *model, char *newName) {
 }
 
 /* Unused no-op stub in this car-UI (CarUISM) module; this build leaves it empty. */
-void carUiNoopStub80255A80(void) {
+/* Empty no-op stub in the car-UI (CarUISM) module; no callers or table references in this build. */ void carUiNoopStub80255A80(void) {
 }
 
 __declspec(section ".sdata") extern s32 gActiveModelCount;
