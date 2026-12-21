@@ -127,7 +127,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
  * ground probe fn_80204054.  It sits between the two unreferenced stubs of that
  * run -- like noopSolBuilderDefaultEntry nothing calls it or takes its address -- just before the
  * always-true enable flag debugDrawEnabledFlag, so the entry point stays empty here. */
-void noopTerrainUnreferencedStub2(void) {
+/* Unreferenced empty default of the terrain unit's stub run (just before debugDrawEnabledFlag): nothing calls it and nothing takes its address, so it does nothing in this build. */ void noopTerrainUnreferencedStub2(void) {
 
 }
 
