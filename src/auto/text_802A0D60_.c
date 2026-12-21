@@ -16,7 +16,7 @@ extern float s_floatEpsilon[];
 extern float lbl_805646E8, lbl_805646EC, lbl_805646F4;
 extern double lbl_805646F8;
 extern void probeGroundSurface(s32, float *);
-extern void fn_802CA09C(s32, u32, u32, float, float, float, float, float);
+extern void blendVertexOrientationThunk(s32, u32, u32, float, float, float, float, float);
 extern void fn_802A9428(void);
 extern s32 sDecalDrawList;
 extern s32 sDecalTextureId;
@@ -85,7 +85,7 @@ void fn_802A0D60(s32 arg0, float *arg1, float *arg2, float *arg3, s32 arg4, floa
             probeGroundSurface(arg0, &sp10[2]);
             u = a != 0 ? 1.0f : 0.0f;
             w = b != 0 ? 1.0f : 0.0f;
-            fn_802CA09C(sDecalDrawList, color, (u32)(((i ^ 1) >> 1) - ((i ^ 1) & i)) >> 31, sp10[2], sp10[3], sp10[4], u, w);
+            blendVertexOrientationThunk(sDecalDrawList, color, (u32)(((i ^ 1) >> 1) - ((i ^ 1) & i)) >> 31, sp10[2], sp10[3], sp10[4], u, w);
         }
     }
 }

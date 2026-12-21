@@ -1509,7 +1509,7 @@ void DrawListWrapper_create(int listCount) {
 }
 
 /* Tail-call thunk: forward to blendVertexOrientation, the quaternion-interpolating draw-list callback. */
-void fn_802CA09C(void) {
+void blendVertexOrientationThunk(void) {
     ((int (*)(void))blendVertexOrientation)();
 }
 
