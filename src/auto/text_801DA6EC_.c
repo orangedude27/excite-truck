@@ -347,7 +347,7 @@ void *pathmanDestroy(void *instance, int freeFlag) {
     /* Empty stub (returns immediately). */
 }
 
-void fn_801DAEF8(void) {
+void noopPathmanStub2(void) {
     /* No-op placeholder (returns immediately). */
 }
 
