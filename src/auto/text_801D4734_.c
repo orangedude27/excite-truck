@@ -3695,7 +3695,7 @@ extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
     return 0;
 }
 
-void fn_801D8620(void) {
+void noopSoundEffectAseCallback(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
