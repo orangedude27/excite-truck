@@ -3293,7 +3293,7 @@ void fn_80164D5C(void) {
 }
 
 /* Empty stub. */
-void levelSelectMenuNoopSlot0x18(void) {
+/* Empty virtual at slot +0x18 of the challenge level-select menu vtable lbl_8032F790, after the two empty slots at +0x10/+0x14; reached only through the vtable. */ void levelSelectMenuNoopSlot0x18(void) {
 
 }
 
