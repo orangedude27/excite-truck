@@ -1982,8 +1982,7 @@ extern int fn_80128668(void);
     return object;
 }
 
-/* Constant-return stub: always reports 3; no direct C callers, part of the cloth unit's default virtual-method block (twin constantThreeQueryTwin, no-op fn_801F7A00). */ int constantThreeQuery(void) {
-    /* Constant getter (returns 3); likely a virtual method reached through a dispatch table. */
+/* Constant-3 getter; twin of constantThreeQueryTwin, part of the cloth unit's default virtual-method block (with no-op fn_801F7A00). */ int constantThreeQuery(void) {
     return 3;
 }
 
