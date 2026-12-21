@@ -898,7 +898,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
 #pragma scheduling on
 #pragma pop
 /* No-op element constructor passed to constructNewArray when building the array of 8
- * per-object effect-state entries at gCarEffectEntries (0x108 bytes each). */
+ * per-object effect-state entries (0x108 bytes each). */
 void noopCarEffectEntryCtor(void) {}
 
 /* Shutdown: unregister callbacks, destroy owned objects/buffers, and reset handles. */
