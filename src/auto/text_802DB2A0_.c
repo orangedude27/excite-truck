@@ -17,8 +17,8 @@ void fn_802DB2A4(void) {}
 }
 
 /* No-op stub marking the end of a list-building run; slotCount is the number of
-   slots finalized via reserveListSlotRunCursor/fn_802DB2B0 in fn_802CDB5C. */
-void fn_802DB2B0(s32 slotCount) {}
+   slots finalized via reserveListSlotRunCursor/finishListSlotRun in fn_802CDB5C. */
+void finishListSlotRun(s32 slotCount) {}
 
 /* No-op model-manager hook forwarded by mrModelHookNoopThunk; this build leaves it empty. */
 void mrModelHookNoop(void) {}
