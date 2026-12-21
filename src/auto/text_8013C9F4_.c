@@ -75,7 +75,7 @@ void subtaskManagerSlot18Stub(void) {
  * (lbl_8032F760).  applyPendingDeityUpdates calls it on the current manager (sSubtaskManager)
  * once every queued timed entry has been applied -- a "wave finished" notice the
  * two managers shipped in this game both ignore. */
-void fn_8013CAA4(void) {
+void subtaskManagerWaveEndStub(void) {
 
 }
 
