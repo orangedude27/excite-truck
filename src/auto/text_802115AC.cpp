@@ -2644,7 +2644,7 @@ extern "C" void VfWidget_clearFlagAndMarkDirty(void *widget) {
  * its press handler vf13 while that flag is set, and its release handler
  * handleSliderRelease runs this update before clearing the flag.  The base widget has
  * nothing to refresh, so the default does nothing. */
-extern "C" void fn_80215474(void *widget) {
+extern "C" void widgetDefaultUpdateStub(void *widget) {
 
 }
 
