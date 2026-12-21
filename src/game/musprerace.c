@@ -506,7 +506,7 @@ void musicPreRaceSoundCommandStub(void) {
  * musicPreRaceSoundCommandStub and musicPreRaceMuteStub; its live entry points are setAudioActive
  * (audio-active flag), setMusicMixerVolume (master volume) and setMusicFadeTarget (fade
  * target). */
-void musicPreRaceSelectSongStub(s32 songId) {
+/* Pre-race music song-select hook: runKioskDemoSelection passes the picked demo's song_id resource (and -1 for none); empty in this build. */ void musicPreRaceSelectSongStub(s32 songId) {
 
 }
 
