@@ -71,7 +71,7 @@ enum SndClass {
  * where a soundclass list changes, is the same kind of hook.  The shipped build has
  * no body for either: whatever they did was compiled out, leaving an empty function
  * the call still reaches. */
-void fn_80207960(void) {
+void SoundMgr_noopConstructionHook(void) {
 	return;
 }
 #pragma dont_inline reset
@@ -143,7 +143,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
         SoundMgr_clearSlot(slot);
         slot++;
     } while (slot < end);
-    fn_80207960();
+    SoundMgr_noopConstructionHook();
     object->fieldC = operatorNewArray(0x3C0, lbl_8033BDD8);
     object->count = 0;
     object->callback = arg1;
@@ -476,17 +476,16 @@ void fn_80207F34(void *arg0)
       counts[row] = 0;
       if (((*((unsigned char *) (obj + 5))) == 0) || (row == 0))
       {
-        signed long n = *((signed long *) (rp + 0x18));
+        signed long n = *((signed long *) (obj + row * 8 + 0x18));
         for (j = 0; j < n; j++)
         {
-          if ((*((unsigned char *) ((*((char **) ((*((char **) (rp + 0x14))) + (j * 4)))) + 0x18))) != 0)
+          if ((*((unsigned char *) ((*((char **) ((*((char **) (obj + row * 8 + 0x14))) + (j * 4)))) + 0x18))) != 0)
           {
             counts[row]++;
           }
         }
 
       }
-      rp += 8;
     }
 
   }
@@ -576,13 +575,15 @@ extern "C" signed long fn_8020815C(void *arg0) {
     void *entry;
     void *owner;
 
-    limit = *(signed long *)((char *)lbl_802F9DC8 +
+    limit = *(signed long *)((signed long)lbl_802F9DC8 +
              (signed long)getSoundQuality() * 0x2C);
     matches = 0;
     i = 0;
     offset = 0;
     while (i < *(signed long *)((char *)arg0 + 0x10)) {
-        entry = *(void **)((char *)*(void ***)((char *)arg0 + 0xC) + offset);
+        void *temp;
+        temp = *(void **)((char *)*(void ***)((char *)arg0 + 0xC) + offset);
+        entry = temp;
         owner = *(void **)((char *)entry + 0xC);
         if (((Obj *)owner)->check() == 1) {
             matches++;
@@ -708,7 +709,7 @@ typedef struct SndClassList {
 #pragma pop
 /* SoundManager list-change hook.  fn_80208408 calls this right after inserting a
  * sound object into its soundclass list, alongside bumping the list count; the
- * constructor hook fn_80207960 is the same kind of callback.  The shipped build
+ * constructor hook SoundMgr_noopConstructionHook is the same kind of callback.  The shipped build
  * has no body for either: whatever they did was compiled out, leaving an empty
  * function the call still reaches. */
 #pragma dont_inline on
@@ -723,8 +724,8 @@ void fn_80208408(void *arg0, void *arg1)
 {
     typedef struct { int *ptr; int count; } Ent;
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
-    int idx = *(int *)((char *)arg1 + 0x44);
     Hdr *h = (Hdr *)arg0;
+    int idx = *(int *)((char *)arg1 + 0x44);
     void *obj = arg1;
     int off = idx * 8;
     Ent *ent = &h->ents[idx];
