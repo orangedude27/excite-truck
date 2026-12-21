@@ -435,7 +435,7 @@ void musicPreRaceUpdate(void) {
  * sound (rec+0xC != -1) and its sibling musicPreRaceAllTracksStub when the record names all
  * of them (-1), so this is the "act on the named pre-race track" hook; the
  * retail timeline leaves it a no-op, like musicPreRaceAllTracksStub, musicPreRaceSoundCommandStub,
- * musicPreRaceMuteStub and fn_8020C91C.  The module's live entry points are
+ * musicPreRaceMuteStub and musicPreRaceSelectSongStub.  The module's live entry points are
  * setAudioActive (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
 /* Act-on-the-named-pre-race-track hook: empty in this build (the debug timeline's sound command calls it). */ void musicPreRaceNamedTrackStub(void) {
@@ -446,7 +446,7 @@ void musicPreRaceUpdate(void) {
  * timeline's "sound" command (fn_801C4CE8) calls it when the record's sound id
  * (rec+0xC) is -1, i.e. aimed at every pre-race track at once, where
  * musicPreRaceNamedTrackStub handles a single named track.  Both hooks do nothing here, like
- * musicPreRaceSoundCommandStub, musicPreRaceMuteStub and fn_8020C91C; the module's live entry points are
+ * musicPreRaceSoundCommandStub, musicPreRaceMuteStub and musicPreRaceSelectSongStub; the module's live entry points are
  * setAudioActive (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
 /* Act-on-the-named-pre-race-track hook: empty in this build (the debug timeline's sound command calls it). */ void musicPreRaceAllTracksStub(void) {
@@ -458,7 +458,7 @@ void musicPreRaceUpdate(void) {
  * musicPreRaceNamedTrackStub when the record's second flag byte (rec+0x15) is set; the flag
  * also picks whether the timeline marks itself waiting for the music
  * (lbl_8055E7E9, cleared again by initDebugActionTimeline).  Like
- * musicPreRaceNamedTrackStub, musicPreRaceAllTracksStub, musicPreRaceMuteStub and fn_8020C91C it does
+ * musicPreRaceNamedTrackStub, musicPreRaceAllTracksStub, musicPreRaceMuteStub and musicPreRaceSelectSongStub it does
  * nothing in this build; the module's live entry points are setAudioActive
  * (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
@@ -491,7 +491,7 @@ void musicPreRaceSoundCommandStub(void) {
  * calling it with 1; the retail build ignores the request, like the debug
  * timeline hooks musicPreRaceNamedTrackStub, musicPreRaceAllTracksStub and musicPreRaceSoundCommandStub.  The module's live
  * entry points are setAudioActive (audio-active flag), setMusicMixerVolume (master
- * volume), setMusicFadeTarget (fade target) and fn_8020C91C (song id picked by the
+ * volume), setMusicFadeTarget (fade target) and musicPreRaceSelectSongStub (song id picked by the
  * kiosk/demo selection). */
 /* Pre-race music mute hook: empty in this build; checkSecretKeyCodes calls it with 1 after silencing demo music, the retail build ignores the request. */ void musicPreRaceMuteStub(s32 muteRequested) {
 
@@ -506,7 +506,7 @@ void musicPreRaceSoundCommandStub(void) {
  * musicPreRaceSoundCommandStub and musicPreRaceMuteStub; its live entry points are setAudioActive
  * (audio-active flag), setMusicMixerVolume (master volume) and setMusicFadeTarget (fade
  * target). */
-void fn_8020C91C(s32 songId) {
+void musicPreRaceSelectSongStub(s32 songId) {
 
 }
 

@@ -109,7 +109,7 @@ extern s32 runCupTileSelectScreen(void);
 extern s32 resourceExists(const char *);
 extern s32 getEveRecordCount(void);
 extern void *getEveRecord(s32);
-extern void fn_8020C91C(s32);
+extern void musicPreRaceSelectSongStub(s32);
 extern void gameDoEvent(s32, s32);
 extern void startLogoMover(void);
 extern void showKioskText(s32);
@@ -539,11 +539,11 @@ loop_check:
     }
 
 loop_done:
-    fn_8020C91C(selectedResource);
+    musicPreRaceSelectSongStub(selectedResource);
     stopMusic();
     gameDoEvent(selectedRootIndex, 0);
     startLogoMover();
-    fn_8020C91C(-1);
+    musicPreRaceSelectSongStub(-1);
     gDemoRunning = 0;
 }
 #pragma cplusplus reset
