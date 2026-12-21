@@ -113,12 +113,15 @@ extern void fn_801663C8(s32, void*, void*);
 extern void fn_8013A1E8(void);
 extern void fn_8015F554(void);
 extern void initGradeSchedule(void);
-#pragma dont_inline on
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
+#pragma inline_depth(0)
 void fn_8013477C(void *arg0) {
-    register char *strings = lbl_8032BBE8;
+    static char kFlagOffset[] = "flag_offset";
     register unsigned char *entry;
     register void **out;
     register unsigned char *obj = (unsigned char *)arg0 + 0x20;
@@ -132,9 +135,7 @@ void fn_8013477C(void *arg0) {
     f32 f1;
     f32 f2;
 
-#pragma dont_inline on
     cacheAiServiceInterface();
-#pragma dont_inline reset
     count = *(s32 *)(obj + 0x3C0);
     *(volatile s32 *)&aiCarCount = count;
     end = obj + count * 0x78;
@@ -146,18 +147,18 @@ void fn_8013477C(void *arg0) {
     }
 #pragma scheduling on
     buildAiSkillSpeedTable(obj, arg0);
-    value = getAiConfigFloat((s32)(strings + 0x0C), lbl_805612F0);
+    value = getAiConfigFloat((s32)"greenflag_lon", lbl_805612F0);
     aiBaseDistance = value;
     if (value < lbl_805612F4) {
-        temp = lbl_805612E8 * getAiConfigFloat((s32)(strings + 0), lbl_805612EC);
+        temp = lbl_805612E8 * getAiConfigFloat((s32)kFlagOffset, lbl_805612EC);
         aiBaseDistance = getPathProgress() - temp;
     }
-    f1 = getAiConfigFloat((s32)(strings + 0x1C), lbl_805612FC);
+    f1 = getAiConfigFloat((s32)"pit_speed", lbl_805612FC);
     f2 = lbl_805612F8;
-    Abend_Log(strings + 0x28, (aiRateScale = f0 = f2 * f1, f0 / f2), f2);
+    Abend_Log("ai: pit_speed = %1.1f mph", (aiRateScale = f0 = f2 * f1, f0 / f2), f2);
     f1 = getPathProgress();
     f0 = f1 * lbl_80561300;
-    aiBaseDistanceAlt = getAiConfigFloat((s32)(strings + 0x44), f0);
+    aiBaseDistanceAlt = getAiConfigFloat((s32)"rtt_greenflag_lon", f0);
     createProxer(*(s32 *)&aiCarCount);
     getSceneState();
     fn_80139044();
@@ -167,9 +168,9 @@ void fn_8013477C(void *arg0) {
     entry = obj;
     out = aiCarInfoSlots;
     i = 0;
-    while (*(s32 *)(obj + 0x3C0) > i) {
+    while (i < (count = *(s32 *)(obj + 0x3C0))) {
         if (*(s32 *)entry != 0x53) {
-            slot = operatorNew(8, strings + 0x58);
+            slot = operatorNew(8, "AI::AICarInfo");
             if (slot != 0) {
                 slot = ((void *(*)(void *, s32))constructAiCarInfo)(slot, i);
             }
@@ -184,7 +185,6 @@ void fn_8013477C(void *arg0) {
     fn_8015F554();
     initGradeSchedule();
 }
-#pragma use_lmw_stmw reset
 #pragma pop
 extern void fn_80160AE4(void);
 extern void releaseObstacleParamData(void);
@@ -292,7 +292,7 @@ s32 fn_80134A44(s32 arg0) {
 
   
 /* No-op AI hook: reserved stub immediately before the per-entry change flush. */
-void fn_80134A88(void) {
+void noopAiHook(void) {
 }
 
 #pragma scheduling invalid_target
