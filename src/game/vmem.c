@@ -128,7 +128,7 @@ extern "C" void VirtualMemory_forward(void *vmem) {
 
 /* Empty stub: vtable slot 0x14 of the VirtualMemory object (VirtualMemory_vtable),
    paired with the slot-0x18 stub VirtualMemory_slot18Noop. Does nothing. */
-void virtualMemorySlot14Stub(void) {
+/* Empty vtable slot 0x14 stub of VirtualMemory_vtable; paired with VirtualMemory_slot18Noop, it does nothing. */ void virtualMemorySlot14Stub(void) {
 }
 
 /* Empty stub: vtable slot 0x18 of the VirtualMemory object (VirtualMemory_vtable),
