@@ -3109,7 +3109,7 @@ extern "C" void fn_80215CA8(void) {
 	markChildWidgetDirty();
 }
 
-extern "C" void fn_80215CAC(void) {
+extern "C" void uiWidgetWrapperEmptyMethod(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
