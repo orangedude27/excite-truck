@@ -106,9 +106,7 @@ struct StreamObjectHeader {
     void *block;     /* 0x0C: the data block itself */
 };
 
-/* Remember on a freshly created stream object (+0x08) how large the data block
- * it was made from is; createStreamObject calls this between creating the object and
- * handing it to its read-from-block virtual method. */
+/* Record on a stream object (+0x08) the size of the data block it was created from. */
 void setObjectBlockSize(void *object, s32 blockSize) {
     ((struct StreamObjectHeader *)object)->blockSize = blockSize;
 }
