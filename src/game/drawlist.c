@@ -919,9 +919,8 @@ extern float lbl_80564F20, lbl_8055FC50, lbl_8055FC54, lbl_8055FC58;
 }
 
 #pragma dont_inline on
+/* View-volume containment test for a position with no status or depth output: both are discarded (status 0, depth 0). */
 int isPointInViewVolumeNoStatus(void *position, float tolerance) {
-    /* View-volume containment test for a position, discarding both the status
-       byte and the distance output. */
     return isPointInViewVolumeNoDepth(position, 0, tolerance);
 }
 #pragma dont_inline off
