@@ -721,9 +721,10 @@ extern "C" s32 ReadGroupInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ
 #pragma dont_inline reset
 
 M2C_UNK ReadGroupItemInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive13GroupItemInfo(s32);
-extern "C" s32 soundArchiveReadGroupItemInfo(void *archive) {
-    /* Read group item info through this archive's file reader. */
-    return ReadGroupItemInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive13GroupItemInfo(*(s32*)((u8*)archive + 4));
+/* nw4hbm::snd::SoundArchive::ReadGroupItemInfo thunk: tail-calls the archive's detail reader at +4, forwarding group/item indices and out pointer. */
+extern "C" s32 soundArchiveReadGroupItemInfo(void *archive, u32 groupIndex, u32 itemIndex, void *out) {
+    typedef s32 (*ReadGroupItemInfoFn)(void *, u32, u32, void *);
+    return ((ReadGroupItemInfoFn)ReadGroupItemInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive13GroupItemInfo)(*(void**)((u8*)archive + 4), groupIndex, itemIndex, out);
 }
 
 M2C_UNK ReadFileInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8FileInfo(s32);
