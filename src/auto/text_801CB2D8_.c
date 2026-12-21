@@ -344,7 +344,7 @@ void releaseStatsIfIdle(void) {
     releaseStatManagerStats();
 }
 
-void canAccessStatsThunk(void) {
+/* Void tail-call wrapper around canAccessStats; result discarded (called from initResultsOverlay). */ void canAccessStatsThunk(void) {
     /* Check whether a stat context/index is currently available (wrapper around stat access check). */
     canAccessStats();
 }
