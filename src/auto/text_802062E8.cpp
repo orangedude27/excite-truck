@@ -637,7 +637,7 @@ extern "C" void Sound3D_flushMixValues(void* sound3d) {
  * calls them and none of this module's sound vtables (soundDashVtable,
  * soundVtable, sound3DVtable, soundBaseVtable -- four slots each) points at them,
  * so they are hooks the original source left without a body. */
-extern "C" void Sound3D_unusedHookB0C(void) {
+/* Empty entry point of the sound module: first of three adjacent no-op stubs between Sound3D_flushMixValues and Sound3D_flushQueuedMix; no decompiled code or sound vtable references it, so it does nothing. */ extern "C" void Sound3D_unusedHookB0C(void) {
 	return;
 }
 
