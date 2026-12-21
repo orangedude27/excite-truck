@@ -2507,7 +2507,7 @@ extern "C" void applyVehicleTuning(void *car, float a1, float a2, float a3, floa
 }
 #pragma cplusplus reset
 /* Empty stub (no operation). */
-void fn_8018A2BC(void) {
+void noopCarTuningStub(void) {
 
 }
 
