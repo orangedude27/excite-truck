@@ -343,7 +343,7 @@ void fn_80203FEC(void) {
 /* Virtual-method getter: returns the constant 0.0f (held in lbl_80563144).
  * Callers add it as a zero base to a computed value, e.g.
  * lbl_8055F98C = alwaysZeroVirtualGetter() + var_f17 (text_802AE588_). */
-float alwaysZeroVirtualGetter(void) { return lbl_80563144; }
+/* Terrain-module virtual getter: returns the constant 0.0f (lbl_80563144); callers add it as a zero base to a computed value. */ float alwaysZeroVirtualGetter(void) { return lbl_80563144; }
 
 extern float sWorldScale;
 extern float lbl_80563144;
