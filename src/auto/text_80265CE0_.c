@@ -60,7 +60,7 @@ extern void fn_80128668(void *);
 /* No-op MP-client session-reset stub: called from the game init/reset pass
  * (fn_80179320) with a pointer to the session block at gGameState+0x32F0.
  * Other builds clear per-player session state here; this build has no MP client. */
-void fn_80265D60(int *sessionState) {
+void mpClientEmptySessionResetStub(int *sessionState) {
 }
 
 /* MP-client query stub: always answers 0 ("wants restart" is false). */

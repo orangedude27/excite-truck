@@ -1434,7 +1434,7 @@ extern "C" void enableAllCollisionGroups(void);
 extern "C" void fn_801B2910(void);
 extern "C" void Camera_ResetSlots(void);
 extern "C" int cameraSetWantedSubject(int, int);
-extern "C" void fn_80265D60(void *);
+extern "C" void mpClientEmptySessionResetStub(void *);
 extern "C" void resetDamageCarInfoTable(void);
 extern "C" void rearmAiCarProximityRecords(int);
 extern "C" void resetAwardsAndRefreshFlags(void);
@@ -1540,7 +1540,7 @@ extern "C" void fn_80179320(void)
   (base + 0x32F0)[0x528] = 0;
   (base + 0x32F0)[0x630] = 0;
   bytes[0x738] = 0;
-  fn_80265D60(base + 0x32F0);
+  mpClientEmptySessionResetStub(base + 0x32F0);
   resetDamageCarInfoTable();
   if (gameLoopWantsRestart() == 0)
   {
