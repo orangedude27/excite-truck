@@ -82,7 +82,7 @@ void copyTransformFields(void *dest, const void *src) {
     *(struct Copy48 *)((u8 *)dest + 0x04) = *(const struct Copy48 *)src;
     *(s16 *)((u8 *)dest + 0x38) = *(const s16 *)((const u8 *)src + 0x30);
 }
-s16 fn_801EAC3C(void* seqHeap) {
+s16 getGroundIndex(void* seqHeap) {
     /* Read the 16-bit field at offset 0x38 of a SeqHeap/sound object. */
     return *(s16*)((u8*)seqHeap + 0x38);
 }

@@ -1153,7 +1153,7 @@ extern char sWheelModInvalidStatePanic[];
     return modelMask;
 }
 #pragma pop
-short fn_801EAC3C(void);
+short getGroundIndex(void);
 int initBaseObject(void);
 int appendInitRecord(void *, int);
 int fn_80297988(void *);
@@ -1191,11 +1191,11 @@ void *initWorldObject(void *object, int initRecord) {
 }
 
 /* If this world object holds a model handle at +0x80, draw the model at its
- * embedded transform at +4, passing the 16-bit field at +0x38 (fn_801EAC3C)
+ * embedded transform at +4, passing the 16-bit field at +0x38 (getGroundIndex)
  * as the ground index for fn_801F1494's distance-culled draw. */
 void drawWorldObjectModel(void *object) {
     if (*(int *)((char *)object + 0x80) != 0) {
-        fn_801F1494(*(int *)((char *)object + 0x80), (char *)object + 4, fn_801EAC3C());
+        fn_801F1494(*(int *)((char *)object + 0x80), (char *)object + 4, getGroundIndex());
     }
 }
 

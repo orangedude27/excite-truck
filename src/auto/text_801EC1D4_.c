@@ -1170,7 +1170,7 @@ extern float __fabsf(float);
 extern float lbl_80562E88, lbl_80562E90, lbl_80562E9C, lbl_80562EC8;
 float DrawList_squaredDistanceToCamera(void*);
 long GetPlayerConfigFlag2(long);
-short fn_801EAC3C(void*, long);
+short getGroundIndex(void*, long);
 long queryGroundFromPoint(void*, void*, float*, long*, float);
 float PSVECDotProduct(float*, void*);
 void* DrawList_getGlobalDrawDirection(void);
@@ -1200,7 +1200,7 @@ void fn_801EDF18(void* arg0) {
         settings.first = firstValue;
         settings.second.bits = secondValue;
         settings.third = *(volatile long*)((char*)arg0 + 0x30);
-        entry = fn_801EAC3C(arg0, settings.first);
+        entry = getGroundIndex(arg0, settings.first);
         vector[0] = lbl_80562E88;
         vector[1] = lbl_80562E90;
         vector[2] = lbl_80562E88;
