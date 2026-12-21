@@ -2089,7 +2089,7 @@ void fn_802916E4(void) {}
 /* Empty virtual method in the nw4r::ef dispatch table; the derived override just forwards here. */ void noopEfVirtualMethod(void) {}
 
 /* No-op nw4r::ef virtual method; forwarded to by the thin wrapper fn_80291704. */
-void fn_802916EC(void) {}
+void noopEfVirtualMethod2(void) {}
 
 /* Return the 32-bit field at offset 0x4 of the given object (a virtual getter). */
 /* Return the int field at offset 0x4 of the nw4r::ef effect object (virtual getter in the ef dispatch table). */ int getEffectField4(void *effect) { return ((int *)effect)[1]; }
@@ -2104,8 +2104,8 @@ void fn_802916EC(void) {}
    noopEfVirtualMethod. */
 /* Derived override that tail-calls the empty base method noopEfVirtualMethod. */ void noopEfDerivedOverride(void) { noopEfVirtualMethod(); }
 /* Derived virtual override that simply forwards to the no-op base method
-   fn_802916EC (a tail call in the generated code). */
-void fn_80291704(void) { fn_802916EC(); }
+   noopEfVirtualMethod2 (a tail call in the generated code). */
+void fn_80291704(void) { noopEfVirtualMethod2(); }
 
 /* Set the object's boolean flag at offset 0x11C to true (paired with the clear clearEffectStateFlag and getter getEffectStateFlag). */
 /* Set the effect object's state flag at +0x11C; clearEffectStateFlag clears it, getEffectStateFlag reads it. */ void setEffectStateFlag(void *object) {
