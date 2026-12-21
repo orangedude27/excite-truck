@@ -247,7 +247,7 @@ extern char lbl_8033BEE8[];
  * emitter slot, setSoundObjectFlag8C sets the +0x8C flag), next to two other empty stubs,
  * fn_80207C4C and fn_80207C7C: the shipped build compiled their bodies away, so
  * each is just a return.  Nothing in the recovered code calls this one. */
-void nullMixerDeviceMethodStub(void) {
+/* Empty Null Mixer device method: the Null Mixer device answers voice-backend vtable slot +0x40 with this return-only stub, like the SPU layer's empty routine; nothing in this build does anything there. */ void nullMixerDeviceMethodStub(void) {
 	return;
 }
 
