@@ -1,6 +1,6 @@
 // mem — engine memory ids ("mem: bad memory id %d").
 // Recovered TU window 0x802E3DF8..0x802E3EA8 (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E3EA8 (+ .ctors slot 0x802ED5F4) remains in
+// Static-init thunk registerStaticDtorRecord55FF28 (+ .ctors slot 0x802ED5F4) remains in
 // auto/text_802E3EA8_.c pending a promotion pass.
 extern void Abend_Panic(const char *, ...);
 extern char kMsgBadMemoryId[];
