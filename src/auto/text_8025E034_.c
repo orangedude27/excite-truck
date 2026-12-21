@@ -70,7 +70,7 @@ extern void *getPlayerGroupSlot(int);
 extern int runDescriptorUiFlow(void *, int, int, int);
 extern void releaseTextureRef(int);
 extern void freeNewArrayBlock(void *);
-extern void *fn_8025FA18(void);
+extern void *acquireCarIconManager(void);
 extern void populateTimesScreen(void *);
 extern void *initTimesRowObject(void *);
 extern void fn_8025F9B8(void *, int);
@@ -118,7 +118,7 @@ void fn_8025E034(void)
         for (i = 0; i < 3; i++)
             ctx.seq[i] = getPlayerGroupSlot(i);
     }
-    ctx.heap = fn_8025FA18();
+    ctx.heap = acquireCarIconManager();
     {
         int i;
         for (i = 0; i < 6; i++) {
@@ -1067,7 +1067,7 @@ static inline void setRecordIds_8025FA18(char *dst, int index) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void *fn_8025FA18(void)
+extern "C" void *acquireCarIconManager(void)
 {
   int index;
   int count;
