@@ -3,11 +3,9 @@
 
 extern char sUnitDtorRecord8055E6E0[4];
 extern void fn_8000D838(void *queue);
+/* .ctors startup thunk: push this unit's static-destructor record onto the global destructor list (fn_8000D838 tags it 0x31). */
 void registerUnitDtorRecord(void) {
-#define gStaticDtorRecord sUnitDtorRecord8055E6E0
-    /* Push the static-destructor record onto the global destructor list. */
-    fn_8000D838(gStaticDtorRecord);
-#undef gStaticDtorRecord
+    fn_8000D838(sUnitDtorRecord8055E6E0);
 }
 
 #pragma force_active on
