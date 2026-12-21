@@ -1883,7 +1883,7 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4
 }
 #pragma cplusplus reset
 /* No-op stub. */
-void noopSunStub(void) {
+/* Empty placeholder in the sky/sun object-creation module; no callers found. */ void noopSunStub(void) {
 
 }
 
