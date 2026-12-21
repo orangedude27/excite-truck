@@ -340,7 +340,7 @@ void noopStub801B8488(void) {
 }
 #pragma cplusplus off
 /* No operation. */
-void fn_801B84BC(void) {
+void noopArenaMasterStub2(void) {
 
 }
 
