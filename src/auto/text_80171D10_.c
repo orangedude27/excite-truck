@@ -2672,7 +2672,7 @@ __repair_literal = 1;
 }
 #pragma scheduling on
 /* No-op placeholder. */
-void noopReservedInitStub(void) {
+/* Empty reserved slot (a bare blr) placed immediately ahead of fn_80176404, the .ctors initializer that resets the global config struct lbl_80430378 and its companion words in lbl_8055E398..; no decompiled code calls it, so this build leaves it without a body. */ void noopReservedInitStub(void) {
 }
 
 /* Configuration setup at 0x80173058. Vtable offsets and the 64-bit pair return
