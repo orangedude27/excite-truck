@@ -10402,8 +10402,8 @@ extern "C" f32 zeroScalar;
                 *(s32 *)((u8 *)self + 4),
                 self);
 }
-extern "C" s32 fn_80229D5C(s32);
-extern "C" s32 fn_80229D5C(s32 widget) {
+extern "C" s32 widgetField264Ptr(s32);
+extern "C" s32 widgetField264Ptr(s32 widget) {
     /* Field-offset helper: return a pointer to a UI widget's field at +0x264. */
     return widget + 0x264;
 }
