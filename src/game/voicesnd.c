@@ -3,7 +3,7 @@
 // Static-init thunk initStaticSentinelRecord (+ .ctors slot 0x802ED390) remains in
 // auto/text_8020BCB8_.c pending a promotion pass.
 extern void *spuChannelAllocate(int);
-extern void fn_802E6ABC(int);
+extern void getDefaultSoundResourceName(int);
 extern void logSoundGrabFailure(void);
 extern void spuChannelStartLoop(void *);
 extern void spuChannelStart(void *);
@@ -756,7 +756,7 @@ void fn_8020B344(void) {
 #define SND_SetAuxFlags(v, x) spuSetVoiceAuxFlags((v), (x))
 #define SND_Start(v) spuChannelStart(v)      // play once, from the start
 #define SND_StartLoop(v) spuChannelStartLoop(v)  // start looping unless already playing
-#define SND_Name(res) fn_802E6ABC((int)(res))
+#define SND_Name(res) getDefaultSoundResourceName((int)(res))
 #define SND_ReportGrabFailed() logSoundGrabFailure()  // "sound: %08d: grab failed (%s)"
 
 // The volume knobs (MASTER_VOLUME, VOLUME_SCALE, FLOAT_ZERO, FLOAT_ONE,
@@ -968,7 +968,7 @@ void VoiceSnd_mute(void *self) {
 }
 
 extern void *spuChannelAllocate(int);
-extern void fn_802E6ABC(int);
+extern void getDefaultSoundResourceName(int);
 extern void logSoundGrabFailure(void);
 extern void spuChannelStartLoop(void *);
 extern void spuChannelStart(void *);
