@@ -2441,7 +2441,7 @@ extern s32 sPuddleTag;
     }
 }
 /* Trivial stub callback between the puddle-entry adder and the score lookup; does nothing. */
-void fn_8014E7D8(void) {
+void noopPopupDrawStub(void) {
 
 }
 

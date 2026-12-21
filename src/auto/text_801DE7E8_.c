@@ -109,7 +109,7 @@ extern void setUiText(void *, const char *, ...);
 extern int KERNEL_GetTimeMs(void);
 extern void drawArtPanel(int, int, int);
 extern void drawScreenSpaceLines(int, int, int, float, float, float, float, float, float, float, float, float, float);
-extern void fn_8014E7D8(int, int, int);
+extern void noopPopupDrawStub(int, int, int);
 extern int sScreenWidth;
 extern float lbl_80562BE0, lbl_80562BE4, lbl_80562BE8, lbl_80562BEC, lbl_80562BF0, gDefaultEffectsVolume;
 extern char strBetalytVal[], gPopupTable[];
@@ -156,7 +156,7 @@ extern "C" void drawPopupExtras(int arg0) {
         }
         break;
     case 3:
-        fn_8014E7D8(sScreenWidth / 2, 0x6E, 0x32);
+        noopPopupDrawStub(sScreenWidth / 2, 0x6E, 0x32);
         break;
     }
 }
@@ -320,7 +320,7 @@ extern "C" void fn_801DEC18(void) {
     name = (char *)gPopupSounds;
     for (j = 0; j < 4; j++) {
         obj = createSoundObject(base + 0x104, 0);
-        *(void **)name = obj;
+        ((void **)gPopupSounds)[j] = obj;
         if (obj != 0) {
             float v = sp8;
             if (v != *(float *)((char *)obj + 8)) {
@@ -328,10 +328,9 @@ extern "C" void fn_801DEC18(void) {
                 *(float *)((char *)obj + 8) = v;
             }
         }
-        name += 4;
     }
-    gPopupId = 0;
     gPopupSoundIndex = 0;
+    gPopupId = 0;
     gSoundStartTimeLo = -1;
     gSoundStartTimeHi = -1;
     for (unsigned int k = 0; k < 9; k++)
