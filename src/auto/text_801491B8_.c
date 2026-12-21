@@ -1013,7 +1013,7 @@ s32 alwaysFalseInterfaceStubFirst(void) { return 0; }
  * isRacerStillRacing, an entry of this file's big interface table betamasterVTable.
  * Nothing in the game's code names it, so it runs only through the pointer
  * table its entry sits in. */
-void noopInterfaceStubSecond(void) {
+/* Empty no-op callback in the betamasterVTable stub run before isRacerStillRacing; runs only via its pointer-table entry. */ void noopInterfaceStubSecond(void) {
 
 }
 
