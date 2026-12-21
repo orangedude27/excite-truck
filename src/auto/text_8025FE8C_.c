@@ -1313,7 +1313,7 @@ extern u8 lbl_8055C420;
 #pragma pop
 
 /* Store `value` into the s32 pointed to by `dst`. */
-void storeS32Value(s32 *dst, s32 value) { *dst = value; }
+/* Store value into the s32 slot pointed to by dst. */ void storeS32Value(s32 *dst, s32 value) { *dst = value; }
 
 #pragma cplusplus on
 extern "C" void fn_80261AF0(s32 *arg0, s32 arg1)
