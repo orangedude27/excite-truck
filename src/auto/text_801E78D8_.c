@@ -1062,16 +1062,16 @@ long GetPlayerConfigFlag2(long playerIndex) {
 #undef sPlayerConfigs
 }
 
-extern void *lbl_8055AF08;
-/* Return the global race/game phase state lbl_8055AF08 (set via setRacePhase): 0 before start, 1 racing, 3 finishing. */
+extern void *gRacePhase;
+/* Return the global race/game phase state gRacePhase (set via setRacePhase): 0 before start, 1 racing, 3 finishing. */
 void* getRacePhase(void) {
-    return lbl_8055AF08;
+    return gRacePhase;
 }
 
-/* Set the global race/game phase state lbl_8055AF08 (paired with the getRacePhase getter):
+/* Set the global race/game phase state gRacePhase (paired with the getRacePhase getter):
  * 0 before start, 1 racing, 3 finishing. */
 void setRacePhase(void *phase) {
-    lbl_8055AF08 = phase;
+    gRacePhase = phase;
 }
 
 #pragma opt_propagation off
