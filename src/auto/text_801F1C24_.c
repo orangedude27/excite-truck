@@ -1247,7 +1247,7 @@ void fn_801F3514(void *arg0)
 }
 #pragma pop
 /* Advance the sun/flare position by the velocity vector stored at +4 of the object (tail-call into updateSunFlarePosition). */
-void fn_801F371C(int object) {
+void updateSunFlareDirection(int object) {
     updateSunFlarePosition(object + 4);
 }
 
