@@ -64,7 +64,7 @@ void initTrackGrfResource(void) {
  * tick -- or, with no context loaded, the menu-side update drawFallbackScene.
  * stepSceneFrame calls it after its sibling step for the empty case,
  * stepSceneWithoutEBContext. */
-void stepSceneWithEBContext(void) {
+/* Per-frame scene step with a loaded context: tail-call stepEBScene. */ void stepSceneWithEBContext(void) {
 #define StepEBScene stepEBScene
     StepEBScene();
 #undef StepEBScene
