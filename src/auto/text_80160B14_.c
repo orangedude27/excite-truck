@@ -67,6 +67,5 @@ float alwaysReturnsFiveF32Stub(void) {
     return 5.0f;
 }
 
-/* Empty stub. */
 /* Empty no-op stub (bare blr): the last placeholder in this unit's run of tiny stubs; no direct callers in the decomp. */ void emptyNoopStub(void) {
 }
