@@ -1300,9 +1300,9 @@ extern "C" void dispatchHybridEvent(void *hybrid, s32 value1, s32 value2, s32 ev
 
 #pragma cplusplus off
 
-/* No-op hook: forwards to the empty stub fn_801B6664, so it has no effect. */
+/* No-op hook: forwards to the empty stub noopStub801B6664, so it has no effect. */
 void fn_80191060(void) {
-    fn_801B6664();
+    noopStub801B6664();
 }
 
 #pragma cplusplus on

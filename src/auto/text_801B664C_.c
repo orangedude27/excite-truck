@@ -25,7 +25,7 @@ void fn_801B665C(void) {}
 void fn_801B6660(void) {}
 
 /* No operation. */
-void fn_801B6664(void) {}
+void noopStub801B6664(void) {}
 
 /* Default/stub query hook: always reports false (zero) to the callers that gate optional callbacks on it. */
 /* Stub query hook (hybrid vtable slot): always reports the feature disabled. */ s32 isHybridFeatureEnabled(void) {
