@@ -125,7 +125,7 @@ void clearSceneMaterialsThunk(void) {
 }
 
 /* Thunk: update all active scene objects in the context. */
-void frameCachedSubsystemsThunk(void) {
+/* Tail-call thunk of frameCachedSubsystems. */ void frameCachedSubsystemsThunk(void) {
     frameCachedSubsystems();
 }
 
