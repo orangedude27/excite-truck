@@ -70,9 +70,9 @@ void initializeVehiclePools(int vehicleCount) {
 void ccListElementCtor(void) {
 }
 
-/* Empty constructor callback for csList (0x1F0-byte orientation record) pool elements. */
+/* Per-element constructor callback of the csList pool (0x1F0-byte orientation
+ * records): constructNewArray calls it for each element and it does nothing. */
 void csListElementCtor(void) {
-
 }
 
 /* Empty constructor callback for massList (0xB0-byte body record) pool elements. */
