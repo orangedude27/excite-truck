@@ -405,7 +405,7 @@ extern "C" void vfInitSuccessHook(void);
 extern "C" void getCurrentTaskIdThunk(void);
 extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void homeButtonEmptyMethod(void);
-extern "C" void fn_800CF284(void);
+extern "C" void homeButtonEventHandlerEmptySlot38(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
 extern "C" void detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(void*, void*, u32, void*, void*, void*);
 extern "C" s32 lbl_802F4588[];
@@ -3432,7 +3432,7 @@ extern void fn_800C6CE8(void *arg0);
 
 
 /* No-op virtual stub: an empty method slot in the homebutton vtables (e.g.
- * lbl_8031E700 at +0x34), grouped with the other empty stubs fn_800CF284/
+ * lbl_8031E700 at +0x34), grouped with the other empty stubs homeButtonEventHandlerEmptySlot38/
  * homeButtonEmptyStub/fn_800CF28C/fn_800CF290.  Calling it does nothing. */
 extern "C" void homeButtonEmptyMethod2(void) {
 
@@ -3440,12 +3440,12 @@ extern "C" void homeButtonEmptyMethod2(void) {
 
 /* No-op virtual method: an empty slot in the homebutton::HomeButtonEventHandler
  * vtable (lbl_8031E700 at +0x38), one of several empty stubs that do nothing. */
-void fn_800CF284(void) {
+void homeButtonEventHandlerEmptySlot38(void) {
 
 }
 
 /* No-op virtual stub: an empty method slot in the homebutton vtables (e.g.
- * lbl_8031E700), grouped with the other empty stubs homeButtonEmptyMethod2/fn_800CF284/
+ * lbl_8031E700), grouped with the other empty stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/
  * fn_800CF28C/fn_800CF290.  Calling it does nothing. */
 extern "C" void homeButtonEmptyStub(void) {
 
@@ -3453,7 +3453,7 @@ extern "C" void homeButtonEmptyStub(void) {
 
 /* No-op virtual stub: an empty method slot shared by the homebutton vtables
  * (e.g. lbl_8031E700 at +0x2C and lbl_8031E780), alongside the other empty
- * stubs homeButtonEmptyMethod2/fn_800CF284/homeButtonEmptyStub/fn_800CF290.  Calling it does
+ * stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub/fn_800CF290.  Calling it does
  * nothing. */
 extern "C" void fn_800CF28C(void) {
 
@@ -3461,7 +3461,7 @@ extern "C" void fn_800CF28C(void) {
 
 /* No-op virtual stub: an empty method slot shared by several homebutton
  * vtables (e.g. lbl_8031E700 at +0x28, lbl_8031E780 and lbl_8031E7E8 at +0x8),
- * grouped with the other empty stubs homeButtonEmptyMethod2/fn_800CF284/homeButtonEmptyStub/
+ * grouped with the other empty stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub/
  * fn_800CF28C.  Calling it does nothing. */
 extern "C" void fn_800CF290(void) {
 
@@ -7125,7 +7125,7 @@ extern "C" void ShutdownSoundSystemImpl(void);
 }
 
 /* No-op virtual stub: empty method slot at +0x18 of the homebutton vtables
- * (e.g. lbl_8031E700), grouped with homeButtonEmptyMethod2/fn_800CF284/homeButtonEmptyStub and
+ * (e.g. lbl_8031E700), grouped with homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub and
  * fn_800CF28C/fn_800CF290. Calling it does nothing. */
 /* Empty no-op method slot at +0x18 of the homebutton vtables; calling it does nothing. */ void homeButtonEmptyMethod(void) {
 
