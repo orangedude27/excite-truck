@@ -3578,7 +3578,7 @@ void noopStub8018BF5C(void) {
 }
 
 /* Empty stub (no operation). */
-void noopStub8018BF60(void) {
+/* Unreferenced empty stub (single blr) between the false-returning virtual zeroReturnVirtual and returnConstant_8018BF64. */ void noopStub8018BF60(void) {
 
 }
 
