@@ -2546,7 +2546,7 @@ extern "C" f32 getDifficultyValue(s32 stageIndex, s32 difficultyType) {
 extern "C" void releaseFontBlock(s32 handle);
 extern "C" void releaseTextureRef(s32 handle);
 extern "C" void MRModel_ReleaseModel(s32 handle);
-extern "C" void fn_80167838(void);
+extern "C" void betamasterNoopTeardown(void);
 extern "C" void shutdownModelSubsystem(void);
 extern "C" void teardownPickupManager(void);
 extern "C" void unregisterPhysicsListener(void *obj);
@@ -2673,7 +2673,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
         /* no manager any more, and the systems noopBetamasterSetupHook / registerSceneObjects started */
         betamasterInstance = 0;
-        fn_80167838();
+        betamasterNoopTeardown();
         shutdownModelSubsystem();
         /* the 8 race entries themselves, through their cleanup destroyRaceEntry */
         __array_delete(master+0x9e4,(void *)destroyRaceEntry,0xc0,8);
@@ -2736,7 +2736,7 @@ static inline void DeleteItem8014E9C4(char *item) {
 }
 extern "C" void releaseTextureRef(s32);
 extern "C" void MRModel_ReleaseModel(s32);
-extern "C" void fn_80167838(void), shutdownModelSubsystem(void), teardownPickupManager(void);
+extern "C" void betamasterNoopTeardown(void), shutdownModelSubsystem(void), teardownPickupManager(void);
 extern "C" void unregisterPhysicsListener(void *), removeFromDispatchList(void *), removeFromSecondDispatchList(void *);
 /* pointer array member (data, count, capacity) */
 struct PtrArray8014E9C4 { void **data; s32 count; s32 capacity; };

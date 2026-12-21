@@ -25,7 +25,7 @@ void noopBetamasterSetupHook(void) {}
  * with shutdownModelSubsystem, once the manager object is released; its counterpart on the
  * create side is noopBetamasterSetupHook (called by createBetamaster).  This build has nothing
  * to undo here. */
-void fn_80167838(void) {}
+void betamasterNoopTeardown(void) {}
 
 /* Empty stub. */
 void fn_8016783C(void) {}
