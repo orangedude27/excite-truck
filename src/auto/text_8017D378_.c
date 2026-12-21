@@ -974,4 +974,4 @@ extern float floatOnePointZero;
 long getTriggerParamField118(long base) { return base + 0x118; }
 
 /* Return the address of the embedded field at offset 0x70 of base. */
-long getTriggerParamField70(long base) { return base + 0x70; }
+/* Return the address of the effect field at +0x70 of the trigger param block. */ long getTriggerParamField70(long paramBase) { return paramBase + 0x70; }
