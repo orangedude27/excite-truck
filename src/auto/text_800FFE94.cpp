@@ -774,9 +774,9 @@ extern "C" float getWsdPlayerLpfFreq(void *wsdPlayer) {
     return *(float*)((char*)wsdPlayer + 0x2C);
 }
 
-extern "C" float getWsdPlayerPan(void* player) {
+/* WsdPlayer vtable slot 0x4C GetPan: returns mExtPan (+0x28). */ extern "C" float getWsdPlayerPan(void* wsdPlayer) {
     /* Return the sound player's float parameter at +0x28 (the field setWsdPlayerPanAtomic sets). */
-    return *(float*)((char*)player + 0x28);
+    return *(float*)((char*)wsdPlayer + 0x28);
 }
 
 /* Returns this WsdPlayer's volume (float at +0x3C; set by SeqPlayer::SetVolume). */ extern "C" float getWsdPlayerVolume(void* wsdPlayer) {
