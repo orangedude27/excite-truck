@@ -3449,7 +3449,7 @@ typedef void (*NoopHandler)(s32, s32, s32);
     return gZero;
 }
 
-extern "C" void noopStub801FC66C(void) {
+/* Unreferenced empty stub (blr only) in the sound unit, before its sibling stub at 0x801FC670. */ extern "C" void noopStub801FC66C(void) {
     /* Empty stub: no operation in this build. */
 }
 
