@@ -3015,8 +3015,8 @@ f32 fn_8018AE44(void) {
     return F_0;
 }
 
-extern f32 fn_8018AE4C(void);
-f32 fn_8018AE4C(void) {
+extern f32 getDefaultOffsetZ(void);
+f32 getDefaultOffsetZ(void) {
     return F_0;
 }
 

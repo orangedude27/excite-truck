@@ -2040,7 +2040,7 @@ extern void resetCarGearDir(void *);
 extern void setTruckStateFlag260D(void *, s32);
 extern void setCarFloat2600(void *);
 extern void setCarFloat2604(void *, f32);
-extern f32 fn_8018AE4C(void *, f32);
+extern f32 getDefaultOffsetZ(void *, f32);
 extern void fn_8018AE54(void *, f32);
 extern s32 getCarIndex();
 extern void notifyArenaMasterOfTruck(s32);
@@ -2488,7 +2488,7 @@ void fn_80191AB4(void *arg0) {
         temp_f1_13 = lbl_805620D0 * temp_f27;
         temp_f24_4 = (temp_f1_13 + (lbl_805620D0 * temp_f26)) * var_f2_2;
         temp_r3_31 = (*(void ***)((char *)(arg0) + 0x38));
-        (*(s32 (**)(void **, f32, f32, f32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x50))((*(void ***)((char *)(arg0) + 0x38)), gConstFloatZero, lbl_805620D0 * fn_8018AE4C(temp_r30_3, temp_f1_13), temp_f28 + temp_f24_4);
+        (*(s32 (**)(void **, f32, f32, f32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x50))((*(void ***)((char *)(arg0) + 0x38)), gConstFloatZero, lbl_805620D0 * getDefaultOffsetZ(temp_r30_3, temp_f1_13), temp_f28 + temp_f24_4);
         temp_r30_4 = (*(void **)((char *)(arg0) + 0x34));
         var_f1 = (*(f32 *)((char *)(temp_r30_4) + 0x25D4)) / lbl_805620D8;
         if (gConstFloatOne < var_f1) {
@@ -2919,7 +2919,7 @@ extern f32 fn_8018AE3C(void *);
     *(f32 *)((u8 *)__AXGetStudio_80178C90() + 8) = paramValue;
     paramValue = fn_8018AE3C(*(void **)((u8 *)source + 0x34));
     *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0xC) = paramValue;
-    paramValue = ((f32 (*)(void *))fn_8018AE4C)(*(void **)((u8 *)source + 0x34));
+    paramValue = ((f32 (*)(void *))getDefaultOffsetZ)(*(void **)((u8 *)source + 0x34));
     *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0x10) = paramValue;
 }
 #pragma pop
