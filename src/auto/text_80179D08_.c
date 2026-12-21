@@ -260,7 +260,7 @@ extern "C" void appendMeasuredChild(void *container, void *child) {
 #pragma cplusplus reset
 #pragma pop
 /* Empty stub. */
-void fn_8017A004(void) {
+void noopStub8017A004(void) {
 
 }
 
