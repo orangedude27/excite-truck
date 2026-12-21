@@ -104,7 +104,7 @@ void fn_8029798C(void *modelSource, void *sourceMatrix, int groupMask, float fad
 }
 
 /* Set the static-shadow module's shadow-volume handle (0x50000000 sentinel at init, 0 to clear). */
-void setShadowVolumeHandle(void* shadowVolumeHandle) {
+/* Store the static-shadow module's shadow-volume handle in sShadowVolumeHandle (0x50000000 sentinel at init, 0 to clear). */ void setShadowVolumeHandle(void* shadowVolumeHandle) {
     sShadowVolumeHandle = shadowVolumeHandle;
 }
 
