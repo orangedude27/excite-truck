@@ -146,14 +146,14 @@ public:
 };
 #pragma cplusplus reset
 
-/* Callback wrapper (like fn_80171D18 below): forward to fn_80171930 with the
+/* Callback wrapper (like firePendingTriggersCallback below): forward to fn_80171930 with the
  * pointer backed up to its enclosing structure (userData - 4).  fn_80171930 is
  * one of the same family of handlers but the game left it empty: its body is a
  * single blr. */
 /* Callback wrapper: forward to the game-left-empty handler fn_80171930 with the pointer backed up to its enclosing structure (userData - 4). */ void callEmptyHandlerCallback(int userData) { fn_80171930(userData - 4); }
 
 /* Callback wrapper: forward to firePendingTriggers with the pointer backed up to its enclosing structure (userData - 4). */
-void fn_80171D18(int userData) { firePendingTriggers(userData - 4); }
+void firePendingTriggersCallback(int userData) { firePendingTriggers(userData - 4); }
 
 /* Callback wrapper: forward to resetTriggerFiredFlags with the pointer backed up to its enclosing structure (userData - 4). */
 void fn_80171D20(int userData) { resetTriggerFiredFlags(userData - 4); }
