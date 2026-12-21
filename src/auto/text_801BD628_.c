@@ -75,9 +75,9 @@ void ccListElementCtor(void) {
 void csListElementCtor(void) {
 }
 
-/* Empty constructor callback for massList (0xB0-byte body record) pool elements. */
+/* Per-element constructor callback of the massList pool (0xB0-byte body records):
+ * constructNewArray calls it for each element and it does nothing. */
 void massListElementCtor(void) {
-
 }
 
 /* Releases the per-vehicle simulation pools initializeVehiclePools allocated: the mass, cs
