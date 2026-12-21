@@ -409,7 +409,7 @@ void fn_801291C4(void) {
 }
 
 /* Return this heap region's high-water-mark field (offset 0x8), the upper bound used by arenaUsedBytes. */
-s32 fn_8012920C(void *region) { return ((s32 *)region)[2]; }
+s32 heapRegionHighWater(void *region) { return ((s32 *)region)[2]; }
 
 /* No-op placeholder hook; one of a run of adjacent empty stubs
  * (fn_80129214, fn_80129218, ...) that intentionally do nothing. */
