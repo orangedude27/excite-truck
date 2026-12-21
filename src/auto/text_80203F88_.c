@@ -74,7 +74,7 @@ void fn_80204008(void) {
  * (fn_801FA7F4), so only the stage load -- initObjectResources -> createDynoObjectsFromList(list, 3)
  * over a resource's "objects" child -> createDynoObject -> fn_801F973C -- reaches
  * this hook, where the per-type extra setup would happen. */
-void fn_80204018(void *typeDef, void *params) {
+void noopStageObjectLoadHook(void *typeDef, void *params) {
 
 }
 
@@ -308,7 +308,7 @@ s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, f32 *m, s32 screenX, 
 /* Empty scratch hook of this unit -- the stage/terrain module that owns the
  * screen-ray ground probe fn_80204054.  Its neighbours here are the no-op
  * handlers this module supplies where a caller expects a function: ignoreNotifySink
- * (the scratch handler the resource loader forwards to), fn_80204018 (empty
+ * (the scratch handler the resource loader forwards to), noopStageObjectLoadHook (empty
  * stage-object handler) and drawDebugWorldPoint (debug world-point draw, empty in this
  * build).  No function in the game calls noopTerrainScratchHook, so this one is never even
  * reached; it does nothing either way. */

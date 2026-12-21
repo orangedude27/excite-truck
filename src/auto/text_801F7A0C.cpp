@@ -1574,7 +1574,7 @@ extern "C" void *findOrCreateDynoObject(void *name) {
 #pragma dont_inline reset
 extern "C" void transformPoint(void *, void *, void *);
 extern "C" void mat33Mul(void *, void *, void *);
-extern "C" void fn_80204018(void *, void *);
+extern "C" void noopStageObjectLoadHook(void *, void *);
 extern "C" u8 lbl_8055EC7C;
 extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
 {
@@ -1619,7 +1619,7 @@ extern "C" void fn_801F973C(void *arg0, void *arg1, u32 arg2)
   }
   if ((arg2 & 1) != 0)
   {
-    fn_80204018(arg0, arg1);
+    noopStageObjectLoadHook(arg0, arg1);
   }
 }
 
