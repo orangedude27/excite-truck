@@ -4220,9 +4220,9 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
     }
 }
 #pragma opt_propagation reset
-extern "C" void setPaneComponentPane(void *object, s32 value) {
-    /* Store value into the 32-bit field at offset 0x2C of object. */
-    *(s32 *)((u8 *)object + 0x2C) = value;
+/* Link an nw4hbm::lyt::Pane to this homebutton GUI pane component (component+0x2C); setter twin of getPaneComponentPane. */
+extern "C" void setPaneComponentPane(void *component, void *pane) {
+    *(void **)((u8 *)component + 0x2C) = pane;
 }
 
 #pragma push
