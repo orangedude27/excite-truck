@@ -2261,7 +2261,7 @@ extern "C" u32 fn_802A4A18(void) { return 1; }
 // (one of the ids 1-6 the createTerrainTrailHandler cache keys on).
 extern "C" u32 fn_802A4A38(void) { return 5; }
 
-extern "C" u32 getMudTrailHandlerType(void) {
+/* getType() virtual for the mud trail handler: returns its fixed type id 6, the key createTerrainTrailHandler's cache uses to pick constructMudTrailHandler. */ extern "C" u32 getMudTrailHandlerType(void) {
     /* Return this ebi::title class's unique type identifier (6) in the 1-based sequence. */
     return 6;
 }
