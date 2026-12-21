@@ -1974,13 +1974,13 @@ float fn_801815C4(void *obj) {
     return *(float *)((char *)obj + 0x28);
 }
 
-/* Read the running minimum at +0x50 of a min-tracker object (kept by updateRunningMinimum, reset by fn_801815D4). */
+/* Read the running minimum at +0x50 of a min-tracker object (kept by updateRunningMinimum, reset by setRunningMinimum). */
 int getRunningMinimum(void *tracker) {
     return *(int *)((char *)tracker + 0x50);
 }
 
 /* Set the running-minimum field at +0x50 (paired with the getRunningMinimum getter and updateRunningMinimum updater). */
-void fn_801815D4(void *arg0, int minValue) {
+void setRunningMinimum(void *arg0, int minValue) {
     typedef struct { char pad[0x50]; int minValue; } MinTracker;
     ((MinTracker *)arg0)->minValue = minValue;
 }
