@@ -84,9 +84,9 @@ int buildCameraBasis(void *frame) {
     PSVECCrossProduct((float *)&basis->forward, (float *)&basis->right, (float *)&basis->up);
 }
 
-int *getTMHParamValueField(int params) {
+/* Return the address of the raw 16-byte value field (+0x2C) of a TMH render parameter block. */ int *getTMHParamValueField(int renderParams) {
     /* Return the address of the raw 16-byte value field (+0x2C) of a TMH render parameter block. */
-    return (int *)(params + 0x2C);
+    return (int *)(renderParams + 0x2C);
 }
 
 /* Return 1 when the camera-to-object vector (object +0x24) points against the object's direction (+0x18): dot &lt; 0.0f. */ int isObjectFacingAwayFromCamera(int object) {
