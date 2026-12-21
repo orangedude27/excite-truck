@@ -400,7 +400,7 @@ int getPreviousReplayFrameTick(int arg0);
 }
 
 /* Return the replay frame at index from the FramePool at +4 of the queue; the tail-call passes the frame pointer back in r3 and callers use it. */
-void getReplayFrameAt(int queue, int index) {
+/* Returns the ReplayFrame at index in the FramePool at +4 of the queue (callers use the pointer passed back in r3). */ void getReplayFrameAt(int queue, int index) {
     getReplayFrameSlot(queue + 4, index);
 }
 
