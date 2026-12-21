@@ -66,7 +66,7 @@ extern void setGameFlowState(s32);
 extern void startCutsceneReplayPlayback(void);
 extern void restartPhysicsFade(void);
 extern s32 getActiveCameraMode(void);
-extern s32 fn_801CB8FC(void);
+extern s32 canAccessStatsThunk(void);
 extern void resetHudState(void);
 extern void setPlayerSlotState(s32, s32);
 extern s32 isFrameLimitReached(void);
@@ -829,7 +829,7 @@ void fn_80009534(void) {
     var17 = 0;
     lbl_8055D37A = var17;
     var16 = 0;
-    if (fn_801CB8FC() != 0)
+    if (canAccessStatsThunk() != 0)
         goto skip16;
     var16 = 1;
 skip16:

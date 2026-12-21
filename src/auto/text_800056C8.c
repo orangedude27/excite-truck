@@ -1818,7 +1818,7 @@ extern s32 handleGlobalKeyInput(void);
 extern s32 allPlayersPassGate(void *, void *);
 extern void fn_80276DC8(s32);
 extern void *getSceneState(void);
-extern s32 fn_801CB8FC(void);
+extern s32 canAccessStatsThunk(void);
 #pragma scheduling on
 void fn_800077E4(void *arg0) {
     void *base = sRaceState;
@@ -1966,7 +1966,7 @@ void *getIntroOverlayName(void) {
  * clear the DSP-init flag and the overlay's state word, picks a display mode from the
  * session's player count (3 with more than one player) or the scene-state word (2 for
  * scenes 0x180201/0x180302/0x180303/0x180304, else 1), clears the field at +0x8, sets
- * the field at +0x10 when stats are not accessible (fn_801CB8FC), and marks the DSP
+ * the field at +0x10 when stats are not accessible (canAccessStatsThunk), and marks the DSP
  * initialized again. */
 extern "C" void initResultsOverlay(void *self) {
     class OverlayVTable {
@@ -1991,7 +1991,7 @@ extern "C" void initResultsOverlay(void *self) {
     }
     ((s32 *)self)[2] = 0;
     ((s32 *)self)[4] = 0;
-    if (fn_801CB8FC() == 0) ((s32 *)self)[4] = 1;
+    if (canAccessStatsThunk() == 0) ((s32 *)self)[4] = 1;
     gDspModeConfig[1] = 1;
 }
 #pragma cplusplus off

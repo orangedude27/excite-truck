@@ -344,7 +344,7 @@ void releaseStatsIfIdle(void) {
     releaseStatManagerStats();
 }
 
-void fn_801CB8FC(void) {
+void canAccessStatsThunk(void) {
     /* Check whether a stat context/index is currently available (wrapper around stat access check). */
     canAccessStats();
 }
