@@ -31,7 +31,7 @@ extern u32 isNotShadowMapMode(void);
 extern f32 lbl_805630DC;
 extern f32 lbl_805630E0;
 extern double lbl_805630E8;
-extern double fn_8002EFAC(double);
+extern double asinThunk(double);
 extern void drBlendTextures(f32, s32, s32);
 typedef struct { s32 w0; s32 w1; } lbl_8048897C_entry;
 struct lbl_8048897C_t { lbl_8048897C_entry* ptr; s32 count; s32 unk_08; s32 unk_0C; };
@@ -184,7 +184,7 @@ void fn_80202D50(f32 *arg0) {
     arg0[1] = y;
     arg0[2] = arg0[2] * inv;
     ny = (lo > ny) ? lo : ny;
-    th = (lbl_805630DC * (f32)fn_8002EFAC(ny)) / lbl_805630E0;
+    th = (lbl_805630DC * (f32)asinThunk(ny)) / lbl_805630E0;
     r = 0;
     for (i = 1, e = gNumberedTextureList.ptr + 1; i < gNumberedTextureList.count; e++, i++) {
   f32 temp3;

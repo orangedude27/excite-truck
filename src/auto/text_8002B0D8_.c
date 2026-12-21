@@ -1573,7 +1573,7 @@ double acosThunk(double x) {
 }
 
 /* MSL asin() wrapper: tail-call the fdlibm arcsine kernel on x. */
-double fn_8002EFAC(double x) {
+double asinThunk(double x) {
     return __ieee754_asin(x);
 }
 
