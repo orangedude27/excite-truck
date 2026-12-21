@@ -27,7 +27,7 @@ int writeTexelNibble(short, short, unsigned int);
 /* Empty placeholder callback kept in the run of no-op entry points after noOpTreeHitRecordCtor. */ void noOpTreePlaceholder1C2C(void) {}
 
 /* Intentionally empty no-op; one of a run of placeholder entry points kept in the table. */
-void noOpTreePlaceholder1C30(void) {}
+/* Empty no-op callback slot (+0xC) in the tree-hit listener table lbl_8034AF48, between noOpTreePlaceholder1C2C and the tree-hit handler fn_802C1C34. */ void noOpTreePlaceholder1C30(void) {}
 
 #pragma push
 #pragma processor 750
