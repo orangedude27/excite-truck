@@ -980,7 +980,7 @@ void fn_802E9874(void) {}
 void ignoreNandSaveCallbackNoop(void) {}
 
 /* No-op NAND-save hook: game-menu init passes this a callback pointer (fn_8023F694), but this build discards it. */
-void fn_802E987C(void) {}
+void nandSaveNoopHook2(void) {}
 
 /* No-op callback-registration hook: startup passes it a menu-handler function
  * pointer (fn_8023F2C4), but this build ignores the registration. */
