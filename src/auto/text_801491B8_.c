@@ -4429,10 +4429,10 @@ s32 areAllPlayersReady(void *base) {
     return 1;
 }
 
-u32 alwaysTrueRaceQuery(void) {
-    /* Constant predicate (returns 1 / true); likely a virtual getter reached through a dispatch table. */
-    return 1;
-}
+/* Constant-true predicate of the race-manager vtable stubs (next to
+ * areAllPlayersReady); no code calls it by name, so it only runs through a
+ * dispatch table. */
+u32 alwaysTrueRaceQuery(void) { return 1; }
 
 #pragma cplusplus on
 #pragma use_lmw_stmw off
