@@ -1307,7 +1307,7 @@ extern long sFrameStepTimer[];
 /* No-op hook of the scene/system manager, placed between the object-table
  * update runPostRaceObjectUpdates and the global shutdown globalShutdown.  It compiles to a
  * bare blr and no caller has shown up in the decompiled code yet. */
-void fn_801791A4(void) {
+void noopSceneSystemManagerHook(void) {
 
 }
 
