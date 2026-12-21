@@ -220,7 +220,7 @@ extern void updateSparkSystemThunk(s32);
 extern void updateSparkSystem(s32);
 extern void updateGlassShards(s32);
 
-extern void fn_80288A70(void *, f32 *, f32);
+extern void noopExplosionVectorHook(void *, f32 *, f32);
 extern void queueExplosionSpawn(void *, s32, f32);
 extern s32 explosionSequence;
 extern f32 kScalarZero;
@@ -938,7 +938,7 @@ s32 fn_8028BA44(void *arg0) {
     locals.sp8 = 0.0f;
     locals.spC = 0.0f;
     locals.sp10 = 0.0f;
-    ((void (*)(void *, f32 *, f32))fn_80288A70)(arg0, &locals.sp8, *(f32 *)((u8 *)arg0 + 0xC));
+    ((void (*)(void *, f32 *, f32))noopExplosionVectorHook)(arg0, &locals.sp8, *(f32 *)((u8 *)arg0 + 0xC));
     val = *(f32 *)((u8 *)arg0 + 0xC);
     gval = explosionSequence;
     queueExplosionSpawn(arg0, gval, val);

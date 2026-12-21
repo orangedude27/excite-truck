@@ -152,7 +152,7 @@ void spawnMiscEffectSecondary(int source, int target) {
 
 /* No-op physics helper: called with an object and an output vector pointer, would
    extract a position/vector into the caller's floats but does nothing in this build. */
-void fn_80288A70(void) {}
+void noopExplosionVectorHook(void) {}
 
 extern float readFrameTime(void);
 extern int sEngineSmokeMgr, sExhaustSmokeMgr, sRadiatorSmokeMgr;
