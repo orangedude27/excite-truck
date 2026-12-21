@@ -3674,7 +3674,7 @@ extern "C" void Manager_onEvent(void *manager) {
     *(s8 *)(base + index + 4) = value;
 }
 
-extern "C" void homeButtonEventHandlerEmptySlot2C(void) {
+/* Empty no-op override at vtable slot +0x2C (vf9) of the homebutton PaneComponent class (vtable lbl_8031E780). */ extern "C" void homeButtonEventHandlerEmptySlot2C(void) {
     /* No-op virtual method (slot +0x2C / vf9) of the homebutton::gui
      * PaneComponent-derived class whose vtable is lbl_8031E780: an empty
      * override that does nothing. */
