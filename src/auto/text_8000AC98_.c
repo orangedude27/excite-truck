@@ -32,7 +32,7 @@ void noopDefaultCallbackFirst(void) { return; }
 /* Default game-mode callback slot that always reports false (0) in this build. */
 int alwaysFalseDefaultCallback(void) { return 0; }
 
-void noopDefaultCallbackThird(void) {
+/* No-op callback stub: another empty default slot in this module's run-callback table; does nothing in this build. */ void noopDefaultCallbackThird(void) {
     /* No-op callback stub: another empty default slot in this module's run
        (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, ...); does nothing in this build. */
     return;
