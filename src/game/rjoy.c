@@ -39,7 +39,7 @@ extern char ConfigGetWpadMotorMode(void);
   void RjoySetRumbleLevel(int, float, float);
 /* Stub for the rjoy input-filter predicate (called with a controller channel):
    always returns 0, so this filter path never marks input as filtered. */
-int fn_802E77B8(void) { return 0; }
+int rjoyIsInputFiltered(void) { return 0; }
 
 #pragma push
 #pragma dont_inline on
@@ -618,7 +618,7 @@ void rjoyPollControllers(void) {
             record[0xC5] = 0;
         }
 
-        filtered = (((int (*)(int))fn_802E77B8)(channel) != 0 &&
+        filtered = (((int (*)(int))rjoyIsInputFiltered)(channel) != 0 &&
             record[0x2B] != 0 && record[0x29] != 0 &&
             record[0x27] != 0) ? 1 : 0;
         timeNow = KERNEL_GetTimeMs();
