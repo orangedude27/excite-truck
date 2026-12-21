@@ -1104,7 +1104,7 @@ extern "C" void updateObstacle(void *obstacle) {
 #pragma cplusplus reset
 
 #pragma scheduling on
-void noopStubAlias(void) {
+/* Tail-call alias of noopStub in the obstacle module; no direct callers found in source. */ void noopStubAlias(void) {
     /* Tail-call wrapper for noopStub. */
     noopStub();
 }
