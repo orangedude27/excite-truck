@@ -760,7 +760,7 @@ float __repair_temp_f3_1;
 }
 
 /* No-op callback (empty stub). */
-void noopStub8017C7C0(void) {
+/* Unreferenced empty stub (single blr) in the phob/physics unit, between noopPhysicsModuleStub and noopStub8017C7C4. */ void noopStub8017C7C0(void) {
 
 }
 
