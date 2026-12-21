@@ -372,7 +372,7 @@ void fn_80005B68(void) {
 
 #pragma push
 #pragma dont_inline on
-void fn_80005B6C(void) {
+void noopFrameEndHook(void) {
     /* Empty no-op hook run near the end of the frame update dispatch
      * (runSceneUpdate); one of a run of default callback slots that do nothing. */
     return;
@@ -1595,7 +1595,7 @@ void runSceneUpdate(void) {
     drawAllPlayerHuds();
 
 done:
-    fn_80005B6C();
+    noopFrameEndHook();
     ((void (*)(s32))fn_80005B70)(0);
     reservedNoOp0();
     reservedNoOp1();
