@@ -1419,11 +1419,9 @@ void bumpRaceStepCount(void) {
 }
 
 void* getRaceStepCount(void) {
-    /* raceStepCount is the global step counter advanced by the audio update
-     * hooks (startRaceStepSequence / bumpRaceStepCount); return its current value. */
-    #define gStepCount raceStepCount
-    return (void *)gStepCount;
-    #undef gStepCount
+    /* Return the current global race step counter (raceStepCount), which the
+     * audio update hooks advance; returned as void* for its callers. */
+    return (void *)raceStepCount;
 }
 
 extern int isReplayModeActive(void);
