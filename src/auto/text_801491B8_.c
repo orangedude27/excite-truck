@@ -3546,7 +3546,7 @@ void fn_80150BDC(void *arg0) {
     }
 }
 /* Constant-zero stub: always reports false / no value (likely a registered callback). */
-s32 fn_80151604(void) { return 0; }
+s32 alwaysFalseHook(void) { return 0; }
 
 /* Return a status flag word: 0x5608 when the current race state is active,
    otherwise 0x160B or 0x564B depending on the stored value, with bit 6 masked off. */
