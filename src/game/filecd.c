@@ -30,7 +30,7 @@ public:
     virtual int tell(void);                       // 0x1C FileDisk_getCursor
     virtual int seek(int pos);                    // 0x20 FileDisk_seek
     virtual void seekRelative(int delta);         // 0x24 FileDisk_seekRelative
-    virtual void flush(void);                     // 0x28 fn_802E46A0
+    virtual void flush(void);                     // 0x28 FileDisk_flush
     virtual void *getOwner(void);                 // 0x2C FileDisk_getOwner
     virtual void release(int freeSlot);           // 0x30 FileDisk_release
     char info[0x3C];     // 0x04 DVD info block: +0x30 file address, +0x34 length, +0x38 position
@@ -502,6 +502,6 @@ int FileDisk_readAsync(void *file, void *dst, int len) {
 #pragma cplusplus off
 /* FileDisk::flush (vtable slot 0x28) - a DVD file node is read-only and buffered
  * by the DVD services, so there is nothing for it to flush. */
-void fn_802E46A0(void) {
+void FileDisk_flush(void) {
 }
 
