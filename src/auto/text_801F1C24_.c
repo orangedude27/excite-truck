@@ -898,7 +898,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
     }
     return arg0;
 }
-void fn_801F2E88(void *arg0, void *arg1) {
+void drawCameraFacingBillboards(void *arg0, void *arg1) {
     extern float floatAtan2(void);
     extern void normalizeVectorInPlace(void *);
     extern void vec3Assign(float *,float *);
@@ -1845,8 +1845,9 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4
         virtual void v16() = 0;
         virtual float get(int) = 0;
     };
-    int count;
+    register void *entry;
     unsigned value;
+    int count;
     void *path;
     void *obj;
     register void *newobj;
@@ -1867,16 +1868,15 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4
     obj = *(void **)((char *)arg0 + 4);
     value = *(int *)((char *)arg2 + 4);
     count = *(int *)((char *)obj + 0x104);
-    f = lbl_80562F40;
-    arg2 = (char *)obj + (count << 4);
-    *(int *)((char *)arg2 + 4) = value;
-    *(int *)((char *)arg2 + 8) = arg3;
-    *(float *)((char *)arg2 + 0xC) = f;
-    *(float *)((char *)arg2 + 0x10) = f;
+    entry = (char *)obj + (count << 4);
+    *(int *)((char *)entry + 4) = value;
+    *(int *)((char *)entry + 8) = arg3;
+    *(float *)((char *)entry + 0xC) = 0.0f;
+    *(float *)((char *)entry + 0x10) = 0.0f;
     item = findParamObject(path);
     if (item) {
-        *(float *)((char *)arg2 + 0xC) = ((Dummy *)item)->get((int)&lbl_8055B150);
-        *(float *)((char *)arg2 + 0x10) = ((Dummy *)item)->get((int)&lbl_8055B148);
+        *(float *)((char *)entry + 0xC) = ((Dummy *)item)->get((int)&lbl_8055B150);
+        *(float *)((char *)entry + 0x10) = ((Dummy *)item)->get((int)&lbl_8055B148);
     }
     count = *(int *)((char *)obj + 0x104);
     *(int *)((char *)obj + 0x104) = count + 1;
