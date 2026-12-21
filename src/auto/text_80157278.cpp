@@ -3598,7 +3598,7 @@ extern "C" void scoreBonusValue(Unk801577F0* arg0, f32* scoreVal) {
 }
 
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
-extern "C" u32 fn_8015CC28(void) { return 1; }
+extern "C" u32 alwaysTrueCallbackStub(void) { return 1; }
 
 #pragma push
 #pragma scheduling 603
