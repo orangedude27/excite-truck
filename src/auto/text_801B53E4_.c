@@ -110,7 +110,7 @@ extern void fn_80128668(void *);
 }
 
 /* Return the BPX object pointer held in this ObjectLink (at +0x3C), as an s32. */
-s32 fn_801B54A8(void *link) {
+s32 getObjectFromObjectLink(void *link) {
     return (s32)((struct ObjectLink *)link)->object;
 }
 
@@ -145,12 +145,12 @@ void linkNearbyBpxObjects(s32 listHead) {
     link = (struct ObjectLink *)listHead;
     while (link != NULL) {
         if (isBpxBoxObjectLinkable(link->object) != 0) {
-            a = (struct BpxObject *)fn_801B54A8(link);
+            a = (struct BpxObject *)getObjectFromObjectLink(link);
             computeBpxGroundSegmentEnds(link->object, &start, &end);
             otherLink = (struct ObjectLink *)listHead;
             while (otherLink != NULL) {
                 if (isBpxBoxObjectLinkable(otherLink->object) != 0) {
-                    b = (struct BpxObject *)fn_801B54A8(otherLink);
+                    b = (struct BpxObject *)getObjectFromObjectLink(otherLink);
                     computeBpxGroundSegmentEnds(otherLink->object, &otherStart, &otherEnd);
                     if (PSVECSquareDistance(&start, &otherStart) < threshold) {
                         a->links |= 1;
