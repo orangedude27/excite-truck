@@ -296,7 +296,7 @@ s32 ringChallengeFalseQueryStub(void) {
  * object under construction.  This method sits at vtable offset 0x50 (the 19th
  * declared virtual); like most entries of that table it is an empty stub, so
  * derived objects that need behaviour here simply override it. */
-void fn_80144DD4(void) {
+void ringChallengeBaseSlot50Stub(void) {
 }
 
 /* Default query stub in the RingChallenge vtable stub run: always reports FALSE (0), so derived classes must override it to answer yes. */ s32 defaultFalseQueryStub(void) {
