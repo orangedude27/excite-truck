@@ -704,7 +704,7 @@ extern void GXSetTevColor();
 }
 #pragma pop
 
-void cpuLightLookupIdentityStub(void) {
+/* Stubbed lookup hook: returns the passed pointer unchanged (identity), leaving every register untouched. */ void cpuLightLookupIdentityStub(void) {
     /* No-op default lookup hook: returns without touching any register. */
 }
 
