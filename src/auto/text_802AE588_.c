@@ -17,7 +17,7 @@ extern void *findGridCell();
 extern void appendWaveCornerRecord(int *, short, short, short, short, int, int, int, float, int);
 extern void reserveWaveCornerSlot(int *, short);
 extern int allocWaveTableSlot(int);
-extern int fn_802AFF54(void *);
+extern int getTableEntryCount(void *);
 extern int getSkagbagRecordAddress(int *, int);
 extern void finalizeShortListLastIndex(void *);
 extern void appendShortToList(void *, short);
@@ -1087,7 +1087,7 @@ loop_107:
                             temp_r16 = mapPieceLayerIndex(sp140) * 4;
                             var_r15_3 = 0;
 loop_119:
-                            if (var_r15_3 < fn_802AFF54((void *)var_r27)) {
+                            if (var_r15_3 < getTableEntryCount((void *)var_r27)) {
                                 temp_r3_11 = (u8 *)getSkagbagRecordAddress((int *)var_r27, var_r15_3);
                                 temp_r17 = temp_r16 + temp_r3_11;
                                 if ((s32) *(s32 *)((u8 *)(temp_r17) + (0xC)) != 0) {
@@ -1251,12 +1251,12 @@ int allocWaveTableSlot(int count) {
 }
 
 /* Return the entry count stored at +4 of a table descriptor (base pointer at +0). */
-int fn_802AFF54(void *table) {
+int getTableEntryCount(void *table) {
     return ((int *)table)[1];
 }
 
 /* Address of 0x24-byte element index in the table whose base pointer is stored at *basePtr. */
-/* Address of the index-th 0x24-byte record in a skagbag item table (base pointer at +0, count getter fn_802AFF54 reads +4). */ int getSkagbagRecordAddress(int *table, int index) { return *table + index * 0x24; }
+/* Address of the index-th 0x24-byte record in a skagbag item table (base pointer at +0, count getter getTableEntryCount reads +4). */ int getSkagbagRecordAddress(int *table, int index) { return *table + index * 0x24; }
 
 /* Finalize the u16 list builder: write the stored entry count into its reserved first slot. */
 /* Finalizes the appendShortToList builder: stores the last entry index (count-1) in the list's reserved first slot. */ void finalizeShortListLastIndex(void *shortList) {
