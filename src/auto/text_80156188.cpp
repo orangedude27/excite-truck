@@ -113,10 +113,10 @@ extern "C" void adjustThisMinusCForward(s32 derivedThis) {
     fn_80155700(derivedThis - 0xC);
 }
 
-extern "C" s32 fn_80155AEC(s32);
-/* Adjustor thunk: recover the owning object from a sub-object pointer (subtract 0xC) and call its fn_80155AEC method. */
-/* Adjustor thunk: recovers the owning object from a sub-object pointer at +0xC and forwards to the empty handler fn_80155AEC. */ extern "C" void adjustThisMinus12CallEmptyHandler(s32 subObject) {
-    fn_80155AEC(subObject - 0xC);
+extern "C" s32 emptyVirtualHandlerStub(s32);
+/* Adjustor thunk: recover the owning object from a sub-object pointer (subtract 0xC) and call its emptyVirtualHandlerStub method. */
+/* Adjustor thunk: recovers the owning object from a sub-object pointer at +0xC and forwards to the empty handler emptyVirtualHandlerStub. */ extern "C" void adjustThisMinus12CallEmptyHandler(s32 subObject) {
+    emptyVirtualHandlerStub(subObject - 0xC);
 }
 
 extern "C" s32 registerTargetEntry(s32);
