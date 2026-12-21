@@ -243,7 +243,7 @@ int actionSequenceHasRumble(void *);
 #pragma pop
 /* Forwards to the action-sequence reset-time lookup (called with no sequence,
  * so it just returns the default value) and discards the result. */
-void querySequenceResetTime(void) {
+/* Void adapter in the action-sequence API block: forwards to getRegisteredSequenceResetTime (the reset_time/default 10.0f lookup) and drops the returned float. */ void querySequenceResetTime(void) {
     getRegisteredSequenceResetTime();
 }
 
