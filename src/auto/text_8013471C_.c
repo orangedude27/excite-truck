@@ -808,6 +808,6 @@ void sharedDriverStub0x40(void) {
 
 /* Shared AIDriver virtual slot 15 (vtable offset 0x44) default implementation: a no-op used by both
  * NullDriver (NullDriverVtable) and ParkDriver (ParkDriverVtable). */
-void fn_8013526C(void) {
+void sharedAiDriverNoopSlot0x44(void) {
 }
 
