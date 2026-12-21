@@ -2089,7 +2089,7 @@ void effectBaseDestructor(void) {}
 /* Empty virtual method in the nw4r::ef dispatch table; the derived override just forwards here. */ void noopEfVirtualMethod(void) {}
 
 /* No-op nw4r::ef virtual method; forwarded to by the thin wrapper noopEfDerivedOverride2. */
-void noopEfVirtualMethod2(void) {}
+/* No-op nw4r::ef virtual method slot; the thin override noopEfDerivedOverride2 tail-calls it. */ void noopEfVirtualMethod2(void) {}
 
 /* Return the 32-bit field at offset 0x4 of the given object (a virtual getter). */
 /* Return the int field at offset 0x4 of the nw4r::ef effect object (virtual getter in the ef dispatch table). */ int getEffectField4(void *effect) { return ((int *)effect)[1]; }
