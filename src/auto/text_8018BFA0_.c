@@ -292,7 +292,7 @@ extern float dotProduct3(float, float, float, float, float, float);
 #pragma scheduling reset
 
 /* Empty stub (no operation). */
-void initTailHookNoop(void) {
+/* Empty hook: initVehicleAndAudioState calls it as its final step, the mirror of resetHookNoop in the teardown path. */ void initTailHookNoop(void) {
 
 }
 
