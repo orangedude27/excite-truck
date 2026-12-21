@@ -964,8 +964,8 @@ extern char lbl_80348F9C[];
 }
 
 #pragma pop
-/* Empty stub called at the start of the effect subsystem's list/cache reset
- * (resetEmitterListCaches); there is nothing for it to clear, so it does nothing. */
+/* Empty hook at the start of resetEmitterListCaches; the effect table cache and
+   emitter lists are reset by the caller, so there is nothing extra to clear. */
 void noopEmitterCacheResetHook(void) {
 }
 
