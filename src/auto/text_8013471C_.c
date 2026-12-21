@@ -772,7 +772,7 @@ void aiDriverStubZeroOutputs(void *self, void *arg1, void *arg2, s32 *outA, s32 
 }
 
 /* Default/stub implementation: reports no result (zero). */
-s32 fn_8013524C(void) {
+s32 aiDriverStubZeroResult(void) {
     return 0;
 }
 
