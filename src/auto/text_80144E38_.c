@@ -8,14 +8,15 @@ extern char *lbl_8055E1EC;
 #pragma push
 #pragma dont_inline on
 #pragma scheduling 603
-s32 fn_80144E38(s32 arg0, s32 arg1, s8 *arg2) {
+s32 readCountAndBestFlag(s32 arg0, s32 arg1, s8 *arg2) {
+    s32 i;
     char *base = lbl_8055E1EC;
     if (arg2 != 0) {
         *arg2 = 1;
     }
     if (arg2 != 0) {
         char *e1 = base + (arg1 << 5);
-        char *e2 = base + (arg1 << 5) + (arg0 << 2);
+        char *e2 = e1 + (arg0 << 2);
         s32 i;
         *arg2 = 1;
         for (i = 0; i < 8; i++) {
@@ -32,12 +33,12 @@ s32 fn_80144E38(s32 arg0, s32 arg1, s8 *arg2) {
     return gCountsHudFlag;
 }
 
-/* Tail-call wrapper for fn_80144E38(): returns the count held at
+/* Tail-call wrapper for readCountAndBestFlag(): returns the count held at
  * lbl_8055E1EC + 0x1514 + (group * 8 + entry) * 4 and, through `flag` (NULL
  * allowed), whether that count is the best of its group's eight entries --
- * fn_80144E38 stores 1 and clears it as soon as one of the eight exceeds the
+ * readCountAndBestFlag stores 1 and clears it as soon as one of the eight exceeds the
  * entry.  drawCountsHud prints groups 0 and 1 for the record id at race-state
  * +0x24 as the HUD's two "%d" strings. */
 s32 fn_80144F34(void *entry, s32 group, s8 *flag) {
-    return fn_80144E38((s32)entry, group, flag);
+    return readCountAndBestFlag((s32)entry, group, flag);
 }

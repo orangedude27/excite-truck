@@ -1204,7 +1204,7 @@ extern f32 lbl_80560360, lbl_805603A0;
  * by the entry number at state+0x1C, moved back by 60 (lbl_805603D4) and 314
  * (lbl_805603D8). Over it go the two values fn_80144F34 reports for rows 0 and 1 of
  * the record picked by the id at state+0x24, drawn as "%d" text (0.94 scale) 22.5
- * pixels apart; fn_80144E38 also writes a range-check flag for each row into
+ * pixels apart; readCountAndBestFlag also writes a range-check flag for each row into
  * row0Ok/row1Ok, which nothing here reads. */
 void drawCountsHud(void *overlay) {
     char row0Ok;
