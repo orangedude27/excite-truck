@@ -1585,9 +1585,8 @@ double atan2Thunk(double y, double x) {
 
 extern double __ieee754_fmod(double, double);
 
-/* MSL fmod() wrapper: tail-call the fdlibm floating-point remainder kernel on x and y. */
+/* MSL fmod() thunk: tail-call the fdlibm remainder kernel __ieee754_fmod. */
 double fmodThunk(double x, double y) {
-    /* MSL fmod() wrapper: tail-call the fdlibm floating-point remainder kernel. */
     return __ieee754_fmod(x, y);
 }
 
