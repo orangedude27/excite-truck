@@ -1095,7 +1095,7 @@ void applyUiAnimeTracks(void *animSet, float progress) {
 
 /* Constant getter: returns 0.0f (s_zeroTime), a zero value used by the
  * TrailMgr code (e.g. updateTrailContexts) as an initial/reset amount. */
-float getZeroTimeConstant(void) { return s_zeroTime; }
+/* Returns the shared 0.0f constant (s_zeroTime) used as an initial/reset time by TrailMgr code. */ float getZeroTimeConstant(void) { return s_zeroTime; }
 
 #pragma push
 #pragma processor 750
