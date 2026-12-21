@@ -1498,7 +1498,7 @@ extern "C" s32 getStreamReadPos(void *stream) {
 }
 
 #pragma dont_inline on
-extern "C" void seqPlayerBaseNoopVirtual(s32 baseThis = 0) {
+/* Empty base-class no-op virtual for the seq player; derived this-adjusting thunks subtract the multiple-inheritance offset (-8) and tail-call it. */ extern "C" void seqPlayerBaseNoopVirtual(s32 baseThis = 0) {
     /* Empty base virtual: a no-op implementation. Derived this-adjusting thunks
        (e.g. seqPlayerNoopVirtualThunk) subtract the multiple-inheritance offset and tail-call it. */
     return;
