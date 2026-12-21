@@ -4793,12 +4793,12 @@ extern void fn_80168104(void);
 }
 
 /* Default no-op status callback: always reports zero (success / nothing pending). */
-s32 fn_8015473C(void) {
+s32 alwaysZeroStatusStub(void) {
     return 0;
 }
 
 /* Empty default handler: one of a run of do-nothing callbacks this unit hands out
- * where a handler pointer must not be NULL (see alwaysTrueStub / fn_8015473C next to it). */
+ * where a handler pointer must not be NULL (see alwaysTrueStub / alwaysZeroStatusStub next to it). */
 void noOpHandler(void) {
 
 }
