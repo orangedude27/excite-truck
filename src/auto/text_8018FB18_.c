@@ -1300,7 +1300,6 @@ extern "C" void dispatchHybridEvent(void *hybrid, s32 value1, s32 value2, s32 ev
 
 #pragma cplusplus off
 
-/* No-op hook: forwards to the empty stub noopStub801B6664, so it has no effect. */
 /* Tail-call alias: forwards straight to the empty stub noopStub801B6664 (compiles to a bare b), so it has no effect. */ void noopStub801B6664Alias(void) {
     noopStub801B6664();
 }
