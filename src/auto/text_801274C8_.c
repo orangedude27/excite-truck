@@ -231,7 +231,7 @@ void fn_80127958(void) {
 
 }
 
-/* No-op status callback in the sound system: always reports zero (success / nothing pending). */
+/* No-op status callback of the sound system: reports 0 (nothing pending). */
 s32 soundSystemNoopStatusCallback(void) {
     return 0;
 }
