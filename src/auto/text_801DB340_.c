@@ -478,7 +478,7 @@ int loadTrackGround(void) {
 
 #pragma paired_single reset
 /* Release a resource reference (tail-calls the resource manager's release path). */
-/* Tail-call alias dropping one reference to a loaded resource via releaseResource. */ void releaseResourceAlias2(void) {
+/* Tail-call alias of releaseResource. */ /* Tail-call alias dropping one reference to a loaded resource via releaseResource. */ void releaseResourceAlias2(void) {
     releaseResource();
 }
 
