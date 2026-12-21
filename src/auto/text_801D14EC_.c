@@ -393,7 +393,7 @@ extern int freeNewArrayBlock(int);
 }
 
 /* No-op stub. */
-void fn_801D1B44(void) {
+void noopCarEngineSoundStub(void) {
 
 }
 
