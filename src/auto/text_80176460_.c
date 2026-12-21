@@ -83,7 +83,7 @@ extern void completeRaceRestartFadeOut(void);
 extern s32 MemStreamPtr_tell(s32);
 extern s32 MemStream_destroy(s32);
 extern s32 MemStreamPtr_destroy(s32);
-extern void fn_801D0BF4(void);
+extern void noopPhysicsShutdownHook(void);
 extern void unregisterWorldEventHandler(void);
 extern void emptyPhysicsTeardownHandler(void);
 extern void shutdownDriverInterfaces(void);
@@ -235,7 +235,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
 /* Physics module teardown: runs listener shutdown, clears state, shuts subsystems down, frees the debug/work streams, marks weather stale and clears the active flag. */ void shutdownPhysicsModule(void) {
     shutdownPhysicsListeners();
     sPhysicsState = 0;
-    fn_801D0BF4();
+    noopPhysicsShutdownHook();
     unregisterWorldEventHandler();
     emptyPhysicsTeardownHandler();
     shutdownDriverInterfaces();

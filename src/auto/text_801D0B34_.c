@@ -43,7 +43,7 @@ extern void fn_80128668(void *);
 }
 
 /* No-op stub. */
-void fn_801D0BF4(void) {
+void noopPhysicsShutdownHook(void) {
 
 }
 
@@ -68,7 +68,7 @@ void fn_801D0BF4(void) {
     sEntryTable[sEntryCount].value = object;
     sEntryCount++;
 }
-void removeEntryByValue(unsigned int arg0)
+/* Remove the first entry whose value matches, swapping the last entry into the vacated slot. */ void removeEntryByValue(unsigned int arg0)
 {
   int i;
   int count;
@@ -78,7 +78,8 @@ void removeEntryByValue(unsigned int arg0)
   {
     if (((unsigned int) entry->value) == arg0)
     {
-      int off = ((count & 0xFFFFFFFF) - 1) * 12;
+      int off;
+      off = (count - 1) * 12;
       count--;
       sEntryCount = count;
       entry->first = *((int *) (((char *) base) + off));
