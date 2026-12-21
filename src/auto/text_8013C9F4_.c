@@ -53,7 +53,7 @@ s32 fn_8013CA90(void) {
 }
 
 /* Default/stub method: reports zero (false / no result) for a vtable-dispatched query. */
-s32 fn_8013CA98(void) {
+s32 getChallengeSlotValueStub(void) {
     return 0;
 }
 
