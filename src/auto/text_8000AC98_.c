@@ -70,9 +70,9 @@ int handleTuneDashOrInput(int inputCode) {
     return dispatchInputEvent(inputCode);
 }
 
-void fn_8000AD20(void) {
+void noopDefaultCallbackFourth(void) {
     /* No-op callback stub: an empty default slot in this module's run of stubs
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACAC, fn_8000AD20);
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACAC, noopDefaultCallbackFourth);
        does nothing in this build. */
 }
 
