@@ -1408,7 +1408,7 @@ void fn_80194FC4(void) {
 }
 
 /* Fetch the per-car scale for this driver's car index (+0x290); the float result is left in f1 for callers, which cast this to Fn94FC8. */
-void fn_80194FC8(void *driver) {
+void getDriverAiSpeedFactor(void *driver) {
     getAiSpeedFactor(*(int *)((unsigned char *)driver + 0x290));
 }
 
@@ -1585,7 +1585,7 @@ extern "C" void computeAIDriverTargetPoint(AIDriver *driver, float *target, floa
   {
     advancePathFollower(&driver->currFollowerPad[0], 0, 0, target + 2, 0, 0.65f * lookahead);
   }
-  target[2] = target[2] * ((Fn94FC8) fn_80194FC8)(driver);
+  target[2] = target[2] * ((Fn94FC8) getDriverAiSpeedFactor)(driver);
   if (driver->activeState != 0)
   {
     float top = 10.0f + driver->activeStartTime;
