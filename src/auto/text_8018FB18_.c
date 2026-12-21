@@ -645,7 +645,7 @@ extern "C" void rebindHybridActiveDriver(void *hybrid) {
 #pragma cplusplus off
 /* Deactivate the Hybrid's active driver: swaps it to null through
  * setHybridActiveDriver, which calls the outgoing driver's onDeactivate hook. */
-void fn_80190360(int hybrid) {
+void deactivateHybridDriver(int hybrid) {
     setHybridActiveDriver(hybrid, 0);
 }
 
