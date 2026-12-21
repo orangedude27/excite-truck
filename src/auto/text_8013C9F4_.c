@@ -51,7 +51,7 @@ s32 alwaysReturnOne(void) {
 }
 
 /* Base-class default for slot +0x1C of the sub-task manager interface (CSubtaskTmgrVtable):
- * reports zero; the "chalsubtaskmgr" vtable overrides it with fn_80165908, which also returns 0. */
+ * reports zero; the "chalsubtaskmgr" vtable overrides it with alwaysFalseStubE, which also returns 0. */
 s32 subtaskManagerSlot1CStub(void) {
     return 0;
 }
