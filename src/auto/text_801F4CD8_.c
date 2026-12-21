@@ -1131,51 +1131,51 @@ extern float randFloatBetween(float, float);
 extern float s_zeroWindMagnitude;
 #pragma push
 #pragma processor 750
-void buildClothWindField(float *out, int count, float *angles, float offset, float scale)
+/* Fills vertexCount per-vertex cloth wind vectors (outWind, 3 floats each) from the global wind direction scaled by its magnitude and strengthScale, shifted down by verticalOffset and jittered per axis by up to jitterExtents*strength. */ void buildClothWindField(float *outWind, int vertexCount, float *jitterExtents, float verticalOffset, float strengthScale)
 {
-  float buf[4];
-  float d1;
-  float m;
+  float sample[4];
+  float dirY;
+  float magnitude;
   float a1;
   float a2;
   float a0;
-  float d2;
-  float f4;
-  float f31;
-  float d0;
-  float f30;
-  float f29;
-  float f28;
-  float f27;
-  float f26;
-  float f6;
-  int i;
-  buf[0] = s_zeroWindMagnitude;
-  getWindDirection(&buf[1], &buf[0]);
-  a1 = angles[1];
-  d1 = buf[2];
-  m = buf[0];
-  f6 = m * scale;
-  d0 = buf[1];
-  d2 = buf[3];
-  a0 = angles[0];
-  f4 = d1 * f6;
-  a2 = angles[2];
-  f31 = d0 * f6;
-  f29 = d2 * f6;
-  f30 = f4 - offset;
-  buf[0] = f6;
-  f28 = a0 * f6;
-  f27 = a1 * f6;
-  f26 = a2 * f6;
-  i = 0;
-  while (i < count)
+  float dirZ;
+  float baseY;
+  float baseX;
+  float dirX;
+  float baseOffsetY;
+  float baseZ;
+  float jitterX;
+  float jitterY;
+  float jitterZ;
+  float strength;
+  int index;
+  sample[0] = s_zeroWindMagnitude;
+  getWindDirection(&sample[1], &sample[0]);
+  a1 = jitterExtents[1];
+  dirY = sample[2];
+  magnitude = sample[0];
+  strength = magnitude * strengthScale;
+  dirX = sample[1];
+  dirZ = sample[3];
+  a0 = jitterExtents[0];
+  baseY = dirY * strength;
+  a2 = jitterExtents[2];
+  baseX = dirX * strength;
+  baseZ = dirZ * strength;
+  baseOffsetY = baseY - verticalOffset;
+  sample[0] = strength;
+  jitterX = a0 * strength;
+  jitterY = a1 * strength;
+  jitterZ = a2 * strength;
+  index = 0;
+  while (index < vertexCount)
   {
-    out[0] = f31 + randFloatBetween(-f28, f28);
-    out[1] = f30 + randFloatBetween(-f27, f27);
-    out[2] = f29 + randFloatBetween(-f26, f26);
-    i++;
-    out += 3;
+    outWind[0] = baseX + randFloatBetween(-jitterX, jitterX);
+    outWind[1] = baseOffsetY + randFloatBetween(-jitterY, jitterY);
+    outWind[2] = baseZ + randFloatBetween(-jitterZ, jitterZ);
+    index++;
+    outWind += 3;
   }
 
 }
