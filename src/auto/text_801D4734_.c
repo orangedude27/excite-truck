@@ -3607,7 +3607,7 @@ struct EmbeddedTrackEffectAse {
 
 /* state() of an EmbeddedTrackEffect_ASE action-sequence element (vtable slot +0x18):
  * report the element's state field (+0x04), which its start/update methods step through. */
-int fn_801D8510(void *element) {
+int getEmbeddedTrackAseState(void *element) {
     return ((AseElementHeader *)element)->state;
 }
 
