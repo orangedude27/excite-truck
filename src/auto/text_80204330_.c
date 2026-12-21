@@ -310,7 +310,7 @@ int handleTuneDashKey(int key) {
  * entry point for it, and it only tail-calls the timestamp stamper
  * stampGuiTimestamp, which stores the current time (KERNEL_GetTimeMs, milliseconds) in
  * the screen's timestamp; getGuiElapsedMs then counts up from 0 again. */
-void restartTuneDashTimer(void) {
+/* Restart the Tune Dash tuning screen's timer: the module's outside entry point, which only tail-calls stampGuiTimestamp so getGuiElapsedMs counts up from 0 again. */ void restartTuneDashTimer(void) {
 #define StampGuiTimestamp stampGuiTimestamp
     StampGuiTimestamp();
 #undef StampGuiTimestamp
