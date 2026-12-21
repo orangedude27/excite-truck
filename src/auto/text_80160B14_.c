@@ -57,7 +57,7 @@ void fn_80160B14(void) {
     return d.x * d.x + d.y * d.y;
 }
 /* Return zero: the default/null value for this accessor stub. */
-long stubReturnZeroValue(void) {
+/* Default-valued stub in this unit's run of tiny stubs: always answers 0. */ long stubReturnZeroValue(void) {
     return 0;
 }
 
