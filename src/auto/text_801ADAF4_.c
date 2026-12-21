@@ -141,10 +141,10 @@ void getObstacleShortThunk(void *subObject) {
     getObstacleShortAt6C((void **)((u8 *)subObject - 0x23C));
 }
 
-extern void fn_801ADA8C(void **);
-/* Forwards to fn_801ADA8C, which returns the owning object's sub-field at +0x118; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
+extern void getObstacleVelocity(void **);
+/* Forwards to getObstacleVelocity, which returns the owning object's sub-field at +0x118; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
 void fn_801ADB24(void *subObject) {
-    fn_801ADA8C((void **)((u8 *)subObject - 0x23C));
+    getObstacleVelocity((void **)((u8 *)subObject - 0x23C));
 }
 
 extern void getObstaclePositionPtr(void **);

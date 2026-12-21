@@ -2294,7 +2294,7 @@ extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *
 }
 
 /* Return the address of the embedded field at offset 0x118 of base. */
-long fn_801ADA8C(long base) { return base + 0x118; }
+long getObstacleVelocity(long base) { return base + 0x118; }
 
 /* Return the address of the embedded field at offset 0x60 of base. */
 long getObstaclePositionPtr(long base) { return base + 0x60; }
