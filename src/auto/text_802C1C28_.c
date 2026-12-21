@@ -132,7 +132,7 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
 
 /* No-op finalizer: accepts an allocation-header pointer (passed on by the
  * noOpFinalizerThunk2064 release callback) and intentionally does nothing. */
-void noOpFinalizer1F88(int header) {}
+/* No-op finalizer: receives an allocation header (userData - 4) and does nothing. */ void noOpFinalizer1F88(int allocation) {}
 
 extern int gTreeClassCount;
 extern char sNameParam[];
