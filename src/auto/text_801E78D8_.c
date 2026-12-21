@@ -40,7 +40,7 @@ extern void fn_802DD754(void);
 extern void fn_802A4D00(void);
 extern void fn_80287978(void);
 extern long lbl_8055EB1C;
-extern void *lbl_8055EB2C;
+extern void *sRacerCount;
 extern long sScreenWidth, sScreenHeight;
 extern unsigned char sPlayerDrawListBase[];
 extern void *gCarEffectIdTable[];
@@ -142,7 +142,7 @@ void resetSoundGroupCount(void) {
     memcpy(sBss100, (void *)scene, 0x3f8);
     lbl_8055EB12 = 1;
     sSceneEntryCount = (void *)getRecordEntryCount();
-    lbl_8055EB2C = (void *)-1;
+    sRacerCount = (void *)-1;
     updateProgressMessage(lbl_8055AF14, lbl_80562DA0);
     initTuneDashGui(); PumpSystemTasks();
     lbl_8055EB0C = -1; playerFrameData = 0; lbl_8055EB1C = 0; lbl_8055EB20 = 0;
@@ -446,15 +446,15 @@ void updateFrameData(void) {
     temp2 = (float *)obj;
     sLastFrameTime = *temp2;
     playerFrameData = temp2;
-    if ((long)lbl_8055EB2C != *(long *)(obj + 0x394)) {
+    if ((long)sRacerCount != *(long *)(obj + 0x394)) {
         initSplitScreenViewRegions();
-        lbl_8055EB2C = (void *)*(long *)(obj + 0x394);
+        sRacerCount = (void *)*(long *)(obj + 0x394);
     }
     lbl_8055EB20 = 1;
     dst = (char *)sPlayerDrawListBase;
     scale = lbl_80562DC0;
     i = 0; j = 0;
-    while (i < (long)lbl_8055EB2C) {
+    while (i < (long)sRacerCount) {
         src = (char *)playerFrameData + j;
         if (*(long *)((char *)getSceneState() + 0x10) & 2) {
             *(float *)(src + 4) *= scale;
@@ -491,7 +491,7 @@ void updateFrameData(void) {
         void *v = ((void **)lbl_8055EB3C)[i];
         ((void (*)(void *))(*(void ***)v)[3])(v);
     }
-    if ((long)lbl_8055EB2C == 1) {
+    if ((long)sRacerCount == 1) {
         idx = GetPlayerCarIndex(0);
         setRequestedPos((idx < 8 ? (long)gCarEffectIdTable[idx] : 0) + 0x28);
     }
@@ -559,11 +559,11 @@ extern "C" void drawSceneObjects(void) {
     else
         carEntry = 0;
     setupCarPreviewScreen(sPlayerDrawListBase, (long)((unsigned char *)carEntry + 0x28),
-                ((long)lbl_8055EB2C - 1) == 0);
+                ((long)sRacerCount - 1) == 0);
     fn_8001A1F0();
     setFadeColorByViewMode();
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-    fn_802CC73C((int)((long)lbl_8055EB2C <= 2));
+    fn_802CC73C((int)((long)sRacerCount <= 2));
     playerIndex = 0;
     goto first_check;
 first_loop:
@@ -571,7 +571,7 @@ first_loop:
     updateWaterReflectionDuringIntroOrPlayer0();
     playerIndex++;
 first_check:
-    if (playerIndex < (long)lbl_8055EB2C) goto first_loop;
+    if (playerIndex < (long)sRacerCount) goto first_loop;
     playerIndex = 0;
     goto second_check;
 second_loop:
@@ -579,15 +579,15 @@ second_loop:
     drawPlayerScene();
     playerIndex++;
 second_check:
-    if (playerIndex < (long)lbl_8055EB2C) goto second_loop;
+    if (playerIndex < (long)sRacerCount) goto second_loop;
     fn_802CC73C(1);
     sCurrentPlayerIndex = (void *)-1;
-    if (modeTimerPastIntro() == 0 && (long)lbl_8055EB2C > 1) {
+    if (modeTimerPastIntro() == 0 && (long)sRacerCount > 1) {
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         getPlayerViewportRect(&values[3], &values[2], &values[1], &values[0], 1);
         drawSplitScreenOverlay();
     }
-    if ((long)lbl_8055EB2C == 1) {
+    if ((long)sRacerCount == 1) {
         drawLensFlares();
         drawWeatherEffects();
         if (isPaHintOptionSet() != 0)
@@ -761,10 +761,10 @@ void fn_801E85A0(void) {
 
 }
 
-extern void *lbl_8055EB2C;
-/* Return the cached player (racer) count lbl_8055EB2C, captured from the active race object at +0x394. */
+extern void *sRacerCount;
+/* Return the cached player (racer) count sRacerCount, captured from the active race object at +0x394. */
 void* GetRacerCount(void) {
-    return lbl_8055EB2C;
+    return sRacerCount;
 }
 
 extern void *sSceneEntryCount;
@@ -1024,7 +1024,7 @@ float GetPlayerSpeed(long playerIndex) {
     char *playerBase;
     if (index < 0) index = (long)CurrentPlayerIndex;
     *(struct FourLongs *)scaleWords = *(struct FourLongs *)sSpeedScaleTable;
-    scaleIndex = (long)lbl_8055EB2C - 1;
+    scaleIndex = (long)sRacerCount - 1;
     playerBase = (char *)sPlayerConfigs + index * 0xE0;
     return *(float *)(playerBase + 0x38) * ((float *)scaleWords)[scaleIndex];
 #undef CurrentPlayerIndex
