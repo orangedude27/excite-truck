@@ -23299,7 +23299,7 @@ extern "C" void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(Boundi
 
 extern u32 gRootParentListHead;
 /* Returns the root-parent sentinel word used when walking bounding-box component parents in the home-button GUI. */
-extern "C" u32* fn_800D58B0(void) {
+extern "C" u32* getRootParentListHead(void) {
     return &gRootParentListHead;
 }
 

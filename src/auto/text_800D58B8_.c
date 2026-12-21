@@ -11,7 +11,7 @@ void initRootParentSentinel(void);
 DECL_SECTION(".ctors$00") funcptr_t D_802ED0D4 = initRootParentSentinel;
 
 /* Static constructor (installed in .ctors$00): point the root-parent sentinel
-   word gRootParentListHead — the address fn_800D58B0 returns and that
+   word gRootParentListHead — the address getRootParentListHead returns and that
    setAllBoundingBoxComponentTriggerTarget compares against bounding-box
    component parent chains — at the shared root node gSharedStorageWord. */
 void initRootParentSentinel(void) {
