@@ -22,7 +22,7 @@ void noopRacerRebindHook(int racerObject) {
 /* No-op reset hook; called from resetHybridDriver. */ void noopHybridResetHook(void) {}
 
 /* No operation. */
-void noopChildNotifiedHook(void) {}
+/* No-op hook; called at the end of notifyChild after the child's virtual notification. */ void noopChildNotifiedHook(void) {}
 
 /* No operation. */
 /* No-op hook at the end of queryHybridOffset's child offset query. */ void noopHybridOffsetQueryHook(void) {}
