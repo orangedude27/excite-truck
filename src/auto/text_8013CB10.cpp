@@ -4711,7 +4711,7 @@ extern "C" void fn_80144310(void) {
 /* Zone-system virtual stub: unimplemented override that always reports false (returns 0). */ extern "C" s32 alwaysFalseZoneCallback(void) { return 0; }
 
 extern "C" s32 zoneStubReturnZero(void) {
-    /* Trivial stub in this vtable's callback group; always returns 0 (false). */
+    /* Unimplemented zone-system callback in the ZoneMaster vtable group; always returns 0 (false). */
     return 0;
 }
 
