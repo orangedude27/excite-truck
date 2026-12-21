@@ -3117,7 +3117,7 @@ done:
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-extern "C" void timedUiGroupSlot24Stub(void) {
+/* Unoverridden default at vtable slot 0x24 of the timed UI-group controller family (base vtable lbl_8033D618, instances lbl_80345F70 and lbl_803489C0); does nothing. */ extern "C" void timedUiGroupSlot24Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
