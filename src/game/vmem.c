@@ -1,6 +1,6 @@
 // vmem — virtual memory ("VirtualMemory: %d K", vmem_buf).
 // Recovered TU window 0x802E4C14..0x802E4D7C (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E4D7C (+ .ctors slot 0x802ED600) remains in
+// Static-init thunk registerStaticDtorRecord8055FF68 (+ .ctors slot 0x802ED600) remains in
 // auto/text_802E4D7C_.c pending a promotion pass.
 // split_file divides it into the game's real files (file_status shows its range).
 
