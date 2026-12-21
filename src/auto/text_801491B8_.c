@@ -5370,7 +5370,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
 }
 
 /* Empty stub. */
-void doNothingStubD(void) {
+/* Empty no-op virtual; runs only via the 0xC this-adjusting thunk adjustThisMinus12CallNoOp. */ void doNothingStubD(void) {
 
 }
 
