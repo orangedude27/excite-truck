@@ -3101,7 +3101,6 @@ done:
 }
 
 /* Empty no-op: second default slot of the widget-wrapper vtable, no behaviour. */ extern "C" void emptyWidgetVtableMethod2(void) {
-    /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
 /* Widget-wrapper vtable slot: forwards to markChildWidgetDirty so the wrapped child widget is flagged for redraw. */ extern "C" void widgetWrapperMarkChildDirty(void) {
