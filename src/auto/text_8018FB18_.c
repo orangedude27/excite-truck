@@ -2041,7 +2041,7 @@ extern void setTruckStateFlag260D(void *, s32);
 extern void setCarFloat2600(void *);
 extern void setCarFloat2604(void *, f32);
 extern f32 getDefaultOffsetZ(void *, f32);
-extern void fn_8018AE54(void *, f32);
+extern void getZeroFloatParam(void *, f32);
 extern s32 getCarIndex();
 extern void notifyArenaMasterOfTruck(s32);
 extern s32 isReplayModeActive(void);
@@ -2476,7 +2476,7 @@ void fn_80191AB4(void *arg0) {
     if (var_f3 <= gConstFloatZero) var_f3 = gConstFloatZero;
     temp_f1_12 = lbl_80562118 * var_f3;
     temp_f26 = (*(f32 *)((char *)(arg0) + 0x40)) + temp_f1_12;
-    fn_8018AE54((*(void **)((char *)(arg0) + 0x34)), temp_f1_12);
+    getZeroFloatParam((*(void **)((char *)(arg0) + 0x34)), temp_f1_12);
     temp_r29 = ((u32) gFrameCount >> 1U) & 1;
     if ((getGlobalModeFlagPrevFrame() == 0) && (isReplayModeActive() != 0) && (getMenuHoldsGamePrevFrame() == 0) && (temp_r30_3 = (*(void **)((char *)(arg0) + 0x34)), __fabsf((*(f32 *)((char *)(temp_r30_3) + 0x2690))) <= s_floatEpsilon)) {
         fn_8002EFB4(sCurrentGameTime, lbl_80562120);

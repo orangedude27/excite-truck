@@ -3020,8 +3020,8 @@ f32 getDefaultOffsetZ(void) {
     return F_0;
 }
 
-extern f32 fn_8018AE54(void);
-f32 fn_8018AE54(void) {
+extern f32 getZeroFloatParam(void);
+f32 getZeroFloatParam(void) {
     return F_0;
 }
 
