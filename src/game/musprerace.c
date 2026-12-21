@@ -449,7 +449,7 @@ void musicPreRaceUpdate(void) {
  * musicPreRaceSoundCommandStub, musicPreRaceMuteStub and musicPreRaceSelectSongStub; the module's live entry points are
  * setAudioActive (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
-/* Act-on-the-named-pre-race-track hook: empty in this build (the debug timeline's sound command calls it). */ void musicPreRaceAllTracksStub(void) {
+/* Empty pre-race music hook called by the debug timeline's sound command when the record names all tracks (sound id -1); the retail build does nothing here. */ /* Act-on-the-named-pre-race-track hook: empty in this build (the debug timeline's sound command calls it). */ void musicPreRaceAllTracksStub(void) {
 
 }
 
