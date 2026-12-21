@@ -125,7 +125,7 @@ void fn_801D90E8(s32 userData) {
  * the callback is handed the group's +0x4 field, so back the pointer up to the
  * group's start before calling.  emptyActionGroupOp is the operation of this family
  * that the game left empty (its body is a single blr). */
-void fn_801D90F0(s32 userData) {
+void emptyActionGroupOpCallback(s32 userData) {
     emptyActionGroupOp(userData - 4);
 }
 
