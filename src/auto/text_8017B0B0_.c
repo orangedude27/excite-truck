@@ -755,7 +755,7 @@ float __repair_temp_f3_1;
 #pragma pop
 #pragma ppc_psq_save reset
 /* Empty stub. */
-void fn_8017C7BC(void) {
+void noopPhysicsModuleStub(void) {
 
 }
 
