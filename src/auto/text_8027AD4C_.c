@@ -191,8 +191,8 @@ extern "C" unsigned char loadEventGoalEntry(char *goal, void *eventObj) {
 #pragma pop
 /* Return the "event_goal" entry's +0x11 flag, which loadEventGoalEntry filled from the
  * contest name via dispatchContestEventByName (the event-path query result). */
-unsigned char isEventGoalEntryFlagSet(void *entry) {
-    return *((unsigned char *)entry + 0x11);
+/* Returns the "event_goal" entry's +0x11 flag (event-path query result filled by loadEventGoalEntry). */ unsigned char isEventGoalEntryFlagSet(void *goalEntry) {
+    return *((unsigned char *)goalEntry + 0x11);
 }
 
 #pragma dont_inline on
