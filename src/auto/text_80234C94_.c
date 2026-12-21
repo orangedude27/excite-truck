@@ -838,7 +838,7 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     while (i < *(volatile int *)((char *)obj + 0xC)) {
         entry = (char *)*(void **)((char *)obj + 4) + textOffset;
         if (*(int *)((char *)entry + 0x28) == key) {
-            fn_802CC5B8(*(int *)((char *)entry + 0x24));
+            markTextureSlotUsed(*(int *)((char *)entry + 0x24));
             handle = *(int *)((char *)entry + 0x24);
             break;
         }
@@ -856,9 +856,12 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     transform = getCurrentUIContext();
     DrawList_beginMode2Draw(handle, (int)transform);
     renderIdx = applyGlobalBrightness(-1);
-    is_close = 0;
     if ((float)__fabs(*(float *)((char *)transform + 0x38) - lbl_805636B0) <= s_floatEpsilon) {
         is_close = 1;
+    } else if (sx) {
+        is_close = 0;
+    } else {
+        is_close = 0;
     }
     if (is_close == 0) {
         float one = lbl_805636B0;
@@ -877,8 +880,8 @@ void fn_802361E8(void *obj, int key, int a, int b, int c, int d) {
     t3 = packVertexXYZColorST(renderIdx, sx + dx, sy - dy, sArtZeroFloat, n0, lbl_805636B0);
     frame.v[3].a = t3.a; frame.v[3].b = t3.b; frame.v[3].c = t3.c; frame.v[3].d = t3.d; frame.v[3].e = t3.e;
     ids = *(Idx_80235CBC *)lbl_802FA008;
-    fn_802C8DB8(frame.v, 4, ids.i, 6);
-    fn_802C8D74();
+    DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
+    DrawList_RestoreNormalMode();
     fn_802C9A4C(scale);
 }
 #pragma opt_propagation reset
