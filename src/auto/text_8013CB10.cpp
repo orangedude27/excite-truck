@@ -4833,7 +4833,7 @@ extern "C" s32 getEntryInfoValue(s32);
     return getEntryInfoValue(index) < 10;
 }
 /* Vtable callback that ignores its first argument and returns the second unchanged. */
-extern "C" s32 fn_80144494(s32 self, s32 value) { return value; }
+extern "C" s32 returnSecondArgument(s32 self, s32 value) { return value; }
 struct Fn8013FC6CDispatch {
     virtual void unused0();
     virtual void unused1();
