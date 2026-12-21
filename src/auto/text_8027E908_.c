@@ -4407,7 +4407,7 @@ extern "C" void *fn_8028732C(void *arg0, int arg1) {
     return obj->get();
 }
 #pragma cplusplus off
-void noopTitleStub80287360(void) {
+/* Empty no-op stub in the title (ebi::title) code; has no effect. */ void noopTitleStub80287360(void) {
     /* Empty no-op stub within the title (ebi::title) code; has no effect. */
 }
 
