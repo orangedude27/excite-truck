@@ -2474,7 +2474,7 @@ void btm_sco_acl_removed(BD_ADDR addr);
 
 extern tBTM_APPL_INFO lbl_802EEA20;
 extern void bta_dm_compress_cback(s32, u8, u8, s32);
-extern void fn_80089E3C(void);
+extern void registerL2capCompressCallback(void);
 
 extern const BD_ADDR BT_BD_ANY;
 

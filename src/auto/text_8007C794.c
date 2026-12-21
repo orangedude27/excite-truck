@@ -2562,7 +2562,7 @@ extern void bta_hh_free_buf(void *arg0);
 
 extern tBTM_APPL_INFO lbl_802EEA20;
 extern void bta_dm_compress_cback(s32, u8, u8, s32);
-extern void fn_80089E3C(void);
+extern void registerL2capCompressCallback(void);
 
 extern const BD_ADDR BT_BD_ANY;
 
@@ -3294,7 +3294,7 @@ extern char lbl_80318090[];
 extern u8 setL2capTraceLevel(u8 level);
 
 
-extern void fn_80089E3C(void);
+extern void registerL2capCompressCallback(void);
 
 
 extern void l2c_csm_closed(void *, u16, void *);

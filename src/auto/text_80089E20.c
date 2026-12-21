@@ -2475,7 +2475,7 @@ void btm_sco_acl_removed(BD_ADDR addr);
 
 extern tBTM_APPL_INFO lbl_802EEA20;
 extern void bta_dm_compress_cback(s32, u8, u8, s32);
-extern void fn_80089E3C(void);
+extern void registerL2capCompressCallback(void);
 void bta_dm_enable(void *arg0);
 
 extern const BD_ADDR BT_BD_ANY;
@@ -3419,7 +3419,7 @@ u8 setL2capTraceLevel(u8 level) {
     return l2cb_trace_level;
 }
 
-void fn_80089E3C(void) {
+void registerL2capCompressCallback(void) {
     /* No-op: L2CAP compression-callback registration hook. bta_dm_enable calls
      * this with bta_dm_l2cap_server_compress_cback, but the feature is compiled
      * out in this build, so the function is empty. */

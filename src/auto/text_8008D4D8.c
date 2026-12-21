@@ -11869,7 +11869,7 @@ void bta_hh_free_buf(void *arg0) {
 
 extern tBTM_APPL_INFO lbl_802EEA20;
 extern void bta_dm_compress_cback(s32, u8, u8, s32);
-extern void fn_80089E3C(void);
+extern void registerL2capCompressCallback(void);
 /* Initializes BTA device manager state, sets device/security parameters and registers DM callbacks. */
 void bta_dm_enable(void *arg0) {
     u8 dev_class[3];
@@ -11890,7 +11890,7 @@ void bta_dm_enable(void *arg0) {
     fn_8007403C();
     memset(lbl_803C0B68, 0, 0x2D);
     btaDmRegisterCompressCallback((s32)bta_dm_compress_cback);
-    ((void (*)(void *, u32))fn_80089E3C)(bta_dm_l2cap_server_compress_cback, 0);
+    ((void (*)(void *, u32))registerL2capCompressCallback)(bta_dm_l2cap_server_compress_cback, 0);
     WBT_ExtCreateRecord();
 }
 
@@ -18883,7 +18883,7 @@ u8 setL2capTraceLevel(u8 level) {
 #undef L2CAP_TRACE_LEVEL_QUERY
 }
 
-void fn_80089E3C(void) {
+void registerL2capCompressCallback(void) {
     /* No-op: L2CAP compression-callback registration hook. bta_dm_enable calls
      * this with bta_dm_l2cap_server_compress_cback, but the feature is compiled
      * out in this build, so the function is empty. */
