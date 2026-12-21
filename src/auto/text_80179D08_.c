@@ -609,7 +609,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8017B038(long self, long shouldDe
 }
 
 /* Empty stub. */
-void noopStub8017B090(void) {
+/* Unreferenced empty stub (single blr) that follows the MemorySoundArchive deleting destructor. */ void noopStub8017B090(void) {
 
 }
 
