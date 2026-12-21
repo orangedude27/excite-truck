@@ -2256,7 +2256,7 @@ extern "C" void fn_800FD890(void *player, f32 value) {
     *(f32 *)((u8 *)player + 0x448) = value;
 }
 
-/* Set this sound player's float field at +0x444 (paired with getter getStrmPlayerSurroundPan). */
+/* Set mExtSurroundPan (+0x444); paired with getter getStrmPlayerSurroundPan. */
 extern "C" void setStrmPlayerSurroundPan(void *player, f32 value) {
     *(f32 *)((u8 *)player + 0x444) = value;
 }
