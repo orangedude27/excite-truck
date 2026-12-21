@@ -392,11 +392,11 @@ void fn_801291C4(void) {
     return result;
 }
 
-s32 heapRegionBase(void *region) {
+/* Return this heap region's base field (offset 0x4), the lower bound used by arenaUsedBytes. */ s32 heapRegionBase(void *region) {
 #define HEAP_BASE_INDEX 1
     /* Return this heap region's base field (offset 0x4), the lower bound used by arenaUsedBytes. */
-    s32 baseAddr = ((s32 *)region)[HEAP_BASE_INDEX];
-    return baseAddr;
+    s32 base = ((s32 *)region)[HEAP_BASE_INDEX];
+    return base;
 }
 
 /* Bytes currently used in this heap region: high-water mark (+0x08) minus base (+0x04). */ s32 arenaUsedBytes(void *region) {
