@@ -110,7 +110,7 @@ long fn_80177980(void) {
 
 /* Constant "return true" predicate, paired with fn_80177980 (always false);
  * serves as a default boolean callback. */
-long alwaysTrueBoolStub(void) {
+/* Default boolean callback stub that always returns true (paired with the always-false stub fn_80177980). */ long alwaysTrueBoolStub(void) {
     return 1;
 }
 
