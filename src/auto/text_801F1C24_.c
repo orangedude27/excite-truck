@@ -1789,7 +1789,7 @@ void panicWaterObjectUnsupported(void *unused, void *water) {
 }
 
 /* Empty stub. */
-void noopWaterObjectStub(void) {
+/* Empty no-op stub among the Water object helpers; no callers found. */ void noopWaterObjectStub(void) {
 
 }
 
