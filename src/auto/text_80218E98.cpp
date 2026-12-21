@@ -3865,11 +3865,11 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
         var_r5 = temp_r4_2;
       }
       temp_r4_3 = *((s32 **) (((u8 *) arg0) + 0x248));
-      temp_r4_2 = temp_r4_3[1] + temp_r4_3[2];
-      if (var_r5 >= temp_r4_2)
+      temp_r4_4 = temp_r4_3[1] + temp_r4_3[2];
+      if (var_r5 >= temp_r4_4)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = 1;
-        var_r5 = temp_r4_2 - 1;
+        var_r5 = temp_r4_4 - 1;
       }
     }
     if ((var_r5 >= 0) && (var_r5 < (*((s32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x244)))) + 8)))))
@@ -10330,7 +10330,7 @@ extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80229B78(void *arg0, s32 
     }
 }
 
-extern "C" s32 fn_80229C9C(s32 widget) {
+extern "C" s32 widgetWatchedStateFieldPtr(s32 widget) {
     /* Field-offset helper: return a pointer to a UI widget's field at +0x264,
      * where these widgets keep the value or state they watch. */
     return widget + 0x264;
@@ -10857,7 +10857,7 @@ extern "C" void MRModel_SetInstanceTransform(s32, void *);
 }
 
 extern "C" s32 widgetField254Ptr(s32);
-extern "C" s32 fn_80229C9C(s32);
+extern "C" s32 widgetWatchedStateFieldPtr(s32);
 extern "C" void startWidgetAnimation(void *);
 extern "C" void stopWidgetAnimation(void *);
 
