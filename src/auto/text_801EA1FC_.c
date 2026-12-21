@@ -93,7 +93,7 @@ extern f32 fixedFovRadians;
 }
 #pragma pop
 /* Prepare the EB context subordinate resource lists, or run the fallback cleanup. */
-void initSceneMaterialsThunk(void) {
+/* Thunk: tail-call initSceneMaterials, the scene-init material-list step of beginWorldCommon. */ void initSceneMaterialsThunk(void) {
     initSceneMaterials();
 }
 
