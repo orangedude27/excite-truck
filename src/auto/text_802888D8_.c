@@ -718,7 +718,7 @@ int fn_80289554(int table) {
 }
 
 extern float f_0_5, f_1_0, lbl_805642B0, lbl_805642C0, lbl_805642F0;
-extern int lbl_802FA978[];
+extern int sExhaustPipeOrder[];
 extern void emitExhaustSmoke(void *, int, int, int);
 int updateExhaustSmokeEffects(int arg0, int arg1)
 {
@@ -745,7 +745,7 @@ int updateExhaustSmokeEffects(int arg0, int arg1)
                 if ((unsigned int)e->index >= 8) {
                     e->index = 0;
                 }
-                emitExhaustSmoke((void *)arg0, *(int *)(arg0 + 0xA0), arg1, lbl_802FA978[e->index] % e->count);
+                emitExhaustSmoke((void *)arg0, *(int *)(arg0 + 0xA0), arg1, sExhaustPipeOrder[e->index] % e->count);
                 e->accum -= 1.0f;
             }
             e->accum += 0.5f;
