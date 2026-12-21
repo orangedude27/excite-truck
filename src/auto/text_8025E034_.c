@@ -1121,37 +1121,38 @@ extern "C" void *fn_8025FA18(void)
             copy1_done:
             if (index != 0)
             {
-              n = 0x20;
-              q = (char *) record;
+              int n_loc;
+              char *q_loc;
+              n_loc = 0x20;
+              q_loc = (char *) record;
               goto scan_check;
               scan_dec:
-              n--;
+              n_loc--;
 
-              q++;
+              q_loc++;
               scan_check:
-              c = *q;
+              c = *q_loc;
 
               if (c != 0)
               {
                 goto scan_dec;
               }
-              if (n > 0)
+              if (n_loc > 0)
               {
-                char *src_a1;
                 char c_a1;
-                src_a1 = lbl_8055C0FC;
+                src = lbl_8055C0FC;
                 goto copy2_check;
                 copy2_dec:
-                if ((--n) <= 0)
+                if ((--n_loc) <= 0)
                 {
-                  q[-1] = 0;
+                  q_loc[-1] = 0;
                   goto copy2_done;
                 }
 
                 copy2_check:
-                c_a1 = (0, *(src_a1++));
+                c_a1 = (0, *(src++));
 
-                *(q++) = c_a1;
+                *(q_loc++) = c_a1;
                 if (c_a1 != 0)
                 {
                   goto copy2_dec;
@@ -1196,8 +1197,6 @@ extern float lbl_80563B70, lbl_80563B74, lbl_80563B78;
 #pragma processor 750
 #pragma paired_single off
 extern "C" void fn_8025FC8C(void* p, int arg1) {
-char *__repair_addr;
-
     float spC, sp8, outC, out8, f29, f28, f27, f26, f25, f24;
     float tmpA, tmpB;
     unsigned int color, packed;
@@ -1205,9 +1204,7 @@ char *__repair_addr;
     char* item;
     if (*(unsigned char*)((char*)p + 0x25) == 0)
         return;
-__repair_addr = (char *)((char*)p + 4);
-
-    screenToCentered(&spC, &sp8, *(int*)(__repair_addr), *(int*)((char*)p + 8));
+    screenToCentered(&spC, &sp8, *(int*)((char*)p + 4), *(int*)((char*)p + 8));
     f25 = (float)*(int*)((char*)p + 0xC);
     tmpB = 3.0f + sp8;
     f24 = (float)*(int*)((char*)p + 0x10);
@@ -1224,11 +1221,11 @@ __repair_addr = (char *)((char*)p + 4);
     f29 = *(float*)(item + 0x34);
     color = *(unsigned int*)((char*)p + 0x28);
     drawTexturedQuad(*(int*)(item + 0x20), -1, outC, out8, f25, f24, f26, f27, f28, f29);
-    blue = 65025 * (color & 255);
+    blue = 65025 * (int)(unsigned char)color;
     blue = (blue / 256) / 256;
-    green = 65025 * ((color >> 8) & 255);
+    green = 65025 * (int)(unsigned char)(color >> 8);
     green = (green / 256) / 256;
-    red = 65025 * ((color >> 16) & 255);
+    red = 65025 * (int)(unsigned char)(color >> 16);
     red = (red / 256) / 256;
     packed = (red & 255) << 16;
     packed |= 0xFF000000;
