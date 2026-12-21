@@ -1992,7 +1992,7 @@ void initStatBlockFields(s32 arg0) {
 }
 
 /* No-op stub. */
-void noopStatManagerStub2(void) {
+/* Empty placeholder in the stat-manager/awards module; no callers found. */ void noopStatManagerStub2(void) {
 
 }
 
