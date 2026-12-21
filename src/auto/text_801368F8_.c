@@ -742,7 +742,7 @@ void createProxer(s32 carCount) {
 }
 
 /* Rebuild the pairwise proximity links in the current Proxer object. */
-void fn_80137904(void) {
+void relinkCurrentProxer(void) {
 #define gProxerCurrent currentProxer
     linkProxerRows((void *)gProxerCurrent);
 #undef gProxerCurrent

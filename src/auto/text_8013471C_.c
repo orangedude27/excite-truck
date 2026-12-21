@@ -239,7 +239,7 @@ void fn_80134994(void) {
 /* Resets the AI subsystem: clears per-car state, reinitializes the AI car-info and proximity tables, then resets the Proxer tracker (whose last hook is a no-op). */ void resetAiSubsystem(void) {
     resetCatchupStatus();
     fn_80166898();
-    fn_80137904();
+    relinkCurrentProxer();
     fn_8013A1F0();
 }
 
