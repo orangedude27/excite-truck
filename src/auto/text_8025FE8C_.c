@@ -1615,7 +1615,7 @@ void fn_8026215C(void) {
 }
 
 /* Stub returning a default value of 0. */
-s32 selectorDisabledFeatureStub(void) {
+/* Disabled feature stub in the selector UI region: always returns 0 (siblings at 0x80262158/0x8026215C are empty void stubs). */ s32 selectorDisabledFeatureStub(void) {
     return 0;
 }
 
