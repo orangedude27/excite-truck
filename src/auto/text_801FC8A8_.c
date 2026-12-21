@@ -51,7 +51,7 @@ void initTrackGrfResource(void) {
  * player's progress (player config +0x34, getPlayerProgress) to the active screen
  * object (renderWaterReflection).  The per-frame scene step stepSceneFrame calls it
  * before stepSceneWithEBContext, which does the same for the loaded-context case. */
-void stepSceneWithoutEBContext(void) {
+/* No-EB-context scene step: tail-call stepEBWithoutScene (UI tick + single-player progress apply). */ void stepSceneWithoutEBContext(void) {
 #define StepEBWithoutScene stepEBWithoutScene
     StepEBWithoutScene();
 #undef StepEBWithoutScene
