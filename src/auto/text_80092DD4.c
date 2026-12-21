@@ -24304,7 +24304,7 @@ void rfc_process_rls(void *p_mcb, s32 is_command, void *p_frame) {
     rfc_port_timer_stop(port);
 }
 
-void rfcommNscNoop(void) {
+/* Ignores received RFCOMM NSC (Non-Supported Command) frames from rfc_process_mx_message. */ void rfcommNscNoop(void) {
     /* No-op handler for a received RFCOMM NSC (Non-Supported Command) frame.
      * Called from rfc_process_mx_message with the MCB and parsed MX_FRAME;
      * unsupported commands are simply ignored. */
