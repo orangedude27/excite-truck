@@ -3228,7 +3228,7 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
 }
 
 extern "C" f64 getGroundHeightAt(void*, f32, f32);
-extern "C" void fn_801B3B24(void*, Vec*, Vec*);
+extern "C" void noopCollisionContactHook(void*, Vec*, Vec*);
 extern "C" void applyForceAtPoint(s32, Vec*, s32);
 extern "C" f64 fmodThunk(f32, f64);
 extern "C" f64 sin(f64);
@@ -3249,7 +3249,7 @@ extern "C" void fn_8019F780(void *arg0) {
         if (sp8 == 7) {
             if (self[0x4c] == 0) {
                 velocityAtPoint((s32)body, &sp84, (s32)&hit);
-                fn_801B3B24(arg0, &hit, &sp84);
+                noopCollisionContactHook(arg0, &hit, &sp84);
                 self[0x4c] = 1;
             }
             *(f32 *)(self + 0x50) = hit.y;
