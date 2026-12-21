@@ -2463,10 +2463,10 @@ extern "C" void fn_80148244(void) {
     vtable->f8();
 }
 
-extern "C" u32 lbl_80559E68;
-/* Return the address of the static "Save" label string held in lbl_80559E68. */
+extern "C" u32 sSaveMenuLabel;
+/* Return the address of the static "Save" label string held in sSaveMenuLabel. */
 extern "C" u32 *fn_80148264(void) {
-    return &lbl_80559E68;
+    return &sSaveMenuLabel;
 }
 
 /* SDK DVDGetCurrentDiskID: this build has no on-disc ID loaded, so it returns the
