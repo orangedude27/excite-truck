@@ -612,7 +612,7 @@ void SoundTimer_SetRunning(void *timer) {
 /* +0x3C set pan: the voice backend (voiceSndSetPan) stores it in VoiceSnd+0x20, which
  * its mixer tick then splits between the two channels; a null sound has no
  * channels to place, so it ignores the value. */
-void fn_802093F0(void) {
+void nullSoundSetPanStub(void) {
 
 }
 
