@@ -1247,8 +1247,8 @@ void fn_801F3514(void *arg0)
 }
 #pragma pop
 /* Advance the sun/flare position by the velocity vector stored at +4 of the object (tail-call into updateSunFlarePosition). */
-void updateSunFlareDirection(int object) {
-    updateSunFlarePosition(object + 4);
+/* Sun object update: hands the object's direction vector (+0x4) to the shared sun/lens-flare updater. */ void updateSunFlareDirection(int sunObject) {
+    updateSunFlarePosition(sunObject + 4);
 }
 
 /* CodeWarrior deleting-destructor helper: free the object with the ring free helper when the delete flag is set, then return the object. */ int freeObjectOnDeleteFlag8(int object, int deleteFlag) {
