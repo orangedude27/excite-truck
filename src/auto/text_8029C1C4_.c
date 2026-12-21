@@ -163,7 +163,7 @@ extern int isPointInViewVolumeNoStatus(void *);
 #pragma pop
 /* Empty teardown placeholder: called last by the game-shutdown routine
  * destroyWaterSubsystems after the remaining effects resources are released; does nothing. */
-void noopWaterTeardownHook(void) {
+/* No-op teardown placeholder called last by destroyWaterSubsystems after the water model resource is released; does nothing in this build. */ void noopWaterTeardownHook(void) {
 }
 
 extern void noopEffectCleanupHook();
