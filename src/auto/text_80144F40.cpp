@@ -2403,7 +2403,7 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
 }
 
 /* Does nothing: the first of the five default (unimplemented) virtuals of this
- * file's UI class group -- the run of stubs fn_80148218 / fn_8014821C /
+ * file's UI class group -- the run of stubs fn_80148218 / uiClassFalseQueryStub /
  * fn_80148224 / fn_80148228 / fn_8014822C that sits between the 2D-drawing
  * helpers (drawPaneQuad .. popScreenOffset) and the adapter sub-object's virtuals
  * (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).  Nothing in the game's
@@ -2412,12 +2412,12 @@ extern "C" void fn_80148218(void) {
 }
 
 /* No-op predicate stub in this callback group: always reports 0 (false). */
-extern "C" s32 fn_8014821C(void) {
+extern "C" s32 uiClassFalseQueryStub(void) {
     return 0;
 }
 
 /* No-op default implementation: the third of the five unimplemented virtuals
- * fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 / fn_8014822C, a run
+ * fn_80148218 / uiClassFalseQueryStub / fn_80148224 / fn_80148228 / fn_8014822C, a run
  * of empty callbacks between this file's 2D-drawing helpers and the adapter
  * sub-object's virtuals (vtable sAdapterVtable). Nothing calls it by name, so it
  * runs only through the pointer table its slot occupies. */
@@ -2425,7 +2425,7 @@ extern "C" void fn_80148224(void) {
 }
 
 /* No-op default implementation: the last of the four unimplemented virtual
- * stubs fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 that sit between
+ * stubs fn_80148218 / uiClassFalseQueryStub / fn_80148224 / fn_80148228 that sit between
  * this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset) and the adapter
  * sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).
  * Nothing in the game's code calls it by name, so it runs only when reached
@@ -2998,7 +2998,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
 #pragma pop
 
 /* No-op default implementation: the last of the five unimplemented virtual
- * stubs fn_80148218 / fn_8014821C / fn_80148224 / fn_80148228 / fn_8014822C
+ * stubs fn_80148218 / uiClassFalseQueryStub / fn_80148224 / fn_80148228 / fn_8014822C
  * that sit between this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset)
  * and the adapter sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable
  * sAdapterVtable).  Nothing calls it by name, so it runs only when reached
