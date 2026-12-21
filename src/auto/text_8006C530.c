@@ -4206,7 +4206,7 @@ void GKI_shutdown(void) {
 /* GkiSchedLock: no-op scheduler-lock stub.  This build pins all Bluetooth work
  * to one fiber, so locking the scheduler does nothing; BTM code still brackets
  * state reads with it for symmetry with the other GKI ports. */
-/* No-op callback in the Wii runtime glue; no action required. */ /* No-op callback in the Wii runtime glue; no action required. */ void gkiSchedLock(void) {
+/* No-op scheduler-lock stub; this build pins all Bluetooth work to one fiber, so locking the scheduler does nothing. */ /* No-op callback in the Wii runtime glue; no action required. */ /* No-op callback in the Wii runtime glue; no action required. */ void gkiSchedLock(void) {
 }
 
 /* GKI_sched_unlock (revolution/BTE/gki/common/gki.h:465): no-op scheduler-unlock
