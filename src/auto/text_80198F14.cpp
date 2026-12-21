@@ -6619,11 +6619,11 @@ extern "C" void fn_801A518C(void) {
 
 /* Getter for the s32 field at offset 0x34 of the object (paired with the
  * setter fn_801A51D4). */
-extern "C" s32 fn_801A51CC(void* object) {
+extern "C" s32 getShapeParamWord4(void* object) {
     return *(s32*)((u8*)object + 0x34);
 }
 
-/* Setter paired with fn_801A51CC: store a 32-bit value at +0x34 of the object. */
+/* Setter paired with getShapeParamWord4: store a 32-bit value at +0x34 of the object. */
 extern "C" void fn_801A51D4(void* object, s32 value) {
     *(s32*)((u8*)object + 0x34) = value;
 }
