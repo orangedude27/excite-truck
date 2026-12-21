@@ -13,7 +13,7 @@ extern int getObjectRecordEntry(int *, int);
 extern int getSlotGroupBase(int *, int);
 extern void queueBillboardPoints(void *);
 extern int getBillboardCacheEntryCount(void *);
-extern void fn_802B1BEC(void);
+extern void noopBillboardPassHook(void);
 extern void fn_802B1758(void *);
 extern int setViewRangeEnabled(int);
 extern void bindTextureSlotToUnit(int, int);
@@ -717,7 +717,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
     int slotGroupIndex;
     int savedState;
 
-    fn_802B1BEC();
+    noopBillboardPassHook();
     if (getBillboardCacheEntryCount((char *)materialSet + 0x318) > 0) {
         queueBillboardPoints(materialSet);
         savedState = setViewRangeEnabled(0);
@@ -992,7 +992,7 @@ extern void StackAlloc_applyCurrent(void);
 
 /* No-op subsystem hook called at the start of the manager's render/dispatch
  * pass (drawLitBillboardPass); this build leaves it empty. */
-void fn_802B1BEC(void) {
+void noopBillboardPassHook(void) {
 }
 
 /* Copy the 3-float point at index from pointBuffer's +0x318 point table into *outPoint. */ void copyPointFromBuffer(void *pointBuffer, void *outPoint, int index) {
