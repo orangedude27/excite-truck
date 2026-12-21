@@ -218,11 +218,9 @@ int fn_8001EFC0(s32 counter, const char *name) {
     addPendingNamedValue(statId, objectName, amount);
 }
 
+/* Tail-call thunk: zero the active and pending achievement statistics blocks. */
 void clearAchievementBlocksThunk(void) {
-#define ClearAchievementBlocks clearAchievementsBlocks
-    /* Tail-call thunk: zero the active and pending achievement statistics blocks. */
-    ClearAchievementBlocks();
-#undef ClearAchievementBlocks
+    clearAchievementsBlocks();
 }
 
 /* Alarm callback that shuts the achievement system down: release attachments, then clear both statistics blocks. */ void shutdownAchievementSystem(void* alarm) {
