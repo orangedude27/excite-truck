@@ -4784,7 +4784,7 @@ extern "C" s32 isArenaEventActive(void);
 /* Default vtable callback stub: always reports false (returns 0). */ extern "C" s32 defaultFalseCallback(void) { return 0; }
 
 // Trivial stub in this vtable's callback group; always returns 1 (true).
-extern "C" u32 defaultTrueCallback(void) { return 1; }
+/* Zone-system vtable callback stub (run fn_801442D4..alwaysTrueZoneStub): always reports one (true). */ extern "C" u32 defaultTrueCallback(void) { return 1; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
 extern "C" s32 fn_801443F0(void) { return 0; }
