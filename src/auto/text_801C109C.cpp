@@ -471,8 +471,9 @@ extern "C" void stepParticleSim(int state) {
 }
 #pragma dont_inline reset
 #pragma force_active reset
-/* No-op hook: called from the global setup sequence (fn_80178DD4) among the
- * subsystem initialization routines, but its body is empty. */
+/* No-op hook in the particle-system module: the global startup sequence
+ * (fn_80178DD4) calls it between loadFeedbackSfx and loadSoeventValueFiles, but
+ * the body is empty. */
 extern "C" void noopParticleStartupHook(void) {
 }
 
