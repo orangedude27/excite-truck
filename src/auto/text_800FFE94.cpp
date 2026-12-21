@@ -784,9 +784,9 @@ extern "C" float getWsdPlayerPan(void* player) {
     return *(float*)((char*)wsdPlayer + 0x3C);
 }
 
-extern "C" float getWsdPlayerField36(void* player) {
+/* Returns this WsdPlayer's float field at +0x24 (byte 36; initialized to 1.0 by WsdPlayer::InitParam). */ extern "C" float getWsdPlayerField36(void* wsdPlayer) {
     /* Return the sound player's float parameter at +0x24 (init 1.0 in WsdPlayer::InitParam). */
-    return *(float*)((char*)player + 0x24);
+    return *(float*)((char*)wsdPlayer + 0x24);
 }
 
 /* Return the WsdPlayer's pause flag (u8 mPauseFlag at +0x20) as bool. */ extern "C" int isWsdPlayerPaused(void* p_player) {
