@@ -541,7 +541,7 @@ void* __dt__Q28PSSystem7SeqHeapFv_80156A4C(void* seqHeap, s32 shouldDelete) {
 }
 
 /* Return the offset-4 field of a PSSystem object. */
-s32 fn_80156AB0(void *object) {
+s32 getSeqHeapCachedRefC(void *object) {
     return ((s32 *)object)[1];
 }
 
