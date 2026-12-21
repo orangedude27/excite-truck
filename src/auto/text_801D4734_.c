@@ -4132,7 +4132,7 @@ extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
     *(int *)((char *)state + 0x18) = -1;
 }
 
-void fn_801D8C18(void) {
+void noopTimedEffectHook(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
