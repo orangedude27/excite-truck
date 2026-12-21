@@ -3,7 +3,7 @@
 
 extern char lbl_8055DFA0[4];
 extern void fn_8000D838(void *queue);
-void linkThisUnitDtorRecord(void) {
+/* .ctors thunk: chain this unit's static-destructor record onto the global list (tag 0x31 via registerStaticDtor). */ void linkThisUnitDtorRecord(void) {
 #define sThisUnitDtorRecord lbl_8055DFA0
     /* Startup (.ctors) thunk: register this unit's static-destructor record on the global chain. */
     fn_8000D838(sThisUnitDtorRecord);
