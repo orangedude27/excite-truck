@@ -4267,7 +4267,7 @@ extern "C" s32 alwaysFalseTrackerStub(void) {
 }
 
 /* Default stub that always reports a zero value. */
-extern "C" s32 alwaysZeroTrackerStub(void) {
+/* Trivial bonus-tracker vtable override: always reports 0, like alwaysFalseTrackerStub. */ extern "C" s32 alwaysZeroTrackerStub(void) {
     return 0;
 }
 
