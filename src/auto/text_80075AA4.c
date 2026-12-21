@@ -457,7 +457,7 @@ extern void hidh_init(void);
 extern void debugPrint(const char *, ...);
 extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
-extern char lbl_80313464[];
+extern char btaInitStartedStr[];
 extern char lbl_8031347C[];
 extern u32 gWudReady;
 extern u8 lbl_8055DC34;
