@@ -3,11 +3,11 @@
 
 extern char sStaticDtorRecord55F910[4];
 extern void fn_8000D838(void *queue);
+/* Static initializer: register this unit's static-destructor record (sStaticDtorRecord55F910) on the gStaticDtorListHead chain. */
 void registerStaticDtorRecord55F910(void) {
-#define gStaticObject sStaticDtorRecord55F910
-    /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
-    fn_8000D838(gStaticObject);
-#undef gStaticObject
+#define gStaticDtorRecord sStaticDtorRecord55F910
+    fn_8000D838(gStaticDtorRecord);
+#undef gStaticDtorRecord
 }
 
 #pragma force_active on
