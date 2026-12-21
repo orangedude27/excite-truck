@@ -15,7 +15,7 @@ extern s32 randomIntBelow(s32);
 extern f32 randFloatBetween(f32, f32);
 extern s32 emitEffectEntryFullSpread(s32, f32 *, f32 *);
 extern void DrawList_ResetAndBeginMode2(s32);
-extern s32 canDrawParticles(s32);
+extern s32 beginParticleMeshPass(s32);
 extern void endParticleDraw(void);
 extern void drawBillboardParticle(void *, s32, f32, double, double, double);
 extern f32 lbl_805648D8;
@@ -2008,7 +2008,7 @@ s32 drawSnowQuadBillboards(s32 arg0)
     }
     while (0);
     DrawList_ResetAndBeginMode2(emitter->drawState);
-    if (canDrawParticles(emitter->pointCount) != 0)
+    if (beginParticleMeshPass(emitter->pointCount) != 0)
     {
       radius = emitter->radius;
       radiusSquared = radius * radius;

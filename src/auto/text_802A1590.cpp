@@ -108,7 +108,7 @@ static inline void MtxMultVecAdd_802A3E58(const f32 *m, const f32 *src, f32 *dst
 extern "C" f32 fn_802C9A4C(f32);
 extern "C" void DrawList_ResetAndBeginMode2(void*);
 extern "C" void DrawList_RestoreNormalMode(void);
-extern "C" int canDrawParticles(void*);
+extern "C" int beginParticleMeshPass(void*);
 extern "C" void endParticleDraw(void);
 extern "C" void drawBillboardParticle(unsigned int, int, f32, f32, f32, f32);
 extern "C" f32 lbl_8056483C;
@@ -2155,7 +2155,7 @@ extern "C" s32 drawParticleSystem(void *arg0) {
     if (*(s32 *)(system + 4) >= 1) {
         savedState = fn_802C9A4C(*(f32 *)(system + 0x64));
         DrawList_ResetAndBeginMode2((void *)*(s32 *)(system + 0x60));
-        if (canDrawParticles((void *)*(s32 *)(system + 4))) {
+        if (beginParticleMeshPass((void *)*(s32 *)(system + 4))) {
             now = ((f32 (*)())getGameTimeSeconds)();
             minValue = zeroFloatConstant;
             alphaScale = lbl_8056483C;
