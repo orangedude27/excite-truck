@@ -3362,7 +3362,7 @@ void fn_80150BDC(void *arg0) {
             *(f32 *)((char *)r26 + 0x1C) = f31;
             *(f32 *)((char *)r26 + 0x20) = f25;
         }
-        if (fn_801D48F8(*(s32 *)((char *)r25 + *(s32 *)((char *)r25 + 0x14) * 4 + 0xC)) != 0 ||
+        if (getSequenceTriggerResetsThunk(*(s32 *)((char *)r25 + *(s32 *)((char *)r25 + 0x14) * 4 + 0xC)) != 0 ||
             fn_801D4904(*(s32 *)((char *)r25 + *(s32 *)((char *)r25 + 0x14) * 4 + 0xC)) != 0) {
             f0 = *(f32 *)((char *)r25 + 0x34) - f29;
             if (f31 > f0) f0 = f31;

@@ -249,7 +249,7 @@ void fn_801D48F4(void) {
 
 /* Forwards to the action-sequence lookup getSequenceTriggerResets (called with no sequence,
  * so it just returns the default value) and discards the result. */
-void fn_801D48F8(void) {
+void getSequenceTriggerResetsThunk(void) {
     getSequenceTriggerResets();
 }
 
