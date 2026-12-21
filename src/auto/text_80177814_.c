@@ -1085,7 +1085,7 @@ extern void registerReplayEventHandler(int, void *);
 extern void initPhobPools(void);
 extern void invokeArenaMasterVirtualF4(void);
 extern void InitAlarmEventQueue(void);
-extern void fn_801C1B9C(void);
+extern void noopParticleStartupHook(void);
 extern void resetDebugActionTimeline(void);
 extern void initDebugTimeline(void);
 extern void activateStatManager(void);
@@ -1180,7 +1180,7 @@ void fn_80178DD4(int arg0)
   resetDebugActionTimeline();
   beginPreRaceMusic();
   loadFeedbackSfx();
-  fn_801C1B9C();
+  noopParticleStartupHook();
   loadSoeventValueFiles();
   __AXDSPInitCallback_801D32D0();
   initTerrainMorphData();

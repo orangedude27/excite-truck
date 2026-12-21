@@ -473,7 +473,7 @@ extern "C" void stepParticleSim(int state) {
 #pragma force_active reset
 /* No-op hook: called from the global setup sequence (fn_80178DD4) among the
  * subsystem initialization routines, but its body is empty. */
-extern "C" void fn_801C1B9C(void) {
+extern "C" void noopParticleStartupHook(void) {
 }
 
 /* No-op teardown hook: called by the global shutdown sequence (globalShutdown)
@@ -766,7 +766,7 @@ extern "C" void PSVECCrossProduct(const float *, const float *, float *);
 #pragma use_lmw_stmw off
 extern "C" void fn_801C256C(void *arg0, float *arg1, float *arg2, float *arg3) {
 #pragma opt_common_subs off
-#pragma scheduling 603
+#pragma scheduling invalid_target
     char *base = (char *)arg0;
     volatile float cross[3];
     float delta[3];
@@ -777,8 +777,8 @@ extern "C" void fn_801C256C(void *arg0, float *arg1, float *arg2, float *arg3) {
 loop:
     {
         char *sourceData = *(char **)(base + 0x24);
-        float cy = arg2[1];
         float cx = arg2[0];
+        float cy = arg2[1];
         float cz = arg2[2];
         float temp;
         temp = *(float *)(sourceData + offset);
