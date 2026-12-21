@@ -1459,9 +1459,9 @@ extern "C" s32 fn_800ECFE0(void *stream) {
 }
 
 extern u32 lbl_8055DEA0;
-extern "C" s32 getStreamReadPos(void *obj) {
-    // Return the s32 field at offset 0x1C of an object (companion to fn_800ECFE0 at 0x18).
-    return ((s32 *)obj)[0x1C / 4];
+/* Returns the MemoryFileStream read position (+0x1C); buffer size lives at +0x18. */
+extern "C" s32 getStreamReadPos(void *stream) {
+    return ((s32 *)stream)[0x1C / 4];
 }
 
 /* nw4r::snd MemoryFileStream vtable slot 0x30 state predicate; always reports false. */ extern "C" s32 archiveStreamStatePredicate30(void) {
