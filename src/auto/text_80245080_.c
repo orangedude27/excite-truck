@@ -61,7 +61,7 @@ void installNandSaveInterface(void) {
     setActiveSaveInterface((s32)&sNandSaveInterfaceObj);
 }
 
-void shutdownNandSaveInterface(void) {
+/* Uninstalls the active NAND-save interface by clearing it (setActiveSaveInterface(0)). */ void shutdownNandSaveInterface(void) {
     /* Uninstall the active save interface (NULL clears it). */
     setActiveSaveInterface(0);
 }
