@@ -867,7 +867,7 @@ int fn_801C0454(void *arg0) {
     extern void concatTransform34(void *, void *, void *, int);
     extern void setIdentityMat3(void *);
     extern void orthonormalizeBasisInPlace(void *);
-    extern float fn_801C0E44(FV3 *v);
+    extern float vectorSquaredLength(FV3 *v);
     extern void crossProduct(void *, void *, void *);
     extern void vec3_sub(float *, float *, float *);
     extern float lbl_805628C8;
@@ -927,7 +927,7 @@ int fn_801C0454(void *arg0) {
                 vec3_sub(&frame.sp100[3], &frame.pts[*(int *)((char *)arg0 + 0x22C)].x, &frame.pts[*(int *)((char *)arg0 + 0x228)].x);
                 crossProduct(&frame.sp100[6], &frame.sp100[0], &frame.sp100[3]);
                 f31 = squareFloat(lbl_805628FC);
-                if (((float (*)(void *))fn_801C0E44)(&frame.sp100[6]) > f31) {
+                if (((float (*)(void *))vectorSquaredLength)(&frame.sp100[6]) > f31) {
                     orthonormalizeBasisInPlace(&frame.sp100[0]);
                 } else {
                     setIdentityMat3(&frame.sp100[0]);
@@ -1086,7 +1086,7 @@ extern float lbl_805628B8;
 extern float lbl_805628BC;
 /* Squared length of a 3D vector: its dot product with itself. Callers test a cross
    product with it to tell a usable basis from a degenerate (near-parallel) one. */
-float fn_801C0E44(FV3 *v) { return PSVECDotProduct(v, v); }
+float vectorSquaredLength(FV3 *v) { return PSVECDotProduct(v, v); }
 
 /* Compute the cross product of vectors `a` and `b` into `out`. */
 /* Compute the cross product of vectors `a` and `b` into `out`. */ void crossProduct(void *out, void *a, void *b) {
