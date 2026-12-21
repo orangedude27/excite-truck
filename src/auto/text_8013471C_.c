@@ -746,7 +746,7 @@ extern void setTruckFloat25DC(void *, f32);
     setTruckFloat25DC(*(void **)((u8 *)driver + 8), lbl_805612F4);
 }
 /* ParkDriver AIDriver virtual slot 8 (vtable offset 0x28) default implementation: a no-op, the
- * park-driving counterpart to NullDriver's fn_80135198 stub. */
+ * park-driving counterpart to NullDriver's nullDriverNoopSlot0x28 stub. */
 void fn_80135218(void) {
 }
 
