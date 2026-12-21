@@ -1856,7 +1856,7 @@ extern int lbl_8055F54C;
 #pragma dont_inline reset
 /* Empty no-op called from the sound-system shutdown shutdownSoundSystem, just after the
    keyframe list is freed; this build has no camera/event state to tear down here. */
-void soundShutdownEmptyHook(void) {
+/* No-op teardown hook called from shutdownSoundSystem just after the keyframe list is freed; empty in this build. */ void soundShutdownEmptyHook(void) {
 }
 
 /* Advance the region-group cursor for this event (if the gate is open and the event's group is valid), mark the event when the group has multiple regions, and always clear the gate. */ void advanceRegionGroupCursor(void *event) {
