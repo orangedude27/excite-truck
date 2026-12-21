@@ -56,7 +56,7 @@ namespace nw4hbm { namespace lyt {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern "C" unsigned int lbl_8055DE10;
+extern "C" unsigned int lytSharedObjectSentinel;
 extern void UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(void*, void*);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" const char lbl_803204F8[];
@@ -1403,7 +1403,7 @@ extern "C" void callVirtualSlot23(void* self) {
 
 extern "C" unsigned int* fn_800E2518(void) {
     /* Return the address of the layout subsystem's shared singleton object. */
-#define sLytSharedObject lbl_8055DE10
+#define sLytSharedObject lytSharedObjectSentinel
     extern unsigned int sLytSharedObject;
     return &sLytSharedObject;
 #undef sLytSharedObject

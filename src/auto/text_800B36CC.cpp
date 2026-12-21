@@ -20698,7 +20698,7 @@ extern "C" const char lbl_8031E8D8[];
 extern "C" const char lbl_8031E92C[];
 extern "C" const char lbl_8031E908[];
 extern "C" u32 lbl_8055DE00;
-extern "C" u32 lbl_8055DE10;
+extern "C" u32 lytSharedObjectSentinel;
 extern "C" void *fn_80128520(s32);
 extern "C" void List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(void *, void *);
 #pragma opt_propagation off
@@ -20837,7 +20837,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
             Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E92C, 0x193, lbl_8031E908);
         }
         child = ((Dispatch *)member)->d1();
-        sent2 = (void *)&lbl_8055DE10;
+        sent2 = (void *)&lytSharedObjectSentinel;
         while (child != 0) {
             if (child == sent2) {
                 found = 1;

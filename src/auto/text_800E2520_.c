@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned int gSharedStorageWord;
-extern unsigned int lbl_8055DE10;
-/* Static constructor (.ctors): points the layout shared-object sentinel lbl_8055DE10
+extern unsigned int lytSharedObjectSentinel;
+/* Static constructor (.ctors): points the layout shared-object sentinel lytSharedObjectSentinel
  * at the shared storage word gSharedStorageWord so callers can detect the empty list. */
 void initLytSharedObjectSentinel(void) {
-    lbl_8055DE10 = (unsigned int)&gSharedStorageWord;
+    lytSharedObjectSentinel = (unsigned int)&gSharedStorageWord;
 }
 
 #pragma force_active on
