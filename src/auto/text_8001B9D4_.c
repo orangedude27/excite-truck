@@ -677,10 +677,10 @@ static __inline char *internStatString(s32 *descriptor, char *input) {
     return (s32)entry;
 }
 #pragma pop
+/* Innermost no-op of the statistics subsystem's lock chain
+   (statLockHook -> statLockHookMiddle -> here): locking is compiled out of
+   this build, so the hook just returns. */
 void statLockHookBase(void) {
-    /* No-op lock/unlock hook at the base of the statistics code's lock-hook
-     * chain (statLockHook -> statLockHookMiddle -> here); locking is compiled out of
-     * this build, so it simply returns. */
 }
 
 void statLockHookMiddle(void) {
