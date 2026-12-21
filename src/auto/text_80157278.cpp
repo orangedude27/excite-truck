@@ -3859,7 +3859,7 @@ extern "C" s32 getPendingScoreCount(void* object) {
 
 /* Getter: return the m264 progress counter at +0x264 of the object (same field
  * as the adjacent getPendingScoreCount). */
-extern "C" s32 getPendingScoreCountB(void* object) {
+/* Return the m264 pending-score count at +0x264 of the object (same field as getPendingScoreCount). */ extern "C" s32 getPendingScoreCountB(void* object) {
     return *(s32*)((u8*)object + 0x264);
 }
 
