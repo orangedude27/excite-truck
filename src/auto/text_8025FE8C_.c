@@ -1661,7 +1661,7 @@ extern "C" void fn_802621F0(void *arg0) { struct Dummy { virtual void m0() = 0; 
 #pragma cplusplus reset
 /* No-op handler stub, paired with fn_80262578 and the zero-returning
  * defaultCallbackReturnsZero; this build supplies no behaviour for it. */
-void selectorNoopHandlerStub(void) {
+/* No-op virtual stub in the selector UI; the build needs no implementation here. */ void selectorNoopHandlerStub(void) {
 }
 
 /* No-op handler stub, paired with selectorNoopHandlerStub and the zero-returning
