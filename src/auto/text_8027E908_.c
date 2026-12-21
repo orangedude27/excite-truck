@@ -156,7 +156,7 @@ extern void fn_8027E908(void);
 extern char lbl_80348798[];
 extern unsigned int gSelectedEntry;
  struct Fn8027F834List { void **items; int count; int pad[2]; };
- extern struct Fn8027F834List lbl_804B3048;
+ extern struct Fn8027F834List gUiEntryList;
 struct Fn8027F958Global {
     int fields[5];
     char pad[0x4B];
@@ -870,7 +870,7 @@ static inline int fn_8027F834_find(void **p, void *value, int count) {
 }
 
 #define WIDGET_VTABLE lbl_80348798
-#define WIDGET_LIST lbl_804B3048
+#define WIDGET_LIST gUiEntryList
 #define SELECTED_WIDGET gSelectedEntry
 /* Destructor of an ebi list widget (this is slot 0 of the vtable at lbl_80348798):
    restore the plain widget vtable, drop the widget from the live-widget list, clear
@@ -946,8 +946,8 @@ int fn_8027F958(int *selection, void *collection) {
     defaultScale = lbl_805641F8;
     defaultValue = lbl_805641FC;
     widgetVtable = lbl_80348798;
-    index = lbl_804B3048.count;
-    storage = lbl_804B3048.items;
+    index = gUiEntryList.count;
+    storage = gUiEntryList.items;
     stack.widgets[0].unk14 = 0;
     stack.widgets[0].unk38 = defaultScale;
     stack.widgets[0].unk40 = 2;
@@ -963,12 +963,12 @@ int fn_8027F958(int *selection, void *collection) {
     stack.widgets[0].unk64 = 0;
     stack.widgets[0].unk70 = 0;
     stack.widgets[0].unk74 = 0;
-    lbl_804B3048.count = index + 1;
+    gUiEntryList.count = index + 1;
     storage[index] = &stack.widgets[0];
     stack.widgets[0].unk7E = 0;
     stack.widgets[0].unkB0 = 0;
-    index = lbl_804B3048.count;
-    storage = lbl_804B3048.items;
+    index = gUiEntryList.count;
+    storage = gUiEntryList.items;
     stack.widgets[1].unk14 = 0;
     stack.widgets[1].unk38 = defaultScale;
     stack.widgets[1].unk40 = 2;
@@ -984,12 +984,12 @@ int fn_8027F958(int *selection, void *collection) {
     stack.widgets[1].unk64 = 0;
     stack.widgets[1].unk70 = 0;
     stack.widgets[1].unk74 = 0;
-    lbl_804B3048.count = index + 1;
+    gUiEntryList.count = index + 1;
     storage[index] = &stack.widgets[1];
     stack.widgets[1].unk7E = 0;
     stack.widgets[1].unkB0 = 0;
-    index = lbl_804B3048.count;
-    storage = lbl_804B3048.items;
+    index = gUiEntryList.count;
+    storage = gUiEntryList.items;
     stack.widgets[2].unk14 = 0;
     stack.widgets[2].unk38 = defaultScale;
     stack.widgets[2].unk40 = 2;
@@ -1005,12 +1005,12 @@ int fn_8027F958(int *selection, void *collection) {
     stack.widgets[2].unk64 = 0;
     stack.widgets[2].unk70 = 0;
     stack.widgets[2].unk74 = 0;
-    lbl_804B3048.count = index + 1;
+    gUiEntryList.count = index + 1;
     storage[index] = &stack.widgets[2];
     stack.widgets[2].unk7E = 0;
     stack.widgets[2].unkB0 = 0;
-    index = lbl_804B3048.count;
-    storage = lbl_804B3048.items;
+    index = gUiEntryList.count;
+    storage = gUiEntryList.items;
     stack.widgets[3].unk14 = 0;
     stack.widgets[3].unk38 = defaultScale;
     stack.widgets[3].unk40 = 2;
@@ -1026,12 +1026,12 @@ int fn_8027F958(int *selection, void *collection) {
     stack.widgets[3].unk64 = 0;
     stack.widgets[3].unk70 = 0;
     stack.widgets[3].unk74 = 0;
-    lbl_804B3048.count = index + 1;
+    gUiEntryList.count = index + 1;
     storage[index] = &stack.widgets[3];
     stack.widgets[3].unk7E = 0;
     stack.widgets[3].unkB0 = 0;
-    index = lbl_804B3048.count;
-    storage = lbl_804B3048.items;
+    index = gUiEntryList.count;
+    storage = gUiEntryList.items;
     stack.widgets[4].unk14 = 0;
     stack.widgets[4].unk38 = defaultScale;
     stack.widgets[4].unk40 = 2;
@@ -1047,7 +1047,7 @@ int fn_8027F958(int *selection, void *collection) {
     stack.widgets[4].unk64 = 0;
     stack.widgets[4].unk70 = 0;
     stack.widgets[4].unk74 = 0;
-    lbl_804B3048.count = index + 1;
+    gUiEntryList.count = index + 1;
     storage[index] = &stack.widgets[4];
     stack.widgets[4].unk7E = 0;
     stack.widgets[4].unkB0 = 0;
@@ -1254,8 +1254,8 @@ int fn_8027F958(int *selection, void *collection) {
         lbl_8055F6A0 = 0;
     *(char *)(state + 0x70) = 0;
     index = *selection;
-    if (index >= 0 && index < lbl_804B3048.count) {
-        object = lbl_804B3048.items[index];
+    if (index >= 0 && index < gUiEntryList.count) {
+        object = gUiEntryList.items[index];
         gSelectedEntry = (unsigned int)object;
         if (object != 0 && ((Fn8027F958Widget *)object)->object != 0) {
             item = ((Fn8027F958Widget *)object)->object;
@@ -1279,8 +1279,8 @@ int fn_8027F958(int *selection, void *collection) {
   else {
     *(char *)(state + 0x70) = 0;
     index = *selection;
-    if (index >= 0 && index < lbl_804B3048.count) {
-        object = lbl_804B3048.items[index];
+    if (index >= 0 && index < gUiEntryList.count) {
+        object = gUiEntryList.items[index];
         gSelectedEntry = (unsigned int)object;
         if (object != 0 && ((Fn8027F958Widget *)object)->object != 0) {
             item = ((Fn8027F958Widget *)object)->object;
@@ -1298,12 +1298,12 @@ int fn_8027F958(int *selection, void *collection) {
     }
     result = (((int (*)(int *, int, int, int))runDescriptorUiFlow)(stack.menu.header, -999, -999, 1) + 2) == 0;
     if (result) {
-        for (i = 0; i < lbl_804B3048.count; ++i)
-            if ((unsigned int)lbl_804B3048.items[i] == gSelectedEntry) break;
-        *selection = i < lbl_804B3048.count ? i : -1;
+        for (i = 0; i < gUiEntryList.count; ++i)
+            if ((unsigned int)gUiEntryList.items[i] == gSelectedEntry) break;
+        *selection = i < gUiEntryList.count ? i : -1;
     }
     gSelectedEntry = 0;
-    lbl_804B3048.count = 0;
+    gUiEntryList.count = 0;
     lbl_8055F68C = 0;
     lbl_8055F690 = 0;
     *(char *)(state + 0x70) = 0;
@@ -1311,16 +1311,16 @@ int fn_8027F958(int *selection, void *collection) {
     widget = &stack.widgets[4];
     widget->vtable = widgetVtable;
     if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
-    items = lbl_804B3048.items;
-    count = lbl_804B3048.count;
+    items = gUiEntryList.items;
+    count = gUiEntryList.count;
     for (index = 0; index < count; ++items, ++index) {
         if (*items == widget) break;
     }
     if (index == count) index = -1;
-    if (index != -1 && index >= 0 && index < lbl_804B3048.count) {
-        count = lbl_804B3048.count - 1;
-        if (index != count) lbl_804B3048.items[index] = lbl_804B3048.items[count];
-        lbl_804B3048.count = lbl_804B3048.count - 1;
+    if (index != -1 && index >= 0 && index < gUiEntryList.count) {
+        count = gUiEntryList.count - 1;
+        if (index != count) gUiEntryList.items[index] = gUiEntryList.items[count];
+        gUiEntryList.count = gUiEntryList.count - 1;
     }
     widget->unk18 = 0;
     widget->unk50 = 0;
@@ -1331,16 +1331,16 @@ int fn_8027F958(int *selection, void *collection) {
     widget = &stack.widgets[3];
     widget->vtable = widgetVtable;
     if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
-    items = lbl_804B3048.items;
-    count = lbl_804B3048.count;
+    items = gUiEntryList.items;
+    count = gUiEntryList.count;
     for (index = 0; index < count; ++items, ++index) {
         if (*items == widget) break;
     }
     if (index == count) index = -1;
-    if (index != -1 && index >= 0 && index < lbl_804B3048.count) {
-        count = lbl_804B3048.count - 1;
-        if (index != count) lbl_804B3048.items[index] = lbl_804B3048.items[count];
-        lbl_804B3048.count = lbl_804B3048.count - 1;
+    if (index != -1 && index >= 0 && index < gUiEntryList.count) {
+        count = gUiEntryList.count - 1;
+        if (index != count) gUiEntryList.items[index] = gUiEntryList.items[count];
+        gUiEntryList.count = gUiEntryList.count - 1;
     }
     widget->unk18 = 0;
     widget->unk50 = 0;
@@ -1351,16 +1351,16 @@ int fn_8027F958(int *selection, void *collection) {
     widget = &stack.widgets[2];
     widget->vtable = widgetVtable;
     if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
-    items = lbl_804B3048.items;
-    count = lbl_804B3048.count;
+    items = gUiEntryList.items;
+    count = gUiEntryList.count;
     for (index = 0; index < count; ++items, ++index) {
         if (*items == widget) break;
     }
     if (index == count) index = -1;
-    if (index != -1 && index >= 0 && index < lbl_804B3048.count) {
-        count = lbl_804B3048.count - 1;
-        if (index != count) lbl_804B3048.items[index] = lbl_804B3048.items[count];
-        lbl_804B3048.count = lbl_804B3048.count - 1;
+    if (index != -1 && index >= 0 && index < gUiEntryList.count) {
+        count = gUiEntryList.count - 1;
+        if (index != count) gUiEntryList.items[index] = gUiEntryList.items[count];
+        gUiEntryList.count = gUiEntryList.count - 1;
     }
     widget->unk18 = 0;
     widget->unk50 = 0;
@@ -1371,16 +1371,16 @@ int fn_8027F958(int *selection, void *collection) {
     widget = &stack.widgets[1];
     widget->vtable = widgetVtable;
     if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
-    items = lbl_804B3048.items;
-    count = lbl_804B3048.count;
+    items = gUiEntryList.items;
+    count = gUiEntryList.count;
     for (index = 0; index < count; ++items, ++index) {
         if (*items == widget) break;
     }
     if (index == count) index = -1;
-    if (index != -1 && index >= 0 && index < lbl_804B3048.count) {
-        count = lbl_804B3048.count - 1;
-        if (index != count) lbl_804B3048.items[index] = lbl_804B3048.items[count];
-        lbl_804B3048.count = lbl_804B3048.count - 1;
+    if (index != -1 && index >= 0 && index < gUiEntryList.count) {
+        count = gUiEntryList.count - 1;
+        if (index != count) gUiEntryList.items[index] = gUiEntryList.items[count];
+        gUiEntryList.count = gUiEntryList.count - 1;
     }
     widget->unk18 = 0;
     widget->unk50 = 0;
@@ -1391,16 +1391,16 @@ int fn_8027F958(int *selection, void *collection) {
     widget = &stack.widgets[0];
     widget->vtable = widgetVtable;
     if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
-    items = lbl_804B3048.items;
-    count = lbl_804B3048.count;
+    items = gUiEntryList.items;
+    count = gUiEntryList.count;
     for (index = 0; index < count; ++items, ++index) {
         if (*items == widget) break;
     }
     if (index == count) index = -1;
-    if (index != -1 && index >= 0 && index < lbl_804B3048.count) {
-        count = lbl_804B3048.count - 1;
-        if (index != count) lbl_804B3048.items[index] = lbl_804B3048.items[count];
-        lbl_804B3048.count = lbl_804B3048.count - 1;
+    if (index != -1 && index >= 0 && index < gUiEntryList.count) {
+        count = gUiEntryList.count - 1;
+        if (index != count) gUiEntryList.items[index] = gUiEntryList.items[count];
+        gUiEntryList.count = gUiEntryList.count - 1;
     }
     widget->unk18 = 0;
     widget->unk50 = 0;
@@ -1410,7 +1410,7 @@ int fn_8027F958(int *selection, void *collection) {
     widget->unk44 = 0;
     return result;
 }
-#undef lbl_804B3048
+#undef gUiEntryList
  #pragma scheduling invalid_target
 
 extern int suppressUiKeySound(void);
@@ -1464,7 +1464,7 @@ extern "C" int fn_802808D0(void) {
         static int getSlot(void *key) {
             if (*(unsigned char *)((char *)key + 0x64) != 0)
                 return 5;
-            return find(lbl_804B3048.items, lbl_804B3048.count, key);
+            return find(gUiEntryList.items, gUiEntryList.count, key);
         }
     };
     extern int getResetRequestedFlag(void);
@@ -1475,10 +1475,10 @@ extern "C" int fn_802808D0(void) {
     char buffer[0x1E];
     int index;
 
-    index = Finder::find(lbl_804B3048.items, lbl_804B3048.count, (void *)gSelectedEntry);
+    index = Finder::find(gUiEntryList.items, gUiEntryList.count, (void *)gSelectedEntry);
     if (index >= 0) {
         int active = 0;
-        void *entry = lbl_804B3048.items[index];
+        void *entry = gUiEntryList.items[index];
         if (*(void **)((char *)entry + 0x60) != 0) {
             if (getResetRequestedFlag() != 0 ||
                 ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
@@ -1523,8 +1523,8 @@ extern "C" int fn_802808D0(void) {
     struct ItemFinder {
         /* Where `entry` sits in the menu's list of entries, or -1. */
         static int indexOf(void *entry) {
-            void **items = lbl_804B3048.items;
-            int count = lbl_804B3048.count;
+            void **items = gUiEntryList.items;
+            int count = gUiEntryList.count;
             int i;
             for (i = 0; i < count; i++) {
                 if (items[i] == entry)
@@ -1549,8 +1549,8 @@ extern "C" int fn_802808D0(void) {
 
     lbl_8055F690 = gSelectedEntry;              /* remember where to come back to */
     if (lbl_8055F68C == 0) {                  /* find the list entry once */
-        for (i = 0; i < lbl_804B3048.count; i++) {
-            void *entry = lbl_804B3048.items[i];
+        for (i = 0; i < gUiEntryList.count; i++) {
+            void *entry = gUiEntryList.items[i];
             Object *o = *(Object **)((char *)entry + 0x60);
             if (o != 0 && o->getKey() == 0) {
                 lbl_8055F68C = (int)entry;
@@ -1564,9 +1564,9 @@ extern "C" int fn_802808D0(void) {
     {
         index = ItemFinder::indexOf((void *)lbl_8055F68C);
         lbl_804B3068[0] = 0;                  /* the shown text goes with the selection */
-        if (index < 0 || index >= *(volatile int *)&lbl_804B3048.count)
+        if (index < 0 || index >= *(volatile int *)&gUiEntryList.count)
             goto clear;
-        item = lbl_804B3048.items[index];
+        item = gUiEntryList.items[index];
         gSelectedEntry = (unsigned int)item;    /* select the list entry */
         if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
             Object *o = *(Object **)((char *)item + 0x60);
@@ -1603,8 +1603,8 @@ done:
     };
     struct ItemFinder {
         static int indexOf(void *entry) {
-            void **items = lbl_804B3048.items;
-            int count = lbl_804B3048.count;
+            void **items = gUiEntryList.items;
+            int count = gUiEntryList.count;
             int i;
             for (i = 0; i < count; i++) {
                 if (items[i] == entry)
@@ -1629,8 +1629,8 @@ done:
 
     lbl_8055F68C = gSelectedEntry;              /* remember the current selection */
     if (lbl_8055F690 == 0) {
-        for (i = 0; i < lbl_804B3048.count; i++) {
-            void *entry = lbl_804B3048.items[i];
+        for (i = 0; i < gUiEntryList.count; i++) {
+            void *entry = gUiEntryList.items[i];
             Object *o = *(Object **)((char *)entry + 0x60);
             if (o != 0 && o->getKey() != 0) {
                 lbl_8055F690 = (int)entry;
@@ -1644,9 +1644,9 @@ done:
     {
         index = ItemFinder::indexOf((void *)lbl_8055F690);
         lbl_804B3068[0] = 0;                  /* the shown text goes with the selection */
-        if (index < 0 || index >= *(volatile int *)&lbl_804B3048.count)
+        if (index < 0 || index >= *(volatile int *)&gUiEntryList.count)
             goto clear;
-        item = lbl_804B3048.items[index];
+        item = gUiEntryList.items[index];
         gSelectedEntry = (unsigned int)item;
         if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
             Object *o = *(Object **)((char *)item + 0x60);
@@ -1687,8 +1687,8 @@ extern "C" int nextEntryOnPage(void) {
     };
     struct ItemFinder {
         static int indexOf(void *entry) {
-            void **items = lbl_804B3048.items;
-            int count = lbl_804B3048.count;
+            void **items = gUiEntryList.items;
+            int count = gUiEntryList.count;
             int i;
             for (i = 0; i < count; i++) {
                 if (items[i] == entry)
@@ -1705,27 +1705,27 @@ extern "C" int nextEntryOnPage(void) {
     if (*(volatile unsigned int *)&gSelectedEntry == 0)
         goto reset;
     index = ItemFinder::indexOf((void *)gSelectedEntry);
-    item = lbl_804B3048.items[index];
+    item = gUiEntryList.items[index];
     if (*(Object * volatile *)((char *)item + 0x60) == 0)
         goto finish;
     object = *(Object **)((char *)item + 0x60);
     pageKey = object->getKey();
     index++;
-    while (index < lbl_804B3048.count) {
-        item = lbl_804B3048.items[index];
+    while (index < gUiEntryList.count) {
+        item = gUiEntryList.items[index];
         object = *(Object **)((char *)item + 0x60);
         if (object != 0 && object->getKey() == pageKey)
             break;
         index++;
     }
-    if (index >= lbl_804B3048.count)
+    if (index >= gUiEntryList.count)
         goto finish;
     lbl_804B3068[0] = 0;
     if (index < 0)
         goto clear;
-    if (index >= lbl_804B3048.count)
+    if (index >= gUiEntryList.count)
         goto clear;
-    item = lbl_804B3048.items[index];
+    item = gUiEntryList.items[index];
     gSelectedEntry = (unsigned int)item;
     if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
         Object *selected = *(Object **)((char *)item + 0x60);
@@ -1789,14 +1789,14 @@ extern "C" int prevEntryOnPage(void) {
     if (*(volatile unsigned int *)&gSelectedEntry == 0)
         goto reset;
     selected = *(volatile unsigned int *)&gSelectedEntry;
-    index = ItemFinder::indexOf(lbl_804B3048.items, lbl_804B3048.count, (void *)selected);
-    item = lbl_804B3048.items[index];
+    index = ItemFinder::indexOf(gUiEntryList.items, gUiEntryList.count, (void *)selected);
+    item = gUiEntryList.items[index];
     if (*(Object * volatile *)((char *)item + 0x60) != 0) {
         object = *(Object **)((char *)item + 0x60);
         pageKey = object->getKey();
         prevIndex = index - 1;
         while (prevIndex >= 0) {
-            Object *prevObject = *(Object **)((char *)lbl_804B3048.items[prevIndex] + 0x60);
+            Object *prevObject = *(Object **)((char *)gUiEntryList.items[prevIndex] + 0x60);
             if (prevObject != 0 && pageKey == prevObject->getKey())
                 break;
             prevIndex--;
@@ -1807,10 +1807,10 @@ extern "C" int prevEntryOnPage(void) {
         if (prevIndex < 0)
             goto clear;
         {
-            int count = *(volatile int *)((char *)&lbl_804B3048 + 4);
+            int count = *(volatile int *)((char *)&gUiEntryList + 4);
             if (prevIndex >= count)
                 goto clear;
-            item = lbl_804B3048.items[prevIndex];
+            item = gUiEntryList.items[prevIndex];
             gSelectedEntry = (unsigned int)item;
             if (item != 0 && *(Object * volatile *)((char *)item + 0x60) != 0) {
                 Object *selectedObject = *(Object **)((char *)item + 0x60);
@@ -1863,7 +1863,7 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
         static int getSlot(void *key) {
             if (*(unsigned char *)((char *)key + 0x64) != 0)
                 return 5;
-            return find(lbl_804B3048.items, lbl_804B3048.count, key);
+            return find(gUiEntryList.items, gUiEntryList.count, key);
         }
     };
     extern int boundedSprintf(char *, int, const char *, const char *, int);
@@ -1875,7 +1875,7 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
     int index;
     void *selected;
 
-    index = Finder::find(lbl_804B3048.items, lbl_804B3048.count,
+    index = Finder::find(gUiEntryList.items, gUiEntryList.count,
                          (void *)gSelectedEntry);
     if (index >= 0 && isUiAnimeDirectionClear() != 0) {
         char buffer1[0x1E];
@@ -3413,10 +3413,10 @@ extern "C" void fn_802849E8(void *arg0) {
                 fn_80236958(buf);
                 lbl_804B3068[0] = 0;
                 idx = -1;
-                for (n = 0; n < lbl_804B3048.count; n++)
-                    if ((unsigned int)lbl_804B3048.items[n] == (unsigned int)arg0) { idx = n; break; }
-                if ((int)idx >= 0 && idx < lbl_804B3048.count) {
-                    register void *next = lbl_804B3048.items[idx];
+                for (n = 0; n < gUiEntryList.count; n++)
+                    if ((unsigned int)gUiEntryList.items[n] == (unsigned int)arg0) { idx = n; break; }
+                if ((int)idx >= 0 && idx < gUiEntryList.count) {
+                    register void *next = gUiEntryList.items[idx];
                     gSelectedEntry = (unsigned int)next;
                     if (next != 0 && *(void **)((char *)next + 0x60) != 0) {
                         const char *s = ((Lookup *)((void *(*)(void))getCareerManager)())->v10();
@@ -3440,8 +3440,8 @@ extern "C" void fn_802849E8(void *arg0) {
         hideActiveWindowGroup(1);
     }
     idx = -1;
-    for (n = 0; n < lbl_804B3048.count; n++)
-        if ((unsigned int)lbl_804B3048.items[n] == (unsigned int)arg0) { idx = n; break; }
+    for (n = 0; n < gUiEntryList.count; n++)
+        if ((unsigned int)gUiEntryList.items[n] == (unsigned int)arg0) { idx = n; break; }
     if (idx == 0) {
         if (gSelectedEntry != 0) {
             sel = 0;
