@@ -1,6 +1,6 @@
 // soundmgr.cpp — game sound manager (SoundManager, soundclass table).
 // Recovered TU window 0x80207960..0x80208A18 (see docs/attribution_analysis.md):
-// assert string "soundmgr.cpp", "SoundManager::*". Static-init thunk fn_80208A10
+// assert string "soundmgr.cpp", "SoundManager::*". Static-init thunk registerStaticDtorRecord55ED98
 // (+ .ctors slot 0x802ED37C) remains in auto/text_80208A10_.c pending promotion.
 extern void *operatorNewArray(signed long, const char *);
 extern void SoundMgr_setSlotData(void *, void *, signed long);
