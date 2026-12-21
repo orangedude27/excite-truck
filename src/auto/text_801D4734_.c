@@ -624,7 +624,7 @@ extern "C" int testActionSequenceElements(void *elementList, int testArg1, int t
 #pragma pop
 
 /* ActionSequence virtual at vtable slot +0x30 (ActionSequenceVtable): a base-class stub
- * that always reports 0, like its neighbour actionSequenceAlwaysZeroStub at slot +0x2C. */
+ * that always reports 0, like its neighbour actionSequenceZeroReportStub at slot +0x2C. */
 /* ActionSequence virtual at vtable slot +0x30: base-class stub that always reports 0. */ int actionSequenceZeroResultStub(void) {
     return 0;
 }
