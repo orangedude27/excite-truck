@@ -3662,10 +3662,9 @@ void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
     }
 }
 #pragma pop
+/* Empty L2CAP QoS-violation callback: rfcomm_l2cap_if_init registers it as
+   pL2CA_QoSViolationInd_Cb, and RFCOMM ignores QoS violations, so it does nothing. */
 void RFCOMM_QoSViolationInd_800911DC(void) {
-    /* No-op L2CAP QoS-violation indication callback. Registered as
-     * pL2CA_QoSViolationInd_Cb in rfcomm_l2cap_if_init; RFCOMM ignores
-     * QoS violations, so it does nothing. */
 }
 
 
