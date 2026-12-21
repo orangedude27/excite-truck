@@ -3,7 +3,7 @@
 
 extern char sModuleDtorRecord8055E058[4];
 extern void fn_8000D838(void *queue);
-void linkDtor_8055E058(void) {
+/* .ctors thunk: chain this module's static-destructor record onto the global dtor list so it runs at program exit. */ void linkDtor_8055E058(void) {
 #define RegisterStaticDtor fn_8000D838
 #define s_dtorRecord sModuleDtorRecord8055E058
     /* C++ static initializer (a .ctors entry): chain this module's
