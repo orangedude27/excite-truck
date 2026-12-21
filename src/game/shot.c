@@ -116,7 +116,7 @@ void ClearKeyHistory(void) {
     memset(&gKeyHistory, 0, 8);
 }
 
-s32 getKeyHistorySlotStub(void) {
+/* Key-history subsystem stub: called per button code by the input-binding init, always reports 0. */ s32 getKeyHistorySlotStub(void) {
     /* Screenshot/key-history subsystem stub: always reports 0. */
     return 0;
 }
