@@ -1400,7 +1400,7 @@ int alwaysAvailableStub(void) { return 1; }
 
 /* No-op method (vtable slot +0xC of lbl_8034AE20) on the ref-counted-handle
  * object class; does nothing in this build. */
-void fn_802C0D20(void) {
+void textureRefSlotCStub(void) {
 }
 
 /* Getter: returns the owned handle stored at offset +4 of the given object. */
