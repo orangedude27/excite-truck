@@ -302,7 +302,7 @@ void restartPhysicsFade(void) {
 }
 #pragma scheduling on
 /* Empty stub; called as a no-op hook from requestPhysicsMode. */
-void noopPhysicsModeChangeHook(void) {
+/* No-op physics mode-change hook; requestPhysicsMode calls it with (mode, flags, lbl_8055E3E4, masked) before filing the pending command. */ void noopPhysicsModeChangeHook(void) {
 }
 
 #pragma push
