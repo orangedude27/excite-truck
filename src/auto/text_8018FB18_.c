@@ -2953,7 +2953,7 @@ void fn_80193058(void) {
     return *((unsigned char *)object + 0x11);
 }
 
-/* Returns the byte-sized flag at offset 0x13 of the object. */
+/* Returns the replay driver's byte flag at +0x13, captured at construction (createReplayDriver) from the live input driver's get60() virtual. */
 unsigned char getReplayFlag13(void *object) {
     return *((unsigned char *)object + 0x13);
 }
