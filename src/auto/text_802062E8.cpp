@@ -626,13 +626,13 @@ extern "C" void Sound3D_flushMixValues(void* sound3d) {
  * (with fn_80206B0C and Sound3D_unusedHook) between the Sound3D mix-value flush
  * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix.  Calling it does
  * nothing and no decompiled code or sound vtable references it. */
-extern "C" void fn_80206B08(void) {
+extern "C" void noopSound3DMixStub(void) {
 	return;
 }
 
 /* Sound module: an entry point whose implementation is empty in this build --
  * calling it does nothing.  It is one of three adjacent no-op stubs (with
- * fn_80206B08 and Sound3D_unusedHook) sitting between the Sound3D mix-value flush
+ * noopSound3DMixStub and Sound3D_unusedHook) sitting between the Sound3D mix-value flush
  * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix; no decompiled code
  * calls them and none of this module's sound vtables (soundDashVtable,
  * soundVtable, sound3DVtable, soundBaseVtable -- four slots each) points at them,
@@ -643,7 +643,7 @@ extern "C" void fn_80206B0C(void) {
 
 /* Sound module: an entry point whose implementation is empty in this build --
  * calling it does nothing.  Third of the three adjacent no-op stubs
- * (fn_80206B08, fn_80206B0C, this one) between the Sound3D mix-value flush
+ * (noopSound3DMixStub, fn_80206B0C, this one) between the Sound3D mix-value flush
  * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix; nothing calls them and
  * none of this module's sound vtables (soundDashVtable, soundVtable,
  * sound3DVtable, soundBaseVtable) has a slot for them. */
