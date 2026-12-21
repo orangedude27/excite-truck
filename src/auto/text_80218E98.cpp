@@ -10336,9 +10336,9 @@ extern "C" s32 fn_80229C9C(s32 widget) {
     return widget + 0x264;
 }
 
-extern "C" s32 widgetField254Ptr(s32 base) {
+/* Field-offset helper: return a pointer to a UI widget's field at +0x254. */ extern "C" s32 widgetField254Ptr(s32 widgetBase) {
     /* Return the address of a field at offset 0x254 within a UI widget (base + 0x254). */
-    return base + 0x254;
+    return widgetBase + 0x254;
 }
 
 extern "C" s32 widgetCursorHandleFieldOffset(s32);
