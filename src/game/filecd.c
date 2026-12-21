@@ -98,7 +98,7 @@ extern char lbl_8034D198[];
 #define fileCdMsgWriteNotSupported lbl_8034D198 /* "filecd: write not supported (%s)" */
 // The "fds" allocator: always hand out this TU's one static FileCd block,
 // whatever size/tag the caller asks for; returning that block is its whole job.
-unsigned int *allocFileCdBlock(void) {
+/* "fds" allocator for the FileCd unit: ignores size/tag and always hands out this TU's one static block lbl_8055FF38. */ unsigned int *allocFileCdBlock(void) {
 #define fileCdBlock lbl_8055FF38
     return &fileCdBlock;
 #undef fileCdBlock
