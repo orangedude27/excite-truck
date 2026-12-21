@@ -2463,7 +2463,7 @@ extern "C" void resetCarThrowBonusTracker(Unk801577F0* tracker) {
     *(s32*)((u8*)tracker + 0x26c) = zero;
     *(u8*)((u8*)tracker + 0x2f0) = (u8)zero;
 }
-extern "C" s32 fn_801D48FC(s32);
+extern "C" s32 playActionSequence(s32);
 extern "C" s32 fn_801D4908(s32, void*, s32);
 extern "C" s32 collectGroundLayersAboveHeight(void*, void*, s32, f32, f32, f32);
 extern "C" f32 getGroundHeight(void*, f32, f32);
@@ -2481,7 +2481,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
     u8* p = (u8*)tracker;
     s32 end;
     if (p[0x2f0]) {
-        s32 active = fn_801D48FC(*(s32*)(p+0x26c));
+        s32 active = playActionSequence(*(s32*)(p+0x26c));
         p[0x2f0] = active;
         f32 zero = F32_ZERO, step = 0.016683351f, full = 1.0f;
         f32 margin = lbl_805617B4, minimum = lbl_805617B8;

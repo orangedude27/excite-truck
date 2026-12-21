@@ -255,7 +255,7 @@ void getSequenceTriggerResetsThunk(void) {
 
 /* Passes the action-sequence handle through to isActionSequencePlaying, which switches the
  * registered sequence's state to PLAYING (2). */
-void fn_801D48FC(int sequence) {
+void playActionSequence(int sequence) {
     isActionSequencePlaying(sequence);
 }
 
