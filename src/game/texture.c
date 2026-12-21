@@ -1870,7 +1870,7 @@ void fn_802CC60C(void) {
 
 /* Returns gTextureUpdateEnabled, the texture-system flag set through setTextureUpdateEnabled.
  * Zero disables per-entry texture processing/updates; shown on the debug overlay. */
-char getTextureUpdateEnabled(void) {
+/* Return gTextureUpdateEnabled, the flag set by setTextureUpdateEnabled; zero skips per-entry texture weight updates and eviction. */ char getTextureUpdateEnabled(void) {
     return gTextureUpdateEnabled;
 }
 
