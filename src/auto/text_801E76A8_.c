@@ -95,7 +95,7 @@ void addDrawListVertex(void *drawList, int id, int emit, float x, float y, float
 }
 
 extern void *__dt__12PhysicsWorldFv_801E7730(void *object, int shouldDelete);
-void *fn_801E7888(void *world) {
+void *deletePhysicsWorldThunk(void *world) {
     /* Deleting-destructor thunk: destroy this PhysicsWorld and free it (shouldDelete = 1). */
     return __dt__12PhysicsWorldFv_801E7730(world, 1);
 }

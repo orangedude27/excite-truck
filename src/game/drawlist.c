@@ -89,7 +89,7 @@ extern int lbl_8055FC84;
 extern void gxApplyCullMode(void);
 extern void Texture_InvalidateLastBoundSlot(void);
 extern int gxSetupAlphaOverlayState(int);
-extern void fn_801E7888(int);
+extern void deletePhysicsWorldThunk(int);
 extern unsigned int lbl_804C1410[];
 extern unsigned int sSavedDrawListMatrix[];
 extern char sDrawListMatrixSaved;
@@ -1431,7 +1431,7 @@ extern void *createGenericDrawList(int);
 int *__dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(int *self, int shouldDelete) {
     /* Deleting destructor for J2DAnmTexPatternTIMGPointer: release owned data, optionally free storage. */
     if (self != 0) {
-        fn_801E7888(*self);
+        deletePhysicsWorldThunk(*self);
         if (shouldDelete > 0) DrawListWrapper_free((int)self);
     }
     return self;
