@@ -7215,7 +7215,7 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
 }
 
 // Empty placeholder: this WPAD function has no body in the original.
-void fn_800678D8(void) {
+void wpadNoopStub_800678D8(void) {
 }
 
 // fn_800678DC: WPAD data processing
