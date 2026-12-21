@@ -107,7 +107,7 @@ extern void initWeatherResources(void);
 extern void initLensFlareSystem(void);
 extern void loadCarMarkerResources(void);
 extern void initEffectSystem(void);
-extern void fn_802AB21C(void);
+extern void initStuntCarEffects(void);
 extern void commitPrimaryEmitterList(void);
 typedef struct Obj { void **vtable; } Obj;
 /* Zero the 3-word object header and free the object (MemFreeRing id 3) when shouldDelete is set. */ void* resetAndFreeObject(void* object, s32 shouldDelete) {
@@ -256,7 +256,7 @@ void initGameSubsystems(s32 initOptions) {
     initLensFlareSystem();
     loadCarMarkerResources();
     initEffectSystem();
-    fn_802AB21C();
+    initStuntCarEffects();
     commitPrimaryEmitterList();
     slotState = getPlayerSlotState(0);
     gTwoPlayerMode = (slotState > 1);
@@ -329,7 +329,7 @@ extern void initWeatherResources(void);
 extern void initLensFlareSystem(void);
 extern void loadCarMarkerResources(void);
 extern void initEffectSystem(void);
-extern void fn_802AB21C(void);
+extern void initStuntCarEffects(void);
 extern void commitPrimaryEmitterList(void);
 extern void setRandomSeed(void *);
 extern signed char gTwoPlayerMode;

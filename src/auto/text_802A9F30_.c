@@ -789,7 +789,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_802AB21C(void) {
+void initStuntCarEffects(void) {
     struct {
         Vec v[4];
         InitStruct s2;
