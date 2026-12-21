@@ -144,7 +144,7 @@ extern "C" s32 getPrimaryUiGroup(void);
 extern "C" s32 uiWindowDisableGroup(s32, s32);
 extern "C" s32 uiWindowIsGroupVisible(s32);
 extern "C" s32 uiWindowHideGroupThunk(s32, float);
-extern "C" s32 fn_802168E0(s32, s32, s32);
+extern "C" s32 uiWindowDispatchToGroup(s32, s32, s32);
 extern "C" char gNoActiveWindowMsg[];
 extern "C" char sUIMoveGroupNoActiveWindowMsg[];
 extern "C" char lbl_8033D2A0[];
@@ -157,7 +157,7 @@ extern "C" char lbl_8033D3B0[];
 extern "C" s32 uiWindowDisableGroup(s32, s32);
 extern "C" s32 uiWindowIsGroupVisible(s32);
 extern "C" s32 uiWindowHideGroupThunk(s32, float);
-extern "C" s32 fn_802168E0(s32, s32, s32);
+extern "C" s32 uiWindowDispatchToGroup(s32, s32, s32);
 extern "C" char gNoActiveWindowMsg[];
 extern "C" char sUIMoveGroupNoActiveWindowMsg[];
 extern "C" char lbl_8033D2A0[];
@@ -2082,7 +2082,7 @@ extern "C" void UIMoveGroup(s32 groupId, s32 deltaX, s32 deltaY) {
      * or report when no window is active. */
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
-        ((void (*)(s32, s32, s32, s32))fn_802168E0)(window, groupId, deltaX, deltaY);
+        ((void (*)(s32, s32, s32, s32))uiWindowDispatchToGroup)(window, groupId, deltaX, deltaY);
     } else {
         ((s32 (*)(const char *, ...))Abend_Panic)(sUIMoveGroupNoActiveWindowMsg);
     }
