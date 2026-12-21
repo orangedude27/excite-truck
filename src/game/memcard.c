@@ -37,7 +37,7 @@ void resetMemCardChunks(void) {
 /* Memory-card module shutdown hook, the counterpart of resetMemCardChunks (run from the
  * NAND-save teardown NandSaveShutdown).  The module owns no allocation, so there is
  * nothing to release here. */
-void MemCardShutdown(void) {}
+/* Memory-card module shutdown hook (counterpart of resetMemCardChunks); the module owns no allocation, so nothing is released. */ void MemCardShutdown(void) {}
 
 /* Formats a 4-byte memcard chunk ID (e.g. 'MCSH') as a NUL-terminated string
  * in the static chunkIdString buffer, for the "chunk: %s" registration log. */
@@ -100,8 +100,8 @@ void memCardSyncHook(void) {}
 #pragma use_lmw_stmw off
 int loadMemCardSaveData(void)
 {
-  unsigned char *allocation;
   char *messages = memcardChunkLogFormat;
+  unsigned char *allocation;
   int size;
   int payloadSize;
   unsigned char flags[10];
@@ -132,13 +132,13 @@ int loadMemCardSaveData(void)
   }
   else
   {
-    int fileSize = *((int *) (allocation + 0x204C));
-    if (fileSize != payloadSize)
+    size = *((int *) (allocation + 0x204C));
+    if (size != payloadSize)
     {
-      Abend_Log(messages + 0x68, fileSize, payloadSize);
+      Abend_Log(messages + 0x68, size, payloadSize);
     }
     else
-      if (((((*((unsigned int *) (allocation + 0x2040))) != 0x4D435348) || ((*((unsigned int *) (allocation + 0x2044))) != 4)) || ((*((unsigned int *) (allocation + 0x2048))) != 0x20D0)) || (((unsigned int) fileSize) != ((unsigned int) payloadSize)))
+      if (((((*((unsigned int *) (allocation + 0x2040))) != 0x4D435348) || ((*((unsigned int *) (allocation + 0x2044))) != 4)) || ((*((unsigned int *) (allocation + 0x2048))) != 0x20D0)) || (((unsigned int) size) != ((unsigned int) payloadSize)))
     {
       Abend_Log(messages + 0x88);
       Abend_Log(messages + 0xB0, *((unsigned int *) (allocation + 0x2040)), *((unsigned int *) (allocation + 0x2044)), *((unsigned int *) (allocation + 0x2048)), *((unsigned int *) (allocation + 0x204C)));
