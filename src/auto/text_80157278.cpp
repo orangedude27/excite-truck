@@ -1820,7 +1820,7 @@ extern "C" f32 emitBonusTrackerValue(void*, void*);
 }
 
 #pragma dont_inline on
-void noopTrackerPreHook(void** contextPtr) {
+/* Default empty per-frame pre-hook for the bonus/ring tracker system (used by endAirBonus/endTreeRunBonus/endRingsBonus); leaves the caller's context pointer untouched. */ void noopTrackerPreHook(void** contextPtr) {
     /* Default empty per-frame pre-hook: leaves the caller's context pointer untouched. */
 }
 
