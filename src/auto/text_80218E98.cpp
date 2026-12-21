@@ -10501,7 +10501,7 @@ extern "C" void fn_8021E1C8(void *, s32, s32);
 }
 
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
-extern "C" u32 fn_80229EC4(void) { return 1; }
+extern "C" u32 listSelectionDefaultPredicateTrue(void) { return 1; }
 
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
 extern "C" u32 fn_80229ECC(void) { return 1; }
