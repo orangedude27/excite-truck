@@ -28,7 +28,7 @@ void noopRacerRebindHook(int racerObject) {
 /* No-op hook at the end of queryHybridOffset's child offset query. */ void noopHybridOffsetQueryHook(void) {}
 
 /* No operation. */
-void noopStub801B6664(void) {}
+void noopHybridSlot40Hook(void) {}
 
 /* Default/stub query hook: always reports false (zero) to the callers that gate optional callbacks on it. */
 /* Stub query hook (hybrid vtable slot): always reports the feature disabled. */ s32 isHybridFeatureEnabled(void) {
