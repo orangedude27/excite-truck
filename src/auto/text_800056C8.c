@@ -354,7 +354,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
 #pragma cplusplus off
 #pragma dont_inline reset
 #pragma pop
-/* Empty no-op stub: one of a run of default callback slots that do nothing in this build. */ void fn_80005B54(void) {
+/* Empty no-op stub: one of a run of default callback slots that do nothing in this build. */ void noopDefaultCallback(void) {
     /* Empty no-op stub: one of a run of default callback slots that do nothing. */
     return;
 }
