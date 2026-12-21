@@ -3840,7 +3840,7 @@ extern "C" void seqPlayerNoteOn(void *player, s32 arg1, s32 arg2) {
 }
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook in the sound library. */
-extern "C" void fn_800F0750(void) {
+extern "C" void seqPlayerEmptyHook(void) {
     return;
 }
 

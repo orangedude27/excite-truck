@@ -3843,7 +3843,7 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv(void) {
 }
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook in the sound library. */
-extern "C" void fn_800F0750(void) {
+extern "C" void seqPlayerEmptyHook(void) {
     return;
 }
 
