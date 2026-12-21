@@ -1025,7 +1025,7 @@ extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32
 /* Empty per-element destructor callback passed to the array allocator constructNewArray
  * by collectNamedItems for its 0x28-byte result entries; they need no cleanup, so this
  * does nothing (a bare 'blr'). */
-extern "C" void namedItemNoDestructor(void) {
+/* Empty per-element destructor passed to constructNewArray by collectNamedItems; named items need no cleanup. */ extern "C" void namedItemNoDestructor(void) {
 }
 
 #pragma push
