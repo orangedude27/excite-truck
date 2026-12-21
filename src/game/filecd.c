@@ -1,6 +1,6 @@
 // filecd — DVD file layer ("filecd: DVDRead fails!").
 // Recovered TU window 0x802E3EB0..0x802E46A4 (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E46A4 (+ .ctors slot 0x802ED5F8) remains in
+// Static-init thunk registerStaticDtorRecord8055FF30 (+ .ctors slot 0x802ED5F8) remains in
 // auto/text_802E46A4_.c pending a promotion pass.
 #pragma cplusplus on
 class Dummy_802E4688 {
