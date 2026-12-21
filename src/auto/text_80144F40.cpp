@@ -2404,7 +2404,7 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
 
 /* Does nothing: the first of the five default (unimplemented) virtuals of this
  * file's UI class group -- the run of stubs uiClassNoopVirtual / uiClassFalseQueryStub /
- * uiClassFalseQueryStub2 / uiClassNoopStub / fn_8014822C that sits between the 2D-drawing
+ * uiClassFalseQueryStub2 / uiClassNoopStub / uiClassEmptyStub that sits between the 2D-drawing
  * helpers (drawPaneQuad .. popScreenOffset) and the adapter sub-object's virtuals
  * (getInvalidMenuItemValue .. adapterSubobjectNoopDtor, vtable sAdapterVtable).  Nothing in the game's
  * code names them, so they run only through the pointer table they sit in. */
@@ -2412,13 +2412,13 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
 }
 
 /* No-op predicate stub: the second of the five unimplemented virtuals of this
- * file's UI class group (uiClassNoopVirtual .. fn_8014822C); always reports 0 (false). */
+ * file's UI class group (uiClassNoopVirtual .. uiClassEmptyStub); always reports 0 (false). */
 extern "C" s32 uiClassFalseQueryStub(void) {
     return 0;
 }
 
 /* No-op default implementation: the third of the five unimplemented virtuals
- * uiClassNoopVirtual / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub / fn_8014822C, a run
+ * uiClassNoopVirtual / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub / uiClassEmptyStub, a run
  * of empty callbacks between this file's 2D-drawing helpers and the adapter
  * sub-object's virtuals (vtable sAdapterVtable). Nothing calls it by name, so it
  * runs only through the pointer table its slot occupies. */
@@ -3000,12 +3000,12 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
 #pragma pop
 
 /* No-op default implementation: the last of the five unimplemented virtual
- * stubs uiClassNoopVirtual / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub / fn_8014822C
+ * stubs uiClassNoopVirtual / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub / uiClassEmptyStub
  * that sit between this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset)
  * and the adapter sub-object's virtuals (getInvalidMenuItemValue .. adapterSubobjectNoopDtor, vtable
  * sAdapterVtable).  Nothing calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
-extern "C" void fn_8014822C(void) {
+extern "C" void uiClassEmptyStub(void) {
 
 }
 
