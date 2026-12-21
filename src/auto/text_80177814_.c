@@ -1266,13 +1266,13 @@ void fn_80178DD4(int arg0)
   fn_80179320();
 }
 #pragma pop
-extern void fn_801B2C6C(void);
+extern void noopRaceStepHook(void);
 extern void activateReplayStateMachine(void);
 /* Begin a race step: run the step hook, mark the replay state machine active, then advance the global race step counter that AI proximity records and the race snapshot are keyed off. */ void startRaceStepSequence(void) {
 #define gStepCount raceStepCount
     /* Advance the audio subsystem one step: run the two update hooks, then
      * increment the global step counter. */
-    fn_801B2C6C();
+    noopRaceStepHook();
     activateReplayStateMachine();
     gStepCount += 1;
 #undef gStepCount
