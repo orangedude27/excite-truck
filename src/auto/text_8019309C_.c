@@ -826,19 +826,19 @@ void fn_8019416C(void) {
 
 typedef unsigned int u32;
 extern float gLevelMax, gLevelMin;
-  extern void fn_8018ADB4(int, float);
+  extern void setTruckSteeringField25E0(int, float);
   extern void fn_8018ADBC(int, float);
   extern void setTruckSteerValue(void *, float);
 #pragma scheduling invalid_target
 /* Clamp the input to [0,1], store it in the controller's +0x240 slot, and pass
- * the same value to the linked vehicle's setter (fn_8018ADB4). */
+ * the same value to the linked vehicle's setter (setTruckSteeringField25E0). */
 void setThrottleLevel(void *driver, float input) {
     /* Clamp the throttle to [0,1], store it in the driver's +0x240 slot, and
      * forward the same value to the linked vehicle's throttle parameter. */
     float clamped = gLevelMax < input ? gLevelMax : input;
     clamped = clamped > gLevelMin ? clamped : gLevelMin;
     *(float *)((char *)driver + 0x240) = clamped;
-    fn_8018ADB4(*(int *)((char *)driver + 0x294), (float)(double)clamped);
+    setTruckSteeringField25E0(*(int *)((char *)driver + 0x294), (float)(double)clamped);
 }
 
 static inline int signBit(float x) { /* MSL __signbitf() */
@@ -2326,7 +2326,7 @@ extern float __fabsf(float);
 /* Clear truck control fields and deactivate its proximity-table row for an inactive racer controller. */
 /* Deactivate an inactive AI driver: reset its truck's physics/steer/control fields and clear its proximity-table row. */ void deactivateAIDriver(void *controller) {
     fn_8018ADBC(*(int *)((char *)controller + 0x294), 1.0f);
-    fn_8018ADB4(*(int *)((char *)controller + 0x294), 0.0f);
+    setTruckSteeringField25E0(*(int *)((char *)controller + 0x294), 0.0f);
     setTruckSteerValue(*(void **)((char *)controller + 0x294), 0.0f);
     fn_8018AE24(*(int *)((char *)controller + 0x294), 0);
     fn_80136EA4(defaultProxer, *(int *)((char *)controller + 0x290));
@@ -2741,7 +2741,7 @@ void fn_80196AA0(void *arg0)
     fn_8018ADC4(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
     if (((float) __fabs(*((float *) (((char *) arg0) + 0x270)))) < lbl_80562160)
     {
-      fn_8018ADB4(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
+      setTruckSteeringField25E0(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
     }
     if ((*((float *) (((char *) arg0) + 0x270))) < lbl_80562160)
     {
@@ -4200,7 +4200,7 @@ void fn_80198EA0(int slotIndex) {
   extern int modeTimerPastIntro(void);
   extern int defaultProxer;
   extern void fn_8018ADBC(int, float);
-  extern void fn_8018ADB4(int, float);
+  extern void setTruckSteeringField25E0(int, float);
   extern void fn_8018AE24(int, int);
   extern void fn_80136EA4(int, int);
   extern void setProxerRowActive(int, int, int);

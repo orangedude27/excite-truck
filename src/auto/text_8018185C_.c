@@ -2952,7 +2952,7 @@ void fn_8018ADA4(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = valu
  * as smoothSteeringToward feed it a computed, sign-checked position value. */
 void setTruckSteerValue(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
 
-void fn_8018ADB4(void *car, f32 value) {
+void setTruckSteeringField25E0(void *car, f32 value) {
     /* Set the car's float tuning parameter at offset 0x25E0 (one of a run of interpolated fields). */
     *(f32 *)((u8 *)car + 0x25E0) = value;
 }
@@ -3237,7 +3237,7 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v2 = lbl_80561CAC + t * lbl_80561CD0;
     }
-    fn_8018ADB4(arg0, v2 + farg0 * (v1 - v2));
+    setTruckSteeringField25E0(arg0, v2 + farg0 * (v1 - v2));
 
     {
         unsigned char x = *(unsigned char *)((char *)arg2 + 0x24);

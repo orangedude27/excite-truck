@@ -2020,7 +2020,7 @@ extern void *getRaceStateBlock(void);
 extern int getCarEngineSoundMax(void *);
 extern void fn_80136EA4(int, int);
 extern void fn_8018ADA4(void *, f32);
-extern void fn_8018ADB4(void *, f32);
+extern void setTruckSteeringField25E0(void *, f32);
 extern void fn_8018ADBC(void *, f32);
 extern volatile f32 lbl_8055E51C;
 extern int defaultProxer;
@@ -2242,9 +2242,9 @@ void fn_80191AB4(void *arg0) {
     if ((*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x1C))((*(void ***)((char *)(arg0) + 0x38))) < lbl_805620D0) {
         temp_r3_5 = (*(void ***)((char *)(arg0) + 0x38));
         (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38)));
-        ((void (*)(void *))fn_8018ADB4)((*(void **)((char *)(arg0) + 0x34)));
+        ((void (*)(void *))setTruckSteeringField25E0)((*(void **)((char *)(arg0) + 0x34)));
     } else {
-        fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
+        setTruckSteeringField25E0((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
     }
     temp_r3_6 = (*(void ***)((char *)(arg0) + 0x38));
     temp_r4_3 = (*(void **)((char *)(arg0) + 0x34));
@@ -2368,7 +2368,7 @@ void fn_80191AB4(void *arg0) {
             temp_f1_7 = (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38)));
             var_f0_2 = gConstFloatOne;
             if (var_f0_2 <= temp_f1_7) var_f0_2 = temp_f1_7;
-            fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), var_f0_2);
+            setTruckSteeringField25E0((*(void **)((char *)(arg0) + 0x34)), var_f0_2);
         } else {
             fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), gConstFloatOne);
             var_f24 = gConstFloatZero;
@@ -2377,7 +2377,7 @@ void fn_80191AB4(void *arg0) {
                 temp_f1_8 = (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x10))((*(void ***)((char *)(arg0) + 0x38)));
                 var_f0_3 = gConstFloatOne;
                 if (var_f0_3 <= temp_f1_8) var_f0_3 = temp_f1_8;
-                fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), var_f0_3);
+                setTruckSteeringField25E0((*(void **)((char *)(arg0) + 0x34)), var_f0_3);
             }
         }
     } else if ((s32) (*(u8 *)((char *)(arg0) + 4)) != 0) {
@@ -2407,7 +2407,7 @@ void fn_80191AB4(void *arg0) {
     temp_r29 = (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x2C))((*(void ***)((char *)(arg0) + 0x38)));
     if ((getGlobalModeFlagPrevFrame() != 0) || (getMenuHoldsGamePrevFrame() != 0)) {
         fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), gConstFloatOne);
-        fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
+        setTruckSteeringField25E0((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         fn_8018ADA4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         if ((s32) (*(u8 *)((char *)(arg0) + 4)) == 0) {
             setCarGearDir((*(void **)((char *)(arg0) + 0x34)), 0);
@@ -2437,7 +2437,7 @@ void fn_80191AB4(void *arg0) {
     temp_r3_29 = (*(void ***)((char *)((*(void **)((char *)(arg0) + 0x34))) + 0x270));
     if ((s32) (*(u8 *)((char *)((*(void *(**)(void **))((char *)(*temp_r3_29) + 0x10))(temp_r3_29)) + 0x28)) != 0) {
         fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), gConstFloatOne);
-        fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
+        setTruckSteeringField25E0((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         fn_8018ADA4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
     }
     temp_f24_2 = -PSVECDotProduct(((u8 *)arg0 + 0x10), ((u8 *)(*(void **)((char *)(arg0) + 0x34)) + 0x3C));

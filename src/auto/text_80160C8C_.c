@@ -3296,7 +3296,7 @@ void fn_80164D60(void) {
 }
 
 extern void fn_8018ADBC(void *, f32);
-extern void fn_8018ADB4(void *, f32);
+extern void setTruckSteeringField25E0(void *, f32);
 extern void fn_8018ADA4(void *, f32);
 extern void setNodeTransformAndVectors(void *, u32 *, f32 *, f32 *);
 extern void requestPhysicsMode(int, int);
@@ -3371,7 +3371,7 @@ struct LevelSelectMenu {
     for (carSlot = car_table, carIndex = 0; carIndex < car_count; carSlot++, carIndex++) {
         car = (void *)*carSlot;
         fn_8018ADBC(car, FLOAT_ONE);
-        fn_8018ADB4(car, FLOAT_ZERO);
+        setTruckSteeringField25E0(car, FLOAT_ZERO);
         fn_8018ADA4(car, FLOAT_ZERO);
         work.mtxHead = *(struct MtxHead *)((u8 *)car + 0x3C);
         work.mtxTail[0] = *(u32 *)((u8 *)car + 0x5C);
