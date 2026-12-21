@@ -1116,11 +1116,11 @@ s32 getDebugViewScale(void);
 }
 
 extern void noopTerrainDebugViewerOpen();
-extern void fn_8020404C(void);
+extern void noopTerrainDebugViewerClose(void);
 /* The terrain viewer's mode-5 overlay, drawn around each brush pass and empty
  * in this build (see applyBrushSample, which reports the sampled cells to it). */
 #define beginSampleOverlay noopTerrainDebugViewerOpen /* open it on the area's world corners */
-#define endSampleOverlay   fn_8020404C /* flush it once the pass is done */
+#define endSampleOverlay   noopTerrainDebugViewerClose /* flush it once the pass is done */
 #pragma push
 #pragma use_lmw_stmw off
 void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
@@ -1247,7 +1247,7 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
 
     if (gDebugViewMode == 5)
     {
-      fn_8020404C();
+      noopTerrainDebugViewerClose();
     }
   }
 }

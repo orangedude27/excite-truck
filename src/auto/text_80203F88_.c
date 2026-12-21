@@ -143,7 +143,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
  * callback applyBrushSample() for every bilinearly sampled cell; in mode 5 that
  * callback reports the sample here with the cell's world position (its grid
  * coordinates scaled by 2.0), inside the overlay begun by noopTerrainDebugViewerOpen() and
- * closed by fn_8020404C().  The overlay draws nothing in this build, so this
+ * closed by noopTerrainDebugViewerClose().  The overlay draws nothing in this build, so this
  * hook ignores all three arguments. */
 /* Terrain debug viewer (tedash.val) mode-5 brush-sample callback: reports one sampled grid cell's world position; empty overlay in this build. */ void drawDebugWorldPoint(s32 sample, f32 worldX, f32 worldY) {
 
@@ -151,7 +151,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
 
 /* "tedash.val" terrain debug viewer, view mode 5: open the world-space overlay
  * that the sampled cells are reported to (drawDebugWorldPoint) and closed by
- * fn_8020404C().  fn_802B6F34() hands it the two opposite corners of the brush
+ * noopTerrainDebugViewerClose().  fn_802B6F34() hands it the two opposite corners of the brush
  * area in world units -- corner0 (x,y) at grid cell (0,0) and corner1 (x,y) at
  * (width-1,height-1), each a pair of floats -- plus the far corner's unscaled
  * grid x.  The overlay draws nothing in this build, so all three are ignored. */
@@ -164,7 +164,7 @@ void noopTerrainDebugViewerOpen(f32 *corner0, f32 *corner1, f32 farGridX) {
  * sampled cell of the brush area has been reported to drawDebugWorldPoint(), so this is
  * where the overlay would be flushed to the screen -- and, like the other two
  * hooks of that pass, it draws nothing in this build. */
-void fn_8020404C(void) {
+void noopTerrainDebugViewerClose(void) {
 
 }
 
