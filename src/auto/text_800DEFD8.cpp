@@ -1362,8 +1362,9 @@ extern "C" void textBoxMeasureString(f32 *rect, void *textWriter, const u16 *str
     }
 }
 
-/* Return the address of the global sentinel state node (gSentinelStateNode) used to mark the state-list anchor. */
-extern "C" unsigned int* getSentinelStateNodeAddr(void) {
+/* Return the address of gSentinelStateNode, the sentinel node that anchors the
+ * empty state list. */
+extern "C" unsigned int *getSentinelStateNodeAddr(void) {
     extern unsigned int gSentinelStateNode;
     return &gSentinelStateNode;
 }
