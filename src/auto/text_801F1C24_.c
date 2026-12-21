@@ -1625,7 +1625,7 @@ void *destroyXFader(void *fader, int deleteFlag) {
     swapByte = record[0x31]; record[0x31] = record[0x32]; record[0x32] = swapByte;
 }
 /* Empty stub. */
-void fn_801F3F88(void) {
+void noopInstanceDrawStub(void) {
 
 }
 
