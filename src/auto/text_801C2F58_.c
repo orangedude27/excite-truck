@@ -2170,8 +2170,8 @@ void resetDebugPosition(void) {
     posSlot->x = debugRef->x;
     posSlot->y = debugRef->y;
     posSlot->z = debugRef->z;
-    sDebugPosFlag = 0;
-    lbl_8055E868 = menu_action_idle;
+      sDebugPosFlag = 0;
+  lbl_8055E868 = menuActionIdle;
     sDebugMenuFlag = 1;
 }
 
