@@ -141,11 +141,9 @@ void fn_8023D4B8(int arg0) {
     restoreStackHeads();
     uiTableDestroy(ctx, 0);
 }
+/* GetControlScheme: return the currently selected control scheme (0..3). */
 void* getControlScheme(void) {
-#define controlScheme gControlScheme
-    /* RealName: GetControlScheme - return the currently selected control scheme (0..3). */
-    return controlScheme;
-#undef controlScheme
+    return gControlScheme;
 }
 #pragma dont_inline reset
 
