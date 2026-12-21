@@ -318,7 +318,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
 
 /* Return the event_goal object's +0x12 byte, which loadEventGoalEntry filled from the
  * contest name via hasContestRecord (the event-path / grade-derived flag). */
-unsigned char fn_8027B280(void *goal) {
+unsigned char isEventGoalContestRecorded(void *goal) {
     return *((unsigned char *)goal + 0x12);
 }
 
