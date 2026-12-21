@@ -219,7 +219,7 @@ void stampGarageLastEditTime(void) {
 }
 
 /* Empty stub / no-op placeholder. */
-void fn_801DE150(void) {
+void noopGarageUnitStub(void) {
 
 }
 
