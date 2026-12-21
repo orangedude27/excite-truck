@@ -371,7 +371,7 @@ void onAchievementScriptValue(int mode, float value) {
 #pragma push
 #pragma use_lmw_stmw off
 extern int getAchievementLevel(int, int);
-extern void fn_8001EFB0(void *);
+extern void fillAchievementCounterValuesThunk(void *);
 extern int getLocalizedText(void *);
 extern void fn_80236910(void *);
 extern char lbl_80345038[];
@@ -535,7 +535,7 @@ int fn_8025978C(void **arg0)
       *((int *) (((((char *) frame) + 0x60) - 8) + (i * 4))) = 0xB;
       *((int *) (((((char *) frame) + 0x7C) - 8) + (i * 4))) = 0xA;
       *((int *) ((((char *) frame) + 8) - 8)) = (*((int *) ((((char *) lbl_80344DE0) + 0xC0) + (i * 8))));
-      fn_8001EFB0((void *) (&(*((int *) ((((char *) frame) + 8) - 8)))));
+      fillAchievementCounterValuesThunk((void *) (&(*((int *) ((((char *) frame) + 8) - 8)))));
       sel = ((*((int *) (((char *) arg0) + 0x18))) > (*((int *) ((((char *) lbl_80344DE0) + 0xC0) + (i * 8))))) ? (*((int *) ((((char *) frame) + 0x10) - 8))) : (*((int *) ((((char *) frame) + 0xC) - 8)));
       *((int *) (((((char *) frame) + 0x44) - 8) + (i * 4))) = getAchievementLevel((*((int *) ((((char *) lbl_80344DE0) + 0xC0) + (i * 8)))), sel);
       *((void **) (((((char *) frame) + 0x28) - 8) + (i * 4))) = ((((char *) frame) + 0x44) - 8) + (i * 4);
@@ -857,7 +857,7 @@ extern float lbl_80563AEC;
 extern float lbl_80563AF0;
 extern int getAchievementLevel(int, int);
 extern int getAchievementLevelValue(int, int);
-extern void fn_8001EFB0(void *);
+extern void fillAchievementCounterValuesThunk(void *);
 extern void writeTextNumber(void *, int, int);
 extern int fn_8025978C(void **);
 /* Deleting-destructor helper: free the object with the mode-3 ring allocator when deleting, then return it. */ int safeDeleteObject10(int object, int deleteFlag) {
@@ -907,7 +907,7 @@ void fn_8025A204(void) {
         state.object = *entry;
         state.fade = f;
         state.value = base;
-        fn_8001EFB0((void *)&state.object);
+        fillAchievementCounterValuesThunk((void *)&state.object);
         if (lbl_8055F67C != 0) {
             state.next = state.selected + 0x32;
         }
@@ -976,7 +976,7 @@ extern float lbl_80563AF8;
 
 extern int getAchievementLevel(int, int);
 extern int getAchievementLevelValue(int, int);
-extern void fn_8001EFB0(void *);
+extern void fillAchievementCounterValuesThunk(void *);
 extern void writeTextNumber(void *, int, int);
 extern int fn_80259224(void **);
 extern int fn_8025978C(void **);
@@ -1018,7 +1018,7 @@ void fn_8025A50C(void) {
         state.object = objectValue;
         state.fade = base;
         state.value = base;
-        fn_8001EFB0((void *)&state.object);
+        fillAchievementCounterValuesThunk((void *)&state.object);
         if (lbl_8055F67C != 0) {
             state.next = state.selected + 0x32;
             firstResult = getAchievementLevel(state.object, state.next);

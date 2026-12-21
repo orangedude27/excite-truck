@@ -585,9 +585,10 @@ extern "C" void *createRecordCollection(int arg0)
   int flagA;
   int bit2;
   int i;
+  int j;
   int cnt;
-  int filtered;
   int limit;
+  int filtered;
   int bit1;
   int bit1Zero;
   Ent_8027DB40 *e;
@@ -861,7 +862,7 @@ extern int getUnlockableValue(void *arg0);
 extern int fn_8001931C(void *arg0);
 extern int isCarUnlockPending(void);
 extern int displayCarUnlockStatusMessage(void);
-extern void fn_8001EFB0(int *arg0);
+extern void fillAchievementCounterValuesThunk(int *arg0);
 extern void buildAndPlaySequenceBuffer(int arg0, int arg1, void *arg2, int *arg3);
 extern void fn_8025A204(void);
 extern void fn_8001EFBC(void);
@@ -1014,7 +1015,7 @@ int __repair_phase_bab1;
         z[0] = 0;
         z[1] = 0;
         z[2] = 0;
-        fn_8001EFB0(z);
+        fillAchievementCounterValuesThunk(z);
         obj29 = constructChassisList(2);
         if ((flag29 == 0) && (cnt30 != 0))
         {
