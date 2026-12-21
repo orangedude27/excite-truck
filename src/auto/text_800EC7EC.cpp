@@ -3391,7 +3391,7 @@ extern "C" void setSeqPlayerParam0x3CAtomic(void* obj, s32 value) {
 extern u8 lbl_80323B28[];
 extern u8 lbl_80323C74[];
 extern u8 lbl_80323C3C[];
-extern u8 lbl_80323B28[];
+                         
 #pragma pop
 extern "C" s32 getSeqPlayerField3C(void* seqPlayer) {
     /* Return the sequence player's interrupt-protected s32 field at +0x3C (the value written by setSeqPlayerParam0x3CAtomic). */
