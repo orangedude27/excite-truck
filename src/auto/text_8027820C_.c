@@ -370,11 +370,10 @@ extern float lbl_805640B8, lbl_805640BC;
     return valid;
 }
 #pragma pop
+/* Set the global moviePlayFlag byte that checkScriptedMovieGate reads (nonzero
+ * means scripted movie playback is allowed). */
 void setMoviePlayFlag(char playFlag) {
-    /* Set the global scripted-movie playback flag. */
-#define sPlayFlag moviePlayFlag
-    sPlayFlag = playFlag;
-#undef sPlayFlag
+    moviePlayFlag = playFlag;
 }
 
 /* Sets the global scripted-replay/demo active flag (cscriptDemoActive): 1 while the scripted replay/demo runs. */ void setCscriptDemoActive(char demoActive) {
