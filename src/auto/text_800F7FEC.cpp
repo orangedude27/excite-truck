@@ -643,7 +643,7 @@ extern "C" s32 soundArchiveGetPlayerInfo(void *archive);
 
 
 extern "C" s32 ReadBankInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8BankInfo(void *, u32, void *);
-extern "C" s32 fn_800F281C(void *archive, u32 bankIndex, void *bankInfo);
+extern "C" s32 soundArchiveReadBankInfo(void *archive, u32 bankIndex, void *bankInfo);
 
 
 extern "C" s32 ReadGroupInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9GroupInfo(void *, u32, void *);
@@ -1814,7 +1814,7 @@ void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
         return 0;
     }
 
-    if (((s32 (*)(void *, u32, void *))fn_800F281C)(
+    if (((s32 (*)(void *, u32, void *))soundArchiveReadBankInfo)(
             bankFileReader, *(u32 *)(scratch.seqInfo + 4), scratch.bankInfo) == 0) {
         return 0;
     }
