@@ -362,7 +362,7 @@ void fn_80005B58(void) {
     return;
 }
 
-void fn_80005B64(void) {
+void noopDefaultCallback2(void) {
     /* Empty no-op stub: one of a run of default callback slots that do nothing. */
     return;
 }
