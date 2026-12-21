@@ -778,9 +778,9 @@ extern "C" float fn_801013D4(void* player) {
     return *(float*)((char*)player + 0x28);
 }
 
-extern "C" float getWsdPlayerVolume(void* player) {
+/* Returns this WsdPlayer's volume (float at +0x3C; set by SeqPlayer::SetVolume). */ extern "C" float getWsdPlayerVolume(void* wsdPlayer) {
     /* Return the sound player's volume (float at +0x3C, set by SeqPlayer::SetVolume). */
-    return *(float*)((char*)player + 0x3C);
+    return *(float*)((char*)wsdPlayer + 0x3C);
 }
 
 extern "C" float fn_801013E4(void* player) {
