@@ -1328,16 +1328,12 @@ int mrModelCreateInstance(int arg0in, int arg1in, int arg2in, int arg3in) {
     int count = gModelInstances[0];
     char *scan = (char *)(unsigned long)gModelInstances[2];
     int arg0;
-    int arg1;
     int arg2;
-    int arg3;
     char *found;
     char *empty;
     int i;
 
-    arg3 = arg3in;
     arg0 = arg0in;
-    arg1 = arg1in;
     arg2 = arg2in;
     found = 0;
     empty = 0;
@@ -1345,7 +1341,7 @@ int mrModelCreateInstance(int arg0in, int arg1in, int arg2in, int arg3in) {
     for (i = 0; i < count; i++) {
         if (*(int *)scan > 0) {
             if (*(int *)(scan + 8) == arg2) {
-                if ((u32)*(int *)(scan + 4) == (u32)arg1) {
+                if ((u32)*(int *)(scan + 4) == (u32)arg1in) {
                     found = scan;
                     break;
                 }
@@ -1360,10 +1356,7 @@ int mrModelCreateInstance(int arg0in, int arg1in, int arg2in, int arg3in) {
         if (empty == 0) {
             int *context = gModelInstances;
             if (count < context[1]) {
-                int next = *(volatile int *)&gModelInstances[0];
-                char *base = (char *)(unsigned long)context[2];
-                gModelInstances[0] = next + 1;
-                empty = base + next * 0x10;
+                empty = (char *)(unsigned long)context[2] + gModelInstances[0]++ * 0x10;
             } else {
                 empty = 0;
             }
@@ -1373,22 +1366,22 @@ int mrModelCreateInstance(int arg0in, int arg1in, int arg2in, int arg3in) {
         }
 
         *(int *)empty = 0;
-        *(int *)(empty + 4) = arg1;
+        *(int *)(empty + 4) = arg1in;
         *(int *)(empty + 8) = arg2;
-        *(int *)(empty + 0xC) = getModelSPHLChunkPointer((void *)(unsigned long)arg1);
+        *(int *)(empty + 0xC) = getModelSPHLChunkPointer((void *)(unsigned long)arg1in);
         {
-            int limit = *(int *)((char *)(unsigned long)arg1 + 0x18);
+            int limit = *(int *)((char *)(unsigned long)arg1in + 0x18);
             if (arg2 >= limit) {
                 Abend_Panic(lbl_8034B3A4, arg2, limit, arg0);
             }
         }
 
         {
-            register int temp = mrModelNeedsSubKeys((void *)(unsigned long)arg1);
+            register int temp = mrModelNeedsSubKeys((void *)(unsigned long)arg1in);
             register int outer = 0;
             arg0 = 0;
-            for (; outer < *(int *)((char *)(unsigned long)arg1 + 8); arg0 += 4, outer++) {
-                void **list = *(void ***)((char *)(unsigned long)arg1 + 0xC);
+            for (; outer < *(int *)((char *)(unsigned long)arg1in + 8); arg0 += 4, outer++) {
+                void **list = *(void ***)((char *)(unsigned long)arg1in + 0xC);
                 char *sub = *(char **)((char *)list + arg0);
                 register int inner = 0;
                 arg2 = 0;
@@ -1398,7 +1391,7 @@ int mrModelCreateInstance(int arg0in, int arg1in, int arg2in, int arg3in) {
                     if (*(u32 *)item == 7) {
                         MRModel_LinkTextureNode((int *)item, *(int *)(empty + 8), *(int *)items);
                     } else {
-                        registerItemTexture(item, *(int *)(empty + 8), temp, arg3);
+                        registerItemTexture(item, *(int *)(empty + 8), temp, arg3in);
                     }
                 }
             }
