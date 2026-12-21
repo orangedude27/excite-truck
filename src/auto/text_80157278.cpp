@@ -2468,7 +2468,7 @@ extern "C" s32 fn_801D4908(s32, void*, s32);
 extern "C" s32 fn_801DDA84(void*, void*, s32, f32, f32, f32);
 extern "C" f32 getGroundHeight(void*, f32, f32);
 extern "C" void invalidateIndex(void*);
-extern "C" void fn_80198EA0(s32);
+extern "C" void spinSlotDriverAlias(s32);
 extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
 #pragma scheduling on
 /* Advance the bonus tracker for one frame: step each player's 6-state slot machine, update progress counters, and finalize or accumulate the bonus value. */ extern "C" f32 updateBonusTracker(void* tracker, void* playerCar) {
@@ -2544,7 +2544,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
                 ((Fn8015889C*)tracker)->v32();
                 if (*(s32*)(p+0x248) && *(void**)(p+0x268))
                     *(s32*)((u8*)*(void**)(p+0x268)+8) = 0;
-                fn_80198EA0(i);
+                spinSlotDriverAlias(i);
             }
         }
         if (!p[0x2f0]) *(s32*)(p+0x26c) = 0;

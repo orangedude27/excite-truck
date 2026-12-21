@@ -4184,7 +4184,7 @@ void fn_80198530(AIDriver *o)
 
   void maybeSpinSlotDriver(int index);
 /* Tail-call wrapper that invokes maybeSpinSlotDriver for the given racer slot. */
-void fn_80198EA0(int slotIndex) {
+void spinSlotDriverAlias(int slotIndex) {
     maybeSpinSlotDriver(slotIndex);
 }
 
