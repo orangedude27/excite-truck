@@ -1620,7 +1620,7 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
 #pragma cplusplus reset
 extern void simulateClothGroup();
 /* Run one wind/simulation pass (simulateClothGroup) over the global uniform cloth group
- * held in gUniformClothGroup; fn_801F73E8 is its draw twin. */
+ * held in gUniformClothGroup; drawUniformClothGroup is its draw twin. */
 void fn_801F73E0(void) {
     simulateClothGroup(gUniformClothGroup);
 }
@@ -1628,7 +1628,7 @@ void fn_801F73E0(void) {
 extern void drawClothGroupEntries(void *);
 /* Draw the active entries of the global uniform cloth group (gUniformClothGroup)
  * via drawClothGroupEntries; fn_801F73E0 is its simulation twin. */
-void fn_801F73E8(void) { drawClothGroupEntries(gUniformClothGroup); }
+void drawUniformClothGroup(void) { drawClothGroupEntries(gUniformClothGroup); }
 
 extern void simulateManualClothGroup();
 /* Run the manual cloth simulation pass (simulateManualClothGroup) over the global
