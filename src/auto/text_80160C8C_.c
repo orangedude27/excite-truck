@@ -1530,8 +1530,9 @@ void fn_80162258(void) {
 void fn_8016225C(void) {
 }
 
+/* Third trivial always-0 stub among the popup/menu helpers; sibling of
+ * alwaysZeroStub (0x80162248) and alwaysZeroStubB (0x80162250). */
 int alwaysZeroStubC(void) {
-    /* Unused stub among the popup/menu helpers: always returns zero. */
     return 0;
 }
 
