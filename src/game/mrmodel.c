@@ -73,10 +73,10 @@ extern int fn_802C9638(void *, unsigned char *, float);
 struct GroupList;
 struct ElementList;
 struct ModelInstance {
-    void *field_0;            /* +0x00 */
-    struct GroupList *groups; /* +0x04 the groups drawn for this instance */
+    int refCount;             /* +0x00 reference count, dropped by MRModel_ReleaseInstance */
+    struct GroupList *groups; /* +0x04 the model resource the instance draws from */
     int nodeSlot;             /* +0x08 which of an element's node slots to link */
-    char *groupPositions;     /* +0x0C per-group {position, tolerance}, or 0 */
+    char *groupPositions;     /* +0x0C per-group {position, tolerance} (the resource's SPHL chunk), or 0 */
 };
 struct GroupList {
     int count;                /* +0x00 */
