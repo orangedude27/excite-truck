@@ -10,7 +10,7 @@ extern float lbl_80565130;
 extern float lbl_80565134;
 extern void spuSpeakerConnectCallback(int, int);
 extern float gRemoteSpeakerVolumes[];
-extern int lbl_8055D1EC;
+extern int gDefaultSoundResourceName;
 extern int gSpuResetCallbackTag;
 extern void fn_802E7770(void);
 extern int callCallbackIfSet(void (*callback)(void));
@@ -1354,7 +1354,7 @@ void voiceMixerUpdate(void) {
 /* SND_Name: return the default sound-resource name, the shared "!!" string shown
  * for resources that have no name. The resource argument callers pass is ignored. */
 int* fn_802E6ABC(void) {
-    return &lbl_8055D1EC;
+    return &gDefaultSoundResourceName;
 }
 
 /* SPU reset callback: raise gSpuResetPending so the SPU driver knows the hardware
