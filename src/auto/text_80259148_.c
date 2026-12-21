@@ -1894,7 +1894,7 @@ void fn_8025B784(void) {
 
 extern int stricmp(const char *, const char *);
 extern float getFrameDeltaTime(void);           // seconds since the last frame
-extern int fn_8001EFA8(int achievement);  // how many thresholds an achievement has
+extern int getAchievementThresholdCount(int achievement);  // how many thresholds an achievement has
 extern void activateTrailByName(void *);          // marks the achievement of this name as reached
 extern void fn_80236958(void *);          // clears the "reached" flag of this achievement name
 extern void requestFade(int);             // asks for a result sound to be played
@@ -2036,7 +2036,7 @@ blank_copy:
     }
 rank_done:
     // The last threshold has a name of its own instead of a "next goal" line.
-    if (row->rank >= fn_8001EFA8(row->achievement)) {
+    if (row->rank >= getAchievementThresholdCount(row->achievement)) {
         showActiveWindowGroup(0x15); hideActiveWindowGroup(0x14);
     } else {
         showActiveWindowGroup(0x14); hideActiveWindowGroup(0x15);

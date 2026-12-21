@@ -164,7 +164,7 @@ s32 getAchievementSrcCoefId(s32 coefIndex) {
 #undef GetAchLevelValue
 }
 
-void fn_8001EFA8(void) {
+void getAchievementThresholdCount(void) {
 #define GetAchievementThresholdCount getCounterLevelCount
     /* Tail-call thunk: forwards the achievement/counter id to return how many thresholds that achievement has. */
     GetAchievementThresholdCount();
