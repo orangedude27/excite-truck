@@ -810,7 +810,7 @@ extern void drawCarProgressBars(void *);
 extern void fn_8001A1F4(s32, f32, f32, f32, f32);
 extern void applyOverheatHudOverlay(s32);
 extern s32 getOrdinalText(s32);
-extern s32 fn_80144F2C(void);
+extern s32 countsHudEnabled(void);
 extern void *getArenaMaster(void);
 extern void drawRaceHudMessage(void);
 extern void fn_801DF93C(s32);
@@ -977,7 +977,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
             if ((gSession->hudMask & HUD_STANDINGS) && gSession->mode == 1) {
                 ((void (*)(void *))drawRaceStandings)(overlay);
             }
-            if ((gSession->hudMask & HUD_COUNTS) && fn_80144F2C() != 0) {
+            if ((gSession->hudMask & HUD_COUNTS) && countsHudEnabled() != 0) {
                 drawCountsHud(overlay);
             }
             if (gSession->hudMask & HUD_TRACKMAP) {
