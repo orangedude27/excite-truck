@@ -510,7 +510,7 @@ extern "C" void FileFind_Close(s32 findHandle) {
 #pragma cplusplus off
 /* No-op engine file-API hook: called at track-resource load (loadTrackResources) and
  * world teardown; this build needs no action. */
-void fileNoopSceneTransitionHook(void) {
+/* Empty file-API hook called when the game switches scenes: at track-resource load, at world teardown and at the end of a UI flow. This build needs no file-system action there. */ void fileNoopSceneTransitionHook(void) {
 }
 
 #pragma cplusplus on
