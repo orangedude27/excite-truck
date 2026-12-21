@@ -690,7 +690,7 @@ int resolveGroundSurface(short *groundIndex, const float *queryPos, float *outPo
 }
 #pragma pop
 /* Return the shared constant 1.0f, the unity/default factor used by this terrain-overlay code. */
-float fn_801DCEC0(void) {
+float getUnityFactor(void) {
     return lbl_80562B70;
 }
 
