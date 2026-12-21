@@ -648,8 +648,8 @@ extern "C" s32 soundArchiveGetPlayerCount(void *archive) {
 
 M2C_UNK GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(s32);
 #pragma dont_inline on
+/* Report how many sound groups this archive holds, as counted by its file reader (pointer at +4). */
 extern "C" s32 soundArchiveGetGroupCount(void *archive) {
-    /* Return the number of sound groups reported by this archive's file reader. */
     return GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(*(s32*)((u8*)archive + 4));
 }
 #pragma dont_inline off
