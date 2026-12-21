@@ -323,7 +323,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
     return *(s32 *)((u8 *)slot + 0x5C);
 }
 
-s32 fn_801B0BA8(void *obj) {
+s32 getDeitySlotCenterLine(void *obj) {
     /* Return the 32-bit field at offset 0x58 of the given deity/AI-truck request object. */
     return *(s32 *)((u8 *)obj + 0x58);
 }
