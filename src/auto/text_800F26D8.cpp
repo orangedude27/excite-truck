@@ -714,7 +714,7 @@ extern "C" s32 ReadBankInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ4
 
 extern "C" s32 ReadGroupInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9GroupInfo(void *, u32, void *);
 #pragma dont_inline on
-extern "C" s32 soundArchiveReadGroupInfo(void *archive, u32 groupIndex, void *groupInfo) {
+/* Read the GroupInfo for the given group index through this archive's file reader (reader pointer at archive +0x4). */ extern "C" s32 soundArchiveReadGroupInfo(void *archive, u32 groupIndex, void *groupInfo) {
     /* Read group info for the given group index from this sound archive's file reader. */
     return ReadGroupInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9GroupInfo(*(void **)((u8 *)archive + 4), groupIndex, groupInfo);
 }
