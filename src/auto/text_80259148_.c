@@ -890,11 +890,11 @@ void fn_8025A204(void) {
     register int zero = 0;
     ((void (*)(void))registerAchievementSounds)();
     base = sNullFloat;
-    index = 0;
     lbl_80498EAC[0] = base;
     lbl_80498EAC[1] = lbl_80563AEC;
     lbl_80498EAC[2] = base;
     lbl_8055F398 = lbl_80563AF0;
+    index = 0;
     entry = lbl_80344EA0;
     do {
         float f;
@@ -912,8 +912,7 @@ void fn_8025A204(void) {
             state.next = state.selected + 0x32;
         }
         firstResult = getAchievementLevel(state.object, state.next);
-        s = getAchievementLevel(state.object, state.selected);
-        state.difference = (firstResult != s);
+        state.difference = (getAchievementLevel(state.object, state.selected) != firstResult);
         state.number = (float)(int)state.selected;
         current = (int)(state.number + s_floatEpsilon);
         writeTextNumber(state.shortText, 0x14, current);
@@ -955,8 +954,8 @@ void fn_8025A204(void) {
         s = state.selected;
         state.dialog = 1;
         if (n != s) {
-            void **vt = *(void ***)achievementBanner;
-            ((void (*)(void *, void *))vt[14])(achievementBanner, lbl_80344DE0);
+            register void *vtable = *(void **)achievementBanner;
+            ((void (*)(void *, void *))((void **)vtable)[14])(achievementBanner, lbl_80344DE0);
             fn_8025978C((void **)&text);
         }
         index++;
@@ -1371,8 +1370,8 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   } while (0);
   bx = b[0]; ax = a[0]; by = b[1];
   dx = ((float) bx) - ax;
-  ay = a[1]; bz = b[2]; dy = by - ay; az = a[2]; dz = bz - az;
-  px = max * dx; py = max * dy; rx = (ax) + (px); pz = max * dz;
+  ay = a[1]; bz = b[2]; dy = by - ay; az = a[2];
+  px = max * dx; dz = bz - az; py = max * dy; rx = (ax) + (px); pz = max * dz;
   ry = ay + py; out[0] = rx;
   ;
   out[1] = ry; out[2] = az + pz;
@@ -1404,7 +1403,7 @@ extern int setLightAmbientColor(int);
 extern float setGlobalDrawScalar(float);
 extern void *DrawList_getGlobalDrawDirection(void);
 extern void DrawList_setGlobalDirection(void *);
-extern void fn_802D7554(int);
+extern void setUseReflectionTevPipeline(int);
 extern void getTextureSlotTexObj(int);
 extern void setEnvMapTexture(void);
 extern void DrawList_saveProjection(void *, float, float, float);
@@ -1463,12 +1462,12 @@ __repair_addr = (char *)(obj + 0x50);
     old = setGlobalDrawScalar(sUnitFloat);
     *(struct RenderWords3 *)oldcolor = *(struct RenderWords3 *)DrawList_getGlobalDrawDirection();
     DrawList_setGlobalDirection(color);
-    fn_802D7554(1);
+    setUseReflectionTevPipeline(1);
     getTextureSlotTexObj(*(int *)(obj + 0xA8));
     setEnvMapTexture();
     DrawList_saveProjection(state, lbl_80563B20, lbl_80563B30, lbl_8055F39C);
     MRModel_SetInstanceTransform(*(int *)(obj + 0x50), obj + 0x54);
-    fn_802D7554(0);
+    setUseReflectionTevPipeline(0);
     DrawList_setGlobalDirection(oldcolor);
     setGlobalDrawScalar(old);
     setLightAmbientColor(b);

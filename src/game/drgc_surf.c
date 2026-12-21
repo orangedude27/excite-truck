@@ -1863,7 +1863,7 @@ void fn_802D6C78(void) {
 }
 
 extern u8 gUseReflectionTevPipeline;
-void fn_802D7554(u8 value) {
+void setUseReflectionTevPipeline(u8 value) {
     // Sets the global byte flag consulted by the surf packet handler (drApplySurfStateCommand).
     gUseReflectionTevPipeline = value;
 }
