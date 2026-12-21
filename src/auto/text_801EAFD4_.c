@@ -486,7 +486,7 @@ next:
 }
 #pragma cplusplus reset
 /* Empty stub. */
-void fn_801EB81C(void) {
+void noopModelSystemStub(void) {
 
 }
 
