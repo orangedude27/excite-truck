@@ -2255,7 +2255,7 @@ extern "C" u32 fn_802A4A18(void) { return 1; }
 
 // getType() implementation for a terrain item handler: returns its fixed type id, 4
 // (one of the ids 1-6 the createTerrainTrailHandler cache keys on; id 4 selects the constructSandTrailHandler handler).
-extern "C" u32 getSandTrailHandlerType(void) { return 4; }
+/* getType() virtual for the sand trail handler: returns its fixed type id 4, the key createTerrainTrailHandler's cache uses to pick constructSandTrailHandler. */ extern "C" u32 getSandTrailHandlerType(void) { return 4; }
 
 // getType() implementation for a terrain item handler: returns its fixed type id, 5
 // (one of the ids 1-6 the createTerrainTrailHandler cache keys on).
