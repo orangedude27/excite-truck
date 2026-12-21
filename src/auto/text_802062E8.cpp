@@ -684,7 +684,7 @@ extern "C" void Sound3D_flushQueuedMix(void *arg0, int arg1, int arg2) {
  * when its use count gSound3DUseCount reaches zero -- so it is the third slot of
  * that little allocator interface (an "initialize"/"reserve" step) left
  * without a body in this build; no decompiled code calls it. */
-extern "C" void fn_80206BF4(void) {
+extern "C" void noopSound3DPoolInitHook(void) {
 	return;
 }
 
