@@ -3104,7 +3104,7 @@ extern "C" void emptyWidgetVtableMethod2(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-extern "C" void fn_80215CA8(void) {
+extern "C" void widgetWrapperMarkChildDirty(void) {
 	/* Widget-wrapper vtable method: forward to the helper that marks the wrapped VfWidget dirty. */
 	markChildWidgetDirty();
 }
