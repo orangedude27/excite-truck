@@ -1670,7 +1670,7 @@ extern "C" const char vtbl_HermiteDroneTMH[];
  * classes implement this slot as the pool-reset forwarder to the DroneManager
  * at +4 (resetLinearDronePools / resetSmallDronePools); this variant owns no manager, so the
  * handler does nothing. */
-extern "C" void noopPathSpawnerPoolReset(void) {
+/* Empty slot-0x20 pool-reset virtual of the path-holder class; this variant owns no drone manager. */ extern "C" void noopPathSpawnerPoolReset(void) {
 
 }
 
