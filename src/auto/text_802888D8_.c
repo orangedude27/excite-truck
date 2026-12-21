@@ -720,35 +720,38 @@ int fn_80289554(int table) {
 extern float f_0_5, f_1_0, lbl_805642B0, lbl_805642C0, lbl_805642F0;
 extern int sExhaustPipeOrder[];
 extern void emitExhaustSmoke(void *, int, int, int);
-int updateExhaustSmokeEffects(int arg0, int arg1)
+/* Update one car's exhaust-smoke record (a 0x14-byte entry in the exhaust smoke manager, indexed by carIndex):
+ * once the accumulator reaches 1.0, emit smoke each pass — during a burst (burst > 0.05) at the burst rate with
+ * a decaying burst, otherwise cycling the pipe order table sExhaustPipeOrder to pick the track. */
+int updateExhaustSmokeEffects(int exhaustSmokeMgr, int carIndex)
 {
-    struct Emitter {
+    struct ExhaustSmokeRecord {
         float accum;
         int index;
         int count;
         float burst;
         int lastPipe;
     };
-    struct Emitter *e = (struct Emitter *)(arg0 + arg1 * 0x14);
+    struct ExhaustSmokeRecord *record = (struct ExhaustSmokeRecord *)(exhaustSmokeMgr + carIndex * 0x14);
 
-    if (e->count >= 1) {
-        if (e->burst > 0.05f) {
-            if (e->accum >= 1.0f) {
-                emitExhaustSmoke((void *)arg0, *(int *)(arg0 + 0xA4), arg1, e->lastPipe);
-                e->accum -= 1.0f;
+    if (record->count >= 1) {
+        if (record->burst > 0.05f) {
+            if (record->accum >= 1.0f) {
+                emitExhaustSmoke((void *)exhaustSmokeMgr, *(int *)(exhaustSmokeMgr + 0xA4), carIndex, record->lastPipe);
+                record->accum -= 1.0f;
             }
-            e->accum += 0.25f * e->burst;
-            e->burst *= 0.75f;
+            record->accum += 0.25f * record->burst;
+            record->burst *= 0.75f;
         } else {
-            if (e->accum >= 1.0f) {
-                e->index++;
-                if ((unsigned int)e->index >= 8) {
-                    e->index = 0;
+            if (record->accum >= 1.0f) {
+                record->index++;
+                if ((unsigned int)record->index >= 8) {
+                    record->index = 0;
                 }
-                emitExhaustSmoke((void *)arg0, *(int *)(arg0 + 0xA0), arg1, sExhaustPipeOrder[e->index] % e->count);
-                e->accum -= 1.0f;
+                emitExhaustSmoke((void *)exhaustSmokeMgr, *(int *)(exhaustSmokeMgr + 0xA0), carIndex, sExhaustPipeOrder[record->index] % record->count);
+                record->accum -= 1.0f;
             }
-            e->accum += 0.5f;
+            record->accum += 0.5f;
         }
     }
 }
