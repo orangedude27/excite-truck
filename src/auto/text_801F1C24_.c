@@ -898,7 +898,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
     }
     return arg0;
 }
-void drawCameraFacingBillboards(void *arg0, void *arg1) {
+/* Draw a linked list of camera-facing billboard quads: pick one of 32 sprite frames (8x4 atlas) by the camera-to-position angle, build a camera-aligned quad and submit it as two triangles. */ void drawCameraFacingBillboards(void *drawState, void *entryHead) {
     extern float floatAtan2(void);
     extern void normalizeVectorInPlace(void *);
     extern void vec3Assign(float *,float *);
@@ -920,22 +920,22 @@ void drawCameraFacingBillboards(void *arg0, void *arg1) {
     unsigned int base[6];
     float t4[3],t3[3],t2[3],t1[3],t0[3];
     unsigned short indices[6];
-    float vec[3];
+    float dirToPos[3];
     float scale2 = lbl_80562F58, scale3 = lbl_80562F5C, scale0 = lbl_80562F50, scale1 = lbl_80562F54;
-    register void *pos;
-    void *p = arg1;
-    while (p != 0) {
+    register void *position;
+    void *entry = entryHead;
+    while (entry != 0) {
         void *camera = DrawList_getCurrentMatrix();
-        int frame;
+        int spriteFrame;
         float v1,v,u1,u;
-        noopVec3ElementInit(vec);
-        pos = (char *)p + 0x20;
-        vec3_sub(vec,pos,(char *)camera + 0x24);
-        normalizeVectorInPlace(vec);
-        frame = (int)(32.0f * (-((float (*)(float,float))floatAtan2)(vec[0],vec[2]) / 6.2831855f));
-        if (frame < 0) frame += 32;
-        u = 0.125f * (float)(frame % 8);
-        v = 0.25f * (float)(frame / 8);
+        noopVec3ElementInit(dirToPos);
+        position = (char *)entry + 0x20;
+        vec3_sub(dirToPos,position,(char *)camera + 0x24);
+        normalizeVectorInPlace(dirToPos);
+        spriteFrame = (int)(32.0f * (-((float (*)(float,float))floatAtan2)(dirToPos[0],dirToPos[2]) / 6.2831855f));
+        if (spriteFrame < 0) spriteFrame += 32;
+        u = 0.125f * (float)(spriteFrame % 8);
+        v = 0.25f * (float)(spriteFrame / 8);
         u1 = 0.125f + u;
         v1 = 0.25f + v;
         vec3Assign((float *)base,GXInitLightAttnA_80144B44(t0,lbl_80562F40,lbl_80562F40,lbl_80562F40));
@@ -952,15 +952,15 @@ void drawCameraFacingBillboards(void *arg0, void *arg1) {
         ((float *)vertices[3])[5]=v1;
         ((float *)vertices[2])[5]=v1;
         mat3x4Copy(matrix,camera);
-        vec3Copy(matrix+9,pos);
+        vec3Copy(matrix+9,position);
         transformPoint(vertices[0],GXInitLightAttnA_80144B44(t1,lbl_80562F60,lbl_80562F44,lbl_80562F40),matrix);
         transformPoint(vertices[1],GXInitLightAttnA_80144B44(t2,lbl_80562F64,lbl_80562F44,lbl_80562F40),matrix);
         transformPoint(vertices[2],GXInitLightAttnA_80144B44(t3,lbl_80562F60,lbl_80562F48,lbl_80562F40),matrix);
         transformPoint(vertices[3],GXInitLightAttnA_80144B44(t4,lbl_80562F64,lbl_80562F48,lbl_80562F40),matrix);
-        DrawList_ResetAndBeginMode2(*(int *)((char *)arg0+4));
+        DrawList_ResetAndBeginMode2(*(int *)((char *)drawState+4));
         DrawList_SubmitTriangles(vertices,4,indices,6);
         DrawList_RestoreNormalMode();
-        p=*(void **)((char *)p+12);
+        entry=*(void **)((char *)entry+12);
     }
 }
 #pragma pop
