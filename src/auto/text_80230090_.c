@@ -600,7 +600,7 @@ extern s32 isLetterboxMode(void);
 extern s32 isDisplayScaledMode(void);
 extern f32 sDisplayAspectScale, lbl_80563610, lbl_80563614, sAnimHalf;
 extern f32 lbl_80563670, lbl_80563674, lbl_80563678, lbl_8056367C;
-void fn_80231094(s32 *top, s32 *bottom, s32 *left, s32 *right) {
+void computeLayoutRegionInsets(s32 *top, s32 *bottom, s32 *left, s32 *right) {
     f32 scale = isDisplayScaledMode() ? 0.9f : 0.85f;
     f32 margin = 1.0f - scale;
     s32 horiz = (s32)(0.5f + 0.5f * (640.0f * margin));

@@ -1812,7 +1812,7 @@ void resetMessageState(void) {
 }
 #undef s_quadCount
 
-extern void fn_80231094(s32 *, s32 *, s32 *, s32 *);
+extern void computeLayoutRegionInsets(s32 *, s32 *, s32 *, s32 *);
 extern s32 lbl_8055D4A0;
 extern s8 lbl_8055D4A4;
 extern f32 gFloatZero, lbl_80560290, lbl_805602F4, lbl_805602FC;
@@ -1857,7 +1857,7 @@ void fn_80011A5C(s32 arg0)
 
   base = (u8 *) gQueuedQuadEntries;
   lbl_8055D4A0 = arg0;
-  fn_80231094(&spC, &sp8, &sp14, &sp10);
+  computeLayoutRegionInsets(&spC, &sp8, &sp14, &sp10);
   temp_f5 = (f32) sp14;
   temp_f6 = (f32) sp10;
   temp_f7 = (f32) spC;
