@@ -393,7 +393,7 @@ extern int freeNewArrayBlock(int);
 }
 
 /* No-op stub. */
-void noopCarEngineSoundStub(void) {
+/* Empty placeholder in the car-engine-sound module; no callers found. */ void noopCarEngineSoundStub(void) {
 
 }
 
