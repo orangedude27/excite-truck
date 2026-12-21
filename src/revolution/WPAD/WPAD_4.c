@@ -7213,7 +7213,7 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
 }
 
 // Empty placeholder: this WPAD function has no body in the original.
-void wpadNoopStub_800678D8(void) {
+/* Empty 4-byte blr stub with no body in the original; sits directly before fn_800678DC's WPAD data-processing routine. */ void wpadNoopStub_800678D8(void) {
 }
 
 // fn_800678DC: WPAD data processing
