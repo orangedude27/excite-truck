@@ -1621,7 +1621,7 @@ extern "C" void addManualFabric(void *table, void *obj, void *context) {
 extern void simulateClothGroup();
 /* Run one wind/simulation pass (simulateClothGroup) over the global uniform cloth group
  * held in gUniformClothGroup; drawUniformClothGroup is its draw twin. */
-void simulateUniformClothGroup(void) {
+/* Simulation step of the uniform cloth group: one simulateClothGroup pass over gUniformClothGroup (draw twin: drawUniformClothGroup). */ void simulateUniformClothGroup(void) {
     simulateClothGroup(gUniformClothGroup);
 }
 
