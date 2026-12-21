@@ -121,7 +121,7 @@ void initClothSystems(void) {
 }
 
 /* Draw every 0x48-byte ClothEntry in the global cloth group (drawClothGroupMeshes calls drawClothMesh on each). */
-void drawClothEntries(void) {
+/* Draw every cloth entry in the global cloth group via drawClothGroupMeshes(gFabricGroup). */ void drawClothEntries(void) {
     drawClothGroupMeshes(gFabricGroup);
 }
 
