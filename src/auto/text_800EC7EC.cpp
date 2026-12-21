@@ -1374,7 +1374,7 @@ extern "C" s32 memorySoundArchiveOpenExtStream(void) {
     return 0;
 }
 
-/* Constant getter in the nw4hbm sound subsystem: returns 32 (0x20). */
+/* Minimum sound stream buffer size (32 bytes) used by nw4hbm::snd::MemorySoundArchive::OpenStream. */
 extern "C" s32 getSoundStreamMinBufferSize(void) {
     return 0x20;
 }
