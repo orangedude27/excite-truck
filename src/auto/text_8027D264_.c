@@ -386,7 +386,7 @@ void fn_8027D880(void *effect) {
 extern void getArrayElement(void *);
 /* Effect method: index the embedded int array at +0x14 via getArrayElement
    (the index argument passes through unchanged in r4). */
-void fn_8027D888(void *effect) {
+void getEffectDataElement(void *effect) {
     getArrayElement((char *)effect + 0x14);
 }
 
