@@ -676,7 +676,7 @@ extern void noopStub(float, float);
 int fn_801C0168(void *sceneState) { return *(int *)((char *)sceneState + 0x5A4); }
 
 // Return the 32-bit field stored at offset 0x59C of the given object.
-int getField59C(void *object) { return *(int *)((char *)object + 0x59C); }
+/* Read the 32-bit field stored at offset +0x59C of the given object. */ int getField59C(void *object) { return *(int *)((char *)object + 0x59C); }
 
 /* Returns the shared game clock (seconds since start), used to timestamp
    scene-state records such as the one stamped at +0x218 by the caller. */
