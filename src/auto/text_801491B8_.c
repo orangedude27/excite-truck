@@ -2058,7 +2058,7 @@ extern int pushAwardsRaceTimeIfEnabled();
  * betamasterVTable (and its three sub-tables at +0x100, +0x11C and +0x130) into a
  * new object. Nothing calls it by name; it runs only as the destroy entry of a
  * table, and freeing the object needs no work of its own. */
-void fn_8014DE4C(void) {
+void betamasterNoopDestructor(void) {
 
 }
   // test
