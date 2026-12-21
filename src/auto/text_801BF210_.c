@@ -79,7 +79,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void translateTransformByPoint(float *, const float *);
   extern void setPanelLocalMatrix(void *, const void *);
   extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
-  extern long fn_801BFEB4(long);
+  extern long field6CAddr(long);
   extern void fn_801BFEB0(void);
   extern void transformPoint(float *, float *, const float *);
   extern void addVec3(float *, float *, float *);
@@ -187,7 +187,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     setPanelLocalMatrix(found, frame.sp50);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x118, lbl_805628B8, lbl_805628B8, lbl_805628B8);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x124, lbl_805628B8, lbl_805628B8, lbl_805628B8);
-    fn_801BFEB4((long) found);
+    field6CAddr((long) found);
     invalidateIndex();
     ((void (*)(void *)) fn_801BFEB0)(frame.spE0);
     ((void (*)(void *)) fn_801BFEB0)(&frame.spE0[5]);
@@ -518,7 +518,7 @@ void fn_801BFEB0(void) {
 }
 
 /* Return the address of the embedded field at offset 0x6C of base. */
-long fn_801BFEB4(long base) { return base + 0x6C; }
+long field6CAddr(long base) { return base + 0x6C; }
 
 /* GXInitLightAttnA: store the three cosine-attenuation coefficients (aa, ab, ac) at the head of a GX light object. */
 void GXInitLightAttnA_801BFEBC(void *lightObj, float aa, float ab, float ac) {
