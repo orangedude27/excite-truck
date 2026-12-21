@@ -743,7 +743,7 @@ extern void checkAwardGate(int, int, int);
 extern void Deity_submitSlotRequest(void *);
 /* Callback adapter: ignores the owner/context pointer and forwards the slot index
  * to Deity_submitSlotRequest, which builds and submits the request for that slot. */
-void submitDeitySlotByIndex(void *owner, int slotIndex) {
+/* Callback adapter: ignores the owner pointer and forwards the slot index to Deity_submitSlotRequest. */ void submitDeitySlotByIndex(void *self, int slotIndex) {
     Deity_submitSlotRequest((void *)slotIndex);
 }
 
