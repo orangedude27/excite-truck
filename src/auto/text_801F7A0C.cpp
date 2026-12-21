@@ -2160,7 +2160,7 @@ extern "C" f32 PSVECSquareDistance(const void *, const void *);
 extern "C" void fn_801E6E9C(void *, f32);
 extern "C" s32 isAnimClipFinished(void *);
 extern "C" s32 getMaxTrackedObjects(void);
-extern "C" void fn_80203FF8(void);
+extern "C" void endStageDistanceAnimHook(void);
 /* Once per frame the stage's distance-controlled animations -- the objects
  * fn_801FC274 built from the "objects" resource and pushed on the list
  * sStageAnimList -- are started and stopped by how far the player is from them,
@@ -2179,7 +2179,7 @@ extern "C" void fn_80203FF8(void);
  * holds one of the slots activeAnimCount counts against the cap getMaxTrackedObjects
  * returns (8).  A node with several clips picks a new one when the running
  * clip ends.  The sound entries of the other list, sStageSoundList, are then
- * switched on or off by that same tag, and the end-of-pass hook fn_80203FF8
+ * switched on or off by that same tag, and the end-of-pass hook endStageDistanceAnimHook
  * runs. */
 #pragma push
 #pragma opt_propagation off
@@ -2274,7 +2274,7 @@ extern "C" void fn_80203FF8(void);
             }
         }
     }
-    fn_80203FF8();
+    endStageDistanceAnimHook();
 }
 #pragma pop
 extern "C" void drawAnimNodeModel(s32, void *);
