@@ -3000,7 +3000,7 @@ void setTruckStateFlag260D(void *truck, signed char value) {
 /* Store a float tuning value at +0x2600 of the car object (field next to +0x2604). */
 void setCarFloat2600(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2600) = value; }
 
-/* Set the car's float tuning parameter at offset 0x2604 (next to the 0x2600 field) to value. */
+/* Store a float tuning value at +0x2604 of the car object (field next to +0x2600). */
 void setCarFloat2604(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2604) = value; }
 
 extern f32 fn_8018AE3C(void);
