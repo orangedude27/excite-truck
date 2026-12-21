@@ -84,7 +84,7 @@ struct TimedEffect {
  * the "RingMaster_ASE" (its name comes back from getRingMasterAseName) and its vtable
  * is ringMasterASEVtable: +0x8 deleteRingMasterASE (delete), +0xC fn_801D707C (read
  * parameters), +0x10 releaseRingSound (free the sound), +0x14 getRingMasterAseName (class
- * name), +0x18 fn_801D720C, +0x1C isRingMasterLengthNegative.  What is known of its fields:
+ * name), +0x18 getRingMasterASEState, +0x1C isRingMasterLengthNegative.  What is known of its fields:
  * +0x04 state (1 once read), +0x08 the "name" string (0x1E bytes), +0x28
  * "delay", +0x2C a float kept at 0, +0x30 "length", +0x34 a flag byte and
  * +0x38 the "ringon.sfx" Sound createSoundObject made. */
@@ -2440,7 +2440,7 @@ copy_done:
 
 /* State getter of a RingMaster_ASE action-sequence element (vtable +0x18):
  * returns its +0x04 state word (1 ready, 2 running), as set by startRingMasterASE. */
-int fn_801D720C(int element) {
+int getRingMasterASEState(int element) {
     return ((int *)element)[1];
 }
 
