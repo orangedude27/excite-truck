@@ -62,7 +62,7 @@ extern s32 getUnlockableLimits(void *, s32 *, s32 *);
 extern void *fn_8001EFC0(s32, void *);
 extern void writeTextNumber(void *, s32, void *);
 extern void boundedSprintf(void *, s32, void *, ...);
-extern void fn_80255918(void *, s32);
+extern void setMenuIconSelectionValue(void *, s32);
 extern void noopHookReturnZero(void);
 #pragma push
 #pragma use_lmw_stmw off
@@ -485,7 +485,7 @@ void *destroyMenuScreen(void *screen, s32 deleteFlag) {
         default:
             break;
         }
-        fn_80255918(targetObject, value);
+        setMenuIconSelectionValue(targetObject, value);
     }
 
     boundedSprintf((u8 *)arg0 + 0xE0, 0x100, lbl_8034287C,
@@ -798,7 +798,7 @@ copy_loop_c_end: ;
     default:
         break;
     }
-    fn_80255918(object, value);
+    setMenuIconSelectionValue(object, value);
     return 0;
 }
 #pragma pop
@@ -841,7 +841,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern void releaseValueFile(void *);
     extern void boundedSprintf(void *, s32, void *, ...);
     extern s32 ArtSetGet(void *);
-    extern void fn_80255918(void *, s32);
+    extern void setMenuIconSelectionValue(void *, s32);
     extern s32 RegisterTextureByName(void *, s32);
     extern void Abend_Panic(void *, void *);
     extern int strcmp(const char *, const char *);
@@ -1094,7 +1094,7 @@ loop_76:
     else { var_r5_7 = ((s32 *)((s32 *(*)(s32, s32))getVehicleSlotRecord)(0, 0))[1]; }
     var_r4_6 = *(s32 *)((u8 *)M2C_FIELD(this_obj, void *, 0xCC) + (M2C_FIELD(this_obj, s32, 0x2C) * 0x14) + 0x10);
     if (var_r4_6 == 0) { var_r4_6 = *(s32 *)((u8 *)temp_r14_2 + (var_r5_7 * 4) + 0x64); }
-    fn_80255918(v_arg5, var_r4_6);
+    setMenuIconSelectionValue(v_arg5, var_r4_6);
     M2C_FIELD(this_obj, s32, 0xC0) = 1;
     return this_obj;
 }
@@ -1669,7 +1669,7 @@ copy_c125_continue: ;
             } else {
                 var_r4_4 = M2C_FIELD((temp_r21_2 + (var_r5_4 * 4)), s32, 0x64);
             }
-            fn_80255918(M2C_FIELD(arg0, void **, 0x4C), var_r4_4);
+            setMenuIconSelectionValue(M2C_FIELD(arg0, void **, 0x4C), var_r4_4);
         } else {
             suppressUiKeySound();
             playUiSound(1);
@@ -1834,7 +1834,7 @@ copy_c127_continue: ;
             } else {
                 var_r4_8 = M2C_FIELD((temp_r21_3 + (var_r5_8 * 4)), s32, 0x64);
             }
-            fn_80255918(M2C_FIELD(arg0, void **, 0x4C), var_r4_8);
+            setMenuIconSelectionValue(M2C_FIELD(arg0, void **, 0x4C), var_r4_8);
         } else {
             suppressUiKeySound();
             playUiSound(1);
@@ -2006,7 +2006,7 @@ copy_c128_continue: ;
                 } else {
                     var_r4_12 = M2C_FIELD((temp_r22_2 + (var_r5_12 * 4)), s32, 0x64);
                 }
-                fn_80255918(M2C_FIELD(arg0, void **, 0x4C), var_r4_12);
+                setMenuIconSelectionValue(M2C_FIELD(arg0, void **, 0x4C), var_r4_12);
             } else {
                 suppressUiKeySound();
             }
@@ -2148,7 +2148,7 @@ extern void drawTexturedQuad(s32, s32, u32, f32, f32, f32, f32, f32, f32, f32, f
 #pragma cplusplus on
 extern "C" void suppressUiKeySound(void);
 extern "C" s32 playUiSound(s32);
-extern "C" void fn_80255918(void *, s32);
+extern "C" void setMenuIconSelectionValue(void *, s32);
 extern "C" void boundedSprintf(void *, s32, void *, ...);
 #pragma push
 #pragma optimize_for_size off
@@ -2198,7 +2198,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
             index = *(s32 *)((u8 *)*(s32 **)(arg0 + 0xCC) +
                              *(s32 *)(arg0 + 0x2C) * 0x14 + 0x10);
             source = *(u8 **)(arg0 + 0x4C);
-            fn_80255918(source,
+            setMenuIconSelectionValue(source,
                          index != 0 ? index :
                          *(s32 *)((u8 *)newIndex + context * 4 + 0x64));
 
@@ -2270,7 +2270,7 @@ extern "C" void boundedSprintf(void *, s32, void *, ...);
             index = *(s32 *)((u8 *)*(s32 **)(arg0 + 0xCC) +
                              *(s32 *)(arg0 + 0x2C) * 0x14 + 0x10);
             source = *(u8 **)(arg0 + 0x4C);
-            fn_80255918(source,
+            setMenuIconSelectionValue(source,
                          index != 0 ? index :
                          *(s32 *)((u8 *)newIndex + context * 4 + 0x64));
 
@@ -2622,7 +2622,7 @@ copy3_body:
                     *dstC++ = tempC;
                     if ((s8)tempC != 0) goto copy3_cnt;
 copy3_end: ;
-                    fn_80255918(M2C_FIELD(arg0, void *, 0x20), M2C_FIELD((u8*)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
+                    setMenuIconSelectionValue(M2C_FIELD(arg0, void *, 0x20), M2C_FIELD((u8*)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
                 } else {
                     srcD = &lbl_803446E0[0];
                     dstD = (u8*)arg0 + 0x88;
@@ -2641,9 +2641,9 @@ copy4_end: ;
                     {
                         void *p = M2C_FIELD(arg0, void *, 0x1C);
                         if (p) {
-                            fn_80255918(M2C_FIELD(arg0, void *, 0x20), *(s32*)p);
+                            setMenuIconSelectionValue(M2C_FIELD(arg0, void *, 0x20), *(s32*)p);
                         } else {
-                            fn_80255918(M2C_FIELD(arg0, void *, 0x20), M2C_FIELD((u8*)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
+                            setMenuIconSelectionValue(M2C_FIELD(arg0, void *, 0x20), M2C_FIELD((u8*)save31 + (M2C_FIELD(save31, s32, 0x94) * 4), s32, 0x64));
                         }
                     }
                 }

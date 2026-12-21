@@ -15,7 +15,7 @@ extern int boundedSprintf(void *, int, void *, int);
 extern void *findRecordByName(void *, s32);
 extern void *getVehicleSlotRecord(void *, s32);
 extern void *findCarStatsRecord(void *, s32, s32 *, s32);
-extern s32 fn_80255918(void *, void *);
+extern s32 setMenuIconSelectionValue(void *, void *);
 extern char lbl_8034287C[];
 extern double lbl_80563750;
 extern u8 lbl_8055F1FC;
@@ -752,7 +752,7 @@ static inline void MRollCarIcon_applyRecord(MRollCarIconCtx *ctx, void *record) 
     if (idx >= 0 && idx < *(s32 *)((u8 *)ctx->record + 0x98)) {
         void *val = *(void **)((u8 *)ctx->record + 0x64 + idx * 4);
         *ctx->field34 = val;
-        fn_80255918(ctx->field38, val);
+        setMenuIconSelectionValue(ctx->field38, val);
         ((int (*)(void *, int, void *, ...))boundedSprintf)(
             ctx->name5C, 0x40, lbl_8034287C,
             ctx->idx + 1);
@@ -1145,7 +1145,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
       {
         child = *((void **) ((((char *) (*((void **) (base + 0x28)))) + 0x64) + (index * 4)));
         *(*((void ***) (base + 0x34))) = child;
-        fn_80255918(*((void **) (base + 0x38)), child);
+        setMenuIconSelectionValue(*((void **) (base + 0x38)), child);
         ((int (*)(void *, int, char *, ...)) boundedSprintf)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
         src = (char *) getLocalizedText(base + 0x5C);
         dst = base + 0x5C;
@@ -1215,7 +1215,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
       {
         child = *((void **) ((((char *) (*((void **) (base + 0x28)))) + 0x64) + (index * 4)));
         *(*((void ***) (base + 0x34))) = child;
-        fn_80255918(*((void **) (base + 0x38)), child);
+        setMenuIconSelectionValue(*((void **) (base + 0x38)), child);
         ((int (*)(void *, int, char *, ...)) boundedSprintf)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
         src = (char *) getLocalizedText(base + 0x5C);
         dst = base + 0x5C;
@@ -1484,7 +1484,7 @@ struct InfoDstObj_80241EF0 {
 extern "C" void *findRecordByName(void *, s32);
 extern "C" void *getVehicleSlotRecord(void *, s32);
 extern "C" void *findCarStatsRecord(void *, s32, s32 *, s32);
-extern "C" s32 fn_80255918(void *, void *);
+extern "C" s32 setMenuIconSelectionValue(void *, void *);
 extern "C" char lbl_8034287C[];
 static inline void updateCtx_80241EF0(CtxObj_80241EF0 *ctx, void *record) {
     if (ctx->record != 0) {
@@ -1505,7 +1505,7 @@ static inline void updateCtx_80241EF0(CtxObj_80241EF0 *ctx, void *record) {
     if (idx >= 0 && idx < *(s32 *)((u8 *)ctx->record + 0x98)) {
         void *val = *(void **)((u8 *)ctx->record + 0x64 + idx * 4);
         *ctx->field34 = val;
-        fn_80255918(ctx->field38, val);
+        setMenuIconSelectionValue(ctx->field38, val);
         ((int (*)(void *, int, void *, ...))boundedSprintf)(
             ctx->name5C, 0x40, lbl_8034287C,
             ctx->idx + 1);
@@ -1626,7 +1626,7 @@ extern "C" void advanceMRollCollection(void *selfObj, s32 unusedArg1) {
 extern void *findRecordByName(void *, s32);
 extern void *getVehicleSlotRecord(void *, s32);
 extern void *findCarStatsRecord(void *, s32, s32 *, s32);
-extern s32 fn_80255918(void *, void *);
+extern s32 setMenuIconSelectionValue(void *, void *);
 extern char lbl_8034287C[];
 #pragma cplusplus on
 #pragma use_lmw_stmw off

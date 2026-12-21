@@ -1466,7 +1466,7 @@ void destroyHeldUiCarObject(void *holder) {
 
 /* Write `value` into the 32-bit field at offset 0xC of `object` — a shared
    setter reused across the scene/UI objects for that field. */
-void fn_80255918(void *object, s32 value) {
+void setMenuIconSelectionValue(void *object, s32 value) {
     *(s32 *)((u8 *)object + 0xC) = value;
 }
 
