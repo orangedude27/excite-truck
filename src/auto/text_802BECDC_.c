@@ -3,11 +3,13 @@
 
 extern char lbl_8055FAC0[4];
 extern void fn_8000D838(void *queue);
+/* .ctors static initializer: register this unit's static-destructor record lbl_8055FAC0
+ * (zero at boot) on the runtime's static-destructor chain headed by gStaticDtorListHead
+ * via fn_8000D838. */
 void registerStaticDtorRecord55FAC0(void) {
-#define gStaticObject lbl_8055FAC0
-    /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
-    fn_8000D838(gStaticObject);
-#undef gStaticObject
+#define sStaticDtorRecord lbl_8055FAC0
+    fn_8000D838(sStaticDtorRecord);
+#undef sStaticDtorRecord
 }
 
 #pragma force_active on
