@@ -4175,7 +4175,7 @@ void fn_801D8C94(void) {
 }
 
 /* Return the current state field (+0x4) of the effect object. */
-int fn_801D8CA4(void *object) {
+int getAseElementState(void *object) {
     return ((UnkStruct_801D701C *)object)->state;
 }
 
