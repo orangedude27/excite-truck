@@ -761,8 +761,8 @@ void competitorResultTableThunk(void *ctx, int buffer) {
     buildCompetitorResultTable((void *)buffer);
 }
 
-/* Callback: create the default "csubtasktmgr" (challenge sub-task manager).
- * The zero argument selects constructSubtaskTmgr's default-construction path. */
+/* Callback: construct the default "csubtasktmgr" challenge sub-task manager;
+ * the zero argument selects constructSubtaskTmgr's default-construction path. */
 void constructDefaultSubtaskTmgr(void) {
     extern void constructSubtaskTmgr(int);
     constructSubtaskTmgr(0);
