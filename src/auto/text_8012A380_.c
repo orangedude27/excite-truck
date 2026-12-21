@@ -4,7 +4,7 @@
 extern char sDtorRecord_8012A380[4];
 extern void fn_8000D838(void *queue);
 /* Register this file-scope object's static destructor into the global chain. */
-void registerDtorRecord_8012A380(void) {
+/* Static initializer: push this unit's static-destructor record (sDtorRecord_8012A380) onto the global chain. */ void registerDtorRecord_8012A380(void) {
     fn_8000D838(sDtorRecord_8012A380);
 }
 
