@@ -183,7 +183,7 @@ extern "C" void fn_801D4734(void) {
 
 /* Thunk: forwards to resolveAllAseElementLinks, which invokes resolveAseElementLinks on every action
  * sequence registered in the global list at actionSequenceList. */
-void fn_801D47F4(void) {
+void raceStartResolveAseLinks(void) {
     resolveAllAseElementLinks();
 }
 
@@ -561,7 +561,7 @@ void fn_801D4F9C(void) {
 #pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void resolveAseElementLinks(void *seq) {
-    /* At race start (fn_801D47F4 -> resolveAllAseElementLinks) run every element of one action
+    /* At race start (raceStartResolveAseLinks -> resolveAllAseElementLinks) run every element of one action
      * sequence's vtable+0x28 "resolve link" hook: most element types do nothing,
      * PhysPath_ASE caches its resolved path pointer there (PhysPathAse_resolveLink). */
     struct Element {

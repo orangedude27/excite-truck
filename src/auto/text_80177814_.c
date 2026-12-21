@@ -1094,7 +1094,7 @@ extern void enterReplayMode(void);
 extern void initAllManagers(void);
 extern void loadSoeventValueFiles(void);
 extern void fn_801D4734(void);
-extern void fn_801D47F4(void);
+extern void raceStartResolveAseLinks(void);
 extern void initTerrainMorphData(void);
 extern void pathmanCreate(void);
 extern void initGarageOverlay(void);
@@ -1255,7 +1255,7 @@ void fn_80178DD4(int arg0)
   field[7] = var_r31;
   field[6] = var_r31;
   loadWeatherSounds(field, 1);
-  fn_801D47F4();
+  raceStartResolveAseLinks();
   registerReplayEventHandler(9, (void *) handleReplayTextCommand);
   field = (int *) (&lbl_8055E418);
   seedRngSlot(4, lbl_8055E418, field[1]);
