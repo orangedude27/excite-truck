@@ -1661,7 +1661,7 @@ char fn_801796B4(void) {
  * fn_801796C4 returns; vehicle/camera code reads it to snap positions instead
  * of following normally.  The challenge level-select menu sets it while it is
  * up (initChallengeLevelSelectMenu) and clears it once the player confirms a choice. */
-void fn_801796BC(unsigned char menuActive) {
+void setMenuHoldsGameFlag(unsigned char menuActive) {
     menuHoldsGameFlag = menuActive;
 }
 

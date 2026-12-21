@@ -59,7 +59,7 @@ struct Dummy_80161D50 {
 #pragma cplusplus off
 
 extern s32 *getRaceStateBlock(void);
-extern void fn_801796BC(unsigned char);
+extern void setMenuHoldsGameFlag(unsigned char);
 extern void *getContestSlotEntry();
 extern void *operatorNew(s32, void *);
 extern char lbl_8032F5DC[];
@@ -3390,7 +3390,7 @@ struct LevelSelectMenu {
     if (((struct LevelSelectMenu *)menu)->confirmed) {
         register s32 choice;
         register s32 listCount;
-        fn_801796BC(0);
+        setMenuHoldsGameFlag(0);
         choice = ((struct LevelSelectMenu *)menu)->selection;
         ((struct LevelSelectMenu *)menu)->confirmed = 0;
         ((struct LevelSelectMenu *)menu)->done = 1;
@@ -3411,7 +3411,7 @@ struct LevelSelectMenu {
  * the popup range values, and push the level-select popup with the two message
  * keys held in the UI string pool. */
 void initChallengeLevelSelectMenu(void *arg0) {
-    extern void fn_801796BC(unsigned char);
+    extern void setMenuHoldsGameFlag(unsigned char);
     extern s32 getLocalizedText(void *);
     extern void fn_802A95A8(f32 *, f32 *, f32, f32);
     extern void setCurrentCameraByName(void *, s32);
@@ -3433,7 +3433,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     f32 *outPtr;
     f32 *inPtr;
 
-    fn_801796BC(1);
+    setMenuHoldsGameFlag(1);
     unlocked = getUnlockedChallengeLevelCount();
     if (lbl_8055E2DC != 0 && unlocked <= *(s32 *)(subtask_list + 4)) {
         menu->selection = unlocked;
@@ -3459,7 +3459,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     popupArg = getLocalizedText(uiStrings + 0x63C);
     pushPopup((void *)popupArg, popupMessage, (void (*)())fn_80161438, 0);
 }
-extern void fn_801796BC(unsigned char);
+extern void setMenuHoldsGameFlag(unsigned char);
 typedef struct Work_80164D64 {
     f32 vectorA[3];
     f32 vectorB[3];
