@@ -62,7 +62,7 @@ long fn_80160C18(void) {
 }
 
 /* Return the constant 5.0f (the original keeps it as a .sdata2 float, lbl_80561834). */
-float fn_80160C20(void) {
+float alwaysReturnsFiveF32Stub(void) {
     return 5.0f;
 }
 
