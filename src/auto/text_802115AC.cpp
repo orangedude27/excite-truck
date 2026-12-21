@@ -2697,7 +2697,7 @@ extern "C" void markVfWidgetDirtyIfLayoutOption(void *widget) {
 }
 
 /* Empty no-op: a default callback/virtual slot with no behaviour. */
-extern "C" void uiWidgetNoopHook(void) {
+/* Empty no-op: default callback/virtual slot with no behaviour. */ extern "C" void uiWidgetNoopHook(void) {
 
 }
 
