@@ -628,7 +628,7 @@ void nullSoundSetSurroundPanStub(void) {
  * sound's volume.  The voice backend's slot +0x34 (voiceSndSetVolume) stores it in
  * VoiceSnd+0x1C, which its mixer tick multiplies with the sound group's volume to
  * get the voice gain; a null sound plays nothing, so it ignores the value. */
-void fn_802093F8(void) {
+void nullSoundSetVolumeStub(void) {
 
 }
 
