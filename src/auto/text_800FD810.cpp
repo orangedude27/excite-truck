@@ -2237,7 +2237,7 @@ extern "C" float getStrmPlayerSurroundPan(void *strmPlayer) { return *(f32 *)((u
 }
 
 /* Return this sound player's float field at +0x43C (paired with setter setStrmPlayerVolume). */
-/* Returns this StrmPlayer's float field at +0x43C (byte 1084); paired with setStrmPlayerVolume. */ extern "C" f32 getStrmPlayerField1084(void *player) {
+/* Returns this StrmPlayer's float field at +0x43C (byte 1084); paired with setStrmPlayerVolume. */ extern "C" f32 getStrmPlayerVolume(void *player) {
     return *(f32 *)((u8 *)player + 0x43C);
 }
 
@@ -2271,7 +2271,7 @@ extern "C" void setStrmPlayerSurroundPan(void *strmPlayer, f32 value) {
     *(float *)((char *)player + 0x450) = pitch;
 }
 
-/* Set this sound player's float field at +0x43C (paired with getter getStrmPlayerField1084). */
+/* Set this sound player's float field at +0x43C (paired with getter getStrmPlayerVolume). */
 extern "C" void setStrmPlayerVolume(void *player, float value) {
     *(float *)((char *)player + 0x43C) = value;
 }
