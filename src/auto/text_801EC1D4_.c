@@ -118,18 +118,7 @@ typedef struct {
  * position scaled into [rangeLow, rangeHigh]; first/last positions are cached
  * and the model handle is 0 when the entry is missing. */
 extern "C" void setupGaugeFromConfig(void *gauge, void *config, int modelPool, char *entryName, int gaugeId, float rangeHigh, float rangeLow) {
-    struct GaugePoint {
-        float pos;
-        float angle;
-    };
-    struct Gauge {
-        int handle;
-        float first;
-        float last;
-        GaugePoint points[8];
-        int count;
-        int id;
-    } *out = (Gauge *)gauge;
+    Gauge *out = (Gauge *)gauge;
     float ref1, ref2, cur1, cur2;
     char nameBuf[0x20];
     GaugePoint *point;
