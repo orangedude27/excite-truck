@@ -748,7 +748,7 @@ extern void PSMTXScale(float (*)[4], float, float, float);
 extern int gxAllocDisplayListBuffer();
 extern void drSetPassAlphaZState(int);
 extern void gxLoadLightPosMtx(int, int);
-extern void fn_802D2F70(int);
+extern void gxLoadPrimaryLightPosMtx(int);
 extern void gxLoadTexMtx(void *, int);
 extern void drUpdateDisplayList(void *);
 extern void fn_802D6B78(void *);
@@ -768,24 +768,20 @@ extern int __cntlzw(unsigned int);
 extern "C" void fn_802DC71C(int arg0, int arg1) {
     extern void GXLoadTexObj(void *, int);
     int useAlt;
-    void **base;
     void *tex1;
-    int texFlag;
     void *info;
-    
+    int wrapS;
     cpulightResetGxCache();
     lbl_8055FEB4 = 0;
     bindTextureSlotToUnit(arg1, 1);
     buildViewXform();
-    base = gCpuLightTextures;
-    tex1 = base[1];
+    tex1 = gCpuLightTextures[1];
     useAlt = *((unsigned char *)tex1 + 0xCC);
     info = ((void *(*)(int))fn_802DC628)(arg0);
-    texFlag = *((unsigned char *)info + 8);
-    *(bool *)&lbl_8055FEBB = (texFlag == 0x1D);
-    texFlag = GXGetTexObjWrapS((unsigned char *)base[0] + 0x24);
-    *(bool *)&lbl_8055FEB9 = (texFlag == 0x200);
-    GXLoadTexObj((unsigned char *)base[0] + 0x24, 0);
+    *(bool *)&lbl_8055FEBB = (*((unsigned char *)info + 8) == 0x1D);
+    wrapS = GXGetTexObjWrapS((unsigned char *)gCpuLightTextures[0] + 0x24);
+    *(bool *)&lbl_8055FEB9 = (wrapS == 0x200);
+    GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, 0);
     GXLoadTexObj((unsigned char *)tex1 + 0x24, 1);
     if (useAlt != 0) GXLoadTexObj((unsigned char *)tex1 + 0x78, 2);
     if (lbl_8055FEBB != 0) {
@@ -1067,7 +1063,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
                 }
             }
         }
-        fn_802D2F70((int)input);
+        gxLoadPrimaryLightPosMtx((int)input);
         if (lbl_8055FEB4 != state) {
             lbl_8055FEB4 = state;
             if (gCpuLightTwoPassAlpha != 0) {

@@ -3062,7 +3062,7 @@ void* getCurrentRenderMode(void) {
 
 /* Load the primary (slot 0) point light: forwards the light record to
  * gxLoadLightPosMtx with index 0, which also marks the XF state dirty. */
-void fn_802D2F70(int light) {
+void gxLoadPrimaryLightPosMtx(int light) {
     gxLoadLightPosMtx(light, 0);
 }
 
