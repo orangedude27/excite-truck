@@ -5360,7 +5360,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
 }
 
 /* Empty stub; does nothing. */
-void doNothingStubB(void) {
+/* Empty no-op stub, middle of the run (doNothingStubA/B/C); taken only via function pointer. */ void doNothingStubB(void) {
 
 }
 
