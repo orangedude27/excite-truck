@@ -1074,7 +1074,7 @@ void spuSetVoiceUnused2C(void) {}
 
 /* No-op voice-parameter setter: the sound mixer passes a voice handle and the
  * float from the sound's unused +0x30 field here, but this build discards it. */
-void setVoiceUnusedParam(void) {}
+/* No-op voice-parameter setter: mixer callers pass a voice handle and a float; this build discards both. */ void setVoiceUnusedParam(void) {}
 
 /* No-op voice-parameter setter: the sound mixer passes a voice handle and the
  * float from the sound's unused +0x34 field here, but this build discards it. */
