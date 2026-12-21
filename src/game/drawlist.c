@@ -210,7 +210,7 @@ extern "C" int optionsTableAllocated(void);
 }
 #pragma cplusplus reset
 /* Get the "display_type" setting (0 normal, 1 widescreen, 2 letterbox). */
-void* getDisplayType(void) {
+/* Read the active "display_type" option (0 normal, 1 widescreen, 2 letterbox) cached by setDisplayMode. */ void* getDisplayType(void) {
     return gDisplayType;
 }
 
