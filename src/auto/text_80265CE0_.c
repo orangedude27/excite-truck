@@ -22,7 +22,7 @@ extern void fn_80128668(void *);
 
 /* No-op teardown hook called with the object from its destructor in
  * text_801A520C_ (just after the vtable is reinstalled); this build leaves it empty. */
-void truckEmptyTeardownHook(void) {}
+/* No-op teardown hook called with the object from its destructor, just after the vtable is reinstalled. */ void truckEmptyTeardownHook(void) {}
 
 /* No-op hook called at the end of the camera/vehicle state reset (initCameraState)
  * with the object, its tracked-object slot (+0x1EC) and a scalar value (1.0);
