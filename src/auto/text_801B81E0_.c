@@ -340,7 +340,7 @@ void noopStub801B8488(void) {
 }
 #pragma cplusplus off
 /* No operation. */
-void noopArenaMasterStub2(void) {
+/* Empty placeholder in the ArenaMaster module; no callers found. */ void noopArenaMasterStub2(void) {
 
 }
 
