@@ -817,68 +817,73 @@ extern float lbl_805636C8;
 extern void* markTextureSlotUsed(int);
 extern float fn_802C9A4C(float);
 #pragma opt_propagation off
-void drawPictureByKey(void *obj, int key, int a, int b, int c, int d) {
+/* Look up the picture with this key in the object's picture list (entries at +4, count at +0xC,
+ * 0x2C-byte records with handle at +0x24 and key at +0x28), keep its texture resident, and draw it
+ * as a screen-aligned textured quad at (x, y) with size (width, height).  When the UI context's
+ * scale (+0x38) differs from one, the quad is re-centred and scaled about its middle; the flip
+ * flag at +0x14 swaps the horizontal texture coordinates.  Handle -2 means "not found": draw nothing. */
+void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
 #pragma use_lmw_stmw off
     Idx_80235CBC ids;
-    Vtx_80235CBC t3, t2, t1, t0;
+    Vtx_80235CBC v3, v2, v1, v0;
     struct Frame { Vtx_80235CBC v[4]; } __attribute__((aligned(16))) frame;
-    int handle;
-    int textOffset;
+    int drawHandle;
+    int offset;
     int i;
-    void *entry;
-    void *transform;
-    int renderIdx;
-    float sx, sy, dx, dy, n0, n1;
+    void *picture;
+    void *drawObj;
+    int color;
+    float left, top, spanX, spanY, uRight, uLeft;
     float scale;
-    int is_close;
+    int scaleMatches;
 
-    handle = *(int *)((char *)obj + 0x10);
+    drawHandle = *(int *)((char *)obj + 0x10);
     i = 0;
-    textOffset = 0;
+    offset = 0;
     while (i < *(volatile int *)((char *)obj + 0xC)) {
-        entry = (char *)*(void **)((char *)obj + 4) + textOffset;
-        if (*(int *)((char *)entry + 0x28) == key) {
-            markTextureSlotUsed(*(int *)((char *)entry + 0x24));
-            handle = *(int *)((char *)entry + 0x24);
+        picture = (char *)*(void **)((char *)obj + 4) + offset;
+        if (*(int *)((char *)picture + 0x28) == key) {
+            markTextureSlotUsed(*(int *)((char *)picture + 0x24));
+            drawHandle = *(int *)((char *)picture + 0x24);
             break;
         }
         i++;
-        textOffset += 0x2C;
+        offset += 0x2C;
     }
-    if (handle == -2) return;
+    if (drawHandle == -2) return;
     scale = fn_802C9A4C(lbl_805636C8);
-    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) n0 = sArtZeroFloat; else n0 = lbl_805636B0;
-    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) n1 = lbl_805636B0; else n1 = sArtZeroFloat;
-    dy = (float)d;
-    dx = (float)c;
-    sy = (float)b;
-    sx = (float)a;
-    transform = getCurrentUIContext();
-    DrawList_beginMode2Draw(handle, (int)transform);
-    renderIdx = applyGlobalBrightness(-1);
-    if ((float)__fabs(*(float *)((char *)transform + 0x38) - lbl_805636B0) <= s_floatEpsilon) {
-        is_close = 1;
-    } else if (sx) {
-        is_close = 0;
+    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uRight = sArtZeroFloat; else uRight = lbl_805636B0;
+    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uLeft = lbl_805636B0; else uLeft = sArtZeroFloat;
+    spanY = (float)height;
+    spanX = (float)width;
+    top = (float)y;
+    left = (float)x;
+    drawObj = getCurrentUIContext();
+    DrawList_beginMode2Draw(drawHandle, (int)drawObj);
+    color = applyGlobalBrightness(-1);
+    if ((float)__fabs(*(float *)((char *)drawObj + 0x38) - lbl_805636B0) <= s_floatEpsilon) {
+        scaleMatches = 1;
+    } else if (left) {
+        scaleMatches = 0;
     } else {
-        is_close = 0;
+        scaleMatches = 0;
     }
-    if (is_close == 0) {
+    if (scaleMatches == 0) {
         float one = lbl_805636B0;
-        float s = *(float *)((char *)transform + 0x38);
-        sx += lbl_805636B4 * (dx * (one - s));
-        sy -= lbl_805636B4 * (dy * (one - s));
-        dx *= s;
-        dy *= s;
+        float s = *(float *)((char *)drawObj + 0x38);
+        left += lbl_805636B4 * (spanX * (one - s));
+        top -= lbl_805636B4 * (spanY * (one - s));
+        spanX *= s;
+        spanY *= s;
     }
-    t0 = packVertexXYZColorST(renderIdx, sx, sy, sArtZeroFloat, n1, sArtZeroFloat);
-    frame.v[0].a = t0.a; frame.v[0].b = t0.b; frame.v[0].c = t0.c; frame.v[0].d = t0.d; frame.v[0].e = t0.e;
-    t1 = packVertexXYZColorST(renderIdx, sx + dx, sy, sArtZeroFloat, n0, sArtZeroFloat);
-    frame.v[1].a = t1.a; frame.v[1].b = t1.b; frame.v[1].c = t1.c; frame.v[1].d = t1.d; frame.v[1].e = t1.e;
-    t2 = packVertexXYZColorST(renderIdx, sx, sy - dy, sArtZeroFloat, n1, lbl_805636B0);
-    frame.v[2].a = t2.a; frame.v[2].b = t2.b; frame.v[2].c = t2.c; frame.v[2].d = t2.d; frame.v[2].e = t2.e;
-    t3 = packVertexXYZColorST(renderIdx, sx + dx, sy - dy, sArtZeroFloat, n0, lbl_805636B0);
-    frame.v[3].a = t3.a; frame.v[3].b = t3.b; frame.v[3].c = t3.c; frame.v[3].d = t3.d; frame.v[3].e = t3.e;
+    v0 = packVertexXYZColorST(color, left, top, sArtZeroFloat, uLeft, sArtZeroFloat);
+    frame.v[0].a = v0.a; frame.v[0].b = v0.b; frame.v[0].c = v0.c; frame.v[0].d = v0.d; frame.v[0].e = v0.e;
+    v1 = packVertexXYZColorST(color, left + spanX, top, sArtZeroFloat, uRight, sArtZeroFloat);
+    frame.v[1].a = v1.a; frame.v[1].b = v1.b; frame.v[1].c = v1.c; frame.v[1].d = v1.d; frame.v[1].e = v1.e;
+    v2 = packVertexXYZColorST(color, left, top - spanY, sArtZeroFloat, uLeft, lbl_805636B0);
+    frame.v[2].a = v2.a; frame.v[2].b = v2.b; frame.v[2].c = v2.c; frame.v[2].d = v2.d; frame.v[2].e = v2.e;
+    v3 = packVertexXYZColorST(color, left + spanX, top - spanY, sArtZeroFloat, uRight, lbl_805636B0);
+    frame.v[3].a = v3.a; frame.v[3].b = v3.b; frame.v[3].c = v3.c; frame.v[3].d = v3.d; frame.v[3].e = v3.e;
     ids = *(Idx_80235CBC *)lbl_802FA008;
     DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
     DrawList_RestoreNormalMode();
