@@ -5509,9 +5509,8 @@ extern void *gAxfxFreeHook;
 extern u32 gAxfxBufferCount;
 extern void **gAxfxBufferPtrs;
 extern u32 *gAxfxBufferSizes;
-void* axfxGetPendingSize(void) {
-    /* Return the current pending allocation base (global gAxfxPendingSize): the
-     * running byte offset into the next 32-byte-aligned sub-allocation block. */
+void *axfxGetPendingSize(void) {
+    /* Pending AXFX sub-allocation base: where the next registered sub-buffer will start. */
     return gAxfxPendingSize;
 }
 
