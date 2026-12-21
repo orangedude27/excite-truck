@@ -2011,16 +2011,16 @@ extern int fn_80128668(void);
     return object;
 }
 
-/* Constant-3 getter; twin of constantThreeQueryTwin, part of the cloth unit's default virtual-method block (with no-op fn_801F7A00). */ int constantThreeQuery(void) {
+/* Constant-3 getter; twin of constantThreeQueryTwin, part of the cloth unit's default virtual-method block (with no-op noopConstantQueryStub). */ int constantThreeQuery(void) {
     return 3;
 }
 
-/* Constant-3 getter; twin of constantThreeQuery, part of the cloth unit's default virtual-method block (with no-op fn_801F7A00). */ int constantThreeQueryTwin(void) {
+/* Constant-3 getter; twin of constantThreeQuery, part of the cloth unit's default virtual-method block (with no-op noopConstantQueryStub). */ int constantThreeQueryTwin(void) {
     return 3;
 }
 
 /* No-op stub. */
-void fn_801F7A00(void) {
+void noopConstantQueryStub(void) {
 
 }
 extern float constOne;
