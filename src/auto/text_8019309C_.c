@@ -2654,7 +2654,7 @@ extern "C" void fn_8019684C(void) {
 #pragma cplusplus reset
 #pragma pop
 
-void fn_80196A9C(void) {
+void updateAllAIDriversThunk(void) {
     /* Update all active racer and controller objects for the current frame. */
     fn_8019684C();
 }

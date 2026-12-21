@@ -1557,7 +1557,7 @@ void fn_80183E7C(void *arg0) {
 
 extern void notifyAllHybridsThunk(void);
 extern int isDebugModeEnabled(void);
-extern void fn_80196A9C(void);
+extern void updateAllAIDriversThunk(void);
 extern void fn_801C56AC(void);
 extern void **getArenaMaster(void);
 extern void getVehicleRecordArrays(void *, void *, void *, void *, void *);
@@ -1652,7 +1652,7 @@ void updateVehiclePhysics(void) {
 
     notifyAllHybridsThunk();
     if (isDebugModeEnabled()) return;
-    fn_80196A9C();
+    updateAllAIDriversThunk();
     fn_801C56AC();
     r18 = getArenaMaster();
     ((void (*)(void *))(*(void ***)r18)[0xC8 / 4])(r18);
