@@ -1612,7 +1612,7 @@ extern void deactivateRingSet();
 }
 
 /* Return a PtrVec's record count: `count`, the s32 at +0x4. Pairs with ringChallengeRecordAddr, which indexes the vec's data. */
-s32 ringChallengeRecordCount(void *vec) { return ((s32 *)vec)[1]; }
+/* Returns the record count (the s32 at +0x4) of a ring challenge PtrVec; pairs with ringChallengeRecordAddr. */ s32 ringChallengeRecordCount(void *records) { return ((s32 *)records)[1]; }
 
 /* Compute the address of the index-th 16-byte record in the array whose base pointer is stored at *arg0 (record layout: +0 flag byte, +4 int, +8/+0xC floats). */
 /* Address of the index-th 16-byte ring-challenge record in the array whose header (base pointer at +0, count at +4) is passed in. */ s32 ringChallengeRecordAddr(s32 *header, s32 index) {
