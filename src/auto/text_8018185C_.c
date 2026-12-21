@@ -3574,7 +3574,7 @@ extern void scaleCollisionGroup(void *, float);
 int zeroReturnVirtual(void) { return 0; }
 
 /* No-op stub (empty function). */
-void fn_8018BF5C(void) {
+void noopStub8018BF5C(void) {
 }
 
 /* Empty stub (no operation). */
