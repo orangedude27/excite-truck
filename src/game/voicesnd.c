@@ -21,7 +21,7 @@ extern void spuSetVoiceVolume(float);
 extern float getEffectiveMasterVolume(void), computeOverallMixerGain(void);
 extern int getSoundMode(void), KERNEL_GetTimeMs(void);
 extern void spuSetSoundMode(int);
-extern void spuSetVoicePan(void *, float), spuSetVoiceSurroundPan(void *, float), fn_802E6234(void *, float), setVoiceUnusedParam(void *, float), voiceSetParamDiscardNoop(void *, float), spuSetVoiceRate(void *, float), spuSetVoiceAuxFlags(void *, int);
+extern void spuSetVoicePan(void *, float), spuSetVoiceSurroundPan(void *, float), spuSetVoiceUnused2C(void *, float), setVoiceUnusedParam(void *, float), voiceSetParamDiscardNoop(void *, float), spuSetVoiceRate(void *, float), spuSetVoiceAuxFlags(void *, int);
 __declspec(section ".data") extern float s_floatEpsilon;
 extern float lbl_8055B590, lbl_8055B594, lbl_805632B8;
 extern int lbl_8055EDF8;
@@ -510,7 +510,7 @@ extern "C" void VoiceMixerDevice_Update(VoiceMixer *mixer) {
                     else voice = snd->voice2;
                     if (voice) {
                         spuSetVoiceSurroundPan(voice, snd->surroundPan);
-                        fn_802E6234(voice, snd->unused2c);  // these three
+                        spuSetVoiceUnused2C(voice, snd->unused2c);  // these three
                         setVoiceUnusedParam(voice, snd->unused30);  // setters do
                         voiceSetParamDiscardNoop(voice, snd->unused34);  // nothing here
                         spuSetVoiceRate(voice, snd->rate);
@@ -815,7 +815,7 @@ extern void voiceBackendNoopSlot44(void); /* SPU voice layer, slot +0x44 of the 
             else voice = snd->voice2;
             if (voice != 0) {
                 SND_SetSurroundPan(voice, snd->surroundPan);
-                fn_802E6234(voice, snd->unused2c);  // the three setters
+                spuSetVoiceUnused2C(voice, snd->unused2c);  // the three setters
                 setVoiceUnusedParam(voice, snd->unused30);  // of this build do
                 voiceSetParamDiscardNoop(voice, snd->unused34);  // nothing at all
                 SND_SetRate(voice, snd->rate);
@@ -891,7 +891,7 @@ extern "C" void VoiceSnd_playLooping(void *arg0) {
             else voice = snd->voice2;
             if (voice != 0) {
                 SND_SetSurroundPan(voice, snd->surroundPan);
-                fn_802E6234(voice, snd->unused2c);  // the three setters
+                spuSetVoiceUnused2C(voice, snd->unused2c);  // the three setters
                 setVoiceUnusedParam(voice, snd->unused30);  // of this build do
                 voiceSetParamDiscardNoop(voice, snd->unused34);  // nothing at all
                 SND_SetRate(voice, snd->rate);
@@ -1032,7 +1032,7 @@ void VoiceSnd_unmute(void *self) {
                     else voice = snd->voice2;
                     if (voice != 0) {
                         SND_SetSurroundPan(voice, snd->surroundPan);
-                        fn_802E6234(voice, snd->unused2c);  // the three setters
+                        spuSetVoiceUnused2C(voice, snd->unused2c);  // the three setters
                         setVoiceUnusedParam(voice, snd->unused30);  // of this build do
                         voiceSetParamDiscardNoop(voice, snd->unused34);  // nothing at all
                         SND_SetRate(voice, snd->rate);
