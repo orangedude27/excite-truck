@@ -459,7 +459,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
 #pragma pop
 extern char s_softWaterMapPresent;
 char isSoftWaterMapPresent(void);
-char fn_802B05EC(void);
+char getCrystalMode(void);
 void resetBlockPoolUsedCount(void);
 void resetRenderStatistics(void);
 int fn_802CFFA0(void);
@@ -532,7 +532,7 @@ typedef struct { float x, y, z; } Vec3_802B;
     specialMode = 0;
     ((int *)materialState)[0xa38 / 4] = 0;
     ((int *)materialState)[0x328 / 4] = 0;
-    if (((int *)materialState)[1] == -2 || ((int (*)(void))isSoftWaterMapPresent)() != 0 || ((int (*)(void))fn_802B05EC)() != 0) {
+    if (((int *)materialState)[1] == -2 || ((int (*)(void))isSoftWaterMapPresent)() != 0 || ((int (*)(void))getCrystalMode)() != 0) {
         specialMode = 1;
     }
     ((char *)materialState)[1] = (char)specialMode;
@@ -727,7 +727,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
             DrawList_ResetAndBeginMode2();
             getSwlMapTextureSlot();
         }
-        fn_802B05EC();
+        getCrystalMode();
         setCpuLightMode();
         for (slotGroupIndex = 0; slotGroupIndex < fn_802B1AF0((char *)materialSet + 0xC); slotGroupIndex++) {
             objEntry = getSlotGroupBase((int *)((char *)materialSet + 0xC), slotGroupIndex) + 4;

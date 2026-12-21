@@ -1629,7 +1629,7 @@ void fn_802B05D8(void) { fn_802C10C8(); }
 extern char sCrystalMode;
 /* Returns sCrystalMode, the "crystal_mode" flag read from the game config at
  * startup: nonzero when crystal mode is enabled. */
-char fn_802B05EC(void) {
+char getCrystalMode(void) {
     return sCrystalMode;
 }
 
