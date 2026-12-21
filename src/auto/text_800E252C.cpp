@@ -1243,7 +1243,7 @@ extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10Out
 }
 
 /* Indirect int read: returns the value at the given address (used to fetch the EmissionManager mode from its instance). */
-extern "C" int getEmissionManagerMode(int *valuePtr) { return *valuePtr; }
+/* Return the EmissionManager's mode field (0/3 mutes voices to volumeMin). */ extern "C" int getEmissionManagerMode(int *valuePtr) { return *valuePtr; }
 
 extern "C" int Acquire__Q46nw4hbm3snd6detail7AxVoiceFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(void *, int, int, int, void (*)(void *, int, void *), void *);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
