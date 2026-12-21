@@ -510,7 +510,7 @@ extern void *getRegisteredObject(s32 arg0);
 extern void updateSoundDebugReadout(void *arg0, void *arg1, s32 arg2);
 extern f32 lbl_80561648;
 // Getter returning a pointer to the "Resize" name string (sResizeMenuLabel).
-unsigned long *fn_80149528(void) { return &sResizeMenuLabel; }
+unsigned long *getResizeMenuLabel(void) { return &sResizeMenuLabel; }
 
 /* Returns the tune-entry packed colour 0xFFC0D9D9 (opaque pale cyan, 0xAARRGGBB). */ int getTuneEntryColor(void) {
     /* Return the packed color 0xFFC0D9D9 - opaque light pink in 0xAARRGGBB form. */
