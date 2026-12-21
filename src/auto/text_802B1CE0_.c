@@ -1406,7 +1406,7 @@ void queueParticleRecord(void *queueArg, void *pos, short value, float weight) {
 }
 #pragma opt_propagation reset
 /* Return the element count at +4 of a container (whose base pointer is at +0). */
-int getContainerEntryCount(void *container) {
+/* Return the element count at +4 of a container (base pointer at +0), e.g. the material-set table at +8. */ int getContainerEntryCount(void *container) {
     return ((int *)container)[1];
 }
 
