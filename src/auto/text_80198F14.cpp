@@ -5092,8 +5092,8 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
         }
     }
 }
+/* Address of the shape node's z-extent field at +0x44 (the x/y extents sit at +0x3C/+0x40). */
 extern "C" void* getShapeNodeZExtentPtr(void* node) {
-    /* Return a pointer to the embedded field at offset 0x44 of a collision/shape node. */
     return (u8*)node + 0x44;
 }
 
