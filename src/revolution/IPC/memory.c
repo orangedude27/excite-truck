@@ -201,6 +201,7 @@ void* iosAlloc(s32 handle, u32 size) {
     return __iosAlloc(handle, size, 32);
 }
 
+// Allocates size bytes from the IOS heap handle with the caller's requested alignment.
 void* iosAllocAligned(s32 handle, u32 size, u32 align) {
     return __iosAlloc(handle, size, align);
 }
