@@ -65,9 +65,9 @@ void *fn_801D9CC4(void *arg0)
   return (void *) base;
 }
 #pragma opt_propagation reset
-/* Forward to releaseResource. */
-void releaseResourceThunk(void) {
-    releaseResource();
+/* Tail-call wrapper so pathman code can drop a resource reference. */
+void releaseResourceThunk(void *resource) {
+    releaseResource(resource);
 }
 
 void initPathCursor(void* cursor) {
