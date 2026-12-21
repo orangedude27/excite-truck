@@ -86,12 +86,12 @@ void fn_80204018(void *typeDef, void *params) {
  * stage context it was given.  shutdownTerrainSolids is the matching (also empty) hook of
  * the teardown path shutdownStaticGobSubsystem, so this is where the terrain solids of a stage
  * would be built if this build did anything with them. */
-void fn_8020401C(void *stageContext) {
+void stageSolBuildHookNoop(void *stageContext) {
 
 }
 
 /* Terrain/solid module's stage-shutdown hook: empty in this build, and the
- * counterpart of the init hook fn_8020401C.  The SolBuilder/StaticGOB subsystem
+ * counterpart of the init hook stageSolBuildHookNoop.  The SolBuilder/StaticGOB subsystem
  * shutdown (shutdownStaticGobSubsystem) calls it first, right after unregistering the GOB-flag
  * event handler applyStaticGobActiveEvent and before it drops the "SolBuilder" handle, frees
  * the sorted "StaticGOB tab" (staticGobIdTable) and clears the two static-object
@@ -113,9 +113,9 @@ void shutdownTerrainSolids(void) {
 }
 
 /* Empty entry point of the terrain/solid (SolBuilder/StaticGOB) module -- the unit
- * that owns the stage init/shutdown hooks fn_8020401C/shutdownTerrainSolids, the "setup
+ * that owns the stage init/shutdown hooks stageSolBuildHookNoop/shutdownTerrainSolids, the "setup
  * already active" guard isObjectSetupActive and the screen-ray ground probe fn_80204054.
- * Unlike its neighbours fn_8020401C/shutdownTerrainSolids/isObjectSetupActive, which the world setup
+ * Unlike its neighbours stageSolBuildHookNoop/shutdownTerrainSolids/isObjectSetupActive, which the world setup
  * calls, nothing in the game calls this one or takes its address, so it is one of
  * the module's defaults that is linked in but never reached. */
 void fn_80204034(void) {
@@ -123,7 +123,7 @@ void fn_80204034(void) {
 }
 
 /* Empty default of the terrain/solid (SolBuilder/StaticGOB) module, the run of
- * stubs that also holds the stage hooks fn_8020401C/shutdownTerrainSolids and the screen-ray
+ * stubs that also holds the stage hooks stageSolBuildHookNoop/shutdownTerrainSolids and the screen-ray
  * ground probe fn_80204054.  It sits between the two unreferenced stubs of that
  * run -- like fn_80204034 nothing calls it or takes its address -- just before the
  * always-true enable flag debugDrawEnabledFlag, so the entry point stays empty here. */

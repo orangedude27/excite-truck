@@ -1920,7 +1920,7 @@ extern "C" s32 checkStageItemsEnabled(void *stageContext) {
 }
 
 extern "C" void Event_RegisterHandler(void *, s32);
-extern "C" void fn_8020401C(void);
+extern "C" void stageSolBuildHookNoop(void);
 __declspec(section ".sdata") extern const char lbl_8055B390[];
 /* Initializes the StaticGOB/SolBuilder subsystem for a stage: loads its obstacle/track/tree value files, resets GOB state, allocates the static-object list head, resolves the anim and sound property managers, and registers the GOB-flag event handler. */ extern "C" void initStaticGobSubsystem(void *stageContext) {
     /* Initializes global subsystem state, logs setup strings, allocates a small handle slot, and registers callbacks. */
@@ -1954,7 +1954,7 @@ __declspec(section ".sdata") extern const char lbl_8055B390[];
     activeAnimCount = zero;
     animPropertyManager = ((void *(*)(void *))findObjectPropertiesNode)((void *)lbl_8055B390);
     soundPropertyManager = (s32)(u32)((void *(*)(void *))findObjectPropertiesNode)((void *)kSoundTypeName);
-    ((void (*)(void *))fn_8020401C)(stageContext);
+    ((void (*)(void *))stageSolBuildHookNoop)(stageContext);
     Event_RegisterHandler((void *)applyStaticGobActiveEvent, 0xC);
 }
 
