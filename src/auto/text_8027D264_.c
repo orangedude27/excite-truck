@@ -452,7 +452,7 @@ int getEffectField14(void *effect) {
 }
 
 /* Return the first byte of the 4-byte field at offset 0x1F0 of the entry. */
-unsigned char fn_8027D924(void *entry) {
+unsigned char getEntryByte1F0(void *entry) {
     return ((unsigned char *)entry)[0x1F0];
 }
 
