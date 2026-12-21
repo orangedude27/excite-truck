@@ -358,7 +358,7 @@ extern void *WUDiGetNewDevInfo(void);
 extern void rfc_port_sm_execute(void *, u16, void *);
 extern char lbl_80319AB0[];
 extern char btmSetAfhChannelsLogStr[];
-extern char lbl_80319174[];
+extern char l2capNoBufConnReqStr[];
 typedef struct uusb_cb_t {
     s32 fd;
     u8 pad4[0x0D];
@@ -21067,7 +21067,7 @@ void l2cu_send_peer_connect_req(void *p_ccb) {
     p_buf = l2cu_build_header(*(u16 *)(*(u8 * volatile *)((u8 *)p_ccb + 0x10) + 0x28), 4, 2, id);
     if (p_buf == NULL) {
         if (l2cbControlBlock[0] >= 2)
-            bteLogMsg0(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, l2capNoBufConnReqStr);
     } else {
         *(u8 *)((u8 *)p_buf + 0x14) = *(u16 *)((u8 *)*(void **)((u8 *)p_ccb + 0x30) + 2);
         *(u8 *)((u8 *)p_buf + 0x15) = *(u16 *)((u8 *)*(void **)((u8 *)p_ccb + 0x30) + 2) >> 8;
@@ -21088,7 +21088,7 @@ void l2cu_send_peer_connect_rsp(void *p_ccb, u16 result, u16 status) {
     );
     if (p_buf == NULL) {
         if (l2cbControlBlock[0] >= 2) {
-            bteLogMsg0(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, l2capNoBufConnReqStr);
         }
         return;
     }
@@ -21104,7 +21104,7 @@ void l2cu_send_peer_connect_rsp(void *p_ccb, u16 result, u16 status) {
 }
 
 void l2cu_reject_connection(void *p_lcb, u16 remote_cid, u8 rem_id, u16 result) {
-    #define sNoBufferForConnReq lbl_80319174
+    #define sNoBufferForConnReq l2capNoBufConnReqStr
     u8 *packet;
     void *p_buf;
     /* Builds and queues an L2CAP connection-response that rejects the peer's
@@ -21134,7 +21134,7 @@ void l2cu_reject_connection(void *p_lcb, u16 remote_cid, u8 rem_id, u16 result) 
    it to accept the options p_cfg holds for this channel. */
 void l2cu_send_peer_config_req(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
 {
-    extern char lbl_80319174[];           /* "L2CAP - no buffer for conn_req" */
+    extern char l2capNoBufConnReqStr[];           /* "L2CAP - no buffer for conn_req" */
     extern void bteLogMsg0(u32, void *); /* the stack's LogMsg_0() */
     tL2C_LCB_VIEW *p_lcb;
     void *p_buf;
@@ -21165,7 +21165,7 @@ void l2cu_send_peer_config_req(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
     if (p_buf == NULL) {
         /* L2CAP_TRACE_WARNING0 ("L2CAP - no buffer for conn_req") */
         if (l2cbControlBlock[0] >= BT_TRACE_LEVEL_WARNING)
-            bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80319174);
+            bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, l2capNoBufConnReqStr);
     } else {
         /* the command's parameters, past the HCI, L2CAP and command headers */
         p = (u8 *)p_buf + 0x14;
@@ -21215,7 +21215,7 @@ void l2cu_send_peer_config_req(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
    options p_cfg says we accept. */
 void l2cu_send_peer_config_rsp(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
 {
-    extern char lbl_80319174[];           /* "L2CAP - no buffer for conn_req" */
+    extern char l2capNoBufConnReqStr[];           /* "L2CAP - no buffer for conn_req" */
     extern void bteLogMsg0(u32, void *); /* the stack's LogMsg_0() */
     void *p_buf;
     u8 *p;
@@ -21239,7 +21239,7 @@ void l2cu_send_peer_config_rsp(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg)
     if (p_buf == NULL) {
         /* L2CAP_TRACE_WARNING0 ("L2CAP - no buffer for conn_req") */
         if (l2cbControlBlock[0] >= BT_TRACE_LEVEL_WARNING)
-            bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80319174);
+            bteLogMsg0(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, l2capNoBufConnReqStr);
     } else {
         /* the command's parameters, past the HCI, L2CAP and command headers */
         p = (u8 *)p_buf + 0x14;
@@ -21382,7 +21382,7 @@ void l2cu_send_peer_disc_req(void *pCcb) {
     );
     if (pBuf == NULL) {
         if (l2cbControlBlock[0] >= 2)
-            bteLogMsg0(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, l2capNoBufConnReqStr);
         return;
     }
     *(u8 *)((u8 *)pBuf + 0x14) = *(u16 *)((u8 *)pCcb + 0x16);
@@ -21404,7 +21404,7 @@ void l2cu_send_peer_disc_rsp(void *p_lcb, int remote_id, int local_cid, int remo
 
     if (p_buf == NULL) {
         if (l2cb_trace_level >= 2) {
-            bteLogMsg0(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, l2capNoBufConnReqStr);
         }
         return;
     }
@@ -21461,7 +21461,7 @@ void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 data_le
     if ((p_buf = (BT_HDR *)((BT_HDR *(*)(u16, s32, u8, s32))l2cu_build_header)(
              *(u16 *)((u8 *)p_lcb + 0x28), data_len, 9, local_cid)) == 0) {
         if (l2cbControlBlock[0] >= 2)
-            bteLogMsg0(0x80001, lbl_80319174);
+            bteLogMsg0(0x80001, l2capNoBufConnReqStr);
         return;
     }
 
@@ -21475,17 +21475,17 @@ void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 data_le
 extern void *l2cu_build_header(u16, u8, u8, s32);
 extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
 extern void bteLogMsg0(u32, void *);
-extern char lbl_80319174[];
+extern char l2capNoBufConnReqStr[];
 /* Send an L2CAP Information Response (cmd 0x0B) for the requested info type. */
 void l2cu_send_peer_info_rsp(void *p_lcb, s32 id, u16 info_type) {
     void *p_buf;
     extern void *l2cu_build_header(u16, u8, u8, s32);
     extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
     extern void bteLogMsg0(u32, void *);
-    extern char lbl_80319174[];
+    extern char l2capNoBufConnReqStr[];
     p_buf = l2cu_build_header(*(u16 *)((u8 *)p_lcb + 0x28), 4, 0xb, id);
     if (p_buf == 0) {
-        if (l2cbControlBlock[0] >= 2) bteLogMsg0(0x80001, lbl_80319174);
+        if (l2cbControlBlock[0] >= 2) bteLogMsg0(0x80001, l2capNoBufConnReqStr);
     } else {
         *(u8 *)((u8 *)p_buf + 0x14) = info_type;
         *((u8 *)p_buf + 0x15) = info_type >> 8;

@@ -358,7 +358,7 @@ extern void *WUDiGetNewDevInfo(void);
 extern void rfc_port_sm_execute(void *, u16, void *);
 extern char lbl_80319AB0[];
 extern char btmSetAfhChannelsLogStr[];
-extern char lbl_80319174[];
+extern char l2capNoBufConnReqStr[];
 typedef struct uusb_cb_t {
     s32 fd;
     u8 pad4[0x0D];
@@ -3592,7 +3592,7 @@ extern char lbl_80319194[];
 extern void *l2cu_build_header(u16, u8, u8, s32);
 extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
 extern void bteLogMsg0(u32, void *);
-extern char lbl_80319174[];
+extern char l2capNoBufConnReqStr[];
 
 /* l2cu_save_peer_cfg_rsp_qos: simplified l2cu_process_peer_cfg_rsp; saves the
    negotiated QoS from a peer config response into the CCB's our_qos. */

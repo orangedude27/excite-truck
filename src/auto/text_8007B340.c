@@ -358,7 +358,7 @@ extern void *WUDiGetNewDevInfo(void);
 extern void rfc_port_sm_execute(void *, u16, void *);
 extern char lbl_80319AB0[];
 extern char btmSetAfhChannelsLogStr[];
-extern char lbl_80319174[];
+extern char l2capNoBufConnReqStr[];
 typedef struct uusb_cb_t {
     s32 fd;
     u8 pad4[0x0D];
@@ -3515,7 +3515,7 @@ extern void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 
 extern void *l2cu_build_header(u16, u8, u8, s32);
 extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
 extern void bteLogMsg0(u32, void *);
-extern char lbl_80319174[];
+extern char l2capNoBufConnReqStr[];
 extern void l2cu_send_peer_info_rsp(void *p_lcb, s32 id, u16 info_type);
 
 
