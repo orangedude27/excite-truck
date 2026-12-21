@@ -322,8 +322,8 @@ BOOL ARCReadDir(ARCDir *dir, ARCDirEntry *entry) {
     }
 }
 
+/* Game ARC library stub of SDK ARCCloseDir(ARCDir*): always reports success (TRUE); callers assert it after the ARCReadDir loop. */
 u32 arcCloseDir(void) {
-    /* Stub that always reports success (TRUE); checked after ARC directory iteration. */
     return 1;
 }
 
