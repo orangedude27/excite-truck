@@ -1544,7 +1544,7 @@ block67:
 }
 
 /* Return the 32-bit field at offset 0xC of the object (physics/collision record). */
-extern "C" s32 fn_8019BD4C(void *obj) {
+extern "C" s32 getShapeMatrix(void *obj) {
     return ((s32 *)obj)[0xC / 4];
 }
 
