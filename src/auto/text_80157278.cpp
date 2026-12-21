@@ -3195,8 +3195,8 @@ struct ArrayTracker {
         (*(BonusDisplay**)((u8*)arg0+0x248))->printCount((s32)BONUS_TEXT_FMT,tracker->getCount());
 }
 #pragma pop
-/* Trivial constant accessor in the bonus scoring code: returns the fixed value 7
- * (a bonus category/type identifier; it takes no arguments). */
+/* Trivial constant stub in the bonus scoring code: returns the fixed value 7
+ * (a bonus category/type identifier); takes no arguments and has no C callers. */
 extern "C" s32 alwaysReturnsSevenStub(void) { return 7; }
 
 extern "C" s32 lbl_8055A05C[];
