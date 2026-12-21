@@ -350,7 +350,7 @@ extern "C" void setContestFriendlyName(void *__restrict selection) {
 /* Getter, vtable slot 8 of the effect vtable effectSlotVtable: the int at +0x34, the
  * value findEffectThresholdIndex matches against the effect's five thresholds at +0x14 when
  * the valid flag at +0x38 is set. */
-int fn_8027D850(void *effect) {
+int getEffectMatchValue(void *effect) {
     return *(int *)((char *)effect + 0x34);
 }
 typedef int (*Fn8027D858)(void *, int);
