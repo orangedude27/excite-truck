@@ -99,9 +99,8 @@ void loadPopupResources(int popupId) {
         break;
     }
 }
-/* Empty stub / no-op placeholder. */
-void destroyPopupRow(void) {
-
+/* Per-row popup teardown hook (row index unused); no work in this build. */
+void destroyPopupRow(unsigned int rowIndex) {
 }
 
 #pragma cplusplus off
