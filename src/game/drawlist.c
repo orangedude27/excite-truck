@@ -999,7 +999,7 @@ void *DrawList_saveProjection(void *out) {
 /* Effective view/projection angle recomputed by setCameraProjection. */
 #define sViewAngle lbl_8055FC4C
 /* Return the current effective view/projection angle maintained by setCameraProjection. */
-float fn_802C973C(void) { return sViewAngle; }
+float getViewAngle(void) { return sViewAngle; }
 
 /* Raw field-of-view input last applied through setCameraProjection. */
 #define sFov lbl_8055FC40
