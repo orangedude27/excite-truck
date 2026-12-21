@@ -688,7 +688,7 @@ extern "C" s32 soundArchiveReadStrmSoundInfo(void *archive) {
 }
 
 M2C_UNK ReadWaveSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive13WaveSoundInfo(s32);
-extern "C" s32 soundArchiveReadWaveSoundInfo(void *archive) {
+/* Read a WaveSoundInfo through this archive's file reader (reader pointer at archive +0x4). */ extern "C" s32 soundArchiveReadWaveSoundInfo(void *archive) {
     /* Read wave sound info from this archive's file reader. */
     return ReadWaveSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive13WaveSoundInfo(*(s32*)((u8*)archive + 4));
 }
