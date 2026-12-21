@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* No-op startup hook: a placeholder in the subsystem initialization list. */
-void noopStartupInitHook(void) {
+/* No-op placeholder in the main startup initialization list. */ void noopStartupInitHook(void) {
 
 }
 
