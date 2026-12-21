@@ -82,7 +82,7 @@ int fn_8027AA48(void); /* extern */
 void hideActiveWindowGroup(s32); /* extern */
 extern char lbl_80341430[16];
 extern char lbl_8034143C[16];
-s32 settingsAdjustDefaultCallback(void) {
+/* Default callback for settings-adjust menu rows with no handler: reports 0 (event not handled). */ s32 settingsAdjustDefaultCallback(void) {
     /* Default callback registered in the runSettingsAdjustMenu table: a no-op that always reports 0 (event not handled). */
     return 0;
 }
