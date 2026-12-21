@@ -114,7 +114,7 @@ void fn_802E7738(void) {
 }
 
 /* Null manager's unloadBankEx slot (+0x14): nothing to unload. */
-void fn_802E773C(void) {
+void nullStrmBankUnloadEx(void) {
 }
 
 /* Null manager's method18 slot (+0x18): do nothing. */
