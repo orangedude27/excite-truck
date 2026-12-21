@@ -1324,83 +1324,86 @@ s32 mrModelNeedsSubKeys(void *model) {
 
 extern const char lbl_8034B378[];
 extern const char lbl_8034B3A4[];
-int mrModelCreateInstance(int arg0in, int arg1in, int arg2in, int arg3in) {
-    int count = gModelInstances[0];
-    char *scan = (char *)(unsigned long)gModelInstances[2];
-    int arg0;
-    int arg2;
-    char *found;
-    char *empty;
+/* Create the model instance that draws modelResource at variantIdx, or take a
+ * new reference to the one already there, and return its id.  A new instance
+ * fills the first empty slot (or extends gModelInstances), records the resource
+ * and its SPHL chunk, and registers the texture of every element in every group
+ * for the instance's node slot. */
+int mrModelCreateInstance(int modelPath, int modelResource, int variantIdx, int createFlags) {
+    int instanceCount = gModelInstances[0];
+    char *cursor = (char *)(unsigned long)gModelInstances[2];
+    int groupOffset;
+    int elementOffset;
+    char *instance;
+    char *freeSlot;
     int i;
 
-    arg0 = arg0in;
-    arg2 = arg2in;
-    found = 0;
-    empty = 0;
+    instance = 0;
+    freeSlot = 0;
 
-    for (i = 0; i < count; i++) {
-        if (*(int *)scan > 0) {
-            if (*(int *)(scan + 8) == arg2) {
-                if ((u32)*(int *)(scan + 4) == (u32)arg1in) {
-                    found = scan;
+    for (i = 0; i < instanceCount; i++) {
+        if (*(int *)cursor > 0) {
+            if (*(int *)(cursor + 8) == variantIdx) {
+                if ((u32)*(int *)(cursor + 4) == (u32)modelResource) {
+                    instance = cursor;
                     break;
                 }
             }
         } else {
-            empty = scan;
+            freeSlot = cursor;
         }
-        scan += 0x10;
+        cursor += 0x10;
     }
 
-    if (found == 0) {
-        if (empty == 0) {
-            int *context = gModelInstances;
-            if (count < context[1]) {
-                empty = (char *)(unsigned long)context[2] + gModelInstances[0]++ * 0x10;
+    if (instance == 0) {
+        if (freeSlot == 0) {
+            int *table = gModelInstances;
+            if (instanceCount < table[1]) {
+                freeSlot = (char *)(unsigned long)table[2] + gModelInstances[0]++ * 0x10;
             } else {
-                empty = 0;
+                freeSlot = 0;
             }
-            if (empty == 0) {
+            if (freeSlot == 0) {
                 Abend_Panic(lbl_8034B378);
             }
         }
 
-        *(int *)empty = 0;
-        *(int *)(empty + 4) = arg1in;
-        *(int *)(empty + 8) = arg2;
-        *(int *)(empty + 0xC) = getModelSPHLChunkPointer((void *)(unsigned long)arg1in);
+        *(int *)freeSlot = 0;
+        *(int *)(freeSlot + 4) = modelResource;
+        *(int *)(freeSlot + 8) = variantIdx;
+        *(int *)(freeSlot + 0xC) = getModelSPHLChunkPointer((void *)(unsigned long)modelResource);
         {
-            int limit = *(int *)((char *)(unsigned long)arg1in + 0x18);
-            if (arg2 >= limit) {
-                Abend_Panic(lbl_8034B3A4, arg2, limit, arg0);
+            int maxVariant = *(int *)((char *)(unsigned long)modelResource + 0x18);
+            if (variantIdx >= maxVariant) {
+                Abend_Panic(lbl_8034B3A4, variantIdx, maxVariant, modelPath);
             }
         }
 
         {
-            register int temp = mrModelNeedsSubKeys((void *)(unsigned long)arg1in);
+            register int needSubKeys = mrModelNeedsSubKeys((void *)(unsigned long)modelResource);
             register int outer = 0;
-            arg0 = 0;
-            for (; outer < *(int *)((char *)(unsigned long)arg1in + 8); arg0 += 4, outer++) {
-                void **list = *(void ***)((char *)(unsigned long)arg1in + 0xC);
-                char *sub = *(char **)((char *)list + arg0);
+            groupOffset = 0;
+            for (; outer < *(int *)((char *)(unsigned long)modelResource + 8); groupOffset += 4, outer++) {
+                void **groupTable = *(void ***)((char *)(unsigned long)modelResource + 0xC);
+                char *group = *(char **)((char *)groupTable + groupOffset);
                 register int inner = 0;
-                arg2 = 0;
-                for (; inner < *(int *)sub; arg2 += 4, inner++) {
-                    void **items = *(void ***)(sub + 4);
-                    void *item = *(void **)((char *)items + arg2);
-                    if (*(u32 *)item == 7) {
-                        MRModel_LinkTextureNode((int *)item, *(int *)(empty + 8), *(int *)items);
+                elementOffset = 0;
+                for (; inner < *(int *)group; elementOffset += 4, inner++) {
+                    void **elements = *(void ***)(group + 4);
+                    void *element = *(void **)((char *)elements + elementOffset);
+                    if (*(u32 *)element == 7) {
+                        MRModel_LinkTextureNode((int *)element, *(int *)(freeSlot + 8), *(int *)elements);
                     } else {
-                        registerItemTexture(item, *(int *)(empty + 8), temp, arg3in);
+                        registerItemTexture(element, *(int *)(freeSlot + 8), needSubKeys, createFlags);
                     }
                 }
             }
         }
-        found = empty;
+        instance = freeSlot;
     }
 
-    (*(int *)found)++;
-    return (int)(found - (char *)(unsigned long)gModelInstances[2]) / 0x10;
+    (*(int *)instance)++;
+    return (int)(instance - (char *)(unsigned long)gModelInstances[2]) / 0x10;
 }
 
 #pragma push
