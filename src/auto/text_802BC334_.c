@@ -959,7 +959,7 @@ void fn_802BD69C(void *arg0, int arg1)
 #pragma pop
 
 // Relocation fixup helper: add a delta to a stored pointer/value and return the adjusted result.
-int relocateFrameListOffset(int base, int delta) { return base + delta; }
+/* Relocate a frame-list offset: add the block's load base so a stored relative offset becomes a real pointer. */ int relocateFrameListOffset(int storedOffset, int loadBase) { return storedOffset + loadBase; }
 
 __declspec(section ".data") extern int lbl_8034AC48;
 #pragma scheduling invalid_target
