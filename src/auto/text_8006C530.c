@@ -3857,7 +3857,7 @@ UINT8 GKI_create_pool(UINT16 size, UINT16 count, UINT8 permission, void *p_mem_p
 }
 #pragma use_lmw_stmw reset
 extern void gkiExceptionHandler();
-extern void fn_8006EC20();
+extern void gkiPoolFree();
 extern char lbl_80314240[];
 static void gki_remove_pool_from_list_del(UINT8 pool_id) {
     tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)lbl_803946C0 + 0x54);
@@ -3891,7 +3891,7 @@ void GKI_delete_pool(UINT8 pool_id) {
     free_queue->max_cnt = 0;
     free_queue->p_first = NULL;
     free_queue->p_last = NULL;
-    fn_8006EC20(p_cb->pool_start[pool_id]);
+    gkiPoolFree(p_cb->pool_start[pool_id]);
     p_cb->pool_start[pool_id] = NULL;
     p_cb->pool_end[pool_id] = NULL;
     p_cb->pool_size[pool_id] = 0;
@@ -4276,7 +4276,7 @@ s32 gkiOsMalloc(void) {
 }
 
 extern void appMemFree(s32);
-void fn_8006EC20(void) {
+void gkiPoolFree(void) {
     /* GKI pool-memory free: release the pool block passed in r3 via App_MEMfree, which logs and calls the WUD freeFunc hook. */
 #define app_mem_free appMemFree
     ((void (*)(void))app_mem_free)();

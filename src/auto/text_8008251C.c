@@ -1543,7 +1543,7 @@ extern s32 gkiOsMalloc(void);
 
 #pragma use_lmw_stmw reset
 extern void gkiExceptionHandler();
-extern void fn_8006EC20();
+extern void gkiPoolFree();
 extern char lbl_80314240[];
 static void gki_remove_pool_from_list_del(UINT8 pool_id) {
     tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)lbl_803946C0 + 0x54);
@@ -1594,7 +1594,7 @@ extern s32 gkiOsMalloc(void);
 
 
 extern void appMemFree(s32);
-extern void fn_8006EC20(void);
+extern void gkiPoolFree(void);
 
 
 __declspec(section ".sdata") extern u8 lbl_80560CF8[];
