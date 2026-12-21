@@ -1438,7 +1438,7 @@ extern void mrModelNoopGroupHook(void);
 
 /* Thunk: release the model instance with the given id by forwarding to
  * MRModel_ReleaseInstance, which drops its refcount and frees its display nodes at zero. */
-void releaseModelInstance(int modelId) {
+/* Release the model instance with the given id: forwards to MRModel_ReleaseInstance, which drops the refcount and frees its display nodes at zero. */ void releaseModelInstance(int modelId) {
     MRModel_ReleaseInstance(modelId);
 }
 
