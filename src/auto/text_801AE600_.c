@@ -716,7 +716,7 @@ extern void markRaceResultsWithActiveCar(void);
 extern void fn_801AFAB0(void);
 extern void fn_801AFAB4(void);
 extern void fn_801AFAB8(void);
-extern int fn_80137C4C(void);
+extern int getSelectedLeague(void);
 extern int compareRaceResultsByPlacing(const void *, const void *);
 extern int compareRaceResultsByScore(const void *, const void *);
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
@@ -781,7 +781,7 @@ void fn_801AF6FC(void)
 
   }
   fn_801AEBD0();
-  assignRaceResultPoints((int) fn_80137C4C());
+  assignRaceResultPoints((int) getSelectedLeague());
   if (notTwo == 0)
   {
     ((void (*)(int, int, int)) fn_801AFAB8)(gRecordMgr, gRaceResultTable[0], gRaceResultTable[1]);
