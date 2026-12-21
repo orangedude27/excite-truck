@@ -248,7 +248,7 @@ void beginRaceScene(long sceneData) {
     extern void releaseDifficultyInfo(void);
     extern void fn_801EF184(void);
     extern void fn_801EA318(void);
-    extern void fn_801EA1DC(void);
+    extern void clearPendingGroundEntriesThunk(void);
     extern void closeResourceTable(void);
     extern void shutdownTuneDashGui(void);
     extern void fn_802E3D00(void);
@@ -323,7 +323,7 @@ void beginRaceScene(long sceneData) {
     updateProgressMessage(strings + MSG_PHYSICS_END, PHYSICS_END_TARGET);
     fn_801EF184();
     fn_801EA318();
-    fn_801EA1DC();
+    clearPendingGroundEntriesThunk();
     { int notReady = 0; worldReady = (char)notReady; }
     closeResourceTable();
     shutdownTuneDashGui();
