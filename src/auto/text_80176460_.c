@@ -788,7 +788,7 @@ done:
 }
 
 /* Empty stub. */
-void noopPhysicsStub(void) {
+/* Empty stub in the physics module; body is a single blr and nothing calls it. */ void noopPhysicsStub(void) {
 
 }
 
