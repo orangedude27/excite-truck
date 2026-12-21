@@ -59,7 +59,7 @@ typedef struct AchCounterValues {
 
 typedef struct AchEntry {
     char name[ACH_NAME_SIZE]; /* object name; empty when the entry is free */
-    s32 value[2];             /* the two statistics fn_8001FAC8 sums up */
+    s32 value[2];             /* the two statistics getAchievementStatTotal sums up */
 } AchEntry;                   /* == ACH_ENTRY_SIZE */
 
 extern SrcCoef sSrcCoefTable[8];
@@ -205,7 +205,7 @@ void finalizeAchievementsThunk(void) {
 }
 
 int fn_8001EFC0(s32 counter, const char *name) {
-#define QueryAchievementTotal fn_8001FAC8
+#define QueryAchievementTotal getAchievementStatTotal
     /* Tail-call alias: return the named achievement's summed statistic value for the given value slot. */
     return QueryAchievementTotal(counter, name);
 #undef QueryAchievementTotal
@@ -654,7 +654,7 @@ extern void *resolveRecordName(const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-int fn_8001FAC8(int arg0, const char *arg1) {
+int getAchievementStatTotal(int arg0, const char *arg1) {
     char *name;
     register int total;
     int offset;
