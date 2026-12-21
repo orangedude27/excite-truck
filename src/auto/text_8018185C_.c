@@ -3056,7 +3056,7 @@ f32 getZeroFloatParam(void) {
 }
 
 /* Empty stub (no operation). */
-void fn_8018AF00(void) {
+void noopCarPreUpdateHook(void) {
 
 }
 

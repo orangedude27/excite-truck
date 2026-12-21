@@ -12,7 +12,7 @@ typedef struct D_801A520C {
 void fn_8018B0D8(void *, int, int, int *, int *, float);
 int fn_8018BA54();
 void fn_80189CB4(void);
-void fn_8018AF00(void);
+void noopCarPreUpdateHook(void);
 void syncCarStateEntry(void);
 void resetCarToSavedPose(void);
 extern float lbl_805623C8, lbl_805623EC, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
@@ -715,10 +715,10 @@ struct Dummy_801A5E98 {
 };
 #pragma cplusplus on
 extern "C" void preUpdateAndUpdateDriver(void *car) {
-    /* Run the shared pre-update hook (fn_8018AF00, an empty stub), then
+    /* Run the shared pre-update hook (noopCarPreUpdateHook, an empty stub), then
        forward virtual slot 14 to the driver subobject bound at +0x270C
        by constructLocalCar. */
-    fn_8018AF00();
+    noopCarPreUpdateHook();
     ((Dummy_801A5E98 *)*(void **)((char *)car + 0x270C))->h14();
 }
 #pragma cplusplus off
