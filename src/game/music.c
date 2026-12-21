@@ -15,7 +15,7 @@ void stopMusic(void) {
 #pragma dont_inline off
 
 /* Return the global music-play enabled flag (set by startMusic, cleared by stopMusic). */
-char getMusicPlayFlag(void) {
+/* Return the global music-play enabled flag (set by startMusic, cleared by stopMusic). */ char getMusicPlayFlag(void) {
     return musicPlayFlag;
 }
 
