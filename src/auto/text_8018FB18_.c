@@ -84,7 +84,7 @@ extern double __fabs(double);
 void setHybridActiveDriver(int, int);
 int isIntroOver(void);
 extern s32 isReplayModeActive(void);
-extern void fn_801B6658(void);
+extern void noopHybridResetHook(void);
 extern f32 lbl_805620BC;
 extern char lbl_804349B0[];
 extern char lbl_80332F40[];
@@ -1209,7 +1209,7 @@ extern "C" void notifyChild(void *owner) {
     (*(VTable **)((s8 *)hybrid + 0xC))->f10();
     setHybridActiveDriver((int)hybrid, zero);
     setHybridActiveDriver((int)hybrid, getHybridInputDriver(hybrid));
-    fn_801B6658();
+    noopHybridResetHook();
     clearFlag = 0;
     f1 = 0.0f;
     f0 = 10.0f;

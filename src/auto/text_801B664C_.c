@@ -16,7 +16,7 @@ void fn_801B6650(void) {}
 /* No-op teardown hook; called by destroyHybrid only when the hybrid feature is enabled (dead in this build). */ void noopHybridTeardownHook(void) {}
 
 /* No operation. */
-void fn_801B6658(void) {}
+void noopHybridResetHook(void) {}
 
 /* No operation. */
 void fn_801B665C(void) {}
