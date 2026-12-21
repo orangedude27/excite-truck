@@ -2358,7 +2358,7 @@ extern float __fabsf(float);
     updateDriverImpactTimer(driver);
 }
 #pragma dont_inline reset
-void fn_80196414(void *arg0) {
+void selectAIDriverTarget(void *arg0) {
     /* Tail-call wrapper for fn_80196DC4. */
     fn_80196DC4(arg0);
 }
@@ -2640,7 +2640,7 @@ extern "C" void fn_8019684C(void) {
     for (i = 0; i < active.count; i++) ((void (*)(void *))restartAiDriverCallback)(active.entry[i]);
     for (i = 0; i < inactive.count; i++) deactivateAIDriver(inactive.entry[i]);
     for (i = 0; i < active.count; i++) updateActiveAIDriver(active.entry[i]);
-    for (i = 0; i < active.count; i++) fn_80196414(active.entry[i]);
+    for (i = 0; i < active.count; i++) selectAIDriverTarget(active.entry[i]);
     for (i = 0; i < active.count; i++) maybeUpdateDriverSteeringDirection(active.entry[i]);
     for (i = 0; i < active.count; i++) dispatchAIDriverState(active.entry[i]);
     for (i = 0; i < active.count; i++) easeAIDriverBlendValue(active.entry[i]);
