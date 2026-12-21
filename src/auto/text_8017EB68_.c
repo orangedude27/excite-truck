@@ -2093,7 +2093,8 @@ int isThrottleActive(void *driver) {
     return isActive;
 }
 
-/* Return the audio driver's flag344 control byte at offset 0x344. */
+/* Return the driver interface's analog-steering flag (offset 0x344, controller status bit 0x10):
+   when set, steering always uses the analog response curve instead of the digital path. */
 unsigned char getAnalogSteeringFlag(void *object) { return ((struct Di718 *)object)->flag344; }
 extern int isPhysicsReady(void);
 extern int isReplayMode(void);
