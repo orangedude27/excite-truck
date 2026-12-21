@@ -146,10 +146,10 @@ void fn_801ADB24(void *subObject) {
     fn_801ADA8C((void **)((u8 *)subObject - 0x23C));
 }
 
-extern void fn_801ADA94(void **);
+extern void getObstaclePositionPtr(void **);
 /* Returns a pointer to the owning object's position/origin vector at +0x60; the owner is recovered from an embedded sub-object pointer by subtracting 0x23C. */
 void fn_801ADB2C(void *subObject) {
-    fn_801ADA94((void **)((u8 *)subObject - 0x23C));
+    getObstaclePositionPtr((void **)((u8 *)subObject - 0x23C));
 }
 
 extern void setDynoAttrUnknown(void **);

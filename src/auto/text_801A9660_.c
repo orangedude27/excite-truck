@@ -2297,7 +2297,7 @@ extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *
 long fn_801ADA8C(long base) { return base + 0x118; }
 
 /* Return the address of the embedded field at offset 0x60 of base. */
-long fn_801ADA94(long base) { return base + 0x60; }
+long getObstaclePositionPtr(long base) { return base + 0x60; }
 
 extern float sCurrentGameTime;
 typedef void (*Fn801ADA9C)(void *, void *, void *);
