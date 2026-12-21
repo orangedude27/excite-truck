@@ -4,10 +4,8 @@
 extern char sTextUnitDtorRecord[8]; /* tag byte + next link */
 extern void fn_8000D838(void *queue);
 void registerTextUnitDtorRecord(void) {
-#define gStaticObject sTextUnitDtorRecord
-    /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
-    fn_8000D838(gStaticObject);
-#undef gStaticObject
+    /* .ctors startup thunk: tag this unit's destructor record and push it on the global static-destructor chain. */
+    fn_8000D838(sTextUnitDtorRecord);
 }
 
 #pragma force_active on
