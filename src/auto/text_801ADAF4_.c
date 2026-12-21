@@ -104,8 +104,8 @@ static inline void xf(f32 *out, f32 *in, u8 *m) {
 extern void deactivateObstacle(void **);
 /* Calls deactivateObstacle on the owning object, recovered from an embedded sub-object pointer by subtracting 0x23C;
  * deactivateObstacle invokes the virtual d2() method and clears the owner's active flag (+0x220). */
-void deactivateObstacleThunk(void *subObject) {
-    deactivateObstacle((void **)((u8 *)subObject - 0x23C));
+/* Recover the obstacle owner from its embedded sub-object pointer (-0x23C) and deactivate it. */ void deactivateObstacleThunk(void *embeddedSubObject) {
+    deactivateObstacle((void **)((u8 *)embeddedSubObject - 0x23C));
 }
 
 extern void setObstacleTransformAndActivate(void **);
