@@ -132,7 +132,7 @@ void fn_8026311C(void) {
     extern s32 Abend_Panic(void *, ...);
     extern void writeMemCardSaveImage(void);
     extern void centerControllerSteering(s32);
-    extern s32 fn_802E8D84(void);
+    extern s32 nandDeviceIsPresent(void);
     extern const u8 lbl_802FA6E8[];
     extern const u8 lbl_80345FD0[];
     extern const u8 lbl_803460B4[];
@@ -310,7 +310,7 @@ void fn_8026311C(void) {
             v30 += 0x30;
             v29b += 0x34;
         } while (k < 2);
-        if (fn_802E8D84() != 0) {
+        if (nandDeviceIsPresent() != 0) {
             writeMemCardSaveImage();
         }
         i = 0;

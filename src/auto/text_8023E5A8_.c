@@ -14,7 +14,7 @@ extern u8 gTimedActionComplete;
 extern s32 gTickCallback;
 extern u8 gNandWasIdle;
 extern void *gTimedActionTarget;
-extern s32 fn_802E8D84(void);
+extern s32 nandDeviceIsPresent(void);
 extern u8 lbl_80341CC8[];
 extern u8 gMemoryUiGroupFlags[3];
 extern s32 gMemoryUiTimeoutMs;
@@ -877,7 +877,7 @@ extern "C" int updateTimedAction(void) {
 #pragma cplusplus off
 /* If NAND is busy/unavailable, sets -2 and returns 1; otherwise returns 0. */
 /* NAND busy check: store -2 in *outStatus and return 1 when the NAND availability check reports busy/unavailable, else return 0. */ int checkNandBusy(int *outStatus) {
-    if (fn_802E8D84() != 0) {
+    if (nandDeviceIsPresent() != 0) {
         *outStatus = -2;
         return 1;
     }
@@ -887,11 +887,11 @@ extern "C" int updateTimedAction(void) {
 /* Calls optional hook, tracks NAND availability, and returns whether NAND became unavailable (-2 result). */
 /* Runs the optional tick callback, then tracks NAND state: when the device is idle it records that and returns 0, and if it turns busy after having been idle it stores -2 in outStatus and returns 1. */ int updateNandBusyState(int *outStatus) {
     if (gTickCallback != 0) ((void (*)(void))gTickCallback)();
-    if (fn_802E8D84() == 0) {
+    if (nandDeviceIsPresent() == 0) {
         gNandWasIdle = 1;
         return 0;
     }
-    if (gNandWasIdle != 0 && fn_802E8D84() != 0) {
+    if (gNandWasIdle != 0 && nandDeviceIsPresent() != 0) {
         *outStatus = -2;
         return 1;
     }
@@ -915,4 +915,4 @@ extern u8 gTimedActionComplete;
 extern s32 gTickCallback;
 extern u8 gNandWasIdle;
 extern void *gTimedActionTarget;
-extern s32 fn_802E8D84(void);
+extern s32 nandDeviceIsPresent(void);

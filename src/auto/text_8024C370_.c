@@ -9,7 +9,7 @@ extern int selectIdentSlot(int);
 extern void clearIdentSlots(void);
 extern char *getIdentName(int); /* per-slot display name, 0x12 bytes */
 extern void nameCurrentIdentSlot(void *);
-extern int fn_802E8D84(void);
+extern int nandDeviceIsPresent(void);
 extern void saveGameNow(void);
 void releaseFontBlock(void *);
 void fn_80128668(void *);
@@ -658,7 +658,7 @@ void createNewProfile(void) {
         selectIdentSlot(slot);
         clearIdentSlots();
         nameCurrentIdentSlot(getIdentName(slot));
-        if (fn_802E8D84() != 0)
+        if (nandDeviceIsPresent() != 0)
             saveGameNow();
     }
 }

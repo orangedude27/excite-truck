@@ -367,7 +367,7 @@ void fn_80239F74(void) {
     extern void setFloatOption(s32, void *, f32);
     extern void setIntOption(s32, void *, s32);
     extern s32 validatePlayerGroupSlot(s32), hasTrackMusicSongs(void), trackMusicSetSlotStates(s32);
-    extern s32 fn_802E8D84(void), writeMemCardSaveImage(void);
+    extern s32 nandDeviceIsPresent(void), writeMemCardSaveImage(void);
     extern s32 clearEventPathGroups(void), clearIdentSlots(void), initPlayerGroupEventEntries(void);
     extern s32 fn_8026311C(void), startCredits(s32, s32, s32);
     extern s32 freeNewArrayBlock(s32), releaseFontBlock(s32);
@@ -549,7 +549,7 @@ void fn_80239F74(void) {
             setIntOption(t + 0xc, base + 0x1E8, p[8]);
             if (hasTrackMusicSongs() != 0) {
                 trackMusicSetSlotStates(p[6]);
-                if (fn_802E8D84() != 0) writeMemCardSaveImage();
+                if (nandDeviceIsPresent() != 0) writeMemCardSaveImage();
             }
             flag = 0;
             sEraseDataWidget = 0;

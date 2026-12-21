@@ -159,7 +159,7 @@ extern "C" void *operatorNew(s32, void *);
 extern "C" void *ArtSetGet(void *);
 extern "C" void *loadFontTexture(void *);
 extern "C" void *createSoundObject(void *, s32);
-extern "C" s32 fn_802E8D84(void);
+extern "C" s32 nandDeviceIsPresent(void);
 extern "C" void saveGameNow(void);
 extern void *memset(void *, int, unsigned int);
 #pragma cplusplus reset
@@ -383,7 +383,7 @@ outerCheck:
         ok = 1;
     }
 checkRefresh:
-    if (fn_802E8D84() != 0) saveGameNow();
+    if (nandDeviceIsPresent() != 0) saveGameNow();
     if (wasReady == 0 && ok != 0) lbl_8055F3E8 = 1;
 }
 void setSelectorGroupDimFlag(void *widget) {
