@@ -90,7 +90,7 @@ typedef struct {
 /* Empty per-element constructor callback for the 200-record, 0x60-byte pool at
    gRegionGroups+0x70, registered through fn_8002F53C by fn_802739B8; the records
    need no initialization, so this does nothing. */
-void fn_80273B48(void) {
+void initCameraDefRecord(void) {
 }
 
 #pragma scheduling invalid_target
