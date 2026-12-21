@@ -1471,9 +1471,9 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Set whether the UI car model is drawn tinted and scaled to the level's colour. */
-void setUiCarModelTinted(void *arg0, s8 tinted) {
-    typedef struct { char pad[0x118]; s8 tinted; } CarUIModelRec;
-    ((CarUIModelRec *)arg0)->tinted = tinted;
+void setUiCarModelTinted(void *model, s8 tintedFlag) {
+    typedef struct { char pad[0x118]; s8 tinted; } CarUIModelTintedField;
+    ((CarUIModelTintedField *)model)->tinted = tintedFlag;
 }
 
 __declspec(section ".sdata") extern char sEmptyString[];
