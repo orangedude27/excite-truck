@@ -2033,7 +2033,7 @@ extern f64 sin(f32, f32, f32);
 extern M2C_UNK fn_8002EFB4(f32, f64);
 extern s32 getGlobalModeFlagPrevFrame(void);
 extern s32 getMenuHoldsGamePrevFrame(void);
-extern void fn_8018ADC4(void *, f32);
+extern void setTruckFloat25E8(void *, f32);
 extern void setTruckFloat25EC(void *);
 extern void setCarGearDir(void *, s32);
 extern void resetCarGearDir(void *);
@@ -2393,7 +2393,7 @@ void fn_80191AB4(void *arg0) {
     temp_r3_22 = (*(void ***)((char *)(arg0) + 0x38));
     temp_f0_5 = gConstFloatOne - (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x1C))((*(void ***)((char *)(arg0) + 0x38)));
     if (var_f24 <= temp_f0_5) var_f24 = temp_f0_5;
-    fn_8018ADC4((*(void **)((char *)(arg0) + 0x34)), var_f24);
+    setTruckFloat25E8((*(void **)((char *)(arg0) + 0x34)), var_f24);
     if (((s32) lbl_8055E52B != 0) && (temp_r3_23 = (*(void ***)((char *)(arg0) + 0x38)), (((*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x3C))((*(void ***)((char *)(arg0) + 0x38))) == 0) == 0))) {
         0;
         if (((s32) lbl_8055E52C == 0) && (((s32) lbl_8055E52B != 0) || ((s32) (((u32) 0 >> 0x1DU) & 1) != 0))) {

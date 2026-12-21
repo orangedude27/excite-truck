@@ -266,7 +266,7 @@ extern int fn_801A6724(void *);
 extern void setTruckFloat25DC(void *, float);
 extern void setTruckSteeringField25E0(void *, float);
 extern void setTruckBrakeValue(void *, float);
-extern void fn_8018ADC4(void *, float);
+extern void setTruckFloat25E8(void *, float);
 extern void setTruckFloat25EC(void *, float);
 extern void setCarGearDir(void *, int);
 extern void fn_80136EA4(int, int);
@@ -336,7 +336,7 @@ extern int defaultProxer;
         *(float *)(camera + 0x12C) = zeroFloat;
         setTruckBrakeValue(self, zeroFloat);
         setTruckSteeringField25E0(self, sZeroConst);
-        fn_8018ADC4(self, sZeroConst);
+        setTruckFloat25E8(self, sZeroConst);
         (*(Fn801A67C4Vt **)(camera + 0x2774))->d7();
         fn_801BE168(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
     }
@@ -345,7 +345,7 @@ extern int defaultProxer;
         setTruckFloat25EC(self, sZeroConst);
         if (*(int *)(*(char **)(camera + 0x2700) + 0x15) != -1)
             setCarGearDir(self, *(int *)(*(char **)(camera + 0x2700) + 0x15));
-        fn_8018ADC4(self, sZeroConst);
+        setTruckFloat25E8(self, sZeroConst);
         setTruckBrakeValue(self, *(float *)(*(char **)(camera + 0x2700) + 0x9));
         setTruckSteeringField25E0(self, *(float *)(*(char **)(camera + 0x2700) + 0x11));
         fn_80136EA4(defaultProxer, *(int *)(camera + 0x1EC));

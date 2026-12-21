@@ -2663,7 +2663,7 @@ extern float lbl_80562160, lbl_805621A4, lbl_80562258, lbl_8056225C;
 extern float lbl_80562250[2];
 extern void applyForceAtPoint(void *, float *, void *, float);
 extern void setCarGearDir(void *, int);
-extern void fn_8018ADC4(int, float);
+extern void setTruckFloat25E8(int, float);
 void fn_80196AA0(void *arg0)
 {
   float *limits = lbl_80562250;
@@ -2738,14 +2738,14 @@ void fn_80196AA0(void *arg0)
     setTruckSteerValue(*((void **) (((char *) arg0) + 0x294)), value);
     setCarGearDir(*((void **) (((char *) arg0) + 0x294)), -1);
     setTruckBrakeValue(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
-    fn_8018ADC4(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
+    setTruckFloat25E8(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
     if (((float) __fabs(*((float *) (((char *) arg0) + 0x270)))) < lbl_80562160)
     {
       setTruckSteeringField25E0(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
     }
     if ((*((float *) (((char *) arg0) + 0x270))) < lbl_80562160)
     {
-      fn_8018ADC4(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
+      setTruckFloat25E8(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
       {
         void *object = *((void **) (((char *) arg0) + 0x294));
         float factor = lbl_8056225C;
@@ -3997,7 +3997,7 @@ void fn_80198530(AIDriver *o)
   {
     setCarGearDir(o->vehicle, gearDir);
   }
-  fn_8018ADC4((int) o->vehicle, 1.0f);
+  setTruckFloat25E8((int) o->vehicle, 1.0f);
   if (gearDir == (-1))
   {
     if ((o->vehicle->wheelContactCount >= 3) && (o->vehicle->metric25D4 < lbl_805622B4))
