@@ -2527,7 +2527,7 @@ extern "C" void fn_80251D7C(void *arg0) {
         virtual void t20(); virtual void t21();
         virtual void fill(s32, void *, void *);
     };
-    extern void fn_80255920(void *, s32);
+    extern void setUiCarModelTinted(void *, s32);
     extern f32 getFrameDeltaTime(void);
     extern void showActiveWindowGroup(s32);
     extern s32 isUiCarObjectActive(void *);
@@ -2680,7 +2680,7 @@ copy6_body:
                 *dstF++ = tempF;
                 if ((s8)tempF != 0) goto copy6_cnt;
 copy6_end: ;
-                fn_80255920(M2C_FIELD(arg0, void *, 0x20), (M2C_FIELD(save31, u32, 0xA0) >> 2) & 1);
+                setUiCarModelTinted(M2C_FIELD(arg0, void *, 0x20), (M2C_FIELD(save31, u32, 0xA0) >> 2) & 1);
             }
             if (isUiCarObjectActive(M2C_FIELD(arg0, void *, 0x20)) != 0) {
                 if (M2C_FIELD(arg0, u8, 0x19C) == 0) {
