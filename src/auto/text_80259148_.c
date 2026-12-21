@@ -92,7 +92,7 @@ struct Loc_8025AA90 {
 
 #pragma push
 #pragma dont_inline on
-int isAchievementUnlockFeatureEnabled(void) { /* Achievement/menu predicate stub: always reports false, so callers take their default path. */ int isEnabled = 0; return isEnabled; }
+/* Disabled feature gate: always reports false, so the achievement-row bonus path stays off (row rank > 1 is the only way past). */ int isAchievementUnlockFeatureEnabled(void) { /* Achievement/menu predicate stub: always reports false, so callers take their default path. */ int isEnabled = 0; return isEnabled; }
 #pragma pop
 
 extern void *operatorNew(int, const char *);
