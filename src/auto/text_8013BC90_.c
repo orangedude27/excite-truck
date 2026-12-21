@@ -26,7 +26,7 @@ extern char *strchr(const char *, int);
 extern char *gameStrrchr(char *, int);
 extern void *operatorNew(int, const char *);
 extern void initLineBlocks(void *);
-extern void setDefaultLineParamsTail(void);
+extern void setDefaultLineParamsTail();
 extern const char lbl_8032C414[];
 
 /* The heap tag every LineInfo is allocated under. */
