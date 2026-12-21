@@ -178,7 +178,7 @@ extern "C" void pauseSoundManager(void) {
     ((struct SoundManagerFlags *)gSoundManager)->paused = 0;
 }
 
-extern "C" void setSoundGroupCount(long entryCount) {
+/* Set the number of scene sound-group table entries searched by Sound3D_setAuxGroup. */ extern "C" void setSoundGroupCount(long entryCount) {
     /* Set the number of scene sound-group table entries searched by Sound3D_setAuxGroup. */
     gSoundGroupCount = entryCount;
 }
