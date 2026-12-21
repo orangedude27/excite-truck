@@ -2712,7 +2712,7 @@ extern "C" void fn_80215500(void) {
 }
 
 /* Fixed value 4 returned by this class's no-argument virtual getter. */
-extern "C" s32 virtualQueryReturns4(void) {
+/* No-argument virtual getter returning the constant 4; owning class/vtable slot not identified in the image. */ extern "C" s32 virtualQueryReturns4(void) {
     return 4;
 }
 
