@@ -1628,7 +1628,7 @@ extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
 extern const char sUnknownMessageTypeMsg[];
 extern unsigned char *fourCCToString(long);
-/* Return the cached snapshot of the registered-record count (captured from getPlayerEntryCount at init), used as the race's record/player count. */
+/* Cached player/record count captured from getPlayerEntryCount at init; callers use it as the race's player count. */
 void* getRecordPlayerCount(void) {
     return sRecordPlayerCount;
 }
