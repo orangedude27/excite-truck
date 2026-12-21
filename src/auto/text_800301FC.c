@@ -1459,7 +1459,7 @@ void AXOutDspRequestCallback(void) {
 }
 
 extern u8 lbl_8035FBD0[];
-extern u8 lbl_802FFD60[];
+extern u8 sAXDspIramImage[];
 extern u16 lbl_80558DE0;
 extern u16 lbl_80558DE2;
 extern u16 lbl_80558DE4;
@@ -1490,7 +1490,7 @@ void AXOutDspTaskInit(void)
     void (*unk30)(void);
     void (*unk34)(void);
   } *task = (void *) AXDspTask;
-  register void **resource = (void **) lbl_802FFD60;
+  register void **resource = (void **) sAXDspIramImage;
   task->unk4 = 0;
   AXOutDspInitDone = 0;
   new_var = lbl_80558DE4;
