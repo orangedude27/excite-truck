@@ -2038,7 +2038,7 @@ s32 initDeitySlotAtIndex(s32 index, s32 metadata) {
 
 void* getDeitySlotCount(void) {
 #define deitySlotCount sDeitySlotCount
-    /* Return the number of deity slot indices held in the order table sDeitySlotOrderTable. */
+    /* Number of deity slot indices currently held in the order table sDeitySlotOrderTable. */
     return deitySlotCount;
 #undef deitySlotCount
 }
