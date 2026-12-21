@@ -1726,7 +1726,7 @@ void initObjectGridPool(void) {
 typedef signed char s8;
 /* Store value into the single-byte state/enable flag at offset +0xC of a
  * pooled object (road pieces, gems and list-node owners all use this byte). */
-void setPooledObjectFlag(void* object, s8 value) {
+/* Stores value into the state/enable flag byte at +0xC of a pooled object. */ void setPooledObjectFlag(void* object, s8 value) {
     ((s8*)object)[0xC] = value;
 }
 
