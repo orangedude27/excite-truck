@@ -40,14 +40,14 @@ int alwaysFalseDefaultCallback(void) { return 0; }
 
 void fn_8000ACA8(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACA8, fn_8000ACAC);
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACA8, noopDefaultCallbackFifth);
        does nothing in this build. */
     return;
 }
 
-void fn_8000ACAC(void) {
+void noopDefaultCallbackFifth(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACAC); does nothing here. */
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, noopDefaultCallbackFifth); does nothing here. */
     return;
 }
 
@@ -72,7 +72,7 @@ int handleTuneDashOrInput(int inputCode) {
 
 /* No-op callback stub: an empty default slot in this module's run of stub callbacks; does nothing in this build. */ void noopDefaultCallbackFourth(void) {
     /* No-op callback stub: an empty default slot in this module's run of stubs
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACAC, noopDefaultCallbackFourth);
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, noopDefaultCallbackFifth, noopDefaultCallbackFourth);
        does nothing in this build. */
 }
 
