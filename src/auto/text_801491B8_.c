@@ -5760,7 +5760,7 @@ void textEntryNoopSlot0x20(void) {
 }
 
 /* Empty no-op callback. */
-void fn_80156108(void) {
+void textEntryNoopSlot0x28(void) {
 
 }
 
