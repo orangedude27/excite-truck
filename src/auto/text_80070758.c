@@ -470,7 +470,7 @@ extern void stopProtocolTimer(void *, s32, void *);
 extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
-extern char lbl_80315700[];
+extern char btmWrongDevHandleStr[];
 extern u8 lbl_802EEB60[];
 extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
@@ -7637,7 +7637,7 @@ void BTA_HhGetAclQueueInfo(void) {
 
 void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
     u8 callback_data[0x20];
-    char *strings = lbl_80315700;
+    char *strings = btmWrongDevHandleStr;
     UINT16 callback_event = 0;
     u8 action;
     u8 new_state;
@@ -7778,12 +7778,12 @@ done:
     return TRUE;
 }
 
-extern char lbl_80315700[];
+extern char btmWrongDevHandleStr[];
 extern void *jumptable_803159A0[];
 /* Map a BTA HH API event code to its debug string name. */
 char *bta_hh_evt_code(u32 event) {
     u32 index = event - 0x1700;
-    char *evt_strings = lbl_80315700;
+    char *evt_strings = btmWrongDevHandleStr;
     switch (index) {
     case 0: return evt_strings + 0x108;
     case 1: return evt_strings + 0x120;
@@ -29999,7 +29999,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
 }
 #pragma pop
 extern u32 euartEnabled;
-extern char lbl_80315700[];
+extern char btmWrongDevHandleStr[];
 extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
 extern u8 lbl_803151D8[];

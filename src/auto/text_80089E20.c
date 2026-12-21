@@ -469,7 +469,7 @@ extern void stopProtocolTimer(void *, s32, void *);
 extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
-extern char lbl_80315700[];
+extern char btmWrongDevHandleStr[];
 extern u8 lbl_802EEB60[];
 extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
@@ -1891,7 +1891,7 @@ extern void bta_hh_disc_cmpl(void);
 extern void bta_hh_get_acl_q_info(void);
 extern UINT8 bta_hh_find_cb(BD_ADDR);
 
-extern char lbl_80315700[];
+extern char btmWrongDevHandleStr[];
 extern void *jumptable_803159A0[];
 
 #pragma push
@@ -4880,7 +4880,7 @@ extern s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks);
 #pragma scheduling on
 #pragma pop
 extern u32 euartEnabled;
-extern char lbl_80315700[];
+extern char btmWrongDevHandleStr[];
 extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
 extern u8 lbl_803151D8[];
