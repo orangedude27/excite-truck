@@ -3228,7 +3228,7 @@ void fn_801C855C(void)
 
 #pragma scheduling invalid_target
 /* Tail-call wrapper that forwards to drawOverlayTextUp3. */
-void drawOverlayTextUp3Alias(void) {
+/* Tail-call alias of drawOverlayTextUp3. */ void drawOverlayTextUp3Alias(void) {
     drawOverlayTextUp3();
 }
 
