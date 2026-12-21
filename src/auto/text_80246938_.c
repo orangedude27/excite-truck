@@ -673,7 +673,7 @@ s32 fn_80246AE8(void) {
 #pragma use_lmw_stmw off
 /* Run the attract/demo menu: play its music and movie, dispatch the chosen menu action, lazily resolve the missing-controller warning text, and loop until the menu asks to return. */ void runAttractMenu(void) {
 #define gMessages       lbl_80343270 /* this file's strings, "pop_warn.lyt" first */
-#define gDemoRunning    lbl_8055F260 /* isDemoRunning reports it */
+
 #define gMenuFlag       s_optionFlags /* bit 0: the menu owns the screens */
 #define gWarnLine1      lbl_80498980 /* the warning pop-up's two message entries */
 #define gWarnLine2      lbl_8049898C
