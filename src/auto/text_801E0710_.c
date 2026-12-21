@@ -806,7 +806,7 @@ void noopStub801E1684(void) {
     /* No-op placeholder (returns immediately). */
 }
 
-void noopBoostUnitStub2(void) {
+/* Empty no-op stub in the BoostMan unit; no callers found. */ void noopBoostUnitStub2(void) {
     /* Empty stub (returns immediately). */
 }
 
