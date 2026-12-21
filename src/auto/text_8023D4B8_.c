@@ -838,7 +838,7 @@ extern void setControlBindingEntryName();
 extern s32 getMaxControlBindingIndex(void);
         extern void setControlBindingEntryName(void *);
 /* Address helper: returns a pointer to the field at offset +0x14 of `record`. */
-s32 controlBindingField20Ptr(s32 record) {
+/* Returns a pointer to the field at offset +0x14 of the control-binding record (siblings step the +0x10 counter via cycleControlBindingEntry). */ s32 controlBindingField20Ptr(s32 record) {
     return record + 0x14;
 }
 
