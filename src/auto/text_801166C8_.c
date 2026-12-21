@@ -254,7 +254,7 @@ s32 ARCGetFileLength(ARCFileInfo* fileInfo) {
     return fileInfo->length;
 }
 
-/* Always reports success (nonzero); callers ignore the return value. */
+/* ARC stub: always reports success (nonzero); callers ignore the return value. */
 s32 ARCCloseFile(void) {
     return 1;
 }
