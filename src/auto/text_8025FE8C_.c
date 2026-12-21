@@ -1661,16 +1661,16 @@ extern "C" void fn_802621F0(void *arg0) { struct Dummy { virtual void m0() = 0; 
 #pragma cplusplus reset
 /* No-op handler stub, paired with fn_80262578 and the zero-returning
  * defaultCallbackReturnsZero; this build supplies no behaviour for it. */
-void fn_80262574(void) {
+void selectorNoopHandlerStub(void) {
 }
 
-/* No-op handler stub, paired with fn_80262574 and the zero-returning
+/* No-op handler stub, paired with selectorNoopHandlerStub and the zero-returning
  * defaultCallbackReturnsZero; this build supplies no behaviour for it. */
 void fn_80262578(void) {
 }
 
-/* Default value-returning callback stub (alongside the no-op handlers fn_80262574/fn_80262578): reports a zero result. */
-/* Default value-returning callback stub (alongside the no-op handlers fn_80262574/fn_80262578): reports a zero result. */ s32 defaultCallbackReturnsZero(void) {
+/* Default value-returning callback stub (alongside the no-op handlers selectorNoopHandlerStub/fn_80262578): reports a zero result. */
+/* Default value-returning callback stub (alongside the no-op handlers selectorNoopHandlerStub/fn_80262578): reports a zero result. */ s32 defaultCallbackReturnsZero(void) {
     return 0;
 }
 
