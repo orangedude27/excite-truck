@@ -1629,7 +1629,7 @@ extern "C" f32 getScaledRecordValue(Unk801577F0* player, s32 recordIndex) {
 /* Always-false predicate stub of the frame-driven player module, reached only
    through a callback table; the neighbouring isCarIdle is the one real test
    (car flag 0x2620 clear), this one answers "no" for every caller. */
-extern "C" s32 alwaysFalsePlayerModuleStub(void) { return 0; }
+/* Always-false predicate stub of the frame-driven player module, reached only through a callback table; returns 0 for every caller. */ extern "C" s32 alwaysFalsePlayerModuleStub(void) { return 0; }
 
 /* Set the frame-driven player's extra gain value (m274) and raise its enable flag byte at 0x272. */
 /* Set the frame-driven player's extra gain value (m274) and raise its enable flag byte at 0x272. */ extern "C" void setBonusGainValue(Unk801577F0 *player, f32 value) {
