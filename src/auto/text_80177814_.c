@@ -1,7 +1,7 @@
 #include <types.h>
 #include <string.h>
 #pragma ppc_psq_save off
-extern void *lbl_8055E430;
+extern void *sRecordPlayerCount;
 extern char lbl_8055E45D;
 extern char menuHoldsGamePrevFrame;
 extern int gameStateBlock;
@@ -1159,7 +1159,7 @@ void fn_80178DD4(int arg0)
     var_r28 += 4;
   }
   while (var_r26_1 < 4);
-  lbl_8055E430 = (void *) getPlayerEntryCount();
+  sRecordPlayerCount = (void *) getPlayerEntryCount();
   var_r31 = 0;
   gRotationSweepIndex = var_r31;
   PumpSystemTasks();
@@ -1235,7 +1235,7 @@ void fn_80178DD4(int arg0)
   initExtImpTabPool(0x200);
   raceStepCount = var_r31;
   value = 1;
-  version = (int) lbl_8055E430;
+  version = (int) sRecordPlayerCount;
   if (version > 1)
   {
     value = version;
@@ -1519,7 +1519,7 @@ extern "C" void fn_80179320(void)
   {
     i_2 = (int) base;
     offset = 0;
-    while (offset < ((int) lbl_8055E430))
+    while (offset < ((int) sRecordPlayerCount))
     {
       old = *((int *) i_2);
       cameraSetWantedSubject(old, offset);
@@ -1628,14 +1628,14 @@ void registerVehicleInObjectTable(void *vehicle, int objIndex) {
     return sRacerObjectTable[playerSlot];
 }
 
-extern void *lbl_8055E430;
+extern void *sRecordPlayerCount;
 extern char *findObjectProvider(long);
 extern long Abend_Panic(const char *, long, ...);
 extern const char sUnknownMessageTypeMsg[];
 extern unsigned char *fourCCToString(long);
 /* Return the cached snapshot of the registered-record count (captured from getPlayerEntryCount at init), used as the race's record/player count. */
 void* getRecordPlayerCount(void) {
-    return lbl_8055E430;
+    return sRecordPlayerCount;
 }
 
 /* Get the message data size for a message type; logs an error and returns -1 if unknown. */
