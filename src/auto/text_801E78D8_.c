@@ -768,8 +768,9 @@ void* GetRacerCount(void) {
 }
 
 extern void *sSceneEntryCount;
-/* Return sceneEntryCount (sSceneEntryCount), the registered-entry count snapshotted from getRecordEntryCount() at world start. */
-void* getSceneEntryCount(void) {
+/* Return sSceneEntryCount: the registered-entry count snapshotted from
+ * getRecordEntryCount() at world start. */
+void *getSceneEntryCount(void) {
     return sSceneEntryCount;
 }
 
