@@ -559,9 +559,9 @@ void *MRollStatLabel_deletingDestructor(void *thisLabel, s32 shouldFree) {
     return thisLabel;
 }
 
-void MRollContainer_setPlayMode(void *object, s32 value) {
+/* Store the play-mode flag (MRoll_SelectTrucks arg: 1 single, runMultiplayerLoop multi) in the panel's tail byte at +0x2E8; stat widgets read it when drawing. */ void MRollContainer_setPlayMode(void *panel, s32 mode) {
     /* Set the signed 8-bit field at offset 0x2E8 of a menu/UI object. */
-    *(signed char *)((char *)object + 0x2E8) = (signed char)value;
+    *(signed char *)((char *)panel + 0x2E8) = (signed char)mode;
 }
 
 /* Append `entryId` to the MRollMenuItem's entry list, then refresh every item's
