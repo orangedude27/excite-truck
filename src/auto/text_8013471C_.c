@@ -188,7 +188,7 @@ void fn_8013477C(void *arg0) {
 #pragma pop
 extern void fn_80160AE4(void);
 extern void releaseObstacleParamData(void);
-extern void fn_8013A1EC(void);
+extern void aiShutdownNoopHook(void);
 extern void clearAiSkillSpeedTableBuilt(void);
 extern void shutdownAutomationSystem(void);
 extern void shutdownProxer(void);
@@ -204,7 +204,7 @@ extern void __AXDSPInitCallback_80134770(void);
     /* Shut down AX/DSP-related subsystems, free/clear 8 tracked resource slots in aiCarInfoSlots, then reset DSP callback/state. */
     fn_80160AE4();
     releaseObstacleParamData();
-    fn_8013A1EC();
+    aiShutdownNoopHook();
     clearAiSkillSpeedTableBuilt();
     shutdownAutomationSystem();
     slotPtr = aiCarInfoSlots;
