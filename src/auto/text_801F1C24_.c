@@ -2059,7 +2059,7 @@ extern void MlistSetObjectDraw(int, int, float *);
 }
 #pragma scheduling on
 /* Empty stub. */
-void noopSpinDrawStub(void) {
+/* Empty no-op stub in the mlist model-draw helpers; no callers found. */ void noopSpinDrawStub(void) {
 
 }
 
