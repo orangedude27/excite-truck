@@ -1099,7 +1099,8 @@ int quantizeToHalfwordLevel(float value, float rangeMin, float rangeMax) {
     if (upper > gConstFloatZero) { upper = upper; } else { upper = gConstFloatZero; }
     return (int)(gConstFloatHalf + (gConstFloatZero + (upper * gHalfwordMax)));
 }
-/* Return the record pointer kept at +0x8 of the audio object (base + index*8). */
+/* Return the driver's current 8-byte replay status record pointer (Driver field +0x8,
+   aimed at entries + frameIndex * 8 by the record writer; callers treat it as StatusRecord). */
 int getDriverRecord(void *obj) { return ((int *)obj)[2]; }
 
 #pragma dont_inline on
