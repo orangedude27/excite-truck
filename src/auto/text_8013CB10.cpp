@@ -4667,7 +4667,10 @@ extern "C" void dispatchObjectSlot20(void *obj) {
 extern "C" s32 alwaysFalseZoneQuery(void) { return 0; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
-extern "C" s32 alwaysReturnFalse(void) { return 0; }
+extern "C" s32 alwaysReturnFalse(void) {
+    /* Trivial vtable callback stub: always returns 0 (false). */
+    return 0;
+}
 
 /* No-op virtual callback stub of the zone system: an empty slot (between
  * fn_801442D8 and fn_80144300) in the ZoneMaster vtable lbl_8032CAF0 group; does nothing. */
