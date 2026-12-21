@@ -3,7 +3,7 @@
 // isGlobalParameters (itemIsGlobalParameters), isUnifiedMaterialSet (itemIsUnifiedMaterialSet), loadArchives
 // (loadUMatArchives), callThunk (callOneArgThunk), fillMaterialSet (fillUMatSet),
 // loadUMat (initUMat), shutdownUMat, collectMaterialSets
-// (collectUMatSets), getMaterialSet (getMaterialSetAt), getGlobalParameters (fn_802B59CC).
+// (collectUMatSets), getMaterialSet (getMaterialSetAt), fn_802B59CC.
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
