@@ -13,7 +13,7 @@ void fn_8000D838(void *node) {
     gStaticDtorListHead = node;
 }
 #pragma pop
-void fn_8000D878(void) {
+void noopSceneLifecycleCallback(void) {
     /* Empty callback called during scene setup alongside static-destructor registration. */
     return;
 }

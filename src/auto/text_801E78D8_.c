@@ -13,7 +13,7 @@ extern int getContestSlotEntry(long);
 extern long KERNEL_GetTimeMs(void);
 extern long *operatorNewArray(long, void *);
 extern void updateProgressMessage(const char *, float);
-extern void fn_8000D878(void);
+extern void noopSceneLifecycleCallback(void);
 extern void Abend_Log(const char *, ...);
 extern void HomeMenu_setMode(long);
 extern void randomizeWindDirection(void);
@@ -168,7 +168,7 @@ void resetSoundGroupCount(void) {
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     updateProgressMessage("Textures", lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); dropProgressMessage("-WorldBeginCommon", 1);
-    fn_8000D878(); initSplitScreenViewRegions(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
+    noopSceneLifecycleCallback(); initSplitScreenViewRegions(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
     Abend_Log("WorldBeginCommon: %d msec", KERNEL_GetTimeMs() - startTime);
     HomeMenu_setMode(1); PumpSystemTasks();
 }
@@ -252,7 +252,7 @@ void beginRaceScene(long sceneData) {
     extern void closeResourceTable(void);
     extern void shutdownTuneDashGui(void);
     extern void fn_802E3D00(void);
-    extern void fn_8000D878(void);
+    extern void noopSceneLifecycleCallback(void);
     extern char lbl_80339BA0[];
     extern char lbl_8055AF1C;
     extern float lbl_80562DA0;
@@ -328,7 +328,7 @@ void beginRaceScene(long sceneData) {
     closeResourceTable();
     shutdownTuneDashGui();
     fn_802E3D00();
-    fn_8000D878();
+    noopSceneLifecycleCallback();
     #undef stageStrings
     #undef MSG_WORLD_END
     #undef MSG_PHYSICS_STOP

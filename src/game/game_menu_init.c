@@ -114,7 +114,7 @@ extern void registerCareerResultsChunk(void);
 extern void initRaceEventSubsystem(void);
 extern void shutdownRaceEventSubsystem(void);
 extern void noopMenuShutdownCallback(void);
-extern void fn_8000D878(void);
+extern void noopSceneLifecycleCallback(void);
 extern void initIdentInfoSystem(void);
 extern void shutdownIdentInfoSystem(void);
 extern void ResetProgressMessageBlock(void);
@@ -430,7 +430,7 @@ void ShutdownGameMenuSubsystems(void) {
     shutdownDrawAndTextureState();
     shutdownOptionsTable();
     ReleaseInitTableResources();
-    fn_8000D878(); /* Empty callback paired with static-destructor registration */
+    noopSceneLifecycleCallback(); /* Empty callback paired with static-destructor registration */
 }
 
 /* Application entry point and main loop: bring up the frame hook, the random/resource
