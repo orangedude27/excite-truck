@@ -2019,6 +2019,7 @@ BOOL __DVDStopMotorAsync(DVDCommandBlock* block, DVDCommandCallback callback) {
 #pragma unused(block)
 #pragma unused(callback)
 
+    // Stub: the async motor-stop command always reports success.
     return TRUE;
 }
 
