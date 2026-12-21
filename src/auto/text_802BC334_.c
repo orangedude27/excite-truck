@@ -873,7 +873,7 @@ int fn_802BD694(int value, int delta) { return value + delta; }
 #pragma push
 void fn_802BD69C(void *arg0, int arg1)
 {
-  extern int fn_802BD80C(int, int);
+  extern int relocateFrameListOffset(int, int);
   unsigned char *p = arg0;
   long i;
   unsigned char b7;
@@ -901,7 +901,7 @@ void fn_802BD69C(void *arg0, int arg1)
   p[3] = (s32)b0;
   p[1] = b2;
   p[2] = b1;
-  *((int *) (p + 4)) = fn_802BD80C(*((int *) (p + 4)), arg1);
+  *((int *) (p + 4)) = relocateFrameListOffset(*((int *) (p + 4)), arg1);
   offset = 0;
   i = 0;
   while (i < (*((unsigned int *) p)))
@@ -959,7 +959,7 @@ void fn_802BD69C(void *arg0, int arg1)
 #pragma pop
 
 // Relocation fixup helper: add a delta to a stored pointer/value and return the adjusted result.
-int fn_802BD80C(int base, int delta) { return base + delta; }
+int relocateFrameListOffset(int base, int delta) { return base + delta; }
 
 __declspec(section ".data") extern int lbl_8034AC48;
 #pragma scheduling invalid_target
