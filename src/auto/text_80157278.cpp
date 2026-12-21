@@ -3251,7 +3251,7 @@ extern "C" s32 lbl_8055A05C[1];
 #pragma pop
 
 /* Stub callback that always reports a zero value. */
-extern "C" s32 fn_8015C074(void) { return 0; }
+extern "C" s32 airTrackerGetType(void) { return 0; }
 
 /* Destroys an object: clears its embedded list header fields and optionally frees it (operator delete). */
 /* Clears the embedded list header fields (+0x8/0xC/0x10), then frees the object through the ring allocator when deleteFlag > 0. */ extern "C" void* destroyListHolder(void* obj, s32 deleteFlag) {
