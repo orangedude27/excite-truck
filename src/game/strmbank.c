@@ -147,6 +147,6 @@ void nullStrmBankNoop30(void) {
 }
 
 /* Null manager's slot (+0x34): do nothing. */
-void nullStrmBankNoop34(void) {
+/* Null StrmBank manager's vtable slot +0x34: does nothing. */ void nullStrmBankNoop34(void) {
 }
 
