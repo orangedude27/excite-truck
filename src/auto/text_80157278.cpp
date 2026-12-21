@@ -4261,13 +4261,13 @@ extern "C" void fn_8015E0FC(void) {
 
 /* Trivial bonus-tracker vtable override: always reports 0. Nothing in the decomp
  * calls it directly; it is reached through a vtable slot, like the sibling
- * no-op stubs fn_8015E0FC and fn_8015E108. */
+ * no-op stubs fn_8015E0FC and alwaysZeroTrackerStub. */
 extern "C" s32 alwaysFalseTrackerStub(void) {
     return 0;
 }
 
 /* Default stub that always reports a zero value. */
-extern "C" s32 fn_8015E108(void) {
+extern "C" s32 alwaysZeroTrackerStub(void) {
     return 0;
 }
 
