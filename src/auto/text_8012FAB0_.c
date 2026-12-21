@@ -3,7 +3,7 @@
 
 extern char sDtorRecord_8012FAB0[4];
 extern void fn_8000D838(void *queue);
-void registerDtorRecord_8012FAB0(void) {
+/* Static initializer (.ctors entry): register this unit's static-destructor record (sDtorRecord_8012FAB0) for shutdown. */ void registerDtorRecord_8012FAB0(void) {
 #define sStaticDtorRecord sDtorRecord_8012FAB0
     /* Static constructor (.ctors entry): register this unit's static-destructor record for shutdown. */
     fn_8000D838(sStaticDtorRecord);
