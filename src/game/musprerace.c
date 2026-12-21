@@ -437,7 +437,7 @@ void musicPreRaceUpdate(void) {
  * retail timeline leaves it a no-op, like fn_8020C8F8, fn_8020C8FC,
  * fn_8020C918 and fn_8020C91C.  The module's live entry points are
  * fn_8020C900 (audio-active flag), setMusicMixerVolume (master volume) and
- * fn_8020C910 (fade target). */
+ * setMusicFadeTarget (fade target). */
 void fn_8020C8F4(void) {
 
 }
@@ -448,7 +448,7 @@ void fn_8020C8F4(void) {
  * fn_8020C8F4 handles a single named track.  Both hooks do nothing here, like
  * fn_8020C8FC, fn_8020C918 and fn_8020C91C; the module's live entry points are
  * fn_8020C900 (audio-active flag), setMusicMixerVolume (master volume) and
- * fn_8020C910 (fade target). */
+ * setMusicFadeTarget (fade target). */
 void fn_8020C8F8(void) {
 
 }
@@ -460,7 +460,7 @@ void fn_8020C8F8(void) {
  * (lbl_8055E7E9, cleared again by initDebugActionTimeline).  Like fn_8020C8F4,
  * fn_8020C8F8, fn_8020C918 and fn_8020C91C it does nothing in this build; the
  * module's live entry points are fn_8020C900 (audio-active flag),
- * setMusicMixerVolume (master volume) and fn_8020C910 (fade target). */
+ * setMusicMixerVolume (master volume) and setMusicFadeTarget (fade target). */
 void fn_8020C8FC(void) {
 
 }
@@ -478,7 +478,7 @@ void fn_8020C900(s8 audioActive) {
     fn_8020C140();
 }
 
-void fn_8020C910(f32 fadeTarget) {
+void setMusicFadeTarget(f32 fadeTarget) {
     /* Set the master fade target that lbl_8055EE4C lerps toward each frame (clamped to 0..1). */
     lbl_8055EE50 = fadeTarget;
 }
@@ -490,7 +490,7 @@ void fn_8020C910(f32 fadeTarget) {
  * calling it with 1; the retail build ignores the request, like the debug
  * timeline hooks fn_8020C8F4, fn_8020C8F8 and fn_8020C8FC.  The module's live
  * entry points are fn_8020C900 (audio-active flag), setMusicMixerVolume (master
- * volume), fn_8020C910 (fade target) and fn_8020C91C (song id picked by the
+ * volume), setMusicFadeTarget (fade target) and fn_8020C91C (song id picked by the
  * kiosk/demo selection). */
 void fn_8020C918(s32 muteRequested) {
 
@@ -503,7 +503,7 @@ void fn_8020C918(s32 muteRequested) {
  * demo, and again with the -1 "no song" sentinel once the demo is running.
  * The retail module ignores both calls, like fn_8020C8F4, fn_8020C8F8,
  * fn_8020C8FC and fn_8020C918; its live entry points are fn_8020C900
- * (audio-active flag), setMusicMixerVolume (master volume) and fn_8020C910 (fade
+ * (audio-active flag), setMusicMixerVolume (master volume) and setMusicFadeTarget (fade
  * target). */
 void fn_8020C91C(s32 songId) {
 

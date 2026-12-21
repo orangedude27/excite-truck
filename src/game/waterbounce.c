@@ -312,7 +312,7 @@ extern int getActiveRacerCount(void);
 extern int getMenuHoldsGamePrevFrame(void);
 extern int hasSelectedTrackMusicSong(void);
 extern int hasNoSelectedTrackMusicSong(void);
-extern void fn_8020C910(float);
+extern void setMusicFadeTarget(float);
 extern int isSplashSystemActive(void);
 extern float getWaterSurfaceY(float, float);
 extern float PSVECMag(void *);
@@ -363,7 +363,7 @@ extern "C" int getActiveRacerCount(void);
 extern "C" int getMenuHoldsGamePrevFrame(void);
 extern "C" int hasSelectedTrackMusicSong(void);
 extern "C" int hasNoSelectedTrackMusicSong(void);
-extern "C" void fn_8020C910(float);
+extern "C" void setMusicFadeTarget(float);
 extern "C" int isSplashSystemActive(void);
 extern "C" float getWaterSurfaceY(float, float);
 extern "C" float PSVECMag(void *);
@@ -582,9 +582,9 @@ void *__repair_phase_truck;
                 t = (f31 - lbl_805633B0) / lbl_805633B4;
                 v = (v < t) ? v : t;
                 v = (v > lbl_80563370) ? v : lbl_80563370;
-                fn_8020C910(lbl_80563368 + (v * lbl_805633B8));
+                setMusicFadeTarget(lbl_80563368 + (v * lbl_805633B8));
             } else if (f31 < lbl_80563394) {
-                fn_8020C910(lbl_80563368);
+                setMusicFadeTarget(lbl_80563368);
             }
         }
     }
