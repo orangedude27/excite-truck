@@ -83,7 +83,7 @@ extern int lbl_8055B0B8;
 }
 
 /* Returns the fixed 0x4C-byte size of a wheel/buffer object, used when allocating the front/rear wheel buffers ("fwheelbuf"/"rwheelbuf"). */
-int getWheelObjectSize(void) {
+/* Returns the fixed 0x4C-byte size of a wheel/buffer object, used when allocating the front/rear wheel buffers ("fwheelbuf"/"rwheelbuf"). */ int getWheelObjectSize(void) {
     return 0x4C;
 }
 
