@@ -1277,12 +1277,12 @@ s32 widgetStubReturnFalse(void) { return 0; }
 #pragma pop
 
 /* No-op default virtual method (compiles to a bare return), paired with the
-   constant-false getter fn_8023B404 in the same dispatch table. */
+   constant-false getter defaultVirtualGetterReturnsFalse in the same dispatch table. */
 void fn_8023B400(void) {}
 
 /* Constant predicate (returns 0 / false); a default virtual getter reached
  * through a dispatch table. */
-s32 fn_8023B404(void) { return 0; }
+s32 defaultVirtualGetterReturnsFalse(void) { return 0; }
 
 #pragma cplusplus on
 /* Update the race-music option state, toggling the related UI control and syncing the selected track when availability changes. */
