@@ -501,7 +501,7 @@ void fn_801494EC(void *arg0, float *arg1, float *arg2)
 }
 
 extern unsigned long lbl_80559E94;
-extern unsigned long lbl_80559E9C;
+extern unsigned long sResizeMenuLabel;
 extern s32 lbl_80559EA4;
 extern void formatTime(void *arg0, s32 arg1, s32 arg2);
 extern void hudSetEntryTextRaw(s32 arg0, s32 *arg1, void *arg2);
@@ -509,8 +509,8 @@ extern s32 sTextFormatArg;
 extern void *getRegisteredObject(s32 arg0);
 extern void updateSoundDebugReadout(void *arg0, void *arg1, s32 arg2);
 extern f32 lbl_80561648;
-// Getter returning a pointer to the "Resize" name string (lbl_80559E9C).
-unsigned long *fn_80149528(void) { return &lbl_80559E9C; }
+// Getter returning a pointer to the "Resize" name string (sResizeMenuLabel).
+unsigned long *fn_80149528(void) { return &sResizeMenuLabel; }
 
 /* Returns the tune-entry packed colour 0xFFC0D9D9 (opaque pale cyan, 0xAARRGGBB). */ int getTuneEntryColor(void) {
     /* Return the packed color 0xFFC0D9D9 - opaque light pink in 0xAARRGGBB form. */
@@ -6669,7 +6669,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
 }
 
 extern unsigned long lbl_80559E94;
-extern unsigned long lbl_80559E9C;
+extern unsigned long sResizeMenuLabel;
 extern s32 getGameFlowState(void);
 extern f32 getGlobalTimeScale(void);
 extern f32 sOneScale;
