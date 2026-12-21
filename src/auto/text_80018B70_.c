@@ -262,7 +262,7 @@ s32 isResetPending(void) {
     return 0;
 }
 
-s32 isCarUnlockPending(void) {
+/* Tail-call thunk forwarding to CheckCarUnlockStatus (CAR-unlockable status check; 1 = nothing blocking). */ s32 isCarUnlockPending(void) {
     /* Tail-call thunk forwarding to the CAR-unlockable status check (0 = satisfied, 1 = otherwise). */
     return CheckCarUnlockStatus();
 }
