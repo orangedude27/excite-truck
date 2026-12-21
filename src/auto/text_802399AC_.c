@@ -1012,7 +1012,7 @@ success:
 #pragma pop
 
 /* Empty no-op handler in the options-menu UI code; intentionally does nothing. */
-void fn_8023B04C(void) {}
+void emptyOptionsNoOpHandler(void) {}
 
 void fn_8023B050(void) {
     /* No-op hook slot: returns immediately without touching any register. */
