@@ -1063,8 +1063,10 @@ typedef signed int s32;
 /* SndVoice parameter stub: a no-arg getter that reports zero in this build. */
 s32 fn_8020BC60(void) { return 0; }
 
-/* Set the pan field (offset 0x20) of a VoiceSnd: -1 = left, 1 = right. */
-void voiceSndSetPan(void *snd, f32 pan) { *(f32 *)((char *)snd + 0x20) = pan; }
+/* Set the pan field (VoiceSnd+0x20): -1 = left, 1 = right; the mixer tick splits it between the two channels. */
+void voiceSndSetPan(VoiceSnd *snd, f32 pan) {
+    snd->pan = pan;
+}
 
 /* Set the surround-pan field (offset 0x28, the rear balance used in surround mode) of a VoiceSnd. */
 void fn_8020BC70(void *snd, f32 surroundPan) {
