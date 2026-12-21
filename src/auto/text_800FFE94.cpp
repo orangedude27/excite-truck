@@ -759,7 +759,7 @@ extern "C" float fn_801013B4(void* player) {
 
 /* Return the WsdPlayer's mExtSurroundPan2 (+0x38), the surround-pan value set
  * by SetSurroundPan2 (setWsdPlayerSurroundPan2Atomic). */
-extern "C" float fn_801013BC(void* player) {
+extern "C" float getWsdPlayerSurroundPan2(void* player) {
     return *(float*)((char*)player + 0x38);
 }
 
