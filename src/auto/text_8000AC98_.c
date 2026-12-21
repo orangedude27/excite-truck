@@ -466,7 +466,7 @@ void callGameStateHandler(void) {
 }
 
 extern int fn_8016212C(void), gameLoopWantsRestart(void), mpClientIsRunning(void), fn_80265D50(void);
-extern int fn_80265D54(int), restartPhysicsFade(void), refreshAllParticipantFlags(void), fn_8001EFB8(void);
+extern int fn_80265D54(int), restartPhysicsFade(void), refreshAllParticipantFlags(void), clearSessionPendingAchievementsThunk(void);
 extern int Abend_Log(void *);
 extern void setAudioHooksEnabled(unsigned char);
 extern void setActiveGameState(int);
@@ -506,7 +506,7 @@ extern char lbl_802FBF80[];
             else if (MpClientIsRunning() != 0) fn_80265D54(2);
             else ((int (*)(char *, ...))Abend_Log)(kIgnoreRestartMsg);
             refreshAllParticipantFlags();
-            fn_8001EFB8();
+            clearSessionPendingAchievementsThunk();
             break;
         case MENU_STOP:
             if (MpClientWantsRestart() == 0) {
@@ -1029,7 +1029,7 @@ state_check:
         finalizePendingAwardsIfIdle();
         fn_8001EFB4();
     } else {
-        fn_8001EFB8();
+        clearSessionPendingAchievementsThunk();
     }
 
     if (isDspMode1Selected() != 0) {

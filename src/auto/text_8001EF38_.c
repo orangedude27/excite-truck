@@ -198,7 +198,7 @@ void fn_8001EFB4(void) {
 
 void clearPendingAchievementsBlock(void);
 
-void fn_8001EFB8(void) {
+void clearSessionPendingAchievementsThunk(void) {
 #define ClearPendingAchievements clearPendingAchievementsBlock
     /* Thunk: clear this session's pending achievement statistics block. */
     ClearPendingAchievements();
