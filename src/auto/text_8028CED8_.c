@@ -263,7 +263,7 @@ extern void skidElementCtor(void);
 /* RealName: SkidSystem_ElementInit (guess). No-op per-element constructor passed
  * as the init callback to the skid element array allocator in initSkidSystemBuffers; skid
  * elements need no default initialization, so it intentionally does nothing. */
-void skidElementCtor(void) {
+/* No-op per-element constructor passed to the skid element array allocator in initSkidSystemBuffers (skid marks need no init). */ void skidElementCtor(void) {
 }
 
 extern int sSkidElements, sSkidGroupRecords, sSkidSlotStates;
