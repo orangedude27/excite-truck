@@ -2238,7 +2238,7 @@ int getTextASEClassName(void) {
 
 /* Text_ASE_GetState: return the state word (+4) of a Text_ASE action-sequence
  * element -- the value its trigger triggerTextASE checks before showing the text. */
-int fn_801D6EDC(int textElem) {
+int getTextAseState(int textElem) {
     return ((int *)textElem)[1];
 }
 
