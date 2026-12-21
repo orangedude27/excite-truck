@@ -986,7 +986,7 @@ extern void UiGroup_SetCurrentWidget(s32, s32);
 #pragma dont_inline on
 // Tab handler: advance the focus of the menu group this widget belongs to
 // (its pointer is held at +0x2C) to the next selectable widget.
-extern "C" void focusNextWidget(void* widget) {
+/* Tab handler: advance the focus of the widget's menu group (pointer at +0x2C) to the next selectable widget via focusNextSelectableWidget. */ extern "C" void focusNextWidget(void* widget) {
     focusNextSelectableWidget(*(s32*)((u8*)widget + 0x2C));
 }
 #pragma dont_inline reset
