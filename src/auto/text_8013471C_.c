@@ -760,7 +760,7 @@ void fn_80135218(void) {
 }
 
 /* Default/stub implementation: reports no result (zero). */
-s32 fn_80135234(void) {
+s32 aiDriverStubZeroSlot18(void) {
     return 0;
 }
 
