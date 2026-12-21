@@ -306,8 +306,10 @@ extern char lbl_803398E4[];
     objectPoolFree((s32)gJointPool, handle);
 }
 
+#pragma push
 #pragma processor 750
 #pragma opt_propagation off
+#pragma scheduling 603
 void computeWorldTransform(void *out, void *in, s32 arg2) {
     struct Matrix { s32 m[9]; };
     struct Vector { s32 v[3]; };
@@ -318,8 +320,8 @@ void computeWorldTransform(void *out, void *in, s32 arg2) {
         struct Vector vec1;
         struct Transform parent;
     } local;
-    void *next = ((void *const *)in)[1];
-    if (next != 0) {
+    void *next = *(void **)((u8 *)in + 4);
+    if (next) {
         computeWorldTransform(&local.parent, next, arg2);
     } else {
         s32 *src = (s32 *)arg2;
@@ -349,6 +351,7 @@ void computeWorldTransform(void *out, void *in, s32 arg2) {
     ((struct Transform *)out)->m = local.result.m;
     ((struct Transform *)out)->v = local.result.v;
 }
+#pragma pop
 void computeNodeWorldTransform(void *outTransform, void *node) {
     /* World transform of a model node when there is no extra base transform: compose
      * the node's local 3x3 matrix + translation with its parent chain starting from
@@ -411,7 +414,7 @@ void setInstanceWorldTransform(const s32 *modelTransform, s32 baseTransformPtr) 
 }
 #pragma pop
 /* Read the s32 value pointed to by p (getter for handle-backed integer fields). */
-s32 fn_801E3534(s32 *p) {
+s32 getModelObjectFromHandle(s32 *p) {
     return *p;
 }
 

@@ -8,7 +8,7 @@ extern void *operatorNew(int, const char *);
 extern void *mrModelCreateFromPath(void *, int, int);
 extern void *createModelHandle(void *, const char *, int);
 extern void *createLinkedModelHandle(void *, const char *, int);
-extern int fn_801E3534(void *);
+extern int getModelObjectFromHandle(void *);
 extern float getBoundingBoxHeight(int);
 extern void MRModel_GetBoundingBox(void *, float *, float *, float *, float *, float *, float *);
 extern float lbl_80562EE0;
@@ -51,7 +51,7 @@ typedef struct { Vec801EF x, y, z, pos; } Matrix801EF;
     *((void **)*out + 4) = createLinkedModelHandle(*((void **)*out + 3), strSpring, -1);
     *((void **)*out + 5) = createModelHandle(**(void ***)out, "shock_ul", -1);
     *((void **)*out + 7) = createModelHandle(**(void ***)out, strSpringL, -1);
-    *((float *)*out + 8) = getBoundingBoxHeight(fn_801E3534(*((void **)*out + 4)));
+    *((float *)*out + 8) = getBoundingBoxHeight(getModelObjectFromHandle(*((void **)*out + 4)));
     *((float *)*out + 18) = 1.0f;
     *((void **)*out + 11) = createModelHandle(**(void ***)out, "mount_ur", -1);
     *((void **)*out + 12) = createModelHandle(**(void ***)out, "mount_lr", -1);
@@ -59,7 +59,7 @@ typedef struct { Vec801EF x, y, z, pos; } Matrix801EF;
     *((void **)*out + 13) = createLinkedModelHandle(*((void **)*out + 12), strSpring, -1);
     *((void **)*out + 14) = createModelHandle(**(void ***)out, "shock_ur", -1);
     *((void **)*out + 16) = createModelHandle(**(void ***)out, strSpringR, -1);
-    *((float *)*out + 17) = getBoundingBoxHeight(fn_801E3534(*((void **)*out + 13)));
+    *((float *)*out + 17) = getBoundingBoxHeight(getModelObjectFromHandle(*((void **)*out + 13)));
     return out;
 }
 #pragma pop
@@ -124,7 +124,6 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
   float s;
   float r;
   float f31;
-  void **temp;
   m = *arg2;
   m.pos.x += arg1->x.x * k;
   m.pos.y += arg1->x.y * k;
@@ -135,8 +134,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
     buildEulerRotationMatrix(&d, &zv);
     mat33Mul(&m, &d, &m);
   }
-  temp = (void **) p0;
-  MRModel_SetInstanceTransform(temp[0], &m);
+  MRModel_SetInstanceTransform(((void **) p0)[0], &m);
   a.x = m.pos.x + (m.y.x * lbl_80562EFC);
   a.y = m.pos.y + (m.y.y * lbl_80562EFC);
   a.z = m.pos.z + (m.z.y * lbl_80562EFC);
@@ -245,7 +243,7 @@ void fn_801EFC90(void **arg0, const void *arg1, void **arg2)
   left.pos.x = base.pos.x + (base.rot.x.x * (-x));
   left.pos.y = base.pos.y + (base.rot.x.y * (-x));
   left.pos.z = base.pos.z + (base.rot.x.z * (-x));
-  right.pos = base.pos;
+  right.pos = tmp_pos;
   right.rot = tmp_rot;
   right.pos.x = base.pos.x + (base.rot.x.x * x);
   right.pos.y = base.pos.y + (base.rot.x.y * x);
