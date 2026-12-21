@@ -104,13 +104,13 @@ extern "C" void rebuildActiveObjectList(void) {
 #pragma cplusplus off
 /* Constant "return false" predicate, paired with alwaysTrueBoolStub (always true);
  * serves as a default boolean callback. */
-long fn_80177980(void) {
+long alwaysFalseBoolStub(void) {
     return 0;
 }
 
-/* Constant "return true" predicate, paired with fn_80177980 (always false);
+/* Constant "return true" predicate, paired with alwaysFalseBoolStub (always false);
  * serves as a default boolean callback. */
-/* Default boolean callback stub that always returns true (paired with the always-false stub fn_80177980). */ long alwaysTrueBoolStub(void) {
+/* Default boolean callback stub that always returns true (paired with the always-false stub alwaysFalseBoolStub). */ long alwaysTrueBoolStub(void) {
     return 1;
 }
 
