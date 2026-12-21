@@ -1878,8 +1878,8 @@ void *getTrackEffectAseName(void) {
 }
 
 /* Return the current state field (+0x4) of the effect object. */
-int getTrackEffectAseState(int object) {
-    return ((UnkStruct_801D701C *)object)->state;
+/* Return the state (enum TimedEffectState) of a TrackEffect_ASE element at +0x4. */ int getTrackEffectAseState(int element) {
+    return ((AseElementHeader *)element)->state;
 }
 
 /* Start a ready TrackEffect_ASE element: stamp the start time from the frame clock and mark it running; answers whether the cue started. */ int startTrackEffectASE(int element) {
