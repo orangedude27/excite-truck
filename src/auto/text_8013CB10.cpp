@@ -2870,7 +2870,7 @@ done4:;}
  * matching teardown (ShutdownGameMenuSubsystems).  Both bodies are empty -- the zone system
  * is really built by ZoneMaster_Create -- so this compiles to a bare 'blr'
  * and the call site keeps it in the build. */
-extern "C" void zoneMasterInitStub(void) {
+/* Empty zone-system init entry called by InitGameMenuSubsystems; the real zone system is built by ZoneMaster_Create. */ extern "C" void zoneMasterInitStub(void) {
 
 }
 
