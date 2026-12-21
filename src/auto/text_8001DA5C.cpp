@@ -246,7 +246,7 @@ extern "C" void cleanupRaceOverlays(void) {
     } while (panelIndex < 6);
 }
 #pragma scheduling on
-extern "C" void fn_8001DF04(void) {
+extern "C" void noopHudOverlayHook(void) {
     /* Empty hook in the HUD-overlay code (just before the score/star update
        notifier notifyScoreOverlayUpdate); no callers in this build, so it does nothing. */
 }
