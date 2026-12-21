@@ -3449,7 +3449,7 @@ typedef void (*NoopHandler)(s32, s32, s32);
     return gZero;
 }
 
-extern "C" void fn_801FC66C(void) {
+extern "C" void noopStub801FC66C(void) {
     /* Empty stub: no operation in this build. */
 }
 
