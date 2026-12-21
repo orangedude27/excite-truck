@@ -2447,7 +2447,7 @@ extern "C" void applyRandomSpinToVehicle(void *driver) {
 extern float gLevelMax, gLevelMin, lbl_80562184, lbl_805621A4;
 extern float lbl_805621EC, lbl_80562244, lbl_80562248;
 extern void queryGroundFromPointNoContext(void *, void *, int, int, void *, float);
-extern void fn_8018AE2C(void *, float);
+extern void setCarFloat2600(void *, float);
 extern void fn_8018AE34(void *, float);
 
 /* The truck's world transform in the vehicle object reached at +0x294: three
@@ -2499,7 +2499,7 @@ typedef union GroundPoint {
      * roll goes flat and the nose is aimed up, the wanted nose-up falling from
      * 0.7 to -0.4 as the controller's air value runs from 0 to 1.  Either way
      * the tilt is scaled by 5 and clamped to -1..1 before the truck's physics
-     * picks it up (fn_8018AE2C pitch, fn_8018AE34 roll).  Held still while the
+     * picks it up (setCarFloat2600 pitch, fn_8018AE34 roll).  Held still while the
      * truck's +0x2620 flag is set. */
     float normal[3];
     GroundPoint ground;
@@ -2545,7 +2545,7 @@ typedef union GroundPoint {
         clamped = F_ONE;
         clamped = clamped < scaled ? clamped : scaled;
         clamped = clamped > TILT_MIN ? clamped : TILT_MIN;
-        fn_8018AE2C(CTRL_TRUCK(controller), clamped);
+        setCarFloat2600(CTRL_TRUCK(controller), clamped);
 
         scaled = tiltScale * PSVECDotProduct(normal, TRUCK_XF(CTRL_TRUCK(controller))->right);
         clamped = F_ONE;
@@ -2564,7 +2564,7 @@ typedef union GroundPoint {
     pitch = F_ONE;
     pitch = pitch < scaled ? pitch : scaled;
     pitch = pitch > TILT_MIN ? pitch : TILT_MIN;
-    fn_8018AE2C(truck, pitch);
+    setCarFloat2600(truck, pitch);
     fn_8018AE34(CTRL_TRUCK(controller), F_ZERO);
 }
 

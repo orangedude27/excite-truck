@@ -2996,7 +2996,7 @@ void fn_8018AE24(void *object, signed char value) {
 }
 
 /* Set the car's float tuning parameter at offset 0x2600 (next to the 0x2604 field) to value. */
-void fn_8018AE2C(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2600) = value; }
+void setCarFloat2600(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2600) = value; }
 
 /* Set the car's float tuning parameter at offset 0x2604 (next to the 0x2600 field) to value. */
 void fn_8018AE34(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2604) = value; }

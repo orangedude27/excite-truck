@@ -2038,7 +2038,7 @@ extern void fn_8018ADCC(void *);
 extern void setCarGearDir(void *, s32);
 extern void resetCarGearDir(void *);
 extern void fn_8018AE24(void *, s32);
-extern void fn_8018AE2C(void *);
+extern void setCarFloat2600(void *);
 extern void fn_8018AE34(void *, f32);
 extern f32 fn_8018AE4C(void *, f32);
 extern void fn_8018AE54(void *, f32);
@@ -2354,7 +2354,7 @@ void fn_80191AB4(void *arg0) {
     fn_8018ADCC((*(void **)((char *)(arg0) + 0x34)));
     temp_r3_12 = (*(void ***)((char *)(arg0) + 0x38));
     (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x44))((*(void ***)((char *)(arg0) + 0x38)));
-    fn_8018AE2C((*(void **)((char *)(arg0) + 0x34)));
+    setCarFloat2600((*(void **)((char *)(arg0) + 0x34)));
     temp_r3_13 = (*(void ***)((char *)(arg0) + 0x38));
     fn_8018AE34((*(void **)((char *)(arg0) + 0x34)), var_f29 * (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x48))((*(void ***)((char *)(arg0) + 0x38))));
     temp_r3_14 = (*(void ***)((char *)(arg0) + 0x38));
