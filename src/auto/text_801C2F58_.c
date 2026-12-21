@@ -2230,8 +2230,8 @@ void applyWhoNotList(void) {
     strcpy(sWhoNotList, sInputLine);
     strcpy(sInputLine, STR_EMPTY);
     if (sWhoNotList[0] == 0)
-        strcpy(sWhoNotList, STR_NOBODY);
-    sMenuAction = menu_action_idle;
+              strcpy(sWhoNotList, STR_NOBODY);
+  sMenuAction = menuActionIdle;
     sTextFieldFlag = 0;
 }
 
