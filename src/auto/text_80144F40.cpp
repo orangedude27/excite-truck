@@ -2435,7 +2435,7 @@ extern "C" void uiClassFalseQueryStub2(void) {
 }
 
 /* No-op stub in this callback/vtable group; does nothing. */
-extern "C" void fn_80148244(void) {
+extern "C" void adapterSlot30Noop(void) {
 }
 
 /* Default answer of the adapter sub-object's virtual at slot 0x34 of vtable
