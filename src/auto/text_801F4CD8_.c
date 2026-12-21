@@ -1628,7 +1628,7 @@ void simulateUniformClothGroup(void) {
 extern void drawClothGroupEntries(void *);
 /* Draw the active entries of the global uniform cloth group (gUniformClothGroup)
  * via drawClothGroupEntries; simulateUniformClothGroup is its simulation twin. */
-void drawUniformClothGroup(void) { drawClothGroupEntries(gUniformClothGroup); }
+/* Draw the active entries of the uniform cloth group via drawClothGroupEntries(gUniformClothGroup). */ void drawUniformClothGroup(void) { drawClothGroupEntries(gUniformClothGroup); }
 
 extern void simulateManualClothGroup();
 /* Run the manual cloth simulation pass (simulateManualClothGroup) over the global
