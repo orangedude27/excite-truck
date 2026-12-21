@@ -807,7 +807,7 @@ extern "C" s32 sprintfPrefixedPath(s32, s32, s32);
 
 /* No-op resource-load failure hook: invoked with the rejected node when loadResourceNode
  * cannot resolve a resource (paired with the success hook resourceLoadSuccessHook); does nothing. */
-extern "C" void resourceLoadFailHook(void) {
+/* No-op resource-load success hook invoked when a resource node is resolved (paired with resourceLoadFailHook); does nothing. */ extern "C" void resourceLoadFailHook(void) {
 
 }
 
