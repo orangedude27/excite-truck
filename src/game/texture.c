@@ -39,7 +39,7 @@ void cpulightSetTexture(int, int);
 #pragma small_data off
 #pragma pop
 
-extern char lbl_8055D07D;
+extern char gTextureUpdateEnabled;
 extern float lbl_80564F30;
 #pragma scheduling invalid_target
 extern void RegisterTextureByName(int, int);
@@ -1788,7 +1788,7 @@ void clampTextureSlotWeight(int textureIndex, float minWeight, float scale) {
         return;
     slotOffset = textureIndex * 0x4C;
     textureSlot = (char *)gTextureSlotTable + slotOffset;
-    if ((unsigned char)lbl_8055D07D == 0)
+    if ((unsigned char)gTextureUpdateEnabled == 0)
         return;
     if (*(int *)(textureSlot + 0x3C) == 0)
         return;
@@ -1862,16 +1862,16 @@ void fn_802CC60C(void) {
         *(int *)((char *)root + 0x1C) = KERNEL_GetTimeMs();
 }
 
-/* Set the texture-system flag (lbl_8055D07D): zero disables per-entry texture
+/* Set the texture-system flag (gTextureUpdateEnabled): zero disables per-entry texture
  * processing/updates; nonzero enables it. Read back by fn_802CC744. */
 void fn_802CC73C(char enabled) {
-    lbl_8055D07D = enabled;
+    gTextureUpdateEnabled = enabled;
 }
 
-/* Returns lbl_8055D07D, the texture-system flag set through fn_802CC73C.
+/* Returns gTextureUpdateEnabled, the texture-system flag set through fn_802CC73C.
  * Zero disables per-entry texture processing/updates; shown on the debug overlay. */
 char fn_802CC744(void) {
-    return lbl_8055D07D;
+    return gTextureUpdateEnabled;
 }
 
 /* Return 1 when the texture manager is absent or its +4 block-list head is non-zero; drawDebugPanel shows the CACHING label while this is 0. */ int isTextureCacheIdle(void) {
@@ -2004,7 +2004,7 @@ void fn_802CC770(void)
       }
     }
   }
-  if ((unsigned char) lbl_8055D07D == 0)
+  if ((unsigned char) gTextureUpdateEnabled == 0)
   {
     char *root = *((char **) gTextureManager);
     char *node = *((char **) (root + 0x283C));
