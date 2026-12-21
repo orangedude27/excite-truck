@@ -130,7 +130,7 @@ void releaseModelHandleSlot(int *slot) {
 }
 
 /* Release the loaded "sky.mod" resource handle held in gSkyModelResourceId, if any. */
-void releaseSkyModelResourceHandle(void) {
+/* Release the loaded "sky.mod" model resource handle cached in gSkyModelResourceId. */ void releaseSkyModelResourceHandle(void) {
     releaseModelHandleSlot((int *)&gSkyModelResourceId);
 }
 #pragma pop
