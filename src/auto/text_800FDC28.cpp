@@ -202,7 +202,7 @@ extern "C" s32 fn_800FDE04(s8* sound) {
     return (s32)(strmSound + 0xD8);
 }
 
-extern "C" u32* getStrmSoundObjectPointerPtr(void) {
+/* Returns the address of the module's sound-object pointer global gpStrmSoundObject (a static ctor defaults it to a shared dummy value). */ extern "C" u32* getStrmSoundObjectPointerPtr(void) {
     /* Return the address of the sound-library pointer global initialized to the shared nw4r sound dummy value. */
     return &gpStrmSoundObject;
 }
