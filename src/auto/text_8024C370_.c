@@ -27,7 +27,7 @@ int gIdentSlotStates[4] = {0};
 extern char fmt_percent_s[];
 /* Intentionally empty handler for the corresponding menu/dialog selection (case 13):
  * selecting it has no side effects. */
-void fn_8024C370(void) {}
+void noopMenuSelectionHandler(void) {}
 
 int sprintf(char *, const char *, ...);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
@@ -624,7 +624,11 @@ extern char lbl_80343FF0[];
 int fn_8024CEF0(void) {
     if (((int (*)(void))isIdentSlotEmpty)() != 0)
         return 1;
-    return ((int (*)(void *, void *, int))showConfirmBox)(lbl_80343FF0 + 0, lbl_80343FC4 + 0, 0);
+    {
+        register char *msg = lbl_80343FC4;
+        register char *title = lbl_80343FF0;
+        return ((int (*)(void *, void *, int))showConfirmBox)(title, msg, 0);
+    }
 }
 /* "New profile" action: run the slot-select dialog with the overwrite prompt (fn_8024CEF0) and store the chosen slot in *selectedSlot (0 = cancelled). */ int pickNewProfileSlot(int *selectedSlot) {
     /* "New profile" action of the player-select menu: run the slot-select

@@ -66,7 +66,7 @@ extern s32 runSettingsAdjustMenu(void);
 extern s32 fn_80278A24(void);
 extern s32 fn_802449A0(void);
 extern s32 fn_8024C070(void);
-extern s32 fn_8024C370(void);
+extern s32 noopMenuSelectionHandler(void);
 extern s32 fn_80257284(void);
 extern s32 confirmEraseData(s32);
 extern void uiAnimeScriptGetSetValue(void);
@@ -192,7 +192,7 @@ void fn_80239AC0(void)
             fn_8024C070();
             break;
         case 13:
-            fn_8024C370();
+            noopMenuSelectionHandler();
             break;
         case 15:
             fn_80257284();
