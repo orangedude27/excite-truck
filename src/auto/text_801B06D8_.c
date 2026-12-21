@@ -2126,12 +2126,9 @@ extern f32 sGreenFlagDeadline;
 }
 
 void* fn_801B307C(void) {
-    /* lbl_8055E694 holds the highest step counter any state has reached (a
-     * running maximum reset by fn_801B265C, used as a progress snapshot);
-     * return it. */
-    #define sMaxStepCount lbl_8055E694
-    return sMaxStepCount;
-    #undef sMaxStepCount
+    /* Returns the highest step counter reached so far (a running maximum reset
+     * by resetDeityRequestState, used as a progress snapshot). */
+    return lbl_8055E694;
 }
 
 #pragma cplusplus on
