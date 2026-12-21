@@ -3249,7 +3249,8 @@ extern "C" s32 setupCameraAtPlace(void *manager, void *camera, s32 placeIndex)
 #pragma opt_common_subs reset
 extern f32 lbl_80561870;
 extern f32 getFiveConstant(void);
-/* Returns the fixed constant 5.0f held in the read-only global lbl_80561870. */
+/* Trivial getter for the fixed float constant 5.0f stored in the read-only
+ * .sdata2 global lbl_80561870 (no project callers; referenced via a table). */
 f32 getFiveConstant(void) {
     return lbl_80561870;
 }
