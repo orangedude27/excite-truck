@@ -4,10 +4,10 @@
 extern char sDtorRecord_8012A380[4];
 extern void fn_8000D838(void *queue);
 /* Register this file-scope object's static destructor into the global chain. */
-void fn_8012A380(void) {
+void registerDtorRecord_8012A380(void) {
     fn_8000D838(sDtorRecord_8012A380);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8012A380_0)(void) = fn_8012A380;
+__declspec(section ".ctors") void (* const _ctor_fn_8012A380_0)(void) = registerDtorRecord_8012A380;
 #pragma force_active reset
