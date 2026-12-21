@@ -26,7 +26,7 @@ extern f32 getEventCount(void *);
 extern u8 isNodeFlag5Set(void *);
 extern u8 fn_8014AEE8(void *);
 extern void advanceActiveTimer(void *);
-extern s32 fn_8014AF58(void *);
+extern s32 iterGetCurrentNodeC(void *);
 extern void initChildListIterator(void *, void *, s32);
 extern s32 getEventField108(void *);
 extern f32 getScaledTimerValue(void *);
@@ -886,19 +886,19 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
     initChildListIterator(it, r24 + 0x124C, 0);
     while (iterGetCurrentNodeB(it) != 0)
     {
-      fn_8014AF58(it);
+      iterGetCurrentNodeC(it);
       advanceActiveTimer(it);
-      fn_8014AF58(it);
+      iterGetCurrentNodeC(it);
       if (fn_8014AEE8(it) == 0)
       {
-        fn_8014AF58(it);
+        iterGetCurrentNodeC(it);
         if (isNodeFlag5Set(it) != 0)
         {
-          fn_8014AF58(it);
+          iterGetCurrentNodeC(it);
           getEventCount(it);
           {
             f32 v = floorFloat(getEventCount(it));
-            fn_8014AF58(it);
+            iterGetCurrentNodeC(it);
             (void) v;
             if ((*((s32 *) (r24 + 0x1254))) == 0)
             {
@@ -906,7 +906,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
               fn_8014AEC8(it);
               if (!isNearlyZero(fn_8014AEC8(it)))
               {
-                fn_8014AF58(it);
+                iterGetCurrentNodeC(it);
                 if (getEventType(it) == 0xD)
                 {
                   *((u8 *) (r24 + 0x1260)) = 0;
@@ -1199,7 +1199,7 @@ u8 fn_8014AEE8(void *object) {
 
 /* Return the current node (the word at +4) of this linked-list iterator;
  * a second getter identical to iterGetCurrentNode. */
-s32 fn_8014AF58(void *it) {
+s32 iterGetCurrentNodeC(void *it) {
     return ((s32 *)it)[1];
 }
 
