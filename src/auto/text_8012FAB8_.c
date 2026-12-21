@@ -67,7 +67,7 @@ extern Obj *getValueFile(void *arg);
 extern void releaseValueFile(Obj *arg);
 extern void resolveLocalizedMessage(int *arg);
 extern void *getLocalizedText();
-extern void fn_8013072C(char *, int, int);
+extern void formatIntWithCommas(char *, int, int);
 #pragma inline off(findLocaleMessageText)
 #pragma inline off(fn_801305C4)
 extern int findLocaleMessageText(void *);
@@ -498,11 +498,11 @@ void fn_801305C4(char *arg0, int arg1, Rec10 *arg2, int arg3, float farg0)
 
 #pragma push
 #pragma opt_lifetimes on
-void fn_8013072C(char *arg0, int arg1, int arg2) {
+void formatIntWithCommas(char *arg0, int arg1, int arg2) {
     int sign = arg2 >> 31;
     int magnitude = (sign ^ arg2) - sign;
     unsigned int negative = (unsigned int)arg2 >> 31;
-    register int digits;
+    int digits;
     int groups;
     int high;
     int quotient;
@@ -568,11 +568,11 @@ void formatLocaleNumber(void *dst, int size, int suffixKind, float value) {
 
 /* Format an integer as comma-grouped decimal text into dst for on-screen display (size is the buffer capacity, ignored by the formatter). */
 void formatGroupedInt(char *dst, int size, int value) {
-    fn_8013072C(dst, size, value);
+    formatIntWithCommas(dst, size, value);
 }
 
 /* Write a score into a text buffer of `size` bytes.  A score under 1000 is
- * spelled out as a comma-grouped number by fn_8013072C; one at or over that no
+ * spelled out as a comma-grouped number by formatIntWithCommas; one at or over that no
  * longer fits the field, so the localized string of the "Locale:OUT_OF_BOUNDS_SCORE"
  * key (localeKeyOutOfBoundsScore) is copied in instead -- the current language's overflow
  * text, or "???" (lbl_80559B00) when it has no entry for the key.  The copy
@@ -597,7 +597,7 @@ copy:
         goto size_check;
     goto done;
 formatNumber:
-    fn_8013072C(cursor, remaining, score);
+    formatIntWithCommas(cursor, remaining, score);
 done:
     ;
 }
