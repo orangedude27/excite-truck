@@ -155,7 +155,7 @@ void *fn_80171698(void) {
 }
 
 /* Empty stub with no implementation. */
-void fn_80171930(void) {
+void noopEmptyTriggerHandler(void) {
 }
 
 extern s32 getDeitySlotCount(void);

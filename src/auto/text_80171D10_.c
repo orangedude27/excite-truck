@@ -146,11 +146,11 @@ public:
 };
 #pragma cplusplus reset
 
-/* Callback wrapper (like firePendingTriggersCallback below): forward to fn_80171930 with the
- * pointer backed up to its enclosing structure (userData - 4).  fn_80171930 is
+/* Callback wrapper (like firePendingTriggersCallback below): forward to noopEmptyTriggerHandler with the
+ * pointer backed up to its enclosing structure (userData - 4).  noopEmptyTriggerHandler is
  * one of the same family of handlers but the game left it empty: its body is a
  * single blr. */
-/* Callback wrapper: forward to the game-left-empty handler fn_80171930 with the pointer backed up to its enclosing structure (userData - 4). */ void callEmptyHandlerCallback(int userData) { fn_80171930(userData - 4); }
+/* Callback wrapper: forward to the game-left-empty handler noopEmptyTriggerHandler with the pointer backed up to its enclosing structure (userData - 4). */ void callEmptyHandlerCallback(int userData) { noopEmptyTriggerHandler(userData - 4); }
 
 /* Callback wrapper: forward to firePendingTriggers with the pointer backed up to its enclosing structure (userData - 4). */
 /* Callback wrapper: forwards to firePendingTriggers with the pointer backed up to its enclosing structure (userDataPtr - 4). */ void firePendingTriggersCallback(int userDataPtr) { firePendingTriggers(userDataPtr - 4); }
@@ -163,7 +163,7 @@ public:
 
 /* Callback wrapper (like callEmptyHandlerCallback above): hand the callback's userData to
  * fn_80171CE0 backed up to its enclosing structure (userData - 4).  Like
- * fn_80171930, fn_80171CE0 is one of these handlers that the game left empty:
+ * noopEmptyTriggerHandler, fn_80171CE0 is one of these handlers that the game left empty:
  * its body is a single blr, so this wrapper does nothing at runtime. */
 /* Callback wrapper: forward to the game-left-empty handler fn_80171CE0 with userData backed up to its enclosing structure (userData - 4); does nothing at runtime. */ void callEmptyHandlerCallbackB(int userData) { fn_80171CE0(userData - 4); }
 
