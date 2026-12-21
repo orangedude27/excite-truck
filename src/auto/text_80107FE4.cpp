@@ -24,7 +24,7 @@ extern "C" void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32, f32);
 extern "C" void SetCursorX__Q36nw4hbm2ut10CharWriterFf_801062CC(s32, f32);
 extern "C" void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
 extern "C" void freeRing3CppObjectIfDeleting(void*, unsigned int);
-extern "C" u8 fn_8010A33C(void);
+extern "C" u8 resFontGetConstantTwo(void);
 extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
 extern "C" s32 fn_80128668(void);
 extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
