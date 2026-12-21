@@ -1087,7 +1087,7 @@ extern double mslSqrt(double, double);
 extern unsigned int fn_802C9C50(void);
 extern unsigned int getViewportY(void);
 extern unsigned int getViewportHeight(void);
-extern unsigned int fn_802C9C48(void);
+extern unsigned int getViewportWidth(void);
 extern void normalizeVector(float *);
 extern int lerpPackedColor(int, int, float);
 extern void fn_802C8E70(void *, float *, float, float, float, float);
@@ -1174,7 +1174,7 @@ extern void fn_802C03F0(void *arg0)
   f29 = (float) fn_802C9C50();
   f28 = (float) getViewportY();
   f15 = (float) getViewportHeight();
-  f16 = (float) fn_802C9C48();
+  f16 = (float) getViewportWidth();
   f1 = ((float (*)(void *)) ((void **) (vo = *((void ***) (((char *) arg0) + 0x2C58)))[0])[6])(vo);
   f27 = lbl_80564E00 / (f16 * f1);
   if (((float) fabs(s[91])) < lbl_80564E04)

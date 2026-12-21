@@ -700,7 +700,7 @@ extern "C" void dumpGartSetTable(void *table, const char *outputHandle) {
 #pragma dont_inline reset
 
 extern "C" s32 getViewportHeight(void);
-extern "C" s32 fn_802C9C48(void);
+extern "C" s32 getViewportWidth(void);
 extern "C" f32 lerpOnLineAtX(f32, f32, f32, f32, f32);
 struct FloatPair80145A24 { f32 first; f32 second; };
 extern "C" f32 lbl_805615F4; /* 640.0f, screen width */
@@ -717,17 +717,17 @@ extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
  * at half the viewport height minus 0.5 of that window, onto [0, 480]. */
 extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     struct FWrap { f32 v; } correction;
-    f32 screenX = lerpOnLineAtX(sZeroDepth, (f32)(s32)fn_802C9C48(),
+    f32 screenX = lerpOnLineAtX(sZeroDepth, (f32)(s32)getViewportWidth(),
                               sZeroDepth, lbl_805615F4,
                               (f32)*(s32 *)((u8 *)sample + 4));
-    f32 span = lbl_805615F8 * (f32)(s32)fn_802C9C48();
+    f32 span = lbl_805615F8 * (f32)(s32)getViewportWidth();
     correction.v = span * lbl_805615D0;
     s32 rawMid = (s32)getViewportHeight();
     s32 signBit = ((u32)rawMid >> 31);
     s32 mid = (s32)(signBit + rawMid) >> 1;
     f32 rangeStart = (f32)mid - correction.v;
     f32 screenY = lerpOnLineAtX(rangeStart,
-                              rangeStart + lbl_805615F8 * (f32)(s32)fn_802C9C48(),
+                              rangeStart + lbl_805615F8 * (f32)(s32)getViewportWidth(),
                               sZeroDepth, lbl_805615FC,
                               (f32)*(s32 *)((u8 *)sample + 8));
     FloatPair80145A24 coords;
