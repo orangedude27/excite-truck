@@ -1689,7 +1689,7 @@ void gxApplyTransformRecord(int arg0)
   }
 
 }
-extern unsigned char lbl_8055FD78;
+extern unsigned char gRenderEnabled;
 extern int GXSetCullMode(int);
 extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
 extern int gTileGridWidth;
@@ -1724,7 +1724,7 @@ int FileOpenSecondary(unsigned char *);
 
 /* GX render-enable flag: cleared just before the end-of-frame flush (endFrameFlush) and set again after. */
 void fn_802D08C4(unsigned char enabled) {
-#define renderEnabled lbl_8055FD78
+#define renderEnabled gRenderEnabled
     renderEnabled = enabled;
 #undef renderEnabled
 }
@@ -3702,7 +3702,7 @@ extern unsigned long gGxDynamicData;
 extern unsigned char gGxFogState[];
 extern unsigned long gxPackRGBA();
 extern int gxAllocDisplayListBuffer(int);
-extern unsigned char lbl_8055FD78;
+extern unsigned char gRenderEnabled;
 extern int gTileGridWidth;
 extern int gTileGridHeight;
 extern unsigned char gTileGridMode;
