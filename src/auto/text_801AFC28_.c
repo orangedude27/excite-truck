@@ -305,7 +305,12 @@ extern f32 lbl_805625A0, sMinSpinSpeed, sSpinRightingTorqueScale, sSpinYawTorque
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* Per-frame update of an active spinning phob body: run the rigid-body step, clamp Y to the -500 cull height, damp the angular (+0x124) and linear (+0x118) velocities, and while the body still spins apply a righting torque about the up axis plus a yaw torque taken from the velocity, then probe the ground under it; a body with no ground contact stays parked at the cull height. */ void updateSpinningPhob(void *phob)
+/* Per-frame update of an active spinning phob body: run the rigid-body step, clamp its Y
+ * to the -500 cull height, damp the angular (+0x124) and linear (+0x118) velocities, and
+ * while the body still spins apply a righting torque about the world up axis plus a yaw
+ * torque taken from the velocity, then probe the ground under it; a body with no ground
+ * contact stays parked at the cull height. An inactive phob drops its child-node list. */
+void updateSpinningPhob(void *phob)
 {
   u8 *self = (u8 *) phob;
   f32 angularSpeed;
@@ -328,25 +333,25 @@ extern f32 lbl_805625A0, sMinSpinSpeed, sSpinRightingTorqueScale, sSpinYawTorque
   f32 out12c;
   f32 out128;
   s32 noGround;
-  if ((*((u8 *) (self + 0x1F8))) != 0)
+  if (*(u8 *)(self + 0x1F8) != 0)
   {
     f32 v12c;
     fn_8017B81C();
-    if ((*((f32 *) (self + 0x64))) < lbl_80562598)
+    if (*(f32 *)(self + 0x64) < lbl_80562598)
     {
-      *((f32 *) (self + 0x64)) = lbl_80562598;
+      *(f32 *)(self + 0x64) = lbl_80562598;
     }
-    *((f32 *) (self + 0x124)) *= 0.99996662f;
-    *((f32 *) (self + 0x128)) *= 0.99996662f;
-    *((f32 *) (self + 0x12C)) *= 0.99996662f;
-    *((f32 *) (self + 0x118)) *= 0.9996674f;
-    *((f32 *) (self + 0x11C)) *= 0.9996674f;
-    *((f32 *) (self + 0x120)) *= 0.9996674f;
+    *(f32 *)(self + 0x124) *= 0.99996662f;
+    *(f32 *)(self + 0x128) *= 0.99996662f;
+    *(f32 *)(self + 0x12C) *= 0.99996662f;
+    *(f32 *)(self + 0x118) *= 0.9996674f;
+    *(f32 *)(self + 0x11C) *= 0.9996674f;
+    *(f32 *)(self + 0x120) *= 0.9996674f;
     angularSpeed = PSVECMag(self + 0x124);
     noGround = 1;
     if (angularSpeed > sMinSpinSpeed)
     {
-      value = *((f32 *) (self + 0x40));
+      value = *(f32 *)(self + 0x40);
       upAxis[0] = lbl_80562578;
       upAxis[1] = lbl_80562588;
       upAxis[2] = lbl_80562578;
@@ -382,12 +387,12 @@ extern f32 lbl_805625A0, sMinSpinSpeed, sSpinRightingTorqueScale, sSpinYawTorque
     }
     if (noGround != 0)
     {
-      *((f32 *) (self + 0x64)) = lbl_80562598;
+      *(f32 *)(self + 0x64) = lbl_80562598;
     }
   }
   else
   {
-    *((s32 *) (self + 0x1E4)) = 0;
+    *(s32 *)(self + 0x1E4) = 0;
   }
 }
 #pragma pop
