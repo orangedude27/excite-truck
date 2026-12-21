@@ -993,7 +993,7 @@ check:
         goto loop;
 }
 #pragma pop
-void stuntCarEffectResetStub(void) {
+/* Empty reset callback in the stunt-car effect system; does no work. */ void stuntCarEffectResetStub(void) {
     /* Intentionally empty reset callback in the stunt-car effect system: does no work. */
 }
 
