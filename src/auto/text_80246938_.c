@@ -1401,7 +1401,7 @@ void* destroyUiGroupObject(void *object, s32 shouldDelete) {
     return 0;
 }
 
-extern s32 fn_8020A640(void);
+extern s32 getMusicPlayFlag(void);
 extern s32 lbl_802FA498[5];
 extern void startMusic(void);
 #pragma opt_propagation off
@@ -1435,7 +1435,7 @@ extern "C" char lbl_803432B4[];
     };
     struct TextObj textElement;
     void *textPtr;
-    if (fn_8020A640() == 0) {
+    if (getMusicPlayFlag() == 0) {
         startMusic();
     }
     textElement.f14 = 0;
@@ -1726,7 +1726,7 @@ extern void stopMusic(void);
 /* Run one frame of an mdemo's end timer: fade the music over the last 400 ms of the window when this ending type fades music, then end the demo with a type-specific result and restore music volume. */ void updateMdemoEnding(MdemoEnding *demo) {
     /* Run one frame of an mdemo end-of-demo timer.  Over the last 400 ms of the
      * demo window the music is faded out - for the ending types flagged in
-     * musicEndings, and only while a tune is playing (fn_8020A640) - and once
+     * musicEndings, and only while a tune is playing (getMusicPlayFlag) - and once
      * the window has run out the fade-out that ends the demo is requested, with
      * a result code saying which ending it was; the music is then stopped and
      * its volume put back.  A type-1 demo with no duration ends on its own, so
@@ -1739,7 +1739,7 @@ extern void stopMusic(void);
         return;
 
     now = KERNEL_GetTimeMs();
-    if ((demo->musicEndings & demo->endingType) != 0 && fn_8020A640() != 0) {
+    if ((demo->musicEndings & demo->endingType) != 0 && getMusicPlayFlag() != 0) {
         elapsed = now - demo->startMs;
         duration = demo->durationMs;
         if (elapsed > duration - MUSIC_FADE_MS) {
@@ -1758,7 +1758,7 @@ extern void stopMusic(void);
         case 2: requestFadeResult(demo, -2); break;
         default: Abend_Panic(UNHANDLED_ENDING, demo->endingType); break;
         }
-        if ((demo->musicEndings & demo->endingType) != 0 && fn_8020A640() != 0) {
+        if ((demo->musicEndings & demo->endingType) != 0 && getMusicPlayFlag() != 0) {
             stopMusic();
             setMusicVolumeScaledBySaved(FADE_ONE);
         }

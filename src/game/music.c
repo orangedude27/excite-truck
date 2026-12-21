@@ -15,7 +15,7 @@ void stopMusic(void) {
 #pragma dont_inline off
 
 /* Return the global music-play enabled flag (set by startMusic, cleared by stopMusic). */
-char fn_8020A640(void) {
+char getMusicPlayFlag(void) {
     return musicPlayFlag;
 }
 
@@ -35,7 +35,7 @@ extern f32 gMusicVolumeSetting;
 
 #pragma scheduling invalid_target
 /* Music-playback enable: log "music: play!" and set the music-enabled flag. */
-/* Enable music playback: log "music: play!" and set the global music-play flag. */ /* Music_Play: log "music: play!" and set the global music-play flag (musicPlayFlag) to 1; paired with stopMusic (stop) and fn_8020A640 (status). */ void startMusic(void) {
+/* Enable music playback: log "music: play!" and set the global music-play flag. */ /* Music_Play: log "music: play!" and set the global music-play flag (musicPlayFlag) to 1; paired with stopMusic (stop) and getMusicPlayFlag (status). */ void startMusic(void) {
     Abend_Log(lbl_8033C308);
     musicPlayFlag = 1;
 }
