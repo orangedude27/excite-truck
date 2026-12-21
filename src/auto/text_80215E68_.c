@@ -431,7 +431,6 @@ extern u32 gUiModeFlag;
     sUiFrameCallback = 0;
 }
 /* Empty teardown hook for the UI window-group subsystem; shutdownUISubsystem calls it to back down what resetUiWindowGroupState set up. */ void shutdownUiWindowGroupSubsystem(void) {
-    /* Intentional no-op: empty callback/placeholder, touches no state. */
 }
 
 extern char sWidgetWindowAllocName[];
