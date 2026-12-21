@@ -21,7 +21,7 @@ int writeTexelNibble(short, short, unsigned int);
 /* No-op constructor for each 0x48-byte TreeHitRecord in the hit ring
  * (gTreeHitRecords): fn_8002F53C calls it once per element while fn_802C1BB4
  * builds the array, but the records need no per-element setup. */
-void noOpTreeHitRecordCtor(void) {}
+/* Empty no-op constructor for each 0x48-byte TreeHitRecord in the gTreeHitRecords ring; the records need no per-element setup. */ void noOpTreeHitRecordCtor(void) {}
 
 /* Intentionally empty no-op; one of a run of placeholder entry points kept in the table. */
 void fn_802C1C2C(void) {}
