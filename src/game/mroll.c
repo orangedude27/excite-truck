@@ -1001,7 +1001,7 @@ s32 MRoll_getActivePlayerCountWrapper(void) { MRoll_getActivePlayerCount(); }
 extern void MRoll_getPlayerInfo();
 /* Wrapper for MRoll_getPlayerInfo: looks up the active mroll player slot for a driver
  * index and writes that slot's vehicle/track params through the out pointers. */
-void fn_802411D0(void) { MRoll_getPlayerInfo(); }
+void MRoll_getDriverInfo(void) { MRoll_getPlayerInfo(); }
 
 #pragma dont_inline MRollBothControllersReady
 /* Return nonzero when both player controller ports (0 and 1) report connected. */

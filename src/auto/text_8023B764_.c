@@ -209,7 +209,7 @@ void MSingle_RefreshDrivers(void) {
     setRecordEntryCount();
     for (driverIndex = 0; driverIndex < driverCount; driverIndex++) {
         driverId = *(s32 *)((u8 *)getCarDef(driverIndex) + 4);
-        fn_802411D0(driverIndex, &vehicleId, &overrideValue, &league);
+        MRoll_getDriverInfo(driverIndex, &vehicleId, &overrideValue, &league);
         initLeagueEntry(league, driverIndex);
         resetPlayerDriver(driverIndex);
         applyDriverSelection(driverIndex, driverId, vehicleId, overrideValue);
