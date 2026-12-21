@@ -15,10 +15,10 @@ extern void fn_8000D838(struct StaticDtorRecord *record);
 /* .ctors entry the compiler generated for this file: hand its static-destructor
  * record to fn_8000D838, which tags it and links it onto the global chain of
  * objects to destroy at exit. */
-void fn_801293AC(void) {
+void registerModuleStaticDtorRecord(void) {
     fn_8000D838(lbl_8055DFB0);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801293AC_0)(void) = fn_801293AC;
+__declspec(section ".ctors") void (* const _ctor_fn_801293AC_0)(void) = registerModuleStaticDtorRecord;
 #pragma force_active reset
