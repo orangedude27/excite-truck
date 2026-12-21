@@ -296,7 +296,7 @@ extern "C" s32 applyOptionsAndToggleEraseDataGroup(void) {
 #pragma cplusplus reset
 #pragma pop
 /* Return this widget's byte field at offset 0x20. */
-unsigned char fn_80239F6C(void *widget) { return *(unsigned char *)((char *)widget + 0x20); }
+unsigned char isEraseDataPageSelected(void *widget) { return *(unsigned char *)((char *)widget + 0x20); }
 
 extern s32 fn_802C83C4(void);
 extern s32 getSoundMode(void);
