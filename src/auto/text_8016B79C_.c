@@ -113,7 +113,7 @@ typedef struct { s32 w[12]; } Blk8016C768;
 // array constructor constructNewArray, which returns the first entry (0x10 past the
 // array header it keeps there).  data/data2 both hold that pointer, count is
 // how many entries there are and index is the next entry to hand out;
-// nextObjectFileEntry/appendRingSetEntry return entry index and advance it, getObjectFileListFilledCount reads
+// nextObjectFileEntry/appendRingSetEntry return entry index and advance it, getObjectFileListCount reads
 // the index back as how many entries were filled in.
 typedef struct { s32 data; s32 index; s32 count; s32 data2; } List8016C768;
 #pragma cplusplus on
