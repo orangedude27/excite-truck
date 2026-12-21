@@ -835,7 +835,7 @@ void *fn_802BD478(int arg0, volatile int *arg1)
 #pragma pop
 
 /* Return the sum of two integers (used to advance a stored value by a delta). */
-int relocateTreeOffset(int value, int delta) { return value + delta; }
+/* Relocate a treelist.trl offset: add the block's load base so a stored relative offset becomes a real pointer. */ int relocateTreeOffset(int storedOffset, int loadBase) { return storedOffset + loadBase; }
 
 #pragma cplusplus on
 extern "C" void fn_802BD5B0(void *arg0, int arg1) {
