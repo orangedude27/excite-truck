@@ -417,10 +417,10 @@ extern float lbl_80562734;
     }
 }
 #pragma pop
-void applyPathSampleNoRotation(int obj, int source, float offset) {
+/* Place an object from an interpolated path sample through the core position path, with no final rotation (angle 0.0f). */ void applyPathSampleNoRotation(int placement, int sample, float offset) {
     /* Position `obj` from `source` (a value/t descriptor) via the core
      * interpolation/normalization path, with no final rotation (angle 0.0f). */
-    fn_801B7760(obj, source, offset, lbl_80562708);
+    fn_801B7760(placement, sample, offset, lbl_80562708);
 }
 
 #pragma dont_inline applyPathSample
