@@ -4332,7 +4332,7 @@ char *getTriggerASENameTable(void) {
 }
 
 /* Return the current state field (+0x4) of the effect object. */
-int fn_801D8EFC(void *object) {
+int getTriggerAseState(void *object) {
     return ((UnkStruct_801D701C *)object)->state;
 }
 
