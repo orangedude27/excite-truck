@@ -486,7 +486,7 @@ next:
 }
 #pragma cplusplus reset
 /* Empty stub. */
-void noopModelSystemStub(void) {
+/* Empty placeholder in the scene-node/model-system module; no callers found. */ void noopModelSystemStub(void) {
 
 }
 
