@@ -3233,7 +3233,7 @@ void fn_801C855C(void)
 }
 
 /* Tail-call thunk that forwards to drawScreenRect. */
-void drawScreenRectThunk(void) {
+/* Tail-call thunk forwarding to drawScreenRect. */ void drawScreenRectThunk(void) {
     drawScreenRect();
 }
 
