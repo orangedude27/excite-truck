@@ -160,7 +160,7 @@ void resetSoundGroupCount(void) {
     if ((unsigned char)gSceneOwnedElsewhere == 0) noopWorldBeginHook(scene);
     resetPendingEntryCountThunk(); initTransientWorldSystems(scene); initClothSystems(); resetViewToDefaults(scene + 0x3e4);
     setFadeColorByViewMode(); noopWorldStartHook(); waitForTrackEffectResources(); initArenaEvent(scene);
-    createSceneCallbackSingleton(); fn_8013477C(scene); initStaticGobSubsystem(scene); fn_80265D8C(scene);
+    createSceneCallbackSingleton(); fn_8013477C(scene); initStaticGobSubsystem(scene); worldSceneInitStub(scene);
     updateProgressMessage("load track", lbl_80562DA0); initGroundFromTrackFile(0);
     initializeTrackGrf(scene); getContestSlotEntry(*(long *)(scene + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
     initObjectResourcesIfIdle(scene); fn_801E96D8(scene); ensureEBSceneContextLoaded(); buildScenePhysicsObjects(scene);
