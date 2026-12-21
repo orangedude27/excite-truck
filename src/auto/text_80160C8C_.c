@@ -3700,7 +3700,7 @@ void *__AXGetStudio_80165834(void) {
 /* Placeholder handler for the challenge-list UI: always answers "yes".  Reached only
  * through the module's callback table, and paired with alwaysFalseStubE, which always
  * answers "no". */
-int alwaysTrueStubE(void) { return 1; }
+/* Challenge-list UI callback stub: always answers "yes" via the module's callback table. */ int alwaysTrueStubE(void) { return 1; }
 
 /* Always-0 (false) companion stub of alwaysTrueStubE, reached through the
  * challenge-list UI callback table / chalsubtaskmgr vtable slot 0x1C. */
