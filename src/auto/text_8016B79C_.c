@@ -1832,7 +1832,7 @@ void resetChallengeCountdown(void *timerPair) {
 
 /* Read the enable flag byte at +0x9C of the TObj4C object (set to 1 on creation,
  * cleared on reset, gates its +0xA0 timer/countdown logic). */
-u8 fn_8016E320(void *object) {
+u8 getObjectEnabledFlag(void *object) {
     return *(u8 *)((u8 *)object + 0x9c);
 }
 
