@@ -1869,7 +1869,7 @@ void fn_80181438(void) {
 
 /* Empty virtual method of the DriverInterface base class: base vtable
  * lbl_80331EFC slot +0x78, a no-op default like the neighbouring stubs at
- * slots +0x74 (fn_80181438) and +0x7C (fn_80181440), just before the deleting
+ * slots +0x74 (fn_80181438) and +0x7C (noopStub80181440), just before the deleting
  * destructor at +0x80. The live vtable lbl_80331E78 has no such slot, so this
  * base implementation is never dispatched on a constructed DriverInterface. */
 void fn_8018143C(void) {
@@ -1877,7 +1877,7 @@ void fn_8018143C(void) {
 }
 
 /* No-op stub (empty function). */
-void fn_80181440(void) {
+void noopStub80181440(void) {
 }
 
 /* Return the driver's sound id (soundId at +0x34C), derived from its AX stack head. */
@@ -1928,8 +1928,12 @@ extern "C" float fn_80181498(void *arg0) {
         virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
         virtual void f20(); virtual int f21();
     };
-    float a = (*(float *)((char *)arg0 + 0xC) > 1.0f) ? *(float *)((char *)arg0 + 0xC) : 1.0f;
-    float b = (*(float *)((char *)arg0 + 0xC) < -1.0f) ? -1.0f : *(float *)((char *)arg0 + 0xC);
+    float b;
+    float a;
+    a = *(float *)((char *)arg0 + 0xC);
+    a = (a > 1.0f) ? a : 1.0f;
+    b = *(float *)((char *)arg0 + 0xC);
+    b = (b < -1.0f) ? -1.0f : b;
     a = (a < (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10))) ? (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10)) : a;
     a = (a > b) ? b : a;
     if (((Callback *)arg0)->f21() != 0) {
