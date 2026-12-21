@@ -1271,10 +1271,8 @@ void updateTipsOverlayFade(void) {
 }
 
 void initOverlayConfig(void) {
-    #define InitOverlayConfig loadTipsOverlayResources
-    /* Initialize the tips/results overlay config from the game's config block. */
-    InitOverlayConfig();
-    #undef InitOverlayConfig
+    /* Initialize the tips/results overlay config (original name InitOverlayConfig). */
+    loadTipsOverlayResources();
 }
 
 void shutdownTipsOverlay(void) {
