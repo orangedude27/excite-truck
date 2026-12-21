@@ -746,7 +746,7 @@ void clearSceneMaterialLists(void) {
 }
 #pragma cplusplus reset
 /* Empty stub. */
-void noopEBEffectsStub(void) {
+/* Empty no-op stub in the EB water/effects unit; no callers found. */ void noopEBEffectsStub(void) {
 
 }
 
