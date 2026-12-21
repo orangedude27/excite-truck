@@ -145,7 +145,7 @@ extern void setIntOption(int, const char *, int);
 extern void *gDisplayType;
 /* No-op callback registered under the name "mr" in the drawlist callback table;
  * it does nothing when invoked and is only present to occupy that slot. */
-void fn_802C82C0(void) {
+void drawListMrNoopCallback(void) {
 }
 
 #pragma cplusplus on
@@ -250,7 +250,7 @@ void DrawList_init(void) {
     setCachedCullMode(0);
     if (optionsTableAllocated() != 0) {
         LoadIntOptionValue(1, lbl_8034B498, (int *)&gDisplayType);
-        sDrawlistCallbackId = registerReloadCallback((int)&lbl_8055D02C, (int)fn_802C82C0);
+        sDrawlistCallbackId = registerReloadCallback((int)&lbl_8055D02C, (int)drawListMrNoopCallback);
     }
 }
 #pragma pop
@@ -261,9 +261,9 @@ extern int sDrawlistCallbackId;
 extern int blendVertexOrientation(void *, int, int, float, float, float, float, float);
 extern int drawGenericDrawListThunk(int);
 void DrawList_UnregisterCallbackAndShutdown(void) {
-    /* Unregister the "mr" drawlist callback (fn_802C82C0) while the options table is active, invalidate its id, then shut down drawlists via mrModelEnd. */
+    /* Unregister the "mr" drawlist callback (drawListMrNoopCallback) while the options table is active, invalidate its id, then shut down drawlists via mrModelEnd. */
     if (optionsTableAllocated() != 0) {
-        releaseCallbackSlot(sDrawlistCallbackId, fn_802C82C0);
+        releaseCallbackSlot(sDrawlistCallbackId, drawListMrNoopCallback);
         sDrawlistCallbackId = -1;
     }
     mrModelEnd();
