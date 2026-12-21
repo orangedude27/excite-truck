@@ -182,7 +182,7 @@ extern u8 lbl_80323AF8[];
 
 extern u8 lbl_803231D8[];
 extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
-extern "C" s32 fn_800F2824(void *, s32, void *);
+extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
 extern "C" s32 fn_800F282C(void *, s32, s32, void *);
 extern "C" void *memcpy(void *, const void *, u32);
 
@@ -1322,7 +1322,7 @@ extern "C" void ResetSoundPlayer(void *soundPlayer) {
 s32 nw4hbm::snd::MemorySoundArchive::detail_GetFileAddress(u32 soundId) const {
     struct { s32 v[13]; } fileInfo;
     if (!fn_800F283C((void *)this, soundId, 0, &fileInfo.v[0])) return 0;
-    if (!fn_800F2824((void *)this, fileInfo.v[0], &fileInfo.v[8])) return 0;
+    if (!soundArchiveReadGroupInfo((void *)this, fileInfo.v[0], &fileInfo.v[8])) return 0;
     if (!fn_800F282C((void *)this, fileInfo.v[0], fileInfo.v[1], &fileInfo.v[2])) return 0;
     if (fileInfo.v[9] != 0) return 0;
     return (fileInfo.v[3] + *(u32 *)((u8 *)this + 0x108)) + fileInfo.v[10];
@@ -1331,7 +1331,7 @@ s32 nw4hbm::snd::MemorySoundArchive::detail_GetFileAddress(u32 soundId) const {
 extern u8 lbl_803231D8[]; /* nw4r::snd::MemorySoundArchive::MemoryFileStream vtable */
 #define sMemoryFileStreamVtable lbl_803231D8
 extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
-extern "C" s32 fn_800F2824(void *, s32, void *);
+extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
 extern "C" s32 fn_800F282C(void *, s32, s32, void *);
 extern "C" s32 detail_GetWaveDataFileAddress__Q36nw4hbm3snd18MemorySoundArchiveCFUl_800ECD14(void *archive, u32 id) {
     /* Resolves the absolute wave data file address for a sound archive item id.
@@ -1339,7 +1339,7 @@ extern "C" s32 detail_GetWaveDataFileAddress__Q36nw4hbm3snd18MemorySoundArchiveC
     struct { s32 v[13]; } info;
 
     if (!fn_800F283C(archive, id, 0, &info.v[0])) return 0;
-    if (!fn_800F2824(archive, info.v[0], &info.v[8])) return 0;
+    if (!soundArchiveReadGroupInfo(archive, info.v[0], &info.v[8])) return 0;
     if (!fn_800F282C(archive, info.v[0], info.v[1], &info.v[2])) return 0;
     if (info.v[9] != 0) return 0;
     return (info.v[5] + *(u32 *)((u8 *)archive + 0x108)) + info.v[12];
@@ -3914,6 +3914,6 @@ extern "C" void fn_800F0750(void) {
 
   extern u8 lbl_803231D8[];
 extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
-extern "C" s32 fn_800F2824(void *, s32, void *);
+extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
 extern "C" s32 fn_800F282C(void *, s32, s32, void *);
 extern "C" void *memcpy(void *, const void *, u32);

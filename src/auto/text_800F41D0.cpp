@@ -491,7 +491,7 @@ extern "C" s32 soundArchiveReadBankInfo(void *archive, u32 bankIndex, void *bank
 
 extern "C" s32 ReadGroupInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9GroupInfo(void *, u32, void *);
 #pragma dont_inline on
-extern "C" s32 fn_800F2824(void *archive, u32 groupIndex, void *groupInfo);
+extern "C" s32 soundArchiveReadGroupInfo(void *archive, u32 groupIndex, void *groupInfo);
 
 #pragma dont_inline reset
 
@@ -893,8 +893,8 @@ extern "C" const char lbl_80324E5C[];
 #define kLoaderSourceFile lbl_80324E40 /* "snd_SoundArchiveLoader.cpp" */
 #define kMsgNullAllocator lbl_80324E5C  /* "NW4HBM:Pointer must not be NULL (allocater)" */
 /* SoundArchive::ReadGroupInfo(u32 group, GroupInfo*): the archive-level wrapper
-   around the file reader's method, currently unnamed as fn_800F2824. */
-#define ReadGroupInfo__Q36nw4hbm3snd12SoundArchiveCFUlPQ46nw4hbm3snd12SoundArchive9GroupInfo fn_800F2824
+   around the file reader's method, currently unnamed as soundArchiveReadGroupInfo. */
+#define ReadGroupInfo__Q36nw4hbm3snd12SoundArchiveCFUlPQ46nw4hbm3snd12SoundArchive9GroupInfo soundArchiveReadGroupInfo
 
 // The stream a SoundArchive opens for the loader: detail::OpenFileStream,
 // OpenGroupStream and OpenGroupWaveDataStream all return one.  The two leading
