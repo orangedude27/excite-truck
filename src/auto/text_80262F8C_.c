@@ -464,7 +464,7 @@ void fn_8026381C(void) {}
 #pragma pop
 /* No-op virtual slot 0x64 of the menu-widget vtable baseMenuWidgetVtable: this widget
  * leaves this method as an empty stub. */
-void menuWidgetSlot0x64NoopStub(void) {}
+/* No-op virtual slot 0x64 of the menu-widget vtable baseMenuWidgetVtable; this widget leaves this method as an empty stub. */ void menuWidgetSlot0x64NoopStub(void) {}
 
 /* Input codes the menu widgets handle: Windows virtual-key codes with a 0x100 base,
  * as in the other menu files (text_80243460_.c, text_80218E98.cpp). */
