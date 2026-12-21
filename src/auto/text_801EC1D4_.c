@@ -942,7 +942,7 @@ void fn_801ED694(long renderObj) {
 extern float getPlayerProgress(int);
 extern void setCameraProjection(float, float, float);
 extern void HomeMenu_applySavedFade(int);
-extern int fn_801E7E2C(void);
+extern int getNoSlotSentinel(void);
 extern void DrawList_beginMode2Draw(void *, void *, void *, void *, void *);
 extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void DrawList_RestoreNormalMode(void);
@@ -978,7 +978,7 @@ void drawVehicleInteriorView(void *arg0)
   int res;
   setCameraProjection(lbl_80562E9C, lbl_80562EA0, getPlayerProgress(-1));
   HomeMenu_applySavedFade(2);
-  if (fn_801E7E2C() != (-1))
+  if (getNoSlotSentinel() != (-1))
   {
     v[1] = lbl_80562EA8; v[2] = lbl_80562E88; v[0] = lbl_80562EA4;
     *((int *) (&v[3])) = -1;

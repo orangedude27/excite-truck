@@ -384,7 +384,7 @@ void endRaceEntry(void *sceneData) {
 /* Return the current frame's delta time in seconds (sDeltaTimeSeconds, refreshed by updateFrameData). */ float readFrameTime(void) { extern float sDeltaTimeSeconds; return sDeltaTimeSeconds; }
 
 /* Constant getter in the frame/player code: always returns -1 (the "none" sentinel). */
-long fn_801E7E2C(void) {
+long getNoSlotSentinel(void) {
     return -1;
 }
 
