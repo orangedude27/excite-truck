@@ -2959,8 +2959,8 @@ void setTruckSteeringField25E0(void *truck, f32 value) {
     *(f32 *)((u8 *)truck + 0x25E0) = value;
 }
 
-/* Set the truck's physics float at +0x25E4, the third of the triplet at
- * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState/fn_80183E7C) sets to 0/0/1. */
+/* Set the truck physics brake scalar at +0x25E4 (0 = coasting, 1 = full brake;
+   setDriverBrake forwards the clamped request, and resetVehicleState restores 1.0). */
 void setTruckBrakeValue(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25E4) = value; }
 
 /* Set the truck's float at +0x25E8, one of the run of interpolated/reset
