@@ -784,7 +784,7 @@ extern long queueTrackDeltaBackward(long);
 extern long GetPlayerCarIndex(long);
 extern unsigned char *getCarRecord(long);
 extern long cameraSetWantedSubject(long, long);
-extern long fn_8026A2C8(void);
+extern long getRealCarRecordCountAlias(void);
 extern unsigned long sSlotConfigIdCache[];
 /* Queue a backward (-1) track-selection delta for a player, using the current player when the index is negative. */
 void queueTrackDeltaBackwardForPlayer(long playerIndex) {
@@ -815,7 +815,7 @@ extern long queueTrackDelta(long);
     startCarIndex = carIndex;
 loop:
     carIndex = carIndex + 1;
-    carCount = fn_8026A2C8();
+    carCount = getRealCarRecordCountAlias();
     carIndex = carIndex % carCount;
     if (*getCarRecord(carIndex) == 0 && carIndex != startCarIndex) goto loop;
     cameraSetWantedSubject(carIndex, playerIndex);

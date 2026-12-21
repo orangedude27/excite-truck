@@ -219,7 +219,7 @@ typedef struct { float *p; float f; } Res_80266388;
 extern void samplePathAtPoint(Res_80266388 *, void *, void *);
 extern void *getDeitySlot(int);
 typedef double (*DblFn_80266388)(int, float, float);
-void fn_8026A2C8(void);
+void getRealCarRecordCountAlias(void);
 extern void fn_80274F74(void);
 extern int isPhysicsReady(void);
 struct VObj_80266388;
@@ -540,7 +540,7 @@ void fn_80266388(int unused, int mode, float *matrix, void *pos, void *owner) {
         p2[0] = t9; p2[1] = t11;
         samplePathAtPoint(&r, cam, p2);
         base = lbl_8055C4CC + (r.p[7] + r.p[6] * r.f);
-        count = ((int (*)(void))fn_8026A2C8)();
+        count = ((int (*)(void))getRealCarRecordCountAlias)();
         best = lbl_8055F49C;
         zero = lbl_80563C20;
         sel = 0;
@@ -639,7 +639,7 @@ void fn_80266A0C(float *fs, int unused, void *pos) {
         p2[0] = t9; p2[1] = t11;
         samplePathAtPoint(&r, cam, p2);
         base = lbl_8055C4CC + (r.p[7] + r.p[6] * r.f);
-        count = ((int (*)(void))fn_8026A2C8)();
+        count = ((int (*)(void))getRealCarRecordCountAlias)();
         best = lbl_8055F49C;
         zero = lbl_80563C20;
         sel = 0;
@@ -2518,7 +2518,7 @@ extern int pendingTrackDeltas[];
 }
 
 /* Tail-call alias: forwards to getRealCarRecordCount, passing through the car-info count in r3. */
-void fn_8026A2C8(void) {
+void getRealCarRecordCountAlias(void) {
     getRealCarRecordCount();
 }
 
