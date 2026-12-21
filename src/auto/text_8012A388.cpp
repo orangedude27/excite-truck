@@ -548,10 +548,10 @@ extern "C" s32 getStreamStartSector(s32 parser, s32 outSize) {
 }
 #pragma pop
 
-extern "C" void findStreamStartSector(s32 parser) {
-    /* Tail-call getStreamStartSector with no output-size pointer: look up and return a
-     * stream's start sector from its name without also fetching the byte size. */
-    getStreamStartSector(parser, 0);
+extern "C" void findStreamStartSector(s32 nameParser) {
+    /* Tail-call getStreamStartSector with no output-size pointer: return a stream's
+     * start sector from its name, without also fetching the byte size. */
+    getStreamStartSector(nameParser, 0);
 }
 
 #pragma push
