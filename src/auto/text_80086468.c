@@ -89,7 +89,7 @@ typedef struct { UINT8 tod; UINT8 app_id; } BtaHhSptTodLocal;
 typedef struct { UINT8 max_devt_spt; UINT8 _pad[3]; BtaHhSptTodLocal *p_devt_list; } BtaHhCfgLocal;
 extern u8 gkiTaskIdStub(void);
   extern char gkiErrStrBufSizeTooBig[];
-  extern char lbl_803187B0[];
+  extern char l2capLogW4L2caConRspEvtStr[];
   void rfc_send_buf_uih();
 void rfc_process_mx_message();
 
@@ -19207,7 +19207,7 @@ void l2c_csm_w4_l2ca_connect_rsp(void *p_ccb, u16 event, void *p_data)
     u16 local_cid = ccb->local_cid;
 
     if (l2cb_trace_level >= 4)
-        bteLogMsg1(0x80003, lbl_803187B0, event); /* "L2CAP - st: W4_L2CA_CON_RSP evt: %d" */
+        bteLogMsg1(0x80003, l2capLogW4L2caConRspEvtStr, event); /* "L2CAP - st: W4_L2CA_CON_RSP evt: %d" */
 
     switch (event)
     {
