@@ -980,7 +980,7 @@ extern "C" void fn_80182DF4(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 /* Empty stub (no operation). */
-void noopCarBuildHook(void) {
+/* Empty no-op hook in the car build sequence; called with (car object, car settings) from fn_80182074. */ void noopCarBuildHook(void) {
 
 }
 
