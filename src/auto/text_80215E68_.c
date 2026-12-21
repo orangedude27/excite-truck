@@ -508,8 +508,9 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
     UiGroup_DisableSoundGroup();
 }
 
-/* UIWindow_DispatchToGroup: forward to the window method that calls a virtual
- * handler on each child widget belonging to the given group. */
+/* UIWindow_DispatchToGroup: forward (window, groupId, arg1, arg2) unchanged to
+ * dispatchUiGroupSound, which picks the child widgets of that group by the
+ * group's bit in their sound mask and invokes their virtual sound handler. */
 void uiWindowDispatchToGroup(void) {
     dispatchUiGroupSound();
 }
