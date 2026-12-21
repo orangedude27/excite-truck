@@ -709,7 +709,7 @@ typedef struct SndClassList {
  * has no body for either: whatever they did was compiled out, leaving an empty
  * function the call still reaches. */
 #pragma dont_inline on
-extern "C" void fn_80208404(void) {
+extern "C" void SoundMgr_noopInsertHook(void) {
 	return;
 }
 #pragma dont_inline reset
@@ -734,7 +734,7 @@ void fn_80208408(void *arg0, void *arg1)
     *(void **)ent->ptr = obj;
     ((signed long *)((char *)h + off))[6]++;
     h->total++;
-    ((void (*)(void *))fn_80208404)(obj);
+    ((void (*)(void *))SoundMgr_noopInsertHook)(obj);
 }
 #pragma pop
 
