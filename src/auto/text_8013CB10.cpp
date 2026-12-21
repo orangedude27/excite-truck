@@ -4205,7 +4205,7 @@ extern "C" void clearZoneMasterFlag26C(ZoneMaster *self) {
     self->f26C = 0;
 }
 
-extern "C" s32 fn_8014320C(void) {
+extern "C" s32 getZoneMasterTagStub(void) {
     /* Return this getter's fixed value 0x1008 (an object-kind/size tag). */
     return 0x1008;
 }
