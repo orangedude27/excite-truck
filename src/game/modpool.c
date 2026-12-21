@@ -246,6 +246,6 @@ void modPoolOnLoadComplete(int modData, int loadedSize, void *poolSlot) {
 }
 
 /* Return the load state of this ModPool slot (0 = unused, 1 = loading, 2 = loaded). */
-int modPoolGetSlotState(void *slot) {
+/* Return the load state of this ModPool slot (0 = unused, 1 = loading, 2 = loaded). */ int modPoolGetSlotState(void *slot) {
     return *(int *)((char *)slot + 0x38);
 }
