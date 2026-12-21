@@ -482,7 +482,7 @@ int fn_8020921C(void) {
     return gNoSoundMessageRecord.value;
 }
 /* Trivial mixer helper: returns the supplied value advanced by 4. */
-int resetNullMixerVoiceState(int value) { return value + 4; }
+/* Null Mixer device method, slot +0x10 (reset) of the Null Mixer vtable (lbl_8033C058); the Voice backend's slot is VoiceSound_ResetState. The null backend keeps no voice state, so this just returns its argument advanced 4 bytes (the state block's count-slot offset). */ int resetNullMixerVoiceState(int statePtr) { return statePtr + 4; }
 
 /* Trivial mixer helper: always reports 1 (boolean true / success). Identical to alwaysTrueMixerStub2. */
 /* Constant-true mixer slot stub: always reports 1 (success/true); its sibling slot method alwaysTrueMixerStub2 does the same. */ int alwaysTrueMixerStub(void) { return 1; }
