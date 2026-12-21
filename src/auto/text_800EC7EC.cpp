@@ -1508,7 +1508,7 @@ extern "C" void fn_800ED058(s32 baseThis = 0) {
 // Return the f32 field at offset 0x38 of a sequence player object.
 /* Return the f32 field at offset 0x38 of a sequence player object. */ extern "C" f32 getSeqPlayerField38(void *seqPlayer) { return *(f32 *)((u8 *)seqPlayer + 0x38); }
 
-/* Return the f32 field at offset 0x30 of a sequence player object. */
+/* SeqPlayer vtable slot 0x58 getter: return the f32 parameter stored at byte +0x30 of the sequence player. */
 extern "C" f32 getSeqPlayerField30(void *seqPlayer) {
     return ((f32 *)seqPlayer)[0x30 / 4];
 }
