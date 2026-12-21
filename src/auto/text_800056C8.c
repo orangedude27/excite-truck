@@ -357,7 +357,7 @@ extern "C" s32 drawAllPlayerHuds(void) {
 // Empty no-op stub: one of a run of default callback slots that do nothing in this build.
 void noopDefaultCallback(void) { return; }
 
-void fn_80005B58(void) {
+void noopDefaultCallback3(void) {
     /* Empty no-op stub: one of a run of default callback slots that do nothing. */
     return;
 }
