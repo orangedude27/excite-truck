@@ -250,7 +250,7 @@ copied:
 #pragma scheduling on
 /* First of the two hooks the cache lookup lookupLineInfo runs on a freshly built
  * CacheResource before filing it in the cache table (lineInfoCache); the shipped
- * game leaves it empty, as it does fn_8013BFE4. */
+ * game leaves it empty, as it does lineInfoCacheResourceHook. */
 void lineInfoResourceInitHook1(CacheResource *resource) {
 
 }
@@ -258,7 +258,7 @@ void lineInfoResourceInitHook1(CacheResource *resource) {
 /* Hook run on a freshly built CacheResource by the cache lookup lookupLineInfo, just
  * after lineInfoResourceInitHook1 and before the resource is filed in the cache table
  * (lineInfoCache); the shipped game leaves it empty. */
-void fn_8013BFE4(CacheResource *resource) {
+void lineInfoCacheResourceHook(CacheResource *resource) {
 
 }
 
@@ -362,7 +362,7 @@ typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
     if (resource != 0)
     {
       ((void (*)(void *)) lineInfoResourceInitHook1)(resource);
-      ((void (*)(void *)) fn_8013BFE4)(resource);
+      ((void (*)(void *)) lineInfoCacheResourceHook)(resource);
     }
     if (resource != 0)
     {
