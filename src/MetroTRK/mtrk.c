@@ -12,6 +12,7 @@ u32 metroTrkNoopWriteHandler(void) {
     return 1;
 }
 
+/* MetroTRK debug-interface init hook (no-op in this retail build); invoked by address from __start. */
 void InitMetroTRK(void) {
 }
 
