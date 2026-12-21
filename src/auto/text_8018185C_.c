@@ -790,7 +790,7 @@ void fn_80182074(void *arg0, void *arg1) {
 extern void *operatorNew(int, const char *);
 extern void MRModel_GetBoundingBox(void *, float *, float *, float *, float *, float *, float *);
 extern void *createModelHandle(void *, const char *, int);
-extern float *fn_801E3630(void *);
+extern float *getModelHandlePosition(void *);
 extern void destroyModelHandle(void *);
 extern void *fn_801AE180(void);
 extern void *initCollisionGroup(void *, void *, void *);
@@ -849,7 +849,7 @@ extern "C" void fn_80182DF4(void *arg0) {
     MRModel_GetBoundingBox(self->model, &minX, &maxX, &minY, &maxY, &minZ, &maxZ);
     handle = createModelHandle(self->model, lbl_8055A3E8, -1);
     if (handle != 0) {
-        v = fn_801E3630(handle);
+        v = getModelHandlePosition(handle);
         nodeA.z = v[2];
         nodeA.x = v[0];
         nodeA.y = lbl_80561D70 + (maxY + self->pos.y);

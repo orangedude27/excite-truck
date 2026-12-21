@@ -476,7 +476,7 @@ void setTransformZRotation(s32 transformObj, f32 angle) {
 
 #pragma push
 #pragma small_data off
-float *fn_801E3630(void *handle) {
+float *getModelHandlePosition(void *handle) {
     /* Model-resource helper: return the float vector held at +0x5C of the handle (e.g. a node position). */
     return (float *)((char *)handle + 0x5C);
 }
