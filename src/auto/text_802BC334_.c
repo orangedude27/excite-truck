@@ -1225,7 +1225,6 @@ struct TreeGroup {
 /* Queue camera-facing CPU light sprites for tree-volume frame points within radius of the player, with alpha fading over the last 50 units. */ void DrawTreeVolumeCpuLights_802BDD8C(float radius) {
 #define BeginCpuLighting   enableCpuLighting
 #define EndCpuLighting     disableCpuLighting
-#define isDebugDrawEnabled fn_8020403C
 #define GetSwlMapSlot      getSwlMapTextureSlot
 #define BeginDrawList      DrawList_ResetAndBeginMode2
 #define EndDrawList        DrawList_RestoreNormalMode
