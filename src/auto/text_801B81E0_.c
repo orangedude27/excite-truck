@@ -324,7 +324,7 @@ extern "C" void updateArenaEventMode(void) {
 }
 #pragma cplusplus off
 /* No operation. */
-void fn_801B8488(void) {
+void noopStub801B8488(void) {
 
 }
 
