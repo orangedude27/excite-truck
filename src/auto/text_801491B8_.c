@@ -1163,9 +1163,9 @@ extern f32 sCurrentGameTime;
 /* Return the floating-point field at offset 0x2690 of this event object. */
 f32 fn_8014AEC8(void *event) { return *(f32 *)((u8 *)event + 0x2690); }
 
-void setEventCount(void *event, f32 value) {
+/* Set the event's float count at +0x104 (paired with getEventCount). */ void setEventCount(void *evt, f32 count) {
     /* Set the floating-point value at offset 0x104 of the event object (paired getter: getEventCount). */
-    ((f32 *)event)[0x41] = value;
+    ((f32 *)evt)[0x41] = count;
 }
 
 /* Return the event's float count at +0x104, which callers compare against a threshold and animate over. */ f32 getEventCount(void *evt) {
