@@ -102,7 +102,7 @@ extern "C" void rebuildActiveObjectList(void) {
 }
 #pragma dont_inline off
 #pragma cplusplus off
-/* Constant "return false" predicate, paired with fn_80177988 (always true);
+/* Constant "return false" predicate, paired with alwaysTrueBoolStub (always true);
  * serves as a default boolean callback. */
 long fn_80177980(void) {
     return 0;
@@ -110,7 +110,7 @@ long fn_80177980(void) {
 
 /* Constant "return true" predicate, paired with fn_80177980 (always false);
  * serves as a default boolean callback. */
-long fn_80177988(void) {
+long alwaysTrueBoolStub(void) {
     return 1;
 }
 
