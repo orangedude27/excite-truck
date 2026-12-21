@@ -427,7 +427,7 @@ extern s32 RjoySetRumbleLevel(s32, f32, f32);
 
 /* Virtual slot 0x10 of the unified-control menu widget's vtable decideOptionRowVtable:
  * this widget overrides that method with a no-op, so it has an empty body. */
-void fn_8026381C(void) {}
+void decideOptionRowSlot0x10Stub(void) {}
 
 /* Set the widget's +0x18 flag to 1 when the current menu page is the last page, else 0. */ void flagWidgetOnLastMenuPage(void *widget) {
 #define menuPageIndex activeMenuPage
