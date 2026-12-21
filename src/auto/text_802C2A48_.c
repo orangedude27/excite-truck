@@ -159,7 +159,7 @@ void resetSplitRegionTable(void);
 /* Tail-call wrapper: forwards the region index (r3) and float value (f1) left
    by the caller to setSplitRegionCopyValue, which stores it in the texture-copy cache
    table at splitRegionTable. */
-void setSplitScreenRegionCopyValue(void) { setSplitRegionCopyValue(); }
+/* Tail-call wrapper forwarding the caller's region index and float value to setSplitRegionCopyValue (texture-copy cache store). */ void setSplitScreenRegionCopyValue(void) { setSplitRegionCopyValue(); }
 
 /* No-op tail-call wrapper: forwards to the empty splitRegionNoop, so the arguments
    callers pass are ignored and nothing is changed. */
