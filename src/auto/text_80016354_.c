@@ -1,5 +1,5 @@
 #include "MSL/ctype.h"
-extern void fn_8001766C();
+extern void initDriverRecord();
 extern void *gVehicleInfoCount;
 extern void *gBaseEntryCount;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -43,7 +43,7 @@ void initDriverVehicleData(void) {
 
     slotIndex = 0;
     do {
-        fn_8001766C(slotIndex);  /* initialize base-driver slot `slotIndex` */
+        initDriverRecord(slotIndex);  /* initialize base-driver slot `slotIndex` */
         slotIndex++;
     } while (slotIndex < 4);
 
@@ -354,11 +354,11 @@ void applyDriverSelection(int driverIndex, int driverId, int vehicleId, int over
     }
 }
 
-/* Tail-call wrapper for external callers: branches to fn_8001766C, which
+/* Tail-call wrapper for external callers: branches to initDriverRecord, which
  * (re)initializes the DriverInfo record for the driver index left in r3 --
  * the argument passes straight through the branch. */
-/* Tail-call thunk forwarding to fn_8001766C. */ void resetPlayerDriver(void) {
-    fn_8001766C();
+/* Tail-call thunk forwarding to initDriverRecord. */ void resetPlayerDriver(void) {
+    initDriverRecord();
 }
 
 #pragma dont_inline getBaseDriver
@@ -849,7 +849,7 @@ extern char lbl_802FD040[];
 extern unsigned char lbl_802FD07C[];
 extern void *memset(void *, int, unsigned int);
 #pragma processor 750
-void fn_8001766C(int arg0)
+void initDriverRecord(int arg0)
 {
   unsigned char *base = sBaseDrivers;
   int offset = arg0 * 0x5C;
@@ -857,14 +857,14 @@ void fn_8001766C(int arg0)
   unsigned char *entry = entryBase + offset;
   int index = arg0;
   s32 offset68;
-  int offset8;
+  short offset8;
   memset(entry, 0, 0x5C);
   *((int *) (entry + 4)) = -1000;
   ((void (*)(char *, int, const char *, ...)) boundedSprintf)((char *) (entry + 8), 0x40, (const char *) lbl_802FD07C, index + 1);
   offset68 = index * 0x68;
   *((int *) (entry + 0x48)) = 1000;
   offset8 = index * 8;
-  base[0x430 + offset68] = 0;
+  base[((((((((((0x430 + offset68) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu] = 0;
   base[0x410 + offset8] = 0;
 }
 #pragma processor reset
