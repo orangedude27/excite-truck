@@ -7,9 +7,11 @@ typedef signed long s32;
    item callback and the DrawList mode restore, to let a title finalize the list. */
 void mlistEndSubmitHook(void) {}
 
-/* Empty placeholder hook: invoked in the single-player update when the checked
-   value exceeds 0.1, immediately before the fn_802DD754 screen effect. */
-void noopBlurEffectPreHook(void) {}
+/* Empty placeholder hook: invoked in the single-player update when the frame value at
+   playerFrameData + 0x58 (or the PA-hint constant 0.5f) exceeds 0.1, immediately
+   before the blur-copy screen effect fn_802DD754. */
+void noopBlurEffectPreHook(void) {
+}
 
 /* Reserve a starting cursor for a run of slotCount list slots; 0 tells the caller to skip the run. */
 /* Stub: reserves the start cursor for a run of slotCount list slots; always returns 0 here. */ s32 reserveListSlotRunCursor(s32 slotCount) {
