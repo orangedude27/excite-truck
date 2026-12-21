@@ -21,7 +21,7 @@ float ceilFloat(float);
 void *findGridCell(s32, s32, s32);
 void fn_802B9960(void);
 void fn_802B9AC8(void);
-int fn_802B9100(void);
+int alwaysAcceptRecordFilter(void);
 void freeStoredBufferAndClear(void *);
 s32 fn_802B9ACC(void *);
 void readRoadObjectBounds(void *, float *, float *);
@@ -329,7 +329,7 @@ extern "C" void *acquireRoadRecord(int road) {
 
 #pragma pop
 /* Stub filter callback: callers pass a record via a cast and expect zero to mean "accept"; always accepts. */
-int fn_802B9100(void) {
+int alwaysAcceptRecordFilter(void) {
     return 0;
 }
 
@@ -571,7 +571,7 @@ void fn_802B9108(short arg0) {
                     s32 ii;
                     for (ii = 0; ii < used; ii++) {
                         void *item = ((void **)cellNode->data)[ii];
-                        if (((u32 *)item)[2] != 2U || ((int (*)(void *))fn_802B9100)(record) == 0) {
+                        if (((u32 *)item)[2] != 2U || ((int (*)(void *))alwaysAcceptRecordFilter)(record) == 0) {
                             s32 flag = 0;
                             s32 gc;
                             void **arr;
