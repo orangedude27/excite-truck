@@ -12,12 +12,12 @@ void fn_802DB2A0(void) {}
 void fn_802DB2A4(void) {}
 
 /* Reserve a starting cursor for a run of slotCount list slots; 0 tells the caller to skip the run. */
-s32 fn_802DB2A8(s32 slotCount) {
+s32 reserveListSlotRunCursor(s32 slotCount) {
     return 0;
 }
 
 /* No-op stub marking the end of a list-building run; slotCount is the number of
-   slots finalized via fn_802DB2A8/fn_802DB2B0 in fn_802CDB5C. */
+   slots finalized via reserveListSlotRunCursor/fn_802DB2B0 in fn_802CDB5C. */
 void fn_802DB2B0(s32 slotCount) {}
 
 /* No-op model-manager hook forwarded by fn_802C8230; this build leaves it empty. */
