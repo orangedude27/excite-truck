@@ -1613,7 +1613,7 @@ void initInlineBufferList3(void *list) {
 
 /* No-op virtual stub in this build, next to selectorNoopVirtualStub and the default
  * getter selectorDisabledFeatureStub; no implementation is needed here. */
-void selectorNoopVirtualStub2(void) {
+/* No-op virtual stub in the selector UI; the build needs no implementation here. */ void selectorNoopVirtualStub2(void) {
 }
 
 /* Stub returning a default value of 0. */
