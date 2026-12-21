@@ -798,7 +798,7 @@ extern "C" int stricmp(const char *, const char *);
   return 0;
 }
 // Default no-op callback used by the layout builder when a node has no handler: returns 0.
-extern "C" s32 fn_80212338(void) { return 0; }
+extern "C" s32 defaultNoOpHandler(void) { return 0; }
 
 #define releaseHandle  fn_8022E4BC
 #define destroyLayout  unloadLayout
@@ -1012,7 +1012,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
             second = findLayoutNode(arg2, (char *)arg1 + 0x41, 3);
         s32 value1 = first != 0 ? *(s32 *)((char *)first + 0xC) : 0;
         s32 value2 = second != 0 ? *(s32 *)((char *)second + 8) : (s32)((char *)arg1 + 0x40);
-        s32 value3 = first != 0 ? *(s32 *)((char *)first + 8) : (s32)fn_80212338;
+        s32 value3 = first != 0 ? *(s32 *)((char *)first + 8) : (s32)defaultNoOpHandler;
         void *inner = operatorNew(0xC, strings + 0x32C);
         if (inner != 0) {
             *(void **)inner = lbl_8033D54C;
@@ -1042,7 +1042,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         void *first = findLayoutNode(arg2, (char *)arg1 + 0x20, 0);
         void *second = findLayoutNode(arg2, (char *)arg1 + 0x20, 2);
         s32 value1 = first != 0 ? *(s32 *)((char *)first + 0xC) : 0;
-        s32 value2 = first != 0 ? *(s32 *)((char *)first + 8) : (s32)fn_80212338;
+        s32 value2 = first != 0 ? *(s32 *)((char *)first + 8) : (s32)defaultNoOpHandler;
         s32 value3 = second != 0 ? *(s32 *)((char *)second + 8) : 0;
         void *node = operatorNew(0x28C, strings + 0x338);
         if (node != 0) node = (void *)constructIntensityFade(node, value1, arg1, value2, value3);
