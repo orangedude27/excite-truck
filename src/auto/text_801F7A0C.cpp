@@ -247,7 +247,7 @@ struct F92Obj {
     void *w108; // 0x108: dispatch table; its slot 8 destroys the object
 };
 extern "C" void *initPlacedObject(F92Obj *);
-extern "C" void fn_801F92A8(void);
+extern "C" void noopObstacleInitStub(void);
 extern "C" int isAllowedObstacleType(void *);
 
 struct F92Node {
@@ -1015,7 +1015,7 @@ extern "C" void *createSoundDI(void) {
     if (object != 0) {
         initPlacedObject((F92Obj *)object);                 /* what every created object starts with */
         ((Obstacle *)object)->vtable = lbl_8033B440;   /* ... drawn and updated as an obstacle */
-        ((void (*)(void *))fn_801F92A8)(&((Obstacle *)object)->obst);
+        ((void (*)(void *))noopObstacleInitStub)(&((Obstacle *)object)->obst);
         ((Obstacle *)object)->options = 0;
         {
             Obstacle *sub = (Obstacle *)object;
@@ -1341,7 +1341,7 @@ failed:
     return 0;
 }
 
-extern "C" void fn_801F92A8(void) {
+extern "C" void noopObstacleInitStub(void) {
     /* No-op stub: called on a newly created obstacle's OBST field, does nothing in this build. */
 }
 
@@ -3284,10 +3284,12 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
     u32 w11, w10, w9, w8;
     register u32 w7, w6, w5, w4;
     u32 w3, w2, w1, w0;
+    u32 *temp;
     w0 = input[0]; w1 = input[1]; w2 = input[2]; w3 = input[3];
     w4 = input[4]; w5 = input[5]; w6 = input[6]; w7 = input[7];
     w8 = input[8]; w9 = input[9]; w10 = input[10]; w11 = input[11];
-    *(u32 *)((u8 *)arg0 + 0x10c) = w0;
+    temp = (u32 *)((u8 *)arg0 + 0x10c);
+    *temp = w0;
     *(u32 *)((u8 *)arg0 + 0x110) = w1;
     *(u32 *)((u8 *)arg0 + 0x114) = w2;
     *(u32 *)((u8 *)arg0 + 0x118) = w3;
@@ -3343,8 +3345,8 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
             }
         }
         *(u8 *)((u8 *)object + 0x5a) = 0;
-        u32 a = *(u32 *)((u8 *)arg0 + 0x10c);
-        register u32 b = *(u32 *)((u8 *)arg0 + 0x110);
+        register int a = *(u32 *)((u8 *)arg0 + 0x10c);
+        u32 b = *(u32 *)((u8 *)arg0 + 0x110);
         *(u32 *)((u8 *)object + 4) = b;
         *(u32 *)object = a;
         b = *(u32 *)((u8 *)arg0 + 0x118);
