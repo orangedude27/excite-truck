@@ -1053,7 +1053,7 @@ void fn_802887EC(void) {
 }
 #pragma scheduling on
 /* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */
-void setRandomSeed(void* seed) {
+/* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */ void setRandomSeed(void* seed) {
     randomState = seed;
 }
 
