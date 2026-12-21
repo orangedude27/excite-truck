@@ -602,37 +602,39 @@ extern char lbl_80301E30[];
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
+/* Boot a DSP task: wait for the DSP's mail, send it the task's IRAM/ARAM
+ * region and start vector, then dump the task fields on the debug console. */
 void __DSP_boot_task(void *arg0) {
+    DSPTask *task = (DSPTask *)arg0;
     volatile u32 mail;
-    u32 *task = (u32 *)arg0;
     while (DSPCheckMailFromDSP() == 0) {}
     mail = DSPReadMailFromDSP();
-    DSPSendMailToDSP(0x80F3A001);
+    DSPSendMailToDSP(MAIL_SET_IRAM_MMEM_ADDR);
     while (DSPCheckMailFromDSP() != 0) {}
-    DSPSendMailToDSP(task[3]);
+    DSPSendMailToDSP((u32)task->iramMmemAddr);
     while (DSPCheckMailFromDSP() != 0) {}
-    DSPSendMailToDSP(0x80F3C002);
+    DSPSendMailToDSP(MAIL_SET_IRAM_DSP_ADDR);
     while (DSPCheckMailFromDSP() != 0) {}
-    DSPSendMailToDSP((u16)task[5]);
+    DSPSendMailToDSP((u16)task->iramDspAddr);
     while (DSPCheckMailFromDSP() != 0) {}
-    DSPSendMailToDSP(0x80F3A002);
+    DSPSendMailToDSP(MAIL_SET_IRAM_LENGTH);
     while (DSPCheckMailFromDSP() != 0) {}
-    DSPSendMailToDSP(task[4]);
+    DSPSendMailToDSP(task->iramMmemLen);
     while (DSPCheckMailFromDSP() != 0) {}
-    DSPSendMailToDSP(0x80F3B002);
+    DSPSendMailToDSP(MAIL_SET_ARAM_MMEM_ADDR);
     while (DSPCheckMailFromDSP() != 0) {}
     DSPSendMailToDSP(0);
     while (DSPCheckMailFromDSP() != 0) {}
-    DSPSendMailToDSP(0x80F3D001);
+    DSPSendMailToDSP(MAIL_SET_START_VECTOR);
     while (DSPCheckMailFromDSP() != 0) {}
-    DSPSendMailToDSP(*(u16 *)((u8 *)arg0 + 0x24));
+    DSPSendMailToDSP(task->startVector);
     while (DSPCheckMailFromDSP() != 0) {}
-    DBPrintf_800343C8("DSP is booting task: 0x%08X\n", arg0);
-    DBPrintf_800343C8("__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", task[3]);
-    DBPrintf_800343C8("__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", task[5]);
-    DBPrintf_800343C8("__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", task[4]);
-    DBPrintf_800343C8("__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", task[7]);
-    DBPrintf_800343C8("__DSP_boot_task()  : Start Vector  : 0x%08X\n", *(u16 *)((u8 *)arg0 + 0x24));
+    DBPrintf_800343C8("DSP is booting task: 0x%08X\n", task);
+    DBPrintf_800343C8("__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", task->iramMmemAddr);
+    DBPrintf_800343C8("__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", task->iramDspAddr);
+    DBPrintf_800343C8("__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", task->iramMmemLen);
+    DBPrintf_800343C8("__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", task->dramMmemLen);
+    DBPrintf_800343C8("__DSP_boot_task()  : Start Vector  : 0x%08X\n", task->startVector);
 }
 #pragma pop
 void __DSP_insert_task(void *arg0) {
