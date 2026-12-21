@@ -1094,7 +1094,7 @@ void voiceSndSetUnused30(VoiceSnd *snd, float value) { snd->unused30 = value; }
 }
 
 /* Return the configured length (in seconds) of this voice sound. */
-float fn_8020BCA8(void *snd) {
+float voiceSndGetLength(void *snd) {
     return ((VoiceSnd *)snd)->length;
 }
 
