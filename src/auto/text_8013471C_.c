@@ -733,7 +733,7 @@ extern s32 Abend_Panic(const char *, ...);
 }
 #pragma cplusplus reset
 #pragma pop
-/* Stores the truck/car handle at offset +8 of the AI driver object. */
+/* Driver-interface setter: stores the bound truck/car handle at offset +8 of the AI driver object. */
 void setDriverCarHandle(void *driver, s32 truck) {
     ((s32 *)driver)[2] = truck;
 }
