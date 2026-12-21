@@ -39,7 +39,7 @@ extern void nandSaveAbort(void *);
 extern void nandSaveFinish(void *);
 extern char lbl_80560028;
 extern int lbl_80560030;
-extern void *lbl_80560024;
+extern void *gActiveNandSaveInterface;
 extern char gNandSaveCorrupt;
 extern char lbl_8034DD78[];
 extern char lbl_8034DE94[];
@@ -58,7 +58,7 @@ extern char sRmemcardDeleteFailedMsg[];
 #pragma dont_inline on
 #pragma cplusplus on
 /* Start the NAND-save manager through its interface's start virtual (slot 0x8) and mark the subsystem active; nandSaveDeinit is the matching shutdown. */ extern "C" void startNandSaveManager(void) {
-#define gNandSaveInterface lbl_80560024
+#define gNandSaveInterface gActiveNandSaveInterface
 #define gNandSaveActive lbl_80560028
     /* Start the NAND-save manager (virtual slot 0x8) and mark it initialized;
      * nandSaveDeinit is the matching shutdown that clears the flag. */
@@ -70,7 +70,7 @@ extern char sRmemcardDeleteFailedMsg[];
 }
 #pragma cplusplus on
 /* Leave the NAND-save subsystem: call the interface's shutdown virtual (slot 0xC) and clear the active flag; paired with the startup call in startNandSaveManager. */ /* NandSave_Deinit: leave the NAND-save subsystem by calling the interface's shutdown virtual (slot 0xC) and clearing the active flag; paired with startNandSaveManager's startup. */ extern "C" void nandSaveDeinit(void) {
-#define gNandSaveInterface lbl_80560024
+#define gNandSaveInterface gActiveNandSaveInterface
 #define gNandSaveActive lbl_80560028
     /* Leave the NAND-save subsystem: call the interface's shutdown callback and clear its active flag. */
     struct NandSaveInterface {
@@ -119,7 +119,7 @@ extern "C" int processNandRequestEntry(void *request) {
         p += 2;
         dest += 2;
     }
-    return ((NandSaveInterface *)lbl_80560024)->dispatch(normalizedRequest);
+    return ((NandSaveInterface *)gActiveNandSaveInterface)->dispatch(normalizedRequest);
 }
 #pragma cplusplus off
 /* rmemcard yield callback (rmemcard_yield): the NAND async wait calls this to
@@ -360,10 +360,10 @@ void NandSaveShutdown(void) {
 #undef memFree
 }
 
-extern void *lbl_80560024;
+extern void *gActiveNandSaveInterface;
 /* Set the active NAND-save interface object pointer (gNandSaveInterface); 0 clears it. */
 void setActiveSaveInterface(void* saveInterface) {
-    lbl_80560024 = saveInterface;
+    gActiveNandSaveInterface = saveInterface;
 }
 
 typedef unsigned int u32;
