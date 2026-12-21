@@ -746,7 +746,7 @@ void clearSceneMaterialLists(void) {
 }
 #pragma cplusplus reset
 /* Empty stub. */
-void fn_801EBD14(void) {
+void noopEBEffectsStub(void) {
 
 }
 
