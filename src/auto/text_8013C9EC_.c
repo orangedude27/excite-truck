@@ -5,6 +5,7 @@ extern char gUnitCleanupRecord[4];
 extern void fn_8000D838(void *queue);
 /* Register the static cleanup record gUnitCleanupRecord on the global static-destructor chain. */
 void registerUnitCleanupRecord(void) {
+    /* Register this unit's cleanup record on the global static-destructor chain. */
     fn_8000D838(gUnitCleanupRecord);
 }
 
