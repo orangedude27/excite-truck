@@ -1225,7 +1225,7 @@ void fn_8017D358(void) {
 }
 
 /* Empty no-op stub (no operation). */
-void noopStub8017D36C(void) {
+/* Unreferenced empty stub (single blr) in the phob/physics unit. */ void noopStub8017D36C(void) {
 
 }
 
