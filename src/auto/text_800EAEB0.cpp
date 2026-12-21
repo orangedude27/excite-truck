@@ -1455,7 +1455,7 @@ extern "C" u32 archiveStreamStatePredicate38(void) { return 1; }
  * true. */
 extern "C" u32 archiveStreamStatePredicate34(void) { return 1; }
 
-extern "C" u32* fn_800ECFD8(void) {
+extern "C" u32* getObjectChainNodeAddress(void) {
     /* nw4r::snd memory archive: return a pointer to the global object-chain sentinel node. */
     return &lbl_8055DEA0;
 }
