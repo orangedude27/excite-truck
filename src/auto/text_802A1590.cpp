@@ -202,7 +202,7 @@ public:
 } // namespace title
 } // namespace ebi
 
-extern "C" u8 fn_802A4A20(void);
+extern "C" u8 getSmokeTrailHandlerType(void);
 extern "C" void *memset(void *, int, unsigned long);
 extern "C" char s_terrainNameFormat[];
 extern "C" char lbl_80349BA0[];
@@ -2245,7 +2245,7 @@ extern "C" u32 fn_802A4A18(void) { return 1; }
 // getType() implementation for the type-2 terrain item handler (vtable lbl_80349B50):
 // returns its fixed type id, 2 (one of the ids 1-6 the createTerrainTrailHandler cache keys on;
 // id 2 selects the initTrailSmokeEffectGroup handler).
-extern "C" u8 fn_802A4A20(void) {
+extern "C" u8 getSmokeTrailHandlerType(void) {
     return 2;
 }
 
