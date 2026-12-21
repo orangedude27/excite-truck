@@ -17,7 +17,7 @@ extern unsigned long lbl_802F9E4C[];
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct { int a, b, c; } W3;
 
-extern void fn_80208408(void *, void *);
+extern void SoundMgr_insertSoundIntoClassList(void *, void *);
 extern void SoundMgr_playSound(void *, signed long, signed long);
 extern signed long fn_80128668(void);
 extern void* getSoundQuality(void);
@@ -649,7 +649,7 @@ extern char lbl_8033BE70[];
 
 /* One sound class in the manager's list table: nine of these at +0x14, one per
  * SndClass, all pointing into the single array at +0x0C whose size is +0x10
- * (fn_80208408 inserts into them and shifts the later ones, fn_80208620 removes). */
+ * (SoundMgr_insertSoundIntoClassList inserts into them and shifts the later ones, fn_80208620 removes). */
 typedef struct SndClassList {
     SoundMgrObj *items;     /* the class's objects, in the shared array */
     signed long count;
@@ -702,20 +702,20 @@ typedef struct SndClassList {
 #pragma pop
 
 #pragma pop
-/* SoundManager list-change hook.  fn_80208408 calls this right after inserting a
+/* SoundManager list-change hook.  SoundMgr_insertSoundIntoClassList calls this right after inserting a
  * sound object into its soundclass list, alongside bumping the list count; the
  * constructor hook SoundMgr_noopConstructionHook is the same kind of callback.  The shipped build
  * has no body for either: whatever they did was compiled out, leaving an empty
  * function the call still reaches. */
 #pragma dont_inline on
-/* No-op sound-object insert hook: fn_80208408 calls this after adding an object to its class list; the body was compiled out. */ extern "C" void SoundMgr_noopInsertHook(void) {
+/* No-op sound-object insert hook: SoundMgr_insertSoundIntoClassList calls this after adding an object to its class list; the body was compiled out. */ extern "C" void SoundMgr_noopInsertHook(void) {
 	return;
 }
 #pragma dont_inline reset
 
 #pragma push
 #pragma scheduling invalid_target
-void fn_80208408(void *arg0, void *arg1)
+void SoundMgr_insertSoundIntoClassList(void *arg0, void *arg1)
 {
     typedef struct { int *ptr; int count; } Ent;
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
@@ -737,11 +737,11 @@ void fn_80208408(void *arg0, void *arg1)
 }
 #pragma pop
 
-/* Trampoline for the sound-object insert helper: tail-calls fn_80208408
+/* Trampoline for the sound-object insert helper: tail-calls SoundMgr_insertSoundIntoClassList
  * (which inserts a sound object into its class list) with no adaptation. */
 #pragma force_active on
 extern "C" void fn_802085E8(void) {
-	((void (*)(void))fn_80208408)();
+	((void (*)(void))SoundMgr_insertSoundIntoClassList)();
 }
 #pragma force_active reset
 /* Trampoline for the sound-play helper: tail-calls SoundMgr_playSound (which plays a
@@ -793,13 +793,13 @@ extern "C" void SoundMgr_deleteObject(void* self) {
     return object;
 }
 #pragma pop
-/* Trampoline for the sound-object registration helper: tail-calls fn_80208408
+/* Trampoline for the sound-object registration helper: tail-calls SoundMgr_insertSoundIntoClassList
  * (which inserts a sound object into its soundclass list on the manager) with no
  * adaptation.  The sound-object initializer in text_802062E8.cpp calls it through
  * this stub, passing the sSoundManager (gSoundManager) instance and the object,
  * right after the object acquires its sound handle. */
 extern "C" void SoundMgr_registerSoundStub(void) {
-	((void (*)(void))fn_80208408)();
+	((void (*)(void))SoundMgr_insertSoundIntoClassList)();
 }
 
 /* Return nonzero for the sound classes that may be voiced in 3D: engine,
