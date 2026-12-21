@@ -1870,7 +1870,7 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
     extern int isUiAnimeDirectionClear(void);
     extern void activateTrailByName(char *);
     extern void *gPendingUnlockEntry;
-    extern char lbl_8034848C[];
+    extern char sBackSelectTrailFormat[];
     extern char lbl_8034849C[];
     int index;
     void *selected;
@@ -1880,7 +1880,7 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
     if (index >= 0 && isUiAnimeDirectionClear() != 0) {
         char buffer1[0x1E];
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-            buffer1, 0x1E, lbl_8034848C,
+            buffer1, 0x1E, sBackSelectTrailFormat,
             Finder::getSlot((void *)gSelectedEntry) + 1);
         activateTrailByName(buffer1);
     }
