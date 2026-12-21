@@ -564,7 +564,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
 }
 
 /* No-op virtual slot +0x24 of the effect-group vtable lbl_80349B50
- * (installed on trail smoke effect groups): this method does nothing. */
+ * (installed on trail smoke effect groups); pairs with noopEffectGroupSlot20Hook. */
 extern "C" void noopEffectGroupSlot24Hook(void) {}
 
 /* No-op virtual method at slot +0x20 of the effect-group vtable lbl_80349B50 (paired with noopEffectGroupSlot24Hook at +0x24); does nothing. */ extern "C" void noopEffectGroupSlot20Hook(void) {
