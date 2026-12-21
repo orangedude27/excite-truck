@@ -7,6 +7,7 @@
 
 #include <string.h>
 #include "decomp.h"
+#line 12 "snd_AxVoice.cpp"
 
 /* The ROM function is the SDK's AXSetVoiceAdpcm (0x80033918); named AXSetVoiceAdpcmParams
  * here because the SDK reference headers already use the exact SDK name. */
