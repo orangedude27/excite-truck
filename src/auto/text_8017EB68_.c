@@ -2034,9 +2034,9 @@ int fn_8018176C(void *object) {
     return *(unsigned char *)((char *)object + 0x58);
 }
 
-/* Return the unsigned control-flag byte at offset 0x5D of this object. */
-int getThrottlePressedFlag(void *object) {
-    return ((struct Di718 *)object)->flag5D;
+/* Return the throttle-pressed rising-edge flag at +0x5D of a DriverInterface object. */
+int getThrottlePressedFlag(void *driver) {
+    return ((struct Di718 *)driver)->flag5D;
 }
 
 /* Return the flag68 byte (offset 0x68) of this audio-driver object. */
