@@ -3865,7 +3865,8 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
         var_r5 = temp_r4_2;
       }
       temp_r4_3 = *((s32 **) (((u8 *) arg0) + 0x248));
-      temp_r4_4 = (*((s32 *) (((u8 *) temp_r4_3) + 4))) + (*((s32 *) (((u8 *) temp_r4_3) + 8)));
+      temp_r4_4 = temp_r4_3[1];
+      temp_r4_4 += temp_r4_3[2];
       if (var_r5 >= temp_r4_4)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = 1;
@@ -10504,7 +10505,7 @@ extern "C" void fn_8021E1C8(void *, s32, s32);
 /* Always-true default predicate in the list-selection callback set; reports success to its caller. */ extern "C" u32 listSelectionDefaultPredicateTrue(void) { return 1; }
 
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
-extern "C" u32 listSelectionAlwaysTrueCallback(void) { return 1; }
+/* Default list-selection callback: an always-true predicate, reporting success to its caller. */ extern "C" u32 listSelectionAlwaysTrueCallback(void) { return 1; }
 
 /* Turn this VfWidget on (duplicate of vfWidgetEnable): set its active flag (+0x18) and, when its layout option (+0x1A) is set, mark it dirty (+0x234) so it gets redrawn. */ extern "C" void vfWidgetEnableDup(void *pWidget) {
     // Activate the widget (flag +0x18 = 1) and, if it tracks a live value (+0x1A), request a redraw (+0x234).
