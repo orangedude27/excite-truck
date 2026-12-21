@@ -142,7 +142,7 @@ void fn_8023D4B8(int arg0) {
     uiTableDestroy(ctx, 0);
 }
 /* GetControlScheme: return the currently selected control scheme (0..3). */
-void* getControlScheme(void) {
+/* Returns the currently selected control scheme (0..3) from gControlScheme. */ void* getControlScheme(void) {
     return gControlScheme;
 }
 #pragma dont_inline reset
