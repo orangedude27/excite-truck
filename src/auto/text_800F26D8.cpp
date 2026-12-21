@@ -708,7 +708,7 @@ extern "C" s32 soundArchiveGetPlayerInfo(void *archive) {
 }
 
 extern "C" s32 ReadBankInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8BankInfo(void *, u32, void *);
-extern "C" s32 soundArchiveReadBankInfo(void *archive, u32 bankIndex, void *bankInfo) {
+/* Read the BankInfo for the given bank index through this archive's file reader (reader pointer at archive +0x4). */ extern "C" s32 soundArchiveReadBankInfo(void *archive, u32 bankIndex, void *bankInfo) {
     /* Read bank info for the given bank index from this sound archive's file reader. */
     return ReadBankInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8BankInfo(*(void **)((u8 *)archive + 4), bankIndex, bankInfo);
 }
