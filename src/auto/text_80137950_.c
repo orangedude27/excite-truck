@@ -94,8 +94,8 @@ char *leagueNameForId(int league) {
 #pragma scheduling on
 /* Set the currently selected AI driver league index (0 Dirt, 1 Modified,
    2 Truck, 3 Cup; -1 for none). */
-void setSelectedLeague(void* league) {
-    sSelectedLeague = league;
+/* Set the currently selected AI driver league index (0 Dirt, 1 Modified, 2 Truck, 3 Cup; -1 for none). */ void setSelectedLeague(void* leagueIndex) {
+    sSelectedLeague = leagueIndex;
 }
 
 /* Clear the selected AI league: set the current-league index to -1 (none). */
