@@ -1850,38 +1850,40 @@ void WPADSetSpeakerVolume(u8 volume) {
     OSRestoreInterrupts(enabled);
 }
 
+/* TRUE when the controller on `chan` must not get stream data now: poor radio link,
+ * deep WUD/BTM buffers, unknown extension, full command queue or a pending audio frame. */
 static BOOL IsBusyStream(s32 chan) {
     BOOL enabled;
     WPADCB* p = _wpdcb[chan];
-    u8 radioQuality;
-    u32 devType;
+    u8 radioLow;      /* +0x80C radio quality */
+    u8 extKind;       /* +0x801 extension kind */
 
     u8 bufferStatus;
     u16 bteBufferStatus;
     u16 btmBufferStatus;
 
-    u8 audioFrames;
+    u8 pendingCmdCount; /* +0x80E commands not answered yet */
     s8 queueSize;
     u8 linkNumber;
 
     enabled = OSDisableInterrupts();
 
-    radioQuality = *(u8*)((u8*)p + 0x80C);
-    devType = *(u8*)((u8*)p + 0x801);
+    radioLow = *(u8*)((u8*)p + 0x80C);
+    extKind = *(u8*)((u8*)p + 0x801);
     bufferStatus = WUDGetBufferStatus();
 
     queueSize = __GetCmdNumber(&p->stdCmdQueue);
 
     bteBufferStatus = _WPADGetStackBufferStatus(chan);
     btmBufferStatus = _WPADGetModuleBufferStatus(chan);
-    audioFrames = *(u8*)((u8*)p + 0x80E);
+    pendingCmdCount = *(u8*)((u8*)p + 0x80E);
 
     linkNumber = _WUDGetLinkNumber();
 
     OSRestoreInterrupts(enabled);
 
-    if (radioQuality != WPAD_RADIO_QUALITY_GOOD || btmBufferStatus > 3 || bufferStatus == 10 || bufferStatus >= linkNumber * 2 + 2 ||
-        devType == WPAD_DEV_UNKNOWN || queueSize >= 21 || audioFrames >= 1) {
+    if (radioLow != WPAD_RADIO_QUALITY_GOOD || btmBufferStatus > 3 || bufferStatus == 10 || bufferStatus >= linkNumber * 2 + 2 ||
+        extKind == WPAD_DEV_UNKNOWN || queueSize >= 21 || pendingCmdCount >= 1) {
         return TRUE;
     } else {
         return FALSE;
