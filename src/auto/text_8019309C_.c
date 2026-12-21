@@ -2448,7 +2448,7 @@ extern float gLevelMax, gLevelMin, lbl_80562184, lbl_805621A4;
 extern float lbl_805621EC, lbl_80562244, lbl_80562248;
 extern void queryGroundFromPointNoContext(void *, void *, int, int, void *, float);
 extern void setCarFloat2600(void *, float);
-extern void fn_8018AE34(void *, float);
+extern void setCarFloat2604(void *, float);
 
 /* The truck's world transform in the vehicle object reached at +0x294: three
  * basis vectors followed by the translation (basis X at +0x3C, Y at +0x48, Z at
@@ -2499,7 +2499,7 @@ typedef union GroundPoint {
      * roll goes flat and the nose is aimed up, the wanted nose-up falling from
      * 0.7 to -0.4 as the controller's air value runs from 0 to 1.  Either way
      * the tilt is scaled by 5 and clamped to -1..1 before the truck's physics
-     * picks it up (setCarFloat2600 pitch, fn_8018AE34 roll).  Held still while the
+     * picks it up (setCarFloat2600 pitch, setCarFloat2604 roll).  Held still while the
      * truck's +0x2620 flag is set. */
     float normal[3];
     GroundPoint ground;
@@ -2551,7 +2551,7 @@ typedef union GroundPoint {
         clamped = F_ONE;
         clamped = clamped < scaled ? clamped : scaled;
         clamped = clamped > TILT_MIN ? clamped : TILT_MIN;
-        fn_8018AE34(CTRL_TRUCK(controller), clamped);
+        setCarFloat2604(CTRL_TRUCK(controller), clamped);
         return;
     }
 
@@ -2565,7 +2565,7 @@ typedef union GroundPoint {
     pitch = pitch < scaled ? pitch : scaled;
     pitch = pitch > TILT_MIN ? pitch : TILT_MIN;
     setCarFloat2600(truck, pitch);
-    fn_8018AE34(CTRL_TRUCK(controller), F_ZERO);
+    setCarFloat2604(CTRL_TRUCK(controller), F_ZERO);
 }
 
 extern void fn_80196AA0(void *);

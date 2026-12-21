@@ -2039,7 +2039,7 @@ extern void setCarGearDir(void *, s32);
 extern void resetCarGearDir(void *);
 extern void setTruckStateFlag260D(void *, s32);
 extern void setCarFloat2600(void *);
-extern void fn_8018AE34(void *, f32);
+extern void setCarFloat2604(void *, f32);
 extern f32 fn_8018AE4C(void *, f32);
 extern void fn_8018AE54(void *, f32);
 extern s32 getCarIndex();
@@ -2356,7 +2356,7 @@ void fn_80191AB4(void *arg0) {
     (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x44))((*(void ***)((char *)(arg0) + 0x38)));
     setCarFloat2600((*(void **)((char *)(arg0) + 0x34)));
     temp_r3_13 = (*(void ***)((char *)(arg0) + 0x38));
-    fn_8018AE34((*(void **)((char *)(arg0) + 0x34)), var_f29 * (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x48))((*(void ***)((char *)(arg0) + 0x38))));
+    setCarFloat2604((*(void **)((char *)(arg0) + 0x34)), var_f29 * (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x48))((*(void ***)((char *)(arg0) + 0x38))));
     temp_r3_14 = (*(void ***)((char *)(arg0) + 0x38));
     temp_r3_15 = (*(void ***)((char *)(arg0) + 0x38));
     var_f24 = (*(f32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x18))((*(void ***)((char *)(arg0) + 0x38)));

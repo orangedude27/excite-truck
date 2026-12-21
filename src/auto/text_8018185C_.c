@@ -3001,7 +3001,7 @@ void setTruckStateFlag260D(void *truck, signed char value) {
 void setCarFloat2600(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2600) = value; }
 
 /* Set the car's float tuning parameter at offset 0x2604 (next to the 0x2600 field) to value. */
-void fn_8018AE34(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2604) = value; }
+void setCarFloat2604(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2604) = value; }
 
 extern f32 fn_8018AE3C(void);
 /* Virtual getter called on a car object (which it ignores): this class stores no value for
