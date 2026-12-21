@@ -487,14 +487,14 @@ extern s32 lbl_804B31E0[];
 /* Void-signature thunk that tail-calls the module's RNG step (nextRandom).
  * The generated value stays in r3, so callers cast this to an unsigned-int
  * function pointer to read the random number despite the void signature. */
-void fn_80287B58(void) {
+void randomUInt(void) {
     nextRandom();
 }
 
 #pragma dont_inline on
 /* Returns a pseudo-random integer in [0, range) from the game's global LCG (nextRandom). */ s32 randomIntBelow(s32 range) {
     /* Returns a pseudo-random integer in [0, range) from the game's global LCG. */
-    unsigned int value = ((unsigned int (*)(void))fn_80287B58)();
+    unsigned int value = ((unsigned int (*)(void))randomUInt)();
     return value % (unsigned int)range;
 }
 #pragma dont_inline reset
