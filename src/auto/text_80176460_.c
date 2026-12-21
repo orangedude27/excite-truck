@@ -247,7 +247,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
 
 #pragma dont_inline on
 /* Step the physics state machine once. */
-void stepPhysicsState(void) {
+/* Step the physics state machine once by tail-calling stepPhysicsStateMachine. */ void stepPhysicsState(void) {
     stepPhysicsStateMachine();
 }
 #pragma dont_inline reset
