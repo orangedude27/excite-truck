@@ -9,8 +9,6 @@ extern void noopMatrixElementInit(void);
 extern char cameraBlendRecords[];
 __declspec(section ".sdata") extern char lbl_8055F590[];
 
-#pragma scheduling invalid_target
-#pragma opt_propagation off
 void fn_80278168(void) {
     char *const base = cameraBlendRecords;
     fn_8000D838(lbl_8055F590);
