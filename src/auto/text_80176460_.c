@@ -1093,7 +1093,7 @@ void shutdownPhysicsListeners(void) {
 }
 
 /* Register a physics state listener. */
-void registerPhysicsStateListenerThunk(u32 listener) {
+/* Thin entry used by the constructors (createBetamaster, the interlude manager, the boost manager) to put a sub-object on the physics tick list: forwards the listener handle to registerPhysicsStateListener, which rejects duplicates fatally. */ void registerPhysicsStateListenerThunk(u32 listener) {
     registerPhysicsStateListener(listener);
 }
 
