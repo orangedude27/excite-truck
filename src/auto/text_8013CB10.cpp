@@ -1384,7 +1384,7 @@ extern "C" f64 mslSqrt(f32);
  * loadPathGroups hands it to the runtime array constructor constructNewArray, which calls
  * it as ctor(node, 1) for every node it lays out.  A PathNode is plain data that
  * fn_8013E054/copyPathNode fill in afterwards, so there is nothing to initialize. */
-extern "C" void pathNodeElementCtor(void) {
+/* Empty element constructor for PathNode arrays: constructNewArray calls it per node, but PathNode is plain data filled in afterwards. */ extern "C" void pathNodeElementCtor(void) {
 
 }
 
@@ -2066,12 +2066,12 @@ extern "C" void fn_8013F580(void *arg0, void *arg1, void *arg2) {
     TextStyle text, text2;
     DrawStyle draw;
     Lookup *lookup;
-#pragma scheduling 603
     if (*(s32 *)(self + 0x68) > 0) {
         diff = getGameElapsedSeconds(self + 0x74) - *(f32 *)(self + 0x78);
         active = 0;
         if (diff >= kZeroScalar && diff < *(f32 *)(self + 0x74)) active = 1;
         if (active) {
+            s32 i;
             ratio = (getTimerFraction((f32 *)(self + 0x74)) - lbl_80561538) / lbl_8056154C;
             ratio = lbl_805614AC < ratio ? lbl_805614AC : ratio;
             ratio = ratio > kZeroScalar ? ratio : kZeroScalar;
@@ -2567,10 +2567,13 @@ extern "C" void fn_80140B98(const void *arg0, const void *arg1, s32 arg2) {
     const f32* p = (const f32*)arg1;
     Vec m[4];
     Vec mid;
-    f32 z1 = p[5], z0 = p[2];
+    f32 z1 = p[5];
+    f32 z0 = p[2];
+    f32 y1 = p[4];
+    f32 y0 = p[1];
+    f32 x1 = p[3];
+    f32 x0 = p[0];
     f32 k = 0.5f;
-    f32 y1 = p[4], y0 = p[1];
-    f32 x1 = p[3], x0 = p[0];
     mid.z = z0 + k * (z1 - z0);
     mid.y = y0 + k * (y1 - y0);
     mid.x = x0 + k * (x1 - x0);
