@@ -1022,7 +1022,7 @@ s32 alwaysFalseInterfaceStubFirst(void) { return 0; }
  * directly before isRacerStillRacing, slot 8 of this file's big interface table
  * betamasterVTable, but is not itself an entry of that table; nothing calls it by
  * name, so it only ever runs through whichever pointer table holds it. */
-void noopInterfaceStubThird(void) {
+/* Third empty no-op in the betamasterVTable stub run before isRacerStillRacing; runs only via its pointer-table entry. */ void noopInterfaceStubThird(void) {
 
 }
 
