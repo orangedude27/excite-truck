@@ -225,7 +225,7 @@ void refreshProfilerTime(void) {
 }
 
 /* No-op callback in the profiler/sound hook group: intentionally does nothing. */
-void fn_80127958(void) {
+void noopCallback(void) {
 
 }
 
