@@ -670,7 +670,7 @@ void *createActiveParkDriver(void) {
     return parkDriver;
 }
 
-void* fn_80135108(void) {
+void* getAiCarCount(void) {
     /* Return the number of AI cars in the fn_8013477C table (global AI_CAR_COUNT
      * / aiCarCount), kept in sync as cars are added. */
     return aiCarCount;

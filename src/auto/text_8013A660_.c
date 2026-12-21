@@ -32,7 +32,7 @@ extern int fn_8027AA48(void);
 extern void Abend_Log(char *, ...);
 extern float getStageElementDelta(void *, void *, void *, void *);
 extern int *getSceneState(void);
-extern int fn_80135108(void);
+extern int getAiCarCount(void);
 extern void getGhostState(void);
 extern void *getCarDef(int);
 extern int getCarDefCount(void *);
@@ -285,7 +285,7 @@ extern "C" void setDriverSpeedFactor(int *__restrict params) {
     target->f8(sRttSpeedFactorParam, aiDefaultSpeedBase);
 }
 extern int *getSceneState(void);
-extern int fn_80135108(void);
+extern int getAiCarCount(void);
 extern void getGhostState(void);
 extern void *getCarDef(int);
 extern int getCarDefCount(void *);
@@ -293,7 +293,7 @@ extern int randomIntInRange(int, int, int);
 extern void qsort(void *, int, int, int (*)(void *, void *));
 extern int compareAiCarJitterScore(void *, void *);
 extern "C" int *getSceneState(void);
-extern "C" int fn_80135108(void);
+extern "C" int getAiCarCount(void);
 extern "C" void getGhostState(void);
 extern "C" void *getCarDef(int);
 extern "C" int getCarDefCount(void *);
@@ -323,7 +323,7 @@ extern "C" void fn_8013AC78(int arg0, int *arg1) {
     int *q;
     int *pp;
     a = getSceneState();
-    count = fn_80135108();
+    count = getAiCarCount();
     getGhostState();
     if (arg0 == 0) {
         getContestSkillSpeed(sp8, a);
