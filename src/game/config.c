@@ -24,7 +24,7 @@ extern s32 lbl_80560044;
 extern s32 lbl_80560048;
 extern f32 lbl_80560050;
 /* SD-card mount stub: returns a null file-system handle (0 in this build). */
-s32 ConfigGetSDCardHandle(void) {
+/* Return the mounted SD-card file-system handle for InitSDFileSystemHandle; this build has no SD support, so it is always null. */ s32 ConfigGetSDCardHandle(void) {
     return 0;
 }
 
