@@ -3174,7 +3174,7 @@ done:
  * 1.5 s expiry tick (slot 0x1C) and the still-running test (slot 0x58), so
  * none of the three vtables overrides this slot and the default does
  * nothing. */
-extern "C" void timedUiGroupSlot4CStub(void *controller) {
+/* Unoverridden default at vtable slot 0x4C of the timed UI-group controller family (the class implements only slots 0xC, 0x1C and 0x58); does nothing. */ extern "C" void timedUiGroupSlot4CStub(void *self) {
 
 }
 
