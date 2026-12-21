@@ -1555,7 +1555,7 @@ done:
 }
 
 /* Return the address of the embedded field at offset 0x64 of base. */
-s32 configField64Offset(s32 base) { return base + 0x64; }
+/* Returns the address of the embedded field at offset 0x64 of entryBase (config word 113). */ s32 configField64Offset(s32 entryBase) { return entryBase + 0x64; }
 
 /* gEmptyString: shared zero buffer in .sdata, used as an empty C string fallback. */
 #define gEmptyString lbl_8055BFD8
