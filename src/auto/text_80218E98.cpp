@@ -1654,7 +1654,7 @@ extern f32 lbl_805634E4;
 #pragma dont_inline on
 /* Tail-call forwarder to the base widget message handler baseWidgetOnMessage, which
  * reports every message as unhandled (returns 0). */
-extern "C" s32 fn_8021A804(void *widget, s32 message) {
+extern "C" s32 cursorWidgetOnMessage(void *widget, s32 message) {
     return baseWidgetOnMessage(widget, message);
 }
 
