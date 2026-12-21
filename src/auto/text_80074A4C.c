@@ -442,7 +442,7 @@ extern void bta_dm_pm_btm_cback(void *, s8, s16, s8);
 extern void bta_hh_free_buf(void *);
 extern void bta_hh_clean_up_kdev(void *);
 extern void wudAppCallback(void *, void *, void *, void *, void *, u32);
-extern void fn_8007BC88(void);
+extern void btmInitHook(void);
 extern void btmSetInitDefaults(void);
 extern void btmInitSecurityMode(s8);
 extern void btm_sco_init_defaults(void);
@@ -2322,7 +2322,7 @@ extern u8 lbl_803163D0[];
 
 #pragma pop
 
-extern void fn_8007BC88(void);
+extern void btmInitHook(void);
 
 
 extern tBTM_STATUS btm_set_inq_event_filter(UINT8 filter_cond_type, UINT8 *p_filt_cond);

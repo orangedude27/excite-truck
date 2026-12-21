@@ -442,7 +442,7 @@ extern void bta_dm_pm_btm_cback(void *, s8, s16, s8);
 extern void bta_hh_free_buf(void *);
 extern void bta_hh_clean_up_kdev(void *);
 extern void wudAppCallback(void *, void *, void *, void *, void *, u32);
-extern void fn_8007BC88(void);
+extern void btmInitHook(void);
 extern void btmSetInitDefaults(void);
 extern void btmInitSecurityMode(s8);
 extern void btm_sco_init_defaults(void);
@@ -10470,7 +10470,7 @@ void btm_inq_db_reset(void) {
     *(u16 *)(base + 0x16A4) = 0;
 }
 
-void fn_8007BC88(void) {
+void btmInitHook(void) {
     /* Empty BTM init hook: called from btm_init just after btm_cb is cleared; does nothing in this build. */
 }
 
@@ -10924,7 +10924,7 @@ void btm_init(void) {
 
     memset(base, 0, 0x27C4);
     base[0x27C0] = 0;
-    fn_8007BC88();
+    btmInitHook();
     btmSetInitDefaults();
     btmInitSecurityMode(2);
     btm_sco_init_defaults();
