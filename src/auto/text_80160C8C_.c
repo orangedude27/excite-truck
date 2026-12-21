@@ -2633,7 +2633,7 @@ unsigned char isTimerStopped(void *hud) {
 
 /* Return the timed-run/HUD object's +0x56D flag: whether its countdown timer has
  * been stopped. */
-unsigned char fn_80163F74(void *hud) {
+unsigned char isTimerStoppedB(void *hud) {
     return *((unsigned char *)hud + 0x56D);
 }
 
