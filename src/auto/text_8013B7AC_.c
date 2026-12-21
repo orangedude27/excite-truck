@@ -4,10 +4,10 @@
 extern char lbl_8055E158[4];
 extern void fn_8000D838(void *queue);
 /* Register this unit's static-destructor record (lbl_8055E158) on the global destructor chain. */
-void fn_8013B7AC(void) {
+void registerDtor_8055E158(void) {
     fn_8000D838(lbl_8055E158);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8013B7AC_0)(void) = fn_8013B7AC;
+__declspec(section ".ctors") void (* const _ctor_fn_8013B7AC_0)(void) = registerDtor_8055E158;
 #pragma force_active reset
