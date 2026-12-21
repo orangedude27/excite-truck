@@ -499,7 +499,7 @@ void uiWindowHideGroupThunk(void) {
 
 /* UIWindow_EnableGroup: forward to the group-enable method (UiGroup_EnableSoundGroup), which
  * clears the group's disabled bit and re-marks its child widgets as active. */
-void uiWindowEnableGroup(void) {
+/* UIWindow_EnableGroup: forward to UiGroup_EnableSoundGroup, which clears the group's disabled bit and re-marks its child widgets as active. */ void uiWindowEnableGroup(void) {
     UiGroup_EnableSoundGroup();
 }
 
