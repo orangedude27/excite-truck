@@ -4677,7 +4677,7 @@ extern "C" s32 alwaysReturnFalse(void) {
 }
 
 /* No-op virtual callback stub of the zone system: one of the empty slots (zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/zoneMasterSlot48Noop) in the ZoneMaster vtable lbl_8032CAF0 group; does nothing, compiles to a bare 'blr'. */
-extern "C" void zoneMasterSlot48Noop(void) {
+/* Empty no-op virtual callback at slot +0x48 of the ZoneMaster vtable (lbl_8032CAF0); compiles to a bare blr. */ extern "C" void zoneMasterSlot48Noop(void) {
 }
 
 /* Empty no-op callback stub of the zone system: one of the run of empty
