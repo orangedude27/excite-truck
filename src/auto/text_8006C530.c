@@ -4257,8 +4257,7 @@ u8 gkiTaskIdStub(void) {
     gki_cb.os.int_index++;
 }
 
-/* GKI_exception no-op stub: this build discards the error code and message the
- * GKI buffer/task code passes when it detects corruption or a bad argument. */
+/* GKI exception/assert handler: GKI buffer and task code call it with an error code and message on corruption or bad arguments; this build discards both (empty no-op). */
 void gkiExceptionHandler(void) {
 }
 
