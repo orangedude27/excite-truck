@@ -6963,7 +6963,7 @@ extern "C" void drawSoundListRows(MenuSoundList *list) {
  * overrides are rowListOnCursorKey (cursor keys) and soundListOnMessage.  It is not one of
  * the first 24 slots of the sibling vtables sImageWidgetVtable, lbl_8033E458 or
  * sTextWidgetVtable, so it overrides a later slot or is used as a plain callback. */
-extern "C" u32 menuListOnMessageAlwaysTrueStub(void) { return 1; }
+/* Always-true stub of the menu-list on-message hook: reports 1 ("message handled") without inspecting the object or arguments. */ extern "C" u32 menuListOnMessageAlwaysTrueStub(void) { return 1; }
 
 #pragma fp_contract on
 /* Constructs an image widget (class vtable sImageWidgetVtable): runs the base widget ctor,
