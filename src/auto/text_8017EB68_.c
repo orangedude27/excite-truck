@@ -2061,8 +2061,9 @@ float getDriverCameraLookAxis(void *driver) { return DRIVER(driver)->pad30C[8]; 
 /* Return the float field at offset 0x334 of this audio-driver object. */
 float fn_801817A4(void *object) { return *(float *)((char *)object + 0x334); }
 
-/* Return the unsigned control-flag byte flag338 (offset 0x338) of this audio-driver object. */
-unsigned char isDriverLookingBack(void *object) { return ((struct Di718 *)object)->flag338; }
+/* Return the driver's look-back flag (+0x338): set while the look-back or
+ * mirror-control binding is held (updateDriverControls fills it each frame). */
+unsigned char isDriverLookingBack(void *driver) { return DRIVER(driver)->flag338; }
 
 /* Returns 1 if the driver's braking input is active: the game_pad ramp option
  * (flag340 at +0x340) is set, or the braking binding (slot[3] at +0x9C) is a
