@@ -6536,7 +6536,7 @@ extern "C" s32 freeObjectIfCountPositive(s32 ptr, s32 count) {
 }
 
 /* Returns the object's collision radius, the float stored at +0x24. */
-extern "C" f32 fn_801A5100(void *object) {
+extern "C" f32 getShapeRadius(void *object) {
     return ((f32 *)object)[0x24 / 4];
 }
 
