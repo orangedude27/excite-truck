@@ -364,7 +364,7 @@ s32 releaseFontBlockUse(s32 index) {
     return 0;
 }
 #pragma scheduling on
-void debugHookTextColor(s32 *pValue) {
+/* No-op debug hook called on a text color before drawing; leaves it unchanged. */ void debugHookTextColor(s32 *color) {
     /* Empty debug hook: receives an in/out value (e.g. text color or spacing) but leaves it unchanged. */
 }
 #pragma dont_inline off
@@ -712,6 +712,8 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
 #pragma push
 #pragma scheduling invalid_target
 void fn_80232230(void) {
+char *__repair_addr;
+
     int i;
     char *stringBase;
     Fn80232230_Record *record;
@@ -719,8 +721,10 @@ void fn_80232230(void) {
     struct Fn80232230_Entry *entry;
     s32 count;
     f32 temp_f31;
+__repair_addr = (char *)(gArtSetRecords + 4);
 
-    *(s32 *)(gArtSetRecords + 4) = 0;
+
+    *(s32 *)(__repair_addr) = 0;
     stringBase = lbl_80340440;
     list = (struct Fn80232230_List *)getQuietValueFile(lbl_80340440 + 0x94);
     if (list != NULL) {
@@ -951,7 +955,6 @@ void resetFontTemplateWord(void) {
 f32 getTextWidth(s32 font, char *text, f32 extra) {
     register f32 height;
     register f32 width;
-    register f32 scale = extra;
     f64 escapeWidth;
     f32 escapeScale;
     register s32 index;
@@ -974,7 +977,7 @@ f32 getTextWidth(s32 font, char *text, f32 extra) {
 
     width = 0.0f;
     index = 0;
-    height = 0.0f;
+    height = width;
     strlen(text);
     recordCount = (u8 *)(&((s32 *)gArtSetRecords)[1]);
     goto char_test;
@@ -1031,7 +1034,7 @@ match:
 char_test:
     if ((s8)*(volatile u8 *)(text + index) != 0) goto char_body;
 
-    height *= scale;
+    height *= extra;
     return (width + height) * *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
 }
 /* Return a font's height byte (stored at offset 4), used as the glyph size for text layout and scaling. */
@@ -1592,14 +1595,14 @@ f32 fn_8023400C(s32 arg0) {
     register u8 *recordCount;
     register s32 tokenIndex;
     register s32 tokenOffset;
+    u8 *next;
+    u16 codepoint;
     u8 *character;
-    register u8 *next;
+    u8 first;
     register u8 *entry;
     register u8 *glyphs;
     register u8 *glyph;
     s32 consumed;
-    register u16 codepoint;
-    u8 first;
 
     offset = arg0 * 0x58;
     width = lbl_8056368C;
