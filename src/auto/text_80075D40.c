@@ -396,7 +396,7 @@ typedef struct {
 
 #define UUSB_CB_DEFINED_EARLY 1
 extern u8 btmControlBlock[];
-extern char lbl_80316464[];
+extern char btmCancelRemoteDeviceNameLogStr[];
 extern void bteLogMsg0(u32, void *);
 extern s32 btsnd_hcic_link_key_neg_reply_800843D8(u8 *);
 extern BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda);
@@ -2374,7 +2374,7 @@ void *btmGetLocalDeviceClass(void);
 #define vsb_p_dev_status_cb(b) (*(s32 *)((b) + 0x568))
 
 extern char lbl_803161E0[];
-extern char lbl_80316464[];
+extern char btmCancelRemoteDeviceNameLogStr[];
 
 /* btm_cb (btmControlBlock) members the vendor-specific-event handler uses, kept as
    byte offsets so the compiler still reuses one base register for them. */

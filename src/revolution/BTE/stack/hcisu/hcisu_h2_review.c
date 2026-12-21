@@ -222,7 +222,7 @@ void btm_discovery_db_init(void) {
 }
 
 /* ---- BTM_CancelRemoteDeviceName@0x8007B6F4 ---- */
-extern u8 lbl_80316464[];
+extern u8 btmCancelRemoteDeviceNameLogStr[];
 extern u8 lbl_80316870[];
 extern u8 lbl_80317008[];
 extern void bteLogMsg0(u32 code, void* msg); // BTM_TRACE
@@ -232,7 +232,7 @@ tBTM_STATUS_BRIDGE BTM_CancelRemoteDeviceName(void) {
     u8* btm_cb = btmControlBlock;
 
     if (btm_cb[0x27C0] >= 3) {
-        bteLogMsg0(0xD0002, (void*)&lbl_80316464);
+        bteLogMsg0(0xD0002, (void*)&btmCancelRemoteDeviceNameLogStr);
     }
 
     if (btm_cb[0x16AE] & 1) {
