@@ -187,11 +187,9 @@ void fillAchievementCounterValuesThunk(void *out) {
     fillAchievementCounterValues(out);
 }
 
+/* Thunk: merge this session's pending achievement statistics into the active block. */
 void commitPendingAchievementsThunk(void) {
-#define MergePendingAchievements commitPendingAchievementStats
-    /* Thunk: merge this session's pending achievement statistics into the active block. */
-    MergePendingAchievements();
-#undef MergePendingAchievements
+    commitPendingAchievementStats();
 }
 
 void clearPendingAchievementsBlock(void);
