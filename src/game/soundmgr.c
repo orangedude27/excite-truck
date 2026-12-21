@@ -130,8 +130,8 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
     signed long i;
     signed long values[3];
     unsigned long *source;
-    volatile float *vector1;
-    volatile float *vector2;
+    float *vector1;
+    float *vector2;
     float zero;
     float one;
     object = (struct SoundObject *)arg0;
@@ -188,7 +188,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
     object->slots[7].ptr = object->fieldC;
     object->slots[8].ptr = object->fieldC;
     object->field8 = 0;
-    addBgObject(object, lbl_8033BDF0, 0);
+    addBgObject(object, lbl_8033BDF0, (signed long)object->field8);
     object->field4 = ((struct Callback *)arg1)->f4();
     return arg0;
 }
@@ -248,7 +248,7 @@ extern char lbl_8033BEE8[];
 #pragma pop
 /* No-op member of soundmgr.cpp.  It sits between the SoundManager destructor
  * (SoundMgr_destroy) and the small accessors of a sound object (SoundMgr_setSlotData seeds an
- * emitter slot, fn_80207C74 sets the +0x8C flag), next to two other empty stubs,
+ * emitter slot, setSoundObjectFlag8C sets the +0x8C flag), next to two other empty stubs,
  * fn_80207C4C and fn_80207C7C: the shipped build compiled their bodies away, so
  * each is just a return.  Nothing in the recovered code calls this one. */
 void fn_80207C48(void) {
@@ -281,7 +281,7 @@ void fn_80207C4C(void) {
 }
 #pragma pop
 /* Set the flag at offset 0x8C of a sound object. */
-void fn_80207C74(void *object, signed long value) {
+void setSoundObjectFlag8C(void *object, signed long value) {
     struct SoundObject {
         char pad[0x8C];
         signed long flag8C;
@@ -291,7 +291,7 @@ void fn_80207C74(void *object, signed long value) {
 
 /* The last of the three empty members of this stretch of soundmgr.cpp (see the note
  * on fn_80207C48): the shipped build kept no body for it.  It sits right after the
- * setter of a sound object's +0x8C flag (fn_80207C74) and just before the manager's
+ * setter of a sound object's +0x8C flag (setSoundObjectFlag8C) and just before the manager's
  * per-frame pass SoundMgr_refreshSounds, and nothing in the recovered code calls it. */
 void fn_80207C7C(void) {
 	return;
