@@ -294,6 +294,12 @@ template <> const nw4hbm::lyt::TevStage* nw4hbm::lyt::detail::ConvertOffsToPtr<n
     return reinterpret_cast<const nw4hbm::lyt::TevStage*>(reinterpret_cast<unsigned>(baseAddress) + offset);
 }
 
+// detail::ConvertOffsToPtr<AlphaCompare>: returns a pointer to the AlphaCompare
+// located `offset` bytes past `baseAddress` (offsets relative to a resource block).
+template <> const nw4hbm::lyt::AlphaCompare* nw4hbm::lyt::detail::ConvertOffsToPtr<nw4hbm::lyt::AlphaCompare>(const void* baseAddress, unsigned offset) {
+    return reinterpret_cast<const nw4hbm::lyt::AlphaCompare*>(reinterpret_cast<unsigned>(baseAddress) + offset);
+}
+
 // Turn a byte offset inside a resource block into a typed pointer into that block.
 template <>
 const ChanCtrl* detail::ConvertOffsToPtr<ChanCtrl>(const void* baseAddress, unsigned offset) {
