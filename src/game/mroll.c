@@ -1022,7 +1022,7 @@ extern char kStatLabelFontName[];
 s32 ArtSetGet(char *, s32, char *, s32);
 s32 loadFontTexture(char *, char *, s32);
 /* Unused no-op stub in the mroll (player-info/roll) module; this build leaves it empty. */
-void fn_80241224(void) {
+void MRoll_noopStub(void) {
 }
 
 /* Unused no-op stub in the mroll (player-info/roll) module; this build leaves it empty. */
