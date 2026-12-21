@@ -152,7 +152,7 @@ u32 fn_80215FDC(void) {
 }
 
 /* Query stub in the option UI: always answers 1 (true) in this build. */
-u32 fn_80215FE4(void) {
+u32 optionQueryAlwaysTrueStub(void) {
     return 1;
 }
 
