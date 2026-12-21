@@ -25,7 +25,7 @@ void fn_802DB2A4(void) {}
 
 /* No-op model-config hook: setWaterAmplitude forwards the water amplitude value
    here, but this build leaves the setter empty. */
-void fn_802DB2B8(void) {}
+void waterAmplitudeHook(void) {}
 
 /* No-op status-hook: mrmodel forwards each torn-down node's status byte
    (and a final 1 after a full refresh); this build ignores it. */

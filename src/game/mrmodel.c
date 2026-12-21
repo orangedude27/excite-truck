@@ -2320,10 +2320,10 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
     mrModelHookNoop();
 }
 
-extern void fn_802DB2B8(void);
+extern void waterAmplitudeHook(void);
 /* mrmodel: forward the water-amplitude config value to the model-config setter
- * (fn_802DB2B8, a no-op in this build). */
-/* Forwards the water-amplitude config value to the model-config setter fn_802DB2B8 (a no-op in this build). */ void setWaterAmplitude(float waterAmplitude) { fn_802DB2B8(); }
+ * (waterAmplitudeHook, a no-op in this build). */
+/* Forwards the water-amplitude config value to the model-config setter waterAmplitudeHook (a no-op in this build). */ void setWaterAmplitude(float waterAmplitude) { waterAmplitudeHook(); }
 
 extern int groupDrawMask;
 extern int releaseResourceEntry(void *, void *, int);
