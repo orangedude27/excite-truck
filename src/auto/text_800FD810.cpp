@@ -2217,7 +2217,7 @@ extern "C" void SetAdpcmLoopContext__Q56nw4hbm3snd6detail10StrmPlayer11LoadComma
 /* Return this sound player's float field at +0x454 (paired with setter setStrmPlayerField454). */
 extern "C" float getStrmPlayerField454(void *player) { return *(float *)((char *)player + 0x454); }
 
-/* Return this sound player's float field at +0x44C (paired with setter fn_800FD888). */
+/* Return this sound player's float field at +0x44C (paired with setter setStrmPlayerSurroundPan2). */
 extern "C" float getStrmPlayerSurroundPan2(void *player) { return *(float *)((char *)player + 0x44C); }
 
 /* Return this sound player's float field at +0x448 (paired with setter fn_800FD890). */
@@ -2247,7 +2247,7 @@ extern "C" void setStrmPlayerField454(void *player, f32 value) {
 }
 
 /* Set this sound player's float field at +0x44C (paired with getter getStrmPlayerSurroundPan2). */
-extern "C" void fn_800FD888(void *player, f32 value) {
+extern "C" void setStrmPlayerSurroundPan2(void *player, f32 value) {
     *(f32 *)((u8 *)player + 0x44C) = value;
 }
 
