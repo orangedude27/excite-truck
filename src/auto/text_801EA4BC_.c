@@ -1,12 +1,12 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055EB68[4];
+extern char sStaticDtorRecord55EB68[4];
 extern void fn_8000D838(void *queue);
-/* .ctors entry: register this unit's static-destructor record (lbl_8055EB68, .sbss)
+/* .ctors entry: register this unit's static-destructor record (sStaticDtorRecord55EB68, .sbss)
  * on the global destructor list headed by gStaticDtorListHead (see fn_8000D838). */
 void registerStaticDtorRecord55EB68(void) {
-#define gStaticDtorRecord lbl_8055EB68
+#define gStaticDtorRecord sStaticDtorRecord55EB68
     fn_8000D838(gStaticDtorRecord);
 #undef gStaticDtorRecord
 }
