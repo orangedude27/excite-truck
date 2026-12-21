@@ -827,11 +827,15 @@ extern "C" void fn_802B6804(void) {
         step = *(f32 *)((u8 *)timing + 0x14);
     }
 
+    typedef struct {
+        Item *items;
+        s32 count;
+    } List;
     i = 0;
     offset = 0;
     goto loop_test;
 loop_body:
-    item = (Item *)((u8 *)*(u32 *)&gDebugRecordList + offset);
+    item = (Item *)((u8 *)((List *)&gDebugRecordList)->items + offset);
     best = *item->currentPtr;
     if ((u32)item->current < (u32)best)
         item->current = best;
@@ -878,7 +882,7 @@ loop_body:
     offset += 0x28;
     i++;
 loop_test:
-    if (i < ((s32 *)gDebugRecordList)[1])
+    if (i < ((s32 *)&gDebugRecordList)[1])
         goto loop_body;
 }
 #pragma use_lmw_stmw reset
@@ -1631,7 +1635,7 @@ extern "C" void setupBrushColumn(void) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-extern "C" s32 fn_802B1C14(s32);
+extern "C" s32 getWaterLayerCount(s32);
 extern "C" s32 getWaterLayerName(s32, s32);
 __declspec(section ".sdata") extern const char lbl_8055CEB0[];
 /* Debug overlay: rebuild the water-layer list in the "tedash.val" debug panel.
@@ -1720,10 +1724,10 @@ s32 rebuildDebugWaterLayerList(void) {
         /* Still inside the window: list every water layer of this entry. */
         void *entry = ((void *(*)(void))getCurrentMaterialSet)();
         layerSet = *(s32 *)((u8 *)entry + 4);
-        layerCount = fn_802B1C14(layerSet);
+        layerCount = getWaterLayerCount(layerSet);
         if (layerCount > 0) {
             i = 0;
-            while (i < fn_802B1C14(layerSet)) {
+            while (i < getWaterLayerCount(layerSet)) {
                 ((void (*)(void *, s32, const char *, ...))boundedSprintf)(label, 0x20, kLayerFormat, i);
                 row.name = label;
                 formatDebugTextEntry(&row, kFormatS, getWaterLayerName(layerSet, i));

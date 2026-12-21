@@ -1004,7 +1004,7 @@ void fn_802B1BEC(void) {
     dest[2] = source[2];
 }
 
-int fn_802B1C14(void *layerSet) {
+int getWaterLayerCount(void *layerSet) {
     // Return the number of water layers in a layer set (paired with getWaterLayerName).
     return ((int *)layerSet)[4];
 }
