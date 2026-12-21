@@ -850,7 +850,7 @@ void setRenderScaleXSquared(f32 scale) {
 
 extern f32 s_floatEpsilon[];
 extern f32 lbl_80562E74;
-extern f32 lbl_80562E78;
+extern f32 sFloat255;
 extern f32 lbl_80562E7C;
 extern double cos(double);
 extern double sin(double);
@@ -908,7 +908,7 @@ extern double __fabs(double);
         fade = *(f32 *)(entry + 0xD8);
         magnitude = (f32)__fabs((double)fade);
         if (!(magnitude <= s_floatEpsilon[0])) {
-            scaled = (s32)(lbl_80562E78 * fade);
+            scaled = (s32)(sFloat255 * fade);
             scaled = scaled > 0 ? scaled : 0;
             intensity = 0xFF;
             if (scaled < 0xFF) intensity = scaled;
