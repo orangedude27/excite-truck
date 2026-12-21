@@ -334,7 +334,7 @@ void fn_80203FFC(void) {
  * calls it at the end of the race/world setup, between the other subsystem
  * resets and the boot-progress checkpoint PumpSystemTasks; like the other empty
  * defaults of this unit it does nothing in this build. */
-void noopTerrainResetHook(void) {
+/* Empty reset hook of the terrain/environment unit; beginWorldCommon calls it at the end of race setup, it does nothing in this build. */ void noopTerrainResetHook(void) {
 
 }
 
