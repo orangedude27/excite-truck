@@ -83,7 +83,7 @@ void *loadStabResource(s32 resourceId) {
 #pragma optimize_for_size reset
 #pragma unroll reset
 #pragma scheduling on
-void fn_8012F2E4(void) {
+void releaseStabResource(void) {
     releaseResource();
 }
 

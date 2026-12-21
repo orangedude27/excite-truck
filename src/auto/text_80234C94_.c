@@ -200,7 +200,7 @@ void forgetArt(unsigned int artSet) {
 
 extern double atof(const char *);
 extern void *loadStabResource(const char *);
-extern int fn_8012F2E4(void *);
+extern int releaseStabResource(void *);
 extern int getStabRowCount(void);
 extern char *stabGetCellString(void *, int, int);
 extern char lbl_8055B9E0[5];
@@ -225,7 +225,7 @@ extern void startFadeIn(void);
             else *(void **)((char *)lastPicture + 0x18) = picture;
             lastPicture = picture;
         }
-        fn_8012F2E4(table);
+        releaseStabResource(table);
         *(void **)((char *)lastPicture + 0x18) = 0;
     } else {
         Abend_Panic((const char *)lbl_803406B0, resourceName);
