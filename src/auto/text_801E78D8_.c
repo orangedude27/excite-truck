@@ -502,7 +502,7 @@ void updateFrameData(void) {
     lbl_8055EB28 = (float)(long)(t1 - t0) / lbl_80562DA8;
 }
 /* No-op stub. */
-void fn_801E8144(void) {
+void noopUpdateFrameStub(void) {
 
 }
 
