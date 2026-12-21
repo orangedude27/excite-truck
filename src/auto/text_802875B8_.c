@@ -484,11 +484,10 @@ extern "C" void resetRaceSubsystems(void) {
 extern u8 sCarSnapshotPool[12];
 extern s32 gCarCallbackCount;
 extern s32 lbl_804B31E0[];
-/* Void-signature thunk that tail-calls the module's RNG step (nextRandom).
- * The generated value stays in r3, so callers cast this to an unsigned-int
- * function pointer to read the random number despite the void signature. */
-void randomUInt(void) {
-    nextRandom();
+/* Typed alias of the module's RNG step nextRandom: returns the next 31-bit random value
+   (compiles to a bare tail branch, so the caller sources still see it as an indirection). */
+unsigned int randomUInt(void) {
+    return nextRandom();
 }
 
 #pragma dont_inline on
