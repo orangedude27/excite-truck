@@ -1510,8 +1510,9 @@ extern "C" void resetChallengeTitlePopups(void *challenge, s32 arg1) {
     }
 }
 
+/* Stub among the popup/menu helpers that always returns 0 (success/false);
+ * the counterpart of the alwaysTrueStub family. */
 int alwaysZeroStub(void) {
-    /* Unused stub among the popup/menu helpers: always returns zero. */
     return 0;
 }
 
