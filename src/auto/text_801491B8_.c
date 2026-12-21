@@ -6519,7 +6519,7 @@ extern "C" f32 sLoggedEvalValue;
 extern "C" void getResourceValue(void **, void *, void *);
 extern "C" void clearAndFreeObject(void **, s32);
 extern "C" void *getDifficultySceneType(void);
-extern "C" void *fn_80204BB4(void);
+extern "C" void *findDifficultyByName(void);
 extern "C" f32 queryGroundHeight(f32, f32);
 extern "C" f64 mslSqrt(void);
 extern "C" int sprintf(void *, void *, s32);
@@ -6576,7 +6576,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
             s32 entryType;
             if (((ValueEntry *)triggerEntry)->has(strings + 0xA30) != 0) {
                 ((ValueEntry *)triggerEntry)->next(strings + 0xA30);
-                entryType = (s32)fn_80204BB4();
+                entryType = (s32)findDifficultyByName();
             } else entryType = currentType;
             if (entryType == currentType) {
                 s32 triggerVal;

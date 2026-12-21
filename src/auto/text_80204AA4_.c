@@ -71,7 +71,7 @@ int findSceneTypeIndex(const char *);
 
 /* Name-to-index lookup thunk: forward a difficulty name (e.g. "easy") to
  * findSceneTypeIndex, which matches it against the difficulty table. */
-int fn_80204BB4(const char *name) {
+int findDifficultyByName(const char *name) {
     return findSceneTypeIndex(name);
 }
 

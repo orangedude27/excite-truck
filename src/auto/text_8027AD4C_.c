@@ -28,7 +28,7 @@ void resetEffectEntry(void *);
 void resetContainerEntries(void *);
 long releaseValueFile(long);
 long getContestContextValue(void);
-extern int fn_80204BB4(const char *);
+extern int findDifficultyByName(const char *);
 extern long isEventPathBracketCleared(long);
 extern long isEventPathBracketReached(long);
 extern void getEventPathStatusText(long, char *, long);
@@ -243,7 +243,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
     if (arg1) {
         if (((Source *)arg1)->has(base + 0xCC) != 0) {
             rate = 0;
-            rate = fn_80204BB4((const char *)((Source *)arg1)->get(base + 0xCC));
+            rate = findDifficultyByName((const char *)((Source *)arg1)->get(base + 0xCC));
             if (getContestContextValue() < rate) {
                 *(unsigned char *)(a0 + 4) = 0;
             }

@@ -480,7 +480,7 @@ extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
   fixBasisHandedness(arg0);
 }
 #pragma use_lmw_stmw on
-extern "C" s32 fn_80204BB4(void);
+extern "C" s32 findDifficultyByName(void);
 extern "C" s32 getDifficultySceneType(void);
 extern "C" char lbl_8033AFB8[];
 extern "C" char lbl_8033AFC8[];
@@ -488,7 +488,7 @@ extern "C" char lbl_8033AFC8[];
 /* Initializes output frame record from the queried source object: if it has an "unfloat_frame64" entry, load the base 3x4 matrix and add the scaled 0x0C/0x10/0x14 offsets into 0x24/0x28/0x2C (scale from config+0x28); set frame+0x38 from the difficulty level (or the current scene type when absent); store the source object at frame+0x34. */ extern "C" void buildFloatFrame(void *config, void *frame, void *source) {
     /* Initializes output record arg1 from queried object arg2:
        if "unfloat_frame64" is present, loads base data via fn_801F7B10 then scales/adds offsets 0x0C/0x10/0x14 into 0x24/0x28/0x2C using scale at arg0+0x28;
-       if "difficulty_level" is present, sets arg1+0x38 from fn_80204BB4() and finishes it, else uses getDifficultySceneType();
+       if "difficulty_level" is present, sets arg1+0x38 from findDifficultyByName() and finishes it, else uses getDifficultySceneType();
        stores arg2 at arg1+0x34. */
     struct VTable {
         virtual void slot0();
@@ -508,7 +508,7 @@ extern "C" char lbl_8033AFC8[];
     }
     if (((VTable *)source)->check(lbl_8033AFC8) != 0) {
         ((VTable *)source)->finish(lbl_8033AFC8);
-        *(s32 *)((u8 *)frame + 0x38) = fn_80204BB4();
+        *(s32 *)((u8 *)frame + 0x38) = findDifficultyByName();
     } else {
         *(s32 *)((u8 *)frame + 0x38) = getDifficultySceneType();
     }
