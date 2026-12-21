@@ -2358,9 +2358,9 @@ extern float __fabsf(float);
     updateDriverImpactTimer(driver);
 }
 #pragma dont_inline reset
-void selectAIDriverTarget(void *arg0) {
+/* Per-driver tail-call wrapper: hand this AI driver to the target-selection pass (fn_80196DC4). */ void selectAIDriverTarget(void *driver) {
     /* Tail-call wrapper for fn_80196DC4. */
-    fn_80196DC4(arg0);
+    fn_80196DC4(driver);
 }
 
 #pragma dont_inline on
