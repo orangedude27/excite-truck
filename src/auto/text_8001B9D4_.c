@@ -185,7 +185,7 @@ extern void statLockHookBase(void);
     /* No-op default constructor for 12-byte (Vec3) elements of the global object table; leaves the element untouched. */
 }
 
-void getStatTypeName(void) {
+/* Tail-call wrapper for getStatTypeDisplayName: returns the localized display name of the current stat type. */ void getStatTypeName(void) {
     /* Tail-call the handler that returns the localized display name of the current
      * stat type: it reads the message key from the current stat-type info entry
      * (getStatTypeInfo) and resolves it through the locale message table (getLocalizedText). */
