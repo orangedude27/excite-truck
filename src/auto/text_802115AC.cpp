@@ -3144,7 +3144,7 @@ extern "C" void fn_80215CC8(void) {
  * reports whether it is still running).  The two global instances registered
  * by fn_80262EF8 and initGlobalUiObjects use the derived vtables lbl_80345F70 and
  * lbl_803489C0, and neither overrides this slot, so it does nothing. */
-extern "C" void fn_80215CCC(void *timer) {
+extern "C" void uiGroupTimeoutNoopHook(void *timer) {
 
 }
 
