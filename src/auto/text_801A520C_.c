@@ -257,7 +257,7 @@ extern "C" void checkTruckGroundContact(void *truck) {
         *(int *)((char *)truck + 0x2700) = 0;
     }
 }
-extern "C" void fn_80186DE4(void);
+extern "C" void applyWaveAnimationOffsetsAlias(void);
 extern "C" void checkTruckGroundContact(void *);
 extern "C" void applyWallContactImpulse(void *, void *, float *);
 extern "C" void fn_801A61B0(void *, void *, float);
@@ -265,7 +265,7 @@ extern unsigned char lbl_8055A518;
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void truckUpdate(void *carPtr) {
-    /* Per-frame truck update: fn_80186DE4 is a tail-call wrapper for
+    /* Per-frame truck update: applyWaveAnimationOffsetsAlias is a tail-call wrapper for
      * applyWaveAnimationOffsets and checkTruckGroundContact is the stuck check, then the
      * subobject at +0x270C is notified (vtable slot 0x2C).  When the truck's
      * +0x2710 flag and the global lbl_8055A518 are both set, the +0x270 record
@@ -287,7 +287,7 @@ extern "C" void truckUpdate(void *carPtr) {
     float zeroVelocity[3];
     unsigned int i;
     char *car = (char *)carPtr;
-    fn_80186DE4();
+    applyWaveAnimationOffsetsAlias();
     checkTruckGroundContact(carPtr);
     ((SubobjectVTable *)*(void **)(car + 0x270C))->f9();
     if (*(unsigned char *)(car + 0x2710) != 0 && lbl_8055A518 != 0) {
@@ -316,22 +316,16 @@ extern "C" void fn_801A55BC(void *arg0) {
         virtual void f8(int);
     };
     register Obj *obj;
-    int zero = 0;
     resetCarToSavedPose();
-    *(int *)((char *)arg0 + 0x2744) = zero;
-    *(int *)((char *)arg0 + 0x2768) = zero;
-    *(int *)((char *)arg0 + 0x278C) = zero;
-    *(int *)((char *)arg0 + 0x27B0) = zero;
-    *(int *)((char *)arg0 + 0x27D4) = zero;
-    *(int *)((char *)arg0 + 0x27F8) = zero;
-    *(int *)((char *)arg0 + 0x281C) = zero;
-    *(int *)((char *)arg0 + 0x2840) = zero;
+    for (int i = 0; i < 8; i++) {
+        *(int *)((char *)arg0 + 0x2744 + i * 0x24) = 0;
+    }
+    obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
     *(float *)((char *)arg0 + 0x271C) = lbl_805623C8;
     *(int *)((char *)arg0 + 0x2714) = 1;
-    obj = (Obj *)*(void * volatile *)((char *)arg0 + 0x270C);
-    *(int *)((char *)arg0 + 0x2720) = zero;
+    *(int *)((char *)arg0 + 0x2720) = 0;
     *(float *)((char *)arg0 + 0x2718) = lbl_805623C8;
-    obj->f8(zero);
+    obj->f8(0);
     obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
     obj->f7();
     *(int *)((char *)arg0 + 0x2700) = 0;
@@ -608,31 +602,24 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
     float values[3];
     int count;
     unsigned short i;
-    int val;
+    void *record = arg0;
+    void *other = 0;
     void *slot = (char *)arg0 + 0x2724;
     void *candidate = 0;
-    void *other = 0;
-    void *record = arg0;
-    int temp;
-    int temp2;
 
     for (i = 0; i < 4; i++) {
-        temp = *(int *)((char *)record + 0x2744);
-        val = temp;
-        if (val != 0 && (unsigned int)val != key)
+        if ((*(int *)((char *)record + 0x2744)) != 0 && (unsigned int)(*(int *)((char *)record + 0x2744)) != key)
             other = slot;
         if (candidate == 0 || *(unsigned int *)((char *)candidate + 0x20) != key) {
-            if ((unsigned int)val == key || val == 0)
+            if ((unsigned int)(*(int *)((char *)record + 0x2744)) == key || (*(int *)((char *)record + 0x2744)) == 0)
                 candidate = slot;
         }
 
-        temp2 = *(int *)((char *)record + 0x2768);
-        val = temp2;
         slot = (char *)slot + 0x24;
-        if (val != 0 && (unsigned int)val != key)
+        if ((*(int *)((char *)record + 0x2768)) != 0 && (unsigned int)(*(int *)((char *)record + 0x2768)) != key)
             other = slot;
         if (candidate == 0 || *(unsigned int *)((char *)candidate + 0x20) != key) {
-            if ((unsigned int)val == key || val == 0)
+            if ((unsigned int)(*(int *)((char *)record + 0x2768)) == key || (*(int *)((char *)record + 0x2768)) == 0)
                 candidate = slot;
         }
 
@@ -910,9 +897,9 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
   int active;
   int counter;
   float limit;
-  float bound;
-  float ratio;
   float value;
+  float ratio;
+  float bound;
   float tmp;
   float scale;
   float zero;
@@ -932,16 +919,15 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
           *((int *) (((char *) arg0) + 0xC)) = counter;
           if (counter > 4)
           {
-            bound = lbl_805623CC;
+            bound = 1.0f;
             value = bound - ratio;
             *((float *) (((char *) arg0) + 8)) = sCurrentGameTime;
-            bound = (bound < value) ? (value) : (bound);
-            bound = (bound > lbl_805623C8) ? (lbl_805623C8) : (bound);
+            bound = (bound < value) ? (bound) : (value);
+            bound = (bound > 0.0f) ? (bound) : (0.0f);
             tmp = *((float *) (((char *) arg1) + 0xD4));
-            scale = lbl_80562414;
             tmp = bound * tmp;
             *((int *) arg0) = 0;
-            *((float *) (((char *) arg0) + 4)) = tmp * scale;
+            *((float *) (((char *) arg0) + 4)) = 9.81f * tmp;
             while ((--(*((int *) (((char *) arg0) + 0xC)))) != 0)
             {
               applyHopForce(arg0, arg1);
