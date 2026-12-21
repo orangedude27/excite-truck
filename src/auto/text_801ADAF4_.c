@@ -135,7 +135,8 @@ void isObstacleActiveThunk(void *subObject) {
 }
 
 extern void getObstacleShortAt6C(void **);
-/* Forwards to getObstacleShortAt6C, which reads the owning object's short field at +0x6C; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
+/* Notifier trampoline: recover the obstacle owner from its +0x23C sub-object and forward to
+ * getObstacleShortAt6C (the signed 16-bit field at +0x6C). */
 void getObstacleShortThunk(void *subObject) {
     getObstacleShortAt6C((void **)((u8 *)subObject - 0x23C));
 }
