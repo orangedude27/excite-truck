@@ -249,7 +249,7 @@ int actionSequenceHasRumble(void *);
 
 /* Forwards to the action-sequence lookup getSequenceTriggerResets (called with no sequence,
  * so it just returns the default value) and discards the result. */
-void getSequenceTriggerResetsThunk(void) {
+/* Tail-call thunk forwarding to getSequenceTriggerResets. */ void getSequenceTriggerResetsThunk(void) {
     getSequenceTriggerResets();
 }
 
