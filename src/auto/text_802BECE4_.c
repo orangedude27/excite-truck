@@ -1373,7 +1373,7 @@ extern void fn_802C03F0(void *arg0)
 /* Getter: returns the float field at offset 0x14 of the given object. */
 /* Returns the float field at offset 0x14 of the given object. */ float getFloatField14(void *object) { return *(float *)((char *)object + 0x14); }
 
-int fn_802C0CA8(void) {
+int alwaysAvailableStub(void) {
 #define ALWAYS_AVAILABLE 1
     /* Predicate method on this UI object: always reports available so callers proceed. */
     int available = ALWAYS_AVAILABLE;
