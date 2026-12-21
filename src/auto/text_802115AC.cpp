@@ -3042,7 +3042,7 @@ extern "C" void uiWidgetSlot50Stub(void) {
 }
 
 /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
-extern "C" void uiWidgetWrapperNoopMethod(void) {
+/* Empty no-op: default widget-wrapper vtable method with no behaviour. */ extern "C" void uiWidgetWrapperNoopMethod(void) {
 
 }
 
