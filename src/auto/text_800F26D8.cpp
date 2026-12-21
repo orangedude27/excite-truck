@@ -728,9 +728,11 @@ extern "C" s32 soundArchiveReadGroupItemInfo(void *archive, u32 groupIndex, u32 
 }
 
 M2C_UNK ReadFileInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8FileInfo(s32);
-extern "C" s32 soundArchiveReadFileInfo(void *archive) {
-    /* Read file info through this sound archive's file reader. */
-    return ReadFileInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8FileInfo(*(s32*)((u8*)archive + 4));
+extern "C" s32 soundArchiveReadFileInfo(void *archive, u32 fileIndex, void *out) {
+    /* Read a file's info through this sound archive's file reader (at archive+4). */
+    return ((s32 (*)(s32, u32, void *))
+                ReadFileInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8FileInfo)
+               (*(s32*)((u8*)archive + 4), fileIndex, out);
 }
 
 M2C_UNK ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos(s32);
