@@ -620,7 +620,7 @@ void SoundTimer_SetRunning(void *timer) {
  * sound's surround pan.  The voice backend's slot +0x40 (voiceSndSetSurroundPan) stores it in
  * VoiceSnd+0x28, which its mixer tick hands to the voice's surround-pan setter; a
  * null sound has no voice to hand it to, so it ignores the value. */
-void fn_802093F4(void) {
+void nullSoundSetSurroundPanStub(void) {
 
 }
 
