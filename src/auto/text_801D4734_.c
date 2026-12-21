@@ -3690,7 +3690,7 @@ extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
     }
 }
 
-int fn_801D8618(void) {
+int soundEffectAseZeroResultStub(void) {
     /* No-op query stub: always reports 0 (false / no result). */
     return 0;
 }
