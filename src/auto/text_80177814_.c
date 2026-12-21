@@ -1430,7 +1430,7 @@ extern "C" void resetAllJumpCamSlots(void);
 extern "C" void updateTreeHits(void);
 extern "C" void resetAiSubsystem(void);
 extern "C" void fn_801B265C(void);
-extern "C" void fn_801AED74(void);
+extern "C" void resetRaceResultTables(void);
 extern "C" void enableAllCollisionGroups(void);
 extern "C" void fn_801B2910(void);
 extern "C" void Camera_ResetSlots(void);
@@ -1496,7 +1496,7 @@ extern "C" void fn_80179320(void)
   updateTreeHits();
   resetAiSubsystem();
   fn_801B265C();
-  fn_801AED74();
+  resetRaceResultTables();
   enableAllCollisionGroups();
   i_1 = 0;
   offset = 0;

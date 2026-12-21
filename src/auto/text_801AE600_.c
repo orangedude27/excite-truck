@@ -428,7 +428,7 @@ extern int getContestLapTarget(void);
 extern void *memset(void *, int, unsigned int);
 #pragma push
 #pragma processor 750
-void fn_801AED74(void)
+void resetRaceResultTables(void)
 {
   register int *base;
   register void *data;
