@@ -101,7 +101,7 @@ void initStatBlockFields(s32);
 void fn_801CE6CC(void);
 void fn_801CE6A0(void);
 void fn_801CE69C(void);
-void fn_801CE698(void);
+void noopStatManagerStub(void);
 void makeDescriptorKind5(Struct_801CE670*, s32, s32);
 void makeDescriptorKind1(Struct_801CE670*, s32, s32);
 void makeDescriptorKind3(Struct_801CE670*, s32, s32);
@@ -1914,7 +1914,7 @@ void initStatBlockFields(s32 arg0) {
     dest[69] = s24.field0; dest[70] = s24.field4; dest[71] = s24.field8;
     makeDescriptorKind1(&s25, (s32)(base + 0x4dc), (s32)((void *(*)(void*,s32,s32))fn_801CE69C)((char *)arg0 + 0x276, s24.field4, s24.field0));
     dest[72] = s25.field0; dest[73] = s25.field4; dest[74] = s25.field8;
-    makeDescriptorKind1(&s26, (s32)(base + 0x4ec), (s32)((void *(*)(void*,s32,s32))fn_801CE698)((char *)arg0 + 0x264, s25.field4, s25.field0));
+    makeDescriptorKind1(&s26, (s32)(base + 0x4ec), (s32)((void *(*)(void*,s32,s32))noopStatManagerStub)((char *)arg0 + 0x264, s25.field4, s25.field0));
     dest[75] = s26.field0; dest[76] = s26.field4; dest[77] = s26.field8;
     ((void (*)(Struct_801CE670*,s32,s32,s32))makeDescriptorKind5)(&s27, (s32)(base + 0x4f8), (s32)((char *)arg0 + 0x2b8), s26.field4);
     dest[78] = s27.field0; dest[79] = s27.field4; dest[80] = s27.field8;
@@ -1987,7 +1987,7 @@ void initStatBlockFields(s32 arg0) {
 }
 
 /* No-op stub. */
-void fn_801CE698(void) {
+void noopStatManagerStub(void) {
 
 }
 
