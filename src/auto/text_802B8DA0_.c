@@ -770,7 +770,7 @@ extern double ceil(double);
 void fn_802B9AC8(void) {
 }
 
-/* Return the 32-bit "kind" discriminator at offset 0x8 of a scene/collision node (0/1/2 select different handling). */
+/* Return the kind discriminator at offset 0x8 of a road-object node; callers switch on it (0/1 use object bounds, 2 uses grid coords). */
 s32 getRoadObjectKind(void *node) { return ((s32 *)node)[2]; }
 
 /* Resets the three 32-bit fields of a container to zero and, when shouldFree
