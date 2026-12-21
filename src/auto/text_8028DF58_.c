@@ -2105,7 +2105,7 @@ void noopEfVirtualMethod2(void) {}
 /* Derived override that tail-calls the empty base method noopEfVirtualMethod. */ void noopEfDerivedOverride(void) { noopEfVirtualMethod(); }
 /* Derived virtual override that simply forwards to the no-op base method
    noopEfVirtualMethod2 (a tail call in the generated code). */
-void noopEfDerivedOverride2(void) { noopEfVirtualMethod2(); }
+/* Derived override that tail-calls the empty base method noopEfVirtualMethod2. */ void noopEfDerivedOverride2(void) { noopEfVirtualMethod2(); }
 
 /* Set the object's boolean flag at offset 0x11C to true (paired with the clear clearEffectStateFlag and getter getEffectStateFlag). */
 /* Set the effect object's state flag at +0x11C; clearEffectStateFlag clears it, getEffectStateFlag reads it. */ void setEffectStateFlag(void *object) {
