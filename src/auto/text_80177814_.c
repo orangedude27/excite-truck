@@ -1396,12 +1396,10 @@ void fn_801792F4(void) {
 
 extern void *currentModeObject;
 void* getCurrentModeObject(void) {
-    /* currentModeObject points at the current mode/request data object while it is
-     * being set up (stored by createStreamObject, then cleared); callers read its mode
-     * id and flags at +0x50/+0xD8. */
-    #define sCurrentModeObject currentModeObject
-    return sCurrentModeObject;
-    #undef sCurrentModeObject
+    /* Return the current mode/request data object being set up (stored by
+     * createStreamObject, then cleared); callers read its mode id and flags at
+     * +0x50/+0xD8. */
+    return currentModeObject;
 }
 
 extern void *lbl_8055E458;
