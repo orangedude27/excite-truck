@@ -139,7 +139,7 @@ extern void endCscriptMovieRecording(void);
 extern int isCscriptRecordingActive(void);
 extern void queueMoviePlayback(char *);
 extern void resetMoviePlaybackState(void);
-extern void fn_8027888C(int);
+extern void setMoviePlayFlag(int);
 extern void setCscriptDemoActive(int);
 extern void setMoviePlayStartTick(float);
 extern void setCscriptMovieEndTick(float);
@@ -700,21 +700,21 @@ void fn_80008F98(void)
         {
           __AXDSPInitCallback_801769E0();
         }
-          fn_8027888C(((var_f29 * ((float) sScreenWidth)) - var_f30) * 0);
+          setMoviePlayFlag(((var_f29 * ((float) sScreenWidth)) - var_f30) * 0);
           break;
 
         case 0x73:
           var_r24 = 1;
-          fn_8027888C(0);
+          setMoviePlayFlag(0);
           Sound_start();
           break;
 
         case 0x46:
-          fn_8027888C(1);
+          setMoviePlayFlag(1);
           break;
 
         case 0x66:
-          fn_8027888C(0);
+          setMoviePlayFlag(0);
           break;
 
         case 0x74:

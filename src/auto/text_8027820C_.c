@@ -370,7 +370,7 @@ extern float lbl_805640B8, lbl_805640BC;
     return valid;
 }
 #pragma pop
-void fn_8027888C(char playFlag) {
+void setMoviePlayFlag(char playFlag) {
     /* Set the global scripted-movie playback flag. */
 #define sPlayFlag moviePlayFlag
     sPlayFlag = playFlag;
