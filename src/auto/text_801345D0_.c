@@ -3,7 +3,7 @@
 
 extern char sModuleDtorRecord_8055E088[4];
 extern void fn_8000D838(void *queue);
-void fn_801345D0(void) {
+void registerDtor_8055E088(void) {
 #define sStaticDtorRecord sModuleDtorRecord_8055E088
     /* Register the static object at sStaticDtorRecord so its destructor runs at program exit. */
     fn_8000D838(sStaticDtorRecord);
@@ -11,5 +11,5 @@ void fn_801345D0(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801345D0_0)(void) = fn_801345D0;
+__declspec(section ".ctors") void (* const _ctor_fn_801345D0_0)(void) = registerDtor_8055E088;
 #pragma force_active reset
