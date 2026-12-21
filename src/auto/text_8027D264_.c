@@ -709,7 +709,7 @@ int getCurrentPlayerCareerScore(void) {
     return getCareerResultScore(getCurrentIdentSlot());
 }
 
-void* getRankOverride(void) {
+/* Return the temporary rank override (gRankOverride) set during scene setup, or -1 when none is active. */ void* getRankOverride(void) {
 #define rankOverride gRankOverride
     /* Get the temporary rank override set during scene setup (-1 = none). */
     return rankOverride;
