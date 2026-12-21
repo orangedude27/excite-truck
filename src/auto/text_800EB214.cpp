@@ -1453,7 +1453,7 @@ extern "C" u32 archiveStreamStatePredicate38(void) { return 1; }
  * just below archiveStreamStatePredicate38 (0x38), polled alongside IsOpen (0x2C) and IsReady
  * (0x50); a stream backed by memory is always in this state, so it reports
  * true. */
-extern "C" u32 fn_800ECFD0(void) { return 1; }
+extern "C" u32 archiveStreamStatePredicate34(void) { return 1; }
 
 extern "C" u32* fn_800ECFD8(void) {
     /* nw4r::snd memory archive: return a pointer to the global object-chain sentinel node. */
