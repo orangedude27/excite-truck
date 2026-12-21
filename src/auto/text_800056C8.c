@@ -2036,7 +2036,7 @@ void *getArenaOverlayName(void) {
     #undef s_arenaOverlayName
 }
 
-void noopArenaOverlayHook(void) {
+/* Reserved no-op callback slot between the overlay name getters. */ void noopArenaOverlayHook(void) {
     /* No-op hook among the arena/HUD overlay name getters (getArenaOverlayName,
      * getKioskDeadDriverOverlayName, ...); a reserved callback slot with no work in this build. */
     return;
