@@ -1889,13 +1889,13 @@ extern u8 *lbl_80559010;
     ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
 }
 
-void fn_80073A1C(void) {
+void hciResetCback(void) {
     /* No-op completion callback for BTM_SendHciReset, used by bta_dm_send_hci_reset when it issues an HCI reset. */
 }
 
 /* Sends an HCI reset for the BTA device manager: marks the system control
  * block as resetting, optionally frees a pool buffer slot, and issues the
- * reset with fn_80073A1C as the completion callback. */
+ * reset with hciResetCback as the completion callback. */
 void bta_dm_send_hci_reset(void) {
     u8 *buf;
 
@@ -1904,7 +1904,7 @@ void bta_dm_send_hci_reset(void) {
     if (buf != NULL) {
         btsndHcicWriteScanEnable(buf, 0);
     }
-    BTM_SendHciReset(fn_80073A1C);
+    BTM_SendHciReset(hciResetCback);
 }
 
 /* Enable the BTA device manager: initialize DM control state, register the
