@@ -58,7 +58,7 @@ extern void *axfxAllocBlock(s32);
 extern f32 gPackedFloatScales[];
 extern const f64 lbl_805611D8;
 extern void dvdStreamCancel(void *);
-void AXFXSetHooks_8011FFB8();
+void axfxSetMemoryHooks();
 void axfxFreeBlock();
 extern void *gAxfxAllocHook;
 extern void *gAxfxFreeHook;
@@ -1954,7 +1954,7 @@ s32 BinkMgr_SetStreamsPlaying(void *mgr, s32 start) {
 #pragma pop
 void fn_80119214(void) {
     /* Tail-call thunk: install the AXFX memory alloc/free hooks passed by the caller. */
-    AXFXSetHooks_8011FFB8();
+    axfxSetMemoryHooks();
 }
 
 /* Initializes the object's 0x30-byte parameter/state block at +0x14C: clears it,
@@ -5530,7 +5530,7 @@ void *axfxAllocBufferBlock(s32 baseSize) {
 
 /* Install the custom allocator and free hooks used by the 32-byte-aligned
    AXFX allocator (axfxAllocBlock) and deallocator (axfxFreeBlock). */
-void AXFXSetHooks_8011FFB8(void *allocHook, void *freeHook) {
+void axfxSetMemoryHooks(void *allocHook, void *freeHook) {
     gAxfxAllocHook = allocHook;
     gAxfxFreeHook = freeHook;
 }
@@ -5567,7 +5567,7 @@ got_memory:
     return (void *)block;
 }
 
-/* Free hook installed by AXFXSetHooks_8011FFB8 alongside the alloc hook
+/* Free hook installed by axfxSetMemoryHooks alongside the alloc hook
    gAxfxAllocHook; axfxAllocBlock records it in the header of every block it takes
    from that hook so it can still be released after the hook is replaced. */
 typedef void (*FreeHook)(void *block);
