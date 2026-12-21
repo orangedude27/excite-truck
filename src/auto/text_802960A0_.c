@@ -507,9 +507,8 @@ extern "C" void *FlipBook_create(char *name, void *config) {
     return book;
 }
 #pragma pop
-/* No-op element constructor for the 0x30-byte open-entry records that
- * constructNewArray allocates at result+0x24 in FlipBook_create; the records are filled
- * in afterwards by fn_802964EC, so each element needs no setup here. */
+/* Empty element constructor handed to constructNewArray for the 0x30-byte frame records a
+   FlipBook allocates at +0x24; fn_802964EC fills each record afterwards, so no setup is needed. */
 void flipBookFrameCtor(void) {}
 
 /* FlipBook_release: drop one reference to a FlipBook by tail-calling the
