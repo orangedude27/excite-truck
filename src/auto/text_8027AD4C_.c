@@ -191,7 +191,7 @@ extern "C" unsigned char loadEventGoalEntry(char *goal, void *eventObj) {
 #pragma pop
 /* Return the "event_goal" entry's +0x11 flag, which loadEventGoalEntry filled from the
  * contest name via dispatchContestEventByName (the event-path query result). */
-unsigned char fn_8027AF84(void *entry) {
+unsigned char isEventGoalEntryFlagSet(void *entry) {
     return *((unsigned char *)entry + 0x11);
 }
 
@@ -219,7 +219,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
     class Source {
     public:
         virtual void v0();
-        virtual long has(const char *);
+        virtual bool has(const char *);
         virtual void v2();
         virtual long get(const char *);
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -254,7 +254,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
             while ((obj = ((Source *)arg1)->at(i)) != 0) {
                 long n = *(volatile long *)(a0 + 0x1C);
                 char *list = *(char **)(a0 + 0x18);
-                *(volatile long *)(a0 + 0x1C) = 1 + n;
+                *(volatile long *)(a0 + 0x1C) = n + 1;
                 if (((long (*)(char *, void *))loadEventGoalEntry)(list + n * 0x3C, obj) == 0) {
                     register long idx = *(volatile long *)(a0 + 0x1C) - 1;
                     if (idx >= 0) {
