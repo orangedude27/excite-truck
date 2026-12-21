@@ -145,12 +145,11 @@ extern void *sTrackSolName[];
     primaryCollisionGroup = loadSolbResource(&sTrackSolName[0]);
 }
 
+/* Cache collisionGroup as the active secondary collision group
+ * (secondaryCollisionGroup), paired with the primary group cached by
+ * initTrackCollisionGroup. */
 void setSecondaryCollisionGroup(void *collisionGroup) {
-    /* Cache `collisionGroup` as the active secondary collision group, paired
-     * with the primary group cached by initTrackCollisionGroup. */
-    #define gSecondaryCollisionGroup secondaryCollisionGroup
-    gSecondaryCollisionGroup = collisionGroup;
-    #undef gSecondaryCollisionGroup
+    secondaryCollisionGroup = collisionGroup;
 }
 
 #pragma scheduling invalid_target
