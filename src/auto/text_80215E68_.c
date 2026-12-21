@@ -412,7 +412,7 @@ extern void UiGroup_ProcessKey(void *,u16);
 
 extern u32 gUiModeFlag;
 /* Getter for the UI mode flag byte: callers read *(u8 *)returned (0 or nonzero) to tell which UI mode is active. */
-u32 *getUiModeFlag(void) {
+/* Getter for the UI mode flag byte: callers read *(u8 *)returned (0 or nonzero) to tell which UI mode is active. */ u32 *getUiModeFlag(void) {
 #define kUiModeFlag gUiModeFlag
     return &kUiModeFlag;
 #undef kUiModeFlag
