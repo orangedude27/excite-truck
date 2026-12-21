@@ -10094,7 +10094,7 @@ extern "C" void updateWidgetBindings(void *);
     (*(u8 *)((u8 *)widget + 0x18)) = 0;
 }
 
-extern "C" s32 fn_802298A4(s32 widget) {
+extern "C" s32 widgetField258Ptr(s32 widget) {
     /* Field-offset helper: return a pointer to a UI widget's field at +0x258. */
     return widget + 0x258;
 }
