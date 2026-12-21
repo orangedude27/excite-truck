@@ -714,7 +714,7 @@ extern void initMissingRaceResults(void);
 extern void markRaceResultsWithActiveCar(void);
 extern void fn_801AFAB0(void);
 extern void fn_801AFAB4(void);
-extern void fn_801AFAB8(void);
+extern void noopRecordMgrRaceCallback(void);
 extern int getSelectedLeague(void);
 extern int compareRaceResultsByPlacing(const void *, const void *);
 extern int compareRaceResultsByScore(const void *, const void *);
@@ -783,7 +783,7 @@ void fn_801AF6FC(void)
   assignRaceResultPoints((int) getSelectedLeague());
   if (notTwo == 0)
   {
-    ((void (*)(int, int, int)) fn_801AFAB8)(gRecordMgr, gRaceResultTable[0], gRaceResultTable[1]);
+    ((void (*)(int, int, int)) noopRecordMgrRaceCallback)(gRecordMgr, gRaceResultTable[0], gRaceResultTable[1]);
   }
   reportLapCompetitorPlacing(mode);
   if (mode == 1)
@@ -917,7 +917,7 @@ void fn_801AFAB4(void) {
  * (record manager, result records, record count) once the RaceResult records
  * have been ranked and reported (fn_801AEBD0 / assignRaceResultPoints), when
  * mode == 2; this build ignores all three arguments. */
-void fn_801AFAB8(void) {
+void noopRecordMgrRaceCallback(void) {
 
 }
 
