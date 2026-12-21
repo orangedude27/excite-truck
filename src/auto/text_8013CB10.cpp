@@ -4818,7 +4818,7 @@ extern "C" void fn_80128668(void);
 #undef freeCppObject
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
-extern "C" s32 defaultFalseCallback3(void) { return 0; }
+/* Third identical default vtable callback stub: always reports false (returns 0). */ extern "C" s32 defaultFalseCallback3(void) { return 0; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
 extern "C" s32 fn_80144454(void) { return 0; }
