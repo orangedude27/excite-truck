@@ -2952,9 +2952,10 @@ void setTruckFloat25DC(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) 
  * as smoothSteeringToward feed it a computed, sign-checked position value. */
 void setTruckSteerValue(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
 
-void setTruckSteeringField25E0(void *car, f32 value) {
-    /* Set the car's float tuning parameter at offset 0x25E0 (one of a run of interpolated fields). */
-    *(f32 *)((u8 *)car + 0x25E0) = value;
+/* Set the truck's steering float at +0x25E0, the middle of the triplet at
+ * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState) zeroes to 0/0/1. */
+void setTruckSteeringField25E0(void *truck, f32 value) {
+    *(f32 *)((u8 *)truck + 0x25E0) = value;
 }
 
 /* Set the truck's physics float at +0x25E4, the third of the triplet at
