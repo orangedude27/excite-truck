@@ -130,7 +130,7 @@ void fn_801D90E8(s32 userData) {
 }
 
 /* Callback wrapper: forward to removeEventItem with the pointer backed up to its enclosing structure (userData - 4). */
-void fn_801D90F8(s32 userData) {
+void removeEventItemCallback(s32 userData) {
     removeEventItem(userData - 4);
 }
 
