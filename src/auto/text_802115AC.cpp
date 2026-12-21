@@ -2611,7 +2611,7 @@ extern "C" void fn_80215464(void *widget, s32 x, s32 y) {
  * (slot 0x84), clears its busy flag at +0x254 and notifies the value through
  * its callback at +0x258.  The layout wrapper forwards its own slot 0x48 to
  * the widget held at +0x244 (forwardWidgetRelease). */
-extern "C" void fn_80215468(void *widget) {
+extern "C" void uiWidgetReleaseStub(void *widget) {
 
 }
 
