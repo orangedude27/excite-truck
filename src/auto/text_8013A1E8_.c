@@ -26,7 +26,7 @@
 
 /* Per-AI-car hook run when a car's proximity record is re-armed after a restart
  * (rearmAiCarProximityRecords passes the car index): the shipped game leaves it empty. */
-void rearmAiCarProximityHook(s32 carIndex) {
+/* Per-AI-car hook invoked when a car's proximity record is re-armed after a restart; empty in the shipped game. */ void rearmAiCarProximityHook(s32 carIndex) {
 
 }
 
