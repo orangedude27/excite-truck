@@ -928,7 +928,7 @@ int fn_802B1AF0(void *container) {
 /* Return the record count held in the word at +4 of a billboard record-list node. */ int getBillboardNodeCount(void *node) { return ((int *)node)[1]; }
 
 /* Return the first node of a slot's linked list (slot[0]); 0 means the slot is empty. */
-int getTextureSlotListHead(int *slot) { return *slot; }
+/* Returns the first node pointer (slot[0]) of a texture handle slot's linked list; 0 means the slot is empty. */ int getTextureSlotListHead(int *slot) { return *slot; }
 
 /* Return non-zero when the slot's stored handle is zero (the slot is empty). */
 /* Return non-zero when the texture slot's stored handle is zero (the slot is empty). */ int isTextureSlotEmpty(int *slot) { return *slot == 0; }
