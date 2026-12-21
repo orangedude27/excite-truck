@@ -217,7 +217,7 @@ extern "C" void waveSoundDetachHandle(void *sound) {
 /* Returns the address of the WsdPlayer embedded in this WaveSound, at +0xD8. */
 extern "C" int waveSoundGetPlayerAddress(int sound) { return sound + 0xD8; }
 
-extern "C" u32 *getSndPointerDefaultAddr(void) {
+/* Return the address of gpSndPointerDefault, the sound-library pointer global that initSndPointerDefault defaults to &sndDummyValue. */ extern "C" u32 *getSndPointerDefaultAddr(void) {
     /* Return the address of the sound-library pointer global initialized to the shared nw4r sound dummy value. */
     return &gpSndPointerDefault;
 }
