@@ -125,7 +125,7 @@ extern char gkiErrStrBufSizeZero[];
 extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
-extern char lbl_80316EE0[];
+extern char btmSecEncryptChangeLogStr[];
 extern char btmRoleSwitchEventStr[];
 extern char btmReadLinkQualityLogStr[];
 extern s32 btsnd_hcic_auth_request_800858B0(u16);

@@ -125,7 +125,7 @@ extern char gkiErrStrBufSizeZero[];
 extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
-extern char lbl_80316EE0[];
+extern char btmSecEncryptChangeLogStr[];
 extern char btmRoleSwitchEventStr[];
 extern char btmReadLinkQualityLogStr[];
 extern s32 btsnd_hcic_auth_request_800858B0(u16);
@@ -13905,7 +13905,7 @@ void btm_sec_encrypt_change(UINT16 handle, UINT8 status, UINT8 encr_enable) {
 
     p_dev_rec = btm_find_dev_by_handle(handle);
     if (btmControlBlock[0x27C0] >= 4) {
-        bteLogMsg2(0xD0003, lbl_80316EE0, status,
+        bteLogMsg2(0xD0003, btmSecEncryptChangeLogStr, status,
                     p_dev_rec != NULL ? ((u8 *)p_dev_rec)[0x7F] : 0);
     }
     if (p_dev_rec == NULL) {
