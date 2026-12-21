@@ -28,7 +28,7 @@ extern u8 fn_8014AEE8(void *);
 extern void advanceActiveTimer(void *);
 extern s32 fn_8014AF58(void *);
 extern void initChildListIterator(void *, void *, s32);
-extern s32 fn_8014AD64(void *);
+extern s32 getEventField108(void *);
 extern f32 getScaledTimerValue(void *);
 extern void advanceScaledTimer(void *);
 extern s32 isNearlyZero(f32);
@@ -945,7 +945,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
       }
       if (getScaledTimerValue(r24) > lbl_8056165C)
       {
-        f30 = (f32) fn_8014AD64(r24);
+        f30 = (f32) getEventField108(r24);
         appendNodeToList(r24 + 0x1244, *((void **) (r24 + 0x1254)));
         *((s32 *) (r24 + 0x1254)) = 0;
       }
@@ -1053,7 +1053,7 @@ extern "C" s32 isRacerStillRacing(void *raceState, s32 carIndex) {
 }
 #pragma cplusplus reset
 /* Returns the 32-bit integer field at offset 0x108 of the given object. */
-s32 fn_8014AD64(void *object) { return *(s32 *)((u8 *)object + 0x108); }
+s32 getEventField108(void *object) { return *(s32 *)((u8 *)object + 0x108); }
 
 /* Getter: return the float timer at +0x8 of the object (advanced by advanceScaledTimer). */
 /* Getter: return the scaled timer float at +0x8 of the object. */ f32 getScaledTimerValue(void *obj) {
@@ -1649,7 +1649,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         f27 = remapRange(lbl_8056163C, lbl_80561684, lbl_80561648, sOneScale, f25);
         f30 = remapRange(lbl_80561684, lbl_8056165C, lbl_80561648, sOneScale, f25);
         count = roundHalfAwayFromZero(fn_8014AED8(p8));
-        if (fn_8014AD64(p8) > 0) {
+        if (getEventField108(p8) > 0) {
             Rect *t;
             f24 = clampFloat(f27, lbl_80561648, sOneScale);
             f28 = remapRange(lbl_80561648, sOneScale, sOneScale, lbl_80561688, f24);
