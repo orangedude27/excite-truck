@@ -1,6 +1,6 @@
 // vidmode — video mode info (VidGetVideoModeInfo).
 // Recovered TU window 0x802CE344..0x802CE39C+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_802CE39C (+ .ctors slot 0x802ED5B4) remains in
+// Static-init thunk registerStaticDtorRecord8055FCE8 (+ .ctors slot 0x802ED5B4) remains in
 // auto/text_802CE39C_.c pending a promotion pass.
 extern char sVideoModeInfoTable[];
 extern char sUnknownVideoModeFmt[];
