@@ -4131,7 +4131,7 @@ extern "C" int initTimedEffectWithInterval(void *effectPtr, void *valueReader) {
     *(int *)((char *)state + 0x18) = -1;
 }
 
-void noopTimedEffectHook(void) {
+/* Empty no-op hook in the timed-effect module. */ void noopTimedEffectHook(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
