@@ -1654,8 +1654,8 @@ extern f32 lbl_805634E4;
 #pragma dont_inline on
 /* Tail-call forwarder to the base widget message handler baseWidgetOnMessage, which
  * reports every message as unhandled (returns 0). */
-extern "C" s32 cursorWidgetOnMessage(void *widget, s32 message) {
-    return baseWidgetOnMessage(widget, message);
+/* Cursor-bound widget message handler (sCursorWidgetVtable slot 0x64): passes every message to baseWidgetOnMessage, so it reports nothing as handled. */ extern "C" s32 cursorWidgetOnMessage(void *self, s32 message) {
+    return baseWidgetOnMessage(self, message);
 }
 
 /* Cursor-bound icon widget (0x25C bytes), built by constructCursorIconWidget (vtable
