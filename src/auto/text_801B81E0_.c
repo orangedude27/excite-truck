@@ -792,8 +792,8 @@ void fn_801B8AD8(void) {
 /* Null arena-event master virtual method (nullAmasterVtable slot +0x20): reports true (1). */
 /* Null arena-event master virtual method (nullAmasterVtable slot +0x20): always reports true. */ int nullAmasterAlwaysTrue(void) { return 1; }
 
-/* Null arena-event master virtual method (vtable nullAmasterVtable slot +0x24).
- * The "null_amaster" has no event data, so it reports a zero/false status. */
+/* "null_amaster" body for the arena-master vtable slot +0x24 (the isArenaEventOver
+ * query): the null object never owns an event, so it always answers 0. */
 int nullAmasterEventNeverOver(void) { return 0; }
 
 /* Null arena-event master virtual method (vtable nullAmasterVtable): no-op. */
