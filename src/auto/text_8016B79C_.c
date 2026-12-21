@@ -2945,7 +2945,7 @@ extern "C" f32 getGreenFlagTimeRemaining(void);
 extern "C" void pushAwardIfEnabled(s32, s32, s32);
 extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
 extern "C" u8 isRingEntryPassed(void *);
-extern "C" s32 fn_80170E88(void *);
+extern "C" s32 getRingEntryObject(void *);
 extern "C" f32 readFloatValue(f32 *);
 extern "C" s32 getCarSlotIndex(void *);
 extern "C" void advanceRouteWaypoint(void *, void *);
@@ -3072,7 +3072,7 @@ extern "C" void fn_80170414(void *arg0) {
                 temp_r23 = *(s32 *)(*(u8 **)((u8 *)arg0 + 4) + (u32)var_r27);
                 formatRingSetStatusText((u8 *)arg0 + 0x30, &sp8, 0x1E);
                 if ((isRingEntryPassed((void *)temp_r23) == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x79)) == 0)) {
-                    temp_r22 = fn_80170E88((void *)temp_r23);
+                    temp_r22 = getRingEntryObject((void *)temp_r23);
                     temp_f30 = readFloatValue((f32 *)((u8 *)arg0 + 0x38));
                     *(f32 *)(ringChallengeRecordAddr(__repair_hoisted, (*(s32 *)((char *)(arg0) + 0x5C))) + 3) = temp_f30;
                     getCarSlotIndex((void *)temp_r22);
@@ -3421,7 +3421,7 @@ extern s32 getRegisteredObject(s32);
 /* Resolve a list entry to the object it names: take the object-table index stored at
  * +4 of the entry and look it up in the 8-entry global object table (getRegisteredObject),
  * which holds the vehicle/player registered at each index (0 if out of range). */
-s32 fn_80170E88(void *entry) {
+s32 getRingEntryObject(void *entry) {
     return getRegisteredObject(*(s32 *)((u8 *)entry + 4));
 }
 
