@@ -14,7 +14,7 @@ extern f32 floorFloat(f32);
 extern s32 roundHalfAwayFromZero(f32);
 extern void invalidateWidget(void *);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
-extern s32 fn_8014ADD0(void *);
+extern s32 iterGetCurrentNodeB(void *);
 extern s32 advanceListIterator(void *);
 extern void appendNodeToList(void *, void *);
 extern void stampNodeTimestamp(void *);
@@ -884,7 +884,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
     u8 *r24 = *((u8 **) (base + 8));
     f32 f30 = lbl_80561648;
     initChildListIterator(it, r24 + 0x124C, 0);
-    while (fn_8014ADD0(it) != 0)
+    while (iterGetCurrentNodeB(it) != 0)
     {
       fn_8014AF58(it);
       advanceActiveTimer(it);
@@ -1080,7 +1080,7 @@ extern unsigned long sMoveNameString;
     *(f32 *)((u8 *)owner + 8) += sTimerStep * timeScale;
 }
 
-s32 fn_8014ADD0(void *arg0) {
+s32 iterGetCurrentNodeB(void *arg0) {
     return ((s32 *)arg0)[1];
 }
 
