@@ -1506,8 +1506,8 @@ void DrawListWrapper_create(int listCount) {
 
 /* Deleting-destructor thunk for J2DAnmTexPatternTIMGPointer: destroy `self`
  * and pass shouldDelete = 1 so the storage is freed too. */
-void DrawListWrapper_delete(int *self) {
-    __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(self, 1);
+/* Deleting-destructor thunk: run the deleting destructor with shouldDelete = 1 so the wrapper's storage is freed too. */ void DrawListWrapper_delete(int *wrapper) {
+    __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv_802C9E3C(wrapper, 1);
 }
 
 /* Tail-call thunk: forward to blendVertexOrientation, the quaternion-interpolating draw-list callback. */
