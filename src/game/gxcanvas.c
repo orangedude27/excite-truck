@@ -37,7 +37,7 @@ typedef struct GxCanvas {
     u8 format;
     /* 0x01 flags; fn_802C2CE8 starts a fresh canvas at 0x82.  Bit 0x4 marks
      * a canvas that must not be drawn on: the plotters return without
-     * writing, and gxCanvasBlitWhole only calls the empty gxCanvasNoDrawHook. */
+            * writing, and gxCanvasBlitWhole only calls the empty no-draw hook. */
     u8 flags;
     void *pixels; /* 0x04 first pixel of the first row */
     s32 width;    /* 0x08 pixels per row */
