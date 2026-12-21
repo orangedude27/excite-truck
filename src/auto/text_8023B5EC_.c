@@ -36,7 +36,7 @@ extern void setActiveController(int);
 extern void ClearKeyHistory(void);
 extern void pumpAndResetPointerEvents(void);
 extern void initPlayerGroupEventEntries(void);
-extern int getGamePadState(void);
+extern int getModeExitRequest(void);
 extern void clearModeExitRequest(void);
 extern int isE3DemoOptionSet(void);
 extern void clearEventPathGroups(void);
@@ -73,7 +73,7 @@ void enterE3DemoMode(void) {
     pumpAndResetPointerEvents();
     prepareMenuSelection();
     initPlayerGroupEventEntries();
-    if (getGamePadState() != 0) {
+    if (getModeExitRequest() != 0) {
         clearModeExitRequest();
     }
     if (isE3DemoOptionSet() != 0) {

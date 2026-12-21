@@ -9877,7 +9877,7 @@ void addDecodedResidualBlock8x8(u8 *dstBlock, s32 dstPitch, s32 bitReader, s32 m
     }
 }
 
-char getGamePadState(void) {
+char getModeExitRequest(void) {
     extern char gModeExitRequest;
     return gModeExitRequest;
 }

@@ -529,7 +529,7 @@ void fn_802168EC(void *parent, void *child, int id) {
     #undef UIWindow_AddChild
 }
 
-extern s32 getGamePadState(void);
+extern s32 getModeExitRequest(void);
 extern void playUiSound(s32);
 extern void resumeTimer(void);
 extern void gxResetFrameCopyState(s32);
@@ -563,7 +563,7 @@ s32 fn_802168F0(void *arg0) {
     s32 gt;
     s32 old = sUiFrameState;
     sUiFrameState = old + 1;
-    if (getGamePadState() != 0) return -1;
+    if (getModeExitRequest() != 0) return -1;
     if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) playUiSound(5);
     else resumeTimer();
     gxResetFrameCopyState(0);
@@ -586,7 +586,7 @@ s32 fn_802168F0(void *arg0) {
     f28 = lbl_80563468;
     f29 = f28 / f2;
     f30 = lbl_80563468;
-    f28 = (f32)__fabs(sp[0]) <= s_floatEpsilon ? lbl_80563468 : lbl_80563458;
+    f28 = (f32)__fabs(sp[0]) <= s_floatEpsilon ? f28 : lbl_80563458;
     flag = 0;
     lbl_8055EF94 = f28;
     f31 = lbl_80563488;
@@ -611,12 +611,12 @@ s32 fn_802168F0(void *arg0) {
         runUiFrame();
         f28 += f29 * getFrameDeltaTime();
         lbl_8055EF94 = f28 < f30 ? f28 : f30;
-        if (getGamePadState() != 0) {
+        if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
             break;
         }
     }
-    getGamePadState();
+    getModeExitRequest();
     if (sUiFadeResult == -1) clearUiAnimeDirectionFlag();
     else setUiAnimeDirectionFlag();
     UiGroup_Notify(arg0, 0, sp, lbl_80563458);
@@ -632,7 +632,7 @@ s32 fn_802168F0(void *arg0) {
         gt = f28 > f30;
         f30 = gt ? f28 : f30;
         lbl_8055EF94 = f30;
-        if (getGamePadState() != 0) {
+        if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
             break;
         }
