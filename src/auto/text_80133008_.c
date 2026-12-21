@@ -4,8 +4,8 @@
 extern char lbl_8055E068[4];
 void fn_8000D838(void *arg0);
 
-/* Register lbl_8055E068 as a static-destructor record (see fn_8000D838) so
- * its destructor runs at shutdown. */
+/* C++ static initializer (.ctors entry): chain this module's static-destructor record onto
+ * the global dtor list so its destructor runs at shutdown. */
 void initModuleStaticDtorRecord3(void) {
     fn_8000D838(lbl_8055E068);
 }
