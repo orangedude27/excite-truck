@@ -589,7 +589,7 @@ void noopEffectUnitStub(void) {
 }
 
 /* No-op stub. */
-void fn_801E02AC(void) {
+void noopStub801E02AC(void) {
 
 }
 
