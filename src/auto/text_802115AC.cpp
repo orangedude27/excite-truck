@@ -142,7 +142,7 @@ extern "C" char lbl_8055B810;
 
 extern "C" s32 getPrimaryUiGroup(void);
 extern "C" s32 fn_802168DC(s32, s32);
-extern "C" s32 fn_802168D4(s32);
+extern "C" s32 uiWindowIsGroupVisible(s32);
 extern "C" s32 uiWindowHideGroupThunk(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
 extern "C" char gNoActiveWindowMsg[];
@@ -155,7 +155,7 @@ extern "C" char lbl_8033D3B0[];
 #define STR_UI_SET_MENU_INDEX lbl_8033D3B0 /* "UISetMenuIndex: No active window" */
 
 extern "C" s32 fn_802168DC(s32, s32);
-extern "C" s32 fn_802168D4(s32);
+extern "C" s32 uiWindowIsGroupVisible(s32);
 extern "C" s32 uiWindowHideGroupThunk(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
 extern "C" char gNoActiveWindowMsg[];
@@ -1988,7 +1988,7 @@ extern "C" void loadTransitionOut(s32 fileName) {
     s32 isVisible = 0;
     s32 window = getPrimaryUiGroup();
     if (window != 0)
-        isVisible = ((s32 (*)(s32, s32))fn_802168D4)(window, groupId);
+        isVisible = ((s32 (*)(s32, s32))uiWindowIsGroupVisible)(window, groupId);
     else
         ((void (*)(const char *, ...))Abend_Panic)(lbl_8033D274);
     return isVisible;

@@ -491,7 +491,7 @@ void fn_802168D0(void) {
 
 /* UIWindow_IsGroupVisible: forward (window, groupId) to the window's hidden-group
  * test; returns nonzero when the group's bit is clear in the +0x464 mask. */
-s32 fn_802168D4(s32 window, s32 groupId) {
+s32 uiWindowIsGroupVisible(s32 window, s32 groupId) {
     #define UIWindow_TestGroupVisibility testUiGroupVisibility
     return UIWindow_TestGroupVisibility((void *)window, groupId);
     #undef UIWindow_TestGroupVisibility
