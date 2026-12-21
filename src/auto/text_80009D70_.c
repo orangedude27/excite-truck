@@ -340,9 +340,9 @@ extern "C" void checkWeatherMatch(void) {
     }
 }
 #pragma pop
+/* Tail-call thunk: run the track's weather consistency check (checkWeatherMatch),
+ * which warns when the active weather differs from the one in weather.val. */
 void verifyWeatherMatchesTrack(void) {
-    /* Tail-call thunk: run the track's weather consistency check (checkWeatherMatch),
-     * which warns when the active weather differs from the one in weather.val. */
     checkWeatherMatch();
 }
 
