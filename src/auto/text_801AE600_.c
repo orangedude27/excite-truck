@@ -428,58 +428,58 @@ extern int getContestLapTarget(void);
 extern void *memset(void *, int, unsigned int);
 #pragma push
 #pragma processor 750
-void resetRaceResultTables(void)
+/* Reset the race's end-of-race tables: put every RaceResultTable record back to the default (fallback lap time, unplaced rank, deity-slot car id) and zero the lap counters of the 8 CarLapTable slots, then latch the contest lap-count target. */ void resetRaceResultTables(void)
 {
-  register int *base;
-  register void *data;
-  register int i;
-  register int offset;
-  register int j;
-  register int count;
-  register int **table;
-  register int byteOffset;
-  register int *entry;
-  register float value;
+  register int *resultTable;
+  register void *record;
+  register int recordIndex;
+  register int recordOffset;
+  register int lapTableIndex;
+  register int counter;
+  register int **lapTable;
+  register int lapOffset;
+  register int *carLapTable;
+  register float fallbackTime;
   register int zero;
   if ((*((unsigned char *) (&gArenaEventActive))) == 0)
   {
-    base = gRaceResultTable;
-    i = 0;
-    value = gRaceTimeFallback;
-    offset = 0;
-    for (; i < base[1]; i++)
+    resultTable = gRaceResultTable;
+    recordIndex = 0;
+    fallbackTime = gRaceTimeFallback;
+    recordOffset = 0;
+    for (; recordIndex < resultTable[1]; recordIndex++)
     {
       int selected;
-      data = ((char *) base[0]) + offset;
-      memset(data, 0, 0x1C);
-      *((float *) (((char *) data) + 8)) = value;
-      count = -100;
-      *((short *) (((char *) data) + 0xC)) = count;
-      if (i < getDeitySlotCount())
+      record = ((char *) resultTable[0]) + recordOffset;
+      memset(record, 0, 0x1C);
+      *((float *) (((char *) record) + 8)) = fallbackTime;
+      counter = -100;
+      *((short *) (((char *) record) + 0xC)) = counter;
+      if (recordIndex < getDeitySlotCount())
       {
-        selected = getDeitySlotPlacement(i);
+        selected = getDeitySlotPlacement(recordIndex);
       }
       else
         if (1)
       {
         selected = -1;
       }
-      *((short *) (((char *) data) + 0x1A)) = selected;
-      offset += 0x1C;
+      *((short *) (((char *) record) + 0x1A)) = selected;
+      recordOffset += 0x1C;
     }
 
-    for (j = 0, table = (int **) gCarLapTable; j < 8; table++, j++)
+    for (lapTableIndex = 0, lapTable = (int **) gCarLapTable; lapTableIndex < 8; lapTable++, lapTableIndex++)
     {
-      entry = *table;
-      if (entry != 0)
+      carLapTable = *lapTable;
+      if (carLapTable != 0)
       {
-        count = 0;
-        byteOffset = 0;
-        while (count < entry[1])
+        counter = 0;
+        lapOffset = 0;
+        while (counter < carLapTable[1])
         {
-          *((short *) ((((char *) entry[0]) + byteOffset) + 6)) = 0;
-          count++;
-          byteOffset += 8;
+          *((short *) ((((char *) carLapTable[0]) + lapOffset) + 6)) = 0;
+          counter++;
+          lapOffset += 8;
         }
       }
     }
