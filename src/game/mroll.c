@@ -101,7 +101,7 @@ void *MRollRecordOption_constructor(void *, s32, void *, void *, void *, void *)
 void *MRollMenuItem_constructor(void *, int *, void *);
 void MRollMenuItem_addEntry(void *, s32);
 void fn_802E317C(char *, s32);
-void fn_802409A4(void *, s32);
+void MRollContainer_setPlayMode(void *, s32);
 void setActiveController(s32);
 s32 runDescriptorUiFlow(void *, s32, s32, s32);
 s32 getInputNibble(void);
@@ -198,7 +198,7 @@ struct MRollPlayerData {
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
-        fn_802409A4(&container, arg0);
+        MRollContainer_setPlayMode(&container, arg0);
     }
     void init(char *slot, s32 arg0) {
         MRollCarIcon_init(&carIcon, (s32)(slot + 0xC), &value, (s32)this);
@@ -207,7 +207,7 @@ struct MRollPlayerData {
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
-        fn_802409A4(&container, arg0);
+        MRollContainer_setPlayMode(&container, arg0);
     }
     inline void setup(char *slot, s32 arg0) {
         CarUIModel_construct(&base, 0);
@@ -217,7 +217,7 @@ struct MRollPlayerData {
         MRollMenuItem_constructor(&menuItem, (int *)slot, this);
         MRollMenuItem_addEntry(&menuItem, (s32)&recordOpt);
         MRollMenuItem_addEntry(&menuItem, (s32)&carIcon);
-        fn_802409A4(&container, arg0);
+        MRollContainer_setPlayMode(&container, arg0);
     }
 };
 struct MRollTwoPlayers {
@@ -559,7 +559,7 @@ void *MRollStatLabel_deletingDestructor(void *thisLabel, s32 shouldFree) {
     return thisLabel;
 }
 
-void fn_802409A4(void *object, s32 value) {
+void MRollContainer_setPlayMode(void *object, s32 value) {
     /* Set the signed 8-bit field at offset 0x2E8 of a menu/UI object. */
     *(signed char *)((char *)object + 0x2E8) = (signed char)value;
 }
