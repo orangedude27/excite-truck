@@ -3342,13 +3342,13 @@ extern "C" s32 fn_800AEBA0(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp
     u32 maxValue;
     u32 bound;
     s32 result;
-    u32 *table = lbl_802EEF40;
+    entry = (u8 *)lbl_802EEF40;
     tableType = *(s32 *)((u8 *)arg0 + 0x1C);
-    table += tableType * 5;
+    entry = (u8 *)(tableType * 0x14 + (u32)entry);
     expected = arg2;
     *arg3 = -1;
     output = arg3;
-    maxValue = table[1];
+    maxValue = ((u32 *)entry)[1];
     object = arg0;
     result = ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(
         object, -1, &page, &pageIndex);
