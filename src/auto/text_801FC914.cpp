@@ -775,8 +775,8 @@ extern "C" void fn_801FD3F0(void *arg0, float farg0)
 #pragma use_lmw_stmw off
 extern "C" void fn_801FD5E8(void *arg0, float farg0)
 {
-  float *prot_mul;
   float *pm_mul;
+  float *prot_mul;
   float *q_out;
   int off;
   char *obj = (char *) arg0;
@@ -2063,12 +2063,12 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
  * tail-calls drawDronePoolGroups on the object pool held inline at +0xE08, which walks
  * the pool's groups and draws every object pointer in each of them
  * (drawDroneObject draws one object: model handle at +8, transform at +0xC). */
-extern "C" void fn_801FF108(void* manager) {
+extern "C" void drawDroneManager(void* manager) {
     drawDronePoolGroups((char*)manager + 0xE08);
 }
 
 /* No-op DroneManager hook: retained as an empty function (its body does nothing
- * in this build), adjacent to the draw-pass wrapper fn_801FF108. */
+ * in this build), adjacent to the draw-pass wrapper drawDroneManager. */
 extern "C" void fn_801FF110(void) {
 
 }
