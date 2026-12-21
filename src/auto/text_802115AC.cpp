@@ -141,7 +141,7 @@ extern "C" char lbl_8055B810;
 #define TRANSITION_DIR_IN lbl_8055B810  // "transin": directory holding the enter-transition scripts
 
 extern "C" s32 getPrimaryUiGroup(void);
-extern "C" s32 fn_802168DC(s32, s32);
+extern "C" s32 uiWindowDisableGroup(s32, s32);
 extern "C" s32 uiWindowIsGroupVisible(s32);
 extern "C" s32 uiWindowHideGroupThunk(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
@@ -154,7 +154,7 @@ extern "C" s32 setUiMenuIndex(s32, s32);
 extern "C" char lbl_8033D3B0[];
 #define STR_UI_SET_MENU_INDEX lbl_8033D3B0 /* "UISetMenuIndex: No active window" */
 
-extern "C" s32 fn_802168DC(s32, s32);
+extern "C" s32 uiWindowDisableGroup(s32, s32);
 extern "C" s32 uiWindowIsGroupVisible(s32);
 extern "C" s32 uiWindowHideGroupThunk(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
@@ -2060,7 +2060,7 @@ extern "C" char lbl_8033D2C0[];
 /* Disable a UI group on the active window, or panic if no window is active. */ extern "C" void disableActiveWindowGroup(s32 groupId) {
     s32 window = getPrimaryUiGroup();
     if (window != 0) {
-        ((s32 (*)(s32, s32))fn_802168DC)(window, groupId);
+        ((s32 (*)(s32, s32))uiWindowDisableGroup)(window, groupId);
     } else {
         ((s32 (*)(const char *, ...))Abend_Panic)(gNoActiveWindowMsg);
     }

@@ -505,7 +505,7 @@ void uiWindowEnableGroup(void) {
 
 /* UIWindow_DisableGroup: forward to the group-disable method (UiGroup_DisableSoundGroup), which
  * sets the group's disabled bit and clears its child widgets' active flags. */
-void fn_802168DC(void) {
+void uiWindowDisableGroup(void) {
     UiGroup_DisableSoundGroup();
 }
 
