@@ -292,7 +292,7 @@ s32 fn_80134A44(s32 arg0) {
 
   
 /* No-op AI hook: reserved stub immediately before the per-entry change flush. */
-void noopAiHook(void) {
+/* Reserved no-op AI hook (bare return) just before updateAIProximity. */ void noopAiHook(void) {
 }
 
 #pragma scheduling invalid_target
