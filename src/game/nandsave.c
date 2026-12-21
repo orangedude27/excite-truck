@@ -176,7 +176,7 @@ int pollNandSpaceReady(void) {
 }
 #pragma scheduling on
 /* Request a kernel reset into the Wii home menu (reset mode 1); used on fatal NAND errors. */
-void resetToHomeMenu(void) {
+/* Request a kernel reset (mode 1) into the Wii home menu; used on fatal NAND errors. */ void resetToHomeMenu(void) {
     KERNEL_Reset(1);
 }
 
