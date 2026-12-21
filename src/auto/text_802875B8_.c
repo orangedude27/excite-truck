@@ -786,7 +786,7 @@ extern void initCarSnapshotPool(int);
 /* No-op element-constructor callback for constructNewArray: initCarSnapshotPool passes it
  * when allocating the 0x160-byte car snapshot records at sCarSnapshotPool, which
  * are zeroed by memset afterwards and need no per-element initialization. */
-void carSnapshotNoOpConstructor(void) {}
+/* Empty placeholder step: called first in initGameSubsystems, it has no work to do in this build. */ void carSnapshotNoOpConstructor(void) {}
 
 /* Tear down the global car snapshot pool built by initCarSnapshotPool: free the
    allocation (its storage block starts 0x10 bytes before the record base), then clear
