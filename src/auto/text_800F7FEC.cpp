@@ -2087,7 +2087,8 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F8114(void *self, 
     return self;
 }
 
-/* This-adjusting thunk for nw4r::snd::SoundArchivePlayer: subtract the 0xC subobject offset to recover `this`, then forward to detail_ConvertLabelStringToSoundId. */
+/* Thunk for a nw4r::snd::SoundArchivePlayer virtual: shift `this` back by the 0xC
+   subobject offset, then tail-call detail_ConvertLabelStringToSoundId. */
 extern "C" void soundArchivePlayerConvertLabelThunk(s32 thisAtOffsetC) {
     detail_ConvertLabelStringToSoundId__Q36nw4hbm3snd18SoundArchivePlayerFPCc(thisAtOffsetC - 0xC);
 }
