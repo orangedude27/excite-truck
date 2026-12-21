@@ -1029,7 +1029,7 @@ s32 loadFontTexture(char *, char *, s32);
 }
 
 /* Unused no-op stub in the mroll (player-info/roll) module; this build leaves it empty. */
-void fn_80241228(void) {
+void MRoll_unusedStub(void) {
 }
 
 extern int screenToCentered(float *, float *, int, int);
