@@ -451,7 +451,8 @@ int getEffectField14(void *effect) {
     return ((int *)container)[6] + index * 0x3C;
 }
 
-/* Return the first byte of the 4-byte field at offset 0x1F0 of the entry. */
+/* Entry field getter: return the first byte of the 4-byte field at offset 0x1F0 of the entry
+ * (siblings getEntryByte1F1/1F2/1F3 cover the remaining bytes). */
 unsigned char getEntryByte1F0(void *entry) {
     return ((unsigned char *)entry)[0x1F0];
 }
