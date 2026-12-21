@@ -1879,7 +1879,7 @@ extern "C" void fn_801B2910(void) {
 }
 #pragma scheduling on
 /* No operation. */
-void noopRaceStepHook(void) {
+/* No-op step hook called at the start of startRaceStepSequence. */ void noopRaceStepHook(void) {
 
 }
 
