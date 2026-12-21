@@ -106,7 +106,7 @@ void __AXDSPInitCallback_801D32D0(void) {
 }
 
 /* Empty stub / no-op placeholder. */
-void fn_801D32DC(void) {
+void noopSoeventShutdownHook(void) {
 
 }
 
