@@ -2175,7 +2175,7 @@ extern "C" int updateCrushResultsHud(void *overlay, int player) {
 #pragma cplusplus reset
 extern float lbl_80561AEC;
 /* No-argument float query with a fixed answer: always returns the constant 7.75 (lbl_80561AEC). */
-float getSevenPointSevenFiveScalar(void) { return lbl_80561AEC; }
+/* Fixed-answer float query: always returns the 7.75 tuning constant (lbl_80561AEC). */ float getSevenPointSevenFiveScalar(void) { return lbl_80561AEC; }
 
 /* No-argument query with a fixed answer: this object always reports true (1).
    Sits beside getSevenPointSevenFiveScalar (constant float) and updateRangeCallbackState (computed status query). */
