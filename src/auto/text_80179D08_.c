@@ -186,7 +186,7 @@ check:
 }
 #pragma cplusplus reset
 /* Empty stub with no implementation. */
-void fn_80179EE4(void) {
+void noopStreamObjectStub(void) {
 
 }
 
