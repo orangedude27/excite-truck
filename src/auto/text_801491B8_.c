@@ -2382,7 +2382,7 @@ extern s32 tryShowPopup(s32, s32);
 #pragma cplusplus reset
 #pragma processor reset
 /* Empty stub callback in the bonus-entry group: does nothing. */
-void fn_8014E704(void) {
+void bonusStubNoop(void) {
 
 }
 
