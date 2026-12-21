@@ -87,7 +87,7 @@ extern s32 getActiveRacerCount(void);
 extern double cos(double);
 extern double atan(double);
 extern double __ieee754_tan(f32);
-extern void fn_8026FCFC();
+extern void updateCarChaseCamera();
 extern f32 fn_8026EA8C(s32, void *, f32);
 
 #pragma push
@@ -798,12 +798,12 @@ f32 quadraticLerp(f32 value, f32 weight) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8026FCFC(arg0, arg1, arg2)
-s32 arg0;
+void updateCarChaseCamera(arg0, arg1, arg2)
 s32 arg1;
+s32 arg0;
 void *arg2;
 {
-    extern void *getRaceStateBlock(void);
+    extern void *__AXFXGetLfoSinTable_801769CC(void);
     extern f32 scaleScalarByCameraPitch(void *, f32 *);
     extern void Abend_Log(char *, ...);
     extern s32 getCarIndex(void *);
@@ -826,7 +826,7 @@ void *arg2;
     unsigned long cond30;
     long cond29;
 
-    lfo = getRaceStateBlock();
+    lfo = __AXFXGetLfoSinTable_801769CC();
     bit = ((*(unsigned int *)((char *)lfo + 4) >> 0x11U) & 1);
     if (!((getActiveRacerCount() > 4 || bit != 0) && arg0 == 4)) {
         fn_8026F420(arg0, arg1, car);
@@ -834,14 +834,14 @@ void *arg2;
     }
 
     {
+        f32 c = car->unk13C;
         f32 v;
-        v = car->unk13C;
         switch (arg0) {
         case 8:
-            v = 1.0f - 0.25f * v;
+            v = 1.0f - 0.25f * c;
             break;
         default:
-            v = 1.0f - 0.35f * v;
+            v = 1.0f - 0.35f * c;
             break;
         }
         sp8 = 7.0f + (*(f32 *)((char *)car->sub + 0x5B4) * v);
@@ -1077,9 +1077,9 @@ extern s32 gCameraShakeProfile[];
     p[14] = zeroValue;
 }
 
-/* Tail-call thunk: forwards its arguments unchanged to fn_8026FCFC, the car
+/* Tail-call thunk: forwards its arguments unchanged to updateCarChaseCamera, the car
  * camera/physics update, giving callers a separate entry point to that routine. */
-void fn_802704D0(void) { fn_8026FCFC(); }
+void fn_802704D0(void) { updateCarChaseCamera(); }
 
 void setupCameraForMode(void *mode, void *camera) {
     /* Configure the car camera for the given mode, reading the previous mode from the camera object at +4. */
