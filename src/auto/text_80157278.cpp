@@ -1369,9 +1369,9 @@ extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 second
     return holder;
 }
 
-/* No-op reset hook: called with a pointer to the initial score-multiplier value
- * while building a per-course bonus-tracker group (BonusGroup_create), but the base
- * implementation ignores it.  Compiles to a bare 'blr'. */
+/* No-op reset hook: BonusGroup_create passes the initial score-multiplier
+ * pointer here while building a per-course bonus-tracker group, but this
+ * base implementation ignores it (compiles to a bare 'blr'). */
 extern "C" void bonusGroupNoopResetHook(void* initValue) {
 }
 
