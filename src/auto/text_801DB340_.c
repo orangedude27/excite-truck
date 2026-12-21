@@ -617,7 +617,7 @@ void freeGroundDescThunk(void) {
 }
 #pragma scheduling on
 /* Empty stub / no-op placeholder. */
-void fn_801DCDA0(void) {
+void noopTrackEffectQueueHook(void) {
 
 }
 

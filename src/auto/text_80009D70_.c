@@ -53,7 +53,7 @@ extern void boundedSprintf(void*, s32, void*, s32);
 extern u8 lbl_80558A14;
 extern void queueResourceSetTocLoad(void*);
 extern void releaseResourceSet(void*);
-extern void fn_801DCDA0(void);
+extern void noopTrackEffectQueueHook(void);
 extern void shutdownGround(void);
 extern u8 hasResourceVariant;
 extern u8 hasWeatherVariant;
@@ -412,7 +412,7 @@ void queueTrackEffectSetLoads(void) {
     if (hasWeatherVariant != 0) {
         queueResourceSetTocLoad(names->weatherName);
     }
-    fn_801DCDA0();
+    noopTrackEffectQueueHook();
 }
 
 // Leaves a track: shuts the ground down and releases the three track effect
