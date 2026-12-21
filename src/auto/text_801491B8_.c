@@ -1199,8 +1199,8 @@ u8 getNodeActiveFlag(void *object) {
 
 /* Return the current node (the word at +4) of this linked-list iterator;
  * a second getter identical to iterGetCurrentNode. */
-s32 iterGetCurrentNodeC(void *it) {
-    return ((s32 *)it)[1];
+/* Return the current node (the word at +4) of this linked-list iterator; identical to iterGetCurrentNode. */ s32 iterGetCurrentNodeC(void *iter) {
+    return ((s32 *)iter)[1];
 }
 
 /* Initialize a child-list iterator: iter[0]=container, iter[1]=first or second child link, iter[2]/iter[3]=cached child->next (0x11C) and child->key (0x120), zeroed when there is no child. */
