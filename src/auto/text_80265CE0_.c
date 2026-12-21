@@ -77,7 +77,7 @@ extern void fn_80128668(void *);
 
 /* No-op stub: called during startup subsystem initialization in shutdownGameSession;
    this build leaves it empty. */
-void mpClientEmptyShutdownStub(void) {}
+/* No-op MP-client stub: shutdown-side counterpart of mpClientSetupStub, called from shutdownGameSession among the subsystem hooks; this build leaves it empty. */ void mpClientEmptyShutdownStub(void) {}
 
 /* CarMgr query stub: always answers 0 (false), so CAR_TYPE_R ('R') cars are never in play in this build. */
 /* Stubbed query used by game-loop/menu handlers: always answers 0, so "wants restart" is false. */ int isRCarInPlay(void) { return 0; }
