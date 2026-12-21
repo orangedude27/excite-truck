@@ -9945,7 +9945,7 @@ extern "C" void clearTextScrollFlag(void *widget) {
     *(u8 *)((u8 *)widget + 0x24C) = 0;
 }
 
-extern "C" void fn_80229610(void) {
+extern "C" void doNothingWidgetCallback(void) {
     /* Default widget-manager callback: does nothing (paired with the
        always-true predicate widgetManagerAlwaysTruePredicate in the default callback set). */
 }
