@@ -133,8 +133,8 @@ struct CarObject {
  };
  #pragma cplusplus reset
 
- s32 resourceExists(void) {
-    /* Default predicate stub: unconditionally returns FALSE (0) to callers that test its result. */
+/* Resource-existence predicate stub: callers (e.g. runKioskDemoSelection's attract-movie check) pass a resource name; this build unconditionally reports it missing (FALSE). */
+s32 resourceExists(const char *name) {
     return 0;
 }
 
