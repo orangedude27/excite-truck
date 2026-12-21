@@ -3,9 +3,9 @@
 
 extern char lbl_8055EAD8[4];
 extern void fn_8000D838(void *queue);
+/* Ctor-section initializer: register this unit's tagged static object with the runtime's static-destructor list (tag 0x31). */
 void registerPhysicsWorldStaticObject(void) {
 #define gStaticObject lbl_8055EAD8
-    /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
     fn_8000D838(gStaticObject);
 #undef gStaticObject
 }
