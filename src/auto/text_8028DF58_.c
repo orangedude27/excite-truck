@@ -2078,7 +2078,7 @@ int freeObjectWhenDeleting10(int object, int deleteFlag) {
 }
 
 /* Constant predicate (returns 0 / false); a no-op virtual getter reached through a dispatch table. */
-int returnZeroVirtualGetter(void) { return 0; }
+/* Constant-false no-op virtual getter in the nw4r::ef dispatch table; always returns 0. */ int returnZeroVirtualGetter(void) { return 0; }
 
 /* Trivial base destructor for nw4r::ef::Effect: called by the derived destructor
  * before the object is optionally freed. */
