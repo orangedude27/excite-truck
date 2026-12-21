@@ -493,7 +493,7 @@ extern "C" void updateNodeTransform(void *arg0) {
 }
 #pragma cplusplus reset
 /* Empty stub (no operation). */
-void fn_8017A800(void) {
+void noopStub8017A800(void) {
 
 }
 
