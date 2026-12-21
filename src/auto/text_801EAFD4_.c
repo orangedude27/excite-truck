@@ -549,7 +549,7 @@ extern "C" void initCachedSubsystems(void) {
 #pragma cplusplus reset
 
 /* No-op stub. */
-void fn_801EB968(void) {
+void noopSceneNodeStub(void) {
 
 }
 
