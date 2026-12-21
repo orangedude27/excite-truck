@@ -189,7 +189,7 @@ void freeFanInfoGrids(void) {
 }
 #pragma scheduling on
 /* Intentionally empty no-op; placeholder post-processing hook after the terrain-cell height pass. */
-void fanVisibilityFinalizeNoop(void) {}
+/* Empty placeholder called at the end of initFanInfoVisibilityMasks, after the terrain-cell fan visibility pass. */ void fanVisibilityFinalizeNoop(void) {}
 
 #pragma dont_inline on
 void fn_802BE7F8(void) {
