@@ -5370,7 +5370,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
 }
 
 /* Empty stub. */
-void fn_801556FC(void) {
+void noOpStub(void) {
 
 }
 
