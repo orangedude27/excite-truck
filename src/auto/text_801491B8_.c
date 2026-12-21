@@ -4429,7 +4429,7 @@ s32 areAllPlayersReady(void *base) {
     return 1;
 }
 
-u32 fn_80153AC8(void) {
+u32 alwaysTrueRaceQuery(void) {
     /* Constant predicate (returns 1 / true); likely a virtual getter reached through a dispatch table. */
     return 1;
 }
