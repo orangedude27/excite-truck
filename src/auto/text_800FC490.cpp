@@ -2232,7 +2232,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail10StrmPlayerCFQ36nw4hbm3snd6AuxBus
     OSRestoreInterrupts(irqState);
 }
 
-extern "C" s32 fn_800FC7AC(void *player) {
+extern "C" s32 getStrmPlayerOutputLineFlag(void *player) {
     /* Return this sound player's integer field at offset 0x458 (paired with setOutputLineFlagAtomic, which sets it). */
     return *(s32 *)((u8 *)player + 0x458);
 }
