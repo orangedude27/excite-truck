@@ -7,7 +7,7 @@ __declspec(section ".sdata") extern char *gFlipBookFactoryPair[];
 extern char kMsgUnrecognizedEfxType[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
-extern s32 fn_80296D28(s32 flipBook); /* FlipBook_release: drop one reference */
+extern s32 FlipBook_releaseThunk(s32 flipBook); /* FlipBook_release: drop one reference */
 extern s32 fn_80128668(void *);
 extern s32 freeArrayWithCallback(s32, void *);
 void *destroyFlipBookHolderEntry(void *, s32);
@@ -23,7 +23,7 @@ typedef struct {
     s32 book;     /* 0x04 FlipBook *collection, from FlipBook_create */
 } FlipBookElem;
 #define FlipBookElem_vtable lbl_803493C0
-#define FlipBook_release    fn_80296D28
+#define FlipBook_release    FlipBook_releaseThunk
 #define Mem_freeObject      fn_80128668
 extern float lbl_80564578;
 

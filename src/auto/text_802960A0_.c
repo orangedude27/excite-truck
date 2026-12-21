@@ -226,8 +226,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
         virtual void v11();
         virtual Vec3 getVector(const char *, Vec3);
     };
-    void *node = arg1;
-    float *src = (float *)arg2;
+    void *node = arg1; float *src = (float *)arg2;
     float *dst = (float *)arg0;
     int *word = (int *)((char *)arg0 + 0x14);
 
@@ -515,7 +514,7 @@ void fn_80296D24(void) {}
 
 /* FlipBook_release: drop one reference to a FlipBook by tail-calling the
  * refcount-decrement/destroy routine FlipBook_unref with the object still in r3. */
-void fn_80296D28(void) { FlipBook_unref(); }
+void FlipBook_releaseThunk(void) { FlipBook_unref(); }
 
 extern void fn_802960A0(float *, unsigned int, int, float, double, double, double, double);
 extern int lerpColorRGBA(unsigned int, unsigned int, float);
@@ -599,7 +598,7 @@ ret0:
 #pragma pop
 
 /* FlipBook: the named keyframe collection FlipBook_create hands out and
- * FlipBook_release (fn_80296D28) refcounts.  Its 0x30-byte keyframe records
+ * FlipBook_release (FlipBook_releaseThunk) refcounts.  Its 0x30-byte keyframe records
  * (struct KF above) start at +0x24; +0x2C counts them. */
 typedef struct FlipBook {
     char pad[0x24];    /* +0x00 header, links; the next collection is at +0x20 */
