@@ -402,7 +402,7 @@ extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void initVfFileSystemThunk(void);
 extern "C" void fn_800B78EC(void);
-extern "C" void fn_800B78F0(void);
+extern "C" void getCurrentTaskIdThunk(void);
 extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void fn_800CF27C(void);
 extern "C" void fn_800CF284(void);
@@ -2910,7 +2910,7 @@ void fn_800B78EC(void) {
 /* Tail-call thunk to pfk_get_task_id / VFiPFTHREAD_GetCurrentThread (getCurrentTaskId),
  * which stores the current OSThread handle through its pointer argument: the
  * caller's out-parameter passes straight through the branch. */
-void fn_800B78F0(void) {
+void getCurrentTaskIdThunk(void) {
     ((void (*)(void))getCurrentTaskId)();
 }
 

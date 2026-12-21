@@ -402,7 +402,7 @@ extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void initVfFileSystemThunk(void);
 extern "C" void fn_800B78EC(void);
-extern "C" void fn_800B78F0(void);
+extern "C" void getCurrentTaskIdThunk(void);
 extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void fn_800CF27C(void);
 extern "C" void fn_800CF284(void);
@@ -2670,7 +2670,7 @@ extern "C" FN786C_RET vfWriteComplete(void *file);
 extern void fn_800B78EC(void);
 
 
-extern void fn_800B78F0(void);
+extern void getCurrentTaskIdThunk(void);
 
 
 extern "C" void getCalendarDateTime(void *dateOut, void *timeOut);

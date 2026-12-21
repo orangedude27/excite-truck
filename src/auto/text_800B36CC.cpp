@@ -452,7 +452,7 @@ extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void initVfFileSystemThunk(void);
 extern "C" void fn_800B78EC(void);
-extern "C" void fn_800B78F0(void);
+extern "C" void getCurrentTaskIdThunk(void);
 extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void fn_800CF27C(void);
 extern "C" void fn_800CF284(void);
@@ -11234,7 +11234,7 @@ extern "C" s32 vfMountVolume(void *arg0) {
             n = 9;
         } else {
             s32 hit;
-            ((void (*)(s32 *))fn_800B78F0)(&sp8);
+            ((void (*)(s32 *))getCurrentTaskIdThunk)(&sp8);
             *(u32 *)((u8 *)arg0 + 0x1654) |= 1;
             {
                 CacheEnt *e = (CacheEnt *)vfManagerBlock;
@@ -11568,7 +11568,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     VFiPFVolume *vol = (VFiPFVolume *)arg0;
     if ((vol->flags & 8) == 0) return 9;
     vfLockAcquire((u8 *)vfManagerBlock + 0x64);
-    ((void (*)(s32 *))fn_800B78F0)(&key);
+    ((void (*)(s32 *))getCurrentTaskIdThunk)(&key);
     for (i = 1; i < 4; i++) {
         if ((vol->cache[i].flag & 1) && key == vol->cache[i].key) {
             memcpy(arg1, &vol->cache[i].data, sizeof(CacheSlotData));
@@ -11616,7 +11616,7 @@ extern "C" s32 getDefaultVolume(void) {
     s32 key;
     vfLockAcquire((u8 *)vfManagerBlock + 0x64);
     result = 0;
-    ((void (*)(s32 *))fn_800B78F0)(&key);
+    ((void (*)(s32 *))getCurrentTaskIdThunk)(&key);
     p = vfManagerBlock + 3;
     for (i = 1; i < 4; p += 3, i++) {
         if ((p[0] & 1) && key == p[1]) { result = vfManagerBlock[i * 3 + 2]; break; }
@@ -12465,7 +12465,7 @@ void fn_800B78EC(void) {
 /* Tail-call thunk to pfk_get_task_id / VFiPFTHREAD_GetCurrentThread (getCurrentTaskId),
  * which stores the current OSThread handle through its pointer argument: the
  * caller's out-parameter passes straight through the branch. */
-void fn_800B78F0(void) {
+void getCurrentTaskIdThunk(void) {
     ((void (*)(void))getCurrentTaskId)();
 }
 
