@@ -70,7 +70,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void GXInitLightAttnA_80144B44(void *, float, float, float);
   extern float fn_801C0178(void);
   extern int getField59C(void *);
-  extern int fn_801C0168(void *);
+  extern int getField5A4(void *);
   extern void setPanelPosition(void *, float *);
   extern void scaleVec3(float *, float *, float);
   extern long getPanelChildByIndex(void *, long);
@@ -170,7 +170,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     *((int *) (((char *) found) + 0x1EC)) = arg0;
     *((int *) (((char *) found) + 0x1F0)) = getField59C((void *) arg0);
     *((int *) (((char *) found) + 0x1F4)) = arg1;
-    *((int *) (((char *) found) + 0x1F8)) = fn_801C0168((void *) ((long) (*((int *) (((char *) found) + 0x1EC)))));
+    *((int *) (((char *) found) + 0x1F8)) = getField5A4((void *) ((long) (*((int *) (((char *) found) + 0x1EC)))));
     setPanelPosition(found, arg2);
     fn_8001BA68(frame.sp8);
     scaleVec3(frame.sp8, arg2, lbl_805628C0);
@@ -673,7 +673,7 @@ extern void noopStub(float, float);
 }
 
 // Return the 32-bit field stored at offset 0x5A4 of the given scene state object.
-int fn_801C0168(void *sceneState) { return *(int *)((char *)sceneState + 0x5A4); }
+int getField5A4(void *sceneState) { return *(int *)((char *)sceneState + 0x5A4); }
 
 // Return the 32-bit field stored at offset 0x59C of the given object.
 /* Read the 32-bit field stored at offset +0x59C of the given object. */ int getField59C(void *object) { return *(int *)((char *)object + 0x59C); }
