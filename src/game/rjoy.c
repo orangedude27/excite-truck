@@ -735,7 +735,7 @@ extern float lbl_80565164, lbl_80565170, lbl_80565198, lbl_8056519C;
 extern unsigned char lbl_80505978[];
 /* No-op rjoy hook: called at driver shutdown (with 0 and a driver index) and before
    sound/key setup (with a flag and the AX stack head); empty in this build. */
-void rjoyDriverNotifyHook(void) {}
+/* No-op rjoy hook from control-scheme setup (passed 1 for schemes 0/2, 0 for 1/3), presumably toggling rumble; empty in this build. */ void rjoyDriverNotifyHook(void) {}
 
 #pragma push
 #pragma processor 750
