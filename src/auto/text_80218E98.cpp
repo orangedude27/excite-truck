@@ -10272,8 +10272,8 @@ extern "C" f64 lbl_805634B8;
 /* Default no-op menu handler: returns 0 (nothing handled); neighbouring handlers return 1 when they consume a key. */ extern "C" s32 widgetQueryDefaultReturnsZero2(void) { return 0; }
 
 // Getter: return the 32-bit value this object stores at +0x254 (a bound handle/selection used by UI widgets).
-extern "C" s32 getWidgetCursorHandle(void *self) {
-    return *(s32 *)((u8 *)self + 0x254);
+/* Getter: return the 32-bit value this widget stores at +0x254 (its bound cursor handle/selection). */ extern "C" s32 getWidgetCursorHandle(void *widget) {
+    return *(s32 *)((u8 *)widget + 0x254);
 }
 
 extern "C" char lbl_8033EFF4[];
