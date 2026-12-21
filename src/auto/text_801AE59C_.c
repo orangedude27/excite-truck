@@ -9,7 +9,7 @@ s32 zeroResultHook(void) {
 }
 
 /* No-op stub: does nothing and leaves its s32 return value unset. */
-s32 fn_801AE5A4(void) {
+s32 unsetResultHook(void) {
 }
 
 /* No-op stub: empty default handler with nothing to do. */
