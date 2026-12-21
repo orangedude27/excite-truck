@@ -1368,7 +1368,7 @@ extern "C" void resetHybridSoundTiming(void *hybrid) {
  * constructor (createHybrid) stores at +0xC; the AI/game driver sits at +8.
  * rebindHybridActiveDriver and resetHybridDriver use it to hand the active driver (+0x10) back to
  * the input driver. */
-int getHybridInputDriver(void *hybrid) { return (int)((Hybrid *)hybrid)->inputDriver; }
+/* Return the Hybrid's player input driver (its constructor stores it at +0xC; the AI/game driver sits at +8), which rebindHybridActiveDriver/resetHybridDriver hand back to the active driver slot +0x10. */ int getHybridInputDriver(void *hybrid) { return (int)((Hybrid *)hybrid)->inputDriver; }
 
 #pragma cplusplus on
 /* Query two child objects (at +0xC and +0x8) via virtual slot 0x18: add the first result to offset for the second call, and return the sum of both results. */ extern "C" s32 queryChildrenCombinedSize(void *container, s32 offset) {
