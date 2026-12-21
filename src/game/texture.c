@@ -1165,7 +1165,7 @@ extern char sFreeListHeader;
 #pragma opt_propagation reset
 
 extern void cancelAsyncRequestStream(int);
-extern void fn_802D915C(void *);
+extern void drTexRecordFreeThunk(void *);
 extern void TexRequestMoveToFront(int **, int, int *);
 extern char lbl_8034B9F4;
 #pragma push
@@ -1244,7 +1244,7 @@ void fn_802CB82C(int arg0) {
                     cancelAsyncRequestStream(*(int *)temp_r30);
                 loadPoolReleaseObject(*(int *)temp_r30);
                 *(int *)temp_r30 = 0;
-                fn_802D915C(*(void **)(temp_r30 + 0xC));
+                drTexRecordFreeThunk(*(void **)(temp_r30 + 0xC));
                 *(int *)(temp_r30 + 0xC) = 0;
 
                 pool = *(char **)(*(char **)(temp_r29 + 0x38) + 4);

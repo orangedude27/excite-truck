@@ -965,7 +965,7 @@ extern void gxDrawSyncAlarm(void);
 }
 
 extern void drTexRecordFree(void *);
-void fn_802D915C(void *record) {
+void drTexRecordFreeThunk(void *record) {
     /* Texture-manager entry point: release a drgc texture record (free its slot and resource handle) via the shared helper. */
     drTexRecordFree(record);
 }
