@@ -5832,7 +5832,7 @@ extern "C" void markChildWidgetDirty(void *parent) {
  * forwards the field id, a pointer to its value and that value's byte size,
  * which the manager copies and records for change notification.
  */
-extern "C" void registerPanelField(void *panel, s32 fieldId, void *value, s32 size) {
+/* Registers one tracked field (id, value pointer, byte size) with the field-list manager at panel+0x14. */ extern "C" void registerPanelField(void *panel, s32 fieldId, void *value, s32 size) {
     addWidgetNotifyData(*(void **)((u8 *)panel + 0x14), fieldId, value, size);
 }
 #pragma dont_inline reset
