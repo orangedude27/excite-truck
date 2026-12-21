@@ -54,7 +54,7 @@ int mrModelCreateInstance(int, int, int, int);
 void MRModel_ReleaseInstance(int);
 extern float *DrawList_getGlobalDrawDirection(void);
 extern float lbl_80564EF4;
-extern int fn_802C9638(void *, unsigned char *, float);
+extern int isPointInViewVolumeNoDepth(void *, unsigned char *, float);
 
 /* The model manager's tables, as the dispatch code below walks them.
  *
@@ -319,7 +319,7 @@ void fn_802C57B0(void) { }
     extern void MRModel_SubmitDisplayEntries(int);
     extern void fn_802C57B0(void);
     extern void clampTextureSlotWeight(int, void *, float, float);
-    extern int fn_802C9638(void *, unsigned char *, float);
+    extern int isPointInViewVolumeNoDepth(void *, unsigned char *, float);
 
     struct ModelInstance *instance;
     unsigned char entryStatus;
@@ -345,7 +345,7 @@ void fn_802C57B0(void) { }
         if (groupDrawMask & (1 << bitIndex)) {
             unsigned char groupStatus = status;
             char *positions = instance->groupPositions;
-            if (positions == 0 || fn_802C9638(positions + groupOffset, &groupStatus, *(float *)(positions + groupOffset + 12)) != 0) {
+            if (positions == 0 || isPointInViewVolumeNoDepth(positions + groupOffset, &groupStatus, *(float *)(positions + groupOffset + 12)) != 0) {
                 entryStatus = groupStatus;
                 elementList = entry->elements;
                 for (j = 0, elementOffset = 0; j < elementList->count; elementOffset += 4, j++) {
@@ -2018,7 +2018,7 @@ void drForwardCullModeSwap(void) { drSetCullModeSwap(); }
 void mrModelDrawIfVisible(int instanceId, const float *transform, int groupMask, float extraScale) {
     /* Transform the model instance's world rotation by the caller's 3x3 matrix,
      * add the matrix translation and a global draw-direction offset, then test
-     * the resulting point against the view volume (fn_802C9638).  When it is
+     * the resulting point against the view volume (isPointInViewVolumeNoDepth).  When it is
      * visible, queue the 12-float transform as the current draw state and draw
      * every group surface whose type bit is set in groupMask. */
     int i;
@@ -2085,7 +2085,7 @@ void mrModelDrawIfVisible(int instanceId, const float *transform, int groupMask,
         node.vector[0] += vec[0] * scale;
         node.vector[1] += vec[1] * scale;
         node.vector[2] += vec[2] * scale;
-        if (fn_802C9638(node.vector, &node.status, scale + *(float *)((char *)*(void **)((char *)instance + 4) + 0x1C)) != 0) {
+        if (isPointInViewVolumeNoDepth(node.vector, &node.status, scale + *(float *)((char *)*(void **)((char *)instance + 4) + 0x1C)) != 0) {
             drSetExtrudeScale(extraScale);
             mrModelStatusHook(node.status);
             MRModelSetTransform((void *)transform);

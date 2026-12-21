@@ -915,7 +915,7 @@ extern float lbl_80564F20, lbl_8055FC50, lbl_8055FC54, lbl_8055FC58;
 #pragma scheduling on
 /* View-volume containment test for a position: calls the full checker without
  * a distance output, still updating the caller's status byte. */
-int fn_802C9638(void *position, unsigned char *status, float tolerance) {
+int isPointInViewVolumeNoDepth(void *position, unsigned char *status, float tolerance) {
     return isPointInViewVolume(position, status, 0, tolerance);
 }
 
@@ -923,10 +923,10 @@ int fn_802C9638(void *position, unsigned char *status, float tolerance) {
 int isPointInViewVolumeNoStatus(void *position, float tolerance) {
     /* View-volume containment test for a position, discarding both the status
        byte and the distance output. */
-    return fn_802C9638(position, 0, tolerance);
+    return isPointInViewVolumeNoDepth(position, 0, tolerance);
 }
 #pragma dont_inline off
-extern int fn_802C9638(void *, unsigned char *, float);
+extern int isPointInViewVolumeNoDepth(void *, unsigned char *, float);
 extern void setCameraProjection(float, float, float);
 extern float gCameraNearClip;
 extern float gCameraFarClip;
