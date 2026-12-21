@@ -1091,8 +1091,8 @@ void SpuSpeaker_SetVolume(int channel, float volume) {
 }
 
 /* Set the sound output mode (0 = mono, 2 = surround). */
-void spuSetSoundMode(void* mode) {
-    SoundOutputMode = mode;
+void spuSetSoundMode(int mode) {
+    SoundOutputMode = (void *)mode;
 }
 
 #pragma push
