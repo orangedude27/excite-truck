@@ -377,7 +377,7 @@ void beginParticleUpdatePassThunk(void) {
 #undef beginParticlePass
 }
 
-void endParticleUpdatePassThunk(void) {
+/* Thunk ending the particle update pass; forwards to finishParticleUpdatePass. */ void endParticleUpdatePassThunk(void) {
 #define endParticlePass finishParticleUpdatePass
     /* End a particle update pass: advance every emitter by the frame time and disallow further adds. */
     endParticlePass();
