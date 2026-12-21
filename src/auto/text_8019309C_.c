@@ -4202,7 +4202,7 @@ void fn_80198EA0(int slotIndex) {
   extern void fn_80136EA4(int, int);
   extern void setProxerRowActive(int, int, int);
 /* Stub: always reports 0 (no value / unsupported) for its interface. */
-int fn_80198EA4(void) { return 0; }
+int alwaysZeroIntStub(void) { return 0; }
 extern void fn_801958D8();
 extern void fn_80195F6C(void *, void *);
 extern void updateAiTuningBlend(void *);
