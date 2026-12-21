@@ -710,7 +710,7 @@ void TextureSlot_setModes(int textureSlot, signed char mode8, signed char mode9)
 }
 
 #pragma dont_inline reset
-int fn_802DB2C0(int);
+int Texture_RenderTargetTraceHook(int);
 void prepareTextureResource(void *, int, int, int);
 int createNamedTexture(int, int, int, int, int);
 int fn_802CA898(int, int, int, int);
@@ -768,9 +768,9 @@ int getTextureSlotDiffFlag(int slot) {
 }
 void clampTextureSlotWeight(int, float, float);
 /* Bind a texture slot as a render target: forward the slot's +0x28 GPU handle to the (no-op) texture trace hook. */ int Texture_BindRenderTarget(int textureSlot) {
-    /* Forward a texture slot's +0x28 handle to the no-op trace hook fn_802DB2C0. */
+    /* Forward a texture slot's +0x28 handle to the no-op trace hook Texture_RenderTargetTraceHook. */
     int *slotEntry = (int *)(gTextureSlotTable + textureSlot * 0x4C);
-    return fn_802DB2C0(slotEntry[0x28 / 4]);
+    return Texture_RenderTargetTraceHook(slotEntry[0x28 / 4]);
 }
 
 int Texture_ShadowMapTraceHook(int);

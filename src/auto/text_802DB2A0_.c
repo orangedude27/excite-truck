@@ -33,7 +33,7 @@ void mrModelStatusHook(void) {}
 
 /* No-op texture trace hook: forwarded a texture slot's +0x28 handle by
    Texture_BindRenderTarget, but this build does nothing with it. */
-void fn_802DB2C0(void) {}
+void Texture_RenderTargetTraceHook(void) {}
 
 /* No-op trace hook: texture.c forwards a texture slot's +0x28 handle here;
    this build discards it. */
