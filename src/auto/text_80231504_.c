@@ -1543,7 +1543,7 @@ extern void DrawList_beginOrthoProjection(s32);
 
 /* gText: end a text draw pass. Restores the drawlist's normal GX render mode and
  * reapplies the matrix state saved by beginTextDrawPass/DrawList_beginOrthoProjection, then clears it. */
-void endTextDrawPass(void) {
+/* Ends a text draw pass by restoring the drawlist's normal GX render mode and matrix state. */ void endTextDrawPass(void) {
     DrawList_RestoreNormalMode();
 }
 
