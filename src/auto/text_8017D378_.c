@@ -100,7 +100,7 @@ void freeSound3DPoolObject(void*);
 #pragma dont_inline on
 /* Returns the shared game clock (seconds since start), used as the time base
    for the AI-truck bodies' timers and decision deadlines. */
-float getCurrentGameTimeSeconds(void) {
+/* Return the shared game clock sCurrentGameTime (seconds since start), the time base for body timers and deadlines. */ float getCurrentGameTimeSeconds(void) {
     extern float sCurrentGameTime; /* current game time */
     return sCurrentGameTime;
 }
