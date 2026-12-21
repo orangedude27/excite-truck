@@ -209,7 +209,7 @@ void updateCarEffectExtents(unsigned int index) {
 extern void PSVECNormalize(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(float *);
-extern void fn_8028E584(long, void *, void *, float, float, long, long, long, float, float, float, float, float, float, float, float);
+extern void emitEffectEntryFullSpread(long, void *, void *, float, float, long, long, long, float, float, float, float, float, float, float, float);
 extern float lbl_805649F8;
 extern float lbl_80564A04;
 extern float lbl_80564A08;
@@ -397,7 +397,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                             mid.z += *(float *)((char *)arg1 + 0x14) * -1.0f;
                             calldir = *(Vec *)((char *)arg1 + 0x34);
                             callpos = mid;
-                            ((void (*)(int, Vec *, Vec *))fn_8028E584)(*(int *)((char *)gUiStunParts + 4), &callpos, &calldir);
+                            ((void (*)(int, Vec *, Vec *))emitEffectEntryFullSpread)(*(int *)((char *)gUiStunParts + 4), &callpos, &calldir);
                         }
                     }
                     offset += 0x18;
@@ -1039,8 +1039,8 @@ void fn_802AB770(int arg0) {
     extern int setModelColor(int);
     extern void getViewScaleRange(int *, int *, int *);
     extern void setViewScaleRange(float, float, float);
-    char *state;
-    int obj;
+    register char *state;
+    register int obj;
     unsigned char green;
     unsigned char red;
     unsigned char blue;

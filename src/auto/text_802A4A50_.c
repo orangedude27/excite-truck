@@ -13,7 +13,7 @@ extern void PSVECCrossProduct(f32 *, f32 *, f32 *);
 extern f32 PSVECMag(f32 *);
 extern s32 randomIntBelow(s32);
 extern f32 randFloatBetween(f32, f32);
-extern s32 fn_8028E584(s32, f32 *, f32 *);
+extern s32 emitEffectEntryFullSpread(s32, f32 *, f32 *);
 extern void DrawList_ResetAndBeginMode2(s32);
 extern s32 canDrawParticles(s32);
 extern void endParticleDraw(void);
@@ -673,7 +673,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
                     sp8[0] += mat[9];
                     sp8[1] += mat[10];
                     sp8[2] += mat[11];
-                    fn_8028E584(weatherParticleEffect, sp8, sp20);
+                    emitEffectEntryFullSpread(weatherParticleEffect, sp8, sp20);
                 }
             }
         }
@@ -1232,12 +1232,6 @@ void fn_802A6838(void *arg0) {
     float divisor;
     float dt;
     float speed;
-    float scale;
-    float one;
-    float curve;
-    float product;
-    double absX;
-    double absY;
     float ax;
     float ay;
     float rx;
@@ -1245,6 +1239,12 @@ void fn_802A6838(void *arg0) {
     float end;
     float start;
     float next;
+    float scale;
+    float one;
+    float curve;
+    float product;
+    double absX;
+    double absY;
 
     divisor = fn_802C9A50();
     dt = *(float *)(p + 0x20);
@@ -1254,7 +1254,7 @@ void fn_802A6838(void *arg0) {
     while (*(int *)(p + 4) < *(int *)(p + 8)) {
         curve = randFloatBetween(lbl_80564858, lbl_8056485C);
         product = scale * curve;
-        samples[1] = (scale - product) * *(float *)(p + 0x54);
+        samples[1] = *(float *)(p + 0x54) * (scale - product);
         samples[0] = *(float *)(p + 0x50) * (scale - product);
         absX = __fabs((double)samples[0]);
         absY = __fabs((double)samples[1]);

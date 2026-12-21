@@ -849,9 +849,9 @@ extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const Effec
   out->data[0] = arg1->values[0] + arg0[12];
   out->data[(((1 & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF] = arg1->values[1] + arg0[13];
   out->data[2] = (0, arg1->values[2] + arg0[14]);
-  out->data[5] = arg1->values[5] * arg0[15];
-  out->data[4] = ((0, arg1->values[4])) * arg0[16];
   out->data[3] = arg1->values[3] * arg0[15];
+  out->data[4] = ((0, arg1->values[4])) * arg0[16];
+  out->data[5] = arg1->values[5] * arg0[15];
   out->data[6] = arg0[4] + (arg0[6] * width);
   out->data[7] = arg0[5] + (arg0[7] * width);
   out->data[8] = arg0[8] + (arg0[10] * width);
@@ -860,7 +860,7 @@ extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const Effec
 #pragma opt_lifetimes reset
 extern "C" float randFloatBetween(float, float);
 extern void fn_802A0098(void *, void *, EffectEventParams *);
-extern int fn_8028E584(int, float *, float *);
+extern int emitEffectEntryFullSpread(int, float *, float *);
 extern int emitEffectEntryJittered(int, float *, float *, float);
 extern float lbl_805646C4;
 #pragma push
@@ -901,7 +901,7 @@ void emitEffectParticles(void *arg0, EffectEventParams *params) {
         if (flag != 0) {
             emitEffectEntryJittered(*(int *)((char *)arg0 + 0x64), a, b, lbl_805646C4);
         } else {
-            fn_8028E584(*(int *)((char *)arg0 + 0x64), a, b);
+            emitEffectEntryFullSpread(*(int *)((char *)arg0 + 0x64), a, b);
         }
     }
 }

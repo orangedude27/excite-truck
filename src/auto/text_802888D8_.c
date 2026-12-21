@@ -138,16 +138,16 @@ void fn_80288A1C(void) {}
 }
 #pragma pop
 extern void *sMiscSmokeMgr;
-extern int fn_8028E584(int, int, int);
+extern int emitEffectEntryFullSpread(int, int, int);
 /* Spawn a full-spread misc effect through the misc manager's secondary handle (+0x4), forwarding the two caller values. */
 void spawnMiscEffectSecondary(int source, int target) {
-    fn_8028E584(*(int *)((char *)sMiscSmokeMgr + 4), source, target);
+    emitEffectEntryFullSpread(*(int *)((char *)sMiscSmokeMgr + 4), source, target);
 }
 
 /* Spawns an effect through the global misc/smoke effect manager's primary handle, forwarding the caller's two values to the common effect creator. */ void spawnMiscEffect(int emitter, int param) {
     /* Spawn an effect through the global effect manager's primary handle,
      * forwarding the two caller values to the common effect creator. */
-    fn_8028E584(*(int *)sMiscSmokeMgr, emitter, param);
+    emitEffectEntryFullSpread(*(int *)sMiscSmokeMgr, emitter, param);
 }
 
 /* No-op physics helper: called with an object and an output vector pointer, would
@@ -225,7 +225,7 @@ int fn_80128668(void *);
 #pragma use_lmw_stmw off
 int fn_80288BF0(int arg0, int arg1, int arg2) {
     extern void *GetCarSnapshot(int);
-    extern int fn_8028E584(int, int, int);
+    extern int emitEffectEntryFullSpread(int, int, int);
     float frame[9];
     float *matrix;
     float *vector;
@@ -291,7 +291,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
         frame[6] += matrix[9];
         frame[7] = t2 + matrix[10];
         frame[8] = t1 + matrix[11];
-        return ((int (*)(int, float *, void *, float, float))fn_8028E584)(*(int *)((char *)arg0 + 0x60), &frame[6], (char *)matrix + 0x34, t1, t2);
+        return ((int (*)(int, float *, void *, float, float))emitEffectEntryFullSpread)(*(int *)((char *)arg0 + 0x60), &frame[6], (char *)matrix + 0x34, t1, t2);
     } else if ((unsigned)(arg2 - 6) <= 1U) {
         matrix = (float *)GetCarSnapshot(arg1);
         vector = (float *)((char *)arg0 + (arg1 * 0xC));
@@ -348,7 +348,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
         frame[3] += matrix[9];
         frame[4] = t2 + matrix[10];
         frame[5] = t1 + matrix[11];
-        return ((int (*)(int, float *, void *, float, float))fn_8028E584)(*(int *)((char *)arg0 + 0x64), &frame[3], (char *)matrix + 0x34, t1, t2);
+        return ((int (*)(int, float *, void *, float, float))emitEffectEntryFullSpread)(*(int *)((char *)arg0 + 0x64), &frame[3], (char *)matrix + 0x34, t1, t2);
     } else if ((unsigned)(arg2 - 10) <= 1U) {
         matrix = (float *)GetCarSnapshot(arg1);
         vector = (float *)((char *)arg0 + (arg1 * 0xC));
@@ -405,7 +405,7 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
         frame[0] += matrix[9];
         frame[1] = t2 + matrix[10];
         frame[2] = t1 + matrix[11];
-        return ((int (*)(int, float *, void *, float, float))fn_8028E584)(*(int *)((char *)arg0 + 0x68), &frame[0], (char *)matrix + 0x34, t1, t2);
+        return ((int (*)(int, float *, void *, float, float))emitEffectEntryFullSpread)(*(int *)((char *)arg0 + 0x68), &frame[0], (char *)matrix + 0x34, t1, t2);
     }
 }
 
@@ -867,7 +867,7 @@ int createDarkExhaustSmoke(int smokeManager) {
 /* Emit exhaust smoke from `smokeEffect` for car `carIndex`, note `noteIndex`: combine the car
  * snapshot's vectors with the note's vectors (note[9..11] and note[3..5]) to form the spawn
  * position and the spread center (scaled by 1.75 = lbl_805642FC), then forward to the
- * particle emitter fn_8028E584. The declaration/statement order below is load-bearing for
+ * particle emitter emitEffectEntryFullSpread. The declaration/statement order below is load-bearing for
  * the byte-for-byte match (see function notes); rename locals only, never reorder.
  * Called from updateExhaustSmokeEffects with the car's smoke effect ids. */
 void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex) {
@@ -977,7 +977,7 @@ void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex)
     basePos[0] = snapshot[13] + basePos[0] * lbl_805642FC;
     basePos[1] = snapshot[14] + basePos[1] * lbl_805642FC;
     basePos[2] = snapshot[15] + basePos[2] * lbl_805642FC;
-    fn_8028E584(smokeEffect, (int)pos, (int)basePos);
+    emitEffectEntryFullSpread(smokeEffect, (int)pos, (int)basePos);
 }
 #pragma pop
 void createSmallFireSmoke(int *);
@@ -1591,6 +1591,6 @@ int emitRadiatorSmokeTrack(int *arg0, int arg1)
     s2 = o2 + t2;
     sp8[2] = s2;
   }
-  fn_8028E584(arg0[1], (int) sp14, (int) sp8);
+  emitEffectEntryFullSpread(arg0[1], (int) sp14, (int) sp8);
 }
 #pragma pop

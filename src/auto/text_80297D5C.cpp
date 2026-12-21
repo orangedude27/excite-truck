@@ -70,7 +70,7 @@ extern "C" int torchFireManEventHandler(void*);
   extern "C" void DrawList_RestoreNormalMode(void);
       extern "C" void* destroyRingFire(void*, void*);
     extern "C" unsigned int addRingFire(void*, unsigned int, float);
-          extern "C" void fn_8028E584(void*, void*, float*, float);
+          extern "C" void emitEffectEntryFullSpread(void*, void*, float*, float);
       extern "C" void* getNoteTrack(int);
 extern "C" void transformTwoPoints(int, int, void*);
   extern "C" void spawnMiscEffectSecondary(void*, float*);
@@ -326,7 +326,7 @@ extern "C" void spawnTorchFireEffect(void* emitter) {
     basePos[0] = zero;
     basePos[1] = one;
     basePos[2] = zero;
-    fn_8028E584(gTorchFireEffect, emitter, (float *)basePos, 0.0f);
+    emitEffectEntryFullSpread(gTorchFireEffect, emitter, (float *)basePos, 0.0f);
     spawnMiscEffectSecondary(emitter, (float *)basePos);
 }
 
@@ -517,7 +517,7 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
     spawnPos[1] = finalY + lbl_805645BC;
     float finalZ = baseZ + velBZScaled;
     spawnPos[2] = finalZ;
-    ((void (*)(void *, float *, float *, float, float, float, float, float))fn_8028E584)(
+    ((void (*)(void *, float *, float *, float, float, float, float, float))emitEffectEntryFullSpread)(
         *(void **)((char *)slotPool + 0xB0), (float *)spawnPos, (float *)zeroVec, velBZScaled, velBZ, baseZ, baseY, baseX);
     spawnMiscEffectSecondary((float *)spawnPos, (float *)zeroVec);
 }
@@ -782,7 +782,7 @@ extern "C" void setRaceEffectEntryEnabled(void *container, void *entryIndex, int
     worldPos[0] += randFloatInRange(0, -local[3], local[3]);
     worldPos[1] += randFloatInRange(0, -local[4], local[4]);
     worldPos[2] += randFloatInRange(0, -local[5], local[5]);
-    ((EmitPointFn)fn_8028E584)(*(void **)((char *)container + 4), worldPos, pose + 13);
+    ((EmitPointFn)emitEffectEntryFullSpread)(*(void **)((char *)container + 4), worldPos, pose + 13);
 }
 #pragma pop
 
@@ -1346,7 +1346,7 @@ extern float lbl_80564600;
 extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime) {
     /* Updates a point strip over time: once its timer is near 1.0, interpolate
        between consecutive points (wrapping around) and emit segments via
-       fn_8028E584/spawnMiscEffect, then advance the cycle timer; otherwise step the timer. */
+       emitEffectEntryFullSpread/spawnMiscEffect, then advance the cycle timer; otherwise step the timer. */
     float upper = 1.0f;
     float time = *(float *)((char *)ring + 0x98);
     if (time > upper - s_floatEpsilon) {
@@ -1378,7 +1378,7 @@ extern "C" void animateRingFire(void *ringFireSet, void *ring, float unusedTime)
             interpolated[0] = resultX;
             interpolated[1] = resultY;
             interpolated[2] = resultZ;
-            ((void (*)(int, float *, float *, float, float, float, float, float, float))fn_8028E584)(
+            ((void (*)(int, float *, float *, float, float, float, float, float, float))emitEffectEntryFullSpread)(
                 *(int *)obj, interpolated, previous, resultZ, resultY, scaledZ, x, y, z);
             spawnMiscEffect(interpolated, previous);
             entry += 0xC;
@@ -1747,6 +1747,8 @@ extern float lbl_80564614;
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float farg0, float farg1) {
+int __repair_literal;
+
     int limit;
     float* point;
     unsigned char* entry;
@@ -1769,7 +1771,9 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
             velocity = (float*)((char*)arg2 + 0x34);
             int count = 1;
             int samples = (int)(farg0 * *(float*)((char*)arg2 + 0x50));
-            if (samples > 1) count = samples;
+__repair_literal = 1;
+
+            if (samples > __repair_literal) count = samples;
             limit = 4;
             if (count < 4) limit = count;
             dt = farg0 / (float)limit;
@@ -1785,7 +1789,7 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
                     pos[0] = point[0] + delta[0];
                     pos[1] = point[1] + delta[1];
                     pos[2] = point[2] + delta[2];
-                    ((void (*)(void*, float*, float*))fn_8028E584)(*(void**)((char*)arg0 + 0x160), pos, velocity);
+                    ((void (*)(void*, float*, float*))emitEffectEntryFullSpread)(*(void**)((char*)arg0 + 0x160), pos, velocity);
                 }
             }
         }
@@ -2661,7 +2665,7 @@ extern "C" void spawnTorchFireEffects(void* torchFireMan) {
     while (recordIndex < *(int*)((char*)torchFireMan + 0xA4)) {
         if (*(unsigned char*)(fireRecord + 0x10)) {
             spawnMiscEffect(fireRecord, basePos);
-            ((void (*)(void *, void *, float *))fn_8028E584)(*(void**)torchFireMan, fireRecord, basePos);
+            ((void (*)(void *, void *, float *))emitEffectEntryFullSpread)(*(void**)torchFireMan, fireRecord, basePos);
         }
         fireRecord += 0x14;
         recordIndex++;

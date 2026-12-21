@@ -1,7 +1,7 @@
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
 #include "revolution/BTE/gki/common/gki.h"
-extern "C" void fn_8028E584(void*, void*);
+extern "C" void emitEffectEntryFullSpread(void*, void*);
 extern "C" void PSVECCrossProduct(const f32 *, const f32 *, f32 *);
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -953,22 +953,22 @@ do {
             p[0] = pos.x + mat[0] * (__repair_pin_0 = 0.15f);
             p[1] = pos.y + mat[1] * (__repair_pin_0 = 0.15f);
             p[2] = pos.z + mat[2] * (__repair_pin_0 = 0.15f);
-            ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v1);
+            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v1);
 
             p[0] = pos.x + mat[0] / (__repair_pin_1 = 2.0f);
             p[1] = pos.y + mat[1] / (__repair_pin_1 = 2.0f);
             p[2] = pos.z + mat[2] / (__repair_pin_1 = 2.0f);
-            ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v1);
+            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v1);
 
             p[0] = pos.x + mat[0] * (-0.15f);
             p[1] = pos.y + mat[1] * (-0.15f);
             p[2] = pos.z + mat[2] * (-0.15f);
-            ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v2);
+            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v2);
 
             p[0] = pos.x + mat[0] * (-0.5f);
             p[1] = pos.y + mat[1] * (-0.5f);
             p[2] = pos.z + mat[2] * (-0.5f);
-            ((void (*)(void *, f32 *, f32 *))fn_8028E584)(*(void **)((char *)arg0 + 0xC), p, v2);
+            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v2);
 
             mulMat33_802A2434(mat, mat, rot);
 i++;
@@ -983,7 +983,7 @@ extern "C" f32 lbl_80564730;
 extern "C" f32 lbl_80564750;
 extern "C" f32 zeroFloatConstant;
 extern "C" int lbl_80349AB0[];
-extern "C" void fn_8028E584(void*, void*);
+extern "C" void emitEffectEntryFullSpread(void*, void*);
 extern "C" s32 getTrackCount(void*);
 /* Advance a trail emitter's looping 0..1 phase by 0.1, spawning particles via the emission callback when the phase nears the cycle end, then wrap and advance again. */ extern "C" void updateTrailEmitterPhase(void* particleSystem, const void* emitter) {
     /* Advance an emitter's looping 0..1 phase, firing the emission callback and
@@ -995,7 +995,7 @@ extern "C" s32 getTrackCount(void*);
     f32 phaseValue = *phase;
     int emitNow = phaseValue > wrapThreshold;
     if (emitNow) {
-        ((void (*)(void*, void*, void*))fn_8028E584)(
+        ((void (*)(void*, void*, void*))emitEffectEntryFullSpread)(
             *(void**)((char*)particleSystem + 0xC), (void*)emitter, (char*)emitter + 0xC);
     }
     trackIndex = *(const s32*)((const char*)emitter + 0x28);
@@ -1890,7 +1890,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
         f32 midTime;
     };
     struct Params {
-        s32 count;
+        u32 count;
         f32 lifetime;
         f32 f08;
         f32 f0c;
@@ -1961,7 +1961,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     void *entries = operatorNewArray((count << 5) + 0x10, lbl_80349A98);
     entries = constructNewArray(entries, fn_802A44B4, 0, 0x20, count);
 
-    one = lbl_80564730;
+    one = 1.0f;
     p04 = ((const Params *)arg1)->lifetime;
     invLifetime = one / p04;
     p08 = ((const Params *)arg1)->f08;
@@ -1972,7 +1972,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     p1c = ((const Params *)arg1)->f1c;
     p20 = ((const Params *)arg1)->f20;
     p24 = ((const Params *)arg1)->f24;
-    gravity = lbl_80564838;
+    gravity = 9.81f;
     gravity *= ((const Params *)arg1)->f2c;
     p28 = ((const Params *)arg1)->f28;
     r1Start = ((const Params *)arg1)->ramp1.start;
@@ -1984,7 +1984,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     r2Mid = ((const Params *)arg1)->ramp2.mid;
     r2MidTime = ((const Params *)arg1)->ramp2.midTime;
     r2Slope1 = (r2Mid - r2Start) / r2MidTime;
-    r2Slope2 = ((const Params *)arg1)->ramp2.end;
+    r2Slope2 = (((const Params *)arg1)->ramp2.end - r2Mid) / (one - r2MidTime);
 
     ((PartSys *)arg0)->entries = entries;
     ((PartSys *)arg0)->maxCount = count;
@@ -2006,7 +2006,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     ((PartSys *)arg0)->ramp1.midTime = r1MidTime;
     ((PartSys *)arg0)->ramp2.start = r2Start;
     ((PartSys *)arg0)->ramp2.slope1 = r2Slope1;
-    ((PartSys *)arg0)->ramp2.slope2 = (r2Slope2 - r2Mid) / (one - r2MidTime);
+    ((PartSys *)arg0)->ramp2.slope2 = r2Slope2;
     ((PartSys *)arg0)->ramp2.midTime = r2MidTime;
 
     ((PartSys *)arg0)->texture = ((void *(*)(s32, s32))RegisterTextureByName)(arg2, 0);

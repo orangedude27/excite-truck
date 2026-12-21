@@ -981,11 +981,11 @@ s32 evtHdlSplat(s32 payload) {
         f32 position[3]; /* +0x00 splat start position */
         f32 velocity[3]; /* +0x0C throw direction, jittered per splat */
     };
-    extern void fn_8028E584(void *emitter, s32 position, f32 *velocity);
+    extern void emitEffectEntryFullSpread(void *emitter, s32 position, f32 *velocity);
     struct SplatEvent *event = (struct SplatEvent *)payload;
     s32 i = 0;
     do {
-        fn_8028E584((void *)gPaintSplatHandle, (s32)event, event->velocity);
+        emitEffectEntryFullSpread((void *)gPaintSplatHandle, (s32)event, event->velocity);
         i++;
     } while (i < 0x14);
     return 0x18;

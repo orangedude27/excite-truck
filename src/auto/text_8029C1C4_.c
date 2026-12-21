@@ -994,17 +994,20 @@ extern void fn_8029DDB8(void *);
 void fn_8029D644(void *arg0);
 void fn_8029D644(void *arg0)
 {
+int __repair_literal;
+
   int offset;
   char *source;
   int i;
-  int j;
   int count;
   char *other;
   char *buffers[2];
   char **bufferTable;
   int mode;
   GridRecord_8029D644 *row;
-  count = ((*((int *) (((char *) arg0) + 0x10))) - 1) * ((*((int *) (((char *) arg0) + 0xC))) * 2);
+__repair_literal = 2;
+
+  count = ((*((int *) (((char *) arg0) + 0x10))) - 1) * ((*((int *) (((char *) arg0) + 0xC))) * __repair_literal);
   {
     char *result = (char *) ((void *(*)(int, int)) DrawList_getCurrentMatrix)((*((int *) (((char *) arg0) + 0x10))) - 1, *((int *) (((char *) arg0) + 0x10)));
     *((float *) (((char *) arg0) + 0x64)) = *((float *) (result + 0x24));
@@ -1025,10 +1028,9 @@ void fn_8029D644(void *arg0)
     bufferTable = buffers;
     for (mode = 1; mode < (*((int *) (((char *) arg0) + 0x10))); mode++)
     {
-      i = 0;
       source = bufferTable[mode & 1];
       other = bufferTable[1 - (mode & 1)];
-      for (offset = 0; i < (*((int *) (((char *) arg0) + 0xC))); offset += 0x18, i++)
+      for (i = 0, offset = 0; i < (*((int *) (((char *) arg0) + 0xC))); offset += 0x18, i++)
       {
         fn_8029DB78(arg0, (void *) (((unsigned long) source) + offset), i, mode);
         row = (GridRecord_8029D644 *) (other + offset);
@@ -1379,7 +1381,7 @@ int WaterPool_ContainsPoint(void *arg0, void *arg1)
 void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
  extern double mslSqrt(float);
  extern float randFloatBetween(float,float);
- extern void fn_8028E584(int,float *,float *);
+ extern void emitEffectEntryFullSpread(int,float *,float *);
  float origin[3], outpos[3], outvel[3], delta[2], direction[2], hit[2], perpendicular[2];
  extern float waterZero,waterTenth,lbl_80564640,lbl_8056464C,waterOne,waterHalf,lbl_8056466C,lbl_80564670,lbl_80564698,lbl_805646A4;
  float cap, lift;
@@ -1432,7 +1434,7 @@ void fn_8029E130(void *arg0, float *pos, float *vel, float radius) {
    x=x+2.0f*randFloatBetween(0.0f,spread);
    scale=4.0f*randFloatBetween(-spread,spread);
    outvel[1]=x; outvel[2]=z; outvel[0]=direction[0]+perpendicular[0]*scale;
-   fn_8028E584(waterSplashEmitter,outpos,outvel);
+   emitEffectEntryFullSpread(waterSplashEmitter,outpos,outvel);
  }
  }
 }
