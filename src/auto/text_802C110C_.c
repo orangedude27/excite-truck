@@ -561,7 +561,7 @@ void updateTreeHits(void) {
 #pragma pop
 /* Empty no-op reset hook: invoked by tree-hit init (initTreeHit) and by the
  * per-frame shutdown pass (resetFrameSubsystems), but currently has no behaviour. */
-void treeHitResetHook(void) {}
+/* Empty no-op reset hook called by initTreeHit and resetFrameSubsystems; no behaviour in this build. */ void treeHitResetHook(void) {}
 
 /* ---- treehit: the trees the trucks drive into ------------------------------
  * gTreeClasses  the tree classes (addTreeClass adds one per level object,
