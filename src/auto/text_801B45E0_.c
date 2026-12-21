@@ -254,7 +254,7 @@ extern "C" void resetFramePool(int arg0) {
 }
 #pragma dont_inline off
 
-// Report the 1 MiB buffer size used by the replay/recording memory manager.
+/* Report the 1 MiB replay/recording buffer size passed to the frame-pool memory manager. */
 int getReplayBufferSize(void) { return 0x100000; }
 
 #pragma scheduling 603
