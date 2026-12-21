@@ -192,9 +192,9 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8(voi
     detachSoundHandle(*(void**)((u8*)strmSound + 0x5F4));
 }
 
-/* StrmSound vtable GetBasicPlayer (slot 0x5C): returns the embedded StrmPlayer mStrmPlayer (+0xD8). */
-extern "C" s32 getStrmSoundBasicPlayer(s8* sound) {
-    return (s32)(sound + 0xD8);
+/* StrmSound vtable GetBasicPlayer (slot 0x5C): the embedded StrmPlayer mStrmPlayer (+0xD8). */
+extern "C" s32 getStrmSoundBasicPlayer(s8* strmSound) {
+    return (s32)(strmSound + 0xD8);
 }
 
 /* Return the address of the embedded StrmPlayer (at +0xD8 of the StrmSound object). */
