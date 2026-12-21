@@ -933,7 +933,7 @@ void commitPendingPhysicsCommand(void) {
 
 #pragma scheduling on
 /* Apply the pending physics command immediately. */
-void applyPhysicsCommandNow(void) {
+/* Apply the pending physics command immediately: the shortcut requestPhysicsMode takes when a request carries PHYS_FLAG_APPLY_NOW instead of starting a fade; it just tail-calls commitPendingPhysicsCommand. */ void applyPhysicsCommandNow(void) {
     commitPendingPhysicsCommand();
 }
 
