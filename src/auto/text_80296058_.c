@@ -26,7 +26,7 @@
     return 0;
 }
 
-/* No-op placeholder hook alongside the other subsystem stubs in this group; does nothing in this build. */
+/* Empty placeholder hook in this file's unused-subsystem-hook group; does nothing in this build. */
 void noopSubsystemPlaceholderHook(void) {
 }
 
