@@ -3336,9 +3336,7 @@ extern OSAlarm lbl_8038F4C0;
 extern u8 lbl_8055DC19;
 extern u8 gWpadSpeakerVolume;
 
-/* WPAD-internal callback installer: tail-calls fn_8006A7D0, which stores the
-   two callbacks the caller passes into the WUD control block during input
-   initialization (the caller's argument registers flow through the tail call). */
+/* WPAD-internal memory-callback installer: tail-calls fn_8006A7D0, which stores the caller's alloc/free callbacks into the WUD control block wudCB during input initialization (the argument registers flow through the tail call). */
 void wpadInstallMemCallbacks(void) { fn_8006A7D0(); }
 
 /* Tail-call thunk forwarding to wudGetStatus so the WUD library status byte reaches
