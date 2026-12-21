@@ -1611,7 +1611,7 @@ extern "C" s32 fn_802B04D4(void *arg0) {
 extern void updateSunLightEffectsThunk(void);
 /* Fallback for the EB-disabled path of drawWeatherLayer (weather draw): tail-calls
  * updateSunLightEffectsThunk to run the sun/light per-frame tick (updateSunLightEffects) instead. */
-void fn_802B05D8(void) { updateSunLightEffectsThunk(); }
+void sunLightTickFallback(void) { updateSunLightEffectsThunk(); }
 
 /* Get the "water_layer" handle from game config (gWaterLayerMode, -1 if none). */
 /* Return the water-layer handle stored in gWaterLayerMode. */ void* getWaterLayerMode(void) {

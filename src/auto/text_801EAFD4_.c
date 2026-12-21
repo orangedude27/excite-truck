@@ -861,7 +861,7 @@ extern void DrawList_warnFullscreenAddUnsupported(u32);
 extern f32 *DrawList_getCurrentMatrix(void);
 extern void DrawList_setAlpha(f32);
 extern void DrawList_resetAlpha(void);
-extern void fn_802B05D8(void);
+extern void sunLightTickFallback(void);
 extern s32 getCurrentPlayerIndex(void);
 extern char *getPlayerFrameData(void);
 #pragma ppc_psq_save off
@@ -874,7 +874,7 @@ extern double __fabs(double);
     /* Draw the active weather layer while the EB effect is enabled: hide the two
      * UI markers, draw model gParamModelHandle with the view matrix scaled by
      * (1 - lbl_8055EBA4), then draw model gSoundModelHandle yawed by the entry's +0xE0
-     * angle and tinted/brightened by its +0xD8 fade. If disabled, run the fallback fn_802B05D8. */
+     * angle and tinted/brightened by its +0xD8 fade. If disabled, run the fallback sunLightTickFallback. */
     struct Locals {
         f32 rotMtx[9];           /* yaw-rotation matrix for gSoundModelHandle */
         volatile f32 viewPos[3]; /* camera translation, stored but never read */
@@ -935,7 +935,7 @@ extern double __fabs(double);
             DrawList_resetAlpha();
         }
     } else {
-        fn_802B05D8();
+        sunLightTickFallback();
     }
 }
 #pragma cplusplus reset
