@@ -1,6 +1,6 @@
 // memcard — memory-card saves ("memcard: writing file", mcs_data).
 // Recovered TU window 0x802E6B50..0x802E72B0 (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E72B0 (+ .ctors slot 0x802ED608) remains in
+// Static-init thunk registerStaticDtorRecord8055FFB8 (+ .ctors slot 0x802ED608) remains in
 // auto/text_802E72B0_.c pending a promotion pass.
 extern void *memcpy(void *, const void *, unsigned long);
 extern int lbl_8055FFC8;
