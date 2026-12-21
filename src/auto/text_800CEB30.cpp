@@ -3653,7 +3653,7 @@ void homebutton::FrameController::calc() {
 /* No-op virtual stub: an empty method slot in the homebutton GUI component
  * vtable lbl_8031E780 (+0x38), among the PaneComponent/Manager callbacks.
  * Calling it does nothing. */
-extern "C" void paneComponentEmptySlot38(void) {
+/* No-op virtual method: empty slot +0x38 of the homebutton::gui::PaneComponent vtable (lbl_8031E780); calling it does nothing. */ extern "C" void paneComponentEmptySlot38(void) {
 
 }
 
