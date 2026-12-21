@@ -1153,7 +1153,7 @@ extern s32 keyMusicVolume[];
 #pragma pop
 
 /* Empty no-op callback in the UI options code; performs no action when invoked. */
-void fn_8023B21C(void) {
+void emptyOptionsMenuCallback(void) {
 }
 
 #pragma scheduling invalid_target
