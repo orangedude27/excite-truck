@@ -1579,7 +1579,7 @@ double asinThunk(double x) {
 
 /* MSL atan2() wrapper: tail-call the fdlibm two-argument arctangent kernel. */
 double atan2Thunk(double y, double x) {
-    /* MSL atan2() wrapper: tail-call the fdlibm two-argument arcsine kernel. */
+    /* MSL atan2() wrapper: tail-call the fdlibm two-argument arctangent kernel. */
     return __ieee754_atan2(y, x);
 }
 
