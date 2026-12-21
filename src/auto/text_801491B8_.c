@@ -1499,8 +1499,8 @@ void copyDrawRectDescriptor(void *dst, void *drawDesc) {
 
 /* Return the current node pointer (the word at +4) of a linked-list iterator.
  * The caller uses it as the event object read by getEventCount / getEventType. */
-int iterGetCurrentNodeD(void *it) {
-    return ((int *)it)[1];
+int iterGetCurrentNodeD(void *iter) {
+    return ((int *)iter)[1];
 }
 
 /* Initialize an iterator over a two-child container: store the container and the
