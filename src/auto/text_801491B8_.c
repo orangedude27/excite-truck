@@ -2079,7 +2079,7 @@ extern void initPickupManager(void);
 extern void registerPhysicsStateListenerThunk(void *);
 extern void addToDispatchList(void *);
 extern void addToSecondDispatchList(void *);
-extern void fn_80167834(void);
+extern void noopBetamasterSetupHook(void);
 extern void registerSceneObjects(void);
 extern s32 isWidescreenMode(void);
 extern s32 loadFontTexture(void *);
@@ -2166,7 +2166,7 @@ extern "C" void *createBetamaster(void) {
         *(void * *)(obj + 0x44C) = createSoundObject(strings + 0x4A8, 1);
         obj[0x450] = 0;
         betamasterFontTexture = loadFontTexture(strings + 0x4B4);
-        fn_80167834();
+        noopBetamasterSetupHook();
         registerSceneObjects();
     }
     return obj;
@@ -2671,7 +2671,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         subObject = master; if (master) subObject = master+12; removeFromSecondDispatchList(subObject);
         subObject = master; if (master) subObject = master+8; removeFromDispatchList(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);
-        /* no manager any more, and the systems fn_80167834 / registerSceneObjects started */
+        /* no manager any more, and the systems noopBetamasterSetupHook / registerSceneObjects started */
         betamasterInstance = 0;
         fn_80167838();
         shutdownModelSubsystem();

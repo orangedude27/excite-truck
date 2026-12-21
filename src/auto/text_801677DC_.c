@@ -19,11 +19,11 @@ extern void fn_80128668(void *); /* free(): release an allocation back to the he
 }
 
 /* Empty stub. */
-void fn_80167834(void) {}
+void noopBetamasterSetupHook(void) {}
 
 /* No-op teardown hook of the betarace manager.  destroyBetaMaster calls it, together
  * with shutdownModelSubsystem, once the manager object is released; its counterpart on the
- * create side is fn_80167834 (called by createBetamaster).  This build has nothing
+ * create side is noopBetamasterSetupHook (called by createBetamaster).  This build has nothing
  * to undo here. */
 void fn_80167838(void) {}
 
