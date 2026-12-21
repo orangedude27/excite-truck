@@ -922,7 +922,7 @@ void drawLeftoverVehicleParts(void *self) {
 }
 
 /* Wrapper: run the effect/class-1 vehicle render pass (drawVehiclesForPass with group key 0). */
-void fn_801ED694(long renderObj) {
+void drawVehiclesEffectPass(long renderObj) {
     drawVehiclesForPass(renderObj, 0);
 }
 
