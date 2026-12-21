@@ -775,14 +775,14 @@ extern char __GXIsGPFifoReady(void);
 extern signed long long OSGetTime(void);
 #pragma dont_inline on
 #pragma use_lmw_stmw off
-/* RealName: GXAbortFrame (RVL SDK GXMisc.c) -- the name this unit was given is
- * the SDK's vertex-format getter, which lives in GXAttr.c.
- *
- * Wait for the GP read pointer to hold still for 8 ticks (the command FIFO has
- * drained and the Graphics processor is idle), then pulse the PI frame-abort
- * register to kill the frame in flight.  __GXShutdown() runs this right after
- * marking the GX FIFO live; the longer sibling below is the same wait followed
- * by the FIFO cleanup. */
+  /* RealName: __GXAbort (RVL SDK GXMisc.h) -- the name this unit was given is the
+   * SDK's vertex-format getter, which lives in GXAttr.c.
+   *
+   * Wait for the GP read pointer to hold still for 8 ticks (the command FIFO has
+   * drained and the Graphics processor is idle), then pulse the PI frame-abort
+   * register to kill the frame in flight.  __GXShutdown() runs this right after
+   * marking the GX FIFO live; the longer sibling below (GXAbortFrame) is the same
+   * wait followed by the FIFO cleanup. */
 void GXGetVtxAttrFmt(void) {
     #define GX_FIFO_LIVE     0x5FA                            /* __GXData byte: the GX FIFO is set up */
     #define GP_READ_PTR_HI   0x4E                             /* __memReg: GP read pointer, high half */
