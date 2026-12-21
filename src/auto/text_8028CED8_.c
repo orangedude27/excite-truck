@@ -206,7 +206,7 @@ extern void releaseTextureRef(int);
 extern void *operatorNewArray(int, void *);
 extern int getTrackCount(void);
 extern void *constructNewArray(void *, void (*)(void), int, int, int);
-extern void fn_8028D49C(void);
+extern void skidElementCtor(void);
 #pragma push
 #pragma scheduling invalid_target
 /* Allocates the skid system's element and record buffers and wires each skid definition to its per-slot element storage. */ void initSkidSystemBuffers(void) {
@@ -240,7 +240,7 @@ extern void fn_8028D49C(void);
     sSkidSlotCount = slotCount;
     recordCount = sSkidHandlerCount * slotCount;
     elementBuffer = operatorNewArray(totalElements * 0x28 + 0x10, allocTags + 0x5C);
-    sSkidElements = (int)constructNewArray(elementBuffer, fn_8028D49C, 0, 0x28, totalElements);
+    sSkidElements = (int)constructNewArray(elementBuffer, skidElementCtor, 0, 0x28, totalElements);
     sSkidGroupRecords = (int)operatorNewArray(recordCount * 0xC, allocTags + 0x6C);
     sSkidSlotStates = (int)operatorNewArray(*(volatile int *)&sSkidSlotCount * 8, allocTags + 0x80);
 
@@ -263,7 +263,7 @@ extern void fn_8028D49C(void);
 /* RealName: SkidSystem_ElementInit (guess). No-op per-element constructor passed
  * as the init callback to the skid element array allocator in initSkidSystemBuffers; skid
  * elements need no default initialization, so it intentionally does nothing. */
-void fn_8028D49C(void) {
+void skidElementCtor(void) {
 }
 
 extern int sSkidElements, sSkidGroupRecords, sSkidSlotStates;
@@ -371,8 +371,8 @@ void compactSkidElements(void *arg0)
     }
   }
 
-  *((int *) (((char *) arg0) + 4)) = dst - (*((unsigned char * volatile *) arg0));
-  *((int *) (((char *) arg0) + 4)) = (*((int *) (((char *) arg0) + 4))) / 0x28;
+  normalized = dst - (*((unsigned char * volatile *) arg0));
+  *((int *) (((char *) arg0) + 4)) = normalized / 0x28;
 }
 
 #pragma push
@@ -650,7 +650,6 @@ extern float getGameTimeSeconds(void);
 extern void fn_8028D89C(void *, int, float);
 #pragma cplusplus on
 void fn_8028DDF0(register void *arg0, register int arg1) {
-  double temp;
     typedef struct {
         int *items;
         int index;
@@ -661,7 +660,6 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
         int a, b, c, d, e, f, g, h;
     } Output;
     Entry *entry = (Entry *)arg0;
-    register int invalid;
     register int *slot;
     register int i;
     register float threshold;
@@ -670,8 +668,7 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
     float abs;
 
     value = readFrameTime();
-    temp = (double)value;
-    abs = (float)__fabs(temp);
+    abs = (float)__fabs((double)value);
     if (abs <= s_floatEpsilon[0])
         return;
 
@@ -679,20 +676,19 @@ void fn_8028DDF0(register void *arg0, register int arg1) {
     result = getGameTimeSeconds();
     slot = lbl_804B3490;
     i = 0;
-    invalid = -1;
     while (i < arg1) {
         if (entry->f8 < threshold &&
-            (void *)(unsigned long)entry->items[0x19] == (void *)slot[entry->index] &&
+            (void *)(unsigned long)entry->items[0x19] == (void *)lbl_804B3490[entry->index] &&
             entry->c != 0) {
             int j;
             for (j = 0; j < 4; j++)
                 fn_8028D89C(entry, j, result);
         } else {
+            typedef struct { int state; int pad; } SlotState;
             int offset = entry->index << 5;
-            *(int *)((char *)(unsigned long)sSkidSlotStates + offset) = invalid;
-            *(int *)((char *)(unsigned long)*(volatile int *)&sSkidSlotStates + offset + 8) = invalid;
-            *(int *)((char *)(unsigned long)*(volatile int *)&sSkidSlotStates + offset + 0x10) = invalid;
-            *(int *)((char *)(unsigned long)*(volatile int *)&sSkidSlotStates + offset + 0x18) = invalid;
+            int k;
+            for (k = 0; k < 4; k++)
+                ((SlotState *)((char *)(unsigned long)sSkidSlotStates + offset))[k].state = -1;
         }
         slot[entry->index] = entry->items[0x19];
         entry++;
