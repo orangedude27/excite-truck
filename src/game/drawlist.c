@@ -1209,7 +1209,7 @@ void fn_802C9A4C(void) {
 /* Return the horizontal display/UI scale factor (1.0 normal, 0.75 widescreen/letterbox). */ float getDisplayAspectScale(void) { return sDisplayAspectScale; }
 
 #pragma dont_inline off
-char isWidescreenMode(void) {
+/* Return the widescreen flag set by setDisplayMode from the aspect-ratio setting; callers use it to pick widescreen layouts and scissor regions. */ char isWidescreenMode(void) {
     /* Returns sWidescreenFlag, the widescreen flag set by setDisplayMode from the
      * aspect-ratio setting; callers use it to pick widescreen layouts and
      * scissor regions instead of the standard ones. */
