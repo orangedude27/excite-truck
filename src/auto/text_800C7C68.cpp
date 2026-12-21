@@ -5066,7 +5066,8 @@ extern "C" void fn_800C7998(void *arg0) {
 #pragma dont_inline reset
 #pragma pop
 
-/* Getter for the address of the shared storage word that several pointer globals alias. */
+/* Returns the address of gSharedStorageWord, the sentinel word the linked-list roots
+ * (lbl_8055DDE0/E00/E10, gSentinelStateNode) point at to mark an empty list. */
 extern "C" u32* getSharedStorageWordAddress(void) {
 return &gSharedStorageWord;
 }
