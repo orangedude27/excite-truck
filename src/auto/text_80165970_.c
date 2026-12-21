@@ -137,9 +137,9 @@ done:
 }
 #undef freeCppObject
 
-void adjustThisMinus56CCallRecordTutorialProgress(int subObject) {
+/* This-adjusting thunk: recover the owning TutorialLevel from its +0x56C sub-object pointer and forward to recordTutorialProgress. */ void adjustThisMinus56CCallRecordTutorialProgress(int subObjectThis) {
     /* Adjust a +0x56C subobject pointer back to its owning TutorialLevel and forward the tutorial-event arguments. */
-    recordTutorialProgress(subObject - 0x56C);
+    recordTutorialProgress(subObjectThis - 0x56C);
 }
 
 #pragma push
