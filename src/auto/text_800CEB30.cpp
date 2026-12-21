@@ -3667,7 +3667,7 @@ extern "C" void Manager_onEvent(void *manager) {
 }
 
 // Return the 32-bit field stored at offset 0x20 of the given object.
-extern "C" s32 getGuiObjectIndex(void *object) { return *(s32 *)((u8 *)object + 0x20); }
+/* homebutton::gui vtable slot +0x20: return the component's GUI object index (field +0x20, assigned from sHomeButtonGuiObjectIndex at construction). */ extern "C" s32 getGuiObjectIndex(void *component) { return *(s32 *)((u8 *)component + 0x20); }
 
 /* PaneComponent vtable slot +0x28: write the signed byte property at offset 4 of the pane's byte array (setter for getPaneByteProperty). */ extern "C" void setPaneByteProperty(s32 base, s32 index, s8 value) {
     /* Set the signed byte at offset 4 of the byte array at base, selected by index. */
