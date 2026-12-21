@@ -491,7 +491,7 @@ void MSingle_EventResultNoopSlot(void) {}
 }
 
 /* Intentionally empty placeholder callback: does nothing and returns immediately. */
-void noopEventCallbackSlot(void) {}
+/* Empty placeholder callback in the event-result UI code; returns immediately. */ void noopEventCallbackSlot(void) {}
 #pragma cplusplus on
 extern "C" s32 getRaceEventDisplayName(s32);
 extern "C" s32 setPlayerDriverSlot(s32, s32);
