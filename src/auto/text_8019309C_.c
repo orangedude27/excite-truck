@@ -2337,7 +2337,7 @@ extern float __fabsf(float);
           extern int isPlayerCar();
       extern void resetAndPlaceAIDriver(void *driver);
 /* Per-entry restart callback: hand an AI driver to resetAndPlaceAIDriver (one tail branch). */
-void restartAiDriverCallback(void *driver) {
+/* Per-entry restart callback: hands one AI driver to resetAndPlaceAIDriver (compiles to a single tail branch). */ void restartAiDriverCallback(void *driver) {
     resetAndPlaceAIDriver(driver);
 }
 
