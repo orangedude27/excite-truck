@@ -10242,7 +10242,7 @@ extern "C" f64 lbl_805634B8;
 }
 
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
-extern "C" u32 cursorSelectDefaultPredicateTrue(void) { return 1; }
+/* Always-true default predicate in the cursor-selection callback set; reports success to its caller. */ extern "C" u32 cursorSelectDefaultPredicateTrue(void) { return 1; }
 
 /* Forward a notify Call through this widget's dispatch target (+0x244) with its two stored arguments (+0x248/+0x24C) plus value1/value2. */ extern "C" void forwardWidgetNotify(void *self, s32 value1, s32 value2) {
     /* Forward a call to this widget's dispatch target with its two stored arguments plus value1/value2. */
