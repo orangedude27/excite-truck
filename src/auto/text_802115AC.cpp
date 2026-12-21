@@ -2464,7 +2464,7 @@ extern "C" void *getLastLayoutName(void) {
 
 #pragma dont_inline on
 /* No-op hook in the sound result-callback path; kept out of line for callers such as defaultResultCallback. */
-extern "C" void noopResultHook(void) {
+/* No-op hook in the sound result-callback path; kept out of line for callers such as defaultResultCallback. */ extern "C" void noopResultHook(void) {
 }
 #pragma dont_inline reset
 
