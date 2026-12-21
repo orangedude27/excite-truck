@@ -102,7 +102,7 @@ extern "C" void fn_801561C0(s32 subobjectThis) {
 }
 
 extern "C" s32 fn_801556FC(s32);
-extern "C" void adjustThisMinus12CallNoOp(s32 thisAtOffsetC) {
+/* This-adjusting thunk: subtracts the 0xC multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty no-op stub fn_801556FC. */ extern "C" void adjustThisMinus12CallNoOp(s32 thisAtOffsetC) {
     /* This-adjusting thunk: subtract the 0xC multiple-inheritance offset to recover the base subobject's `this`, then forward to the no-op virtual method fn_801556FC. */
     fn_801556FC(thisAtOffsetC - 0xC);
 }
