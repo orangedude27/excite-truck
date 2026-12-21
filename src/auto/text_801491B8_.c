@@ -4799,7 +4799,7 @@ s32 fn_8015473C(void) {
 
 /* Empty default handler: one of a run of do-nothing callbacks this unit hands out
  * where a handler pointer must not be NULL (see alwaysTrueStub / fn_8015473C next to it). */
-void fn_80154744(void) {
+void noOpHandler(void) {
 
 }
 
