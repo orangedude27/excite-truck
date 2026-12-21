@@ -145,7 +145,7 @@ extern void setIntOption(int, const char *, int);
 extern void *gDisplayType;
 /* No-op callback registered under the name "mr" in the drawlist callback table;
  * it does nothing when invoked and is only present to occupy that slot. */
-void drawListMrNoopCallback(void) {
+/* No-op callback registered under the name "mr" in the drawlist callback table; present only to occupy that slot. */ void drawListMrNoopCallback(void) {
 }
 
 #pragma cplusplus on
