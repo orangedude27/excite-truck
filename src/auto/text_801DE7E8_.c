@@ -100,7 +100,7 @@ void loadPopupResources(int popupId) {
     }
 }
 /* Empty stub / no-op placeholder. */
-void fn_801DE88C(void) {
+void destroyPopupRow(void) {
 
 }
 
@@ -375,7 +375,7 @@ extern "C" void shutdownPopups(void) {
                 ((struct PopupRow *)rowPtr)->state = clearValue;
             }
         }
-        ((void (*)(unsigned int))fn_801DE88C)(rowIndex);
+        ((void (*)(unsigned int))destroyPopupRow)(rowIndex);
         ++rowIndex;
         rowPtr += 0x1C;
     } while (rowIndex < 9);
