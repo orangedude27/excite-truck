@@ -113,7 +113,7 @@ void ConfigCacheWpadSettings(void) {
 }
 
 /** @brief Returns the cached display config flag: 1 for progressive (non-interlaced) output. */
-char ConfigGetProgressiveMode(void) {
+/* Return the display config flag cached by ConfigReadSystemSettings: 1 when the console is set to progressive (non-interlaced) output. */ char ConfigGetProgressiveMode(void) {
     return sConfigProgressive;
 }
 
