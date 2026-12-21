@@ -4097,7 +4097,7 @@ extern "C" void tickGroupChildren(void*);
 }
 
 /* Store a 32-bit value into the field at offset 0x1C of the given object (no child broadcast). */
-extern "C" void fn_801A1358(void *object, s32 value) { *(s32 *)((u8 *)object + 0x1C) = value; }
+extern "C" void setShapeAttribute(void *object, s32 value) { *(s32 *)((u8 *)object + 0x1C) = value; }
 
 extern "C" void setGroupTypeAndBroadcast(void *group, s32 type) {
     /* Set a shape group's type/subtype field (+0x20) and push it to every child:
