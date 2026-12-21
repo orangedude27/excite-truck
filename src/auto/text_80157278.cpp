@@ -2156,7 +2156,7 @@ extern "C" void* closeCallTracker_destroy(void* tracker, s32 shouldFree) {
 }
 
 extern "C" u8 isTreeRunBonusTrackerStarted(void* tracker) {
-    /* Return the latched "started" flag of the bonus tracker at +0x2D1 (set by startTreeRunBonusTracker). */
+    /* Whether the tree-run bonus tracker's latched "started" flag (tracker+0x2D1, set by startTreeRunBonusTracker) is up. */
     return ((u8*)tracker)[0x2D1];
 }
 
