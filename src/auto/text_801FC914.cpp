@@ -1632,7 +1632,7 @@ extern "C" char* strncpy(char*, const char*, unsigned long);
 
 /* No-op virtual method (vtable sLinearDroneTmhVtable, slot 0x10: the first virtual after
  * the deleting destructor deleteLinearDroneTMH and the empty complete destructor
- * fn_801FEFC4) of the drone-holder class that owns the DroneManager entry point
+ * noopLinearDroneTmhVirtual) of the drone-holder class that owns the DroneManager entry point
  * addLargeDronePathEntry.  The sibling holder class implements this slot as its path-entry
  * adder (addPathSpawnEntry, vtable pathSpawnerVtable slot 0x10); this variant takes no
  * entries, so the handler does nothing. */
@@ -2001,7 +2001,7 @@ extern "C" void* __dt__10SHMainMenuFv_801FFA68(void* thisPtr, int shouldDelete) 
 /* Empty complete destructor (vtable sLinearDroneTmhVtable, slot 0xC) of the drone-holder
  * class: nothing to tear down; the deleting destructor deleteLinearDroneTMH (slot 0x8)
  * resets the vptr and frees the block. */
-extern "C" void fn_801FEFC4(void) {
+extern "C" void noopLinearDroneTmhVirtual(void) {
 
 }
 
