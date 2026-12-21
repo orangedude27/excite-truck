@@ -2568,7 +2568,7 @@ extern "C" void vfWidgetEmptyVirtualStub0C(void) {
  * hook a body: sMenuTextWidgetVtable, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
  * lbl_8033EBA0, lbl_8033ED44 and lbl_8033EF68 all still point here, so the
  * default is to do nothing. */
-extern "C" void uiWidgetSlot30Stub(void *widget) {
+/* Empty default for base widget vtable slot 0x30 (between the draw slot 0x28 and the flag setters at 0x34/0x38); no widget class overrides it. */ extern "C" void uiWidgetSlot30Stub(void *widget) {
 
 }
 
