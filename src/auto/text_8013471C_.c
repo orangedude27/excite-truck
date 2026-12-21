@@ -697,7 +697,7 @@ void fn_80135190(void) {
 }
 
 /* No-op default implementation of an AI driver-interface virtual (vtable stub). */
-void nullDriverNoopSlot0x24(void) {
+/* NullDriver no-op default virtual at vtable slot 7 (+0x24), like the other unused NullDriver virtuals. */ void nullDriverNoopSlot0x24(void) {
 }
 
 /* NullDriver AIDriver virtual slot 8 (vtable offset 0x28) default implementation: a no-op, like the
