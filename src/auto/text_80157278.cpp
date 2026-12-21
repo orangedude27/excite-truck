@@ -4246,7 +4246,7 @@ extern "C" void fn_8015DD9C(Unk801577F0* arg0, void* arg1) {
 }
 #pragma pop
 /* No-op stub used by bonus-tracker vtables. */
-extern "C" void bonusTrackerNoopSlot0x30(void) {
+/* Empty virtual at slot 0x30 of the bonus-tracker vtable; broadcastValueToTrackers forwards its value here, where it is ignored. */ extern "C" void bonusTrackerNoopSlot0x30(void) {
 }
 
 /* Trivial bonus-tracker vtable override: always reports 0. Nothing in the decomp
