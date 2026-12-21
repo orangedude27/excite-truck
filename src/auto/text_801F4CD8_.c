@@ -578,7 +578,7 @@ extern void *constructNewArray();
 extern void *operatorNewArray();
 extern char lbl_8033ADA4[];
 extern char lbl_8033ADC4[];
-extern void fn_801F596C(void);
+extern void noopClothStub(void);
 #pragma push
 #pragma scheduling invalid_target
 void fn_801F5664(void *arg0, int arg1) {
@@ -639,7 +639,7 @@ void fn_801F5664(void *arg0, int arg1) {
         var_r31 = 0;
         break;
     }
-    temp_r3 = constructNewArray(operatorNewArray((var_r31 * 0x10) + 0x10, lbl_8033ADC4), fn_801F596C, 0, 0x10, var_r31);
+    temp_r3 = constructNewArray(operatorNewArray((var_r31 * 0x10) + 0x10, lbl_8033ADC4), noopClothStub, 0, 0x10, var_r31);
     var_r6 = 0;
     var_r4 = 0;
     var_r5 = 0;
@@ -735,7 +735,7 @@ void fn_801F5664(void *arg0, int arg1) {
 }
 #pragma pop
 /* Empty stub. */
-void fn_801F596C(void) {
+void noopClothStub(void) {
 
 }
 
