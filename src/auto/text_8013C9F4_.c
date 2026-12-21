@@ -84,7 +84,7 @@ void subtaskManagerWaveEndStub(void) {
  * (lbl_8032F760).  fn_801B2910 calls it on the current manager (sSubtaskManager)
  * after it has cleared the timed-entry state and rebuilt the entry order -- a
  * "round reset" notice both managers shipped in this game ignore. */
-void subtaskManagerSlot24Stub(void) {
+/* Empty base-class handler for sub-task manager vtable slot +0x24, shared by the csubtasktmgr and chalsubtaskmgr vtables; fn_801B2910 calls it as a "round reset" notice both managers ignore. */ void subtaskManagerSlot24Stub(void) {
 
 }
 
