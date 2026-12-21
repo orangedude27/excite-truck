@@ -1878,7 +1878,7 @@ void *getTrackEffectAseName(void) {
 }
 
 /* Return the current state field (+0x4) of the effect object. */
-int fn_801D67E0(int object) {
+int getTrackEffectAseState(int object) {
     return ((UnkStruct_801D701C *)object)->state;
 }
 
