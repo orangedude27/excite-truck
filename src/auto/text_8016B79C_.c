@@ -1064,8 +1064,8 @@ extern "C" s32 countObjectFileEntries(void *unused, void *config) {
 #pragma cplusplus reset
 /* Store a float field at +4 of the given object; callers use it to record the
  * "time_limit" read from the results config (see loadRingSetConfig). */
-void setRingChallengeTimeLimit(void *object, f32 value) {
-    *(f32 *)((u8 *)object + 4) = value;
+/* Stores the time-limit float at +4 of the ring challenge object (set from the results config in loadRingSetConfig, default 120s). */ void setRingChallengeTimeLimit(void *challenge, f32 timeLimit) {
+    *(f32 *)((u8 *)challenge + 4) = timeLimit;
 }
 
 extern f32 sZeroScale;
