@@ -12,11 +12,11 @@ struct StaticDtorRecord {
 
 extern struct StaticDtorRecord lbl_8055DFB0[1];
 extern void fn_8000D838(struct StaticDtorRecord *record);
-/* .ctors entry the compiler generated for this file: hand its static-destructor
- * record to fn_8000D838, which tags it and links it onto the global chain of
- * objects to destroy at exit. */
+/* .ctors thunk: chain this module's static-destructor record onto the global list so it runs at program exit. */
 void registerModuleStaticDtorRecord(void) {
-    fn_8000D838(lbl_8055DFB0);
+#define sDtorRecord lbl_8055DFB0
+    fn_8000D838(sDtorRecord);
+#undef sDtorRecord
 }
 
 #pragma force_active on
