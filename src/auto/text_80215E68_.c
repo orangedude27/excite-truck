@@ -534,7 +534,7 @@ extern void playUiSound(s32);
 extern void resumeTimer(void);
 extern void gxResetFrameCopyState(s32);
 extern void getPointerPosition(void *, void *, void *);
-extern void fn_801282E8(void);
+extern void heapFrameCheckpoint(void);
 extern void appendUiAnimeNode(void);
 extern void updateUiGroupWidgetsAndNotify(void *);
 extern void UiGroup_Notify(void *, s32, f32 *, f32);
@@ -576,7 +576,7 @@ s32 fn_802168F0(void *arg0) {
     appendUiAnimeNode();
     updateUiGroupWidgetsAndNotify(arg0);
     UiGroup_Notify(arg0, 0, sp, lbl_80563458);
-    fn_801282E8();
+    heapFrameCheckpoint();
     sUiFadeActive = 0;
     if (prev != 0) sUiFadeResult = 0;
     UiGroup_PointerMove(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);

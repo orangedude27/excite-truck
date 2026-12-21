@@ -108,7 +108,7 @@ void shutdownHeapRings(void) {
 
 /* No-op hook in the heap subsystem, invoked during per-scene initialization;
    intentionally does nothing. */
-void fn_801282E8(void) {
+void heapFrameCheckpoint(void) {
 
 }
 
