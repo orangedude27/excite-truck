@@ -1738,7 +1738,7 @@ int *__AXFXGetLfoSinTable_801D64F4(void) {
     return (int *)lbl_803387A8;
 }
 
-int fn_801D6500(int effect) {
+int getTimedEffectState(int effect) {
     /* Return the state (enum TimedEffectState) of a timed effect cue. */
     return ((int *)effect)[1];
 }
