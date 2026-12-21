@@ -8026,7 +8026,7 @@ extern "C" void registerScrollListEntry(void *list) {
 #pragma pop
 /* C-linkage thunk: forwards to updateWidgetBindings to flush this widget's changed
  * tracked slots (copy src to dst and notify watchers). */
-extern "C" void updateWidgetBindingsThunk(void *widget) {
+/* C-linkage thunk: forwards to updateWidgetBindings to flush this widget's changed tracked slots. */ extern "C" void updateWidgetBindingsThunk(void *widget) {
     updateWidgetBindings(widget);
 }
 
