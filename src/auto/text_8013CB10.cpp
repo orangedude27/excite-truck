@@ -4802,7 +4802,7 @@ extern "C" s32 zoneStubFalseThird(void) {
 
 /* Empty destructor of this vtable's class -- nothing to release, so it is a
  * bare 'blr'.  Its deleting-destructor helper follows as deleteTrivialObjectIfDeleting2. */
-extern "C" void fn_80144408(void) {
+extern "C" void trivialClassDestructor(void) {
 
 }
 
