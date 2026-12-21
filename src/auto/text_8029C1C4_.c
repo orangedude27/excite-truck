@@ -1988,7 +1988,7 @@ void clearEffectFlag68(void *effect) {
 
 /* nw4r::ef::Effect virtual getter: returns this effect's boolean flag at +0x68
    (paired with setEffectFlag68/clearEffectFlag68, which set and clear it). */
-int getEffectFlag68(void *effect) {
+/* nw4r::ef::Effect virtual getter: return the effect's boolean flag byte at +0x68 (setEffectFlag68/clearEffectFlag68 write it). */ int getEffectFlag68(void *effect) {
     return *(unsigned char *)((char *)effect + 0x68);
 }
 extern float readFrameTime(void);
