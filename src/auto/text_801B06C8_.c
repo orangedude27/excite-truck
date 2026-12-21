@@ -7,7 +7,7 @@ void fn_801B06C8(void) {
 }
 
 /* No-op shutdown hook: a placeholder in the subsystem teardown list. */
-void fn_801B06CC(void) {
+void noopShutdownHook(void) {
 
 }
 
