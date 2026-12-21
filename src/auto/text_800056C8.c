@@ -606,7 +606,7 @@ extern "C" void fn_80005C88(void) {
 
 /* No-op default callback in the audio/HUD dispatch-table run around resetResultsOverlayState
  * (DSP init-flag clear) and resetSoundParams (parameter reset); this build leaves it empty. */
-void fn_800060B4(void) {
+void noopAudioHudCallback(void) {
     return;
 }
 
@@ -1986,7 +1986,7 @@ extern "C" void initResultsOverlay(void *self) {
     class OverlayVTable {
     public:
         virtual void destroy(s32);      /* +0x08: destroyResultsOverlay */
-        virtual void noop();            /* +0x0C: fn_800060B4 */
+        virtual void noop();            /* +0x0C: noopAudioHudCallback */
         virtual void v2();              /* +0x10 */
         virtual void v3();              /* +0x14 */
         virtual void v4();              /* +0x18 */
