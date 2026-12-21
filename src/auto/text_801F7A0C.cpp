@@ -3443,7 +3443,7 @@ typedef void (*NoopHandler)(s32, s32, s32);
 }
 
 /* Return the zero float constant (gZero) used as a default throughout this subsystem. */
-extern "C" f32 fn_801FC664(void) {
+extern "C" f32 getZeroFloat(void) {
     return gZero;
 }
 
