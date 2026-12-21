@@ -190,7 +190,7 @@ get_next:
 
 #pragma push
 #pragma dont_inline on
-s32 fn_80018E3C(void) {
+s32 readCurrentPlayerScore(void) {
 #define GetCurrentPlayerScore readScoreAchievementCounter
     /* GetCurrentPlayerCarUnlockMode: tail-call thunk forwarding to the current
        player's lifetime "score" achievement read, whose result gates car unlockables. */
@@ -222,7 +222,7 @@ s32 isUnlockableAllowed(const char *categoryName, s32 itemName) {
         return 1;
     }
     if (stricmp(categoryName, sCarCategoryName) == 0) {
-        mode = fn_80018E3C();
+        mode = readCurrentPlayerScore();
     } else {
         mode = fn_80018E40();
     }
