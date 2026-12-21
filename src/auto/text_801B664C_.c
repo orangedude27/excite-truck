@@ -10,7 +10,7 @@ void fn_801B664C(void) {}
 void fn_801B6650(void) {}
 
 /* Stubbed notification hook.  destroyHybrid (the hybridVtable object's destructor)
- * calls it while tearing the object down, but only when the query fn_801B6668
+ * calls it while tearing the object down, but only when the query isHybridFeatureEnabled
  * reports the feature enabled -- which it never does in this build, so this
  * no-op is dead. */
 void fn_801B6654(void) {}
@@ -28,7 +28,7 @@ void fn_801B6660(void) {}
 void fn_801B6664(void) {}
 
 /* Default/stub query hook: always reports false (zero) to the callers that gate optional callbacks on it. */
-s32 fn_801B6668(void) {
+s32 isHybridFeatureEnabled(void) {
     return 0;
 }
 

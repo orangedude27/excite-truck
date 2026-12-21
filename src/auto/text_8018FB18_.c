@@ -251,7 +251,7 @@ extern s32 getHybridTimingBaseMs(void);
 #pragma dont_inline allocReplayBuffers
 extern void allocReplayBuffers(void);
 extern void fn_801B664C(void);
-extern s32 fn_801B6668();
+extern s32 isHybridFeatureEnabled();
 extern u8 hybridVtable[];
 extern void* hybridInstances[];
 extern f32 lbl_8055A468, lbl_8055A46C;
@@ -279,7 +279,7 @@ extern f32 lbl_80562078, lbl_8056207C, gConstFloatHalf;
     *(s32*)((u8*)hybrid + 0x10) = zeroInit;
     *(s32*)((u8*)hybrid + 4) = zeroInit;
     *(s32*)((u8*)hybrid + 0x28) = 0x10000;
-    if (fn_801B6668() == 0) fn_801B664C();
+    if (isHybridFeatureEnabled() == 0) fn_801B664C();
     randScaled = lbl_80562078 * (f32)getHybridTimingBaseMs();
     adjusted = randScaled - lbl_8056207C;
     minLimit = gConstFloatHalf;
@@ -314,7 +314,7 @@ extern "C" void *destroyHybrid(void *self, s32 deleteFlag) {
     V *subobject;
     if (self != 0) {
         *(void **)self = hybridVtable;
-        if (fn_801B6668() != 0) fn_801B6654();
+        if (isHybridFeatureEnabled() != 0) fn_801B6654();
         subobject = *(V **)((char *)self + 4);
         if (subobject != 0) subobject->v30(1);
         subobject = *(V **)((char *)self + 8);
