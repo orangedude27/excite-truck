@@ -95,7 +95,7 @@ extern char lbl_8055BB58[4];
 extern char lbl_8055BB60[4];
 extern s32 lbl_80341448;
 __declspec(section ".data") extern s32 lbl_80341448;
-extern s32 fn_802C83C4(void);
+extern s32 getDisplayType(void);
 extern s32 freeNewArrayBlock(s32);
 extern s32 getSoundMode(void);
 extern s32 getLocalizedText(char *);
@@ -195,7 +195,7 @@ void fn_8023C55C(void *arg0) {
     s32 *s = gSettingsSavedValues;
     register s32 *v = lbl_802FA07C;
 
-    pendingDisplayMode = fn_802C83C4();
+    pendingDisplayMode = getDisplayType();
     appliedDisplayMode = pendingDisplayMode;
     constructStringMultiSequence(obj1, (s32)&pendingDisplayMode, getLocalizedText(base + 0x10), getLocalizedText(base + 0x24), 0);
     pendingSoundMode = getSoundMode();

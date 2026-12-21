@@ -298,7 +298,7 @@ extern "C" s32 applyOptionsAndToggleEraseDataGroup(void) {
 /* Return this widget's byte field at offset 0x20. */
 /* Erase-data widget vtable slot 22: returns the +0x20 page-selected flag (set by updateEraseDataPageFromMenu when menu index 4). */ unsigned char isEraseDataPageSelected(void *row) { return *(unsigned char *)((char *)row + 0x20); }
 
-extern s32 fn_802C83C4(void);
+extern s32 getDisplayType(void);
 extern s32 getSoundMode(void);
 extern s32 fn_80210570(void);
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
@@ -355,7 +355,7 @@ void fn_80239F74(void) {
         s32 *s274; s32 s278; s32 *s27C; s32 s280, s284;
         s32 s288, s28C, s290, s294, s298;
     } Frame;
-    extern s32 fn_802C83C4(void), getSoundMode(void), fn_80210570(void);
+    extern s32 getDisplayType(void), getSoundMode(void), fn_80210570(void);
     extern s32 getLocalizedText(void *);
     extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
     extern void *constructStringMultiCustomSequence(register void *, register s32, register s32, ...);
@@ -379,7 +379,7 @@ void fn_80239F74(void) {
     s32 * const g = gStateWords4;
     s32 a, b, c, t, rv, r, flag;
 
-    t = fn_802C83C4();
+    t = getDisplayType();
     p = g + 5;
     g[5] = t;
     p[1] = t;
