@@ -3648,7 +3648,7 @@ void *__AXGetStudio_80165834(void) {
 }
 
 /* No-op default callback returning 0, sibling of challengeListUiZeroStub/0x2C in the challenge-list UI placeholder block. */
-int challengeListUiZeroStubC(void) {
+/* Challenge-list UI placeholder callback: always reports 0 (sibling of challengeListUiZeroStub/B). */ int challengeListUiZeroStubC(void) {
     return 0;
 }
 
