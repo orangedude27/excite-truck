@@ -1406,7 +1406,7 @@ extern "C" void addUniformFabric(void *group, int setup, int textureName, void *
 // Global enable = !(fabs(readFrameTime()) <= s_floatEpsilon); when enabled,
 // build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
 // always relaxClothConstraints/applyClothPins + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
-// Thunk fn_801F73F0 needs empty extern () to keep tail-call match.
+// Thunk simulateNonUniformClothGroup needs empty extern () to keep tail-call match.
 void simulateManualClothGroup(void *group, int visibilityArg) {
     /* One simulation pass over the manual (non-uniform fabric) cloth group:
      * entries are 0x54 bytes with the entry count at +0x2A0 (see
@@ -1633,7 +1633,7 @@ extern void drawClothGroupEntries(void *);
 extern void simulateManualClothGroup();
 /* Run the manual cloth simulation pass (simulateManualClothGroup) over the global
  * 0x54-stride cloth group held in gNonUniformClothGroup; drawManualClothGroup is its draw twin. */
-void fn_801F73F0(void) { simulateManualClothGroup(gNonUniformClothGroup); }
+void simulateNonUniformClothGroup(void) { simulateManualClothGroup(gNonUniformClothGroup); }
 
 #pragma dont_inline on
 /* Draws every entry of a list of 0x54-byte grid meshes (count at +0x2A0)
@@ -1656,8 +1656,8 @@ void fn_801F73F0(void) { simulateManualClothGroup(gNonUniformClothGroup); }
 #pragma dont_inline reset
 /* Draw the manual cloth group: drawVisibleClothMeshes walks the 0x54-byte ClothEntry
  * array in gNonUniformClothGroup (entry count at +0x2A0) and draws each entry whose
- * active flag (+0x38, set by the simulation pass fn_801F73F0) is set. */
-/* Draw step of the manual (non-uniform) cloth group: draws the active entries of gNonUniformClothGroup via drawVisibleClothMeshes (simulation twin: fn_801F73F0). */ void drawManualClothGroup(void) { drawVisibleClothMeshes((ClothEntry *)gNonUniformClothGroup); }
+ * active flag (+0x38, set by the simulation pass simulateNonUniformClothGroup) is set. */
+/* Draw step of the manual (non-uniform) cloth group: draws the active entries of gNonUniformClothGroup via drawVisibleClothMeshes (simulation twin: simulateNonUniformClothGroup). */ void drawManualClothGroup(void) { drawVisibleClothMeshes((ClothEntry *)gNonUniformClothGroup); }
 
 extern char lbl_8033AD7C[], lbl_8033AD88[];
 extern float lbl_80562FB8;
