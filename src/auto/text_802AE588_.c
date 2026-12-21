@@ -34,7 +34,7 @@ extern void updateAndDrawTreeVolumes(void);
 extern void disableCpuLighting(void);
 extern void drawMaterialSetGroups(int);
 extern void resetSkagTableSelectionFilter(void);
-extern char lbl_8055F980;
+extern char s_softWaterMapPresent;
 extern char gWaveTableWorkspace[4];
 extern int gWaveCellCornerOrder;
 extern float lbl_80564B38;
@@ -273,7 +273,7 @@ void initObjectGridPool(void);
 #pragma processor 750
 /* Default start-up of the world grid / water subsystems, used when the 'FRAG'
  * resource is missing (see loadEBResource).  It remembers whether the "swlmap.tex"
- * texture is in the archive (lbl_8055F980, read back by isSoftWaterMapPresent), builds the
+ * texture is in the archive (s_softWaterMapPresent, read back by isSoftWaterMapPresent), builds the
  * grid pyramid's per-level offsets and allocates its buffer (allocWaveTableWorkspace),
  * starts the subsystems, then takes the "water_layer" handle from the game
  * config (gWaterLayerMode, -1 when there is none) and the "crystal_mode" flag
@@ -286,7 +286,7 @@ void initObjectGridPool(void);
     float footing[8];
     float start;
     int i;
-    lbl_8055F980 = isResourceRegistered(lbl_8034A020); /* "swlmap.tex" present? */
+    s_softWaterMapPresent = isResourceRegistered(lbl_8034A020); /* "swlmap.tex" present? */
     allocWaveTableWorkspace(0x400); /* grid pyramid over the 1024-unit world */
     fn_802BE7F8();
     fn_802B40F8();
@@ -299,7 +299,7 @@ void initObjectGridPool(void);
     fn_802B9B68();
     initTreeSystems();
     loadBoatModels();
-    if ((unsigned char)lbl_8055F980 == 0)
+    if ((unsigned char)s_softWaterMapPresent == 0)
         initWaterSystem(); /* no swlmap texture: fall back */
     collectUMatSets();
     {
@@ -1620,10 +1620,10 @@ void fn_802B05D8(void) { fn_802C10C8(); }
 }
 
 char isSoftWaterMapPresent(void) {
-    /* Returns lbl_8055F980, the startup flag (set by isResourceRegistered on
+    /* Returns s_softWaterMapPresent, the startup flag (set by isResourceRegistered on
      * "swlmap.tex") recording whether the soft-water map texture is present;
      * callers use it to pick the no-texture fallback when it is 0. */
-    return lbl_8055F980;
+    return s_softWaterMapPresent;
 }
 
 extern char lbl_8055F981;

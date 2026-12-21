@@ -457,7 +457,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
 }
 #pragma cplusplus off
 #pragma pop
-extern char lbl_8055F980;
+extern char s_softWaterMapPresent;
 char isSoftWaterMapPresent(void);
 char fn_802B05EC(void);
 void resetBlockPoolUsedCount(void);
