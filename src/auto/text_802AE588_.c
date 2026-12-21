@@ -1337,8 +1337,8 @@ void getTerrainGridCellPosition(void *out, int normalOut, int gridX, int gridZ) 
     point[1] = getGroundHeightAndNormal(normalOut, x, z);
 }
 #pragma pop
-/* No-op hook: callers pass the address of a Vec-like slot to be initialized
- * (five 12-byte slots at the call site), but this build leaves them untouched. */
+/* No-op vec3-element init hook: fn_802AEB3C calls it five times in a row on
+   consecutive 12-byte stack slots, but this build leaves them untouched. */
 void noopVec3ArrayInit(void) {
 }
 
