@@ -971,8 +971,7 @@ extern void *gSessionOwner;
 }
 
 extern void *gActiveRacerCount;
-/* Return the cached global count in gActiveRacerCount, mirrored from raceCarCount
- * into field +0x394 of the session state (e.g. the relevant lobby/version count). */
+/* Return the cached global active-racer count held in gActiveRacerCount (mirrored from raceCarCount into the session state's +0x394 field). */
 void* getActiveRacerCount(void) {
     return gActiveRacerCount;
 }
