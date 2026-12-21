@@ -1950,7 +1950,7 @@ extern void mrModelClearNameOverrides(void);
 extern void StackAlloc_queueMtx(void);
 /* Tail-call thunk: forward to StackAlloc_queueMtx, the model stack-record allocator
    (records of 0x30 bytes per element, tagged kind 7). */
-void queueMtxThunk(void) { StackAlloc_queueMtx(); }
+/* Tail-call thunk over StackAlloc_queueMtx: queues a kind-7 record of `count` 0x30-byte bone matrices from `data`, index included; callers pass (index, data, count). */ void queueMtxThunk(void) { StackAlloc_queueMtx(); }
 
 extern void queueBoneVec3(void);
 /* Tail-call thunk: branches to the stack-allocator helper queueBoneVec3, which
