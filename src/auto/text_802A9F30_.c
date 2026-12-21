@@ -789,22 +789,22 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void initStuntCarEffects(void) {
+/* Sets up the stunt-car effects: builds the "efxstuntcar" entry array, creates the two stun-part particle effects, registers the airstrm/entrypuff textures and the effect/trail/spark event handlers. */ void initStuntCarEffects(void) {
     struct {
         Vec v[4];
         InitStruct s2;
         InitStruct s1;
     } frame;
-    void *buffer;
-    int *r29;
+    void *entriesBuffer;
+    int *stunPartEntries;
     register int two;
     register int five;
-    float t13;
-    float t31;
-    buffer = operatorNewArray(0x850, "efxstuntcar");
-    gCarEffectEntries = (int)constructNewArray(buffer, fn_802AB500, 0, 0x108, 8);
-    r29 = (int *)operatorNew(8, "stuntpart");
-    if (r29 != NULL) {
+    float tempA;
+    float tempB;
+    entriesBuffer = operatorNewArray(0x850, "efxstuntcar");
+    gCarEffectEntries = (int)constructNewArray(entriesBuffer, fn_802AB500, 0, 0x108, 8);
+    stunPartEntries = (int *)operatorNew(8, "stuntpart");
+    if (stunPartEntries != NULL) {
         clearEffectArgs(&frame.s1);
         two = 2;
         five = 5;
@@ -838,15 +838,15 @@ void initStuntCarEffects(void) {
         frame.s1.field_74 = lbl_805649FC;
         frame.s1.field_58 = sFloatZero;
         frame.s1.field_5C = lbl_80564A7C;
-        t31 = frame.s1.field_08 * frame.s1.field_08;
-        t13 = lbl_80564A80 * (frame.s1.vC.y / t31);
-        frame.s1.field_4C = t13;
-        t13 = frame.s1.field_48 * t13;
-        frame.s1.field_50 = (lbl_80564A84 - t13 * t31) / frame.s1.field_08;
+        tempB = frame.s1.field_08 * frame.s1.field_08;
+        tempA = lbl_80564A80 * (frame.s1.vC.y / tempB);
+        frame.s1.field_4C = tempA;
+        tempA = frame.s1.field_48 * tempA;
+        frame.s1.field_50 = (lbl_80564A84 - tempA * tempB) / frame.s1.field_08;
         frame.s1.field_54 = lbl_80564A58;
         frame.s1.field_78 = sFloatZero;
         frame.s1.field_7C = lbl_80564A04;
-        r29[0] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s1, lbl_80349E24, lbl_80349E18);
+        stunPartEntries[0] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s1, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&frame.s2);
         frame.s2.field_04 = 0x60;
         frame.s2.field_08 = sEffectHalf;
@@ -882,9 +882,9 @@ void initStuntCarEffects(void) {
         frame.s2.field_54 = lbl_80564A90;
         frame.s2.field_78 = lbl_80564A94;
         frame.s2.field_7C = lbl_805649FC;
-        r29[1] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s2, &lbl_8055CC80, lbl_80349E08);
+        stunPartEntries[1] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s2, &lbl_8055CC80, lbl_80349E08);
     }
-    gUiStunParts = r29;
+    gUiStunParts = stunPartEntries;
     initCarEffectEntries();
     lbl_8055CC60 = RegisterTextureByName("airstrm.tex", 0);
     lbl_8055CC64 = RegisterTextureByName("entrypuff.tex", 0);
