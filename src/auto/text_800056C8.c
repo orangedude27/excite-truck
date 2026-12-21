@@ -1654,7 +1654,7 @@ extern "C" void updateSessionCarInfo(void) {
     flushQueuedDrawing();
 }
 
-void fn_80007498(void) {
+void callResetMessageStateHook(void) {
     /* Dispatch hook: forward to resetMessageState, which zero s_quadCount (no quads
      * buffered) and flushes the buffered quads through resetTextDrawQueue. */
     resetMessageState();
