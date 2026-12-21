@@ -335,7 +335,7 @@ extern "C" void DrawSelf__Q36nw4hbm3lyt7PictureFRCQ36nw4hbm3lyt8DrawInfo(void *t
   DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPA4_CQ34nw4r4math4VEC2PCQ34nw4r2ut5ColorUc(&vtxPos, self + 0x4C, texCoordCount, texCoordArray, vtxColors, self[0xCE]);
 }
 
-extern "C" u32* fn_800DCDFC(void) {
+extern "C" u32* getLayoutListEndSentinel(void) {
     /* Return the address of the global sentinel tag that ends a layout node list. */
     return &sLayoutListEnd;
 }
