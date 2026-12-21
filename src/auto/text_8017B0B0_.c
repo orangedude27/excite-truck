@@ -760,7 +760,7 @@ float __repair_temp_f3_1;
 }
 
 /* No-op callback (empty stub). */
-void fn_8017C7C0(void) {
+void noopStub8017C7C0(void) {
 
 }
 
