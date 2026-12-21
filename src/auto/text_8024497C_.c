@@ -163,7 +163,7 @@ extern char unlockListVTable[];
 /* Callback that tears down the car-class search manager used for car-name
  * lookups, delegating to freeCarClassObjects (clear class cache, release the loaded
  * manager and null its global).  Pairs with UnlockList_LoadCarClasses, which loads it. */
-void UnlockList_carClassTeardownCallback(void) { freeCarClassObjects(); }
+/* Teardown callback that frees the car-class search manager via freeCarClassObjects; loaded by UnlockList_LoadCarClasses. */ void UnlockList_carClassTeardownCallback(void) { freeCarClassObjects(); }
 
 /* The window's fields, read through these offsets; the game's symbols cannot
  * be named, so these accessors are what the code uses. */
