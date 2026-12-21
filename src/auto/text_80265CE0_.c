@@ -69,7 +69,7 @@ void fn_80265D60(int *sessionState) {
 }
 
 /* MP-client query stub: always answers 0 (false / nothing to report). */
-int mpClientIsRunning(void) { return 0; }
+/* MP-client stub query: always reports the mp client as not running (0), so callers take their offline branch. */ int mpClientIsRunning(void) { return 0; }
 
 /* No-op stub: invoked in the state-0xD setup sequence of fn_8000AF1C, alongside
    the other subsystem hooks; this build leaves it empty. */
