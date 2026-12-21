@@ -86,7 +86,7 @@ extern char cscriptRecording;
 /* No-op element constructor: the cscript-movie keyframe array builder
  * constructNewArray calls it once per 0x38-byte record when initCscriptMovieCapture allocates
  * the captured keyframe list. */
-void noopCscriptKeyframeCtor(void) {}
+/* No-op element constructor: the cscript-movie keyframe array builder calls it once per 0x38-byte record; empty in this build. */ void noopCscriptKeyframeCtor(void) {}
 
 // Free the captured script-movie keyframe list and reset its count.
 /* Free the captured script-movie keyframe list and reset its count. */ void freeCapturedKeyframes(void) {
