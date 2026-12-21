@@ -624,7 +624,7 @@ extern f32 lbl_80560138;
 
 /* No-op companion hook to setDspSoundMode (sound-mode DSP init); reserved callback
  * slot kept for ABI compatibility, with no work to do in this build. */
-void fn_800060DC(void) {
+void noopDspSoundModeHook(void) {
 }
 
 /* Set the sound-mode flags in the DSP init config, then signal DSP init and start the DSP. */ void setDspSoundMode(u8 mode2, u8 mode1) {
