@@ -5746,8 +5746,8 @@ void fn_801560F4(void) {
 }
 
 /* Set the trailing 32-bit field at +0xF4 of a 0xF8-byte text-entry record. */
-void setRecordTrailingField(void *record, s32 value) {
-    *(s32 *)((u8 *)record + 0xF4) = value;
+void setRecordTrailingField(void *rec, s32 value) {
+    *(s32 *)((u8 *)rec + 0xF4) = value;
 }
 
 /* Empty no-op callback. */
