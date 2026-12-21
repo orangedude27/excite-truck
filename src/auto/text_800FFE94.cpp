@@ -763,9 +763,9 @@ extern "C" float fn_801013B4(void* player) {
     return *(float*)((char*)wsdPlayer + 0x38);
 }
 
-extern "C" float getWsdPlayerPan2(void* player) {
+/* Returns this WsdPlayer's pan2 float (+0x34; the field setWsdPlayerPan2Atomic sets). */ extern "C" float getWsdPlayerPan2(void* wsdPlayer) {
     /* Return the sound player's float parameter at +0x34 (the field setWsdPlayerPan2Atomic sets). */
-    return *(float*)((char*)player + 0x34);
+    return *(float*)((char*)wsdPlayer + 0x34);
 }
 
 extern "C" float fn_801013CC(void* player) {
