@@ -24,7 +24,7 @@ extern u8 lbl_8055E3E4;
 extern char lbl_803316B4[];
 extern char msgUnregisterNotRegistered[];
 int isPhysicsFadeActive(void);
-void fn_80176F24(void);
+void applyPhysicsCommandNow(void);
 void startPhysicsFadeOut(void);
 void completePhysicsFade(void);
 void armPhysicsFadeOut(void);
@@ -325,7 +325,7 @@ void restartPhysicsFade(void) {
     ((PhysicsCommand *)sPendingCommand)->mode = mode;
     ((PhysicsCommand *)sPendingCommand)->flags = flags;
     if (extraByte) ((PhysicsCommand *)sPendingCommand)->extra = *extraByte;
-    if (flags & PHYS_FLAG_APPLY_NOW) fn_80176F24();
+    if (flags & PHYS_FLAG_APPLY_NOW) applyPhysicsCommandNow();
     else if (flags & PHYS_FLAG_FADE) startPhysicsFadeOut();
     else if (flags & PHYS_FLAG_REFADE) { completePhysicsFade(); armPhysicsFadeOut(); }
     else armPhysicsFadeOut();
@@ -933,7 +933,7 @@ void commitPendingPhysicsCommand(void) {
 
 #pragma scheduling on
 /* Apply the pending physics command immediately. */
-void fn_80176F24(void) {
+void applyPhysicsCommandNow(void) {
     commitPendingPhysicsCommand();
 }
 
