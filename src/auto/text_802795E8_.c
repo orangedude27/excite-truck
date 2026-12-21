@@ -174,8 +174,8 @@ CarStateEntry *findCarStateEntry(s32 vehicleId) {
     return 0;
 }
 #pragma scheduling reset
+/* Returns the fade-level float at +0x294 of a carstate entry: carStateFadeColors re-blends the palette toward grey by this value's bound, and updateCarColorFade tests it against random thresholds. */
 f32 getCarStateFadeLevel(void *entry) {
-    /* Return the float state field at +0x294 of a carstate entry. */
     return *(f32 *)((char *)entry + 0x294);
 }
 
