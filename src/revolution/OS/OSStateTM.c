@@ -283,6 +283,8 @@ static void __OSRegisterStateEvent(void) {
     OSRestoreInterrupts(enabled);
 }
 
+/* Default reset-button callback registered by __OSInitSTM: does nothing, so a
+ * reset request is ignored unless the game installs its own callback. */
 static void __OSDefaultResetCallback(void) {}
 
 static void __OSDefaultPowerCallback(void) {}
