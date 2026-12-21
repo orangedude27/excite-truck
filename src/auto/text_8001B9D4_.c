@@ -683,9 +683,9 @@ static __inline char *internStatString(s32 *descriptor, char *input) {
 void statLockHookBase(void) {
 }
 
+/* Middle link of the statistics subsystem's lock chain (statLockHook -> here ->
+   statLockHookBase): forwards to the no-op base hook, as locking is compiled out. */
 void statLockHookMiddle(void) {
-    /* Middle link of the statistics lock-hook chain (statLockHook -> here ->
-     * statLockHookBase): forwards to the no-op base hook; locking is compiled out. */
     statLockHookBase();
     __builtin_unreachable();
 }
