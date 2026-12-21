@@ -149,8 +149,9 @@ extern "C" void soundNoopVirtualThunk(s32 subobjectThis) {
     InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(derivedThis - 8);
 }
 
+/* Deleting-destructor thunk: adjust the secondary base pointer back to the complete
+ * object (-8), then run the CodeWarrior deleting-destructor helper. */
 extern "C" void deletingDtorThunkAdjust8(s32 baseObject) {
-    /* Deleting-dtor thunk: adjust a secondary base pointer back to the complete object (-8) via the deleting-destructor helper. */
     deleteObjectIfDeleting25(baseObject - 8);
 }
 
