@@ -14,7 +14,7 @@ void fn_801293C4(void) {
 }
 
 extern void *sAXDspInitDone;
-void fn_801293C8(void* flag) {
+void setAXDspInitDone(void* flag) {
     /* Set the AX DSP initialization flag global (sAXDspInitFlag). */
     sAXDspInitDone = flag;
 }

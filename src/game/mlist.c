@@ -12,7 +12,7 @@ extern unsigned char *gAXDmaBuffer;
 // Shared draw context: per-object type/visibility flags at +0x00, draw-entry handles at +0x64.
 #define gDrawContext gAXDmaBuffer
 extern char lbl_804C1480[];
-extern void fn_801293C8(void *);
+extern void setAXDspInitDone(void *);
 extern void readAXDmaBuffer(void *);
 extern void __AXDSPInitCallback_801293D0(void);
 extern void *DrawList_getCurrentMatrix(int);
@@ -333,7 +333,7 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
     float t42;
     float t52;
 
-    fn_801293C8(lbl_8034BBE0);
+    setAXDspInitDone(lbl_8034BBE0);
     gCurrentMlistContext = arg0;
     drawCtx = (DrawCtx *)gDrawContext;
     base = lbl_804C1480;
@@ -545,7 +545,7 @@ extern int fn_802D0514(int);
 
 extern char lbl_8034BBEC[];
 extern char lbl_804C1480[];
-extern void fn_801293C8(void *);
+extern void setAXDspInitDone(void *);
 extern void writeAXDmaBuffer(void *);
 extern void gxApplyTransformRecord(int);
 extern void DrawList_setupMode2(int);
@@ -617,7 +617,7 @@ void fn_802CDB5C(int arg0) {
     int handle;
     int a, b, c, d, e, f, g, h;
 
-    fn_801293C8(&lbl_8034BBEC);
+    setAXDspInitDone(&lbl_8034BBEC);
     writeAXDmaBuffer(&lbl_804C1480);
     context = (char *)gCurrentMlistContext;
     config = context + arg0 * 0x10;
