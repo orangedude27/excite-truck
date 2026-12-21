@@ -318,7 +318,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   return 0;
 }
 #pragma pop
-int field124Addr(int object) {
+/* Field-offset helper: address of the field at +0x124 of the given object. */ int field124Addr(int object) {
     /* Field-offset helper: return a pointer to the field at +0x124 of the given object. */
     return object + 0x124;
 }
