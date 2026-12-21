@@ -31,7 +31,7 @@ public:
     virtual int seek(int pos);                    // 0x20 FileDisk_seek
     virtual void seekRelative(int delta);         // 0x24 FileDisk_seekRelative
     virtual void flush(void);                     // 0x28 fn_802E46A0
-    virtual void *getOwner(void);                 // 0x2C fn_802E4438
+    virtual void *getOwner(void);                 // 0x2C FileDisk_getOwner
     virtual void release(int freeSlot);           // 0x30 FileDisk_release
     char info[0x3C];     // 0x04 DVD info block: +0x30 file address, +0x34 length, +0x38 position
     char pathText[0x40]; // 0x40 the path it was opened with, prefix stripped
@@ -356,7 +356,7 @@ void FileCd_reportEmptyFormat(void) {
     OSReport((const char *)&lbl_8055D1BC);
 }
 /* FileDisk::getOwner (vtable slot 0x2C): return the owner pointer (FileDisk.owner at +0x8C) stored on the node when it was opened. */
-int fn_802E4438(void *file) {
+int FileDisk_getOwner(void *file) {
     return *(int *)((char *)file + 0x8C);
 }
 
