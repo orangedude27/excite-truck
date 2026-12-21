@@ -218,7 +218,7 @@ extern "C" int getWaveSoundPlayer(int sound) {
 /* Return the address of the embedded WsdPlayer (at +0xD8 of the WaveSound object). */
 extern "C" int waveSoundGetPlayerAddress(int sound) { return sound + 0xD8; }
 
-extern "C" u32 *fn_800FFE80(void) {
+extern "C" u32 *getSndPointerDefaultAddr(void) {
     /* Return the address of the sound-library pointer global initialized to the shared nw4r sound dummy value. */
     return &gpSndPointerDefault;
 }
