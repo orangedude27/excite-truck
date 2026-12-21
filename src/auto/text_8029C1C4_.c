@@ -258,13 +258,13 @@ extern "C" void loadWaterConfig(void) {
     /* Load the flat-water config: open the "flatwtr.mod" resource model (its handle
      * is cached in waterModelHandle, -1 when absent), then read the "flat_water"
      * interface's "period" and "amplitude" parameters (defaults 2.0 / 0.025) and
-     * hand them to the water-surface setters mrModelHookNoopThunk / fn_802C8234. */
+     * hand them to the water-surface setters mrModelHookNoopThunk / setWaterAmplitude. */
     extern char lbl_80349560[];   /* water string pool: +0x18 "amplitude", +0x70 "flat_water", +0x7C "flatwtr.mod" */
     extern int lbl_8055CAAC;      /* "period" */
     extern int isResourceRegistered(void *);
     extern int mrModelCreateFromPath(void *, int, int);
     extern void **findParamObject(void *);
-    extern void mrModelHookNoopThunk(float), fn_802C8234(float);
+    extern void mrModelHookNoopThunk(float), setWaterAmplitude(float);
     struct WaterInterface {
         virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
         virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
@@ -287,7 +287,7 @@ extern "C" void loadWaterConfig(void) {
         period = ((WaterInterface *)obj)->get(&lbl_8055CAAC);
         amplitude = ((WaterInterface *)obj)->get(base + 0x18);   /* "amplitude" */
     }
-    mrModelHookNoopThunk(period); fn_802C8234(amplitude);
+    mrModelHookNoopThunk(period); setWaterAmplitude(amplitude);
 }
 #pragma pop
 

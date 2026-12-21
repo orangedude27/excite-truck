@@ -23,7 +23,7 @@ void fn_802DB2B0(s32 slotCount) {}
 /* No-op model-manager hook forwarded by mrModelHookNoopThunk; this build leaves it empty. */
 void mrModelHookNoop(void) {}
 
-/* No-op model-config hook: fn_802C8234 forwards the water amplitude value
+/* No-op model-config hook: setWaterAmplitude forwards the water amplitude value
    here, but this build leaves the setter empty. */
 void fn_802DB2B8(void) {}
 
