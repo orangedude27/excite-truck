@@ -699,8 +699,8 @@ static inline void time_append2(char *dstp, int sizep, char *str) {
 }
 
 void formatTime(char *out, int size, int level, float t);
-/* Format `seconds` into `out` (capacity `size`) down to tenths of a second:
- * convenience wrapper that calls the general time formatter at level 3. */
+/* Format `seconds` into `out` (capacity `size`) at tenths-of-a-second precision:
+ * convenience wrapper over formatTime's general precision levels (level 3). */
 void formatTenthsTime(char *out, int size, float seconds) { formatTime(out, size, 3, seconds); }
 
 /* Format `seconds` into `out` at precision `level` (0=hours..4=hundredths), localizing separators via sTimeSepTable; the invalid-time sentinel prints the localized empty string. */ void formatTime(char *out, int size, int level, float seconds) {
