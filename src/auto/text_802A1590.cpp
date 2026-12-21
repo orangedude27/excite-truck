@@ -359,7 +359,7 @@ extern "C" void fn_802A1790(void) {}
 /* No-op method stub among the dispatch helpers that fan virtual calls out over
  * the global 8-entry handler table s_terrainTrailHandlers; this one does nothing, so it
  * compiles to a bare 'blr'. */
-extern "C" void fn_802A17F8(void) {
+extern "C" void noopTerrainTrailStub(void) {
 }
 
 extern "C" void drawTerrainTrailHandlers(void) {
