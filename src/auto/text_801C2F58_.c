@@ -1021,7 +1021,7 @@ void fn_8018ADC4(void *, float);
 void resetCarGearDir(void *);
 void setTruckSteerValue(void *, float);
 void setTruckSteeringField25E0(void *, float);
-void fn_8018ADBC(void *, float);
+void setTruckBrakeValue(void *, float);
 void *getDeitySlotThunk(s32);
 void fn_801353C4(void *, float *);
 void advancePathFollower(void *, float *, float *, void *, void *, float);
@@ -1188,7 +1188,7 @@ void fn_801C56AC(void)
           v1 = -f21;
           v1 = (c6C < v1) ? (c6C) : (v1);
           v1 = (v1 > c70) ? (v1) : (c70);
-          fn_8018ADBC(obj, v1);
+          setTruckBrakeValue(obj, v1);
           base = (*((float *) (((u8 *) obj2) + 0x25D4))) + (c74 * ((*((float *) (cfg + 8))) - (*((float *) (((u8 *) obj2) + 0x25D4)))));
           if (var_f23 > c70)
           {
@@ -1207,7 +1207,7 @@ void fn_801C56AC(void)
       if (_t == 5)
       {
         setTruckSteeringField25E0(obj, sOneFloat);
-        fn_8018ADBC(obj, lbl_80562970);
+        setTruckBrakeValue(obj, lbl_80562970);
         {
           float x;
           x = *((float *) (cfg + 0xC));
@@ -1245,12 +1245,12 @@ void fn_801C56AC(void)
         b = c74 * (o - var_f23);
         b = (c6C < b) ? (c6C) : (b);
         b = (b > c70) ? (b) : (c70);
-        fn_8018ADBC(obj, b);
+        setTruckBrakeValue(obj, b);
       }
       else
       {
         setTruckSteeringField25E0(obj, lbl_80562970);
-        fn_8018ADBC(obj, sOneFloat);
+        setTruckBrakeValue(obj, sOneFloat);
         fn_8018ADCC(obj, lbl_80562970);
         fn_8018ADC4(obj, sOneFloat);
         resetCarGearDir(obj);

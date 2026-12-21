@@ -827,7 +827,7 @@ void fn_8019416C(void) {
 typedef unsigned int u32;
 extern float gLevelMax, gLevelMin;
   extern void setTruckSteeringField25E0(int, float);
-  extern void fn_8018ADBC(int, float);
+  extern void setTruckBrakeValue(int, float);
   extern void setTruckSteerValue(void *, float);
 #pragma scheduling invalid_target
 /* Clamp the input to [0,1], store it in the controller's +0x240 slot, and pass
@@ -897,7 +897,7 @@ void setDriverBrake(void *driver, float brakeRequest) {
     float brakeAmount = gLevelMax < brakeRequest ? gLevelMax : brakeRequest;
     brakeAmount = brakeAmount > gLevelMin ? brakeAmount : gLevelMin;
     *(float *)((char *)driver + 0x244) = brakeAmount;
-    fn_8018ADBC(*(int *)((char *)driver + 0x294), (float)(double)brakeAmount);
+    setTruckBrakeValue(*(int *)((char *)driver + 0x294), (float)(double)brakeAmount);
 }
 
 /* Set the linked vehicle's AI-driving flag (+0x267C) when driver flag bit 0x20 is set or forceOn is nonzero; clear it otherwise. */ void updateVehicleAIDriving(void *driver, int forceOn) {
@@ -2325,7 +2325,7 @@ extern float __fabsf(float);
 #pragma scheduling invalid_target
 /* Clear truck control fields and deactivate its proximity-table row for an inactive racer controller. */
 /* Deactivate an inactive AI driver: reset its truck's physics/steer/control fields and clear its proximity-table row. */ void deactivateAIDriver(void *controller) {
-    fn_8018ADBC(*(int *)((char *)controller + 0x294), 1.0f);
+    setTruckBrakeValue(*(int *)((char *)controller + 0x294), 1.0f);
     setTruckSteeringField25E0(*(int *)((char *)controller + 0x294), 0.0f);
     setTruckSteerValue(*(void **)((char *)controller + 0x294), 0.0f);
     fn_8018AE24(*(int *)((char *)controller + 0x294), 0);
@@ -2737,7 +2737,7 @@ void fn_80196AA0(void *arg0)
     value = (lbl_805621A4 < value) ? (lbl_805621A4) : (value);
     setTruckSteerValue(*((void **) (((char *) arg0) + 0x294)), value);
     setCarGearDir(*((void **) (((char *) arg0) + 0x294)), -1);
-    fn_8018ADBC(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
+    setTruckBrakeValue(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
     fn_8018ADC4(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
     if (((float) __fabs(*((float *) (((char *) arg0) + 0x270)))) < lbl_80562160)
     {
@@ -4199,7 +4199,7 @@ void fn_80198EA0(int slotIndex) {
   extern float computeVehicleFactor(int);
   extern int modeTimerPastIntro(void);
   extern int defaultProxer;
-  extern void fn_8018ADBC(int, float);
+  extern void setTruckBrakeValue(int, float);
   extern void setTruckSteeringField25E0(int, float);
   extern void fn_8018AE24(int, int);
   extern void fn_80136EA4(int, int);

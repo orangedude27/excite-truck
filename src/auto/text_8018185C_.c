@@ -2961,7 +2961,7 @@ void setTruckSteeringField25E0(void *truck, f32 value) {
 
 /* Set the truck's physics float at +0x25E4, the third of the triplet at
  * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState/fn_80183E7C) sets to 0/0/1. */
-void fn_8018ADBC(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25E4) = value; }
+void setTruckBrakeValue(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25E4) = value; }
 
 void fn_8018ADC4(void *car, f32 value) {
     /* Set the car's float tuning parameter at offset 0x25E8 (one of a run of interpolated fields). */
@@ -3253,7 +3253,7 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
         t = (t > lbl_80561CAC) ? t : lbl_80561CAC;
         v2 = lbl_80561CAC + t * lbl_80561CD0;
     }
-    fn_8018ADBC(arg0, v2 + farg0 * (v1 - v2));
+    setTruckBrakeValue(arg0, v2 + farg0 * (v1 - v2));
 
     t4 = *(unsigned short *)((char *)arg1 + 0x3A);
     *(int *)((char *)arg0 + 4) = (int)(t4 | *(unsigned short *)((char *)arg2 + 0x3A));
