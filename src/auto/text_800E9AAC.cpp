@@ -4867,9 +4867,9 @@ extern "C" void setSoundExtPan(void *sound, float pan) {
 }
 
 extern "C" void setSoundExtSurroundPan(void *sound, float value) {
-    /* Set the BasicSound's float parameter at +0x94: the second of the
-       +0x90/+0x94 pair (setSoundExtPan sets +0x90). The per-frame update reads
-       it and forwards it to the voice through its p34 setter. */
+    /* Store the surround-pan float at BasicSound +0x94 (second of the +0x90/+0x94
+       pair; setSoundExtPan writes +0x90). The per-frame update forwards it to the
+       voice through its p34 setter. */
     *(float *)((char *)sound + 0x94) = value;
 }
 
