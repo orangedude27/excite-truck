@@ -489,7 +489,7 @@ void fn_801B34DC(void *arg0, void *arg1, V3_801B34DC *pos, const V3_801B34DC *ar
 }
 #pragma pop
 /* No operation. */
-void noopCollisionContactHook(void) {
+/* No-op collision contact hook; caller passes (owner, hit point, point vector) but this build ignores them. */ void noopCollisionContactHook(void) {
 
 }
 
