@@ -180,10 +180,11 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 
-/* Sets the item type field (+0x04) of a credits page item. */
-void assignCreditsItemType(void *item, int type) {
-    struct ItemHeader { char vtable[4]; int type; };
-    ((struct ItemHeader *)item)->type = type;
+/* Store the item-type word at +0x04 of a 0x14-byte credits-page item (the same
+ * layout as CreditsItem below; the constructors dispatch on this type). */
+void assignCreditsItemType(void *item, int itemType) {
+    struct CreditsItemHeader { void *vtable; int type; };
+    ((struct CreditsItemHeader *)item)->type = itemType;
 }
 #pragma dont_inline off
 
