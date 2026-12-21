@@ -3865,7 +3865,7 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
         var_r5 = temp_r4_2;
       }
       temp_r4_3 = *((s32 **) (((u8 *) arg0) + 0x248));
-      temp_r4_4 = *((s32 *) (((u8 *) temp_r4_3) + 4)) + *((s32 *) (((u8 *) temp_r4_3) + 8));
+      temp_r4_4 = (*((s32 *) (((u8 *) temp_r4_3) + 4))) + (*((s32 *) (((u8 *) temp_r4_3) + 8)));
       if (var_r5 >= temp_r4_4)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = 1;
@@ -10501,7 +10501,7 @@ extern "C" void fn_8021E1C8(void *, s32, s32);
 }
 
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
-extern "C" u32 listSelectionDefaultPredicateTrue(void) { return 1; }
+/* Always-true default predicate in the list-selection callback set; reports success to its caller. */ extern "C" u32 listSelectionDefaultPredicateTrue(void) { return 1; }
 
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
 extern "C" u32 fn_80229ECC(void) { return 1; }
