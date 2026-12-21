@@ -2903,7 +2903,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void) {
 
 /* No-op success hook: called by the VFiP init wrapper (initVfiP) after
  * DSP-table setup succeeds, but nothing needs doing here. */
-void vfInitSuccessHook(void) {
+/* No-op success hook: initVfiP calls it after DSP-table setup succeeds. */ void vfInitSuccessHook(void) {
 
 }
 
