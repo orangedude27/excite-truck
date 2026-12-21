@@ -261,7 +261,7 @@ void RjoyUpdateMotorEnabled(void) {
     gRjoyMotorEnabled = ConfigGetWpadMotorMode();
 }
 
-extern void fn_8005EE78();
+extern void wpadInstallMemCallbacks();
 extern int fn_800569D0(void);
 extern void KPADInit(void);
 extern int KERNEL_AddResetCallback(int, int);
@@ -279,7 +279,7 @@ void RjoyInit(void) {
     int previousCallback;
     int controllerIndex;
 
-    fn_8005EE78(&wpadAlloc, &wpadFree);
+    wpadInstallMemCallbacks(&wpadAlloc, &wpadFree);
     fn_800569D0();
     KPADInit();
     do {

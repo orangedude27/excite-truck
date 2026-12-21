@@ -3339,7 +3339,7 @@ extern u8 gWpadSpeakerVolume;
 /* WPAD-internal callback installer: tail-calls fn_8006A7D0, which stores the
    two callbacks the caller passes into the WUD control block during input
    initialization (the caller's argument registers flow through the tail call). */
-void fn_8005EE78(void) { fn_8006A7D0(); }
+void wpadInstallMemCallbacks(void) { fn_8006A7D0(); }
 
 /* Tail-call thunk forwarding to wudGetStatus so the WUD library status byte reaches
  * the caller in r3; input initialization polls this until the library is ready (status 3). */
