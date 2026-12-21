@@ -413,9 +413,9 @@ void setInstanceWorldTransform(const s32 *modelTransform, s32 baseTransformPtr) 
     }
 }
 #pragma pop
-/* Read the s32 value pointed to by p (getter for handle-backed integer fields). */
-s32 getModelObjectFromHandle(s32 *p) {
-    return *p;
+/* Return the model object stored as the first word of a model-handle record. */
+s32 getModelObjectFromHandle(s32 *handle) {
+    return *handle;
 }
 
 #pragma push
