@@ -10111,13 +10111,13 @@ extern "C" void updateWidgetBindings(void *);
     return 0;
 }
 
-extern "C" void fn_802298F8(void) {
+extern "C" void noopWidgetVTableMethod(void) {
     /* Empty no-op: a default widget vtable method with no behaviour. */
 }
 
 extern "C" void fn_802298FC(void) {
     /* Empty no-op: another default callback with no behaviour, paired with the
-     * no-op at fn_802298F8. */
+     * no-op at noopWidgetVTableMethod. */
 }
 
 /* Invokes the object's virtual Call callback with both arguments zeroed. */
