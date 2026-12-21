@@ -5355,7 +5355,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
 #pragma pop
 
 /* Empty stub. */
-void doNothingStubA(void) {
+/* Empty no-op stub, first of the run before doNothingStubC; taken only via function pointer. */ void doNothingStubA(void) {
 
 }
 
