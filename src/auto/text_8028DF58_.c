@@ -1068,7 +1068,7 @@ int fn_8028F7AC(void *arg0, void *arg1, int arg2) {
 #pragma pop
 /* No-op element-constructor callback for constructNewArray: passed when fn_8028F7AC
  * builds its 0x28-byte-per-element array; elements need no initialization. */
-void noopEmitterElementCtor(void) {}
+/* No-op element ctor for the 0x28-byte emitter element array; elements need no init. */ void noopEmitterElementCtor(void) {}
 
 /* Destroys an object: releases its subobject, frees its buffer, and optionally deletes it. */
 /* Destroys a particle system: releases its texture ref (+0xA4), frees its buffer (+0x8C), and optionally frees the object. */ int destroyParticleSystem(int object, int shouldDelete) {
