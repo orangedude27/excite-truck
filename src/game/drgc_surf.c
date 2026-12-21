@@ -568,54 +568,60 @@ void fn_802D4C44(void *arg0) {
 }
 #pragma push
 #pragma processor 750
-void fn_802D4ECC(void *arg0) {
-#pragma scheduling invalid_target
-#pragma dont_inline on
-#pragma opt_common_subs off
-    extern s32 gxAllocDisplayListBuffer(s32);
-    extern f32 cpuLightParams[];
-    extern f32 lbl_804CA308[];
-    extern f32 lbl_80564FF0;
-    register void *object = arg0;
-    register u8 *src = *(u8 **)((u8 *)object + 0x20);
-    register s32 count = *(s32 *)((u8 *)object + 0x1C);
-    f32 *base = (f32 *)(u32)gxAllocDisplayListBuffer(count * 12);
-    s32 i;
-    volatile f32 sp8, spc, sp10;
-
-    if (base != 0) {
-        f32 factor = lbl_80564FF0;
-        register f32 *out = base;
-        for (i = 0; i < count; i++) {
-            f32 wa = (f32)src[0xE], wb = (f32)src[0xF];
-            f32 *first = (f32 *)((u8 *)cpuLightParams + src[0xC] * 12);
-            f32 weightA = factor * wa;
-            f32 y = *(f32 *)(src + 4) + first[1] * weightA;
-            f32 *second = (f32 *)((u8 *)cpuLightParams + src[0xD] * 12);
-            f32 weightB = factor * wb;
-            f32 x = *(f32 *)(src + 0) + first[0] * weightA;
-            f32 z = *(f32 *)(src + 8) + first[2] * weightA;
-            f32 y2 = y + second[1] * weightB;
-            f32 halfA = (f32)*(s16 *)(src + 0x10);
-            f32 halfB = (f32)*(s16 *)(src + 0x12);
-            u8 tableA = src[0x14];
-            u8 tableB = src[0x15];
-            f32 resultY = y2 + factor * halfA * lbl_804CA308[tableA]
-                          + factor * halfB * lbl_804CA308[tableB];
-            spc = y2;
-            sp8 = x;
-            sp10 = z;
-            out[0] = x + second[0] * weightB;
-            out[1] = resultY;
-            out[2] = z + second[2] * weightB;
-            src += 0x18;
-            out += 3;
-        }
-        GXSetArray(9, base, 0xC);
-        GXSetArray(0xB, *(void **)((u8 *)object + 0x24), 2);
-        GXSetArray(0xD, *(void **)((u8 *)object + 0x28), 4);
-        GXCallDisplayList(*(void **)((u8 *)object + 0x30), *(u32 *)((u8 *)object + 0x2C));
+void fn_802D4ECC(void *arg0)
+{
+  f32 temp;
+  f32 temp2;
+  extern s32 gxAllocDisplayListBuffer(s32);
+  extern f32 cpuLightParams[];
+  extern f32 gSurfAngleTable[];
+  extern f32 lbl_80564FF0;
+  register void *object = arg0;
+  register u8 *src = *((u8 **) (((u8 *) object) + 0x20));
+  register s32 count = *((s32 *) (((u8 *) object) + 0x1C));
+  f32 *base = (f32 *) ((u32) gxAllocDisplayListBuffer(count * 12));
+  s32 i;
+  volatile f32 spc;
+  volatile f32 sp10;
+  volatile f32 sp8;
+  if (base != 0)
+  {
+    f32 factor = lbl_80564FF0;
+    register f32 *out = base;
+    for (i = 0; i < count; i++)
+    {
+      f32 wa = (f32) src[0xE];
+      f32 wb = (f32) src[0xF];
+      f32 *first = (f32 *) (((u8 *) cpuLightParams) + (src[0xC] * 12));
+      f32 weightA = factor * wa;
+      f32 y = (*((f32 *) (src + 4))) + (first[1] * weightA);
+      f32 *second = (f32 *) (((u8 *) cpuLightParams) + (src[0xD] * 12));
+      f32 weightB = factor * wb;
+      f32 x = (*((f32 *) (src + 0))) + (first[0] * weightA);
+      f32 z = (*((f32 *) (src + 8))) + (first[2] * weightA);
+      f32 y2 = y + (second[1] * weightB);
+      f32 halfA = (f32) (*((s16 *) (src + 0x10)));
+      f32 halfB = (f32) (*((s16 *) (src + 0x12)));
+      u8 tableA = src[0x14];
+      u8 tableB = src[0x15];
+      f32 resultY = (y2 + ((factor * halfA) * gSurfAngleTable[tableA])) + ((factor * halfB) * gSurfAngleTable[tableB]);
+      spc = y2;
+      sp8 = x;
+      sp10 = z;
+      temp2 = second[0];
+      temp = x + (temp2 * weightB);
+      out[0] = temp;
+      out[1] = resultY;
+      out[2] = z + (second[2] * weightB);
+      src += 0x18;
+      out += 3;
     }
+
+    GXSetArray(9, base, 0xC);
+    GXSetArray(0xB, *((void **) (((u8 *) object) + 0x24)), 2);
+    GXSetArray(0xD, *((void **) (((u8 *) object) + 0x28)), 4);
+    GXCallDisplayList(*((void **) (((u8 *) object) + 0x30)), *((u32 *) (((u8 *) object) + 0x2C)));
+  }
 }
 #pragma pop
 void fn_802D50B4(void *arg0) {
@@ -1566,7 +1572,7 @@ void mrModelEmptyGroupHook(void) {
 }
 
 void drSetExtrudeScale(f32 extrudeScale) {
-    /* Set the global vertex-extrusion scale read by the surface drawers (drDrawSurfLightExtrude offsets vertices along their normals by this amount). */
+    /* Store the global vertex-extrusion scale that drDrawSurfLightExtrude offsets vertices along their normals by. */
     gExtrudeScale = extrudeScale;
 }
 
