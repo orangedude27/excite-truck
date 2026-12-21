@@ -2408,7 +2408,7 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
  * helpers (drawPaneQuad .. popScreenOffset) and the adapter sub-object's virtuals
  * (getInvalidMenuItemValue .. adapterSubobjectNoopDtor, vtable sAdapterVtable).  Nothing in the game's
  * code names them, so they run only through the pointer table they sit in. */
-extern "C" void uiClassNoopVirtual(void) {
+/* First of the five unimplemented UI-class virtuals in this file; runs only through its vtable slot, does nothing. */ extern "C" void uiClassNoopVirtual(void) {
 }
 
 /* No-op predicate stub: the second of the five unimplemented virtuals of this
