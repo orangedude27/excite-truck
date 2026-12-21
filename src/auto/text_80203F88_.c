@@ -145,7 +145,7 @@ void fn_80204038(void) {
  * coordinates scaled by 2.0), inside the overlay begun by fn_80204048() and
  * closed by fn_8020404C().  The overlay draws nothing in this build, so this
  * hook ignores all three arguments. */
-void drawDebugWorldPoint(s32 sample, f32 worldX, f32 worldY) {
+/* Terrain debug viewer (tedash.val) mode-5 brush-sample callback: reports one sampled grid cell's world position; empty overlay in this build. */ void drawDebugWorldPoint(s32 sample, f32 worldX, f32 worldY) {
 
 }
 
