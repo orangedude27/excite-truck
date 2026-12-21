@@ -3661,7 +3661,7 @@ extern "C" f32 gNoGainValue;
     return score;
 }
 /* Empty stub; does nothing. */
-extern "C" void bonusTrackerNoopStub8015CDD8(void) {
+/* Empty no-op stub in the bonus-tracker unit (between applyPendingRecordGain and setPendingRecordGain); compiles to a bare blr. */ extern "C" void bonusTrackerNoopStub8015CDD8(void) {
 }
 
 #pragma scheduling invalid_target
