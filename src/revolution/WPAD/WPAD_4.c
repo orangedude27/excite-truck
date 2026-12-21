@@ -3319,7 +3319,7 @@ void WPADRecalibrate(s32 chan) {
 // WUD internal functions referenced by WPAD
 extern void fn_8006A7D0(void);
 extern s32 wudGetStatus(void);
-extern void fn_8006AC4C(void);
+extern void wudStopSimpleSyncLoop(void);
 extern void wudSetHidRecvCallback(void*);
 extern void wudShutdown(void);
 
@@ -3699,10 +3699,10 @@ void wpadStopOnce(void) {
    (which casts this to an s32-returning function). */
 /* Tail-call thunk forwarding to WUDStartFastSyncSimple to start a simple fast wireless sync. */ /* Tail-call thunk forwarding to WUDStartFastSyncSimple to start a simple fast wireless sync. */ /* Tail-call thunk forwarding to WUDStartFastSyncSimple to start a simple fast wireless sync. */ void wpadStartFastSync(void) { WUDStartFastSyncSimple(); }
 
-/* WPAD-internal fast-simple-sync stopper: tail-calls fn_8006AC4C, which stops
+/* WPAD-internal fast-simple-sync stopper: tail-calls wudStopSimpleSyncLoop, which stops
    the simple-sync loop when the WUD library is running and reports whether it
    was active (the home-button sync-check alarm callback reads that result). */
-void wpadStopFastSync(void) { fn_8006AC4C(); }
+void wpadStopFastSync(void) { wudStopSimpleSyncLoop(); }
 
 /* WPAD-internal wrapper: tail-calls WUDSetSyncSimpleCallback to install the simple-sync
  * callback (the previous callback, returned in r3, still reaches the caller). */

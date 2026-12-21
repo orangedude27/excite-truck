@@ -2560,9 +2560,9 @@ extern void btaDmSearchCancel(void);
 #define STR_WUD_STOP_SYNC_SIMPLE lbl_80313520 /* "WUDStopSyncSimple()\n" log line */
 /* Stop simple WUD sync: if the library is running, request a sync stop and clear
  * the sync loop count.  Its descriptive name cannot be applied with rename_symbol
- * (fn_8006AC4C is referenced from 29 auto units), so the alias below carries it. */
-#define WUDStopSyncSimple_rom fn_8006AC4C
-s32 fn_8006AC4C(void) {
+ * (wudStopSimpleSyncLoop is referenced from 29 auto units), so the alias below carries it. */
+#define WUDStopSyncSimple_rom wudStopSimpleSyncLoop
+s32 wudStopSimpleSyncLoop(void) {
     s32 irqState;
     s32 wasRunning;
     register WUDSyncControlView *syncCtl;
