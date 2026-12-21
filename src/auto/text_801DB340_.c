@@ -617,7 +617,7 @@ void freeGroundDescThunk(void) {
 }
 #pragma scheduling on
 /* Empty stub / no-op placeholder. */
-void noopTrackEffectQueueHook(void) {
+/* Empty post-queue hook of the track-loading module: queueTrackEffectSetLoads calls it after queueing the track/resource/weather effect set TOC loads, and it does nothing. */ void noopTrackEffectQueueHook(void) {
 
 }
 
