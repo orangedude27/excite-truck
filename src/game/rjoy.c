@@ -173,7 +173,7 @@ void wpadAlloc(int size) {
 }
 #pragma scheduling on
 extern float lbl_805651A0, lbl_805651A4;
-extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusStub(void);
+extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusThunk(void);
 extern int clearHeapVerboseFlag(void);
 extern int Abend_Log(const char *, ...);
 __declspec(section ".rodata") extern int lbl_8034D8B4, lbl_8034D8E8;
@@ -208,7 +208,7 @@ int wpadFree(unsigned int handle) {
             WPADTeardown();
         }
         ((void (*)(const char *, ...))Abend_Log)((const char *)&lbl_8034D8B4);
-        while (wudGetStatusStub() == 4)
+        while (wudGetStatusThunk() == 4)
             ;
         ((void (*)(const char *, ...))Abend_Log)((const char *)&lbl_8034D8E8);
     }
@@ -283,7 +283,7 @@ void RjoyInit(void) {
     fn_800569D0();
     KPADInit();
     do {
-    } while (wudGetStatusStub() != 3);
+    } while (wudGetStatusThunk() != 3);
     callbackSlot = gPrevSamplingCallbacks;
     controllerIndex = 0;
     do {
@@ -300,7 +300,7 @@ void RjoyInit(void) {
 extern int WPADSetSamplingCallback(int, int);
 extern int WPADiCloseChannel(int);
 extern int WPADTeardown(void);
-extern int wudGetStatusStub(void);
+extern int wudGetStatusThunk(void);
 extern char lbl_8034D908[];
 extern int lbl_8034D8E8;
 extern int lbl_80507268[], gWpadAllocHandles[], gWpadAllocCount;
@@ -331,7 +331,7 @@ void RjoyShutdown(void) {
 
     WPADTeardown();
     Abend_Log((const char *)gMsgWaitShutdown);
-    while (wudGetStatusStub() == 4) {
+    while (wudGetStatusThunk() == 4) {
     }
     Abend_Log((const char *)&gMsgShutdownDone);
 
@@ -857,7 +857,7 @@ void *RjoyGetKpadStatus(int controllerIndex) {
 extern int lbl_802FAE80[4];
 extern float lbl_805651A0, lbl_805651A4;
 extern unsigned char lbl_80505978[];
-extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusStub(void);
+extern int WPADTeardown(void), wpadStopOnce(void), wudGetStatusThunk(void);
 extern int clearHeapVerboseFlag(void);
 extern int lbl_8034D8B4, lbl_8034D8E8;
 extern int freeRingAllocBlock(int, int *);

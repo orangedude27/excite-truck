@@ -307,6 +307,8 @@ s32 select_1obj_first(void *arg0)
   KPADObject *op1;
   f32 vx;
   f32 vy;
+  Vec2 p1;
+  Vec2 p2;
   vx = (kp->sec_nrm_hori.x * kp->acc_horizon.x) + (kp->sec_nrm_hori.y * kp->acc_horizon.y);
   vy = (kp->sec_nrm_hori.y * kp->acc_horizon.x) - (kp->sec_nrm_hori.x * kp->acc_horizon.y);
   vx *= kp->trust_sec_length;
@@ -318,33 +320,29 @@ s32 select_1obj_first(void *arg0)
     {
       continue;
     }
+    p1.x = op1->center.x - vx;
+    p1.y = op1->center.y - vy;
+    p2.x = op1->center.x + vx;
+    p2.y = op1->center.y + vy;
+    if ((((p1.x <= ((Vec2 *) lbl_8055D9A8)->x) || (p1.x >= ((Vec2 *) lbl_8055D9A0)->x)) || (p1.y <= ((Vec2 *) lbl_8055D9A8)->y)) || (p1.y >= ((Vec2 *) lbl_8055D9A0)->y))
     {
-      Vec2 p1;
-      Vec2 p2;
-      p1.x = op1->center.x - vx;
-      p1.y = op1->center.y - vy;
-      p2.x = op1->center.x + vx;
-      p2.y = op1->center.y + vy;
-      if ((((p1.x <= ((Vec2 *) lbl_8055D9A8)->x) || (p1.x >= ((Vec2 *) lbl_8055D9A0)->x)) || (p1.y <= ((Vec2 *) lbl_8055D9A8)->y)) || (p1.y >= ((Vec2 *) lbl_8055D9A0)->y))
+      if ((((p2.x > ((Vec2 *) lbl_8055D9A8)->x) && (p2.x < ((Vec2 *) lbl_8055D9A0)->x)) && (p2.y > ((Vec2 *) lbl_8055D9A8)->y)) && (p2.y < ((Vec2 *) lbl_8055D9A0)->y))
       {
-        if ((((p2.x > ((Vec2 *) lbl_8055D9A8)->x) && (p2.x < ((Vec2 *) lbl_8055D9A0)->x)) && (p2.y > ((Vec2 *) lbl_8055D9A8)->y)) && (p2.y < ((Vec2 *) lbl_8055D9A0)->y))
-        {
-          kp->kobj_regular[1] = *op1;
-          kp->kobj_regular[0].center = p1;
-          (*(new_var = &kp))->kobj_regular[0].flags.f.error_fg = 0;
-          kp->kobj_regular[0].flags.f.state_fg = -1;
-          return -1;
-        }
-      }
-      else
-        if ((((p2.x <= ((Vec2 *) lbl_8055D9A8)->x) || (p2.x >= ((Vec2 *) lbl_8055D9A0)->x)) || (p2.y <= ((Vec2 *) lbl_8055D9A8)->y)) || (p2.y >= ((Vec2 *) lbl_8055D9A0)->y))
-      {
-        kp->kobj_regular[0] = *op1;
-        kp->kobj_regular[1].center = p2;
-        kp->kobj_regular[1].flags.f.error_fg = 0;
-        kp->kobj_regular[1].flags.f.state_fg = -1;
+        kp->kobj_regular[1] = *op1;
+        kp->kobj_regular[0].center = p1;
+        (*(new_var = &kp))->kobj_regular[0].flags.f.error_fg = 0;
+        kp->kobj_regular[0].flags.f.state_fg = -1;
         return -1;
       }
+    }
+    else
+      if ((((p2.x <= ((Vec2 *) lbl_8055D9A8)->x) || (p2.x >= ((Vec2 *) lbl_8055D9A0)->x)) || (p2.y <= ((Vec2 *) lbl_8055D9A8)->y)) || (p2.y >= ((Vec2 *) lbl_8055D9A0)->y))
+    {
+      kp->kobj_regular[0] = *op1;
+      kp->kobj_regular[1].center = p2;
+      kp->kobj_regular[1].flags.f.error_fg = 0;
+      kp->kobj_regular[1].flags.f.state_fg = -1;
+      return -1;
     }
   }
   while ((++op1) < (&kp->kobj_sample[WPAD_DPD_MAX_OBJECTS]));
@@ -429,21 +427,22 @@ s32 select_1obj_first(void *arg0)
 
 extern f32 lbl_8055D988, lbl_8055D98C, lbl_80560BDC;
 void calc_dpd_variable(void *arg0, s8 arg1) {
-    struct Pair { f32 x, y; }; u8 *p=(u8*)arg0; struct Pair pos, delta; f32 mag,scale,t,k;
+    struct Pair { f32 x, y; }; u8 *p=(u8*)arg0; struct Pair pos, delta; f32 mag,scale,t,k,value;
     if(arg1==0){VFIELD(p,0x84)=0;return;}
     pos.x=FIELD(p,0xB4)*FIELD(p,0x3A4)+FIELD(p,0xB8)*FIELD(p,0x3A8);
     pos.y=FIELD(p,0xB8)*FIELD(p,0x3A4)-FIELD(p,0xB4)*FIELD(p,0x3A8);
-    if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;*(struct Pair *)(p+0x34)=pos;*(struct Pair *)(p+0x3C)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x44)=zero;}
+    if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;
+  struct Pair *temp;temp = (struct Pair *)(p+0x34); *temp=pos;*(struct Pair *)(p+0x3C)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x44)=zero;}
     else {delta.x=pos.x-FIELD(p,0x34);delta.y=pos.y-FIELD(p,0x38);mag=(f32)mslSqrt((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x90)){scale=1.0f;}else {scale=mag/FIELD(p,0x90);scale*=scale;scale*=scale;}scale*=FIELD(p,0x94);delta.x=FIELD(p,0x34)+scale*delta.x;delta.y=FIELD(p,0x38)+scale*delta.y;mag=(f32)mslSqrt((f64)(delta.x*delta.x+delta.y*delta.y));delta.x/=mag;delta.y/=mag;FIELD(p,0x3C)=delta.x-FIELD(p,0x34);FIELD(p,0x40)=delta.y-FIELD(p,0x38);FIELD(p,0x44)=(f32)mslSqrt((f64)(FIELD(p,0x3C)*FIELD(p,0x3C)+FIELD(p,0x40)*FIELD(p,0x40)));*(struct Pair *)(p+0x34)=delta;}
     {
-        f32 value = lbl_8055D990/FIELD(p,0x3A0);
+        value = lbl_8055D990/FIELD(p,0x3A0);
         if ((s8)VFIELD(p,0x84)==0) {
             f32 zero = 0.0f;
             FIELD(p,0x48)=value; FIELD(p,0x4C)=zero; FIELD(p,0x50)=zero;
         } else {
-            f32 zero = 0.0f; f32 diff = value-FIELD(p,0x48);
-            f32 absdiff = diff < zero ? -diff : diff;
-            f32 factor;
+            f32 zero = 0.0f; f32 diff, absdiff, factor;
+            diff = value-FIELD(p,0x48);
+            absdiff = diff < zero ? -diff : diff;
             if (absdiff >= FIELD(p,0x98)) factor = 1.0f;
             else { factor=absdiff/FIELD(p,0x98); factor*=factor; factor*=factor; }
             value=factor*FIELD(p,0x9C)*diff;
@@ -461,7 +460,8 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
         f32 my = 0.5f * (FIELD(p,0xFC) + FIELD(p,0x108));
         f32 yy = ry * mx + rx * my;
         f32 xx = (c * bx + sn * by) * mx - ((c * by) + (-sn * bx)) * my;
-        delta.x = FIELD(p,0xC4) * (FIELD(p,0xBC) - xx);
+        c = FIELD(p,0xC4);
+        delta.x = c * (FIELD(p,0xBC) - xx);
         delta.y = FIELD(p,0xC4) * (FIELD(p,0xC0) - yy);
         pos.x = -FIELD(p,0xB0)*delta.x + FIELD(p,0xAC)*delta.y;
         pos.y = -FIELD(p,0xAC)*delta.x - FIELD(p,0xB0)*delta.y;
@@ -856,7 +856,7 @@ init_samples:
 }
 #pragma pop
 extern void WPADiInit(void);
-extern s32 wudGetStatusStub(void);
+extern s32 wudGetStatusThunk(void);
 extern void KPADSetSensorHeight(void *, s32);
 extern u8 getDPDSensitivity(void);
 extern void OSRegisterVersion(const char *);
@@ -876,7 +876,7 @@ void KPADInit(void) {
     u8 *p;
     s32 i;
     WPADiInit();
-    if (wudGetStatusStub() != 3) return;
+    if (wudGetStatusThunk() != 3) return;
     p = lbl_8037C808;
     f29 = lbl_80560BD8;
     f30 = lbl_80560BE4;
