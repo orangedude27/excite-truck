@@ -759,7 +759,7 @@ s32 fn_80246AE8(void) {
 #undef gMessageStamp
 }
 #pragma pop
-char isDemoRunning(void) {
+/* Returns gDemoRunning, the flag runAttractMenu raises while the attract/demo menu runs. */ char isDemoRunning(void) {
     /* Returns gDemoRunning, the flag raised by the attract/demo (kiosk)
      * selection flow runKioskDemoSelection while it runs; callers test it to take
      * demo-specific paths. */
