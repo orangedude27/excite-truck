@@ -2991,7 +2991,7 @@ extern int gCarStateRecords;
 }
 
 /* Set the signed-byte state flag at offset 0x260D of the given object. */
-void fn_8018AE24(void *object, signed char value) {
+void setTruckStateFlag260D(void *object, signed char value) {
     *((signed char *)object + 0x260D) = value;
 }
 

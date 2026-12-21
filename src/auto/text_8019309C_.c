@@ -2319,7 +2319,7 @@ extern float __fabsf(float);
   extern int modeTimerPastIntro(void);
   extern int defaultProxer;
   extern void setTruckSteerValue(void *, float);
-  extern void fn_8018AE24(int, int);
+  extern void setTruckStateFlag260D(int, int);
   extern void fn_80136EA4(int, int);
   extern void setProxerRowActive(int, int, int);
 #pragma scheduling invalid_target
@@ -2328,7 +2328,7 @@ extern float __fabsf(float);
     setTruckBrakeValue(*(int *)((char *)controller + 0x294), 1.0f);
     setTruckSteeringField25E0(*(int *)((char *)controller + 0x294), 0.0f);
     setTruckSteerValue(*(void **)((char *)controller + 0x294), 0.0f);
-    fn_8018AE24(*(int *)((char *)controller + 0x294), 0);
+    setTruckStateFlag260D(*(int *)((char *)controller + 0x294), 0);
     fn_80136EA4(defaultProxer, *(int *)((char *)controller + 0x290));
     setProxerRowActive(defaultProxer, *(int *)((char *)controller + 0x290), 0);
 }
@@ -4084,7 +4084,7 @@ void fn_80198530(AIDriver *o)
       }
     }
   }
-  fn_8018AE24((int) o->vehicle, ((unsigned int) o->flags >> 10) & 1);
+  setTruckStateFlag260D((int) o->vehicle, ((unsigned int) o->flags >> 10) & 1);
   if (getAutomationEntryByte5F(o->carIndex) != 0)
   {
     o->vehicle->field24 = 0;
@@ -4201,7 +4201,7 @@ void fn_80198EA0(int slotIndex) {
   extern int defaultProxer;
   extern void setTruckBrakeValue(int, float);
   extern void setTruckSteeringField25E0(int, float);
-  extern void fn_8018AE24(int, int);
+  extern void setTruckStateFlag260D(int, int);
   extern void fn_80136EA4(int, int);
   extern void setProxerRowActive(int, int, int);
 /* Stub: always reports 0 (no value / unsupported) for its interface. */

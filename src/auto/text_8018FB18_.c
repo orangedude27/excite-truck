@@ -1672,14 +1672,14 @@ extern "C" void shutdownPlayerDriver(void *driverState) {
         virtual void f27();
         virtual void f28(s32);
     };
-    extern void fn_8018AE24(void *, s32);
+    extern void setTruckStateFlag260D(void *, s32);
     register int zero = 0;
     void *car;
     DriverVTable *driver;
 
     car = *(void **)((char *)driverState + 0x34);
     *(unsigned char *)((char *)car + 0x2680) = (unsigned char)zero;
-    fn_8018AE24(*(void **)((char *)driverState + 0x34), zero);
+    setTruckStateFlag260D(*(void **)((char *)driverState + 0x34), zero);
 
     car = *(void **)((char *)driverState + 0x34);
     *(unsigned char *)((char *)car + 0x260E) = (unsigned char)zero;
@@ -2037,7 +2037,7 @@ extern void fn_8018ADC4(void *, f32);
 extern void setTruckFloat25EC(void *);
 extern void setCarGearDir(void *, s32);
 extern void resetCarGearDir(void *);
-extern void fn_8018AE24(void *, s32);
+extern void setTruckStateFlag260D(void *, s32);
 extern void setCarFloat2600(void *);
 extern void fn_8018AE34(void *, f32);
 extern f32 fn_8018AE4C(void *, f32);
@@ -2414,9 +2414,9 @@ void fn_80191AB4(void *arg0) {
             temp_r3_25 = (*(void ***)((char *)(arg0) + 0x38));
             (*(s32 (**)(void **, s32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x24))((*(void ***)((char *)(arg0) + 0x38)), 0);
         }
-        fn_8018AE24((*(void **)((char *)(arg0) + 0x34)), 0);
+        setTruckStateFlag260D((*(void **)((char *)(arg0) + 0x34)), 0);
     } else {
-        fn_8018AE24((*(void **)((char *)(arg0) + 0x34)), temp_r29);
+        setTruckStateFlag260D((*(void **)((char *)(arg0) + 0x34)), temp_r29);
         var_r3 = 0;
         if ((s_optionFlags & 1) && (s_optionFlags & 8)) {
             var_r3 = 1;
