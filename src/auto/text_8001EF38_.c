@@ -182,11 +182,9 @@ s32 getAchievementSrcCoefId(s32 coefIndex) {
 
 void fillAchievementCounterValues(void *);
 
-void fillAchievementCounterValuesThunk(void *arg0) {
-#define ComputeAchievementValues fillAchievementCounterValues
-    /* Thunk: compute an achievement's progress values into the record pointed to by arg0. */
-    ComputeAchievementValues(arg0);
-#undef ComputeAchievementValues
+/* Thunk: compute an achievement counter's profile/total values into the record pointed to by `out`. */
+void fillAchievementCounterValuesThunk(void *out) {
+    fillAchievementCounterValues(out);
 }
 
 void fn_8001EFB4(void) {
