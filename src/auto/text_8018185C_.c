@@ -3583,7 +3583,7 @@ void fn_8018BF60(void) {
 
 }
 
-int fn_8018BF64(void) {
+int returnConstant_8018BF64(void) {
     /* Virtual accessor returning the fixed constant 0x44 (68). */
     return 0x44;
 }
