@@ -3031,7 +3031,7 @@ extern "C" void moveWidgetTo(void);
 /* Vtable slot 0x2C of the widget wrapper (vtable lbl_8033D480): empty default
  * handler.  Unlike the neighbouring slots 0x24/0x28/0x30 it forwards nothing to
  * the widget wrapped at +0x244. */
-extern "C" void widgetWrapperSlot2CStub(void) {
+/* Empty default for widget wrapper vtable slot 0x2C (lbl_8033D480); unlike neighbouring slots 0x24/0x28/0x30 it forwards nothing to the wrapped widget at +0x244. */ extern "C" void widgetWrapperSlot2CStub(void) {
 
 }
 
