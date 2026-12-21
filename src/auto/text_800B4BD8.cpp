@@ -932,7 +932,7 @@ extern "C" s32 getDefaultVolume(void);
 extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 sColonChar;
 
-extern "C" void fn_800A5954(void) {
+extern "C" void initResourceManager(void) {
     /* Wrapper: resourceManagerInit zeroes the 0xA2C-byte archive work buffer at resourceManagerState. */
     resourceManagerInit();
 }
@@ -12628,7 +12628,7 @@ extern "C" s32 initVfSystem(s32 arg0) {
     }
     gVfInitBusy = 1;
     if (gResMgrInitialized == 0) {
-        temp_r3 = ((s32 (*)(s32, s32))fn_800A5954)(0, 0);
+        temp_r3 = ((s32 (*)(s32, s32))initResourceManager)(0, 0);
         gResMgrInitialized = temp_r3 == 0;
         if (temp_r3 != 0) {
             gVfInitBusy = 0;

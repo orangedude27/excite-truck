@@ -932,7 +932,7 @@ extern "C" s32 getDefaultVolume(void);
 extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 sColonChar;
 
-extern "C" void fn_800A5954(void) {
+extern "C" void initResourceManager(void) {
     /* Wrapper: resourceManagerInit zeroes the 0xA2C-byte archive work buffer at resourceManagerState. */
     resourceManagerInit();
 }

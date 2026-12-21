@@ -932,7 +932,7 @@ extern "C" s32 getDefaultVolume(void);
 extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 sColonChar;
 
-extern "C" void fn_800A5954(void) {
+extern "C" void initResourceManager(void) {
     /* Wrapper: resourceManagerInit zeroes the 0xA2C-byte archive work buffer at resourceManagerState. */
     resourceManagerInit();
 }
@@ -10115,18 +10115,19 @@ var_r29_2 = (s8)*(path_ptr + temp_r6);
 if (M2C_FIELD(vfManagerBlock, s32 (**)(s8, s32, void *), 0x54)(var_r29_2, 1, (void *)path_ptr) != 0) {
 temp_r4 = frame.sp2C;
 u8 *base_ptr = (u8 *)frame.sp20;
+u32 hi = (var_r29_2 << 8) & 0xFF00;
 frame.sp2C = temp_r4 + 1;
-var_r29_2 = (u16)(((var_r29_2 << 8) & 0xFF00) + *(base_ptr + temp_r4));
+var_r29_2 = (u16)(hi + *(base_ptr + temp_r4));
 }
 var_r3_2 = 0;
 if (((u16)var_r29_2 >= 0x61) && ((u16)var_r29_2 <= 0x7A)) {
 var_r3_2 = 1;
 }
-var_r3_3 = (u16)var_r29_2;
+u32 tmp_r3 = (u16)var_r29_2;
 if (var_r3_2 != 0) {
-var_r3_3 -= 0x20;
+tmp_r3 = tmp_r3 - 0x20;
 }
-var_r31_2 = var_r3_3;
+var_r31_2 = tmp_r3;
 }
 }
 u16 r5v = VFiPFPATH_readNextChar(frame.sp10, arg2);
@@ -12600,7 +12601,7 @@ extern "C" s32 initVfSystem(s32 arg0) {
     }
     gVfInitBusy = 1;
     if (gResMgrInitialized == 0) {
-        temp_r3 = ((s32 (*)(s32, s32))fn_800A5954)(0, 0);
+        temp_r3 = ((s32 (*)(s32, s32))initResourceManager)(0, 0);
         gResMgrInitialized = temp_r3 == 0;
         if (temp_r3 != 0) {
             gVfInitBusy = 0;

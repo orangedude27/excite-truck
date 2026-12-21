@@ -883,7 +883,7 @@ extern "C" s32 getDefaultVolume(void);
 extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 sColonChar;
 
-extern "C" void fn_800A5954(void);
+extern "C" void initResourceManager(void);
 
 
 extern "C" s32 getDeviceValue(void *);
@@ -3052,7 +3052,7 @@ extern "C" s32 gResMgrInitialized;
     }
     gVfInitBusy = 1;
     if (gResMgrInitialized == 0) {
-        resStatus = ((s32 (*)(s32, s32))fn_800A5954)(0, 0);
+        resStatus = ((s32 (*)(s32, s32))initResourceManager)(0, 0);
         gResMgrInitialized = resStatus == 0;
         if (resStatus != 0) {
             gVfInitBusy = 0;
@@ -5391,10 +5391,9 @@ extern "C" s32 IPC_initHeap(void) {
 extern "C" s32 fn_800BBEA4(IosDevice *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     const char *str = sdCardMessages;
     s32 r30 = 3;
-    s32 field10;
-    s32 res;
+    s32 field10 = *(s32 *)((u8 *)arg0 + 0x10);
+    u32 res;
 
-    field10 = *(s32 *)((u8 *)arg0 + 0x10);
     if (sdLibHeap < 0) {
         res = (s32)0xC1000000;
     } else if (*(s32 *)((u8 *)arg0 + 0x24) == 0) {
@@ -8549,15 +8548,15 @@ extern "C" void fn_800C2F98(s32 *in, s32 *out, s32 *negOut) {
     value = in[4]; out[4] = value; negOut[-4] = zero;
     value = in[5]; out[5] = value; negOut[-5] = zero;
 
-    s32 sample = in[6];
+    value = in[6];
     coefficient = *k++;
-    product = (s64)sample * coefficient;
+    product = (s64)value * coefficient;
     coefficient = *k++;
-    second = (s64)sample * coefficient;
-    s32 res = (s32)(product >> 20);
-    s32 neg = (s32)(second >> 20);
-    out[6] = res;
-    negOut[-6] = neg;
+    result = (s32)(product >> 20);
+    second = coefficient * (s64)value;
+    negative = (s32)(second >> 20);
+    out[6] = result;
+    negOut[-6] = negative;
 
     value = in[7];
     coefficient = *k++;
