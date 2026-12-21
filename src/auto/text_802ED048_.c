@@ -3,7 +3,7 @@
 
 extern char lbl_805600F0[4];
 extern void fn_8000D838(void *queue);
-void fn_802ED048(void) {
+void registerStaticDtorRecord805600F0(void) {
 #define gStaticObject lbl_805600F0
     /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
     fn_8000D838(gStaticObject);
@@ -11,5 +11,5 @@ void fn_802ED048(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_802ED048_0)(void) = fn_802ED048;
+__declspec(section ".ctors") void (* const _ctor_fn_802ED048_0)(void) = registerStaticDtorRecord805600F0;
 #pragma force_active reset
