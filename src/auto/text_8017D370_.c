@@ -3,7 +3,7 @@
 
 extern char staticDtorRecord[4];
 extern void fn_8000D838(void *queue);
-void fn_8017D370(void) {
+void registerStaticDtorListRecord(void) {
 #define gStaticDtorRecord staticDtorRecord
     /* Push the static-destructor record onto the global destructor list. */
     fn_8000D838(gStaticDtorRecord);
@@ -11,5 +11,5 @@ void fn_8017D370(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8017D370_0)(void) = fn_8017D370;
+__declspec(section ".ctors") void (* const _ctor_fn_8017D370_0)(void) = registerStaticDtorListRecord;
 #pragma force_active reset
