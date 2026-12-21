@@ -491,7 +491,7 @@ void noopModelSystemStub(void) {
 }
 
 /* No-op stub. */
-void fn_801EB820(void) {
+void noopSceneContextStub2(void) {
 
 }
 
