@@ -626,7 +626,7 @@ extern "C" void Sound3D_flushMixValues(void* sound3d) {
  * (with Sound3D_unusedHookB0C and Sound3D_unusedHook) between the Sound3D mix-value flush
  * Sound3D_flushMixValues and the base Sound3D::update Sound3D_flushQueuedMix.  Calling it does
  * nothing and no decompiled code or sound vtable references it. */
-extern "C" void noopSound3DMixStub(void) {
+/* Empty entry point of the sound module: first of three adjacent no-op stubs between Sound3D_flushMixValues and Sound3D_flushQueuedMix; no decompiled code or sound vtable references it, so it does nothing. */ extern "C" void noopSound3DMixStub(void) {
 	return;
 }
 
