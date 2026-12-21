@@ -18,14 +18,6 @@ void drawVehicleParts(void *);
 void drawVehicleWheels(void *);
 void drawPlayerVehicle(void *);
 #pragma cplusplus on
-struct Unk_801EEA64Iface {
-    virtual Unk_801EEA64Iface *m8(char *);
-    virtual int mC(char *);
-    virtual int m10(char *);
-    virtual int m14(char *);
-    virtual int m18(char *);
-    virtual int m1C(char *);
-};
 /* A parsed value-file config section (chassis/resource tables from a *.val file). */
 struct ConfigSection {
     virtual ConfigSection *getSection(char *);
