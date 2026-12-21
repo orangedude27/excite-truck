@@ -44,7 +44,7 @@ struct ResManager {
     char pad98[4];
     /* 0x9C */ s32 useCount; /* live references held on this set */
     /* 0xA0 */ void *data;     /* the set's data block, freed with freePhysBlock */
-    /* 0xA4 */ s32 streamBase; /* stream start sector for this set's file (fn_8012AC98) */
+    /* 0xA4 */ s32 streamBase; /* stream start sector for this set's file (findStreamStartSector) */
     /* 0xA8 */ struct ResManager *next;
     /* 0xAC */ s32 loaded;     /* 1 while the set's data is live; destroyResourceSet clears it */
 };
@@ -548,7 +548,7 @@ extern "C" s32 getStreamStartSector(s32 parser, s32 outSize) {
 }
 #pragma pop
 
-extern "C" void fn_8012AC98(s32 parser) {
+extern "C" void findStreamStartSector(s32 parser) {
     /* Tail-call getStreamStartSector with no output-size pointer: look up and return a
      * stream's start sector from its name without also fetching the byte size. */
     getStreamStartSector(parser, 0);
@@ -691,7 +691,7 @@ extern "C" void *loadResourceNode(void *arg0, void *arg1) {
     if (handle != -1) {
         node = (u8 *)operatorNew(0xB0, (void *)lbl_8032A8E8);
         if (node != 0) {
-            var_r31 = ((s32 (*)(void *))fn_8012AC98)(fileName);
+            var_r31 = ((s32 (*)(void *))findStreamStartSector)(fileName);
             node[0xAC] = 0;
             src = (u8 *)arg1; dst = node; n = 0x20;
             goto copy1;
