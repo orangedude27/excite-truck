@@ -886,7 +886,7 @@ void copyAndAdvanceObject(void * __restrict dstParam, void * __restrict srcParam
 }
 #pragma pop
 extern f32 lbl_80561814, lbl_80561818, lbl_8056181C, lbl_80561820, lbl_80561824, lbl_80561800;
-extern void fn_801606B8(void);
+extern void noopHitParamHook(void);
 extern void *normalizeHitDirection(void *, void *);
 extern void storeVec2Pair(void *, void *, float, float, float, float);
 extern s32 s32Min(s32, s32);
@@ -937,7 +937,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
         lim = (lbl_80561818 > tmp) ? tmp : lbl_80561818;
         sp8 = arg2;
         p26 = (s32 *)((s32 **)gSortedParamIndex)[0][idx];
-        ((void (*)(void *, void *))fn_801606B8)(&sp8, *(void **)gSortedParamIndex);
+        ((void (*)(void *, void *))noopHitParamHook)(&sp8, *(void **)gSortedParamIndex);
         hp = table;
         for (j = 0; j < 64; j++) { hp->x = lim; hp->y = 0; hp++; }
         normalizeHitDirection(sp50, (void *)sp68);
@@ -1282,6 +1282,6 @@ void *normalizeHitDirection(void * __restrict dstRaw, void * __restrict srcRaw)
 }
 #pragma scheduling on
 /* Empty stub. */
-void fn_801606B8(void) {
+void noopHitParamHook(void) {
 }
 
