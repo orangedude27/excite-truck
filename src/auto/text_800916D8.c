@@ -121,7 +121,7 @@ static void USB_ERR(const char *, ...);
 extern void bta_hh_add_device_to_list(void *, s8, s16, void *, s32, s32);
 extern char lbl_80313258[];
 extern char lbl_803191B4[];
-extern char lbl_80314110[];
+extern char gkiErrStrBufSizeZero[];
 extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
@@ -1440,7 +1440,7 @@ void *GKI_getbuf(UINT16 size);
 void *GKI_getpoolbuf(UINT8 pool_id);
 
 /* GKI_exception() message strings, as offsets into the GKI strings block that
-   starts at lbl_80314110 ("getbuf: Size is zero").  See gki_buffer.c. */
+   starts at gkiErrStrBufSizeZero ("getbuf: Size is zero").  See gki_buffer.c. */
 #define GKI_STR_FREE_BUF_CORRUPTED  0x30  /* "Free - Buf Corrupted" */
 #define GKI_STR_FREEING_LINKED_BUF  0x48  /* "Freeing Linked Buf" */
 #define GKI_STR_BAD_BUF_QID         0x5C  /* "Bad Buf QId" */

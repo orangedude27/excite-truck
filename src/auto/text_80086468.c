@@ -121,7 +121,7 @@ static void USB_ERR(const char *, ...);
 extern void bta_hh_add_device_to_list(void *, s8, s16, void *, s32, s32);
 extern char lbl_80313258[];
 extern char lbl_803191B4[];
-extern char lbl_80314110[];
+extern char gkiErrStrBufSizeZero[];
 extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
@@ -3234,7 +3234,7 @@ void *GKI_getbuf(UINT16 size) {
     tGKI_COM_CB *comCb = (tGKI_COM_CB *)((UINT8 *)lbl_803946C0 + 0x54);
 
     if (size == 0) {
-        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_SIZE_ZERO, lbl_80314110);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_SIZE_ZERO, gkiErrStrBufSizeZero);
         return NULL;
     }
 
@@ -3315,7 +3315,7 @@ void *GKI_getpoolbuf(UINT8 pool_id) {
 }
 
 /* GKI_exception() message strings, as offsets into the GKI strings block that
-   starts at lbl_80314110 ("getbuf: Size is zero").  See gki_buffer.c. */
+   starts at gkiErrStrBufSizeZero ("getbuf: Size is zero").  See gki_buffer.c. */
 #define GKI_STR_FREE_BUF_CORRUPTED  0x30  /* "Free - Buf Corrupted" */
 #define GKI_STR_FREEING_LINKED_BUF  0x48  /* "Freeing Linked Buf" */
 #define GKI_STR_BAD_BUF_QID         0x5C  /* "Bad Buf QId" */
@@ -3337,7 +3337,7 @@ void *GKI_getpoolbuf(UINT8 pool_id) {
  */
 void GKI_freebuf(void *p_buf)
 {
-    char *p_err_str = lbl_80314110;   /* GKI_exception() message strings */
+    char *p_err_str = gkiErrStrBufSizeZero;   /* GKI_exception() message strings */
     BUFFER_HDR_T *p_hdr;
     UINT16 size;
     UINT8 pool_id;
@@ -3421,7 +3421,7 @@ valid_buffer:
  */
 void GKI_send_msg(UINT8 task_id, UINT8 mbox, void *msg) {
     BUFFER_HDR_T *p_hdr;
-    char *p_err_str = lbl_80314110;   /* GKI_exception() message strings */
+    char *p_err_str = gkiErrStrBufSizeZero;   /* GKI_exception() message strings */
     tGKI_COM_CB *p_cb = &gki_cb.com;
     UINT16 size;
     UINT32 *magic;
