@@ -4684,7 +4684,7 @@ extern "C" s32 alwaysReturnFalse(void) {
  * virtual slots here (zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/zoneMasterSlot48Noop/
  * fn_80144304 ...), several of them referenced by the ZoneMaster vtable
  * lbl_8032CAF0.  Calling it does nothing; it compiles to a bare 'blr'. */
-extern "C" void zoneNoopCallbackStub(void) {
+/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..fn_80144310); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub(void) {
 }
 
 /* No-op virtual stub: an empty callback slot of the ZoneMaster vtable group
