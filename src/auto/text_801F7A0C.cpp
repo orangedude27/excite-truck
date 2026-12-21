@@ -2159,7 +2159,7 @@ extern "C" u8 *getPlayerDrawListSlot(s32);
 extern "C" f32 PSVECSquareDistance(const void *, const void *);
 extern "C" void fn_801E6E9C(void *, f32);
 extern "C" s32 isAnimClipFinished(void *);
-extern "C" s32 fn_801E7698(void);
+extern "C" s32 getMaxTrackedObjects(void);
 extern "C" void fn_80203FF8(void);
 /* Once per frame the stage's distance-controlled animations -- the objects
  * fn_801FC274 built from the "objects" resource and pushed on the list
@@ -2176,7 +2176,7 @@ extern "C" void fn_80203FF8(void);
  * stopped swap as the object comes within its radius carrying the tag of the
  * load pass now in effect -- the second byte of lbl_8055EC40, which
  * fn_801FC274 stamps new objects with its first -- and each playing object
- * holds one of the slots activeAnimCount counts against the cap fn_801E7698
+ * holds one of the slots activeAnimCount counts against the cap getMaxTrackedObjects
  * returns (8).  A node with several clips picks a new one when the running
  * clip ends.  The sound entries of the other list, sStageSoundList, are then
  * switched on or off by that same tag, and the end-of-pass hook fn_80203FF8
@@ -2227,8 +2227,8 @@ extern "C" void fn_80203FF8(void);
                 break;
             case 1:
                 /* stopped and now in range: start it, while the tracked-object
-                 * cap (fn_801E7698) leaves room */
-                if (active != 0 && activeAnimCount < fn_801E7698()) {
+                 * cap (getMaxTrackedObjects) leaves room */
+                if (active != 0 && activeAnimCount < getMaxTrackedObjects()) {
                     activeAnimCount = activeAnimCount + 1;
                     *(s32 *)(node + 0x60) = statePlaying;
                     if (statePlaying != 1) {

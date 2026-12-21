@@ -575,7 +575,7 @@ s32 isAnimClipFinished(void *player) {
 
 /* RealName: GetMaxTrackedObjects — returns the cap (8) used to clamp the
  * nearby-object counter activeAnimCount in updateStageDistanceAnims. */
-int fn_801E7698(void) {
+int getMaxTrackedObjects(void) {
     return 8;
 }
 
