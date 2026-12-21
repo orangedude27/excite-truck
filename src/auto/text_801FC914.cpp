@@ -2063,8 +2063,8 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
  * tail-calls drawDronePoolGroups on the object pool held inline at +0xE08, which walks
  * the pool's groups and draws every object pointer in each of them
  * (drawDroneObject draws one object: model handle at +8, transform at +0xC). */
-extern "C" void drawDroneManager(void* manager) {
-    drawDronePoolGroups((char*)manager + 0xE08);
+/* DroneManager draw pass (vtable lbl_8033B898 slot 0x14): draws the drone pool held inline at +0xE08 via drawDronePoolGroups. */ extern "C" void drawDroneManager(void* droneManager) {
+    drawDronePoolGroups((char*)droneManager + 0xE08);
 }
 
 /* No-op DroneManager hook: retained as an empty function (its body does nothing
