@@ -10027,11 +10027,9 @@ extern "C" void shutdownHomeButtonController(void) {
     MEMDestroyExpHeap(gHomeButtonAllocatorPtr->heap);
 }
 
-/* Runs Home Button manager initialization on the singleton home-button instance. */
+/* Initialize the game's HomeButton manager singleton (tail call to homebutton::HomeButton::init on gHomeButton). */
 extern "C" void setupHomeButtonManager(void) {
-#define s_homeButtonInstance gHomeButton
-    fn_800C7998(s_homeButtonInstance);
-#undef s_homeButtonInstance
+    init__Q210homebutton10HomeButtonFv(gHomeButton);
 }
 
 extern "C" void fn_800C81F0(void*, s32);
