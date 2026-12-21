@@ -140,7 +140,7 @@ void fn_802E7744(void) {
 }
 
 /* Null manager's slot (+0x2C): do nothing. */
-void fn_802E775C(void) {
+void nullStrmBankNoop2C(void) {
 }
 
 /* Null manager's slot (+0x30): do nothing. */
