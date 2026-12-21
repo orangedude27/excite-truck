@@ -62,7 +62,7 @@ extern void initUiSubsystemMode1(void);
 extern void TrackMusic_initBuffer(void);
 
 extern void noopGameMenuInitHook(void);
-extern void fn_802789AC(void);
+extern void noopSceneCallbackInitHook(void);
 extern void menuShutdownEmptyHook(void);
 extern void initUIRenderer(void);
 extern void shutdownUIRenderer(void);
@@ -349,7 +349,7 @@ extern int fn_80028F94(char*, const char*, int);
     fn_802E9884((void*)fn_8023EEF8);
     fn_802E9880((void*)fn_8023F2C4);
     fn_802E9888((void*)fn_8023ED30);
-    fn_802789AC();
+    noopSceneCallbackInitHook();
     PumpSystemTasks();
     ClearKeyHistory();
     fn_800049C0();

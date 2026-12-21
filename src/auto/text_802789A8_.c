@@ -7,7 +7,7 @@
 
 /* No-op subsystem hook: called near the end of the main game/menu init
  * sequence (InitGameMenuSubsystems), after the scene handlers are registered. */
-void fn_802789AC(void) {}
+void noopSceneCallbackInitHook(void) {}
 
 /* No-op subsystem hook: called during the game/menu shutdown sequence
  * (ShutdownGameMenuSubsystems), between the road-sound and scene-handler teardown steps. */
