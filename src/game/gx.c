@@ -1257,7 +1257,7 @@ extern void *gxRenderStateFlags;
 #pragma dont_inline on
 /* Allocate `size` bytes from the GX dynamic-data display-list buffer by
  * forwarding to gxAllocDisplayListBuffer. Kept out-of-line so the call is a tail branch. */
-int fn_802CFFA0(int size) {
+int gxAllocDisplayListBufferThunk(int size) {
     return gxAllocDisplayListBuffer(size);
 }
 #pragma dont_inline reset

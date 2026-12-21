@@ -462,7 +462,7 @@ char isSoftWaterMapPresent(void);
 char getCrystalMode(void);
 void resetBlockPoolUsedCount(void);
 void resetRenderStatistics(void);
-int fn_802CFFA0(void);
+int gxAllocDisplayListBufferThunk(void);
 int stricmp(const char *, const char *);
 extern float lbl_80564BD0;
 void fn_802BAFF8(int, void *);
@@ -513,7 +513,7 @@ typedef struct { float x, y, z; } Vec3_802B;
     /* Initialize global state and object fields, clear a 13-entry table, and set a flag based on id/conditions. */
     gLastWmapTrisCount = 0;
     gLastGmatTrisCount = 0;
-    ((int *)materialState)[0x318 / 4] = ((int (*)(int))fn_802CFFA0)(0x24000);
+    ((int *)materialState)[0x318 / 4] = ((int (*)(int))gxAllocDisplayListBufferThunk)(0x24000);
     ((int *)materialState)[0x320 / 4] = 0x3000;
     ((int *)materialState)[0x31c / 4] = 0;
     resetRenderStatistics();
