@@ -1661,7 +1661,7 @@ char fn_801796B4(void) {
 }
 
 extern char menuHoldsGamePrevFrame;
-char getMenuHoldsGamePrevFrame(void) {
+/* Return the previous frame's snapshot of the menu-holds-game flag. */ char getMenuHoldsGamePrevFrame(void) {
     /* Return the second cached global mode flag byte (a per-frame snapshot of menuHoldsGameFlag), paired with fn_801796B4. */
     return menuHoldsGamePrevFrame;
 }
