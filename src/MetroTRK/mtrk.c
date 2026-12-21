@@ -15,6 +15,7 @@ u32 metroTrkNoopWriteHandler(void) {
 void InitMetroTRK(void) {
 }
 
+/* Reserved MetroTRK debug hook: enable debug interrupts (no-op in this build). */
 void EnableMetroTRKInterrupts(void) {
 }
 
