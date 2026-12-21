@@ -128,7 +128,7 @@ void fn_802C1F80(int allocation) {
 
 #pragma dont_inline on
 /* No-op finalizer: accepts an allocation-header pointer and intentionally does nothing (placeholder cleanup callback). */
-void fn_802C1F84(int header) {}
+void noOpFinalizer1F84(int header) {}
 
 /* No-op finalizer: accepts an allocation-header pointer (passed on by the
  * noOpFinalizerThunk2064 release callback) and intentionally does nothing. */
@@ -204,8 +204,8 @@ extern "C" void addDropModelToTreeClass(int unused, void *arg1) {
 /* Release-callback wrapper: forward to the no-op finalizer fn_802C1F80 with the pointer backed up to its enclosing allocation header (userData - 4). */
 void fn_802C2054(int userData) { fn_802C1F80(userData - 4); }
 
-/* Release-callback wrapper: forward to the no-op finalizer fn_802C1F84 with the pointer backed up to its enclosing allocation header (userData - 4). */
-void noOpFinalizerThunk205C(int userData) { fn_802C1F84(userData - 4); }
+/* Release-callback wrapper: forward to the no-op finalizer noOpFinalizer1F84 with the pointer backed up to its enclosing allocation header (userData - 4). */
+void noOpFinalizerThunk205C(int userData) { noOpFinalizer1F84(userData - 4); }
 
 /* Release-callback wrapper: forward to the no-op finalizer noOpFinalizer1F88 with the pointer backed up to its enclosing allocation header (userData - 4). */
 /* Release-callback thunk: pass the pointer backed up to its 4-byte allocation header (userData - 4) to the no-op finalizer. */ void noOpFinalizerThunk2064(int userPointer) { noOpFinalizer1F88(userPointer - 4); }
