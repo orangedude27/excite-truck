@@ -2232,9 +2232,9 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail10StrmPlayerCFQ36nw4hbm3snd6AuxBus
     OSRestoreInterrupts(irqState);
 }
 
-extern "C" s32 getStrmPlayerOutputLineFlag(void *player) {
-    /* Return this sound player's integer field at offset 0x458 (paired with setOutputLineFlagAtomic, which sets it). */
-    return *(s32 *)((u8 *)player + 0x458);
+/* Return StrmPlayer's mOutputLineFlag at +0x458 (written by setOutputLineFlagAtomic). */
+extern "C" s32 getStrmPlayerOutputLineFlag(void *strmPlayer) {
+    return *(s32 *)((u8 *)strmPlayer + 0x458);
 }
 
 extern "C" const char lbl_803268E4[];
