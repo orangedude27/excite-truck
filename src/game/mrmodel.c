@@ -1957,7 +1957,7 @@ extern void queueBoneVec3(void);
  * queues a three-float record {x, y, 1/(z*z)} in the BoneHandleAlloc arena.
  * The float arguments (f1-f3) pass straight through the branch; callers use
  * this as void *(*)(float, float, float). */
-void queueBoneVec3Thunk(void) { queueBoneVec3(); }
+/* Tail-call thunk over queueBoneVec3, which queues {x, y, 1/(z*z)} in the BoneHandleAlloc arena; float args pass straight through. */ void queueBoneVec3Thunk(void) { queueBoneVec3(); }
 
 extern void StackAlloc_queueMtx(void);
 extern void queueBoneVec3(void);
