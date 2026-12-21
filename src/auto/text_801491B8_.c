@@ -3586,7 +3586,7 @@ void fn_80150BDC(void *arg0) {
 }
 #pragma cplusplus reset
 /* No-op handler in this message-dispatch group (reached through the handler table): does nothing. */
-void noopMessageHandlerStub(void) {
+/* Empty no-op callback in the betamasterVTable stub run before isRacerStillRacing; runs only via its pointer-table entry. */ void noopMessageHandlerStub(void) {
 
 }
 
