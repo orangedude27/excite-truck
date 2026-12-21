@@ -150,8 +150,8 @@ void spawnMiscEffectSecondary(int source, int target) {
     emitEffectEntryFullSpread(*(int *)sMiscSmokeMgr, emitter, param);
 }
 
-/* No-op physics helper: called with an object and an output vector pointer, would
-   extract a position/vector into the caller's floats but does nothing in this build. */
+/* Empty hook the explosion-sequence handler (fn_8028BA44) calls with the effect
+   object, an output vector and the object's scale value; no-op in this build. */
 void noopExplosionVectorHook(void) {}
 
 extern float readFrameTime(void);
