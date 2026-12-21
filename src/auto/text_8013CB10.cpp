@@ -555,7 +555,6 @@ extern "C" s32 getEntryInfoValue(s32);
     return getGameFlowState() == 2;
 }
 
-#define GAME_TIME sCurrentGameTime  /* .sbss: current game time in seconds, advanced every frame */
 #pragma dont_inline on
 extern "C" f32 getCurrentGameTime(void) {
     /* Current game time in seconds played, advanced every frame. */
