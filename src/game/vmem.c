@@ -127,13 +127,13 @@ extern "C" void VirtualMemory_forward(void *vmem) {
 }
 
 /* Empty stub: vtable slot 0x14 of the VirtualMemory object (VirtualMemory_vtable),
-   paired with the slot-0x18 stub fn_802E4D70. Does nothing. */
+   paired with the slot-0x18 stub VirtualMemory_slot18Noop. Does nothing. */
 void virtualMemorySlot14Stub(void) {
 }
 
 /* Empty stub: vtable slot 0x18 of the VirtualMemory object (VirtualMemory_vtable),
    paired with the slot-0x14 stub virtualMemorySlot14Stub. */
-void fn_802E4D70(void) {
+void VirtualMemory_slot18Noop(void) {
 }
 
 /* VirtualMemory vmethod (vtable slot 0x1C): a boolean query that always answers yes (true); no object state is consulted. */ int VirtualMemory_returnsTrue(void) {
