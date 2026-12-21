@@ -1,11 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055E180[4];
+extern char gUnitCleanupRecord[4];
 extern void fn_8000D838(void *queue);
-/* Register the static cleanup record lbl_8055E180 on the global static-destructor chain. */
+/* Register the static cleanup record gUnitCleanupRecord on the global static-destructor chain. */
 void registerUnitCleanupRecord(void) {
-    fn_8000D838(lbl_8055E180);
+    fn_8000D838(gUnitCleanupRecord);
 }
 
 #pragma force_active on
