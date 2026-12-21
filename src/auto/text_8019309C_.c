@@ -5,7 +5,7 @@
 
                       extern void fn_801958D8();
 extern void resetTruckCountdown(void *);
-extern void fn_801961F8(void);
+extern void noopDriverMessageHook(void);
 extern void fn_80195B28(void *, float);
 extern void noopOffroadHook(void);
 extern void initLateralDirectionScaleChecked(void *);
@@ -1883,7 +1883,7 @@ void fn_801958D8(void *arg0) {
 
     vehicle = *(void **)(driver + 0x294);
     if (!((float)__fabs((double)*(float *)((char *)vehicle + 0x2690)) <= *(float *)s_floatEpsilon))
-        ((void (*)(void *, const char *))fn_801961F8)(arg0, lbl_803332F8);
+        ((void (*)(void *, const char *))noopDriverMessageHook)(arg0, lbl_803332F8);
 
     fn_80195B28(arg0, gLevelMin);
     speedDelta = *(float *)(driver + 0x26C) - *(float *)(driver + 0x1F4);
@@ -2223,7 +2223,7 @@ void fn_80195F6C(void *arg0, void *arg1)
 
 #pragma cplusplus reset
 
-void fn_801961F8(void) {
+void noopDriverMessageHook(void) {
     /* Empty stub (no operation). */
 }
 
@@ -2347,7 +2347,7 @@ void fn_8019639C(void) {
     void *vehicle;
     float speed;
     float distanceThisFrame;
-    ((void (*)(void *, int))fn_801961F8)(driver, 0);
+    ((void (*)(void *, int))noopDriverMessageHook)(driver, 0);
     vehicle = *(void **)((char *)driver + 0x294);
     speed = *(float *)((char *)vehicle + 0x25D4);
     distanceThisFrame = sSecondsPerFrame * speed;
