@@ -29,7 +29,7 @@ void* fn_8020A69C(void) {
 
 extern f32 gMusicVolumeSetting;
 /* Set the global music playback volume (the "Music" setting), read back by getMusicVolumeSetting. */
-void setMusicVolumeSetting(f32 volume) {
+/* Set the global music playback volume (the "Music" setting), read back by getMusicVolumeSetting. */ void setMusicVolumeSetting(f32 volume) {
     gMusicVolumeSetting = volume;
 }
 
