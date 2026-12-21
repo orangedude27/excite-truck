@@ -3,7 +3,7 @@
 
 extern char lbl_8055E6B8[4];
 extern void fn_8000D838(void *queue);
-void registerStaticDtorRecord55E6B8(void) {
+/* Register the static-destructor record lbl_8055E6B8 on the global destructor list (via registerStaticDtorRecord, fn_8000D838). */ void registerStaticDtorRecord55E6B8(void) {
 #define gStaticDtorRecord lbl_8055E6B8
     /* Push the static-destructor record onto the global destructor list. */
     fn_8000D838(gStaticDtorRecord);
