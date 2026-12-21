@@ -228,7 +228,7 @@ extern unsigned char creditsItemList[];
     extern char lbl_8055C45C[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
     extern void *operatorNew(unsigned int, void *);
     extern void initCreditsFiretextItem(void *), initCreditsExtraDelayItem(void *), constructCreditsObject(void *);
-    extern void fillFiretextCreditsItem(void *, int, char *, float), fn_8026557C(void *, float), fn_80265610(void *, float);
+    extern void fillFiretextCreditsItem(void *, int, char *, float), setCreditsExtraDelay(void *, float), fn_80265610(void *, float);
     char *strings=lbl_80346338;
     char *type;
     PropertyReader802640C4 *props = (PropertyReader802640C4 *)entry;
@@ -259,7 +259,7 @@ extern unsigned char creditsItemList[];
         delayItem=operatorNew(0x20,strings+0x114);
         if(delayItem) delayItem=((void *(*)(void *))initCreditsExtraDelayItem)(delayItem);
         timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
-        fn_8026557C(delayItem,timer);
+        setCreditsExtraDelay(delayItem,timer);
         ADD_CREDITS_ITEM(delayItem);
         *(int *)item=0;
         assignCreditsItemType(item,5);
@@ -1045,7 +1045,7 @@ void initCreditsExtraDelayItem(void *obj) {
     item->field1C = value;
 }
 
-void fn_8026557C(void *arg0, float extraDelay) {
+void setCreditsExtraDelay(void *arg0, float extraDelay) {
     /* ExtraDelay credits item: store the delay time into the float field at +0x18. */
     ((ExtraDelayItem *)arg0)->delay = extraDelay;
 }
