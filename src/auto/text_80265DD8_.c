@@ -2657,7 +2657,7 @@ extern float lbl_80563CBC, lbl_80563C2C, lbl_80563C20, sCurrentGameTime;
 }
 #pragma pop
     extern void computeCameraTransformForMode(int, unsigned int, int *, float *);
-void fn_8026A49C(int index, unsigned int selector, int *outMatrix, float *outScalar) {
+void computeCameraTransformForModeThunk(int index, unsigned int selector, int *outMatrix, float *outScalar) {
     /* Tail-call the shared routine that copies record `index` from the transform
        table, applies the `selector` operation, and returns a 3x4 matrix + scalar. */
     computeCameraTransformForMode(index, selector, outMatrix, outScalar);

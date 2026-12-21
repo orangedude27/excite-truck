@@ -41,7 +41,7 @@ extern float PSVECSquareDistance(void *, void *), fabsf(float);
 extern float negativeOneF, lbl_80564058, lbl_8056405C;
 extern char lbl_80347384[];
 extern float getCameraBlendFactor(int);
-extern void fn_8026A49C(int, int, float *, float *);
+extern void computeCameraTransformForModeThunk(int, int, float *, float *);
 extern void fn_8012F57C(float *, float *, float *, float);
 extern void Abend_Log(const char *, ...);
 #pragma push
@@ -203,7 +203,7 @@ void setupCameraBlendRecord(void *arg0, void *arg1, float arg2, float arg3, floa
 extern float negativeOneF, lbl_80564058, lbl_8056405C;
 extern char lbl_80347384[];
 extern float getCameraBlendFactor(int);
-extern void fn_8026A49C(int, int, float *, float *);
+extern void computeCameraTransformForModeThunk(int, int, float *, float *);
 extern void fn_8012F57C(float *, float *, float *, float);
 extern void Abend_Log(const char *, ...);
 #pragma push
@@ -252,7 +252,7 @@ float __repair_phase___repair_phase_inv;
   if ((*((int *) (&cameraBlendRecords[off + 0x4C]))) != 0x22)
   {
     float (*m)[3];
-    fn_8026A49C(arg2, *((int *) (&cameraBlendRecords[off + 0x4C])), (float *) mat, &scalar);
+    computeCameraTransformForModeThunk(arg2, *((int *) (&cameraBlendRecords[off + 0x4C])), (float *) mat, &scalar);
     m = mat;
     trace = (m[0][0] + m[1][1]) + m[2][2];
     if (trace > lbl_80564048)
