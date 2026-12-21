@@ -111,7 +111,7 @@ void appendSampleVector(void *, f32 *);
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898, lbl_805648AC, lbl_805648B0;
 extern void getWindVector(f32 *);
-extern float fn_802C9A50(void);
+extern float getDisplayAspectScale(void);
 static inline void Mtx33MultVec_802A6470(const f32 *m, const f32 *src, f32 *dst) {
     if (src == dst) {
         f32 x = src[2] * m[2] + (src[0] * m[0] + src[1] * m[1]);
@@ -1131,7 +1131,7 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     V3 *out;
     int i;
 
-    d = fn_802C9A50();
+    d = getDisplayAspectScale();
     ratioY = *(f32 *)((u8 *)arg0 + 0x20);
     ratioX = ratioY / d;
     scale = ((f32 (*)(void))getWeatherDeltaTime)();
@@ -1221,7 +1221,7 @@ void appendParticlePoint(void *arg0, f32 *arg1) {
     }
 }
 
-extern float fn_802C9A50(void);
+extern float getDisplayAspectScale(void);
 extern void appendParticlePoint(void *, float *);
 extern double __fabs(double);
 extern float lbl_80564850, lbl_80564858, lbl_8056485C;
@@ -1246,7 +1246,7 @@ void fn_802A6838(void *arg0) {
     double absX;
     double absY;
 
-    divisor = fn_802C9A50();
+    divisor = getDisplayAspectScale();
     dt = *(float *)(p + 0x20);
     speed = dt / divisor;
     scale = lbl_80564850;
@@ -1506,7 +1506,7 @@ void fn_802A6E34(void *arg0) {
 }
 #pragma pop
 extern f32 getWeatherDeltaTime(void);
-extern f32 fn_802C9A50(void);
+extern f32 getDisplayAspectScale(void);
 extern f32 lbl_805648B0;
 extern f32 lbl_805648C0;
 #pragma scheduling invalid_target
@@ -1527,7 +1527,7 @@ void fn_802A6F70(void *arg0, void *arg1) {
     s32 offset;
     s32 count;
     f32 temp;
-    divisor = fn_802C9A50();
+    divisor = getDisplayAspectScale();
     dt = *(f32 *)((u8 *)arg0 + 0x14);
     speed = dt / divisor;
     scale = lbl_805648C0 * getWeatherDeltaTime();
@@ -1597,7 +1597,7 @@ check:
 }
 
 extern f32 lbl_80564850, lbl_80564858, lbl_8056485C, lbl_805648C4;
-f32 fn_802C9A50(void);
+f32 getDisplayAspectScale(void);
 void appendSampleVector(void *, f32 *);
 #pragma scheduling invalid_target
 void fn_802A71C4(void *arg0)
@@ -1625,7 +1625,7 @@ void fn_802A71C4(void *arg0)
   f32 end;
   f32 newx;
   f32 temp;
-  divisor = fn_802C9A50();
+  divisor = getDisplayAspectScale();
   dt = *((volatile f32 *) (p + 0x14));
   threshold = *((volatile f32 *) (p + 0x34));
   speed = dt / divisor;

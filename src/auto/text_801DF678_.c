@@ -132,8 +132,8 @@ extern "C" void fn_801DF6FC(void) {
             for (j = 0; (entry = (VEntry *)list->getEntry(j)) != 0; j++) {
                 p = entry->getType();
                 if (stricmp(p, "score") == 0) {
-                    char *q;
                     char *p_a1;
+                    char *q;
                     keep = entry->getFloat("score");
                     p_a1 = entry->getStr("name");
                     f = entry->getFloat("damage_thresh");
@@ -451,7 +451,7 @@ extern int isArenaSlotAvailable(int);
 extern int isPhysicsReady(void);
 extern int isSubTaskChallengeOver(void);
 extern float getGameTimeSeconds(void);
-extern float fn_802C9A50(void);
+extern float getDisplayAspectScale(void);
 extern void drawPaneQuad(void *);
 #pragma push
 #pragma processor 750
@@ -503,7 +503,7 @@ extern "C" void drawWhiteoutFlash(void) {
             opacity = (opacity < fade) ? opacity : fade;
             opacity = (opacity > WO_MIN_ALPHA) ? opacity : WO_MIN_ALPHA;
             *(int *)((char *)whiteoutPane + 0x18) = ((int)(opacity * WO_ALPHA_SCALE + WO_MIN_ALPHA) << 24) | 0xFFFFFF;
-            temp = fn_802C9A50();
+            temp = getDisplayAspectScale();
             *(float *)((char *)whiteoutPane + 0x10) = (float)WO_REF_WIDTH / temp;
             drawPaneQuad(whiteoutPane);
         }

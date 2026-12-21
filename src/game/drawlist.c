@@ -1206,7 +1206,7 @@ void fn_802C9A4C(void) {
 }
 
 /* Get the horizontal display/UI scale factor (1.0 normal, 0.75 widescreen/letterbox). */
-float fn_802C9A50(void) { return sDisplayAspectScale; }
+float getDisplayAspectScale(void) { return sDisplayAspectScale; }
 
 #pragma dont_inline off
 char isWidescreenMode(void) {

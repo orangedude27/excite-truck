@@ -940,7 +940,7 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
     extern void getUiCameraView(s32, void *);
     extern void buildUiViewFromVehicle(void *, int, int);
     extern void DrawList_getViewParams(void *, void *, void *, void *);
-    extern float fn_802C9A50();
+    extern float getDisplayAspectScale();
     extern float lbl_80563A04, lbl_80563A14, lbl_80563A18, lbl_80563A28, lbl_80563A40, lbl_80563A44, lbl_80563A48, lbl_80563A4C;
     u8 *arg0 = (u8 *)arg0v;
     u8 sp98[0x78];
@@ -965,7 +965,7 @@ void fn_80254938(void *arg0v, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0,
         var_f29 = lbl_80563A04;
         var_f26 = M2C_FIELD(arg0, f32 *, 0xEC);
         var_f25 = var_f29;
-        temp_r6 = (s32)(f32)ceil((f32)arg3 / fn_802C9A50());
+        temp_r6 = (s32)(f32)ceil((f32)arg3 / getDisplayAspectScale());
         temp_f28 = lbl_80563A18 * (f32)arg4;
         temp_f3 = (f32)(arg1 - (((s32)(((unsigned int)(temp_r6 - arg3) >> 0x1FU) + (temp_r6 - arg3))) >> 1));
         temp_f23 = (f32)arg2 + temp_f28;
