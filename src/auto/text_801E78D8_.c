@@ -242,7 +242,7 @@ void beginRaceScene(long sceneData) {
     extern void mrModelClearNameOverrides(void);
     extern void releaseTrackGrf(void);
     extern void teardownTransientWorldSystems(void);
-    extern void fn_8000D7F4(void *);
+    extern void noopStartupHookSecond(void *);
     extern void fn_80136768(void);
     extern void shutdownPhysicsModule(void);
     extern void releaseDifficultyInfo(void);
@@ -314,7 +314,7 @@ void beginRaceScene(long sceneData) {
     releaseTrackGrf();
     teardownTransientWorldSystems();
     if ((unsigned char)gSceneOwnedElsewhere == 0) {
-        fn_8000D7F4(sceneData);
+        noopStartupHookSecond(sceneData);
     }
     fn_80136768();
     updateProgressMessage(strings + MSG_PHYSICS_END_AGAIN, PROGRESS_STEP);

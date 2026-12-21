@@ -9,7 +9,7 @@ void fn_8000D7F0(void) {
 }
 
 /* No-op startup hook, second of the run. */
-void fn_8000D7F4(void) {
+void noopStartupHookSecond(void) {
 }
 
 /* No-op startup hook, third of the run. */
