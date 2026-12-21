@@ -1189,7 +1189,7 @@ extern char lbl_80558BC4;
   }
 
 }
-extern s32 fn_80144F34(void *, s32, void *);
+extern s32 queryGroupCount(void *, s32, void *);
 extern f32 getLayoutRegionWidth(void *);
 extern f32 getLayoutRegionTop(void *);
 extern void drawPictureScaled(void *, s32, s32, f32, f32, f32, f32, f32);
@@ -1202,7 +1202,7 @@ extern f32 lbl_80560360, lbl_805603A0;
  * sprite (entry 3 of the sprite group at arg0+0x3C, drawn by drawPictureScaled) placed at
  * the current entry's position -- getLayoutRegionWidth/getLayoutRegionTop of the float table indexed
  * by the entry number at state+0x1C, moved back by 60 (lbl_805603D4) and 314
- * (lbl_805603D8). Over it go the two values fn_80144F34 reports for rows 0 and 1 of
+ * (lbl_805603D8). Over it go the two values queryGroupCount reports for rows 0 and 1 of
  * the record picked by the id at state+0x24, drawn as "%d" text (0.94 scale) 22.5
  * pixels apart; readCountAndBestFlag also writes a range-check flag for each row into
  * row0Ok/row1Ok, which nothing here reads. */
@@ -1213,8 +1213,8 @@ void drawCountsHud(void *overlay) {
     f32 y;
     s32 count0;
     s32 count1;
-    count0 = fn_80144F34(*(void **)((u8 *)sRaceState + 0x24), 0, &row0Ok);
-    count1 = fn_80144F34(*(void **)((u8 *)sRaceState + 0x24), 1, &row1Ok);
+    count0 = queryGroupCount(*(void **)((u8 *)sRaceState + 0x24), 0, &row0Ok);
+    count1 = queryGroupCount(*(void **)((u8 *)sRaceState + 0x24), 1, &row1Ok);
     x = getLayoutRegionWidth(*(void **)((u8 *)sRaceState + 0x1C)) - lbl_805603D4;
     y = getLayoutRegionTop(*(void **)((u8 *)sRaceState + 0x1C)) - lbl_805603D8;
     drawPictureScaled(*(void **)((u8 *)overlay + 0x3C), 3, -1, x, y, lbl_80560360, lbl_805603D4, lbl_805603DC);
