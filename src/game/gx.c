@@ -1262,7 +1262,7 @@ int fn_802CFFA0(int size) {
 }
 #pragma dont_inline reset
 
-void setRequestedBlendMode(unsigned short blendMode) {
+/* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor); gxApplyRequestedBlendMode compares it with the applied copy gAppliedBlendMode to rebuild the pipeline when they differ. */ void setRequestedBlendMode(unsigned short blendMode) {
     /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
        The pipeline rebuild (gxApplyRequestedBlendMode) compares this with the applied copy gAppliedBlendMode. */
     gRequestedBlendMode = blendMode;
