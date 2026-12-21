@@ -118,7 +118,7 @@ extern float gParticleFrameTime;
 extern unsigned char gAllowParticleAdds;
 extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
-extern void fn_8028F5A4(void);
+extern void noopEmitterCacheResetHook(void);
 extern void resetEffectTableCacheCount(void *);
 extern void resetEmitterListCount(void *);
 extern void regroupEmittersByTexture(int *);
@@ -228,7 +228,7 @@ void initEffectEmitterLists(void) {
 #pragma pop
 void resetEmitterListCaches(void) {
     char* base = (char*)&gPrimaryEmitterList;
-    fn_8028F5A4();
+    noopEmitterCacheResetHook();
     resetEffectTableCacheCount(base + 0x208);
     resetEmitterListCount(base + 0x104);
     resetEmitterListCount(base);
@@ -966,7 +966,7 @@ extern char lbl_80348F9C[];
 #pragma pop
 /* Empty stub called at the start of the effect subsystem's list/cache reset
  * (resetEmitterListCaches); there is nothing for it to clear, so it does nothing. */
-void fn_8028F5A4(void) {
+void noopEmitterCacheResetHook(void) {
 }
 
 extern void fn_802916E4(void);
@@ -2129,7 +2129,7 @@ extern float gParticleFrameTime;
 extern unsigned char gAllowParticleAdds;
 extern int gPrimaryEmitterList;
 extern void advanceEmitterPlayback(int, float);
-extern void fn_8028F5A4(void);
+extern void noopEmitterCacheResetHook(void);
 extern void regroupEmittersByTexture();
 extern int gCurrentEmitter;
 extern unsigned char gEmitterCommitPending;
