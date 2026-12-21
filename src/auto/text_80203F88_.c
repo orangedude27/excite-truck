@@ -164,7 +164,7 @@ void noopTerrainDebugViewerOpen(f32 *corner0, f32 *corner1, f32 farGridX) {
  * sampled cell of the brush area has been reported to drawDebugWorldPoint(), so this is
  * where the overlay would be flushed to the screen -- and, like the other two
  * hooks of that pass, it draws nothing in this build. */
-void noopTerrainDebugViewerClose(void) {
+/* Closes the tedash.val debug viewer's mode-5 world overlay after one brush pass; draws nothing in this build. */ void noopTerrainDebugViewerClose(void) {
 
 }
 
