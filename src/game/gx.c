@@ -1750,7 +1750,7 @@ void gxApplyCullMode(int cullMode) {
 /* No-op GX draw callback (compiles to a bare return).  fn_802D09E8 calls it with
    a texture id, a tile's x/y offset and the frame/tile extents while stepping
    through movie tiles; the arguments are unused. */
-void fn_802D0910(int tex, int x, int y, int width, int height, int tileSize) {
+void tileCaptureNoopDraw(int tex, int x, int y, int width, int height, int tileSize) {
 }
 
 #pragma use_lmw_stmw on
@@ -1816,7 +1816,7 @@ void fn_802D09E8(void) {
             rem = (long)tileCaptureIndex % gTileGridWidth;
             div = (long)tileCaptureIndex / gTileGridWidth;
             Abend_Log(base + 0x458, (char *)(tileCaptureIndex + 1));
-            ((void (*)(int,int,int,int,int,int))fn_802D0910)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div,
+            ((void (*)(int,int,int,int,int,int))tileCaptureNoopDraw)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div,
                         gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight,
                         gXfbBlock[2]);
             tileCaptureIndex++;
