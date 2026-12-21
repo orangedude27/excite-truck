@@ -198,7 +198,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
             *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, lbl_8033924C);
         }
         for (i = 0; i < count; i++) {
-            (*(char ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = stack[i];
+            (*(void ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = stack[i];
         }
     }
     return result;
@@ -343,7 +343,7 @@ void *pathmanDestroy(void *instance, int freeFlag) {
     return instance;
 }
 #pragma scheduling on
-void fn_801DAEF4(void) {
+void noopPathmanStub(void) {
     /* Empty stub (returns immediately). */
 }
 
@@ -454,7 +454,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
             if ((matchAll != 0 || strcmp(entry, key) == 0) &&
                 ((int (*)(int, void *))catalogSelectEntry)(*(int *)(entry + 0x28), text) != 0) {
                 seekPathCursor(*(int *)(entry + 0x28), f32Zero2);
-                *(unsigned char *)(entry + 0x18) = (unsigned char)one;
+                entry[0x18] = (char)one;
                 found = 1;
                 *(float *)(entry + 0x1C) = value;
             }
