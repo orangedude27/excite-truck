@@ -2991,9 +2991,10 @@ extern int gCarStateRecords;
     *(int *)((unsigned char *)(gCarStateRecords + *(int *)((unsigned char *)object + 0x1EC) * 0x9C) + 8) = -10;
 }
 
-/* Set the signed-byte state flag at offset 0x260D of the given object. */
-void setTruckStateFlag260D(void *object, signed char value) {
-    *((signed char *)object + 0x260D) = value;
+/* Set the truck's state byte at +0x260D, beside the mirror flag at +0x260C;
+ * shutdownPlayerDriver clears it (with 0x2680/0x260E/0x260C) when a driver quits. */
+void setTruckStateFlag260D(void *truck, signed char value) {
+    *((signed char *)truck + 0x260D) = value;
 }
 
 /* Store a float tuning value at +0x2600 of the car object (field next to +0x2604). */
