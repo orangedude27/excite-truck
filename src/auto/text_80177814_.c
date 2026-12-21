@@ -970,11 +970,11 @@ extern void *gSessionOwner;
     return gSessionOwner;
 }
 
-extern void *activeRacerCount;
-/* Return the cached global count in activeRacerCount, mirrored from raceCarCount
+extern void *gActiveRacerCount;
+/* Return the cached global count in gActiveRacerCount, mirrored from raceCarCount
  * into field +0x394 of the session state (e.g. the relevant lobby/version count). */
 void* getActiveRacerCount(void) {
-    return activeRacerCount;
+    return gActiveRacerCount;
 }
 
 #pragma use_lmw_stmw off
@@ -1241,7 +1241,7 @@ void fn_80178DD4(int arg0)
     value = version;
   }
   raceCarCount = value;
-  activeRacerCount = (void *) value;
+  gActiveRacerCount = (void *) value;
   Camera_Init();
   gameStateBlock = taggedMemAlloc(table + 0x23C, physicsDebugStreamOffset + 0x2EE8);
   fn_801AD5EC();
@@ -1760,7 +1760,7 @@ extern void copyLengthPrefixedVector(void *, void *);
  * and two length-prefixed vectors; return the buffer. */
 extern "C" void *updateRaceStateBuffer(void) {
     extern int raceCarCount;
-    extern void *activeRacerCount;
+    extern void *gActiveRacerCount;
     extern float animLerpFraction;
     extern float animLerpBase;
     extern float sCurrentGameTime;
@@ -1807,14 +1807,14 @@ extern "C" void *updateRaceStateBuffer(void) {
     if (isReplayModeActive() == 0 || ((int (*)(int))isSpecialGameMode)(getCameraMode(0)) != 0 || isReplayMode() != 0) {
         race->count394 = 1;
     }
-    activeRacerCount = (void *)race->count394;
+    gActiveRacerCount = (void *)race->count394;
     for (idx = 0; idx < raceCarCount; idx++) {
         CarSlot *car = &race->cars[idx];
         fn_802678E8(car, idx);
         car->f70 = s_carEventInit[idx][0];
         car->f6c = s_carEventInit[idx][1];
     }
-    setSoundManagerFlag8C((int)activeRacerCount);
+    setSoundManagerFlag8C((int)gActiveRacerCount);
     {
         float fracScale;
         float fracBase;
