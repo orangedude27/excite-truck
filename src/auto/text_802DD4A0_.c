@@ -141,7 +141,7 @@ void initSplitScreenRegions(int numRegions) {
     *(float *)((char *)splitRegionTable + (index * 0x24) + 0x20) = value;
 }
 
-void splitRegionNoop(void) {
+/* Empty no-op in the split-screen view-region/texture-copy cache group (compiles to a bare blr); reached through splitScreenNoop, so caller arguments are ignored. */ void splitRegionNoop(void) {
     /* Empty no-op in the split-screen view-region / texture-copy cache group,
        sitting between setSplitRegionCopyValue (cache write) and fn_802DD754.  When reached
        through the splitScreenNoop tail-call wrapper the caller's arguments are
@@ -194,10 +194,9 @@ void fn_802DD754(void)
       *((unsigned char *) (((char *) texObj) + 0x4D)) = one;
       GXLoadTexObj(cachedBlurTexture, 0);
       entry = splitRegionTable;
-      for (j = 0; j < (*((int *) (((char *) splitRegionTable) + 0x90))); j++)
+      for (j = 0; j < (*((int *) (((char *) base) + 0x90))); j++, entry += 9)
       {
         ((void (*)(void *, int, float, float)) fn_802DD898)(entry, new_var, (float) (one << i), lbl_80565094);
-        entry += 9;
       }
 
     }
