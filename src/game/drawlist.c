@@ -1309,7 +1309,6 @@ extern void *lbl_8055FC68;
 }
 
 extern void *lbl_8055FC60;
-/* Get the current viewport's top-left y coordinate (lbl_8055FC60). */
 /* Return the current viewport's top-left y coordinate. */ void* getViewportY(void) {
     return lbl_8055FC60;
 }
