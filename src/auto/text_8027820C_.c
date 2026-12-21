@@ -124,7 +124,7 @@ void endCscriptMovieRecording(void) {
 #pragma scheduling on
 /* Returns cscriptRecording (sRecording): nonzero while replay keyframes are being
  * captured. */
-char isCscriptRecordingActive(void) {
+/* Returns the cscript recording flag: nonzero while replay keyframes are being captured. */ char isCscriptRecordingActive(void) {
     return cscriptRecording;
 }
 
