@@ -145,7 +145,7 @@ extern void *sTrackSolName[];
     primaryCollisionGroup = loadSolbResource(&sTrackSolName[0]);
 }
 
-void fn_801E21B4(void *collisionGroup) {
+void setSecondaryCollisionGroup(void *collisionGroup) {
     /* Cache `collisionGroup` as the active secondary collision group, paired
      * with the primary group cached by initTrackCollisionGroup. */
     #define gSecondaryCollisionGroup secondaryCollisionGroup

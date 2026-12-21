@@ -1386,11 +1386,11 @@ extern "C" void destroyAllManagers(void);
     destroyAllManagers();
 }
 #pragma cplusplus off
-/* Tail-call thunk for external callers of fn_801E21B4, which caches its
+/* Tail-call thunk for external callers of setSecondaryCollisionGroup, which caches its
  * argument as the active secondary collision group (the primary one is cached
  * by initTrackCollisionGroup): the pointer passes straight through the branch. */
 void fn_801792F4(void) {
-    fn_801E21B4();
+    setSecondaryCollisionGroup();
 }
 
 extern void *currentModeObject;
