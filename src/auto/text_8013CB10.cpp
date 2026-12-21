@@ -2878,7 +2878,7 @@ done4:;}
  * game/menu shutdown sequence (ShutdownGameMenuSubsystems) right after raceResultsTeardownStub.  The body
  * is empty -- the zone system is really torn down elsewhere -- so this compiles
  * to a bare 'blr'. */
-extern "C" void zoneMasterTeardownStub(void) {
+/* Empty zone-system teardown stub; the zone system is really torn down elsewhere. */ extern "C" void zoneMasterTeardownStub(void) {
 
 }
 
