@@ -560,7 +560,7 @@ void MemRingInit(void *ring, s32 baseAddr, s32 sizeBytes) {
 }
 #pragma pop
 /* No-op stub that always returns 0 (used as a dummy allocator callback that reports failure). */
-s32 fn_801288A4(void) {
+s32 stubFindBlockNull(void) {
     return 0;
 }
 
@@ -604,7 +604,7 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     s32 peak;
     s32 cur;
     arg1 = ((s32 (*)(s32, s32))alignUp)(arg1, 0x40);
-    found = ((void *(*)(void *, s32))fn_801288A4)(arg0, arg1);
+    found = ((void *(*)(void *, s32))stubFindBlockNull)(arg0, arg1);
     if (found != NULL) {
         sprintf((char *)found + 4, lbl_8032A1F8, arg2, arg1);
         *((u8 *)found + 0x24) = 1;
