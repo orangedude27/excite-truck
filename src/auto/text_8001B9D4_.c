@@ -690,7 +690,7 @@ void statLockHookMiddle(void) {
     __builtin_unreachable();
 }
 
-void statLockHook(void) {
+/* Top of the statistics lock-hook chain: forwards to statLockHookMiddle (locking is compiled out of this build). */ void statLockHook(void) {
     /* Top of the statistics lock-hook chain: forwards down to statLockHookMiddle,
      * which reaches the no-op base hook; locking is compiled out of this build. */
     statLockHookMiddle();
