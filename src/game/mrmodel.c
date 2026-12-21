@@ -177,7 +177,7 @@ void MRModel_LinkDisplayEntry(void *group, void *displayNode, int xform, int cal
 void *MRModel_GetDetailLevelRecord(int level) { return (void *)(gModelDetailLevelTable + (level - 1) * 8); }
 
 /* Return bits 8-15 (the second byte) of the given value as an unsigned byte. */
-unsigned char getDetailLevel(unsigned int value) { return (unsigned char)(value >> 8); }
+/* Return the detail level packed in bits 8-15 (the second byte) of a display entry's level field. */ unsigned char getDetailLevel(unsigned int value) { return (unsigned char)(value >> 8); }
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
