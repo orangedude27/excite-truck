@@ -1222,7 +1222,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
 #pragma dont_inline on
 /* Release a model resource, with MRModel_ReleaseCallback called when its reference count reaches zero. */
 /* Release a model resource via the refcounted resource manager, invoking MRModel_ReleaseCallback when the count reaches zero. */ int MRModel_ReleaseResource(int resource) {
-    return fn_8012C4E4((void *)resource, (void *)MRModel_ReleaseCallback, resource);
+    return releaseResourceEntry((void *)resource, (void *)MRModel_ReleaseCallback, resource);
 }
 #pragma dont_inline reset
 
@@ -2326,5 +2326,5 @@ extern void fn_802DB2B8(void);
 void fn_802C8234(float amplitude) { fn_802DB2B8(); }
 
 extern int groupDrawMask;
-extern int fn_8012C4E4(void *, void *, int);
+extern int releaseResourceEntry(void *, void *, int);
 

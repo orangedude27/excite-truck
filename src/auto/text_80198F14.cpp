@@ -154,7 +154,7 @@ extern "C" void fn_8019F3D0(void);
 extern "C" void dispatchNotifyInterface(void*);
 extern "C" void notifySolid(s32);
 extern "C" void appendObjectEventRecord(s32, s32*, s32);
-extern "C" s32 fn_8012C4E4(void*, void*, s32);
+extern "C" s32 releaseResourceEntry(void*, void*, s32);
 extern "C" s32 fn_801CFF18(s32, s32);
 extern "C" void notifyListeners(void);
 extern "C" void releaseResourceHandle(void);
@@ -6113,7 +6113,7 @@ check:
 #pragma scheduling invalid_target
 /* SOLB unload callback: run the resource release path with notifySolidsInList so every solid in the resource's list gets notified. */ extern "C" void releaseSolbResource(void* solbResource) {
     /* Release callback for a loaded SOLB resource: run the release path again with the list-notification callback (notifySolidsInList), which notifies every object in the resource's list. */
-    fn_8012C4E4(solbResource, &notifySolidsInList, 0);
+    releaseResourceEntry(solbResource, &notifySolidsInList, 0);
 }
 
 extern "C" s32 getResourceData(s32, s32*, s32, s32, s32, s32);
@@ -6348,9 +6348,7 @@ extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* ar
     };
     register void* vtable = lbl_803336F8;
     s32 t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    s32 temp;
-    temp = *(volatile s32*)((char*)arg4 + 0x00);
-    t0 = temp;
+    t0 = *(volatile s32*)((char*)arg4 + 0x00);
     t2 = *(volatile s32*)((char*)arg4 + 0x08);
     t3 = *(volatile s32*)((char*)arg4 + 0x0C);
     t4 = *(volatile s32*)((char*)arg4 + 0x10);
