@@ -1039,9 +1039,9 @@ float floatAtan2(void) {
     }
 }
 #pragma optimize_for_size reset
-void setSkyFlag(void *obj, int value) {
+/* Set a Sky object's alive flag at +0x3C (the one destroySky clears) to flag. */ void setSkyFlag(void *sky, int flag) {
     /* Set the object's field at +0x3C (the one destroySky clears) to value. */
-    *(int *)((char *)obj + 0x3C) = value;
+    *(int *)((char *)sky + 0x3C) = flag;
 }
 
 extern float lbl_80562F64, lbl_80562F70;
