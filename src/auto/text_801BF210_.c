@@ -513,9 +513,10 @@ void addVec3(float *out, float *srcA, float *srcB) {
     out[2] = z;
 }
 
-/* No-op stub. */
-void noopQuadCornerElementInit(void) {
-
+/* No-op initialiser for the four 5-float (0x14-byte) quad-corner entries of
+ * fn_801BF2A4's frame scratch block, run once per corner before the corners are
+ * transformed into the panel's local space; leaves each entry untouched. */
+void noopQuadCornerElementInit(void *corner) {
 }
 
 /* Return the address of the embedded field at offset 0x6C of base. */
