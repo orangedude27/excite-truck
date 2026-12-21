@@ -1251,7 +1251,7 @@ int allocWaveTableSlot(int count) {
 }
 
 /* Return the entry count stored at +4 of a table descriptor (base pointer at +0). */
-int getTableEntryCount(void *table) {
+/* Return the entry count stored at +4 of a table descriptor (base pointer at +0; e.g. the skagbag item table). */ int getTableEntryCount(void *table) {
     return ((int *)table)[1];
 }
 
