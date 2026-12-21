@@ -3412,7 +3412,7 @@ void advanceRouteWaypoint(void *route, void *vehicle) {
  * of the TObj4C accessor family readFloatValue/88/90). */
 /* Return the car's slot/element index stored at +0x1EC of the vehicle object. */ s32 getCarSlotIndex(void *vehicle) { return *(s32 *)((u8 *)vehicle + 0x1ec); }
 
-f32 readFloatValue(f32 *ptr) {
+/* Return the float stored at *valuePtr (simple accessor used on the ring-set object's +0x38 float field). */ f32 readFloatValue(f32 *ptr) {
     /* Return the float value pointed to by ptr (identity accessor kept as a separate function). */
     return *ptr;
 }
