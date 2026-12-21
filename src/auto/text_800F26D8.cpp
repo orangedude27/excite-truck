@@ -648,7 +648,7 @@ extern "C" s32 soundArchiveGetPlayerCount(void *archive) {
 
 M2C_UNK GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(s32);
 #pragma dont_inline on
-extern "C" s32 fn_800F27CC(void *archive) {
+extern "C" s32 soundArchiveGetGroupCount(void *archive) {
     /* Return the number of sound groups reported by this archive's file reader. */
     return GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(*(s32*)((u8*)archive + 4));
 }
@@ -1761,7 +1761,7 @@ extern "C" BOOL fn_800F6C7C(void *arg0, u32 arg1, void *arg2, u32 arg3)
       return 0;
     }
   }
-  if (arg1 >= ((u32) fn_800F27CC(*((void * volatile *) (((u8 *) arg0) + 0x10)))))
+  if (arg1 >= ((u32) soundArchiveGetGroupCount(*((void * volatile *) (((u8 *) arg0) + 0x10)))))
   {
     return 0;
   }

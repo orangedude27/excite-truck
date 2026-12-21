@@ -617,7 +617,7 @@ extern "C" s32 isFieldNonzero(void *obj) __attribute__((noinline)) {
 
 M2C_UNK GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(s32);
 #pragma dont_inline on
-extern "C" s32 fn_800F27CC(void *archive);
+extern "C" s32 soundArchiveGetGroupCount(void *archive);
 
 #pragma dont_inline off
 
@@ -1547,7 +1547,7 @@ extern "C" BOOL fn_800F6C7C(void *arg0, u32 arg1, void *arg2, u32 arg3)
       return 0;
     }
   }
-  if (arg1 >= ((u32) fn_800F27CC(*((void * volatile *) (((u8 *) arg0) + 0x10)))))
+  if (arg1 >= ((u32) soundArchiveGetGroupCount(*((void * volatile *) (((u8 *) arg0) + 0x10)))))
   {
     return 0;
   }
