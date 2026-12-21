@@ -1373,12 +1373,8 @@ extern void fn_802C03F0(void *arg0)
 /* Getter: returns the float field at offset 0x14 of the given object. */
 /* Returns the float field at offset 0x14 of the given object. */ float getFloatField14(void *object) { return *(float *)((char *)object + 0x14); }
 
-int alwaysAvailableStub(void) {
-#define ALWAYS_AVAILABLE 1
-    /* Predicate method on this UI object: always reports available so callers proceed. */
-    int available = ALWAYS_AVAILABLE;
-    return available;
-}
+/* Stub predicate: always reports "available" (returns 1) so callers proceed unconditionally. */
+int alwaysAvailableStub(void) { return 1; }
 
 /* Destructor-like cleanup: installs lbl_8034AE20 vtable, releases the ref-counted/owned handle at offset +4 when valid, and optionally frees the object. */
 /* Deleting-destructor: restore the class vtable, release the owned texture reference at +4 (sentinel -2 = none), and free the object when shouldDelete. */ void *destroyTextureRefObject(void *object, int shouldDelete) {
