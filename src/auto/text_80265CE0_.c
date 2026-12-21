@@ -100,7 +100,7 @@ void fn_80265D88(void) {}
 /* No-op race-subsystem teardown hook: called from endWorldCommon (WorldEndCommon) among the race teardown hooks; this build leaves it empty. */ void worldEndEmptyTeardownHook(void) {}
 
 /* No-op stub in the MP-client/subsystem hook cluster; unreferenced in this build. */
-void noopStub80265D94(void) {}
+/* No-op stub in the MP-client/subsystem hook cluster; unreferenced in this build (named by address suffix). */ void noopStub80265D94(void) {}
 
 /* Camera move-follow blend-parameter query stub: returns null in this build,
  * so callers fall back to fully blending the camera with 1.0 factors. */
