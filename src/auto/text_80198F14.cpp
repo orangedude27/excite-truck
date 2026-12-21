@@ -1120,9 +1120,10 @@ extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_r
 }
 #pragma dont_inline reset
 #pragma scheduling on
-/* Returns the 32-bit field at offset 8 of the given object. */
-extern "C" s32 getShapeId(void *arg0) {
-    return *(s32*)((u8*)arg0 + 8);
+/* Return the shape's id: the 32-bit field at offset 8 (zeroed by the shape
+ * constructors, passed to hitSoeventTrigger for sound events). */
+extern "C" s32 getShapeId(void *shape) {
+    return *(s32 *)((u8 *)shape + 8);
 }
 
 extern "C" void fn_80199894(void*, void*, void*, void*, s32, s32, f32, f32, f32);
