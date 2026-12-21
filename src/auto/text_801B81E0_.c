@@ -858,5 +858,5 @@ int getDriverCountStatusWord(void) {
 
 /* Constant "return false" stub, alongside the always-true stubs amasterDefaultAlwaysTrue,
  * nullAmasterAlwaysTrueAt28 and nullAmasterDefaultAlwaysTrue; a default boolean method result. */
-int amasterDefaultAlwaysFalse(void) { return 0; }
+/* Constant false-returning stub: default boolean method of the arena-master interface. */ int amasterDefaultAlwaysFalse(void) { return 0; }
 
