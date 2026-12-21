@@ -264,6 +264,12 @@ const res::TexMap* detail::ConvertOffsToPtr<res::TexMap>(const void* baseAddress
     return reinterpret_cast<const res::TexMap*>(reinterpret_cast<unsigned>(baseAddress) + offset);
 }
 
+// Turn a byte offset inside a resource block into a typed pointer into that block.
+template <>
+const TexSRT* detail::ConvertOffsToPtr<TexSRT>(const void* baseAddress, unsigned offset) {
+    return reinterpret_cast<const TexSRT*>(reinterpret_cast<unsigned>(baseAddress) + offset);
+}
+
 template <>
 const res::Texture* detail::ConvertOffsToPtr<res::Texture>(const void* baseAddress, unsigned offset) {
     // Turn a byte offset inside a resource block into a typed pointer into that block.
