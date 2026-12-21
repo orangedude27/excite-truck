@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055F634;
+extern char gAlternateModeFlag;
 extern int fn_80128668(void);
 int deleteObjectIfFlagged(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
@@ -13,7 +13,7 @@ int deleteObjectIfFlagged(int object, int deleteFlag) {
 
 /* Return the flag that gates the close-score notification scan in notifyClosestScoringEntries. */
 char isAlternateModeEnabled(void) {
-    return lbl_8055F634;
+    return gAlternateModeFlag;
 }
 
 extern int lookupRegistryEntry(int);
@@ -35,7 +35,7 @@ extern char lbl_804A3EE0[];
     int candidateId;
     int previousDistance;
 
-    if ((unsigned char)lbl_8055F634 != 0) {
+    if ((unsigned char)gAlternateModeFlag != 0) {
         entry = lbl_804A3EE0;
         i = 0;
         while (i < *(int *)(lbl_804A3EE0 + 0x3EC)) {
