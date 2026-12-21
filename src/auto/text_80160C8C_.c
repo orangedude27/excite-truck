@@ -3702,7 +3702,8 @@ void *__AXGetStudio_80165834(void) {
  * answers "no". */
 int alwaysTrueStubE(void) { return 1; }
 
-/* Default stub handler: returns 0 (companion to alwaysTrueStubE, which returns 1). */
+/* Always-0 (false) companion stub of alwaysTrueStubE, reached through the
+ * challenge-list UI callback table / chalsubtaskmgr vtable slot 0x1C. */
 int alwaysFalseStubE(void) { return 0; }
 typedef struct VtblA18 { void *pad[7]; void (*f)(void); } VtblA18;
 typedef struct ObjA18 { VtblA18 *vtable; } ObjA18;
