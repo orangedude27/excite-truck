@@ -10548,9 +10548,9 @@ extern "C" void deactivateWidgetAlt(void *widget) {
 }
 
 extern "C" s32 uiWidgetField254Ptr(s32);
-extern "C" s32 uiWidgetField254Ptr(s32 widget) {
+/* Field-offset helper: return a pointer to a UI widget's field at +0x254. */ extern "C" s32 uiWidgetField254Ptr(s32 widgetBase) {
     /* Field-offset helper: return a pointer to a UI widget's field at +0x254. */
-    return widget + 0x254;
+    return widgetBase + 0x254;
 }
 
 /* Return state 2 when this widget's active flag (+0x18) is set, otherwise 0. */ extern "C" s32 queryWidgetActiveState(void *widget) {
