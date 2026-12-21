@@ -807,9 +807,9 @@ int nullAmasterEventNeverOver(void) { return 0; }
 
 }
 
-/* No-op stub. */
+/* No-op stub in the arena-event unit: no vtable or caller references it and the
+ * body is empty in this build. */
 void noopStub801B8AF4(void) {
-
 }
 
 /* No-op stub in the arena-event unit: no vtable or caller references it and the
