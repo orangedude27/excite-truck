@@ -1877,7 +1877,7 @@ void noopStub80181438(void) {
  * slots +0x74 (noopStub80181438) and +0x7C (noopStub80181440), just before the deleting
  * destructor at +0x80. The live vtable lbl_80331E78 has no such slot, so this
  * base implementation is never dispatched on a constructed DriverInterface. */
-void driverInterfaceBaseNoopVirtual(void) {
+/* Empty no-op virtual of the DriverInterface base vtable lbl_80331EFC (slot +0x78); never dispatched on a constructed DriverInterface. */ void driverInterfaceBaseNoopVirtual(void) {
 
 }
 
