@@ -11,7 +11,7 @@ void aiShutdownNoopHook(void) {
 
 }
 
-void resetProxerNoopHook(void) {
+/* Empty no-op hook run last by resetAiSubsystem (after relinkCurrentProxer); reserved, does nothing. */ void resetProxerNoopHook(void) {
 
 }
 
