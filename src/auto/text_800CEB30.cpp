@@ -4454,6 +4454,8 @@ extern "C" s32 fn_800D0B90(void) { return 0; }
 /* homebutton::gui setter: store value into the 32-bit field at offset 0x1C of
  * the given component object. */
 extern "C" void homeButtonComponentSetField1C(void *component, s32 value) {
+    /* homebutton::gui setter: store value into the 32-bit field at offset 0x1C of
+     * the given component object. */
     *(s32 *)((u8 *)component + 0x1C) = value;
 }
 
