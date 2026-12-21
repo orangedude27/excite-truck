@@ -213,8 +213,7 @@ extern "C" int hasSoundManager(void);
     ((MixerCallback *)GetMixerDevice())->notify(value);
 }
 
-/* No-op virtual callback stub in the audio mixer's default (null) sound device,
- * alongside fn_80206480 and noopMixerDeviceCallbackStub.  Compiles to a bare 'blr'. */
+/* No-op virtual callback stub in the audio mixer's default (null) sound device. */
 extern "C" void noopNullSoundDeviceVirtual(void) {
 }
 
