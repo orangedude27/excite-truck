@@ -423,8 +423,6 @@ extern void resolveSelectedControlBinding(void *, int *);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" int fn_8023DD80(void) {
-int __repair_literal;
-
     struct Interface {
         virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
         virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07();
@@ -450,6 +448,13 @@ int __repair_literal;
         void *value;
         int flags;
         int id;
+        void init(void *l, int t, void *v, int f, int i) {
+            type = t;
+            label = l;
+            value = v;
+            flags = f;
+            id = i;
+        }
     };
     struct MenuHeader {
         void *layout;
@@ -468,19 +473,17 @@ int __repair_literal;
     loadRec.contextId = (int)lbl_8055F19C;
     loadRec.terminator = 0;
     void *q = ((Interface *)lbl_8055F198)->query();
-__repair_literal = 2;
-
-    loadControlBinding((char *)&loadRec, (int)((char **)gDefaultControls)[lbl_8055F194 * __repair_literal], (int)q);
+    loadControlBinding((char *)&loadRec, (int)((char **)gDefaultControls)[lbl_8055F194 * 2], (int)q);
 
     ControlBindingEntry entry;
     initControlBindingEntry(&entry, &loadRec);
 
     MenuEntry items[5];
     items[0].value = (void *)UITable_ReadCellText(lbl_8055F190, lbl_8055F194, 0, 0);
-    items[0].label = &lbl_8055BC88;
-    items[0].type = 3;
     items[0].flags = 0;
     items[0].id = 0;
+    items[0].label = &lbl_8055BC88;
+    items[0].type = 3;
 
     items[1].label = &lbl_8055BC90;
     items[1].type = 0x10;
@@ -835,7 +838,7 @@ extern void setControlBindingEntryName();
 extern s32 getMaxControlBindingIndex(void);
         extern void setControlBindingEntryName(void *);
 /* Address helper: returns a pointer to the field at offset +0x14 of `record`. */
-s32 fn_8023E540(s32 record) {
+s32 controlBindingField20Ptr(s32 record) {
     return record + 0x14;
 }
 
