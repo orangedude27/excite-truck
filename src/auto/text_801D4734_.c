@@ -2074,7 +2074,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
 
 /* state() of a SoundEffect_ASE action-sequence element (vtable slot +0x18): report the
  * element's state field (+0x04), which its start/update methods step through. */
-int soundEffectAseState(int element) {
+/* state() of a SoundEffect_ASE action-sequence element (vtable slot +0x18): returns the element's state field. */ int soundEffectAseState(int element) {
     return ((AseElementHeader *)element)->state;
 }
 
