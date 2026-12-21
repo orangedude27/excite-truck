@@ -277,7 +277,7 @@ static inline s32 fn_80231D84_addEscape(f32 *adv, char *text, f32 x, f32 y, f32 
 /* State save/restore hook used by the game-mode dispatcher (dispatchActiveGameState):
  * called with 0 to snapshot state, then with that value to restore it. This
  * build has no state to preserve, so it always reports 0. */
-s32 saveOrRestoreGameState(s32 state) {
+/* State save/restore hook for the game-mode dispatcher: no state to preserve in this build, so it always reports 0. */ s32 saveOrRestoreGameState(s32 snapshot) {
     return 0;
 }
 
