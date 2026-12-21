@@ -52,7 +52,7 @@ extern void InitGameMenuSubsystems(void);
 extern void ShutdownGameMenuSubsystems(void);
 
 extern void stopMusic(void);
-extern void fn_8020CA30(void);
+extern void roadSoundStartupStub(void);
 extern void roadSoundTeardownStub(void);
 extern void shutdownMusicManager(void);
 extern void initSoundSystem(void);
@@ -337,7 +337,7 @@ extern int fn_80028F94(char*, const char*, int);
     registerReputationRecord();
     initUnlocks();
     fn_802789A8();
-    fn_8020CA30();
+    roadSoundStartupStub();
     PumpSystemTasks();
     initOverlayConfig();
     initUiSubsystemMode1();
