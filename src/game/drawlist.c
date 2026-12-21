@@ -1201,7 +1201,7 @@ float setGlobalDrawScalar(float value) {
 /* Floating-point state save/restore stub: callers pass a new value and expect the
  * old one back, but this build ignores the argument and tail-calls getZeroFloatStub,
  * which simply returns a constant 0.0f. */
-void fn_802C9A4C(void) {
+void setFloatStateStub(void) {
     getZeroFloatStub();
 }
 

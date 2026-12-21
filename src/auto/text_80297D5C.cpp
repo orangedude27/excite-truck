@@ -546,7 +546,7 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
 
 extern "C" void drawNoteSprites(void *);
 extern "C" void fn_8029B824(void *);
-extern "C" float fn_802C9A4C(float);
+extern "C" float setFloatStateStub(float);
 extern float lbl_80564618;
 /* No-op element callback passed to constructNewArray when fn_802988A4 builds its
    table of 0x20-byte entries; releasing an element needs no extra work. */
@@ -2018,7 +2018,7 @@ extern "C" void* __dt__Q210JASDrumSet5TPercFv_8029AE88(void* this_, int deleteFl
 #pragma use_lmw_stmw off
 extern "C" int drawExhaustTorchMan(int managerPtr) {
     /* For a manager with at least one entry, sum the per-entry counts (from getNoteTrack) of
-       entries flagged at +0x35, convert its +0x1EC value through fn_802C9A4C, then reserve and
+       entries flagged at +0x35, convert its +0x1EC value through setFloatStateStub, then reserve and
        build the two count-sized structures held at +0x1E8 and +0x1E4. */
     if (*(int *)((char *)managerPtr + 0x1E0) >= 1) {
         register void *manager = (void *)managerPtr;
@@ -2035,7 +2035,7 @@ extern "C" int drawExhaustTorchMan(int managerPtr) {
         }
         int rawValue = *(int *)((char *)manager + 0x1EC);
         float ratio = (float)(-rawValue) / lbl_80564618;
-        float converted = ((float (*)(float))fn_802C9A4C)(ratio);
+        float converted = ((float (*)(float))setFloatStateStub)(ratio);
         DrawList_ResetAndBeginMode2(*(int *)((char *)manager + 0x1E8));
         if (beginDrawListPass(totalCount * 4)) {
             drawNoteSprites(manager);
@@ -2048,7 +2048,7 @@ extern "C" int drawExhaustTorchMan(int managerPtr) {
             DrawList_endMeshPass();
         }
         DrawList_RestoreNormalMode();
-        ((float (*)(float))fn_802C9A4C)(converted);
+        ((float (*)(float))setFloatStateStub)(converted);
     }
 }
 #pragma pop

@@ -8,7 +8,7 @@ extern int sSkidSlotCount;
 extern int sSkidElements, sSkidGroupRecords, sSkidSlotStates;
 extern float lbl_8055F710, sSkidClipScale, sSkidWidthScale;
 extern float GetPlayerSpeed(int);
-extern float fn_802C9A4C(float);
+extern float setFloatStateStub(float);
 extern void scaleClipPlanes(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern int beginMeshPassMode3(int, int, float);
@@ -80,7 +80,7 @@ void initSkidSystem(void) {
     float widthScale;
     float savedLodBias;
     if (sSkidSystemActive != 0) {
-        savedLodBias = fn_802C9A4C(lbl_8055F710);
+        savedLodBias = setFloatStateStub(lbl_8055F710);
         scaleClipPlanes(sSkidClipScale);
         skidDef = &sSkidHandlers;
         widthScale = sSkidWidthScale;
@@ -96,7 +96,7 @@ void initSkidSystem(void) {
             skidDef = (int *)((char *)skidDef + 0x1C);
         }
         DrawList_reapplyProjection();
-        fn_802C9A4C(savedLodBias);
+        setFloatStateStub(savedLodBias);
     }
 }
 #pragma pop

@@ -11,7 +11,7 @@ extern int Abend_Panic(const char *, ...);
 #define particleTypeNotFound  lbl_80348D28 /* "particle: could not find type '%s'" */
 #define PARTICLE_TYPE_COUNT   3
 #define PARTICLE_TYPE_UNKNOWN 3
-extern float fn_802C9A4C(float);
+extern float setFloatStateStub(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int drawEmitterParticles(int);
@@ -311,7 +311,7 @@ void drawEmittersByTexture(void) {
     if (gCurrentEmitter == 0) {
         return;
     }
-    savedState = fn_802C9A4C(lbl_80564420);
+    savedState = setFloatStateStub(lbl_80564420);
     currentSlot = *(int *)((char *)gCurrentEmitter + 0xa4);
     DrawList_ResetAndBeginMode2(currentSlot);
     item = &gPrimaryEmitterList;
@@ -331,7 +331,7 @@ loop:
 test:
     if (index < list[64]) goto loop;
     DrawList_RestoreNormalMode();
-    fn_802C9A4C(savedState);
+    setFloatStateStub(savedState);
 }
 #pragma pop
 /* Create a particle effect: allocate the 0xB0-byte "partman" object, initialize it from effectArgs with textureId, register it in the created-effect list and the primary emitter list, then run the post-create hook with the effect's name. */ int createParticleEffect(int effectArgs, int effectName, int textureId) {
@@ -348,7 +348,7 @@ test:
     return object;
 }
 
-extern float fn_802C9A4C(float);
+extern float setFloatStateStub(float);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern int drawEmitterParticles(int);

@@ -1068,8 +1068,8 @@ extern unsigned int gGxPrevDrawSyncCount;
 
 extern float lbl_80565018;
 /* Constant getter: returns 0.0f (lbl_80565018). A no-op-style float stub whose
- * value callers such as fn_802C9A4C ignore. */
-/* Stub getter returning the 0.0f .sdata2 constant; its caller fn_802C9A4C tail-branches here and ignores the value. */ float getZeroFloatStub(void) {
+ * value callers such as setFloatStateStub ignore. */
+/* Stub getter returning the 0.0f .sdata2 constant; its caller setFloatStateStub tail-branches here and ignores the value. */ float getZeroFloatStub(void) {
     return lbl_80565018;
 }
 

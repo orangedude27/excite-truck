@@ -105,7 +105,7 @@ static inline void MtxMultVecAdd_802A3E58(const f32 *m, const f32 *src, f32 *dst
     dst[1] += m[10];
     dst[2] += m[11];
 }
-extern "C" f32 fn_802C9A4C(f32);
+extern "C" f32 setFloatStateStub(f32);
 extern "C" void DrawList_ResetAndBeginMode2(void*);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" int beginParticleMeshPass(void*);
@@ -2153,7 +2153,7 @@ extern "C" s32 drawParticleSystem(void *arg0) {
     f32 savedState, alphaScale, rampHigh, age, rampLow;
 
     if (*(s32 *)(system + 4) >= 1) {
-        savedState = fn_802C9A4C(*(f32 *)(system + 0x64));
+        savedState = setFloatStateStub(*(f32 *)(system + 0x64));
         DrawList_ResetAndBeginMode2((void *)*(s32 *)(system + 0x60));
         if (beginParticleMeshPass((void *)*(s32 *)(system + 4))) {
             now = ((f32 (*)())getGameTimeSeconds)();
@@ -2189,7 +2189,7 @@ extern "C" s32 drawParticleSystem(void *arg0) {
             endParticleDraw();
         }
         DrawList_RestoreNormalMode();
-        fn_802C9A4C(savedState);
+        setFloatStateStub(savedState);
     }
 }
 

@@ -1119,7 +1119,7 @@ extern s32 checkPlayerEntryFlags(s32);
 extern void fn_8028C11C(void *, s32 *, s32 *);
 extern void DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
-extern f32 fn_802C9A4C(f32);
+extern f32 setFloatStateStub(f32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -1148,14 +1148,14 @@ extern f32 fn_802C9A4C(f32);
     transform.p6 = player->p6;
 
     if (*(s32 *)(emitter + 4) > 0) {
-        f32 saved = fn_802C9A4C(*(f32 *)(emitter + 0x18));
+        f32 saved = setFloatStateStub(*(f32 *)(emitter + 0x18));
         DrawList_ResetAndBeginMode2(*(s32 *)(emitter + 0x14));
         if (checkPlayerEntryFlags(playerIndex) == 0)
             fn_8028C11C((void *)emitter, (s32 *)&transform, (s32 *)(emitter + playerIndex * 0x30 + 0x1C));
         else
             fn_8028C11C((void *)emitter, (s32 *)&transform, (s32 *)&transform);
         DrawList_RestoreNormalMode();
-        fn_802C9A4C(saved);
+        setFloatStateStub(saved);
     }
 
     slot = (struct Pair *)(emitter + playerIndex * 0x30 + 0x1C);
@@ -1533,7 +1533,7 @@ void fn_8028CA70(s32 arg0) {
     extern void updateDrawListActiveFlag();
     extern void DrawList_endMeshPass(void);
     extern void *DrawList_getGlobalDrawDirection(void);
-    extern f32 fn_802C9A4C(f32);
+    extern f32 setFloatStateStub(f32);
     extern f64 sin(f32);
     extern f32 kScalarOne, kScalarZero, lbl_80564358, lbl_805643D8, lbl_805643DC;
     struct Stack { f32 out[3]; f32 diff[3]; s32 axisX, axisY, axisZ; f32 sp2C, sp30, sp34, sp38, sp3C, sp40, sp44, sp48, sp4C; } stack;
@@ -1547,7 +1547,7 @@ void fn_8028CA70(s32 arg0) {
     register s32 *temp_r27;
     long firstCount = *(s32 *)(arg0 + 4);
     if (firstCount >= 1) {
-        saved = fn_802C9A4C(*(f32 *)(arg0 + 0x10));
+        saved = setFloatStateStub(*(f32 *)(arg0 + 0x10));
         DrawList_ResetAndBeginMode2(*(s32 *)(arg0 + 0xC));
         temp_r3 = *(s32 *)(arg0 + 4);
         if (beginDrawListPass((temp_r3 * 4) - temp_r3) != 0) {
@@ -1640,7 +1640,7 @@ void fn_8028CA70(s32 arg0) {
             DrawList_endMeshPass();
         }
         DrawList_RestoreNormalMode();
-        fn_802C9A4C(saved);
+        setFloatStateStub(saved);
     }
 }
 #pragma scheduling on

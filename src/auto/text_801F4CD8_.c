@@ -1200,7 +1200,7 @@ void drawClothMesh(void *rawArg) {
         int cols;
         int rows;
     } ClothObj_801F6880;
-    extern float fn_802C9A4C(float);
+    extern float setFloatStateStub(float);
     extern void DrawList_ResetAndBeginMode2(void *);
     extern int beginDrawListPass(int);
     extern void updateDrawListActiveFlag(int, int, void *, float, float, float, float, float);
@@ -1212,7 +1212,7 @@ void drawClothMesh(void *rawArg) {
     float saved;
     int i, j;
 
-    saved = fn_802C9A4C(scale);
+    saved = setFloatStateStub(scale);
     DrawList_ResetAndBeginMode2(arg0->tex);
     if (beginDrawListPass((arg0->rows - 1) * (arg0->cols * 2)) != 0) {
         for (i = 1; i < arg0->rows; i++) {
@@ -1256,7 +1256,7 @@ void drawClothMesh(void *rawArg) {
         DrawList_endMeshPass();
     }
     DrawList_RestoreNormalMode();
-    fn_802C9A4C(saved);
+    setFloatStateStub(saved);
 }
 #pragma pop
 

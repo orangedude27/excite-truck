@@ -815,7 +815,7 @@ void addDynoTexEntry(DynoTexPool *namePool, int userValue, const char *name) {
 extern float lbl_805636C0;
 extern float lbl_805636C8;
 extern void* markTextureSlotUsed(int);
-extern float fn_802C9A4C(float);
+extern float setFloatStateStub(float);
 #pragma opt_propagation off
 /* Look up the picture with this key in the object's picture list (entries at +4, count at +0xC,
  * 0x2C-byte records with handle at +0x24 and key at +0x28), keep its texture resident, and draw it
@@ -851,7 +851,7 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
         offset += 0x2C;
     }
     if (drawHandle == -2) return;
-    scale = fn_802C9A4C(lbl_805636C8);
+    scale = setFloatStateStub(lbl_805636C8);
     if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uRight = sArtZeroFloat; else uRight = lbl_805636B0;
     if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uLeft = lbl_805636B0; else uLeft = sArtZeroFloat;
     spanY = (float)height;
@@ -887,7 +887,7 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
     ids = *(Idx_80235CBC *)lbl_802FA008;
     DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
     DrawList_RestoreNormalMode();
-    fn_802C9A4C(scale);
+    setFloatStateStub(scale);
 }
 #pragma opt_propagation reset
 

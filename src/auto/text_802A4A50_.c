@@ -153,7 +153,7 @@ void drawRainParticles(void *);
 void gxDisableFog(void);
 void drawWeatherOverlay(void *);
 void *getPlayerFrameData(void);
-extern float fn_802C9A4C(float);
+extern float setFloatStateStub(float);
 extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
 extern void addBatchQuad(void *, float, float, float);
@@ -1004,7 +1004,7 @@ void fn_802A5CA4(void *arg0)
     f32 one, c888, c884;
     s32 i, j;
     if (o->count >= 1) {
-        saved = fn_802C9A4C(particleLog2Ten);
+        saved = setFloatStateStub(particleLog2Ten);
         DrawList_beginMode2Draw(o->unkC, DrawList_getCurrentMatrix());
         scaled = (s32)(lbl_80564854 * (lbl_8056485C / (lbl_80564890 * PSVECMag(o->vec))));
         t = scaled & ~(scaled >> 31);
@@ -1021,7 +1021,7 @@ void fn_802A5CA4(void *arg0)
             endPointBatch();
         }
         DrawList_RestoreNormalMode();
-        fn_802C9A4C(saved);
+        setFloatStateStub(saved);
         DrawList_setupMode3(o->unk10);
         i = 0;
         while (i < sScreenWidth / 64 + 1) {
@@ -1085,8 +1085,8 @@ void fn_802A62CC(void *arg0, s32 arg1) {
     f32 b;
     f32 c;
     f32 disc;
+    f32 c1;
     s32 *id = (s32 *)((u8 *)arg0 + 0x1C);
-    f32 *temp;
 
     halfFov = getPlayerProgress(*id) * 0.5f;
     nearPlane = getPlayerNearPlane(*id);
@@ -1094,12 +1094,12 @@ void fn_802A62CC(void *arg0, s32 arg1) {
     getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *id);
 
     tanHalfFov = (f32)__ieee754_tan(halfFov);
-    temp = (f32 *)((u8 *)arg0 + 0x20);
-    *temp = tanHalfFov;
+    *((f32 *)((u8 *)arg0 + 0x20)) = tanHalfFov;
 
     sum = farPlane + nearPlane;
     b = (-0.1f * sum) - ((2.0f * farPlane) * nearPlane);
-    c = (nearPlane * (farPlane * 0.005f)) -
+    c1 = nearPlane * (farPlane * 0.005f);
+    c = c1 -
         ((0.05f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
     *((f32 *)((u8 *)arg0 + 0x24)) = 0.3f + nearPlane;
     disc = (b * b) - ((4.0f * sum) * c);
@@ -1429,7 +1429,7 @@ void fn_802A6A7C(void *arg0)
 }
 extern float particleLog2Two;
 extern float lbl_805648B4;
-extern float fn_802C9A4C(float);
+extern float setFloatStateStub(float);
 extern int DrawList_getCurrentMatrix(void);
 extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
@@ -1445,7 +1445,7 @@ void drawRainParticles(void *system) {
     RainSystem *rain = (RainSystem *)system;
     f32 savedLodBias;
     if (rain->count >= 1) {
-        savedLodBias = fn_802C9A4C(particleLog2Two);
+        savedLodBias = setFloatStateStub(particleLog2Two);
         DrawList_beginMode2Draw(rain->texHandle, DrawList_getCurrentMatrix());
         if (beginPointBatch(rain->count, rain->vec, lbl_805648B4, 0xFF) != 0) {
             s32 offset;
@@ -1461,7 +1461,7 @@ void drawRainParticles(void *system) {
             endPointBatch();
         }
         DrawList_RestoreNormalMode();
-        fn_802C9A4C(savedLodBias);
+        setFloatStateStub(savedLodBias);
     }
 }
 
@@ -1704,7 +1704,6 @@ extern s32 snapPointToGround(void *);
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
-#pragma scheduling 603
     struct Vec3 {
         float x, y, z;
     };
@@ -1745,8 +1744,10 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
         *(f32 *)(arg0 + 0x24) = v.y;
         *(f32 *)(arg0 + 0x28) = v.z;
     }
-    *(s32 *)(arg0 + 0x2C) = RegisterTextureByName(obj->v3(&lbl_8055CC18), 0);
-    *(f32 *)(arg0 + 0x30) = (f32)mslLog2(lbl_80564850 / *(f32 *)(arg0 + 8));
+    s32 tex = RegisterTextureByName(obj->v3(&lbl_8055CC18), 0);
+    f32 inv = 0.5f / *(f32 *)(arg0 + 8);
+    *(s32 *)(arg0 + 0x2C) = tex;
+    *(f32 *)(arg0 + 0x30) = (f32)mslLog2(inv);
     {
         const Vec3 &c = obj->get(&lbl_8055CC20);
         s32 t0, t1, t2;
@@ -2002,7 +2003,7 @@ s32 drawSnowQuadBillboards(s32 arg0)
   {
     do
     {
-      savedRate = fn_802C9A4C(emitter->rate);
+      savedRate = setFloatStateStub(emitter->rate);
     }
     while (0);
     DrawList_ResetAndBeginMode2(emitter->drawState);
@@ -2046,7 +2047,7 @@ s32 drawSnowQuadBillboards(s32 arg0)
       endParticleDraw();
     }
     DrawList_RestoreNormalMode();
-    fn_802C9A4C(savedRate);
+    setFloatStateStub(savedRate);
   }
   gxDisableFog();
 }
