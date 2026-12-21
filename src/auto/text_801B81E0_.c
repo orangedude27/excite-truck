@@ -845,20 +845,20 @@ int getDriverCountStatusWord(void) {
 
 /* Default "yes" method of the arena-event master ("amaster") classes: reports 1
  * without reading the object.  The "null_amaster" (vtable nullAmasterVtable) uses
- * the same one-instruction shape for its slots +0x28 / +0x2C (fn_801B8B40 and
+ * the same one-instruction shape for its slots +0x28 / +0x2C (nullAmasterAlwaysTrueAt28 and
  * fn_801B8B48), where the real event masters answer with callSlot1CIfArenaEventActive and
  * callSlot20IfArenaEventActive. */
 int amasterDefaultAlwaysTrue(void) { return 1; }
 
 /* Null arena-event master virtual method ("null_amaster" vtable nullAmasterVtable,
  * slot +0x28): reports true (1) as its default boolean result. */
-int fn_801B8B40(void) { return 1; }
+int nullAmasterAlwaysTrueAt28(void) { return 1; }
 
 /* Null arena-event master virtual method ("null_amaster" vtable nullAmasterVtable,
  * slot +0x2C): reports true (1) as its default boolean result. */
 int fn_801B8B48(void) { return 1; }
 
 /* Constant "return false" stub, alongside the always-true stubs amasterDefaultAlwaysTrue,
- * fn_801B8B40 and fn_801B8B48; a default boolean method result. */
+ * nullAmasterAlwaysTrueAt28 and fn_801B8B48; a default boolean method result. */
 int fn_801B8B50(void) { return 0; }
 
