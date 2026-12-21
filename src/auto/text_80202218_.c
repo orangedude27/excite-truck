@@ -27,7 +27,7 @@ extern int lbl_8055ECD0; /* secondary model handle (-1 when unset) */
 extern unsigned char sRequestedPosPending;
 extern void modPoolReleaseLoadedSlot(int);
 extern int modPoolDestroy(int);
-extern int fn_802CE850(int);
+extern int modPoolGetSlotState(int);
 extern int freeNewArrayBlock(int);
 extern void *getSceneState(void);
 extern int setCachedCullMode(int);
@@ -440,7 +440,7 @@ extern double lbl_805630A8;
 extern double mslFmod(double);
 extern int fn_802C7A3C(float, float, float);
 extern void MRModel_SubmitInstanceAt(int, float *, int, int);
-int fn_802CE850(int);
+int modPoolGetSlotState(int);
 void modPoolReleaseLoadedSlot(int);
 int modPoolDestroy(int);
 int freeNewArrayBlock(int);
@@ -465,10 +465,10 @@ void setRequestedPos(const float *position) {
 }
 #pragma pop
 int countLoadingModPoolEntries(void) {
-    /* Count entries in the 16-byte table at gModpoolEntryTable (count gModpoolEntryCount) whose field at +0xC passes fn_802CE850. */
+    /* Count entries in the 16-byte table at gModpoolEntryTable (count gModpoolEntryCount) whose field at +0xC passes modPoolGetSlotState. */
     extern int gModpoolEntryCount;
     extern int gModpoolEntryTable;
-    extern int fn_802CE850(int);
+    extern int modPoolGetSlotState(int);
     int entryOffset;
     int loadingCount;
     int entryIndex;
@@ -480,7 +480,7 @@ int countLoadingModPoolEntries(void) {
     entryOffset = 0;
     goto test;
 loop:
-    if (fn_802CE850(*(int *)((char *)gModpoolEntryTable + entryOffset + 12)) == 1)
+    if (modPoolGetSlotState(*(int *)((char *)gModpoolEntryTable + entryOffset + 12)) == 1)
         loadingCount++;
     entryOffset += 16;
     entryIndex++;

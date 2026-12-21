@@ -246,6 +246,6 @@ void modPoolOnLoadComplete(int modData, int loadedSize, void *poolSlot) {
 }
 
 /* Return the load state of this ModPool slot (0 = unused, 1 = loading, 2 = loaded). */
-int fn_802CE850(void *slot) {
+int modPoolGetSlotState(void *slot) {
     return *(int *)((char *)slot + 0x38);
 }
