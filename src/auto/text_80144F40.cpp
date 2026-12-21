@@ -2621,7 +2621,8 @@ extern char sTableInfoFmt[];
     *enabled = !*enabled;
 }
 
-/* Return this object's "enabled" boolean flag (the byte at offset 4). */
+/* Return this object's "enabled" boolean flag (the byte at offset 4);
+ * counterpart of toggleObjectEnabled. */
 extern "C" u8 getObjectEnabled(void *obj) { return ((u8 *)obj)[4]; }
 
 extern "C" s32 PumpAndPopPointerEvent(void *);
