@@ -6973,9 +6973,10 @@ void homebutton::HomeButtonEventHandler::onEvent(unsigned long, unsigned long ev
     }
 }
 
-// Return the 32-bit field stored at offset 0x2C of the given object.
-extern "C" s32 getPaneComponentPane(void *object) {
-    return *(s32 *)((u8 *)object + 0x2C);
+/* Return the nw4hbm::lyt::Pane linked to this homebutton GUI pane component
+ * (the component's field at offset 0x2C), or 0 when it has no pane yet. */
+extern "C" void *getPaneComponentPane(void *component) {
+    return *(void **)((u8 *)component + 0x2C);
 }
 
 extern "C" void PSMTXIdentity(f32 (*)[4]);
