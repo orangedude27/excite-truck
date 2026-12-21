@@ -1150,7 +1150,7 @@ extern const u8 lbl_805650C8, lbl_805650C9, lbl_805650CA, lbl_805650CB;
 extern const f32 lbl_805650CC, lbl_805650D0, lbl_805650D4, lbl_805650D8, lbl_805650DC, lbl_805650E0;
 extern const u16 lbl_80565238, lbl_8056523A, lbl_8056523C, lbl_8056523E;
 #pragma processor 7400
-void fn_802E13D8(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
+void drawBinkMovieFrame(f32 p0, f32 p1, f32 p2, f32 p3, void *arg0)
 {
   register f32 v31 = p0;
   register f32 v28 = p1;

@@ -204,11 +204,11 @@ void movieDestroy(void *movie) {
     }
 }
 
-extern void fn_802E13D8(void *);
-/* Tail-calls the movie video setup/draw routine fn_802E13D8 with the movie object
+extern void drawBinkMovieFrame(void *);
+/* Tail-calls the movie video setup/draw routine drawBinkMovieFrame with the movie object
  * openBinkMovie opened for `record` (the handle stored at record+0x40). */
 void drawMovieFrame(MoviePlayInfo *record) {
-    fn_802E13D8(record->handle);
+    drawBinkMovieFrame(record->handle);
 }
 
 extern void movieLayerQueryStub(void *);
