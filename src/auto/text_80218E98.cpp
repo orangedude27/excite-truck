@@ -9458,7 +9458,7 @@ extern "C" void *__dt__10J2DTextBoxFv(void *self, s32 shouldDelete) {
     ((VfObj *)*(void **)((u8 *)widget + 0x268))->vf2();
 }
 
-extern "C" void fn_80228990(void) {
+extern "C" void spinningModelViewSlot10Stub(void) {
     /* Empty no-op virtual method in the J2DTextBox widget group (next to the
        vf2-forwarding forwardChildWidgetHook0x10).  Does nothing; compiles to a bare 'blr'. */
 }
