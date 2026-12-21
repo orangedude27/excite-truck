@@ -98,7 +98,7 @@ extern void updateGameFrame(s32, s32);
 extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
-extern void fn_80012624(float);
+extern void callDrawScreenFade(float);
 extern void DrawList_drawLetterboxBars(s32);
 extern s32 isCscriptMoviePlayingBack(void);
 extern void updateSelectionOverlay(s32);
@@ -1051,7 +1051,7 @@ skip16:
         DrawList_loadMatrix(view);
         setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
         if (var22 != 0) {
-            fn_80012624((float)var21 / 59.0f);
+            callDrawScreenFade((float)var21 / 59.0f);
             pauseSoundManager();
         }
         DrawList_drawLetterboxBars(0);
