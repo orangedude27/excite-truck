@@ -147,7 +147,7 @@ char *getOptionLabel(void *option) {
 }
 
 /* Query stub in the option UI: always answers 1 (true) in this build. */
-u32 fn_80215FDC(void) {
+u32 alwaysTrueOptionQueryStub(void) {
     return 1;
 }
 
