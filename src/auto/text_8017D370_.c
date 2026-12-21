@@ -3,7 +3,7 @@
 
 extern char staticDtorRecord[4];
 extern void fn_8000D838(void *queue);
-void registerStaticDtorListRecord(void) {
+/* Push the static-destructor record (staticDtorRecord) onto the global destructor list. */ void registerStaticDtorListRecord(void) {
 #define gStaticDtorRecord staticDtorRecord
     /* Push the static-destructor record onto the global destructor list. */
     fn_8000D838(gStaticDtorRecord);
