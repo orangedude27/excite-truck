@@ -1110,7 +1110,7 @@ void fn_8020BCB0(void) {
  * queued at Sound3D+0x50, handed over once by Sound3D::update (Sound3D_update),
  * which clears the queue right after.  A voice sound takes its mix values from
  * its sound group and the per-frame mixer VoiceMixerDevice_Update instead, so the block is
- * ignored here -- as it is in the null backend's "Null Sound" (fn_8020940C). */
+ * ignored here -- as it is in the null backend's "Null Sound" (nullSoundSetParamStub). */
 void fn_8020BCB4(void *snd, void *paramBlock) {
 
 }

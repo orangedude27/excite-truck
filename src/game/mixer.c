@@ -661,7 +661,7 @@ void fn_802093F8(void) {
  * Sound3D+0x50.  Sound3D::update (Sound3D_update) hands it over once and clears
  * the queue.  A null sound has no mix parameters to receive, and the voice
  * backend's SndVoice slot +0x5C (fn_8020BCB4) ignores the block as well. */
-void fn_8020940C(void *paramBlock) {
+void nullSoundSetParamStub(void *paramBlock) {
 
 }
 extern void *operatorNew(int, void *);
