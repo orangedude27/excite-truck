@@ -39,7 +39,7 @@ extern char ConfigGetWpadMotorMode(void);
   void RjoySetRumbleLevel(int, float, float);
 /* Stub for the rjoy input-filter predicate (called with a controller channel):
    always returns 0, so this filter path never marks input as filtered. */
-int rjoyIsInputFiltered(void) { return 0; }
+/* Input-filter predicate (called with a controller channel): always returns 0 in this build, so no input is ever treated as filtered. */ int rjoyIsInputFiltered(void) { return 0; }
 
 #pragma push
 #pragma dont_inline on
