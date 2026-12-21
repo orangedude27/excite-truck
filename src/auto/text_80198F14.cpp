@@ -1543,7 +1543,7 @@ block67:
     return 0;
 }
 
-/* Return the 32-bit field at offset 0xC of the object (physics/collision record). */
+/* Return the shape matrix pointer stored at offset 0xC of a collision shape object. */
 extern "C" s32 getShapeMatrix(void *obj) {
     return ((s32 *)obj)[0xC / 4];
 }
