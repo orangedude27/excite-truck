@@ -4,7 +4,7 @@
 typedef signed long s32;
 
 /* No operation. */
-void noopHybridDisabledHook(void) {}
+/* No-op stub; called from createHybrid when the hybrid feature is disabled. */ void noopHybridDisabledHook(void) {}
 
 /* No operation. */
 void fn_801B6650(void) {}
