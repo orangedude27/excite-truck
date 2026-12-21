@@ -178,7 +178,7 @@ u32 fn_80215FDC(void) {
 #pragma scheduling on
 #undef getCurrentInputNibble
 /* Query stub in the option UI: always answers 1 (true) in this build. */
-u32 fn_80216054(void) {
+u32 optionQueryAlwaysTrueStub2(void) {
     return 1;
 }
 
