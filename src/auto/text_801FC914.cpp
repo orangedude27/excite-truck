@@ -1618,7 +1618,7 @@ extern "C" char* strncpy(char*, const char*, unsigned long);
     if (manager != 0) manager->resetPools(0);
 }
 
-extern "C" void fn_801FEFB4(void* object) {
+extern "C" void drawLargeDronePools(void* object) {
     /* Process the entry pool held at offset 0x1008 of object via drawDronePoolTable. */
     drawDronePoolTable((char*)object + 0x1008);
 }
