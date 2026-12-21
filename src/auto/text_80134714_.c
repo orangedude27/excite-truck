@@ -5,7 +5,7 @@ extern char gUnitStaticObject[4];
 extern void fn_8000D838(void *);
 
 void registerUnitStaticObject(void) {
-    /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
+    /* Startup ctor: add this unit's tagged global object to the runtime's static-destructor chain. */
     fn_8000D838(gUnitStaticObject);
 }
 
