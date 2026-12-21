@@ -287,7 +287,7 @@ extern void getBallStatusText(void *);
 /* Ball-body vtable method: `child` points 0x1EC into the owning object, so recover
  * the BallBody base and forward to getBallStatusText (out params pass through in r4/r5),
  * which reports a status string and flag derived from the ball's state. */
-void fn_8017EB70(void *child) {
+void getBallBodyStatusText(void *child) {
     getBallStatusText((char *)child - 0x1EC);
 }
 
