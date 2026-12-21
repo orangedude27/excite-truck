@@ -1633,7 +1633,7 @@ extern void drawClothGroupEntries(void *);
 extern void simulateManualClothGroup();
 /* Run the manual cloth simulation pass (simulateManualClothGroup) over the global
  * 0x54-stride cloth group held in gNonUniformClothGroup; drawManualClothGroup is its draw twin. */
-void simulateNonUniformClothGroup(void) { simulateManualClothGroup(gNonUniformClothGroup); }
+/* Simulation step of the manual (non-uniform) cloth group: runs simulateManualClothGroup over gNonUniformClothGroup; drawManualClothGroup is its draw twin. */ void simulateNonUniformClothGroup(void) { simulateManualClothGroup(gNonUniformClothGroup); }
 
 #pragma dont_inline on
 /* Draws every entry of a list of 0x54-byte grid meshes (count at +0x2A0)
