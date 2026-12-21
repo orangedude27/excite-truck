@@ -2632,7 +2632,7 @@ extern "C" void VfWidget_clearFlagAndMarkDirty(void *widget) {
  * a body -- sMenuTextWidgetVtable, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
  * lbl_8033EBA0, lbl_8033ED44, lbl_8033EF68 and lbl_8033ECB8 all still point
  * here -- so the default is to do nothing. */
-extern "C" void uiWidgetSlot48Stub(void *widget) {
+/* Empty default for base widget vtable slot 0x48 (vf16), the just-turned-off notice widgetWrapperDisable makes after clearing the enable flag at +0x18; no widget class overrides it. */ extern "C" void uiWidgetSlot48Stub(void *widget) {
 
 }
 
