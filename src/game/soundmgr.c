@@ -755,7 +755,7 @@ extern "C" void fn_802085E8(void) {
  * adaptation.  The sound-object initializer initSound3D in text_802062E8.cpp
  * calls this stub and keeps the returned handle at object+0xC; SoundMgr_playSoundStub2 is
  * the identical stub the other initializer uses. */
-extern "C" void SoundMgr_playSoundStub(void) {
+/* Trampoline used by initSoundObject: tail-calls SoundMgr_playSound with no adaptation. */ extern "C" void SoundMgr_playSoundStub(void) {
 	((void (*)(void))SoundMgr_playSound)();
 }
 
