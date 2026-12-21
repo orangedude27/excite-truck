@@ -2241,7 +2241,7 @@ extern "C" f32 fn_800FD878(void *player) {
     return *(f32 *)((u8 *)player + 0x43C);
 }
 
-/* Set this sound player's float field at +0x454 (paired with getter getStrmPlayerField454). */
+/* Store a value into the StrmPlayer's float field at +0x454 (paired with getStrmPlayerField454). */
 extern "C" void setStrmPlayerField454(void *player, f32 value) {
     *(f32 *)((u8 *)player + 0x454) = value;
 }
