@@ -2908,9 +2908,10 @@ extern "C" void removeNodeToFreeList(void *list, void *targetNode) {
     *((u8 *)node + 0xC) = 0;
 }
 
+/* Returns the first node of the in-use list whose head pointer lives at list+0x8;
+ * nodes link forward through the word at node+0 (used by releaseResourceSet). */
 extern "C" s32 getInUseListHead(void *list) {
-    /* Return the head of the singly-linked list whose head pointer lives at list+0x8. */
-    return *(s32*)((u8*)list + 8);
+    return *(s32 *)((u8 *)list + 8);
 }
 
   #pragma push
