@@ -346,7 +346,7 @@ double sin(double);
 void fn_80177F40(void)
 {
   extern void *lbl_8055E458;
-  extern unsigned char lbl_8055E45C;
+  extern unsigned char gGlobalModeFlag;
   extern int lbl_8055A300;
   extern long gFrameCount;
   extern float sCurrentGameTime;
@@ -372,9 +372,9 @@ void fn_80177F40(void)
     lbl_8055E458 = (void *) ((((int) lbl_8055E458) + 1) & ~f);
   }
   fn_8026C014(1);
-  gGlobalModeFlagPrevFrame = lbl_8055E45C;
+  gGlobalModeFlagPrevFrame = gGlobalModeFlag;
   menuHoldsGamePrevFrame = menuHoldsGameFlag;
-  expireReplayHistory(0, lbl_8055E45C);
+  expireReplayHistory(0, gGlobalModeFlag);
   saved = physicsReadyFlag;
   active = isTileCaptureActive();
   if (active != 0)
@@ -1050,7 +1050,7 @@ extern int lbl_8055E418;
 extern int lbl_8055E420;
 extern int lbl_8055E428;
 extern int raceCarCount;
-extern unsigned char lbl_8055E45C;
+extern unsigned char gGlobalModeFlag;
 extern void __AXDSPInitCallback_801D0CF0(void);
 extern void __AXDSPInitCallback_801D32D0(void);
 extern void getRaceStateBlock(void);
@@ -1202,7 +1202,7 @@ void fn_80178DD4(int arg0)
   field[7] = var_r31;
   menuHoldsGameFlag = var_r31;
   menuHoldsGamePrevFrame = var_r31;
-  lbl_8055E45C = var_r31;
+  gGlobalModeFlag = var_r31;
   gGlobalModeFlagPrevFrame = var_r31;
   registeredElementCount = var_r31;
   *((int *) (base + 0x22E8)) = var_r31;
@@ -1647,7 +1647,7 @@ void* getRecordPlayerCount(void) {
 
 extern char gGlobalModeFlagPrevFrame;
 char fn_801796B4(void) {
-    /* Return the cached global mode flag byte (a per-frame snapshot of lbl_8055E45C) used to switch controller update mode. */
+    /* Return the cached global mode flag byte (a per-frame snapshot of gGlobalModeFlag) used to switch controller update mode. */
     return gGlobalModeFlagPrevFrame;
 }
 
