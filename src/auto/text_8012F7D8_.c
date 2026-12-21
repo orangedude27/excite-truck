@@ -3,7 +3,7 @@
 
 extern char lbl_8055E028[4];
 extern void fn_8000D838(void *queue);
-void fn_8012F7D8(void) {
+void linkDtor_8055E028(void) {
 #define RegisterStaticDtor fn_8000D838
 #define s_dtorRecord lbl_8055E028
     /* C++ static initializer (a .ctors entry): chain this module's
@@ -14,5 +14,5 @@ void fn_8012F7D8(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8012F7D8_0)(void) = fn_8012F7D8;
+__declspec(section ".ctors") void (* const _ctor_fn_8012F7D8_0)(void) = linkDtor_8055E028;
 #pragma force_active reset
