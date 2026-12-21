@@ -136,7 +136,7 @@ void addPendingCounterValue(void) {
 #undef CurrentPlayer
 }
 
-s32 getProfileAchievementCounterValue(s32 counterId, s32 profileIndex) {
+/* Thunk forwarding counterId and profileIndex to getAchievementCounterValue; returns the profile's stored achievements counter value. */ s32 getProfileAchievementCounterValue(s32 counterId, s32 profileIndex) {
 #define GetAchCounterValue getAchievementCounterValue
     /* Profile-init thunk: return the stored achievements counter value for counterId in the given profile. */
     return GetAchCounterValue(counterId, profileIndex);
