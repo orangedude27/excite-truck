@@ -113,7 +113,7 @@ void fn_801282E8(void) {
 }
 
 void setHeapPendingSize(s32 size) {
-    /* Set the pending heap allocation size, consumed by the next MemAllocRing alloc. */
+    /* Store the pending heap size that the next MemAllocRing allocation will consume. */
     #define heapPendingSize gHeapPendingSize
     heapPendingSize = size;
     #undef heapPendingSize
