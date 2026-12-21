@@ -6,10 +6,10 @@ void fn_8000D838(void *arg0);
 
 /* Register lbl_8055E068 as a static-destructor record (see fn_8000D838) so
  * its destructor runs at shutdown. */
-void fn_80133008(void) {
+void initModuleStaticDtorRecord3(void) {
     fn_8000D838(lbl_8055E068);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80133008_0)(void) = fn_80133008;
+__declspec(section ".ctors") void (* const _ctor_fn_80133008_0)(void) = initModuleStaticDtorRecord3;
 #pragma force_active reset
