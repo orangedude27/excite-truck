@@ -416,7 +416,7 @@ extern "C" void addEffectEntry(void*, unsigned int, void*, void*, void*, short);
 }
 
 struct Vec3f { float x, y, z; };
-extern "C" void fn_801E9DD4(int, int);
+extern "C" void noopTerrainChunkScaleHook(int, int);
 extern "C" void noopTerrainChunkHook(void);
 extern "C" int probeGroundSurface(void*, float*);
 extern "C" float PSVECDotProduct(const float*, const float*);
@@ -453,7 +453,7 @@ extern "C" int buildShadowQuad(void* unused, void* arg1, void* arg2, void* arg3,
     b2 = p0[2] + d2[2];
     p1[0] = a0; p1[1] = a1; p1[2] = a2;
     p2[0] = b0; p2[1] = b1; p2[2] = b2;
-    fn_801E9DD4(lbl_8055CA70, lbl_8055CA7C);
+    noopTerrainChunkScaleHook(lbl_8055CA70, lbl_8055CA7C);
     if (probeGroundSurface(ctx, p0) == 0 || probeGroundSurface(ctx, p1) == 0 || probeGroundSurface(ctx, p2) == 0) {
         noopTerrainChunkHook();
         return 0;
@@ -887,7 +887,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
 }
 
 extern float getGameTimeSeconds(int);
-extern void fn_801E9DD4(int, int, float, float, float, float, float, float, float, float, float, float, float, float, float);
+extern void noopTerrainChunkScaleHook(int, int, float, float, float, float, float, float, float, float, float, float, float, float, float);
 extern void noopTerrainChunkHook(void);
 extern void probeGroundSurface(short *, float *);
 extern int fn_802996B0(int *);
@@ -961,7 +961,7 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
   work.points[11] = z34;
   work.points[9] = x34;
   work.points[10] = y34;
-  fn_801E9DD4(lbl_8055CA70, lbl_8055CA7C);
+  noopTerrainChunkScaleHook(lbl_8055CA70, lbl_8055CA7C);
   {
     float step = lbl_805645DC;
     src = work.points;

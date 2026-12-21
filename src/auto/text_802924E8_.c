@@ -865,7 +865,7 @@ void updateCarChunks(void *arg0)
   {
     unsigned int copy[9];
   };
-  extern void fn_801E9DD4(void *, void *, float, float);
+  extern void noopTerrainChunkScaleHook(void *, void *, float, float);
   extern void noopTerrainChunkHook();
   extern int fn_80292BA8(float *, float *, float *, float *);
   extern float lbl_805644D4;
@@ -906,7 +906,7 @@ void updateCarChunks(void *arg0)
   dt = readFrameTime(arg0);
   scale = lbl_805644F8 * dt;
   scale2 = lbl_805644D4 - scale;
-  fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale, lbl_805644F8);
+  noopTerrainChunkScaleHook(lbl_8055C958, lbl_8055C964, scale, lbl_805644F8);
   scale = scale2;
   zeroF = lbl_805644D8;
   oneF = lbl_805644D4;
@@ -1294,7 +1294,7 @@ void updateTerrainChunks(void *effect)
         unsigned char b4a;
         unsigned char pad1;
     };
-    extern void fn_801E9DD4(void *, void *, float, float); /* empty stub in the ROM */
+    extern void noopTerrainChunkScaleHook(void *, void *, float, float); /* empty stub in the ROM */
     extern void noopTerrainChunkHook(void);                         /* empty stub in the ROM */
     extern int fn_80292BA8(float *, float *, float *, float *); /* pushes pos/vel off the plane (arg2 point, arg3 normal) */
     extern void *lbl_8055C958;
@@ -1313,7 +1313,7 @@ void updateTerrainChunks(void *effect)
     dt = readFrameTime(effect);
     scale2 = 0.2f * dt;
     scale = 1.0f - scale2;
-    fn_801E9DD4(lbl_8055C958, lbl_8055C964, scale2, 0.2f);
+    noopTerrainChunkScaleHook(lbl_8055C958, lbl_8055C964, scale2, 0.2f);
     cur = (struct Chunk *) (((unsigned char *) effect) + 0x2C);
     kept = 0;
     iter = 0;

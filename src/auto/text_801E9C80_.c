@@ -66,7 +66,7 @@ extern f32 lbl_80562E2C;
 }
 
 /* No-op stub. */
-void fn_801E9DD4(void) {
+void noopTerrainChunkScaleHook(void) {
 
 }
 
