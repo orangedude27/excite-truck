@@ -1075,7 +1075,7 @@ extern void initTrackMesh(void);
 extern void buildFenceRopeThunk(void);
 extern void fn_801AE4C4(void);
 extern void initTireListTable(void);
-extern void fn_801B06C8(void);
+extern void noopStartupInitHook(void);
 extern void initDeitySlots(void);
 extern void Deity_snapshotScheduleBaseTime(void);
 extern void initCollisionSoundManager(void);
@@ -1169,7 +1169,7 @@ void fn_80178DD4(int arg0)
   initCollisionSoundManager();
   initTrackMesh();
   initTireListTable();
-  fn_801B06C8();
+  noopStartupInitHook();
   InitAlarmEventQueue();
   initDamageCarInfoTable();
   initVehicleAndAudioState();
