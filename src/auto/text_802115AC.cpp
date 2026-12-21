@@ -2127,9 +2127,9 @@ extern "C" char sNoActiveWindowText[];
 }
 #pragma dont_inline reset
 #define DELTA_TIME sFrameDeltaTime  /* .sbss: clamped per-frame delta time, updated by updateFrameDeltaTime */
+/* Return the current frame's delta time in seconds, as clamped by updateFrameDeltaTime. */
 extern "C" f32 getFrameDeltaTime(void) {
-    /* Return the current frame's clamped delta time in seconds. */
-    return DELTA_TIME;
+    return sFrameDeltaTime;
 }
 
 #pragma use_lmw_stmw off
