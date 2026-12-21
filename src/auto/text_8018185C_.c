@@ -2969,7 +2969,7 @@ void setTruckFloat25E8(void *truck, f32 value) {
     *(f32 *)((u8 *)truck + 0x25E8) = value;
 }
 
-void setTruckFloat25EC(void *car, float value) {
+/* Set the car's float at +0x25EC, the last of the contiguous setter fields +0x25DC/+0x25E0/+0x25E4/+0x25E8/+0x25EC written per frame by the driving and replay logic. */ void setTruckFloat25EC(void *car, float value) {
     /* Set the car's float tuning parameter at offset 0x25EC (one of a run of interpolated fields). */
     *(float *)((unsigned char *)car + 0x25EC) = value;
 }
