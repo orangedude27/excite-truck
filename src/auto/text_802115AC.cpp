@@ -3024,7 +3024,7 @@ extern "C" void moveWidgetTo(void);
 }
 
 /* Widget-wrapper vtable method at slot 0x18: default implementation returns -1 as an invalid/empty sentinel. */
-extern "C" s32 widgetWrapperDefaultInvalidSentinel(void) {
+/* Widget-wrapper vtable method at slot 0x18: default implementation returns -1 as an invalid/empty sentinel. */ extern "C" s32 widgetWrapperDefaultInvalidSentinel(void) {
     return -1;
 }
 
