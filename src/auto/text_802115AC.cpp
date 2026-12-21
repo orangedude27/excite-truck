@@ -2620,7 +2620,7 @@ extern "C" void widgetDefaultPointerPressedStub(void *widget, s32 x, s32 y) {
  * layout wrapper's enable forwarder (widgetWrapperEnable, which sets the +0x18 flag) on
  * the wrapped widget.  A subclass that wants behaviour on enable overrides it;
  * the base widget has nothing to do, so the default does nothing. */
-extern "C" void fn_8021546C(void) {
+extern "C" void uiWidgetEnableStub(void) {
 
 }
 
