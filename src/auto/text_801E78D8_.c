@@ -757,7 +757,7 @@ extern "C" void drawPlayerScene(void) {
 #pragma cplusplus off
 #pragma scheduling on
 /* No-op stub. */
-void noopStub801E85A0(void) {
+/* Unreferenced empty stub (blr only) between drawPlayerScene and GetRacerCount. */ void noopStub801E85A0(void) {
 
 }
 
