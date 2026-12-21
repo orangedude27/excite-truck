@@ -3,7 +3,7 @@
 
 extern unsigned char lbl_8055FB20;
 extern char gTreeHitRecords[];
-extern void fn_802C1C28(void);
+extern void noOpTreeHitRecordCtor(void);
 extern char lbl_8032CEB4[];
 extern char lbl_8032DB08[];
 extern char lbl_8034AF48[];
@@ -16,7 +16,7 @@ void fn_802C1BB4(void) {
   unsigned short db08;
   int af48;
   fn_8000D838(&lbl_8055FB20);
-  fn_8002F53C(gTreeHitRecords, fn_802C1C28, 0, 0x48, 8);
+  fn_8002F53C(gTreeHitRecords, noOpTreeHitRecordCtor, 0, 0x48, 8);
   db08 = (int) lbl_8032DB08;
   af48 = (int) lbl_8034AF48;
   p = (volatile int *) (&gTreeHitListener);
