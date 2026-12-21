@@ -3536,7 +3536,7 @@ extern f32 defaultSubTaskValue(void);
 }
 
 /* Empty stub. */
-void levelSelectMenuNoopSlot0x40(void) {
+/* Empty virtual at slot +0x40 of the challenge level-select menu vtable lbl_8032F790, between levelSelectDefaultZeroVirtual and drawChallengeLevelSelectMenu; reached only through the vtable. */ void levelSelectMenuNoopSlot0x40(void) {
 
 }
 
