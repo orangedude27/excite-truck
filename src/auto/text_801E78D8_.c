@@ -6,7 +6,7 @@ extern unsigned long sSlotConfigIdCache[];
 extern char lbl_8055EB08, lbl_8055EB10, lbl_8055EB12, lbl_8055EB20;
 extern float *playerFrameData;
 extern long lbl_8055EB0C;
-extern void *lbl_8055EB30;
+extern void *sSceneEntryCount;
 extern float lbl_80562DA4;
 extern void *memcpy(void *, const void *, unsigned long);
 extern int getContestSlotEntry(long);
@@ -141,7 +141,7 @@ void resetSoundGroupCount(void) {
     WaitForNamedResource("race.res");
     memcpy(sBss100, (void *)scene, 0x3f8);
     lbl_8055EB12 = 1;
-    lbl_8055EB30 = (void *)getRecordEntryCount();
+    sSceneEntryCount = (void *)getRecordEntryCount();
     lbl_8055EB2C = (void *)-1;
     updateProgressMessage(lbl_8055AF14, lbl_80562DA0);
     initTuneDashGui(); PumpSystemTasks();
@@ -208,7 +208,7 @@ void beginRaceScene(long sceneData) {
     #define worldReady          lbl_8055EB10  /* the world is usable */
         #define worldStarted        lbl_8055EB12
     #define frameStepped        lbl_8055EB20  /* at least one frame was stepped */
-    #define sceneEntryCount     lbl_8055EB30  /* getRecordEntryCount() as taken at world start */
+    #define sceneEntryCount     sSceneEntryCount  /* getRecordEntryCount() as taken at world start */
     #define PROGRESS_STEP       lbl_80562DB0  /* 100.0f added per stage */
     #define WORLD_END_TARGET    lbl_80562DAC  /* 8500.0f */
     #define PHYSICS_END_TARGET  lbl_80562DA0  /* 500.0f */
@@ -263,7 +263,7 @@ void beginRaceScene(long sceneData) {
     extern char gSceneOwnedElsewhere;
     extern char lbl_8055EB12;
     extern char lbl_8055EB20;
-    extern void *lbl_8055EB30;
+    extern void *sSceneEntryCount;
     char *strings = stageStrings;
     long byteOffset;
     long index;
@@ -767,10 +767,10 @@ void* GetRacerCount(void) {
     return lbl_8055EB2C;
 }
 
-extern void *lbl_8055EB30;
-/* Return sceneEntryCount (lbl_8055EB30), the registered-entry count snapshotted from getRecordEntryCount() at world start. */
+extern void *sSceneEntryCount;
+/* Return sceneEntryCount (sSceneEntryCount), the registered-entry count snapshotted from getRecordEntryCount() at world start. */
 void* getSceneEntryCount(void) {
-    return lbl_8055EB30;
+    return sSceneEntryCount;
 }
 
 extern void *sCurrentPlayerIndex;
