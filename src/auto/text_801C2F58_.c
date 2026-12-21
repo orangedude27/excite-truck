@@ -2341,8 +2341,8 @@ void applyWhoListAll(void) {
     if (sWhoNotList[0] == 0) {
         strcpy(sWhoNotList, STR_NOBODY);
     }
-    set_text_entry(0);
-    sMenuAction = menu_action_idle;
+      set_text_entry(0);
+  sMenuAction = menuActionIdle;
     sTextFieldFlag = 1;
 }
 
