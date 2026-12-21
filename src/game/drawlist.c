@@ -425,7 +425,7 @@ void HomeMenu_applySavedFade(int flags) {
 extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
 /* Wrapper around the fade-colour setter HomeMenu_setFade: set the screen fade colour
  * to the packed aRGB value `color` and switch fading on. */
-void fn_802C88CC(unsigned int color) {
+void enableFadeWithColor(unsigned int color) {
     HomeMenu_setFade(color, 1);
 }
 

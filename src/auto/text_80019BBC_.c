@@ -851,7 +851,7 @@ extern void selectViewTexture(int, int);
 extern double __ieee754_tan(float);
 extern void DrawList_saveProjection(float *, float, float, float, float);
 extern void DrawList_saveViewport(int *, int, int, int, int);
-extern void fn_802C88CC(int);
+extern void enableFadeWithColor(int);
 extern int setViewRangeEnabled(int);
 extern void DrawList_loadMatrix(float *, float, float);
 extern void DrawList_ResetAndBeginMode2(int);
@@ -889,7 +889,7 @@ void bakeTrackMarkerTexture(void *obj) {
     DrawList_saveProjection(frame.projParams, aspectRatio - MARKER_ONE, MARKER_ONE + aspectRatio, (float)angleRad, tanHalf);
     tanHalf = *(float *)((char *)obj + 0x1C);
     DrawList_saveViewport(frame.viewport, 0, 0, (int)tanHalf, (int)tanHalf);
-    fn_802C88CC(0xFFFFFF);
+    enableFadeWithColor(0xFFFFFF);
     savedState = setViewRangeEnabled(0);
     frame.modelMtx[9] = MARKER_ZERO; frame.modelMtx[10] = aspectRatio; frame.modelMtx[11] = MARKER_ZERO;
     frame.modelMtx[0] = MARKER_ONE; frame.modelMtx[1] = MARKER_ZERO; frame.modelMtx[2] = MARKER_ZERO;
