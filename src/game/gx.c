@@ -788,7 +788,7 @@ void initGraphicsSubsystem(void) {
 /* No-op callback passed to the GX buffer manager during startup when it
  * creates gGxRecordTable over the display-list buffer; only a placeholder
  * callback is needed here, so this does nothing. */
-void gxBufferManagerNoopCallback(void) {
+/* No-op callback passed to the GX buffer manager at startup when it creates gGxRecordTable over the display-list buffer; only a placeholder is needed. */ void gxBufferManagerNoopCallback(void) {
 }
 
 int GX_IsXFBSet(void) {
