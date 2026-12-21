@@ -401,7 +401,7 @@ void *getPlayerFrameData(void) {
 }
 
 extern void *waitForPhysicsInit(void);
-extern void fn_80176BA8(void);
+extern void noopPhysicsStub(void);
 extern void fn_80287974(void);
 extern void startupGameSubsystems(void);
 extern void fn_801EA400(void);
@@ -478,7 +478,7 @@ void updateFrameData(void) {
         updateWorldObject(((long *)lbl_8055EB40)[i], (char *)obj + 0x2ee8);
     for (i = 0, j = 0; i < (long)getRealCarRecordCount(); i++, j += 0x38)
         updateCarRecordLiveState(i, (char *)playerFrameData + j + 0x3a0);
-    fn_80176BA8();
+    noopPhysicsStub();
     fn_80287974();
     startupGameSubsystems();
     fn_801EA400();

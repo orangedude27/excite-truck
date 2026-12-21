@@ -788,7 +788,7 @@ done:
 }
 
 /* Empty stub. */
-void fn_80176BA8(void) {
+void noopPhysicsStub(void) {
 
 }
 
