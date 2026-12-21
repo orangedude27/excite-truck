@@ -1053,7 +1053,7 @@ extern "C" s32 isRacerStillRacing(void *raceState, s32 carIndex) {
 }
 #pragma cplusplus reset
 /* Returns the 32-bit integer field at offset 0x108 of the given object. */
-s32 getEventField108(void *object) { return *(s32 *)((u8 *)object + 0x108); }
+/* Return the 32-bit field at offset 0x108 of the event object (callers gate HUD labels on it being positive). */ s32 getEventField108(void *event) { return *(s32 *)((u8 *)event + 0x108); }
 
 /* Getter: return the float timer at +0x8 of the object (advanced by advanceScaledTimer). */
 /* Getter: return the scaled timer float at +0x8 of the object. */ f32 getScaledTimerValue(void *obj) {
