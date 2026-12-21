@@ -1471,7 +1471,7 @@ extern "C" s32 fn_800ECFE8(void *obj) {
     return ((s32 *)obj)[0x1C / 4];
 }
 
-extern "C" s32 fn_800ECFF0(void) {
+extern "C" s32 archiveStreamStatePredicate30(void) {
     // Trivial predicate stub in the nw4r::snd memory sound archive interface group; always reports false (0).
     return 0;
 }
