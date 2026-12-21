@@ -1864,11 +1864,11 @@ void fn_802CC60C(void) {
 
 /* Set the texture-system flag (gTextureUpdateEnabled): zero disables per-entry texture
  * processing/updates; nonzero enables it. Read back by fn_802CC744. */
-void fn_802CC73C(char enabled) {
+void setTextureUpdateEnabled(char enabled) {
     gTextureUpdateEnabled = enabled;
 }
 
-/* Returns gTextureUpdateEnabled, the texture-system flag set through fn_802CC73C.
+/* Returns gTextureUpdateEnabled, the texture-system flag set through setTextureUpdateEnabled.
  * Zero disables per-entry texture processing/updates; shown on the debug overlay. */
 char fn_802CC744(void) {
     return gTextureUpdateEnabled;

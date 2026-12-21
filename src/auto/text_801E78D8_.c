@@ -26,7 +26,7 @@ extern void setupCarPreviewScreen(void *, long, long);
 extern void fn_8001A1F0(void);
 extern void setFadeColorByViewMode(void);
 extern void DrawList_setViewport(long, long, long, long);
-extern void fn_802CC73C(int);
+extern void setTextureUpdateEnabled(int);
 extern void updateWaterReflectionDuringIntroOrPlayer0(void);
 extern void drawPlayerScene(void);
 extern int modeTimerPastIntro(void);
@@ -563,7 +563,7 @@ extern "C" void drawSceneObjects(void) {
     fn_8001A1F0();
     setFadeColorByViewMode();
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-    fn_802CC73C((int)((long)sRacerCount <= 2));
+    setTextureUpdateEnabled((int)((long)sRacerCount <= 2));
     playerIndex = 0;
     goto first_check;
 first_loop:
@@ -580,7 +580,7 @@ second_loop:
     playerIndex++;
 second_check:
     if (playerIndex < (long)sRacerCount) goto second_loop;
-    fn_802CC73C(1);
+    setTextureUpdateEnabled(1);
     sCurrentPlayerIndex = (void *)-1;
     if (modeTimerPastIntro() == 0 && (long)sRacerCount > 1) {
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
