@@ -38,9 +38,9 @@ int alwaysFalseDefaultCallback(void) { return 0; }
     return;
 }
 
-void fn_8000ACA8(void) {
+void noopRunCallbackSlot(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACA8, noopDefaultCallbackFifth);
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, noopRunCallbackSlot, noopDefaultCallbackFifth);
        does nothing in this build. */
     return;
 }
