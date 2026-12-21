@@ -2406,7 +2406,7 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
  * file's UI class group -- the run of stubs fn_80148218 / uiClassFalseQueryStub /
  * uiClassFalseQueryStub2 / uiClassNoopStub / fn_8014822C that sits between the 2D-drawing
  * helpers (drawPaneQuad .. popScreenOffset) and the adapter sub-object's virtuals
- * (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).  Nothing in the game's
+ * (getInvalidMenuItemValue .. adapterSubobjectNoopDtor, vtable sAdapterVtable).  Nothing in the game's
  * code names them, so they run only through the pointer table they sit in. */
 extern "C" void fn_80148218(void) {
 }
@@ -2428,7 +2428,7 @@ extern "C" void uiClassFalseQueryStub2(void) {
 /* No-op default implementation: the last of the four unimplemented virtual
  * stubs fn_80148218 / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub that sit between
  * this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset) and the adapter
- * sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).
+ * sub-object's virtuals (getInvalidMenuItemValue .. adapterSubobjectNoopDtor, vtable sAdapterVtable).
  * Nothing in the game's code calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
 /* Empty per-element destructor passed to constructNewArray by collectNamedItems; named items need no cleanup. */ extern "C" void uiClassNoopStub(void) {
@@ -2488,7 +2488,7 @@ extern "C" s32 DVDGetCurrentDiskID(void) {
  * no-op, because this sub-object is embedded in its owner and is never freed
  * on its own; the same empty body also answers the base's pure virtual at slot
  * 0x24. */
-extern "C" void fn_80148280(void) {
+extern "C" void adapterSubobjectNoopDtor(void) {
 
 }
 
@@ -3002,7 +3002,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
 /* No-op default implementation: the last of the five unimplemented virtual
  * stubs fn_80148218 / uiClassFalseQueryStub / uiClassFalseQueryStub2 / uiClassNoopStub / fn_8014822C
  * that sit between this file's 2D-drawing helpers (drawPaneQuad .. popScreenOffset)
- * and the adapter sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable
+ * and the adapter sub-object's virtuals (getInvalidMenuItemValue .. adapterSubobjectNoopDtor, vtable
  * sAdapterVtable).  Nothing calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
 extern "C" void fn_8014822C(void) {
