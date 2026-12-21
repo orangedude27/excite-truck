@@ -2824,7 +2824,7 @@ extern "C" void refreshScrollListWidget(void *);
 extern "C" void uiContextRelease(void *);
 extern "C" void *gIntensityFadeVtable[];
 extern "C" u8 rotImageVtable[];
-extern "C" void refreshScrollListWidgetThunk(void) {
+/* Tail-call thunk into refreshScrollListWidget, passing the caller's r3 object pointer through unchanged. */ extern "C" void refreshScrollListWidgetThunk(void) {
     /* Argument-forwarding thunk: tail-branch to refreshScrollListWidget. The no-argument call
        keeps the incoming r3 (the object pointer) intact as the callee's `this`. */
     ((void (*)())refreshScrollListWidget)();
