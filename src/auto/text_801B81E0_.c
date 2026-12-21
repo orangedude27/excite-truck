@@ -803,7 +803,7 @@ int nullAmasterEventNeverOver(void) { return 0; }
 }
 
 /* No-op stub. */
-void fn_801B8AF0(void) {
+void noopStub801B8AF0(void) {
 
 }
 
