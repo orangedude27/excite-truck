@@ -305,18 +305,18 @@ extern f32 lbl_805625A0, lbl_805625A4, lbl_805625A8, lbl_805625AC;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void updateSpinningPhob(void *arg0)
+/* Per-frame update of an active spinning phob body: run the rigid-body step, clamp Y to the -500 cull height, damp the angular (+0x124) and linear (+0x118) velocities, and while the body still spins apply a righting torque about the up axis plus a yaw torque taken from the velocity, then probe the ground under it; a body with no ground contact stays parked at the cull height. */ void updateSpinningPhob(void *phob)
 {
-  u8 *self = (u8 *) arg0;
-  f32 velocityMag;
-  f32 speed;
-  f32 scale;
-  f32 factor;
-  f32 vec[3];
-  s32 result[3];
-  f32 crossAxis[3];
+  u8 *self = (u8 *) phob;
+  f32 angularSpeed;
+  f32 value;
+  f32 impulseScale;
+  f32 normalizedScale;
+  f32 torqueVec[3];
+  s32 probePoint[3];
+  f32 upAxis[3];
   f32 v118;
-  f32 axis[3];
+  f32 yawAxis[3];
   f32 v120;
   f32 v128;
   f32 v124;
@@ -327,7 +327,7 @@ void updateSpinningPhob(void *arg0)
   f32 out118;
   f32 out12c;
   f32 out128;
-  s32 active;
+  s32 noGround;
   if ((*((u8 *) (self + 0x1F8))) != 0)
   {
     f32 v12c;
@@ -342,45 +342,45 @@ void updateSpinningPhob(void *arg0)
     *((f32 *) (self + 0x118)) *= 0.9996674f;
     *((f32 *) (self + 0x11C)) *= 0.9996674f;
     *((f32 *) (self + 0x120)) *= 0.9996674f;
-    velocityMag = PSVECMag(self + 0x124);
-    active = 1;
-    if (velocityMag > lbl_805625A4)
+    angularSpeed = PSVECMag(self + 0x124);
+    noGround = 1;
+    if (angularSpeed > lbl_805625A4)
     {
-      speed = *((f32 *) (self + 0x40));
-      crossAxis[0] = lbl_80562578;
-      crossAxis[1] = lbl_80562588;
-      crossAxis[2] = lbl_80562578;
-      PSVECCrossProduct(self + 0x3C, crossAxis, vec);
-      scale = lbl_805625A8 * speed;
-      speed = PSVECMag(vec);
+      value = *((f32 *) (self + 0x40));
+      upAxis[0] = lbl_80562578;
+      upAxis[1] = lbl_80562588;
+      upAxis[2] = lbl_80562578;
+      PSVECCrossProduct(self + 0x3C, upAxis, torqueVec);
+      impulseScale = lbl_805625A8 * value;
+      value = PSVECMag(torqueVec);
       {
-        f32 denominator = (lbl_80562588 > speed) ? (lbl_80562588) : (speed);
-        factor = scale / denominator;
+        f32 denominator = (lbl_80562588 > value) ? (lbl_80562588) : (value);
+        normalizedScale = impulseScale / denominator;
       }
-      vec[0] *= factor;
-      vec[1] *= factor;
-      vec[2] *= factor;
-      applySpinImpulse(arg0, vec);
-      scale = PSVECDotProduct(self + 0x3C, self + 0x118) / velocityMag;
-      axis[1] = lbl_805625AC * scale;
-      axis[0] = lbl_80562578;
-      axis[2] = lbl_80562578;
-      applySpinImpulse(arg0, axis);
+      torqueVec[0] *= normalizedScale;
+      torqueVec[1] *= normalizedScale;
+      torqueVec[2] *= normalizedScale;
+      applySpinImpulse(phob, torqueVec);
+      impulseScale = PSVECDotProduct(self + 0x3C, self + 0x118) / angularSpeed;
+      yawAxis[1] = lbl_805625AC * impulseScale;
+      yawAxis[0] = lbl_80562578;
+      yawAxis[2] = lbl_80562578;
+      applySpinImpulse(phob, yawAxis);
       {
-        s32 x;
-        s32 y;
-        y = *((volatile s32 *) (self + 0x60));
-        x = *((volatile s32 *) (self + 0x64));
-        result[0] = y;
-        result[1] = x;
-        result[2] = *((volatile s32 *) (self + 0x68));
+        s32 posY;
+        s32 posX;
+        posX = *((volatile s32 *) (self + 0x60));
+        posY = *((volatile s32 *) (self + 0x64));
+        probePoint[0] = posX;
+        probePoint[1] = posY;
+        probePoint[2] = *((volatile s32 *) (self + 0x68));
       }
-      if (probeGroundSurface(self + 0x6C, result) != 0)
+      if (probeGroundSurface(self + 0x6C, probePoint) != 0)
       {
-        active = 0;
+        noGround = 0;
       }
     }
-    if (active != 0)
+    if (noGround != 0)
     {
       *((f32 *) (self + 0x64)) = lbl_80562598;
     }
