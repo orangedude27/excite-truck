@@ -3803,7 +3803,7 @@ struct SurfaceChangeAse {
 /* SurfaceChange_ASE virtual hook at vtable +0x1C (the slot between state() and
  * apply()).  The shared ActionSequenceEvent default for this slot returns 0,
  * returns 0, and this effect keeps that default: it reports no extra result. */
-int surfaceChangeAseZeroResultStub(void) {
+/* ActionSequence virtual at vtable slot +0x30: base-class stub that always reports 0. */ int surfaceChangeAseZeroResultStub(void) {
     return 0;
 }
 
