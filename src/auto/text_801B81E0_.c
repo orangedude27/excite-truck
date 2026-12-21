@@ -798,7 +798,7 @@ void nullAmasterSlot0CNoop(void) {
 int nullAmasterEventNeverOver(void) { return 0; }
 
 /* Null arena-event master virtual method (vtable nullAmasterVtable): no-op. */
-void noopAmasterVirtual(void) {
+/* Null arena-event master virtual method (vtable nullAmasterVtable): no-op. */ void noopAmasterVirtual(void) {
 
 }
 
