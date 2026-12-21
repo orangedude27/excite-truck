@@ -126,15 +126,15 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
                 continue;
             }
             edge = (f32 *)(tri + 0x18);
-            proj.x = local.x + *(f32 *)(tri + 8) * dist;
+            { __typeof__(*(f32 *)(tri + 8) * dist) __load_first = *(f32 *)(tri + 8) * dist; proj.x = local.x + __load_first; }
             proj.y = local.y + *(f32 *)(tri + 0xC) * dist;
             proj.z = local.z + *(f32 *)(tri + 0x10) * dist;
             {
                 register f32 *v0 = (f32 *)(*(u8 **)(mesh + 8) + *(s16 *)(tri + 2) * 0xC);
                 f32 *v1 = (f32 *)(*(u8 **)(mesh + 8) + *(s16 *)(tri + 4) * 0xC);
                 f32 *v2 = (f32 *)(*(u8 **)(mesh + 8) + *(s16 *)(tri + 6) * 0xC);
-                p[1][0] = v1[0]; p[1][1] = v1[1]; p[1][2] = v1[2];
-                p[0][0] = v0[0]; p[0][1] = v0[1]; p[0][2] = v0[2];
+                p[1][0] = v1[0]; p[1][2] = v1[2]; p[1][1] = v1[1];
+                p[0][0] = v0[0]; p[0][2] = v0[2]; p[0][1] = v0[1];
                 p[2][0] = v2[0]; p[2][1] = v2[1]; p[2][2] = v2[2];
             }
             nout = 0;
@@ -170,21 +170,21 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
             cp = proj;
             if (nout == 1) {
                 unsigned o = outs[0];
-                unsigned int nx;
+                
                 Vec801CF a, b;
                 f32 s = -d[o];
                 f32 dAB, dA, dB;
                 cp.y = proj.y + edge[o * 3 + 1] * s;
                 a = *(Vec801CF *)p[o];
                 cp.x = proj.x + edge[o * 3] * s;
-                nx = (o + 1) % 3;
-                b = *(Vec801CF *)p[nx];
+                triOff = (o + 1) % 3;
+                b = *(Vec801CF *)p[triOff];
                 cp.z = proj.z + edge[o * 3 + 2] * s;
                 dAB = PSVECSquareDistance((f32 *)&a, (f32 *)&b);
                 dA = PSVECSquareDistance((f32 *)&cp, (f32 *)&a);
                 dB = PSVECSquareDistance((f32 *)&cp, (f32 *)&b);
                 if (dA > dAB) {
-                    last = nx - 2;
+                    last = triOff - 2;
                     nout = 2;
                 } else if (dB > dAB) {
                     nout = 2;
@@ -193,8 +193,8 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
             }
             if (nout == 0) {
                 cp.x = proj.x;
-                cp.z = proj.z;
                 cp.y = proj.y;
+                cp.z = proj.z;
             } else if ((int)nout == 2) {
                 register u32 m = (last + 2) % 3;
                 if (!(flags & (1 << m))) {
@@ -445,7 +445,7 @@ extern void swapMeshBytes(void *);
 }
 #pragma scheduling on
 /* Release a resource reference (tail-calls the resource manager's release path). */
-void releaseResourceHandle(void) {
+/* Tail-call alias of releaseResource. */ void releaseResourceHandle(void) {
     releaseResource();
 }
 
