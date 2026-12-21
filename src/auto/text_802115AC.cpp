@@ -629,7 +629,7 @@ extern "C" float lbl_80563440;
 extern "C" float lbl_80563444;
 extern "C" double lbl_80563448;
 /* Bootstraps the UI subsystem (initUiSubsystem) in mode 1 during game-menu init. */
-extern "C" void initUiSubsystemMode1(void) { initUiSubsystem(1); }
+/* Tail call: bootstrap the UI subsystem in mode 1 (InitGameMenuSubsystems, MSingle_EndEventFrame). */ extern "C" void initUiSubsystemMode1(void) { initUiSubsystem(1); }
 
 /* Shuts the UI subsystem down for good: the counterpart of the initUiSubsystemMode1
  * bootstrap. The non-zero argument takes shutdownUISubsystem's full-release path,
