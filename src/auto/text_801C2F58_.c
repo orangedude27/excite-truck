@@ -2240,7 +2240,7 @@ void applyWhoNotList(void) {
 #pragma pop
 /* Resets the debug menu text-input/filter state: clears menu flags, sets the idle menu action, empties the "who" and "who-not" name lists, and closes the text entry field. */
 /* Resets the debug menu text-input/filter state: clears menu flags, sets the idle menu action, empties the "who" and "who-not" name lists, and closes the text entry field. */ void resetDebugMenuState(void) {
-    void (*callback)(void) = menu_action_idle;
+    void (*callback)(void) = menuActionIdle;
     sDebugMenuFlag = 0;
     sInterludeMenuFlag = 0;
     sDebugPosFlag = 0;
