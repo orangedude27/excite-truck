@@ -1761,7 +1761,7 @@ void fn_801C6CB0(void) {
     return;
 }
 
-void fn_801C6CB4(void) {
+void openDebugTextEntry(void) {
 #define setEnabled setDebugTextEntryActive
     /* Callback that switches on the feature controlled by setDebugTextEntryActive (enabled = 1). */
     setEnabled(1);
@@ -2615,7 +2615,7 @@ void fn_801C855C(void)
   char *base = lbl_80336B00;
   void *root;
   struct Entry *items;
-  void *cb4 = (void *) fn_801C6CB4;
+  void *cb4 = (void *) openDebugTextEntry;
   void *cb0 = (void *) fn_801C6CB0;
   void *temp;
   root = (void *) operatorNewArray(0x210, &lbl_8055AA70);
