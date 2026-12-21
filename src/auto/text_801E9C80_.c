@@ -237,7 +237,7 @@ s32 queueGroundLayerInfluence(s32);
 /* Thunk: normalize `groundValue` to a boolean and tail-call queueGroundLayerInfluence; the caller's x stays in f1. */ void queueGroundInfluenceBool(s32 x, s32 groundValue) { ((void (*)(s32, s32))queueGroundLayerInfluence)(x, groundValue != 0); }
 
 /* Thunk: apply pending accumulated values to all active entries. */
-void flushPendingGroundEntriesThunk(void) {
+/* Thunk: tail-call flushPendingGroundEntries to apply pending ground values. */ void flushPendingGroundEntriesThunk(void) {
     flushPendingGroundEntries();
 }
 
