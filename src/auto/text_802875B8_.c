@@ -395,7 +395,7 @@ void startupGameSubsystems(void) {
     updateEffectSystems();
     updateSkidSystem();
     fn_80297980();
-    fn_80294CC4();
+    noopSubsystemInitHook();
     WaterPool_StepAll();
     updateEffectRecords();
     fn_80292698();
