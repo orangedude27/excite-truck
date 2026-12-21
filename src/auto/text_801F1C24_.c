@@ -1807,7 +1807,7 @@ extern unsigned char gDrawEntryPoolTag[];
 }
 
 /* No-op stub. */
-void noopWaterObjectVirtualStub(void) {
+/* Empty stub among the unsupported Water object's methods; likely an empty vtable slot (no source callers). */ void noopWaterObjectVirtualStub(void) {
 
 }
 
