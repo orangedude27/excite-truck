@@ -162,7 +162,7 @@ s32 getAchievementSrcCoefId(s32 coefIndex) {
 #undef GetAchLevelValue
 }
 
-void getAchievementThresholdCount(void) {
+/* Alias thunk: branches to getCounterLevelCount, forwarding the counter id in r3 to return how many threshold levels it has. */ void getAchievementThresholdCount(void) {
 #define GetAchievementThresholdCount getCounterLevelCount
     /* Tail-call thunk: forwards the achievement/counter id to return how many thresholds that achievement has. */
     GetAchievementThresholdCount();
