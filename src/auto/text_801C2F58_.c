@@ -730,7 +730,7 @@ extern s32 getOverlayFadeValue(void);
 extern s32 countLoadingModPoolEntries(void);
 extern s32 requestPhysicsMode(s32, s32);
 extern float lbl_8055A958, lbl_805629B0, lbl_805629AC;
-extern s32 fn_80179318(void);
+extern s32 getRaceStepCount(void);
 extern void fn_80176858(void);
 extern s32 lbl_8055E7EC;
 extern void unloadCurrentStreamBank(s32, s32);
@@ -872,9 +872,9 @@ __repair_literal = 4;
             wait = 1;
             if ((u8)lbl_8055E7E8 == 0) {
                 lbl_8055E7E8 = 1;
-                lbl_8055E7EC = fn_80179318();
+                lbl_8055E7EC = getRaceStepCount();
                 fn_80176858();
-            } else if (lbl_8055E7EC == fn_80179318()) {
+            } else if (lbl_8055E7EC == getRaceStepCount()) {
             } else {
                 wait = 0;
             }
