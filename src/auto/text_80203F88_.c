@@ -108,9 +108,7 @@ int fn_80204024(void) {
     return 0;
 }
 
-int isObjectSetupActive(void) {
-    /* Another of this unit's trivial virtual-method stubs: always answers 0/false.
-     * The world-setup path calls it as a "setup already active" guard (it never is). */
+/* World-setup guard stub: always answers 0, so initObjectResourcesIfIdle's "setup already active" check never fires. */ int isObjectSetupActive(void) {
     return 0;
 }
 
