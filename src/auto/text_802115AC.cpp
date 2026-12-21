@@ -3185,7 +3185,7 @@ extern "C" void timedUiGroupSlot4CStub(void *controller) {
  * still-running test at slot 0x58.  The class implements only the timer start
  * (slot 0xC), the expiry tick (slot 0x1C) and that test, so no vtable of the
  * family overrides this slot and the default does nothing. */
-extern "C" void timedUiGroupDefaultSlot50(void *controller) {
+/* Default no-op for vtable slot 0x50 (message slot) of the timed UI-group controller; no vtable of the family overrides it. */ extern "C" void timedUiGroupDefaultSlot50(void *self) {
 
 }
 
