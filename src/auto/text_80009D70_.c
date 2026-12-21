@@ -463,7 +463,7 @@ void queueTrackEffectSetLoads(void) {
  * items and weather name, set flags/strings, init subsystems, and cache the speech id. */
 void loadTrackResources(void* track)
 {
-    extern void fn_802E3D00(void);
+    extern void fileNoopSceneTransitionHook(void);
     extern void* getContestSlotEntry(void*);
     extern void PostProgressMessage(void*, s32, s32, f32);
     extern void advanceProgressMessage(void);
@@ -482,7 +482,7 @@ void loadTrackResources(void* track)
     s32 compareResult;
     u32 differs;
 
-    fn_802E3D00();
+    fileNoopSceneTransitionHook();
     ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x18, 0x40, &lbl_80558A34, track);
     resource = getContestSlotEntry(*(void**)((u8*)track + 0x3E4));
     sTrackRoot = (u32)resource;

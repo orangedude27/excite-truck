@@ -251,7 +251,7 @@ void beginRaceScene(long sceneData) {
     extern void clearPendingGroundEntriesThunk(void);
     extern void closeResourceTable(void);
     extern void shutdownTuneDashGui(void);
-    extern void fn_802E3D00(void);
+    extern void fileNoopSceneTransitionHook(void);
     extern void noopSceneLifecycleCallback(void);
     extern char lbl_80339BA0[];
     extern char lbl_8055AF1C;
@@ -327,7 +327,7 @@ void beginRaceScene(long sceneData) {
     { int notReady = 0; worldReady = (char)notReady; }
     closeResourceTable();
     shutdownTuneDashGui();
-    fn_802E3D00();
+    fileNoopSceneTransitionHook();
     noopSceneLifecycleCallback();
     #undef stageStrings
     #undef MSG_WORLD_END
