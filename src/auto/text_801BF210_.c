@@ -518,7 +518,7 @@ void fn_801BFEB0(void) {
 }
 
 /* Return the address of the embedded field at offset 0x6C of base. */
-long field6CAddr(long base) { return base + 0x6C; }
+/* Field-offset helper: return a pointer to the field at +0x6C of the given object. */ long field6CAddr(long obj) { return obj + 0x6C; }
 
 /* GXInitLightAttnA: store the three cosine-attenuation coefficients (aa, ab, ac) at the head of a GX light object. */
 void GXInitLightAttnA_801BFEBC(void *lightObj, float aa, float ab, float ac) {
