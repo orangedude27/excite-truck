@@ -51,7 +51,7 @@ s32 alwaysReturnOne(void) {
 }
 
 /* Default/stub method: reports zero (false / no result) for a vtable-dispatched query. */
-s32 fn_8013CA90(void) {
+s32 subtaskManagerSlot1CStub(void) {
     return 0;
 }
 
