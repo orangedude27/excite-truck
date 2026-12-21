@@ -459,7 +459,7 @@ extern void debugPrint(const char *, ...);
 extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
 extern char btaInitStartedStr[];
-extern char lbl_8031347C[];
+extern char btaInitDoneStr[];
 extern u32 gWudReady;
 extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
@@ -2336,7 +2336,7 @@ s32 fn_8006A460(s32 arg0) {
     setBtaTraceLevel(lbl_8055DC34);
     setL2capTraceLevel(lbl_8055DC34);
     setBteTraceLevel(lbl_8055DC34);
-    debugPrint(lbl_8031347C);
+    debugPrint(btaInitDoneStr);
     SCInit();
 
     OSCreateAlarm((OSAlarm *)(setup + 0x690));

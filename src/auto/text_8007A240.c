@@ -458,7 +458,7 @@ extern void debugPrint(const char *, ...);
 extern s32 SCCheckStatus(void);
 extern s32 SCSetBtDeviceInfoArray(void *);
 extern char btaInitStartedStr[];
-extern char lbl_8031347C[];
+extern char btaInitDoneStr[];
 extern u32 gWudReady;
 extern u8 lbl_8055DC34;
 extern int bteInitStack(void);
