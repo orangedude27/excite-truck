@@ -3443,7 +3443,7 @@ typedef void (*NoopHandler)(s32, s32, s32);
 }
 
 /* Return the zero float constant (gZero) used as a default throughout this subsystem. */
-extern "C" f32 getZeroFloat(void) {
+/* Returns the shared zero float constant gZero; a default-value getter reached through the sound unit's vtable. */ extern "C" f32 getZeroFloat(void) {
     return gZero;
 }
 
