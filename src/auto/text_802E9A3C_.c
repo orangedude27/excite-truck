@@ -1366,7 +1366,7 @@ fail:
 }
 
 /* Memory-backed MP3 stream "size" virtual (vtable slot 0x10 of mp3MemoryStreamVtable): return the buffer's total length. */
-long mp3MemoryStreamSize(Mp3Stream *stream) { return stream->length; }
+/* Memory-backed MP3 stream "size" virtual (vtable slot 0x10 of mp3MemoryStreamVtable): return the buffer's total length. */ long mp3MemoryStreamSize(Mp3Stream *stream) { return stream->length; }
 
 /* Reads count bytes from the stream's buffer at its current position (+8) into
    dst and advances the position, if the read fits within the buffer limit (+C). */
