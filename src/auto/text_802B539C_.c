@@ -360,7 +360,7 @@ outer_test:
 
 #pragma scheduling reset
 /* Returns the archive's cached "global_parameters" item (s_globalParametersItem). */
-void* getGlobalParameters(void) {
+/* Returns the archive's cached "global_parameters" item (sGlobalParameters). */ void* getGlobalParameters(void) {
     return sGlobalParameters;
 }
 #pragma scheduling invalid_target
