@@ -971,7 +971,7 @@ void fn_802D915C(void *record) {
 }
 
 extern void drInvalidateVertexFormatCache(void);
-extern void fn_802CFF5C(void *);
+extern void setGxRenderStateFlags(void *);
 extern void setRequestedBlendMode(unsigned int);
 extern void GXLoadTlut(void *, int);
 extern unsigned int gxRenderStateFlags;
@@ -982,7 +982,7 @@ extern unsigned int gGxDrawSyncCount;
     /* Bind a texture (and optional secondary texture/T LUT) to GX state and record it as the active primary texture. */
     drInvalidateVertexFormatCache();
     gActiveTexRecord = texture;
-    fn_802CFF5C((void *)(*(unsigned int *)(tex + 0xE0) | (gxRenderStateFlags & ~0x14E)));
+    setGxRenderStateFlags((void *)(*(unsigned int *)(tex + 0xE0) | (gxRenderStateFlags & ~0x14E)));
     setRequestedBlendMode(*(unsigned int *)(tex + 0xDC));
     gAlphaCompareRef = *(unsigned char *)(tex + 0xE4);
     if (*(int *)(tex + 0x70) != 0) GXLoadTlut(tex + 0x64, 0);

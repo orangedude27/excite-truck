@@ -700,7 +700,7 @@ void initGraphicsSubsystem(void) {
     extern void serviceBackgroundTasks(void), initializeVI(void), setHeapPendingSize(int), selectHeapRing(void);
     extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
     extern void HomeMenu_endFrame(void), fn_802DACD4(void), registerAIDmaAndPowerCallbacks(void), BoneHandleAlloc_init(void);
-    extern void fn_802CFF5C(void *), setRequestedBlendMode(unsigned short), clearZQueryPool(void), createBlurTexture(void), drawLoadingScreen(void);
+    extern void setGxRenderStateFlags(void *), setRequestedBlendMode(unsigned short), clearZQueryPool(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
     extern void GXInitTexObj(void *, void *, int, int, int, int, int, int);
@@ -760,7 +760,7 @@ void initGraphicsSubsystem(void) {
     viSetPreRetraceCallback((int)fn_802CF10C);
     serviceBackgroundTasks();
     BoneHandleAlloc_init();
-    fn_802CFF5C((void *)0x17);
+    setGxRenderStateFlags((void *)0x17);
     setRequestedBlendMode(lbl_8055FD0A);
     minusOne = -1;
     gGxDirtyStateMask = (void *)minusOne;
@@ -878,7 +878,7 @@ void fn_802CF850(void) {
     extern void gxSetProjectionParams(float, float, float, float);
     extern void fn_802D03F4(float *, float);
     extern void gxApplyTransformRecord(int);
-    extern void fn_802CFF5C(void *);
+    extern void setGxRenderStateFlags(void *);
     extern void fn_802CFF50(void);
     extern void setRequestedBlendMode(unsigned short);
     extern void setEnvMapTexture(void);
@@ -971,7 +971,7 @@ void fn_802CF850(void) {
     lbl_8055FD85 = 1;
     gLightingEnabled = 0;
     lbl_8055FD84 = 1;
-    fn_802CFF5C((void *)0x17);
+    setGxRenderStateFlags((void *)0x17);
     fn_802CFF50();
     setRequestedBlendMode(lbl_8055FD0A);
     if ((int)gEnvMapTexRecord != 0) setEnvMapTexture();
@@ -1237,7 +1237,7 @@ void gxMarkAllStateDirty(void) {
 extern void *gxRenderStateFlags;
 /* Set the cached GX render-state flags bitmask (depth test, colour/alpha
    updates, etc.); the dirty-state code compares it with lbl_8055FD74. */
-void fn_802CFF5C(void* flags) {
+void setGxRenderStateFlags(void* flags) {
     gxRenderStateFlags = flags;
 }
 
