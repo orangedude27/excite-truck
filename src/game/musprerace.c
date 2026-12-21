@@ -493,7 +493,7 @@ void musicPreRaceSoundCommandStub(void) {
  * entry points are setAudioActive (audio-active flag), setMusicMixerVolume (master
  * volume), setMusicFadeTarget (fade target) and fn_8020C91C (song id picked by the
  * kiosk/demo selection). */
-void musicPreRaceMuteStub(s32 muteRequested) {
+/* Pre-race music mute hook: empty in this build; checkSecretKeyCodes calls it with 1 after silencing demo music, the retail build ignores the request. */ void musicPreRaceMuteStub(s32 muteRequested) {
 
 }
 
