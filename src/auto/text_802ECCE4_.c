@@ -149,7 +149,7 @@ void queueSingleMovieByName(char *movieName) {
 #pragma dont_inline on
 /* Pop the head of the single-movie list via popSingleMovie, returning nonzero if a
  * movie was removed. The dont_inline pragma keeps this a real tail-call wrapper. */
-s32 popCreditsSingleMovie(void) {
+/* Pop the head of the single-movie list via popSingleMovie, returning nonzero if a movie was removed; tail-call wrapper for startCredits. */ s32 popCreditsSingleMovie(void) {
     return popSingleMovie();
 }
 #pragma dont_inline reset
