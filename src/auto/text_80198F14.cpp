@@ -6578,7 +6578,7 @@ extern "C" s32 alwaysZeroShapeSlot(void) {
 
 /* Getter: return the notify/listener pointer at offset 0x48 of the solid or
  * instance (nonzero means it has a listener interface to dispatch to). */
-extern "C" s32 fn_801A5174(void* object) {
+extern "C" s32 getNotifyListener(void* object) {
     return *(s32*)((u8*)object + 0x48);
 }
 
