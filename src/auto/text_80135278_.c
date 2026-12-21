@@ -291,7 +291,7 @@ s32 fn_801353C4(void) {
 }
 
 /* Default point/state hook: allow the operation to continue by always returning 0. */
-s32 fn_801355B8(void *object, void *point, void *stateOut, void *fracOut) {
+s32 projectPointOnPathDefault(void *object, void *point, void *stateOut, void *fracOut) {
     return 0;
 }
 
@@ -316,7 +316,7 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     State *st = (State *)arg3;
     int i;
     st->unk8 = *(s32 *)((char *)arg0 + 0xC);
-    if (((s32 (*)(void *, void *, void *, void *))fn_801355B8)(arg0, (void *)arg1, arg3, &st->frac) != 0) return;
+    if (((s32 (*)(void *, void *, void *, void *))projectPointOnPathDefault)(arg0, (void *)arg1, arg3, &st->frac) != 0) return;
     if (st->node == 0) {
         st->node = findPathStretch((float *)arg1, (void *)arg2, *(void **)((char *)arg0 + 0x2C));
         st->frac = 0.0f;
@@ -368,7 +368,7 @@ s32 fn_801357A4(Unk_80135278 *self, const float *point)
   float inv;
   float d;
   float t;
-  if (fn_801355B8((void *) self, (void *) point, (void *) (&self->unk_4), (void *) (&self->unk_8)) == 0)
+  if (projectPointOnPathDefault((void *) self, (void *) point, (void *) (&self->unk_4), (void *) (&self->unk_8)) == 0)
   {
     float y;
     node = (char *) self->unk_4;
