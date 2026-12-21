@@ -2350,7 +2350,7 @@ extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800F877C(vo
     *(f32 *)((u8 *)sound + 0x28) = volume;
 }
 #pragma pop
-/* Return the 32-bit field at offset 0x30 of a sound player object (its voice/player id). */
+/* Sound player getter: returns the s32 field (voice/player id) stored at byte offset 0x30. */
 extern "C" s32 getSoundPlayerField30(void *player) { return *(s32 *)((u8 *)player + 0x30); }
 
 extern "C" u8 fn_800F87F0(void *soundPlayer) {
