@@ -1588,8 +1588,8 @@ done:
 }
 
 /* Return the address of the embedded field at offset 0x98 of base. */
-s32 configField98Offset(s32 base) {
-    return base + 0x98;
+/* Returns the address of the embedded field at offset 0x98 of entryBase (config word 108). */ s32 configField98Offset(s32 entryBase) {
+    return entryBase + 0x98;
 }
 
 /* Refreshes per-entry UI state: notifies the handler for the selected entry (0x9C),
