@@ -189,7 +189,7 @@ void releaseLastUiCameraSlot(void) {
 
 extern void getVehicleRecordArrays(int *, int *, int *, int *, int *);
 extern void carPostUpdate(void);
-extern void fn_801BF1B4(void);
+extern void noopVehicleSimStepHook(void);
 extern void fn_8025280C(void *, float);
 extern double fmodThunk(float, double);
 extern unsigned char lbl_8055F300;
@@ -294,7 +294,7 @@ void runVehicleSimStep(void)
     dst[0x30] = 1;
   }
 
-  fn_801BF1B4();
+  noopVehicleSimStepHook();
 }
 #pragma pop
 

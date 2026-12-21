@@ -869,7 +869,7 @@ void GXInitLightAttnA_801BF188(void *light, float a, float b, float c) {
 }
 
 /* No-op stub. */
-void fn_801BF1B4(void) {
+void noopVehicleSimStepHook(void) {
 
 }
 
