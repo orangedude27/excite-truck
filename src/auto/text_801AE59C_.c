@@ -13,7 +13,7 @@ s32 zeroResultHook(void) {
 }
 
 /* No-op stub: empty default handler with nothing to do. */
-void emptyPhysicsTeardownHandler(void) {
+/* No-op teardown step in shutdownPhysicsModule; nothing to do. */ void emptyPhysicsTeardownHandler(void) {
 }
 
 /* No-op stub (empty function). */
