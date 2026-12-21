@@ -255,7 +255,7 @@ void *getContestRecordEntry(s32 identSlot, s32 contestIdx, s32 recordValue, s32 
     return (void *)getContestSubEntry(identSlot, getContestName(contestIdx), value, index);
 }
 #pragma scheduling reset
-s32 recordContestResult(s32 slot, s32 contestIdx, s32 recordKey, const char *playerName, s32 sortKey, s32 value, f32 score) {
+/* Records a player's result in a contest's top-five ranking via insertContestRankingEntry. */ s32 recordContestResult(s32 slot, s32 contestIdx, s32 recordKey, const char *playerName, s32 sortKey, s32 value, f32 score) {
     /* Record a player's result in a contest's top-five statistics ranking. */
 #define insertRankingEntry insertContestRankingEntry
     return insertRankingEntry(slot, contestIdx, recordKey, playerName, sortKey, value, score);
