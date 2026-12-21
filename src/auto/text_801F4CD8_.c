@@ -1959,7 +1959,7 @@ static inline void swapEndian24Records(unsigned char *b, int count) {
 }
 #pragma pop
 /* No-op stub. */
-void fn_801F78D8(void) {
+void noopStub801F78D8(void) {
 
 }
 
