@@ -61,7 +61,7 @@ extern f32 lbl_80562E2C;
 /* Alternate tail-call entry point for the ground-height query: branches straight
  * to getGroundHeightAt with the caller's registers untouched, so callers pass the same
  * outGroundIndex / x / z arguments as the real query. */
-f32 getGroundHeightAtAlias(void) {
+/* Tail-call alias of getGroundHeightAt (alternate entry point, registers untouched). */ f32 getGroundHeightAtAlias(void) {
     return ((f32 (*)(void))getGroundHeightAt)();
 }
 
