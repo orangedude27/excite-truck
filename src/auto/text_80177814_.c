@@ -104,7 +104,7 @@ extern "C" void rebuildActiveObjectList(void) {
 #pragma cplusplus off
 /* Constant "return false" predicate, paired with alwaysTrueBoolStub (always true);
  * serves as a default boolean callback. */
-long alwaysFalseBoolStub(void) {
+/* Default boolean callback stub that always returns false (paired with alwaysTrueBoolStub). */ long alwaysFalseBoolStub(void) {
     return 0;
 }
 
