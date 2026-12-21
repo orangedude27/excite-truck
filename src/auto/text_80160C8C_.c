@@ -2414,7 +2414,7 @@ extern "C" void fn_801636E0(void *arg0) {
 #pragma scheduling on
 
 /* Return this object's +0x56C progress-reached flag. */
-u8 fn_80163864(void *obj) {
+u8 getChallengeProgressReached(void *obj) {
     return *((u8 *)obj + 0x56C);
 }
 
