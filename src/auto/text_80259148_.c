@@ -1386,7 +1386,7 @@ extern float lbl_802FA628[5];
 extern char lbl_80345218[];
 extern float lbl_80563B18, lbl_80563B1C, lbl_80563B20, lbl_80563B24, lbl_80563B28, lbl_80563B2C, lbl_80563B30, lbl_8055F39C;
 extern void *getCurrentUIContext(void);
-extern void fn_8025B134(void);
+extern void identityPointerSource(void);
 extern void copyNineWords(void *, const void *);
 extern float midpointOfTwoFloats(void *);
 extern float sinSingle(float);
@@ -1427,7 +1427,7 @@ char *__repair_addr;
 __repair_addr = (char *)(obj + 0x50);
 
     if (*(int *)(__repair_addr) == -1 || *(unsigned char *)(obj + 0x4A) == 0) return;
-    copyNineWords(obj + 0x54, ((void *(*)(void *))fn_8025B134)(obj + 0x84));
+    copyNineWords(obj + 0x54, ((void *(*)(void *))identityPointerSource)(obj + 0x84));
     other = (char *)getCurrentUIContext();
     x = *(float *)(other + 0x38);
     buildScaleMatrix3x3(matrix, x, x, x);
@@ -1502,7 +1502,7 @@ extern f32 lbl_80563B1C;
     *(struct Copy *)dst = *(const struct Copy *)src;
 }
 
-void fn_8025B134(void) {
+void identityPointerSource(void) {
     /* Empty callback: does no work and leaves its incoming pointer in r3, so when called
      * as (void* (*)(void*)) it effectively returns the argument unchanged (identity source for a copy). */
 }
