@@ -1,6 +1,6 @@
 // modpool — model pool ("modpool: oldest_model is NULL", loadpool).
 // Recovered TU window 0x802CE3A4..0x802CE858+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_802CE858 (+ .ctors slot 0x802ED5B8) remains in
+// Static-init thunk registerStaticDtorRecord55FCF0 (+ .ctors slot 0x802ED5B8) remains in
 // auto/text_802CE858_.c pending a promotion pass.
 int fn_80128668(void *);
 int freeNewArrayBlock(int);
