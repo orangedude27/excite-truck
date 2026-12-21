@@ -2488,7 +2488,7 @@ extern "C" s32 DVDGetCurrentDiskID(void) {
  * no-op, because this sub-object is embedded in its owner and is never freed
  * on its own; the same empty body also answers the base's pure virtual at slot
  * 0x24. */
-extern "C" void adapterSubobjectNoopDtor(void) {
+/* Empty per-element destructor passed to constructNewArray by collectNamedItems; named items need no cleanup. */ extern "C" void adapterSubobjectNoopDtor(void) {
 
 }
 
