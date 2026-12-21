@@ -300,7 +300,7 @@ void loadUiAnimLayoutFile(void *arg0, int arg1) {
     extern void *operatorNewArray(int, char *);
     extern void *constructNewArray(void *, void (*)(void *), void *, int, int);
     extern void initUiAnimeEntry(void *);
-    extern void fn_80237A04(void);
+    extern void noopTrailKeyInit(void);
     extern void constructTrailEntry(void *);
     extern void *destroyTrailEntry(void *, int);
     extern void releaseValueFile(void *);
@@ -411,7 +411,7 @@ mode_done:
                             if (keyCount > 0) {
                                 entry->keys = constructNewArray(
                                     operatorNewArray(keyCount * 0x14 + 0x10, lbl_80340AA4),
-                                    (void (*)(void *))fn_80237A04, 0, 0x14, keyCount);
+                                    (void (*)(void *))noopTrailKeyInit, 0, 0x14, keyCount);
                                 entry->keyCount = 0;
                                 defaultZero = 0.0f;
                                 defaultOne = 1.0f;
@@ -506,7 +506,7 @@ mode_done:
                             if (keyCount > 0) {
                                 entry->keys = constructNewArray(
                                     operatorNewArray(keyCount * 0x14 + 0x10, lbl_80340AA4),
-                                    (void (*)(void *))fn_80237A04, 0, 0x14, keyCount);
+                                    (void (*)(void *))noopTrailKeyInit, 0, 0x14, keyCount);
                                 entry->keyCount = 0;
                                 defaultZero = 0.0f;
                                 defaultOne = 1.0f;
@@ -629,7 +629,7 @@ mode_done:
                                 if (trailKeyCount > 0) {
                                     trailEntry->keys = constructNewArray(
                                         operatorNewArray(trailKeyCount * 0x14 + 0x10, lbl_80340AA4),
-                                        (void (*)(void *))fn_80237A04, 0, 0x14, trailKeyCount);
+                                        (void (*)(void *))noopTrailKeyInit, 0, 0x14, trailKeyCount);
                                     trailEntry->keyCount = 0;
                                     defaultZero = 0.0f;
                                     defaultOne = 1.0f;
@@ -718,7 +718,7 @@ void *destroyTrailEntry(void *self, int freeFlag) {
 
 /* No-op element-initializer callback passed to constructNewArray when it allocates
    arrays of 0x14-byte key records; the caller fills the elements itself. */
-void fn_80237A04(void) {
+void noopTrailKeyInit(void) {
 }
 
 /* Destructor for an AnimEntry (0xC bytes): frees its keyframe array allocation
