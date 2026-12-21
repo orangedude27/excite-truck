@@ -16,7 +16,7 @@ extern void setCameraProjection(float, float, float);
 extern float lbl_8055FC6C;
 extern void gxCompositeAlphaOverlay(int);
 extern void gxResetDefaultState(void);
-extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
+extern void *lbl_8055FC5C, *lbl_8055FC60, *sViewportWidth, *lbl_8055FC68;
 extern void DrawList_setViewport(int, int, int, int);
 /* Fixed-size object pool (constructed by objectPoolConstruct/objectPoolInit, popped by
  * objectPoolAlloc, pushed back by objectPoolFree): `count` elements of `stride`
@@ -237,7 +237,7 @@ void DrawList_init(void) {
     *viewMatrix++ = 0.0f;
     lbl_8055FC5C = 0;
     lbl_8055FC60 = 0;
-    lbl_8055FC64 = (void *)ten;
+    sViewportWidth = (void *)ten;
     lbl_8055FC68 = (void *)ten;
     lbl_8055FC6C = (float)ten / (float)ten;
     MRModel_initEntryPools();
@@ -352,7 +352,7 @@ void *DrawList_saveViewport(void *savedViewport, int x, int y, int width, int he
     /* Save the current viewport rectangle, then set a new one. */
     #define gViewportX      lbl_8055FC5C
     #define gViewportY      lbl_8055FC60
-    #define gViewportWidth  lbl_8055FC64
+    #define gViewportWidth  sViewportWidth
     #define gViewportHeight lbl_8055FC68
     *(int *)((unsigned char *)savedViewport) = (int)gViewportX;
     *(int *)((unsigned char *)savedViewport + 4) = (int)gViewportY;
@@ -389,7 +389,7 @@ void DrawList_setViewport(int x, int y, int width, int height) {
     #define sScaleY lbl_8055D024
     #define gRadPerDeg lbl_80564F18
     #define sReferenceHeight sScreenHeight
-    #define gViewportWidth lbl_8055FC64
+    #define gViewportWidth sViewportWidth
     #define gViewportX lbl_8055FC5C
     #define gViewportY lbl_8055FC60
     #define gViewportHeight lbl_8055FC68
@@ -422,7 +422,7 @@ void HomeMenu_applySavedFade(int flags) {
     HomeMenu_setFade(gSavedFadeColor, flags & 1);
 }
 
-extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
+extern void *lbl_8055FC5C, *lbl_8055FC60, *sViewportWidth, *lbl_8055FC68;
 /* Turn the screen fade on with the given packed aRGB color (HomeMenu_setFade with on=1); bakeTrackMarkerTexture uses it to fade in white. */
 void enableFadeWithColor(unsigned int color) {
     HomeMenu_setFade(color, 1);
@@ -445,14 +445,14 @@ extern void PSVECSquareDistance(void *, unsigned int, void *);
 }
 
 #pragma scheduling reset
-extern void *lbl_8055FC5C, *lbl_8055FC60, *lbl_8055FC64, *lbl_8055FC68;
+extern void *lbl_8055FC5C, *lbl_8055FC60, *sViewportWidth, *lbl_8055FC68;
 extern double lbl_80564F10;
 extern float lbl_80564F18, lbl_80564F1C;
 #pragma scheduling on
 /* Builds an orthographic projection matrix for the current viewport (gViewportX/Y/Width/Height) into orthoMtx. */ void buildOrthoProjectionMatrix(float *orthoMtx) {
 #define gViewportX      lbl_8055FC5C
 #define gViewportY      lbl_8055FC60
-#define gViewportWidth  lbl_8055FC64
+#define gViewportWidth  sViewportWidth
 #define gViewportHeight lbl_8055FC68
 #define gRightSlope     lbl_8055FC44
 #define gFarValue       sDisplayAspectScale
@@ -490,7 +490,7 @@ extern float lbl_80564F18, lbl_80564F1C;
 void buildOrthoProjection(float *orthoMtx) {
 #define gViewportX      lbl_8055FC5C
 #define gViewportY      lbl_8055FC60
-#define gViewportWidth  lbl_8055FC64
+#define gViewportWidth  sViewportWidth
 #define gViewportHeight lbl_8055FC68
 #define gViewMode       lbl_8055FC74
 #define gRightSlope     lbl_8055FC44
@@ -690,7 +690,7 @@ void fn_802C8E70(const float *arg0, float *arg1)
     scale = 1.0f / (lbl_8055FC44 * limit);
     sx = 1.0f + scale * arg1[0];
     sy = 1.0f + lbl_8055FC6C * (scale * -arg1[1]);
-    arg1[0] = (float)(int)lbl_8055FC5C + (0.5f * (float)(int)lbl_8055FC64) * sx;
+    arg1[0] = (float)(int)lbl_8055FC5C + (0.5f * (float)(int)sViewportWidth) * sx;
     arg1[1] = (float)(int)lbl_8055FC60 + (0.5f * (float)(int)lbl_8055FC68) * sy;
 }
 /* Returns the current viewport aspect ratio (width / height), cached in lbl_8055FC6C
@@ -711,7 +711,7 @@ int fn_802C8FF4(float *arg0, float arg1) {
         z < gCameraFarClip - (*(float *)&s_floatEpsilon)) {
         x = arg0[0];
         if (x >= (float)(int)lbl_8055FC5C - arg1 &&
-            x < arg1 + (float)((int)lbl_8055FC5C + (int)lbl_8055FC64)) {
+            x < arg1 + (float)((int)lbl_8055FC5C + (int)sViewportWidth)) {
             y = arg0[1];
             if (y >= (float)(int)lbl_8055FC60 - arg1 &&
                 y < arg1 + (float)((int)lbl_8055FC60 + (int)lbl_8055FC68)) {
@@ -1033,7 +1033,7 @@ extern int setTexelScale();
 #define gFarValue    sDisplayAspectScale
 #define gNearValue   lbl_8055D024
 #define gTanDivisor  lbl_8055FC6C
-#define gDisplayObj  lbl_8055FC64
+#define gDisplayObj  sViewportWidth
     float *view = gViewBackup;
     register float angle = fov;
     float aspectWidth;
@@ -1313,10 +1313,10 @@ extern void *lbl_8055FC60;
     return lbl_8055FC60;
 }
 
-extern void *lbl_8055FC64;
-/* Get the current viewport width (lbl_8055FC64). */
+extern void *sViewportWidth;
+/* Get the current viewport width (sViewportWidth). */
 void* getViewportWidth(void) {
-    return lbl_8055FC64;
+    return sViewportWidth;
 }
 
 extern void *lbl_8055FC5C;
