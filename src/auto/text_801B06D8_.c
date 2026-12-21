@@ -318,7 +318,7 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
     *(f32 *)((u8 *)obj + 0x30) = defaultValue;
 }
 
-s32 fn_801B0BA0(void *obj) {
+s32 getDeityRequestEntity(void *obj) {
     /* Return the 32-bit field at offset 0x5C of the given deity/AI-truck request object. */
     return *(s32 *)((u8 *)obj + 0x5C);
 }
