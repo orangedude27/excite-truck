@@ -43,7 +43,7 @@ typedef int M2C_UNK;
 #define M2C_FIELD(p,T,o) (*(T*)((u8*)(p)+(o)))
 typedef s32 (*UnkFunc)(s32);
 extern s32 lbl_802FA4B0[];
-extern s32 fn_80257BB8(void *, s32);
+extern s32 selectRecordSetAndBuildValueTable(void *, s32);
 extern s32 boundedSprintf(void *, s32, const char *, ...);
 extern char lbl_80343E70[];
 extern char lbl_8055BFF8;
@@ -1779,7 +1779,7 @@ void decrementSoundCount(void *sound) {
 
     /* Query the child object for two ids via vtable slot 12, then apply the looked-up value to this object. */
     ((Dummy *)contestSource)->v12(&eventId, &contestIndex);
-    fn_80257BB8(valueTable, *(s32 *)getEventContestEntry(eventId, contestIndex));
+    selectRecordSetAndBuildValueTable(valueTable, *(s32 *)getEventContestEntry(eventId, contestIndex));
 }
 #pragma scheduling on
 #pragma cplusplus off

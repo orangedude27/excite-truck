@@ -33,7 +33,7 @@ int getContestSlotCount(void);
 void *getContestSlotEntry(int);
 void *getRaceEventDisplayName(void *);
 void *getEventNameById(void *);
-void fn_80257BB8(void *, int);
+void selectRecordSetAndBuildValueTable(void *, int);
 void uiTableClear(void);
 int getCurrentIdentSlot(void);
 int destroyProfileSelector(int, int);
@@ -283,7 +283,7 @@ extern "C" void fn_802576EC(void *arg0) {
     }
     if (*(unsigned char *)(self + 0x88) != 0) {
         if (*(int *)(self + 0x5C) > 0) {
-            fn_80257BB8(self + 0x18C, *(int *)(self + *(int *)(self + 0x84) * 4 + 0x8C));
+            selectRecordSetAndBuildValueTable(self + 0x18C, *(int *)(self + *(int *)(self + 0x84) * 4 + 0x8C));
         } else {
             ((void (*)(void *))uiTableClear)(self + 0x18C);
         }
@@ -422,7 +422,7 @@ int initValueTable(int table) {
 
 /* Point the value table at one of the records (its recordSet, +0x30) and rebuild
  * its seven rows to list that record's values. */
-void fn_80257BB8(void *table, int recordSet) {
+void selectRecordSetAndBuildValueTable(void *table, int recordSet) {
     ((struct UITable *)table)->recordSet = recordSet;
     buildRecordValueTable((struct UITable *)table);
 }
