@@ -299,7 +299,7 @@ s32 ringChallengeFalseQueryStub(void) {
 void fn_80144DD4(void) {
 }
 
-s32 defaultFalseQueryStub(void) {
+/* Default query stub in the RingChallenge vtable stub run: always reports FALSE (0), so derived classes must override it to answer yes. */ s32 defaultFalseQueryStub(void) {
     /* Default no-op predicate: unconditionally returns FALSE (0). */
     return 0;
 }
