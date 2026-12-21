@@ -66,7 +66,7 @@ extern f32 lbl_80562E2C;
 }
 
 /* No-op stub. */
-void noopTerrainChunkScaleHook(void) {
+/* Empty stub called by the terrain-chunk updaters with scale values; does nothing. */ void noopTerrainChunkScaleHook(void) {
 
 }
 
