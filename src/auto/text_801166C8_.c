@@ -3757,8 +3757,8 @@ void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
 /* Free one memory block: forwards to the shared deallocator axfxFreeBlock, which
  * calls the registered free hook for mode-3 blocks and free() otherwise.
  * BinkClose uses it to release each frame's texture. */
-void binkFreeFrameTexture(void *block) {
-    axfxFreeBlock(block);
+/* Free one frame texture through the shared allocator's deallocator. */ void binkFreeFrameTexture(void *texture) {
+    axfxFreeBlock(texture);
 }
 
 s32 unlinkTickNode(void *list, void *node) {
