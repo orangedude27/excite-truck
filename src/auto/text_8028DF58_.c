@@ -454,7 +454,7 @@ extern int emitterCache[];
 }
 
 extern void emitFixedRotationEffectEntry(void *, int, float *, float);
-void emitFixedRotationEffectThunk(void *emitter, int posA, float *basePos, float angle) {
+/* Forward an emit request to emitFixedRotationEffectEntry. */ void emitFixedRotationEffectThunk(void *emitter, int posA, float *basePos, float angle) {
     /* Forward to the effect emitter (emitFixedRotationEffectEntry). */
     emitFixedRotationEffectEntry(emitter, posA, basePos, angle);
 }
