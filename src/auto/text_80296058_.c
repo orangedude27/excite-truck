@@ -9,7 +9,7 @@ void truckLightEntryCtor(void) {
 
 /* No-op subsystem init hook, called from initTransientWorldSystems's setup sequence
  * alongside the other subsystem initializers; does nothing in this build. */
-void emptySubsystemInit(void) {
+/* No-op subsystem init hook called from initTransientWorldSystems's setup sequence; does nothing in this build. */ void emptySubsystemInit(void) {
 }
 
 /* No-op subsystem init hook, called during the global startup sequence
