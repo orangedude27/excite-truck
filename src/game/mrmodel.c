@@ -1322,7 +1322,7 @@ s32 mrModelNeedsSubKeys(void *model) {
     return 0;
 }
 
-extern const char lbl_8034B378[];
+extern const char sModelInstancePoolFullPanic[];
 extern const char lbl_8034B3A4[];
 /* Create the model instance that draws modelResource at variantIdx, or take a
  * new reference to the one already there, and return its id.  A new instance
@@ -1364,7 +1364,7 @@ int mrModelCreateInstance(int modelPath, int modelResource, int variantIdx, int 
                 freeSlot = 0;
             }
             if (freeSlot == 0) {
-                Abend_Panic(lbl_8034B378);
+                Abend_Panic(sModelInstancePoolFullPanic);
             }
         }
 
