@@ -64,7 +64,7 @@ void fn_80265D60(int *sessionState) {
 }
 
 /* MP-client query stub: always answers 0 ("wants restart" is false). */
-int gameLoopWantsRestart(void) {
+/* Stubbed query used by game-loop/menu handlers: always answers 0, so "wants restart" is false. */ int gameLoopWantsRestart(void) {
     return 0;
 }
 
