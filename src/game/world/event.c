@@ -104,5 +104,5 @@ extern char sNoHandlerForEvtTypeMsg[];
 #pragma pop
 #pragma scheduling on
 /* Empty stub (returns immediately). */
-void noopEventUnitStub(void) {
+/* Empty stub in the event unit; endWorldCommon calls it after PhysicsEnd, it does nothing. */ void noopEventUnitStub(void) {
 }
