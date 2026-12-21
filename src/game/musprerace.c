@@ -478,7 +478,7 @@ void setAudioActive(s8 audioActive) {
     fn_8020C140();
 }
 
-void setMusicFadeTarget(f32 fadeTarget) {
+/* Set the master music fade target the mixer lerps toward each frame. */ void setMusicFadeTarget(f32 fadeTarget) {
     /* Set the master fade target that lbl_8055EE4C lerps toward each frame (clamped to 0..1). */
     lbl_8055EE50 = fadeTarget;
 }
