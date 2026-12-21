@@ -2148,7 +2148,7 @@ unsigned char isObstacleActive(void *obstacle) {
     return ((unsigned char *)obstacle)[0x220];
 }
 
-/* Default callback stub: reports a zero result (nothing to return). */
+/* Default obstacle-unit stub callback: always reports a zero result (nothing to return). */
 long obstacleStubReturnZero(void) {
     return 0;
 }
