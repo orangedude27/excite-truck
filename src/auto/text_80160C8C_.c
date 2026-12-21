@@ -3528,7 +3528,7 @@ extern f32 defaultSubTaskValue(void);
 }
 
 /* Level-select menu vtable slot 0x3C: default/no-op virtual returning 0. */
-int levelSelectDefaultZeroVirtual(void) {
+/* Level-select menu vtable slot 0x3C: default virtual that always reports zero. */ int levelSelectDefaultZeroVirtual(void) {
     return 0;
 }
 
