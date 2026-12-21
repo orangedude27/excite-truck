@@ -1126,7 +1126,7 @@ void DrawList_setAlpha(float value) {
 extern float gOneConst;
 extern void gxSetGlobalAlpha(float);
 /* Reset the TEV color to full strength: call gxSetGlobalAlpha with gOneConst (1.0f). */
-void DrawList_resetAlpha(void) {
+/* Reset the global TEV alpha to full strength (gOneConst, 1.0f) via gxSetGlobalAlpha. */ void DrawList_resetAlpha(void) {
     gxSetGlobalAlpha(gOneConst);
 }
 
