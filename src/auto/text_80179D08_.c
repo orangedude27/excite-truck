@@ -493,7 +493,7 @@ extern "C" void updateNodeTransform(void *arg0) {
 }
 #pragma cplusplus reset
 /* Empty stub (no operation). */
-void noopStub8017A800(void) {
+/* Unreferenced empty stub (single blr) between the virtual-update helper and the matrix-to-quat converter; sibling of noopStub8017A004. */ void noopStub8017A800(void) {
 
 }
 
