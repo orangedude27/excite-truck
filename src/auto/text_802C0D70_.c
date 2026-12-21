@@ -194,7 +194,7 @@ void reloadSunDirection(void) {
 
 #pragma inline off(releaseSkyModelResourceHandle)
 /* Forward to releaseSkyModelResourceHandle, which releases the loaded "sky.mod" resource handle. */
-void releaseSkyModelHandle(void) {
+/* Thin wrapper: forwards to releaseSkyModelResourceHandle, releasing the cached "sky.mod" model handle. */ void releaseSkyModelHandle(void) {
     releaseSkyModelResourceHandle();
 }
 void updateSunLightEffectsThunk(void) {
