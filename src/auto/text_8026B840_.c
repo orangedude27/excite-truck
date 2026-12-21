@@ -87,7 +87,7 @@ static inline void Mtx3MultVec(f32 *m, f32 *v, f32 *out) {
 typedef struct Words12 { u32 w[12]; } Words12;
 /* No-op constructor callback for the array-registration helper fn_8002F53C:
  * the elements at jumpCamCircles need no per-element initialization. */
-void fn_8026B840(void) {}
+void jumpCamCircleSlotCtor(void) {}
 
 #pragma dont_inline on
 /* Shapes an input value around 0 using a deadzone/linear ramp: positive side ramps from (f-deadzone)/0.8 clamped below 0, negative side ramps from (deadzone+f)/1.2 clamped above 0. */
