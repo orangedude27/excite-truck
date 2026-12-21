@@ -639,7 +639,7 @@ extern void DrawList_RestoreNormalMode(void);
     }
 }
 #pragma scheduling on
-/* Return the current element count of a boost-area list (List_801E0890.count, +0x04). */
+/* How many boost areas are currently stored in this list (List_801E0890.count, +0x04). */
 s32 boostAreaListCount(void *list) { return ((List_801E0890 *)list)->count; }
 
 #pragma scheduling invalid_target
