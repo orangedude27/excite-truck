@@ -4767,7 +4767,7 @@ extern "C" s32 isArenaActiveWithNoRacerMatch(void *arg0) {
 }
 
 /* Default predicate: always reports true (1). */
-s32 alwaysTrueStub(void) {
+/* Default predicate stub that always reports true (1), sibling of noOpHandler. */ s32 alwaysTrueStub(void) {
     return 1;
 }
 
