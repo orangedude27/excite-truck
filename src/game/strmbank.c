@@ -126,7 +126,7 @@ void fn_802E7744(void) {
 }
 
 /* Null manager's setLevel slot (+0x20): nothing to mix. */
-void nullStrmBankSetLevel(void) {
+/* Null StrmBank manager's setLevel vtable slot (+0x20): nothing to mix. */ void nullStrmBankSetLevel(void) {
 }
 
 /* Null manager's query slot (+0x24): no bank, so report 0. */
