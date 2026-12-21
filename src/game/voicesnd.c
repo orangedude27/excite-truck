@@ -675,7 +675,7 @@ void *VoiceSnd_Destroy(void *voiceSnd, int shouldFree) {
  * constructor VoiceMixerDevice_Init), slot +0x3C: a mixer-device method this backend
  * does not implement.  The null backend's device table leaves the same slot
  * empty too (noopMixerDeviceUnimplementedMethod), so neither sound device in this build answers it. */
-void fn_8020B2D0(void) {
+void voiceMixerDeviceUnimplementedMethod(void) {
 
 }
 
