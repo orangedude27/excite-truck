@@ -712,7 +712,7 @@ extern void freeNewArrayBlock(void *);
 extern int getActivePhysicsMode(void);
 extern void initMissingRaceResults(void);
 extern void markRaceResultsWithActiveCar(void);
-extern void fn_801AFAB0(void);
+extern void noopRecordCallback(void);
 extern void fn_801AFAB4(void);
 extern void noopRecordMgrRaceCallback(void);
 extern int getSelectedLeague(void);
@@ -747,7 +747,7 @@ void fn_801AF6FC(void)
     int *entry = *((int **) (((char *) gCarLapTable) + entryOffset));
     if (entry != 0)
     {
-      ((void (*)(int, int, int)) fn_801AFAB0)(gRecordMgr, entry[0], entry[1]);
+      ((void (*)(int, int, int)) noopRecordCallback)(gRecordMgr, entry[0], entry[1]);
     }
   }
 
@@ -921,7 +921,7 @@ void noopRecordMgrRaceCallback(void) {
 
 }
 
-void fn_801AFAB0(void) {
+void noopRecordCallback(void) {
     /* Empty stub (no operation). */
 }
 extern int operatorNew(int, const char *);
