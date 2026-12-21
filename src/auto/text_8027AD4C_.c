@@ -84,7 +84,13 @@ extern char gEventPathGroups[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" unsigned char loadEventGoalEntry(char *a0, void *arg1) {
+/* Load one "event_goal" scene object into a goal entry (stride 0x3C in the goal list):
+ * verify the object's type name, then search the contest table for the slot whose scene
+ * object's "name" attribute equals the object's "contest_name" attribute. Fill the entry
+ * with that contest's id, its grade-info block, the contest grade, the grade-requirement /
+ * dispatch / record flags and the player's saved record value. Returns the entry's valid
+ * flag: 0 unless the type name matched and a contest was found. */
+extern "C" unsigned char loadEventGoalEntry(char *goal, void *eventObj) {
 #pragma scheduling 603
 #pragma pool_data on
     static char s0[] = "event_goal";
@@ -93,19 +99,21 @@ extern "C" unsigned char loadEventGoalEntry(char *a0, void *arg1) {
     static char s3[] = "..........";
     static char s4[] = "..........................................";
     static char s5[] = "............";
-    class First {
+    class EventObject {
     public:
-        virtual char *m0();
+        virtual char *getTypeName();
         virtual void m1();
         virtual void m2();
-        virtual char *m3(const char *);
+        virtual char *getString(const char *name);
     };
-    class Second {
+    /* The contest's scene object at +0x20 of a contest-table entry: hasAttribute tests an
+     * attribute, getString reads it, lookup(id) finds the grade's info record. */
+    class ContestObject {
     public:
         virtual void m0();
-        virtual long m1(const char *);
+        virtual long hasAttribute(const char *name);
         virtual void m2();
-        virtual char *m3(const char *);
+        virtual char *getString(const char *name);
         virtual void m4();
         virtual void m5();
         virtual void m6();
@@ -123,60 +131,61 @@ extern "C" unsigned char loadEventGoalEntry(char *a0, void *arg1) {
         virtual void m18();
         virtual void m19();
         virtual void m20();
-        virtual long m21(long);
+        virtual long lookup(long gradeId);
     };
-    char *name;
-    int found, i;
-    void *res;
+    char *contestName;
+    int found, slotIndex;
+    void *record;
 
-    *(void **)(a0 + 8) = arg1;
-    *(unsigned char *)(a0 + 4) = 1;
-    if (stricmp(((First *)arg1)->m0(), s0) == 0) {
-        name = ((First *)arg1)->m3(s1);
-        *(long *)(a0 + 0x30) = getContestContextValue();
+    *(void **)(goal + 8) = eventObj;
+    *(unsigned char *)(goal + 4) = 1;
+    if (stricmp(((EventObject *)eventObj)->getTypeName(), s0) == 0) {
+        contestName = ((EventObject *)eventObj)->getString(s1);
+        *(long *)(goal + 0x30) = getContestContextValue();
         found = 0;
-        for (i = 0; i < getContestSlotCount(); i++) {
-            char *p = (char *)getContestSlotEntry(i);
-            if ((*(Second **)(p + 0x20))->m1(&lbl_8055C758) != 0) {
-                if (stricmp((*(Second **)(p + 0x20))->m3(&lbl_8055C758), name) == 0) {
+        for (slotIndex = 0; slotIndex < getContestSlotCount(); slotIndex++) {
+            /* Contest-table entry: +0x00 is the contest id, +0x20 the scene object. */
+            char *contestEntry = (char *)getContestSlotEntry(slotIndex);
+            if ((*(ContestObject **)(contestEntry + 0x20))->hasAttribute((const char *)ATTR_NAME) != 0) {
+                if (stricmp((*(ContestObject **)(contestEntry + 0x20))->getString((const char *)ATTR_NAME), contestName) == 0) {
                     if (found != 0) {
-                        Abend_Log(s2, name);
+                        Abend_Log(s2, contestName);
                     } else {
-                        long id, r, key;
-                        key = *(long *)p;
+                        long gradeId, gradeInfo, contestId;
+                        contestId = *(long *)contestEntry;
                         found = 1;
-                        *(long *)(a0 + 0xC) = key;
-                        id = getDifficultyProperty(s3, *(long *)(a0 + 0x30), key);
-                        r = (*(Second **)(p + 0x20))->m21(id);
-                        if ((((unsigned long)(-r | r)) >> 31) != 0) {
-                            fn_8001D8B4(a0 + 0x14, (*(Second **)(p + 0x20))->m21(id));
+                        *(long *)(goal + 0xC) = contestId;
+                        gradeId = getDifficultyProperty(s3, *(long *)(goal + 0x30), contestId);
+                        gradeInfo = (*(ContestObject **)(contestEntry + 0x20))->lookup(gradeId);
+                        if ((((unsigned long)(-gradeInfo | gradeInfo)) >> 31) != 0) {
+                            fn_8001D8B4(goal + 0x14, (*(ContestObject **)(contestEntry + 0x20))->lookup(gradeId));
                         } else {
-                            Abend_Log(s4, name, id);
+                            Abend_Log(s4, contestName, gradeId);
                         }
                     }
                 }
             }
         }
         if (found == 0) {
-            ((void (*)(char *, ...))Abend_Panic)(s5, name);
+            ((void (*)(char *, ...))Abend_Panic)(s5, contestName);
             return 0;
         }
-        *(long *)(a0 + 0x2C) = getContestGrade((long)name);
-        *(char *)(a0 + 0x10) = isContestGradeRequirementMet((long)name);
-        *(char *)(a0 + 0x11) = dispatchContestEventByName((long)name);
-        *(char *)(a0 + 0x12) = hasContestRecord((long)name);
-        res = getContestRecordEntry(getCurrentIdentSlot(), *(long *)(a0 + 0xC), *(long *)(a0 + 0x30), 0);
-        if (res != 0) {
-            *(long *)(a0 + 0x34) = *(long *)((char *)res + 4);
-            *(unsigned char *)(a0 + 0x38) = 1;
+        *(long *)(goal + 0x2C) = getContestGrade((long)contestName);
+        *(char *)(goal + 0x10) = isContestGradeRequirementMet((long)contestName);
+        *(char *)(goal + 0x11) = dispatchContestEventByName((long)contestName);
+        *(char *)(goal + 0x12) = hasContestRecord((long)contestName);
+        record = getContestRecordEntry(getCurrentIdentSlot(), *(long *)(goal + 0xC), *(long *)(goal + 0x30), 0);
+        if (record != 0) {
+            *(long *)(goal + 0x34) = *(long *)((char *)record + 4);
+            *(unsigned char *)(goal + 0x38) = 1;
         } else {
-            *(long *)(a0 + 0x34) = 0;
-            *(unsigned char *)(a0 + 0x38) = 0;
+            *(long *)(goal + 0x34) = 0;
+            *(unsigned char *)(goal + 0x38) = 0;
         }
     } else {
-        *(unsigned char *)(a0 + 4) = 0;
+        *(unsigned char *)(goal + 4) = 0;
     }
-    return *(unsigned char *)(a0 + 4);
+    return *(unsigned char *)(goal + 4);
 }
 #pragma cplusplus reset
 #pragma pop
