@@ -2272,7 +2272,7 @@ void clearFlagEnabled(void *obj) { *(u8 *)((u8 *)obj + 0x18) = 0; }
 /* No-op default callback, paired with the boolean-flag getter/setters at
  * 0x802571F0 (reports false), 0x802571F8 (set true) and 0x80257204 (set false);
  * intentionally does nothing in this build. */
-void fn_80257210(void) {}
+void noopUiFlagCallback(void) {}
 /* fn_80255D3C (still open, 91.8%): the target addresses the two globals as small data
  * (`lbz r0, sCurrentUiView@sda21` and `li r4, sEmptyString@sda21`) while this source
  * declares them as plain `lbl_8055F330` / `lbl_8055C1C0` externs, so it emits
