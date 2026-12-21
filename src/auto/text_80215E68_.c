@@ -162,8 +162,8 @@ u32 fn_80215FDC(void) {
 }
 
 /* Read and return the byte at the given pointer. */
-u8 getOptionByteValue(u8 *pValue) {
-    return *pValue;
+/* Read and return the byte at the given pointer. */ u8 getOptionByteValue(u8 *value) {
+    return *value;
 }
 
 #define getCurrentInputNibble getInputNibble
