@@ -2227,7 +2227,7 @@ extern "C" void Deity_startPathFollow(s32 recordIndex) {
 s32 alwaysFalseDeityStub(void) { return 0; }
 
 /* No operation. */
-void noopStub801B3284(void) {
+/* Unreferenced empty stub (single blr) in the deity unit, between alwaysFalseDeityStub and getDeityRequestFlagAt2C; a reserved dispatch-table slot with no callers. */ void noopStub801B3284(void) {
 
 }
 
