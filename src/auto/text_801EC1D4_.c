@@ -93,6 +93,20 @@ extern char lbl_8033A060[];
 __declspec(section ".sdata") extern char lbl_8055AFCC[];
 __declspec(section ".sdata") extern char lbl_8055AFD4[];
 extern int sscanf(const char *,...);
+/* One parsed gauge point: a needle position and its needle angle. */
+typedef struct {
+    float pos;
+    float angle;
+} GaugePoint;
+/* A parsed gauge: model handle, cached first/last needle positions, up to 8 points. */
+typedef struct {
+    int handle;
+    float first;
+    float last;
+    GaugePoint points[8];
+    int count;
+    int id;
+} Gauge;
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
