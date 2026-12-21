@@ -320,7 +320,7 @@ void updateDamageCarInfoTable(void);
 void reportSoeventSpawns(void);
 void musicPreRaceUpdate(void);
 void updatePopupSoundState(void);
-void fn_801EA1F0(void);
+void flushPendingGroundEntriesThunk(void);
 int isReplayMode(void);
 void DispatchAlarmEvents(void);
 int isDebugModeEnabled(void);
@@ -392,7 +392,7 @@ void fn_80177F40(void)
   updatePopupSoundState();
   if (flag)
   {
-    fn_801EA1F0();
+    flushPendingGroundEntriesThunk();
   }
   other = isReplayMode();
   if ((other != 0) || (flag == 0))
@@ -428,7 +428,7 @@ void fn_80177F40(void)
     }
     fn_801C4CE8();
     onActionSequenceAlarm();
-    fn_801EA1F0();
+    flushPendingGroundEntriesThunk();
     if (other == 0)
     {
       if (isDebugModeEnabled() == 0)
