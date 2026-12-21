@@ -70,7 +70,7 @@ void fn_801E9DD4(void) {
 
 }
 
-void noopTerrainChunkHook(void) {
+/* Empty no-op step called by updateTerrainChunks. */ void noopTerrainChunkHook(void) {
     /* Empty stub (returns immediately). */
 }
 
