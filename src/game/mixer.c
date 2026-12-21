@@ -464,7 +464,7 @@ extern int fn_80128668(void);
     return object;
 }
 
-int alwaysFalseMixerStub(void) {
+/* Trivial mixer stub: always reports 0 (false); no source callers found, likely a backend option/callback placeholder. */ int alwaysFalseMixerStub(void) {
     // Trivial mixer helper stub; always reports 0 (false).
     return 0;
 }
