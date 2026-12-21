@@ -3706,9 +3706,11 @@ void wpadStartFastSync(void) {
    was active (the home-button sync-check alarm callback reads that result). */
 void wpadStopFastSync(void) { fn_8006AC4C(); }
 
-/* WPAD-internal wrapper: tail-calls WUDSetSyncSimpleCallback to install the simple-sync
- * callback (the previous callback, returned in r3, still reaches the caller). */
-void wpadSetSyncSimpleCallbackThunk(WUDSyncDeviceCallback pCallback) { WUDSetSyncSimpleCallback(pCallback); }
+/* Tail-call thunk forwarding to WUDSetSyncSimpleCallback to install the simple-sync
+ * completion callback; the previous callback (returned in r3) still reaches the caller. */
+void wpadSetSyncSimpleCallbackThunk(WUDSyncDeviceCallback pCallback) {
+    WUDSetSyncSimpleCallback(pCallback);
+}
 
 /* Get the HID device handle for the specified channel (interrupt-protected). */
 /* Return the HID device handle of the given controller channel (interrupt-protected). */ u8 WPADGetDeviceHandle(s32 chan)
