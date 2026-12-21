@@ -484,8 +484,9 @@ unsigned char getEntryByte1F3(void *entry) {
     return ((int *)container)[2] + index * 0x1F4;
 }
 
-/* Getter: return the byte flag at offset 0xBCC of the object. */
-unsigned char getEffectGroupListLoadFlag(void *object) { return ((unsigned char *)object)[0xBCC]; }
+/* Effect-group-list getter: the tail byte at +0xBCC (after the six 0x1F4-byte
+ * entries), the flag loadValueFileIntoTable stores when loading a value file. */
+unsigned char getEffectGroupListLoadFlag(void *list) { return ((unsigned char *)list)[0xBCC]; }
 
 /* Career-results save-block chunk callback: events 0 and 2 clear the 4-player 0x20-byte score block; all other events are ignored. */ void careerResultsChunkCallback(int event) {
     /* Career-result save-block callback: on events 0 or 2, clear the whole 4-player score block. */
