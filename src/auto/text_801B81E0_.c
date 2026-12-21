@@ -289,7 +289,7 @@ extern "C" void resetArenaEventState(void) {
 }
 #pragma cplusplus off
 /* No operation. */
-void fn_801B8418(void) {
+void noopArenaMasterStub(void) {
 
 }
 
