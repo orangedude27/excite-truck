@@ -206,11 +206,11 @@ extern "C" s32 loadResourceFromNameList(void *, s32, s32);
 }
 #pragma use_lmw_stmw reset
 extern "C" const char lbl_8032A630[];
-extern "C" void fn_8012A46C(void *, const char *);
+extern "C" void debugReportLoadedResource(void *, const char *);
 extern "C" s32 computeCRC32(void *, s32);
 /* Debug hook that reports a loaded resource (its data pointer and a label);
  * the release build compiles it away, leaving an empty body. */
-extern "C" void fn_8012A46C(void *data, const char *label) {
+extern "C" void debugReportLoadedResource(void *data, const char *label) {
 
 }
 
@@ -227,7 +227,7 @@ extern "C" void fn_8012A46C(void *data, const char *label) {
 
     buffer = (char *)base + *(s32 *)((char *)entryObj + 0x2C) - 8;
     *(void **)((char *)entryObj + 0x3C) = buffer;
-    fn_8012A46C(buffer + 8, "toc fixup");
+    debugReportLoadedResource(buffer + 8, "toc fixup");
     result = (u32)__cntlzw((u32)*(s32 *)((char *)entryObj + 0x30) -
                            (u32)computeCRC32((char *)*(void **)((char *)entryObj + 0x3C) + 8,
                                             *(s32 *)((char *)entryObj + 0x28))) >> 5;
@@ -1024,7 +1024,7 @@ static inline s32 LoadEntryDataBody(struct ResManager *manager, s32 entryIndex) 
                     entry->flags = flags;
                     entry->header = header;
                     entry->object = object;
-                    ((void (*)(void *, const char *))fn_8012A46C)(header + 8,
+                    ((void (*)(void *, const char *))debugReportLoadedResource)(header + 8,
                                                                   strings + 0x3B0); /* "extracted res" */
                     Abend_Log(strings + 0x3C0, manager, entry,
                                 KERNEL_GetTimeMs() - startTime); /* "EXTRACTION: LOADED %s/%s %d msec" */
@@ -1109,7 +1109,7 @@ extern "C" s32 LoadResourceEntryData(struct ResManager *manager, s32 entryIndex)
                 }
                 *(s32 *)outId = entry->id;
                 result = entry->header + 8;
-                ((void (*)(void *, const char *))fn_8012A46C)(result, strings + 0x408);
+                ((void (*)(void *, const char *))debugReportLoadedResource)(result, strings + 0x408);
             } else {
                 /* Both four-character type tags, byte-reversed into strings for the message. */
                 u8 swap0;
