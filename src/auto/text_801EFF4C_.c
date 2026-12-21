@@ -1156,7 +1156,7 @@ extern char sWheelModInvalidStatePanic[];
 short getGroundIndex(void);
 int initBaseObject(void);
 int appendInitRecord(void *, int);
-int fn_80297988(void *);
+int registerShadowListener(void *);
 int memset(void *, int, unsigned int);
 extern char gWorldObjectVTable[];
 /* Construct a world object: set up base state, install the world-object vtable,
@@ -1168,7 +1168,7 @@ void *initWorldObject(void *object, int initRecord) {
     appendInitRecord(object, initRecord);
     memset((char *)object + 0x3C, 0, 0x44);
     *(int *)((char *)object + 0x80) = 0;
-    fn_80297988(object);
+    registerShadowListener(object);
     return object;
 }
 #pragma scheduling on

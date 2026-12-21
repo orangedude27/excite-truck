@@ -95,7 +95,7 @@ extern const float gZero;
 extern "C" void *mrModelCreateFromPath(void *, int, int);
 extern "C" void *DrawList_getGlobalDrawDirection(void);
 extern "C" void fn_8029798C(void *, void *, u32, f32, f32);
-extern "C" void fn_80297988(void *);
+extern "C" void registerShadowListener(void *);
 extern "C" void addGlobalRingFire(void *);
 extern "C" void addManualFabricEntry(void *, void *);
 extern "C" void seqHeapInit(void *, void *, void *);
@@ -3005,7 +3005,7 @@ branchB:
                 *(f32 *)(obj + 0x48) = *(f32 *)(self + 0x7c);
                 *(f32 *)(obj + 0x4c) = *(f32 *)(self + 0x80);
             }
-            if (*(s32 *)(self + 0x78) != 0) fn_80297988(obj);
+            if (*(s32 *)(self + 0x78) != 0) registerShadowListener(obj);
             obj[0x50] = (u8)cnt;
             if (cnt != 0) {
                 *(void **)(obj + 0x54) = (void *)(u32)gBatchedGobList;

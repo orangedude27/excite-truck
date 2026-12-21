@@ -1260,7 +1260,7 @@ extern int isResourceRegistered(void *);
 extern void releaseValueFile(void *);
 extern int hasMRJTItem(int, int);
 extern void *mrModelGetInstanceGroupList(int);
-extern void fn_80297988(void *);
+extern void registerShadowListener(void *);
 extern int fn_802002D4(int, int, int);
 extern int createXrayContext(int);
 extern float PSVECMag(void *);
@@ -1371,7 +1371,7 @@ loop16:
             obj = mrModelGetInstanceGroupList(*(int *)((char *)arg0 + 0x400));
             fmag = PSVECMag((char *)obj + 0x20);
             *(float *)((char *)arg0 + 0x484) = *(float *)((char *)obj + 0x1C) + fmag;
-            ((void (*)(void *))fn_80297988)(arg0);
+            ((void (*)(void *))registerShadowListener)(arg0);
         } else {
             *(float *)((char *)arg0 + 0x484) = lbl_80562E88;
         }

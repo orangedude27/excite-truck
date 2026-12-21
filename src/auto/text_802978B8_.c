@@ -93,7 +93,7 @@ void addShadowListener();
 void addStaticShadow(void *, void *, int, float, float);
 /* Public entry point for registering a static-shadow listener: tail-calls the
  * internal list-appender (addShadowListener), passing the caller's object pointer through. */
-void fn_80297988(void) {
+void registerShadowListener(void) {
     addShadowListener();
 }
 
