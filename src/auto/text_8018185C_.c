@@ -3147,7 +3147,7 @@ extern "C" void resetCarToDefaultAppearance(void *car) {
 }
 
 /* Set this object's integer field at offset 0x2610 to value. */
-void setObjectGameState(void *object, int value) {
+/* Set the object's game/race state at +0x2610 (0 on reset, 2 when the race finishes, 3 on abend); the follow camera reads the same field to know whether a move is active. */ void setObjectGameState(void *object, int value) {
     *(int *)((unsigned char *)object + 0x2610) = value;
 }
 
