@@ -68,7 +68,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void invalidateIndex(void);
   extern void fn_801C256C(int, int, int, int);
   extern void GXInitLightAttnA_80144B44(void *, float, float, float);
-  extern float fn_801C0178(void);
+  extern float getGameClockSeconds(void);
   extern int getField59C(void *);
   extern int getField5A4(void *);
   extern void setPanelPosition(void *, float *);
@@ -166,7 +166,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   }
   if (found)
   {
-    *((float *) (((char *) found) + 0x218)) = fn_801C0178();
+    *((float *) (((char *) found) + 0x218)) = getGameClockSeconds();
     *((int *) (((char *) found) + 0x1EC)) = arg0;
     *((int *) (((char *) found) + 0x1F0)) = getField59C((void *) arg0);
     *((int *) (((char *) found) + 0x1F4)) = arg1;
@@ -681,7 +681,7 @@ int getField5A4(void *object) { return *(int *)((char *)object + 0x5A4); }
 
 /* Returns the shared game clock (seconds since start), used to timestamp
    scene-state records such as the one stamped at +0x218 by the caller. */
-float fn_801C0178(void) {
+float getGameClockSeconds(void) {
     extern float sCurrentGameTime; /* current game time */
     return sCurrentGameTime;
 }
