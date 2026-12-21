@@ -1506,7 +1506,7 @@ void updateSpinningInstances(void *param, void *list) {
 }
 #pragma pop
 extern int lbl_8033AA90, lbl_8033AA18, lbl_8033AA24;
-extern void fn_801F3E60(void);
+extern void noopArrayElementConstructor(void);
 #pragma pop
 extern int lbl_8055B158;
 extern void *operatorNewArray(int, void *);
@@ -1530,7 +1530,7 @@ void fn_801F3D34(void *arg0, int arg1, void *arg2) {
             *(void **)temp_r31 = &lbl_8033AA90;
             temp_r3 = operatorNewArray(0x190, &lbl_8033AA18);
             *(void **)((char *)temp_r31 + 4) =
-                constructNewArray(temp_r3, fn_801F3E60, 0, 0x18, 0x10);
+                constructNewArray(temp_r3, noopArrayElementConstructor, 0, 0x18, 0x10);
             *(int *)((char *)temp_r31 + 8) = 0;
         }
         *(void **)((char *)arg0 + 4) = temp_r31;
@@ -1558,7 +1558,7 @@ void fn_801F3D34(void *arg0, int arg1, void *arg2) {
 #pragma scheduling on
 #pragma processor default
 /* Empty stub. */
-void fn_801F3E60(void) {
+void noopArrayElementConstructor(void) {
 
 }
 
