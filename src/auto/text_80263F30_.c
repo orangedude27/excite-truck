@@ -363,7 +363,7 @@ void initCreditsEffectItem(void *arg0) {
 }
 
 /* Returns the current credits/timer object published by the constructor (sCreditsObject). */
-void* getCreditsObject(void) {
+/* Return the credits/timer object published by the constructor (sCreditsObject). */ void* getCreditsObject(void) {
 #define sCurrentObject sCreditsObject
     return sCurrentObject;
 #undef sCurrentObject
