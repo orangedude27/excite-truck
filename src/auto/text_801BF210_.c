@@ -635,7 +635,7 @@ extern void addOffsetVector(void *, void *);
 }
 
 /* Returns the 4-byte type tag (four-character code) at offset +0x18 of `obj`, which callers compare against tags such as 'SPHR'. */
-long getObjectTypeTag(void *obj) { return *(long *)((char *)obj + 0x18); }
+/* Reads the object's four-character type tag at offset 0x18 (e.g. 'SPHR' for spheres). */ long getObjectTypeTag(void *obj) { return *(long *)((char *)obj + 0x18); }
 
 long getPanelChildByIndex(void *panel, long index) {
     // Bounds-checked lookup of an entry in the pointer array embedded at +0x14 of obj (its length is at +0x24);
