@@ -1955,7 +1955,7 @@ void fn_8029EF2C(void) {
 
 /* nw4r::ef::Effect virtual getter (vtable slot lbl_80349780+0xC): returns this
    effect's 32-bit field at offset 0x10. */
-int fn_8029EF30(void *effect) {
+int getEffectField0x10(void *effect) {
     return ((int *)effect)[4];
 }
 
