@@ -8,7 +8,7 @@
 
 /* The nw4r sound library's shared dummy value: several sound-library pointer
  * globals default to pointing at it, so their getters never hand back NULL. */
-#define s_sndDummy lbl_8055DE20
+#define s_sndDummy sndDummyValue
 extern u32 s_sndDummy;
 
 /* Sound-library object pointer, handed out by fn_800FDE14 (StrmSound unit);
@@ -22,7 +22,7 @@ void initSndObjectPointer(void);
 DECL_SECTION(".ctors") funcptr_t D_802ED0FC = initSndObjectPointer;
 
 /* Static constructor: point the sound-library object pointer gpSndObject
-   (lbl_8055DE70) at the nw4r sound library's shared dummy value s_sndDummy (lbl_8055DE20). */
+   (lbl_8055DE70) at the nw4r sound library's shared dummy value s_sndDummy (sndDummyValue). */
 void initSndObjectPointer(void) {
     gpSndObject = (u32)&s_sndDummy;
 }

@@ -1,11 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055DE20;
+extern void *sndDummyValue;
 /* Static constructor (.ctors): zeroes the nw4r sound library's shared dummy value
- * lbl_8055DE20 (s_sndDummy), the default target of several sound pointers. */
+ * sndDummyValue (s_sndDummy), the default target of several sound pointers. */
 void initSndDummy(void) {
-    lbl_8055DE20 = 0;
+    sndDummyValue = 0;
 }
 
 #pragma force_active on

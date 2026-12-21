@@ -62,7 +62,7 @@ extern "C" void axManagerShutdownEffect(void *, int);
 extern "C" void Stop__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void **);
-extern int lbl_8055DE20;
+extern int sndDummyValue;
 extern void fn_80128668(void);
 
 extern "C" unsigned int OSDisableInterrupts(void);
@@ -4909,10 +4909,10 @@ extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
     sound = ((BasicSoundVt *)sound)->GetPlayer();
     ((SoundPlayerVt *)sound)->soundId = soundId;
 }
-extern int lbl_8055DE20;
+extern int sndDummyValue;
 /* The nw4r sound library's shared dummy value, used as a default target by
    several sound-library pointers. */
-#define s_sndDummy lbl_8055DE20
+#define s_sndDummy sndDummyValue
 extern void fn_80128668(void);
 /* CodeWarrior deleting-destructor helper: free the object through the heap free when deleting, then return it. */ extern "C" int deleteObjectIfDeleting8(int self, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
