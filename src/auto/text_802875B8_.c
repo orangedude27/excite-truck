@@ -371,10 +371,8 @@ extern void fn_802A9574(void);
 extern void setRandomSeed(void *);
 extern void beginParticleUpdatePass(void);
 void beginParticleUpdatePassThunk(void) {
-#define beginParticlePass beginParticleUpdatePass
-    /* Begin a particle update pass: snapshot this frame's time and re-enable particle adds. */
-    beginParticlePass();
-#undef beginParticlePass
+    /* Tail-call thunk over beginParticleUpdatePass (stamps this frame's game time, re-enables particle adds). */
+    beginParticleUpdatePass();
 }
 
 /* Thunk ending the particle update pass; forwards to finishParticleUpdatePass. */ void endParticleUpdatePassThunk(void) {
