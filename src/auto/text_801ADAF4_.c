@@ -150,7 +150,7 @@ void getObstacleVelocityThunk(void *subObject) {
 
 extern void getObstaclePositionPtr(void **);
 /* Returns a pointer to the owning object's position/origin vector at +0x60; the owner is recovered from an embedded sub-object pointer by subtracting 0x23C. */
-void fn_801ADB2C(void *subObject) {
+void getObstaclePositionThunk(void *subObject) {
     getObstaclePositionPtr((void **)((u8 *)subObject - 0x23C));
 }
 
