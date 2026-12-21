@@ -7040,7 +7040,7 @@ extern "C" u32 GetRequiredMemSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm
 extern "C" u32 GetRequiredStrmBufferSize__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchive(void *, void *);
 extern "C" s32 Setup__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUlPvUl(void *, void *, void *, u32, void *, u32);
 extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *);
-extern "C" void fn_800F83C8(void *, void *, u32);
+extern "C" void soundHeapCreate(void *, void *, u32);
 extern "C" s32 fn_800F6C7C(void *, s32, void *, s32);
 extern "C" s32 LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(void *, s32, void *, s32);
 #pragma push
@@ -7068,7 +7068,7 @@ extern "C" void fn_800CEF60(void *object, void *archive, s32 enable) {
   if (p) { if (p) { p=__ct__Q36nw4hbm3snd9SoundHeapFv(p); } *(void **)(self+0x5d0)=p; }
   if(!*(void * volatile *)(self+0x5d0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe84,"NW4HBM:Failed assertion mpSoundHeap");
   p=MEMAllocFromAllocator((MEMAllocator *)gHbmAllocator,0x60000);
-  fn_800F83C8(*(void **)(self+0x5d0),p,0x60000);
+  soundHeapCreate(*(void **)(self+0x5d0),p,0x60000);
   if(!*(u32 *)(*(u8 **)(self+0x5d0)+0x1c)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe8b,"NW4HBM:Failed assertion mpSoundHeap->IsValid()");
   if(!LoadGroup__Q36nw4hbm3snd18SoundArchivePlayerFUlPQ36nw4hbm3snd22SoundMemoryAllocatableUl(*(void **)(self+0x5c0),0,*(void **)(self+0x5d0),0)) ((PanicFn)Panic__Q26nw4hbm2dbFPCciPCce)("HBMBase.cpp",0xe8e,"NW4HBM:Failed assertion b");
  } else *(void **)(self+0x5d0)=0;

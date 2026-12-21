@@ -1227,7 +1227,7 @@ extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void *);
 extern "C" void SetPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *);
-extern "C" void fn_800F83C8(void *);
+extern "C" void soundHeapCreate(void *);
 extern "C" void detail_AppendPlayerHeap__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10PlayerHeap(void *, void *);
 extern "C" unsigned char lbl_803257A0[];
 #pragma opt_propagation reset
@@ -2162,11 +2162,11 @@ extern "C" void* __dt__Q36nw4hbm3snd9SoundHeapFv(void* self, int shouldDelete) {
 #pragma pop
 /* nw4hbm::snd::SoundHeap::Create(): initialize the frame heap embedded at
  * +0x1C of this SoundHeap (paired with destroySoundHeapFrameHeap / soundHeapAlloc). */
-extern "C" void fn_800F83C8(void* self) {
+extern "C" void soundHeapCreate(void* self) {
     Create__Q46nw4hbm3snd6detail9FrameHeapFPvUl((u8*)self + 0x1C);
 }
 
-/* Destroy the FrameHeap embedded at +0x1C of a SoundHeap (paired with fn_800F83C8). */
+/* Destroy the FrameHeap embedded at +0x1C of a SoundHeap (paired with soundHeapCreate). */
 extern "C" void destroySoundHeapFrameHeap(void* soundHeap) {
     /* Destroy the FrameHeap embedded at +0x1C of a SoundHeap (paired with the create thunk at 0x800F83C8). */
     Destroy__Q46nw4hbm3snd6detail9FrameHeapFv((u8*)soundHeap + 0x1C);

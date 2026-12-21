@@ -1461,7 +1461,7 @@ extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void *);
 extern "C" void SetPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *);
-extern "C" void fn_800F83C8(void *);
+extern "C" void soundHeapCreate(void *);
 extern "C" void detail_AppendPlayerHeap__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10PlayerHeap(void *, void *);
 extern "C" unsigned char lbl_803257A0[];
 #pragma opt_propagation reset
@@ -1770,7 +1770,7 @@ extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self);
 extern "C" void* __dt__Q36nw4hbm3snd9SoundHeapFv(void* self, int shouldDelete);
 
 #pragma pop
-extern "C" void fn_800F83C8(void* self);
+extern "C" void soundHeapCreate(void* self);
 
 
 extern "C" void DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv(void* start,
