@@ -3885,14 +3885,14 @@ extern double sin(double);
 extern s32 lbl_80559ECC;
 extern f32 lbl_8056165C;
 extern f32 lbl_80561638;
-extern void fn_801537C8(s32 *);
+extern void noopGXLightInit(s32 *);
 void fn_80151C98(void *arg0, s32 arg1) {
     u8 scratch[0x68];
     void *base = arg0;
     s32 mode = *(s32 *)((u8 *)base + 0x38);
     if (mode == 3) {
         *(s32 *)scratch = arg1;
-        fn_801537C8((s32 *)scratch);
+        noopGXLightInit((s32 *)scratch);
         fn_801533E8(GXInitLightAttnA_80144B44(scratch + 0x10,
             *(f32 *)base, *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)),
             *(f32 **)((u8 *)base + 0xB8));
@@ -4295,7 +4295,7 @@ void fn_801533E8(void *arg0, f32 *arg1) {
 /* Initialises a GX light struct built on the caller's stack.  This build links an
  * empty routine: the light index the caller stores at offset 0 is never used, so
  * the light's remaining fields are taken straight from the caller's scratch buffer. */
-void fn_801537C8(s32 *light) {
+void noopGXLightInit(s32 *light) {
 
 }
 
