@@ -958,7 +958,7 @@ extern void selectSoundMatchById(void *, s32);
 extern s32 fn_8024B874(s32);
 extern s32 getMatchEntryString(void *, s32);
 extern s32 getSoundMatchValue(void *, s32);
-extern s32 fn_8024B8CC(s32);
+extern s32 getSoundArchivePtr(s32);
 extern s32 fn_8024B8D4(s32);
 extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern void destroyDynoTexPool(void *, unsigned int);
@@ -1058,7 +1058,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[98] = zero;
     config.words[100] = zero;
 
-    config.words[103] = fn_8024B8CC((s32)work);
+    config.words[103] = getSoundArchivePtr((s32)work);
     label = name + 0xCC;
     config.words[102] = hex12;
     config.words[101] = (s32)label;
@@ -1583,7 +1583,7 @@ s32 fn_8024B874(s32 base) { return base + 0x64; }
 }
 
 /* Return the address of the embedded field at offset 0x4C of base. */
-s32 fn_8024B8CC(s32 base) {
+s32 getSoundArchivePtr(s32 base) {
     return base + 0x4C;
 }
 
