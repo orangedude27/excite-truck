@@ -3,7 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055E1E8;
+extern char gCountsHudFlag;
 extern char *lbl_8055E1EC;
 #pragma push
 #pragma dont_inline on
@@ -15,7 +15,7 @@ s32 fn_80144E38(s32 arg0, s32 arg1, s8 *arg2) {
     }
     if (arg2 != 0) {
         char *e1 = base + (arg1 << 5);
-        char *e2 = e1 + (arg0 << 2);
+        char *e2 = base + (arg1 << 5) + (arg0 << 2);
         s32 i;
         *arg2 = 1;
         for (i = 0; i < 8; i++) {
@@ -24,12 +24,12 @@ s32 fn_80144E38(s32 arg0, s32 arg1, s8 *arg2) {
             }
         }
     }
-    return *(s32 *)(base + (arg1 << 5) + (arg0 << 2) + 0x1514);
+    return ((s32 *)(base + (arg1 << 5) + 0x1514))[arg0];
 }
 #pragma pop
 char fn_80144F2C(void) {
     /* Return the flag byte that gates drawing of the HUD's counts element. */
-    return lbl_8055E1E8;
+    return gCountsHudFlag;
 }
 
 /* Tail-call wrapper for fn_80144E38(): returns the count held at
