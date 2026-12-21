@@ -5263,7 +5263,7 @@ void initTextEntryNode(void *node) {
 }
 /* Empty default handler: does nothing.  It follows the node constructor initTextEntryNode and is
  * taken only by function pointer (no source calls it), like the stubs at 0x80154744-0x80154750. */
-void noopTextEntryHandler(void) {
+/* Empty default handler following initTextEntryNode; taken only by function pointer, like the stubs at 0x80154744-0x80154750. */ void noopTextEntryHandler(void) {
 
 }
 
