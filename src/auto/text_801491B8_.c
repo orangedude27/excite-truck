@@ -1368,7 +1368,7 @@ void copyDrawDesc(void *dst, void *srcObj) {
 }
 
 /* Return the alpha channel (highest byte) of a packed RGBA8888 color. */
-unsigned int getAlphaChannel(unsigned int color) { return color >> 24; }
+/* Return the alpha channel (highest byte) of a packed RGBA8888 color. */ unsigned int getAlphaChannel(unsigned int rgba) { return rgba >> 24; }
 
 /* Return the red channel (lowest byte) of a packed RGBA8888 color. */
 unsigned char getRedChannel(unsigned char packedColor) { return packedColor; }
