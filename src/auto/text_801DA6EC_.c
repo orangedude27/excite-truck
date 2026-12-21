@@ -347,7 +347,7 @@ void *pathmanDestroy(void *instance, int freeFlag) {
     /* Empty stub (returns immediately). */
 }
 
-void noopPathmanStub2(void) {
+/* Unreferenced empty stub in the pathman unit; returns immediately. */ void noopPathmanStub2(void) {
     /* No-op placeholder (returns immediately). */
 }
 
