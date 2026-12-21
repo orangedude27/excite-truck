@@ -549,7 +549,7 @@ extern "C" void initCachedSubsystems(void) {
 #pragma cplusplus reset
 
 /* No-op stub. */
-void noopSceneNodeStub(void) {
+/* Empty placeholder in the scene-node/model-system module; no callers found. */ void noopSceneNodeStub(void) {
 
 }
 
