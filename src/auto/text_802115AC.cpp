@@ -3121,7 +3121,7 @@ extern "C" void timedUiGroupSlot24Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-extern "C" void emptyWidgetWrapperDefaultMethod(void) {
+/* Empty no-op: a default widget-wrapper vtable method with no behaviour. */ extern "C" void emptyWidgetWrapperDefaultMethod(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
