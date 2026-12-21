@@ -201,8 +201,10 @@ formatOptionValue();
 }
 
 /* Tail-call the stat-type lookup: getStatFromIndex scans the stat-type table for
- * the entry whose id low byte matches the incoming index and returns its code. */ void lookupStatTypeById(void) {
-    getStatFromIndex();
+/* Tail-call the stat-type lookup: getStatFromIndex scans the stat-type table for
+ * the entry whose id low byte matches the incoming index and returns its code. */
+int lookupStatTypeById(int index) {
+    return getStatFromIndex(index);
 }
 
 /* Enable the statistics memory-card subsystem: mark it active, then set it up. */
