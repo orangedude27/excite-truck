@@ -578,7 +578,7 @@ void checkStackGuard(void) {
 extern void OSInit(void);
 extern void LCEnable(void);
 extern void initializeVI(void);
-extern void fn_802E77A8(void);
+extern void postLCEnableInitHook(void);
 extern void InitFileSubsystem(void);
 extern void initAXDmaBuffer(void);
 extern void Abend_InitLog(void);
@@ -635,7 +635,7 @@ int KERNEL_Init(void) {
     OSInit();
     initializeVI();
     LCEnable();
-    fn_802E77A8();
+    postLCEnableInitHook();
     InitFileSubsystem();
     initAXDmaBuffer();
     Abend_InitLog();
