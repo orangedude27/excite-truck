@@ -1368,7 +1368,7 @@ extern void fn_802C03F0(void *arg0)
 #pragma pop
 /* Getter: returns the 32-bit field at offset 0x8 of the given object (one of the
  * tiny accessors of this module, alongside getFloatField14's float field at 0x14). */
-int getFieldAt8(void *object) { return *(int *)((char *)object + 8); }
+/* Get the int word at +0x8 of a texture-ref object (its second handle/id, alongside the texture reference at +0x4). */ int getFieldAt8(void *object) { return *(int *)((char *)object + 8); }
 
 /* Getter: returns the float field at offset 0x14 of the given object. */
 /* Returns the float field at offset 0x14 of the given object. */ float getFloatField14(void *object) { return *(float *)((char *)object + 0x14); }
