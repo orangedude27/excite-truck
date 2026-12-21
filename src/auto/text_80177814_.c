@@ -1304,9 +1304,6 @@ extern long sFrameStepTimer[];
 }
 #pragma cplusplus off
 
-/* No-op hook of the scene/system manager, placed between the object-table
- * update runPostRaceObjectUpdates and the global shutdown globalShutdown.  It compiles to a
- * bare blr and no caller has shown up in the decompiled code yet. */
 /* No-op scene/system-manager hook between runPostRaceObjectUpdates and globalShutdown; bare blr, no named caller in the decomp. */ void noopSceneSystemManagerHook(void) {
 
 }
