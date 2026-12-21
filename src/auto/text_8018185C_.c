@@ -3574,7 +3574,7 @@ extern void scaleCollisionGroup(void *, float);
 int zeroReturnVirtual(void) { return 0; }
 
 /* No-op stub (empty function). */
-void noopStub8018BF5C(void) {
+/* Unreferenced empty stub between vtable accessor slots at 0x8018BF5C. */ void noopStub8018BF5C(void) {
 }
 
 /* Empty stub (no operation). */
