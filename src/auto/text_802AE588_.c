@@ -384,9 +384,8 @@ extern void fn_802BB674(int, int);
 extern void updateSunDirectionOrDefault(int);
 extern int lbl_8055F974;
 extern int lbl_8055F978;
-/* Tail-call wrapper for initTreeVolumesAndClasses: runs the EB ("Simple Model") resource
- * fallback used by ensureEBSceneContextLoaded when the resource context was never loaded,
- * loading the "TLST" data and building the per-entry state. */
+/* Tail-call wrapper that runs the EB ("Simple Model") resource fallback
+ * (initTreeVolumesAndClasses) when the scene's resource context was never loaded. */
 void loadEBResourceFallback(void) { initTreeVolumesAndClasses(); }
 
 #pragma dont_inline applyActiveMaterialSet
