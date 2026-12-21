@@ -694,7 +694,7 @@ extern "C" s32 soundArchiveReadWaveSoundInfo(void *archive) {
 }
 
 extern "C" s32 ReadPlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive10PlayerInfo(void *, u32, void *);
-extern "C" s32 fn_800F280C(void *archive) {
+extern "C" s32 soundArchiveReadPlayerInfo(void *archive) {
     typedef s32 (*ReadPlayerInfoThunk)(s32);
     /* Read player info through this archive's file reader. */
     return ((ReadPlayerInfoThunk)ReadPlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive10PlayerInfo)(*(s32*)((u8*)archive + 4));
