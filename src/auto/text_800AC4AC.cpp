@@ -3328,71 +3328,75 @@ extern "C" s32 vfClaimCachePage(s32, void **, s32 *, s32, s32 *);
 extern "C" s32 readFat12EntryViaCache(void *, u16, u32 *, void *);
 extern "C" s32 readFatClusterEntryPage(void *, s32, u32 *, void *);
 extern "C" s32 VFiPFFAT_GetEntry32Page(void *, s32, u32 *, void *);
-extern "C" s32 vfFindClusterByFatValue(void *arg0, u32 arg1, u32 arg2, u32 *arg3, s32 arg_sp0) {
-    u32 value;
+/* Scan the volume's FAT downward from startCluster for an entry equal to targetValue:
+ * *resultOut gets the matching cluster, or targetValue when the scan leaves the valid
+ * cluster range.  Returns 0 on success, an error status from the FAT readers, or 0xD
+ * when the scan runs past maxCluster. */
+extern "C" s32 vfFindClusterByFatValue(void *volume, u32 startCluster, u32 targetValue, u32 *resultOut, s32 unused) {
+    u32 fatValue;
     void *page;
     void *pageForRead;
     s32 pageIndex;
-    s32 tableType;
-    u8 *entry;
+    s32 fatType;
+    u8 *fatTypeInfo;
     void *object;
-    u32 *output;
-    u32 expected;
-    s32 type;
-    u32 maxValue;
-    u32 bound;
-    s32 result;
-    entry = (u8 *)lbl_802EEF40;
-    tableType = *(s32 *)((u8 *)arg0 + 0x1C);
-    entry = (u8 *)(tableType * 0x14 + (u32)entry);
-    expected = arg2;
-    *arg3 = -1;
-    output = arg3;
-    maxValue = ((u32 *)entry)[1];
-    object = arg0;
-    result = ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(
+    u32 *resultPtr;
+    u32 target;
+    s32 fatKind;
+    u32 maxCluster;
+    u32 lowerBound;
+    s32 status;
+    fatTypeInfo = (u8 *)lbl_802EEF40;
+    fatType = *(s32 *)((u8 *)volume + 0x1C);
+    fatTypeInfo = (u8 *)(fatType * 0x14 + (u32)fatTypeInfo);
+    target = targetValue;
+    *resultOut = -1;
+    resultPtr = resultOut;
+    maxCluster = ((u32 *)fatTypeInfo)[1];
+    object = volume;
+    status = ((Fn800A8D08C4 *)(s32 (*)(s32, void **, s32 *, s32, s32 *))vfClaimCachePage)(
         object, -1, &page, &pageIndex);
-    if (result != 0)
-        return result;
+    if (status != 0)
+        return status;
     *(u16 *)((u8 *)page + 2) = 0;
     goto checkMax;
 dispatch:
     pageForRead = page;
-    type = *(s32 *)((u8 *)object + 0x1C);
-    switch (type) {
+    fatKind = *(s32 *)((u8 *)object + 0x1C);
+    switch (fatKind) {
     case 0:
-        result = readFat12EntryViaCache(object, (u16)arg1, &value, pageForRead);
+        status = readFat12EntryViaCache(object, (u16)startCluster, &fatValue, pageForRead);
         break;
     case 1:
-        result = readFatClusterEntryPage(object, arg1, &value, pageForRead);
+        status = readFatClusterEntryPage(object, startCluster, &fatValue, pageForRead);
         break;
     case 2:
-        result = ((Fn800B05C8C *)VFiPFFAT_GetEntry32Page)(object, arg1, &value);
+        status = ((Fn800B05C8C *)VFiPFFAT_GetEntry32Page)(object, startCluster, &fatValue);
         break;
     default:
-        result = 0xF;
+        status = 0xF;
         break;
     }
-    if (result != 0) {
+    if (status != 0) {
         VFiPFCACHE_FreeFATPage_800A8E10(object, page);
-        return result;
+        return status;
     }
-    if (expected == value) {
-        *output = arg1;
+    if (target == fatValue) {
+        *resultPtr = startCluster;
         return 0;
     }
-    arg1--;
-    if (arg1 >= 2) {
-        bound = *(u32 *)((u8 *)object + 0x34) + 2;
-        if (arg1 < bound)
+    startCluster--;
+    if (startCluster >= 2) {
+        lowerBound = *(u32 *)((u8 *)object + 0x34) + 2;
+        if (startCluster < lowerBound)
             goto checkMax;
     }
-    if (arg1 >= maxValue)
+    if (startCluster >= maxCluster)
         goto checkMax;
-    *output = expected;
+    *resultPtr = target;
     return 0;
 checkMax:
-    if (arg1 < maxValue)
+    if (startCluster < maxCluster)
         goto dispatch;
     VFiPFCACHE_FreeFATPage_800A8E10(object, page);
     return 0xD;
