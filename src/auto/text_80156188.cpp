@@ -521,7 +521,7 @@ extern f32 sCurrentGameTime;
 }
 
 /* Empty no-op hook in the PSSystem code region; returns immediately without doing anything. */
-extern "C" void fn_80156A48(void) {
+extern "C" void pssysNoopStub(void) {
 }
 
 extern void fn_80128668(void*);
