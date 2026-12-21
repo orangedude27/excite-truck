@@ -1419,7 +1419,7 @@ do_loop:
     return 1;
 }
 #pragma scheduling on
-s32 fn_80241EE8(s32 base) {
+s32 MRollMenuItem_recordNameOffset(s32 base) {
 #define RECORD_NAME_FIELD_OFFSET 0x4C
     /* Field accessor: offset a UI entry base to its record-name field (record+0xC is copied here). */
     return base + RECORD_NAME_FIELD_OFFSET;
