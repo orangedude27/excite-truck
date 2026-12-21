@@ -1407,9 +1407,9 @@ void fn_80194FC4(void) {
 
 }
 
-/* Fetch the per-car scale for this driver's car index (+0x290); the float result is left in f1 for callers, which cast this to Fn94FC8. */
-void getDriverAiSpeedFactor(void *driver) {
-    getAiSpeedFactor(*(int *)((unsigned char *)driver + 0x290));
+/* Return the AI speed factor for this driver's car index (field at +0x290). */
+float getDriverAiSpeedFactor(void *driver) {
+    return getAiSpeedFactor(*(int *)((unsigned char *)driver + 0x290));
 }
 
 #pragma cplusplus on
