@@ -70,8 +70,8 @@ extern void refreshSelectedContestAlt(void*);
 extern void __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC(void*);
 /* C++ destructor thunk for a base subobject at +0x18: adjust the pointer back
    to the object start and tail-call the MemorySoundArchive destructor. */
-void MemorySoundArchiveDeleteThunk(void* subobject) {
-    __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC((char*)subobject - 0x18);
+/* Scalar-deleting-destructor thunk: the archive subobject sits at +0x18 inside its derived object, so subtract 0x18 and tail-call the MemorySoundArchive scalar deleting destructor. */ void MemorySoundArchiveDeleteThunk(void* archiveSubobject) {
+    __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC((char*)archiveSubobject - 0x18);
 }
 
 extern void DrawList_ResetAndBeginMode2(int);
