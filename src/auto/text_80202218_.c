@@ -222,7 +222,7 @@ void fn_802023D4(void) {
 /* Element constructor that the array allocator constructNewArray runs over each
  * 0x10-byte modpool entry (position + slot record) fn_802023D4 allocates: the
  * entries are plain data filled in afterwards, so it does nothing. */
-void noopModPoolElementConstructor(void) {
+/* Empty per-element constructor for modpool entries: entries are plain data filled in later by fn_802023D4. */ void noopModPoolElementConstructor(void) {
 
 }
 
