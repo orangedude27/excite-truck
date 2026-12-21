@@ -4796,7 +4796,7 @@ extern "C" s32 fn_801443F0(void) { return 0; }
 /* Second identical default vtable callback stub: always reports false (returns 0). */ extern "C" s32 defaultFalseCallback2(void) { return 0; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
-extern "C" s32 fn_80144400(void) { return 0; }
+extern "C" s32 zoneStubFalseThird(void) { return 0; }
 
 /* Empty destructor of this vtable's class -- nothing to release, so it is a
  * bare 'blr'.  Its deleting-destructor helper follows as deleteTrivialObjectIfDeleting2. */
