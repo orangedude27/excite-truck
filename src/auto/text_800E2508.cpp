@@ -1398,11 +1398,9 @@ extern "C" nw4hbm::lyt::Material* GetFrameMaterial__Q36nw4hbm3lyt6WindowCFUl(con
     ((VTable23*)self)->dispatch();
 }
 
-extern "C" unsigned int* getLytSharedObjectSentinel(void) {
-    /* Return the address of the layout subsystem's shared singleton object. */
-#define sLytSharedObject lytSharedObjectSentinel
-    extern unsigned int sLytSharedObject;
-    return &sLytSharedObject;
-#undef sLytSharedObject
+/* Returns the address of the layout shared-object sentinel (empty-list marker). */
+extern "C" unsigned int *getLytSharedObjectSentinel(void) {
+    extern unsigned int lytSharedObjectSentinel;
+    return &lytSharedObjectSentinel;
 }
 struct DrawContentMaterial { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(void*, int, u8); };
