@@ -667,6 +667,7 @@ M2C_UNK GetSoundType__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUl(s32);
 }
 
 M2C_UNK ReadSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9SoundInfo(s32);
+/* nw4hbm::snd::SoundArchive::ReadSoundInfo thunk: tail-calls the archive's detail reader at +4, forwarding the remaining args. */
 extern "C" s32 soundArchiveReadSoundInfo(void *archive) {
     /* Read sound info from this archive's file reader. */
     return ReadSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9SoundInfo(*(s32*)((u8*)archive + 4));
