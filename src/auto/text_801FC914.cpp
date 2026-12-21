@@ -2069,7 +2069,7 @@ extern "C" void addSmallDronePathEntry(void *holder, int drawList, int start, in
 
 /* No-op DroneManager hook: retained as an empty function (its body does nothing
  * in this build), adjacent to the draw-pass wrapper drawDroneManager. */
-extern "C" void noopHermiteDroneTmhVirtual1C(void) {
+/* Empty virtual method at slot 0x1C of vtbl_HermiteDroneTMH (drone holder class). */ extern "C" void noopHermiteDroneTmhVirtual1C(void) {
 
 }
 struct Obj_801FEF90 {
