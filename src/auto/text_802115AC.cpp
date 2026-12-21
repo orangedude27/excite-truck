@@ -2026,10 +2026,10 @@ extern "C" void hideActiveWindowGroup(s32 groupId) {
 #undef UIGetActiveWindow
 }
 #pragma scheduling on
-extern "C" s32 fn_802168D0(s32, s32, float);
+extern "C" s32 uiWindowShowGroup(s32, s32, float);
 extern "C" char lbl_8033D2C0[];
 /* UIShowGroup(groupId): shows one widget group of the currently active UI
- * window.  getPrimaryUiGroup is the active-window getter and fn_802168D0 the
+ * window.  getPrimaryUiGroup is the active-window getter and uiWindowShowGroup the
  * window's show-group method (it clears the group's bit in the window's
  * hidden-group mask at +0x464 and starts a fade-in on every slot the group
  * is set in, UIWindow_FadeInSlot).  The fade time is 0.0f, so the group appears at
@@ -2037,7 +2037,7 @@ extern "C" char lbl_8033D2C0[];
  * UIHideGroup (hideActiveWindowGroup) is the way back. */
 /* Show one widget group of the active UI window (fade time 0), or panic if no window is active. */ extern "C" void showActiveWindowGroup(s32 groupId) {
 #define UIGetActiveWindow getPrimaryUiGroup
-#define UIWindow_ShowGroup fn_802168D0
+#define UIWindow_ShowGroup uiWindowShowGroup
 #define UIPanic Abend_Panic
 #define UIShowGroup_noWindowMsg lbl_8033D2C0
 #define groupFadeTime lbl_80563434

@@ -484,7 +484,7 @@ void uiWindowHideGroupThunk(void) {
     UIWindow_HideGroupImpl();
 }
 
-void fn_802168D0(void) {
+void uiWindowShowGroup(void) {
     /* Callback trampoline: forward to the sound-manager notification handler. */
     UIWindow_ShowGroupImpl();
 }
