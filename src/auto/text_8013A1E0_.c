@@ -6,14 +6,14 @@
 extern void fn_8000D838(void *);
 extern void *sModuleDtorRecord_8055E130;
 
-void fn_8013A1E0(void) {
+void registerDtor_8055E130(void) {
     /* Constructor: register this unit's 0x31-tagged static-destructor record on the global chain. */
     fn_8000D838(&sModuleDtorRecord_8055E130);
 }
 
 #pragma section ".ctors$00"
-DECL_SECTION(".ctors$00") funcptr_t D_802ED198 = fn_8013A1E0;
+DECL_SECTION(".ctors$00") funcptr_t D_802ED198 = registerDtor_8055E130;
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8013A1E0_0)(void) = fn_8013A1E0;
+__declspec(section ".ctors") void (* const _ctor_fn_8013A1E0_0)(void) = registerDtor_8055E130;
 #pragma force_active reset
