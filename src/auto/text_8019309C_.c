@@ -1406,7 +1406,7 @@ extern float getAiSpeedFactor(int);
 }
 
 /* Empty stub (no operation). */
-void noopDriverStub(void) {
+/* Empty no-op stub in the driver/AI helper section; no callers found in source. */ void noopDriverStub(void) {
 
 }
 
