@@ -20,9 +20,7 @@ extern void fn_80128668(void*);
     return texList;
 }
 
-/* Returns the constant 16.0f held in sWorldScale; callers use it as a fixed
- * scale/divisor, e.g. the 16-unit grid spacing when placing scene objects
- * (drawCourseModel). */
+/* Returns the constant 16.0f world scale factor; drawCourseModel divides the car height by it for the Y offset. */
 float getWorldScaleFactor(void) { return sWorldScale; }
 
 /* No-op virtual-method stub in this unit's run of empty defaults: called during the world/object reset sequence but does nothing. */
