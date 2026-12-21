@@ -3434,7 +3434,7 @@ extern void fn_800C6CE8(void *arg0);
 /* No-op virtual stub: an empty method slot in the homebutton vtables (e.g.
  * lbl_8031E700 at +0x34), grouped with the other empty stubs homeButtonEventHandlerEmptySlot38/
  * homeButtonEmptyStub/fn_800CF28C/fn_800CF290.  Calling it does nothing. */
-extern "C" void homeButtonEmptyMethod2(void) {
+/* Empty no-op method slot (+0x34) in the homebutton vtables; calling it does nothing. */ extern "C" void homeButtonEmptyMethod2(void) {
 
 }
 
