@@ -124,7 +124,7 @@ extern void fn_8018A750(void *, int);
 extern void Deity_launchPathFollowByIndex(int, int, int);
 extern void fn_801BE400(int, float *, float);
 extern void resetCarEngineSoundState(int, int);
-extern void fn_801E9DD0(void *, float, float);
+extern void getGroundHeightAtAlias(void *, float, float);
 extern void resetCameraFollowState(void *, int, int);
 extern void applyWaveAnimationOffsets();
 extern double fmodThunk(float, double); /* fmod: frame-time phase wrapped by a wave period */
@@ -2362,7 +2362,7 @@ void fn_80189CB4(void *arg0, const void *arg1)
     *((float *)((char *)arg0 + 0x26BC)) = 0.0f;
 
     *((short *)((char *)arg0 + 0x6C)) = *((short *)((char *)arg1 + 0x40));
-    fn_801E9DD0((char *)arg0 + 0x6C, ((float *)&matrix)[9], ((float *)&matrix)[11]);
+    getGroundHeightAtAlias((char *)arg0 + 0x6C, ((float *)&matrix)[9], ((float *)&matrix)[11]);
     index = *((int *)((char *)arg0 + 0x1EC));
     resetCarEngineSoundState(gCarStateRecords + (index * 0x9C), index);
     fn_801BE400(*((int *)((char *)arg0 + 0x1EC)), (float *)&matrix, *((float *)((char *)arg0 + 0x25CC)));
@@ -3378,7 +3378,7 @@ void fn_8018B0D8(void *arg0, const void *arg1, const void *arg2, int *arg3, int 
     while (--n >= 0) {
         *dst++ = *src++;
     }
-    fn_801E9DD0((char *)arg0 + 0x6C, spC, sp8);
+    getGroundHeightAtAlias((char *)arg0 + 0x6C, spC, sp8);
 }
 extern void writeTransformKeyRecord(void);
 extern int samplePathNodeValue(int);
