@@ -1153,7 +1153,7 @@ extern float sCurrentGameTime;
     return getCameraRecord(cameraIndex);
 }
 
-extern void getEventRegionFlagsThunk(void);
+extern void getEventRegionFlagsThunk();
 extern int fn_801C5B68(void *, int);
 extern void requestJumpCamCameraMode(int, int), fn_80268E94(void *, int), setSoundManagerSlotData(void *, int);
 extern void *getRegisteredObject(int);
