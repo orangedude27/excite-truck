@@ -364,7 +364,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void* seqSoun
     return *(s32*)((u8*)p_sound + 0x1E0) != 0;
 }
 
-/* Detach the SoundHandle assigned to this SeqSound (the pointer at +0x1E0). */
+/* SeqSound: clear the back-reference of the SoundHandle slot stored at +0x1E0. */
 extern "C" void clearSeqSoundHandleBackref(void* sound) {
     clearSoundBackref(*(s32*)((u8*)sound + 0x1E0));
 }
