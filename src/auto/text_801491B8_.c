@@ -3315,7 +3315,7 @@ extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
 extern f32 getGreenFlagTimeRemaining(void);
 extern s32 isDeitySlotFinished(s32), getVehicleSlotIndex(s32), activateNearbyRecords(s32);
-extern void updatePickupGroups(void), fn_80167840(void), warnPlayerCannotFinish(f32);
+extern void updatePickupGroups(void), noopSingleRecordFinishHook(void), warnPlayerCannotFinish(f32);
 extern void enablePickupGroup(s32);
 extern void *getSceneState(void);
 typedef void (*SetXf80150BDC)(void *, f32 *, f32 *, f32 *);
@@ -3419,7 +3419,7 @@ void fn_80150BDC(void *arg0) {
                         enablePickupGroup(1);
                         *(s8 *)(r31p + 0x8F8) = 1;
                     }
-                    if (getRecordEntryCount() == 1) { getRegisteredObject(r29); fn_80167840(); }
+                    if (getRecordEntryCount() == 1) { getRegisteredObject(r29); noopSingleRecordFinishHook(); }
                     tmp = activateNearbyRecords(r29);
                     if (tmp > 0) dispatchBetaraceEvent(r29, 5, (f32)tmp);
                 }
