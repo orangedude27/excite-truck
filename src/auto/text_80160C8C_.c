@@ -1516,7 +1516,7 @@ int alwaysZeroStub(void) {
     return 0;
 }
 
-int fn_80162250(void) {
+int alwaysZeroStubB(void) {
     /* Unused stub among the popup/menu helpers: always returns zero. */
     return 0;
 }
