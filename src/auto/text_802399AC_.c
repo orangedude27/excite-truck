@@ -928,7 +928,7 @@ s32 getSelectorAltIndexEntry(void *selector) {
 }
 
 /* Set the selector's item count (offset 0x14). */
-void setSelectorItemCount(void *selector, s32 count) {
+/* Sets the UI selector's item count field (+0x14). */ void setSelectorItemCount(void *selector, s32 count) {
     (*(s32 *)((char *)selector + 0x14)) = count;
 }
 
