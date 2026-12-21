@@ -6981,7 +6981,7 @@ void fn_80066634(s32 chan, u8 *data) // WPAD report decode
 }
 
 // Empty placeholder: this WPAD function has no body in the original.
-void noopWpadStub(void) {
+/* Empty WPAD stub: the original ROM has only blr here. */ void noopWpadStub(void) {
 }
 
 // fn_80066EB0: WPAD data processing
