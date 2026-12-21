@@ -16,7 +16,7 @@ extern char lbl_8034D1F0[];            /* "VirtualMemory: %d K" */
 
 /* No-op stub: called with a flag at the start of the per-tick system/physics
    update (stepPhysicsStateMachine); the argument is ignored and the body does nothing. */
-void notifyVmemTickStart(void) {
+/* No-op vmem hook invoked with a flag at the start of each physics tick (stepPhysicsStateMachine); the argument is ignored. */ void notifyVmemTickStart(void) {
 }
 
 /* No-op vmem hook: called with a flag at frame end (endFrameFlush) and tick start
