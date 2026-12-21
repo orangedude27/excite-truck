@@ -2161,7 +2161,7 @@ extern "C" void* __dt__Q36nw4hbm3snd9SoundHeapFv(void* self, int shouldDelete) {
 }
 #pragma pop
 /* nw4hbm::snd::SoundHeap::Create(): initialize the frame heap embedded at
- * +0x1C of this SoundHeap (paired with destroySoundHeapFrameHeap / soundHeapAlloc). */
+ * +0x1C of this SoundHeap (paired with soundHeapAlloc). */
 extern "C" void soundHeapCreate(void* self) {
     Create__Q46nw4hbm3snd6detail9FrameHeapFPvUl((u8*)self + 0x1C);
 }
