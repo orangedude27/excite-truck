@@ -1513,7 +1513,7 @@ void fn_80032004(void)
     DSPInit();
   }
   DSPAssertInt(AXDspTask);
-  while (lbl_8055D770 == 0)
+  while (*(volatile s32 *)&lbl_8055D770 == 0)
   {
   }
 
