@@ -9334,7 +9334,7 @@ extern "C" void fn_80228554(void *obj){advanceAnimationFrame(*(s32*)((u8*)obj+0x
     return (void *)((char *)element + 0);
 }
 
-extern "C" void returnsZeroStub(s32, s32, s32, s32, s32, s32);
+extern "C" void drawPictureByKey(s32, s32, s32, s32, s32, s32);
 extern "C" void drawSolidRect(s32, s32, f32, f32, f32, f32, f32);
 extern "C" void drawSwfElement(void *element) {
     /* Per-frame draw of an SWF-animation UI element: converts its screen
@@ -9349,7 +9349,7 @@ extern "C" void drawSwfElement(void *element) {
     statePtr = *(s32 **)((u8 *)element + 0x248);
     stateValue = statePtr ? *statePtr : 0;
     if (*(s32 *)((u8 *)element + 0x244) != 0) {
-        returnsZeroStub(*(s32 *)((u8 *)element + 0x244), stateValue, (s32)x, (s32)y,
+        drawPictureByKey(*(s32 *)((u8 *)element + 0x244), stateValue, (s32)x, (s32)y,
                     ((Vf78 *)element)->get(),
                     *(s32 *)((u8 *)element + 0x10) - *(s32 *)((u8 *)element + 8));
         return;
