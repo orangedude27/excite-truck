@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *lbl_8055C790;
+extern void *gRankOverride;
 extern void findIndexWithinLimit(void *);
 extern void *getContestSlotEntry(int);
 extern void getRaceEventDisplayName(int);
@@ -710,7 +710,7 @@ int getCurrentPlayerCareerScore(void) {
 }
 
 void* getRankOverride(void) {
-#define rankOverride lbl_8055C790
+#define rankOverride gRankOverride
     /* Get the temporary rank override set during scene setup (-1 = none). */
     return rankOverride;
 #undef rankOverride
@@ -991,10 +991,10 @@ int __repair_phase_bab1;
         t1 = ((void *(*)(void *, int)) (*((void **) (((char *) (*((void **) t0))) + 0x1C))))(t0, idx16);
         sel = ((int (*)(void *)) (*((void **) (((char *) (*((void **) t1))) + 0x38))))(t1);
       }
-      lbl_8055C790 = (void *) sel;
+      gRankOverride = (void *) sel;
       memset(buf, 0, 0xB0);
       runContestEvent((int) buf, key, arg1);
-      lbl_8055C790 = (void *) (-1);
+      gRankOverride = (void *) (-1);
       resetPlayerDriver(0);
       setExcitePointsCapped(0);
       list = ((void *(*)(int)) cb)(arg1);
