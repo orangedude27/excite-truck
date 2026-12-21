@@ -378,7 +378,8 @@ typedef int (*Fn8027D858)(void *, int);
     return -1;
 }
 #pragma cplusplus off
-/* Effect method: forward the embedded bounds array at +0x14 to findIndexWithinLimit (which resolves the first slot whose value is within the limit passed through in r4). */
+/* Effect method: index of the first of the effect's five threshold values
+ * (ints at +0x14) that lies within [0, limit]; the limit is passed through in r4. */
 void findEffectThresholdIndexWithinLimit(void *effect) {
     findIndexWithinLimit((char *)effect + 0x14);
 }
