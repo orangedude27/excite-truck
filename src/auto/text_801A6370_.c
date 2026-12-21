@@ -222,12 +222,12 @@ void initCameraState(void *camera) {
 extern void fn_80128668(void *);
 extern void freeNewArrayBlock(int);
 extern void destroyCarObject(void *, int);
-extern void fn_80265D44(void);
+extern void netCarEmptyTeardownHook(void);
 /* Destructor-like cleanup: installs vtable sNetCarVTable, releases owned buffer at +0x2700, resets state, and optionally frees the object. */
 /* Deleting destructor for NetCar: reinstalls the vtable, runs the teardown hook, releases the owned array at +0x2700, destroys the car body, and frees the object when shouldFree is set. */ void *destroyNetCar(void *object, int deleteFlag) {
     if (object != 0) {
         *(void **)object = (char *)sNetCarVTable;
-        fn_80265D44();
+        netCarEmptyTeardownHook();
         if (*(int *)((char *)object + 0x2700) != 0)
             freeNewArrayBlock(*(int *)((char *)object + 0x2700) - 0x10);
         *(int *)((char *)object + 0x2700) = 0;

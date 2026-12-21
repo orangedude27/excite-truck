@@ -32,7 +32,7 @@ extern void fn_80128668(void *);
 /* No-op teardown hook called from the destructor destroyNetCar (text_801A6370_.c)
  * just after the vtable is reinstalled and before the owned buffer at +0x2700
  * is released; this build leaves it empty. */
-void fn_80265D44(void) {}
+void netCarEmptyTeardownHook(void) {}
 
 /* No-op per-frame loop-start subsystem hook: called first in the main-loop
  * iteration AppMain, paired with endFrameHook at its end; this build leaves
