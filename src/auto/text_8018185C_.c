@@ -3011,8 +3011,10 @@ f32 fn_8018AE3C(void) {
 }
 
 extern f32 returnConstantZero_8018AE44(void);
+/* Virtual getter stub (one of the fn_8018AE3C/44/4C/54 siblings): the object
+ * stores no value for this float parameter, so it returns the constant 0.0f. */
 f32 returnConstantZero_8018AE44(void) {
-    return F_0;
+    return 0.0f;
 }
 
 extern f32 getDefaultOffsetZ(void);
