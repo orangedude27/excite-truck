@@ -110,10 +110,9 @@ int isFlagBitSet(int flags) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-/* Test bit 0 of the 16-bit flag field at offset +0xE of a 0x1C-byte entry:
- * isFlagBitSet masks off the low bit, so this marks the entry as active/valid. */
-int isRaceResultActive(void *entry) {
-    return isFlagBitSet(*(unsigned short *)((char *)entry + 0xE));
+/* True when the result record's flags field (+0x0E) has its active bit (bit 0) set. */
+int isRaceResultActive(void *result) {
+    return isFlagBitSet(((RaceResult *)result)->flags);
 }
 
 #pragma use_lmw_stmw off
