@@ -196,10 +196,12 @@ extern "C" unsigned char loadEventGoalEntry(char *goal, void *eventObj) {
 }
 
 #pragma dont_inline on
-/* Return the event_goal object's +0x10 byte, which loadEventGoalEntry filled from the
- * contest name via isContestGradeRequirementMet: whether the contest's save record has reached
- * its passing grade. */
-unsigned char isEventGoalGradeRequirementMet(void *eventGoal) { return *((unsigned char *)eventGoal + 0x10); }
+/* Return the event_goal entry's +0x10 byte, which loadEventGoalEntry filled from
+ * isContestGradeRequirementMet(contest name): nonzero when the contest's save
+ * record has already reached its passing grade. */
+unsigned char isEventGoalGradeRequirementMet(void *goalEntry) {
+    return *((unsigned char *)goalEntry + 0x10);
+}
 /* Deactivate an effect entry by clearing the active/valid flag byte at offset 4. */
 void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 
