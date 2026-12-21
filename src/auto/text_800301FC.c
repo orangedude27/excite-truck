@@ -1386,7 +1386,7 @@ void AXOutAiCallback(void) {
 }
 
 extern s32 AXOutDspInitDone;
-extern s32 lbl_8055D76C;
+extern s32 AXOutDspDoneFlag;
 extern s32 AXOutDspSleepQueue;
 extern volatile u32 AXOutFrameTimeHi;
 extern volatile u32 AXOutFrameTimeLo;
@@ -1443,7 +1443,7 @@ void __AXDSPInitCallback_80031F90(void) {
 /* DSP-task done callback: mark the audio task finished and wake the thread
  * sleeping on the DSP sleep queue. */
 void __AXDSPDoneCallback(void) {
-#define s_dspDoneFlag lbl_8055D76C
+#define s_dspDoneFlag AXOutDspDoneFlag
 #define s_dspSleepQueue AXOutDspSleepQueue /* queue __AXDSPDoneCallback wakes */
     s_dspDoneFlag = 1;
     OSWakeupThread(&s_dspSleepQueue);
@@ -1506,7 +1506,7 @@ void AXOutDspTaskInit(void)
   task->unk2C = AXOutDspResumeCallback;
   task->unk30 = __AXDSPDoneCallback;
   task->unk34 = AXOutDspRequestCallback;
-  lbl_8055D76C = 0;
+  AXOutDspDoneFlag = 0;
   OSInitThreadQueue(&AXOutDspSleepQueue);
   if (DSPReset() == 0)
   {
