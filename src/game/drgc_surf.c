@@ -1863,9 +1863,9 @@ void fn_802D6C78(void) {
 }
 
 extern u8 gUseReflectionTevPipeline;
-void setUseReflectionTevPipeline(u8 value) {
+/* Sets the reflection-TEV flag that drApplySurfStateCommand consults when applying surf packet state. */ void setUseReflectionTevPipeline(u8 enabled) {
     // Sets the global byte flag consulted by the surf packet handler (drApplySurfStateCommand).
-    gUseReflectionTevPipeline = value;
+    gUseReflectionTevPipeline = enabled;
 }
 extern s32 gTotalYmorphVerts;
 extern const char sVertexFormatDlLogMsg[];
