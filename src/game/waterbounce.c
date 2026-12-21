@@ -13,7 +13,7 @@ typedef struct CarSound {
                           // +0x8 destructor CarSound_destroy, +0xC per-frame update
                           // fn_8020E598, then one handler per sound -- +0x10..+0x30
                           // and +0x30 re-arm or set the volume of a sound, +0x34
-                          // fn_8020F39C is empty and +0x38 CarSound_RequestInvulnerable raises flag72
+                          // CarSound_ResetEmpty is empty and +0x38 CarSound_RequestInvulnerable raises flag72
     void *owner;          // at 0x4, the object this sound set was made for
     void *backfire;       // at 0x8, "backfire.sfx"
     void *lastBoost;      // at 0xC, the boost sound created last
@@ -105,11 +105,9 @@ void *fn_8020DE74(void *arg0) {
 
     obj = (CarSound *)operatorNew(0x74, (const char *)&lbl_8055B648);
     if (obj != 0) {
-    u8 *temp;
-    temp = (u8 *)arg0 + 0x118;
     obj->vtable = lbl_8033C8C4;
     obj->owner = arg0;
-    left = temp;
+    left = (u8 *)arg0 + 0x118;
     right = (u8 *)arg0 + 0x60;
     group = *(void **)((u8 *)arg0 + 0x1ec);
     is_race = *(u32 *)((u8 *)arg0 + 0x10) == 0x50434152;
@@ -884,7 +882,7 @@ void CarSound_ResetNiceLand(void *carSound) {
  * +0x49 update flag and clearing its +0x4A/+0x4B stop/play requests; the sound
  * behind this slot is driven entirely by the per-frame update fn_8020E598 and
  * has nothing to re-arm, so its handler is empty. */
-void fn_8020F39C(void) {
+void CarSound_ResetEmpty(void) {
 
 }
 
