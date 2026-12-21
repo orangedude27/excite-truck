@@ -81,7 +81,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void setPanelLocalMatrix(void *, const void *);
   extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
   extern long field6CAddr(long);
-  extern void noopQuadCornerElementInit();
+  extern void noopQuadCornerElementInit(void *);
   extern void transformPoint(float *, float *, const float *);
   extern void addVec3(float *, float *, float *);
   extern void buildOrthonormalBasis(char *, float *, FV3 *);
