@@ -1337,5 +1337,5 @@ extern void *gSimpleHeap, *gSimpleHeapMem;
  * movieHasFinished hands it the handle stored in its MoviePlayInfo record (the one
  * openBinkMovie opened) and drops the answer, so whatever movie state this would
  * report never reads as set in this build. */
-s32 fn_802E1718(void) { return 0; }
+s32 movieLayerQueryStub(void) { return 0; }
 

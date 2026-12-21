@@ -211,9 +211,9 @@ void drawMovieFrame(MoviePlayInfo *record) {
     fn_802E13D8(record->handle);
 }
 
-extern void fn_802E1718(void *);
+extern void movieLayerQueryStub(void *);
 /* Report whether the movie held by the MoviePlayInfo record has finished (video.c helper; currently always 0). */
 void movieHasFinished(MoviePlayInfo *record) {
-    fn_802E1718(record->handle);
+    movieLayerQueryStub(record->handle);
 }
 
