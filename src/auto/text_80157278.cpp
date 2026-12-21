@@ -3852,7 +3852,8 @@ extern "C" void accumulateFloatToPendingCount(Unk801577F0* tracker, f32 value, s
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
 /* Trivial callback stub in this vtable group; always returns 1 (true), like alwaysTrueStub. */ extern "C" u32 alwaysTrueStubB(void) { return 1; }
 
-/* Getter: return the m264 progress counter at +0x264 of the frame-driven player. */
+/* Returns the tracker's pending score count stored at offset 0x264 (the count of
+ * bonus values awaiting scoring, checked with > 0 by the end-bonus paths). */
 extern "C" s32 getPendingScoreCount(void* object) {
     return *(s32*)((u8*)object + 0x264);
 }
