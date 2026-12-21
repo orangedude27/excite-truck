@@ -2020,7 +2020,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     resetParticleEmitter(arg0);
     return arg0;
 }
-extern "C" void noopParticleEntryInit(void) {
+/* No-op per-element initializer for the 0x20-byte particle entry array built in fn_802A42C8; compiles to a bare blr. */ extern "C" void noopParticleEntryInit(void) {
     /* Empty per-element initializer callback passed to constructNewArray when it
        builds the dynamic array of 0x20-byte entries in fn_802A42C8.  Invoked
        once per entry, it does nothing; compiles to a bare 'blr'. */
