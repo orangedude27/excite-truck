@@ -67,7 +67,7 @@ extern void *memset(void *, int, unsigned long);
 #pragma scheduling on
 /* No-op heap-manager begin hook: the caller passes a memory-region tag string,
    but this stub ignores it and does nothing. */
-void heapBeginHook(char *heapTag) {
+/* No-op heap-manager begin hook: initHeapManager passes the "MemBegin" region tag, which this profiling stub ignores. */ void heapBeginHook(char *heapTag) {
 
 }
 
@@ -645,7 +645,7 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     peak = *(s32 *)((u8 *)arg0 + 0x14);
     cur = *(s32 *)((u8 *)arg0 + 4);
     *(s32 *)((u8 *)arg0 + 0x14) = (peak < cur) ? cur : peak;
-    end = (u8 *)record + arg1 + 0x40;
+    end = (u8 *)record + 0x40 + arg1;
     beg = (u8 *)record + 0x40;
     if (end >= *(u8 **)((u8 *)arg0 + 0x1C))
         *(u8 **)((u8 *)arg0 + 0x1C) = end;
@@ -721,13 +721,13 @@ extern int strcmp(const char *, const char *);
 extern char lbl_80559970, lbl_80559974;
 #pragma scheduling on
 #pragma opt_lifetimes off
-void fn_80128C5C(int *arg0, int arg1, int arg2) {
+void fn_80128C5C(void *arg0, int arg1, int arg2) {
     register char *text = gMemDebugStrings;
     int used;
     int count;
-    int offset;
     int equal;
     int useAlt;
+    int offset;
     void *message;
     if ((arg1 & 1) != 0) {
         ((void (*)(void *, ...))Abend_Log)(text + 0x348);
