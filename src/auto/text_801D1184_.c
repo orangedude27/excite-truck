@@ -94,7 +94,7 @@ extern int freeNewArrayBlock(int);
 }
 
 /* No-op stub. */
-void noopCarEntriesStub(void) {
+/* Empty placeholder in the car-entries module; no callers found. */ void noopCarEntriesStub(void) {
 
 }
 
