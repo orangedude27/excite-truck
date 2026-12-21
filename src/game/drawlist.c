@@ -621,12 +621,9 @@ void DrawList_RestoreNormalMode(void) {
 }
 #pragma dont_inline reset
 
-void DrawList_SubmitTriangles(void) {
-#define drawIndexedTriangles drawFifoTriangles
-    /* Tail-forward the caller's vertex/index arguments (still in registers) to the
-     * immediate-mode indexed triangle drawer. */
-    drawIndexedTriangles();
-#undef drawIndexedTriangles
+/* Tail-forward the caller's indexed-triangle batch (vertices, vertex count, indices, index count — still in registers) to drawFifoTriangles. */
+void DrawList_SubmitTriangles(void *vertices, int vertexCount, unsigned short *indices, int indexCount) {
+    drawFifoTriangles(vertices, vertexCount, indices, indexCount);
 }
 
 /* Begin a deferred draw-list pass when the mesh pass is available: mark lists active, enter render mode 6, and report success. */
