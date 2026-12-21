@@ -247,12 +247,12 @@ extern char lbl_8033BEE8[];
  * emitter slot, setSoundObjectFlag8C sets the +0x8C flag), next to two other empty stubs,
  * fn_80207C4C and fn_80207C7C: the shipped build compiled their bodies away, so
  * each is just a return.  Nothing in the recovered code calls this one. */
-void fn_80207C48(void) {
+void nullMixerDeviceMethodStub(void) {
 	return;
 }
 
 /* Second of the three empty members of soundmgr.cpp in this stretch (see the note
- * on fn_80207C48): the shipped build compiled its body away, leaving a bare return,
+ * on nullMixerDeviceMethodStub): the shipped build compiled its body away, leaving a bare return,
  * and nothing in the recovered code calls it. */
 void fn_80207C4C(void) {
 	return;
@@ -285,7 +285,7 @@ void fn_80207C4C(void) {
 }
 
 /* The last of the three empty members of this stretch of soundmgr.cpp (see the note
- * on fn_80207C48): the shipped build kept no body for it.  It sits right after the
+ * on nullMixerDeviceMethodStub): the shipped build kept no body for it.  It sits right after the
  * setter of a sound object's +0x8C flag (setSoundObjectFlag8C) and just before the manager's
  * per-frame pass SoundMgr_refreshSounds, and nothing in the recovered code calls it. */
 void fn_80207C7C(void) {

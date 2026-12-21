@@ -715,7 +715,7 @@ extern void fn_802E5828(void); /* SPU voice layer, slot +0x44 of the device: emp
  * (gVoiceMixerVtable, installed by the constructor VoiceMixerDevice_Init): forwards the call to
  * the SPU voice layer's routine at 0x802E5824, dropping the device pointer.
  * That routine is empty in this build, and the "Null Mixer" device answers the
- * same slot with an empty function of its own (fn_80207C48), so neither sound
+ * same slot with an empty function of its own (nullMixerDeviceMethodStub), so neither sound
  * device in this game does anything here. */
 void fn_8020B340(void) {
     fn_802E5824();
