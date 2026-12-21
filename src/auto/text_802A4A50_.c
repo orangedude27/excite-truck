@@ -186,7 +186,7 @@ void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);
 }
 
 /* Return the cached frame delta time in seconds, refreshed each frame by updateWeatherEffects via updateWeatherDeltaTime. */
-f32 getWeatherDeltaTime(void) {
+/* Return the cached frame delta time in seconds, refreshed each frame by updateWeatherEffects via updateWeatherDeltaTime. */ f32 getWeatherDeltaTime(void) {
     return sWeatherDeltaTime;
 }
 
