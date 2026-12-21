@@ -3638,7 +3638,7 @@ void fn_80165820(void) {
 /* Challenge-list UI placeholder callback: always reports 0 (like siblings at 0x8016582C/fn_80165840). */ int challengeListUiZeroStub(void) { return 0; }
 
 /* No-op default callback returning 0, sibling of challengeListUiZeroStub in the challenge-list UI placeholder block. */
-int challengeListUiZeroStubB(void) { return 0; }
+/* Challenge-list UI placeholder callback: always reports 0, sibling of challengeListUiZeroStub. */ int challengeListUiZeroStubB(void) { return 0; }
 
 /* AX "get studio name" accessor stub, dispatched indirectly through a function-pointer table; this build returns the placeholder label string "Challenge List" (lbl_8032FCB0). */
 void *__AXGetStudio_80165834(void) {
