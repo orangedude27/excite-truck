@@ -3023,6 +3023,9 @@ extern f32 getDefaultOffsetZ(void);
 }
 
 extern f32 getZeroFloatParam(void);
+/* Virtual getter that truck objects answer with the constant 0.0f: the object is
+   ignored (like the twin stubs fn_8018AE3C/returnConstantZero_8018AE44/getDefaultOffsetZ); callers such as
+   writeAxParamsFromSource just read a zero parameter from it. */
 f32 getZeroFloatParam(void) {
     return F_0;
 }
