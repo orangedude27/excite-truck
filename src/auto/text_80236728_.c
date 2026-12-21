@@ -199,9 +199,9 @@ void clearUiAnimeDirectionFlag(void) {
     uiAnimeQueueTail[0x21] = 0;
 }
 
-void setCreditsValFileName(char *fileName) {
+/* Point the UI anime value-file loader at a .val file (credits page passes "a_credits.val"). */ void setCreditsValFileName(char *valFileName) {
     /* Forward a .val file name to ValFileAnimList_SetFileName (setUiAnimeValFileName). */
-    setUiAnimeValFileName(fileName);
+    setUiAnimeValFileName(valFileName);
 }
 
 /* uiAnime script callback registered with two extra args: forwards (channel, valuesOut, valueIn) to the animation get/set handler. */ void uiAnimeScriptGetSetValue(int channel, float *valuesOut, float valueIn) {
