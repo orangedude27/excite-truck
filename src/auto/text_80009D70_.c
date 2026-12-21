@@ -340,7 +340,7 @@ extern "C" void checkWeatherMatch(void) {
     }
 }
 #pragma pop
-void fn_8000AB44(void) {
+void verifyWeatherMatchesTrack(void) {
     /* Tail-call thunk: run the track's weather consistency check (checkWeatherMatch),
      * which warns when the active weather differs from the one in weather.val. */
     checkWeatherMatch();

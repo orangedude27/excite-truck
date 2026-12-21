@@ -196,7 +196,7 @@ extern int isGameActive(void);
 extern int beginRaceScene(void *);
 extern void setShutdownHook(void (*)(void), void *);
 extern void WaitForNamedResource(void *);
-extern void fn_8000AB44(void), loadUiFont(void), initStatManagerAtStartup(void);
+extern void verifyWeatherMatchesTrack(void), loadUiFont(void), initStatManagerAtStartup(void);
 extern void setupUiResources(void), loadSplitScreenCarTexture(void), startupGameManagers(void);
 extern void initPauseMenuUiResources(void), initVolumeOptionsMenu(void), initTrackMusicResources(void);
 extern void initDebugResources(void), Sound_start(void);
@@ -232,7 +232,7 @@ void fn_8000AF1C(void *arg0)
   startupMessage = config + 0x21C;
   setShutdownHook(callback, startupMessage);
   WaitForNamedResource(config + 0x228);
-  fn_8000AB44();
+  verifyWeatherMatchesTrack();
   loadUiFont();
   initStatManagerAtStartup();
   setupUiResources();
