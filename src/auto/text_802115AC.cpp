@@ -2820,7 +2820,7 @@ extern "C" void *destroyCanvasImage(void *object, s32 deleteFlag) {
     *outYPlusOffset = *outY + *(s32 *)((u8 *)pane + 8);
 }
 
-extern "C" s32 getLayoutPaneParentFieldC(void *obj) {
+/* Returns the 32-bit field at offset 0xC of obj (e.g. a layout pane's parent pointer). */ extern "C" s32 getLayoutPaneParentFieldC(void *obj) {
     // Returns the 32-bit field at offset 0xC of obj (e.g. a layout pane's parent pointer).
     return ((s32 *)obj)[0xC / 4];
 }
