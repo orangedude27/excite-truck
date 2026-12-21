@@ -662,7 +662,7 @@ void activateReplayStateMachine(void) {
 }
 
 /* Empty audio-update callback: updateSoundAndEffects calls this for normal playback instead of the replay audio processor (updateReplayAudio). */
-void noopAudioUpdate(void) {
+/* No-op post-registration hook called from addRegisteredObject. */ void noopAudioUpdate(void) {
 
 }
 
