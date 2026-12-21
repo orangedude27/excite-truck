@@ -34,7 +34,7 @@ extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
 extern double lbl_80562450;
 extern void getPointerPosition(int *, int *, unsigned int *); /* read pointer x/y and button mask */
-extern int fn_80129AE8(void *, int); /* copy controller config at index into a 0x64-byte dst */
+extern int copyPointerStateRecord(void *, int); /* copy controller config at index into a 0x64-byte dst */
 extern void *memset(void *, int, unsigned int);
 extern int isControlValuePressed();
 
@@ -182,7 +182,7 @@ extern char lbl_8055E5D4;
         controller = 0;
         do {
             memset(controllerConfig, 0, 0x64);
-            fn_80129AE8(controllerConfig, controller);
+            copyPointerStateRecord(controllerConfig, controller);
             controller++;
             controllerConfig += 0x64;
         } while (controller < 4);
