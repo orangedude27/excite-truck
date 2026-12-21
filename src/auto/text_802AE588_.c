@@ -1608,10 +1608,10 @@ extern "C" s32 fn_802B04D4(void *arg0) {
     return 0;
 }
 #pragma pop
-extern void fn_802C10C8(void);
+extern void updateSunLightEffectsThunk(void);
 /* Fallback for the EB-disabled path of drawWeatherLayer (weather draw): tail-calls
- * fn_802C10C8 to run the sun/light per-frame tick (updateSunLightEffects) instead. */
-void fn_802B05D8(void) { fn_802C10C8(); }
+ * updateSunLightEffectsThunk to run the sun/light per-frame tick (updateSunLightEffects) instead. */
+void fn_802B05D8(void) { updateSunLightEffectsThunk(); }
 
 /* Get the "water_layer" handle from game config (gWaterLayerMode, -1 if none). */
 /* Return the water-layer handle stored in gWaterLayerMode. */ void* getWaterLayerMode(void) {

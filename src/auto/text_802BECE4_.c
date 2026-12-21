@@ -13,7 +13,7 @@ extern double atan(double), __ieee754_tan(float);
 extern void DrawTreeVolumeCpuLights_802BDD8C(float);
 extern void fn_802BFE48(void *, void *, float), copyWordBlock(void *, const void *), fn_802C00A0(void);
 extern void vec3Copy(void *, void *), noopMatrixElementInit(void *);
-extern void fn_802C10C8(void), DrawModelInstance(int), DrawList_loadMatrix(void *), DrawList_saveViewport(void *, int, int, int, int), DrawList_restoreViewport(void *, int), HomeMenu_applySavedFade(int), DrawList_copyCurrentMatrix(void *), DrawList_beginMode2Draw(int, float *), DrawList_RestoreNormalMode(void), DrawList_SubmitTriangles(void *, int, unsigned short *, int), selectViewTexture(int, int), DrawList_saveProjection(void *, float, float, float), DrawList_restoreProjection(void *, int), Texture_BindRenderTarget(int);
+extern void updateSunLightEffectsThunk(void), DrawModelInstance(int), DrawList_loadMatrix(void *), DrawList_saveViewport(void *, int, int, int, int), DrawList_restoreViewport(void *, int), HomeMenu_applySavedFade(int), DrawList_copyCurrentMatrix(void *), DrawList_beginMode2Draw(int, float *), DrawList_RestoreNormalMode(void), DrawList_SubmitTriangles(void *, int, unsigned short *, int), selectViewTexture(int, int), DrawList_saveProjection(void *, float, float, float), DrawList_restoreProjection(void *, int), Texture_BindRenderTarget(int);
 extern float lbl_80564DAC, lbl_80564DB0, lbl_80564DB4, lbl_80564DB8, lbl_80564DBC, lbl_80564DC0, lbl_80564DC4, lbl_80564DC8;
 extern void fn_80128668(void *);
 extern int createWaterEnvMap(void);
@@ -799,7 +799,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
             Texture_BindRenderTarget(*target); selectViewTexture(*target, 0);
             DrawList_saveProjection(savedView0, kOne, kFaceFar, kFaceFov);
             DrawList_saveViewport(savedViewport0, 0, 0, 0x100, 0x100);
-            DrawList_copyCurrentMatrix(savedMtx0); DrawList_loadMatrix(face); HomeMenu_applySavedFade(3); fn_802C10C8();
+            DrawList_copyCurrentMatrix(savedMtx0); DrawList_loadMatrix(face); HomeMenu_applySavedFade(3); updateSunLightEffectsThunk();
             selectViewTexture(-2, 0); DrawList_loadMatrix(savedMtx0); DrawList_restoreViewport(savedViewport0, -1); DrawList_restoreProjection(savedView0, -1);
         }
         faces->facesCleared = 1;

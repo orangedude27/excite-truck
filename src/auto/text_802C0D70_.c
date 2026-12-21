@@ -197,7 +197,7 @@ void reloadSunDirection(void) {
 void releaseSkyModelHandle(void) {
     releaseSkyModelResourceHandle();
 }
-void fn_802C10C8(void) {
+void updateSunLightEffectsThunk(void) {
     /* Forward to the sun/light per-frame tick (updateSunLightEffects). */
     updateSunLightEffects();
 }
