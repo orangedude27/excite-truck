@@ -979,7 +979,7 @@ extern "C" void *operatorNewArray(u32, void *);
 extern "C" void *constructNewArray(void *, s32, s32, s32);
 extern "C" s32 countNamedItems(void *, const char *);
 extern "C" void fillArtEntry(void *, void *);
-extern "C" void fn_801460F4(void);
+extern "C" void namedItemNoDestructor(void);
 extern "C" char overlayDsaHeapName[];
 extern "C" char dsaBufHeapName[];
 #pragma push
@@ -989,7 +989,7 @@ extern "C" char dsaBufHeapName[];
  * (case-insensitive) and copies each match (0x28-byte entries) into a freshly
  * allocated result array, returning the result object. */
 extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32 unused) {
-    extern void fn_801460F4(void);
+    extern void namedItemNoDestructor(void);
     struct Result { void *data; s32 count; s32 capacity; void *end; };
     class Collection { public: virtual void a(); virtual void *get(s32); };
     class Item { public: virtual const char *name(); };
@@ -999,7 +999,7 @@ extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32
     if (result != 0) {
         s32 blockSize = matchCount * 0x28 + 0x10;
         s32 entryBuffer = (s32)operatorNewArray(blockSize, &dsaBufHeapName);
-        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)fn_801460F4, 0, 0x28, matchCount);
+        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)namedItemNoDestructor, 0, 0x28, matchCount);
         result->capacity = matchCount;
         result->count = 0;
         result->end = result->data;
@@ -1025,7 +1025,7 @@ extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32
 /* Empty per-element destructor callback passed to the array allocator constructNewArray
  * by collectNamedItems for its 0x28-byte result entries; they need no cleanup, so this
  * does nothing (a bare 'blr'). */
-extern "C" void fn_801460F4(void) {
+extern "C" void namedItemNoDestructor(void) {
 }
 
 #pragma push

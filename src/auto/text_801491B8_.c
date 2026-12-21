@@ -1551,7 +1551,7 @@ extern s32 packRGBAColor(u8, u8, u8, u8);
 extern void hudSetEntryText(void *, void *, ...);
 extern void setFontTemplateWord(s32);
 extern void resetFontTemplateWord(void);
-extern void fn_801460F4(void *);
+extern void namedItemNoDestructor(void *);
 extern void notifyScoreOverlayUpdate(s32 p1, s32 p2);
 extern void hudDrawWidgetPair(s32 p1, void *p2, void *p3, s32 p4);
 extern void hudPrintFormatted(void *p1, s32 p2, void *p3, ...);
@@ -1703,7 +1703,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
             }
             t = (Rect *)mgr->rect(strings + 0x1fc);
             if (t != 0) {
-                fn_801460F4(&r170);
+                namedItemNoDestructor(&r170);
                 if (isNearlyZero(f30) != 0) {
                     Rect *found;
                     f24 = remapRange(lbl_80561648, lbl_80561658, lbl_80561648, sOneScale, f25);
