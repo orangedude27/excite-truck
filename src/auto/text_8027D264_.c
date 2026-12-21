@@ -465,7 +465,7 @@ unsigned char getEntryByte1F1(void *entry) { return ((unsigned char *)entry)[0x1
 unsigned char fn_8027D934(void *entry) { return ((unsigned char *)entry)[0x1F2]; }
 
 /* Return the fourth byte of the 4-byte field at offset 0x1F0 of the entry. */
-unsigned char fn_8027D93C(void *entry) {
+unsigned char getEntryByte1F3(void *entry) {
     return ((unsigned char *)entry)[0x1F3];
 }
 
