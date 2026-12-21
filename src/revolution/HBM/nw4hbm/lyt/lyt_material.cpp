@@ -499,6 +499,11 @@ Material::Material(const res::Material* pRes, const ResBlockSet& resBlockSet) :
 
         if (allocAlpComp) {
             NW4HBMAssert_Line(IsAlphaCompareCap(), 568);
+            /* The 4-byte memberwise copy below is AlphaCompare::operator=
+             * (__as__Q36nw4hbm3lyt12AlphaCompare..., 0x800D8948): the ctor
+             * calls it out-of-line while ReserveGXMem inlines it, and both
+             * forms match only with the in-class definition in the shared
+             * header types.h, so it has no explicit C here. */
             const AlphaCompare* pResAlphaCompare = detail::ConvertOffsToPtr<AlphaCompare>(pRes, resOffs);
             *GetAlphaComparePtr() = *pResAlphaCompare;
             resOffs += sizeof(AlphaCompare);
