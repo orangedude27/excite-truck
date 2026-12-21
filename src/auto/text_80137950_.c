@@ -177,7 +177,7 @@ void buildLeagueTables(void) {
 }
 
 /* Tail-call thunk: forwards to the setter (setRecordEntryCount) that writes the argument ('count', passed through in this tail call) into gBaseEntryCount, the base-table entry/player count read by getPlayerEntryCount. */
-void setBaseEntryCount(void) {
+/* Tail-call thunk: set the base record-table entry/player count via setRecordEntryCount. */ void setBaseEntryCount(void) {
     setRecordEntryCount();
 }
 
