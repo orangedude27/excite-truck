@@ -216,7 +216,7 @@ extern void updateExplosionSpawns(void);
 #define drawSplatEmitter refreshSplatEmitterTransform
 #define drawTrailEmitter fn_8028CA70
 #define updateSpawnQueue updateExplosionSpawns
-extern void fn_8028BD5C(s32);
+extern void updateSparkSystemThunk(s32);
 extern void updateSparkSystem(s32);
 extern void updateGlassShards(s32);
 
@@ -354,8 +354,8 @@ extern void clearGlassShards(void *);
    every active terrain-chunk effect through virtual slot 2. */
 extern "C" void updateEffectSystems(void) {
     class Dummy { public: virtual void v0(); virtual void v1(); virtual void v2(); };
-    fn_8028BD5C(shortSparkSystem);
-    fn_8028BD5C(longSparkSystem);
+    updateSparkSystemThunk(shortSparkSystem);
+    updateSparkSystemThunk(longSparkSystem);
     updateGlassShards(glassShardSystem);
     ((Dummy *)effectEmitter)->v2();
     void **slotPointer = (void **)sEffectGroupTable;
@@ -1109,7 +1109,7 @@ void resetSparkSystem(s32 sparkSystem) {
 }
 
 /* Thin tail-call wrapper: forward the effect-list handle to updateSparkSystem, which ages/filters its spark entries. */
-void fn_8028BD5C(s32 effectList) {
+void updateSparkSystemThunk(s32 effectList) {
     updateSparkSystem(effectList);
 }
 
