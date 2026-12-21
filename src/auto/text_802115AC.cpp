@@ -2505,7 +2505,7 @@ extern "C" void fn_802153A0(void) {
 
 extern "C" s32 requestFade(s32);
 extern "C" void destroyWidgetBase(void *, unsigned int);
-extern "C" s32 sndArchiveAlwaysZeroStub(void) {
+/* Stub predicate in the nw4hbm::snd sound-archive group: always reports failure/zero. */ extern "C" s32 sndArchiveAlwaysZeroStub(void) {
     /* Stub predicate in the nw4hbm::snd sound-archive group: always reports failure/zero. */
     return 0;
 }
