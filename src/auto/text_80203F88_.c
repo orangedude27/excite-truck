@@ -155,7 +155,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
  * area in world units -- corner0 (x,y) at grid cell (0,0) and corner1 (x,y) at
  * (width-1,height-1), each a pair of floats -- plus the far corner's unscaled
  * grid x.  The overlay draws nothing in this build, so all three are ignored. */
-void noopTerrainDebugViewerOpen(f32 *corner0, f32 *corner1, f32 farGridX) {
+/* "tedash.val" terrain debug viewer, view mode 5: opens the world-space overlay reported to by the sampled cells (drawn via drawDebugWorldPoint); the overlay draws nothing in this build, so the brush corners and far grid x are ignored. */ void noopTerrainDebugViewerOpen(f32 *corner0, f32 *corner1, f32 farGridX) {
 
 }
 
