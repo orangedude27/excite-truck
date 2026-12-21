@@ -87,8 +87,7 @@ extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
                     if (s != NULL && *s != 0) {
                         bool found = false;
                         for (s32 j = 0; j < r->count; j++) {
-                            char *nm = r->elems[j].name;
-                            if (stricmp(s, nm) == 0) {
+                            if (stricmp(s, r->elems[j].name) == 0) {
                                 if (i == j) Abend_Panic(lbl_8032B714, s);
                                 if (found) {
                                     Abend_Panic(lbl_8032B6E4, ((ElemObj *)&r->elems[i])->getName(), s);
@@ -134,7 +133,7 @@ void getQuietValueFile(s32 data) {
 
 /* Release the parsed value-file table in `table` (loaded by fn_80131588 /
  * getValueFile) by forwarding it to the resource decref/release path. */
-void releaseValueFile(void *table) {
+/* Release the parsed value-file table (loaded by getValueFile) via the resource decref path. */ void releaseValueFile(void *table) {
     releaseResource(table);
 }
 
