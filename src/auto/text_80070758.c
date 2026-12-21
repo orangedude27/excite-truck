@@ -4155,7 +4155,7 @@ void GKI_shutdown(void) {
 
 /* GKI OS-abstraction no-op stub, invoked once with argument 0 during Bluetooth
  * stack startup; this single-threaded build has no work to do here. */
-/* No-op callback in the Wii runtime glue; the incoming value is unused and nothing is done. */ /* No-op callback in the Wii runtime glue; the incoming value is unused and nothing is done. */ void fn_8006EACC(s32 unused) {
+/* No-op callback in the Wii runtime glue; the incoming value is unused and nothing is done. */ /* No-op callback in the Wii runtime glue; the incoming value is unused and nothing is done. */ void gkiStartupNoop(s32 unused) {
 }
 
 /* GkiSchedLock: no-op scheduler-lock stub.  This build pins all Bluetooth work
@@ -5248,7 +5248,7 @@ int bteInitStack(void) {
 #define bteLayersInit      initBteLayers    /* BTU state + btm/l2c/sdp + profiles + bta_sys_init */
 #define GKI_delay          gkiDelay    /* no-op millisecond sleep stub */
 #define btAlarmFiberSwitch btuPeriodicAlarmCallback    /* OSSwitchFiber -> btu_task_msg_handler */
-#define startupNoop        fn_8006EACC    /* no-op stub called once with 0 during startup */
+#define startupNoop        gkiStartupNoop    /* no-op stub called once with 0 during startup */
 #define BTA_DmIsDeviceUp   btaDmIsDeviceUp    /* BTM device-up check, taken under the GKI sched lock */
 #define socClockReg        (*(u32 *)0x800000F8) /* SoC clock register; >>2 yields timer ticks */
     u64 startTime;

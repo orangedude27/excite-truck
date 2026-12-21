@@ -4154,7 +4154,7 @@ void GKI_shutdown(void) {
 
 /* GKI OS-abstraction no-op stub, invoked once with argument 0 during Bluetooth
  * stack startup; this single-threaded build has no work to do here. */
-/* No-op callback in the Wii runtime glue; the incoming value is unused and nothing is done. */ /* No-op callback in the Wii runtime glue; the incoming value is unused and nothing is done. */ void fn_8006EACC(s32 unused) {
+/* No-op callback in the Wii runtime glue; the incoming value is unused and nothing is done. */ /* No-op callback in the Wii runtime glue; the incoming value is unused and nothing is done. */ void gkiStartupNoop(s32 unused) {
 }
 
 /* GkiSchedLock: no-op scheduler-lock stub.  This build pins all Bluetooth work
@@ -5256,7 +5256,7 @@ wait_check:
     ((void (*)(void *, u64, u64, void (*)(void)))OSSetPeriodicAlarm)(
         &lbl_803C0A20, startTime,
         (u64)(((*(u32 *)0x800000F8 >> 2) / 500u) & 0x07FFFFFEu), btuPeriodicAlarmCallback);
-    ((void (*)(s32))fn_8006EACC)(0);
+    ((void (*)(s32))gkiStartupNoop)(0);
     goto poll_check;
 poll_delay:
     ((void (*)(s32))gkiDelay)(2000);
