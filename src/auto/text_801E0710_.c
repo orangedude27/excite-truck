@@ -172,7 +172,7 @@ extern void *getRaceStateBlock(void);
 extern void *operatorNew(s32, void *);
 extern void initZeroVtable(void **);
 extern void *constructBoostAreaList(void *);
-extern void fn_801E0890(void *);
+extern void buildBoostAreas(void *);
 extern void initBoostSlot(void *);
 extern s32 RegisterTextureByName(void *, s32);
 extern void registerPhysicsStateListenerThunk(void *);
@@ -192,7 +192,7 @@ typedef struct Cell_801E0890 {
     f32 u, v;
 } Cell_801E0890;
 /* One boost area (0x1C bytes): the outline quad and the nu x nv grid of cells
- * subdividing it, both allocated by fn_801E0890 and released by releaseBoostAreaRecord. */
+ * subdividing it, both allocated by buildBoostAreas and released by releaseBoostAreaRecord. */
 typedef struct Rec_801E0890 {
     Poly_801E0890 *quad;
     Cell_801E0890 *cells;
@@ -303,7 +303,7 @@ void constructBoostMan(void) {
             constructBoostAreaList((u8 *)obj + 0x7C);
             *(s32 *)((u8 *)obj + 4) = RegisterTextureByName(sBstrLines, 0);
             *(s32 *)((u8 *)obj + 8) = RegisterTextureByName(sBstrArrows, 0);
-            fn_801E0890(obj);
+            buildBoostAreas(obj);
             base = obj;
             row = (u8 *)obj + 0xC;
             value = -1;
@@ -357,7 +357,7 @@ void initBoostSlot(void *slot) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801E0890(void *arg0) {
+void buildBoostAreas(void *arg0) {
     Obj_801E0890 *obj = (Obj_801E0890 *)arg0;
     u8 *ref = lbl_80339780;
     Vec2_801E0890 t4, t3, t2, t1;
