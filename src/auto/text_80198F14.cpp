@@ -6556,9 +6556,10 @@ extern "C" f32 fn_801A511C(void *object) {
     return ((f32 *)object)[0x24 / 4];
 }
 
-extern "C" float getShapeHalfHeight(void* object) {
-    /* Return the floating-point field at offset 0x28 of object. */
-    return *(float*)((char*)object + 0x28);
+/* Return the shape's half height (the float at +0x28), the axial half extent of a
+   cylinder/capsule shape whose radius is at +0x24. */
+extern "C" float getShapeHalfHeight(void* shape) {
+    return *(float*)((char*)shape + 0x28);
 }
 
 /* Default vtable method returning the constant 0. */
