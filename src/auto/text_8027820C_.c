@@ -43,7 +43,7 @@ extern char cscriptRecording;
 /* No-op element constructor for the four 0x50-byte camera-blend records at
  * cameraBlendRecords+0: fn_8002F53C calls it once per element while fn_80278168
  * builds the camera-blend array; the records need no per-element setup. */
-void noopBlendRec0Ctor(void) {}
+/* No-op per-element constructor for the four camera-blend records at cameraBlendRecords+0. */ void noopBlendRec0Ctor(void) {}
 
 #pragma push
 #pragma processor 750
