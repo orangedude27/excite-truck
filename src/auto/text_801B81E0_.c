@@ -818,7 +818,7 @@ void fn_801B8AF8(void) {
 }
 
 /* No-op stub. */
-void noopArenaMasterStub3(void) {
+/* Empty placeholder in the ArenaMaster module; no callers found. */ void noopArenaMasterStub3(void) {
 
 }
 
