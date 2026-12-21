@@ -2125,7 +2125,7 @@ extern f32 sGreenFlagDeadline;
     return sGreenFlagDeadline - currentTime;
 }
 
-void* getMaxStepCount(void) {
+/* Returns the highest step counter reached so far (progress snapshot; reset by resetDeityRequestState). */ void* getMaxStepCount(void) {
     /* Returns the highest step counter reached so far (a running maximum reset
      * by resetDeityRequestState, used as a progress snapshot). */
     return sMaxStepCount;
