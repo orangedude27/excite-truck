@@ -567,7 +567,7 @@ extern "C" void *createTerrainTrailHandler(void *terrainObj) {
  * (installed on trail smoke effect groups): this method does nothing. */
 extern "C" void fn_802A1CBC(void) {}
 
-extern "C" void fn_802A1CC0(void) {
+extern "C" void noopEffectGroupSlot20Hook(void) {
     /* Empty no-op: the next virtual slot of the effect-group vtable, paired
      * with fn_802A1CBC; this method does nothing. */
 }
