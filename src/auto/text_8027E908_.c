@@ -922,7 +922,7 @@ int fn_8027F958(int *selection, void *collection) {
     extern float lbl_805641F8, lbl_805641FC, lbl_80564200;
     extern int getLocalizedText(int);
     extern int fn_802808D0(void), goBackToListEntry(void), returnToPageEntry(void), prevEntryOnPage(void);
-    extern FN81138_RET fn_80281138(void);
+    extern FN81138_RET playSelectionAndUnlockTrails(void);
     extern int nextEntryOnPage(void), isUiObjectSelected(void);
     typedef void *(*GetItem)(void *, int);
     typedef int (*GetInt)(void *);
@@ -1065,7 +1065,7 @@ int fn_8027F958(int *selection, void *collection) {
         }
         widget->unkCC = ((GetByte)(*(void ***)widget->object)[10])(widget->object);
     }
-    stack.menu.entries[0].value = (void *)(&fn_80281138);
+    stack.menu.entries[0].value = (void *)(&playSelectionAndUnlockTrails);
     stack.menu.entries[1].label = (void *)(strings + 0x518);
     stack.menu.entries[0].type = (int)(8);
     stack.menu.entries[0].label = (void *)(&sEmptyLabel);
@@ -1850,7 +1850,7 @@ static inline int fn_80281138_find(void **items, int count, void *key) {
     return -1;
 }
 
-extern "C" FN81138_RET fn_80281138(void) {
+extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
     struct Finder {
         static int find(void **items, int count, void *key) {
             int i;
