@@ -1,6 +1,6 @@
 // config — system config ("config: SCCheckStatus returns error!").
 // Recovered TU window 0x802E98C8..0x802E9A34 (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E9A34 (+ .ctors slot 0x802ED620) remains in
+// Static-init thunk registerStaticDtorRecord80560038 (+ .ctors slot 0x802ED620) remains in
 // auto/text_802E9A34_.c pending a promotion pass.
 #include "revolution/SC/scapi.h"
 #include "revolution/SC/scsystem.h"
