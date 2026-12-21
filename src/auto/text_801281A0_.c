@@ -108,7 +108,7 @@ void shutdownHeapRings(void) {
 
 /* No-op hook in the heap subsystem, invoked during per-scene initialization;
    intentionally does nothing. */
-void heapFrameCheckpoint(void) {
+/* No-op heap-subsystem checkpoint called once per frame by the root-mode UI update (fn_802168F0, right after UiGroup_Notify); the debug check does nothing in this build. */ void heapFrameCheckpoint(void) {
 
 }
 
