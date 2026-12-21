@@ -2718,7 +2718,7 @@ extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6deta
     AxVoice *voice, int channelIndex, int format, const unsigned short *param);
 /* Tail-call alias: forwards voice, channel index, format and ADPCM loop params
  * straight to AxVoice::SetAxAdpcmLoop. */
-extern "C" void setVoiceAdpcmLoopMix(AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
+/* Tail-call alias: forwards voice, channel index, format and ADPCM loop params to AxVoice::SetAxAdpcmLoop. */ extern "C" void setVoiceAdpcmLoopMix(AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
     SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail14AdpcmLoopParam(
         voice, channelIndex, format, param);
 }
