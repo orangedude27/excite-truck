@@ -163,7 +163,7 @@ void resetSplitRegionTable(void);
 
 /* No-op tail-call wrapper: forwards to the empty splitRegionNoop, so the arguments
    callers pass are ignored and nothing is changed. */
-void splitScreenNoop(void) { splitRegionNoop(); }
+/* No-op tail-call wrapper for the split-screen view-region reset: the jump-cam transitions call it (with arguments that are ignored) but this build's splitRegionNoop does nothing. */ void splitScreenNoop(void) { splitRegionNoop(); }
 
 /* Thunk: reset the split-screen view-region table by clearing its entry count
  * (resetSplitRegionTable). */
