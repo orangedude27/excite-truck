@@ -701,7 +701,7 @@ void fn_80135190(void) {
 }
 
 /* NullDriver AIDriver virtual slot 8 (vtable offset 0x28) default implementation: a no-op, like the
- * other unused virtuals in this NullDriver vtable (nullDriverNoopSlot0x20/0x24). */
+ * other unused virtuals in this NullDriver vtable (nullDriverUnusedVirtual0x20/0x24). */
 void fn_80135198(void) {
 }
 
