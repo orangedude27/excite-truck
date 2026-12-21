@@ -570,11 +570,11 @@ void checkStackGuard(void) {
 /* Empty placeholder in the kernel startup sequence (KERNEL_Init): the paired
  * subsystem needs no initialization in this build. Its shutdown counterpart is
  * fn_802E2A58. */
-void fn_802E2A54(void) {}
+void kernelNoopInitHook(void) {}
 
 /* Empty placeholder in the kernel shutdown sequence (KERNEL_Shutdown): the paired
  * subsystem needs no teardown in this build. Its startup counterpart is
- * fn_802E2A54. */
+ * kernelNoopInitHook. */
 void fn_802E2A58(void) {}
 
 extern void OSInit(void);
@@ -584,7 +584,7 @@ extern void fn_802E77A8(void);
 extern void InitFileSubsystem(void);
 extern void initAXDmaBuffer(void);
 extern void Abend_InitLog(void);
-extern void fn_802E2A54(void);
+extern void kernelNoopInitHook(void);
 extern void initHeapManager(int);
 extern void ConfigReadSystemSettings(void);
 extern void StreamBegin(void);
@@ -641,7 +641,7 @@ int KERNEL_Init(void) {
     InitFileSubsystem();
     initAXDmaBuffer();
     Abend_InitLog();
-    fn_802E2A54();
+    kernelNoopInitHook();
     initHeapManager(0x02000000);
     ConfigReadSystemSettings();
     StreamBegin();
