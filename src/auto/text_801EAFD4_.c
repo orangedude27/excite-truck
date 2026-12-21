@@ -19,7 +19,7 @@ public:
 };
 #pragma cplusplus reset
 extern char gModelNodeReleaseVtable[];
-extern char lbl_80339E88[];
+extern char gEBStrings[];
 extern s32 *gEBSceneContext;
 extern s32 gParamModelHandle;
 extern s32 gSoundModelHandle;
@@ -585,7 +585,7 @@ extern "C" void initCachedSubsystems(void) {
     u32 spareSize;
     u32 version;
     f32 *valueOut;
-    char *strings = lbl_80339E88;
+    char *strings = gEBStrings;
     char *archivePath;
     s32 handle;
 
