@@ -2317,7 +2317,8 @@ extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
 
-/* Default no-op callback in the stream-player dispatch table: reports 0. */
+/* Default no-op for callback slot 0x04 of the AX streaming PCM player
+ * (StreamPlayer.field_04): takes no arguments and reports 0. */
 s32 streamPlayerDefaultCallback04(void) { return 0; }
 
 /* No-op callback in the stream player dispatch table (slot +0x08): always reports 0. */
