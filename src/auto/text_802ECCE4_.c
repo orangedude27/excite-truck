@@ -211,9 +211,9 @@ extern void drawBinkMovieFrame(void *);
     drawBinkMovieFrame(record->handle);
 }
 
-extern void movieLayerQueryStub(void *);
-/* Report whether the movie held by the MoviePlayInfo record has finished (video.c helper; currently always 0). */
-void movieFinished(MoviePlayInfo *record) {
-    movieLayerQueryStub(record->handle);
+extern s32 movieLayerQueryStub(void *);
+/* Report whether the movie this MoviePlayInfo record holds has finished;
+ * tail-calls the movie-layer query stub (always answers 0 in this build). */ s32 movieFinished(MoviePlayInfo *record) {
+    return movieLayerQueryStub(record->handle);
 }
 
