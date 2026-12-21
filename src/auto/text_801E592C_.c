@@ -36,7 +36,7 @@ typedef struct { s32 pad; s32 v[9]; } Words9;
 }
 #pragma scheduling on
 /* No-op placeholder. */
-void noopReleaseMrbnResource(void) {
+/* No-op stub; freeAnimPlayer/destroyDriverObject pass the MRBN resource entry but nothing is released. */ void noopReleaseMrbnResource(void) {
 }
 
 /* Return the record count stored in an MRBN table header (SrcHdr.count at +0x08). */
