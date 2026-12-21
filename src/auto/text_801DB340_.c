@@ -6,7 +6,7 @@ extern void initGroundData(int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float lbl_80562B70;
+extern float unityOne;
 extern float lbl_80562BB8;
 extern int gFlatHeightmap[];
 extern int gGroundDesc;
@@ -260,7 +260,7 @@ float fn_801DB514(float grid[4][4], void *out, float t, float u)
   }
 
   height = eval_spline(b, 1, u, &deriv_u);
-  temp = lbl_80562B70 / (*((float *) (((char *) gGroundDesc) + 8)));
+  temp = unityOne / (*((float *) (((char *) gGroundDesc) + 8)));
   normal[1] = temp;
   normal[2] = (0, -deriv_u);
   normal[0] = -eval_spline(a, 1, u, 0);
@@ -536,7 +536,7 @@ int buildProceduralGround(void)
   object[2] = size;
   do
   {
-    gFlatHeightmap[2] = (int) operatorNewArray((gFlatHeightmap[0] * gFlatHeightmap[1]) * 4, lbl_80339458);  falloff = lbl_80562BA8; range = lbl_80562B98; peak = lbl_80562B90; offset = lbl_80562B94; one = lbl_80562B70; zero = lbl_80562B84; amplitude = lbl_80562B9C; maxR = lbl_80562B8C; minR = lbl_80562B88; row = 0;
+    gFlatHeightmap[2] = (int) operatorNewArray((gFlatHeightmap[0] * gFlatHeightmap[1]) * 4, lbl_80339458);  falloff = lbl_80562BA8; range = lbl_80562B98; peak = lbl_80562B90; offset = lbl_80562B94; one = unityOne; zero = lbl_80562B84; amplitude = lbl_80562B9C; maxR = lbl_80562B8C; minR = lbl_80562B88; row = 0;
   }
   while (0);
   row2 = 0; offsetRow = 0;
@@ -548,7 +548,7 @@ int buildProceduralGround(void)
     {
       dx = col - 128;
       val = lbl_80562B84;
-      factor = lbl_80562B70;
+      factor = unityOne;
       radius = (((float) dx) * ((float) dx)) + (((float) dz) * ((float) dz));
       if ((radius > minR) && (radius < maxR))
       {
@@ -691,7 +691,7 @@ int resolveGroundSurface(short *groundIndex, const float *queryPos, float *outPo
 #pragma pop
 /* Return the shared constant 1.0f, the unity/default factor used by this terrain-overlay code. */
 float getUnityFactor(void) {
-    return lbl_80562B70;
+    return unityOne;
 }
 
 extern float terrainWeights[];
@@ -785,7 +785,7 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
         float zero;
         float one;
         zero = lbl_80562B84;
-        one = lbl_80562B70;
+        one = unityOne;
         ((float *) arg0)[0] = zero;
         ((float *) arg0)[1] = one;
         ((float *) arg0)[2] = zero;
@@ -846,7 +846,7 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
       float one;
       float zero;
       zero = lbl_80562B84;
-      one = lbl_80562B70;
+      one = unityOne;
       ((float *) arg0)[0] = zero;
       ((float *) arg0)[1] = one;
       ((float *) arg0)[2] = zero;
@@ -876,7 +876,7 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
     }
     var_f7 -= var_f31;
     var_f8 -= var_f31;
-    factorX = (remX & 1) ? (lbl_80562BBC) : (lbl_80562B70);
+    factorX = (remX & 1) ? (lbl_80562BBC) : (unityOne);
     factorX /= *((float *) (state + 8));
     if (remZ & 1)
     {
@@ -884,7 +884,7 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
     }
     else
     {
-      factorZ = lbl_80562B70;
+      factorZ = unityOne;
     }
     factorZ /= *((float *) (state + 0xC));
     normalY = (float) fabs(factorX * factorZ);
@@ -1307,7 +1307,7 @@ float getGroundHeight(float worldX, float worldZ)
 }
 #pragma pop
 
-extern float lbl_80562B70;
+extern float unityOne;
 extern float lbl_80562BB8;
 extern int freeNewArrayBlock(void);
 extern int clearSurfaceRecInitFlag(void);
