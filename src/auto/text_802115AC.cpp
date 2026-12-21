@@ -2546,7 +2546,7 @@ extern "C" void fn_80215414(void) {
  * initWidgetNotifyWatch all register (group +0x2C, id) with insertSortedPair, cache the entry
  * and watch it through addWidgetNotifyData.  The base widget watches nothing, so the
  * default does nothing. */
-extern "C" void widgetDefaultValueSubscribeStub(void *widget) {
+/* Base widget class (vtable sUiWidgetVtable) slot 0x14 default for the value-subscribe hook: the base widget watches no live value, so it does nothing (value widgets override it). */ extern "C" void widgetDefaultValueSubscribeStub(void *widget) {
 
 }
 
