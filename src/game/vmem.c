@@ -89,7 +89,7 @@ void *allocVirtualMemory(int size) {
 
 /* No-op vmem hook: invoked from the debug menu after the cache-table actions
    (keys 0xB and 0x4); the body does nothing. */
-void vmemCacheTableDebugNoop(void) {
+/* No-op vmem hook: does nothing, called from the debug menu after the cache-table actions. */ void vmemCacheTableDebugNoop(void) {
 }
 
 void *VirtualMemory_Destroy(void *arg0, int arg1) {
