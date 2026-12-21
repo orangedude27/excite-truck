@@ -203,7 +203,7 @@ void selectNextDebugObject(s32 delta) {
 #pragma pop
 
 /* Advance the debug viewer's selected-object index to the next object (delta +1). */
-void fn_802B5CAC(void) {
+void advanceDebugObjectSelection(void) {
     selectNextDebugObject(1);
 }
 
