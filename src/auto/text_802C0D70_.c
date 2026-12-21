@@ -130,7 +130,7 @@ void releaseModelHandleSlot(int *slot) {
 }
 
 /* Release the loaded "sky.mod" resource handle held in gSkyModelResourceId, if any. */
-void fn_802C1018(void) {
+void releaseSkyModelResourceHandle(void) {
     releaseModelHandleSlot((int *)&gSkyModelResourceId);
 }
 #pragma pop
@@ -192,10 +192,10 @@ void reloadSunDirection(void) {
     loadSkyModelSunDirection();
 }
 
-#pragma inline off(fn_802C1018)
-/* Forward to fn_802C1018, which releases the loaded "sky.mod" resource handle. */
+#pragma inline off(releaseSkyModelResourceHandle)
+/* Forward to releaseSkyModelResourceHandle, which releases the loaded "sky.mod" resource handle. */
 void releaseSkyModelHandle(void) {
-    fn_802C1018();
+    releaseSkyModelResourceHandle();
 }
 void fn_802C10C8(void) {
     /* Forward to the sun/light per-frame tick (updateSunLightEffects). */
