@@ -137,10 +137,9 @@ void shutdownTruckEffectTextures(void) {
     }
 }
 #pragma pop
-/* No-op subsystem-init hook called from the startup sequence (resetAllEffectSystems);
- * the truck-effects setup it stands in for actually runs in fn_80294970. */
+/* Empty truck-effects init hook called from resetAllEffectSystems; the truck-effects
+   setup it stands in for runs in fn_80294970. */
 void noopTruckEffectsInitHook(void) {
-
 }
 
 /* No-op subsystem-init hook called from the secondary startup sequence
