@@ -250,7 +250,7 @@ extern "C" void noopMixerDeviceCallbackStub3(void) {
 /* No-op virtual callback in the audio mixer's device callback group (class
  * Obj80206518), alongside noopMixerDeviceCallbackStub/noopMixerDeviceCallbackStub3.  Calling it does nothing;
  * compiles to a bare 'blr'. */
-extern "C" void noopMixerDeviceCallbackStub2(void) {
+/* No-op virtual callback in the audio mixer's device callback group (class Obj80206518), alongside noopMixerDeviceCallbackStub/noopMixerDeviceCallbackStub3: calling it does nothing; compiles to a bare 'blr'. */ extern "C" void noopMixerDeviceCallbackStub2(void) {
 }
 
 /* Stores value into the +0x8C field of the global sound manager (via setSoundObjectFlag8C). */ extern "C" void setSoundManagerFlag8C(unsigned int value) {
