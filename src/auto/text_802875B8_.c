@@ -370,7 +370,7 @@ extern void initCarEffectEntries(void);
 extern void fn_802A9574(void);
 extern void setRandomSeed(void *);
 extern void beginParticleUpdatePass(void);
-void fn_80287974(void) {
+void beginParticleUpdatePassThunk(void) {
 #define beginParticlePass beginParticleUpdatePass
     /* Begin a particle update pass: snapshot this frame's time and re-enable particle adds. */
     beginParticlePass();

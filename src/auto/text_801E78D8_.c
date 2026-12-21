@@ -402,7 +402,7 @@ void *getPlayerFrameData(void) {
 
 extern void *waitForPhysicsInit(void);
 extern void noopPhysicsStub(void);
-extern void fn_80287974(void);
+extern void beginParticleUpdatePassThunk(void);
 extern void startupGameSubsystems(void);
 extern void frameCachedSubsystemsThunk(void);
 extern void EventRunScript(void *);
@@ -479,7 +479,7 @@ void updateFrameData(void) {
     for (i = 0, j = 0; i < (long)getRealCarRecordCount(); i++, j += 0x38)
         updateCarRecordLiveState(i, (char *)playerFrameData + j + 0x3a0);
     noopPhysicsStub();
-    fn_80287974();
+    beginParticleUpdatePassThunk();
     startupGameSubsystems();
     frameCachedSubsystemsThunk();
     EventRunScript((char *)obj + 0xee0);
