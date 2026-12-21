@@ -502,7 +502,7 @@ void fn_801494EC(void *arg0, float *arg1, float *arg2)
 
 extern unsigned long lbl_80559E94;
 extern unsigned long sResizeMenuLabel;
-extern s32 lbl_80559EA4;
+extern s32 sScaleMenuLabel;
 extern void formatTime(void *arg0, s32 arg1, s32 arg2);
 extern void hudSetEntryTextRaw(s32 arg0, s32 *arg1, void *arg2);
 extern s32 sTextFormatArg;
@@ -536,9 +536,9 @@ void adjustResizeParamClamped(void *unused, float *delta, float *params) {
 #undef RESIZE_STEP
 }
 
-/* Getter returning a pointer to the "Scale" name string (lbl_80559EA4). */
+/* Getter returning a pointer to the "Scale" name string (sScaleMenuLabel). */
 s32 *fn_80149580(void) {
-    return &lbl_80559EA4;
+    return &sScaleMenuLabel;
 }
 
 #pragma push
