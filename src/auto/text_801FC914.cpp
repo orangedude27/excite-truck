@@ -1636,7 +1636,7 @@ extern "C" void noopLinearDroneTmhVirtual1C(void *self) {
  * addLargeDronePathEntry.  The sibling holder class implements this slot as its path-entry
  * adder (addPathSpawnEntry, vtable pathSpawnerVtable slot 0x10); this variant takes no
  * entries, so the handler does nothing. */
-extern "C" void fn_801FEFC0(void) {
+extern "C" void noopLinearDronePathEntryAdd(void) {
 
 }
 
