@@ -18,7 +18,7 @@ extern void fn_80128668(void *);
 
 /* No-op reset hook called from resetTruckFromSetup with the object and its +0x1EC
  * subobject pointer; this build leaves it empty. */
-void truckEmptyResetHook(void) {}
+/* No-op reset hook called from resetTruckFromSetup with the object and its +0x1EC subobject pointer. */ void truckEmptyResetHook(void) {}
 
 /* No-op teardown hook called with the object from its destructor in
  * text_801A520C_ (just after the vtable is reinstalled); this build leaves it empty. */
