@@ -1385,7 +1385,7 @@ s32 getLabelAddr64(s32 obj) { return obj + 0x64; }
 
 /* Address helper: returns a pointer to the field at offset +0x14 of `obj`
  * (e.g. the label string used by the HUD), sibling of getLabelAddr64 (+0x64). */
-s32 getLabelAddr14(s32 obj) { return obj + 0x14; }
+/* Return the address of the +0x14 label-string field of obj (sibling getLabelAddr64 uses +0x64). */ s32 getLabelAddr14(s32 obj) { return obj + 0x14; }
 
 /* Return the timestamp (f32 at offset 0x10) that stampNodeTimestamp wrote on this node. */
 f32 getNodeTimestamp(void *node) { return *(f32 *)((u8 *)node + 0x10); }
