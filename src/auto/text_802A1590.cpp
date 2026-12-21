@@ -383,7 +383,7 @@ extern "C" void drawTerrainTrailHandlers(void) {
 }
 
 /* Intentionally empty placeholder callback: does nothing and returns immediately. */
-extern "C" void noopTrailHandlerDraw(void) {}
+/* Empty draw virtual (vtable slot +0x18) installed by the grass and smoke terrain-trail handler vtables lbl_80349B28/lbl_80349B50: drawTerrainTrailHandlers calls it for those handlers, and they have nothing to draw, so it is a bare blr. */ extern "C" void noopTrailHandlerDraw(void) {}
 
 extern "C" char* sTrailSystemTable[];
 extern "C" char sTrailInvalidTypeMsg[];
