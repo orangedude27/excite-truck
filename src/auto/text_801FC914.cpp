@@ -1712,7 +1712,7 @@ extern "C" void updateLargeDronePools(void *obj) {
 }
 #pragma pop
 /* Constant virtual getter (returns the fixed value 3); likely a count/type reported through a dispatch table. */
-extern "C" int alwaysThreeLargeInterfaceStub(void) { return 3; }
+/* Constant virtual getter of the large drone-manager class: always reports 3 (the small manager's identical slot is alwaysThreeInterfaceStub). */ extern "C" int alwaysThreeLargeInterfaceStub(void) { return 3; }
 
 /* Append a drone path segment to the large DroneManager: build the next segment from the spawn record, file it under its name in the manager's pool table, and count it. Past 64 segments the game panics on the limit. */ extern "C" void addLargeDronePathSegment(void* manager, int spawnRecord, int poolName) {
  // Append a drone path segment to a DroneManager: build the next segment of its
