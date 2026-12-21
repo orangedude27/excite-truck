@@ -59,7 +59,7 @@ extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
 extern void *constructNewArray(void *, void (*)(void), void *, int, int);
 extern int RegisterTextureByName(const char *, int);
-extern void fn_802AB500(void);
+extern void noopCarEffectEntryCtor(void);
 extern void initCarEffectEntries(void);
 extern void Event_RegisterHandler(void *, int);
 extern void *getSceneState(void);
@@ -802,7 +802,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
     float tempA;
     float tempB;
     entriesBuffer = operatorNewArray(0x850, "efxstuntcar");
-    gCarEffectEntries = (int)constructNewArray(entriesBuffer, fn_802AB500, 0, 0x108, 8);
+    gCarEffectEntries = (int)constructNewArray(entriesBuffer, noopCarEffectEntryCtor, 0, 0x108, 8);
     stunPartEntries = (int *)operatorNew(8, "stuntpart");
     if (stunPartEntries != NULL) {
         clearEffectArgs(&frame.s1);
@@ -899,7 +899,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
 #pragma pop
 /* No-op element constructor passed to constructNewArray when building the array of 8
  * per-object effect-state entries at gCarEffectEntries (0x108 bytes each). */
-void fn_802AB500(void) {}
+void noopCarEffectEntryCtor(void) {}
 
 /* Shutdown: unregister callbacks, destroy owned objects/buffers, and reset handles. */
 /* Tear down the stunt-car effects: clear the active flag, unregister the three trail event handlers, destroy the two particle-effect objects and the per-object state array, and release the airstrm/entrypuff textures. */ void shutdownStuntCarEffects(void) {
