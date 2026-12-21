@@ -287,7 +287,7 @@ extern "C" void destroyCareerManager(void) {
 #pragma pop
 #pragma dont_inline reset
 #pragma dont_inline on
-void* getCareerManager(void) {
+/* Return the singleton career/UI manager object created by createUIObjects. */ void* getCareerManager(void) {
 #define gCareerObj gCareerManager
     /* Get the singleton career/UI manager object created by fn_8027E908. */
     return gCareerObj;
