@@ -65,7 +65,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern void setGameFlowState(s32);
 extern void startCutsceneReplayPlayback(void);
 extern void restartPhysicsFade(void);
-extern s32 fn_8026DDD0(void);
+extern s32 getActiveCameraMode(void);
 extern s32 fn_801CB8FC(void);
 extern void resetHudState(void);
 extern void setPlayerSlotState(s32, s32);
@@ -825,7 +825,7 @@ void fn_80009534(void) {
     var21 = 0;
     var20 = 0;
     var19 = KERNEL_GetTimeMs() - 0x7D0;
-    var18 = fn_8026DDD0();
+    var18 = getActiveCameraMode();
     var17 = 0;
     lbl_8055D37A = var17;
     var16 = 0;
