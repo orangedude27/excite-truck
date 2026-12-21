@@ -17,7 +17,7 @@ extern void fn_800331A0(void);
 extern void __AXSPBInit(void);
 extern void TRKGetInput(void);
 extern void AXOutInit(s32);
-extern void fn_80031C68(void);
+extern void noopTrkReadCallback(void);
 extern void AXOutQuit(void);
 extern void CircleBufferWriteBytes(void);
 extern void *lbl_8055D740;
@@ -305,7 +305,7 @@ void TRKReadBuffer_ui32(void) {
     fn_80033404();
     fn_80032778();
     usr_puts_serial();
-    fn_80031C68();
+    noopTrkReadCallback();
     AXOutQuit();
 }
 
@@ -1198,7 +1198,7 @@ void CircleBufferWriteBytes(void) {
 }
 
 /* No-op MetroTRK stub: a reserved entry point invoked by the TRKReadBuffer_ui32 diagnostic sequence. */
-/* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ /* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ /* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ void fn_80031C68(void) {
+/* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ /* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ /* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ void noopTrkReadCallback(void) {
 }
 
 extern void *lbl_8055D740;
