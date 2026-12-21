@@ -97,7 +97,7 @@ void noopStub80204000(void) {
  * the sorted "StaticGOB tab" (staticGobIdTable) and clears the two static-object
  * lists (staticGobList / staticGobListDrawLast) -- i.e. where the stage's terrain solids
  * would be released. */
-void shutdownTerrainSolids(void) {
+/* Empty stage-shutdown hook (shutdownStaticGobSubsystem); counterpart of stageSolBuildHookNoop. */ void shutdownTerrainSolids(void) {
 
 }
 
