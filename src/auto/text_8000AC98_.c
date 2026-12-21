@@ -162,7 +162,7 @@ int setStreamBankChannelLevel(int, int);
 int resetHudOverlays(void);
 /* Tail-call thunk registered as the startup/mode-change callback: forwards to
  * resetHudOverlays, which resets every HUD overlay to its initial state. */
-void fn_8000AEC4(void) {
+void callResetHudOverlaysHook(void) {
     resetHudOverlays();
 }
 
@@ -203,7 +203,7 @@ extern void LoadIntOptionValue(int, void *, int *);
 extern int isAllowedSettingValue(int);
 extern void fn_80265D74(void), setHeapVerboseFlag(void), resumeSoundManager(void), resetSoundSystem(void);
 extern void gxResetFrameCopyState(int);
-extern void fn_8000AEC4(void);
+extern void callResetHudOverlaysHook(void);
 extern int Abend_Log();
 #pragma push
 #pragma small_data off
@@ -226,7 +226,7 @@ void fn_8000AF1C(void *arg0)
   active = isGameActive();
   gGameStateIndex = zero;
   beginRaceScene(arg0);
-  callback = fn_8000AEC4;
+  callback = callResetHudOverlaysHook;
   startupMessage = config + 0x21C;
   setShutdownHook(callback, startupMessage);
   WaitForNamedResource(config + 0x228);
@@ -333,7 +333,7 @@ extern char lbl_802FBEC8[];
     teardownUiResources();
     releaseStatsIfIdle();
     unloadUiFont();
-    clearShutdownHook(fn_8000AEC4);
+    clearShutdownHook(callResetHudOverlaysHook);
     endRaceEntry(sceneData);
 }
 

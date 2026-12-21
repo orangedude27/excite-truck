@@ -1475,7 +1475,7 @@ extern "C" void resetSessionModeFlags(void);
  * one next frame.  The "dashboard" sound group (dashboardVolumeHandle, registered by name from
  * lbl_802FB0C8 + 0x1F8) is brought back to full volume first; resetHudPaneStates resets the six
  * screen managers, resetMessageState the message/text state and resetSessionModeFlags the session's mode
- * flags.  Called once startup finishes (startupGameManagers), on a mode change (fn_8000AEC4) and
+ * flags.  Called once startup finishes (startupGameManagers), on a mode change (callResetHudOverlaysHook) and
  * from resetHudState.
  */
 extern "C" void resetHudOverlays(void) {
