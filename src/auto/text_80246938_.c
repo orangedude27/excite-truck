@@ -749,9 +749,8 @@ s32 fn_80246AE8(void) {
         } while (fn_80246AE8());
         break;
     }
-    gDemoRunning = 0;
+    lbl_8055F260 = 0;
 #undef gMessages
-#undef gDemoRunning
 #undef gMenuFlag
 #undef gWarnLine1
 #undef gWarnLine2
