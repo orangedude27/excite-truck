@@ -1098,9 +1098,9 @@ void registerPhysicsStateListenerThunk(u32 listener) {
 }
 
 extern char msgUnregisterNotRegistered[];
-void unregisterPhysicsListener(u32 listener) {
+/* Unregister a physics state listener handle by forwarding to removePhysicsListener (tail call). */ void unregisterPhysicsListener(u32 listenerHandle) {
     /* Unregister a physics state listener (tail-call into the removal routine). */
-    removePhysicsListener(listener);
+    removePhysicsListener(listenerHandle);
 }
 
 
