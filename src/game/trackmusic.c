@@ -194,7 +194,7 @@ void TrackMusic_onIdentityEvent(long contextIndex, long event) {
 /* Track-music wrapper for the dash getter getTrackMusicSongCount: the number of songs the
  * dash found on the disc.  The tail branch leaves that count in r3, which is
  * what the callers test; hasTrackMusicSongs is the same check reduced to a 0/1 flag. */
-long trackMusicSongsOnDisc(void) {
+/* Wrapper for getTrackMusicSongCount: number of track-music songs the dash found on the disc. */ long trackMusicSongsOnDisc(void) {
     return getTrackMusicSongCount();
 }
  
