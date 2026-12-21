@@ -1086,7 +1086,7 @@ extern float lbl_805628B8;
 extern float lbl_805628BC;
 /* Squared length of a 3D vector: its dot product with itself. Callers test a cross
    product with it to tell a usable basis from a degenerate (near-parallel) one. */
-float vectorSquaredLength(FV3 *v) { return PSVECDotProduct(v, v); }
+/* Squared length of a 3D vector: dot(v, v); callers use it to reject degenerate bases. */ float vectorSquaredLength(FV3 *v) { return PSVECDotProduct(v, v); }
 
 /* Compute the cross product of vectors `a` and `b` into `out`. */
 /* Compute the cross product of vectors `a` and `b` into `out`. */ void crossProduct(void *out, void *a, void *b) {
