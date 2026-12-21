@@ -432,7 +432,7 @@ void *getRaceStateBlock(void) {
 
 /* Return a pointer to the configured car/vehicle count (saved from fn_80176460's
  * arg2[0] and copied into activeCarCount when the race arrays are built). */
-u32 *getConfiguredCarCount(void) {
+/* Return a pointer to the configured car count (saved from fn_80176460's arg2[0], copied into activeCarCount). */ u32 *getConfiguredCarCount(void) {
     #define sCarCount lbl_8055E3F8
     return &sCarCount;
     #undef sCarCount
