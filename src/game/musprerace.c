@@ -449,7 +449,7 @@ void musicPreRaceUpdate(void) {
  * musicPreRaceSoundCommandStub, fn_8020C918 and fn_8020C91C; the module's live entry points are
  * setAudioActive (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
-void musicPreRaceAllTracksStub(void) {
+/* Act-on-the-named-pre-race-track hook: empty in this build (the debug timeline's sound command calls it). */ void musicPreRaceAllTracksStub(void) {
 
 }
 
