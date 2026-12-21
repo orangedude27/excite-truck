@@ -414,7 +414,7 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
 }
 #pragma pop
 /* Tail-calls updateNodeTransform with the same object. */
-void fn_8017A578(void *object) {
+void refreshNodeWorldTransform(void *object) {
     updateNodeTransform(object);
 }
 

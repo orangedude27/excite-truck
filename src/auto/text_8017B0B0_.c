@@ -368,7 +368,7 @@ extern void PSVECCrossProduct(const float *, const float *, float *);
 }
 extern float lbl_80561BB8, lbl_80561BBC, lbl_80561BC0, lbl_80561BC4, lbl_80561BC8, lbl_80561BCC, lbl_80561BD0, lbl_80561BD4, lbl_80561BD8;
 extern void relinkPhobList(void *);
-extern void fn_8017A578(void *);
+extern void refreshNodeWorldTransform(void *);
 extern float dotProduct3(float, float, float, float, float, float);
 extern float PSVECMag(const void *);
 extern void PSVECNormalize(const void *, void *);
@@ -749,7 +749,7 @@ float __repair_temp_f3_1;
     (*(float *)((char *)(arg0) + 0x13C)) = (float) lbl_80561BA8;
     (*(float *)((char *)(arg0) + 0x140)) = (float) lbl_80561BA8;
     (*(float *)((char *)(arg0) + 0x144)) = (float) lbl_80561BA8;
-    fn_8017A578(arg0);
+    refreshNodeWorldTransform(arg0);
     relinkPhobList(arg0);
 }
 #pragma pop
@@ -987,7 +987,7 @@ void fn_8017C7C8(void *arg0, void *arg1, void *arg2) {
         *(float *)((char *)temp_r29 + 0x14) = dotProduct3(*(float *)((char *)temp_r30_2 + 8), sp38, *(float *)((char *)temp_r30_2 + 0x14), sp3C, *(float *)((char *)temp_r30_2 + 0x20), sp40);
         *(float *)((char *)temp_r29 + 0x20) = dotProduct3(*(float *)((char *)temp_r30_2 + 8), sp44, *(float *)((char *)temp_r30_2 + 0x14), sp48, *(float *)((char *)temp_r30_2 + 0x20), sp4C);
     }
-    fn_8017A578(arg0);
+    refreshNodeWorldTransform(arg0);
     relinkPhobList(arg0);
 }
 #pragma scheduling on
@@ -1100,6 +1100,8 @@ void fn_8017D160(void *arg0, unsigned char *arg1, unsigned char *arg2, int *arg3
     float first[3];
     float second[3];
     float scale;
+    float dxs;
+    float dys;
     float dz;
     float dy;
     float sz;
@@ -1112,8 +1114,6 @@ void fn_8017D160(void *arg0, unsigned char *arg1, unsigned char *arg2, int *arg3
     float dx2;
     float dy2;
     float dz2;
-    float dxs;
-    float dys;
     float sx2;
     float sx1;
     float sx0;
@@ -1134,7 +1134,7 @@ void fn_8017D160(void *arg0, unsigned char *arg1, unsigned char *arg2, int *arg3
     dy = sx1 - fx1;
     sz = farg0 * dz;
     dx = sx0 - fx0;
-    scale = 9.9899988f;
+    scale = lbl_80561BDC;
     sy = farg0 * dy;
     out2 = fx2 + sz;
     sx = farg0 * dx;
