@@ -1755,7 +1755,8 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
     b = p->getFlag(lbl_8055C5F8, 0);
     c = p->getFlag(lbl_8055C600, 0);
     d = p->getFlag(name + 0x69C, 0);
-    (flags = (a | ((((-b) | b) >> 31) & 2)) | ((((-c) | c) >> 31) & 4)) |= (((-d) | d) >> 31) & 8;
+    flags = a | ((((-b) | b) >> 31) & 2) | ((((-c) | c) >> 31) & 4);
+    flags |= (((-d) | d) >> 31) & 8;
     *((unsigned char *) (o + 0x1D)) = flags;
     switch (*((int *) (o + 0x58)))
     {
@@ -1776,8 +1777,7 @@ extern "C" int fn_80272DCC(void *arg0, Parser2 *arg1)
         break;
 
       case 12:
-        *((unsigned char *) (o + 0x1D)) = ((unsigned char) flags) | 4;
-        *((int *) (o + 0x58)) = 0;
+        *((int *) (o + 0x58)) = 0; *((unsigned char *) (o + 0x1D)) = ((unsigned char) flags) | 4;
         break;
 
     }
@@ -2000,7 +2000,7 @@ void fn_80273604(void *arg0, s32 arg1)
   extern double cos(float);
   extern void mat33Mul(void *, float *, void *);
   extern void transformPoint(void *, float *, void *);
-  extern void fn_802704D0();
+  extern void updateCarChaseCameraThunk();
   extern void setupCameraForMode(s32, void *);
   extern s32 eventTypeToRegionGroup(s32);
   extern void fn_80273BD0(void);
@@ -2126,7 +2126,7 @@ void fn_80273604(void *arg0, s32 arg1)
       {
         u8 *otherTable = ((u8 *) (&gRegionGroups)) + (other * 0x14);
         u8 *otherState = lbl_80346BA0 + (((*((s32 *) (otherTable + 4))) + (*((s32 *) (otherTable + 0xC)))) * 0x28);
-        fn_802704D0(*((s32 *) state), *((s32 *) otherState), arg0, *((s32 *) (otherTable + 4)));
+        updateCarChaseCameraThunk(*((s32 *) state), *((s32 *) otherState), arg0, *((s32 *) (otherTable + 4)));
       }
       else
       {
@@ -2135,7 +2135,7 @@ void fn_80273604(void *arg0, s32 arg1)
         s32 count2 = *((s32 *) (table + 0xC));
         s32 index = start2 + (((wrap + count2) - 1) % wrap);
         u8 *prevState = lbl_80346BA0 + (index * 0x28);
-        fn_802704D0(*((s32 *) state), *((s32 *) prevState), arg0, start2, wrap);
+        updateCarChaseCameraThunk(*((s32 *) state), *((s32 *) prevState), arg0, start2, wrap);
       }
       return;
     }

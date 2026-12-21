@@ -1079,11 +1079,11 @@ extern s32 gCameraShakeProfile[];
 
 /* Tail-call thunk: forwards its arguments unchanged to updateCarChaseCamera, the car
  * camera/physics update, giving callers a separate entry point to that routine. */
-void fn_802704D0(void) { updateCarChaseCamera(); }
+void updateCarChaseCameraThunk(void) { updateCarChaseCamera(); }
 
 void setupCameraForMode(void *mode, void *camera) {
     /* Configure the car camera for the given mode, reading the previous mode from the camera object at +4. */
-    ((void (*)(void *, s32, void *))fn_802704D0)(mode, *(s32 *)((u8 *)camera + 4), camera);
+    ((void (*)(void *, s32, void *))updateCarChaseCameraThunk)(mode, *(s32 *)((u8 *)camera + 4), camera);
 }
 
 /* Tail-call thunk: forwards its arguments unchanged to fn_8026EA8C, the camera
