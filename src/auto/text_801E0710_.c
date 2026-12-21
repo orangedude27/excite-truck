@@ -286,34 +286,40 @@ extern f32 lbl_80562C80, lbl_80562C84, lbl_80562C88, lbl_80562C90, lbl_80562C94;
 #pragma scheduling invalid_target
 #pragma processor 750
 #pragma use_lmw_stmw off
+/* Construct the BoostMan object (0xB78 bytes) when the race-state flag 0x200000 is
+ * set: zeroed vtable replaced by sBoostManVtable, area list default-constructed at
+ * +0x7C, the boost line/arrow textures registered at +4/+8, boost areas built from
+ * the value file, then the four per-player boost-area indices (+0x6C..) and draw
+ * slots (+0xC.., 0x18 stride) reset and a physics listener registered; the object
+ * goes to the boostMan global either way. */
 void constructBoostMan(void) {
     static char sBoostMan[] = "BoostMan";
     static char sBstrLines[] = "bstrlines.tex";
     static char sBstrArrows[] = "bstrarrows.tex";
-    void *obj;
+    void *boost;
     s32 i;
-    s32 value;
-    void *base;
-    void *row;
+    s32 areaIndex;
+    void *indexBase;
+    void *slot;
     if (((u32 *)getRaceStateBlock())[1] & 0x200000) {
-        obj = operatorNew(0xB78, sBoostMan);
-        if (obj != 0) {
-            initZeroVtable((void **)obj);
-            *(void **)obj = sBoostManVtable;
-            constructBoostAreaList((u8 *)obj + 0x7C);
-            *(s32 *)((u8 *)obj + 4) = RegisterTextureByName(sBstrLines, 0);
-            *(s32 *)((u8 *)obj + 8) = RegisterTextureByName(sBstrArrows, 0);
-            buildBoostAreas(obj);
-            base = obj;
-            row = (u8 *)obj + 0xC;
-            value = -1;
-            for (i = 0; i < 4; i++, base = (u8 *)base + 4, row = (u8 *)row + 0x18) {
-                *(s32 *)((u8 *)base + 0x6C) = value;
-                initBoostSlot(row);
+        boost = operatorNew(0xB78, sBoostMan);
+        if (boost != 0) {
+            initZeroVtable((void **)boost);
+            *(void **)boost = sBoostManVtable;
+            constructBoostAreaList((u8 *)boost + 0x7C);
+            *(s32 *)((u8 *)boost + 4) = RegisterTextureByName(sBstrLines, 0);
+            *(s32 *)((u8 *)boost + 8) = RegisterTextureByName(sBstrArrows, 0);
+            buildBoostAreas(boost);
+            indexBase = boost;
+            slot = (u8 *)boost + 0xC;
+            areaIndex = -1;
+            for (i = 0; i < 4; i++, indexBase = (u8 *)indexBase + 4, slot = (u8 *)slot + 0x18) {
+                *(s32 *)((u8 *)indexBase + 0x6C) = areaIndex;
+                initBoostSlot(slot);
             }
-            registerPhysicsStateListenerThunk(obj);
+            registerPhysicsStateListenerThunk(boost);
         }
-        boostMan = obj;
+        boostMan = boost;
     }
 }
 extern void freeRingAllocBlock();
