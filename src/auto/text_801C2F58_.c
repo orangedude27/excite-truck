@@ -3233,7 +3233,7 @@ void drawOverlayTextUp3Alias(void) {
 }
 
 /* Tail-call thunk that forwards to drawScreenRect. */
-void fn_801C94BC(void) {
+void drawScreenRectThunk(void) {
     drawScreenRect();
 }
 
