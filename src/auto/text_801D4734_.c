@@ -3281,9 +3281,9 @@ void *getPhysPathASENameTable(void) {
     return kPhysPathASENameTable;
 }
 
-int getPhysPathCueState(void *effect) {
+/* Return the state machine value at +0x40 of a PhysPath_ASE cue (0 unused, 1 ready, 2 running, 3 finished). */ int getPhysPathCueState(void *cue) {
     /* Return the state machine value at +0x40 of a track/camera effect (0 unused, 1 ready, 2 running, 3 finished). */
-    return *(int *)((char *)effect + 0x40);
+    return *(int *)((char *)cue + 0x40);
 }
 
 #pragma push
