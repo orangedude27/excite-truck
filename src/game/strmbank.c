@@ -122,7 +122,7 @@ s32 createNullStrmBank(void) {
 }
 
 /* Null manager's method1C slot (+0x1C): do nothing. */
-void nullStrmBankMethod1C(void) {
+/* Null StrmBank manager's method1C vtable slot (+0x1C): nothing to do. */ void nullStrmBankMethod1C(void) {
 }
 
 /* Null manager's setLevel slot (+0x20): nothing to mix. */
