@@ -1219,7 +1219,7 @@ void cbForCancelSync(void) {
     OSRestoreInterrupts(interrupts);
 }
 #pragma pop
-void fn_800357A8(void) {
+void noopDvdLibraryHook(void) {
     /* Empty no-op hook in the DVD library: between the DVDPatch error recorder
      * and DVDInit, it has no work to do and simply returns. */
 }
