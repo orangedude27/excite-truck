@@ -613,7 +613,7 @@ void fn_8017B090(void) {
 
 }
 
-int getSoundArchiveQueryTwenty(void) {
+/* Virtual query on the MemorySoundArchive vtable: always returns the fixed value 0x14. */ int getSoundArchiveQueryTwenty(void) {
     /* Virtual query on the MemorySoundArchive vtable: returns the fixed value 0x14. */
     return 0x14;
 }
