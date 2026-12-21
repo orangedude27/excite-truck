@@ -3445,7 +3445,7 @@ checked:
      * to a press itself, so this handler is intentionally empty. */
 }
 
-extern "C" void refreshChoiceListWidgetThunk(void) {
+/* Tail-call thunk into refreshChoiceListWidget; forwards r3 as the widget's `this`. */ extern "C" void refreshChoiceListWidgetThunk(void) {
     /* Argument-forwarding thunk: tail-branch to refreshChoiceListWidget (refresh the selected
        option string and layout). The no-argument call forwards r3 as the callee's `this`. */
     ((void (*)(void))refreshChoiceListWidget)();
