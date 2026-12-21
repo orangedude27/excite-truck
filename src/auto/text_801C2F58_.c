@@ -1794,7 +1794,7 @@ void fn_801C6CB0(void) {
 }
 
 void closeDebugTextEntry(void);
-void closeDebugTextEntry(void) {
+/* Menu callback: close the on-screen debug text-entry field (setDebugTextEntryActive with enabled = 0). */ void closeDebugTextEntry(void) {
     /* Menu callback: close the on-screen text-entry field. */
     set_text_entry(0);
 }
