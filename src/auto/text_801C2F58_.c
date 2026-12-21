@@ -1820,7 +1820,7 @@ extern char sTextMessageAddedFormat[];
 
 void cancelDebugTextEntry(void);
 /* Menu "Cancel" callback: aborts the pending debug-timeline action by clearing its active state. */
-void cancelDebugTextEntry(void) {
+/* Debug-menu "Cancel" callback: closes the debug text entry. */ void cancelDebugTextEntry(void) {
     setDebugTextEntryActive(0);
 }
 
