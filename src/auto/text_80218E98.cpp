@@ -9321,7 +9321,7 @@ extern "C" void *destroyMovieWidget(void *widget, s32 deletingFlag) {
 
 extern "C" void advanceAnimationFrame(s32);
 // Advance the SWF animation this UI element owns (state handle at +0x244) to its next frame.
-extern "C" void advanceOwnedWidgetAnimation(void *obj){advanceAnimationFrame(*(s32*)((u8*)obj+0x244));}
+/* Advance the SWF animation this UI widget owns (state handle at +0x244) to its next frame. */ extern "C" void advanceOwnedWidgetAnimation(void *widget){advanceAnimationFrame(*(s32*)((u8*)widget+0x244));}
 
 /* Constructor of an SWF-animation UI element: runs the base layout constructor, then stores the animation state handle (+0x244), installs sSwfElementVtable and stores the extra state pointer (+0x248). */ extern "C" void *initSwfElement(void *element, void *layout, s32 animState, s32 statePtr)
 {
