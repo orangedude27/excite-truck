@@ -177,7 +177,7 @@ extern void initBoostSlot(void *);
 extern s32 RegisterTextureByName(void *, s32);
 extern void registerPhysicsStateListenerThunk(void *);
 extern u8 lbl_80339780[];
-extern u8 lbl_80339818[];
+extern u8 sBoostManVtable[];
 typedef struct Vec2_801E0890 {
     f32 x, y;
 } Vec2_801E0890;
@@ -299,7 +299,7 @@ void constructBoostMan(void) {
         obj = operatorNew(0xB78, sBoostMan);
         if (obj != 0) {
             initZeroVtable((void **)obj);
-            *(void **)obj = lbl_80339818;
+            *(void **)obj = sBoostManVtable;
             constructBoostAreaList((u8 *)obj + 0x7C);
             *(s32 *)((u8 *)obj + 4) = RegisterTextureByName(sBstrLines, 0);
             *(s32 *)((u8 *)obj + 8) = RegisterTextureByName(sBstrArrows, 0);
@@ -755,7 +755,7 @@ void *destroyBoostMan(BoostMan_801E0710 *self, int shouldDelete) {
     if (self != 0) {
         int lineSlot;
         int arrowSlot;
-        *(void **)self = &lbl_80339818;
+        *(void **)self = &sBoostManVtable;
         unregisterPhysicsListener(self);
         i = 0;
         offset = 0;
