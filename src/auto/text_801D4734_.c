@@ -586,7 +586,7 @@ extern "C" void resolveAseElementLinks(void *seq) {
 
 /* Intentional no-op (compiles to a bare 'blr'): a do-nothing default hook in
  * the action-sequence unit, like its neighbour fn_801D4F9C. */
-void noopActionSequenceHook(void) {
+/* Do-nothing default hook in the action-sequence unit. */ void noopActionSequenceHook(void) {
 }
 
 #pragma push
