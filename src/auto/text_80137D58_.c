@@ -452,7 +452,7 @@ struct LineNode {
 
 /* No-op endian-swap wrapper: called on the ideal-line pointer fields at +0x1C
  * and +0x20 during resource byte-swapping, it only tail-calls the empty
- * fn_80137F2C, leaving the pointer unchanged. */
+ * byteSwapIdealResNoop stub, leaving the pointer unchanged. */
 void fn_80138434(void) {
     fn_80137F2C();
 }
