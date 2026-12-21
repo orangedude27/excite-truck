@@ -1090,7 +1090,6 @@ typedef struct {
     fn_801564B0();
 }
 
-/* RealName: destroySceneCallbackSingleton. Scene-teardown wrapper: forwards to deleteSceneCallbackSingleton, which destroys the global PSSystem callback singleton (sSceneCallbackSingleton) installed by the scene-init wrapper createSceneCallbackSingleton. */
 void fn_80136768(void) {
     deleteSceneCallbackSingleton();
 }
