@@ -204,11 +204,9 @@ void finalizeAchievementsThunk(void) {
     finalizeAchievements();
 }
 
+/* Thunk: return the named achievement's summed statistic value for the given value slot. */
 int getAchievementStatTotalThunk(s32 counter, const char *name) {
-#define QueryAchievementTotal getAchievementStatTotal
-    /* Tail-call alias: return the named achievement's summed statistic value for the given value slot. */
-    return QueryAchievementTotal(counter, name);
-#undef QueryAchievementTotal
+    return getAchievementStatTotal(counter, name);
 }
 
 /* Thunk for gameplay code: add `amount` to lifetime statistic `stat` of the
