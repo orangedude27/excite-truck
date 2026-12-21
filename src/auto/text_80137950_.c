@@ -181,9 +181,11 @@ void buildLeagueTables(void) {
     setRecordEntryCount();
 }
 
-/* RealName: setupPlayerDriver. Forwards to setupPlayerDriver with the driver id and player-slot index (passed through in this tail call), which installs that driver's record into the given base-table slot. */
-void setPlayerDriverSlot(void) {
-    setupPlayerDriver();
+extern void setupPlayerDriver(void *carDefId, int slotIndex);
+/* Player-driver setup thunk: forwards (carDefId, slotIndex) unchanged to setupPlayerDriver,
+ * which stores that car-def record in base driver slot slotIndex. */
+void setPlayerDriverSlot(void *carDefId, int slotIndex) {
+    setupPlayerDriver(carDefId, slotIndex);
 }
 
 /* RealName: resetPlayerDriver. Tail-calls resetPlayerDriver (-> initDriverRecord), passing `index`
