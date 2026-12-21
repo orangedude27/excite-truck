@@ -31,7 +31,7 @@ void waterAmplitudeHook(void) {}
 
 /* No-op status-hook: mrmodel forwards each torn-down node's status byte
    (and a final 1 after a full refresh); this build ignores it. */
-void mrModelStatusHook(void) {}
+/* Empty model-manager hook: called from the water surface path (via mrModelHookNoopThunk with a wave period) but performs no action in this build. */ void mrModelStatusHook(void) {}
 
 /* No-op texture trace hook: forwarded a texture slot's +0x28 handle by
    Texture_BindRenderTarget, but this build does nothing with it. */
