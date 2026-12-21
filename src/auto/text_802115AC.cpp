@@ -276,7 +276,7 @@ extern "C" s32 requestFade(s32);
 
 /* Tail-call forwarder to getWidgetControlValue: reads a value out of gWidgetControlTable
  * (lbl_80490528) by column and row. */
-extern "C" s32 fn_8021165C(s32 column, s32 row) {
+extern "C" s32 getWidgetControlValueThunk(s32 column, s32 row) {
     return getWidgetControlValue(column, row);
 }
 
@@ -1901,14 +1901,13 @@ extern "C" u8 sEmptyItemLabel;
 #pragma scheduling invalid_target
 extern "C" s32 loadTransitionFile(void *arg0) {
     struct MapS { s32 a; s32 pad; s32 b; s32 c; s32 d; };
-    struct MapS *map;
     s32 *values;
+    struct MapS *map;
     s32 args[20];
     u8 *base = kNoLastLayoutSentinel;
     if (isSingleMovieMode() == 0) {
         s32 m0, m2, m3, m4;
         Abend_Log((const char *)(base + 0x72C), arg0);
-        args[6] = 3;
         args[5] = (s32)(base + 0x750);
         map = (struct MapS *)lbl_802F9EA4;
         values = lbl_80490510;
@@ -1921,6 +1920,7 @@ extern "C" s32 loadTransitionFile(void *arg0) {
         args[8] = 0;
         args[9] = 0;
         args[11] = 6;
+        args[6] = 3;
         args[10] = (s32)&sEmptyItemLabel;
         args[12] = 0;
         args[13] = -2;

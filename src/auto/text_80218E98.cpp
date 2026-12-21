@@ -77,7 +77,7 @@ extern "C" s32 isResourceRegistered(void *);
 extern "C" s32 mrModelCreateFromPath(void *, s32, s32);
 
 extern "C" void refreshScrollListWidget(void *);
-extern "C" s32 fn_8021165C(s32, s32);
+extern "C" s32 getWidgetControlValueThunk(s32, s32);
 extern "C" s32 UIStyle_getTextOffsetX(s32, s32);
 extern "C" char lbl_8033EE50[];
 
@@ -2573,7 +2573,7 @@ extern "C" void localizeDecimalSeparator(char *);
     }
 }
 
-extern "C" s32 fn_8021165C(s32, s32);
+extern "C" s32 getWidgetControlValueThunk(s32, s32);
 extern "C" s32 gxDrawPictureAt(s32, s32, f32, f32, f32);
 #pragma push
 #pragma processor 750
@@ -2607,8 +2607,8 @@ extern "C" void updateSelectorWidget(void *widget) {
         if ((selection != 0) && (*(s32 *)((u8 *)widget + 0x2AC) == *selection)) {
             isSelected = 1;
         }
-        picture0 = fn_8021165C(0, 2);
-        picture1 = fn_8021165C(1, 2);
+        picture0 = getWidgetControlValueThunk(0, 2);
+        picture1 = getWidgetControlValueThunk(1, 2);
         scale = zeroScalar;
         markX = scale;
         markY = scale;
@@ -2742,7 +2742,7 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
     }
     *(s32 *)((u8 *)self + 0x2BC) = lineHeight;
     *(s32 *)((u8 *)self + 0x2C4) = 8;
-    lineBottom = textY + gxGetImageWidth(fn_8021165C(1, 2));
+    lineBottom = textY + gxGetImageWidth(getWidgetControlValueThunk(1, 2));
     *(s32 *)((u8 *)self + 0x2C0) =
         lineBottom - UIStyle_getTextOffsetX(*(s32 *)((u8 *)self + 0x2C4), textId);
     *(u8 *)((u8 *)self + 0x2D0) = 0;
@@ -2809,8 +2809,8 @@ extern "C" void *initScrollListWidget(void *self, s32 x, s32 y, void *selectorOb
         if (statusPtr != 0 &&
             *(s32 *)(self + 0x2AC) == *statusPtr)
             markerActive = 1;
-        handleA = fn_8021165C(0, 2);
-        handleB = fn_8021165C(1, 2);
+        handleA = getWidgetControlValueThunk(0, 2);
+        handleB = getWidgetControlValueThunk(1, 2);
         posX = zeroScalar;
         posY = zeroScalar;
         screenToCentered(&posX, &posY, *(s32 *)(self + 0x2B0), *(s32 *)(self + 0x2B8));
@@ -3368,7 +3368,7 @@ struct OptionWidget {
 };
 
 /* The screen's indicator graphics (lbl_80490528), four sides to a set, picked
- * with fn_8021165C(side, set): set 0 is the slider art (a_lslide, a_rslide,
+ * with getWidgetControlValueThunk(side, set): set 0 is the slider art (a_lslide, a_rslide,
  * a_uscroll, ...), set 2 the blinker arrows flanking a changeable option
  * (blinkerlt, blinkerrt, blinkerup, blinkerdn). */
 enum IndicatorSide { INDICATOR_LEFT = 0, INDICATOR_RIGHT = 1, INDICATOR_UP = 2, INDICATOR_DOWN = 3 };
@@ -3379,7 +3379,7 @@ enum IndicatorSide { INDICATOR_LEFT = 0, INDICATOR_RIGHT = 1, INDICATOR_UP = 2, 
 /* Draws the option widget's two blinker arrows after the widget's own frame:
  * the left one at leftX and the right one at rightX, both at arrowY, and
  * nothing at all while the widget has no room for them (both x equal).  Each
- * arrow is the blinker art (fn_8021165C) drawn at its natural width and
+ * arrow is the blinker art (getWidgetControlValueThunk) drawn at its natural width and
  * stretched to the current UI scale (the +0x34 of getCurrentUIContext()'s screen) from
  * its bottom edge, and is taken from the art's second frame - the lit one -
  * while this widget is the option the screen currently selects.
@@ -3406,8 +3406,8 @@ enum IndicatorSide { INDICATOR_LEFT = 0, INDICATOR_RIGHT = 1, INDICATOR_UP = 2, 
         goto checked;
     frame = 1;
 checked:
-    leftArt = fn_8021165C(INDICATOR_LEFT, INDICATOR_SET_BLINKER);
-    rightArt = fn_8021165C(INDICATOR_RIGHT, INDICATOR_SET_BLINKER);
+    leftArt = getWidgetControlValueThunk(INDICATOR_LEFT, INDICATOR_SET_BLINKER);
+    rightArt = getWidgetControlValueThunk(INDICATOR_RIGHT, INDICATOR_SET_BLINKER);
     scale = *(f32 *)((u8 *)getCurrentUIContext() + 0x34);
     zero = zeroScalar;
     x = zero;
