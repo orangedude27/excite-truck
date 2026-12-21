@@ -2116,7 +2116,7 @@ extern "C" void displayStuntTypeText(Unk8015A368C* object) {
 
 /* Bonus-tracker type getter: returns category index 4 ("close_call"), the
  * value a tracker's GetType() uses to index the bonus-category name tables. */
-extern "C" s32 closeCallTrackerGetType(void) {
+/* Close-call tracker's virtual GetType(): returns bonus category index 4. */ extern "C" s32 closeCallTrackerGetType(void) {
     return 4;
 }
 
