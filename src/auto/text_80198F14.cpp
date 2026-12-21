@@ -6583,8 +6583,8 @@ extern "C" s32 getNotifyListener(void* object) {
 }
 
 /* Return the address of the sub-object embedded at +0x28 of the given object. */
-extern "C" s32 getSubObjectAt28(s32 object) {
-    return object + 0x28;
+/* Return the address of the sub-object embedded at +0x28 of the owner. */ extern "C" s32 getSubObjectAt28(s32 owner) {
+    return owner + 0x28;
 }
 
 /* Getter: return the byte flag at offset 0x40 of the given object. */
