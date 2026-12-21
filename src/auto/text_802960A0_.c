@@ -527,7 +527,7 @@ struct KF { float dur; float a[4]; unsigned int col; int p18; float h; float v[3
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-int fn_80296D2C(const void *arg0, const float *arg1, float farg0) {
+int evalFlipBookAtTime(const void *arg0, const float *arg1, float farg0) {
     struct KFVec3 { float x, y, z; };
     struct KF *kf[2];
     struct KF **kp = kf;
@@ -616,7 +616,7 @@ typedef struct FlipBook {
     /* RealName: FlipBook::getDuration -- total playback length of a FlipBook
      * keyframe collection: 0.0 plus every keyframe's duration.  Reached through
      * FlipBookElem's vtable slot 0x10 (fn_802978A8), which passes the element's
-     * collection; fn_80296D2C walks the same records to pick the pair to blend. */
+     * collection; evalFlipBookAtTime walks the same records to pick the pair to blend. */
     FlipBook *flipBook = (FlipBook *)book;
     float sum = kZeroTime;
     int i;

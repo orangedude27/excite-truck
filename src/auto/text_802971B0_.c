@@ -364,7 +364,7 @@ extern "C" s32 updateFXSequence(void *sequence, void *position, float elapsed) {
     return (neg | book) >> 31 & 1;
 }
 
-extern s32 fn_80296D2C(s32);
+extern s32 evalFlipBookAtTime(s32);
 extern s32 getFlipBookDuration(s32);
 extern float lbl_80564578;
 __declspec(section ".sdata") extern char kSeqNodeNameKey[];
@@ -373,10 +373,10 @@ extern char kMsgUnrecognizedEfxType[];
 extern int stricmp(const char *, const char *);
 extern int Abend_Panic(char *, ...);
 /* FlipBookElem::play (vtable slot 0x14) -- tail-calls the FlipBook keyframe
- * player fn_80296D2C with this element's collection pointer (offset +4),
+ * player evalFlipBookAtTime with this element's collection pointer (offset +4),
  * leaving the caller's remaining argument registers untouched for the player. */
 s32 fn_802978A0(FlipBookElem *elem) {
-    return fn_80296D2C(elem->book);
+    return evalFlipBookAtTime(elem->book);
 }
 
 /* FlipBookElem::duration (vtable slot 0x10) -- returns the total playback
