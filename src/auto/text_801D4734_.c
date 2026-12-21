@@ -4080,7 +4080,7 @@ void noopStub801D8B54(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
-void noopTimedEffectCallback3(void) {
+/* Third of four empty callbacks between the timed-effect initializers; no-op in this build. */ void noopTimedEffectCallback3(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
