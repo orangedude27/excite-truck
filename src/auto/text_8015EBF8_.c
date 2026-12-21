@@ -686,7 +686,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
 #pragma pop
 
 /* Empty stub. */
-void noopEntryRecordConstructor(void) {
+/* Per-element no-op constructor for constructNewArray when building the obstacle parameter entry array; entries are filled in later, nothing to initialize. */ void noopEntryRecordConstructor(void) {
 }
 
 
