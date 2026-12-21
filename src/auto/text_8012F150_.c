@@ -88,7 +88,7 @@ void fn_8012F2E4(void) {
 }
 
 /* Return the value pointed to: the row count of the most recently loaded STAB table. */
-s32 fn_8012F2E8(s32 *value) {
+s32 getStabRowCount(s32 *value) {
     return *value;
 }
 

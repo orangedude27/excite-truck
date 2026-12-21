@@ -201,7 +201,7 @@ void forgetArt(unsigned int artSet) {
 extern double atof(const char *);
 extern void *loadStabResource(const char *);
 extern int fn_8012F2E4(void *);
-extern int fn_8012F2E8(void);
+extern int getStabRowCount(void);
 extern char *stabGetCellString(void *, int, int);
 extern char lbl_8055B9E0[5];
 extern unsigned char lbl_803406B0[];
@@ -210,7 +210,7 @@ extern void startFadeIn(void);
 /* Load the STAB table named by resourceName into artSet's linked list of ArtPicture rectangles at +0x88 (texture rect columns 0-3, width from column 4, height from column 5); panic with lbl_803406B0 if the resource is not registered. */ void ArtSet_loadPictures(void *artSet, const char *resourceName) {
     if (isResourceRegistered(resourceName)) {
         void *table = loadStabResource(resourceName);
-        int rowCount = fn_8012F2E8();
+        int rowCount = getStabRowCount();
         void *lastPicture = 0;
         int row;
         for (row = 0; row < rowCount; row++) {
