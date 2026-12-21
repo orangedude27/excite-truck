@@ -1343,7 +1343,6 @@ struct TreeGroup {
     EndCpuLighting();
 #undef EndCpuLighting
 #undef BeginCpuLighting
-#undef isDebugDrawEnabled
 #undef GetSwlMapSlot
 #undef BeginDrawList
 #undef EndDrawList
