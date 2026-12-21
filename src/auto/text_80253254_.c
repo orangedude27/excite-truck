@@ -727,7 +727,7 @@ extern void mrModelDrawIfVisible(s32, void *, s32, float);
 void fn_802543FC(void *arg0)
 {
   extern void *DrawList_getCurrentMatrix(void);
-  extern s32 fn_802C7A34(s32, void *, s32);
+  extern s32 queueVec3Thunk(s32, void *, s32);
   extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
   struct Vec3 {
     float x;
@@ -782,7 +782,7 @@ void fn_802543FC(void *arg0)
       point->y = difference;
       point->z = 0.0f;
     }
-    index = fn_802C7A34(1, base + 0x48, *((s32 *) (base + 0x34)));
+    index = queueVec3Thunk(1, base + 0x48, *((s32 *) (base + 0x34)));
     MRModel_SubmitInstanceAt(*((s32 *) (base + 0x28)), vertices, index, *((s32 *) (base + 0x38)));
   }
 }

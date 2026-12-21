@@ -211,7 +211,7 @@ void fn_801EF53C(void *p0, Matrix801EF *arg1, void *p2)
 extern float lbl_80562EE4, lbl_80562F04, lbl_80562F08, lbl_80562F0C;
 extern float GetWheelTireRadius(void **);
 extern void fn_801EF53C(void *, Matrix801EF *, void *);
-extern int fn_802C7A34(int, Vec801EF *, int);
+extern int queueVec3Thunk(int, Vec801EF *, int);
 extern void MRModel_SubmitInstanceAt(void *, Matrix801EF *, int, int);
 #pragma push
 #pragma processor 750
@@ -254,7 +254,7 @@ void fn_801EFC90(void **arg0, const void *arg1, void **arg2)
   offsets[1].x = -x;
   offsets[1].y = lbl_80562EE4;
   offsets[1].z = lbl_80562EE4;
-  n = fn_802C7A34(1, offsets, 2);
+  n = queueVec3Thunk(1, offsets, 2);
   MRModel_SubmitInstanceAt(*((void **) (*arg0)), (Matrix801EF *)&base, n, -1);
   fn_801EF53C(((char *) (*arg0)) + 4, (Matrix801EF *)&left, ((char *) arg2[0]) + 0x18);
   fn_801EF53C(((char *) (*arg0)) + 0x28, (Matrix801EF *)&right, ((char *) arg2[1]) + 0x18);

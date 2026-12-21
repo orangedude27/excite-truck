@@ -1945,7 +1945,7 @@ extern void mrModelClearNameOverrides(void);
 /* Tail-call thunk: branches to StackAlloc_queueVec3, the stack-allocator helper that
  * queues a kind-7 record with 12 bytes (a vec3) per element in the
  * BoneHandleAlloc arena; the caller's arguments pass straight through. */
-void fn_802C7A34(void) { StackAlloc_queueVec3(); }
+void queueVec3Thunk(void) { StackAlloc_queueVec3(); }
 
 extern void StackAlloc_queueMtx(void);
 /* Tail-call thunk: forward to StackAlloc_queueMtx, the model stack-record allocator

@@ -9,7 +9,7 @@ typedef struct { float rot[9]; } PartPoseRot;
 typedef struct { float pos[3]; } PartPosePos;
 extern void fn_802E317C(const char *, ...);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
-extern int fn_802C7A34(int, void *, int, float);
+extern int queueVec3Thunk(int, void *, int, float);
 extern float *DrawList_getCurrentMatrix();
 extern float lbl_80562E98;
 extern float lbl_80562E90;
@@ -871,7 +871,7 @@ extern unsigned char lbl_8055EBC4;
 #pragma scheduling invalid_target
 /* Rotate the current draw matrix's translation vector by this object's 3x3 matrix
  * at +0x3C, write the result and its negation into two indexed vec3 slots, then
- * dispatch the leftover part draw with the handle from fn_802C7A34. */
+ * dispatch the leftover part draw with the handle from queueVec3Thunk. */
 void drawLeftoverVehicleParts(void *self) {
     float outVec[3];
     float *currentMatrix;
@@ -915,7 +915,7 @@ void drawLeftoverVehicleParts(void *self) {
             *(float *)(slot + 0xE28) = outVec[1] * scale;
             *(float *)(slot + 0xE2C) = outVec[2] * scale;
             {
-                int handle = fn_802C7A34(1, *(char **)((char *)self + 0x3C) + 0xE30, *(int *)((char *)self + 0x494), scale);
+                int handle = queueVec3Thunk(1, *(char **)((char *)self + 0x3C) + 0xE30, *(int *)((char *)self + 0x494), scale);
                 if (*(int *)((char *)self + 0x3F8) <= 1 && !(*(unsigned short *)(*(char **)((char *)self + 0x3C) + 0x6E) & 0x20)) {
                     MRModel_SubmitInstanceAt(*(int *)((char *)self + 0x488), (char *)self + 0x4A0, handle, *(int *)((char *)self + 0x498));
                     return;
@@ -1070,7 +1070,7 @@ void drawVehicleInteriorView(void *arg0)
     big[20].y = big[1].y;
     big[20].z = big[1].z;
     evalLinearCurve2D(o + 0x3D8, &big[4].x, &big[5].x);
-    res = ((int (*)(int, void *, int))fn_802C7A34)(1, &big[1], 0x16);
+    res = ((int (*)(int, void *, int))queueVec3Thunk)(1, &big[1], 0x16);
     MRModel_SubmitInstanceAt(*((int *) (o + 0x178)), o + 4, res, -1);
     MRModel_SubmitInstanceAt(*((int *) (*((char **) (o + 0x16C)) + 4)), o + 4, 0, *((int *) (*((char **) (o + 0x3C)) + 0x29C)) & ~0x20060);
   }
