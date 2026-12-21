@@ -572,7 +572,7 @@ extern int gCarCount;
     return object;
 }
 
-extern int fn_802792E4(char *);
+extern int getCarResource(char *);
 extern void *findCarStateEntry(int);
 extern int fn_8027AA48(void);
 extern void boundedSprintf(char *, long, char *, ...);
@@ -638,7 +638,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(int *)(a + 0x25C) = *(int *)(b + 0xD4);
     *(unsigned char *)(a + 0x260) = *(unsigned char *)(b + 0xD8);
     *(int *)(a + 0x264) = *(int *)(b + 0xDC);
-    *(int *)(a + 0x26C) = fn_802792E4((char *)(a + 0x234));
+    *(int *)(a + 0x26C) = getCarResource((char *)(a + 0x234));
     w1 = *(int *)(b + 0x18); w0 = *(int *)(b + 0x1C);
     *(int *)(a + 0x274) = (int)w1; *(int *)(a + 0x278) = w0;
     w1 = *(int *)(b + 0x20); w0 = *(int *)(b + 0x24);

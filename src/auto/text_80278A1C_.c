@@ -411,7 +411,7 @@ void fn_80128668(void*);
  * gCarResourceList, raising its reference count, and load it through
  * loadCarResource when it is not there yet; the loader's second argument is
  * unused, so this wrapper passes 0. Returns the car resource. */
-void* fn_802792E4(char* carName) {
+void* getCarResource(char* carName) {
     return acquireCarResource((s32)carName, 0);
 }
 #pragma dont_inline off

@@ -300,7 +300,7 @@ void evalLinearCurve2D(void *curveData, float *outX, float *outY) {
 
 extern void *initBaseObject(void);
 extern void WaitForNamedResource(char *);
-extern int fn_802792E4(char *);
+extern int getCarResource(char *);
 extern void fn_801EA59C(int, int, void *);
 extern void appendInitRecord(void *, void *);
 extern void *findCarDefById(int, long *);
@@ -400,7 +400,7 @@ void *constructVehicleRenderObject(char *a0, char *a1, char *a2)
   done2:
   WaitForNamedResource(sp48);
 
-  *((int *) (a0 + 0x188)) = fn_802792E4(a2 + 0x44);
+  *((int *) (a0 + 0x188)) = getCarResource(a2 + 0x44);
   fn_801EA59C(*((int *) (a1 + 0xE0)), 0, a2);
   idx = *((int *) (a2 + 0x68));
   *((void **) (a0 + 0x16C)) = a0 + 0x84;
