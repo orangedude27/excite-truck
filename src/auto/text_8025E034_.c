@@ -61,7 +61,7 @@ extern void* ArtSetGet(const char*);
 extern void releaseArtSet(void*, void*);
 extern void fn_80128668(void*);
 extern void *operatorNew(int, const char *);
-extern void *lbl_8055F2E4;
+extern void *gCarIconManager;
 extern int lbl_8055F2E8;
 extern int getGameMode(void);
 extern void unloadModeResources(void);
@@ -91,7 +91,7 @@ void fn_8025E034(void)
 #pragma use_lmw_stmw off
 #pragma scheduling on
     extern void *operatorNew(int, const char *);
-    extern void *lbl_8055F2E4;
+    extern void *gCarIconManager;
     extern int lbl_8055F2E8;
     struct DbgMenu { int w0; DbgMenuItem *items; int w2; int w3; int w4; };
     struct DbgCtx {
@@ -186,7 +186,7 @@ void fn_8025E034(void)
         }
     }
     if (--lbl_8055F2E8 == 0) {
-        struct { char *recs; int count; } *heap = lbl_8055F2E4;
+        struct { char *recs; int count; } *heap = gCarIconManager;
         if (heap != 0) {
             int i, off;
             for (i = 0, off = 0; i < heap->count; off += 0x38, i++) {
@@ -197,7 +197,7 @@ void fn_8025E034(void)
             freeNewArrayBlock(heap->recs);
             fn_80128668(heap);
         }
-        lbl_8055F2E4 = 0;
+        gCarIconManager = 0;
     }
 }
 #pragma pop
@@ -1058,7 +1058,7 @@ __declspec(section ".sdata") extern char lbl_8055C100[];
 __declspec(section ".sdata") extern char lbl_8055C108[];
 __declspec(section ".sdata") extern char lbl_8055C10C[];
 __declspec(section ".sdata") extern char lbl_8055C114[];
-extern void *lbl_8055F2E4;
+extern void *gCarIconManager;
 extern int lbl_8055F2E8;
 static inline void setRecordIds_8025FA18(char *dst, int index) {
     *(int *)(dst + 0x20) = RegisterTextureByName(index ? lbl_80344750 : lbl_80344740, 0);
@@ -1181,10 +1181,10 @@ extern "C" void *acquireCarIconManager(void)
 
       releaseValueFile(set);
     }
-    lbl_8055F2E4 = heap;
+    gCarIconManager = heap;
   }
   lbl_8055F2E8++;
-  return lbl_8055F2E4;
+  return gCarIconManager;
 }
 extern float lbl_80563B70;
 extern float lbl_80563B74;

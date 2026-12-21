@@ -28,7 +28,7 @@ extern char lbl_80344760[];
 extern void *operatorNew(int, void *);
 extern void **getValueFile(void *);
 extern void *operatorNewArray(int, void *);
-extern void *lbl_8055F2E4;
+extern void *gCarIconManager;
 extern char lbl_8055C108[], lbl_8055C100[];
 extern char lbl_8055C0FC, lbl_8055C0F8, lbl_8055C0F4, lbl_8055C0F0, lbl_8055C0EC;
 extern char lbl_80344750, lbl_80344740, lbl_80344730, lbl_80344720;
@@ -193,23 +193,23 @@ void fn_8025CE78(void)
 
       releaseValueFile(items);
     }
-    lbl_8055F2E4 = list;
+    gCarIconManager = list;
   }
   lbl_8055F2E8++;
-  *((void **) (buf0 + 0x424)) = lbl_8055F2E4;
-  *((void **) (buf1 + 0x424)) = lbl_8055F2E4;
-  *((void **) (buf2 + 0x424)) = lbl_8055F2E4;
-  *((void **) (buf3 + 0x424)) = lbl_8055F2E4;
-  *((void **) (buf4 + 0x424)) = lbl_8055F2E4;
-  *((void **) (buf5 + 0x424)) = lbl_8055F2E4;
-  *((void **) (buf6 + 0x424)) = lbl_8055F2E4;
+  *((void **) (buf0 + 0x424)) = gCarIconManager;
+  *((void **) (buf1 + 0x424)) = gCarIconManager;
+  *((void **) (buf2 + 0x424)) = gCarIconManager;
+  *((void **) (buf3 + 0x424)) = gCarIconManager;
+  *((void **) (buf4 + 0x424)) = gCarIconManager;
+  *((void **) (buf5 + 0x424)) = gCarIconManager;
+  *((void **) (buf6 + 0x424)) = gCarIconManager;
   sp30 = 0;
   sp1C = &lbl_803456B8;
   sp34 = (int) (&sp40[0]);
   sp3C = 0x1E;
   sp38 = 0;
   gRecordUiDescriptor = (int) ((long) (&sp1C));
-  ((void (*)(void *, int, int, void *, void *, int, void *)) selectBestRecordDisplay)(buf0, 0x40901, 0x1E, &sp40[0], &lbl_803456B8, 0, lbl_8055F2E4);
+  ((void (*)(void *, int, int, void *, void *, int, void *)) selectBestRecordDisplay)(buf0, 0x40901, 0x1E, &sp40[0], &lbl_803456B8, 0, gCarIconManager);
   if ((*((int *) (buf0 + 0x408))) != 0)
   {
     APPEND(1);
@@ -443,7 +443,7 @@ void fn_8025CE78(void)
   lbl_8055F2E8 = heap2;
   if (heap2 == 0)
   {
-    void *l = lbl_8055F2E4;
+    void *l = gCarIconManager;
     if (l != 0)
     {
       int ci = 0;
@@ -460,7 +460,7 @@ void fn_8025CE78(void)
       freeNewArrayBlock(*((void **) l));
       fn_80128668(l);
     }
-    lbl_8055F2E4 = 0;
+    gCarIconManager = 0;
   }
   if (304 != heapType)
   {
@@ -686,15 +686,12 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
         return;
     screenToCentered(&spC, &sp8, *(int *)((char *)arg0 + 4), *(int *)((char *)arg0 + 8));
     f25 = (float)*(int *)((char *)arg0 + 0xC);
-    tmpB = 3.0f + sp8;
+    tmpB = lbl_80563B58 + sp8;
     f24 = (float)*(int *)((char *)arg0 + 0x10);
-    tmpA = spC - 3.0f;
-    {
-        unsigned char pic = *(unsigned char *)((char *)arg0 + 0x2C);
-        drawPictureScaled(*(int *)((char *)arg0 + 0x28), pic, -1,
-            tmpA, tmpB, 0.0f,
-            6.0f + f25, 6.0f + f24);
-    }
+    tmpA = spC - lbl_80563B58;
+    drawPictureScaled(*(int *)((char *)arg0 + 0x28), *(unsigned char *)((char *)arg0 + 0x2C), -1,
+        tmpA, tmpB, lbl_80563B5C,
+        lbl_80563B60 + f25, lbl_80563B60 + f24);
     item = (char *)**(void ***)((char *)arg0 + 0x18) + *(int *)((char *)arg0 + 0x1C) * 0x38;
     out8 = sp8;
     outC = spC;
@@ -704,11 +701,11 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
     f29 = *(float *)(item + 0x34);
     color = *(unsigned int *)((char *)arg0 + 0x24);
     drawTexturedQuad(*(int *)(item + 0x20), -1, outC, out8, f25, f24, f26, f27, f28, f29);
-    blue = (color & 255) * 65025;
+    blue = (unsigned char)color * 65025;
     blue = (blue / 256) / 256;
-    green = ((color >> 8) & 255) * 65025;
+    green = (unsigned char)(color >> 8) * 65025;
     green = (green / 256) / 256;
-    red = ((color >> 16) & 255) * 65025;
+    red = (unsigned char)(color >> 16) * 65025;
     red = (red / 256) / 256;
     packed = (red & 255) << 16;
     packed |= 0xFF000000;

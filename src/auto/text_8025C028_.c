@@ -29,7 +29,7 @@ extern void* uiMenuIndexSave;
 extern void setActiveWindowMenuIndex(void*);
 extern void* getActiveWindowMenuIndex(void);
 extern int lbl_8055F2E8;
-extern int lbl_8055F2E4;
+extern int gCarIconManager;
 extern void *operatorNew(int, void *);
 extern char lbl_803453B8[];
 extern void releaseArtSet(void*, void*);
@@ -68,42 +68,43 @@ extern double lbl_80563B50;
 #pragma scheduling invalid_target
 #pragma processor 750
 #pragma paired_single off
-void fn_8025CC78(void* p, int arg1) {
+void fn_8025CC78(void *p, int arg1) {
     float spC, sp8, outC, out8, f29, f28, f27, f26, f25, f24;
     float tmpA, tmpB;
     unsigned int color, packed;
     int blue, green, red;
-    char* item;
-    if (*(unsigned char*)((char*)p + 0x20) == 0)
+    char *item;
+    if (*(unsigned char *)((char *)p + 0x20) == 0)
         return;
-    screenToCentered(&spC, &sp8, *(int*)((char*)p + 4), *(int*)((char*)p + 8));
-    f25 = (float)*(int*)((char*)p + 0xC);
-    tmpA = spC - lbl_80563B40;
+    screenToCentered(&spC, &sp8, *(int *)((char *)p + 4), *(int *)((char *)p + 8));
+    f25 = (float)*(int *)((char *)p + 0xC);
     tmpB = lbl_80563B40 + sp8;
-    f24 = (float)*(int*)((char*)p + 0x10);
-    drawPictureScaled(*(int*)((char*)p + 0x28), *(unsigned char*)((char*)p + 0x2C), -1,
+    f24 = (float)*(int *)((char *)p + 0x10);
+    tmpA = spC - lbl_80563B40;
+    drawPictureScaled(*(int *)((char *)p + 0x28), *(unsigned char *)((char *)p + 0x2C), -1,
         tmpA, tmpB, lbl_80563B44,
         lbl_80563B48 + f25, lbl_80563B48 + f24);
-    item = (char*)**(void***)((char*)p + 0x18) + *(int*)((char*)p + 0x1C) * 0x38;
+    item = (char *)**(void ***)((char *)p + 0x18) + *(int *)((char *)p + 0x1C) * 0x38;
     out8 = sp8;
     outC = spC;
-    f26 = *(float*)(item + 0x28);
-    f27 = *(float*)(item + 0x2C);
-    f28 = *(float*)(item + 0x30);
-    f29 = *(float*)(item + 0x34);
-    color = *(unsigned int*)((char*)p + 0x24);
-    drawTexturedQuad(*(int*)(item + 0x20), -1, outC, out8, f25, f24, f26, f27, f28, f29);
-    blue = (color & 255) * 65025;
+    f26 = *(float *)(item + 0x28);
+    f27 = *(float *)(item + 0x2C);
+    f28 = *(float *)(item + 0x30);
+    f29 = *(float *)(item + 0x34);
+    color = *(unsigned int *)((char *)p + 0x24);
+    drawTexturedQuad(*(int *)(item + 0x20), -1, outC, out8, f25, f24, f26, f27, f28, f29);
+    blue = (int)(unsigned char)color * 65025;
     blue = (blue / 256) / 256;
-    green = ((color >> 8) & 255) * 65025;
+    green = (int)(unsigned char)(color >> 8) * 65025;
     green = (green / 256) / 256;
-    red = ((color >> 16) & 255) * 65025;
+    red = (int)(unsigned char)(color >> 16) * 65025;
     red = (red / 256) / 256;
     packed = (red & 255) << 16;
     packed |= 0xFF000000;
-    packed = (packed & 0xFFFF00FF) | ((green & 255) << 8);
+    packed &= 0xFFFF00FF;
+    packed = packed | ((green & 255) << 8);
     packed = (packed & 0xFFFFFF00) | (blue & 255);
-    drawTexturedQuad(*(int*)(item + 0x24), packed,
+    drawTexturedQuad(*(int *)(item + 0x24), packed,
         outC, out8, f25, f24, f26, f27, f28, f29);
 }
 #pragma scheduling on
@@ -357,11 +358,11 @@ void fn_8025C204(int arg0, int arg1) {
                 i++;
             }
             releaseValueFile(items);
-            lbl_8055F2E4 = (int)list;
+            gCarIconManager = (int)list;
         }
     }
     lbl_8055F2E8++;
-    carIcons = (void *)lbl_8055F2E4;
+    carIcons = (void *)gCarIconManager;
 
     objs[0].f14 = 0;
     objs[0].vtable = lbl_803453B8;
@@ -581,7 +582,7 @@ void fn_8025C204(int arg0, int arg1) {
     heap2 = lbl_8055F2E8 - 1;
     lbl_8055F2E8 = heap2;
     if (heap2 == 0) {
-        void *l = (void *)lbl_8055F2E4;
+        void *l = (void *)gCarIconManager;
         if (l != 0) {
             int ci = 0;
             int co = 0;
@@ -595,7 +596,7 @@ void fn_8025C204(int arg0, int arg1) {
             freeNewArrayBlock(*(void **)l);
             fn_80128668(l);
         }
-        lbl_8055F2E4 = 0;
+        gCarIconManager = 0;
     }
     objs[4].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[4].f28);
     objs[3].vtable = lbl_803453B8; ((void (*)(void *))releaseArtSet)(objs[3].f28);
