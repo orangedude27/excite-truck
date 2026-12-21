@@ -756,7 +756,7 @@ extern char sValFileNameBuffer[];
 extern char *gameStrrchr(char *, int);
 /* No-op trail/anim hook: uiAnimeNoopHook forwards here alongside the trail
  * activate/deactivate/status hooks (selectTrail / deselectTrail / getTrailStatus). */
-void noopTrailHook(void) {
+/* Empty hook alongside the trail activate/deactivate/status thunks; does nothing in this build. */ void noopTrailHook(void) {
 }
 
 extern float s_one;
