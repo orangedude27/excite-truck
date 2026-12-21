@@ -172,24 +172,25 @@ extern void resetFramePool(int);
 #pragma push
 #pragma cplusplus on
 extern "C" void resetFramePool(int arg0) {
-#pragma scheduling invalid_target
-    int offset;
+#pragma scheduling 603
+    unsigned int offset;
     unsigned int i;
     int minusOne;
+    int zero;
 
     i = 0;
     offset = 0;
     minusOne = -1;
+    zero = 0;
     while (i < *(unsigned int *)(arg0 + 0x1C)) {
         int *entries = *(int **)(arg0 + 0x18);
         i++;
         *(int *)((char *)entries + offset) = minusOne;
-        *(int *)((char *)*(int **)(arg0 + 0x18) + offset + 4) = 0;
-        *(int *)((char *)*(int **)(arg0 + 0x18) + offset + 8) = 0;
+        *(int *)((char *)*(int **)(arg0 + 0x18) + offset + 4) = zero;
+        *(int *)((char *)*(int **)(arg0 + 0x18) + offset + 8) = zero;
         offset += 12;
     }
-#pragma scheduling on
-    *(int *)(arg0 + 0x10) = *(int *)(arg0 + 0xC) = *(int *)(arg0 + 4);
+    *(int *)(arg0 + 0x10) = *(int *)(arg0 + 0xC) = *(int *)(arg0 + 0x4);
     *(int *)(arg0 + 8) = 0;
     *(int *)(arg0 + 0x14) = 0;
     *(int *)(arg0 + 0x20) = 0;
@@ -632,7 +633,7 @@ void initReplayRecording(void) {
 }
 #pragma pop
 /* No operation. */
-void noopPostRegisterHook(void) {
+/* No-op post-registration hook called from addRegisteredObject. */ void noopPostRegisterHook(void) {
 
 }
 
