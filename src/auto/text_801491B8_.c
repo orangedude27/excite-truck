@@ -1391,7 +1391,7 @@ unsigned char getRedChannelBits16(unsigned int packedColor) { return (unsigned c
 f32 getNodeTimestamp(void *node) { return *(f32 *)((u8 *)node + 0x10); }
 
 /* Return the current node (the s32 word at +4) of this linked-list iterator; zero when exhausted. */
-s32 fn_8014C840(void *it) { return ((s32 *)it)[1]; }
+s32 getIteratorCurrentNode(void *it) { return ((s32 *)it)[1]; }
 
 /* Advance the iterator to its next node and return whether a current node remains. */
 /* Advance a linked-node iterator to its next node; return whether a current node remains. */ s32 advanceNodeIterator(void *it) {
@@ -1606,7 +1606,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     f26 = lbl_8056163C;
     f25 = lbl_80561680;
 
-    while (fn_8014C840(it) != 0) {
+    while (getIteratorCurrentNode(it) != 0) {
         if (getEventCount((void *)fn_8014C9CC(it)) > f26) {
             slot = (Slot *)lbl_802F9410;
             for (k = 0; k < 6; k++, slot++) {
