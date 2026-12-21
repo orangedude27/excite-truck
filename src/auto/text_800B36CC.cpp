@@ -20424,7 +20424,7 @@ void homebutton::gui::Manager::addComponent(homebutton::gui::Component *componen
 
 /* Store the s32 at +0x28 of a GUI component: the ComponentUpdateManager
  * pointer that its update handler notifies on hover/press/motion/leave. */
-extern "C" void fn_800CFBB8(void *component, s32 value) { *(s32 *)((u8 *)component + 0x28) = value; }
+extern "C" void componentSetUpdateManager(void *component, s32 value) { *(s32 *)((u8 *)component + 0x28) = value; }
 
 extern "C" s32 getComponentByIndex(void *manager, s32 index) {
     /* Return, as an s32, the component stored at +4 of the index-th entry in the
