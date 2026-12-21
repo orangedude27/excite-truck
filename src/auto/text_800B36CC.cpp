@@ -23276,11 +23276,11 @@ extern "C" u32* fn_800D58B0(void) {
 }
 
 extern "C" void setByteField24(void *obj, s8 value) {
-    /* Set the byte field at offset 0x24 (the slot setWordField24 writes as a word). */
+    /* Set the byte field at offset 0x24 (the slot setPaneManagerDrawInfo writes as a word). */
     ((u8 *)obj)[0x24] = (u8)value;
 }
 
-extern "C" void setWordField24(void *obj, s32 value) {
+extern "C" void setPaneManagerDrawInfo(void *obj, s32 value) {
     /* Store a 32-bit value in the word at offset 0x24 of obj. */
     ((u32 *)obj)[0x24 / 4] = (u32)value;
 }

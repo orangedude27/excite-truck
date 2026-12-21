@@ -11917,12 +11917,12 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2);
 extern u32 lbl_8055DDE0;
 
 extern "C" void setByteField24(void *obj, s8 value) {
-    /* Set the byte field at offset 0x24 of obj (setWordField24 writes the same slot as a word). */
+    /* Set the byte field at offset 0x24 of obj (setPaneManagerDrawInfo writes the same slot as a word). */
     ((u8 *)obj)[0x24] = (u8)value;
 }
 
 /* Store a 32-bit value in the word at offset 0x24 of the given object. */
-extern "C" void setWordField24(void *object, s32 wordValue) {
+extern "C" void setPaneManagerDrawInfo(void *object, s32 wordValue) {
     ((u32 *)object)[0x24 / 4] = (u32)wordValue;
 }
 
