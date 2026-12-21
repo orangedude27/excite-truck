@@ -2223,8 +2223,8 @@ extern "C" float getStrmPlayerField454(void *player) { return *(float *)((char *
 /* Return this sound player's float field at +0x448 (paired with setter setStrmPlayerPan2). */
 /* StrmPlayer vtable getter GetPan2 (slot 0x54): returns mExtPan2 (+0x448). */ extern "C" float getStrmPlayerPan2(void *player) { return *(float *)((char *)player + 0x448); }
 
-/* StrmPlayer vtable getter GetSurroundPan (slot 0x50): returns mExtSurroundPan (+0x444); paired with setter setStrmPlayerSurroundPan. */
-extern "C" float getStrmPlayerSurroundPan(void *player) { return *(float *)((char *)player + 0x444); }
+/* StrmPlayer vtable GetSurroundPan (slot 0x50): mExtSurroundPan (+0x444), the surround-pan value set by setStrmPlayerSurroundPan. */
+extern "C" float getStrmPlayerSurroundPan(void *strmPlayer) { return *(f32 *)((u8 *)strmPlayer + 0x444); }
 
 /* Return this sound player's float field at +0x440 (paired with setter setStrmPlayerPan). */
 /* StrmPlayer vtable getter GetPan (slot 0x4C): returns mExtPan (+0x440). */ extern "C" f32 getStrmPlayerPan(void *player) {
