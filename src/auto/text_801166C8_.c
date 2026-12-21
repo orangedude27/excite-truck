@@ -9885,9 +9885,8 @@ char getGamePadState(void) {
 #pragma opt_propagation on
 #pragma scheduling on
 extern char gModeExitRequest;
-char getModeExitRequest(void);
 
-/* Clear the global mode-exit request flag gModeExitRequest that getModeExitRequest
+/* Clear the global mode-exit request flag gModeExitRequest that the getter above
    reads; mode loops poll it to break out and tear down, so this resets it before
    starting a new mode. */
 void clearModeExitRequest(void) {
