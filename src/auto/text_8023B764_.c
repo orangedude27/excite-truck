@@ -321,7 +321,7 @@ check:
     } else {
         while (MRoll_SelectTrucks(runMultiplayerLoop) != 1) {
             MSingle_RefreshDrivers();
-            fn_8023B5E0();
+            truckSelectionPollNoop();
         }
     }
     resetAllDriverSlots();
