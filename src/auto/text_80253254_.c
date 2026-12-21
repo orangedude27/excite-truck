@@ -202,15 +202,15 @@ void fn_80253258(void)
 /* Initialize the car wheel-buffer object: set base state, capture the active time, and allocate its front/rear wheel-buffer blocks. */ void *initCarWheelBufferObject(void *obj) {
     extern void resetUiCarObject(void *);
     extern float getActiveTimeSeconds(void);
-    extern int fn_801F0008(void);
+    extern int getWheelObjectSize(void);
     extern int taggedMemAlloc(char *, int);
     extern char gStringPool[], lbl_803447CC[];
     resetUiCarObject(obj);
     *(float *)((u8 *)obj + 4) = getActiveTimeSeconds();
     *(s32 *)((u8 *)obj + 0xC) = 0;
     *(s32 *)((u8 *)obj + 8) = 0;
-    *(s32 *)((u8 *)obj + 0x20) = taggedMemAlloc(gStringPool, fn_801F0008());
-    *(s32 *)((u8 *)obj + 0x24) = taggedMemAlloc(lbl_803447CC, fn_801F0008());
+    *(s32 *)((u8 *)obj + 0x20) = taggedMemAlloc(gStringPool, getWheelObjectSize());
+    *(s32 *)((u8 *)obj + 0x24) = taggedMemAlloc(lbl_803447CC, getWheelObjectSize());
     return obj;
 }
 
