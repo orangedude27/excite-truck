@@ -295,7 +295,7 @@ extern void updateTriggerState(void *);
 /* Ball-body vtable method: `child` points 0x1EC into the owning object, so recover
  * the BallBody base and forward to updateTriggerState (other args pass through in r4/r5),
  * which advances the ball's state machine and plays a sound when triggered. */
-void fn_8017EB78(void *child) {
+void updateBallBodyTriggerThunk(void *child) {
     updateTriggerState((char *)child - 0x1EC);
 }
 
