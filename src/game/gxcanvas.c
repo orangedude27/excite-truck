@@ -104,10 +104,12 @@ s32 gxCanvasConvert565ToRGBA(s32 rgb565) {
 #pragma opt_common_subs on
 void fn_802C2CE8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     GxCanvas *c = (GxCanvas *)arg0;
-    s32 prod = arg1 * arg2;
+    s32 bpp;
+    u32 prod = arg1 * arg2;
     c->format = arg3;
     c->flags = 0x82;
-    c->pixels = taggedMemAlloc(&lbl_8055D000, prod * ((arg3 == 5) ? 4 : 2));
+    bpp = (arg3 == 5) ? 4 : 2;
+    c->pixels = taggedMemAlloc(&lbl_8055D000, prod * bpp);
     c->width = arg1;
     c->height = arg2;
     c->rowBytes = arg1 * ((arg3 == 5) ? 4 : 2);
@@ -461,28 +463,22 @@ void gxCanvasFillRectRGBA(s32 x0, s32 y0, s32 x1, s32 y1, u32 packedColor) {
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
 void gxCanvasFillRectRGBA4444(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
-    s32 low;
-    u32 hi;
-    u32 packed;
     u32 pixel;
+    u32 packed;
+    s32 low;
     s32 width, height, n;
-    u32 skip;
+    s32 skip;
     u16 *p;
     if (x1 == x0 || y1 == y0) return;
     if (!gxCanvasClipRect((void *)gxCurrentCanvas, &x0, &y0, &x1, &y1)) return;
-    {
-        s32 y1v;
-        low = (s32)((color * 8) & 0xF8) >> 4;
-        width = x1 - x0;
-        hi = __rlwinm(color, 29, 20, 23);
-        packed = __rlwimi(hi, color, 30, 24, 27);
-        pixel = low | packed;
-        y1v = y1;
-        height = y1v - y0;
-    }
+    low = (s32)((color * 8) & 0xF8) >> 4;
+    width = x1 - x0;
+    packed = __rlwinm(color, 29, 20, 23);
+    packed = __rlwimi(packed, color, 30, 24, 27);
+    pixel = low | packed;
+    height = y1 - y0;
     p = (u16 *)gxCanvasGetPixelAddr((void *)gxCurrentCanvas, x0, y0);
-    skip = (*(s32 *)((u8 *)gxCurrentCanvas + 0x10) - width * 2);
-    skip = (u32)((u8 *)(skip >> 31) + skip) & ~1;
+    skip = (((GxCanvas *)gxCurrentCanvas)->rowBytes - (width * 2)) / 2;
     do {
         n = width;
         do {
@@ -491,7 +487,7 @@ void gxCanvasFillRectRGBA4444(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
             ++p;
         } while (n > 0);
         --height;
-        p = (u16 *)((u8 *)p + skip);
+        p += skip;
     } while (height > 0);
 }
 
@@ -1017,7 +1013,7 @@ void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
       while (sp18 > 0);
       return;
     }
-    if (((s8) fmt) == 4)
+    else if (((s8) fmt) == 4)
     {
       do
       {
@@ -1031,8 +1027,8 @@ void fn_802C4108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
           a = ((s32) ((s >> 8) & 0xF0)) >> 4;
           ia = 15 - a;
           b = (u8) (((ia * ((d << 3) & 0xF8)) + (a * ((s << 4) & 0xF0))) / 15);
-          r = (u8) (((ia * ((d >> 8) & 0xF8)) + (a * ((s >> 4) & 0xF0))) / 15);
           g = (u8) (((ia * ((d >> 3) & 0xFC)) + (a * (s & 0xF0))) / 15);
+          r = (u8) (((ia * ((d >> 8) & 0xF8)) + (a * ((s >> 4) & 0xF0))) / 15);
           *dst = (((r & 0xF8) << 8) | ((g & 0xFC) << 3)) | ((b & 0xF8) >> 3);
           dst++;
         }
@@ -1543,9 +1539,8 @@ extern unsigned int strlen(const char *);
 /* Width in pixels the string would occupy in the fixed-width canvas font. */
 unsigned int gxCanvasStringWidth(const char *text) { return strlen(text) * CANVAS_CHAR_WIDTH; }
 
-/* The canvas font's character height/width. */
+/* Fixed character advance width (8 px) of the default canvas font; fontAscent returns it as a fallback when no font object is given. */
 int defaultCanvasCharWidth(void) {
-    /* Return the canvas font's fixed character width in pixels. */
     return CANVAS_CHAR_WIDTH;
 }
 
