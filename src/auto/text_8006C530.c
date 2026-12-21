@@ -4200,7 +4200,7 @@ void GKI_shutdown(void) {
 
 /* GKI OS-abstraction no-op stub, invoked once with argument 0 during Bluetooth
  * stack startup; this single-threaded build has no work to do here. */
-void gkiStartupNoop(s32 unused) {
+/* GKI_delay no-op stub; this build does not really sleep, so callers' startup poll loops just spin. */ void gkiStartupNoop(s32 timeout) {
 }
 
 /* GkiSchedLock: no-op scheduler-lock stub.  This build pins all Bluetooth work
