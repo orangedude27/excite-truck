@@ -352,7 +352,8 @@ const char* __AXGetStudio_80129164(void) {
     return result;
 }
 
-/* Return this memory descriptor's word-2 count field (offset 0x8), the "used" side of the capacity/used pair in arenaFreeSpace. */
+/* Return an arena descriptor's used byte count: word 2 (offset 0x8), the used
+ * side of the used/capacity pair that arenaFreeSpace subtracts. */
 s32 getArenaUsedSize(void *descriptor) { return ((s32 *)descriptor)[2]; }
 
 /* Difference of this descriptor's two 32-bit count fields (word 3 minus word 2), e.g. capacity minus used. */
