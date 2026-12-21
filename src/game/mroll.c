@@ -464,7 +464,7 @@ typedef struct MRollRecordOption {
    and destroyed by MRollCarIcon_deletingDestructor.  Like MRollRecordOption it sits behind the
    0xC-byte non-virtual base, so its own vtable is at +0xC and the secondary
    base subobject's at +0x10 (both inside the class's vtable sMRollCarIconVtable;
-   fn_80243470 is that secondary's deleting destructor). */
+   MRollCarIcon_deletingDestructorThunk is that secondary's deleting destructor). */
 typedef struct MRollCarIcon {
     u8 base[0xC];          /* +0x00: shared non-virtual base (u8 flag, s32 id = -1, u8 active) */
     void *vtable;          /* +0x0C: sMRollCarIconVtable */
