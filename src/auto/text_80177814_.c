@@ -966,7 +966,7 @@ void *__AXGetStudio_80178C90(void) {
 extern void *gSessionOwner;
 /* Return the session/scene Owner singleton pointer held in gSessionOwner
  * (destroyed during global teardown). */
-void* getSessionOwner(void) {
+/* Returns the session/scene Owner singleton pointer (gSessionOwner), destroyed during global teardown. */ void* getSessionOwner(void) {
     return gSessionOwner;
 }
 
