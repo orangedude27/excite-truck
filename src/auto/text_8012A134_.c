@@ -3,9 +3,11 @@
 
 extern char lbl_8055DFE0[4];
 extern void fn_8000D838(void *record);
-/* Tail-call the static-destructor registrar to register the record at lbl_8055DFE0. */
+/* .ctors thunk: chain this module's static-destructor record onto the global list so it runs at program exit. */
 void chainModuleStaticDtor(void) {
-    fn_8000D838(lbl_8055DFE0);
+#define sDtorRecord lbl_8055DFE0
+    fn_8000D838(sDtorRecord);
+#undef sDtorRecord
 }
 
 #pragma force_active on
