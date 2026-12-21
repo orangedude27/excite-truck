@@ -3163,7 +3163,7 @@ extern "C" void timedUiGroupSlot44Stub(void) {
  * and shows it again once its 1.5 s timer expires (slot 0x1C tickTimedUiGroup /
  * tickTimedUiGroupCopy), while slot 0x58 reports whether it is still running.  None of
  * the three vtables overrides this slot, so the default does nothing. */
-extern "C" void timedUiGroupDefaultSlot48(void *controller) {
+/* Default no-op for vtable slot 0x48 of the timed UI-group controller; none of its vtables overrides this slot. */ extern "C" void timedUiGroupDefaultSlot48(void *self) {
 
 }
 
