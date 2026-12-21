@@ -77,7 +77,7 @@ void getGripNameForSetting(void *gripSetting) {
 }
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook. */
-void fn_80249584(void) {}
+void noopStub80249584(void) {}
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook. */
 /* Do-nothing default/virtual hook; compiles to a bare return. */ void noOpDefaultHook(void) {}
