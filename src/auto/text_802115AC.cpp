@@ -276,7 +276,7 @@ extern "C" s32 requestFade(s32);
 
 /* Tail-call forwarder to getWidgetControlValue: reads a value out of gWidgetControlTable
  * (lbl_80490528) by column and row. */
-extern "C" s32 getWidgetControlValueThunk(s32 column, s32 row) {
+/* Tail-call forwarder reading a widget control value by column and row from gWidgetControlTable. */ extern "C" s32 getWidgetControlValueThunk(s32 column, s32 row) {
     return getWidgetControlValue(column, row);
 }
 
