@@ -189,7 +189,7 @@ extern float lbl_80499980[8];
 extern float lbl_80563C6C;
 extern float lbl_80563C20;
 typedef struct { int w[12]; } W12_802693F4;
-void fn_802693F4(char *p, unsigned char *flag, int arg);
+void updateCameraPerFrame(char *p, unsigned char *flag, int arg);
 extern void NoiseWalk_Reset(void*);
 extern float lbl_80563C24;
 extern float lbl_80563C44;
@@ -1225,7 +1225,7 @@ void fn_802678E8(void *arg0, int arg1)
   }
   if (entity)
   {
-    ((void (*)(void *, void *, int)) fn_802693F4)(p, &frame.flag, arg1);
+    ((void (*)(void *, void *, int)) updateCameraPerFrame)(p, &frame.flag, arg1);
     flags = ((int (*)(int)) fn_80267EE0)(*((int *) (p + 0x10)));
     if (*((unsigned char *) ((*((char **) (p + 0x140))) + 0x260c)))
     {
@@ -1378,7 +1378,7 @@ void fn_80267EE0(void) {
 #pragma push
 #pragma processor 750
 /* Replay spin, run every frame on a chase/replay camera while sSpinActive is
- * set (fn_802693F4 calls it).  Over SPIN_DURATION seconds the camera turns a
+ * set (updateCameraPerFrame calls it).  Over SPIN_DURATION seconds the camera turns a
  * full DEG_FULL_TURN about its own up axis; to keep the turn from sweeping
  * through what it is looking at, it first steps out along its view axis by the
  * distance to the subject (xform0C0) and steps back by the same amount after
@@ -1492,7 +1492,7 @@ extern void PSVECCrossProduct(void *, void *, void *);
             (out)[2] = (m)[5] * (v)[1] + (m)[2] * (v)[0] + (m)[8] * (v)[2]; \
         }                                                                   \
     } while (0)
-/* Camera mode 18 (fn_802693F4 case 18): rebuild the camera's transform from the
+/* Camera mode 18 (updateCameraPerFrame case 18): rebuild the camera's transform from the
  * global track matrix.  When the camera was just (re)set (reset flag), the track
  * matrix starts over as identity.  The camera position becomes the track
  * translation carried through the local xform0C0, its basis the product of the
@@ -2083,7 +2083,7 @@ extern void Abend_Panic(char *, ...);
 extern int isCrowdCheerCameraMode(int);
 extern float lbl_80563CBC, lbl_80563CA0, lbl_80563CC0, lbl_80563CC4, lbl_80563CC8, lbl_80563CCC, lbl_80563CD0, lbl_80563CD4, lbl_80563CD8, lbl_80563CDC, lbl_80563CE0, lbl_80563CE4, lbl_80563CE8, lbl_80563CEC, lbl_80563CF0, lbl_8055C4B0, lbl_80563CA4;
 #pragma scheduling invalid_target
-void fn_802693F4(char *p, unsigned char *flag, int arg)
+void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
 {
   char *ent = *((char **) (p + 0x140));
   float v[3];
@@ -2686,10 +2686,10 @@ extern float lbl_80563C6C;
 extern float lbl_80499980[8];
 extern float lbl_80563C20;
 /* Tail-call thunk: forwards the caller's arguments (camera record, one-shot
- * reset flag, camera index) unchanged to fn_802693F4, the per-frame camera
+ * reset flag, camera index) unchanged to updateCameraPerFrame, the per-frame camera
  * transform update and mode dispatcher. */
 void fn_8026A51C(void) {
-    ((void (*)(void))fn_802693F4)();
+    ((void (*)(void))updateCameraPerFrame)();
 }
 
 /* Read back one camera slot's countdown timer, bounds-checked; 0.0f when out of range. */
