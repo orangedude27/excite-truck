@@ -21,7 +21,7 @@ void createCarelmgr(void) {
     }
 }
 /* Tail-call trampoline into fillCarEntry. */
-void fillCarEntryThunk(void) {
+/* Tail-call trampoline into fillCarEntry. */ void fillCarEntryThunk(void) {
     fillCarEntry();
 }
 
