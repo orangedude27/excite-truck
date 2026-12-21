@@ -81,7 +81,7 @@ void drawShadowVolumes(void) {
 }
 #pragma pop
 /* Intentionally empty no-op; placeholder hook in the static-shadow lifecycle sequence. */
-void fn_80297980(void) {
+void noopStaticShadowInit(void) {
 }
 
 /* Empty no-op hook called by the per-frame shutdown pass (resetFrameSubsystems);

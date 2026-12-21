@@ -394,7 +394,7 @@ void startupGameSubsystems(void) {
     updateTerrainTrailHandlers();
     updateEffectSystems();
     updateSkidSystem();
-    fn_80297980();
+    noopStaticShadowInit();
     noopSubsystemInitHook();
     WaterPool_StepAll();
     updateEffectRecords();
