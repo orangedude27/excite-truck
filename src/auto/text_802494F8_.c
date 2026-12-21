@@ -1583,8 +1583,8 @@ s32 configField64Offset(s32 base) { return base + 0x64; }
 }
 
 /* Return the address of the embedded field at offset 0x4C of base. */
-s32 getSoundArchivePtr(s32 base) {
-    return base + 0x4C;
+/* Returns a pointer to the sound-search object's embedded sound archive (the +0x4C member torn down by destroySoundArchiveSelector). */ s32 getSoundArchivePtr(s32 searchResult) {
+    return searchResult + 0x4C;
 }
 
 /* Return the address of the embedded field at offset 0x98 of base. */
