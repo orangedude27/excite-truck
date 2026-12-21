@@ -1490,7 +1490,7 @@ extern "C" s32 fn_800ECFE8(void *obj) {
 /* MemoryFileStream::IsReady -- slot 0x50 of the nw4r::snd::MemorySoundArchive::
  * MemoryFileStream vtable. A memory-backed stream is ready as soon as OpenStream
  * fills it in, so this always reports true. */
-extern "C" u32 memoryFileStreamIsReady(void) { return 1; }
+/* nw4r::snd MemoryFileStream IsReady (vtable slot 0x50); memory-backed streams are always ready. */ extern "C" u32 memoryFileStreamIsReady(void) { return 1; }
 
 /* CodeWarrior deleting-dtor helper for nw4hbm snd: frees the element through MemFreeRing (id 3) when the delete flag is set, then returns it. */ extern "C" s32 deleteSoundElement(s32 element, s32 flag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
