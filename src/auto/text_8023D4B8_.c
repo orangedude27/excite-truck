@@ -157,7 +157,7 @@ extern char gControlOptions[0x400];
 extern long gSavedStackHeadCount;
 extern long gSavedStackHeads[];
 /* Set the currently selected control scheme (0..3), stored in gControlScheme. */
-void setControlScheme(long scheme) {
+/* Set the currently selected control scheme (0..3) in gControlScheme. */ void setControlScheme(long scheme) {
     gControlScheme = (void *)scheme;
 }
 
