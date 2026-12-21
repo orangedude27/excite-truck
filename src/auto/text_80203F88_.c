@@ -108,7 +108,7 @@ int fn_80204024(void) {
     return 0;
 }
 
-int fn_8020402C(void) {
+int isObjectSetupActive(void) {
     /* Another of this unit's trivial virtual-method stubs: always answers 0/false.
      * The world-setup path calls it as a "setup already active" guard (it never is). */
     return 0;
@@ -116,8 +116,8 @@ int fn_8020402C(void) {
 
 /* Empty entry point of the terrain/solid (SolBuilder/StaticGOB) module -- the unit
  * that owns the stage init/shutdown hooks fn_8020401C/shutdownTerrainSolids, the "setup
- * already active" guard fn_8020402C and the screen-ray ground probe fn_80204054.
- * Unlike its neighbours fn_8020401C/shutdownTerrainSolids/fn_8020402C, which the world setup
+ * already active" guard isObjectSetupActive and the screen-ray ground probe fn_80204054.
+ * Unlike its neighbours fn_8020401C/shutdownTerrainSolids/isObjectSetupActive, which the world setup
  * calls, nothing in the game calls this one or takes its address, so it is one of
  * the module's defaults that is linked in but never reached. */
 void fn_80204034(void) {
