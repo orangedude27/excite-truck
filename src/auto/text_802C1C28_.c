@@ -122,7 +122,7 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
 }
 #pragma cplusplus off
 #pragma pop
-void fn_802C1F80(int allocation) {
+void noOpFinalizer1F80(int allocation) {
     /* No-op finalizer: receives an allocation header (userData - 4) but does nothing. */
 }
 
@@ -201,8 +201,8 @@ extern "C" void addDropModelToTreeClass(int unused, void *arg1) {
 #pragma cplusplus off
 #pragma pop
 
-/* Release-callback thunk: rewinds userData to its enclosing allocation header (userData - 4) and tail-calls the no-op finalizer fn_802C1F80. */
-void releaseNoOpFinalizerThunk(int userData) { fn_802C1F80(userData - 4); }
+/* Release-callback thunk: rewinds userData to its enclosing allocation header (userData - 4) and tail-calls the no-op finalizer noOpFinalizer1F80. */
+void releaseNoOpFinalizerThunk(int userData) { noOpFinalizer1F80(userData - 4); }
 
 /* Release-callback wrapper: forward to the no-op finalizer noOpFinalizer1F84 with the pointer backed up to its enclosing allocation header (userData - 4). */
 /* Release-callback thunk: pass the pointer backed up to its 4-byte allocation header (userData - 4) to the no-op finalizer noOpFinalizer1F84. */ void noOpFinalizerThunk205C(int userData) { noOpFinalizer1F84(userData - 4); }
