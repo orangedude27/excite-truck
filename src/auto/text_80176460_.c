@@ -14,7 +14,7 @@ extern void MemStreamPtr_rewind(void);
 extern void invalidateWeatherParameters(void);
 extern void resetTerrainWeightsAlias(void);
 extern void initDriverSystem(void);
-extern void fn_801AE5A8(void);
+extern void noopPhysicsInitHook(void);
 extern void registerWorldEventDebugDrawHandler(void);
 extern void resetEntryRegistry(void);
 extern void notifyAllPhysicsListeners(void);
@@ -226,7 +226,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   sPhysicsDebugStream = MemStreamPtr_create();
   MemStreamPtr_rewind();
   initDriverSystem();
-  fn_801AE5A8();
+  noopPhysicsInitHook();
   registerWorldEventDebugDrawHandler();
   resetEntryRegistry();
   notifyAllPhysicsListeners();
