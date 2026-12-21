@@ -7,7 +7,7 @@ extern char gRegisteredDtorRecord[4];
 void fn_8000D838(void *arg0);
 
 void registerStaticDtorObject(void) {
-    // Static constructor listed in .ctors$00: register the destructor record gRegisteredDtorRecord.
+    // .ctors$00 entry: add this unit's tagged destructor record to the runtime's static-destructor chain.
     fn_8000D838(gRegisteredDtorRecord);
 }
 
