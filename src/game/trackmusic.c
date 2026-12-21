@@ -194,7 +194,7 @@ void TrackMusic_onIdentityEvent(long contextIndex, long event) {
 /* Track-music wrapper for the dash getter getTrackMusicSongCount: the number of songs the
  * dash found on the disc.  The tail branch leaves that count in r3, which is
  * what the callers test; hasTrackMusicSongs is the same check reduced to a 0/1 flag. */
-long fn_8020F6F8(void) {
+long trackMusicSongsOnDisc(void) {
     return getTrackMusicSongCount();
 }
  
@@ -1182,7 +1182,7 @@ extern "C" void fn_8021095C(void) {
             if (sel) h1.f18 = color;
             drawEntryText(&h1);
         }
-        if (fn_8020F6F8() > 0) {
+        if (trackMusicSongsOnDisc() > 0) {
             w = layout->entry(base + 0xF8);
             if (w != 0) {
                 sel = (gTrackMusicSelection == -1 && (unsigned char)lbl_8055EEED == 0) ? 1 : 0;
