@@ -23,7 +23,7 @@ extern char gEBStrings[];
 extern s32 *gEBSceneContext;
 extern s32 gParamModelHandle;
 extern s32 gSoundModelHandle;
-extern f32 lbl_8055EBA4;
+extern f32 gEBDefaultScale;
 extern f32 lbl_80562E6C;
 extern void *getResourceData(s32, u32 *, void *, void *, u8 *);
 extern s32 isResourceRegistered(void *);
@@ -590,7 +590,7 @@ extern "C" void initCachedSubsystems(void) {
     s32 handle;
 
 #define gEBContext gEBSceneContext
-#define gEBDefaultValue lbl_8055EBA4
+#define gEBDefaultValue gEBDefaultScale
 #define gParamHandle gParamModelHandle
 #define gSoundHandle gSoundModelHandle
 
@@ -873,7 +873,7 @@ extern double __fabs(double);
 /* Draw the active weather layer while EB effects are enabled: hide the UI markers, draw the scaled view-space model and the yawed, fade-tinted model; run the sun/light fallback when disabled. */ extern "C" void drawWeatherLayer(void) {
     /* Draw the active weather layer while the EB effect is enabled: hide the two
      * UI markers, draw model gParamModelHandle with the view matrix scaled by
-     * (1 - lbl_8055EBA4), then draw model gSoundModelHandle yawed by the entry's +0xE0
+     * (1 - gEBDefaultScale), then draw model gSoundModelHandle yawed by the entry's +0xE0
      * angle and tinted/brightened by its +0xD8 fade. If disabled, run the fallback sunLightTickFallback. */
     struct Locals {
         f32 rotMtx[9];           /* yaw-rotation matrix for gSoundModelHandle */
@@ -888,7 +888,7 @@ extern double __fabs(double);
         ((EBF00Widget *)gEBCachedValues[3])->setVisible(0);
         if (gParamModelHandle != -1) {
             DrawList_copyCurrentMatrix(l.modelMtx);
-            scale = scaleOne - lbl_8055EBA4;
+            scale = scaleOne - gEBDefaultScale;
             l.modelMtx[9] = l.modelMtx[9] * scale;
             l.modelMtx[10] = l.modelMtx[10] * scale;
             l.modelMtx[11] = l.modelMtx[11] * scale;
@@ -940,9 +940,9 @@ extern double __fabs(double);
 }
 #pragma cplusplus reset
 #pragma pop
-extern f32 lbl_8055EBA4;
+extern f32 gEBDefaultScale;
 extern f32 getEBScaleFactor(void);
-#define gEBDefaultValue lbl_8055EBA4
+#define gEBDefaultValue gEBDefaultScale
 /* Returns the EB ("Simple Model") scale parameter (default 0.5, overridable from the loaded resource archive). */ f32 getEBScaleFactor(void) {
     return gEBDefaultValue;
 }
