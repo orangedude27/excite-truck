@@ -1101,7 +1101,7 @@ void setParticleFrameTimeAndAllowAddsThunk(float time) { setParticleFrameTimeAnd
 
 /* End a particle/effect update pass: advance every effect in the primary list
  * by the frame time and disallow further adds (delegates to endParticleUpdatePass). */
-void fn_802AB9E4(void) { endParticleUpdatePass(); }
+void endParticleUpdatePassAlias(void) { endParticleUpdatePass(); }
 
 extern void initEffectsSystem(void);
 extern void *operatorNew(int, const char *);
