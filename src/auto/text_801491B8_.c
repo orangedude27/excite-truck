@@ -3586,7 +3586,7 @@ void fn_80150BDC(void *arg0) {
 }
 #pragma cplusplus reset
 /* No-op handler in this message-dispatch group (reached through the handler table): does nothing. */
-void fn_80151688(void) {
+void noopMessageHandlerStub(void) {
 
 }
 
