@@ -290,7 +290,7 @@ extern int isResourceRegistered(void *);
 extern void *constructNewArray(void *, void *, void *, int, int);
 extern char *strncpy(char *, const char *, unsigned int);
 extern char lbl_80349348[], lbl_80349354[];
-extern void fn_80296D24(void);
+extern void flipBookFrameCtor(void);
 #pragma use_lmw_stmw off
 /* Destroy a FlipBook: release each frame's texture ref (frame +0x18, -1/-2 mean unused), free the 0x30-byte frame array at book+0x24, then free the book. */ void destroyFlipBook(void *book) {
     int frameOffset;
@@ -469,7 +469,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
             if (frameCount != 0) {
                 valid = 1;
                 book = operatorNew(0x30, lbl_80349348);
-                *(void **)((char *)book + 0x24) = constructNewArray(operatorNewArray(frameCount * 0x30 + 0x10, lbl_80349354, frameCount * 0x30), (void *)fn_80296D24, 0, 0x30, frameCount);
+                *(void **)((char *)book + 0x24) = constructNewArray(operatorNewArray(frameCount * 0x30 + 0x10, lbl_80349354, frameCount * 0x30), (void *)flipBookFrameCtor, 0, 0x30, frameCount);
                 *(int *)((char *)book + 0x2C) = frameCount;
                 *(int *)((char *)book + 0x28) = 0;
                 if (config != 0) {
@@ -510,7 +510,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
 /* No-op element constructor for the 0x30-byte open-entry records that
  * constructNewArray allocates at result+0x24 in FlipBook_create; the records are filled
  * in afterwards by fn_802964EC, so each element needs no setup here. */
-void fn_80296D24(void) {}
+void flipBookFrameCtor(void) {}
 
 /* FlipBook_release: drop one reference to a FlipBook by tail-calling the
  * refcount-decrement/destroy routine FlipBook_unref with the object still in r3. */
