@@ -1271,7 +1271,7 @@ void fn_801C56AC(void)
 #pragma pop
 /* Returns the debug-mode-enabled flag stored in sDebugModeEnabled: nonzero while the
  * debug overlay/input mode (toggled via initDebugActionTimeline) is active. */
-s32 isDebugModeEnabled(void) {
+/* Report the debug-mode flag in sDebugModeEnabled (nonzero while debug overlay/input mode is active). */ s32 isDebugModeEnabled(void) {
     return (u8)sDebugModeEnabled;
 }
 
