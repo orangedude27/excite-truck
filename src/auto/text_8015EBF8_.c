@@ -1100,7 +1100,7 @@ int absInt(int value) {
 }
 
 /* No-op stub. */
-void sharedNoopStub(void) {
+/* Empty no-op placeholder called with pointer args from several units; does nothing. */ void sharedNoopStub(void) {
 }
 
 s32 field3CAddr(s32 object) {
