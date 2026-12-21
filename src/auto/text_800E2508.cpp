@@ -1398,7 +1398,7 @@ extern "C" nw4hbm::lyt::Material* GetFrameMaterial__Q36nw4hbm3lyt6WindowCFUl(con
     ((VTable23*)self)->dispatch();
 }
 
-extern "C" unsigned int* fn_800E2518(void) {
+extern "C" unsigned int* getLytSharedObjectSentinel(void) {
     /* Return the address of the layout subsystem's shared singleton object. */
 #define sLytSharedObject lytSharedObjectSentinel
     extern unsigned int sLytSharedObject;

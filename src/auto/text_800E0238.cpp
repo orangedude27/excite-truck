@@ -1398,7 +1398,7 @@ extern "C" void callVirtualSlot23(void* self) {
     ((VTable23*)self)->dispatch();
 }
 
-extern "C" unsigned int* fn_800E2518(void) {
+extern "C" unsigned int* getLytSharedObjectSentinel(void) {
     /* Return the address of the layout subsystem's shared singleton object. */
 #define sLytSharedObject lytSharedObjectSentinel
     extern unsigned int sLytSharedObject;
