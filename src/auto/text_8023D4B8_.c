@@ -843,7 +843,7 @@ s32 controlBindingField20Ptr(s32 record) {
 }
 
 /* Wrapper: step the record's +0x10 counter up by one (with wraparound) via cycleControlBindingEntry. */
-void fn_8023E548(s32 record) {
+void advanceControlBinding(s32 record) {
     cycleControlBindingEntry(record, 1);
 }
 
