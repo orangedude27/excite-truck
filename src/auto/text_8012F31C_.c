@@ -79,7 +79,7 @@ void MemStreamPtr_seek(MemStreamPtr *cursor, s32 pos) {
     cursor->pos = pos;
 }
 
-/* MemStreamPtr_Tell: return a cursor's current byte position. */
+/* MemStreamPtr_Tell: return the cursor's current byte position within its stream. */
 s32 MemStreamPtr_tell(MemStreamPtr *cursor) {
     return cursor->pos;
 }
