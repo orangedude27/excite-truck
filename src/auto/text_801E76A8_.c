@@ -106,7 +106,7 @@ void *deletePhysicsWorldThunk(void *world) {
 }
 
 /* Tail-call wrapper for GenericDrawList draw. */
-void fn_801E7894(void) {
+void drawGenericDrawListThunk(void) {
     drawGenericDrawList();
 }
 

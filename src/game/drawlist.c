@@ -259,7 +259,7 @@ extern void releaseCallbackSlot(int, void (*)(void));
 extern void mrModelEnd(void);
 extern int sDrawlistCallbackId;
 extern int blendVertexOrientation(void *, int, int, float, float, float, float, float);
-extern int fn_801E7894(int);
+extern int drawGenericDrawListThunk(int);
 void DrawList_UnregisterCallbackAndShutdown(void) {
     /* Unregister the "mr" drawlist callback (fn_802C82C0) while the options table is active, invalidate its id, then shut down drawlists via mrModelEnd. */
     if (optionsTableAllocated() != 0) {
@@ -1487,7 +1487,7 @@ int blendVertexOrientation(void *wrapper, int id, int emit, float qx, float qy, 
  * the view volume (tolerance at +0x10). */
 /* Submit the object's draw handle at +0 only when its position at +4 is inside the view volume (tolerance at +0x10). */ void drawIfVisible(void *object) {
     if (((int (*)(int, float))isPointInViewVolumeNoStatus)((int)((char *)object + 4), *(float *)((char *)object + 0x10)) != 0) {
-        fn_801E7894(*(int *)object);
+        drawGenericDrawListThunk(*(int *)object);
     }
 }
 
