@@ -454,7 +454,7 @@ extern int emitterCache[];
 }
 
 extern void emitFixedRotationEffectEntry(void *, int, float *, float);
-void fn_8028E58C(void *emitter, int posA, float *basePos, float angle) {
+void emitFixedRotationEffectThunk(void *emitter, int posA, float *basePos, float angle) {
     /* Forward to the effect emitter (emitFixedRotationEffectEntry). */
     emitFixedRotationEffectEntry(emitter, posA, basePos, angle);
 }

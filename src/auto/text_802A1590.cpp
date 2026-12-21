@@ -805,7 +805,7 @@ extern "C" float lbl_80564764;
 extern "C" float lbl_80564768;
 extern "C" float lbl_8056476C;
 extern "C" float lbl_80564770;
-extern "C" void fn_8028E58C(void*, void*, void*, f32);
+extern "C" void emitFixedRotationEffectThunk(void*, void*, void*, f32);
 extern "C" void spawnTrailParticle(void*, void*, void*, f32);
 #pragma push
 #pragma processor 750
@@ -851,9 +851,9 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
             f31 = lbl_80564740 + r * lbl_80564738;
 
             if (*(f32*)((char*)arg1 + 8) < lbl_8056476C) {
-                fn_8028E58C((void*)*(s32*)((char*)arg0 + 4), (void*)vec, (void*)(base + 0x34), f31);
+                emitFixedRotationEffectThunk((void*)*(s32*)((char*)arg0 + 4), (void*)vec, (void*)(base + 0x34), f31);
                 if (flag != 0) {
-                    fn_8028E58C((void*)*(s32*)((char*)arg0 + 8), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
+                    emitFixedRotationEffectThunk((void*)*(s32*)((char*)arg0 + 8), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
                 }
             }
         }
