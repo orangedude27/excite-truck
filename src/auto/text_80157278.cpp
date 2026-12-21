@@ -531,7 +531,7 @@ extern "C" s32 sBonusCategoryNames[];
 #pragma scheduling on
 struct VObj;
 extern "C" void loadBonusStuntTable(VObj*);
-extern "C" s32 fn_80157558(void*);
+extern "C" s32 getTrackerArrayCount(void*);
 extern "C" s32 trackerArrayElementAddr(s32*, s32);
 extern "C" void* RingTracker_create(void*, s32, s32);
 extern "C" void* CrashTracker_create(void*, s32, s32);
@@ -626,7 +626,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         ringTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&ringTracker);
         s32 index = 0;
-        while (index < fn_80157558(group + 4)) {
+        while (index < getTrackerArrayCount(group + 4)) {
             loadBonusStuntTable(*(VObj**)(u32)trackerArrayElementAddr((s32*)(group + 4), index));  /* its stunt table */
             index++;
         }
@@ -648,7 +648,7 @@ struct TrackerArray {
 };
 
 /* Get the element count stored at +4 in an array holder. */
-extern "C" s32 fn_80157558(void* arrayHolder) {
+extern "C" s32 getTrackerArrayCount(void* arrayHolder) {
     return ((TrackerArray*)arrayHolder)->count;
 }
 
