@@ -681,7 +681,7 @@ int getField5A4(void *object) { return *(int *)((char *)object + 0x5A4); }
 
 /* Returns the shared game clock (seconds since start), used to timestamp
    scene-state records such as the one stamped at +0x218 by the caller. */
-float getGameClockSeconds(void) {
+/* Returns the current game time in seconds (sCurrentGameTime). */ float getGameClockSeconds(void) {
     extern float sCurrentGameTime; /* current game time */
     return sCurrentGameTime;
 }
