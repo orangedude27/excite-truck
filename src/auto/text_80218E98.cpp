@@ -1000,7 +1000,7 @@ extern "C" void UiGroup_FocusPreviousWidget(s32);
 #pragma dont_inline on
 // Tab navigation: hand the menu-group pointer held by this widget at +0x2C to
 // the group's selectable-widget focus search.
-extern "C" void focusPreviousWidget(void* widget) {
+/* Shift-Tab handler: hand the widget's menu-group pointer (+0x2C) to the group's previous-selectable-widget focus search. */ extern "C" void focusPreviousWidget(void* widget) {
     UiGroup_FocusPreviousWidget(*(s32*)((u8*)widget + 0x2C));
 }
 #pragma dont_inline reset
