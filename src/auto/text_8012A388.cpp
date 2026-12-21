@@ -813,7 +813,7 @@ extern "C" void resourceLoadFailHook(void) {
 
 /* No-op resource-load success hook: invoked when a resource node is resolved
  * (paired with the failure hook resourceLoadFailHook); does nothing. */
-extern "C" void resourceLoadSuccessHook(void) {
+/* No-op resource-load success hook invoked when a resource node is resolved (paired with resourceLoadFailHook); does nothing. */ extern "C" void resourceLoadSuccessHook(void) {
 
 }
 
