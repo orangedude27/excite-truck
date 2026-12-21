@@ -40,7 +40,7 @@ extern void destroyWaterSplashEmitter(void);
 extern void destroyShallowWaterAreas(void);
 extern void destroyWaterPools(void);
 extern void releaseWaterModelHandle(void);
-extern void fn_8029C3EC(void);
+extern void noopWaterTeardownHook(void);
 extern void *destroyWaterPool(void *, int);
 extern int waterSplashEmitter;
 extern int numWaterPools;
@@ -84,13 +84,13 @@ extern int isPointInViewVolumeNoStatus(void *);
 /* Subsystem teardown step during game shutdown: release the cached water effect
  * (destroyWaterSplashEmitter), the texture-pattern animation pointers (destroyShallowWaterAreas), the 3D
  * water pools (destroyWaterPools), then the remaining resource (releaseWaterModelHandle).
- * fn_8029C3EC is an empty placeholder. */
+ * noopWaterTeardownHook is an empty placeholder. */
 /* Water subsystem teardown during game shutdown: free the splash emitter, shallow-water texture-pattern objects, 3D water pools, then the remaining water model resource. */ void destroyWaterSubsystems(void) {
     destroyWaterSplashEmitter();
     destroyShallowWaterAreas();
     destroyWaterPools();
     releaseWaterModelHandle();
-    fn_8029C3EC();
+    noopWaterTeardownHook();
 }
 
 #pragma push
@@ -163,7 +163,7 @@ extern int isPointInViewVolumeNoStatus(void *);
 #pragma pop
 /* Empty teardown placeholder: called last by the game-shutdown routine
  * destroyWaterSubsystems after the remaining effects resources are released; does nothing. */
-void fn_8029C3EC(void) {
+void noopWaterTeardownHook(void) {
 }
 
 extern void noopEffectCleanupHook();
