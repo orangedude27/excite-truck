@@ -1068,9 +1068,9 @@ void voiceSndSetPan(VoiceSnd *snd, f32 pan) {
     snd->pan = pan;
 }
 
-/* Set the surround-pan field (offset 0x28, the rear balance used in surround mode) of a VoiceSnd. */
-void voiceSndSetSurroundPan(void *snd, f32 surroundPan) {
-    *(f32 *)((signed char *)snd + 0x28) = surroundPan;
+/* Set the surround-pan field (VoiceSnd+0x28), the rear balance used in surround mode only. */
+void voiceSndSetSurroundPan(VoiceSnd *snd, f32 surroundPan) {
+    snd->surroundPan = surroundPan;
 }
 
 /* Store the unused effect float at +0x2C of a VoiceSnd (its voice setter does nothing in this build). */
