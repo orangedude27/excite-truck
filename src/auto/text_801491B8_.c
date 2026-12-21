@@ -2076,7 +2076,7 @@ extern f32 getDifficultySettingFloat(void *);
 extern void *createSoundObject(void *, s32);
 extern void *getTrackRootObject(void);
 extern void initPickupManager(void);
-extern void fn_801777CC(void *);
+extern void registerPhysicsStateListenerThunk(void *);
 extern void addToDispatchList(void *);
 extern void addToSecondDispatchList(void *);
 extern void fn_80167834(void);
@@ -2158,7 +2158,7 @@ extern "C" void *createBetamaster(void) {
         lbl_8055E248 = createSaveObject(strings + 0x478);
         obj[0x9E0] = 0;
         *(s32 *)(obj + 0xFE4) = 0;
-        if (obj != 0) fn_801777CC(obj + 4);
+        if (obj != 0) registerPhysicsStateListenerThunk(obj + 4);
         if (obj) addToDispatchList(obj + 8);
         if (obj != 0) addToSecondDispatchList(obj + 0xC);
         *(void * *)(obj + 0x444) = createSoundObject(strings + 0x488, 1);
@@ -2667,7 +2667,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
         if (object) { if (object) object->destroy(1); }
         object = *(Cleanup8014E9C4 **)(master+0x448);
         if (object) { if (object) object->destroy(1); }
-        /* the three sub-objects fn_801777CC / addToDispatchList / addToSecondDispatchList built */
+        /* the three sub-objects registerPhysicsStateListenerThunk / addToDispatchList / addToSecondDispatchList built */
         subObject = master; if (master) subObject = master+12; removeFromSecondDispatchList(subObject);
         subObject = master; if (master) subObject = master+8; removeFromDispatchList(subObject);
         subObject = master; if (master) subObject = master+4; unregisterPhysicsListener(subObject);

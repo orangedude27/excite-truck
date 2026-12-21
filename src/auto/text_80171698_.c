@@ -13,14 +13,14 @@ extern char lbl_80330ED8[];
 #pragma cplusplus on
 extern "C" void *operatorNew(int, void *);
 extern "C" void loadZoneEffectTextures(void *);
-extern "C" void fn_801777CC(void *);
+extern "C" void registerPhysicsStateListenerThunk(void *);
 extern "C" char lbl_80330EC8[];
 extern "C" char lbl_80330ED8[];
 void *fn_80171698(void) {
 #pragma scheduling invalid_target
     extern void *operatorNew(int, void *);
     extern void loadZoneEffectTextures(void *);
-    extern void fn_801777CC(void *);
+    extern void registerPhysicsStateListenerThunk(void *);
     extern char lbl_80330EC8[];
     extern char lbl_80330ED8[];
     struct Object {
@@ -83,7 +83,7 @@ void *fn_80171698(void) {
         void *p = (void *)obj;
         if (obj != 0)
             p = (char *)obj + 4;
-        fn_801777CC(p);
+        registerPhysicsStateListenerThunk(p);
     }
     return (void *)obj;
 }

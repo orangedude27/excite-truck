@@ -1093,7 +1093,7 @@ void shutdownPhysicsListeners(void) {
 }
 
 /* Register a physics state listener. */
-void fn_801777CC(u32 listener) {
+void registerPhysicsStateListenerThunk(u32 listener) {
     registerPhysicsStateListener(listener);
 }
 

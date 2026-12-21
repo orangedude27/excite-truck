@@ -175,7 +175,7 @@ extern void *constructBoostAreaList(void *);
 extern void fn_801E0890(void *);
 extern void initBoostSlot(void *);
 extern s32 RegisterTextureByName(void *, s32);
-extern void fn_801777CC(void *);
+extern void registerPhysicsStateListenerThunk(void *);
 extern u8 lbl_80339780[];
 extern u8 lbl_80339818[];
 typedef struct Vec2_801E0890 {
@@ -311,7 +311,7 @@ void constructBoostMan(void) {
                 *(s32 *)((u8 *)base + 0x6C) = value;
                 initBoostSlot(row);
             }
-            fn_801777CC(obj);
+            registerPhysicsStateListenerThunk(obj);
         }
         boostMan = obj;
     }
