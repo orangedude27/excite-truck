@@ -142,9 +142,9 @@ void fn_801D90E8(s32 userData) {
 }
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8): back the
- * handed +0x4 pointer up to the group's start before calling.  fn_801D8938 is
+ * handed +0x4 pointer up to the group's start before calling.  noopActionGroupOp is
  * one of the operations the game left empty (its body is a single blr). */
-void fn_801D9108(s32 userData) { fn_801D8938(userData - 4); }
+void fn_801D9108(s32 userData) { noopActionGroupOp(userData - 4); }
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8): back the
  * handed +0x4 pointer up to the group's start before calling removeSurfaceChangeAseTarget,
