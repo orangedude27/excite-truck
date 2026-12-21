@@ -346,7 +346,7 @@ void fn_802A9574(void)
   *((volatile f32 *) (p + 7)) = f;
 }
 /* Tail-call alias: forwards the (pos, dir) pair straight to fn_802A9090. */
-void zoneLiteOrientationUpdateThunk(f32 *pos, f32 *dir) {
+/* Tail-call thunk to fn_802A9090: updates the ZoneLite display orientation from a (pos, dir) pair projected onto the terrain. */ void zoneLiteOrientationUpdateThunk(f32 *pos, f32 *dir) {
     fn_802A9090(pos, dir);
 }
 
