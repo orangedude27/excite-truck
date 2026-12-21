@@ -61,7 +61,7 @@ void fn_80204008(void) {
  * when that notification has no effect in this build: forwardStageObjectNotification forwards
  * straight here, and forwardNotifyToSink calls it through a three-argument function
  * pointer with the global resource manager in place of the sender. */
-void ignoreNotifySink(s32 code, s32 resourceGetter, s32 senderValue, void *sender) {
+/* Notification sink that ignores everything it is handed. */ void ignoreNotifySink(s32 code, s32 resourceGetter, s32 senderValue, void *sender) {
 
 }
 
