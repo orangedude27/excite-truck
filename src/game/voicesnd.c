@@ -726,7 +726,7 @@ extern void fn_802E5828(void); /* SPU voice layer, slot +0x44 of the device: emp
  * voice layer's routine at 0x802E5828 and dropping the device pointer.  That
  * routine is empty in this build too, and the "Null Mixer" device answers the
  * slot with an empty function of its own (nullMixerDeviceNoopSlot44). */
-void voiceMixerDeviceNoopSlot44(void) {
+/* Voice Mixer device vtable slot +0x44: forwards to the SPU voice-layer routine fn_802E5828, empty in this build, so it does nothing. */ void voiceMixerDeviceNoopSlot44(void) {
     fn_802E5828();
 }
 
