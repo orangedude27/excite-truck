@@ -679,7 +679,7 @@ extern "C" s32 soundArchiveReadSeqSoundInfo(void *archive) {
 }
 
 extern "C" s32 ReadStrmSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive13StrmSoundInfo(void *, u32, void *);
-extern "C" s32 fn_800F27FC(void *archive) {
+extern "C" s32 soundArchiveReadStrmSoundInfo(void *archive) {
     /* Read stream sound info through this archive's file reader. */
     typedef s32 (*ReadStrmSoundInfoThunk)(s32);
     return ((ReadStrmSoundInfoThunk)ReadStrmSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive13StrmSoundInfo)(*(s32*)((u8*)archive + 4));
@@ -1660,7 +1660,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
         }
         return result;
     case 2:
-        if (((s32 (*)(void *, u32, void *))fn_800F27FC)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.main.strmInfo) == 0) {
+        if (((s32 (*)(void *, u32, void *))soundArchiveReadStrmSoundInfo)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.main.strmInfo) == 0) {
             return 3;
         }
         stream = detail_OpenFileStream__Q36nw4hbm3snd12SoundArchiveCFUlPvi(*(void **)((u8 *)arg0 + 0x10), stack.local.soundInfo[0], stack.main.fileBuffer, 0x200);
