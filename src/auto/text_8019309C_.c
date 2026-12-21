@@ -424,8 +424,8 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
 }
 #pragma pop
 /* Tail-call wrapper for runDriverPendingAction. */
-void runDriverPendingActionThunk(void *object) {
-    runDriverPendingAction(object);
+/* Tail-call wrapper for runDriverPendingAction: runs the driver's pending virtual update, then clears its pending-action flag. */ void runDriverPendingActionThunk(void *driver) {
+    runDriverPendingAction(driver);
 }
 
 /* Callback entry: tail-calls initLateralDirectionScaleChecked with the "console"
