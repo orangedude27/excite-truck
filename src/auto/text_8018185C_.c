@@ -3004,10 +3004,11 @@ void setCarFloat2600(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2600) = valu
 void setCarFloat2604(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2604) = value; }
 
 extern f32 getDefaultOffsetX(void);
-/* Virtual getter called on a car object (which it ignores): this class stores no value for
-   this float parameter, so it returns the constant 0.0f (.sdata2 float lbl_80561CAC). */
+/* Default virtual getter: this base object holds no x offset, so it returns 0.0f.
+ * First of the four consecutive 0.0f getters at 0x8018AE3C/44/4C/54; callers add
+ * the value to the x component of a position vector (see writeAxParamsFromSource). */
 f32 getDefaultOffsetX(void) {
-    return 0.0f;
+    return F_0;
 }
 
 extern f32 returnConstantZero_8018AE44(void);
