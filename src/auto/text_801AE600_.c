@@ -879,8 +879,8 @@ void createRecordMgr(void) {
         ((void (*)(int *, int))initRecordMgr)((int *)recordMgr, -1);
     }
 }
-/* RecordMgr deleting destructor: forward to the CodeWarrior deleting-destructor helper
- * with deleteFlag = 1 so it frees the object during end-of-race teardown. */
+/* RecordMgr deleting destructor: runs the CodeWarrior deleting-destructor helper with
+ * deleteFlag = 1, freeing the ring-allocated object during end-of-race teardown. */
 void deleteRecordMgr(int recordMgr) { deleteAndFreeObject(recordMgr, 1); }
 
 extern int operatorNew(int, const char *);
