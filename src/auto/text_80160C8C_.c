@@ -1470,7 +1470,8 @@ void challengeSystemNoopStub(void) {
 
 }
 
-/* Empty stub. */
+/* Empty stub in the challenge-system module; nothing references it and the
+ * shipped game leaves it a no-op. */
 void challengeModuleNoopStub(void) {
 }
 
