@@ -55,7 +55,7 @@ void fn_80265D54(int mode) {
 /* Stub getter, always 0: the third memory figure of the debug "info" blocks,
  * filled in next to the two heap "bytes used" counters read by getHeapRingAllocBytes
  * (callers: the "msingle:do_event()" report and the track-editor screen). */
-int getHeapRingThirdFigureStub(void) { return 0; }
+/* Stub getter, always 0: third memory figure of the debug info blocks, next to the two getHeapRingAllocBytes counters. */ int getHeapRingThirdFigureStub(void) { return 0; }
 
 /* No-op MP-client session-reset stub: called from the game init/reset pass
  * (fn_80179320) with a pointer to the session block at gGameState+0x32F0.
