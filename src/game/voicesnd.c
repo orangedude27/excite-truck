@@ -1111,7 +1111,7 @@ float voiceSndGetLength(VoiceSnd *snd) { return snd->length; }
  * which clears the queue right after.  A voice sound takes its mix values from
  * its sound group and the per-frame mixer VoiceMixerDevice_Update instead, so the block is
  * ignored here -- as it is in the null backend's "Null Sound" (nullSoundSetParamStub). */
-void voiceSndSetParamStub(void *snd, void *paramBlock) {
+/* SndVoice vtable slot +0x5C (setParam): mix values come from the sound group and the mixer tick, so the block is ignored. */ void voiceSndSetParamStub(void *snd, void *paramBlock) {
 
 }
 
