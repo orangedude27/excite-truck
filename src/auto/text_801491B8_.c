@@ -1056,8 +1056,8 @@ extern "C" s32 isRacerStillRacing(void *raceState, s32 carIndex) {
 s32 fn_8014AD64(void *object) { return *(s32 *)((u8 *)object + 0x108); }
 
 /* Getter: return the float timer at +0x8 of the object (advanced by advanceScaledTimer). */
-f32 getScaledTimerValue(void *object) {
-    return *(f32 *)((u8 *)object + 8);
+/* Getter: return the scaled timer float at +0x8 of the object. */ f32 getScaledTimerValue(void *obj) {
+    return *(f32 *)((u8 *)obj + 8);
 }
 
 extern s32 getGameFlowState(void);
