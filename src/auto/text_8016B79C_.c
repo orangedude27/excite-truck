@@ -2523,7 +2523,7 @@ sF8.color |= (temp_r3 << 0x18);
 #pragma scheduling on
 extern f32 readCurrentGameTime(void);
 /* Getter for the current game time in seconds (sCurrentGameTime). */
-f32 readCurrentGameTime(void) {
+/* Returns the current game time in seconds (sCurrentGameTime); duplicate getter used by the ring-challenge timer. */ f32 readCurrentGameTime(void) {
     return sCurrentGameTime;
 }
 
