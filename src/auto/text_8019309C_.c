@@ -425,11 +425,8 @@ void fn_8019386C(void *object) {
     runDriverPendingAction(object);
 }
 
-/* Single-argument entry point (callback shape) for initLateralDirectionScaleChecked, the routine that
- * sets up a driver's lateral direction scale once its vehicle (+0x294) and
- * sub-object (+0x288) states allow it: tail-calls it with the driver untouched
- * and the "console" name as the extra tag argument. initLateralDirectionScaleChecked is defined
- * taking only the driver, so the call goes through a two-argument cast. */
+/* Callback entry: tail-calls initLateralDirectionScaleChecked with the "console"
+ * name as the extra tag argument; the driver passes through untouched. */
 void initLateralDirectionScaleConsole(void *driver) {
     ((void (*)(void *, const char *))initLateralDirectionScaleChecked)(driver, lbl_8055A4B8);
 }
