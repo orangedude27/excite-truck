@@ -573,7 +573,7 @@ void checkStackGuard(void) {
 /* Empty init hook in KERNEL_Init; the paired subsystem needs no init in this build (shutdown counterpart kernelNoopShutdownHook). */ void kernelNoopInitHook(void) {}
 
 /* Empty shutdown hook in KERNEL_Shutdown; the paired subsystem needs no teardown in this build (startup counterpart kernelNoopInitHook). */
-void kernelNoopShutdownHook(void) {}
+/* Empty shutdown hook in KERNEL_Shutdown; the paired subsystem needs no teardown in this build (startup counterpart kernelNoopInitHook). */ void kernelNoopShutdownHook(void) {}
 
 extern void OSInit(void);
 extern void LCEnable(void);
