@@ -1458,7 +1458,7 @@ void AXOutDspRequestCallback(void) {
      * so it simply returns. */
 }
 
-extern u8 lbl_8035FBD0[];
+extern u8 sAXDspWorkArea[];
 extern u8 sAXDspIramImage[];
 extern u16 lbl_80558DE0;
 extern u16 lbl_80558DE2;
@@ -1497,7 +1497,7 @@ void AXOutDspTaskInit(void)
   task->unkC = resource;
   task->unk10 = new_var;
   task->unk14 = 0;
-  task->unk18 = lbl_8035FBD0;
+  task->unk18 = sAXDspWorkArea;
   task->unk1C = 0x2000;
   task->unk20 = 0;
   task->unk24 = lbl_80558DE0;
