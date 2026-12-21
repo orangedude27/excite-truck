@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-extern float lbl_80563140;
+extern float sWorldScale;
 extern float lbl_80563144;
 
 extern void fn_80128668(void*);
@@ -20,10 +20,10 @@ extern void fn_80128668(void*);
     return texList;
 }
 
-/* Returns the constant 16.0f held in lbl_80563140; callers use it as a fixed
+/* Returns the constant 16.0f held in sWorldScale; callers use it as a fixed
  * scale/divisor, e.g. the 16-unit grid spacing when placing scene objects
  * (drawCourseModel). */
-float fn_80203FE0(void) { return lbl_80563140; }
+float fn_80203FE0(void) { return sWorldScale; }
 
 /* No-op virtual-method stub in this unit's run of empty defaults: called during the world/object reset sequence but does nothing. */
 void fn_80203FE8(void) {
@@ -347,5 +347,5 @@ void fn_80203FEC(void) {
  * lbl_8055F98C = fn_80203FF0() + var_f17 (text_802AE588_). */
 float fn_80203FF0(void) { return lbl_80563144; }
 
-extern float lbl_80563140;
+extern float sWorldScale;
 extern float lbl_80563144;
