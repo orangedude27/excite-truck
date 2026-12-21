@@ -73,7 +73,7 @@ typedef struct RoadSndParamDir Dir_8020CA3C;
  * among the other subsystem stops (between shutdownTipsOverlay and fn_802789B0).
  * Nothing to release here -- every road-sound container is destroyed by
  * RoadSnd_destroyContainer through its own vtable, so the module holds no global state. */
-void roadSoundTeardownStub(void) {
+/* Road-sound module shutdown hook: empty in this build; containers free themselves via RoadSnd_destroyContainer. */ void roadSoundTeardownStub(void) {
 
 }
 
