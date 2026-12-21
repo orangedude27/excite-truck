@@ -43,7 +43,7 @@ void noopStub80204000(void) {
 
 /* No-op virtual-method default in this unit's run of empty stubs: reached only
  * through its owner's method table, where it intentionally does nothing. */
-void noopTerrainUnreferencedStub(void) {
+/* Unreferenced empty default of the terrain unit's stub run: nothing calls it and no method table points at it, so it does nothing in this build. */ void noopTerrainUnreferencedStub(void) {
 
 }
 
