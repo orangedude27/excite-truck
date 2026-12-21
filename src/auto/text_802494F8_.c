@@ -98,7 +98,7 @@ int filterExciteContestSoundEntry(int *entryKey) {
 /* "Accept all" filter callback used as the sound-entry filter when no filtering is
  * requested: pairs with filterExciteContestSoundEntry (the conditional filter) and returns 1 so every
  * entry is included.  Extra call arguments are ignored. */
-int includeAllSoundEntriesFilter(void) { return 1; }
+/* Always-true sound-entry filter callback: returns 1 so every entry is included when no filtering is requested. */ int includeAllSoundEntriesFilter(void) { return 1; }
 
 #pragma push
 #pragma scheduling invalid_target
