@@ -64,7 +64,7 @@ struct Manager_802917C0 {
 
 extern char gSunFlareEffect[];
 extern unsigned char gLensFlareActive;
-extern float fn_801EC114(void);
+extern float getEBScaleFactor(void);
 extern float getSunFlareViewDepth(float, float, float, float);
 extern void fn_80291B9C(void *, float *, float);
 extern void *DrawList_getCurrentMatrix(void);
@@ -124,25 +124,25 @@ extern "C" int populateFlareTable(void *arg0, void *arg1, void *arg2) {
     register float result3;
     best = 0.0f;
     *(int *)((char *)base + 0x120) = 0;
-    goto check_count;
-loop:
-    query_object = manager->getQuery();
-    if (query_object == 0) goto finish;
-    result1 = randFloatInRange(0, lbl_80564488, lbl_8056448C);
-    result2 = randFloatInRange(0, lbl_80564490, lbl_80564494);
-    result3 = randFloatInRange(0, lbl_80564498, lbl_80564494);
-    result2 = query_object->getFloat((char *)&lbl_8055C924, result2);
-    entry = (Entry *)((char *)base + *(int *)((char *)base + 0x120) * 0x24);
-    entry->x = 0.0f; entry->y = 0.0f; entry->z = 0.0f;
-    entry->id = RegisterTextureByName(query_object->getSetting((char *)&lbl_8055C930), 0);
-    entry->unk10 = 0; entry->flags = 0;
-    entry->color = ((int)(255.0f * result2) << 24) | 0x00FFFFFF;
-    entry->value1 = query_object->getFloat((char *)&lbl_8055C938, result1);
-    entry->value2 = query_object->getFloat((char *)&lbl_8055C940, result3);
-    best = (best > entry->value1) ? best : entry->value1;
-    (*(int *)((char *)base + 0x120))++;
-check_count:
-    if (*(int *)((char *)base + 0x120) < 8) goto loop;
+    typedef struct { Entry entries[8]; int count; float f1, f2, f3; } Table;
+    Table *tbl = (Table *)base;
+    while (tbl->count < 8) {
+        query_object = manager->getQuery();
+        if (query_object == 0) break;
+        result1 = randFloatInRange(0, lbl_80564488, lbl_8056448C);
+        result2 = randFloatInRange(0, lbl_80564490, lbl_80564494);
+        result3 = randFloatInRange(0, lbl_80564498, lbl_80564494);
+        result2 = query_object->getFloat((char *)&lbl_8055C924, result2);
+        entry = &tbl->entries[tbl->count];
+        entry->x = 0.0f; entry->y = 0.0f; entry->z = 0.0f;
+        entry->id = RegisterTextureByName(query_object->getSetting((char *)&lbl_8055C930), 0);
+        entry->unk10 = 0; entry->flags = 0;
+        entry->color = ((int)(255.0f * result2) << 24) | 0x00FFFFFF;
+        entry->value1 = query_object->getFloat((char *)&lbl_8055C938, result1);
+        entry->value2 = query_object->getFloat((char *)&lbl_8055C940, result3);
+        best = (best > entry->value1) ? best : entry->value1;
+        ++tbl->count;
+    }
 finish:
     *(float *)((char *)base + 0x124) = manager->getFinal(lbl_80349140);
     *(float *)((char *)base + 0x128) = manager->getFinal(lbl_8034914C);
@@ -239,12 +239,14 @@ finish:
 #pragma scheduling on
 #pragma opt_common_subs off
 void fn_80291B9C(void *arg0, float *arg1, float arg2) {
-    const float *src = arg1;
-    float c = src[2];
-    float b = src[1];
-    float a = src[0];
+    float c;
+    float b;
+    float a;
     char *entry;
     int i;
+    a = arg1[0];
+    c = arg1[2];
+    b = arg1[1];
     *((float *)((char *)arg0 + 0x130)) = a;
     *((float *)((char *)arg0 + 0x134)) = b;
     *((float *)((char *)arg0 + 0x138)) = c;
@@ -545,7 +547,7 @@ check:
     register float deltaX;
     /* Advance the sun/flare position by arg0 scaled by frame time when enabled. */
     if (gLensFlareActive != 0) {
-        dt = fn_801EC114();
+        dt = getEBScaleFactor();
         base = (float *)DrawList_getCurrentMatrix();
         deltaX = sunDirection[0] * dt;
         deltaY = sunDirection[1] * dt;

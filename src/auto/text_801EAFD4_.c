@@ -941,13 +941,13 @@ extern double __fabs(double);
 #pragma cplusplus reset
 #pragma pop
 extern f32 lbl_8055EBA4;
-extern f32 fn_801EC114(void);
+extern f32 getEBScaleFactor(void);
 #define gEBDefaultValue lbl_8055EBA4
 /* Read the EB ("Simple Model") subsystem's scale parameter: 0.5 unless the
  * parameter archive loaded by loadEBResource supplies another value. The sun /
  * lens-flare mover scales its offset by it (updateSunFlarePosition) and the weather draw
  * shrinks the model translation by 1 - it (drawWeatherLayer). */
-f32 fn_801EC114(void) {
+f32 getEBScaleFactor(void) {
     return gEBDefaultValue;
 }
 #undef gEBDefaultValue
