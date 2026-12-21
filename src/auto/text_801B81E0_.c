@@ -441,15 +441,15 @@ extern "C" int amasterQueryPlacement(void *placement, int slot, int startType) {
     ((Dummy_801B8318 *)gArenaMaster)->f41(truck);
 }
 #pragma cplusplus on
-/* Forward to a virtual handler, scale the float at +0x50 by damageFactor, then call fn_8027DED8 with the original value. */
-/* Forward (driverId, tuning) to arena-master vtable slot 0xB4, scale tuning coefficient float[20] (+0x50) by damageFactor, then call the empty stub fn_8027DED8 with the pre-scale value. */ extern "C" void amasterForwardAndScaleTuning(int driverId, void *tuning) {
+/* Forward to a virtual handler, scale the float at +0x50 by damageFactor, then call noopForwardAndScaleTuning with the original value. */
+/* Forward (driverId, tuning) to arena-master vtable slot 0xB4, scale tuning coefficient float[20] (+0x50) by damageFactor, then call the empty stub noopForwardAndScaleTuning with the pre-scale value. */ extern "C" void amasterForwardAndScaleTuning(int driverId, void *tuning) {
     extern float damageFactor;
-    extern void fn_8027DED8(int, void *, float);
+    extern void noopForwardAndScaleTuning(int, void *, float);
     register float value;
     ((Dummy_801B8318 *)gArenaMaster)->f43(driverId, tuning);
     value = *(float *)((char *)tuning + 0x50);
     *(float *)((char *)tuning + 0x50) = value * damageFactor;
-    fn_8027DED8(driverId, tuning, value);
+    noopForwardAndScaleTuning(driverId, tuning, value);
 }
 #pragma cplusplus on
 extern "C" int queryArenaMasterState(int request) {
