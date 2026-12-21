@@ -2493,7 +2493,7 @@ extern "C" void resetSoundArchiveState(void*);
 extern u8 lbl_803237D0[];
 extern u8 lbl_803237EC[];
 #pragma pop
-extern "C" void fn_800EE434(void* allocator) {
+extern "C" void destroyMmlSeqTrackAllocator(void* allocator) {
     /* Tear down an MmlSeqTrackAllocator (SDK MmlSeqTrackAllocator::~...): destroy
      * the PoolImpl embedded at +8 that initMmlSeqTrackAllocator set up. */
     DestroyImpl__Q46nw4hbm3snd6detail8PoolImplFPvUl((u8*)allocator + 8);
