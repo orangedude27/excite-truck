@@ -10342,9 +10342,9 @@ extern "C" s32 fn_80229C9C(s32 widget) {
 }
 
 extern "C" s32 widgetCursorHandleFieldOffset(s32);
-extern "C" s32 widgetCursorHandleFieldOffset(s32 base) {
+/* Return the address of the widget's cursor-handle field at offset 0x254 (widget + 0x254). */ extern "C" s32 widgetCursorHandleFieldOffset(s32 widget) {
     /* Return the address of a field at offset 0x254 within a UI widget (base + 0x254). */
-    return base + 0x254;
+    return widget + 0x254;
 }
 
 /* Start a UI widget's animation clock: set its animating flag, reset its timer to zero, and mark it dirty if enabled. */ extern "C" void startWidgetAnimation(void *widget) {
