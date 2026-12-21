@@ -94,7 +94,7 @@ extern unsigned int lbl_804C1410[];
 extern unsigned int sSavedDrawListMatrix[];
 extern char sDrawListMatrixSaved;
 struct DlMtx34 { unsigned int w[12]; };
-extern float lbl_80564EF8, lbl_80564F00;
+extern float gOneConst, lbl_80564F00;
 extern void applyNullTransformRecord(int);
 extern void buildOrthoProjection(float *);
 extern void DrawList_loadMatrix(unsigned int *);
@@ -160,7 +160,7 @@ extern "C" int optionsTableAllocated(void);
 #define sLetterboxMode  lbl_8055FC8D
 #define sScaleX         sDisplayAspectScale
 #define sScaleY         lbl_8055D024
-#define SCALE_NORMAL    lbl_80564EF8
+#define SCALE_NORMAL    gOneConst
 #define SCALE_WIDE      lbl_80564EFC
 #define DISPLAY_MODE_NORMAL     0
 #define DISPLAY_MODE_WIDESCREEN 1
@@ -290,7 +290,7 @@ extern unsigned int sSavedDrawListMatrix[];
 extern char sDrawListMatrixSaved;
 extern void buildOrthoProjection(float *);
 extern void DrawList_loadMatrix(unsigned int *);
-extern float lbl_80564EF8, lbl_80564F00;
+extern float gOneConst, lbl_80564F00;
 extern void PSVECNormalize(void *, void *);
 extern void PSVECCrossProduct(void *, void *, void *);
 #pragma push
@@ -1025,7 +1025,7 @@ extern int setTexelScale();
 #define gTangentDup  lbl_8055FC88
 #define gViewMode    lbl_8055FC74
 #define gForceRecalc lbl_8055FC75
-#define gOne         lbl_80564EF8
+#define gOne         gOneConst
 #define gHalfPi      lbl_80564F28
 #define gRadPerDeg   lbl_80564F18
 #define gRadInv      lbl_80564F24
@@ -1123,11 +1123,11 @@ void DrawList_setAlpha(float value) {
 }
 
 #pragma dont_inline off
-extern float lbl_80564EF8;
+extern float gOneConst;
 extern void gxSetGlobalAlpha(float);
-/* Reset the TEV color to full strength: call gxSetGlobalAlpha with lbl_80564EF8 (1.0f). */
+/* Reset the TEV color to full strength: call gxSetGlobalAlpha with gOneConst (1.0f). */
 void DrawList_resetAlpha(void) {
-    gxSetGlobalAlpha(lbl_80564EF8);
+    gxSetGlobalAlpha(gOneConst);
 }
 
 /* Set the current packed model color, forward its RGB components to the GX color setter, and return the previous packed color. */ int setModelColor(int packedColor) {
