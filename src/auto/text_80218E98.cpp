@@ -358,7 +358,7 @@ extern "C" void mat33Mul(void *, void *, void *);
 extern "C" s32 stringListGetEntry(s32, s32, s32 *, s32, s32);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" s32 movieOpen(s32, s32);
-extern "C" s32 movieHasFinished(void);
+extern "C" s32 movieFinished(void);
 extern "C" s32 movieMatchesName(s32);
 extern f64 lbl_805634B8;
 extern s32 sScreenWidth;
@@ -7235,7 +7235,7 @@ extern "C" const char STR_MOVIE_LOAD_FAILED[];
 
 active:
     if (*(u8 *)((u8 *)widget + 0x25C) != 0) {
-        if (((s32 (*)(s32))movieHasFinished)(handle) != 0) {
+        if (((s32 (*)(s32))movieFinished)(handle) != 0) {
             onMovieEnd = *(s32 (**)(void *))((u8 *)widget + 0x260);
             if ((onMovieEnd == 0) || (onMovieEnd(*(void **)((u8 *)widget + 0x264)) != 0)) {
                 requestFade(*(void **)((u8 *)widget + 0x264));

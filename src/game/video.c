@@ -1334,8 +1334,8 @@ extern char lbl_8034CBD0[];
 extern u8 sSimpleHeapHooks, sBMemTag, sBHeapTag;
 extern void *gSimpleHeap, *gSimpleHeapMem;
 /* Movie-layer query stub: always answers 0.  The movie player's wrapper
- * movieHasFinished hands it the handle stored in its MoviePlayInfo record (the one
+ * movieFinished hands it the handle stored in its MoviePlayInfo record (the one
  * openBinkMovie opened) and drops the answer, so whatever movie state this would
  * report never reads as set in this build. */
-/* Stub movie-layer query: always answers 0 (its result is discarded by movieHasFinished). */ s32 movieLayerQueryStub(void) { return 0; }
+/* Stub movie-layer query: always answers 0 (its result is discarded by movieFinished). */ s32 movieLayerQueryStub(void) { return 0; }
 

@@ -213,7 +213,7 @@ extern void drawBinkMovieFrame(void *);
 
 extern void movieLayerQueryStub(void *);
 /* Report whether the movie held by the MoviePlayInfo record has finished (video.c helper; currently always 0). */
-void movieHasFinished(MoviePlayInfo *record) {
+void movieFinished(MoviePlayInfo *record) {
     movieLayerQueryStub(record->handle);
 }
 
