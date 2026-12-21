@@ -144,7 +144,7 @@ extern "C" void releaseAsyncResourceSet(void *);
 extern "C" void waitForResourceLoad(s32, s32);
 extern "C" void removeNodeToFreeList(void *, void *);
 extern "C" void destroyMountRequest(void *);
-extern "C" s32 inUseListHead(void *);
+extern "C" s32 getInUseListHead(void *);
 extern "C" void releaseStreamObject(s32);
 extern "C" void destroyResourceHandle(s32);
 extern "C" void *setHeapPendingSize(u32);
@@ -2861,7 +2861,7 @@ extern "C" const char sResNodeStillInFifoMsg[];
                 }
                 mount = *(s32 *)(mount + 4);
             }
-            mount = inUseListHead((void *)(manager + 8));
+            mount = getInUseListHead((void *)(manager + 8));
             while (mount != 0) {
                 if (stricmp((const char *)(mount + 0xC), (const char *)resourceName) == 0) {
                     destroyMountRequest((void *)mount);
@@ -2908,7 +2908,7 @@ extern "C" void removeNodeToFreeList(void *list, void *targetNode) {
     *((u8 *)node + 0xC) = 0;
 }
 
-extern "C" s32 inUseListHead(void *list) {
+extern "C" s32 getInUseListHead(void *list) {
     /* Return the head of the singly-linked list whose head pointer lives at list+0x8. */
     return *(s32*)((u8*)list + 8);
 }
