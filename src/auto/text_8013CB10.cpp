@@ -4696,7 +4696,7 @@ extern "C" void fn_80144304(void) {
 
 /* Empty virtual slot: part of the zone system's run of unimplemented class
  * methods here -- 4-byte no-ops (fn_80144304, fn_8014430C, fn_80144310)
- * alternating with stubs that just return 0 (alwaysFalseZoneCallback, fn_8014431C), the
+ * alternating with stubs that just return 0 (alwaysFalseZoneCallback, zoneStubReturnZero), the
  * shape a class with empty overrides leaves behind.  Does nothing. */
 extern "C" void fn_8014430C(void) {
 }
@@ -4710,7 +4710,7 @@ extern "C" void fn_80144310(void) {
 // Trivial stub in this vtable's callback group; always returns 0 (false).
 extern "C" s32 alwaysFalseZoneCallback(void) { return 0; }
 
-extern "C" s32 fn_8014431C(void) {
+extern "C" s32 zoneStubReturnZero(void) {
     /* Trivial stub in this vtable's callback group; always returns 0 (false). */
     return 0;
 }
