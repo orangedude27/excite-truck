@@ -5067,7 +5067,7 @@ extern "C" void fn_800C7998(void *arg0) {
 #pragma pop
 
 /* Getter for the address of the shared storage word that several pointer globals alias. */
-extern "C" u32* fn_800C7C68(void) {
+extern "C" u32* getSharedStorageWordAddress(void) {
 return &gSharedStorageWord;
 }
 
