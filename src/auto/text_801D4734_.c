@@ -139,7 +139,7 @@ extern int resetAllActionSequences(void*);
     extern float randFloatInRange(int, float, float);
 extern void startActionSequence(int, int);
 extern void isActionSequencePlaying(int);
-extern void fn_801D5A1C(int);
+extern void isActionSequenceReady(int);
 extern int isActionSequenceInState(int, int);
 extern char ActionSequenceVtable[];
 extern float getRegisteredSequenceResetTime();
@@ -259,10 +259,10 @@ void fn_801D48FC(int sequence) {
     isActionSequencePlaying(sequence);
 }
 
-/* Passes the action-sequence handle through to fn_801D5A1C, which switches the
+/* Passes the action-sequence handle through to isActionSequenceReady, which switches the
  * registered sequence's state to READY (1). */
 void fn_801D4900(int sequence) {
-    fn_801D5A1C(sequence);
+    isActionSequenceReady(sequence);
 }
 
 /* Tail-call predicate: forwards to fn_801D5A24, which tests whether the
@@ -1181,7 +1181,7 @@ void isActionSequencePlaying(int sequence) {
 
 /* Return nonzero when the registered action sequence's state field (+0x4) is
  * ACTION_SEQ_READY (1), or 0 when the sequence is not in the global list. */
-void fn_801D5A1C(int sequence) {
+void isActionSequenceReady(int sequence) {
     (void)isActionSequenceInState(sequence, ACTION_SEQ_READY);
 }
 
