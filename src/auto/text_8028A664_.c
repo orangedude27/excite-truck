@@ -1109,7 +1109,7 @@ void resetSparkSystem(s32 sparkSystem) {
 }
 
 /* Thin tail-call wrapper: forward the effect-list handle to updateSparkSystem, which ages/filters its spark entries. */
-void updateSparkSystemThunk(s32 effectList) {
+/* Tail-call thunk: age one spark emitter's pool via updateSparkSystem. */ void updateSparkSystemThunk(s32 effectList) {
     updateSparkSystem(effectList);
 }
 
