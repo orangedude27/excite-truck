@@ -1684,7 +1684,7 @@ extern "C" void updateSmallDronePools(void *obj) {
     }
 }
 /* Constant virtual getter (returns the fixed value 3); likely a count/type reported through a dispatch table. */
-extern "C" int alwaysThreeInterfaceStub(void) { return 3; }
+/* Constant-3 virtual getter in the drone path-holder dispatch table; no direct C callers, so it is only reached through the table. */ extern "C" int alwaysThreeInterfaceStub(void) { return 3; }
 
 extern "C" void addSmallDronePathSegment(void* manager, int record, int name) {
     /* Append a drone path segment to a small DroneManager: build the next segment
