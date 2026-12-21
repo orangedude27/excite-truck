@@ -84,7 +84,7 @@ void roadSoundTeardownStub(void) {
  * mixer through resetSelectedMixer).  Nothing to give back: each road-sound
  * container is destroyed by RoadSnd_destroyContainer through its own vtable, so the
  * module holds no global state to release. */
-void shutdownRoadSounds(void) {
+/* Road-sound module release hook: empty in this build; containers free themselves via RoadSnd_destroyContainer. */ void shutdownRoadSounds(void) {
 
 }
 
