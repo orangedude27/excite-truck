@@ -2059,7 +2059,7 @@ float getDriverCameraLookAxis(void *driver) { return DRIVER(driver)->pad30C[8]; 
 /* Return the driver's camera look pitch at +0x330 (written from the pitch-down binding in updateDriverControls). */ float getDriverLookPitch(void *driver) { return *(float *)((char *)driver + 0x330); }
 
 /* Return the float field at offset 0x334 of this audio-driver object. */
-float fn_801817A4(void *object) { return *(float *)((char *)object + 0x334); }
+float getDriverRollAxis(void *object) { return *(float *)((char *)object + 0x334); }
 
 /* Return the driver's look-back flag (+0x338): set while the look-back or
  * mirror-control binding is held (updateDriverControls fills it each frame). */
