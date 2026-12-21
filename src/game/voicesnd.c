@@ -1074,9 +1074,7 @@ void voiceSndSetSurroundPan(VoiceSnd *snd, f32 surroundPan) {
 }
 
 /* Store the unused effect float at +0x2C of a VoiceSnd (its voice setter does nothing in this build). */
-void voiceSndSetUnused2c(void *snd, f32 value) {
-    *(f32 *)((signed char *)snd + 0x2C) = value;
-}
+void voiceSndSetUnused2c(VoiceSnd *snd, float value) { snd->unused2c = value; }
 
 /* Store the unused effect float at +0x30 of a VoiceSnd (its voice setter does nothing in this build). */
 void fn_8020BC80(VoiceSnd *snd, float value) { snd->unused30 = value; }
