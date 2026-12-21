@@ -1234,7 +1234,7 @@ void mrRelocateTablePtr(s32 *value, s32 delta) {
 /* Public accessor used across the game: hand an instance id to MRModel_GetInstanceGroupList and
  * return the model instance's group list (the +0x4 field of its 0x10-byte record)
  * as an opaque pointer. */
-void *mrModelGetInstanceGroupList(int instanceId) { return (void *)MRModel_GetInstanceGroupList(instanceId); }
+/* Public accessor: return the model instance's group list (ModelInstance.groups, +0x04) for the given instance id. */ void *mrModelGetInstanceGroupList(int instanceId) { return (void *)MRModel_GetInstanceGroupList(instanceId); }
 
 #pragma scheduling invalid_target
 /* Decrement the instance refcount; when it reaches zero, release each display-node reference in the instance's group/element tables and clear the group and link pointers. */ void MRModel_ReleaseInstance(int modelId) {
