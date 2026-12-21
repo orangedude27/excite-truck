@@ -4690,7 +4690,7 @@ extern "C" s32 alwaysReturnFalse(void) {
 /* No-op virtual stub: an empty callback slot of the ZoneMaster vtable group
  * (lbl_8032CAF0), whose other stubs are zoneMasterSlot14Noop..zoneMasterSlot48Noop.  Calling it
  * does nothing. */
-extern "C" void zoneMasterNoopStub80144304(void) {
+/* No-op ZoneMaster vtable-group callback slot; calling it does nothing. */ extern "C" void zoneMasterNoopStub80144304(void) {
 }
 
 /* Empty virtual slot: part of the zone system's run of unimplemented class
