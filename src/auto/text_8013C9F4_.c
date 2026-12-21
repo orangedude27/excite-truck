@@ -38,7 +38,7 @@ s32 deleteObjectIfDeleting26(s32 object, s32 deleteFlag) {
 }
 
 /* Default/stub method: reports zero (false / no result) for a vtable-dispatched query. */
-s32 fn_8013CA80(void) {
+s32 reportChallengeOverStub(void) {
     return 0;
 }
 
