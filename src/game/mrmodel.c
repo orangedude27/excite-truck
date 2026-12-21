@@ -2003,7 +2003,7 @@ void beginModelBatch(void) {
 /* End a run of model draws: reset sort group 9, the extra group that is not
  * part of submitModelBatch's nine, which also empties the display entry pool
  * (mrModelResetDisplayEntries).  Callers pair it with beginModelBatch, which starts a batch. */
-void mrModelFlushDisplayEntries(void) {
+/* End a model-draw run: submit sort group 9 (the extra group outside a batch's nine), which also empties the display-entry pool. */ void mrModelFlushDisplayEntries(void) {
     mrModelSubmitDisplayGroup(9);
 }
 #pragma dont_inline reset
