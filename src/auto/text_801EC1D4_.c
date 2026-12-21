@@ -917,7 +917,7 @@ void drawLeftoverVehicleParts(void *self) {
 #pragma pop
 
 /* Wrapper: run the plain/class-0 vehicle render pass (drawVehiclesForPass with group key 1). */
-void fn_801ED68C(long renderObj) {
+void drawVehiclesPlainPass(long renderObj) {
     drawVehiclesForPass(renderObj, 1);
 }
 
