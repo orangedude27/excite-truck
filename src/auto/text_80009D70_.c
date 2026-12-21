@@ -322,7 +322,7 @@ extern "C" void checkWeatherMatch(void) {
     queueTrackEffectSetLoads();
 }
 
-void leaveTrack(void* arg0) {
+/* Tail-call thunk: leaves the track, releasing the queued effect sets (releaseTrackEffectResources does the work). */ void leaveTrack(void* unusedArg) {
     /* Tail-call thunk: leave the track, releasing the effect sets that queueTrackEffectResources's
      * load pass queued (releaseTrackEffectResources does the work; the object pointer is unused). */
     releaseTrackEffectResources();
