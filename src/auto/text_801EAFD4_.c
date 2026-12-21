@@ -97,7 +97,7 @@ extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
 #pragma scheduling reset
 #pragma cplusplus reset
 /* Stub: reports 0 (no result / success). Unused placeholder in this graphics-model utility unit. */
-s32 zeroResultStub(void) { return 0; }
+/* Stub that always returns 0 (no result); unused placeholder in the graphics-model utility unit next to the model-type validity check. */ s32 zeroResultStub(void) { return 0; }
 
 #pragma dont_inline on
 // Returns nonzero when modelType is a recognized graphics model type (0..0x17);
