@@ -2760,9 +2760,9 @@ void btm_sco_acl_removed(BD_ADDR addr) {
     }
 }
 
-void btuScoDataFree(void *p_msg) {
+/* Discard an incoming HCI SCO (audio) data buffer in the BTU task. */ void btuScoDataFree(void *p_sco_buf) {
     /* Discard an incoming HCI SCO (audio) buffer in the BTU task. */
-    GKI_freebuf(p_msg);
+    GKI_freebuf(p_sco_buf);
 }
 
 /* GKI tick conversion, as in revolution/BTE/include/gki_target.h (a header this
