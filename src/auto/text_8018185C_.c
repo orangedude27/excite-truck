@@ -3578,7 +3578,7 @@ void fn_8018BF5C(void) {
 }
 
 /* Empty stub (no operation). */
-void fn_8018BF60(void) {
+void noopStub8018BF60(void) {
 
 }
 
