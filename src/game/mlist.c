@@ -18,7 +18,7 @@ extern void __AXDSPInitCallback_801293D0(void);
 extern void *DrawList_getCurrentMatrix(int);
 extern int isPointInViewVolume(void *, void *, void *, float, float, float, float, float, float);
 extern void DrawList_getViewParams(void *, void *, void *, void *, float, float, float);
-extern void fn_802CCBC0();
+extern void mlistDrawNoopHook();
 extern float lbl_8055D0A0;
 extern float lbl_8055D0A4;
 extern float gCachedTan;
@@ -35,7 +35,7 @@ struct Dummy {
 };
 #pragma cplusplus reset
 /* Intentionally empty no-op; placeholder diagnostic hook in the mlist draw path (invoked through a 12-argument function-pointer cast). */
-void fn_802CCBC0(void) {}
+void mlistDrawNoopHook(void) {}
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern float PSVECDotProduct(float *, float *);
@@ -394,7 +394,7 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
     v2.x = lbl_80564F5C; v2.y = lbl_80564F5C; v2.z = lbl_80564F58 / spC;
     v1.x = lbl_80564F5C; v1.y = lbl_80564F5C; v1.z = t52;
     v0.x = t42; v0.y = t42; v0.z = t8;
-    ((void (*)(void *, Vec4 *, Vec4 *, Vec4 *))fn_802CCBC0)(&inv.r, &v0, &v1, &v2);
+    ((void (*)(void *, Vec4 *, Vec4 *, Vec4 *))mlistDrawNoopHook)(&inv.r, &v0, &v1, &v2);
 
     drawCtx->flags[0] = 0x81;
     out = drawCtx->flags + 1;
