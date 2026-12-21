@@ -902,10 +902,9 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
     *(struct Copy *)dst = *(const struct Copy *)src;
 }
 
-void noopViewFovAdjustHook(void) {
-    /* Empty no-op: called as a hook to adjust the sun's view FOV (passed as a
-     * float*), but this build leaves the value untouched. */
-}
+/* Empty no-op hook: WaterEnvMap_Render passes the sun's view-FOV pointer (float*)
+ * here, but this build leaves the value untouched. */
+void noopViewFovAdjustHook(void) {}
 
 extern void *operatorNew(int, const char *);
 extern void *initWaterQuad(void *);
