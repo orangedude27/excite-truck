@@ -344,8 +344,8 @@ void DrawList_loadMatrix(unsigned int *arg0) {
 
 extern void *gSavedFadeColor;
 /* Store the packed ARGB color (default 0xFF7F7F7F gray) later applied to GX state by HomeMenu_applySavedFade. */
-void setSavedFadeColor(void* color) {
-    gSavedFadeColor = color;
+/* Store the packed ARGB fade color (default 0xFF7F7F7F gray) that HomeMenu_applySavedFade later passes to HomeMenu_setFade. */ void setSavedFadeColor(void* fadeColor) {
+    gSavedFadeColor = fadeColor;
 }
 
 void *DrawList_saveViewport(void *savedViewport, int x, int y, int width, int height) {
