@@ -713,7 +713,7 @@ extern int getActivePhysicsMode(void);
 extern void initMissingRaceResults(void);
 extern void markRaceResultsWithActiveCar(void);
 extern void noopRecordCallback(void);
-extern void fn_801AFAB4(void);
+extern void noopRaceResultsCallback(void);
 extern void noopRecordMgrRaceCallback(void);
 extern int getSelectedLeague(void);
 extern int compareRaceResultsByPlacing(const void *, const void *);
@@ -753,7 +753,7 @@ void fn_801AF6FC(void)
 
   if (notTwo == 0)
   {
-    ((void (*)(int, int, int)) fn_801AFAB4)(gRecordMgr, gRaceResultTable[0], gRaceResultTable[1]);
+    ((void (*)(int, int, int)) noopRaceResultsCallback)(gRecordMgr, gRaceResultTable[0], gRaceResultTable[1]);
   }
   if (mode == 1)
   {
@@ -902,7 +902,7 @@ void initRecordMgr(int *recordMgr) {
 /* No-op RecordMgr callback.  The end-of-race pass (fn_801AF6FC) fires it as
  * (record manager, result records, record count) once the RaceResult records
  * are ready, but this build ignores all three arguments. */
-void fn_801AFAB4(void) {
+void noopRaceResultsCallback(void) {
 
 }
 
