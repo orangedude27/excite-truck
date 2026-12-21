@@ -1120,7 +1120,7 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
  * runtime's array constructor constructNewArray(), which calls it as ctor(entry, 1)
  * for every element.  Empty because the entry is plain data -- initTextSizeEntry()
  * fills each one in from the level's properties afterwards. */
-extern "C" void constructTextSizeEntry(void) {
+/* Empty per-element destructor passed to constructNewArray by collectNamedItems; named items need no cleanup. */ extern "C" void constructTextSizeEntry(void) {
 }
 
 #pragma push
