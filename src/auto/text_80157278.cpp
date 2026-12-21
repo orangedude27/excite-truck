@@ -3916,7 +3916,7 @@ extern "C" void finalizeBonusAccumulatorVoid(Unk801577F0* bonus) {
 }
 
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
-extern "C" u32 fn_8015D498(void) { return 1; }
+extern "C" u32 alwaysTrueStubD(void) { return 1; }
 
 /* Returns the raw f32 value (+0x10) of record `recordIndex`, or F32_ZERO (0.0f)
    when the index is out of range.  The unscaled twin of getScaledRecordValue. */
