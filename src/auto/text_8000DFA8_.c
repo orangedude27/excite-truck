@@ -321,7 +321,7 @@ void openFrameArt(const char *name) {
 }
 
 extern f64 ceil(f64);
-extern char *fn_80131268(const char *);
+extern char *getLocalizedTextThunk(const char *);
 extern void boundedSprintf(char *, s32, const char *, ...);
 extern void hudDrawFormatted(void *, void *, const char *, ...);
 extern void *getGameStateSub(void);
@@ -385,7 +385,7 @@ extern "C" void fn_8000F4F0(void)
       }
       scale = ((f32) number) - time;
       boundedSprintf(buffer, 20, strBase + 0x190, number);
-      src = fn_80131268(buffer);
+      src = getLocalizedTextThunk(buffer);
       dst = text;
       count = 32;
       while ((*(dst++) = *(src++)) != 0)
@@ -424,7 +424,7 @@ extern "C" void fn_8000F4F0(void)
         temp2 = y / lbl_805602D4;
         alpha = (s32)(((f32)alpha) * temp2);
       }
-      src = fn_80131268(strBase + 0x1A4);
+      src = getLocalizedTextThunk(strBase + 0x1A4);
       dst = text;
       count = 32;
       while ((*(dst++) = *(src++)) != 0)

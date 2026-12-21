@@ -918,7 +918,7 @@ extern char messageStrings[];
 }
 
 /* Tail-call wrapper: resolve a message key to its localized text via getLocalizedText. */
-void fn_80131268(void *key) {
+void getLocalizedTextThunk(void *key) {
     getLocalizedText(key);
 }
 
