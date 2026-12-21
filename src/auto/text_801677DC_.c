@@ -19,7 +19,7 @@ extern void fn_80128668(void *); /* free(): release an allocation back to the he
 }
 
 /* Empty stub. */
-void noopBetamasterSetupHook(void) {}
+/* No-op startup hook of the betarace manager: createBetamaster calls it at the end of construction (right before registerSceneObjects) to run whatever per-manager setup the original build needed; this build has nothing to do here. Its teardown counterpart is betamasterNoopTeardown, called by destroyBetaMaster. */ void noopBetamasterSetupHook(void) {}
 
 /* No-op teardown hook of the betarace manager.  destroyBetaMaster calls it, together
  * with shutdownModelSubsystem, once the manager object is released; its counterpart on the
