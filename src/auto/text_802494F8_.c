@@ -153,7 +153,7 @@ done:
 #undef GetMenuIndex
 }
 
-void restoreSavedWindowMenuIndex(void) {
+/* Companion to saveWindowMenuIndex: restores the active UI window's menu index from gSavedWindowMenuIndex. */ void restoreSavedWindowMenuIndex(void) {
 #define sSavedMenuIndex gSavedWindowMenuIndex
 #define SetMenuIndex    setActiveWindowMenuIndex
     /* Restore the active UI window's menu index from the value saved by saveWindowMenuIndex. */
