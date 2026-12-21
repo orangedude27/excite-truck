@@ -1479,7 +1479,7 @@ extern "C" s32 fn_800ECFE8(void *obj) {
  * with IsReady (slot 0x50, fn_800ED010) before reading a stream; a stream
  * backed by memory is open as soon as OpenStream has filled it in, so this
  * always reports true. */
-extern "C" u32 fn_800ECFF8(void) { return 1; }
+extern "C" u32 memoryFileStreamIsOpen(void) { return 1; }
 
 // Trivial predicate stub in the nw4r::snd interface group; always reports false (0).
 extern "C" s32 fn_800ED000(void) { return 0; }
