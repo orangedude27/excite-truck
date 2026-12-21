@@ -6,7 +6,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void refreshSkagbagFieldCache(int);
-extern float fn_80203FF0(void);
+extern float alwaysZeroVirtualGetter(void);
 extern float fn_802C8FEC(void);
 extern float fn_802C973C(void);
 extern double __ieee754_tan(double);
@@ -727,7 +727,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
     if (var_f17 <= temp_f0) {
         var_f17 = temp_f0;
     }
-    lbl_8055F98C = fn_80203FF0() + var_f17;
+    lbl_8055F98C = alwaysZeroVirtualGetter() + var_f17;
     temp_f18 = fn_802C8FEC();
     temp_f1 = fn_802C973C();
     temp_f2 = (f32) atan((f32) __ieee754_tan(temp_f1 * f32Half) / temp_f18);
