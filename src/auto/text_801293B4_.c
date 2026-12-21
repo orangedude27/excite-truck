@@ -14,7 +14,7 @@ void fn_801293C4(void) {
 }
 
 extern void *sAXDspInitDone;
-void setAXDspInitDone(void* flag) {
+/* Store the caller's pointer into the AX DSP init-done flag global (sAXDspInitDone). */ void setAXDspInitDone(void* flag) {
     /* Set the AX DSP initialization flag global (sAXDspInitFlag). */
     sAXDspInitDone = flag;
 }
