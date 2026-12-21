@@ -18,7 +18,7 @@ void fn_80296060(void) {
 }
 
 /* No-op stub: subsystem hook called during the global teardown sequence; does nothing in this build. */
-void emptySubsystemShutdown(void) {
+/* No-op subsystem shutdown hook called from shutdownGameSubsystems; does nothing in this build. */ void emptySubsystemShutdown(void) {
 }
 
 /* No-op stub callback that reports zero. */
