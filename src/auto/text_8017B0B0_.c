@@ -755,7 +755,7 @@ float __repair_temp_f3_1;
 #pragma pop
 #pragma ppc_psq_save reset
 /* Empty stub. */
-void noopPhysicsModuleStub(void) {
+/* Empty no-op stub in the phob/physics module; no callers found in this build. */ void noopPhysicsModuleStub(void) {
 
 }
 
