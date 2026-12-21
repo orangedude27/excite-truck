@@ -817,7 +817,6 @@ extern void refreshParticipantFlag(s32);
 #pragma cplusplus on
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
 extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
     struct Progress {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -2100,8 +2099,8 @@ f32 fn_801B2F90(s32 arg0, s32 arg1) {
     }
     difference = (*(s32 *)((u8 *)first + 0x14) -
                   *(s32 *)((u8 *)second + 0x14)) -
-                 (s32)((u32)*(u32 *)((u8 *)first + 0x74) <
-                       (u32)*(u32 *)((u8 *)second + 0x74));
+                 ((u32)*(u32 *)((u8 *)first + 0x74) <
+                  (u32)*(u32 *)((u8 *)second + 0x74));
     if (difference != 0)
         return lbl_8056261C * (f32)difference;
     {
