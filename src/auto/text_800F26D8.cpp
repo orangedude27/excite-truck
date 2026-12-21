@@ -673,7 +673,7 @@ extern "C" s32 soundArchiveReadSoundInfo(void *archive) {
 }
 
 M2C_UNK ReadSeqSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive12SeqSoundInfo(s32);
-extern "C" s32 soundArchiveReadSeqSoundInfo(void *archive) {
+/* Read a SeqSoundInfo through this archive's file reader (reader pointer at archive +0x4). */ extern "C" s32 soundArchiveReadSeqSoundInfo(void *archive) {
     /* Read sequence sound info through this archive's file reader. */
     return ReadSeqSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive12SeqSoundInfo(*(s32*)((u8*)archive + 4));
 }
