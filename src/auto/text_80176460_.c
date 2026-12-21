@@ -47,7 +47,7 @@ extern f32 lbl_80561B20;
 extern f32 animLerpFraction;
 extern f32 lbl_80561B1C;
 extern s32 gSoundInitState;
-void fn_8013A208(void);
+void soundStartResetNoopHook(void);
 extern s32 physicsDebugStreamOffset;
 extern u32 lbl_8055E3F8;
 extern s32 sPhysicsDebugStream;
@@ -680,7 +680,7 @@ void __AXDSPInitCallback_801769E0(void) {
 void Sound_start(void) {
     /* Request sound-init state 2 (reset the one-shot flag), then run the DSP init hook. */
     gSoundInitState = 2;
-    fn_8013A208();
+    soundStartResetNoopHook();
 }
 
 extern char physicsReadyFlag;
