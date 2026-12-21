@@ -2114,7 +2114,7 @@ void drawMlistModelsWithDistanceFade(void *modelList, int drawContext) {
 int fn_801F4B04(void) { return 4; }
 
 /* Stub: always returns the fixed value 3 (count/version for its interface). */
-int returnConstant3(void) { return 3; }
+/* Stub: always returns the fixed value 3; no callers found in the project. */ int returnConstant3(void) { return 3; }
 
 /* Empty stub. */
 void fn_801F4B14(void) {
