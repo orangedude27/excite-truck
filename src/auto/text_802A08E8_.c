@@ -94,7 +94,7 @@ void shutdownChainLinkFence(void) {
 }
 
 /* No-op subsystem initialization step in startupGameSubsystems; this build leaves it empty. */
-void fn_802A0B50(void) {
+void noopSubsystemInitStep(void) {
 }
 
 extern float lbl_805646D0, lbl_805646D4, lbl_805646D8, lbl_805646DC;

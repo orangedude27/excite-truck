@@ -399,7 +399,7 @@ void startupGameSubsystems(void) {
     WaterPool_StepAll();
     updateEffectRecords();
     fn_80292698();
-    fn_802A0B50();
+    noopSubsystemInitStep();
     updateWeatherEffects();
     readFrameTime();
     updateStuntCarEffects();
