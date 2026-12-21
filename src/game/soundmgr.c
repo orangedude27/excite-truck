@@ -280,13 +280,12 @@ void fn_80207C4C(void) {
     *(signed long*)((char*)object + 0x64) = w2;
 }
 #pragma pop
-/* Set the flag at offset 0x8C of a sound object. */
-void setSoundObjectFlag8C(void *object, signed long value) {
+/* Sets the flag at offset 0x8C of a sound object; setSoundManagerFlag8C passes the global sound manager here. */ void setSoundObjectFlag8C(void *soundObject, signed long flag) {
     struct SoundObject {
         char pad[0x8C];
         signed long flag8C;
     };
-    ((struct SoundObject *)object)->flag8C = value;
+    ((struct SoundObject *)soundObject)->flag8C = flag;
 }
 
 /* The last of the three empty members of this stretch of soundmgr.cpp (see the note
