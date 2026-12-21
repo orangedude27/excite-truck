@@ -88,7 +88,7 @@ extern double cos(double);
 extern double atan(double);
 extern double __ieee754_tan(f32);
 extern void updateCarChaseCamera();
-extern f32 fn_8026EA8C(s32, void *, f32);
+extern f32 getCameraPitchForMode(s32, void *, f32);
 
 #pragma push
 #pragma dont_inline on
@@ -195,7 +195,7 @@ done:
 }
 
 extern f32 lbl_80563E40, lbl_80563E44, lbl_80563E48, lbl_80563E4C;
-f32 fn_8026EA8C(s32 arg0, void *arg1, f32 farg0) {
+f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     f32 value;
     switch (arg0) {
     case 6:
@@ -704,8 +704,8 @@ f32 temp;
         f28 = floatOneConst - lbl_80563ED0 * *(f32 *)((char *)arg2 + 0x13C);
     }
     f27 = *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4);
-    f29 = fn_8026EA8C(arg0, *(void **)((char *)arg2 + 0x140), *(f32 *)((char *)arg2 + 0x8));
-    f1 = fn_8026EA8C(*(s32 *)((char *)arg2 + 0x18), *(void **)((char *)arg2 + 0x140), *(f32 *)((char *)arg2 + 0x8));
+    f29 = getCameraPitchForMode(arg0, *(void **)((char *)arg2 + 0x140), *(f32 *)((char *)arg2 + 0x8));
+    f1 = getCameraPitchForMode(*(s32 *)((char *)arg2 + 0x18), *(void **)((char *)arg2 + 0x140), *(f32 *)((char *)arg2 + 0x8));
     f0 = f29 - f1;
     f6 = ((f1 + f30 * f0) * (f28 * f27)) - sp8;
     *(f32 *)((char *)arg2 + 0x7C) = sp48.x + *(f32 *)((char *)arg2 + 0x70) * f6;
@@ -1086,10 +1086,10 @@ void setupCameraForMode(void *mode, void *camera) {
     ((void (*)(void *, s32, void *))updateCarChaseCameraThunk)(mode, *(s32 *)((u8 *)camera + 4), camera);
 }
 
-/* Tail-call thunk: forwards its arguments unchanged to fn_8026EA8C, the camera
+/* Tail-call thunk: forwards its arguments unchanged to getCameraPitchForMode, the camera
  * type-id factor lookup, giving callers a separate entry point to that routine. */
 f32 fn_802704E0(s32 typeId, void *sub, f32 value) {
-    return fn_8026EA8C(typeId, sub, value);
+    return getCameraPitchForMode(typeId, sub, value);
 }
 
 #pragma push
