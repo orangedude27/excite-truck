@@ -527,7 +527,7 @@ s32 getStatCurrentValueInt(void) {
 }
 
 #pragma dont_inline reset
-void fn_8001C0E8(void) {
+void setResourceOverrideFieldTrampoline(void) {
     /* Trampoline that tail-calls the stat-record override setter with its raw
      * record/value arguments (r3/r4 still in place); the cast keeps it a plain
      * branch rather than a typed two-argument call. */

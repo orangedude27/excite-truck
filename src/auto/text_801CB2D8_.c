@@ -67,7 +67,7 @@ extern int getCurrentIdentSlot(void);
 extern s32 *getRaceStateBlock(void);
 extern int getRecordEntryCount(void);
 extern int evaluateIntStat(int);
-extern int fn_8001C0E8(int, int);
+extern int setResourceOverrideFieldTrampoline(int, int);
 extern int fn_80128668(void *);
 #pragma push
 #pragma small_data off
@@ -2174,12 +2174,12 @@ int canAccessStats(void) {
 extern int fn_80128668(void *);
 extern void releaseEffectOwnedBuffer(void *);
 extern int evaluateIntStat(int);
-extern int fn_8001C0E8(int, int);
+extern int setResourceOverrideFieldTrampoline(int, int);
 #pragma scheduling on
 /* Integer twin of trySetFloatStatOverride: value must beat the primary stat record (+0x0) and every set optional record (+0x8/+0xC); the primary record then stores value as its override. Returns 0 on first refusal, 1 when all accept. */
 int trySetIntStatOverride(void *records, int value) {
 #define BeatsRecord evaluateIntStat /* (record, value): does value beat the record? */
-#define SetOverride fn_8001C0E8 /* (record, value): store value in the record */
+#define SetOverride setResourceOverrideFieldTrampoline /* (record, value): store value in the record */
     int record;
     record = *(int *)records;
     if (BeatsRecord(record) == 0) goto fail; /* r4 still carries `value` here */
