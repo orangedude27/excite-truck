@@ -579,7 +579,7 @@ void drawCpuLightIndexedMode0(int positionArray, int vertexCount, unsigned short
 }
 
 /* Forwarder: resets the CPU-light GX vertex-array cache and binds the default texture (same as cpulightResetGxCacheThunk). */
-void fn_802DC278(void) { cpulightResetGxCache(); }
+void cpulightResetGxCacheTexThunk(void) { cpulightResetGxCache(); }
 
 /* Forwarder: invalidates the cached GX position array/vertex count so the next setup reconfigures it (same as cpulightInvalidatePositionArrayThunk). */
 void fn_802DC27C(void) { CpuLight_InvalidatePositionArray(); }
