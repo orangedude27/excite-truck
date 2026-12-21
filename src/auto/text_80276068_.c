@@ -1012,7 +1012,7 @@ void fn_80277A14(void *arg0, int arg1) {
     extern void *getRegisteredObject(int);
     extern int modeTimerPastIntro(void);
     extern float queryGroundHeight(float, float);
-    extern void fn_8026A51C(void *, signed char *, int);
+    extern void updateCameraPerFrameThunk(void *, signed char *, int);
     extern void fn_8026E22C(void *, void *, void *, float);
     extern void buildLookAtMatrixCore(void *, void *, void *, void *, float);
     extern float getCameraBlendFactor(int);
@@ -1040,7 +1040,7 @@ void fn_80277A14(void *arg0, int arg1) {
     lbl_804A0C60[arg1].f10 = lbl_804A0C60[arg1].f14;
     lbl_804A0C60[arg1].f140 = getRegisteredObject(lbl_804A0C60[arg1].f20);
     sp8 = 0;
-    fn_8026A51C(&lbl_804A0C60[arg1], &sp8, arg1);
+    updateCameraPerFrameThunk(&lbl_804A0C60[arg1], &sp8, arg1);
     if (modeTimerPastIntro() != 0) {
         buildTipsViewMatrix((char *)arg0 + 0x58, (char *)arg0 + 0xBC);
         return;

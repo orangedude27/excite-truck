@@ -2688,7 +2688,7 @@ extern float lbl_80563C20;
 /* Tail-call thunk: forwards the caller's arguments (camera record, one-shot
  * reset flag, camera index) unchanged to updateCameraPerFrame, the per-frame camera
  * transform update and mode dispatcher. */
-void fn_8026A51C(void) {
+void updateCameraPerFrameThunk(void) {
     ((void (*)(void))updateCameraPerFrame)();
 }
 
