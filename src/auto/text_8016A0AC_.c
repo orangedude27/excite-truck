@@ -109,7 +109,7 @@ extern f32 lbl_80561978;
 extern f32 lbl_8056197C;
 
 /* Empty stub. */
-void fn_8016A0AC(void) {
+void noopPrevPositionElementInit(void) {
 }
 
 /* Once the scene's objects exist, register their names (buildModelEntryPool) and
@@ -307,7 +307,7 @@ void fn_8016A438(void)
   f32 c70 = lbl_80561970;
   f32 c60 = lbl_80561960;
   f32 c74 = lbl_80561974;
-  f32 now;
+  register f32 now;
   f32 t;
   f32 scale;
   f32 c7c = lbl_8056197C;
