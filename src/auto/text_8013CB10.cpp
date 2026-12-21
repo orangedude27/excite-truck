@@ -4751,7 +4751,7 @@ extern "C" s32 zoneStubAlwaysFalse(void) {
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
  * (zoneMasterSlot14Noop..fn_80144358), between the return-0 stubs zoneStubAlwaysFalse and
  * unimplementedZoneStubFalse.  Calling it does nothing; it compiles to a bare 'blr'. */
-extern "C" void zoneNoopCallbackStub6(void) {
+/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneStubAlwaysFalse..unimplementedZoneStubFalse); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub6(void) {
 }
 
 /* Zone-system virtual stub: one of the unimplemented overrides in the
