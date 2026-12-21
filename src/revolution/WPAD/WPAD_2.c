@@ -3705,7 +3705,7 @@ void wpadStartFastSync(void) {
 /* WPAD-internal fast-simple-sync stopper: tail-calls wudStopSimpleSyncLoop, which stops
    the simple-sync loop when the WUD library is running and reports whether it
    was active (the home-button sync-check alarm callback reads that result). */
-void wpadStopFastSync(void) { wudStopSimpleSyncLoop(); }
+/* Stops the WPAD fast simple-sync loop by tail-calling wudStopSimpleSyncLoop; the home-button sync-check alarm callback reads that result. */ void wpadStopFastSync(void) { wudStopSimpleSyncLoop(); }
 
 /* Tail-call thunk forwarding to WUDSetSyncSimpleCallback to install the simple-sync
  * completion callback; the previous callback (returned in r3) still reaches the caller. */
