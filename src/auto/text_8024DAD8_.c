@@ -118,7 +118,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     extern void freeCarClassObjects(void);
     extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32);
     extern s32 getHeapRingAllocBytes(s32);
-    extern s32 fn_80265D58(void);
+    extern s32 getHeapRingThirdFigureStub(void);
     extern void fn_80257C10(void *);
     extern s32 freeNewArrayBlock(s32);
     extern s32 releaseArtSet(s32);
@@ -233,14 +233,14 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             m.info1[0] = (s32)&lbl_80344170[0x148];
             m.info1[1] = getHeapRingAllocBytes(0);
             m.info1[2] = getHeapRingAllocBytes(1);
-            m.info1[3] = fn_80265D58();
+            m.info1[3] = getHeapRingThirdFigureStub();
             result = runDescriptorUiFlow((s32 *)&m.dlg1, -999, -999, 1);
         }
         if (*(bool *)(g + 0x1c) || result == -2) {
             m.info2[0] = (s32)&lbl_80344170[0x158];
             m.info2[1] = getHeapRingAllocBytes(0);
             m.info2[2] = getHeapRingAllocBytes(1);
-            m.info2[3] = fn_80265D58();
+            m.info2[3] = getHeapRingThirdFigureStub();
             rec = (u8 *)findRecordByName((s32)(m.screen + 0x60), 0);
             list = (void **)constructChassisList(*(s32 *)(rec + 0x98));
             for (i = 0; i < *(s32 *)(rec + 0x98); i++) {

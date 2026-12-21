@@ -138,7 +138,7 @@ void MSingle_RunEventFrame(void *context, void *result, s32 reset) {
 }
 
 extern s32 getHeapRingAllocBytes(s32);
-extern s32 fn_80265D58(void);
+extern s32 getHeapRingThirdFigureStub(void);
 extern s32 isGameActive(void);
 extern void fn_8012BF28(void);
 extern void resetEventContext(void *);
@@ -182,7 +182,7 @@ void MSingle_DoEvent(s32 cupIndex, s32 eventIndex, s32 resultBuffer, s32 mirrorM
         frame.resource = eventResource;
         frame.resource0 = getHeapRingAllocBytes(0);
         frame.resource1 = getHeapRingAllocBytes(1);
-        frame.resource2 = fn_80265D58();
+        frame.resource2 = getHeapRingThirdFigureStub();
         if (isGameActive() != 0)
             fn_8012BF28();
         resetEventContext(&frame.context);
