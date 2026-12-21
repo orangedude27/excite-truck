@@ -2204,7 +2204,7 @@ extern "C" s32 drawParticleSystem(void *arg0) {
 }
 
 // Trivial virtual getter on the title-screen plane object: always returns 0.
-extern "C" u8 titlePlaneAlwaysZeroGetter(void) {
+/* Trivial virtual getter on the title-screen plane object: always returns 0. */ extern "C" u8 titlePlaneAlwaysZeroGetter(void) {
     return 0;
 }
 
