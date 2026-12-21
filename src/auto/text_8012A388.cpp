@@ -3261,7 +3261,7 @@ extern "C" s32 startResourceStream(void *arg0, s32 path, s32 typeTag, s32 *idOut
 }
 
 /* Returns the stream's boundary: the file offset the read-ahead reader has reached. */
-extern "C" s32 fn_8012EE78(void *arg0) {
+extern "C" s32 getResourceStreamBoundary(void *arg0) {
     return ((ResourceStream *)arg0)->boundary;
 }
 
