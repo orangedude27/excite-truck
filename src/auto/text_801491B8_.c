@@ -537,7 +537,7 @@ void adjustResizeParamClamped(void *unused, float *delta, float *params) {
 }
 
 /* Getter returning a pointer to the "Scale" name string (sScaleMenuLabel). */
-s32 *fn_80149580(void) {
+s32 *getScaleMenuLabel(void) {
     return &sScaleMenuLabel;
 }
 
