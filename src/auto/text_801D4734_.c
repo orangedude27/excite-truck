@@ -183,7 +183,7 @@ extern "C" void fn_801D4734(void) {
 
 /* Thunk: forwards to resolveAllAseElementLinks, which invokes resolveAseElementLinks on every action
  * sequence registered in the global list at actionSequenceList. */
-void raceStartResolveAseLinks(void) {
+/* Race-start thunk: resolves cross-element ASE links for every action sequence via resolveAllAseElementLinks. */ void raceStartResolveAseLinks(void) {
     resolveAllAseElementLinks();
 }
 
