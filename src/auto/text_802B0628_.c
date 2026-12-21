@@ -990,10 +990,9 @@ extern void StackAlloc_applyCurrent(void);
     return ((int *)table)[1];
 }
 
-/* No-op subsystem hook called at the start of the manager's render/dispatch
- * pass (drawLitBillboardPass); this build leaves it empty. */
-void noopBillboardPassHook(void) {
-}
+/* No-op hook called at the start of the manager's render/dispatch pass
+ * (drawLitBillboardPass); left empty in this build. */
+void noopBillboardPassHook(void) {}
 
 /* Copy the 3-float point at index from pointBuffer's +0x318 point table into *outPoint. */ void copyPointFromBuffer(void *pointBuffer, void *outPoint, int index) {
     /* Copy the 3-component point at `index` from pointBuffer's +0x318 vector table into *outPoint. */
