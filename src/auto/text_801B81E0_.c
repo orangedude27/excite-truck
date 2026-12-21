@@ -258,8 +258,7 @@ extern "C" void initArenaEvent(const ArenaEventScene *sceneData)
 }
 #pragma cplusplus off
 void* getArenaMaster(void) {
-    /* gArenaMaster is the global master object (the arena-event master), created
-     * by createArenaMaster and cleared on shutdown; return it. */
+    /* Return the arena-event master object gArenaMaster (the one createArenaMaster built for the current event, or the "null_amaster" null object; 0 between shutdownArenaMaster and the next event). */
     #define gGlobalObject gArenaMaster
     return gGlobalObject;
     #undef gGlobalObject
