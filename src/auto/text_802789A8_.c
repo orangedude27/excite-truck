@@ -11,5 +11,5 @@ void noopSceneCallbackInitHook(void) {}
 
 /* No-op subsystem hook: called during the game/menu shutdown sequence
  * (ShutdownGameMenuSubsystems), between the road-sound and scene-handler teardown steps. */
-void menuShutdownEmptyHook(void) {}
+/* No-op subsystem hook called during the game/menu shutdown sequence, between the road-sound and scene-handler teardown steps; empty in this build. */ void menuShutdownEmptyHook(void) {}
 
