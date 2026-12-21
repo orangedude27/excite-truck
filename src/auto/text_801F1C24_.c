@@ -1924,7 +1924,7 @@ void addFacingDrawEntry(void *unused, int target, int baseValue, int param) {
     MlistAddDrawEntry(target, object);
 }
 /* Empty stub. */
-void fn_801F4550(void) {
+void noopStub801F4550(void) {
 
 }
 
