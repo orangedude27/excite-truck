@@ -49,7 +49,7 @@ void mpClientRestartStub(void) {}
 
 /* No-op MP-client stub taking a mode/flags argument (called with 2 from the
    game-loop restart menu in handleGameLoopMenuConfirm); this build has no MP client. */
-void mpClientEmptyModeStub(int mode) {
+/* No-op MP-client stub taking a mode/flags argument (called with 2 from handleGameLoopMenuConfirm); this build has no MP client. */ void mpClientEmptyModeStub(int mode) {
 }
 
 /* Stub getter, always 0: the third memory figure of the debug "info" blocks,
