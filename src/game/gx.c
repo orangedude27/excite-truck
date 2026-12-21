@@ -1779,7 +1779,7 @@ void writeCaptureHeader(int fileHandle, short width, short height) {
 }
 /* No-op hook in the tiled movie renderer (fn_802D09E8): called when its tile
    counter has been reset to -1 (movie playback stopped); nothing to clean up. */
-void movieRenderNoopHook(void) {
+/* No-op hook in the tiled movie renderer: called when its tile counter has been reset to -1 (movie playback stopped); nothing to clean up. */ void movieRenderNoopHook(void) {
 }
 
 void fn_802D09E8(void) {
