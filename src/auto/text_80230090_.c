@@ -17,7 +17,7 @@ extern u32 screenHeightPx;
 extern f32 lbl_80563614;
 extern f32 sAnimHalf;
 extern f32 sAnimMinPeriod;
-f64 fn_8002EFB4();
+f64 fmodThunk();
 extern f32 getActiveTimeSeconds();
 extern void unpackColor(u32, u8 *, u8 *, u8 *, u8 *);
 extern void *getCurrentUIContext(void);
@@ -479,7 +479,7 @@ float updateTimePhase(float currentTime, float period) {
     /* Store the current time base and compute the remaining time offset within the period. */
     float phaseRemainder;
     sAnimTimeBase = currentTime;
-    phaseRemainder = (float)fn_8002EFB4();
+    phaseRemainder = (float)fmodThunk();
     if (phaseRemainder < lbl_80563614) phaseRemainder += period;
     return sAnimTimeOffset = period - (float)(double)phaseRemainder;
 }
@@ -492,7 +492,7 @@ float updateTimePhase(float currentTime, float period) {
  * plus the global phase base, bias a negative remainder up into [0,period), normalize
  * by the period and mirror around 0.5 (the first half returns 1 - value). */
 float computeWrappedMirroredPhase(float time, float period) {
-    float value = (float)fn_8002EFB4(time + sAnimTimeOffset);
+    float value = (float)fmodThunk(time + sAnimTimeOffset);
     if (value < lbl_80563614) value += period;
     value /= period;
     if (value < sAnimHalf) value = lbl_80563610 - value;

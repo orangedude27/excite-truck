@@ -2033,7 +2033,7 @@ extern u8 lbl_8055E52A;
 extern void applyForceAtPoint(void *, f32 *, f32 *);
 extern f64 cos(f32);
 extern f64 sin(f32, f32, f32);
-extern M2C_UNK fn_8002EFB4(f32, f64);
+extern M2C_UNK fmodThunk(f32, f64);
 extern s32 getGlobalModeFlagPrevFrame(void);
 extern s32 getMenuHoldsGamePrevFrame(void);
 extern void setTruckFloat25E8(void *, f32);
@@ -2482,7 +2482,7 @@ void fn_80191AB4(void *arg0) {
     getZeroFloatParam((*(void **)((char *)(arg0) + 0x34)), temp_f1_12);
     temp_r29 = ((u32) gFrameCount >> 1U) & 1;
     if ((getGlobalModeFlagPrevFrame() == 0) && (isReplayModeActive() != 0) && (getMenuHoldsGamePrevFrame() == 0) && (temp_r30_3 = (*(void **)((char *)(arg0) + 0x34)), __fabsf((*(f32 *)((char *)(temp_r30_3) + 0x2690))) <= s_floatEpsilon)) {
-        fn_8002EFB4(sCurrentGameTime, lbl_80562120);
+        fmodThunk(sCurrentGameTime, lbl_80562120);
         if (temp_r29 != 0) {
             var_f2_2 = lbl_80562094;
         } else {

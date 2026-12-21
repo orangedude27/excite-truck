@@ -127,7 +127,7 @@ extern "C" void drawScrollingOverlayQuad(s32, s32, f32, f32, f32, f32, f32, f32,
 extern "C" void drawTextWithXWrap(s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void fn_80230650(s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32);
 extern "C" void drawTextWithYWrap(s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32);
-extern "C" double fn_8002EFB4(double, double);
+extern "C" double fmodThunk(double, double);
 extern "C" double sin(double);
 extern "C" f32 lbl_805634C0;
 extern "C" f64 lbl_805634D0;
@@ -1501,7 +1501,7 @@ extern "C" void drawArtWidget(void *widget)
           /* Even selection: pulse the picture's size on a 1 Hz sine
              (amplitude 0..10.0f) about the point (x, y). */
           f32 size = lbl_805634C8;  /* 10.0f pulse amplitude */
-          f32 t = (f32) fn_8002EFB4(getActiveTimeSeconds(), lbl_805634D0);  /* fmod(time, 1.0) */
+          f32 t = (f32) fmodThunk(getActiveTimeSeconds(), lbl_805634D0);  /* fmod(time, 1.0) */
           f32 s = (f32) sin(lbl_805634D8 * t);  /* sin(2 * pi * t) */
           f32 amp = (size * (floatHalf + (floatHalf * s))) - (size * floatHalf);
           drawPictureScaled(obj, sel, -1, x - (floatHalf * amp), y + (floatHalf * amp), zeroScalar, amp + ((f32) ((VfObj *) self)->vf28()), amp + ((f32) ((self->bottom) - (self->y))));

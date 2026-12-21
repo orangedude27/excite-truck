@@ -919,7 +919,7 @@ void fn_80136414(void *arg0, const void *arg1, s32 arg2) {
     *(float *)((char *)arg0 + 4) = fraction / divisor;
 }
 
-extern double fn_8002EFB4(double, double);
+extern double fmodThunk(double, double);
 extern void Abend_Log(const char *, ...);
 extern const char lbl_8032BE30[];
 #pragma push
@@ -948,10 +948,10 @@ extern "C" void samplePathAtDistance(PathSample *out, Unk_80135278 *self, float 
     tag = *(s32 *)((char *)self + 0xc);
     if (distance > lbl_80561320) {
         pathLength = (float *)(path + 8);
-        wrappedDistance = (float)fn_8002EFB4(distance, *pathLength);
+        wrappedDistance = (float)fmodThunk(distance, *pathLength);
     } else {
         pathLength = (float *)(path + 8);
-        wrappedDistance = *pathLength - (float)fn_8002EFB4(-distance, *pathLength);
+        wrappedDistance = *pathLength - (float)fmodThunk(-distance, *pathLength);
     }
     guard = 0x2710;
     node = *(char **)(path + 0x1c);
@@ -999,8 +999,8 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
   register s32 unk34;
   register s32 offset;
   register void *data;
-  register s32 pos;
   register s32 count;
+  register s32 pos;
   register s32 same;
   s32 i;
   s32 j;
@@ -1024,9 +1024,9 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
     pos = (length + (pos - unk34)) % length;
   }
   count = a->unk_54;
-  i = ((pos >> 16) + (count + offset)) % count;
+  i = ((count + offset) + (pos >> 16)) % count;
   j = (i + 1) % count;
-  value = (a->unk_8 * (b->unk_50[j] - b->unk_50[((pos >> 16) + (count + offset)) % count])) + b->unk_50[i];
+  value = (a->unk_8 * (b->unk_50[j] - b->unk_50[((count + offset) + (pos >> 16)) % count])) + b->unk_50[i];
   if (same)
   {
     result = (a->unk_8 * (a->unk_50[j] - a->unk_50[i])) + a->unk_50[i];

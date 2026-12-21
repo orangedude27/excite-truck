@@ -201,7 +201,7 @@ extern float lbl_8055FAF8, lbl_80564D98, sOnePointZero, lbl_80564D90, lbl_80564D
 extern double lbl_80564DA0;
 extern float getWaterWaveRate(void);
 extern float readFrameTime(void);
-extern double fn_8002EFB4(double, double);
+extern double fmodThunk(double, double);
 extern double cos(double);
 extern void scaleClipPlanes(float);
 extern void gxSetTexCoordMtxFlag(void);
@@ -265,7 +265,7 @@ void fn_802BF160(void)
   {
     register float f3;
     f1 = (f1 = lbl_8055FAF8) + (f0 = point[2]);
-    f27 = (float) fn_8002EFB4((double) f1, lbl_80564DA0);
+    f27 = (float) fmodThunk((double) f1, lbl_80564DA0);
     f1 = f27;
     f2 = (float) cos((double) f1);
     f0 = point[0];
@@ -1286,7 +1286,7 @@ extern void fn_802C03F0(void *arg0)
   {
     ((int *) s)[64 + i] = lbl_802FAC30[i];
   }
-  s[67] = (float) fn_8002EFB4(lbl_80564DD8 * getGameTimeSeconds(lbl_802FAC30[6], lbl_802FAC30[5], lbl_802FAC30[4], lbl_802FAC30[3], lbl_802FAC30[2], lbl_802FAC30[1], lbl_802FAC30[0]), lbl_80564DE0);
+  s[67] = (float) fmodThunk(lbl_80564DD8 * getGameTimeSeconds(lbl_802FAC30[6], lbl_802FAC30[5], lbl_802FAC30[4], lbl_802FAC30[3], lbl_802FAC30[2], lbl_802FAC30[1], lbl_802FAC30[0]), lbl_80564DE0);
   ((void (*)(int, void *)) gxLoadTexMtx)(2, &s[64]);
   f1 = lbl_80564E1C * s[94];
   if (f1 <= sOnePointZero)

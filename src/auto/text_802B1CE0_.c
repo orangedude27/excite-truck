@@ -772,7 +772,7 @@ check:
 
 extern double cos(float);
 extern double sin(float);
-extern double fn_8002EFB4(float, double);
+extern double fmodThunk(float, double);
 extern float randFloatInRange(float, float);
 extern float getGameTimeSeconds(void);
 extern void buildCameraBasis(float *);
@@ -934,10 +934,10 @@ int drawMaterialGroup(int arg0)
       j = 0;
       do
       {
-        angle = (float) fn_8002EFB4(((scaleX * ((float) j)) / scaleY) + normal, lbl_80564C18);
+        angle = (float) fmodThunk(((scaleX * ((float) j)) / scaleY) + normal, lbl_80564C18);
         sine = (float) sin(angle);
         entry[3] = (*((float *) (obj + 8))) * ((float) sine);
-        angle = (float) fn_8002EFB4(((scaleX * ((float) j)) / scaleY) + (scaleZ * normal), lbl_80564C18);
+        angle = (float) fmodThunk(((scaleX * ((float) j)) / scaleY) + (scaleZ * normal), lbl_80564C18);
         cosine = (float) cos(angle);
         j++;
         entry[5] = (*((float *) (obj + 8))) * ((float) cosine);

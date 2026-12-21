@@ -141,7 +141,7 @@ extern f32 gFloatOnePointFive;
 extern f32 gFloatOnePointEight;
 extern char sCenterItemScaleAssertMsg[];
 extern f64 lbl_80560278;
-extern f64 fn_8002EFB4(f64);
+extern f64 fmodThunk(f64);
 extern void getGameTimeSeconds(void);
 extern char centerItemColorPanicMsg[];
 extern s32 Abend_Panic(void *, ...);
@@ -2312,12 +2312,12 @@ extern f32 gFloatOnePointFive;
 extern f32 gFloatOnePointEight;
 extern char sCenterItemScaleAssertMsg[];
 extern f64 lbl_80560278;
-extern f64 fn_8002EFB4(f64);
+extern f64 fmodThunk(f64);
 extern void getGameTimeSeconds(void);
 extern s32 gGlyphIndexTable[];
 #define sBlinkPeriodSec lbl_80560278
 #define sBlinkHalfDuty gFloatHalf
-#define Math_fmod(x, y) ((f64 (*)(f32, f64))fn_8002EFB4)(x, y)
+#define Math_fmod(x, y) ((f64 (*)(f32, f64))fmodThunk)(x, y)
 #define Game_getTimeSec() ((f32 (*)(void))getGameTimeSeconds)()
 
 enum {
@@ -2540,7 +2540,7 @@ __repair_literal = 1;
             break;
         case 5:
             drawShadowedText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
-            if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > lbl_805602A0)
+            if ((f32)((f64 (*)(f32, f64))fmodThunk)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > lbl_805602A0)
                 drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - gUiTextInset, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
@@ -2642,7 +2642,7 @@ void fn_8000E874(s32 arg0) {
             break;
         case 5:
             drawScaledText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            if ((f32)((f64 (*)(f32, f64))fn_8002EFB4)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > 0.1f)
+            if ((f32)((f64 (*)(f32, f64))fmodThunk)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > 0.1f)
                 drawScaledText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:

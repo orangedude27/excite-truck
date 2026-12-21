@@ -432,7 +432,7 @@ void fn_801720FC(float *__restrict arg0, int arg1, float arg2) {
 }
 #pragma scheduling on
 extern void *DrawList_getCurrentMatrix(void);
-extern double fn_8002EFB4(float, double);
+extern double fmodThunk(float, double);
 extern float lbl_80561A44, targetMarkerFadeNear, lbl_80561A6C;
 extern float lbl_80561A70, lbl_80561A74, lbl_80561A7C;
 extern double lbl_80561A88;
@@ -471,7 +471,7 @@ extern float lbl_80561A70, lbl_80561A74;
   {
     float phase = lbl_80561A7C * (lbl_80561A80 * ((float) carIndex));
     float time = sCurrentGameTime;
-    wave = ((float) fn_8002EFB4(phase + time, lbl_80561A88)) - fltOne;
+    wave = ((float) fmodThunk(phase + time, lbl_80561A88)) - fltOne;
   }
   bob = bobBase + (bobAmp * (fltOne - ((wave * wave) / fltOne)));
   pos[1] += bob;

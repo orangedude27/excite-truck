@@ -1389,7 +1389,7 @@ void fn_801E8F10(long arg0) {
 #pragma push
 #pragma processor 750
 void drawCourseModel(void) {
-    extern double fn_8002EFB4(double, double);
+    extern double fmodThunk(double, double);
     extern float getWorldScaleFactor(void);
     extern void fn_802C7D54(long, float *, long, float, float, float);
     extern double lbl_80562E10;
@@ -1425,7 +1425,7 @@ void drawCourseModel(void) {
         transformMtx[10] = sZero;
         transformMtx[11] = sZero;
         gameTime = ((float (*)(float))getGameTimeSeconds)(sOne);
-        offsetX = sOne - (float)fn_8002EFB4(gameTime, sScrollPeriod);
+        offsetX = sOne - (float)fmodThunk(gameTime, sScrollPeriod);
         baseY = sZero;
         carIndex = GetPlayerCarIndex((long)sCurrentPlayer);
         if (carIndex < 8) carEntry = sCarEntries[carIndex];

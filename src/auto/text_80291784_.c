@@ -275,7 +275,7 @@ void fn_80291B9C(void *arg0, float *arg1, float arg2) {
 extern double fabs(double);
 extern double sin(double);
 extern double cos(double);
-extern double fn_8002EFB4(double, double);
+extern double fmodThunk(double, double);
 extern void fn_802D3BB4(int, float *, float *, float *, unsigned int, float);
 extern int sScreenWidth;
 extern float lbl_80564494, lbl_805644A4, lbl_805644A8, lbl_805644AC;
@@ -320,7 +320,7 @@ void drawFlareQuad(void *arg0, int arg1) {
 
     color = (color & 0x00FFFFFF) | (amount << 24);
     if (arg1 == 0) {
-        angle = fn_8002EFB4((pos.x - pos.y) / 50.0f, 6.2831855f);
+        angle = fmodThunk((pos.x - pos.y) / 50.0f, 6.2831855f);
         s = sin(angle);
         c = cos(angle);
         a[0] = c;
@@ -392,9 +392,9 @@ void drawFlareTable(void *arg0) {
         float vz, vy, vx;
         scale = 1.0f < scale ? 1.0f : scale;
         scale = scale > 0.0f ? scale : 0.0f;
-        vz = s[2] + scale * (e[2] - s[2]);
-        vy = s[1] + scale * (e[1] - s[1]);
-        vx = s[0] + scale * (e[0] - s[0]);
+        vz = scale * (e[2] - s[2]) + s[2];
+        vy = scale * (e[1] - s[1]) + s[1];
+        vx = scale * (e[0] - s[0]) + s[0];
         v[2] = vz;
         v[0] = vx;
         v[1] = vy;
@@ -476,7 +476,7 @@ void fn_8029222C(void) {
     int *base;
     char *p;
     int count;
-    char zero;
+    int zero;
     if (gLensFlareActive == 0) return;
     p = (char *)&gFlareTable;
     base = (int *)p;

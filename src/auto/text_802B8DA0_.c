@@ -1050,7 +1050,7 @@ extern "C" void *acquireRenderEntry(int, void *);
 extern "C" void fn_80136414(void *, void *, int);
 extern "C" void destroySubobject(void *, int);
 extern "C" double mslSqrt(void *, void *, short, float, float, float);
-extern "C" double fn_8002EFB4(void *, float, double, float);
+extern "C" double fmodThunk(void *, float, double, float);
 extern "C" void Abend_Log(void *, ...);
 extern "C" void *lbl_8055FA78;
 extern "C" void *lbl_8055FA84;
@@ -1067,7 +1067,7 @@ extern void *acquireRenderEntry(int, void *);
 extern void fn_80136414(void *, void *, int);
 extern void destroySubobject(void *, int);
 extern double mslSqrt(void *, void *, short, float, float, float);
-extern double fn_8002EFB4(void *, float, double, float);
+extern double fmodThunk(void *, float, double, float);
 extern void *lbl_8055FA78;
 extern char lbl_8034A9C0[];
 extern char s_tookMsFormat[];
@@ -1218,7 +1218,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
 
                     hit.GetPos(&record->pos);
                     hit.GetDir(&record->dir);
-                    record->vOffset = (float)((double (*)(double, double))fn_8002EFB4)(buffer->scaleV * hit.GetDist(), 1.0);
+                    record->vOffset = (float)((double (*)(double, double))fmodThunk)(buffer->scaleV * hit.GetDist(), 1.0);
 
                     {
                         Vec2 pos = record->pos;
@@ -1752,14 +1752,14 @@ void resetRenderStatistics(void) {
 #pragma scheduling on
 #pragma pop
 void fn_802BAFF8(void ***arg0, int *arg1) {
+    int count;
     int zero = 0;
     arg0 = (void ***)*arg0;
     while (*(void **)arg0 != 0) {
         void *entry = *(void **)arg0;
         void *queue = *(void **)((char *)entry + 4);
         int *slot = 0;
-        void *pool = *(void **)&gRecordManager;
-        int count;
+        register void *pool = *(void * volatile *)&gRecordManager;
         if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
             void *node = 0;
             if (*(volatile int *)((char *)pool + 8) + 1 <= *(volatile int *)((char *)pool + 0xC)) {

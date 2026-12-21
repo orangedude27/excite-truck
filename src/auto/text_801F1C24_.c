@@ -2124,7 +2124,7 @@ void fn_801F4B14(void) {
 #pragma push
 #pragma paired_single off
 #pragma paired off
-extern double fn_8002EFB4(float, double);
+extern double fmodThunk(float, double);
 extern int fn_802C7A3C(float, float, float);
 extern double lbl_80562FA0;
 extern float lbl_80562FA8;
@@ -2172,8 +2172,8 @@ void drawFlaggedWaveModels(void *collection, int drawContext) {
             lowValue = ((float *)entry)[3];
             local.scaledHigh = highValue * timeScale;
             local.scaledLow = lowValue * timeScale;
-            highPhase = (float)fn_8002EFB4(local.scaledHigh, lbl_80562FA0);
-            waveHandle = fn_802C7A3C((float)fn_8002EFB4(local.scaledLow, lbl_80562FA0),
+            highPhase = (float)fmodThunk(local.scaledHigh, lbl_80562FA0);
+            waveHandle = fn_802C7A3C((float)fmodThunk(local.scaledLow, lbl_80562FA0),
                                      highPhase, lbl_80562FA8);
             MRModel_SubmitInstanceAt(entry[1], local.values, waveHandle, -1);
         }

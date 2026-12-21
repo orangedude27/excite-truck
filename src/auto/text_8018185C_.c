@@ -127,7 +127,7 @@ extern void resetCarEngineSoundState(int, int);
 extern void fn_801E9DD0(void *, float, float);
 extern void resetCameraFollowState(void *, int, int);
 extern void applyWaveAnimationOffsets();
-extern double fn_8002EFB4(float, double); /* fmod: frame-time phase wrapped by a wave period */
+extern double fmodThunk(float, double); /* fmod: frame-time phase wrapped by a wave period */
 extern double sWavePeriodZ, sWavePeriodY, sWavePeriodX; /* fmod divisors ~0.2, 0.14, 0.16 (z,y,x wave periods) */
 extern float sWaveAmplitudeY, sWaveCenterY, sWaveAmplitudeX, sWaveCenterX, sPositionWaveScale; /* amplitudes 1954.35/1681.65, centres 0.07/0.08, position scale -227.25 */
 typedef struct Mtx3x4Words { int value[12]; } Mtx3x4Words;
@@ -2738,13 +2738,13 @@ void applyWaveAnimationOffsets(void *object) {
     zeroVector[2] = 0.0f;
     if (*(int *)((char *)object + 0x26C4) != 0) {
         time = sCurrentGameTime;
-        phase = (float)fn_8002EFB4(time, sWavePeriodZ); /* fmod: one z-wave cycle */
+        phase = (float)fmodThunk(time, sWavePeriodZ); /* fmod: one z-wave cycle */
         centered = phase - WAVE_CENTER_Z;
         zWave = sWaveAmplitudeZ * centered;
-        phase = (float)fn_8002EFB4(time, sWavePeriodY); /* one y-wave cycle */
+        phase = (float)fmodThunk(time, sWavePeriodY); /* one y-wave cycle */
         centered = phase - sWaveCenterY;
         yWave = sWaveAmplitudeY * centered;
-        phase = (float)fn_8002EFB4(time, sWavePeriodX); /* one x-wave cycle */
+        phase = (float)fmodThunk(time, sWavePeriodX); /* one x-wave cycle */
         waveOffset[1] = yWave;
         centered = phase - sWaveCenterX;
         waveOffset[2] = zWave;

@@ -499,14 +499,18 @@ extern float  lbl_80563FC4, lbl_80563FD8, lbl_80563FFC, lbl_80564000, lbl_805640
 #pragma push
 #pragma processor 750
 int fn_80274730(void *arg0, float arg1, float arg2, float arg3, float arg4) {
+char *__repair_addr;
+
     float up[3], forward[3], side[3], right[3];
     char *p=arg0;
     float x,y,z,d,scale,dist,lower,angle,ratio,speed,v;
     float th;
-    x=(*(float *)(p+0x4c))-(*(float *)(p+0x7c)); y=(*(float *)(p+0x50))-(*(float *)(p+0x80)); z=(*(float *)(p+0x54))-(*(float *)(p+0x84));
+__repair_addr = (char *)(p+0x4c);
+
+    x=(*(float *)(__repair_addr))-(*(float *)(p+0x7c)); y=(*(float *)(p+0x50))-(*(float *)(p+0x80)); z=(*(float *)(p+0x54))-(*(float *)(p+0x84));
     (*(float *)(p+0x70))=x; (*(float *)(p+0x74))=y; (*(float *)(p+0x78))=z;
     th=s_floatEpsilon[0];
-    if ((y=(float)__fabs(x))<=th && (float)__fabs(z)<=th) {
+    if ((float)__fabs((double)x)<=th && (float)__fabs((double)z)<=th) {
         (*(float *)(p+0x70))=(*(float *)(p+0xd8)); (*(float *)(p+0x78))=(*(float *)(p+0xe0));
     }
     up[0]=lbl_80563FB0; up[1]=lbl_80563FAC; up[2]=lbl_80563FB0;
@@ -1218,7 +1222,7 @@ void fn_80275938(void *arg0) {
 #pragma pop
 extern float sCurrentGameTime, lbl_8055F588, lbl_80563FC4, lbl_80563FD8, lbl_80564040;
 extern double lbl_80564038;
-extern double fn_8002EFB4(float, double);
+extern double fmodThunk(float, double);
 extern int probeGroundSurface(void *, float *);
 #pragma processor 750
 void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
@@ -1239,7 +1243,7 @@ void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
   float c;
   float py;
   float factor;
-  angle = (float) fn_8002EFB4(farg2 * sCurrentGameTime, 6.2831854820251465);
+  angle = (float) fmodThunk(farg2 * sCurrentGameTime, 6.2831854820251465);
   *((float *) (p + 0x15C)) = angle;
   s = farg0 * ((float) sin(angle));
   c = farg0 * ((float) cos(*((float *) (p + 0x15C))));
@@ -1252,12 +1256,12 @@ void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
   if (probeGroundSurface(p + 0x1EC, (float *) (&pos)) == 0)
   {
     float temp2;
-    factor = 0.5f;
+    factor = lbl_80563FC4;
     py = lbl_80563FD8 + lbl_8055F588;
     pos.y = py;
     temp2 = pos.z;
     temp.z = temp2 + (factor * ((*((float *) (p + 0xEC))) - temp2));
-    temp.y = pos.y + (factor * ((*((float *) (p + 0xE8))) - pos.y));
+    temp.y = py + (factor * ((*((float *) (p + 0xE8))) - py));
     temp.x = pos.x + (factor * ((*((float *) (p + 0xE4))) - ((0, pos.x))));
     pos.x = temp.x;
     pos.y = temp.y;

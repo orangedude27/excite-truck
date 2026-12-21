@@ -11,7 +11,7 @@ public:
 };
 #pragma cplusplus off
 extern int gCarTable[4];
-extern double fn_8002EFB4(void);
+extern double fmodThunk(void);
 extern void drawArtPanel(int, int);
 extern void fn_80128668(void*);
 extern void* gEffectManager;
@@ -365,9 +365,9 @@ extern "C" void drawArtPanelDefaultColor(void *object, int unused, int value) {
 }
 #pragma cplusplus reset
 
-/* Single-precision fmod: double remainder fn_8002EFB4(a, b) rounded to float. */ float fmodSingle(double a, double b) {
-    /* Single-precision fmod: compute the double-precision remainder fn_8002EFB4(x, y) and round it to float. */
-    return (float)((double (*)(double, double))fn_8002EFB4)(a, b);
+/* Single-precision fmod: double remainder fmodThunk(a, b) rounded to float. */ float fmodSingle(double a, double b) {
+    /* Single-precision fmod: compute the double-precision remainder fmodThunk(x, y) and round it to float. */
+    return (float)((double (*)(double, double))fmodThunk)(a, b);
 }
 
 typedef void (*Fn)(void *);

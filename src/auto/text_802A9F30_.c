@@ -7,7 +7,7 @@ extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 extern unsigned char randomIntInRange(int, int, int);
 extern float randFloatBetween(float, float);
-extern double fn_8002EFB4(float, double);
+extern double fmodThunk(float, double);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -257,7 +257,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     float *temp;
 
     temp = (float *)((char *)arg0 + 0xC0);
-    *temp = (float)fn_8002EFB4(*temp + lbl_80564A08 * farg0, lbl_80564A10);
+    *temp = (float)fmodThunk(*temp + lbl_80564A08 * farg0, lbl_80564A10);
     if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == 0.0f && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
         float var_f4;
         float var_f3;
@@ -1034,7 +1034,7 @@ void fn_802AB770(int arg0) {
     extern double __fabs(double);
     extern float readFrameTime(void);
     extern float randFloatBetween(float, float);
-    extern double fn_8002EFB4(float, double);
+    extern double fmodThunk(float, double);
     extern int setViewRangeEnabled(int);
     extern int setModelColor(int);
     extern void getViewScaleRange(int *, int *, int *);
@@ -1073,7 +1073,7 @@ void fn_802AB770(int arg0) {
     angleBelowLimit = angle < lbl_80564A00;
     active = 1;
     if (angleBelowLimit != 0) {
-        angleValue = (float)fn_8002EFB4(angle, lbl_80564AA0);
+        angleValue = (float)fmodThunk(angle, lbl_80564AA0);
         angleWithinLimit = angleValue > lbl_80564A34;
         if (angleWithinLimit == 0)
             active = 0;
@@ -1323,7 +1323,7 @@ void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float de
     angleBelowLimit = angle < lbl_80564A00;
     active = 1;
     if (angleBelowLimit != 0) {
-        angleValue = (float)fn_8002EFB4(angle, lbl_80564AA0);
+        angleValue = (float)fmodThunk(angle, lbl_80564AA0);
         angleWithinLimit = angleValue > lbl_80564A34;
         if (angleWithinLimit == 0)
             active = 0;
@@ -1380,4 +1380,4 @@ extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 unsigned char randomIntInRange(int, int, int);
 float randFloatBetween(float, float);
-double fn_8002EFB4(float, double);
+double fmodThunk(float, double);

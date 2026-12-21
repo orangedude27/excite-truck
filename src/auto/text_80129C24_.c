@@ -102,7 +102,7 @@ extern float s_ninetyNineThousand;
 }
 #pragma dont_inline off
 #pragma pop
-extern double fn_8002EFB4(double, double);
+extern double fmodThunk(double, double);
 extern float lbl_8056125C, rngOne, lbl_80561260, lbl_80561270, lbl_80561288, lbl_8056129C, lbl_805612A8, lbl_805612AC, lbl_805612B0, lbl_805612B4;
 extern double lbl_80561268, lbl_80561278, lbl_80561280, lbl_80561290, lbl_805612A0;
 #pragma push
@@ -110,30 +110,38 @@ extern double lbl_80561268, lbl_80561278, lbl_80561280, lbl_80561290, lbl_805612
 #pragma use_lmw_stmw off
 int fn_80129E34(void *arg0, int arg1, int arg2)
 {
-#pragma scheduling 603
   RngState *rng = (RngState *)arg0;
-  int a = (int)(float)fn_8002EFB4((float)arg1 / lbl_80561260, lbl_80561268) + 2;
-  int b = (int)(float)fn_8002EFB4((float)arg1, lbl_80561268) + 2;
-  int c = (int)(float)fn_8002EFB4((float)arg2 / lbl_80561270, lbl_80561278) + 1;
-  int d = (int)(float)fn_8002EFB4((float)arg2, lbl_80561280);
+  int a = (int)(float)fmodThunk((float)arg1 / lbl_80561260, lbl_80561268) + 2;
+  int b = (int)(float)fmodThunk((float)arg1, lbl_80561268) + 2;
+  int c = (int)(float)fmodThunk((float)arg2 / lbl_80561270, lbl_80561278) + 1;
+  int d = (int)(float)fmodThunk((float)arg2, lbl_80561280);
   int i;
   int j;
+  float temp;
   for (i = 0; i <= 96; i++)
   {
     float total = 0.0f;
     float v = 0.5f;
-    for (j = 0; j <= 23; j++)
+    j = 0;
+    if (j <= 23)
     {
-      int m = (int)(float)fn_8002EFB4((float)c * (float)fn_8002EFB4((float)(a * b), lbl_80561290), lbl_80561290);
-      a = b;
+    do
+    {
+      int m = (int)(float)fmodThunk((float)c * (float)fmodThunk((float)(a * b), lbl_80561290), lbl_80561290);
+      do { a = b;
       b = c;
       c = m;
-      d = (int)(float)fn_8002EFB4(53.0f * (float)d + 1.0f, lbl_80561280);
-      if ((float)fn_8002EFB4((float)(d * m), lbl_805612A0) >= 32.0f)
+      temp = 53.0f * (float)d + 1.0f;
+      d = (int)(float)fmodThunk(temp, lbl_80561280);
+      if ((float)fmodThunk((float)(d * m), lbl_805612A0) >= 32.0f)
       {
         total += v;
-      }
-      v *= 0.5f;
+      } } while (0);
+      v = v * (0.5f);
+    next_j:
+      j++;
+    }
+    while (j <= 23);
     }
     rng->table[i] = total;
   }
@@ -142,6 +150,7 @@ int fn_80129E34(void *arg0, int arg1, int arg2)
   rng->wrap = 16777213.0f / 16777216.0f;
   rng->index0 = 96;
   rng->index1 = 32;
+rng->index0 = 96;
   rng->initialized = 1;
 }
 #pragma pop

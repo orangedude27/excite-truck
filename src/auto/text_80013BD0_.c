@@ -7,7 +7,7 @@ extern s32 isLapDisplayReversed(void);
 extern float fabsf(float);
 extern void *sRaceState;
 extern f32 lbl_80560368, lbl_805603B4, lbl_80560360, lbl_8056039C, lbl_805603A0, lbl_805603A4, lbl_805603A8, lbl_805603AC, lbl_80562068;
-extern f32 fn_8002EFB4(void *, f32, f64);
+extern f32 fmodThunk(void *, f32, f64);
 extern void getLayoutRegionBaseX(s32);
 extern void addTextToHudList2(void *, s32);
 extern f64 lbl_80560400;
@@ -1457,7 +1457,7 @@ char *__repair_addr;
 __repair_addr = (char *)((u8*)mgr+0x2a8);
 
  value=*(f32*)(__repair_addr);
- s32 positive=(f32)((f64(*)(void*,f32,f64))fn_8002EFB4)(mgr,speed,period)>0.5f;
+ s32 positive=(f32)((f64(*)(void*,f32,f64))fmodThunk)(mgr,speed,period)>0.5f;
  s32 flag=0;
  void* obj;
  struct Desc* desc;
@@ -1507,7 +1507,7 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
 #pragma push
 #pragma scheduling on
 /* If the fractional part of the session speed is above 0.5 and a hybrid warning has been issued, queue the 'Please try again' text item at region 0's base X and return 1; otherwise return 0. */ s32 showHybridRetryHint(void) {
-    f32 speedFraction = (f32)((f64 (*)(f64, f64))fn_8002EFB4)(*(f32 *)((u8 *)sRaceState + 0x10), 1.0);
+    f32 speedFraction = (f32)((f64 (*)(f64, f64))fmodThunk)(*(f32 *)((u8 *)sRaceState + 0x10), 1.0);
     s32 pastHalf = speedFraction > 0.5f;
     if (pastHalf != 0 && hybridWarnIssued != 0) {
         getLayoutRegionBaseX(0);
@@ -1520,7 +1520,7 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
 /* No-argument predicate (companion to the speed-based trigger check showHybridRetryHint) that always reports false in this build. */
 /* RaceOverlay's message-consumer hook (vtable slot 0x30): it never consumes a HUD message. */ s32 isRaceOverlayMessageConsumer(void) { return 0; }
 
-extern f32 fn_8002EFB4(void *, f32, f64);
+extern f32 fmodThunk(void *, f32, f64);
 extern void getLayoutRegionBaseX(s32);
 extern void addTextToHudList2(void *, s32);
 extern f64 lbl_80560400;
@@ -1532,7 +1532,7 @@ extern u8 lbl_802FCE88[];
 void *__AXFXGetLfoSinTable(void) {
     return lbl_802FCE88;
 }
-extern f32 fn_8002EFB4(void *, f32, f64);
+extern f32 fmodThunk(void *, f32, f64);
 extern void getLayoutRegionBaseX(s32);
 extern void addTextToHudList2(void *, s32);
 extern f64 lbl_80560400;

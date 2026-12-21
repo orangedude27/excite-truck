@@ -38,7 +38,7 @@ extern s32 beginDrawListPass(s32);
 extern void updateDrawListActiveFlag(s32, s32, float, float, float, float, float);
 extern void DrawList_endMeshPass(void);
 extern float getGameTimeSeconds(void);
-extern double fn_8002EFB4(double, double);
+extern double fmodThunk(double, double);
 extern const double lbl_80564990;
 extern const float lbl_8056499C, lbl_805649A0, lbl_805649A4, lbl_805649A8, lbl_805649AC, lbl_805649B0, lbl_805649C0, lbl_805649C4, lbl_805649C8;
 #pragma push
@@ -56,7 +56,7 @@ void fn_802A96E8(void *obj, s32 count, s32 colorArg, s32 arg3, s32 arg4) {
     camC = DrawList_getCurrentMatrix();
     DrawList_ResetAndBeginMode2(arg3);
     e18 = getGameTimeSeconds();
-    f31v = lbl_80564998 - (float)fn_8002EFB4(e18, lbl_80564990);
+    f31v = lbl_80564998 - (float)fmodThunk(e18, lbl_80564990);
     f30v = lbl_8056499C + f31v;
     if (beginDrawListPass(count * 4) != 0) {
         float p[3];
@@ -225,6 +225,7 @@ void fn_802A9BFC(const void *arg0, const void *arg1, int arg2, int arg3, int arg
   int color;
   float maxY;
   float newY;
+  do {
   work.vecA[1] = ((int *) arg0)[1];
   work.vecB[1] = ((int *) arg1)[1];
   work.vecA[0] = ((int *) arg0)[0];
@@ -236,6 +237,7 @@ void fn_802A9BFC(const void *arg0, const void *arg1, int arg2, int arg3, int arg
   ((float *) work.vecB)[1] = newY;
   ((float *) work.vecA)[1] = newY;
   radius = lbl_805649D0;
+  } while (0);
   if (PSVECSquareDistance((float *) work.vecA, (float *) work.vecB) < (radius * radius))
   {
     radius -= PSQUATMultiply((float *) work.vecA, (float *) work.vecB);
@@ -247,10 +249,10 @@ void fn_802A9BFC(const void *arg0, const void *arg1, int arg2, int arg3, int arg
     ((float *) work.vecA)[0] += work.direction[0] * weight;
     ((float *) work.vecA)[1] += work.direction[1] * weight;
     ((float *) work.vecA)[2] += work.direction[2] * weight;
-    weight = (-radius) * lbl_805649B8;
-    ((float *) work.vecB)[0] += work.direction[0] * weight;
-    ((float *) work.vecB)[1] += work.direction[1] * weight;
-    ((float *) work.vecB)[2] += work.direction[2] * weight;
+    
+    ((float *) work.vecB)[0] += work.direction[0] * ((-radius) * lbl_805649B8);
+    ((float *) work.vecB)[1] += work.direction[1] * ((-radius) * lbl_805649B8);
+    ((float *) work.vecB)[2] += work.direction[2] * ((-radius) * lbl_805649B8);
   }
   fraction = (farg0 - lbl_805649BC) / lbl_805649B8;
   weight = (fraction < lbl_80564998) ? (fraction) : (lbl_80564998);

@@ -306,6 +306,8 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
     float scale;
     float normDirY;
     float normDirX;
+    float negNormDirX;
+    float temp;
 
     x = src[6];
     y = src[8];
@@ -320,18 +322,19 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
         clamped = len;
     }
     scale = gLevelMax / clamped;
+    normDirY = m[1] * scale;
     m[4] = src[9];
     m[5] = src[11];
     normDirX = m[0] * scale;
-    normDirY = m[1] * scale;
     m[0] = normDirX;
     m[1] = normDirY;
     m[2] = normDirY;
     m[3] = -normDirX;
     d[0] = pt[0] - m[4];
     d[1] = pt[1] - m[5];
-    out[0] = d[0] * m[2] + d[1] * m[3];
-    out[1] = d[0] * m[0] + d[1] * m[1];
+    out[0] = (d[1] * m[3]) + (d[0] * m[2]);
+    temp = d[0] * m[0] + d[1] * m[1];
+    out[1] = temp;
 }
 #pragma pop
 /* Projects the 2D point (used as both input and output) into the local frame of the object's vehicle at +0x294 (+0x70). */
@@ -1149,10 +1152,10 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   factor = (factor > gLevelMin) ? (factor) : (gLevelMin);
   f[0x220 / 4] = current + (factor * (high - current));
   weight = sampleAutomationEntry(*((int *) (((char *) arg0) + 0x290)), &sample);
-  c184 = 5.0f;
   v2e4 = f[0x2E4 / 4];
-  c1C0 = 1.5f;
+  c184 = 5.0f;
   v2cc = f[0x2CC / 4];
+  c1C0 = 1.5f;
   f[0x220 / 4] = f[0x220 / 4] + (weight * (sample - f[0x220 / 4]));
   c184A488 = c184 * lbl_8055A488;
   c1C0A488 = c1C0 * lbl_8055A488;
@@ -1228,7 +1231,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
     out[2] = a[2] + t * (b[2] - a[2]);
 }
 #pragma scheduling on
-extern double fn_8002EFB4(float, float);
+extern double fmodThunk(float, float);
 extern float gLevelMax, gLevelMin, lbl_8056215C, lbl_805621A4, lbl_805621D0, lbl_805621D4;
 #pragma scheduling on
 #pragma processor 750
@@ -1241,7 +1244,7 @@ extern float gLevelMax, gLevelMin, lbl_8056215C, lbl_805621A4, lbl_805621D0, lbl
 float smoothPingPongInterp(float start, float end, float period, float phase) {
     float ratio;
     float eased;
-    phase = (float)fn_8002EFB4(phase, period);
+    phase = (float)fmodThunk(phase, period);
     if (phase > period * lbl_8056215C) {
         phase = period - phase;
     }
@@ -1828,12 +1831,11 @@ extern void Abend_Panic(const char *, ...);
 void fn_801958D8(void *arg0) {
     void *tmp;
     int state;
+    float f;
 
-    int oldState;
     tmp = *((void **)((char *)arg0 + 0x288));
-    oldState = *((int *)((char *)arg0 + 0x268));
     state = *((int *)((char *)tmp + 0x24));
-    if (oldState != state) {
+    if (*((int *)((char *)arg0 + 0x268)) != state) {
         switch (state) {
         case 0:
             *((float *)((char *)arg0 + 0x1E4)) = *((float *)((char *)arg0 + 0x26C));
@@ -1844,7 +1846,8 @@ void fn_801958D8(void *arg0) {
             *((float *)((char *)arg0 + 0x1E8)) = -1000.0f;
             break;
         case 3:
-            *((float *)((char *)arg0 + 0x1DC)) = *((float *)((char *)arg0 + 0x26C));
+            f = *((float *)((char *)arg0 + 0x26C));
+            *((float *)((char *)arg0 + 0x1DC)) = f;
             *((float *)((char *)arg0 + 0x2C0)) =
                 (*((float *)((char *)arg0 + 0x278)) > 0.0f) ? 1.0f : -1.0f;
             break;
@@ -3693,11 +3696,11 @@ int fn_80197FE4(void *arg0, void *arg1)
 #pragma push
 #pragma scheduling gekko
 void fn_8019813C(void * __restrict arg0, void * __restrict arg1, float arg2, float arg3) {
-    int index;
     int should_update = 1;
     float event_time;
     float result;
     float weight;
+    unsigned int index;
 
     if (*((u8 *)arg0 + 0x11C) != 0 && arg2 > *((float *)((char *)arg0 + 0x124))) {
         should_update = 0;
@@ -3710,7 +3713,8 @@ void fn_8019813C(void * __restrict arg0, void * __restrict arg1, float arg2, flo
     index = *((int *)((char *)arg1 + 0x18));
     result = (*(float *)((char *)arg0 + 0x270) + event_time) - *((volatile float *)&lbl_805621E4);
 
-    *((u8 *)arg0 + 0x11C) = 1;
+    should_update = 1;
+    *((u8 *)arg0 + 0x11C) = should_update;
     *((float *)((char *)arg0 + 0x128)) = arg3;
     *((float *)((char *)arg0 + 0x124)) = arg2;
     *((float *)((char *)arg0 + 0x12C)) = weight;
@@ -3725,13 +3729,15 @@ void fn_801981A0(void *arg0, void *arg1) {
     AIDriver *o = (AIDriver *)arg0;
     AIDriverControlOut *p = (AIDriverControlOut *)arg1;
     float temp_f3, c;
-    float var_f4, var_f5, temp_f6, temp_f7, temp_f2, temp_f0, temp_f0_2, temp_f0_3, temp_f1;
+    float var_f4, var_f5, temp_f6, temp_f7, temp_f2, temp_f0, temp_f0_2, temp_f0_3;
     float var_f0, var_f1, temp_f3b, temp_f3c, one;
     int temp_r5, var_r0, var_r4;
 
     temp_r5 = o->followCooldown;
     if (temp_r5 > 0) {
-        o->followCooldown = temp_r5 - 1;
+        int temp;
+        temp = temp_r5 - 1;
+        o->followCooldown = temp;
     }
     if (o->followActive != 0) {
         if (o->followCarId != o->prevFollowCarId) {
@@ -3778,9 +3784,8 @@ void fn_801981A0(void *arg0, void *arg1) {
                 var_f5 = (var_f5 < temp_f0_3) ? var_f5 : temp_f0_3;
                 var_f5 = (var_f5 > gLevelMin) ? var_f5 : gLevelMin;
                 var_f5 = gLevelMax + var_f5;
-                temp_f1 = o->followTimer;
                 var_r0 = 0;
-                if (temp_f1 < gLevelMin || o->currentTime > temp_f1) {
+                if (o->followTimer < gLevelMin || o->currentTime > o->followTimer) {
                     var_r0 = 1;
                 }
                 if (var_r0 != 0) {

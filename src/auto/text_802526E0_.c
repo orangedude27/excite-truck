@@ -37,7 +37,7 @@ void fn_802526E0(void *arg0) {
     volatile f32 sp8;
     volatile f32 *out = (volatile f32 *)arg0;
     f32 a = 0.0f, b = 6.2831854820251465f;
-    f32 x, c, angle, s, c0, y, c325, rx, ry, py, px, pz, h, z0, ox, oy, oz;
+    f32 x, c, angle, s, c0, y, c325, rx, ry, py, px, pz, h, z0, oy, oz;
     f64 nx;
     angle = randFloatInRange(0, a, b);
     x = lbl_805639D4;
@@ -49,11 +49,13 @@ void fn_802526E0(void *arg0) {
     y = spC;
     c325 = lbl_805639C8;
     out[10] = c0;
-    rx = ((f32)(f64)x * c) - (y * s);
+    rx = ((f32)(f64)x * c);
+    rx -= (y * s);
     ry = (x * s) + (y * c);
     py = c0 * c325;
     px = rx * c325;
     out[9] = rx;
+    sp8 = x;
     sp8 = rx;
     pz = ry * c325;
     out[11] = ry;
@@ -64,11 +66,10 @@ void fn_802526E0(void *arg0) {
     h = lbl_805639D8 + getGroundHeightAndNormal(0, px, pz);
     nx = -spC;
     z0 = lbl_805639CC;
-    ox = sp8;
     oy = sp8;
     oz = spC;
     out[10] = h;
-    out[0] = ox;
+    out[0] = sp8;
     out[1] = z0;
     out[2] = oz;
     sp8 = nx;
@@ -190,7 +191,7 @@ extern void getVehicleRecordArrays(int *, int *, int *, int *, int *);
 extern void carPostUpdate(void);
 extern void fn_801BF1B4(void);
 extern void fn_8025280C(void *, float);
-extern double fn_8002EFB4(float, double);
+extern double fmodThunk(float, double);
 extern unsigned char lbl_8055F300;
 extern double lbl_805639F0;
 #pragma push
@@ -216,8 +217,8 @@ void runVehicleSimStep(void)
   float p3[3];
   float c3[3];
   u8 *dst;
-  int i;
   int j;
+  int i;
   float phase;
 
   getVehicleRecordArrays(&a, &b, &c, &d, &count);
@@ -237,7 +238,7 @@ void runVehicleSimStep(void)
     float *out = (float *) dst;
     {
       float x, y, z;
-      z = src[2]; y = src[1]; x = src[0];
+      y = src[1]; z = src[2]; x = src[0];
       out[9] = x; out[10] = y; out[11] = z;
     }
     {
@@ -278,7 +279,7 @@ void runVehicleSimStep(void)
     for (j = 0; j < 4; j++, wheel += 4)
     {
       float wx, wy, wz;
-      out[20 + j] = (float) fn_8002EFB4(phase + out[20 + j], lbl_805639F0);
+      out[20 + j] = (float) fmodThunk(phase + out[20 + j], lbl_805639F0);
       wz = wheel[2]; wy = wheel[1]; wx = wheel[0];
       w[0] = wx; w[1] = wy; w[2] = wz;
       out[16 + j] = w[1] + prev[j];

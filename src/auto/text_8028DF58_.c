@@ -981,14 +981,14 @@ void *__dt__Q34nw4r2ef6EffectFv_8028F5A8(void *effect, int shouldDelete) {
     return effect;
 }
 
-extern double fn_8002EFB4(double, double);
+extern double fmodThunk(double, double);
 extern float sEmitFullSpread, lbl_80564430, lbl_80564434, lbl_80564438;
 extern double lbl_80564428;
 #pragma push
 #pragma processor 750
 void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
 {
-  extern double fn_8002EFB4(double, double);
+  extern double fmodThunk(double, double);
   extern float sEmitFullSpread;
   extern float lbl_80564430;
   extern float lbl_80564434;
@@ -1008,7 +1008,7 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
     float f;
     unsigned int u;
   } bits;
-  d = (bits.f = ((float) fn_8002EFB4(angle, 6.283185307179586)) - lbl_80564430);
+  d = (bits.f = ((float) fmodThunk(angle, 6.283185307179586)) - lbl_80564430);
   if (!(bits.u & 0x80000000))
   {
     if (1)
@@ -1024,7 +1024,7 @@ void fn_8028F608(float *out0, float *out1, float (*matrix)[3], float angle)
     d = -d;
     x = -(sEmitFullSpread - ((((lbl_80564434 * d) / lbl_80564430) - sEmitFullSpread) * (((lbl_80564434 * d) / lbl_80564430) - sEmitFullSpread)));
   }
-  d2 = (bits.f = ((float) fn_8002EFB4(lbl_80564438 + angle, 6.283185307179586)) - lbl_80564430);
+  d2 = (bits.f = ((float) fmodThunk(lbl_80564438 + angle, 6.283185307179586)) - lbl_80564430);
   if (!((bits.u & 0xFFFFFFFFFFFFFFFFu) & 0x80000000))
   {
     y = sEmitFullSpread - ((((lbl_80564434 * d2) / lbl_80564430) - sEmitFullSpread) * (((lbl_80564434 * d2) / lbl_80564430) - sEmitFullSpread));
@@ -1973,7 +1973,7 @@ void fn_80290FC4(void *arg0, void *arg1, int arg2)
     k = t * (*((float *) (((char *) arg0) + 0xa0)));
     h = (h > 0.001f) ? (h) : (0.001f);
     inv = 1.0f / (1.414f * h);
-    ang = 6.2831855f + ((float) fn_8002EFB4(((6.2831855f * ((float) (*((unsigned char *) (p + 0x1e))))) * 0.00390625f) + (((*((float *) (p + 0x20))) * t) * ((*((float *) (((char *) arg0) + 0x7c))) + ((*((float *) (((char *) arg0) + 0x78))) * k))), 6.2831855f));
+    ang = 6.2831855f + ((float) fmodThunk(((6.2831855f * ((float) (*((unsigned char *) (p + 0x1e))))) * 0.00390625f) + (((*((float *) (p + 0x20))) * t) * ((*((float *) (((char *) arg0) + 0x7c))) + ((*((float *) (((char *) arg0) + 0x78))) * k))), 6.2831855f));
     fn_80290160(arg0, (float *) (&pos), p, t);
     fn_8028F608((float *) (&axA), (float *) (&axB), (float (*)[3]) cam, ang);
     bb = (float *) DrawList_getCurrentMatrix();

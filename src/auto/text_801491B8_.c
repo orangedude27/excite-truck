@@ -252,7 +252,7 @@ extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, void *);
 extern f32 lbl_8056163C, sOneScale, lbl_80561670, lbl_805616C8;
 extern f64 lbl_805616A0;
-extern f64 fn_8002EFB4(f64, f64);
+extern f64 fmodThunk(f64, f64);
 extern s32 hudDrawWidgetArt(void *, void *, void *, s32);
 extern s32 lerpPackedColor(s32, s32, f32, f32, f32, f32);
 typedef struct { s32 v[4]; } S4_80149234;
@@ -1943,7 +1943,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     b = (Rec *)((Acc *)arg1)->get(storage);
     rate = ((f32 (*)(void *, void *))getRemainingSoundExtent)((u8 *)arg0 + 0x6C, arg0);
     if (a != 0 && b != 0) {
-        time = (f32)fn_8002EFB4(rate, lbl_805616A0);
+        time = (f32)fmodThunk(rate, lbl_805616A0);
         if (time < lbl_8056163C) {
             register f32 x = (time - lbl_80561648) / lbl_805616C8;
             v = *a;
@@ -3344,7 +3344,7 @@ void fn_80150BDC(void *arg0) {
         r25 = *(void **)(*(char **)(b + 0x14) + r31);
         r23 = *(void **)((char *)r25 + 0xB8);
         if (r23 != 0) {
-            f2 = (f32)sin(f27 * (f32)fn_8002EFB4(lbl_80559EC8 * sCurrentGameTime, lbl_805616A0));
+            f2 = (f32)sin(f27 * (f32)fmodThunk(lbl_80559EC8 * sCurrentGameTime, lbl_805616A0));
             f26 = f2 * f28 + *(f32 *)((char *)r25 + 0xBC);
             *(f32 *)((char *)r23 + 0x24) = *(f32 *)r25;
             *(f32 *)((char *)r23 + 0x28) = *(f32 *)((char *)r25 + 4);
@@ -3461,7 +3461,7 @@ void fn_80150BDC(void *arg0) {
                 f32 m[12], w[3], q[3];
                 m[0]=f31; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f31; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f31; m[9]=f30; m[10]=f30; m[11]=f30;
                 m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
-                f25 = (f32)fn_8002EFB4(f29 * sCurrentGameTime, lbl_805616F0);
+                f25 = (f32)fmodThunk(f29 * sCurrentGameTime, lbl_805616F0);
                 f26 = (f32)cos(f25); f1 = (f32)sin(f25);
                 m[0]=f26; m[1]=f30; m[3]=f30; m[2]=-f1; m[4]=f31; m[5]=f30; m[6]=f1; m[7]=f30; m[8]=f26;
                 if (*(u32 *)((char *)getSceneState() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
@@ -3487,7 +3487,7 @@ void fn_80150BDC(void *arg0) {
                 f32 m[12], w[3], q[3];
                 m[0]=f29; m[1]=f30; m[2]=f30; m[3]=f30; m[4]=f29; m[5]=f30; m[6]=f30; m[7]=f30; m[8]=f29; m[9]=f30; m[10]=f30; m[11]=f30;
                 m[9]=*(f32 *)((char *)e + 8); m[10]=*(f32 *)((char *)e + 0xC); m[11]=*(f32 *)((char *)e + 0x10);
-                f25 = (f32)fn_8002EFB4(f31 * sCurrentGameTime, lbl_805616F0);
+                f25 = (f32)fmodThunk(f31 * sCurrentGameTime, lbl_805616F0);
                 f26 = (f32)cos(f25); f1 = (f32)sin(f25);
                 m[0]=f26; m[1]=f30; m[3]=f30; m[2]=-f1; m[4]=f29; m[5]=f30; m[6]=f1; m[7]=f30; m[8]=f26;
                 if (*(u32 *)((char *)getSceneState() + 0x10) & 2) { m[0]=-m[0]; m[1]=-m[1]; m[2]=-m[2]; }
@@ -3914,7 +3914,7 @@ void fn_80151C98(void *arg0, s32 arg1) {
         *(f32 *)(scratch + 0x1C) = x;
         *(f32 *)(scratch + 0x20) = y;
         *(f32 *)(scratch + 0x24) = z;
-        angle = (f32)fn_8002EFB4(lbl_8056163C * getGameTimeSeconds(), lbl_805616A0);
+        angle = (f32)fmodThunk(lbl_8056163C * getGameTimeSeconds(), lbl_805616A0);
         rotation = lbl_80561638 * angle;
         matrix = (f32 *)(scratch + 0x38);
         matrix[9] = *(f32 *)(scratch + 0x1C);
@@ -3947,7 +3947,7 @@ void fn_80151C98(void *arg0, s32 arg1) {
     }
 }
 #pragma cplusplus reset
-extern double cos(double), sin(double), fn_8002EFB4(double,double);
+extern double cos(double), sin(double), fmodThunk(double,double);
 extern f32 dotProduct3(f32,f32,f32,f32,f32,f32);
 extern s32 KERNEL_GetTimeMs(void);
 extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
@@ -3985,8 +3985,8 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
         time = getGameTimeSeconds();
     }
 
-    angleFast = lbl_80561638 * (f32)fn_8002EFB4(lbl_80561688 * time, lbl_805616A0);
-    angleSlow = lbl_80561638 * (f32)fn_8002EFB4(lbl_8056163C * time, lbl_805616A0);
+    angleFast = lbl_80561638 * (f32)fmodThunk(lbl_80561688 * time, lbl_805616A0);
+    angleSlow = lbl_80561638 * (f32)fmodThunk(lbl_8056163C * time, lbl_805616A0);
     scaleSize = lbl_805616FC;
 
     handlePtr = &targetModelHandle;

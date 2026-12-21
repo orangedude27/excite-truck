@@ -926,7 +926,7 @@ extern double lbl_805635A0;
     outA = (int)mixA;
     return ((outB & 0xFF) | ((outG & 0xFF) << 8)) | (((outA & 0xFF) << 24) | ((outR & 0xFF) << 16));
 }
-extern double fn_8002EFB4(float arg0, double arg1);
+extern double fmodThunk(float arg0, double arg1);
 extern float getActiveTimeSeconds(void);
 extern float getPictureWidth(int arg0, int arg1);
 extern float getPictureHeight(int arg0, int arg1);
@@ -1040,7 +1040,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
     }
     i25 = -1;
     if (first == 5 || first == 6) {
-        float t = (float)fn_8002EFB4(6.2831855f * getActiveTimeSeconds(), lbl_805635B0);
+        float t = (float)fmodThunk(6.2831855f * getActiveTimeSeconds(), lbl_805635B0);
         f2v = 1.0f;
         if (t < 3.1415927f) {
             f2v = 1.0f - (float)sin(t);
@@ -1473,16 +1473,16 @@ int parseStyleColor(char *arg0) {
     int result;
     int high;
     unsigned low;
+    int temp;
 
     if (sscanf(arg0, lbl_8055B928, (int *)&sp18) == 1)
         return sp18;
 
     result = sscanf(arg0, lbl_80340070, &sp14, &sp10, &spC, &sp8);
     if (result == 3) {
-        high = sp14;
-        low = (unsigned)sp10;
-        high = (high & 0xFF) << 16;
-        low = (low & 0xFF) << 8;
+        temp = (sp14 & 0xFF) << 16;
+        high = temp;
+        low = (unsigned)((sp10 & 0xFF) << 8);
         low = (unsigned)__rlwimi((int)low, spC, 0, 24, 31);
         high |= 0xFF000000;
         result = (int)(low | (unsigned)high);
@@ -1492,9 +1492,9 @@ int parseStyleColor(char *arg0) {
     if (result == 4) {
         result = ((sp14 & 0xFF) << 24) | ((sp10 & 0xFF) << 16) |
                  ((spC & 0xFF) << 8) | (sp8 & 0xFF);
-        return result;
+    } else {
+        result = 0xFFFF00FF;
     }
-    result = 0xFFFF00FF;
     sp18 = result;
     return result;
 }

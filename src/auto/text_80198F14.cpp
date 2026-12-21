@@ -1258,7 +1258,7 @@ extern "C" s32 fn_8019AA34(void *obj, void *pos, void *other, void *otherPos, s3
                     normal.x *= lbl_805622DC;
                     normal.y *= lbl_805622DC;
                     normal.z *= lbl_805622DC;
-                    resolveShapeContact(other, obj, &point, &normal, a, b, depth, s_floatZero, s_floatZero);
+                    do { resolveShapeContact(other, obj, &point, &normal, a, b, depth, s_floatZero, s_floatZero); } while (0);
                 }
                 result = 1;
             }
@@ -3230,7 +3230,7 @@ extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f
 extern "C" f64 getGroundHeightAt(void*, f32, f32);
 extern "C" void fn_801B3B24(void*, Vec*, Vec*);
 extern "C" void applyForceAtPoint(s32, Vec*, s32);
-extern "C" f64 fn_8002EFB4(f32, f64);
+extern "C" f64 fmodThunk(f32, f64);
 extern "C" f64 sin(f64);
 extern f32 lbl_80562380, lbl_80562384, lbl_80562388, sCurrentGameTime, lbl_8056238C, lbl_80562398, lbl_8056239C, lbl_805623A0, lbl_805623A4, lbl_805623A8, lbl_805623AC, lbl_805623B0, lbl_805623B4, fltTwo;
 extern f64 lbl_80562390;
@@ -3355,7 +3355,7 @@ extern "C" void fn_8019F780(void *arg0) {
         y = (*(f32 *)(self + 0x50) - *(f32 *)(self + 0x38)) + *(f32 *)(self + 0x24);
         velocityAtPoint((s32)body, &a, (s32)(self + 0x34));
         t = lbl_8056238C * sCurrentGameTime;
-        s = (f32)sin((f64)(f32)fn_8002EFB4(*(f32 *)(self + 0x34) + t * fltHalf, lbl_80562390));
+        s = (f32)sin((f64)(f32)fmodThunk(*(f32 *)(self + 0x34) + t * fltHalf, lbl_80562390));
         y += lbl_80562398 * (s_floatOne + s);
         if (y > s_floatZero) {
             f32 r = *(f32 *)(self + 0x24);
@@ -4597,10 +4597,10 @@ extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
         virtual void* a16() = 0; virtual void* a17() = 0; virtual void* f() = 0;
     };
     void* result = ((V*)arg1)->f();
-    s32 x = *(s32*)((u8*)result + 0x24);
+    register s32 x = *(s32*)((u8*)result + 0x24);
     s32 y = *(s32*)((u8*)result + 0x28);
-    *(s32*)((u8*)arg0 + 4) = y;
     *(s32*)arg0 = x;
+    *(s32*)((u8*)arg0 + 4) = y;
     *(s32*)((u8*)arg0 + 8) = *(s32*)((u8*)result + 0x2C);
 }
 
@@ -4874,9 +4874,7 @@ extern "C" void setShapeInfluenceParams(void*, s32, s32, f32);
 extern "C" void *fn_801A25F8(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   f32 init = 1.0f;
-  void **temp;
-  temp = (void **) arg0;
-  *temp = lbl_80333818;
+  *((void **) arg0) = lbl_80333818;
   *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
   *((s32 *) (((u8 *) arg0) + 0x30)) = arg2;
   *((s32 *) (((u8 *) arg0) + 4)) = arg3;
@@ -6136,12 +6134,14 @@ extern "C" void releaseSolbResource(void*);
 extern "C" void* loadSolbResource(s32 arg0) {
     s32 size;
     u8 ok = 0;
+    u8 *temp;
     Fn801A4548Hdr* h = (Fn801A4548Hdr*)((s32 (*)(s32, s32, s32*, s32, s32, s32))getResourceData)(arg0, 0x534F424C, &size, 0, 0, (s32)&ok);
     if (h && ok) {
         s32* lp = (s32*)&h->list;
         Fn801A4548Swap4((u8*)h);
         Fn801A4548Swap4((u8*)h+8);
-        Fn801A4548Swap4((u8*)lp);
+        temp = (u8*)lp;
+        Fn801A4548Swap4(temp);
         Fn801A4548Swap4((u8*)h+12);
         Fn801A4548Swap4((u8*)h+16);
         relocateListPointer(lp, (s32)h);

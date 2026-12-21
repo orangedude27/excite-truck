@@ -52,7 +52,7 @@ extern void computeHighlightPulse(signed char *, float *, long, long);
 extern void drawSolidRect(void *, float, float, float, float, float);
 extern void drawTextLine(char *, s32, s32, s32, float, float, float, float, float);
 extern double getActiveTimeSeconds(void);
-extern double fn_8002EFB4(double, double);
+extern double fmodThunk(double, double);
 extern float lbl_80563798, lbl_8056379C, lbl_805637A0, lbl_805637A4;
 extern float lbl_805637A8, lbl_805637AC, lbl_805637B0, lbl_805637B4, lbl_805637B8;
 extern float lbl_805637BC, lbl_805637C0, lbl_805637C4, lbl_805637D0;
@@ -283,6 +283,7 @@ extern s32 getLocalizedText(const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma optimize_for_size on
+#pragma pool_data on
 void fn_80243A38(void *arg0) {
     char *globalBase = (char *)lbl_803428B0;
     s32 *base;
@@ -503,7 +504,7 @@ extern "C" void fn_80243C1C(void *arg0)
     if (len < maxIdx) {
         maxIdx = len;
     }
-    blinkOn = (float)fn_8002EFB4(getActiveTimeSeconds(), (double)0.6f) > 0.3f;
+    blinkOn = (float)fmodThunk(getActiveTimeSeconds(), (double)0.6f) > 0.3f;
     for (idx = 0; idx < limit; idx++) {
         drawCursor = (blinkOn && idx == maxIdx);
         textColor = -1;

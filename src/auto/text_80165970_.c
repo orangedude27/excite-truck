@@ -686,8 +686,8 @@ void fn_80166898(void) {
     register int j;
     register unsigned int offset;
     unsigned char *p1;
-    unsigned char *p2;
-    register unsigned int minusOne;
+    register unsigned char *p2;
+    register int minusOne;
     register char *countPtr;
     register unsigned char *holder;
     float arg1;
@@ -698,10 +698,10 @@ void fn_80166898(void) {
     gFinishWarningShown = zeroInt;
     i = 0;
     height = lbl_805618D0;
+    gameClock = zero;
     offset = 0;
     scale = lbl_805618A0;
     sPlayerProgressTimer = zero;
-    gameClock = zero;
     lbl_8055E31C = zero;
     while (i < *(int *)((char *)*(unsigned char * volatile *)&gAutomationList + 4)) {
         holder = *(unsigned char * volatile *)&gAutomationList;
@@ -981,7 +981,7 @@ extern "C" void fn_80166A24(void)
     return gameClock > *time;
 }
 
-extern double fn_8002EFB4(float, float, float);
+extern double fmodThunk(float, float, float);
 extern float lbl_805618A0, lbl_805618F4, lbl_805618F8, lbl_805618FC;
 #pragma push
 #pragma optimization_level 2
@@ -997,7 +997,7 @@ float samplePingPongLfo(float * __restrict params) {
     float end;
     float cubicTerm;
     float quadraticTerm;
-    phase = (float)fn_8002EFB4(elapsed, period, 2.0f);
+    phase = (float)fmodThunk(elapsed, period, 2.0f);
     if (phase > params[2]) {
         phase = 2.0f * params[2] - phase;
     }
@@ -1229,7 +1229,7 @@ typedef struct LfoEntry {
         phaseStart = entry->lfoPhase;
         period2 = cycleFactor * period2;
         clock -= phaseStart;
-        ramp = fn_8002EFB4(clock, period2, cycleFactor); /* fmod into one up/down cycle */
+        ramp = fmodThunk(clock, period2, cycleFactor); /* fmod into one up/down cycle */
 
         if (ramp > entry->lfoPeriod)
             ramp = CYCLE_FACTOR * entry->lfoPeriod - ramp; /* second half ramps back down */

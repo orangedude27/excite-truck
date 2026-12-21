@@ -1366,7 +1366,7 @@ void *constructChassisList(s32 count) {
     }
 }
 
-extern double fn_8002EFB4(double, double);
+extern double fmodThunk(double, double);
 extern double fabs(double);
 extern double lbl_80563978;
 __declspec(section ".data") extern f32 s_floatEpsilon;
@@ -1847,7 +1847,7 @@ copy_c127_continue: ;
         if ((s32) temp_r23_2 != 0) {
             temp_r3_25 = (u8 *)M2C_FIELD(arg0, u8 *, 0x18) + (temp_r22 * 0xC);
             abs_value = __fabs(M2C_FIELD(temp_r3_25, f32, 8));
-            remainder = fn_8002EFB4(abs_value, lbl_80563978);
+            remainder = fmodThunk(abs_value, lbl_80563978);
             compare_result = __fabs(remainder) <= M2C_FIELD(&s_floatEpsilon, f32, 0);
             if (compare_result != 0) {
                 var_r3 = 0;
