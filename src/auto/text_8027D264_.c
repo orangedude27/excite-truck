@@ -426,7 +426,7 @@ int fn_8027D8A0(void *effect) {
     ((int (*)(void *, int))getArrayElement)((char *)effect + 0x14, value);
 }
 #pragma cplusplus off
-/* Return the int field at offset 0x2C of the nw4r::ef effect object. */
+/* Effect field getter: return the int field at offset 0x2C of the nw4r::ef effect object. */
 int getEffectField2C(void *effect) { return *(int *)((char *)effect + 0x2C); }
 
 /* Return the int field at offset 0xC of the nw4r::ef effect object. */
