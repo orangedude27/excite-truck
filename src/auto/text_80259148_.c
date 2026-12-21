@@ -1888,7 +1888,7 @@ shown_copy:
 shown_done:;
 }
 #pragma cplusplus reset
-void fn_8025B784(void) {
+void achievementsEmptyCallback(void) {
     /* Intentionally empty callback in the achievements display code: does no work. */
 }
 
