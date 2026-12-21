@@ -3853,12 +3853,12 @@ extern "C" void accumulateFloatToPendingCount(Unk801577F0* tracker, f32 value, s
 /* Trivial callback stub in this vtable group; always returns 1 (true), like alwaysTrueStub. */ extern "C" u32 alwaysTrueStubB(void) { return 1; }
 
 /* Getter: return the m264 progress counter at +0x264 of the frame-driven player. */
-extern "C" s32 fn_8015D36C(void* object) {
+extern "C" s32 getPendingScoreCount(void* object) {
     return *(s32*)((u8*)object + 0x264);
 }
 
 /* Getter: return the m264 progress counter at +0x264 of the object (same field
- * as the adjacent fn_8015D36C). */
+ * as the adjacent getPendingScoreCount). */
 extern "C" s32 getPendingScoreCountB(void* object) {
     return *(s32*)((u8*)object + 0x264);
 }
