@@ -107,7 +107,7 @@ extern "C" void fn_801FBF48(void *);
 extern "C" void fn_801FBEA8(void *);
 extern "C" void *createStaticObject(void **, s32, s32, s32, s32, void *);
 extern "C" void prependNodeToList(void **, void *);
-extern "C" s32 fn_801FBD04(void);
+extern "C" s32 getDefaultFacingDrawMask(void);
 extern "C" s32 getFacingDrawMask(void *);
 extern "C" s32 getFacingDrawMaskXAxis(void *);
 extern u8 lbl_8033B5B8[];
@@ -2894,7 +2894,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
     }
     obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
-    fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
+    fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)getDefaultFacingDrawMask);
     *(void **)obj = (void *)mrModelCreateFromPath(self + 0x61, 0, 0);
     for (i = 0; i < 12; i++) ((s32 *)(obj + 4))[i] = ((s32 *)par)[i];
     obj[0x41] = (u8)((flags >> 9) & 1);
@@ -2942,7 +2942,7 @@ needZero:
     }
     obj = (u8 *)operatorNew(0x48, (void *)(base + 0x540));
     if (obj == 0) goto tails;
-    fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
+    fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)getDefaultFacingDrawMask);
     *(void **)obj = (void *)mrModelCreateFromPath(self + 0x61, 0, 0);
     for (i = 0; i < 12; i++) ((s32 *)(obj + 4))[i] = ((s32 *)par)[i];
     obj[0x41] = (u8)((flags >> 9) & 1);
@@ -2998,7 +2998,7 @@ branchB:
             *(s32 *)(obj + 0x44) = -1;
             *(f32 *)(obj + 0x48) = gZero;
             *(f32 *)(obj + 0x4c) = gZero;
-            fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)fn_801FBD04);
+            fp = (flags & 0x20) != 0 ? (void *)getFacingDrawMaskXAxis : (((flags & 1) != 0) ? (void *)getFacingDrawMask : (void *)getDefaultFacingDrawMask);
             *(void **)(obj + 0x40) = fp;
             if (*(s32 *)(self + 0x78) != 0) {
                 *(void **)(obj + 0x44) = (void *)mrModelCreateFromPath((void *)0, 0, 0);
@@ -3025,7 +3025,7 @@ branchB:
 }
 
 /* Default node callback installed at +0x38: returns the constant mask -0xF when no dynamic visibility callback is selected. */
-extern "C" s32 fn_801FBD04(void) {
+extern "C" s32 getDefaultFacingDrawMask(void) {
     return -0xF;
 }
 
