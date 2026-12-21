@@ -3099,7 +3099,7 @@ extern "C" void fn_8019F414(void *arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
+extern "C" void projectVecOntoSurfacePlane(void *arg0, void *arg1) {
     invokeSubObjectSlot4C(arg0);
     f32 scale = -PSVECDotProduct(
         (const Vec *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + 0xC),
@@ -4589,8 +4589,6 @@ extern "C" s32 intersectRayBox(void *box, s32 rayOrigin, s32 rayDirection, s32 h
 #pragma paired_single reset
 #pragma paired reset
 extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
-char *__repair_addr;
-
     struct V {
         virtual void* a0() = 0; virtual void* a1() = 0; virtual void* a2() = 0; virtual void* a3() = 0;
         virtual void* a4() = 0; virtual void* a5() = 0; virtual void* a6() = 0; virtual void* a7() = 0;
@@ -4602,9 +4600,7 @@ char *__repair_addr;
     s32 y = *(s32*)((u8*)result + 0x28);
     s32 x = *(s32*)((u8*)result + 0x24);
     *(s32*)arg0 = x;
-__repair_addr = (char *)((u8*)arg0 + 4);
-
-    *(s32*)(__repair_addr) = y;
+    *(s32*)((u8*)arg0 + 4) = y;
     *(s32*)((u8*)arg0 + 8) = *(s32*)((u8*)result + 0x2C);
 }
 
@@ -5404,7 +5400,7 @@ extern "C" void releaseValueFile(TagList *);
 #pragma scheduling invalid_target
 extern "C" void fn_801A3190(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, void *arg5, f32 farg0, f32 farg1) {
     *(s32*)((u8*)arg0 + 4) = 0;
-    *(void**)arg0 = lbl_80333778;
+    *(u32*)arg0 = (u32)lbl_80333778;
     *(s32*)((u8*)arg0 + 8) = 0;
     *(s32*)((u8*)arg0 + 0xC) = arg1;
     *(f32*)((u8*)arg0 + 0x10) = farg0;
