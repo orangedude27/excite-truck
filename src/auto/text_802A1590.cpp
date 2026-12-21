@@ -1143,7 +1143,7 @@ struct EffectDesc {
     *(s32 *)((char *)self + 0xC) = ((s32 (*)(void *, void *, s32))createParticleEffect)(&desc.mode, (void *)lbl_80349A28, effectSeed);
 }
 
-extern "C" void fn_802A44B4(void);
+extern "C" void noopParticleEntryInit(void);
 extern "C" void *operatorNew(u32, void *);
 extern "C" void *fn_802A42C8(void *, void *, s32);
 extern "C" int lbl_80349A34[];
@@ -1959,7 +1959,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
 
     s32 count = ((const Params *)arg1)->count;
     void *entries = operatorNewArray((count << 5) + 0x10, lbl_80349A98);
-    entries = constructNewArray(entries, fn_802A44B4, 0, 0x20, count);
+    entries = constructNewArray(entries, noopParticleEntryInit, 0, 0x20, count);
 
     one = 1.0f;
     p04 = ((const Params *)arg1)->lifetime;
@@ -2020,7 +2020,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     resetParticleEmitter(arg0);
     return arg0;
 }
-extern "C" void fn_802A44B4(void) {
+extern "C" void noopParticleEntryInit(void) {
     /* Empty per-element initializer callback passed to constructNewArray when it
        builds the dynamic array of 0x20-byte entries in fn_802A42C8.  Invoked
        once per entry, it does nothing; compiles to a bare 'blr'. */
