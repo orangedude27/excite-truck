@@ -1353,7 +1353,7 @@ void voiceMixerUpdate(void) {
 #pragma pop
 /* SND_Name: return the default sound-resource name, the shared "!!" string shown
  * for resources that have no name. The resource argument callers pass is ignored. */
-int* getDefaultSoundResourceName(void) {
+/* Return the shared "!!" default name (gDefaultSoundResourceName) for sound resources that have no name; the resource argument callers pass is ignored. */ int* getDefaultSoundResourceName(void) {
     return &gDefaultSoundResourceName;
 }
 
