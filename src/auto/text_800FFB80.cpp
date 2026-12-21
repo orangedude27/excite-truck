@@ -198,7 +198,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9WaveSoundFi_800FFD24(voi
 }
 #pragma opt_propagation reset
 /* Return non-zero when this WaveSound's +0x1AC field is set (the value passed
- * to fn_800FFE68, cleared by the constructor constructWaveSound). */
+ * to waveSoundDetachHandle, cleared by the constructor constructWaveSound). */
 /* Return 1 when this wave sound has a temp special handle attached (WaveSound::mTempSpecialHandle at +0x1AC, non-null), else 0. */ extern "C" int isWaveSoundTempSpecialHandleAttached(void *waveSound) {
     return *(int *)((char *)waveSound + 0x1AC) != 0;
 }
@@ -206,7 +206,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9WaveSoundFi_800FFD24(voi
 /* Detach this wave sound from its SoundHandle: pass the handle stored at
  * +0x1AC to SoundHandle::DetachSound (detachWsdPlayerHandle), which clears the handle
  * and the sound's back-reference to it. */
-extern "C" void fn_800FFE68(void *sound) {
+extern "C" void waveSoundDetachHandle(void *sound) {
     detachWsdPlayerHandle(*(int *)((char *)sound + 0x1AC));
 }
 
