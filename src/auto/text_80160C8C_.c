@@ -3700,9 +3700,9 @@ int fn_80165840(void) {
 /* Placeholder handler for the challenge-list UI: always answers "yes".  Reached only
  * through the module's callback table, and paired with fn_80165908, which always
  * answers "no". */
-int fn_80165900(void) { return 1; }
+int alwaysTrueStubE(void) { return 1; }
 
-/* Default stub handler: returns 0 (companion to fn_80165900, which returns 1). */
+/* Default stub handler: returns 0 (companion to alwaysTrueStubE, which returns 1). */
 int fn_80165908(void) { return 0; }
 typedef struct VtblA18 { void *pad[7]; void (*f)(void); } VtblA18;
 typedef struct ObjA18 { VtblA18 *vtable; } ObjA18;
