@@ -843,7 +843,7 @@ extern s32 getMaxControlBindingIndex(void);
 }
 
 /* Wrapper: step the record's +0x10 counter up by one (with wraparound) via cycleControlBindingEntry. */
-void advanceControlBinding(s32 record) {
+/* Cycle a control-binding record's selected index (+0x10) forward by one, wrapping; counterpart of retreatControlBinding. */ void advanceControlBinding(s32 record) {
     cycleControlBindingEntry(record, 1);
 }
 
