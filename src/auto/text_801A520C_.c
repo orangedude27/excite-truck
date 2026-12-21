@@ -23,7 +23,7 @@ extern void claimWallContact(void *, unsigned int, void *, void *);
 extern void Abend_Log(const char *, ...);
 int probeGroundSurface(void *, int *, int *);
 void *getArenaMaster(void);
-void fn_80265D3C(void *);
+void truckEmptyTeardownHook(void *);
 void destroyCarObject(void *, int);
 void fn_80128668(void *); /* operator delete: MemFreeRing(ptr, 3) on a new'd object */
 void constructCarBase(void);
@@ -164,7 +164,7 @@ extern "C" void setTruckSubobject(void *truck, void **newSubobject) {
     void *sub;
     if (truck != 0) {
         *(void **)truck = &gLocalCarVTable;
-        fn_80265D3C(truck);
+        truckEmptyTeardownHook(truck);
         sub = *(void **)((char *)truck + 0x270C);
         ((Obj *)sub)->f8();
         sub = *(void **)((char *)truck + 0x270C);
