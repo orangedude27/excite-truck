@@ -917,7 +917,7 @@ int fn_8027F958(int *selection, void *collection) {
     extern int dbgEmptyLabel, sEmptyLabel, lbl_8055C7EC;
     extern int lbl_8055C7F0, lbl_8055C7F8, lbl_8055C800, lbl_8055C808, lbl_8055C810;
     extern int lbl_8055F68C, lbl_8055F690;
-    extern void *lbl_8055F694;
+    extern void *gPendingUnlockEntry;
     extern unsigned char lbl_8055F6A0;
     extern float lbl_805641F8, lbl_805641FC, lbl_80564200;
     extern int getLocalizedText(int);
@@ -1273,7 +1273,7 @@ int fn_8027F958(int *selection, void *collection) {
 
         if (*selection < ((GetInt)(*(void ***)collection)[3])(collection) - 1) {
             ++*selection;
-            lbl_8055F694 = &stack.widgets[*selection];
+            gPendingUnlockEntry = &stack.widgets[*selection];
         }
     }
   else {
@@ -1307,7 +1307,7 @@ int fn_8027F958(int *selection, void *collection) {
     lbl_8055F68C = 0;
     lbl_8055F690 = 0;
     *(char *)(state + 0x70) = 0;
-    lbl_8055F694 = 0;
+    gPendingUnlockEntry = 0;
     widget = &stack.widgets[4];
     widget->vtable = widgetVtable;
     if (gSelectedEntry == (unsigned int)widget) gSelectedEntry = 0;
@@ -1869,7 +1869,7 @@ extern "C" FN81138_RET fn_80281138(void) {
     extern int boundedSprintf(char *, int, const char *, const char *, int);
     extern int isUiAnimeDirectionClear(void);
     extern void activateTrailByName(char *);
-    extern void *lbl_8055F694;
+    extern void *gPendingUnlockEntry;
     extern char lbl_8034848C[];
     extern char lbl_8034849C[];
     int index;
@@ -1884,7 +1884,7 @@ extern "C" FN81138_RET fn_80281138(void) {
             Finder::getSlot((void *)gSelectedEntry) + 1);
         activateTrailByName(buffer1);
     }
-    selected = lbl_8055F694;
+    selected = gPendingUnlockEntry;
     if (selected != 0) {
         char buffer2[0x1E];
         gSelectedEntry = 0;
@@ -3241,7 +3241,7 @@ extern "C" int hideActiveWindowGroup(int);
 extern "C" void UIMoveGroup(int, int, int);
 extern "C" float getFrameDeltaTime(void);
 extern "C" void fn_80236958(char *);
-extern "C" void *lbl_8055F694;
+extern "C" void *gPendingUnlockEntry;
 extern "C" char lbl_8034849C[];
 extern "C" float lbl_805641FC;
 extern "C" float lbl_8056420C;
@@ -3405,11 +3405,11 @@ extern "C" void fn_802849E8(void *arg0) {
                 *(float *)(p + 0x68) = (unsigned)val;
             }
         }
-        if (lbl_8055F694 == arg0) {
+        if (gPendingUnlockEntry == arg0) {
             char buf[0x1e];
             boundedSprintf(buf, 0x1e, lbl_8034849C, 1);
             if (getTrailStatusByName(buf) == 2) {
-                lbl_8055F694 = 0;
+                gPendingUnlockEntry = 0;
                 fn_80236958(buf);
                 lbl_804B3068[0] = 0;
                 idx = -1;
