@@ -1614,7 +1614,7 @@ void updateWindowMenuGroups(void *windowMenu) {
 }
 
 /* Tail-call the selected-entry cache refresh, forwarding the sound-list object pointer unchanged. */
-void fn_8024B970(void *soundList) {
+void cacheSelectedMenuEntryThunk(void *soundList) {
     cacheSelectedMenuEntry(soundList);
 }
 
