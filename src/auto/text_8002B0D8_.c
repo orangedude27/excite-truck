@@ -1749,7 +1749,7 @@ extern double lbl_80560648, lbl_80560650, lbl_80560658, lbl_80560660, lbl_805606
 extern double lbl_80560678, lbl_80560680;
 extern double __ieee754_sqrt(double);
 /* MSL sqrt() wrapper: tail-call the fdlibm square-root kernel on x. */
-double mslSqrt(double x) {
+/* MSL sqrt(): tail-call the fdlibm __ieee754_sqrt kernel (Gekko has no fsqrt). */ double mslSqrt(double x) {
     return __ieee754_sqrt(x);
 }
 
