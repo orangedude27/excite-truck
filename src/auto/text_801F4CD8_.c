@@ -735,7 +735,7 @@ void fn_801F5664(void *arg0, int arg1) {
 }
 #pragma pop
 /* Empty stub. */
-void noopClothStub(void) {
+/* Empty placeholder in the cloth/fabric systems module; no callers found. */ void noopClothStub(void) {
 
 }
 
