@@ -4309,7 +4309,7 @@ extern "C" void initVfFileSystemThunk(void);
  * initializeVfFileSystem: it sets up the manager block at vfManagerBlock (its list heads,
  * the OEM<->Unicode conversion callbacks and the 0x1A name records), so the
  * caller's flag and pointer arguments pass straight through the branch. */
-void initVfFileSystemThunk(void) {
+/* Tail-call thunk into initializeVfFileSystem: passes the caller's flags/callback args straight through the branch. */ void initVfFileSystemThunk(void) {
     ((void (*)(void))initializeVfFileSystem)();
 }
 
