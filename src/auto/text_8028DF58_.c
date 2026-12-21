@@ -449,7 +449,7 @@ extern int emitterCache[];
 #pragma pop
 /* Emit particles from `emitter` at position `pos` around `basePos`, using the
  * full spread of 1.0 (sEmitFullSpread). A fixed-argument wrapper for emitEffectEntryOnPhaseWrap. */
-void emitEffectEntryFullSpread(void *emitter, int pos, float *basePos) {
+/* Emit particles from `emitter` at `pos` around `basePos` with full spread (sEmitFullSpread); thin wrapper over emitEffectEntryOnPhaseWrap. */ void emitEffectEntryFullSpread(void *emitter, int pos, float *basePos) {
     emitEffectEntryOnPhaseWrap(emitter, pos, basePos, sEmitFullSpread);
 }
 
