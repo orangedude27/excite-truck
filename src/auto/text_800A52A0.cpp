@@ -932,9 +932,10 @@ extern "C" s32 getDefaultVolume(void);
 extern "C" void *getVolumeByLetter(s8);
 extern "C" s32 sColonChar;
 
-extern "C" void initResourceManager(void) {
-    /* Wrapper: resourceManagerInit zeroes the 0xA2C-byte archive work buffer at resourceManagerState. */
-    resourceManagerInit();
+/* Tail-call entry point to resourceManagerInit (which zeroes the 0xA2C-byte
+ * resource-manager state buffer); initVfSystem calls it to bring up the manager. */
+extern "C" int initResourceManager(int flags, int unused) {
+    return resourceManagerInit();
 }
 
 extern "C" s32 getDeviceValue(void *);
