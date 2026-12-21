@@ -195,7 +195,7 @@ extern long gSoundGroupTable[];
 /* No-op virtual callback stub in the audio mixer's default (null) sound device:
  * the voice-mixer backend's matching slot (fn_8020B2D0) is empty too, so neither
  * sound device implements this method in this build.  Compiles to a bare 'blr'. */
-extern "C" void noopMixerDeviceUnimplementedMethod(void) {
+/* No-op mixer-device virtual method: the voice backend's matching slot (fn_8020B2D0) is empty too, so neither device implements it. */ extern "C" void noopMixerDeviceUnimplementedMethod(void) {
 }
 
 extern "C" void GetSelectedMixerDevice(void);
