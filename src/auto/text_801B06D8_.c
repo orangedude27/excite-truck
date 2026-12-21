@@ -427,7 +427,7 @@ s32 fn_801B0DE0(void *obj) {
     return *(s32 *)((u8 *)obj + 0x3C);
 }
 
-/* Address helper: returns the pointer advanced by 4 bytes (the field at +0x4). */
+/* Address helper: return the address of the 4-byte field at +0x4 of ptr. */
 s32 ptrPlus4(s32 ptr) { return ptr + 4; }
 
 #pragma cplusplus on
