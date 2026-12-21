@@ -2293,8 +2293,10 @@ extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *
     return *(short *)((char *)obstacle + 0x6C);
 }
 
-/* Return the address of the embedded field at offset 0x118 of base. */
-long getObstacleVelocity(long base) { return base + 0x118; }
+/* Return the address of the obstacle's velocity/offset vector at +0x118 (three floats,
+   filled from the velocity argument when the obstacle is placed and damped per frame
+   by the fence-post update). */
+long getObstacleVelocity(long obstacle) { return obstacle + 0x118; }
 
 /* Return the address of the embedded field at offset 0x60 of base. */
 /* Return the address of the obstacle's world position vector at +0x60. */ long getObstaclePositionPtr(long obstacle) { return obstacle + 0x60; }
