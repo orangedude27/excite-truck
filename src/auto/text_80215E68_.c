@@ -484,7 +484,7 @@ void uiWindowHideGroupThunk(void) {
     UIWindow_HideGroupImpl();
 }
 
-void uiWindowShowGroup(void) {
+/* Show-group method entry: forwards (window, groupId, fadeTime) straight through to UIWindow_ShowGroupImpl. */ void uiWindowShowGroup(void) {
     /* Callback trampoline: forward to the sound-manager notification handler. */
     UIWindow_ShowGroupImpl();
 }
