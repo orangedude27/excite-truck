@@ -71,7 +71,7 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" s32 sPathPrefix;
 extern "C" char sConcatFormat[];
 extern "C" void selectHeapRing(void);
-extern "C" void fn_801284F0(void *, void *);
+extern "C" void AllocPhysHeap(void *, void *);
 extern "C" s32 FileLookup(void);
 extern "C" void fileStreamSeek(s32, s32);
 extern "C" s32 readFileOrPanic(s32, void *, s32);
@@ -744,7 +744,7 @@ done2:
         size = header[9];
         selectHeapRing();
         setHeapPendingSize(0x80);
-        data = (s32)((void *(*)(void *, s32))fn_801284F0)(arg1, size);
+        data = (s32)((void *(*)(void *, s32))AllocPhysHeap)(arg1, size);
         fileStreamSeek(handle, *(s32 *)(node + 0x80));
         readFileOrPanic(handle, (void *)data, size);
         *(s32 *)(node + 0xA0) = data;
@@ -985,7 +985,7 @@ static inline u8 *GetEntry(void *self, s32 index) {
 static inline void *AllocAligned80(void *owner, s32 size) {
     selectHeapRing();
     setHeapPendingSize(0x80);
-    return ((void *(*)(void *, s32))fn_801284F0)(owner, size);
+    return ((void *(*)(void *, s32))AllocPhysHeap)(owner, size);
 }
 
 #pragma push
@@ -1467,7 +1467,7 @@ suffix_done_2:
                         }
                         if (data != 0) {
                             if ((u32)header[2] != *(u32 *)(data+8)) {
-                                if (header[3] == *(u32 *)(data+0xC)) {
+                                if ((u32)header[3] == *(u32 *)(data+0xC)) {
                                     Abend_Log(lbl_8032AF4C, filename);
                                     *(u32 *)(data+8)=header[2]; *(u32 *)(data+0x10)=header[4];
                                     readFileOrPanic(inner, data+0x14, header[3]*0x44);
@@ -3642,7 +3642,7 @@ extern "C" void releaseAsyncResourceSet(void *block) {
 
 extern "C" u32 lbl_805599C0;
 extern "C" void selectHeapRing(void);
-extern "C" void fn_801284F0(void *, void *);
+extern "C" void AllocPhysHeap(void *, void *);
 /* Allocates and initializes a 0xD0-byte object, computing an aligned size and fetching its buffer. */
 /* Create a stream buffer: pop a 0xD0-byte header from the shared pool, round the size up to 2KB, and ring-allocate the data buffer named by bufferName. */ extern "C" s32 createStreamBuffer(s32 requestedSize, void *bufferName) {
     void *header = ((void *(*)(s32, void *))acquireAsyncResourceSet)(0xD0, &lbl_805599C0);
@@ -3655,7 +3655,7 @@ extern "C" void fn_801284F0(void *, void *);
         selectHeapRing();
         setHeapPendingSize(0x80);
         *(s32 *)((u8 *)header + 0xC8) =
-            ((s32 (*)(void *, s32))fn_801284F0)(bufferName, *(s32 *)((u8 *)header + 0xCC));
+            ((s32 (*)(void *, s32))AllocPhysHeap)(bufferName, *(s32 *)((u8 *)header + 0xCC));
         *(s32 *)((u8 *)header + 0xC0) = zero;
     }
     return (s32)header;

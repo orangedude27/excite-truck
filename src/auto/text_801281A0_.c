@@ -228,7 +228,7 @@ s32 taggedMemAlloc(void *label, void *size) {
 }
 
 /* Debug heap allocation wrapper: allocate `size` bytes tagged with `label`, using allocation source id 2. */
-void fn_801284F0(void *label, void *size) {
+void AllocPhysHeap(void *label, void *size) {
     MemAllocRing(label, size, 2);
 }
 
