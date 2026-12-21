@@ -1341,7 +1341,7 @@ failed:
     return 0;
 }
 
-extern "C" void noopObstacleInitStub(void) {
+/* Empty stub called on a newly created obstacle's OBST field; does nothing in this build. */ extern "C" void noopObstacleInitStub(void) {
     /* No-op stub: called on a newly created obstacle's OBST field, does nothing in this build. */
 }
 
