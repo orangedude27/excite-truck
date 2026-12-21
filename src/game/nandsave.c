@@ -980,7 +980,7 @@ void fn_802E9874(void) {}
 /* No-op NAND-save hook: game-menu init/shutdown pass this a callback pointer (fn_8023F4B8), but this build discards it. */ void ignoreNandSaveCallbackNoop(void) {}
 
 /* No-op NAND-save hook: game-menu init passes this a callback pointer (fn_8023F694), but this build discards it. */
-void nandSaveNoopHook2(void) {}
+/* No-op NAND-save hook: second callback pointer passed by InitGameMenuSubsystems, discarded by this build. */ void nandSaveNoopHook2(void) {}
 
 /* No-op callback-registration hook: startup passes it a menu-handler function
  * pointer (fn_8023F2C4), but this build ignores the registration. */
