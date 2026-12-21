@@ -11,7 +11,7 @@ extern void TRKAppendBuffer1_ui64(void);
 extern void TRKAppendBuffer_ui32(void);
 extern void OSRegisterVersion(s32);
 extern void fn_80033404(void);
-extern void fn_80032778(void);
+extern void noopAxSpbHook(void);
 extern void usr_puts_serial(void);
 extern void fn_800331A0(void);
 extern void __AXSPBInit(void);
@@ -303,7 +303,7 @@ void TRKReadBuffer_ui32(void) {
     /* Leftover diagnostic sequence: append a ui64 to a TRK buffer, run assorted TRK/AX helpers, clear the serial output flags and shut down audio DMA. */
     TRKAppendBuffer1_ui64();
     fn_80033404();
-    fn_80032778();
+    noopAxSpbHook();
     usr_puts_serial();
     noopTrkReadCallback();
     AXOutQuit();
