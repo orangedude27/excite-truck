@@ -323,9 +323,9 @@ extern "C" void fn_801B08FC(void *arg0, void *arg1)
     return *(s32 *)((u8 *)slot + 0x5C);
 }
 
-s32 getDeitySlotCenterLine(void *obj) {
+/* Return a deity slot's +0x58 center-line sampler object (the one initDeitySlot builds with initLineSampler). */ s32 getDeitySlotCenterLine(void *slot) {
     /* Return the 32-bit field at offset 0x58 of the given deity/AI-truck request object. */
-    return *(s32 *)((u8 *)obj + 0x58);
+    return *(s32 *)((u8 *)slot + 0x58);
 }
 
 extern f32 lbl_805625F4;
