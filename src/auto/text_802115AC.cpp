@@ -2557,7 +2557,7 @@ extern "C" void fn_8021541C(void *widget) {
  * drawBoxViaCallback hands the box to a callback, and the option widget's drawOptionBlinkerArrows
  * chains to drawWidgetText before drawing its blinker arrows.  The base widget has
  * nothing of its own to draw, so the default does nothing. */
-extern "C" void fn_80215420(void *widget) {
+extern "C" void uiWidgetDrawStub(void *widget) {
 
 }
 
