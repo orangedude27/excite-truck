@@ -1572,7 +1572,7 @@ double acosThunk(double x) {
     return __ieee754_acos(x);
 }
 
-/* MSL asin() wrapper: tail-call the fdlibm arcsine kernel on x. */
+/* MSL asin() thunk: tail-call the fdlibm arcsine kernel __ieee754_asin. */
 double asinThunk(double x) {
     return __ieee754_asin(x);
 }
