@@ -1608,7 +1608,7 @@ void initInlineBufferList3(void *list) {
 #pragma scheduling on
 /* No-op virtual stub in this build, next to fn_8026215C and the default
  * getter selectorDisabledFeatureStub; no implementation is needed here. */
-void selectorNoopVirtualStub(void) {
+/* No-op virtual stub in the selector UI; the build needs no implementation here. */ void selectorNoopVirtualStub(void) {
 }
 
 /* No-op virtual stub in this build, next to selectorNoopVirtualStub and the default
