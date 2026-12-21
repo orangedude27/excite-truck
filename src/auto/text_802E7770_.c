@@ -15,11 +15,11 @@ void fn_802E7770(void) {}
     return 0;
 }
 
-/* No-op subsystem startup hook, paired with the shutdown hook fn_802E77AC.
+/* No-op subsystem startup hook, paired with the shutdown hook kernelShutdownTeardownNoop.
  * Called just after LCEnable during kernel boot; intentionally empty here. */
 void fn_802E77A8(void) {}
 
 /* Final no-op teardown hook in the kernel shutdown sequence (KERNEL_Shutdown);
  * this build leaves it empty. */
-void fn_802E77AC(void) {}
+void kernelShutdownTeardownNoop(void) {}
 

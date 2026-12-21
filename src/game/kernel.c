@@ -680,7 +680,7 @@ extern void kernelNoopShutdownHook(void);
 extern void Abend_CloseLogFile(void);
 extern void axDspShutdownStub(void);
 extern void File_ShutdownSubsystem(void);
-extern void fn_802E77AC(void);
+extern void kernelShutdownTeardownNoop(void);
 extern void checkStackGuard(void);
 extern int scanBootArguments(void *);
 extern int KERNEL_Init(void);
@@ -707,7 +707,7 @@ void KERNEL_Shutdown(void) {
     Abend_CloseLogFile();
     axDspShutdownStub();
     File_ShutdownSubsystem();
-    fn_802E77AC();
+    kernelShutdownTeardownNoop();
 }
 extern void OSPanic(const char *, int, const char *, ...);
 extern char lbl_8034CD8C[];
@@ -942,7 +942,7 @@ extern void shutdownHeapRings(void);
 extern void Abend_CloseLogFile(void);
 extern void axDspShutdownStub(void);
 extern void File_ShutdownSubsystem(void);
-extern void fn_802E77AC(void);
+extern void kernelShutdownTeardownNoop(void);
 extern int scanBootArguments(void *);
 extern int KERNEL_Init(void);
 extern void AppMain(void);
