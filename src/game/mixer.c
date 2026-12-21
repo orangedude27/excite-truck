@@ -485,7 +485,7 @@ int fn_8020921C(void) {
 int fn_80209260(int value) { return value + 4; }
 
 /* Trivial mixer helper: always reports 1 (boolean true / success). Identical to fn_80209270. */
-int fn_80209268(void) { return 1; }
+int alwaysTrueMixerStub(void) { return 1; }
 
 /* Null-backend virtual stub: always reports true (1). */
 int fn_80209270(void) { return 1; }
