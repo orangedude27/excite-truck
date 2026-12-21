@@ -972,7 +972,7 @@ void fn_802D915C(void *record) {
 
 extern void drInvalidateVertexFormatCache(void);
 extern void setGxRenderStateFlags(void *);
-extern void setRequestedBlendMode(unsigned int);
+extern void fn_802D3ECC(unsigned int);
 extern void GXLoadTlut(void *, int);
 extern unsigned int gxRenderStateFlags;
 extern unsigned char gAlphaCompareRef;
