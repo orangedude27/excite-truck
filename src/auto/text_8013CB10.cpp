@@ -4385,6 +4385,7 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
 extern f32 kSeven75Scalar;
 /* Return the fixed constant 7.75f (kSeven75Scalar) used by this subsystem. */
 extern "C" f32 getSeven75Scalar(void) {
+    /* Returns the fixed 7.75f constant (kSeven75Scalar) from .sdata2. */
     return kSeven75Scalar;
 }
 
