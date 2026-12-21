@@ -37,7 +37,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
 
 /* No-op virtual-method default in this unit's run of empty stubs: reached only
  * through its owner's method table, where it intentionally does nothing. */
-void noopStub80204000(void) {
+/* Unreferenced empty stub (blr only): linked in but never called in this build. */ void noopStub80204000(void) {
 
 }
 
