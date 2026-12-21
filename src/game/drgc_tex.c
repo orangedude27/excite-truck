@@ -1114,7 +1114,7 @@ extern void *sDrTexRecordPool;
 extern char sTexRecordPoolTag[];
 extern void *operatorNewArray(void *, void *);
 /* Returns the currently bound primary texture object, or NULL when none is bound. */
-void* fn_802D94DC(void) {
+void* drGetActiveTexRecord(void) {
     return gActiveTexRecord;
 }
 

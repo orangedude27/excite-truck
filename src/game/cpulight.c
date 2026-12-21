@@ -42,7 +42,7 @@ extern int gCpuLightCachedTevAlpha, gCpuLightNumTex;
 #pragma small_data off
 extern void *gCpuLightTextures[];
 #pragma pop
-extern void *fn_802D94DC(void);
+extern void *drGetActiveTexRecord(void);
 extern void *gCpuLightCachedPositionArray;
 extern void *gCpuLightCachedVertexCount;
 extern void GXLoadTexMtxImm(float *, unsigned int, unsigned char);
@@ -410,7 +410,7 @@ extern void setupCpuLightPositionsMode0(int,int);
     gCpuLightCachedVertexCount = 0;
     gCpuLightTexDirty = 1;
     gCpuLightCachedTevAlpha = -1;
-    boundTexture = fn_802D94DC();
+    boundTexture = drGetActiveTexRecord();
     gCpuLightNumTex = 1;
     textureSlots = (void **)&gCpuLightTextures;
     *textureSlots = boundTexture;
@@ -482,7 +482,7 @@ extern int gGxDrawSyncCount, gCpuLightNumTex;
 extern signed char gCpuLightTexDirty;
 extern int gCpuLightCachedTevAlpha;
 extern void *gCpuLightCachedPositionArray, *gCpuLightCachedVertexCount;
-extern void *fn_802D94DC(void);
+extern void *drGetActiveTexRecord(void);
 extern void setupCpuLightPass(unsigned char);
 extern void setCpuLightBlendMode(int);
 extern void bindCpuLightPositionArray(int,int);
