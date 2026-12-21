@@ -2001,7 +2001,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
 
 /* Per-frame forwarding thunk: the effect-list update calls this, which (via emitFenceRopeMeshEvents)
    transforms a mesh from the root object and emits each object's vertex slice as an EFX event. */
-void emitFenceRopeMeshEventsThunk(void) {
+/* Per-frame forwarding thunk: updateSoundAndEffects calls this to emit fence rope mesh events via emitFenceRopeMeshEvents. */ void emitFenceRopeMeshEventsThunk(void) {
     emitFenceRopeMeshEvents();
 }
 
