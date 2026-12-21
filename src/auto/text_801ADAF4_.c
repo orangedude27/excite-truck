@@ -109,7 +109,8 @@ extern void deactivateObstacle(void **);
 }
 
 extern void setObstacleTransformAndActivate(void **);
-/* Calls setObstacleTransformAndActivate on the owning object, recovered from an embedded sub-object pointer by subtracting 0x23C. */
+/* Notifier trampoline: recover the obstacle owner from its +0x23C sub-object pointer and
+ * run setObstacleTransformAndActivate on it. */
 void activateObstacleViaNotifier(void *subObject) {
     setObstacleTransformAndActivate((void **)((u8 *)subObject - 0x23C));
 }
