@@ -993,9 +993,9 @@ void deselectTrail(char *trailName, int unused) {
     return manager;
 }
 
-float getUiAnimeDuration(void *arg0) {
+/* Total duration of the UI animation manager's entry list (AnimMgr +0xC). */ float getUiAnimeDuration(void *mgr) {
     /* Return the UI animation manager's total duration (field +0xC). */
-    return ((AnimMgr *)arg0)->duration;
+    return ((AnimMgr *)mgr)->duration;
 }
 
 extern float s_minKeyDelta;
