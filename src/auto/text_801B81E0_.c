@@ -573,7 +573,7 @@ extern "C" int queryArenaMasterState(int request) {
 #pragma cplusplus off
 /* No-arg stub among the arena-event master wrappers: always reports 0 (false)
  * where a master or system state would otherwise supply a result. */
-int isArenaMasterQueryStub(void) { return 0; }
+/* Stub arena-event master query wrapper: always reports 0. */ int isArenaMasterQueryStub(void) { return 0; }
 
 #pragma cplusplus on
 /* Forward the f31() virtual call to the arena-event master object (gArenaMaster). */
