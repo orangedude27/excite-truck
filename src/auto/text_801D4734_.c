@@ -2238,8 +2238,8 @@ int getTextASEClassName(void) {
 
 /* Text_ASE_GetState: return the state word (+4) of a Text_ASE action-sequence
  * element -- the value its trigger triggerTextASE checks before showing the text. */
-int getTextAseState(int textElem) {
-    return ((int *)textElem)[1];
+/* Return the state (enum TimedEffectState) of a timed effect cue at +0x4. */ int getTextAseState(int effect) {
+    return ((int *)effect)[1];
 }
 
 #pragma scheduling invalid_target
