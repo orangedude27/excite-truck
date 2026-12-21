@@ -1514,7 +1514,7 @@ void DrawListWrapper_create(int listCount) {
 }
 
 /* Tail-call thunk: forward `owner` to drawIfVisible, the view-visibility draw callback. */
-void drawIfVisibleThunk(void *owner) { drawIfVisible(owner); }
+/* Tail-call thunk: forward `owner` to drawIfVisible, the view-visibility draw callback. */ void drawIfVisibleThunk(void *owner) { drawIfVisible(owner); }
 
 extern char lbl_8055FC94;
 extern char lbl_8055D030[];
