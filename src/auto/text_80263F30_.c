@@ -656,7 +656,7 @@ extern void *gCurrentCreditsPage;
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void emitCreditsSparks(float farg0, float farg1) {
+/* Throw sparks at a screen position while a credits firetext line types itself out: convert to centered coords, then spawn one particle each from the two emitter blocks on the current credits page (RNG slot 6) when their rate accumulators pass 1. */ extern "C" void emitCreditsSparks(float screenX, float screenY) {
     extern float s_floatEpsilon[];
     extern float lbl_80563C0C;
     extern float getFrameDeltaTime(void);
@@ -714,9 +714,9 @@ extern "C" void emitCreditsSparks(float farg0, float farg1) {
         float y, x;
         SparkA *a;
         SparkB *b;
-        screenToCentered(&spC, &sp8, (int)farg0, (int)farg1);
-        x = spC + (farg0 - (float)(int)farg0);
-        y = sp8 - (farg1 - (float)(int)farg1);
+        screenToCentered(&spC, &sp8, (int)screenX, (int)screenY);
+        x = spC + (screenX - (float)(int)screenX);
+        y = sp8 - (screenY - (float)(int)screenY);
         spC = x;
         sp8 = y;
         sp18 = x;
