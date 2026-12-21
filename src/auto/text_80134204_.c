@@ -6,7 +6,7 @@ extern int fn_8000D838(void*);
 
 /* .ctors entry generated for this file's static C++ object: pass its
  * destructor record sDtorRecord_80134204 to fn_8000D838 for exit-time cleanup. */
-void registerDtorRecord_80134204(void) {
+/* Static initializer (.ctors entry): register this unit's static-destructor record (sDtorRecord_80134204) for exit-time cleanup. */ void registerDtorRecord_80134204(void) {
     fn_8000D838(sDtorRecord_80134204);
 }
 
