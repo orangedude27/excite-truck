@@ -210,8 +210,8 @@ extern "C" void waveSoundDetachHandle(void *sound) {
 }
 
 /* Return the address of the embedded WsdPlayer (at +0xD8 of the WaveSound object). */
-extern "C" int getWaveSoundPlayer(int sound) {
-    return sound + 0xD8;
+/* Returns the address of the WsdPlayer embedded at +0xD8 of a WaveSound. */ extern "C" int getWaveSoundPlayer(int waveSound) {
+    return waveSound + 0xD8;
 }
 
 /* Return the address of the embedded WsdPlayer (at +0xD8 of the WaveSound object). */
