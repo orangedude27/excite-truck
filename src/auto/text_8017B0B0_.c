@@ -1209,7 +1209,7 @@ void initExtImpTabPool(int count) {
 }
 
 /* Empty stub. */
-void noopStub8017D358(void) {
+/* Unreferenced empty stub (single blr) in the phob/physics unit, between destroyExtImpTabPool and getTransformKeyRecordSize. */ void noopStub8017D358(void) {
 
 }
 
