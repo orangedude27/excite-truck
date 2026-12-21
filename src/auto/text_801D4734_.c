@@ -261,7 +261,7 @@ int actionSequenceHasRumble(void *);
 
 /* Passes the action-sequence handle through to isActionSequenceReady, which checks whether the
  * registered sequence is in the READY (1) state. */
-void fn_801D4900(int sequence) {
+void isActionSequenceIdle(int sequence) {
     isActionSequenceReady(sequence);
 }
 

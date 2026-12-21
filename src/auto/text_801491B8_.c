@@ -3368,7 +3368,7 @@ void fn_80150BDC(void *arg0) {
             if (f31 > f0) f0 = f31;
             *(f32 *)((char *)r25 + 0x34) = f0;
         }
-        if (fn_801D4900(*(s32 *)((char *)r25 + *(s32 *)((char *)r25 + 0x14) * 4 + 0xC)) == 0) {
+        if (isActionSequenceIdle(*(s32 *)((char *)r25 + *(s32 *)((char *)r25 + 0x14) * 4 + 0xC)) == 0) {
             f0 = *(f32 *)((char *)r25 + 0x34);
             *(f32 *)((char *)r25 + 0x34) = (f0 > f29) ? f0 : f29;
         }
