@@ -622,7 +622,7 @@ extern void fn_8015EF84(void **);
 extern void registerCollectionParams(void **, void *);
 extern void fn_8015F3FC(void *);
 extern void *constructNewArray(void *, void (*)(void *), void (*)(void *), int, int);
-extern void fn_8015F79C(void);
+extern void noopEntryRecordConstructor(void);
 extern char lbl_8032F4AC[], lbl_8032F4B8[];
 __declspec(section ".sdata") extern char lbl_8055A0A0[];
 extern int lbl_8055A098, gParamEntryRegistry;
@@ -665,7 +665,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
             register int arrayAllocSize = (entryCount << 4) + 0x10;
             register int arrayTag = (int)&lbl_8055A098;
             entryArray = operatorNewArray(arrayAllocSize, arrayTag);
-            entryArray = constructNewArray(entryArray, (void (*)(void *))fn_8015F79C, 0, 0x10, entryCount);
+            entryArray = constructNewArray(entryArray, (void (*)(void *))noopEntryRecordConstructor, 0, 0x10, entryCount);
             *(void **)entryRecord = entryArray;
             *(s32 *)((char *)entryRecord + 8) = entryCount;
             *(s32 *)((char *)entryRecord + 4) = 0;
@@ -686,7 +686,7 @@ extern "C" void buildObstacleParamRegistry(void **arg0, s32 arg1) {
 #pragma pop
 
 /* Empty stub. */
-void fn_8015F79C(void) {
+void noopEntryRecordConstructor(void) {
 }
 
 
@@ -718,13 +718,11 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
   f32 *var_r6;
   f32 *temp_r7;
   f32 threshold;
-  f32 half;
   f32 temp_f6;
   f32 temp_f2;
   s32 var_r9;
   s32 var_r8;
   threshold = sSpectrumBinScale;
-  half = 0.5f;
   var_r5 = arg0;
   var_r8 = -1;
   var_r9 = 0;
@@ -736,15 +734,16 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
       if (var_r8 > 0)
       {
         temp_r7 = (f32 *) (((char *) arg0) + (var_r8 * 8));
-        if ((((f32) fabs((double) ((*temp_r7) - temp_f6))) < (farg0 * 0.5f)) && ((threshold * ((f32) (var_r9 - var_r8))) < 3.289f))
+        if (((0.5f * farg0) > ((f32) fabs((double) ((*temp_r7) - temp_f6)))) && ((threshold * ((f32) (var_r9 - var_r8))) < 3.289f))
         {
+          f32 temp_f6_a1;
           var_r6 = temp_r7;
           for (; var_r8 <= var_r9; var_r6 = (f32 *) (((char *) var_r6) + 8), var_r8++)
           {
             temp_f2 = *var_r5;
-            temp_f6 = *temp_r7;
-            temp_f6 = (temp_f6 < temp_f2) ? (temp_f6) : (temp_f2);
-            *var_r6 = temp_f6;
+            temp_f6_a1 = *temp_r7;
+            temp_f6_a1 = (temp_f6_a1 < temp_f2) ? (temp_f6_a1) : (temp_f2);
+            *var_r6 = temp_f6_a1;
           }
 
         }
