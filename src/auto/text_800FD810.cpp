@@ -2218,7 +2218,7 @@ extern "C" void SetAdpcmLoopContext__Q56nw4hbm3snd6detail10StrmPlayer11LoadComma
 extern "C" float getStrmPlayerField454(void *player) { return *(float *)((char *)player + 0x454); }
 
 /* Return this sound player's float field at +0x44C (paired with setter setStrmPlayerSurroundPan2). */
-extern "C" float getStrmPlayerSurroundPan2(void *player) { return *(float *)((char *)player + 0x44C); }
+/* Return StrmPlayer::mExtSurroundPan2 (+0x44C), the surround-pan value set by setStrmPlayerSurroundPan2. */ extern "C" float getStrmPlayerSurroundPan2(void *strmPlayer) { return *(float *)((char *)strmPlayer + 0x44C); }
 
 /* Return this sound player's float field at +0x448 (paired with setter fn_800FD890). */
 /* StrmPlayer vtable getter GetPan2 (slot 0x54): returns mExtPan2 (+0x448). */ extern "C" float getStrmPlayerPan2(void *player) { return *(float *)((char *)player + 0x448); }
