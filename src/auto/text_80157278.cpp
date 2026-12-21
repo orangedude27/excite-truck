@@ -2609,7 +2609,7 @@ extern "C" void initBonusTrackerSlots(void *tracker, void *countSource, s32 mode
 #undef SET_SLOT
 }
 #pragma pop
-extern "C" s32 fn_8015ADA4(void) {
+extern "C" s32 getBonusTrackerRecordCapacity(void) {
     /* Fixed-count accessor: reports 10 (e.g. the item/slot limit used by callers). */
     return 10;
 }
