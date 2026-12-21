@@ -1035,7 +1035,7 @@ char_test:
     return (width + height) * *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
 }
 /* Return a font's height byte (stored at offset 4), used as the glyph size for text layout and scaling. */
-u8 fontGlyphHeight(void *font) {
+/* Return a font's height byte (stored at offset 4), used as the glyph size for text layout and scaling. */ u8 fontGlyphHeight(void *font) {
     return ((u8 *)font)[4];
 }
 
