@@ -25,7 +25,7 @@ extern void fn_80128668(void *); /* free(): release an allocation back to the he
  * with shutdownModelSubsystem, once the manager object is released; its counterpart on the
  * create side is noopBetamasterSetupHook (called by createBetamaster).  This build has nothing
  * to undo here. */
-void betamasterNoopTeardown(void) {}
+/* No-op teardown hook of the betamaster manager, called by destroyBetaMaster; create-side counterpart is noopBetamasterSetupHook. */ void betamasterNoopTeardown(void) {}
 
 /* Empty stub. */
 void fn_8016783C(void) {}
