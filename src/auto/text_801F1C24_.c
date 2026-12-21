@@ -1563,7 +1563,7 @@ void noopArrayElementConstructor(void) {
 }
 
 /* No-op stub. */
-void fn_801F3E64(void) {
+void noopStub801F3E64(void) {
 
 }
 
