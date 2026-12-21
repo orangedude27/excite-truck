@@ -1075,7 +1075,7 @@ int absInt(int value) {
     return (sign ^ value) - sign;
 }
 
-void noopCursorPassthrough(void) {
+/* Empty stub: caller in fn_8015FBCC passes &sp68 and uses the untouched r3 as the second vector to dotProductToSignedIndex, so it acts as a no-op passthrough. */ void noopCursorPassthrough(void) {
 }
 
 // Set both components of a 2D vector (two adjacent f32s).
