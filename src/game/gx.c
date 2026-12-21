@@ -1749,7 +1749,7 @@ void gxApplyCullMode(int cullMode) {
 /* No-op draw callback (compiles to a bare return).  The tile-capture stepper
    calls it with a texture id, a tile's x/y offset and the frame/tile extents
    while writing tiles; the arguments are unused in this build. */
-void tileCaptureNoopDraw(int tex, int x, int y, int width, int height, int tileSize) {
+/* No-op draw callback the tile-capture stepper invokes per tile; its texture id, offset and extent arguments are unused in this build. */ void tileCaptureNoopDraw(int tex, int x, int y, int width, int height, int tileSize) {
 }
 
 #pragma use_lmw_stmw on
