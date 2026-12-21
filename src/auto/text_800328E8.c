@@ -453,9 +453,8 @@ void fn_800331A0(void)
 }
 #pragma pop
 
+/* Empty no-op AX helper: TRKReadBuffer_ui32() calls it in a diagnostic sequence of audio routines, but it does nothing and just returns. */
 void noopAxHelper(void) {
-    /* Empty no-op AX helper: TRKReadBuffer_ui32() calls it in a diagnostic
-     * sequence of audio routines, but it has no work to do and just returns. */
 }
 
 extern unsigned char lbl_80363C60[];
