@@ -17,7 +17,7 @@
 
 /* No-op subsystem startup hook, paired with the shutdown hook kernelShutdownTeardownNoop.
  * Called just after LCEnable during kernel boot; intentionally empty here. */
-void postLCEnableInitHook(void) {}
+/* Empty init hook called right after LCEnable in KERNEL_Init; paired with kernelShutdownTeardownNoop. */ void postLCEnableInitHook(void) {}
 
 /* Final no-op teardown hook in the kernel shutdown sequence (KERNEL_Shutdown); empty in this build. */ void kernelShutdownTeardownNoop(void) {}
 
