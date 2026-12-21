@@ -475,7 +475,7 @@ unsigned char getEntryByte1F3(void *entry) {
 }
 
 /* Return the int field at offset 0xC of the nw4r::ef effect object. */
-int fn_8027D94C(void *effect) {
+int getEffectField0C2(void *effect) {
     return ((int *)effect)[3];
 }
 
