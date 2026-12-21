@@ -2411,7 +2411,8 @@ extern "C" void *popScreenOffset(void *saved, s32 freeFlag) {
 extern "C" void fn_80148218(void) {
 }
 
-/* No-op predicate stub in this callback group: always reports 0 (false). */
+/* No-op predicate stub: the second of the five unimplemented virtuals of this
+ * file's UI class group (fn_80148218 .. fn_8014822C); always reports 0 (false). */
 extern "C" s32 uiClassFalseQueryStub(void) {
     return 0;
 }
