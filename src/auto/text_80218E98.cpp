@@ -9172,7 +9172,7 @@ extern "C" void drawTabItemBox(void *self) {
     return self;
 }
 
-extern "C" s32 fn_8022DD80(s32);
+extern "C" s32 stringListGetCount(s32);
 extern "C" s32 fn_8022DD88(s32);
 extern "C" s32 stringTableGetEntry(s32, s32);
 extern "C" void drawBoxFill(s32, f32, f32, f32, f32);
@@ -9214,7 +9214,7 @@ extern "C" void drawTabItemSlider(void *arg0)
       rowX -= -32.0f;
       rowY -= negDotHeight;
     }
-    s32 entryCount = fn_8022DD80(*((s32 *) (((u8 *) arg0) + 0x248)));
+    s32 entryCount = stringListGetCount(*((s32 *) (((u8 *) arg0) + 0x248)));
     bool multiEntry = (entryCount > 1);
     f32 dotX = 2.0f + rowX;
     if (multiEntry)
