@@ -824,9 +824,7 @@ void fn_801B8AFC(void) {
 /* Returns the arena event's intro-end threshold (4.0), the fixed value the mode
  * timer modeTimer is compared against to decide when its intro phase is over. */
 float getArenaIntroEndThreshold(void) {
-    #define gIntroEndThreshold sIntroEndThreshold
-    return gIntroEndThreshold;
-    #undef gIntroEndThreshold
+    return sIntroEndThreshold;
 }
 
 extern int getRecordEntryCount(void);
