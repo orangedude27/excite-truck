@@ -18,7 +18,7 @@ extern char *strchr(const char *, int);
 extern void Abend_Panic(const char *, ...);
 extern const char lbl_8033C510[];
 extern void spuSetVoiceVolume(float);
-extern float getEffectiveMasterVolume(void), fn_802091CC(void);
+extern float getEffectiveMasterVolume(void), computeOverallMixerGain(void);
 extern int getSoundMode(void), KERNEL_GetTimeMs(void);
 extern void spuSetSoundMode(int);
 extern void spuSetVoicePan(void *, float), spuSetVoiceSurroundPan(void *, float), fn_802E6234(void *, float), fn_802E6238(void *, float), fn_802E623C(void *, float), spuSetVoiceRate(void *, float), spuSetVoiceAuxFlags(void *, int);
@@ -461,7 +461,7 @@ extern "C" void VoiceMixerDevice_Update(VoiceMixer *mixer) {
     int slot, voiceIndex, mode, now;
     void *handle;
     VOLUME_SCALE = getEffectiveMasterVolume();
-    VOICE_GAIN = fn_802091CC();
+    VOICE_GAIN = computeOverallMixerGain();
     MIXER_TICKS++;
     now = KERNEL_GetTimeMs();
     MIXER_DELTA_MS = now - mixer->lastUpdateTime;

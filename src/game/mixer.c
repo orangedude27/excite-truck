@@ -455,7 +455,7 @@ extern int fn_80128668(void);
  * multiply in every active volume handle, and return the product. The caller
  * in voicesnd.c stores this as gMasterVolume. Tail call, so the result stays
  * in f1. */
-float fn_802091CC(void) {
+float computeOverallMixerGain(void) {
     return scaleByVolumeHandles(maxMixerVolume);
 }
 #pragma pop
