@@ -2310,9 +2310,10 @@ extern unsigned char sDynoAttrUnknown;
     iface->v4(&sDynoAttrKey, &sDynoAttrUnknown);
 }
 #pragma cplusplus off
-/* Return this object's interface pointer (Dummy_801ADA9C *) at offset 0x240, as an integer. */
-long getObstacleNotifier(void *owner) {
-    return *(long *)((char *)owner + 0x240);
+/* Return the notifier interface at obstacle +0x240 (installed from the config's +0x80 field
+ * by constructDynamicObstacle, notified and cleared by destroyDynamicObstacle). */
+long getObstacleNotifier(void *obstacle) {
+    return *(long *)((char *)obstacle + 0x240);
 }
 
 /* Activates the object whose handle is passed in arg1 via activateObstacle; arg0 is the unused interface owner. */
