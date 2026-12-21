@@ -1501,7 +1501,7 @@ void drUpdateDisplayList(void *displayList) {
 extern s32 gxRenderStateFlags;
 /* Default (non-CPU-lighting) surface redraw callback: forwards the surface
  * descriptor to drDrawSurfByLayout, which dispatches drawing by its vertex format. */
-void drDrawSurfStandard(void *surface) {
+/* Standard surface draw path: forward the surface descriptor to drDrawSurfByLayout, which dispatches on the layout byte at +8 (the sibling drDrawSurfCpuLitThunk is the CPU-lit variant). */ void drDrawSurfStandard(void *surface) {
     drDrawSurfByLayout(surface);
 }
 
