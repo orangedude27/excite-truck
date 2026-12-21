@@ -87,9 +87,9 @@ typedef struct {
     return object;
 }
 
-/* Empty per-element constructor callback for the 200-record, 0x60-byte pool at
-   gRegionGroups+0x70, registered through fn_8002F53C by fn_802739B8; the records
-   need no initialization, so this does nothing. */
+/* Per-element constructor callback for the 200-record, 0x60-byte camera-definition pool at
+   gRegionGroups+0x70 (registered by fn_802739B8 through fn_8002F53C, freed by safeDeleteObject17):
+   the records start out valid as-is, so nothing has to be initialized. */
 void initCameraDefRecord(void) {
 }
 
