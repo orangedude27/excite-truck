@@ -64,7 +64,7 @@ void *constructVirtualMemory(int size) {
 #pragma scheduling on
 #pragma dont_inline off
 
-void *allocVirtualMemory(int size) {
+/* Allocate a VirtualMemory block of `size` bytes (tail call to constructVirtualMemory); used by initFramePool for the frame pool. */ void *allocVirtualMemory(int size) {
     /* Tail-call wrapper: allocate a virtual-memory block of `size` bytes via constructVirtualMemory. */
     return constructVirtualMemory(size);
 }
