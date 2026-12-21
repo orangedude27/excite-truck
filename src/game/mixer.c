@@ -451,11 +451,7 @@ extern void UpdateMasterVolume(float *);
 extern int fn_80128668(void);
 #pragma push
 #pragma inline_depth(0)
-/* Overall mixer gain for voices: start at full volume (maxMixerVolume is 1.0f),
- * multiply in every active volume handle, and return the product. The caller
- * in voicesnd.c stores this as gMasterVolume. Tail call, so the result stays
- * in f1. */
-float computeOverallMixerGain(void) {
+/* Overall mixer gain for voices: scales the full-volume maxMixerVolume by every active mixer volume handle; VoiceMixerDevice_Update stores the result as gMasterVolume. */ float computeOverallMixerGain(void) {
     return scaleByVolumeHandles(maxMixerVolume);
 }
 #pragma pop
