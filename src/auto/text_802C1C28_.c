@@ -201,7 +201,7 @@ extern "C" void addDropModelToTreeClass(int unused, void *arg1) {
 #pragma cplusplus off
 #pragma pop
 
-/* Release-callback wrapper: forward to the no-op finalizer fn_802C1F80 with the pointer backed up to its enclosing allocation header (userData - 4). */
+/* Release-callback thunk: rewinds userData to its enclosing allocation header (userData - 4) and tail-calls the no-op finalizer fn_802C1F80. */
 void releaseNoOpFinalizerThunk(int userData) { fn_802C1F80(userData - 4); }
 
 /* Release-callback wrapper: forward to the no-op finalizer noOpFinalizer1F84 with the pointer backed up to its enclosing allocation header (userData - 4). */
