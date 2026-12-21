@@ -19,7 +19,7 @@ extern char ABEND_FormatStringS;
 #pragma dont_inline on
 /* Formatted-message sink for the abnormal-end logger: `prefix` is 0 for a plain
  * message or a panic-prefix string. This build leaves the writer empty. */
-void writeAbendLogMessage(const char *fmt, va_list args, int prefix) {}
+/* Formatted-message sink for the abnormal-end logger: prefix is 0 for a plain message or a panic-prefix string; empty in this build. */ void writeAbendLogMessage(const char *fmt, va_list args, int prefix) {}
 
 #pragma scheduling invalid_target
 int Abend_InitLog(void) {
