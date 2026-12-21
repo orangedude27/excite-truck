@@ -482,7 +482,7 @@ int fn_8020921C(void) {
     return gNoSoundMessageRecord.value;
 }
 /* Trivial mixer helper: returns the supplied value advanced by 4. */
-int fn_80209260(int value) { return value + 4; }
+int resetNullMixerVoiceState(int value) { return value + 4; }
 
 /* Trivial mixer helper: always reports 1 (boolean true / success). Identical to alwaysTrueMixerStub2. */
 /* Constant-true mixer slot stub: always reports 1 (success/true); its sibling slot method alwaysTrueMixerStub2 does the same. */ int alwaysTrueMixerStub(void) { return 1; }
