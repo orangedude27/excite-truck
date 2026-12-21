@@ -121,7 +121,7 @@ extern void drawScreenFade(float);
  * the fade renderer (drawScreenFade), which clamps 255*opacity into an alpha and draws a
  * screen-filling quad. The void-function cast avoids argument setup so the call emits
  * a bare tail branch instead of a call/return pair. */
-void callDrawScreenFade(void) {
+/* Tail-call thunk: forwards the per-frame fade fraction (in f1) straight to drawScreenFade, which clamps 255*opacity into an alpha and draws a screen-filling fade quad. */ void callDrawScreenFade(void) {
     ((void(*)(void))drawScreenFade)();
 }
 
