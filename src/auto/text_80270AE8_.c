@@ -111,7 +111,7 @@ extern const char lbl_80346D90[];
 extern const char lbl_80346DC8[];
 extern char cameraRegionDefs[];
 extern int isReplayMode(void);
-extern void fn_80136414(void *, void *, int);
+extern void samplePathAtPackedPosition(void *, void *, int);
 extern int samplePathNodeValue(void *, void *);
 extern void Abend_Log(const char *, ...);
 extern int scoreCameraRegion(void *, void *, float *, int);
@@ -358,6 +358,9 @@ int fn_80270EC4(void *arg0, int arg1)
   register int count;
   register int byteOffset;
   register int i;
+  int __block_byteOffset;
+  int last;
+  struct SortEntry *p;
   buildCameraSlotTable(arg0, flags);
   if ((flags & 0x100) != 0)
   {
@@ -367,14 +370,13 @@ int fn_80270EC4(void *arg0, int arg1)
     zero = 0;
     do
     {
-      int __block_byteOffset;
       char *record = cameraSlotTable;
       count = 0;
       __block_byteOffset = 0;
       i = 0;
       while (i < (*((volatile int *) (&cameraSlotCount))))
       {
-        if (category == getCameraSlotCategory(*((int *) ((*((char **) record)) + 0x5C))))
+        if (getCameraSlotCategory(*((int *) ((*((char **) record)) + 0x5C))) == category)
         {
           struct SortEntry *out = (struct SortEntry *) (((char *) entries) + __block_byteOffset);
           ((struct SortEntry *) (((char *) entries) + __block_byteOffset))->record = record;
@@ -397,8 +399,6 @@ int fn_80270EC4(void *arg0, int arg1)
       if (count > 0)
       {
         int j;
-        int last;
-        struct SortEntry *p;
         qsort(entries, count, 8, (int (*)(const void *, const void *)) compareCameraSlotsByValue);
         p = entries;
         last = count - 1;
@@ -475,11 +475,11 @@ int fn_80270EC4(void *arg0, int arg1)
         p = (*(Manager **)((char *)subject + 0x270))->getCamera();
         dest = &cameraPeriod;
         if (isReplayMode() != 0) {
-            fn_80136414(&alongRay, p, *(int *)((char *)subject + 0x2678));
+            samplePathAtPackedPosition(&alongRay, p, *(int *)((char *)subject + 0x2678));
             *dest = *(float *)((char *)alongRay.region + 0x1C) + *(float *)((char *)alongRay.region + 0x18) * alongRay.t;
         } else {
             int offset = samplePathNodeValue(p, (char *)p + 4);
-            fn_80136414(&alongPath, p, offset);
+            samplePathAtPackedPosition(&alongPath, p, offset);
             *dest = *(float *)((char *)alongPath.region + 0x1C) + *(float *)((char *)alongPath.region + 0x18) * alongPath.t;
         }
     }
@@ -1282,8 +1282,10 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   float fraction;
   float x;
   float y;
-  float dy;
-  float dx;
+  float dx_1;
+  float dx_2;
+  float dy_1;
+  float dy_2;
   float squareX;
   float squareY;
   double tmpD;
@@ -1328,14 +1330,14 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   x = temp2 + (fraction * ((*((float *) new_var[0])) - temp2));
   temp5 = fraction * (temp6 - y);
   y = (*((float *) (((u8 *) new_var[1]) + 4))) + temp5;
-  dx = x - (*((float *) arg1));
+  dy_1 = y - (*((float *) (((u8 *) arg1) + 4)));
+  dx_1 = x - (*((float *) arg1));
   pointA.x = x;
-  dy = y - (*((float *) (((u8 *) arg1) + 4)));
   pointA.y = y;
-  squareX = dx * dx;
-  deltaA.x = dx;
-  squareY = dy * dy;
-  deltaA.y = dy;
+  squareX = dx_1 * dx_1;
+  deltaA.x = dx_1;
+  squareY = dy_1 * dy_1;
+  deltaA.y = dy_1;
   tmpD = __fabs((double) (argR - (squareY + squareX)));
   distA = (float) tmpD;
   if (distA < lbl_8055F560)
@@ -1353,14 +1355,14 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   x = temp2 + (fraction * ((*((float *) new_var[0])) - temp2));
   temp5 = fraction * (temp6 - y);
   y = (*((float *) (((u8 *) new_var[1]) + 4))) + temp5;
-  dx = x - (*((float *) arg1));
-  (&pointB)->x = x;
-  dy = y - ((0, *((float *) (((u8 *) arg1) + 4))));
+  dy_2 = y - (*((float *) (((u8 *) arg1) + 4)));
+  dx_2 = x - (*((float *) arg1));
+  pointB.x = x;
   pointB.y = y;
-  squareX = dx * dx;
-  deltaB.x = dx;
-  squareY = dy * dy;
-  deltaB.y = dy;
+  squareX = dx_2 * dx_2;
+  deltaB.x = dx_2;
+  squareY = dy_2 * dy_2;
+  deltaB.y = dy_2;
   tmpD = __fabs((double) (argR - (squareX + squareY)));
   distB = (float) tmpD;
   if (distB < lbl_8055F560)
@@ -1369,15 +1371,15 @@ float fn_80272428(void *arg0, void *arg1, float a, float b, float radius)
   }
   if (argA > argB)
   {
-    mid = (argB + (argA - period)) * 0.5f;
-    if (mid < 0.0f)
+    mid = (argB + (argA - period)) * lbl_80563F40;
+    if (mid < lbl_80563F48)
     {
       mid = mid + period;
     }
   }
   else
   {
-    mid = (argA + argB) * 0.5f;
+    mid = (argA + argB) * lbl_80563F40;
   }
   if (distA < distB)
   {

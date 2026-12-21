@@ -1047,7 +1047,7 @@ extern "C" void *getSceneCallbackSingleton(void);
 extern "C" void *acquireRoadRecord(int);
 extern "C" void *getNextRoadObjectExt(void *, void *);
 extern "C" void *acquireRenderEntry(int, void *);
-extern "C" void fn_80136414(void *, void *, int);
+extern "C" void samplePathAtPackedPosition(void *, void *, int);
 extern "C" void destroySubobject(void *, int);
 extern "C" double mslSqrt(void *, void *, short, float, float, float);
 extern "C" double fmodThunk(void *, float, double, float);
@@ -1064,7 +1064,7 @@ extern void *getSceneCallbackSingleton(void);
 extern void *acquireRoadRecord(int);
 extern void *getNextRoadObjectExt(void *, void *);
 extern void *acquireRenderEntry(int, void *);
-extern void fn_80136414(void *, void *, int);
+extern void samplePathAtPackedPosition(void *, void *, int);
 extern void destroySubobject(void *, int);
 extern double mslSqrt(void *, void *, short, float, float, float);
 extern double fmodThunk(void *, float, double, float);
@@ -1212,7 +1212,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
                 entry = current->entries;
                 for (index = 0; index < current->count; index++, entry++) {
                     SplineHit hit;
-                    fn_80136414(&hit, &follower, entry->dist);
+                    samplePathAtPackedPosition(&hit, &follower, entry->dist);
                     record = ((RoadPool *)lbl_8055FA78)->Alloc();
                     record->Init(entry->item, entry->radius, buffer);
 

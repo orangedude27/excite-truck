@@ -903,7 +903,7 @@ int samplePathNodeValue(void *follower, PathSample *__restrict sample) {
 #pragma pop
 extern float lbl_80561358;
 extern double lbl_80561360;
-void fn_80136414(void *arg0, const void *arg1, s32 arg2) {
+void samplePathAtPackedPosition(void *arg0, const void *arg1, s32 arg2) {
     char *node = *(char **)((char *)arg1 + 0x2C);
     unsigned long index = ((unsigned long)arg2) >> 16;
     float fraction = (float)(unsigned short)arg2 / 65535.0f;
