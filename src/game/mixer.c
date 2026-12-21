@@ -488,7 +488,7 @@ int fn_80209260(int value) { return value + 4; }
 /* Constant-true mixer slot stub: always reports 1 (success/true); its sibling slot method alwaysTrueMixerStub2 does the same. */ int alwaysTrueMixerStub(void) { return 1; }
 
 /* Null-backend virtual stub: always reports true (1). */
-int alwaysTrueMixerStub2(void) { return 1; }
+/* Null-mixer vtable slot (0x80209270): always reports true, like alwaysTrueMixerStub before it. */ int alwaysTrueMixerStub2(void) { return 1; }
 
 /* Null-mixer backend device method, slot +0x20 of the Null Mixer vtable
  * (lbl_8033C058), just past its createSound (+0x1C, Sound_CreateNullSource
