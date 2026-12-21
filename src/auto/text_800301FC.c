@@ -1469,43 +1469,46 @@ extern void DSPInit(void);
 extern void DSPAssertInt(void *);
 #pragma push
 #pragma opt_propagation off
+/* Initialize the AX output DSP task: give it its IRAM image (0x2000 bytes) and
+   work area, install the init/resume/done/request callbacks, reset and boot the
+   DSP, then spin until the init callback sets AXOutDspInitDone. */
 void AXOutDspTaskInit(void)
 {
-  u16 new_var;
+  u16 iramParam;
   struct 
   {
     u8 pad[4];
-    u32 unk4;
+    u32 state;
     u8 pad8[4];
-    void *unkC;
-    u32 unk10;
-    u32 unk14;
-    void *unk18;
-    u32 unk1C;
-    u32 unk20;
-    u16 unk24;
-    u16 unk26;
-    void (*unk28)(void);
-    void (*unk2C)(void);
-    void (*unk30)(void);
-    void (*unk34)(void);
+    void *iramImage;
+    u32 iramParamField;
+    u32 pad14;
+    void *workArea;
+    u32 iramLen;
+    u32 pad20;
+    u16 field24;
+    u16 field26;
+    void (*initCallback)(void);
+    void (*resumeCallback)(void);
+    void (*doneCallback)(void);
+    void (*requestCallback)(void);
   } *task = (void *) AXDspTask;
-  register void **resource = (void **) sAXDspIramImage;
-  task->unk4 = 0;
+  register void **iram = (void **) sAXDspIramImage;
+  task->state = 0;
   AXOutDspInitDone = 0;
-  new_var = lbl_80558DE4;
-  task->unkC = resource;
-  task->unk10 = new_var;
-  task->unk14 = 0;
-  task->unk18 = sAXDspWorkArea;
-  task->unk1C = 0x2000;
-  task->unk20 = 0;
-  task->unk24 = lbl_80558DE0;
-  task->unk26 = lbl_80558DE2;
-  task->unk28 = __AXDSPInitCallback_80031F90;
-  task->unk2C = AXOutDspResumeCallback;
-  task->unk30 = __AXDSPDoneCallback;
-  task->unk34 = AXOutDspRequestCallback;
+  iramParam = lbl_80558DE4;
+  task->iramImage = iram;
+  task->iramParamField = iramParam;
+  task->pad14 = 0;
+  task->workArea = sAXDspWorkArea;
+  task->iramLen = 0x2000;
+  task->pad20 = 0;
+  task->field24 = lbl_80558DE0;
+  task->field26 = lbl_80558DE2;
+  task->initCallback = __AXDSPInitCallback_80031F90;
+  task->resumeCallback = AXOutDspResumeCallback;
+  task->doneCallback = __AXDSPDoneCallback;
+  task->requestCallback = AXOutDspRequestCallback;
   AXOutDspDoneFlag = 0;
   OSInitThreadQueue(&AXOutDspSleepQueue);
   if (DSPReset() == 0)
