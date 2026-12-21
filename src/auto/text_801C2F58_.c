@@ -2191,9 +2191,9 @@ extern char lbl_8055E83D;
     sMenuPosition.x = debugRefPosition.x;
     sMenuPosition.y = debugRefPosition.y;
     sMenuPosition.z = debugRefPosition.z;
-    sTextFieldFlag = 0;
-    sMenuAction = menu_action_idle;
-    sDebugMenuFlag = 0;
+      sTextFieldFlag = 0;
+  sMenuAction = menuActionIdle;
+  sDebugMenuFlag = 0;
     enterDebugMenuMode();
     #undef sMenuPosition
     #undef debugRefPosition
