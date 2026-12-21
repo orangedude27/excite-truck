@@ -1035,7 +1035,7 @@ extern "C" void *collectNamedItems(void *collection, const char *wantedName, s32
  * (case-insensitive) and copies each match into a freshly allocated table of
  * 0x20-byte extended text entries, returning the result object. */
 extern "C" void *collectNamedTextEntries(void *collection, const char *wantedName, s32 unused) {
-    extern void fn_80146200(void);
+    extern void noopTextEntryDtor(void);
     struct Result { void *data; s32 count; s32 capacity; void *end; };
     class Collection { public: virtual void a(); virtual void *get(s32); };
     class Item { public: virtual const char *name(); };
@@ -1045,7 +1045,7 @@ extern "C" void *collectNamedTextEntries(void *collection, const char *wantedNam
     if (result != 0) {
         s32 blockSize = (matchCount << 5) + 0x10;
         s32 entryBuffer = (s32)operatorNewArray(blockSize, &dsaBufHeapName);
-        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)fn_80146200, 0, 0x20, matchCount);
+        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)noopTextEntryDtor, 0, 0x20, matchCount);
         result->capacity = matchCount;
         result->count = 0;
         result->end = result->data;
@@ -1070,7 +1070,7 @@ extern "C" void *collectNamedTextEntries(void *collection, const char *wantedNam
 #pragma pop
 
 /* Empty destructor callback passed to the array allocator constructNewArray by collectNamedTextEntries for its 0x20-byte result-table entries; the elements need no cleanup, so this does nothing (compiles to a bare 'blr'). */
-extern "C" void fn_80146200(void) {
+extern "C" void noopTextEntryDtor(void) {
 
 }
 
