@@ -1070,7 +1070,7 @@ extern "C" void *collectNamedTextEntries(void *collection, const char *wantedNam
 #pragma pop
 
 /* Empty destructor callback passed to the array allocator constructNewArray by collectNamedTextEntries for its 0x20-byte result-table entries; the elements need no cleanup, so this does nothing (compiles to a bare 'blr'). */
-extern "C" void noopTextEntryDtor(void) {
+/* Empty per-element destructor passed to constructNewArray by collectNamedItems; named items need no cleanup. */ extern "C" void noopTextEntryDtor(void) {
 
 }
 
