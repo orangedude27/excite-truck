@@ -1554,7 +1554,7 @@ extern "C" void releaseResource(void *resource) {
 /* Tail-call thunk: jump straight to the resource-set load request handler advanceResourceSetLoad,
    leaving its incoming r3/r4 arguments (a request and a name) in place. */
 extern "C" void advanceResourceSetLoadThunk(void) {
-    ((s32 (*)(void))(void *)&advanceResourceSetLoad)();
+    advanceResourceSetLoad();
 }
 
 #pragma dont_inline on
