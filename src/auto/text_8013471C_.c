@@ -335,7 +335,7 @@ void updateAIProximity(void) {
   
 /* Rebuild the global Proxer proximity tracker: refresh each entry's cached
  * data from its car/actor and recompute all pairwise deltas. */
-void fn_80134B50(void) {
+void updateProxer(void) {
     extern void *currentProxer;
     extern void refreshProxerTable(void *proxer);
     refreshProxerTable(currentProxer);

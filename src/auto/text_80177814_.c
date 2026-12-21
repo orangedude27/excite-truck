@@ -328,7 +328,7 @@ void updateArenaEventMode(void);
 void fn_801C4CE8(void);
 void onActionSequenceAlarm(void);
 void updateAIProximity(void);
-void fn_80134B50(void);
+void updateProxer(void);
 void refreshNextObjectBasis(void);
 void applyPendingTuningReset(void);
 void physDriverUpdate(float);
@@ -435,7 +435,7 @@ void fn_80177F40(void)
     }
     else
     {
-      fn_80134B50();
+      updateProxer();
     }
     refreshNextObjectBasis();
     *((int *) (base + 0x22E8)) = 0;
