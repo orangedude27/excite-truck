@@ -186,7 +186,7 @@ check:
 }
 #pragma cplusplus reset
 /* Empty stub with no implementation. */
-void noopStreamObjectStub(void) {
+/* Empty no-op stub in the stream-object module; no callers found in this build. */ void noopStreamObjectStub(void) {
 
 }
 
