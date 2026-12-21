@@ -251,12 +251,12 @@ copied:
 /* First of the two hooks the cache lookup lookupLineInfo runs on a freshly built
  * CacheResource before filing it in the cache table (lineInfoCache); the shipped
  * game leaves it empty, as it does fn_8013BFE4. */
-void fn_8013BFE0(CacheResource *resource) {
+void lineInfoResourceInitHook1(CacheResource *resource) {
 
 }
 
 /* Hook run on a freshly built CacheResource by the cache lookup lookupLineInfo, just
- * after fn_8013BFE0 and before the resource is filed in the cache table
+ * after lineInfoResourceInitHook1 and before the resource is filed in the cache table
  * (lineInfoCache); the shipped game leaves it empty. */
 void fn_8013BFE4(CacheResource *resource) {
 
@@ -361,7 +361,7 @@ typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
     }
     if (resource != 0)
     {
-      ((void (*)(void *)) fn_8013BFE0)(resource);
+      ((void (*)(void *)) lineInfoResourceInitHook1)(resource);
       ((void (*)(void *)) fn_8013BFE4)(resource);
     }
     if (resource != 0)
