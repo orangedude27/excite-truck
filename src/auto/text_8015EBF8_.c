@@ -1282,6 +1282,6 @@ void *normalizeHitDirection(void * __restrict dstRaw, void * __restrict srcRaw)
 }
 #pragma scheduling on
 /* Empty stub. */
-void noopHitParamHook(void) {
+/* Empty hit-parameter hook: called as (modeByte, sortedParamIndex) at the start of the hit parameter sweep, but does nothing in this release build. */ void noopHitParamHook(void) {
 }
 
