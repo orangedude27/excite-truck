@@ -138,8 +138,8 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80101474(void *self, 
     return self;
 }
 
-/* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to
-   recover the base subobject's `this`, then tail-call fn_801013B0. */
+/* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the
+ * base subobject's `this`, then tail-call the no-op virtual fn_801013B0. */
 extern "C" void soundNoopVirtualThunk(s32 subobjectThis) {
     fn_801013B0(subobjectThis - 8);
 }
