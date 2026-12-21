@@ -63,18 +63,18 @@ extern void *fn_8001EFC0(s32, void *);
 extern void writeTextNumber(void *, s32, void *);
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void fn_80255918(void *, s32);
-extern void fn_8024739C(void);
+extern void noopHookReturnZero(void);
 #pragma push
 #pragma use_lmw_stmw off
-/* No-op hook wrapper: forwards to the stub fn_8024739C (which just returns 0); emitted as a tail call. */
+/* No-op hook wrapper: forwards to the stub noopHookReturnZero (which just returns 0); emitted as a tail call. */
 void fn_8024DAD8(void) {
-    fn_8024739C();
+    noopHookReturnZero();
 }
 
 #pragma opt_tail_call on
-/* No-op hook wrapper: forwards to the stub fn_8024739C (which just returns 0), emitted as a tail call. */
+/* No-op hook wrapper: forwards to the stub noopHookReturnZero (which just returns 0), emitted as a tail call. */
 void fn_8024DADC(void) {
-    fn_8024739C();
+    noopHookReturnZero();
 }
 
 extern void *memset(void *, int, unsigned int);
