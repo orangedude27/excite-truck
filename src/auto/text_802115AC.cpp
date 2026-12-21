@@ -3198,7 +3198,7 @@ extern "C" void fn_80215CE0(void *controller) {
     return 0;
 }
 
-extern "C" void timedUiGroupSlot34Stub(void) {
+/* Unoverridden default at vtable slot 0x34 of the timed UI-group controller family (base vtable lbl_8033D618); does nothing. */ extern "C" void timedUiGroupSlot34Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
