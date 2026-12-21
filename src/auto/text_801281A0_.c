@@ -410,8 +410,7 @@ s32 regionCapacity(void *region) {
 
 /* Return this heap region's high-water-mark field (offset 0x8), the upper bound used by arenaUsedBytes. */ s32 heapRegionHighWater(void *region) { return ((s32 *)region)[2]; }
 
-/* No-op placeholder hook; one of a run of adjacent empty stubs
- * (noopStub80129214, noopStub80129218, ...) that intentionally do nothing. */
+/* No-op placeholder hook; one of a run of adjacent empty stubs that intentionally do nothing. */
 void noopStub80129214(void) {
 
 }
