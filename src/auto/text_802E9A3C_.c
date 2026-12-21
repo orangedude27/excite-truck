@@ -1313,7 +1313,7 @@ extern void OSSleepTicks(unsigned long long);
 }
 #pragma pop
 extern long vfSeekFileMasked(long, long);
-extern long fn_800B7C60(long, long, long, long);
+extern long vfFreadThunk(long, long, long, long);
 extern long gMp3StreamTable[];
 extern char lbl_8034E990[];
 extern long getResourceData(long, long, long *, long *, long, long);
@@ -1385,7 +1385,7 @@ fail:
 /* File-backed MP3 stream's read(): read size bytes into dst from its VF file, returning 1 on success. */ long mp3FileStreamRead(void *stream, long dst, long size) {
     /* File-backed MP3 stream's read(): read `size` bytes into `dst` from its VF file. */
     long handle = ((Mp3Stream *)stream)->file;
-    return fn_800B7C60(dst, size, 1, handle) == 1;
+    return vfFreadThunk(dst, size, 1, handle) == 1;
 }
 #pragma scheduling on
 #pragma pop
@@ -1401,7 +1401,7 @@ fail:
 
 typedef signed long s32;
 extern long vfSeekFileMasked(long, long);
-extern long fn_800B7C60(long, long, long, long);
+extern long vfFreadThunk(long, long, long, long);
 extern long gMp3StreamTable[];
 extern long getResourceData(long, long, long *, long *, long, long);
 extern long Abend_Log(char *, long);
