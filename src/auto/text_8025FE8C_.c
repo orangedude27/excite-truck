@@ -164,6 +164,7 @@ extern "C" void saveGameNow(void);
 extern void *memset(void *, int, unsigned int);
 #pragma cplusplus reset
 void fn_8026003C(void) {
+s32 temp;
 #define VC0(o,s) (((s32(*)(void*))(*(void***)(o))[(s)/4])(o))
 #define VC1(o,s,a) (((s32(*)(void*,s32))(*(void***)(o))[(s)/4])(o,a))
     char *sel;
@@ -193,7 +194,8 @@ void fn_8026003C(void) {
     }
     #pragma pop
     obj = getContestSlotEntry();
-    queryId = *(s32 *)((char *)obj + 4);
+    temp = *(s32 *)((char *)obj + 4);
+    queryId = temp;
     parameter = *(s32 *)(selectorWindowState + 0x10);
     if (chooseChallengeVehicle((s32)&localC, (s32)&local8, queryId, parameter) == 0) return;
     {
@@ -207,7 +209,7 @@ void fn_8026003C(void) {
         u8 *current;
         struct Widget { virtual ~Widget(); };
         Widget *g;
-        for (i = 0; i < *(s32 *)(list + 8); p += 4, i++) {
+        for (i = 0; i < *(s32 *)(list + 8); i++, p += 4) {
             if (VC0(*(void **)(p + 0x60), 0x48) == 0) {
                 wasReady = 0;
                 goto closeWidgets;
@@ -1606,10 +1608,10 @@ void initInlineBufferList3(void *list) {
 #pragma scheduling on
 /* No-op virtual stub in this build, next to fn_8026215C and the default
  * getter selectorDisabledFeatureStub; no implementation is needed here. */
-void fn_80262158(void) {
+void selectorNoopVirtualStub(void) {
 }
 
-/* No-op virtual stub in this build, next to fn_80262158 and the default
+/* No-op virtual stub in this build, next to selectorNoopVirtualStub and the default
  * getter selectorDisabledFeatureStub; no implementation is needed here. */
 void fn_8026215C(void) {
 }
