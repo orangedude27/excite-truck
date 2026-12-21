@@ -130,7 +130,7 @@ void setObstacleActiveThunk(void *subObject) {
 
 extern void getObstacleActiveFlag(void **);
 /* Forwards to getObstacleActiveFlag, which reads the owning object's active flag (+0x220); the owner is recovered from a sub-object pointer by subtracting 0x23C. */
-void fn_801ADB14(void *subObject) {
+void isObstacleActiveThunk(void *subObject) {
     getObstacleActiveFlag((void **)((u8 *)subObject - 0x23C));
 }
 
