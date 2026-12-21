@@ -1118,8 +1118,8 @@ extern int setTexelScale();
 
 void gxSetGlobalAlpha(float);
 /* Tail-call wrapper: forward the alpha/brightness value to gxSetGlobalAlpha, which sets the TEV color. */
-void DrawList_setAlpha(float value) {
-    gxSetGlobalAlpha(value);
+/* Tail-call wrapper: pass the 0..1 material alpha (or brightness/scale factor) through to gxSetGlobalAlpha, which derives the TEV K1 alpha and marks the render state dirty. */ void DrawList_setAlpha(float alpha) {
+    gxSetGlobalAlpha(alpha);
 }
 
 #pragma dont_inline off
