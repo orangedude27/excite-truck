@@ -415,7 +415,7 @@ extern u8 sActivePhysicsCommand[12];
 }
 
 extern void *sRequestedPhysicsMode;
-void* getRequestedPhysicsMode(void) {
+/* Return the requested post-race physics mode global (set by restartPhysicsPostRace, tested by callers for mode 2). */ void* getRequestedPhysicsMode(void) {
     /* sRequestedPhysicsMode is the requested post-race physics mode: fn_80176460 clears
      * it on init, restartPhysicsPostRace sets it, and callers such as syncCarStateEntry test it
      * for mode 2. */
