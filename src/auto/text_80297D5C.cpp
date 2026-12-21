@@ -1197,7 +1197,7 @@ extern "C" void* destroyRingFire(void*, void*);
 #pragma scheduling on
 /* No-op per-frame handler for the global subsystem at gRingFireEffects, called
    by updateEffectSubsystems alongside the other subsystem updates. */
-extern "C" void noopRingFireUpdate(void) {
+/* Empty placeholder in the subsystem init sequence (initTransientWorldSystems); does nothing in this build. */ extern "C" void noopRingFireUpdate(void) {
 }
 
 /* UpdateRingFires: advance every ring fire of a set (the one at gRingFireEffects,
