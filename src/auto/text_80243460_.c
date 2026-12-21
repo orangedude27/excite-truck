@@ -62,7 +62,7 @@ extern double lbl_805637C8, lbl_805637E8;
 
 /* This-adjusting thunk: subObject points 0x10 into the owning menu-roll object
  * (an embedded base subobject). Recover that object and tail-call its real handler. */
-void fn_80243460(void* subObject) {
+void handleMRollKeyFromChild(void* subObject) {
     fn_80241354((u8*)subObject - 0x10);
 }
 
