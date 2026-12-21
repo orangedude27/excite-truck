@@ -9520,7 +9520,7 @@ extern "C" void DrawList_restoreViewport(void *, s32);
     ((VfObj *)child)->vf4();
 }
 
-extern "C" void emptyTextBoxWidgetVtableMethod(void) {
+/* Empty no-op virtual method in the J2DTextBox widget vtable; compiles to a bare blr. */ extern "C" void emptyTextBoxWidgetVtableMethod(void) {
     /* Empty no-op virtual method in the J2DTextBox widget group, sitting between
        the vf4-forwarding forwardChildWidgetHook0x18 and the vf5-invoking renderTextBox.
        Does nothing; compiles to a bare 'blr'. */
