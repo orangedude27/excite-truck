@@ -5230,7 +5230,7 @@ static inline void MtxMulVecRevInl(const f32 *m, const f32 *src, f32 *dst) {
 #pragma always_inline reset
 /* No-op stub in the shape/collision-node code: empty body, no calls and no state
  * touched, reachable only through a function pointer (e.g. a default virtual). */
-extern "C" void fn_801A2EC8(void) {
+extern "C" void noopStub801A2EC8(void) {
 
 }
 
