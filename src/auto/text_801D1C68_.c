@@ -312,6 +312,6 @@ void *loadCarMesh(void *path) {
     return mesh;
 }
 /* Tail-call trampoline into releaseResource. */
-void releaseCarMeshResource(void) {
+/* Tail-call trampoline dropping one reference to the car mesh resource via releaseResource. */ void releaseCarMeshResource(void) {
     releaseResource();
 }
