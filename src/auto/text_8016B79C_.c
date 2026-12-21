@@ -38,7 +38,7 @@ extern "C" s8 fn_8016C768(void *, void *, void *);
 extern "C" s32 nextObjectFileEntry(void *);
 extern "C" void *initObjectFileList(void *, s32, s32);
 extern "C" s32 countObjectFileEntries(void *, void *);
-extern "C" void fn_8016CE94(void *, f32);
+extern "C" void setRingChallengeTimeLimit(void *, f32);
 extern "C" int getObjectFileListCount(void *);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" f32 lbl_8056199C;
@@ -705,9 +705,9 @@ extern "C" void loadRingSetConfig(void *arg0) {
     Cfg *cfg;
     cfg = *(Cfg **)((u8 *)getTrackRootObject() + 0x20);
     if (cfg->has(base + 0x50)) {
-        fn_8016CE94((u8 *)arg0 + 8, cfg->getF(base + 0x50));
+        setRingChallengeTimeLimit((u8 *)arg0 + 8, cfg->getF(base + 0x50));
     } else {
-        fn_8016CE94((u8 *)arg0 + 8, 120.0f);
+        setRingChallengeTimeLimit((u8 *)arg0 + 8, 120.0f);
     }
     boundedSprintf(buf, 0x1E, base + 0x5C);
     obj = (void *)operatorNew(0x10, base + 0x6C);
@@ -1064,7 +1064,7 @@ extern "C" s32 countObjectFileEntries(void *unused, void *config) {
 #pragma cplusplus reset
 /* Store a float field at +4 of the given object; callers use it to record the
  * "time_limit" read from the results config (see loadRingSetConfig). */
-void fn_8016CE94(void *object, f32 value) {
+void setRingChallengeTimeLimit(void *object, f32 value) {
     *(f32 *)((u8 *)object + 4) = value;
 }
 
