@@ -566,7 +566,8 @@ void formatLocaleNumber(void *dst, int size, int suffixKind, float value) {
 }
 #pragma dont_inline reset
 
-/* Format an integer as comma-grouped decimal text into dst for on-screen display (size is the buffer capacity, ignored by the formatter). */
+/* Tail-call thunk: hand straight to formatIntWithCommas to format an integer as
+   comma-grouped decimal text into dst for on-screen display (size is the buffer capacity). */
 void formatGroupedInt(char *dst, int size, int value) {
     formatIntWithCommas(dst, size, value);
 }
