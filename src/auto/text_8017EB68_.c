@@ -1881,7 +1881,7 @@ void fn_80181440(void) {
 }
 
 /* Return the driver's sound id (soundId at +0x34C), derived from its AX stack head. */
-int fn_80181444(void *driver) { return DRIVER(driver)->soundId; }
+int getDriverSoundId(void *driver) { return DRIVER(driver)->soundId; }
 
 /* Return the driver's mode (mode348 at +0x348): 0x10, or the driver index + 0xC. */
 int fn_8018144C(void *driver) { return DRIVER(driver)->mode348; }
