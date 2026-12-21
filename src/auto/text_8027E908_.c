@@ -1850,8 +1850,13 @@ static inline int fn_80281138_find(void **items, int count, void *key) {
     return -1;
 }
 
+/* Per-frame menu trail trigger: replay the "back_select_<slot>" trail of the entry
+ * the menu has selected (found in the shared entry list, and only while the uiAnime
+ * direction flag is clear), then, if an entry was just unlocked, drop the selection
+ * and play that entry's "unlock_<slot>" trail instead. */
 extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
     struct Finder {
+        /* Position of `key` in the menu's entry list, or -1 when it is not listed. */
         static int find(void **items, int count, void *key) {
             int i;
             for (i = 0; i < count; i++) {
@@ -1860,6 +1865,8 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
             }
             return -1;
         }
+        /* Animation slot of `key`: entries flagged at +0x64 use the fixed slot 5,
+           every other entry uses its position in the menu list. */
         static int getSlot(void *key) {
             if (*(unsigned char *)((char *)key + 0x64) != 0)
                 return 5;
@@ -1872,26 +1879,26 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
     extern void *gPendingUnlockEntry;
     extern char sBackSelectTrailFormat[];
     extern char sUnlockTrailFormat[];
-    int index;
-    void *selected;
+    int selectedIndex;
+    void *unlockEntry;
 
-    index = Finder::find(gUiEntryList.items, gUiEntryList.count,
-                         (void *)gSelectedEntry);
-    if (index >= 0 && isUiAnimeDirectionClear() != 0) {
-        char buffer1[0x1E];
+    selectedIndex = Finder::find(gUiEntryList.items, gUiEntryList.count,
+                                 (void *)gSelectedEntry);
+    if (selectedIndex >= 0 && isUiAnimeDirectionClear() != 0) {
+        char backSelectName[0x1E];
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-            buffer1, 0x1E, sBackSelectTrailFormat,
+            backSelectName, 0x1E, sBackSelectTrailFormat,
             Finder::getSlot((void *)gSelectedEntry) + 1);
-        activateTrailByName(buffer1);
+        activateTrailByName(backSelectName);
     }
-    selected = gPendingUnlockEntry;
-    if (selected != 0) {
-        char buffer2[0x1E];
+    unlockEntry = gPendingUnlockEntry;
+    if (unlockEntry != 0) {
+        char unlockName[0x1E];
         gSelectedEntry = 0;
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-            buffer2, 0x1E, sUnlockTrailFormat,
-            Finder::getSlot(selected) + 1);
-        activateTrailByName(buffer2);
+            unlockName, 0x1E, sUnlockTrailFormat,
+            Finder::getSlot(unlockEntry) + 1);
+        activateTrailByName(unlockName);
     }
 }
 #pragma scheduling on
