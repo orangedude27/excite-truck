@@ -2434,7 +2434,9 @@ extern "C" void uiClassFalseQueryStub2(void) {
 /* Empty per-element destructor passed to constructNewArray by collectNamedItems; named items need no cleanup. */ extern "C" void uiClassNoopStub(void) {
 }
 
-/* No-op stub in this callback/vtable group; does nothing. */
+/* Empty noop virtual at slot +0x30 of the adapter sub-object's vtable sAdapterVtable
+ * (between getDisabledMenuItemColor at +0x2C and adapterDefaultFalseQuery at +0x34).
+ * Nothing calls it by name; it runs only through the pointer table its slot occupies. */
 extern "C" void adapterSlot30Noop(void) {
 }
 
