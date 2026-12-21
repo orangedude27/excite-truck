@@ -100,7 +100,7 @@ extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(float, float, float);
 extern void fn_80012624(float);
 extern void DrawList_drawLetterboxBars(s32);
-extern s32 fn_802787F4(void);
+extern s32 isCscriptMoviePlayingBack(void);
 extern void updateSelectionOverlay(s32);
 extern void updateSessionCarInfo(s32);
 extern void drawFullscreenQuad(s32);
@@ -605,7 +605,7 @@ void fn_80008F98(void)
     {
       var_r31 = 1;
     }
-    if ((fn_802787F4() == 0) || (var_r31 == 0))
+    if ((isCscriptMoviePlayingBack() == 0) || (var_r31 == 0))
     {
       var_f25 = (var_f29 * ((float) sScreenWidth)) - var_f30;
       var_f24 = (var_f29 * ((float) sScreenHeight)) - var_f30;
@@ -1065,7 +1065,7 @@ skip16:
             if (cur - *(s32 *)(p28 + 4) >= 0x258 && cur - *(s32 *)(p28 + 8) > 0xBB8 && cur - *(s32 *)(p28 + 8) < 0xE10)
                 *(s32 *)(p28 + 4) = cur;
         }
-        if (fn_802787F4() == 0) {
+        if (isCscriptMoviePlayingBack() == 0) {
             if (lbl_8055D37A != 0)
                 updateSelectionOverlay(var16);
             else

@@ -290,7 +290,7 @@ extern char moviePlayPending;
 
 extern char moviePlayingBack;
 /* Returns moviePlayingBack (sPlayingBack): nonzero while the captured scripted movie plays back. */
-char fn_802787F4(void) {
+char isCscriptMoviePlayingBack(void) {
     return moviePlayingBack;
 }
 
