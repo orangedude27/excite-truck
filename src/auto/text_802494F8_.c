@@ -77,7 +77,7 @@ void getGripNameForSetting(void *gripSetting) {
 }
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook. */
-void noopStub80249584(void) {}
+/* Empty no-op hook, first of the adjacent pair noopStub80249584 / noopStub80249588; does nothing in this build. */ void noopStub80249584(void) {}
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook. */
 /* Do-nothing default/virtual hook; compiles to a bare return. */ void noOpDefaultHook(void) {}
