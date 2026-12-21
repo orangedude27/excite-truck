@@ -1486,7 +1486,7 @@ void statIdentityCallback(s32 slot, s32 event) {
         break;
     }
 }
-void noopStatFirstLoadInit(void) {
+/* One-time statistics initialization hook, called by the 'Stat' memory-card callback on the section's first load; a no-op in this build. */ void noopStatFirstLoadInit(void) {
     /* One-time statistics initialization hook, called by the 'Stat' memory-card
      * callback on the very first load of the section; a no-op in this build. */
 }
