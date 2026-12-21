@@ -762,9 +762,9 @@ void fn_801E85A0(void) {
 }
 
 extern void *sRacerCount;
-/* Return the cached player (racer) count sRacerCount, captured from the active race object at +0x394. */
-void* GetRacerCount(void) {
-    return sRacerCount;
+/* Return the cached racer count captured from the active race object at +0x394. */
+int GetRacerCount(void) {
+    return (int)sRacerCount;
 }
 
 extern void *sSceneEntryCount;
