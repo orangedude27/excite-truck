@@ -124,7 +124,7 @@ extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
 #pragma dont_inline off
 
 extern void mrModelFixupResource(void *, void *, u8, u8, u8, u8, u8, u8);
-extern char lbl_80339F6C[];
+extern char sSimpleModelName[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fixupSimpleModelResource(void *modelData, s32 unused) {
@@ -143,7 +143,7 @@ void fixupSimpleModelResource(void *modelData, s32 unused) {
     childOffset = *(u32 *)(model + 8);
     childList = (u32)model + childOffset;
     *(u32 *)(model + 8) = childList;
-    ((void (*)(void *, char *))mrModelFixupResource)((void *)childList, lbl_80339F6C);
+    ((void (*)(void *, char *))mrModelFixupResource)((void *)childList, sSimpleModelName);
     if (*(s32 *)model == 1) {
         SWAP32(model + 0x10, a0, a2);
         SWAP32(model + 0x14, b1, b2);
