@@ -1178,8 +1178,9 @@ f32 fn_8014AEC8(void *event) { return *(f32 *)((u8 *)event + 0x2690); }
     return ((u8 *)node)[5];
 }
 
+/* Read the "active" flag byte at offset +4 of an object/node -- the same field
+ * advanceActiveTimer tests before advancing the object's timer. */
 u8 getNodeActiveFlag(void *object) {
-    /* Return the "active" flag byte at offset +4 of the iterator/object. */
     return ((u8 *)object)[4];
 }
 
