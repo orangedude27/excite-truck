@@ -2414,8 +2414,8 @@ extern "C" void fn_801636E0(void *arg0) {
 #pragma scheduling on
 
 /* Return this object's +0x56C progress-reached flag. */
-u8 getChallengeProgressReached(void *obj) {
-    return *((u8 *)obj + 0x56C);
+/* Return the challenge object's +0x56C progress-reached flag (raised by handleProgressUpdateEvent). */ u8 getChallengeProgressReached(void *challenge) {
+    return *((u8 *)challenge + 0x56C);
 }
 
 /* On event type 5, while this object's stop flag (+0x56D) is still clear: set
