@@ -3627,10 +3627,9 @@ extern "C" void resetBonusTrackerRecords(Unk801577F0* tracker) {
     *(f32*)((u8*)tracker + 0x250) = gNoGainValue;
 }
 
-/* Empty hook in the record-player module, kept as a standalone entry point
- * (likely an unimplemented virtual slot); the shipped game leaves it a no-op. */
+/* Record-player module's empty hook: a standalone entry point (likely an
+ * unimplemented virtual slot) that the shipped game leaves a no-op. */
 extern "C" void recordPlayerNoopHook(void) {
-
 }
 
 extern "C" f32 gNoGainValue;
