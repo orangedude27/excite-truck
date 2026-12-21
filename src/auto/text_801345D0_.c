@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char sModuleDtorRecord_8055E088[4];
-extern void registerStaticDtorNode(void *record);
+extern void fn_8000D838(void *record);
 void registerDtor_8055E088(void) {
 #define sStaticDtorRecord sModuleDtorRecord_8055E088
     /* Register the static object at sStaticDtorRecord so its destructor runs at program exit. */
