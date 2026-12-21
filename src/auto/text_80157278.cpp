@@ -2116,7 +2116,7 @@ extern "C" void displayStuntTypeText(Unk8015A368C* object) {
 
 /* Bonus-tracker type getter: returns category index 4 ("close_call"), the
  * value a tracker's GetType() uses to index the bonus-category name tables. */
-extern "C" s32 fn_80159E6C(void) {
+extern "C" s32 closeCallTrackerGetType(void) {
     return 4;
 }
 
@@ -3492,7 +3492,7 @@ extern "C" void flushRoundedBonusAccumulator(Unk801577F0* tracker) {
 }
 /* Bonus-tracker category getter: returns index 4. */
 extern "C" s32 fn_8015C684(void) {
-    /* Bonus-tracker category getter: returns index 4 (cf. fn_80159E6C). */
+    /* Bonus-tracker category getter: returns index 4 (cf. closeCallTrackerGetType). */
     return 4;
 }
 
