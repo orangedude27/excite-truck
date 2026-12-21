@@ -332,7 +332,7 @@ next:
 }
 
 /* Empty no-op hook in the C++ dispatch table build; has no effect when called. */
-extern "C" void fn_802A1790(void) {}
+extern "C" void noopDispatchHook(void) {}
 
 /* Per-frame update: call virtual update() (vtable slot 0x14) on each non-null handler in the 8-entry terrain-trail table. */ extern "C" void updateTerrainTrailHandlers(void) {
     struct Dispatch {
