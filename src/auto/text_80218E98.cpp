@@ -9950,7 +9950,7 @@ extern "C" void clearTextScrollFlag(void *widget) {
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */ extern "C" u32 widgetManagerAlwaysTruePredicate(void) { return 1; }
 
-extern "C" void fn_8022961C(void) {
+extern "C" void widgetManagerNoopCallback(void) {
     /* Default widget-manager callback: does nothing (paired with the
        always-true predicate widgetManagerDefaultPredicateTrue in the default callback set). */
 }
