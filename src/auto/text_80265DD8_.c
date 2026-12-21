@@ -1149,8 +1149,8 @@ extern void releaseMixerVolumeHandle(void *);
 extern float sCurrentGameTime;
 /* Thunk: return the camera/state record at the given index from the sCameras
  * table by forwarding to getCameraRecord. */
-void *getCameraByIndex(int index) {
-    return getCameraRecord(index);
+/* Returns the Camera record at cameraIndex in the 4-entry sCameras array (forwards to getCameraRecord). */ void *getCameraByIndex(int cameraIndex) {
+    return getCameraRecord(cameraIndex);
 }
 
 extern void fn_80267EE0(void);
