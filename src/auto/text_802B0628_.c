@@ -12,7 +12,7 @@ extern int getObjectRecordCount(void *);
 extern int getObjectRecordEntry(int *, int);
 extern int getSlotGroupBase(int *, int);
 extern void queueBillboardPoints(void *);
-extern int fn_802B1BE4(void *);
+extern int getBillboardCacheEntryCount(void *);
 extern void fn_802B1BEC(void);
 extern void fn_802B1758(void *);
 extern int setViewRangeEnabled(int);
@@ -718,7 +718,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
     int savedState;
 
     fn_802B1BEC();
-    if (fn_802B1BE4((char *)materialSet + 0x318) > 0) {
+    if (getBillboardCacheEntryCount((char *)materialSet + 0x318) > 0) {
         queueBillboardPoints(materialSet);
         savedState = setViewRangeEnabled(0);
         if (gDebugAltDrawPath != 0) {
@@ -741,7 +741,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
                 bindTextureSlotToUnit(__AXGetStackHead_802BC30C(slotGroupIndex), 3);
             }
             cacheBase = getPointRecordEntry((int *)((char *)materialSet + 0x318), 0);
-            cacheCount = fn_802B1BE4((char *)materialSet + 0x318);
+            cacheCount = getBillboardCacheEntryCount((char *)materialSet + 0x318);
             groupMask = 1 << slotGroupIndex;
             slotIndex = groupMask;
             slot = (int *)((unsigned)materialSet + (groupMask << 2) + 0x934);
@@ -769,10 +769,10 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
         CpuLight_ResetFrameState();
         DrawList_RestoreNormalMode();
         setViewRangeEnabled(savedState);
-        savedState = fn_802B1BE4((char *)materialSet + 0x318);
+        savedState = getBillboardCacheEntryCount((char *)materialSet + 0x318);
         fn_802BB0FC(getPointRecordEntry((int *)((char *)materialSet + 0x318), 0), savedState);
         fn_802B1758(materialSet);
-        savedState = fn_802B1BE4((char *)materialSet + 0x318);
+        savedState = getBillboardCacheEntryCount((char *)materialSet + 0x318);
         fn_802BB3B8(getPointRecordEntry((int *)((char *)materialSet + 0x318), 0), savedState);
     }
 }
@@ -986,7 +986,7 @@ extern void StackAlloc_applyCurrent(void);
 }
 
 /* Return the element count at +4 of a cache table (whose base pointer is at +0). */
-int fn_802B1BE4(void *table) {
+int getBillboardCacheEntryCount(void *table) {
     return ((int *)table)[1];
 }
 
