@@ -26,28 +26,28 @@ extern int stateLabelOff, stateLabelSpecial, stateLabelGarage, stateLabelUnknown
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-// No-op stub: first of a run of empty default callback slots in this module (alwaysFalseDefaultCallback, fn_8000ACA4, ...).
+// No-op stub: first of a run of empty default callback slots in this module (alwaysFalseDefaultCallback, noopDefaultCallbackThird, ...).
 void noopDefaultCallbackFirst(void) { return; }
 
 /* Default game-mode callback slot that always reports false (0) in this build. */
 int alwaysFalseDefaultCallback(void) { return 0; }
 
-void fn_8000ACA4(void) {
+void noopDefaultCallbackThird(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, fn_8000ACA4, ...); does nothing in this build. */
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, ...); does nothing in this build. */
     return;
 }
 
 void fn_8000ACA8(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACA8, fn_8000ACAC);
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACA8, fn_8000ACAC);
        does nothing in this build. */
     return;
 }
 
 void fn_8000ACAC(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACAC); does nothing here. */
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACAC); does nothing here. */
     return;
 }
 
@@ -72,7 +72,7 @@ int handleTuneDashOrInput(int inputCode) {
 
 void fn_8000AD20(void) {
     /* No-op callback stub: an empty default slot in this module's run of stubs
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACAC, fn_8000AD20);
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACAC, fn_8000AD20);
        does nothing in this build. */
 }
 
