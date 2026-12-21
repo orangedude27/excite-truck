@@ -4071,7 +4071,7 @@ test:
 #pragma cplusplus reset
 
 /* No-op stub: the first of a run of four empty callbacks (noopTimedEffectCallback1,
- * noopStub801D8B54, noopTimedEffectCallback3, fn_801D8B5C) between the timed-effect
+ * noopStub801D8B54, noopTimedEffectCallback3, noopTimedEffectCallback4) between the timed-effect
  * initializers initTimedEffectFromValues and initTimedEffectWithInterval; does nothing in this build. */
 /* First of four empty callbacks between the timed-effect initializers; no-op in this build. */ void noopTimedEffectCallback1(void) {
 }
@@ -4085,9 +4085,9 @@ test:
 }
 
 /* No-op stub: the last of the run of four empty callbacks (noopTimedEffectCallback1,
- * noopStub801D8B54, noopTimedEffectCallback3, fn_801D8B5C) between the timed-effect
+ * noopStub801D8B54, noopTimedEffectCallback3, noopTimedEffectCallback4) between the timed-effect
  * initializers initTimedEffectFromValues and initTimedEffectWithInterval; does nothing in this build. */
-void fn_801D8B5C(void) {
+void noopTimedEffectCallback4(void) {
 }
 
 #pragma push
