@@ -3863,7 +3863,7 @@ extern "C" s32 getPendingScoreCount(void* object) {
     return *(s32*)((u8*)object + 0x264);
 }
 
-// Trivial callback stub in this player's vtable group; always returns 1 (true).
+// Trivial callback stub in this vtable group; always returns 1 (true), like alwaysTrueStubB.
 extern "C" u32 alwaysTrueStubC(void) { return 1; }
 
 extern "C" void fn_8015D384(Unk801577F0* arg0) {
