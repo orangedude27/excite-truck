@@ -834,7 +834,7 @@ typedef struct UiSelector {
     unsigned char changed;  /* 0x28: set when the selection moved */
 } UiSelector;
 
-void fn_8023ACCC(void) {
+void videoListCustomSlot28Stub(void) {
     /* Intentionally empty callback in the UI selector code: does no work. */
 }
 
