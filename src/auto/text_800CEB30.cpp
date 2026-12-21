@@ -7127,7 +7127,7 @@ extern "C" void ShutdownSoundSystemImpl(void);
 /* No-op virtual stub: empty method slot at +0x18 of the homebutton vtables
  * (e.g. lbl_8031E700), grouped with fn_800CF280/fn_800CF284/fn_800CF288 and
  * fn_800CF28C/fn_800CF290. Calling it does nothing. */
-void homeButtonEmptyMethod(void) {
+/* Empty no-op method slot at +0x18 of the homebutton vtables; calling it does nothing. */ void homeButtonEmptyMethod(void) {
 
 }
 
