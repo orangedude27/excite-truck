@@ -94,7 +94,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F078C(void *self, 
 
 /* Destructor thunk: the SeqPlayer base subobject lies 8 bytes below the incoming
    `this` pointer, so shift it back by 8 before delegating to SeqPlayer's destructor. */
-extern "C" void seqPlayerDtorThunk(s32 derivedThis) {
+/* SeqPlayer deleting-destructor thunk: shifts this back 8 bytes to the base subobject and tail-calls SeqPlayer's destructor. */ extern "C" void seqPlayerDtorThunk(s32 derivedThis) {
     __dt__Q46nw4hbm3snd6detail9SeqPlayerFv(derivedThis - 8);
 }
 
