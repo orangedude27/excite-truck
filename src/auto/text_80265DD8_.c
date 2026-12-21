@@ -27,7 +27,7 @@ typedef struct {
     int w1f8, w1fc, w200, w204, w208, w20c, w210, w214, w218, w21c, w220, w224;
 } Rec2_80269BB0;
 #define COPYF(f) r.f = p->f
-extern void fn_8027445C(void *);
+extern void placeCameraMode2Thunk(void *);
 extern void fn_80273BD0(void *);
 extern void setupCameraForMode(int, void *);
 extern void placeCameraMode2(void *);
@@ -2174,7 +2174,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
         break;
 
       case 1:
-        fn_8027445C(p);
+        placeCameraMode2Thunk(p);
         break;
 
       case 2:
@@ -2252,7 +2252,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
       }
       else
       {
-        fn_8027445C(p);
+        placeCameraMode2Thunk(p);
       }
         break;
 
@@ -2457,7 +2457,7 @@ void computeCameraTransformForMode(int idx, unsigned int sel, int *out, float *o
     r.b138 = 1;
     switch (sel) {
     case 0: fn_80273BD0(&r); break;
-    case 1: fn_8027445C(&r); break;
+    case 1: placeCameraMode2Thunk(&r); break;
     case 2: fn_80274268(&r); break;
     case 4:
     case 5: setupCameraForMode(sel, &r); break;

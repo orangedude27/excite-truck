@@ -352,7 +352,7 @@ void fn_80273BD0(void *arg0) {
     *(float *)((char *)cam + 0x84) += work.result.z;
     applyLinkedYawRotation(cam);
 }
-void fn_8027445C(void) {
+void placeCameraMode2Thunk(void) {
     extern void placeCameraMode2();
     /* Vtable thunk: tail-forward to the camera placement (mode 2) helper. */
     placeCameraMode2();
