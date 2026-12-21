@@ -742,7 +742,7 @@ s32 noopSuccessStub(void) {
     }
 }
 #pragma cplusplus reset
-void fn_800062E4(void) {
+void noopHudTimerCallback(void) {
     /* No-op stub in the HUD/race-timer callback cluster (beside checkCountdownTimerTrigger);
      * a reserved callback slot with no work to do in this build. */
     return;
