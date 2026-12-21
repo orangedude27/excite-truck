@@ -3,8 +3,8 @@
 
 extern char lbl_8055DFC8[4]; /* static-destructor record: tag at +0, link pointer at +4 */
 extern void fn_8000D838(void *record); /* push a static-destructor record onto the global chain */
+/* .ctors thunk: chain this unit's static-destructor record (lbl_8055DFC8) onto the global list. */
 void linkDtor_8055DFC8(void) {
-    /* Static initializer: enqueue this translation unit's static-destructor record (lbl_8055DFC8) on the global chain. */
     fn_8000D838(lbl_8055DFC8);
 }
 
