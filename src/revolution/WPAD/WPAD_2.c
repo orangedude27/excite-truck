@@ -7454,7 +7454,7 @@ void fn_80067ECC(s32 chan, u8 *data)
 }
 
 // Empty placeholder: this WPAD function has no body in the original.
-void fn_800684CC(void) {
+void wpadEmptyStub(void) {
 }
 
 void WPADiCreateEncryptKey(s32 chan) {
