@@ -6,8 +6,8 @@ extern void fn_8000D838(void *queue);
 extern void fn_8000D838(void *record);
 extern char lbl_8055DF00[4]; /* static-destructor record: tag at +0, link pointer at +4 */
 extern void fn_8000D838(void *record); /* push a static-destructor record onto the global chain */
-/* Static initializer: register this unit's static-destructor record (lbl_8055DF00)
- * on the global chain so its destructor runs at shutdown. */
+/* .ctors static initializer: register this unit's static-destructor record
+ * (lbl_8055DF00) on the global chain via fn_8000D838 so it runs at shutdown. */
 void registerDtor_8055DF00(void) {
     fn_8000D838(lbl_8055DF00);
 }
