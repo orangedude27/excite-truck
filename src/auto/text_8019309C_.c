@@ -2335,10 +2335,10 @@ extern float __fabsf(float);
       extern int getDeitySlotCount(void);
     extern void getDeitySlotForRank(int);
           extern int isPlayerCar();
-      void resetAndPlaceAIDriver();
-/* Tail-call wrapper: forwards the current controller/driver object to resetAndPlaceAIDriver. */
-void restartAiDriverCallback(void) {
-    resetAndPlaceAIDriver();
+      extern void resetAndPlaceAIDriver(void *driver);
+/* Per-entry restart callback: hand an AI driver to resetAndPlaceAIDriver (one tail branch). */
+void restartAiDriverCallback(void *driver) {
+    resetAndPlaceAIDriver(driver);
 }
 
 #pragma dont_inline on
