@@ -1029,7 +1029,8 @@ BOOL DVDLowMaskCoverInterrupt(void) {
     return true;
 }
 
-BOOL __DVDLowTestAlarm(const OSAlarm*) {
+/* Stub: this build never tests DVD fatal alarms; always reports FALSE. */
+BOOL __DVDLowTestAlarm(const OSAlarm* alarm) {
     return FALSE;
 }
 
