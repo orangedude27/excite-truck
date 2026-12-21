@@ -38,7 +38,7 @@ extern int isPaHintOptionSet(void);
 extern void fn_802DB2A4(void);
 extern void fn_802DD754(void);
 extern void disableViewRange(void);
-extern void fn_80287978(void);
+extern void endParticleUpdatePassThunk(void);
 extern long lbl_8055EB1C;
 extern void *sRacerCount;
 extern long sScreenWidth, sScreenHeight;
@@ -599,7 +599,7 @@ second_check:
         fn_802DD754();
     }
     disableViewRange();
-    fn_80287978();
+    endParticleUpdatePassThunk();
     if (callback != 0)
         callback();
 }
