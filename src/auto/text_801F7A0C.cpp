@@ -94,7 +94,7 @@ extern u8 gBatchedGobVtable[];
 extern const float gZero;
 extern "C" void *mrModelCreateFromPath(void *, int, int);
 extern "C" void *DrawList_getGlobalDrawDirection(void);
-extern "C" void fn_8029798C(void *, void *, u32, f32, f32);
+extern "C" void addStaticShadowRecord(void *, void *, u32, f32, f32);
 extern "C" void registerShadowListener(void *);
 extern "C" void addGlobalRingFire(void *);
 extern "C" void addManualFabricEntry(void *, void *);
@@ -2928,7 +2928,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
                 }
             }
         }
-        fn_8029798C((void *)(self + 0x78), (void *)(obj + 4), mask, *(f32 *)(self + 0x7c), *(f32 *)(self + 0x80));
+        addStaticShadowRecord((void *)(self + 0x78), (void *)(obj + 4), mask, *(f32 *)(self + 0x7c), *(f32 *)(self + 0x80));
     }
     goto tails;
 needZero:
@@ -2976,7 +2976,7 @@ needZero:
                 }
             }
         }
-        fn_8029798C((void *)(self + 0x78), (void *)(obj + 4), mask, *(f32 *)(self + 0x7c), *(f32 *)(self + 0x80));
+        addStaticShadowRecord((void *)(self + 0x78), (void *)(obj + 4), mask, *(f32 *)(self + 0x7c), *(f32 *)(self + 0x80));
     }
 tails:
     if ((flags & 0x80) != 0) prependNodeToList((void **)staticGobListDrawLast, obj);

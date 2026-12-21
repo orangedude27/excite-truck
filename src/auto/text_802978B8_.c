@@ -99,7 +99,7 @@ void addStaticShadow(void *, void *, int, float, float);
 
 /* Thin wrapper that forwards a static-shadow registration to addStaticShadow:
  * the model instance, its 3x3 matrix, group mask, fade and cull radius. */
-void fn_8029798C(void *modelSource, void *sourceMatrix, int groupMask, float fade, float cullRange) {
+void addStaticShadowRecord(void *modelSource, void *sourceMatrix, int groupMask, float fade, float cullRange) {
     addStaticShadow(modelSource, sourceMatrix, groupMask, fade, cullRange);
 }
 
