@@ -1080,8 +1080,10 @@ extern unsigned long sMoveNameString;
     *(f32 *)((u8 *)owner + 8) += sTimerStep * timeScale;
 }
 
-s32 iterGetCurrentNodeB(void *arg0) {
-    return ((s32 *)arg0)[1];
+/* Iterator accessor: return the current node (the word at +4) of a linked-list
+ * iterator, 0 when the walk is finished.  Same code as iterGetCurrentNode. */
+s32 iterGetCurrentNodeB(void *iter) {
+    return ((s32 *)iter)[1];
 }
 
 /* Advance an iterator: promote next to current, load the following node/key, and report if current is valid. */
