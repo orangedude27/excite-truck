@@ -5,7 +5,7 @@ extern unsigned char lbl_8055E928;
 extern unsigned char lbl_80438898[];
 extern unsigned char soeventClassTable[];
 extern void noopSoeventStub(void);
-extern void fn_801D32C8(void);
+extern void noopSoeventClassCtor(void);
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 #pragma scheduling invalid_target
@@ -14,7 +14,7 @@ extern void fn_8002F53C(void *, void (*)(void), int, int, int);
 /* Static ctor (.ctors): link the soevent state node into the static-dtor chain and construct the 8 soevent spawn records (0x18) and the 0x20-entry class table (0x4C4) with empty constructors. */ void initSoeventSystem(void) {
     fn_8000D838(&lbl_8055E928);
     fn_8002F53C(lbl_80438898, noopSoeventStub, 0, 0x18, 8);
-    fn_8002F53C(soeventClassTable, fn_801D32C8, 0, 0x4C4, 0x20);
+    fn_8002F53C(soeventClassTable, noopSoeventClassCtor, 0, 0x4C4, 0x20);
 }
 #pragma scheduling on
 

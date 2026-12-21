@@ -89,7 +89,7 @@ extern void updateNodeTransform(void *);
 extern void resetObjectFully(void *);
 
 /* No-op stub. */
-void fn_801D32C8(void) {
+void noopSoeventClassCtor(void) {
 }
 
 /* Empty stub / no-op placeholder. */
