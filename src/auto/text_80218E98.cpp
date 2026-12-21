@@ -10336,7 +10336,7 @@ extern "C" s32 fn_80229C9C(s32 widget) {
     return widget + 0x264;
 }
 
-extern "C" s32 fn_80229CA4(s32 base) {
+extern "C" s32 widgetField254Ptr(s32 base) {
     /* Return the address of a field at offset 0x254 within a UI widget (base + 0x254). */
     return base + 0x254;
 }
@@ -10856,7 +10856,7 @@ extern "C" void MRModel_SetInstanceTransform(s32, void *);
     MRModel_SetInstanceTransform(modelHandle, (u8 *)object + 8);
 }
 
-extern "C" s32 fn_80229CA4(s32);
+extern "C" s32 widgetField254Ptr(s32);
 extern "C" s32 fn_80229C9C(s32);
 extern "C" void startWidgetAnimation(void *);
 extern "C" void stopWidgetAnimation(void *);
