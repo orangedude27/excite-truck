@@ -122,7 +122,7 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
 }
 #pragma cplusplus off
 #pragma pop
-void noOpFinalizer1F80(int allocation) {
+/* No-op finalizer: receives an allocation header (userData - 4) and does nothing. */ void noOpFinalizer1F80(int allocation) {
     /* No-op finalizer: receives an allocation header (userData - 4) but does nothing. */
 }
 
