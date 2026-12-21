@@ -1487,9 +1487,9 @@ void setCameraFlags(void* flagMask) {
 }
 
 extern void *cameraFlags;
-/* Get the camera behavior flag mask (cameraFlags); bits 0/1/2 toggle individual camera features. */
-void* getCameraFlags(void) {
-    return cameraFlags;
+/* Returns the camera behavior flag mask (cameraFlags); bits 0/1/2 toggle individual camera features. */
+s32 getCameraFlags(void) {
+    return (s32)cameraFlags;
 }
 
 /* Install a new camera-validity callback (s32 (*)(s32, s32)) in sCameraValidityCallback and return the one it replaced. */ void* setCameraValidityCallback(void* callback) {
