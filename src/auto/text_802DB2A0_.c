@@ -3,8 +3,8 @@
 
 typedef signed long s32;
 
-/* No-op stub called once after all mlist item callbacks have been submitted
-   (at the end of fn_802CDB5C), apparently to finalize/reset the list builder. */
+/* No-op hook: mlist calls it once at the end of a display-list build, after every
+   item callback and the DrawList mode restore, to let a title finalize the list. */
 void mlistEndSubmitHook(void) {}
 
 /* Empty placeholder hook: invoked in the single-player update when the checked
