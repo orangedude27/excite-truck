@@ -2435,7 +2435,7 @@ extern "C" void recordTreeRunBonusEvent(void *tracker, void *player, s32 eventTy
 
 // GetType()-style category identifier for the "car_throw" bonus tracker:
 // returns bonus-category index 9, used to index the category name table (sBonusCategoryNames).
-extern "C" s32 fn_8015A814(void) {
+extern "C" s32 getCarThrowBonusType(void) {
     return 9;
 }
 
