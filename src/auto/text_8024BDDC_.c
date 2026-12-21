@@ -40,8 +40,8 @@ extern void refreshSelectedContest(void*);
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x34
    inside the derived object, so adjust back to the object start and tail-call
    the real method. */
-void refreshContestValueTableThunk(void* subobject) {
-    refreshContestValueTable((char*)subobject - 0x34);
+/* this-adjusting thunk: the value table sits at +0x34 inside its derived object, so subtract 0x34 to recover the object start and tail-call refreshContestValueTable. */ void refreshContestValueTableThunk(void* valueTableSubobject) {
+    refreshContestValueTable((char*)valueTableSubobject - 0x34);
 }
 
 extern void __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void*);
@@ -78,20 +78,21 @@ extern void DrawList_ResetAndBeginMode2(int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_8024BE04(void) {
     unsigned short *tbl;
-    char *base;
     float *mp;
-    int h;
     int i;
+    int h;
     Vtx v[4];
     float m[12];
     unsigned short idx[6];
     volatile Vec3 p0, p1, p2, p3;
     float one, zero, z;
-    base = lbl_80343E90;
-    Abend_Log(base);
-    h = RegisterTextureByName(base + 0xC, 0);
+    Abend_Log("ModelTest!");
+    h = RegisterTextureByName("leather.tex", 0);
     zero = lbl_8056390C;
     one = lbl_80563908;
     z = zero - lbl_80563910;
@@ -106,18 +107,18 @@ void fn_8024BE04(void) {
         setCameraProjection(lbl_80563914, lbl_80563918, lbl_8056391C);
         mp = m;
         DrawList_loadMatrix(mp);
-        v[0].z = zero; v[0].x = zero; v[0].y = zero;
+        v[0].x = zero; v[0].y = zero; v[0].z = zero;
         *(double *)&v[1].x = *(double *)&v[0].x; *(int *)&v[1].z = *(int *)&v[0].z;
         *(double *)&v[2].x = *(double *)&v[0].x; *(int *)&v[2].z = *(int *)&v[0].z;
-        v[2].z = zero; v[2].x = zero; v[2].y = one;
-        v[0].u = zero; v[0].v = zero; v[0].color = -1;
+        v[2].y = one; v[2].x = zero; v[2].z = zero;
         *(double *)&v[3].x = *(double *)&v[2].x; *(int *)&v[3].z = *(int *)&v[2].z;
-        p0.x = zero; p0.y = zero; p0.z = zero;
-        v[1].color = -1; v[1].v = zero;
-        p1.x = one; p1.y = zero; p1.z = zero;
-        v[1].x = one; v[1].y = zero; v[1].z = zero; v[1].u = one;
+        v[0].u = zero; v[0].v = zero; v[0].color = -1;
+        p0.x = zero; p1.x = one; p0.y = zero;
+        p0.z = zero; v[1].color = -1;
+        v[1].v = zero; p1.y = zero; p1.z = zero;
+        v[1].y = zero; v[1].x = one; v[1].z = zero; v[1].u = one;
         v[2].color = -1; v[2].u = zero;
-        p2.x = zero; p2.y = one; p2.z = zero;
+        p2.x = zero; p2.z = zero; p2.y = one;
         v[2].v = one;
         v[3].color = -1; v[3].v = one;
         p3.x = one; p3.y = one; p3.z = zero;
@@ -134,11 +135,11 @@ void fn_8024BE04(void) {
         DrawList_RestoreNormalMode();
         DrawList_shutdown();
         endFrameFlush();
-        if ((i & 0x3f) == 0) Abend_Log(base + 0x18, i);
+        if ((i & 0x3f) == 0) Abend_Log("frame %08x", i);
         initPadStates();
         if (isInputPending() != 0 && readLatestKey() == 0x1b) break;
     }
     releaseTextureRef(h);
-    Abend_Log(base + 0x24);
+    Abend_Log("-ModelTest");
 }
 #pragma pop
