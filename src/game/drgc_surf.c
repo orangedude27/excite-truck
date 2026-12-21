@@ -127,9 +127,8 @@ extern f32 lbl_804C56C0[];
 extern f32 cpuLightParams[];
 extern f32 lbl_8056500C;
 extern f32 PSVECSquareDistance(void *, void *);
+/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at lbl_804CA088; these objects need no setup. */
 void noOpSceneLightCtor(void) {
-    /* No-op constructor: the static-init thunk passes this as the ctor callback
-       for the 7-element lbl_804CA088 array; these objects need no setup. */
 }
 
 #pragma push
