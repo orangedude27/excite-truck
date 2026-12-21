@@ -1071,7 +1071,7 @@ extern void *gRacePhase;
 
 /* Set the global race/game phase state gRacePhase (paired with the getRacePhase getter):
  * 0 before start, 1 racing, 3 finishing. */
-void setRacePhase(void *phase) {
+/* Set the global race/game phase state gRacePhase (paired with the getRacePhase getter): 0 before start, 1 racing, 3 finishing. */ void setRacePhase(void *phase) {
     gRacePhase = phase;
 }
 
