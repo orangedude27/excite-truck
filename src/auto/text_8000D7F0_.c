@@ -5,7 +5,7 @@
 // this build.
 
 /* No-op startup hook, first of the run. */
-void noopWorldBeginHook(void) {
+/* No-op hook: beginWorldCommon calls it (when gSceneOwnedElsewhere is clear) as the first startup hook of the run. */ void noopWorldBeginHook(void) {
 }
 
 /* No-op startup hook, second of the run. */
