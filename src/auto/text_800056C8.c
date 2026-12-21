@@ -372,11 +372,8 @@ void fn_80005B68(void) {
 
 #pragma push
 #pragma dont_inline on
-void noopFrameEndHook(void) {
-    /* Empty no-op hook run near the end of the frame update dispatch
-     * (runSceneUpdate); one of a run of default callback slots that do nothing. */
-    return;
-}
+// Empty no-op hook run near the end of the frame update dispatch (runSceneUpdate).
+void noopFrameEndHook(void) { return; }
 #pragma pop
 
 void fn_80005B70(void) {
