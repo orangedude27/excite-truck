@@ -740,7 +740,7 @@ void SoundMgr_insertSoundIntoClassList(void *arg0, void *arg1)
 /* Trampoline for the sound-object insert helper: tail-calls SoundMgr_insertSoundIntoClassList
  * (which inserts a sound object into its class list) with no adaptation. */
 #pragma force_active on
-extern "C" void SoundMgr_insertSoundStub(void) {
+/* Trampoline used by initSoundObject: tail-calls SoundMgr_insertSoundIntoClassList with no adaptation. */ extern "C" void SoundMgr_insertSoundStub(void) {
 	((void (*)(void))SoundMgr_insertSoundIntoClassList)();
 }
 #pragma force_active reset
