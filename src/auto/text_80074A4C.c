@@ -357,7 +357,7 @@ typedef struct {
 extern void *WUDiGetNewDevInfo(void);
 extern void rfc_port_sm_execute(void *, u16, void *);
 extern char lbl_80319AB0[];
-extern char lbl_803160C0[];
+extern char btmSetAfhChannelsLogStr[];
 extern char lbl_80319174[];
 typedef struct uusb_cb_t {
     s32 fd;
@@ -2239,7 +2239,7 @@ s32 btsnd_hcic_inq_cancel_8008576C(void);
 s32 btsnd_hcic_inq_cancel_80085850(void);
 #pragma scheduling on
 
-extern char lbl_803160C0[];
+extern char btmSetAfhChannelsLogStr[];
 extern void btmSecDevReset(void);
 
 extern tBTM_STATUS fn_8007A2C8(u16 *outVersion);

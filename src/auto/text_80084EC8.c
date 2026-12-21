@@ -357,7 +357,7 @@ typedef struct {
 extern void *WUDiGetNewDevInfo(void);
 extern void rfc_port_sm_execute(void *, u16, void *);
 extern char lbl_80319AB0[];
-extern char lbl_803160C0[];
+extern char btmSetAfhChannelsLogStr[];
 extern char lbl_80319174[];
 typedef struct uusb_cb_t {
     s32 fd;
@@ -9165,7 +9165,7 @@ u8 btmIsDeviceUp(void) {
 u8 BTM_SetAfhChannels(u8 first, u8 last) {
     if (btmControlBlock[0x27C0] >= 3) {
         ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(
-            0xD0002, lbl_803160C0, first, btmControlBlock[0x27BD],
+            0xD0002, btmSetAfhChannelsLogStr, first, btmControlBlock[0x27BD],
             last, btmControlBlock[0x27BE]);
     }
     if (!(btmControlBlock[0x645] & 8) &&
@@ -9427,7 +9427,7 @@ void btm_read_local_version_complete(UINT8 *p, UINT16 evt_len) {
     btsnd_hcic_reset_800857CC();
 }
 
-extern char lbl_803160C0[];
+extern char btmSetAfhChannelsLogStr[];
 extern void btmSecDevReset(void);
 void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
     register u8 *cb;
@@ -9438,7 +9438,7 @@ void btm_read_local_features_complete(u8 *arg0, u16 arg1) {
     register u8 temp_r0;
     u8 flags;
     cb = btmControlBlock;
-    strings = (u8 *)lbl_803160C0;
+    strings = (u8 *)btmSetAfhChannelsLogStr;
     temp_r28 = *(void (**)(s32))(cb + 0x58C);
     *(void (**)(s32))(cb + 0x58C) = 0;
     if (arg0[0] == 0) {
