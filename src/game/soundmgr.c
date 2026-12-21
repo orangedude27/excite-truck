@@ -20,7 +20,7 @@ typedef struct { int a, b, c; } W3;
 extern void fn_80208408(void *, void *);
 extern void SoundMgr_playSound(void *, signed long, signed long);
 extern signed long fn_80128668(void);
-extern void* fn_802090B4(void);
+extern void* getSoundQuality(void);
 extern signed long Abend_Panic(const char*, ...);
 extern signed long getCameraSubject(signed long);
 extern signed long getSoundClassName(signed long);
@@ -456,7 +456,7 @@ extern "C" void SoundMgr_removeFinishedSounds(void *soundMgr) {
 #pragma opt_common_subs off
 void fn_80207F34(void *arg0)
 {
-  signed long idx = (signed long) fn_802090B4();
+  signed long idx = (signed long) getSoundQuality();
   signed long off = idx * 0x2c;
   signed long rem = *((signed long *) (((char *) lbl_802F9DC8) + off));
   register char *obj = (char *) arg0;
@@ -577,7 +577,7 @@ extern "C" signed long fn_8020815C(void *arg0) {
     void *owner;
 
     limit = *(signed long *)((char *)lbl_802F9DC8 +
-             (signed long)fn_802090B4() * 0x2C);
+             (signed long)getSoundQuality() * 0x2C);
     matches = 0;
     i = 0;
     offset = 0;

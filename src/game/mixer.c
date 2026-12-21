@@ -373,7 +373,7 @@ void SetEffectsVolume(float volume) {
 }
 
 /* Get the current sound-quality setting (config "quality", 0..2). */
-void* fn_802090B4(void) {
+void* getSoundQuality(void) {
     return gSoundQuality;
 }
 
