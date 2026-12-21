@@ -2946,7 +2946,7 @@ extern "C" void pushAwardIfEnabled(s32, s32, s32);
 extern "C" void pushAwardsRaceTimeIfEnabled(s32, s32, f32);
 extern "C" u8 fn_80170E90(void *);
 extern "C" s32 fn_80170E88(void *);
-extern "C" f32 fn_80170E80(f32 *);
+extern "C" f32 readFloatValue(f32 *);
 extern "C" s32 getCarSlotIndex(void *);
 extern "C" void advanceRouteWaypoint(void *, void *);
 extern "C" void fn_8016DE20(void *);
@@ -3073,7 +3073,7 @@ extern "C" void fn_80170414(void *arg0) {
                 formatRingSetStatusText((u8 *)arg0 + 0x30, &sp8, 0x1E);
                 if ((fn_80170E90((void *)temp_r23) == 0) && ((s32) (*(u8 *)((char *)(arg0) + 0x79)) == 0)) {
                     temp_r22 = fn_80170E88((void *)temp_r23);
-                    temp_f30 = fn_80170E80((f32 *)((u8 *)arg0 + 0x38));
+                    temp_f30 = readFloatValue((f32 *)((u8 *)arg0 + 0x38));
                     *(f32 *)(ringChallengeRecordAddr(__repair_hoisted, (*(s32 *)((char *)(arg0) + 0x5C))) + 3) = temp_f30;
                     getCarSlotIndex((void *)temp_r22);
                     temp_r23_2 = activateNearbyRecords();
@@ -3409,10 +3409,10 @@ void advanceRouteWaypoint(void *route, void *vehicle) {
 }
 #pragma use_lmw_stmw on
 /* Read the car index/id at +0x1EC of the given vehicle object (sibling getter
- * of the TObj4C accessor family fn_80170E80/88/90). */
+ * of the TObj4C accessor family readFloatValue/88/90). */
 /* Return the car's slot/element index stored at +0x1EC of the vehicle object. */ s32 getCarSlotIndex(void *vehicle) { return *(s32 *)((u8 *)vehicle + 0x1ec); }
 
-f32 fn_80170E80(f32 *ptr) {
+f32 readFloatValue(f32 *ptr) {
     /* Return the float value pointed to by ptr (identity accessor kept as a separate function). */
     return *ptr;
 }
