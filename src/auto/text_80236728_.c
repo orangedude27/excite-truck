@@ -199,7 +199,7 @@ void clearUiAnimeDirectionFlag(void) {
     uiAnimeQueueTail[0x21] = 0;
 }
 
-void fn_80236910(char *fileName) {
+void setCreditsValFileName(char *fileName) {
     /* Forward a .val file name to ValFileAnimList_SetFileName (setUiAnimeValFileName). */
     setUiAnimeValFileName(fileName);
 }
@@ -240,7 +240,7 @@ int getTrailStatusByName(char *name) { return getTrailStatus(name); }
  * (always NUL-terminated).  A null name is ignored; the buffer keeps whatever
  * name was set last.  loadUiAnimLayoutFile only builds its default "a_<name>.val"
  * name (via buildDefaultValFileName) when this buffer is still empty, and clears it again when it is done,
- * so a caller such as the credits screen (fn_80236910("a_credits.val")) can
+ * so a caller such as the credits screen (setCreditsValFileName("a_credits.val")) can
  * point the loader at another file. */
 /* Copy a .val file name into the global buffer the UI anime loader opens, truncated to 100 bytes and always NUL-terminated; a null name is ignored. */ void setUiAnimeValFileName(char *fileName) {
 #define VAL_FILE_NAME_SIZE 0x64 /* size of the name buffer sValFileNameBuffer */

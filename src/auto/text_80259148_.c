@@ -373,7 +373,7 @@ void onAchievementScriptValue(int mode, float value) {
 extern int getAchievementLevel(int, int);
 extern void fillAchievementCounterValuesThunk(void *);
 extern int getLocalizedText(void *);
-extern void fn_80236910(void *);
+extern void setCreditsValFileName(void *);
 extern char lbl_80345038[];
 extern char lbl_8055C294[];
 extern char lbl_8055C29C[], lbl_8055C2A4[], lbl_8055C2AC[], lbl_8055C2B8[];
@@ -544,7 +544,7 @@ int fn_8025978C(void **arg0)
 
   if (((*((u8 *) (((char *) arg0) + 0xC4))) != 0) && ((*((u8 *) (((char *) arg0) + 0xC5))) != 0))
   {
-    fn_80236910(((char *) lbl_80344DE0) + 0x170);
+    setCreditsValFileName(((char *) lbl_80344DE0) + 0x170);
   }
   *((void **) ((((char *) frame) + 0x274) - 8)) = ((char *) lbl_80344DE0) + 0x188;
   sub = ((char *) lbl_80344DE0) + 0x19C;
