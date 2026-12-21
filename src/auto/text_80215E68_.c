@@ -480,7 +480,7 @@ extern void *UiGroup_Init(void *, s32, s32, s32, s32, s32, s32);
 }
 
 /* Thunk for UIWindow_HideGroup: tail-forwards (window, groupId, fadeTime) unchanged to the hide-group implementation UIWindow_HideGroupImpl. */
-void uiWindowHideGroupThunk(void) {
+/* Hide-group method entry: tail-forwards (window, groupId, fadeTime) unchanged to UIWindow_HideGroupImpl. */ void uiWindowHideGroupThunk(void) {
     UIWindow_HideGroupImpl();
 }
 
