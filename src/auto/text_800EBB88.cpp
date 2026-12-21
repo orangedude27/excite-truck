@@ -183,7 +183,7 @@ extern u8 lbl_80323AF8[];
 extern u8 lbl_803231D8[];
 extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
 extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
-extern "C" s32 fn_800F282C(void *, s32, s32, void *);
+extern "C" s32 soundArchiveReadGroupItemInfo(void *, s32, s32, void *);
 extern "C" void *memcpy(void *, const void *, u32);
 
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -662,7 +662,7 @@ s32 nw4hbm::snd::MemorySoundArchive::detail_GetFileAddress(u32 soundId) const {
     struct { s32 v[13]; } fileInfo;
     if (!fn_800F283C((void *)this, soundId, 0, &fileInfo.v[0])) return 0;
     if (!soundArchiveReadGroupInfo((void *)this, fileInfo.v[0], &fileInfo.v[8])) return 0;
-    if (!fn_800F282C((void *)this, fileInfo.v[0], fileInfo.v[1], &fileInfo.v[2])) return 0;
+    if (!soundArchiveReadGroupItemInfo((void *)this, fileInfo.v[0], fileInfo.v[1], &fileInfo.v[2])) return 0;
     if (fileInfo.v[9] != 0) return 0;
     return (fileInfo.v[3] + *(u32 *)((u8 *)this + 0x108)) + fileInfo.v[10];
 }
@@ -671,7 +671,7 @@ extern u8 lbl_803231D8[]; /* nw4r::snd::MemorySoundArchive::MemoryFileStream vta
 #define sMemoryFileStreamVtable lbl_803231D8
 extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
 extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
-extern "C" s32 fn_800F282C(void *, s32, s32, void *);
+extern "C" s32 soundArchiveReadGroupItemInfo(void *, s32, s32, void *);
 
 extern u8 sSndMemorySoundArchiveCpp[];
 extern u8 sCannotOpenExtStreamMsg[];
@@ -1767,5 +1767,5 @@ extern "C" void fn_800F0360(void *self);
   extern u8 lbl_803231D8[];
 extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
 extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
-extern "C" s32 fn_800F282C(void *, s32, s32, void *);
+extern "C" s32 soundArchiveReadGroupItemInfo(void *, s32, s32, void *);
 extern "C" void *memcpy(void *, const void *, u32);

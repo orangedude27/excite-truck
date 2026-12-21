@@ -653,7 +653,7 @@ extern "C" s32 soundArchiveReadGroupInfo(void *archive, u32 groupIndex, void *gr
 #pragma dont_inline reset
 
 M2C_UNK ReadGroupItemInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive13GroupItemInfo(s32);
-extern "C" s32 fn_800F282C(void *archive);
+extern "C" s32 soundArchiveReadGroupItemInfo(void *archive);
 
 
 M2C_UNK ReadFileInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8FileInfo(s32);
@@ -1289,7 +1289,7 @@ extern "C" s32 detail_GetFileWaveDataAddress__Q36nw4hbm3snd18SoundArchivePlayerC
                 groupBase = *(u32 *)((u8 *)waveTable + groupIndex * 8 + 8);
             }
             if (groupBase != 0 &&
-                ((ReadGroupItemInfoFn)fn_800F282C)(*(void **)(obj + 0x10), filePos[0], filePos[1], wavePos) != 0)
+                ((ReadGroupItemInfoFn)soundArchiveReadGroupItemInfo)(*(void **)(obj + 0x10), filePos[0], filePos[1], wavePos) != 0)
                 return groupBase + wavePos[3];
         }
         index++;
