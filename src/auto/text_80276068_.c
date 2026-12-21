@@ -520,7 +520,7 @@ struct TruckStateArray {
     struct TruckState states[1];
 };
 
-extern void *fn_802678E4(int);
+extern void *getCameraByIndex(int);
 extern float fn_802704E0(int, float);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
@@ -608,7 +608,7 @@ void fn_80276DC8(int arg0)
   volatile int *first;
   int temp;
   char *temp2;
-  src = (struct TruckState *) fn_802678E4(arg0);
+  src = (struct TruckState *) getCameraByIndex(arg0);
   base = (char *) (&cameraBlendRecords);
   temp = arg0 * 0x228;
   temp2 = base + temp;

@@ -1,6 +1,6 @@
 extern int lbl_8055F5B0;
 extern int lbl_8055F5C4;
-void *fn_802678E4(int);
+void *getCameraByIndex(int);
 extern float lbl_805640A0, lbl_805640A4, lbl_805640A8, lbl_805640AC;
 extern void fn_8026E22C(float *, void *, void *, float);
 extern void boundedSprintf(char *, int, const char *, ...);
@@ -303,10 +303,10 @@ extern char moviePlayingBack;
 }
 
 /* Return 1 when the cinematic camera mode (record type 0x19) has a queued movie (moviePlayPending) and playback hasn't started yet; otherwise return 0 while the movie plays back, else the moviePlayFlag. */ int checkScriptedMovieGate(void) {
-    /* If the current scene/object from fn_802678E4(0) is type 0x19, flag moviePlayPending
+    /* If the current scene/object from getCameraByIndex(0) is type 0x19, flag moviePlayPending
        is set, and gFrameCount < playStartTick, return 1. Otherwise return 0 when
        moviePlayingBack is set, else return flag moviePlayFlag. */
-    if (((int *)fn_802678E4(0))[4] == 0x19 && (unsigned char)moviePlayPending != 0 && gFrameCount < playStartTick) {
+    if (((int *)getCameraByIndex(0))[4] == 0x19 && (unsigned char)moviePlayPending != 0 && gFrameCount < playStartTick) {
         return 1;
     }
     return (unsigned char)moviePlayingBack != 0 ? 0 : (unsigned char)moviePlayFlag;
@@ -322,7 +322,7 @@ extern int gFrameCount;
 extern float lbl_805640A8;
 extern float lbl_805640B8;
 extern float lbl_805640BC;
-void *fn_802678E4(int);
+void *getCameraByIndex(int);
 
 extern int playEndTick;
 extern double lbl_805640B0;

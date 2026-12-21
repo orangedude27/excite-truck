@@ -316,7 +316,7 @@ extern f32 lbl_80560440;
 extern void *getSessionOwner(void);
 extern void samplePathAtDistance(void *, void *, f32);
 extern void *getRegisteredObject(s32);
-extern void *fn_802678E4(s32);
+extern void *getCameraByIndex(s32);
 extern f32 lbl_80560418, lbl_80560420, lbl_80560424, lbl_8056043C, lbl_80560440;
 extern void *getSceneState(void);
 extern s32 applyGlobalBrightness(s32);
@@ -448,7 +448,7 @@ subtractCheck:
     state = getSessionOwner();
     samplePathAtDistance(frame.vectors, state, f21);
     actor = getRegisteredObject(s.resource);
-    state = fn_802678E4(s.objKey);
+    state = getCameraByIndex(s.objKey);
     desc = *(void **)((u8 *)state + 0x140);
     v = *(f32 *)((u8 *)state + 0x70);
     ratio = *(f32 *)((u8 *)state + 0x78);
