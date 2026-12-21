@@ -180,7 +180,7 @@ void *findPlaneCrossingNode(void *plane, void *node, void *startNode) {
     }
 }
 
-void updateZoneLiteThunk(void) {
+/* Per-frame zone-lite display update thunk: forwards to fn_802A9428, which keeps the zone-lite (speed-line) selection state for the current player and pushes the chosen model slot's transform. */ void updateZoneLiteThunk(void) {
     /* Tail-call wrapper: run the per-frame entry/timing update in fn_802A9428. */
     fn_802A9428();
 }
