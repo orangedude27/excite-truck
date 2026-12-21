@@ -702,7 +702,7 @@ void fn_80135190(void) {
 
 /* NullDriver AIDriver virtual slot 8 (vtable offset 0x28) default implementation: a no-op, like the
  * other unused virtuals in this NullDriver vtable (nullDriverUnusedVirtual0x20/0x24). */
-void fn_80135198(void) {
+void nullDriverNoopSlot0x28(void) {
 }
 
 #pragma scheduling invalid_target
