@@ -4711,7 +4711,7 @@ extern "C" s32 getArcFileAddress(long, long, long, long, long, long);
        its RemoteSpk object (+0x24) and channel id (+0) to RemoteSpk::Connect. */
     Connect__Q210homebutton9RemoteSpkFl(*(void **)((char *)descriptor + 0x24), *(s32 *)descriptor);
 }
-extern "C" void homeButtonControllerNoopReset(void) {
+/* No-op reset hook invoked on each homebutton::Controller during HomeButton overlay setup. */ extern "C" void homeButtonControllerNoopReset(void) {
     /* No-op reset hook invoked on each homebutton::Controller while the
        HomeButton overlay is set up; this step needs no work for the controller. */
 }
