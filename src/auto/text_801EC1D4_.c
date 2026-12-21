@@ -26,6 +26,15 @@ struct Unk_801EEA64Iface {
     virtual int m18(char *);
     virtual int m1C(char *);
 };
+/* A parsed value-file config section (chassis/resource tables from a *.val file). */
+struct ConfigSection {
+    virtual ConfigSection *getSection(char *);
+    virtual int hasEntry(char *);
+    virtual int hasSection(char *);
+    virtual int getValue(char *);
+    virtual int unused4(char *);
+    virtual int getInt(char *);
+};
 #pragma cplusplus reset
 extern long gCarEffectIdTable[]; /* up to 8 live vehicle render objects, by render slot */
 extern char sVehicleRenderVtable[];
