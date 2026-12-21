@@ -19,10 +19,10 @@ void stopMusic(void) {
     return musicPlayFlag;
 }
 
-extern void *lbl_8055EDE0;
-/* Return lbl_8055EDE0, the index of the currently active music track (compared against the requested track gRequestedSongIdx). */
+extern void *gActiveSongId;
+/* Return gActiveSongId, the index of the currently active music track (compared against the requested track gRequestedSongIdx). */
 void* getActiveSongId(void) {
-    return lbl_8055EDE0;
+    return gActiveSongId;
 }
 
 #include "types.h"
@@ -171,9 +171,9 @@ void updateMusicPlayback(void) {
     if (gMusicEnabled != 0) {
         scale = lbl_80563294;
         diff = KERNEL_GetTimeMs() - gSongChangeTimeMs;
-        if ((s32)lbl_8055EDE0 != gRequestedSongIdx) {
-            if (diff >= 0x190 || diff < 0 || (s32)lbl_8055EDE0 == -1) {
-                lbl_8055EDE0 = (void *)(s32)*(volatile s32 *)&gRequestedSongIdx;
+        if ((s32)gActiveSongId != gRequestedSongIdx) {
+            if (diff >= 0x190 || diff < 0 || (s32)gActiveSongId == -1) {
+                gActiveSongId = (void *)(s32)*(volatile s32 *)&gRequestedSongIdx;
             } else {
                 t = lbl_80563294 < ((f32)diff / lbl_80563298 - lbl_8056329C) / sMusicDefaultVolume ? lbl_80563294 : ((f32)diff / lbl_80563298 - lbl_8056329C) / sMusicDefaultVolume;
                 t = t > lbl_8056329C ? t : lbl_8056329C;
@@ -212,7 +212,7 @@ void updateMusicPlayback(void) {
                     obj[0x6D] = 1;
                     *(f32 *)(obj + 0x68) = one;
                 }
-                if (i == (s32)lbl_8055EDE0 && (u8)musicPlayFlag != 0) {
+                if (i == (s32)gActiveSongId && (u8)musicPlayFlag != 0) {
                     obj[0x4A] = 0;
                     obj[0x4B] = 1;
                     obj[0x49] = 1;
@@ -288,7 +288,7 @@ void startUIMusic(void) {
 #define SONG_IDS        gSongNames  /* the two song ids, walked as an array */
 #define LOADED_FLAGS    gMusicSlotLoaded  /* per-track "toc loaded" byte, walked as an array */
 #define PLAYBACK_ON     gMusicEnabled  /* u8: UI music playback enabled */
-#define ACTIVE_SONG_ID  lbl_8055EDE0  /* id of the track now playing (0 = none) */
+#define ACTIVE_SONG_ID  gActiveSongId  /* id of the track now playing (0 = none) */
 #define SONG_CB_NAME    lbl_8055B588  /* "music": name of the update callback */
 #define MSG_BEGIN_UI    lbl_8033C2DC  /* "music: begin UI!" */
 #define MSG_LOADING     lbl_8033C2F0  /* "music: loading %s..." */
