@@ -1960,7 +1960,7 @@ void fn_8029EF2C(void) {
 }
 
 /* nw4r::ef::Effect virtual getter: returns this effect's 32-bit field at offset 0x64. */
-int getEffectField0x64(void *effect) {
+/* nw4r::ef::Effect virtual getter: return the int field at offset 0x64. */ int getEffectField0x64(void *effect) {
     return *(int *)((char *)effect + 0x64);
 }
 
