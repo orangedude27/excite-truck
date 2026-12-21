@@ -1270,7 +1270,7 @@ void updateTipsOverlayFade(void) {
     }
 }
 
-void fn_800218F4(void) {
+void initOverlayConfig(void) {
     #define InitOverlayConfig loadTipsOverlayResources
     /* Initialize the tips/results overlay config from the game's config block. */
     InitOverlayConfig();

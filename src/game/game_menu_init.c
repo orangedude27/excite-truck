@@ -151,7 +151,7 @@ extern void enableStatSystem(void);
 extern void shutdownStatSystem(void);
 extern void initAchievementsSubsystem(void);
 extern void shutdownAchievementSystem(void);
-extern void fn_800218F4(void);
+extern void initOverlayConfig(void);
 extern void shutdownTipsOverlay(void);
 
 extern u32 localeEntryId;
@@ -339,7 +339,7 @@ extern int fn_80028F94(char*, const char*, int);
     fn_802789A8();
     fn_8020CA30();
     PumpSystemTasks();
-    fn_800218F4();
+    initOverlayConfig();
     initUiSubsystemMode1();
     fn_802E986C((void*)startMemoryUiFlow);
     fn_802E9870((void*)startTimedAction);
