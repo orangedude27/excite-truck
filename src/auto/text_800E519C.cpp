@@ -2715,7 +2715,7 @@ extern "C" int GetCurrentPlayingDspAddress__Q46nw4hbm3snd6detail7AxVoiceCFv(void
 }
 
 /* Voice-mix alias: forwards its four arguments unchanged to fn_800E6A44 via a tail call. */
-extern "C" void fn_800E5A8C(void *arg0, int arg1, int arg2, void *arg3) {
+extern "C" void setVoiceAdpcmLoopMix(void *arg0, int arg1, int arg2, void *arg3) {
     fn_800E6A44(arg0, arg1, arg2, arg3);
 }
 
@@ -2779,15 +2779,16 @@ extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
 #pragma opt_common_subs on
 #pragma use_lmw_stmw off
 extern "C" int GetCurrentPlayingSample__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
-    struct Holder { const void *v; } h;
+    struct Holder { int v; } h;
+    int *size = &h.v;
     int level;
-    unsigned int position;
+    int position;
     int format;
     unsigned int p;
     p = (unsigned int)self;
     level = OSDisableInterrupts();
-    h.v = *(const void **)(p + 0x2C);
-    if (h.v == 0) {
+    *size = *(int *)(p + 0x2C);
+    if (*size == 0) {
         OSRestoreInterrupts(level);
         return 0;
     }
@@ -2798,21 +2799,20 @@ extern "C" int GetCurrentPlayingSample__Q46nw4hbm3snd6detail7AxVoiceCFv(void *se
             OSRestoreInterrupts(inner);
             position = 0;
         } else {
-            position = ((unsigned int)*(unsigned short *)(pos + 0x80) << 16) + *(unsigned short *)(pos + 0x82);
+            position = ((int)*(unsigned short *)(pos + 0x80) << 16) + *(unsigned short *)(pos + 0x82);
             OSRestoreInterrupts(inner);
         }
         format = *(int *)(p + 0x118);
-        unsigned int addr = (unsigned int)h.v;
-        if (addr != 0) addr += 0x80000000;
+        if (*size != 0) *size += (int)0x80000000;
         int result = 0;
         switch (format) {
         case 0: {
-            unsigned int rem = position - addr * 2;
+            unsigned int rem = position - *size * 2;
             result = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
             break;
         }
-        case 25: result = position - addr; break;
-        case 10: result = position - (addr >> 1); break;
+        case 25: result = position - *size; break;
+        case 10: result = position - ((unsigned int)*size >> 1); break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
         }
         OSRestoreInterrupts(level);
@@ -2824,21 +2824,20 @@ extern "C" int GetCurrentPlayingSample__Q46nw4hbm3snd6detail7AxVoiceCFv(void *se
             OSRestoreInterrupts(inner);
             position = 0;
         } else {
-            position = ((unsigned int)*(unsigned short *)(pos + 0x84) << 16) + *(unsigned short *)(pos + 0x86);
+            position = ((int)*(unsigned short *)(pos + 0x84) << 16) + *(unsigned short *)(pos + 0x86);
             OSRestoreInterrupts(inner);
         }
         format = *(int *)(p + 0x118);
-        unsigned int addr = (unsigned int)h.v;
-        if (addr != 0) addr += 0x80000000;
+        if (*size != 0) *size += (int)0x80000000;
         int result = 0;
         switch (format) {
         case 0: {
-            unsigned int rem = position - addr * 2;
+            unsigned int rem = position - *size * 2;
             result = ((rem & 0xF) + ((rem >> 4) * 0xE)) - 2;
             break;
         }
-        case 25: result = position - addr; break;
-        case 10: result = position - (addr >> 1); break;
+        case 25: result = position - *size; break;
+        case 10: result = position - ((unsigned int)*size >> 1); break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
         }
         OSRestoreInterrupts(level);

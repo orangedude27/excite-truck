@@ -809,14 +809,13 @@ extern "C" void fn_800E2F84(void *self)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322124, 0x1F1, lbl_80322100);
       }
-      void *node;
-      void *voice;
-      node = *((void **) (base + 0x18));
+      int *list = (int *) (base + 0x14);
+      void *node = (void *) list[1];
       if (node == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
       }
-      voice = ((char *) node) - 0x1A8;
+      void *voice = ((char *) node) - 0x1A8;
       if (voice == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220F4, 0x193, lbl_803220D0);
@@ -1224,7 +1223,9 @@ extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10Out
   while (node != end)
   {
     void *current = node;
-    node = *((void **) node);
+    void *temp;
+    temp = *((void **) node);
+    node = temp;
     if (current == 0)
     {
       Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
@@ -2749,7 +2750,7 @@ extern "C" int GetCurrentPlayingDspAddress__Q46nw4hbm3snd6detail7AxVoiceCFv(void
 }
 
 /* Voice-mix alias: forwards its four arguments unchanged to fn_800E6A44 via a tail call. */
-extern "C" void fn_800E5A8C(void *arg0, int arg1, int arg2, void *arg3) {
+extern "C" void setVoiceAdpcmLoopMix(void *arg0, int arg1, int arg2, void *arg3) {
     fn_800E6A44(arg0, arg1, arg2, arg3);
 }
 
