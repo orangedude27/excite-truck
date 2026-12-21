@@ -2008,11 +2008,10 @@ extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1)
   arg0[11] = v11;
   arg0[12] = v12;
 }
-/* Readiness hook for a resource-set load request.  advanceResourceSetLoad tests it once the
-   request is in state 2 (LOAD_REQ_STATUS) and its stream handle (LOAD_REQ_HANDLE)
-   reports data, before closing the stream and consuming the 13-word block header
-   and entry table.  It ignores the request and always reports ready, so the
-   shipped game never blocks at that gate. */
+/* Readiness gate tested by advanceResourceSetLoad for a load request in state 2
+   (LOAD_REQ_STATUS) whose stream handle (LOAD_REQ_HANDLE) reports data, before the stream is
+   closed and the 13-word block header and entry table consumed. It ignores the request and
+   always reports ready, so the shipped game never blocks at this gate. */
 extern "C" u32 isResourceSetLoadReady(void) { return 1; }
 
 extern "C" void pumpResourceSetLoad(s32);
