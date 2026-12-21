@@ -2520,8 +2520,8 @@ u16 _WPADGetStackBufferStatus(s32 chan) {
     s8 handle;
 
     enabled = OSDisableInterrupts();
-    status = p->status;
-    handle = p->devHandle;
+    status = *(s32*)((u8*)p + 0x7FC);
+    handle = *(s8*)((u8*)p + 0x803);
     OSRestoreInterrupts(enabled);
 
     if (status == WPAD_ERR_NO_CONTROLLER) {
@@ -2538,8 +2538,8 @@ u16 _WPADGetModuleBufferStatus(s32 chan) {
     s8 handle;
 
     enabled = OSDisableInterrupts();
-    status = p->status;
-    handle = p->devHandle;
+    status = *(s32*)((u8*)p + 0x7FC);
+    handle = *(s8*)((u8*)p + 0x803);
     OSRestoreInterrupts(enabled);
 
     if (status == WPAD_ERR_NO_CONTROLLER) {
