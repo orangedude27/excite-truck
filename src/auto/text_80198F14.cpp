@@ -3114,7 +3114,7 @@ extern "C" void fn_8019F414(void *arg0) {
 }
 #pragma pop
 /* Tail-call thunk: forwards unchanged to applyShapeCollisionResponse, which dispatches to the fn_8019AC44 physics routine. */
-extern "C" void shapeCollisionResponseAlias(void) {
+/* Tail-call alias of applyShapeCollisionResponse (shape-contact physics dispatch); no direct callers found in source. */ extern "C" void shapeCollisionResponseAlias(void) {
     applyShapeCollisionResponse();
 }
 
