@@ -3,7 +3,7 @@
 
 extern char sSoundManagerShutdownRecord[4];
 extern void fn_8000D838(void *queue);
-void registerStaticDtorRecord55ED98(void) {
+/* .ctors entry: register the SoundManager shutdown record sSoundManagerShutdownRecord on the global dtor chain head lbl_8055D450. */ void registerStaticDtorRecord55ED98(void) {
 #define gStaticObject sSoundManagerShutdownRecord
     /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
     fn_8000D838(gStaticObject);
