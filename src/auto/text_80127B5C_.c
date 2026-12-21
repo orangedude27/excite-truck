@@ -85,7 +85,7 @@ void dispatchBgTasks(int nowMs) {
  * 16-byte entries of callback/object/name/deleted), so it is already empty when
  * the kernel start-up sequence (KERNEL_Init) calls this.  reportLeakedBgHooks is the
  * matching shut-down, which reports the hooks that were never removed. */
-void initBgTasks(void) {
+/* Start-up hook of the "bg" background-task manager: the hook table (gBgTaskTable) lives in .bss and is already empty, so there is nothing to do. */ void initBgTasks(void) {
 
 }
 
