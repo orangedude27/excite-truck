@@ -478,75 +478,100 @@ struct F52Obj {
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_801F5508(void *arg0) {
-    int temp_r5 = *(int *)((char *)arg0 + 0x2C);
-    int temp_r6 = *(int *)((char *)arg0 + 0x30);
-    int temp_r30 = ((temp_r6 - 1) * temp_r5) + (temp_r6 * (temp_r5 - 1));
-    char *temp_r31 = (char *)((void *(*)(int, void *))operatorNewArray)(
-        temp_r30 * 8, lbl_8033AD94);
-    int temp_r28, temp_r5_2, temp_r0, temp_r5_3, temp_r0_2, temp_r5_4;
-    char *temp_r27, *temp_r24;
-    void *temp_r4, *temp_r4_2;
-    int var_r27, var_r23, var_r25, var_r24, var_r29;
+void fn_801F5508(void *arg0)
+{
+  int temp_r5 = *((int *) (((char *) arg0) + 0x2C));
+  int temp_r6 = *((int *) (((char *) arg0) + 0x30));
+  int temp_r30 = ((temp_r6 - 1) * temp_r5) + (temp_r6 * (temp_r5 - 1));
+  char *temp_r31 = (char *) ((void *(*)(int, void *)) operatorNewArray)(temp_r30 * 8, lbl_8033AD94);
+  int var_r29 = 0;
+  int var_r24 = 0;
+  int temp_r28;
+  int temp_r5_2;
+  int var_r25;
+  void *temp_r4_2;
+  int temp_r0;
+  int temp_r5_3;
+  int temp_r0_2;
+  int temp_r5_4;
+  char *temp_r27;
+  char *temp_r24;
+  void *temp_r4;
+  int var_r27;
+  int temp;
+  int temp2;
+  goto loop_5;
+  loop_3:
+  temp = *((int *) (((char *) arg0) + 0x2C));
 
-    var_r29 = 0;
-    var_r24 = 0;
-    goto loop_5;
-loop_3:
-    temp_r5 = *(int *)((char *)arg0 + 0x2C);
-    var_r25 = var_r29 * 8;
-    var_r23 = 1;
-    temp_r28 = var_r24 * temp_r5;
-    goto loop_1;
-loop_2:
-    temp_r5_2 = temp_r28 + var_r23;
-    temp_r4 = *(void **)((char *)arg0 + 4);
-    temp_r0 = temp_r5_2 - 1;
-    *(short *)(temp_r31 + var_r25) = (short)temp_r0;
-    temp_r27 = temp_r31 + var_r25;
-    *(short *)(temp_r27 + 2) = (short)temp_r5_2;
-    var_r25 += 8;
-    var_r29 += 1;
-    *(float *)(temp_r27 + 4) = PSVECSquareDistance(
-        (float *)((char *)temp_r4 + temp_r0 * 0xC),
-        (float *)((char *)temp_r4 + temp_r5_2 * 0xC));
-    var_r23 += 1;
-    goto loop_1;
-loop_1:
-    if (var_r23 < *(int *)((char *)arg0 + 0x2C)) goto loop_2;
-    var_r24 += 1;
-loop_5:
-    if (var_r24 < *(int *)((char *)arg0 + 0x30)) goto loop_3;
+  temp_r5 = temp;
+  var_r25 = var_r29 * (8 & 0xFFFFFFFF);
+  temp = 1;
+  temp_r28 = var_r24 * temp_r5;
+  goto loop_1;
+  loop_2:
+  temp2 = temp_r28 + temp;
 
-    temp_r28 = 0;
-    goto loop_11;
-loop_9:
-    var_r25 = var_r29 * 8;
-    var_r27 = 1;
-    goto loop_8;
-loop_10:
-    temp_r5_3 = *(int *)((char *)arg0 + 0x2C);
-    temp_r4_2 = *(void **)((char *)arg0 + 4);
-    temp_r24 = temp_r31 + var_r25;
-    temp_r5_4 = temp_r28 + (var_r27 * temp_r5_3);
-    temp_r0_2 = temp_r28 + ((var_r27 - 1) * temp_r5_3);
-    *(short *)(temp_r31 + var_r25) = (short)temp_r0_2;
-    *(short *)(temp_r24 + 2) = (short)temp_r5_4;
-    var_r25 += 8;
-    var_r29 += 1;
-    *(float *)(temp_r24 + 4) = PSVECSquareDistance(
-        (float *)((char *)temp_r4_2 + temp_r0_2 * 0xC),
-        (float *)((char *)temp_r4_2 + temp_r5_4 * 0xC));
-    var_r27 += 1;
-    goto loop_8;
-loop_8:
-    if (var_r27 < *(int *)((char *)arg0 + 0x30)) goto loop_10;
-    temp_r28 += 1;
-loop_11:
-    if (temp_r28 < *(int *)((char *)arg0 + 0x2C)) goto loop_9;
+  temp_r5_2 = temp2;
+  temp_r4 = *((void **) (((char *) arg0) + 4));
+  ;
+  *((short *) (temp_r31 + var_r25)) = (short) (temp_r5_2 - 1);
+  temp_r27 = temp_r31 + var_r25;
+  *((short *) (temp_r27 + 2)) = (short) temp_r5_2;
+  var_r29 += 1;
+  var_r25 += 8;
+  *((float *) (temp_r27 + 4)) = PSVECSquareDistance((float *) (((char *) temp_r4) + ((temp_r5_2 - 1) * 0xC)), (float *) (((char *) temp_r4) + (temp_r5_2 * 0xC)));
+  temp += 1;
+  goto loop_1;
+  loop_1:
+  if (temp < (*((int *) (((char *) arg0) + 0x2C))))
+  {
+    goto loop_2;
+  }
 
-    *(void **)((char *)arg0 + 0x14) = temp_r31;
-    *(int *)((char *)arg0 + 0x18) = temp_r30;
+  var_r24 += 1;
+  loop_5:
+  if (var_r24 < (*((int *) (((char *) arg0) + 0x30))))
+  {
+    goto loop_3;
+  }
+
+  temp_r28 = 0;
+  goto loop_11;
+  loop_9:
+  var_r25 = var_r29 * ((((((((8 & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF) & 0xFFFFFFFF);
+
+  var_r27 = 1;
+  goto loop_8;
+  loop_10:
+  temp_r5_3 = *((int *) (((char *) arg0) + 0x2C));
+
+  temp_r4_2 = *((void **) (((char *) arg0) + 4));
+  temp_r27 = temp_r31 + var_r25;
+  temp_r5_4 = temp_r28 + (var_r27 * temp_r5_3);
+  temp_r0_2 = temp_r28 + ((var_r27 - 1) * temp_r5_3);
+  *((short *) (temp_r31 + var_r25)) = (short) temp_r0_2;
+  *((short *) (temp_r27 + 2)) = (short) temp_r5_4;
+  var_r29 += 1;
+  var_r25 += 8;
+  *((float *) (temp_r27 + 4)) = PSVECSquareDistance((float *) (((char *) temp_r4_2) + ((temp_r0_2 * 2) * 6)), (float *) (((char *) temp_r4_2) + (temp_r5_4 * 0xC)));
+  var_r27 += 1;
+  goto loop_8;
+  loop_8:
+  if (var_r27 < (*((int *) (((char *) arg0) + 0x30))))
+  {
+    goto loop_10;
+  }
+
+  temp_r28 += 1;
+  loop_11:
+  if (temp_r28 < (*((int *) (((char *) arg0) + 0x2C))))
+  {
+    goto loop_9;
+  }
+
+  *((void **) (((char *) arg0) + 0x14)) = temp_r31;
+  *((int *) (((char *) arg0) + 0x18)) = temp_r30;
 }
 #pragma pop
 extern void *constructNewArray();
@@ -1127,6 +1152,7 @@ void fn_801F6778(float *out, int count, float *angles, float offset, float scale
   int i;
   buf[0] = lbl_80562FE4;
   getWindDirection(&buf[1], &buf[0]);
+  a1 = angles[1];
   d1 = buf[2];
   m = buf[0];
   f6 = m * scale;
@@ -1136,7 +1162,6 @@ void fn_801F6778(float *out, int count, float *angles, float offset, float scale
   f4 = d1 * f6;
   a2 = angles[2];
   f31 = d0 * f6;
-  a1 = angles[1];
   f29 = d2 * f6;
   f30 = f4 - offset;
   buf[0] = f6;
