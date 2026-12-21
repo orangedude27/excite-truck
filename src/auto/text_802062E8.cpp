@@ -220,7 +220,7 @@ extern "C" void noopNullSoundDeviceVirtual(void) {
 
 /* No-op virtual callback stub in the audio mixer's device callback group, next
  * to fn_80206480/noopNullSoundDeviceVirtual.  Calling it does nothing; compiles to a bare 'blr'. */
-extern "C" void noopMixerDeviceCallbackStub(void) {
+/* No-op virtual callback in the audio mixer's device callback group (next to fn_80206480/noopNullSoundDeviceVirtual): calling it does nothing; compiles to a bare 'blr'. */ extern "C" void noopMixerDeviceCallbackStub(void) {
 }
 
 extern "C" void notifyMixerOfResource(int resource) {
