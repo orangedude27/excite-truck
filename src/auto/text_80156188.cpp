@@ -64,14 +64,14 @@ extern "C" void fn_8015474C(s32);
     fn_8015474C(subobjectThis - 4);
 }
 
-extern "C" void fn_80154750(s32);
+extern "C" void noOpHandlerD(s32);
 extern "C" void fn_80154754(s32);
 extern "C" void fn_80154D30(s32);
 extern "C" void noopTextEntryHandler(s32);
 /* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset to
  * recover the base subobject's `this`, then forward to the no-op virtual method
- * fn_80154750. */
-/* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty default handler fn_80154750. */ void adjustThisMinus4CallNoOp(s32 subobjectThis) { fn_80154750(subobjectThis - 4); }
+ * noOpHandlerD. */
+/* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty default handler noOpHandlerD. */ void adjustThisMinus4CallNoOp(s32 subobjectThis) { noOpHandlerD(subobjectThis - 4); }
 
 /* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the fn_80154754 per-slot reset routine. */
 void adjustThisMinus4CallReset(s32 subobjectThis) { fn_80154754(subobjectThis - 4); }
