@@ -1479,9 +1479,11 @@ void fn_8026DDD8(s32 arg0) {
     }
 }
 #pragma pop
-void setCameraFlags(void* flags) {
-    /* Set the camera behavior flag mask (cameraFlags); bits 0/1/2 toggle camera features. */
-    cameraFlags = flags;
+/* Replace the camera behavior flag mask; bit 0/1/2 enable individual camera
+ * features (see toggleCameraFlags). Stored as a pointer-sized word, so callers
+ * pass the mask cast through. */
+void setCameraFlags(void* flagMask) {
+    cameraFlags = flagMask;
 }
 
 extern void *cameraFlags;
