@@ -144,16 +144,16 @@ done:
     }
     return 0;
 }
-/* Save the active UI window's menu index so fn_80249744 can restore it later */ void saveWindowMenuIndex(void) {
+/* Save the active UI window's menu index so restoreSavedWindowMenuIndex can restore it later */ void saveWindowMenuIndex(void) {
 #define sSavedMenuIndex gSavedWindowMenuIndex
 #define GetMenuIndex    getActiveWindowMenuIndex
-    /* Save the active UI window's current menu index so it can be restored later (fn_80249744). */
+    /* Save the active UI window's current menu index so it can be restored later (restoreSavedWindowMenuIndex). */
     sSavedMenuIndex = (void*)GetMenuIndex();
 #undef sSavedMenuIndex
 #undef GetMenuIndex
 }
 
-void fn_80249744(void) {
+void restoreSavedWindowMenuIndex(void) {
 #define sSavedMenuIndex gSavedWindowMenuIndex
 #define SetMenuIndex    setActiveWindowMenuIndex
     /* Restore the active UI window's menu index from the value saved by saveWindowMenuIndex. */
@@ -180,7 +180,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern int filterExciteContestSoundEntry(int *);
     extern int includeAllSoundEntriesFilter(void);
     extern void saveWindowMenuIndex(void);
-    extern void fn_80249744(void);
+    extern void restoreSavedWindowMenuIndex(void);
     extern void compareElementStringsIgnoreCase(const char **, const char **);
     extern void initValueTable(void *);
     extern void qsortWrapper(void *, int, int, void *);
@@ -446,7 +446,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     textBuf[0] = 0;
     gWindowTextBuffer = (unsigned char *)textBuf;
 
-    entries[0] = (s32)&sEmptyLabel; entries[1] = 8; entries[2] = (s32)fn_80249744; entries[3] = 0; entries[4] = 0;
+    entries[0] = (s32)&sEmptyLabel; entries[1] = 8; entries[2] = (s32)restoreSavedWindowMenuIndex; entries[3] = 0; entries[4] = 0;
     entries[5] = (s32)&lbl_8055BABC; entries[6] = 8; entries[7] = (s32)saveWindowMenuIndex; entries[8] = 1; entries[9] = 0;
     entries[10] = (s32)&lbl_8055BF48; entries[11] = 0x10; entries[12] = 0; entries[13] = (s32)&movieSel; entries[14] = 0;
     entries[15] = (s32)(strBase + 0x9C); entries[16] = 0x10; entries[17] = 0; entries[18] = (s32)&contestSel; entries[19] = 0;
