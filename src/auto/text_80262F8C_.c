@@ -707,7 +707,7 @@ void updateControllerSpeakerMenuItemSelection(void *item) {
 
 /* No-op virtual slot 0x10 of the menu-widget vtables lbl_80346048 / baseMenuWidgetVtable:
  * those widgets leave this method as an empty stub. */
-void menuWidgetSlot0x10NoopStub(void) {}
+/* No-op virtual slot 0x64 of the menu-widget vtable baseMenuWidgetVtable; this widget leaves this method as an empty stub. */ void menuWidgetSlot0x10NoopStub(void) {}
 
 extern const u8 lbl_80346310[], lbl_803462FC[], lbl_803462E8[], lbl_803462D4[];
 #pragma push
