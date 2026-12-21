@@ -1761,7 +1761,7 @@ void fn_801C6CB0(void) {
     return;
 }
 
-void openDebugTextEntry(void) {
+/* Callback: open the debug text entry (setDebugTextEntryActive with enabled = 1). */ void openDebugTextEntry(void) {
 #define setEnabled setDebugTextEntryActive
     /* Callback that switches on the feature controlled by setDebugTextEntryActive (enabled = 1). */
     setEnabled(1);
