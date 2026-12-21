@@ -370,7 +370,7 @@ extern "C" void clearSeqSoundHandleBackref(void* sound) {
     clearSoundBackref(*(s32*)((u8*)sound + 0x1E0));
 }
 
-extern "C" s32 fn_800F0E40(s32 base) {
+extern "C" s32 getSeqSoundSubobjectAtD8(s32 base) {
     /* Return the address of the member/subobject at offset 0xD8 within the sound object `base`. */
     return base + 0xD8;
 }
