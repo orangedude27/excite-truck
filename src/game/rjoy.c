@@ -768,7 +768,7 @@ void RjoySetRumbleLevel(int controllerIndex, float level, float unused) {
 /* No-op rjoy stub: would apply the second set of rumble/audio parameters
  * (controller id, two scaled levels and a base level) sent from updateRumbleParameters;
  * this build leaves it empty. */
-void fn_802E85A8(int controllerId, float levelA, float levelB, float baseLevel) {}
+void rjoySetRumbleParamsNoop(int controllerId, float levelA, float levelB, float baseLevel) {}
 
 /* No-op rjoy stub: would apply rumble/audio parameters (controller id, two
  * scaled levels and a base level) sent from updateRumbleParameters; this build leaves it empty. */

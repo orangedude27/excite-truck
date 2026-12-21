@@ -748,7 +748,7 @@ extern int isPhysicsReady(void);
 extern int isReplayMode(void);
 extern int isDebugModeEnabled(void);
 extern void RjoySetRumbleLevel(int, float, float);
-extern void fn_802E85A8(int, float, float, float);
+extern void rjoySetRumbleParamsNoop(int, float, float, float);
 extern void fn_802E85AC(int, float, float, float);
 extern float lbl_8055A334;
 extern float gSteerSmoothing;
@@ -766,7 +766,7 @@ extern float gSteerSmoothing;
             float scaledParamB = *(float *)((char *)obj + 0x318) * scaleFactor;
             float scaledParamC = *(float *)((char *)obj + 0x320) * scaleFactor;
             float paramD = *(float *)((char *)obj + 0x31C);
-            fn_802E85A8(*(int *)((char *)obj + 8), scaledParamB, paramD, scaledParamC);
+            rjoySetRumbleParamsNoop(*(int *)((char *)obj + 8), scaledParamB, paramD, scaledParamC);
         }
         {
             float scaledX = *(float *)((char *)obj + 0x324) * scaleFactor;
@@ -2109,7 +2109,7 @@ extern int isPhysicsReady(void);
 extern int isReplayMode(void);
 extern int isDebugModeEnabled(void);
 extern void RjoySetRumbleLevel(int, float, float);
-extern void fn_802E85A8(int, float, float, float);
+extern void rjoySetRumbleParamsNoop(int, float, float, float);
 extern void fn_802E85AC(int, float, float, float);
 extern float lbl_8055A334;
 extern float gSteerSmoothing;
