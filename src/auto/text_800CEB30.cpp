@@ -4482,7 +4482,7 @@ extern "C" void fn_800D0BA0(void) {
 
 /* homebutton GUI vtable stub: reports "false" (0) through this slot, i.e. the
  * queried capability/result is unavailable. */
-extern "C" s32 fn_800D0BD0(void) { return 0; }
+extern "C" s32 updateManagerUnhandled(void) { return 0; }
 
 extern "C" void wpadExtensionCallback__Q210homebutton10ControllerFll(s32, s32);
 extern "C" s32 WPADSetSamplingCallback_800603D0(void *);
