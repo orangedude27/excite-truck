@@ -852,7 +852,7 @@ int getDriverCountStatusWord(void) {
 
 /* Null arena-event master virtual method ("null_amaster" vtable nullAmasterVtable,
  * slot +0x28): reports true (1) as its default boolean result. */
-int nullAmasterAlwaysTrueAt28(void) { return 1; }
+/* Null arena-event master virtual method (nullAmasterVtable slot +0x28): always returns true. */ int nullAmasterAlwaysTrueAt28(void) { return 1; }
 
 /* Null arena-event master virtual method ("null_amaster" vtable nullAmasterVtable,
  * slot +0x2C): reports true (1) as its default boolean result. */
