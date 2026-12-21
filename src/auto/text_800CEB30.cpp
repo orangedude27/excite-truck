@@ -4714,8 +4714,8 @@ extern "C" void fn_800D1200(void) {
        HomeButton overlay is set up; this step needs no work for the controller. */
 }
 
-// Set the float field at offset 4 of the given control object.
-extern "C" void setSpeakerSlotVolume(void* control, f32 value) { *(f32*)((u8*)control + 4) = value; }
+// Set the volume field at offset 4 of the given speaker slot object.
+extern "C" void setSpeakerSlotVolume(void* slot, f32 volume) { *(f32*)((u8*)slot + 4) = volume; }
 
 extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *, long, int, signed char);
 extern "C" OSTime OSGetTime(void);
