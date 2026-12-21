@@ -13,7 +13,7 @@ s32 zeroResultHook(void) {
 }
 
 /* No-op stub: empty default handler with nothing to do. */
-void fn_801AE5AC(void) {
+void emptyPhysicsTeardownHandler(void) {
 }
 
 /* No-op stub (empty function). */

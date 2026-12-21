@@ -85,7 +85,7 @@ extern s32 MemStream_destroy(s32);
 extern s32 MemStreamPtr_destroy(s32);
 extern void fn_801D0BF4(void);
 extern void unregisterWorldEventHandler(void);
-extern void fn_801AE5AC(void);
+extern void emptyPhysicsTeardownHandler(void);
 extern void shutdownDriverInterfaces(void);
 extern void markWeatherParametersStale(void);
 extern void shutdownPhysicsListeners(void);
@@ -237,7 +237,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
     sPhysicsState = 0;
     fn_801D0BF4();
     unregisterWorldEventHandler();
-    fn_801AE5AC();
+    emptyPhysicsTeardownHandler();
     shutdownDriverInterfaces();
     MemStreamPtr_destroy(sPhysicsDebugStream);
     MemStream_destroy(sPhysicsWorkStream);
