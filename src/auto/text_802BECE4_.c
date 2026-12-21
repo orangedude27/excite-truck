@@ -403,7 +403,7 @@ extern "C" void updateWaterEffect(void) {
 #pragma cplusplus reset
 /* Returns the water surface height (world Y), the "gen_surf" scale loaded at
    startup (default 0.7) that callers compare against to test submersion. */
-float getWaterSurfaceY(void) { return s_waterSurfaceY; }
+/* Returns the water surface height (world Y), the "gen_surf" scale loaded at startup (default 0.7). */ float getWaterSurfaceY(void) { return s_waterSurfaceY; }
 
 #pragma cplusplus on
 /* Forward (param, value) to the current player's water surface, whose virtual slot 1
