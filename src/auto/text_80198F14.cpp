@@ -6594,7 +6594,7 @@ extern "C" void setSoeventInstanceActive(void*, u8);
 /* Zero-argument forwarder to the instance-state change function setSoeventInstanceActive.
  * The original calls it through a void(*)() cast, so the instance/state
  * arguments are whatever the caller left in the argument registers. */
-extern "C" void fn_801A518C(void) {
+extern "C" void setSoeventInstanceActiveThunk(void) {
     ((void (*)(void))setSoeventInstanceActive)();
 }
 
