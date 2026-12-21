@@ -91,7 +91,7 @@ static inline void Swap32_801381B4(unsigned char *p) {
 }
 /* No-op stub: the original function has an empty body (its target is a bare `blr`),
  * but callers such as fn_80138434 still tail-call it. */
-void fn_80137F2C(void) {
+void noopByteSwapStub(void) {
 
 }
 
@@ -454,7 +454,7 @@ struct LineNode {
  * and +0x20 during resource byte-swapping, it only tail-calls the empty
  * byteSwapIdealResNoop stub, leaving the pointer unchanged. */
 void fn_80138434(void) {
-    fn_80137F2C();
+    noopByteSwapStub();
 }
 #pragma dont_inline reset
 /* A node in the circular line-node ring.  findHighestIndexNode/findLowestIndexNode scan the
