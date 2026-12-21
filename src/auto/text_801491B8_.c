@@ -567,7 +567,7 @@ extern f64 sin(f64);
 
 /* Evaluate the shared frame-counter-driven sine oscillation with period 0x40;
  * a tail call into getFrameSineWave (callers read its f32 result from f1). */
-void fn_80149650(void) { getFrameSineWave(0x40); }
+void getOneSecondSineBlend(void) { getFrameSineWave(0x40); }
 
 #define sZero lbl_80561648 /* 0.0f, shared sdata2 zero constant */
 #define sHalf lbl_8056163C /* 0.5f, shared sdata2 half constant */
@@ -3791,7 +3791,7 @@ extern "C" s32 handleBetamasterConfirmAction(void *master, s32 unused, s32 actio
 #pragma cplusplus off
 #pragma pop
 extern s32 isNearlyZero(f32); /* true when a float is effectively zero */
-extern void fn_80149650(void); /* frame-driven sine oscillation, period 0x40 (result in f1) */
+extern void getOneSecondSineBlend(void); /* frame-driven sine oscillation, period 0x40 (result in f1) */
 extern void fn_80151C98(void *, s32); /* apply a packed appearance value to an entry */
 extern s32 fn_801537CC(s32, s32, f32); /* blend two packed RGBA colors by factor t */
 extern void *getEntryColorRecord(void *); /* address an entry's 0x14-byte colour record */
@@ -3825,7 +3825,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
     still near zero and whose enable byte (+0xCC) is set gets its light colour
     replaced by a blend of the entry's two stored colour records (getEntryColorRecord),
     driven by the shared frame-counter sine oscillation of period 0x40
-    (fn_80149650) and applied through fn_80151C98. */
+    (getOneSecondSineBlend) and applied through fn_80151C98. */
  void *manager = managerArg;
  s32 stateEntry;
  s32 animateColors;
@@ -3855,7 +3855,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
      entry = *(void **)(*(s32 *)((s32)manager + 0x14) + entryOffset);
      blend = *(f32 *)((u8 *)entry + 0x34);
      if (isNearlyZero(blend) != 0 && animateColors != 0 && ((u8 *)entry)[0xCC] != 0) {
-         blend = ((f32 (*)(void))fn_80149650)();
+         blend = ((f32 (*)(void))getOneSecondSineBlend)();
          colorRecordA = getEntryColorRecord(entry);
          colorRecordB = getEntryColorRecord(entry);
          fn_80151C98(entry, fn_801537CC(*(s32 *)((char *)colorRecordB + 4), *(s32 *)colorRecordA, blend));
