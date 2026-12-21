@@ -3470,7 +3470,7 @@ unsigned char fn_80165040(void *menu) {
 }
 
 /* Level-select menu vtable getter (slot 0x28): reports the `done` flag; identical to siblings fn_80165040/0x50. */
-unsigned char isLevelSelectMenuDone(void *menu) {
+/* Level-select menu vtable slot 0x28: report whether the menu is done. */ unsigned char isLevelSelectMenuDone(void *menu) {
     return ((struct LevelSelectMenu *)menu)->done;
 }
 
