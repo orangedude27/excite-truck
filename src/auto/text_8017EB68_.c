@@ -1969,9 +1969,9 @@ extern float lbl_80561C9C;
     return clamped;
 }
 
-/* Return the float stat at offset 0x28 of the object. */
-float getDriverStat28(void *obj) {
-    return *(float *)((char *)obj + 0x28);
+/* Return the float driver stat stored at offset 0x28 of the driver stat block. */
+float getDriverStat28(void *driver) {
+    return *(float *)((char *)driver + 0x28);
 }
 
 /* Read the running minimum at +0x50 of a min-tracker object (kept by updateRunningMinimum, reset by setRunningMinimum). */
