@@ -604,11 +604,8 @@ extern "C" void fn_80005C88(void) {
     ((s32 *)overlay)[2] = 0;
 }
 
-/* No-op default callback in the audio/HUD dispatch-table run around resetResultsOverlayState
- * (DSP init-flag clear) and resetSoundParams (parameter reset); this build leaves it empty. */
-void noopAudioHudCallback(void) {
-    return;
-}
+// Empty no-op default callback in the audio/HUD dispatch-table run (called from initResultsOverlay).
+void noopAudioHudCallback(void) { return; }
 
 extern f32 lbl_80560138;
 /* Reset a sound parameter block: clear the byte flag at +0x14 and default the five float fields at +4..+0x18 to -1.0. */ void resetSoundParams(void *params) {
