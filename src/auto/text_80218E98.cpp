@@ -9172,7 +9172,7 @@ extern "C" void drawTabItemBox(void *self) {
 }
 
 extern "C" s32 stringListGetCount(s32);
-extern "C" s32 fn_8022DD88(s32);
+extern "C" s32 stringTableGetLastEntry(s32);
 extern "C" s32 stringTableGetEntry(s32, s32);
 extern "C" void drawBoxFill(s32, f32, f32, f32, f32);
 extern f32 twoScalar;
@@ -9203,7 +9203,7 @@ extern "C" void drawTabItemSlider(void *arg0)
     f32 dotWidth = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 0);
     f32 gapWidth = getPictureWidth(*((s32 *) (((u8 *) arg0) + 0x254)), 2);
     f32 dotHeight = getPictureHeight(*((s32 *) (((u8 *) arg0) + 0x254)), 1);
-    s32 lastEntry = fn_8022DD88(*((s32 *) (((u8 *) arg0) + 0x248)));
+    s32 lastEntry = stringTableGetLastEntry(*((s32 *) (((u8 *) arg0) + 0x248)));
     f32 negDotHeight = -dotHeight;
     f32 rowX = -259.0f;
     f32 rowY = 207.0f;
