@@ -940,7 +940,7 @@ void trackMusicUpdate(unsigned char mute) {
                 holdSongChange = 1;
             }
         }
-        if (fn_802EC124() == -1 && holdSongChange == 0) {
+        if (getPendingTrackMusicSong() == -1 && holdSongChange == 0) {
             fn_802EC11C(gTrackMusicCurrentSong);
             enableSound();
             resource = *(struct Dummy_802113D8 **)((char *)getContestSlotEntry(*(long *)getRaceStateBlock()) + 0x20);

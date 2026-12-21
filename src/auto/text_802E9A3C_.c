@@ -1227,7 +1227,7 @@ void fn_802EC11C(void *songIndex) {
 }
 
 extern void *lbl_80560078;
-void* fn_802EC124(void) {
+void* getPendingTrackMusicSong(void) {
 #define gPendingSong lbl_80560078
     /* Get the pending track-music song index the audio thread picks up (-1 = none). */
     return gPendingSong;
