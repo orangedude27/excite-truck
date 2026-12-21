@@ -43,7 +43,7 @@ extern void fn_80128668(void *);
 }
 
 /* No-op stub. */
-void noopPhysicsShutdownHook(void) {
+/* No-op hook called during physics module teardown (shutdownPhysicsModule). */ void noopPhysicsShutdownHook(void) {
 
 }
 
