@@ -51,7 +51,7 @@ extern void operatorNewArray(void *, void *);
 extern void *constructNewArray(void *, int, int, int);
 extern int RegisterTextureByName(void *, int);
 extern void Event_RegisterHandler(int, unsigned int);
-extern void fn_802A0AF8(void);
+extern void noopChainLinkRecordInit(void);
 extern char lbl_803498E0[];
 extern char lbl_803498EC[];
 #pragma push
@@ -63,7 +63,7 @@ void initChainLinkFence(void) {
     s32 i;
     chainLinkRecords = (u8 *)((void *(*)(void *, void (*)(void), int, int, int))constructNewArray)(
         (void *)((s32 (*)(void *, void *))operatorNewArray)((void *)0x1510, lbl_803498E0),
-        fn_802A0AF8, 0, 0x54, 0x40);
+        noopChainLinkRecordInit, 0, 0x54, 0x40);
     for (i = 0; i < 64; i++) {
         ((Rec54 *)chainLinkRecords)[i].w[2] = 0;
     }
@@ -71,7 +71,7 @@ void initChainLinkFence(void) {
     Event_RegisterHandler((int)chainLinkEventHandler, 6);
 }
 #pragma pop
-void fn_802A0AF8(void) {
+void noopChainLinkRecordInit(void) {
     /* Empty per-element initializer callback passed to constructNewArray when
        initChainLinkFence allocates the 64-element array of 0x54-byte chain-link
        records (chainLinkRecords).  Invoked once per element, it does nothing;
