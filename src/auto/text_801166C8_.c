@@ -1687,7 +1687,7 @@ typedef struct Bink {
 
 extern s32 binkChangePause(void*, s32);
 extern s32 binkUnregisterTickListeners(s32, s32, s32, s32, s32);
-extern void fn_8011BC48();
+extern void binkFreeFrameTexture();
 void fn_80118DC0(Bink *bink) {
     s32 offset;
     s32 i;
@@ -1728,7 +1728,7 @@ status_done:
         BinkFrame *frame = (BinkFrame *)((u8 *)bink->frames + offset);
         frame->Close(frame);
         /* the calls above may move the frame list: walk it from the top again */
-        fn_8011BC48(((BinkFrame *)((u8 *)bink->frames + offset))->texture);
+        binkFreeFrameTexture(((BinkFrame *)((u8 *)bink->frames + offset))->texture);
         {
             void *data = ((BinkFrame *)((u8 *)bink->frames + offset))->data;
             if (data != 0) axfxFreeBlock(data);
@@ -3757,7 +3757,7 @@ void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
 /* Free one memory block: forwards to the shared deallocator axfxFreeBlock, which
  * calls the registered free hook for mode-3 blocks and free() otherwise.
  * BinkClose uses it to release each frame's texture. */
-void fn_8011BC48(void *block) {
+void binkFreeFrameTexture(void *block) {
     axfxFreeBlock(block);
 }
 
