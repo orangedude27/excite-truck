@@ -600,7 +600,7 @@ extern s32 isLetterboxMode(void);
 extern s32 isDisplayScaledMode(void);
 extern f32 sDisplayAspectScale, lbl_80563610, lbl_80563614, sAnimHalf;
 extern f32 lbl_80563670, lbl_80563674, lbl_80563678, lbl_8056367C;
-void computeLayoutRegionInsets(s32 *top, s32 *bottom, s32 *left, s32 *right) {
+/* Fill the HUD layout region insets (top, bottom, left, right): the overscan margin implied by the display scale (0.9 or 0.85), then the fixed 24/4/15/15 insets, then half the pillarbox width off left and right in letterbox/widescreen mode. */ void computeLayoutRegionInsets(s32 *top, s32 *bottom, s32 *left, s32 *right) {
     f32 scale = isDisplayScaledMode() ? 0.9f : 0.85f;
     f32 margin = 1.0f - scale;
     s32 horiz = (s32)(0.5f + 0.5f * (640.0f * margin));
