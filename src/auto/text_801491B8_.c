@@ -1381,10 +1381,10 @@ unsigned char getRedChannelBits16(unsigned int packedColor) { return (unsigned c
 
 /* Address helper: returns the field at offset +0x64 of `obj`, an alternate
  * HUD label string (sibling of getLabelAddr14, which uses +0x14). */
-s32 fn_8014C828(s32 obj) { return obj + 0x64; }
+s32 getLabelAddr64(s32 obj) { return obj + 0x64; }
 
 /* Address helper: returns a pointer to the field at offset +0x14 of `obj`
- * (e.g. the label string used by the HUD), sibling of fn_8014C828 (+0x64). */
+ * (e.g. the label string used by the HUD), sibling of getLabelAddr64 (+0x64). */
 s32 getLabelAddr14(s32 obj) { return obj + 0x14; }
 
 /* Return the timestamp (f32 at offset 0x10) stamped on this node by stampNodeTimestamp. */
@@ -1659,7 +1659,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
             f24 = clampFloat(f27, lbl_80561648, sOneScale);
             f28 = remapRange(lbl_80561648, sOneScale, sOneScale, lbl_80561688, f24);
             names = *(LabelNames_8014CA48 *)lbl_802F9458;
-            names.c = (count >= 5) ? getLabelAddr14((s32)p8) : fn_8014C828((s32)p8);
+            names.c = (count >= 5) ? getLabelAddr14((s32)p8) : getLabelAddr64((s32)p8);
             if (count < 5) {
                 Text *ta, *tb;
                 ta = (Text *)mgr->text((void *)names.a);
