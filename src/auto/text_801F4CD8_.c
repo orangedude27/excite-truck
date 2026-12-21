@@ -2020,7 +2020,7 @@ extern int fn_80128668(void);
 }
 
 /* No-op stub. */
-void noopConstantQueryStub(void) {
+/* Empty no-op step called by the constant query helpers. */ void noopConstantQueryStub(void) {
 
 }
 extern float constOne;
