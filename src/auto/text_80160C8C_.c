@@ -2626,7 +2626,8 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
     return 1;
 }
 #pragma cplusplus off
-/* Return the timed-run/HUD object's +0x56D flag: whether its countdown timer has been stopped. */
+/* Returns the challenge/timed-run object's timer-stopped flag (+0x56D):
+ * 1 once the countdown has been stopped, 0 while the run is still going. */
 unsigned char isTimerStopped(void *hud) {
     return *((unsigned char *)hud + 0x56D);
 }
