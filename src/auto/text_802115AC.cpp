@@ -2632,7 +2632,7 @@ extern "C" void VfWidget_clearFlagAndMarkDirty(void *widget) {
  * a body -- sMenuTextWidgetVtable, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
  * lbl_8033EBA0, lbl_8033ED44, lbl_8033EF68 and lbl_8033ECB8 all still point
  * here -- so the default is to do nothing. */
-extern "C" void fn_80215470(void *widget) {
+extern "C" void uiWidgetSlot48Stub(void *widget) {
 
 }
 
