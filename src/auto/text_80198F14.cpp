@@ -5092,7 +5092,7 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
         }
     }
 }
-extern "C" void* fn_801A2C9C(void* node) {
+extern "C" void* getShapeNodeZExtentPtr(void* node) {
     /* Return a pointer to the embedded field at offset 0x44 of a collision/shape node. */
     return (u8*)node + 0x44;
 }
