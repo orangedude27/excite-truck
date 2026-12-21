@@ -3631,11 +3631,11 @@ void *rfc_alloc_multiplexer_channel(u8 *, s8);
 #pragma pop
 
 #pragma push
-#pragma pack(4)
+#pragma pool_data on
 void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
-    static char s_msg0[] = "rfc_find_lcid_mcb LCID:0x%x";
-    static char s_msg1[0x70] = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
-    static char s_msg2[] = "RFCOMM_ConfigCnf LCID:0x%x";
+    static char s_msg0[] __attribute__((aligned(4))) = "rfc_find_lcid_mcb LCID:0x%x";
+    static char s_msg1[0x70] __attribute__((aligned(4))) = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
+    static char s_msg2[] __attribute__((aligned(4))) = "RFCOMM_ConfigCnf LCID:0x%x";
     s32 index = (s32)arg0 - 0x40;
     void *port;
     u16 port_lcid;
@@ -3661,6 +3661,7 @@ void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
         ((void (*)(void *, u32, u8 *))rfcMxSmExecute)(port, 0xB, arg1);
     }
 }
+#pragma pop
 void fn_800911DC(void) {
     /* No-op L2CAP QoS-violation indication callback. Registered as
      * pL2CA_QoSViolationInd_Cb in rfcomm_l2cap_if_init; RFCOMM ignores
@@ -4801,7 +4802,7 @@ extern s32 __InitParams(void *);
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
 
-f64 fn_8002EFBC(f64, f32);
+f64 powThunk(f64, f32);
 u32 __cvt_fp2unsigned(f32);
 extern u8 lbl_8031ABD8[];
 extern f32 lbl_80560D58;

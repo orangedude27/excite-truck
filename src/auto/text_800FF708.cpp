@@ -48,7 +48,7 @@ extern "C" void *MEMAdjustFrmHeap(void *, void *);
 extern u8 lbl_80326F98[], lbl_80326F74[], lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], lbl_80326E08[], lbl_80326E70[];
 #pragma pop
 extern double __ieee754_pow(double, double);
-extern "C" double fn_8002EFBC(double, double);
+extern "C" double powThunk(double, double);
 
 #pragma push
 #pragma small_data off

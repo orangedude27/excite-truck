@@ -48,7 +48,7 @@ extern "C" void *MEMAdjustFrmHeap(void *, void *);
 extern u8 lbl_80326F98[], lbl_80326F74[], lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], lbl_80326E08[], lbl_80326E70[];
 #pragma pop
 extern double __ieee754_pow(double, double);
-extern "C" double fn_8002EFBC(double, double);
+extern "C" double powThunk(double, double);
 
 #pragma push
 #pragma small_data off
@@ -669,7 +669,7 @@ extern "C" s32 CalcLpfFreq__Q46nw4hbm3snd6detail4UtilFf(f32 value) {
         clamped = value;
     }
 
-    return (s32)(lbl_805610F0 * fn_8002EFBC(lbl_805610F8, lbl_80561100 * ((double)clamped - lbl_80561108)));
+    return (s32)(lbl_805610F0 * powThunk(lbl_805610F8, lbl_80561100 * ((double)clamped - lbl_80561108)));
 }
 
 /* Steps the snd module's LCG (seed = seed * 0x19660D + 0x3C6EF35F) and returns bits 16-31 as a 16-bit random value. */ u32 nextSndRandom(void) {

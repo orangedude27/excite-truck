@@ -20,7 +20,7 @@ extern float lbl_80565050, lbl_80565060, lbl_80565064, lbl_80565068, lbl_8056507
 extern void GXSetNumTexGens(unsigned char);
 extern void GXSetNumTevStages(unsigned char);
 extern double mslLog2(double);
-extern double fn_8002EFBC(double, double);
+extern double powThunk(double, double);
 extern double ceil(double);
 extern double __fabs(double);
 extern void gxSetIndirectTexture(int, int, float, float);
@@ -1126,7 +1126,7 @@ void CpuLight_BeginIndirectPass(int arg0, int indTexSlot, int texSlot1, float li
         if (clampedExp < 0x11) {
             scaleExp = clampedExp;
         }
-        powResult = (float)fn_8002EFBC(lbl_80565070, (float)scaleExp);
+        powResult = (float)powThunk(lbl_80565070, (float)scaleExp);
         scale = base * lbl_80565078 / powResult;
         gxSetIndirectTexture(getTextureSlotTexObj(indTexSlot), scaleExp, scale, scale);
         GXSetNumIndStages(1);

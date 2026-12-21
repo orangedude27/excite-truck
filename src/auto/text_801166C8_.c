@@ -2312,7 +2312,7 @@ done:
 extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
 extern f32 volumeCurveScale;
-extern f64 fn_8002EFBC(f32, f64);
+extern f64 powThunk(f32, f64);
 extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
@@ -2383,7 +2383,7 @@ void setStreamVolume(void *player, s32 volume) {
     f32 scaled;
     if (value < 0) value = 0;
     if (value > 0x7fff) value = 0x7fff;
-    scaled = (f32) fn_8002EFBC((f32)value, volumeCurveExponent);
+    scaled = (f32) powThunk((f32)value, volumeCurveExponent);
     *(s32 *)((u8 *)player + 0xa4) = (s32)(volumeCurveScale * scaled);
     applyVoiceMix(player, scaled);
 }
@@ -2403,10 +2403,10 @@ extern f32 lbl_805611C0;
     if (value > 0x10000) value = 0x10000;
 
     panT = (f32)value / lbl_805611B0;
-    leftGain = (f32)fn_8002EFBC(lbl_805611B4 - panT, (double)0.3f);
+    leftGain = (f32)powThunk(lbl_805611B4 - panT, (double)0.3f);
     *(s32*)((u8*)player + 0xa8) = (s32)(lbl_805611C0 * leftGain);
 
-    rightGain = (f32)fn_8002EFBC(panT, (double)0.3f);
+    rightGain = (f32)powThunk(panT, (double)0.3f);
     *(s32*)((u8*)player + 0xac) = (s32)(lbl_805611C0 * rightGain);
 
     applyVoiceMix(player, rightGain);
@@ -2415,7 +2415,7 @@ extern f32 lbl_805611C0;
 extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
 extern f32 volumeCurveScale;
-extern f64 fn_8002EFBC(f32, f64);
+extern f64 powThunk(f32, f64);
 extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
@@ -3025,9 +3025,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
     u8 *buf0 = (u8 *)arg3;
     u32 t0;
     u32 first;
-    s32 temp;
-    temp = stream->error;
-    if (temp != 0)
+    if (stream->error != 0)
         return 0;
     t0 = binkGetTimeMs();
     if ((s32)seek != -1 && stream->consumerOffset != (u32)seek) {
@@ -3196,10 +3194,8 @@ extern void dvdStreamClose(void*);
 extern s32 dvdStreamSetPause(void*, s32);
 s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
     s32 entry;
-    s32 temp;
     memset(arg0, 0, 0x144);
-    temp = arg2 & 0x800000;
-    if (temp) {
+    if (arg2 & 0x800000) {
         u32 v13 = *(u32*)((u8*)arg1 + 0x34);
         u32 v12 = *(u32*)((u8*)arg1 + 0x30);
         u32 size = *(volatile u32*)((u8*)arg1 + 0x2C);
@@ -3433,8 +3429,7 @@ decode:
         var_r7 = (u32 *)arg4 + var_r28;
         var_r8 = arg3 + var_r28;
         temp_r9 = -1U >> (0x20 - var_r0_3);
-        temp_r18 = var_r29 - var_r3;
-        for (var_ctr = 0; (u32)var_ctr < (u32)temp_r18; var_ctr++) {
+        while (var_r3 < var_r29) {
                 if (var_r3 == (u32)(*var_r7 * 2)) {
                     var_f29 = *var_r8;
                     var_r7++;
@@ -4741,6 +4736,7 @@ void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
   if(sign&1) out=-20-out;
   mask=-1U>>(32-w2);
   do {
+   u32 entry;
    u32 w = *(u32*)((u8*)arg2+tree*4+0x100);
    u32 v, c;
    out--;
@@ -4803,7 +4799,7 @@ void fn_8011D378(void *arg0, void *arg1, void *arg2) {
         else { bit = value; value >>= 1; remain--; }
         if (bit & 1) count = -20 - count;
         mask = 0xffffffffU >> (32 - width);
-        __repair_rows: {
+        do {
             u32 n = *(u32 *)((u8 *)arg2 + node * 4 + 0x100);
             u32 tmp;
             count--;
@@ -4814,7 +4810,8 @@ void fn_8011D378(void *arg0, void *arg1, void *arg2) {
                 value >>= entry; remain -= entry;
             } else {
                 u32 next = *src;
-                u32 entry = (*(u8 **)((u8 *)arg2 + node * 4 + 0x140))[(value | (next << remain)) & (0xffffffffU >> (32 - n))];
+                u32 bits = value | (next << remain);
+                u32 entry = (*(u8 **)((u8 *)arg2 + node * 4 + 0x140))[bits & (0xffffffffU >> (32 - n))];
                 node = *((u8 *)arg2 + node * 16 + (entry & 15));
                 entry >>= 4;
                 if (remain >= entry) { value >>= entry; remain -= entry; }
@@ -4827,15 +4824,15 @@ void fn_8011D378(void *arg0, void *arg1, void *arg2) {
                 value >>= entry; remain -= entry;
             } else {
                 u32 next = *src;
-                u32 entry = lookup[(value | (next << remain)) & mask];
+                u32 idx = (value | (next << remain)) & mask;
+                u32 entry = lookup[idx];
                 tmp = table[entry & 15];
                 entry >>= 4;
                 if (remain >= entry) { value >>= entry; remain -= entry; }
                 else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
             }
             *out++ = tmp | (node << 4);
-        }
-if (count > 0) goto __repair_rows;
+        } while (count > 0);
         if (count < -22) memset(*(u8 **)((u8 *)arg0 + 0x2c), **(u8 **)((u8 *)arg0 + 0x2c), -(count + 21));
         *(u32 *)((u8 *)arg2 + 0x180) = node;
     } else {
@@ -5491,14 +5488,12 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
         gAxfxBufferPtrs = (void **)newBuffer;
         gAxfxBufferSizes = (u32 *)newSizes;
     }
-    {
-        u8 *basePtr = (u8 *)gAxfxPendingSize;
-        rounded = arg1 + 0x1F;
-        extra = ((((u32)basePtr >> 5) & 0x1F) + 0x21 - ((rounded >> 5) & 0x1F)) & 0x1F;
-        arg1 = rounded & ~0x1F;
-        arg1 += extra << 5;
-        gAxfxPendingSize = basePtr + arg1;
-    }
+    base = (u32)gAxfxPendingSize;
+    rounded = arg1 + 0x1F;
+    extra = (((base >> 5) & 0x1F) + 0x21 - ((rounded >> 5) & 0x1F)) % 0x20;
+    arg1 = rounded & ~0x1F;
+    arg1 += extra << 5;
+    gAxfxPendingSize = (void *)(base + arg1);
     gAxfxBufferSizes[gAxfxBufferCount] = arg1;
     gAxfxBufferPtrs[gAxfxBufferCount++] = arg0;
 }
@@ -9918,7 +9913,7 @@ void serviceBackgroundTasks(OSAlarm *alarm, OSContext *ctx) {
 extern f64 volumeCurveExponent;
 extern f64 lbl_805611A8;
 extern f32 volumeCurveScale;
-extern f64 fn_8002EFBC(f32, f64);
+extern f64 powThunk(f32, f64);
 extern void applyVoiceMix(void *, f32);
 extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);

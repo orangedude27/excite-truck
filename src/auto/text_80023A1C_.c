@@ -11,7 +11,7 @@ extern float lbl_80558DB4[]; /* __float_huge (HUGE_VAL), not small data */
 extern double lbl_802FE660[];
 extern char lbl_802ED878[];
 extern double copysign(double, double);
-extern double fn_8002EFBC(double, double);
+extern double powThunk(double, double);
 extern double ldexp(double, int);
 extern int __fpclassifyd(double);
 double __dec2num(const decimal *dec) {
@@ -81,9 +81,9 @@ double __dec2num(const decimal *dec) {
             exp -= chunk;
         }
         if (exp < 0) {
-            num /= fn_8002EFBC(lbl_80560588, (double)-exp);
+            num /= powThunk(lbl_80560588, (double)-exp);
         } else {
-            num *= fn_8002EFBC(lbl_80560588, (double)exp);
+            num *= powThunk(lbl_80560588, (double)exp);
         }
         *(volatile double *)&num = ldexp(num, exp);
     }

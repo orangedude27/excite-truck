@@ -28962,7 +28962,7 @@ void __FreeDelayLine(void *arg0) {
     }
 }
 
-f64 fn_8002EFBC(f64, f32);
+f64 powThunk(f64, f32);
 u32 __cvt_fp2unsigned(f32);
 extern u8 lbl_8031ABD8[];
 extern f32 lbl_80560D58;
@@ -29039,7 +29039,7 @@ s32 __InitParams(void *arg0) {
         var_r24 += 1;
         var_r25 += 4;
         temp_f0 = *(f32 *)(cfg + 0x120);
-        *(f32 *)((u8 *)var_r26 + 0x8C) = (f32)fn_8002EFBC(lbl_80560D80,
+        *(f32 *)((u8 *)var_r26 + 0x8C) = (f32)powThunk(lbl_80560D80,
             (temp_f30 * (f32)temp_r0) / (temp_f31 * temp_f0));
         var_r26 = (u8 *)var_r26 + 4;
     } while (var_r24 < 3U);

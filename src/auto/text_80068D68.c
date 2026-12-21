@@ -1343,8 +1343,8 @@ static inline u8 *WUDGetDevRecord(s32 index) {
 #pragma use_lmw_stmw off
 u8 fn_80068F94(void) {
     BOOL interrupts;
-    register u8 state2;
     register u8 state;
+    register u8 state2;
     register u8 *base = wudCB;
 
     if ((s8)base[0x668] == 0) return 0xE;
@@ -1369,7 +1369,7 @@ u8 fn_80068F94(void) {
         interrupts = OSDisableInterrupts();
         if (offset < 0) goto high_record;
         if (offset >= 0xA) goto high_record;
-        scan_base = (u8 *)((u32)record + (u32)i + 0x64);
+        scan_base = record + i + 0x64;
         goto selected_record;
     high_record:
         scan_base = (u8 *)((u32)record + ((u32)(offset - 0xA) * 0x60u) + 0x424);
@@ -1391,8 +1391,8 @@ u8 fn_80068F94(void) {
     }
     if ((s8)base[0x668] > 0) base[0x668]--;
     if ((s8)base[0x668] == -1) {
-        register u8 timer_state;
         register s32 interval;
+        register u8 timer_state;
         ((s8 *)base)[0x668] = -2;
         interrupts = OSDisableInterrupts();
         timer_state = wudCB[0x665];
@@ -29019,7 +29019,7 @@ void __FreeDelayLine(void *arg0) {
     }
 }
 
-f64 fn_8002EFBC(f64, f32);
+f64 powThunk(f64, f32);
 u32 __cvt_fp2unsigned(f32);
 extern u8 lbl_8031ABD8[];
 extern f32 lbl_80560D58;
@@ -29096,7 +29096,7 @@ s32 __InitParams(void *arg0) {
         var_r24 += 1;
         var_r25 += 4;
         temp_f0 = *(f32 *)(cfg + 0x120);
-        *(f32 *)((u8 *)var_r26 + 0x8C) = (f32)fn_8002EFBC(lbl_80560D80,
+        *(f32 *)((u8 *)var_r26 + 0x8C) = (f32)powThunk(lbl_80560D80,
             (temp_f30 * (f32)temp_r0) / (temp_f31 * temp_f0));
         var_r26 = (u8 *)var_r26 + 4;
     } while (var_r24 < 3U);

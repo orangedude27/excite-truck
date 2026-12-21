@@ -4341,7 +4341,7 @@ extern void __BzeroDelayLines(void *arg0);
 extern void __FreeDelayLine(void *arg0);
 
 
-f64 fn_8002EFBC(f64, f32);
+f64 powThunk(f64, f32);
 u32 __cvt_fp2unsigned(f32);
 extern u8 lbl_8031ABD8[];
 extern f32 lbl_80560D58;
