@@ -1012,7 +1012,7 @@ extern void GXInvalidateTexAll(void);
 extern void setEnvMapTexture(void *);
 /* Re-apply the active environment-map texture after a GX state reset: rebind
  * the cached record gEnvMapTexRecord through setEnvMapTexture to reload its GX slots. */
-void fn_802D92B0(void) {
+void reapplyEnvMapTexture(void) {
     setEnvMapTexture(gEnvMapTexRecord);
 }
 /* Cache a drgc texture record as the active environment map, reject records with a

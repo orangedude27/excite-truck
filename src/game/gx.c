@@ -3270,7 +3270,7 @@ void gxResetDefaultState(void) {
 extern unsigned char lbl_8055FD84;
 extern void gxResetAlphaCompare(void);
 extern void gxDisableIndirectTexturing(void);
-extern void fn_802D92B0(void);
+extern void reapplyEnvMapTexture(void);
 
 extern void GXSetTevOrder(int, int, int, int);
 extern void GXSetTevOp(int, int);
@@ -3290,7 +3290,7 @@ extern void GXSetTevOp(int, int);
         texCoord += 1;
     } while (texCoord < 4);
     gxDisableIndirectTexturing();
-    if (gEnvMapTexRecord != 0) fn_802D92B0();
+    if (gEnvMapTexRecord != 0) reapplyEnvMapTexture();
     GXSetTevOrder(0, 0, 0, 4);
     GXSetTevOp(0, 0);
     GXSetCurrentMtx(0);
