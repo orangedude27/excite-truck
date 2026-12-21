@@ -453,7 +453,7 @@ void fn_800331A0(void)
 }
 #pragma pop
 
-void fn_80033404(void) {
+void noopAxHelper(void) {
     /* Empty no-op AX helper: TRKReadBuffer_ui32() calls it in a diagnostic
      * sequence of audio routines, but it has no work to do and just returns. */
 }
