@@ -74,7 +74,7 @@ extern void waitForMp3Abort();
 extern long clearTrackMusicRequest();
 extern long getTrackMusicSongCount(void);
 // Returns the "no song" sentinel (-1). Callers sometimes pass a mode argument (0/1/2), but this stub ignores it and always reports no song.
-long trackMusicNoneSong(void) { return -1; }
+/* Return the "no song" sentinel (-1); ignores any mode argument callers pass. */ long trackMusicNoneSong(void) { return -1; }
  
 #pragma scheduling invalid_target
 int formatMp3Path(int songName, int buffer, int bufferSize) {
