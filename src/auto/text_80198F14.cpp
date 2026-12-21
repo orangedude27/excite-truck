@@ -3381,7 +3381,7 @@ extern "C" void fn_8019F780(void *arg0) {
 }
 #pragma pop
 
-extern "C" void invokeSubObjectSlot48Thunk(void* owner) {
+/* Tail-call thunk: forward owner to invokeSubObjectSlot48 (slot 0x48 hook on the sub-object at +4). */ extern "C" void invokeSubObjectSlot48Thunk(void* owner) {
     /* Tail-call thunk that forwards the owner to invokeSubObjectSlot48, which invokes the
        v16 hook on the sub-object held at +4. */
     ((void (*)(void))invokeSubObjectSlot48)();
