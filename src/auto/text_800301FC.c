@@ -1401,7 +1401,7 @@ extern void OSWakeupThread(void *);
 extern void DSPAssertTask(void *);
 extern void AIInitDMA(void *, u32);
 /* DSP-init callback for the audio task: signal that the DSP has run its init
- * routine, releasing fn_80032004 which spins on this flag until it is set. */
+ * routine, releasing AXOutDspTaskInit which spins on this flag until it is set. */
 void __AXDSPInitCallback_80031F90(void) {
 #define s_dspInitDone lbl_8055D770
     s_dspInitDone = 1;
@@ -1409,7 +1409,7 @@ void __AXDSPInitCallback_80031F90(void) {
 }
 
 /* AXOut DSP-task resume callback: if waiting on the assert, run the audio frame here; otherwise just mark the task up. */ void AXOutDspResumeCallback(void) {
-    /* AXOut.c's DSP-task resume callback: fn_80032004 stores it at
+    /* AXOut.c's DSP-task resume callback: AXOutDspTaskInit stores it at
      * __AXDSPTask + 0x2C, between __AXDSPInitCallback_80031F90 and
      * __AXDSPDoneCallback, and the DSP interrupt runs it when the audio task
      * resumes on the DSP.  Names this build lost: AXOutDspState is
@@ -1453,7 +1453,7 @@ void __AXDSPDoneCallback(void) {
 
 void fn_80032000(void) {
     /* Empty DSPTask.requestCallback (task + 0x34) for the AX output DSP task:
-     * fn_80032004 stores it alongside the init/resume/done callbacks, and the
+     * AXOutDspTaskInit stores it alongside the init/resume/done callbacks, and the
      * DSP invokes it on a request mail.  AX output has no work for that mail,
      * so it simply returns. */
 }
@@ -1469,7 +1469,7 @@ extern void DSPInit(void);
 extern void DSPAssertInt(void *);
 #pragma push
 #pragma opt_propagation off
-void fn_80032004(void)
+void AXOutDspTaskInit(void)
 {
   u16 new_var;
   struct 
@@ -1551,7 +1551,7 @@ extern s32 lbl_8055D768;
     }
     DCFlushRange(__AXRmtOutBuffer, sizeof(__AXRmtOutBuffer));
 
-    fn_80032004();
+    AXOutDspTaskInit();
     setCallbackIntDisabled((u32)AXOutAiCallback);
 
     buffers[0] = __AXRmtOutBuffer[0];
