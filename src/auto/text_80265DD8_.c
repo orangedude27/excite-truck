@@ -1364,10 +1364,10 @@ extern int lbl_8055F4A0;
 extern int lbl_8055F4A4;
 extern int lbl_8055F4A8;
 extern void invalidateIndex(int *);
-/* Tail-call wrapper for getEventRegionFlags: forwards the incoming event type (passed
- * in the first argument by callers) to compute its region/track flags. */
-void getEventRegionFlagsThunk(void) {
-    getEventRegionFlags();
+/* Tail-call thunk: forwards the event type to getEventRegionFlags, which returns that
+ * type's region/track flags (callers cast this back to int (*)(int) to use the value). */
+void getEventRegionFlagsThunk(int eventType) {
+    getEventRegionFlags(eventType);
 }
 
 /* Return the camera record at cameraIndex in the 4-entry gCamera array. */
