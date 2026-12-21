@@ -993,9 +993,11 @@ extern void MRoll_clearPlayerSlots(void);
 
 #pragma dont_inline on
 extern s32 MRoll_getActivePlayerCount(void);
-/* MRoll: non-inlined wrapper that tail-calls the active-driver-slot counter
- * (MRoll_getActivePlayerCount); the returned count drives the caller's per-driver refresh loop. */
-s32 MRoll_getActivePlayerCountWrapper(void) { MRoll_getActivePlayerCount(); }
+/* Non-inlined wrapper that tail-calls the active-driver-slot counter;
+ * the returned count drives the caller's per-driver refresh loop. */
+s32 MRoll_getActivePlayerCountWrapper(void) {
+    return MRoll_getActivePlayerCount();
+}
 #pragma dont_inline reset
 
 extern void MRoll_getPlayerInfo();
