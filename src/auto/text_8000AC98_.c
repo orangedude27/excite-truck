@@ -908,7 +908,7 @@ check:
     ((volatile float *)lbl_8034F604)[1] = zeroValue;
 }
 
-void noopFramePollEndHook(void) {
+/* No-op callback stub: another empty default slot in this module's run-callback table; does nothing in this build. */ void noopFramePollEndHook(void) {
     /* No-op end-of-game-loop hook: invoked with the final frame count once frame
      * polling ends, just before the run's result is reported. Does nothing here. */
     return;
