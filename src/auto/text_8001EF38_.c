@@ -197,10 +197,8 @@ void commitPendingAchievementsThunk(void) {
 void clearPendingAchievementsBlock(void);
 
 void clearSessionPendingAchievementsThunk(void) {
-#define ClearPendingAchievements clearPendingAchievementsBlock
     /* Thunk: clear this session's pending achievement statistics block. */
-    ClearPendingAchievements();
-#undef ClearPendingAchievements
+    clearPendingAchievementsBlock();
 }
 
 /* Tail-call thunk: finalize this player's achievements after the results screen. */
