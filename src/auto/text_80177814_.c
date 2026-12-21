@@ -951,7 +951,7 @@ extern u8 lbl_804305C0[];
 
 #pragma dont_inline off
 /* Empty stub. */
-void noopStub80178C88(void) {
+/* Unreferenced empty stub (single blr) between the replay command handlers and the audio studio getter; sibling stub at 0x80178C8C. */ void noopStub80178C88(void) {
 }
 
 /* Empty stub. */
