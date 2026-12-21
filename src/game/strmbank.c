@@ -118,7 +118,7 @@ void nullStrmBankUnloadBankNoop(void) {
 }
 
 /* Null manager's method18 slot (+0x18): do nothing. */
-void nullStrmBankMethod18(void) {
+/* Null stream-bank manager's method18 vtable slot (+0x18): does nothing. */ void nullStrmBankMethod18(void) {
 }
 
 /* Null manager's method1C slot (+0x1C): do nothing. */
