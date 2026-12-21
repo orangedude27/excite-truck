@@ -736,7 +736,7 @@ extern "C" s32 soundArchiveReadFileInfo(void *archive, u32 fileIndex, void *out)
 }
 
 M2C_UNK ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos(s32);
-extern "C" s32 soundArchiveReadFilePos(void *archive) {
+/* nw4hbm::snd::SoundArchive file-position thunk: tail-calls SoundArchiveFileReader::ReadFilePos (mFileReader at +0x4). */ extern "C" s32 soundArchiveReadFilePos(void *archive) {
     /* Read a file position through this archive's file reader. */
     return ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos(*(s32*)((u8*)archive + 4));
 }
