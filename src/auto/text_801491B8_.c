@@ -1156,7 +1156,7 @@ extern f32 sCurrentGameTime;
 /* Return the current node (the s32 word at +4) of this linked-list iterator. */ s32 iterGetCurrentNode(void *iter) { return ((s32 *)iter)[1]; }
 
 /* Return the s32 type/id field at offset 0x10C of this event object. */
-s32 getEventType(void *event) { return *(s32 *)((u8 *)event + 0x10C); }
+/* Return the s32 type/id field at offset 0x10C of this event object. */ s32 getEventType(void *evt) { return *(s32 *)((u8 *)evt + 0x10C); }
 
 /* Return the floating-point field at offset 0x2690 of this event object. */
 f32 fn_8014AEC8(void *event) { return *(f32 *)((u8 *)event + 0x2690); }
