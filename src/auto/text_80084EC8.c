@@ -22762,7 +22762,7 @@ extern void RFCOMM_ConnectInd(BD_ADDR, UINT16, UINT16, UINT8);
 extern void RFCOMM_ConnectCnf(u16, s16);
 extern void RFCOMM_ConfigInd(u32, u8 *);
 extern void RFCOMM_ConfigCnf_800910D4(u32, u8 *);
-extern void fn_800911DC(void);
+extern void RFCOMM_QoSViolationInd_800911DC(void);
 extern void RFCOMM_DisconnectInd(u16, s32);
 extern void RFCOMM_BufDataInd(u32, BT_HDR *);
 extern void RFCOMM_CongestionStatusInd(UINT16, BOOLEAN);
@@ -22778,7 +22778,7 @@ void rfcomm_l2cap_if_init(void) {
     p_l2c->pL2CA_ConfigCfm_Cb = (tL2CA_CONFIG_CFM_CB *)RFCOMM_ConfigCnf_800910D4;
     p_l2c->pL2CA_DisconnectInd_Cb = (tL2CA_DISCONNECT_IND_CB *)RFCOMM_DisconnectInd;
     p_l2c->pL2CA_DisconnectCfm_Cb = NULL;
-    p_l2c->pL2CA_QoSViolationInd_Cb = (tL2CA_QOS_VIOLATION_IND_CB *)fn_800911DC;
+    p_l2c->pL2CA_QoSViolationInd_Cb = (tL2CA_QOS_VIOLATION_IND_CB *)RFCOMM_QoSViolationInd_800911DC;
     p_l2c->pL2CA_DataInd_Cb = (tL2CA_DATA_IND_CB *)RFCOMM_BufDataInd;
     p_l2c->pL2CA_CongestionStatus_Cb = RFCOMM_CongestionStatusInd;
     L2CA_Register(BT_PSM_RFCOMM, p_l2c);
@@ -22896,7 +22896,7 @@ void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
     }
 }
 
-void fn_800911DC(void) {
+void RFCOMM_QoSViolationInd_800911DC(void) {
     /* No-op L2CAP QoS-violation indication callback. Registered as
      * pL2CA_QoSViolationInd_Cb in rfcomm_l2cap_if_init; RFCOMM ignores
      * QoS violations, so it does nothing. */

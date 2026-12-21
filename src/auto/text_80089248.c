@@ -3659,7 +3659,7 @@ extern void RFCOMM_ConnectInd(BD_ADDR, UINT16, UINT16, UINT8);
 extern void RFCOMM_ConnectCnf(u16, s16);
 extern void RFCOMM_ConfigInd(u32, u8 *);
 extern void RFCOMM_ConfigCnf_800910D4(u32, u8 *);
-extern void fn_800911DC(void);
+extern void RFCOMM_QoSViolationInd_800911DC(void);
 extern void RFCOMM_DisconnectInd(u16, s32);
 extern void RFCOMM_BufDataInd(u32, BT_HDR *);
 extern void RFCOMM_CongestionStatusInd(UINT16, BOOLEAN);
@@ -3681,7 +3681,7 @@ extern void RFCOMM_ConfigInd(u32 arg0, u8 *arg1);
 extern void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1);
 
 
-extern void fn_800911DC(void);
+extern void RFCOMM_QoSViolationInd_800911DC(void);
 
 
 extern void RFCOMM_DisconnectInd(u16 arg0, s32 arg1);
