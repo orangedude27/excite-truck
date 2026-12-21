@@ -615,7 +615,7 @@ typedef struct FlipBook {
 /* FlipBook::getDuration: total playback length of a FlipBook keyframe collection (0.0 plus every keyframe's duration). */ extern "C" float getFlipBookDuration(void *book) {
     /* RealName: FlipBook::getDuration -- total playback length of a FlipBook
      * keyframe collection: 0.0 plus every keyframe's duration.  Reached through
-     * FlipBookElem's vtable slot 0x10 (fn_802978A8), which passes the element's
+     * FlipBookElem's vtable slot 0x10 (getFlipBookElemDuration), which passes the element's
      * collection; evalFlipBookAtTime walks the same records to pick the pair to blend. */
     FlipBook *flipBook = (FlipBook *)book;
     float sum = kZeroTime;
