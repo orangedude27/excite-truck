@@ -793,7 +793,7 @@ void fn_80135254(void) {
 
 /* Shared AIDriver virtual slot 12 (vtable offset 0x38) default implementation: a no-op used by both
  * NullDriver (NullDriverVtable) and ParkDriver (ParkDriverVtable). */
-void fn_80135260(void) {
+void sharedDriverStub0x38(void) {
 }
 
 /* Shared AIDriver virtual slot 13 (vtable offset 0x3C) default implementation: a no-op used by both
