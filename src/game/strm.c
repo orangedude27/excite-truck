@@ -1,6 +1,6 @@
 // strm — streaming ("StrmEnd: used %d of %d entries").
 // Recovered TU window 0x802E72B8..0x802E7570 (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E7570 (+ .ctors slot 0x802ED60C) remains in
+// Static-init thunk registerStaticDtorRecord8055FFD0 (+ .ctors slot 0x802ED60C) remains in
 // auto/text_802E7570_.c pending a promotion pass.
   typedef struct {
       int startSector;
