@@ -65,8 +65,8 @@ void shutdownWheelMods(void *caller) {
 }
 /* WheelInstance deleting destructor: unregister the wheel and free the object
  * via the destructor with doDelete = 1 (see destroyWheelInstanceKeepAllocated for the keep-allocated form). */
-void destroyWheelInstanceAndFree(int wheel) {
-    destroyWheelInstance(wheel, 1);
+/* Deleting destructor for a WheelInstance: unregister it from the wheel table and free it (doDelete = 1). */ void destroyWheelInstanceAndFree(int wheelInstance) {
+    destroyWheelInstance(wheelInstance, 1);
 }
 
 int destroyWheelInstance(int, int);
