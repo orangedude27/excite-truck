@@ -2192,7 +2192,7 @@ extern "C" f32 getStrmPlayerMainOutVolume(void *player) { return *(f32 *)((u8 *)
 }
 
 /* Return the sound player's float field at offset 0x460 (the value set by SetMainSend__Q46nw4hbm3snd6detail10StrmPlayerFf). */
-extern "C" f32 getStrmPlayerMainSend(void *player) { return *(f32 *)((u8 *)player + 0x460); }
+/* nw4hbm::snd::detail::StrmPlayer vtable getter GetMainSend: returns mMainSend (+0x460). */ extern "C" f32 getStrmPlayerMainSend(void *player) { return *(f32 *)((u8 *)player + 0x460); }
 
 /* snd_StrmPlayer.cpp's assertion strings.  Each player there keeps one FX send
  * level per aux bus (nw4hbm::snd::AuxBus); the setters update the array with
