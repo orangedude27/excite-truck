@@ -255,7 +255,7 @@ void getSequenceTriggerResetsThunk(void) {
 
 /* Passes the action-sequence handle through to isActionSequencePlaying, which switches the
  * registered sequence's state to PLAYING (2). */
-void playActionSequence(int sequence) {
+/* Forward a sequence handle to isActionSequencePlaying (switches its state to PLAYING). */ void playActionSequence(int sequence) {
     isActionSequencePlaying(sequence);
 }
 
