@@ -80,7 +80,7 @@ void fn_8024DADC(void) {
 extern void *memset(void *, int, unsigned int);
 extern void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, void *arg5);
 extern void updateMenuEntrySelection(s32 arg0);
-extern s32 fn_8024EB94(void *object);
+extern s32 getMenuListEntryCount(void *object);
 extern s32 getMenuEntryAddress(void *obj, s32 index);
 extern void applyTruckSelection(void *arg0, s32 arg1, s32 arg2);
 extern s32 getSelectedTruckIndex(s32 self);
@@ -259,7 +259,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             *(s32 *)(sub + 0xdc) = arg1;
             applyTruckSelection(sub, getSelectedTruckIndex((s32)sub), 1);
             getMenuEntryAddress(sub, 0);
-            for (i = 0, off = 0; i < fn_8024EB94(sub); i++, off += 4) {
+            for (i = 0, off = 0; i < getMenuListEntryCount(sub); i++, off += 4) {
                 e = (u8 *)getMenuEntryAddress(sub, i);
                 *(s32 *)(e + 0x10) = *(s32 *)(*(u8 **)(e + 8) + off + 0x64);
             }
@@ -510,7 +510,7 @@ copy_loop:
 
 #pragma pop
 /* Return the 32-bit field at offset 0x1C of `object` (used as a count/limit in menu comparisons). */
-s32 fn_8024EB94(void *object) { return *(s32 *)((char *)object + 0x1C); }
+s32 getMenuListEntryCount(void *object) { return *(s32 *)((char *)object + 0x1C); }
 
 /* Address of the 20-byte (0x14) record at `index` in the table whose base
    pointer is stored at `obj` + 0xCC. */
