@@ -1,6 +1,6 @@
 // roadsnd — road surface sound (roadsnd.val, "roadsnd: can't find %s").
 // Recovered TU window 0x8020CA30..0x8020CF60+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_8020CF60 (+ .ctors slot 0x802ED39C) remains in
+// Static-init thunk registerStaticDtorRecord55EE60 (+ .ctors slot 0x802ED39C) remains in
 // auto/text_8020CF60_.c pending a promotion pass.
 // Roadsnd data: lbl_8033C650 is the container vtable {destroy, update};
 // lbl_8033C660 "roadsnd.val" names the parameter file, lbl_8033C66C "surftype" the
@@ -191,25 +191,17 @@ void fn_8020CD28(char *arg0)
   f32 cur;
   f32 scale;
   f32 lo;
-  v = *((int *) (ctx + 0x2410));
-  if ((v - 1) > (max - 1))
+    f32 d2;
+    f32 d3;
+    f32 d2_hi;
+    f32 d;
+  for (i = 0; i < 4; i++)
   {
-    max = v;
-  }
-  v = *((int *) (ctx + 0x2484));
-  if (v > max)
-  {
-    max = v;
-  }
-  v = *((int *) (ctx + 0x24F8));
-  if (v > max)
-  {
-    max = v;
-  }
-  v = *((int *) (ctx + 0x256C));
-  if (v > max)
-  {
-    max = v;
+    v = *((int *) (ctx + 0x2410 + i * 0x74));
+    if (v > max)
+    {
+      max = v;
+    }
   }
   e = arg0;
   hi = lbl_80563308;
@@ -223,15 +215,15 @@ void fn_8020CD28(char *arg0)
       char *obj = *((char **) (e + 0xC));
       if (obj != (1 * 0))
       {
-        f32 t;
-        f32 t2;
         f32 a;
         f32 b;
+        f32 t;
+        f32 t2;
         f32 s = *((f32 *) (e + 0x18));
         if (cur < s)
         {
           f32 base = *((f32 *) (e + 0x14));
-          f32 d = *((f32 *) (e + 0x20));
+          d = *((f32 *) (e + 0x20));
           t = (cur - base) / (s - base);
           t = (hi < t) ? (hi) : (t);
           t = (t > lo) ? (t) : (lo);
@@ -239,33 +231,32 @@ void fn_8020CD28(char *arg0)
         }
         else
         {
-          f32 base2 = *((f32 *) (e + 0x18));
-          f32 d2_hi = *((f32 *) (e + 0x24));
-          f32 d2 = *((f32 *) (e + 0x20));
-          t = (cur - base2) / ((*((f32 *) (e + 0x1C))) - base2);
+          d = *((f32 *) (e + 0x18));
+          d2_hi = *((f32 *) (e + 0x24));
+          d2 = *((f32 *) (e + 0x20));
+          t = (cur - d) / ((*((f32 *) (e + 0x1C))) - d);
           t = (hi < t) ? (hi) : (t);
           t = (t > lo) ? (t) : (lo);
           a = d2 + (t * (d2_hi - d2));
         }
         {
-          f32 d3_hi = *((f32 *) (e + 0x2C));
-          f32 d3 = *((f32 *) (e + 0x28));
-          f32 base3 = *((f32 *) (e + 0x14));
-          t2 = (cur - base3) / ((*((f32 *) (e + 0x1C))) - base3);
+          d2_hi = *((f32 *) (e + 0x2C));
+          d3 = *((f32 *) (e + 0x28));
+          t2 = (cur - (*((f32 *) (e + 0x14)))) / ((*((f32 *) (e + 0x1C))) - (*((f32 *) (e + 0x14))));
           t2 = (hi < t2) ? (hi) : (t2);
           t2 = (t2 > lo) ? (t2) : (lo);
-          b = d3 + (t2 * (d3_hi - d3));
+          b = d3 + (t2 * (d2_hi - d3));
         }
         *((char *) (obj + 0x4A)) = max * 0;
         *((char *) (obj + 0x4B)) = 1;
         *((char *) (obj + 0x49)) = 1;
         {
-          f32 x = scale * a;
+          d3 = scale * a;
           obj = *((char **) (e + 0xC));
-          if (x != (*((f32 *) (obj + 8))))
+          if (d3 != (*((f32 *) (obj + 8))))
           {
             *((char *) (obj + 0x4D)) = 1;
-            *((f32 *) (obj + 8)) = x;
+            *((f32 *) (obj + 8)) = d3;
           }
           obj = *((char **) (e + 0xC));
           if (b != (*((f32 *) (obj + 4))))
