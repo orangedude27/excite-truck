@@ -550,7 +550,7 @@ extern "C" float fn_802C9A4C(float);
 extern float lbl_80564618;
 /* No-op element callback passed to constructNewArray when fn_802988A4 builds its
    table of 0x20-byte entries; releasing an element needs no extra work. */
-extern "C" void noopNoteTrackEntryCtor(void) {
+/* Empty per-element constructor: constructNewArray calls it for each 0x20-byte note-track effect entry built by fn_802988A4, but every field of an entry is filled in per track afterwards, so there is nothing to initialize. */ extern "C" void noopNoteTrackEntryCtor(void) {
 }
 
 extern "C" void* destroyEffectSystem(void* self, int shouldDelete) {
