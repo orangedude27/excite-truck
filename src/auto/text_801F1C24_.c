@@ -1807,7 +1807,7 @@ extern unsigned char gDrawEntryPoolTag[];
 }
 
 /* No-op stub. */
-void fn_801F4374(void) {
+void noopWaterObjectVirtualStub(void) {
 
 }
 
