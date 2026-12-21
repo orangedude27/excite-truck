@@ -128,7 +128,7 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
 
 #pragma dont_inline on
 /* No-op finalizer: accepts an allocation-header pointer and intentionally does nothing (placeholder cleanup callback). */
-void noOpFinalizer1F84(int header) {}
+/* No-op finalizer: receives an allocation header (userData - 4) and does nothing. */ void noOpFinalizer1F84(int allocation) {}
 
 /* No-op finalizer: accepts an allocation-header pointer (passed on by the
  * noOpFinalizerThunk2064 release callback) and intentionally does nothing. */
