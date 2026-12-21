@@ -2245,7 +2245,7 @@ extern "C" u32 fn_802A4A18(void) { return 1; }
 // getType() implementation for the type-2 terrain item handler (vtable lbl_80349B50):
 // returns its fixed type id, 2 (one of the ids 1-6 the createTerrainTrailHandler cache keys on;
 // id 2 selects the initTrailSmokeEffectGroup handler).
-extern "C" u8 getSmokeTrailHandlerType(void) {
+/* getType() for the type-2 terrain item handler (vtable lbl_80349B50): returns fixed id 2, selecting the smoke trail effect group. */ extern "C" u8 getSmokeTrailHandlerType(void) {
     return 2;
 }
 
