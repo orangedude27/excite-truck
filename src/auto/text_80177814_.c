@@ -955,7 +955,7 @@ extern u8 lbl_804305C0[];
 }
 
 /* Empty stub. */
-void noopReservedStubB(void) {
+/* Reserved no-op stub (a bare blr) that closes the module's countdown/sound helper block, right after its twin noopStub80178C88 and before the audio replay-parameter getter __AXGetStudio_80178C90; no decompiled code references it. */ void noopReservedStubB(void) {
 
 }
 
