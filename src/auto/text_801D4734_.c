@@ -2770,8 +2770,8 @@ fail:
 /* Getter for the word at +0x8 of an Obstacle_ASE effect object: the flag/count
  * that fn_801D5AF0 tests (and clears) before freeing the child at +0x4 and that
  * clampObstacleAseFlagToReady clamps to 0/1. */
-int getObstacleAseFlag(int object) {
-    return ((int *)object)[2];
+/* Return the +0x8 flag word of an Obstacle_ASE effect object (clamped to 0/1 by clampObstacleAseFlagToReady). */ int getObstacleAseFlag(int obstacle) {
+    return ((int *)obstacle)[2];
 }
 
 /* Clamps the Obstacle_ASE object's +0x8 flag to 1 when nonzero (leaves 0 alone), then returns the object. */
