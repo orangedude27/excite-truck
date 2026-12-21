@@ -388,7 +388,7 @@ void NullMixerSetSoundMode(void) {
 #undef MIXER_SET_SOUND_MODE_NOOP_MSG
 extern void *lbl_8055B4D8;
 /* Get the configured sound mode (0/1/2, set in initSoundMixer from config). */
-int getSoundMode(void) {
+/* Get the configured sound mode (0/1/2, set in initSoundMixer from config). */ int getSoundMode(void) {
     return gSoundMode;
 }
 
