@@ -3008,8 +3008,8 @@ extern "C" void fn_8014822C(void) {
 }
 
 extern "C" s32 getInvalidMenuItemValue(void) {
-    /* Returns -1 as the invalid/no-value sentinel used by the menu-item code
-       (pairing with the default-item colour helper getDisabledMenuItemColor). */
+    /* Sentinel for "no menu item selected": returns -1 so callers can tell an
+       invalid index from a real one (companion of getDisabledMenuItemColor). */
     return -1;
 }
 
