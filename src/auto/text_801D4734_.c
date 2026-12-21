@@ -261,7 +261,7 @@ int actionSequenceHasRumble(void *);
 
 /* Passes the action-sequence handle through to isActionSequenceReady, which checks whether the
  * registered sequence is in the READY (1) state. */
-void isActionSequenceIdle(int sequence) {
+/* Forward a sequence handle to isActionSequenceReady (idle/READY-state check). */ void isActionSequenceIdle(int sequence) {
     isActionSequenceReady(sequence);
 }
 
