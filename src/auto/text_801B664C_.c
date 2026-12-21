@@ -13,7 +13,7 @@ void fn_801B6650(void) {}
  * calls it while tearing the object down, but only when the query isHybridFeatureEnabled
  * reports the feature enabled -- which it never does in this build, so this
  * no-op is dead. */
-void noopHybridTeardownHook(void) {}
+/* No-op teardown hook; called by destroyHybrid only when the hybrid feature is enabled (dead in this build). */ void noopHybridTeardownHook(void) {}
 
 /* No operation. */
 void fn_801B6658(void) {}
