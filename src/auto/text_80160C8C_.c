@@ -1341,7 +1341,7 @@ extern void *findRecordByName(s32);
 extern s32 getVehicleByNumber(s32);
 extern s32 setIdentSlotName(s32);
 extern s32 applyDriverSelection(s32, s32, s32, s32);
-extern s32 ClearAchievementBlocksThunk(void);
+extern s32 clearAchievementBlocksThunk(void);
 extern s32 setBaseEntryCount(s32);
 extern s32 resetDriverSlot(s32);
 extern s32 initLeagueEntry(s32);
@@ -1413,7 +1413,7 @@ __declspec(section ".data") extern char sPlayerColorParamName[];
     gTutorialValue = -1;
     gTutorialChallengeCount = -1;
     resetDriverSlot(0);
-    ClearAchievementBlocksThunk();
+    clearAchievementBlocksThunk();
     getTutorialLevel();
     saveGameNow();
 }

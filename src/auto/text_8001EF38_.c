@@ -218,7 +218,7 @@ void addPendingNamedValueThunk(s32 stat, const char *objectName, s32 amount) {
     addPendingNamedValue(stat, objectName, amount);
 }
 
-void ClearAchievementBlocksThunk(void) {
+void clearAchievementBlocksThunk(void) {
 #define ClearAchievementBlocks clearAchievementsBlocks
     /* Tail-call thunk: zero the active and pending achievement statistics blocks. */
     ClearAchievementBlocks();

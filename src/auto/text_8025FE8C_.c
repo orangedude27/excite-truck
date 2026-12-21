@@ -153,7 +153,7 @@ extern "C" void initLeagueEntry(s32, s32);
 extern "C" void *getEventContestEntry(s32, s32);
 extern "C" void MSingle_DoEventFromArgs(void *);
 extern "C" void resetPlayerDriver(s32);
-extern "C" void ClearAchievementBlocksThunk(void);
+extern "C" void clearAchievementBlocksThunk(void);
 extern "C" void *getPlayerSecondaryListSlot(s32);
 extern "C" void *operatorNew(s32, void *);
 extern "C" void *ArtSetGet(void *);
@@ -254,7 +254,7 @@ closeWidgets:
         MSingle_DoEventFromArgs(st);
     }
     resetPlayerDriver(0);
-    ClearAchievementBlocksThunk();
+    clearAchievementBlocksThunk();
     lbl_8055F3E4 = getPlayerSecondaryListSlot(parameter);
     sel = (char *)selectorWindowState;
     *(s32 *)(sel + 8) = 0;
