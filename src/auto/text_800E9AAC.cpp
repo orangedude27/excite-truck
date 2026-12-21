@@ -4923,7 +4923,7 @@ extern void fn_80128668(void);
 }
 
 /* Return the address of the nw4r sound library's shared dummy value. */
-extern "C" int *fn_800E9C24(void) {
+extern "C" int *getSndDummyAddress(void) {
     return &s_sndDummy;
 }
 extern const char lbl_803221A8[];

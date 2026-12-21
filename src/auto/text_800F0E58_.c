@@ -3,11 +3,11 @@
 
 #include <types.h>
 
-extern u32 sndDummyValue; /* nw4r sound library's shared dummy value (getter fn_800E9C24) */
+extern u32 sndDummyValue; /* nw4r sound library's shared dummy value (getter getSndDummyAddress) */
 extern u32 lbl_8055DE48; /* global nw4r sound-library pointer (getter fn_800F0E50) */
 
 /* Static constructor: point the global nw4r sound-library pointer (lbl_8055DE48,
-   getter fn_800F0E50) at the shared sound dummy value sndDummyValue (getter fn_800E9C24). */
+   getter fn_800F0E50) at the shared sound dummy value sndDummyValue (getter getSndDummyAddress). */
 void initSndLibraryPointer(void) {
     lbl_8055DE48 = (unsigned int)&sndDummyValue;
 }

@@ -5,7 +5,7 @@
 
 /* The nw4r sound library's shared dummy value: several sound-library pointer
  * globals default to pointing at it, so their getters never hand back NULL.
- * Its address is returned by fn_800E9C24. */
+ * Its address is returned by getSndDummyAddress. */
 #define s_sndDummy sndDummyValue
 extern u32 s_sndDummy;
 
