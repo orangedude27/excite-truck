@@ -3100,7 +3100,7 @@ done:
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-extern "C" void emptyWidgetVtableMethod2(void) {
+/* Empty no-op: second default slot of the widget-wrapper vtable, no behaviour. */ extern "C" void emptyWidgetVtableMethod2(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
