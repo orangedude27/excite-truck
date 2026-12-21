@@ -991,7 +991,9 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
   (void) r3fill;
 }
 
-// Trivial callback stub; always returns 0 (false).
+/* First of the five trivial stubs before isRacerStillRacing (paired with
+ * alwaysFalseInterfaceStub): always answers 0 (false) when run through the
+ * betamasterVTable pointer table; no code calls it by name. */
 s32 alwaysFalseInterfaceStubFirst(void) { return 0; }
 
 // Trivial callback stub; always returns 0 (false).
