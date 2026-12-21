@@ -519,7 +519,7 @@ void gxSetPerformanceMetrics(int enableMetrics) {
 
 #pragma dont_inline on
 /* Enable GX performance metrics and emit their FIFO setup commands by calling gxSetPerformanceMetrics with its enable flag set. */
-void gxEnablePerformanceMetrics(void) {
+/* Enable GX performance metrics: call gxSetPerformanceMetrics(1) to program the GP metrics and load the active BP/XF register values over the FIFO. */ void gxEnablePerformanceMetrics(void) {
     gxSetPerformanceMetrics(1);
 }
 
