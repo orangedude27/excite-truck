@@ -1452,7 +1452,7 @@ done:
 }
 #pragma pop
 /* Tail-call wrapper that forwards to handleChallengeSystemEvent. */
-s32 fn_8016212C(s32 eventId) {
+s32 challengeSystemEventAlias(s32 eventId) {
     return handleChallengeSystemEvent(eventId);
 }
 
@@ -1689,8 +1689,8 @@ extern "C" void fn_801625E0(const void *arg0) {
                 j = 0;
                 do {
                     snapPointToGround(child);
-                    j++;
                     child += 0xC;
+                    j++;
                 } while (j < 2);
             }
             *(u8 *)(obj + 0x3C) = 1;
