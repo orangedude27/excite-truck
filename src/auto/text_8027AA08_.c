@@ -11,8 +11,7 @@ int deleteObjectIfFlagged(int object, int deleteFlag) {
     return object;
 }
 
-/* Return the flag that gates the close-score notification scan in notifyClosestScoringEntries. */
-char isAlternateModeEnabled(void) {
+/* Return the alternate gameplay/display mode flag (gAlternateModeFlag): gates the close-score scan, car-marker team display, AI stage-skill scaling and driver mode setup. */ char isAlternateModeEnabled(void) {
     return gAlternateModeFlag;
 }
 
