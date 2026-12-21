@@ -2237,7 +2237,7 @@ extern "C" float getStrmPlayerSurroundPan(void *player) { return *(float *)((cha
 }
 
 /* Return this sound player's float field at +0x43C (paired with setter setStrmPlayerField1084). */
-extern "C" f32 getStrmPlayerField1084(void *player) {
+/* Returns this StrmPlayer's float field at +0x43C (byte 1084); paired with setStrmPlayerField1084. */ extern "C" f32 getStrmPlayerField1084(void *player) {
     return *(f32 *)((u8 *)player + 0x43C);
 }
 
