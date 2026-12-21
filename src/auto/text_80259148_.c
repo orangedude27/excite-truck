@@ -1229,7 +1229,7 @@ extern int copyPadStateRecord(void *, int);
 extern void fn_8001BA68();
 extern void vec3DotProduct(void);
 extern void vec3Copy(void *, void *);
-extern float fn_80144CC8(float);
+extern float squareFloat(float);
 extern float floatMax(float, float);
 extern void approachVector3(void *, float *, float *, float *, float);
 extern float floatSqrt(float);
@@ -1289,7 +1289,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
             GXInitLightAttnA_801BFEBC(stickDir,
                 *(float *)(pad + 0),
                 -floatSqrt(floatMax(sNullFloat,
-                    (sUnitFloat - fn_80144CC8(*(float *)(pad + 0))) + fn_80144CC8(*(float *)(pad + 4)))),
+                    (sUnitFloat - squareFloat(*(float *)(pad + 0))) + squareFloat(*(float *)(pad + 4)))),
                 *(float *)(pad + 4));
         }
         approachVector3((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, stickDir, farg0);

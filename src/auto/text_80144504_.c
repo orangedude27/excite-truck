@@ -77,10 +77,10 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
     f32 z = sSmoothZero;
     f32 o = sSmoothOne;
     m[0] = c;
-    m[1] = z;
     new_var2 = 3;
-    m[new_var2] = z;
+    m[1] = z;
     temp = -s;
+    m[new_var2] = z;
     m[2] = temp;
     m[5] = (m[7] = z);
     m[4] = o;
@@ -216,7 +216,7 @@ extern f32 lbl_805615C0;
 }
 #pragma pop
 /* Return the square of value. */
-f32 fn_80144CC8(f32 value) {
+f32 squareFloat(f32 value) {
     return value * value;
 }
 

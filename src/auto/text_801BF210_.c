@@ -83,8 +83,8 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void fn_801BFEB0(void);
   extern void transformPoint(float *, float *, const float *);
   extern void addVec3(float *, float *, float *);
-  extern void fn_801BFB2C(char *, float *, FV3 *);
-  extern void fn_801BF75C(float *, const float *, const float *, int);
+  extern void buildOrthonormalBasis(char *, float *, FV3 *);
+  extern void composeTransformInv(float *, const float *, const float *, int);
   extern int fn_801BF754(int);
   extern float lbl_805628C0;
   extern float lbl_805628C4;
@@ -207,7 +207,6 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     addVec3(frame.sp20, arg4, arg2);
     *((int *) (((char *) found) + 0x21C)) = 0;
     *((int *) (((char *) found) + 0x220)) = 0;
-    *((int *) (((char *) found) + 0x228)) = 0;
     *((int *) (((char *) found) + 0x224)) = 1;
     *((int *) (((char *) found) + 0x22C)) = 2;
     new_var = (char *) found;
@@ -291,8 +290,8 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       while (idx < 4);
     }
     fn_80144DC8(frame.spB0);
-    fn_801BFB2C(found, frame.spB0, (FV3 *) frame.sp80);
-    ((void (*)(float *, float *, float *)) fn_801BF75C)((float *) (((char *) found) + 0x230), frame.sp50, frame.spB0);
+    buildOrthonormalBasis(found, frame.spB0, (FV3 *) frame.sp80);
+    ((void (*)(float *, float *, float *)) composeTransformInv)((float *) (((char *) found) + 0x230), frame.sp50, frame.spB0);
     {
       int idx = 0;
       int *dstp = frame.sp38;
@@ -864,7 +863,7 @@ int fn_801C0454(void *arg0) {
     extern void fn_8017C7C8(void *, void *, void *);
     extern int queryGroundFromPoint(void *, float *, float *, void *, int);
     extern void fn_801C2694(int, void *, int *, float *, float *, void *, void *);
-    extern float fn_80144CC8(float);
+    extern float squareFloat(float);
     extern void concatTransform34(void *, void *, void *, int);
     extern void setIdentityMat3(void *);
     extern void orthonormalizeBasisInPlace(void *);
@@ -927,7 +926,7 @@ int fn_801C0454(void *arg0) {
                 vec3_sub(&frame.sp100[0], &frame.pts[*(int *)((char *)arg0 + 0x224)].x, &frame.pts[*(int *)((char *)arg0 + 0x220)].x);
                 vec3_sub(&frame.sp100[3], &frame.pts[*(int *)((char *)arg0 + 0x22C)].x, &frame.pts[*(int *)((char *)arg0 + 0x228)].x);
                 crossProduct(&frame.sp100[6], &frame.sp100[0], &frame.sp100[3]);
-                f31 = fn_80144CC8(lbl_805628FC);
+                f31 = squareFloat(lbl_805628FC);
                 if (((float (*)(void *))fn_801C0E44)(&frame.sp100[6]) > f31) {
                     orthonormalizeBasisInPlace(&frame.sp100[0]);
                 } else {
