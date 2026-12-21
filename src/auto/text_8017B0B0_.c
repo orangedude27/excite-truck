@@ -1208,7 +1208,6 @@ void initExtImpTabPool(int count) {
     if (storage != 0) freeHeapBlock((char*)storage - 0x10);
 }
 
-/* Empty stub. */
 /* Unreferenced empty stub (single blr) in the phob/physics unit, between destroyExtImpTabPool and getTransformKeyRecordSize. */ void noopStub8017D358(void) {
 
 }
