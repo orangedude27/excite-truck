@@ -217,8 +217,8 @@ extern "C" void resetFramePool(int arg0) {
 
 #pragma dont_inline on
 // Return the index preceding this replay ring's current index (+0x24), wrapping to count-1 at 0.
-int getPrevRingIndex(void *ring) {
-    return getPrevRingIndexAt(ring, *(int *)((char *)ring + 0x24));
+/* Returns the replay ring's previous frame index (current index at +0x24), wrapping 0 to count-1. */ int getPrevRingIndex(void *queueState) {
+    return getPrevRingIndexAt(queueState, *(int *)((char *)queueState + 0x24));
 }
 
 /* Advance an index by one within the ring of count entries at +0x1C, wrapping to 0. */
