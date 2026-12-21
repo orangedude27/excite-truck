@@ -67,7 +67,7 @@ __declspec(section ".data") extern u8 lbl_80430418;
 extern u32 jumptable_8033182C[];
 extern const char lbl_80331810[];
 extern char sSceneChangePending;
-extern void fn_802E4C14(s32);
+extern void notifyVmemTickStart(s32);
 extern void swapCarStatePairTmp(u32, u32);
 extern void fn_80178DD4(void);
 extern void runCatchUpFrameUpdates(void);
@@ -834,7 +834,7 @@ void applyPendingPhysicsCommand(void) {
 }
 /* Updates the physics/system state each tick: consumes a pending command (if set), dispatches the current state (sPhysicsState) to its handler(s), logs unknown states, and applies deferred flags. */
 /* One tick of the physics state machine: runs the pending car-state pair swap, dispatches the current state (sPhysicsState) to its handler, panics on an unknown state, then applies the deferred scene-change flags. */ void stepPhysicsStateMachine(void) {
-    fn_802E4C14(1);
+    notifyVmemTickStart(1);
     if (lbl_80430418 != 0) {
         u8 *pending = (u8 *)&lbl_80430418;
         swapCarStatePairTmp(*(u32 *)(pending + 4), *(u32 *)(pending + 8));
