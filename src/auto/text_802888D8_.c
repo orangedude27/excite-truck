@@ -65,7 +65,7 @@ extern float f_1_5, f_neg_0_15, lbl_805642B4, lbl_805642B8, lbl_805642CC, lbl_80
 extern float f_0_8, f_0_5, f_neg_0_5, lbl_805642B0, lbl_80564300, lbl_80564314, lbl_80564318, lbl_8056431C, lbl_80564320, lbl_80564324;
 extern void *sMiscSmokeMgr;
 extern int sRadiatorSmokeMgr;
-extern int fn_80289554(int);
+extern int resetPercussionTable(int);
 extern int resetSmokeObjects(int);
 extern int randomIntBelow(void);
 extern int getTrackCount(void);
@@ -120,9 +120,9 @@ extern void updateCarSmokeEffects(void **, int);
 
 /* Reset smoke subsystem managers: rebuild the exhaust percussion table and clear each radiator smoke object's state field. */ void resetSmokeEffectManagers(void) {
     // Reset the global smoke/effect subsystem managers: rebuild the percussion
-    // table (fn_80289554/sExhaustSmokeMgr) and clear field 0x64 of each effect-table
+    // table (resetPercussionTable/sExhaustSmokeMgr) and clear field 0x64 of each effect-table
     // entry (resetSmokeObjects/sRadiatorSmokeMgr).
-    fn_80289554(sExhaustSmokeMgr);
+    resetPercussionTable(sExhaustSmokeMgr);
     resetSmokeObjects(sRadiatorSmokeMgr);
 }
 
@@ -692,11 +692,11 @@ void createLightExhaustSmoke(void *);
 /* Construct the exhaust smoke manager: create the light and dark exhaust smoke effects and initialize the percussion/emitter table; returns the manager. */ int initExhaustSmokeMgr(int manager) {
     /* Construct the "exhaust smoke man" manager (name at lbl_80348A90+0x30).
      * createLightExhaustSmoke and createDarkExhaustSmoke create its "light exhaust" and "dark exhaust"
-     * effects, storing their handles at +0xA0/+0xA4; fn_80289554 (-> initPercussionTable)
+     * effects, storing their handles at +0xA0/+0xA4; resetPercussionTable (-> initPercussionTable)
      * clears and fills the 0xA0-byte emitter table. Returns the manager. */
     createLightExhaustSmoke((void *)manager);
     createDarkExhaustSmoke(manager);
-    fn_80289554(manager);
+    resetPercussionTable(manager);
     return manager;
 }
 
@@ -711,7 +711,7 @@ void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *self, int shouldDelete) {
     return self;
 }
 
-int fn_80289554(int table) {
+int resetPercussionTable(int table) {
     /* Reset the 0xA0-byte emitter/percussion table at `table` by forwarding to
      * the implementation in initPercussionTable. */
     return initPercussionTable(table);
