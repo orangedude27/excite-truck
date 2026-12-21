@@ -15,9 +15,10 @@ extern void addOffsetVector(void *, void *);
 extern void updateNodeTransform(int, int, int, int, int, int);
 extern void noopStub(float, float);
 
-/* No operation. */
-void vehicleWorkElemCtor(void) {
-
+/* No-op element constructor for the 256 16-byte elements of the vehicle work
+ * buffer (vehicleWorkBuf), run over the table by fn_8002F53C from
+ * initVehicleWorkPool; leaves each element untouched. */
+void vehicleWorkElemCtor(void *element) {
 }
 
 #pragma scheduling invalid_target
