@@ -7,7 +7,8 @@
 extern void fn_8000D838(void *);
 extern StaticDtorRecord sDtorRecord8055E150;
 
-/* Static constructor: register a static-destructor record for the object at sDtorRecord8055E150. */
+/* .ctors static initializer: chain this unit's static-destructor record onto the
+   global registration list, so the unit's statics are destroyed at exit. */
 void registerDtorRecord8055E150(void) {
     fn_8000D838(&sDtorRecord8055E150);
 }
