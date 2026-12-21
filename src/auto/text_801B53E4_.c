@@ -109,7 +109,7 @@ extern void fn_80128668(void *);
     plusEnd->y = 0.0f;
 }
 
-/* Return the BPX object pointer held in this ObjectLink (at +0x3C), as an s32. */
+/* Return the BPX object pointer that this ObjectLink (at +0x3C) stands for. */
 s32 getObjectFromObjectLink(void *link) {
     return (s32)((struct ObjectLink *)link)->object;
 }
