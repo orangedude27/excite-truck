@@ -1465,7 +1465,7 @@ long careerBracketReachedHandler(void *arg0) {
 }
 #pragma pop
 /* Career-path branch handler for dispatchContestEventByName: a constant "return true" predicate
-   (the challenge-path handler challengeEventPathHandler behaves the same). */
+ * (the challenge-path handler challengeEventPathHandler behaves the same). */
 long careerEventPathHandler(void) { return 1; }
 
 extern void boundedSprintf(void *, int, const char *, ...);
