@@ -200,12 +200,9 @@ extern s32 formatOptionValue();
 formatOptionValue();
 }
 
-void lookupStatTypeById(void) {
-    /* Tail-call the stat-type lookup: getStatFromIndex scans the stat-type table for
-     * the entry whose id low byte matches the incoming index and returns its code. */
-#define lookupStatType getStatFromIndex
-    lookupStatType();
-#undef lookupStatType
+/* Tail-call the stat-type lookup: getStatFromIndex scans the stat-type table for
+ * the entry whose id low byte matches the incoming index and returns its code. */ void lookupStatTypeById(void) {
+    getStatFromIndex();
 }
 
 /* Enable the statistics memory-card subsystem: mark it active, then set it up. */
