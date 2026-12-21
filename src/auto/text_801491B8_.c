@@ -1174,8 +1174,8 @@ void fn_8014AED0(void *event, f32 value) {
 }
 
 /* Returns the boolean flag at byte 5 of this object (initialized to 0 when the node is created). */
-u8 isNodeFlag5Set(void *obj) {
-    return ((u8 *)obj)[5];
+/* Return the boolean flag at byte 5 of this node (initialized to 0 when the node is created). */ u8 isNodeFlag5Set(void *node) {
+    return ((u8 *)node)[5];
 }
 
 u8 fn_8014AEE8(void *object) {
