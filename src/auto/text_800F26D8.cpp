@@ -688,7 +688,7 @@ extern "C" s32 soundArchiveReadStrmSoundInfo(void *archive) {
 }
 
 M2C_UNK ReadWaveSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive13WaveSoundInfo(s32);
-extern "C" s32 fn_800F2804(void *archive) {
+extern "C" s32 soundArchiveReadWaveSoundInfo(void *archive) {
     /* Read wave sound info from this archive's file reader. */
     return ReadWaveSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive13WaveSoundInfo(*(s32*)((u8*)archive + 4));
 }
@@ -1691,7 +1691,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
         ((DummyStrmLoadStream *)sound)->f10();
         return result;
     case 3:
-        if (((s32 (*)(void *, u32, void *))fn_800F2804)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.local.waveInfo) == 0) {
+        if (((s32 (*)(void *, u32, void *))soundArchiveReadWaveSoundInfo)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.local.waveInfo) == 0) {
             return 3;
         }
         sound = allocWaveSound((s32)sound, soundCount, loop, arg3, arg4, arg2, (u8 *)arg0 + 0x98);
