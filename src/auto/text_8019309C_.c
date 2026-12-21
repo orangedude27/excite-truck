@@ -430,7 +430,7 @@ void fn_8019386C(void *object) {
  * sub-object (+0x288) states allow it: tail-calls it with the driver untouched
  * and the "console" name as the extra tag argument. initLateralDirectionScaleChecked is defined
  * taking only the driver, so the call goes through a two-argument cast. */
-void fn_80193870(void *driver) {
+void initLateralDirectionScaleConsole(void *driver) {
     ((void (*)(void *, const char *))initLateralDirectionScaleChecked)(driver, lbl_8055A4B8);
 }
 
