@@ -670,5 +670,5 @@ void requestSpeakerRefreshSkip(void) {
 }
 
 /* Return the current screen-transition fade/progress factor, ramped by the transition update and read elsewhere (e.g. as "time") to scale fade and animation alpha. */
-f32 getScreenFadeFactor(void) { return lbl_8055EF94; }
+/* Returns the current screen-transition fade/progress factor (lbl_8055EF94), ramped by the transition update and read as "time" to scale fade/animation alpha. */ f32 getScreenFadeFactor(void) { return lbl_8055EF94; }
 
