@@ -1634,7 +1634,9 @@ extern "C" void setReplayCarType(void *self, int carType) {
 #pragma pop
 
 #pragma cplusplus off
-/* Return the byte-sized flag field at offset 0x14 of the given object. */
+/* Return the byte flag at offset 0x14 of the object.  Trivial getter with no direct C
+   callers (reached only indirectly); the object's type is unconfirmed, so the name
+   stays neutral. */
 u8 getByteFlag14(void *obj) { return *((u8 *)obj + 0x14); }
 
 #pragma cplusplus on
