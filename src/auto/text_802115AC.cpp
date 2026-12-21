@@ -3151,7 +3151,7 @@ done:
     /* Empty no-op: an unoverridden default vtable method with no behaviour. */
 }
 
-extern "C" void timedUiGroupSlot44Stub(void) {
+/* Empty default hook at vtable slot 0x44 of the UI-group timeout controller (no derived vtable overrides it). */ extern "C" void timedUiGroupSlot44Stub(void) {
     /* Empty no-op: an unoverridden default vtable method with no behaviour. */
 }
 
