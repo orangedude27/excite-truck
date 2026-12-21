@@ -1277,11 +1277,9 @@ void initOverlayConfig(void) {
     loadTipsOverlayResources();
 }
 
+/* Tear down the tips/results overlay: clear its state and free its texture and UI handles. */
 void shutdownTipsOverlay(void) {
-    #define ShutdownOverlay releaseTipsOverlayResources
-    /* Tear down the tips/results overlay: clear its state and free its texture and UI handles. */
-    ShutdownOverlay();
-    #undef ShutdownOverlay
+    releaseTipsOverlayResources();
 }
 void drawTipsLoadingText(int color) {
     /* Lazily initialize the "Tips:LOADING" text object, re-resolve it if the font set changed, then draw it. */
