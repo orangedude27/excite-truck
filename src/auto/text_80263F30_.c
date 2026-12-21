@@ -1046,9 +1046,9 @@ void initCreditsExtraDelayItem(void *obj) {
     item->field1C = value;
 }
 
-void setCreditsExtraDelay(void *arg0, float extraDelay) {
+/* ExtraDelay credits item: store the delay time into the float field at +0x18. */ void setCreditsExtraDelay(void *item, float extraDelay) {
     /* ExtraDelay credits item: store the delay time into the float field at +0x18. */
-    ((ExtraDelayItem *)arg0)->delay = extraDelay;
+    ((ExtraDelayItem *)item)->delay = extraDelay;
 }
 
 /* Save the shared credits timer into this extra-delay item's field1C, then switch the shared timer to the item's delay. */ void armExtraDelayTimer(void *item) {
