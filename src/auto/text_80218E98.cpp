@@ -1063,7 +1063,7 @@ __repair_addr = (char *)((u8*)target + 0x454);
     UIStyle_drawText(*(s32 *)((u8 *)widget + 0x250), *(s32 *)((u8 *)widget + 0x244), *(s32 *)((u8 *)widget + 0x248), text, style);
 }
 
-extern "C" s32 fn_80219658(void) { return 0; }
+extern "C" s32 widgetQueryStubReturnsZero(void) { return 0; }
 
 #pragma push
 #pragma scheduling invalid_target
