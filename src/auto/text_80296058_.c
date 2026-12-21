@@ -14,7 +14,7 @@
 
 /* No-op subsystem init hook, called during the global startup sequence
  * (resetAllEffectSystems); does nothing in this build. */
-void fn_80296060(void) {
+void noopTrackEffectsResetHook(void) {
 }
 
 /* No-op stub: subsystem hook called during the global teardown sequence; does nothing in this build. */
