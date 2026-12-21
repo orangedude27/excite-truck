@@ -3144,7 +3144,7 @@ extern "C" void timedUiGroupSlot38Stub(void) {
  * reports whether it is still running).  The two global instances registered
  * by fn_80262EF8 and initGlobalUiObjects use the derived vtables lbl_80345F70 and
  * lbl_803489C0, and neither overrides this slot, so it does nothing. */
-extern "C" void uiGroupTimeoutNoopHook(void *timer) {
+/* Empty default hook at vtable slot 0x3C of the UI-group timeout controller (no derived vtable overrides it). */ extern "C" void uiGroupTimeoutNoopHook(void *controller) {
 
 }
 
