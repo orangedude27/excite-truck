@@ -170,7 +170,7 @@ extern char s_tookMsFormat[];
  * global slot gWaveTableWorkspace that holds the buffer base (allocated by
  * allocWaveTableWorkspace), so it frees the buffer and zeroes the slot.  Called from the
  * subsystem shutdown sequence in runUIFallbackCleanup. */
-void releaseWaveTableWorkspace(void) { releaseBufferPointer(gWaveTableWorkspace); }
+/* Release the wave-table workspace buffer held in the global slot gWaveTableWorkspace. */ void releaseWaveTableWorkspace(void) { releaseBufferPointer(gWaveTableWorkspace); }
 
 /* If the object holds a buffer pointer at offset 0, free it and clear the field. */
 /* Free the buffer pointer held at offset 0 of obj (if any) and clear the field to NULL. */ void releaseBufferPointer(void *obj) {
