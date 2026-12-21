@@ -267,7 +267,7 @@ void fn_801D4900(int sequence) {
 
 /* Tail-call predicate: forwards to isActionSequenceLapGap, which tests whether the
  * registered action sequence's field at +4 equals 4. */
-int fn_801D4904(int sequence) {
+int isActionSequenceInLapGap(int sequence) {
     return isActionSequenceLapGap(sequence);
 }
 
