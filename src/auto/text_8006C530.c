@@ -127,7 +127,7 @@ extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
 extern char lbl_80316EE0[];
 extern char btmRoleSwitchEventStr[];
-extern char lbl_80315F80[];
+extern char btmReadLinkQualityLogStr[];
 extern s32 btsnd_hcic_auth_request_800858B0(u16);
 extern void btm_sec_collision_timeout(void);
 extern void rfc_send_rpn();
@@ -8754,7 +8754,7 @@ tBTM_STATUS BTM_ReadLinkQuality(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     u8 *p_dev_rec;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        bteLogMsg6(0xD0002, lbl_80315F80,
+        bteLogMsg6(0xD0002, btmReadLinkQualityLogStr,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
