@@ -643,7 +643,7 @@ int Spu_CacheVoiceObject(void) {
  * plain tail call to Spu_CacheVoiceObject, so the entry pointer still in r3 reaches
  * fn_802E5AE8 and the allocate/continue result flows back to forEachResourceEntry, which
  * stops the walk at the first entry that cannot be allocated. */
-void SpuVoiceAllocateCallback(void) {
+/* forEachResourceEntry callback used by queueSndResourceDirectory: tail-call Spu_CacheVoiceObject so the directory entry still in r3 gets a voice object. */ void SpuVoiceAllocateCallback(void) {
     Spu_CacheVoiceObject();
 }
 
