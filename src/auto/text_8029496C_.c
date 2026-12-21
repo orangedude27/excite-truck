@@ -33,7 +33,7 @@ extern int truckGlowTextureRef;
 /* Trivial constructor registered for the RotationAxis object pool (see
  * text_80294918_.c): the pooled type needs no initialization, so this does
  * nothing. */
-void noopRotationAxisPoolCtor(void) {
+/* Empty ctor for the RotationAxis object pool; pooled objects need no init. */ void noopRotationAxisPoolCtor(void) {
 
 }
 
