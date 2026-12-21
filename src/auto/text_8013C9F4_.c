@@ -37,7 +37,10 @@ s32 deleteObjectIfDeleting26(s32 object, s32 deleteFlag) {
     return object;
 }
 
-/* Default/stub method: reports zero (false / no result) for a vtable-dispatched query. */
+/* Base-class default for slot +0x0C of the sub-task manager interface, shared by
+ * the "csubtasktmgr" vtable (CSubtaskTmgrVtable): reports zero ("not over").
+ * The derived "chalsubtaskmgr" vtable (lbl_8032F760) overrides it with
+ * reportChallengeOver. */
 s32 reportChallengeOverStub(void) {
     return 0;
 }
