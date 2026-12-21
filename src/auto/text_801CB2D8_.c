@@ -1997,7 +1997,7 @@ void initStatBlockFields(s32 arg0) {
 }
 
 /* No-op stub. */
-void noopStub801CE6A0(void) {
+/* Unreferenced no-op stub in the stat-manager unit. */ void noopStub801CE6A0(void) {
 
 }
 
