@@ -983,7 +983,7 @@ extern unsigned int gGxDrawSyncCount;
     drInvalidateVertexFormatCache();
     gActiveTexRecord = texture;
     setGxRenderStateFlags((void *)(*(unsigned int *)(tex + 0xE0) | (gxRenderStateFlags & ~0x14E)));
-    setRequestedBlendMode(*(unsigned int *)(tex + 0xDC));
+    fn_802D3ECC(*(unsigned int *)(tex + 0xDC));
     gAlphaCompareRef = *(unsigned char *)(tex + 0xE4);
     if (*(int *)(tex + 0x70) != 0) GXLoadTlut(tex + 0x64, 0);
     GXLoadTexObj(tex + 0x24, 0);
