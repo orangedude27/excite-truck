@@ -1871,7 +1871,7 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
     extern void activateTrailByName(char *);
     extern void *gPendingUnlockEntry;
     extern char sBackSelectTrailFormat[];
-    extern char lbl_8034849C[];
+    extern char sUnlockTrailFormat[];
     int index;
     void *selected;
 
@@ -1889,7 +1889,7 @@ extern "C" FN81138_RET playSelectionAndUnlockTrails(void) {
         char buffer2[0x1E];
         gSelectedEntry = 0;
         ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-            buffer2, 0x1E, lbl_8034849C,
+            buffer2, 0x1E, sUnlockTrailFormat,
             Finder::getSlot(selected) + 1);
         activateTrailByName(buffer2);
     }
@@ -3242,7 +3242,7 @@ extern "C" void UIMoveGroup(int, int, int);
 extern "C" float getFrameDeltaTime(void);
 extern "C" void fn_80236958(char *);
 extern "C" void *gPendingUnlockEntry;
-extern "C" char lbl_8034849C[];
+extern "C" char sUnlockTrailFormat[];
 extern "C" float lbl_805641FC;
 extern "C" float lbl_8056420C;
 extern "C" float lbl_80564210;
@@ -3407,7 +3407,7 @@ extern "C" void fn_802849E8(void *arg0) {
         }
         if (gPendingUnlockEntry == arg0) {
             char buf[0x1e];
-            boundedSprintf(buf, 0x1e, lbl_8034849C, 1);
+            boundedSprintf(buf, 0x1e, sUnlockTrailFormat, 1);
             if (getTrailStatusByName(buf) == 2) {
                 gPendingUnlockEntry = 0;
                 fn_80236958(buf);
