@@ -866,7 +866,7 @@ int createDarkExhaustSmoke(int smokeManager) {
  * position and the spread center (scaled by 1.75 = lbl_805642FC), then forward to the
  * particle emitter fn_8028E584. The declaration/statement order below is load-bearing for
  * the byte-for-byte match (see function notes); rename locals only, never reorder.
- * Called from the drum-set hit handler updateExhaustSmokeEffects with the car's smoke effect ids. */
+ * Called from updateExhaustSmokeEffects with the car's smoke effect ids. */
 void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex) {
     extern void *GetCarSnapshot(int);
     extern int getNoteTrack(int);
