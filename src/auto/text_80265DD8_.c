@@ -2075,7 +2075,7 @@ extern void applyCameraBlendTransform(void *);
 extern void setCameraMode22Preset(void *);
 extern int getActivePhysicsCommandFlags(void);
 extern void fn_80268358(void *);
-extern void fn_80273490(int, void *);
+extern void updateCameraFromRegionGroupThunk(int, void *);
 extern void fn_80273604(void *, int);
 extern void fn_80275B9C(void *, float, float, float);
 extern void fn_80277A14(void *, int);
@@ -2257,7 +2257,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
         break;
 
       case 11:
-        fn_80273490(mode, p);
+        updateCameraFromRegionGroupThunk(mode, p);
         *flag = 1;
         break;
 
