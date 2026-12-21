@@ -376,9 +376,8 @@ void fn_80005B68(void) {
 void noopFrameEndHook(void) { return; }
 #pragma pop
 
-void noopSceneHook(void) {
-    /* Empty no-op stub: one of a run of default callback slots that do nothing. */
-}
+// Empty no-op stub called from runSceneUpdate; one of a run of default callback slots.
+void noopSceneHook(void) { return; }
 
 #pragma cplusplus on
 #pragma push
