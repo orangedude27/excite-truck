@@ -784,7 +784,7 @@ extern "C" float fn_801013D4(void* player) {
     return *(float*)((char*)wsdPlayer + 0x3C);
 }
 
-extern "C" float fn_801013E4(void* player) {
+extern "C" float getWsdPlayerField36(void* player) {
     /* Return the sound player's float parameter at +0x24 (init 1.0 in WsdPlayer::InitParam). */
     return *(float*)((char*)player + 0x24);
 }
