@@ -150,7 +150,7 @@ public:
  * pointer backed up to its enclosing structure (userData - 4).  fn_80171930 is
  * one of the same family of handlers but the game left it empty: its body is a
  * single blr. */
-void fn_80171D10(int userData) { fn_80171930(userData - 4); }
+void callEmptyHandlerCallback(int userData) { fn_80171930(userData - 4); }
 
 /* Callback wrapper: forward to firePendingTriggers with the pointer backed up to its enclosing structure (userData - 4). */
 void fn_80171D18(int userData) { firePendingTriggers(userData - 4); }
@@ -161,7 +161,7 @@ void fn_80171D20(int userData) { resetTriggerFiredFlags(userData - 4); }
 /* Callback wrapper: forward to loadTechDemoActZones with the pointer backed up to its enclosing structure (userData - 4). */
 void fn_80171D28(int userData) { loadTechDemoActZones(userData - 4); }
 
-/* Callback wrapper (like fn_80171D10 above): hand the callback's userData to
+/* Callback wrapper (like callEmptyHandlerCallback above): hand the callback's userData to
  * fn_80171CE0 backed up to its enclosing structure (userData - 4).  Like
  * fn_80171930, fn_80171CE0 is one of these handlers that the game left empty:
  * its body is a single blr, so this wrapper does nothing at runtime. */
