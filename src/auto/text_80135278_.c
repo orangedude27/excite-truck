@@ -1086,11 +1086,11 @@ typedef struct {
 #pragma cplusplus reset
 /* Scene-init wrapper: forwards to fn_801564B0, which loads the PSSystem setup data and installs
  * the global callback singleton (sSceneCallbackSingleton). Called just before AI car setup (fn_8013477C). */
-void fn_80136764(void) {
+void createSceneCallbackSingleton(void) {
     fn_801564B0();
 }
 
-/* RealName: destroySceneCallbackSingleton. Scene-teardown wrapper: forwards to deleteSceneCallbackSingleton, which destroys the global PSSystem callback singleton (sSceneCallbackSingleton) installed by the scene-init wrapper fn_80136764. */
+/* RealName: destroySceneCallbackSingleton. Scene-teardown wrapper: forwards to deleteSceneCallbackSingleton, which destroys the global PSSystem callback singleton (sSceneCallbackSingleton) installed by the scene-init wrapper createSceneCallbackSingleton. */
 void fn_80136768(void) {
     deleteSceneCallbackSingleton();
 }
