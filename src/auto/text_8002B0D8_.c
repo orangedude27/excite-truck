@@ -1567,9 +1567,8 @@ double __ieee754_tan(double x) {
 
 extern double __ieee754_acos(double);
 
-/* MSL acos() wrapper: tail-call the fdlibm arccosine kernel on x. */
+/* MSL acos() thunk: tail-call the fdlibm arccosine kernel __ieee754_acos. */
 double acosThunk(double x) {
-    /* MSL libm alias: arcosine, forwarded to the core __ieee754_acos implementation. */
     return __ieee754_acos(x);
 }
 
