@@ -605,7 +605,7 @@ void SoundTimer_SetRunning(void *timer) {
  * the voice backend (vtable lbl_8033C3F4) implements on its VoiceSnd does nothing
  * here.  Each stub below is marked with its vtable slot and the voice backend's
  * method for that slot. */
-void nullSoundSetRateStub(void) { /* +0x30 set rate    (voice: voiceSndSetRate, VoiceSnd+0x24) */
+/* Null Sound's slot +0x30 set-rate method (voice backend voiceSndSetRate): a null sound has no rate, so it does nothing. */ void nullSoundSetRateStub(void) { /* +0x30 set rate    (voice: voiceSndSetRate, VoiceSnd+0x24) */
 
 }
 
