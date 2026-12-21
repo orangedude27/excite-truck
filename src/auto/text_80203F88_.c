@@ -74,7 +74,7 @@ void fn_80204008(void) {
  * (fn_801FA7F4), so only the stage load -- initObjectResources -> createDynoObjectsFromList(list, 3)
  * over a resource's "objects" child -> createDynoObject -> fn_801F973C -- reaches
  * this hook, where the per-type extra setup would happen. */
-void noopStageObjectLoadHook(void *typeDef, void *params) {
+/* Stage-load half of the dynamic-object spawner (fn_801F973C forwards here with bit 0 of flags set); empty in this build. */ void noopStageObjectLoadHook(void *typeDef, void *params) {
 
 }
 
