@@ -3016,7 +3016,7 @@ extern "C" s32 vfOpenFile(void) {
 }
 
 /* Tail-call thunk: forwards to vfFread with no arguments. */
-extern "C" void vfFreadThunk(void) {
+/* Tail-call thunk: forward the caller's arguments and return value to vfFread. */ extern "C" void vfFreadThunk(void) {
     vfFread();
 }
 
