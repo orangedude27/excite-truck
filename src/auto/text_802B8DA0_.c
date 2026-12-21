@@ -83,7 +83,7 @@ typedef struct RoadObject {
 #define Mem_freeObject      fn_80128668
 #define Mem_freeArray       freeNewArrayBlock
 extern int lbl_802FAB40[];
-extern void getRoadOpacityTexHandle(void), getSwlMapTextureSlot(void), DrawList_ResetAndBeginMode2(void), DrawList_RestoreNormalMode(void), cpulightResetGxCacheThunk(void), cpulightInvalidatePositionArrayThunk(void), cpulightResetGxCacheTexThunk(void), fn_802DC27C(void);
+extern void getRoadOpacityTexHandle(void), getSwlMapTextureSlot(void), DrawList_ResetAndBeginMode2(void), DrawList_RestoreNormalMode(void), cpulightResetGxCacheThunk(void), cpulightInvalidatePositionArrayThunk(void), cpulightResetGxCacheTexThunk(void), cpulightInvalidatePositionArrayThunk2(void);
 extern void bindTextureSlotToUnit(int,int), gxLoadTexMtx(int,void*,...);
 extern void drawCpuLightIndexedMode0(int,int,void*,int), drawCpuLightIndexedMode1(int,int,void*,int);
 int isResourceRegistered(void);
@@ -1909,7 +1909,7 @@ unsigned int fn_802BB0FC(int a, int b)
 
         bindTextureSlotToUnit(-1, 1);
         bindTextureSlotToUnit(-1, 2);
-        fn_802DC27C();
+        cpulightInvalidatePositionArrayThunk2();
         DrawList_RestoreNormalMode();
         break;
       }
@@ -2044,7 +2044,7 @@ volatile unsigned short fn_802BB3B8(unsigned int a, int b)
 
         bindTextureSlotToUnit(-1, 1);
         bindTextureSlotToUnit(-1, 2);
-        fn_802DC27C();
+        cpulightInvalidatePositionArrayThunk2();
         DrawList_RestoreNormalMode();
         break;
       }

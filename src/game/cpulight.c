@@ -582,7 +582,7 @@ void drawCpuLightIndexedMode0(int positionArray, int vertexCount, unsigned short
 void cpulightResetGxCacheTexThunk(void) { cpulightResetGxCache(); }
 
 /* Forwarder: invalidates the cached GX position array/vertex count so the next setup reconfigures it (same as cpulightInvalidatePositionArrayThunk). */
-void fn_802DC27C(void) { CpuLight_InvalidatePositionArray(); }
+void cpulightInvalidatePositionArrayThunk2(void) { CpuLight_InvalidatePositionArray(); }
 
 #pragma push
 #pragma use_lmw_stmw off
