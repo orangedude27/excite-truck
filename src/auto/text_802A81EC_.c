@@ -339,7 +339,7 @@ void fn_802A86A4(void)
 }
 
 /* Return the element count (field at +4) of the array descriptor whose base pointer is at arrayDesc. */
-s32 getRecordArrayCount(void* arrayDesc) {
+/* Return the element count (field at +4) of the array descriptor whose base pointer is at arrayDesc. */ s32 getRecordArrayCount(void* arrayDesc) {
     return ((s32*)arrayDesc)[1];
 }
 
