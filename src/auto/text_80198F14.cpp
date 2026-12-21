@@ -6583,7 +6583,7 @@ extern "C" s32 getNotifyListener(void* object) {
 }
 
 /* Return the address of the sub-object embedded at +0x28 of the given object. */
-extern "C" s32 fn_801A517C(s32 object) {
+extern "C" s32 getSubObjectAt28(s32 object) {
     return object + 0x28;
 }
 
