@@ -67,7 +67,7 @@ extern void noopHookReturnZero(void);
 #pragma push
 #pragma use_lmw_stmw off
 /* No-op hook wrapper: forwards to the stub noopHookReturnZero (which just returns 0); emitted as a tail call. */
-void fn_8024DAD8(void) {
+void noopHookReturnZeroThunk(void) {
     noopHookReturnZero();
 }
 
