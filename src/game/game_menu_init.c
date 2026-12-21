@@ -74,7 +74,7 @@ extern void memCardPreReadHook(void);
 extern void nandSaveNoopHook(void*);
 extern void ignoreMenuHandlerRegistrationNoop(void*);
 extern void fn_802E9874(void*);
-extern void fn_802E9878(void*);
+extern void ignoreNandSaveCallbackNoop(void*);
 extern void fn_802E987C(void*);
 extern void fn_802E9880(void*);
 extern void fn_802E9884(void*);
@@ -344,7 +344,7 @@ extern int fn_80028F94(char*, const char*, int);
     nandSaveNoopHook((void*)startMemoryUiFlow);
     ignoreMenuHandlerRegistrationNoop((void*)startTimedAction);
     fn_802E9874((void*)fn_8023F0E8);
-    fn_802E9878((void*)fn_8023F4B8);
+    ignoreNandSaveCallbackNoop((void*)fn_8023F4B8);
     fn_802E987C((void*)fn_8023F694);
     fn_802E9884((void*)fn_8023EEF8);
     fn_802E9880((void*)fn_8023F2C4);
@@ -402,7 +402,7 @@ void ShutdownGameMenuSubsystems(void) {
        these are empty no-ops in this build. */
     fn_802E9880(0);
     fn_802E9884(0);
-    fn_802E9878(0);
+    ignoreNandSaveCallbackNoop(0);
     fn_802E9874(0);
     nandSaveNoopHook(0);
     shutdownUiCompletely();
