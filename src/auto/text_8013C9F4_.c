@@ -66,7 +66,7 @@ s32 getChallengeSlotValueStub(void) {
 /* Base-class default for slot +0x18 of the sub-task manager interface, shared by
  * the "csubtasktmgr" vtable (CSubtaskTmgrVtable) and the "chalsubtaskmgr" vtable
  * (lbl_8032F760): a notification neither manager shipped in this game acts on. */
-void subtaskManagerSlot18Stub(void) {
+/* Empty base-class default for slot +0x18 of the sub-task manager interface, shared by the csubtasktmgr and chalsubtaskmgr vtables. */ void subtaskManagerSlot18Stub(void) {
 
 }
 
