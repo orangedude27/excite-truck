@@ -20,7 +20,7 @@ extern void fn_8000D838(void *);
 /* __construct_array, the runtime's C++ array constructor (src/runtime/array.s):
  * calls ctor(element, 1) on each of `count` objects of `size` bytes. */
 extern void fn_8002F53C(void *, void *, int, int, int);
-extern void fn_8029496C(void);   /* the trivial RotationAxis constructor */
+extern void noopRotationAxisPoolCtor(void);   /* the trivial RotationAxis constructor */
 extern unsigned char lbl_8055F760; /* this module's static record */
 extern RotationAxis rotationAxisTable[ROTATION_AXIS_COUNT]; /* the rotation table */
 extern unsigned char gChunkCache[]; /* the chunk cache; entries in use at +0x180 */
@@ -32,7 +32,7 @@ extern unsigned char gChunkCache[]; /* the chunk cache; entries in use at +0x180
  * cache's entry count. */
 /* Static initializer of the chunk-system module: register its static record, construct the six RotationAxis rows and clear the chunk cache's entry count. */ void initChunkStatics(void) {
     fn_8000D838(&lbl_8055F760);
-    fn_8002F53C(rotationAxisTable, fn_8029496C, 0, sizeof(RotationAxis), ROTATION_AXIS_COUNT);
+    fn_8002F53C(rotationAxisTable, noopRotationAxisPoolCtor, 0, sizeof(RotationAxis), ROTATION_AXIS_COUNT);
     *(s32 *)(gChunkCache + 0x180) = 0;
 }
 

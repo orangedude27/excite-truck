@@ -33,7 +33,7 @@ extern int truckGlowTextureRef;
 /* Trivial constructor registered for the RotationAxis object pool (see
  * text_80294918_.c): the pooled type needs no initialization, so this does
  * nothing. */
-void fn_8029496C(void) {
+void noopRotationAxisPoolCtor(void) {
 
 }
 
@@ -41,34 +41,21 @@ void fn_8029496C(void) {
 #pragma processor 750
 #pragma scheduling 603
 #pragma use_lmw_stmw off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_80294970(void)
 {
-  struct TexNames
-  {
-    char lights[12];
-    char glow[12];
-    char leftHead[16];
-    char rightHead[16];
-    char leftTail[16];
-    char rightTail[16];
-    char acc[16];
-  };
   extern char truckLightQueue[];
-  extern char lbl_803492D0[];
   extern int truckGlowTextureRef;
   extern int truckLightsTextureRef;
-  extern float lbl_80564518;
-  extern float lbl_8056451C;
-  extern float lbl_80564520;
-  extern float lbl_80564524;
-  extern float lbl_80564528;
   extern int getTrackCount(void);
   extern int getNoteTrack(int);
   extern int RegisterTextureByName(void *, int);
   extern void *getWeatherState(void);
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void fn_80295CC4(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
-  struct TexNames *base = (struct TexNames *)lbl_803492D0;
+  extern float lbl_80564524;
   char *obj = truckLightQueue;
   int i;
 
@@ -78,14 +65,14 @@ void fn_80294970(void)
     obj += 0x184;
   }
 
-  truckLightsTextureRef = RegisterTextureByName(base->lights, 0);
-  truckGlowTextureRef = RegisterTextureByName(base->glow, 0);
+  truckLightsTextureRef = RegisterTextureByName("lights.tex", 0);
+  truckGlowTextureRef = RegisterTextureByName("glowz.tex", 0);
   if ((*((unsigned char *)getWeatherState() + 4) != 0) || (*((int *)getWeatherState()) == 1))
   {
     int i_a1;
     int truck_id;
     char *truck = truckLightQueue;
-    const char *accFmt = base->acc;
+    const char *accFmt;
     for (i_a1 = 0; i_a1 < getTrackCount(); i_a1++)
     {
       char name[64];
@@ -117,10 +104,11 @@ void fn_80294970(void)
       p_acc.z = 1.0f;
 
       truck_id = getNoteTrack(i_a1);
-      fn_80295CC4(truck, truck_id, base->leftHead, c_head, 0, p_head, 0.35f);
-      fn_80295CC4(truck, truck_id, base->rightHead, c_head, 0, p_head, 0.35f);
-      fn_80295CC4(truck, truck_id, base->leftTail, c_tail, 0, p_tail, 0.15f);
-      fn_80295CC4(truck, truck_id, base->rightTail, c_tail, 0, p_tail, 0.15f);
+      fn_80295CC4(truck, truck_id, "left headlight", c_head, 0, p_head, 0.35f);
+      fn_80295CC4(truck, truck_id, "right headlight", c_head, 0, p_head, 0.35f);
+      fn_80295CC4(truck, truck_id, "left taillight", c_tail, 0, p_tail, 0.15f);
+      fn_80295CC4(truck, truck_id, "right taillight", c_tail, 0, p_tail, 0.15f);
+      accFmt = "acc light %d";
       for (j = 0; j < 8; j++)
       {
         boundedSprintf(name, 0x40, accFmt, j + 1);
@@ -232,9 +220,9 @@ void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg
     t11_2 = t4_2 + (t11 * farg0);
   }
   t29 = t7 * farg1;
-  f0 = -farg1;
   t8 = t5 * farg1;
   t2 = t6 * farg1;
+  f0 = -farg1;
   t7_2 = t7 * f0;
   t5_2 = t5 * f0;
   s00 = t27 + t29;
