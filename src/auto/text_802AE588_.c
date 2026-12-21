@@ -44,7 +44,7 @@ extern int operatorNewArray(int, void *);
 extern double mslSqrt(float, float, float);
 extern void *gWaterLayerMode;
 extern void fn_80128668(void*);
-extern char lbl_8055F981;
+extern char sCrystalMode;
 extern int lbl_8055F97C;
 extern const float gridCellSize;
 extern float f32Half;
@@ -277,7 +277,7 @@ void initObjectGridPool(void);
  * grid pyramid's per-level offsets and allocates its buffer (allocWaveTableWorkspace),
  * starts the subsystems, then takes the "water_layer" handle from the game
  * config (gWaterLayerMode, -1 when there is none) and the "crystal_mode" flag
- * (lbl_8055F981).  Last it lays out lbl_804BE090[1..7]: the running sum of the
+ * (sCrystalMode).  Last it lays out lbl_804BE090[1..7]: the running sum of the
  * eight tile footings below, i.e. where each level starts in the tile list.
  * The lbl_80564B40..f32Half globals are the .sdata2 copies of the
  * literals 10, 2, 4, 8, 16, 32, 3, 64, 128, 256, sqrt(2) and 0.5;
@@ -308,7 +308,7 @@ void initObjectGridPool(void);
     }
     {
         ETConfigAccess *config = (ETConfigAccess *)fn_802B59CC();
-        lbl_8055F981 = config->status(lbl_8034A038, 0); /* "crystal_mode" */
+        sCrystalMode = config->status(lbl_8034A038, 0); /* "crystal_mode" */
     }
     footing[0] = lbl_80564B40 * (lbl_80564B44 * gridCellSize);
     start = footing[0];
@@ -1580,7 +1580,7 @@ extern "C" s32 fn_802B04D4(void *arg0) {
     s16 intX;
     s16 intZ;
 
-    if ((u8)lbl_8055F981 != 0) {
+    if ((u8)sCrystalMode != 0) {
         return queryGroundHeight(*(f32 *)arg0, *(f32 *)((char *)arg0 + 8)) < lbl_80564BB0;
     }
     mode = (s32)gWaterLayerMode;
@@ -1626,10 +1626,10 @@ void fn_802B05D8(void) { fn_802C10C8(); }
     return s_softWaterMapPresent;
 }
 
-extern char lbl_8055F981;
-/* Returns lbl_8055F981, the "crystal_mode" flag read from the game config at
+extern char sCrystalMode;
+/* Returns sCrystalMode, the "crystal_mode" flag read from the game config at
  * startup: nonzero when crystal mode is enabled. */
 char fn_802B05EC(void) {
-    return lbl_8055F981;
+    return sCrystalMode;
 }
 
