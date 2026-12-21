@@ -1364,7 +1364,7 @@ void fn_8026DAA8(void *arg0) {
     *(u32 *)((u8 *)lbl_8049A1C0 + 0x2C) = *(u32 *)((u8 *)self + 0x84);
 }
 /* Get the current camera-mode selector (gCameraMode), which the camera update switches on. */
-void* getActiveCameraMode(void) {
+/* Returns the current camera-mode selector (gCameraMode) that the camera update switches on. */ void* getActiveCameraMode(void) {
     return gCameraMode;
 }
 
