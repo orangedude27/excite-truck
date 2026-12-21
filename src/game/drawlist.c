@@ -122,7 +122,7 @@ extern float gViewBackupState[3];
 extern unsigned char gDrawListActive;
 extern int addMeshVertex(void);
 extern int beginMeshPass(void);
-extern void drawFifoTriangles();
+extern void drawFifoTriangles(void *, int, unsigned short *, int);
 
 extern int lbl_8055FC70;
 
