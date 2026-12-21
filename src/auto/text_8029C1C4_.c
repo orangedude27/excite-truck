@@ -1939,8 +1939,8 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 }
 
 /* No-op nw4r::ef::Effect virtual cleanup hook: invoked from the Effect
- * destructor (fn_8029C3F0) after restoring the vtable; this build leaves it empty. */
-void noopEffectCleanupHook(void *effect) {
+ * destructor (__dt__Q34nw4r2ef6EffectFv_8029C3F0) after restoring the vtable; this build leaves it empty. */
+/* Empty nw4r::ef::Effect virtual cleanup hook invoked from the Effect destructor after restoring the vtable; does nothing in this build. */ void noopEffectCleanupHook(void *effect) {
 }
 
 /* Empty nw4r::ef::Effect virtual hook; reached through the fn_8029EF40 wrapper
