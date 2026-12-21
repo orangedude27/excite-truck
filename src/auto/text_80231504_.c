@@ -45,7 +45,7 @@ extern u8 lbl_8055F074;
 extern f32 lbl_80563690;
 extern void renderGlyphQuad(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4);
 extern void drawTextPlain(char *, void *, f32, f32, f32, f32, f32, f32, f32);
-extern u8 lbl_8055F064;
+extern u8 gTextQueueEnabled;
 extern u8 *gTexBlockCache;
 extern s32 gPictureDrawQueue[];
 extern s32 getCurrentUIContext(void);
@@ -1788,7 +1788,7 @@ extern u32 strlen(const char *);
 
 void setTextQueueEnabled(u8 value) {
     /* Set a byte of the text/font system's global state (gActiveFont + 0xC). */
-    lbl_8055F064 = value;
+    gTextQueueEnabled = value;
 }
 
 extern s32 deriveOutlineTextColor(s32);
