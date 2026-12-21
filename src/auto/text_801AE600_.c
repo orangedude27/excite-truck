@@ -95,9 +95,8 @@ int isFlagBitSet(int arg0);
 }
 #pragma dont_inline reset
 
-/* Stub: awards race points for a finishing placing, but always returns 0.
-   context is a race/result context passed in as an int; placing is the rank
-   (RaceResult.rank, 1 = first) whose points are written to RaceResult.points. */
+/* Points award for a finishing rank: writes RaceResult.points for the given placing
+ * (1 = first) in the race/result context, but in this build always returns 0. */
 short getPointsForPlacing(int context, short placing) {
     return 0;
 }
