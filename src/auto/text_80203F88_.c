@@ -101,7 +101,7 @@ void shutdownTerrainSolids(void) {
 
 }
 
-int isGameActive(void) {
+/* Virtual stub that always reports the game loop inactive (0), so callers like runGameLoop and MSingle_DoEvent never see it stop their loops. */ int isGameActive(void) {
     /* One of this unit's run of trivial virtual-method stubs: it answers 0/false
      * and callers use it as an "active/running" flag that never actually stops
      * the loop (e.g. the main-loop checks in text_8023B764_/text_8000AC98_). */
