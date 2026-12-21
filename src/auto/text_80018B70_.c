@@ -403,7 +403,7 @@ static inline s32 fn_80019098_find_inl(const char *name) {
 }
 #pragma pop
 
-s32 fn_8001EFC0(s32, s32);
+s32 getAchievementStatTotalThunk(s32, s32);
 static inline s32 fn_80019144_find_inl(const char *name) {
     s32 offset;
     s32 i;
@@ -426,8 +426,8 @@ extern "C" s32 isUnlockableWithinLimits(s32 arg0) {
     char *entry = fn_80019144_entry_inl((const char *)arg0);
     if (entry) {
         if ((u8)gResetRequested != 0) return 1;
-        bool lower = *(s32 *)entry <= fn_8001EFC0(0, arg0);
-        bool upper = *(s32 *)(entry + 4) <= fn_8001EFC0(1, arg0);
+        bool lower = *(s32 *)entry <= getAchievementStatTotalThunk(0, arg0);
+        bool upper = *(s32 *)(entry + 4) <= getAchievementStatTotalThunk(1, arg0);
         return (lower || upper);
     }
     return 0;
@@ -465,7 +465,7 @@ static inline s32 fn_80019258_find_inl(const char *name) {
     return 0;
 }
 #pragma pop
-extern s32 fn_8001EFC0(s32, s32);
+extern s32 getAchievementStatTotalThunk(s32, s32);
 extern void *sUnlockableItemNames;
 __declspec(section ".data") extern void *sUnlockableLimits;
 static inline s32 fn_8001931C_find_inl(char *base, const char *name) {
@@ -488,8 +488,8 @@ extern "C" void fn_8001931C(s32 name) {
     strings = (char *)&sUnlockableItemNames;
     p = fn_80019144_entry_inl((const char *)name);
     if (p != 0) {
-        bool inRange = *(s32 *)p <= fn_8001EFC0(0, name);
-        bool pastEnd = fn_8001EFC0(1, name) >= *(s32 *)(p + 4);
+        bool inRange = *(s32 *)p <= getAchievementStatTotalThunk(0, name);
+        bool pastEnd = getAchievementStatTotalThunk(1, name) >= *(s32 *)(p + 4);
         if (pastEnd) {
             getLocalizedText(strings + 0x94);
             return;

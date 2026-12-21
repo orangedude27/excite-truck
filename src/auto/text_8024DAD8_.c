@@ -59,7 +59,7 @@ extern s32 gCarIconManagerRefCount;
 extern unsigned int gMenuScreen;
 extern void *findCarStatsRecord(void *, void *);
 extern s32 getUnlockableLimits(void *, s32 *, s32 *);
-extern void *fn_8001EFC0(s32, void *);
+extern void *getAchievementStatTotalThunk(s32, void *);
 extern void writeTextNumber(void *, s32, void *);
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void setMenuIconSelectionValue(void *, s32);
@@ -776,11 +776,11 @@ copy_loop_c_end: ;
     }
     // "value/record" once records exist for the entry, plain "value" otherwise
     if ((*(EntryList **)(base + 0xD0))->isExtreme(index) == 0 && record0 >= 0 && record1 >= 0) {
-        boundedSprintf(base + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, base + 0x60), record0);
-        boundedSprintf(base + 0x50, 0x10, &lbl_8055C0C0, fn_8001EFC0(1, base + 0x60), record1);
+        boundedSprintf(base + 0x3C, 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(0, base + 0x60), record0);
+        boundedSprintf(base + 0x50, 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(1, base + 0x60), record1);
     } else {
-        writeTextNumber(base + 0x3C, 0x10, fn_8001EFC0(0, base + 0x60));
-        writeTextNumber(base + 0x50, 0x10, fn_8001EFC0(1, base + 0x60));
+        writeTextNumber(base + 0x3C, 0x10, getAchievementStatTotalThunk(0, base + 0x60));
+        writeTextNumber(base + 0x50, 0x10, getAchievementStatTotalThunk(1, base + 0x60));
     }
     secondary = (u8 *)findRecordByName((s32)(base + 0x60), 0);
     lookup = findRecordByName((s32)(base + 0x60), 0);
@@ -833,7 +833,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     extern void *getVehicleByNumber(void *);
     extern void *findCarStatsRecord(void *, void *);
     extern s32 getUnlockableLimits(void *, s32 *, s32 *);
-    extern void *fn_8001EFC0(s32, void *);
+    extern void *getAchievementStatTotalThunk(s32, void *);
     extern void *operatorNew(unsigned int, void *);
     extern void *operatorNewArray(s32, void *);
     extern void writeTextNumber(void *, s32, void *);
@@ -1082,11 +1082,11 @@ loop_76:
     if (getUnlockableLimits(temp_r14, &sp8, &spC) == 0) { spC = -1; sp8 = -1; }
     temp_r3_24 = M2C_FIELD(this_obj, void **, 0xD0);
     if ((((s32 (*)(void *, s32))temp_r3_24[9])(temp_r3_24, var_r23_2) == 0) && (sp8 >= 0) && (spC >= 0)) {
-        boundedSprintf((u8 *)this_obj + 0x3C, 0x10, &lbl_8055C0C0, fn_8001EFC0(0, (u8 *)this_obj + 0x60), sp8);
-        boundedSprintf((u8 *)this_obj + 0x50, 0x10, &lbl_8055C0C0, fn_8001EFC0(1, (u8 *)this_obj + 0x60), spC);
+        boundedSprintf((u8 *)this_obj + 0x3C, 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(0, (u8 *)this_obj + 0x60), sp8);
+        boundedSprintf((u8 *)this_obj + 0x50, 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(1, (u8 *)this_obj + 0x60), spC);
     } else {
-        writeTextNumber((u8 *)this_obj + 0x3C, 0x10, fn_8001EFC0(0, (u8 *)this_obj + 0x60));
-        writeTextNumber((u8 *)this_obj + 0x50, 0x10, fn_8001EFC0(1, (u8 *)this_obj + 0x60));
+        writeTextNumber((u8 *)this_obj + 0x3C, 0x10, getAchievementStatTotalThunk(0, (u8 *)this_obj + 0x60));
+        writeTextNumber((u8 *)this_obj + 0x50, 0x10, getAchievementStatTotalThunk(1, (u8 *)this_obj + 0x60));
     }
     temp_r14_2 = (void *)findRecordByName((s32)((u8 *)this_obj + 0x60), 0);
     findRecordByName((s32)((u8 *)this_obj + 0x60), 0);
@@ -1650,11 +1650,11 @@ copy_c125_continue: ;
             }
             temp_r3_12 = M2C_FIELD(arg0, void **, 0xD0);
             if ((((Selector*)temp_r3_12)->get3(temp_r27) == 0) && (sp18 >= 0) && (sp1C >= 0)) {
-                boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp18);
-                boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), sp1C);
+                boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(0, ((u8*)arg0 + 0x60)), sp18);
+                boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(1, ((u8*)arg0 + 0x60)), sp1C);
             } else {
-                writeTextNumber(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
-                writeTextNumber(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
+                writeTextNumber(((u8*)arg0 + 0x3C), 0x10, getAchievementStatTotalThunk(0, ((u8*)arg0 + 0x60)));
+                writeTextNumber(((u8*)arg0 + 0x50), 0x10, getAchievementStatTotalThunk(1, ((u8*)arg0 + 0x60)));
             }
             temp_r21_2 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             temp_r3_end = findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
@@ -1815,11 +1815,11 @@ copy_c127_continue: ;
             }
             temp_r3_24 = M2C_FIELD(arg0, void **, 0xD0);
             if ((((Selector*)temp_r3_24)->get3(temp_r27_2) == 0) && (sp10 >= 0) && (sp14 >= 0)) {
-                boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp10);
-                boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), sp14);
+                boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(0, ((u8*)arg0 + 0x60)), sp10);
+                boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(1, ((u8*)arg0 + 0x60)), sp14);
             } else {
-                writeTextNumber(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
-                writeTextNumber(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
+                writeTextNumber(((u8*)arg0 + 0x3C), 0x10, getAchievementStatTotalThunk(0, ((u8*)arg0 + 0x60)));
+                writeTextNumber(((u8*)arg0 + 0x50), 0x10, getAchievementStatTotalThunk(1, ((u8*)arg0 + 0x60)));
             }
             temp_r21_3 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
             temp_r3_end = findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
@@ -1987,11 +1987,11 @@ copy_c128_continue: ;
                 }
                 temp_r3_37 = M2C_FIELD(arg0, void **, 0xD0);
                 if ((((Selector*)temp_r3_37)->get3(temp_r27_3) == 0) && (sp8 >= 0) && (spC >= 0)) {
-                    boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, fn_8001EFC0(0, ((u8*)arg0 + 0x60)), sp8);
-                    boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, fn_8001EFC0(1, ((u8*)arg0 + 0x60)), spC);
+                    boundedSprintf(((u8*)arg0 + 0x3C), 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(0, ((u8*)arg0 + 0x60)), sp8);
+                    boundedSprintf(((u8*)arg0 + 0x50), 0x10, &lbl_8055C0C0, getAchievementStatTotalThunk(1, ((u8*)arg0 + 0x60)), spC);
                 } else {
-                    writeTextNumber(((u8*)arg0 + 0x3C), 0x10, fn_8001EFC0(0, ((u8*)arg0 + 0x60)));
-                    writeTextNumber(((u8*)arg0 + 0x50), 0x10, fn_8001EFC0(1, ((u8*)arg0 + 0x60)));
+                    writeTextNumber(((u8*)arg0 + 0x3C), 0x10, getAchievementStatTotalThunk(0, ((u8*)arg0 + 0x60)));
+                    writeTextNumber(((u8*)arg0 + 0x50), 0x10, getAchievementStatTotalThunk(1, ((u8*)arg0 + 0x60)));
                 }
                 temp_r22_2 = (u8*)findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
                 findRecordByName((s32)(((u8*)arg0 + 0x60)), 0);
