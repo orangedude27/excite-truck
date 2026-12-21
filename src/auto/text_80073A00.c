@@ -1889,7 +1889,7 @@ extern u8 *lbl_80559010;
     ((void (**)(int, int)) (btaDmControlBlock + 0x50))[0](1, 0);
 }
 
-void hciResetCback(void) {
+/* No-op completion callback for BTM_SendHciReset issued by bta_dm_send_hci_reset. */ void hciResetCback(void) {
     /* No-op completion callback for BTM_SendHciReset, used by bta_dm_send_hci_reset when it issues an HCI reset. */
 }
 
