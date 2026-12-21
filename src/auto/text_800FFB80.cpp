@@ -203,9 +203,8 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9WaveSoundFi_800FFD24(voi
     return *(int *)((char *)waveSound + 0x1AC) != 0;
 }
 
-/* Detach this wave sound from its SoundHandle: pass the handle stored at
- * +0x1AC to SoundHandle::DetachSound (detachWsdPlayerHandle), which clears the handle
- * and the sound's back-reference to it. */
+/* Detaches this wave sound from its SoundHandle: passes the handle stored at +0x1AC to
+ * SoundHandle::DetachSound (detachWsdPlayerHandle), which clears the handle and the sound's back-reference. */
 extern "C" void waveSoundDetachHandle(void *sound) {
     detachWsdPlayerHandle(*(int *)((char *)sound + 0x1AC));
 }
