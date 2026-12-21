@@ -4896,7 +4896,7 @@ extern "C" void setSoundFloat94(void *sound, float value) {
 
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
 /* Detach the general SoundHandle (mGeneralHandle, +0x08) from this BasicSound. */
-extern "C" void detachGeneralSoundHandle(void *sound) {
+/* Detach the general SoundHandle (mGeneralHandle, +0x08) from this BasicSound. */ extern "C" void detachGeneralSoundHandle(void *sound) {
     DetachSound__Q34nw4r3snd11SoundHandleFv(*(void **)((char *)sound + 8));
 }
 
