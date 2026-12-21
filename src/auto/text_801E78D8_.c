@@ -168,7 +168,7 @@ void resetSoundGroupCount(void) {
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
     updateProgressMessage("Textures", lbl_80562DA8); initSceneMaterialsThunk(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); dropProgressMessage("-WorldBeginCommon", 1);
-    noopSceneLifecycleCallback(); initSplitScreenViewRegions(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
+    noopSceneLifecycleCallback(); initSplitScreenViewRegions(1); MRModel_SetMode(0); noopTerrainResetHook(); PumpSystemTasks();
     Abend_Log("WorldBeginCommon: %d msec", KERNEL_GetTimeMs() - startTime);
     HomeMenu_setMode(1); PumpSystemTasks();
 }
