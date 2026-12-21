@@ -670,10 +670,9 @@ void *createActiveParkDriver(void) {
     return parkDriver;
 }
 
-void* getAiCarCount(void) {
-    /* Return the number of AI cars in the fn_8013477C table (global AI_CAR_COUNT
-     * / aiCarCount), kept in sync as cars are added. */
-    return aiCarCount;
+s32 getAiCarCount(void) {
+    /* Number of AI cars currently in the AI list (aiCarCount), kept in sync as cars are added. */
+    return (s32)aiCarCount;
 }
 
 /* Free ptr via operator delete (fn_80128668, mode-3 pool) when it is non-null and count is positive; return ptr unchanged. */
