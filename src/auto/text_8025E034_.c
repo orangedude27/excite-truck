@@ -1011,9 +1011,9 @@ extern "C" void populateTimesScreen(void *arg0)
         }
     }
 }
-void setTimesRowCarIconManager(void* seqObj, int heap) {
+/* Stores the car-icon manager handle (acquireCarIconManager) in a times-screen row object's +0x18 field, its car-name lookup table. */ void setTimesRowCarIconManager(void* row, int carIconManager) {
     // Store the sound sequence heap handle in the object's field at +0x18.
-    *(int*)((char*)seqObj + 0x18) = heap;
+    *(int*)((char*)row + 0x18) = carIconManager;
 }
 
 /* Constructor for a times-screen row object: installs its vtable lbl_80345A30, clears the counters at +0x14/+0x18 and the flag at +0x25, and opens the "caricona.art" art set into +0x2C. */ void* initTimesRowObject(void* row) {
