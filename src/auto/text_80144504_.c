@@ -281,11 +281,11 @@ void fn_80144CD0(float *out, float *vec, float (*m)[4])
 
 /* Empty no-op stub -- an unimplemented callback/virtual slot that does nothing
  * (a bare 'blr').  It sits with the default return-FALSE predicates
- * fn_80144DCC and fn_80144DD8, at the end of this stretch of math helpers. */
+ * ringChallengeFalseQueryStub and fn_80144DD8, at the end of this stretch of math helpers. */
 void fn_80144DC8(void) {
 }
 
-s32 fn_80144DCC(void) {
+s32 ringChallengeFalseQueryStub(void) {
     /* Default no-op predicate: unconditionally returns FALSE (0). */
     return 0;
 }
