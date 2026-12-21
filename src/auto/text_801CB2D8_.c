@@ -2011,7 +2011,7 @@ void initStatBlockFields(s32 arg0) {
 }
 
 /* No-op stub. */
-void noopStatValueCallback(void) {
+/* No-op stat value callback invoked through a function pointer in initStatBlockFields' descriptor tables; this build returns nothing. */ void noopStatValueCallback(void) {
 
 }
 
