@@ -1457,7 +1457,7 @@ void updateWindowMenuSelection(void *menu) {
     initWindowMenuNameRecords(menu);
 }
 
-void fn_8024B6A8(void) {
+void initWindowMenuNameRecordsThunk(void) {
     /* Tail-call the menu/UI name-record initializer, forwarding the object
        pointer still held in r3. */
     initWindowMenuNameRecords();
