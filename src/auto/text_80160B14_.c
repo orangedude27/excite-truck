@@ -8,7 +8,7 @@ extern double mslSqrt(float);
 void freeRingAllocBlock(void);
 
 /* Tail-call wrapper to freeRingAllocBlock. */
-void freeRingAllocBlockAlias(void) {
+/* Tail-call alias: forwards straight to freeRingAllocBlock; compiles to a bare b. */ void freeRingAllocBlockAlias(void) {
 	freeRingAllocBlock();
 }
 
