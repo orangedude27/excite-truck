@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char sTextUnitDtorRecord[4];
+extern char sTextUnitDtorRecord[8]; /* tag byte + next link */
 extern void fn_8000D838(void *queue);
 void registerTextUnitDtorRecord(void) {
 #define gStaticObject sTextUnitDtorRecord
