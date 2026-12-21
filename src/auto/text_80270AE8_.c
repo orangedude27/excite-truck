@@ -1889,7 +1889,7 @@ clear:
 }
 
 /* Tail-call wrapper: forwards the mode and object to the camera/event update updateCameraFromRegionGroup. */
-void updateCameraFromRegionGroupThunk(int mode, void *obj) {
+/* Tail-call thunk: camera event mode 11 forwards (mode, obj) to updateCameraFromRegionGroup. */ void updateCameraFromRegionGroupThunk(int mode, void *obj) {
     updateCameraFromRegionGroup(mode, obj);
 }
 
