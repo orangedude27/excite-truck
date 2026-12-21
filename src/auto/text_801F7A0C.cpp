@@ -145,7 +145,7 @@ s32 initObstacleShapeRecord(void *, void *);
 
 extern "C" {
 extern s32 gScratchArenaRemaining;
-s32 fn_80204014(s32, s32, s32, void *);
+s32 ignoreNotifySink(s32, s32, s32, void *);
 void *DrawList_getCurrentMatrix(void);
 void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
 f32 PSVECDotProduct(const f32 *, const f32 *);
@@ -2845,9 +2845,9 @@ extern "C" void drawObstacleInstance(void *__restrict model, void *matrix) {
     MRModel_SubmitInstanceAt(*(s32 *)((u8 *)model + 0x74), matrix, -1, drawFlags);
 }
 #pragma use_lmw_stmw reset
-/* Forwards a stage-object notification to the no-op sink fn_80204014. */ extern "C" void forwardStageObjectNotification(void *sender, s32 code, void *target) {
+/* Forwards a stage-object notification to the no-op sink ignoreNotifySink. */ extern "C" void forwardStageObjectNotification(void *sender, s32 code, void *target) {
     // Forward a notification to the no-op handler: pull a field from each object and append the sender.
-    fn_80204014(code, *(s32 *)((u8 *)target + 0x34), *(s32 *)((u8 *)sender + 0x19C), sender);
+    ignoreNotifySink(code, *(s32 *)((u8 *)target + 0x34), *(s32 *)((u8 *)sender + 0x19C), sender);
 }
 
 extern "C" void fn_801FB420(void *arg0, void *arg1) {
@@ -3440,7 +3440,7 @@ typedef void (*NoopHandler)(s32, s32, s32);
     #define gResourceManager soundPropertyManager
     /* Forward to the empty scratch handler with the object's resource-getter
        field (+0x34) and the global resource manager. */
-    ((NoopHandler)fn_80204014)(messageCode, *(s32 *)((u8 *)object + 0x34), gResourceManager);
+    ((NoopHandler)ignoreNotifySink)(messageCode, *(s32 *)((u8 *)object + 0x34), gResourceManager);
     #undef gResourceManager
 }
 
