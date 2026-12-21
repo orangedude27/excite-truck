@@ -1964,9 +1964,9 @@ extern "C" int drawCrushHudInfoPanels(void *master, int playerIndex) {
 #pragma cplusplus reset
 
 extern f32 lbl_805619C0;
-extern f32 getSevenPointFiveConstant(void);
+extern f32 getSevenPointSevenFiveConstant(void);
 /* Getter returning a fixed read-only tuning constant (7.75) shared by the HUD/gauge code. */
-f32 getSevenPointFiveConstant(void) {
+f32 getSevenPointSevenFiveConstant(void) {
     return lbl_805619C0;
 }
 
