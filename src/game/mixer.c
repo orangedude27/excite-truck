@@ -609,7 +609,7 @@ void fn_802093EC(void) { /* +0x30 set rate    (voice: voiceSndSetRate, VoiceSnd+
 
 }
 
-/* +0x3C set pan: the voice backend (fn_8020BC68) stores it in VoiceSnd+0x20, which
+/* +0x3C set pan: the voice backend (voiceSndSetPan) stores it in VoiceSnd+0x20, which
  * its mixer tick then splits between the two channels; a null sound has no
  * channels to place, so it ignores the value. */
 void fn_802093F0(void) {
