@@ -305,7 +305,7 @@ extern f32 lbl_805625A0, lbl_805625A4, lbl_805625A8, lbl_805625AC;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801B02E0(void *arg0)
+void updateSpinningPhob(void *arg0)
 {
   u8 *self = (u8 *) arg0;
   f32 velocityMag;
