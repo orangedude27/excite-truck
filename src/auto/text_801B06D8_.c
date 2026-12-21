@@ -2021,7 +2021,7 @@ extern "C" void fillRaceStateSnapshot(void *raceState) {
 
 #pragma dont_inline on
 /* Tail-call wrapper that returns the deity slot for the given slot index. */
-void *getDeitySlotThunk(s32 slotIndex) {
+/* Tail-call wrapper returning the 0x80-byte deity (AI truck) slot at slotIndex from the slot table. */ void *getDeitySlotThunk(s32 slotIndex) {
     return getDeitySlot(slotIndex);
 }
 #pragma dont_inline reset
