@@ -2,7 +2,7 @@
 // Symbol guide: null-manager installer (initStrmBank), shutdownStrmBank (destroyStrmBankManager),
 // stream-bank loader (strmLoadBank), bank-unload helpers (unloadStrmBank, unloadStrmBankEx),
 // setStrmBankLevel (StrmBank_SetLevel), null-manager creation (createNullStrmBank) and the
-// null manager's vtable methods (deleteNullStrmBank..fn_802E7764).
+// null manager's vtable methods (deleteNullStrmBank..nullStrmBankNoop34).
 // Recovered TU window 0x802E7578..0x802E7768 (see docs/attribution_analysis.md).
 // Static-init thunk registerStaticDtorRecord8055FFE8 (+ .ctors slot 0x802ED610) remains in
 // auto/text_802E7768_.c pending a promotion pass.
@@ -147,6 +147,6 @@ void fn_802E7760(void) {
 }
 
 /* Null manager's slot (+0x34): do nothing. */
-void fn_802E7764(void) {
+void nullStrmBankNoop34(void) {
 }
 
