@@ -285,7 +285,7 @@ extern u8 lbl_8055F291;
     cupIndex = 0;
     eventIndex = 0;
     mirrorMode = 0;
-    while (fn_8024A4C4((s32)&cupIndex, (s32)&eventIndex, (s32)&mirrorMode) != 0) {
+    while (runEventSelectionMenuNoFilter((s32)&cupIndex, (s32)&eventIndex, (s32)&mirrorMode) != 0) {
         if (((int (*)(s32 *, s32 *, s32 *, s32))runPlayerSetupMenu)(&driverId, &vehicleParam, &trackParam, 0) != 0) {
             resetFlag = lbl_8055F291;
             getCurrentIdentSlot();

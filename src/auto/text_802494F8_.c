@@ -744,7 +744,7 @@ int stricmp(const char*, const char*);
 s32 fn_8024974C();
 /* Run the selection-menu setup with the conditional filter disabled (accept
  * all), passing through the three output slots that receive the selection. */
-void fn_8024A4C4(s32 out0, s32 out1, s32 out2) {
+void runEventSelectionMenuNoFilter(s32 out0, s32 out1, s32 out2) {
     fn_8024974C(out0, out1, out2, 0);
 }
 
