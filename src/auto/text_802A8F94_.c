@@ -351,7 +351,7 @@ void fn_802A95A8(f32 *pos, f32 *dir) {
 }
 
 /* Set the global flag read by fn_802A9428 when choosing a model slot. */
-void setZoneLiteForceSlot(u8 value) {
+/* Set the global flag read when choosing a model slot in zone-lite mode. */ void setZoneLiteForceSlot(u8 value) {
     gZoneLiteForceSlot = value;
 }
 extern u8 gZoneLiteActive;
