@@ -429,7 +429,7 @@ void *destroyNameTable(void *table, int deleteFlag) {
 }
 
 /* Return the number of entries stored in the 16-byte-slot string table (+0x40). */
-int stringListGetCount(void *table) { return *(int *)((char *)table + 0x40); }
+/* Return the number of entries stored in the 16-byte-slot string table (+0x40). */ int stringListGetCount(void *table) { return *(int *)((char *)table + 0x40); }
 
 /* Return the extra field (+0x44) of the 16-byte-slot string table. */
 int fn_8022DD88(void *table) {
