@@ -803,7 +803,7 @@ int nullAmasterEventNeverOver(void) { return 0; }
 }
 
 /* No-op stub. */
-void noopStub801B8AF0(void) {
+/* Unreferenced no-op stub in the arena-master unit's run of empty blr stubs. */ void noopStub801B8AF0(void) {
 
 }
 
