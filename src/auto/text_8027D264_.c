@@ -429,7 +429,7 @@ int fn_8027D8A0(void *effect) {
 /* Effect field getter: return the int field at offset 0x2C of the nw4r::ef effect object. */
 int getEffectField2C(void *effect) { return *(int *)((char *)effect + 0x2C); }
 
-/* Return the int field at offset 0xC of the nw4r::ef effect object. */
+/* Effect field getter: return the int field at offset 0xC of the effect object. */
 int getEffectField0C(void *effect) {
     return ((int *)effect)[3];
 }
