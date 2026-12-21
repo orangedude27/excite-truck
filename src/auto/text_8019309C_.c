@@ -424,7 +424,7 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
 }
 #pragma pop
 /* Tail-call wrapper for runDriverPendingAction. */
-void fn_8019386C(void *object) {
+void runDriverPendingActionThunk(void *object) {
     runDriverPendingAction(object);
 }
 
