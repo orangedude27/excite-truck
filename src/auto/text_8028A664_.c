@@ -1426,7 +1426,7 @@ void *createShardSystem(void *shardSystem, s32 entryCount) {
 }
 /* No-op constructor callback passed to the array builder constructNewArray when it allocates
  * the glass-shard array (0x28-byte entries): shards need no per-element initialization. */
-void shardNoOpConstructor(void) {}
+/* Per-element constructor for the spark pool built by createSparkSystem; sparks need no construction, so it does nothing. */ void shardNoOpConstructor(void) {}
 
 extern void releaseTextureRef(s32);
 extern void freeNewArrayBlock(s32);
