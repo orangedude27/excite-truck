@@ -778,7 +778,7 @@ void aiDriverStubZeroOutputs(void *self, void *arg1, void *arg2, s32 *outA, s32 
 
 /* Shared AIDriver virtual slot 9 (vtable offset 0x2C) default implementation: a no-op used by both
  * NullDriver and ParkDriver. */
-void sharedAiDriverNoopSlot0x2C(void) {
+/* AIDriver virtual slot 9 (vtable offset 0x2C): no-op default shared by the NullDriver and ParkDriver vtables. */ void sharedAiDriverNoopSlot0x2C(void) {
 }
 
 /* Shared AIDriver virtual slot 10 (vtable offset 0x30) default implementation: a no-op used by both
