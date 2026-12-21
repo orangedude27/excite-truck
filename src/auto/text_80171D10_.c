@@ -2672,7 +2672,7 @@ __repair_literal = 1;
 }
 #pragma scheduling on
 /* No-op placeholder. */
-void fn_80176400(void) {
+void noopReservedInitStub(void) {
 }
 
 /* Configuration setup at 0x80173058. Vtable offsets and the 64-bit pair return
