@@ -633,7 +633,7 @@ void fn_802093F8(void) {
 }
 
 /* +0x38 a sound query the voice backend answers "no" to as well (fn_8020BC60). */
-int fn_802093FC(void) {
+int nullSoundFalseQueryStub(void) {
     return 0;
 }
 
