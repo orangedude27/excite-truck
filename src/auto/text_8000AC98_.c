@@ -26,10 +26,8 @@ extern int stateLabelOff, stateLabelSpecial, stateLabelGarage, stateLabelUnknown
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void noopDefaultCallbackFirst(void) {
-    /* No-op stub: the first of a run of empty default callback slots in this
-     * module (alwaysFalseDefaultCallback, fn_8000ACA4, ...); does nothing in this build. */
-}
+// No-op stub: first of a run of empty default callback slots in this module (alwaysFalseDefaultCallback, fn_8000ACA4, ...).
+void noopDefaultCallbackFirst(void) { return; }
 
 /* Default game-mode callback slot that always reports false (0) in this build. */
 int alwaysFalseDefaultCallback(void) { return 0; }
