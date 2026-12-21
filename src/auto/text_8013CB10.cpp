@@ -4684,7 +4684,7 @@ extern "C" s32 alwaysReturnFalse(void) {
  * virtual slots here (zoneMasterSlot14Noop/zoneMasterSlot18Noop/zoneMasterSlot40Noop/zoneMasterSlot48Noop/
  * zoneMasterNoopStub80144304 ...), several of them referenced by the ZoneMaster vtable
  * lbl_8032CAF0.  Calling it does nothing; it compiles to a bare 'blr'. */
-/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..fn_80144310); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub(void) {
+/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..zoneMasterNoopStub80144310); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub(void) {
 }
 
 /* No-op virtual stub: an empty callback slot of the ZoneMaster vtable group
@@ -4694,16 +4694,16 @@ extern "C" s32 alwaysReturnFalse(void) {
 }
 
 /* Empty virtual slot: part of the zone system's run of unimplemented class
- * methods here -- 4-byte no-ops (zoneMasterNoopStub80144304, zoneMasterNoopStub, fn_80144310)
+ * methods here -- 4-byte no-ops (zoneMasterNoopStub80144304, zoneMasterNoopStub, zoneMasterNoopStub80144310)
  * alternating with stubs that just return 0 (alwaysFalseZoneCallback, zoneStubReturnZero), the
  * shape a class with empty overrides leaves behind.  Does nothing. */
-/* Empty no-op in the zone system's run of unimplemented vtable callbacks (zoneMasterNoopStub80144304/zoneMasterNoopStub/fn_80144310); compiles to a bare blr. */ extern "C" void zoneMasterNoopStub(void) {
+/* Empty no-op in the zone system's run of unimplemented vtable callbacks (zoneMasterNoopStub80144304/zoneMasterNoopStub/zoneMasterNoopStub80144310); compiles to a bare blr. */ extern "C" void zoneMasterNoopStub(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
  * (zoneMasterSlot14Noop..unimplementedZoneCallback, the group the ZoneMaster vtable lbl_8032CAF0
  * points into).  Calling it does nothing; it compiles to a bare 'blr'. */
-extern "C" void fn_80144310(void) {
+extern "C" void zoneMasterNoopStub80144310(void) {
 }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
