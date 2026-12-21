@@ -848,7 +848,7 @@ int getDriverCountStatusWord(void) {
  * the same one-instruction shape for its slots +0x28 / +0x2C (nullAmasterAlwaysTrueAt28 and
  * fn_801B8B48), where the real event masters answer with callSlot1CIfArenaEventActive and
  * callSlot20IfArenaEventActive. */
-int amasterDefaultAlwaysTrue(void) { return 1; }
+/* Default arena-event master "yes" virtual method: always reports true without reading the object. */ int amasterDefaultAlwaysTrue(void) { return 1; }
 
 /* Null arena-event master virtual method ("null_amaster" vtable nullAmasterVtable,
  * slot +0x28): reports true (1) as its default boolean result. */
