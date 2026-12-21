@@ -260,7 +260,7 @@ extern "C" void appendMeasuredChild(void *container, void *child) {
 #pragma cplusplus reset
 #pragma pop
 /* Empty stub. */
-void noopStub8017A004(void) {
+/* Unreferenced empty stub (single blr) between the container-child append helper and copyBytes. */ void noopStub8017A004(void) {
 
 }
 
