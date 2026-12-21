@@ -718,7 +718,7 @@ void *destroyTrailEntry(void *self, int freeFlag) {
 
 /* No-op element-initializer callback passed to constructNewArray when it allocates
    arrays of 0x14-byte key records; the caller fills the elements itself. */
-void noopTrailKeyInit(void) {
+/* No-op per-element initializer for constructNewArray's 0x14-byte TrailKey arrays; the caller fills keys itself. */ void noopTrailKeyInit(void) {
 }
 
 /* Destructor for an AnimEntry (0xC bytes): frees its keyframe array allocation
