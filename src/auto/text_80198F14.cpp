@@ -3106,8 +3106,11 @@ extern "C" void fn_8019F4D4(void *arg0, void *arg1) {
         (const Vec *)arg1);
     const f32 *normal = (const f32 *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + 0xC);
     const f32 *vec = (const f32 *)arg1;
+    f32 x = vec[0] + normal[0] * scale;
+    f32 y = vec[1] + normal[1] * scale;
+    f32 z = vec[2] + normal[2] * scale;
     f32 scratch[3];
-    fn8019F4D4Store(scratch, vec[0] + normal[0] * scale, vec[1] + normal[1] * scale, vec[2] + normal[2] * scale);
+    fn8019F4D4Store(scratch, x, y, z);
 }
 #pragma pop
 /* Tail-call thunk: forwards unchanged to applyShapeCollisionResponse, which dispatches to the fn_8019AC44 physics routine. */
