@@ -752,9 +752,10 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_80101300(void) 
     return;
 }
 
-/* Return the sound player's float parameter at +0x40. */
-extern "C" float getWsdPlayerLpfFreq(void* player) {
-    return *(float*)((char*)player + 0x40);
+/* WsdPlayer::GetLpfFreq: return the external low-pass-filter frequency at +0x40
+ * (the field setWsdPlayerLpfFreqAtomic stores). */
+extern "C" float getWsdPlayerLpfFreq(void *wsdPlayer) {
+    return *(float *)((char *)wsdPlayer + 0x40);
 }
 
 /* Return the WsdPlayer's mExtSurroundPan2 (+0x38), the surround-pan value set
