@@ -961,7 +961,7 @@ void fn_800209A0(int arg0, float arg1)
 
 extern int computeOverlayFade(void);
 extern int getOverlayFadeValue(void);
-extern int fn_8020DE1C(void);
+extern int isVolumeMenuOpen(void);
 /* One of the module's lazily-created UI text objects.  initLocalizedMessage starts one
    from a "Page:Element" path, resolveLocalizedMessage resolves that path against the font
    set currently loaded (cacheGeneration) and records its id, so the object is
@@ -1002,7 +1002,7 @@ int updateResultsOverlay(void) {
        later); while it is up the loadback picture is drawn over the box
        (drawLoadbackPicture) and the box gets no fade of its own, otherwise the
        box follows the race's 0..255 overlay fade (getOverlayFadeValue), scaled to 0..1.
-       Finally, when the volume menu is not open (fn_8020DE1C), the two
+       Finally, when the volume menu is not open (isVolumeMenuOpen), the two
        "press a button" prompts are drawn under the box. */
     int fade;
     float boxAlpha;
@@ -1013,7 +1013,7 @@ int updateResultsOverlay(void) {
     if (fade > 0) boxAlpha = lbl_805604B4; /* 0.0f */
     else boxAlpha = (float)getOverlayFadeValue() / ALPHA_TO_UNIT;
     fn_800209A0(ALPHA_OPAQUE, boxAlpha);
-    if (fn_8020DE1C() == 0) {
+    if (isVolumeMenuOpen() == 0) {
         /* the two prompts are built once, the first time they are needed */
         if ((signed char)CONTINUE_MADE == 0) {
             initLocalizedMessage(&lbl_8035BAFC, &lbl_802FE374); /* "ResultsOverlay:PRESS_TO_CONTINUE" */

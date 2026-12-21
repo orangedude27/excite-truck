@@ -726,7 +726,7 @@ extern void updateAllPadStates(void);
 extern int getActivePhysicsCommandFlags(void);
 extern int isInputPending(void);
 extern int readLatestKey(void);
-extern int fn_8020DE1C(void);
+extern int isVolumeMenuOpen(void);
 extern void requestPhysicsMode(int, int);
 extern void dispatchGameLoopKey(int, int);
 extern unsigned char lbl_8055D3ED;
@@ -793,7 +793,7 @@ void GameLoop_handleHomeAndKeys(void) {
         if (keyCode != 0x58 && keyCode != 0xD)
             goto call_key;
         if (Sound_isActive() != 0 ||
-            fn_8020DE1C() != 0 ||
+            isVolumeMenuOpen() != 0 ||
             getOverlayFadeValue() != 0)
             goto call_key;
         requestPhysicsMode(2, 0);
