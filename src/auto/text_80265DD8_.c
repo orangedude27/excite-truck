@@ -2701,7 +2701,7 @@ float Camera_GetTimer(int cameraIndex) {
 }
 
 /* Set the global camera scale multiplier (cameraScaleMultiplier) used in camera value calculations. */
-void setCameraScaleMultiplier(float scale) {
+/* Set the global camera scale multiplier used in camera value calculations (reset by resetViewToDefaults). */ void setCameraScaleMultiplier(float scale) {
     cameraScaleMultiplier = scale;
 }
 
