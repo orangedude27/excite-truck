@@ -963,11 +963,11 @@ void *__AXGetStudio_80178C90(void) {
     return lbl_804305C0;
 }
 
-extern void *lbl_8055E414;
-/* Return the session/scene Owner singleton pointer held in lbl_8055E414
+extern void *gSessionOwner;
+/* Return the session/scene Owner singleton pointer held in gSessionOwner
  * (destroyed during global teardown). */
 void* getSessionOwner(void) {
-    return lbl_8055E414;
+    return gSessionOwner;
 }
 
 extern void *activeRacerCount;
@@ -1140,7 +1140,7 @@ void fn_80178DD4(int arg0)
   {
     value = initLineSampler(value, 0, 0);
   }
-  lbl_8055E414 = (void *) value;
+  gSessionOwner = (void *) value;
   memset(base + 0x32F0, 0, 0x840);
   field = (int *) (&lbl_8055E418);
   seedRngSlot(4, lbl_8055E418, field[1]);
@@ -1380,8 +1380,8 @@ extern "C" void destroyAllManagers(void);
     shutdownFeedbackSfx(); Deity_shutdown(); freeTireListTable(); fn_801B06CC(); shutdownDebugTimeline();
     musicPreRaceShutdown(); destroyGarageOverlay(); teardownAudioAndPhysics(); freeDamageCarInfoTable(); FreeAlarmEventQueue();
     releaseTrackMesh(); shutdownCollisionSound(); freePhobPools(); shutdownReplayStateMachine();
-    if (lbl_8055E414 != 0) ((Owner *)lbl_8055E414)->destroy(1);
-    lbl_8055E414 = 0;
+    if (gSessionOwner != 0) ((Owner *)gSessionOwner)->destroy(1);
+    gSessionOwner = 0;
     leaveReplayMode(); setSoundManagerFlag8C(1); exitAllManagers();
     activeCarCount = 0;
     destroyAllManagers();
