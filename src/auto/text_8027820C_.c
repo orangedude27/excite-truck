@@ -10,7 +10,7 @@ extern void freeNewArrayBlock(int);
 extern const char lbl_80347580[];
 extern int operatorNewArray(int, const char *);
 extern void *constructNewArray(void *, void *, int, int, int);
-extern void fn_80278284(void);
+extern void noopCscriptKeyframeCtor(void);
 extern char moviePlayingBack;
 extern char cscriptDemoActive;
 extern char moviePlayPending;
@@ -71,7 +71,7 @@ void noopBlendRec0Ctor(void) {}
     sRecording = zero;
     gKeyframeList = (int)constructNewArray(
         (void *)(((int (*)(int, const char *))operatorNewArray)(0x80, cscriptNodeTag)),
-        fn_80278284, zero, 0x38, 2);
+        noopCscriptKeyframeCtor, zero, 0x38, 2);
 #undef sPlayFlag
 #undef sDemoActive
 #undef sPlayingBack
@@ -86,7 +86,7 @@ void noopBlendRec0Ctor(void) {}
 /* No-op element constructor: the cscript-movie keyframe array builder
  * constructNewArray calls it once per 0x38-byte record when initCscriptMovieCapture allocates
  * the captured keyframe list. */
-void fn_80278284(void) {}
+void noopCscriptKeyframeCtor(void) {}
 
 // Free the captured script-movie keyframe list and reset its count.
 /* Free the captured script-movie keyframe list and reset its count. */ void freeCapturedKeyframes(void) {
