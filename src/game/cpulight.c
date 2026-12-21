@@ -704,7 +704,7 @@ extern void GXSetTevColor();
 }
 #pragma pop
 
-void fn_802DC628(void) {
+void cpuLightLookupIdentityStub(void) {
     /* No-op default lookup hook: returns without touching any register. */
 }
 
@@ -777,7 +777,7 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
     buildViewXform();
     tex1 = gCpuLightTextures[1];
     useAlt = *((unsigned char *)tex1 + 0xCC);
-    info = ((void *(*)(int))fn_802DC628)(arg0);
+    info = ((void *(*)(int))cpuLightLookupIdentityStub)(arg0);
     *(bool *)&lbl_8055FEBB = (*((unsigned char *)info + 8) == 0x1D);
     wrapS = GXGetTexObjWrapS((unsigned char *)gCpuLightTextures[0] + 0x24);
     *(bool *)&lbl_8055FEB9 = (wrapS == 0x200);
@@ -834,7 +834,7 @@ void fn_802DC8B4(void)
       {
         drUpdateDisplayList(*((void **) (g + 0x214)));
       }
-      data = ((void *(*)(void *)) fn_802DC628)(*((void **) (gCpuLightBillboardBatch + 0x214)));
+      data = ((void *(*)(void *)) cpuLightLookupIdentityStub)(*((void **) (gCpuLightBillboardBatch + 0x214)));
       n = *((int *) (gCpuLightBillboardBatch + 4));
       temp_f29 = lbl_80565040;
       colorOut = colors;
@@ -956,7 +956,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
             if (colors != 0 && coords != 0) {
                 if (*(unsigned char *)(gCpuLightBillboardBatch + 0x218) != 0)
                     drUpdateDisplayList(*(void **)(gCpuLightBillboardBatch + 0x214));
-                data = ((void *(*)(void *))fn_802DC628)(*(void **)(gCpuLightBillboardBatch + 0x214));
+                data = ((void *(*)(void *))cpuLightLookupIdentityStub)(*(void **)(gCpuLightBillboardBatch + 0x214));
                 n = *(int *)(gCpuLightBillboardBatch + 4);
                 temp_f29 = lbl_80565040;
                 colorOut = colors;
