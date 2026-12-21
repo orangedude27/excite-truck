@@ -1282,7 +1282,7 @@ void fn_8023B400(void) {}
 
 /* Constant predicate (returns 0 / false); a default virtual getter reached
  * through a dispatch table. */
-s32 defaultVirtualGetterReturnsFalse(void) { return 0; }
+/* Default no-op virtual getter that always returns 0 (false). */ s32 defaultVirtualGetterReturnsFalse(void) { return 0; }
 
 #pragma cplusplus on
 /* Update the race-music option state, toggling the related UI control and syncing the selected track when availability changes. */
