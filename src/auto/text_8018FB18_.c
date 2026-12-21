@@ -74,7 +74,7 @@ extern int fn_80190E00(void *);
 extern void *getArenaMaster(void);
 extern s32 isBooleanFlagValue(s32);
 extern s32 isTileClearAtPosition(void *);
-extern s32 fn_801796C4(void);
+extern s32 getMenuHoldsGamePrevFrame(void);
 extern void notifyArenaMasterOfTruck(s32);
 extern u8 lbl_8055E522;
 extern f32 s_floatEpsilon;
@@ -898,7 +898,7 @@ extern "C" void fn_80190388(void *arg0)
             *(f32 *)(self + 0x30) = v30;
         }
     }
-    if (fn_801796C4() != 0 || lbl_8055E522 == 0) {
+    if (getMenuHoldsGamePrevFrame() != 0 || lbl_8055E522 == 0) {
         *(f32 *)(self + 0x2C) = limit;
         self[0x34] = 1;
     }
@@ -2032,7 +2032,7 @@ extern f64 cos(f32);
 extern f64 sin(f32, f32, f32);
 extern M2C_UNK fn_8002EFB4(f32, f64);
 extern s32 fn_801796B4(void);
-extern s32 fn_801796C4(void);
+extern s32 getMenuHoldsGamePrevFrame(void);
 extern void fn_8018ADC4(void *, f32);
 extern void fn_8018ADCC(void *);
 extern void setCarGearDir(void *, s32);
@@ -2405,7 +2405,7 @@ void fn_80191AB4(void *arg0) {
     }
     temp_r3_24 = (*(void ***)((char *)(arg0) + 0x38));
     temp_r29 = (*(s32 (**)(void **))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0x2C))((*(void ***)((char *)(arg0) + 0x38)));
-    if ((fn_801796B4() != 0) || (fn_801796C4() != 0)) {
+    if ((fn_801796B4() != 0) || (getMenuHoldsGamePrevFrame() != 0)) {
         fn_8018ADBC((*(void **)((char *)(arg0) + 0x34)), gConstFloatOne);
         fn_8018ADB4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
         fn_8018ADA4((*(void **)((char *)(arg0) + 0x34)), gConstFloatZero);
@@ -2478,7 +2478,7 @@ void fn_80191AB4(void *arg0) {
     temp_f26 = (*(f32 *)((char *)(arg0) + 0x40)) + temp_f1_12;
     fn_8018AE54((*(void **)((char *)(arg0) + 0x34)), temp_f1_12);
     temp_r29 = ((u32) gFrameCount >> 1U) & 1;
-    if ((fn_801796B4() == 0) && (isReplayModeActive() != 0) && (fn_801796C4() == 0) && (temp_r30_3 = (*(void **)((char *)(arg0) + 0x34)), __fabsf((*(f32 *)((char *)(temp_r30_3) + 0x2690))) <= s_floatEpsilon)) {
+    if ((fn_801796B4() == 0) && (isReplayModeActive() != 0) && (getMenuHoldsGamePrevFrame() == 0) && (temp_r30_3 = (*(void **)((char *)(arg0) + 0x34)), __fabsf((*(f32 *)((char *)(temp_r30_3) + 0x2690))) <= s_floatEpsilon)) {
         fn_8002EFB4(sCurrentGameTime, lbl_80562120);
         if (temp_r29 != 0) {
             var_f2_2 = lbl_80562094;

@@ -1653,7 +1653,7 @@ char fn_801796B4(void) {
 
 /* Set the "a menu holds the game" flag menuHoldsGameFlag.  The frame update
  * (fn_80177F40) copies it to menuHoldsGamePrevFrame, whose previous-frame value
- * fn_801796C4 returns; vehicle/camera code reads it to snap positions instead
+ * getMenuHoldsGamePrevFrame returns; vehicle/camera code reads it to snap positions instead
  * of following normally.  The challenge level-select menu sets it while it is
  * up (initChallengeLevelSelectMenu) and clears it once the player confirms a choice. */
 /* Set the menu-holds-game flag; the frame update snapshots it for vehicle/camera code to read. */ void setMenuHoldsGameFlag(unsigned char menuActive) {
@@ -1661,7 +1661,7 @@ char fn_801796B4(void) {
 }
 
 extern char menuHoldsGamePrevFrame;
-char fn_801796C4(void) {
+char getMenuHoldsGamePrevFrame(void) {
     /* Return the second cached global mode flag byte (a per-frame snapshot of menuHoldsGameFlag), paired with fn_801796B4. */
     return menuHoldsGamePrevFrame;
 }
