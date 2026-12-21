@@ -136,7 +136,7 @@ void isObstacleActiveThunk(void *subObject) {
 
 extern void getObstacleShortAt6C(void **);
 /* Forwards to getObstacleShortAt6C, which reads the owning object's short field at +0x6C; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
-void fn_801ADB1C(void *subObject) {
+void getObstacleShortThunk(void *subObject) {
     getObstacleShortAt6C((void **)((u8 *)subObject - 0x23C));
 }
 
