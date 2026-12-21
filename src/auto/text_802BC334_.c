@@ -1125,7 +1125,7 @@ long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_802BDCFC(long self, long shouldDe
 
 /* Forward to the instanced debug-entry drawer (drawDebugEntries / drawTreeVolumes),
  * used here to draw pending entries during a scene transition. */
-void drawTreeVolumesThunk(void) {
+/* Tail-call thunk over drawTreeVolumes; draws pending tree-volume entries during a scene transition. */ void drawTreeVolumesThunk(void) {
     drawTreeVolumes();
 }
 
