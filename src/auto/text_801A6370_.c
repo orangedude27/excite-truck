@@ -131,7 +131,7 @@ void *constructNetCar(void *netCar) {
 /* No-op element callback: constructNetCar passes this as the initializer to
  * constructNewArray when creating the object's task array at +0x2700.  It leaves
  * each element untouched. */
-void noopTaskInitializer(void) {
+/* No-op element initializer passed to constructNewArray by constructNetCar for the task array at +0x2700. */ void noopTaskInitializer(void) {
 }
 
 extern void resetCarToSavedPose(void);
