@@ -4745,7 +4745,10 @@ extern "C" void fn_80144340(void) {
 }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
-extern "C" s32 zoneStubAlwaysFalse(void) { return 0; }
+extern "C" s32 zoneStubAlwaysFalse(void) {
+    /* Unimplemented zone-system callback in the vtable group; always returns 0 (false). */
+    return 0;
+}
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
  * (fn_801442D4..fn_80144358), between the return-0 stubs zoneStubAlwaysFalse and
