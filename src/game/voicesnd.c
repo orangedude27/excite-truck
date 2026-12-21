@@ -100,9 +100,9 @@ void *voiceSndFindEntryByName(void *name) {
     ((int (*)(void *, int))RegisterMixerDevice)(mixer, 0);
 }
 #pragma scheduling on
-/* Return s_voiceEntryCount (sVoiceEntryCount), the number of registered 0x24-byte voice-sound entries. */
-void* getVoiceSndEntryCount(void) {
-    return sVoiceEntryCount;
+/* Return sVoiceEntryCount, the number of registered 0x24-byte voice-sound entries. */
+int getVoiceSndEntryCount(void) {
+    return (int)sVoiceEntryCount;
 }
 
 /* Return a pointer to the 0x24-byte voice-sound entry at `index` in the shared entry table (voiceEntryTable). */
