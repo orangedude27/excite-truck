@@ -156,7 +156,7 @@ u32 fn_80215FDC(void) {
     return 1;
 }
 
-u8 getOptionByteFieldAt8(void *option) {
+/* Return the byte field at offset 0x08 of the option object. */ u8 getOptionByteFieldAt8(void *option) {
     /* Return the byte field at offset 0x08 of the option object. */
     return *(u8 *)((u8 *)option + 8);
 }
