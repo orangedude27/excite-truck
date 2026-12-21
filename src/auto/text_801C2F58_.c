@@ -2125,7 +2125,7 @@ MenuActionFn clearDebugCurveMode(void) {
     sTextFieldFlag = 1;
       sDebugCurveMode = 0;
   sMenuAction = menuActionIdle;
-    return menu_action_idle;
+    return menuActionIdle;
 }
 
 #pragma scheduling on
