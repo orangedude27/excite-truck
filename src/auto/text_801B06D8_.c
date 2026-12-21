@@ -157,7 +157,7 @@ extern f32 s_floatEpsilon;
 }
 
 extern s32 raycastGroundDown(f32 *, f32 *, s32, s32, s32, f32);
-extern void fn_801B8040(void *, void *, f32);
+extern void applyPathSampleNoRotation(void *, void *, f32);
 extern f32 s_launchSpeedScale, s_groundProbeLift, s_groundSurfaceOffset, s_launchLiftHeight, s_launchFallSpeed;
 #pragma scheduling 603
 #pragma cplusplus on
@@ -188,7 +188,7 @@ extern "C" void Deity_launchRequest(void *requestObj, const void *request) {
     while (((s32 (*)(void *, void *))marchRayUntilHit)(target.node, (u8 *)target.node + 8)) {
         target.node = *(void **)((u8 *)target.node + 0x14);
     }
-    fn_801B8040(truck, &target, lbl_805625BC);
+    applyPathSampleNoRotation(truck, &target, lbl_805625BC);
     x = truck->dir.x;
     scale = s_launchSpeedScale;
     truck->vel.x = x * scale;
