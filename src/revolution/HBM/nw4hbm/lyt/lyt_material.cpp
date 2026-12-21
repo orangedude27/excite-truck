@@ -276,6 +276,18 @@ extern "C" nw4hbm::lyt::IndirectStage& __as__Q36nw4hbm3lyt13IndirectStageFRCQ36n
     return *pDst;
 }
 
+/* AlphaCompare::operator=: copy all four alpha-compare bytes (comp, op, ref0, ref1). */
+extern "C" nw4hbm::lyt::AlphaCompare& __as__Q36nw4hbm3lyt12AlphaCompareFRCQ36nw4hbm3lyt12AlphaCompare(
+        nw4hbm::lyt::AlphaCompare* pDst, const nw4hbm::lyt::AlphaCompare& src) {
+    AlphaCompareBytes* dst = reinterpret_cast<AlphaCompareBytes*>(pDst);
+    const AlphaCompareBytes& s = *reinterpret_cast<const AlphaCompareBytes*>(&src);
+    dst->comp = s.comp;
+    dst->op = s.op;
+    dst->ref0 = s.ref0;
+    dst->ref1 = s.ref1;
+    return *pDst;
+}
+
 template <>
 const res::TexMap* detail::ConvertOffsToPtr<res::TexMap>(const void* baseAddress, unsigned offset) {
     // Turn a byte offset inside a resource block into a typed pointer into that block.
