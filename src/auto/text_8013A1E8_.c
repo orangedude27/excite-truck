@@ -32,7 +32,7 @@ void rearmAiCarProximityHook(s32 carIndex) {
 
 /* No-op hook notified with a proximity entry's value after its enabled/disabled
  * transition is applied (updateAIProximity); the shipped game leaves it empty. */
-void proxEntryNotifyHook(s32 value) {
+/* Empty hook notified with a proximity entry's value after its enabled/disabled transition (updateAIProximity). */ void proxEntryNotifyHook(s32 entryValue) {
 
 }
 
