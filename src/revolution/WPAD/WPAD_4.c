@@ -3706,7 +3706,7 @@ void wpadStopFastSync(void) { fn_8006AC4C(); }
 
 /* WPAD-internal wrapper: tail-calls WUDSetSyncSimpleCallback to install the simple-sync
  * callback (the previous callback, returned in r3, still reaches the caller). */
-void fn_8005EE74(WUDSyncDeviceCallback pCallback) { WUDSetSyncSimpleCallback(pCallback); }
+void wpadSetSyncSimpleCallbackThunk(WUDSyncDeviceCallback pCallback) { WUDSetSyncSimpleCallback(pCallback); }
 
 /* Get the HID device handle for the specified channel (interrupt-protected). */
 u8 WPADGetDeviceHandle(s32 chan)
@@ -7394,7 +7394,7 @@ void fn_80067ECC(s32 chan, u8 *data)
         pStatus->exp[2].range_x2 = x2 * 8;
         pStatus->exp[2].range_y2 = WPAD_MAX_DPD_Y - (s16)(pStatus->exp[2].range_y2 * 8);
     }
-    pStatus->obj[2].size = (u16)(3.14159f * ((f32)pStatus->exp[2].radius * (f32)pStatus->exp[2].radius));
+    pStatus->obj[2].size = (u16)(lbl_80560CD8 * ((f32)pStatus->exp[2].radius * (f32)pStatus->exp[2].radius));
     if (pStatus->obj[2].size == 0 || pStatus->obj[2].x == WPAD_MAX_DPD_X || pStatus->obj[2].y == WPAD_MAX_DPD_Y || pStatus->exp[2].radius == 0xF) {
         pStatus->obj[2].x = 0;
         pStatus->obj[2].y = WPAD_MAX_DPD_Y;

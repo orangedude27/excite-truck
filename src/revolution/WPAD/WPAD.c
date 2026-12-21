@@ -3706,7 +3706,7 @@ void wpadStopFastSync(void) { fn_8006AC4C(); }
 
 /* WPAD-internal wrapper: tail-calls WUDSetSyncSimpleCallback to install the simple-sync
  * callback (the previous callback, returned in r3, still reaches the caller). */
-void fn_8005EE74(WUDSyncDeviceCallback pCallback) { WUDSetSyncSimpleCallback(pCallback); }
+void wpadSetSyncSimpleCallbackThunk(WUDSyncDeviceCallback pCallback) { WUDSetSyncSimpleCallback(pCallback); }
 
 /* Get the HID device handle for the specified channel (interrupt-protected). */
 u8 WPADGetDeviceHandle(s32 chan)
