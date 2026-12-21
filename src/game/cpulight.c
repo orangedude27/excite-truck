@@ -545,7 +545,7 @@ extern void GXBegin(int, int, unsigned short);
 #pragma pop
 extern void GXSetBlendMode(int, int, int, int);
 /* Forwarder: resets the CPU-light GX vertex-array cache and binds the default texture (cpulightResetGxCache). */
-void cpulightResetGxCacheThunk(void) {
+/* Thunk: resets the CPU-light GX vertex-array cache and binds the default texture before indexed CPU-light draws. */ void cpulightResetGxCacheThunk(void) {
     cpulightResetGxCache();
 }
 
