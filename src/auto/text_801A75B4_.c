@@ -56,7 +56,7 @@ typedef struct InputBinding {
 #define gInputBindingsReady lbl_8055E5D4 /* char: the table has been filled in */
 
 /* Keyboard key codes (InputBinding::value, and the argument of the key-state
- * helper fn_802E47F8) are HID keyboard usage IDs. */
+ * helper getKeyHistorySlotStub) are HID keyboard usage IDs. */
 enum HidKey {
     HID_KEY_A = 0x04, HID_KEY_B = 0x05, HID_KEY_C = 0x06, HID_KEY_D = 0x07,
     HID_KEY_E = 0x08, HID_KEY_F = 0x09, HID_KEY_G = 0x0A, HID_KEY_H = 0x0B,
@@ -103,14 +103,14 @@ const char **findControlBindingByName(const char *name) {
     return 0;
 }
 #pragma pop
-extern signed char fn_802E47F8(int);
+extern signed char getKeyHistorySlotStub(int);
 extern char lbl_803342D0[];
 extern char lbl_8055E5D4;
 /* Lazy initializer of the static input-binding table at lbl_803342D0
  * (NUM_INPUT_BINDINGS entries of InputBinding, filled in at link time with the
  * control names, ids, types and key codes).  The first time it is called it
  * also gives the 38 keyboard bindings (entries 73..110) their keyFlag, asking
- * the screenshot-subsystem helper fn_802E47F8 about the entry's HID key code --
+ * the screenshot-subsystem helper getKeyHistorySlotStub about the entry's HID key code --
  * that helper is a stub returning 0 in this build, so every flag ends up clear.
  * Either way it then publishes the table through gInputBindingTable /
  * gInputBindingCount; callers use it as "make sure the table is ready". */
@@ -121,44 +121,44 @@ extern char lbl_8055E5D4;
     extern int gInputBindingCount;
 #define gBindings ((InputBinding *)lbl_803342D0)
     if ((signed char)gInputBindingsReady == 0) {
-        gBindings[73].keyFlag = fn_802E47F8(HID_KEY_1);
-        gBindings[74].keyFlag = fn_802E47F8(HID_KEY_RBRACKET);
-        gBindings[75].keyFlag = fn_802E47F8(HID_KEY_EQUALS);
-        gBindings[76].keyFlag = fn_802E47F8(HID_KEY_3);
-        gBindings[77].keyFlag = fn_802E47F8(HID_KEY_O);
-        gBindings[78].keyFlag = fn_802E47F8(HID_KEY_4);
-        gBindings[79].keyFlag = fn_802E47F8(HID_KEY_5);
-        gBindings[80].keyFlag = fn_802E47F8(HID_KEY_6);
-        gBindings[81].keyFlag = fn_802E47F8(HID_KEY_T);
-        gBindings[82].keyFlag = fn_802E47F8(HID_KEY_7);
-        gBindings[83].keyFlag = fn_802E47F8(HID_KEY_8);
-        gBindings[84].keyFlag = fn_802E47F8(HID_KEY_9);
-        gBindings[85].keyFlag = fn_802E47F8(HID_KEY_HASH);
-        gBindings[86].keyFlag = fn_802E47F8(HID_KEY_BACKSLASH);
-        gBindings[87].keyFlag = fn_802E47F8(HID_KEY_U);
-        gBindings[88].keyFlag = fn_802E47F8(HID_KEY_M);
-        gBindings[89].keyFlag = fn_802E47F8(HID_KEY_P);
-        gBindings[90].keyFlag = fn_802E47F8(HID_KEY_2);
-        gBindings[91].keyFlag = fn_802E47F8(HID_KEY_S);
-        gBindings[92].keyFlag = fn_802E47F8(HID_KEY_LBRACKET);
-        gBindings[93].keyFlag = fn_802E47F8(HID_KEY_N);
-        gBindings[94].keyFlag = fn_802E47F8(HID_KEY_MINUS);
-        gBindings[95].keyFlag = fn_802E47F8(HID_KEY_R);
-        gBindings[96].keyFlag = fn_802E47F8(HID_KEY_SPACE);
-        gBindings[97].keyFlag = fn_802E47F8(HID_KEY_D);
-        gBindings[98].keyFlag = fn_802E47F8(HID_KEY_E);
-        gBindings[99].keyFlag = fn_802E47F8(HID_KEY_F);
-        gBindings[100].keyFlag = fn_802E47F8(HID_KEY_G);
-        gBindings[101].keyFlag = fn_802E47F8(HID_KEY_H);
-        gBindings[102].keyFlag = fn_802E47F8(HID_KEY_W);
-        gBindings[103].keyFlag = fn_802E47F8(HID_KEY_X);
-        gBindings[104].keyFlag = fn_802E47F8(HID_KEY_0);
-        gBindings[105].keyFlag = fn_802E47F8(HID_KEY_ENTER);
-        gBindings[106].keyFlag = fn_802E47F8(HID_KEY_SEMICOLON);
-        gBindings[107].keyFlag = fn_802E47F8(HID_KEY_QUOTE);
-        gBindings[108].keyFlag = fn_802E47F8(HID_KEY_BACKTICK);
-        gBindings[109].keyFlag = fn_802E47F8(HID_KEY_I);
-        gBindings[110].keyFlag = fn_802E47F8(HID_KEY_J);
+        gBindings[73].keyFlag = getKeyHistorySlotStub(HID_KEY_1);
+        gBindings[74].keyFlag = getKeyHistorySlotStub(HID_KEY_RBRACKET);
+        gBindings[75].keyFlag = getKeyHistorySlotStub(HID_KEY_EQUALS);
+        gBindings[76].keyFlag = getKeyHistorySlotStub(HID_KEY_3);
+        gBindings[77].keyFlag = getKeyHistorySlotStub(HID_KEY_O);
+        gBindings[78].keyFlag = getKeyHistorySlotStub(HID_KEY_4);
+        gBindings[79].keyFlag = getKeyHistorySlotStub(HID_KEY_5);
+        gBindings[80].keyFlag = getKeyHistorySlotStub(HID_KEY_6);
+        gBindings[81].keyFlag = getKeyHistorySlotStub(HID_KEY_T);
+        gBindings[82].keyFlag = getKeyHistorySlotStub(HID_KEY_7);
+        gBindings[83].keyFlag = getKeyHistorySlotStub(HID_KEY_8);
+        gBindings[84].keyFlag = getKeyHistorySlotStub(HID_KEY_9);
+        gBindings[85].keyFlag = getKeyHistorySlotStub(HID_KEY_HASH);
+        gBindings[86].keyFlag = getKeyHistorySlotStub(HID_KEY_BACKSLASH);
+        gBindings[87].keyFlag = getKeyHistorySlotStub(HID_KEY_U);
+        gBindings[88].keyFlag = getKeyHistorySlotStub(HID_KEY_M);
+        gBindings[89].keyFlag = getKeyHistorySlotStub(HID_KEY_P);
+        gBindings[90].keyFlag = getKeyHistorySlotStub(HID_KEY_2);
+        gBindings[91].keyFlag = getKeyHistorySlotStub(HID_KEY_S);
+        gBindings[92].keyFlag = getKeyHistorySlotStub(HID_KEY_LBRACKET);
+        gBindings[93].keyFlag = getKeyHistorySlotStub(HID_KEY_N);
+        gBindings[94].keyFlag = getKeyHistorySlotStub(HID_KEY_MINUS);
+        gBindings[95].keyFlag = getKeyHistorySlotStub(HID_KEY_R);
+        gBindings[96].keyFlag = getKeyHistorySlotStub(HID_KEY_SPACE);
+        gBindings[97].keyFlag = getKeyHistorySlotStub(HID_KEY_D);
+        gBindings[98].keyFlag = getKeyHistorySlotStub(HID_KEY_E);
+        gBindings[99].keyFlag = getKeyHistorySlotStub(HID_KEY_F);
+        gBindings[100].keyFlag = getKeyHistorySlotStub(HID_KEY_G);
+        gBindings[101].keyFlag = getKeyHistorySlotStub(HID_KEY_H);
+        gBindings[102].keyFlag = getKeyHistorySlotStub(HID_KEY_W);
+        gBindings[103].keyFlag = getKeyHistorySlotStub(HID_KEY_X);
+        gBindings[104].keyFlag = getKeyHistorySlotStub(HID_KEY_0);
+        gBindings[105].keyFlag = getKeyHistorySlotStub(HID_KEY_ENTER);
+        gBindings[106].keyFlag = getKeyHistorySlotStub(HID_KEY_SEMICOLON);
+        gBindings[107].keyFlag = getKeyHistorySlotStub(HID_KEY_QUOTE);
+        gBindings[108].keyFlag = getKeyHistorySlotStub(HID_KEY_BACKTICK);
+        gBindings[109].keyFlag = getKeyHistorySlotStub(HID_KEY_I);
+        gBindings[110].keyFlag = getKeyHistorySlotStub(HID_KEY_J);
         gInputBindingsReady = 1;
     }
     gInputBindingTable = (const char **)lbl_803342D0;
