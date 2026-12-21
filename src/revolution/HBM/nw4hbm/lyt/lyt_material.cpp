@@ -270,6 +270,12 @@ const TexSRT* detail::ConvertOffsToPtr<TexSRT>(const void* baseAddress, unsigned
     return reinterpret_cast<const TexSRT*>(reinterpret_cast<unsigned>(baseAddress) + offset);
 }
 
+// detail::ConvertOffsToPtr<TexCoordGen>: returns a pointer to the TexCoordGen
+// located `offset` bytes past `baseAddress` (offsets relative to a resource block).
+template <> const nw4hbm::lyt::TexCoordGen* nw4hbm::lyt::detail::ConvertOffsToPtr<nw4hbm::lyt::TexCoordGen>(const void* baseAddress, unsigned offset) {
+    return reinterpret_cast<const nw4hbm::lyt::TexCoordGen*>(reinterpret_cast<unsigned>(baseAddress) + offset);
+}
+
 template <>
 const res::Texture* detail::ConvertOffsToPtr<res::Texture>(const void* baseAddress, unsigned offset) {
     // Turn a byte offset inside a resource block into a typed pointer into that block.
