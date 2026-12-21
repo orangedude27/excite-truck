@@ -222,7 +222,7 @@ void *fn_801288AC(void *, s32, char *, s32);
 #pragma scheduling on
 #pragma cplusplus off
 
-/* Debug heap allocation wrapper: allocate `size` bytes tagged with `label`, using allocation source id 1 ("MemAlloc"). */
+/* taggedMemAlloc: allocate `size` bytes tagged with `label` from the debug heap ring, via MemAllocRing with allocation source id 1 ("MemAlloc"). */
 s32 taggedMemAlloc(void *label, void *size) {
     MemAllocRing(label, size, 1);
 }
