@@ -77,7 +77,7 @@ extern void MRollCarIcon_deletingDestructor(void*);
 /* Destructor thunk for MRollCarIcon: `child` points 0x10 into the object (a secondary
  * base); recover the MRollCarIcon base and tail-call its destructor MRollCarIcon_deletingDestructor.
  * The delete flag passes through to it in r4 from our caller. */
-void MRollCarIcon_deletingDestructorThunk(void* child) {
+/* Secondary-base destructor thunk: recovers the MRollCarIcon base (child-0x10) and tail-calls its deleting destructor; delete flag passes through in r4. */ void MRollCarIcon_deletingDestructorThunk(void* child) {
     MRollCarIcon_deletingDestructor((u8*)child - 0x10);
 }
 
