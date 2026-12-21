@@ -34,7 +34,7 @@ extern int stringListInit(int, int);
 extern void stringListAppend(int, void *, int);
 extern void stringListDestroy(int, int);
 extern int strlen(const char *);
-extern void fn_8023F870(void);
+extern void timedActionNoOpCallback(void);
 extern void noopMenuActionCallback(void);
 extern int gTimedActionEndMs, gTimedActionStartMs;
 extern unsigned char gTimedActionComplete;
@@ -78,7 +78,7 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
     values[10] = 0;
     values[12] = 8;
     values[11] = (int)&lbl_8055BABC;
-    values[13] = (int)fn_8023F870;
+    values[13] = (int)timedActionNoOpCallback;
     values[14] = 1;
     values[15] = 0;
 
@@ -838,7 +838,7 @@ int fn_8023F694(void) {
     return (runDescriptorUiFlow(args, -999, -999, 1) + 2) == 0;
 }
 
-void fn_8023F870(void) {
+void timedActionNoOpCallback(void) {
     /* Intentionally empty no-op callback; occupies a UI menu entry's function-pointer slot when no action is needed. */
 }
 
