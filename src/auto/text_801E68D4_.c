@@ -230,8 +230,8 @@ void *loadAnimResource(char *path) {
 }
 
 /* Set the byte-sized flag at offset 0xC of an animation-data object (whose name string starts at +0x10). */
-void setAnimDataFlag(void* animData, s8 value) {
-    ((s8*)animData)[0xC] = value;
+void setAnimDataFlag(void *animData, s8 value) {
+    ((s8 *)animData)[0xC] = value;
 }
 
 typedef unsigned int u32;
