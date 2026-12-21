@@ -96,7 +96,7 @@ extern void *lbl_8055E6D8;
 extern int *getReplayFrameSlot();
 extern int getNextRingIndex();
 extern int getReplayQueueFrameTick(int);
-extern int fn_801B47AC(int);
+extern int getReplayRingIndex(int);
 extern int Abend_Log(int *, ...);
 extern int operatorNew(int, int *);
 extern int constructReplayStateMachine();
@@ -208,7 +208,7 @@ extern "C" void resetFramePool(int arg0) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
-int fn_801B47AC(int ring) {
+int getReplayRingIndex(int ring) {
     /* Return the replay ring's start/current index, stored at +0x20 of the
      * queue state subobject (used as QueueStart when walking the frame pool). */
     return *(int *)(ring + 0x20);
@@ -381,7 +381,7 @@ int hasReplayFrames(char *queue) {
 int getReplayQueueFrameTick(int queueState) {
     /* Return the tick of the replay queue's current frame: the first field of the 12-byte
      * ReplayFrame at the frame pool's current index (pool object at queueState+4). */
-    return *getReplayFrameSlot(queueState + 4, fn_801B47AC(queueState + 4));
+    return *getReplayFrameSlot(queueState + 4, getReplayRingIndex(queueState + 4));
 }
 
 int getPreviousReplayFrameTick(int arg0);
@@ -414,10 +414,10 @@ void getReplayFrameAt(int queue, int index) {
 void findReplayFrameIndex(int queue, int targetTick) {
     /* Advance a cursor over the queue at arg0 to reach position arg1: count
        how many 6-byte steps lie between arg1 and the queue base (getReplayQueueFrameTick),
-       seed from the start index (fn_801B47AC of the subobject at +4), then step
+       seed from the start index (getReplayRingIndex of the subobject at +4), then step
        forward that many times with getNextRingIndex. */
 #define QueueBase getReplayQueueFrameTick
-#define QueueStart fn_801B47AC
+#define QueueStart getReplayRingIndex
 #define QueueStep getNextRingIndex
     int count;
     int value;
