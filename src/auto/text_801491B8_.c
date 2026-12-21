@@ -5760,7 +5760,7 @@ void textEntryNoopSlot0x20(void) {
 }
 
 /* Empty no-op callback. */
-void textEntryNoopSlot0x28(void) {
+/* Empty virtual at slot +0x28 of the text-entry-record vtable lbl_8032E160, after textEntryNoopSlot0x24; reached only through the vtable. */ void textEntryNoopSlot0x28(void) {
 
 }
 
