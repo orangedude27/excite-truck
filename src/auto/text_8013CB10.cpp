@@ -1994,7 +1994,7 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
  * arguments between the progress-gauge stage fn_8013F0A0 and the icon/text
  * stage fn_8013F580, and its body compiles to a bare 'blr'.  The original
  * kept the call site, so the (empty) function has to stay in the build. */
-extern "C" void zoneHudNoopStage(void) {
+/* Empty no-op stage of the zone HUD draw pass (drawZoneHudPlayer); the original kept the call site, so this must stay. */ extern "C" void zoneHudNoopStage(void) {
 
 }
 
