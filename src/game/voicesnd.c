@@ -1053,7 +1053,7 @@ void VoiceSnd_unmute(void *self) {
 }
 #pragma pop
 /* Set the playback rate (offset 0x24) of a VoiceSnd, mixed into its voices every frame. */
-void voiceSndSetRate(VoiceSnd *snd, float rate) { snd->rate = rate; }
+/* Set the playback rate (VoiceSnd+0x24) of a sound; VoiceMixerDevice_Update mixes it into the voices every frame. */ void voiceSndSetRate(VoiceSnd *snd, float rate) { snd->rate = rate; }
 
 typedef float f32;
 typedef signed int s32;
