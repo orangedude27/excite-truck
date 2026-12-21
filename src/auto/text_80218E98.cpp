@@ -6793,7 +6793,7 @@ extern "C" void selectPrevEnabledItem(void *);
 
 /* No-op hook: the text/menu widget code forwards its object here after
  * resetting the tracked values at +0x408..+0x41C; this build ignores it. */
-extern "C" void notifySelectionChanged(void) {
+/* Intentional no-op: do-nothing default pre-draw hook in the widget/layout code. */ extern "C" void notifySelectionChanged(void) {
 }
 
 extern "C" s32 rowListOnCursorKey(void *list, s32 key) {
