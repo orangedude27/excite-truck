@@ -1654,7 +1654,7 @@ extern "C" s32 fn_8021A804(void *widget, s32 message) {
 }
 
 /* Cursor-bound icon widget (0x25C bytes), built by constructCursorIconWidget (vtable
- * lbl_8033F298, UI layout node types 16 and 27 in fn_80211690) and by the plain
+ * lbl_8033F298, UI layout node types 16 and 27 in initUiSubsystem) and by the plain
  * constructCursorWidget (vtable sCursorWidgetVtable), which watches only the cursor.  The base
  * widget (constructWidget) keeps its box at +0x04/+0x08, the values it watches at
  * +0x30 (stride 0x10, count +0x230, added by addWidgetNotifyData), the drawer that

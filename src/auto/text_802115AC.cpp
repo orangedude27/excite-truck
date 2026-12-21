@@ -297,7 +297,7 @@ extern "C" s32 isDollarTagged(u8 *data) {
     return ((s8) *data - 0x24) == 0;
 }
 
-extern "C" void fn_80211690(s32 arg0)
+extern "C" void initUiSubsystem(s32 arg0)
 {
   char **srow;
   const char *base = (const char *) kNoLastLayoutSentinel;
@@ -549,7 +549,7 @@ extern "C" void fn_80211690(s32 arg0)
 }
 
 #pragma use_lmw_stmw off
-/* Shuts the UI subsystem down again; takes the same mode as the fn_80211690 bootstrap.
+/* Shuts the UI subsystem down again; takes the same mode as the initUiSubsystem bootstrap.
  * Deletes the 8x4 table of UI sound objects and clears it, frees the five tables and
  * pools that bootstrap built, and shuts the three subsystems it started back down.
  * A non-zero mode is the full teardown: it also releases the two menu-arrow art sets,
@@ -559,7 +559,7 @@ extern "C" void fn_80211690(s32 arg0)
 extern "C" void shutdownUISubsystem(int mode) {
 #pragma scheduling invalid_target
     struct Obj { virtual ~Obj(); };
-    struct SoundSlot { char pad[8]; Obj *sounds[4]; }; /* the Ent18 fn_80211690 fills */
+    struct SoundSlot { char pad[8]; Obj *sounds[4]; }; /* the Ent18 initUiSubsystem fills */
     int j;
     bool isMinimalShutdown;
     int i;
@@ -567,7 +567,7 @@ extern "C" void shutdownUISubsystem(int mode) {
 
 #define s_soundSlots      gUiSoundGroups /* 8 x {name, f32, 4 sound objects} = 0xC0 bytes */
 #define s_artSets         lbl_80490528 /* 3 x 4 art sets loaded by name, 0 when not loaded */
-#define s_heapBytesAtInit lbl_8055EF18 /* heap in use when fn_80211690 set the UI up */
+#define s_heapBytesAtInit lbl_8055EF18 /* heap in use when initUiSubsystem set the UI up */
 
     HomeMenu_setMode(0); /* home-menu mode: the normal shutdown message */
     isMinimalShutdown = (mode == 0);
@@ -617,7 +617,7 @@ extern "C" void shutdownUISubsystem(int mode) {
 #undef s_heapBytesAtInit
 }
 #pragma use_lmw_stmw reset
-extern "C" void fn_80211690(s32);
+extern "C" void initUiSubsystem(s32);
 extern "C" void shutdownUISubsystem(int);
 extern "C" int KERNEL_GetTimeMs(void);
 extern "C" int HomeMenu_isActive(void);
@@ -628,8 +628,8 @@ extern "C" float lbl_80563434;
 extern "C" float lbl_80563440;
 extern "C" float lbl_80563444;
 extern "C" double lbl_80563448;
-/* Bootstraps the UI subsystem (fn_80211690) in mode 1 during game-menu init. */
-extern "C" void fn_80211F44(void) { fn_80211690(1); }
+/* Bootstraps the UI subsystem (initUiSubsystem) in mode 1 during game-menu init. */
+extern "C" void fn_80211F44(void) { initUiSubsystem(1); }
 
 /* Shuts the UI subsystem down for good: the counterpart of the fn_80211F44
  * bootstrap. The non-zero argument takes shutdownUISubsystem's full-release path,
@@ -637,8 +637,8 @@ extern "C" void fn_80211F44(void) { fn_80211690(1); }
  * fonts (a zero argument there only drops two entries of that table). */
 extern "C" void shutdownUiCompletely(void) { shutdownUISubsystem(1); }
 
-/* True while the UI subsystem (set up by fn_80211690) has no mode active: sUiMode == 0. */ extern "C" int isUiModeInactive(void) {
-    /* True while the UI subsystem set up by fn_80211690 has no mode active (its mode flag is still 0). */
+/* True while the UI subsystem (set up by initUiSubsystem) has no mode active: sUiMode == 0. */ extern "C" int isUiModeInactive(void) {
+    /* True while the UI subsystem set up by initUiSubsystem has no mode active (its mode flag is still 0). */
     #define s_uiMode sUiMode
     return s_uiMode == 0;
     #undef s_uiMode
