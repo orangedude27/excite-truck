@@ -5097,9 +5097,9 @@ extern "C" void* fn_801A2C9C(void* node) {
     return (u8*)node + 0x44;
 }
 
-extern "C" f32 getShapeBoundingRadius(void* object) {
-    /* Return this collision shape's bounding radius (stored at +0x178). */
-    return *(f32*)((u8*)object + 0x178);
+/* Return this collision shape's bounding radius (stored at +0x178). */
+extern "C" f32 getShapeBoundingRadius(void *shape) {
+    return *(f32 *)((u8 *)shape + 0x178);
 }
 
 extern "C" void drawChildBeamSphereSingleRadius(void *shape) {
