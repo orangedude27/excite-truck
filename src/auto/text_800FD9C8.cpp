@@ -13,9 +13,9 @@ extern "C" void __ct__Q44nw4r3snd6detail10BasicSoundFv(void*);
 extern "C" void __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void*, void*);
 extern "C" u8 lbl_80326D00[16];
 extern "C" void detachSoundHandle(void* arg0);
-extern "C" u32 lbl_8055DE70;
+extern "C" u32 gpStrmSoundObject;
 
-extern "C" u32 lbl_8055DE70;
+extern "C" u32 gpStrmSoundObject;
 extern "C" char lbl_80326C88[];
 extern "C" s32 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56nw4hbm3snd6detail10StrmPlayer15StartOffsetTypeliPQ56nw4hbm3snd6detail10StrmPlayer12StrmCallbackUl(void*, void*, s32, s32, s32, s32, s32);
 extern "C" void detachSoundHandle(void* arg0);
@@ -204,7 +204,7 @@ extern "C" s32 getStrmSoundPlayer(s8* sound) {
 
 extern "C" u32* getStrmSoundObjectPointerPtr(void) {
     /* Return the address of the sound-library pointer global initialized to the shared nw4r sound dummy value. */
-    return &lbl_8055DE70;
+    return &gpStrmSoundObject;
 }
 extern "C" void Shutdown__Q46nw4hbm3snd6detail10BasicSoundFv(void *);
 extern "C" int OSDisableInterrupts(void);

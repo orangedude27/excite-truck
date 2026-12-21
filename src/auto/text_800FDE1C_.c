@@ -13,7 +13,7 @@ extern u32 s_sndDummy;
 
 /* Sound-library object pointer, handed out by getStrmSoundObjectPointerPtr (StrmSound unit);
  * this module's static constructor gives it its default target. */
-#define gpSndObject lbl_8055DE70
+#define gpSndObject gpStrmSoundObject
 extern u32 gpSndObject;
 
 void initSndObjectPointer(void);
@@ -22,7 +22,7 @@ void initSndObjectPointer(void);
 DECL_SECTION(".ctors") funcptr_t D_802ED0FC = initSndObjectPointer;
 
 /* Static constructor: point the sound-library object pointer gpSndObject
-   (lbl_8055DE70) at the nw4r sound library's shared dummy value s_sndDummy (sndDummyValue). */
+   (gpStrmSoundObject) at the nw4r sound library's shared dummy value s_sndDummy (sndDummyValue). */
 void initSndObjectPointer(void) {
     gpSndObject = (u32)&s_sndDummy;
 }
