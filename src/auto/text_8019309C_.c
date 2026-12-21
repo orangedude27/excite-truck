@@ -4201,7 +4201,7 @@ void fn_80198EA0(int slotIndex) {
   extern void setTruckStateFlag260D(int, int);
   extern void fn_80136EA4(int, int);
   extern void setProxerRowActive(int, int, int);
-/* Stub: always reports 0 (no value / unsupported) for its interface. */
+/* Interface stub for a callback that has no value to report: always returns 0. */
 int alwaysZeroIntStub(void) { return 0; }
 extern void fn_801958D8();
 extern void fn_80195F6C(void *, void *);
