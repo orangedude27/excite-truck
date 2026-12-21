@@ -2441,7 +2441,7 @@ extern s32 sPuddleTag;
     }
 }
 /* Trivial stub callback between the puddle-entry adder and the score lookup; does nothing. */
-void noopPopupDrawStub(void) {
+/* Empty popup-id 3 draw stub: drawPopupExtras calls it with the screen-centre x, y and a size, but it does nothing in this build. */ void noopPopupDrawStub(void) {
 
 }
 
