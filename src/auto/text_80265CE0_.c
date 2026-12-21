@@ -37,7 +37,7 @@ extern void fn_80128668(void *);
 /* No-op per-frame loop-start subsystem hook: called first in the main-loop
  * iteration AppMain, paired with endFrameHook at its end; this build leaves
  * it empty. */
-void beginFrameHook(void) {}
+/* No-op per-frame loop-start subsystem hook: called first in the main-loop iteration AppMain, paired with endFrameHook at its end; this build leaves it empty. */ void beginFrameHook(void) {}
 
 /* No-op per-frame loop-end subsystem hook: paired with beginFrameHook at the
  * start of each main-loop iteration (AppMain); this build leaves it empty. */
