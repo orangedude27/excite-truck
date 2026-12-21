@@ -1418,7 +1418,7 @@ float fn_802C0D2C(void) {
     return 1.0f;
 }
 
-unsigned int getEnabledFlag(void) {
+/* Reports the enabled flag (always 1) so callers treat this object as active. */ unsigned int getEnabledFlag(void) {
 #define ENABLED_FLAG 1
     /* Constant-valued getter: reports the enabled flag so callers treat this object as active. */
     unsigned int enabled = ENABLED_FLAG;
