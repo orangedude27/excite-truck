@@ -1143,8 +1143,8 @@ extern "C" void notifyAllHybrids(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801B665C(void);
-/* If the owner's sub-object at +0x10 exists, invoke its ninth virtual method (vtable +0x2C), then call the no-op hook fn_801B665C. */
+extern "C" void noopChildNotifiedHook(void);
+/* If the owner's sub-object at +0x10 exists, invoke its ninth virtual method (vtable +0x2C), then call the no-op hook noopChildNotifiedHook. */
 extern "C" void notifyChild(void *owner) {
     class VTable {
     public:
@@ -1163,7 +1163,7 @@ extern "C" void notifyChild(void *owner) {
     if (child != 0) {
         ((VTable *)child)->f9();
     }
-    fn_801B665C();
+    noopChildNotifiedHook();
 }
 #pragma cplusplus reset
 

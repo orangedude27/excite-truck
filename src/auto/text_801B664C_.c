@@ -22,7 +22,7 @@ void noopRacerRebindHook(int racerObject) {
 /* No-op reset hook; called from resetHybridDriver. */ void noopHybridResetHook(void) {}
 
 /* No operation. */
-void fn_801B665C(void) {}
+void noopChildNotifiedHook(void) {}
 
 /* No operation. */
 void fn_801B6660(void) {}
