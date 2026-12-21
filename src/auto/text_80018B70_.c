@@ -51,7 +51,7 @@ typedef struct UnlockableTable {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void getUnlockModeForPlayer(void) {
+/* GetCurrentPlayerUnlockMode thunk: tail-call to the per-player mode getter whose result gates non-car unlockables in isUnlockableAllowed. */ void getUnlockModeForPlayer(void) {
 #define GetCurrentPlayerMode getCurrentPlayerCareerScore
     /* GetCurrentPlayerUnlockMode: tail-call thunk forwarding to the per-player
        mode getter whose result gates non-car unlockables in isUnlockableAllowed. */
