@@ -8913,7 +8913,7 @@ extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask
     return (s32)p;
 }
 #pragma pop
-extern "C" void resetArenaCursor(void) {
+/* Tail-call alias that resets the arena bump-allocation cursor via setArenaCursor. */ extern "C" void resetArenaCursor(void) {
     /* Arena reset: tail-call the cursor setter with the caller's new address in r3. */
     setArenaCursor();
 }
