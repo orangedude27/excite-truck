@@ -160,7 +160,8 @@ void fn_801ADB34(void *subObject) {
 }
 
 extern void getObstacleNotifier(void **);
-/* Forwards to getObstacleNotifier, which reads the owning object's interface pointer at +0x240; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
+/* Thunk for the obstacle notifier slot: recovers the owning obstacle from a sub-object
+   pointer (minus 0x23C) and returns its notifier interface at +0x240. */
 void getObstacleNotifierThunk(void *subObject) {
     getObstacleNotifier((void **)((u8 *)subObject - 0x23C));
 }
