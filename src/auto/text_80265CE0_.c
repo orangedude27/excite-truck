@@ -93,7 +93,7 @@ void fn_80265D88(void) {}
 
 /* No-op scene-init subsystem hook: called from the scene setup sequence
  * (beginWorldCommon) with the scene-data pointer; this build leaves it empty. */
-void worldSceneInitStub(void *sceneData) {}
+/* No-op scene-init subsystem hook: called from the scene setup sequence (beginWorldCommon) with the scene-data pointer; this build leaves it empty. */ void worldSceneInitStub(void *sceneData) {}
 
 /* No-op subsystem-shutdown stub: called from WorldEndCommon (endWorldCommon)
  * among the race-subsystem teardown hooks; this build leaves it empty. */
