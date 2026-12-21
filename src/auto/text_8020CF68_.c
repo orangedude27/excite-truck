@@ -82,7 +82,7 @@ extern long hasTrackMusicSongs(void); /* trackmusic.c: true when at least one tr
  * found at least one song (its song count is > 0).  The options menu stepper
  * fn_8020D0CC calls it when the selection lands on entry 2 and steps past that
  * entry again when no song is available. */
-int menuHasTrackMusicSongs(void) {
+/* Menu wrapper: true once the dash has found at least one track-music song (hasTrackMusicSongs). */ int menuHasTrackMusicSongs(void) {
     return hasTrackMusicSongs();
 }
 
