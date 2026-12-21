@@ -23,7 +23,7 @@ extern void applyWeatherFog(void);
 extern void renderSwlMapFallback(void);
 extern long GetPlayerCarIndex(long);
 extern void setupCarPreviewScreen(void *, long, long);
-extern void fn_8001A1F0(void);
+extern void noopFrameStepHook(void);
 extern void setFadeColorByViewMode(void);
 extern void DrawList_setViewport(long, long, long, long);
 extern void setTextureUpdateEnabled(int);
@@ -560,7 +560,7 @@ extern "C" void drawSceneObjects(void) {
         carEntry = 0;
     setupCarPreviewScreen(sPlayerDrawListBase, (long)((unsigned char *)carEntry + 0x28),
                 ((long)sRacerCount - 1) == 0);
-    fn_8001A1F0();
+    noopFrameStepHook();
     setFadeColorByViewMode();
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     setTextureUpdateEnabled((int)((long)sRacerCount <= 2));

@@ -277,7 +277,7 @@ extern "C" void TruckDraw_destroyRecord(int *record) {
 
 #pragma opt_unroll_loops reset
 #pragma cplusplus reset
-void fn_8001A1F0(void) {
+void noopFrameStepHook(void) {
     /* No-op: reserved per-frame hook, empty in this build (called from the step update). */
 }
 
