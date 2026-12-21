@@ -162,7 +162,7 @@ u32 fn_80215FDC(void) {
 }
 
 /* Read and return the byte at the given pointer. */
-u8 fn_80215FF4(u8 *pValue) {
+u8 getOptionByteValue(u8 *pValue) {
     return *pValue;
 }
 
