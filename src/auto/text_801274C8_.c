@@ -237,7 +237,7 @@ s32 soundSystemNoopStatusCallback(void) {
 /* No-op entry hook run at the top of the debug-heap allocator (MemAllocRing) and
  * deallocator (MemFreeRing): a lock/profiling hook that does nothing in this
  * build. */
-void heapNoopHook(void) {
+/* No-op hook called at the top of the debug-heap allocator (MemAllocRing) and deallocator (MemFreeRing): the lock/profiling hook does nothing in this build. */ void heapNoopHook(void) {
 
 }
 
