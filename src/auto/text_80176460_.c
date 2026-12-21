@@ -12,7 +12,7 @@ extern s32 MemStream_create(s32);
 extern s32 MemStreamPtr_create(void);
 extern void MemStreamPtr_rewind(void);
 extern void invalidateWeatherParameters(void);
-extern void fn_80178DD0(void);
+extern void resetTerrainWeightsAlias(void);
 extern void initDriverSystem(void);
 extern void fn_801AE5A8(void);
 extern void registerWorldEventDebugDrawHandler(void);
@@ -203,7 +203,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   gGlobalTimeScale = lbl_80561B18;
   setGameFrameCount(0);
   invalidateWeatherParameters();
-  fn_80178DD0();
+  resetTerrainWeightsAlias();
   blk = (u32 *) base;
   part = blk;
   blk[1] = zero;
