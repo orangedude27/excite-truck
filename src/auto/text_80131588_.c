@@ -120,11 +120,10 @@ extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
     return nodeText;
 }
 
-/* Open the named value file ("*.val") and return its parsed VALT table
- * (Unk131588), or 0 if it cannot be fetched.  fn_80131588's second argument is
- * the quiet flag, so this variant reports "Can't get value file %s" when the
- * file is missing; getQuietValueFile is the silent one.  The caller releases the
- * table with releaseValueFile. */
+/* Open the named "*.val" value file and return its parsed VALT table
+ * (Unk131588), or 0 when the file cannot be fetched; the missing-file
+ * variant reports "Can't get value file %s" (getQuietValueFile is the
+ * silent one).  The caller releases the table with releaseValueFile. */
 Unk131588 *getValueFile(const char *fileName) { return fn_80131588((void *)fileName, 0); }
 
 /* Load the named value data with failure reports suppressed (silent flag 1): parses the
