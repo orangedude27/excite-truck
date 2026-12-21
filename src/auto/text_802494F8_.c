@@ -80,7 +80,7 @@ void getGripNameForSetting(void *gripSetting) {
 void fn_80249584(void) {}
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default/virtual hook. */
-void fn_80249588(void) {}
+void noOpDefaultHook(void) {}
 
 #pragma scheduling on
 /* Sound-entry filter callback: only for the "excite" contest (entryKey[2]), look
