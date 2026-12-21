@@ -1132,7 +1132,11 @@ extern double lbl_80562B78;
 #pragma paired_single off
 #pragma opt_common_subs on
 #pragma scheduling invalid_target
-int collectGroundLayersAboveHeight(int unused, int *out, int max, float x, float z, float thr)
+/* Collect the ids (GroundLayer.tableIndex) of the overlay layers covering the
+ * ground cell under world (worldX, worldZ) that stand taller than `threshold`
+ * there, writing at most `maxIds` of them to outIds and returning how many were
+ * written.  Returns 0 for untiled ground or a point no tile covers. */
+int collectGroundLayersAboveHeight(int context, int *outIds, int maxIds, float worldX, float worldZ, float threshold)
 {
   int mapX;
   int mapZ;
@@ -1153,13 +1157,12 @@ int collectGroundLayersAboveHeight(int unused, int *out, int max, float x, float
   float roundedX;
   float roundedZ;
   char *layer;
-  int temp;
   if (ground->tiled == 0)
   {
     return 0;
   }
-  gridX = ground->scaleX * (x + ground->offsetX);
-  gridZ = ground->scaleZ * (z + ground->offsetZ);
+  gridX = ground->scaleX * (worldX + ground->offsetX);
+  gridZ = ground->scaleZ * (worldZ + ground->offsetZ);
   roundedX = (gridX < lbl_80562B84) ? (gridX - lbl_80562B64) : (lbl_80562B64 + gridX);
   cellX = (int) roundedX;
   roundedZ = (gridZ < lbl_80562B84) ? (gridZ - lbl_80562B64) : (lbl_80562B64 + gridZ);
@@ -1168,7 +1171,7 @@ int collectGroundLayersAboveHeight(int unused, int *out, int max, float x, float
   {
     return 0;
   }
-  
+
   tileCoordX = (cellX / 32);
   tileCoordZ = cellZ / 32;
   mapX = tileCoordX - gGroundMinX;
@@ -1192,9 +1195,9 @@ int collectGroundLayersAboveHeight(int unused, int *out, int max, float x, float
     }
     else
     {
-      int temp2;
-      temp2 = tileId * 0x894;
-      node = (char *) ground->nodes + temp2;
+      int nodeOffset;
+      nodeOffset = tileId * 0x894;
+      node = (char *) ground->nodes + nodeOffset;
     }
   }
   if (node == 0)
@@ -1208,10 +1211,10 @@ int collectGroundLayersAboveHeight(int unused, int *out, int max, float x, float
     layer = (char *) ground->layers + firstLayer * 0x810;
     do {
       GroundLayer *overlay = (GroundLayer *) layer;
-      float h = (float) fabs(overlay->baseHeight + overlay->heightScale * (float) overlay->samples[cellInTileX][cellInTileZ]);
-      if ((h > thr) && (count < max))
+      float layerHeight = (float) fabs(overlay->baseHeight + overlay->heightScale * (float) overlay->samples[cellInTileX][cellInTileZ]);
+      if ((layerHeight > threshold) && (count < maxIds))
       {
-        out[count++] = *((int *) (layer + 0x808));
+        outIds[count++] = overlay->tableIndex;
       }
       nextLayer = overlay->next;
       if (nextLayer < 0) { break; }
