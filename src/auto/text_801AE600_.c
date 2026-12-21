@@ -902,7 +902,7 @@ void initRecordMgr(int *recordMgr) {
 /* No-op RecordMgr callback.  The end-of-race pass (fn_801AF6FC) fires it as
  * (record manager, result records, record count) once the RaceResult records
  * are ready, but this build ignores all three arguments. */
-void noopRaceResultsCallback(void) {
+/* No-op RecordMgr callback fired once the RaceResult records are ready; args ignored. */ void noopRaceResultsCallback(void) {
 
 }
 
