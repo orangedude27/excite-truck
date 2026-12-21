@@ -521,7 +521,7 @@ extern f32 sCurrentGameTime;
 }
 
 /* Empty no-op hook in the PSSystem code region; returns immediately without doing anything. */
-extern "C" void pssysNoopStub(void) {
+/* Empty no-op hook in the PSSystem code region; returns immediately, runs only via a pointer table. */ extern "C" void pssysNoopStub(void) {
 }
 
 extern void fn_80128668(void*);
