@@ -1970,7 +1970,7 @@ extern "C" s32 getNormalizedTrackerGain(const void *tracker, f32 *gain) {
 }
 #pragma pop
 /* Intentionally empty no-op method in this object's callback group; does nothing. */
-extern "C" void fn_80159724(void) {
+extern "C" void unusedBonusNoopHook(void) {
 }
 
 #pragma processor 750
