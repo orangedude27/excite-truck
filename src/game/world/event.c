@@ -1,7 +1,7 @@
 // world/event.cpp — event handler registry and dispatcher.
 // Recovered TU window 0x801EEFC8..0x801EF190 (see docs/attribution_analysis.md):
 // assert string "world/event.cpp: No handler for evt type %d".
-// The TU's static-init thunk fn_801EF188 (+ .ctors slot 0x802ED33C) remains in
+// The TU's static-init thunk registerStaticDtorRecord55EBD0 (+ .ctors slot 0x802ED33C) remains in
 // auto/text_801EF188_.c pending a promotion pass.
 
 /* Event-handler registry: 18 event types, each a row of 4 handler function
