@@ -306,7 +306,7 @@ void MRModel_SubmitDisplayEntries(int sortGroup) {
  * (void *(*)(void *)) cast with a group entry's id at the MRModel_SubmitInstance /
  * fn_802C58FC submit paths. It returns without touching any register, so the id
  * passes straight through as the data pointer handed to clampTextureSlotWeight. */
-void noopModelDisplayDataLookup(void) { }
+/* No-op default display-data lookup hook in the MRModel submit paths; returns the id unchanged as the data pointer. */ void noopModelDisplayDataLookup(void) { }
 
 #pragma push
 #pragma processor 750
