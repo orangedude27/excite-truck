@@ -1138,7 +1138,7 @@ extern "C" void notifyAllHybrids(void) {
 
 /* Thunk: forwards to notifyAllHybrids, which calls virtual method m16 on every
  * object registered in the listener list at hybridInstances. */
-void fn_80190E6C(void) {
+void notifyAllHybridsThunk(void) {
     notifyAllHybrids();
 }
 

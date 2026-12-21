@@ -1555,7 +1555,7 @@ void fn_80183E7C(void *arg0) {
     applyWaveAnimationOffsets();
 }
 
-extern void fn_80190E6C(void);
+extern void notifyAllHybridsThunk(void);
 extern int isDebugModeEnabled(void);
 extern void fn_80196A9C(void);
 extern void fn_801C56AC(void);
@@ -1650,7 +1650,7 @@ void updateVehiclePhysics(void) {
     void *r18, *node;
     char *r19;
 
-    fn_80190E6C();
+    notifyAllHybridsThunk();
     if (isDebugModeEnabled()) return;
     fn_80196A9C();
     fn_801C56AC();
