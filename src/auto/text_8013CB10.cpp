@@ -4391,7 +4391,7 @@ extern "C" f32 getSeven75Scalar(void) {
 
 /* Constant getter: this subsystem's flag is always true (1), likely a virtual
  * IsEnabled-style query returning a fixed value. */
-extern "C" u32 fn_80143C4C(void) { return 1; }
+extern "C" u32 alwaysEnabledFlag(void) { return 1; }
 
 extern "C" s32 createAnimList(s32);
 extern "C" void fn_80143DC8(void *);
