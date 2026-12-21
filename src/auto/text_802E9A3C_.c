@@ -1220,7 +1220,7 @@ char *getScannedSongPath(int songIndex) {
 
 /* Request a track-music song: publish its index to the global the audio thread
  * picks up (gPendingTrackMusicSong, -1 = no pending request). */
-void fn_802EC11C(void *songIndex) {
+void requestTrackMusicSong(void *songIndex) {
     #define gPendingSong gPendingTrackMusicSong
     gPendingSong = songIndex;
     #undef gPendingSong
