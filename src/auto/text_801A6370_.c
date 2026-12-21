@@ -263,7 +263,7 @@ extern float sCameraSeedMinusOne;
 
 extern void updateNodeTransform(void *);
 extern int fn_801A6724(void *);
-extern void fn_8018ADA4(void *, float);
+extern void setTruckFloat25DC(void *, float);
 extern void setTruckSteeringField25E0(void *, float);
 extern void fn_8018ADBC(void *, float);
 extern void fn_8018ADC4(void *, float);
@@ -341,7 +341,7 @@ extern int defaultProxer;
         fn_801BE168(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
     }
     if (*(unsigned char *)(camera + 0x2740) == 0 && *(int *)(camera + 0x2704) == 3) {
-        fn_8018ADA4(self, *(float *)(*(char **)(camera + 0x2700) + 0xD));
+        setTruckFloat25DC(self, *(float *)(*(char **)(camera + 0x2700) + 0xD));
         fn_8018ADCC(self, sZeroConst);
         if (*(int *)(*(char **)(camera + 0x2700) + 0x15) != -1)
             setCarGearDir(self, *(int *)(*(char **)(camera + 0x2700) + 0x15));

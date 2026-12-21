@@ -739,11 +739,11 @@ void setDriverCarHandle(void *driver, s32 truck) {
 
 extern void fn_8018ADBC(void *, f32);
 extern void setTruckSteeringField25E0(void *, f32);
-extern void fn_8018ADA4(void *, f32);
+extern void setTruckFloat25DC(void *, f32);
 /* ParkDriver virtual: zero the parked truck's steering fields (+0x25DC/+0x25E0) and force the rate at +0x25E4 to 1.0 so it snaps to the parked pose. */ void parkBoundCar(void *driver) {
     fn_8018ADBC(*(void **)((u8 *)driver + 8), 1.0f);
     setTruckSteeringField25E0(*(void **)((u8 *)driver + 8), lbl_805612F4);
-    fn_8018ADA4(*(void **)((u8 *)driver + 8), lbl_805612F4);
+    setTruckFloat25DC(*(void **)((u8 *)driver + 8), lbl_805612F4);
 }
 /* ParkDriver AIDriver virtual slot 8 (vtable offset 0x28) default implementation: a no-op, the
  * park-driving counterpart to NullDriver's fn_80135198 stub. */

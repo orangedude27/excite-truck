@@ -20,7 +20,7 @@ extern float lbl_805627A0;
 extern float lbl_805627A4;
 extern char lbl_80336A30[];
 extern void applySpinImpulse(void *, void *);
-extern void fn_8018ADA4(void *, float);
+extern void setTruckFloat25DC(void *, float);
 extern void applySpringForce(void *);
 extern void Abend_Log(const char *, ...);
 extern long appendEventRecord(long, long, long);
@@ -91,7 +91,7 @@ struct TrlrCar {
     Vec carPos;               /* 0x2748 the player's point in the level */
     struct PlayerCar *player; /* 0x2754 the player this trailer trails */
     f32 unk2758;              /* 0x2758 zeroed when the car is reset */
-    u8 flag275C;              /* 0x275C fn_801B97D8 turns it into a fn_8018ADA4 value */
+    u8 flag275C;              /* 0x275C fn_801B97D8 turns it into a setTruckFloat25DC value */
     u8 towed;                 /* 0x275D while set, the trailer hangs from the player */
 };
 
@@ -713,7 +713,7 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
     applySpinImpulse(car, &turn);
 
     if (car->towed == 0) {
-        fn_8018ADA4(car, car->flag275C != 0 ? lbl_80562780 : lbl_80562750);
+        setTruckFloat25DC(car, car->flag275C != 0 ? lbl_80562780 : lbl_80562750);
     } else {
         player = car->player;
         localDelta.x = player->position.x - ((Vec *)((char *)car + 0x60))->x;
@@ -732,7 +732,7 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
         limit = lbl_80562794;
         limit = limit < value ? limit : value;
         limit = limit > lbl_80562798 ? limit : lbl_80562798;
-        fn_8018ADA4(car, limit);
+        setTruckFloat25DC(car, limit);
     }
 
     if (car->flag275C == 0) {

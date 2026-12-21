@@ -2946,9 +2946,9 @@ void fn_8018A9F0(void *arg0, void *arg1)
 
 /* Set the truck's physics float at +0x25DC, the first of the triplet at
  * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState/fn_80183E7C) sets to 0/0/1. */
-void fn_8018ADA4(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
+void setTruckFloat25DC(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
 
-/* Set the truck's +0x25DC physics float (same field as fn_8018ADA4); callers such
+/* Set the truck's +0x25DC physics float (same field as setTruckFloat25DC); callers such
  * as smoothSteeringToward feed it a computed, sign-checked position value. */
 void setTruckSteerValue(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
 
