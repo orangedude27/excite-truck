@@ -1090,7 +1090,7 @@ typedef struct {
     fn_801564B0();
 }
 
-void destroySceneCallbackSingleton(void) {
+/* Scene-teardown wrapper: forwards to deleteSceneCallbackSingleton, which destroys the global PSSystem callback singleton and clears its pointer. */ void destroySceneCallbackSingleton(void) {
     deleteSceneCallbackSingleton();
 }
 
