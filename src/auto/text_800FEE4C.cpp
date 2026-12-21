@@ -689,7 +689,7 @@ extern "C" void *GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6
 
 /* Store value through out. The wave-parameter readers use this to place a
  * resolved wave-file pointer into their local ref-address buffer. */
-extern "C" void fn_800FEC1C(s32 *out, s32 value) {
+extern "C" void storeWaveParamRefAddress(s32 *out, s32 value) {
     *out = value;
 }
 

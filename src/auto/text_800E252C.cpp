@@ -4383,7 +4383,7 @@ extern "C" void *fn_800E8690(void *arg0, void *arg1, int arg2) {
 }
 
 extern "C" unsigned int GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(unsigned char, unsigned int, const void *);
-extern "C" void fn_800FEC1C(void *, void *);
+extern "C" void storeWaveParamRefAddress(void *, void *);
 extern "C" void ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv(void *, void *, const void *);
 extern "C" const char lbl_803224F0[], lbl_803226B0[], lbl_803226DC[];
 extern "C" char lbl_80559818;
@@ -4418,7 +4418,7 @@ void *nw4hbm::snd::detail::BankFileReader::ReadWaveParam(WaveData *waveData, int
     data = *(unsigned int *)((char *)entry + 0x10);
     bank = (void *)(unsigned int)GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(type, data, base);
     if (bank == 0) return 0;
-    fn_800FEC1C(pad, bank);
+    storeWaveParamRefAddress(pad, bank);
     return ((void *(*)(void *, void *, const void *))ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv)(pad, waveData, waveFile);
 }
 #pragma pop

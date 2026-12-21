@@ -15,7 +15,7 @@ extern "C" char lbl_80327944[];
 extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
-extern "C" int fn_800FEC1C(void*, const void*);
+extern "C" int storeWaveParamRefAddress(void*, const void*);
 extern "C" int ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv(void*, void*, const void*);
 extern "C" char lbl_80327AF4[];
 extern "C" void initSoundParamBlock(void*);
@@ -216,7 +216,7 @@ int nw4hbm::snd::detail::WsdFileReader::ReadWaveParam(int index, nw4hbm::snd::de
         unsigned int entryOffset = *(unsigned int*)(waveTable + waveIndex * 4 + 0xC);
         waveEntry = (void*)((unsigned int)entryOffset + (unsigned int)waveTable);
     }
-    fn_800FEC1C(waveEntryRef, waveEntry);
+    storeWaveParamRefAddress(waveEntryRef, waveEntry);
     return ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv(waveEntryRef, waveData, fileBase);
 }
 #pragma pop
@@ -807,7 +807,7 @@ extern "C" float fn_801013E4(void* player) {
     /* Return the boolean flag stored at offset 0x1D of the sound player. */
     return *((unsigned char*)p_player + 0x1D) != 0;
 }
-extern "C" int fn_800FEC1C(void*, const void*);
+extern "C" int storeWaveParamRefAddress(void*, const void*);
 extern "C" int ReadWaveParam__Q46nw4hbm3snd6detail14WaveFileReaderCFPQ46nw4hbm3snd6detail8WaveDataPCv(void*, void*, const void*);
 extern "C" char lbl_80327AF4[];
 extern "C" void initSoundParamBlock(void*);
