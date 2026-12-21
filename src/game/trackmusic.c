@@ -72,6 +72,7 @@ extern float lbl_80563400;
 extern void setMasterSoundVolume();
 extern void waitForMp3Abort();
 extern long clearTrackMusicRequest();
+extern void requestTrackMusicSong(long songIndex);
 extern long getTrackMusicSongCount(void);
 // Returns the "no song" sentinel (-1). Callers sometimes pass a mode argument (0/1/2), but this stub ignores it and always reports no song.
 /* Return the "no song" sentinel (-1); ignores any mode argument callers pass. */ long trackMusicNoneSong(void) { return -1; }
