@@ -4697,7 +4697,7 @@ extern "C" void zoneMasterNoopStub80144304(void) {
  * methods here -- 4-byte no-ops (zoneMasterNoopStub80144304, zoneMasterNoopStub, fn_80144310)
  * alternating with stubs that just return 0 (alwaysFalseZoneCallback, zoneStubReturnZero), the
  * shape a class with empty overrides leaves behind.  Does nothing. */
-extern "C" void zoneMasterNoopStub(void) {
+/* Empty no-op in the zone system's run of unimplemented vtable callbacks (zoneMasterNoopStub80144304/zoneMasterNoopStub/fn_80144310); compiles to a bare blr. */ extern "C" void zoneMasterNoopStub(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
