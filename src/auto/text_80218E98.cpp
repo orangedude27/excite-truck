@@ -6821,7 +6821,7 @@ extern "C" void clearMenuSoundListInputFlag(void *list) {
 }
 
 /* Return the number of rows in a sound list (MenuSoundList.rowCount at +0x2C8). */
-extern "C" s32 fn_802237E8(void *list) {
+extern "C" s32 getSoundListRowCount(void *list) {
     return *(s32 *)((u8 *)list + 0x2C8);
 }
 
@@ -6872,7 +6872,7 @@ struct MenuSoundList {
     u8 pad_0x30[0x234 - 0x30];
     u8 dirty;                    // 0x234 set to ask the list for an update
     u8 pad_0x235[0x2C8 - 0x235];
-    s32 rowCount;                // 0x2C8 rows in the list (fn_802237E8)
+    s32 rowCount;                // 0x2C8 rows in the list (getSoundListRowCount)
     u8 pad_0x2CC[0x378 - 0x2CC];
     s32 soundIds[1];             // 0x378 sound id of each row (getSoundListRowSoundId)
     u8 pad_0x37C[0x41C - 0x37C];
@@ -6890,7 +6890,7 @@ extern "C" void updateSoundListLevels(MenuSoundList *list, s32 fadeMode) {
     register f32 rowLevel;
     s32 soundMgr;
     s32 row = 0;
-    while (row < fn_802237E8(list)) {
+    while (row < getSoundListRowCount(list)) {
         if (row == *list->selected) {
             if (fadeMode == 2) rowLevel = zeroScalar;
             else rowLevel = highlightFadeSeconds;
