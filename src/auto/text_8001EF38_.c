@@ -213,7 +213,7 @@ int fn_8001EFC0(s32 counter, const char *name) {
 
 /* Thunk for gameplay code: add `amount` to lifetime statistic `stat` of the
  * object `objectName` in this session's pending achievements block. */
-void fn_8001EFC4(s32 stat, const char *objectName, s32 amount) {
+void addPendingNamedValueThunk(s32 stat, const char *objectName, s32 amount) {
     /* forwards to addPendingNamedValue, which does the actual recording */
     addPendingNamedValue(stat, objectName, amount);
 }

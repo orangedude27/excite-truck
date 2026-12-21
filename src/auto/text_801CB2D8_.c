@@ -1539,9 +1539,9 @@ void queueAwardPlace(int playerIndex, int place) {
 }
 
 extern int lookupContestRankIndex(int, int, int, float);
-extern void fn_8001EFC4(int, void *, int);
+extern void addPendingNamedValueThunk(int, void *, int);
 extern char lbl_80337D5C[];
-extern void fn_8001EFC4();
+extern void addPendingNamedValueThunk();
 /* Push an award/grade for an object: store newCount/newEntry, start playback if idle, then rank the contest score if the prior entry is stale. */ void pushAward(int playerIndex, int newCount, int newEntry) {
     unsigned char *awardsState;
     unsigned char *entry;
@@ -1582,9 +1582,9 @@ extern void fn_8001EFC4();
 
     entry = ((unsigned char *(*)(int))getCarRecord)(playerIndex);
     statData = entry + 0x88;
-    ((void (*)(int, void *, int))fn_8001EFC4)(0, statData, 1);
+    ((void (*)(int, void *, int))addPendingNamedValueThunk)(0, statData, 1);
     if (newEntry == 0)
-        ((void (*)(int, void *, int))fn_8001EFC4)(1, statData, 1);
+        ((void (*)(int, void *, int))addPendingNamedValueThunk)(1, statData, 1);
 
     if (*(int *)(awardsState + 0x2B4) < 0 && awardsState[0x2BC] != 0) {
         entrySlot = *(int *)(awardsState + 0x2AC);
