@@ -1513,7 +1513,7 @@ extern "C" f32 getSeqPlayerField30(void *seqPlayer) {
     return ((f32 *)seqPlayer)[0x30 / 4];
 }
 
-/* Return the f32 field at offset 0x2C of a sequence player object. */
+/* SeqPlayer getter: returns the f32 field stored at byte offset 0x2C. */
 extern "C" f32 getSeqPlayerField2C(void *seqPlayer) {
     return ((f32 *)seqPlayer)[0x2C / 4];
 }
