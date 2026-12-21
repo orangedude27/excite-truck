@@ -172,7 +172,7 @@ void fn_8022A5E4(void) {
 
 /* Shut down the style/config subsystem started by fn_8022A5E4: tail-call the sweep
    that destroys and clears every active 0x74-byte record in gUIStyleRecords. */
-void fn_8022A7D0(void) {
+void shutdownUiStyleSubsystem(void) {
     UIStyle_releaseAll();
 }
 

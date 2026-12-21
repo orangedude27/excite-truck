@@ -48,7 +48,7 @@ extern "C" void uiTableDestroy(s32, s32);
 extern "C" void destroyIfFlagged(s32, s32);
 extern "C" void destroyNameTable(s32, s32);
 extern "C" void shutdownUiWindowGroupSubsystem(void);
-extern "C" void fn_8022A7D0(void);
+extern "C" void shutdownUiStyleSubsystem(void);
 extern "C" void shutdownMusicSystem(void);
 extern "C" void releaseArtSet(s32);
 extern "C" void releaseImageArt(s32);
@@ -586,7 +586,7 @@ extern "C" void shutdownUISubsystem(int mode) {
     if (lbl_8055EF34 != 0) { destroyNameTable(lbl_8055EF34, 1); lbl_8055EF34 = 0; }
     /* Back down the three subsystems startUIMusic, fn_8022A5E4 and resetUiWindowGroupState started. */
     shutdownUiWindowGroupSubsystem();
-    fn_8022A7D0();
+    shutdownUiStyleSubsystem();
     shutdownMusicSystem();
     if (!isMinimalShutdown) {
         if (menuArrowArtSetA != 0) releaseArtSet(menuArrowArtSetA); /* the two menu-arrow art sets */
