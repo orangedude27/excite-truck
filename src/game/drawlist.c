@@ -771,7 +771,7 @@ void DrawList_beginOrthoDefault(void) {
 
 /* Tail-call wrapper for DrawList_RestoreNormalMode: restores the
  * normal GX render mode and reapplies the saved matrix state if pending. */
-void DrawList_endOrtho(void) {
+/* Ends an ortho pass: tail-call DrawList_RestoreNormalMode to return to the normal GX render mode and reload a saved matrix if pending. */ void DrawList_endOrtho(void) {
     DrawList_RestoreNormalMode();
 }
 
