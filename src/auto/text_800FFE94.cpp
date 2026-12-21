@@ -753,7 +753,7 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_80101300(void) 
 }
 
 /* Return the sound player's float parameter at +0x40. */
-extern "C" float fn_801013B4(void* player) {
+extern "C" float getWsdPlayerLpfFreq(void* player) {
     return *(float*)((char*)player + 0x40);
 }
 
