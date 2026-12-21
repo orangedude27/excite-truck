@@ -2160,7 +2160,7 @@ long fn_801AD868(void) {
 }
 
 /* Virtual method at vtable slot +0x34 (sDynamicObstacleVtable): default stub that reports a zero result (nothing to return). */
-long fn_801AD880(void) {
+long alwaysDisabledQueryStub(void) {
     return 0;
 }
 
