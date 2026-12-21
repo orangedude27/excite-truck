@@ -142,7 +142,7 @@ s32 retireSingleMovie(void) {
 
 /* Tail-call forward to playSingleMovie: enqueue movieName as the head of the
    single-movie list, passing its success/failure result straight back. */
-void queueSingleMovieByName(char *movieName) {
+/* Tail-call wrapper: hands movieName to playSingleMovie (queue it as the single movie) and forwards its result to startCredits. */ void queueSingleMovieByName(char *movieName) {
     playSingleMovie(movieName);
 }
 
