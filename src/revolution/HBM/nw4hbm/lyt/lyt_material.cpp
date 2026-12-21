@@ -236,6 +236,9 @@ void CopyGXTexObj(GXTexObj* pDst, const GXTexObj* pSrc) {
 /* Layout mirror of IndirectStage's four private u8 fields (types.h). */
 struct IndirectStageBytes { u8 texCoordGen; u8 texMap; u8 scaleS; u8 scaleT; };
 
+/* Layout mirror of AlphaCompare's four private u8 fields (types.h). */
+struct AlphaCompareBytes { u8 comp; u8 op; u8 ref0; u8 ref1; };
+
 namespace nw4hbm {
 namespace lyt {
 
