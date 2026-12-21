@@ -5029,7 +5029,7 @@ extern "C" void Start__Q210homebutton9RemoteSpkFv(void *remoteSpk) {
 }
 
 extern "C" void remoteSpkStop(OSAlarm *spk) {
-    /* Stop the remote speaker: cancel the periodic alarm embedded at +0x1A0 of the RemoteSpk object. */
+    /* Stop the remote speaker: cancel its periodic alarm embedded at +0x1A0 of the RemoteSpk object. */
     OSCancelAlarm((OSAlarm *)((u8 *)spk + 0x1A0));
 }
 
