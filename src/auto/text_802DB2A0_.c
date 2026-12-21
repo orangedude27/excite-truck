@@ -25,8 +25,8 @@ void noopBlurEffectPreHook(void) {
 /* No-op model-manager hook forwarded by mrModelHookNoopThunk; this build leaves it empty. */
 /* Empty model-manager hook: called from the water surface path (via mrModelHookNoopThunk with a wave period) but performs no action in this build. */ void mrModelHookNoop(void) {}
 
-/* No-op model-config hook: setWaterAmplitude forwards the water amplitude value
-   here, but this build leaves the setter empty. */
+/* No-op model-config hook: setWaterAmplitude forwards the water-surface amplitude
+   (in f1) here, but this build keeps no such setting. */
 void waterAmplitudeHook(void) {}
 
 /* No-op status-hook: mrmodel forwards each torn-down node's status byte
