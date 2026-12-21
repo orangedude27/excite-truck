@@ -5624,7 +5624,7 @@ void markNodeUsedWithValue(void *arg0, s32 value) {
     ((u8 *)object)[4] = 0;
 }
 
-void setNodeFlag5(void *object, signed char value) {
+/* Set the signed-char flag at byte 5 of the node (counterpart of isNodeFlag5Set). */ void setNodeFlag5(void *object, signed char value) {
     /* Set the signed-char flag at +5 of the object. */
     *((signed char *)object + 5) = value;
 }
