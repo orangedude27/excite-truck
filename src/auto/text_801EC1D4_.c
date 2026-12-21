@@ -917,8 +917,8 @@ void drawLeftoverVehicleParts(void *self) {
 #pragma pop
 
 /* Wrapper: run the plain/class-0 vehicle render pass (drawVehiclesForPass with group key 1). */
-void drawVehiclesPlainPass(long renderObj) {
-    drawVehiclesForPass(renderObj, 1);
+/* Vehicle draw pass entry for the plain (non-effect) vehicles: calls drawVehiclesForPass with pass key 1, which draws every vehicle whose effect group is not 1. */ void drawVehiclesPlainPass(long vehicleRender) {
+    drawVehiclesForPass(vehicleRender, 1);
 }
 
 /* Wrapper: run the effect/class-1 vehicle render pass (drawVehiclesForPass with group key 0). */
