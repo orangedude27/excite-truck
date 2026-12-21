@@ -966,7 +966,7 @@ extern float floatOnePointZero;
 #pragma dont_inline reset
 
 /* Return the address of the embedded field at offset 0x6C of base. */
-long getTriggerParamField6C(long base) { return base + 0x6C; }
+/* Return the address of the sound-id field at +0x6C of the trigger param block. */ long getTriggerParamField6C(long paramBase) { return paramBase + 0x6C; }
 
 /* Return the address of the embedded data at offset 0x118 of an object.
  * Companion accessors return the fields at +0x6C (getTriggerParamField6C) and +0x70
