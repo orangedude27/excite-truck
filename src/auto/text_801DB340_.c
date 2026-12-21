@@ -650,7 +650,7 @@ void initGroundFromTrackFile(void) {
 }
 
 /* No-op stub. */
-void noopWobjectTableCleanupStub(void) {
+/* No-op stub called by endWorldCommon after the object/wobject tables are freed. */ void noopWobjectTableCleanupStub(void) {
 
 }
 
