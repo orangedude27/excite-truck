@@ -380,7 +380,7 @@ extern void applyFieldRelocation(void *, s32);
     if (*(s32 *)field) *(s32 *)field += loadBase;
 }
 
-void fn_801EB6A4(void) {
+void noopGrafDisplayListStub(void) {
     /* Empty stub (returns immediately). */
 }
 
