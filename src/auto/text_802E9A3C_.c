@@ -1227,11 +1227,10 @@ void fn_802EC11C(void *songIndex) {
 }
 
 extern void *gPendingTrackMusicSong;
+/* Get the pending track-music song index (gPendingTrackMusicSong) the audio
+ * thread picks up (-1 = no pending song). */
 void* getPendingTrackMusicSong(void) {
-#define gPendingSong gPendingTrackMusicSong
-    /* Get the pending track-music song index the audio thread picks up (-1 = none). */
-    return gPendingSong;
-#undef gPendingSong
+    return gPendingTrackMusicSong;
 }
 
 /* Clear the pending track-music song request: reset the song index the audio
