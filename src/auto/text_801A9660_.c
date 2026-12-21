@@ -2316,6 +2316,6 @@ long fn_801ADAB8(void *owner) {
 }
 
 /* Activates the object whose handle is passed in arg1 via activateObstacle; arg0 is the unused interface owner. */
-void fn_801ADAC0(void *owner, long obj) {
+void activateObstacleThunk(void *owner, long obj) {
     activateObstacle((void *)obj);
 }
