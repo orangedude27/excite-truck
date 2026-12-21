@@ -473,7 +473,7 @@ M2C_UNK GetSoundType__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUl(s32);
 M2C_UNK ReadSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9SoundInfo(s32);
 
 M2C_UNK ReadSeqSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive12SeqSoundInfo(s32);
-extern "C" s32 fn_800F27F4(void *archive);
+extern "C" s32 soundArchiveReadSeqSoundInfo(void *archive);
 
 
 extern "C" s32 ReadStrmSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive13StrmSoundInfo(void *, u32, void *);
@@ -1172,7 +1172,7 @@ void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
 
     void *bankFileReader = *(void **)((u8 *)soundArchive + 0x10);
     u32 seqBankIndex = *(u32 *)((u8 *)seqPlayer + 4);
-    if (((s32 (*)(void *, u32, void *))fn_800F27F4)(
+    if (((s32 (*)(void *, u32, void *))soundArchiveReadSeqSoundInfo)(
             bankFileReader, seqBankIndex, scratch.seqInfo) == 0) {
         return 0;
     }

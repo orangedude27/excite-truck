@@ -673,7 +673,7 @@ extern "C" s32 soundArchiveReadSoundInfo(void *archive) {
 }
 
 M2C_UNK ReadSeqSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive12SeqSoundInfo(s32);
-extern "C" s32 fn_800F27F4(void *archive) {
+extern "C" s32 soundArchiveReadSeqSoundInfo(void *archive) {
     /* Read sequence sound info through this archive's file reader. */
     return ReadSeqSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive12SeqSoundInfo(*(s32*)((u8*)archive + 4));
 }
@@ -1644,7 +1644,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
     soundType = ((s32 (*)(void *, u32))soundArchiveGetSoundType)(*(void **)((u8 *)arg0 + 0x10), arg2);
     switch (soundType) {
     case 1:
-        if (((s32 (*)(void *, u32, void *))fn_800F27F4)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.local.seqInfo) == 0) {
+        if (((s32 (*)(void *, u32, void *))soundArchiveReadSeqSoundInfo)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.local.seqInfo) == 0) {
             return 3;
         }
         sound = allocSeqSound((s32)sound, soundCount, loop, arg3, arg4, arg2, (u8 *)arg0 + 0x78);
@@ -1935,7 +1935,7 @@ extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     if (((s32 (*)(void *, s32, s32 *))soundArchiveReadSoundInfo)(archive2, value, scratch.seqInfo) == 0) {
         return 1;
     }
-    if (((s32 (*)(void *, s32, s32 *))fn_800F27F4)(archive2, value, scratch.bankInfo) == 0) {
+    if (((s32 (*)(void *, s32, s32 *))soundArchiveReadSeqSoundInfo)(archive2, value, scratch.bankInfo) == 0) {
         return 1;
     }
     value = *(s32 *)((u8 *)arg3 + 4);
@@ -2031,7 +2031,7 @@ void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
 
     void *bankFileReader = *(void **)((u8 *)soundArchive + 0x10);
     u32 seqBankIndex = *(u32 *)((u8 *)seqPlayer + 4);
-    if (((s32 (*)(void *, u32, void *))fn_800F27F4)(
+    if (((s32 (*)(void *, u32, void *))soundArchiveReadSeqSoundInfo)(
             bankFileReader, seqBankIndex, scratch.seqInfo) == 0) {
         return 0;
     }
