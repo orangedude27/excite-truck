@@ -27,7 +27,8 @@ void noopRacerRebindHook(int racerObject) {
 /* No operation. */
 /* No-op hook at the end of queryHybridOffset's child offset query. */ void noopHybridOffsetQueryHook(void) {}
 
-/* No operation. */
+/* No-op body of the hybrid vtable slot +0x40, reached through the tail-call alias
+ * noopHybridSlot40Alias; the slot does nothing in this build. */
 void noopHybridSlot40Hook(void) {}
 
 /* Default/stub query hook: always reports false (zero) to the callers that gate optional callbacks on it. */
