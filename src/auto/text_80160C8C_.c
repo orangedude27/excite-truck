@@ -1466,7 +1466,7 @@ s32 challengeSystemEventAlias(s32 eventId) {
 }
 
 /* Empty stub. */
-void fn_80162170(void) {
+void challengeSystemNoopStub(void) {
 
 }
 
