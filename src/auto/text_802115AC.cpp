@@ -2427,7 +2427,7 @@ extern "C" void showConfirmBox(s32 titleMsg, s32 bodyMsg, s32 context) {
 
 extern void *lbl_8055EF38;
 #define gCurrentItemIndex lbl_8055EF38 // scratch item index handed to widget constructors
-extern "C" void* getCurrentItemIndex(void) {
+/* Returns the scratch item index (lbl_8055EF38) that widget constructors cache at field +0x23C; the global stays void* because MWCC rejects implicit pointer/int conversions at the scattered assignment sites. */ extern "C" void* getCurrentItemIndex(void) {
     /* Return the current item index that widget constructors copy into field +0x23C. */
     return gCurrentItemIndex;
 }
