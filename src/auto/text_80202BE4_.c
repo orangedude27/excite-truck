@@ -796,7 +796,7 @@ extern void gxSetDrawState(void*);
 }
 
 /* No-op stub in the rendering group: called during the scene draw sequence but does nothing. */
-void fn_80203EC0(void) {
+void noopSceneDrawHook(void) {
 
 }
 

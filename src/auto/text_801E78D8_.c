@@ -651,7 +651,7 @@ extern "C" void drawPlayerScene(void) {
     extern void DrawList_setViewport(long, long, long, long);
     extern void DrawList_loadMatrix(void *);
     extern void setSplitScreenRegionCopyValue(long);
-    extern void fn_80203EC0(void);
+    extern void noopSceneDrawHook(void);
     extern void beginModelBatch(void);
     extern void submitModelBatch(void);
     extern void mrModelFlushDisplayEntries(void);
@@ -703,7 +703,7 @@ extern "C" void drawPlayerScene(void) {
     GetPlayerCameraFloat54(-1);
     setSplitScreenRegionCopyValue((long)(*(void * volatile *)&CurrentPlayerIndex));
     stepSceneFrame(drawList, 0);
-    fn_80203EC0();
+    noopSceneDrawHook();
     beginModelBatch();
     ((void (*)(void))DrawSceneObjects)();
     submitModelBatch();
