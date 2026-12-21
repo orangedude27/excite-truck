@@ -2664,8 +2664,10 @@ extern "C" void fn_80215474(void *widget) {
     return 0;
 }
 
+/* Default no-argument virtual hook that reports a zero result; it sits beside
+ * defaultWidgetZeroQuery (the widget classes' zero-returning vtable default),
+ * and subclasses may override it. */
 extern "C" s32 defaultZeroResultHook(void) {
-    // Default VfWidget hook reporting a zero result (subclasses may override it).
     return 0;
 }
 
