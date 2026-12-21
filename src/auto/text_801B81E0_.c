@@ -371,7 +371,7 @@ extern "C" void activateArenaEventMaster(void) {
 }
 #pragma cplusplus off
 extern char arenaEventActive;
-/* Returns the arena-event master active flag (gStatusFlag). */
+/* Returns the arena-event master's active flag (gArenaEventActive). */
 char isArenaEventActive(void) {
     return arenaEventActive;
 }
