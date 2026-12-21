@@ -699,10 +699,10 @@ extern "C" void *GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6
     return NULL;
 }
 
-/* Store value through out. The wave-parameter readers use this to place a
- * resolved wave-file pointer into their local ref-address buffer. */
-extern "C" void storeWaveParamRefAddress(s32 *out, s32 value) {
-    *out = value;
+/* Store a resolved value through a pointer; the wave-parameter readers use this to
+ * place a resolved wave-file ref address into their local buffer. */
+extern "C" void storeWaveParamRefAddress(s32 *outPtr, s32 value) {
+    *outPtr = value;
 }
 
 extern "C" u32 GetSampleByDspAddress__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hbm3snd6detail7AxVoice6Format(const void *, u32, u32);
