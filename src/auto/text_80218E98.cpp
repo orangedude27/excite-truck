@@ -9317,7 +9317,7 @@ extern "C" void *destroyMovieWidget(void *widget, s32 deletingFlag) {
 }
 
 // Draw the current frame of the SWF animation this UI element owns (state handle at +0x244).
-extern "C" void fn_8022854C(void *obj){drawSw2Animation(*(s32*)((u8*)obj+0x244));}
+extern "C" void drawElementSw2Animation(void *obj){drawSw2Animation(*(s32*)((u8*)obj+0x244));}
 
 extern "C" void advanceAnimationFrame(s32);
 // Advance the SWF animation this UI element owns (state handle at +0x244) to its next frame.
