@@ -5097,7 +5097,7 @@ extern "C" void* fn_801A2C9C(void* node) {
     return (u8*)node + 0x44;
 }
 
-extern "C" f32 fn_801A2CA4(void* object) {
+extern "C" f32 getShapeBoundingRadius(void* object) {
     /* Return this collision shape's bounding radius (stored at +0x178). */
     return *(f32*)((u8*)object + 0x178);
 }
