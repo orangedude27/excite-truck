@@ -1218,5 +1218,5 @@ void CpuLight_DrawIndexedTriangles(LightVtx *__restrict vertices, s32 vertexCoun
  * display-list buffer: the caller passes the byte size (0x6000) in r3, which
  * this thunk forwards to the display-list allocator, whose returned base it
  * passes back as the vertex array. */
-void fn_802DD42C(void) { gxAllocDisplayListBuffer(); }
+void cpulightAllocVertexBuffer(void) { gxAllocDisplayListBuffer(); }
 
