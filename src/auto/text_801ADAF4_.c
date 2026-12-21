@@ -122,7 +122,8 @@ extern void postObstacleHitEvent(void **);
 }
 
 extern void setObstacleActive(void **);
-/* Forwards to setObstacleActive with the owning object, recovered from a sub-object pointer by subtracting 0x23C (default-event dispatch / clear active flag). */
+/* Notifier trampoline: recover the obstacle owner from its +0x23C sub-object and call
+ * setObstacleActive on it (dispatches the default event table, or clears the +0x220 flag). */
 void setObstacleActiveThunk(void *subObject) {
     setObstacleActive((void **)((u8 *)subObject - 0x23C));
 }
