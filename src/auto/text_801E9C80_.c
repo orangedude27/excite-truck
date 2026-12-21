@@ -223,7 +223,7 @@ void snapPointToGround(void *point) {
 #pragma scheduling on
 /* Thunk: reset the active-entry count via resetPendingEntryCount, emptying the pending
  * value-accumulation queue (sActiveEntryCount / pendingEntryCount). */
-void fn_801EA1D8(void) {
+void resetPendingEntryCountThunk(void) {
     resetPendingEntryCount();
 }
 

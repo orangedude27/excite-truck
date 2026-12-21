@@ -158,7 +158,7 @@ void resetSoundGroupCount(void) {
     PumpSystemTasks(); buildDifficultyInfo(); fn_80203C50(2); resetWheelSubsystem(); initCarInfo();
     createRaceResultTables(scene); PumpSystemTasks(); fn_80176460(scene + 0x3e4, scene, &viewFlags);
     if ((unsigned char)gSceneOwnedElsewhere == 0) noopWorldBeginHook(scene);
-    fn_801EA1D8(); initTransientWorldSystems(scene); initClothSystems(); resetViewToDefaults(scene + 0x3e4);
+    resetPendingEntryCountThunk(); initTransientWorldSystems(scene); initClothSystems(); resetViewToDefaults(scene + 0x3e4);
     setFadeColorByViewMode(); fn_801FFB6C(); waitForTrackEffectResources(); initArenaEvent(scene);
     createSceneCallbackSingleton(); fn_8013477C(scene); initStaticGobSubsystem(scene); fn_80265D8C(scene);
     updateProgressMessage("load track", lbl_80562DA0); initGroundFromTrackFile(0);
