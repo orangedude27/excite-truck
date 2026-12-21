@@ -3070,7 +3070,7 @@ struct BonusTracker {
     virtual void v7();
     virtual void v8();
     virtual void v9();
-    virtual void v10(s32);   // 0x30 what the group forwards (broadcastValueToTrackers); the trackers seen here leave it empty (fn_8015E0FC)
+    virtual void v10(s32);   // 0x30 what the group forwards (broadcastValueToTrackers); the trackers seen here leave it empty (bonusTrackerNoopSlot0x30)
     virtual void v11();
     virtual void v12();
     virtual void v13(s32);   // 0x3C what the group forwards (broadcastEventToTrackers); the air tracker flushes its progress here
@@ -4246,12 +4246,12 @@ extern "C" void fn_8015DD9C(Unk801577F0* arg0, void* arg1) {
 }
 #pragma pop
 /* No-op stub used by bonus-tracker vtables. */
-extern "C" void fn_8015E0FC(void) {
+extern "C" void bonusTrackerNoopSlot0x30(void) {
 }
 
 /* Trivial bonus-tracker vtable override: always reports 0. Nothing in the decomp
  * calls it directly; it is reached through a vtable slot, like the sibling
- * no-op stubs fn_8015E0FC and alwaysZeroTrackerStub. */
+ * no-op stubs bonusTrackerNoopSlot0x30 and alwaysZeroTrackerStub. */
 extern "C" s32 alwaysFalseTrackerStub(void) {
     return 0;
 }
@@ -4560,7 +4560,7 @@ extern "C" void broadcastEventWithCounterSound(void *arg0, int arg1) {
 #pragma use_lmw_stmw reset
 /* Hands the value to every bonus tracker this group owns: virtual slot 0x30 of the
  * "arraytracker" group forwards it to slot 0x30 of each tracker in its array (the
- * trackers seen here implement that slot as the empty fn_8015E0FC). */
+ * trackers seen here implement that slot as the empty bonusTrackerNoopSlot0x30). */
 extern "C" void broadcastValueToTrackers(ArrayTracker* group, s32 value) {
     s32 trackerOffset = 0;
     s32 trackerIndex = 0;
