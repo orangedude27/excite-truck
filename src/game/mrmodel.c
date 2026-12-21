@@ -2316,7 +2316,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
 }
 
 /* mrmodel: forward to the model-manager hook (mrModelHookNoop), a no-op in this build. */
-void mrModelHookNoopThunk(void) {
+/* Tail-branch thunk over the empty model-manager hook mrModelHookNoop. */ void mrModelHookNoopThunk(void) {
     mrModelHookNoop();
 }
 
