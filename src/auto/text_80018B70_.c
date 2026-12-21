@@ -51,7 +51,7 @@ typedef struct UnlockableTable {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_80018B70(void) {
+void getUnlockModeForPlayer(void) {
 #define GetCurrentPlayerMode getCurrentPlayerCareerScore
     /* GetCurrentPlayerUnlockMode: tail-call thunk forwarding to the per-player
        mode getter whose result gates non-car unlockables in isUnlockableAllowed. */
@@ -199,7 +199,7 @@ s32 fn_80018E3C(void) {
 }
 
 s32 fn_80018E40(void) {
-#define GetCurrentPlayerUnlockMode fn_80018B70
+#define GetCurrentPlayerUnlockMode getUnlockModeForPlayer
     /* GetCurrentUnlockModeForOtherCategories: tail-call the shared per-player
        mode getter whose result gates non-car unlockables in isUnlockableAllowed. */
     GetCurrentPlayerUnlockMode();
