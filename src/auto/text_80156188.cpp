@@ -516,7 +516,7 @@ extern f32 sCurrentGameTime;
 }
 
 /* Return the global PSSystem callback singleton pointer (sSceneCallbackSingleton) as an integer. */
-s32 getSceneCallbackSingleton(void) {
+/* Return the global PSSystem scene-callback singleton pointer (sSceneCallbackSingleton). */ s32 getSceneCallbackSingleton(void) {
     return (s32)sSceneCallbackSingleton;
 }
 
