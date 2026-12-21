@@ -630,12 +630,12 @@ int actionSequenceZeroResultStub(void) {
 }
 
 #pragma dont_inline on
-/* Start the given loaded action sequence (startActionSequence) with start flag 1;
- * fn_801D50B0 is the flag-0 twin. */
+/* Start the given registered action sequence right away: same call as its
+ * startFlag-0 twin fn_801D50B0, but with startFlag 1 (the "start" branch of
+ * startOrStopActionSequence). */
 void startActionSequenceNow(int sequence) {
     startActionSequence(sequence, 1);
 }
-
 /* Start the action sequence with start flag 0; startActionSequenceNow is the flag-1 twin. */
 void fn_801D50B0(int sequence) {
     startActionSequence(sequence, 0);
