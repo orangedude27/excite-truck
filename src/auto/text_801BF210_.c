@@ -62,7 +62,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern int field3CAddr(int);
   char *new_var;
   extern void setIdentityTransform(void *, int, int);
-  extern int fn_8017EAFC(int);
+  extern int getTriggerParamField118(int);
   extern int fn_8017EB04(int);
   extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
   extern void invalidateIndex(void);
@@ -311,7 +311,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     {
       int r26v = fn_801BF754(arg0);
       int r25v = field3CAddr(arg0);
-      fn_801C256C(*((int *) (((char *) found) + 0x214)), fn_8017EAFC(arg0), r25v + 0x24, r26v);
+      fn_801C256C(*((int *) (((char *) found) + 0x214)), getTriggerParamField118(arg0), r25v + 0x24, r26v);
     }
     return 1;
   }

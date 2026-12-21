@@ -361,7 +361,7 @@ extern float getCurrentGameTimeSeconds(void);
 extern int s_optionFlags;
 extern float floatOnePointFive;
 long getTriggerParamField6C(long);
-long fn_8017EAFC(long);
+long getTriggerParamField118(long);
 long fn_8017EB04(long);
 typedef const float *fn_8017DEE0_ptr;
 void fn_8017DEE0(void *, fn_8017DEE0_ptr, fn_8017DEE0_ptr, short, float);
@@ -949,7 +949,7 @@ extern float floatOnePointZero;
     case 2:
         if (*triggerFlag != 0) {
             soundId = *(short *)getTriggerParamField6C(param);
-            shortData = fn_8017EAFC(param);
+            shortData = getTriggerParamField118(param);
             fn_8017DEE0(obj, (fn_8017DEE0_ptr)fn_8017EB04(param), (fn_8017DEE0_ptr)shortData, soundId, floatOnePointZero);
             flags = s_optionFlags;
             isEnabled = 0;
@@ -971,7 +971,7 @@ long getTriggerParamField6C(long base) { return base + 0x6C; }
 /* Return the address of the embedded data at offset 0x118 of an object.
  * Companion accessors return the fields at +0x6C (getTriggerParamField6C) and +0x70
  * (fn_8017EB04); updateTriggerState passes all three to fn_8017DEE0. */
-long fn_8017EAFC(long base) { return base + 0x118; }
+long getTriggerParamField118(long base) { return base + 0x118; }
 
 /* Return the address of the embedded field at offset 0x70 of base. */
 long fn_8017EB04(long base) { return base + 0x70; }
