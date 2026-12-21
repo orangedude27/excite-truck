@@ -63,7 +63,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   char *new_var;
   extern void setIdentityTransform(void *, int, int);
   extern int getTriggerParamField118(int);
-  extern int fn_8017EB04(int);
+  extern int getTriggerParamField70(int);
   extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
   extern void invalidateIndex(void);
   extern void fn_801C256C(int, int, int, int);
@@ -182,7 +182,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
         setSpherePosition((void *) cb, frame.sp8);
       }
     }
-    mat3x4Copy(frame.sp50, fn_8017EB04(arg0));
+    mat3x4Copy(frame.sp50, getTriggerParamField70(arg0));
     translateTransformByPoint(frame.sp50, frame.sp8);
     setPanelLocalMatrix(found, frame.sp50);
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x118, lbl_805628B8, lbl_805628B8, lbl_805628B8);

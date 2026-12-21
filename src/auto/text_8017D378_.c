@@ -362,7 +362,7 @@ extern int s_optionFlags;
 extern float floatOnePointFive;
 long getTriggerParamField6C(long);
 long getTriggerParamField118(long);
-long fn_8017EB04(long);
+long getTriggerParamField70(long);
 typedef const float *fn_8017DEE0_ptr;
 void fn_8017DEE0(void *, fn_8017DEE0_ptr, fn_8017DEE0_ptr, short, float);
 /* Reset a ball body (vtable slot 0x10 of sBallBodyVtable): fully reset the object, snap it back to the spawn point of the object it follows, and clear moved/placed/needsReposition. When the game flags allow simulation (option bits 1 and 8), the follow-mode decision timer is also restarted 1.5 seconds into the future. */
@@ -950,7 +950,7 @@ extern float floatOnePointZero;
         if (*triggerFlag != 0) {
             soundId = *(short *)getTriggerParamField6C(param);
             shortData = getTriggerParamField118(param);
-            fn_8017DEE0(obj, (fn_8017DEE0_ptr)fn_8017EB04(param), (fn_8017DEE0_ptr)shortData, soundId, floatOnePointZero);
+            fn_8017DEE0(obj, (fn_8017DEE0_ptr)getTriggerParamField70(param), (fn_8017DEE0_ptr)shortData, soundId, floatOnePointZero);
             flags = s_optionFlags;
             isEnabled = 0;
             if ((flags & 1) && (flags & 8)) isEnabled = 1;
@@ -970,8 +970,8 @@ extern float floatOnePointZero;
 
 /* Return the address of the embedded data at offset 0x118 of an object.
  * Companion accessors return the fields at +0x6C (getTriggerParamField6C) and +0x70
- * (fn_8017EB04); updateTriggerState passes all three to fn_8017DEE0. */
+ * (getTriggerParamField70); updateTriggerState passes all three to fn_8017DEE0. */
 long getTriggerParamField118(long base) { return base + 0x118; }
 
 /* Return the address of the embedded field at offset 0x70 of base. */
-long fn_8017EB04(long base) { return base + 0x70; }
+long getTriggerParamField70(long base) { return base + 0x70; }
