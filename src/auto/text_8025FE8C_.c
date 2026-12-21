@@ -1606,14 +1606,14 @@ void initInlineBufferList3(void *list) {
     *(s32 *)((u8 *)inlineList + 4) = 0;
 }
 #pragma scheduling on
-/* No-op virtual stub in this build, next to fn_8026215C and the default
+/* No-op virtual stub in this build, next to selectorNoopVirtualStub2 and the default
  * getter selectorDisabledFeatureStub; no implementation is needed here. */
 /* No-op virtual stub in the selector UI; the build needs no implementation here. */ void selectorNoopVirtualStub(void) {
 }
 
 /* No-op virtual stub in this build, next to selectorNoopVirtualStub and the default
  * getter selectorDisabledFeatureStub; no implementation is needed here. */
-void fn_8026215C(void) {
+void selectorNoopVirtualStub2(void) {
 }
 
 /* Stub returning a default value of 0. */
