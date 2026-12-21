@@ -826,7 +826,7 @@ extern "C" int stricmp(const char *, const char *);
 #pragma dont_inline off
 extern "C" s32 constructDynamicTextWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" s32 initChoiceListWidget(void *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern "C" void fn_802168EC(void *, void *, s32);
+extern "C" void uiGroup_AddWidgetThunk(void *, void *, s32);
 extern "C" char lbl_8055B758[];
 extern "C" s32 constructColumnWidget(void *, void *, s32, s32);
 extern "C" s32 constructIntensityFade(void *, s32, void *, s32, s32);
@@ -1602,7 +1602,7 @@ extern "C" void fn_802123B8(void *arg0, void *arg1, void *arg2) {
         if (child == 0) child = findLayoutNode(arg2, (char *)arg1 + 0x40, 0x14);
         for (i = 0; i < count; ++i) {
             if (child != 0) *(s32 *)((char *)results[i] + 0x240) = *(s32 *)((char *)child + 8);
-            fn_802168EC(arg0, results[i], *(s32 *)((char *)arg1 + 0x88));
+            uiGroup_AddWidgetThunk(arg0, results[i], *(s32 *)((char *)arg1 + 0x88));
         }
     }
     *(s32 *)&lbl_8055EF38 = -1;
@@ -1706,7 +1706,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                         *(s32 *)((u8 *)in8 + 8) = z;
                         *(s32 *)((u8 *)in8 + 0xC) = z;
                         *(s32 *)((u8 *)in8 + 0x10) = z;
-                        fn_802168EC(out, rec, -1);
+                        uiGroup_AddWidgetThunk(out, rec, -1);
                     }
                     *(s32 *)&lbl_8055EF38 = ng;
                 }
@@ -1753,7 +1753,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                     *(s32 *)((u8 *)rec + 0x24C) = aC;
                     *(void **)((u8 *)rec + 0x248) = a8;
                     *(u16 *)((u8 *)rec + 0x244) = a10;
-                    fn_802168EC(out, rec, -1);
+                    uiGroup_AddWidgetThunk(out, rec, -1);
                 }
                 *(s32 *)&lbl_8055EF38 = ng;
                 break;
@@ -1794,7 +1794,7 @@ void fn_802141A0(void **arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                         *(s32 *)((u8 *)in8 + 8) = z;
                         *(s32 *)((u8 *)in8 + 0xC) = z;
                         *(s32 *)((u8 *)in8 + 0x10) = z;
-                        fn_802168EC(out, rec, -1);
+                        uiGroup_AddWidgetThunk(out, rec, -1);
                     }
                     *(s32 *)&lbl_8055EF38 = ng;
                 }
