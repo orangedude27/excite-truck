@@ -28,7 +28,7 @@ extern void fn_8025A50C(void), fn_8025CE78(void), fn_8025E034(void);
 extern void* uiMenuIndexSave;
 extern void setActiveWindowMenuIndex(void*);
 extern void* getActiveWindowMenuIndex(void);
-extern int lbl_8055F2E8;
+extern int gCarIconManagerRefCount;
 extern int gCarIconManager;
 extern void *operatorNew(int, void *);
 extern char lbl_803453B8[];
@@ -328,7 +328,7 @@ void fn_8025C204(int arg0, int arg1) {
     int heap2;
 
     base = lbl_80345258;
-    if (lbl_8055F2E8 == 0) {
+    if (gCarIconManagerRefCount == 0) {
         list = operatorNew(8, lbl_8055C114);
         if (list != 0) {
             items = getValueFile(lbl_80344760);
@@ -361,7 +361,7 @@ void fn_8025C204(int arg0, int arg1) {
             gCarIconManager = (int)list;
         }
     }
-    lbl_8055F2E8++;
+    gCarIconManagerRefCount++;
     carIcons = (void *)gCarIconManager;
 
     objs[0].f14 = 0;
@@ -579,8 +579,8 @@ void fn_8025C204(int arg0, int arg1) {
     if (win != 0) {
         showActiveWindowGroup(0x1F);
     }
-    heap2 = lbl_8055F2E8 - 1;
-    lbl_8055F2E8 = heap2;
+    heap2 = gCarIconManagerRefCount - 1;
+    gCarIconManagerRefCount = heap2;
     if (heap2 == 0) {
         void *l = (void *)gCarIconManager;
         if (l != 0) {

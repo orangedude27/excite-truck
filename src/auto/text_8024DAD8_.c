@@ -46,7 +46,7 @@ extern unsigned char lbl_803444D8[];
 extern unsigned char lbl_8055C0C0;
 extern void boundedSprintf(void *, s32, void *, ...);
 extern void *gCarIconManager;
-extern s32 lbl_8055F2E8;
+extern s32 gCarIconManagerRefCount;
 /* The two base vtables a menu object is torn down through, most-derived first:
  * sMenuScreenVtbl owns the resource at +0xCC, sMenuEntityVtbl the art set at
  * +0x24 and the object at +0x20. */
@@ -55,7 +55,7 @@ extern s32 lbl_8055F2E8;
 /* The record table every live menu object shares, and how many objects are still
  * using it: the last destructor runs CleanupEntries over it and drops it. */
 #define sMenuRecords     gCarIconManager
-#define sMenuRecordRefs  lbl_8055F2E8
+#define sMenuRecordRefs  gCarIconManagerRefCount
 extern unsigned int gMenuScreen;
 extern void *findCarStatsRecord(void *, void *);
 extern s32 getUnlockableLimits(void *, s32 *, s32 *);
@@ -292,7 +292,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
                 }
                 *(void **)m.sub = lbl_803444D8;
                 freeNewArrayBlock(*(s32 *)(m.sub + 0xcc));
-                if (--lbl_8055F2E8 == 0) {
+                if (--gCarIconManagerRefCount == 0) {
                     CleanupEntries(gCarIconManager);
                     gCarIconManager = 0;
                 }
@@ -309,7 +309,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
             }
             *(void **)m.sub = lbl_803444D8;
             freeNewArrayBlock(*(s32 *)(m.sub + 0xcc));
-            if (--lbl_8055F2E8 == 0) {
+            if (--gCarIconManagerRefCount == 0) {
                 CleanupEntries(gCarIconManager);
                 gCarIconManager = 0;
             }
@@ -327,7 +327,7 @@ extern "C" unsigned int fn_8024DAE0(s32 *out, s32 arg1, s32 idx, void **obj, s32
     gMenuScreen = 0;
     *(void **)m.screen = lbl_803444D8;
     freeNewArrayBlock(*(s32 *)(m.screen + 0xcc));
-    if (--lbl_8055F2E8 == 0) {
+    if (--gCarIconManagerRefCount == 0) {
         CleanupEntries(gCarIconManager);
         gCarIconManager = 0;
     }
@@ -364,7 +364,7 @@ extern "C" void *destroySelectableList(void *list, s32 deleteFlag) {
         if (list != 0) {
             *(void **)list = lbl_803444D8;
             freeNewArrayBlock(*(s32 *)((u8 *)list + 0xCC));
-            if (--lbl_8055F2E8 == 0) { CleanupEntries(gCarIconManager); gCarIconManager = 0; }
+            if (--gCarIconManagerRefCount == 0) { CleanupEntries(gCarIconManager); gCarIconManager = 0; }
             if (list != 0) {
                 *(void **)list = s_menuArtObjectVtable;
                 freeNewArrayBlock(*(s32 *)((u8 *)list + 0x18));
@@ -887,7 +887,7 @@ void *fn_8024F17C(void *arg0, void **arg1, s32 *arg2, s32 *arg3, void *arg4, voi
     M2C_FIELD(this_obj, s32, 0x2C) = 0;
     M2C_FIELD(this_obj, void *, 0) = lbl_803444D8;
     M2C_FIELD(this_obj, f32, 0x28) = 0.0f;
-    if (lbl_8055F2E8 == 0) {
+    if (gCarIconManagerRefCount == 0) {
         temp_r3_3 = operatorNew(8, &lbl_8055C114);
         if (temp_r3_3 != 0) {
 s32 __block_var_r22;
@@ -951,7 +951,7 @@ loop_20:
         }
         gCarIconManager = temp_r3_3;
     }
-    temp_r5_2 = lbl_8055F2E8; lbl_8055F2E8 = temp_r5_2 + 1;
+    temp_r5_2 = gCarIconManagerRefCount; gCarIconManagerRefCount = temp_r5_2 + 1;
     M2C_FIELD(this_obj, void *, 0xC8) = gCarIconManager;
     M2C_FIELD(this_obj, void *, 0xD0) = v_arg1;
     M2C_FIELD(this_obj, void *, 0x30) = v_arg2;

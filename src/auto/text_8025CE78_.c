@@ -22,7 +22,7 @@ extern void unloadModeResources(void);
 extern void loadModeResourcesThunk(int);
 extern char lbl_803454C8[];
 extern void *initRecordDisplay(void *);
-extern int lbl_8055F2E8;
+extern int gCarIconManagerRefCount;
 extern char lbl_8055C114, lbl_8055C10C;
 extern char lbl_80344760[];
 extern void *operatorNew(int, void *);
@@ -111,7 +111,7 @@ void fn_8025CE78(void)
   initRecordDisplay(buf4);
   initRecordDisplay(buf5);
   initRecordDisplay(buf6);
-  if (lbl_8055F2E8 == 0)
+  if (gCarIconManagerRefCount == 0)
   {
     list = operatorNew(8, &lbl_8055C114);
     if (list != 0)
@@ -195,7 +195,7 @@ void fn_8025CE78(void)
     }
     gCarIconManager = list;
   }
-  lbl_8055F2E8++;
+  gCarIconManagerRefCount++;
   *((void **) (buf0 + 0x424)) = gCarIconManager;
   *((void **) (buf1 + 0x424)) = gCarIconManager;
   *((void **) (buf2 + 0x424)) = gCarIconManager;
@@ -439,8 +439,8 @@ void fn_8025CE78(void)
   sp18 = *((int *) (lbl_802FA678 + 0x10));
   spC = &desc[0];
   runDescriptorUiFlow(&sp8, -0x3E7, -0x3E7, 1, 0, 5, base, &desc[0]);
-  heap2 = lbl_8055F2E8 - 1;
-  lbl_8055F2E8 = heap2;
+  heap2 = gCarIconManagerRefCount - 1;
+  gCarIconManagerRefCount = heap2;
   if (heap2 == 0)
   {
     void *l = gCarIconManager;
