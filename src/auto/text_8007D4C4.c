@@ -2760,7 +2760,7 @@ void btm_sco_acl_removed(BD_ADDR addr) {
     }
 }
 
-void fn_8007DEF4(void *p_msg) {
+void btuScoDataFree(void *p_msg) {
     /* Discard an incoming HCI SCO (audio) buffer in the BTU task. */
     GKI_freebuf(p_msg);
 }

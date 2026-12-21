@@ -5386,7 +5386,7 @@ void btu_task_msg_handler(void) {
     extern void btu_hcif_cmd_timeout(void);
     extern void hidh_proc_repage_timeout(TIMER_LIST_ENT *);
     extern void bta_sys_event(BT_HDR *);
-    extern void fn_8007DEF4(void *);       /* SCO data: freed straight away */
+    extern void btuScoDataFree(void *);       /* SCO data: freed straight away */
     extern void btm_rmt_name_request_timeout(void);         /* remote name request timed out */
     extern void noopBtuTimerType8(void);         /* timer type 8: nothing to do */
     extern void rfcProcessTimeout(void *);       /* RFCOMM MFC / port timeout */
@@ -5428,7 +5428,7 @@ void btu_task_msg_handler(void) {
                     l2c_link_segments_xmitted(p_msg);
                     break;
                 case BT_EVT_TO_BTU_HCI_SCO:
-                    fn_8007DEF4(p_msg);
+                    btuScoDataFree(p_msg);
                     break;
                 case BT_EVT_TO_BTU_HCI_EVT:
                     btu_hcif_process_event(p_msg);
@@ -11783,7 +11783,7 @@ void btm_sco_acl_removed(BD_ADDR addr) {
     }
 }
 
-void fn_8007DEF4(void *p_msg) {
+void btuScoDataFree(void *p_msg) {
     /* Discard an incoming HCI SCO (audio) buffer in the BTU task. */
     GKI_freebuf(p_msg);
 }
