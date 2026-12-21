@@ -650,7 +650,7 @@ void SoundTimer_SetRunning(void *timer) {
 /* "Null Sound" (the null mixer backend's Sound object, vtable lbl_8033C0E8),
  * vtable slot +0x58: the Sound interface method between Set3D (+0x54) and
  * setParam (+0x5C).  No recovered game code calls it through a sound, and the
- * voice backend's SndVoice leaves the same slot empty as well (fn_8020BCB0),
+ * voice backend's SndVoice leaves the same slot empty as well (voiceSndSlot58Stub),
  * so the null sound has nothing to do here either. */
 /* Null Sound's slot +0x58 method (between Set3D and setParam): nothing calls it; the voice backend leaves it empty too. */ void nullSoundSlot58Stub(void) {
 

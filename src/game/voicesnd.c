@@ -1101,7 +1101,7 @@ float voiceSndGetLength(VoiceSnd *snd) { return snd->length; }
  * reports "SndVoice::Set3D") and setParam (+0x5C).  No recovered game code
  * calls it through a sound and the null backend's "Null Sound" leaves the same
  * slot empty as well (nullSoundSlot58Stub), so a voice sound has nothing to do here. */
-void fn_8020BCB0(void) {
+void voiceSndSlot58Stub(void) {
 
 }
 
