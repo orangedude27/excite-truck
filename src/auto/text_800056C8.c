@@ -799,7 +799,7 @@ extern "C" void dispatchPlayerHudOverlay(s32 unused, s32 playerIndex) {
     return 0;
 }
 
-void fn_800063A4(void) {
+void dispatchPendingBannerMessages(void) {
     /* Dispatch hook: run any pending timer-name actions queued in sPendingBannerState,
      * via runPendingBannerMessages (reset the timer or invoke its two stored name callbacks). */
     runPendingBannerMessages();
