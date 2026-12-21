@@ -1558,7 +1558,7 @@ void fn_801F3D34(void *arg0, int arg1, void *arg2) {
 #pragma scheduling on
 #pragma processor default
 /* Empty stub. */
-void noopArrayElementConstructor(void) {
+/* Empty per-element constructor for the 0x18-byte record array built in fn_801F3D34 (does nothing). */ void noopArrayElementConstructor(void) {
 
 }
 
