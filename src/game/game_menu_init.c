@@ -77,7 +77,7 @@ extern void fn_802E9874(void*);
 extern void ignoreNandSaveCallbackNoop(void*);
 extern void nandSaveNoopHook2(void*);
 extern void ignoreMenuHandlerRegistrationNoop2(void*);
-extern void fn_802E9884(void*);
+extern void nandSaveNoopHook3(void*);
 extern void fn_802E9888(void*);
 extern void startMemoryUiFlow(void);
 extern void startTimedAction(void);
@@ -346,7 +346,7 @@ extern int fn_80028F94(char*, const char*, int);
     fn_802E9874((void*)fn_8023F0E8);
     ignoreNandSaveCallbackNoop((void*)fn_8023F4B8);
     nandSaveNoopHook2((void*)fn_8023F694);
-    fn_802E9884((void*)fn_8023EEF8);
+    nandSaveNoopHook3((void*)fn_8023EEF8);
     ignoreMenuHandlerRegistrationNoop2((void*)fn_8023F2C4);
     fn_802E9888((void*)fn_8023ED30);
     noopSceneCallbackInitHook();
@@ -401,7 +401,7 @@ void ShutdownGameMenuSubsystems(void) {
     /* Scene-callback de-registration hooks (registered with callbacks in InitGameMenuSubsystems);
        these are empty no-ops in this build. */
     ignoreMenuHandlerRegistrationNoop2(0);
-    fn_802E9884(0);
+    nandSaveNoopHook3(0);
     ignoreNandSaveCallbackNoop(0);
     fn_802E9874(0);
     nandSaveNoopHook(0);
