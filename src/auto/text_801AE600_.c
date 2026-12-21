@@ -102,7 +102,8 @@ short getPointsForPlacing(int context, short placing) {
 }
 
 #pragma dont_inline on
-/* Returns bit 0 of `flags` (1 when the low bit is set); callers use it to test whether an entry's 16-bit flag field marks it active/valid. */
+/* True when bit 0 of `flags` is set; callers test an entry's 16-bit flag field this way to
+ * check its active/valid mark. */
 int isFlagBitSet(int flags) {
     return flags & 1;
 }
