@@ -9627,7 +9627,7 @@ extern "C" void updateTextBoxDisplay(s32 arg0, f32 farg0) {
 
 /* Default no-op virtual in the TruckIface widget dispatch table (compiles to a
    bare return), alongside the vf6()/vf7() forwarding methods. */
-extern "C" void fn_80228DC0(void) { }
+extern "C" void modelViewSlot24Stub(void) { }
 
 /* clipImageHalvesHorizontal - switch to the canvas, then intersect its clip rect
    with the side-by-side halves of the image region at (x, y) (split at half of
