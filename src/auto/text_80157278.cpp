@@ -1794,8 +1794,8 @@ extern "C" f32 emitBonusTrackerValue(void* tracker, void*) {
     *(s32*)((u8*)listener + 8) = 0;
 }
 
-/* Return the speed at +0x25D4 of a frame-driven player; callers multiply it by one
- * 60 Hz frame (lbl_8056177C) to advance that player's progress counters. */
+/* Read the frame-driven player's speed (f32 at +0x25D4); callers scale it by one
+ * 60 Hz frame delta (lbl_8056177C) to advance that player's progress counters. */
 extern "C" f32 getFramePlayerSpeed(void* player) {
     return *(f32*)((u8*)player + 0x25D4);
 }
