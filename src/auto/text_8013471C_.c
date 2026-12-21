@@ -231,7 +231,7 @@ skip_clear:
 
   
 /* No-op AI hook: called once per frame from updateFrameData; reserved, does nothing. */
-void fn_80134994(void) {
+void updateAiFrameHook(void) {
 }
   
 /* Resets the AI subsystem: clears per-car state, reinitializes the AI car-info and
