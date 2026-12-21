@@ -631,13 +631,13 @@ int actionSequenceZeroResultStub(void) {
 
 #pragma dont_inline on
 /* Start the given registered action sequence right away: same call as its
- * startFlag-0 twin fn_801D50B0, but with startFlag 1 (the "start" branch of
+ * startFlag-0 twin stopActionSequenceNow, but with startFlag 1 (the "start" branch of
  * startOrStopActionSequence). */
 void startActionSequenceNow(int sequence) {
     startActionSequence(sequence, 1);
 }
 /* Start the action sequence with start flag 0; startActionSequenceNow is the flag-1 twin. */
-void fn_801D50B0(int sequence) {
+void stopActionSequenceNow(int sequence) {
     startActionSequence(sequence, 0);
 }
 
@@ -1143,7 +1143,7 @@ unsigned char getSequenceTriggerResets(void *sequence) {
             if (start != 0) {
                 startActionSequenceNow((int)sequence);
             } else {
-                fn_801D50B0((int)sequence);
+                stopActionSequenceNow((int)sequence);
             }
             return;
         }
