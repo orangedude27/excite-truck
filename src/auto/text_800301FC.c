@@ -1451,7 +1451,7 @@ void __AXDSPDoneCallback(void) {
 #undef s_dspSleepQueue
 }
 
-void fn_80032000(void) {
+void AXOutDspRequestCallback(void) {
     /* Empty DSPTask.requestCallback (task + 0x34) for the AX output DSP task:
      * AXOutDspTaskInit stores it alongside the init/resume/done callbacks, and the
      * DSP invokes it on a request mail.  AX output has no work for that mail,
@@ -1505,7 +1505,7 @@ void AXOutDspTaskInit(void)
   task->unk28 = __AXDSPInitCallback_80031F90;
   task->unk2C = AXOutDspResumeCallback;
   task->unk30 = __AXDSPDoneCallback;
-  task->unk34 = fn_80032000;
+  task->unk34 = AXOutDspRequestCallback;
   lbl_8055D76C = 0;
   OSInitThreadQueue(&AXOutDspSleepQueue);
   if (DSPReset() == 0)
