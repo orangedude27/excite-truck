@@ -1004,7 +1004,7 @@ s32 alwaysFalseInterfaceStubFirst(void) { return 0; }
  * before isRacerStillRacing, an entry of this file's big interface table betamasterVTable.
  * Nothing in the game's code calls it by name, so it only ever runs through the
  * pointer table its entry sits in. */
-void fn_8014ACCC(void) {
+void noopInterfaceStubFirst(void) {
 
 }
 
