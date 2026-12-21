@@ -3605,7 +3605,7 @@ s32 isChallengeCountdownActive(void *challenge) {
 }
 
 /* Member callback: ignores the object and forwards the slot index to the per-slot request builder. */
-void fn_80171208(void *self, s32 slotIndex) {
+void requestDeitySlotThunk(void *self, s32 slotIndex) {
     Deity_submitSlotRequest((void *)slotIndex);
 }
 
