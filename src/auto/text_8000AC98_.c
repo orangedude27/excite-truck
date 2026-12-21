@@ -26,7 +26,7 @@ extern int stateLabelOff, stateLabelSpecial, stateLabelGarage, stateLabelUnknown
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8000AC98(void) {
+void noopDefaultCallbackFirst(void) {
     /* No-op stub: the first of a run of empty default callback slots in this
      * module (alwaysFalseDefaultCallback, fn_8000ACA4, ...); does nothing in this build. */
 }
@@ -36,20 +36,20 @@ int alwaysFalseDefaultCallback(void) { return 0; }
 
 void fn_8000ACA4(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (fn_8000AC98, alwaysFalseDefaultCallback, fn_8000ACA4, ...); does nothing in this build. */
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, fn_8000ACA4, ...); does nothing in this build. */
     return;
 }
 
 void fn_8000ACA8(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (fn_8000AC98, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACA8, fn_8000ACAC);
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACA8, fn_8000ACAC);
        does nothing in this build. */
     return;
 }
 
 void fn_8000ACAC(void) {
     /* No-op callback stub: another empty default slot in this module's run
-       (fn_8000AC98, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACAC); does nothing here. */
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACAC); does nothing here. */
     return;
 }
 
@@ -74,7 +74,7 @@ int handleTuneDashOrInput(int inputCode) {
 
 void fn_8000AD20(void) {
     /* No-op callback stub: an empty default slot in this module's run of stubs
-       (fn_8000AC98, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACAC, fn_8000AD20);
+       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, fn_8000ACA4, fn_8000ACAC, fn_8000AD20);
        does nothing in this build. */
 }
 
