@@ -1369,7 +1369,7 @@ extern "C" void WaitForNamedResource(s32);
 extern "C" void releaseResourceSet(void *);
 /* Thunk: forwards a resource name to releaseResourceSet, which releases the named
  * resource (decrementing its refcount and unlinking it from the effect lists). */
-extern "C" void releaseResourceSetStub(void *resName) {
+/* Thunk: forwards a resource-set name to releaseResourceSet, which drops that set's references (and, at the last reference, releases the set and its effect entries). */ extern "C" void releaseResourceSetStub(void *resName) {
     releaseResourceSet(resName);
 }
 
