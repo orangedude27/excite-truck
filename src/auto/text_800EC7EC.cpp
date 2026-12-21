@@ -1453,7 +1453,7 @@ extern "C" u32* fn_800ECFD8(void) {
     return &lbl_8055DEA0;
 }
 
-extern "C" s32 fn_800ECFE0(void *stream) {
+extern "C" s32 memoryFileStreamGetSize(void *stream) {
     // Return a nw4r::snd MemoryFileStream's total size (buffer size at +0x18).
     return ((s32 *)stream)[0x18 / 4];
 }

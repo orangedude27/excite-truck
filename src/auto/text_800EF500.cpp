@@ -1460,14 +1460,14 @@ extern "C" u32* fn_800ECFD8(void) {
     return &lbl_8055DEA0;
 }
 
-extern "C" s32 fn_800ECFE0(void *stream) {
+extern "C" s32 memoryFileStreamGetSize(void *stream) {
     // Return a nw4r::snd MemoryFileStream's total size (buffer size at +0x18).
     return ((s32 *)stream)[0x18 / 4];
 }
 
 extern u32 lbl_8055DEA0;
 extern "C" s32 getStreamReadPos(void *obj) {
-    // Return the s32 field at offset 0x1C of an object (companion to fn_800ECFE0 at 0x18).
+    // Return the s32 field at offset 0x1C of an object (companion to memoryFileStreamGetSize at 0x18).
     return ((s32 *)obj)[0x1C / 4];
 }
 
