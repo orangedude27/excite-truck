@@ -4765,7 +4765,7 @@ extern "C" s32 fn_80144350(void) { return 0; }
 extern "C" void fn_80144358(void) {
 }
 
-// Trivial stub in this vtable's callback group; always returns 1 (true).
+/* Zone-system vtable callback stub (run fn_801442D4..alwaysTrueZoneStub): always reports one (true). */
 extern "C" u32 alwaysTrueZoneStub(void) { return 1; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
