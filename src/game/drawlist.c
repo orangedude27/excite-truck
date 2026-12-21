@@ -82,7 +82,7 @@ extern float lbl_80564F18;
 extern double lbl_80564F10;
 extern void gxSetViewportRect(int, int, int);
 extern float lbl_8055FC4C;
-extern float lbl_8055FC40;
+extern float gCameraFov;
 extern float sDisplayAspectScale;
 extern int cachedCullMode;
 extern int lbl_8055FC84;
@@ -117,7 +117,7 @@ extern int gCurrentModelColor;
 extern void gxSetFogColor(unsigned char, unsigned char, unsigned char);
 extern float gCameraNearClip;
 extern float gCameraFarClip;
-extern float lbl_8055FC40;
+extern float gCameraFov;
 extern float gViewBackupState[3];
 extern unsigned char gDrawListActive;
 extern int addMeshVertex(void);
@@ -928,7 +928,7 @@ extern int isPointInViewVolumeNoDepth(void *, unsigned char *, float);
 extern void setCameraProjection(float, float, float);
 extern float gCameraNearClip;
 extern float gCameraFarClip;
-extern float lbl_8055FC40;
+extern float gCameraFov;
 extern float gViewBackupState[];
 extern float lbl_80564F24, lbl_80564F28, lbl_8055FC88;
 extern float lbl_8055FC50, lbl_8055FC54, lbl_8055FC58;
@@ -974,7 +974,7 @@ void DrawList_reapplyProjection(void) {
 void *DrawList_saveProjection(void *out) {
 #define gNearClip gCameraNearClip
 #define gFarClip  gCameraFarClip
-#define gFov      lbl_8055FC40
+#define gFov      gCameraFov
     ((float *)out)[0] = gNearClip;
     ((float *)out)[1] = gFarClip;
     ((float *)out)[2] = gFov;
@@ -1002,7 +1002,7 @@ void *DrawList_saveProjection(void *out) {
 /* Return the effective view angle maintained by setCameraProjection (differs from raw fov when the far/near aspect correction is applied). */ float getViewAngle(void) { return sViewAngle; }
 
 /* Raw field-of-view input last applied through setCameraProjection. */
-#define sFov lbl_8055FC40
+#define sFov gCameraFov
 /* Return the current field-of-view value last applied through setCameraProjection. */
 float getFov(void) { return sFov; }
 
@@ -1015,7 +1015,7 @@ extern int setTexelScale();
 #define gViewBackup  gViewBackupState
 #define gNearClip    gCameraNearClip
 #define gFarClip     gCameraFarClip
-#define gFov         lbl_8055FC40
+#define gFov         gCameraFov
 #define gViewAngle   lbl_8055FC4C
 #define gRightSlope  lbl_8055FC44
 #define gViewSin     lbl_8055FC48
