@@ -1078,7 +1078,7 @@ void fn_802E6238(void) {}
 
 /* No-op voice-parameter setter: the sound mixer passes a voice handle and the
  * float from the sound's unused +0x34 field here, but this build discards it. */
-void fn_802E623C(void) {}
+void voiceSetParamDiscardNoop(void) {}
 
 /* Set a voice handle's auxiliary send flags (SND_SetAuxFlags, offset 0x18). */ void spuSetVoiceAuxFlags(void* voice, int flags) {
     // Set a voice handle's auxiliary send flags (SND_SetAuxFlags), stored at +0x18.
