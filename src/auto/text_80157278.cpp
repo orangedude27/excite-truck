@@ -3197,7 +3197,7 @@ struct ArrayTracker {
 #pragma pop
 /* Trivial constant accessor in the bonus scoring code: returns the fixed value 7
  * (a bonus category/type identifier; it takes no arguments). */
-extern "C" s32 fn_8015BCEC(void) { return 7; }
+extern "C" s32 alwaysReturnsSevenStub(void) { return 7; }
 
 extern "C" s32 lbl_8055A05C[];
 extern "C" s32 lbl_8055A05C[1];
