@@ -733,11 +733,10 @@ int loadMipTexture(void *loadedBlock, void *createParam, void *relocateBase) {
     return createNamedTexture(data, defaultTextureName, 0, param, base);
 }
 #pragma scheduling on
+/* Tail-call forwarder: pass the texture record handle in r3 through to drFreeTexture,
+   which drains pending GX work and frees the record's CLUT allocations and slot. */
 void freeTextureRecord(void) {
-#define releaseTexture drFreeTexture
-    /* Tail-forward the caller's texture handle to the texture-object releaser. */
-    releaseTexture();
-#undef releaseTexture
+    drFreeTexture();
 }
 
 /* No-op callback used throughout the texture module; intentionally does nothing. */ void textureNoopCallback(void) {
