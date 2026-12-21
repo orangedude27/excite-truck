@@ -3572,7 +3572,7 @@ extern void scaleCollisionGroup(void *, float);
 /* Initializes the pointed-to flag word with the default bitmask 0x0FF807FF. */
 /* Writes the default model draw-flag word (0x0FF807FF) into *drawFlags before MRModel_SubmitInstanceAt. */ void initDefaultModelDrawFlags(int *drawFlags) { *drawFlags = 0x0FF807FF; }
 
-/* Virtual accessor returning the fixed constant 0 (false). */
+/* Virtual/table slot that always returns the constant 0 (false); sibling of the empty stubs below. */
 int zeroReturnVirtual(void) { return 0; }
 
 /* No-op stub (empty function). */
