@@ -2644,7 +2644,7 @@ extern "C" void VfWidget_clearFlagAndMarkDirty(void *widget) {
  * its press handler vf13 while that flag is set, and its release handler
  * handleSliderRelease runs this update before clearing the flag.  The base widget has
  * nothing to refresh, so the default does nothing. */
-extern "C" void widgetDefaultUpdateStub(void *widget) {
+/* Base widget class (vtable sUiWidgetVtable) slot 0x4C default update handler, dispatched once the widget's switch-on flag at +0x244 is set; the base widget has nothing to refresh. */ extern "C" void widgetDefaultUpdateStub(void *widget) {
 
 }
 
