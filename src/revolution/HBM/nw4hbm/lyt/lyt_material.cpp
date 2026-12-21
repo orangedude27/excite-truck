@@ -270,6 +270,12 @@ const res::Texture* detail::ConvertOffsToPtr<res::Texture>(const void* baseAddre
     return reinterpret_cast<const res::Texture*>(reinterpret_cast<unsigned>(baseAddress) + offset);
 }
 
+template <>
+const char* detail::ConvertOffsToPtr<char>(const void* baseAddress, unsigned offset) {
+    // Turn a byte offset inside a resource block into a pointer to the string stored there.
+    return reinterpret_cast<const char*>(reinterpret_cast<unsigned>(baseAddress) + offset);
+}
+
 // The smaller of two byte counts, used to clamp texture/coord counts to the GX limits.
 template <> unsigned char nw4hbm::ut::Min<unsigned char>(unsigned char a, unsigned char b) {
     return (a > b) ? b : a;
