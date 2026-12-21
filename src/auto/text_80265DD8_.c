@@ -1153,7 +1153,7 @@ extern float sCurrentGameTime;
     return getCameraRecord(cameraIndex);
 }
 
-extern void fn_80267EE0(void);
+extern void getEventRegionFlagsThunk(void);
 extern int fn_801C5B68(void *, int);
 extern void requestJumpCamCameraMode(int, int), fn_80268E94(void *, int), setSoundManagerSlotData(void *, int);
 extern void *getRegisteredObject(int);
@@ -1226,7 +1226,7 @@ void fn_802678E8(void *arg0, int arg1)
   if (entity)
   {
     ((void (*)(void *, void *, int)) updateCameraPerFrame)(p, &frame.flag, arg1);
-    flags = ((int (*)(int)) fn_80267EE0)(*((int *) (p + 0x10)));
+    flags = ((int (*)(int)) getEventRegionFlagsThunk)(*((int *) (p + 0x10)));
     if (*((unsigned char *) ((*((char **) (p + 0x140))) + 0x260c)))
     {
       flags |= 0x20;
@@ -1234,7 +1234,7 @@ void fn_802678E8(void *arg0, int arg1)
   }
   else
   {
-    flags = ((int (*)(int)) fn_80267EE0)(*((int *) (p + 0x10)));
+    flags = ((int (*)(int)) getEventRegionFlagsThunk)(*((int *) (p + 0x10)));
   }
   fn_80268E94(p, arg1);
   frame.object = *((int *) (p + 0x20)); frame.matrix = p + 0x58; frame.extra = p + 0x120;
@@ -1366,7 +1366,7 @@ extern int lbl_8055F4A8;
 extern void invalidateIndex(int *);
 /* Tail-call wrapper for getEventRegionFlags: forwards the incoming event type (passed
  * in the first argument by callers) to compute its region/track flags. */
-void fn_80267EE0(void) {
+void getEventRegionFlagsThunk(void) {
     getEventRegionFlags();
 }
 
