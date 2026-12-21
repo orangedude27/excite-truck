@@ -3465,7 +3465,7 @@ typedef struct Work_80164D64 {
     u32 data[12];
 } Work_80164D64;
 /* Level-select menu vtable getter (slot 0x24): reports the `done` flag set by updateChallengeLevelSelectMenu; siblings isLevelSelectMenuDone/0x50 are identical. */
-unsigned char isLevelSelectMenuDoneA(void *menu) {
+/* Level-select menu vtable slot 0x24: report the `done` flag at +0x05 (same as slots 0x28/0x2C). */ unsigned char isLevelSelectMenuDoneA(void *menu) {
     return ((struct LevelSelectMenu *)menu)->done;
 }
 
