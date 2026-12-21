@@ -546,7 +546,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
 
 void uiTableDestroy(void *, unsigned int);
 /* Deleting destructor for nw4hbm::snd::detail::DisposeCallbackManager. */
-void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void *this_, s32 deletingFlag) {
+void *DisposeCallbackManager_deletingDestructor(void *this_, s32 deletingFlag) {
     if (this_) {
         if (this_ != 0) {
             uiTableDestroy(this_, 0);

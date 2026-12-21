@@ -44,12 +44,12 @@ extern void refreshSelectedContest(void*);
     refreshContestValueTable((char*)valueTableSubobject - 0x34);
 }
 
-extern void __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110(void*);
+extern void DisposeCallbackManager_deletingDestructor(void*);
 /* C++ this-adjusting destructor thunk: the pointer received is a base subobject
    at +0x34 inside a DisposeCallbackManager, so adjust back to the object start
    and tail-call the real destructor. */
 void DisposeCallbackManagerDeleteThunk(void* subobject) {
-    __dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_8024A110((char*)subobject - 0x34);
+    DisposeCallbackManager_deletingDestructor((char*)subobject - 0x34);
 }
 
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x18
