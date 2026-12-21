@@ -4640,7 +4640,7 @@ extern "C" void releaseZoneMasterResources(void *zone) {
 
 }
 
-extern "C" void zoneMasterSlot18Noop(void) {
+/* No-op virtual slot in the ZoneMaster vtable (lbl_8032CAF0); compiles to a bare 'blr'. */ extern "C" void zoneMasterSlot18Noop(void) {
     /* No-op callback stub of the zone system: an empty virtual slot (second in
    the zoneMasterSlot14Noop/zoneMasterSlot18Noop/... run) of the ZoneMaster vtable lbl_8032CAF0.
    Does nothing; compiles to a bare 'blr'. */
