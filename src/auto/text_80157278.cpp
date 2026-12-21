@@ -3864,7 +3864,7 @@ extern "C" s32 getPendingScoreCountB(void* object) {
 }
 
 // Trivial callback stub in this player's vtable group; always returns 1 (true).
-extern "C" u32 fn_8015D37C(void) { return 1; }
+extern "C" u32 alwaysTrueStubC(void) { return 1; }
 
 extern "C" void fn_8015D384(Unk801577F0* arg0) {
 int __repair_literal;
