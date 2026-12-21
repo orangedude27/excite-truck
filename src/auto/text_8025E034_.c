@@ -73,7 +73,7 @@ extern void freeNewArrayBlock(void *);
 extern void *acquireCarIconManager(void);
 extern void populateTimesScreen(void *);
 extern void *initTimesRowObject(void *);
-extern void fn_8025F9B8(void *, int);
+extern void setTimesRowCarIconManager(void *, int);
 extern int nextTimesScreenEvent(void);
 extern int fn_8025ECBC(void);
 extern void refreshTimesScreenPanes(void);
@@ -126,7 +126,7 @@ void fn_8025E034(void)
             if (obj != 0)
                 obj = initTimesRowObject(obj);
             ctx.objs[i] = obj;
-            fn_8025F9B8(obj, (int)ctx.heap);
+            setTimesRowCarIconManager(obj, (int)ctx.heap);
         }
     }
     ctx.cur = 0;
@@ -1011,7 +1011,7 @@ extern "C" void populateTimesScreen(void *arg0)
         }
     }
 }
-void fn_8025F9B8(void* seqObj, int heap) {
+void setTimesRowCarIconManager(void* seqObj, int heap) {
     // Store the sound sequence heap handle in the object's field at +0x18.
     *(int*)((char*)seqObj + 0x18) = heap;
 }
