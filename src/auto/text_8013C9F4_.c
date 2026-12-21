@@ -88,7 +88,7 @@ void fn_8013CAA8(void) {
 }
 
 /* Default/stub method: reports zero (false / no result) for a vtable-dispatched query. */
-s32 fn_8013CAAC(void) {
+s32 returnZeroVtableStub(void) {
     return 0;
 }
 
