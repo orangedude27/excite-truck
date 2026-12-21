@@ -2440,7 +2440,7 @@ copy_done:
 
 /* State getter of a RingMaster_ASE action-sequence element (vtable +0x18):
  * returns its +0x04 state word (1 ready, 2 running), as set by startRingMasterASE. */
-int getRingMasterASEState(int element) {
+/* State getter of a RingMaster_ASE action-sequence element (vtable +0x18): returns its +0x04 state word (1 ready, 2 running). */ int getRingMasterASEState(int element) {
     return ((int *)element)[1];
 }
 
