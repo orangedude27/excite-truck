@@ -1500,7 +1500,7 @@ extern "C" s32 getStreamReadPos(void *stream) {
 #pragma dont_inline on
 extern "C" void fn_800ED058(s32 baseThis = 0) {
     /* Empty base virtual: a no-op implementation. Derived this-adjusting thunks
-       (e.g. fn_800ED0E4) subtract the multiple-inheritance offset and tail-call it. */
+       (e.g. seqPlayerNoopVirtualThunk) subtract the multiple-inheritance offset and tail-call it. */
     return;
 }
 #pragma dont_inline off
@@ -1563,7 +1563,7 @@ extern "C" f32 fn_800ED08C(void *seqPlayer) {
 #pragma push
 #pragma small_data off
 #pragma pop
-extern "C" void fn_800ED0E4(s32 subobjectThis) {
+extern "C" void seqPlayerNoopVirtualThunk(s32 subobjectThis) {
     /* This-adjusting thunk for a no-op virtual: subtract the 8-byte multiple-inheritance
        offset to recover the base subobject's `this`, then tail-call the empty base method. */
     fn_800ED058(subobjectThis - 8);
