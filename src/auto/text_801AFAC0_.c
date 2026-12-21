@@ -7,9 +7,9 @@ extern void fn_8000D838(void *queue);
    gStaticDtorListHead chain; lbl_8055E618 is this unit's .sbss record. */
 #define registerStaticDtorRecord fn_8000D838
 #define sUnitStaticDtorRecord lbl_8055E618
-/* Register this unit's static-destructor record (lbl_8055E618) on the global destructor chain. */
+/* .ctors thunk: chain this unit's static-destructor record onto the global exit list. */
 void linkUnitStaticDtorRecord(void) {
-    fn_8000D838(lbl_8055E618);
+    registerStaticDtorRecord(sUnitStaticDtorRecord);
 }
 
 #pragma force_active on
