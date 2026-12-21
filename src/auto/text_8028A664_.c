@@ -1229,41 +1229,41 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0)
 extern f32 readFrameTime(void);
 extern f32 kScalarHalf, kScalarOne, lbl_80564338, gravityAccel;
 #pragma scheduling on
-void updateSparkSystem(s32 arg0) {
-    struct Entry { f32 x, y, z, vx, vy, vz, age; };
-    struct List { struct Entry *data; s32 count; s32 pad; f32 time; };
-    struct Vel { f32 x, y, z; };
-    struct List *list = (struct List *)arg0;
-    struct Entry *out;
-    s32 count;
-    struct Vel v;
-    f32 elapsed;
-    f32 time;
-    f32 drop;
-    f32 damp;
-    elapsed = getGameTimeSeconds() - list->time;
-    time = readFrameTime();
-    drop = lbl_80564338 * (gravityAccel * time);
-    damp = kScalarOne - (kScalarHalf * time);
-    out = list->data;
-    for (count = 0; count < list->count; count++) {
-        struct Entry *in = &list->data[count];
-        if (in->age > elapsed) {
-            v.x = in->vx * damp;
-            v.y = in->vy * damp;
-            v.z = in->vz * damp;
-            v.y -= drop;
-            out->x = in->x + v.x * time;
-            out->y = in->y + v.y * time;
-            out->z = in->z + v.z * time;
-            out->vx = v.x;
-            out->vy = v.y;
-            out->vz = v.z;
-            out->age = in->age;
+/* Ages and integrates one spark emitter's particle pool in place: drops the sparks
+ * spawned longer than the emitter's life ago, applies velocity damping and a gravity
+ * step, advances positions by the frame delta, and compacts the survivors to the front. */
+void updateSparkSystem(s32 listArg) {
+    struct SparkSystem *sys = (struct SparkSystem *)listArg;
+    struct Spark *out;
+    s32 liveCount;
+    struct Vec3 newVel;
+    f32 ageCutoff;
+    f32 deltaTime;
+    f32 gravityStep;
+    f32 damping;
+    ageCutoff = getGameTimeSeconds() - sys->life;
+    deltaTime = readFrameTime();
+    gravityStep = lbl_80564338 * (gravityAccel * deltaTime);
+    damping = kScalarOne - (kScalarHalf * deltaTime);
+    out = sys->spark;
+    for (liveCount = 0; liveCount < sys->spawned; liveCount++) {
+        struct Spark *in = &sys->spark[liveCount];
+        if (in->born > ageCutoff) {
+            newVel.x = in->vx * damping;
+            newVel.y = in->vy * damping;
+            newVel.z = in->vz * damping;
+            newVel.y -= gravityStep;
+            out->x = in->x + newVel.x * deltaTime;
+            out->y = in->y + newVel.y * deltaTime;
+            out->z = in->z + newVel.z * deltaTime;
+            out->vx = newVel.x;
+            out->vy = newVel.y;
+            out->vz = newVel.z;
+            out->born = in->born;
             out++;
         }
     }
-    list->count = out - list->data;
+    sys->spawned = out - sys->spark;
 }
 void fn_8028C11C(void *arg0, s32 *arg1, s32 *arg2)
 {
