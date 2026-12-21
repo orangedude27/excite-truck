@@ -2534,7 +2534,7 @@ extern "C" void fn_80215414(void) {
 
 /* Default (empty) virtual hook in the VfWidget method group: does nothing, so a
  * subclass that doesn't override it simply gets no behaviour. */
-extern "C" void vfWidgetDefaultVirtualStub(void) {
+/* No-op hook in the sound result-callback path; kept out of line for callers such as defaultResultCallback. */ extern "C" void vfWidgetDefaultVirtualStub(void) {
 
 }
 
