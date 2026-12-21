@@ -3916,7 +3916,7 @@ extern "C" void updateSurfaceChangeAse(void *actionArg) {
 /* No-op action-group operation: the noopActionGroupOpCallback callback wrapper calls this
  * with the group pointer (userData backed up by 4), but the game left this
  * operation slot empty, so it returns immediately without doing anything. */
-void noopActionGroupOp(void) {
+/* Empty action-group operation: returns immediately without doing anything. */ void noopActionGroupOp(void) {
 
 }
 
