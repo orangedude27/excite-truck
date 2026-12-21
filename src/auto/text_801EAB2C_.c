@@ -82,9 +82,9 @@ void copyTransformFields(void *dest, const void *src) {
     *(struct Copy48 *)((u8 *)dest + 0x04) = *(const struct Copy48 *)src;
     *(s16 *)((u8 *)dest + 0x38) = *(const s16 *)((const u8 *)src + 0x30);
 }
-s16 getGroundIndex(void* seqHeap) {
+/* Returns the 16-bit ground index stored at +0x38 of the object, used by ground queries. */ s16 getGroundIndex(void* object) {
     /* Read the 16-bit field at offset 0x38 of a SeqHeap/sound object. */
-    return *(s16*)((u8*)seqHeap + 0x38);
+    return *(s16*)((u8*)object + 0x38);
 }
 
 #pragma dont_inline on
