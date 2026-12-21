@@ -128,7 +128,7 @@ extern void updateCarSmokeEffects(void **, int);
 
 /* No-op per-mode reset hook: drawPlayerEffects calls this among the other subsystem
  * mode resets, but this build needs no action here. */
-void noopPlayerEffectResetHook(void) {}
+/* Empty per-mode reset hook called from drawPlayerEffects; needs no action. */ void noopPlayerEffectResetHook(void) {}
 
 #pragma push
 #pragma optimize_tail_call off
