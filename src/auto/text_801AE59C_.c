@@ -17,6 +17,6 @@ void fn_801AE5AC(void) {
 }
 
 /* No-op stub (empty function). */
-void noopPhysicsInitHook(void) {
+/* No-op hook stub called during physics-module setup between initDriverSystem and registerWorldEventDebugDrawHandler. */ void noopPhysicsInitHook(void) {
 }
 
