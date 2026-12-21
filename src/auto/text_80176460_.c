@@ -684,7 +684,7 @@ void Sound_start(void) {
 }
 
 extern char physicsReadyFlag;
-/* Returns the global physics flag (set when physics is set up) that gates fader/restart handling. */
+/* Return the global physics-ready flag, set once physics has been initialised. */
 char isPhysicsReady(void) {
     return physicsReadyFlag;
 }
