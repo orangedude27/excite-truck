@@ -19,8 +19,8 @@ extern char gSoundOptionsVTable[];
 #undef SOUND_MENU_STATE
 }
 
-/* No-op UI callback: installed as the handler ("value") of a menu element in
-   the frame built by soundMenuHidePanelsCallback; the body does nothing. */
+/* No-op UI callback: installed as the handler of a no-op element (empty label,
+   param 1) in the sound-options frame built by fn_8023CC84; does nothing. */
 void soundMenuNoopCallback(void) {}
 
 extern char lbl_803414D0[];
