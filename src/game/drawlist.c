@@ -914,7 +914,7 @@ extern float lbl_80564F20, lbl_8055FC50, lbl_8055FC54, lbl_8055FC58;
 #pragma scheduling on
 /* View-volume containment test for a position: calls the full checker without
  * a distance output, still updating the caller's status byte. */
-int isPointInViewVolumeNoDepth(void *position, unsigned char *status, float tolerance) {
+/* View-volume containment test that discards the depth output but still updates the caller's status byte. */ int isPointInViewVolumeNoDepth(void *position, unsigned char *status, float tolerance) {
     return isPointInViewVolume(position, status, 0, tolerance);
 }
 
