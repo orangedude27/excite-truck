@@ -26055,7 +26055,7 @@ void homebutton::HomeButtonEventHandler::onEvent(unsigned long, unsigned long ev
 }
 
 // Return the 32-bit field stored at offset 0x2C of the given object.
-extern "C" s32 fn_800CEDE0(void *object) {
+extern "C" s32 getPaneComponentPane(void *object) {
     return *(s32 *)((u8 *)object + 0x2C);
 }
 
