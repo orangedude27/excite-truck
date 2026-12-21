@@ -137,7 +137,7 @@ done:
 }
 #undef freeCppObject
 
-void fn_801659C8(int subObject) {
+void adjustThisMinus56CCallRecordTutorialProgress(int subObject) {
     /* Adjust a +0x56C subobject pointer back to its owning TutorialLevel and forward the tutorial-event arguments. */
     recordTutorialProgress(subObject - 0x56C);
 }
@@ -769,11 +769,11 @@ extern "C" void fn_80166A24(void)
   unsigned char *object;
   int wasActive;
   unsigned char *var_r27;
-  register int var_r28;
-  register int var_r29;
-  register int var_r30;
-  register unsigned char *temp_r31;
+  int var_r29;
+  int var_r30;
+  unsigned char *temp_r31;
   unsigned char *params;
+  int var_r28;
   float time;
   float delta;
   float emptyValue;
@@ -812,9 +812,8 @@ extern "C" void fn_80166A24(void)
   ((void (*)(void)) fn_801662FC)();
   previous = lbl_80561898;
   emptyValue = lbl_805618D0;
-  var_r28 = 0;
   params = (unsigned char *) (&gTuningParams);
-  for (var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&gAutomationList)))) + 4))); var_r29 += 0x88, var_r30++)
+  for (var_r28 = 0, var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&gAutomationList)))) + 4))); var_r29 += 0x88, var_r30++)
   {
     temp_r31 = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&gAutomationList))))) + var_r29;
     object = (unsigned char *) ((int (*)(int)) getDeitySlot)(*((int *) temp_r31));
