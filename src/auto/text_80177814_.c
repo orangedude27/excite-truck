@@ -1042,7 +1042,7 @@ void* getActiveRacerCount(void) {
 /* Tail-call wrapper for external callers of resetTerrainWeights: zero the four parallel
  * 75-entry weight tables (lbl_80430700 / lbl_804305D4 and, through the setters,
  * terrainWeights / terrainWeightsAlt). */
-void resetTerrainWeightsAlias(void) {
+/* Alias entry for external callers of resetTerrainWeights: tail-calls it to zero the four 75-entry terrain weight tables. */ void resetTerrainWeightsAlias(void) {
     resetTerrainWeights();
 }
 
