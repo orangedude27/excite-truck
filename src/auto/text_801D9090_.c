@@ -137,7 +137,7 @@ void fn_801D90E8(s32 userData) {
 /* Callback wrapper of the action-group operations (like fn_801D90E8 next door):
  * the callback is handed the group's +0x4 field, so back the pointer up to the
  * group's start before calling addCollectableToEvent. */
-void fn_801D9100(s32 userData) {
+void addCollectableToEventCallback(s32 userData) {
     addCollectableToEvent(userData - 4);
 }
 
