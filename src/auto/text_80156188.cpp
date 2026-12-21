@@ -94,8 +94,8 @@ extern "C" void adjustThisMinus8CallPerCarUpdate(s32 subobjectThis) {
 }
 
 /* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base subobject's `this`, then forward to the no-op virtual method fn_801556F4. */
-extern "C" void adjustThisMinus8CallNoOp(s32 subobjectThis) {
-    fn_801556F4(subobjectThis - 8);
+extern "C" void adjustThisMinus8CallNoOp(s32 derivedThis) {
+    fn_801556F4(derivedThis - 8);
 }
 
 /* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base subobject's `this`, then forward to the no-op virtual method fn_801556F8. */
