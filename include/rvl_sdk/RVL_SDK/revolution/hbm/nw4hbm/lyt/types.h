@@ -213,10 +213,7 @@ private:
 
 class TevSwapMode {
 public:
-    TevSwapMode& operator=(const TevSwapMode& rhs) {
-        swap = rhs.swap;
-        return *this;
-    }
+    TevSwapMode& operator=(const TevSwapMode& rhs);
 
     GXTevColorChan GetR() const { return static_cast<GXTevColorChan>((swap) & 0x03); }
     GXTevColorChan GetG() const { return static_cast<GXTevColorChan>((swap >> 2) & 0x03); }
