@@ -8,7 +8,7 @@ extern int beginMeshPass(int);
 
 /* Finish the particle system's dynamic mesh pass: flush the accumulated
  * vertex/index buffers and drop the mesh mode back to idle (endMeshPass). */
-void endParticleDraw(void) { endMeshPass(); }
+/* Finish the particle system's dynamic mesh pass: flush the accumulated vertex/index buffers and drop the mesh mode back to idle (endMeshPass). */ void endParticleDraw(void) { endMeshPass(); }
 
 extern void *DrawList_getCurrentMatrix(void);
 extern int addMeshVertex(int, int, float, float, float, float, float);
