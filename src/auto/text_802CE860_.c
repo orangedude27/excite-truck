@@ -4,7 +4,7 @@
 extern int endMeshPass();
 extern int beginMeshPass(int);
 /* Tail-call beginMeshPass with the index converted to a word byte offset (index * 4); the callee ignores the argument. */
-void beginParticleMeshPass(int index) { beginMeshPass(index * 4); }
+/* Begins the particle mesh pass via beginMeshPass; callers gate particle drawing on its always-true status. */ void beginParticleMeshPass(int particleCount) { beginMeshPass(particleCount * 4); }
 
 /* Finish the particle system's dynamic mesh pass: flush the accumulated
  * vertex/index buffers and drop the mesh mode back to idle (endMeshPass). */
