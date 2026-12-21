@@ -166,7 +166,7 @@ void resetSoundGroupCount(void) {
     initObjectResourcesIfIdle(scene); fn_801E96D8(scene); ensureEBSceneContextLoaded(); buildScenePhysicsObjects(scene);
     PumpSystemTasks(); initGameSubsystems(scene); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
     notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); fn_802C6C30(); PumpSystemTasks();
-    updateProgressMessage("Textures", lbl_80562DA8); fn_801EA38C(); PumpSystemTasks();
+    updateProgressMessage("Textures", lbl_80562DA8); initSceneMaterialsThunk(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); dropProgressMessage("-WorldBeginCommon", 1);
     noopSceneLifecycleCallback(); initSplitScreenViewRegions(1); MRModel_SetMode(0); fn_80203FEC(); PumpSystemTasks();
     Abend_Log("WorldBeginCommon: %d msec", KERNEL_GetTimeMs() - startTime);
