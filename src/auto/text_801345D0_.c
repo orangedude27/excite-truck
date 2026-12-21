@@ -4,10 +4,8 @@
 extern char sModuleDtorRecord_8055E088[4];
 extern void fn_8000D838(void *record);
 void registerDtor_8055E088(void) {
-#define sStaticDtorRecord sModuleDtorRecord_8055E088
-    /* Register the static object at sStaticDtorRecord so its destructor runs at program exit. */
-    fn_8000D838(sStaticDtorRecord);
-#undef sStaticDtorRecord
+    /* .ctors thunk: chain this module's static-destructor record onto the global list so it runs at program exit. */
+    fn_8000D838(sModuleDtorRecord_8055E088);
 }
 
 #pragma force_active on
