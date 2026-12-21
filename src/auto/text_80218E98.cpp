@@ -9945,7 +9945,7 @@ extern "C" void clearTextScrollFlag(void *widget) {
     *(u8 *)((u8 *)widget + 0x24C) = 0;
 }
 
-extern "C" void doNothingWidgetCallback(void) {
+/* Intentional no-op: do-nothing default pre-draw hook in the widget/layout code. */ extern "C" void doNothingWidgetCallback(void) {
     /* Default widget-manager callback: does nothing (paired with the
        always-true predicate widgetManagerAlwaysTruePredicate in the default callback set). */
 }
