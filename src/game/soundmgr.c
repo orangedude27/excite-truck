@@ -708,7 +708,7 @@ typedef struct SndClassList {
  * has no body for either: whatever they did was compiled out, leaving an empty
  * function the call still reaches. */
 #pragma dont_inline on
-extern "C" void SoundMgr_noopInsertHook(void) {
+/* No-op sound-object insert hook: fn_80208408 calls this after adding an object to its class list; the body was compiled out. */ extern "C" void SoundMgr_noopInsertHook(void) {
 	return;
 }
 #pragma dont_inline reset
