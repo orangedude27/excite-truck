@@ -740,10 +740,10 @@ extern void checkAwardGate(int, int, int);
     return 0;
 }
 #pragma cplusplus off
+extern void Deity_submitSlotRequest(void *);
 /* Callback adapter: ignores the owner/context pointer and forwards the slot index
  * to Deity_submitSlotRequest, which builds and submits the request for that slot. */
 void submitDeitySlotByIndex(void *owner, int slotIndex) {
-    extern void Deity_submitSlotRequest(void *);
     Deity_submitSlotRequest((void *)slotIndex);
 }
 
