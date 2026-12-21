@@ -470,7 +470,7 @@ unsigned char getEntryByte1F3(void *entry) {
 }
 
 /* Return the address of the embedded field at offset 0x18C of base. */
-int fn_8027D944(int base) {
+int getFieldAddress18C(int base) {
     return base + 0x18C;
 }
 
