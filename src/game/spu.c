@@ -1396,7 +1396,7 @@ void clearSoundNameText(void* soundIndex, signed char* textBuffer) {
 
 #pragma dont_inline on
 /* Tail-call the WPAD speaker connect/disconnect callback, forwarding the channel and connect status. */
-void SpuSpeakerConnectThunk(int chan, int status) {
+/* Tail-call thunk from the remote-joy connect handler into spuSpeakerConnectCallback(chan, status). */ void SpuSpeakerConnectThunk(int chan, int status) {
     spuSpeakerConnectCallback(chan, status);
 }
 #pragma dont_inline reset
