@@ -4076,7 +4076,7 @@ test:
 /* First of four empty callbacks between the timed-effect initializers; no-op in this build. */ void noopTimedEffectCallback1(void) {
 }
 
-void noopStub801D8B54(void) {
+/* Unreferenced empty no-op stub. */ void noopStub801D8B54(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
