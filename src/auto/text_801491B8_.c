@@ -384,7 +384,7 @@ extern s32 sColorNameTableB[];
 
 extern unsigned long sMoveNameString;
 // Getter returning a pointer to the "Move" name string (sMoveNameString).
-unsigned long *getMoveName(void) { return &sMoveNameString; }
+/* Returns the "Move" name string used by the move-selection UI. */ unsigned long *getMoveName(void) { return &sMoveNameString; }
 
 /* Returns the packed opaque blue color 0xFF0000FF (0xAARRGGBB). */ int getBlueColor(void) {
     /* Return the packed color 0xFF0000FF - opaque blue in 0xAARRGGBB form. */
