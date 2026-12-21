@@ -4727,7 +4727,7 @@ extern "C" s32 anyChildReportsTrue(ArrayTracker* group) {
 }
 
 #pragma scheduling on
-extern "C" s32 fn_80159338(void) {
+extern "C" s32 getTypeId3(void) {
     /* Return this class's constant type identifier (3). */
     return 3;
 }
