@@ -2029,9 +2029,9 @@ extern void queueInputEvent(int, int, int);
     }
 }
 
-/* Return the unsigned byte field at offset 0x58 of this object. */
-int getHornFlag(void *object) {
-    return *(unsigned char *)((char *)object + 0x58);
+/* Return the horn flag byte (flag58) of a DriverInterface object. */
+int getHornFlag(void *driver) {
+    return ((struct Di718 *)driver)->flag58;
 }
 
 /* Return the throttle-pressed rising-edge flag at +0x5D of a DriverInterface object. */
