@@ -39,7 +39,7 @@ extern "C" s32 nextObjectFileEntry(void *);
 extern "C" void *initObjectFileList(void *, s32, s32);
 extern "C" s32 countObjectFileEntries(void *, void *);
 extern "C" void fn_8016CE94(void *, f32);
-extern "C" int fn_8016C760(void *);
+extern "C" int getObjectFileListCount(void *);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" f32 lbl_8056199C;
 #pragma cplusplus reset
@@ -737,7 +737,7 @@ get:
         *(s32 *)((u8 *)arg0 + 0x3C) = *(s32 *)((u8 *)arg0 + 0x3C) + 1;
         boundedSprintf(buf, 0x1E, base + 0xD8, *(s32 *)((u8 *)arg0 + 0x3C));
     }
-    *(s32 *)((u8 *)arg0 + 0x3C) = fn_8016C760(*(void **)((u8 *)arg0 + 0x18));
+    *(s32 *)((u8 *)arg0 + 0x3C) = getObjectFileListCount(*(void **)((u8 *)arg0 + 0x18));
     *(s32 *)((u8 *)arg0 + 0x38) = ((s32 (*)(void *))countAvailableRingSets)(arg0);
     obj = (void *)operatorNew(0x10, base + 0xE8);
     if (obj) {
@@ -855,7 +855,7 @@ extern "C" s32 countAvailableRingSets(void) {
 #pragma cplusplus reset
 
 /* Return a List8016C768's filled-entry count: `index`, the s32 at +0x4. */
-int fn_8016C760(void *list) { return ((int *)list)[1]; }
+int getObjectFileListCount(void *list) { return ((int *)list)[1]; }
 
 void constructMarkerEntryDefaults(void *);
 void constructObjectEntryDefaults(void *);
