@@ -277,7 +277,7 @@ backward_check:
 extern float lbl_80562B40, lbl_80562B44, lbl_80562B48, lbl_80562B4C;
 __declspec(section ".data") extern float s_floatEpsilon;
 extern double mslSqrt(float);
-extern double fn_8002EFA8(double);
+extern double acosThunk(double);
 extern double sin(double);
 extern double __fabs(double);
 extern int findPathSegment(void *, void **, void **, float *);
@@ -352,7 +352,7 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
         qb[1] = b[5] + qa[1];
         qb[2] = b[6] + qa[2];
         qb[3] = b[7] + qa[3];
-        len = fn_8002EFA8(qb[3]);
+        len = acosThunk(qb[3]);
         w = sin(len);
         if ((float)__fabs(w) > s_floatEpsilon) {
             inv = 2.0f * len / w;

@@ -64,7 +64,7 @@ typedef void (*MenuActionFn)(void); /* a menu action handler: takes nothing, ret
 
 __declspec(section ".sdata") extern char lbl_8055AAF0[], lbl_8055AAF4[], lbl_8055AAF8[];
 extern void File_writef(s32, const char *, ...);
-extern double fn_8002EFA8(double);
+extern double acosThunk(double);
 extern f32 lbl_805629BC;
 extern f64 atof(const char *);
 extern f32 sTimelineEventBoundMin;
@@ -2147,17 +2147,17 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
 #pragma opt_propagation on
 funcptr_t fn_801C7990(void) {
     Unk_80437D88 *s = &lbl_80437D88;
-    register Vec *src = &s->f_4E0;
-    register Vec *dst1 = &s->f_6F8;
-    register Vec *dst2 = &s->f_4D4;
+    Vec *src = &s->f_4E0;
+    Vec *dst1 = &s->f_6F8;
+    Vec *dst2 = &s->f_4D4;
 
-    dst1->x = src->x;
-    dst1->y = src->y;
-    dst1->z = src->z;
+    s->f_6F8.x = src->x;
+    s->f_6F8.y = src->y;
+    s->f_6F8.z = src->z;
     sDebugPosFlag = 1;
-    dst2->x = src->x;
-    dst2->y = src->y;
-    dst2->z = src->z;
+    s->f_4D4.x = src->x;
+    s->f_4D4.y = src->y;
+    s->f_4D4.z = src->z;
     lbl_8055E868 = saveDebugReferencePosition;
     return saveDebugReferencePosition;
 }
@@ -3301,7 +3301,7 @@ void menuActivate(f32 arg0)
   strcpy(sDebugConsoleLine, emptyLineString);
   entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (gDebugMenuIndex * 0x10))))[gDebugMenuItem];
   entry->callback(entry);
-  id = *((s32 *) (((int) ((*((s32 *) (((u32) sDebugMenuTable) + (gDebugMenuIndex << 4)))) + (u32)(gDebugMenuItem << 4))) + 0x8));
+  id = *((s32 *) (((int) ((*((s32 *) (((u32) sDebugMenuTable) + (gDebugMenuIndex << 4)))) + (gDebugMenuItem << 4))) + 0x8));
   if (id == 0x22)
   {
     gDebugMenuIndex = lbl_8055E870;
@@ -3506,7 +3506,7 @@ s32 fn_801C9920(s32 arg0, s32 arg1) {
             quat[j] = halfRoot * (m[i][j] + m[j][i]);
             quat[k] = halfRoot * (m[i][k] + m[k][i]);
         }
-        angle = (f32)fn_8002EFA8(quatBuf[3]);
+        angle = (f32)acosThunk(quatBuf[3]);
         sv = (f32)sin(angle);
         if ((f32)__fabs((f64)sv) > s_floatEpsilon[0]) {
             scale = (lbl_805629BC * angle) / sv;
@@ -3853,7 +3853,7 @@ void fn_801CA67C(void)
     lineHeight = getTextLineHeight();
     prod = (0x1b2 / lineHeight) * lineHeight;
     mtx_to_quat((float (*)[3]) sCurrentDebugMatrix, quat);
-    angle = (f32) fn_8002EFA8(quat[3]);
+    angle = (f32) acosThunk(quat[3]);
     sinAngle = sin(angle);
     if ((f32) __fabs((f64) sinAngle) > s_floatEpsilon[0]) {
         scale = lbl_805629BC * angle / sinAngle;
@@ -4163,7 +4163,7 @@ extern f32 lbl_8055E830;
 extern f32 lbl_805629D0;
 extern f32 lbl_805629BC;
 extern char lbl_80336EA8[];
-extern double fn_8002EFA8(double);
+extern double acosThunk(double);
 extern void fn_80144CD0(f32 *, f32 *, f32 *);
 extern void transpose3x3Matrix(void *);
 extern double fabs(double);
@@ -4255,7 +4255,7 @@ void fn_801C6E40(void) {
                 qp[k] = invRoot * (m[i][k] + m[k][i]);
             }
         }
-        angle = (f32)fn_8002EFA8(quat[3]);
+        angle = (f32)acosThunk(quat[3]);
         sv = (f32)((f64 (*)(f64))sin)(angle);
         if ((f32)__fabs((double)sv) > s_floatEpsilon[0]) {
             scale = (2.0f * angle) / sv;

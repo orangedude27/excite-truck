@@ -1878,11 +1878,11 @@ extern "C" void fn_8014D840(void *__restrict arg0, void *arg1) {
     u8 *manager;
     s32 i;
     s32 best;
-    u8 *entry;
+    u32 entry;
     s32 count;
     manager = *(u8 **)((u8 *)arg0 + 0x68);
     best = -1;
-    entry = manager + 0x9E4;
+    entry = (u32)(manager + 0x9E4);
     count = *(s32 *)(manager + 0xFE4);
     i = 0;
     while (count > 0) {
@@ -1892,7 +1892,7 @@ extern "C" void fn_8014D840(void *__restrict arg0, void *arg1) {
             u8 *current = manager + best * 0xC0;
             s32 value = *(s32 *)(current + 0xA74);
             s32 threshold = *(s32 *)(entry + 0x90);
-            if (*(s32 *)(current + 0xA74) < threshold) {
+            if (value < threshold) {
                 best = i;
             } else if (value == threshold) {
                 s32 tieValue = *(s32 *)(current + 0xA54);
@@ -2913,7 +2913,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern void samplePathAtPoint(void *, void *, const Vec2 &);
     extern f64 mslSqrt(f32);
     extern void PSVECCrossProduct(const f32 *, const f32 *, f32 *);
-    extern f64 fn_8002EFA8(f32);
+    extern f64 acosThunk(f32);
     extern s32 scratchArenaAlloc(s32);
     extern s32 createStaticObjectInstance(void *, f32 *, s32);
     extern u8 sBoxShapeVtable[];
@@ -3193,9 +3193,9 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
                     PSVECCrossProduct(vecA, vecB, cross);
                     bool isPos = cross[1] > 0.0f;
                     if (isPos) {
-                        *(f32 *)(self + 0xBC) = (f32)fn_8002EFA8(fwd.y * dir.y + fwd.x * dir.x);
+                        *(f32 *)(self + 0xBC) = (f32)acosThunk(fwd.y * dir.y + fwd.x * dir.x);
                     } else {
-                        *(f32 *)(self + 0xBC) = -(f32)fn_8002EFA8(fwd.y * dir.y + fwd.x * dir.x);
+                        *(f32 *)(self + 0xBC) = -(f32)acosThunk(fwd.y * dir.y + fwd.x * dir.x);
                     }
                 }
                 halfX = 1.0f + ((bbox[1] - bbox[0]) * 1.5f) / 2.0f;
@@ -5416,8 +5416,8 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
     f32 zero, height, duration, threshold, one, value;
     s32 i, active, kind, tmp;
     f32 *v;
-    k.self = (u8 *)arg0;
     k.arg1 = (u8 *)arg1;
+    k.self = (u8 *)arg0;
     k.index = index;
     k.player = (u8 *)getRegisteredObject(k.index);
     if (k.player && (f32)__fabs(*(f32 *)(k.player+0x2690)) <= s_floatEpsilon[0] &&
