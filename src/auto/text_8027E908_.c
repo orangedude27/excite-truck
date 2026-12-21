@@ -2884,9 +2884,9 @@ extern "C" int fn_80283E28(void) {
 #pragma cplusplus off
 
 #pragma scheduling on
-/* Thin wrapper around initCareerManager: rebuild the UI menu system's item/identifier
- * registry from its static table. Called after the menu list is (re)obtained in
- * text_8027D264_.c, before the list is walked or rebuilt again. */
+/* Tail-call alias for initCareerManager, which builds the career UI manager
+ * (createUIObjects) and registers its item/identifier table. Called from the
+ * contest-entry flow in text_8027D264_.c after the menu list is re-obtained. */
 void initCareerManagerThunk(void) {
     initCareerManager();
 }
