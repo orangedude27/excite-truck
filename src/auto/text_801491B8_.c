@@ -4410,7 +4410,7 @@ extern s32 updateAwardEntryDisplay(s32);
 extern s32 raceLayout1P;
 extern s32 raceLayout2P;
 /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
-s32 fn_80153A30(void) { return 0; }
+s32 alwaysFalseStub(void) { return 0; }
 
 /* Virtual "all players ready" predicate on the race manager: returns 1 when,
    for every racer i, either the per-player flag at
