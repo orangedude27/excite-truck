@@ -2963,9 +2963,10 @@ void setTruckSteeringField25E0(void *truck, f32 value) {
  * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState/fn_80183E7C) sets to 0/0/1. */
 void setTruckBrakeValue(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25E4) = value; }
 
-void setTruckFloat25E8(void *car, f32 value) {
-    /* Set the car's float tuning parameter at offset 0x25E8 (one of a run of interpolated fields). */
-    *(f32 *)((u8 *)car + 0x25E8) = value;
+/* Set the truck's float at +0x25E8, one of the run of interpolated/reset
+ * physics fields (0/1 by convention) around +0x25D0..+0x25F8. */
+void setTruckFloat25E8(void *truck, f32 value) {
+    *(f32 *)((u8 *)truck + 0x25E8) = value;
 }
 
 void setTruckFloat25EC(void *car, float value) {
