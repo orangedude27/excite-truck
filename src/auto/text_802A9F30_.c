@@ -582,7 +582,7 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
 #pragma pop
 /* Reserved draw step in the stunt-car effect pass: receives the draw list, a
    per-object effect entry and the source object, but does nothing in this build. */
-void fn_802AAF00(int drawList, int entry, int object) {}
+void reservedCarEffectDrawStep(int drawList, int entry, int object) {}
 
 extern int lbl_8055CC64;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, lbl_805649FC;
@@ -1007,7 +1007,7 @@ void stuntCarEffectResetStub(void) {
     extern int GetCarSnapshot(int);               /* object pointer by index (stride 0x160) */
     extern int DrawList_getCurrentMatrix(void);              /* current draw list */
     extern void fn_802AAD5C(int, int, int);    /* draw the air-stream trail (airstrm.tex) */
-    extern void fn_802AAF00(int, int, int);    /* reserved draw step (empty) */
+    extern void reservedCarEffectDrawStep(int, int, int);    /* reserved draw step (empty) */
     extern void fn_802AAF04(int, int, int);    /* draw the entry-puff quads (entrypuff.tex) */
     extern int gCarEffectEntries;                   /* base of per-object effect entries (stride 0x108) */
     int count = getTrackCount();
@@ -1017,7 +1017,7 @@ void stuntCarEffectResetStub(void) {
         int object = GetCarSnapshot(i);
         int entry = gCarEffectEntries + i * 0x108;
         fn_802AAD5C(drawList, entry, object);
-        fn_802AAF00(drawList, entry, object);
+        reservedCarEffectDrawStep(drawList, entry, object);
         fn_802AAF04(drawList, entry, object);
     }
 }
