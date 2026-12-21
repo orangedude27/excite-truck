@@ -1668,7 +1668,7 @@ void fn_80262578(void) {
 }
 
 /* Default value-returning callback stub (alongside the no-op handlers fn_80262574/fn_80262578): reports a zero result. */
-s32 defaultCallbackReturnsZero(void) {
+/* Default value-returning callback stub (alongside the no-op handlers fn_80262574/fn_80262578): reports a zero result. */ s32 defaultCallbackReturnsZero(void) {
     return 0;
 }
 
