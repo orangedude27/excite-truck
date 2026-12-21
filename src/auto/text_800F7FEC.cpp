@@ -2353,12 +2353,8 @@ extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800F877C(vo
 /* Sound player getter: returns the s32 field (voice/player id) stored at byte offset 0x30. */
 extern "C" s32 getSoundPlayerField30(void *player) { return *(s32 *)((u8 *)player + 0x30); }
 
+/* nw4hbm::snd::SoundPlayer flag (+0x2C, cleared by the constructor): when set, BasicSound::Update passes this player's s32 at +0x30 (getSoundPlayerField30) as the sound's player value instead of the default 1. */
 extern "C" u8 soundPlayerHasCustomPlayerId(void *soundPlayer) {
-    /* nw4hbm::snd::SoundPlayer: whether this player supplies its own value for the
-     * integer BasicSound::Update hands down to the sound's player.  When this flag
-     * (cleared by the SoundPlayer constructor) is set, Update takes the player's
-     * s32 at +0x30 -- getSoundPlayerField30 -- instead of the default 1, unless the sound
-     * overrides it again with its own pair at +0x9C / +0xA0. */
     return *(u8 *)((u8 *)soundPlayer + 0x2C);
 }
 
