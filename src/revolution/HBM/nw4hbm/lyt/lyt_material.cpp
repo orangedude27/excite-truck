@@ -302,6 +302,12 @@ const ChanCtrl* detail::ConvertOffsToPtr<ChanCtrl>(const void* baseAddress, unsi
 
 // Turn a byte offset inside a resource block into a typed pointer into that block.
 template <>
+const ut::Color* detail::ConvertOffsToPtr<ut::Color>(const void* baseAddress, unsigned offset) {
+    return reinterpret_cast<const ut::Color*>(reinterpret_cast<unsigned>(baseAddress) + offset);
+}
+
+// Turn a byte offset inside a resource block into a typed pointer into that block.
+template <>
 const TevSwapMode* detail::ConvertOffsToPtr<TevSwapMode>(const void* baseAddress, unsigned offset) {
     return reinterpret_cast<const TevSwapMode*>(reinterpret_cast<unsigned>(baseAddress) + offset);
 }
