@@ -1866,15 +1866,15 @@ static BOOL IsBusyStream(s32 chan) {
 
     enabled = OSDisableInterrupts();
 
-    radioQuality = p->radioQuality;
-    devType = p->devType;
+    radioQuality = *(u8*)((u8*)p + 0x80C);
+    devType = *(u8*)((u8*)p + 0x801);
     bufferStatus = WUDGetBufferStatus();
 
     queueSize = __GetCmdNumber(&p->stdCmdQueue);
 
     bteBufferStatus = _WPADGetStackBufferStatus(chan);
     btmBufferStatus = _WPADGetModuleBufferStatus(chan);
-    audioFrames = p->audioFrames;
+    audioFrames = *(u8*)((u8*)p + 0x80E);
 
     linkNumber = _WUDGetLinkNumber();
 
