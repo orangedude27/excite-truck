@@ -117,8 +117,8 @@ extern void fn_80128668(void*);
 }
 
 /* Callback wrapper: forward to fireActionSequenceGroup with the pointer backed up to its enclosing structure (userData - 4). */
-void fireActionSequenceGroupCallback(s32 userData) {
-    fireActionSequenceGroup(userData - 4);
+/* Callback wrapper: back the group pointer up by 4 and fire the action-sequence group. */ void fireActionSequenceGroupCallback(s32 callbackData) {
+    fireActionSequenceGroup(callbackData - 4);
 }
 
 /* Callback wrapper of the action-group operations (like fireActionSequenceGroupCallback next door):
