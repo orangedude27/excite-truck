@@ -4382,10 +4382,10 @@ extern "C" s32 drawZoneHudInfoPanels(void *hudObj, s32 playerIndex) {
 }
 #pragma pop
 
-extern f32 lbl_805615B0;
-/* Return the fixed constant 7.75f (lbl_805615B0) used by this subsystem. */
+extern f32 kSeven75Scalar;
+/* Return the fixed constant 7.75f (kSeven75Scalar) used by this subsystem. */
 extern "C" f32 fn_80143C44(void) {
-    return lbl_805615B0;
+    return kSeven75Scalar;
 }
 
 /* Constant getter: this subsystem's flag is always true (1), likely a virtual
