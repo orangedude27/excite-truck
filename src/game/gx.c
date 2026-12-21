@@ -3195,7 +3195,7 @@ void *gxGetBumpMapTexObjThunk(void) {
 
 /* Tail-call: load the default indirect-texture matrix (gxGetBumpMapTexObjImpl) and return
  * the indirect-texture GXTexObj at +0x24 of the global GX state block. */
-void* gxGetBumpMapTexObj(void) {
+/* Public alias of gxGetBumpMapTexObjImpl: load the default indirect-texture matrix and return the bump-map GXTexObj; video.c binds it to GX_TEXMAP5. */ void* gxGetBumpMapTexObj(void) {
     return gxGetBumpMapTexObjImpl();
 }
 
