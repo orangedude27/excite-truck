@@ -359,7 +359,7 @@ extern void endWorldCommon(void *);
  * shutdown (its progress name, lbl_80339BA0 + 0x7C) for the scene described by
  * sceneData.  Counterpart of beginRaceScene, which clears the "scene is owned
  * elsewhere" flag and calls WorldBeginCommon (beginWorldCommon). */
-void endRaceEntry(void *sceneData) {
+/* Ends the race: tail-calls endWorldCommon (WorldEndCommon shutdown) for the given scene. */ void endRaceEntry(void *sceneData) {
     endWorldCommon(sceneData);
 }
 
