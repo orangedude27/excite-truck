@@ -373,7 +373,7 @@ void SetEffectsVolume(float volume) {
 }
 
 /* Get the current sound-quality setting (config "quality", 0..2). */
-void* getSoundQuality(void) {
+/* Get the current sound-quality setting (config key "quality", value 0..2 as stored by SetSoundQuality); like getSoundMode it is kept in a void* slot. */ void* getSoundQuality(void) {
     return gSoundQuality;
 }
 
