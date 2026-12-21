@@ -430,7 +430,7 @@ extern u32 gUiModeFlag;
     lbl_8055EF8C = 0;
     sUiFrameCallback = 0;
 }
-void shutdownUiWindowGroupSubsystem(void) {
+/* Empty teardown hook for the UI window-group subsystem; shutdownUISubsystem calls it to back down what resetUiWindowGroupState set up. */ void shutdownUiWindowGroupSubsystem(void) {
     /* Intentional no-op: empty callback/placeholder, touches no state. */
 }
 
