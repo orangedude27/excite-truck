@@ -6,6 +6,7 @@
 extern StaticDtorRecord sModuleDtorRecord8055DFD8; /* this module's static-destructor record, in .sbss */
 extern void fn_8000D838(StaticDtorRecord *record); /* tag the record 0x31 and push it on the global dtor chain */
 
+/* .ctors thunk: chain this module's static-destructor record onto the global list so its destructor runs at exit. */
 void linkDtor_8055DFD8(void) {
     fn_8000D838(&sModuleDtorRecord8055DFD8);
 }
