@@ -88,7 +88,7 @@ typedef struct {
 typedef struct { UINT8 tod; UINT8 app_id; } BtaHhSptTodLocal;
 typedef struct { UINT8 max_devt_spt; UINT8 _pad[3]; BtaHhSptTodLocal *p_devt_list; } BtaHhCfgLocal;
 extern u8 gkiTaskIdStub(void);
-  extern char lbl_80314128[];
+  extern char gkiErrStrBufSizeTooBig[];
   extern char lbl_803187B0[];
   void rfc_send_buf_uih();
 void rfc_process_mx_message();
@@ -3308,7 +3308,7 @@ void *GKI_getbuf(UINT16 size) {
     }
 
     if (poolIndex == comCb->curr_total_no_of_pools) {
-        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_SIZE_TOOBIG, lbl_80314128);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_SIZE_TOOBIG, gkiErrStrBufSizeTooBig);
         return NULL;
     }
 
