@@ -1466,7 +1466,7 @@ s32 challengeSystemEventAlias(s32 eventId) {
 }
 
 /* Empty stub. */
-void challengeSystemNoopStub(void) {
+/* Empty no-op stub in the challenge-system unit; reached only through a data/vtable reference, does nothing. */ void challengeSystemNoopStub(void) {
 
 }
 
