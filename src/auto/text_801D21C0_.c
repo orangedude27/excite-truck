@@ -333,7 +333,7 @@ typedef struct { u8 first[0x14]; u8 second[0x10]; u8 third[4]; } Blk801D21C0;
 }
 #pragma pop
 /* Finalize the soevent system. */
-void finalizeSoeventSystem(void) {
+/* Finalize the soevent system at global shutdown by tail-calling releaseSoeventClassModels. */ void finalizeSoeventSystem(void) {
     releaseSoeventClassModels();
 }
 
