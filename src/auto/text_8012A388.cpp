@@ -156,7 +156,7 @@ extern "C" u8 lbl_805599E0;
 
 extern "C" void releaseResourceSet(void *);
 extern void advanceResourceSetLoad(void);
-extern "C" u32 fn_8012D3D0(void);
+extern "C" u32 isResourceSetLoadReady(void);
 /* advanceResourceSetLoad: two args (object*, char* path list), returns s32. */
 extern "C" void fn_8012D33C(u32 *, u32 *);
 extern "C" void teardownResourceSet(s32 arg0);
@@ -1567,7 +1567,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
     u8 parseBuffer[0x40];
 
     if (*(s32 *)(self + 0xB8) == 2 && streamCloseThunk(*(s32 *)(self + 0xB4)) != 0 &&
-        ((u32 (*)(void *))fn_8012D3D0)(arg0) != 0) {
+        ((u32 (*)(void *))isResourceSetLoadReady)(arg0) != 0) {
         closeStreamHandle(*(s32 *)(self + 0xB4));
         *(s32 *)(self + 0xB4) = -1;
         fn_8012D33C((u32 *)(self + 0x6C), (u32 *)*(void **)(self + 0xC8));
@@ -2013,7 +2013,7 @@ extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1)
    reports data, before closing the stream and consuming the 13-word block header
    and entry table.  It ignores the request and always reports ready, so the
    shipped game never blocks at that gate. */
-extern "C" u32 fn_8012D3D0(void) { return 1; }
+extern "C" u32 isResourceSetLoadReady(void) { return 1; }
 
 extern "C" void pumpResourceSetLoad(s32);
 extern "C" void teardownResourceSet(s32 arg0);
