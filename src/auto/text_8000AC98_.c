@@ -70,7 +70,7 @@ int handleTuneDashOrInput(int inputCode) {
     return dispatchInputEvent(inputCode);
 }
 
-void noopDefaultCallbackFourth(void) {
+/* No-op callback stub: an empty default slot in this module's run of stub callbacks; does nothing in this build. */ void noopDefaultCallbackFourth(void) {
     /* No-op callback stub: an empty default slot in this module's run of stubs
        (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, fn_8000ACAC, noopDefaultCallbackFourth);
        does nothing in this build. */
