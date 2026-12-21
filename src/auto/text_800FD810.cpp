@@ -2221,7 +2221,7 @@ extern "C" float getStrmPlayerField454(void *player) { return *(float *)((char *
 extern "C" float getStrmPlayerSurroundPan2(void *player) { return *(float *)((char *)player + 0x44C); }
 
 /* Return this sound player's float field at +0x448 (paired with setter fn_800FD890). */
-extern "C" float fn_800FD858(void *player) { return *(float *)((char *)player + 0x448); }
+extern "C" float getStrmPlayerPan2(void *player) { return *(float *)((char *)player + 0x448); }
 
 /* Return this sound player's float field at +0x444 (paired with setter fn_800FD898). */
 extern "C" float fn_800FD860(void *player) { return *(float *)((char *)player + 0x444); }
@@ -2251,7 +2251,7 @@ extern "C" void fn_800FD888(void *player, f32 value) {
     *(f32 *)((u8 *)player + 0x44C) = value;
 }
 
-/* Set this sound player's float field at +0x448 (paired with getter fn_800FD858). */
+/* Set this sound player's float field at +0x448 (paired with getter getStrmPlayerPan2). */
 extern "C" void fn_800FD890(void *player, f32 value) {
     *(f32 *)((u8 *)player + 0x448) = value;
 }
