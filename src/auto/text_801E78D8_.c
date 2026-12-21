@@ -221,7 +221,7 @@ void beginRaceScene(long sceneData) {
     extern void shutdownModPool(void);
     extern void clearSplitScreenViewRegions(void);
     extern void PostProgressMessage(const char *, long, long, float);
-    extern void fn_801EA390(void);
+    extern void clearSceneMaterialsThunk(void);
     extern void updateProgressMessage(const char *, float);
     extern void stopPhysicsModule(void);
     extern void shutdownGameSubsystems(void);
@@ -275,7 +275,7 @@ void beginRaceScene(long sceneData) {
     shutdownModPool();
     clearSplitScreenViewRegions();
     PostProgressMessage(strings + MSG_WORLD_END, 1, 1, WORLD_END_TARGET);
-    fn_801EA390();
+    clearSceneMaterialsThunk();
     updateProgressMessage(strings + MSG_PHYSICS_STOP, PROGRESS_STEP);
     stopPhysicsModule();
     updateProgressMessage(&MSG_EFX_END, PROGRESS_STEP);

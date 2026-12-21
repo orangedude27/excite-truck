@@ -97,7 +97,7 @@ extern f32 fixedFovRadians;
     initSceneMaterials();
 }
 
-void fn_801EA390(void) {
+void clearSceneMaterialsThunk(void) {
     /* Tail-call thunk that clears the EB context material lists. */
     clearSceneMaterialLists();
 }
