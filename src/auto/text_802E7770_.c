@@ -21,5 +21,5 @@ void fn_802E77A8(void) {}
 
 /* Final no-op teardown hook in the kernel shutdown sequence (KERNEL_Shutdown);
  * this build leaves it empty. */
-void kernelShutdownTeardownNoop(void) {}
+/* Final no-op teardown hook in the kernel shutdown sequence (KERNEL_Shutdown); empty in this build. */ void kernelShutdownTeardownNoop(void) {}
 
