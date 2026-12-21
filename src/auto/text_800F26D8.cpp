@@ -661,7 +661,7 @@ extern "C" s32 soundArchiveGetGroupCount(void *archive) {
 }
 
 M2C_UNK GetSoundType__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUl(s32);
-extern "C" s32 soundArchiveGetSoundType(void *archive) {
+/* Query this archive's file reader for the sound type id stored in the archive's reader pointer. */ extern "C" s32 soundArchiveGetSoundType(void *archive) {
     /* Query this archive's file reader for a sound type. */
     return GetSoundType__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUl(*(s32*)((u8*)archive + 4));
 }
