@@ -107,7 +107,7 @@ struct SoundEntry60 {
 }
 
 /* Default status callback: always reports zero (false / no error). */
-extern "C" s32 fn_800DCE60(void) {
+extern "C" s32 defaultStatusCallback(void) {
     return 0;
 }
 
