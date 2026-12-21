@@ -1874,7 +1874,7 @@ extern "C" unsigned int checkZoneMasterMotion(const void *zoneMaster, int index)
 
 /* Tail-call thunk: forwards to drawZoneHudPlayer, the per-player HUD effect update.
  * The no-argument function-pointer cast makes the compiler emit a tail branch. */
-extern "C" void zoneHudPlayerDrawThunk(void) {
+/* Tail-call thunk forwarding to drawZoneHudPlayer, the per-player zone HUD effect update; the no-argument function-pointer cast makes the compiler emit a tail branch. */ extern "C" void zoneHudPlayerDrawThunk(void) {
     ((void(*)())drawZoneHudPlayer)();
 }
 
