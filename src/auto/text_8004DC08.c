@@ -25,22 +25,25 @@ extern unsigned int strlen(const char*);
 extern char* strcpy(char*, const char*);
 #pragma push
 #pragma use_lmw_stmw off
-int PackArgs(void* base, int count, char** args, int unused) {
+int PackArgs(void* buf, int argCount, char** argList, int unused) {
+    /* Pack an argv-style argument block into a 0x2000 buffer: strings are copied back-to-front
+     * (rewritten to buffer-relative offsets) and a pointer table of argCount+1 entries plus the
+     * count is laid out before them; *(&buf[8]) receives the table's offset (0 when argCount==0). */
     char** argp;
     char* str;
     char* strings;
     char* table;
     int original;
     unsigned int copied;
-    char* b = (char*)base;
+    char* b = (char*)buf;
     memset(b, 0, 0x2000);
-    if (count == 0) {
+    if (argCount == 0) {
         *(int*)(b + 8) = 0;
     } else {
-        original = count;
+        original = argCount;
         strings = b + 0x2000;
-        argp = args + count;
-        while (argp--, --count >= 0) {
+        argp = argList + argCount;
+        while (argp--, --argCount >= 0) {
             str = *argp;
             strings -= strlen(str) + 1;
             strcpy(strings, str);
@@ -50,7 +53,7 @@ int PackArgs(void* base, int count, char** args, int unused) {
         table = b + ((strings - b) & ~3);
         table -= (unsigned int)(original + 1) * 4;
         for (; copied < (unsigned int)(original + 1); copied++) {
-            ((unsigned int*)table)[copied] = ((unsigned int*)args)[copied];
+            ((unsigned int*)table)[copied] = ((unsigned int*)argList)[copied];
         }
         ((int*)table)[-1] = original;
         *(int*)(b + 8) = (int)(table - 4 - b);
