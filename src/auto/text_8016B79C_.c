@@ -2,7 +2,7 @@
 #include "revolution/BTE/stack/include/btm_api.h"
 #include "revolution/BTE/stack/btm/btm_int.h"
 #pragma cplusplus on
-extern "C" f32 fn_8016FD58(void);
+extern "C" f32 readCurrentGameTime(void);
 extern "C" void copyUiDrawRecord(void *,void *);
 extern "C" void updateStopwatchDisplay(const f32 *,void *);
 
@@ -2302,7 +2302,7 @@ extern "C" void fn_8016EFA4(void *arg0, s32 arg1) {
         copyUiDrawRecord(&s8, temp_r22);
         CopyTextEntry(&s28, temp_r21);
         temp_f14 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), var_r25), f32 *, 8);
-        temp_f23 = fn_8016FD58() - temp_f14;
+        temp_f23 = readCurrentGameTime() - temp_f14;
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x5C);
         s8.y += (f32) var_r20;
         s28.y += (f32) var_r20;
@@ -2429,7 +2429,7 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
         temp_r4_2 = M2C_FIELD(arg0, s32 *, 0x5C);
         if (temp_r4_2 > 0) {
             temp_f14 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), temp_r4_2 - 1), f32 *, 8);
-            temp_f1 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, fn_8016FD58() - temp_f14);
+            temp_f1 = remapRange(sZeroScale, lbl_805619E8, sZeroScale, lbl_80561984, readCurrentGameTime() - temp_f14);
             temp_r20 = M2C_FIELD(arg0, s32 *, 0x5C);
             temp_f2 = M2C_FIELD(temp_r23, f32 *, 8);
             sC0.y = lerpFloat(temp_f2 + (f32) ((temp_r20 - 1) * 0x28), temp_f2 + (f32) (temp_r20 * 0x28), smoothStepSigned(temp_f1));
@@ -2447,9 +2447,9 @@ sA0.color |= ((s32) (temp_f21 * (temp_f20 - temp_f1_7)) << 0x18);
     if ((temp_r3 > 0) && ((s32) M2C_FIELD(arg0, u8 *, 0x79) == 0)) {
         temp_f15 = lbl_805619FC;
         temp_f14 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
-        temp_f15_2 = (fn_8016FD58() - temp_f14) - temp_f15;
+        temp_f15_2 = (readCurrentGameTime() - temp_f14) - temp_f15;
         temp_f14 = M2C_FIELD(ringChallengeRecordAddr(M2C_FIELD(arg0, s32 **, 0x4C), temp_r3 - 1), f32 *, 8);
-        if ((fn_8016FD58() - temp_f14) > sZeroScale) {
+        if ((readCurrentGameTime() - temp_f14) > sZeroScale) {
                 if (temp_f15_2 <= lbl_80561A00) {
                 var_r20 -= 1;
             }
@@ -2521,9 +2521,9 @@ sF8.color |= (temp_r3 << 0x18);
 #pragma cplusplus reset
 
 #pragma scheduling on
-extern f32 fn_8016FD58(void);
+extern f32 readCurrentGameTime(void);
 /* Getter for the current game time in seconds (sCurrentGameTime). */
-f32 fn_8016FD58(void) {
+f32 readCurrentGameTime(void) {
     return sCurrentGameTime;
 }
 
@@ -2938,7 +2938,7 @@ extern "C" s32 countGroupEntriesPassed(void *, s32);
 extern "C" s32 countMatchingModelEntries(void *);
 extern "C" void refreshRingSetMapMarker(void *);
 extern "C" void resetChallengeSetEntry(void *, s32);
-extern "C" f32 fn_8016FD58(void);
+extern "C" f32 readCurrentGameTime(void);
 extern "C" void formatRingSetStatusText(void *, void *, s32);
 extern "C" s32 getRecordPlayerCount(void);
 extern "C" f32 getGreenFlagTimeRemaining(void);
@@ -3086,7 +3086,7 @@ extern "C" void fn_80170414(void *arg0) {
                         refreshRingSetMapMarker((u8 *)arg0 + 0x30);
                     }
                     if (((0 < temp_r23_2) || (temp_r3_3 == countMatchingModelEntries(&sp8)) || ((temp_r3_3 > 0) && (getCarStateCounter(temp_r22) > 1))) && ((s32) (*(u8 *)((char *)(arg0) + 0x7A)) != 0)) {
-                        temp_f30_2 = fn_8016FD58();
+                        temp_f30_2 = readCurrentGameTime();
                         *(f32 *)(ringChallengeRecordAddr((*(s32 **)((char *)(arg0) + 0x4C)), (*(s32 *)((char *)(arg0) + 0x5C))) + 2) = temp_f30_2;
                         resetChallengeSetEntry((u8 *)arg0 + 0x30, (*(s32 *)((char *)(arg0) + 0x5C)));
                         if (temp_r23_2 > 0) {
