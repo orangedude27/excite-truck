@@ -105,7 +105,7 @@ extern void *memset(void *, int, unsigned long);
 extern double cos(double);
 extern double sin(double);
 extern void invalidateIndex(void *);
-extern void fn_801BDA70(void);
+extern void initVehicleParamsDefaults(void);
 extern void fn_801BDA74(int, float *);
 extern int vehicleSlotIndex, massRecords, csRecords, ccRecords, cxBuffer;
 extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_80562854;
@@ -176,12 +176,12 @@ void fn_801BD808(void) {
     tmp.q[1][0] = z2; tmp.q[1][1] = z2; tmp.q[1][2] = z2; tmp.q[1][3] = z2;
     tmp.q[0][0] = z2; tmp.q[0][1] = z2; tmp.q[0][2] = z2; tmp.q[0][3] = z2;
     o29[0xf] = z2;
-    ((void (*)())fn_801BDA70)(tmp.buf);
+    ((void (*)())initVehicleParamsDefaults)(tmp.buf);
     ((void (*)(int, void *))fn_801BDA74)(idx, tmp.buf);
 }
 #pragma pop
 /* Tail-call wrapper that forwards to fn_80279D40. */
-void fn_801BDA70(void) {
+void initVehicleParamsDefaults(void) {
     fn_80279D40();
 }
 
