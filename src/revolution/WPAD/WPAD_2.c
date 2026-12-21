@@ -6715,7 +6715,7 @@ void decodeCoreAccDpdReport(s32 chan, u8* data)
  * sensor / classic-controller extension data into the channel's control
  * block); nothing is ever done in this one.
  */
-void fn_80066630(void) {
+void noopHidReportParserHook(void) {
     //
 }
 
