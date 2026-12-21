@@ -37,7 +37,7 @@ extern void drawWeatherEffects(void);
 extern int isPaHintOptionSet(void);
 extern void fn_802DB2A4(void);
 extern void fn_802DD754(void);
-extern void fn_802A4D00(void);
+extern void disableViewRange(void);
 extern void fn_80287978(void);
 extern long lbl_8055EB1C;
 extern void *sRacerCount;
@@ -598,7 +598,7 @@ second_check:
             fn_802DB2A4();
         fn_802DD754();
     }
-    fn_802A4D00();
+    disableViewRange();
     fn_80287978();
     if (callback != 0)
         callback();

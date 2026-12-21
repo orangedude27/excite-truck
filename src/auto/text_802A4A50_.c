@@ -259,7 +259,7 @@ void resetWeatherSystems(void) {
 }
 
 /* Disable fog: setViewRangeEnabled enables fog when passed 1, so 0 clears the enable flag and restores the default fog z-value. */
-void fn_802A4D00(void) { setViewRangeEnabled(0); }
+void disableViewRange(void) { setViewRangeEnabled(0); }
 
 #pragma scheduling invalid_target
 /* Per-frame weather pass: draws the snow quad sprites, clears fog when the weather
