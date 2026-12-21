@@ -2615,14 +2615,14 @@ extern char sTableInfoFmt[];
 }
 #pragma scheduling on
 #pragma dont_inline reset
-/* Toggle this named resource object's enabled flag (byte at +4); getter is fn_80148624. */ extern "C" void toggleObjectEnabled(void *object) {
+/* Toggle this named resource object's enabled flag (byte at +4); getter is getObjectEnabled. */ extern "C" void toggleObjectEnabled(void *object) {
     /* Toggle the boolean "enabled" flag (byte at offset 4) of this object. */
     bool *enabled = (bool *)((u8 *)object + 4);
     *enabled = !*enabled;
 }
 
 /* Return this object's "enabled" boolean flag (the byte at offset 4). */
-extern "C" u8 fn_80148624(void *obj) { return ((u8 *)obj)[4]; }
+extern "C" u8 getObjectEnabled(void *obj) { return ((u8 *)obj)[4]; }
 
 extern "C" s32 PumpAndPopPointerEvent(void *);
 extern "C" void queueColoredQuad(s32, f32, f32, f32, f32);
