@@ -3166,15 +3166,13 @@ done:
 
 }
 
-/* Base default for vtable slot 0x4C of the timed UI-group controller class
+/* Empty default for vtable slot 0x4C of the timed UI-group controller family
  * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
- * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0), the
- * message right after the empty one at slot 0x48 and before the pair at
- * 0x50/0x54.  The class only implements starting its timer (slot 0xC), the
- * 1.5 s expiry tick (slot 0x1C) and the still-running test (slot 0x58), so
- * none of the three vtables overrides this slot and the default does
- * nothing. */
-/* Unoverridden default at vtable slot 0x4C of the timed UI-group controller family (the class implements only slots 0xC, 0x1C and 0x58); does nothing. */ extern "C" void timedUiGroupSlot4CStub(void *self) {
+ * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0).
+ * The class implements only the timer start (slot 0xC), the 1.5 s expiry tick
+ * (slot 0x1C) and the still-running test (slot 0x58), so every vtable of the
+ * family keeps this default and it does nothing. */
+extern "C" void timedUiGroupSlot4CStub(void *self) {
 
 }
 
