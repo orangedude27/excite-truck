@@ -5749,7 +5749,7 @@ void setRecordTrailingField(void *rec, s32 value) {
     *(s32 *)((u8 *)rec + 0xF4) = value;
 }
 
-/* Empty no-op callback. */
+/* Empty virtual at slot +0x20 of the text-entry-record vtable lbl_8032E160, after setRecordTrailingField; reached only through the vtable. */
 void textEntryNoopSlot0x20(void) {
 
 }
