@@ -3283,7 +3283,7 @@ extern int fn_80128668(void);
     *(u8 *)((char *)menu + 7) = 0;
 }
 
-/* Empty stub (no-op placeholder among the popup/menu helpers). */
+/* Empty virtual at slot +0x10 of the challenge level-select menu vtable lbl_8032F790, before the empty slots at +0x14/+0x18; reached only through the vtable. */
 void levelSelectMenuNoopSlot0x10(void) {
 
 }
