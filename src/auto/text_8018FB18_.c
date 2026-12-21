@@ -1635,7 +1635,7 @@ extern "C" void setReplayCarType(void *self, int carType) {
 
 #pragma cplusplus off
 /* Return the byte-sized flag field at offset 0x14 of the given object. */
-u8 fn_8019157C(void *obj) { return *((u8 *)obj + 0x14); }
+u8 getByteFlag14(void *obj) { return *((u8 *)obj + 0x14); }
 
 #pragma cplusplus on
 extern "C" void shutdownPlayerDriver(void *driverState) {
