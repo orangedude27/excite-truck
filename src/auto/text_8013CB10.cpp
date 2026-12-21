@@ -3376,9 +3376,10 @@ extern "C" s32 isNearlyZero(f32 value) {
 }
 #pragma small_data on
 extern "C" u8 lbl_8055E1BC;
-/* Return the one-byte state flag at offset 0x19 of the given object/sub-object. */
-extern "C" u8 isSoundObjectPlaying(void *object) {
-    return *(u8 *)((u8 *)object + 0x19);
+/* Return the SoundObject's "playing" state byte (+0x19), cleared by initSoundBase
+ * and raised while the sound is playing. */
+extern "C" u8 isSoundObjectPlaying(void *soundObject) {
+    return *(u8 *)((u8 *)soundObject + 0x19);
 }
 
 extern "C" u8 lbl_8055E1BC;
