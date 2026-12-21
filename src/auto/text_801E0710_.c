@@ -926,7 +926,7 @@ void fn_801E1710(void *arg0) {
     }
 }
 /* No-op stub. */
-void noopBoostManMethod(void) {
+/* Empty BoostMan stub; no direct callers found in source, likely a no-op vtable slot. */ void noopBoostManMethod(void) {
 
 }
 
