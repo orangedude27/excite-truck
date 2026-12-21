@@ -4220,7 +4220,7 @@ void GKI_shutdown(void) {
 
 /* GKI_delay no-op stub: this build does not really sleep, so the startup poll
  * loops just spin; callers pass a nominal timeout in milliseconds. */
-void gkiDelay(s32 timeout) {
+/* GKI_delay no-op stub; this build does not really sleep, so callers' startup poll loops just spin. */ void gkiDelay(s32 timeout) {
 }
 
 /* Post an event mask to a GKI task, taking the GKI interrupt lock around the update. */
