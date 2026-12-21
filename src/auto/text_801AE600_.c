@@ -424,7 +424,7 @@ void setArenaEventReplayFlag(void) {
 extern void *gCarLapTable;
 extern int getDeitySlotCount(void);
 extern int getDeitySlotPlacement(int);
-extern int fn_801B2ED4(void);
+extern int getContestLapTarget(void);
 extern void *memset(void *, int, unsigned int);
 #pragma push
 #pragma processor 750
@@ -485,7 +485,7 @@ void fn_801AED74(void)
     }
 
   }
-  lbl_8055E62C = fn_801B2ED4();
+  lbl_8055E62C = getContestLapTarget();
 }
 #define COPY_BLOB96(d, s) \
     ((char *)(d))[4] = ((char *)(s))[4]; ((char *)(d))[5] = ((char *)(s))[5]; \

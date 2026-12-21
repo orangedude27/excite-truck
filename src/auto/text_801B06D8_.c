@@ -2024,7 +2024,7 @@ void *getDeitySlotThunk(s32 slotIndex) {
 #pragma dont_inline reset
 
 /* Return the cached contest lap-count target in sDeitySlotCutoff, used as the completion cutoff for deity (AI truck) slots. */
-void* fn_801B2ED4(void) {
+void* getContestLapTarget(void) {
     return sDeitySlotCutoff;
 }
 
