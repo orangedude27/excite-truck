@@ -1970,7 +1970,7 @@ extern float lbl_80561C9C;
 }
 
 /* Return the float stat at offset 0x28 of the object. */
-float fn_801815C4(void *obj) {
+float getDriverStat28(void *obj) {
     return *(float *)((char *)obj + 0x28);
 }
 
