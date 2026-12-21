@@ -854,7 +854,7 @@ extern void getInputNibble(void);
 extern void initLeagueEntry(int arg0);
 extern void setExcitePointsCapped(int arg0);
 extern void resetPlayerDriver(int arg0);
-extern void fn_802840F4(void);
+extern void initCareerManagerThunk(void);
 extern void destroyCareerManagerThunk(void);
 extern int fn_802840FC(int *arg0, void *arg1, unsigned char *arg2);
 extern int areAllListEntriesValid(void *arg0);
@@ -920,7 +920,7 @@ int __repair_phase_bab1;
   sp10 = *((int *) (((char *) getVehicleByIndex(*((void **) (((char *) getCarDef(0)) + 0x4C)))) + 4));
   spC = *((int *) (((char *) getCarDef(0)) + 0x50));
   list = ((void *(*)(int)) cb)(arg1);
-  fn_802840F4();
+  initCareerManagerThunk();
   memset(frame, 0, 0x14);
   while (fn_802840FC(&key, list, frame) != 0)
   {
@@ -1000,7 +1000,7 @@ int __repair_phase_bab1;
       resetPlayerDriver(0);
       setExcitePointsCapped(0);
       list = ((void *(*)(int)) cb)(arg1);
-      fn_802840F4();
+      initCareerManagerThunk();
       if (((int *) buf)[2] > 0)
       {
         updateCareerResults();
