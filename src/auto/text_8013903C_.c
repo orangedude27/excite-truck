@@ -6,15 +6,15 @@
 extern char sModuleDtorRecord_8055E0F8[4];
 void fn_8000D838(void *arg0);
 
-void fn_8013903C(void) {
+void registerDtor_8055E0F8(void) {
     /* Static initializer: register the destructor record at sModuleDtorRecord_8055E0F8 with the
        global static-destructor chain. */
     fn_8000D838(sModuleDtorRecord_8055E0F8);
 }
 
 #pragma section ".ctors$00"
-DECL_SECTION(".ctors$00") funcptr_t D_802ED18C = fn_8013903C;
+DECL_SECTION(".ctors$00") funcptr_t D_802ED18C = registerDtor_8055E0F8;
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8013903C_0)(void) = fn_8013903C;
+__declspec(section ".ctors") void (* const _ctor_fn_8013903C_0)(void) = registerDtor_8055E0F8;
 #pragma force_active reset
