@@ -1039,7 +1039,8 @@ char_test:
     return ((u8 *)font)[4];
 }
 
-/* Return a font's baseline byte (offset +5), the descent used for baseline text alignment and layout. */
+/* Return a font's descent byte (offset +5): the distance from the baseline down to the
+ * bottom of the glyph box, used for baseline alignment of text layout. */
 u8 fontDescent(void *font) {
     return ((u8 *)font)[5];
 }
@@ -1255,9 +1256,12 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
   s32 pos;
   s32 pass;
   u8 *base;
+  u8 *next;
+  u8 *p;
+  s32 off;
   f32 temp;
-  sp8 = arg2;
-  debugHookTextColor(&sp8);
+  
+  debugHookTextColor(&arg2);
   y0 = y;
   strlen((char *) text);
   if (((s8) (*text)) != 0)
@@ -1301,7 +1305,7 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
     {
       s32 arg;
       y = y0;
-      arg = sp8;
+      arg = arg2;
       base = ctx;
       pos = 0;
       if (pass == 2)
@@ -1312,23 +1316,19 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
       beginTextDrawWithColor((s32 *) base, arg);
       while (((s8) text[pos]) != 0)
       {
-        u8 *next;
-        u8 *p;
-        s32 off;
-        u16 code;
         u8 *g;
-        u8 ch;
+        u16 code;
+        u8 ch = ((u8 *)text)[pos];
         p = &((u8 *)text)[pos];
-        ch = ((u8 *)text)[pos];
         if ((ch & 0xF0) == 0xE0)
         {
-          code = (((ch & 0xF) << 12) | ((p[1] & 0x3F) << 6)) | (p[2] & 0x3F);
           next = p + 3;
+          code = (((ch & 0xF) << 12) | ((p[1] & 0x3F) << 6)) | (p[2] & 0x3F);
         }
         else if ((ch & 0xE0) == 0xC0)
         {
-          code = ((ch & 0x1F) << 6) | __rlwinm(p[1], 0, 26, 23);
           next = p + 2;
+          code = ((ch & 0x1F) << 6) | __rlwinm(p[1], 0, 26, 23);
         }
         else
         {
