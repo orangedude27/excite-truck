@@ -362,10 +362,8 @@ void fn_80005B58(void) {
     return;
 }
 
-void noopDefaultCallback2(void) {
-    /* Empty no-op stub: one of a run of default callback slots that do nothing. */
-    return;
-}
+// Empty no-op stub: one of a run of default callback slots that do nothing in this build.
+void noopDefaultCallback2(void) { return; }
 
 void fn_80005B68(void) {
     /* Empty no-op stub: one of a run of default callback slots that do nothing. */
