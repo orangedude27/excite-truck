@@ -2262,7 +2262,7 @@ extern "C" void setStrmPlayerSurroundPan(void *strmPlayer, f32 value) {
 }
 
 /* Set this sound player's float field at +0x440 (paired with getter getStrmPlayerPan). */
-extern "C" void setStrmPlayerPan(void *player, f32 value) {
+/* StrmPlayer vtable setter SetPan: stores mExtPan (+0x440); paired with getter getStrmPlayerPan. */ extern "C" void setStrmPlayerPan(void *player, f32 value) {
     *(f32 *)((u8 *)player + 0x440) = value;
 }
 
