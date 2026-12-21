@@ -2052,7 +2052,7 @@ int getDriverReverseFlag(void *object) {
 /* Return the unsigned control-flag byte flag5B (offset 0x5B) of this audio-driver object. */
 unsigned char getHelpFlag(void *object) { return ((struct Di718 *)object)->flag5B; }
 
-/* Return the driver's rate-limited camera/look axis (pad30C[8] at +0x32C). */
+/* Return the driver's slew-limited camera look axis (pad30C[8] at +0x32C). */
 float getDriverCameraLookAxis(void *driver) { return DRIVER(driver)->pad30C[8]; }
 
 /* Return the driver's float value at +0x330, just past the pad30C history block. */
