@@ -635,7 +635,7 @@ extern "C" double lbl_80563448;
  * bootstrap. The non-zero argument takes shutdownUISubsystem's full-release path,
  * which also frees the two menu-arrow art sets and the 3x4 table of loaded
  * fonts (a zero argument there only drops two entries of that table). */
-extern "C" void shutdownUiCompletely(void) { shutdownUISubsystem(1); }
+/* Shuts the UI subsystem down for good: tail call to shutdownUISubsystem(1), the full-release path. */ extern "C" void shutdownUiCompletely(void) { shutdownUISubsystem(1); }
 
 /* True while the UI subsystem (set up by initUiSubsystem) has no mode active: sUiMode == 0. */ extern "C" int isUiModeInactive(void) {
     /* True while the UI subsystem set up by initUiSubsystem has no mode active (its mode flag is still 0). */
