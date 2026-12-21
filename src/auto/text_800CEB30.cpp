@@ -4409,9 +4409,9 @@ extern "C" s32 is_visible__Q210homebutton3guiFPQ34nw4r3lyt4Pane(void *pane) {
 // Return whether this nw4r::lyt::Pane is shown (bit 0 of its LYT_PANE_FLAGS).
 extern "C" s32 isPaneShown(void *pane) { return LYT_PANE_FLAGS(pane) & LYT_PANE_SHOWN; }
 
-extern "C" s32 lytPaneParent(void *pane) {
-    // LytPaneParent: returns the parent pane stored at offset 0xC of a nw4r::lyt::Pane.
-    return ((s32 *)pane)[0xC / 4];
+extern "C" s32 lytPaneParent(void *pPane) {
+    // LytPaneParent: returns the parent pane pointer at offset 0xC of a nw4r::lyt::Pane.
+    return ((s32 *)pPane)[0xC / 4];
 }
 
 extern "C" s32 is_visible__Q210homebutton3guiFPQ34nw4r3lyt4Pane(void *pane);
