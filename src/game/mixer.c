@@ -660,7 +660,7 @@ void SoundTimer_SetRunning(void *timer) {
  * vtable slot +0x5C setParam: take the parameter block a Sound3D queued at
  * Sound3D+0x50.  Sound3D::update (Sound3D_update) hands it over once and clears
  * the queue.  A null sound has no mix parameters to receive, and the voice
- * backend's SndVoice slot +0x5C (fn_8020BCB4) ignores the block as well. */
+ * backend's SndVoice slot +0x5C (voiceSndSetParamStub) ignores the block as well. */
 /* Null Sound's slot +0x5C setParam: a null sound has no mix parameters, so it ignores the queued block. */ void nullSoundSetParamStub(void *paramBlock) {
 
 }
