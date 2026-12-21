@@ -1,6 +1,6 @@
 // abend — abnormal-end reporting ("ABEND: %s").
 // Recovered TU window 0x802E3028..0x802E3214 (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E3214 (+ .ctors slot 0x802ED5EC) remains in
+// Static-init thunk registerStaticDtorRecord55FF08 (+ .ctors slot 0x802ED5EC) remains in
 // auto/text_802E3214_.c pending a promotion pass.
 #include <stdarg.h>
 
