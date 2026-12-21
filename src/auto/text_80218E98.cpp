@@ -6320,7 +6320,7 @@ extern "C" s32 isPointInsidePictureBounds(void *self, s32 param1, s32 param2, s3
     return result;
 }
 
-extern "C" s32 getSelfImageFrameCount(void *self) {
+/* Query the image/resource-set handle stored at +4 of this object and return its frame count. */ extern "C" s32 getSelfImageFrameCount(void *self) {
     /* Query the image/resource-set handle stored at +4 of this object. */
     return gxGetImageFrameCount(*(s32*)((u8*)self + 4));
 }
