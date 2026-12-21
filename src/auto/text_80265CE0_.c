@@ -41,7 +41,7 @@ extern void fn_80128668(void *);
 
 /* No-op per-frame loop-end subsystem hook: paired with beginFrameHook at the
  * start of each main-loop iteration (AppMain); this build leaves it empty. */
-void endFrameHook(void) {}
+/* No-op per-frame loop-end subsystem hook: paired with beginFrameHook at the start of each main-loop iteration (AppMain). */ void endFrameHook(void) {}
 
 /* No-op MP-client stub: called from the restart menu's "stop" path (handleGameLoopMenuConfirm)
    when the client wants a restart but is not running; this build has no MP client. */
