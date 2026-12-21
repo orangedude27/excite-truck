@@ -21122,7 +21122,7 @@ extern "C" void homeButtonComponentSetField1C(void *component, s32 value) {
     *(s32 *)((u8 *)component + 0x1C) = value;
 }
 
-extern "C" void fn_800D0BA0(void) {
+extern "C" void homeButtonEmptyCallback(void) {
     /* Empty no-op callback slot (referenced as a function pointer, not called
        directly); does nothing in this build. */
     return;
