@@ -1457,11 +1457,8 @@ loop_test:
 // No-op stub beside the HUD-overlay teardown/rebuild code (resetHudOverlays).
 void noopHudOverlayTeardownCallback(void) { return; }
 
-/* No-op stub beside the HUD-overlay rebuild code (resetHudOverlays), immediately
- * after the companion stub noopHudOverlayTeardownCallback; a reserved callback slot with no work
- * to do in this build. */
-void noopHudOverlayRebuildCallback(void) {
-}
+// No-op stub beside the HUD-overlay rebuild code (resetHudOverlays), after noopHudOverlayTeardownCallback.
+void noopHudOverlayRebuildCallback(void) { return; }
 
 #pragma cplusplus on
 extern "C" void setSoundGroupVolume(s32, f32);
