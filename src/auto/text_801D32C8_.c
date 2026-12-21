@@ -106,7 +106,7 @@ void __AXDSPInitCallback_801D32D0(void) {
 }
 
 /* Empty stub / no-op placeholder. */
-void noopSoeventShutdownHook(void) {
+/* Empty no-op shutdown hook called by globalShutdown (soevent module). */ void noopSoeventShutdownHook(void) {
 
 }
 
