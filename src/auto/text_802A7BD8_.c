@@ -9,7 +9,7 @@ void unusedParticleEntryCtor(void) {
 
 /* No-op "add item to collection" hook called by exportSceneCallbackEntries for each item it
  * collects; this build ignores both and returns the collection unchanged. */
-int noopSceneEntryAdd(int collection, int item) {
+/* No-op "add entry to scene callback collection" hook called by exportSceneCallbackEntries; ignores both args and returns the collection unchanged. */ int noopSceneEntryAdd(int collection, int item) {
     return collection;
 }
 
