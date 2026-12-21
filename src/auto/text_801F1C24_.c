@@ -2195,7 +2195,7 @@ extern int MlistIsObjectFlagged(int, int);
 }
 
 /* Stub: always returns -1 (the "none / invalid index" sentinel). */
-int fn_801F4C98(void) { return -1; }
+int returnInvalidIndexStub(void) { return -1; }
 
 /* No-op stub. */
 void fn_801F4CA0(void) {
