@@ -90,7 +90,7 @@ extern float s_floatEpsilon[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055F260;
+extern char gDemoRunning;
 extern unsigned char lbl_803432EC[];
 extern void showLogoLayout(void *);
 extern char lbl_80343780[];
@@ -480,7 +480,7 @@ extern "C" void runKioskDemoSelection(void) {
         sSavedMusicVolume = getMusicVolumeSetting();
         lbl_8055F268 = 1;
     }
-    lbl_8055F260 = 1;
+    gDemoRunning = 1;
     setControlScheme(0);
     initPadStates();
     ClearKeyHistory();
@@ -544,7 +544,7 @@ loop_done:
     gameDoEvent(selectedRootIndex, 0);
     startLogoMover();
     fn_8020C91C(-1);
-    lbl_8055F260 = 0;
+    gDemoRunning = 0;
 }
 #pragma cplusplus reset
 #pragma pop
@@ -564,7 +564,7 @@ loop_done:
 #pragma dont_inline reset
 #pragma pop
 
-extern char lbl_8055F260, lbl_8055F269, lbl_8055F26A;
+extern char gDemoRunning, lbl_8055F269, lbl_8055F26A;
 extern unsigned int s_optionFlags, cacheGeneration;
 extern char lbl_80343270[], lbl_80498980[], lbl_8049898C[];
 extern void startMusic(void), playUiSingleMovie(void), clearResetRequest(void);
@@ -684,7 +684,7 @@ s32 fn_80246AE8(void) {
     int again;
     int priorSlot;
 
-    lbl_8055F260 = 1;
+    gDemoRunning = 1;
     startMusic();  /* let the music play */
     playUiSingleMovie();  /* and show the "uisingle" movie on its own */
     goto check_a;
@@ -749,7 +749,7 @@ s32 fn_80246AE8(void) {
         } while (fn_80246AE8());
         break;
     }
-    lbl_8055F260 = 0;
+    gDemoRunning = 0;
 #undef gMessages
 #undef gMenuFlag
 #undef gWarnLine1
@@ -760,10 +760,10 @@ s32 fn_80246AE8(void) {
 }
 #pragma pop
 char isDemoRunning(void) {
-    /* Returns lbl_8055F260, the flag raised by the attract/demo (kiosk)
+    /* Returns gDemoRunning, the flag raised by the attract/demo (kiosk)
      * selection flow runKioskDemoSelection while it runs; callers test it to take
      * demo-specific paths. */
-    return lbl_8055F260;
+    return gDemoRunning;
 }
 
 /* Blink window group 1 on a 1500 ms timer: hidden for the first 500 ms of each cycle, shown for the remaining 1000 ms. */ s32 blinkWindowGroup1(void) {
