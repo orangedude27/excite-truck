@@ -1582,8 +1582,10 @@ long hasChallengeContestRecord(struct ContestEvent *contestEvent) {
     return gradeMet;
 }
 
-/* Challenge-path branch handler for dispatchContestEventByName: a constant "return true" predicate,
- * paired with the identically behaving career handler careerEventPathHandler. */
+/* Event-path handler for contests whose path type is 1 (challenge): the branch
+ * body was compiled out in this build, so it only reports the event as handled.
+ * dispatchContestEventByName calls it for path type 1 and treats 1 as passed;
+ * its career counterpart is careerEventPathHandler (path type 0). */
 long challengeEventPathHandler(void) { return 1; }
 
 #pragma cplusplus on
