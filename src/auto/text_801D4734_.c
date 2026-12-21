@@ -4174,9 +4174,10 @@ void fn_801D8C94(void) {
     return lbl_8033907C;
 }
 
-/* Return the current state field (+0x4) of the effect object. */
-int getAseElementState(void *object) {
-    return ((UnkStruct_801D701C *)object)->state;
+/* state() of an *_ASE action-sequence element: report the element's state field (+0x04),
+ * which its start()/update() methods step through (see enum TimedEffectState). */
+int getAseElementState(AseElementHeader *element) {
+    return element->state;
 }
 
 #pragma cplusplus on
