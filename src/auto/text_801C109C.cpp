@@ -479,7 +479,7 @@ extern "C" void noopParticleStartupHook(void) {
 
 /* No-op teardown hook: called by the global shutdown sequence (globalShutdown)
  * among the subsystem shutdown routines, but its body is empty. */
-extern "C" void fn_801C1BA0(void) {
+extern "C" void noopParticleShutdownHook(void) {
 }
 
 /* Allocates a 0x70-byte ppsys object and initializes it as a particle simulation with the three counts (no fourth group). */ extern "C" int createParticleSim(int count1, int count2, int count3) {
