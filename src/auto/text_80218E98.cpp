@@ -3445,7 +3445,7 @@ extern "C" void optionWidgetPointerDownStub(void *widget, s32 x, s32 y) {
      * to a press itself, so this handler is intentionally empty. */
 }
 
-extern "C" void fn_8021D618(void) {
+extern "C" void refreshChoiceListWidgetThunk(void) {
     /* Argument-forwarding thunk: tail-branch to refreshChoiceListWidget (refresh the selected
        option string and layout). The no-argument call forwards r3 as the callee's `this`. */
     ((void (*)(void))refreshChoiceListWidget)();
