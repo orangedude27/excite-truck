@@ -249,9 +249,9 @@ void* ARCGetStartAddrInMem(ARCFileInfo* info) {
     return (void*)((s32)info->handle->archiveStartAddr + info->startOffset);
 }
 
-/* Returns the byte length of the file described by the ARCFileInfo, from its header field at +8. */
-s32 ARCGetFileLength(ARCFileInfo *info) {
-    return info->length;
+/* Return the byte length of a file in the archive (ARCFileInfo::length, +0x8). */
+s32 ARCGetFileLength(ARCFileInfo* fileInfo) {
+    return fileInfo->length;
 }
 
 /* Always reports success (nonzero); callers ignore the return value. */
@@ -6009,13 +6009,15 @@ void fn_80121400(s32 n, s32 *map, f32 *data) {
     f32 *a = data;
     int j, j1, j2, k, k1, l, m, m2;
     float xr, xi, yr, yi;
+    int temp;
     ip[0] = 0;
     l = n;
     m = 1;
     while ((m << 3) < l) {
         l >>= 1;
         for (j = 0; j < m; j++) {
-            ip[m + j] = ip[j] + l;
+            temp = m + j;
+            ip[temp] = ip[j] + l;
         }
         m <<= 1;
     }
