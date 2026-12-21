@@ -86,7 +86,7 @@ void drawShadowVolumes(void) {
 
 /* Empty no-op hook called by the per-frame shutdown pass (resetFrameSubsystems);
  * the static-shadow module has no per-frame teardown work to do. */
-void staticShadowFrameTeardown(void) {
+/* Intentionally empty init hook in the static-shadow lifecycle sequence; does nothing in this build. */ void staticShadowFrameTeardown(void) {
 }
 
 void addShadowListener();
