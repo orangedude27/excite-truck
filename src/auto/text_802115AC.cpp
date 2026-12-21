@@ -143,7 +143,7 @@ extern "C" char lbl_8055B810;
 extern "C" s32 getPrimaryUiGroup(void);
 extern "C" s32 fn_802168DC(s32, s32);
 extern "C" s32 fn_802168D4(s32);
-extern "C" s32 fn_802168CC(s32, float);
+extern "C" s32 uiWindowHideGroupThunk(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
 extern "C" char gNoActiveWindowMsg[];
 extern "C" char sUIMoveGroupNoActiveWindowMsg[];
@@ -156,7 +156,7 @@ extern "C" char lbl_8033D3B0[];
 
 extern "C" s32 fn_802168DC(s32, s32);
 extern "C" s32 fn_802168D4(s32);
-extern "C" s32 fn_802168CC(s32, float);
+extern "C" s32 uiWindowHideGroupThunk(s32, float);
 extern "C" s32 fn_802168E0(s32, s32, s32);
 extern "C" char gNoActiveWindowMsg[];
 extern "C" char sUIMoveGroupNoActiveWindowMsg[];
@@ -1998,7 +1998,7 @@ extern "C" void updateWidgetBindings(void);
 extern "C" void updateWidgetFadeTimersThunk(void);
 #pragma scheduling invalid_target
 /* UIHideGroup(groupId): hides one widget group of the currently active UI
- * window.  getPrimaryUiGroup is the active-window getter and fn_802168CC the
+ * window.  getPrimaryUiGroup is the active-window getter and uiWindowHideGroupThunk the
  * window's hide-group method (it sets the group's bit in the window's
  * hidden-group mask at +0x464 and starts a fade-out on every slot the group
  * is set in, UIWindow_FadeOutSlot).  The fade time is 0.0f, so the group vanishes at
@@ -2009,7 +2009,7 @@ extern "C" void updateWidgetFadeTimersThunk(void);
 /* Hide the active UI window group with a fade; panic if no window is active. */
 extern "C" void hideActiveWindowGroup(s32 groupId) {
 #define UIGetActiveWindow getPrimaryUiGroup
-#define UIWindow_HideGroup fn_802168CC
+#define UIWindow_HideGroup uiWindowHideGroupThunk
 #define UIPanic Abend_Panic
 #define UIHideGroup_noWindowMsg lbl_8033D2A0
 #define groupFadeTime lbl_80563434
