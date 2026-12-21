@@ -35,7 +35,7 @@ extern void stringListAppend(int, void *, int);
 extern void stringListDestroy(int, int);
 extern int strlen(const char *);
 extern void fn_8023F870(void);
-extern void fn_8023F874(void);
+extern void noopMenuActionCallback(void);
 extern int gTimedActionEndMs, gTimedActionStartMs;
 extern unsigned char gTimedActionComplete;
 extern unsigned char lbl_80341CE4[], lbl_80341CF0[];
@@ -73,7 +73,7 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
 
     values[7] = 8;
     values[9] = 0;
-    values[8] = (int)fn_8023F874;
+    values[8] = (int)noopMenuActionCallback;
     values[6] = (int)&sEmptyLabel;
     values[10] = 0;
     values[12] = 8;
@@ -843,7 +843,7 @@ void fn_8023F870(void) {
 }
 
 /* Intentionally empty no-op callback; occupies a UI menu entry's function-pointer slot when no action is needed. */
-void fn_8023F874(void) {}
+void noopMenuActionCallback(void) {}
 
 #pragma cplusplus on
 extern "C" int updateTimedAction(void) {
