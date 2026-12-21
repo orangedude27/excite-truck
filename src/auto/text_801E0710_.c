@@ -802,7 +802,7 @@ void *destroyBoostMan(BoostMan_801E0710 *self, int shouldDelete) {
 }
 #pragma pop
 
-void noopStub801E1684(void) {
+/* Empty no-op placeholder next to the BoostMan unit's stubs; no callers. */ void noopStub801E1684(void) {
     /* No-op placeholder (returns immediately). */
 }
 
