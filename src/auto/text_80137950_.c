@@ -158,7 +158,7 @@ void buildLeagueTables(void) {
 
 /* Return the index of the currently selected AI driver league held in sSelectedLeague
  * (-1 means none is selected). */
-void* getSelectedLeague(void) {
+/* Returns the index of the currently selected AI league in sSelectedLeague (-1 means none). */ void* getSelectedLeague(void) {
     return sSelectedLeague;
 }
 
