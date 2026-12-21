@@ -125,9 +125,8 @@ void *loadLayout(const char *name) {
     return layout;
 }
 #pragma scheduling on
-/* Release one reference to a resource handle: the handle arrives in r3 and is
- * forwarded unchanged to releaseResource, which drops the reference without a
- * release callback. */
+/* Release one reference to a resource handle: forwards the handle unchanged to
+   releaseResource, which drops the reference without a release callback. */
 void releaseOneResourceRef(void) {
     releaseResource();
 }
