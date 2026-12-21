@@ -1466,8 +1466,8 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
 
 /* Write `value` into the 32-bit field at offset 0xC of `object` — a shared
    setter reused across the scene/UI objects for that field. */
-void setMenuIconSelectionValue(void *object, s32 value) {
-    *(s32 *)((u8 *)object + 0xC) = value;
+/* Writes the selected value into the +0xC field of the menu entry's icon object (held at +0x4C); shared by the menu-entry update handlers. */ void setMenuIconSelectionValue(void *iconObject, s32 selectedValue) {
+    *(s32 *)((u8 *)iconObject + 0xC) = selectedValue;
 }
 
 /* Set whether the UI car model is drawn tinted and scaled to the level's colour. */
