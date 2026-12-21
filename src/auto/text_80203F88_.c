@@ -142,7 +142,7 @@ void noopTerrainUnreferencedStub2(void) {
  * world space.  fn_802B6F34() walks the brush area and calls the viewer's brush
  * callback applyBrushSample() for every bilinearly sampled cell; in mode 5 that
  * callback reports the sample here with the cell's world position (its grid
- * coordinates scaled by 2.0), inside the overlay begun by fn_80204048() and
+ * coordinates scaled by 2.0), inside the overlay begun by noopTerrainDebugViewerOpen() and
  * closed by fn_8020404C().  The overlay draws nothing in this build, so this
  * hook ignores all three arguments. */
 /* Terrain debug viewer (tedash.val) mode-5 brush-sample callback: reports one sampled grid cell's world position; empty overlay in this build. */ void drawDebugWorldPoint(s32 sample, f32 worldX, f32 worldY) {
@@ -155,12 +155,12 @@ void noopTerrainUnreferencedStub2(void) {
  * area in world units -- corner0 (x,y) at grid cell (0,0) and corner1 (x,y) at
  * (width-1,height-1), each a pair of floats -- plus the far corner's unscaled
  * grid x.  The overlay draws nothing in this build, so all three are ignored. */
-void fn_80204048(f32 *corner0, f32 *corner1, f32 farGridX) {
+void noopTerrainDebugViewerOpen(f32 *corner0, f32 *corner1, f32 farGridX) {
 
 }
 
 /* "tedash.val" terrain debug viewer, view mode 5: close the world-space overlay
- * fn_80204048() opened for one brush pass.  fn_802B6F34() calls it once every
+ * noopTerrainDebugViewerOpen() opened for one brush pass.  fn_802B6F34() calls it once every
  * sampled cell of the brush area has been reported to drawDebugWorldPoint(), so this is
  * where the overlay would be flushed to the screen -- and, like the other two
  * hooks of that pass, it draws nothing in this build. */

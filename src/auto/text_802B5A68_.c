@@ -429,16 +429,16 @@ void fn_802B5F98(void) {
     File_writef(handle, base + 0x3c);
     File_writef(handle, base + 0x50);
 
-    uvScale = 1.0f / 1024.0f;
-    gridScale = 2.0f;
+    uvScale = lbl_80564C60;
+    gridScale = lbl_80564C58;
     index = 0;
     for (i = -0x200; i <= 0x200; i += 8) {
         for (j = -0x200; j <= 0x200; j += 8, index++) {
-            x = (float)i * gridScale;
-            z = (float)j * gridScale;
+            x = 2.0f * (float)i;
+            z = 2.0f * (float)j;
             height = getGroundHeightAndNormal(points, x, z);
-            u = (float)(i + 0x200) * uvScale;
-            v = (float)(j + 0x200) * uvScale;
+            u = (1.0f / 1024.0f) * (float)(i + 0x200);
+            v = (1.0f / 1024.0f) * (float)(j + 0x200);
             File_writef(handle, base + 0x60, x, height, z);
             File_writef(handle, base + 0x78, u, v);
             File_writef(handle, base + 0x8c, points[0], points[1], points[2]);
@@ -1115,11 +1115,11 @@ s32 getDebugViewScale(void);
     return (s16)(baseCoord + ((cellIndex - (cellCount >> 1)) * (s16)getDebugViewScale()));
 }
 
-extern void fn_80204048();
+extern void noopTerrainDebugViewerOpen();
 extern void fn_8020404C(void);
 /* The terrain viewer's mode-5 overlay, drawn around each brush pass and empty
  * in this build (see applyBrushSample, which reports the sampled cells to it). */
-#define beginSampleOverlay fn_80204048 /* open it on the area's world corners */
+#define beginSampleOverlay noopTerrainDebugViewerOpen /* open it on the area's world corners */
 #define endSampleOverlay   fn_8020404C /* flush it once the pass is done */
 #pragma push
 #pragma use_lmw_stmw off
@@ -1175,7 +1175,7 @@ void fn_802B6F34(void *arg0, void *arg1, void (*arg2)(s16, s16, u8))
       raw = (f32) cellIndexToDebugCoord(xBase, width - 1, width);
       sp[1] = temp;
       sp[0] = lbl_80564C58 * raw;
-      fn_80204048(&sp[2], &sp[0], raw);
+      noopTerrainDebugViewerOpen(&sp[2], &sp[0], raw);
     }
     for (row = 0; row < width; row++)
     {
@@ -2324,142 +2324,42 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
 }
 #pragma cplusplus reset
 #pragma pop
-void registerDebugCounter(const char *arg0, s32 arg1)
-{
-  struct Local
-  {
-    char name[32];
-    volatile s32 savedArg;
-    volatile s32 zero;
-  } local;
-  char *base;
-  s32 count;
-  char *dst;
-  volatile u8 *src;
-  s32 n;
-  u8 b0;
-  u8 b1;
-  u8 b2;
-  u8 b3;
-  u8 b4;
-  u8 b5;
-  u8 b6;
-  u8 b7;
-  u8 b8;
-  u8 b9;
-  u8 b10;
-  u8 b11;
-  u8 b12;
-  u8 b13;
-  u8 b14;
-  u8 b15;
-  u8 b16;
-  u8 b17;
-  u8 b18;
-  u8 b19;
-  u8 b20;
-  u8 b21;
-  u8 b22;
-  u8 b23;
-  u8 b24;
-  u8 b25;
-  u8 b26;
-  u8 b27;
-  u8 b28;
-  u8 b29;
-  u8 b30;
-  u8 b31;
-  if (isSoftWaterMapPresent() != 0)
-  {
-    return;
-  }
-  {
-    const char *sp = arg0;
-    char *dp = local.name;
-    n = 0x20;
-    while ((*dp++ = *sp++) != 0)
-    {
-      if ((--n) <= 0)
-      {
-        dp[-1] = 0;
-        break;
-      }
-    }
-  }
-  src = (volatile u8 *) local.name;
+void registerDebugCounter(const char *arg0, s32 arg1) {
+    struct DebugName {
+        char s[32];
+    };
+    struct DebugRec {
+        struct DebugName name;
+        u32 value;
+        s32 zero;
+    } rec;
+    struct DebugList {
+        struct DebugRec *items;
+        s32 count;
+    };
+    const char *src;
+    char *dst;
+    s32 n;
+    struct DebugRec *out;
 
-  b0 = src[0];
-  base = *(char * volatile *) (&gDebugRecordList);
-  count = *(volatile s32 *) (((u8 *) (&gDebugRecordList)) + 4);
-  b1 = src[1];
-  b2 = src[2];
-  b3 = src[3];
-  b4 = src[4];
-  *(volatile s32 *) (((u8 *) (&gDebugRecordList)) + 4) = count + 1;
-  b5 = src[5];
-  dst = (char *)((count * 0x28) + (s32)base);
-  dst[0] = b0;
-  b6 = src[6];
-  dst[1] = b1;
-  b7 = src[7];
-  dst[2] = b2;
-  b8 = src[8];
-  dst[3] = b3;
-  b9 = src[9];
-  dst[4] = b4;
-  b10 = src[10];
-  dst[5] = b5;
-  b11 = src[11];
-  dst[6] = b6;
-  b12 = src[12];
-  dst[7] = b7;
-  b13 = src[13];
-  dst[8] = b8;
-  b14 = src[14];
-  dst[9] = b9;
-  b15 = src[15];
-  dst[10] = b10;
-  b16 = src[16];
-  dst[11] = b11;
-  b17 = src[17];
-  dst[12] = b12;
-  b18 = src[18];
-  dst[13] = b13;
-  b19 = src[19];
-  dst[14] = b14;
-  b20 = src[20];
-  dst[15] = b15;
-  b21 = src[21];
-  dst[16] = b16;
-  b22 = src[22];
-  dst[17] = b17;
-  b23 = src[23];
-  dst[18] = b18;
-  b24 = src[24];
-  dst[19] = b19;
-  b25 = src[25];
-  dst[20] = b20;
-  b26 = src[26];
-  dst[21] = b21;
-  b27 = src[27];
-  dst[22] = b22;
-  b28 = src[28];
-  dst[23] = b23;
-  b29 = src[29];
-  dst[24] = b24;
-  b30 = src[30];
-  dst[25] = b25;
-  b31 = src[31];
-  (base + (count * 0x28))[26] = b26;
-  (base + (count * 0x28))[27] = b27;
-  (base + (count * 0x28))[28] = b28;
-  (base + (count * 0x28))[29] = b29;
-  (base + (count * 0x28))[30] = b30;
-  (base + (count * 0x28))[31] = b31;
-  *((s32 *) ((base + (count * 0x28)) + 0x20)) = arg1;
-  local.savedArg = arg1;
-  local.zero = 0;
-  *((s32 *) ((base + (count * 0x28)) + 0x24)) = 0;
+    if (isSoftWaterMapPresent() != 0) {
+        return;
+    }
+
+    src = arg0;
+    dst = rec.name.s;
+    n = 32;
+    while ((*dst++ = *src++) != 0) {
+        if (--n <= 0) {
+            dst[-1] = 0;
+            break;
+        }
+    }
+
+    out = &((struct DebugList *)&gDebugRecordList)->items[((struct DebugList *)&gDebugRecordList)->count++];
+    out->name = rec.name;
+    out->value = rec.value = arg1;
+    out->zero = rec.zero = 0;
 }
 #pragma small_data on
 extern s32 gDebugBlockScale;
