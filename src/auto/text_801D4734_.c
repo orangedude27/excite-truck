@@ -273,7 +273,7 @@ int isActionSequenceInLapGap(int sequence) {
 
 /* Action-sequence test wrapper: forwards to testRegisteredActionSequence, which looks the
  * sequence up in the registered list and runs its test. */
-void testRegisteredActionSequenceThunk(void) {
+/* Tail-call thunk forwarding to testRegisteredActionSequence. */ void testRegisteredActionSequenceThunk(void) {
     testRegisteredActionSequence();
 }
 
