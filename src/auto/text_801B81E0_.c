@@ -756,9 +756,9 @@ void submitDeitySlotByIndex(void *owner, int slotIndex) {
 
 /* Callback adapter: ignores the context pointer and forwards the summary-buffer
  * pointer to buildCompetitorResultTable, which fills a competitor result table there. */
-void competitorResultTableThunk(void *ctx, int buffer) {
+/* Callback adapter: drop the context pointer and fill the competitor result table that buildCompetitorResultTable builds from `buffer`. */ void competitorResultTableThunk(void *unusedContext, int summaryBuffer) {
     extern void buildCompetitorResultTable(void *);
-    buildCompetitorResultTable((void *)buffer);
+    buildCompetitorResultTable((void *)summaryBuffer);
 }
 
 /* Callback: construct the default "csubtasktmgr" challenge sub-task manager;
