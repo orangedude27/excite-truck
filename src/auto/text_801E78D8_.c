@@ -232,7 +232,7 @@ void beginRaceScene(long sceneData) {
     extern void shutdownStaticGobSubsystem(void);
     extern void shutdownArenaMaster(void);
     extern void freeNewArrayBlock(void *);
-    extern void fn_801DCE10(void);
+    extern void noopWobjectTableCleanupStub(void);
     extern void destroyRaceResultTables(void);
     extern void destroyCarInfo(void);
     extern void deactivateView(void);
@@ -296,7 +296,7 @@ void beginRaceScene(long sceneData) {
     updateProgressMessage(strings + MSG_DEL_WOBJECT, PROGRESS_STEP);
     freeNewArrayBlock(wobjectTable);
     wobjectTable = 0;
-    fn_801DCE10();
+    noopWobjectTableCleanupStub();
     wobjectCount = 0;
     objectCount = 0;
     frameStepped = 0;

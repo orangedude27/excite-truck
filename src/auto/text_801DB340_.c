@@ -650,7 +650,7 @@ void initGroundFromTrackFile(void) {
 }
 
 /* No-op stub. */
-void fn_801DCE10(void) {
+void noopWobjectTableCleanupStub(void) {
 
 }
 
