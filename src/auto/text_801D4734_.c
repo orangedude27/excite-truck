@@ -4086,7 +4086,7 @@ test:
 /* No-op stub: the last of the run of four empty callbacks (noopTimedEffectCallback1,
  * noopStub801D8B54, noopTimedEffectCallback3, noopTimedEffectCallback4) between the timed-effect
  * initializers initTimedEffectFromValues and initTimedEffectWithInterval; does nothing in this build. */
-void noopTimedEffectCallback4(void) {
+/* Fourth (last) of the four empty timed-effect callbacks between initTimedEffectFromValues and initTimedEffectWithInterval. */ void noopTimedEffectCallback4(void) {
 }
 
 #pragma push
