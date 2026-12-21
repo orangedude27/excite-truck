@@ -882,7 +882,7 @@ void CarSound_ResetNiceLand(void *carSound) {
  * +0x49 update flag and clearing its +0x4A/+0x4B stop/play requests; the sound
  * behind this slot is driven entirely by the per-frame update fn_8020E598 and
  * has nothing to re-arm, so its handler is empty. */
-void CarSound_ResetEmpty(void) {
+/* CarSound vtable slot 0x34: empty reset handler; the sound behind this slot is re-armed entirely by the per-frame update fn_8020E598, so there is nothing to re-arm here. */ void CarSound_ResetEmpty(void) {
 
 }
 
