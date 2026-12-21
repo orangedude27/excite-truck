@@ -785,8 +785,9 @@ int deleteObjectIfHeapFlagged(int object, int deleteFlag) {
 
 }
 
+/* Null arena-event master ("null_amaster", vtable nullAmasterVtable slot +0x0C):
+ * no-op virtual method. */
 void nullAmasterSlot0CNoop(void) {
-    /* No-op stub. */
 }
 
 /* Null arena-event master virtual method (nullAmasterVtable slot +0x20): reports true (1). */
