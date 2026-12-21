@@ -1195,7 +1195,7 @@ extern "C" void SetOutputMode__Q46nw4hbm3snd6detail9AxManagerFQ36nw4hbm3snd10Out
 }
 
 /* Indirect int read: returns the value at the given address (used to fetch the EmissionManager mode from its instance). */
-extern "C" int fn_800E394C(int *valuePtr) { return *valuePtr; }
+extern "C" int getEmissionManagerMode(int *valuePtr) { return *valuePtr; }
 
 extern "C" int Acquire__Q46nw4hbm3snd6detail7AxVoiceFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(void *, int, int, int, void (*)(void *, int, void *), void *);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
@@ -3746,7 +3746,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   f29 = f22;
   f28 = f22;
   f27 = f22;
-  int mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  int mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
   switch (mode)
   {
     case 3:
@@ -3772,7 +3772,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   {
     f24 = volumeMin;
   }
-  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
   switch (mode)
   {
     case 3:
@@ -3835,7 +3835,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
       f24b = panMax;
     }
   }
-  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
   switch (mode)
   {
     case 2:
@@ -3872,7 +3872,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   float t24 = CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(spC);
   float t26 = CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(-spC);
   float t25 = CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F7C);
-  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
   switch (mode)
   {
     case 3:
@@ -3925,7 +3925,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
 
   float s25 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(sp8);
   float s26 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F54 - sp8);
-  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
   switch (mode)
   {
     case 0:
@@ -3982,7 +3982,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   }
   float v26 = *((float *) (self + 0x14c));
   float v16 = *((float *) (((char *) arg0) + 0x150));
-  mode = fn_800E394C((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
   switch (mode)
   {
     case 3:
