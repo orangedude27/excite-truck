@@ -48,7 +48,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define STR_NOBODY     lbl_8055A95C /* "nobody" - default for a name list */
 #define STR_ALL        lbl_8055A964 /* "all" - default for a name list */
 #define set_text_entry setDebugTextEntryActive  /* (1) clear the line and edit it, (0) close it */
-#define menu_action_idle fn_801C6CB0 /* the menu's do-nothing action, back to it once an item ran */
+#define menu_action_idle menuActionIdle /* the menu's do-nothing action, back to it once an item ran */
 #define menu_action_active showNearestObjectIndex /* the action installed while the text field is being edited */
 #define FLOAT_ZERO lbl_80562970 /* 0.0f */
 #define STR_INVALID_TIME lbl_80336F0C /* "Invalid time change!!!" - rejected offset message */
@@ -1757,7 +1757,7 @@ done:
 #pragma paired reset
 #pragma scheduling reset
 /* No operation. */
-void fn_801C6CB0(void) {
+void menuActionIdle(void) {
     return;
 }
 
@@ -2616,7 +2616,7 @@ void fn_801C855C(void)
   void *root;
   struct Entry *items;
   void *cb4 = (void *) openDebugTextEntry;
-  void *cb0 = (void *) fn_801C6CB0;
+  void *cb0 = (void *) menuActionIdle;
   void *temp;
   root = (void *) operatorNewArray(0x210, &lbl_8055AA70);
   sDebugMenuTable = root;
