@@ -3148,7 +3148,7 @@ done:
 
 }
 
-extern "C" void timedUiGroupSlot40Stub(void) {
+/* Unoverridden default at vtable slot 0x40 of the timed UI-group controller family (base vtable lbl_8033D618); does nothing. */ extern "C" void timedUiGroupSlot40Stub(void) {
     /* Empty no-op: an unoverridden default vtable method with no behaviour. */
 }
 
