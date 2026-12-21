@@ -2470,9 +2470,9 @@ extern char lbl_8055A964[7];
     strcpy(sInputLine, STR_EMPTY);
     if (sInterludeWhoNotList[0] == 0)
         strcpy(sInterludeWhoNotList, STR_NOBODY);
-    sTextFieldFlag = 0;
-    sMenuAction = menu_action_idle;
-    sInterludeMenuFlag = 0;
+      sTextFieldFlag = 0;
+  sMenuAction = menuActionIdle;
+  sInterludeMenuFlag = 0;
 }
 #pragma push
 #pragma scheduling on
