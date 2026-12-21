@@ -90,7 +90,7 @@ static inline void Swap32_801381B4(unsigned char *p) {
     p[2] = b;
 }
 /* No-op stub: the original function has an empty body (its target is a bare `blr`),
- * but callers such as fn_80138434 still tail-call it. */
+ * but callers such as noopIdealLineSwap still tail-call it. */
 void noopByteSwapStub(void) {
 
 }
@@ -266,7 +266,7 @@ void Abend_Panic(char *, ...);
     }
 }
 
-extern void fn_80138434();
+extern void noopIdealLineSwap();
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -389,8 +389,8 @@ void fn_801381B4(void *arg0)
     *((int *) t) = (*((int *) t)) + ((int) base);
   }
 
-  fn_80138434(base + 0x1C);
-  fn_80138434(base + 0x20);
+  noopIdealLineSwap(base + 0x1C);
+  noopIdealLineSwap(base + 0x20);
   byteSwapLoadedNode(*((void **) (base + 0x1C)), (int) base);
   for (mode = 0; mode < 3; mode++)
   {
@@ -453,7 +453,7 @@ struct LineNode {
 /* No-op endian-swap wrapper: called on the ideal-line pointer fields at +0x1C
  * and +0x20 during resource byte-swapping, it only tail-calls the empty
  * byteSwapIdealResNoop stub, leaving the pointer unchanged. */
-void fn_80138434(void) {
+void noopIdealLineSwap(void) {
     noopByteSwapStub();
 }
 #pragma dont_inline reset
