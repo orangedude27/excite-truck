@@ -793,13 +793,10 @@ extern "C" void SoundMgr_deleteObject(void* self) {
     return object;
 }
 #pragma pop
-/* Trampoline for the sound-object registration helper: tail-calls SoundMgr_insertSoundIntoClassList
- * (which inserts a sound object into its soundclass list on the manager) with no
- * adaptation.  The sound-object initializer in text_802062E8.cpp calls it through
- * this stub, passing the sSoundManager (gSoundManager) instance and the object,
- * right after the object acquires its sound handle. */
-extern "C" void SoundMgr_registerSoundStub(void) {
-	((void (*)(void))SoundMgr_insertSoundIntoClassList)();
+/* Trampoline for the sound-object registration helper: forwards the manager and the
+ * sound object to SoundMgr_insertSoundIntoClassList unchanged. */
+extern "C" void SoundMgr_registerSoundStub(void *soundMgr, void *soundObject) {
+    SoundMgr_insertSoundIntoClassList(soundMgr, soundObject);
 }
 
 /* Return nonzero for the sound classes that may be voiced in 3D: engine,
