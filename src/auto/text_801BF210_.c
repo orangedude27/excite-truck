@@ -672,8 +672,9 @@ extern void noopStub(float, float);
     noopStub(y, x);
 }
 
-// Return the 32-bit field stored at offset 0x5A4 of the given scene state object.
-int getField5A4(void *sceneState) { return *(int *)((char *)sceneState + 0x5A4); }
+/* Sibling of getField59C: the 32-bit field at +0x5A4 of the same block.  The panel
+ * placement routine caches both (getField59C at +0x1F0, this value at +0x1F8). */
+int getField5A4(void *object) { return *(int *)((char *)object + 0x5A4); }
 
 // Return the 32-bit field stored at offset 0x59C of the given object.
 /* Read the 32-bit field stored at offset +0x59C of the given object. */ int getField59C(void *object) { return *(int *)((char *)object + 0x59C); }
