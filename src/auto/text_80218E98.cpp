@@ -10526,8 +10526,8 @@ extern "C" void deactivateWidgetAlt(void *widget) {
 }
 
 /* Return this text widget's s32 field at +0xA5C (its ibeam cursor graphic handle). */
-extern "C" s32 getTextWidgetIbeamGraphic(void *widget) {
-    return *(s32 *)((char *)widget + 0xA5C);
+/* Return this text widget's s32 field at +0xA5C (its ibeam cursor graphic handle). */ extern "C" s32 getTextWidgetIbeamGraphic(void *self) {
+    return *(s32 *)((char *)self + 0xA5C);
 }
 
 /* Activate a UI widget: set its active flag (+0x18); if it is live (+0x1A), mark it dirty (+0x234) for redraw. */ extern "C" void activateUiWidget(void *widget) {
