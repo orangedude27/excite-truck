@@ -140,7 +140,7 @@ void fn_802E7744(void) {
 }
 
 /* Null manager's slot (+0x2C): do nothing. */
-void nullStrmBankNoop2C(void) {
+/* Null stream-bank manager's vtable slot +0x2C: does nothing. */ void nullStrmBankNoop2C(void) {
 }
 
 /* Null manager's slot (+0x30): do nothing. */
