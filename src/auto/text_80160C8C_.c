@@ -3634,7 +3634,7 @@ void fn_80165820(void) {
 }
 
 /* No-op default callback returning 0, one of the placeholder handlers for the challenge-list UI (fn_80165820/0x2C/0x40). */
-int challengeListUiZeroStub(void) { return 0; }
+/* Challenge-list UI placeholder callback: always reports 0 (like siblings fn_8016582C/fn_80165840). */ int challengeListUiZeroStub(void) { return 0; }
 
 /* No-op default callback returning 0, sibling of challengeListUiZeroStub in the challenge-list UI placeholder block. */
 int fn_8016582C(void) { return 0; }
