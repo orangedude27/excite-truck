@@ -1081,7 +1081,7 @@ extern "C" void noopTextEntryDtor(void) {
  * (case-insensitive) and copies each match into a freshly allocated table of
  * 0x1C-byte text entries with explicit pixel sizes, returning the result object. */
 extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wantedName, s32 unused) {
-    extern void fn_8014630C(void);
+    extern void constructTextSizeEntry(void);
     struct Result { void *data; s32 count; s32 capacity; void *end; };
     class Collection { public: virtual void a(); virtual void *get(s32); };
     class Item { public: virtual const char *name(); };
@@ -1091,7 +1091,7 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
     if (result != 0) {
         s32 blockSize = matchCount * 0x1C + 0x10;
         s32 entryBuffer = (s32)operatorNewArray(blockSize, &dsaBufHeapName);
-        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)fn_8014630C, 0, 0x1C, matchCount);
+        result->data = ((void *(*)(s32, void *, s32, s32, s32))constructNewArray)(entryBuffer, (void *)constructTextSizeEntry, 0, 0x1C, matchCount);
         result->capacity = matchCount;
         result->count = 0;
         result->end = result->data;
@@ -1120,7 +1120,7 @@ extern "C" void *collectNamedTextSizeEntries(void *collection, const char *wante
  * runtime's array constructor constructNewArray(), which calls it as ctor(entry, 1)
  * for every element.  Empty because the entry is plain data -- initTextSizeEntry()
  * fills each one in from the level's properties afterwards. */
-extern "C" void fn_8014630C(void) {
+extern "C" void constructTextSizeEntry(void) {
 }
 
 #pragma push
