@@ -423,7 +423,7 @@ done:
 }
 #pragma cplusplus off
 /* Getter for the s32 field at offset 0x3C of the given object. */
-s32 fn_801B0DE0(void *obj) {
+s32 getFieldAt3C(void *obj) {
     return *(s32 *)((u8 *)obj + 0x3C);
 }
 
