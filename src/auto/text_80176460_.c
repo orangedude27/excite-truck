@@ -40,7 +40,7 @@ extern void applyPendingPhysicsCommand(void);
 extern s32 KERNEL_GetTimeMs();
 extern void completePhysicsFadeOut(void);
 extern void completeSceneChangeFade(void);
-extern f32 lbl_8055A2F4;
+extern f32 gGlobalTimeScale;
 extern s32 gFrameCount;
 extern f32 sCurrentGameTime;
 extern f32 lbl_80561B20;
@@ -200,7 +200,7 @@ void fn_80176460(void *arg0, const char *arg1, s32 *arg2)
   sRequestedPhysicsMode = 0;
   lbl_8055E3D8 = one;
   lbl_8055A2F0 = (void *) one;
-  lbl_8055A2F4 = lbl_80561B18;
+  gGlobalTimeScale = lbl_80561B18;
   setGameFrameCount(0);
   invalidateWeatherParameters();
   fn_80178DD0();
@@ -712,12 +712,12 @@ void* getGameFlowState(void) {
 
 /* Sets the global time-scale factor read by getGlobalTimeScale (default 3.0f), used to scale timer deltas. */
 void setGlobalTimeScale(f32 scale) {
-    lbl_8055A2F4 = scale;
+    gGlobalTimeScale = scale;
 }
 
 extern f32 getGlobalTimeScale(void);
 f32 getGlobalTimeScale(void) {
-    #define sTimeScale lbl_8055A2F4
+    #define sTimeScale gGlobalTimeScale
     return sTimeScale;
     #undef sTimeScale
 }
