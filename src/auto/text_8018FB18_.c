@@ -1226,7 +1226,7 @@ extern "C" void notifyChild(void *owner) {
 
 /* Thunk: initialize the car-table entry for this car via initCarParameters, which
  * copies its name into the table and seeds the default tuning values. */
-void fn_80190F90(void *car) {
+void initCarTableEntryThunk(void *car) {
     initCarParameters(car);
 }
 
