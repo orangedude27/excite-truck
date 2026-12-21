@@ -11,5 +11,5 @@ void fn_802789AC(void) {}
 
 /* No-op subsystem hook: called during the game/menu shutdown sequence
  * (ShutdownGameMenuSubsystems), between the road-sound and scene-handler teardown steps. */
-void fn_802789B0(void) {}
+void menuShutdownEmptyHook(void) {}
 

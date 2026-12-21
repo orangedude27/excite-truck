@@ -70,7 +70,7 @@ typedef struct RoadSndParamDir Dir_8020CA3C;
 
 /* Road-sound module shutdown hook, empty in this build.  It is the twin of
  * the start-up hook roadSoundStartupStub: the bootstrap teardown ShutdownGameMenuSubsystems calls it
- * among the other subsystem stops (between shutdownTipsOverlay and fn_802789B0).
+ * among the other subsystem stops (between shutdownTipsOverlay and menuShutdownEmptyHook).
  * Nothing to release here -- every road-sound container is destroyed by
  * RoadSnd_destroyContainer through its own vtable, so the module holds no global state. */
 /* Road-sound module shutdown hook: empty in this build; containers free themselves via RoadSnd_destroyContainer. */ void roadSoundTeardownStub(void) {

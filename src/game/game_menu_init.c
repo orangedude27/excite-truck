@@ -63,7 +63,7 @@ extern void TrackMusic_initBuffer(void);
 
 extern void noopGameMenuInitHook(void);
 extern void fn_802789AC(void);
-extern void fn_802789B0(void);
+extern void menuShutdownEmptyHook(void);
 extern void initUIRenderer(void);
 extern void shutdownUIRenderer(void);
 extern void fn_80232230(void);
@@ -408,7 +408,7 @@ void ShutdownGameMenuSubsystems(void) {
     shutdownUiCompletely();
     shutdownTipsOverlay();
     roadSoundTeardownStub();
-    fn_802789B0(); /* Empty teardown hook paired with init noopGameMenuInitHook */
+    menuShutdownEmptyHook(); /* Empty teardown hook paired with init noopGameMenuInitHook */
     shutdownUnlockManager();
     shutdownGameReputation(); /* Game Reputation shutdown: nothing to release (see registerReputationRecord) */
     raceResultsTeardownStub();
