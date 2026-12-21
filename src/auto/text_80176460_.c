@@ -717,9 +717,8 @@ void setGlobalTimeScale(f32 scale) {
 
 extern f32 getGlobalTimeScale(void);
 f32 getGlobalTimeScale(void) {
-    #define sTimeScale gGlobalTimeScale
-    return sTimeScale;
-    #undef sTimeScale
+    /* Return the global time-scale factor (default 3.0f) used to scale timer deltas. */
+    return gGlobalTimeScale;
 }
 
 #define sFrameTime    sCurrentGameTime /* that count expressed in seconds */
