@@ -45,7 +45,7 @@ extern void fn_80128668(void *);
 
 /* No-op MP-client stub: called from the restart menu's "stop" path (handleGameLoopMenuConfirm)
    when the client wants a restart but is not running; this build has no MP client. */
-void fn_80265D50(void) {}
+void mpClientRestartStub(void) {}
 
 /* No-op MP-client stub taking a mode/flags argument (called with 2 from the
    game-loop restart menu in handleGameLoopMenuConfirm); this build has no MP client. */

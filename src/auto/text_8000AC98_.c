@@ -465,7 +465,7 @@ void callGameStateHandler(void) {
     AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)callGameStateHandler : 0, gAudioHooksEnabled);
 }
 
-extern int challengeSystemEventAlias(void), gameLoopWantsRestart(void), mpClientIsRunning(void), fn_80265D50(void);
+extern int challengeSystemEventAlias(void), gameLoopWantsRestart(void), mpClientIsRunning(void), mpClientRestartStub(void);
 extern int fn_80265D54(int), restartPhysicsFade(void), refreshAllParticipantFlags(void), clearSessionPendingAchievementsThunk(void);
 extern int Abend_Log(void *);
 extern void setAudioHooksEnabled(unsigned char);
@@ -513,7 +513,7 @@ extern char lbl_802FBF80[];
                 sLoopRunning = 0;
                 sNoRestart = 1;
             } else if (MpClientIsRunning() != 0) sLoopRunning = 0;
-            else fn_80265D50();
+            else mpClientRestartStub();
             break;
         case MENU_AUDIO_HOOKS:
             reapplyState = 0;
