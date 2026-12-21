@@ -1219,9 +1219,9 @@ void cbForCancelSync(void) {
     OSRestoreInterrupts(interrupts);
 }
 #pragma pop
+/* Empty no-op hook in the DVD library, between the DVDPatch error recorder
+ * and DVDInit: it has no work to do and simply returns. */
 void noopDvdLibraryHook(void) {
-    /* Empty no-op hook in the DVD library: between the DVDPatch error recorder
-     * and DVDInit, it has no work to do and simply returns. */
 }
 
 /* Initialize the DVD driver and file system once on first use. */
