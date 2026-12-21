@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern u32 lbl_8055DEA8; /* leaf of the registered-object pointer chain (getter getObjectChainLeafAddress) */
+extern u32 gObjectChainLeaf; /* leaf of the registered-object pointer chain (getter getObjectChainLeafAddress) */
 extern u32 lbl_8055DEA0; /* chain node that links to the leaf, after the sentinel at lbl_8055DE98 */
 void ctorLinkObjectChainTail(void);
 
@@ -11,9 +11,9 @@ void ctorLinkObjectChainTail(void);
 DECL_SECTION(".ctors$00") funcptr_t D_802ED110 = ctorLinkObjectChainTail;
 
 /* Static initializer (installed in .ctors$00): link the registered-object chain
- * node (lbl_8055DEA0) to the chain's leaf object (lbl_8055DEA8). */
-/* Static ctor (.ctors$00): links the registered-object chain node lbl_8055DEA0 to the chain's leaf lbl_8055DEA8. */ void ctorLinkObjectChainTail(void) {
-#define sLeafObject lbl_8055DEA8
+ * node (lbl_8055DEA0) to the chain's leaf object (gObjectChainLeaf). */
+/* Static ctor (.ctors$00): links the registered-object chain node lbl_8055DEA0 to the chain's leaf gObjectChainLeaf. */ void ctorLinkObjectChainTail(void) {
+#define sLeafObject gObjectChainLeaf
 #define gpObjectChainNode lbl_8055DEA0
     gpObjectChainNode = (u32)&sLeafObject;
 #undef gpObjectChainNode

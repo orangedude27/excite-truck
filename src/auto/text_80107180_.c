@@ -7,7 +7,7 @@ extern u32 lbl_8055DEA0;
 extern u32 lbl_8055DE98;
 /* Static constructor (installed in .ctors$00): point the head sentinel
    lbl_8055DE98 of the registered-object pointer chain at its first node
-   lbl_8055DEA0, which ctorLinkObjectChainTail links on to the chain leaf lbl_8055DEA8. */
+   lbl_8055DEA0, which ctorLinkObjectChainTail links on to the chain leaf gObjectChainLeaf. */
 void initObjectChainHead(void) {
     lbl_8055DE98 = (u32)&lbl_8055DEA0;
 }

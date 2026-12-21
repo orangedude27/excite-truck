@@ -4,7 +4,7 @@
 typedef long s32;
 typedef unsigned long u32;
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
-extern "C" void* lbl_8055DEA8;
+extern "C" void* gObjectChainLeaf;
 extern "C" char lbl_80328540[];
 extern "C" char lbl_803285B8[];
 extern "C" char lbl_803285C8[];
@@ -215,7 +215,7 @@ extern "C" u32 Read__Q36nw4hbm2ut8IOStreamFPvUl_80107668(nw4hbm::ut::IOStream* s
  * it back to null, so callers take its address to link or unlink the last
  * entry. */
 extern "C" u32 *getObjectChainLeafAddress(void) {
-#define sChainLeaf lbl_8055DEA8
+#define sChainLeaf gObjectChainLeaf
     return (u32 *)&sChainLeaf;
 #undef sChainLeaf
 }
