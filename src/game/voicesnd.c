@@ -708,7 +708,7 @@ void *VoiceMixerDevice_GetName(void) {
     *(volatile int *)(state + 8) = 0x20;
 }
 
-extern void fn_802E5824(void); /* SPU voice layer, slot +0x40 of the device: empty here */
+extern void spuVoiceDeviceNoopSlot40(void); /* SPU voice layer, slot +0x40 of the device: empty here */
 extern void fn_802E5828(void); /* SPU voice layer, slot +0x44 of the device: empty here */
 
 /* "Voice Mixer" device method, slot +0x40 of the voice backend's device vtable
@@ -717,8 +717,8 @@ extern void fn_802E5828(void); /* SPU voice layer, slot +0x44 of the device: emp
  * That routine is empty in this build, and the "Null Mixer" device answers the
  * same slot with an empty function of its own (nullMixerDeviceMethodStub), so neither sound
  * device in this game does anything here. */
-/* Voice Mixer device slot +0x40 method: forwards to the empty SPU voice-layer routine fn_802E5824, dropping the device pointer. */ void voiceMixerDeviceNoopSlot40(void) {
-    fn_802E5824();
+/* Voice Mixer device slot +0x40 method: forwards to the empty SPU voice-layer routine spuVoiceDeviceNoopSlot40, dropping the device pointer. */ void voiceMixerDeviceNoopSlot40(void) {
+    spuVoiceDeviceNoopSlot40();
 }
 
 /* "Voice Mixer" device method, slot +0x44 of the voice backend's device vtable

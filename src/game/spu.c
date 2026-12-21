@@ -604,7 +604,7 @@ void Spu_Shutdown(void) {
 /* Empty SPU voice-layer routine at slot +0x40 of the voice device backend's
  * vtable. The "Voice Mixer" device forwards to it from voiceMixerDeviceNoopSlot40, but this
  * build does nothing here (the "Null Mixer" device's slot is empty too). */
-void fn_802E5824(void) {
+void spuVoiceDeviceNoopSlot40(void) {
 }
 
 /* Empty SPU voice-layer routine at slot +0x44 of the voice device backend's
