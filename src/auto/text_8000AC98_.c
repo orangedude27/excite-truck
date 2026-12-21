@@ -162,7 +162,7 @@ int setStreamBankChannelLevel(int, int);
 int resetHudOverlays(void);
 /* Tail-call thunk registered as the startup/mode-change callback: forwards to
  * resetHudOverlays, which resets every HUD overlay to its initial state. */
-void callResetHudOverlaysHook(void) {
+/* Tail-call thunk registered as the startup/mode-change callback: forwards to resetHudOverlays, which resets every HUD overlay. */ void callResetHudOverlaysHook(void) {
     resetHudOverlays();
 }
 
