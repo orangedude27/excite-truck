@@ -740,7 +740,7 @@ void fn_802CB3F4(void) {
 #undef releaseTexture
 }
 
-void textureNoopCallback(void) {
+/* No-op callback used throughout the texture module; intentionally does nothing. */ void textureNoopCallback(void) {
     /* Empty no-op callback used throughout the texture module (invoked with two arguments
      * via casts); it intentionally does nothing. */
 }
