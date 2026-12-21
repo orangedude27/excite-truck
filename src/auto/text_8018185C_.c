@@ -82,7 +82,7 @@ extern void *getRaceStateBlock(void);
 extern void initializeVehiclePools(int, signed char);
 extern void resetEffectRegistry(void);
 extern void fn_80181AFC(void);
-extern void fn_8018C50C(void);
+extern void initTailHookNoop(void);
 extern void addToggleRow(void *, void *);
 extern unsigned char lbl_8055A3B6;
 extern int gCarCount;
@@ -532,7 +532,7 @@ extern void carStateFadeColors(int, float);
     lbl_8055A3B6 = 0;
     addToggleRow(&lbl_80332478, &lbl_8055A3AC);
     lbl_8055E4F6 = 0;
-    fn_8018C50C();
+    initTailHookNoop();
 }
 #pragma pop
 /* Global-teardown step: run the (currently empty) reset hook, clear the

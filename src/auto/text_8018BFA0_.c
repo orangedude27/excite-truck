@@ -292,7 +292,7 @@ extern float dotProduct3(float, float, float, float, float, float);
 #pragma scheduling reset
 
 /* Empty stub (no operation). */
-void fn_8018C50C(void) {
+void initTailHookNoop(void) {
 
 }
 
