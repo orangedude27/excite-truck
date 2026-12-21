@@ -1055,7 +1055,7 @@ extern "C" void *initSoundDash(void *object, int soundName, int soundClass, int 
     }
     sound->flag18 = (sound->flag18 & sound->flag6e) != 0;
 }
-extern "C" void fn_8020769C(void *self, int arg1, int arg2) {
+extern "C" void soundDashUpdateThunk(void *self, int arg1, int arg2) {
     /* Tail-call forward to SoundDash_update, which flushes this sound object's dirty
      * mix values. */
     SoundDash_update(self, arg1, arg2);
