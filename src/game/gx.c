@@ -1814,17 +1814,14 @@ void fn_802D09E8(void) {
                     gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
             }
         }
-        {
-            register int total = gTileGridWidth * gTileGridHeight;
-            if ((long)tileCaptureIndex < total) {
-                rem = (long)tileCaptureIndex % gTileGridWidth;
-                div = (long)tileCaptureIndex / gTileGridWidth;
-                Abend_Log(base + 0x458, (char *)(tileCaptureIndex + 1));
-                ((void (*)(int,int,int,int,int,int))fn_802D0910)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div,
-                            gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight,
-                            gXfbBlock[2]);
-                tileCaptureIndex++;
-            }
+        if ((int)tileCaptureIndex < gTileGridWidth * gTileGridHeight) {
+            rem = (long)tileCaptureIndex % gTileGridWidth;
+            div = (long)tileCaptureIndex / gTileGridWidth;
+            Abend_Log(base + 0x458, (char *)(tileCaptureIndex + 1));
+            ((void (*)(int,int,int,int,int,int))fn_802D0910)(lbl_8055D10C, gXfbBlock[2] * rem, gXfbBlock[3] * div,
+                        gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight,
+                        gXfbBlock[2]);
+            tileCaptureIndex++;
         }
         if ((long)tileCaptureIndex >= (long)(gTileGridWidth * gTileGridHeight)) {
             tileCaptureActive = 0;
@@ -3305,7 +3302,6 @@ extern void GXSetTevOp(int, int);
 
 extern float lbl_80564FE0, lbl_80564FE4;
 #pragma push
-#pragma scheduling 603
 #pragma opt_common_subs off
 void gxDrawFullscreenQuad(void) {
     register float zero = 0.0f;
@@ -3313,19 +3309,22 @@ void gxDrawFullscreenQuad(void) {
     float ident[3][4], mtx[3][4], proj[4][4];
     float width, height;
     volatile float *fifo = (volatile float *)0xCC008000;
-    ident[0][0] = one;
-    ident[0][1] = zero;
-    ident[0][2] = zero;
-    ident[0][3] = zero;
-    ident[1][0] = one;
-    ident[1][1] = zero;
-    ident[1][2] = zero;
-    ident[1][3] = zero;
-    ident[2][0] = one;
-    ident[2][1] = zero;
-    ident[2][2] = zero;
-    ident[2][3] = zero;
-    transformToGXPosMtx(mtx, ident);
+    {
+        float *p = (float *)ident;
+        p[1] = zero;
+        p[0] = one;
+        p[2] = zero;
+        p[3] = zero;
+        p[4] = one;
+        p[5] = zero;
+        p[6] = zero;
+        p[7] = zero;
+        p[8] = one;
+        p[9] = zero;
+        p[10] = zero;
+        p[11] = zero;
+        transformToGXPosMtx(mtx, p);
+    }
     GXLoadPosMtxImm(mtx, 0);
     C_MTXOrtho(proj, lbl_80564F88, lbl_80564FBC, lbl_80564F88, lbl_80564FE0, lbl_80564F8C, lbl_80564FCC);
     GXSetProjection(proj, 1);
@@ -3346,7 +3345,6 @@ void gxDrawFullscreenQuad(void) {
     gGxParams[0] = 1;
     gXformDirty = 1;
 }
-#pragma pop
 /* Finish the alpha-overlay pass: copy the framebuffer's viewport region into the
    screen texture, set TEV/blend state to tint it with the overlay color, and
    draw it back over the screen as a fullscreen quad. */
