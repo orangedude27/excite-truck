@@ -80,7 +80,7 @@ void fn_80265D74(void) {}
 void fn_80265D78(void) {}
 
 /* CarMgr query stub: always answers 0 (false), so CAR_TYPE_R ('R') cars are never in play in this build. */
-int isRCarInPlay(void) { return 0; }
+/* Stubbed query used by game-loop/menu handlers: always answers 0, so "wants restart" is false. */ int isRCarInPlay(void) { return 0; }
 
 /* No-op per-step subsystem hook: called from the main game step (fn_80177F40)
  * alongside the other subsystem update hooks, after clearing gGameState+0x2E0.
