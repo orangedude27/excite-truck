@@ -2431,7 +2431,7 @@ extern "C" void uiClassFalseQueryStub2(void) {
  * sub-object's virtuals (getInvalidMenuItemValue .. fn_80148280, vtable sAdapterVtable).
  * Nothing in the game's code calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
-extern "C" void uiClassNoopStub(void) {
+/* Empty per-element destructor passed to constructNewArray by collectNamedItems; named items need no cleanup. */ extern "C" void uiClassNoopStub(void) {
 }
 
 /* No-op stub in this callback/vtable group; does nothing. */
