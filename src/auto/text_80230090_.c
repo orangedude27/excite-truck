@@ -470,7 +470,7 @@ void wrapSpanIntoRange(float *valueA, float *valueB, float min, float max, float
 
 /* No-op UI hook: called once per UI-render frame (via callUiFrameHookIfEnabled and renderUiFrame)
    while the gate flag sUiFrameHookFlag is set; empty in this build. */
-void uiFrameNoopHook(void) {}
+/* Empty no-op UI hook called once per UI-render frame while sUiFrameHookFlag is set. */ void uiFrameNoopHook(void) {}
 
 #pragma push
 #pragma processor 750
