@@ -551,7 +551,7 @@ extern void GXSetBlendMode(int, int, int, int);
 
 /* Forwarder: invalidate the cached GX position array/vertex count so the next
    setup reconfigures it (CpuLight_InvalidatePositionArray). */
-void cpulightInvalidatePositionArrayThunk(void) {
+/* Thunk: invalidates the cached GX position array/vertex count after indexed CPU-light draws. */ void cpulightInvalidatePositionArrayThunk(void) {
     CpuLight_InvalidatePositionArray();
 }
 
