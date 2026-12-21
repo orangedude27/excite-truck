@@ -661,7 +661,7 @@ void gxRegisterResetCallback(void) {
 
 #pragma push
 #pragma dont_inline on
-void gxStateResetNoopHook(void) {
+/* No-op hook in the GX state-reset path (HomeMenu_endFrame / ResetGxState); nothing to undo. */ void gxStateResetNoopHook(void) {
     /* No-op hook in the GX state-reset path (HomeMenu_endFrame / ResetGxState); nothing to undo. */
 }
 #pragma pop
