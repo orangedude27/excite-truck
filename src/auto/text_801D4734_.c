@@ -3690,7 +3690,7 @@ extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
     }
 }
 
-int soundEffectAseZeroResultStub(void) {
+/* No-op query stub in an ASE vtable: always reports 0 (no extra result), like its neighbour surfaceChangeAseZeroResultStub. */ int soundEffectAseZeroResultStub(void) {
     /* No-op query stub: always reports 0 (false / no result). */
     return 0;
 }
