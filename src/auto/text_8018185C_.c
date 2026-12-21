@@ -3577,7 +3577,6 @@ int zeroReturnVirtual(void) { return 0; }
 /* Unreferenced empty stub between vtable accessor slots at 0x8018BF5C. */ void noopStub8018BF5C(void) {
 }
 
-/* Empty stub (no operation). */
 /* Unreferenced empty stub (single blr) between the false-returning virtual zeroReturnVirtual and returnConstant_8018BF64. */ void noopStub8018BF60(void) {
 
 }
