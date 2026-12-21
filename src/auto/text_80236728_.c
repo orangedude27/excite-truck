@@ -204,7 +204,7 @@ void setCreditsValFileName(char *fileName) {
     setUiAnimeValFileName(fileName);
 }
 
-void uiAnimeScriptGetSetValue(int channel, float *valuesOut, float valueIn) {
+/* uiAnime script callback registered with two extra args: forwards (channel, valuesOut, valueIn) to the animation get/set handler. */ void uiAnimeScriptGetSetValue(int channel, float *valuesOut, float valueIn) {
     extern void uiAnime_scriptGetSetValue(int, float *, float);
     /* uiAnime script callback: forward all three args to the animation-value get/set handler. */
     uiAnime_scriptGetSetValue(channel, valuesOut, valueIn);
