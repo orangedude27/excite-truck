@@ -1173,12 +1173,12 @@ int isActionSequenceInState(int sequence, int state) {
 #pragma dont_inline off
 
 #pragma scheduling reset
-/* Test (result discarded) whether the registered action sequence's state field
- * (+0x4) is ACTION_SEQ_PLAYING (2); isActionSequenceInState performs the list lookup. */
+/* Predicate: tests whether the registered action sequence is in the PLAYING (2)
+ * state by tail-calling isActionSequenceInState (the READY / LAP_GAP siblings do the
+ * same); the answer is discarded because the outer wrapper ignores it. */
 void isActionSequencePlaying(int sequence) {
     (void)isActionSequenceInState(sequence, ACTION_SEQ_PLAYING);
 }
-
 /* Return nonzero when the registered action sequence's state field (+0x4) is
  * ACTION_SEQ_READY (1), or 0 when the sequence is not in the global list. */
 void isActionSequenceReady(int sequence) {
