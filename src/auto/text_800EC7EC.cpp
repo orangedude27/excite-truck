@@ -1437,7 +1437,7 @@ extern u8 lbl_803231C0[];
 }
 
 // Trivial predicate stub in the nw4r::snd memory sound archive interface group; always reports true (1).
-extern "C" u32 archiveStreamStatePredicate(void) { return 1; }
+/* nw4r::snd MemoryFileStream vtable slot 0x3C state predicate; memory-backed streams always report true. */ extern "C" u32 archiveStreamStatePredicate(void) { return 1; }
 
 /* Slot 0x38 of the nw4r::snd::MemorySoundArchive::MemoryFileStream vtable
  * (lbl_803231D8, installed by OpenStream): one of the archive-stream state
