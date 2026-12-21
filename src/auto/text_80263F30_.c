@@ -60,7 +60,7 @@ extern void *lbl_8055C458;
 extern void uiAnimeScriptGetSetValue(void);
 extern void assignCreditsItemType(void *, int);
 extern void *getActiveCreditsEffect(void);
-extern void *fn_80264580(void);
+extern void *getCreditsObject(void);
 #pragma push
 #pragma cplusplus on
 struct PropertyReader802640C4 {
@@ -311,7 +311,7 @@ void initCreditsEffectItem(void *arg0) {
 /* Initializes a credits page item that references the active timer/fade object. */
 /* Initialize a credits page item as a reference item pointing at the current credits object. */ void initCreditsRefItem(void *arg0) {
 #define setCreditsItemType assignCreditsItemType
-#define getCreditsTimer fn_80264580
+#define getCreditsTimer getCreditsObject
     CreditsItem *item = (CreditsItem *)arg0;
     item->vtable = 0;
     setCreditsItemType(item, CREDITS_ITEM_REF);
@@ -363,7 +363,7 @@ void initCreditsEffectItem(void *arg0) {
 }
 
 /* Returns the current credits/timer object published by the constructor (sCreditsObject). */
-void* fn_80264580(void) {
+void* getCreditsObject(void) {
 #define sCurrentObject sCreditsObject
     return sCurrentObject;
 #undef sCurrentObject
