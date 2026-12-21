@@ -174,7 +174,7 @@ CarStateEntry *findCarStateEntry(s32 vehicleId) {
     return 0;
 }
 #pragma scheduling reset
-f32 fn_802798E8(void *entry) {
+f32 getCarStateFadeLevel(void *entry) {
     /* Return the float state field at +0x294 of a carstate entry. */
     return *(f32 *)((char *)entry + 0x294);
 }

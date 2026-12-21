@@ -494,7 +494,7 @@ extern float lbl_80561D3C;
 extern float lbl_80561D0C;
 extern float lbl_80561CFC;
 extern float randFloatInRange(int, float, float);
-extern float fn_802798E8(int);
+extern float getCarStateFadeLevel(int);
 extern void carStateFadeColors(int, float);
 #pragma push
 #pragma processor 750
@@ -508,7 +508,7 @@ extern void carStateFadeColors(int, float);
     float lowThreshold;
     highThreshold = randFloatInRange(4, highThresholdMin, highThresholdMax);
     lowThreshold = randFloatInRange(4, lbl_80561D0C, lbl_80561CFC);
-    stateValue = fn_802798E8(carState);
+    stateValue = getCarStateFadeLevel(carState);
     if ((stateValue > highThreshold) && (stateValue > lowThreshold))
         carStateFadeColors(carState, stateValue - lowThreshold);
 }
