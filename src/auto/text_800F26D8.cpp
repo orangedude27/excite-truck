@@ -694,10 +694,9 @@ M2C_UNK ReadWaveSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46n
 }
 
 extern "C" s32 ReadPlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive10PlayerInfo(void *, u32, void *);
-extern "C" s32 soundArchiveReadPlayerInfo(void *archive) {
-    typedef s32 (*ReadPlayerInfoThunk)(s32);
-    /* Read player info through this archive's file reader. */
-    return ((ReadPlayerInfoThunk)ReadPlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive10PlayerInfo)(*(s32*)((u8*)archive + 4));
+/* nw4hbm::snd::SoundArchive::ReadPlayerInfo thunk: tail-calls the archive's detail reader at +4, forwarding index and out pointer. */
+extern "C" s32 soundArchiveReadPlayerInfo(void *archive, u32 index, void *out) {
+    return ReadPlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive10PlayerInfo(*(void**)((u8*)archive + 4), index, out);
 }
 
 M2C_UNK ReadSoundArchivePlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFPQ46nw4hbm3snd12SoundArchive22SoundArchivePlayerInfo(s32);
