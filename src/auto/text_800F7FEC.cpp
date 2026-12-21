@@ -2094,7 +2094,7 @@ extern "C" void soundArchivePlayerConvertLabelThunk(s32 thisAtOffsetC) {
 }
 
 extern "C" s32 detail_SetupSound__Q36nw4hbm3snd18SoundArchivePlayerFPQ36nw4hbm3snd11SoundHandleUlPQ56nw4hbm3snd6detail10BasicSound14AmbientArgInfoPQ46nw4hbm3snd6detail19ExternalSoundPlayerbPCQ46nw4hbm3snd14SoundStartable9StartInfo(s32);
-/* This-adjusting thunk for nw4r::snd::SoundArchivePlayer: subtract the 0xC subobject offset to recover `this`, then tail-call detail_SetupSound. */
+/* This-adjusting thunk for nw4r::snd::SoundArchivePlayer: recover `this` by subtracting the 0xC subobject offset, then tail-call detail_SetupSound. */
 extern "C" void soundArchivePlayerSetupSoundThunk(s32 thisAtOffsetC) {
     detail_SetupSound__Q36nw4hbm3snd18SoundArchivePlayerFPQ36nw4hbm3snd11SoundHandleUlPQ56nw4hbm3snd6detail10BasicSound14AmbientArgInfoPQ46nw4hbm3snd6detail19ExternalSoundPlayerbPCQ46nw4hbm3snd14SoundStartable9StartInfo(thisAtOffsetC - 0xC);
 }
