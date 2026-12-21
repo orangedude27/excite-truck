@@ -1636,7 +1636,7 @@ extern "C" char* strncpy(char*, const char*, unsigned long);
  * addLargeDronePathEntry.  The sibling holder class implements this slot as its path-entry
  * adder (addPathSpawnEntry, vtable pathSpawnerVtable slot 0x10); this variant takes no
  * entries, so the handler does nothing. */
-extern "C" void noopLinearDronePathEntryAdd(void) {
+/* Empty path-entry virtual (slot 0x10 of sLinearDroneTmhVtable); the sibling class adds via addPathSpawnEntry. */ extern "C" void noopLinearDronePathEntryAdd(void) {
 
 }
 
