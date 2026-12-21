@@ -462,7 +462,7 @@ extern void emitFixedRotationEffectEntry(void *, int, float *, float);
 extern void emitJitteredEffectEntry(void *, int, float *, float);
 /* Forwarder: emit a particle from the emitter when its index range and probability
    allow it, applying the given angle offset (emitJitteredEffectEntry). */
-void emitEffectEntryJittered(void *emitter, int param, float *basePos, float angleOffset) {
+/* Forwarder: emit one jittered particle from the emitter via emitJitteredEffectEntry with the given angle offset. */ void emitEffectEntryJittered(void *emitter, int param, float *basePos, float angleOffset) {
     emitJitteredEffectEntry(emitter, param, basePos, angleOffset);
 }
 
