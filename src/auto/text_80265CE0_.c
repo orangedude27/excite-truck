@@ -27,7 +27,7 @@ extern void fn_80128668(void *);
 /* No-op hook called at the end of the camera/vehicle state reset (initCameraState)
  * with the object, its tracked-object slot (+0x1EC) and a scalar value (1.0);
  * this build leaves it empty. */
-void truckEmptyCameraStateHook(void *object, int objectSlot, float scalarValue) {}
+/* No-op hook called at the end of initCameraState with the object, its tracked-object slot (+0x1EC) and a scalar value. */ void truckEmptyCameraStateHook(void *object, int objectSlot, float scalarValue) {}
 
 /* No-op teardown hook called from the destructor destroyNetCar (text_801A6370_.c)
  * just after the vtable is reinstalled and before the owned buffer at +0x2700
