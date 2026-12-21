@@ -855,7 +855,7 @@ extern "C" s32 countAvailableRingSets(void) {
 #pragma cplusplus reset
 
 /* Return a List8016C768's filled-entry count: `index`, the s32 at +0x4. */
-int getObjectFileListCount(void *list) { return ((int *)list)[1]; }
+/* Return an object-file list's filled-entry count: the index at +0x4. */ int getObjectFileListCount(void *list) { return ((int *)list)[1]; }
 
 void constructMarkerEntryDefaults(void *);
 void constructObjectEntryDefaults(void *);
