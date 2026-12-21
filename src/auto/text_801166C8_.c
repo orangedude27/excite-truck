@@ -2318,7 +2318,7 @@ extern s32 clearVoicePcmRange(void *, s32, s32);
 extern s32 applyVoiceSampleRange(void *, s32);
 
 /* Default no-op callback in the stream-player dispatch table: reports 0. */
-s32 fn_80119994(void) { return 0; }
+s32 streamPlayerDefaultCallback04(void) { return 0; }
 
 /* Default no-op callback in the stream-player dispatch table: reports 0. */
 s32 fn_8011999C(void) { return 0; }
@@ -2611,7 +2611,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(u32 *)(ctx + 0xB4) = 0;
     *(u32 *)(ctx + 0x64) = 1;
     *(void **)(ctx + 0x00) = updateStreamPlayer;
-    *(void **)(ctx + 0x04) = fn_80119994;
+    *(void **)(ctx + 0x04) = streamPlayerDefaultCallback04;
     *(void **)(ctx + 0x08) = fn_8011999C;
     *(void **)(ctx + 0x0C) = setStreamVolume;
     *(void **)(ctx + 0x10) = setStreamPan;
