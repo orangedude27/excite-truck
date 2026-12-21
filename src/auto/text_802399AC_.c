@@ -1014,7 +1014,7 @@ success:
 /* Empty no-op handler in the options-menu UI code; intentionally does nothing. */
 /* sVideoListCustomVTable slot +0x28: no behaviour in this build (bare return). */ void emptyOptionsNoOpHandler(void) {}
 
-void fn_8023B050(void) {
+void noopOptionsHandler(void) {
     /* No-op hook slot: returns immediately without touching any register. */
 }
 
