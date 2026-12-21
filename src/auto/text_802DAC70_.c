@@ -5,11 +5,11 @@ extern void fn_8002F53C(void *, void *, void *, int, int);
 extern unsigned char gBoneLightDtorRecord;
 extern float gBoneMatrixTable[];
 extern float cpuLightParams[];
-extern void fn_80144DC8(void);
+extern void noopMatrixElementInit(void);
 extern void noopVec3ElementInit(void);
 #define pushStaticDtorRecord fn_8000D838
 #define constructArrayElements fn_8002F53C
-#define noopMatrixCtor fn_80144DC8   /* no-op ctor for 0x30-byte matrix elements */
+#define noopMatrixCtor noopMatrixElementInit   /* no-op ctor for 0x30-byte matrix elements */
 #define noopVecCtor noopVec3ElementInit      /* no-op ctor for 0xC-byte vec elements */
 
 #pragma scheduling invalid_target

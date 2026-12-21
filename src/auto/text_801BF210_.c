@@ -58,7 +58,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void noopVec3ElementInit(void *);
   extern void mat3x4Copy(void *, int);
   extern void vec3Copy(float *, float *);
-  extern void fn_80144DC8(void *);
+  extern void noopMatrixElementInit(void *);
   extern int field3CAddr(int);
   char *new_var;
   extern void setIdentityTransform(void *, int, int);
@@ -289,7 +289,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       }
       while (idx < 4);
     }
-    fn_80144DC8(frame.spB0);
+    noopMatrixElementInit(frame.spB0);
     buildOrthonormalBasis(found, frame.spB0, (FV3 *) frame.sp80);
     ((void (*)(float *, float *, float *)) composeTransformInv)((float *) (((char *) found) + 0x230), frame.sp50, frame.spB0);
     {
@@ -860,7 +860,7 @@ void fn_801C02F4(void *arg0) {
 #pragma use_lmw_stmw off
 int fn_801C0454(void *arg0) {
     extern void vec3Copy(float *, float *);
-    extern void fn_80144DC8(void *);
+    extern void noopMatrixElementInit(void *);
     extern void fn_8017C7C8(void *, void *, void *);
     extern int queryGroundFromPoint(void *, float *, float *, void *, int);
     extern void fn_801C2694(int, void *, int *, float *, float *, void *, void *);
@@ -922,7 +922,7 @@ int fn_801C0454(void *arg0) {
                     frame.tmpPts[i] = frame.pts[i];
                     frame.tmpPts[i].y += lbl_805628F8;
                 }
-                fn_80144DC8(&frame.sp100[0]);
+                noopMatrixElementInit(&frame.sp100[0]);
                 vec3Copy(&frame.sp100[9], &frame.pts[*(int *)((char *)arg0 + 0x21C)].x);
                 vec3_sub(&frame.sp100[0], &frame.pts[*(int *)((char *)arg0 + 0x224)].x, &frame.pts[*(int *)((char *)arg0 + 0x220)].x);
                 vec3_sub(&frame.sp100[3], &frame.pts[*(int *)((char *)arg0 + 0x22C)].x, &frame.pts[*(int *)((char *)arg0 + 0x228)].x);

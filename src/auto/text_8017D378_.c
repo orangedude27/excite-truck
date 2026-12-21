@@ -137,17 +137,24 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
     void **lists[5];
     float diff[3], contact[3], impulse[3];
     int count;
-    char *obj;
-    void **node;
-    void ***iter;
-    void *result = getRegisteredObject(arg2);
-    int i;
+    register char *obj;
+    register void **node;
+    register void ***iter;
+    register void *result = getRegisteredObject(arg2);
+    register int i;
     float dist, rand, px, py, pz;
-    float factor;
+    register float zero;
+    register float one;
+    struct { float value; } offsetStorage;
+    float &offset = offsetStorage.value;
+    register float factor;
     count = 5;
     gatherPhobLists(lists, &count, pos);
+    one = floatOnePointZero;
+    offset = lbl_80561C00;
+    zero = lbl_80561BF0;
     iter = lists;
-    for (i = 0; i < count; iter++, i++) {
+    for (i=0; i<count; ) {
         node = (void **)**iter;
         while (node) {
             obj = (char *)node[0];
@@ -159,9 +166,8 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                 diff[1] = py - *(float *)(obj+0x64);
                 diff[2] = pz - *(float *)(obj+0x68);
                 dist = PSVECDotProduct(diff, diff);
-                if (dist < radius*radius && dist > 0.0f) {
-                    if ((unsigned int)obj == (unsigned int)target) factor = 1.0f;
-                    else factor = 1.0f - (float)mslSqrt(dist)/radius;
+                if (dist < radius*radius && dist > zero) {
+                    factor = ((unsigned int)obj == (unsigned int)target) ? floatOnePointZero : (one - (float)mslSqrt(dist)/radius);
                     PSVECNormalize(diff, diff);
                     contact[0] = *(float *)(obj+0x60) + diff[0];
                     contact[1] = *(float *)(obj+0x64) + diff[1];
@@ -174,7 +180,7 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                     contact[0] += *(float *)(obj+0x54)*rand;
                     contact[1] += *(float *)(obj+0x58)*rand;
                     contact[2] += *(float *)(obj+0x5c)*rand;
-                    diff[1] -= 0.15f;
+                    diff[1] -= offset;
                     impulse[0] = diff[0]*(-factor * strength);
                     impulse[1] = diff[1]*(-factor * strength);
                     impulse[2] = diff[2]*(-factor * strength);
@@ -183,6 +189,8 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
             }
             node = (void **)node[1];
         }
+        iter++;
+        i++;
     }
 }
 #pragma pop
@@ -487,7 +495,7 @@ done:
     extern void *getDeitySlot(int);                  /* the target's vehicle by id */
     extern void fn_801602B0(void *);                /* no-op */
     extern void fn_8017E3C4(void *, void *, short *); /* a random spot beside the target */
-    extern void fn_80144DC8(void *);                /* no-op */
+    extern void noopMatrixElementInit(void *);                /* no-op */
     extern void setIdentityTransform(void *);                /* identity transform, all 12 floats */
     extern void expandVec2ToVec3(void *, void *);        /* (x, const, z) from an (x, z) pair */
     extern float getBodyFloatHeight();                     /* the height the body floats at */
@@ -540,7 +548,7 @@ done:
                 float targetY;
                 fn_801602B0(&spot);
                 fn_8017E3C4(arg0, &spot, &groundId);
-                fn_80144DC8(xf.rotation);
+                noopMatrixElementInit(xf.rotation);
                 setIdentityTransform(xf.rotation);
                 expandVec2ToVec3(xf.translation, &spot); /* upright, on that spot */
                 lift = getBodyFloatHeight(arg0);

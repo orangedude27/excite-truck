@@ -12,7 +12,7 @@ extern int GetRacerCount(void);
 extern double atan(double), __ieee754_tan(float);
 extern void DrawTreeVolumeCpuLights_802BDD8C(float);
 extern void fn_802BFE48(void *, void *, float), copyWordBlock(void *, const void *), fn_802C00A0(void);
-extern void vec3Copy(void *, void *), fn_80144DC8(void *);
+extern void vec3Copy(void *, void *), noopMatrixElementInit(void *);
 extern void fn_802C10C8(void), DrawModelInstance(int), DrawList_loadMatrix(void *), DrawList_saveViewport(void *, int, int, int, int), DrawList_restoreViewport(void *, int), HomeMenu_applySavedFade(int), DrawList_copyCurrentMatrix(void *), DrawList_beginMode2Draw(int, float *), DrawList_RestoreNormalMode(void), DrawList_SubmitTriangles(void *, int, unsigned short *, int), selectViewTexture(int, int), DrawList_saveProjection(void *, float, float, float), DrawList_restoreProjection(void *, int), Texture_BindRenderTarget(int);
 extern float lbl_80564DAC, lbl_80564DB0, lbl_80564DB4, lbl_80564DB8, lbl_80564DBC, lbl_80564DC0, lbl_80564DC4, lbl_80564DC8;
 extern void fn_80128668(void *);
@@ -822,7 +822,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
         DrawList_saveProjection(savedViewSun, kSunNear, kTwo, sunFov);
         target = faceTable->targets; face = faceTable->faces;
         for (i = 0; i < 6; i++, face++, target++) {
-            fn_80144DC8(faceMtx); copyWordBlock(faceMtx, face);
+            noopMatrixElementInit(faceMtx); copyWordBlock(faceMtx, face);
             vec3Copy(faceMtx + 9, viewMtx + 9);
             DrawList_beginMode2Draw(*target, faceMtx);
             DrawList_SubmitTriangles(&faceTable->quad[0], 4, faceTable->indices, 6); DrawList_RestoreNormalMode();

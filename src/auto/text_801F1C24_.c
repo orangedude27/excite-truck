@@ -1480,7 +1480,7 @@ void fogColorByteSwap(void *self, int source) {
 #pragma processor 750
 void updateSpinningInstances(void *param, void *list) {
     extern float getGameTimeSeconds(void);
-    extern void fn_80144DC8(void *);
+    extern void noopMatrixElementInit(void *);
     extern void mat33SetRotationY(void *, float);
     extern void mat33Mul(void *, void *, void *);
     extern void MRModel_SetInstanceTransform(int, void *);
@@ -1498,7 +1498,7 @@ void updateSpinningInstances(void *param, void *list) {
     node = list;
     while (node != 0) {
         angle = *(float *)((char *)node + 0x30) * getGameTimeSeconds();
-        fn_80144DC8(transform.rotation);
+        noopMatrixElementInit(transform.rotation);
         mat33SetRotationY(transform.rotation, angle);
         mat33Mul(transform.rotation, transform.rotation, (char *)node + 0x34);
         vec3Copy(transform.offset, (float *)((char *)node + 0x20));
