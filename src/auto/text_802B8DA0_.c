@@ -20,7 +20,7 @@ void insertRoadObjectIntoGrid(void *, s32, s32, s32);
 float ceilFloat(float);
 void *findGridCell(s32, s32, s32);
 void fn_802B9960(void);
-void fn_802B9AC8(void);
+void identityNodeSelector(void);
 int alwaysAcceptRecordFilter(void);
 void freeStoredBufferAndClear(void *);
 s32 getRoadObjectKind(void *);
@@ -424,7 +424,7 @@ void fn_802B9108(short arg0) {
                     s32 x, y;
                     sharedNoopStub(frame.vec1);
                     sharedNoopStub(frame.vec2);
-                    readRoadObjectBounds(((void *(*)(void *))fn_802B9AC8)(node), frame.vec1, frame.vec2);
+                    readRoadObjectBounds(((void *(*)(void *))identityNodeSelector)(node), frame.vec1, frame.vec2);
                     minX = (s16)((halfCell + cellSize * floorFloat(frame.vec1[0] / cellSize)) / k1);
                     minY = (s16)((halfCell + cellSize * floorFloat(frame.vec1[1] / cellSize)) / k1);
                     maxX = (s16)((cellSize * ceilFloat(frame.vec2[0] / cellSize) - halfCell) / k1);
@@ -767,7 +767,7 @@ extern double ceil(double);
 // No-op identity callback: invoked through its `void *(*)(void *)` cast at the
 // call site, it leaves the node pointer in r3 untouched, so the bounds reader
 // receives the very same node that was passed in.
-void fn_802B9AC8(void) {
+void identityNodeSelector(void) {
 }
 
 /* Return the kind discriminator at offset 0x8 of a road-object node; callers switch on it (0/1 use object bounds, 2 uses grid coords). */
