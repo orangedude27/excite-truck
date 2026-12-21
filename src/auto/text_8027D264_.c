@@ -391,7 +391,7 @@ int getEffectDataElement(void *effect, int index) {
 }
 
 /* Return the int field at offset 0xC of the nw4r::ef effect object. */
-int fn_8027D890(void *effect) {
+int getEffectField0xC(void *effect) {
     return ((int *)effect)[3];
 }
 
