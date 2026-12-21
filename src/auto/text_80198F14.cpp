@@ -6563,7 +6563,7 @@ extern "C" float getShapeHalfHeight(void* shape) {
 }
 
 /* Default vtable method returning the constant 0. */
-extern "C" s32 fn_801A512C(void) {
+extern "C" s32 alwaysZeroShapeSlot(void) {
     return 0;
 }
 
