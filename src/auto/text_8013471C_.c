@@ -1,7 +1,7 @@
 #include <types.h>
 
 extern void *operatorNew(u32, const void *);
-extern f32 lbl_8055E0A8;
+extern f32 aiRateScale;
 extern void *aiCarInfoSlots[]; // 8 "AI::AICarInfo" slots: { s32 carIndex; u8 needsReset; }, built by fn_8013477C
 extern void *currentProxer;   // global "Proxer" object (createProxer/buildProxerTable): +0 car count, +8 pair table, +C entry stride, +10 per-car entries, +14 time
 extern f32 lbl_80561304;
@@ -154,7 +154,7 @@ void fn_8013477C(void *arg0) {
     }
     f1 = getAiConfigFloat((s32)(strings + 0x1C), lbl_805612FC);
     f2 = lbl_805612F8;
-    Abend_Log(strings + 0x28, (lbl_8055E0A8 = f0 = f2 * f1, f0 / f2), f2);
+    Abend_Log(strings + 0x28, (aiRateScale = f0 = f2 * f1, f0 / f2), f2);
     f1 = getPathProgress();
     f0 = f1 * lbl_80561300;
     aiBaseDistanceAlt = getAiConfigFloat((s32)(strings + 0x44), f0);
@@ -379,11 +379,11 @@ extern "C" s32 getAiConfigString(s32 configKey, s32 fallback) {
 #pragma cplusplus reset
 #pragma pop
   
-/* Returns the global AI rate scale in lbl_8055E0A8, computed from track data
+/* Returns the global AI rate scale in aiRateScale, computed from track data
  * during setup (fn_8013477C) and used as a multiplier in AI driver math
  * (aiCountToDistance, computeAIDriverControls). */
 f32 getAiRateScale(void) {
-    return lbl_8055E0A8;
+    return aiRateScale;
 }
   
 /* Return the label value at +0x258 of the player slot's registered object, or -1 when the slot is out of range. */
