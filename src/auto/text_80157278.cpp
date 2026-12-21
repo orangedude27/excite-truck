@@ -3613,7 +3613,7 @@ extern "C" s32 fn_8015CC30(void* arg0) {
 }
 #pragma pop
 /* Set the gain applied to a record's value (field at +0x250) on this record player. */
-extern "C" void fn_8015CC6C(void* player, f32 gain) {
+extern "C" void setRecordValueGain(void* player, f32 gain) {
     *(f32*)((char*)player + 0x250) = gain;
 }
 
