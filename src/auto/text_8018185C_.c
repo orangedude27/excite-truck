@@ -3056,7 +3056,7 @@ f32 getZeroFloatParam(void) {
 }
 
 /* Empty stub (no operation). */
-void noopCarPreUpdateHook(void) {
+/* Empty shared car pre-update hook: preUpdateAndUpdateDriver calls it before dispatching the driver subobject's virtual slot 14. */ void noopCarPreUpdateHook(void) {
 
 }
 
