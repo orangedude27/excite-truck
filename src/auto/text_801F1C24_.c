@@ -1924,7 +1924,7 @@ void addFacingDrawEntry(void *unused, int target, int baseValue, int param) {
     MlistAddDrawEntry(target, object);
 }
 /* Empty stub. */
-void noopStub801F4550(void) {
+/* Unreferenced empty stub (blr only) between addFacingDrawEntry and freeObjectWhenDeletingAndReturn. */ void noopStub801F4550(void) {
 
 }
 
