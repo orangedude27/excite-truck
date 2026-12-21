@@ -704,12 +704,9 @@ void setGameFlowState(s32 state) {
 
 extern void *lbl_8055A2F0;
 #pragma dont_inline on
+/* Return the global game-flow state: 1 while setting up, 2 during active gameplay. */
 void* getGameFlowState(void) {
-    /* lbl_8055A2F0 is the global game-flow state (1 while setting up, 2 during
-     * active gameplay); callers compare the returned value against 2. */
-    #define sGameFlowState lbl_8055A2F0
-    return sGameFlowState;
-    #undef sGameFlowState
+    return lbl_8055A2F0;
 }
 #pragma dont_inline reset
 
