@@ -1478,12 +1478,12 @@ void fn_802D03F4(register float *arg0, float arg1) {
 #pragma use_lmw_stmw reset
 
 #pragma pop
-extern void *lbl_8055FD54;
+extern void *gGxStateBlock;
 extern void* gxStateTexObj(void);
 extern void gxLoadDefaultIndTexMtx(void);
 /* Set the global GX state block pointer (holds a GXTexObj at +0x24, read by gxGetIndirectTexObj); 0 clears it. */
 void gxSetDrawState(void* stateBlock) {
-    lbl_8055FD54 = stateBlock;
+    gGxStateBlock = stateBlock;
 }
 
 #pragma push
@@ -3149,7 +3149,7 @@ void *gxGetIndirectTexObj(void) {
     /* Return the GXTexObj at +0x24 of the global GX state block; the caller
      * loads it as the indirect texture (GX_TEXMAP7). */
     struct { char pad[0x24]; char texObj; } *state;
-    state = lbl_8055FD54;
+    state = gGxStateBlock;
     return &state->texObj;
 }
 
