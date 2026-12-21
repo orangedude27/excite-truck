@@ -232,7 +232,7 @@ void fn_80236958(char *name, int unused) { deselectTrail(name, unused); }
 
 /* Thunk for the trail/anim "status by name" hook: forwards the name to
  * getTrailStatus and passes through its 0/1/2 active status. */
-int getTrailStatusByName(char *name) { return getTrailStatus(name); }
+/* Thunk: forwards a trail name to getTrailStatus and passes through its 0/1/2 status. */ int getTrailStatusByName(char *trailName) { return getTrailStatus(trailName); }
 
 #pragma scheduling invalid_target
 /* Picks the .val file the UI anime value-file loader (loadUiAnimLayoutFile) opens: copies
