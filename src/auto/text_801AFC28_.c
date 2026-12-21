@@ -301,7 +301,7 @@ extern void fn_8017B81C(void);
 extern void applySpinImpulse(void *, void *);
 extern s32 probeGroundSurface(void *, void *);
 extern f32 lbl_80562578, lbl_80562588, lbl_80562598, lbl_8056259C;
-extern f32 lbl_805625A0, sMinSpinSpeed, sSpinRightingTorqueScale, lbl_805625AC;
+extern f32 lbl_805625A0, sMinSpinSpeed, sSpinRightingTorqueScale, sSpinYawTorqueScale;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -362,7 +362,7 @@ extern f32 lbl_805625A0, sMinSpinSpeed, sSpinRightingTorqueScale, lbl_805625AC;
       torqueVec[2] *= normalizedScale;
       applySpinImpulse(phob, torqueVec);
       impulseScale = PSVECDotProduct(self + 0x3C, self + 0x118) / angularSpeed;
-      yawAxis[1] = lbl_805625AC * impulseScale;
+      yawAxis[1] = sSpinYawTorqueScale * impulseScale;
       yawAxis[0] = lbl_80562578;
       yawAxis[2] = lbl_80562578;
       applySpinImpulse(phob, yawAxis);
