@@ -9876,7 +9876,7 @@ void addDecodedResidualBlock8x8(u8 *dstBlock, s32 dstPitch, s32 bitReader, s32 m
     }
 }
 
-char getModeExitRequest(void) {
+/* Return the global mode-exit request flag; mode loops poll it to break out and tear down. */ char getModeExitRequest(void) {
     extern char gModeExitRequest;
     return gModeExitRequest;
 }
