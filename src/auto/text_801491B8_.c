@@ -3256,7 +3256,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
 }
 #undef freeCppObject
 
-void setObjectValueAt0x20(void *obj, s32 value) {
+/* Setter for the integer field at +0x20 (index 8) of a small engine object. */ void setObjectValueAt0x20(void *obj, s32 value) {
     // Store a value in the s32 field at offset 0x20 of an object.
     ((s32 *)obj)[8] = value;
 }
