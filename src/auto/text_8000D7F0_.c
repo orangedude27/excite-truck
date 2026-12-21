@@ -17,6 +17,6 @@
 }
 
 /* No-op startup hook, last of the run. */
-void noopStartupHookLast(void) {
+/* No-op hook: last of the four startup hooks (0x8000D7F0-D7FC) invoked during beginWorldCommon. */ void noopStartupHookLast(void) {
 }
 
