@@ -3435,7 +3435,7 @@ extern void fn_801C855C(void);
 }
 #pragma scheduling on
 /* Tail-call wrapper that forwards to shutdownDebugMenuTable. */
-void callShutdownDebugMenuTable(void) {
+/* Tail-call alias of shutdownDebugMenuTable. */ void callShutdownDebugMenuTable(void) {
     shutdownDebugMenuTable();
 }
 
