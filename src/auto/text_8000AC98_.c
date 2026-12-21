@@ -908,7 +908,7 @@ check:
     ((volatile float *)lbl_8034F604)[1] = zeroValue;
 }
 
-void fn_8000BD98(void) {
+void noopFramePollEndHook(void) {
     /* No-op end-of-game-loop hook: invoked with the final frame count once frame
      * polling ends, just before the run's result is reported. Does nothing here. */
     return;
@@ -1018,7 +1018,7 @@ state_check:
         goto poll;
     }
 
-    ((void (*)(int))fn_8000BD98)(frameCount);
+    ((void (*)(int))noopFramePollEndHook)(frameCount);
     ((void (*)(char *, ...))Abend_Log)(lbl_802FC02C, lbl_8055D0B4);
     fn_8000B150(frameResult);
     if (arg1 != 0) {
