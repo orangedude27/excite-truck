@@ -965,7 +965,7 @@ extern void gxDrawSyncAlarm(void);
 }
 
 extern void drTexRecordFree(void *);
-void drTexRecordFreeThunk(void *record) {
+/* Thunk into the drgc texture manager: frees a texture record slot via drTexRecordFree from the texture.c entry-release path. */ void drTexRecordFreeThunk(void *record) {
     /* Texture-manager entry point: release a drgc texture record (free its slot and resource handle) via the shared helper. */
     drTexRecordFree(record);
 }
