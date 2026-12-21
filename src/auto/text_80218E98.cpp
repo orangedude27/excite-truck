@@ -9616,7 +9616,7 @@ extern "C" void updateTextBoxDisplay(s32 arg0, f32 farg0) {
 /* Default no-op virtual for this TruckIface widget: returns 0.  Sits among
    the vf6()/vf7() forwarding methods, supplying a zero for a query the base
    interface leaves unimplemented. */
-extern "C" s32 fn_80228DA4(void) { return 0; }
+extern "C" s32 widgetQueryDefaultReturnsZero(void) { return 0; }
 
 // Forward vf7() to the TruckIface stored at offset 0x268 of the given widget.
 /* Forwards the vf7() virtual call (TruckIface vtable slot 0x24) to the TruckIface stored at +0x268 of the widget. */ extern "C" void forwardTruckIfaceHook0x24(void *widget) {
