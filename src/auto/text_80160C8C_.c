@@ -3464,13 +3464,13 @@ typedef struct Work_80164D64 {
     f32 vectorB[3];
     u32 data[12];
 } Work_80164D64;
-/* Level-select menu vtable getter (slot 0x24): reports the `done` flag set by updateChallengeLevelSelectMenu; siblings fn_80165048/0x50 are identical. */
+/* Level-select menu vtable getter (slot 0x24): reports the `done` flag set by updateChallengeLevelSelectMenu; siblings isLevelSelectMenuDone/0x50 are identical. */
 unsigned char fn_80165040(void *menu) {
     return ((struct LevelSelectMenu *)menu)->done;
 }
 
 /* Level-select menu vtable getter (slot 0x28): reports the `done` flag; identical to siblings fn_80165040/0x50. */
-unsigned char fn_80165048(void *menu) {
+unsigned char isLevelSelectMenuDone(void *menu) {
     return ((struct LevelSelectMenu *)menu)->done;
 }
 
