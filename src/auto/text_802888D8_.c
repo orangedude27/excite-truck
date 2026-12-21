@@ -722,46 +722,35 @@ extern int lbl_802FA978[];
 extern void emitExhaustSmoke(void *, int, int, int);
 int fn_80289558(int arg0, int arg1)
 {
-  float *e;
-  int *ei = (int *) (arg0 + (arg1 * 0x14));
-  float new_var;
-  if (ei[2] >= 1)
-  {
-    if ((e[3] > lbl_805642F0) && (e[0] >= f_1_0))
-    {
-      float e0;
-      float b;
-      float c3;
-      float t;
-      float c0;
-      emitExhaustSmoke((void *) arg0, *((int *) (arg0 + 0xA4)), arg1, ei[4]);
-      e[0] = e[0] - f_1_0;
-      e = (float *) (arg0 + (arg1 * 0x14));
-      e0 = *((volatile float *) (&e[0]));
-      b = lbl_805642B0;
-      new_var = e[3];
-      c3 = new_var;
-      t = b * c3;
-      c0 = lbl_805642C0;
-      ((float *) (arg0 + (arg1 * 0x14)))[0] = e0 + t;
-      ((float *) (arg0 + (arg1 * 0x14)))[3] = ((float *) (arg0 + (arg1 * 0x14)))[3] * c0;
-    }
-    else
-    {
-      if (e[0] >= f_1_0)
-      {
-        unsigned nv = (unsigned) (ei[1] + 1);
-        ei[1] = (int) nv;
-        if (nv >= 8)
-        {
-          ei[1] = 0;
+    struct Emitter {
+        float accum;
+        int index;
+        int count;
+        float burst;
+        int lastPipe;
+    };
+    struct Emitter *e = (struct Emitter *)(arg0 + arg1 * 0x14);
+
+    if (e->count >= 1) {
+        if (e->burst > 0.05f) {
+            if (e->accum >= 1.0f) {
+                emitExhaustSmoke((void *)arg0, *(int *)(arg0 + 0xA4), arg1, e->lastPipe);
+                e->accum -= 1.0f;
+            }
+            e->accum += 0.25f * e->burst;
+            e->burst *= 0.75f;
+        } else {
+            if (e->accum >= 1.0f) {
+                e->index++;
+                if ((unsigned int)e->index >= 8) {
+                    e->index = 0;
+                }
+                emitExhaustSmoke((void *)arg0, *(int *)(arg0 + 0xA0), arg1, lbl_802FA978[e->index] % e->count);
+                e->accum -= 1.0f;
+            }
+            e->accum += 0.5f;
         }
-        emitExhaustSmoke((void *) arg0, *((int *) (arg0 + 0xA0)), arg1, lbl_802FA978[ei[1]] % ei[2]);
-        e[0] = e[0] - f_1_0;
-      }
-      e[0] = e[0] + f_0_5;
     }
-  }
 }
 
 /* Initialize an 0xA0-byte table of 0x14-byte entries by clearing it and copying field 0x24 from each item returned by getNoteTrack() for getTrackCount() items. */
