@@ -1553,7 +1553,7 @@ void fn_80183E7C(void *arg0) {
 /* Default callback stub that always returns 0; sits next to the wave-animation wrapper applyWaveAnimationOffsetsAlias in the vehicle unit. */ int alwaysFalseIntStub(void) { return 0; }
 
 /* Tail-call wrapper that forwards to applyWaveAnimationOffsets. */
-void applyWaveAnimationOffsetsAlias(void) {
+/* Tail-call alias: forwards straight to applyWaveAnimationOffsets (compiles to a bare b). */ void applyWaveAnimationOffsetsAlias(void) {
     applyWaveAnimationOffsets();
 }
 
