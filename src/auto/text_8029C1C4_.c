@@ -166,12 +166,12 @@ extern int isPointInViewVolumeNoStatus(void *);
 void fn_8029C3EC(void) {
 }
 
-extern void fn_8029EF24();
+extern void noopEffectCleanupHook();
 /* nw4r::ef::Effect destructor: restore this class's vtable (lbl_80349780), run base cleanup, and optionally free the object. */
 void *__dt__Q34nw4r2ef6EffectFv_8029C3F0(void *effect, int deleteFlags) {
     if (effect) {
         *(void **)effect = (void *)lbl_80349780;
-        fn_8029EF24(effect);
+        noopEffectCleanupHook(effect);
         if (deleteFlags > 0) fn_80128668(effect);
     }
     return effect;
@@ -1940,7 +1940,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 
 /* No-op nw4r::ef::Effect virtual cleanup hook: invoked from the Effect
  * destructor (fn_8029C3F0) after restoring the vtable; this build leaves it empty. */
-void fn_8029EF24(void *effect) {
+void noopEffectCleanupHook(void *effect) {
 }
 
 /* Empty nw4r::ef::Effect virtual hook; reached through the fn_8029EF40 wrapper
