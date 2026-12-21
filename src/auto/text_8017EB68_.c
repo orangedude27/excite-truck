@@ -1907,7 +1907,7 @@ void GXInitLightAttnK_80181464(void *light, float a, float b, float c) {
 }
 
 /* Update the running minimum at +0x50 with value, always recording the latest value at +0x54. */
-/* Records value at +0x54 and keeps the running minimum at +0x50 (read back by fn_801815CC). */ void updateRunningMinimum(void *tracker, int value) {
+/* Records value at +0x54 and keeps the running minimum at +0x50 (read back by getRunningMinimum). */ void updateRunningMinimum(void *tracker, int value) {
  int minSoFar=*(int *)((char *)tracker+0x50);
  *(int *)((char *)tracker+0x54)=value;
  if(minSoFar>value) *(int *)((char *)tracker+0x50)=value;
@@ -1975,11 +1975,11 @@ float fn_801815C4(void *obj) {
 }
 
 /* Return the integer field at offset 0x50 of this object (set by fn_801815D4). */
-int fn_801815CC(void *object) {
+int getRunningMinimum(void *object) {
     return *(int *)((char *)object + 0x50);
 }
 
-/* Set the running-minimum field at +0x50 (paired with the fn_801815CC getter and updateRunningMinimum updater). */
+/* Set the running-minimum field at +0x50 (paired with the getRunningMinimum getter and updateRunningMinimum updater). */
 void fn_801815D4(void *arg0, int minValue) {
     typedef struct { char pad[0x50]; int minValue; } MinTracker;
     ((MinTracker *)arg0)->minValue = minValue;
