@@ -4767,7 +4767,7 @@ extern "C" s32 isArenaActiveWithNoRacerMatch(void *arg0) {
 }
 
 /* Default predicate: always reports true (1). */
-s32 fn_80154714(void) {
+s32 alwaysTrueStub(void) {
     return 1;
 }
 
@@ -4798,7 +4798,7 @@ s32 fn_8015473C(void) {
 }
 
 /* Empty default handler: one of a run of do-nothing callbacks this unit hands out
- * where a handler pointer must not be NULL (see fn_80154714 / fn_8015473C next to it). */
+ * where a handler pointer must not be NULL (see alwaysTrueStub / fn_8015473C next to it). */
 void fn_80154744(void) {
 
 }
