@@ -904,19 +904,12 @@ int samplePathNodeValue(void *follower, PathSample *__restrict sample) {
 extern float lbl_80561358;
 extern double lbl_80561360;
 void fn_80136414(void *arg0, const void *arg1, s32 arg2) {
-    float divisor = lbl_80561358;
-    char *node;
-    float fraction;
-    char *base;
-    unsigned long index;
-
-    node = *(char **)((char *)arg1 + 0x2C);
-    fraction = (float)(unsigned short)arg2;
-    index = ((unsigned long)arg2) >> 16;
-    base = *(char **)(node + 0x1C);
-    *(char **)arg0 = base + index * 0x3C;
+    char *node = *(char **)((char *)arg1 + 0x2C);
+    unsigned long index = ((unsigned long)arg2) >> 16;
+    float fraction = (float)(unsigned short)arg2 / 65535.0f;
+    *(char **)arg0 = *(char **)(node + 0x1C) + index * 0x3C;
+    *(float *)((char *)arg0 + 4) = fraction;
     *(s32 *)((char *)arg0 + 8) = 0;
-    *(float *)((char *)arg0 + 4) = fraction / divisor;
 }
 
 extern double fmodThunk(double, double);
