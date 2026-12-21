@@ -94,7 +94,7 @@ extern int freeNewArrayBlock(int);
 }
 
 /* No-op stub. */
-void fn_801D139C(void) {
+void noopCarEntriesStub(void) {
 
 }
 
