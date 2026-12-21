@@ -797,7 +797,7 @@ void fn_801B8AD8(void) {
 int nullAmasterEventNeverOver(void) { return 0; }
 
 /* Null arena-event master virtual method (vtable nullAmasterVtable): no-op. */
-void fn_801B8AEC(void) {
+void noopAmasterVirtual(void) {
 
 }
 
