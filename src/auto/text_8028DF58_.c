@@ -960,7 +960,7 @@ extern char lbl_80348F9C[];
 }
 /* No-op post-creation hook: called with the caller's name/argument and the
  * newly created partman object, but its body is empty. */
-void noopPostCreateHook(int nameOrArg, int object) {
+/* Empty post-creation hook called after a partman object is created. */ void noopPostCreateHook(int nameOrArg, int newObject) {
 }
 
 #pragma pop
