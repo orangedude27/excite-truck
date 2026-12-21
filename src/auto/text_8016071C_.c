@@ -224,6 +224,6 @@ int getActiveRank(void *alarm) {
 }
 #pragma dont_inline reset
 /* Tail-call wrapper that forwards to releaseGradeHandler. */
-void releaseGradeHandlerAlias(void) {
+/* Tail-call alias: forwards straight to releaseGradeHandler (called from shutdownAiCarInfo); compiles to a bare b. */ void releaseGradeHandlerAlias(void) {
     releaseGradeHandler();
 }
