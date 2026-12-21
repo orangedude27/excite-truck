@@ -3913,8 +3913,7 @@ done:
 }
 
 extern "C" s32 entryGateAlwaysOpen(void) {
-    /* Always returns 0: a no-op status/predicate whose callers treat zero as
-       the success (or "false") result. */
+    /* Gate predicate that always passes: its caller spawns car entries only when it returns 0. */
     return 0;
 }
 
