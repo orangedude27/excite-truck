@@ -868,7 +868,7 @@ extern "C" void fn_802BD5B0(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 /* Return the sum of two integers (used to advance a stored value by a delta). */
-int addInts(int value, int delta) { return value + delta; }
+/* Returns value + delta. */ int addInts(int value, int delta) { return value + delta; }
 
 #pragma push
 void fn_802BD69C(void *arg0, int arg1)
