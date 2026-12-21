@@ -255,7 +255,7 @@ extern "C" void resetFramePool(int arg0) {
 #pragma dont_inline off
 
 // Report the 1 MiB buffer size used by the replay/recording memory manager.
-int fn_801B4818(void) { return 0x100000; }
+int getReplayBufferSize(void) { return 0x100000; }
 
 #pragma scheduling 603
 /* Computes the replay frame count from an allocation size (clamped to 0x7E90), stores fixed base/offset stats, and logs the replay allocation via Abend_Log. */ void logReplayAllocation(int unused, int *base, unsigned int *offset, unsigned int size) {
@@ -283,7 +283,7 @@ int fn_801B4818(void) { return 0x100000; }
     int offset;
     int size;
     ((void (*)(void *))clearFramePool)((void *)(self + 4));
-    size = ((int (*)(int))fn_801B4818)(self);
+    size = ((int (*)(int))getReplayBufferSize)(self);
     ((void (*)(int, int *, int *, int))logReplayAllocation)(self, &base, &offset, size);
     ((void (*)(void *, int, int))initFramePool)((void *)(self + 4), offset, base);
     *(char *)self = 0;
