@@ -934,8 +934,8 @@ void registerWorldObject(long element) {
 extern void *sShutdownHook;
 /* Register the per-frame shutdown/reset hook (a void(void) function pointer)
    called by resetFrameSubsystems; clearShutdownHook clears it. */
-void setShutdownHook(void* hook) {
-    sShutdownHook = hook;
+/* Register the per-frame shutdown/reset hook (a void(void) function pointer) called by resetFrameSubsystems; clearShutdownHook clears it. */ void setShutdownHook(void* shutdownHook) {
+    sShutdownHook = shutdownHook;
 }
 
 /* Unregister the per-frame shutdown/reset hook installed by setShutdownHook. */
