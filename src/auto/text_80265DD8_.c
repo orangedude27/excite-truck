@@ -2559,7 +2559,7 @@ void *getCameraRecord();
 }
 /* Returns lbl_8055F488 (sSpinActive): nonzero while a camera spin
  * (Camera_updateReplaySpin) is in progress. */
-char fn_8026A38C(void) {
+char isReplaySpinActive(void) {
     return lbl_8055F488;
 }
 

@@ -47,7 +47,7 @@ extern int isReplayPlayback(void);
 extern void setGameFlowState(int);
 extern int getActiveRacerCount(void);
 extern int isArenaSlotAvailable(int);
-extern int fn_8026A38C(void);
+extern int isReplaySpinActive(void);
 extern void *getRaceStateBlock(void);
 extern float lbl_80563D08;
 extern float lbl_80563D30;
@@ -134,7 +134,7 @@ int fn_8026A698(void *arg0, int arg1) {
         *(unsigned char *)e = 1;
         return 0;
     }
-    if (fn_8026A38C() != 0) {
+    if (isReplaySpinActive() != 0) {
         *(unsigned char *)e = 0;
         setGameFlowState(1);
         return 0;
