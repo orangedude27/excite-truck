@@ -1739,9 +1739,8 @@ double __ieee754_sqrt(double x)
     return gLog2e * mslLog();
 }
 
-/* MSL nan(): a stub that ignores the tag and just returns (the caller leaves a quiet NaN in f1). */
+/* MSL nan(): stub that ignores the tag and just returns (the caller leaves a quiet NaN in f1). */
 double mslNan(const char *tagp) {
-    /* MSL nan() placeholder: accepts a NaN tag but does nothing (just returns). */
 }
 
 extern double lbl_80560600, lbl_80560608, lbl_80560610, lbl_80560670;
