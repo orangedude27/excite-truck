@@ -777,7 +777,7 @@ int deleteObjectIfHeapFlagged(int object, int deleteFlag) {
 }
 
 /* Default boolean method for the arena-event master: reports true (1). */
-int defaultArenaEventEnabledFlag(void) { return 1; }
+/* Default arena-event master boolean method: always reports true (1). */ int defaultArenaEventEnabledFlag(void) { return 1; }
 
 /* Null arena-event master ("null_amaster", vtable nullAmasterVtable slot +0x10):
  * no-op virtual method. */
