@@ -1371,7 +1371,7 @@ extern void fn_802C03F0(void *arg0)
 int fn_802C0C98(void *object) { return *(int *)((char *)object + 8); }
 
 /* Getter: returns the float field at offset 0x14 of the given object. */
-float getFloatField14(void *object) { return *(float *)((char *)object + 0x14); }
+/* Returns the float field at offset 0x14 of the given object. */ float getFloatField14(void *object) { return *(float *)((char *)object + 0x14); }
 
 int fn_802C0CA8(void) {
 #define ALWAYS_AVAILABLE 1
