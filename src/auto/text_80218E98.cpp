@@ -10404,7 +10404,7 @@ extern "C" f32 zeroScalar;
                 self);
 }
 extern "C" s32 widgetField264Ptr(s32);
-extern "C" s32 widgetField264Ptr(s32 widget) {
+/* Return the address of the field at offset 0x264 within a UI widget (widget + 0x264). */ extern "C" s32 widgetField264Ptr(s32 widget) {
     /* Field-offset helper: return a pointer to a UI widget's field at +0x264. */
     return widget + 0x264;
 }
