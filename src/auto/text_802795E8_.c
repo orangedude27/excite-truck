@@ -425,8 +425,7 @@ void CarStateCopyIn(unsigned char *entry, unsigned char *buffer) {
     entry[0x2B4] = buffer[0x2B0];
     entry[0x2B5] = buffer[0x2B1];
 }
-/* Tail-call wrapper: forwards its buffer pointer (left in r3) to initCarStateEntryFields,
-   which clears and initializes the 0x2B4-byte colour-table blob held at +0x1E44
-   of the parent object. */
-void initEmbeddedCarState(void) { initCarStateEntryFields(); }
+/* Re-initialize an embedded car-state block in place by forwarding it to initCarStateEntryFields
+   (tail call, no frame); used for the state block at +0x1E44 of a vehicle with no separate state. */
+void initEmbeddedCarState(void *state) { initCarStateEntryFields(state); }
 
