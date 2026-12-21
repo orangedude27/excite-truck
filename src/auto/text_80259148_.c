@@ -1502,7 +1502,7 @@ extern f32 lbl_80563B1C;
     *(struct Copy *)dst = *(const struct Copy *)src;
 }
 
-void identityPointerSource(void) {
+/* Bare-return identity hook: its empty body leaves the incoming pointer in r3, so the caller gets its argument (the object's source matrix at +0x84) back for copyNineWords. */ void identityPointerSource(void) {
     /* Empty callback: does no work and leaves its incoming pointer in r3, so when called
      * as (void* (*)(void*)) it effectively returns the argument unchanged (identity source for a copy). */
 }
