@@ -253,7 +253,8 @@ extern "C" void __as__11_GXColorS10FRC11_GXColorS10(GXColorS10 *dst, const GXCol
 }
 
 /* Out-of-line TevSwapMode::operator= (byte copy of the single swap field). */
-extern "C" nw4hbm::lyt::TevSwapMode& __as__Q36nw4hbm3lyt11TevSwapModeCRQ36nw4hbm3lyt11TevSwapMode(
+#define tevSwapModeAssign __as__Q36nw4hbm3lyt11TevSwapModeCRQ36nw4hbm3lyt11TevSwapMode
+extern "C" nw4hbm::lyt::TevSwapMode& tevSwapModeAssign(
         nw4hbm::lyt::TevSwapMode* pDst, const nw4hbm::lyt::TevSwapMode& src) {
     *reinterpret_cast<u8*>(pDst) = *reinterpret_cast<const u8*>(&src);
     return *pDst;
