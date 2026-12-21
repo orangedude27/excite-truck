@@ -18,7 +18,7 @@ void fn_802DB2A4(void) {}
 
 /* No-op stub marking the end of a list-building run; slotCount is the number of
    slots finalized via reserveListSlotRunCursor/finishListSlotRun in fn_802CDB5C. */
-void finishListSlotRun(s32 slotCount) {}
+/* No-op: finalizes a started display-list slot run (callbackCount slots) before DrawList_RestoreNormalMode; this build has no end-of-run behavior. */ void finishListSlotRun(s32 callbackCount) {}
 
 /* No-op model-manager hook forwarded by mrModelHookNoopThunk; this build leaves it empty. */
 /* Empty model-manager hook: called from the water surface path (via mrModelHookNoopThunk with a wave period) but performs no action in this build. */ void mrModelHookNoop(void) {}
