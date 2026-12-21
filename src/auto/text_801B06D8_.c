@@ -41,7 +41,7 @@ extern f32 sCurrentGameTime;
 extern f32 sGreenFlagDeadline;
 extern s32 sDeitySlotOrderTable[]; /* order table: up to 8 slot indices, sorted by compareDeitySlotRank (sortDeitySlotsByRank) */
 extern s32 sDeityUpdateQueue[];
-extern void *lbl_8055E694;
+extern void *sMaxStepCount;
 extern f32 sFloatNegativeOne;
 extern void *sSubtaskManager;
 extern u8 sDeityMode;
@@ -864,8 +864,8 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
             }
             count = *(s32 *)(state + 0x14) + 1;
             *(s32 *)(state + 0x14) = count;
-            if (count > *(s32 *)&lbl_8055E694) {
-                *(s32 *)&lbl_8055E694 = count;
+            if (count > *(s32 *)&sMaxStepCount) {
+                *(s32 *)&sMaxStepCount = count;
                 if (count == (s32)sDeitySlotCutoff + 1)
                     lbl_8055E698 = 1;
             }
@@ -1750,7 +1750,7 @@ extern "C" void fn_801B265C(void) {
         sGreenFlagDeadline = temp_f31 + getGreenFlagDelay();
     }
     lbl_8055E698 = 0;
-    lbl_8055E694 = 0;
+    sMaxStepCount = 0;
     sDeadline = lbl_805625BC;
     lbl_8055E69C = 0;
     sDeadlineArmed = 0;
@@ -2128,7 +2128,7 @@ extern f32 sGreenFlagDeadline;
 void* fn_801B307C(void) {
     /* Returns the highest step counter reached so far (a running maximum reset
      * by resetDeityRequestState, used as a progress snapshot). */
-    return lbl_8055E694;
+    return sMaxStepCount;
 }
 
 #pragma cplusplus on
