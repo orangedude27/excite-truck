@@ -3521,9 +3521,9 @@ s32 handleMenuNavigationInput(void *menu, s32 button) {
     return 0;
 }
 
-extern f32 fn_80165238(void);
+extern f32 defaultSubTaskValue(void);
 /* Default virtual: returns 0.0f, held by the original as a .sdata2 float (lbl_80561848). */
-f32 fn_80165238(void) {
+f32 defaultSubTaskValue(void) {
     return 0.0f;
 }
 
