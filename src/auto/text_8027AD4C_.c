@@ -847,10 +847,10 @@ long sumPlayerGroupResourceSizes(long, long, long, long);
     sumPlayerGroupResourceSizes(groupIndex, outSum, outTotal, 0);
 }
 
-void sumPlayerGroupLoadedResourceSizes(long root, long outSum, long outTotal) {
+/* Sums each item's loaded-resource size (clamped) in the player group's two-level list; writes sum/total to outSum/outTotal (either may be null). */ void sumPlayerGroupLoadedResourceSizes(long groupIndex, long outSum, long outTotal) {
     /* As sumPlayerGroupFullResourceSizes, but counting each item only up to the size its loaded resource
      * actually has (sumPlayerGroupResourceSizes's clamp flag), so unloaded parts are not charged. */
-    sumPlayerGroupResourceSizes(root, outSum, outTotal, 1);
+    sumPlayerGroupResourceSizes(groupIndex, outSum, outTotal, 1);
 }
 
 #pragma push
