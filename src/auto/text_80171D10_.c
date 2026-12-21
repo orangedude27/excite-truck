@@ -1513,7 +1513,7 @@ int isCrushRecordFinished(void *state, int index) {
     return *(float *)((char *)crushmaster + 0x1A0) > lbl_80561A44;
 }
 
-int getRegisteredObjectCount(void) {
+/* Returns 8, the entry count of the 8-slot registeredObjects table (getRegisteredObject's bound). */ int getRegisteredObjectCount(void) {
     /* Return the fixed constant 8. */
     return 8;
 }
