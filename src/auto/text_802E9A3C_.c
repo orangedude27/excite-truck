@@ -1397,7 +1397,7 @@ fail:
 }
 
 /* Virtual size() of the file-backed MP3 stream: return its file size (offset +8). */
-long mp3FileStreamSize(Mp3Stream *stream) { return stream->size; }
+/* File-backed MP3 stream's size(): return the VF file's size cached at offset +8. */ long mp3FileStreamSize(Mp3Stream *stream) { return stream->size; }
 
 typedef signed long s32;
 extern long vfSeekFileMasked(long, long);
