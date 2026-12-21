@@ -2870,11 +2870,11 @@ done4:;}
  * matching teardown (ShutdownGameMenuSubsystems).  Both bodies are empty -- the zone system
  * is really built by ZoneMaster_Create -- so this compiles to a bare 'blr'
  * and the call site keeps it in the build. */
-extern "C" void fn_80141454(void) {
+extern "C" void zoneMasterInitStub(void) {
 
 }
 
-/* Zone system's teardown pair to fn_80141454: called with no arguments from the
+/* Zone system's teardown pair to zoneMasterInitStub: called with no arguments from the
  * game/menu shutdown sequence (ShutdownGameMenuSubsystems) right after raceResultsTeardownStub.  The body
  * is empty -- the zone system is really torn down elsewhere -- so this compiles
  * to a bare 'blr'. */
