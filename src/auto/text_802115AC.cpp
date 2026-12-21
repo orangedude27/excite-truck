@@ -2568,7 +2568,7 @@ extern "C" void vfWidgetEmptyVirtualStub0C(void) {
  * hook a body: sMenuTextWidgetVtable, lbl_8033F4B8, lbl_8033F768, derivedWidgetVtable,
  * lbl_8033EBA0, lbl_8033ED44 and lbl_8033EF68 all still point here, so the
  * default is to do nothing. */
-extern "C" void fn_80215424(void *widget) {
+extern "C" void uiWidgetSlot30Stub(void *widget) {
 
 }
 
