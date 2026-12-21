@@ -68,7 +68,7 @@ extern void mat33Mul(void *, void *, void *);
 extern double atan2Thunk(float, float);
 extern int collisionRaycast(void *, void *, void *, void *, void *, void *, int);
 extern int fn_801EA03C(void *, void *);
-extern void fn_80176A24(float);
+extern void setGlobalTimeScale(float);
 extern void fn_8026E22C(void *, void *, void *, float);
 extern double atan(double, double);
 extern double fabs(double);
@@ -264,7 +264,7 @@ int fn_8026A698(void *arg0, int arg1) {
         buildEulerRotationMatrix(mtxCC, angCC);
         mat33Mul(mtx138, mtxCC, mtx138);
     }
-    fn_80176A24(lbl_80563D08);
+    setGlobalTimeScale(lbl_80563D08);
     setGameFlowState(2);
     fv = lbl_80563D20;
     fv2 = lbl_80563D50 * (lbl_80563D54 * *(float *)(e + 0x60));

@@ -711,7 +711,7 @@ void* getGameFlowState(void) {
 #pragma dont_inline reset
 
 /* Sets the global time-scale factor read by getGlobalTimeScale (default 3.0f), used to scale timer deltas. */
-void fn_80176A24(f32 scale) {
+void setGlobalTimeScale(f32 scale) {
     lbl_8055A2F4 = scale;
 }
 
