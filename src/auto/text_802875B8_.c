@@ -193,7 +193,7 @@ s32 safeDeleteObject20(s32 object, s32 deleteFlag) {
 /* Callback wrapper: forward to handleTallyPanelControl with the pointer backed up to its enclosing structure (userData - 4). */ void tallyPanelControlThunk(int panelPtr) { handleTallyPanelControl(panelPtr - 4); }
 
 /* Callback wrapper: forward to updateEbiEntryPanel with the pointer backed up to its enclosing structure (userData - 4). */
-void updateEbiEntryPanelThunk(int userData) { updateEbiEntryPanel(userData - 4); }
+/* Callback thunk: call updateEbiEntryPanel on the enclosing panel (userData points 4 bytes into it). */ void updateEbiEntryPanelThunk(int panelPtr) { updateEbiEntryPanel(panelPtr - 4); }
 
 /* Callback wrapper: forward to startScoreUpTally with the pointer backed up to its enclosing structure (userData - 4). */
 /* Callback wrapper: forward to startScoreUpTally with the pointer backed up to its enclosing structure (userData - 4). */ void startScoreUpTallyThunk(int panelPtr) { startScoreUpTally(panelPtr - 4); }
