@@ -378,7 +378,7 @@ void endRaceEntry(void *sceneData) {
 
 /* Returns the current frame's delta time in seconds (fw::Frame::getFrameTime / getDeltaTime),
    held in sDeltaTimeSeconds and refreshed each frame by updateFrameData. */
-float readFrameTime(void) { extern float sDeltaTimeSeconds; return sDeltaTimeSeconds; }
+/* Return the current frame's delta time in seconds (sDeltaTimeSeconds, refreshed by updateFrameData). */ float readFrameTime(void) { extern float sDeltaTimeSeconds; return sDeltaTimeSeconds; }
 
 /* Constant getter in the frame/player code: always returns -1 (the "none" sentinel). */
 long fn_801E7E2C(void) {
