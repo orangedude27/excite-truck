@@ -3,7 +3,7 @@
 
 extern char sStaticDtorRecord55F838[4];
 extern void fn_8000D838(void *queue);
-void registerStaticDtorRecord55F838(void) {
+/* .ctors entry: pushes this unit's zero-at-boot record sStaticDtorRecord55F838 onto the gStaticDtorListHead chain via fn_8000D838. */ void registerStaticDtorRecord55F838(void) {
 #define gStaticObject sStaticDtorRecord55F838
     /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
     fn_8000D838(gStaticObject);
