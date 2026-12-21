@@ -1877,7 +1877,7 @@ vel[5] = (c < d) ? c : d;
 #pragma cplusplus off
 #pragma pop
 
-// Default callback / stub: always reports failure (0).
+/* Default callback stub: always reports failure (0). */
 int alwaysFailStub(void) { return 0; }
 
 #pragma push
