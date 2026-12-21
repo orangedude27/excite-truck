@@ -740,11 +740,8 @@ s32 noopSuccessStub(void) {
     }
 }
 #pragma cplusplus reset
-void noopHudTimerCallback(void) {
-    /* No-op stub in the HUD/race-timer callback cluster (beside checkCountdownTimerTrigger);
-     * a reserved callback slot with no work to do in this build. */
-    return;
-}
+// No-op stub in the HUD/race-timer callback cluster (beside checkCountdownTimerTrigger).
+void noopHudTimerCallback(void) { return; }
 
 /* checkCountdownTimerTrigger: when the current track/timer state is idle (forwardTimerStateToArenaMaster returns 0
  * for state[+0x1C]) and the counters at +0x18 and +0x14 are equal, trigger the
