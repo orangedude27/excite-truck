@@ -210,7 +210,7 @@ extern "C" void debugReportLoadedResource(void *, const char *);
 extern "C" s32 computeCRC32(void *, s32);
 /* Debug hook that reports a loaded resource (its data pointer and a label);
  * the release build compiles it away, leaving an empty body. */
-extern "C" void debugReportLoadedResource(void *data, const char *label) {
+/* Debug hook reporting a loaded resource (data pointer + label); empty in release builds. */ extern "C" void debugReportLoadedResource(void *data, const char *label) {
 
 }
 
