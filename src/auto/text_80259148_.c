@@ -1341,7 +1341,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
 }
 
 /* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */
-void vec3DotProduct(void) { PSVECDotProduct(); }
+/* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */ void vec3DotProduct(void) { PSVECDotProduct(); }
 
 #pragma scheduling invalid_target
 void approachVector3(void *unused, float *out, float *a, float *b, float t)
