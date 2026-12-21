@@ -2409,9 +2409,10 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern "C" s32 fn_80214FE0(s32, s32, s32, s32);
-extern "C" void showConfirmBox(s32 headingMsg, s32 bodyMsg, s32 param, s32 unused) {
-    /* Tail-call the message-box display helper with its mode flag fixed to 1 (ignores the 4th argument). */
-    fn_80214FE0(headingMsg, bodyMsg, param, 1);
+/* Show a Yes/No confirm box: hand the title and body message ids and a context
+ * value to the message-box builder with its dialog flag fixed to 1. */
+extern "C" void showConfirmBox(s32 titleMsg, s32 bodyMsg, s32 context) {
+    fn_80214FE0(titleMsg, bodyMsg, context, 1);
 }
 
 /* Confirmation message box: shows heading/body message ids and returns the user's choice flag. */ extern "C" void showConfirmDialog(s32 headingMsg, s32 bodyMsg, s32 flag) {
