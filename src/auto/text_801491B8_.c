@@ -2407,7 +2407,7 @@ extern s32 sPuddleTag;
 }
 #pragma cplusplus reset
 /* Trivial stub callback in the bonus-entry group; always returns 0 (false). */
-s32 bonusStubReturnZero(void) { return 0; }
+/* Trivial stub callback in the bonus-entry group; always returns 0 (false). */ s32 bonusStubReturnZero(void) { return 0; }
 
 #pragma processor 750
 /* Allocate a 'puddle' entry at pos with the given radius (inactive flag 0) and append it to the betamaster manager's puddle list. */ void createPuddleEntry(void *pos, f32 radius) {
