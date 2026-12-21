@@ -4,11 +4,11 @@
 #include <types.h>
 
 extern void fn_8000D838(void *);
-extern void *lbl_8055E150;
+extern void *sDtorRecord8055E150;
 
-/* Static constructor: register a static-destructor record for the object at lbl_8055E150. */
+/* Static constructor: register a static-destructor record for the object at sDtorRecord8055E150. */
 void fn_8013A658(void) {
-    fn_8000D838(&lbl_8055E150);
+    fn_8000D838(&sDtorRecord8055E150);
 }
 
 #pragma section ".ctors$00"
