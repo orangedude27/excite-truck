@@ -99,7 +99,7 @@ extern char lbl_80346338[];      /* credits string table, see above */
 extern int lbl_8055C450;         /* char *creditsMovieName -> "credits.bik" */
 extern unsigned char creditsSkipFlag; /* set while the credits may be skipped (read by creditsAdvanceRequested) */
 
-extern int fn_8020A69C(void);
+extern int getActiveSongId(void);
 extern void musicRequestSong(int);
 extern void requestCreditsFadeOut(void);
 extern void *getQuietValueFile(void *);
@@ -141,7 +141,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     register int fadeOutOrIndex asm("r26") = fadeOut; /* the .val walk index takes over below */
     register int doFadeIn asm("r25") = fadeIn;
     creditsSkipFlag = skip;
-    prevSong = fn_8020A69C();
+    prevSong = getActiveSongId();
     musicRequestSong(1);
     if (fadeOutOrIndex != 0) {
         requestCreditsFadeOut();

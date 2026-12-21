@@ -21,7 +21,7 @@ void stopMusic(void) {
 
 extern void *lbl_8055EDE0;
 /* Return lbl_8055EDE0, the index of the currently active music track (compared against the requested track gRequestedSongIdx). */
-void* fn_8020A69C(void) {
+void* getActiveSongId(void) {
     return lbl_8055EDE0;
 }
 
