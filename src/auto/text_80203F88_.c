@@ -24,7 +24,7 @@ extern void fn_80128668(void*);
 float getWorldScaleFactor(void) { return sWorldScale; }
 
 /* No-op virtual-method stub in this unit's run of empty defaults: called during the world/object reset sequence but does nothing. */
-void fn_80203FE8(void) {
+void noopTerrainWorldEndHook(void) {
 
 }
 
@@ -317,7 +317,7 @@ void fn_80204004(void) {
 }
 
 /* Terrain-system hook that does nothing in this build.  It belongs to the run of
- * empty terrain defaults in this unit -- fn_80203FE8 (called from the world
+ * empty terrain defaults in this unit -- noopTerrainWorldEndHook (called from the world
  * teardown sequence), noopTerrainResetHook (end of world setup) and endStageDistanceAnimHook (end of
  * the per-frame animation pass) -- next to the screen-ray ground probe
  * fn_80204054 and its "TERRAIN SYSTEM IS LYING: no terrain is really at %.2f,

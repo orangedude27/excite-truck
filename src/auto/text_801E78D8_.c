@@ -217,7 +217,7 @@ void beginRaceScene(long sceneData) {
         virtual void finalizeObject(long); /* first virtual method, vtable+8 */
     };
     extern void HomeMenu_setMode(long);
-    extern void fn_80203FE8(void);
+    extern void noopTerrainWorldEndHook(void);
     extern void shutdownModPool(void);
     extern void clearSplitScreenViewRegions(void);
     extern void PostProgressMessage(const char *, long, long, float);
@@ -271,7 +271,7 @@ void beginRaceScene(long sceneData) {
 
     HomeMenu_setMode(0);
     resetSoundGroupCount();
-    fn_80203FE8();
+    noopTerrainWorldEndHook();
     shutdownModPool();
     clearSplitScreenViewRegions();
     PostProgressMessage(strings + MSG_WORLD_END, 1, 1, WORLD_END_TARGET);
