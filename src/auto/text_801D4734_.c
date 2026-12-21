@@ -553,7 +553,7 @@ loop_test:
 #pragma pop
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default hook in this unit. */
-void noopActionSequenceDefaultHook(void) {
+/* Do-nothing default hook in the action-sequence unit; no callers in this build. */ void noopActionSequenceDefaultHook(void) {
 }
 
 #pragma push
