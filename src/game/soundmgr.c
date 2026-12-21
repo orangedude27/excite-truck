@@ -746,7 +746,7 @@ extern "C" void fn_802085E8(void) {
 #pragma force_active reset
 /* Trampoline for the sound-play helper: tail-calls SoundMgr_playSound (which plays a
  * sound on the manager's device) with no adaptation. */
-extern "C" void SoundMgr_playSoundStub2(void) {
+/* Trampoline used by initSoundObject: tail-calls SoundMgr_playSound with no adaptation. */ extern "C" void SoundMgr_playSoundStub2(void) {
 	((void (*)(void))SoundMgr_playSound)();
 }
 
