@@ -401,7 +401,7 @@ extern "C" s32 fn_800B72E4(void);
 extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void initVfFileSystemThunk(void);
-extern "C" void fn_800B78EC(void);
+extern "C" void vfInitSuccessHook(void);
 extern "C" void getCurrentTaskIdThunk(void);
 extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void fn_800CF27C(void);
@@ -2809,7 +2809,7 @@ extern "C" void vfFindNextFileHandler(OSAlarm *alarm, OSContext *ctx) {
        on success run the completion hook, then normalize the status to a mask. */
     s32 status = ((s32 (*)(void))initVfFileSystemThunk)();
     if (status == 0) {
-        fn_800B78EC();
+        vfInitSuccessHook();
     }
     return vfStatusToMask(status);
 }
@@ -2903,7 +2903,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void) {
 
 /* No-op success hook: called by the VFiP init wrapper (initVfiP) after
  * DSP-table setup succeeds, but nothing needs doing here. */
-void fn_800B78EC(void) {
+void vfInitSuccessHook(void) {
 
 }
 

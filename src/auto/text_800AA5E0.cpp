@@ -400,7 +400,7 @@ extern "C" s32 fn_800B72E4(void);
 extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void initVfFileSystemThunk(void);
-extern "C" void fn_800B78EC(void);
+extern "C" void vfInitSuccessHook(void);
 extern "C" void getCurrentTaskIdThunk(void);
 extern "C" s32 getCurrentTaskId(s32 *);
 extern "C" void fn_800CF27C(void);
@@ -3737,7 +3737,7 @@ extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" FN786C_RET vfWriteComplete(void *file);
 
 
-extern void fn_800B78EC(void);
+extern void vfInitSuccessHook(void);
 
 
 extern void getCurrentTaskIdThunk(void);
