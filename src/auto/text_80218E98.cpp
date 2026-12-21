@@ -869,7 +869,7 @@ extern "C" void callWidgetWithOffset(void *widget, s32 dx, s32 dy) {
 }
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default hook used by the widget/layout code. */
-extern "C" void widgetPreDrawHook(void) {
+/* Intentional no-op: do-nothing default pre-draw hook in the widget/layout code. */ extern "C" void widgetPreDrawHook(void) {
 
 }
 
