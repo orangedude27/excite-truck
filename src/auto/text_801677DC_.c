@@ -28,7 +28,7 @@ extern void fn_80128668(void *); /* free(): release an allocation back to the he
 /* No-op teardown hook of the betamaster manager, called by destroyBetaMaster; create-side counterpart is noopBetamasterSetupHook. */ void betamasterNoopTeardown(void) {}
 
 /* Empty stub. */
-void fn_8016783C(void) {}
+void noopBetamasterResetHook(void) {}
 
 /* Empty stub. */
 void fn_80167840(void) {}

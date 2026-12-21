@@ -2835,7 +2835,7 @@ void *destroyTextEntryPool(void *object, int deleteFlag) {
 }
 
       extern void fn_80128668();
-extern void fn_8016783C(void *arg0);
+extern void noopBetamasterResetHook(void *arg0);
 extern void disablePickupGroup(s32 arg0);
 extern void updatePickups(void);
 extern void deactivateAllModelEntries(void);
@@ -3292,7 +3292,7 @@ s32 deleteTextEntryRecord(s32, s32);
     struct BetaMaster *master = (struct BetaMaster *)object;
     struct Sound *preraceSfx;
 
-    fn_8016783C(object);
+    noopBetamasterResetHook(object);
     if (master->coinEnabled != 0) {
         memset(master->coinRecords, 0, sizeof(master->coinRecords));
         disablePickupGroup(1);
