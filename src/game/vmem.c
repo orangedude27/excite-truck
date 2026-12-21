@@ -136,7 +136,7 @@ void fn_802E4D6C(void) {
 void fn_802E4D70(void) {
 }
 
-int VirtualMemory_returnsTrue(void) {
+/* VirtualMemory vmethod (vtable slot 0x1C): a boolean query that always answers yes (true); no object state is consulted. */ int VirtualMemory_returnsTrue(void) {
     /* VirtualMemory vmethod (vtable slot 0x1C): a boolean query that always answers yes (true). */
     return 1;
 }
