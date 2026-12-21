@@ -943,7 +943,7 @@ extern double __fabs(double);
 extern f32 lbl_8055EBA4;
 extern f32 getEBScaleFactor(void);
 #define gEBDefaultValue lbl_8055EBA4
-f32 getEBScaleFactor(void) {
+/* Returns the EB ("Simple Model") scale parameter (default 0.5, overridable from the loaded resource archive). */ f32 getEBScaleFactor(void) {
     return gEBDefaultValue;
 }
 #undef gEBDefaultValue
