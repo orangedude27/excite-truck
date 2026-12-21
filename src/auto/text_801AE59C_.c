@@ -9,7 +9,7 @@ s32 zeroResultHook(void) {
 }
 
 /* No-op stub: does nothing and leaves its s32 return value unset. */
-s32 unsetResultHook(void) {
+/* Empty default-hook stub (blr only): leaves its s32 return value unset, unlike sibling zeroResultHook which reports zero. */ s32 unsetResultHook(void) {
 }
 
 /* No-op stub: empty default handler with nothing to do. */
