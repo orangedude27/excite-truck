@@ -2143,9 +2143,9 @@ void postObstacleEventForVehicle(void *obstacle, float *vecA, float *vecB, int e
 }
 
 #pragma peephole on
-/* Return this object's active-flag byte at offset 0x220. */
-unsigned char isObstacleActive(void *object) {
-    return ((unsigned char *)object)[0x220];
+/* Obstacle active flag at +0x220: set by activateObstacle, cleared by clearObstacleActiveFlag. */
+unsigned char isObstacleActive(void *obstacle) {
+    return ((unsigned char *)obstacle)[0x220];
 }
 
 /* Default callback stub: reports a zero result (nothing to return). */
