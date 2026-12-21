@@ -24,7 +24,7 @@ extern void appendShortToList(void *, short);
 extern void resetPointListAndAppend(void *, short);
 extern unsigned short appendPointToGlobalState(int);
 extern void getTerrainGridCellPosition(void *, int, int, int);
-extern void fn_802B0114(void);
+extern void noopVec3ArrayInit(void);
 extern s32 mapPieceLayerIndex(void *);
 extern s32 mapPieceItemFlag(void *);
 extern s32 getTerrainGridCellCount(void *);
@@ -907,11 +907,11 @@ block_22:
                             var_r27 = getSkagbagCellItem(&sp10, temp_r4_6, temp_r14_3, (s16) (temp_r30 * 2), mapPieceLayerIndex(sp140));
                         }
                         temp_f21 = remapRange(lbl_80564B38, lbl_80564BA0, lbl_80564B38, lbl_80564B80, *(f32 *)((u8 *)(temp_r26) + (8)));
-                        fn_802B0114();
-                        fn_802B0114();
-                        fn_802B0114();
-                        fn_802B0114();
-                        fn_802B0114();
+                        noopVec3ArrayInit();
+                        noopVec3ArrayInit();
+                        noopVec3ArrayInit();
+                        noopVec3ArrayInit();
+                        noopVec3ArrayInit();
                         temp_r14_4 = (s32) &sp120 & ((s32) (-var_r27 | var_r27) >> 0x1F);
                         noopVec3ElementInit(&sp68);
                         getTerrainGridCellPosition(&sp68, 0, (int)*(s16 *)((u8 *)(temp_r3_5) + 4), (int)*(s16 *)((u8 *)(temp_r26) + 2));
@@ -1339,7 +1339,7 @@ void getTerrainGridCellPosition(void *out, int normalOut, int gridX, int gridZ) 
 #pragma pop
 /* No-op hook: callers pass the address of a Vec-like slot to be initialized
  * (five 12-byte slots at the call site), but this build leaves them untouched. */
-void fn_802B0114(void) {
+void noopVec3ArrayInit(void) {
 }
 
 /* Return the 3-bit field at bits 6-8 of the packed flags word at +8 of a map
