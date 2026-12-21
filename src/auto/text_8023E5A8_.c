@@ -843,7 +843,7 @@ void timedActionNoOpCallback(void) {
 }
 
 /* Intentionally empty no-op callback; occupies a UI menu entry's function-pointer slot when no action is needed. */
-void noopMenuActionCallback(void) {}
+/* No-op callback in a UI menu entry's function-pointer slot; does nothing. */ void noopMenuActionCallback(void) {}
 
 #pragma cplusplus on
 extern "C" int updateTimedAction(void) {
