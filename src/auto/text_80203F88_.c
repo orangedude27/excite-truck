@@ -86,7 +86,7 @@ void noopStageObjectLoadHook(void *typeDef, void *params) {
  * stage context it was given.  shutdownTerrainSolids is the matching (also empty) hook of
  * the teardown path shutdownStaticGobSubsystem, so this is where the terrain solids of a stage
  * would be built if this build did anything with them. */
-void stageSolBuildHookNoop(void *stageContext) {
+/* Empty stage-init hook of the StaticGOB/SolBuilder subsystem (initStaticGobSubsystem). */ void stageSolBuildHookNoop(void *stageContext) {
 
 }
 
