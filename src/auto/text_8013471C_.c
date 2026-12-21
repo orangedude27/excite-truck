@@ -111,7 +111,7 @@ extern void initAiCatchupHook(void);
 extern void fn_8013BAE4(s32);
 extern void fn_801663C8(s32, void*, void*);
 extern void aiCarSetupNoopHook(void);
-extern void fn_8015F554(void);
+extern void aiCarSetupNoopHookSecond(void);
 extern void initGradeSchedule(void);
 #pragma push
 #pragma processor 750
@@ -182,7 +182,7 @@ void fn_8013477C(void *arg0) {
     }
 #pragma scheduling on
     aiCarSetupNoopHook();
-    fn_8015F554();
+    aiCarSetupNoopHookSecond();
     initGradeSchedule();
 }
 #pragma pop

@@ -548,7 +548,7 @@ void fn_8015F3FC(void *arg0)
   }
 }
 #pragma pop
-void fn_8015F554(void) {
+void aiCarSetupNoopHookSecond(void) {
     /* Reserved no-op hook called during AI car setup (fn_8013477C), after aiCarSetupNoopHook and before initGradeSchedule. */
 }
 
