@@ -9893,7 +9893,7 @@ void clearModeExitRequest(void) {
 }
 #pragma dont_inline reset
 
-void PumpSystemTasks(void *alarm) {
+/* Alarm thunk: forward the alarm to pumpSystemTasksImpl. */ void PumpSystemTasks(void *alarm) {
     /* Tail-call thunk: forward the alarm to the periodic callback that drains home-button work and dispatches background tasks. */
     pumpSystemTasksImpl(alarm);
 }
