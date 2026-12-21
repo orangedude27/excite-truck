@@ -114,7 +114,7 @@ void nullStrmBankUnloadBankNoop(void) {
 }
 
 /* Null manager's unloadBankEx slot (+0x14): nothing to unload. */
-void nullStrmBankUnloadEx(void) {
+/* Null StrmBank manager's unloadBankEx vtable slot (+0x14): nothing to unload. */ void nullStrmBankUnloadEx(void) {
 }
 
 /* Null manager's method18 slot (+0x18): do nothing. */
