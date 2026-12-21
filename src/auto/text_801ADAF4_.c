@@ -123,7 +123,7 @@ void postObstacleHitEventThunk(void *subObject) {
 
 extern void setObstacleActive(void **);
 /* Forwards to setObstacleActive with the owning object, recovered from a sub-object pointer by subtracting 0x23C (default-event dispatch / clear active flag). */
-void fn_801ADB0C(void *subObject) {
+void setObstacleActiveThunk(void *subObject) {
     setObstacleActive((void **)((u8 *)subObject - 0x23C));
 }
 
