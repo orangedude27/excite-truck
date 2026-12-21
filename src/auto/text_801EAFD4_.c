@@ -24,7 +24,7 @@ extern s32 *gEBSceneContext;
 extern s32 gParamModelHandle;
 extern s32 gSoundModelHandle;
 extern f32 gEBDefaultScale;
-extern f32 lbl_80562E6C;
+extern f32 sEBDefaultScale;
 extern void *getResourceData(s32, u32 *, void *, void *, u8 *);
 extern s32 isResourceRegistered(void *);
 extern s32 findMRJTItemValue(void *, f32 **);
@@ -623,7 +623,7 @@ no_resource:
     initWorldGridWaterFallback();
 
 common:
-    gEBDefaultValue = lbl_80562E6C;
+    gEBDefaultValue = sEBDefaultScale;
     archivePath = strings + 0x194;
     if (isResourceRegistered(archivePath) != 0) {
         handle = mrModelCreateFromPath(archivePath, 0, 0);
