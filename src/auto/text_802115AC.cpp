@@ -2766,9 +2766,9 @@ typedef struct CanvasHandleObj {
     void *vtable;
     s32 canvas;
 } CanvasHandleObj;
-extern "C" s32 getCanvasHandleFrameCount(void *arg0) {
+/* Returns the frame count of the canvas/stamp handle held at +4 of the object, the modulo used when cycling frames. */ extern "C" s32 getCanvasHandleFrameCount(void *obj) {
     /* Return the tile/cell count of the canvas handle held in this object's owned handle (+4). */
-    return stampGetFrameCount(((CanvasHandleObj *)arg0)->canvas);
+    return stampGetFrameCount(((CanvasHandleObj *)obj)->canvas);
 }
 
   void fn_802C2FC4(int);
