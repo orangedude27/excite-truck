@@ -708,7 +708,7 @@ extern float terrainWeightsAlt[];
 }
 
 /* Empty stub / no-op placeholder. */
-void noopStub801DCEF0(void) {
+/* Empty no-op placeholder; fn_80202718 calls it when the car-record field is set, and it does nothing. */ void noopStub801DCEF0(void) {
 
 }
 
