@@ -39,6 +39,6 @@ s32 readCountAndBestFlag(s32 arg0, s32 arg1, s8 *arg2) {
  * readCountAndBestFlag stores 1 and clears it as soon as one of the eight exceeds the
  * entry.  drawCountsHud prints groups 0 and 1 for the record id at race-state
  * +0x24 as the HUD's two "%d" strings. */
-s32 queryGroupCount(void *entry, s32 group, s8 *flag) {
+/* Entry-point wrapper for readCountAndBestFlag: the count for one group entry, with the best-of-group flag written through `flag` when non-NULL. */ s32 queryGroupCount(void *entry, s32 group, s8 *flag) {
     return readCountAndBestFlag((s32)entry, group, flag);
 }
