@@ -955,7 +955,7 @@ void *destroyArchiveList(void *object, int shouldDelete) {
 
 extern void *initSoundSearchResult(void *, const char *, void *);
 extern void selectSoundMatchById(void *, s32);
-extern s32 fn_8024B874(s32);
+extern s32 configField64Offset(s32);
 extern s32 getMatchEntryString(void *, s32);
 extern s32 getSoundMatchValue(void *, s32);
 extern s32 getSoundArchivePtr(s32);
@@ -1069,7 +1069,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     config.words[106] = (s32)label;
     config.words[109] = zero;
     config.words[110] = zero;
-    config.words[113] = fn_8024B874((s32)work);
+    config.words[113] = configField64Offset((s32)work);
     config.words[112] = three;
     config.words[111] = (s32)(name + 0xBC);
     config.words[115] = zero;
@@ -1555,7 +1555,7 @@ done:
 }
 
 /* Return the address of the embedded field at offset 0x64 of base. */
-s32 fn_8024B874(s32 base) { return base + 0x64; }
+s32 configField64Offset(s32 base) { return base + 0x64; }
 
 /* gEmptyString: shared zero buffer in .sdata, used as an empty C string fallback. */
 #define gEmptyString lbl_8055BFD8
