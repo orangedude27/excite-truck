@@ -474,7 +474,7 @@ f32 getAiBaseDistance(void) {
 #pragma dont_inline on
 /* Fixed AI list length used by getAiListLength's non-flag path: just the list's
  * own layout share (LAYOUT_BASE = 4.0f). Kept non-inlined for the direct call. */
-f32 getBaseAiListLength(void) {
+/* Returns the fixed base AI list length (4.0f) used by getAiListLength. */ f32 getBaseAiListLength(void) {
     return LAYOUT_BASE;
 }
 #pragma dont_inline reset
