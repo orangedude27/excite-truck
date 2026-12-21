@@ -84,6 +84,9 @@ extern "C" void *fn_8020DE74(void *arg0);
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
 #pragma optimize_for_size on
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void *fn_8020DE74(void *arg0) {
     char name[0x20];
     register const char *labels __asm("r31") = lbl_8033C7A0;
@@ -102,15 +105,17 @@ void *fn_8020DE74(void *arg0) {
 
     obj = (CarSound *)operatorNew(0x74, (const char *)&lbl_8055B648);
     if (obj != 0) {
+    u8 *temp;
+    temp = (u8 *)arg0 + 0x118;
     obj->vtable = lbl_8033C8C4;
     obj->owner = arg0;
-    left = (u8 *)arg0 + 0x118;
+    left = temp;
     right = (u8 *)arg0 + 0x60;
     group = *(void **)((u8 *)arg0 + 0x1ec);
     is_race = *(u32 *)((u8 *)arg0 + 0x10) == 0x50434152;
 
     if (is_race != 0) {
-        obj->waterBounce = createSound3D(lbl_8033C7A0, 5, left, right);
+        obj->waterBounce = createSound3D(labels, 5, left, right);
         obj->airtime = createSound3D(labels + 0x10, 8, left, right);
     } else {
         obj->waterBounce = 0;
