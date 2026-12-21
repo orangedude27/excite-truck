@@ -838,7 +838,7 @@ int fn_8023F694(void) {
     return (runDescriptorUiFlow(args, -999, -999, 1) + 2) == 0;
 }
 
-void timedActionNoOpCallback(void) {
+/* Empty menu-entry callback in startTimedAction's item descriptor; no action needed. */ void timedActionNoOpCallback(void) {
     /* Intentionally empty no-op callback; occupies a UI menu entry's function-pointer slot when no action is needed. */
 }
 
