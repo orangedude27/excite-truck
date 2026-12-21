@@ -301,7 +301,7 @@ extern void fn_8017B81C(void);
 extern void applySpinImpulse(void *, void *);
 extern s32 probeGroundSurface(void *, void *);
 extern f32 lbl_80562578, lbl_80562588, lbl_80562598, lbl_8056259C;
-extern f32 lbl_805625A0, lbl_805625A4, lbl_805625A8, lbl_805625AC;
+extern f32 lbl_805625A0, sMinSpinSpeed, lbl_805625A8, lbl_805625AC;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -344,7 +344,7 @@ extern f32 lbl_805625A0, lbl_805625A4, lbl_805625A8, lbl_805625AC;
     *((f32 *) (self + 0x120)) *= 0.9996674f;
     angularSpeed = PSVECMag(self + 0x124);
     noGround = 1;
-    if (angularSpeed > lbl_805625A4)
+    if (angularSpeed > sMinSpinSpeed)
     {
       value = *((f32 *) (self + 0x40));
       upAxis[0] = lbl_80562578;
