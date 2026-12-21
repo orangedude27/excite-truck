@@ -709,7 +709,7 @@ void *VoiceMixerDevice_GetName(void) {
 }
 
 extern void spuVoiceDeviceNoopSlot40(void); /* SPU voice layer, slot +0x40 of the device: empty here */
-extern void fn_802E5828(void); /* SPU voice layer, slot +0x44 of the device: empty here */
+extern void voiceBackendNoopSlot44(void); /* SPU voice layer, slot +0x44 of the device: empty here */
 
 /* "Voice Mixer" device method, slot +0x40 of the voice backend's device vtable
  * (gVoiceMixerVtable, installed by the constructor VoiceMixerDevice_Init): forwards the call to
@@ -726,8 +726,8 @@ extern void fn_802E5828(void); /* SPU voice layer, slot +0x44 of the device: emp
  * voice layer's routine at 0x802E5828 and dropping the device pointer.  That
  * routine is empty in this build too, and the "Null Mixer" device answers the
  * slot with an empty function of its own (nullMixerDeviceNoopSlot44). */
-/* Voice Mixer device vtable slot +0x44: forwards to the SPU voice-layer routine fn_802E5828, empty in this build, so it does nothing. */ void voiceMixerDeviceNoopSlot44(void) {
-    fn_802E5828();
+/* Voice Mixer device vtable slot +0x44: forwards to the SPU voice-layer routine voiceBackendNoopSlot44, empty in this build, so it does nothing. */ void voiceMixerDeviceNoopSlot44(void) {
+    voiceBackendNoopSlot44();
 }
 
 #pragma push
