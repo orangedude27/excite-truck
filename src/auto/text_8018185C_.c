@@ -1550,7 +1550,7 @@ void fn_80183E7C(void *arg0) {
     }
 }
 // Default callback / stub: always reports failure (0).
-int alwaysFalseIntStub(void) { return 0; }
+/* Default callback stub that always returns 0; sits next to the wave-animation wrapper fn_80186DE4 in the vehicle unit. */ int alwaysFalseIntStub(void) { return 0; }
 
 /* Tail-call wrapper that forwards to applyWaveAnimationOffsets. */
 void fn_80186DE4(void) {
