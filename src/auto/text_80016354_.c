@@ -846,7 +846,7 @@ extern char lbl_802FD040[];
     }
 }
 #pragma pop
-extern unsigned char lbl_802FD07C[];
+extern unsigned char sPlayerNameFormat[];
 extern void *memset(void *, int, unsigned int);
 #pragma processor 750
 void initDriverRecord(int arg0)
@@ -860,7 +860,7 @@ void initDriverRecord(int arg0)
   short offset8;
   memset(entry, 0, 0x5C);
   *((int *) (entry + 4)) = -1000;
-  ((void (*)(char *, int, const char *, ...)) boundedSprintf)((char *) (entry + 8), 0x40, (const char *) lbl_802FD07C, index + 1);
+  ((void (*)(char *, int, const char *, ...)) boundedSprintf)((char *) (entry + 8), 0x40, (const char *) sPlayerNameFormat, index + 1);
   offset68 = index * 0x68;
   *((int *) (entry + 0x48)) = 1000;
   offset8 = index * 8;
