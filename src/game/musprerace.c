@@ -472,7 +472,7 @@ void fn_8020C900(s8 audioActive) {
 #undef gAudioActive
 }
 
-void setMusicMixerVolume(f32 musicVolume) {
+/* Store the music master volume and reapply it to the active sound objects. */ void setMusicMixerVolume(f32 musicVolume) {
     /* Set the music mixer's master volume (lbl_8055EE48) and reapply it to the sound objects. */
     lbl_8055EE48 = musicVolume;
     fn_8020C140();
