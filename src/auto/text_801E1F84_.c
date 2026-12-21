@@ -5,7 +5,7 @@ extern char lbl_8055EA18[4];
 extern void fn_8000D838(void *queue);
 void registerStaticDtorRecord55EA18(void) {
 #define gStaticObject lbl_8055EA18
-    /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
+    /* .ctors static initializer: push this unit's tagged global at 0x55EA18 onto the static-destructor list. */
     fn_8000D838(gStaticObject);
 #undef gStaticObject
 }
