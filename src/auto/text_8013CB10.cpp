@@ -4769,7 +4769,10 @@ extern "C" void fn_80144358(void) {
 extern "C" u32 alwaysTrueZoneStub(void) { return 1; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
-extern "C" s32 zoneStubZeroCallback(void) { return 0; }
+extern "C" s32 zoneStubZeroCallback(void) {
+    /* Trivial zone-system vtable callback stub; always returns 0 (false). */
+    return 0;
+}
 
 extern "C" s32 isArenaEventActiveForObject(TObj20 *object, s32 context) {
     /* True when the arena-event master is running and the object's v20 check (context) reports 0. */
