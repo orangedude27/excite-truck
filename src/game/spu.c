@@ -1385,7 +1385,7 @@ void flagSpuReset(void) {
 #pragma scheduling on
 /* No-op sound-system teardown hook: called from the SPU shutdown (Spu_Shutdown)
  * and VoiceSoundMixer::End (endVoiceMixer); this build leaves it empty. */
-void voiceSndTeardownHook(void) {
+/* No-op sound-system teardown hook: called from Spu_Shutdown and VoiceSoundMixer::End (endVoiceMixer); empty in this build. */ void voiceSndTeardownHook(void) {
 }
 
 /* Clear a scratch text buffer to an empty string before a sound name is formatted into it
