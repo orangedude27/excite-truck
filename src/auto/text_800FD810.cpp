@@ -2221,7 +2221,7 @@ extern "C" float getStrmPlayerField454(void *player) { return *(float *)((char *
 extern "C" float getStrmPlayerSurroundPan2(void *player) { return *(float *)((char *)player + 0x44C); }
 
 /* Return this sound player's float field at +0x448 (paired with setter fn_800FD890). */
-extern "C" float getStrmPlayerPan2(void *player) { return *(float *)((char *)player + 0x448); }
+/* StrmPlayer vtable getter GetPan2 (slot 0x54): returns mExtPan2 (+0x448). */ extern "C" float getStrmPlayerPan2(void *player) { return *(float *)((char *)player + 0x448); }
 
 /* Return this sound player's float field at +0x444 (paired with setter fn_800FD898). */
 extern "C" float getStrmPlayerField444(void *player) { return *(float *)((char *)player + 0x444); }
