@@ -172,7 +172,7 @@ void buildLeagueTables(void) {
 }
 
 /* RealName: getBaseEntryCount. Forwards to getRecordEntryCount (the base-table entry count, gBaseEntryCount), whose return value passes through this tail call; callers use it as the player/record count. */
-void getPlayerEntryCount(void) {
+/* Player/record count: tail-call to getRecordEntryCount (the base record table's entry count). */ void getPlayerEntryCount(void) {
     getRecordEntryCount();
 }
 
