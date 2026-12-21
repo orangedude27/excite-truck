@@ -9,7 +9,7 @@
 // Still generated: requestScreenshot (screenshot capture trigger, unmatched at 95%),
 // fn_802E47F8 (subsystem stub).
 // Recovered TU window 0x802E46AC..0x802E4C0C (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E4C0C (+ .ctors slot 0x802ED5FC) remains in
+// Static-init thunk registerStaticDtorRecord55FF48 (+ .ctors slot 0x802ED5FC) remains in
 // auto/text_802E4C0C_.c pending a promotion pass.
 #include <types.h>
 
