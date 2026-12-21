@@ -591,7 +591,9 @@ extern "C" void seqHeapNoopSlot0x14(void) {
 extern "C" void seqHeapNoopSlot0x18(void) {
 }
 
-/* No-op virtual method in the PSSystem::SeqHeap vtable family; its empty body simply returns. */
+/* PSSystem::SeqHeap vtable family, slot +0x1C (right after
+ * seqHeapNoopSlot0x18): empty virtual stub, so calling it does nothing;
+ * kept to keep the vtable layouts whole. */
 extern "C" void seqHeapNoopSlot0x1C(void) {
 }
 
