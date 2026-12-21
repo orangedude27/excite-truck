@@ -3,7 +3,7 @@
 
 extern char lbl_8055E4B0[4];
 extern void fn_8000D838(void *queue);
-void fn_80181854(void) {
+void registerDtorRecord_8055E4B0(void) {
 #define gStaticDtorRecord lbl_8055E4B0
     /* Push the static-destructor record onto the global destructor list. */
     fn_8000D838(gStaticDtorRecord);
@@ -11,5 +11,5 @@ void fn_80181854(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80181854_0)(void) = fn_80181854;
+__declspec(section ".ctors") void (* const _ctor_fn_80181854_0)(void) = registerDtorRecord_8055E4B0;
 #pragma force_active reset
