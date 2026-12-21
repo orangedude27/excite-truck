@@ -3096,7 +3096,7 @@ done:
     return 1;
 }
 
-extern "C" void fn_80215CA0(void) {
+extern "C" void emptyWidgetVtableMethod(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
