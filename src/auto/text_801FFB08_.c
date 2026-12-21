@@ -67,7 +67,7 @@ char *getDrivmodHelper(int drivmod, int helperName) {
 #pragma scheduling on
 #pragma pop
 /* No-op stub: called during scene initialization but does nothing (a single `blr`). */
-void fn_801FFB6C(void) {
+void noopWorldStartHook(void) {
 
 }
 
