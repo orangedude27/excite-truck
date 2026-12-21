@@ -1131,7 +1131,7 @@ extern float randFloatBetween(float, float);
 extern float lbl_80562FE4;
 #pragma push
 #pragma processor 750
-void fn_801F6778(float *out, int count, float *angles, float offset, float scale)
+void buildClothWindField(float *out, int count, float *angles, float offset, float scale)
 {
   float buf[4];
   float d1;
@@ -1433,7 +1433,7 @@ extern "C" void addUniformFabric(void *group, int setup, int textureName, void *
 #pragma scheduling invalid_target
 // simulateManualClothGroup: 0x2A0-count/0x54-stride variant of simulateClothGroup (0x900/0x48).
 // Global enable = !(fabs(readFrameTime()) <= s_floatEpsilon); when enabled,
-// build angles via fn_801F6778 (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
+// build angles via buildClothWindField (5 args, NOT 6 - fixed prototype) + fn_801F64E4,
 // always relaxClothConstraints/applyClothPins + MlistIsObjectFlagged. sp[96] gives 0x1a0 frame.
 // Thunk simulateNonUniformClothGroup needs empty extern () to keep tail-call match.
 void simulateManualClothGroup(void *group, int visibilityArg) {
@@ -1442,7 +1442,7 @@ void simulateManualClothGroup(void *group, int visibilityArg) {
      * addNonUniformFabric).  Each entry holds a vertex count at +0x10, id at
      * +0x34, active flag at +0x38, gravity/wind/drag scales at
      * +0x3C/+0x40/+0x44 and a random-wind vector at +0x48.  When the frame time
-     * is significant the pass builds a per-vertex wind buffer (fn_801F6778) and
+     * is significant the pass builds a per-vertex wind buffer (buildClothWindField) and
      * applies it with the entry's drag (fn_801F64E4), then relaxes the cloth
      * constraints, re-pins the vertices and sets each entry's active flag from
      * the visibility test. */
@@ -1457,7 +1457,7 @@ void simulateManualClothGroup(void *group, int visibilityArg) {
     goto check;
 loop:
     if (windEnabled != 0) {
-        ((void (*)(float *, int, float *, float, float))fn_801F6778)(&windBuffer[0], *(int *)((char *)cloth + 0x10), (float *)((char *)cloth + 0x48), *(float *)((char *)cloth + 0x3C), *(float *)((char *)cloth + 0x40));
+        ((void (*)(float *, int, float *, float, float))buildClothWindField)(&windBuffer[0], *(int *)((char *)cloth + 0x10), (float *)((char *)cloth + 0x48), *(float *)((char *)cloth + 0x3C), *(float *)((char *)cloth + 0x40));
         fn_801F64E4(cloth, &windBuffer[0], *(float *)((char *)cloth + 0x44));
         relaxClothConstraints(cloth);
         applyClothPins(cloth);
