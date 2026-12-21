@@ -81,7 +81,7 @@ void fn_80156198(s32 subobjectThis) { fn_80154754(subobjectThis - 4); }
 /* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset to
  * recover the base subobject's `this`, then forward to the fn_80154D30 object
  * initialization routine. */
-void adjustThisMinus4CallObjectInit(s32 subobjectThis) { fn_80154D30(subobjectThis - 4); }
+/* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the fn_80154D30 object initialization routine. */ void adjustThisMinus4CallObjectInit(s32 subobjectThis) { fn_80154D30(subobjectThis - 4); }
 
 /* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset to
  * recover the base subobject's `this`, then forward to the no-op fn_80155368
