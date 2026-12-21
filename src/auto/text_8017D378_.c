@@ -697,8 +697,7 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
 #pragma dont_inline reset
 #pragma scheduling on
 #pragma pop
-/* Returns the constant 60.0f in sBodyFloatHeight, the fixed height a body floats
- * above its target (added to the target's height in stepBallBody). */
+/* Fixed 60.0f height a body floats above its target; added to the target's height in stepBallBody. */
 float getBodyFloatHeight(void) { extern float sBodyFloatHeight; return sBodyFloatHeight; }
 
 /* Initialize a 3x4 transform matrix (12 floats) to the identity: 1.0f on the
