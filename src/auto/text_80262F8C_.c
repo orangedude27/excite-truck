@@ -136,7 +136,7 @@ void fn_8026311C(void) {
     extern const u8 lbl_802FA6E8[];
     extern const u8 lbl_80345FD0[];
     extern const u8 lbl_803460B4[];
-    extern const u8 lbl_80346188[];
+    extern const u8 decideOptionRowVtable[];
     extern const u8 lbl_80346248[];
     extern const u8 lbl_80346270[];
     extern const u8 controllerSpeakerOptionName[];
@@ -230,7 +230,7 @@ void fn_8026311C(void) {
         v24 += 0x34;
     } while (i < 2);
 
-    s.sp1C = (s32 *)&lbl_80346188;
+    s.sp1C = (s32 *)&decideOptionRowVtable;
     s.sp30 = 0;
     s.sp34 = 0;
     s.sp104 = 5;
@@ -425,7 +425,7 @@ extern s32 RjoySetRumbleLevel(s32, f32, f32);
     return self;
 }
 
-/* Virtual slot 0x10 of the unified-control menu widget's vtable lbl_80346188:
+/* Virtual slot 0x10 of the unified-control menu widget's vtable decideOptionRowVtable:
  * this widget overrides that method with a no-op, so it has an empty body. */
 void fn_8026381C(void) {}
 
