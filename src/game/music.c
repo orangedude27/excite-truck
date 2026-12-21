@@ -114,7 +114,7 @@ extern char gSongPathFormat;
 }
 
 /* Return the global music playback volume (the "Music" setting), set by setMusicVolumeSetting and used as the level music plays at. */
-f32 getMusicVolumeSetting(void) {
+/* Return the global music playback volume (the "Music" setting), set by setMusicVolumeSetting and used as the level music plays at. */ f32 getMusicVolumeSetting(void) {
     return gMusicVolumeSetting;
 }
 
