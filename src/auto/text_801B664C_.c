@@ -4,7 +4,7 @@
 typedef signed long s32;
 
 /* No operation. */
-void fn_801B664C(void) {}
+void noopHybridDisabledHook(void) {}
 
 /* No operation. */
 void fn_801B6650(void) {}

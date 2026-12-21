@@ -250,7 +250,7 @@ int isFrameLimitReached(void) {
 extern s32 getHybridTimingBaseMs(void);
 #pragma dont_inline allocReplayBuffers
 extern void allocReplayBuffers(void);
-extern void fn_801B664C(void);
+extern void noopHybridDisabledHook(void);
 extern s32 isHybridFeatureEnabled();
 extern u8 hybridVtable[];
 extern void* hybridInstances[];
@@ -279,7 +279,7 @@ extern f32 lbl_80562078, lbl_8056207C, gConstFloatHalf;
     *(s32*)((u8*)hybrid + 0x10) = zeroInit;
     *(s32*)((u8*)hybrid + 4) = zeroInit;
     *(s32*)((u8*)hybrid + 0x28) = 0x10000;
-    if (isHybridFeatureEnabled() == 0) fn_801B664C();
+    if (isHybridFeatureEnabled() == 0) noopHybridDisabledHook();
     randScaled = lbl_80562078 * (f32)getHybridTimingBaseMs();
     adjusted = randScaled - lbl_8056207C;
     minLimit = gConstFloatHalf;
