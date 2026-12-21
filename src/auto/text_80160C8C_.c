@@ -3615,7 +3615,7 @@ extern "C" s32 drawChallengeLevelSelectMenu(void *menu) {
 }
 #pragma cplusplus off
 
-int fn_801657D4(void) {
+int levelSelectMenuHandledStub(void) {
     /* No-op default callback among the level-select/UI handlers: always reports handled (1). */
     return 1;
 }
