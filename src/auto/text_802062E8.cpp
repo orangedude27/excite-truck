@@ -214,13 +214,13 @@ extern "C" int hasSoundManager(void);
 }
 
 /* No-op virtual callback stub in the audio mixer's default (null) sound device,
- * alongside fn_80206480 and fn_802064CC.  Compiles to a bare 'blr'. */
+ * alongside fn_80206480 and noopMixerDeviceCallbackStub.  Compiles to a bare 'blr'. */
 extern "C" void noopNullSoundDeviceVirtual(void) {
 }
 
 /* No-op virtual callback stub in the audio mixer's device callback group, next
  * to fn_80206480/noopNullSoundDeviceVirtual.  Calling it does nothing; compiles to a bare 'blr'. */
-extern "C" void fn_802064CC(void) {
+extern "C" void noopMixerDeviceCallbackStub(void) {
 }
 
 extern "C" void notifyMixerOfResource(int resource) {
@@ -236,7 +236,7 @@ extern "C" void notifyMixerOfResource(int resource) {
 }
 
 /* No-op virtual callback stub in the audio mixer's device callback group, next
- * to fn_802064CC/fn_8020654C.  Calling it does nothing; compiles to a bare 'blr'. */
+ * to noopMixerDeviceCallbackStub/fn_8020654C.  Calling it does nothing; compiles to a bare 'blr'. */
 extern "C" void fn_80206514(void) {
 }
 
@@ -249,7 +249,7 @@ extern "C" void fn_80206514(void) {
 }
 
 /* No-op virtual callback in the audio mixer's device callback group (class
- * Obj80206518), alongside fn_802064CC/fn_80206514.  Calling it does nothing;
+ * Obj80206518), alongside noopMixerDeviceCallbackStub/fn_80206514.  Calling it does nothing;
  * compiles to a bare 'blr'. */
 extern "C" void fn_8020654C(void) {
 }
