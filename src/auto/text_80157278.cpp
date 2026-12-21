@@ -3491,7 +3491,7 @@ extern "C" void flushRoundedBonusAccumulator(Unk801577F0* tracker) {
     }
 }
 /* Bonus-tracker category getter: returns index 4. */
-extern "C" s32 trackerGetTypeCategory4(void) {
+/* Bonus-tracker virtual GetType(): returns bonus category index 4 (cf. closeCallTrackerGetType). */ extern "C" s32 trackerGetTypeCategory4(void) {
     /* Bonus-tracker category getter: returns index 4 (cf. closeCallTrackerGetType). */
     return 4;
 }
