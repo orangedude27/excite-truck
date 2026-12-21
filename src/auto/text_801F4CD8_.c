@@ -1982,7 +1982,7 @@ extern int fn_80128668(void);
     return object;
 }
 
-int fn_801F79F0(void) {
+int constantThreeQuery(void) {
     /* Constant getter (returns 3); likely a virtual method reached through a dispatch table. */
     return 3;
 }
