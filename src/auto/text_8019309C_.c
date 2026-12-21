@@ -1406,7 +1406,7 @@ extern float getAiSpeedFactor(int);
 }
 
 /* Empty stub (no operation). */
-void fn_80194FC4(void) {
+void noopDriverStub(void) {
 
 }
 
