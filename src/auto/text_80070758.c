@@ -5423,7 +5423,7 @@ void btu_task_msg_handler(void) {
     extern void bta_sys_event(BT_HDR *);
     extern void fn_8007DEF4(void *);       /* SCO data: freed straight away */
     extern void btm_rmt_name_request_timeout(void);         /* remote name request timed out */
-    extern void fn_8007AD38(void);         /* timer type 8: nothing to do */
+    extern void noopBtuTimerType8(void);         /* timer type 8: nothing to do */
     extern void rfcProcessTimeout(void *);       /* RFCOMM MFC / port timeout */
     extern void btaSysTimerTask(void);         /* bta_sys_timer_update() */
     extern void sdp_conn_timeout(tCONN_CB *);
@@ -5518,7 +5518,7 @@ void btu_task_msg_handler(void) {
                     btm_rmt_name_request_timeout();
                     break;
                 case 8:
-                    fn_8007AD38();
+                    noopBtuTimerType8();
                     break;
                 case BTU_TTYPE_RFCOMM_MFC:
                 case BTU_TTYPE_RFCOMM_PORT:
@@ -9992,7 +9992,7 @@ void btm_discovery_db_reset(void)
                         0xFA0, 1, (tSDP_UUID *)(btmControlBlock + 0x674), 0, 0);
 }
 
-void fn_8007AD38(void) {
+void noopBtuTimerType8(void) {
     /* No-op callback for BTU timer event type 8 in btu_task: nothing to do when it fires. */
 }
 

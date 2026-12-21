@@ -2627,7 +2627,7 @@ void btm_discovery_db_reset(void)
                         0xFA0, 1, (tSDP_UUID *)(btmControlBlock + 0x674), 0, 0);
 }
 
-void fn_8007AD38(void) {
+void noopBtuTimerType8(void) {
     /* No-op callback for BTU timer event type 8 in btu_task: nothing to do when it fires. */
 }
 
