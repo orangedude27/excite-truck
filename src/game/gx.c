@@ -1237,7 +1237,7 @@ void gxMarkAllStateDirty(void) {
 extern void *gxRenderStateFlags;
 /* Set the cached GX render-state flags bitmask (depth test, colour/alpha
    updates, etc.); the dirty-state code compares it with lbl_8055FD74. */
-void setGxRenderStateFlags(void* flags) {
+/* Set the cached GX render-state flags bitmask (depth test, colour/alpha updates). */ void setGxRenderStateFlags(void* flags) {
     gxRenderStateFlags = flags;
 }
 
