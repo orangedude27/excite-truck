@@ -119,13 +119,14 @@ f32 getAiConfigFloat(f32 *, f32);                     /* value set for this key,
 
 #pragma scheduling on
 void *initLineBlocks(void *arg0) {
-    static char s0[] = "pushpass_factor";
-    static char s1[] = "moveout_factor";
-    static char s2[] = "push_sensitivity";
+    /* Key strings live in .data here (section-anchor pooling); keep as arrays. */
+    static char sPushPassFactor[] = "pushpass_factor";
+    static char sMoveoutFactor[] = "moveout_factor";
+    static char sPushSensitivity[] = "push_sensitivity";
     AiExceptionConfig *cfg = (AiExceptionConfig *)arg0;
-    cfg->params.passout = ((f32 (*)(const char *, f32))getAiConfigFloat)(s0, 1.0f);
-    cfg->params.moveout = ((f32 (*)(const char *, f32))getAiConfigFloat)(s1, 1.0f);
-    cfg->params.pushSensitivity = ((f32 (*)(const char *, f32))getAiConfigFloat)(s2, 1.0f);
+    cfg->params.passout = ((f32 (*)(const char *, f32))getAiConfigFloat)(sPushPassFactor, 1.0f);
+    cfg->params.moveout = ((f32 (*)(const char *, f32))getAiConfigFloat)(sMoveoutFactor, 1.0f);
+    cfg->params.pushSensitivity = ((f32 (*)(const char *, f32))getAiConfigFloat)(sPushSensitivity, 1.0f);
     cfg->params.checks = ((f32 (*)(const char *, f32))getAiConfigFloat)((const char *)&lbl_80559C60, 10.0f);
     cfg->params.lookahead = 1.0f;
     cfg->params.landing = 1.0f;
