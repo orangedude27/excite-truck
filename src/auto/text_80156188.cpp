@@ -57,7 +57,7 @@ public:
 
 extern "C" {
 extern "C" void fn_8015474C(s32);
-void fn_80156188(s32 subobjectThis) {
+void adjustThisMinus4CallEmptyHandler(s32 subobjectThis) {
     /* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset to
      * recover the base subobject's `this`, then forward to the no-op method
      * fn_8015474C. */
