@@ -358,7 +358,7 @@ extern "C" void sendPlayerToArenaMaster(void *playerIndex) {
 #pragma cplusplus off
 /* No-arg stub among the arena-event master wrappers: always reports 0 (false)
  * when there is no master state to supply a value. */
-int isArenaMasterActive(void) {
+/* Arena-event master wrapper stub: always reports 0 (no master state to query). */ int isArenaMasterActive(void) {
     return 0;
 }
 
