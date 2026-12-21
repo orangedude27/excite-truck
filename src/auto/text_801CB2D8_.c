@@ -1538,7 +1538,7 @@ void queueAwardPlace(int playerIndex, int place) {
     }
 }
 
-extern int fn_8001BBB8(int, int, int, float);
+extern int lookupContestRankIndex(int, int, int, float);
 extern void fn_8001EFC4(int, void *, int);
 extern char lbl_80337D5C[];
 extern void fn_8001EFC4();
@@ -1591,7 +1591,7 @@ extern void fn_8001EFC4();
         if (entrySlot >= 0) {
             currentSlot = getCurrentIdentSlot();
             *(int *)(awardsState + 0x2B4) =
-                ((int (*)(int, int, int, int, float))fn_8001BBB8)(
+                ((int (*)(int, int, int, int, float))lookupContestRankIndex)(
                     currentSlot, *(int *)awardsState, *((int *)awardsState + 1), entrySlot,
                     *(float *)(awardsState + 0x2B8));
         }
@@ -1688,7 +1688,7 @@ found:
             score = awards->newCount;
             if (score >= 0) {
                 current = getCurrentIdentSlot();
-                awards->unknown2B4 = ((s32 (*)(s32, s32, s32, s32, f32))fn_8001BBB8)(
+                awards->unknown2B4 = ((s32 (*)(s32, s32, s32, s32, f32))lookupContestRankIndex)(
                     current, awards->unknown0[0], awards->unknown0[1], score, awards->value);
             }
         }
@@ -1717,6 +1717,7 @@ extern void drawEntryText();
 #pragma use_lmw_stmw off
 void fn_801CD970(int arg0) {
     void *__repair_head;
+    s32 temp2;
 #pragma opt_common_subs off
     typedef struct { s32 field0; f32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14; s32 field18; } DataA;
     typedef struct { s32 field0; f32 field4; s32 field8; s32 fieldC; f32 field10; f32 field14; s32 field18; s32 field1C; } DataB;
@@ -1732,7 +1733,8 @@ void fn_801CD970(int arg0) {
     strings = sStatHandlerStrings;
     if (statManagerIsUnavailable() != 0) return;
     manager = (StatHandler *)sStatHandler;
-    if (*(s32 *)((char *)manager + 0x40) == 0) return;
+    temp2 = *(s32 *)((char *)manager + 0x40);
+    if (temp2 == 0) return;
     if (manager->freeList == 0) return;
     delta = readFrameTime(); threshold = lbl_805629FC; active = 1; zero = 0;
     goto check_head;
@@ -1768,9 +1770,8 @@ process_item:
         }
         *(u8 *)item = (u8)zero;
         goto check_head;
-    } else {
-        goto render_item;
     }
+    goto render_item;
 check_head:
     item = (Item *)manager->freeList;
     if (item != 0) goto process_item;
@@ -1782,9 +1783,9 @@ render_item:
             value = *(f32 *)((char *)item + 4);
             value = (value < lbl_80562A0C) ? value : (lbl_805629F0 - value);
             blend = record0->field10 + (lbl_80562A18 - (record0->field4 + record0->field10));
-            ratio = (value - lbl_805629FC) / lbl_80562A0C;
+            
             clamp = lbl_805629E4;
-            clamp = (clamp < ratio) ? clamp : ratio;
+            clamp = (clamp < ((value - lbl_805629FC) / lbl_80562A0C)) ? clamp : ((value - lbl_805629FC) / lbl_80562A0C);
             clamp = (clamp > lbl_805629FC) ? clamp : lbl_805629FC;
             blend = blend + (clamp * (lbl_805629FC - blend));
             if (record0 != 0) {

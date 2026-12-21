@@ -262,7 +262,7 @@ s32 recordContestResult(s32 slot, s32 contestIdx, s32 recordKey, const char *pla
 #undef insertRankingEntry
 }
 
-void fn_8001BBB8(void) {
+void lookupContestRankIndex(void) {
     /* Tail-call the contest-score ranking helper: getContestRankIndex finds the contest's
      * StatRecord and returns the insert/rank index for the incoming key and score
      * (5 when the contest has no record). Args pass through in r3-r6 and f1. */
