@@ -110,7 +110,7 @@ void deactivateObstacleThunk(void *subObject) {
 
 extern void setObstacleTransformAndActivate(void **);
 /* Calls setObstacleTransformAndActivate on the owning object, recovered from an embedded sub-object pointer by subtracting 0x23C. */
-void fn_801ADAFC(void *subObject) {
+void activateObstacleViaNotifier(void *subObject) {
     setObstacleTransformAndActivate((void **)((u8 *)subObject - 0x23C));
 }
 
