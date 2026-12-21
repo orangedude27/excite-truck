@@ -2664,7 +2664,7 @@ extern "C" void fn_80215474(void *widget) {
     return 0;
 }
 
-extern "C" s32 fn_80215498(void) {
+extern "C" s32 defaultZeroResultHook(void) {
     // Default VfWidget hook reporting a zero result (subclasses may override it).
     return 0;
 }
