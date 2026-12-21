@@ -1649,7 +1649,7 @@ extern "C" void noopHermiteDroneTmhVirtual10(void *self) {
 
 /* No-op virtual method (vtable vtbl_HermiteDroneTMH, slot 0xC) of the menu/holder class
  * that also owns the DroneManager entry point addSmallDronePathEntry; does nothing here. */
-extern "C" void fn_801FF118(void) {
+extern "C" void noopHermiteDronePathEntryAdd(void) {
 
 }
 
@@ -1997,7 +1997,7 @@ extern "C" void* __dt__10SHMainMenuFv_801FFA68(void* thisPtr, int shouldDelete) 
  * sLinearDroneTmhVtable + 0xC, the slot just after the class's deleting destructor
  * deleteLinearDroneTMH (the object is the 8-byte "LinearDroneTMH" built by createLinearDroneTmh).
  * The sibling HermiteDroneTMH leaves the same slot of its vtable vtbl_HermiteDroneTMH
- * empty as well (fn_801FF118), so neither drone path type does anything here. */
+ * empty as well (noopHermiteDronePathEntryAdd), so neither drone path type does anything here. */
 /* Empty complete destructor (vtable sLinearDroneTmhVtable, slot 0xC) of the drone-holder
  * class: nothing to tear down; the deleting destructor deleteLinearDroneTMH (slot 0x8)
  * resets the vptr and frees the block. */
