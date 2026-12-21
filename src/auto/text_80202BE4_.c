@@ -819,7 +819,7 @@ void noopSceneDrawHook(void) {
 
 /* Empty hook closing the scene draw group, right after the shadow/SWL-map pass
  * drawShadowMapIfEnabled: the shipped game leaves it a bare `blr`. */
-void fn_80203F0C(void) {
+void endSceneDrawGroupHook(void) {
 
 }
 
