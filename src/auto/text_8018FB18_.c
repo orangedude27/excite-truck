@@ -2947,7 +2947,7 @@ void fn_80193058(void) {
 }
 
 /* Returns the byte-sized flag at offset 0x11 of the object. */
-unsigned char getReplayFlag11(void *object) {
+/* Return the replay driver's byte flag at +0x11, captured at construction (createReplayDriver) from the live input driver's get5c() virtual; the +0x13 sibling holds get60(). */ unsigned char getReplayFlag11(void *object) {
     return *((unsigned char *)object + 0x11);
 }
 
