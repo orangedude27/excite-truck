@@ -11,5 +11,5 @@ void chainUnitDtorRecord(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_801B06D0_0)(void) = chainUnitDtorRecord;
+__declspec(section ".ctors") void (* const _ctor_chainUnitDtorRecord_0)(void) = chainUnitDtorRecord;
 #pragma force_active reset
