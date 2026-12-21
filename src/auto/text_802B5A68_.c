@@ -218,7 +218,7 @@ void fn_802B5CAC(void) {
 #pragma pop
 
 /* Advance the "tedash.val" debug viewer's current material set to the next one (delta +1). */
-void selectNextMaterialSet(void) {
+/* Advances the debug material viewer's selected material set by one entry (delta +1 via advanceMaterialSetSelection). */ void selectNextMaterialSet(void) {
     advanceMaterialSetSelection(1);
 }
 
