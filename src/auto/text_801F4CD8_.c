@@ -1959,7 +1959,7 @@ static inline void swapEndian24Records(unsigned char *b, int count) {
 }
 #pragma pop
 /* No-op stub. */
-void noopStub801F78D8(void) {
+/* Unreferenced empty stub (blr only) before addFabricEntryThunk in the cloth unit. */ void noopStub801F78D8(void) {
 
 }
 
