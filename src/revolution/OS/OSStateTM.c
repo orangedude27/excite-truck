@@ -287,6 +287,8 @@ static void __OSRegisterStateEvent(void) {
  * reset request is ignored unless the game installs its own callback. */
 static void __OSDefaultResetCallback(void) {}
 
+/* Default power-button callback registered by __OSInitSTM: does nothing, so a
+ * power request is ignored unless the game installs its own callback. */
 static void __OSDefaultPowerCallback(void) {}
 
 /* Handles STM state events and dispatches reset/power callbacks. */
