@@ -4184,7 +4184,7 @@ void fn_80198530(AIDriver *o)
 
   void maybeSpinSlotDriver(int index);
 /* Tail-call wrapper that invokes maybeSpinSlotDriver for the given racer slot. */
-void spinSlotDriverAlias(int slotIndex) {
+/* Tail-call alias for maybeSpinSlotDriver; called by updateBonusTracker to spin the slot's driver. */ void spinSlotDriverAlias(int slotIndex) {
     maybeSpinSlotDriver(slotIndex);
 }
 
