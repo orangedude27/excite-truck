@@ -273,7 +273,7 @@ void *uiContextNewFromTransform(f32 *templateCtx, f32 brightness) {
 #pragma pop
 
 /* Tail-call wrapper: release the given UIContext back to the shared pool via releaseUIContext. */
-void uiContextRelease(void *context) {
+/* Tail-call wrapper that releases one UIContext back to the shared pool via releaseUIContext. */ void uiContextRelease(void *context) {
     releaseUIContext(context);
 }
 
