@@ -658,9 +658,10 @@ short getRoadObjectGridX(void *roadObject) {
     return (short)((int *)roadObject)[5];
 }
 
-void identityGridNodeSelector(void) {
-    /* No-op overridable hook: returns without touching any register. */
-}
+/* Identity stub for the road-grid builder: the kind==2 (grid-coords) path calls it
+ * through a void*(*)(void*) cast and it leaves the node pointer in r3 untouched, so the
+ * grid-coord reads see the same node that was passed in. */
+void identityGridNodeSelector(void) {}
 
 #pragma scheduling invalid_target
 /* Insert a road object into the spatial-hash grid cell covering (gridX, gridY): compute the
