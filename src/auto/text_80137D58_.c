@@ -91,7 +91,7 @@ static inline void Swap32_801381B4(unsigned char *p) {
 }
 /* No-op stub: the original function has an empty body (its target is a bare `blr`),
  * but callers such as noopIdealLineSwap still tail-call it. */
-void noopByteSwapStub(void) {
+/* No-op stub in the ideal-resource byte-swap family; callers tail-call it as an empty swap step. */ void noopByteSwapStub(void) {
 
 }
 
