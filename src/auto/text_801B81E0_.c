@@ -785,7 +785,7 @@ void nullAmasterNoopMethod(void) {
 
 }
 
-void fn_801B8AD8(void) {
+void nullAmasterSlot0CNoop(void) {
     /* No-op stub. */
 }
 
