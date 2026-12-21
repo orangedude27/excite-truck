@@ -475,7 +475,7 @@ void setupContestTrack(void *setup, s32 eventId, s32 contestIdx) {
 
 /* No-op virtual slot +0x8 of the race-result callback vtable lbl_803413A8
  * (installed by MSingle_RunEventFrame): this callback does nothing. */
-void fn_8023C20C(void) {}
+void MSingle_EventResultNoopSlot(void) {}
 
 /* Copies a source record (three s32 header fields, three bytes, and a 0xA0-byte tail)
  * into a destination record that has a 4-byte leading pad, field-by-field so the
