@@ -18,7 +18,7 @@ extern float lbl_8055F578;
 extern unsigned char lbl_8055F57C;
 extern int queryGroundPosAtXZ(void *, void *, float *, int *, float, float);
 extern float PSVECDotProduct(float *, float *);
-extern double fn_8018AE3C(void *), returnConstantZero_8018AE44(void *), getDefaultOffsetZ(void *);
+extern double getDefaultOffsetX(void *), returnConstantZero_8018AE44(void *), getDefaultOffsetZ(void *);
 extern void buildEulerRotationMatrix(void *, float *, float, float);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern void PSVECNormalize(void *, void *);
@@ -234,7 +234,7 @@ void fn_80273BD0(void *arg0) {
         *(float *)((char *)arg0 + 0x3C) = z;
         d30 = getDefaultOffsetZ(*(void **)((char *)arg0 + 0x140));
         d31 = returnConstantZero_8018AE44(*(void **)((char *)arg0 + 0x140));
-        d1 = fn_8018AE3C(*(void **)((char *)arg0 + 0x140));
+        d1 = getDefaultOffsetX(*(void **)((char *)arg0 + 0x140));
         {
             float k = lbl_80563FCC;
             float f3 = (float)d1 * k;

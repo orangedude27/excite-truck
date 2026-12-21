@@ -3003,15 +3003,15 @@ void setCarFloat2600(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2600) = valu
 /* Store a float tuning value at +0x2604 of the car object (field next to +0x2600). */
 void setCarFloat2604(void *car, f32 value) { *(f32 *)((u8 *)car + 0x2604) = value; }
 
-extern f32 fn_8018AE3C(void);
+extern f32 getDefaultOffsetX(void);
 /* Virtual getter called on a car object (which it ignores): this class stores no value for
    this float parameter, so it returns the constant 0.0f (.sdata2 float lbl_80561CAC). */
-f32 fn_8018AE3C(void) {
+f32 getDefaultOffsetX(void) {
     return 0.0f;
 }
 
 extern f32 returnConstantZero_8018AE44(void);
-/* Virtual getter stub (one of the fn_8018AE3C/44/4C/54 siblings): the object
+/* Virtual getter stub (one of the getDefaultOffsetX/44/4C/54 siblings): the object
  * stores no value for this float parameter, so it returns the constant 0.0f. */
 f32 returnConstantZero_8018AE44(void) {
     return 0.0f;
@@ -3024,7 +3024,7 @@ extern f32 getDefaultOffsetZ(void);
 
 extern f32 getZeroFloatParam(void);
 /* Virtual getter that truck objects answer with the constant 0.0f: the object is
-   ignored (like the twin stubs fn_8018AE3C/returnConstantZero_8018AE44/getDefaultOffsetZ); callers such as
+   ignored (like the twin stubs getDefaultOffsetX/returnConstantZero_8018AE44/getDefaultOffsetZ); callers such as
    writeAxParamsFromSource just read a zero parameter from it. */
 f32 getZeroFloatParam(void) {
     return F_0;

@@ -2905,7 +2905,7 @@ void setObjectFrameStamp(void *object) {
 
 extern void *__AXGetStudio_80178C90(void);
 extern s32 deitySlotGetResourceType(s32);
-extern f32 fn_8018AE3C(void *);
+extern f32 getDefaultOffsetX(void *);
 #pragma push
 #pragma processor 750
 /* Fill the global 20-byte AX parameter block (__AXGetStudio_80178C90) from a source car record: 0, the resource type of the source's deity slot (+0x3C), the truck's +0x25CC float, and two 0.0 defaults. */ void writeAxParamsFromSource(void *source) {
@@ -2917,7 +2917,7 @@ extern f32 fn_8018AE3C(void *);
     *(s32 *)((u8 *)__AXGetStudio_80178C90() + 4) = resourceType;
     paramValue = *(f32 *)((u8 *)*(void **)((u8 *)source + 0x34) + 0x25CC);
     *(f32 *)((u8 *)__AXGetStudio_80178C90() + 8) = paramValue;
-    paramValue = fn_8018AE3C(*(void **)((u8 *)source + 0x34));
+    paramValue = getDefaultOffsetX(*(void **)((u8 *)source + 0x34));
     *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0xC) = paramValue;
     paramValue = ((f32 (*)(void *))getDefaultOffsetZ)(*(void **)((u8 *)source + 0x34));
     *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0x10) = paramValue;
