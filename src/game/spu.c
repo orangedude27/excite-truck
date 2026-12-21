@@ -1,6 +1,6 @@
 // spu — SPU voice channels ("Spu: channel %d/%s is still playing").
 // Recovered TU window 0x802E4D84..0x802E6B48 (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E6B48 (+ .ctors slot 0x802ED604) remains in
+// Static-init thunk registerStaticDtorRecord8055FF70 (+ .ctors slot 0x802ED604) remains in
 // auto/text_802E6B48_.c pending a promotion pass.
 extern char gSpuResetPending;   /* set by the reset callback, forces a re-init */
 extern void *lbl_8055FF8C;
@@ -765,83 +765,120 @@ void Spu_shutdown(void) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_strength_reduction off
-void *fn_802E5AE8(char *arg0) {
-char *__repair_addr;
-
-    extern char lbl_8034D210[];
-    extern float lbl_80565138, lbl_8056513C;
-    extern char *gameStrrchr(char *, int);
-    extern int stricmp(const char *, const char *);
-    extern char *strcpy(char *, const char *);
-    struct Res {
-        unsigned int size;
-        unsigned int unk4;
-        unsigned char unk8;
-        unsigned char unk9;
-        short unkA;
-        unsigned short unkC;
-        short unkE;
-        unsigned int unk10;
-        unsigned char pad14[0xC];
-        unsigned char data[0x60];
-    };
-    char *msg = lbl_8034D210;
-    char *name;
-    char *found;
-    int off, i, freeIdx;
-    unsigned int unk4, aligned;
-    float f31, f30;
-    struct Res *res;
-    char *slot;
-    int flag;
-    found = gameStrrchr(arg0, 0x2F);
-    if (found != 0) name = found + 1;
-    else name = arg0;
-    freeIdx = -1;
-    i = 0;
-    off = 0;
-    for (; i < 0x100; i++, off += 0xB0) {
-        slot = (char *)lbl_8055FF90 + off;
-__repair_addr = (char *)(slot + 0x94);
-
-        if (*(int *)(__repair_addr) != 0) {
-            if (stricmp(name, slot) == 0 && *(int *)((char *)lbl_8055FF90 + off + 0x20) == 0) {
-                slot = (char *)lbl_8055FF90 + i * 0xB0;
-                *(int *)(slot + 0x94) = *(int *)(slot + 0x94) + 1;
-                return (char *)lbl_8055FF90 + i * 0xB0;
-            }
-        } else if (freeIdx < 0) {
-            freeIdx = i;
-        }
+void *fn_802E5AE8(char *arg0)
+{
+  extern char lbl_8034D210[];
+  extern float lbl_80565138;
+  extern float lbl_8056513C;
+  extern char *gameStrrchr(char *, int);
+  extern int stricmp(const char *, const char *);
+  extern char *strcpy(char *, const char *);
+  struct Res
+  {
+    unsigned int size;
+    unsigned int unk4;
+    unsigned char unk8;
+    unsigned char unk9;
+    short unkA;
+    unsigned short unkC;
+    short unkE;
+    unsigned int unk10;
+    unsigned char pad14[0xC];
+    unsigned char data[0x60];
+  };
+  char *msg = lbl_8034D210;
+  char *name;
+  char *found;
+  int off;
+  int i;
+  int freeIdx;
+  unsigned int unk4;
+  unsigned int aligned;
+  float f31;
+  float f30;
+  struct Res *res;
+  char *slot;
+  int flag;
+  found = gameStrrchr(arg0, 0x2F);
+  if (found != 0)
+  {
+    name = found + 1;
+  }
+  else
+  {
+    name = arg0;
+  }
+  freeIdx = -1;
+  i = 0;
+  off = 0;
+  for (; i < 0x100; i++, off += 0xB0)
+  {
+    slot = ((char *) lbl_8055FF90) + off;
+    if ((*((int *) (slot + 0x94))) != 0)
+    {
+      if ((stricmp(name, slot) == 0) && ((*((int *) ((((char *) lbl_8055FF90) + off) + 0x20))) == 0))
+      {
+        slot = ((char *) lbl_8055FF90) + (i * 0xB0);
+        *((int *) (slot + 0x94)) = (*((int *) (slot + 0x94))) + 1;
+        return ((char *) lbl_8055FF90) + (i * 0xB0);
+      }
     }
-    if (freeIdx < 0) Abend_Panic(msg + 0x2A8, arg0);
-    res = (struct Res *)SFXLoad(arg0);
-    if (res == 0) return 0;
-    res->unkC = 0xCFFE;
-    if (res->unkC != 0xCFFE) Abend_Panic(msg + 0x2C4, arg0);
-    f31 = (float)(res->size >> 1) / lbl_80565138;
-    aligned = (res->size + 0x3F) & ~0x3F;
-    if (res->unk9 == 1) f31 = f31 * lbl_8056513C;
-    f30 = (float)res->unk10 / lbl_80565138;
-    slot = (char *)lbl_8055FF90 + freeIdx * 0xB0;
-    memset(slot, 0, 0xB0);
-    unk4 = res->unk4;
-    if (unk4 & 0x1F) Abend_Panic(msg + 0x2FC, name, unk4);
-    *(unsigned int *)(slot + 0xA0) = aligned;
-    *(int *)(slot + 0x94) = 1;
-    *(int *)(slot + 0x20) = 0;
-    flag = res->unk9 == 1;
-    slot[0x24] = flag;
-    slot[0x25] = res->unk8 != 0;
-    if (flag) memcpy(slot + 0x28, res->data, 0x60);
-    else memset(slot + 0x28, 0, 0x60);
-    *(int *)(slot + 0x98) = 0;
-    *(float *)(slot + 0xA8) = f30;
-    *(float *)(slot + 0xA4) = f31 / f30;
-    strcpy(slot, name);
-    *(unsigned int *)(slot + 0x9C) = unk4;
-    *(void **)(slot + 0xAC) = res;
-    return slot;
+    else
+      if (freeIdx < 0)
+    {
+      freeIdx = i;
+    }
+  }
+
+  if (freeIdx < 0)
+  {
+    Abend_Panic(msg + 0x2A8, arg0);
+  }
+  res = (struct Res *) SFXLoad(arg0);
+  if (res == 0)
+  {
+    return 0;
+  }
+  { unsigned int v = 0xCFFE; res->unkC = v; }
+  if (res->unkC != 0xCFFE)
+  {
+    Abend_Panic(msg + 0x2C4, arg0);
+  }
+  f31 = ((float) (res->size >> 1)) / lbl_80565138;
+  aligned = (res->size + 0x3F) & (~0x3F);
+  if (res->unk9 == 1)
+  {
+    f31 *= lbl_8056513C;
+  }
+  f30 = ((float) res->unk10) / lbl_80565138;
+  slot = ((char *) lbl_8055FF90) + (freeIdx * 0xB0);
+  memset(slot, 0, 0xB0);
+  unk4 = res->unk4;
+  if (unk4 & 0x1F)
+  {
+    Abend_Panic(msg + 0x2FC, name, unk4);
+  }
+  *((unsigned int *) (slot + 0xA0)) = aligned;
+  *((int *) (slot + 0x94)) = 1;
+  *((int *) (slot + 0x20)) = 0;
+  flag = res->unk9 == 1;
+  slot[0x24] = flag;
+  slot[0x25] = res->unk8 != 0;
+  if (flag)
+  {
+    memcpy(slot + 0x28, res->data, 0x60);
+  }
+  else
+  {
+    memset(slot + 0x28, 0, 0x60);
+  }
+  *((int *) (slot + 0x98)) = 0;
+  *((float *) (slot + 0xA8)) = f30;
+  *((float *) (slot + 0xA4)) = f31 / f30;
+  strcpy(slot, name);
+  *((unsigned int *) (slot + 0x9C)) = unk4;
+  *((void **) (slot + 0xAC)) = res;
+  return slot;
 }
 #pragma pop
 /* SpuSample_release: decrement a sample's reference count, panicking if the last reference is dropped while channels still use it, and free its loaded SFX0 resource when the count reaches zero. */
