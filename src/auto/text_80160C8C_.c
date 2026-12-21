@@ -3633,7 +3633,7 @@ void startTipsOverlayCamera(void) {
 }
 
 /* Empty stub. */
-void levelSelectMenuNoopSlot0x4C(void) {
+/* Empty virtual at slot +0x4C of the challenge level-select menu vtable lbl_8032F790, after levelSelectMenuHandledStub; reached only through the vtable. */ void levelSelectMenuNoopSlot0x4C(void) {
 }
 
 /* No-op default callback returning 0, one of the placeholder handlers for the challenge-list UI (levelSelectMenuNoopSlot0x4C/0x2C/0x40). */
