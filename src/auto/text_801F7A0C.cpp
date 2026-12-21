@@ -3454,7 +3454,7 @@ extern "C" void noopStub801FC66C(void) {
 }
 
 /* Empty stub. */
-extern "C" void fn_801FC670(void) {
+extern "C" void noopBatchedGobStub2(void) {
 
 }
 
