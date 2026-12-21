@@ -1064,7 +1064,7 @@ long GetPlayerConfigFlag2(long playerIndex) {
 
 extern void *gRacePhase;
 /* Return the global race/game phase state gRacePhase (set via setRacePhase): 0 before start, 1 racing, 3 finishing. */
-void* getRacePhase(void) {
+/* Return gRacePhase: 0 before start, 1 racing, 3 finishing (see setRacePhase). */ void* getRacePhase(void) {
     return gRacePhase;
 }
 
