@@ -6588,7 +6588,7 @@ extern "C" s32 getNotifyListener(void* object) {
 }
 
 /* Getter: return the byte flag at offset 0x40 of the given object. */
-extern "C" u8 fn_801A5184(void *object) { return *((u8*)object + 0x40); }
+extern "C" u8 getSoeventInstanceActive(void *object) { return *((u8*)object + 0x40); }
 
 extern "C" void setSoeventInstanceActive(void*, u8);
 
