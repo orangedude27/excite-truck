@@ -228,7 +228,7 @@ void snapPointToGround(void *point) {
 }
 
 /* Thunk: reset the ground-query active-entry count, emptying the pending value-accumulation queue. */
-void clearPendingGroundEntriesThunk(void) {
+/* Tail-call thunk of clearPendingGroundEntries. */ void clearPendingGroundEntriesThunk(void) {
     clearPendingGroundEntries();
 }
 
