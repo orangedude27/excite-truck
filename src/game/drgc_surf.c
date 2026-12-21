@@ -1567,7 +1567,7 @@ void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
 /* No-op per-group hook passed to VisitGroupIds by the model texture-registration helper
  * (mrModelRegisterTextures) while it walks a model's group list: the traversal itself is
  * all the caller needs, so this does nothing. */
-void mrModelEmptyGroupHook(void) {
+/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at lbl_804CA088; these objects need no setup. */ void mrModelEmptyGroupHook(void) {
 }
 
 void drSetExtrudeScale(f32 extrudeScale) {
