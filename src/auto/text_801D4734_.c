@@ -636,7 +636,9 @@ int actionSequenceZeroResultStub(void) {
 void startActionSequenceNow(int sequence) {
     startActionSequence(sequence, 1);
 }
-/* Start the action sequence with start flag 0; startActionSequenceNow is the flag-1 twin. */
+/* Twin of startActionSequenceNow: call startActionSequence with startFlag 0, the
+ * "stop" branch of startOrStopActionSequence (startActionSequence turns flag 0 into
+ * element mode 1, flag 1 into mode 0). */
 void stopActionSequenceNow(int sequence) {
     startActionSequence(sequence, 0);
 }
