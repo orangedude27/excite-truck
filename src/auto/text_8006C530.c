@@ -4220,7 +4220,7 @@ void GKI_shutdown(void) {
 
 /* GKI_delay no-op stub: this build does not really sleep, so the startup poll
  * loops just spin; callers pass a nominal timeout in milliseconds. */
-void fn_8006EAD8(s32 timeout) {
+void gkiDelay(s32 timeout) {
 }
 
 /* Post an event mask to a GKI task, taking the GKI interrupt lock around the update. */
@@ -5296,7 +5296,7 @@ int bteInitStack(void) {
     ((void (*)(unsigned int, void *))bte_hcisu_task)(0u, lbl_802EE8D8);
     goto wait_check;
 wait_delay:
-    ((void (*)(s32))fn_8006EAD8)(100);
+    ((void (*)(s32))gkiDelay)(100);
 wait_check:
     if (lbl_80558FF0 != 0) { goto wait_delay; }
     initBteLayers();
@@ -5310,7 +5310,7 @@ wait_check:
     ((void (*)(s32))fn_8006EACC)(0);
     goto poll_check;
 poll_delay:
-    ((void (*)(s32))fn_8006EAD8)(2000);
+    ((void (*)(s32))gkiDelay)(2000);
 poll_check:
     if (btaDmIsDeviceUp() == 0u) { goto poll_delay; }
     return 0;

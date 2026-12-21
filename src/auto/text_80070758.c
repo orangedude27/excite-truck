@@ -4175,7 +4175,7 @@ void gkiSchedUnlock(void) {
 
 /* GKI_delay no-op stub: this build does not really sleep, so the startup poll
  * loops just spin; callers pass a nominal timeout in milliseconds. */
-void fn_8006EAD8(s32 timeout) {
+void gkiDelay(s32 timeout) {
 }
 
 /* Post an event mask to a GKI task, taking the GKI interrupt lock around the update. */
@@ -5246,7 +5246,7 @@ int bteInitStack(void) {
 #define GKI_enable         GKI_enableRVL    /* leave the GKI critical section / restore interrupts */
 #define hciCtrlInit        btuInit    /* clear the HCI control block, set max packet 0x2A4 */
 #define bteLayersInit      initBteLayers    /* BTU state + btm/l2c/sdp + profiles + bta_sys_init */
-#define GKI_delay          fn_8006EAD8    /* no-op millisecond sleep stub */
+#define GKI_delay          gkiDelay    /* no-op millisecond sleep stub */
 #define btAlarmFiberSwitch btuPeriodicAlarmCallback    /* OSSwitchFiber -> btu_task_msg_handler */
 #define startupNoop        fn_8006EACC    /* no-op stub called once with 0 during startup */
 #define BTA_DmIsDeviceUp   btaDmIsDeviceUp    /* BTM device-up check, taken under the GKI sched lock */
