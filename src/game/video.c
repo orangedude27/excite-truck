@@ -181,7 +181,7 @@ void GXResetTevSwapModeAndBlend(void) {
  * (without the extra texture stage of GXSetupWaterBumpTevPipelineB): texcoord 0
  * samples the surface, texcoord 1 carries the indirect coordinate read from
  * TEXMAP5, and stage 1 folds in the distort texture held in TEXMAP6.  Load the
- * indirect matrix/map (fn_802D312C) into map 5, the indirect texture
+ * indirect matrix/map (gxGetBumpMapTexObjThunk) into map 5, the indirect texture
  * (gxGetIndirectTexObj) into map 7 and the distort texture (gxStateTexObj) into map 6.
  * spC/sp8 reserve stack slots for GXSetTevIndirect's trailing arguments. */
 void GXSetupIndirectTevPipeline(void) {
@@ -208,7 +208,7 @@ void GXSetupIndirectTevPipeline(void) {
     GXSetTevIndirect(1, 0, 0, 0, 1, 6, 6, 0, 0, 0);
     GXSetNumTevStages(2);
     GXSetBlendMode(1, 4, 0, 0);
-    GXLoadTexObj(fn_802D312C(), 5);
+    GXLoadTexObj(gxGetBumpMapTexObjThunk(), 5);
     GXLoadTexObj(gxGetIndirectTexObj(), 7);
     GXLoadTexObj(gxStateTexObj(), 6);
 }
