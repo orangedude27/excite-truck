@@ -267,7 +267,7 @@ int actionSequenceHasRumble(void *);
 
 /* Tail-call predicate: forwards to isActionSequenceLapGap, which tests whether the
  * registered action sequence's field at +4 equals 4. */
-int isActionSequenceInLapGap(int sequence) {
+/* Returns nonzero when the registered action sequence (by pointer/handle) is in the LAP_GAP state (4); 0 when it is not registered. */ int isActionSequenceInLapGap(int sequence) {
     return isActionSequenceLapGap(sequence);
 }
 
