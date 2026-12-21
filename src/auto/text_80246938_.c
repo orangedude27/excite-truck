@@ -684,7 +684,7 @@ s32 fn_80246AE8(void) {
     int again;
     int priorSlot;
 
-    gDemoRunning = 1;
+    lbl_8055F260 = 1;
     startMusic();  /* let the music play */
     playUiSingleMovie();  /* and show the "uisingle" movie on its own */
     goto check_a;
