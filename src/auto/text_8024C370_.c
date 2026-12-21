@@ -27,7 +27,7 @@ int gIdentSlotStates[4] = {0};
 extern char fmt_percent_s[];
 /* Intentionally empty handler for the corresponding menu/dialog selection (case 13):
  * selecting it has no side effects. */
-void noopMenuSelectionHandler(void) {}
+/* Intentionally empty options-menu selection handler (case 13): choosing it has no side effects. */ void noopMenuSelectionHandler(void) {}
 
 int sprintf(char *, const char *, ...);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
