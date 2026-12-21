@@ -109,8 +109,8 @@ extern "C" s32 fn_801556FC(s32);
 
 extern "C" s32 fn_80155700(s32);
 /* This-adjusting thunk: subtract the 0xC subobject offset to recover `this`, then forward to fn_80155700. */
-extern "C" void adjustThisMinusCForward(s32 subobjectThis) {
-    fn_80155700(subobjectThis - 0xC);
+extern "C" void adjustThisMinusCForward(s32 derivedThis) {
+    fn_80155700(derivedThis - 0xC);
 }
 
 extern "C" s32 fn_80155AEC(s32);
