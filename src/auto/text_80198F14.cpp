@@ -2745,9 +2745,9 @@ extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
 }
 
 extern "C" void applyExternalImpulse(s32, s32, s32, s32, s32, s32, s32);
-extern "C" void setShapeFrame(void* obj, s32 value) {
+/* Virtual slot-0x34 setter: store the shape's frame index at +0xC. */ extern "C" void setShapeFrame(void* shape, s32 frame) {
     /* Store `value` into the 32-bit field at offset +0xC of `obj`. */
-    *(s32*)((u8*)obj + 0xC) = value;
+    *(s32*)((u8*)shape + 0xC) = frame;
 }
 
 extern char sBaseShapeVtable[];
