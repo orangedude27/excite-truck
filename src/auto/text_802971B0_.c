@@ -375,7 +375,7 @@ extern int Abend_Panic(char *, ...);
 /* FlipBookElem::play (vtable slot 0x14) -- tail-calls the FlipBook keyframe
  * player evalFlipBookAtTime with this element's collection pointer (offset +4),
  * leaving the caller's remaining argument registers untouched for the player. */
-s32 playFlipBookElem(FlipBookElem *elem) {
+/* FlipBookElem::play (vtable slot 0x14): eval the element's FlipBook collection at the caller's position/time. */ s32 playFlipBookElem(FlipBookElem *elem) {
     return evalFlipBookAtTime(elem->book);
 }
 
