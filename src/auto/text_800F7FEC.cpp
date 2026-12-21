@@ -2168,6 +2168,7 @@ extern "C" void fn_800F83C8(void* self) {
 
 /* Destroy the FrameHeap embedded at +0x1C of a SoundHeap (paired with fn_800F83C8). */
 extern "C" void destroySoundHeapFrameHeap(void* soundHeap) {
+    /* Destroy the FrameHeap embedded at +0x1C of a SoundHeap (paired with the create thunk at 0x800F83C8). */
     Destroy__Q46nw4hbm3snd6detail9FrameHeapFv((u8*)soundHeap + 0x1C);
 }
 
