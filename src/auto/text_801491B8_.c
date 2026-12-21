@@ -1381,7 +1381,7 @@ unsigned char getRedChannelBits16(unsigned int packedColor) { return (unsigned c
 
 /* Address helper: returns the field at offset +0x64 of `obj`, an alternate
  * HUD label string (sibling of getLabelAddr14, which uses +0x14). */
-s32 getLabelAddr64(s32 obj) { return obj + 0x64; }
+/* Return the alternate HUD label string address at node+0x64 (sibling of getLabelAddr14, which uses +0x14). */ s32 getLabelAddr64(s32 node) { return node + 0x64; }
 
 /* Address helper: returns a pointer to the field at offset +0x14 of `obj`
  * (e.g. the label string used by the HUD), sibling of getLabelAddr64 (+0x64). */
