@@ -88,7 +88,7 @@ struct Vec3i_80287F90 {
 };
 #pragma cplusplus reset
 extern s32 getPlayerSlotState(s32);
-extern void fn_8028777C(void);
+extern void emptyGameInitStub(void);
 extern void initCarSnapshotPool(s32);
 extern void initCarEffectTable(void);
 extern void fn_802A81F0(void);
@@ -201,7 +201,7 @@ s32 safeDeleteObject20(s32 object, s32 deleteFlag) {
 /* Callback wrapper: forward to destroyUiListState with the pointer backed up to its enclosing structure (userData - 4). */
 /* Callback wrapper: forward to destroyUiListState with the pointer backed up to its enclosing structure (userData - 4). */ void destroyUiListStateThunk(int panelPtr) { destroyUiListState(panelPtr - 4); }
 
-void fn_8028777C(void) {
+void emptyGameInitStub(void) {
     /* Empty placeholder invoked first in the main subsystem init sequence (initGameSubsystems); no work to do. */
 }
 
@@ -237,7 +237,7 @@ void initGameSubsystems(s32 initOptions) {
     /* Bring up every game subsystem in order, cache whether this is a
      * two-player session (more than one player slot), then reset the RNG seed. */
     s32 slotState;
-    ((void (*)(void))fn_8028777C)();
+    ((void (*)(void))emptyGameInitStub)();
     initCarSnapshotPool(initOptions);
     initCarEffectTable();
     fn_802A81F0();
@@ -310,7 +310,7 @@ void initGameSubsystems(s32 initOptions) {
 }
 
 extern s32 getPlayerSlotState(s32);
-extern void fn_8028777C(void);
+extern void emptyGameInitStub(void);
 extern void initCarSnapshotPool(s32);
 extern void initCarEffectTable(void);
 extern void fn_802A81F0(void);
