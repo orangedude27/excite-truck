@@ -819,7 +819,7 @@ void drawTrackMarkerPath(int arg0, float farg0) {
 #pragma cplusplus reset
 #pragma pop
 
-void enableAlphaUpdate(int enable) {
+/* Tail-call thunk setting the GX alpha-update enable bit via gxSetAlphaUpdateEnable. */ void enableAlphaUpdate(int enable) {
     /* Tail-call thunk: forwards the alpha-update enable flag to the render-state setter. */
     gxSetAlphaUpdateEnable(enable);
 }
