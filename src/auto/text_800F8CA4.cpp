@@ -223,7 +223,7 @@ extern "C" void DisposeWave__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPvUlPv
     void* start, unsigned long size, void* user);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" s32 hasGeneralSoundHandle(void *);
-extern "C" s32 fn_800E9B9C(void *);
+extern "C" s32 detachGeneralSoundHandle(void *);
 extern "C" const char lbl_80325C00[];
 extern "C" const char lbl_803263A8[];
 extern "C" const char lbl_80326384[];
@@ -231,7 +231,7 @@ extern "C" const char lbl_80326378[];
 extern "C" const char lbl_80326354[];
 extern "C" const char lbl_80325C18[];
 #define BasicSound_IsAttachedGeneralHandle hasGeneralSoundHandle
-#define BasicSound_DetachGeneralHandle     fn_800E9B9C
+#define BasicSound_DetachGeneralHandle     detachGeneralSoundHandle
 #define SND_SOUNDHANDLE_CPP                lbl_80325C00 /* "snd_SoundHandle.cpp" */
 #define SND_HANDLE_PTR_SOUND_MSG           lbl_80325C18 /* "NW4HBM:Pointer must not be NULL (sound)" */
 // Prefix of nw4hbm::snd::detail::BasicSound accessed by nw4hbm::snd::SoundHandle.
