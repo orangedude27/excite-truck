@@ -1647,7 +1647,7 @@ extern "C" void fn_801625E0(const void *arg0) {
     extern void fn_80161438(void);
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void snapPointToGround(void *);
-    extern void fn_802A95A8(f32 *, f32 *, f32, f32);
+    extern void zoneLiteOrientationUpdateThunk(f32 *, f32 *, f32, f32);
     extern void setZoneLiteForceSlot(s32);
     s32 i;
     s32 offset;
@@ -1697,7 +1697,7 @@ extern "C" void fn_801625E0(const void *arg0) {
             }
             *(u8 *)(obj + 0x3C) = 1;
             if (*(s32 *)(obj + 0x34) != 0) {
-                ((void (*)(void *, void *))fn_802A95A8)(obj + 0x24, obj + 0x2C);
+                ((void (*)(void *, void *))zoneLiteOrientationUpdateThunk)(obj + 0x24, obj + 0x2C);
                 setZoneLiteForceSlot(1);
             }
             offset2 += 0x48;
@@ -1886,7 +1886,7 @@ extern "C" s32 drawContinueText(void *hud) {
     struct ChallengeParamNode { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void *attrString(s32 *, s32 *); };
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void snapPointToGround(void *);
-    extern void fn_802A95A8(f32 *, f32 *, f32, f32);
+    extern void zoneLiteOrientationUpdateThunk(f32 *, f32 *, f32, f32);
     extern void setZoneLiteForceSlot(s32);
     s32 index;
     u32 pointIndex;
@@ -1939,7 +1939,7 @@ extern "C" s32 drawContinueText(void *hud) {
         }
         *(u8 *)(gate + 0x3C) = 1;
         if (*(s32 *)(gate + 0x34) != 0) {
-            ((void (*)(void *, void *))fn_802A95A8)(gate + 0x24, gate + 0x2C);
+            ((void (*)(void *, void *))zoneLiteOrientationUpdateThunk)(gate + 0x24, gate + 0x2C);
             setZoneLiteForceSlot(1);
         }
         gateOffset += 0x48;
@@ -2350,7 +2350,7 @@ extern "C" void fn_801636E0(void *arg0) {
     extern float lbl_8056184C;
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void snapPointToGround(void *);
-    extern void fn_802A95A8(f32 *, f32 *, f32, f32);
+    extern void zoneLiteOrientationUpdateThunk(f32 *, f32 *, f32, f32);
     extern void setZoneLiteForceSlot(s32);
     extern s32 RingChallengeMaster_SelectSet(s32, s32, s32);
     s32 i;
@@ -2398,7 +2398,7 @@ extern "C" void fn_801636E0(void *arg0) {
         }
         *(u8 *)(obj2 + 0x3C) = 1;
         if (*(s32 *)(obj2 + 0x34) != 0) {
-            ((void (*)(void *, void *))fn_802A95A8)(obj2 + 0x24, obj2 + 0x2C);
+            ((void (*)(void *, void *))zoneLiteOrientationUpdateThunk)(obj2 + 0x24, obj2 + 0x2C);
             setZoneLiteForceSlot(1);
         }
         secondOffset += 0x48;
@@ -3415,7 +3415,7 @@ struct LevelSelectMenu {
 void initChallengeLevelSelectMenu(void *arg0) {
     extern void setMenuHoldsGameFlag(unsigned char);
     extern s32 getLocalizedText(void *);
-    extern void fn_802A95A8(f32 *, f32 *, f32, f32);
+    extern void zoneLiteOrientationUpdateThunk(f32 *, f32 *, f32, f32);
     extern void setCurrentCameraByName(void *, s32);
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern u8 lbl_8055E2DC;
@@ -3455,7 +3455,7 @@ void initChallengeLevelSelectMenu(void *arg0) {
     outPtr[1] = upper;
     inPtr[0] = lower;
     inPtr[1] = floorValue;
-    fn_802A95A8(outPtr, inPtr, lower, upper);
+    zoneLiteOrientationUpdateThunk(outPtr, inPtr, lower, upper);
     setCurrentCameraByName(uiStrings + 0x630, 0);
     popupMessage = getLocalizedText(uiStrings + 0x654);
     popupArg = getLocalizedText(uiStrings + 0x63C);

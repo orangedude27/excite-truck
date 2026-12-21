@@ -346,7 +346,7 @@ void fn_802A9574(void)
   *((volatile f32 *) (p + 7)) = f;
 }
 /* Tail-call alias: forwards the (pos, dir) pair straight to fn_802A9090. */
-void fn_802A95A8(f32 *pos, f32 *dir) {
+void zoneLiteOrientationUpdateThunk(f32 *pos, f32 *dir) {
     fn_802A9090(pos, dir);
 }
 
