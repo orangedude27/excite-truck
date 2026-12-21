@@ -3,9 +3,13 @@
 
 extern char lbl_8055DF48[4];
 extern void fn_8000D838(void *queue);
-/* Tail-call the static-destructor registrar to register the record at lbl_8055DF48. */
+/* .ctors$00 static initializer: register this unit's static-destructor record
+ * so its static object is destroyed at program exit (fn_8000D838 pushes the
+ * record onto the global destructor chain). */
 void registerUnitStaticDestructor(void) {
-    fn_8000D838(lbl_8055DF48);
+#define sStaticDtorRecord lbl_8055DF48
+    fn_8000D838(sStaticDtorRecord);
+#undef sStaticDtorRecord
 }
 
 #pragma force_active on
