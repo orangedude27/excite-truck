@@ -3633,10 +3633,10 @@ void startTipsOverlayCamera(void) {
 }
 
 /* Empty stub. */
-void fn_80165820(void) {
+void levelSelectMenuNoopSlot0x4C(void) {
 }
 
-/* No-op default callback returning 0, one of the placeholder handlers for the challenge-list UI (fn_80165820/0x2C/0x40). */
+/* No-op default callback returning 0, one of the placeholder handlers for the challenge-list UI (levelSelectMenuNoopSlot0x4C/0x2C/0x40). */
 /* Challenge-list UI placeholder callback: always reports 0 (like siblings at 0x8016582C/challengeListUiZeroStubC). */ int challengeListUiZeroStub(void) { return 0; }
 
 /* No-op default callback returning 0, sibling of challengeListUiZeroStub in the challenge-list UI placeholder block. */
