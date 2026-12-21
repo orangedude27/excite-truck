@@ -454,7 +454,7 @@ extern "C" void initVfFileSystemThunk(void);
 extern "C" void vfInitSuccessHook(void);
 extern "C" void getCurrentTaskIdThunk(void);
 extern "C" s32 getCurrentTaskId(s32 *);
-extern "C" void fn_800CF27C(void);
+extern "C" void homeButtonEmptyMethod(void);
 extern "C" void fn_800CF284(void);
 extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void);
 extern "C" void detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ44nw4r3snd6detail19ExternalSoundPlayerPCQ44nw4r3snd14SoundStartable9StartInfo(void*, void*, u32, void*, void*, void*);
@@ -8619,7 +8619,7 @@ extern "C" void ShutdownSoundSystemImpl(void);
 extern "C" void HomeButton_shutdownSound(void *homeButton);
 
 
-extern void fn_800CF27C(void);
+extern void homeButtonEmptyMethod(void);
 
 
 extern "C" s32 strLenBytes(s32);
