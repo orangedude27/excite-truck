@@ -25,7 +25,7 @@ void setupVehicleIds(void *context, CarStateConfig *config) {
 extern void freeCarStateTableThunk(void);
 
 /* CarStateFree: release the current carstate allocation. */
-void freeVehicleIds(void) {
+/* CarStateFree: tail-call wrapper that frees the current carstate allocation (frees the "cs_block" in gCarStateTable and clears the pointer). */ void freeVehicleIds(void) {
     freeCarStateTableThunk();
 }
 
