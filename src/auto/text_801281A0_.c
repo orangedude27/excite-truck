@@ -359,7 +359,7 @@ s32 getArenaUsedSize(void *descriptor) { return ((s32 *)descriptor)[2]; }
 /* Free space of an arena region: difference of its two 32-bit count fields (word 3 minus word 2), e.g. capacity minus used. */ s32 arenaFreeSpace(void *region) { return ((s32 *)region)[3] - ((s32 *)region)[2]; }
 
 /* Return this memory descriptor's word-3 count field (offset 0xC), the "capacity" side of the capacity/used pair in arenaFreeSpace. */
-s32 fn_801291B4(void *region) { return ((s32 *)region)[3]; }
+s32 regionCapacity(void *region) { return ((s32 *)region)[3]; }
 
 /* No-op placeholder hook; one of a run of adjacent empty stubs
  * (fn_801291BC, fn_801291C0, fn_801291C4, ...) that intentionally do nothing. */
