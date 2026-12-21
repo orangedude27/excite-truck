@@ -1128,7 +1128,7 @@ check:
 
 extern void getWindDirection(float *, float *);
 extern float randFloatBetween(float, float);
-extern float lbl_80562FE4;
+extern float s_zeroWindMagnitude;
 #pragma push
 #pragma processor 750
 void buildClothWindField(float *out, int count, float *angles, float offset, float scale)
@@ -1150,7 +1150,7 @@ void buildClothWindField(float *out, int count, float *angles, float offset, flo
   float f26;
   float f6;
   int i;
-  buf[0] = lbl_80562FE4;
+  buf[0] = s_zeroWindMagnitude;
   getWindDirection(&buf[1], &buf[0]);
   a1 = angles[1];
   d1 = buf[2];
