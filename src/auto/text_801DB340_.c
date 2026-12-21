@@ -596,7 +596,7 @@ int buildProceduralGround(void)
 }
 #pragma opt_propagation reset
 
-void freeGroundDescThunk(void) {
+/* Free the ground description block through the shared ring-buffer delete helper. */ void freeGroundDescThunk(void) {
     /* Thunk: calls the shared free/deallocate helper. */
     fn_80128668();
 }
