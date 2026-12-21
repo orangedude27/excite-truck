@@ -4739,7 +4739,7 @@ extern "C" s32 alwaysFalseZoneStub(void) { return 0; }
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
  * (zoneMasterSlot14Noop..fn_80144358), where void no-ops alternate with stubs that
  * just return 0 or 1.  Calling it does nothing. */
-extern "C" void fn_80144340(void) {
+extern "C" void zoneNoopCallbackStub5(void) {
 }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
