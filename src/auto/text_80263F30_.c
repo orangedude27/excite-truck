@@ -656,7 +656,7 @@ extern void *gCurrentCreditsPage;
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void fn_80264A5C(float farg0, float farg1) {
+extern "C" void emitCreditsSparks(float farg0, float farg1) {
     extern float s_floatEpsilon[];
     extern float lbl_80563C0C;
     extern float getFrameDeltaTime(void);
@@ -988,7 +988,7 @@ typedef struct FireText {
  * text is cut at the character reached and only that part is measured and drawn.  The anchor
  * is shifted back by the width still hidden (all of it when the text object is right aligned,
  * half when centred) so the line keeps its place while it grows.  Until the whole line is up,
- * fn_80264A5C throws sparks at the character being typed, part way into it (lbl_80563C1C = 10
+ * emitCreditsSparks throws sparks at the character being typed, part way into it (lbl_80563C1C = 10
  * pixels for a whole character) and at the vertical middle of the text.
  * Nothing happens at all until startTime comes up.
  */
@@ -1032,7 +1032,7 @@ typedef struct FireText {
     if (!done) {
         float rest = typed - (float)index;    /* how far into the current character we are */
         float spark = lbl_80563C1C * rest;
-        fn_80264A5C((float)(int)spark + ((box[4] + box[2]) - box[0]), (box[7] + box[5]) / 2.0f);
+        emitCreditsSparks((float)(int)spark + ((box[4] + box[2]) - box[0]), (box[7] + box[5]) / 2.0f);
     }
 }
 #pragma pop
