@@ -2009,7 +2009,7 @@ void beginModelBatch(void) {
 #pragma dont_inline reset
 void drSetCullModeSwap(void);
 /* Tail-call alias: forwards the game-mode flag bit (in r3) to drSetCullModeSwap, which stores it to a global. */
-void drForwardCullModeSwap(void) { drSetCullModeSwap(); }
+/* Tail-call alias forwarding the flag in r3 to drSetCullModeSwap, which stores the surf cull-mode swap global. */ void drForwardCullModeSwap(void) { drSetCullModeSwap(); }
 
 #pragma push
 #pragma processor 750
