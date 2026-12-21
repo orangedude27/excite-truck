@@ -4214,7 +4214,7 @@ void GKI_shutdown(void) {
  * so there is no context switch to re-enable; the BTA/stack code still pairs it
  * with GKI_sched_lock (gkiSchedLock) around shared state the way the SDK's
  * rvl/gki_ppc.c does. */
-void gkiSchedUnlock(void) {
+/* No-op scheduler-unlock stub; this port runs Bluetooth on one task so nothing to unlock. */ void gkiSchedUnlock(void) {
     return;
 }
 
