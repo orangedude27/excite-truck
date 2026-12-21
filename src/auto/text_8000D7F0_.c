@@ -13,7 +13,7 @@
 }
 
 /* No-op startup hook, third of the run. */
-void noopStartupHookThird(void) {
+/* No-op startup hook, third of the run; does nothing in this build. */ void noopStartupHookThird(void) {
 }
 
 /* No-op startup hook, last of the run. */
