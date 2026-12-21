@@ -5750,7 +5750,7 @@ void setRecordTrailingField(void *rec, s32 value) {
 }
 
 /* Empty no-op callback. */
-void fn_80156100(void) {
+void textEntryNoopSlot0x20(void) {
 
 }
 
