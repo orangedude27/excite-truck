@@ -1564,8 +1564,9 @@ extern "C" f32 fn_800ED08C(void *seqPlayer) {
 #pragma small_data off
 #pragma pop
 extern "C" void seqPlayerNoopVirtualThunk(s32 subobjectThis) {
-    /* This-adjusting thunk for a no-op virtual: subtract the 8-byte multiple-inheritance
-       offset to recover the base subobject's `this`, then tail-call the empty base method. */
+    /* Thunk for a no-op virtual in the SeqPlayer secondary vtable: subtract the 8-byte
+       multiple-inheritance offset to recover the base subobject's `this`, then
+       tail-call the empty base method. */
     fn_800ED058(subobjectThis - 8);
 }
 
