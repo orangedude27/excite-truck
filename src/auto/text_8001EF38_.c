@@ -122,11 +122,9 @@ struct VObj { VTbl* vt; };
     buildAchievementCounterValues();
 }
 
+/* Tail-call thunk: forwards (counterId, amount) in r3/r4 to addAchievementCounterValue and branches. */
 void addPendingCounterValue(void) {
-#define AddPendingCounterValue addAchievementCounterValue
-    /* Tail-call thunk: add `amount` to lifetime counter `counterId` in this session's pending achievements block. */
-    AddPendingCounterValue();
-#undef AddPendingCounterValue
+    addAchievementCounterValue();
 }
 
 /* Alarm callback: return the current player's stored achievement counter value for the given counter id. */ void achievementCounterAlarmCallback(void* counterId) {
