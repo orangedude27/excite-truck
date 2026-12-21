@@ -4447,8 +4447,9 @@ extern "C" s32 isVisible__Q310homebutton3gui13PaneComponentFv(void *component) {
     return is_visible__Q210homebutton3guiFPQ34nw4lyt4Pane((void *)LytPaneParent(parent));
 }
 
-/* homebutton GUI stub: reports "false" (no result / capability unsupported)
- * to callers through this vtable slot. */
+/* homebutton gui::Component vtable slot +0x44 (vf17 of lbl_8031E780/lbl_8031E878):
+ * default capability query that always reports false; twin of componentIsVisibleDefault
+ * (slot +0x58), which always reports true. */
 extern "C" s32 componentAlwaysFalseDefault(void) { return 0; }
 
 /* homebutton::gui setter: store value into the 32-bit field at offset 0x1C of
