@@ -478,7 +478,7 @@ int loadTrackGround(void) {
 
 #pragma paired_single reset
 /* Release a resource reference (tail-calls the resource manager's release path). */
-void fn_801DCA5C(void) {
+void releaseResourceAlias2(void) {
     releaseResource();
 }
 
@@ -607,7 +607,7 @@ void freeGroundDescThunk(void) {
     lbl_8055E998 = 0;
     if (generate == 0) {
         Abend_Log(sLoadGroundLogMsg, gGroundDesc = loadTrackGround());
-        gGroundCleanupCallback = (void (*)(int))fn_801DCA5C;
+        gGroundCleanupCallback = (void (*)(int))releaseResourceAlias2;
     } else {
         gGroundDesc = buildProceduralGround();
         gGroundCleanupCallback = (void (*)(int))freeGroundDescThunk;
