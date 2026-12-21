@@ -849,7 +849,7 @@ void advanceControlBinding(s32 record) {
 
 int cycleControlBindingEntry(int, int);
 /* Wrapper: step the record's +0x10 counter down by one (with wraparound) via cycleControlBindingEntry. */
-void fn_8023E550(int record) {
+void retreatControlBinding(int record) {
     cycleControlBindingEntry(record, -1);
 }
 
