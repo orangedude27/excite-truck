@@ -2086,7 +2086,7 @@ void fn_802916E4(void) {}
 
 /* No-op virtual method in the nw4r::ef dispatch table (compiles to a bare
    return); fn_80291700 is the thin derived override that forwards to it. */
-void noopEfVirtualMethod(void) {}
+/* Empty virtual method in the nw4r::ef dispatch table; the derived override just forwards here. */ void noopEfVirtualMethod(void) {}
 
 /* No-op nw4r::ef virtual method; forwarded to by the thin wrapper fn_80291704. */
 void fn_802916EC(void) {}
