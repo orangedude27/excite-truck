@@ -1570,7 +1570,7 @@ extern "C" void seqPlayerNoopVirtualThunk(s32 subobjectThis) {
 }
 
 extern "C" void InvalidateData__Q46nw4hbm3snd6detail9SeqPlayerFPCvPCv(void* this_, const void* arg1, const void* arg2);
-/* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base SeqPlayer subobject's `this`, then tail-call SeqPlayer::InvalidateData with the data range unchanged. */
+/* Thunk: recover the base SeqPlayer subobject by subtracting the 8-byte multiple-inheritance offset, then tail-call SeqPlayer::InvalidateData with the same data range. */
 extern "C" void seqPlayerInvalidateDataThunk(void* subobjectThis, const void* rangeStart, const void* rangeEnd) {
     InvalidateData__Q46nw4hbm3snd6detail9SeqPlayerFPCvPCv((u8*)subobjectThis - 8, rangeStart, rangeEnd);
 }
