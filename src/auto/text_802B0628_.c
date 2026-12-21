@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern void StackAlloc_applyCurrent(void);
 extern unsigned char gDebugAltDrawPath;
-extern int fn_802B1AF0(void *);
+extern int getSlotGroupCount(void *);
 extern int getBillboardNodeData(int *, int);
 extern int getBillboardNodeCount(void *);
 extern int getTextureSlotListHead(int *);
@@ -729,7 +729,7 @@ void finalizePoolRecord(void *owner, int gridCell, void *recordDesc, int recordT
         }
         getCrystalMode();
         setCpuLightMode();
-        for (slotGroupIndex = 0; slotGroupIndex < fn_802B1AF0((char *)materialSet + 0xC); slotGroupIndex++) {
+        for (slotGroupIndex = 0; slotGroupIndex < getSlotGroupCount((char *)materialSet + 0xC); slotGroupIndex++) {
             objEntry = getSlotGroupBase((int *)((char *)materialSet + 0xC), slotGroupIndex) + 4;
             if (gDebugAltDrawPath != 0) {
                 bindTextureSlotToUnit(*(int *)(getSlotGroupBase((int *)((char *)materialSet + 0xC), slotGroupIndex) + 0x7C), 1);
@@ -917,7 +917,7 @@ void fn_802B1758(void *arg0) {
 }
 #pragma pop
 /* Return the element count kept in the second word of this container header. */
-int fn_802B1AF0(void *container) {
+int getSlotGroupCount(void *container) {
     return ((int *)container)[1];
 }
 
