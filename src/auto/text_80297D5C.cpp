@@ -2504,7 +2504,7 @@ extern "C" int resetBackfireMan(void *backfireMan) {
     return clearExhaustTorchMan(((struct BackfireMan *)base)->torches);
 }
 #pragma use_lmw_stmw reset
-extern "C" void tickBackfireManager(void* backfireMan) {
+/* Tick the backfire system: pass the ExhaustTorchMan manager pointer stored at +0 to drawExhaustTorchMan for this frame. */ extern "C" void tickBackfireManager(void* backfireMan) {
     /* Tick the backfire system: load the ExhaustTorchMan pointer stored at +0 of
        the BackfireMan object and pass it on to be rebuilt for this frame. */
     drawExhaustTorchMan(*(int*)backfireMan);
