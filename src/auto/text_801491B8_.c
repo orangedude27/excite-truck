@@ -1377,7 +1377,7 @@ unsigned char getRedChannel(unsigned char packedColor) { return packedColor; }
 unsigned char getGreenChannel(unsigned int color) { return (unsigned char)(color >> 8); }
 
 /* Extract the red channel (byte at bits 16-23) of a packed RGBA8888 color. */
-unsigned char fn_8014C820(unsigned int color) { return (unsigned char)(color >> 16); }
+unsigned char getRedChannelBits16(unsigned int color) { return (unsigned char)(color >> 16); }
 
 /* Address helper: returns the field at offset +0x64 of `obj`, an alternate
  * HUD label string (sibling of fn_8014C830, which uses +0x14). */
@@ -1680,7 +1680,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         tA0.scale = remapRange(lbl_80561648, sOneScale, lbl_80561674 * tA0.scale, tA0.scale, f24);
                         f24 = lerpFloat(lbl_80561648, sOneScale, f24);
                         tA0.color = packRGBAColor((u8)(lbl_80561690 * f24),
-                            ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
+                            ((u8 (*)(s32))getRedChannelBits16)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
                         hudSetEntryText(&tA0, &sTextFormatArg, fn_8014C830((s32)p8));
                     }
                 } else {
@@ -1692,9 +1692,9 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                         CopyTextEntry(&tC0, ta);
                         CopyTextEntry(&tE0, tb);
                         tC0.color = packRGBAColor(getAlphaChannel(tC0.color),
-                            ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
+                            ((u8 (*)(s32))getRedChannelBits16)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
                         tE0.color = packRGBAColor(getAlphaChannel(tE0.color),
-                            ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
+                            ((u8 (*)(s32))getRedChannelBits16)(col), ((u8 (*)(s32))getGreenChannel)(col), ((u8 (*)(s32))getRedChannel)(col));
                         hudPrintFormatted(&tC0, (s32)&tE0, &sTextFormatArg, names.c, f24);
                     }
                 }
@@ -1761,7 +1761,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             scaleRectAboutCenter(&r210, f29 + f28 * f24);
                             alpha = (f29 - f24) * (f32)(u8)getAlphaChannel(c);
                             col2 = packRGBAColor((u8)alpha,
-                                ((u8 (*)(u32))fn_8014C820)(c), ((u8 (*)(u32))getGreenChannel)(c), ((u8 (*)(u32))getRedChannel)(c));
+                                ((u8 (*)(u32))getRedChannelBits16)(c), ((u8 (*)(u32))getGreenChannel)(c), ((u8 (*)(u32))getRedChannel)(c));
                             r210.x = r210.x + f25 * ((f32)(i - 2) * (r210.w - r1E8.w));
                             ((void (*)(void *, u32, s32))drawArtPanel)(&r210, col2, bcVal);
                         }
