@@ -1559,7 +1559,7 @@ void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
 #undef kBadSurfTypeMsg
 }
 #pragma scheduling on
-void mrModelNoopGroupHook(void) {
+/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at lbl_804CA088; these objects need no setup. */ void mrModelNoopGroupHook(void) {
     /* No-op per-group hook passed to VisitGroupIds during group-list traversal:
        the caller only needs to walk the groups, so this does nothing. */
 }
