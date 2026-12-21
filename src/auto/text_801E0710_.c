@@ -269,7 +269,7 @@ extern void addVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void scaleVector2(Vec2_801E0890 *, Vec2_801E0890 *, f32);
 extern void subtractVector2(Vec2_801E0890 *, Vec2_801E0890 *, Vec2_801E0890 *);
 extern void normalizeVector2(Vec2_801E0890 *);
-extern void fn_80160B14(void *);
+extern void freeRingAllocBlockAlias(void *);
 extern void expandVec2ToVec3(void *, Vec2_801E0890 *);
 extern f32 sampleBaseGroundHeight(f32, f32);
 extern void queueGroundInfluenceBool(f32 *, s32, f32, f32);
@@ -457,7 +457,7 @@ void buildBoostAreas(void *arg0) {
             } else {
                 Abend_Log((const char *)(ref + 0x58), ((s32 (*)(void *))(*(void ***)item)[2])(item));
             }
-            fn_80160B14(poly);
+            freeRingAllocBlockAlias(poly);
             if (ok == 0) {
                 s32 ri = *(volatile s32 *)&obj->count - 1;
                 if (ri >= 0 && ri < *(volatile s32 *)&obj->count) {
