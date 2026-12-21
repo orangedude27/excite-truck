@@ -3350,7 +3350,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_800EF804(void* self,
 }
 
 /* Returns the f32 field at offset 0x40 of a sequence player (the value set by setSeqPlayerParam0x40Atomic). */
-extern "C" f32 fn_800EF9F8(void* seqPlayer) {
+extern "C" f32 getSeqPlayerField40(void* seqPlayer) {
     return *(f32*)((u8*)seqPlayer + 0x40);
 }
 
