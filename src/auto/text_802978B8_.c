@@ -47,14 +47,14 @@ struct Obj {
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void *s_shadowVolumeTint;
+extern void *sShadowVolumeHandle;
 void destroyStaticShadows(void);
 extern void allocStaticShadowRecords(void);
 /* Initialize the static-shadow module: clear the listener list, allocate the shadow record array, and seed the shadow-volume handle with its sentinel. */
 void initStaticShadows(void) {
     clearShadowListeners();
     allocStaticShadowRecords();
-    s_shadowVolumeTint = (void *)0x50000000;
+    sShadowVolumeHandle = (void *)0x50000000;
 }
 
 #define gListenerCount gShadowListenerCount /* number of registered shadow listeners */
@@ -69,7 +69,7 @@ void initStaticShadows(void) {
 #pragma scheduling 603
 /* If the shadow volume handle is ready, apply the current camera flag, draw the shadow volume records and notify listeners, then finish the alpha overlay; otherwise log the failure once. */
 void drawShadowVolumes(void) {
-    if (DrawList_BeginAlphaOverlay(s_shadowVolumeTint)) {
+    if (DrawList_BeginAlphaOverlay(sShadowVolumeHandle)) {
         drForwardCullModeSwap((*(unsigned int *)((char *)getSceneState() + 0x10) >> 1) & 1);
         drawShadowVolumeRecords();
         notifySceneListeners();
@@ -105,7 +105,7 @@ void fn_8029798C(void *modelSource, void *sourceMatrix, int groupMask, float fad
 
 /* Set the static-shadow module's shadow-volume handle (0x50000000 sentinel at init, 0 to clear). */
 void setShadowVolumeHandle(void* shadowVolumeHandle) {
-    s_shadowVolumeTint = shadowVolumeHandle;
+    sShadowVolumeHandle = shadowVolumeHandle;
 }
 
 
@@ -210,6 +210,8 @@ void drawShadowVolumeRecords(void) {
     float zero;
     float one;
     float five;
+    float speed;
+    float value;
 
     camera = DrawList_getCurrentMatrix();
     cameraPosition = *(TmpVec *)((char *)camera + 0x24);
@@ -220,15 +222,13 @@ void drawShadowVolumeRecords(void) {
     five = lbl_80564588;
 
     for (; i < lbl_8055F7AC; offset += 0x40, i++) {
-        float speed;
-        float value;
         float cur;
         float tmp;
         float t;
         record = (char *)lbl_8055F7A8 + offset;
         speed = GetPlayerSpeed(-1);
         speed = speed * speed;
-        if (PSVECSquareDistance(&cameraPosition, record + 0x2C) * speed >
+        if (speed * PSVECSquareDistance(&cameraPosition, record + 0x2C) >
             *(float *)(record + 0x3C) * *(float *)(record + 0x3C)) {
             tmp = (float)mslSqrt();
             cur = *(float *)(record + 0x38);
