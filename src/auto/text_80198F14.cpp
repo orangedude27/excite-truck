@@ -6562,7 +6562,8 @@ extern "C" float getShapeHalfHeight(void* shape) {
     return *(float*)((char*)shape + 0x28);
 }
 
-/* Default vtable method returning the constant 0. */
+/* Default shape-vtable accessor (slot next to the radius/half-height getters): a shape
+   that does not provide the queried feature answers 0. */
 extern "C" s32 alwaysZeroShapeSlot(void) {
     return 0;
 }
