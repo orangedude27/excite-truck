@@ -52,7 +52,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned char u8;
 typedef float f32;
-extern void fn_802885C0(void);
+extern void emptySubsystemInitStub(void);
 extern void sortCarsByPlayerDistance(void);
 extern void fn_802887EC(void);
 extern f32 sDistanceSortScale;
@@ -405,7 +405,7 @@ void startupGameSubsystems(void) {
     updateStuntCarEffects();
     sortCarsByPlayerDistance();
     fn_802887EC();
-    fn_802885C0();
+    emptySubsystemInitStub();
 }
 
 /* Draw the race-world geometry that sits between the race-subsystem reset and the model-batch
@@ -919,7 +919,7 @@ void destroyCarSnapshotPool(void) {
 
 /* No-op subsystem initializer: called last in the global init sequence
  * (startupGameSubsystems); this build leaves it empty. */
-void fn_802885C0(void) {}
+void emptySubsystemInitStub(void) {}
 
 #pragma push
 #pragma scheduling off
