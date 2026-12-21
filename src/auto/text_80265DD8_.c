@@ -69,7 +69,7 @@ typedef struct NoiseWalk {
  * function has named yet keep their raw w/f names. */
 typedef struct Camera {
     int index;                    /* 0x000: which record this is (0..3) */
-    int command;                  /* 0x004: request for the mode handler (0x15 from fn_80269BB0) */
+    int command;                  /* 0x004: request for the mode handler (0x15 from computeCameraTransformForMode) */
     float f008, f00C;             /* 0x008 */
     int mode;                     /* 0x010: camera mode in use, 0..0x21 (10 = nothing yet) */
     int wantedMode;               /* 0x014: mode asked for; out-of-range falls back to 4 */
@@ -2404,7 +2404,7 @@ void updateCameraPerFrame(char *p, unsigned char *flag, int arg)
     *((float *) (p + 0x154)) = *((float *) (p + 0x158)) = lbl_80563C20;
   }
 }
-void fn_80269BB0(int idx, unsigned int sel, int *out, float *outf) {
+void computeCameraTransformForMode(int idx, unsigned int sel, int *out, float *outf) {
 #pragma use_lmw_stmw off
     Rec2_80269BB0 r;
     Rec2_80269BB0 *p = (Rec2_80269BB0 *)lbl_80499080 + idx;
@@ -2656,11 +2656,11 @@ extern float lbl_80563CBC, lbl_80563C2C, lbl_80563C20, sCurrentGameTime;
     }
 }
 #pragma pop
-    extern void fn_80269BB0(int, unsigned int, int *, float *);
+    extern void computeCameraTransformForMode(int, unsigned int, int *, float *);
 void fn_8026A49C(int index, unsigned int selector, int *outMatrix, float *outScalar) {
     /* Tail-call the shared routine that copies record `index` from the transform
        table, applies the `selector` operation, and returns a 3x4 matrix + scalar. */
-    fn_80269BB0(index, selector, outMatrix, outScalar);
+    computeCameraTransformForMode(index, selector, outMatrix, outScalar);
 }
 
 #pragma scheduling on
