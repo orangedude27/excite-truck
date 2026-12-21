@@ -1316,7 +1316,7 @@ extern int sceneObjectMatchesName(void *slot, const char *name);
 extern void *getSceneObjectByName(int slot, const char *name);
 extern void *operatorNewArray(int, void *, int);
 extern void *constructNewArray(int, void (*)(void), int, int, int);
-extern void fn_8028A32C(void);
+extern void noopSmokeCarTabRowCtor(void);
 extern char lbl_80348B7C[] /* "smoke car tab" */, lbl_80348B8C[] /* "radiator" */;
 extern int lbl_8055C88C /* "arm" */, lbl_8055C890 /* "count" */, lbl_8055C898 /* "dir" */;
 /* The table's rows are allocated as one block with a header (element size at +0
@@ -1326,7 +1326,7 @@ extern int lbl_8055C88C /* "arm" */, lbl_8055C890 /* "count" */, lbl_8055C898 /*
  * constructor over the rows and returns the first one. */
 static inline void *fn_8028A1A4_newArray(int count) {
     return constructNewArray((int)operatorNewArray(count * 0x68 + 0x10, lbl_80348B7C, count * 0x68),
-                       fn_8028A32C, 0, 0x68, count);
+                       noopSmokeCarTabRowCtor, 0, 0x68, count);
 }
 #pragma cplusplus on
 typedef struct Vec3 { float x, y, z; } Vec3;
@@ -1428,7 +1428,7 @@ int buildRadiatorSmokeTracks(int smokeMan) {
 
 /* Empty element constructor for the array of 0x68-byte "smoke car tab" rows
  * built by fn_8028A1A4_newArray (constructNewArray); the rows need no setup. */
-void fn_8028A32C(void) {}
+void noopSmokeCarTabRowCtor(void) {}
 
 extern float lbl_805642B4;
 extern void *GetCarSnapshot(int);
