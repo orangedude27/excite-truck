@@ -414,7 +414,7 @@ extern int rmemcardRecover(void);
 extern void rmemcardCorruptReset(void);
 extern void recoverNandSpace(int);
 /* NAND device availability check: hardwired to 1 (device present) in this build, gating save/menu paths that call it. */
-u32 nandDeviceIsPresent(void) { return 1; }
+/* NAND device availability check: hardwired to 1 (device present) in this build; gates the NAND save/menu paths that call it. */ u32 nandDeviceIsPresent(void) { return 1; }
 
 /* Names for the state and helpers of this "rmemcard" NAND module (the debug
  * strings it logs are all prefixed "rmemcard: ").  The project cannot rename
