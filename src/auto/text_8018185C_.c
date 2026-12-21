@@ -2944,8 +2944,9 @@ void fn_8018A9F0(void *arg0, void *arg1)
   *((int *) (((char *) arg1) + 0xFA4)) = *((int *) ((*((char **) (((char *) arg0) + 0x26C0))) + 0xDC));
 }
 
-/* Set the truck's physics float at +0x25DC, the first of the triplet at
- * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState/fn_80183E7C) sets to 0/0/1. */
+/* Store a float at +0x25DC of the truck object, the first of the triplet
+ * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState/fn_80183E7C) sets to 0/0/1.
+ * Twin setter of setTruckSteerValue, which the same field's steering callers use. */
 void setTruckFloat25DC(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
 
 /* Set the truck's +0x25DC physics float (same field as setTruckFloat25DC); callers such
