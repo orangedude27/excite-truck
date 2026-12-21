@@ -470,8 +470,8 @@ unsigned char getEntryByte1F3(void *entry) {
 }
 
 /* Return the address of the embedded field at offset 0x18C of base. */
-int getFieldAddress18C(int base) {
-    return base + 0x18C;
+/* Return the address of the embedded field at offset 0x18C of obj (address getter, like getEffectArrayElement). */ int getFieldAddress18C(int obj) {
+    return obj + 0x18C;
 }
 
 /* Return the int field at offset 0xC of the nw4r::ef effect object. */
