@@ -725,8 +725,8 @@ handled:
 }
 #pragma cplusplus off
 /* MenuList_GetEdited: returns the edited flag (MenuListObject.edited at +0x28), set when the text field is finalized. */
-u8 menuListGetEdited(void *menu) {
-    return ((MenuListObject *)menu)->edited;
+/* MenuList_GetEdited: returns the edited flag (MenuListObject.edited at +0x28), set when the text field is finalized. */ u8 menuListGetEdited(void *menuList) {
+    return ((MenuListObject *)menuList)->edited;
 }
 
 /* Return the length of the menu list's text field, not counting a trailing '_' placeholder marker. */ s32 MenuList_GetTextLength(void *list) {
