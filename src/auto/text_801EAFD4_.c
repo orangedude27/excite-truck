@@ -988,7 +988,4 @@ extern "C" void releaseEBModelNode(s32 unused, void *node, s32 textureId) {
 /* Unreferenced empty stub (blr only) at the end of the model-system unit. */ void noopStub801EC19C(void) {
 
 }
-extern s32 gEBGetterTable[];
-extern s32 cacheGetterResult(s32 *, s32);
-extern void applyWordRelocation(void *, s32);
-#pragma dont_inline on
+
