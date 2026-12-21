@@ -340,7 +340,7 @@ char *getMaterialTypeName(unsigned int matType) {
 /* Default texture-compatibility callback used by fn_802CA898 (called through an
  * int(*)(int,int,int) cast): always reports true (1), so a matched slot's state
  * is never reset. */
-char textureCompatAlwaysOk(void) { return 1; }
+/* Default texture-compatibility callback (called via an int(*)(int,int,int) cast from fn_802CA898): always reports 1, so a matched slot's state is never reset. */ char textureCompatAlwaysOk(void) { return 1; }
 /* True when the path's first byte is '*' (0x2A), marking a special extraction name. */
 int texIsExtractionName(const unsigned char *path) {
     /* True when the path begins with '*' (0x2A), the marker for a special texture extraction name. */
