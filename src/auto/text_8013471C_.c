@@ -772,7 +772,7 @@ void aiDriverStubZeroOutputs(void *self, void *arg1, void *arg2, s32 *outA, s32 
 }
 
 /* Default/stub implementation: reports no result (zero). */
-s32 aiDriverStubZeroResult(void) {
+/* Shared NullDriver/ParkDriver vtable +0x20 default: reports a zero result. */ s32 aiDriverStubZeroResult(void) {
     return 0;
 }
 
