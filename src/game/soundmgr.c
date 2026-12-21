@@ -245,7 +245,7 @@ extern char lbl_8033BEE8[];
 /* No-op member of soundmgr.cpp.  It sits between the SoundManager destructor
  * (SoundMgr_destroy) and the small accessors of a sound object (SoundMgr_setSlotData seeds an
  * emitter slot, setSoundObjectFlag8C sets the +0x8C flag), next to two other empty stubs,
- * fn_80207C4C and fn_80207C7C: the shipped build compiled their bodies away, so
+ * nullMixerDeviceNoopSlot44 and fn_80207C7C: the shipped build compiled their bodies away, so
  * each is just a return.  Nothing in the recovered code calls this one. */
 /* Empty Null Mixer device method: the Null Mixer device answers voice-backend vtable slot +0x40 with this return-only stub, like the SPU layer's empty routine; nothing in this build does anything there. */ void nullMixerDeviceMethodStub(void) {
 	return;
@@ -254,7 +254,7 @@ extern char lbl_8033BEE8[];
 /* Second of the three empty members of soundmgr.cpp in this stretch (see the note
  * on nullMixerDeviceMethodStub): the shipped build compiled its body away, leaving a bare return,
  * and nothing in the recovered code calls it. */
-void fn_80207C4C(void) {
+void nullMixerDeviceNoopSlot44(void) {
 	return;
 }
 
