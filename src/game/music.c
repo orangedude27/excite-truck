@@ -20,9 +20,9 @@ void stopMusic(void) {
 }
 
 extern void *gActiveSongId;
-/* Return gActiveSongId, the index of the currently active music track (compared against the requested track gRequestedSongIdx). */
-void* getActiveSongId(void) {
-    return gActiveSongId;
+/* Get the index of the music track now playing (compared against the requested track gRequestedSongIdx). */
+int getActiveSongId(void) {
+    return (int)gActiveSongId;
 }
 
 #include "types.h"
