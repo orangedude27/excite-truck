@@ -1323,7 +1323,7 @@ s32 mrModelNeedsSubKeys(void *model) {
 }
 
 extern const char sModelInstancePoolFullPanic[];
-extern const char lbl_8034B3A4[];
+extern const char sModelVariantRangeFmt[];
 /* Create the model instance that draws modelResource at variantIdx, or take a
  * new reference to the one already there, and return its id.  A new instance
  * fills the first empty slot (or extends gModelInstances), records the resource
@@ -1375,7 +1375,7 @@ int mrModelCreateInstance(int modelPath, int modelResource, int variantIdx, int 
         {
             int maxVariant = *(int *)((char *)(unsigned long)modelResource + 0x18);
             if (variantIdx >= maxVariant) {
-                Abend_Panic(lbl_8034B3A4, variantIdx, maxVariant, modelPath);
+                Abend_Panic(sModelVariantRangeFmt, variantIdx, maxVariant, modelPath);
             }
         }
 
