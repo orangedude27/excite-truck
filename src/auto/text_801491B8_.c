@@ -2382,7 +2382,7 @@ extern s32 tryShowPopup(s32, s32);
 #pragma cplusplus reset
 #pragma processor reset
 /* Empty stub callback in the bonus-entry group: does nothing. */
-void bonusStubNoop(void) {
+/* Empty no-op callback in the betamasterVTable stub run before isRacerStillRacing; runs only via its pointer-table entry. */ void bonusStubNoop(void) {
 
 }
 
