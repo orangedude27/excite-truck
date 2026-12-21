@@ -1520,24 +1520,24 @@ extern char lbl_8055B080;
 /* Loads UI/string configuration for the given index from a named resource and fills output fields in output (model handle at +0x488, flags at +0x48C/+0x490/+0x494, hex string at +0x498, 1<<shift at +0x49C) and a name at nameOut+0xEC. */ extern "C" void loadResourceConfig(void *arg0, void *arg1, int arg2, int arg3) {
  /* Loads UI/string configuration for the given index from a named resource and fills output fields. */
  char *base = lbl_8033A060;
- char pathBuffer[0x100]; char nameBuf[0x100]; Unk_801EEA64Iface *resource; Unk_801EEA64Iface *obj; int objId; int value, shift;
- boundedSprintf(pathBuffer,0x100,base+0x174,arg2);
- resource=(Unk_801EEA64Iface *)getQuietValueFile(pathBuffer);
- if(resource != 0 && resource->m10(&lbl_8055B080) != 0) {
-  obj=resource->m8(&lbl_8055B080);
-  objId=obj->m14(base+0x194);
-  boundedSprintf(nameBuf,0x100,base+0x188,arg2,objId);
-  *(int *)((char *)arg0+0x488)=mrModelCreateFromPath(nameBuf,0,arg3);
-  *(int *)((char *)arg0+0x48C)=obj->m1C(base+0x1A0);
-  *(int *)((char *)arg0+0x490)=obj->m1C(base+0x1AC);
-  *(int *)((char *)arg0+0x494)=obj->m1C(base+0x1B8);
-  if(obj->mC(base+0x15C)!=0) {
-   obj->m14(base+0x15C);
-   *(int *)((char *)arg0+0x498)=parseHexString();
-  } else *(int *)((char *)arg0+0x498)=-1;
-  shift=obj->m1C(base+0x1C4);
-  *(int *)((char *)arg0+0x49C)=1<<shift;
-  value=obj->m14(base+0x1D8);
+   char pathBuffer[0x100]; char nameBuf[0x100]; ConfigSection *resource; ConfigSection *obj; int objId; int value, shift;
+  boundedSprintf(pathBuffer,0x100,base+0x174,arg2);
+  resource=(ConfigSection *)getQuietValueFile(pathBuffer);
+  if(resource != 0 && resource->hasSection(&lbl_8055B080) != 0) {
+   obj=resource->getSection(&lbl_8055B080);
+   objId=obj->getValue(base+0x194);
+   boundedSprintf(nameBuf,0x100,base+0x188,arg2,objId);
+   *(int *)((char *)arg0+0x488)=mrModelCreateFromPath(nameBuf,0,arg3);
+   *(int *)((char *)arg0+0x48C)=obj->getInt(base+0x1A0);
+   *(int *)((char *)arg0+0x490)=obj->getInt(base+0x1AC);
+   *(int *)((char *)arg0+0x494)=obj->getInt(base+0x1B8);
+   if(obj->hasEntry(base+0x15C)!=0) {
+    obj->getValue(base+0x15C);
+    *(int *)((char *)arg0+0x498)=parseHexString();
+   } else *(int *)((char *)arg0+0x498)=-1;
+   shift=obj->getInt(base+0x1C4);
+   *(int *)((char *)arg0+0x49C)=1<<shift;
+   value=obj->getValue(base+0x1D8);
   boundedSprintf((char *)arg1+0xEC,0x20,base+0x188,arg2,value);
   releaseValueFile(resource); return;
  }
