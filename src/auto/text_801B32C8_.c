@@ -697,7 +697,7 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
 }
 #pragma cplusplus reset
 #pragma pop
-/* Query stub: always answers 0 (false) in this build. */
+/* Constant-false query stub of the sound unit; answers 0 when run via a dispatch table. */
 s32 alwaysFalseSoundStub(void) {
     return 0;
 }
