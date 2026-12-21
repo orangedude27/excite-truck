@@ -589,7 +589,7 @@ extern "C" void *destroyEffectManager(void *manager, int shouldFree) {
 }
 
 /* No-op stub. */
-void noopStub801E02AC(void) {
+/* Empty stand-in for an effect unit's update/callback slot. */ void noopStub801E02AC(void) {
 
 }
 
