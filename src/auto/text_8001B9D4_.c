@@ -646,34 +646,34 @@ static __inline char *internStatString(s32 *descriptor, char *input) {
     }
     return p;
 }
-s32 createStatRecord(s32 arg0, s32 arg1, s32 arg2) {
-    char *p;
-    void *list;
-    s32 count;
+/* Adds a new (key, name) stat record to stat slot slotIndex: panics if the slot is full, interns the name into the slot's string archive, clears the record's three counter "set" flags (+0x10/+0x1C/+0x28) and refreshes the slot's saved record count in the buffer; returns the new 0x2C-byte record. */ s32 createStatRecord(s32 slotIndex, s32 key, s32 name) {
+    char *internedName;
+    void *slot;
+    s32 recordCount;
     char *records;
     s32 offset;
     char *entry;
-    char *input = (char *)arg2;
-    void *temp;
-    list = gStatSlots[arg0];
-    count = *(s32 *)((u8 *)list + 4);
-    if (count + 1 > *(s32 *)((u8 *)list + 8)) {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD750, arg0, 0x280);
+    char *inputName = (char *)name;
+    void *slotAfterCheck;
+    slot = gStatSlots[slotIndex];
+    recordCount = *(s32 *)((u8 *)slot + 4);
+    if (recordCount + 1 > *(s32 *)((u8 *)slot + 8)) {
+        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD750, slotIndex, 0x280);
     }
-    temp = gStatSlots[arg0];
-    list = temp;
-    count = *(s32 *)((u8 *)list + 4);
-    records = *(char **)list;
-    offset = count * 0x2C;
-    *(s32 *)((u8 *)list + 4) = count + 1;
+    slotAfterCheck = gStatSlots[slotIndex];
+    slot = slotAfterCheck;
+    recordCount = *(s32 *)((u8 *)slot + 4);
+    records = *(char **)slot;
+    offset = recordCount * 0x2C;
+    *(s32 *)((u8 *)slot + 4) = recordCount + 1;
     entry = records + offset;
-    *(s32 *)entry = arg1;
-    p = internStatString(gStatArchiveDesc, input);
-    *(char **)(entry + 4) = p;
+    *(s32 *)entry = key;
+    internedName = internStatString(gStatArchiveDesc, inputName);
+    *(char **)(entry + 4) = internedName;
     *(u8 *)(entry + 0x10) = 0;
     *(u8 *)(entry + 0x1C) = 0;
     *(u8 *)(entry + 0x28) = 0;
-    *(s32 *)(gStatBuffer + arg0 * 0xDAC4 + 0x6E00) = *(s32 *)((u8 *)gStatSlots[arg0] + 4);
+    *(s32 *)(gStatBuffer + slotIndex * 0xDAC4 + 0x6E00) = *(s32 *)((u8 *)gStatSlots[slotIndex] + 4);
     return (s32)entry;
 }
 #pragma pop
