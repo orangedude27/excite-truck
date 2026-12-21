@@ -599,7 +599,7 @@ extern "C" void seqHeapNoopSlot0x1C(void) {
 
 /* No-op virtual method: an empty slot shared by the PSSystem::SeqHeap vtables
  * (lbl_8032E448 at +0x20, lbl_8032E46C at +0x20/+0x44).  Calling it does nothing. */
-extern "C" void fn_80156B54(void) {
+extern "C" void seqHeapNoopSlot0x20(void) {
 }
 
 extern "C" void freeRingAllocBlock(void*);
