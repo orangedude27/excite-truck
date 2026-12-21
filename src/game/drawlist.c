@@ -142,7 +142,7 @@ static char lbl_8034B4CC[] = "mr: letterbox mode";
 extern int isWidescreenOptionSet(void);
 extern int ConfigGetAspectRatio(void);
 extern void setIntOption(int, const char *, int);
-extern void *lbl_8055FC90;
+extern void *gDisplayType;
 /* No-op callback registered under the name "mr" in the drawlist callback table;
  * it does nothing when invoked and is only present to occupy that slot. */
 void fn_802C82C0(void) {
@@ -155,7 +155,7 @@ extern "C" int optionsTableAllocated(void);
 #define LOG_NORMAL_MODE  lbl_8034B4A8
 #define LOG_WIDESCREEN_MODE lbl_8034B4B8
 #define LOG_LETTERBOX_MODE  lbl_8034B4CC
-#define sDisplayType    lbl_8055FC90
+#define sDisplayType    gDisplayType
 #define sWidescreenMode lbl_8055FC8C
 #define sLetterboxMode  lbl_8055FC8D
 #define sScaleX         sDisplayAspectScale
@@ -211,7 +211,7 @@ extern "C" int optionsTableAllocated(void);
 #pragma cplusplus reset
 /* Get the "display_type" setting (0 normal, 1 widescreen, 2 letterbox). */
 void* getDisplayType(void) {
-    return lbl_8055FC90;
+    return gDisplayType;
 }
 
 void DrawList_init(void) {
@@ -249,7 +249,7 @@ void DrawList_init(void) {
     setDisplayMode(0);
     setCachedCullMode(0);
     if (optionsTableAllocated() != 0) {
-        LoadIntOptionValue(1, lbl_8034B498, (int *)&lbl_8055FC90);
+        LoadIntOptionValue(1, lbl_8034B498, (int *)&gDisplayType);
         sDrawlistCallbackId = registerReloadCallback((int)&lbl_8055D02C, (int)fn_802C82C0);
     }
 }
