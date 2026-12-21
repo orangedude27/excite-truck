@@ -21,7 +21,7 @@ void fn_802DB2A4(void) {}
 void finishListSlotRun(s32 slotCount) {}
 
 /* No-op model-manager hook forwarded by mrModelHookNoopThunk; this build leaves it empty. */
-void mrModelHookNoop(void) {}
+/* Empty model-manager hook: called from the water surface path (via mrModelHookNoopThunk with a wave period) but performs no action in this build. */ void mrModelHookNoop(void) {}
 
 /* No-op model-config hook: setWaterAmplitude forwards the water amplitude value
    here, but this build leaves the setter empty. */
