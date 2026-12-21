@@ -680,7 +680,7 @@ extern "C" void *createRecordCollection(int arg0)
     }
 }
 
-void checkPlayerGroupListValid(void) {
+/* Tail-call alias for isCurrentPlayerGroupListValid; its result stays in r3 for the caller. */ void checkPlayerGroupListValid(void) {
     /* Alias that forwards to isCurrentPlayerGroupListValid: validates every entry of the current
      * player's primary group list (the group index is passed through in r3). */
     isCurrentPlayerGroupListValid();
