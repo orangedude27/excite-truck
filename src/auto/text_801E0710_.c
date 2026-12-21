@@ -806,7 +806,7 @@ void fn_801E1684(void) {
     /* No-op placeholder (returns immediately). */
 }
 
-void fn_801E1688(void) {
+void noopBoostUnitStub2(void) {
     /* Empty stub (returns immediately). */
 }
 
