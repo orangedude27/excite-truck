@@ -1133,11 +1133,10 @@ extern "C" void setupTipsOverlay(const KArg *contest, int difficultyType) {
     s_tipTextId = getLocalizedText(s_tipTextBuffer);
 }
 #pragma cplusplus off
+/* Hide the tips/results overlay: clear the on-screen flag and any pending pause.
+   isHideTipsResultsOverlayAlias: also reached through text_802445FC_'s HideOverlay macro. */
 void hideTipsResultsOverlay(void) {
-    #define HideOverlay resetTipsOverlayState
-    /* Hide the tips/results overlay: clear the on-screen flag and any pending pause. */
-    HideOverlay();
-    #undef HideOverlay
+    resetTipsOverlayState();
 }
 
 /* Audio-DSP pending request case 1: redraw the loading/tips overlay (opaque white art, overlay message pass, then the "Tips:LOADING" text). */ void redrawTipsLoadingOverlay(void) {
