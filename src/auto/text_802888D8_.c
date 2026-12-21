@@ -1428,7 +1428,7 @@ int buildRadiatorSmokeTracks(int smokeMan) {
 
 /* Empty element constructor for the array of 0x68-byte "smoke car tab" rows
  * built by fn_8028A1A4_newArray (constructNewArray); the rows need no setup. */
-void noopSmokeCarTabRowCtor(void) {}
+/* Empty element constructor for the array of smoke car tab rows built by buildRadiatorSmokeTracks. */ void noopSmokeCarTabRowCtor(void) {}
 
 extern float lbl_805642B4;
 extern void *GetCarSnapshot(int);
