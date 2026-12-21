@@ -9,7 +9,7 @@ void unusedParticleEntryCtor(void) {
 
 /* No-op "add item to collection" hook called by exportSceneCallbackEntries for each item it
  * collects; this build ignores both and returns the collection unchanged. */
-int fn_802A7BDC(int collection, int item) {
+int noopSceneEntryAdd(int collection, int item) {
     return collection;
 }
 

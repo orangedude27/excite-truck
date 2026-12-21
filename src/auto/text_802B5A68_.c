@@ -381,7 +381,7 @@ __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern s32 setHeapVerboseFlag(void);
 extern s32 clearHeapVerboseFlag(void);
 extern void *getSceneCallbackSingleton(void);
-extern s32 fn_802A7BDC(s32, s32);
+extern s32 noopSceneEntryAdd(s32, s32);
 extern void setupMaterialMapImages(void);
 extern void reloadRoadOpacityTexture(void);
 #pragma push
@@ -405,7 +405,7 @@ extern "C" void exportSceneCallbackEntries(s32 collection) {
         entry = callback->getEntry(0);
         if (entry == 0)
             break;
-        fn_802A7BDC(collection, entry);
+        noopSceneEntryAdd(collection, entry);
         itemCount++;
     } while (itemCount < 10);
     setHeapVerboseFlag();
