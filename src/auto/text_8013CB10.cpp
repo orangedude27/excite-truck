@@ -4760,13 +4760,13 @@ extern "C" void fn_8014434C(void) {
 extern "C" s32 fn_80144350(void) { return 0; }
 
 /* Empty virtual slot closing the zone system's run of unimplemented callbacks
- * (fn_801442D4..fn_80144358); the next stub, fn_8014435C, always returns 1.
+ * (fn_801442D4..fn_80144358); the next stub, alwaysTrueZoneStub, always returns 1.
  * Calling it does nothing; it compiles to a bare 'blr'. */
 extern "C" void fn_80144358(void) {
 }
 
 // Trivial stub in this vtable's callback group; always returns 1 (true).
-extern "C" u32 fn_8014435C(void) { return 1; }
+extern "C" u32 alwaysTrueZoneStub(void) { return 1; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
 extern "C" s32 fn_80144364(void) { return 0; }
