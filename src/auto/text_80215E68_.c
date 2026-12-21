@@ -544,7 +544,7 @@ extern f32 getFrameDeltaTime(void);
 extern void clearUiAnimeDirectionFlag(void);
 extern void setUiAnimeDirectionFlag(void);
 extern void exitUiGroup(void *);
-extern void fn_80217478(void *);
+extern void emptyUiGroupPostCloseHook(void *);
 extern void removeUiAnimeTailNode(void);
 extern void pauseTimer(void);
 extern f32 lbl_80563484, lbl_80563488;
@@ -652,7 +652,7 @@ s32 fn_802168F0(void *arg0) {
     sPrimaryUiGroup = prev;
     if (prev != 0) {
         UiGroup_PointerMove(prev, sPointerScreenX, sPointerScreenY);
-        if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) fn_80217478(sPrimaryUiGroup);
+        if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) emptyUiGroupPostCloseHook(sPrimaryUiGroup);
     }
     removeUiAnimeTailNode();
     if (*(u8 *)((u8 *)arg0 + 0xDE4) == 0) pauseTimer();

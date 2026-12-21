@@ -300,7 +300,7 @@ extern "C" void exitUiGroup(void *menuGroup) {
 #pragma cplusplus off
 /* No-op post-close hook: invoked with the previously active UI menu group after
  * a window finishes closing; intentionally does nothing in this build. */
-void fn_80217478(void) {
+void emptyUiGroupPostCloseHook(void) {
 
 }
 
