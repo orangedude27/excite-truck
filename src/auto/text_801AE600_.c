@@ -921,7 +921,7 @@ void noopRecordMgrRaceCallback(void) {
 
 }
 
-void noopRecordCallback(void) {
+/* Empty record-callback stub invoked per car-lap entry during race-result processing. */ void noopRecordCallback(void) {
     /* Empty stub (no operation). */
 }
 extern int operatorNew(int, const char *);
