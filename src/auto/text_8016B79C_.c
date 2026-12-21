@@ -3480,7 +3480,7 @@ extern "C" s32 isRingChallengeRoundEnded(void *object) {
     return 0;
 }
 #pragma cplusplus off
-u32 fn_80170FD4(void) {
+u32 alwaysTrueStubF(void) {
     /* Constant predicate (returns 1 / true); likely a virtual getter reached through a dispatch table. */
     return 1;
 }
