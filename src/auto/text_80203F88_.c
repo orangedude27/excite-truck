@@ -176,7 +176,7 @@ void fn_8020404C(void) {
  * staticGobListDrawLast) to register the objects that no entry claimed -- i.e. where the
  * track's solid geometry would be built from the freshly loaded data.  It does
  * nothing in this build. */
-void noopTrackSolBuiltHook(void) {
+/* Empty hook called by applyTrackSol after track.sol is applied to the static-object table, before unclaimed objects are registered. */ void noopTrackSolBuiltHook(void) {
 
 }
 
