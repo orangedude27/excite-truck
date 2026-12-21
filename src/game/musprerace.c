@@ -465,7 +465,7 @@ void fn_8020C8FC(void) {
 
 }
 
-void setAudioActive(s8 audioActive) {
+/* Set the cached audio-active flag used to scale pre-race music volume. */ void setAudioActive(s8 audioActive) {
 #define gAudioActive lbl_8055EE40
     /* Set the cached audio-active flag used to scale pre-race music volume. */
     gAudioActive = audioActive;
