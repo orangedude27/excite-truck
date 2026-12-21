@@ -407,10 +407,9 @@ void releaseValueFile(void*);
 void freeNewArrayBlock(s32);
 void fn_80128668(void*);
 #pragma dont_inline on
-/* RealName: GetCarResource. Look up the car layout named carName in
- * gCarResourceList, raising its reference count, and load it through
- * loadCarResource when it is not there yet; the loader's second argument is
- * unused, so this wrapper passes 0. Returns the car resource. */
+/* Wrapper over acquireCarResource for callers that only have a layout name: look
+ * the named car layout up in gCarResourceList (bumping its refcount) and load it
+ * when it is not loaded yet. The loader's second argument is unused here, so 0. */
 void* getCarResource(char* carName) {
     return acquireCarResource((s32)carName, 0);
 }
