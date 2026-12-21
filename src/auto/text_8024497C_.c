@@ -47,7 +47,7 @@ void fn_802449A0(void) {
     };
     struct MenuEntry {
         void *label;
-        int type;
+        unsigned int type;
         void *value;
         int flags;
         int id;
@@ -163,7 +163,7 @@ void fn_80244C50(void) { loadCarClassObjects(); }
 /* Callback that tears down the car-class search manager used for car-name
  * lookups, delegating to freeCarClassObjects (clear class cache, release the loaded
  * manager and null its global).  Pairs with fn_80244C50, which loads it. */
-void fn_80244C54(void) { freeCarClassObjects(); }
+void UnlockList_carClassTeardownCallback(void) { freeCarClassObjects(); }
 
 /* The window's fields, read through these offsets; the game's symbols cannot
  * be named, so these accessors are what the code uses. */
