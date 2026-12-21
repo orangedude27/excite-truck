@@ -7,7 +7,7 @@
 
 extern void refreshSkagbagFieldCache(int);
 extern float alwaysZeroVirtualGetter(void);
-extern float fn_802C8FEC(void);
+extern float getViewportAspect(void);
 extern float fn_802C973C(void);
 extern double __ieee754_tan(double);
 extern double atan(double);
@@ -728,7 +728,7 @@ void fn_802AEB3C(volatile u8 *arg0) {
         var_f17 = temp_f0;
     }
     lbl_8055F98C = alwaysZeroVirtualGetter() + var_f17;
-    temp_f18 = fn_802C8FEC();
+    temp_f18 = getViewportAspect();
     temp_f1 = fn_802C973C();
     temp_f2 = (f32) atan((f32) __ieee754_tan(temp_f1 * f32Half) / temp_f18);
     temp_f18_2 = lbl_80564B44 * temp_f2;

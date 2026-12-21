@@ -696,7 +696,7 @@ void fn_802C8E70(const float *arg0, float *arg1)
 }
 /* Returns the current viewport aspect ratio (width / height), cached in lbl_8055FC6C
    by viewport setup and used to scale projected vertical coordinates. */
-float fn_802C8FEC(void) { return lbl_8055FC6C; }
+float getViewportAspect(void) { return lbl_8055FC6C; }
 
 extern float s_floatEpsilon[];
 extern float gCameraNearClip, gCameraFarClip;
