@@ -89,7 +89,7 @@ void ConfigReadSystemSettings(void) {
 
 /* Config subsystem shutdown hook: a no-op, since the config module holds no
  * resources to release (called from the kernel teardown sequence KERNEL_Shutdown). */
-void ConfigShutdown(void) {}
+/* Config subsystem shutdown hook: a no-op, since the config module holds no resources to release (called from KERNEL_Shutdown). */ void ConfigShutdown(void) {}
 
 /**
  * @brief Cache the two Bluetooth-WPAD settings of the system config.
