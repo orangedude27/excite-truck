@@ -78,7 +78,7 @@ static inline void mtx33_mult_vec(const float *m, const float *v, float *d) {
 /* No-op element-constructor callback for fn_8002F53C: initUiCameraTable passes it
  * when constructing the two 0x78-byte objects of the array at gUiCameraTable,
  * which need no per-element initialization. */
-void uiCameraEntryCtor(void) {}
+/* No-op element constructor passed by fn_8002F53C when building the gUiCameraTable array. */ void uiCameraEntryCtor(void) {}
 
 #pragma scheduling on
 void fn_80253258(void)
@@ -726,7 +726,7 @@ extern void mrModelDrawIfVisible(s32, void *, s32, float);
 #pragma scheduling on
 void fn_802543FC(void *arg0)
 {
-  extern void *DrawList_getCurrentMatrix();
+  extern void *DrawList_getCurrentMatrix(void);
   extern s32 fn_802C7A34(s32, void *, s32);
   extern void MRModel_SubmitInstanceAt(s32, void *, s32, s32);
   struct Vec3 {
@@ -740,18 +740,20 @@ void fn_802543FC(void *arg0)
   void *p;
   s32 index;
   struct Vec3 *point;
-  float difference;
+  register float difference;
+  u8 *temp;
   if ((*((s32 *) (base + 0x28))) != (-1))
   {
     v = *(struct Vec3 *) DrawList_getCurrentMatrix();
-    point = (struct Vec3 *) (base + ((*((s32 *) (base + 0x2C))) * 12) + 0x3C);
+    temp = base + 0x3C;
+    point = (struct Vec3 *) (temp + ((*((s32 *) (base + 0x2C))) * 12));
     point->x = v.x;
     point->y = v.y;
     point->z = v.z;
     point = (struct Vec3 *) (base + ((*((s32 *) (base + 0x30))) * 12) + 0x3C);
-    point->x = -1.0f * v.x;
-    point->y = -1.0f * v.y;
-    point->z = -1.0f * v.z;
+    point->x = v.x * -1.0f;
+    point->y = v.y * -1.0f;
+    point->z = v.z * -1.0f;
     p = *((void **) (base + 0x3FC));
     if (p != 0)
     {
@@ -868,12 +870,12 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
     getMRJTItemPosition(stack.sp20, arg1, lbl_8055C180);
     getMRJTItemPosition(stack.sp14, arg1, lbl_8055C188);
     {
-      float m1 = stack.sp20[1] + (lbl_80563A18 * (stack.sp2c[1] - stack.sp20[1]));
-      float m0 = stack.sp20[0] + (lbl_80563A18 * (stack.sp2c[0] - stack.sp20[0]));
-      float m2 = stack.sp20[2] + (lbl_80563A18 * (stack.sp2c[2] - stack.sp20[2]));
-      stack.sp8[0] = m0;
+      float m2 = stack.sp20[2] + (0.5f * (stack.sp2c[2] - stack.sp20[2]));
+      float m1 = stack.sp20[1] + (0.5f * (stack.sp2c[1] - stack.sp20[1]));
+      float m0 = stack.sp20[0] + (0.5f * (stack.sp2c[0] - stack.sp20[0]));
       v->v18 = m0 - stack.sp14[0];
       stack.sp8[1] = m1;
+      stack.sp8[0] = m0;
       v->v1C = m1 - stack.sp14[1];
       stack.sp8[2] = m2;
       v->v20 = m2 - stack.sp14[2];
@@ -895,15 +897,15 @@ void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
     if (inf->flag0 != 0)
     {
       float distance = GetWheelTireRadius(inf->id18);
-      float scale = -(lbl_80563A3C + inf->f440);
-      float lateral;
+      float scale = -(0.1524f + inf->f440);
       float zero = 0.0f;
+      float lateral;
       float v24 = stack.sp8[0] + (v->v18 * scale);
       float v28 = stack.sp8[1] + (v->v1C * scale);
       float v2C = stack.sp8[2] + (v->v20 * scale);
       v->v28 = v28;
-      v->v24 = v24;
       v->v2C = v2C;
+      v->v24 = v24;
       lateral = zero + ((-v->v44) + ((-inf->f43C) + distance));
       v->v24 = v24 + (v->vC * lateral);
       v->v28 = v28 + (v->v10 * lateral);
