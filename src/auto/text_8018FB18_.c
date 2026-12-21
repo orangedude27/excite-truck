@@ -1397,7 +1397,7 @@ extern "C" void resetHybridSoundTiming(void *hybrid) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_801B6660(void);
+extern "C" void noopHybridOffsetQueryHook(void);
 #pragma use_lmw_stmw off
 /* Sum the scaled offsets reported by the hybrid's two child drivers into outX/outY, then clear a flag byte on the object held at +0x20. */ extern "C" void queryHybridOffset(void *hybrid, s32 inX, s32 inY, s32 *outX, s32 *outY, f32 scale) {
     /* Query a base offset and a child object's offset via two virtual calls,
@@ -1422,7 +1422,7 @@ extern "C" void fn_801B6660(void);
     ((OffsetSource *)*(void **)((u8 *)hybrid + 8))->getOffset(inX + baseX, inY + baseY, &childX, &childY, scaleValue);
     *outX = baseX + childX;
     *outY = baseY + childY;
-    fn_801B6660();
+    noopHybridOffsetQueryHook();
     *(u8 *)((u8 *)*(void **)((u8 *)hybrid + 0x20) + 0x260C) = 0;
 }
 #pragma use_lmw_stmw reset
