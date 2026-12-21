@@ -74,7 +74,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void setPanelPosition(void *, float *);
   extern void scaleVec3(float *, float *, float);
   extern long getPanelChildByIndex(void *, long);
-  extern long fn_801C00F0(void *);
+  extern long getObjectTypeTag(void *);
   extern void setSpherePosition(void *, float *);
   extern void translateTransformByPoint(float *, const float *);
   extern void setPanelLocalMatrix(void *, const void *);
@@ -177,7 +177,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     cb = getPanelChildByIndex(found, 0);
     if (cb != 0)
     {
-      if (((unsigned) (((int) fn_801C00F0((void *) cb)) - 0x53500000)) == 0x4852U)
+      if (((unsigned) (((int) getObjectTypeTag((void *) cb)) - 0x53500000)) == 0x4852U)
       {
         setSpherePosition((void *) cb, frame.sp8);
       }
@@ -635,7 +635,7 @@ extern void addOffsetVector(void *, void *);
 }
 
 /* Returns the 4-byte type tag (four-character code) at offset +0x18 of `obj`, which callers compare against tags such as 'SPHR'. */
-long fn_801C00F0(void *obj) { return *(long *)((char *)obj + 0x18); }
+long getObjectTypeTag(void *obj) { return *(long *)((char *)obj + 0x18); }
 
 long getPanelChildByIndex(void *panel, long index) {
     // Bounds-checked lookup of an entry in the pointer array embedded at +0x14 of obj (its length is at +0x24);
