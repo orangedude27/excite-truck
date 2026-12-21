@@ -3687,7 +3687,7 @@ extern "C" void fn_8015CDD8(void) {
 /* Bonus-tracker type getter: returns category index 14 (0xE), the "ring"
  * entry a tracker's GetType() uses to index the bonus-category name tables
    * (the category name tables). */
-extern "C" s32 fn_8015CE48(void) {
+extern "C" s32 getRingTrackerCategory(void) {
     return 0xE;
 }
 
