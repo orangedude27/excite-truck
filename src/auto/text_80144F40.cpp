@@ -3005,7 +3005,7 @@ extern "C" void refreshUiScreenElements(void *uiScreen, void *unused) {
  * and the adapter sub-object's virtuals (getInvalidMenuItemValue .. adapterSubobjectNoopDtor, vtable
  * sAdapterVtable).  Nothing calls it by name, so it runs only when reached
  * through the pointer table its entry sits in. */
-extern "C" void uiClassEmptyStub(void) {
+/* Empty no-op virtual stub, last of the five unimplemented uiClass stubs; runs only when reached through the vtable pointer table. */ extern "C" void uiClassEmptyStub(void) {
 
 }
 
