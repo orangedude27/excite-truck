@@ -763,9 +763,8 @@ extern int sScreenWidth;
 extern int sScreenHeight;
 extern void drawSolidScreenQuad(int, int, int, int, int);
 #pragma dont_inline on
-/* Set up drawlist/GX state through DrawList_BeginProjection with mode -1. The surrounding
-   dont_inline pragma keeps this wrapper a real call (a tail branch) rather than
-   letting DrawList_BeginProjection be inlined. */
+/* Begin an ortho draw-list pass with texture slot -1 (DrawList_beginOrthoProjection(-1));
+ * the dont_inline pragma keeps this wrapper a real tail call. */
 void DrawList_beginOrthoDefault(void) {
 #pragma dont_inline off
     DrawList_beginOrthoProjection(-1);
