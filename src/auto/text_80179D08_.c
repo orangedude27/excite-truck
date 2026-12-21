@@ -419,7 +419,7 @@ void refreshNodeWorldTransform(void *object) {
 }
 
 /* Empty stub (no operation). */
-void noopStub(void) {
+/* Unreferenced empty stub (single blr) between the container-child append helper and copyBytes. */ void noopStub(void) {
 
 }
 
