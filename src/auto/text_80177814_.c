@@ -2,7 +2,7 @@
 #include <string.h>
 #pragma ppc_psq_save off
 extern void *sRecordPlayerCount;
-extern char lbl_8055E45D;
+extern char gGlobalModeFlagPrevFrame;
 extern char menuHoldsGamePrevFrame;
 extern int gameStateBlock;
 extern int activeCarCount;
@@ -372,7 +372,7 @@ void fn_80177F40(void)
     lbl_8055E458 = (void *) ((((int) lbl_8055E458) + 1) & ~f);
   }
   fn_8026C014(1);
-  lbl_8055E45D = lbl_8055E45C;
+  gGlobalModeFlagPrevFrame = lbl_8055E45C;
   menuHoldsGamePrevFrame = menuHoldsGameFlag;
   expireReplayHistory(0, lbl_8055E45C);
   saved = physicsReadyFlag;
@@ -1203,7 +1203,7 @@ void fn_80178DD4(int arg0)
   menuHoldsGameFlag = var_r31;
   menuHoldsGamePrevFrame = var_r31;
   lbl_8055E45C = var_r31;
-  lbl_8055E45D = var_r31;
+  gGlobalModeFlagPrevFrame = var_r31;
   registeredElementCount = var_r31;
   *((int *) (base + 0x22E8)) = var_r31;
   *((int *) (base + 0x2E0)) = var_r31;
@@ -1645,10 +1645,10 @@ void* getRecordPlayerCount(void) {
     return -1;
 }
 
-extern char lbl_8055E45D;
+extern char gGlobalModeFlagPrevFrame;
 char fn_801796B4(void) {
     /* Return the cached global mode flag byte (a per-frame snapshot of lbl_8055E45C) used to switch controller update mode. */
-    return lbl_8055E45D;
+    return gGlobalModeFlagPrevFrame;
 }
 
 /* Set the "a menu holds the game" flag menuHoldsGameFlag.  The frame update
