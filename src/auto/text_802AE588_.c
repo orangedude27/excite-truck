@@ -1619,7 +1619,7 @@ void fn_802B05D8(void) { fn_802C10C8(); }
     return gWaterLayerMode;
 }
 
-char isSoftWaterMapPresent(void) {
+/* Returns s_softWaterMapPresent, the startup flag (isResourceRegistered on "swlmap.tex") recording whether the soft-water map texture is present; callers use it to pick the no-texture fallback when 0. */ char isSoftWaterMapPresent(void) {
     /* Returns s_softWaterMapPresent, the startup flag (set by isResourceRegistered on
      * "swlmap.tex") recording whether the soft-water map texture is present;
      * callers use it to pick the no-texture fallback when it is 0. */
