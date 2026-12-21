@@ -188,12 +188,12 @@ void setPlayerDriverSlot(void *carDefId, int slotIndex) {
     setupPlayerDriver(carDefId, slotIndex);
 }
 
-/* RealName: resetPlayerDriver. Tail-calls resetPlayerDriver (-> initDriverRecord), passing `index`
- * through in r3, to reset base-table driver slot `index` to a fresh default
- * "Player-(index+1)" record: zeroed, id cleared to -1000, name/bounds set, and the
- * two lookup bytes cleared. Callers reset each player slot before binding a real driver. */
-void resetDriverSlot(int index) {
-    resetPlayerDriver();
+extern void resetPlayerDriver(int driverIndex);
+/* Reset base-table driver slot `driverIndex` to a fresh default "Player-(index+1)" record
+ * (zeroed, id -1000, name/bounds set, lookup bytes cleared) by tail-calling resetPlayerDriver,
+ * which forwards to initDriverRecord with the index in r3. */
+void resetDriverSlot(int driverIndex) {
+    resetPlayerDriver(driverIndex);
 }
 
 /* Initialize one entry of the per-context league map to the identity: context 'leagueId' maps to league 'leagueId'. */ void initLeagueEntry(int unusedCtx, int leagueId) {
