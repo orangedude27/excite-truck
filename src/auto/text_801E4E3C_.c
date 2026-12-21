@@ -3,11 +3,9 @@
 
 extern char sUnitShutdownRecord[4];
 extern void fn_8000D838(void *queue);
+/* .ctors startup thunk: tag this unit's static-destructor record (0x31) and chain it onto the global destructor list so it runs at program exit. */
 void registerModuleShutdownRecord(void) {
-#define gStaticObject sUnitShutdownRecord
-    /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
-    fn_8000D838(gStaticObject);
-#undef gStaticObject
+    fn_8000D838(sUnitShutdownRecord);
 }
 
 #pragma force_active on
