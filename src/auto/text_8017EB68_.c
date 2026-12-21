@@ -279,7 +279,7 @@ extern void fn_802E8524(int, int);
 /* Ball-body vtable method: `child` points 0x1EC into the owning object, so recover
  * the BallBody base and forward to getBallHorizontalMotion (out params pass through in r4/r5),
  * which reports the placed ball's x/z position and velocity. */
-void fn_8017EB68(void *child) {
+void getBallHorizontalMotionThunk(void *child) {
     getBallHorizontalMotion((char *)child - 0x1EC);
 }
 
