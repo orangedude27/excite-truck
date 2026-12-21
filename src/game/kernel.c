@@ -680,7 +680,7 @@ extern void ConfigShutdown(void);
 extern void shutdownHeapRings(void);
 extern void fn_802E2A58(void);
 extern void Abend_CloseLogFile(void);
-extern void fn_801293C4(void);
+extern void axDspShutdownStub(void);
 extern void File_ShutdownSubsystem(void);
 extern void fn_802E77AC(void);
 extern void checkStackGuard(void);
@@ -707,7 +707,7 @@ void KERNEL_Shutdown(void) {
     shutdownHeapRings();
     fn_802E2A58();
     Abend_CloseLogFile();
-    fn_801293C4();
+    axDspShutdownStub();
     File_ShutdownSubsystem();
     fn_802E77AC();
 }
@@ -942,7 +942,7 @@ extern void StreamEnd(void);
 extern void ConfigShutdown(void);
 extern void shutdownHeapRings(void);
 extern void Abend_CloseLogFile(void);
-extern void fn_801293C4(void);
+extern void axDspShutdownStub(void);
 extern void File_ShutdownSubsystem(void);
 extern void fn_802E77AC(void);
 extern int scanBootArguments(void *);

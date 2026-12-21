@@ -9,7 +9,7 @@ void initAXDmaBuffer(void) {
     gAXDmaBuffer = sAXDmaBufferData;
 }
 
-void fn_801293C4(void) {
+void axDspShutdownStub(void) {
 
 }
 
