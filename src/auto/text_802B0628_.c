@@ -174,7 +174,7 @@ void initBlockPoolManager(void)
 }
 
 /* Destroy the global block-pool manager singleton, freeing all of its storage. */
-void fn_802B0874(void) {
+void shutdownBlockPoolManager(void) {
     destroyBlockPoolManager(&gBlockPoolManager);
 }
 
@@ -236,7 +236,7 @@ void clearEntryList(void) {
     /* Clears the global pool and destroys all entries in gMaterialEntryList, releasing nested handles/rows and freeing each object. */
     extern void __array_delete(void *, void *, int, int);
     extern void releaseTextureHandleSlot(int *);
-    extern void fn_802B0874(void);
+    extern void shutdownBlockPoolManager(void);
     extern void fn_80128668(void *);
     void *entry;
     int entryOffset;
@@ -248,7 +248,7 @@ void clearEntryList(void) {
     int rowOffset;
     int itemOffset;
 
-    fn_802B0874();
+    shutdownBlockPoolManager();
     table = &gMaterialEntryList;
     entryIndex = 0;
     entryOffset = 0;
@@ -350,7 +350,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
     if (gMaterialEntryList.count + 1 <= gMaterialEntryList.capacity) {
         char *obj = (char *)operatorNew(0xA40, sbase + 0x5C);
         if (obj != 0) {
-            unsigned int idx;
+            int idx;
             char buf[0x10];
             *(char **)(obj + 0xC) = obj + 0x18;
             *(int *)(obj + 0x14) = 6;
@@ -395,8 +395,7 @@ extern "C" void fn_802B0B20(void *arg0, void *arg1) {
                     {
                         int t = 1;
                         char tbuf[0x10];
-                        float *pb = &arrB[1];
-                        float *pa = &arrA[1];
+                        float *pa = &arrA[1]; float *pb = &arrB[1];
                         while (1) {
                             boundedSprintf(tbuf, 0x10, lbl_8055CD90, t);
                             if (gr->v01(tbuf) == 0) {
