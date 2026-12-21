@@ -3573,7 +3573,7 @@ extern void scaleCollisionGroup(void *, float);
 /* Writes the default model draw-flag word (0x0FF807FF) into *drawFlags before MRModel_SubmitInstanceAt. */ void initDefaultModelDrawFlags(int *drawFlags) { *drawFlags = 0x0FF807FF; }
 
 /* Virtual accessor returning the fixed constant 0 (false). */
-int fn_8018BF54(void) { return 0; }
+int zeroReturnVirtual(void) { return 0; }
 
 /* No-op stub (empty function). */
 void fn_8018BF5C(void) {
