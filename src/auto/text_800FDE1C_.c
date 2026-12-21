@@ -11,7 +11,7 @@
 #define s_sndDummy sndDummyValue
 extern u32 s_sndDummy;
 
-/* Sound-library object pointer, handed out by fn_800FDE14 (StrmSound unit);
+/* Sound-library object pointer, handed out by getStrmSoundObjectPointerPtr (StrmSound unit);
  * this module's static constructor gives it its default target. */
 #define gpSndObject lbl_8055DE70
 extern u32 gpSndObject;

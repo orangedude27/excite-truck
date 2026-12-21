@@ -202,7 +202,7 @@ extern "C" s32 getStrmSoundPlayer(s8* sound) {
     return (s32)(sound + 0xD8);
 }
 
-extern "C" u32* fn_800FDE14(void) {
+extern "C" u32* getStrmSoundObjectPointerPtr(void) {
     /* Return the address of the sound-library pointer global initialized to the shared nw4r sound dummy value. */
     return &lbl_8055DE70;
 }
