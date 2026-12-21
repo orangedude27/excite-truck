@@ -954,8 +954,7 @@ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int po
 /* initSoundObject writes its first three arguments through this macro. */
 #define initSoundBase() initSoundBase(object, soundName, soundClass)
 #define SOUND_DEFAULT_VALUE lbl_805631FC  /* .sdata2: pooled 0.0f, default for sound parameters */
-extern "C" f32 getDefaultSoundParamValue(void) {
-    /* Return the shared default sound-parameter value (0.0f). */
+/* Returns the shared default sound-parameter value (0.0f); sound objects cache it as their initial parameter when no voice is available. */ extern "C" f32 getDefaultSoundParamValue(void) {
     return SOUND_DEFAULT_VALUE;
 }
 
