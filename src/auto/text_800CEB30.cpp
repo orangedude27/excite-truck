@@ -4480,8 +4480,9 @@ extern "C" void fn_800D0BA0(void) {
     }
 }
 
-/* homebutton GUI vtable stub: reports "false" (0) through this slot, i.e. the
- * queried capability/result is unavailable. */
+/* homebutton::gui::Manager::update overload for raw KPAD status input (vtable
+ * slot +0x28): the manager never handles that input itself, so it reports the
+ * event as unhandled. */
 extern "C" s32 updateManagerUnhandled(void) { return 0; }
 
 extern "C" void wpadExtensionCallback__Q210homebutton10ControllerFll(s32, s32);
