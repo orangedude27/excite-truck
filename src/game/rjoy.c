@@ -1,6 +1,6 @@
 // rjoy — WPAD joystick layer ("rjoy: waiting for WPAD to shut down").
 // Recovered TU window 0x802E77B8..0x802E86CC (see docs/attribution_analysis.md).
-// Static-init thunk fn_802E86CC (+ .ctors slot 0x802ED618) remains in
+// Static-init thunk registerStaticDtorRecord80560000 (+ .ctors slot 0x802ED618) remains in
 // auto/text_802E86CC_.c pending a promotion pass.
 extern void SpuSpeakerConnectThunk(int, int);
 extern int lbl_80507268[];
