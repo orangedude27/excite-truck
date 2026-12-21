@@ -11923,9 +11923,9 @@ extern "C" void setByteField24(void *obj, s8 value) {
     ((u8 *)obj)[0x24] = (u8)value;
 }
 
-extern "C" void setWordField24(void *obj, s32 value) {
-    /* Store a 32-bit value in the word at offset 0x24 of obj. */
-    ((u32 *)obj)[0x24 / 4] = (u32)value;
+/* Store a 32-bit value in the word at offset 0x24 of the given object. */
+extern "C" void setWordField24(void *object, s32 wordValue) {
+    ((u32 *)object)[0x24 / 4] = (u32)wordValue;
 }
 
 #pragma push
