@@ -124,7 +124,7 @@ extern char lbl_803191B4[];
 extern char lbl_80314110[];
 extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
-extern void fn_8006EBF0();
+extern void gkiExceptionHandler();
 extern char lbl_80316EE0[];
 extern char lbl_80315EBC[];
 extern char lbl_80315F80[];
@@ -1513,7 +1513,7 @@ static void gki_remove_pool_from_list_local(UINT8 pool_id)
 extern s32 gkiOsMalloc(void);
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-extern void fn_8006EBF0();
+extern void gkiExceptionHandler();
 extern void fn_8006EC20();
 extern char lbl_80314240[];
 static void gki_remove_pool_from_list_del(UINT8 pool_id) {

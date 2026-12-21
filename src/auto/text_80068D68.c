@@ -124,7 +124,7 @@ extern char lbl_803191B4[];
 extern char lbl_80314110[];
 extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
-extern void fn_8006EBF0();
+extern void gkiExceptionHandler();
 extern char lbl_80316EE0[];
 extern char lbl_80315EBC[];
 extern char lbl_80315F80[];
@@ -3299,7 +3299,7 @@ void *GKI_getbuf(UINT16 size) {
     tGKI_COM_CB *comCb = (tGKI_COM_CB *)((UINT8 *)lbl_803946C0 + 0x54);
 
     if (size == 0) {
-        ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_BUF_SIZE_ZERO, lbl_80314110);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_SIZE_ZERO, lbl_80314110);
         return NULL;
     }
 
@@ -3309,7 +3309,7 @@ void *GKI_getbuf(UINT16 size) {
     }
 
     if (poolIndex == comCb->curr_total_no_of_pools) {
-        ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_BUF_SIZE_TOOBIG, lbl_80314128);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_SIZE_TOOBIG, lbl_80314128);
         return NULL;
     }
 
@@ -3439,20 +3439,20 @@ void GKI_freebuf(void *p_buf)
 
 bad_buffer:
     /* GKI_exception(GKI_ERROR_BUF_CORRUPTED, "Free - Buf Corrupted") */
-    ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_BUF_CORRUPTED,
+    ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_CORRUPTED,
                                                p_err_str + GKI_STR_FREE_BUF_CORRUPTED);
     return;
 
 valid_buffer:
     /* GKI_exception(GKI_ERROR_FREEBUF_BUF_LINKED, "Freeing Linked Buf") */
     if (p_hdr->status != BUF_STATUS_UNLINKED) {
-        ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_FREEBUF_BUF_LINKED,
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_FREEBUF_BUF_LINKED,
                                                    p_err_str + GKI_STR_FREEING_LINKED_BUF);
         return;
     }
     /* GKI_exception(GKI_ERROR_FREEBUF_BAD_QID, "Bad Buf QId") */
     if (p_hdr->q_id >= GKI_NUM_TOTAL_BUF_POOLS) {
-        ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_FREEBUF_BAD_QID,
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_FREEBUF_BAD_QID,
                                                    p_err_str + GKI_STR_BAD_BUF_QID);
         return;
     }
@@ -3495,7 +3495,7 @@ void GKI_send_msg(UINT8 task_id, UINT8 mbox, void *msg) {
     /* If task non-existent or not started, drop buffer */
     if (task_id >= GKI_MAX_TASKS || mbox >= NUM_TASK_MBOX || p_cb->OSRdyTbl[task_id] == TASK_DEAD) {
         /* GKI_exception(GKI_ERROR_SEND_MSG_BAD_DEST, "Sending to unknown dest") */
-        ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_SEND_MSG_BAD_DEST,
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_SEND_MSG_BAD_DEST,
                                                    p_err_str + GKI_STR_SEND_BAD_DEST);
         GKI_freebuf(msg);
         return;
@@ -3521,14 +3521,14 @@ void GKI_send_msg(UINT8 task_id, UINT8 mbox, void *msg) {
         damaged = TRUE;
     if (damaged != FALSE) {
         /* GKI_exception(GKI_ERROR_BUF_CORRUPTED, "Send - Buffer corrupted") */
-        ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_BUF_CORRUPTED,
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_CORRUPTED,
                                                    p_err_str + GKI_STR_SEND_BUF_CORRUPTED);
         return;
     }
 
     if (p_hdr->status != BUF_STATUS_UNLINKED) {
         /* GKI_exception(GKI_ERROR_SEND_MSG_BUF_LINKED, "Send - buffer linked") */
-        ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_SEND_MSG_BUF_LINKED,
+        ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_SEND_MSG_BUF_LINKED,
                                                    p_err_str + GKI_STR_SEND_BUF_LINKED);
         return;
     }
@@ -3577,7 +3577,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
     extern u32 lbl_803946C0[];
     extern char lbl_803141C0[];
     extern char lbl_803141DC[];
-    extern void fn_8006EBF0(void);
+    extern void gkiExceptionHandler(void);
     BUFFER_HDR_T *p_hdr = (BUFFER_HDR_T *)((u8 *)p_buf - 8);
     u8 pool_id;
     u16 size;
@@ -3603,11 +3603,11 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
         damaged = 1;
     }
     if (damaged != 0) {
-        ((void (*)(u16, const char *))fn_8006EBF0)(0xFFFF, lbl_803141C0);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFFF, lbl_803141C0);
         return;
     }
     if (p_hdr->status != BUF_STATUS_UNLINKED) {
-        ((void (*)(u16, const char *))fn_8006EBF0)(0xFFF9, lbl_803141DC);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFF9, lbl_803141DC);
         return;
     }
 
@@ -3629,7 +3629,7 @@ void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
     extern u32 lbl_803946C0[];
     extern char lbl_803141C0[];
     extern char lbl_803141FC[];
-    extern void fn_8006EBF0(void);
+    extern void gkiExceptionHandler(void);
     /* Prepends a buffer to the head of a GKI queue after inline damage/status checks,
        updating queue links/count and buffer status under interrupt protection. */
     BUFFER_HDR_T *p_hdr = (BUFFER_HDR_T *)((u8 *)p_buf - 8);
@@ -3656,11 +3656,11 @@ void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
         damaged = 1;
     }
     if (damaged != 0) {
-        ((void (*)(u16, const char *))fn_8006EBF0)(0xFFFF, lbl_803141C0);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFFF, lbl_803141C0);
         return;
     }
     if (p_hdr->status != BUF_STATUS_UNLINKED) {
-        ((void (*)(u16, const char *))fn_8006EBF0)(0xFFF9, lbl_803141FC);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFF9, lbl_803141FC);
         return;
     }
 
@@ -3875,7 +3875,7 @@ UINT8 GKI_create_pool(UINT16 size, UINT16 count, UINT8 permission, void *p_mem_p
     return GKI_INVALID_POOL;
 }
 #pragma use_lmw_stmw reset
-extern void fn_8006EBF0();
+extern void gkiExceptionHandler();
 extern void fn_8006EC20();
 extern char lbl_80314240[];
 static void gki_remove_pool_from_list_del(UINT8 pool_id) {
@@ -3918,7 +3918,7 @@ void GKI_delete_pool(UINT8 pool_id) {
     p_cb->curr_total_no_of_pools--;
     goto unlock;
 bad_pool:
-    ((void (*)(u16, const char *))fn_8006EBF0)(GKI_ERROR_DELETE_POOL_BAD_QID, lbl_80314240);
+    ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_DELETE_POOL_BAD_QID, lbl_80314240);
 unlock:
     GKI_enableRVL();
 }
@@ -4277,7 +4277,7 @@ void GKIDisable(void) {
 
 /* GKI_exception no-op stub: this build discards the error code and message the
  * GKI buffer/task code passes when it detects corruption or a bad argument. */
-void fn_8006EBF0(void) {
+void gkiExceptionHandler(void) {
 }
 
 extern s32 wudAppMemAlloc();
