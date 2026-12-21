@@ -105,7 +105,7 @@ extern void *memset(void *, int, unsigned long);
 extern double cos(double);
 extern double sin(double);
 extern void invalidateIndex(void *);
-extern void initVehicleParamsDefaults();
+extern void initVehicleParamsDefaults(void *);
 extern void fn_801BDA74(int, float *);
 extern int vehicleSlotIndex, massRecords, csRecords, ccRecords, cxBuffer;
 extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_80562854;
