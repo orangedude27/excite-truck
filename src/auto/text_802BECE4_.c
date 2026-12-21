@@ -1398,10 +1398,9 @@ int alwaysAvailableStub(void) { return 1; }
 #undef FreeObject
 }
 
-/* No-op method (vtable slot +0xC of lbl_8034AE20) on the ref-counted-handle
- * object class; does nothing in this build. */
-void textureRefSlotCStub(void) {
-}
+/* Empty vtable slot (+0xC) of the texture-ref handle class (vtable lbl_8034AE20,
+ * between destroyTextureRefObject and getTextureRef): no behaviour in this build. */
+void textureRefSlotCStub(void) {}
 
 /* Getter: returns the owned handle stored at offset +4 of the given object. */
 /* Getter method of the texture-ref object class: returns the owned texture handle stored at offset +4. */ int getTextureRef(void *object) {
