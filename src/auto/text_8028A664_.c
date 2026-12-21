@@ -1019,7 +1019,7 @@ void *createSparkSystem(void *emitter, s32 count, f32 life) {
     return emitter;
 }
 #pragma cplusplus off
-void sparkElementCtor(void) {
+/* Per-element constructor for the spark pool built by createSparkSystem; sparks need no construction, so it does nothing. */ void sparkElementCtor(void) {
     /* Per-element constructor used by createSparkSystem when it builds a spark pool;
      * sparks need no per-object construction, so this does nothing. */
 }
