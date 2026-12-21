@@ -765,7 +765,7 @@ check:
 #pragma push
 #pragma dont_inline on
 /* Return the element count at +4 of a container (whose base pointer is at +0). */
-int getMaterialGroupCount(void *container) {
+/* Returns the group count stored at +4 of a material set container (base pointer at +0). */ int getMaterialGroupCount(void *container) {
     return ((int *)container)[1];
 }
 #pragma pop
