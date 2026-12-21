@@ -131,7 +131,7 @@ void fn_80204038(void) {
 
 }
 
-int debugDrawEnabledFlag(void) {
+/* Enable flag of the debug tree-volume/CPU-light draw pass: a constant stub that always answers 1/true, so the pass always runs. */ int debugDrawEnabledFlag(void) {
     /* A stub from the same run of virtual-method defaults as isGameActive/2C, but
      * this one always answers 1/true.  Callers use it as an enable flag (the debug
      * draw pass in text_802BC334_), so that path is always taken. */
