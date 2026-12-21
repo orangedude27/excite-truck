@@ -2969,7 +2969,7 @@ extern "C" void setChallengeTimedOutText(char *);
 extern "C" s32 hasElapsedAtLeastOneSecond(f32 *, f32);
 extern "C" void *ringBufPop(RingBuf8013D2C4 *);
 extern "C" s32 isNearlyZero(f32);
-extern "C" u8 fn_80141FA0(void *);
+extern "C" u8 isSoundObjectPlaying(void *);
 extern "C" s32 suddenDeathAdjustLevel(void *, f32);
 extern "C" s32 isSpinning(void *);
 extern "C" void resetZoneEntryCounters(void *);
@@ -3109,7 +3109,7 @@ extern "C" void fn_80141574(char *arg0) {
                         getRegisteredObject(i);
                         f32 vf = isSpinning(e) != 0 ? lbl_80561498 : kZeroScalar;
                         *(f32 *)(e + 0x108) = floatMax(vf, *(f32 *)(e + 0x108) - f29);
-                        if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))fn_80141FA0)((void *)*(s32 *)(self + 0x27C)) == 0)
+                        if (suddenDeathAdjustLevel(e, lbl_80561590) == 0 && ((s32 (*)(void *))isSoundObjectPlaying)((void *)*(s32 *)(self + 0x27C)) == 0)
                             invalidateWidget((void *)*(s32 *)(self + 0x27C));
                         if (lbl_8055E1BC == 0 && isNearlyZero(*(f32 *)(e + 0x108)) != 0)
                             *(f32 *)(e + 0x94) = f31;
@@ -3377,7 +3377,7 @@ extern "C" s32 isNearlyZero(f32 value) {
 #pragma small_data on
 extern "C" u8 lbl_8055E1BC;
 /* Return the one-byte state flag at offset 0x19 of the given object/sub-object. */
-extern "C" u8 fn_80141FA0(void *object) {
+extern "C" u8 isSoundObjectPlaying(void *object) {
     return *(u8 *)((u8 *)object + 0x19);
 }
 
