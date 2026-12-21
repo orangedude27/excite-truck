@@ -661,7 +661,7 @@ void gxRegisterResetCallback(void) {
 
 #pragma push
 #pragma dont_inline on
-void fn_802CF5D0(void) {
+void gxStateResetNoopHook(void) {
     /* No-op hook in the GX state-reset path (HomeMenu_endFrame / ResetGxState); nothing to undo. */
 }
 #pragma pop
@@ -1215,7 +1215,7 @@ void HomeMenu_endFrame(void) {
 #define sThresholdFlag lbl_8055FE39
     int zero = 0;
     sFrameCounter = zero;
-    fn_802CF5D0();
+    gxStateResetNoopHook();
     fn_802D0C98();
     gxSetViewportFromRenderTarget();
     sDynDataIndex = zero;
