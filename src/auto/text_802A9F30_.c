@@ -786,30 +786,24 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
 }
 
 #pragma push
-#pragma opt_peephole off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_802AB21C(void) {
-    typedef struct StuntStrings {
-        char name1[12];
-        char name2[12];
-        char name3[12];
-        char name4[16];
-    } StuntStrings;
     struct {
         Vec v[4];
         InitStruct s2;
         InitStruct s1;
     } frame;
-    const StuntStrings *base;
     void *buffer;
     int *r29;
     register int two;
     register int five;
     float t13;
     float t31;
-    base = (const StuntStrings *)lbl_80349DC8;
-    buffer = operatorNewArray(0x850, lbl_80349DC8);
+    buffer = operatorNewArray(0x850, "efxstuntcar");
     gCarEffectEntries = (int)constructNewArray(buffer, fn_802AB500, 0, 0x108, 8);
-    r29 = (int *)operatorNew(8, base->name2);
+    r29 = (int *)operatorNew(8, "stuntpart");
     if (r29 != NULL) {
         clearEffectArgs(&frame.s1);
         two = 2;
@@ -892,8 +886,8 @@ void fn_802AB21C(void) {
     }
     gUiStunParts = r29;
     initCarEffectEntries();
-    lbl_8055CC60 = RegisterTextureByName(base->name3, 0);
-    lbl_8055CC64 = RegisterTextureByName(base->name4, 0);
+    lbl_8055CC60 = RegisterTextureByName("airstrm.tex", 0);
+    lbl_8055CC64 = RegisterTextureByName("entrypuff.tex", 0);
     Event_RegisterHandler(fn_802A9F30, 0xF);
     Event_RegisterHandler(activateTrailEventHandler, 0x10);
     Event_RegisterHandler(stunSparkEventHandler, 0x11);
