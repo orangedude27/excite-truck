@@ -3684,9 +3684,8 @@ extern "C" void fn_8015CDD8(void) {
     }
 }
 #pragma scheduling on
-/* Bonus-tracker type getter: returns category index 14 (0xE), the "ring"
- * entry a tracker's GetType() uses to index the bonus-category name tables
-   * (the category name tables). */
+/* Ring tracker's GetType(): bonus category index 14, the "ring" entry that
+ * getBonusCategoryName uses to index sBonusCategoryNames. */
 extern "C" s32 getRingTrackerCategory(void) {
     return 0xE;
 }
