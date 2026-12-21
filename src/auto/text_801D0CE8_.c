@@ -3,8 +3,9 @@
 
 extern char sDtorRecord_801D0CE8[4];
 extern void fn_8000D838(void *queue);
+/* .ctors entry for this unit: chain its static-destructor record (sDtorRecord_801D0CE8)
+ * onto the global destructor list so the unit's static objects are torn down at exit. */
 void registerDtor_8055E8D0(void) {
-    /* Register the global object sDtorRecord_801D0CE8 as a static-destructor record on the global chain. */
     fn_8000D838(sDtorRecord_801D0CE8);
 }
 
