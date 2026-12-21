@@ -2632,8 +2632,9 @@ unsigned char isTimerStopped(void *hud) {
     return *((unsigned char *)hud + 0x56D);
 }
 
-/* Return the timed-run/HUD object's +0x56D flag: whether its countdown timer has
- * been stopped. */
+/* Second copy of the timer-stopped getter (see isTimerStopped): reads the
+ * challenge/HUD object's +0x56D byte, 1 once the countdown has been stopped and
+ * 0 while the timed run is still running. */
 unsigned char isTimerStoppedB(void *hud) {
     return *((unsigned char *)hud + 0x56D);
 }
