@@ -296,7 +296,7 @@ extern "C" s32 applyOptionsAndToggleEraseDataGroup(void) {
 #pragma cplusplus reset
 #pragma pop
 /* Return this widget's byte field at offset 0x20. */
-unsigned char isEraseDataPageSelected(void *widget) { return *(unsigned char *)((char *)widget + 0x20); }
+/* Erase-data widget vtable slot 22: returns the +0x20 page-selected flag (set by updateEraseDataPageFromMenu when menu index 4). */ unsigned char isEraseDataPageSelected(void *row) { return *(unsigned char *)((char *)row + 0x20); }
 
 extern s32 fn_802C83C4(void);
 extern s32 getSoundMode(void);
