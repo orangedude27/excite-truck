@@ -925,7 +925,7 @@ int fn_802B1AF0(void *container) {
 /* Dereference `base` and advance the fetched pointer by 2 bytes per `step`; drawLitBillboardPass uses step 0 to get a billboard node's data pointer. */ int getBillboardNodeData(int *base, int step) { return *base + step * 2; }
 
 /* Return the record count held in the word at +4 of a record-list node. */
-int getBillboardNodeCount(void *node) { return ((int *)node)[1]; }
+/* Return the record count held in the word at +4 of a billboard record-list node. */ int getBillboardNodeCount(void *node) { return ((int *)node)[1]; }
 
 /* Return the first node of a slot's linked list (slot[0]); 0 means the slot is empty. */
 int getTextureSlotListHead(int *slot) { return *slot; }
