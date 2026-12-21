@@ -2623,7 +2623,7 @@ extern "C" void updateSelectorWidget(void *widget) {
     }
 }
 #pragma pop
-extern "C" void fn_8021C128(void) {
+extern "C" void refreshSelectorWidgetThunk(void) {
     /* Tail-call thunk: jump to refreshSelectorWidget without supplying its widget
        pointer, so that routine applies/refresh-layouts the selector object
        left in r3 by the caller and flags it active when appropriate. */
