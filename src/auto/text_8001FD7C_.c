@@ -1157,7 +1157,7 @@ void __AXDSPInitCallback_800216B8(void) {
 /* Empty counterpart of __AXDSPInitCallback_800216B8 (which queues tips-overlay
  * audio-DSP request 2): drawBlackScreenContext calls it once that request has been drawn
  * and finalized, and the request needs no clean-up, so it does nothing. */
-void fn_800216C4(void) {
+void noopTipsOverlayDspCleanup(void) {
 }
 
 #pragma push

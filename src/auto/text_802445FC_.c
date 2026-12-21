@@ -90,7 +90,7 @@ extern "C" void showContestEntryScreen(int arg0, int arg1, int arg2) {
     drawFullscreenQuad(0xFF000000);
     redrawLoadingTextOverlay();
     finalizeRenderShutdown();
-    fn_800216C4();
+    noopTipsOverlayDspCleanup();
 }
 
 /* Load race.res and cache timing/state on the arg object. */
