@@ -1197,8 +1197,8 @@ void CircleBufferWriteBytes(void) {
 #undef ccMode
 }
 
-/* No-op MetroTRK stub: a reserved entry point invoked by the TRKReadBuffer_ui32 diagnostic sequence. */
-/* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ /* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ /* No-op callback in the MetroTRK debug-transport glue; intentionally does nothing. */ void noopTrkReadCallback(void) {
+/* No-op MetroTRK stub invoked by the TRKReadBuffer_ui32 diagnostic sequence. */
+void noopTrkReadCallback(void) {
 }
 
 extern void *lbl_8055D740;
