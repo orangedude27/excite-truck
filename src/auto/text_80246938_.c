@@ -101,7 +101,7 @@ extern char demoIdxParamName[];
 extern char lbl_8034397C[];
 extern char songIdParamName;
 extern float getMusicVolumeSetting(void);
-extern void fn_8023D704(s32);
+extern void setControlScheme(s32);
 extern void initPadStates(void);
 extern void ClearKeyHistory(void);
 extern void InitMenuSelectionState(void);
@@ -481,7 +481,7 @@ extern "C" void runKioskDemoSelection(void) {
         lbl_8055F268 = 1;
     }
     lbl_8055F260 = 1;
-    fn_8023D704(0);
+    setControlScheme(0);
     initPadStates();
     ClearKeyHistory();
     InitMenuSelectionState();

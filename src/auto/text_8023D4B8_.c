@@ -157,7 +157,7 @@ extern char gControlOptions[0x400];
 extern long gSavedStackHeadCount;
 extern long gSavedStackHeads[];
 /* Set the currently selected control scheme (0..3), stored in lbl_8055F18C. */
-void fn_8023D704(long scheme) {
+void setControlScheme(long scheme) {
     lbl_8055F18C = (void *)scheme;
 }
 
