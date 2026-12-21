@@ -1625,7 +1625,7 @@ void *destroyXFader(void *fader, int deleteFlag) {
     swapByte = record[0x31]; record[0x31] = record[0x32]; record[0x32] = swapByte;
 }
 /* Empty stub. */
-void noopInstanceDrawStub(void) {
+/* Empty no-op stub in the instance-drawing unit; no callers found. */ void noopInstanceDrawStub(void) {
 
 }
 
