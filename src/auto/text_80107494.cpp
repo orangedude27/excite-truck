@@ -209,14 +209,11 @@ extern "C" u32 Read__Q36nw4hbm2ut8IOStreamFPvUl_80107668(nw4hbm::ut::IOStream* s
     return 0;
 }
 
-/* Address of the leaf (end) of the registered-object pointer chain
- * (lbl_8055DE98 -> lbl_8055DEA0 -> this global): the unit's static initializer
- * ctorLinkObjectChainTail points the chain node lbl_8055DEA0 at it and clearObjectChainLeaf clears
- * it back to null, so callers take its address to link or unlink the last
- * entry. */
-extern "C" u32 *getObjectChainLeafAddress(void) {
-#define sChainLeaf gObjectChainLeaf
-    return (u32 *)&sChainLeaf;
-#undef sChainLeaf
+/* Return the address of the registered-object chain's leaf link
+ * (gObjectChainLeaf): the .ctors initializer ctorLinkObjectChainTail points the
+ * chain node at it and clearObjectChainLeaf nulls it, so callers take its
+ * address to splice entries on or off the end of the chain. */
+extern "C" u32* getObjectChainLeafAddress(void) {
+    return (u32*)&gObjectChainLeaf;
 }
 
