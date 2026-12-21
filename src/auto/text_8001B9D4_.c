@@ -622,9 +622,9 @@ extern const char lbl_802FD750[];
 #pragma scheduling invalid_target
 #pragma scheduling on
 static __inline char *internStatString(s32 *descriptor, char *input) {
-    s32 room;
     char *p;
     char *out;
+    s32 room;
     *((u8 *)descriptor + 8) = 0;
     p = *(char **)descriptor;
     while (*p != 0 && p - *(char **)descriptor < descriptor[1]) {
@@ -636,8 +636,8 @@ static __inline char *internStatString(s32 *descriptor, char *input) {
         }
         p++;
     }
-    room = descriptor[1] - (p - *(char **)descriptor) - 1;
     out = p;
+    room = descriptor[1] - (p - *(char **)descriptor) - 1;
     while ((*out++ = *input++) != 0) {
         if (--room <= 0) {
             out[-1] = 0;
