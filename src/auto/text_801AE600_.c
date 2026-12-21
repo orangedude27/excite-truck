@@ -917,7 +917,7 @@ void noopRaceResultsCallback(void) {
  * (record manager, result records, record count) once the RaceResult records
  * have been ranked and reported (fn_801AEBD0 / assignRaceResultPoints), when
  * mode == 2; this build ignores all three arguments. */
-void noopRecordMgrRaceCallback(void) {
+/* Stub RecordMgr callback fired with (record manager, result records, count) after race results are ranked when mode == 2; ignores all arguments. */ void noopRecordMgrRaceCallback(void) {
 
 }
 
