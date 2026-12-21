@@ -736,7 +736,7 @@ extern "C" s32 soundArchiveReadFileInfo(void *archive, u32 fileIndex, void *out)
 }
 
 M2C_UNK ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos(s32);
-extern "C" s32 fn_800F283C(void *archive) {
+extern "C" s32 soundArchiveReadFilePos(void *archive) {
     /* Read a file position through this archive's file reader. */
     return ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos(*(s32*)((u8*)archive + 4));
 }
@@ -1503,7 +1503,7 @@ extern "C" s32 detail_GetFileWaveDataAddress__Q36nw4hbm3snd18SoundArchivePlayerC
     u32 groupBase;
     u32 index = 0;
     while (index < fileInfo[3]) {
-        if (((ReadFilePosFn)fn_800F283C)(*(void **)(obj + 0x10), fileId, index, filePos) != 0) {
+        if (((ReadFilePosFn)soundArchiveReadFilePos)(*(void **)(obj + 0x10), fileId, index, filePos) != 0) {
             u32 groupIndex = filePos[0];
             u32 *waveTable = *(u32 **)(obj + 0x14);
             if (waveTable == 0) {

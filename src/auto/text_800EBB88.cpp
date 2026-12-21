@@ -181,7 +181,7 @@ extern u8 lbl_803239C0[];
 extern u8 lbl_80323AF8[];
 
 extern u8 lbl_803231D8[];
-extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
+extern "C" s32 soundArchiveReadFilePos(void *, u32, s32, s32 *);
 extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
 extern "C" s32 soundArchiveReadGroupItemInfo(void *, s32, s32, void *);
 extern "C" void *memcpy(void *, const void *, u32);
@@ -660,7 +660,7 @@ extern "C" void resetSoundArchiveState(void *);
 /* Resolve the absolute file address for a sound archive item id, or 0 if unavailable. */
 s32 nw4hbm::snd::MemorySoundArchive::detail_GetFileAddress(u32 soundId) const {
     struct { s32 v[13]; } fileInfo;
-    if (!fn_800F283C((void *)this, soundId, 0, &fileInfo.v[0])) return 0;
+    if (!soundArchiveReadFilePos((void *)this, soundId, 0, &fileInfo.v[0])) return 0;
     if (!soundArchiveReadGroupInfo((void *)this, fileInfo.v[0], &fileInfo.v[8])) return 0;
     if (!soundArchiveReadGroupItemInfo((void *)this, fileInfo.v[0], fileInfo.v[1], &fileInfo.v[2])) return 0;
     if (fileInfo.v[9] != 0) return 0;
@@ -669,7 +669,7 @@ s32 nw4hbm::snd::MemorySoundArchive::detail_GetFileAddress(u32 soundId) const {
 
 extern u8 lbl_803231D8[]; /* nw4r::snd::MemorySoundArchive::MemoryFileStream vtable */
 #define sMemoryFileStreamVtable lbl_803231D8
-extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
+extern "C" s32 soundArchiveReadFilePos(void *, u32, s32, s32 *);
 extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
 extern "C" s32 soundArchiveReadGroupItemInfo(void *, s32, s32, void *);
 
@@ -1765,7 +1765,7 @@ extern "C" void fn_800F0360(void *self);
   extern "C" s16* GetVariablePtr__Q46nw4hbm3snd6detail8SeqTrackFi(void* this_, s32 index);
 
   extern u8 lbl_803231D8[];
-extern "C" s32 fn_800F283C(void *, u32, s32, s32 *);
+extern "C" s32 soundArchiveReadFilePos(void *, u32, s32, s32 *);
 extern "C" s32 soundArchiveReadGroupInfo(void *, s32, void *);
 extern "C" s32 soundArchiveReadGroupItemInfo(void *, s32, s32, void *);
 extern "C" void *memcpy(void *, const void *, u32);
