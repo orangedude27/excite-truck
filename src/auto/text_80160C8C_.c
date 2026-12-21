@@ -3635,7 +3635,7 @@ void fn_80165820(void) {
 }
 
 /* No-op default callback returning 0, one of the placeholder handlers for the challenge-list UI (fn_80165820/0x2C/0x40). */
-/* Challenge-list UI placeholder callback: always reports 0 (like siblings at 0x8016582C/fn_80165840). */ int challengeListUiZeroStub(void) { return 0; }
+/* Challenge-list UI placeholder callback: always reports 0 (like siblings at 0x8016582C/challengeListUiZeroStubC). */ int challengeListUiZeroStub(void) { return 0; }
 
 /* No-op default callback returning 0, sibling of challengeListUiZeroStub in the challenge-list UI placeholder block. */
 /* Challenge-list UI placeholder callback: always reports 0, sibling of challengeListUiZeroStub. */ int challengeListUiZeroStubB(void) { return 0; }
@@ -3648,7 +3648,7 @@ void *__AXGetStudio_80165834(void) {
 }
 
 /* No-op default callback returning 0, sibling of challengeListUiZeroStub/0x2C in the challenge-list UI placeholder block. */
-int fn_80165840(void) {
+int challengeListUiZeroStubC(void) {
     return 0;
 }
 
