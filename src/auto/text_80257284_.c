@@ -422,7 +422,7 @@ int initValueTable(int table) {
 
 /* Point the value table at one of the records (its recordSet, +0x30) and rebuild
  * its seven rows to list that record's values. */
-void selectRecordSetAndBuildValueTable(void *table, int recordSet) {
+/* Point a value table at one record set (table->recordSet) and rebuild its seven value rows. */ void selectRecordSetAndBuildValueTable(void *table, int recordSet) {
     ((struct UITable *)table)->recordSet = recordSet;
     buildRecordValueTable((struct UITable *)table);
 }
