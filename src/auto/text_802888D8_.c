@@ -158,7 +158,7 @@ extern float readFrameTime(void);
 extern int sEngineSmokeMgr, sExhaustSmokeMgr, sRadiatorSmokeMgr;
 extern float s_floatEpsilon, f_10000_0;
 extern int fn_80288BF0(int, int, int);
-extern int fn_80289558(int, int);
+extern int updateExhaustSmokeEffects(int, int);
 extern void updateRadiatorSmokeTrack(int **, int, int);
 __declspec(section ".data") extern float s_floatEpsilon;
 #pragma push
@@ -184,7 +184,7 @@ __declspec(section ".data") extern float s_floatEpsilon;
                 carObject = (int *)*car;
                 carState = carObject[23];
                 fn_80288BF0(sEngineSmokeMgr, *(int *)((char *)carBase + 4), carState);
-                fn_80289558(sExhaustSmokeMgr, *(int *)((char *)carBase + 4));
+                updateExhaustSmokeEffects(sExhaustSmokeMgr, *(int *)((char *)carBase + 4));
                 updateRadiatorSmokeTrack((int **)sRadiatorSmokeMgr, *(int *)((char *)carBase + 4), carState);
             }
             carBase = (void **)((char *)carBase + 0x10);
@@ -720,7 +720,7 @@ int fn_80289554(int table) {
 extern float f_0_5, f_1_0, lbl_805642B0, lbl_805642C0, lbl_805642F0;
 extern int lbl_802FA978[];
 extern void emitExhaustSmoke(void *, int, int, int);
-int fn_80289558(int arg0, int arg1)
+int updateExhaustSmokeEffects(int arg0, int arg1)
 {
     struct Emitter {
         float accum;
@@ -866,7 +866,7 @@ int createDarkExhaustSmoke(int smokeManager) {
  * position and the spread center (scaled by 1.75 = lbl_805642FC), then forward to the
  * particle emitter fn_8028E584. The declaration/statement order below is load-bearing for
  * the byte-for-byte match (see function notes); rename locals only, never reorder.
- * Called from the drum-set hit handler fn_80289558 with the car's smoke effect ids. */
+ * Called from the drum-set hit handler updateExhaustSmokeEffects with the car's smoke effect ids. */
 void emitExhaustSmoke(void *truck, int smokeEffect, int carIndex, int noteIndex) {
     extern void *GetCarSnapshot(int);
     extern int getNoteTrack(int);
