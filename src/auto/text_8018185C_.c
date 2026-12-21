@@ -2951,7 +2951,7 @@ void setTruckFloat25DC(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) 
 
 /* Set the truck's +0x25DC physics float (same field as setTruckFloat25DC); callers such
  * as smoothSteeringToward feed it a computed, sign-checked position value. */
-void setTruckSteerValue(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
+/* Stores a float into the truck's steering value field at offset 0x25DC. */ void setTruckSteerValue(void *truck, f32 value) { *(f32 *)((u8 *)truck + 0x25DC) = value; }
 
 /* Set the truck's steering float at +0x25E0, the middle of the triplet at
  * +0x25DC/+0x25E0/+0x25E4 that reset code (resetVehicleState) zeroes to 0/0/1. */
