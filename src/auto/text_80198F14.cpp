@@ -6551,9 +6551,9 @@ extern "C" f32 fn_801A5114(void *object) {
     return ((f32 *)object)[0x30 / 4];
 }
 
-extern "C" f32 getSphereShapeRadius(void *object) {
+/* Return the sphere-shape radius field at +0x24 (same field as getShapeRadius). */ extern "C" f32 getSphereShapeRadius(void *shape) {
     /* Return the floating-point field at offset 0x24 of object. */
-    return ((f32 *)object)[0x24 / 4];
+    return ((f32 *)shape)[0x24 / 4];
 }
 
 /* Return the shape's half height (the float at +0x28), the axial half extent of a
