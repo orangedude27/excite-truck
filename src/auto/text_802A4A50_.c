@@ -186,7 +186,7 @@ void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);
 }
 
 /* Return the cached frame delta time in seconds, refreshed each frame by updateWeatherEffects via updateWeatherDeltaTime. */
-f32 fn_802A4AD4(void) {
+f32 getWeatherDeltaTime(void) {
     return sWeatherDeltaTime;
 }
 
@@ -608,7 +608,7 @@ void fn_802A53B0(void *arg0, s32 arg1) {
     f32 mag;
     f32 *mat;
     s32 j;
-    if ((f32)__fabs((double)((f32 (*)(void))fn_802A4AD4)()) <= *(f32 *)(void *)&s_floatEpsilon || !weatherParticleEffect) {
+    if ((f32)__fabs((double)((f32 (*)(void))getWeatherDeltaTime)()) <= *(f32 *)(void *)&s_floatEpsilon || !weatherParticleEffect) {
         return;
     }
     base = (u8 *)gRainSystem;
@@ -1110,12 +1110,12 @@ void fn_802A62CC(void *arg0, s32 arg1) {
 }
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898;
-f32 fn_802A4AD4(void);
+f32 getWeatherDeltaTime(void);
 f32 randFloatBetween(f32, f32);
 extern f32 lbl_805648A4, lbl_805648A8;
 /* Randomize this weather particle's X/Z offsets (+0x14, +0x18) in [min, max] when the frame delta time is nonzero. */ void randomizeWeatherParticleOffsets(void *self) {
-    /* If fn_802A4AD4 returns non-zero, randomize this object's X/Z offsets (+0x14, +0x18) in [lbl_805648A4, lbl_805648A8]. */
-    f32 value = ((f32 (*)(void))fn_802A4AD4)();
+    /* If getWeatherDeltaTime returns non-zero, randomize this object's X/Z offsets (+0x14, +0x18) in [lbl_805648A4, lbl_805648A8]. */
+    f32 value = ((f32 (*)(void))getWeatherDeltaTime)();
     f32 abs = (f32)__fabs((double)value);
     if (!(abs <= *(f32 *)(void *)&s_floatEpsilon)) {
         *(f32 *)((u8 *)self + 0x14) = randFloatBetween(lbl_805648A4, lbl_805648A8);
@@ -1134,7 +1134,7 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     d = fn_802C9A50();
     ratioY = *(f32 *)((u8 *)arg0 + 0x20);
     ratioX = ratioY / d;
-    scale = ((f32 (*)(void))fn_802A4AD4)();
+    scale = ((f32 (*)(void))getWeatherDeltaTime)();
     getWindVector(&v.x);
     {
         f32 t = lbl_80564898 * scale;
@@ -1505,7 +1505,7 @@ void fn_802A6E34(void *arg0) {
         (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
 }
 #pragma pop
-extern f32 fn_802A4AD4(void);
+extern f32 getWeatherDeltaTime(void);
 extern f32 fn_802C9A50(void);
 extern f32 lbl_805648B0;
 extern f32 lbl_805648C0;
@@ -1530,7 +1530,7 @@ void fn_802A6F70(void *arg0, void *arg1) {
     divisor = fn_802C9A50();
     dt = *(f32 *)((u8 *)arg0 + 0x14);
     speed = dt / divisor;
-    scale = lbl_805648C0 * fn_802A4AD4();
+    scale = lbl_805648C0 * getWeatherDeltaTime();
     temp = *(f32 *)((u8 *)arg0 + 0x3C) * scale;
     offset = 0;
     xVelocity = *(f32 *)((u8 *)arg0 + 0x38) * scale;
@@ -1868,7 +1868,7 @@ void updateMistItemFog(void *arg0)
     f32 ratio;
     f32 x_tmp;
     f32 z_tmp;
-    t = fn_802A4AD4();
+    t = getWeatherDeltaTime();
     x = obj->dirX;
     z = obj->dirZ;
     y = obj->dirY;
