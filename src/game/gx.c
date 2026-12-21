@@ -3691,7 +3691,7 @@ int isTileCaptureActive(void) {
 extern unsigned short gRequestedBlendMode;
 /* Store the requested 16-bit GX blend mode (high byte = src factor, low byte = dst factor).
    The pipeline rebuild (gxApplyRequestedBlendMode) compares this with the applied copy gAppliedBlendMode. */
-void fn_802D3ECC(unsigned short blendMode) {
+void setRequestedBlendMode802D3ECC(unsigned short blendMode) {
     gRequestedBlendMode = blendMode;
 }
 

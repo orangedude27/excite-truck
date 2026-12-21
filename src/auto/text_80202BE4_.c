@@ -65,7 +65,7 @@ extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
 #define LBL_80488B88_F ((f32*)&lbl_80488B88)
 extern u16 lbl_8055ECF0;
 extern f32 lbl_80563124, lbl_8056312C;
-extern void fn_802D3ECC(u16);
+extern void setRequestedBlendMode802D3ECC(u16);
 extern void queryNearbyMapMeshes(void *, float (*)(int, int, int, short, float, float, float));
 extern s32 DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
@@ -186,10 +186,12 @@ void fn_80202D50(f32 *arg0) {
     ny = (lo > ny) ? lo : ny;
     th = (lbl_805630DC * (f32)fn_8002EFAC(ny)) / lbl_805630E0;
     r = 0;
-    for (i = 1, e = gNumberedTextureList.ptr + 1; i < gNumberedTextureList.count; i++, e++) {
-        if ((f32)e->w1 > th) {
+    for (i = 1, e = gNumberedTextureList.ptr + 1; i < gNumberedTextureList.count; e++, i++) {
+  f32 temp3;
+        temp3 = (f32)e->w1;
+        if (temp3 > th) {
             register f32 u = lbl_805630D4;
-            f32 fb, fa;
+            f32 fa, fb;
             a = gNumberedTextureList.ptr + i;
             b = gNumberedTextureList.ptr + (i - 1);
             fa = (f32)a->w1;
@@ -488,7 +490,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
         lbl_8055ED1C = arg0;
         DrawList_RestoreNormalMode();
         DrawList_ResetAndBeginMode2(lbl_8055ED1C);
-        fn_802D3ECC(lbl_8055ECF0);
+        setRequestedBlendMode802D3ECC(lbl_8055ECF0);
     }
     if (((s32 (*)(s32))beginDrawListPass)(arg3 * 8) != 0) {
         g = (f32*)&lbl_80488B88;
@@ -580,7 +582,7 @@ void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
   s32 w8;
   s32 w9;
   s32 w10;
-  s32 w11;
+  unsigned short w11;
   lbl_8055ED1C = -1;
   DrawList_ResetAndBeginMode2(-1);
   w0 = arg1->w[0];
@@ -608,7 +610,7 @@ void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
   *(dest++) = w9;
   *(dest++) = w10;
   *dest = w11;
-      queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
+  queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
   DrawList_RestoreNormalMode();
 }
 void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
@@ -616,15 +618,18 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
     f32 var_f1;
     f32 var_f2;
     f32 var_f3;
+    f32 temp;
 
     if (isNotShadowMapMode() == 0) {
         gxSetAlphaUpdateEnable(1);
         gxEnableDstAlpha(0x5A);
-        var_f2 = ((f32*)arg0)[1];
+        temp = ((f32*)arg0)[1];
+        var_f2 = temp;
         var_f0 = lbl_80563130;
+        var_f3 = ((f32*)arg0)[0];
         var_f0 = var_f2 + var_f0;
         var_f1 = ((f32*)arg0)[2];
-        arg2->x = (var_f3 = ((f32*)arg0)[0]);
+        arg2->x = var_f3;
         arg2->z = var_f1;
         arg2->y = var_f0;
         fn_802039CC(arg1, (struct lbl_80488B88_t*)arg2);
