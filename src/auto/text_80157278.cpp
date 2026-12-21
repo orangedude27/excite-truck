@@ -1746,8 +1746,8 @@ extern "C" f32 BonusTracker_updateFromPlayer(void* tracker, void* player) {
 }
 #pragma pop
 extern "C" s32 getBonusTrackerRecordCount(void* tracker) {
-    // Getter: number of 0x38-byte records in this bonus tracker's list (0xC).
-    // Callers use getBonusTrackerRecordCount(tracker) - 1 as the index of the last record.
+    // Returns how many 0x38-byte records the bonus tracker's list holds (field 0x0C);
+    // callers use count - 1 as the index of the last record.
     return ((Fn8015889C*)tracker)->mCount;
 }
 
