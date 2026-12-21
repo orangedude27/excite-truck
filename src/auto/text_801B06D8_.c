@@ -2232,7 +2232,7 @@ void fn_801B3284(void) {
 u8 getDeityRequestFlagAt2C(void *object) { return *(u8 *)((u8 *)object + 0x2C); }
 
 u32 alwaysTrueStubG(void) {
-    /* Constant predicate (returns 1 / true); likely a virtual getter reached through a dispatch table. */
+    /* Constant predicate stub that always reports true (1), reached through a dispatch table. */
     return 1;
 }
 
