@@ -1217,11 +1217,9 @@ void fn_802C9A4C(void) {
 }
 
 extern char lbl_8055FC8D;
-/* Returns lbl_8055FC8D, the display/viewport mode flag set by setDisplayMode
- * when mode 2 is selected; callers use it to apply the letterbox viewport and
- * draw the top/bottom black bars. */
+/* Return sLetterboxMode (lbl_8055FC8D), the display/viewport mode flag set by setDisplayMode when mode 2 is selected; callers use it to apply the letterbox viewport and draw the top/bottom black bars. */
 char isLetterboxMode(void) {
-    return lbl_8055FC8D;
+    return sLetterboxMode;
 }
 
 extern char lbl_8055FC8E;
