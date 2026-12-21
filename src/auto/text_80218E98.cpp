@@ -10330,9 +10330,10 @@ extern "C" void * __dt__Q34Game10MemoryCard8ResourceFv_80229B78(void *arg0, s32 
     }
 }
 
+/* Widget virtual that returns the address of the widget's watched-state slot at
+ * +0x264: the layout binding system writes the value a widget watches (an int,
+ * a float or an object pointer, depending on the class) into that slot. */
 extern "C" s32 widgetWatchedStateFieldPtr(s32 widget) {
-    /* Field-offset helper: return a pointer to a UI widget's field at +0x264,
-     * where these widgets keep the value or state they watch. */
     return widget + 0x264;
 }
 
