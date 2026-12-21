@@ -11,7 +11,7 @@ typedef long s32;
 }
 
 extern void releaseAnimBuffer(s32);
-extern void fn_801E598C(s32);
+extern void noopReleaseMrbnResource(s32);
 extern void MRModel_ReleaseModel(s32);
 extern void fn_80128668(s32);
 extern void destroyResourceStream(s32);
@@ -188,7 +188,7 @@ void freeAnimPlayer(void* playerObj) {
         /* the cast keeps -ipa file from inlining this call */
         ((void (*)(s32))releaseAnimBuffer)(stream);
     }
-    fn_801E598C((s32)player->res);
+    noopReleaseMrbnResource((s32)player->res);
     MRModel_ReleaseModel(player->handle);
     fn_80128668((s32)playerObj);
 }

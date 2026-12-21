@@ -36,7 +36,7 @@ typedef struct { s32 pad; s32 v[9]; } Words9;
 }
 #pragma scheduling on
 /* No-op placeholder. */
-void fn_801E598C(void) {
+void noopReleaseMrbnResource(void) {
 }
 
 /* Return the record count stored in an MRBN table header (SrcHdr.count at +0x08). */

@@ -360,7 +360,7 @@ void *fn_802002D4(int arg0, int arg1, int arg2) {
 #pragma pop
 extern int destroyModelHandle(int);
 extern int destroyTexPatternAnimation(int);
-extern int fn_801E598C(int);
+extern int noopReleaseMrbnResource(int);
 extern int MRModel_ReleaseModel(int);
 extern int fn_80128668(void *);
 /* Destroys/releases the resources owned by an object and then frees the object itself. */
@@ -371,7 +371,7 @@ extern int fn_80128668(void *);
         destroyModelHandle(driver[9]);
         destroyModelHandle(driver[10]);
         destroyTexPatternAnimation(driver[0]);
-        fn_801E598C(driver[3]);
+        noopReleaseMrbnResource(driver[3]);
         MRModel_ReleaseModel(driver[2]);
         fn_80128668(driver);
     }
