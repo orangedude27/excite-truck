@@ -198,7 +198,7 @@ get_next:
 #undef GetCurrentPlayerScore
 }
 
-s32 fn_80018E40(void) {
+s32 getUnlockModeForOtherCategories(void) {
 #define GetCurrentPlayerUnlockMode getUnlockModeForPlayer
     /* GetCurrentUnlockModeForOtherCategories: tail-call the shared per-player
        mode getter whose result gates non-car unlockables in isUnlockableAllowed. */
@@ -224,7 +224,7 @@ s32 isUnlockableAllowed(const char *categoryName, s32 itemName) {
     if (stricmp(categoryName, sCarCategoryName) == 0) {
         mode = readCurrentPlayerScore();
     } else {
-        mode = fn_80018E40();
+        mode = getUnlockModeForOtherCategories();
     }
     index = 0;
     offset = 0;
