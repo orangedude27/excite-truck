@@ -593,11 +593,11 @@ extern void noopStub(void *);
 extern void updateNodeTransform();
 extern void fn_8017B2D0(void *, float, float, float, float);
 extern void fn_801D4294(void *, void *);
-extern void fn_8017D2C8();
+extern void applyForceAtPointWrapper();
 extern void appendEventRecord();
 #pragma processor 750
 void fn_801D3E8C(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    fn_8017D2C8(arg0, arg1, arg2);
+    applyForceAtPointWrapper(arg0, arg1, arg2);
     if (*(int *)((char *)arg0 + 0x238) > 0 && arg4 != 0) {
         float tmp[8];
         float z_val;
@@ -886,12 +886,11 @@ extern "C" void fn_801D4294(void * __restrict arg0, void * __restrict arg1) {
     int mode = src->mode;
     switch (mode) {
     case 0: {
+        SphrShape *p = (SphrShape *)self->shape;
         float radius = src->primarySize;
         self->shapeTag = 0x53504852;
         self->boundRadius = radius;
-        SphrShape *p = (SphrShape *)self->shape;
         if (p != 0) {
-            float rad = self->boundRadius;
             p->mtxPtr = self->mtx;
             p->owner = self;
             p->unk08 = 0;
@@ -902,7 +901,7 @@ extern "C" void fn_801D4294(void * __restrict arg0, void * __restrict arg1) {
             p->unk1C = 0;
             p->vtable = (void *)&sSphrShapeVtable;
             p->center = zeroVec;
-            p->radius = rad;
+            p->radius = radius;
             p->unk34 = 0.0f;
             p->unk38 = 0.0f;
             p->unk3C = 0.0f;
@@ -993,10 +992,10 @@ void fn_801D4598(void *arg0, float farg0)
   dot = PSVECDotProduct(p + 0x54, p + 0x20C);
   if (((farg0 < ((*((float *) (p + 0x224))) + (*((float *) (p + 0x234))))) || (dot < lbl_80562AC8)) || (((other = *((void **) (p + 0x22C))) != 0) && (PSVECSquareDistance(((char *) other) + 0x60, p + 0x218) < ((lbl_80562AAC + (*((float *) (p + 0x240)))) * (lbl_80562AAC + (*((float *) (p + 0x240))))))))
   {
-    register float f5;
-    register float f6;
+    float f5;
+    float f6;
     float step;
-    register float f7;
+    float f7;
     PSVECCrossProduct(p + 0x54, p + 0x20C, sp8);
     scale = dot - lbl_80562ACC;
     {
@@ -1011,7 +1010,10 @@ void fn_801D4598(void *arg0, float farg0)
     f7 = (*((float *) (p + 0x124))) * scale;
     f6 = (*((float *) (p + 0x128))) * scale;
     f5 = (*((float *) (p + 0x12C))) * scale;
- do { step = lbl_80562AD4; *((float *) (p + 0x124)) = f7; *((float *) (p + 0x128)) = f6; *((float *) (p + 0x12C)) = f5; } while (0);
+    step = lbl_80562AD4;
+    *((float *) (p + 0x124)) = f7;
+    *((float *) (p + 0x128)) = f6;
+    *((float *) (p + 0x12C)) = f5;
     {
       float py = *((float *) (p + 0x21C));
       float px = *((float *) (p + 0x218));

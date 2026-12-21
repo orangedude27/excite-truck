@@ -1174,7 +1174,7 @@ int writeTransformKeyRecord(void *object, void *record) {
 
 #pragma dont_inline on
 /* Non-inlined wrapper that applies a force at a world point to a body. */
-void fn_8017D2C8(void *body, float *force, float *point) {
+void applyForceAtPointWrapper(void *body, float *force, float *point) {
     applyForceAtPoint(body, force, point);
 }
 #pragma dont_inline reset

@@ -398,7 +398,7 @@ extern void fn_8017D404(float *, int, float, float, int);
     extern int s_optionFlags;
     extern float floatOnePointZero, lbl_80561C10, lbl_80561C14;
     extern void appendObjectEventRecord(int, void *, int);
-    extern void fn_8017D2C8(void *, int, int, int, int);
+    extern void applyForceAtPointWrapper(void *, int, int, int, int);
     float savedState[6];
     float z, x, y;
     int allowed;
@@ -408,7 +408,7 @@ extern void fn_8017D404(float *, int, float, float, int);
     volatile float *position;
     unsigned char *bodyBytes = (unsigned char *)body;
 
-    /* If active, optionally update position-related state based on global flags/arg3, sync linked nodes, then always forward to fn_8017D2C8. */
+    /* If active, optionally update position-related state based on global flags/arg3, sync linked nodes, then always forward to applyForceAtPointWrapper. */
     if (bodyBytes[0x1FE] == 0)
         goto done;
     if (bodyBytes[0x1FD] == 0)
@@ -463,7 +463,7 @@ extern void fn_8017D404(float *, int, float, float, int);
     bodyBytes[0x1FE] = 0;
     bodyBytes[0x1FC] = 1;
 done:
-    fn_8017D2C8(body, arg1, arg2, impactType, sourceId);
+    applyForceAtPointWrapper(body, arg1, arg2, impactType, sourceId);
 }
 
 #pragma push

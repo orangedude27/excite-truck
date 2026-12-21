@@ -1137,7 +1137,7 @@ void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int
 {
   extern float lbl_805624E8;
   extern int lbl_803357F0[];
-  extern void fn_8017D2C8(void *, void *, void *, int, int);
+  extern void applyForceAtPointWrapper(void *, void *, void *, int, int);
   struct 
   {
     void *v;
@@ -1179,7 +1179,7 @@ void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int
       ((void (*)(void *, void *)) activateObstacleWithEvent)(arg0, &event);
     }
   }
-  fn_8017D2C8(arg0, (void *) arg1, (void *) arg2, arg3, 0);
+  applyForceAtPointWrapper(arg0, (void *) arg1, (void *) arg2, arg3, 0);
 }
 #pragma pop
 

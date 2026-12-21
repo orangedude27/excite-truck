@@ -70,7 +70,7 @@ extern float lbl_80561DE0;
 extern float sWaveAmplitudeZ;
 __declspec(section ".data") extern float s_floatEpsilon;
 extern void *getRaceStateBlock(void);
-extern int fn_8017D2C8();
+extern int applyForceAtPointWrapper();
 extern float sCurrentGameTime;
 extern float lbl_80561D2C;
 extern int createParticleSim(int, int);
@@ -3143,7 +3143,7 @@ extern "C" void resetCarToDefaultAppearance(void *car) {
 
 /* Run the physics update for this car (its object pointer stays in r3), then stamp the car's +0x26DC sample time with the current game time. */ void stampCarPhysicsTime(void *car) {
     /* Run the physics helper, then stamp this car's +0x26DC sample time with the current game time. */
-    fn_8017D2C8();
+    applyForceAtPointWrapper();
     *(float *)((unsigned char *)car + 0x26dc) = sCurrentGameTime;
 }
 
