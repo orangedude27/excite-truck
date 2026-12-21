@@ -2924,7 +2924,7 @@ extern f32 getDefaultOffsetX(void *);
     *(f32 *)((u8 *)__AXGetStudio_80178C90() + 0x10) = paramValue;
 }
 #pragma pop
-/* Returns the fixed size (0x20 bytes) of this object type. */
+/* Return the fixed size (0x20 bytes) of this object type. */
 int getObjectTypeSize(void) { return 0x20; }
 
 void translatePositionBy(float * __restrict dst, float * __restrict src) {
