@@ -667,7 +667,7 @@ extern "C" s32 soundArchiveGetSoundType(void *archive) {
 }
 
 M2C_UNK ReadSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9SoundInfo(s32);
-extern "C" s32 fn_800F27EC(void *archive) {
+extern "C" s32 soundArchiveReadSoundInfo(void *archive) {
     /* Read sound info from this archive's file reader. */
     return ReadSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9SoundInfo(*(s32*)((u8*)archive + 4));
 }
@@ -1612,7 +1612,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
     if (*arg1 != 0) {
         DetachSound__Q34nw4r3snd11SoundHandleFv(arg1);
     }
-    if (((s32 (*)(void *, u32, void *))fn_800F27EC)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.local.soundInfo) == 0) {
+    if (((s32 (*)(void *, u32, void *))soundArchiveReadSoundInfo)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.local.soundInfo) == 0) {
         return 3;
     }
     soundIndex = stack.local.soundInfo[1];
@@ -1932,7 +1932,7 @@ extern "C" s32 fn_800F6F6C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     }
     archive2 = *(void **)((u8 *)archive2 + 0x10);
     value = *(s32 *)((u8 *)arg3 + 0x78);
-    if (((s32 (*)(void *, s32, s32 *))fn_800F27EC)(archive2, value, scratch.seqInfo) == 0) {
+    if (((s32 (*)(void *, s32, s32 *))soundArchiveReadSoundInfo)(archive2, value, scratch.seqInfo) == 0) {
         return 1;
     }
     if (((s32 (*)(void *, s32, s32 *))fn_800F27F4)(archive2, value, scratch.bankInfo) == 0) {
