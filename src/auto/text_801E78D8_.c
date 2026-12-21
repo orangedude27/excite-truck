@@ -35,7 +35,7 @@ extern void drawSplitScreenOverlay(void);
 extern void drawLensFlares(void);
 extern void drawWeatherEffects(void);
 extern int isPaHintOptionSet(void);
-extern void fn_802DB2A4(void);
+extern void noopBlurEffectPreHook(void);
 extern void fn_802DD754(void);
 extern void disableViewRange(void);
 extern void endParticleUpdatePassThunk(void);
@@ -595,7 +595,7 @@ second_check:
         else
             value = *(float *)((char *)playerFrameData + 0x58);
         if (value > lbl_80562DD0)
-            fn_802DB2A4();
+            noopBlurEffectPreHook();
         fn_802DD754();
     }
     disableViewRange();

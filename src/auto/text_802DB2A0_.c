@@ -9,7 +9,7 @@ void mlistEndSubmitHook(void) {}
 
 /* Empty placeholder hook: invoked in the single-player update when the checked
    value exceeds 0.1, immediately before the fn_802DD754 screen effect. */
-void fn_802DB2A4(void) {}
+void noopBlurEffectPreHook(void) {}
 
 /* Reserve a starting cursor for a run of slotCount list slots; 0 tells the caller to skip the run. */
 /* Stub: reserves the start cursor for a run of slotCount list slots; always returns 0 here. */ s32 reserveListSlotRunCursor(s32 slotCount) {
