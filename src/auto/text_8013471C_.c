@@ -734,7 +734,7 @@ s32 nullDriverGetBoundStatus(void) {
 #pragma cplusplus reset
 #pragma pop
 /* Stores the truck/car handle at offset +8 of the AI driver object. */
-void fn_801351C4(void *driver, s32 truck) {
+void setDriverCarHandle(void *driver, s32 truck) {
     ((s32 *)driver)[2] = truck;
 }
 
