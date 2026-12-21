@@ -1004,7 +1004,7 @@ void *DrawList_saveProjection(void *out) {
 /* Raw field-of-view input last applied through setCameraProjection. */
 #define sFov lbl_8055FC40
 /* Return the current field-of-view value last applied through setCameraProjection. */
-float fn_802C9744(void) { return sFov; }
+float getFov(void) { return sFov; }
 
 extern float __fabsf(float);
 extern double __fabs(double);

@@ -2088,7 +2088,7 @@ void drawCarPreviewMode1(void *arg0, int tint, float scale) {
 extern void *DrawList_getCurrentMatrix(void);          /* the current 4x3 model matrix */
 extern void getUiCameraView(s32, void *);    /* copy a camera record by index */
 extern void buildUiViewFromVehicle(void *, s32, s32); /* build the view setup instead */
-extern float fn_802C9744(void);          /* current field of view */
+extern float getFov(void);          /* current field of view */
 extern void setCameraProjection(float, float, float); /* projection: near, far, fov */
 extern void DrawList_loadMatrix(void *);         /* make a 4x3 matrix the current one */
 extern void setGlobalDrawScalar(float);          /* light intensity */
@@ -2139,7 +2139,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
         buildUiViewFromVehicle(frame + 0xe0, model->modelIndex, (s32)model->vehicle);
     }
 
-    fov = fn_802C9744();
+    fov = getFov();
     setCameraProjection(lbl_80563A14 /* 1.0f */, lbl_80563A00 /* 2250.0f */, fov);
     DrawList_loadMatrix(model->modelMtx);
     fn_80253258();
