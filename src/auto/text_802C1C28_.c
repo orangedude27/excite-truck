@@ -131,7 +131,7 @@ void fn_802C1F80(int allocation) {
 void fn_802C1F84(int header) {}
 
 /* No-op finalizer: accepts an allocation-header pointer (passed on by the
- * fn_802C2064 release callback) and intentionally does nothing. */
+ * noOpFinalizerThunk2064 release callback) and intentionally does nothing. */
 void noOpFinalizer1F88(int header) {}
 
 extern int gTreeClassCount;
@@ -208,7 +208,7 @@ void fn_802C2054(int userData) { fn_802C1F80(userData - 4); }
 void fn_802C205C(int userData) { fn_802C1F84(userData - 4); }
 
 /* Release-callback wrapper: forward to the no-op finalizer noOpFinalizer1F88 with the pointer backed up to its enclosing allocation header (userData - 4). */
-void fn_802C2064(int userData) { noOpFinalizer1F88(userData - 4); }
+void noOpFinalizerThunk2064(int userData) { noOpFinalizer1F88(userData - 4); }
 
 void addDropModelToTreeClass();
 /* Release-callback wrapper: forward to addDropModelToTreeClass with the pointer backed up to its enclosing allocation header (userData - 4). */
