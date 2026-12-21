@@ -570,7 +570,7 @@ void checkStackGuard(void) {
 /* Empty placeholder in the kernel startup sequence (KERNEL_Init): the paired
  * subsystem needs no initialization in this build. Its shutdown counterpart is
  * fn_802E2A58. */
-void kernelNoopInitHook(void) {}
+/* Empty init hook in KERNEL_Init; the paired subsystem needs no init in this build (shutdown counterpart fn_802E2A58). */ void kernelNoopInitHook(void) {}
 
 /* Empty placeholder in the kernel shutdown sequence (KERNEL_Shutdown): the paired
  * subsystem needs no teardown in this build. Its startup counterpart is
