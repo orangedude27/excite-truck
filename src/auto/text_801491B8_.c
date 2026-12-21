@@ -23,7 +23,7 @@ extern s32 iterGetCurrentNode(void *);
 extern s32 getEventType(void *);
 extern f32 fn_8014AEC8(void *);
 extern f32 getEventCount(void *);
-extern u8 fn_8014AEE0(void *);
+extern u8 isNodeFlag5Set(void *);
 extern u8 fn_8014AEE8(void *);
 extern void advanceActiveTimer(void *);
 extern s32 fn_8014AF58(void *);
@@ -892,7 +892,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
       if (fn_8014AEE8(it) == 0)
       {
         fn_8014AF58(it);
-        if (fn_8014AEE0(it) != 0)
+        if (isNodeFlag5Set(it) != 0)
         {
           fn_8014AF58(it);
           getEventCount(it);
@@ -1174,7 +1174,7 @@ void fn_8014AED0(void *event, f32 value) {
 }
 
 /* Returns the boolean flag at byte 5 of this object (initialized to 0 when the node is created). */
-u8 fn_8014AEE0(void *obj) {
+u8 isNodeFlag5Set(void *obj) {
     return ((u8 *)obj)[5];
 }
 
