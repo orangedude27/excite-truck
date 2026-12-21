@@ -44,7 +44,7 @@ void shutdownCarMarkerText(void) {
 
 /* Empty subsystem init hook, called from resetAllEffectSystems's start-up sequence
  * (between resetWeatherSystems and initCarEffectEntries); does nothing in this build. */
-void noopEffectSystemInitHook(void) {
+/* Empty effect-system init hook in resetAllEffectSystems (between resetWeatherSystems and initCarEffectEntries); does nothing in this build. */ void noopEffectSystemInitHook(void) {
 }
 
 void CarMarkers_Draw(void);
