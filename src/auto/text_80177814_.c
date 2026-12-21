@@ -306,7 +306,7 @@ extern "C" void updateSoundAndEffects(void) {
 }
 #pragma dont_inline off
 
-void fn_80176A6C(void);
+void stepPhysicsFade(void);
 void setGameFrameCount(int);
 void fn_8026C014(int);
 void expireReplayHistory(int, int);
@@ -364,7 +364,7 @@ void fn_80177F40(void)
   float *src;
   int i;
   int __repair_phase_i;
-  fn_80176A6C();
+  stepPhysicsFade();
   updateSoundInitState();
   {
     int f = physicsReadyFlag;

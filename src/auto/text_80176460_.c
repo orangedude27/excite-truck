@@ -517,7 +517,7 @@ void startSceneChangeFadeOut(void) {
 
 #pragma push
 #pragma opt_common_subs off
-/* Step the phys-fader ramp once, every frame (fn_80176A6C).  While a fade
+/* Step the phys-fader ramp once, every frame (stepPhysicsFade).  While a fade
  * runs (mode FADE_MODE_IN/OUT) `alpha` climbs towards 0xFF: by frame at
  * lbl_80561B40/timeScale units per frame while the physics module is down
  * (at most 2 frames per step), or by real time at 255 units per 750 ms once
@@ -730,7 +730,7 @@ f32 getGlobalTimeScale(void) {
 }
 
 /* Step the physics fade ramp once for the current frame. */
-void fn_80176A6C(void) {
+void stepPhysicsFade(void) {
     stepPhysFade();
 }
 
