@@ -106,10 +106,8 @@ struct SoundEntry60 {
     *this_ = (void *)&ResourceAccessorVtable;
 }
 
-/* Default status callback: always reports zero (false / no error). */
-/* Default status callback: always reports zero (false / no error). */ extern "C" s32 defaultStatusCallback(void) {
-    return 0;
-}
+/* Default status callback for the nw4hbm text helpers: always reports zero (false / no error) to its caller. */
+extern "C" s32 defaultStatusCallback(void) { return 0; }
 
 /* Clamps four signed 16-bit color channels to 0..255, stores them as bytes and writes the packed 32-bit ut::Color to dst. */ extern "C" void packColorMapping(void *dst, const void *src) {
     /* Clamp four signed 16-bit color channels to 0..255, store as bytes, and
