@@ -1818,9 +1818,9 @@ extern char sTextMessageAddedFormat[];
     setDebugTextEntryActive(0);
 }
 
-void fn_801C7374(void);
+void cancelDebugTextEntry(void);
 /* Menu "Cancel" callback: aborts the pending debug-timeline action by clearing its active state. */
-void fn_801C7374(void) {
+void cancelDebugTextEntry(void) {
     setDebugTextEntryActive(0);
 }
 
@@ -2571,14 +2571,14 @@ extern char lbl_80337060[];
 }
 
 extern char lbl_8033707C[];
-extern void fn_801C7374(void);
+extern void cancelDebugTextEntry(void);
 /* Parse the text-field input as a time value, quantize it, store it as the new event time, show the confirmation text, and close the text field. */
 /* Confirm the text-field input as the new fixed global event time (two decimals), report it on the console line and close the entry. */ void setGlobalEventTime(void) {
     f32 eventTime = truncateToTwoDecimals((f32)atof(sInputLine));
     sFixedEventTime = eventTime;
     sEventTimeFixed = 1;
     sprintf(sDebugConsoleLine, lbl_8033707C, (f32)(f64)eventTime);
-    fn_801C7374();
+    cancelDebugTextEntry();
 }
 
 #undef sGlobalEventTimeFlag
@@ -2711,7 +2711,7 @@ void fn_801C855C(void)
   items[0].id = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xa0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7374;
+  items[1].callback = (void *) cancelDebugTextEntry;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2739,7 +2739,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0xc0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7374;
+  items[1].callback = (void *) cancelDebugTextEntry;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2753,7 +2753,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x10)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7374;
+  items[1].callback = (void *) cancelDebugTextEntry;
   items[1].id = 0x0;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -2848,7 +2848,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1f0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7374;
+  items[1].callback = (void *) cancelDebugTextEntry;
   items[1].id = 0x4;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -3187,7 +3187,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1d0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7374;
+  items[1].callback = (void *) cancelDebugTextEntry;
   items[1].id = 0xb;
   items[1].flags = 0x0;
   root = sDebugMenuTable;
@@ -3201,7 +3201,7 @@ void fn_801C855C(void)
   items[0].flags = 0x0;
   items = (struct Entry *) (*((volatile struct Entry **) (((char *) root) + 0x1e0)));
   items[1].name = (void *) (&lbl_8055AA80);
-  items[1].callback = (void *) fn_801C7374;
+  items[1].callback = (void *) cancelDebugTextEntry;
   items[1].id = 0xb;
   items[1].flags = 0x0;
   gDebugMenuIndex = 0;
