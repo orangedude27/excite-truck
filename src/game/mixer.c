@@ -464,7 +464,7 @@ extern int fn_80128668(void);
     return object;
 }
 
-int fn_80209214(void) {
+int alwaysFalseMixerStub(void) {
     // Trivial mixer helper stub; always reports 0 (false).
     return 0;
 }
