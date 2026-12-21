@@ -212,9 +212,9 @@ copied:
 }
 #pragma cplusplus reset
 
-/* Tail-call wrapper: fill the line parameters pointed to by the incoming r3 (line->params) with their defaults, via setDefaultLineParams. */
-void setDefaultLineParamsTail(void) {
-    ((void (*)(void))setDefaultLineParams)();
+/* Tail-call wrapper: fill the line parameters pointed to by lineParams (line->params) with their defaults, via setDefaultLineParams. */
+void setDefaultLineParamsTail(void *lineParams) {
+    setDefaultLineParams(lineParams);
 }
 
 #pragma scheduling invalid_target
