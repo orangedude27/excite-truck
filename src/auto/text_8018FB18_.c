@@ -2954,7 +2954,7 @@ void fn_80193058(void) {
 }
 
 /* Returns the byte-sized flag at offset 0x13 of the object. */
-unsigned char fn_80193064(void *object) {
+unsigned char getReplayFlag13(void *object) {
     return *((unsigned char *)object + 0x13);
 }
 
