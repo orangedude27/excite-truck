@@ -824,7 +824,7 @@ void RjoyUpdateTiltHistory(int padIndex) {
 #pragma pop
 /* No-op rjoy hook from control-scheme setup (passed 1 for schemes 0/2, 0 for 1/3),
    presumably to toggle rumble; empty in this build. */
-void rjoySchemeRumbleToggleNoop(void) {}
+/* No-op rjoy hook from control-scheme setup (passed 1 for schemes 0/2, 0 for 1/3), presumably toggling rumble; empty in this build. */ void rjoySchemeRumbleToggleNoop(void) {}
 
 /* lbl_80505978 is the table of 0x638-byte Wiimote/controller state records;
  * byte 0 of a record is its connected flag. */
