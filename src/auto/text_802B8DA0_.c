@@ -83,7 +83,7 @@ typedef struct RoadObject {
 #define Mem_freeObject      fn_80128668
 #define Mem_freeArray       freeNewArrayBlock
 extern int lbl_802FAB40[];
-extern void fn_802C21B8(void), getSwlMapTextureSlot(void), DrawList_ResetAndBeginMode2(void), DrawList_RestoreNormalMode(void), fn_802DC130(void), fn_802DC134(void), fn_802DC278(void), fn_802DC27C(void);
+extern void getRoadOpacityTexHandle(void), getSwlMapTextureSlot(void), DrawList_ResetAndBeginMode2(void), DrawList_RestoreNormalMode(void), fn_802DC130(void), fn_802DC134(void), fn_802DC278(void), fn_802DC27C(void);
 extern void bindTextureSlotToUnit(int,int), gxLoadTexMtx(int,void*,...);
 extern void drawCpuLightIndexedMode0(int,int,void*,int), drawCpuLightIndexedMode1(int,int,void*,int);
 int isResourceRegistered(void);
@@ -1878,7 +1878,7 @@ unsigned int fn_802BB0FC(int a, int b)
         DrawList_ResetAndBeginMode2();
         fn_802DC278();
         bindTextureSlotToUnit(entry->state, 1);
-        bindTextureSlotToUnit(((int (*)(void)) fn_802C21B8)(), 2);
+        bindTextureSlotToUnit(((int (*)(void)) getRoadOpacityTexHandle)(), 2);
         matrix = *((RenderMatrix *) lbl_802FAB40);
         ((void (*)(int, void *)) gxLoadTexMtx)(2, &matrix);
         node = entry->nodes;
@@ -2013,7 +2013,7 @@ volatile unsigned short fn_802BB3B8(unsigned int a, int b)
         DrawList_ResetAndBeginMode2();
         fn_802DC278();
         bindTextureSlotToUnit(entry->state, 1);
-        bindTextureSlotToUnit(((int (*)(void)) fn_802C21B8)(), 2);
+        bindTextureSlotToUnit(((int (*)(void)) getRoadOpacityTexHandle)(), 2);
         matrix = *((RenderMatrix *) lbl_802FAB40);
         ((void (*)(int, void *)) gxLoadTexMtx)(2, &matrix);
         node = entry->nodes;

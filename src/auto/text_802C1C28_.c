@@ -259,7 +259,7 @@ void freeSimpleTgaBuffer(void *);
     gRoadOpacityTexture = 0;
 }
 #pragma dont_inline reset
-void* fn_802C21B8(void) {
+void* getRoadOpacityTexHandle(void) {
     /* RealName: GetRoadOpacityTexHandle - return the current road-opacity texture handle. */
     return gRoadOpacityTexHandle;
 }
