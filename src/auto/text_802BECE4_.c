@@ -1086,7 +1086,7 @@ extern void DrawList_getViewParams(float *, float *, float *, float *, float);
 extern double mslSqrt(double, double);
 extern unsigned int fn_802C9C50(void);
 extern unsigned int getViewportY(void);
-extern unsigned int fn_802C9C38(void);
+extern unsigned int getViewportHeight(void);
 extern unsigned int fn_802C9C48(void);
 extern void normalizeVector(float *);
 extern int lerpPackedColor(int, int, float);
@@ -1173,7 +1173,7 @@ extern void fn_802C03F0(void *arg0)
   verts = (unsigned char *) ((int) fn_802DD42C(0x6000, f1));
   f29 = (float) fn_802C9C50();
   f28 = (float) getViewportY();
-  f15 = (float) fn_802C9C38();
+  f15 = (float) getViewportHeight();
   f16 = (float) fn_802C9C48();
   f1 = ((float (*)(void *)) ((void **) (vo = *((void ***) (((char *) arg0) + 0x2C58)))[0])[6])(vo);
   f27 = lbl_80564E00 / (f16 * f1);

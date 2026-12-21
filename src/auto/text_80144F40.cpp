@@ -699,7 +699,7 @@ extern "C" void dumpGartSetTable(void *table, const char *outputHandle) {
 }
 #pragma dont_inline reset
 
-extern "C" s32 fn_802C9C38(void);
+extern "C" s32 getViewportHeight(void);
 extern "C" s32 fn_802C9C48(void);
 extern "C" f32 lerpOnLineAtX(f32, f32, f32, f32, f32);
 struct FloatPair80145A24 { f32 first; f32 second; };
@@ -722,7 +722,7 @@ extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
                               (f32)*(s32 *)((u8 *)sample + 4));
     f32 span = lbl_805615F8 * (f32)(s32)fn_802C9C48();
     correction.v = span * lbl_805615D0;
-    s32 rawMid = (s32)fn_802C9C38();
+    s32 rawMid = (s32)getViewportHeight();
     s32 signBit = ((u32)rawMid >> 31);
     s32 mid = (s32)(signBit + rawMid) >> 1;
     f32 rangeStart = (f32)mid - correction.v;
