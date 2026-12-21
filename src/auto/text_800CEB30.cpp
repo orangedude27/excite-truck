@@ -3455,7 +3455,7 @@ extern void fn_800C6CE8(void *arg0);
  * (e.g. lbl_8031E700 at +0x2C and lbl_8031E780), alongside the other empty
  * stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub/homeButtonEmptyMethod3.  Calling it does
  * nothing. */
-extern "C" void homeButtonEmptySlot2C(void) {
+/* Empty no-op method slot (+0x2C) of the homebutton::HomeButtonEventHandler vtable (lbl_8031E700); calling it does nothing. */ extern "C" void homeButtonEmptySlot2C(void) {
 
 }
 
