@@ -215,11 +215,11 @@ extern "C" int hasSoundManager(void);
 
 /* No-op virtual callback stub in the audio mixer's default (null) sound device,
  * alongside fn_80206480 and fn_802064CC.  Compiles to a bare 'blr'. */
-extern "C" void fn_802064C8(void) {
+extern "C" void noopNullSoundDeviceVirtual(void) {
 }
 
 /* No-op virtual callback stub in the audio mixer's device callback group, next
- * to fn_80206480/fn_802064C8.  Calling it does nothing; compiles to a bare 'blr'. */
+ * to fn_80206480/noopNullSoundDeviceVirtual.  Calling it does nothing; compiles to a bare 'blr'. */
 extern "C" void fn_802064CC(void) {
 }
 
