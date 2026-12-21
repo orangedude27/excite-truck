@@ -214,7 +214,7 @@ extern "C" void waveSoundDetachHandle(void *sound) {
     return waveSound + 0xD8;
 }
 
-/* Return the address of the embedded WsdPlayer (at +0xD8 of the WaveSound object). */
+/* Returns the address of the WsdPlayer embedded in this WaveSound, at +0xD8. */
 extern "C" int waveSoundGetPlayerAddress(int sound) { return sound + 0xD8; }
 
 extern "C" u32 *fn_800FFE80(void) {
