@@ -10423,7 +10423,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_80229D64(v
 }
 
 /* Add the 0x268 field offset to a base value (address of the field at +0x268). */
-extern "C" s32 fn_80229DC0(s32 base) {
+extern "C" s32 widgetField268Ptr(s32 base) {
     return base + 0x268;
 }
 
