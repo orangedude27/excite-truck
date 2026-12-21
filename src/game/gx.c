@@ -3188,9 +3188,8 @@ extern void gxLoadDefaultIndTexMtx(void);
 }
 #pragma dont_inline off
 
-/* Tail-call: load the default indirect-texture matrix (gxGetBumpMapTexObjImpl) and return
- * the indirect-texture GXTexObj at +0x24 of the global GX state block. */
-void* gxGetBumpMapTexObjThunk(void) {
+/* Out-of-line tail-call thunk: load the default indirect-texture matrix and return the bump-map GXTexObj at +0x24 of the global gBumpMapGfxState block via gxGetBumpMapTexObjImpl. */
+void *gxGetBumpMapTexObjThunk(void) {
     return gxGetBumpMapTexObjImpl();
 }
 
