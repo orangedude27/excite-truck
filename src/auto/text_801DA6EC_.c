@@ -343,7 +343,7 @@ void *pathmanDestroy(void *instance, int freeFlag) {
     return instance;
 }
 #pragma scheduling on
-void noopPathmanStub(void) {
+/* Empty placeholder in the pathman module; no callers found. */ void noopPathmanStub(void) {
     /* Empty stub (returns immediately). */
 }
 
