@@ -143,7 +143,7 @@ static inline int sample_tile(int x, int y, float *out_h, int *out_type, void *a
 }
 
 /* Callback wrapper: forward to fn_801DB13C with the pointer backed up to its enclosing structure (userData - 4). */
-void fn_801DB340(int userData) { fn_801DB13C(userData - 4); }
+void pathCommandCallback(int userData) { fn_801DB13C(userData - 4); }
 
 #pragma auto_inline off
 #pragma dont_inline on
