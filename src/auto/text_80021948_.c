@@ -18,10 +18,9 @@ struct SubBlock {
     SubBlock *next;
 };
 
-/* No-op default constructor registered by initTipsCameras for the 8-element array of 0x70-byte records at sTipsCameras; leaves each element untouched. */
+/* No-op default constructor for the eight 0x70-byte tips-camera slots: initTipsCameras
+   hands it to constructArray instead of a real constructor, so each slot is left untouched. */
 void tipsCameraDefaultCtor(void) {
-    /* Empty default callback registered as the handler in the 8-slot, 0x70-byte
-       task table set up by initTipsCameras; reserved, with no work in this build. */
 }
 
 void *Block_subBlock(void *arg0, unsigned int size, unsigned int *outMax) {
