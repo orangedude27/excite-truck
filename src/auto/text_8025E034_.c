@@ -1067,7 +1067,7 @@ static inline void setRecordIds_8025FA18(char *dst, int index) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void *acquireCarIconManager(void)
+/* Retain and lazily build the car-icon manager: on first use load caricons.val, keep the "Car" entry's chassis name (appending "_e" for the enemy variant) and register the caricons0/1(.e).tex textures with u1/v1/u2/v2 UVs, then return the cached manager. */ extern "C" void *acquireCarIconManager(void)
 {
   int index;
   int count;
