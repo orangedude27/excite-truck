@@ -15,7 +15,7 @@ extern void beginOverlayTextPass(void);
 extern void endOverlayTextPass(void);
 extern void drawOverlayTextUp3(int, int, const char *, int);
 extern void drawScreenRect(int, int, int, int, int);
-extern int fn_802CC744(void);
+extern int getTextureUpdateEnabled(void);
 extern int isTextureCacheIdle(void);
 extern char lbl_80339930[];
 extern int lbl_804874F0[];
@@ -69,7 +69,7 @@ extern int sprintf(char *, const char *, ...);
     drawOverlayTextUp3(10, 51, textBuf, -1);
     statusColor = DBG_WIRE_FLAG ? 0xFF2DC82D : 0xFF202020;
     drawOverlayTextUp3(10, 63, DBG_WIRE_TEXT, statusColor);
-    if (fn_802CC744() == 0) {
+    if (getTextureUpdateEnabled() == 0) {
         drawOverlayTextUp3(50, 63, textBase + 0x90, 0xFF2D2DC8);
     } else if (isTextureCacheIdle() == 0) {
         drawOverlayTextUp3(50, 63, DBG_CACHE_TEXT, 0xFF2DC82D);
