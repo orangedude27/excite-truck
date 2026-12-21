@@ -13,7 +13,7 @@ void fn_8000D838(void *node) {
     gStaticDtorListHead = node;
 }
 #pragma pop
-void noopSceneLifecycleCallback(void) {
+/* Reserved no-op callback invoked at world begin/end and menu shutdown; does nothing in this build. */ void noopSceneLifecycleCallback(void) {
     /* Empty callback called during scene setup alongside static-destructor registration. */
     return;
 }
