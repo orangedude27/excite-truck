@@ -5740,7 +5740,7 @@ void formatNodeText4(char *record, const char *fmt, ...) {
 }
 
 /* Empty stub. */
-void textEntryNoopSlot0x18(void) {
+/* Empty virtual at slot +0x18 of the text-entry-record vtable lbl_8032E160, between formatObjectText and setRecordTrailingField; reached only through the vtable. */ void textEntryNoopSlot0x18(void) {
 
 }
 
