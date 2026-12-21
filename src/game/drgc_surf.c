@@ -1858,7 +1858,7 @@ void fn_802D6C78(void) {
     }
 }
 /* Set the global flag that swaps the two GX cull modes used when drawing surf surfaces. */
-void drSetCullModeSwap(u8 value) {
+/* Set the global flag that swaps the two GX cull modes used when drawing surf surfaces. */ void drSetCullModeSwap(u8 value) {
     s_cullModeSwap = value;
 }
 
