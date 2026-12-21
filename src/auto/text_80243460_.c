@@ -69,7 +69,7 @@ void fn_80243460(void* subObject) {
 extern void fn_80241820(void*);
 /* Vtable callback for the music-roll widget: `child` points 0x10 into the owning
  * object, so recover its base before delegating to the mroll renderer fn_80241820. */
-void fn_80243468(void* child) {
+void drawMRollFromChild(void* child) {
     fn_80241820((u8*)child - 0x10);
 }
 
