@@ -593,7 +593,7 @@ extern int SquealSound_create(void *);
 extern int fn_8020DE74(void *);
 extern void fn_8018C5A0(void *, void *);
 extern void fn_8018A654(void *, void *);
-extern void fn_801836DC(void);
+extern void noopCarBuildHook(void);
 extern void fn_80182DF4(void *);
 extern float lbl_80561D40, lbl_80561D44, lbl_80561D48, lbl_80561D4C, lbl_80561D50;
 extern float lbl_80561D5C, lbl_80561D60, lbl_80561D64;
@@ -769,7 +769,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(float *)(a + 0x23DC) = ((float *)node)[0]; *(float *)(a + 0x23E0) = ((float *)node)[1]; *(float *)(a + 0x23E4) = ((float *)node)[2];
     *(float *)(a + 0x24C4) = ((float *)node)[8]; *(float *)(a + 0x24C8) = ((float *)node)[9]; *(float *)(a + 0x24CC) = ((float *)node)[10];
     *(float *)(a + 0x2538) = ((float *)node)[12]; *(float *)(a + 0x253C) = ((float *)node)[13]; *(float *)(a + 0x2540) = ((float *)node)[14];
-    ((void (*)(void *, void *))fn_801836DC)(a, b);
+    ((void (*)(void *, void *))noopCarBuildHook)(a, b);
     fn_8018C5A0(a, b);
     ((void (*)(void *, void *))fn_80182DF4)(a, b);
     fn_8018A654(a, b);
@@ -980,7 +980,7 @@ extern "C" void fn_80182DF4(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 /* Empty stub (no operation). */
-void fn_801836DC(void) {
+void noopCarBuildHook(void) {
 
 }
 
