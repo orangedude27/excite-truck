@@ -1995,7 +1995,7 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
 }
 #pragma scheduling on
 /* Thin forwarding thunk: game init calls this to build the fence rope via buildFenceRope. */
-void buildFenceRopeThunk(void) {
+/* Forwarding thunk: game init calls this to build the shared fence rope via buildFenceRope. */ void buildFenceRopeThunk(void) {
     buildFenceRope();
 }
 
