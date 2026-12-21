@@ -4634,15 +4634,15 @@ extern "C" void releaseZoneMasterResources(void *zone) {
 
 /* Empty no-op callback stub of the zone system: virtual slot +0x14 of the
  * ZoneMaster vtable lbl_8032CAF0, first in the run of empty slots
- * fn_801442D4/fn_801442D8/fn_801442FC/fn_80144300.  Calling it does nothing;
+ * zoneMasterSlot14Noop/fn_801442D8/fn_801442FC/fn_80144300.  Calling it does nothing;
  * it compiles to a bare 'blr'. */
-extern "C" void fn_801442D4(void) {
+extern "C" void zoneMasterSlot14Noop(void) {
 
 }
 
 extern "C" void fn_801442D8(void) {
     /* No-op callback stub of the zone system: an empty virtual slot (second in
-       the fn_801442D4/fn_801442D8/... run) of the ZoneMaster vtable lbl_8032CAF0.
+       the zoneMasterSlot14Noop/fn_801442D8/... run) of the ZoneMaster vtable lbl_8032CAF0.
        Does nothing; compiles to a bare 'blr'. */
 }
 
@@ -4676,19 +4676,19 @@ extern "C" s32 alwaysReturnFalse(void) {
 extern "C" void fn_801442FC(void) {
 }
 
-/* No-op virtual callback stub of the zone system: one of the empty slots (fn_801442D4/fn_801442D8/fn_801442FC/fn_80144300) in the ZoneMaster vtable lbl_8032CAF0 group; does nothing, compiles to a bare 'blr'. */
+/* No-op virtual callback stub of the zone system: one of the empty slots (zoneMasterSlot14Noop/fn_801442D8/fn_801442FC/fn_80144300) in the ZoneMaster vtable lbl_8032CAF0 group; does nothing, compiles to a bare 'blr'. */
 extern "C" void fn_80144300(void) {
 }
 
 /* Empty no-op callback stub of the zone system: one of the run of empty
- * virtual slots here (fn_801442D4/fn_801442D8/fn_801442FC/fn_80144300/
+ * virtual slots here (zoneMasterSlot14Noop/fn_801442D8/fn_801442FC/fn_80144300/
  * fn_80144304 ...), several of them referenced by the ZoneMaster vtable
  * lbl_8032CAF0.  Calling it does nothing; it compiles to a bare 'blr'. */
 extern "C" void fn_80144308(void) {
 }
 
 /* No-op virtual stub: an empty callback slot of the ZoneMaster vtable group
- * (lbl_8032CAF0), whose other stubs are fn_801442D4..fn_80144300.  Calling it
+ * (lbl_8032CAF0), whose other stubs are zoneMasterSlot14Noop..fn_80144300.  Calling it
  * does nothing. */
 extern "C" void fn_80144304(void) {
 }
@@ -4701,7 +4701,7 @@ extern "C" void fn_8014430C(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
- * (fn_801442D4..unimplementedZoneCallback, the group the ZoneMaster vtable lbl_8032CAF0
+ * (zoneMasterSlot14Noop..unimplementedZoneCallback, the group the ZoneMaster vtable lbl_8032CAF0
  * points into).  Calling it does nothing; it compiles to a bare 'blr'. */
 extern "C" void fn_80144310(void) {
 }
@@ -4714,7 +4714,7 @@ extern "C" s32 zoneStubReturnZero(void) {
     return 0;
 }
 
-/* Zone-system vtable callback stub (run fn_801442D4..fn_80144358): always reports zero (false). */
+/* Zone-system vtable callback stub (run zoneMasterSlot14Noop..fn_80144358): always reports zero (false). */
 extern "C" s32 alwaysFalseZoneStub(void) { return 0; }
 
 /* Unimplemented zone-system virtual callback: always reports false (returns 0). */ extern "C" s32 unimplementedZoneCallback(void) {
@@ -4723,7 +4723,7 @@ extern "C" s32 alwaysFalseZoneStub(void) { return 0; }
 }
 
 /* Empty virtual slot in the same run of unimplemented zone-system callbacks
- * (fn_801442D4..fn_80144358); calling it does nothing. */
+ * (zoneMasterSlot14Noop..fn_80144358); calling it does nothing. */
 extern "C" void fn_80144334(void) {
 }
 
@@ -4732,12 +4732,12 @@ extern "C" void fn_80144338(void) {
 }
 
 /* Empty virtual slot in the same run of unimplemented zone-system callbacks
- * (fn_801442D4..fn_80144358); calling it does nothing. */
+ * (zoneMasterSlot14Noop..fn_80144358); calling it does nothing. */
 extern "C" void fn_8014433C(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
- * (fn_801442D4..fn_80144358), where void no-ops alternate with stubs that
+ * (zoneMasterSlot14Noop..fn_80144358), where void no-ops alternate with stubs that
  * just return 0 or 1.  Calling it does nothing. */
 extern "C" void fn_80144340(void) {
 }
@@ -4749,22 +4749,22 @@ extern "C" s32 zoneStubAlwaysFalse(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
- * (fn_801442D4..fn_80144358), between the return-0 stubs zoneStubAlwaysFalse and
+ * (zoneMasterSlot14Noop..fn_80144358), between the return-0 stubs zoneStubAlwaysFalse and
  * unimplementedZoneStubFalse.  Calling it does nothing; it compiles to a bare 'blr'. */
 extern "C" void fn_8014434C(void) {
 }
 
 /* Zone-system virtual stub: one of the unimplemented overrides in the
- * fn_801442D4..fn_80144358 run; reports false (returns 0). */
+ * zoneMasterSlot14Noop..fn_80144358 run; reports false (returns 0). */
 extern "C" s32 unimplementedZoneStubFalse(void) { return 0; }
 
 /* Empty virtual slot closing the zone system's run of unimplemented callbacks
- * (fn_801442D4..fn_80144358); the next stub, alwaysTrueZoneStub, always returns 1.
+ * (zoneMasterSlot14Noop..fn_80144358); the next stub, alwaysTrueZoneStub, always returns 1.
  * Calling it does nothing; it compiles to a bare 'blr'. */
 extern "C" void fn_80144358(void) {
 }
 
-/* Zone-system vtable callback stub (run fn_801442D4..alwaysTrueZoneStub): always reports one (true). */
+/* Zone-system vtable callback stub (run zoneMasterSlot14Noop..alwaysTrueZoneStub): always reports one (true). */
 extern "C" u32 alwaysTrueZoneStub(void) { return 1; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
@@ -4786,7 +4786,7 @@ extern "C" s32 isArenaEventActive(void);
 /* Default vtable callback stub: always reports false (returns 0). */ extern "C" s32 defaultFalseCallback(void) { return 0; }
 
 // Trivial stub in this vtable's callback group; always returns 1 (true).
-/* Zone-system vtable callback stub (run fn_801442D4..alwaysTrueZoneStub): always reports one (true). */ extern "C" u32 defaultTrueCallback(void) { return 1; }
+/* Zone-system vtable callback stub (run zoneMasterSlot14Noop..alwaysTrueZoneStub): always reports one (true). */ extern "C" u32 defaultTrueCallback(void) { return 1; }
 
 /* Default zone-system vtable callback stub: always reports false (returns 0). */
 extern "C" s32 zeroReturningZoneCallback(void) { return 0; }
