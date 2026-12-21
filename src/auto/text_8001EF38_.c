@@ -203,11 +203,9 @@ void clearSessionPendingAchievementsThunk(void) {
 #undef ClearPendingAchievements
 }
 
+/* Tail-call thunk: finalize this player's achievements after the results screen. */
 void finalizeAchievementsThunk(void) {
-#define FinalizeAchievements finalizeAchievements
-    /* Tail-call thunk: finalize this player's achievements after the results screen - merge their stats into the career totals and reset the working achievement blocks. */
-    FinalizeAchievements();
-#undef FinalizeAchievements
+    finalizeAchievements();
 }
 
 int fn_8001EFC0(s32 counter, const char *name) {
