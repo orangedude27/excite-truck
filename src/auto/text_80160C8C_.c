@@ -1510,7 +1510,7 @@ extern "C" void resetChallengeTitlePopups(void *challenge, s32 arg1) {
     }
 }
 
-int fn_80162248(void) {
+int alwaysZeroStub(void) {
     /* Unused stub among the popup/menu helpers: always returns zero. */
     return 0;
 }
