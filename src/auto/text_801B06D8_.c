@@ -2113,7 +2113,7 @@ f32 fn_801B2F90(s32 arg0, s32 arg1) {
 
 extern f32 getEventDeadline(void);
 /* Getter for the global event deadline: the time at which the currently armed scheduled event fires. */
-f32 getEventDeadline(void) {
+/* Returns the deadline time of the currently armed scheduled event. */ f32 getEventDeadline(void) {
     return sDeadline;
 }
 
