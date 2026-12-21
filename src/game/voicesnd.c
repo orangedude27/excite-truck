@@ -1083,7 +1083,7 @@ void fn_8020BC80(VoiceSnd *snd, float value) { snd->unused30 = value; }
 void fn_8020BC88(VoiceSnd *snd, float value) { snd->unused34 = value; }
 
 /* Set the effect-send (aux) flags of a VoiceSnd (consumed by the mixer voiceMixerUpdate). */
-void voiceSndSetAuxFlags(VoiceSnd *snd, int auxFlags) { snd->auxFlags = auxFlags; }
+/* Store the effect-send (aux) flags a VoiceSnd will hand to the mixer's voiceMixerUpdate. */ void voiceSndSetAuxFlags(VoiceSnd *snd, int auxFlags) { snd->auxFlags = auxFlags; }
 
 #pragma scheduling invalid_target
 /* Unimplemented SndVoice::Set3D vtable stub: panic with the method name. */ void SndVoice_Set3D(void) {
