@@ -24343,7 +24343,7 @@ void rfc_process_rls(void *p_mcb, s32 is_command, void *p_frame) {
     rfc_port_timer_stop(port);
 }
 
-void fn_800932D8(void) {
+void rfcommNscNoop(void) {
     /* No-op handler for a received RFCOMM NSC (Non-Supported Command) frame.
      * Called from rfc_process_mx_message with the MCB and parsed MX_FRAME;
      * unsupported commands are simply ignored. */
@@ -25222,7 +25222,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
             p_rx_frame->u.nsc.cr = (p_data[0] & RFCOMM_CR_MASK) >> RFCOMM_SHIFT_CR;
             p_rx_frame->u.nsc.type = p_data[0] >> RFCOMM_SHIFT_DLCI;
             GKI_freebuf(p_buf);
-            ((void (*)(void *, MX_FRAME *))fn_800932D8)(p_rfc_mcb, p_rx_frame);
+            ((void (*)(void *, MX_FRAME *))rfcommNscNoop)(p_rfc_mcb, p_rx_frame);
             return;
         }
         break;
