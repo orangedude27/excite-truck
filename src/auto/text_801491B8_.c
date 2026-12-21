@@ -565,8 +565,9 @@ extern f64 sin(f64);
 #pragma dont_inline off
 #pragma scheduling on
 
-/* Evaluate the shared frame-counter-driven sine oscillation with period 0x40;
- * a tail call into getFrameSineWave (callers read its f32 result from f1). */
+/* 0..1 blend that rises and falls once per second (64 frames): the shared
+ * frame-counter sine oscillation at period 0x40, tail-called so the f32 result
+ * stays in f1.  Drives light/HUD colour pulses. */
 void getOneSecondSineBlend(void) { getFrameSineWave(0x40); }
 
 #define sZero lbl_80561648 /* 0.0f, shared sdata2 zero constant */
