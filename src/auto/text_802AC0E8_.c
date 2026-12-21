@@ -232,7 +232,7 @@ int fn_802AC4A8(const char *name, int table)
     extern float PSVECDotProduct(const LVec3 *, const LVec3 *);
     extern double sin(double);
     extern double cos(double);
-    extern void fn_802AD308(void);
+    extern void animSegElementNoopInit(void);
     extern void *sAnimViewerAnims[];
     extern void *sAnimViewerCount;
     extern char lbl_80349E38[];
@@ -404,7 +404,7 @@ copied:
             }
         }
         grp->count = numSegs;
-        grp->segs = constructNewArray(operatorNewArray(numSegs * 0x38 + 0x10, str + 0xD0), (void *)fn_802AD308, 0, 0x38, numSegs);
+        grp->segs = constructNewArray(operatorNewArray(numSegs * 0x38 + 0x10, str + 0xD0), (void *)animSegElementNoopInit, 0, 0x38, numSegs);
         {
             float ox = origin.x;
             float oy = origin.y;
@@ -575,7 +575,7 @@ extern void releaseFontBlock(void *);
 extern void MRModel_ReleaseModel(void *);
 /* No-op element constructor: the array builder constructNewArray calls it once per
  * 0x38-byte LSeg record while building an animation group's segment array. */
-void fn_802AD308(void) {}
+void animSegElementNoopInit(void) {}
 
 /* Release a resource object: decrement its refcount, and on last reference destroy child records/groups and free owned allocations. */ void releaseAnimViewerResource(void *arg0) {
     struct Record {
