@@ -960,7 +960,7 @@ extern int isDirectToTrackOptionSet(void);
 extern int isProfileOptionSet(void);
 extern int isDspMode1Selected(void);
 extern int isDspMode2Selected(void);
-extern int fn_80009C80(void);
+extern int enterSceneLoop(void);
 extern int consumeRestartRequest(void);
 extern int consumeGameRestartRequest(void);
 extern void finalizePendingAwardsIfIdle(void);
@@ -1040,7 +1040,7 @@ state_check:
     if (isDspMode2Selected() != 0) {
         clearHeapVerboseFlag();
         do {
-            fn_80009C80();
+            enterSceneLoop();
         } while (consumeRestartRequest() != 0);
         setHeapVerboseFlag();
     }
