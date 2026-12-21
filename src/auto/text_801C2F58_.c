@@ -26,7 +26,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define STR_TIMELINE_TYPE  lbl_80337944 /* "type: %s" */
 #define STR_TIMELINE_TIME  lbl_8055AB10 /* "t: %.2f" */
 #define text_line_height   getTextLineHeight  /* overlay line advance: (int)(0.4f * font height) */
-#define debug_draw_text    fn_801C94B8  /* x, y, text, color (-1 = default) */
+#define debug_draw_text    drawOverlayTextUp3Alias  /* x, y, text, color (-1 = default) */
 #define nth_string         nthPackedString  /* string blob, index -> index-th string */
 #define draw_entry_details drawEntryDetails  /* entry, x, y, line advance */
 
@@ -3228,7 +3228,7 @@ void fn_801C855C(void)
 
 #pragma scheduling invalid_target
 /* Tail-call wrapper that forwards to drawOverlayTextUp3. */
-void fn_801C94B8(void) {
+void drawOverlayTextUp3Alias(void) {
     drawOverlayTextUp3();
 }
 
@@ -3241,7 +3241,7 @@ void fn_801C94BC(void) {
  * (x, y) of the debug overlay, in a text pass of its own: beginOverlayTextPass
  * opens the overlay text renderer and endOverlayTextPass closes it, flushing the
  * line. The cast on debug_draw_text is load-bearing -- without it the call to
- * the fn_801C94B8 thunk above gets inlined and the code changes. */
+ * the drawOverlayTextUp3Alias thunk above gets inlined and the code changes. */
 void drawDebugConsoleLine(s32 x, s32 y) {
     beginOverlayTextPass();
     ((void (*)(s32, s32, char *, s32))debug_draw_text)(x, y, (char *)((u32)sDebugConsoleLine | 0), -1);
@@ -3686,61 +3686,61 @@ extern "C" void drawEntryDetails(void *entry, s32 x, s32 y, s32 lineHeight) {
     switch (*(u32 *)(record + 8)) {
     case 0:
         sprintf(buf, lbl_8055AB00, record + 0xC);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         break;
     case 2:
         sprintf(buf, base + 0xD70);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         break;
     case 3:
         sprintf(buf, base + 0xD84, nthPackedString((char *)lbl_80562960, *(s32 *)(record + 0x10)));
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         break;
     case 4:
         sprintf(buf, base + 0xD94, nthPackedString((char *)lbl_80562954, *(s32 *)(record + 0x210)));
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, lbl_8055AB08, record + 0x10);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, base + 0xDA8, record + 0x110);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, base + 0xDB4, *(f32 *)(record + 0x214) / sTimelineTimeScale);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         break;
     case 5:
         sprintf(buf, base + 0xDC0, nthPackedString((char *)lbl_80562958, *(s32 *)(record + 0x210)));
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, lbl_8055AB08, record + 0x10);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, base + 0xDA8, record + 0x110);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, base + 0xDB4, *(f32 *)(record + 0x218) / sTimelineTimeScale);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         break;
     case 6:
         sprintf(buf, base + 0xDD0, nthPackedString((char *)lbl_8056295C, *(s32 *)(record + 0xC)));
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, lbl_8055AB08, record + 0x14);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         sprintf(buf, base + 0xDA8, record + 0x114);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         break;
     case 7: {
         char text[50] = {0};
         strncpy(text, (char *)record + 0xC, 0x31);
         sprintf(buf, base + 0xDE0, text);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         y += lineHeight;
         strncpy(text, (char *)record + 0x10C, 0x31);
         sprintf(buf, base + 0xDEC, text);
-        ((void (*)(s32, s32, char *, s32))fn_801C94B8)(x, y, buf, -1);
+        ((void (*)(s32, s32, char *, s32))drawOverlayTextUp3Alias)(x, y, buf, -1);
         break;
     }
     default:
@@ -3904,7 +3904,7 @@ void fn_801CA67C(void)
         panel = (u8 *) sDebugMenuTable + gDebugMenuIndex * 0x10;
         drawScreenRect(0x18e, 8, 0x258, (lineHeight + 6) * (*(s32 *) (panel + 8) + 1) + 0xa, lbl_8055E7DC);
         drawScreenRect(0x18e, 8, 0x258, lineHeight + 0xa, 0x32000000);
-        ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x190, 0xa, *(char **) (panel + 4), -1);
+        ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x190, 0xa, *(char **) (panel + 4), -1);
         y = lineHeight + 6 + 0xa;
         for (i = 0; i < *(s32 *) (panel + 8); i++) {
             item = (u8 *) (*(s32 *) panel + i * 0x10);
@@ -3914,52 +3914,52 @@ void fn_801CA67C(void)
             } else {
                 strcpy(itemText, *(char **) item);
             }
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x190, y, itemText, gDebugMenuItem == i ? -0x100 : -1);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x190, y, itemText, gDebugMenuItem == i ? -0x100 : -1);
             y += lineHeight + 6;
         }
         if ((u8) sConsoleTextActive != 0) {
             drawScreenRect(0xc8, 0xc8, 0x190, lineHeight + 0xd4, lbl_8055E7DC);
             sprintf(buffer, lbl_8055AB28, consoleLine);
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xce, 0xce, buffer, -1);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xce, 0xce, buffer, -1);
             if ((u8) lbl_8055E83C != 0) {
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, 5, lbl_80336B00 + 0xee0, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, 5, lbl_80336B00 + 0xee0, -1);
                 y = lineHeight + 5;
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, lbl_80336B00 + 0xef0, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_80336B00 + 0xef0, -1);
                 y += lineHeight;
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, lbl_8055A964, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_8055A964, -1);
                 y += lineHeight;
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, lbl_8055A984, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_8055A984, -1);
                 y += lineHeight;
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, lbl_8055A98C, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_8055A98C, -1);
                 y += lineHeight;
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, lbl_8055A974, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_8055A974, -1);
                 y += lineHeight;
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, lbl_8055A968, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_8055A968, -1);
                 y += lineHeight;
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, lbl_80336B00 + 0xf04, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, lbl_80336B00 + 0xf04, -1);
             }
         } else {
             sprintf(buffer, lbl_80336B00 + 0xf20, 'p');
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, 5, buffer, -1);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, 5, buffer, -1);
             y = lineHeight + 5;
             sprintf(buffer, lbl_80336B00 + 0xf30, 'r');
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, buffer, -1);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
             y += lineHeight;
             sprintf(buffer, lbl_80336B00 + 0xf40, 'c');
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, buffer, -1);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
             y += lineHeight;
             sprintf(buffer, lbl_80336B00 + 0xf50, 'i');
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, buffer, -1);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
             y += lineHeight;
             sprintf(buffer, lbl_80336B00 + 0xf60, 'l');
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, buffer, -1);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
             y += lineHeight;
             sprintf(buffer, lbl_80336B00 + 0xf6c, 'h');
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0x10e, y, buffer, -1);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0x10e, y, buffer, -1);
         }
         if ((u8) gTimelineEntryListShown != 0) {
             drawScreenRect(0xa, 0x7d, 0x104, lineHeight * 0xe + 0x7d, lbl_8055E7DC);
-            ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, 0x7d, lbl_80336B00 + 0xf78, 0xe6969696);
+            ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, 0x7d, lbl_80336B00 + 0xf78, 0xe6969696);
             y = lineHeight * 2 + 0x7d;
             for (i = 0; i < 0xa; i++) {
                 i = lbl_8055E82C * 0xa + i;
@@ -3968,12 +3968,12 @@ void fn_801CA67C(void)
                         *(f32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c),
                         *(s32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c + 4),
                         nthPackedString((char *) lbl_80562950, *(s32 *) ((char *)(s32) sTimelineEntryTable + i * 0x30c + 8)));
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, y, buffer, i == lbl_8055E828 ? -0x100 : -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y, buffer, i == lbl_8055E828 ? -0x100 : -1);
                 y += lineHeight;
             }
             if (lbl_8055E82C * 0xa < sTimelineEntryCount - 0xa) {
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, y, lbl_8055AB2C, -1);
-                ((void (*)(s32, s32, char *, s32)) fn_801C94B8)(0xa, y + lineHeight - 0xa, lbl_8055AB2C, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y, lbl_8055AB2C, -1);
+                ((void (*)(s32, s32, char *, s32)) drawOverlayTextUp3Alias)(0xa, y + lineHeight - 0xa, lbl_8055AB2C, -1);
             }
         }
         drawTimelineSelectionDetails();
