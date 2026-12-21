@@ -1974,9 +1974,9 @@ float fn_801815C4(void *obj) {
     return *(float *)((char *)obj + 0x28);
 }
 
-/* Return the integer field at offset 0x50 of this object (set by fn_801815D4). */
-int getRunningMinimum(void *object) {
-    return *(int *)((char *)object + 0x50);
+/* Read the running minimum at +0x50 of a min-tracker object (kept by updateRunningMinimum, reset by fn_801815D4). */
+int getRunningMinimum(void *tracker) {
+    return *(int *)((char *)tracker + 0x50);
 }
 
 /* Set the running-minimum field at +0x50 (paired with the getRunningMinimum getter and updateRunningMinimum updater). */
