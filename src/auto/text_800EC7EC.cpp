@@ -1453,8 +1453,9 @@ extern "C" u32* fn_800ECFD8(void) {
     return &lbl_8055DEA0;
 }
 
+/* nw4hbm::snd::MemorySoundArchive::MemoryFileStream::GetSize (vtable slot
+ * +0x40): return the size of the memory block the stream reads from (offset 0x18). */
 extern "C" s32 memoryFileStreamGetSize(void *stream) {
-    // Return a nw4r::snd MemoryFileStream's total size (buffer size at +0x18).
     return ((s32 *)stream)[0x18 / 4];
 }
 
