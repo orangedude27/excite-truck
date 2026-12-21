@@ -6,7 +6,7 @@ extern void createCarStateTable();  /* allocate/clear/seed the table */
 extern void freeCarStateTable(void); /* free the table and clear its pointer */
 
 /* Forward to the carstate table setup (createCarStateTable). */
-void createCarStateTableThunk(void) {
+/* Thunk: tail-call createCarStateTable to allocate and seed the carstate table. */ void createCarStateTableThunk(void) {
     createCarStateTable();
 }
 
