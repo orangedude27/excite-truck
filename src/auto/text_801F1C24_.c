@@ -2111,7 +2111,7 @@ void drawMlistModelsWithDistanceFade(void *modelList, int drawContext) {
 }
 
 /* Stub: always returns the fixed value 4 (count/version for its interface). */
-int alwaysFourInterfaceStub(void) { return 4; }
+/* Constant-4 interface stub (li r3,4; blr); no direct C callers, so it is only reachable through a registered callback/table. */ int alwaysFourInterfaceStub(void) { return 4; }
 
 /* Stub: always returns the fixed value 3 (count/version for its interface). */
 /* Stub: always returns the fixed value 3; no callers found in the project. */ int returnConstant3(void) { return 3; }
