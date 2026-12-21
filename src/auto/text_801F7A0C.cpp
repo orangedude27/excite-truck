@@ -363,7 +363,7 @@ struct F9List {
 
 #pragma dont_inline on
 /* Model-draw gate consulted by the batched GOB draw passes; always open, so every eligible node may be submitted. */
-extern "C" u32 canSubmitStaticModels(void) { return 1; }
+/* Model-draw gate consulted by the batched GOB draw passes; always open, so every eligible node may be submitted. */ extern "C" u32 canSubmitStaticModels(void) { return 1; }
 
 extern "C" void PSVECCrossProduct(const f32 *, f32 *);
 extern "C" f32 PSVECDotProduct(const f32 *, const f32 *);
