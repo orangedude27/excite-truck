@@ -468,10 +468,8 @@ void fn_80128668(s32 object) {
     MemFreeRing(object, 3);
 }
 
-/* Free a block that was allocated through new[]: the allocator source id 0
-   ("new[]" in the getAllocSourceName name table) is passed on to MemFreeRing, which
-   frees it and reports any mismatch with the id recorded in the block header.
-   The siblings pick the other sources: 1 MemAlloc, 2 MemAllocPhys, 3 new. */
+/* Free a block allocated through new[] (allocator source id 0) via MemFreeRing,
+   which routes it to the right heap by address range. */
 void freeNewArrayBlock(s32 block) {
     MemFreeRing(block, 0);
 }
