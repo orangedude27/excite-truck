@@ -16,7 +16,7 @@ extern float lbl_80563D6C, lbl_80563D70, lbl_80563D74, sCurrentGameTime;
 extern unsigned char jumpCamSlotStates[];
 extern void *getRegisteredObject(void);
 extern int getActiveRacerCount(void);
-extern void fn_8020C900(int);
+extern void setAudioActive(int);
 extern void pauseSoundManager(void);
 extern void resumeSoundManager(void);
 extern void splitScreenNoop(int, int);
@@ -207,7 +207,7 @@ extern "C" void loadJumpCamCircles(void) {
                 }
             } else {
                 unsigned char *o;
-                fn_8020C900(1);
+                setAudioActive(1);
                 pauseSoundManager();
                 o = (unsigned char *)lbl_8055F4D0;
                 if (o != 0) {
@@ -261,7 +261,7 @@ extern "C" void loadJumpCamCircles(void) {
                 splitScreenNoop(-1, 0);
                 resumeSoundManager();
                 setGameFlowState(1);
-                fn_8020C900(0);
+                setAudioActive(0);
                 ((struct Ent *)((char *)jumpCamSlotStates + off))->v = lbl_80563D74;
             }
         }
