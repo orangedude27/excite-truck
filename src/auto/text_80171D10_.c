@@ -2510,7 +2510,7 @@ extern "C" void fn_80175D40(void *arg0) {
 /* Constant predicate in the physics/effects code: always returns 0 (false). */
 /* Constant-0 predicate stub in the physics/effects code, reached only via dispatch tables (companion of alwaysFalseStubF's neighbor at 0x80176038). */ int alwaysFalseStubF(void) { return 0; }
 
-int alwaysZeroStubD(void) {
+/* Constant predicate stub: always returns 0 (false), reached through a dispatch table. */ int alwaysZeroStubD(void) {
     /* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
     return 0;
 }
