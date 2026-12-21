@@ -2297,7 +2297,7 @@ extern "C" void flushPendingBonusEvent(Unk8015A368C* bonus) {
 }
 #pragma dont_inline off
 
-extern "C" s32 getCarStateCounter(void *car) {
+/* Return the car's +0x2620 state counter (0 = idle/stopped, >0 = running); bonus trackers gate on it. */ extern "C" s32 getCarStateCounter(void *car) {
     /* Return the car/player's +0x2620 state counter (0 = idle/stopped, >0 = running). */
     return *(s32 *)((u8 *)car + 0x2620);
 }
