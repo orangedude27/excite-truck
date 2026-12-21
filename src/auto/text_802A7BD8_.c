@@ -4,7 +4,7 @@
 /* No-op per-entry constructor for the 8-entry, 0xC4-byte pool set up at
  * particleEffectEntryPool by the initWeatherParticleStatics module initialiser; entries need no
  * initialisation in this build. */
-void noopParticleEffectEntryCtor(void) {
+/* Empty per-element constructor passed to constructArrayElements by initWeatherParticleStatics for the 8-entry 0xC4-byte particle-effect entry pool at particleEffectEntryPool; entries start zeroed and are filled in by the spawn paths, so there is nothing to initialise. */ void noopParticleEffectEntryCtor(void) {
 }
 
 /* No-op "add item to collection" hook called by exportSceneCallbackEntries for each item it
