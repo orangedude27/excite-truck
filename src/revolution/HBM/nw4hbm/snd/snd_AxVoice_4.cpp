@@ -709,7 +709,7 @@ void AxVoice::UpdateAxSrc(bool initialUpdate) {
     }
 }
 
-void AxVoice::SetAxAdpcm(int channelIndex, Format format, const AdpcmParam* param) {
+/* Sets the ADPCM parameter block on a channel's output voices: FORMAT_ADPCM copies the 32-byte coefficients plus gain/pred_scale/yn1/yn2 from param, FORMAT_PCM16/FORMAT_PCM8 zero the block with default gains 0x800/0x100. */ void AxVoice::SetAxAdpcm(int channelIndex, Format format, const AdpcmParam* param) {
     AXPBADPCM adpcmParam;
 
     NW4HBMAssert_Line(channelIndex < CHANNEL_MAX, 1076);
