@@ -4663,7 +4663,7 @@ extern "C" void dispatchObjectSlot20(void *obj) {
     ((TObj20 *)obj)->v20();
 }
 
-// Trivial stub in this vtable's callback group; always returns 0 (false).
+/* ZoneMaster vtable lbl_8032CAF0 callback slot +0x30: always reports zero (false). */
 extern "C" s32 alwaysFalseZoneQuery(void) { return 0; }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
