@@ -1482,7 +1482,7 @@ extern void *gGxStateBlock;
 extern void* gxStateTexObj(void);
 extern void gxLoadDefaultIndTexMtx(void);
 /* Set the global GX state block pointer (holds a GXTexObj at +0x24, read by gxGetIndirectTexObj); 0 clears it. */
-void gxSetDrawState(void* stateBlock) {
+/* Set the global GX state block pointer (holds a GXTexObj at +0x24); 0 clears it. */ void gxSetDrawState(void* stateBlock) {
     gGxStateBlock = stateBlock;
 }
 
