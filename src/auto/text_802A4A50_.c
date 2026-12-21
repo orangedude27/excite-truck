@@ -258,7 +258,7 @@ void resetWeatherSystems(void) {
     }
 }
 
-/* Disable fog: setViewRangeEnabled enables fog when passed 1, so 0 clears the enable flag and restores the default fog z-value. */
+/* Turn off the view-scale range scrolling (setViewRangeEnabled(0) clears the enabled flag and snaps to the end range). */
 void disableViewRange(void) { setViewRangeEnabled(0); }
 
 #pragma scheduling invalid_target
