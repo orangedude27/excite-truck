@@ -89,7 +89,7 @@ extern void updateNodeTransform(void *);
 extern void resetObjectFully(void *);
 
 /* No-op stub. */
-void noopSoeventClassCtor(void) {
+/* Empty constructor callback for soeventClassTable entries (used in initSoeventSystem). */ void noopSoeventClassCtor(void) {
 }
 
 /* Empty stub / no-op placeholder. */
