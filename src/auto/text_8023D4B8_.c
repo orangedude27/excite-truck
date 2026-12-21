@@ -16,7 +16,7 @@ extern __declspec(section ".sdata") int gEmptyControlName;
 extern void Abend_Log(void *);
 /* No-op rjoy hook from control-scheme setup: passed 1 for schemes 0/2 and 0 for
    schemes 1/3 to toggle rumble; empty in this build. */
-extern void fn_802E8664(int);
+extern void rjoySchemeRumbleToggleNoop(int);
 /* Initialize the four-entry player-to-control-slot map (mapping[i] = i). */
 extern void initContextLeagueMap(void);
 #pragma dont_inline getControlScheme
@@ -103,6 +103,8 @@ void fn_8023D4B8(int arg0) {
     int tbl[5];
     int i;
     int r7;
+    int x7;
+    int x8;
     lbl_8055F19C = (void *)arg0;
     saveStackHeads();
     setBaseEntryCount(1);
@@ -119,20 +121,19 @@ void fn_8023D4B8(int arg0) {
     recs[4].type = 6; recs[4].name = &sEmptyItemLabel; recs[4].arg = (void *)fn_8023DD80; recs[4].x = 0; recs[4].id = 0xD;
     recs[5].type = 6; recs[5].name = &sEmptyItemLabel; recs[5].arg = 0; recs[5].x = -1; recs[5].id = 0x1B;
     recs[6].type = 6; recs[6].name = &sEmptyItemLabel; recs[6].arg = (void *)handleControlDefaultsCommand; recs[6].x = 0; recs[6].id = 0x6F;
+    x7 = 0;
     r7 = ((int (*)(int))getControllerSocketName)(arg0);
-    recs[7].name = lbl_803419EC; recs[7].type = 3; recs[7].arg = (void *)r7; recs[7].x = 0; recs[7].id = 0;
+    recs[7].name = lbl_803419EC; recs[7].type = 3; recs[7].arg = (void *)r7; recs[7].x = x7; recs[7].id = 0;
+    x8 = 0;
     getCurrentIdentSlot();
     i = getIdentSlotName();
-    recs[8].type = 3; recs[8].name = lbl_80341A00; recs[8].arg = (void *)i; recs[8].x = 0; recs[8].id = 0;
+    recs[8].type = 3; recs[8].name = lbl_80341A00; recs[8].arg = (void *)i; recs[8].x = x8; recs[8].id = 0;
     recs[9].name = (void *)sParameterBlock[0];
     recs[9].type = sParameterBlock[1];
     recs[9].arg = (void *)sParameterBlock[2];
     recs[9].x = sParameterBlock[3];
     recs[9].id = sParameterBlock[4];
-    {
-        Rec_8023D4B8 tmp = *(Rec_8023D4B8 *)lbl_802FA258;
-        *(Rec_8023D4B8 *)tbl = tmp;
-    }
+    *(Rec_8023D4B8 *)tbl = *(Rec_8023D4B8 *)lbl_802FA258;
     tbl[1] = (int)recs;
     lbl_8055F194 = 0;
     ((void (*)(void *, int))UITable_SelectRow)(lbl_8055F190, 0);
@@ -211,7 +212,7 @@ void InitControlOptionSlots(void) {
            rumble, 1 and 3 do not (JB = joystick-button controls). */
         switch (scheme) {
         case 0:
-            fn_802E8664(1);
+            rjoySchemeRumbleToggleNoop(1);
             SetControlOption(slotIndex + 8, (int)gHornLabel, gPOVAnyLabel);
             SetControlOption(slotIndex + 8, (int)gHorn2Label, (void *)&gEmptyControlName);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x1B4), (void *)&gEmptyControlName);
@@ -219,7 +220,7 @@ void InitControlOptionSlots(void) {
             break;
         case 2:
             ((void (*)(void *, ...))Abend_Log)(optionData + 0x3C0);
-            fn_802E8664(1);
+            rjoySchemeRumbleToggleNoop(1);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x1E4), optionData + 0x400);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x208), optionData + 0x40C);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x1B4), optionData + 0x254);
@@ -229,7 +230,7 @@ void InitControlOptionSlots(void) {
             break;
         case 3:
             ((void (*)(void *, ...))Abend_Log)(optionData + 0x424);
-            fn_802E8664(0);
+            rjoySchemeRumbleToggleNoop(0);
             SetControlOption(slotIndex + 8, (int)gBrakingLabel, optionData + 0x468);
             SetControlOption(slotIndex + 8, (int)gHornLabel, optionData + 0x278);
             SetControlOption(slotIndex + 8, (int)gViewLabel, optionData + 0x29C);
@@ -237,7 +238,7 @@ void InitControlOptionSlots(void) {
             SetControlOption(slotIndex + 8, (int)(optionData + 0x16C), gJBDownLabel);
             break;
         case 1:
-            fn_802E8664(0);
+            rjoySchemeRumbleToggleNoop(0);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x1E4), gJBLeftLabel);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x208), optionData + 0x290);
             SetControlOption(slotIndex + 8, (int)(optionData + 0x184), gJBUpLabel);
@@ -612,7 +613,7 @@ extern char gJBDownLabel[];
 extern void initContextLeagueMap(void);
 
 extern void Abend_Log(void *);
-extern void fn_802E8664(int);
+extern void rjoySchemeRumbleToggleNoop(int);
 extern void *lbl_8055F19C;
 extern void *lbl_8055F190;
 extern int lbl_8055F194;
