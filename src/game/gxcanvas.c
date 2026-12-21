@@ -178,7 +178,7 @@ void *gxCanvasLoad(s32 path) {
     return canvas;
 }
 #pragma scheduling on
-void releaseResourceHandleRef(void) {
+/* Thunk: drop one reference on the resource handle in r3 by tail-calling releaseResource. */ void releaseResourceHandleRef(void) {
     /* Drop one reference on a resource handle: tail-call the shared
        resource-manager release (releaseResource), leaving the handle in r3. */
     ((void (*)(void))releaseResource)();
