@@ -4714,7 +4714,7 @@ extern "C" s32 zoneStubReturnZero(void) {
     return 0;
 }
 
-/* Zone-system vtable callback stub (run zoneMasterSlot14Noop..fn_80144358): always reports zero (false). */
+/* Zone-system vtable callback stub (run zoneMasterSlot14Noop..zoneNoopCallbackStub7): always reports zero (false). */
 extern "C" s32 alwaysFalseZoneStub(void) { return 0; }
 
 /* Unimplemented zone-system virtual callback: always reports false (returns 0). */ extern "C" s32 unimplementedZoneCallback(void) {
@@ -4723,23 +4723,23 @@ extern "C" s32 alwaysFalseZoneStub(void) { return 0; }
 }
 
 /* Empty virtual slot in the same run of unimplemented zone-system callbacks
- * (zoneMasterSlot14Noop..fn_80144358); calling it does nothing. */
-/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..fn_80144358); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub2(void) {
+ * (zoneMasterSlot14Noop..zoneNoopCallbackStub7); calling it does nothing. */
+/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..zoneNoopCallbackStub7); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub2(void) {
 }
 
 // No-op stub in this vtable's callback group; does nothing.
-/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..fn_80144358); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub3(void) {
+/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..zoneNoopCallbackStub7); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub3(void) {
 }
 
 /* Empty virtual slot in the same run of unimplemented zone-system callbacks
- * (zoneMasterSlot14Noop..fn_80144358); calling it does nothing. */
-/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..fn_80144358); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub4(void) {
+ * (zoneMasterSlot14Noop..zoneNoopCallbackStub7); calling it does nothing. */
+/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..zoneNoopCallbackStub7); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub4(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
- * (zoneMasterSlot14Noop..fn_80144358), where void no-ops alternate with stubs that
+ * (zoneMasterSlot14Noop..zoneNoopCallbackStub7), where void no-ops alternate with stubs that
  * just return 0 or 1.  Calling it does nothing. */
-/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..fn_80144358); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub5(void) {
+/* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneMasterSlot14Noop..zoneNoopCallbackStub7); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub5(void) {
 }
 
 // Trivial stub in this vtable's callback group; always returns 0 (false).
@@ -4749,19 +4749,19 @@ extern "C" s32 zoneStubAlwaysFalse(void) {
 }
 
 /* Empty virtual slot in the zone system's run of unimplemented callbacks
- * (zoneMasterSlot14Noop..fn_80144358), between the return-0 stubs zoneStubAlwaysFalse and
+ * (zoneMasterSlot14Noop..zoneNoopCallbackStub7), between the return-0 stubs zoneStubAlwaysFalse and
  * unimplementedZoneStubFalse.  Calling it does nothing; it compiles to a bare 'blr'. */
 /* Empty no-op callback in the ZoneMaster unimplemented-callback run (zoneStubAlwaysFalse..unimplementedZoneStubFalse); does nothing, compiles to a bare blr. */ extern "C" void zoneNoopCallbackStub6(void) {
 }
 
 /* Zone-system virtual stub: one of the unimplemented overrides in the
- * zoneMasterSlot14Noop..fn_80144358 run; reports false (returns 0). */
+ * zoneMasterSlot14Noop..zoneNoopCallbackStub7 run; reports false (returns 0). */
 extern "C" s32 unimplementedZoneStubFalse(void) { return 0; }
 
 /* Empty virtual slot closing the zone system's run of unimplemented callbacks
- * (zoneMasterSlot14Noop..fn_80144358); the next stub, alwaysTrueZoneStub, always returns 1.
+ * (zoneMasterSlot14Noop..zoneNoopCallbackStub7); the next stub, alwaysTrueZoneStub, always returns 1.
  * Calling it does nothing; it compiles to a bare 'blr'. */
-extern "C" void fn_80144358(void) {
+extern "C" void zoneNoopCallbackStub7(void) {
 }
 
 /* Zone-system vtable callback stub (run zoneMasterSlot14Noop..alwaysTrueZoneStub): always reports one (true). */
