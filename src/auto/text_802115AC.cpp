@@ -2660,7 +2660,7 @@ extern "C" void fn_80215474(void *widget) {
 }
 
 /* Default widget hook: reports a zero result (subclasses may override it). */
-extern "C" s32 defaultWidgetZeroQuery(void) {
+/* Default widget hook: reports a zero result (subclasses may override it). */ extern "C" s32 defaultWidgetZeroQuery(void) {
     return 0;
 }
 
