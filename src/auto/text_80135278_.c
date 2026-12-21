@@ -286,7 +286,7 @@ void *findPathStretch(float *point, void *unused, void *list) {
 #pragma pop
 /* Thin alias for pathFollowerStep: tail-calls the path-follower step routine that advances a path
  * tracker toward a target point (callers pass r3=tracker, r4=point straight through). */
-s32 fn_801353C4(void) {
+s32 pathFollowerStepThunk(void) {
     return pathFollowerStep();
 }
 
@@ -771,7 +771,7 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
   locals.fraction = *((float *) (self + 8));
   changed = ((((unsigned int) locals.node) - ((unsigned int) (*((char **) (self + 0x60))))) | (((unsigned int) (*((char **) (self + 0x60)))) - ((unsigned int) locals.node))) >> 31;
   locals.saved = *((int *) (self + 0xC));
-  status = fn_801353C4();
+  status = pathFollowerStepThunk();
   base = *((int *) (self + 0x34));
   start = *((unsigned int *) (locals.node + 0x10));
   if (base != 0)

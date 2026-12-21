@@ -1139,7 +1139,7 @@ extern "C" void updateDeitySlot(void *slotData) {
 }
 #pragma cplusplus off
 #pragma pop
-M2C_UNK fn_801353C4(void *, f32 *);                 /* extern */
+M2C_UNK pathFollowerStepThunk(void *, f32 *);                 /* extern */
 s32 fn_80136068(void *, f32 *, f32 *);              /* extern */
 s32 samplePathNodeValue(void *);                            /* extern */
 s32 isDeitySlotAllowed(s32);                               /* extern */
@@ -1274,7 +1274,7 @@ extern "C" void fn_801B1B30(void *arg0) {
         (*(f32 *)((char *)(arg0) + 0x50)) = (f32) (*(f32 *)((char *)(temp_r3_5) + 8));
         (*(s32 *)((char *)(arg0) + 0x54)) = (s32) (*(s32 *)((char *)(temp_r3_5) + 0xC));
     }
-    fn_801353C4((*(void **)((char *)(arg0) + 0x3C)), stack.points);
+    pathFollowerStepThunk((*(void **)((char *)(arg0) + 0x3C)), stack.points);
     temp_r3_6 = (*(void **)((char *)(arg0) + 0x58));
     if ((s32) (*(u8 *)((char *)(temp_r3_6) + 0x64)) != 0) {
         if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) == 0) {

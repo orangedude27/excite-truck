@@ -1023,7 +1023,7 @@ void setTruckSteerValue(void *, float);
 void setTruckSteeringField25E0(void *, float);
 void setTruckBrakeValue(void *, float);
 void *getDeitySlotThunk(s32);
-void fn_801353C4(void *, float *);
+void pathFollowerStepThunk(void *, float *);
 void advancePathFollower(void *, float *, float *, void *, void *, float);
 float classifyMotionPair(float *, float, float);
 extern float lbl_805629AC;
@@ -1082,7 +1082,7 @@ void fn_801C56AC(void)
     vobj = ((void *(*)()) (*((void ***) getDeitySlotThunk(i)))[6])();
     buf[6] = *((float *) (((u8 *) obj) + 0x60));
     buf[7] = *((float *) (((u8 *) obj) + 0x68));
-    fn_801353C4(vobj, &buf[6]);
+    pathFollowerStepThunk(vobj, &buf[6]);
     if ((*((s32 *) (cfg + 0))) == 5)
     {
       goto L2ac8;
@@ -4191,8 +4191,8 @@ void fn_801C6E40(void) {
         f32 f58;
         u8 f5C;
     } Obj_t;
-    Transform_t *mat;
     Obj_t *obj;
+    Transform_t *mat;
     char *base = (char *)&lbl_80437D88;
     struct {
         Mtx33_t rot;

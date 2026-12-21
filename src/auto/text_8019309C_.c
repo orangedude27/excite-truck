@@ -2010,7 +2010,7 @@ extern float lbl_805621BC, lbl_80562210, lbl_80562214, lbl_80562218;
 }
 
 extern int fn_801388F4(void *);
-extern void fn_801353C4(void *, float *);
+extern void pathFollowerStepThunk(void *, float *);
 extern float lbl_805621C0;
 struct Shape_80195D80 {
     unsigned char pad0[0x14];
@@ -2126,7 +2126,7 @@ extern "C" void fn_80195D80(void *arg0, float arg1) {
         vec[3] = dx;
         vec[4] = z;
         vec[1] = z;
-        fn_801353C4(self->f168, vec);
+        pathFollowerStepThunk(self->f168, vec);
     }
 }
 #pragma opt_lifetimes reset
