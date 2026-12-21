@@ -96,7 +96,7 @@ extern float lbl_80562B2C;
 extern void setMorphAudioWeight(int, float);
 extern void applyMorphGroupWeight(void *, float);
 extern void fireActionSequenceGroup(s32);
-extern void fn_801D77E8(s32);
+extern void emptyActionGroupOp(s32);
 extern void removeEventItem(s32);
 extern void addCollectableToEvent(s32);
 
@@ -123,10 +123,10 @@ void fn_801D90E8(s32 userData) {
 
 /* Callback wrapper of the action-group operations (like fn_801D90E8 next door):
  * the callback is handed the group's +0x4 field, so back the pointer up to the
- * group's start before calling.  fn_801D77E8 is the operation of this family
+ * group's start before calling.  emptyActionGroupOp is the operation of this family
  * that the game left empty (its body is a single blr). */
 void fn_801D90F0(s32 userData) {
-    fn_801D77E8(userData - 4);
+    emptyActionGroupOp(userData - 4);
 }
 
 /* Callback wrapper: forward to removeEventItem with the pointer backed up to its enclosing structure (userData - 4). */

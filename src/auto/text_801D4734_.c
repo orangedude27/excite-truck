@@ -2803,7 +2803,7 @@ int clampObstacleAseFlagToReady(int obstacle) {
     ((Dummy *)obstacle)->f11();
 }
 #pragma cplusplus reset
-void fn_801D77E8(void) {
+void emptyActionGroupOp(void) {
     /* Empty action-group operation: returns immediately without doing anything. */
 }
 
