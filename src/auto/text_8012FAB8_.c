@@ -918,8 +918,8 @@ extern char messageStrings[];
 }
 
 /* Tail-call wrapper: resolve a message key to its localized text via getLocalizedText. */
-void getLocalizedTextThunk(void *key) {
-    getLocalizedText(key);
+/* Tail-call thunk: resolve a message key to its localized text via getLocalizedText. */ void getLocalizedTextThunk(void *messageKey) {
+    getLocalizedText(messageKey);
 }
 
 extern int cacheGeneration;
