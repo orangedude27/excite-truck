@@ -2925,7 +2925,7 @@ extern f32 getDefaultOffsetX(void *);
 }
 #pragma pop
 /* Returns the fixed size (0x20 bytes) of this object type. */
-int fn_80193010(void) { return 0x20; }
+int getObjectTypeSize(void) { return 0x20; }
 
 void translatePositionBy(float * __restrict dst, float * __restrict src) {
     /* Add the delta vector src[0..2] in place to the position vec3 at offset 0x10 of dst (its x/y/z at dst[4..6]). */
