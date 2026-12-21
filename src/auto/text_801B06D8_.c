@@ -2227,7 +2227,7 @@ extern "C" void Deity_startPathFollow(s32 recordIndex) {
 s32 alwaysFalseDeityStub(void) { return 0; }
 
 /* No operation. */
-void fn_801B3284(void) {
+void noopStub801B3284(void) {
 
 }
 
