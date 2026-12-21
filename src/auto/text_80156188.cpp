@@ -585,9 +585,9 @@ extern "C" void fn_80156AC0(void) {
 extern "C" void seqHeapNoopSlot0x14(void) {
 }
 
-/* No-op virtual method at slot +0x18 of the PSSystem::SeqHeap vtables
- * lbl_8032E448 and lbl_8032E46C (also +0x3C of the latter); its empty body
- * simply returns. */
+/* PSSystem::SeqHeap vtables (lbl_8032E448 slot +0x18, lbl_8032E46C slots
+ * +0x18 and +0x3C): empty virtual stubs, so calling them does nothing;
+ * kept to keep the vtable layouts whole. */
 extern "C" void seqHeapNoopSlot0x18(void) {
 }
 
