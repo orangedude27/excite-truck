@@ -47,7 +47,7 @@ typedef s32 (*InitFn)(s32, s32, void *, s32, s32);
     MemcardRegisterChunk(0x52657030, 0, (void *)gReputationSaveBuf, 0xC, 0);
 }
 #pragma scheduling reset
-void shutdownGameReputation(void) {
+/* Reserved no-op reputation-system shutdown hook called from ShutdownGameMenuSubsystems; does nothing in this build. */ void shutdownGameReputation(void) {
     return;
 }
 
