@@ -1646,7 +1646,7 @@ void* getRecordPlayerCount(void) {
 }
 
 extern char gGlobalModeFlagPrevFrame;
-char getGlobalModeFlagPrevFrame(void) {
+/* Returns the per-frame snapshot of the global mode flag (gGlobalModeFlagPrevFrame); start-placement and camera-reset code reads it to skip normal behavior. */ char getGlobalModeFlagPrevFrame(void) {
     /* Return the cached global mode flag byte (a per-frame snapshot of gGlobalModeFlag) used to switch controller update mode. */
     return gGlobalModeFlagPrevFrame;
 }
