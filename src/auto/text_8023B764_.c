@@ -494,7 +494,7 @@ void fn_8023C20C(void) {}
 void fn_8023C268(void) {}
 #pragma cplusplus on
 extern "C" s32 getRaceEventDisplayName(s32);
-extern "C" s32 fn_80137C7C(s32, s32);
+extern "C" s32 setPlayerDriverSlot(s32, s32);
 extern "C" u32 lbl_8055BB34;
 extern const char lbl_8034137C[]; /* "GameDoEve: eve [%s] contest [%s] at %s" */
 
@@ -538,7 +538,7 @@ extern "C" void gameDoEvent(s32 eventId, s32 contestIdx) {
             } else {
                 initLeagueEntry(i, i);
             }
-            fn_80137C7C(*(s32 *)((u8 *)getCarDef(i) + 4), i);
+            setPlayerDriverSlot(*(s32 *)((u8 *)getCarDef(i) + 4), i);
         }
     }
     MSingle_DoEventDefault(eventId, contestIdx, 0);

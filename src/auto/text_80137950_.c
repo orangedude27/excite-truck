@@ -182,7 +182,7 @@ void buildLeagueTables(void) {
 }
 
 /* RealName: setupPlayerDriver. Forwards to setupPlayerDriver with the driver id and player-slot index (passed through in this tail call), which installs that driver's record into the given base-table slot. */
-void fn_80137C7C(void) {
+void setPlayerDriverSlot(void) {
     setupPlayerDriver();
 }
 
