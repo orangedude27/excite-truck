@@ -375,7 +375,7 @@ extern "C" s32 getSeqSoundSubobjectAtD8(s32 base) {
 }
 
 /* Returns a pointer to the field/sub-object held at offset +0xD8 of the given sound object. */
-extern "C" s32 getSeqSoundSubobject0xD8(s32 object) {
+/* Return the address of the sub-object stored at byte +0xD8 of this SeqSound object. */ extern "C" s32 getSeqSoundSubobject0xD8(s32 object) {
     return object + 0xD8;
 }
 
