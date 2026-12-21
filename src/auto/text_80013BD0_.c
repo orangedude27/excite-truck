@@ -820,7 +820,7 @@ extern void getSceneState(void);
 extern s32 isInteriorViewEnabled(s32);
 extern s32 getRacePhase(void);
 extern s32 isArenaEventSlotInUse(s32);
-extern s32 fn_8027AA48(void *, f32, f32);
+extern s32 isAlternateModeEnabled(void *, f32, f32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -928,7 +928,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 posX = (s32)((lbl_80560368 - *(f32 *)((u8 *)obj + 0x28C)) * lbl_805603B8);
                 posY = (s32)((lbl_80560368 - *(f32 *)((u8 *)obj + 0x290)) * lbl_805603B8);
                 posZ = (s32)((lbl_80560368 - *(f32 *)((u8 *)obj + 0x294)) * lbl_805603B8);
-                if (((s32 (*)(void))fn_8027AA48)() != 0) {
+                if (((s32 (*)(void))isAlternateModeEnabled)() != 0) {
                     fn_800111A4(marker, posX, posY, posZ, 7, lbl_80560368);
                 } else {
                     fn_80010F38(marker, posX, posY, 6, lbl_80560368);

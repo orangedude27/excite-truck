@@ -129,7 +129,7 @@ extern char lbl_8055CC30[4];
 extern s32 isReplayPlayback(void);
 extern s32 getRealCarRecordCount(void);
 extern s32 GetPlayerCarIndex(s32);
-extern s32 fn_8027AA48(void);
+extern s32 isAlternateModeEnabled(void);
 extern void *lookupRegistryEntry(s32);
 extern s32 isTeamModeEnabled(void);
 extern s32 getLinkedOtherTeamId(void);
@@ -322,7 +322,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
             drawFontTextf(sRankFont, screen[0], value, screen[1], MARKER_MARGIN, MARKER_TEXT_SCALE, 0x44, MARKER_ONE, STR_PERCENT_S, formatOrdinalString(car->rank, rankText));
         }
 
-        if (fn_8027AA48() != 0) {
+        if (isAlternateModeEnabled() != 0) {
             s32 team;
             s32 myTeam;
             norm = (sqDist - farSq) / (teamRange * farSq - farSq);

@@ -1701,7 +1701,7 @@ struct DriverInterface30C { u8 pad[0x30c]; f32 field; };
 extern void clearDriverBinding(void *, int);
 extern void setDriverInterfaceBaseVtable(void **);
 extern void *operatorNew(s32, const char *);
-extern s32 fn_8027AA48(void);
+extern s32 isAlternateModeEnabled(void);
 extern u8 lbl_80331E68[];
 extern u8 lbl_80331E78[];
 extern f32 lbl_80561C8C;
@@ -1776,7 +1776,7 @@ extern f32 lbl_80561C8C;
             DRIVER(driver)->index = arg0;
             DRIVER(driver)->axStackHead = __AXGetStackHead_80137CFC(arg0);
             DRIVER(driver)->flag350 = 0;
-            if (fn_8027AA48() != 0)
+            if (isAlternateModeEnabled() != 0)
                 DRIVER(driver)->mode348 = 0x10;
             else
                 DRIVER(driver)->mode348 = arg0 + 0xC;

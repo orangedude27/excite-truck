@@ -574,7 +574,7 @@ extern int gCarCount;
 
 extern int getCarResource(char *);
 extern void *findCarStateEntry(int);
-extern int fn_8027AA48(void);
+extern int isAlternateModeEnabled(void);
 extern void boundedSprintf(char *, long, char *, ...);
 extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
@@ -660,7 +660,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(int *)(a + 0x2C0) = *(int *)(b + 0x64);
     *(int *)(a + 0x2BC) = *(int *)(b + 0x60);
     *(int *)(a + 0x328) = (int)findCarStateEntry(*(int *)(a + 0x25C));
-    if (fn_8027AA48() == 0) *(int *)(a + 0x328) = 0;
+    if (isAlternateModeEnabled() == 0) *(int *)(a + 0x328) = 0;
     boundedSprintf(path, 0x50, lbl_803322B0 + 0x1D8, (char *)(a + 0x234));
     cfg = getValueFile(path);
     chassis = ((void *(*)(void *, char *))(*(void ***)cfg)[2])(cfg, lbl_8055A3B8);

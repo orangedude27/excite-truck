@@ -10,15 +10,15 @@ __declspec(section ".data") extern s32 gStringMultiAllocTag;
 
 typedef signed long s32;
 
-int fn_8027AA48(void); /* extern */
+int isAlternateModeEnabled(void); /* extern */
 void hideActiveWindowGroup(s32); /* extern */
 
 typedef struct { s32 w[5]; } Fn8023C55C_Rec;
 
 /* Menu callback: hide UI group 0x1F when the nearby-racer score flag
- * (fn_8027AA48) is off, so that overlay is not left on screen. */
+ * (isAlternateModeEnabled) is off, so that overlay is not left on screen. */
 /* Settings-menu row callback: hide UI window group 0x1F unless the alternate gameplay/display mode flag is on. */ void hideDetailPanelUnlessAlternateMode(void) {
-    if (fn_8027AA48() == 0) {
+    if (isAlternateModeEnabled() == 0) {
         hideActiveWindowGroup(0x1F);
     }
 }
@@ -78,7 +78,7 @@ __declspec(section ".sdata") extern char lbl_8055BB48[];
 #pragma scheduling on
 s32 uiAnimeScriptGetSetValue(void*); /* extern */
 void fn_8023C55C(void*); /* extern */
-int fn_8027AA48(void); /* extern */
+int isAlternateModeEnabled(void); /* extern */
 void hideActiveWindowGroup(s32); /* extern */
 extern char lbl_80341430[16];
 extern char lbl_8034143C[16];

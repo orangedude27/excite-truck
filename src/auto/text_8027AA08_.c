@@ -12,7 +12,7 @@ int deleteObjectIfFlagged(int object, int deleteFlag) {
 }
 
 /* Return the flag that gates the close-score notification scan in notifyClosestScoringEntries. */
-char fn_8027AA48(void) {
+char isAlternateModeEnabled(void) {
     return lbl_8055F634;
 }
 

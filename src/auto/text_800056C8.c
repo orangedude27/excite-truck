@@ -14,7 +14,7 @@ extern s32 handleAwardsScreenMessage();
 extern s32 areAwardStatsReady(void);
 extern void playNextDashSound(void);
 extern void activateDashSoundSlot(void);
-extern void fn_8027AA48(void);
+extern void isAlternateModeEnabled(void);
 extern void updateUiAnimationClock(s32);
 extern void sendPlayerToArenaMaster(void *);
 extern s32 getActivePhysicsMode(void);
@@ -931,7 +931,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
                 stepMenuSelection(screen, delta);
                 for (i = 0; i < 3; i++) {
                     if (*(s32 *)((u8 *)screen + 0x10) == 2)
-                        fn_8027AA48();
+                        isAlternateModeEnabled();
                 }
                 updateUiAnimationClock(1);
                 activateDashSoundSlot();
@@ -955,7 +955,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
 }
 #pragma pop
 
-extern void fn_8027AA48(void);
+extern void isAlternateModeEnabled(void);
 extern void getHudScreenCenterX(void);
 extern void getScreenLayoutVerticalCentre(void);
 extern void drawSolidQuad(s32, f32, f32, f32, f32);
@@ -1000,7 +1000,7 @@ extern "C" void fn_800066B4(void *arg0) {
     f32 temp;
     f32 temp2;
     f32 temp3;
-    fn_8027AA48();
+    isAlternateModeEnabled();
     void *(*get2)(void *, s32, s32);
     getHudScreenCenterX();
     two = 2;
@@ -1035,7 +1035,7 @@ extern "C" void fn_800066B4(void *arg0) {
     for (i = 0; i < 3; i++) {
         s32 *entry = (s32 *)(table + i * 4);
         u32 item[8];
-        if (entry[0] == 2) fn_8027AA48();
+        if (entry[0] == 2) isAlternateModeEnabled();
         obj = *(void **)((u8 *)arg0 + 0x1C);
         obj = ((Menu *)obj)->get(entry[2]);
         *(struct Item *)item = *(struct Item *)obj;

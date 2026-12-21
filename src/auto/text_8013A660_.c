@@ -28,7 +28,7 @@ extern float defaultSpeedFactor;
 extern char srdElementSuffix;
 extern char sfdElementSuffix;
 extern int readInterpolatedSkillSpeed(void *, void *, void *, void *);
-extern int fn_8027AA48(void);
+extern int isAlternateModeEnabled(void);
 extern void Abend_Log(char *, ...);
 extern float getStageElementDelta(void *, void *, void *, void *);
 extern int *getSceneState(void);
@@ -200,7 +200,7 @@ extern "C" void getContestSkillSpeed(float *skillSpeed, int *entry) {
      * that lerps between the "easy_"/"medium_"/"hard_" elements - getInterpolatedElement).
      * If none of the four lookups finds anything, fall back to the defaults
      * (skill_range 0.05, speed_factor 1.5) and print the "no skill for this
-     * contest" warning.  Then, unless the fn_8027AA48 mode flag is set, the
+     * contest" warning.  Then, unless the isAlternateModeEnabled mode flag is set, the
      * stage-scaled "srd" and "sfd" adjustments (skill-range and speed-factor
      * deltas, 0.0 when the contest table has none) are added on. */
     char *strings = STR_AI_TABLE_MISSING_ELEMENT;
@@ -220,7 +220,7 @@ extern "C" void getContestSkillSpeed(float *skillSpeed, int *entry) {
         Abend_Log(strings + AI_STR_NO_SKILL);
     }
 
-    if (fn_8027AA48() == 0) {
+    if (isAlternateModeEnabled() == 0) {
         skillSpeed[0] += getStageElementDelta(*(void **)((char *)contestRecord + 0x20), &srdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
         skillSpeed[1] += getStageElementDelta(*(void **)((char *)contestRecord + 0x20), &sfdElementSuffix, strings + AI_STR_CONTEST_TABLE, entry);
     }
