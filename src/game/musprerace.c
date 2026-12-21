@@ -47,7 +47,7 @@ extern s8 lbl_8055EE58;
 extern f32 lbl_805632D8;
 extern f32 lbl_805632E0;
 extern f64 lbl_805632E8;
-extern void fn_80210510(f32);
+extern void trackMusicSetMasterVolumeThunk(f32);
 extern s32 getOverlayFadeValue(void);
 
 extern void initTrackMusic(void);
@@ -71,7 +71,7 @@ void fn_8020C140(void) {
     if ((u8)lbl_8055EE58 != 0) {
         if ((u8)lbl_8055EE40 != 0)
             v1 = lbl_805632D8 * v1;
-        fn_80210510(v1);
+        trackMusicSetMasterVolumeThunk(v1);
         dc = lbl_805632DC;
         for (k = 0; k < 3; k++) {
             obj = *(void **)((char *)&sPreRaceTrackTable + 0x20 + k * 0x24);
@@ -85,7 +85,7 @@ void fn_8020C140(void) {
         if ((u8)gTrackSelectionLock != 0)
             v31 *= (f32)(0xFF - getOverlayFadeValue()) / lbl_805632E0;
         ctr = 3;
-        fn_80210510(lbl_805632DC);
+        trackMusicSetMasterVolumeThunk(lbl_805632DC);
         factor = lbl_805632D8;
         base = &sPreRaceTrackTable;
         do {
