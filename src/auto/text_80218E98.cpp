@@ -10115,7 +10115,7 @@ extern "C" void noopWidgetVTableMethod(void) {
     /* Empty no-op: a default widget vtable method with no behaviour. */
 }
 
-extern "C" void fn_802298FC(void) {
+extern "C" void noopWidgetVtableMethodFC(void) {
     /* Empty no-op: another default callback with no behaviour, paired with the
      * no-op at noopWidgetVTableMethod. */
 }
