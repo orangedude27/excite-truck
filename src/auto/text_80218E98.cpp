@@ -9954,11 +9954,11 @@ extern "C" void fn_80229610(void) {
 
 extern "C" void fn_8022961C(void) {
     /* Default widget-manager callback: does nothing (paired with the
-       always-true predicate fn_80229620 in the default callback set). */
+       always-true predicate widgetManagerDefaultPredicateTrue in the default callback set). */
 }
 
 /* Default widget-manager callback: an always-true predicate, reporting success to its caller. */
-extern "C" u32 fn_80229620(void) { return 1; }
+extern "C" u32 widgetManagerDefaultPredicateTrue(void) { return 1; }
 
 /* Base widget press hook (vtable slot 0x3C, counterpart of releaseWidgetPress): raise the widget's busy flag at +0x254, then run its update virtual (slot 0x84). */
 extern "C" void widgetPressMarkBusyAndUpdate(void *widget) {
