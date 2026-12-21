@@ -1134,7 +1134,7 @@ void fn_802BDD54(void) {
 void updateAndDrawTreeVolumes(void) {
     getGameTimeSeconds();
     updateTreeHitSwings();
-    if (fn_8020403C() != 0) {
+    if (debugDrawEnabledFlag() != 0) {
         drawTreeVolumes();
     }
 }
@@ -1143,7 +1143,7 @@ extern int lbl_8055FAA8;
 extern int lbl_8055FAAC;
 extern float lbl_80564D4C;
 void enableCpuLighting(void);
-int fn_8020403C(void);
+int debugDrawEnabledFlag(void);
 void getSwlMapTextureSlot(void);
 void DrawList_ResetAndBeginMode2(void);
 void fn_802DC71C(int, int);

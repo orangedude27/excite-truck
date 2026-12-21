@@ -126,12 +126,12 @@ void fn_80204034(void) {
  * stubs that also holds the stage hooks fn_8020401C/shutdownTerrainSolids and the screen-ray
  * ground probe fn_80204054.  It sits between the two unreferenced stubs of that
  * run -- like fn_80204034 nothing calls it or takes its address -- just before the
- * always-true enable flag fn_8020403C, so the entry point stays empty here. */
+ * always-true enable flag debugDrawEnabledFlag, so the entry point stays empty here. */
 void fn_80204038(void) {
 
 }
 
-int fn_8020403C(void) {
+int debugDrawEnabledFlag(void) {
     /* A stub from the same run of virtual-method defaults as isGameActive/2C, but
      * this one always answers 1/true.  Callers use it as an enable flag (the debug
      * draw pass in text_802BC334_), so that path is always taken. */
