@@ -934,7 +934,7 @@ extern int gxGetImageFrameCount();
 extern int countArtSetEntries();
 extern void gxDrawPictureAt(int, int, float, float, float);
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
-extern void fn_80232928(int);
+extern void setFontTemplateWord(int);
 extern void resetFontTemplateWord(void);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
 extern void drawSolidRect(int, float, float, float, float, float);
@@ -1186,7 +1186,7 @@ void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg
             case 5:
             case 6:
                 if (first == 5) {
-                    fn_80232928(-1);
+                    setFontTemplateWord(-1);
                 }
                 drawTextLine(sp38, base->font, i25, i22, sp10, spC, UIStyle_getFontScale(base), zero, 1.0f);
                 if (first == 5) {

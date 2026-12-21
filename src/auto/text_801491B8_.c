@@ -1549,7 +1549,7 @@ extern void drawArtPanel(void *, ...);
 extern void scaleRectAboutCenter(void *, f32);
 extern s32 packRGBAColor(u8, u8, u8, u8);
 extern void hudSetEntryText(void *, void *, ...);
-extern void fn_80232928(s32);
+extern void setFontTemplateWord(s32);
 extern void resetFontTemplateWord(void);
 extern void fn_801460F4(void *);
 extern void notifyScoreOverlayUpdate(s32 p1, s32 p2);
@@ -1671,7 +1671,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                 s32 col;
                 f24 = remapRange(lbl_80561648, lbl_80561684, lbl_80561648, sOneScale, f25);
                 col = packRGBAColor(0xFF, 0xC1, 0, 0);
-                fn_80232928(packRGBAColor(0xFF, 0xFF, 0xFF, 0xFF));
+                setFontTemplateWord(packRGBAColor(0xFF, 0xFF, 0xFF, 0xFF));
                 if (f24 < lbl_8056168C) {
                     Text *tx;
                     f24 = remapRange(lbl_80561648, lbl_8056168C, lbl_80561648, sOneScale, f24);
@@ -1945,12 +1945,11 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     if (a != 0 && b != 0) {
         time = (f32)fn_8002EFB4(rate, lbl_805616A0);
         if (time < lbl_8056163C) {
-            f32 x = (time - lbl_80561648) / lbl_805616C8;
-            f32 c;
+            register f32 x = (time - lbl_80561648) / lbl_805616C8;
             v = *a;
-            c = (sOneScale < x) ? sOneScale : x;
-            c = (c > lbl_80561648) ? c : lbl_80561648;
-            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + c * sOneScale);
+            x = (sOneScale < x) ? sOneScale : x;
+            x = (x > lbl_80561648) ? x : lbl_80561648;
+            v.w6 = ((s32 (*)(s32, s32, f32))lerpPackedColor)(v.w6 & 0xFFFFFF, v.w6, lbl_80561648 + x * sOneScale);
         } else {
             f32 *pa = (f32 *)a, *pb = (f32 *)b, *pv = (f32 *)&v;
             f32 x = lbl_80561670 * time - sOneScale;

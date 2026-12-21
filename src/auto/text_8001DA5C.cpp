@@ -69,7 +69,7 @@ extern "C" s32 lerpPackedColor(u32, u32, f32);
 extern "C" void interpolateHudEntry(void*, void*, void*, f32);
 extern "C" void* getRegisteredObject(s32);
 extern "C" s32 GetRacerCount(void);
-extern "C" void fn_80232928(s32);
+extern "C" void setFontTemplateWord(s32);
 extern "C" void resetFontTemplateWord(void);
 
 extern char lbl_802FDB68[], overheatOverlayVTable[];
@@ -469,7 +469,7 @@ extern "C" u32 lbl_80558D00;
             f32 pulse2 = ((f32(*)(void))overlayPulse)();
             u32 endColor = (u32)lerpPackedColor(*(u32*)((u8*)endPane + 0x18), *(u32*)((u8*)textPane + 0x18), pulse2);
             u32 endColorRgb = __rlwinm(endColor, 0, 8, 31);
-            fn_80232928((int)(endColorRgb | (u32)playerIndex));
+            setFontTemplateWord((int)(endColorRgb | (u32)playerIndex));
             hudSetEntryText(&textData, STR_PERCENT_S, getLocalizedText(strings + 0x220));   /* "RaceOverlay:OVERHEAT" */
             resetFontTemplateWord();
         }
@@ -851,7 +851,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
             lower = (lower < t) ? t : lower;
             lower = (lower > lbl_80560474) ? lbl_80560474 : lower;
             f32 value = lbl_80560474 + lower * lbl_80560470;
-            fn_80232928(-1);
+            setFontTemplateWord(-1);
             hudDrawFormatted(work.idsB[index], work.idsB[nextIndex], lbl_80558D08, value, work.nameA);
             hudDrawFormatted(work.idsA[index], work.idsA[nextIndex], lbl_80558D08, value, work.nameB);
             resetFontTemplateWord();
