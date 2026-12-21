@@ -1950,7 +1950,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 
 /* Empty nw4r::ef::Effect virtual hook; reached through the fn_8029EF44 wrapper
  * and left as a no-op in this build. */
-void fn_8029EF2C(void) {
+void noopEffectVirtualHook1C(void) {
 }
 
 /* nw4r::ef::Effect virtual getter (vtable slot lbl_80349780+0xC): returns this
@@ -1971,9 +1971,9 @@ void fn_8029EF40(void) {
     noopEffectVirtualHook();
 }
 /* Thunk in the nw4r::ef::Effect vtable (slot lbl_80349780+0x1C): forwards to the
- * empty virtual hook fn_8029EF2C, a no-op in this build. */
+ * empty virtual hook noopEffectVirtualHook1C, a no-op in this build. */
 void fn_8029EF44(void) {
-    fn_8029EF2C();
+    noopEffectVirtualHook1C();
 }
 #pragma dont_inline reset
 /* Set the nw4r::ef::Effect boolean flag at +0x68 (paired with clearEffectFlag68/getEffectFlag68, which clear and read it). */
