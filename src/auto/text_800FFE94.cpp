@@ -613,15 +613,16 @@ extern "C" void InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(void* arg0
 extern "C" char lbl_80327C7C[], lbl_80327C58[];
 extern "C" int ParseNextTick__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(void *, int, int, int);
 extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *);
-#pragma opt_common_subs off
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_80101130(void)
 {
   char *node;
   void *callback;
   char *end;
   char *strings;
-  int completed;
-  int interruptState;
   strings = lbl_80327930;
   node = *((char **) (lbl_8041D4C4 + 4));
   end = lbl_8041D4C4 + 4;
@@ -694,6 +695,7 @@ extern "C" void fn_80101130(void)
     ;
   }
 }
+#pragma pop
 extern "C" char lbl_80327C58[];
 extern "C" char lbl_80327C7C[];
 extern "C" char lbl_80327AC4[];
@@ -748,7 +750,7 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_80101300(void) 
 #pragma pop
 /* No-op virtual method in the sound player subsystem. Reached through a
  * this-adjusting thunk (soundNoopVirtualThunk); it has an empty body and just returns. */
-/* No-op virtual override in the nw4hbm sound library; does nothing. */ /* No-op virtual override in the nw4hbm sound library; does nothing. */ extern "C" void fn_801013B0(void) {
+/* No-op virtual override in the nw4hbm sound library; does nothing. */ /* No-op virtual override in the nw4hbm sound library; does nothing. */ extern "C" void wsdPlayerNoopOverride(void) {
     return;
 }
 

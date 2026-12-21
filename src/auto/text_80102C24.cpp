@@ -121,7 +121,7 @@ namespace nw4hbm { namespace snd { namespace detail {
 class Channel { public: enum ChannelCallbackStatus { Status }; };
 class WsdTrack { public: struct WsdCallback { virtual int f0() const; virtual int GetWave(void *, void *, void *, int, int, int, unsigned long) const; }; static void ChannelCallbackFunc(Channel *, Channel::ChannelCallbackStatus, unsigned long); void Close(); int ParseNextTick(const WsdCallback *, unsigned long, bool); int Parse(const WsdCallback *, unsigned long, bool); };
 }}}
-extern int fn_801013B0(int);
+extern int wsdPlayerNoopOverride(int);
 extern int InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(int);
 extern int deleteObjectIfDeleting25(int);
 extern int initSoundParamBlock(void *, int, int, int);
@@ -139,9 +139,9 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80101474(void *self, 
 }
 
 /* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to
-   recover the base subobject's `this`, then tail-call fn_801013B0. */
+   recover the base subobject's `this`, then tail-call wsdPlayerNoopOverride. */
 extern "C" void soundNoopVirtualThunk(s32 subobjectThis) {
-    fn_801013B0(subobjectThis - 8);
+    wsdPlayerNoopOverride(subobjectThis - 8);
 }
 
 /* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base WsdPlayer subobject's `this`, then tail-call WsdPlayer::InvalidateData (the range arguments pass through unchanged in r4/r5). */
