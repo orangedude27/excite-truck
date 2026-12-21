@@ -651,7 +651,7 @@ extern int __dt__15shdStateMachineFv_801B496C();
     #undef gReplayQueue
 }
 
-void fn_801B5354(void) {
+void activateReplayStateMachine(void) {
     /* Mark the replay state-machine singleton as active: set the byte-0 step flag
      * of gReplayQueue to 1 (the flag the replay reset resetReplayState clears). */
     #define gReplayQueue  lbl_8055E6D8
