@@ -4,10 +4,10 @@
 extern char lbl_8055DFE0[4];
 extern void fn_8000D838(void *queue);
 /* Tail-call the static-destructor registrar to register the record at lbl_8055DFE0. */
-void fn_8012A134(void) {
+void chainModuleStaticDtor(void) {
     fn_8000D838(lbl_8055DFE0);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8012A134_0)(void) = fn_8012A134;
+__declspec(section ".ctors") void (* const _ctor_fn_8012A134_0)(void) = chainModuleStaticDtor;
 #pragma force_active reset
