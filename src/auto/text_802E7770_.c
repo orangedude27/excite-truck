@@ -19,7 +19,5 @@ void spuIdleNoop(void) {}
  * Called just after LCEnable during kernel boot; intentionally empty here. */
 void postLCEnableInitHook(void) {}
 
-/* Final no-op teardown hook in the kernel shutdown sequence (KERNEL_Shutdown);
- * this build leaves it empty. */
 /* Final no-op teardown hook in the kernel shutdown sequence (KERNEL_Shutdown); empty in this build. */ void kernelShutdownTeardownNoop(void) {}
 
