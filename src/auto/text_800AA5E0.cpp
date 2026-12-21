@@ -230,7 +230,7 @@ extern "C" const char sdCardMessages[];
 extern "C" const char lbl_8031B878[];
 extern "C" s32 IOS_Open(const char *, s32);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
-extern u32 lbl_8055DDE0;
+extern u32 gRootParentListHead;
 extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 extern "C" u8 lowBitMasks[];
@@ -4795,7 +4795,7 @@ loop_body:
     {
         listItem = List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(self + 0x18, (u16)index);
         component = *(void **)listItem;
-        typeId = &lbl_8055DDE0;
+        typeId = &gRootParentListHead;
         void *classNode = ((ParentDispatch *)component)->parent();
         u32 found;
         goto node_check;
@@ -5989,7 +5989,7 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2);
 /* nw4hbm::lyt::Bounding vtable: destructor, CalculateMtx, Draw, DrawSelf, Animate, ... */
 #define BoundingVtable lbl_8031F540
 
-extern u32 lbl_8055DDE0;
+extern u32 gRootParentListHead;
 
 #pragma opt_lifetimes off
 extern "C" void fn_800C7774(u8 *self);

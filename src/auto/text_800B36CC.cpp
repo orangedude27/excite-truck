@@ -281,7 +281,7 @@ extern "C" const char sdCardMessages[];
 extern "C" const char lbl_8031B878[];
 extern "C" s32 IOS_Open(const char *, s32);
 extern "C" s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
-extern u32 lbl_8055DDE0;
+extern u32 gRootParentListHead;
 extern "C" s32 volWriteSectors(void *, s32, s32, s32, s32);
 extern "C" void playRemoteSpeakerSound(void *, void *, s32);
 extern "C" u8 lowBitMasks[];
@@ -20914,7 +20914,7 @@ loop_body:
     {
         listItem = List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs(self + 0x18, (u16)index);
         component = *(void **)listItem;
-        typeId = &lbl_8055DDE0;
+        typeId = &gRootParentListHead;
         void *classNode = ((ParentDispatch *)component)->parent();
         u32 found;
         goto node_check;
@@ -23269,10 +23269,10 @@ extern "C" void DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo(Boundi
     }
 }
 
-extern u32 lbl_8055DDE0;
+extern u32 gRootParentListHead;
 /* Returns the root-parent sentinel word used when walking bounding-box component parents in the home-button GUI. */
 extern "C" u32* fn_800D58B0(void) {
-    return &lbl_8055DDE0;
+    return &gRootParentListHead;
 }
 
 extern "C" void setByteField24(void *obj, s8 value) {

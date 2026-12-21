@@ -4,18 +4,18 @@
 #include <types.h>
 
 extern u32 gSharedStorageWord;
-extern u32 lbl_8055DDE0;
+extern u32 gRootParentListHead;
 void initRootParentSentinel(void);
 
 #pragma section ".ctors$00"
 DECL_SECTION(".ctors$00") funcptr_t D_802ED0D4 = initRootParentSentinel;
 
 /* Static constructor (installed in .ctors$00): point the root-parent sentinel
-   word lbl_8055DDE0 — the address fn_800D58B0 returns and that
+   word gRootParentListHead — the address fn_800D58B0 returns and that
    setAllBoundingBoxComponentTriggerTarget compares against bounding-box
    component parent chains — at the shared root node gSharedStorageWord. */
 void initRootParentSentinel(void) {
-    lbl_8055DDE0 = (u32)&gSharedStorageWord;
+    gRootParentListHead = (u32)&gSharedStorageWord;
 }
 
 #pragma force_active on
