@@ -3583,8 +3583,8 @@ void fn_8018BF60(void) {
 
 }
 
+/* Virtual accessor stub: always returns the fixed constant 0x44 (68). */
 int returnConstant_8018BF64(void) {
-    /* Virtual accessor returning the fixed constant 0x44 (68). */
     return 0x44;
 }
 extern int fn_80128668(void);
