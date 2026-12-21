@@ -1498,7 +1498,7 @@ extern "C" s32 getStreamReadPos(void *stream) {
 }
 
 #pragma dont_inline on
-extern "C" void fn_800ED058(s32 baseThis = 0) {
+extern "C" void seqPlayerBaseNoopVirtual(s32 baseThis = 0) {
     /* Empty base virtual: a no-op implementation. Derived this-adjusting thunks
        (e.g. seqPlayerNoopVirtualThunk) subtract the multiple-inheritance offset and tail-call it. */
     return;
@@ -1567,7 +1567,7 @@ extern "C" void seqPlayerNoopVirtualThunk(s32 subobjectThis) {
     /* Thunk for a no-op virtual in the SeqPlayer secondary vtable: subtract the 8-byte
        multiple-inheritance offset to recover the base subobject's `this`, then
        tail-call the empty base method. */
-    fn_800ED058(subobjectThis - 8);
+    seqPlayerBaseNoopVirtual(subobjectThis - 8);
 }
 
 extern "C" void InvalidateData__Q46nw4hbm3snd6detail9SeqPlayerFPCvPCv(void* this_, const void* arg1, const void* arg2);
