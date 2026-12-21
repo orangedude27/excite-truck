@@ -76,7 +76,7 @@ extern "C" void *allocSound3DPoolObject(int, void*);
 extern int gSoundManager;
 extern float lbl_805631F8;
 extern "C" void *SoundMgr_playSoundStub2(int, int, int, float);
-extern "C" void fn_802085E8(int, void *);
+extern "C" void SoundMgr_insertSoundStub(int, void *);
 __declspec(section ".rodata") extern char soundVtable;
 extern float lbl_805631FC;
 extern float lbl_80563200;
@@ -972,7 +972,7 @@ extern "C" void *initSound3D(void *object, int soundName, int soundClass, int po
     voiceSnd = SoundMgr_playSoundStub2(gSoundManager, soundName, soundClass, 0.0f);
     *(void **)((char *)object + 0xC) = voiceSnd;
     if (voiceSnd != 0)
-        fn_802085E8(gSoundManager, object);
+        SoundMgr_insertSoundStub(gSoundManager, object);
     voiceSnd = *(void **)((char *)object + 0xC);
     if (voiceSnd != 0) {
         struct Cb {
@@ -1021,7 +1021,7 @@ extern "C" void SoundDash_update(void *soundObj, int context, int arg) {
 
 extern "C" void *initSoundObject(void *, int, int);
 #undef initSoundBase
-extern void fn_802085E8(int, void *);
+extern void SoundMgr_insertSoundStub(int, void *);
 extern void *SoundMgr_playSoundStub2(int, int, int, float);
 extern float lbl_805631F8;
 __declspec(section ".rodata") extern char soundVtable;
