@@ -3697,7 +3697,7 @@ extern "C" void resolveCollisionResponse(void *ctx, void *bodyA, void *bodyB, vo
 #pragma cplusplus off
 
 /* No-op callback in the collision/clear handler group (reached through the handler table): does nothing. */
-void fn_80151914(void) {
+void noopCollisionClearHandler(void) {
 
 }
 
