@@ -4276,11 +4276,9 @@ s32 gkiOsMalloc(void) {
 }
 
 extern void appMemFree(s32);
-void gkiPoolFree(void) {
-    /* GKI pool-memory free: release the pool block passed in r3 via App_MEMfree, which logs and calls the WUD freeFunc hook. */
-#define app_mem_free appMemFree
-    ((void (*)(void))app_mem_free)();
-#undef app_mem_free
+/* Releases a GKI pool block through appMemFree, which logs and dispatches the WUD freeFunc hook. */
+void gkiPoolFree(void *block) {
+    appMemFree((s32)block);
 }
 
 /* UUSB transport callback: forwards the signed close status of the device-close event (4) to dispatchShutdownCallback; all other events are ignored. */ void uusbEventCallback(s32 event, s32 status) {
