@@ -610,7 +610,7 @@ void Spu_Shutdown(void) {
 /* Empty SPU voice-layer routine at slot +0x44 of the voice device backend's
  * vtable. The "Voice Mixer" device forwards to it from voiceMixerDeviceNoopSlot44, but this
  * build does nothing here (the "Null Mixer" device's slot is empty too). */
-void voiceBackendNoopSlot44(void) {
+/* Empty SPU voice backend vtable slot +0x44 stub; voiceMixerDeviceNoopSlot44 forwards here, and this build does nothing. */ void voiceBackendNoopSlot44(void) {
 }
 
 #pragma dont_inline on
