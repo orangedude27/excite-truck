@@ -20109,7 +20109,7 @@ extern "C" void setWordField4(void *obj, s32 value) {
 
 /* No-op virtual stub: an empty method slot in the homebutton vtables (e.g.
  * lbl_8031E700 at +0x34), grouped with the other empty stubs homeButtonEventHandlerEmptySlot38/
- * homeButtonEmptyStub/fn_800CF28C/fn_800CF290.  Calling it does nothing. */
+ * homeButtonEmptyStub/fn_800CF28C/homeButtonEmptyMethod3.  Calling it does nothing. */
 extern "C" void homeButtonEmptyMethod2(void) {
 
 }
@@ -20122,14 +20122,14 @@ void homeButtonEventHandlerEmptySlot38(void) {
 
 /* No-op virtual stub: an empty method slot in the homebutton vtables (e.g.
  * lbl_8031E700), grouped with the other empty stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/
- * fn_800CF28C/fn_800CF290.  Calling it does nothing. */
+ * fn_800CF28C/homeButtonEmptyMethod3.  Calling it does nothing. */
 extern "C" void homeButtonEmptyStub(void) {
 
 }
 
 /* No-op virtual stub: an empty method slot shared by the homebutton vtables
  * (e.g. lbl_8031E700 at +0x2C and lbl_8031E780), alongside the other empty
- * stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub/fn_800CF290.  Calling it does
+ * stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub/homeButtonEmptyMethod3.  Calling it does
  * nothing. */
 extern "C" void fn_800CF28C(void) {
 
@@ -20139,7 +20139,7 @@ extern "C" void fn_800CF28C(void) {
  * vtables (e.g. lbl_8031E700 at +0x28, lbl_8031E780 and lbl_8031E7E8 at +0x8),
  * grouped with the other empty stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub/
  * fn_800CF28C.  Calling it does nothing. */
-extern "C" void fn_800CF290(void) {
+extern "C" void homeButtonEmptyMethod3(void) {
 
 }
 
@@ -26222,7 +26222,7 @@ extern "C" void HomeButton_shutdownSound(void *homeButton) {
 
 /* No-op virtual stub: empty method slot at +0x18 of the homebutton vtables
  * (e.g. lbl_8031E700), grouped with homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub and
- * fn_800CF28C/fn_800CF290. Calling it does nothing. */
+ * fn_800CF28C/homeButtonEmptyMethod3. Calling it does nothing. */
 void homeButtonEmptyMethod(void) {
 
 }
