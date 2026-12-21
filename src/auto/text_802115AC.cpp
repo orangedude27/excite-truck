@@ -2827,7 +2827,7 @@ extern "C" void *destroyCanvasImage(void *object, s32 deleteFlag) {
     return ((s32 *)obj)[0xC / 4];
 }
 
-extern "C" void doNothingNoOpCallback(void) {
+/* Empty no-op: a default callback/virtual slot with no behaviour. */ extern "C" void doNothingNoOpCallback(void) {
     /* Empty no-op: a default callback/virtual slot with no behaviour. */
 }
 
