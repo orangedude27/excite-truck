@@ -89,7 +89,7 @@ extern void fn_80128668(void *);
 
 /* No-op stub: called near the end of fn_80177F40's state transition; this build
    leaves it empty. */
-void fn_80265D88(void) {}
+void noopPostDeityUpdateHook(void) {}
 
 /* No-op scene-init subsystem hook: called from the scene setup sequence
  * (beginWorldCommon) with the scene-data pointer; this build leaves it empty. */

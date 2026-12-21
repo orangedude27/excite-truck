@@ -313,7 +313,7 @@ void expireReplayHistory(int, int);
 void updateAllPhysicsListeners(void);
 int isTileCaptureActive(void);
 void stepEmptySubsystemHook(void);
-void fn_80265D88(void);
+void noopPostDeityUpdateHook(void);
 void updateGreenFlag(void);
 void updateAllJumpCamSlots(void);
 void updateDamageCarInfoTable(void);
@@ -473,7 +473,7 @@ void fn_80177F40(void)
     physDriverUpdate(animLerpScale);
   }
   applyPendingDeityUpdates();
-  fn_80265D88();
+  noopPostDeityUpdateHook();
   if (flag == 0)
   {
     updateAllPhysicsListeners();
