@@ -696,7 +696,7 @@ void initGraphicsSubsystem(void) {
     extern unsigned short lbl_8055FD0A;
     extern void *gGxWorkMemory, *gGxDirtyStateMask;
     extern unsigned long gGxRecordIndex;
-    extern void fn_802CF830(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
+    extern void gxBufferManagerNoopCallback(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
     extern void serviceBackgroundTasks(void), initializeVI(void), setHeapPendingSize(int), selectHeapRing(void);
     extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
     extern void HomeMenu_endFrame(void), fn_802DACD4(void), registerAIDmaAndPowerCallbacks(void), BoneHandleAlloc_init(void);
@@ -737,7 +737,7 @@ void initGraphicsSubsystem(void) {
     gGxDynamicData = (unsigned long)operatorNewArray((void *)0x177000, msgBase + 0x2A4);
     gGxDynamicOffset = zero;
     buffer = operatorNewArray((void *)0x26010, msgBase + 0x2B0);
-    gGxRecordTable = constructNewArray(buffer, fn_802CF830, 0, 0x4C, 0x800);
+    gGxRecordTable = constructNewArray(buffer, gxBufferManagerNoopCallback, 0, 0x4C, 0x800);
     gGxRecordIndex = zero;
     drTexRecordPoolInit();
     serviceBackgroundTasks();
@@ -788,7 +788,7 @@ void initGraphicsSubsystem(void) {
 /* No-op callback passed to the GX buffer manager during startup when it
  * creates gGxRecordTable over the display-list buffer; only a placeholder
  * callback is needed here, so this does nothing. */
-void fn_802CF830(void) {
+void gxBufferManagerNoopCallback(void) {
 }
 
 int GX_IsXFBSet(void) {
