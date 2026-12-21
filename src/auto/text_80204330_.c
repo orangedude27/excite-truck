@@ -131,7 +131,7 @@ extern "C" int drawTuneDashGui(void) {
  int normal, selected;
  struct Text80204 *a, *b, *c;
  char *area, *entry;
- int start, count, result, end, i;
+ int end, result, count, start, i;
  float step;
  initDefaultViewMatrix(matrix);
  DrawList_loadMatrix(matrix);
@@ -154,7 +154,7 @@ extern "C" int drawTuneDashGui(void) {
     label.unk_0xc=a->unk_0xc; label.unk_0x10=a->unk_0x10; label.unk_0x14=a->unk_0x14; label.color=a->color; start = sGuiSelection - sGuiSelection % count;
     label.unk_0x1c=a->unk_0x1c;
     value.unk_0x0=c->unk_0x0;
-    { int t1=c->unk_0x4; int t2=*(int *)&c->y; value.unk_0x4=t1; *(int *)&value.y=t2; }
+    { int t1=c->unk_0x4; int t2=*(int *)&c->y; *(int *)&value.y=t2; value.unk_0x4=t1; }
     value.unk_0xc=c->unk_0xc; value.unk_0x10=c->unk_0x10; value.unk_0x14=c->unk_0x14; value.color=c->color; value.unk_0x1c=c->unk_0x1c;
     entry = sGuiRowTable + start*0x18;
     end = start + count;
@@ -310,7 +310,7 @@ int handleTuneDashKey(int key) {
  * entry point for it, and it only tail-calls the timestamp stamper
  * stampGuiTimestamp, which stores the current time (KERNEL_GetTimeMs, milliseconds) in
  * the screen's timestamp; getGuiElapsedMs then counts up from 0 again. */
-void fn_80204A50(void) {
+void restartTuneDashTimer(void) {
 #define StampGuiTimestamp stampGuiTimestamp
     StampGuiTimestamp();
 #undef StampGuiTimestamp
