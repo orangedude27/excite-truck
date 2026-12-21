@@ -4636,7 +4636,7 @@ extern "C" void releaseZoneMasterResources(void *zone) {
  * ZoneMaster vtable lbl_8032CAF0, first in the run of empty slots
  * zoneMasterSlot14Noop/fn_801442D8/fn_801442FC/fn_80144300.  Calling it does nothing;
  * it compiles to a bare 'blr'. */
-extern "C" void zoneMasterSlot14Noop(void) {
+/* Empty no-op callback at virtual slot +0x14 of the ZoneMaster vtable (lbl_8032CAF0), first of a run of empty slots; compiles to a bare blr. */ extern "C" void zoneMasterSlot14Noop(void) {
 
 }
 
