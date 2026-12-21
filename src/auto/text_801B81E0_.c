@@ -812,9 +812,9 @@ void fn_801B8AF4(void) {
 
 }
 
-/* No-op stub. */
+/* No-op stub in the arena-event unit: no vtable or caller references it and the
+ * body is empty in this build. */
 void noopStub801B8AF8(void) {
-
 }
 
 /* No-op stub. */
