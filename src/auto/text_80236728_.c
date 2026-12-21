@@ -993,7 +993,7 @@ void deselectTrail(char *trailName, int unused) {
     return manager;
 }
 
-float fn_80238084(void *arg0) {
+float getUiAnimeDuration(void *arg0) {
     /* Return the UI animation manager's total duration (field +0xC). */
     return ((AnimMgr *)arg0)->duration;
 }
