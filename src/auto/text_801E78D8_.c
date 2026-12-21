@@ -404,7 +404,7 @@ extern void *waitForPhysicsInit(void);
 extern void noopPhysicsStub(void);
 extern void fn_80287974(void);
 extern void startupGameSubsystems(void);
-extern void fn_801EA400(void);
+extern void frameCachedSubsystemsThunk(void);
 extern void EventRunScript(void *);
 extern void updateStageDistanceAnims(void);
 extern void simulateClothSystems(void);
@@ -481,7 +481,7 @@ void updateFrameData(void) {
     noopPhysicsStub();
     fn_80287974();
     startupGameSubsystems();
-    fn_801EA400();
+    frameCachedSubsystemsThunk();
     EventRunScript((char *)obj + 0xee0);
     EventRunScript((char *)obj + 0x1ee4);
     updateWind();
