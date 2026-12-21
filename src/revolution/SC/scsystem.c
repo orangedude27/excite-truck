@@ -424,6 +424,8 @@ static void ErrorFromReload(s32 result) {
     }
 }
 
+/* Error-path NAND close callback during SYSCONF reload: skips the status check
+ * and finishes the reload regardless of the close result. */
 static void CloseCallbackFromReloadError(s32 result, NANDCommandBlock* block) {
 #pragma unused(result)
 #pragma unused(block)
