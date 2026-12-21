@@ -677,8 +677,8 @@ void gxResetAlphaCompare(void) {
 #pragma dont_inline reset
 #pragma scheduling on
 
+/* No-op SetVideoParam hook called during menu video-mode setup; video parameters are not programmed on this platform. */
 void setVideoParam(void) {
-    /* No-op SetVideoParam hook called during menu video-mode setup; video parameters are not programmed on this platform. */
 }
 
 void gxShutdownNoop(void) {
