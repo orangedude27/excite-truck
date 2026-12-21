@@ -39,7 +39,7 @@ extern s32 lbl_8055D308; /* char[8] "missing": movie name opened when the wanted
 #pragma dont_inline popSingleMovie
 #pragma dont_inline playSingleMovie
 #pragma dont_inline retireSingleMovie
-#pragma dont_inline fn_802ECF04
+#pragma dont_inline popCreditsSingleMovie
 extern void copyMovieBaseName(char *, void *, s32);
 extern s32 stricmp(const char *, const char *);
 extern s32 isSingleMovieMode(void);
@@ -149,7 +149,7 @@ void fn_802ECF00(char *movieName) {
 #pragma dont_inline on
 /* Pop the head of the single-movie list via popSingleMovie, returning nonzero if a
  * movie was removed. The dont_inline pragma keeps this a real tail-call wrapper. */
-s32 fn_802ECF04(void) {
+s32 popCreditsSingleMovie(void) {
     return popSingleMovie();
 }
 #pragma dont_inline reset

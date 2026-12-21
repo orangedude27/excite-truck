@@ -105,7 +105,7 @@ extern void requestCreditsFadeOut(void);
 extern void *getQuietValueFile(void *);
 extern void releaseValueFile(void *);
 extern int fn_802ECF00(int);
-extern int fn_802ECF04(void);
+extern int popCreditsSingleMovie(void);
 extern void Abend_Panic(const char *, ...);
 extern void startFadeIn(void);
 extern void *fn_802646D0(void *);
@@ -164,7 +164,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
         }
         musicRequestSong(-1);
         requestCreditsFadeOut();
-        if (fn_802ECF04() == 0) {
+        if (popCreditsSingleMovie() == 0) {
             Abend_Panic(base + CREDITS_POP_FAIL_MSG);
         }
         releaseValueFile(valList);
