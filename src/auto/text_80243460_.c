@@ -60,8 +60,9 @@ extern float lbl_805637D4, lbl_805637D8, lbl_805637DC, lbl_805637E0;
 extern float lbl_805637E4;
 extern double lbl_805637C8, lbl_805637E8;
 
-/* This-adjusting thunk: subObject points 0x10 into the owning menu-roll object
- * (an embedded base subobject). Recover that object and tail-call its real handler. */
+/* This-adjusting virtual thunk: the received this is the music-roll widget's base
+ * subobject at +0x10; recover the owning object and tail-call its key handler
+ * fn_80241354, which moves the selected record on LEFT/RIGHT. */
 void handleMRollKeyFromChild(void* subObject) {
     fn_80241354((u8*)subObject - 0x10);
 }
