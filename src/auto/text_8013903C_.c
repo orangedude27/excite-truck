@@ -7,8 +7,7 @@ extern char sModuleDtorRecord_8055E0F8[4];
 void fn_8000D838(void *arg0);
 
 void registerDtor_8055E0F8(void) {
-    /* Static initializer: register the destructor record at sModuleDtorRecord_8055E0F8 with the
-       global static-destructor chain. */
+    /* .ctors thunk: chain this module's static-destructor record onto the global list so it runs at program exit. */
     fn_8000D838(sModuleDtorRecord_8055E0F8);
 }
 
