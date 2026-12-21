@@ -466,7 +466,7 @@ void callGameStateHandler(void) {
 }
 
 extern int challengeSystemEventAlias(void), gameLoopWantsRestart(void), mpClientIsRunning(void), mpClientRestartStub(void);
-extern int fn_80265D54(int), restartPhysicsFade(void), refreshAllParticipantFlags(void), clearSessionPendingAchievementsThunk(void);
+extern int mpClientEmptyModeStub(int), restartPhysicsFade(void), refreshAllParticipantFlags(void), clearSessionPendingAchievementsThunk(void);
 extern int Abend_Log(void *);
 extern void setAudioHooksEnabled(unsigned char);
 extern void setActiveGameState(int);
@@ -503,7 +503,7 @@ extern char lbl_802FBF80[];
         case MENU_NONE: break;
         case MENU_RESTART:
             if (MpClientWantsRestart() == 0) restartPhysicsFade();
-            else if (MpClientIsRunning() != 0) fn_80265D54(2);
+            else if (MpClientIsRunning() != 0) mpClientEmptyModeStub(2);
             else ((int (*)(char *, ...))Abend_Log)(kIgnoreRestartMsg);
             refreshAllParticipantFlags();
             clearSessionPendingAchievementsThunk();
