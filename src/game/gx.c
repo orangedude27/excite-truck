@@ -3304,6 +3304,9 @@ extern float lbl_80564FE0, lbl_80564FE4;
 #pragma push
 #pragma opt_common_subs off
 void gxDrawFullscreenQuad(void) {
+    /* Draw the fullscreen UI quad: identity position matrix, an ortho projection over
+     * x 0..640, y 480..0, z 1..2, culling off, then one quad at z=1.5 spanning that
+     * range whose texture coords are scaled by the viewport size (w/640, h/448). */
     register float zero = 0.0f;
     register float one = 1.0f;
     float ident[3][4], mtx[3][4], proj[4][4];
@@ -3326,7 +3329,7 @@ void gxDrawFullscreenQuad(void) {
         transformToGXPosMtx(mtx, p);
     }
     GXLoadPosMtxImm(mtx, 0);
-    C_MTXOrtho(proj, lbl_80564F88, lbl_80564FBC, lbl_80564F88, lbl_80564FE0, lbl_80564F8C, lbl_80564FCC);
+    C_MTXOrtho(proj, lbl_80564F88, lbl_80564FBC, lbl_80564F88, lbl_80564FE0, lbl_80564F8C, lbl_80564FCC); /* 0, 480, 0, 640, near 1, far 2 */
     GXSetProjection(proj, 1);
     GXSetCullMode(0);
     GXClearVtxDesc();
@@ -3334,9 +3337,10 @@ void gxDrawFullscreenQuad(void) {
     GXSetVtxDesc(13, 1);
     GXSetVtxAttrFmt(0, 9, 1, 4, 0);
     GXSetVtxAttrFmt(0, 13, 1, 4, 0);
-    width = (float)*(int *)(gGxParams + 0x24) / lbl_80564FE0;
-    height = width * (float)*(int *)(gGxParams + 0x28) / lbl_80564FB8;
+    width = (float)*(int *)(gGxParams + 0x24) / lbl_80564FE0;   /* viewport width / 640 */
+    height = width * (float)*(int *)(gGxParams + 0x28) / lbl_80564FB8; /* scaled viewport height / 448 */
     GXBegin(0x80, 0, 4);
+    /* quad corners (x, y, z=1.5, u, v) pushed straight to the video interface FIFO */
     *fifo = lbl_80564F88; *fifo = lbl_80564F88; *fifo = lbl_80564FE4; *fifo = lbl_80564F88; *fifo = lbl_80564F88;
     *fifo = lbl_80564FE0; *fifo = lbl_80564F88; *fifo = lbl_80564FE4; *fifo = width; *fifo = lbl_80564F88;
     *fifo = lbl_80564FE0; *fifo = lbl_80564FBC; *fifo = lbl_80564FE4; *fifo = width; *fifo = height;
