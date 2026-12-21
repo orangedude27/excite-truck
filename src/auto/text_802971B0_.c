@@ -381,7 +381,7 @@ extern int Abend_Panic(char *, ...);
 
 /* FlipBookElem::duration (vtable slot 0x10) -- returns the total playback
  * duration of this element's FlipBook collection, computed by getFlipBookDuration. */
-s32 getFlipBookElemDuration(FlipBookElem *elem) {
-    return getFlipBookDuration(elem->book);
+/* FlipBookElem::duration (vtable slot 0x10) -- total playback duration of this element's FlipBook collection via getFlipBookDuration. */ s32 getFlipBookElemDuration(FlipBookElem *self) {
+    return getFlipBookDuration(self->book);
 }
 
