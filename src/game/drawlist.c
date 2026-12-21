@@ -1323,7 +1323,7 @@ void* getViewportWidth(void) {
 
 extern void *lbl_8055FC5C;
 /* Get the current viewport's top-left x coordinate (lbl_8055FC5C). */
-void* fn_802C9C50(void) {
+void* getViewportX(void) {
     return lbl_8055FC5C;
 }
 

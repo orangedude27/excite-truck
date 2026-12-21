@@ -1084,7 +1084,7 @@ extern double lbl_80564DF8;
 extern int fn_802DD42C(int, float);
 extern void DrawList_getViewParams(float *, float *, float *, float *, float);
 extern double mslSqrt(double, double);
-extern unsigned int fn_802C9C50(void);
+extern unsigned int getViewportX(void);
 extern unsigned int getViewportY(void);
 extern unsigned int getViewportHeight(void);
 extern unsigned int getViewportWidth(void);
@@ -1171,7 +1171,7 @@ extern void fn_802C03F0(void *arg0)
   f1 = (float) mslSqrt(lbl_80564DF8, lbl_80564DF4);
   s[5] *= f1;
   verts = (unsigned char *) ((int) fn_802DD42C(0x6000, f1));
-  f29 = (float) fn_802C9C50();
+  f29 = (float) getViewportX();
   f28 = (float) getViewportY();
   f15 = (float) getViewportHeight();
   f16 = (float) getViewportWidth();
