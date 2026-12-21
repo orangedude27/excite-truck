@@ -28640,9 +28640,9 @@ s32 AXFXReverbHiInit(void* arg0) {
  * as the Aux-A callback).  It only casts the buffer update and the effect
  * context back to their real types and hands them to the exponential reverb's
  * block processor - a sibling call, so no frame is built. */
-void AXFXReverbHiAuxACallback(void *chans, void *context) {
-    AXFXReverbHiExpCallback((AXFX_BUFFERUPDATE_VIEW *)chans,
-                            (AXFX_REVERBHI_EXP_VIEW *)context);
+/* Aux-A callback for the Hi reverb: cast the views and forward to the exponential block processor. */ void AXFXReverbHiAuxACallback(void *p_update, void *p_fx) {
+    AXFXReverbHiExpCallback((AXFX_BUFFERUPDATE_VIEW *)p_update,
+                            (AXFX_REVERBHI_EXP_VIEW *)p_fx);
 }
 
 extern void __FreeDelayLine(void *);
