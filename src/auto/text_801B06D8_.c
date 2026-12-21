@@ -2220,7 +2220,7 @@ extern "C" void Deity_startPathFollow(s32 recordIndex) {
     *(f32 *)((u8 *)sDeitySlotTable + (slotIndex << 7) + 0x24) = qualify;
 }
 #pragma pop
-/* Constant predicate (returns 0 / false); likely a virtual getter reached through a dispatch table. */
+/* Constant-false predicate stub of the deity unit; reached through a dispatch table. */
 s32 alwaysFalseDeityStub(void) { return 0; }
 
 /* No operation. */
