@@ -1605,17 +1605,17 @@ void initInlineBufferList3(void *list) {
 }
 #pragma scheduling on
 /* No-op virtual stub in this build, next to fn_8026215C and the default
- * getter fn_80262160; no implementation is needed here. */
+ * getter selectorDisabledFeatureStub; no implementation is needed here. */
 void fn_80262158(void) {
 }
 
 /* No-op virtual stub in this build, next to fn_80262158 and the default
- * getter fn_80262160; no implementation is needed here. */
+ * getter selectorDisabledFeatureStub; no implementation is needed here. */
 void fn_8026215C(void) {
 }
 
 /* Stub returning a default value of 0. */
-s32 fn_80262160(void) {
+s32 selectorDisabledFeatureStub(void) {
     return 0;
 }
 
