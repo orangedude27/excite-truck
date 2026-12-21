@@ -426,9 +426,9 @@ extern int drawGradientBeam(void *, void *, int, int, float);
 #pragma dont_inline drawSolidBeam
 void drawSolidBeam(void *arg0, void *arg1, int arg2, float farg0);
 #pragma dont_inline drawSolidBeam
-/* Draw a solid-colour 3D beam between the two points: the drawGradientBeam convenience
-   form that passes the same RGBA colour for both ends of the beam's colour
-   gradient. `width` is the beam's cross-section size, applied half-and-half. */
+/* Draw a solid-colour beam between two 3D points: the gradient-beam convenience
+   form (drawGradientBeam) with the same RGBA colour passed for both beam ends.
+   `width` is the beam's cross-section size, applied half-and-half. */
 void drawSolidBeam(void *from, void *to, int color, float width) {
     drawGradientBeam(from, to, color, color, width);
 }
