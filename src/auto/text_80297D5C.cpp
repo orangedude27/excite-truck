@@ -2,7 +2,7 @@ extern "C" int operatorNew(int, const char*);
 #include <types.h>
 #include <math.h>
     /* forward declarations for functions used by fn_802988A4 */
-    extern "C" void fn_80298A48(void);
+    extern "C" void noopNoteTrackEntryCtor(void);
     extern "C" void* getNoteTrack(int);
     extern "C" void* fn_802988A4(void*);
     extern "C" void* constructBackfireMan(void*);
@@ -550,7 +550,7 @@ extern "C" float fn_802C9A4C(float);
 extern float lbl_80564618;
 /* No-op element callback passed to constructNewArray when fn_802988A4 builds its
    table of 0x20-byte entries; releasing an element needs no extra work. */
-extern "C" void fn_80298A48(void) {
+extern "C" void noopNoteTrackEntryCtor(void) {
 }
 
 extern "C" void* destroyEffectSystem(void* self, int shouldDelete) {
@@ -2896,7 +2896,7 @@ extern "C" void* fn_802988A4(void* arg0) {
     void* info;
     count = getTrackCount();
     tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
-    *(void**)arg0 = constructNewArray(tmp, (void(*)())&fn_80298A48, 0, 0x20, count);
+    *(void**)arg0 = constructNewArray(tmp, (void(*)())&noopNoteTrackEntryCtor, 0, 0x20, count);
     f30v = zeroConstantFloat;
     f31v = minusOneConstant;
     srcPtr = (int*)(void*)&frame.sp14;
