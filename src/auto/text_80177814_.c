@@ -356,7 +356,7 @@ void fn_80177F40(void)
   extern float lbl_80561B58;
   extern float lbl_80561B5C;
   int other;
-  int saved;
+  unsigned char saved;
   char *base = (char *) sRacerObjectTable;
   float *dst;
   unsigned active;
@@ -400,6 +400,10 @@ void fn_80177F40(void)
     int off;
     int zero;
     int cur;
+    float *dst;
+    float *src;
+    int i;
+    int __repair_phase_i;
     float scale = lbl_80561B50;
     dst = (float *) (base + 0x170);
     src = (float *) (base + 0x44);
@@ -414,8 +418,7 @@ void fn_80177F40(void)
     cur = lbl_8055A300;
     if ((cur >= 0) && (cur < 0x4B))
     {
-      float w = lbl_80561B58 * sCurrentGameTime;
-      float s = (float) sin(lbl_80561B54 * w);
+      float s = (float) sin(lbl_80561B54 * (lbl_80561B58 * sCurrentGameTime));
       setMorphAudioWeight(cur, lbl_80561B5C + (lbl_80561B5C * s));
     }
     DispatchAlarmEvents();
@@ -453,8 +456,7 @@ void fn_80177F40(void)
     while (registeredElementCount > __repair_phase_i)
     {
       void **obj = *((void ***) (((char *) registeredElements) + off));
-      char *(*method)(void **) = *((char *(**)(void **)) (((char *) *((void ***) obj)) + 0x3C));
-      char *r = method(obj);
+      char *r = ((char *(*)(void **)) (*((char ***) obj))[0x3C / 4])(obj);
       if (r != 0)
       {
         *((int *) (r + 0x1E4)) = zero;
@@ -1098,7 +1100,7 @@ extern void pathmanCreate(void);
 extern void initGarageOverlay(void);
 extern void fn_801DEC18(void);
 extern void fn_801DF6FC(void);
-extern void fn_801E0710(void);
+extern void constructBoostMan(void);
 extern void loadWeatherSounds(void *, int);
 extern void initTrackCollisionGroup(void);
 extern void initCollisionSystem(void);
@@ -1186,7 +1188,7 @@ void fn_80178DD4(int arg0)
   activateStatManager();
   fn_801DEC18();
   PumpSystemTasks();
-  fn_801E0710();
+  constructBoostMan();
   invokeArenaMasterVirtualF4();
   finalizeStaticObjectSystem();
   registeredElements = (void **) operatorNewArray(0x800, table + 0x230);

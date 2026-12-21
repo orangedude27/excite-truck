@@ -233,7 +233,7 @@ typedef struct BoostDrawColors {
 /* BoostMan (boostMan, allocated 0xB78 bytes under the name "BoostMan"):
  * subdivides every boost area into a grid of cells and redraws the grids into
  * two draw lists, the area outlines (bstrlines.tex) and the arrows on them
- * (bstrarrows.tex).  fn_801E0710 builds it, fn_801E1710 updates the colours. */
+ * (bstrarrows.tex).  constructBoostMan builds it, fn_801E1710 updates the colours. */
 typedef struct BoostMan_801E0710 {
     void *vtable;                  /* +0x00 */
     void *lineList;                /* +0x04 draw list of the outlines */
@@ -286,7 +286,7 @@ extern f32 lbl_80562C80, lbl_80562C84, lbl_80562C88, lbl_80562C90, lbl_80562C94;
 #pragma scheduling invalid_target
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801E0710(void) {
+void constructBoostMan(void) {
     static char sBoostMan[] = "BoostMan";
     static char sBstrLines[] = "bstrlines.tex";
     static char sBstrArrows[] = "bstrarrows.tex";
