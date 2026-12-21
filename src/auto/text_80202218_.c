@@ -287,7 +287,7 @@ void fn_80202718(int arg0) {
     extern int getCurrentPlayerIndex(void);
     extern void getPlayerConfigLong(int);
     extern void *getCarRecord(void);
-    extern void fn_801DCEF0(void);
+    extern void noopStub801DCEF0(void);
     extern int modPoolGetLoadedModelId(int);
     extern void MRModel_SubmitInstanceWithMask(int, int);
     int i, center, result, count, base, dir;
@@ -300,7 +300,7 @@ void fn_80202718(int arg0) {
         int v;
         getPlayerConfigLong(-1);
         v = *(short *)(*(int *)((char *)getCarRecord() + 8) + 0x30);
-        if (v >= 0) fn_801DCEF0();
+        if (v >= 0) noopStub801DCEF0();
         return;
     }
     if (gModpoolEntryCount == 0) {

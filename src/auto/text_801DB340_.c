@@ -708,7 +708,7 @@ extern float terrainWeightsAlt[];
 }
 
 /* Empty stub / no-op placeholder. */
-void fn_801DCEF0(void) {
+void noopStub801DCEF0(void) {
 
 }
 
