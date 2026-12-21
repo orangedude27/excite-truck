@@ -206,7 +206,7 @@ void copyDescriptor(void *object, void *descriptor) {
 }
 
 /* No-op stub. */
-void fn_801EAF60(void) {
+void noopStub801EAF60(void) {
 
 }
 
