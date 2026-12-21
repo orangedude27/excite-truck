@@ -178,7 +178,7 @@ void *gxCanvasLoad(s32 path) {
     return canvas;
 }
 #pragma scheduling on
-void fn_802C2FC4(void) {
+void releaseResourceHandleRef(void) {
     /* Drop one reference on a resource handle: tail-call the shared
        resource-manager release (releaseResource), leaving the handle in r3. */
     ((void (*)(void))releaseResource)();

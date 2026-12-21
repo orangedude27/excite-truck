@@ -2771,14 +2771,14 @@ typedef struct CanvasHandleObj {
     return stampGetFrameCount(((CanvasHandleObj *)obj)->canvas);
 }
 
-  void fn_802C2FC4(int);
+  void releaseResourceHandleRef(int);
   s32 fn_80128668(void *);
 extern "C" void gxCanvasAlphaBlitWhole(void *, s32, s32);
 void stampGetOffsets(int, int *, int *);
 int stampGetWidth(int);
 int stampGetHeight(int);
 extern "C" char lbl_8033D504[];
-extern "C" s32 fn_802C2FC4(s32);
+extern "C" s32 releaseResourceHandleRef(s32);
 /* Deleting destructor for a CanvasImage (makeImageFromPath's .cvs objects):
  * reinstall the class vtable lbl_8033D504, release the loaded canvas handle
  * at +4 via releaseResource, and free the object when deleteFlag is positive. */
@@ -2787,7 +2787,7 @@ extern "C" void *destroyCanvasImage(void *object, s32 deleteFlag) {
     if (object != 0) {
         canvasHandle = *(s32 *)((char *)object + 4);
         *(char **)object = lbl_8033D504;
-        if (canvasHandle != 0) fn_802C2FC4(canvasHandle);
+        if (canvasHandle != 0) releaseResourceHandleRef(canvasHandle);
         if (deleteFlag > 0) ((s32 (*)(void *))fn_80128668)(object);
     }
     return object;
