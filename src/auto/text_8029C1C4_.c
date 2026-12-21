@@ -1948,7 +1948,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 /* Empty nw4r::ef::Effect virtual hook reached through the wrapper thunk; no-op in this build. */ void noopEffectVirtualHook(void) {
 }
 
-/* Empty nw4r::ef::Effect virtual hook; reached through the fn_8029EF44 wrapper
+/* Empty nw4r::ef::Effect virtual hook; reached through the noopEffectVirtualThunk1C wrapper
  * and left as a no-op in this build. */
 /* Empty nw4r::ef::Effect virtual hook at vtable slot 0x80349780+0x1C; no-op in this build. */ void noopEffectVirtualHook1C(void) {
 }
@@ -1972,7 +1972,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 }
 /* Thunk in the nw4r::ef::Effect vtable (slot lbl_80349780+0x1C): forwards to the
  * empty virtual hook noopEffectVirtualHook1C, a no-op in this build. */
-void fn_8029EF44(void) {
+void noopEffectVirtualThunk1C(void) {
     noopEffectVirtualHook1C();
 }
 #pragma dont_inline reset
