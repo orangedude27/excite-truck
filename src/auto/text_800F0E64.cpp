@@ -665,7 +665,7 @@ extern "C" s32 soundArchiveReadGroupItemInfo(void *archive);
 
 
 M2C_UNK ReadFileInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8FileInfo(s32);
-extern "C" s32 fn_800F2834(void *archive);
+extern "C" s32 soundArchiveReadFileInfo(void *archive);
 
 
 M2C_UNK ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos(s32);
@@ -1278,7 +1278,7 @@ extern "C" s32 detail_GetFileWaveDataAddress__Q36nw4hbm3snd18SoundArchivePlayerC
     typedef s32 (*ReadFileInfoFn)(void *, u32, void *);
     typedef s32 (*ReadFilePosFn)(void *, u32, u32, void *);
     typedef s32 (*ReadGroupItemInfoFn)(void *, u32, u32, void *);
-    if (((ReadFileInfoFn)fn_800F2834)(*(void **)(obj + 0x10), fileId, fileInfo) == 0)
+    if (((ReadFileInfoFn)soundArchiveReadFileInfo)(*(void **)(obj + 0x10), fileId, fileInfo) == 0)
         return 0;
 
     u32 groupBase;

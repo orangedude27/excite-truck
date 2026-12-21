@@ -498,7 +498,7 @@ extern "C" s32 soundArchiveReadGroupInfo(void *archive, u32 groupIndex, void *gr
 M2C_UNK ReadGroupItemInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive13GroupItemInfo(s32);
 
 M2C_UNK ReadFileInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive8FileInfo(s32);
-extern "C" s32 fn_800F2834(void *archive);
+extern "C" s32 soundArchiveReadFileInfo(void *archive);
 
 
 M2C_UNK ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos(s32);
@@ -1124,7 +1124,7 @@ extern "C" void *LoadFile__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm
     /* Load a sound archive file into memory allocated via the provided allocator. */
     if (alloc == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324E40, 0x12B, lbl_80324E5C);
-    if (((ReadFileInfoFn)fn_800F2834)(*(void **)((u8 *)self + 0x18), fileId, fileInfo) == 0)
+    if (((ReadFileInfoFn)soundArchiveReadFileInfo)(*(void **)((u8 *)self + 0x18), fileId, fileInfo) == 0)
         return 0;
 
     long fileSize = fileInfo[0];
