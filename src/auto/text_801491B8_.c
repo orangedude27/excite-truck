@@ -4295,7 +4295,7 @@ void fn_801533E8(void *arg0, f32 *arg1) {
 /* Initialises a GX light struct built on the caller's stack.  This build links an
  * empty routine: the light index the caller stores at offset 0 is never used, so
  * the light's remaining fields are taken straight from the caller's scratch buffer. */
-void noopGXLightInit(s32 *light) {
+/* Empty stub for the stack GX light-struct init before GXInitLightAttnA; does nothing in this build. */ void noopGXLightInit(s32 *lightStruct) {
 
 }
 
