@@ -1582,7 +1582,7 @@ void fn_801F3E64(void) {
     *(unsigned int *)(record + 0x2C) = 1 << (*(unsigned int *)(record + 0x2C) - 1);
 }
 /* No-op stub. */
-void fn_801F3EA0(void) {
+void noopCameraStub(void) {
 
 }
 
