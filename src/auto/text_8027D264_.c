@@ -721,7 +721,7 @@ int getCurrentPlayerCareerScore(void) {
 /* Empty stub: callers pass (arg0, object, value) — amasterForwardAndScaleTuning does so right
    after scaling the object's float at +0x50 — but all arguments are ignored
    and nothing is done; compiles to a bare 'blr'. */
-void noopForwardAndScaleTuning(int arg0, void *arg1, float arg2) {
+/* Empty tuning hook called after scaling in amasterForwardAndScaleTuning; ignores all arguments. */ void noopForwardAndScaleTuning(int arg0, void *arg1, float arg2) {
 }
 
 extern void *createRecordCollection(int);
