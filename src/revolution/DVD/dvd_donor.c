@@ -2023,4 +2023,4 @@ BOOL __DVDStopMotorAsync(DVDCommandBlock* block, DVDCommandCallback callback) {
     return TRUE;
 }
 
-void __DVDRestartMotor(void) {}
+/* DVD motor-restart stub: an empty hook called from the VI retrace handler; this build performs no restart. */ void __DVDRestartMotor(void) {}
