@@ -97,7 +97,7 @@ void fn_80265D88(void) {}
 
 /* No-op subsystem-shutdown stub: called from WorldEndCommon (endWorldCommon)
  * among the race-subsystem teardown hooks; this build leaves it empty. */
-void fn_80265D90(void) {}
+void worldEndEmptyTeardownHook(void) {}
 
 /* No-op stub in the MP-client/subsystem hook cluster; unreferenced in this build. */
 void noopStub80265D94(void) {}

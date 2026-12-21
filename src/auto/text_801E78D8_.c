@@ -226,7 +226,7 @@ void beginRaceScene(long sceneData) {
     extern void stopPhysicsModule(void);
     extern void shutdownGameSubsystems(void);
     extern void shutdownAiCarInfo(void);
-    extern void fn_80265D90(void);
+    extern void worldEndEmptyTeardownHook(void);
     extern void destroyClothSystems(void);
     extern void releaseCourseModel(void);
     extern void shutdownStaticGobSubsystem(void);
@@ -281,7 +281,7 @@ void beginRaceScene(long sceneData) {
     updateProgressMessage(&MSG_EFX_END, PROGRESS_STEP);
     shutdownGameSubsystems();
     shutdownAiCarInfo();
-    fn_80265D90();
+    worldEndEmptyTeardownHook();
     destroyClothSystems();
     releaseCourseModel();
     shutdownStaticGobSubsystem();
