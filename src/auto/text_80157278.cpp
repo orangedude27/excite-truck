@@ -3498,7 +3498,7 @@ extern "C" void flushRoundedBonusAccumulator(Unk801577F0* tracker) {
 
 /* Bonus-tracker type getter: returns category index 13 (0xD), the "Stunt:RING"
  * entry a tracker's GetType() uses to index the bonus-category name tables. */
-extern "C" s32 ringTrackerGetType(void) { return 0xD; }
+/* Ring tracker's virtual GetType(): bonus category index 13, the sBonusCategoryNames entry holding "ring". */ extern "C" s32 ringTrackerGetType(void) { return 0xD; }
 
 #pragma cplusplus on
 /* Updates the attached adaptor at +0x248 with the object's progress/type; marks it complete when current >= limit. */ extern "C" void updateBonusTrackerDisplay(void *tracker) {
