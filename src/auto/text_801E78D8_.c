@@ -407,7 +407,7 @@ extern void startupGameSubsystems(void);
 extern void fn_801EA400(void);
 extern void EventRunScript(void *);
 extern void updateStageDistanceAnims(void);
-extern void fn_801F4DC4(void);
+extern void simulateClothSystems(void);
 extern void refreshModPoolAroundRequestedPos(void);
 extern void fn_80134994(void);
 extern void fn_8000D7FC(void);
@@ -486,7 +486,7 @@ void updateFrameData(void) {
     EventRunScript((char *)obj + 0x1ee4);
     updateWind();
     updateStageDistanceAnims();
-    fn_801F4DC4();
+    simulateClothSystems();
     for (i = 0; i < lbl_8055EB34; i++) {
         void *v = ((void **)lbl_8055EB3C)[i];
         ((void (*)(void *))(*(void ***)v)[3])(v);

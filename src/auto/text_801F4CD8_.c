@@ -116,7 +116,7 @@ void initClothSystems(void) {
 }
 
 /* Run one wind/simulation pass (simulateFabricGroup) over the global cloth group held in gFabricGroup. */
-void fn_801F4DC4(void) {
+void simulateClothSystems(void) {
     simulateFabricGroup(gFabricGroup);
 }
 
@@ -949,8 +949,8 @@ extern float lbl_80562FD8;
 #pragma scheduling invalid_target
 void fn_801F64E4(void *arg0, float *arg1, float arg2)
 {
-  float spC;
   float sp10;
+  float spC;
   float f10;
   float sp8;
   float f0;
