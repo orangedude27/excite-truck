@@ -1786,7 +1786,7 @@ extern "C" s32 getCursorIconState(void *widgetObject) {
 #pragma dont_inline reset
 /* Reports a default value of 0 for the cursor-icon widget code: takes no
  * input and has no side effects. */
-extern "C" s32 fn_8021AB88(void) { return 0; }
+extern "C" s32 cursorIconWidgetZeroQuery(void) { return 0; }
 
 #pragma push
 #pragma scheduling 603
@@ -3865,12 +3865,11 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
         var_r5 = temp_r4_2;
       }
       temp_r4_3 = *((s32 **) (((u8 *) arg0) + 0x248));
-      temp_r4_4 = temp_r4_3[1];
-      temp_r4_4 += temp_r4_3[2];
-      if (var_r5 >= temp_r4_4)
+      temp_r4_2 = temp_r4_3[1] + temp_r4_3[2];
+      if (var_r5 >= temp_r4_2)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = 1;
-        var_r5 = temp_r4_4 - 1;
+        var_r5 = temp_r4_2 - 1;
       }
     }
     if ((var_r5 >= 0) && (var_r5 < (*((s32 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x244)))) + 8)))))
