@@ -861,7 +861,7 @@ done:
 
 /* ActionSequence base-class virtual at vtable slot +0x2C (ActionSequenceVtable):
  * a stub that always reports 0, like its neighbour actionSequenceZeroResultStub at +0x30. */
-int actionSequenceZeroReportStub(void) {
+/* ActionSequence virtual at vtable slot +0x30: base-class stub that always reports 0. */ int actionSequenceZeroReportStub(void) {
     return 0;
 }
 
