@@ -3293,7 +3293,7 @@ void fn_80164D5C(void) {
 }
 
 /* Empty stub. */
-void fn_80164D60(void) {
+void levelSelectMenuNoopSlot0x18(void) {
 
 }
 
