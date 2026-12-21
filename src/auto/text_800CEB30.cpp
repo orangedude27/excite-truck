@@ -3463,7 +3463,7 @@ extern "C" void fn_800CF28C(void) {
  * vtables (e.g. lbl_8031E700 at +0x28, lbl_8031E780 and lbl_8031E7E8 at +0x8),
  * grouped with the other empty stubs homeButtonEmptyMethod2/homeButtonEventHandlerEmptySlot38/homeButtonEmptyStub/
  * fn_800CF28C.  Calling it does nothing. */
-extern "C" void homeButtonEmptyMethod3(void) {
+/* Empty no-op method slot shared by several homebutton vtables (+0x28/+0x8); calling it does nothing. */ extern "C" void homeButtonEmptyMethod3(void) {
 
 }
 
