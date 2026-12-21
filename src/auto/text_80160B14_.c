@@ -68,5 +68,5 @@ float alwaysReturnsFiveF32Stub(void) {
 }
 
 /* Empty stub. */
-void fn_80160C28(void) {
+void emptyNoopStub(void) {
 }
