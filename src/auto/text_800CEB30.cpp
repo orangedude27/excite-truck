@@ -3859,7 +3859,7 @@ extern "C" s32 update__Q310homebutton3gui9ComponentFiffUlUlUlPv(void *self, int 
 }
 #pragma pop
 /* Return the homebutton GUI component's "trigger target" flag (mbTriggerTarger
- * at offset 0x24): whether the pak is currently pressing on this component. */
+ * at offset 0x24): whether this component accepts trigger (press) input. */
 extern "C" u8 isComponentTriggerTarget(void *component) {
     return *((u8 *)((u8 *)component + 0x24));
 }
