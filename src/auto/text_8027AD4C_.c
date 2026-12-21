@@ -79,8 +79,14 @@ extern char gEventPathGroups[];
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
-#pragma scheduling invalid_target
-    extern char lbl_80347A50[];
+#pragma scheduling 603
+#pragma pool_data on
+    static char s0[] = "event_goal";
+    static char s1[] = "contest_name";
+    static char s2[] = "..................................................................";
+    static char s3[] = "..........";
+    static char s4[] = "..........................................";
+    static char s5[] = "............";
     class First {
     public:
         virtual char *m0();
@@ -113,15 +119,14 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
         virtual void m20();
         virtual long m21(long);
     };
-    char *base = lbl_80347A50;
     char *name;
     int found, i;
     void *res;
 
     *(void **)(a0 + 8) = arg1;
     *(unsigned char *)(a0 + 4) = 1;
-    if (stricmp(((First *)arg1)->m0(), &lbl_80347A50[0]) == 0) {
-        name = ((First *)arg1)->m3(base + 0xC);
+    if (stricmp(((First *)arg1)->m0(), s0) == 0) {
+        name = ((First *)arg1)->m3(s1);
         *(long *)(a0 + 0x30) = getContestContextValue();
         found = 0;
         for (i = 0; i < getContestSlotCount(); i++) {
@@ -129,25 +134,25 @@ extern "C" unsigned char fn_8027AD4C(char *a0, void *arg1) {
             if ((*(Second **)(p + 0x20))->m1(&lbl_8055C758) != 0) {
                 if (stricmp((*(Second **)(p + 0x20))->m3(&lbl_8055C758), name) == 0) {
                     if (found != 0) {
-                        Abend_Log(base + 0x1C, name);
+                        Abend_Log(s2, name);
                     } else {
                         long id, r, key;
                         key = *(long *)p;
                         found = 1;
                         *(long *)(a0 + 0xC) = key;
-                        id = getDifficultyProperty(base + 0x60, *(long *)(a0 + 0x30), key);
+                        id = getDifficultyProperty(s3, *(long *)(a0 + 0x30), key);
                         r = (*(Second **)(p + 0x20))->m21(id);
                         if ((((unsigned long)(-r | r)) >> 31) != 0) {
                             fn_8001D8B4(a0 + 0x14, (*(Second **)(p + 0x20))->m21(id));
                         } else {
-                            Abend_Log(base + 0x6C, name, id);
+                            Abend_Log(s4, name, id);
                         }
                     }
                 }
             }
         }
         if (found == 0) {
-            ((void (*)(char *, ...))Abend_Panic)(base + 0x98, name);
+            ((void (*)(char *, ...))Abend_Panic)(s5, name);
             return 0;
         }
         *(long *)(a0 + 0x2C) = getContestGrade((long)name);
@@ -875,7 +880,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
     };
     char *a0 = (char *)arg0;
     register long k;
-    long temp;
+    unsigned long temp;
     k = 0;
     do {
         Group *group = (Group *)getPlayerGroupSlot((void *)k);
@@ -1219,7 +1224,7 @@ extern "C" void registerEventPathFile(void *arg0, long arg1, void *arg2) {
     char *record;
     void *outerItem;
     void *innerItem;
-    unsigned int outerIndex;
+    int outerIndex;
     int innerIndex;
 
     outerList = getValueFile(arg2);
@@ -1227,7 +1232,7 @@ extern "C" void registerEventPathFile(void *arg0, long arg1, void *arg2) {
         return;
 
     {
-        int outerCount = ctx->outerCount++;
+        unsigned int outerCount = ctx->outerCount++;
         ctx->outerArray[outerCount] = outerList;
     }
     outerIndex = 0;
