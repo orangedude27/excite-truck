@@ -585,7 +585,7 @@ void* destroyCollisionSoundManager(void* obj, s32 deleteFlag) {
     return obj;
 }
 #pragma scheduling reset
-void resetCollisionSoundRecord(void* collisionManager) {
+/* Reset this collision manager's sound history by clearing its 16 recent-collision records. */ void resetCollisionSoundRecord(void* collisionManager) {
     /* Reset this manager's collision-sound history by clearing its 16 recent-collision records. */
     resetCollisionSoundHistory(collisionManager);
 }
@@ -630,10 +630,10 @@ extern "C" void fn_801B3E24(void *arg0, void *arg1, void *arg2, s32 arg3, s32 ar
         virtual s32 getMode();
     };
     s32 first = *(s32 *)((u8 *)arg2 + 0x20);
-    s32 packed;
+    u32 packed;
+    void *selected;
     void *row;
     s32 selectedKey;
-    void *selected;
     void *item;
     Item *object;
     f32 z;
