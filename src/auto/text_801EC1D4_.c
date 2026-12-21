@@ -1663,7 +1663,7 @@ long __dt__HeapVehicleRenderObject(long self, long shouldDelete) {
     refreshVehicleEffectState(renderState, (long)vehicle);
 }
 
-unsigned int alwaysTrueVehicleQuery(void) {
+/* Constant-true vehicle-render predicate: always returns 1 so callers take the enabled path; no direct C callers, reached only through a registered callback/vtable slot. */ unsigned int alwaysTrueVehicleQuery(void) {
 #define ALWAYS_TRUE 1
     /* Constant predicate: always reports true so callers take the enabled path. */
     unsigned int enabled = ALWAYS_TRUE;
