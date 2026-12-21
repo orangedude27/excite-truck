@@ -6535,9 +6535,10 @@ extern "C" s32 freeObjectIfCountPositive(s32 ptr, s32 count) {
     return ptr;
 }
 
-/* Returns the object's collision radius, the float stored at +0x24. */
-extern "C" f32 getShapeRadius(void *object) {
-    return ((f32 *)object)[0x24 / 4];
+/* Return the shape's own sphere radius (the float at +0x24), used as the ray-cast
+   test sphere and passed to drawSphereAt for beam spheres. */
+extern "C" f32 getShapeRadius(void *shape) {
+    return *(f32 *)((u8 *)shape + 0x24);
 }
 
 /* Set the group container's active index (+0x180) to -1, meaning no selection. */ extern "C" void clearGroupActiveIndex(void* container) {
