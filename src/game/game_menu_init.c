@@ -58,7 +58,7 @@ extern void shutdownMusicManager(void);
 extern void initSoundSystem(void);
 
 extern void shutdownUiCompletely(void);
-extern void fn_80211F44(void);
+extern void initUiSubsystemMode1(void);
 extern void TrackMusic_initBuffer(void);
 
 extern void fn_802789A8(void);
@@ -340,7 +340,7 @@ extern int fn_80028F94(char*, const char*, int);
     fn_8020CA30();
     PumpSystemTasks();
     fn_800218F4();
-    fn_80211F44();
+    initUiSubsystemMode1();
     fn_802E986C((void*)startMemoryUiFlow);
     fn_802E9870((void*)startTimedAction);
     fn_802E9874((void*)fn_8023F0E8);

@@ -91,7 +91,7 @@ extern const char mirrorModeKey[];
     freeVehicleIds(context, context + 0x3F8);
     drawBlackScreenContext();
     submitEventScreenRect();
-    fn_80211F44();
+    initUiSubsystemMode1();
     if (isDirectToTrackOptionSet() == 0) {
         initPlayerGroupEventEntries();
     }

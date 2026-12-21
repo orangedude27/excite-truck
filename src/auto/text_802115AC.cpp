@@ -629,9 +629,9 @@ extern "C" float lbl_80563440;
 extern "C" float lbl_80563444;
 extern "C" double lbl_80563448;
 /* Bootstraps the UI subsystem (initUiSubsystem) in mode 1 during game-menu init. */
-extern "C" void fn_80211F44(void) { initUiSubsystem(1); }
+extern "C" void initUiSubsystemMode1(void) { initUiSubsystem(1); }
 
-/* Shuts the UI subsystem down for good: the counterpart of the fn_80211F44
+/* Shuts the UI subsystem down for good: the counterpart of the initUiSubsystemMode1
  * bootstrap. The non-zero argument takes shutdownUISubsystem's full-release path,
  * which also frees the two menu-arrow art sets and the 3x4 table of loaded
  * fonts (a zero argument there only drops two entries of that table). */
