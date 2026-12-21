@@ -205,7 +205,7 @@ extern "C" void addDropModelToTreeClass(int unused, void *arg1) {
 void releaseNoOpFinalizerThunk(int userData) { fn_802C1F80(userData - 4); }
 
 /* Release-callback wrapper: forward to the no-op finalizer noOpFinalizer1F84 with the pointer backed up to its enclosing allocation header (userData - 4). */
-void noOpFinalizerThunk205C(int userData) { noOpFinalizer1F84(userData - 4); }
+/* Release-callback thunk: pass the pointer backed up to its 4-byte allocation header (userData - 4) to the no-op finalizer noOpFinalizer1F84. */ void noOpFinalizerThunk205C(int userData) { noOpFinalizer1F84(userData - 4); }
 
 /* Release-callback wrapper: forward to the no-op finalizer noOpFinalizer1F88 with the pointer backed up to its enclosing allocation header (userData - 4). */
 /* Release-callback thunk: pass the pointer backed up to its 4-byte allocation header (userData - 4) to the no-op finalizer. */ void noOpFinalizerThunk2064(int userPointer) { noOpFinalizer1F88(userPointer - 4); }
