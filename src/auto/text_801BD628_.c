@@ -65,9 +65,9 @@ void initializeVehiclePools(int vehicleCount) {
     vehiclePoolsReady = 1;
 }
 #pragma pop
-/* Empty constructor callback for ccList (0x190-byte wheel record) pool elements. */
+/* Per-element constructor callback of the ccList pool (0x190-byte wheel/collision
+ * records): constructNewArray calls it for each element and it does nothing. */
 void ccListElementCtor(void) {
-
 }
 
 /* Empty constructor callback for csList (0x1F0-byte orientation record) pool elements. */
