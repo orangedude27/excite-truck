@@ -17,7 +17,7 @@ extern f32 lbl_8056124C;
 extern void pollControllerSnapshots(void);
 void RjoyInit(void);
 void addBgCallback(void *, void *);
-void fn_80129458(void);
+void initPadConfigDefaults(void);
 void rjoyInitFieldOffsets(void *);
 void removeBgCallback(void *);
 void RjoyShutdown(void);
@@ -41,7 +41,7 @@ extern void *gActiveController;
 }
 #pragma push
 #pragma scheduling 603
-void fn_80129458(void) {
+void initPadConfigDefaults(void) {
     u16 *temp;
     gPadConfig[0] = 1;
     gPadConfig[2] = 0;
@@ -203,7 +203,7 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
 /* Initialize controller input: RjoyInit, register the per-frame JoyUpdate bg callback, load default pad state, set the analog-input-enabled flag, and fill the pad field-offset table. */ void initPadSystem(void) {
     RjoyInit();
     addBgCallback(pollControllerSnapshots, lbl_8032A5B0);
-    fn_80129458();
+    initPadConfigDefaults();
     lbl_8055DFD0 = 1;
     memset(gPadFieldOffsets, -1, 0x38);
     rjoyInitFieldOffsets(gPadFieldOffsets);
