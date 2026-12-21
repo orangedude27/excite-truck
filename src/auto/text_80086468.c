@@ -126,7 +126,7 @@ extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
 extern char lbl_80316EE0[];
-extern char lbl_80315EBC[];
+extern char btmRoleSwitchEventStr[];
 extern char lbl_80315F80[];
 extern s32 btsnd_hcic_auth_request_800858B0(u16);
 extern void btm_sec_collision_timeout(void);
@@ -8525,7 +8525,7 @@ void btm_acl_role_changed(u8 status, u8 *bd_addr, u8 role) {
 
     trace_level = btmControlBlock[0x27C0];
     if (trace_level >= 4)
-        bteLogMsg2(0xD0003, lbl_80315EBC, buffer[1], buffer[0]);
+        bteLogMsg2(0xD0003, btmRoleSwitchEventStr, buffer[1], buffer[0]);
 }
 
 /* Handle BTM ACL timer expiry: for event 4, invoke and clear the pending

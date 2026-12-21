@@ -126,7 +126,7 @@ extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
 extern char lbl_80316EE0[];
-extern char lbl_80315EBC[];
+extern char btmRoleSwitchEventStr[];
 extern char lbl_80315F80[];
 extern s32 btsnd_hcic_auth_request_800858B0(u16);
 extern void btm_sec_collision_timeout(void);
