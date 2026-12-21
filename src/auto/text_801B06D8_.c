@@ -428,7 +428,7 @@ s32 fn_801B0DE0(void *obj) {
 }
 
 /* Address helper: returns the pointer advanced by 4 bytes (the field at +0x4). */
-s32 fn_801B0DE8(s32 ptr) { return ptr + 4; }
+s32 ptrPlus4(s32 ptr) { return ptr + 4; }
 
 #pragma cplusplus on
 extern "C" s32 isDeitySlotPcarRecord(s32 slotIndex) {
