@@ -740,7 +740,7 @@ void fn_802CB3F4(void) {
 #undef releaseTexture
 }
 
-void fn_802CB3F8(void) {
+void textureNoopCallback(void) {
     /* Empty no-op callback used throughout the texture module (invoked with two arguments
      * via casts); it intentionally does nothing. */
 }
@@ -1230,7 +1230,7 @@ void fn_802CB82C(int arg0) {
             }
         } while (merged != 0);
         *(int *)(temp_r30 + 0x44) = 0;
-        ((void (*)(void *, void *))fn_802CB3F8)(temp_r30 + 4, &lbl_8034B9F4);
+        ((void (*)(void *, void *))textureNoopCallback)(temp_r30 + 4, &lbl_8034B9F4);
     } else if (temp_r0 == 1) {
         temp_r30 = *(char **)temp_r29;
         while (temp_r30 != 0) {
@@ -1345,7 +1345,7 @@ void evictTextureNodes(void *managerPtr, int arg1) {
 inspect:
     if (*(int *)(node + 8) > priorityLimit)
         goto advance;
-    ((void (*)(int, const char *))fn_802CB3F8)(*(int *)node, lbl_8034BA28);
+    ((void (*)(int, const char *))textureNoopCallback)(*(int *)node, lbl_8034BA28);
     ((void (*)(int))fn_802CB3F4)(*(int *)(node + 4));
     *(int *)(node + 4) = zero;
     texMoveNode(manager + 4, manager + 3, node);
@@ -1358,7 +1358,7 @@ inspect:
             startStreamTransfer(*(void **)childResource, *(int *)(childResource + 8),
                         *(int *)((char *)gTextureSlotTable +
                             *(int *)(childResource + 4) * 0x4C + 0x3C), 0);
-            ((void (*)(void *, const char *))fn_802CB3F8)(
+            ((void (*)(void *, const char *))textureNoopCallback)(
                 (void *)((char *)gTextureSlotTable + *(int *)(childResource + 4) * 0x4C + 4),
                 &lbl_8055D088);
         }
@@ -1529,7 +1529,7 @@ void startTextureRequestRead(void *mgr, void *request) {
     extern char lbl_8055D088;
     *(int *)((char *)request + 0x10) = -1;
     ((void (*)(int, int, int, int))startStreamTransfer)(*(int *)((char *)request + 0), *(int *)((char *)request + 8), *(int *)((char *)gTextureSlotTable + *(int *)((char *)request + 4) * 0x4C + 0x3C), 0);
-    ((void (*)(void *, void *))fn_802CB3F8)((char *)gTextureSlotTable + *(int *)((char *)request + 4) * 0x4C + 4, &lbl_8055D088);
+    ((void (*)(void *, void *))textureNoopCallback)((char *)gTextureSlotTable + *(int *)((char *)request + 4) * 0x4C + 4, &lbl_8055D088);
 }
 
 extern char texMsgLoadFail[];
@@ -1633,7 +1633,7 @@ char *__repair_phase_joined;
     while (merged != 0);
     *((int *) (table + 0x44)) = 0;
     result = 1;
-    ((void (*)(void *, void *)) fn_802CB3F8)(table + 4, &lbl_8034BA98);
+    ((void (*)(void *, void *)) textureNoopCallback)(table + 4, &lbl_8034BA98);
   }
   return result;
 }
@@ -1750,7 +1750,7 @@ outer:
                 request[0] = nullValue;
                 request[2] = nullValue;
                 TexRequestMoveToFront((int **)(manager + 4), (int)manager, request);
-                ((void (*)(void *, const char *))fn_802CB3F8)(
+                ((void (*)(void *, const char *))textureNoopCallback)(
                     (void *)(entry + 4), &lbl_8055D090);
                 *(int *)(manager + 0x18) += *(int *)(entry + 0x3C);
                 entry = request[1];
@@ -2081,7 +2081,7 @@ void fn_802CC770(void)
             }
             *((int *) (entry2 + 0x44)) = 0;
             flag = 1;
-            ((void (*)(void *, void *)) fn_802CB3F8)(entry2 + 4, &lbl_8034BA98);
+            ((void (*)(void *, void *)) textureNoopCallback)(entry2 + 4, &lbl_8034BA98);
           }
         }
         if (flag != 0)
