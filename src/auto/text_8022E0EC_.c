@@ -128,7 +128,7 @@ void *loadLayout(const char *name) {
 /* Release one reference to a resource handle: the handle arrives in r3 and is
  * forwarded unchanged to releaseResource, which drops the reference without a
  * release callback. */
-void fn_8022E4BC(void) {
+void releaseOneResourceRef(void) {
     releaseResource();
 }
 

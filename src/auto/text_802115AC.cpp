@@ -207,7 +207,7 @@ extern "C" void destroyWidgetBase(void *, unsigned int);
 
 extern "C" void markChildWidgetDirty(void);
 extern "C" s32 getWidgetControlValue(s32, s32);
-extern "C" void fn_8022E4BC(s32);
+extern "C" void releaseOneResourceRef(s32);
 extern "C" void unloadLayout(s32);
 extern "C" s32 isDollarTagged(u8 *);
 #pragma small_data on
@@ -768,7 +768,7 @@ extern s32 (*sUiFlowResultCallback)(s32 *);
     return value;
 }
 
-extern "C" void fn_8022E4BC(s32);
+extern "C" void releaseOneResourceRef(s32);
 extern "C" void unloadLayout(s32);
 extern "C" s32 isDollarTagged(u8 *);
 extern "C" char hashNameFormat[4];
@@ -800,7 +800,7 @@ extern "C" int stricmp(const char *, const char *);
 // Default no-op callback used by the layout builder when a node has no handler: returns 0.
 /* Default no-op callback used by the layout builder when a node has no handler: returns 0. */ extern "C" s32 defaultNoOpHandler(void) { return 0; }
 
-#define releaseHandle  fn_8022E4BC
+#define releaseHandle  releaseOneResourceRef
 #define destroyLayout  unloadLayout
 
 #pragma dont_inline on
