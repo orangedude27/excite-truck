@@ -4798,7 +4798,7 @@ s32 alwaysZeroStatusStub(void) { return 0; }
 
 /* Empty default handler: one of a run of do-nothing callbacks this unit hands out
  * where a handler pointer must not be NULL (see alwaysTrueStub / alwaysZeroStatusStub next to it). */
-void noOpHandler(void) {
+/* Empty default handler stub where this unit requires a non-NULL handler pointer (sibling of alwaysTrueStub/alwaysZeroStatusStub). */ void noOpHandler(void) {
 
 }
 
