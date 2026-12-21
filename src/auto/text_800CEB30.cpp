@@ -3674,7 +3674,7 @@ extern "C" void Manager_onEvent(void *manager) {
     *(s8 *)(base + index + 4) = value;
 }
 
-extern "C" void fn_800CF968(void) {
+extern "C" void homeButtonEventHandlerEmptySlot2C(void) {
     /* No-op virtual method (slot +0x2C / vf9) of the homebutton::gui
      * PaneComponent-derived class whose vtable is lbl_8031E780: an empty
      * override that does nothing. */
@@ -3682,7 +3682,7 @@ extern "C" void fn_800CF968(void) {
 
 /* No-op virtual stub: an empty method slot in the homebutton GUI component
  * vtable lbl_8031E780 (+0x30), next to the other empty stubs getGuiObjectIndex/
- * setPaneByteProperty/fn_800CF968.  Calling it does nothing. */
+ * setPaneByteProperty/homeButtonEventHandlerEmptySlot2C.  Calling it does nothing. */
 extern "C" void fn_800CF96C(void) {
 
 }
