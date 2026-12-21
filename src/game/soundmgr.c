@@ -287,7 +287,7 @@ void nullMixerDeviceNoopSlot44(void) {
  * on nullMixerDeviceMethodStub): the shipped build kept no body for it.  It sits right after the
  * setter of a sound object's +0x8C flag (setSoundObjectFlag8C) and just before the manager's
  * per-frame pass SoundMgr_refreshSounds, and nothing in the recovered code calls it. */
-void SoundMgr_unusedEmptyStub(void) {
+/* Empty Null Mixer device method: the Null Mixer device answers voice-backend vtable slot +0x40 with this return-only stub, like the SPU layer's empty routine; nothing in this build does anything there. */ void SoundMgr_unusedEmptyStub(void) {
 	return;
 }
 
