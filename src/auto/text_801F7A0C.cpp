@@ -2504,7 +2504,7 @@ void mrModelFlushDisplayEntries(void);
 
 extern "C" void *loadSolbResource(void *);
 extern "C" void queueGroundInfluenceBool(void *, s32, f32, f32);
-extern "C" void fn_80204050(void);
+extern "C" void noopTrackSolBuiltHook(void);
 extern "C" u8 lbl_8033B384[];
 /* Apply the stage's track.sol resource: link each solid entry to the static object with
  * the matching id, release the resource, run the terrain hook, then initialize unbound
@@ -2526,7 +2526,7 @@ extern "C" u8 lbl_8033B384[];
         }
         ((void (*)(void *))(*(void **)((u8 *)solData + 0x14)))(solData);
     }
-    fn_80204050();
+    noopTrackSolBuiltHook();
     for (void *node = staticGobList; node != 0; node = *(void **)((u8 *)node + 0x44)) {
         if (*(s32 *)((u8 *)node + 0x34) == 0)
             queueGroundInfluenceBool((u8 *)node + 0x2C, 0, *(f32 *)((u8 *)node + 0x28), *(f32 *)((u8 *)node + 0x30));
