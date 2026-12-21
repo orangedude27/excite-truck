@@ -9459,8 +9459,8 @@ extern "C" void *__dt__10J2DTextBoxFv(void *self, s32 shouldDelete) {
 }
 
 extern "C" void spinningModelViewSlot10Stub(void) {
-    /* Empty no-op virtual method in the J2DTextBox widget group (next to the
-       vf2-forwarding forwardChildWidgetHook0x10).  Does nothing; compiles to a bare 'blr'. */
+    /* Empty no-op at vtable slot +0x10 of the SpinningModelView vtable (modelViewVtable),
+       between modelViewReload (+0xC) and fn_8022A210 (+0x14); compiles to a bare 'blr'. */
 }
 
 #pragma push
