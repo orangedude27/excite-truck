@@ -4,7 +4,7 @@
 #include <types.h>
 
 extern u8 sPadStateRecords[0x200];
-extern u8 lbl_804223A0[0x20];
+extern u8 sDefaultPadConfigTemplate[0x20];
 void updatePadState(void *arg0, s32 arg1, void *arg2);
 s32 RjoyIsPadConnected(s32);
 
@@ -51,19 +51,19 @@ void initPadConfigDefaults(void) {
     *(u16 *)(gPadConfig + 12) = 0x1B;
     *(u16 *)(gPadConfig + 8) = 0x43;
     *(u16 *)(gPadConfig + 10) = 0x53;
-    lbl_804223A0[0] = 1;
-    lbl_804223A0[2] = 1;
-    lbl_804223A0[1] = 0;
-    *(u16 *)(lbl_804223A0 + 6) = 0xD;
-    *(u16 *)(lbl_804223A0 + 12) = 0x113;
-    *(u16 *)(lbl_804223A0 + 4) = 0x20;
-    *(u16 *)(lbl_804223A0 + 8) = 0x6F;
-    *(u16 *)(lbl_804223A0 + 10) = 0x1B;
-    *(u16 *)(lbl_804223A0 + 0x1C) = 0x121;
-    *(u16 *)(lbl_804223A0 + 0xE) = 0;
-    *(u16 *)(lbl_804223A0 + 0x12) = 0;
-    *(u16 *)(lbl_804223A0 + 0x10) = 0;
-    *(u16 *)(lbl_804223A0 + 0x14) = 0;
+    sDefaultPadConfigTemplate[0] = 1;
+    sDefaultPadConfigTemplate[2] = 1;
+    sDefaultPadConfigTemplate[1] = 0;
+    *(u16 *)(sDefaultPadConfigTemplate + 6) = 0xD;
+    *(u16 *)(sDefaultPadConfigTemplate + 12) = 0x113;
+    *(u16 *)(sDefaultPadConfigTemplate + 4) = 0x20;
+    *(u16 *)(sDefaultPadConfigTemplate + 8) = 0x6F;
+    *(u16 *)(sDefaultPadConfigTemplate + 10) = 0x1B;
+    *(u16 *)(sDefaultPadConfigTemplate + 0x1C) = 0x121;
+    *(u16 *)(sDefaultPadConfigTemplate + 0xE) = 0;
+    *(u16 *)(sDefaultPadConfigTemplate + 0x12) = 0;
+    *(u16 *)(sDefaultPadConfigTemplate + 0x10) = 0;
+    *(u16 *)(sDefaultPadConfigTemplate + 0x14) = 0;
 }
 #pragma pop
 void recordInputAction(s32 arg0, s32 arg1);
@@ -316,12 +316,12 @@ void setActiveController(void *controllerIndex) {
     gActiveController = controllerIndex;
 }
 
-/* Initialize the 4 controller state slots (0x80 bytes each) from the default config template at lbl_804223A0. */ void initPadStates(void) {
+/* Initialize the 4 controller state slots (0x80 bytes each) from the default config template at sDefaultPadConfigTemplate. */ void initPadStates(void) {
     /* Initialize 4 controller state entries using the default configuration template. */
     u8 *controllerStates = sPadStateRecords;
     s32 controllerIndex = 0;
     do {
-        updatePadState(controllerStates, controllerIndex, lbl_804223A0);
+        updatePadState(controllerStates, controllerIndex, sDefaultPadConfigTemplate);
         controllerIndex++;
         controllerStates += 0x80;
     } while (controllerIndex < 4);
