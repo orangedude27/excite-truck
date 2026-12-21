@@ -1095,7 +1095,7 @@ skip16:
     gRestartRequestFlags = var16 == 1;
     ((u8 *)&gRestartRequestFlags)[1] = var16 == 2;
 }
-void enterSceneLoop(void) {
+/* Main-loop entry thunk: tail-calls the scene loop, which initializes the subsystems, runs the per-frame update/dispatch cycle and tears down on exit. */ void enterSceneLoop(void) {
 #define RunSceneLoop fn_80009534
     /* Main-loop entry thunk: tail-call the scene loop, which initializes the
        subsystems, runs the per-frame update/dispatch cycle and tears down on exit. */
