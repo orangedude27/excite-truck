@@ -648,7 +648,7 @@ struct TrackerArray {
 };
 
 /* Get the element count stored at +4 in an array holder. */
-extern "C" s32 getTrackerArrayCount(void* arrayHolder) {
+/* Return the number of elements currently held by a TrackerArray (its +4 count field). */ extern "C" s32 getTrackerArrayCount(void* arrayHolder) {
     return ((TrackerArray*)arrayHolder)->count;
 }
 
