@@ -243,7 +243,7 @@ int actionSequenceHasRumble(void *);
 #pragma pop
 /* Forwards to the action-sequence reset-time lookup (called with no sequence,
  * so it just returns the default value) and discards the result. */
-void fn_801D48F4(void) {
+void querySequenceResetTime(void) {
     getRegisteredSequenceResetTime();
 }
 
