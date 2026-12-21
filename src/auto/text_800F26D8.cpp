@@ -680,6 +680,7 @@ M2C_UNK ReadSeqSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw
 }
 
 extern "C" s32 ReadStrmSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive13StrmSoundInfo(void *, u32, void *);
+/* Read the stream sound info for an index through the archive's file reader (pointer at +4). */
 extern "C" s32 soundArchiveReadStrmSoundInfo(void *archive) {
     /* Read stream sound info through this archive's file reader. */
     typedef s32 (*ReadStrmSoundInfoThunk)(s32);
