@@ -1488,7 +1488,7 @@ extern "C" u32 memoryFileStreamIsOpen(void) { return 1; }
 extern "C" s32 archiveStreamStatePredicate28(void) { return 0; }
 
 // Trivial predicate stub in the nw4r::snd interface group; always reports true (1).
-extern "C" u32 fn_800ED008(void) { return 1; }
+extern "C" u32 archiveStreamStatePredicate54(void) { return 1; }
 
 /* MemoryFileStream::IsReady -- slot 0x50 of the nw4r::snd::MemorySoundArchive::
  * MemoryFileStream vtable. A memory-backed stream is ready as soon as OpenStream
