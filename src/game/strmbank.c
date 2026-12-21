@@ -130,7 +130,7 @@ void fn_802E7748(void) {
 }
 
 /* Null manager's query slot (+0x24): no bank, so report 0. */
-s32 nullStrmBankQuery24(void) {
+/* Null stream-bank manager's query slot (+0x28): no value to report, so answer 0. */ s32 nullStrmBankQuery24(void) {
     return 0;
 }
 
