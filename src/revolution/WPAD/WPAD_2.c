@@ -3341,10 +3341,11 @@ extern u8 gWpadSpeakerVolume;
    initialization (the caller's argument registers flow through the tail call). */
 void fn_8005EE78(void) { fn_8006A7D0(); }
 
-/* WPAD-internal WUD library-status getter: tail-calls wudGetStatus so its
-   status byte reaches the caller in r3; input initialization polls this until
-   the library reports ready (status 3). */
-void wudGetStatusThunk(void) { wudGetStatus(); }
+/* Tail-call thunk forwarding to wudGetStatus so the WUD library status byte reaches
+ * the caller in r3; input initialization polls this until the library is ready (status 3). */
+void wudGetStatusThunk(void) {
+    wudGetStatus();
+}
 
 /* Return the cached DPD (pointer) sensitivity (1-5), loaded from System Config.
    Callers add this to 1.0 to scale the maximum cursor error distance. */
