@@ -329,7 +329,7 @@ extern "C" void *acquireRoadRecord(int road) {
 
 #pragma pop
 /* Stub filter callback: callers pass a record via a cast and expect zero to mean "accept"; always accepts. */
-int alwaysAcceptRecordFilter(void) {
+/* Stub record filter callback: always returns 0, so callers treat every record as accepted. */ int alwaysAcceptRecordFilter(void) {
     return 0;
 }
 
