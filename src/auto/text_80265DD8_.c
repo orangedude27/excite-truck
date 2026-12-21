@@ -2518,7 +2518,7 @@ extern int pendingTrackDeltas[];
 }
 
 /* Tail-call alias: forwards to getRealCarRecordCount, passing through the car-info count in r3. */
-void getRealCarRecordCountAlias(void) {
+/* Tail-call alias: forwards to getRealCarRecordCount (count of real car records past CarMgrTail.realCount), passing r3 through unchanged. */ void getRealCarRecordCountAlias(void) {
     getRealCarRecordCount();
 }
 
