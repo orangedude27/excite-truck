@@ -6546,9 +6546,9 @@ extern "C" f32 getShapeRadius(void *shape) {
     *(s32*)((u8*)container + 0x180) = -1;
 }
 
-extern "C" f32 getShapeOuterRadius(void *object) {
-    /* Return the floating-point field at offset 0x30 of object. */
-    return ((f32 *)object)[0x30 / 4];
+/* Return the collision shape's outer bounding radius (the float at +0x30); distance cutoffs pair it with the +0x24 inner radius. */
+extern "C" f32 getShapeOuterRadius(void *shape) {
+    return *(f32 *)((u8 *)shape + 0x30);
 }
 
 /* Return the sphere-shape radius field at +0x24 (same field as getShapeRadius). */ extern "C" f32 getSphereShapeRadius(void *shape) {
