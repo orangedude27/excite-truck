@@ -457,10 +457,11 @@ void musicPreRaceUpdate(void) {
  * timeline's "sound" command (fn_801C4CE8) calls it before musicPreRaceAllTracksStub /
  * musicPreRaceNamedTrackStub when the record's second flag byte (rec+0x15) is set; the flag
  * also picks whether the timeline marks itself waiting for the music
- * (lbl_8055E7E9, cleared again by initDebugActionTimeline).  Like musicPreRaceNamedTrackStub,
- * musicPreRaceAllTracksStub, fn_8020C918 and fn_8020C91C it does nothing in this build; the
- * module's live entry points are setAudioActive (audio-active flag),
- * setMusicMixerVolume (master volume) and setMusicFadeTarget (fade target). */
+ * (lbl_8055E7E9, cleared again by initDebugActionTimeline).  Like
+ * musicPreRaceNamedTrackStub, musicPreRaceAllTracksStub, fn_8020C918 and fn_8020C91C it does
+ * nothing in this build; the module's live entry points are setAudioActive
+ * (audio-active flag), setMusicMixerVolume (master volume) and
+ * setMusicFadeTarget (fade target). */
 void musicPreRaceSoundCommandStub(void) {
 
 }
