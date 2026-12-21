@@ -32,27 +32,28 @@ int PackArgs(void* base, int count, char** args, int unused) {
     char* table;
     int original;
     unsigned int copied;
-    memset(base, 0, 0x2000);
+    char* b = (char*)base;
+    memset(b, 0, 0x2000);
     if (count == 0) {
-        *(int*)((char*)base + 8) = 0;
+        *(int*)(b + 8) = 0;
     } else {
         original = count;
-        strings = (char*)base + 0x2000;
+        strings = b + 0x2000;
         argp = args + count;
         while (argp--, --count >= 0) {
             str = *argp;
             strings -= strlen(str) + 1;
             strcpy(strings, str);
-            *argp = (char*)((char*)strings - (char*)base);
+            *argp = (char*)((char*)strings - b);
         }
         copied = 0;
-        table = (char*)base + ((strings - (char*)base) & ~3);
+        table = b + ((strings - b) & ~3);
         table -= (unsigned int)(original + 1) * 4;
         for (; copied < (unsigned int)(original + 1); copied++) {
             ((unsigned int*)table)[copied] = ((unsigned int*)args)[copied];
         }
         ((int*)table)[-1] = original;
-        *(int*)((char*)base + 8) = (int)(table - 4 - (char*)base);
+        *(int*)(b + 8) = (int)(table - 4 - b);
     }
     return 1;
 }
