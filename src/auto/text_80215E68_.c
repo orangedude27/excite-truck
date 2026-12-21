@@ -65,7 +65,7 @@ extern s32 destroyUiGroup(s32);
 extern s32 Abend_Panic(const char *, ...);
 extern char lbl_8033D7EC[];
 extern void updateUiGroup();
-extern u32 lbl_8055EF98;
+extern u32 gUiModeFlag;
 extern char lbl_8055EF99;
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern u32 sPointerScreenX;
@@ -410,10 +410,10 @@ extern void UiGroup_ProcessKey(void *,u16);
     endFrameFlush();
 }
 
-extern u32 lbl_8055EF98;
+extern u32 gUiModeFlag;
 /* Getter for the UI mode flag byte: callers read *(u8 *)returned (0 or nonzero) to tell which UI mode is active. */
 u32 *getUiModeFlag(void) {
-#define kUiModeFlag lbl_8055EF98
+#define kUiModeFlag gUiModeFlag
     return &kUiModeFlag;
 #undef kUiModeFlag
 }
@@ -567,7 +567,7 @@ s32 fn_802168F0(void *arg0) {
     if (*(u8 *)((u8 *)arg0 + 0xDE4) != 0) playUiSound(5);
     else resumeTimer();
     gxResetFrameCopyState(0);
-    *(u8 *)&lbl_8055EF98 = 1;
+    *(u8 *)&gUiModeFlag = 1;
     getPointerPosition(&sPointerScreenX, &sPointerScreenY, &sp8);
     prev = sPrimaryUiGroup;
     sp[0] = lbl_80563458;
