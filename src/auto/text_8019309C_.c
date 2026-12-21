@@ -2654,7 +2654,7 @@ extern "C" void fn_8019684C(void) {
 #pragma cplusplus reset
 #pragma pop
 
-void updateAllAIDriversThunk(void) {
+/* Tail-call thunk to the per-frame AI driver update pass (fn_8019684C: active/inactive split of gAIDriverTable, driver ticks, controller updates); called from updateVehiclePhysics. */ void updateAllAIDriversThunk(void) {
     /* Update all active racer and controller objects for the current frame. */
     fn_8019684C();
 }
