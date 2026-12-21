@@ -42,7 +42,7 @@ s32 fn_8013CA80(void) {
     return 0;
 }
 
-/* Default/stub method: reports one (true / success) for a vtable-dispatched query. */
+/* Default vtable stub for the sub-task manager query slots: always reports true (1). */
 s32 alwaysReturnOne(void) {
     return 1;
 }
