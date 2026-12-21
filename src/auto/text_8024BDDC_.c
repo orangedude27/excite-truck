@@ -63,7 +63,7 @@ extern void refreshSelectedContestAlt(void*);
 /* C++ this-adjusting thunk: the pointer received is a base subobject at +0x18
    inside the derived object, so adjust back to the object start and tail-call
    the real method refreshSelectedContestAlt. */
-/* this-adjusting thunk: the contest selector sits at +0x18 inside its derived object, so subtract 0x18 to recover the object start and tail-call refreshSelectedContestAlt. */ void refreshSelectedContestAltThunk(void* selectorSubobject) {
+/* this-adjusting thunk: the receiver is a base subobject at +0x18 inside its derived object (which holds the contest selector at +0x30), so subtract 0x18 and tail-call refreshSelectedContestAlt. */ /* this-adjusting thunk: the contest selector sits at +0x18 inside its derived object, so subtract 0x18 to recover the object start and tail-call refreshSelectedContestAlt. */ void refreshSelectedContestAltThunk(void* selectorSubobject) {
     refreshSelectedContestAlt((char*)selectorSubobject - 0x18);
 }
 
