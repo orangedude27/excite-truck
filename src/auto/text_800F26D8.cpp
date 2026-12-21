@@ -641,10 +641,8 @@ extern "C" void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi_800F2
     *(u8 *)((u8 *)archive + 9) = 0;
 }
 
+/* nw4hbm::snd::SoundArchive::GetPlayerCount: asks the archive's detail reader (at +4) for the player count. */
 extern "C" s32 soundArchiveGetPlayerCount(void *archive) {
-    /* nw4hbm::snd::SoundArchive::GetPlayerCount(): hand the call straight to the
-     * archive's detail::SoundArchiveFileReader (the pointer kept at +4), which reads
-     * the player count out of the archive file's player-info block. */
     return GetPlayerCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(*(s32 *)((u8 *)archive + 4));
 }
 
