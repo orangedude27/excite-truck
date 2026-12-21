@@ -5852,9 +5852,9 @@ extern "C" char sGetGroupNotFoundMsg[];
     return 0;
 }
 #pragma pop
-extern "C" void requestFadeResult(void *context, s32 result) {
+/* Callback thunk: ignore the context and request a fade with the given result code. */ extern "C" void requestFadeResult(void *ctx, s32 fadeResult) {
     /* Callback thunk: ignore the context and request a fade with the given result. */
-    requestFade((void *)result);
+    requestFade((void *)fadeResult);
 }
 
 extern "C" s32 lbl_8055FBE4;
