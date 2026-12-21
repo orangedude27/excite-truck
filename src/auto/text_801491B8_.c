@@ -5740,7 +5740,7 @@ void formatNodeText4(char *record, const char *fmt, ...) {
 }
 
 /* Empty stub. */
-void fn_801560F4(void) {
+void textEntryNoopSlot0x18(void) {
 
 }
 
