@@ -578,7 +578,7 @@ int getSkagCellAddress(int base, int x, int y) {
 
 /* No-op element constructor for the grid record arrays allocated with
  * constructNewArray (0x24-byte records); the records need no initialization. */
-void skagCellNoopInit(void) {}
+/* No-op element constructor passed to constructNewArray for each 0x24-byte skagbag cell record. */ void skagCellNoopInit(void) {}
 
 extern int gSkagList[];
 extern void freeSkagTableBlock(void *);
