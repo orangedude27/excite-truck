@@ -3052,7 +3052,7 @@ extern "C" void dispatchShapeInfluence(s32 context, void *shape) {
     }
 }
 
-extern "C" void noopStub8019F3D0(void) {
+/* Unreferenced empty stub (blr) in the collision/shape-dispatch unit; no callers in source. */ extern "C" void noopStub8019F3D0(void) {
     /* Empty stub (no operation). */
 }
 
