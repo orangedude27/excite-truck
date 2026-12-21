@@ -21482,7 +21482,7 @@ extern "C" void isRemoteSpkChannelEnabledForController(void *controller) {
     isRemoteSpkChannelEnabled(*(void **)((char *)controller + 0x24), *(s32 *)controller);
 }
 
-extern "C" void fn_800D1558(void) {
+extern "C" void homeButtonControllerPassthrough(void) {
     /* Identity hook: hands back the homebutton::Controller pointer it receives,
        letting callers reach that controller's state fields. */
 }
@@ -24708,7 +24708,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 }
                 homeButtonProcessRemoteInput(self, i);
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    void *lay = ((void *(*)(void *))fn_800D1558)(*(void **)(s + 0x254));
+                    void *lay = ((void *(*)(void *))homeButtonControllerPassthrough)(*(void **)(s + 0x254));
                     GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(rect, *(void **)(self + 0x1E0));
                     volatile f32 lv[2];
                     f32 la = *(f32 *)((u8 *)lay + 0xC);
@@ -24836,7 +24836,7 @@ extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1) {
     HBMObj *self = (HBMObj *)arg0;
 
     if (self->f10 == 2) {
-        void *temp_r3 = ((void *(*)(void *))fn_800D1558)(self->f254[arg1]);
+        void *temp_r3 = ((void *(*)(void *))homeButtonControllerPassthrough)(self->f254[arg1]);
         f32 f1 = (608.0f * *(f32 *)((u8 *)temp_r3 + 8)) / 2.0f;
         f32 f3 = (456.0f * *(f32 *)((u8 *)temp_r3 + 0xc)) / 2.0f;
         if (self->f87 != 0) {
@@ -24941,7 +24941,7 @@ extern "C" void homeButtonProcessRemoteInput(void *arg0, s32 arg1) {
     } else if (self->f0 == 1 && self->f10 == 5) {
         void *p3c0 = self->f3c0[self->f14];
         if (*(s32 *)((u8 *)p3c0 + 0x14) != 1) {
-            void *tr3 = ((void *(*)(void *))fn_800D1558)(self->f254[arg1]);
+            void *tr3 = ((void *(*)(void *))homeButtonControllerPassthrough)(self->f254[arg1]);
             if (*(s32 *)((u8 *)tr3 + 0x10) != 0) {
                 self->f18 = 0xe10;
             }

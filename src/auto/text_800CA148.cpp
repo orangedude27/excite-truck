@@ -3889,7 +3889,7 @@ extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0);
 extern "C" void isRemoteSpkChannelEnabledForController(void *controller);
 
 
-extern "C" void fn_800D1558(void);
+extern "C" void homeButtonControllerPassthrough(void);
 
 
 extern "C" s32 WPADControlMotor(s32, s32);
@@ -5371,7 +5371,7 @@ extern "C" void fn_800CA264(void *arg0, void *arg1) {
                 }
                 homeButtonProcessRemoteInput(self, i);
                 if (*(s32 *)(SYS + 0x20) == 0) {
-                    void *lay = ((void *(*)(void *))fn_800D1558)(*(void **)(s + 0x254));
+                    void *lay = ((void *(*)(void *))homeButtonControllerPassthrough)(*(void **)(s + 0x254));
                     GetLayoutRect__Q36nw4hbm3lyt6LayoutCFv(rect, *(void **)(self + 0x1E0));
                     volatile f32 lv[2];
                     f32 la = *(f32 *)((u8 *)lay + 0xC);
@@ -5503,7 +5503,7 @@ extern "C" void homeButtonProcessRemoteInput(void *homeButton, s32 controllerInd
     HBMObj *hb = (HBMObj *)homeButton;
 
     if (hb->state == 2) {
-        void *controller = ((void *(*)(void *))fn_800D1558)(hb->controllers[controllerIndex]);
+        void *controller = ((void *(*)(void *))homeButtonControllerPassthrough)(hb->controllers[controllerIndex]);
         f32 stickX = (608.0f * *(f32 *)((u8 *)controller + 8)) / 2.0f;
         f32 stickY = (456.0f * *(f32 *)((u8 *)controller + 0xc)) / 2.0f;
         if (hb->adjustFlag != 0) {
@@ -5608,7 +5608,7 @@ extern "C" void homeButtonProcessRemoteInput(void *homeButton, s32 controllerInd
     } else if (hb->select == 1 && hb->state == 5) {
         void *menuPane = hb->menuPanes[hb->paneIndex];
         if (*(s32 *)((u8 *)menuPane + 0x14) != 1) {
-            void *controller = ((void *(*)(void *))fn_800D1558)(hb->controllers[controllerIndex]);
+            void *controller = ((void *(*)(void *))homeButtonControllerPassthrough)(hb->controllers[controllerIndex]);
             if (*(s32 *)((u8 *)controller + 0x10) != 0) {
                 hb->trigTimer = 0xe10;
             }

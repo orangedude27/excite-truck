@@ -4821,7 +4821,7 @@ extern "C" void updateSound__Q210homebutton10ControllerFv(void *arg0) {
     isRemoteSpkChannelEnabled(*(void **)((char *)descriptor + 0x24), *(s32 *)descriptor);
 }
 
-extern "C" void fn_800D1558(void) {
+extern "C" void homeButtonControllerPassthrough(void) {
     /* Identity hook: hands back the homebutton::Controller pointer it receives,
        letting callers reach that controller's state fields. */
 }
