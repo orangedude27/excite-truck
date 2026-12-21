@@ -198,7 +198,7 @@ extern "C" s32 fn_800FDE04(s8* sound) {
 }
 
 /* Return the address of the embedded StrmPlayer (at +0xD8 of the StrmSound object). */
-extern "C" s32 fn_800FDE0C(s8* sound) {
+extern "C" s32 getStrmSoundPlayer(s8* sound) {
     return (s32)(sound + 0xD8);
 }
 
