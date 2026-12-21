@@ -383,7 +383,7 @@ extern "C" void drawTerrainTrailHandlers(void) {
 }
 
 /* Intentionally empty placeholder callback: does nothing and returns immediately. */
-extern "C" void fn_802A1860(void) {}
+extern "C" void noopTrailHandlerDraw(void) {}
 
 extern "C" char* sTrailSystemTable[];
 extern "C" char sTrailInvalidTypeMsg[];
