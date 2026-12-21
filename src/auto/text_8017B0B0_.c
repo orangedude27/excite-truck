@@ -765,7 +765,7 @@ void fn_8017C7C0(void) {
 }
 
 /* Empty stub. */
-void noopStub8017C7C4(void) {
+/* Unreferenced empty stub (single blr) in the phob/physics unit. */ void noopStub8017C7C4(void) {
 
 }
 
