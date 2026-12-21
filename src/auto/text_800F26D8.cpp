@@ -701,6 +701,7 @@ extern "C" s32 soundArchiveReadPlayerInfo(void *archive) {
 }
 
 M2C_UNK ReadSoundArchivePlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFPQ46nw4hbm3snd12SoundArchive22SoundArchivePlayerInfo(s32);
+/* Fetch the SoundArchivePlayerInfo from this archive through its file reader (pointer at +4). */
 extern "C" s32 soundArchiveGetPlayerInfo(void *archive) {
     /* Read the sound archive player info from this archive's file reader. */
     return ReadSoundArchivePlayerInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFPQ46nw4hbm3snd12SoundArchive22SoundArchivePlayerInfo(*(s32*)((u8*)archive + 4));
