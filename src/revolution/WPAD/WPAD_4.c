@@ -7437,7 +7437,7 @@ void fn_80067ECC(s32 chan, u8 *data)
     OSRestoreInterrupts(irqState);
 }
 
-// Empty placeholder: this WPAD function has no body in the original.
+/* Empty WPAD placeholder: this function has no body in the original (a bare blr). */
 void wpadEmptyStub(void) {
 }
 
