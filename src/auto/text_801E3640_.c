@@ -43,29 +43,26 @@ extern float lbl_80562CF0;
 extern void PSVECCrossProduct(const float *, const float *, float *);
 #pragma push
 #pragma scheduling 603
-void fn_801E3640(const float *arg0, float *arg1)
-{
-  float basis[3];
-  float x = arg0[0];
-  float y = arg0[1];
-  float z = arg0[2];
-  arg1[6] = x;
-  arg1[7] = y;
-  arg1[8] = z;
-  if (((float) __fabs(x) < lbl_80562CF0) && ((float) __fabs(z) < lbl_80562CF0))
-  {
-    basis[0] = lbl_80562CF4;
-    basis[1] = lbl_80562CF4;
-    basis[2] = lbl_80562CF8;
-  }
-  else
-  {
-    basis[0] = lbl_80562CF4;
-    basis[1] = lbl_80562CF8;
-    basis[2] = lbl_80562CF4;
-  }
-  PSVECCrossProduct(basis, arg1 + 6, arg1);
-  PSVECCrossProduct(arg1 + 6, arg1, arg1 + 3);
+void fn_801E3640(const void *arg0, float *arg1) {
+    const float *in = (const float *)arg0;
+    float basis[3];
+    float x = in[0];
+    float y = in[1];
+    float z = in[2];
+    arg1[6] = x;
+    arg1[7] = y;
+    arg1[8] = z;
+    if (0.01f > (float)__fabs(x) && 0.01f > (float)__fabs(z)) {
+        basis[0] = 0.0f;
+        basis[1] = 0.0f;
+        basis[2] = 1.0f;
+    } else {
+        basis[0] = 0.0f;
+        basis[1] = 1.0f;
+        basis[2] = 0.0f;
+    }
+    PSVECCrossProduct(basis, arg1 + 6, arg1);
+    PSVECCrossProduct(arg1 + 6, arg1, arg1 + 3);
 }
 #pragma pop
 /* Halve the red, green and blue bytes of a packed 0xAARRGGBB colour, passing the alpha byte through. */
@@ -380,7 +377,7 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
 }
 #pragma push
 #pragma processor 750
-int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
+int drawGradientBeam(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
     float *a = (float *)arg0;
     float *b = (float *)arg1;
     float delta[3];
@@ -391,10 +388,8 @@ int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
     float ty;
     float tz;
     float temp;
-    float temp2;
 
-    temp2 = a[0];
-    temp = temp2;
+    temp = a[0];
     { __typeof__(a[1]) t0 = a[1], t1 = b[1]; delta[1] = t1 - t0; }
     delta[2] = b[2] - a[2];
     delta[0] = b[0] - temp;
@@ -427,15 +422,15 @@ int fn_801E4040(void *arg0, void *arg1, int arg2, int arg3, float farg0) {
 #pragma pop
 extern float gSphereHalfHeight, lbl_80562CF4;
 extern int MRModel_SetInstanceTransform(int, float *);
-extern int fn_801E4040(void *, void *, int, int, float);
+extern int drawGradientBeam(void *, void *, int, int, float);
 #pragma dont_inline drawSolidBeam
 void drawSolidBeam(void *arg0, void *arg1, int arg2, float farg0);
 #pragma dont_inline drawSolidBeam
-/* Draw a solid-colour 3D beam between the two points: the fn_801E4040 convenience
+/* Draw a solid-colour 3D beam between the two points: the drawGradientBeam convenience
    form that passes the same RGBA colour for both ends of the beam's colour
    gradient. `width` is the beam's cross-section size, applied half-and-half. */
 void drawSolidBeam(void *from, void *to, int color, float width) {
-    fn_801E4040(from, to, color, color, width);
+    drawGradientBeam(from, to, color, color, width);
 }
 
 void fn_801E41E0(void *arg0, char arg1, float farg0)

@@ -5,7 +5,7 @@ extern int handleWorldEventDraw();
 #pragma scheduling off
 extern int fn_801E3CB4(void *, void *, int, float);
 extern int drawSphereAt(void *, int, float);
-extern int fn_801E4040(void *, void *, int, int, float);
+extern int drawGradientBeam(void *, void *, int, int, float);
 extern int fn_801E41E0(void *, int, float);
 extern int drawFrameAxes(void *, float, float);
 extern void fn_802C8E70(void *, float *);
@@ -28,7 +28,7 @@ int handleWorldEventDraw(const void *p) {
     }
     case 1: {
         float f = *(const float *)((const unsigned char *)p + 0x1C);
-        fn_801E4040((void *)((const unsigned char *)p + 4), (void *)((const unsigned char *)p + 0x10), *(const int *)((const unsigned char *)p + 0x20), *(const int *)((const unsigned char *)p + 0x24), f);
+        drawGradientBeam((void *)((const unsigned char *)p + 4), (void *)((const unsigned char *)p + 0x10), *(const int *)((const unsigned char *)p + 0x20), *(const int *)((const unsigned char *)p + 0x24), f);
         return 0x28;
     }
     case 2: {
