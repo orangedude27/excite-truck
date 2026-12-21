@@ -438,14 +438,14 @@ void musicPreRaceUpdate(void) {
  * fn_8020C918 and fn_8020C91C.  The module's live entry points are
  * setAudioActive (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
-void fn_8020C8F4(void) {
+void musicPreRaceNamedTrackStub(void) {
 
 }
 
 /* Pre-race music module entry point, empty in this build.  The debug action
  * timeline's "sound" command (fn_801C4CE8) calls it when the record's sound id
  * (rec+0xC) is -1, i.e. aimed at every pre-race track at once, where
- * fn_8020C8F4 handles a single named track.  Both hooks do nothing here, like
+ * musicPreRaceNamedTrackStub handles a single named track.  Both hooks do nothing here, like
  * fn_8020C8FC, fn_8020C918 and fn_8020C91C; the module's live entry points are
  * setAudioActive (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
@@ -455,9 +455,9 @@ void fn_8020C8F8(void) {
 
 /* Pre-race music module entry point, empty in this build.  The debug action
  * timeline's "sound" command (fn_801C4CE8) calls it before fn_8020C8F8 /
- * fn_8020C8F4 when the record's second flag byte (rec+0x15) is set; the flag
+ * musicPreRaceNamedTrackStub when the record's second flag byte (rec+0x15) is set; the flag
  * also picks whether the timeline marks itself waiting for the music
- * (lbl_8055E7E9, cleared again by initDebugActionTimeline).  Like fn_8020C8F4,
+ * (lbl_8055E7E9, cleared again by initDebugActionTimeline).  Like musicPreRaceNamedTrackStub,
  * fn_8020C8F8, fn_8020C918 and fn_8020C91C it does nothing in this build; the
  * module's live entry points are setAudioActive (audio-active flag),
  * setMusicMixerVolume (master volume) and setMusicFadeTarget (fade target). */
@@ -488,7 +488,7 @@ void fn_8020C8FC(void) {
  * silenced the music with setMusicVolumeScaledBySaved(0.0f) (which scales the saved demo
  * volume into setMusicVolumeSetting) it asks this module to mute its own tracks too by
  * calling it with 1; the retail build ignores the request, like the debug
- * timeline hooks fn_8020C8F4, fn_8020C8F8 and fn_8020C8FC.  The module's live
+ * timeline hooks musicPreRaceNamedTrackStub, fn_8020C8F8 and fn_8020C8FC.  The module's live
  * entry points are setAudioActive (audio-active flag), setMusicMixerVolume (master
  * volume), setMusicFadeTarget (fade target) and fn_8020C91C (song id picked by the
  * kiosk/demo selection). */
@@ -501,7 +501,7 @@ void fn_8020C918(s32 muteRequested) {
  * demo it picked (found through the demo node's find(), see songIdParamName),
  * just before stopping the global music with stopMusic and entering that
  * demo, and again with the -1 "no song" sentinel once the demo is running.
- * The retail module ignores both calls, like fn_8020C8F4, fn_8020C8F8,
+ * The retail module ignores both calls, like musicPreRaceNamedTrackStub, fn_8020C8F8,
  * fn_8020C8FC and fn_8020C918; its live entry points are setAudioActive
  * (audio-active flag), setMusicMixerVolume (master volume) and setMusicFadeTarget (fade
  * target). */
