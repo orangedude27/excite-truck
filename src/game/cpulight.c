@@ -1214,9 +1214,9 @@ void CpuLight_DrawIndexedTriangles(LightVtx *__restrict vertices, s32 vertexCoun
     }
 }
 #pragma pop
-/* Bump-allocates the CPU-light renderer's vertex buffer out of the GX dynamic
- * display-list buffer: the caller passes the byte size (0x6000) in r3, which
- * this thunk forwards to the display-list allocator, whose returned base it
- * passes back as the vertex array. */
-void cpulightAllocVertexBuffer(void) { gxAllocDisplayListBuffer(); }
+/* Bump-allocate the CPU-light renderer's vertex buffer (callers ask for 0x6000
+   bytes) from the GX dynamic display-list buffer and return its base. */
+int cpulightAllocVertexBuffer(int size) {
+    return gxAllocDisplayListBuffer(size);
+}
 
