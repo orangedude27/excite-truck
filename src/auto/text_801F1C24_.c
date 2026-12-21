@@ -1007,8 +1007,8 @@ float floatAtan2(void) {
 }
 
 // Normalize a 3D vector in place.
-void normalizeVectorInPlace(void *vec) {
-    PSVECNormalize(vec, vec);
+/* Normalize a 3D vector in place via PSVECNormalize(v, v). */ void normalizeVectorInPlace(void *v) {
+    PSVECNormalize(v, v);
 }
 
 /* Destroy a Sky object: clear its +0x3C flag and free it through the heap helper when shouldFree is set; returns the object. */ void *destroySky(void *obj, int shouldFree) {
