@@ -1166,9 +1166,9 @@ void fn_8014AED0(void *event, f32 value) {
     ((f32 *)event)[0x41] = value;
 }
 
-f32 getEventCount(void *event) {
+/* Return the event's float count at +0x104, which callers compare against a threshold and animate over. */ f32 getEventCount(void *evt) {
     /* Read the floating-point value at offset 0x104 of the event object (paired setter: fn_8014AED0). */
-    return ((f32 *)event)[0x41];
+    return ((f32 *)evt)[0x41];
 }
 
 /* Returns the boolean flag at byte 5 of this object (initialized to 0 when the node is created). */
