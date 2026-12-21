@@ -1223,7 +1223,7 @@ char isLetterboxMode(void) {
 }
 
 extern char sDisplayScaleFlag;
-char isDisplayScaledMode(void) {
+/* Returns the display-scaling flag next to the widescreen/letterbox flags; callers use it to pick the viewport margin factor (0.9 instead of 0.85). */ char isDisplayScaledMode(void) {
     /* Returns sDisplayScaleFlag, a display-scaling flag sitting next to the
      * widescreen/linedouble flags; fn_80231094 tests it to choose the viewport
      * margin factor (0.9 instead of 0.85) for its scissor rectangle. */
