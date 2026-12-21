@@ -422,7 +422,7 @@ done:
     fn_801B08FC(slot, scratch.request);
 }
 #pragma cplusplus off
-/* Getter for the s32 field at offset 0x3C of the given object. */
+/* Getter for the s32 field at offset 0x3C of the given object (the deity slot's racing-line handle in this unit). */
 s32 getFieldAt3C(void *obj) {
     return *(s32 *)((u8 *)obj + 0x3C);
 }
