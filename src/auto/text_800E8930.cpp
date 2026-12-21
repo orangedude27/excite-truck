@@ -415,7 +415,7 @@ class UpdCbA { public: virtual void a08(int, void *); };
 class UpdCbB { public: virtual void b08(void *, int, void *, int, int); };
 extern const char lbl_803227A4[];
 extern "C" float GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_800F87F8(void *, int);
-extern "C" int fn_800F87F0();
+extern "C" int soundPlayerHasCustomPlayerId();
 extern "C" int getSoundPlayerField30(void *);
 #pragma always_inline on
 static inline float UpdRamp(float start, float end, int total, int elapsed) {
@@ -4717,7 +4717,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail10BasicSoundFv(void *self) {
     f27 += UF(float, 0x94);
     f25 += UF(float, 0x34);
     f24 *= UF(float, 0x98);
-    if (fn_800F87F0() != 0) voice = getSoundPlayerField30(UF(void *, 0x10));
+    if (soundPlayerHasCustomPlayerId() != 0) voice = getSoundPlayerField30(UF(void *, 0x10));
     if (UF(unsigned char, 0x9C) != 0) voice = UF(int, 0xA0);
     f29 = 1.0f;
     for (i = 0; i < 4; i++) {
