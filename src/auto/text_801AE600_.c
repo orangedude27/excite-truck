@@ -449,7 +449,7 @@ void fn_801AED74(void)
     offset = 0;
     for (; i < base[1]; i++)
     {
-      unsigned int selected;
+      int selected;
       data = ((char *) base[0]) + offset;
       memset(data, 0, 0x1C);
       *((float *) (((char *) data) + 8)) = value;
@@ -468,7 +468,7 @@ void fn_801AED74(void)
       offset += 0x1C;
     }
 
-    for (j = 0, table = (int **) gCarLapTable; j < 8; j++, table++)
+    for (j = 0, table = (int **) gCarLapTable; j < 8; table++, j++)
     {
       entry = *table;
       if (entry != 0)
