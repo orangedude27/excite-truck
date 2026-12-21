@@ -4,10 +4,10 @@
 extern char lbl_8055DF48[4];
 extern void fn_8000D838(void *queue);
 /* Tail-call the static-destructor registrar to register the record at lbl_8055DF48. */
-void fn_80127B54(void) {
+void registerUnitStaticDestructor(void) {
     fn_8000D838(lbl_8055DF48);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80127B54_0)(void) = fn_80127B54;
+__declspec(section ".ctors") void (* const _ctor_fn_80127B54_0)(void) = registerUnitStaticDestructor;
 #pragma force_active reset
