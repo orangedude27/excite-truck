@@ -744,7 +744,7 @@ void GXSetupFiveStageTevPipelineB(void) {
 }
 #pragma pop
 #pragma dont_inline on
-void *BinkMovie_FreeNoop(void) {
+/* No-op free hook used during BinkMovie teardown; returns nothing and leaves the movie pointer untouched. */ void *BinkMovie_FreeNoop(void) {
     /* No-op free hook used during BinkMovie teardown; it returns nothing and
      * leaves the movie pointer untouched (the heap block is freed separately). */
 }
