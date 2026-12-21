@@ -900,7 +900,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
 }
 void fn_801F2E88(void *arg0, void *arg1) {
     extern float floatAtan2(void);
-    extern void fn_801F3198(void *);
+    extern void normalizeVectorInPlace(void *);
     extern void vec3Assign(float *,float *);
     extern void copyBillboardVertex(unsigned int *,unsigned int *);
     extern float lbl_80562F48, lbl_80562F50, lbl_80562F54, lbl_80562F58, lbl_80562F5C, lbl_80562F60, lbl_80562F64;
@@ -931,7 +931,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         fn_8001BA68(vec);
         pos = (char *)p + 0x20;
         vec3_sub(vec,pos,(char *)camera + 0x24);
-        fn_801F3198(vec);
+        normalizeVectorInPlace(vec);
         frame = (int)(scale0 * (-((float (*)(float,float))floatAtan2)(vec[0],vec[2]) / scale1));
         if (frame < 0) frame += 32;
         fu = (float)(frame % 8);
@@ -1007,7 +1007,7 @@ float floatAtan2(void) {
 }
 
 // Normalize a 3D vector in place.
-void fn_801F3198(void *vec) {
+void normalizeVectorInPlace(void *vec) {
     PSVECNormalize(vec, vec);
 }
 

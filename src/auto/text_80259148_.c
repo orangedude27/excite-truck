@@ -1235,7 +1235,7 @@ extern void approachVector3(void *, float *, float *, float *, float);
 extern float floatSqrt(float);
 extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
 extern float absFloat(float);
-extern void fn_801F3198(void *);
+extern void normalizeVectorInPlace(void *);
 extern void GXInitLightAttnA_80144B44(void *, float, float, float);
 extern void crossProduct(void *, void *, void *);
 extern float remapRange(float, float, float, float, float);
@@ -1294,7 +1294,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
         }
         approachVector3((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, stickDir, farg0);
         GXInitLightAttnA_801BFEBC((char *)arg0 + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
-        fn_801F3198((char *)arg0 + 0x90);
+        normalizeVectorInPlace((char *)arg0 + 0x90);
     }
     GXInitLightAttnA_80144B44(xAxis, sUnitFloat, sNullFloat, sNullFloat);
     GXInitLightAttnA_80144B44(zAxis, sNullFloat, sNullFloat, sUnitFloat);
@@ -1310,11 +1310,11 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
         alignment = remapRange(lbl_80563B0C, lbl_80563B10, sNullFloat, sUnitFloat, alignment);
         lerpVector3(blended, row1CrossX, row1CrossZ, alignment);
         crossProduct((char *)arg0 + 0x9C, blended, (char *)arg0 + 0x90);
-        fn_801F3198((char *)arg0 + 0x9C);
+        normalizeVectorInPlace((char *)arg0 + 0x9C);
         crossProduct((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
     } else {
         crossProduct((char *)arg0 + 0x9C, xAxis, (char *)arg0 + 0x90);
-        fn_801F3198((char *)arg0 + 0x9C);
+        normalizeVectorInPlace((char *)arg0 + 0x9C);
         crossProduct((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
     }
     mat33SetRotationY(spin, lbl_8055F398);
