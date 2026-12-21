@@ -243,7 +243,7 @@ copy:
     if ((signed char)c != 0)
         goto count_check;
 copied:
-    ((void (*)(void *))setDefaultLineParamsTail)(line->params);
+    setDefaultLineParamsTail(line->params);
     *(volatile int *)&line->buffer = 0;
     return line;
 }
