@@ -1484,7 +1484,7 @@ extern "C" void *destroyRingChallengeMaster(void *master, s32 shouldDelete) {
 
 
 extern s32 ringChallengePointValue(void *);
-extern s32 fn_8016DE08(void *);
+extern s32 ringChallengeRecordCount(void *);
 extern s32 ringChallengeRecordAddr(s32 *, s32);
 extern void activateSelectedRingSet(void *);
 extern void resetRingSetModels(void *);
@@ -1548,7 +1548,7 @@ extern void deactivateRingSet();
         resetRingSetModels((u8 *) obj + 0x30);
         refreshRingSetMapMarker((u8 *) obj + 0x30);
     }
-    for (j = 0; j < fn_8016DE08(M2C_FIELD(obj, void **, 0x4C)); j++) {
+    for (j = 0; j < ringChallengeRecordCount(M2C_FIELD(obj, void **, 0x4C)); j++) {
         *(s8 *) ringChallengeRecordAddr((s32 *) M2C_FIELD(obj, void **, 0x4C), j) = 0;
         M2C_FIELD((void *) ringChallengeRecordAddr((s32 *) M2C_FIELD(obj, void **, 0x4C), j), s32 *, 4) = -1;
         M2C_FIELD((void *) ringChallengeRecordAddr((s32 *) M2C_FIELD(obj, void **, 0x4C), j), f32 *, 8) = -100.0f;
@@ -1612,7 +1612,7 @@ extern void deactivateRingSet();
 }
 
 /* Return a PtrVec's record count: `count`, the s32 at +0x4. Pairs with ringChallengeRecordAddr, which indexes the vec's data. */
-s32 fn_8016DE08(void *vec) { return ((s32 *)vec)[1]; }
+s32 ringChallengeRecordCount(void *vec) { return ((s32 *)vec)[1]; }
 
 /* Compute the address of the index-th 16-byte record in the array whose base pointer is stored at *arg0 (record layout: +0 flag byte, +4 int, +8/+0xC floats). */
 /* Address of the index-th 16-byte ring-challenge record in the array whose header (base pointer at +0, count at +4) is passed in. */ s32 ringChallengeRecordAddr(s32 *header, s32 index) {
