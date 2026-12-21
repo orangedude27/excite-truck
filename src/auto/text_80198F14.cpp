@@ -6551,7 +6551,7 @@ extern "C" f32 fn_801A5114(void *object) {
     return ((f32 *)object)[0x30 / 4];
 }
 
-extern "C" f32 fn_801A511C(void *object) {
+extern "C" f32 getSphereShapeRadius(void *object) {
     /* Return the floating-point field at offset 0x24 of object. */
     return ((f32 *)object)[0x24 / 4];
 }
