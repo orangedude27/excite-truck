@@ -502,6 +502,6 @@ int FileDisk_readAsync(void *file, void *dst, int len) {
 #pragma cplusplus off
 /* FileDisk::flush (vtable slot 0x28) - a DVD file node is read-only and buffered
  * by the DVD services, so there is nothing for it to flush. */
-void FileDisk_flush(void) {
+/* FileDisk::flush (vtable slot 0x28): no-op — disc nodes are read-only and buffered by the DVD services, so nothing needs flushing. */ void FileDisk_flush(void) {
 }
 
