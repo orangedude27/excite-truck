@@ -2196,7 +2196,7 @@ extern int MlistIsObjectFlagged(int, int);
 /* Stub: always returns -1 (the "none / invalid index" sentinel). */ int returnInvalidIndexStub(void) { return -1; }
 
 /* No-op stub. */
-void noopMlistDrawStub(void) {
+/* Empty no-op stub at the end of the mlist draw-helpers file; no callers found. */ void noopMlistDrawStub(void) {
 
 }
 #define M2C_FIELD(expr, type, offset) (*(type)((char *)(expr) + (offset)))
