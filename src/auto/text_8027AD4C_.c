@@ -839,10 +839,10 @@ extern "C" long areAllListEntriesValid(void *list) {
 #pragma pop
 
 long sumPlayerGroupResourceSizes(long, long, long, long);
-void sumPlayerGroupFullResourceSizes(long root, long outSum, long outTotal) {
+/* Sums each item's full loaded resource size in the player group's two-level list; writes sum/total to outSum/outTotal (either may be null). */ void sumPlayerGroupFullResourceSizes(long groupIndex, long outSum, long outTotal) {
     /* Sum each item's full loaded resource size in the two-level list rooted at root;
      * write the accumulated sum to *outSum and total item size to *outTotal (either may be null). */
-    sumPlayerGroupResourceSizes(root, outSum, outTotal, 0);
+    sumPlayerGroupResourceSizes(groupIndex, outSum, outTotal, 0);
 }
 
 void sumPlayerGroupLoadedResourceSizes(long root, long outSum, long outTotal) {
