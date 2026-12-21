@@ -6623,9 +6623,10 @@ extern "C" s32 getShapeParamWord4(void* shape) {
     return *(s32*)((u8*)shape + 0x34);
 }
 
-/* Setter paired with getShapeParamWord4: store a 32-bit value at +0x34 of the object. */
-extern "C" void setShapeParamWord4(void* object, s32 value) {
-    *(s32*)((u8*)object + 0x34) = value;
+/* Setter for the shape parameter word at +0x34 (byte-swapped at file load, read back by
+   getShapeParamWord4). */
+extern "C" void setShapeParamWord4(void* shape, s32 value) {
+    *(s32*)((u8*)shape + 0x34) = value;
 }
 extern void* sCapsuleShapeVtable;
 extern f32 floatThreePointThreeFive;
