@@ -291,7 +291,7 @@ s32 fn_801353C4(void) {
 }
 
 /* Default point/state hook: allow the operation to continue by always returning 0. */
-s32 projectPointOnPathDefault(void *object, void *point, void *stateOut, void *fracOut) {
+/* Default path-follower point-on-path hook: always returns 0, letting the caller resolve the sample normally. */ s32 projectPointOnPathDefault(void *object, void *point, void *stateOut, void *fracOut) {
     return 0;
 }
 
