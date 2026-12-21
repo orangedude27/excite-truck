@@ -3010,8 +3010,8 @@ f32 fn_8018AE3C(void) {
     return 0.0f;
 }
 
-extern f32 fn_8018AE44(void);
-f32 fn_8018AE44(void) {
+extern f32 returnConstantZero_8018AE44(void);
+f32 returnConstantZero_8018AE44(void) {
     return F_0;
 }
 
