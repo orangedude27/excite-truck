@@ -356,8 +356,8 @@ void FileCd_reportEmptyFormat(void) {
     OSReport((const char *)&lbl_8055D1BC);
 }
 /* FileDisk::getOwner (vtable slot 0x2C): return the owner pointer (FileDisk.owner at +0x8C) stored on the node when it was opened. */
-int FileDisk_getOwner(void *file) {
-    return *(int *)((char *)file + 0x8C);
+/* FileDisk::getOwner (vtable slot 0x2C): returns the owner pointer stored on the node at open time (+0x8C). */ int FileDisk_getOwner(void *node) {
+    return *(int *)((char *)node + 0x8C);
 }
 
 extern unsigned char lbl_804DBAA0[];
