@@ -113,7 +113,7 @@ extern void shutdownDrawAndTextureState(void);
 extern void registerCareerResultsChunk(void);
 extern void initRaceEventSubsystem(void);
 extern void shutdownRaceEventSubsystem(void);
-extern void fn_8000D7E4(void);
+extern void noopMenuShutdownCallback(void);
 extern void fn_8000D878(void);
 extern void initIdentInfoSystem(void);
 extern void shutdownIdentInfoSystem(void);
@@ -413,7 +413,7 @@ void ShutdownGameMenuSubsystems(void) {
     shutdownGameReputation(); /* Game Reputation shutdown: nothing to release (see registerReputationRecord) */
     raceResultsTeardownStub();
     zoneMasterTeardownStub();
-    fn_8000D7E4(); /* Empty callback in the scene/menu shutdown chain */
+    noopMenuShutdownCallback(); /* Empty callback in the scene/menu shutdown chain */
     shutdownAchievementSystem();
     shutdownStatSystem();
     shutdownIdentInfoSystem();

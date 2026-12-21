@@ -10,6 +10,6 @@ void __AXDSPInitCallback(void) {
     gGameStateFlags = 0;
 }
 
-void fn_8000D7E4(void) {
+void noopMenuShutdownCallback(void) {
     /* Empty callback in the scene/menu shutdown chain; does nothing in this build. */
 }
