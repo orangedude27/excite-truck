@@ -12,7 +12,7 @@ extern void spuSpeakerConnectCallback(int, int);
 extern float gRemoteSpeakerVolumes[];
 extern int gDefaultSoundResourceName;
 extern int gSpuResetCallbackTag;
-extern void fn_802E7770(void);
+extern void spuIdleNoop(void);
 extern int callCallbackIfSet(void (*callback)(void));
 extern void KERNEL_AddResetCallback(void *arg0, void *arg1);
 extern int TRKReadBuffer_ui32(void);
@@ -1379,7 +1379,7 @@ void flagSpuReset(void) {
 #pragma scheduling invalid_target
 /* Run the SPU idle hook, then register spuResetCallback under the "DTK" tag in the kernel reset list. */ /* Register the SPU reset handler under the "DTK" tag in the kernel reset list. */ void spuRegisterResetCallback(void) {
     /* Call the SPU idle hook, then register the SPU reset callback under the "DTK" tag in the kernel reset list. */
-    fn_802E7770();
+    spuIdleNoop();
     KERNEL_AddResetCallback(spuResetCallback, &gSpuResetCallbackTag);
 }
 #pragma scheduling on

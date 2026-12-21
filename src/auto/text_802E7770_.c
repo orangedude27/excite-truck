@@ -1,10 +1,10 @@
 /* Empty SDK hooks and a trivial callback invoker that had no original source
- * file. The SPU code calls fn_802E7770 / callCallbackIfSet through the local aliases
+ * file. The SPU code calls spuIdleNoop / callCallbackIfSet through the local aliases
  * invokeCallback. */
 
 /* No-op SPU idle hook: called once just before spuRegisterResetCallback
  * registers the SPU reset callback; this build leaves it empty. */
-void fn_802E7770(void) {}
+void spuIdleNoop(void) {}
 
 /* Invokes callback if it is non-null, then returns 0; spu.c calls this
  * invokeCallback. */
