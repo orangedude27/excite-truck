@@ -219,7 +219,7 @@ void stampGarageLastEditTime(void) {
 }
 
 /* Empty stub / no-op placeholder. */
-void noopGarageUnitStub(void) {
+/* Empty no-op stub in the garage-tuning unit; no callers found. */ void noopGarageUnitStub(void) {
 
 }
 
