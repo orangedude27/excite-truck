@@ -600,58 +600,24 @@ extern s32 isLetterboxMode(void);
 extern s32 isDisplayScaledMode(void);
 extern f32 sDisplayAspectScale, lbl_80563610, lbl_80563614, sAnimHalf;
 extern f32 lbl_80563670, lbl_80563674, lbl_80563678, lbl_8056367C;
-void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
-    s32 temp;
-    #pragma scheduling invalid_target
-    f32 f2, f0, f1, f3, f4;
-    s32 r5, r6;
-    f32 mode = isDisplayScaledMode() ? 0.9f : 0.85f;
-    f0 = 1.0f;
-    f3 = f0 - mode;
-    f2 = 640.0f;
-    f0 = 480.0f;
-    f1 = 0.5f;
-    f2 = f2 * f3;
-    f0 = f0 * f3;
-    f2 = f1 * f2;
-    f0 = f1 * f0;
-    f2 = f1 + f2;
-    f0 = f1 + f0;
-    temp = (s32)f2;
-    r5 = temp;
-    r6 = (s32)f0;
-    *arg2 = r5;
-    *arg3 = r5;
-    *arg0 = r6;
-    *arg1 = r6;
-    *arg2 = 0xF;
-    *arg3 = 0xF;
-    *arg0 = 0x18;
-    *arg1 = 4;
-    if (!isLetterboxMode() && isWidescreenMode()) {
-        f4 = 1.0f;
-        f0 = sDisplayAspectScale;
-        f2 = 640.0f;
-        f3 = f4 / f0;
-        f1 = 0.5f;
-        f0 = 0.0f;
-        f3 = f3 - f4;
-        f2 = f2 * f3;
-        f2 = f1 * f2;
-        if (f2 < f0) f0 = f2 - f1;
-        else f0 = f1 + f2;
-        *arg2 -= (s32)f0;
-        f4 = 1.0f;
-        f2 = 640.0f;
-        f1 = 0.5f;
-        f0 = 0.0f;
-        f3 = f4 / sDisplayAspectScale;
-        f3 = f3 - f4;
-        f2 = f2 * f3;
-        f2 = f1 * f2;
-        if (f2 < f0) f0 = f2 - f1;
-        else f0 = f1 + f2;
-        *arg3 -= (s32)f0;
+void fn_80231094(s32 *top, s32 *bottom, s32 *left, s32 *right) {
+    f32 scale = isDisplayScaledMode() ? 0.9f : 0.85f;
+    f32 margin = 1.0f - scale;
+    s32 horiz = (s32)(0.5f + 0.5f * (640.0f * margin));
+    s32 vert = (s32)(0.5f + 0.5f * (480.0f * margin));
+    *left = horiz;
+    *right = horiz;
+    *top = vert;
+    *bottom = vert;
+    *left = 0xF;
+    *right = 0xF;
+    *top = 0x18;
+    *bottom = 4;
+    if (isLetterboxMode() || isWidescreenMode()) {
+        f32 dx = 0.5f * (640.0f * (1.0f / sDisplayAspectScale - 1.0f));
+        *left -= (s32)(dx < 0.0f ? dx - 0.5f : dx + 0.5f);
+        dx = 0.5f * (640.0f * (1.0f / sDisplayAspectScale - 1.0f));
+        *right -= (s32)(dx < 0.0f ? dx - 0.5f : dx + 0.5f);
     }
 }
 
