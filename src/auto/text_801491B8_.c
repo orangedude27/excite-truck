@@ -29,7 +29,7 @@ extern void advanceActiveTimer(void *);
 extern s32 fn_8014AF58(void *);
 extern void initChildListIterator(void *, void *, s32);
 extern s32 fn_8014AD64(void *);
-extern f32 fn_8014AD6C(void *);
+extern f32 getScaledTimerValue(void *);
 extern void advanceScaledTimer(void *);
 extern s32 isNearlyZero(f32);
 extern int drawEntryText();
@@ -935,7 +935,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
     if ((*((s32 *) (r24 + 0x1254))) != 0)
     {
       advanceScaledTimer(r24);
-      if (((*((u8 *) (r24 + 0x1260))) == 0) && (fn_8014AD6C(r24) > lbl_80561658))
+      if (((*((u8 *) (r24 + 0x1260))) == 0) && (getScaledTimerValue(r24) > lbl_80561658))
       {
         *((u8 *) (r24 + 0x1260)) = 1;
         if ((*((s32 *) (r24 + 0x1258))) != 0)
@@ -943,7 +943,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
           invalidateWidget((void *) 1);
         }
       }
-      if (fn_8014AD6C(r24) > lbl_8056165C)
+      if (getScaledTimerValue(r24) > lbl_8056165C)
       {
         f30 = (f32) fn_8014AD64(r24);
         appendNodeToList(r24 + 0x1244, *((void **) (r24 + 0x1254)));
@@ -1056,7 +1056,7 @@ extern "C" s32 isRacerStillRacing(void *raceState, s32 carIndex) {
 s32 fn_8014AD64(void *object) { return *(s32 *)((u8 *)object + 0x108); }
 
 /* Getter: return the float timer at +0x8 of the object (advanced by advanceScaledTimer). */
-f32 fn_8014AD6C(void *object) {
+f32 getScaledTimerValue(void *object) {
     return *(f32 *)((u8 *)object + 8);
 }
 
