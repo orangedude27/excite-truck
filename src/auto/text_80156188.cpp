@@ -73,9 +73,7 @@ extern "C" void noopTextEntryHandler(s32);
  * fn_80154750. */
 /* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty default handler fn_80154750. */ void adjustThisMinus4CallNoOp(s32 subobjectThis) { fn_80154750(subobjectThis - 4); }
 
-/* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset to
- * recover the base subobject's `this`, then forward to the fn_80154754 reset
- * routine. */
+/* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the fn_80154754 per-slot reset routine. */
 void adjustThisMinus4CallReset(s32 subobjectThis) { fn_80154754(subobjectThis - 4); }
 
 /* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset to
