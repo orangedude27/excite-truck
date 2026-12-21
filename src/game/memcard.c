@@ -326,7 +326,7 @@ void saveGameNow(void) { writeMemCardSaveImage(); }
 /* Hook run before every read of the save image from the memory card (with
  * loadMemCardSaveData) and once during bootstrap: there is nothing to flush or cancel
  * before a read in this build, so it does nothing. */
-void memCardPreReadHook(void) {}
+/* Memory-card module shutdown hook (counterpart of resetMemCardChunks); the module owns no allocation, so nothing is released. */ void memCardPreReadHook(void) {}
 
 #pragma scheduling reset
 /* Return the memory-card save image size: the 0x20D0-byte header plus the data
