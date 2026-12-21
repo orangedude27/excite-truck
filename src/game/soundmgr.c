@@ -252,7 +252,7 @@ extern char lbl_8033BEE8[];
 }
 
 /* Null Mixer device method, vtable slot +0x44 (the Voice Mixer answers it with
- * fn_8020B344): the shipped build compiled the body away, leaving a bare return;
+ * voiceMixerDeviceNoopSlot44): the shipped build compiled the body away, leaving a bare return;
  * nothing in the recovered code calls it directly. */
 void nullMixerDeviceNoopSlot44(void) {
 }
