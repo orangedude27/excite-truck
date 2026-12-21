@@ -180,7 +180,7 @@ void *findPlaneCrossingNode(void *plane, void *node, void *startNode) {
     }
 }
 
-void fn_802A1584(void) {
+void updateZoneLiteThunk(void) {
     /* Tail-call wrapper: run the per-frame entry/timing update in fn_802A9428. */
     fn_802A9428();
 }
@@ -296,7 +296,7 @@ void fn_802A1290(void) {
     float sp10[2];
     float sp8[2];
     s32 n, i, j;
-    float k, sz, a, scale, lo, d, b, hi;
+    float k, a, sz, scale, lo, d, b, hi;
     float t, offsetX, offsetY;
     initZoneLiteDisplay();
     if (shouldShowGroundSflineDebug() != 0) {
@@ -327,9 +327,9 @@ void fn_802A1290(void) {
                 sp10[1] = sp18[1] - lbl_8055F850[1];
                 sp10[0] = sp18[0] - lbl_8055F850[0];
                 t = ((float)mslSqrt(sp10[0] * sp10[0] + sp10[1] * sp10[1]) - b) / d;
-                t = 1.0f < t ? 1.0f : t;
-                t = t > 0.0f ? t : 0.0f;
-                fn_802A0D60((s32)sp8, sp18, lbl_8055F858, lbl_8055F860, (i + j) & 1, 1.5f, 1.0f + t * -1.0f);
+                t = hi < t ? hi : t;
+                t = t > lo ? t : lo;
+                fn_802A0D60((s32)sp8, sp18, lbl_8055F858, lbl_8055F860, (i + j) & 1, lbl_80564708, hi + t * scale);
             }
         }
     } else {

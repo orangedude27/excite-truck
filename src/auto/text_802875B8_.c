@@ -449,7 +449,7 @@ extern "C" void resetRaceSubsystems(void) {
 /* Per-view effects pass: update and draw every effect subsystem for one player view (mode 1 is the second split-screen view, skipped in single player). */ void drawPlayerEffects(s32 mode) {
     /* Dispatch a per-mode update/reset across subsystems; mode 1 is gated by gTwoPlayerMode. */
     if (mode == 1 && (u8)gTwoPlayerMode == 0) return;
-    updateTruckEffectsModeThunk(mode); drawTorchEffects(); fn_802A1584(); renderWater();
+    updateTruckEffectsModeThunk(mode); drawTorchEffects(); updateZoneLiteThunk(); renderWater();
     drawEffectPass(mode); drawEmittersByTexture(mode); noopPlayerEffectResetHook(mode); drawTerrainTrailHandlers(mode);
     tickRaceEffects(mode); drawScreenFlashQuads(); CarMarkers_DrawIfAllowed(); drawCarEffects();
 }
