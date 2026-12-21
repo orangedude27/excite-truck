@@ -367,7 +367,7 @@ void VoiceSnd_cacheVoiceByPath(int self, int dirName, int fileName) {
 
 /* Voice-sound thunk: drop the unused object pointer and forward the SFX0
  * sound-directory name to Spu_QueueSfxDirectory to queue it for playback. */
-void VoiceSnd_queueSfxDirectory(void *self, int dirName) { Spu_QueueSfxDirectory((void *)dirName); }
+/* Voice-sound thunk: drop the unused object pointer and queue the SFX0 sound directory via Spu_QueueSfxDirectory. */ void VoiceSnd_queueSfxDirectory(void *self, int dirName) { Spu_QueueSfxDirectory((void *)dirName); }
 
 extern void Spu_shutdown(void);
 /* Voice-sound shutdown: clear the registered voice-entry count, then tear down
