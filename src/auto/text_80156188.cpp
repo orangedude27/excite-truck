@@ -89,7 +89,7 @@ void adjustThisMinus4CallReset(s32 subobjectThis) { fn_80154754(subobjectThis - 
 /* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset, then forward to noopTextEntryHandler. */ void adjustThisMinus4CallNoOpB(s32 subobjectThis) { noopTextEntryHandler(subobjectThis - 4); }
 
 /* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base subobject's `this`, then forward to fn_8015536C. */
-extern "C" void adjustThisMinus8CallPerCarUpdate(s32 subobjectThis) {
+/* This-adjusting thunk: subtracts the 8-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the fn_8015536C per-car update routine. */ extern "C" void adjustThisMinus8CallPerCarUpdate(s32 subobjectThis) {
     fn_8015536C(subobjectThis - 8);
 }
 
