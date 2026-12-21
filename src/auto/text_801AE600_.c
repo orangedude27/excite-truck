@@ -396,7 +396,7 @@ void fn_801AEBD0(void)
 }
 
 /* No-op teardown stub: called during the menu/bootstrap shutdown sequence but does nothing. */
-void raceResultsTeardownStub(void) {
+/* Empty no-op step in the InitGameMenuSubsystems boot sequence. */ void raceResultsTeardownStub(void) {
 
 }
 
