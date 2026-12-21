@@ -1445,11 +1445,7 @@ extern u8 lbl_803231C0[];
  * a stream backed by memory is always in this state, so it reports true. */
 /* nw4r::snd MemoryFileStream vtable slot 0x38 state predicate; memory-backed streams always report true. */ extern "C" u32 archiveStreamStatePredicate38(void) { return 1; }
 
-/* Slot 0x34 of the nw4r::snd::MemorySoundArchive::MemoryFileStream vtable
- * (lbl_803231D8, installed by OpenStream): the archive-stream state predicate
- * just below archiveStreamStatePredicate38 (0x38), polled alongside IsOpen (0x2C) and IsReady
- * (0x50); a stream backed by memory is always in this state, so it reports
- * true. */
+/* nw4r::snd MemoryFileStream vtable slot 0x34 state predicate; memory-backed streams always report true. */
 extern "C" u32 archiveStreamStatePredicate34(void) { return 1; }
 
 extern "C" u32* fn_800ECFD8(void) {
