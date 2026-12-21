@@ -774,7 +774,7 @@ extern "C" float getWsdPlayerLpfFreq(void *wsdPlayer) {
     return *(float*)((char*)wsdPlayer + 0x2C);
 }
 
-extern "C" float fn_801013D4(void* player) {
+extern "C" float getWsdPlayerPan(void* player) {
     /* Return the sound player's float parameter at +0x28 (the field setWsdPlayerPanAtomic sets). */
     return *(float*)((char*)player + 0x28);
 }
