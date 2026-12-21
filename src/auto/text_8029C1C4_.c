@@ -1934,7 +1934,7 @@ void spawnWaterContactSplash(void *area, void *object, int pointIndex)
 }
 
 /* Default virtual-method stub in the nw4r::ef effect vtable: returns 0 (false). */
-int effectQueryFalseStub(void) {
+/* Default virtual-method stub in the nw4r::ef effect vtable: returns 0 (false). */ int effectQueryFalseStub(void) {
     return 0;
 }
 
