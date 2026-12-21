@@ -4792,10 +4792,10 @@ extern void fn_80168104(void);
     }
 }
 
-/* Default no-op status callback: always reports zero (success / nothing pending). */
-s32 alwaysZeroStatusStub(void) {
-    return 0;
-}
+/* Default no-op status callback of this unit's handler-stub run (sibling of
+ * alwaysTrueStub and noOpHandler): always reports zero (success / nothing
+ * pending); reached only through a handler pointer. */
+s32 alwaysZeroStatusStub(void) { return 0; }
 
 /* Empty default handler: one of a run of do-nothing callbacks this unit hands out
  * where a handler pointer must not be NULL (see alwaysTrueStub / alwaysZeroStatusStub next to it). */
