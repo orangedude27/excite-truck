@@ -3,7 +3,7 @@
 #pragma ppc_psq_save off
 extern void *lbl_8055E430;
 extern char lbl_8055E45D;
-extern char lbl_8055E45F;
+extern char menuHoldsGamePrevFrame;
 extern int gameStateBlock;
 extern int activeCarCount;
 #include <revolution/MTX/vec.h>
@@ -373,7 +373,7 @@ void fn_80177F40(void)
   }
   fn_8026C014(1);
   lbl_8055E45D = lbl_8055E45C;
-  lbl_8055E45F = menuHoldsGameFlag;
+  menuHoldsGamePrevFrame = menuHoldsGameFlag;
   expireReplayHistory(0, lbl_8055E45C);
   saved = physicsReadyFlag;
   active = isTileCaptureActive();
@@ -1202,7 +1202,7 @@ void fn_80178DD4(int arg0)
   field[6] = var_r31;
   field[7] = var_r31;
   menuHoldsGameFlag = var_r31;
-  lbl_8055E45F = var_r31;
+  menuHoldsGamePrevFrame = var_r31;
   lbl_8055E45C = var_r31;
   lbl_8055E45D = var_r31;
   registeredElementCount = var_r31;
@@ -1657,7 +1657,7 @@ char fn_801796B4(void) {
 }
 
 /* Set the "a menu holds the game" flag menuHoldsGameFlag.  The frame update
- * (fn_80177F40) copies it to lbl_8055E45F, whose previous-frame value
+ * (fn_80177F40) copies it to menuHoldsGamePrevFrame, whose previous-frame value
  * fn_801796C4 returns; vehicle/camera code reads it to snap positions instead
  * of following normally.  The challenge level-select menu sets it while it is
  * up (initChallengeLevelSelectMenu) and clears it once the player confirms a choice. */
@@ -1665,10 +1665,10 @@ void fn_801796BC(unsigned char menuActive) {
     menuHoldsGameFlag = menuActive;
 }
 
-extern char lbl_8055E45F;
+extern char menuHoldsGamePrevFrame;
 char fn_801796C4(void) {
     /* Return the second cached global mode flag byte (a per-frame snapshot of menuHoldsGameFlag), paired with fn_801796B4. */
-    return lbl_8055E45F;
+    return menuHoldsGamePrevFrame;
 }
 
 #pragma dont_inline on
