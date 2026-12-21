@@ -1230,8 +1230,8 @@ void fn_801EDF18(void* arg0) {
 #pragma pop
 
 /* Return the model/effect handle (long) stored at +0x48 of the given per-car object. */
-long getRenderObjectModel(void *object) {
-    return *(long *)((char *)object + 0x48);
+/* Return the model/effect handle (long) stored at +0x48 of the given per-car render object. */ long getRenderObjectModel(void *renderObject) {
+    return *(long *)((char *)renderObject + 0x48);
 }
 
 /* Passes the object pointer held in the +0x4D4 pointer array of `table` at
