@@ -155,7 +155,7 @@ void fn_801D9108(s32 userData) { fn_801D8938(userData - 4); }
  * callback is handed the group's +0x4 field, so back the pointer up to the
  * group's start before calling addSurfaceChangeAseTarget, which appends a record to the
  * group's list. */
-void addSurfaceChangeAseTargetCallback(s32 userData) { addSurfaceChangeAseTarget(userData - 4); }
+/* Callback wrapper: back the pointer up to the SurfaceChange_ASE action and append a target request to its list. */ void addSurfaceChangeAseTargetCallback(s32 callbackData) { addSurfaceChangeAseTarget(callbackData - 4); }
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
