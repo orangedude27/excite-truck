@@ -224,7 +224,7 @@ extern "C" void shutdownActionSequenceEffect(void) {
 
 /* Return the action sequence whose name matches, by forwarding (as a tail call)
  * to the global action-sequence list lookup lookupActionSequence; 0 if none is found. */
-void *findActionSequenceByName(const char *name) {
+/* Tail-call wrapper forwarding to lookupActionSequence; returns the matching ActionSequence or 0. */ void *findActionSequenceByName(const char *name) {
     return lookupActionSequence(name);
 }
 
@@ -2022,7 +2022,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         return 0;
     }
     {
-        Vec3 v = obj->vector2(&lbl_8055ACD4, Vec3(f32Zero, f32Zero, f32Zero));
+        const Vec3 &v = obj->vector2(&lbl_8055ACD4, *(const Vec3 *)&Vec3(f32Zero, f32Zero, f32Zero));
         ((float *)out)[9] = v.x;
         ((float *)out)[10] = v.y;
         ((float *)out)[11] = v.z;
@@ -3746,14 +3746,12 @@ extern "C" int fn_801D8634(void *out, void *obj) {
     thing->v3(lbl_80339050);
     *(int *)((char *)out + 0x1C) = surfaceTypeFromName();
     result = (int)out;
-    if (out != 0) {
+    if (result != 0) {
         addToDispatchList((char *)out + 4);
         *(int *)((char *)out + 0x18) = 1;
         result = 1;
         *(float *)((char *)out + 0x10) = 0.0f;
-        goto done;
     }
-done:
     return result;
 }
 
