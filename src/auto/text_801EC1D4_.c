@@ -106,7 +106,12 @@ extern int sscanf(const char *,...);
 #pragma readonly_strings off
 #pragma cplusplus on
 #pragma processor 750
-extern "C" void setupGaugeFromConfig(void *outp, void *obj, int arg2, char *name, int arg4, float f1, float f2) {
+/* Reads a gauge's config entry and up to 8 points from a value-file config
+ * section: the entry's two floats are reference values, each "pos v1,v2"
+ * point gives the needle angle atan2(v1 - ref1, -(v2 - ref2)) and the gauge
+ * position scaled into [rangeLow, rangeHigh]; first/last positions are cached
+ * and the model handle is 0 when the entry is missing. */
+extern "C" void setupGaugeFromConfig(void *gauge, void *config, int modelPool, char *entryName, int gaugeId, float rangeHigh, float rangeLow) {
     struct GaugePoint {
         float pos;
         float angle;
@@ -118,42 +123,42 @@ extern "C" void setupGaugeFromConfig(void *outp, void *obj, int arg2, char *name
         GaugePoint points[8];
         int count;
         int id;
-    } *out = (Gauge *)outp;
-    float a, b, c, d;
-    char buf[0x20];
-    GaugePoint *entry;
-    float scale;
+    } *out = (Gauge *)gauge;
+    float ref1, ref2, cur1, cur2;
+    char nameBuf[0x20];
+    GaugePoint *point;
+    float rangeSpan;
     float zero;
-    float nd;
-    float t;
-    out->id = arg4;
-    if (!((Unk_801EEA64Iface *)obj)->mC(name)) {
+    float negDelta;
+    float scaled;
+    out->id = gaugeId;
+    if (!((ConfigSection *)config)->hasEntry(entryName)) {
         out->handle = 0;
         return;
     }
-    a = 0.0f;
-    b = 0.0f;
-    if (sscanf((char *)((Unk_801EEA64Iface *)obj)->m14(name), "%f, %f", &a, &b) != 2)
-        Abend_Panic("%s: bad format", name);
-    out->handle = createModelHandle(arg2, name, -1);
-    scale = f1 - f2;
+    ref1 = 0.0f;
+    ref2 = 0.0f;
+    if (sscanf((char *)((ConfigSection *)config)->getValue(entryName), "%f, %f", &ref1, &ref2) != 2)
+        Abend_Panic("%s: bad format", entryName);
+    out->handle = createModelHandle(modelPool, entryName, -1);
+    rangeSpan = rangeHigh - rangeLow;
     zero = 0.0f;
     for (out->count = 0; out->count < 8; out->count++) {
-        boundedSprintf(buf, 0x20, "%s%d", name, out->count + 1);
-        if (!((Unk_801EEA64Iface *)obj)->mC(buf))
+        boundedSprintf(nameBuf, 0x20, "%s%d", entryName, out->count + 1);
+        if (!((ConfigSection *)config)->hasEntry(nameBuf))
             break;
-        entry = &out->points[out->count];
-        c = zero;
-        d = zero;
-        if (sscanf((char *)((Unk_801EEA64Iface *)obj)->m14(buf), "%f %f,%f", &entry->pos, &c, &d) != 3)
-            Abend_Panic("gauge %s: bad format", buf);
-        nd = -(d - b);
-        entry->angle = (float)atan2Thunk(c - a, nd);
-        t = entry->pos * scale;
-        entry->pos = t + f2;
+        point = &out->points[out->count];
+        cur1 = zero;
+        cur2 = zero;
+        if (sscanf((char *)((ConfigSection *)config)->getValue(nameBuf), "%f %f,%f", &point->pos, &cur1, &cur2) != 3)
+            Abend_Panic("gauge %s: bad format", nameBuf);
+        negDelta = -(cur2 - ref2);
+        point->angle = (float)atan2Thunk(cur1 - ref1, negDelta);
+        scaled = point->pos * rangeSpan;
+        point->pos = scaled + rangeLow;
     }
     if (out->count < 2)
-        Abend_Panic("gauge %s: pair_count < 2", name);
+        Abend_Panic("gauge %s: pair_count < 2", entryName);
     out->first = out->points[0].pos;
     out->last = out->points[out->count - 1].pos;
 }
