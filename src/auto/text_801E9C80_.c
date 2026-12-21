@@ -7,7 +7,7 @@ f32 getGroundHeightAt(void *, f32, f32);
 
 void resetPendingEntryCount(void);
 
-void fn_801E9C80(void) {
+void noopCarPreviewHook(void) {
     /* Empty stub (returns immediately). */
 }
 
