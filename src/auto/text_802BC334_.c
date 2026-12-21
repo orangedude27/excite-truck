@@ -839,7 +839,7 @@ void *fn_802BD478(int arg0, volatile int *arg1)
 
 #pragma cplusplus on
 extern "C" void fn_802BD5B0(void *arg0, int arg1) {
-    extern int fn_802BD694(int, int);
+    extern int addInts(int, int);
     extern float lbl_80564D30;
     unsigned char *p = (unsigned char *)arg0;
     register unsigned char *entry;
@@ -852,7 +852,7 @@ extern "C" void fn_802BD5B0(void *arg0, int arg1) {
     p[4] = b7; b0 = p[0]; b3 = p[3]; p[7] = b4;
     b1 = p[1]; b2 = p[2]; p[5] = p[6]; p[6] = b5;
     p[0] = b3; p[3] = b0; p[1] = b2; p[2] = b1;
-    *(int *)(p + 4) = fn_802BD694(*(int *)(p + 4), arg1);
+    *(int *)(p + 4) = addInts(*(int *)(p + 4), arg1);
     i = 0; zero = -1.0f; offset = 0;
     while (i < *(unsigned int *)p) {
         unsigned char tmp;
@@ -868,7 +868,7 @@ extern "C" void fn_802BD5B0(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 /* Return the sum of two integers (used to advance a stored value by a delta). */
-int fn_802BD694(int value, int delta) { return value + delta; }
+int addInts(int value, int delta) { return value + delta; }
 
 #pragma push
 void fn_802BD69C(void *arg0, int arg1)
