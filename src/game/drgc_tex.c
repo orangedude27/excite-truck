@@ -960,7 +960,7 @@ extern void gxDrawSyncAlarm(void);
 }
 
 /* Reserve a drgc texture slot for the "handle" texture (name used in the out-of-textures message). */
-void drAllocHandleTexSlot(void) {
+/* Reserve a drgc texture slot for the handle texture (sDrHandleTexName names the requester in the out-of-textures panic). */ void drAllocHandleTexSlot(void) {
     drAllocTexSlot(sDrHandleTexName);
 }
 
