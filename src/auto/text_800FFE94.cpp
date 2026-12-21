@@ -482,8 +482,8 @@ extern "C" void setWsdPlayerField44Atomic(void* wsdPlayer, int value) {
 }
 
 /* Return the integer field at offset 0x44 of this WsdPlayer (set by setWsdPlayerField44Atomic). */
-extern "C" int getWsdPlayerOutputLine(void* player) {
-    return *(int*)((char*)player + 0x44);
+/* WsdPlayer vtable slot 0x7C GetOutputLine: returns mOutputLineFlag (+0x44). */ extern "C" int getWsdPlayerOutputLine(void* wsdPlayer) {
+    return *(int*)((char*)wsdPlayer + 0x44);
 }
 
 extern "C" char lbl_80327930[];
