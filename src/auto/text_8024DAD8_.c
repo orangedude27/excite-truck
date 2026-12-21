@@ -510,7 +510,7 @@ copy_loop:
 
 #pragma pop
 /* Return the 32-bit field at offset 0x1C of `object` (used as a count/limit in menu comparisons). */
-s32 getMenuListEntryCount(void *object) { return *(s32 *)((char *)object + 0x1C); }
+/* Returns the entry count at +0x1C of a menu/selectable-list object. */ s32 getMenuListEntryCount(void *menuList) { return *(s32 *)((char *)menuList + 0x1C); }
 
 /* Address of the 20-byte (0x14) record at `index` in the table whose base
    pointer is stored at `obj` + 0xCC. */
