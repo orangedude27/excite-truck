@@ -2908,7 +2908,7 @@ copied1:
 }
 
 /* Return the number of chassis records in use (ChassisList.count at +8). */
-s32 fn_80252468(void *list) { return *(s32 *)((char *)list + 8); }
+s32 getChassisListCount(void *list) { return *(s32 *)((char *)list + 8); }
 
 /* Returns the base address of the indexed 0x48-byte chassis record in the
    ChassisList's array (the array pointer lives at +4 of the list). */
