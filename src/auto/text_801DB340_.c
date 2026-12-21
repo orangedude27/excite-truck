@@ -1138,9 +1138,9 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
   int mapZ;
   int cellX;
   int cellZ;
+  GroundDesc *ground = (GroundDesc *) gGroundDesc;
   int tileCoordX;
   int tileCoordZ;
-  GroundDesc *ground = (GroundDesc *) gGroundDesc;
   int cellInTileX;
   int cellInTileZ;
   unsigned short tileId;
@@ -1153,6 +1153,7 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
   float roundedX;
   float roundedZ;
   char *layer;
+  int temp;
   if (ground->tiled == 0)
   {
     return 0;
@@ -1167,7 +1168,8 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
   {
     return 0;
   }
-  tileCoordX = cellX / 32;
+  
+  tileCoordX = (cellX / 32);
   tileCoordZ = cellZ / 32;
   mapX = tileCoordX - gGroundMinX;
   cellInTileX = cellX - (tileCoordX * 32);
@@ -1190,7 +1192,9 @@ int fn_801DDA84(int unused, int *out, int max, float x, float z, float thr)
     }
     else
     {
-      node = (char *) ground->nodes + (tileId * 0x894);
+      int temp2;
+      temp2 = tileId * 0x894;
+      node = (char *) ground->nodes + temp2;
     }
   }
   if (node == 0)
