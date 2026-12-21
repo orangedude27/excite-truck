@@ -28,7 +28,7 @@ void fn_801B6660(void) {}
 void fn_801B6664(void) {}
 
 /* Default/stub query hook: always reports false (zero) to the callers that gate optional callbacks on it. */
-s32 isHybridFeatureEnabled(void) {
+/* Stub query hook (hybrid vtable slot): always reports the feature disabled. */ s32 isHybridFeatureEnabled(void) {
     return 0;
 }
 
