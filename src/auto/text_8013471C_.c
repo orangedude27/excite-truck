@@ -186,7 +186,7 @@ void fn_8013477C(void *arg0) {
     initGradeSchedule();
 }
 #pragma pop
-extern void fn_80160AE4(void);
+extern void releaseGradeHandlerAlias(void);
 extern void releaseObstacleParamData(void);
 extern void aiShutdownNoopHook(void);
 extern void clearAiSkillSpeedTableBuilt(void);
@@ -202,7 +202,7 @@ extern void __AXDSPInitCallback_80134770(void);
     void *slotItem;
 
     /* Shut down AX/DSP-related subsystems, free/clear 8 tracked resource slots in aiCarInfoSlots, then reset DSP callback/state. */
-    fn_80160AE4();
+    releaseGradeHandlerAlias();
     releaseObstacleParamData();
     aiShutdownNoopHook();
     clearAiSkillSpeedTableBuilt();

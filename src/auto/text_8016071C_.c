@@ -224,6 +224,6 @@ int getActiveRank(void *alarm) {
 }
 #pragma dont_inline reset
 /* Tail-call wrapper that forwards to releaseGradeHandler. */
-void fn_80160AE4(void) {
+void releaseGradeHandlerAlias(void) {
     releaseGradeHandler();
 }
