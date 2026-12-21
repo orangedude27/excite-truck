@@ -82,7 +82,7 @@ int fn_8027AA48(void); /* extern */
 void hideActiveWindowGroup(s32); /* extern */
 extern char lbl_80341430[16];
 extern char lbl_8034143C[16];
-s32 fn_8023C3CC(void) {
+s32 settingsAdjustDefaultCallback(void) {
     /* Default callback registered in the runSettingsAdjustMenu table: a no-op that always reports 0 (event not handled). */
     return 0;
 }
@@ -107,7 +107,7 @@ extern s32 sEmptyLabel;
 extern s32 clearUiAnimeDirectionMenuCallback(void *);
 extern s32 uiAnimeScriptGetSetValue(void *);
 extern void hideDetailPanelUnlessAlternateMode(void);
-extern s32 fn_8023C3CC(void);
+extern s32 settingsAdjustDefaultCallback(void);
 extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
@@ -142,25 +142,25 @@ extern void runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
 
     menu.entries[1].type = 6;
     menu.entries[1].label = &sEmptyItemLabel;
-    menu.entries[1].value = (void *)fn_8023C3CC;
+    menu.entries[1].value = (void *)settingsAdjustDefaultCallback;
     menu.entries[1].flags = -10;
     menu.entries[1].id = 0x126;
 
     menu.entries[2].type = 6;
     menu.entries[2].label = &sEmptyItemLabel;
-    menu.entries[2].value = (void *)fn_8023C3CC;
+    menu.entries[2].value = (void *)settingsAdjustDefaultCallback;
     menu.entries[2].flags = 10;
     menu.entries[2].id = 0x128;
 
     menu.entries[3].type = 6;
     menu.entries[3].label = &sEmptyItemLabel;
-    menu.entries[3].value = (void *)fn_8023C3CC;
+    menu.entries[3].value = (void *)settingsAdjustDefaultCallback;
     menu.entries[3].flags = -1;
     menu.entries[3].id = 0x125;
 
     menu.entries[4].type = 6;
     menu.entries[4].label = &sEmptyItemLabel;
-    menu.entries[4].value = (void *)fn_8023C3CC;
+    menu.entries[4].value = (void *)settingsAdjustDefaultCallback;
     menu.entries[4].flags = 1;
     menu.entries[4].id = 0x127;
 
