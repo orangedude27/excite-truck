@@ -104,5 +104,5 @@ extern char sNoHandlerForEvtTypeMsg[];
 #pragma pop
 #pragma scheduling on
 /* Empty stub (returns immediately). */
-void fn_801EF184(void) {
+void noopEventUnitStub(void) {
 }

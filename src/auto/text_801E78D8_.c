@@ -246,7 +246,7 @@ void beginRaceScene(long sceneData) {
     extern void destroySceneCallbackSingleton(void);
     extern void shutdownPhysicsModule(void);
     extern void releaseDifficultyInfo(void);
-    extern void fn_801EF184(void);
+    extern void noopEventUnitStub(void);
     extern void noopWorldEndHook(void);
     extern void clearPendingGroundEntriesThunk(void);
     extern void closeResourceTable(void);
@@ -321,7 +321,7 @@ void beginRaceScene(long sceneData) {
     shutdownPhysicsModule();
     releaseDifficultyInfo();
     updateProgressMessage(strings + MSG_PHYSICS_END, PHYSICS_END_TARGET);
-    fn_801EF184();
+    noopEventUnitStub();
     noopWorldEndHook();
     clearPendingGroundEntriesThunk();
     { int notReady = 0; worldReady = (char)notReady; }
