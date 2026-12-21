@@ -45,7 +45,7 @@ void fn_8000ACA8(void) {
     return;
 }
 
-void noopDefaultCallbackFifth(void) {
+/* Fifth empty no-op default callback slot in this module's run of stub callbacks; does nothing in this build. */ void noopDefaultCallbackFifth(void) {
     /* No-op callback stub: another empty default slot in this module's run
        (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, noopDefaultCallbackFifth); does nothing here. */
     return;
