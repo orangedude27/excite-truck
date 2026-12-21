@@ -70,7 +70,7 @@ extern int quantizeToHalfwordLevel(float, float, float);
 extern void DBPrintf_801797A8(const char *, ...);
 extern int quantizeTo4BitLevel(float, float, float);
 extern int quantizeToByteLevel(float, float, float);
-extern int fn_80190E00(void *);
+extern int getDriverRecord(void *);
 extern void *getArenaMaster(void);
 extern s32 isBooleanFlagValue(s32);
 extern s32 isTileClearAtPosition(void *);
@@ -733,7 +733,7 @@ extern "C" void fn_80190388(void *arg0)
         unsigned char flag30 : 1;
         unsigned char flag31 : 1;
     };
-    /* The driver status record handed out by fn_80190E00. */
+    /* The driver status record handed out by getDriverRecord. */
     struct StatusRecord {
         /* 0x0 */ unsigned short value;
         /* 0x2 */ unsigned char b2;
@@ -786,37 +786,37 @@ extern "C" void fn_80190388(void *arg0)
             driver->count = nw;
             gReplayFrameCount = nw;
         }
-        ((StatusRecord *)fn_80190E00(driver))->value =
+        ((StatusRecord *)getDriverRecord(driver))->value =
             ((unsigned short (*)(float, float, float))quantizeToHalfwordLevel)(
                 driver->sub4->d0C(f30), gSteeringMin, lbl_80562088);
-        ((StatusRecord *)fn_80190E00(driver))->b3 =
+        ((StatusRecord *)getDriverRecord(driver))->b3 =
             ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
                 driver->sub4->d14(), gConstFloatZero, gConstFloatOne);
-        ((StatusRecord *)fn_80190E00(driver))->b2 =
+        ((StatusRecord *)getDriverRecord(driver))->b2 =
             ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
                 driver->sub4->d10(), gConstFloatZero, gConstFloatOne);
-        ((StatusRecord *)fn_80190E00(driver))->nib.high =
+        ((StatusRecord *)getDriverRecord(driver))->nib.high =
             ((unsigned char (*)(float, float, float))quantizeTo4BitLevel)(
                 driver->sub4->d18(), gConstFloatZero, gConstFloatOne);
-        ((StatusRecord *)fn_80190E00(driver))->nib.low =
+        ((StatusRecord *)getDriverRecord(driver))->nib.low =
             ((unsigned char (*)(float, float, float))quantizeTo4BitLevel)(
                 driver->sub4->d1C(), gConstFloatZero, gConstFloatOne);
-        ((StatusRecord *)fn_80190E00(driver))->flags.carType =
+        ((StatusRecord *)getDriverRecord(driver))->flags.carType =
             (unsigned char)(driver->sub4->d20() + 1);
-        ((StatusRecord *)fn_80190E00(driver))->flags.flag27 =
+        ((StatusRecord *)getDriverRecord(driver))->flags.flag27 =
             (unsigned char)driver->sub4->d34();
-        ((StatusRecord *)fn_80190E00(driver))->flags.flag28 =
+        ((StatusRecord *)getDriverRecord(driver))->flags.flag28 =
             (unsigned char)driver->sub4->d38();
-        ((StatusRecord *)fn_80190E00(driver))->flags.flag29 =
+        ((StatusRecord *)getDriverRecord(driver))->flags.flag29 =
             (unsigned char)driver->sub4->d3C();
-        ((StatusRecord *)fn_80190E00(driver))->flags.flag30 =
+        ((StatusRecord *)getDriverRecord(driver))->flags.flag30 =
             (unsigned char)driver->sub4->d2C();
-        ((StatusRecord *)fn_80190E00(driver))->flags.flag31 =
+        ((StatusRecord *)getDriverRecord(driver))->flags.flag31 =
             (unsigned char)driver->sub4->d30();
-        ((StatusRecord *)fn_80190E00(driver))->b4 =
+        ((StatusRecord *)getDriverRecord(driver))->b4 =
             ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
                 driver->sub4->d44(), lbl_80562094, gConstFloatOne);
-        ((StatusRecord *)fn_80190E00(driver))->b5 =
+        ((StatusRecord *)getDriverRecord(driver))->b5 =
             ((unsigned char (*)(float, float, float))quantizeToByteLevel)(
                 driver->sub4->d48(), lbl_80562094, gConstFloatOne);
     }
@@ -1100,7 +1100,7 @@ int quantizeToHalfwordLevel(float value, float rangeMin, float rangeMax) {
     return (int)(gConstFloatHalf + (gConstFloatZero + (upper * gHalfwordMax)));
 }
 /* Return the record pointer kept at +0x8 of the audio object (base + index*8). */
-int fn_80190E00(void *obj) { return ((int *)obj)[2]; }
+int getDriverRecord(void *obj) { return ((int *)obj)[2]; }
 
 #pragma dont_inline on
 #pragma cplusplus on
