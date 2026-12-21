@@ -3013,11 +3013,9 @@ __declspec(section ".rodata") extern char lbl_804C97D0[0x60];
 }
 #pragma small_data on
 extern void *gCurrentRenderMode;
+/* Get the current video render mode (the active VI/render config block). */
 void* getCurrentRenderMode(void) {
-#define renderMode gCurrentRenderMode
-    /* Get the current video render mode (the active VI/render config block). */
-    return renderMode;
-#undef renderMode
+    return gCurrentRenderMode;
 }
 
 /* Lighting transform state used by gxLoadLightPosMtx (driven by the CPU-light pass in
