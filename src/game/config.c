@@ -108,7 +108,7 @@ void ConfigCacheWpadSettings(void) {
 }
 
 /** @brief Get the sound mode the game should start in (SCSoundMode). */
-s32 ConfigGetSCSoundMode(void) {
+/* Return the configured SCSoundMode (mono/stereo/surround) the sound mixer should start in. */ s32 ConfigGetSCSoundMode(void) {
     return sConfigSoundMode;
 }
 
