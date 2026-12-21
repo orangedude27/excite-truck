@@ -560,8 +560,9 @@ void MemRingInit(void *ring, s32 baseAddr, s32 sizeBytes) {
     ring->currentUsed = 0;
 }
 #pragma pop
-/* No-op stub that always returns 0 (used as a dummy allocator callback that reports failure). */
-s32 stubFindBlockNull(void) {
+/* Block-lookup stub that always reports "not found" (returns NULL); the allocation
+   routine fn_801288AC calls it before creating a record, and always falls through. */
+void *stubFindBlockNull(void *ring, s32 size) {
     return 0;
 }
 
