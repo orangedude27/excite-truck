@@ -39,7 +39,7 @@ extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern char lbl_8055D110[4];
 extern void *operatorNewArray(void *, void *);
-extern char lbl_8055D118[4];
+extern char sDrHandleTexName[4];
 extern void *drAllocTexSlot(void *queue);
 extern char lbl_8034C4F8[];
 extern char lbl_8034C528[];
@@ -961,7 +961,7 @@ extern void gxDrawSyncAlarm(void);
 
 /* Reserve a drgc texture slot for the "handle" texture (name used in the out-of-textures message). */
 void drAllocHandleTexSlot(void) {
-    drAllocTexSlot(lbl_8055D118);
+    drAllocTexSlot(sDrHandleTexName);
 }
 
 extern void drTexRecordFree(void *);
