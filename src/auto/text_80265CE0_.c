@@ -73,7 +73,7 @@ extern void fn_80128668(void *);
 
 /* No-op stub: invoked in the state-0xD setup sequence of fn_8000AF1C, alongside
    the other subsystem hooks; this build leaves it empty. */
-void fn_80265D74(void) {}
+void mpClientSetupStub(void) {}
 
 /* No-op stub: called during startup subsystem initialization in shutdownGameSession;
    this build leaves it empty. */

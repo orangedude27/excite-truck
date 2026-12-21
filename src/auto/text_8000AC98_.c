@@ -201,7 +201,7 @@ extern void initDebugResources(void), Sound_start(void);
 extern void *memset(void *, int, unsigned int);
 extern void LoadIntOptionValue(int, void *, int *);
 extern int isAllowedSettingValue(int);
-extern void fn_80265D74(void), setHeapVerboseFlag(void), resumeSoundManager(void), resetSoundSystem(void);
+extern void mpClientSetupStub(void), setHeapVerboseFlag(void), resumeSoundManager(void), resetSoundSystem(void);
 extern void gxResetFrameCopyState(int);
 extern void callResetHudOverlaysHook(void);
 extern int Abend_Log();
@@ -282,7 +282,7 @@ void fn_8000AF1C(void *arg0)
     }
     setActiveGameState(state);
   }
-  fn_80265D74();
+  mpClientSetupStub();
   setHeapVerboseFlag();
   resumeSoundManager();
   resetSoundSystem();
