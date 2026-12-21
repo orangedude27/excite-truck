@@ -1385,7 +1385,7 @@ extern void fn_802AEB3C();
 
     BeginScene();
     drawLitBillboardPass(matFieldData);
-    fn_802BDD54();
+    drawTreeVolumesThunk();
     drawMaterialSetGroups(matCacheData);
     resetSkagTableSelectionFilter();
     EndScene();
