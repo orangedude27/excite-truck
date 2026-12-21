@@ -4345,8 +4345,11 @@ extern "C" s32 contain__Q310homebutton3gui13PaneComponentFff(void *this_, f32 x,
     return 0;
 }
 
-// Return the 32-bit field at offset 0x24 of the given GUI component.
-extern "C" s32 getPaneManagerDrawInfo(void *component) { return *(s32 *)((u8 *)component + 0x24); }
+/* homebutton::gui::PaneManager::getDrawInfo (vtable slot +0x44): return the
+ * nw4hbm::lyt::DrawInfo the pane manager draws its layout with (offset 0x24). */
+extern "C" void *getPaneManagerDrawInfo(void *paneManager) {
+    return *(void **)((u8 *)paneManager + 0x24);
+}
 
 #pragma cplusplus on
 extern "C" void draw__Q310homebutton3gui13PaneComponentFv(void *arg0) {
