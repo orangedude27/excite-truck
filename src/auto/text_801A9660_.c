@@ -2283,7 +2283,7 @@ extern "C" void postObstacleHitEvent(void *obstacle, float *hitVelocity, float *
 }
 
 /* Return this object's active-flag byte at offset 0x220. */
-unsigned char fn_801ADA7C(void *object) {
+unsigned char getObstacleActiveFlag(void *object) {
     return ((unsigned char *)object)[0x220];
 }
 
