@@ -61,7 +61,8 @@ long fn_80160C18(void) {
     return 0;
 }
 
-/* Return the constant 5.0f (the original keeps it as a .sdata2 float, lbl_80561834). */
+/* Constant accessor stub: returns the float 5.0 (the original keeps it as the
+ * .sdata2 float lbl_80561834); no direct callers in the decomp. */
 float alwaysReturnsFiveF32Stub(void) {
     return 5.0f;
 }
