@@ -6546,7 +6546,7 @@ extern "C" f32 getShapeRadius(void *shape) {
     *(s32*)((u8*)container + 0x180) = -1;
 }
 
-extern "C" f32 fn_801A5114(void *object) {
+extern "C" f32 getShapeOuterRadius(void *object) {
     /* Return the floating-point field at offset 0x30 of object. */
     return ((f32 *)object)[0x30 / 4];
 }
