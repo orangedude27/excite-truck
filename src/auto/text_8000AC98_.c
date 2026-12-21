@@ -38,10 +38,10 @@ int alwaysFalseDefaultCallback(void) { return 0; }
     return;
 }
 
+/* Empty default callback slot at 0x8000ACA8 in this module's run of stub
+   callbacks (noopDefaultCallbackFirst, alwaysFalseDefaultCallback,
+   noopDefaultCallbackThird, noopDefaultCallbackFifth); does nothing in this build. */
 void noopRunCallbackSlot(void) {
-    /* No-op callback stub: another empty default slot in this module's run
-       (noopDefaultCallbackFirst, alwaysFalseDefaultCallback, noopDefaultCallbackThird, noopRunCallbackSlot, noopDefaultCallbackFifth);
-       does nothing in this build. */
     return;
 }
 
