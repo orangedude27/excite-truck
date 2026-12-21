@@ -1390,7 +1390,8 @@ unsigned char getRedChannelBits16(unsigned int packedColor) { return (unsigned c
 /* Return the timestamp (f32 at offset 0x10) that stampNodeTimestamp wrote on this node. */
 f32 getNodeTimestamp(void *node) { return *(f32 *)((u8 *)node + 0x10); }
 
-/* Return the current node (the s32 word at +4) of this linked-list iterator; zero when exhausted. */
+/* Return the current node of the linked-node iterator (the pointer at +4,
+ * zero when exhausted); read by advanceNodeIterator's loop condition. */
 s32 getIteratorCurrentNode(void *it) { return ((s32 *)it)[1]; }
 
 /* Advance the iterator to its next node and return whether a current node remains. */
