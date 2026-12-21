@@ -928,7 +928,7 @@ s32 getSelectorAltIndexEntry(void *selector) {
 }
 
 /* Set the selector's item count (offset 0x14). */
-void fn_8023AECC(void *selector, s32 count) {
+void setSelectorItemCount(void *selector, s32 count) {
     (*(s32 *)((char *)selector + 0x14)) = count;
 }
 
