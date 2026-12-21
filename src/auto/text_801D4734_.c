@@ -3607,8 +3607,8 @@ struct EmbeddedTrackEffectAse {
 
 /* state() of an EmbeddedTrackEffect_ASE action-sequence element (vtable slot +0x18):
  * report the element's state field (+0x04), which its start/update methods step through. */
-int getEmbeddedTrackAseState(void *element) {
-    return ((AseElementHeader *)element)->state;
+int getEmbeddedTrackAseState(AseElementHeader *element) {
+    return element->state;
 }
 
 /* EmbeddedTrackEffectAse::Start: if the cue is ready, stamp its start with the
