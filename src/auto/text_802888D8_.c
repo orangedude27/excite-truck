@@ -711,9 +711,9 @@ void *__dt__Q210JASDrumSet5TPercFv_802894F4(void *self, int shouldDelete) {
     return self;
 }
 
+/* Forwarding thunk (bare tail call) to initPercussionTable: clears the 0xA0-byte emitter/percussion
+   table and seeds each entry from its note track; used by the exhaust-smoke manager setup. */
 int resetPercussionTable(int table) {
-    /* Reset the 0xA0-byte emitter/percussion table at `table` by forwarding to
-     * the implementation in initPercussionTable. */
     return initPercussionTable(table);
 }
 
