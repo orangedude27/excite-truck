@@ -2316,6 +2316,6 @@ long getObstacleNotifier(void *owner) {
 }
 
 /* Activates the object whose handle is passed in arg1 via activateObstacle; arg0 is the unused interface owner. */
-void activateObstacleThunk(void *owner, long obj) {
-    activateObstacle((void *)obj);
+/* Interface thunk: activate the obstacle passed as the handle argument, ignoring the interface owner. */ void activateObstacleThunk(void *unusedOwner, long obstacle) {
+    activateObstacle((void *)obstacle);
 }
