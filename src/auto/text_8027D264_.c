@@ -384,10 +384,10 @@ void fn_8027D880(void *effect) {
 }
 
 extern void getArrayElement(void *);
-/* Effect method: index the embedded int array at +0x14 via getArrayElement
-   (the index argument passes through unchanged in r4). */
-void getEffectDataElement(void *effect) {
-    getArrayElement((char *)effect + 0x14);
+/* Effect getter: return the element at `index` of the effect object's embedded int array at +0x14
+ * (getArrayElement(effect + 0x14, index); the index passes through in r4). */
+int getEffectDataElement(void *effect, int index) {
+    return ((int (*)(void *, int))getArrayElement)((char *)effect + 0x14, index);
 }
 
 /* Return the int field at offset 0xC of the nw4r::ef effect object. */
