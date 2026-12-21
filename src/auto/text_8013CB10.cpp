@@ -2967,7 +2967,7 @@ extern "C" s32 isSpinning(void *);
 extern "C" void resetZoneEntryCounters(void *);
 extern "C" ZoneState28 getZoneState28Copy(ZoneState28);
 extern "C" s32 advanceToNextZone(void *);
-extern "C" void fn_80142650(void *);
+extern "C" void recordCarEntryCheckpoint(void *);
 extern "C" s32 fn_801427DC(void *, s32);
 extern "C" s32 getTimeBonusScore(void *, void *);
 extern "C" void invalidateWidget(void *);
@@ -3064,7 +3064,7 @@ extern "C" void fn_80141574(char *arg0) {
                                         startTimer(e + 0xD0);
                                     *(s32 *)(e + 0x100) = 0;
                                 }
-                                fn_80142650(e);
+                                recordCarEntryCheckpoint(e);
                                 fn_801421D8(self, e);
                                 if (*(s32 *)(e + 0xE8) == *(s32 *)(cfg + 4)) {
                                     s32 base = *(s32 *)(getCurrentZoneEntry(self) + 4);
@@ -3586,7 +3586,7 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
 }
   extern "C" f32 __fabsf(f32);
 #pragma scheduling invalid_target
-extern "C" void fn_80142650(void *arg0)
+extern "C" void recordCarEntryCheckpoint(void *arg0)
 {
   u8 *base = (u8 *) arg0;
   s32 tmp5 = (*((s32 *) (base + 0xE4))) + 1;
