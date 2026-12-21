@@ -1370,7 +1370,7 @@ extern "C" void evaluateActiveDeityNode(void *deitySlot, s32 nodeIndex, s32 valu
 
 extern s32 buildBoundSetList(const char *);
 extern void addToggleRow(const char *, u8 *);
-extern s32 *fn_801769D8(u8);
+extern s32 *getConfiguredCarCount(u8);
 extern s32 operatorNewArray(s32, void *);
 extern void *constructNewArray(void *, void *, s32, s32);
 extern void *getContestLapCount(void);
@@ -1413,7 +1413,7 @@ extern void *constructSubtaskTmgr(s32);
     mode = (flags >> 8) & 1;
     sDeityMode = mode;
     sArenaEventEnabled = (flags >> 9) & 1;
-    slotCount = *fn_801769D8(mode);
+    slotCount = *getConfiguredCarCount(mode);
     sDeitySlotCount = (void *)slotCount;
     sPcarSlotCount = 0;
     pool = operatorNewArray((slotCount << 7) + 0x10, resourceBase + 0x130);
@@ -1813,9 +1813,9 @@ extern "C" void fn_801B2910(void) {
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         ((Obj *)((u8 *)sDeitySlotTable + j))->v0();
     }
-    for (s32 k = 0; k < (s32)sDeitySlotCount; k++) {
-        u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (k << 7) + 8) - 1;
-        sDeitySlotOrderTable[idx] = k;
+    for (i = 0; i < (s32)sDeitySlotCount; i++) {
+        u32 idx = *(s32 *)((u8 *)sDeitySlotTable + (i << 7) + 8) - 1;
+        sDeitySlotOrderTable[idx] = i;
     }
     if (sSubtaskManager != 0) {
         ((Obj *)sSubtaskManager)->v7();

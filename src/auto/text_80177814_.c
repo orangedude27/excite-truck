@@ -1055,7 +1055,7 @@ extern unsigned char lbl_8055E45C;
 extern void __AXDSPInitCallback_801D0CF0(void);
 extern void __AXDSPInitCallback_801D32D0(void);
 extern void getRaceStateBlock(void);
-extern int *fn_801769D8(void);
+extern int *getConfiguredCarCount(void);
 extern int PumpSystemTasks(void);
 extern int taggedMemAlloc(void *, int);
 extern int operatorNewArray(int, void *);
@@ -1125,7 +1125,7 @@ void fn_80178DD4(int arg0)
   int *field;
   void *object;
   __AXDSPInitCallback_801D0CF0();
-  activeCarCount = *fn_801769D8();
+  activeCarCount = *getConfiguredCarCount();
   createCarelemgrPair();
   fn_801DF6FC();
   pathmanCreate();
