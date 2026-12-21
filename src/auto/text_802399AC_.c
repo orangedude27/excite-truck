@@ -1278,7 +1278,7 @@ void fn_8023B368(void) {}
 
 /* No-op default virtual method (compiles to a bare return), paired with the
    constant-false getter defaultVirtualGetterReturnsFalse in the same dispatch table. */
-void fn_8023B400(void) {}
+void noOpDefaultVirtualMethod(void) {}
 
 /* Constant predicate (returns 0 / false); a default virtual getter reached
  * through a dispatch table. */
