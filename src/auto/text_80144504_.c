@@ -282,7 +282,7 @@ void fn_80144CD0(float *out, float *vec, float (*m)[4])
 /* Empty no-op stub -- an unimplemented callback/virtual slot that does nothing
  * (a bare 'blr').  It sits with the default return-FALSE predicates
  * ringChallengeFalseQueryStub and defaultFalseQueryStub, at the end of this stretch of math helpers. */
-void noopMatrixElementInit(void) {
+/* No-op constructor for 0x30-byte matrix elements (array-element init sibling of noopVec3ElementInit); compiles to a bare blr. */ void noopMatrixElementInit(void) {
 }
 
 /* Default false predicate at vtable offset 0x3C of the RingChallenge base-class
