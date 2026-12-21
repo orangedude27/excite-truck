@@ -10115,7 +10115,7 @@ extern "C" void updateWidgetBindings(void *);
     /* Empty no-op: a default widget vtable method with no behaviour. */
 }
 
-extern "C" void noopWidgetVtableMethodFC(void) {
+/* Empty no-op widget vtable method at 0x802298FC; paired with the no-op at noopWidgetVTableMethod. */ extern "C" void noopWidgetVtableMethodFC(void) {
     /* Empty no-op: another default callback with no behaviour, paired with the
      * no-op at noopWidgetVTableMethod. */
 }
