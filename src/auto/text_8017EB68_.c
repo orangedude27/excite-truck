@@ -2035,7 +2035,7 @@ int fn_8018176C(void *object) {
 }
 
 /* Return the unsigned control-flag byte at offset 0x5D of this object. */
-int fn_80181774(void *object) {
+int getThrottlePressedFlag(void *object) {
     return ((struct Di718 *)object)->flag5D;
 }
 
