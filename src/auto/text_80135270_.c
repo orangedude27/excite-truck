@@ -5,7 +5,7 @@ extern char sModuleDtorRecord_8055E098[4];
 extern void fn_8000D838(void *);
 
 void registerDtor_8055E098(void) {
-    /* Constructor: register this unit's 0x31-tagged static-destructor record on the global chain. */
+    /* .ctors thunk: chain this module's static-destructor record onto the global list so it runs at program exit. */
     fn_8000D838(sModuleDtorRecord_8055E098);
 }
 
