@@ -3667,7 +3667,7 @@ extern "C" void fn_800DB76C(f32 *out, void *self, f32 *arg2) {
     *outValue = -1;
 }
 
-extern "C" void emptyLayoutNoOpHook(void) {
+/* Empty default hook in the nw4hbm layout code; no action to perform. */ extern "C" void emptyLayoutNoOpHook(void) {
     /* Empty default hook in the nw4hbm layout code; no action to perform. */
 }
 
