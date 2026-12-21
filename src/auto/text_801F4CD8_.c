@@ -116,7 +116,7 @@ void initClothSystems(void) {
 }
 
 /* Run one wind/simulation pass (simulateFabricGroup) over the global cloth group held in gFabricGroup. */
-void simulateClothSystems(void) {
+/* Per-frame cloth step: runs one simulation pass (simulateFabricGroup) over the global cloth group gFabricGroup, after updateWind. */ void simulateClothSystems(void) {
     simulateFabricGroup(gFabricGroup);
 }
 
