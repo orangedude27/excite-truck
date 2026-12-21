@@ -141,7 +141,7 @@ void fn_801EA400(void) {
     stepSceneWithEBContext(param);
 }
 
-char isFixedViewMode(void) {
+/* Return the camera/scene fixed-view-mode flag gFixedViewMode: when set, callers use fixed projection constants and scene context 2; cleared by resetViewToDefaults. */ char isFixedViewMode(void) {
     /* Returns the camera/scene mode flag byte gFixedViewMode. When set, callers
      * pick the fixed projection constants and scene context [2] instead of the
      * player-driven FOV and scene context [1]; cleared by resetViewToDefaults when the
