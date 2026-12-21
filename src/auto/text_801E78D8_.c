@@ -775,7 +775,7 @@ void* getSceneEntryCount(void) {
 
 extern void *sCurrentPlayerIndex;
 /* Return CurrentPlayerIndex (sCurrentPlayerIndex), the index of the active player (-1 as the "use current" sentinel). */
-void* getCurrentPlayerIndex(void) {
+/* Return sCurrentPlayerIndex, the index of the active player. */ void* getCurrentPlayerIndex(void) {
     return sCurrentPlayerIndex;
 }
 
