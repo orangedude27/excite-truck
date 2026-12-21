@@ -323,7 +323,7 @@ void fn_80204004(void) {
  * fn_80204054 and its "TERRAIN SYSTEM IS LYING: no terrain is really at %.2f,
  * %.2f" warning.  No function in the game calls it, so the terrain subsystem
  * simply leaves this entry point empty. */
-void noopTerrainDefaultHook(void) {
+/* Empty, uncalled default of the terrain unit's hook run; does nothing in this build. */ void noopTerrainDefaultHook(void) {
 
 }
 
