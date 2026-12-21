@@ -5082,7 +5082,7 @@ extern "C" void AXFXSetHooks_8009CDB0(void *, void *);
 extern "C" void AXRegisterAuxACallback(void *, void *);
 extern "C" void *allocHomeButtonFxMemory(u32);
 extern "C" void freeHomeButtonFxMemory(u32);
-extern "C" void fn_8009BFBC(void);
+extern "C" void AXFXReverbHiAuxACallback(void);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DF0, lbl_80560DF4;
 extern "C" void GXSetCullMode(s32);
 extern "C" void GetLayoutRect__Q34nw4lyt6LayoutCFv(f32 *, void *);

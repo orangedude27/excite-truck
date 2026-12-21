@@ -28630,7 +28630,7 @@ s32 AXFXReverbHiExpShutdownCb(AXFX_REVERBHI_EXP_VIEW* fx) {
  * as the Aux-A callback).  It only casts the buffer update and the effect
  * context back to their real types and hands them to the exponential reverb's
  * block processor - a sibling call, so no frame is built. */
-void fn_8009BFBC(void *chans, void *context) {
+void AXFXReverbHiAuxACallback(void *chans, void *context) {
     AXFXReverbHiExpCallback((AXFX_BUFFERUPDATE_VIEW *)chans,
                             (AXFX_REVERBHI_EXP_VIEW *)context);
 }

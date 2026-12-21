@@ -1989,35 +1989,35 @@ extern s32 VFiPFCACHE_WriteData(void *, s32, s32, s32, u16, u32 *, s32);
 extern s32 vfMemset(s32, s32);
 #pragma push
 #pragma opt_strength_reduction off
-extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1)
-{
-  void *sp10;
-  s32 spC;
-  u32 sp8;
-  s32 base;
-  s32 i;
-  s32 ret;
-  ret = vfClaimCachePage(arg0, -1, &sp10, &spC);
-  if (ret != 0)
-  {
-    return ret;
-  }
-  base = (*((s32 *) (((u8 *) arg0) + 0x30))) + ((arg1 - 2) << (*(((u8 *) arg0) + 0x21)));
-  for (i = 0; ((u32) i) < (*(((u8 *) arg0) + 6)); i++)
-  {
-    if ((readVolumeData(arg0, *((s32 *) (((u8 *) sp10) + 8)), base + i, 0, *((u16 *) arg0), &sp8, 1) != 0) || ((*((u16 *) arg0)) != sp8))
-    {
-      break;
-    }
-    vfMemset(*((s32 *) (((u8 *) sp10) + 8)), arg1 * 0);
-    if ((VFiPFCACHE_WriteData(arg0, *((s32 *) (((u8 *) sp10) + 8)), base + i, 0, *((u16 *) arg0), &sp8, 1) != 0) || (sp8 != (*((u16 *) arg0))))
-    {
-      break;
-    }
-  }
+extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1) {
+    void *sp10;
+    s32 spC;
+    u32 sp8;
+    s32 base;
+    s32 i;
+    s32 ret;
 
-  VFiPFCACHE_FreeFATPage_800A8E10(arg0, sp10);
-  return 0;
+    ret = vfClaimCachePage(arg0, -1, &sp10, &spC);
+    if (ret != 0)
+        return ret;
+
+    base = *(s32 *)((u8 *)arg0 + 0x30) + ((arg1 - 2) << *((u8 *)arg0 + 0x21));
+    for (i = 0; (u32)i < *((u8 *)arg0 + 6); i++) {
+        if (readVolumeData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
+                        0, *(u16 *)arg0, &sp8, 1) == 0 &&
+            *(u16 *)arg0 == sp8) {
+            vfMemset(*(s32 *)((u8 *)sp10 + 8), 0);
+            if (VFiPFCACHE_WriteData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
+                            0, *(u16 *)arg0, &sp8, 1) != 0 ||
+                sp8 != *(u16 *)arg0)
+                break;
+        } else {
+            break;
+        }
+    }
+
+    VFiPFCACHE_FreeFATPage_800A8E10(arg0, sp10);
+    return 0;
 }
 #pragma pop
 /* Resolve a position in a file's FAT chain: use a cached cluster-map entry when one covers it, otherwise walk the FAT through the volume's sector I/O. Sets *foundInCache when the answer came from the cached map; returns 0 on success or a FAT error code. */ extern "C" s32 VFiPFFAT_GetChainEntryNoPage(void *fileInfo, u32 clusterIndex, u32 *outCluster, u32 *foundInCache)
@@ -8689,7 +8689,7 @@ extern "C" void AXFXSetHooks_8009CDB0(void *, void *);
 extern "C" void AXRegisterAuxACallback(void *, void *);
 extern "C" void *allocHomeButtonFxMemory(u32);
 extern "C" void freeHomeButtonFxMemory(u32);
-extern "C" void fn_8009BFBC(void);
+extern "C" void AXFXReverbHiAuxACallback(void);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DF0, lbl_80560DF4;
 extern "C" void GXSetCullMode(s32);
 extern "C" void GetLayoutRect__Q34nw4lyt6LayoutCFv(f32 *, void *);

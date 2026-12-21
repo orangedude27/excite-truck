@@ -5085,7 +5085,7 @@ extern "C" void AXFXSetHooks_8009CDB0(void *, void *);
 extern "C" void AXRegisterAuxACallback(void *, void *);
 extern "C" void *allocHomeButtonFxMemory(u32);
 extern "C" void freeHomeButtonFxMemory(u32);
-extern "C" void fn_8009BFBC(void);
+extern "C" void AXFXReverbHiAuxACallback(void);
 extern "C" f32 lbl_80560DC8, lbl_80560DCC, lbl_80560DF0, lbl_80560DF4;
 extern "C" void GXSetCullMode(s32);
 extern "C" void GetLayoutRect__Q34nw4lyt6LayoutCFv(f32 *, void *);
@@ -5147,9 +5147,9 @@ extern "C" void setupAuxAReverb(void *arg0) {
     ((AXFX_REVERBHI *)(self + 0x5E8))->crosstalk = zero;
     ((AXFX_REVERBHI *)(self + 0x5E8))->mix = mix;
     AXFXReverbHiInit((AXFX_REVERBHI *)(self + 0x5E8));
-    /* fn_8009BFBC is the AXFXReverbHiCallback() stub: it tail-calls
+    /* AXFXReverbHiAuxACallback is the AXFXReverbHiCallback() stub: it tail-calls
      * AXFXReverbHiExpCallback() with this reverb as its context */
-    AXRegisterAuxACallback((void *)fn_8009BFBC, (AXFX_REVERBHI *)(self + 0x5E8));
+    AXRegisterAuxACallback((void *)AXFXReverbHiAuxACallback, (AXFX_REVERBHI *)(self + 0x5E8));
     TRKSetCCMask1(0x8000);
     TRKSetCCMask2(0);
     TRKSetCCMask3(0);
