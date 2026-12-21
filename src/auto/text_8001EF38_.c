@@ -143,7 +143,7 @@ void addPendingCounterValue(void) {
 #undef GetAchCounterValue
 }
 
-s32 fn_8001EF9C(s32 coefIndex) {
+s32 getAchievementSrcCoefId(s32 coefIndex) {
 #define GetAchCoefId getSrcCoefResolvedId
     /* Thunk: return the resolved id of the achievements source-coefficient entry at coefIndex. */
     return GetAchCoefId(coefIndex);

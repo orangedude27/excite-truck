@@ -96,7 +96,7 @@ struct Loc_8025AA90 {
 #pragma pop
 
 extern void *operatorNew(int, const char *);
-extern int fn_8001EF9C(int, int, int, const void *, const void *);
+extern int getAchievementSrcCoefId(int, int, int, const void *, const void *);
 extern int RegisterTextureByName(void *, int, float);
 extern int runDescriptorUiFlow(int *, int, int, int);
 extern void setUiAnimeForceActiveFlag(void);
@@ -132,7 +132,7 @@ extern "C" int fn_80259224(void **arg0) {
     extern unsigned char *getAchievementLevelName(int, int);
     extern int boundedSprintf(char *, int, const char *, int);
     extern int getAchievementLevelValue(int, int);
-    extern int fn_8001EF9C(int, int, int, const void *, const void *);
+    extern int getAchievementSrcCoefId(int, int, int, const void *, const void *);
     extern void onAchievementScriptValue(int, float);
     extern char lbl_803450F8[];
     extern int lbl_80498E98[5];
@@ -254,7 +254,7 @@ extern "C" int fn_80259224(void **arg0) {
     *(int *)(((char *)frame + 0x1B4 - 8)) = 0;
     *(int *)(((char *)frame + 0x1B8 - 8)) = 0;
 
-    result = fn_8001EF9C(*(int *)((char *)arg0 + 0x18), 0x13, 5,
+    result = getAchievementSrcCoefId(*(int *)((char *)arg0 + 0x18), 0x13, 5,
                          lbl_8055C264, lbl_8055C264);
 
     *(int *)(((char *)frame + 0x1C0 - 8)) = 3;
@@ -387,7 +387,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 #define FS(t, o) (*(t *)((char *)frame + (o) - 8))
 typedef int (*fn9c8_t)(int, void *, void *, void *, void *, void *, void *, void *);
-#define EF9C8 ((fn9c8_t)fn_8001EF9C)
+#define EF9C8 ((fn9c8_t)getAchievementSrcCoefId)
 #define D8 ((int (*)(char *, int, const char *, ...))boundedSprintf)
 int fn_8025978C(void **arg0)
 {
