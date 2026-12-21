@@ -372,6 +372,6 @@ extern "C" void loadTechDemoActZones(void *master) {
 #pragma pop
 
 /* No-op stub (empty function). */
-void fn_80171CE0(void) {
+void noopEmptyTriggerHandlerB(void) {
 }
 

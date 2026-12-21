@@ -162,10 +162,10 @@ public:
 /* Callback wrapper: forward to loadTechDemoActZones with the pointer backed up to its enclosing structure (userData - 4). */ void loadTechDemoActZonesCallback(int userData) { loadTechDemoActZones(userData - 4); }
 
 /* Callback wrapper (like callEmptyHandlerCallback above): hand the callback's userData to
- * fn_80171CE0 backed up to its enclosing structure (userData - 4).  Like
- * noopEmptyTriggerHandler, fn_80171CE0 is one of these handlers that the game left empty:
+ * noopEmptyTriggerHandlerB backed up to its enclosing structure (userData - 4).  Like
+ * noopEmptyTriggerHandler, noopEmptyTriggerHandlerB is one of these handlers that the game left empty:
  * its body is a single blr, so this wrapper does nothing at runtime. */
-/* Callback wrapper: forward to the game-left-empty handler fn_80171CE0 with userData backed up to its enclosing structure (userData - 4); does nothing at runtime. */ void callEmptyHandlerCallbackB(int userData) { fn_80171CE0(userData - 4); }
+/* Callback wrapper: forward to the game-left-empty handler noopEmptyTriggerHandlerB with userData backed up to its enclosing structure (userData - 4); does nothing at runtime. */ void callEmptyHandlerCallbackB(int userData) { noopEmptyTriggerHandlerB(userData - 4); }
 
 /* Return nonzero if the indexed record has a nonzero flag at offset 0x20 + LFO table index (+0x30). */
 /* Report whether the controller mapped to the given pad index currently has pressed the button whose offset is field-offset table entry 12 (0 when the pad is unavailable or the button is up). */ int isPadAction12Pressed(int padIndex) {
