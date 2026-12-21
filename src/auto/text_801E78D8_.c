@@ -119,7 +119,7 @@ void buildSceneSoundGroupTable(long scene) {
 
 #pragma dont_inline on
 /* Reset the global sound-group count to zero during scene init, clearing all registered sound groups. */
-void fn_801E797C(void) { setSoundGroupCount(0); }
+void resetSoundGroupCount(void) { setSoundGroupCount(0); }
 
 #pragma push
 #pragma pool_data on
@@ -267,7 +267,7 @@ void beginRaceScene(long sceneData) {
     WorldObject *obj;
 
     HomeMenu_setMode(0);
-    fn_801E797C();
+    resetSoundGroupCount();
     fn_80203FE8();
     shutdownModPool();
     clearSplitScreenViewRegions();
