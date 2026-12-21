@@ -382,9 +382,9 @@ extern s32 sColorNameTableB[];
     vec[2] = z;
 }
 
-extern unsigned long lbl_80559E94;
-// Getter returning a pointer to the "Move" name string (lbl_80559E94).
-unsigned long *getMoveName(void) { return &lbl_80559E94; }
+extern unsigned long sMoveNameString;
+// Getter returning a pointer to the "Move" name string (sMoveNameString).
+unsigned long *getMoveName(void) { return &sMoveNameString; }
 
 /* Returns the packed opaque blue color 0xFF0000FF (0xAARRGGBB). */ int getBlueColor(void) {
     /* Return the packed color 0xFF0000FF - opaque blue in 0xAARRGGBB form. */
@@ -500,7 +500,7 @@ void fn_801494EC(void *arg0, float *arg1, float *arg2)
   while (0);
 }
 
-extern unsigned long lbl_80559E94;
+extern unsigned long sMoveNameString;
 extern unsigned long sResizeMenuLabel;
 extern s32 sScaleMenuLabel;
 extern void formatTime(void *arg0, s32 arg1, s32 arg2);
@@ -1065,7 +1065,7 @@ extern f32 sOneScale;
 extern f32 sTimerStep;
 extern void hideOutOfTimeOverlay(void);
 extern u32 updateTargetScorePanel(s32, void *, void *, s32);
-extern unsigned long lbl_80559E94;
+extern unsigned long sMoveNameString;
 /* Advance the object's +0x8 float timer by sTimerStep, scaled by getGlobalTimeScale() when the game-flow state is 2, otherwise by sOneScale. */ void advanceScaledTimer(void *owner) {
     /* Advance the float timer at +0x8 by a fixed rate, scaled by the frame step
      * when getGameFlowState() reports state 2. */
@@ -6668,7 +6668,7 @@ extern "C" void loadTriggerAndPuddleData(s32 course) {
     }
 }
 
-extern unsigned long lbl_80559E94;
+extern unsigned long sMoveNameString;
 extern unsigned long sResizeMenuLabel;
 extern s32 getGameFlowState(void);
 extern f32 getGlobalTimeScale(void);
