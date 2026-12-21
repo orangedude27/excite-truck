@@ -4,7 +4,7 @@
 extern char sDtorRecord_80144F38[4];
 extern void fn_8000D838(void *queue);
 /* Register this unit's static-destructor record (sDtorRecord_80144F38) on the global destructor chain. */
-void linkStaticDtorRecord(void) {
+/* Startup (.ctors) thunk: register this unit's static-destructor record on the global chain. */ void linkStaticDtorRecord(void) {
     fn_8000D838(sDtorRecord_80144F38);
 }
 
