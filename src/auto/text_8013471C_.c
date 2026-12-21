@@ -701,7 +701,7 @@ void nullDriverStub0x20(void) {
 }
 
 /* NullDriver AIDriver virtual slot 8 (vtable offset 0x28) default implementation: a no-op, like the
- * other unused virtuals in this NullDriver vtable (nullDriverUnusedVirtual0x20/0x24). */
+ * other unused virtuals in this NullDriver vtable (nullDriverStub0x20/0x24). */
 /* NullDriver AIDriver virtual slot 8 (vtable offset 0x28): no-op default, like the other unused NullDriver/ParkDriver virtuals in this file. */ void nullDriverNoopSlot0x28(void) {
 }
 
