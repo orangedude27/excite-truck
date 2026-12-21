@@ -1105,7 +1105,8 @@ void fn_801602B0(void) {
 }
 
 s32 field3CAddr(s32 object) {
-    /* Field-offset helper: return a pointer to the field at +0x3C of the given object. */
+    /* Field-offset helper: return a pointer to the field at +0x3C of the given object;
+     * callers (stepBallBody and others) treat it as a sub-object and read fields inside it. */
     return object + 0x3C;
 }
 
