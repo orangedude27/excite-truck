@@ -597,7 +597,7 @@ extern float lbl_80563610, lbl_80563614, lbl_80563658, lbl_80563664, lbl_8056366
 
 extern s32 isWidescreenMode(void);
 extern s32 isLetterboxMode(void);
-extern s32 fn_802C9A68(void);
+extern s32 isDisplayScaledMode(void);
 extern f32 sDisplayAspectScale, lbl_80563610, lbl_80563614, sAnimHalf;
 extern f32 lbl_80563670, lbl_80563674, lbl_80563678, lbl_8056367C;
 void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
@@ -605,7 +605,7 @@ void fn_80231094(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     #pragma scheduling invalid_target
     f32 f2, f0, f1, f3, f4;
     s32 r5, r6;
-    f32 mode = fn_802C9A68() ? 0.9f : 0.85f;
+    f32 mode = isDisplayScaledMode() ? 0.9f : 0.85f;
     f0 = 1.0f;
     f3 = f0 - mode;
     f2 = 640.0f;
