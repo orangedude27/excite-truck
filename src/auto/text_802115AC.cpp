@@ -798,7 +798,7 @@ extern "C" int stricmp(const char *, const char *);
   return 0;
 }
 // Default no-op callback used by the layout builder when a node has no handler: returns 0.
-extern "C" s32 defaultNoOpHandler(void) { return 0; }
+/* Default no-op callback used by the layout builder when a node has no handler: returns 0. */ extern "C" s32 defaultNoOpHandler(void) { return 0; }
 
 #define releaseHandle  fn_8022E4BC
 #define destroyLayout  unloadLayout
