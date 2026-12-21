@@ -372,7 +372,7 @@ int findNearestEntryIndex(void *owner, void *target) {
 extern void *memset(void *, int, unsigned long);
 extern int findMRJTItemValue(int, void *, void *);
 extern void CarStateCopyOut(int, void *);
-extern void fn_80279CD8(void *);
+extern void initEmbeddedCarState(void *);
 extern void Abend_Panic(void *, ...);
 extern void *getContestSlotEntry(int);
 static inline void transform_8018(Vec_8018 *dest, const float *m, const Vec_8018 *src) {
@@ -463,7 +463,7 @@ extern "C" void fn_8018C5A0(char *arg0, char *arg1)
   }
   else
   {
-    fn_80279CD8(arg0 + 0x1E44);
+    initEmbeddedCarState(arg0 + 0x1E44);
   }
   *((Blob290_8018 *) (arg0 + 0x20F8)) = *((Blob290_8018 *) (arg0 + 0x1E44));
   {

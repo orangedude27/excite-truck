@@ -428,5 +428,5 @@ void CarStateCopyIn(unsigned char *entry, unsigned char *buffer) {
 /* Tail-call wrapper: forwards its buffer pointer (left in r3) to initCarStateEntryFields,
    which clears and initializes the 0x2B4-byte colour-table blob held at +0x1E44
    of the parent object. */
-void fn_80279CD8(void) { initCarStateEntryFields(); }
+void initEmbeddedCarState(void) { initCarStateEntryFields(); }
 
