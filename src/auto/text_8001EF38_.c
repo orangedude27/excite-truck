@@ -143,11 +143,9 @@ void addPendingCounterValue(void) {
 #undef GetAchCounterValue
 }
 
+/* Thunk: return the resolved id (unk8) of the achievements source-coefficient entry at `coefIndex`. */
 s32 getAchievementSrcCoefId(s32 coefIndex) {
-#define GetAchCoefId getSrcCoefResolvedId
-    /* Thunk: return the resolved id of the achievements source-coefficient entry at coefIndex. */
-    return GetAchCoefId(coefIndex);
-#undef GetAchCoefId
+    return getSrcCoefResolvedId(coefIndex);
 }
 
 /* Return the achievement level reached by a value for the given achievement counter. */ s32 getAchievementLevel(s32 counter, s32 value) {
