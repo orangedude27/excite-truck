@@ -3405,7 +3405,7 @@ extern "C" void *gResourceSetList;
 extern "C" s32 releaseResourceRef(void *arg0, void *arg1, s32 arg2);
 
 /* Thin C-linkage alias forwarding to the refcounted resource release releaseResourceRef. */
-extern "C" s32 releaseResourceEntry(void *ownerPtr, void *onRelease, s32 releaseArg) {
+/* C-linkage alias that forwards to releaseResourceRef, dropping one reference on a loaded resource entry. */ extern "C" s32 releaseResourceEntry(void *ownerPtr, void *onRelease, s32 releaseArg) {
     return releaseResourceRef(ownerPtr, onRelease, releaseArg);
 }
 
