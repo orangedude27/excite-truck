@@ -2714,9 +2714,13 @@ extern "C" int GetCurrentPlayingDspAddress__Q46nw4hbm3snd6detail7AxVoiceCFv(void
     return address;
 }
 
-/* Voice-mix alias: forwards its four arguments unchanged to fn_800E6A44 via a tail call. */
-extern "C" void setVoiceAdpcmLoopMix(void *arg0, int arg1, int arg2, void *arg3) {
-    fn_800E6A44(arg0, arg1, arg2, arg3);
+extern "C" void SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail14AdpcmLoopParam(
+    AxVoice *voice, int channelIndex, int format, const unsigned short *param);
+/* Tail-call alias: forwards voice, channel index, format and ADPCM loop params
+ * straight to AxVoice::SetAxAdpcmLoop. */
+extern "C" void setVoiceAdpcmLoopMix(AxVoice *voice, int channelIndex, int format, const unsigned short *param) {
+    SetAxAdpcmLoop__Q46nw4hbm3snd6detail7AxVoiceFiQ56nw4hbm3snd6detail7AxVoice6FormatPCQ46nw4hbm3snd6detail14AdpcmLoopParam(
+        voice, channelIndex, format, param);
 }
 
 extern "C" void spuSetVoiceType(unsigned short);
