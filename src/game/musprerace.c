@@ -434,7 +434,7 @@ void musicPreRaceUpdate(void) {
  * timeline's "sound" command (fn_801C4CE8) calls it when the record names one
  * sound (rec+0xC != -1) and its sibling musicPreRaceAllTracksStub when the record names all
  * of them (-1), so this is the "act on the named pre-race track" hook; the
- * retail timeline leaves it a no-op, like musicPreRaceAllTracksStub, fn_8020C8FC,
+ * retail timeline leaves it a no-op, like musicPreRaceAllTracksStub, musicPreRaceSoundCommandStub,
  * fn_8020C918 and fn_8020C91C.  The module's live entry points are
  * setAudioActive (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
@@ -446,7 +446,7 @@ void musicPreRaceUpdate(void) {
  * timeline's "sound" command (fn_801C4CE8) calls it when the record's sound id
  * (rec+0xC) is -1, i.e. aimed at every pre-race track at once, where
  * musicPreRaceNamedTrackStub handles a single named track.  Both hooks do nothing here, like
- * fn_8020C8FC, fn_8020C918 and fn_8020C91C; the module's live entry points are
+ * musicPreRaceSoundCommandStub, fn_8020C918 and fn_8020C91C; the module's live entry points are
  * setAudioActive (audio-active flag), setMusicMixerVolume (master volume) and
  * setMusicFadeTarget (fade target). */
 void musicPreRaceAllTracksStub(void) {
@@ -461,7 +461,7 @@ void musicPreRaceAllTracksStub(void) {
  * musicPreRaceAllTracksStub, fn_8020C918 and fn_8020C91C it does nothing in this build; the
  * module's live entry points are setAudioActive (audio-active flag),
  * setMusicMixerVolume (master volume) and setMusicFadeTarget (fade target). */
-void fn_8020C8FC(void) {
+void musicPreRaceSoundCommandStub(void) {
 
 }
 
@@ -488,7 +488,7 @@ void fn_8020C8FC(void) {
  * silenced the music with setMusicVolumeScaledBySaved(0.0f) (which scales the saved demo
  * volume into setMusicVolumeSetting) it asks this module to mute its own tracks too by
  * calling it with 1; the retail build ignores the request, like the debug
- * timeline hooks musicPreRaceNamedTrackStub, musicPreRaceAllTracksStub and fn_8020C8FC.  The module's live
+ * timeline hooks musicPreRaceNamedTrackStub, musicPreRaceAllTracksStub and musicPreRaceSoundCommandStub.  The module's live
  * entry points are setAudioActive (audio-active flag), setMusicMixerVolume (master
  * volume), setMusicFadeTarget (fade target) and fn_8020C91C (song id picked by the
  * kiosk/demo selection). */
@@ -502,7 +502,7 @@ void fn_8020C918(s32 muteRequested) {
  * just before stopping the global music with stopMusic and entering that
  * demo, and again with the -1 "no song" sentinel once the demo is running.
  * The retail module ignores both calls, like musicPreRaceNamedTrackStub, musicPreRaceAllTracksStub,
- * fn_8020C8FC and fn_8020C918; its live entry points are setAudioActive
+ * musicPreRaceSoundCommandStub and fn_8020C918; its live entry points are setAudioActive
  * (audio-active flag), setMusicMixerVolume (master volume) and setMusicFadeTarget (fade
  * target). */
 void fn_8020C91C(s32 songId) {

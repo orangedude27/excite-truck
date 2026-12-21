@@ -612,7 +612,7 @@ extern char lbl_8055E7FC, lbl_8055E7E8, lbl_8055E7E9, lbl_8055E7E3;
 extern f32 lbl_805629A8;
 extern u32 getActivePhysicsCommandFlags(void);
 extern s32 getVehicleSlotIndex(s32);
-extern void fn_8020C8FC(void);
+extern void musicPreRaceSoundCommandStub(void);
 extern void musicPreRaceAllTracksStub(void);
 /* Count registered objects into sPlayerCount, allocate the 0xC300-byte "action_list" timeline table, and seed it from the intrlude.val value file (fn_801C3D88). */ void initDebugTimeline(void) {
     /* Count active player slots, allocate the action list buffer, and initialize it. */
@@ -697,7 +697,7 @@ extern void musicPreRaceAllTracksStub(void);
         return;
     }
     if ((u8)sPendingFlag != 0) {
-        fn_8020C8FC();
+        musicPreRaceSoundCommandStub();
         musicPreRaceAllTracksStub();
         sPendingFlag = 0;
     }
@@ -885,7 +885,7 @@ __repair_literal = 4;
                 break;
             case 1:
                 Abend_Log(str + 0x320, *(s32 *)(rec + 0xc), *(u8 *)(rec + 0x15), *(u8 *)(rec + 0x14));
-                if (*(u8 *)(rec + 0x15) != 0) fn_8020C8FC();
+                if (*(u8 *)(rec + 0x15) != 0) musicPreRaceSoundCommandStub();
                 if (*(u32 *)(rec + 0xc) == 0xFFFFFFFF) musicPreRaceAllTracksStub();
                 else musicPreRaceNamedTrackStub();
                 if (*(u8 *)(rec + 0x14) == 0) lbl_8055E7E9 = 1;
