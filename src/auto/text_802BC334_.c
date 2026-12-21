@@ -63,7 +63,7 @@ int UMatItem_IsDyno();
     /* Receiver-preserving tail call to UMatItem's is-dyno predicate: forwards the
    material item in r3 and its boolean result in r3, acting as the "is a dyno item"
    filter predicate in the material-item list. */
-void fn_802BC3DC(void) {
+void UMatItem_IsDynoThunk(void) {
     UMatItem_IsDyno();
 }
 
@@ -485,7 +485,7 @@ extern "C" void fn_802BCBDC(void) {
         return;
     half = halfExtentScale;
     for (i = 0; (item = ((void *(*)(void *, int))(*(void ***)sTreeValueFile)[3])(sTreeValueFile, i)) != 0; i++) {
-        if (((int (*)(void *))fn_802BC3DC)(item) != 0) {
+        if (((int (*)(void *))UMatItem_IsDynoThunk)(item) != 0) {
             count = *(int *)((char *)&sTreeVolumeList + 4);
             entry = *(char **)&sTreeVolumeList + count * 0x60;
             *(int *)((char *)&sTreeVolumeList + 4) = count + 1;
