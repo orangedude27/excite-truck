@@ -2466,7 +2466,7 @@ extern "C" void fn_80148244(void) {
 
 extern "C" u32 sSaveMenuLabel;
 /* Return the address of the static "Save" label string held in sSaveMenuLabel. */
-extern "C" u32 *fn_80148264(void) {
+extern "C" u32 *getSaveMenuLabel(void) {
     return &sSaveMenuLabel;
 }
 
