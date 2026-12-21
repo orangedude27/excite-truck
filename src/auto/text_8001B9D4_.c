@@ -181,7 +181,7 @@ extern void statLockHookBase(void);
     ((s32 *)record)[1] = -1;
 }
 
-void fn_8001BA68(void *element) {
+void noopVec3ElementInit(void *element) {
     /* No-op default constructor for 12-byte (Vec3) elements of the global object table; leaves the element untouched. */
 }
 

@@ -708,7 +708,7 @@ extern char lbl_80336A60[];
 extern int lbl_8055A920;
 extern float lbl_805628B4;
 extern void *memcpy(void *, const void *, unsigned long);
-extern void fn_8001BA68(void *);
+extern void noopVec3ElementInit(void *);
 extern void fn_801BA088(void *, int, int, int);
 extern void Abend_Log(const char *, ...);
 extern void GXInitLightAttnA_80144B44(void *, float, float, float);
@@ -748,7 +748,7 @@ void carPostUpdate(void) {
         cx = (char *)cxBuffer + carSlot * 0x14; /* cxList */
         cs = (char *)csRecords + carSlot * 0x1F0; /* csList */
         mass = (char *)massRecords + carSlot * 0xB0; /* massList */
-        fn_8001BA68(massPos);
+        noopVec3ElementInit(massPos);
         copyFloatVector3(massPos, mass);
         if (((int (*)(float *))isMassPositionValid)(massPos) == 0) {
             Abend_Log(illegalPosFmt, massPos[0], massPos[1], massPos[2]);
@@ -758,7 +758,7 @@ void carPostUpdate(void) {
             ((void *(*)(void *, void *))copyFloatVector4)(cs, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x10, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x20, ((void *(*)(void *, void *))copyFloatVector4)(cs + 0x30, ((void *(*)(void *, float, float, float, float))setFloatVector4)(cs4, zeroF, zeroF, zeroF, zeroF)))));
             copyFloatVector3(massPos, mass);
         }
-        fn_8001BA68(localAxis);
+        noopVec3ElementInit(localAxis);
         copyFloatVector3(localAxis, mass + 0x30);
         {
             char *wheelSrc = cs + 0x40;
@@ -767,7 +767,7 @@ void carPostUpdate(void) {
             int wheel = 0;
             char *posDst = cs + 0x150;
             do {
-                fn_8001BA68(wheelPos);
+                noopVec3ElementInit(wheelPos);
                 copyFloatVector3(wheelPos, wheelSrc);
                 groundInfo = 0xFF;
                 GXInitLightAttnA_80144B44(normal, zeroF, oneF, zeroF);

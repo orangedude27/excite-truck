@@ -7,7 +7,7 @@ extern char lbl_803582C0[];
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void __register_global_object(void *, void *, void *);
-extern void fn_8001BA68(void);
+extern void noopVec3ElementInit(void);
 extern void initMapMarkerRecord(void);
 extern void freeMapMarkerRecordIfAllocated(void);
 extern void freeMapMarkerRecordArray(void);
@@ -19,7 +19,7 @@ void fn_8001B92C(void) {
     #pragma scheduling 603
     fn_8000D838(lbl_8055D5A8);
     lbl_8055D5B0 = 0x7f000000;
-    fn_8002F53C(base + 0, fn_8001BA68, 0, 0xc, 0x15);
+    fn_8002F53C(base + 0, noopVec3ElementInit, 0, 0xc, 0x15);
     fn_8002F53C(base + 0x108, initMapMarkerRecord, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
     __register_global_object(0, freeMapMarkerRecordArray, base + 0xfc);
     fn_8002F53C(base + 0x248, initUnsetValues, 0, 0x48, 4);

@@ -529,19 +529,19 @@ void fn_8015F3FC(void *arg0)
 
     if ((index == ((*((volatile int *) (gParamEntryRegistry + 4))) - 1)) && ((*((unsigned short *) (((char *) (*((int *) gParamEntryRegistry))) + offset))) < i))
     {
-      src = (int *) (*((int *) gParamEntryRegistry));
       out = *((int **) (&gSortedParamIndex));
-      max = out[1];
+      src = (int *) (*((int *) gParamEntryRegistry));
       items = (int *) out[0];
+      max = out[1];
       out[1] = max + 1;
       items[max] = (int) src;
     }
     else
     {
-      src = (int *) (((char *) (*((int *) gParamEntryRegistry))) + offset);
       out = *((int **) (&gSortedParamIndex));
-      max = out[1];
+      src = (int *) (((char *) (*((int *) gParamEntryRegistry))) + offset);
       items = (int *) out[0];
+      max = out[1];
       out[1] = max + 1;
       items[max] = (int) src;
     }
@@ -904,7 +904,7 @@ extern void fn_801602D4(void *, int *, void *, unsigned char, float);
 extern void expandVec2ToVec3(void *, void *);
 extern int fn_8019321C(void *, void *, void *);
 extern int copyPoint2D(int, void *);
-extern void fn_8001BA68(void *);
+extern void noopVec3ElementInit(void *);
 extern int getRecordPlayerCount(void);
 extern void getVehicleSlotIndex(int);
 extern void getRegisteredObject(void);
@@ -1034,7 +1034,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                 ((void (*)(void *))fn_801602B0)(sp28);
                 fn_8019321C(sp28, sp18, sp68);
                 if (arg1 != 0) copyPoint2D(arg1, sp28);
-                fn_8001BA68(sp40);
+                noopVec3ElementInit(sp40);
                 expandVec2ToVec3(sp40, sp28);
             }
         }

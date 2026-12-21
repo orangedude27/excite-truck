@@ -914,13 +914,13 @@ block_22:
                         fn_802B0114();
                         fn_802B0114();
                         temp_r14_4 = (s32) &sp120 & ((s32) (-var_r27 | var_r27) >> 0x1F);
-                        fn_8001BA68(&sp68);
+                        noopVec3ElementInit(&sp68);
                         getTerrainGridCellPosition(&sp68, 0, (int)*(s16 *)((u8 *)(temp_r3_5) + 4), (int)*(s16 *)((u8 *)(temp_r26) + 2));
                         if (temp_r14_4 != 0) {
                             vec3Copy(temp_r14_4, &sp68);
                         }
                         if (temp_f22 != temp_f21) {
-                            fn_8001BA68(&sp74);
+                            noopVec3ElementInit(&sp74);
                             temp_r4_7 = *(s16 *)((u8 *)(temp_r26) + (6));
                             if (temp_r4_7 < 2) {
                                 var_r0_4 = 0;
@@ -1002,14 +1002,14 @@ block_22:
                                 if (temp_f22 == temp_f21) {
                                     *(var_r15 + temp_r31) = addTerrainGridPoint(temp_r4_10, temp_r0_2);
                                 } else {
-                                    fn_8001BA68(&sp8C);
+                                    noopVec3ElementInit(&sp8C);
                                     if ((u16) *var_r25 > -3U) {
                                         copyPointFromBuffer(lbl_8055F974, &sp8C);
                                     } else {
                                         temp_r7_4 = *(s16 *)((u8 *)(temp_r3_5) + (4));
                                         getTerrainGridCellPosition(&sp8C, 0, (s16) (temp_r7_4 + (temp_r30 * (s16) *var_r22)), (s16) (*(s16 *)((u8 *)(temp_r26) + (2)) + (temp_r30 * (s16) *var_r23)));
                                     }
-                                    fn_8001BA68(&sp98);
+                                    noopVec3ElementInit(&sp98);
                                     getTerrainGridCellPosition(&sp98, 0, temp_r4_10, sp148);
                                     lerpVector3(&spA4, &sp8C, &sp98, temp_f21);
                                     *(var_r15 + temp_r31) = appendPointToGlobalState((int)&spA4);
@@ -1091,7 +1091,7 @@ loop_119:
                                 temp_r3_11 = (u8 *)getSkagbagRecordAddress((int *)var_r27, var_r15_3);
                                 temp_r17 = temp_r16 + temp_r3_11;
                                 if ((s32) *(s32 *)((u8 *)(temp_r17) + (0xC)) != 0) {
-                                    fn_8001BA68(&spB0);
+                                    noopVec3ElementInit(&spB0);
                                     scaleAddVec3(&spB0, &sp120, &spF0 + (*(u16 *)((u8 *)(temp_r3_11) + (0xA)) * 0xC), *(f32 *)((u8 *)(temp_r3_11) + (0)));
                                     scaleAddVec3(&spB0, &spB0, &spF0 + (((*(u16 *)((u8 *)(temp_r3_11) + (0xA)) + 1) & 3) * 0xC), *(f32 *)((u8 *)(temp_r3_11) + (4)));
                                     if (var_r15_3 < sp10) {

@@ -8,7 +8,7 @@ extern "C" float s_floatEpsilon[];
 extern float lbl_80562928;
 extern "C" {
 void GXInitLightAttnA_80144B44(void *, float, float, float);
-void fn_8001BA68(float *);
+void noopVec3ElementInit(float *);
 float floatMax(float, float);
 void fn_80144CD0(float *, float *, int);
 void intVec3Copy(int *, int *);
@@ -944,10 +944,10 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
             f23 = f31 + y;
             f24 = f31 + z;
             intVec3Copy((int *)localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
-            fn_8001BA68(viewPos);
+            noopVec3ElementInit(viewPos);
             fn_80144CD0(viewPos, localPos, mtx);
-            fn_8001BA68(worldVec);
-            fn_8001BA68(scaledVec);
+            noopVec3ElementInit(worldVec);
+            noopVec3ElementInit(scaledVec);
             intVec3Copy((int *)matVec, (int *)vecA);
             scaleAddVec3(scaledVec, (float *)(*(int *)((char *)effect + 0x28) + vecOff), matVec, lbl_80562900);
             fn_80144CD0(worldVec, scaledVec, mtx);
@@ -978,7 +978,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
                     viewPos[2] = -f24;
             }
             transformPoint((int *)(*(int *)((char *)effect + 0x24) + vecOff), viewPos, mtx);
-            fn_8001BA68(dirVec);
+            noopVec3ElementInit(dirVec);
             vec3_sub(dirVec, localPos, (int *)(*(int *)((char *)effect + 0x24) + vecOff));
             f24 = floatMax(vectorSquaredLength(dirVec), lbl_8056293C);
             scaleAddVec3(normalSum, normalSum, dirVec, f29 * *(float *)(*(int *)((char *)effect + 0x34) + vecIdx));

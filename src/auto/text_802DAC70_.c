@@ -6,11 +6,11 @@ extern unsigned char gBoneLightDtorRecord;
 extern float gBoneMatrixTable[];
 extern float cpuLightParams[];
 extern void fn_80144DC8(void);
-extern void fn_8001BA68(void);
+extern void noopVec3ElementInit(void);
 #define pushStaticDtorRecord fn_8000D838
 #define constructArrayElements fn_8002F53C
 #define noopMatrixCtor fn_80144DC8   /* no-op ctor for 0x30-byte matrix elements */
-#define noopVecCtor fn_8001BA68      /* no-op ctor for 0xC-byte vec elements */
+#define noopVecCtor noopVec3ElementInit      /* no-op ctor for 0xC-byte vec elements */
 
 #pragma scheduling invalid_target
 /* .ctors initializer for the bone/light tables: register the module's static

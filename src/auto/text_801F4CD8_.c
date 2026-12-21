@@ -200,7 +200,7 @@ static inline Vertex_801F4F9C lerp_vertex(const Vertex_801F4F9C *a, const Vertex
 }
 
 extern void *constructNewArray();
-extern void fn_8001BA68();
+extern void noopVec3ElementInit();
 extern char lbl_8033ADD4[];
 extern char lbl_8033ADE8[];
 
@@ -732,7 +732,7 @@ void fn_801F5970(void *arg0, void *arg1) {
 
     temp = total * 12 + 0x10;
     mem = operatorNewArray(temp, lbl_8033ADD4);
-    mem = constructNewArray(mem, fn_8001BA68, 0, 12, total);
+    mem = constructNewArray(mem, noopVec3ElementInit, 0, 12, total);
     *(char **)(self + 0) = mem;
     *(char **)(self + 4) = mem;
     *(char **)(self + 8) = mem + count * 12;
@@ -787,7 +787,7 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     float var_f0, var_f0_2, var_f0_3, var_f0_4;
     int temp_r0, temp_r0_2, temp_r0_3, temp_r0_4;
     float var_f29, var_f28, var_f27, var_f26, temp_f0_5, var_f1_5;
-    int var_r3, var_r3_2, var_r3_3, var_r3_4, var_r0, var_r0_2, var_r0_3, var_r0_4;
+    int var_r0, var_r0_2, var_r0_3, var_r0_4, var_r3, var_r3_2, var_r3_3, var_r3_4;
     var_f31 = PSQUATMultiply((void *)(arg1 + 0x30), (void *)(arg1 + 0x48));
     temp_f1 = PSQUATMultiply((void *)arg1, (void *)(arg1 + 0x18));
     if (temp_f1 > var_f31) var_f31 = temp_f1;
@@ -798,16 +798,17 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
         *(int *)((char *)arg0 + 0x2C) = 2;
         *(int *)((char *)arg0 + 0x30) = 2;
     } else if (!(arg4 & 1)) {
-        register var_r3 = 2;
+        var_r3 = 2;
         temp_r0 = (int)(var_f31 * *(float *)(arg1 + 0x60));
-        if (2 < temp_r0) var_r3 = temp_r0;
+        if (temp_r0 > 2) var_r3 = temp_r0;
         var_r0 = 8;
-        if (8 > var_r3) var_r0 = var_r3;
+        if (var_r3 < 8) var_r0 = var_r3;
+        temp_f1_2 = *(float *)(arg1 + 0x64);
         var_r3_2 = 2;
-        temp_r0_2 = (int)(var_f30 * *(float *)(arg1 + 0x64));
-        var_r0_2 = 4;
-        if (temp_r0_2 > 2) var_r3_2 = temp_r0_2;
         *(int *)((char *)arg0 + 0x2C) = var_r0;
+        temp_r0_2 = (int)(var_f30 * temp_f1_2);
+        if (temp_r0_2 > 2) var_r3_2 = temp_r0_2;
+        var_r0_2 = 4;
         if (var_r3_2 < 4) var_r0_2 = var_r3_2;
         *(int *)((char *)arg0 + 0x30) = var_r0_2;
     } else {
@@ -817,10 +818,13 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
         var_r0_3 = 8;
         if (8 > var_r3_3) var_r0_3 = var_r3_3;
         var_r3_4 = 2;
-        temp_r0_4 = (int)(lbl_80562FD0 * (var_f30 * *(float *)(arg1 + 0x64)));
-        if (2 < temp_r0_4) var_r3_4 = temp_r0_4;
-        var_r0_4 = 4;
+        temp_f0_4 = *(float *)(arg1 + 0x64);
+        temp_f1_2 = lbl_80562FD0;
+        temp_f1 = var_f30 * temp_f0_4;
         *(int *)((char *)arg0 + 0x2C) = var_r0_3;
+        temp_r0_4 = (int)(temp_f1_2 * temp_f1);
+        if (temp_r0_4 > 2) var_r3_4 = temp_r0_4;
+        var_r0_4 = 4;
         if (var_r3_4 < 4) var_r0_4 = var_r3_4;
         *(int *)((char *)arg0 + 0x30) = var_r0_4;
     }
@@ -1107,10 +1111,10 @@ void fn_801F6778(float *out, int count, float *angles, float offset, float scale
   float buf[4];
   float d1;
   float m;
-  float d2;
-  float a0;
   float a1;
   float a2;
+  float a0;
+  float d2;
   float f4;
   float f31;
   float d0;

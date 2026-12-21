@@ -1351,7 +1351,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     extern void intVec3Copy(void *, void *);
     extern void *DrawList_getGlobalDrawDirection(void);
     extern void addScaledVec2(void *, void *, void *, float);
-    extern void fn_8001BA68(void *);
+    extern void noopVec3ElementInit(void *);
     extern float getGroundHeightAndNormal(void *, float, float);
     extern float dotVec2(void *, void *);
     extern float remapRange(float,float,float,float,float);
@@ -1384,7 +1384,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
     addScaledVec2(a,arg1,c,lbl_80564CDC);
     fn_801602B0(f);
     addScaledVec2(f,arg1,b,lbl_80564CC4);
-    fn_8001BA68(j);
+    noopVec3ElementInit(j);
     {
         float diff = getGroundHeightAndNormal(j,f[0],f[1]);
         if (diff != lbl_80564CD8) {
@@ -1753,12 +1753,12 @@ void resetRenderStatistics(void) {
 #pragma pop
 void fn_802BAFF8(void ***arg0, int *arg1) {
     int zero = 0;
-    void *entry;
     arg0 = (void ***)*arg0;
-    while ((entry = *(void **)arg0) != 0) {
+    while (*(void **)arg0 != 0) {
+        void *entry = *(void **)arg0;
         void *queue = *(void **)((char *)entry + 4);
         int *slot = 0;
-        void *pool = *(void * volatile *)&gRecordManager;
+        void *pool = *(void **)&gRecordManager;
         int count;
         if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
             void *node = 0;

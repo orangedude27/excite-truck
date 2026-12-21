@@ -907,7 +907,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
     extern unsigned short lbl_802F9B20[6];
     extern float *GXInitLightAttnA_80144B44(void *, float, float, float);
     extern unsigned int packRGBAColor(int,int,int,int);
-    extern void fn_8001BA68(void *);
+    extern void noopVec3ElementInit(void *);
     extern void vec3_sub(void *,void *,void *);
     extern void mat3x4Copy(void *,void *);
     extern int vec3Copy();
@@ -928,7 +928,7 @@ void fn_801F2E88(void *arg0, void *arg1) {
         void *camera = DrawList_getCurrentMatrix();
         int frame;
         float v1,v,u1,u,fu,fv;
-        fn_8001BA68(vec);
+        noopVec3ElementInit(vec);
         pos = (char *)p + 0x20;
         vec3_sub(vec,pos,(char *)camera + 0x24);
         normalizeVectorInPlace(vec);

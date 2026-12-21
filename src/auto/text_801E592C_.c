@@ -239,7 +239,7 @@ s32 fn_801E5E24(volatile long arg0, void *arg1, s32 arg2, void *arg3)
 #pragma pop
 
 extern void mat33Mul(void *, void *, void *);
-extern void fn_8001BA68(void *);
+extern void noopVec3ElementInit(void *);
 extern void addVec3(void *, void *, void *);
 extern void vec3_sub(void *, void *, void *);
 extern void transpose3x3Matrix(void *);
@@ -279,7 +279,7 @@ void fn_801E65BC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4)
             rot = b->rot;
             transpose3x3Matrix(&rot);
             mat33Mul(&out[idx], &src, &rot);
-            fn_8001BA68(&tmp);
+            noopVec3ElementInit(&tmp);
             Mtx33MultVec(&tmp, &b->pos, &out[idx]);
             vec3_sub(&out[idx].v[9], &b->pos, &tmp);
             addVec3(&out[idx].v[9], &out[idx].v[9], &src.v[9]);

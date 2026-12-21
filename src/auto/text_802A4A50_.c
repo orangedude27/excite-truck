@@ -35,7 +35,7 @@ extern s32 operatorNew(s32, char *);
 extern s32 fn_802A6944(s32, s32, s32);
 extern s32 operatorNewArray();
 extern s32 constructNewArray(s32, void *, s32, s32, s32);
-extern void fn_8001BA68(void);
+extern void noopVec3ElementInit(void);
 extern char lbl_80349CAC[];
 extern s32 lbl_8055CBC0;
 extern char lbl_80349CA0[];
@@ -791,15 +791,11 @@ check:
 
 #pragma scheduling on
 void *fn_802A5AE8(void *arg0, s32 arg1, s32 arg2) {
-char *__repair_addr;
-
     s32 size = arg1 * 0xC;
     s32 buffer = ((s32 (*)(s32, void *, s32, s32))operatorNewArray)(size + 0x10, lbl_80349CA0, arg1, size);
-    *(s32 *)arg0 = constructNewArray(buffer, (void *)fn_8001BA68, 0, 0xC, arg1);
+    *(s32 *)arg0 = constructNewArray(buffer, (void *)noopVec3ElementInit, 0, 0xC, arg1);
     *(s32 *)((u8 *)arg0 + 8) = arg1;
-__repair_addr = (char *)((u8 *)arg0 + 0xC);
-
-    *(s32 *)(__repair_addr) = RegisterTextureByName((void *)lbl_8055CBBC, 0);
+    *(s32 *)((u8 *)arg0 + 0xC) = RegisterTextureByName((void *)lbl_8055CBBC, 0);
     *(s32 *)((u8 *)arg0 + 0x10) = RegisterTextureByName((void *)lbl_8055CBB8, 0);
     *(s32 *)((u8 *)arg0 + 0x1C) = arg2;
     initSnowEmitter(arg0);
@@ -812,15 +808,17 @@ extern s32 mistItemCount;
 s32 destroySnowSystem(s32 arg0, s32 arg1)
 {
   s32 temp;
+  s32 b;
   s32 *p = (s32 *)arg0;
   if (arg0 != 0)
   {
-    s32 a = p[4];
-    releaseTextureRef(a);
-    p[4] = -1;
-    releaseTextureRef(p[3]);
+    s32 neg = -1;
+    releaseTextureRef(p[4]);
+    b = p[3];
+    p[4] = neg;
+    releaseTextureRef(b);
     temp = p[0];
-    p[3] = -1;
+    p[3] = neg;
     if (temp != 0)
     {
       freeNewArrayBlock(temp - 0x10);
@@ -1280,7 +1278,7 @@ s32 fn_802A6944(s32 arg0, s32 arg1, s32 arg2) {
 
     object[0] = constructNewArray(
         ((s32 (*)(s32, void *, s32, s32))operatorNewArray)(arg1 * 0xC + 0x10, lbl_80349CAC, arg1, arg1 * 0xC),
-        (void *)fn_8001BA68,
+        (void *)noopVec3ElementInit,
         0,
         0xC,
         arg1);
@@ -1730,7 +1728,7 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
     *(s32 *)(arg0 + 4) = count;
     {
         s32 buffer = ((s32 (*)(s32, void *, s32))operatorNewArray)(size + 0x10, lbl_80349CB8, size);
-        *(s32 *)arg0 = constructNewArray(buffer, (void *)fn_8001BA68, 0, 0xC, count);
+        *(s32 *)arg0 = constructNewArray(buffer, (void *)noopVec3ElementInit, 0, 0xC, count);
     }
     *(f32 *)(arg0 + 8) = obj->v7(&lbl_8055CBFC);
     {
@@ -2076,20 +2074,19 @@ struct Obj802A5878 {
 #pragma scheduling 603
 #pragma cplusplus on
 extern "C" void appendSampleVector(void *object, float *input) {
-s32 idx = ((s32 *)object)[1];
-V3A70E4 *data = *(V3A70E4 **)object;
-float z;
-float y;
-float x;
-f32 *p = (f32 *)data;
-x = input[0];
-y = input[1];
-z = input[2];
-p[idx * 3] = x;
-p += idx * 3;
-p[1] = y;
-p[2] = z;
-((s32 *)object)[1] = ((s32 *)object)[1] + 1;
+    s32 idx = ((s32 *)object)[1];
+    V3A70E4 *data = *(V3A70E4 **)object;
+    float z;
+    float y;
+    float x;
+    x = input[0];
+    y = input[1];
+    z = input[2];
+    data[idx].x = x;
+    data += idx;
+    data->y = y;
+    data->z = z;
+    ((s32 *)object)[1] = ((s32 *)object)[1] + 1;
 }
 #pragma cplusplus off
 #pragma pop

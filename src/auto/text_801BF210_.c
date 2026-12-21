@@ -55,7 +55,7 @@ void *createPanel(void)
 #pragma use_lmw_stmw off
 int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int arg5, int *arg6)
 {
-  extern void fn_8001BA68(void *);
+  extern void noopVec3ElementInit(void *);
   extern void mat3x4Copy(void *, int);
   extern void vec3Copy(float *, float *);
   extern void fn_80144DC8(void *);
@@ -172,7 +172,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     *((int *) (((char *) found) + 0x1F4)) = arg1;
     *((int *) (((char *) found) + 0x1F8)) = getField5A4((void *) ((long) (*((int *) (((char *) found) + 0x1EC)))));
     setPanelPosition(found, arg2);
-    fn_8001BA68(frame.sp8);
+    noopVec3ElementInit(frame.sp8);
     scaleVec3(frame.sp8, arg2, lbl_805628C0);
     cb = getPanelChildByIndex(found, 0);
     if (cb != 0)
@@ -201,8 +201,8 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
       struct Big *src = (struct Big *) lbl_802F98D0;
       *dst = *src;
     }
-    fn_8001BA68(frame.sp14);
-    fn_8001BA68(frame.sp20);
+    noopVec3ElementInit(frame.sp14);
+    noopVec3ElementInit(frame.sp20);
     addVec3(frame.sp14, arg3, arg2);
     addVec3(frame.sp20, arg4, arg2);
     *((int *) (((char *) found) + 0x21C)) = 0;
@@ -272,10 +272,10 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
         while (4 > idx);
       }
     }
-    fn_8001BA68(frame.sp80);
-    fn_8001BA68(frame.sp8C);
-    fn_8001BA68(frame.sp98);
-    fn_8001BA68(frame.spA4);
+    noopVec3ElementInit(frame.sp80);
+    noopVec3ElementInit(frame.sp8C);
+    noopVec3ElementInit(frame.sp98);
+    noopVec3ElementInit(frame.spA4);
     {
       float *srcp = frame.spE0;
       float *dstp = frame.sp80;

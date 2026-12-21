@@ -1225,7 +1225,7 @@ __declspec(section ".sdata") extern char lbl_8055C384[]; /* ".mo0" extension */
 }
 
 extern int copyPadStateRecord(void *, int);
-extern void fn_8001BA68();
+extern void noopVec3ElementInit();
 extern void vec3DotProduct(void);
 extern void vec3Copy(void *, void *);
 extern float squareFloat(float);
@@ -1280,7 +1280,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
         spinLeft = (buttons & 8) ? lbl_80563AEC : sNullFloat;
         spinRate = spinLeft + spinRight;
         lbl_8055F398 += farg0 * (lbl_80563B08 * spinRate);
-        fn_8001BA68(stickDir);
+        noopVec3ElementInit(stickDir);
         stickFlags = *(int *)(pad + 0x50);
         if (stickFlags & 0x20) {
             vec3Copy(stickDir, (float *)(pad + 0x54));
@@ -1300,9 +1300,9 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
     alignment = absFloat(((float (*)(void *, void *))vec3DotProduct)(xAxis, (char *)arg0 + 0x90));
     absFloat(((float (*)(void *, void *))vec3DotProduct)((char *)arg0 + 0x90, zAxis));
     if (alignment > lbl_80563B0C) {
-        fn_8001BA68(row1CrossX);
-        fn_8001BA68(row1CrossZ);
-        fn_8001BA68(xCrossRow1);
+        noopVec3ElementInit(row1CrossX);
+        noopVec3ElementInit(row1CrossZ);
+        noopVec3ElementInit(xCrossRow1);
         crossProduct(xCrossRow1, xAxis, (char *)arg0 + 0x90);
         crossProduct(row1CrossX, (char *)arg0 + 0x90, xCrossRow1);
         crossProduct(row1CrossZ, (char *)arg0 + 0x90, zAxis);
@@ -1394,7 +1394,7 @@ extern void buildScaleMatrix3x3(void *, float, float, float);
 extern void MRModel_GetBoundingBoxArray(int, void *);
 extern void Abend_Log(const char *, ...);
 extern void scaleAddVec3(void *, void *, void *);
-extern void fn_8001BA68(void *);
+extern void noopVec3ElementInit(void *);
 extern void Mtx33MultVec(void *, void *, void *);
 extern void vec3_sub(void *, void *, void *);
 extern void addVec3(void *, void *, void *);
@@ -1447,7 +1447,7 @@ __repair_addr = (char *)(obj + 0x50);
         camera = (char *)DrawList_getCurrentMatrix();
         floatMax(ratio, size);
         scaleAddVec3(obj + 0x78, camera + 0x24, camera + 0x18);
-        fn_8001BA68(vec);
+        noopVec3ElementInit(vec);
         z = midpointOfTwoFloats(&ranges[4]);
         y = midpointOfTwoFloats(&ranges[2]);
         x = midpointOfTwoFloats(&ranges[0]);
