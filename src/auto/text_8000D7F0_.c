@@ -9,7 +9,7 @@ void noopWorldBeginHook(void) {
 }
 
 /* No-op startup hook, second of the run. */
-void noopStartupHookSecond(void) {
+/* No-op startup hook, second of the run; does nothing in this build. */ void noopStartupHookSecond(void) {
 }
 
 /* No-op startup hook, third of the run. */
