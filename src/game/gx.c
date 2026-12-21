@@ -3161,7 +3161,7 @@ void* gxStateTexObj(void) {
 }
 #pragma dont_inline off
 
-void *getDistortTexture(void) {
+/* Return the indirect texture object the renderer loads into GX_TEXMAP6 for the bump/distort pass. */ void *getDistortTexture(void) {
     #define GetDistortTexture gxStateTexObj
     /* GetDistortTexture: return the indirect texture object the renderer loads
      * into GX_TEXMAP6 for the bump/distort pass. */
