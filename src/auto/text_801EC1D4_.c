@@ -1663,7 +1663,7 @@ long __dt__HeapVehicleRenderObject(long self, long shouldDelete) {
     refreshVehicleEffectState(renderState, (long)vehicle);
 }
 
-unsigned int fn_801EEF74(void) {
+unsigned int alwaysTrueVehicleQuery(void) {
 #define ALWAYS_TRUE 1
     /* Constant predicate: always reports true so callers take the enabled path. */
     unsigned int enabled = ALWAYS_TRUE;
