@@ -2053,7 +2053,7 @@ int getDriverReverseFlag(void *object) {
 unsigned char fn_8018178C(void *object) { return ((struct Di718 *)object)->flag5B; }
 
 /* Return the driver's rate-limited camera/look axis (pad30C[8] at +0x32C). */
-float fn_80181794(void *driver) { return DRIVER(driver)->pad30C[8]; }
+float getDriverCameraLookAxis(void *driver) { return DRIVER(driver)->pad30C[8]; }
 
 /* Return the driver's float value at +0x330, just past the pad30C history block. */
 float fn_8018179C(void *driver) { return *(float *)((char *)driver + 0x330); }
