@@ -3695,7 +3695,7 @@ extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
     return 0;
 }
 
-void noopSoundEffectAseCallback(void) {
+/* Empty virtual slot of the sound-effect ASE element (no update/draw work): returns immediately. */ void noopSoundEffectAseCallback(void) {
     /* No-op: returns immediately without doing anything. */
 }
 
