@@ -1,6 +1,6 @@
 // waterbounce — water bounce sfx ("waterbounce.sfx").
 // Recovered TU window 0x8020DE74..0x8020F3AC+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_8020F3AC (+ .ctors slot 0x802ED3A4) remains in
+// Static-init thunk registerStaticDtorRecord55EEA8 (+ .ctors slot 0x802ED3A4) remains in
 // auto/text_8020F3AC_.c pending a promotion pass.
 #include "types.h"
 

@@ -3,7 +3,7 @@
 
 extern char lbl_8055EEA8[4];
 extern void fn_8000D838(void *queue);
-void fn_8020F3AC(void) {
+void registerStaticDtorRecord55EEA8(void) {
 #define gStaticObject lbl_8055EEA8
     /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
     fn_8000D838(gStaticObject);
@@ -11,5 +11,5 @@ void fn_8020F3AC(void) {
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8020F3AC_0)(void) = fn_8020F3AC;
+__declspec(section ".ctors") void (* const _ctor_fn_8020F3AC_0)(void) = registerStaticDtorRecord55EEA8;
 #pragma force_active reset
