@@ -1040,6 +1040,6 @@ void fn_801D4598(void *arg0, float farg0)
 void defaultPhobQueryStub(void *unusedA, void *unusedB, void *unusedC, int *out0, int *out1) { *out1 = 0; *out0 = 0; }
 
 /* Default handler: reports failure/unavailable by returning 0. */
-int fn_801D4724(void) { return 0; }
+int phobAlwaysZeroStubB(void) { return 0; }
 
 
