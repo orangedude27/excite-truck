@@ -152,7 +152,7 @@ void drawAllMistItems(void);
 void drawRainParticles(void *);
 void gxDisableFog(void);
 void drawWeatherOverlay(void *);
-void *fn_801E7E34(void);
+void *getPlayerFrameData(void);
 extern float fn_802C9A4C(float);
 extern void DrawList_beginMode2Draw(int, int);
 extern int beginPointBatch(int, void *, float, int);
@@ -286,7 +286,7 @@ void drawWeatherEffects(void) {
             ((void (*)(s32))drawWeatherOverlay)(activeSystem);
     }
 
-    fade = *(f32 *)((u8 *)fn_801E7E34() + 0xDC);
+    fade = *(f32 *)((u8 *)getPlayerFrameData() + 0xDC);
     if (!((f32)__fabs((double)fade) <= *(f32 *)(void *)&s_floatEpsilon)) {
         scaledAlpha = (s32)(lbl_80564850 * (lbl_80564854 * fade));
         nonnegativeAlpha = scaledAlpha & ((-scaledAlpha & ~scaledAlpha) >> 31);
@@ -304,7 +304,7 @@ void drawWeatherEffects(void) {
 }
 
 /* One 0xE0-byte weather entry in the array owned by the weather object
- * (fn_801E7E34() = the object, getCurrentPlayerIndex() = the entry being drawn).
+ * (getPlayerFrameData() = the object, getCurrentPlayerIndex() = the entry being drawn).
  * Only the snow fields this file reads are named. */
 typedef struct SnowLayer {
     u8 pad_00[0xD8];
@@ -349,7 +349,7 @@ typedef void DrawTexturedQuad(f32, f32, f32, f32, s32, s32, s32, s32, s32);
     f32 brightness;
     f32 fadeBrightness;
     layerOff = getCurrentPlayerIndex() * SNOW_LAYER_SIZE;
-    layer = (SnowLayer *)((u8 *)fn_801E7E34() + layerOff);
+    layer = (SnowLayer *)((u8 *)getPlayerFrameData() + layerOff);
     quadAlpha = layer->quadAlpha;
     magnitude = (f32)__fabs((double)quadAlpha);
     if (!(magnitude <= FLOAT_EPSILON)) {
@@ -499,11 +499,8 @@ extern "C" void fn_802A50F8(void) {
     frame.init.c[27] = lbl_8056485C;
     frame.init.c[25] = lbl_8056485C;
     frame.init.c[23] = lbl_8056485C;
-    {
-        u8 *p1 = base + 0x1c;
-        u8 *p2 = base + 0x80;
-        weatherParticleEffect = createParticleEffect(&frame.init, p2, p1, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
-    }
+    initPtr = &frame.init;
+    weatherParticleEffect = createParticleEffect(initPtr, 0x80 + base, base + 0x1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
     entry = particleEffectEntryPool;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
@@ -1077,50 +1074,39 @@ extern f32 lbl_8056489C;
 extern f32 lbl_805648A0;
 extern double lbl_80564848;
 #pragma optimization_level 4
-void fn_802A62CC(void *arg0, s32 arg1)
-{
-  union IntToDouble
-  {
-    double value;
-    struct 
-    {
-      u32 low;
-      u32 high;
-    } words;
-  } conversion;
-  f32 sp14;
-  f32 sp10;
-  s32 spC;
-  f32 sp8;
-  f32 temp_f29;
-  f32 temp_f29_2;
-  f32 temp_f2;
-  f32 temp_f30;
-  f32 temp_f30_2;
-  f32 temp_f31;
-  f32 temp_f3;
-  f32 temp_f4;
-  f32 temp_f6;
-  f32 temp_f7;
-  f32 temp_f8;
-  f32 temp_f9;
-  f32 temp_f10;
-  temp_f30 = lbl_80564850 * getPlayerProgress(*((s32 *) (((u8 *) arg0) + 0x1C)));
-  temp_f31 = getPlayerNearPlane(*((s32 *) (((u8 *) arg0) + 0x1C)));
-  temp_f29 = (0, getPlayerFarPlane(*((s32 *) (((u8 *) arg0) - (-0x1C)))));
-  getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *((s32 *) (((u8 *) arg0) + 0x1C)));
-  temp_f30_2 = temp_f29 + temp_f31;
-  temp_f10 = (f32) __ieee754_tan(temp_f30);
-  *((f32 *) (((u8 *) arg0) + 0x20)) = temp_f10;
-  temp_f7 = lbl_8056489C * temp_f29;
-  *((f32 *) (((u8 *) arg0) + 0x24)) = lbl_805648A0 + temp_f31;
-  temp_f9 = lbl_80564894 * temp_f30_2;
-  do
-  {
-    temp_f8 = (lbl_80564860 * temp_f29) * temp_f31; temp_f6 = temp_f31 * temp_f7; temp_f29_2 = temp_f9 - temp_f8; conversion.words.high = 0x43300000; conversion.words.low = ((u32) spC) ^ 0x80000000; temp_f3 = kScalarPoint05 * (((f32) (conversion.value - lbl_80564848)) * (lbl_80564890 * temp_f31)); temp_f4 = temp_f29_2 * temp_f29_2; temp_f2 = temp_f3 * (temp_f29 - temp_f31);
-    *((f32 *) (((u8 *) arg0) + 0x28)) = (f32) (((-temp_f29_2) + ((f32) mslSqrt(temp_f4 - ((temp_f6 - (temp_f2 / (lbl_80564860 * temp_f10))) * (temp_f30_2 * lbl_80564890))))) / (lbl_80564860 * temp_f30_2));
-  }
-  while (0);
+void fn_802A62CC(void *arg0, s32 arg1) {
+    f32 sp14;
+    f32 sp10;
+    s32 spC;
+    f32 sp8;
+    f32 halfFov;
+    f32 nearPlane;
+    f32 farPlane;
+    f32 sum;
+    f32 tanHalfFov;
+    f32 b;
+    f32 c;
+    f32 disc;
+    s32 *id = (s32 *)((u8 *)arg0 + 0x1C);
+    f32 *temp;
+
+    halfFov = getPlayerProgress(*id) * 0.5f;
+    nearPlane = getPlayerNearPlane(*id);
+    farPlane = getPlayerFarPlane(*id);
+    getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *id);
+
+    tanHalfFov = (f32)__ieee754_tan(halfFov);
+    temp = (f32 *)((u8 *)arg0 + 0x20);
+    *temp = tanHalfFov;
+
+    sum = farPlane + nearPlane;
+    b = (-0.1f * sum) - ((2.0f * farPlane) * nearPlane);
+    c = (nearPlane * (farPlane * 0.005f)) -
+        ((0.05f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
+    *((f32 *)((u8 *)arg0 + 0x24)) = 0.3f + nearPlane;
+    disc = (b * b) - ((4.0f * sum) * c);
+    *((f32 *)((u8 *)arg0 + 0x28)) =
+        (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
 }
 f32 randFloatInRange(s32, f32, f32);
 extern f32 lbl_80564894, lbl_80564898;
@@ -1152,9 +1138,12 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     getWindVector(&v.x);
     {
         f32 t = lbl_80564898 * scale;
-        v.x = v.x * t;
-        v.z = v.z * t;
-        v.y = v.y * t - lbl_805648AC * scale;
+        f32 vx = v.x * t;
+        f32 vz = v.z * t;
+        f32 vy = v.y * t - lbl_805648AC * scale;
+        v.x = vx;
+        v.z = vz;
+        v.y = vy;
     }
     Mtx33MultVec_802A6470(arg1, &v.x, &v.x);
     {
@@ -1169,7 +1158,7 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     for (i = 0; i < *(s32 *)((u8 *)arg0 + 4); i++) {
         V3 *in = (V3 *)((u8 *)(*(V3 **)arg0) + i * 0xC);
         u8 *rec = (u8 *)arg0 + (i % 8) * 0xC;
-        f32 z = in->z + v.z + *(f32 *)(rec + 0x64) * scale;
+        register f32 z = in->z + v.z + *(f32 *)(rec + 0x64) * scale;
         f32 y = in->y + v.y + *(f32 *)(rec + 0x60) * scale;
         f32 x = in->x + v.x + *(f32 *)(rec + 0x5C) * scale + farg0 * z;
         p.z = z;
@@ -1181,8 +1170,8 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
                 f32 b = z * ratioY;
                 if (y * y < b * b) {
                     out->x = x;
-                    out->y = y;
                     out->z = z;
+                    out->y = y;
                     out += 1;
                 }
             }
@@ -1482,49 +1471,38 @@ extern float lbl_80564850, lbl_8056485C, lbl_80564860, lbl_80564890, lbl_805648B
 #pragma push
 #pragma optimization_level 4
 #pragma processor 750
-void fn_802A6E34(void *arg0)
-{
-  f32 sp14;
-  f32 sp10;
-  s32 spC;
-  f32 sp8;
-  u32 conv[2];
-  f32 temp_f29;
-  f32 temp_f29_2;
-  f32 temp_f2;
-  f32 temp_f30_2;
-  f32 temp_f30;
-  f32 temp_f31;
-  f32 temp_f3;
-  f32 temp_f4;
-  f32 temp_f6;
-  f32 temp_f10;
-  f32 temp_f7;
-  f32 temp_f8;
-  f32 temp_f9;
-  f32 disc;
-  s32 *temp;
-  temp = (s32 *) (((u8 *) arg0) + 0x10);
-  temp_f30 = getPlayerProgress(*temp) * lbl_80564850;
-  temp_f31 = getPlayerNearPlane(*((s32 *) (((u8 *) arg0) + 0x10)));
-  temp_f29 = getPlayerFarPlane(*((s32 *) (((u8 *) arg0) + 0x10)));
-  getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *((s32 *) (((u8 *) arg0) + 0x10)));
-  temp_f30_2 = temp_f29 + temp_f31;
-  temp_f10 = (f32) __ieee754_tan(temp_f30);
-  *((f32 *) (((u8 *) arg0) + 0x14)) = temp_f10;
-  temp_f7 = lbl_805648BC * temp_f29;
-  *((f32 *) (((u8 *) arg0) + 0x18)) = lbl_8056485C + temp_f31;
-  temp_f9 = lbl_805648B8 * temp_f30_2;
-  temp_f8 = (lbl_80564860 * temp_f29) * temp_f31;
-  temp_f6 = temp_f31 * temp_f7;
-  temp_f29_2 = temp_f9 - temp_f8;
-  conv[0] = 0x43300000;
-  conv[1] = ((u32) spC) ^ 0x80000000;
-  temp_f3 = lbl_805648B4 * (((f32) ((*((double *) conv)) - lbl_80564848)) * (lbl_80564890 * temp_f31));
-  temp_f4 = temp_f29_2 * temp_f29_2;
-  temp_f2 = temp_f3 * (temp_f29 - temp_f31);
-  disc = temp_f4 - ((temp_f6 - (temp_f2 / (temp_f10 * lbl_80564860))) * (temp_f30_2 * lbl_80564890));
-  *((f32 *) (((u8 *) arg0) + 0x1C)) = (f32) (((-temp_f29_2) + ((f32) mslSqrt(disc))) / (lbl_80564860 * temp_f30_2));
+void fn_802A6E34(void *arg0) {
+    f32 sp14;
+    f32 sp10;
+    s32 spC;
+    f32 sp8;
+    f32 halfFov;
+    f32 nearPlane;
+    f32 farPlane;
+    f32 diff;
+    f32 sum;
+    f32 tanHalfFov;
+    f32 b;
+    f32 c;
+    f32 disc;
+    s32 *id = (s32 *)((u8 *)arg0 + 0x10);
+
+    halfFov = getPlayerProgress(*id) * 0.5f;
+    nearPlane = getPlayerNearPlane(*id);
+    farPlane = getPlayerFarPlane(*id);
+    getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *id);
+
+    tanHalfFov = (f32)__ieee754_tan(halfFov);
+    *((f32 *)((u8 *)arg0 + 0x14)) = tanHalfFov;
+
+    sum = farPlane + nearPlane;
+    b = (-0.5f * sum) - ((2.0f * farPlane) * nearPlane);
+    c = (nearPlane * (0.125f * farPlane)) -
+        ((0.015f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
+    *((f32 *)((u8 *)arg0 + 0x18)) = 1.0f + nearPlane;
+    disc = (b * b) - ((4.0f * sum) * c);
+    *((f32 *)((u8 *)arg0 + 0x1C)) =
+        (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
 }
 #pragma pop
 extern f32 fn_802A4AD4(void);
@@ -2082,7 +2060,7 @@ extern void DrawList_endOverlayPass(void);
 extern void drawTexturedScreenQuad(s32, s32, f32, f32, u32, f32, f32, f32, f32);
 extern void gxDisableFog(void);
 extern void drawWeatherOverlay();
-extern void *fn_801E7E34(void);
+extern void *getPlayerFrameData(void);
 #pragma cplusplus on
 struct Obj802A5878 {
     virtual void *v0();

@@ -814,7 +814,7 @@ extern s32 countsHudEnabled(void);
 extern void *getArenaMaster(void);
 extern void drawRaceHudMessage(void);
 extern void fn_801DF93C(s32);
-extern s32 fn_801E7E34(void);
+extern s32 getPlayerFrameData(void);
 extern s32 GetPlayerCarIndex(s32);
 extern void getSceneState(void);
 extern s32 isInteriorViewEnabled(s32);
@@ -939,7 +939,7 @@ extern s32 fn_8027AA48(void *, f32, f32);
                 u8 *incident;
                 s32 i;
                 /* The four incidents this player's frame entry keeps at +0x78. */
-                s32 entry = fn_801E7E34();
+                s32 entry = getPlayerFrameData();
                 entry += gSession->playerIndex * 0xE0;
                 incident = (u8 *)(entry + 0x78);
                 i = 0;

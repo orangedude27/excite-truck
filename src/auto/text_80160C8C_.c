@@ -3484,7 +3484,7 @@ typedef struct Work_80164D64 {
 s32 handleMenuNavigationInput(void *menu, s32 button) {
     s32 previousIndex;
     s32 nextIndex;
-    if ((s32)*(u32 *)((u8 *)fn_801E7E34() + 0xDB0) == 0) {
+    if ((s32)*(u32 *)((u8 *)getPlayerFrameData() + 0xDB0) == 0) {
         if (*(u8 *)((u8 *)menu + 6) == 0) {
             switch (button) {
             case 0x126:

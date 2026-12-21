@@ -387,7 +387,7 @@ long fn_801E7E2C(void) {
 
 extern float *playerFrameData;
 /* Get the base of the current frame's per-player data array (frameData). */
-void* fn_801E7E34(void) {
+void* getPlayerFrameData(void) {
     return playerFrameData;
 }
 
