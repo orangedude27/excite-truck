@@ -197,7 +197,7 @@ void reloadSunDirection(void) {
 /* Thin wrapper: forwards to releaseSkyModelResourceHandle, releasing the cached "sky.mod" model handle. */ void releaseSkyModelHandle(void) {
     releaseSkyModelResourceHandle();
 }
-void updateSunLightEffectsThunk(void) {
+/* Thin wrapper: forwards to the per-frame sun/light update, updateSunLightEffects. */ void updateSunLightEffectsThunk(void) {
     /* Forward to the sun/light per-frame tick (updateSunLightEffects). */
     updateSunLightEffects();
 }
