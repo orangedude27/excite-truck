@@ -3454,7 +3454,7 @@ extern "C" void noopStub801FC66C(void) {
 }
 
 /* Empty stub. */
-extern "C" void noopBatchedGobStub2(void) {
+/* Empty no-op stub in the batched-GOB unit; no callers found. */ extern "C" void noopBatchedGobStub2(void) {
 
 }
 
