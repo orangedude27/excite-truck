@@ -544,7 +544,7 @@ extern "C" void* fn_8015812C(void*, s32, s32, void*);
 extern "C" void* fn_801582A4(void*, s32, s32, void*);
 extern "C" void* TrackerArray_push(void*, s32*);
 extern "C" void* createCounterSoundHolder(void*, s32, s32, s32);
-extern "C" void fn_801584A4(void*);
+extern "C" void bonusGroupNoopResetHook(void*);
 extern "C" void initTrackerArray(void*);
 extern "C" void setBonusGroupVTable(void**);
 extern "C" void* operatorNew(u32, void*);
@@ -563,7 +563,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         setBonusGroupVTable((void**)group);
         *(void**)group = (void*)sArrayTrackerVTable;
         initTrackerArray(group + 4);
-        fn_801584A4(&initValueCopy);
+        bonusGroupNoopResetHook(&initValueCopy);
         void* counterSoundHolder = operatorNew(0x10, (void*)(allocLabels + 0x54C));
         if (counterSoundHolder != 0) {
             counterSoundHolder = createCounterSoundHolder(counterSoundHolder, (s32)(allocLabels + 0x558), (s32)(allocLabels + 0x564), courseIndex);
@@ -1372,7 +1372,7 @@ extern "C" void *createCounterSoundHolder(void *holder, s32 firstSfx, s32 second
 /* No-op reset hook: called with a pointer to the initial score-multiplier value
  * while building a per-course bonus-tracker group (BonusGroup_create), but the base
  * implementation ignores it.  Compiles to a bare 'blr'. */
-extern "C" void fn_801584A4(void* initValue) {
+extern "C" void bonusGroupNoopResetHook(void* initValue) {
 }
 
 extern "C" void initTrackerArray(void* array) {
@@ -2680,16 +2680,16 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
         *(s32 *)(p + 0x274) = 1;
     }
     if (*(f32 *)(p + 0x270) > lbl_805617A8) {
-        register s32 n = *(s32 *)(p + 0x278);
-        *(s32 *)(p + 0x274) = zero;
+        s32 n = *(s32 *)(p + 0x278);
+        *(s32 *)(p + 0x274) = 0;
         if (n > 0) {
             pushAwardStatEvent((void *)0x50204, *(s32 *)(p + 4));
-            *(s32 *)(p + 0x278) = zero;
+            *(s32 *)(p + 0x278) = 0;
         }
     }
-    t = *(f32 *)(p + 0x254) - *(const f32 *)&lbl_8056177C;
+    t = *(f32 *)(p + 0x254) - 0.0166834f;
     *(u8 *)(p + 0x26c) = 0;
-    *(f32 *)(p + 0x254) = floatMax(F32_ZERO, t);
+    *(f32 *)(p + 0x254) = floatMax(0.0f, t);
     if (getCarStateCounter((void *)arg1) == 0 && self->v37() == 0) {
         *(f32 *)(p + 0x254) = floatMax(*(f32 *)(p + 0x254), lbl_8056179C);
     }
@@ -2879,18 +2879,8 @@ extern "C" f32 fn_8015B404(void* arg0) {
                 *(f32*)(p + 0x24C) = t - one;
             }
             u8* o = (u8*)getRegisteredObject(i);
-            s32 flag;
-            s32 more;
-            if (o != 0) {
-                flag = !((f32)__fabs(*(f32*)(o + 0x2690)) <= s_floatEpsilon[0]);
-            } else {
-                flag = 0;
-            }
-            if (!flag) {
-                more = *(f32*)(p + 0x24C) > s_floatEpsilon[0];
-                if (more) continue;
-            }
-            {
+            s32 flag = (o != 0) ? !((f32)__fabs(*(f32*)(o + 0x2690)) <= s_floatEpsilon[0]) : 0;
+            if (flag || ((bool)(*(f32*)(p + 0x24C) > s_floatEpsilon[0])) == false) {
                 *(f32*)(p + 0x24C) = zero;
                 *(u8*)(base + 0x294) = flag;
                 f32 d = *(f32*)(p + 0x250);
