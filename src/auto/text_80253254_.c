@@ -1571,7 +1571,7 @@ void CarUIModel_setResourceName(void *model, char *newName) {
 #pragma use_lmw_stmw reset
 
 /* Unused no-op stub in this car-UI (CarUISM) module; this build leaves it empty. */
-void fn_80255A7C(void) {
+void carUiNoopStub(void) {
 }
 
 /* Unused no-op stub in this car-UI (CarUISM) module; this build leaves it empty. */
