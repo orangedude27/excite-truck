@@ -41,7 +41,7 @@ extern void DBPrintf_80179758(const char *, ...);
 #define sInterludeWhoList     lbl_804384A8 /* names the AI-think interlude entry applies to */
 #define sInterludeWhoNotList lbl_804385A8 /* names the AI-think interlude entry skips ("EXCEPT?") */
 #define sMenuAction          lbl_8055E868 /* action run by the selected item; no-op when idle */
-#define sTextFieldFlag       lbl_8055E83A /* text field in use: gates the (empty) fn_801C9830 draw */
+#define sTextFieldFlag       lbl_8055E83A /* text field in use: gates the (empty) noopTextFieldDraw draw */
 #define sInterludeMenuFlag   lbl_8055E83C /* AI-think interlude submenu active flag */
 #define sDebugMenuFlag       lbl_8055E83D /* debug menu active flag */
 #define STR_EMPTY      emptyLineString /* "" - clears a text field */
@@ -3380,7 +3380,7 @@ s32 consoleTextKey(s32 key) {
     return 1;
 }
 /* No operation. */
-void fn_801C9830(void) {
+void noopTextFieldDraw(void) {
     return;
 }
 
@@ -3979,7 +3979,7 @@ void fn_801CA67C(void)
         drawTimelineSelectionDetails();
         endOverlayTextPass();
     }
-    if ((u8) lbl_8055E83A != 0) fn_801C9830();
+    if ((u8) lbl_8055E83A != 0) noopTextFieldDraw();
     if (sTimelineEntryCount > 0 && lbl_8055E828 < sTimelineEntryCount) {
         DrawList_loadMatrix(getPlayerDrawListSlot(0));
         updateCameraProjectionFromProgress(0);
