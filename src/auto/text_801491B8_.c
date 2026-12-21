@@ -1366,7 +1366,7 @@ void copyDrawDesc(void *dst, void *srcObj) {
 }
 
 /* Return the alpha channel (highest byte) of a packed RGBA8888 color. */
-unsigned int fn_8014C808(unsigned int color) { return color >> 24; }
+unsigned int getAlphaChannel(unsigned int color) { return color >> 24; }
 
 /* Return the red channel (lowest byte) of a packed RGBA8888 color. */
 unsigned char fn_8014C810(unsigned char color) { return color; }
@@ -1689,9 +1689,9 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                     if (ta != 0 && tb != 0) {
                         CopyTextEntry(&tC0, ta);
                         CopyTextEntry(&tE0, tb);
-                        tC0.color = packRGBAColor(fn_8014C808(tC0.color),
+                        tC0.color = packRGBAColor(getAlphaChannel(tC0.color),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
-                        tE0.color = packRGBAColor(fn_8014C808(tE0.color),
+                        tE0.color = packRGBAColor(getAlphaChannel(tE0.color),
                             ((u8 (*)(s32))fn_8014C820)(col), ((u8 (*)(s32))fn_8014C818)(col), ((u8 (*)(s32))fn_8014C810)(col));
                         hudPrintFormatted(&tC0, (s32)&tE0, &sTextFormatArg, names.c, f24);
                     }
@@ -1757,7 +1757,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
                             f24 = remapRange(lbl_80561648, lbl_80561698, lbl_80561648, sOneScale, f27);
                             copyDrawRectDescriptor(&r210, &r1E8);
                             scaleRectAboutCenter(&r210, f29 + f28 * f24);
-                            alpha = (f29 - f24) * (f32)(u8)fn_8014C808(c);
+                            alpha = (f29 - f24) * (f32)(u8)getAlphaChannel(c);
                             col2 = packRGBAColor((u8)alpha,
                                 ((u8 (*)(u32))fn_8014C820)(c), ((u8 (*)(u32))fn_8014C818)(c), ((u8 (*)(u32))fn_8014C810)(c));
                             r210.x = r210.x + f25 * ((f32)(i - 2) * (r210.w - r1E8.w));
