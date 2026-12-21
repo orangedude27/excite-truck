@@ -3124,7 +3124,7 @@ done:
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-extern "C" void uiDialogSlot2CStub(void) {
+/* Empty no-op at vtable slot 0x2C of the confirmation-dialog vtable lbl_8033D420 (the DialogObj built by fn_80214FE0); this slot has no behaviour in this build. */ extern "C" void uiDialogSlot2CStub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
