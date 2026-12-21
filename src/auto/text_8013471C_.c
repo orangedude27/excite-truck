@@ -240,7 +240,7 @@ skip_clear:
     resetCatchupStatus();
     fn_80166898();
     relinkCurrentProxer();
-    fn_8013A1F0();
+    resetProxerNoopHook();
 }
 
 /* Re-arms the AI cars' proximity records after a restart: for each of the eight
