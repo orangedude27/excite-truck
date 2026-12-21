@@ -617,7 +617,7 @@ extern "C" s32 getSoundIdFromLabelString(void *archive, s32 labelString);
 
 
 M2C_UNK GetSoundType__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUl(s32);
-extern "C" s32 fn_800F27E4(void *archive);
+extern "C" s32 soundArchiveGetSoundType(void *archive);
 
 
 M2C_UNK ReadSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9SoundInfo(s32);
@@ -1419,7 +1419,7 @@ extern "C" s32 fn_800F65F0(void *arg0, void **arg1, u32 arg2, s32 arg3, s32 arg4
         Panic__Q26nw4hbm2dbFPCciPCce(fileName, 0x2B2, fileName + 0x240, soundIndex, 0);
     }
     sound = (u8 *)*(void **)((u8 *)arg0 + 0x74) + soundIndex * 0x48;
-    soundType = ((s32 (*)(void *, u32))fn_800F27E4)(*(void **)((u8 *)arg0 + 0x10), arg2);
+    soundType = ((s32 (*)(void *, u32))soundArchiveGetSoundType)(*(void **)((u8 *)arg0 + 0x10), arg2);
     switch (soundType) {
     case 1:
         if (((s32 (*)(void *, u32, void *))fn_800F27F4)(*(void **)((u8 *)arg0 + 0x10), arg2, stack.local.seqInfo) == 0) {
