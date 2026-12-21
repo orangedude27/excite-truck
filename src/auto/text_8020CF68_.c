@@ -82,7 +82,7 @@ extern long hasTrackMusicSongs(void); /* trackmusic.c: true when at least one tr
  * found at least one song (its song count is > 0).  The options menu stepper
  * fn_8020D0CC calls it when the selection lands on entry 2 and steps past that
  * entry again when no song is available. */
-int fn_8020CF68(void) {
+int menuHasTrackMusicSongs(void) {
     return hasTrackMusicSongs();
 }
 
@@ -172,7 +172,7 @@ call_four:
 /* Options-menu stepper: advance the menu selection index (wrapped mod 3). */
 void fn_8020D0CC(int arg0) {
     sVolMenuSelection = (sVolMenuSelection + arg0 + 3) % 3;
-    if (sVolMenuSelection == 2 && fn_8020CF68() == 0) {
+    if (sVolMenuSelection == 2 && menuHasTrackMusicSongs() == 0) {
         sVolMenuSelection = (arg0 + sVolMenuSelection + 3) % 3;
     }
     updateUiAnimationClock(1);
@@ -404,7 +404,7 @@ extern "C" void fn_8020D2D4(void)
               sp94.e = it->e;
               sp94.f = it->f;
               sp94.color = it->color;
-              if ((i == 2) && (fn_8020CF68() == 0))
+              if ((i == 2) && (menuHasTrackMusicSongs() == 0))
               {
                 sp94.color = ((sp94.color & 0x00FF0000) | (0x7F000000 & (sp94.color >> 1))) | (((((((((((sp94.color & 0xFFFF) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu);
               }
@@ -543,7 +543,7 @@ extern "C" void fn_8020D2D4(void)
               }
             }
           }
-          if ((i == (2 & 0xFFFFFFFFu)) && (fn_8020CF68() == 0))
+          if ((i == (2 & 0xFFFFFFFFu)) && (menuHasTrackMusicSongs() == 0))
           {
             z = ((spB0.color & 0xFFFF) & 0xFFu); spB0.color = ((spB0.color & 0x00FF0000) | ((spB0.color >> 1) & 0x7F000000)) | z;
           }
@@ -569,7 +569,7 @@ extern "C" void fn_8020D2D4(void)
 #pragma dont_inline on
 /* Update the volume options menu each frame: apply music/SFX volumes, run the menu tick, and step off the unavailable Reset/Default entry.
  * sVolMenuSelection = menu selection index, sMusicVolume = music volume, sEffectsVolume = SFX/effects volume.
- * Calls: setMusicMixerVolume set music mixer volume, SetEffectsVolume set SFX volume, applyEffectsVolume menu tick/commit, fn_8020CF68 reset-option-available check, fn_8020D0CC change selection. */
+ * Calls: setMusicMixerVolume set music mixer volume, SetEffectsVolume set SFX volume, applyEffectsVolume menu tick/commit, menuHasTrackMusicSongs reset-option-available check, fn_8020D0CC change selection. */
 void updateVolumeOptionsMenu(void) {
 #define menuSelection sVolMenuSelection
 #define musicVolume sMusicVolume
@@ -577,7 +577,7 @@ void updateVolumeOptionsMenu(void) {
     setMusicMixerVolume(musicVolume);
     SetEffectsVolume(sfxVolume);
     applyEffectsVolume();
-    if (menuSelection == 2 && ((int (*)(void))fn_8020CF68)() == 0)
+    if (menuSelection == 2 && ((int (*)(void))menuHasTrackMusicSongs)() == 0)
         fn_8020D0CC(-1);
 #undef menuSelection
 #undef musicVolume
