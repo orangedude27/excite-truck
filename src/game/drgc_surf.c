@@ -1507,7 +1507,7 @@ void drDrawSurfStandard(void *surface) {
 
 /* CPU-lighting callback thunk: forwards to drDrawSurfCpuLit to rebuild and draw
  * this light-map surface's display list. */
-void fn_802D6B7C(void *surface) {
+void drDrawSurfCpuLitThunk(void *surface) {
     drDrawSurfCpuLit(surface);
 }
 

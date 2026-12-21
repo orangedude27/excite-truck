@@ -752,7 +752,7 @@ extern void gxLoadPrimaryLightPosMtx(int);
 extern void gxLoadTexMtx(void *, int);
 extern void drUpdateDisplayList(void *);
 extern void drDrawSurfStandard(void *);
-extern void fn_802D6B7C(void *);
+extern void drDrawSurfCpuLitThunk(void *);
 extern void buildViewXform(void);
 extern void GXSetupThreeStageTevPipelineAlt(void);
 extern void GXSetupTwoStageTevPipelineNoAlt(void);
@@ -1067,7 +1067,7 @@ void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
         if (lbl_8055FEB4 != state) {
             lbl_8055FEB4 = state;
             if (gCpuLightTwoPassAlpha != 0) {
-                fn_802D6B7C(state);
+                drDrawSurfCpuLitThunk(state);
                 return;
             }
             drDrawSurfStandard(state);
