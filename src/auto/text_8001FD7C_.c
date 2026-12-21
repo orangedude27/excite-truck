@@ -447,6 +447,7 @@ struct TipsCamera_8035B758 {
  * Thunk for the race teardown: take the tips/results overlay off screen and
  * clear the pause it may be waiting on (resetTipsOverlayState). */
 void tipsHideOverlay(void) {
+    /* Race teardown: hide the tips/results overlay (original name Tips_HideOverlay). */
     resetTipsOverlayState();
 }
 
