@@ -733,7 +733,7 @@ int loadMipTexture(void *loadedBlock, void *createParam, void *relocateBase) {
     return createNamedTexture(data, defaultTextureName, 0, param, base);
 }
 #pragma scheduling on
-void fn_802CB3F4(void) {
+void freeTextureRecord(void) {
 #define releaseTexture drFreeTexture
     /* Tail-forward the caller's texture handle to the texture-object releaser. */
     releaseTexture();
@@ -1190,7 +1190,7 @@ void fn_802CB82C(int arg0) {
 
     if (temp_r0 == 2) {
         temp_r30 = (char *)gTextureSlotTable + arg0 * 0x4C;
-        ((void (*)(int))fn_802CB3F4)(*(int *)(temp_r30 + 0x40));
+        ((void (*)(int))freeTextureRecord)(*(int *)(temp_r30 + 0x40));
         *(int *)(temp_r30 + 0x40) = 0;
         pool = *(char **)(*(char **)(temp_r29 + 0x38) + 4);
         link = (char **)(pool + 0xC);
@@ -1346,7 +1346,7 @@ inspect:
     if (*(int *)(node + 8) > priorityLimit)
         goto advance;
     ((void (*)(int, const char *))textureNoopCallback)(*(int *)node, lbl_8034BA28);
-    ((void (*)(int))fn_802CB3F4)(*(int *)(node + 4));
+    ((void (*)(int))freeTextureRecord)(*(int *)(node + 4));
     *(int *)(node + 4) = zero;
     texMoveNode(manager + 4, manager + 3, node);
     childResource = *(char **)(node + 0xC);
@@ -1390,7 +1390,7 @@ void texUnlinkNode();
     /* One node of those two lists (evictTextureNodes and fn_802CC10C build and retire them). */
     typedef struct TexNode {
         /* 0x00 */ char *name;        /* the texture table entry's name (+0x04) */
-        /* 0x04 */ int texHandle;     /* the entry's +0x40; released by fn_802CB3F4 */
+        /* 0x04 */ int texHandle;     /* the entry's +0x40; released by freeTextureRecord */
         /* 0x08 */ int priority;      /* kept while above the eviction limit */
         /* 0x0C */ void *request;     /* the load waiting on this texture, or 0 */
         /* 0x10 */ struct TexNode *next; /* the link this rewires */
