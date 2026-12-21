@@ -113,7 +113,7 @@ extern "C" s32 getFacingDrawMaskXAxis(void *);
 extern u8 lbl_8033B5B8[];
 void buildStaticGobTable(void);
 void fn_801B5D30(void *);
-void fn_801792F4(void);
+void setSecondaryCollisionGroupThunk(void);
 void *fn_8013184C(void);
 void *operatorNew(u32, void *);
 void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
@@ -408,12 +408,12 @@ __declspec(section ".sdata") extern const char lbl_8055B280[], lbl_8055B288[], l
 #pragma use_lmw_stmw off
 extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
 {
-  volatile u8 *dst = (volatile u8 *) arg0;
+  u8 *dst = (u8 *) arg0;
   s32 i;
   F7B10Obj *obj = (F7B10Obj *) arg1;
   if (decodeEncodedRecord(arg1, (char) arg2, arg0, 0x30) != 0)
   {
-    volatile u8 *p = dst;
+    u8 *p = dst;
     for (i = 0; i < 2; i++)
     {
       u8 t;
@@ -2477,7 +2477,7 @@ extern void *staticGobList;
 extern u8 lbl_8033B5B8[];
 void buildStaticGobTable(void);
 void fn_801B5D30(void *);
-void fn_801792F4(void);
+void setSecondaryCollisionGroupThunk(void);
 void *fn_8013184C(void);
 void *operatorNew(u32, void *);
 void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
@@ -2488,7 +2488,7 @@ void submitModelBatch(void);
 void mrModelFlushDisplayEntries(void);
 /* Startup finalizer: build the sorted GOB table, serialize the static-object list, run the setup hook, clear the active flag. */ extern "C" void finalizeStaticObjectSystem(void) {
 #define serializeStaticObjects fn_801B5D30
-#define finishStaticObjectSetup fn_801792F4
+#define finishStaticObjectSetup setSecondaryCollisionGroupThunk
 #define staticObjectList staticObjectListHead
 #define staticObjectsActiveFlag lbl_8055EC3C
     /* Startup finalizer for the StaticGOB/StaticObject subsystem: build the sorted GOB table, serialize the static-object list, run the setup hook, and clear the active flag. */

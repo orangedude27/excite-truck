@@ -1391,7 +1391,7 @@ extern "C" void destroyAllManagers(void);
 /* Tail-call thunk for external callers of setSecondaryCollisionGroup, which caches its
  * argument as the active secondary collision group (the primary one is cached
  * by initTrackCollisionGroup): the pointer passes straight through the branch. */
-void fn_801792F4(void) {
+void setSecondaryCollisionGroupThunk(void) {
     setSecondaryCollisionGroup();
 }
 
