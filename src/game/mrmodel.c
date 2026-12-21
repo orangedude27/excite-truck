@@ -23,7 +23,7 @@ int isPointInViewVolume(void*, unsigned char*, float*, float);
 void MRModel_SubmitInstance(int, int, int, unsigned char, float);
 
 extern int gModelMode;
-extern void fn_802DB2B4(void);
+extern void mrModelHookNoop(void);
 int gDisplayEntryPool[4] = {0};
 unsigned char gModelDetailLevelTable[72] = {0};
 struct Entry16 {
@@ -2315,9 +2315,9 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
     gModelMode = mode;
 }
 
-/* mrmodel: forward to the model-manager hook (fn_802DB2B4), a no-op in this build. */
+/* mrmodel: forward to the model-manager hook (mrModelHookNoop), a no-op in this build. */
 void fn_802C8230(void) {
-    fn_802DB2B4();
+    mrModelHookNoop();
 }
 
 extern void fn_802DB2B8(void);
