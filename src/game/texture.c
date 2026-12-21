@@ -336,11 +336,11 @@ char *getMaterialTypeName(unsigned int matType) {
     }
 }
 
-#pragma dont_inline fn_802CA7D4
+#pragma dont_inline textureCompatAlwaysOk
 /* Default texture-compatibility callback used by fn_802CA898 (called through an
  * int(*)(int,int,int) cast): always reports true (1), so a matched slot's state
  * is never reset. */
-char fn_802CA7D4(void) { return 1; }
+char textureCompatAlwaysOk(void) { return 1; }
 /* True when the path's first byte is '*' (0x2A), marking a special extraction name. */
 int texIsExtractionName(const unsigned char *path) {
     /* True when the path begins with '*' (0x2A), the marker for a special texture extraction name. */
@@ -424,7 +424,7 @@ int fn_802CA898(int arg0, int arg1, int arg2, int arg3) {
             if (stricmp(entry->name, (char *)texGetExtractionName((int)(char *)path_value)) == 0 &&
                 entry->type == arg1 &&
                 flag == 0) {
-                if (((int (*)(int, int, int))fn_802CA7D4)((int)(char *)path_value, arg3, ((struct Entry *)gTextureSlotTable)[count].arg3) == 0) {
+                if (((int (*)(int, int, int))textureCompatAlwaysOk)((int)(char *)path_value, arg3, ((struct Entry *)gTextureSlotTable)[count].arg3) == 0) {
                     Abend_Log((const char *)(strings + 0x318), (char *)path_value);
                     ((struct Entry *)gTextureSlotTable)[count].size = 0;
                     ((struct Entry *)gTextureSlotTable)[count].arg3 = 0xE;
