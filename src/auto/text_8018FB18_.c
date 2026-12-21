@@ -1138,7 +1138,7 @@ extern "C" void notifyAllHybrids(void) {
 
 /* Thunk: forwards to notifyAllHybrids, which calls virtual method m16 on every
  * object registered in the listener list at hybridInstances. */
-void notifyAllHybridsThunk(void) {
+/* Tail-call thunk to notifyAllHybrids (virtual slot 0x48 on every hybrid in hybridInstances); called at the head of updateVehiclePhysics. */ void notifyAllHybridsThunk(void) {
     notifyAllHybrids();
 }
 
