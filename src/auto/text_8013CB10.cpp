@@ -1756,13 +1756,12 @@ extern "C" void fn_8013ED74(void *arg0) {
                     if (list.count + 1 > list.cap) break;
                     p = item;
                     v = 0;
-                    __repair_rows: {
+                    do {
                         probeGroundSurface(item + 0x1C, (f32 *)p);
                         *(f32 *)(p + 4) += spread;
                         v++;
                         p += 0xC;
-                    }
-if ((u32)v < 2) goto __repair_rows;
+                    } while ((u32)v < 2);
                     e = &list.data[list.count++];
                     e->item = item;
                     e->dist = (f32)mslSqrt(dist);
@@ -1784,7 +1783,7 @@ if ((u32)v < 2) goto __repair_rows;
             u32 off;
             k = 0;
             off = 0;
-            for (; k < list.count; off += 8, k++) {
+            while (k < list.count) {
                 it = *(u8 **)((u8 *)list.data + off);
                 if (it[0x1E] == 0) {
                     w = 0;
@@ -1794,6 +1793,8 @@ if ((u32)v < 2) goto __repair_rows;
                         it += 0xC;
                     } while (w < 2);
                 }
+                off += 8;
+                k++;
             }
         }
         ((void (*)(void *, void *))fn_80140D1C)(arg0, &list);
@@ -2562,12 +2563,12 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
         }
     }
 }
-extern "C" void fn_80140B98(void *arg0, const void *arg1, s32 arg2) {
+extern "C" void fn_80140B98(const void *arg0, const void *arg1, s32 arg2) {
     const f32* p = (const f32*)arg1;
     Vec m[4];
     Vec mid;
     f32 z1 = p[5], z0 = p[2];
-    f32 k = lbl_80561498;
+    f32 k = 0.5f;
     f32 y1 = p[4], y0 = p[1];
     f32 x1 = p[3], x0 = p[0];
     mid.z = z0 + k * (z1 - z0);
@@ -2586,24 +2587,15 @@ extern "C" void fn_80140B98(void *arg0, const void *arg1, s32 arg2) {
     PSVECCrossProduct(&m[0], &m[1], &m[2]);
     f32 denom = lbl_80561584;
     f32 scale = PSQUATMultiply((void*)arg1, (u8*)arg1 + 0xC) / denom;
-    f32 s0 = m[0].x * scale;
-    f32 s1 = m[0].y * scale;
-    f32 s2 = m[0].z * scale;
-    f32 s3 = m[1].x * scale;
-    f32 s7 = m[2].y * scale;
-    f32 s8 = m[2].z * scale;
-    f32 s4 = m[1].y * scale;
-    f32 s5 = m[1].z * scale;
-    f32 s6 = m[2].x * scale;
-    m[0].x = s0;
-    m[0].y = s1;
-    m[0].z = s2;
-    m[1].x = s3;
-    m[1].y = s4;
-    m[1].z = s5;
-    m[2].x = s6;
-    m[2].y = s7;
-    m[2].z = s8;
+    m[0].x *= scale;
+    m[0].y *= scale;
+    m[0].z *= scale;
+    m[1].x *= scale;
+    m[1].y *= scale;
+    m[1].z *= scale;
+    m[2].x *= scale;
+    m[2].y *= scale;
+    m[2].z *= scale;
     m[3].y = p[8];
     MRModel_SubmitInstanceAt(*(u32*)((u8*)arg0 + 0xB4), m, -1, arg2);
 }
@@ -3612,21 +3604,24 @@ extern "C" void fn_80142650(void *arg0)
     if (lbl_8055E1BC != 0)
     {
       f32 x = *((f32 *) (base + 0x94));
+      f32 progress = lbl_805614AC;
       f32 f = x + (lbl_8056149C / lbl_8056149C);
-      f32 a = (lbl_805614AC < f) ? lbl_805614AC : f;
-      f32 progress = (a > kZeroScalar) ? a : kZeroScalar;
-      f32 r = (f32)(f64)progress;
+      progress = (progress < f) ? (progress) : (f);
+      progress = (progress > kZeroScalar) ? (progress) : (kZeroScalar);
+      f64 r = progress;
       *((f32 *) (base + 0x94)) = progress;
-      if (x < r)
+      if (x < ((f32) r))
       {
-        *((f32 *) (base + 0xEC)) = r - x;
+        *((f32 *) (base + 0xEC)) = ((f32) r) - x;
       }
       else
       {
-        s32 close = ((f32) __fabs((f64)r)) <= (*((f32 *) (&s_floatEpsilon)));
+        f32 av = (f32) __fabs((f64)(f32)r);
+        s32 close = av <= (*((f32 *) (&s_floatEpsilon)));
         if (close != 0)
         {
-          if (!(((0, (f32) __fabs((f64) x))) <= (*((f32 *) (&s_floatEpsilon)))))
+          f32 ax = (f32) __fabs((f64) x);
+          if (!(ax <= (*((f32 *) (&s_floatEpsilon)))))
           {
             if ((*((s32 *) (base + 0xE4))) > 0)
             {
