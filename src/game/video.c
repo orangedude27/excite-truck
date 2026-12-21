@@ -327,7 +327,7 @@ void *gxGetDistortTexObj(void); /* the texture it distorts, into GX_TEXMAP6 */
     GXSetTevDirect(1);
 }
 #pragma scheduling on
-void *fn_802D3134(void); /* the current material's bump map, into GX_TEXMAP5 */
+void *getBumpMapTexObj(void); /* the current material's bump map, into GX_TEXMAP5 */
 void *getDistortTexture(void); /* the texture it distorts, into GX_TEXMAP6 */
 /* Water-surface bump TEV pipeline: the GXSetupWaterBumpTevPipelineA twin used
  * when the render request block gRenderRequest also asks for the second texture
@@ -372,7 +372,7 @@ void GXSetupWaterBumpTevPipelineB(void) {
     GXSetTevAlphaIn(GX_TEVSTAGE2, GX_CA_TEXA, GX_CA_ZERO, GX_CA_ZERO, GX_CA_ZERO);
     GXSetTevAlphaOp(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, GX_TRUE, GX_TEVPREV);
     GXSetNumTevStages(3);
-    GXLoadTexObj(fn_802D3134(), GX_TEXMAP5);
+    GXLoadTexObj(getBumpMapTexObj(), GX_TEXMAP5);
     GXLoadTexObj(getDistortTexture(), GX_TEXMAP6);
 }
 
