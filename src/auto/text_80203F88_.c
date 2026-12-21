@@ -24,7 +24,7 @@ extern void fn_80128668(void*);
 float getWorldScaleFactor(void) { return sWorldScale; }
 
 /* No-op virtual-method stub in this unit's run of empty defaults: called during the world/object reset sequence but does nothing. */
-void noopTerrainWorldEndHook(void) {
+/* No-op terrain-module hook of the world-teardown sequence: endWorldCommon calls it after the sound reset and before shutdownModPool; empty in this build. */ void noopTerrainWorldEndHook(void) {
 
 }
 
