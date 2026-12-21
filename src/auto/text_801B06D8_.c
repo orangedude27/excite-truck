@@ -2231,7 +2231,7 @@ void fn_801B3284(void) {
 /* Return the deity request object's flag byte at +0x2C (cleared by resetDeityRequestState). */
 u8 getDeityRequestFlagAt2C(void *object) { return *(u8 *)((u8 *)object + 0x2C); }
 
-u32 fn_801B3290(void) {
+u32 alwaysTrueStubG(void) {
     /* Constant predicate (returns 1 / true); likely a virtual getter reached through a dispatch table. */
     return 1;
 }
