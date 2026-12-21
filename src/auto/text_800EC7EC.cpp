@@ -1448,7 +1448,7 @@ extern u8 lbl_803231C0[];
 /* nw4r::snd MemoryFileStream vtable slot 0x34 state predicate; memory-backed streams always report true. */
 extern "C" u32 archiveStreamStatePredicate34(void) { return 1; }
 
-extern "C" u32* getObjectChainNodeAddress(void) {
+/* Returns the address of the nw4hbm registered-object chain node lbl_8055DEA0 so callers can unlink this object from the chain. */ extern "C" u32* getObjectChainNodeAddress(void) {
     /* nw4r::snd memory archive: return a pointer to the global object-chain sentinel node. */
     return &lbl_8055DEA0;
 }
