@@ -1388,7 +1388,7 @@ s32 fn_8014C828(s32 obj) { return obj + 0x64; }
 s32 getLabelAddr14(s32 obj) { return obj + 0x14; }
 
 /* Return the timestamp (f32 at offset 0x10) stamped on this node by stampNodeTimestamp. */
-f32 fn_8014C838(void *node) { return *(f32 *)((u8 *)node + 0x10); }
+f32 getNodeTimestamp(void *node) { return *(f32 *)((u8 *)node + 0x10); }
 
 /* Return the current node (the s32 word at +4) of this linked-list iterator; zero when exhausted. */
 s32 fn_8014C840(void *it) { return ((s32 *)it)[1]; }
@@ -1650,7 +1650,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
     if (p8 != 0) {
         f25 = getGameTimeSeconds();
         f24 = (getGameFlowState() == 2) ? getGlobalTimeScale() : sOneScale;
-        f25 = (f25 - fn_8014C838(p8)) * f24;
+        f25 = (f25 - getNodeTimestamp(p8)) * f24;
         f27 = remapRange(lbl_8056163C, lbl_80561684, lbl_80561648, sOneScale, f25);
         f30 = remapRange(lbl_80561684, lbl_8056165C, lbl_80561648, sOneScale, f25);
         count = roundHalfAwayFromZero(getEventCount(p8));
