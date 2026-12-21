@@ -3198,7 +3198,7 @@ extern "C" void fn_80215CE0(void *controller) {
     return 0;
 }
 
-extern "C" void fn_80215CC4(void) {
+extern "C" void timedUiGroupSlot34Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
