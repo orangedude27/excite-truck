@@ -88,8 +88,8 @@ void fn_8012F2E4(void) {
 }
 
 /* Return the value pointed to: the row count of the most recently loaded STAB table. */
-s32 getStabRowCount(s32 *value) {
-    return *value;
+/* Return the row count (first word) of a loaded STAB text table. */ s32 getStabRowCount(s32 *table) {
+    return *table;
 }
 
 /* Return the NUL-terminated string at (row, column) of a STAB text table: text starts at +0x4C, the row stride is the word at +0x48, and column offsets start at +0x8. */ void *stabGetCellString(s32 *table, s32 row, s32 column) {
