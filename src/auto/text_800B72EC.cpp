@@ -2910,7 +2910,7 @@ void vfInitSuccessHook(void) {
 /* Tail-call thunk to pfk_get_task_id / VFiPFTHREAD_GetCurrentThread (getCurrentTaskId),
  * which stores the current OSThread handle through its pointer argument: the
  * caller's out-parameter passes straight through the branch. */
-void getCurrentTaskIdThunk(void) {
+/* Tail-call thunk: pass the caller's arguments and return value straight to getCurrentTaskId (pfk_get_task_id). */ void getCurrentTaskIdThunk(void) {
     ((void (*)(void))getCurrentTaskId)();
 }
 
