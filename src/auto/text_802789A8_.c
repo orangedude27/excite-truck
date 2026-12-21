@@ -3,7 +3,7 @@
 
 /* No-op subsystem init hook: called once in the main game/menu init sequence
  * (InitGameMenuSubsystems); this build leaves it empty. */
-void fn_802789A8(void) {}
+void noopGameMenuInitHook(void) {}
 
 /* No-op subsystem hook: called near the end of the main game/menu init
  * sequence (InitGameMenuSubsystems), after the scene handlers are registered. */

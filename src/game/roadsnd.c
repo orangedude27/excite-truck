@@ -59,7 +59,7 @@ typedef struct RoadSndParamDir Dir_8020CA3C;
 
 /* Road-sound module start-up hook, empty in this build.  The bootstrap init
  * InitGameMenuSubsystems calls it once among the other subsystem starts (just after
- * fn_802789A8), and its teardown ShutdownGameMenuSubsystems calls the matching empty
+ * noopGameMenuInitHook), and its teardown ShutdownGameMenuSubsystems calls the matching empty
  * shutdown hook roadSoundTeardownStub; the third empty hook shutdownRoadSounds is called by
  * teardownTrackResources when it releases the sound/UI state.  Nothing to do here: the
  * road-sound container is built per owner by RoadSnd_createContainer and released by
