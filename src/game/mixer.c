@@ -497,7 +497,7 @@ int fn_8020921C(void) {
  * playing sound.  The null backend has no sounds and no hardware to act on, so
  * this method does nothing; fn_8020927C is the same no-op for slot +0x24
  * (the voice backend's shutdown/release-all, endVoiceMixer). */
-void nullMixerDeviceNoopSlot20(void) {
+/* Null Mixer's slot +0x20 method (the mixer per-frame tick): no sounds, no hardware, so it does nothing. */ void nullMixerDeviceNoopSlot20(void) {
 	return;
 }
 
