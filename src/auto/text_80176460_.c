@@ -302,7 +302,7 @@ void restartPhysicsFade(void) {
 }
 #pragma scheduling on
 /* Empty stub; called as a no-op hook from requestPhysicsMode. */
-void fn_8017677C(void) {
+void noopPhysicsModeChangeHook(void) {
 }
 
 #pragma push
@@ -320,7 +320,7 @@ void fn_8017677C(void) {
     masked = mode & PHYS_FLAG_MASK;
     mode = (u8)mode;
     flags = masked & ~(((s32)(-(s32)lbl_8055E3E4 | (s32)lbl_8055E3E4) >> 31) & PHYS_FLAG_100);
-    ((void (*)(int, int, int, int))fn_8017677C)(mode, flags, lbl_8055E3E4, masked);
+    ((void (*)(int, int, int, int))noopPhysicsModeChangeHook)(mode, flags, lbl_8055E3E4, masked);
     if (isPhysicsFadeActive()) Abend_Log(STR_PHYS_FADER_ACTIVE);
     ((PhysicsCommand *)sPendingCommand)->mode = mode;
     ((PhysicsCommand *)sPendingCommand)->flags = flags;
