@@ -138,7 +138,7 @@ extern int resetAllActionSequences(void*);
     extern void PSVECNormalize(void *, void *);
     extern float randFloatInRange(int, float, float);
 extern void startActionSequence(int, int);
-extern void fn_801D5A14(int);
+extern void isActionSequencePlaying(int);
 extern void fn_801D5A1C(int);
 extern int isActionSequenceInState(int, int);
 extern char ActionSequenceVtable[];
@@ -253,10 +253,10 @@ void fn_801D48F8(void) {
     getSequenceTriggerResets();
 }
 
-/* Passes the action-sequence handle through to fn_801D5A14, which switches the
+/* Passes the action-sequence handle through to isActionSequencePlaying, which switches the
  * registered sequence's state to PLAYING (2). */
 void fn_801D48FC(int sequence) {
-    fn_801D5A14(sequence);
+    isActionSequencePlaying(sequence);
 }
 
 /* Passes the action-sequence handle through to fn_801D5A1C, which switches the
@@ -1175,7 +1175,7 @@ int isActionSequenceInState(int sequence, int state) {
 #pragma scheduling reset
 /* Test (result discarded) whether the registered action sequence's state field
  * (+0x4) is ACTION_SEQ_PLAYING (2); isActionSequenceInState performs the list lookup. */
-void fn_801D5A14(int sequence) {
+void isActionSequencePlaying(int sequence) {
     (void)isActionSequenceInState(sequence, ACTION_SEQ_PLAYING);
 }
 
