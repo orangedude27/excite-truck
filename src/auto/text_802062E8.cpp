@@ -456,7 +456,7 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
 /* Base-class no-op for Sound3D's per-frame update virtual (vtable soundBaseVtable
  * at +0x14), called every frame by Sound3D::update; derived sounds override it.
  * The base implementation does nothing, so it compiles to a bare 'blr'. */
-extern "C" void noopSoundBaseUpdateVirtual(void) {
+/* Base-class no-op for Sound3D's per-frame update virtual (soundBaseVtable slot +0x14), called every frame by Sound3D::update; derived sounds override it. Compiles to a bare 'blr'. */ extern "C" void noopSoundBaseUpdateVirtual(void) {
 }
 
 /* The sound a Sound3D plays: voicesnd.c's VoiceSnd (its vtable is
