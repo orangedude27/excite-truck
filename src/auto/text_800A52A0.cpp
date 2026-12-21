@@ -2082,7 +2082,7 @@ mark_clear:
 
 #pragma push
 #pragma opt_propagation off
-extern "C" void sdNotifyRegisteredDevice(void *arg0, s32 arg1) {
+/* Sets the busy flag (bit 1) on every device-request slot (pool at resourceManagerState+0x61C) bound to device, then invokes that slot's listener callback: +0x24 when clearing (settingBusy == 0), otherwise +0x20. */ extern "C" void sdNotifyRegisteredDevice(void *device, s32 settingBusy) {
     u16 index;
 
     for (index = 0; index < 0x1A; index++) {
@@ -2092,9 +2092,9 @@ extern "C" void sdNotifyRegisteredDevice(void *arg0, s32 arg1) {
         dev = (s32 *)(entry + 0x61C);
         flags = *dev;
 
-        if ((flags & 1) != 0 && *(void **)(entry + 0x620) == arg0) {
+        if ((flags & 1) != 0 && *(void **)(entry + 0x620) == device) {
             *dev = flags | 2;
-            if (arg1 == 0 && *(void (**)(void *))(entry + 0x640) != 0) {
+            if (settingBusy == 0 && *(void (**)(void *))(entry + 0x640) != 0) {
                 (*(void (**)(void *))(entry + 0x640))(dev);
             } else if (*(void (**)(void *))(entry + 0x63C) != 0) {
                 (*(void (**)(void *))(entry + 0x63C))(dev);
