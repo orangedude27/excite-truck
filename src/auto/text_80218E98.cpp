@@ -10264,7 +10264,7 @@ extern "C" f64 lbl_805634B8;
 }
 
 /* Default no-op virtual for this UI widget: returns 0 (unimplemented query). */
-extern "C" s32 widgetQueryDefaultReturnsZero2(void) { return 0; }
+/* Default no-op menu handler: returns 0 (nothing handled); neighbouring handlers return 1 when they consume a key. */ extern "C" s32 widgetQueryDefaultReturnsZero2(void) { return 0; }
 
 // Getter: return the 32-bit value this object stores at +0x254 (a bound handle/selection used by UI widgets).
 extern "C" s32 fn_80229B70(void *self) {
