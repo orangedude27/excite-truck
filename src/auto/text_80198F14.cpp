@@ -150,7 +150,7 @@ __declspec(section ".sdata") extern char lbl_8055A4C4[];
 extern "C" const char lbl_803335EC[];
 extern void queueGroundInfluenceBool(s32, s32, f32, f32);
 extern "C" void invokeSubObjectSlot48(void*);
-extern "C" void fn_8019F3D0(void);
+extern "C" void noopStub8019F3D0(void);
 extern "C" void dispatchNotifyInterface(void*);
 extern "C" void notifySolid(s32);
 extern "C" void appendObjectEventRecord(s32, s32*, s32);
@@ -3052,7 +3052,7 @@ extern "C" void dispatchShapeInfluence(s32 context, void *shape) {
     }
 }
 
-extern "C" void fn_8019F3D0(void) {
+extern "C" void noopStub8019F3D0(void) {
     /* Empty stub (no operation). */
 }
 
@@ -5453,42 +5453,44 @@ struct Obj324C {
 };
 #pragma use_lmw_stmw off
 extern "C" void *fn_801A324C(void *arg0, int arg1, void *arg2, f32 farg0, f32 farg1) {
-    int zero = 0;
-    register TagList *list;
+    TagList *list;
     unsigned int i;
     TagNode *child;
     TagNode *node;
-    *(int *)((u8 *)arg0 + 0xC) = arg1;
-    *(int *)((u8 *)arg0 + 4) = zero;
-    *(int *)((u8 *)arg0 + 8) = zero;
-    *(f32 *)((u8 *)arg0 + 0x10) = farg0;
-    *(int *)((u8 *)arg0 + 0x18) = 0x504F4C59;
-    *(f32 *)((u8 *)arg0 + 0x14) = farg1;
-    *(int *)((u8 *)arg0 + 0x20) = 100;
-    *(int *)((u8 *)arg0 + 0x1C) = zero;
-    *(void **)((u8 *)arg0) = lbl_80333778;
+    int *temp;
+    temp = (int *)((u8 *)arg0 + 0xC);
+    *temp = arg1;
+    *(int *)((u8 *)arg0 + 4) = 0;
+    *(int *)((u8 *)arg0 + 8) = 0;
+    u8 *self = (u8 *)arg0;
+    *(f32 *)(self + 0x10) = farg0;
+    *(int *)(self + 0x18) = 0x504F4C59;
+    *(f32 *)(self + 0x14) = farg1;
+    *(int *)(self + 0x20) = 100;
+    *(int *)(self + 0x1C) = 0;
+    *(void **)self = lbl_80333778;
     list = getValueFile(arg2, lbl_80333778);
-    *(int *)((u8 *)arg0 + 0xBC) = zero;
-    *(int *)((u8 *)arg0 + 0xDC) = zero;
+    *(int *)(self + 0xBC) = 0;
+    *(int *)(self + 0xDC) = 0;
     node = list->GetChild(lbl_8055A4C8);
     {
         const TagVec3 &v = node->GetVec3(lbl_8055A4D0);
-        *(f32 *)((u8 *)arg0 + 0x24) = v.x;
-        *(f32 *)((u8 *)arg0 + 0x28) = v.y;
-        *(f32 *)((u8 *)arg0 + 0x2C) = v.z;
+        *(f32 *)(self + 0x24) = v.x;
+        *(f32 *)(self + 0x28) = v.y;
+        *(f32 *)(self + 0x2C) = v.z;
     }
     {
         const TagVec3 &v = node->GetVec3(lbl_8055A4D4);
-        *(f32 *)((u8 *)arg0 + 0x30) = v.x;
-        *(f32 *)((u8 *)arg0 + 0x34) = v.y;
-        *(f32 *)((u8 *)arg0 + 0x38) = v.z;
+        *(f32 *)(self + 0x30) = v.x;
+        *(f32 *)(self + 0x34) = v.y;
+        *(f32 *)(self + 0x38) = v.z;
     }
     for (i = 0; (child = list->GetNth(i)) != 0; i++) {
         if (strcmp(child->GetName(), lbl_8055A4D8) == 0) {
-            int idx = *(int *)((u8 *)arg0 + 0xBC);
+            int idx = *(int *)(self + 0xBC);
             u8 *rec;
-            rec = (u8 *)arg0 + idx * 0x10;
-            *(int *)((u8 *)arg0 + 0xBC) = idx + 1;
+            rec = self + idx * 0x10;
+            *(int *)(self + 0xBC) = idx + 1;
             {
                 const TagVec3 &v = child->GetVec3(lbl_8055A4E0);
                 *(f32 *)(rec + 0x3C) = v.x;
@@ -5497,10 +5499,10 @@ extern "C" void *fn_801A324C(void *arg0, int arg1, void *arg2, f32 farg0, f32 fa
             }
             *(f32 *)(rec + 0x48) = child->GetFloat(lbl_8055A4E4);
         } else if (strcmp(child->GetName(), lbl_8055A4E8) == 0) {
-            int idx = *(int *)((u8 *)arg0 + 0xDC);
+            int idx = *(int *)(self + 0xDC);
             u8 *rec;
-            *(int *)((u8 *)arg0 + 0xDC) = idx + 1;
-            rec = (u8 *)arg0 + idx * 0x1C;
+            *(int *)(self + 0xDC) = idx + 1;
+            rec = self + idx * 0x1C;
             {
                 const TagVec3 &v = child->GetVec3(lbl_8055A4F0);
                 *(f32 *)(rec + 0xC0) = v.x;
