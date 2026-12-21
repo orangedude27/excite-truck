@@ -9,7 +9,7 @@ extern void *constructNewArray(void *, void (*)(void), void *, s32, s32);
 extern void *modPoolCreate(s32, s32, s32);
 extern s32 modPoolReserveSlot(void *, const char *, s32);
 extern void Abend_Log(const char *, ...);
-extern void fn_802025D4(void);
+extern void noopModPoolElementConstructor(void);
 extern int sprintf(char *, const char *, ...);
 extern char lbl_8033B9F8[];
 extern char lbl_804888B8[];
@@ -177,7 +177,7 @@ void fn_802023D4(void) {
     if (count > 0) {
         size = count << 4;
         buffer = operatorNewArray(size + 0x10, "terchunk");
-        gModpoolEntryTable = (s32)constructNewArray(buffer, fn_802025D4, NULL, 0x10, gModpoolEntryCount);
+        gModpoolEntryTable = (s32)constructNewArray(buffer, noopModPoolElementConstructor, NULL, 0x10, gModpoolEntryCount);
         gModelPool = (s32)modPoolCreate(gModpoolEntryCount, 0x20, 0x20000);
         i = 0;
         offset = 0;
@@ -222,7 +222,7 @@ void fn_802023D4(void) {
 /* Element constructor that the array allocator constructNewArray runs over each
  * 0x10-byte modpool entry (position + slot record) fn_802023D4 allocates: the
  * entries are plain data filled in afterwards, so it does nothing. */
-void fn_802025D4(void) {
+void noopModPoolElementConstructor(void) {
 
 }
 
