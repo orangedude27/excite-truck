@@ -1017,7 +1017,6 @@ float GetPlayerSpeed(long playerIndex) {
        racer count - 1. */
 #define CurrentPlayerIndex sCurrentPlayerIndex
 #define sPlayerConfigs playerFrameData /* array of 0xE0-byte per-player camera/viewport configs */
-#define sRacerCount lbl_8055EB2C /* racer count cached from the active race object at +0x394 */
 #define sSpeedScaleTable lbl_802F99F8 /* per-racer-count speed scales: 1, 1, 2, 2 */
     long index = playerIndex;
     long scaleWords[4]; /* copy of sSpeedScaleTable, indexed below */
@@ -1025,7 +1024,7 @@ float GetPlayerSpeed(long playerIndex) {
     char *playerBase;
     if (index < 0) index = (long)CurrentPlayerIndex;
     *(struct FourLongs *)scaleWords = *(struct FourLongs *)sSpeedScaleTable;
-    scaleIndex = (long)sRacerCount - 1;
+    scaleIndex = (long)lbl_8055EB2C - 1;
     playerBase = (char *)sPlayerConfigs + index * 0xE0;
     return *(float *)(playerBase + 0x38) * ((float *)scaleWords)[scaleIndex];
 #undef CurrentPlayerIndex
