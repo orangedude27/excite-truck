@@ -410,7 +410,7 @@ extern void updateStageDistanceAnims(void);
 extern void simulateClothSystems(void);
 extern void refreshModPoolAroundRequestedPos(void);
 extern void fn_80134994(void);
-extern void fn_8000D7FC(void);
+extern void noopStartupHookLast(void);
 extern void setRequestedPos(long);
 extern void updateWorldObject(long, void *);
 extern long getRealCarRecordCount(void);
@@ -497,7 +497,7 @@ void updateFrameData(void) {
     }
     refreshModPoolAroundRequestedPos();
     fn_80134994();
-    fn_8000D7FC();
+    noopStartupHookLast();
     t1 = ((long long (*)())KERNEL_GetTimeUs)();
     lbl_8055EB28 = (float)(long)(t1 - t0) / lbl_80562DA8;
 }
