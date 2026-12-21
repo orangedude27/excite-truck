@@ -216,7 +216,7 @@ extern f32 lbl_805615C0;
 }
 #pragma pop
 /* Return the square of value. */
-f32 squareFloat(f32 value) {
+/* Return the square of value. */ f32 squareFloat(f32 value) {
     return value * value;
 }
 
