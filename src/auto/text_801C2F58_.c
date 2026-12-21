@@ -1756,7 +1756,7 @@ done:
 #pragma paired reset
 #pragma scheduling reset
 /* No operation. */
-void menuActionIdle(void) {
+/* The debug menu's do-nothing action: an empty callback the menu installs (sMenuAction) as the idle state once an item has run. */ void menuActionIdle(void) {
     return;
 }
 
