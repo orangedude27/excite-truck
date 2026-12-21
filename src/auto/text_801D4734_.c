@@ -553,7 +553,7 @@ loop_test:
 #pragma pop
 
 /* Intentional no-op (compiles to a bare return): a do-nothing default hook in this unit. */
-void fn_801D4F9C(void) {
+void noopActionSequenceDefaultHook(void) {
 }
 
 #pragma push
@@ -585,7 +585,7 @@ extern "C" void resolveAseElementLinks(void *seq) {
 #pragma cplusplus reset
 
 /* Intentional no-op (compiles to a bare 'blr'): a do-nothing default hook in
- * the action-sequence unit, like its neighbour fn_801D4F9C. */
+ * the action-sequence unit, like its neighbour noopActionSequenceDefaultHook. */
 /* Do-nothing default hook in the action-sequence unit. */ void noopActionSequenceHook(void) {
 }
 
