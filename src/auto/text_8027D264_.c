@@ -399,7 +399,7 @@ int getEffectDataElement(void *effect, int index) {
 int getEffectField30(void *effect) { return *(int *)((char *)effect + 0x30); }
 
 /* Return the int field at offset 0x28 of the nw4r::ef effect object. */
-int getEffectField28(void *effect) {
+/* Return the int field at offset 0x28 of the nw4r::ef effect object (the vtable slot-0x38 getter). */ int getEffectField28(void *effect) {
     return *(int *)((char *)effect + 0x28);
 }
 
