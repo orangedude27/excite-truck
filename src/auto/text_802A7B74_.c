@@ -9,7 +9,7 @@ DECL_SECTION(".ctors") funcptr_t D_802ED528 = initWeatherParticleStatics;
 
 extern unsigned char gWeatherParticleDtorRecord;
 extern unsigned char particleEffectEntryPool[];
-extern void unusedParticleEntryCtor(void);
+extern void noopParticleEffectEntryCtor(void);
 extern void fn_8000D838(void *);
 extern double mslLog2(double);
 extern void fn_8002F53C(void *, void (*)(void), int, int, int);
@@ -25,6 +25,6 @@ void initWeatherParticleStatics(void) {
     pushStaticDtorRecord(&gWeatherParticleDtorRecord);
     particleLog2Ten = (float) mslLog2(doubleTen);
     particleLog2Two = (float) mslLog2(doubleTwo);
-    constructArrayElements(particleEffectEntryPool, unusedParticleEntryCtor, 0, 0xC4, 8);
+    constructArrayElements(particleEffectEntryPool, noopParticleEffectEntryCtor, 0, 0xC4, 8);
 }
 #pragma scheduling on
