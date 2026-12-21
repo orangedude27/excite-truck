@@ -1516,7 +1516,7 @@ int alwaysZeroStub(void) {
     return 0;
 }
 
-int alwaysZeroStubB(void) {
+/* Constant-zero stub among the popup/menu helpers; sibling of alwaysZeroStub, reached only via callback tables. */ int alwaysZeroStubB(void) {
     /* Unused stub among the popup/menu helpers: always returns zero. */
     return 0;
 }
