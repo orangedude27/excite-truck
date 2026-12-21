@@ -2893,7 +2893,7 @@ void fn_802840F4(void) {
 
 /* Destroys the global career/UI manager singleton (gCareerObj) by delegating
  * to destroyCareerManager, which calls its virtual destructor and clears the pointer. */
-void fn_802840F8(void) {
+void destroyCareerManagerThunk(void) {
     destroyCareerManager();
 }
 

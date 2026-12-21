@@ -855,7 +855,7 @@ extern void initLeagueEntry(int arg0);
 extern void setExcitePointsCapped(int arg0);
 extern void resetPlayerDriver(int arg0);
 extern void fn_802840F4(void);
-extern void fn_802840F8(void);
+extern void destroyCareerManagerThunk(void);
 extern int fn_802840FC(int *arg0, void *arg1, unsigned char *arg2);
 extern int areAllListEntriesValid(void *arg0);
 extern int getUnlockableValue(void *arg0);
@@ -969,7 +969,7 @@ int __repair_phase_bab1;
       }
       a194CC = isUnlockSubsystemBusy();
       a19604old = isQuitOrResetRequested();
-      fn_802840F8();
+      destroyCareerManagerThunk();
       applyDriverSelection(0, spE8, sp10, spC);
       getCurrentIdentSlot();
       ((void (*)(int, int)) setIdentSlotName)(((int (*)(void)) getIdentSlotName)(), 0);
@@ -1083,5 +1083,5 @@ int __repair_phase_bab1;
     }
   }
 
-  fn_802840F8();
+  destroyCareerManagerThunk();
 }
