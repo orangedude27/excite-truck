@@ -2094,7 +2094,7 @@ extern "C" void soundArchivePlayerConvertLabelThunk(s32 thisAtOffsetC) {
 }
 
 extern "C" s32 fn_800F65F0(void *, void **, u32, s32, s32, s32, void *, s32);
-extern "C" void fn_800F8234(s32 thisAtOffsetC) {
+extern "C" void soundArchivePlayerSetupSoundThunk(s32 thisAtOffsetC) {
     /* This-adjusting thunk for nw4r::snd::SoundArchivePlayer: subtract the 0xC subobject offset to recover `this`, then forward to the sound prepare/play routine (fn_800F65F0). */
     ((s32 (*)(s32))fn_800F65F0)(thisAtOffsetC - 0xC);
 }
