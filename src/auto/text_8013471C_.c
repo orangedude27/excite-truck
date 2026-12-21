@@ -759,7 +759,8 @@ void fn_80135218(void) {
     return ((s32)(-(s32)boundFlag | boundFlag) >> 0x1F) & 0x100;
 }
 
-/* Default/stub implementation: reports no result (zero). */
+/* Shared AIDriver virtual slot 6 (vtable offset 0x18), used by both NullDriver and
+ * ParkDriver: default implementation reporting a zero result. */
 s32 aiDriverStubZeroSlot18(void) {
     return 0;
 }
