@@ -552,7 +552,6 @@ loop_test:
 #pragma cplusplus reset
 #pragma pop
 
-/* Intentional no-op (compiles to a bare return): a do-nothing default hook in this unit. */
 /* Do-nothing default hook in the action-sequence unit; no callers in this build. */ void noopActionSequenceDefaultHook(void) {
 }
 
