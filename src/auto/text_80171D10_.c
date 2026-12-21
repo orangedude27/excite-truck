@@ -165,7 +165,7 @@ void resetTriggerFiredFlagsCallback(int userData) { resetTriggerFiredFlags(userD
  * fn_80171CE0 backed up to its enclosing structure (userData - 4).  Like
  * fn_80171930, fn_80171CE0 is one of these handlers that the game left empty:
  * its body is a single blr, so this wrapper does nothing at runtime. */
-void fn_80171D30(int userData) { fn_80171CE0(userData - 4); }
+void callEmptyHandlerCallbackB(int userData) { fn_80171CE0(userData - 4); }
 
 /* Return nonzero if the indexed record has a nonzero flag at offset 0x20 + LFO table index (+0x30). */
 /* Report whether the controller mapped to the given pad index currently has pressed the button whose offset is field-offset table entry 12 (0 when the pad is unavailable or the button is up). */ int isPadAction12Pressed(int padIndex) {
