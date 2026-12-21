@@ -858,5 +858,5 @@ int getDriverCountStatusWord(void) {
 
 /* Constant "return false" stub, alongside the always-true stubs amasterDefaultAlwaysTrue,
  * nullAmasterAlwaysTrueAt28 and nullAmasterDefaultAlwaysTrue; a default boolean method result. */
-int fn_801B8B50(void) { return 0; }
+int amasterDefaultAlwaysFalse(void) { return 0; }
 
