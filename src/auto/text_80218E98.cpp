@@ -10111,7 +10111,7 @@ extern "C" void updateWidgetBindings(void *);
     return 0;
 }
 
-extern "C" void noopWidgetVTableMethod(void) {
+/* Empty no-op: a default widget vtable method with no behaviour. */ extern "C" void noopWidgetVTableMethod(void) {
     /* Empty no-op: a default widget vtable method with no behaviour. */
 }
 
