@@ -15,7 +15,7 @@ extern char lbl_803493C0[];
 /* FlipBookElem -- the 8-byte element createFlipBookElem builds for a "FlipBookElem"
  * scene node (that string is its allocation tag).  Its vtable lbl_803493C0:
  *   0x08 destroyFlipBookElem destructor   0x0C isFlipBookElem isValid
- *   0x10 fn_802978A8 duration     0x14 fn_802978A0 play(position, time)
+ *   0x10 fn_802978A8 duration     0x14 playFlipBookElem play(position, time)
  * Its only member is the named "FlipBook" keyframe collection FlipBook_create
  * hands out (refcount at +0x28, next link at +0x20, entries at +0x24). */
 typedef struct {
@@ -375,7 +375,7 @@ extern int Abend_Panic(char *, ...);
 /* FlipBookElem::play (vtable slot 0x14) -- tail-calls the FlipBook keyframe
  * player evalFlipBookAtTime with this element's collection pointer (offset +4),
  * leaving the caller's remaining argument registers untouched for the player. */
-s32 fn_802978A0(FlipBookElem *elem) {
+s32 playFlipBookElem(FlipBookElem *elem) {
     return evalFlipBookAtTime(elem->book);
 }
 
