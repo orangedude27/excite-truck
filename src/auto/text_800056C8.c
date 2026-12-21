@@ -1460,7 +1460,7 @@ void noopHudOverlayTeardownCallback(void) { return; }
 /* No-op stub beside the HUD-overlay rebuild code (resetHudOverlays), immediately
  * after the companion stub noopHudOverlayTeardownCallback; a reserved callback slot with no work
  * to do in this build. */
-void fn_800070D8(void) {
+void noopHudOverlayRebuildCallback(void) {
 }
 
 #pragma cplusplus on
