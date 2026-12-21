@@ -2601,7 +2601,7 @@ void fn_80191AB4(void *arg0) {
 /* No-op stub: an empty hook in this audio/sound module, sitting between a
  * large audio-object setup routine and the f17() forwarding method invokeChildVirtual4C;
  * does nothing in this build. */
-void noopStub80192BE4(void) {
+/* Unreferenced empty stub at 0x80192BE4; does nothing in this build. */ void noopStub80192BE4(void) {
 }
 
 #pragma push
