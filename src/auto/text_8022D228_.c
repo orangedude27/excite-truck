@@ -432,9 +432,9 @@ void *destroyNameTable(void *table, int deleteFlag) {
 /* Return the number of entries stored in the 16-byte-slot string table (+0x40). */ int stringListGetCount(void *table) { return *(int *)((char *)table + 0x40); }
 
 /* Return the extra field (+0x44) of the 16-byte-slot string table. */
-int stringTableGetLastEntry(void *table) {
+/* Returns the last entry field (+0x44) of the 16-byte-slot string table. */ int stringTableGetLastEntry(void *stringTable) {
     struct TableHeader { char pad[0x44]; int extra; };
-    return ((struct TableHeader *)table)->extra;
+    return ((struct TableHeader *)stringTable)->extra;
 }
 
 /* Return a pointer to the index-th 16-byte string entry of the entry string table. */
