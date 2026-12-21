@@ -1419,10 +1419,10 @@ do_loop:
     return 1;
 }
 #pragma scheduling on
-s32 MRollMenuItem_recordNameOffset(s32 base) {
+/* Returns the offset of a menu entry's record-name field (entry+0x4C; record+0xC is copied there). */ s32 MRollMenuItem_recordNameOffset(s32 entryBase) {
 #define RECORD_NAME_FIELD_OFFSET 0x4C
     /* Field accessor: offset a UI entry base to its record-name field (record+0xC is copied here). */
-    return base + RECORD_NAME_FIELD_OFFSET;
+    return entryBase + RECORD_NAME_FIELD_OFFSET;
 }
 
 #pragma cplusplus on
