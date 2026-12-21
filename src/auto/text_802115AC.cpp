@@ -3045,7 +3045,7 @@ extern "C" void fn_80215BBC(void) {
 }
 
 /* Default widget-wrapper vtable method: returns 0 (false / no-error), the zero counterpart to widgetWrapperDefaultInvalidSentinel's -1 sentinel. */
-extern "C" s32 fn_80215BC0(void) {
+extern "C" s32 widgetWrapperDefaultZeroResult(void) {
     return 0;
 }
 
