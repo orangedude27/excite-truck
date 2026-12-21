@@ -142,7 +142,8 @@ void getObstacleShortThunk(void *subObject) {
 }
 
 extern void getObstacleVelocity(void **);
-/* Forwards to getObstacleVelocity, which returns the owning object's sub-field at +0x118; the owner is recovered from a sub-object pointer by subtracting 0x23C. */
+/* Notifier trampoline: recover the obstacle owner from its +0x23C sub-object and forward to
+ * the getter for its +0x118 velocity vector (paired with the +0x124 vector). */
 void getObstacleVelocityThunk(void *subObject) {
     getObstacleVelocity((void **)((u8 *)subObject - 0x23C));
 }
