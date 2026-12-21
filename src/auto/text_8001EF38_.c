@@ -187,7 +187,7 @@ void fillAchievementCounterValuesThunk(void *out) {
     fillAchievementCounterValues(out);
 }
 
-void fn_8001EFB4(void) {
+void commitPendingAchievementsThunk(void) {
 #define MergePendingAchievements commitPendingAchievementStats
     /* Thunk: merge this session's pending achievement statistics into the active block. */
     MergePendingAchievements();

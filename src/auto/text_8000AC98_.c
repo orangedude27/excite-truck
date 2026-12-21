@@ -962,7 +962,7 @@ extern int enterSceneLoop(void);
 extern int consumeRestartRequest(void);
 extern int consumeGameRestartRequest(void);
 extern void finalizePendingAwardsIfIdle(void);
-extern void fn_8001EFB4(void);
+extern void commitPendingAchievementsThunk(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
@@ -1027,7 +1027,7 @@ state_check:
 
     if (frameResult[0xD] != 0 && frameResult[0xE] == 0) {
         finalizePendingAwardsIfIdle();
-        fn_8001EFB4();
+        commitPendingAchievementsThunk();
     } else {
         clearSessionPendingAchievementsThunk();
     }
