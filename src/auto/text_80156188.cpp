@@ -1,7 +1,7 @@
 #include <types.h>
 extern "C" void doNothingStubC(s32 arg0 = 0);
 
-extern "C" void fn_801556F4(s32 arg0 = 0);
+extern "C" void doNothingStubB(s32 arg0 = 0);
 
 extern "C" void fn_8015536C(s32 arg0 = 0);
 
@@ -91,9 +91,9 @@ void adjustThisMinus4CallReset(s32 subobjectThis) { fn_80154754(subobjectThis - 
     fn_8015536C(subobjectThis - 8);
 }
 
-/* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base subobject's `this`, then forward to the no-op virtual method fn_801556F4. */
+/* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base subobject's `this`, then forward to the no-op virtual method doNothingStubB. */
 extern "C" void adjustThisMinus8CallNoOp(s32 derivedThis) {
-    fn_801556F4(derivedThis - 8);
+    doNothingStubB(derivedThis - 8);
 }
 
 /* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the base subobject's `this`, then forward to the no-op virtual method doNothingStubC. */
@@ -682,12 +682,12 @@ extern "C" f32 lbl_80561744;
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
+    u8 *self = (u8 *)arg0;
     s32 off = arg1 * 8;
     f32 f31 = sCurrentGameTime;
-    f32 *element = (f32 *)((u8 *)arg0 + off);
-    void *self = arg0;
+    u8 *element = self + off;
 
-    if (f31 >= element[0x39]) {
+    if (f31 >= *(f32 *)(element + 0xE4)) {
         void *r29 = getRegisteredObject(arg1);
         s32 found;
         s32 i;
@@ -713,12 +713,12 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
                 idx = next % divisor;
                 i = *(s32 *)((u8 *)table + idx * 8);
             }
-            element[0x39] = f31 +
+            *(f32 *)(element + 0xE4) = f31 +
                 ((f32 (*)(s32, f32, f32))randFloatInRange)(
                     4, *(f32 *)((u8 *)self + 0xDC), *(f32 *)((u8 *)self + 0xE0));
             *(s32 *)((u8 *)self + off + 0xE8) = i;
         } else {
-            element[0x39] += lbl_80561740;
+            *(f32 *)(element + 0xE4) += lbl_80561740;
         }
     }
 

@@ -5360,7 +5360,7 @@ void fn_8015536C(const void *arg0, void *arg1, s32 index) {
 }
 
 /* Empty stub; does nothing. */
-void fn_801556F4(void) {
+void doNothingStubB(void) {
 
 }
 
