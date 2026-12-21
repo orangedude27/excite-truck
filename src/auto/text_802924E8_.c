@@ -89,7 +89,7 @@ extern "C" void randomizeRotationAxes(void) {
 /* Teardown counterpart to randomizeRotationAxes in the subsystem shutdown sequence
  * (shutdownGameSubsystems). The 6-entry rotation data at rotationAxisTable needs no cleanup,
  * so this intentionally does nothing. */
-void noopRotationAxesShutdown(void) {
+/* Empty shutdown counterpart to randomizeRotationAxes; the rotation data needs no cleanup. */ void noopRotationAxesShutdown(void) {
 }
 
 /* Empty the global chunk cache. */
