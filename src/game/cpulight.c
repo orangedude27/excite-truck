@@ -438,15 +438,20 @@ void CpuLight_InvalidatePositionArray(void) {
 
 #pragma push
 #pragma optimization_level 2
+/* Turn CPU lighting on: restore the identity view transform and flush the GX
+ * FIFO, enable the depth test, light color 0 (and its alpha) from the vertex
+ * colors with no GX light, and latch the CPU-lighting enabled flag. */
 void enableCpuLighting(void) {
     #pragma opt_propagation off
-    int enable;
-    gxApplyTransformRecord(0);
+    int enable; // stays in a callee-saved register, as in the original
+
+    gxApplyTransformRecord(0); // record 0 is the identity transform
     drawFifoTriangles(0, 0, 0, 0);
     enable = 1;
-    GXSetZMode(1, 3, 1);
+    GXSetZMode(GX_TRUE, GX_LEQUAL, GX_TRUE);
     GXSetNumChans(1);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(GX_COLOR0A0, GX_FALSE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL,
+                  GX_DF_NONE, GX_AF_NONE);
     gCpuLightEnableFlag = enable;
 }
 #pragma pop
