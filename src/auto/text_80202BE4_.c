@@ -537,9 +537,9 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
                         t0 = a * g[0] + b * g[1];
                         t1 = a * g[3] + b * g[4];
                         t2 = a * g[6] + b * g[7];
-                        s.d[1] = (s.p[2] - g[11]) * g[5] + t1;
-                        s.d[0] = (s.p[2] - g[11]) * g[2] + t0;
-                        s.d[2] = (s.p[2] - g[11]) * g[8] + t2;
+                        s.d[1] = t1 + (s.p[2] - g[11]) * g[5];
+                        s.d[0] = t0 + (s.p[2] - g[11]) * g[2];
+                        s.d[2] = t2 + (s.p[2] - g[11]) * g[8];
                     }
                     mag = PSVECMag(s.d);
                     if (0.01f > mag) {
@@ -638,40 +638,40 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
     }
 }
 #pragma push
-#pragma scheduling on
+#pragma scheduling 750
+#pragma processor 750
 void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 {
   u8 stack[0x60];
   Texture_BindRenderTarget(sShadowMapTexture);
-  if (lbl_8055ED08 == 0)
+  if (lbl_8055ED08 != 0)
   {
-    return;
+    selectViewTexture(sShadowMapTexture, 0);
+    ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[10] = lbl_80563134;
+    ((f32 *) (stack + 0x30))[11] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[0] = lbl_805630D4;
+    ((f32 *) (stack + 0x30))[1] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[2] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[3] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[4] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[5] = lbl_805630D4;
+    ((f32 *) (stack + 0x30))[6] = lbl_805630CC;
+    ((f32 *) (stack + 0x30))[7] = lbl_805630F4;
+    ((f32 *) (stack + 0x30))[8] = lbl_805630CC;
+    DrawList_loadMatrix((f32 *) (stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
+    DrawList_setViewport(0, 0, 0x100, 0x100);
+    setCameraProjection(lbl_805630D4, lbl_80563138, lbl_8056313C);
+    setSavedFadeColor(0xFF00FF00);
+    HomeMenu_applySavedFade(-1);
+    fn_80202F58((void *) arg1, (void *) arg0, (s32 *) stack);
+    if ((isNotShadowMapMode() == 0) && (arg2 != 0))
+    {
+      fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) stack);
+    }
+    selectViewTexture(-1, 0);
+    lbl_8055ED08 = (short) (lbl_8055ED08 == 0);
   }
-  selectViewTexture(sShadowMapTexture, 0);
-  ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
-  ((f32 *) (stack + 0x30))[10] = lbl_80563134;
-  ((f32 *) (stack + 0x30))[11] = lbl_805630CC;
-  ((f32 *) (stack + 0x30))[0] = lbl_805630D4;
-  ((f32 *) (stack + 0x30))[1] = lbl_805630CC;
-  ((f32 *) (stack + 0x30))[2] = lbl_805630CC;
-  ((f32 *) (stack + 0x30))[3] = lbl_805630CC;
-  ((f32 *) (stack + 0x30))[4] = lbl_805630CC;
-  ((f32 *) (stack + 0x30))[5] = lbl_805630D4;
-  ((f32 *) (stack + 0x30))[6] = lbl_805630CC;
-  ((f32 *) (stack + 0x30))[7] = lbl_805630F4;
-  ((f32 *) (stack + 0x30))[8] = lbl_805630CC;
-  DrawList_loadMatrix((f32 *) (stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
-  DrawList_setViewport(0, 0, 0x100, 0x100);
-  setCameraProjection(lbl_805630D4, lbl_80563138, lbl_8056313C);
-  setSavedFadeColor(0xFF00FF00);
-  HomeMenu_applySavedFade(-1);
-  fn_80202F58((void *) arg1, (void *) arg0, (s32 *) stack);
-  if ((isNotShadowMapMode() == 0) && (arg2 != 0))
-  {
-    fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) stack);
-  }
-  selectViewTexture(-1, 0);
-  lbl_8055ED08 = (short) (lbl_8055ED08 == 0);
 }
 #pragma pop
 extern s32 isResourceRegistered(char *);
@@ -683,29 +683,31 @@ extern s32 createRenderTargetTexture(s32, s32, s32, s32);
 extern const char lbl_8033BA88[];
 extern u8 lbl_8055ED08;
 #pragma push
-#pragma scheduling invalid_target
-#pragma use_lmw_stmw off
-void fn_80203C50(unsigned int arg0)
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
+void fn_80203C50(int arg0)
 {
   char name[0x20];
-  const char *base = lbl_8033BA88;
-  const char *first = base + 0;
+  const char *first = "cenvmap.tex";
+  const char *texName;
   s32 i;
   s32 count;
   lbl_8048897C_entry *entries;
   s32 resource;
   sShadowMapModeState = arg0;
   sTexturesLoaded = 1;
+  texName = first;
   if (arg0 == 1)
   {
-    first = base + 0xC;
+    texName = "shwenv.tex";
   }
-  lbl_8055ED00 = RegisterTextureByName(first, 0);
-  sEnvMapTexture = RegisterTextureByName(base + 0x18, 0);
-  lbl_8055ED0C = RegisterTextureByName(base + 0x24, 0);
+  lbl_8055ED00 = RegisterTextureByName(texName, 0);
+  sEnvMapTexture = RegisterTextureByName("ambmap.tex", 0);
+  lbl_8055ED0C = RegisterTextureByName("imap.tex", 0);
   for (i = 0; i < 0x5A; i++)
   {
-    boundedSprintf(name, 0x20, base + 0x30, i);
+    boundedSprintf(name, 0x20, "imap%d.tex", i);
     if (isResourceRegistered(name) != 0)
     {
       resource = RegisterTextureByName(name, 0);
@@ -720,7 +722,7 @@ void fn_80203C50(unsigned int arg0)
   resource = createRenderTargetTexture(0x100, 0x100, 0, 1);
   sShadowMapTexture = resource;
   setTextureSlotName(resource, first);
-  setTextureSlotName(lbl_8055ED00, base + 0x3C);
+  setTextureSlotName(lbl_8055ED00, "bad*name.tex");
   TextureSlot_setModes(sShadowMapTexture, 6, 0x50);
   isNotShadowMapMode();
   lbl_8055ED08 = 1;
