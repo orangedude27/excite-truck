@@ -192,9 +192,8 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
     s32 zero = 0;
     s32 defaultModelType = 8;
     u8 swapByte;
-    u8 swapByte2;
-    u8 *frameFiller;
-    u8 *modelNode;
+u8 swapByte2;
+u8 *modelNode;
     void *modelSystem;
     u8 *modelData;
     u8 byteA;
