@@ -111,7 +111,9 @@ s32 isKnownModelType(s32 modelType) {
 #pragma dont_inline off
 
 #pragma dont_inline on
-/* Returns the cached EB subsystem object for the model-type id (word 4) of a model node, indexing the 24-entry gEBCachedValues table. */ s32 getCachedModelSystem(void *modelNode) {
+/* Returns the cached EB subsystem object for the model-type id (word 4) of a
+   model node, indexing the 24-entry gEBCachedValues table. */
+s32 getCachedModelSystem(void *modelNode) {
     return gEBCachedValues[((u32 *)modelNode)[4]];
 }
 #pragma dont_inline off
