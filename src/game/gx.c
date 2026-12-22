@@ -3506,7 +3506,7 @@ int fn_802D3A5C(void *arg0, const float *arg1)
     delta = farZ - nearZ;
     a = (-nearZ) / delta;
     b = (farZ * nearZ) / delta;
-    *(((unsigned int *) arg0) + 2) = (unsigned int) (lbl_80564FE8 + (lbl_80564FE8 * (((z * a) - ((farZ * nearZ) / delta)) / (-z))));
+    *(((unsigned int *) arg0) + 2) = (unsigned int) (16777215.0f + (16777215.0f * (((z * a) - ((farZ * nearZ) / delta)) / (-z))));
     if ((*((int *) (gZQueryPool + 0x700))) < 64)
     {
       *((void **) ((gZQueryPool + 0x600) + ((*((int *) (gZQueryPool + 0x700))) * 4))) = arg0;
