@@ -1172,7 +1172,7 @@ extern int vsprintf(char *s, const char *format, va_list arg);
 extern int sprintf(char *s, const char *format, ...);
 extern void OSReport(const char *msg, ...);
 
-extern void OSReport(const char *msg, ...);
+                                           
 
 extern const char lbl_80313BB0[];
 extern const char lbl_80313BCC[];
@@ -26315,8 +26315,8 @@ void sdpDiscConnected(u8 *p_ccb) {
 
 extern void process_service_search_rsp(void *, UINT8 *, UINT16);
 extern char lbl_8031A028[];
-extern void process_service_search_rsp(void *, UINT8 *, UINT16);
-extern char lbl_8031A028[];
+                                                                
+                           
 /* Handle an SDP discovery server response PDU and dispatch by current discovery state. */
 void sdp_disc_server_rsp(tCONN_CB *p_ccb, BT_HDR *p_msg) {
     UINT8 *p;
