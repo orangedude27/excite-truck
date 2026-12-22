@@ -13,7 +13,7 @@ extern s32 isBaseDriverId(s32, s32);
 extern s32 getPlayerEntryCount(void);
 extern char kTrailerLabel[8];
 extern char kEmptyString[1];
-extern f32 lbl_805601F0;
+extern f32 kF32Zero;
 
 typedef struct ListEntry_80009DC8 {
     s32 kind;
@@ -168,7 +168,7 @@ u32 getTrackRootObject(void);
     };
 
     ListContainer_Cpp *list = (ListContainer_Cpp *)((u8 *)arg0 + 0x20);
-    f32 zero = lbl_805601F0;
+    f32 zero = kF32Zero;
     s32 count = list->count;
     ListEntry_Cpp *p = list->items;
     s32 i;
