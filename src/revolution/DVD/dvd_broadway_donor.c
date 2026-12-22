@@ -452,10 +452,10 @@ BOOL DVDLowWaitForCoverClose(DVDLowCallback callback) {
     s32 rv;
 
     requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    	dvdContext = newContext(callback, TRANSACTION_CB);
 
-    nextCommandBuf(&freeCommandBuf);
-    diCommand[freeCommandBuf].theCommand = 0x12;
+	nextCommandBuf(&freeCommandBuf);
+	diCommand[freeCommandBuf].theCommand = 0x12;
 
     rv = IOS_IoctlAsync(DiFD, 0x12, &diCommand[freeCommandBuf], sizeof(diCommand_t), info, sizeof(DVDDriveInfo), doTransactionCallback, dvdContext);
 
