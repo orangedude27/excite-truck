@@ -20,31 +20,17 @@
 #define GXD_LIGHT_CHAN_MASK (0x0100F000)
 #define GXD_TEX_GEN_MASK    (0x02FF0000)
 extern void __GXSetDirtyState(void);
-extern void __GXFlushTextureState(void);
 extern void __GXSetVAT(void);
 extern void __GXSetSUTexRegs(void);
 extern void __GXUpdateBPMask(void);
 extern void __GXSetProjection(void);
 extern void __GXSetViewport(void);
 extern void __GXSetMatrixIndex(s32);
-extern void GXCPInterruptHandler(short, void *);
-typedef void (*GXFifoIntrHandler)(short, void *);
-extern void *OSGetCurrentThread(void);
+extern void __GXSetVCD(void);
 extern void OSSleepThread(void *);
-extern void memset(void *, int, unsigned int);
-extern unsigned int lbl_8055D958;
-extern void *lbl_8055D95C;
-extern void *lbl_8055D94C;
 extern void OSClearContext(void *);
 extern void OSSetCurrentContext(void *);
-extern void OSResumeThread(void *);
-extern void OSSuspendThread(void *);
-#define GXD (*(unsigned int * volatile *)&__GXData)
-extern unsigned char lbl_80558E80;
 extern int __cntlzw(unsigned int);
-extern unsigned int lbl_8055D954;
-extern unsigned int lbl_8055D950;
-extern unsigned char lbl_8055D948;
 extern unsigned int * const __GXData;
 #define GX_CP_DISP 0x23C
 #define GX_CP_TEX  0x24C
