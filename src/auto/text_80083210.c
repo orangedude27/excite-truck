@@ -17603,7 +17603,6 @@ u8 hidh_conn_reg(void) {
     /* Register HID control/interrupt L2CAP PSMs and initialize HID control block state. */
     extern unsigned char hidHostCb[];
     extern unsigned char lbl_802EEC18[];
-    extern char lbl_80317838[];
     extern char lbl_80317858[];
     unsigned char *hidhCb = hidHostCb;
 
