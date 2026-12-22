@@ -1087,4 +1087,4 @@ void OSSleepTicks(s64 ticks) {
     OSRestoreInterrupts(enabled);
 }
 
-DECOMP_FORCEACTIVE(OSThread_c, IdleThread);
+/* End of OSThread. */
