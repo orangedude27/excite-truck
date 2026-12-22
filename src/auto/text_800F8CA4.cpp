@@ -1061,7 +1061,7 @@ extern "C" const char lbl_803260AC[];
 extern "C" const char lbl_803260F0[];
 extern "C" u8 kNullPointerMsg_2[];
 extern "C" u8 kLinkListHFile_2[];
-extern "C" u8 lbl_80326294[];
+extern "C" u8 kNullPointerMsg_3[];
 extern "C" u8 kLinkListHFile_3[];
 extern "C" void *AllocImpl__Q44nw4r3snd6detail8PoolImplFv(void *);
 extern "C" void setSoundAllocArgs(void *, void *, s32, void *, s32);
@@ -1137,7 +1137,7 @@ extern "C" void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3sn
   extern u8 lbl_803262E8[];
   extern u8 lbl_803262C4[];
   extern u8 kLinkListHFile_3[];
-  extern u8 lbl_80326294[];
+  extern u8 kNullPointerMsg_3[];
   extern u8 kLinkListHFile_2[];
   extern u8 kNullPointerMsg_2[];
 #pragma pop
@@ -1682,7 +1682,7 @@ allocation_done:
         void *it;
         scratch.end = player + 4;
         if (sound == 0) {
-            PANIC((const char *)kLinkListHFile_3, 0x233, (const char *)lbl_80326294);
+            PANIC((const char *)kLinkListHFile_3, 0x233, (const char *)kNullPointerMsg_3);
         }
         it = (void *)scratch.end;
         LIST_INSERT((void *)player, &it, (u8 *)sound + 0xC0);
@@ -1922,7 +1922,7 @@ static inline void SoundPlayer_PushSoundList(s32 player, void *sound) {
     void *it;
     void *end = (void *)(player + 4);
     if (sound == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_3, 0x233, (const char *)lbl_80326294);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_3, 0x233, (const char *)kNullPointerMsg_3);
     }
     it = end;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator((void *)player, &it, (u8 *)sound + 0xC0);
@@ -2145,7 +2145,7 @@ allocation_done:
         void *it;
         scratch.end = player + 4;
         if (sound == 0) {
-            PANIC((const char *)kLinkListHFile_3, 0x233, (const char *)lbl_80326294);
+            PANIC((const char *)kLinkListHFile_3, 0x233, (const char *)kNullPointerMsg_3);
         }
         it = (void *)scratch.end;
         LIST_INSERT((void *)player, &it, (u8 *)sound + 0xC0);
@@ -2351,7 +2351,7 @@ allocation_done:
         void *insertPos;
         scratch.end = player + 4;
         if (sound == 0) {
-            PANIC((const char *)kLinkListHFile_3, 0x233, (const char *)lbl_80326294);
+            PANIC((const char *)kLinkListHFile_3, 0x233, (const char *)kNullPointerMsg_3);
         }
         insertPos = (void *)scratch.end;
         LIST_INSERT((void *)player, &insertPos, (u8 *)sound + 0xC0);
