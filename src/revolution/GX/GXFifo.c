@@ -29,6 +29,8 @@ static void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr)
     GX_SET_CP_REG(2, __GXData->cpClr);
 }
 
+// Enable/disable the FIFO overflow (hiWatermarkEn, cpEnable bit 2) and underflow
+// (loWatermarkEn, bit 3) interrupts.
 static void __GXWriteFifoIntEnable(u8 hiWatermarkEn, u8 loWatermarkEn)
 {
     SET_REG_FIELD(__GXData->cpEnable, 1, 2, hiWatermarkEn);
