@@ -3,8 +3,7 @@
 #include <revolution/OS.h>
 #include <string.h>
 
-// String data owned by auto-unit objects
-extern const char s_APP_ERR_IpcArena[];
+// "/dev/fs", pooled in small data
 #pragma push
 #pragma small_data on
 extern char s_dev_fs[8];
