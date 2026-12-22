@@ -460,7 +460,7 @@ extern s32 SCSetBtDeviceInfoArray(void *);
 extern char btaInitStartedStr[];
 extern char btaInitDoneStr[];
 extern u32 gWudReady;
-extern u8 lbl_8055DC34;
+extern u8 gTraceLevel;
 extern int bteInitStack(void);
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
@@ -2328,9 +2328,9 @@ s32 fn_8006A460(s32 arg0) {
 
     debugPrint(btaInitStartedStr);
     bteInitStack();
-    setBtaTraceLevel(lbl_8055DC34);
-    setL2capTraceLevel(lbl_8055DC34);
-    setBteTraceLevel(lbl_8055DC34);
+    setBtaTraceLevel(gTraceLevel);
+    setL2capTraceLevel(gTraceLevel);
+    setBteTraceLevel(gTraceLevel);
     debugPrint(btaInitDoneStr);
     SCInit();
 

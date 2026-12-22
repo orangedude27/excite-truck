@@ -460,7 +460,7 @@ extern s32 SCSetBtDeviceInfoArray(void *);
 extern char btaInitStartedStr[];
 extern char btaInitDoneStr[];
 extern u32 gWudReady;
-extern u8 lbl_8055DC34;
+extern u8 gTraceLevel;
 extern int bteInitStack(void);
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
