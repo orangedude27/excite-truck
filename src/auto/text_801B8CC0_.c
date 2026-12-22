@@ -29,7 +29,7 @@ extern void resetCarToSavedPose(void *);
 extern void clearTrailerCarPendingFlag(void *, void **);
 extern void stampCarGameTime(void *);
 extern void fn_801AD148(void *, float *, void *, float, float, float);
-extern void fn_801AD28C(void *, float *, void *, void *, float, float, float);
+extern void initSpringPreservingRestLength(void *, float *, void *, void *, float, float, float);
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void* getRaceStateBlock(void);
@@ -47,7 +47,7 @@ extern void* trailerCarList[];
 #pragma cplusplus on
 
 /* What ties a body's point to a target point; see the Spring note in
-   src/auto/text_801A9660_.c, whose initSpring/fn_801AD148/fn_801AD28C set one
+   src/auto/text_801A9660_.c, whose initSpring/fn_801AD148/initSpringPreservingRestLength set one
    up and applySpringForce measures it and applies the force it gives. */
 struct Spring {
     Vec target;       /* 0x00 the point the anchor is pulled towards */
@@ -419,7 +419,7 @@ extern "C" void *createTrailerCar(void) {
         towedAnchor[1] = car->anchorPos.y + car->localPoint.y;
         anchorZ = car->anchorPos.z;
         towedAnchor[2] = anchorZ + car->localPoint.z;
-        fn_801AD28C(&car->spring, towedAnchor, car->player, &car->carPos, lbl_80562758,
+        initSpringPreservingRestLength(&car->spring, towedAnchor, car->player, &car->carPos, lbl_80562758,
                     lbl_80562760, anchorZ);
     }
     stampCarGameTime(car); /* stamp it with the shared value of sCurrentGameTime */
@@ -679,7 +679,7 @@ extern "C" void resetTrailerCar(struct TrlrCar *car) {
         towedAnchor[1] = car->anchorPos.y + car->localPoint.y;
         anchorZ = car->anchorPos.z;
         towedAnchor[2] = anchorZ + car->localPoint.z;
-        fn_801AD28C(&car->spring, towedAnchor, car->player, &car->carPos, lbl_80562758,
+        initSpringPreservingRestLength(&car->spring, towedAnchor, car->player, &car->carPos, lbl_80562758,
                     lbl_80562760, anchorZ);
     }
 }
@@ -791,7 +791,7 @@ extern "C" void fn_801B97D8(struct TrlrCar *car) {
                     towedAnchor.y = car->anchorPos.y + car->localPoint.y;
                     anchorZ = car->anchorPos.z;
                     towedAnchor.z = anchorZ + car->localPoint.z;
-                    fn_801AD28C(&car->spring, (float *)&towedAnchor, car->player, &car->carPos, lbl_80562758,
+                    initSpringPreservingRestLength(&car->spring, (float *)&towedAnchor, car->player, &car->carPos, lbl_80562758,
                                 lbl_80562760, anchorZ);
                 }
             }

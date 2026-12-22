@@ -1773,7 +1773,7 @@ extern void appendEventRecord(int, void *, int);
 }
 /* A spring between a point of a rigid body (+0x34) and a target point: a fixed
    world point (+0x00) when there is no second body (+0x0C == 0), or that body's
-   world position of +0x00.  initSpring/fn_801AD148/fn_801AD28C set one up and
+   world position of +0x00.  initSpring/fn_801AD148/initSpringPreservingRestLength set one up and
    applySpringForce measures it and feeds the force it produces into the bodies. */
 typedef struct Spring {
     Vec target;                 /* +0x00: point to pull the anchor towards */
@@ -1829,38 +1829,46 @@ extern float sZeroF32;
 }
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_801AD148(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1) {
-    Vec sp14;
-    Vec sp8;
-    f32 diffX, diffY, diffZ;
-    f32 outX, outY, outZ;
-
-    transformPointToWorld(*(void **)((char *)arg0 + 0x34), &sp14, arg1);
-    if (arg2 != 0) {
-        diffX = sp14.x - *(f32 *)((char *)arg2 + 0x60);
-        sp8.x = diffX;
-        diffY = sp14.y - *(f32 *)((char *)arg2 + 0x64);
-        sp8.y = diffY;
-        diffZ = sp14.z - *(f32 *)((char *)arg2 + 0x68);
-        sp8.z = diffZ;
-
-        outX = ((diffY * *(f32 *)((char *)arg2 + 0x40)) + (diffX * *(f32 *)((char *)arg2 + 0x3C))) + (diffZ * *(f32 *)((char *)arg2 + 0x44));
-        outY = ((diffY * *(f32 *)((char *)arg2 + 0x4C)) + (diffX * *(f32 *)((char *)arg2 + 0x48))) + (diffZ * *(f32 *)((char *)arg2 + 0x50));
-        outZ = ((diffY * *(f32 *)((char *)arg2 + 0x58)) + (diffX * *(f32 *)((char *)arg2 + 0x54))) + (diffZ * *(f32 *)((char *)arg2 + 0x5C));
-
-        sp8.x = outX;
-        sp8.y = outY;
-        sp8.z = outZ;
-    } else {
-        sp8.x = sp14.x;
-        sp8.y = sp14.y;
-        sp8.z = sp14.z;
-    }
-    initSpring(arg0, &sp8, arg2, arg1, farg0, farg1);
+void fn_801AD148(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1)
+{
+  unsigned long pad;
+  Vec sp14;
+  Vec sp8;
+  f32 diffX;
+  f32 diffY;
+  f32 diffZ;
+  f32 outX;
+  f32 outY;
+  f32 outZ;
+  void **temp;
+  temp = (void **) (((char *) arg0) + 0x34);
+  transformPointToWorld(*temp, &sp14, arg1);
+  if (arg2 != 0)
+  {
+    diffX = sp14.x - (*((f32 *) (((char *) arg2) + 0x60)));
+    sp8.x = diffX;
+    diffY = sp14.y - (*((f32 *) (((char *) arg2) + 0x64)));
+    sp8.y = diffY;
+    diffZ = (0, sp14.z - (*((f32 *) (((char *) arg2) + 0x68))));
+    sp8.z = diffZ;
+    outX = ((diffY * (*((f32 *) (((char *) arg2) + 0x40)))) + ((0, diffX * (*((f32 *) (((char *) arg2) + 0x3C)))))) + (diffZ * (*((f32 *) (((char *) arg2) + 0x44))));
+    outY = ((diffY * (*((f32 *) (((char *) arg2) + 0x4C)))) + (diffX * (*((f32 *) (((char *) arg2) + 0x48))))) + (diffZ * (*((f32 *) (((char *) arg2) + 0x50))));
+    outZ = ((diffY * (*((f32 *) (((char *) arg2) + 0x58)))) + (diffX * (*((f32 *) (((char *) arg2) + 0x54))))) + (diffZ * ((0, *((f32 *) (((char *) arg2) + 0x5C)))));
+    sp8.x = outX;
+    sp8.y = outY;
+    sp8.z = outZ;
+  }
+  else
+  {
+    sp8.x = sp14.x;
+    sp8.y = sp14.y;
+    sp8.z = sp14.z;
+  }
+  initSpring(arg0, &sp8, arg2, arg1, farg0, farg1);
 }
 extern void initSpring(void *, void *, void *, void *, f32, f32);
 #pragma scheduling on
-void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 farg0) {
+void initSpringPreservingRestLength(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 farg0) {
     Vec sp20;
     Vec sp14;
     Vec delta;
