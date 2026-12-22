@@ -467,6 +467,8 @@ void SeqTrack::SetTrackVariable(int varNo, s16 value) {
     mTrackVariable[varNo] = value;
 }
 
+// Return a pointer to track variable `varNo`, or NULL when the index is out of
+// range.
 vs16* SeqTrack::GetVariablePtr(int varNo) {
     NW4HBMAssertHeaderClampedLRValue_Line(varNo, 0, 16, 747);
 
