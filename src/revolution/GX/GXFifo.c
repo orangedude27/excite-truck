@@ -596,7 +596,12 @@ void GXDisableBreakPt(void) {
     __GXBreakPtAddress = 0;
     ((void (*)(int))OSRestoreInterrupts)(savedInterruptState);
 }
-OSThread* GXGetCurrentGXThread(void) { return __GXCurrentThread; }
+// Return the thread that owns the GX FIFO interrupts.
+OSThread* GXGetCurrentGXThread(void)
+{
+    return __GXCurrentThread;
+}
+
 void *GXInitVtxDescList(void) {
     void *previousThread = __GXCurrentThread;
     __GXCurrentThread = 0;
