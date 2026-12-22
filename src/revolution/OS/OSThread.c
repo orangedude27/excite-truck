@@ -443,7 +443,7 @@ static OSThread* SelectThread(BOOL force) {
     // Nothing ready: idle with interrupts on until some thread can run again.
     if (RunQueueBits == 0) {
         OSSetCurrentThread(NULL);
-        OSSetCurrentContext(&IdleContext);
+        OSSetCurrentContext(&Idle.ctx);
 
         do {
             OSEnableInterrupts();
