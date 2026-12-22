@@ -2338,7 +2338,7 @@ loop_check:
 
 #pragma cplusplus on
 #pragma scheduling on
-extern "C" void fn_801636E0(void *arg0) {
+extern "C" void resetGateChallengeWithTimeout(void *arg0) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
