@@ -773,8 +773,10 @@ extern void fn_802CD37C(s32, s32, s32, s32, f32, f32);
 extern void MlistClearCurrentContext(void);
 extern void fn_802CDB5C(s32);
 extern f32 gClipPlaneScale;
-/* Step the EB scene: build the camera basis, cull and draw the material lists, run the model/race/cloth passes and submit the model batches; fall back when no EB context is loaded. */ void stepEBScene(void) {
-    /* Run the render/scene update sequence when a scene context exists; fallback otherwise. */
+/* Step the EB scene: build the camera basis, cull and draw the material lists,
+   run the model/race/cloth passes and submit the model batches; fall back when
+   no EB context is loaded. */
+void stepEBScene(void) {
     s32 cameraBasis[10];
     s32 isFixedView;
     s32 materialList;
