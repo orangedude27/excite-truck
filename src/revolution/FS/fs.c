@@ -624,7 +624,6 @@ s32 ISFS_DeleteAsync(const char* path, FSAsyncCallback callback,
                           FS_MAX_PATH, 0, NULL, _isfsFuncCb, block);
 }
 
-
 /* Retrieves the block and file usage counts for an ISFS path through
  * IOS_Ioctlv (FS_IOCTLV_GET_USAGE). */
 s32 ISFS_GetUsage(const char* path, s32* blockCountOut, s32* fileCountOut) {
