@@ -15108,7 +15108,6 @@ void btu_hcif_command_status_evt(UINT8 *p, UINT16 len) {
 
 void btu_hcif_cmd_timeout(void) {
     /* Handle HCI command timeout: fail pending command, dispatch status/complete, and send next command. */
-    extern unsigned char gHcisuH2ChunkCfg[];
     extern char lbl_803172C0[];
     extern char lbl_803172E0[];
     void *cmdBuf;
