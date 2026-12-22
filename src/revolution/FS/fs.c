@@ -852,9 +852,8 @@ s32 ISFS_SeekAsync(s32 fd, s32 offset, IPCSeekMode mode,
     return IOS_SeekAsync(fd, offset, mode, _isfsFuncCb, block);
 }
 
+/* Synchronously reads len bytes from fd into dst, which must be non-NULL and 32-byte aligned. */
 s32 ISFS_Read(s32 fd, void* dst, s32 len) {
-    /* Synchronously read len bytes from fd into dst; dst must be non-NULL and 32-byte aligned,
-       otherwise return IPC_RESULT_INVALID. */
     if (dst == NULL || (u32)dst % 32 != 0) {
         return IPC_RESULT_INVALID;
     }
