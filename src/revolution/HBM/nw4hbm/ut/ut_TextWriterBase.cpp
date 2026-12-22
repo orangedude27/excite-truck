@@ -221,7 +221,7 @@ template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str,
                     f32 offset = (textWidth - width) / 2.0f;
 
                     SetCursorX(context.xOrigin + offset);
-                } else if (IsDrawFlagSet(0x3, 0x2)) {
+                } else if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_TEXT, DRAWFLAG_ALIGN_TEXT_RIGHT)) {
                     int remain = length - (context.str - str);
                     f32 width = CalcLineWidth(context.str, remain);
                     f32 offset = textWidth - width;
