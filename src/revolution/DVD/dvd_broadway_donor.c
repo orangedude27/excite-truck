@@ -981,9 +981,9 @@ u32 DVDLowGetCoverReg(void) {
     s32 rv;
 
     nextCommandBuf(&freeCommandBuf);
-    diCommand[freeCommandBuf].theCommand = 0x7A;
-    requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    	diCommand[freeCommandBuf].theCommand = 0x7A;
+	requestInProgress = true;
+	dvdContext = newContext(callback, TRANSACTION_CB);
 
     rv = IOS_IoctlAsync(DiFD, 0x7A, &diCommand[freeCommandBuf], sizeof(diCommand_t), registerBuf, sizeof(registerBuf), doPrepareCoverRegisterCallback,
                         dvdContext);
