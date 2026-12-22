@@ -521,7 +521,8 @@ static s32 _FSGetAttrCb(s32 result, FSCommandBlock* block) {
     return IPC_RESULT_OK;
 }
 
-/* Asynchronously retrieves owner/group IDs and access attributes/permissions for an ISFS path. */
+/* Asynchronously retrieves the owner/group IDs and the access
+ * attributes/permissions of an ISFS path. */
 s32 ISFS_GetAttrAsync(const char* path, u32* ownerIdOut, u16* groupIdOut,
                       u32* attrOut, u32* ownerPermOut, u32* groupPermOut,
                       u32* otherPermOut, FSAsyncCallback callback,
