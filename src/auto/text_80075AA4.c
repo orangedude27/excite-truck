@@ -1,7 +1,7 @@
 extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char lbl_803935C8[];
 extern unsigned char lbl_803C3AF0[];
-extern unsigned char lbl_803C0A50[];
+extern unsigned char gHcisuH2ChunkCfg[];
 extern void WUDiMoveTopStdDevInfoPtr(unsigned char *);
 void l2cu_send_peer_disc_rsp(void *p_lcb, int remote_id, int local_cid, int remote_cid);
 extern unsigned char l2cu_lcb_disconnecting(void);
@@ -487,7 +487,7 @@ extern void rfc_port_timer_start(void *, u16);
 extern void port_select_mtu(void *);
 extern void rfcommParNegRsp(void *, u16, u16, u16, u16, u16, u16);
 extern void rfc_send_dm(void *, u8, u8);
-extern unsigned char lbl_803C0A50[];
+extern unsigned char gHcisuH2ChunkCfg[];
 extern u16 UUSB_Write(s32, u8 *, u16, BT_HDR *);
 extern void sdp_connect_ind(u8 *, u16, u16, u8);
 extern void sdp_connect_cfm(u16, u16);
@@ -1638,7 +1638,7 @@ typedef int (*ShutdownCallbackFn)(int);
  * The rest of the block (HCI buffer sizes, command queue) is used by
  * btu_hcif_send_cmd() and btm_read_hci_buf_size_complete().
  */
-#define btu_cb                  lbl_803C0A50
+#define btu_cb                  gHcisuH2ChunkCfg
 #define btu_cb_timer_reg(i)     (btu_cb + (i) * 8)          /* tBTU_TIMER_REG  */
 #define btu_cb_event_reg(i)     (btu_cb + 0x10 + (i) * 8)   /* tBTU_EVENT_REG  */
 #define btu_cb_timer_queue      ((TIMER_LIST_Q *)(btu_cb + 0x40))
@@ -1679,7 +1679,7 @@ void btu_start_timer(void *p_tle, UINT16 event, UINT32 timeout);
 
 #pragma pop
 
-extern unsigned char lbl_803C0A50[];
+extern unsigned char gHcisuH2ChunkCfg[];
 extern unsigned char sBtaSys[];
 
 extern void (*lbl_803C0AD8_callback)(void);
@@ -2787,15 +2787,15 @@ void *arg0;
     u8 highByte;
     u8 lowByte;
 
-    if (msg != 0 && *(u16 *)(lbl_803C0A50 + 0x6C) != 0) {
-        GKI_enqueue((BUFFER_Q *)(lbl_803C0A50 + 0x64), msg);
+    if (msg != 0 && *(u16 *)(gHcisuH2ChunkCfg + 0x6C) != 0) {
+        GKI_enqueue((BUFFER_Q *)(gHcisuH2ChunkCfg + 0x64), msg);
         msg = 0;
     }
 
-    if (*(u16 *)(lbl_803C0A50 + 0x80) == 0 && btmControlBlock[0x64E] == 0)
-        *(u16 *)(lbl_803C0A50 + 0x80) = *(u16 *)(lbl_803C0A50 + 0x6C) + 1;
+    if (*(u16 *)(gHcisuH2ChunkCfg + 0x80) == 0 && btmControlBlock[0x64E] == 0)
+        *(u16 *)(gHcisuH2ChunkCfg + 0x80) = *(u16 *)(gHcisuH2ChunkCfg + 0x6C) + 1;
 
-    queueBase = lbl_803C0A50;
+    queueBase = gHcisuH2ChunkCfg;
     while (*(u16 *)(queueBase + 0x80) != 0) {
         if (msg == 0)
             msg = (u8 *)GKI_dequeue((BUFFER_Q *)(queueBase + 0x64));
@@ -2825,7 +2825,7 @@ void *arg0;
     }
 
     if (msg != 0)
-        GKI_enqueue((BUFFER_Q *)(lbl_803C0A50 + 0x64), msg);
+        GKI_enqueue((BUFFER_Q *)(gHcisuH2ChunkCfg + 0x64), msg);
 }
 
 extern void l2c_link_role_change_failed(void);

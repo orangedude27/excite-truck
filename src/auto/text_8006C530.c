@@ -1,7 +1,7 @@
 extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char lbl_803935C8[];
 extern unsigned char lbl_803C3AF0[];
-extern unsigned char lbl_803C0A50[];
+extern unsigned char gHcisuH2ChunkCfg[];
 extern void WUDiMoveTopStdDevInfoPtr(unsigned char *);
 void l2cu_send_peer_disc_rsp(void *p_lcb, int remote_id, int local_cid, int remote_cid);
 extern unsigned char l2cu_lcb_disconnecting(void);
@@ -487,7 +487,7 @@ extern void rfc_port_timer_start(void *, u16);
 extern void port_select_mtu(void *);
 extern void rfcommParNegRsp(void *, u16, u16, u16, u16, u16, u16);
 extern void rfc_send_dm(void *, u8, u8);
-extern unsigned char lbl_803C0A50[];
+extern unsigned char gHcisuH2ChunkCfg[];
 extern u16 UUSB_Write(s32, u8 *, u16, BT_HDR *);
 extern void sdp_connect_ind(u8 *, u16, u16, u8);
 extern void sdp_connect_cfm(u16, u16);
@@ -4462,7 +4462,7 @@ void hcisu_h2_send_msg_now(u8 *queue, s32 arg1)
     } else if (event == 0x2000) {
         channel = 0;
     }
-    if (event == 0x2100 && *(u16 *)(msg + 2) > *(u16 *)(lbl_803C0A50 + 0x7E)) {
+    if (event == 0x2100 && *(u16 *)(msg + 2) > *(u16 *)(gHcisuH2ChunkCfg + 0x7E)) {
         header = (u16)(data[0] + ((data[1] << 8) & 0xFF00));
         header = (header & 0xCFFF) | 0x1000;
         header_hi = header >> 8;
@@ -4471,15 +4471,15 @@ void hcisu_h2_send_msg_now(u8 *queue, s32 arg1)
     body:
         UUSB_Write(channel, data, event, (BT_HDR *)msg);
         len = *(u16 *)(msg + 2);
-        *(u16 *)(msg + 4) += *(u16 *)(lbl_803C0A50 + 0x7C);
+        *(u16 *)(msg + 4) += *(u16 *)(gHcisuH2ChunkCfg + 0x7C);
         base = msg + *(u16 *)(msg + 4);
-        *(u16 *)(msg + 2) = len - *(u16 *)(lbl_803C0A50 + 0x7C);
+        *(u16 *)(msg + 2) = len - *(u16 *)(gHcisuH2ChunkCfg + 0x7C);
         base[8] = header;
         base[9] = header_hi;
         data = (u8 *)((struct Tail *)(base + 0xA) + 1);
-        if (*(u16 *)(msg + 2) > *(u16 *)(lbl_803C0A50 + 0x7E)) {
-            ((struct Tail *)(data - 2))->a = *(u16 *)(lbl_803C0A50 + 0x7C);
-            ((struct Tail *)(data - 2))->b = *(u16 *)(lbl_803C0A50 + 0x7C) >> 8;
+        if (*(u16 *)(msg + 2) > *(u16 *)(gHcisuH2ChunkCfg + 0x7E)) {
+            ((struct Tail *)(data - 2))->a = *(u16 *)(gHcisuH2ChunkCfg + 0x7C);
+            ((struct Tail *)(data - 2))->b = *(u16 *)(gHcisuH2ChunkCfg + 0x7C) >> 8;
         } else {
             ((struct Tail *)(data - 2))->a = *(u16 *)(msg + 2) - 4;
             ((struct Tail *)(data - 2))->b = (*(u16 *)(msg + 2) - 4) >> 8;
@@ -4490,7 +4490,7 @@ void hcisu_h2_send_msg_now(u8 *queue, s32 arg1)
             return;
         }
     check:
-        event = *(u16 *)(lbl_803C0A50 + 0x7E);
+        event = *(u16 *)(gHcisuH2ChunkCfg + 0x7E);
         len = *(u16 *)(msg + 2);
         if (len > event) goto body;
     }
@@ -5366,7 +5366,7 @@ void initBteLayers(void) {
  * The rest of the block (HCI buffer sizes, command queue) is used by
  * btu_hcif_send_cmd() and btm_read_hci_buf_size_complete().
  */
-#define btu_cb                  lbl_803C0A50
+#define btu_cb                  gHcisuH2ChunkCfg
 #define btu_cb_timer_reg(i)     (btu_cb + (i) * 8)          /* tBTU_TIMER_REG  */
 #define btu_cb_event_reg(i)     (btu_cb + 0x10 + (i) * 8)   /* tBTU_EVENT_REG  */
 #define btu_cb_timer_queue      ((TIMER_LIST_Q *)(btu_cb + 0x40))
@@ -5585,19 +5585,19 @@ void btu_task_msg_handler(void) {
 
 /* (Re)starts a BTU timer entry on the main BTU timer queue with the given event and tick count. */
 void btu_start_timer(void *p_tle, UINT16 event, UINT32 timeout) {
-    GKI_remove_from_timer_list((TIMER_LIST_Q *)&lbl_803C0A50[0x40], (TIMER_LIST_ENT *)p_tle);
+    GKI_remove_from_timer_list((TIMER_LIST_Q *)&gHcisuH2ChunkCfg[0x40], (TIMER_LIST_ENT *)p_tle);
     ((TIMER_LIST_ENT *)p_tle)->event = event;
     ((TIMER_LIST_ENT *)p_tle)->ticks = (INT32)timeout;
-    GKI_add_to_timer_list((TIMER_LIST_Q *)&lbl_803C0A50[0x40], (TIMER_LIST_ENT *)p_tle);
+    GKI_add_to_timer_list((TIMER_LIST_Q *)&gHcisuH2ChunkCfg[0x40], (TIMER_LIST_ENT *)p_tle);
 }
 
 #pragma pop
 
-extern unsigned char lbl_803C0A50[];
+extern unsigned char gHcisuH2ChunkCfg[];
 extern unsigned char sBtaSys[];
 void removeTimerFromBtuQueue(void *p_tle) {
-    /* Remove a timer entry from the main BTU timer queue (btu_cb.timer_queue at lbl_803C0A50+0x40). */
-    GKI_remove_from_timer_list((void *)(lbl_803C0A50 + 0x40), p_tle);
+    /* Remove a timer entry from the main BTU timer queue (btu_cb.timer_queue at gHcisuH2ChunkCfg+0x40). */
+    GKI_remove_from_timer_list((void *)(gHcisuH2ChunkCfg + 0x40), p_tle);
 }
 
 extern void (*lbl_803C0AD8_callback)(void);
@@ -8651,7 +8651,7 @@ found:
             pkt_size = 0x11;
     }
 
-    if (pkt_size == 0x3FD && *(u16 *)(lbl_803C0A50 + 0x7C) == 0x3F9)
+    if (pkt_size == 0x3FD && *(u16 *)(gHcisuH2ChunkCfg + 0x7C) == 0x3F9)
         pkt_size = 0x3F9;
     return pkt_size;
 }
@@ -9427,7 +9427,7 @@ void btm_read_hci_buf_size_complete(UINT8 *params, UINT16 evt_len) {
         UINT8 *base;
 
         lenHigh = params[2];
-        base = lbl_803C0A50;
+        base = gHcisuH2ChunkCfg;
         lenLow = params[1];
         aclDataLen = lenLow + (lenHigh << 8);
         *(UINT16 *)(base + 0x7C) = aclDataLen;
@@ -14829,15 +14829,15 @@ void *arg0;
     u8 highByte;
     u8 lowByte;
 
-    if (msg != 0 && *(u16 *)(lbl_803C0A50 + 0x6C) != 0) {
-        GKI_enqueue((BUFFER_Q *)(lbl_803C0A50 + 0x64), msg);
+    if (msg != 0 && *(u16 *)(gHcisuH2ChunkCfg + 0x6C) != 0) {
+        GKI_enqueue((BUFFER_Q *)(gHcisuH2ChunkCfg + 0x64), msg);
         msg = 0;
     }
 
-    if (*(u16 *)(lbl_803C0A50 + 0x80) == 0 && btmControlBlock[0x64E] == 0)
-        *(u16 *)(lbl_803C0A50 + 0x80) = *(u16 *)(lbl_803C0A50 + 0x6C) + 1;
+    if (*(u16 *)(gHcisuH2ChunkCfg + 0x80) == 0 && btmControlBlock[0x64E] == 0)
+        *(u16 *)(gHcisuH2ChunkCfg + 0x80) = *(u16 *)(gHcisuH2ChunkCfg + 0x6C) + 1;
 
-    queueBase = lbl_803C0A50;
+    queueBase = gHcisuH2ChunkCfg;
     while (*(u16 *)(queueBase + 0x80) != 0) {
         if (msg == 0)
             msg = (u8 *)GKI_dequeue((BUFFER_Q *)(queueBase + 0x64));
@@ -14867,7 +14867,7 @@ void *arg0;
     }
 
     if (msg != 0)
-        GKI_enqueue((BUFFER_Q *)(lbl_803C0A50 + 0x64), msg);
+        GKI_enqueue((BUFFER_Q *)(gHcisuH2ChunkCfg + 0x64), msg);
 }
 
 /* Handle HCI Connection Complete event: dispatch ACL links to security/L2CAP and SCO links to SCO manager. */
@@ -15029,22 +15029,22 @@ void btu_hcif_command_complete_evt(UINT8 *eventData, UINT16 dataLength) {
     void *commandBuffer;
 
     /* Handle HCI command-complete event: update status, reconcile queued command, manage timer, dispatch. */
-    *(UINT16 *)(lbl_803C0A50 + 0x80) = eventData[0];
+    *(UINT16 *)(gHcisuH2ChunkCfg + 0x80) = eventData[0];
     opcode = (UINT16)(eventData[1] + (eventData[2] << 8));
     if (opcode != 0xC03 && opcode != 0xC35 && opcode != 0) {
-        commandBuffer = GKI_dequeue((BUFFER_Q *)(lbl_803C0A50 + 0x70));
+        commandBuffer = GKI_dequeue((BUFFER_Q *)(gHcisuH2ChunkCfg + 0x70));
         if (commandBuffer != 0) {
             queuedOpcode = (UINT16)(((UINT8 *)commandBuffer)[8] + (((UINT8 *)commandBuffer)[9] << 8));
             if (opcode == 0xFC4C && queuedOpcode != opcode) {
-                GKI_enqueue_head((BUFFER_Q *)(lbl_803C0A50 + 0x70), commandBuffer);
+                GKI_enqueue_head((BUFFER_Q *)(gHcisuH2ChunkCfg + 0x70), commandBuffer);
                 return;
             }
             GKI_freebuf(commandBuffer);
         }
-        if (btuHcifBufferQueueEmpty(lbl_803C0A50 + 0x70) == 0)
-            btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0A50 + 0x4C), 0x3C, 8);
+        if (btuHcifBufferQueueEmpty(gHcisuH2ChunkCfg + 0x70) == 0)
+            btu_start_timer((TIMER_LIST_ENT *)(gHcisuH2ChunkCfg + 0x4C), 0x3C, 8);
         else
-            removeTimerFromBtuQueue(lbl_803C0A50 + 0x4C);
+            removeTimerFromBtuQueue(gHcisuH2ChunkCfg + 0x4C);
     }
     btu_hcif_hdl_command_complete(opcode, eventData + 3, dataLength - 3);
     btu_hcif_send_cmd(0);
@@ -15147,13 +15147,13 @@ void btu_hcif_command_status_evt(UINT8 *p, UINT16 len) {
 
     do {
     status = p[0];
-    *(UINT16 *)(lbl_803C0A50 + 0x80) = p[1];
+    *(UINT16 *)(gHcisuH2ChunkCfg + 0x80) = p[1];
     buf = 0;
     cmd = 0;
     opcode = (UINT16)(p[2] + (p[3] << 8));
     } while (0);
     if (opcode != 0xC03 && opcode != 0xC35 && opcode != 0) {
-        buf = GKI_dequeue((BUFFER_Q *)(lbl_803C0A50 + 0x70));
+        buf = GKI_dequeue((BUFFER_Q *)(gHcisuH2ChunkCfg + 0x70));
         if (buf != 0) {
             cmd_base = (UINT8 *)buf + *(UINT16 *)((UINT8 *)buf + 4);
             queued_opcode = (UINT16)(cmd_base[8] + (cmd_base[9] << 8));
@@ -15163,10 +15163,10 @@ void btu_hcif_command_status_evt(UINT8 *p, UINT16 len) {
                 ((void (*)(u32, void *, u16))bteLogMsg2)(0x70001, &lbl_80317298, opcode);
             }
         }
-        if (btuHcifBufferQueueEmpty(lbl_803C0A50 + 0x70) == 0)
-            btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0A50 + 0x4C), 0x3C, 8);
+        if (btuHcifBufferQueueEmpty(gHcisuH2ChunkCfg + 0x70) == 0)
+            btu_start_timer((TIMER_LIST_ENT *)(gHcisuH2ChunkCfg + 0x4C), 0x3C, 8);
         else
-            removeTimerFromBtuQueue(lbl_803C0A50 + 0x4C);
+            removeTimerFromBtuQueue(gHcisuH2ChunkCfg + 0x4C);
     }
     btu_hcif_hdl_command_status(opcode, status, cmd);
     if (buf != 0)
@@ -15176,7 +15176,7 @@ void btu_hcif_command_status_evt(UINT8 *p, UINT16 len) {
 
 void btu_hcif_cmd_timeout(void) {
     /* Handle HCI command timeout: fail pending command, dispatch status/complete, and send next command. */
-    extern unsigned char lbl_803C0A50[];
+    extern unsigned char gHcisuH2ChunkCfg[];
     extern char lbl_803172C0[];
     extern char lbl_803172E0[];
     void *cmdBuf;
@@ -15184,14 +15184,14 @@ void btu_hcif_cmd_timeout(void) {
     register s32 opcode;
     UINT8 status;
 
-    *(UINT16 *)(lbl_803C0A50 + 0x80) = 1;
-    cmdBuf = GKI_dequeue((BUFFER_Q *)(lbl_803C0A50 + 0x70));
+    *(UINT16 *)(gHcisuH2ChunkCfg + 0x80) = 1;
+    cmdBuf = GKI_dequeue((BUFFER_Q *)(gHcisuH2ChunkCfg + 0x70));
     if (cmdBuf == 0) {
         bteLogMsg0(0x70001, lbl_803172C0);
         return;
     }
-    if (btuHcifBufferQueueEmpty(lbl_803C0A50 + 0x70) == 0)
-        btu_start_timer((TIMER_LIST_ENT *)(lbl_803C0A50 + 0x4C), 0x3C, 8);
+    if (btuHcifBufferQueueEmpty(gHcisuH2ChunkCfg + 0x70) == 0)
+        btu_start_timer((TIMER_LIST_ENT *)(gHcisuH2ChunkCfg + 0x4C), 0x3C, 8);
     cmdData = (unsigned char *)cmdBuf + *(UINT16 *)((unsigned char *)cmdBuf + 4);
     opcode = (UINT16)(cmdData[8] + (cmdData[9] << 8));
     bteLogMsg1(0x70001, lbl_803172E0, opcode);
@@ -15251,9 +15251,9 @@ void initBteCoreLayers(void) {
 
 void btuInit(void) {
     /* Initialize the HCI command buffer/control block (clear, max packet 0x2A4, count 1). */
- memset(&lbl_803C0A50, 0, 0x84);
- *(u16 *)((u8 *)&lbl_803C0A50 + 0x7e)=0x2a4;
- *(u16 *)((u8 *)&lbl_803C0A50 + 0x80)=1;
+ memset(&gHcisuH2ChunkCfg, 0, 0x84);
+ *(u16 *)((u8 *)&gHcisuH2ChunkCfg + 0x7e)=0x2a4;
+ *(u16 *)((u8 *)&gHcisuH2ChunkCfg + 0x80)=1;
 }
 
 BOOLEAN WBT_ExtCreateRecord(void) {
@@ -19679,9 +19679,9 @@ initial_done:
         flags = *(u16 *)((u8 *)lcb + 0x28) | 0x2000;
         frame[9] = flags >> 8;
 
-        if (data->len > *(u16 *)(lbl_803C0A50 + 0x7C)) {
-            out[0] = *(u16 *)(lbl_803C0A50 + 0x7C);
-            out[1] = *(u16 *)(lbl_803C0A50 + 0x7C) >> 8;
+        if (data->len > *(u16 *)(gHcisuH2ChunkCfg + 0x7C)) {
+            out[0] = *(u16 *)(gHcisuH2ChunkCfg + 0x7C);
+            out[1] = *(u16 *)(gHcisuH2ChunkCfg + 0x7C) >> 8;
         } else {
             out[0] = data->len;
             out[1] = data->len >> 8;
@@ -19949,7 +19949,7 @@ void l2c_link_timeout(void *arg0) {
 s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
     /* Send an L2CAP buffer to the lower layer, fragmenting and accounting credits when needed. */
     u16 bufLen = *(u16 *)((u8 *)p_buf + 2);
-    u16 maxLen = *(u16 *)(lbl_803C0A50 + 0x7E);
+    u16 maxLen = *(u16 *)(gHcisuH2ChunkCfg + 0x7E);
     if (bufLen <= maxLen) {
         --*(u16 *)((u8 *)p_lcb + 0x36);
         ++*(u16 *)((u8 *)p_lcb + 0x38);
@@ -19960,7 +19960,7 @@ s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
         u16 numPackets;
         u16 mtu;
         u16 linkCredits;
-        mtu = *(u16 *)(lbl_803C0A50 + 0x7C);
+        mtu = *(u16 *)(gHcisuH2ChunkCfg + 0x7C);
         numPackets = (bufLen + mtu - 5) / mtu;
         controllerCredits = *(u16 *)(l2cbControlBlock + 4);
         if (numPackets > controllerCredits) {
@@ -20761,7 +20761,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
             break;
 
         case 8:
-            if (cmd_len < (*(u16 *)(lbl_803C0A50 + 0x7E) - 12))
+            if (cmd_len < (*(u16 *)(gHcisuH2ChunkCfg + 0x7E) - 12))
             {
                 l2cu_send_peer_echo_rsp (p_lcb, id, p, cmd_len);
             }
@@ -21455,8 +21455,8 @@ void l2cu_send_peer_echo_rsp(void *p_lcb, s32 local_cid, u8 *p_data, u32 data_le
     s32 data_len = data_len_arg;
 
     /* Use configured max PDU size, capped at the default echo-data limit. */
-    if (*(u16 *)(lbl_803C0A50 + 0x7E) < 0x294)
-        mtu_limit = *(u16 *)(lbl_803C0A50 + 0x7C);
+    if (*(u16 *)(gHcisuH2ChunkCfg + 0x7E) < 0x294)
+        mtu_limit = *(u16 *)(gHcisuH2ChunkCfg + 0x7C);
     else
         mtu_limit = 0x294;
 
