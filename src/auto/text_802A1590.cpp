@@ -227,7 +227,7 @@ extern "C" f32 getWaterSurfaceY(void);
 extern "C" float __fabsf(float);
 __declspec(section ".data") extern f32 s_floatEpsilon;
 extern "C" void emitWheelTrailEffectsPerFrame(void*, s32);
-extern "C" void fn_802A1CC4(void);
+extern "C" void createTerrainTrailEffect(void);
 extern "C" void clearEffectArgs(void*);
 extern "C" void Event_RegisterHandler(void *, s32);
 #pragma scheduling invalid_target
@@ -266,7 +266,7 @@ loop:
     if (terrainIndex < 8)
         goto loop;
     registerCarCallback((void *)emitWheelTrailEffectsPerFrame);
-    fn_802A1CC4();
+    createTerrainTrailEffect();
     {
         register void *callback = (void *)terrainTrailEventHandler;
         Event_RegisterHandler(callback, 5);
@@ -612,7 +612,7 @@ extern "C" int lbl_803499E8[];
 extern "C" int lbl_803499F4[];
 extern "C" s32 s_optionFlags;
 extern "C" f32 lbl_80564738, lbl_8056473C;
-extern "C" void fn_802A1CC4(void) {
+extern "C" void createTerrainTrailEffect(void) {
     struct EfSettings cfg;
     void *name = lbl_803499E8;
     s32 enabled = ((s_optionFlags & 1) && (s_optionFlags & 8)) ? 1 : 0;
