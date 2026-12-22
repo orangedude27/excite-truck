@@ -82,6 +82,8 @@ static void GXUnderflowHandler(s16 interrupt, OSContext* context)
     __GXWriteFifoIntEnable(1, 0);
 }
 
+// CP break-point interrupt: disable break-point interrupts, then call the user
+// callback on a clean OS context.
 static void GXBreakPointHandler(__OSInterrupt interrupt, OSContext* context)
 {
     OSContext exceptionContext;
