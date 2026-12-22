@@ -110,7 +110,7 @@ typedef struct {
         struct { UINT8 dlci; UINT8 line_status; } rls;
     } u;
 } MX_FRAME;
-extern s32 lbl_805590A0;
+extern s32 gUusbDeviceFd;
 extern void wudInitSub(void);
 extern void l2cu_release_ccb(void *);
 extern void l2cu_send_peer_connect_req(void *);
@@ -4580,13 +4580,13 @@ extern char lbl_8031A5A4[];
 /* ---------------------------------------------------------------------------
  * Revolution SDK USB library (usb.c) internals.
  *
- * lbl_805590A0 is the library's IOS heap handle (its static "hId"):
+ * gUusbDeviceFd is the library's IOS heap handle (its static "hId"):
  * IUSB_OpenLib() creates the heap and every work buffer/control block below
  * is allocated from it.  lbl_8031A620 is the pool holding this library's
  * debug format strings; USB_LOG()/USB_ERR() print "USB: "/"USB ERR: " and
  * then the string found at an offset in that pool.
  * ------------------------------------------------------------------------- */
-#define usbHeapId lbl_805590A0
+#define usbHeapId gUusbDeviceFd
 #define usbDebugStrings lbl_8031A620
 
 /* Offsets of the format strings inside the USB debug string pool. */
@@ -4674,7 +4674,7 @@ s32 _intBlkCtrlCb(s32 arg0, void *arg1);
 
 extern s32 IOS_Open(const char *, s32);
 
-extern s32 lbl_805590A0;
+extern s32 gUusbDeviceFd;
 extern s32 _intBlkCtrlCb(s32, void *);
 extern void *iosAllocAligned(s32, u32, u32);
 extern s32 iosFree(s32, void *);
@@ -4685,8 +4685,8 @@ s32 IUSB_CloseDeviceAsync_dup(s32 device, void (*callback)(void), void *callback
     void *ctrlBlock;
     s32 result;
     USB_LOG(logBase + 0x1FC);
-    ctrlBlock = iosAllocAligned(lbl_805590A0, 0x80, 0x20);
-    if (ctrlBlock == 0) USB_ERR(logBase + 0x13C, lbl_805590A0, 0x80, ctrlBlock);
+    ctrlBlock = iosAllocAligned(gUusbDeviceFd, 0x80, 0x20);
+    if (ctrlBlock == 0) USB_ERR(logBase + 0x13C, gUusbDeviceFd, 0x80, ctrlBlock);
     if (ctrlBlock == 0) {
         USB_ERR(logBase + 0x228);
         result = -0x16;
@@ -4697,8 +4697,8 @@ s32 IUSB_CloseDeviceAsync_dup(s32 device, void (*callback)(void), void *callback
         result = IOS_CloseAsync(device, _intBlkCtrlCb, ctrlBlock);
         USB_LOG(logBase + 0x20C, result);
         if (result < 0 && ctrlBlock != 0) {
-            s32 freeResult = iosFree(lbl_805590A0, ctrlBlock);
-            if (freeResult < 0) USB_ERR(logBase + 0x108, lbl_805590A0, ctrlBlock, freeResult);
+            s32 freeResult = iosFree(gUusbDeviceFd, ctrlBlock);
+            if (freeResult < 0) USB_ERR(logBase + 0x108, gUusbDeviceFd, ctrlBlock, freeResult);
         }
     }
     return result;

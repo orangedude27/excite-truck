@@ -110,7 +110,7 @@ typedef struct {
         struct { UINT8 dlci; UINT8 line_status; } rls;
     } u;
 } MX_FRAME;
-extern s32 lbl_805590A0;
+extern s32 gUusbDeviceFd;
 extern void wudInitSub(void);
 extern void l2cu_release_ccb(void *);
 extern void l2cu_send_peer_connect_req(void *);
@@ -28157,13 +28157,13 @@ void sdpu_sort_attr_list(UINT16 num_attr, tSDP_DISCOVERY_DB *p_db) {
 /* ---------------------------------------------------------------------------
  * Revolution SDK USB library (usb.c) internals.
  *
- * lbl_805590A0 is the library's IOS heap handle (its static "hId"):
+ * gUusbDeviceFd is the library's IOS heap handle (its static "hId"):
  * IUSB_OpenLib() creates the heap and every work buffer/control block below
  * is allocated from it.  lbl_8031A620 is the pool holding this library's
  * debug format strings; USB_LOG()/USB_ERR() print "USB: "/"USB ERR: " and
  * then the string found at an offset in that pool.
  * ------------------------------------------------------------------------- */
-#define usbHeapId lbl_805590A0
+#define usbHeapId gUusbDeviceFd
 #define usbDebugStrings lbl_8031A620
 
 /* Offsets of the format strings inside the USB debug string pool. */
@@ -28248,7 +28248,7 @@ static void USB_ERR(const char *fmt, ...) {
 }
 
 s32 IUSB_OpenLib(void) {
-    extern s32 lbl_805590A0;
+    extern s32 gUusbDeviceFd;
     extern s32 lbl_8055DC88;
     extern u32 lbl_8055DC8C;
     register char *msgs = lbl_8031A620;
@@ -28258,7 +28258,7 @@ s32 IUSB_OpenLib(void) {
 
     // Create the IUSB IOS heap from the IPC arena once, with interrupts disabled.
     interruptState = OSDisableInterrupts();
-    heapId = lbl_805590A0;
+    heapId = gUusbDeviceFd;
     if (heapId != -1) {
         USB_LOG(msgs + 0xC, heapId);
         goto done;
@@ -28277,7 +28277,7 @@ s32 IUSB_OpenLib(void) {
         IPCSetBufferLo((void *)((u32)lbl_8055DC88 + 0x1000));
     }
 
-    if ((lbl_805590A0 = iosCreateHeap((void *)lbl_8055DC88, 0x1000)) < 0) {
+    if ((gUusbDeviceFd = iosCreateHeap((void *)lbl_8055DC88, 0x1000)) < 0) {
         USB_ERR(msgs + 0x74);
         result = -0x16;
     }
@@ -28298,7 +28298,7 @@ u32 uusbCloseNoop(void) {
 // for valid nclean counts (0,3,7), invokes stored completion callback, then frees the block.
 s32 _intBlkCtrlCb(s32 arg0, void *arg1) {
     extern s32 iosFree(s32, void *);
-    extern s32 lbl_805590A0;
+    extern s32 gUusbDeviceFd;
     register char *base = lbl_8031A620;
     unsigned char *block = arg1;
     long result;
@@ -28317,8 +28317,8 @@ s32 _intBlkCtrlCb(s32 arg0, void *arg1) {
             USB_LOG(base + 0xF0, i, *(void **)(entry_ptr + 0xC));
             entry = *(void **)(entry_ptr + 0xC);
             if (entry) {
-                result = iosFree(lbl_805590A0, entry);
-                if (result < 0) USB_ERR(base + 0x108, lbl_805590A0, entry, result);
+                result = iosFree(gUusbDeviceFd, entry);
+                if (result < 0) USB_ERR(base + 0x108, gUusbDeviceFd, entry, result);
             }
             entry_ptr += 4;
             i++;
@@ -28328,8 +28328,8 @@ s32 _intBlkCtrlCb(s32 arg0, void *arg1) {
     complete = *(void (**)(s32, void *))block;
     if (complete) complete(arg0, *(void **)(block + 4));
     if (arg1 != 0) {
-        result = iosFree(lbl_805590A0, arg1);
-        if (result < 0) USB_ERR(base + 0x108, lbl_805590A0, arg1, result);
+        result = iosFree(gUusbDeviceFd, arg1);
+        if (result < 0) USB_ERR(base + 0x108, gUusbDeviceFd, arg1, result);
     }
     return arg0;
 }
@@ -28345,8 +28345,8 @@ s32 IUSB_OpenDeviceIds(const char *name, u16 vendorId, u16 productId, s32 *fd) {
     if (fd == 0) {
         result = -4;
     } else {
-        block = iosAllocAligned(lbl_805590A0, 0x80, 0x20);
-        if (block == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x80, block);
+        block = iosAllocAligned(gUusbDeviceFd, 0x80, 0x20);
+        if (block == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0x80, block);
         if (block == 0) {
             USB_ERR(base + 0x160);
             result = -0x16;
@@ -28359,13 +28359,13 @@ s32 IUSB_OpenDeviceIds(const char *name, u16 vendorId, u16 productId, s32 *fd) {
         }
     }
     if (block != 0) {
-        freeResult = iosFree(lbl_805590A0, block);
-        if (freeResult < 0) USB_ERR(base + 0x108, lbl_805590A0, block, freeResult);
+        freeResult = iosFree(gUusbDeviceFd, block);
+        if (freeResult < 0) USB_ERR(base + 0x108, gUusbDeviceFd, block, freeResult);
     }
     return result;
 }
 
-extern s32 lbl_805590A0;
+extern s32 gUusbDeviceFd;
 extern s32 _intBlkCtrlCb(s32, void *);
 extern void *iosAllocAligned(s32, u32, u32);
 extern s32 iosFree(s32, void *);
@@ -28376,8 +28376,8 @@ s32 IUSB_CloseDeviceAsync_dup(s32 device, void (*callback)(void), void *callback
     void *ctrlBlock;
     s32 result;
     USB_LOG(logBase + 0x1FC);
-    ctrlBlock = iosAllocAligned(lbl_805590A0, 0x80, 0x20);
-    if (ctrlBlock == 0) USB_ERR(logBase + 0x13C, lbl_805590A0, 0x80, ctrlBlock);
+    ctrlBlock = iosAllocAligned(gUusbDeviceFd, 0x80, 0x20);
+    if (ctrlBlock == 0) USB_ERR(logBase + 0x13C, gUusbDeviceFd, 0x80, ctrlBlock);
     if (ctrlBlock == 0) {
         USB_ERR(logBase + 0x228);
         result = -0x16;
@@ -28388,8 +28388,8 @@ s32 IUSB_CloseDeviceAsync_dup(s32 device, void (*callback)(void), void *callback
         result = IOS_CloseAsync(device, _intBlkCtrlCb, ctrlBlock);
         USB_LOG(logBase + 0x20C, result);
         if (result < 0 && ctrlBlock != 0) {
-            s32 freeResult = iosFree(lbl_805590A0, ctrlBlock);
-            if (freeResult < 0) USB_ERR(logBase + 0x108, lbl_805590A0, ctrlBlock, freeResult);
+            s32 freeResult = iosFree(gUusbDeviceFd, ctrlBlock);
+            if (freeResult < 0) USB_ERR(logBase + 0x108, gUusbDeviceFd, ctrlBlock, freeResult);
         }
     }
     return result;
@@ -28524,20 +28524,20 @@ s32 __CtrlMsgInt(s32 fd, s8 reqType, s8 req, u16 value, u16 index, u16 length, v
         USB_ERR(base + 0x328);
         goto done;
     }
-    blk = iosAllocAligned(lbl_805590A0, 0xE0, 0x20);
-    if (blk == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0xE0, blk);
-    a = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
-    if (a == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, a);
-    b = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
-    if (b == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, b);
-    c = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
-    if (c == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, c);
-    d = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
-    if (d == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, d);
-    e = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
-    if (e == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, e);
-    f = iosAllocAligned(lbl_805590A0, 0x20, 0x20);
-    if (f == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x20, f);
+    blk = iosAllocAligned(gUusbDeviceFd, 0xE0, 0x20);
+    if (blk == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0xE0, blk);
+    a = iosAllocAligned(gUusbDeviceFd, 0x20, 0x20);
+    if (a == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0x20, a);
+    b = iosAllocAligned(gUusbDeviceFd, 0x20, 0x20);
+    if (b == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0x20, b);
+    c = iosAllocAligned(gUusbDeviceFd, 0x20, 0x20);
+    if (c == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0x20, c);
+    d = iosAllocAligned(gUusbDeviceFd, 0x20, 0x20);
+    if (d == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0x20, d);
+    e = iosAllocAligned(gUusbDeviceFd, 0x20, 0x20);
+    if (e == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0x20, e);
+    f = iosAllocAligned(gUusbDeviceFd, 0x20, 0x20);
+    if (f == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0x20, f);
 
     if (a == 0 || b == 0 || c == 0 || d == 0 || e == 0 || f == 0 || blk == 0) {
         USB_ERR(base + 0x344);
@@ -28578,8 +28578,8 @@ s32 __CtrlMsgInt(s32 fd, s8 reqType, s8 req, u16 value, u16 index, u16 length, v
         goto free_all;
     }
 
-    msg = iosAllocAligned(lbl_805590A0, 0x80, 0x20);
-    if (msg == 0) USB_ERR(base + 0x13C, lbl_805590A0, 0x80, msg);
+    msg = iosAllocAligned(gUusbDeviceFd, 0x80, 0x20);
+    if (msg == 0) USB_ERR(base + 0x13C, gUusbDeviceFd, 0x80, msg);
     if (msg == 0) {
         USB_ERR(base + 0x364);
         fd = -0x16;
@@ -28603,38 +28603,38 @@ s32 __CtrlMsgInt(s32 fd, s8 reqType, s8 req, u16 value, u16 index, u16 length, v
     USB_LOG(base + 0x3B0, fd);
     if (fd >= 0) goto done;
     if (msg != 0) {
-        fr = iosFree(lbl_805590A0, msg);
-        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, msg, fr);
+        fr = iosFree(gUusbDeviceFd, msg);
+        if (fr < 0) USB_ERR(base + 0x108, gUusbDeviceFd, msg, fr);
     }
 
 free_all:
     if (a != 0) {
-        fr = iosFree(lbl_805590A0, a);
-        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, a, fr);
+        fr = iosFree(gUusbDeviceFd, a);
+        if (fr < 0) USB_ERR(base + 0x108, gUusbDeviceFd, a, fr);
     }
     if (b != 0) {
-        fr = iosFree(lbl_805590A0, b);
-        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, b, fr);
+        fr = iosFree(gUusbDeviceFd, b);
+        if (fr < 0) USB_ERR(base + 0x108, gUusbDeviceFd, b, fr);
     }
     if (d != 0) {
-        fr = iosFree(lbl_805590A0, d);
-        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, d, fr);
+        fr = iosFree(gUusbDeviceFd, d);
+        if (fr < 0) USB_ERR(base + 0x108, gUusbDeviceFd, d, fr);
     }
     if (e != 0) {
-        fr = iosFree(lbl_805590A0, e);
-        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, e, fr);
+        fr = iosFree(gUusbDeviceFd, e);
+        if (fr < 0) USB_ERR(base + 0x108, gUusbDeviceFd, e, fr);
     }
     if (f != 0) {
-        fr = iosFree(lbl_805590A0, f);
-        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, f, fr);
+        fr = iosFree(gUusbDeviceFd, f);
+        if (fr < 0) USB_ERR(base + 0x108, gUusbDeviceFd, f, fr);
     }
     if (c != 0) {
-        fr = iosFree(lbl_805590A0, c);
-        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, c, fr);
+        fr = iosFree(gUusbDeviceFd, c);
+        if (fr < 0) USB_ERR(base + 0x108, gUusbDeviceFd, c, fr);
     }
     if (blk != 0) {
-        fr = iosFree(lbl_805590A0, blk);
-        if (fr < 0) USB_ERR(base + 0x108, lbl_805590A0, blk, fr);
+        fr = iosFree(gUusbDeviceFd, blk);
+        if (fr < 0) USB_ERR(base + 0x108, gUusbDeviceFd, blk, fr);
     }
 done:
     return fd;

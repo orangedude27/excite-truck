@@ -110,7 +110,7 @@ typedef struct {
         struct { UINT8 dlci; UINT8 line_status; } rls;
     } u;
 } MX_FRAME;
-extern s32 lbl_805590A0;
+extern s32 gUusbDeviceFd;
 extern void wudInitSub(void);
 extern void l2cu_release_ccb(void *);
 extern void l2cu_send_peer_connect_req(void *);
@@ -4226,13 +4226,13 @@ extern char lbl_8031A5A4[];
 /* ---------------------------------------------------------------------------
  * Revolution SDK USB library (usb.c) internals.
  *
- * lbl_805590A0 is the library's IOS heap handle (its static "hId"):
+ * gUusbDeviceFd is the library's IOS heap handle (its static "hId"):
  * IUSB_OpenLib() creates the heap and every work buffer/control block below
  * is allocated from it.  lbl_8031A620 is the pool holding this library's
  * debug format strings; USB_LOG()/USB_ERR() print "USB: "/"USB ERR: " and
  * then the string found at an offset in that pool.
  * ------------------------------------------------------------------------- */
-#define usbHeapId lbl_805590A0
+#define usbHeapId gUusbDeviceFd
 #define usbDebugStrings lbl_8031A620
 
 /* Offsets of the format strings inside the USB debug string pool. */
@@ -4312,7 +4312,7 @@ extern s32 IOS_Open(const char *, s32);
 extern s32 IUSB_OpenDeviceIds(const char *name, u16 vendorId, u16 productId, s32 *fd);
 
 
-extern s32 lbl_805590A0;
+extern s32 gUusbDeviceFd;
 extern s32 _intBlkCtrlCb(s32, void *);
 extern void *iosAllocAligned(s32, u32, u32);
 extern s32 iosFree(s32, void *);
