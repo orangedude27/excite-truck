@@ -865,12 +865,15 @@ void* getCCMessageItemCount(void) {
 }
 
 #pragma dont_inline on
-void *gdev_cc_initialize(void)
-{
-  u8 *ret = &gCCBuffers[gCCBufferIndex * 0x300];
-  gCCBufferIndex = (gCCBufferIndex + 1) & 1;
-  gCCWritePtr = &gCCBuffers[gCCBufferIndex * 0x300];
-  return ret;
+/* Hand out the next MetroTRK gdev "CC" ring buffer: return the buffer that is
+ * current right now, then swap to the other 0x300-byte buffer and point the write
+ * pointer at its start so the next CC message lands there. */
+void *gdev_cc_initialize(void) {
+    u8 *buffer = &gCCBuffers[gCCBufferIndex * 0x300];
+
+    gCCBufferIndex = (gCCBufferIndex + 1) & 1;
+    gCCWritePtr = &gCCBuffers[gCCBufferIndex * 0x300];
+    return buffer;
 }
 
 extern void DCFlushRange(void *, u32);
