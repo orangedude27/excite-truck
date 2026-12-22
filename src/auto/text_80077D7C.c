@@ -120,7 +120,7 @@ static void USB_LOG(const char *, ...);
 static void USB_ERR(const char *, ...);
 extern void bta_hh_add_device_to_list(void *, s8, s16, void *, s32, s32);
 extern char btmPairingDoneStr[];
-extern char lbl_803191B4[];
+extern char l2capNoBufEchoReqStr[];
 extern char gkiErrStrBufSizeZero[];
 extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;

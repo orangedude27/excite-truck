@@ -120,7 +120,7 @@ static void USB_LOG(const char *, ...);
 static void USB_ERR(const char *, ...);
 extern void bta_hh_add_device_to_list(void *, s8, s16, void *, s32, s32);
 extern char btmPairingDoneStr[];
-extern char lbl_803191B4[];
+extern char l2capNoBufEchoReqStr[];
 extern char gkiErrStrBufSizeZero[];
 extern u32 lbl_803946C0[];
 extern u8 *pBtaHhCfg;
@@ -21429,7 +21429,7 @@ void l2cu_send_peer_echo_req(void *p_lcb, u8 *p_data, s32 data_len)
              *(u16 *)((u8 *)p_lcb + 0x28), data_len, 8,
              ++*(((u8 *)p_lcb) + 0x31))) == 0) {
         if (l2cbControlBlock[0] >= 2)
-            bteLogMsg0(0x80001, lbl_803191B4);
+            bteLogMsg0(0x80001, l2capNoBufEchoReqStr);
         return;
     }
 
