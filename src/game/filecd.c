@@ -240,7 +240,6 @@ extern int DVDClose(void *);
 extern void FileDisk_freeNode(void *);
 #pragma small_data off
 extern char lbl_8034D0E4[];
-extern char lbl_8034D130[];
 #pragma small_data on
 /* Deleting destructor for a FileDisk DVD file node: reset its vtable, close the
  * embedded DVD handle when valid (logging failures), and release the node back
