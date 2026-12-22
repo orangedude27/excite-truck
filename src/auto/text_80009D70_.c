@@ -470,7 +470,7 @@ void loadTrackResources(void* track)
     extern void notifyMixerOfEvent(void*);
     extern s32 loadStreamBankById(const char*);
     extern f32 lbl_805601F4;
-    extern u8 lbl_80558A34;
+    extern u8 kTrackPathFormat;
     extern u8 lbl_80558A3C;
 
     char* base = gTrackEffectNames;
@@ -483,7 +483,7 @@ void loadTrackResources(void* track)
     u32 differs;
 
     fileNoopSceneTransitionHook();
-    ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x18, 0x40, &lbl_80558A34, track);
+    ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x18, 0x40, &kTrackPathFormat, track);
     resource = getContestSlotEntry(*(void**)((u8*)track + 0x3E4));
     sTrackRoot = (u32)resource;
     manager = *(void**)((u8*)resource + 0x20);
@@ -502,7 +502,7 @@ void loadTrackResources(void* track)
         ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x58, 0x40, db + 0x4C, track, (s32)item);
     } else {
         hasResourceVariant = 0;
-        ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x58, 0x40, &lbl_80558A34, track);
+        ((void (*)(void*, s32, void*, ...))boundedSprintf)(base + 0x58, 0x40, &kTrackPathFormat, track);
     }
     manager = *(void**)((u8*)sTrackRoot + 0x20);
 #pragma cplusplus on
