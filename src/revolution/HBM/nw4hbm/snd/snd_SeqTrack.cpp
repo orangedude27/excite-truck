@@ -345,6 +345,8 @@ void SeqTrack::ChannelCallbackFunc(Channel* dropChannel, Channel::ChannelCallbac
 
 // Apply a mute mode: OFF unmutes; STOP stops all channels; RELEASE releases and
 // frees all channels; NO_STOP only raises the parser's mute flag.
+// Mute the track: stop or release its channels depending on the mute mode, and
+// set/clear the parser's mute flag.
 void SeqTrack::SetMute(SeqMute mute) {
     ut::AutoInterruptLock lock;
     switch (mute) {
