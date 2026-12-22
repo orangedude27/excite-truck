@@ -338,8 +338,9 @@ extern "C" int FileCd_close(int self, void *file) {
 void FileCd_reportEmptyFormat(void) {
     OSReport((const char *)&fileCdMsgFormatStr);
 }
-/* FileDisk::getOwner (vtable slot 0x2C): return the owner pointer (FileDisk.owner at +0x8C) stored on the node when it was opened. */
-/* FileDisk::getOwner (vtable slot 0x2C): returns the owner pointer stored on the node at open time (+0x8C). */ int FileDisk_getOwner(void *node) {
+// FileDisk::getOwner (vtable slot 0x2C): returns the owner pointer stored on
+// the node at open time (FileDisk.owner, +0x8C).
+int FileDisk_getOwner(void *node) {
     return *(int *)((char *)node + 0x8C);
 }
 
