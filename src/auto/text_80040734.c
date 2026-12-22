@@ -32,32 +32,13 @@ extern void OSClearContext(void *);
 extern void OSSetCurrentContext(void *);
 extern int __cntlzw(unsigned int);
 extern unsigned int * const __GXData;
-#define GX_CP_DISP 0x23C
-#define GX_CP_TEX  0x24C
-extern u8 FifoObj_8037BA40[];
-extern u8 GXShutdownFuncInfo_803036D0[];
-extern u32 GXTexRegionAddrTable_80303610[];
-typedef union { volatile unsigned char u8; volatile unsigned int u32; } GXCopyFifo;
-#define GXCopyWGFifo (*(GXCopyFifo *)0xCC008000)
 #define GX_WGPIPE_WPAR 0x0C008000 /* WPAR value aiming the write-gather pipe at 0xCC008000 */
 #define WPAR_BUSY 0x1             /* WPAR low bit: write-gather pipe still draining */
 extern unsigned int gFinishThreadQueue;
-extern unsigned int lbl_8055D930;
-extern unsigned int lbl_8055D938;
-extern unsigned int lbl_8055D93C;
-extern unsigned int lbl_8055D940;
 extern unsigned char gDrawDoneFlag;
-extern unsigned short *__cpReg;
 extern unsigned short *__peReg;
-extern unsigned char lbl_8037C0C0[];
-extern unsigned char lbl_8037C0E4[];
-extern unsigned int *__piReg;
 extern unsigned int *__memReg;
 extern signed long long OSGetTime(void);
-extern unsigned int GXSetBreakPtCallback(unsigned int);
-extern unsigned int GXGetLightDir(unsigned int);
-extern unsigned int GXLoadLightObjIndx(unsigned int);
-extern void GXGetVtxAttrFmt(void);
 
 typedef struct {
     void *base;
