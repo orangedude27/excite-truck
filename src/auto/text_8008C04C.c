@@ -689,7 +689,7 @@ typedef BOOLEAN l2c_conn_ret;
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 extern u8 gWudStringTable[];
 extern u8 wudCB[];
-extern u8 lbl_8055DC11;
+extern u8 gBtDeviceInfoDirty;
 extern u8 lbl_803934C0[];
 extern u8 gWudFoundRssi;
 extern u8 gWudFoundCount;
@@ -29747,7 +29747,7 @@ void fn_8006BAD8(u32 event, u8 *data)
                             u8 *entry = scbase + (i + 10) * 0x46 + 1;
                             if (memcmp(entry, data, 6) == 0) {
                                 memset(entry, 0, 0x46);
-                                lbl_8055DC11 = 1;
+                                gBtDeviceInfoDirty = 1;
                             }
                         }
                     }

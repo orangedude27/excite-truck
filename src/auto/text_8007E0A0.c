@@ -688,7 +688,7 @@ typedef BOOLEAN l2c_conn_ret;
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 extern u8 gWudStringTable[];
 extern u8 wudCB[];
-extern u8 lbl_8055DC11;
+extern u8 gBtDeviceInfoDirty;
 extern u8 lbl_803934C0[];
 extern u8 gWudFoundRssi;
 extern u8 gWudFoundCount;

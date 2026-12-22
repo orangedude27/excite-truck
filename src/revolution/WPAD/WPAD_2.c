@@ -43,7 +43,7 @@ extern u8 wpadKeyMult;
 extern u8 wpadKeySeed;
 extern void* gWpadMotorEnabled;
 extern u8 wpadChannelInUse[WPAD_MAX_CONTROLLERS];
-extern u8 lbl_8055DC11;
+extern u8 gBtDeviceInfoDirty;
 extern u8 lbl_8055DC1A;
 extern u8 lbl_80392900[];
 extern u8 lbl_8055DBF8;
@@ -943,10 +943,10 @@ void wpadManageHandler(void)
     lbl_8055DBFC = (lbl_8055DBFC == 5) ? 0 : (lbl_8055DBFC + 1);
     lbl_8055DBFD = (lbl_8055DBFD == 5) ? 0 : (lbl_8055DBFD + 1);
     lbl_8055DBFE = (lbl_8055DBFE == (u16)0xEA60) ? 0 : (lbl_8055DBFE + 1);
-    if (((((s32) lbl_8055DC11) != 0) && (SCCheckStatus() == 0)) && (SCSetBtDeviceInfoArray(&_scArray) == 1))
+    if (((((s32) gBtDeviceInfoDirty) != 0) && (SCCheckStatus() == 0)) && (SCSetBtDeviceInfoArray(&_scArray) == 1))
     {
       SCFlushAsync(0);
-      lbl_8055DC11 = 0;
+      gBtDeviceInfoDirty = 0;
     }
     if ((((s32) lbl_8055DC06) != 0) && (SCCheckStatus() == 0))
     {
@@ -4201,7 +4201,7 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
 s32 WPADiAssignChannel(u8 deviceHandle) {
 #define chanInUse    wpadChannelInUse
 #define btInfoArray  gBtDeviceInfoArray
-#define btInfoDirty  lbl_8055DC11
+#define btInfoDirty  gBtDeviceInfoDirty
     BD_ADDR_PTR deviceAddress;
     int channel;
     deviceAddress = _WUDGetDevAddr(deviceHandle);
@@ -4380,7 +4380,7 @@ s32 WPADiAssignChannel(u8 deviceHandle) {
 void WPADiCloseChannel(s32 chan)
 {
 #define btInfoArray  gBtDeviceInfoArray
-#define btInfoDirty  lbl_8055DC11
+#define btInfoDirty  gBtDeviceInfoDirty
     s32 status;
     WPADCB* cb;
     BOOL intrEnabled;
