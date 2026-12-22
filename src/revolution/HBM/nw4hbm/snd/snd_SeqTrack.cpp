@@ -192,6 +192,8 @@ void SeqTrack::AddChannel(Channel* channel) {
     mChannelList = channel;
 }
 
+// Combine the track, player and external volume, pitch, pan, filter and send
+// parameters and push the resulting mix values to every channel on the track.
 void SeqTrack::UpdateChannelParam() {
     f32 volume = 1.0f;
     f32 parserVolume = mParserTrackParam.volume / 127.0f;
