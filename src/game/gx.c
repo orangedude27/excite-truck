@@ -1447,32 +1447,46 @@ extern float lbl_80564FC0;
 extern void PSVECCrossProduct(float *, float *, float *);
 extern float PSVECMag();
 #pragma use_lmw_stmw off
-void fn_802D03F4(register float *arg0, float arg1) {
-    unsigned long *src = (unsigned long *)arg0;
-    unsigned long t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    float sp[3];
-    float mag;
-    float scale;
-
-    fn_802D6C78();
-    t0 = src[0];
+void fn_802D03F4(register float *arg0, float arg1)
+{
+  unsigned long *src = (unsigned long *) arg0;
+  
+  long t9;
+  unsigned long t8;
+  unsigned long t7;
+  unsigned long t6;
+  unsigned long t5;
+  unsigned long t4;
+  unsigned long t3;
+  unsigned long t2;
+  unsigned long t1;
+  unsigned long t0;
+  float sp[3];
+  float mag;
+  float scale;
+  unsigned long t11;
+  do { fn_802D6C78(); } while (0);
+  t0 = src[0];
+  if (1)
+  {
     t1 = src[1];
     lbl_804C56C0[0] = t0;
     t2 = src[2]; t3 = src[3]; t4 = src[4]; t5 = src[5];
     t6 = src[6]; t7 = src[7]; t8 = src[8]; t9 = src[9];
-    t10 = src[10]; t11 = src[11];
+    t0 = src[10]; t11 = src[11];
     lbl_804C56C0[1] = t1; lbl_804C56C0[2] = t2; lbl_804C56C0[3] = t3;
-    lbl_804C56C0[4] = t4; lbl_804C56C0[5] = t5; lbl_804C56C0[6] = t6; lbl_804C56C0[7] = t7;
-    lbl_804C56C0[8] = t8; lbl_804C56C0[9] = t9; lbl_804C56C0[10] = t10; lbl_804C56C0[11] = t11;
-    sp[0] = lbl_80564F88; sp[1] = lbl_80564F8C; sp[2] = lbl_80564F88;
-    PSVECCrossProduct(sp, arg0 + 6, lbl_804C56F0);
-    mag = PSVECMag(lbl_804C56F0);
-    mag = mag > lbl_80564FC0 ? mag : lbl_80564FC0;
-    scale = lbl_80564F8C / mag;
-    gXformDirty = 1;
-    lbl_804C56F0[0] = lbl_804C56F0[0] * scale;
-    lbl_804C56F0[1] = lbl_804C56F0[1] * scale;
-    lbl_804C56F0[2] = lbl_804C56F0[2] * scale;
+  }
+  lbl_804C56C0[4] = t4; lbl_804C56C0[5] = t5; lbl_804C56C0[6] = t6; lbl_804C56C0[7] = t7;
+  lbl_804C56C0[8] = t8; lbl_804C56C0[9] = t9; lbl_804C56C0[11] = t11; lbl_804C56C0[10] = t0;
+  sp[0] = 0.0f; sp[1] = 1.0f; sp[2] = 0.0f;
+  PSVECCrossProduct(sp, arg0 + 6, lbl_804C56F0);
+  mag = PSVECMag(lbl_804C56F0);
+  mag = (mag > 0.05f) ? (mag) : (0.05f);
+  scale = 1.0f / mag;
+  gXformDirty = 1;
+  lbl_804C56F0[0] = lbl_804C56F0[0] * scale;
+  lbl_804C56F0[1] = lbl_804C56F0[1] * scale;
+  lbl_804C56F0[2] = lbl_804C56F0[2] * scale;
 }
 #pragma use_lmw_stmw reset
 
@@ -1560,8 +1574,8 @@ int fn_802D0514(const void *source)
 #pragma pop
 void gxApplyTransformRecord(int arg0)
 {
-  unsigned char *a;
   int *rec32;
+  unsigned char *a;
   unsigned char *rec8;
   float tmp[12];
   if (((unsigned) arg0) == ((unsigned) lbl_8055FD8C))
@@ -1571,24 +1585,27 @@ void gxApplyTransformRecord(int arg0)
   if (arg0 != 0)
   {
     int *d;
-    rec32 = (int *) (((char *) gGxRecordTable) + ((arg0 - 1) * 0x4C));
-    rec8 = (unsigned char *) rec32;
+    unsigned char *base = (unsigned char *) gGxRecordTable;
+    int offset = (arg0 - 1) * 0x4C;
+    int t1, t0;
+    base += offset;
+    rec32 = (int *) base;
+    rec8 = base;
     d = (int *) gViewMtx;
-    {
-      int t1, t0;
-      *(d++) = rec32[0];
-      *(d++) = rec32[1];
-      t0 = rec32[2]; t1 = rec32[3];
-      *(d++) = t0; *(d++) = t1;
-      t1 = rec32[4]; t0 = rec32[5];
-      *(d++) = t1; *(d++) = t0;
-      t1 = rec32[6]; t0 = rec32[7];
-      *(d++) = t1; *(d++) = t0;
-      *(d++) = rec32[8];
-      t1 = rec32[9]; t0 = rec32[10];
-      *(d++) = t1; *(d++) = t0;
-      *d = rec32[11];
-    }
+    t1 = rec32[0];
+    t0 = rec32[1];
+    *(d++) = t1;
+    *(d++) = t0;
+    t1 = rec32[2]; t0 = rec32[3];
+    *(d++) = t1; *(d++) = t0;
+    t1 = rec32[4]; t0 = rec32[5];
+    *(d++) = t1; *(d++) = t0;
+    t1 = rec32[6]; t0 = rec32[7];
+    *(d++) = t1; *(d++) = t0;
+    *(d++) = rec32[8];
+    t1 = rec32[9]; t0 = rec32[10];
+    *(d++) = t1; *(d++) = t0;
+    *d = rec32[11];
     gXformDirty = 1;
     a = (unsigned char *) (&lbl_804C97D0);
     *(a++) = rec8[0x30];
@@ -1601,10 +1618,10 @@ void gxApplyTransformRecord(int arg0)
     *(a++) = rec8[0x37];
     *a = rec8[0x38];
     {
-      int t0 = *((int *) (rec8 + 0x3c));
-      int t1 = *((int *) (rec8 + 0x40));
-      *((int *) (a + 0x4)) = t0;
-      *((int *) (a + 0x8)) = t1;
+      int x0 = *((int *) (rec8 + 0x3c));
+      int x1 = *((int *) (rec8 + 0x40));
+      *((int *) (a + 0x4)) = x0;
+      *((int *) (a + 0x8)) = x1;
     }
     *((int *) (a + 0xc)) = *((int *) (rec8 + 0x44));
     *((float *) (a + 0x10)) = *((float *) (rec8 + 0x48));
@@ -2278,10 +2295,10 @@ void gxInitPointLight(void *light, const float *a, const float *b, const unsigne
     vec[0]=x; vec[1]=y; vec[2]=z;
     mag=PSVECMag(vec);
     mag = mag > lbl_80564F80 ? mag : lbl_80564F80;
-    vx=vec[0]; vy=vec[1]; vz=vec[2];
-    k=lbl_80564F90/mag;
+    vz=vec[2]; vx=vec[0]; vy=vec[1];
+    k=-1.0f/mag;
     bx=b[0];
-    x=vx*k; y=vy*k; z=vz*k;
+    z=vz*k; x=vx*k; y=vy*k;
     by=b[1]; bz=-b[2];
     nz=-z;
     vec[0]=x; vec[1]=y; vec[2]=z;
@@ -3375,7 +3392,7 @@ void gxCompositeAlphaOverlay(s32 tintColor) {
 }
 
 // Depth queries, pool at 0x804C9984 (gZQueryPool). ZQueryPool_Allocate takes a free
-// query, fn_802D3A5C projects a world point into it (pixel x/y + its 24-bit
+// query, updateSunFlareProjection projects a world point into it (pixel x/y + its 24-bit
 // fixed point depth) and queues it for a depth read, and resolveZQueries reads the
 // depth back for every queued query. clearZQueryPool releases them all.
 typedef struct {
@@ -3476,7 +3493,7 @@ void ZQueryPool_Free(void *effect) { ((unsigned char *)effect)[0xC] = 0; }
 extern float lbl_80564F88, lbl_80564F8C, lbl_80564FB8, lbl_80564FBC, lbl_80564FE8, lbl_80564FEC;
 extern float lbl_80564F88, lbl_80564F8C, lbl_80564FE8, lbl_80564FEC;
 #pragma processor 750
-int fn_802D3A5C(void *arg0, const float *arg1)
+int updateSunFlareProjection(void *arg0, const float *arg1)
 {
   extern unsigned char gGxParams[];
   int x = (int) arg1[0];

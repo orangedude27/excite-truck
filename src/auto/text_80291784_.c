@@ -227,7 +227,7 @@ finish:
   *((float *) (gSunFlareEffect + 8)) = depth;
   ;
   isOnScreen = 0;
-  if ((fn_802C8FF4((int *) gSunFlareEffect, *((float *) (gSunFlareEffect + 0x1C))) != 0) && (fn_802D3A5C(*((int *) (gSunFlareEffect + 0x10)), (int *) gSunFlareEffect) != 0))
+  if ((fn_802C8FF4((int *) gSunFlareEffect, *((float *) (gSunFlareEffect + 0x1C))) != 0) && (updateSunFlareProjection(*((int *) (gSunFlareEffect + 0x10)), (int *) gSunFlareEffect) != 0))
   {
     isOnScreen = 1;
   }
