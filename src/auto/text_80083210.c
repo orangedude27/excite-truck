@@ -14173,7 +14173,6 @@ void btm_sec_link_key_request(BD_ADDR bd_addr) {
     btsnd_hcic_link_key_neg_reply(bd_addr);
 }
 
-extern u8 lbl_80317008[];
 /* Handles PIN code request timeout: logs at high trace levels, clears the pending
  * request state and peer address, then sends a link key negative reply. */
 void btm_sec_pin_code_request_timeout(void) {
