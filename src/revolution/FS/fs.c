@@ -138,8 +138,6 @@ static s32 _FSReadDirCb(s32 result, FSCommandBlock* block);
 static s32 _FSGetAttrCb(s32 result, FSCommandBlock* block);
 static s32 _FSGetUsageCb(s32 result, FSCommandBlock* block);
 
-// Not part of MSL, but implemented in IPC.
-size_t strnlen(const char* str, size_t maxlen);
 
 // Opens the /dev/fs device for ISFS operations, allocating its work buffer from the IPC arena on first use.
 s32 ISFS_OpenLib(void) {
