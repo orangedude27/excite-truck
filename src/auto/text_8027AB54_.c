@@ -45,7 +45,7 @@ static inline void initLast_8027AB54(Last8027AB54 *last) {
 #pragma push
 #pragma scheduling 603
 #pragma opt_propagation off
-void initGlobalObjectStatics(void) {
+/* Module static initializer (.ctors): chains the static-destructor record, resets the shared 5-word state block and global word, then initializes and registers two global objects for deletion at exit and resets a trailing event context. */ void initGlobalObjectStatics(void) {
     fn_8000D838(lbl_8055F628);
     sState_804A21E8[0] = 0;
     sState_804A21E8[1] = 0x7B;
