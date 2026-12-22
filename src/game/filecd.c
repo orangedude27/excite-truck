@@ -273,12 +273,6 @@ int FileCd_openWritable(void) {
     Abend_Log(fileCdMsgOpenWritableNotSupported);
     return 0;
 }
-extern unsigned int lbl_8055D1B4;
-extern unsigned int lbl_8055D1B8;
-extern int strncmp(const char *, const char *, unsigned int);
-extern char *strcpy(char *, const char *);
-extern void *memset(void *, int, unsigned int);
-extern int DVDGetCurrentDir(char **, char *);
 #pragma push
 #pragma cplusplus on
 // Open "path" from the DVD as a FileDisk node taken from the fdo pool, seed its
