@@ -942,7 +942,7 @@ extern "C" const char lbl_80324CDC[];
 extern "C" char lbl_805598A8;
 extern "C" const char lbl_80324D08[];
 extern "C" char lbl_805598B0;
-extern "C" s32 GetPlayerCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(void *reader);
+
 
 
 extern "C" s32 GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(void *reader);
