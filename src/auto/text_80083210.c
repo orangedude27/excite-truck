@@ -4777,7 +4777,7 @@ void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
 extern s32 IUSB_OpenDeviceIds(const char *, u16, u16, s32 *);
 extern char lbl_80314898[];
 extern char lbl_803148F8[];
-extern char lbl_80559004[4];
+extern char sIusbOh0[4];
 extern char lbl_80559008[4];
 extern s32 lbl_80558FF4;
 extern u32 lbl_8055DC54;
@@ -4787,7 +4787,7 @@ s32 uusb_get_devId(u32 vendorId, u32 productId) {
     s32 deviceId;
     if (lbl_8055DC58 == 1) {
         if (lbl_8055DC54 == 0) {
-            deviceId = IUSB_OpenDeviceIds(lbl_80559004, (u16)vendorId, (u16)productId, (s32 *)&gUusbControlBlock);
+            deviceId = IUSB_OpenDeviceIds(sIusbOh0, (u16)vendorId, (u16)productId, (s32 *)&gUusbControlBlock);
         } else if (lbl_8055DC54 == 1) {
             deviceId = IUSB_OpenDeviceIds(lbl_80559008, (u16)vendorId, (u16)productId, (s32 *)&gUusbControlBlock);
         }
