@@ -1,5 +1,5 @@
 extern unsigned char btaHhEnableEvtLogStr[];
-extern unsigned char lbl_803935C8[];
+extern unsigned char gWudDevInfo[];
 extern unsigned char gHiddControlBlock[];
 extern unsigned char gHcisuH2ChunkCfg[];
 extern void WUDiMoveTopStdDevInfoPtr(unsigned char *);
@@ -4941,7 +4941,7 @@ extern void *WUDiGetNewDevInfo(void);
 extern const char lbl_80558FE8;
 
 extern u8 gWudStringTable[];
-extern u8 lbl_803935C8[];
+extern u8 gWudDevInfo[];
 
 
 u8 WUDGetLinkNumber(void);

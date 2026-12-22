@@ -1,5 +1,5 @@
 extern unsigned char btaHhEnableEvtLogStr[];
-extern unsigned char lbl_803935C8[];
+extern unsigned char gWudDevInfo[];
 extern unsigned char gHiddControlBlock[];
 extern unsigned char gHcisuH2ChunkCfg[];
 extern void WUDiMoveTopStdDevInfoPtr(unsigned char *);
@@ -29405,8 +29405,8 @@ void fn_8006CAA8(u32 event, u8 *data) {
         debugPrint((char *)strings + 0x28);
         debugPrint((char *)strings + 0x3C, data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
         if (data[6] == 0) {
-            pInfo = lbl_803935C8;
-            if (memcmp(lbl_803935C8 + 0x40, data, 6) != 0) {
+            pInfo = gWudDevInfo;
+            if (memcmp(gWudDevInfo + 0x40, data, 6) != 0) {
                 pInfo = WUDiGetDevInfo(data);
             }
             switch (pInfo[0x59]) {
@@ -29422,7 +29422,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
             base[0x664]++;
             pInfo = WUDiGetDevInfo(data);
             if (pInfo == 0) {
-                pInfo = lbl_803935C8;
+                pInfo = gWudDevInfo;
             }
             ((u32 *)wudDevAddrTable)[data[7]] = (u32)(pInfo + 0x40);
             gWudQueuedSize[data[7]] = 0;
@@ -29436,7 +29436,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
             }
         } else {
             debugPrint((char *)strings + 0x70, data[6]);
-            if (memcmp(data, lbl_803935C8 + 0x40, 6) == 0 && base[0xC] != 0 && lbl_803935C8[0x59] == 2) {
+            if (memcmp(data, gWudDevInfo + 0x40, 6) == 0 && base[0xC] != 0 && gWudDevInfo[0x59] == 2) {
                 if (WUDiGetDevInfo(data) != 0 && data[6] == 12) {
                     wudRemoveDevice(data);
                     base[0x665]--;
@@ -29650,7 +29650,7 @@ void WUDStoredLinkKeyCallback(void *msg) {
 }
 
 extern u8 gWudStringTable[];
-extern u8 lbl_803935C8[];
+extern u8 gWudDevInfo[];
 /* BTM power-manager callback: logs the transition, locates the device record for the address, updates its power/state byte (0x59) for success/timeout results, and logs the device. */
 void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
     u8 *strings = gWudStringTable;
@@ -29661,8 +29661,8 @@ void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
 
     dev = WUDiGetDevInfo(addr);
     if (dev == 0) {
-        if (memcmp(lbl_803935C8 + 0x40, addr, 6) == 0)
-            dev = lbl_803935C8;
+        if (memcmp(gWudDevInfo + 0x40, addr, 6) == 0)
+            dev = gWudDevInfo;
     }
 
     switch (result) {
