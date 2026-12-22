@@ -41,7 +41,9 @@ extern f32 gRenderScaleFactors[2];
 extern void destroyCachedSubsystem(s32 *);
 extern void resolveStoredPointer(void *, s32);
 #pragma dont_inline on
-/* Return a scene node's type-specific field: word 7 for type 0x103, word 3 for 0x101, else 0. */ s32 getSceneNodeField(void *node) {
+/* Return a scene node's type-specific field: word 7 for type 0x103, word 3 for
+   0x101, else 0. */
+s32 getSceneNodeField(void *node) {
     s32 type = *(s32 *)node;
     if (type == 0x103) {
         return ((s32 *)node)[7];
