@@ -129,7 +129,7 @@ typedef struct FSCommandBlock {
 
 static s32 __fsFd = -1;
 static char* __devfs = NULL;
-static u32 lbl_8055DCDC = 0; /* _asynCnt */
+static u32 s_asyncCount = 0; /* _asynCnt */
 static s32 hId;
 
 static s32 _FSGetStatsCb(s32 result, FSCommandBlock* block);
@@ -213,7 +213,7 @@ static s32 _isfsFuncCb(s32 result, void* arg) {
         }
     }
 
-    lbl_8055DCDC = 0;
+    s_asyncCount = 0;
     if (commandBlock->callback != NULL) {
         commandBlock->callback(result, commandBlock->callbackArg);
     }
