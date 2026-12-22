@@ -707,8 +707,9 @@ void clearSceneMaterialLists(void) {
 }
 
 #pragma cplusplus on
-/* If the global subsystem object exists, invoke virtual method v5() on each of the 24 entries in gEBCachedValues. */
-/* When the EB scene context is loaded, call the per-frame update (slot 5) on each of the 24 cached subsystem entries. */ extern "C" void frameCachedSubsystems(void) {
+/* When the EB scene context is loaded, call the per-frame update (slot 5) on each
+   of the 24 cached subsystem entries. */
+extern "C" void frameCachedSubsystems(void) {
     class Entry {
     public:
         virtual void v0();
