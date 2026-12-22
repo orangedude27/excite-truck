@@ -225,15 +225,6 @@ void formatCarPathAndCallback(void (*resourceCallback)(void *), s32 carName) DEC
 #undef CAR_PATH_FMT
 }
 #pragma pop
-extern void *getQuietValueFile(const char *);
-extern void releaseValueFile(void *);
-extern void Abend_Panic(const char *, ...);
-extern int stricmp(const char *, const char *);
-extern char sWeatherValFile[];
-extern char sWeatherMismatchMsg[];
-extern int sWeatherKey;
-extern int sWeatherNone;
-extern int sResKey;
 #pragma cplusplus on
 extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
