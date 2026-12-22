@@ -688,7 +688,7 @@ extern char lbl_80318BE8[];
 extern char lbl_80318C08[];
 typedef BOOLEAN l2c_conn_ret;
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
-extern u8 lbl_803130C8[];
+extern u8 gWudStringTable[];
 extern u8 wudCB[];
 extern u8 lbl_8055DC11;
 extern u8 lbl_803934C0[];
@@ -1520,7 +1520,7 @@ s32 fn_800692D0(void) {
 
 void wudSyncDeviceFiber(void) {
     typedef struct { u8 b[0x1000]; } WUDBlock;
-    const u8 *strings = lbl_803130C8;
+    const u8 *strings = gWudStringTable;
     u8 *base = wudCB;
     WUDBlock *state = (WUDBlock *)wudCB;
     u8 sp30[0x14];
@@ -2030,7 +2030,7 @@ void wudInitFiber(void)
     extern void WUDiStartDownloadCallback(s32);
     extern tBTM_STATUS fn_8007A2C8(u16 *);
     u8 *base = wudCB;
-    u8 *strings = lbl_803130C8;
+    u8 *strings = gWudStringTable;
     u8 version[10];
     u8 state;
 
@@ -2108,7 +2108,7 @@ void wudInitAlarm(u32 pAlarm, u32 pContext)
 
 #pragma use_lmw_stmw off
 u8 fn_8006A1DC(void) {
-    char *strings = (char *)lbl_803130C8;
+    char *strings = (char *)gWudStringTable;
     u8 *entry;
     u8 *addr;
     s32 i;
@@ -2802,7 +2802,7 @@ void wudInitSub(void) {
 extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 void wudRegisterDevice(void) {
-    u8 *const base = lbl_803130C8;
+    u8 *const base = gWudStringTable;
     u8 *control = wudCB;
     u8 *info = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
     u8 status;
@@ -2833,7 +2833,7 @@ void wudRegisterDevice(void) {
 extern void BTA_HhRemoveDev(u8);
 extern u8 wudDeleteSecDevice(u8 *);
 int wudRemoveDevice(void *addr) {
-    register u8 *strings = lbl_803130C8;
+    register u8 *strings = gWudStringTable;
     register u8 *state = wudCB;
     u8 *deviceInfo;
     u32 interrupts;
@@ -29548,7 +29548,7 @@ void WUDStoredLinkKeyCallback(void *msg) {
     u8 *wcb;
     s32 i;
 
-    fmt = (char *)lbl_803130C8; /* WUD's DEBUGPrint() format strings */
+    fmt = (char *)gWudStringTable; /* WUD's DEBUGPrint() format strings */
     wcb = wudCB;         /* _wcb, the WUD control block */
     switch (((tBTM_STORED_LINK_KEYS_EVT *)msg)->event) {
     case BTM_CB_EVT_RETURN_LINK_KEYS: /* the controller returned its stored link keys */
@@ -29626,11 +29626,11 @@ void WUDStoredLinkKeyCallback(void *msg) {
     }
 }
 
-extern u8 lbl_803130C8[];
+extern u8 gWudStringTable[];
 extern u8 lbl_803935C8[];
 /* BTM power-manager callback: logs the transition, locates the device record for the address, updates its power/state byte (0x59) for success/timeout results, and logs the device. */
 void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
-    u8 *strings = lbl_803130C8;
+    u8 *strings = gWudStringTable;
     u8 *dev;
 
     debugPrint((char *)strings + 0xd04);
@@ -29669,7 +29669,7 @@ u8 WUDGetLinkNumber(void);
 void fn_8006BAD8(u32 event, u8 *data)
 {
     u8 *base = wudCB;
-    u8 *strings = lbl_803130C8;
+    u8 *strings = gWudStringTable;
     u8 *scbase;
     u8 *work;
     u8 *work_5;
@@ -29822,7 +29822,7 @@ void fn_8006BAD8(u32 event, u8 *data)
  * BTA_DmSearch - logs each event, records the found device's address/name/RSSI
  * and the number of results, and lowers the HCI page timeout during a search. */
 void btaDmSearchCallback(s32 searchEvent, void *arg) {
-    register char *debugFormats = (char *)lbl_803130C8;
+    register char *debugFormats = (char *)gWudStringTable;
     u8 resultCount;
     u8 *eventData = (u8 *)arg;
     u16 pageTimeout;
@@ -29894,7 +29894,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
     typedef void (*WUDSyncCallback)(s32, s32);
     typedef void (*WUDClearCallback)(s32);
     u8 *state = wudCB;
-    u8 *strings = lbl_803130C8;
+    u8 *strings = gWudStringTable;
     u8 event = pData[0];
     u32 enabled_8;
     u32 enabled_9;
@@ -29960,7 +29960,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
             break;
         }
 
-        debugPrint((const char *)lbl_803130C8 + 0x470);
+        debugPrint((const char *)gWudStringTable + 0x470);
         enabled_9 = OSDisableInterrupts();
         libStatus = (s8)state[0x688];
         OSRestoreInterrupts(enabled_9);

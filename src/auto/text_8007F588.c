@@ -686,7 +686,7 @@ extern char lbl_80318BE8[];
 extern char lbl_80318C08[];
 typedef BOOLEAN l2c_conn_ret;
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
-extern u8 lbl_803130C8[];
+extern u8 gWudStringTable[];
 extern u8 wudCB[];
 extern u8 lbl_8055DC11;
 extern u8 lbl_803934C0[];
@@ -5437,7 +5437,7 @@ extern const char lbl_80558FE8;
 extern void WUDStoredLinkKeyCallback(void *msg);
 
 
-extern u8 lbl_803130C8[];
+extern u8 gWudStringTable[];
 extern u8 lbl_803935C8[];
 
 u8 WUDGetLinkNumber(void);
