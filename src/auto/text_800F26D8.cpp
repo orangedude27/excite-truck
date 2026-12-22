@@ -372,11 +372,6 @@ extern "C" void resumeEmission(void*);
 extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void*, int);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void*);
 extern "C" const char lbl_803243F0[];
-#pragma push
-#pragma use_lmw_stmw off
-extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(void* self, int release);
-
-#pragma pop
 
 extern "C" const char lbl_80324728[];
 extern "C" const char lbl_803246E0[];
