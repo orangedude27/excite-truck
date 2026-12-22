@@ -152,7 +152,9 @@ void GXInitFifoLimits(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark)
     realFifo->loWatermark = loWatermark;
 }
 
-/* Check that the CPU and GP FIFOs are linked: same base/top (and watermarks) means they share one FIFO, otherwise report the two ranges when they overlap. */ GXBool CPGPLinkCheck()
+/* Check that the CPU and GP FIFOs are linked: same base/top (and watermarks)
+ * means they share one FIFO, otherwise report the two ranges when they overlap. */
+GXBool CPGPLinkCheck()
 {
     u32 check = 0;
     s32 range1, range2, overlap;
