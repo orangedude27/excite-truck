@@ -8,13 +8,15 @@ static OSSwitchThreadCallback SwitchThreadCallback =
     DefaultSwitchThreadCallback;
 
 static OSThread DefaultThread;
-static OSThreadQueue RunQueue[32];
+// One ready queue per priority level; RunQueueBits has a bit per queue.
+static OSThreadQueue RunQueue[OS_PRIORITY_MAX + 1];
 // The original binary has a single 0x5F0-byte BSS object covering the idle
-// context, 0x10 bytes of padding, and the idle thread. Model it as one struct.
+// context, 0x10 bytes of padding, and the idle thread (never started by this
+// game). Model it as one struct so the BSS layout comes out the same.
 static struct {
-    OSContext ctx;    // at 0x00
-    u8 pad[0x10];     // at 0x2C8
-    OSThread thread;  // at 0x2D8
+    OSContext ctx;   // at 0x00
+    u8 pad[0x10];    // at 0x2C8
+    OSThread thread; // at 0x2D8
 } Idle;
 
 static volatile s32 Reschedule = 0; // >0 while OSDisableScheduler is in effect
