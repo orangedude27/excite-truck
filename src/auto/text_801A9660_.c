@@ -1880,9 +1880,10 @@ void fn_801AD28C(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 f
     delta.x = sp14.x - sp20.x;
     delta.y = sp14.y - sp20.y;
     delta.z = sp14.z - sp20.z;
-    *(f32 *)((char *)arg0 + 0x28) = distance = PSVECMag(&delta);
+    ((Spring *)arg0)->restLength = PSVECMag(&delta);
+    distance = ((Spring *)arg0)->restLength;
     initSpring(arg0, arg3, arg2, arg1, farg1, farg0);
-    *(f32 *)((char *)arg0 + 0x28) = distance;
+    ((Spring *)arg0)->restLength = distance;
 }
 
 /* Measure a spring and apply it.  Both ends are brought into the world: the
@@ -2034,25 +2035,21 @@ extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
     register float factor = 0.8f;
     float sp14[3];
     float sp8[3];
-    register float temp_f2;
-    register float temp_f1;
-    register float temp_f0;
-    float temp;
-    float temp2;
-    float temp3;
+    float a0, a1, a2;
+    float b0, b1, b2;
 
     sp14[0] = *(float *)((char *)arg0 + 4) * scale;
     sp14[1] = *(float *)((char *)arg0 + 8) * scale;
     sp14[2] = *(float *)((char *)arg0 + 0xC) * scale;
-    temp3 = *(float *)((char *)arg1 + 0x64);
-    temp = *(float *)((char *)arg0 + 0x14);
-    temp2 = *(float *)((char *)arg0 + 0x18) + (factor * (*(float *)((char *)arg1 + 0x68) - *(float *)((char *)arg0 + 0x18)));
-    temp_f2 = temp2;
-    temp_f1 = temp + (factor * (temp3 - temp));
-    temp_f0 = *(float *)((char *)arg0 + 0x10) + (factor * (*(float *)((char *)arg1 + 0x60) - *(float *)((char *)arg0 + 0x10)));
-    sp8[0] = temp_f0;
-    sp8[1] = temp_f1;
-    sp8[2] = temp_f2;
+    b2 = *(float *)((char *)arg1 + 0x68);
+    a2 = *(float *)((char *)arg0 + 0x18);
+    b1 = *(float *)((char *)arg1 + 0x64);
+    a1 = *(float *)((char *)arg0 + 0x14);
+    b0 = *(float *)((char *)arg1 + 0x60);
+    a0 = *(float *)((char *)arg0 + 0x10);
+    sp8[2] = a2 + factor * (b2 - a2);
+    sp8[0] = a0 + factor * (b0 - a0);
+    sp8[1] = a1 + factor * (b1 - a1);
     ((Obj *)arg1)->v16(sp14, sp8,
                        *(int *)((char *)arg0 + 0x1C),
                        *(int *)((char *)arg0 + 0x20));
