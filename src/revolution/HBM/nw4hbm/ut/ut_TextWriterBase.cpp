@@ -29,6 +29,8 @@ TextWriterBase<charT>::TextWriterBase() :
 // format buffer/tag processor are owned elsewhere.
 template <typename charT> TextWriterBase<charT>::~TextWriterBase() {}
 
+// Sets the total line height (line spacing plus the font's line feed scaled by
+// the vertical scale), derived from the requested height.
 template <typename charT> void TextWriterBase<charT>::SetLineHeight(f32 lineHeight) {
     const Font* font = GetFont();
     int linefeed = font ? font->GetLineFeed() : 0;
