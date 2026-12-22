@@ -831,7 +831,8 @@ s32 ISFS_GetFileStats(s32 fd, FSFileStats* statsOut) {
 }
 
 
-/* ISFS seek entry point: forwards straight to IOS_Seek. */ s32 ISFS_Seek(s32 fd, s32 offset, IPCSeekMode mode) {
+/* Forwards straight to IOS_Seek. */
+s32 ISFS_Seek(s32 fd, s32 offset, IPCSeekMode mode) {
     return IOS_Seek(fd, offset, mode);
 }
 
