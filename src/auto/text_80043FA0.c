@@ -43,7 +43,7 @@ extern void OSSuspendThread(void *);
 extern unsigned char lbl_80558E80;
 extern int __cntlzw(unsigned int);
 extern unsigned int lbl_8055D954;
-extern unsigned int lbl_8055D950;
+extern unsigned int __GXBreakPtAddress;
 extern unsigned char lbl_8055D948;
 extern unsigned int * const __GXData;
 #define GX_CP_DISP 0x23C
@@ -394,7 +394,7 @@ typedef struct GPFifoCopy {
 
 extern unsigned int lbl_8055D954;
 extern unsigned short *__cpReg;
-extern unsigned int lbl_8055D950;
+extern unsigned int __GXBreakPtAddress;
 extern unsigned char lbl_8055D948;
 extern void GXGetVtxDesc(void);
 extern void __GXSaveFifo(void);

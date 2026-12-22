@@ -521,7 +521,7 @@ void __GXCleanGPFifo()
 void GXGetFifoPtrs(const GXFifoObj* fifo, void** readPtr, void** writePtr) { const __GXFifoObj* r = (const __GXFifoObj*)fifo; *readPtr = r->rdPtr; *writePtr = r->wrPtr; }
 void* GXGetFifoBase(const GXFifoObj* fifo) { return ((const __GXFifoObj*)fifo)->base; }
 u32 GXGetFifoSize(const GXFifoObj* fifo) { return ((const __GXFifoObj*)fifo)->size; }
-extern u32 lbl_8055D950;
+extern u32 __GXBreakPtAddress;
 void GXEnableBreakPt(void *break_pt) {
     u32 address = (u32)break_pt;
     s32 interruptState = OSDisableInterrupts();
@@ -549,7 +549,7 @@ void GXEnableBreakPt(void *break_pt) {
     *(u32 *)(gxData + 8) = value;
     *(volatile s16 *)((u8 *)__cpReg + 2) = (s16)value;
 
-    lbl_8055D950 = address;
+    __GXBreakPtAddress = address;
     value = *(u32 *)(gxData + 8) | 1;
     *(u32 *)(gxData + 8) = value;
     *(volatile s16 *)((u8 *)__cpReg + 2) = (s16)value;
@@ -568,7 +568,7 @@ void GXDisableBreakPt(void) {
     clearedCpStatus = __rlwinm(cpStatus, 0, 27, 25);
     gxData[2] = clearedCpStatus;
     *(unsigned short *)((char *)__cpReg + 2) = (unsigned short)clearedCpStatus;
-    lbl_8055D950 = 0;
+    __GXBreakPtAddress = 0;
     ((void (*)(int))OSRestoreInterrupts)(savedInterruptState);
 }
 OSThread* GXGetCurrentGXThread(void) { return __GXCurrentThread; }
