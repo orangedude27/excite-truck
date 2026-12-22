@@ -60,7 +60,7 @@ extern unsigned int lbl_8055D930;
 extern unsigned int lbl_8055D938;
 extern unsigned int lbl_8055D93C;
 extern unsigned int lbl_8055D940;
-extern unsigned char lbl_8055D970;
+extern unsigned char gDrawDoneFlag;
 extern unsigned short *__cpReg;
 extern unsigned short *__peReg;
 extern unsigned char lbl_8037C0C0[];
@@ -1032,7 +1032,7 @@ void GXSetDrawSync(void) {
     *fifo = 0;
     *fifo = 0;
     PPCSync();
-    lbl_8055D970 = 0;
+    gDrawDoneFlag = 0;
     ((void (*)(s32))OSRestoreInterrupts)(interruptState);
 }
 
@@ -1056,11 +1056,11 @@ void GXSetDrawSyncCallback(void) {
     *fifo = 0;
     *fifo = 0;
     PPCSync();
-    lbl_8055D970 = 0;
+    gDrawDoneFlag = 0;
     ((void (*)(s32))OSRestoreInterrupts)(state1);
     {
         s32 state2 = OSDisableInterrupts();
-        while (lbl_8055D970 == 0) {
+        while (gDrawDoneFlag == 0) {
             OSSleepThread(&lbl_8055D968);
         }
         ((void (*)(s32))OSRestoreInterrupts)(state2);
@@ -1198,7 +1198,7 @@ extern void OSRestoreInterrupts(void);
 extern void OSClearContext(void *);
 extern void OSSetCurrentContext(void *);
 extern unsigned int lbl_8055D968;
-extern unsigned char lbl_8055D970;
+extern unsigned char gDrawDoneFlag;
 
 typedef struct { char pad[0x2C8]; } OSContext;
 
@@ -1247,7 +1247,7 @@ void GXSetChanAmbColor(short intr, void *ctx) {
     char local[0x2D0];
 
     __peReg[5] |= 8;
-    lbl_8055D970 = 1;
+    gDrawDoneFlag = 1;
     if (gDrawDoneCallback != 0) {
         OSClearContext(local);
         OSSetCurrentContext(local);

@@ -60,7 +60,7 @@ extern unsigned int lbl_8055D930;
 extern unsigned int lbl_8055D938;
 extern unsigned int lbl_8055D93C;
 extern unsigned int lbl_8055D940;
-extern unsigned char lbl_8055D970;
+extern unsigned char gDrawDoneFlag;
 extern unsigned short *__cpReg;
 extern unsigned short *__peReg;
 extern unsigned char lbl_8037C0C0[];
@@ -744,7 +744,7 @@ extern void OSRestoreInterrupts(void);
 extern void OSClearContext(void *);
 extern void OSSetCurrentContext(void *);
 extern unsigned int lbl_8055D968;
-extern unsigned char lbl_8055D970;
+extern unsigned char gDrawDoneFlag;
 
 typedef struct { char pad[0x2C8]; } OSContext;
 
