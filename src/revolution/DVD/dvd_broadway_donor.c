@@ -543,7 +543,7 @@ BOOL DVDLowNotifyReset(void) {
     s32 rv;
 
     requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    dvdContext = newContext(callback, TRANSACTION_CB);
 
     nextCommandBuf(&freeCommandBuf);
     diCommand[freeCommandBuf].theCommand = 0xE4;
