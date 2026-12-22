@@ -481,7 +481,7 @@ extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
 extern char lbl_8031A188[];
 extern char rfcPortParNegIndLogStr[];
-extern char lbl_803192E0[];
+extern char rfcPortParNegIndNoPortStr[];
 extern void *port_find_dlci_port(unsigned int);
 extern void rfc_port_timer_start(void *, u16);
 extern void port_select_mtu(void *);
@@ -21975,7 +21975,7 @@ void PORT_ParNegInd(void *mcb, u8 dlci, u16 mtu, u8 mode, u8 param) {
             rfc_send_dm(mcb, dlci, 0);
             rfc_check_mcb_active(mcb);
             if (lbl_803C4828[0x414] >= 4)
-                bteLogMsg0(0x90003, lbl_803192E0);
+                bteLogMsg0(0x90003, rfcPortParNegIndNoPortStr);
             return;
         }
         *((u8 *)mcb + dlci + 0x24) = port[0];
