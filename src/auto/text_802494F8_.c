@@ -656,7 +656,7 @@ static inline s32 find_table_index(void *table, void *record) {
     s32 i;
     s32 count = *(s32 *)((char *)table + 4);
     for (i = 0; i < count; i++) {
-        if (*(s32 *)record == *(s32 *)(*(char **)table + i * 0x18))
+        if (*(s32 *)(*(char **)table + i * 0x18) == *(s32 *)record)
             return i;
     }
     return -1;
@@ -664,8 +664,6 @@ static inline s32 find_table_index(void *table, void *record) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
-int __repair_literal;
-
     extern unsigned char gControllersReadyCheck;
     extern const char *getEventEnvironName(s32);
     int zero = 0;
@@ -708,14 +706,12 @@ outer_body:
             {
                 void *table = soundEntryTable;
                 int tableIndex = find_table_index(table, record);
-__repair_literal = 0;
-
-                if (gControllersReadyCheck != 0 && tableIndex >= __repair_literal) {
+                if (gControllersReadyCheck != 0 && tableIndex >= 0) {
                     *(int *)((char *)object +
                              *(int *)((char *)object + 0x14) * (unsigned short)0xC + 0x28) =
                         *(int *)(*(char **)table + tableIndex * 0x18 + 4);
                 } else {
-                    int key = getCurrentEventName(*(int *)record);
+                    register int key = getCurrentEventName(*(int *)record);
                     *(int *)((char *)object +
                              *(int *)((char *)object + 0x14) * 0xC + 0x28) =
                         ((int (*)(void *, char *, int))
