@@ -328,6 +328,7 @@ u32 SoundArchiveFileReader::GetPlayerCount() const {
     return pTable->count;
 }
 
+/* The group table carries a trailing sentinel entry, so one less is the real count. */
 u32 SoundArchiveFileReader::GetGroupCount() const {
     const SoundArchiveFile::GroupTable* pTable = Util::GetDataRefAddress0(mInfo->groupTableRef, mInfo);
 
