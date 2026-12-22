@@ -376,6 +376,7 @@ end:
     return ret;
 }
 
+/* Publishes the file count written by the ReadDir ioctl into the caller's output. */
 static s32 _FSReadDirCb(s32 result, FSCommandBlock* block) {
     u8* pathWork;
     if (result == IPC_RESULT_OK) {
