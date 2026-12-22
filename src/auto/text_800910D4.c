@@ -2135,7 +2135,7 @@ extern char btmCancelRemoteDeviceNameLogStr[];
    and hands it to the BTU task. */
 #define btsnd_hcic_write_page_tout btsndHcicWritePageTimeout
 
-extern char lbl_80316220[]; /* "BTM: BTM_WritePageTimeout: Timeout: %d." */
+extern char btmWritePageTimeoutStr[]; /* "BTM: BTM_WritePageTimeout: Timeout: %d." */
 extern void btsndHcicWritePageTimeout(void *, u16);
 
 

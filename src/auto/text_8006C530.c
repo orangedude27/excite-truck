@@ -9781,14 +9781,14 @@ void btm_vendor_specific_evt(UINT8 *p, UINT8 evt_len) {
    and hands it to the BTU task. */
 #define btsnd_hcic_write_page_tout btsndHcicWritePageTimeout
 
-extern char lbl_80316220[]; /* "BTM: BTM_WritePageTimeout: Timeout: %d." */
+extern char btmWritePageTimeoutStr[]; /* "BTM: BTM_WritePageTimeout: Timeout: %d." */
 extern void btsndHcicWritePageTimeout(void *, u16);
 /* Sends the HCI Write_Page_Timeout command to the controller, and remembers the
    timeout - given in 0.625 ms slots - in btm_cb as milliseconds. */
 tBTM_STATUS BTM_WritePageTimeout(UINT16 timeout) {
     void *cmd_buf;
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT) {
-        bteLogMsg1(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316220, timeout);
+        bteLogMsg1(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, btmWritePageTimeoutStr, timeout);
     }
     BTM_CB_PAGE_TIMEOUT = (timeout * 625) / 1000;
     cmd_buf = GKI_getpoolbuf(BTM_CMD_POOL_ID);
