@@ -98,17 +98,17 @@ public:
     void SetPitch(f32 pitch);
 
     void SetSilence(bool silence, int fadeTime);
-    void SetPan(f32 param1);
-    void SetSurroundPan(f32 param1);
-    void SetLpfFreq(f32 param1);
+    void SetPan(f32 pan);
+    void SetSurroundPan(f32 pan);
+    void SetLpfFreq(f32 freq);
     void SetBiquadFilter(int param1, f32 param2);
-    void SetPanRange(f32 param1);
-    void SetModDepth(f32 param1);
-    void SetModSpeed(f32 param1);
-    void SetMainSend(f32 param1);
-    void SetFxSend(AuxBus bus, f32 param2);
-    void SetRemoteSend(WPADChannel remoteIndex, f32 param2);
-    void SetRemoteFxSend(WPADChannel remoteIndex, f32 param2);
+    void SetPanRange(f32 range);
+    void SetModDepth(f32 depth);
+    void SetModSpeed(f32 speed);
+    void SetMainSend(f32 send);
+    void SetFxSend(AuxBus bus, f32 send);
+    void SetRemoteSend(WPADChannel remoteIndex, f32 send);
+    void SetRemoteFxSend(WPADChannel remoteIndex, f32 send);
 
     ParserTrackParam& GetParserTrackParam() { return mParserTrackParam; }
 
