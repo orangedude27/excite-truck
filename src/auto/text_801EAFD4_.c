@@ -491,7 +491,6 @@ next:
 }
 
 extern s32 cacheGetterResult(s32 *, s32);
-/* Initialize 24 cached values by calling each getter in the descriptor table and storing its result in the corresponding slot. */
 /* Call each of the 24 getters in gEBGetterTable and store the results in the gEBCachedValues slots. */ void cacheEBValues(void) {
 #define descriptorTable gEBGetterTable
 #define cachedValues gEBCachedValues
