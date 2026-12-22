@@ -274,7 +274,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
     extern "C" const char lbl_80326450[];
     extern "C" const char lbl_80326488[];
     #pragma pop
-    extern u8 lbl_8055DE68;
+    extern u8 titleSceneRegisteredFlag;
     extern "C" void* __dt__10TitleSceneFv(void*, s32);
     extern "C" void __register_global_object(void*, void*, void*, void*);
     extern "C" s32 OSSendMessage(void*, void*, u32);
@@ -2588,7 +2588,7 @@ extern "C" void* GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(void) {
     void *object;
     s8 isInitialized;
 
-    isInitialized = (s8)lbl_8055DE68;
+    isInitialized = (s8)titleSceneRegisteredFlag;
     if (isInitialized != 0) {
         goto skip_init;
     }
@@ -2604,7 +2604,7 @@ extern "C" void* GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(void) {
     *(u8 *)&titleSceneStorage[0x2394] = 0;
     __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
                              (void *)&titleSceneVtoc, object);
-    lbl_8055DE68 = 1;
+    titleSceneRegisteredFlag = 1;
 
 skip_init:
     return (void *)titleSceneStorage;
@@ -2641,7 +2641,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 
     }
     OSInitThreadQueue(self + 0x2318);
     OSInitMutex(self + 0x2320);
-    if ((s8)lbl_8055DE68 == 0) {
+    if ((s8)titleSceneRegisteredFlag == 0) {
         void *listNode;
         listNode = (void *)&titleSceneStorage[0x2388];
         *(volatile u32 *)&titleSceneStorage[0x2388] = 0;
@@ -2654,7 +2654,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 
         *(u8 *)&titleSceneStorage[0x2394] = 0;
         __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
                                  (void *)&titleSceneVtoc, listNode);
-        lbl_8055DE68 = 1;
+        titleSceneRegisteredFlag = 1;
     }
     created = OSCreateThread(threadObj, (void *)soundThreadRun, (void *)titleSceneStorage,
                             self + 0x2318, 0x2000, priority, 0);
@@ -2673,7 +2673,7 @@ s32 nw4hbm::snd::detail::SoundThread::Shutdown() {
     if (*(u8 *)(threadObj + 0x2394) == 0)
         return 0;
 
-    if ((s8)lbl_8055DE68 == 0) {
+    if ((s8)titleSceneRegisteredFlag == 0) {
         listNode = (void *)&titleSceneStorage[0x2388];
         *(volatile u32 *)&titleSceneStorage[0x2388] = 0;
         *(volatile u32 *)&titleSceneStorage[0x238c] = 0;
@@ -2685,7 +2685,7 @@ s32 nw4hbm::snd::detail::SoundThread::Shutdown() {
         *(u8 *)&titleSceneStorage[0x2394] = 0;
         __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
                                  (void *)&titleSceneVtoc, listNode);
-        lbl_8055DE68 = 1;
+        titleSceneRegisteredFlag = 1;
     }
 
     if (OSSendMessage((u8 *)titleSceneStorage + 0x2338, (void *)2, 0) == 0)
@@ -2715,7 +2715,7 @@ extern "C" const char lbl_80326488[];
 #define soundThread         titleSceneStorage        /* the one SoundThread object */
 #define soundThreadDtor     __dt__10TitleSceneFv /* its destructor */
 #define soundThreadDtorLink titleSceneVtoc        /* its __register_global_object link */
-#define soundThreadBuilt    lbl_8055DE68        /* construction guard */
+#define soundThreadBuilt    titleSceneRegisteredFlag        /* construction guard */
 #define msgWakeSoundThread  1
 
     void *selfNode;     /* head node of the empty worker list, points at itself */

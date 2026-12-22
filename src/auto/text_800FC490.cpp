@@ -274,7 +274,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
     extern "C" const char lbl_80326450[];
     extern "C" const char lbl_80326488[];
     #pragma pop
-    extern u8 lbl_8055DE68;
+    extern u8 titleSceneRegisteredFlag;
     extern "C" void* __dt__10TitleSceneFv(void*, s32);
     extern "C" void __register_global_object(void*, void*, void*, void*);
     extern "C" s32 OSSendMessage(void*, void*, u32);
@@ -1837,7 +1837,7 @@ s32 nw4hbm::snd::detail::SoundThread::Shutdown() {
     if (*(u8 *)(threadObj + 0x2394) == 0)
         return 0;
 
-    if ((s8)lbl_8055DE68 == 0) {
+    if ((s8)titleSceneRegisteredFlag == 0) {
         listNode = (void *)&titleSceneStorage[0x2388];
         *(volatile u32 *)&titleSceneStorage[0x2388] = 0;
         *(volatile u32 *)&titleSceneStorage[0x238c] = 0;
@@ -1849,7 +1849,7 @@ s32 nw4hbm::snd::detail::SoundThread::Shutdown() {
         *(u8 *)&titleSceneStorage[0x2394] = 0;
         __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
                                  (void *)&titleSceneVtoc, listNode);
-        lbl_8055DE68 = 1;
+        titleSceneRegisteredFlag = 1;
     }
 
     if (OSSendMessage((u8 *)titleSceneStorage + 0x2338, (void *)2, 0) == 0)
