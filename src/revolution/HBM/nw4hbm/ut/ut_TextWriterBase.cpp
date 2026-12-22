@@ -267,7 +267,8 @@ template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str,
         ch = reader.Next();
     }
 
-    if (IsDrawFlagSet(0x300, 0x100) || IsDrawFlagSet(0x300, 0x200)) {
+                if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_CENTER) ||
+                IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_V, DRAWFLAG_ALIGN_V_TOP)) {
         SetCursorY(orgCursorY);
     } else {
         MoveCursorY(yCursorAdj);
