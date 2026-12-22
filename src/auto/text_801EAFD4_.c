@@ -847,11 +847,11 @@ extern double __fabs(double);
 #pragma use_lmw_stmw off
 #pragma processor 750
 #pragma cplusplus on
-/* Draw the active weather layer while EB effects are enabled: hide the UI markers, draw the scaled view-space model and the yawed, fade-tinted model; run the sun/light fallback when disabled. */ extern "C" void drawWeatherLayer(void) {
-    /* Draw the active weather layer while the EB effect is enabled: hide the two
-     * UI markers, draw model gParamModelHandle with the view matrix scaled by
-     * (1 - gEBDefaultScale), then draw model gSoundModelHandle yawed by the entry's +0xE0
-     * angle and tinted/brightened by its +0xD8 fade. If disabled, run the fallback sunLightTickFallback. */
+/* Draw the active weather layer while the EB effect is enabled: hide the two
+ * UI markers, draw model gParamModelHandle with the view matrix scaled by
+ * (1 - gEBDefaultScale), then draw model gSoundModelHandle yawed by the entry's +0xE0
+ * angle and tinted/brightened by its +0xD8 fade. If disabled, run the fallback sunLightTickFallback. */
+extern "C" void drawWeatherLayer(void) {
     struct Locals {
         f32 rotMtx[9];           /* yaw-rotation matrix for gSoundModelHandle */
         volatile f32 viewPos[3]; /* camera translation, stored but never read */
