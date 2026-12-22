@@ -101,7 +101,9 @@ extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
 s32 zeroResultStub(void) { return 0; }
 
 #pragma dont_inline on
-/* Returns nonzero when modelType is a recognized graphics model type (0..0x17); used before indexing the model-type table. */ s32 isKnownModelType(s32 modelType) {
+/* Returns nonzero when modelType is a recognized graphics model type (0..0x17);
+   used before indexing the model-type table. */
+s32 isKnownModelType(s32 modelType) {
     s32 isKnown = 0;
     if ((modelType >= 0) && (modelType < 0x18)) isKnown = 1;
     return isKnown;
