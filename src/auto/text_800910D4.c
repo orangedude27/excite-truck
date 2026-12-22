@@ -1426,7 +1426,7 @@ extern char lbl_80319994[];
 extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; 
 
-extern u16 lbl_803946A0[];
+extern u16 gWudQueuedTxSize[];
 
 #pragma push
 #pragma use_lmw_stmw off

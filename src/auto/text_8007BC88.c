@@ -1445,7 +1445,7 @@ extern char lbl_80319994[];
 extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY] */
 
-extern u16 lbl_803946A0[];
+extern u16 gWudQueuedTxSize[];
 
 extern void debugPrint(const char *fmt, ...);
 

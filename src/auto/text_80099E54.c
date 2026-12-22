@@ -3074,13 +3074,13 @@ u16 _WUDGetQueuedSize(s8 handle) {
     return queuedSize;
 }
 
-extern u16 lbl_803946A0[];
+extern u16 gWudQueuedTxSize[];
 u16 _WUDGetQueuedSize_8006CA10(s8 arg0) {
     u16 r31;
     s32 saved = OSDisableInterrupts();
     /* Return queued TX size for handle in [0,15], otherwise 0. */
     if (arg0 >= 0 && arg0 < 0x10) {
-        r31 = lbl_803946A0[arg0];
+        r31 = gWudQueuedTxSize[arg0];
     } else {
         r31 = 0;
     }
@@ -29364,7 +29364,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
             }
             ((u32 *)wudDevAddrTable)[data[7]] = (u32)(pInfo + 0x40);
             gWudQueuedSize[data[7]] = 0;
-            lbl_803946A0[data[7]] = 0;
+            gWudQueuedTxSize[data[7]] = 0;
             if (pInfo[0x5B] == 3 || pInfo[0x5B] == 1) {
                 ((void (*)(u8 *))WUDiMoveTopSmpDevInfoPtr)(pInfo);
             }
@@ -29390,7 +29390,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
         debugPrint((char *)strings + 0x94, data[1], data[0]);
         ((u32 *)wudDevAddrTable)[data[1]] = 0;
         gWudQueuedSize[data[1]] = 0;
-        lbl_803946A0[data[1]] = 0;
+        gWudQueuedTxSize[data[1]] = 0;
         if (*(void (**)(u32, s32))(base + 0x670) != 0) {
             (*(void (**)(u32, s32))(base + 0x670))(data[1], 0);
         }
@@ -29445,7 +29445,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
             for (i = 0; i < *(u16 *)(data + 4); i++) {
                 if (dev[6] < 0x10) {
                     gWudQueuedSize[dev[6]] = *(u16 *)(dev + 8);
-                    lbl_803946A0[dev[6]] = *(u16 *)(dev + 0xA);
+                    gWudQueuedTxSize[dev[6]] = *(u16 *)(dev + 0xA);
                 }
                 dev += 6;
             }
