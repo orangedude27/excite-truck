@@ -194,7 +194,7 @@ void fn_800049C0(void) DECOMP_DONT_INLINE {
     struct NameTable { const char* names[10]; };
     struct { u32 date[6]; struct NameTable table; } local;
     int lang_result;
-    u16 a, b, c, d;
+    u32 c, d, b, a, e, f, g;
 
     local.table = *(const struct NameTable*)lbl_802ED680;
     KERNEL_ReadStartupCalendar(&local);
@@ -204,9 +204,11 @@ void fn_800049C0(void) DECOMP_DONT_INLINE {
     c = *(u16*)((u8*)&local.date[1] + 2);
     d = *(u16*)((u8*)&local.date[2] + 2);
 
-    seedRngSlot(6,
-        (b << 8) & (d ^ (c * 3600)),
-        (d << 8) & ((b * 60) ^ (a * 43200)));
+    e = a * 43200;
+    f = c * 3600;
+    g = b * 60;
+
+    seedRngSlot(6, (d ^ f) & (b << 8), (g ^ e) & (d << 8));
 
     lang_result = randomInt(6, 10);
     if (resourceExists(lbl_802FAF24) != 0) {
