@@ -46,6 +46,7 @@ static void __GXFifoLink(u8 en)
     GX_SET_CP_REG(1, __GXData->cpEnable);
 }
 
+// Enable CP FIFO reads (cpEnable bit 0).
 static void __GXFifoReadEnable()
 {
     SET_REG_FIELD(__GXData->cpEnable, 1, 0, 1);
