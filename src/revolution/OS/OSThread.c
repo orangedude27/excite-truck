@@ -19,9 +19,9 @@ static struct {
 #define IdleContext Idle.ctx
 #define IdleThread Idle.thread
 
-volatile static s32 Reschedule = 0;
-volatile static BOOL RunQueueHint = FALSE;
-volatile static u32 RunQueueBits = 0;
+static volatile s32 Reschedule = 0; // >0 while OSDisableScheduler is in effect
+static volatile BOOL RunQueueHint = FALSE; // a thread joined a run queue
+static volatile u32 RunQueueBits = 0;     // one bit per non-empty run queue
 
 /* SDK default switch-thread callback: no extra work, the scheduler just swaps the current thread. */
 static void DefaultSwitchThreadCallback(OSThread* currThread,
