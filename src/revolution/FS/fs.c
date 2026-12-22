@@ -16,9 +16,10 @@ extern char s_dev_fs[8];
 #define FS_DIR_NAME_MAX (12 + 1)
 
 /**
- * To make the double NULL checks look less weird.
- * I think they must have written something like this, as the debug version
- * shows there is no inlined function causing this.
+ * Frees an FS command block or ioctl buffer, tolerating NULL.
+ * The call sites already test for NULL before calling this, so the redundant
+ * checks are what the original code does -- the debug build shows no inlined
+ * helper that would explain them.
  */
 #define FS_DELETE(x)                                                           \
     if ((x) != NULL) {                                                         \
