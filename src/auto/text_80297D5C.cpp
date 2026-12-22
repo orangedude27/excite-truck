@@ -1017,30 +1017,33 @@ extern "C" void initEffectEntry(void *slots, unsigned int id) {
     *(float*)((char*)manager + 0xF8) = value;
 }
 
-extern "C" void updateEffectDrawFades(void *arg0)
+extern "C" void updateEffectDrawFades(void *fades)
 {
+  /* Advance each of the four effect slots' fade value (+0x3C): state 1 fades it up,
+     state 2 fades it down over 4 seconds and clears the slot (state 0) when the
+     fade-out reaches zero. */
   float dt = readFrameTime();
-  char *p = (char *) arg0;
-  for (int i = 0; i < 4; i++, p += 0x40)
+  char *slot = (char *) fades;
+  for (int i = 0; i < 4; i++, slot += 0x40)
   {
-    int state = *((int *) (p + 0x34));
+    int state = *((int *) (slot + 0x34));
     if (state == 1)
     {
-      float val = (*((float *) (p + 0x3C))) + (dt / 4.0f);
+      float val = (*((float *) (slot + 0x3C))) + (dt / 4.0f);
       val = (1.0f < val) ? (1.0f) : (val);
       val = (val > 0.0f) ? (val) : (0.0f);
-      *((float *) (p + 0x3C)) = val;
+      *((float *) (slot + 0x3C)) = val;
     }
     else
       if (state == 2)
     {
-      float val = (*((float *) (p + 0x3C))) + ((-dt) / 4.0f);
+      float val = (*((float *) (slot + 0x3C))) + ((-dt) / 4.0f);
       val = (1.0f < val) ? (1.0f) : (val);
       val = (val > 0.0f) ? (val) : (0.0f);
-      *((float *) (p + 0x3C)) = val;
+      *((float *) (slot + 0x3C)) = val;
       if (((int) (255.0f * (float)(double)val)) < 1)
       {
-        *((int *) (p + 0x34)) = 0;
+        *((int *) (slot + 0x34)) = 0;
       }
     }
   }
