@@ -794,7 +794,7 @@ static inline void helper_801C02F4(void *self, int flag) {
 #pragma scheduling reset
 #pragma opt_peephole reset
 #pragma opt_propagation reset
-void initSceneNodeDefaults(void *arg0) {
+/* Initialize a scene node (phob) to its defaults: reset the object, give it an identity local matrix translated to (0, -500, 0), clear its animation ids, refresh its world transform, and zero its extra float fields. */ void initSceneNodeDefaults(void *node) {
     struct Mat43 {
         float m[4][3];
     };
@@ -802,14 +802,14 @@ void initSceneNodeDefaults(void *arg0) {
     struct Mat43 mat;
     float f = -1000.0f;
 
-    *(int *)((char *)arg0 + 0x1EC) = 0;
-    *(float *)((char *)arg0 + 0x218) = f;
-    if (*(int *)((char *)arg0 + 0x1EC) != 0) {
-        *(int *)((char *)arg0 + 0x1F0) = 0;
+    *(int *)((char *)node + 0x1EC) = 0;
+    *(float *)((char *)node + 0x218) = f;
+    if (*(int *)((char *)node + 0x1EC) != 0) {
+        *(int *)((char *)node + 0x1F0) = 0;
     } else {
-        *(int *)((char *)arg0 + 0x1F0) = -1;
+        *(int *)((char *)node + 0x1F0) = -1;
     }
-    resetObjectFully(arg0);
+    resetObjectFully(node);
 
     mat.m[0][0] = 1.0f;
     mat.m[0][1] = 0.0f;
@@ -824,28 +824,28 @@ void initSceneNodeDefaults(void *arg0) {
     mat.m[3][2] = 0.0f;
     mat.m[3][1] = -500.0f;
 
-    *(int *)((char *)arg0 + 0x1F4) = -1;
-    *(int *)((char *)arg0 + 0x1F8) = 0;
-    *(struct Mat43 *)((char *)arg0 + 0x3C) = mat;
-    ((void (*)(void *))updateNodeTransform)(arg0);
+    *(int *)((char *)node + 0x1F4) = -1;
+    *(int *)((char *)node + 0x1F8) = 0;
+    *(struct Mat43 *)((char *)node + 0x3C) = mat;
+    ((void (*)(void *))updateNodeTransform)(node);
 
     {
         float f0, f1, f2;
         f2 = 0.0f;
         f1 = -1000.0f;
         f0 = 1.0f;
-        *(float *)((char *)arg0 + 0x118) = f2;
-        *(float *)((char *)arg0 + 0x11C) = f2;
-        *(float *)((char *)arg0 + 0x120) = f2;
-        *(float *)((char *)arg0 + 0x124) = f2;
-        *(float *)((char *)arg0 + 0x128) = f2;
-        *(float *)((char *)arg0 + 0x12C) = f2;
-        *(float *)((char *)arg0 + 0x260) = f2;
-        *(float *)((char *)arg0 + 0x264) = f1;
-        *(float *)((char *)arg0 + 0x268) = f2;
-        *(float *)((char *)arg0 + 0x26C) = f2;
-        *(float *)((char *)arg0 + 0x270) = f0;
-        *(float *)((char *)arg0 + 0x274) = f2;
+        *(float *)((char *)node + 0x118) = f2;
+        *(float *)((char *)node + 0x11C) = f2;
+        *(float *)((char *)node + 0x120) = f2;
+        *(float *)((char *)node + 0x124) = f2;
+        *(float *)((char *)node + 0x128) = f2;
+        *(float *)((char *)node + 0x12C) = f2;
+        *(float *)((char *)node + 0x260) = f2;
+        *(float *)((char *)node + 0x264) = f1;
+        *(float *)((char *)node + 0x268) = f2;
+        *(float *)((char *)node + 0x26C) = f2;
+        *(float *)((char *)node + 0x270) = f0;
+        *(float *)((char *)node + 0x274) = f2;
     }
 }
 #pragma pop
