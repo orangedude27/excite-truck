@@ -3156,7 +3156,6 @@ extern "C" const char lbl_8032687C[];
 #pragma small_data off
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC508(void);
 
 #pragma cplusplus reset
 #pragma pop
