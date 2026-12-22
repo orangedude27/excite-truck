@@ -1121,7 +1121,6 @@ extern "C" const char lbl_80324D60[];
 extern "C" char lbl_80559848;
 extern "C" char lbl_805598B8;
 extern "C" char lbl_805598C0;
-extern "C" char lbl_80559848, lbl_805598B8, lbl_805598C0;
 #pragma use_lmw_stmw off
 extern "C" s32 ReadGroupItemInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive13GroupItemInfo(void *self, u32 groupIndex, u32 itemIndex, void *out);
 
