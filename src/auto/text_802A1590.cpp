@@ -811,6 +811,7 @@ extern "C" void emitFixedRotationEffectThunk(void*, void*, void*, f32);
 extern "C" void spawnTrailParticle(void*, void*, void*, f32);
 #pragma push
 #pragma processor 750
+#pragma scheduling 603
 extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
 #pragma use_lmw_stmw off
     unsigned char* p;
@@ -840,12 +841,11 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
         vec[0] = x; vec[1] = y; vec[2] = z;
         MtxMultVecLocal(*(unsigned char**)arg1, vec, vec);
         {
-            unsigned char* base = *(unsigned char**)arg1;
-            vec[0] += *(f32*)(base + 0x24);
-            vec[1] += *(f32*)(base + 0x28);
-            vec[2] += *(f32*)(base + 0x2c);
-            fb = *(f32*)(base + 0x14c);
-            fa = *(f32*)(base + 0x110);
+            vec[0] += *(f32*)(*(unsigned char**)arg1 + 0x24);
+            vec[1] += *(f32*)(*(unsigned char**)arg1 + 0x28);
+            vec[2] += *(f32*)(*(unsigned char**)arg1 + 0x2c);
+            fb = *(f32*)(*(unsigned char**)arg1 + 0x14c);
+            fa = *(f32*)(*(unsigned char**)arg1 + 0x110);
             fa = (fa > fb) ? fa : fb;
             r = (fa - zeroFloatConstant) / lbl_80564768;
             r = (lbl_80564730 < r) ? lbl_80564730 : r;
@@ -853,7 +853,7 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
             f31 = lbl_80564740 + r * lbl_80564738;
 
             if (*(f32*)((char*)arg1 + 8) < lbl_8056476C) {
-                emitFixedRotationEffectThunk((void*)*(s32*)((char*)arg0 + 4), (void*)vec, (void*)(base + 0x34), f31);
+                emitFixedRotationEffectThunk((void*)*(s32*)((char*)arg0 + 4), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
                 if (flag != 0) {
                     emitFixedRotationEffectThunk((void*)*(s32*)((char*)arg0 + 8), (void*)vec, (void*)(*(unsigned char**)arg1 + 0x34), f31);
                 }
