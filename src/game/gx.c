@@ -3493,21 +3493,24 @@ void ZQueryPool_Free(void *effect) { ((unsigned char *)effect)[0xC] = 0; }
 extern float lbl_80564F88, lbl_80564F8C, lbl_80564FB8, lbl_80564FBC, lbl_80564FE8, lbl_80564FEC;
 extern float lbl_80564F88, lbl_80564F8C, lbl_80564FE8, lbl_80564FEC;
 #pragma processor 750
-int updateSunFlareProjection(void *arg0, const float *arg1)
+/* Projects the sun-flare point to screen, queues it for a depth query when it lands inside
+   the 640x448 viewport, and fades the flare's visibility toward 1.0 (0.0 when off screen). */
+int updateSunFlareProjection(void *flare, const float *point)
 {
   extern unsigned char gGxParams[];
-  int x = (int) arg1[0];
-  int y = (int) (448.0f * arg1[1] / 480.0f);
+  extern unsigned char gZQueryPool[];
+  int screenX = (int) point[0];
+  int screenY = (int) (448.0f * point[1] / 480.0f);
   float target;
-  if (*(((unsigned char *) arg0) + 0xD))
+  if (*(((unsigned char *) flare) + 0xD))
   {
-    target = lbl_80564F8C;
+    target = lbl_80564F8C; /* 1.0f */
   }
   else
   {
-    target = lbl_80564F88;
+    target = lbl_80564F88; /* 0.0f */
   }
-  if ((((x >= 0) && (x < 640)) && (y >= 0)) && (448 > y))
+  if ((((screenX >= 0) && (screenX < 640)) && (screenY >= 0)) && (448 > screenY))
   {
     float farZ;
     float z;
@@ -3515,30 +3518,30 @@ int updateSunFlareProjection(void *arg0, const float *arg1)
     float nearZ;
     float a;
     float b;
-    *((int *) arg0) = x;
-    z = -arg1[2];
-    *(((int *) arg0) + 1) = y;
+    *((int *) flare) = screenX;
+    z = -point[2];
+    *(((int *) flare) + 1) = screenY;
     farZ = *((float *) (gGxParams + 8));
     nearZ = *((float *) (gGxParams + 4));
     delta = farZ - nearZ;
     a = (-nearZ) / delta;
     b = (farZ * nearZ) / delta;
-    *(((unsigned int *) arg0) + 2) = (unsigned int) (16777215.0f + (16777215.0f * (((z * a) - ((farZ * nearZ) / delta)) / (-z))));
+    *(((unsigned int *) flare) + 2) = (unsigned int) (16777215.0f + (16777215.0f * (((z * a) - ((farZ * nearZ) / delta)) / (-z))));
     if ((*((int *) (gZQueryPool + 0x700))) < 64)
     {
-      *((void **) ((gZQueryPool + 0x600) + ((*((int *) (gZQueryPool + 0x700))) * 4))) = arg0;
+      *((void **) ((gZQueryPool + 0x600) + ((*((int *) (gZQueryPool + 0x700))) * 4))) = flare;
       ++(*((int *) (gZQueryPool + 0x700)));
     }
   }
   else
   {
-    *(((unsigned char *) arg0) + 0xD) = 0;
+    *(((unsigned char *) flare) + 0xD) = 0;
   }
   {
-    float old = *((float *) (((char *) arg0) + 0x14));
-    float step = *((float *) (((char *) arg0) + 0x10));
+    float old = *((float *) (((char *) flare) + 0x14));
+    float step = *((float *) (((char *) flare) + 0x10));
     float value = (step * (target - old)) + old;
-    *((float *) (((char *) arg0) + 0x14)) = value;
+    *((float *) (((char *) flare) + 0x14)) = value;
     return value >= 0.00784314f;
   }
 }
