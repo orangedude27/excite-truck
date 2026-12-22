@@ -231,7 +231,7 @@ int FileCd_create(void) {
 #pragma pop
 extern int DVDReadAsyncPrio(void *, void *, int, int, int, int);
 extern int DVDGetCommandBlockStatus(void *);
-extern unsigned int lbl_8055D1BC;
+extern unsigned int fileCdMsgFormatStr;
 extern char lbl_8034D180[];
 #define fileCdMsgDvdReadFails lbl_8034D180 /* "filecd: DVDRead fails!" */
 extern int DVDClose(void *);
@@ -337,7 +337,7 @@ extern "C" int FileCd_close(int self, void *file) {
 #pragma pop
 /* FileCd::report (vtable slot 0x20): OSReport the "%s" format string with no argument. */
 void FileCd_reportEmptyFormat(void) {
-    OSReport((const char *)&lbl_8055D1BC);
+    OSReport((const char *)&fileCdMsgFormatStr);
 }
 /* FileDisk::getOwner (vtable slot 0x2C): return the owner pointer (FileDisk.owner at +0x8C) stored on the node when it was opened. */
 /* FileDisk::getOwner (vtable slot 0x2C): returns the owner pointer stored on the node at open time (+0x8C). */ int FileDisk_getOwner(void *node) {
