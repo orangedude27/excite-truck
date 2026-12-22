@@ -2346,8 +2346,6 @@ extern "C" void fn_801636E0(void *arg0) {
         virtual void f3();
         virtual void *f4(s32 *, s32 *);
     };
-    extern float lbl_80561848;
-    extern float lbl_8056184C;
     extern void pushPopup(void *, s32, void (*)(void), s32);
     extern void snapPointToGround(void *);
     extern void zoneLiteOrientationUpdateThunk(f32 *, f32 *, f32, f32);
@@ -2355,31 +2353,33 @@ extern "C" void fn_801636E0(void *arg0) {
     extern s32 RingChallengeMaster_SelectSet(s32, s32, s32);
     s32 i;
     u32 j;
-    s32 firstOffset;
+    char *self;
     char *obj2;
     s32 secondOffset;
+    char *child;
+    s32 firstOffset;
+    s32 *entry;
     float resetValue;
-    char *self;
 
+    resetValue = -1000.0f;
     *(s32 *)((char *)arg0 + 8) = 0;
     self = (char *)arg0;
     i = 0;
     *(u8 *)((char *)arg0 + 0x10) = 0;
     firstOffset = 0;
-    resetValue = lbl_8056184C;
     *(float *)((char *)arg0 + 0xC) = resetValue;
     while (i < *(s32 *)(self + 0x38)) {
         void *obj = *(void **)(self + 4);
-        s32 *entry = (s32 *)(*(char **)(self + 0x34) + firstOffset);
+        entry = (s32 *)(*(char **)(self + 0x34) + firstOffset);
         void *result = ((Dummy *)obj)->f4(&sTitleAttrKey, &sNoAttrDefault);
         pushPopup(result, entry[0], (void (*)())fn_80161438, entry[1]);
         firstOffset += 8;
         i++;
     }
 
-    resetValue = lbl_80561848;
-    i = 0;
+    resetValue = 0.0f;
     *(s32 *)(self + 0x94) = 0;
+    i = 0;
     *(float *)(self + 0x98) = resetValue;
     secondOffset = 0;
     *(u8 *)(self + 0x88) = 0;
@@ -2392,7 +2392,6 @@ extern "C" void fn_801636E0(void *arg0) {
         snapPointToGround(obj2);
         *(float *)(obj2 + 4) += *(float *)(obj2 + 0x38);
         if (*(s32 *)(obj2 + 0x34) != 0) {
-            char *child;
             for (j = 0, child = obj2 + 0xC; j < 2; j++, child += 0xC)
                 snapPointToGround(child);
         }
@@ -2405,7 +2404,7 @@ extern "C" void fn_801636E0(void *arg0) {
         i++;
     }
 
-    resetValue = lbl_80561848;
+    resetValue = 0.0f;
     *(u8 *)(self + 0x56C) = 0;
     *(u8 *)(self + 0x56D) = 0;
     *(float *)(self + 0x574) = resetValue;
