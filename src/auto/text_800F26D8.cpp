@@ -1394,7 +1394,6 @@ extern "C" void* __dt__Q36nw4hbm3snd11SoundPlayerFv(void*, s32);
 extern "C" void resetSoundSubobjectQueue(void*);
 extern "C" void DestroyImpl__Q46nw4hbm3snd6detail8PoolImplFPvUl(void*, void*, u32);
 extern "C" void destroyMmlSeqTrackAllocator(void*, void*, u32);
-extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, s32, const char*, ...) __attribute__((noreturn));
 extern "C" const char lbl_80325ABC[];
 extern "C" const char lbl_80325AE8[];
 extern "C" const char lbl_80325B00[];
