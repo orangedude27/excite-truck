@@ -962,8 +962,4 @@ extern "C" void releaseEBModelNode(s32 unused, void *node, s32 textureId) {
 #pragma pop
 /* Unreferenced empty stub (blr only) at the end of the model-system unit. */ void noopStub801EC19C(void) {
 }
-#pragma cplusplus on
-/* The 24-entry cache of EB subsystem objects, indexed by a model node's type id
-   (word 4); filled by cacheEBValues and torn down by destroyCachedSubsystems. */
-#define gEBCachedValues gEBCachedValues
-#pragma cplusplus reset
+
