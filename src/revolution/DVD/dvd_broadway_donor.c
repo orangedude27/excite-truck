@@ -910,7 +910,7 @@ BOOL DVDLowRequestRetryNumber(DVDLowCallback callback) {
     }
 
     requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    dvdContext = newContext(callback, TRANSACTION_CB);
     readLength = length;
 
     nextCommandBuf(&freeCommandBuf);
