@@ -286,7 +286,6 @@ extern double lbl_805644C0;
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
-#pragma cplusplus on
 void drawFlareQuad(void *arg0, int arg1) {
     struct Vec3 {
         float x;
