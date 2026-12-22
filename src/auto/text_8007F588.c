@@ -2933,7 +2933,7 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
  * base address in a callee-saved register instead of reloading it.
  */
 void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
-    extern char lbl_80316E7C[]; /* "Security Manager: auth_complete status:%d State:%d" */
+    extern char btmSecAuthCompleteStr[]; /* "Security Manager: auth_complete status:%d State:%d" */
     extern char lbl_80316B6C[]; /* "btm_restore_mode: Authen Enable -> %d" */
     extern BOOL btsnd_hcic_write_pin_type_8008543C(u32); /* = btsnd_hcic_write_auth_enable */
     extern u8 btm_sec_execute_procedure(void *);
@@ -2948,7 +2948,7 @@ void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
     UINT32 authen_enable;
 
     if (btm_cb_trace_level >= BTM_TRACE_LEVEL_EVENT) {
-        bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316E7C, status,
+        bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, btmSecAuthCompleteStr, status,
                     dev ? dev->sec_state : 0);
     }
 
