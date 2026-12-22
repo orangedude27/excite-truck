@@ -3037,11 +3037,6 @@ extern "C" void constructStrmLoadCommand(void *arg0);
 
 extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete);
 
-
-#pragma push
-#pragma use_lmw_stmw off
-
-#pragma pop
 s32 nw4hbm::snd::detail::StrmPlayer::Start() {
     /* nw4hbm::snd::StrmPlayer::Start: when prepared (0x4A), start the AxVoice
      * at 0x438; on the first start apply the pending pause request under a
