@@ -12,7 +12,7 @@ extern s32 *findVehicleByFlags(s32, s32);
 extern s32 isBaseDriverId(s32, s32);
 extern s32 getPlayerEntryCount(void);
 extern char kTrailerLabel[8];
-extern char lbl_80558A10[1];
+extern char kEmptyString[1];
 extern f32 lbl_805601F0;
 
 typedef struct ListEntry_80009DC8 {
@@ -201,7 +201,7 @@ u32 getTrackRootObject(void);
         s32 j;
         tmp.kind = 0x54;
         COPY_STR(tmp.name, kTrailerLabel, 0x40);
-        COPY_STR(tmp.label, lbl_80558A10, 0x20);
+        COPY_STR(tmp.label, kEmptyString, 0x20);
         tmp.key = -0x1F;
         tmp.key2 = -0x1F;
         tmp.bits.raw = 0;
