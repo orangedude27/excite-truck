@@ -2220,11 +2220,6 @@ extern void StopAllSound__Q36nw4hbm3snd11SoundPlayerFi(void *player, s32 fadeTim
 extern void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound_800F8880(void *player, void *sound);
 
 
-#pragma push
-#pragma opt_common_subs off
-
-#pragma pop
-
 #pragma use_lmw_stmw off
 #pragma push
 #pragma dont_inline off
