@@ -495,7 +495,7 @@ extern void sdp_config_cfm(u16, u16 *);
 extern void sdp_disconnect_ind(u16, u8);
 extern void sdp_disconnect_cfm(u16, u16);
 extern void sdp_data_ind(u16, void *);
-extern u8 lbl_80317C20[];
+extern u8 l2capRegisterCalledLogStr[];
 extern u8 HID_HostOpenDev(u32);
 extern u8 HID_HostRemoveDev(u32);
 extern u8 HID_HostAddDev(u8 *, u16, u8 *);
@@ -3259,7 +3259,7 @@ extern char lbl_80318C8C[];
 extern u8 lbl_80317F78[];
 extern u8 lbl_80317F98[];
 
-extern u8 lbl_80317C20[];
+extern u8 l2capRegisterCalledLogStr[];
 extern UINT8 L2CA_DataWrite(UINT16 lcid, BT_HDR *p_buf);
 
 

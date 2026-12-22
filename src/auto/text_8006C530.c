@@ -496,7 +496,7 @@ extern void sdp_config_cfm(u16, u16 *);
 extern void sdp_disconnect_ind(u16, u8);
 extern void sdp_disconnect_cfm(u16, u16);
 extern void sdp_data_ind(u16, void *);
-extern u8 lbl_80317C20[];
+extern u8 l2capRegisterCalledLogStr[];
 extern u8 HID_HostOpenDev(u32);
 extern u8 HID_HostRemoveDev(u32);
 extern u8 HID_HostAddDev(u8 *, u16, u8 *);
@@ -18552,7 +18552,7 @@ UINT16 L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *info) {
     extern void *l2cu_find_rcb_by_psm(UINT16);
     extern void *allocateL2capRcb(s16);
     struct Callback10 { u32 f[10]; };
-    u8 *messages = lbl_80317C20;
+    u8 *messages = l2capRegisterCalledLogStr;
     void *entry;
 
     if (l2cbControlBlock[0] >= 3) bteLogMsg1(0x80002, messages, psm);
@@ -18611,7 +18611,7 @@ u16 L2CA_ConnectReq(u16 psm, u8 *p_bd_addr) {
     extern void *l2cu_allocate_lcb(u8 *);
     extern void *l2cu_allocate_ccb(void *, u16);
     extern BOOLEAN l2cu_create_conn(void *);
-    u8 *trace = lbl_80317C20; /* this file's L2CAP trace strings */
+    u8 *trace = l2capRegisterCalledLogStr; /* this file's L2CAP trace strings */
     tL2C_RCB_VIEW *p_rcb;
     tL2C_LCB_VIEW *p_lcb;
     tL2C_CCB_VIEW *p_ccb;
@@ -18680,7 +18680,7 @@ u16 L2CA_ConnectReq(u16 psm, u8 *p_bd_addr) {
 
 BOOLEAN L2CA_ConnectRsp(BD_ADDR addr, UINT8 id, UINT16 lcid, UINT16 result, UINT16 status) {
     /* Handle an upper-layer L2CAP connect response by finding the link/channel and advancing the CCB state machine. */
-    register u8 *logBase = lbl_80317C20;
+    register u8 *logBase = l2capRegisterCalledLogStr;
     void *linkControlBlock;
     void *channelControlBlock;
     struct {
@@ -18819,14 +18819,14 @@ BOOLEAN L2CA_DisconnectRsp(UINT16 cid)
     return TRUE;
 }
 
-extern u8 lbl_80317C20[];
+extern u8 l2capRegisterCalledLogStr[];
 /* Higher layers call this to send data on an open L2CAP channel. The buffer is
  * handed to the channel's state machine, which owns it from here on; the answer
  * says whether the link the channel runs on is now congested. A buffer no
  * channel will take (no CCB for the CID, or bigger than the peer's MTU) is
  * freed here and the call fails. */
 UINT8 L2CA_DataWrite(UINT16 lcid, BT_HDR *p_buf) {
-    u8 *trace = lbl_80317C20; /* this file's L2CAP trace strings */
+    u8 *trace = l2capRegisterCalledLogStr; /* this file's L2CAP trace strings */
     tL2C_CCB_VIEW *p_ccb;
 
     if (l2cb_trace_level >= BT_TRACE_LEVEL_API) /* L2CA_DataWrite() CID: 0x%04x Len: %d */
