@@ -211,6 +211,9 @@ GXBool CPGPLinkCheck()
     return GX_FALSE;
 }
 
+// Point the CPU pipeline at a FIFO (NULL clears it): with interrupts off, copy
+// the descriptor into CPUFifo, program PI regs 3/4/5, and link the CPU and GP
+// FIFOs when CPGPLinkCheck() says they describe the same buffer.
 #if defined(VERSION_R4QK01)
 void GXSetCPUFifo(const GXFifoObj* fifo)
 #else
