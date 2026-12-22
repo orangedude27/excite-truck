@@ -685,6 +685,8 @@ end:
     return ret;
 }
 
+/* Publishes the directory's block and file usage counts written by the
+ * GET_USAGE ioctlv into the caller's outputs. */
 static s32 _FSGetUsageCb(s32 result, FSCommandBlock* block) {
     u8* work;
 
