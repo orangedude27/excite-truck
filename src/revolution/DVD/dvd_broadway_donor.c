@@ -381,11 +381,11 @@ s32 doPrepareCoverRegisterCallback(s32 ret, void* context) {
     s32 rv;
 
     requestInProgress = true;
-    dvdContext = newContext(callback, 1);
-    readLength = length;
+    	dvdContext = newContext(callback, TRANSACTION_CB);
+	readLength = length;
 
-    nextCommandBuf(&freeCommandBuf);
-    diCommand[freeCommandBuf].theCommand = 0x8D;
+	nextCommandBuf(&freeCommandBuf);
+	diCommand[freeCommandBuf].theCommand = 0x8D;
     diCommand[freeCommandBuf].arg[0] = length;
     diCommand[freeCommandBuf].arg[1] = wordOffset;
 
