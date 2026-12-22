@@ -411,7 +411,7 @@ static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
 extern uusb_cb_t gUusbControlBlock;
 #define gUusbControl gUusbControlBlock
 extern char hcisuLogReadIntrDataCBStr[];
-extern char lbl_803BE240[];
+extern char gUusbFiberStack[];
 __declspec(section ".sdata") extern char lbl_80558FF8[];
 __declspec(section ".sdata") extern char lbl_80559000[];
 extern void a2dpSendMediaTaskMsg(void *);

@@ -411,7 +411,7 @@ static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
 extern uusb_cb_t gUusbControlBlock;
 #define gUusbControl gUusbControlBlock
 extern char hcisuLogReadIntrDataCBStr[];
-extern char lbl_803BE240[];
+extern char gUusbFiberStack[];
 __declspec(section ".sdata") extern char lbl_80558FF8[];
 __declspec(section ".sdata") extern char lbl_80559000[];
 extern void a2dpSendMediaTaskMsg(void *);
@@ -4586,7 +4586,7 @@ void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
             if(gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
             copy=l2cap_link_chk_pkt_start(copy);
             if((u32)copy != 0 && (u8)l2cap_link_chk_pkt_end() != 0) {
-                OSSwitchFiberEx((u32)copy,0,0,0,a2dpSendMediaTaskMsg,lbl_803BE240+0x1000);
+                OSSwitchFiberEx((u32)copy,0,0,0,a2dpSendMediaTaskMsg,gUusbFiberStack+0x1000);
             }
             GKI_freebuf(buf);
         }
