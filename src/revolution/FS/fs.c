@@ -139,7 +139,8 @@ static s32 _FSGetAttrCb(s32 result, FSCommandBlock* block);
 static s32 _FSGetUsageCb(s32 result, FSCommandBlock* block);
 
 
-// Opens the /dev/fs device for ISFS operations, allocating its work buffer from the IPC arena on first use.
+// Opens the "/dev/fs" device for ISFS operations, allocating its work buffer
+// out of the IPC arena on first use.
 s32 ISFS_OpenLib(void) {
     static BOOL firstFl = TRUE;
     static void* ipcBufferLo;
