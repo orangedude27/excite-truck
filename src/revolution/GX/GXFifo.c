@@ -72,6 +72,8 @@ static void GXOverflowHandler(__OSInterrupt interrupt, OSContext* context)
     OSSuspendThread(__GXCurrentThread);
 }
 
+// FIFO underflow interrupt: resume the suspended thread, clear both watermark
+// flags and re-enable the underflow interrupt.
 static void GXUnderflowHandler(s16 interrupt, OSContext* context)
 {
     OSResumeThread(__GXCurrentThread);
