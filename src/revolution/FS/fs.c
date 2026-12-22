@@ -192,7 +192,9 @@ end:
     return result;
 }
 
-/* Handles completion of an asynchronous ISFS operation: runs state-specific post-processing on success, clears the async count, invokes the user callback, frees the command block, and returns the IPC result. */
+/* Handles completion of an asynchronous ISFS operation: runs the
+ * state-specific post-processing on success, clears the async count, invokes
+ * the user callback, frees the command block and returns the IPC result. */
 static s32 _isfsFuncCb(s32 result, void* arg) {
     FSCommandBlock* commandBlock = (FSCommandBlock*)arg;
 
