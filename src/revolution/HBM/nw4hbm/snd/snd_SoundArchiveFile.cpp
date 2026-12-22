@@ -256,7 +256,6 @@ bool SoundArchiveFileReader::ReadGroupInfo(u32 id, SoundArchive::GroupInfo* info
 }
 
 bool SoundArchiveFileReader::ReadGroupItemInfo(u32 groupId, u32 itemId, SoundArchive::GroupItemInfo* info) const {
-
     const SoundArchiveFile::GroupInfo* pGroup = impl_GetGroupInfo(groupId);
 
     if (pGroup == NULL) {
