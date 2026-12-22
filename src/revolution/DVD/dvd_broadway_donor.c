@@ -316,10 +316,10 @@ s32 doPrepareCoverRegisterCallback(s32 ret, void* context) {
     }
 
     requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    	dvdContext = newContext(callback, TRANSACTION_CB);
 
-    nextCommandBuf(&freeCommandBuf);
-    diCommand[freeCommandBuf].theCommand = 0x8B;
+	nextCommandBuf(&freeCommandBuf);
+	diCommand[freeCommandBuf].theCommand = 0x8B;
     diCommand[freeCommandBuf].arg[0] = partitionWordOffset;
     ioVec[0].base = (u8*)&diCommand[freeCommandBuf];
     ioVec[0].length = sizeof(diCommand_t);
