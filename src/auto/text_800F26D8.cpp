@@ -2128,10 +2128,6 @@ extern "C" void* LoadFile__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm
 extern "C" void* __ct__Q46nw4hbm3snd6detail13SeqFileReaderFPCv(void*, void*);
 extern "C" void* GetBaseAddress__Q46nw4hbm3snd6detail13SeqFileReaderCFv(void*);
 
-#pragma opt_strength_reduction off
-
-#pragma opt_strength_reduction reset
-
 extern "C" const char lbl_80325670[];
 #pragma push
 #pragma use_lmw_stmw off
