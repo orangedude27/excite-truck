@@ -819,7 +819,6 @@ void stepEBScene(void) {
     }
 }
 
-void fn_801EB634_keep(void);
 /* Squares `scale` and stores it as the first of the two global render scale factors. */
 void setRenderScaleXSquared(f32 scale) {
     gRenderScaleFactors[0] = scale * scale;
