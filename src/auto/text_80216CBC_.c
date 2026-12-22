@@ -10,7 +10,6 @@ extern int lbl_804908B0[];
 extern u32 lbl_8055EF68;
 extern u32 lbl_8055EF6C;
 
-#pragma cplusplus on
 void fn_80216CBC(void)
 {
   int *p;
@@ -18,7 +17,7 @@ void fn_80216CBC(void)
   p = lbl_804908B0;
   p[1] = 0x7B;
   lbl_804908B0[0] = 0;
-  lbl_8055EF68 = 0xFFFF0000 & 0xFFFFu;
+  lbl_8055EF68 = 0xFFFF0000;
   p[2] = 0;
   p[3] = 0;
   p[4] = 0;
