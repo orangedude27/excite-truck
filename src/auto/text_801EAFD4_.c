@@ -480,7 +480,6 @@ next:
 
 }
 
-/* No-op stub. */
 /* Empty no-op stub in the EB scene-context unit; no callers found. */ void noopSceneContextStub2(void) {
 
 }
