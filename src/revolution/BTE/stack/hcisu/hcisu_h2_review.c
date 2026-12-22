@@ -806,18 +806,18 @@ BOOL btsnd_hcic_read_rssi(u32 handle) {
 }
 
 /* ---- HID_DevInit@0x80085F48 ---- */
-extern u8 lbl_803C3AF0[]; // hidd_cb
+extern u8 gHiddControlBlock[]; // hidd_cb
 extern void hidd_proc_repage_timeout(void);
 
 void HID_DevInit(void) {
-    memset(&lbl_803C3AF0[0], 0, 0x144);
+    memset(&gHiddControlBlock[0], 0, 0x144);
 
-    lbl_803C3AF0[0xCA] = 1;
-    *(u16*)&lbl_803C3AF0[0xCC] = 0x40;
-    lbl_803C3AF0[0x106] = 1;
-    *(u16*)&lbl_803C3AF0[0x108] = 0x40;
-    *(void**)&lbl_803C3AF0[0x2C] = &hidd_proc_repage_timeout;
-    lbl_803C3AF0[0x141] = 0;
+    gHiddControlBlock[0xCA] = 1;
+    *(u16*)&gHiddControlBlock[0xCC] = 0x40;
+    gHiddControlBlock[0x106] = 1;
+    *(u16*)&gHiddControlBlock[0x108] = 0x40;
+    *(void**)&gHiddControlBlock[0x2C] = &hidd_proc_repage_timeout;
+    gHiddControlBlock[0x141] = 0;
 }
 
 /* ---- HID_HostRegister@0x80086A10 ---- */

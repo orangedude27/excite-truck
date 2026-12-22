@@ -1,6 +1,6 @@
 extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char lbl_803935C8[];
-extern unsigned char lbl_803C3AF0[];
+extern unsigned char gHiddControlBlock[];
 extern unsigned char gHcisuH2ChunkCfg[];
 extern void WUDiMoveTopStdDevInfoPtr(unsigned char *);
 void l2cu_send_peer_disc_rsp(void *p_lcb, int remote_id, int local_cid, int remote_cid);
@@ -510,7 +510,7 @@ extern void RFCOMM_ParNegReq(void *, s32, s32);
 extern void rfc_release_multiplexer_channel(void *);
 extern void port_release_port(void *);
 extern void rfc_check_mcb_active(void *);
-extern u8 lbl_803C3AF0[];
+extern u8 gHiddControlBlock[];
 extern char lbl_80317700[];
 extern void fn_80086468(void *);
 u8 btm_sec_start_authorization(u8 *p);
@@ -16985,13 +16985,13 @@ void btsnd_hcic_vendor_spec_cmd(void *buffer, u16 opcode, u8 len, u8 *p_data, vo
 extern void hidd_proc_repage_timeout(void);
 void HID_DevInit(void) {
     /* Initialize HID device control block: clear state, set defaults, and install the repage timeout handler. */
-    memset(&lbl_803C3AF0[0], 0, 0x144);
-    lbl_803C3AF0[0xCA] = 1;
-    *(u16*)&lbl_803C3AF0[0xCC] = 0x40;
-    lbl_803C3AF0[0x106] = 1;
-    *(u16*)&lbl_803C3AF0[0x108] = 0x40;
-    *(void**)&lbl_803C3AF0[0x2C] = &hidd_proc_repage_timeout;
-    lbl_803C3AF0[0x141] = 0;
+    memset(&gHiddControlBlock[0], 0, 0x144);
+    gHiddControlBlock[0xCA] = 1;
+    *(u16*)&gHiddControlBlock[0xCC] = 0x40;
+    gHiddControlBlock[0x106] = 1;
+    *(u16*)&gHiddControlBlock[0x108] = 0x40;
+    *(void**)&gHiddControlBlock[0x2C] = &hidd_proc_repage_timeout;
+    gHiddControlBlock[0x141] = 0;
 }
 
 extern char lbl_803176D0[];
@@ -17000,7 +17000,7 @@ extern char lbl_803176E8[];
    request an L2CAP connection on the HID control PSM, and return success or failure. */
 s32 hidd_conn_initiate(void) {
     u16 l2capCid;
-    u8 *devCb = lbl_803C3AF0;
+    u8 *devCb = gHiddControlBlock;
 
     if (devCb[0x141] >= 4) {
         bteLogMsg0(0x1E0003, lbl_803176D0);
@@ -17008,10 +17008,10 @@ s32 hidd_conn_initiate(void) {
     *(u16 *)(devCb + 0x14) = 0;
     *(s16 *)(devCb + 0x16) = 0;
     devCb[0x11] = 1;
-    l2capCid = L2CA_ConnectReq(0x11, lbl_803C3AF0);
+    l2capCid = L2CA_ConnectReq(0x11, gHiddControlBlock);
     *(u16 *)(devCb + 0x14) = l2capCid;
     if (l2capCid == 0) {
-        if (lbl_803C3AF0[0x141] >= 2) {
+        if (gHiddControlBlock[0x141] >= 2) {
             bteLogMsg0(0x1E0001, lbl_803176E8);
         }
         return 0xE;
@@ -17028,11 +17028,11 @@ void hidd_proc_repage_timeout(void)
     u8 *cb;
     void (*callback)(u8, u8, void *);
 
-    if (lbl_803C3AF0[0x141] >= 5) {
+    if (gHiddControlBlock[0x141] >= 5) {
         bteLogMsg0(0x1E0004, lbl_80317700);
     }
 
-    cb = lbl_803C3AF0;
+    cb = gHiddControlBlock;
     cb[9] = (u8)(cb[9] + 1);
     if ((u8)hidd_conn_initiate() != 0) {
         if (cb[9] > 0xF) {
@@ -17056,13 +17056,13 @@ BOOLEAN hidd_pm_set_now(void *arg0) {
     u8 status = 0;
     u8 state_mode;
 
-    if (lbl_803C3AF0[0x6E] == 0) {
-        state_mode = lbl_803C3AF0[0x6A];
+    if (gHiddControlBlock[0x6E] == 0) {
+        state_mode = gHiddControlBlock[0x6A];
         mode = ((u8 *)arg0)[8];
         if (mode == state_mode && mode != 0) {
-            u16 interval = *(u16 *)(lbl_803C3AF0 + 0x6C);
+            u16 interval = *(u16 *)(gHiddControlBlock + 0x6C);
             if (interval >= *(u16 *)((u8 *)arg0 + 2) && interval <= *(u16 *)arg0) {
-                lbl_803C3AF0[0x78] = 0xFF;
+                gHiddControlBlock[0x78] = 0xFF;
                 return TRUE;
             }
         }
@@ -17071,35 +17071,35 @@ BOOLEAN hidd_pm_set_now(void *arg0) {
     switch (mode) {
     case 0:
         if (state_mode == 2) {
-            status = BTM_SetPowerMode(0x80, lbl_803C3AF0, &spC);
-            lbl_803C3AF0[0x6E] = 1;
+            status = BTM_SetPowerMode(0x80, gHiddControlBlock, &spC);
+            gHiddControlBlock[0x6E] = 1;
         } else if (state_mode == 3) {
-            status = BTM_SetPowerMode(0x80, lbl_803C3AF0, (void *)&spC);
-            lbl_803C3AF0[0x6E] = 1;
+            status = BTM_SetPowerMode(0x80, gHiddControlBlock, (void *)&spC);
+            gHiddControlBlock[0x6E] = 1;
         }
         break;
     case 2:
         if (state_mode != 0) {
             hidd_pm_set_now((void *)&spC);
         } else {
-            status = BTM_SetPowerMode(0x80, lbl_803C3AF0, arg0);
-            lbl_803C3AF0[0x6E] = 1;
+            status = BTM_SetPowerMode(0x80, gHiddControlBlock, arg0);
+            gHiddControlBlock[0x6E] = 1;
         }
         break;
     case 3:
         if (state_mode != 0) {
             hidd_pm_set_now((void *)&spC);
         } else {
-            status = BTM_SetPowerMode(0x80, lbl_803C3AF0, arg0);
-            lbl_803C3AF0[0x6E] = 1;
+            status = BTM_SetPowerMode(0x80, gHiddControlBlock, arg0);
+            gHiddControlBlock[0x6E] = 1;
         }
         break;
     }
     if (status <= 1)
         return TRUE;
     status += 0x37;
-    if (*(void **)(lbl_803C3AF0 + 0xC4) != NULL)
-        ((void (*)(u8, u8, void *))*(void **)(lbl_803C3AF0 + 0xC4))(4, lbl_803C3AF0[0x6F], &status);
+    if (*(void **)(gHiddControlBlock + 0xC4) != NULL)
+        ((void (*)(u8, u8, void *))*(void **)(gHiddControlBlock + 0xC4))(4, gHiddControlBlock[0x6F], &status);
     return FALSE;
 }
 #pragma opt_common_subs reset
@@ -17115,41 +17115,41 @@ void hidd_pm_proc_mode_change(s32 arg0, u8 arg1, s32 arg2) {
     hidd_pm_callback callback;
     sp8 = (u8)arg0;
     spA = (u16)arg2;
-    if (lbl_803C3AF0[0x140] == 0) return;
-    lbl_803C3AF0[0x6E] = 0;
+    if (gHiddControlBlock[0x140] == 0) return;
+    gHiddControlBlock[0x6E] = 0;
     if ((u8)arg0 != 0) {
-        callback = *(hidd_pm_callback *)(lbl_803C3AF0 + 0xC4);
-        if (callback != 0) callback(4, lbl_803C3AF0[0x6F], &sp8);
+        callback = *(hidd_pm_callback *)(gHiddControlBlock + 0xC4);
+        if (callback != 0) callback(4, gHiddControlBlock[0x6F], &sp8);
         return;
     }
     arg2cmp = (u16)arg2;
-    lbl_803C3AF0[0x6A] = arg1;
-    *(u16 *)(lbl_803C3AF0 + 0x6C) = (u16)arg2;
-    if (lbl_803C3AF0[0x78] != 0xFF) {
-        if (lbl_803C3AF0[0x78] != arg1 ||
-            (lbl_803C3AF0[0x78] != 0 &&
-             (arg2cmp < *(u16 *)(lbl_803C3AF0 + 0x72) ||
-              arg2cmp > *(u16 *)(lbl_803C3AF0 + 0x70)))) {
-            hidd_pm_set_now(lbl_803C3AF0 + 0x70);
+    gHiddControlBlock[0x6A] = arg1;
+    *(u16 *)(gHiddControlBlock + 0x6C) = (u16)arg2;
+    if (gHiddControlBlock[0x78] != 0xFF) {
+        if (gHiddControlBlock[0x78] != arg1 ||
+            (gHiddControlBlock[0x78] != 0 &&
+             (arg2cmp < *(u16 *)(gHiddControlBlock + 0x72) ||
+              arg2cmp > *(u16 *)(gHiddControlBlock + 0x70)))) {
+            hidd_pm_set_now(gHiddControlBlock + 0x70);
         } else {
-            lbl_803C3AF0[0x78] = 0xFF;
+            gHiddControlBlock[0x78] = 0xFF;
         }
     } else if (arg1 == 0) {
-        memcpy(lbl_803C3AF0 + 0x70, lbl_803C3AF0 + 0x4C, 0xA);
-        hidd_pm_set_now(lbl_803C3AF0 + 0x4C);
-        lbl_803C3AF0[0x6F] = 0;
-        *(void (**)(void *))(lbl_803C3AF0 + 0x44) = fn_80086468;
-        btu_start_timer(lbl_803C3AF0 + 0x34, 0x16, 0x3C);
+        memcpy(gHiddControlBlock + 0x70, gHiddControlBlock + 0x4C, 0xA);
+        hidd_pm_set_now(gHiddControlBlock + 0x4C);
+        gHiddControlBlock[0x6F] = 0;
+        *(void (**)(void *))(gHiddControlBlock + 0x44) = fn_80086468;
+        btu_start_timer(gHiddControlBlock + 0x34, 0x16, 0x3C);
     }
-    callback = *(hidd_pm_callback *)(lbl_803C3AF0 + 0xC4);
+    callback = *(hidd_pm_callback *)(gHiddControlBlock + 0xC4);
     if (callback != 0) callback(3, arg1, &spA);
 }
 
 /* Timer callback: copy the secondary saved power-mode params into the pending slot, apply them, and mark the mode as active. */
 void fn_80086468(void *timer) {
-    memcpy(lbl_803C3AF0 + 0x70, lbl_803C3AF0 + 0x56, 0xA);
-    hidd_pm_set_now(lbl_803C3AF0 + 0x56);
-    lbl_803C3AF0[0x6F] = 1;
+    memcpy(gHiddControlBlock + 0x70, gHiddControlBlock + 0x56, 0xA);
+    hidd_pm_set_now(gHiddControlBlock + 0x56);
+    gHiddControlBlock[0x6F] = 1;
 }
 
 s32 HID_HostGetSDPRecord(void *addr, void *p_db, u32 db_len, void *sdp_cback) {
@@ -17405,7 +17405,7 @@ void hidh_init(void) {
 }
 
 extern u8 hidHostCb[];
-extern u8 lbl_803C3AF0[];
+extern u8 gHiddControlBlock[];
 extern u8 hidh_conn_reg(void);
 extern u8 hidh_conn_initiate();
 /* Registers the application's HID host callback (hh_cb.callback) and registers

@@ -1,6 +1,6 @@
 extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char lbl_803935C8[];
-extern unsigned char lbl_803C3AF0[];
+extern unsigned char gHiddControlBlock[];
 extern unsigned char gHcisuH2ChunkCfg[];
 extern void WUDiMoveTopStdDevInfoPtr(unsigned char *);
 void l2cu_send_peer_disc_rsp(void *p_lcb, int remote_id, int local_cid, int remote_cid);
@@ -509,7 +509,7 @@ extern void RFCOMM_ParNegReq(void *, s32, s32);
 extern void rfc_release_multiplexer_channel(void *);
 extern void port_release_port(void *);
 extern void rfc_check_mcb_active(void *);
-extern u8 lbl_803C3AF0[];
+extern u8 gHiddControlBlock[];
 extern char lbl_80317700[];
 extern void fn_80086468(void *);
 u8 btm_sec_start_authorization(u8 *p);
@@ -3187,7 +3187,7 @@ extern void hidh_init(void);
 
 
 extern u8 hidHostCb[];
-extern u8 lbl_803C3AF0[];
+extern u8 gHiddControlBlock[];
 extern u8 hidh_conn_reg(void);
 extern u8 hidh_conn_initiate();
 extern tHID_STATUS HID_HostRegister(void *dev_cback);
