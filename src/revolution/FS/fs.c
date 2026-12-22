@@ -915,7 +915,8 @@ s32 ISFS_WriteAsync(s32 fd, const void* src, s32 len, FSAsyncCallback callback,
     return IOS_WriteAsync(fd, src, len, _isfsFuncCb, block);
 }
 
-/* Closes an ISFS file descriptor by forwarding straight to IOS_Close. */ s32 ISFS_Close(s32 fd) {
+/* Closes an ISFS file descriptor by forwarding straight to IOS_Close. */
+s32 ISFS_Close(s32 fd) {
     return IOS_Close(fd);
 }
 
