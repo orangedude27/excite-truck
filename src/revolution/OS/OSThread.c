@@ -71,7 +71,7 @@ void __OSThreadInit(void) {
     *thread->stackEnd = OS_THREAD_STACK_MAGIC;
 
     OSSetCurrentThread(thread);
-    OSClearStack(0x00);
+    OSClearStack(0);
 
     // One ready queue per priority level; none has a runnable thread yet.
     RunQueueBits = 0;
