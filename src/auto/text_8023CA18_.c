@@ -87,8 +87,8 @@ void initSoundOptions(void) {
     return 1;
 }
 
-extern s32 lbl_804987A0[];
-extern s32 lbl_802FA090[];
+extern s32 lbl_804987A0[5];
+extern s32 lbl_802FA090[5];
 extern f32 lbl_8056373C;
 extern f32 lbl_80563740;
 extern s32 lbl_8055BB78;
