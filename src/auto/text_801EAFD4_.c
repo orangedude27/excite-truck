@@ -358,8 +358,6 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
 #pragma dont_inline off
 
 extern void applyFieldRelocation(void *, s32);
-/* Byte-swaps the 32-bit field at *field (on-disk big-endian to native) and,
- * when the result is nonzero, adds base to turn the stored offset into a pointer. */
 /* Byte-swap the stored big-endian 32-bit field in place, then add the load base to make it a pointer (skip if zero). */ void applyFieldRelocation(void *field, s32 loadBase) {
     u8 byte0, byte1, byte2, byte3;
     byte0 = ((u8 *)field)[0];
