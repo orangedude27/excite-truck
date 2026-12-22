@@ -3145,7 +3145,6 @@ extern "C" void UpdateLoadingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFQ66nw4
 extern "C" void UpdateBuffer__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
 extern "C" const char lbl_80326B68[];
 extern "C" const char lbl_80326B8C[];
-extern "C" const char lbl_80326768[];
 extern "C" const char lbl_8032687C[];
 #pragma push
 #pragma small_data off
