@@ -728,9 +728,8 @@ extern "C" void frameCachedSubsystems(void) {
     }
 }
 #pragma cplusplus reset
-/* Empty stub. */
-/* Empty no-op stub in the EB water/effects unit; no callers found. */ void noopEBEffectsStub(void) {
-
+/* Empty no-op stub in the EB water/effects unit; no callers found. */
+void noopEBEffectsStub(void) {
 }
 
 /* In multiplayer (racer count > 1), read the player's config value and refresh the water-surface reflection for it. */ void updatePlayerWaterReflection(s32 playerIndex) {
