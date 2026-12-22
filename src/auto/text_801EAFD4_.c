@@ -462,7 +462,6 @@ next:
 
 #pragma cplusplus on
 /* C-callable thunk: invoke the virtual method at vtable slot 0x28 on object, passing (argB, argA). */ extern "C" void invokeSlot28Thunk(void *object, s32 argA, s32 argB) {
-    /* C-callable thunk: invoke the virtual method at vtable slot 0x28 on object, passing (argB, argA). */
     struct Dispatch {
         virtual void v0();
         virtual void v1();
