@@ -1444,7 +1444,7 @@ extern void WUDiMoveBottomSmpDevInfoPtr_8006B98C(void *arg0);
 #pragma use_lmw_stmw reset
 extern char lbl_80319994[];
 extern u16 lbl_80394680[];
-extern u32 lbl_80393628[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY] */
+extern u32 wudDevAddrTable[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY] */
 
 extern u16 lbl_803946A0[];
 
@@ -1488,7 +1488,7 @@ extern u8 gkiTaskIdStub(void);
 extern u32 gkiControlBlock[];
 extern u8 wudCB[0x1000];
 extern u16 lbl_80394680[];
-extern u32 lbl_80393628[];
+extern u32 wudDevAddrTable[];
 
 static UINT8 gki_set_pool_permission_local(UINT8 pool_id, UINT8 permission)
 {

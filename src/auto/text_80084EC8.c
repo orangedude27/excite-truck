@@ -3041,10 +3041,10 @@ void WUDiMoveBottomSmpDevInfoPtr_8006B98C(void *arg0) {
 #pragma use_lmw_stmw reset
 extern char lbl_80319994[];
 extern u16 lbl_80394680[];
-extern u32 lbl_80393628[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY] */
+extern u32 wudDevAddrTable[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY] */
 /* Address of the device currently on a WUD device handle: the SDK's
  * BD_ADDR_PTR _WUDGetDevAddr(UINT8 handle) (include/revolution/WUD/WUD.h).
- * lbl_80393628 holds, per handle, a pointer to the devAddr field of that
+ * wudDevAddrTable holds, per handle, a pointer to the devAddr field of that
  * device's info block; fn_8006CAA8 fills the entry when a device links up and
  * clears it to 0 when it drops, so 0 means "nothing on this handle" as well as
  * "no such handle".  The ROM keeps the argument in a full word: it compares it
@@ -3053,7 +3053,7 @@ BD_ADDR_PTR _WUDGetDevAddr(u32 handle) {
     BD_ADDR_PTR addr;
     s32 enabled = OSDisableInterrupts();
     if (handle < 16 /* WUD_MAX_DEV_ENTRY */) {
-        addr = ((BD_ADDR_PTR *)lbl_80393628)[(u8)handle];
+        addr = ((BD_ADDR_PTR *)wudDevAddrTable)[(u8)handle];
     } else {
         addr = 0;
     }
@@ -3690,7 +3690,7 @@ extern u8 gkiTaskIdStub(void);
 extern u32 gkiControlBlock[];
 extern u8 wudCB[0x1000];
 extern u16 lbl_80394680[];
-extern u32 lbl_80393628[];
+extern u32 wudDevAddrTable[];
 /* GKI queue walk (GKI_getnext): given the current BT_HDR user buffer, return
  * the next queued user buffer, or 0 at the end.  The BUFFER_HDR_T link at buf-8
  * holds the next header's base, so skip its 8-byte size to reach the BT_HDR. */
@@ -29345,7 +29345,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
             if (pInfo == 0) {
                 pInfo = lbl_803935C8;
             }
-            ((u32 *)lbl_80393628)[data[7]] = (u32)(pInfo + 0x40);
+            ((u32 *)wudDevAddrTable)[data[7]] = (u32)(pInfo + 0x40);
             lbl_80394680[data[7]] = 0;
             lbl_803946A0[data[7]] = 0;
             if (pInfo[0x5B] == 3 || pInfo[0x5B] == 1) {
@@ -29371,7 +29371,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
         debugPrint((char *)strings + 0x80);
         base[0x664]--;
         debugPrint((char *)strings + 0x94, data[1], data[0]);
-        ((u32 *)lbl_80393628)[data[1]] = 0;
+        ((u32 *)wudDevAddrTable)[data[1]] = 0;
         lbl_80394680[data[1]] = 0;
         lbl_803946A0[data[1]] = 0;
         if (*(void (**)(u32, s32))(base + 0x670) != 0) {
