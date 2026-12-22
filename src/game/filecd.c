@@ -273,7 +273,7 @@ int FileCd_openWritable(void) {
 // Open "path" from the DVD as a FileDisk node taken from the fdo pool, seed its
 // vtable/owner, strip a leading ".\\" or "\", fetch its info block, then seek to
 // end of file. Invalid nodes are released again; always returns 0.
-/* Open a DVD path as a FileDisk node from the fdo pool: seed vtable/owner, strip a leading dot-slash or backslash prefix, fetch its info block, then seek to end of file; invalid nodes are released again. Always returns 0. */ extern "C" int FileDisk_open(void *owner, char *path) {
+extern "C" int FileDisk_open(void *owner, char *path) {
     char pathBuf[0x100];
     FileDisk *disk;
     char *pathStart;
