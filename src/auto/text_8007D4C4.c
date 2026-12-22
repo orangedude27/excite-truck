@@ -356,7 +356,7 @@ typedef struct {
 
 extern void *WUDiGetNewDevInfo(void);
 extern void rfc_port_sm_execute(void *, u16, void *);
-extern char lbl_80319AB0[];
+extern char rfcNullPortEventStr[];
 extern char btmSetAfhChannelsLogStr[];
 extern char l2capNoBufConnReqStr[];
 typedef struct uusb_cb_t {

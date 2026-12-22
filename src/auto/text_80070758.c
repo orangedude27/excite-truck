@@ -356,7 +356,7 @@ typedef struct {
 
 extern void *WUDiGetNewDevInfo(void);
 extern void rfc_port_sm_execute(void *, u16, void *);
-extern char lbl_80319AB0[];
+extern char rfcNullPortEventStr[];
 extern char btmSetAfhChannelsLogStr[];
 extern char l2capNoBufConnReqStr[];
 typedef struct uusb_cb_t {
@@ -23695,7 +23695,7 @@ void rfc_mx_conf_ind(void *p_mcb, void *p_data) {
 void rfc_port_sm_execute(void *p_port, u16 event, void *p_data) {
     if (p_port == 0) {
         if (lbl_803C4828[0x414] >= 2)
-            bteLogMsg1(0x90001, lbl_80319AB0, event);
+            bteLogMsg1(0x90001, rfcNullPortEventStr, event);
         return;
     }
 
@@ -23845,7 +23845,7 @@ void rfc_port_sm_sabme_wait_ua(void *p_port, u16 event, void *p_data) {
  */
 void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
     extern u8 lbl_803C4828[];
-    extern char lbl_80319AB0[];
+    extern char rfcNullPortEventStr[];
     extern void rfc_port_closed(void *);
     extern void rfc_send_ua();
     extern void bteLogMsg2(u32, void *, u16, u16);
@@ -23853,7 +23853,7 @@ void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
     extern void bteLogMsg1(u32, void *, u16);
     u8 *port = (u8 *)p_port;
     u8 *data = (u8 *)p_data;
-    char *messages = lbl_80319AB0;
+    char *messages = rfcNullPortEventStr;
 
     switch (event) {
     case 15:
@@ -23907,11 +23907,11 @@ void rfc_port_sm_term_wait_sec_check(void *p_port, u16 event, void *p_data) {
 
 /* RFCOMM port state machine: originator waits for security check result. */
 void rfc_port_sm_orig_wait_sec_check(void *port, u16 event, void *data) {
-    extern char lbl_80319AB0[];
+    extern char rfcNullPortEventStr[];
     extern void rfc_send_sabme();
     extern void rfc_port_closed(void *);
     u8 *portBytes = port;
-    char *messages = lbl_80319AB0;
+    char *messages = rfcNullPortEventStr;
     switch (event) {
     case 15:
         if (*(u8 *)data != 0) {
