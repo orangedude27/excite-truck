@@ -268,7 +268,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
     extern "C" void fn_800E2F84(void *);
     #pragma push
     #pragma small_data off
-    extern u8 lbl_80412CC8[];
+    extern u8 titleSceneStorage[];
     extern u8 lbl_80412CB8[];
     extern "C" s32 OSJoinThread(void *, s32);
     extern "C" const char lbl_80326450[];
@@ -2593,21 +2593,21 @@ extern "C" void* GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(void) {
         goto skip_init;
     }
 
-    object = (void *)&lbl_80412CC8[0x2388];
-    *(volatile u32 *)&lbl_80412CC8[0x2388] = 0;
-    *(volatile u32 *)&lbl_80412CC8[0x238c] = 0;
-    *(u32 *)&lbl_80412CC8[0x2378] = 0;
-    *(u32 *)&lbl_80412CC8[0x237c] = 0;
-    *(u32 *)&lbl_80412CC8[0x2384] = 0;
-    *(void **)&lbl_80412CC8[0x2388] = object;
-    *(void **)&lbl_80412CC8[0x238c] = object;
-    *(u8 *)&lbl_80412CC8[0x2394] = 0;
-    __register_global_object((void *)lbl_80412CC8, (void *)&__dt__10TitleSceneFv,
+    object = (void *)&titleSceneStorage[0x2388];
+    *(volatile u32 *)&titleSceneStorage[0x2388] = 0;
+    *(volatile u32 *)&titleSceneStorage[0x238c] = 0;
+    *(u32 *)&titleSceneStorage[0x2378] = 0;
+    *(u32 *)&titleSceneStorage[0x237c] = 0;
+    *(u32 *)&titleSceneStorage[0x2384] = 0;
+    *(void **)&titleSceneStorage[0x2388] = object;
+    *(void **)&titleSceneStorage[0x238c] = object;
+    *(u8 *)&titleSceneStorage[0x2394] = 0;
+    __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
                              (void *)&lbl_80412CB8, object);
     lbl_8055DE68 = 1;
 
 skip_init:
-    return (void *)lbl_80412CC8;
+    return (void *)titleSceneStorage;
 }
 #pragma pop
 // TitleScene destructor: destroys embedded nw4hbm::ut::detail::LinkListImpl at +0x2384,
@@ -2626,7 +2626,7 @@ extern "C" void* __dt__10TitleSceneFv(void* this_, s32 flag) {
 
 #pragma optimization_level 2
 extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 priority) {
-    /* SoundThread::Create: start the singleton SoundThread (lbl_80412CC8) at the
+    /* SoundThread::Create: start the singleton SoundThread (titleSceneStorage) at the
      * requested priority, lazily constructing it and registering its destructor on
      * first use; returns nonzero on success. */
     s32 created;
@@ -2643,20 +2643,20 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 
     OSInitMutex(self + 0x2320);
     if ((s8)lbl_8055DE68 == 0) {
         void *listNode;
-        listNode = (void *)&lbl_80412CC8[0x2388];
-        *(volatile u32 *)&lbl_80412CC8[0x2388] = 0;
-        *(volatile u32 *)&lbl_80412CC8[0x238c] = 0;
-        *(u32 *)&lbl_80412CC8[0x2378] = 0;
-        *(u32 *)&lbl_80412CC8[0x237c] = 0;
-        *(u32 *)&lbl_80412CC8[0x2384] = 0;
-        *(void **)&lbl_80412CC8[0x2388] = listNode;
-        *(void **)&lbl_80412CC8[0x238c] = listNode;
-        *(u8 *)&lbl_80412CC8[0x2394] = 0;
-        __register_global_object((void *)lbl_80412CC8, (void *)&__dt__10TitleSceneFv,
+        listNode = (void *)&titleSceneStorage[0x2388];
+        *(volatile u32 *)&titleSceneStorage[0x2388] = 0;
+        *(volatile u32 *)&titleSceneStorage[0x238c] = 0;
+        *(u32 *)&titleSceneStorage[0x2378] = 0;
+        *(u32 *)&titleSceneStorage[0x237c] = 0;
+        *(u32 *)&titleSceneStorage[0x2384] = 0;
+        *(void **)&titleSceneStorage[0x2388] = listNode;
+        *(void **)&titleSceneStorage[0x238c] = listNode;
+        *(u8 *)&titleSceneStorage[0x2394] = 0;
+        __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
                                  (void *)&lbl_80412CB8, listNode);
         lbl_8055DE68 = 1;
     }
-    created = OSCreateThread(threadObj, (void *)soundThreadRun, (void *)lbl_80412CC8,
+    created = OSCreateThread(threadObj, (void *)soundThreadRun, (void *)titleSceneStorage,
                             self + 0x2318, 0x2000, priority, 0);
     if (created != 0) {
         OSResumeThread(threadObj);
@@ -2674,21 +2674,21 @@ s32 nw4hbm::snd::detail::SoundThread::Shutdown() {
         return 0;
 
     if ((s8)lbl_8055DE68 == 0) {
-        listNode = (void *)&lbl_80412CC8[0x2388];
-        *(volatile u32 *)&lbl_80412CC8[0x2388] = 0;
-        *(volatile u32 *)&lbl_80412CC8[0x238c] = 0;
-        *(u32 *)&lbl_80412CC8[0x2378] = 0;
-        *(u32 *)&lbl_80412CC8[0x237c] = 0;
-        *(u32 *)&lbl_80412CC8[0x2384] = 0;
-        *(void **)&lbl_80412CC8[0x2388] = listNode;
-        *(void **)&lbl_80412CC8[0x238c] = listNode;
-        *(u8 *)&lbl_80412CC8[0x2394] = 0;
-        __register_global_object((void *)lbl_80412CC8, (void *)&__dt__10TitleSceneFv,
+        listNode = (void *)&titleSceneStorage[0x2388];
+        *(volatile u32 *)&titleSceneStorage[0x2388] = 0;
+        *(volatile u32 *)&titleSceneStorage[0x238c] = 0;
+        *(u32 *)&titleSceneStorage[0x2378] = 0;
+        *(u32 *)&titleSceneStorage[0x237c] = 0;
+        *(u32 *)&titleSceneStorage[0x2384] = 0;
+        *(void **)&titleSceneStorage[0x2388] = listNode;
+        *(void **)&titleSceneStorage[0x238c] = listNode;
+        *(u8 *)&titleSceneStorage[0x2394] = 0;
+        __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
                                  (void *)&lbl_80412CB8, listNode);
         lbl_8055DE68 = 1;
     }
 
-    if (OSSendMessage((u8 *)lbl_80412CC8 + 0x2338, (void *)2, 0) == 0)
+    if (OSSendMessage((u8 *)titleSceneStorage + 0x2338, (void *)2, 0) == 0)
         return 0;
     if (OSJoinThread((void *)threadObj, 0) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326450, 0x70, lbl_80326488);
@@ -2712,7 +2712,7 @@ extern "C" const char lbl_80326488[];
      * destructor for exit.  It then posts message 1 to the thread's message
      * queue (+0x2338), waking fn_800FA7E0's update loop, and refills the
      * streaming buffers of every WavePlayer and StrmPlayer. */
-#define soundThread         lbl_80412CC8        /* the one SoundThread object */
+#define soundThread         titleSceneStorage        /* the one SoundThread object */
 #define soundThreadDtor     __dt__10TitleSceneFv /* its destructor */
 #define soundThreadDtorLink lbl_80412CB8        /* its __register_global_object link */
 #define soundThreadBuilt    lbl_8055DE68        /* construction guard */
