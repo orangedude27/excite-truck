@@ -2898,86 +2898,93 @@ extern "C" void AXSetVoiceSampleAddress(void *, void *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void setChannelVoiceAddress(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
+/* Latch the 16-byte AX sample address block of one channel's voices: the loop
+ * flag, the sample format, the loop start/end and the playhead, converted from
+ * the wave's data address and loop range into AX address units for its sample
+ * format (an ADPCM frame is 14 samples behind a 2-word header, PCM8 counts
+ * bytes, PCM16 halfwords).  A wave that does not loop starts at the AxManager's
+ * silent zero buffer instead of its loop start.  channelIndex must be below
+ * CHANNEL_MAX. */
+extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFlag, int format, int dataAddress, int loopStart, int loopEnd) {
     const char *f = lbl_803221A8;
-    char *self = (char *)arg0;
-    unsigned int end;
-    unsigned int cur;
-    unsigned int start;
-    unsigned int off;
-    unsigned int off2;
+    char *self = (char *)voice;
+    unsigned int endPos;
+    unsigned int currentPos;
+    unsigned int startPos;
+    unsigned int dataPos;
+    unsigned int dataPos2;
     struct {
-        short flag;
-        short unk;
-        unsigned short startHi, startLo;
-        unsigned short endHi, endLo;
-        unsigned short curHi, curLo;
+        short flag;                       /* 0x00 loop flag */
+        short format;                     /* 0x02 AX sample format */
+        unsigned short startHi, startLo;  /* 0x04 loop start address */
+        unsigned short endHi, endLo;      /* 0x08 loop end address */
+        unsigned short curHi, curLo;      /* 0x0C playhead */
     } rec;
     char *entry;
     int i;
-    if (arg1 >= 2) {
+    if (channelIndex >= 2) {
         Panic__Q26nw4hbm2dbFPCciPCce(f, 0x396, f + 0x258);
     }
-    if (arg2 != 0) {
+    if (loopFlag != 0) {
         int fmt = *(int *)(self + 0x118);
-        off = arg4;
-        if (off) off += 0x80000000;
-        start = 0;
+        dataPos = dataAddress;
+        if (dataPos) dataPos += 0x80000000;
+        startPos = 0;
         switch (fmt) {
-        case 0: start = ((unsigned int)arg5 % 14) + (off * 2) + (((unsigned int)arg5 / 14) * 16) + 2; break;
-        case 25: start = off + arg5; break;
-        case 10: start = (off >> 1) + arg5; break;
+        case 0: startPos = ((unsigned int)loopStart % 14) + (dataPos * 2) + (((unsigned int)loopStart / 14) * 16) + 2; break;
+        case 25: startPos = dataPos + loopStart; break;
+        case 10: startPos = (dataPos >> 1) + loopStart; break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     } else {
-        unsigned int addr = (unsigned int)GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(Instance__15EmissionManagerFv());
+        unsigned int zeroBuffer = (unsigned int)GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(Instance__15EmissionManagerFv());
         int fmt = *(int *)(self + 0x118);
-        if (addr) addr += 0x80000000;
-        start = 0;
+        if (zeroBuffer) zeroBuffer += 0x80000000;
+        startPos = 0;
         switch (fmt) {
-        case 0: start = addr * 2 + 2; break;
-        case 25: start = addr; break;
-        case 10: start = addr >> 1; break;
+        case 0: startPos = zeroBuffer * 2 + 2; break;
+        case 25: startPos = zeroBuffer; break;
+        case 10: startPos = zeroBuffer >> 1; break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     }
     {
         int fmt = *(int *)(self + 0x118);
-        off = arg4;
-        if (off) off += 0x80000000;
-        cur = 0;
+        dataPos = dataAddress;
+        if (dataPos) dataPos += 0x80000000;
+        currentPos = 0;
         switch (fmt) {
-        case 0: cur = off * 2 + 2; break;
-        case 25: cur = off; break;
-        case 10: cur = off >> 1; break;
+        case 0: currentPos = dataPos * 2 + 2; break;
+        case 25: currentPos = dataPos; break;
+        case 10: currentPos = dataPos >> 1; break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     }
     {
         int fmt = *(int *)(self + 0x118);
-        off2 = arg4;
-        if (off2) off2 += 0x80000000;
-        end = 0;
+        dataPos2 = dataAddress;
+        if (dataPos2) dataPos2 += 0x80000000;
+        endPos = 0;
         switch (fmt) {
         case 0: {
-            unsigned int x = arg6 - 1;
-            end = (x % 14) + (off2 * 2) + ((x / 14) * 16) + 2;
+            unsigned int last = loopEnd - 1;
+            endPos = (last % 14) + (dataPos2 * 2) + ((last / 14) * 16) + 2;
             break;
         }
-        case 25: end = off2 + arg6 - 1; break;
-        case 10: end = arg6 + (off2 >> 1) - 1; break;
+        case 25: endPos = dataPos2 + loopEnd - 1; break;
+        case 10: endPos = loopEnd + (dataPos2 >> 1) - 1; break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     }
-    rec.flag = arg2;
-    rec.unk = arg3;
-    rec.startHi = start >> 16;
-    rec.startLo = start;
-    rec.endHi = end >> 16;
-    rec.endLo = end;
-    rec.curHi = cur >> 16;
-    rec.curLo = cur;
-    entry = self + arg1 * 0x10;
+    rec.flag = loopFlag;
+    rec.format = format;
+    rec.startHi = startPos >> 16;
+    rec.startLo = startPos;
+    rec.endHi = endPos >> 16;
+    rec.endLo = endPos;
+    rec.curHi = currentPos >> 16;
+    rec.curLo = currentPos;
+    entry = self + channelIndex * 0x10;
     for (i = 0; i < *(int *)(self + 0x108); entry += 4, i++) {
         AXSetVoiceSampleAddress(*(void **)(entry + 0xC), &rec);
     }
