@@ -695,7 +695,7 @@ extern u8 gWudFoundRssi;
 extern u8 gWudFoundCount;
 extern void btaDmSearchCallback(s32, void *);
 extern s32 wudSyncBtDeviceInfo(void);
-extern s32 fn_800692D0(void);
+extern s32 wudHandlePairingDone(void);
 extern void wudRegisterDevice(void);
 extern int wudRemoveDevice(void *);
 extern void *WUDiGetDevInfo(u8 *);
@@ -1468,7 +1468,7 @@ s32 wudSyncBtDeviceInfo(void) {
     }
     return 0x16;
 }
-s32 fn_800692D0(void) {
+s32 wudHandlePairingDone(void) {
     u8 *record;
     u8 *offset;
     u8 *base = wudCB;
@@ -1783,7 +1783,7 @@ void wudSyncDeviceFiber(void) {
         return;
     }
     case 0xE:
-        state->b[0xC] = fn_800692D0();
+        state->b[0xC] = wudHandlePairingDone();
         return;
     case 3: {
         BOOL interrupts;
