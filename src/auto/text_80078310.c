@@ -48,45 +48,6 @@ extern int btsnd_hcic_reject_esco_conn(void *, u8 *, u8);
 #include <revolution/OS.h>
 #include "revolution/BTE/stack/include/hiddefs.h"
 extern void BTA_DmSetVisibility(unsigned char, unsigned char);
-typedef struct {
-    u8 _p0[0x110];
-    u32 earlyMode;
-    f32 preDelayTimeMax;
-    f32 preDelayTime;
-    u32 fusedMode;
-    f32 fusedTime;
-    f32 coloration;
-    f32 damping;
-    f32 crosstalk;
-    f32 earlyGain;
-    f32 fusedGain;
-    void *busIn;
-    void *busOut;
-    f32 outGain;
-    f32 sendGain;
-} AutoReverbExp;
-typedef struct {
-    AutoReverbExp exp;
-    f32 coloration;
-    f32 mix;
-    f32 time;
-    f32 damping;
-    f32 preDelay;
-    f32 crosstalk;
-} AutoReverbHi;
-
-
-/* Forward declare tL2C_CONN_INFO for l2c_csm_w4_l2ca_connect_rsp */
-typedef struct {
-    u8 bd_addr[6];
-    u8 status;
-    u16 psm;
-    u16 l2cap_result;
-    u16 l2cap_status;
-    u16 remote_cid;
-} tL2C_CONN_INFO;
-typedef struct { UINT8 tod; UINT8 app_id; } BtaHhSptTodLocal;
-typedef struct { UINT8 max_devt_spt; UINT8 _pad[3]; BtaHhSptTodLocal *p_devt_list; } BtaHhCfgLocal;
 extern u8 gkiTaskIdStub(void);
   extern char gkiErrStrBufSizeTooBig[];
   extern char l2capLogW4L2caConRspEvtStr[];
