@@ -275,9 +275,9 @@ s32 doPrepareCoverRegisterCallback(s32 ret, void* context) {
     s32 rv;
 
     requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    	dvdContext = newContext(callback, TRANSACTION_CB);
 
-    if (diskID == 0) {
+	if (diskID == 0) {
         OSReport("@@@@@@ WARNING - Calling DVDLowReadDiskId with NULL ptr\n");
     }
 
