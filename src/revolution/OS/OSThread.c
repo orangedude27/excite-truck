@@ -165,14 +165,14 @@ s32 OSDisableScheduler(void) {
  * OSDisableScheduler call).  The decrement is made atomic by briefly disabling
  * interrupts; the returned value is the previous count. */
 s32 OSEnableScheduler(void) {
-    s32 oldCount;
-    BOOL intEnabled = OSDisableInterrupts();
+    s32 prevCount;
+    BOOL enabled = OSDisableInterrupts();
 
-    oldCount = Reschedule--;
+    prevCount = Reschedule--;
 
-    OSRestoreInterrupts(intEnabled);
+    OSRestoreInterrupts(enabled);
 
-    return oldCount;
+    return prevCount;
 }
 
 void OSClearStack(u8 val) {
