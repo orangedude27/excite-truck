@@ -390,12 +390,7 @@ typedef struct GPFifoCopy {
 #pragma dont_inline reset
 
 
-extern unsigned int lbl_8055D954;
-extern unsigned short *__cpReg;
-extern unsigned int lbl_8055D950;
-extern unsigned char lbl_8055D948;
-extern void GXGetVtxDesc(void);
-extern void __GXSaveFifo(void);
+
 
 // The texture filter and anisotropy codes of GXTypes.h; this unit carries no
 // Revolution headers, so the two the texture-object setters take are spelled out.
