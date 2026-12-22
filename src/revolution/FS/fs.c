@@ -935,5 +935,5 @@ s32 ISFS_CloseAsync(s32 fd, FSAsyncCallback callback, void* callbackArg) {
     return IOS_CloseAsync(fd, _isfsFuncCb, block);
 }
 
-// ISFS_ShutdownAsync does not exist in this SDK build.
-// The shutdown FS ioctl (r4=7) is issued from within ISFS_DeleteAsync instead.
+// ISFS_ShutdownAsync is declared in the SDK header, but this build of the FS
+// library does not implement it (FS_IOCTL_SHUTDOWN_FS is never issued).
