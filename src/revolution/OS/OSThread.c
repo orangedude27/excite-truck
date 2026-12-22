@@ -689,7 +689,6 @@ void OSCancelThread(OSThread* thread) {
         // Already EXITED or MORIBUND; leave it alone.
         OSRestoreInterrupts(enabled);
         return;
-        break;
     }
 
     OSClearContext(&thread->context);
