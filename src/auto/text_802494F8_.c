@@ -656,7 +656,7 @@ static inline s32 find_table_index(void *table, void *record) {
     s32 i;
     s32 count = *(s32 *)((char *)table + 4);
     for (i = 0; i < count; i++) {
-        if (*(s32 *)(*(char **)table + i * 0x18) == *(s32 *)record)
+        if (*(s32 *)record == *(s32 *)(*(char **)table + i * 0x18))
             return i;
     }
     return -1;
