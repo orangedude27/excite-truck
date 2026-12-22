@@ -365,8 +365,9 @@ void applyWordRelocation(void *word, s32 loadBase) {
 }
 #pragma dont_inline off
 
-extern void applyFieldRelocation(void *, s32);
-/* Byte-swap the stored big-endian 32-bit field in place, then add the load base to make it a pointer (skip if zero). */ void applyFieldRelocation(void *field, s32 loadBase) {
+/* Byte-swap the stored big-endian 32-bit field in place, then add the load base
+   to make it a pointer (skip if zero). */
+void applyFieldRelocation(void *field, s32 loadBase) {
     u8 byte0, byte1, byte2, byte3;
     byte0 = ((u8 *)field)[0];
     byte3 = ((u8 *)field)[3];
