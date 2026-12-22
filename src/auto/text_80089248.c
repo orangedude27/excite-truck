@@ -122,7 +122,7 @@ extern void bta_hh_add_device_to_list(void *, s8, s16, void *, s32, s32);
 extern char btmPairingDoneStr[];
 extern char l2capNoBufEchoReqStr[];
 extern char gkiErrStrBufSizeZero[];
-extern u32 lbl_803946C0[];
+extern u32 gkiControlBlock[];
 extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
 extern char btmSecEncryptChangeLogStr[];
@@ -1484,14 +1484,14 @@ extern void *GKI_dequeue(BUFFER_Q *p_q);
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
 extern u8 gkiTaskIdStub(void);
-extern u32 lbl_803946C0[];
+extern u32 gkiControlBlock[];
 extern u8 wudCB[0x1000];
 extern u16 lbl_80394680[];
 extern u32 lbl_80393628[];
 
 static UINT8 gki_set_pool_permission_local(UINT8 pool_id, UINT8 permission)
 {
-    tGKI_COM_CB *p_cb = &((tGKI_CB *)lbl_803946C0)->com;
+    tGKI_COM_CB *p_cb = &((tGKI_CB *)gkiControlBlock)->com;
 
     if (pool_id < GKI_NUM_TOTAL_BUF_POOLS) {
         if (permission == GKI_RESTRICTED_POOL)
@@ -1508,7 +1508,7 @@ static void gki_add_to_pool_list(UINT8 pool_id)
 {
     INT32 i;
     INT32 j;
-    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)lbl_803946C0 + 0x54);
+    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)gkiControlBlock + 0x54);
 
     for (i = 0; i < p_cb->curr_total_no_of_pools; i++) {
         if (p_cb->freeq[pool_id].size <= p_cb->freeq[p_cb->pool_list[i]].size)
@@ -1524,7 +1524,7 @@ static void gki_add_to_pool_list(UINT8 pool_id)
 static void gki_remove_pool_from_list_local(UINT8 pool_id)
 {
     UINT8 i;
-    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)lbl_803946C0 + 0x54);
+    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)gkiControlBlock + 0x54);
 
     for (i = 0; i < p_cb->curr_total_no_of_pools; i++) {
         if (pool_id == p_cb->pool_list[i])
@@ -1545,7 +1545,7 @@ extern void gkiExceptionHandler();
 extern void gkiPoolFree();
 extern char lbl_80314240[];
 static void gki_remove_pool_from_list_del(UINT8 pool_id) {
-    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)lbl_803946C0 + 0x54);
+    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)gkiControlBlock + 0x54);
     UINT8 i;
     for (i = 0; i < p_cb->curr_total_no_of_pools; i++) {
         if (pool_id == p_cb->pool_list[i])

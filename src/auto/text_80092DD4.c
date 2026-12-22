@@ -122,7 +122,7 @@ extern void bta_hh_add_device_to_list(void *, s8, s16, void *, s32, s32);
 extern char btmPairingDoneStr[];
 extern char l2capNoBufEchoReqStr[];
 extern char gkiErrStrBufSizeZero[];
-extern u32 lbl_803946C0[];
+extern u32 gkiControlBlock[];
 extern u8 *pBtaHhCfg;
 extern void gkiExceptionHandler();
 extern char btmSecEncryptChangeLogStr[];
@@ -3231,7 +3231,7 @@ void *GKI_getbuf(UINT16 size) {
     UINT8 poolIndex;
     FREE_QUEUE_T *freeQueue;
     BUFFER_HDR_T *bufferHdr;
-    tGKI_COM_CB *comCb = (tGKI_COM_CB *)((UINT8 *)lbl_803946C0 + 0x54);
+    tGKI_COM_CB *comCb = (tGKI_COM_CB *)((UINT8 *)gkiControlBlock + 0x54);
 
     if (size == 0) {
         ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_BUF_SIZE_ZERO, gkiErrStrBufSizeZero);
@@ -3276,13 +3276,13 @@ void *GKI_getbuf(UINT16 size) {
 
 /* Allocate a buffer from a GKI pool free queue, or fall back to GKI_getbuf(pool size). */
 void *GKI_getpoolbuf(UINT8 pool_id) {
-    extern u32 lbl_803946C0[];
+    extern u32 gkiControlBlock[];
     extern void GKIDisable(void);
     extern void GKI_enableRVL(void);
     extern u8 gkiTaskIdStub(void);
     FREE_QUEUE_T *queue;
     BUFFER_HDR_T *hdr;
-    tGKI_COM_CB *com = (tGKI_COM_CB *)((UINT8 *)lbl_803946C0 + 0x54);
+    tGKI_COM_CB *com = (tGKI_COM_CB *)((UINT8 *)gkiControlBlock + 0x54);
 
     if (pool_id >= GKI_NUM_TOTAL_BUF_POOLS)
         return NULL;
@@ -3509,7 +3509,7 @@ void *GKI_read_mbox(UINT8 mbox) {
 
 void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
     /* Enqueue a buffer at the tail of a GKI queue after validating its header/magic and link status. */
-    extern u32 lbl_803946C0[];
+    extern u32 gkiControlBlock[];
     extern char lbl_803141C0[];
     extern char lbl_803141DC[];
     extern void gkiExceptionHandler(void);
@@ -3525,7 +3525,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
     } else {
         pool_id = p_hdr->q_id;
         if (pool_id < 9)
-            size = *(u16 *)((u8 *)lbl_803946C0 + 0x289E8 + (pool_id << 4));
+            size = *(u16 *)((u8 *)gkiControlBlock + 0x289E8 + (pool_id << 4));
         else
             size = 0;
     }
@@ -3561,7 +3561,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
 }
 
 void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
-    extern u32 lbl_803946C0[];
+    extern u32 gkiControlBlock[];
     extern char lbl_803141C0[];
     extern char lbl_803141FC[];
     extern void gkiExceptionHandler(void);
@@ -3578,7 +3578,7 @@ void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
     } else {
         pool_id = p_hdr->q_id;
         if (pool_id < 9)
-            size = *(u16 *)((u8 *)lbl_803946C0 + 0x289E8 + (pool_id << 4));
+            size = *(u16 *)((u8 *)gkiControlBlock + 0x289E8 + (pool_id << 4));
         else
             size = 0;
     }
@@ -3687,7 +3687,7 @@ s32 GetFirstGkiBuffer(s32 *queue) {
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
 extern u8 gkiTaskIdStub(void);
-extern u32 lbl_803946C0[];
+extern u32 gkiControlBlock[];
 extern u8 wudCB[0x1000];
 extern u16 lbl_80394680[];
 extern u32 lbl_80393628[];
@@ -3715,7 +3715,7 @@ u8 btuHcifBufferQueueEmpty(void *arg0) {
 
 static UINT8 gki_set_pool_permission_local(UINT8 pool_id, UINT8 permission)
 {
-    tGKI_COM_CB *p_cb = &((tGKI_CB *)lbl_803946C0)->com;
+    tGKI_COM_CB *p_cb = &((tGKI_CB *)gkiControlBlock)->com;
 
     if (pool_id < GKI_NUM_TOTAL_BUF_POOLS) {
         if (permission == GKI_RESTRICTED_POOL)
@@ -3732,7 +3732,7 @@ static void gki_add_to_pool_list(UINT8 pool_id)
 {
     INT32 i;
     INT32 j;
-    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)lbl_803946C0 + 0x54);
+    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)gkiControlBlock + 0x54);
 
     for (i = 0; i < p_cb->curr_total_no_of_pools; i++) {
         if (p_cb->freeq[pool_id].size <= p_cb->freeq[p_cb->pool_list[i]].size)
@@ -3748,7 +3748,7 @@ static void gki_add_to_pool_list(UINT8 pool_id)
 static void gki_remove_pool_from_list_local(UINT8 pool_id)
 {
     UINT8 i;
-    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)lbl_803946C0 + 0x54);
+    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)gkiControlBlock + 0x54);
 
     for (i = 0; i < p_cb->curr_total_no_of_pools; i++) {
         if (pool_id == p_cb->pool_list[i])
@@ -3770,7 +3770,7 @@ UINT8 GKI_create_pool(UINT16 size, UINT16 count, UINT8 permission, void *p_mem_p
     UINT8 xx;
     UINT32 mem_needed;
     INT32 tempsize = size;
-    tGKI_COM_CB *p_cb = &((tGKI_CB *)lbl_803946C0)->com;
+    tGKI_COM_CB *p_cb = &((tGKI_CB *)gkiControlBlock)->com;
 
     if (size > MAX_USER_BUF_SIZE)
         return GKI_INVALID_POOL;
@@ -3814,7 +3814,7 @@ extern void gkiExceptionHandler();
 extern void gkiPoolFree();
 extern char lbl_80314240[];
 static void gki_remove_pool_from_list_del(UINT8 pool_id) {
-    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)lbl_803946C0 + 0x54);
+    tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)gkiControlBlock + 0x54);
     UINT8 i;
     for (i = 0; i < p_cb->curr_total_no_of_pools; i++) {
         if (pool_id == p_cb->pool_list[i])
@@ -3830,7 +3830,7 @@ static void gki_remove_pool_from_list_del(UINT8 pool_id) {
 /* Delete a GKI buffer pool, clearing its free queue and control-block entries; report an error if the queue is still in use. */
 void GKI_delete_pool(UINT8 pool_id) {
     FREE_QUEUE_T *free_queue;
-    tGKI_COM_CB *p_cb = &((tGKI_CB *)lbl_803946C0)->com;
+    tGKI_COM_CB *p_cb = &((tGKI_CB *)gkiControlBlock)->com;
 
     if (pool_id >= 9 || p_cb->pool_start[pool_id] == NULL)
         return;
@@ -3859,9 +3859,9 @@ unlock:
 }
 #pragma pop
 /* Initialize GKI timer state by clearing the timer tick counters and
- * per-task timer slots in gki_cb.com (fixed-offset fields relative to lbl_803946C0). */
+ * per-task timer slots in gki_cb.com (fixed-offset fields relative to gkiControlBlock). */
 void gki_timers_init(void) {
-    u8 *base = (u8 *)&lbl_803946C0 + 0x30000;
+    u8 *base = (u8 *)&gkiControlBlock + 0x30000;
     *(u32 *)(base - 0x77C8) = 0;
     *(u32 *)(base - 0x77C4) = 0;
     *(u32 *)(base - 0x77C0) = 0;
@@ -3908,7 +3908,7 @@ void gki_timers_init(void) {
 
 s32 GetGkiTickCount(void) {
     /* Return the current GKI tick count from gki_cb.com (used as a timestamp for BTM inquiry results). */
-    u8 *gkiBase = (u8 *)&lbl_803946C0 + 0x30000;
+    u8 *gkiBase = (u8 *)&gkiControlBlock + 0x30000;
     return *(s32 *)(gkiBase - 0x77D8);
 }
 
@@ -29310,7 +29310,7 @@ s32 WriteUARTN(char *msg, u32 n) {
     }
     poolId = *(u8 *)((u8 *)pHeader + 4);
     if (poolId < 9) {
-        return *(u16 *)((u8 *)&lbl_803946C0 + 0x289E8 + (poolId << 4));
+        return *(u16 *)((u8 *)&gkiControlBlock + 0x289E8 + (poolId << 4));
     }
     return 0;
 }
