@@ -2907,7 +2907,7 @@ extern "C" void AXSetVoiceSampleAddress(void *, void *);
  * CHANNEL_MAX. */
 extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFlag, int format, int dataAddress, int loopStart, int loopEnd) {
     const char *f = lbl_803221A8;
-    char *self = (char *)voice;
+    AxVoice *self = (AxVoice *)voice;
     unsigned int endPos;
     unsigned int currentPos;
     unsigned int startPos;
@@ -2926,7 +2926,7 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         Panic__Q26nw4hbm2dbFPCciPCce(f, 0x396, f + 0x258);
     }
     if (loopFlag != 0) {
-        int fmt = *(int *)(self + 0x118);
+        int fmt = self->format;
         dataPos = dataAddress;
         if (dataPos) dataPos += 0x80000000;
         startPos = 0;
@@ -2938,7 +2938,7 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         }
     } else {
         unsigned int zeroBuffer = (unsigned int)GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(Instance__15EmissionManagerFv());
-        int fmt = *(int *)(self + 0x118);
+        int fmt = self->format;
         if (zeroBuffer) zeroBuffer += 0x80000000;
         startPos = 0;
         switch (fmt) {
@@ -2949,7 +2949,7 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         }
     }
     {
-        int fmt = *(int *)(self + 0x118);
+        int fmt = self->format;
         dataPos = dataAddress;
         if (dataPos) dataPos += 0x80000000;
         currentPos = 0;
@@ -2961,7 +2961,7 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         }
     }
     {
-        int fmt = *(int *)(self + 0x118);
+        int fmt = self->format;
         dataPos2 = dataAddress;
         if (dataPos2) dataPos2 += 0x80000000;
         endPos = 0;
@@ -2984,8 +2984,8 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
     rec.endLo = endPos;
     rec.curHi = currentPos >> 16;
     rec.curLo = currentPos;
-    entry = self + channelIndex * 0x10;
-    for (i = 0; i < *(int *)(self + 0x108); entry += 4, i++) {
+    entry = (char *)self + channelIndex * 0x10;   /* this channel's row of the AX voice grid */
+    for (i = 0; i < self->voiceOutCount; entry += 4, i++) {
         AXSetVoiceSampleAddress(*(void **)(entry + 0xC), &rec);
     }
 }
