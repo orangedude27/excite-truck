@@ -227,7 +227,7 @@ static char sEmitterList2[0x104];
     gEmitterCommitPending = 1;
     lbl_8055F748 = 0;
 }
-void resetEmitterListCaches(void) {
+/* Empty the effect system's per-frame caches: the effect-table cache and the three static emitter lists (after the reset hook). */ void resetEmitterListCaches(void) {
     noopEmitterCacheResetHook();
     resetEffectTableCacheCount(sEmitterList2);
     resetEmitterListCount(sEmitterList1);
