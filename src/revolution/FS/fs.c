@@ -556,14 +556,13 @@ s32 ISFS_GetAttrAsync(const char* path, u32* ownerIdOut, u16* groupIdOut,
                           sizeof(FSFileIoctl), _isfsFuncCb, block);
 }
 
+/* Deletes the file or directory at the given path via ISFS. */
 s32 ISFS_Delete(const char* path) {
     s32 ret;
     size_t len;
     FSCommandBlock* block;
 
     block = NULL;
-
-    /* Delete the file or directory at the given path via ISFS. */
     if (path == NULL || __fsFd < 0 ||
         (len = strnlen(path, FS_MAX_PATH)) == FS_MAX_PATH) {
         ret = IPC_RESULT_INVALID;
