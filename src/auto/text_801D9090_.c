@@ -195,9 +195,10 @@ void fn_801D9120(float *out, float *values, int count, float weight)
 static inline int findOmlGroup(void *item, void *node)
 {
   int count = *((int *) (((char *) item) + 4));
-  int off = 0;
-  int i;
-  for (i = 0; i < count; i++)
+  int off;
+  int i = 0;
+  off = 0;
+  for (; i < count; i++)
   {
     if ((*((void **) (((char *) (*((void **) item))) + off))) == node)
       return i;
@@ -220,9 +221,7 @@ void fn_801D91D8(void)
       {
         int used = *((int *) (((char *) node) + 0x2C));
         int base = *((int *) (((char *) node) + 0x28));
-        int *temp;
-        temp = (int *) (((char *) node) + 0x2C);
-        *temp = used + 1;
+        *((int *) (((char *) node) + 0x2C)) = used + 1;
         *((void **) (((char *) base) + (used * 4))) = item;
       }
     }
