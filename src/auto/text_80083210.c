@@ -1282,7 +1282,6 @@ void SyncFlushCallback(s32 status) {
 void DeleteFlushCallback(s32 status) {
     extern void debugPrint(const char *, ...);
     extern u8 lbl_803131E8[];
-    extern u8 wudCB[];
     debugPrint((const char *)lbl_803131E8, status, wudCB[0xD]);
     if (wudCB[0xD] != 0) wudCB[0xD] = 8;
 }
