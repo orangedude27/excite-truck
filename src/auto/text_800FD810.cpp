@@ -1062,7 +1062,7 @@ extern "C" const char lbl_803260F0[];
 extern "C" u8 lbl_80326264[];
 extern "C" u8 kLinkListHFile_2[];
 extern "C" u8 lbl_80326294[];
-extern "C" u8 lbl_803262B8[];
+extern "C" u8 kLinkListHFile_3[];
 extern "C" void *AllocImpl__Q44nw4r3snd6detail8PoolImplFv(void *);
 extern "C" void setSoundAllocArgs(void *, void *, s32, void *, s32);
 extern "C" void fn_800EC1A4(void *);
@@ -1136,7 +1136,7 @@ extern "C" void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3sn
 #pragma small_data off
   extern u8 lbl_803262E8[];
   extern u8 lbl_803262C4[];
-  extern u8 lbl_803262B8[];
+  extern u8 kLinkListHFile_3[];
   extern u8 lbl_80326294[];
   extern u8 kLinkListHFile_2[];
   extern u8 lbl_80326264[];
@@ -1688,7 +1688,7 @@ static inline void SoundPlayer_PushSoundList(s32 player, void *sound) {
     void *it;
     void *end = (void *)(player + 4);
     if (sound == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803262B8, 0x233, (const char *)lbl_80326294);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_3, 0x233, (const char *)lbl_80326294);
     }
     it = end;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator((void *)player, &it, (u8 *)sound + 0xC0);
