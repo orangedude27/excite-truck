@@ -347,10 +347,10 @@ extern "C" s32 deleteStrmElementIfDeleting(s32, s32);
 extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi_800F0E9C(void *self, int sustainLevel) {
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
     extern const char kSndSeqTrackFile[];
-    extern const char lbl_803243A4[];
+    extern const char kPlayerTrackNoOutOfBoundsMsg[];
     int isValid = sustainLevel >= 0 && sustainLevel <= 0x10;
     if (!isValid)
-        Panic__Q26nw4hbm2dbFPCciPCce(kSndSeqTrackFile, 0x25, lbl_803243A4, sustainLevel, 0, 0x10);
+        Panic__Q26nw4hbm2dbFPCciPCce(kSndSeqTrackFile, 0x25, kPlayerTrackNoOutOfBoundsMsg, sustainLevel, 0, 0x10);
     *((unsigned char *)self + 4) = sustainLevel;
 }
 
