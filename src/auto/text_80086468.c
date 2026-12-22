@@ -694,7 +694,7 @@ extern u8 lbl_803934C0[];
 extern u8 gWudFoundRssi;
 extern u8 gWudFoundCount;
 extern void btaDmSearchCallback(s32, void *);
-extern s32 fn_80069178(void);
+extern s32 wudSyncBtDeviceInfo(void);
 extern s32 fn_800692D0(void);
 extern void wudRegisterDevice(void);
 extern int wudRemoveDevice(void *);
@@ -1416,7 +1416,7 @@ u8 fn_80068F94(void) {
     return 2;
 }
 #pragma use_lmw_stmw off
-s32 fn_80069178(void) {
+s32 wudSyncBtDeviceInfo(void) {
     s32 status;
     BOOL interrupts;
     register const u8 *device_info;
@@ -1744,7 +1744,7 @@ void wudSyncDeviceFiber(void) {
         return;
     }
     case 0x16:
-        state->b[0xC] = fn_80069178();
+        state->b[0xC] = wudSyncBtDeviceInfo();
         return;
     case 0x19: {
         BOOL interrupts;

@@ -694,7 +694,7 @@ extern u8 lbl_803934C0[];
 extern u8 gWudFoundRssi;
 extern u8 gWudFoundCount;
 extern void btaDmSearchCallback(s32, void *);
-extern s32 fn_80069178(void);
+extern s32 wudSyncBtDeviceInfo(void);
 extern s32 fn_800692D0(void);
 extern void wudRegisterDevice(void);
 extern int wudRemoveDevice(void *);
