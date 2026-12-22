@@ -435,7 +435,6 @@ static unsigned char GX2HWFiltConv[6] = { 0x00, 0x04, 0x01, 0x05, 0x02, 0x06 };
 #pragma dont_inline on
 #pragma dont_inline reset
 
-extern GXFifoIntrHandler __OSSetInterruptHandler(int, GXFifoIntrHandler);
 extern unsigned int __OSUnmaskInterrupts(unsigned int);
 
 
