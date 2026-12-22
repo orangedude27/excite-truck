@@ -408,7 +408,6 @@ struct SeqChannelObj_800F0E64 {
 #pragma pop
 
 extern "C" void Stop__Q46nw4hbm3snd6detail7ChannelFv(void *);
-extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(void *, int);
 
 extern "C" const char lbl_80324690[];
 extern "C" const char lbl_803246D4[];
