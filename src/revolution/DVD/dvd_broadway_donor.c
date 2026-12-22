@@ -362,10 +362,10 @@ s32 doPrepareCoverRegisterCallback(s32 ret, void* context) {
     nextCommandBuf(&freeCommandBuf);
     diCommand[freeCommandBuf].theCommand = 0x8C;
 
-    requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    	requestInProgress = true;
+	dvdContext = newContext(callback, TRANSACTION_CB);
 
-    rv = IOS_IoctlAsync(DiFD, 0x8C, &diCommand[freeCommandBuf], sizeof(diCommand_t), 0, 0, doTransactionCallback, dvdContext);
+	rv = IOS_IoctlAsync(DiFD, 0x8C, &diCommand[freeCommandBuf], sizeof(diCommand_t), 0, 0, doTransactionCallback, dvdContext);
 
     if (rv != IPC_RESULT_OK) {
         OSReport("@@@ (DVDLowClosePartition) IOS_IoctlAsync returned error: %d\n", rv);
