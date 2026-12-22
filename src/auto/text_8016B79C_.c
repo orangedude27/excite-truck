@@ -678,8 +678,10 @@ void *destroyObjectWithHandle(void *object, int deleteFlag) {
 #pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void loadRingSetConfig(void *arg0) {
-    class Cfg {
+/* Load the ring challenge's ring-set config from the track's config: the time limit,
+   the object file list, each ring set's value file, then an empty ring-set entry array. */
+extern "C" void loadRingSetConfig(void *master) {
+    class Config {
     public:
         virtual void s8();
         virtual int has(const char *);
@@ -690,68 +692,68 @@ extern "C" void loadRingSetConfig(void *arg0) {
         virtual void s20();
         virtual f32 getF(const char *);
     };
-    class List {
+    class ValueFile {
     public:
         virtual void s8();
         virtual void *get(s32);
     };
-    struct Entry { u8 b; s32 w; f32 a; f32 c; };
-    s32 i;
-    const char *base = gRingChallengeStrings;
-    char buf[0x28];
-    void *item;
-    List *list;
-    void *obj;
-    Cfg *cfg;
-    cfg = *(Cfg **)((u8 *)getTrackRootObject() + 0x20);
-    if (cfg->has(base + 0x50)) {
-        setRingChallengeTimeLimit((u8 *)arg0 + 8, cfg->getF(base + 0x50));
+    struct RingSetDefaults { u8 used; s32 index; f32 valueA; f32 valueC; };
+    s32 setIndex;
+    const char *strings = gRingChallengeStrings;
+    char dataName[0x28];
+    void *value;
+    ValueFile *valueFile;
+    void *object;
+    Config *config;
+    config = *(Config **)((u8 *)getTrackRootObject() + 0x20);
+    if (config->has(strings + 0x50)) { /* "time_limit" */
+        setRingChallengeTimeLimit((u8 *)master + 8, config->getF(strings + 0x50));
     } else {
-        setRingChallengeTimeLimit((u8 *)arg0 + 8, 120.0f);
+        setRingChallengeTimeLimit((u8 *)master + 8, 120.0f);
     }
-    boundedSprintf(buf, 0x1E, base + 0x5C);
-    obj = (void *)operatorNew(0x10, base + 0x6C);
-    if (obj) {
-        obj = initObjectFileList(obj, countObjectFileEntries(arg0, cfg), (s32)(base + 0x80));
+    boundedSprintf(dataName, 0x1E, strings + 0x5C);
+    object = (void *)operatorNew(0x10, strings + 0x6C);
+    if (object) {
+        object = initObjectFileList(object, countObjectFileEntries(master, config), (s32)(strings + 0x80));
     }
-    *(void **)((u8 *)arg0 + 0x18) = obj;
-    while (cfg->has(buf)) {
-        cfg->enter(buf);
-        list = (List *)getQuietValueFile();
-        if (list) {
-            i = 0;
+    *(void **)((u8 *)master + 0x18) = object; /* the master's object file list */
+    while (config->has(dataName)) {
+        config->enter(dataName);
+        valueFile = (ValueFile *)getQuietValueFile();
+        if (valueFile) {
+            setIndex = 0;
             goto get;
             do {
                 register u8 *temp;
-                temp = (u8 *)arg0;
-                fn_8016C768((void *)nextObjectFileEntry(*(void **)(temp + 0x18)), item, temp + 0x14);
-                i++;
+                temp = (u8 *)master;
+                fn_8016C768((void *)nextObjectFileEntry(*(void **)(temp + 0x18)), value, temp + 0x14);
+                setIndex++;
 get:
-                item = list->get(i);
-            } while (item);
-            releaseValueFile((s32)list);
+                value = valueFile->get(setIndex);
+            } while (value);
+            releaseValueFile((s32)valueFile);
         } else {
-            Abend_Log(base + 0x90, buf);
+            Abend_Log(strings + 0x90, dataName);
             return;
         }
-        *(s32 *)((u8 *)arg0 + 0x3C) = *(s32 *)((u8 *)arg0 + 0x3C) + 1;
-        boundedSprintf(buf, 0x1E, base + 0xD8, *(s32 *)((u8 *)arg0 + 0x3C));
+        *(s32 *)((u8 *)master + 0x3C) = *(s32 *)((u8 *)master + 0x3C) + 1;
+        boundedSprintf(dataName, 0x1E, strings + 0xD8, *(s32 *)((u8 *)master + 0x3C));
     }
-    *(s32 *)((u8 *)arg0 + 0x3C) = getObjectFileListCount(*(void **)((u8 *)arg0 + 0x18));
-    *(s32 *)((u8 *)arg0 + 0x38) = ((s32 (*)(void *))countAvailableRingSets)(arg0);
-    obj = (void *)operatorNew(0x10, base + 0xE8);
-    if (obj) {
-        obj = initRingSetEntryArray(obj, *(s32 *)((u8 *)arg0 + 0x38), (int)(base + 0xE8));
+    *(s32 *)((u8 *)master + 0x3C) = getObjectFileListCount(*(void **)((u8 *)master + 0x18));
+    *(s32 *)((u8 *)master + 0x38) = ((s32 (*)(void *))countAvailableRingSets)(master);
+    object = (void *)operatorNew(0x10, strings + 0xE8);
+    if (object) {
+        object = initRingSetEntryArray(object, *(s32 *)((u8 *)master + 0x38), (int)(strings + 0xE8));
     }
-    *(void **)((u8 *)arg0 + 0x1C) = obj;
+    *(void **)((u8 *)master + 0x1C) = object; /* the master's ring-set entry array */
     {
-        for (i = 0; i < *(s32 *)((u8 *)arg0 + 0x38); i++) {
-            register Entry e;
-            e.b = 0;
-            e.w = -1;
-            e.a = -100.0f;
-            e.c = -100.0f;
-            appendRingSetEntry(*(void **)((u8 *)arg0 + 0x1C), &e);
+        for (setIndex = 0; setIndex < *(s32 *)((u8 *)master + 0x38); setIndex++) {
+            register RingSetDefaults entry;
+            entry.used = 0;
+            entry.index = -1;
+            entry.valueA = -100.0f;
+            entry.valueC = -100.0f;
+            appendRingSetEntry(*(void **)((u8 *)master + 0x1C), &entry);
         }
     }
 }
