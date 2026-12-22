@@ -740,9 +740,9 @@ void updatePlayerWaterReflection(s32 playerIndex) {
     }
 }
 
-/* When no active context exists and there is exactly one player, reset state
- * and apply the default player's stored value to the current slot object. */
-/* Step the EB effect when no scene context is active: rebuild state and, for a single player, apply the player's stored water-reflection value. */ void stepEBWithoutScene(void) {
+/* Step the EB effect when no scene context is active: rebuild state and, for a
+   single player, apply the player's stored water-reflection value. */
+void stepEBWithoutScene(void) {
     f32 reflectionValue;
     if (gEBSceneContext == 0) {
         refreshWaveGridFromActiveEntry();
