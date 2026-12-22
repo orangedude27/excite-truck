@@ -2149,12 +2149,6 @@ extern "C" void SetAdpcmLoopContext__Q56nw4hbm3snd6detail10StrmPlayer11LoadComma
 extern "C" u8 lbl_8055DE98;
 extern "C" const char lbl_80325624[];
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-
-#pragma pop
-
-#pragma push
 #pragma small_data off
 extern "C" u8 lbl_80325BE8[];
 extern "C" u8 lbl_80325BB8[];
