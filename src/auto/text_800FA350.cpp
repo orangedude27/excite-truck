@@ -269,7 +269,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
     #pragma push
     #pragma small_data off
     extern u8 titleSceneStorage[];
-    extern u8 lbl_80412CB8[];
+    extern u8 titleSceneVtoc[];
     extern "C" s32 OSJoinThread(void *, s32);
     extern "C" const char lbl_80326450[];
     extern "C" const char lbl_80326488[];
@@ -2603,7 +2603,7 @@ extern "C" void* GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(void) {
     *(void **)&titleSceneStorage[0x238c] = object;
     *(u8 *)&titleSceneStorage[0x2394] = 0;
     __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
-                             (void *)&lbl_80412CB8, object);
+                             (void *)&titleSceneVtoc, object);
     lbl_8055DE68 = 1;
 
 skip_init:
@@ -2653,7 +2653,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 
         *(void **)&titleSceneStorage[0x238c] = listNode;
         *(u8 *)&titleSceneStorage[0x2394] = 0;
         __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
-                                 (void *)&lbl_80412CB8, listNode);
+                                 (void *)&titleSceneVtoc, listNode);
         lbl_8055DE68 = 1;
     }
     created = OSCreateThread(threadObj, (void *)soundThreadRun, (void *)titleSceneStorage,
@@ -2684,7 +2684,7 @@ s32 nw4hbm::snd::detail::SoundThread::Shutdown() {
         *(void **)&titleSceneStorage[0x238c] = listNode;
         *(u8 *)&titleSceneStorage[0x2394] = 0;
         __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
-                                 (void *)&lbl_80412CB8, listNode);
+                                 (void *)&titleSceneVtoc, listNode);
         lbl_8055DE68 = 1;
     }
 
@@ -2714,7 +2714,7 @@ extern "C" const char lbl_80326488[];
      * streaming buffers of every WavePlayer and StrmPlayer. */
 #define soundThread         titleSceneStorage        /* the one SoundThread object */
 #define soundThreadDtor     __dt__10TitleSceneFv /* its destructor */
-#define soundThreadDtorLink lbl_80412CB8        /* its __register_global_object link */
+#define soundThreadDtorLink titleSceneVtoc        /* its __register_global_object link */
 #define soundThreadBuilt    lbl_8055DE68        /* construction guard */
 #define msgWakeSoundThread  1
 

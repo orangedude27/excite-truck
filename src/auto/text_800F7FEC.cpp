@@ -269,7 +269,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
     #pragma push
     #pragma small_data off
     extern u8 titleSceneStorage[];
-    extern u8 lbl_80412CB8[];
+    extern u8 titleSceneVtoc[];
     extern "C" s32 OSJoinThread(void *, s32);
     extern "C" const char lbl_80326450[];
     extern "C" const char lbl_80326488[];
@@ -2870,7 +2870,7 @@ s32 nw4hbm::snd::detail::SoundThread::Shutdown() {
         *(void **)&titleSceneStorage[0x238c] = listNode;
         *(u8 *)&titleSceneStorage[0x2394] = 0;
         __register_global_object((void *)titleSceneStorage, (void *)&__dt__10TitleSceneFv,
-                                 (void *)&lbl_80412CB8, listNode);
+                                 (void *)&titleSceneVtoc, listNode);
         lbl_8055DE68 = 1;
     }
 
