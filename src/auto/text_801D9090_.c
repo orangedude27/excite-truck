@@ -207,22 +207,23 @@ static inline int findOmlGroup(void *item, void *node)
   return -1;
 }
 
+/* Appends each "oml" model set to the children list of every morph group the set references. */
 void linkOmlSetsToMorphGroups(void)
 {
   extern void *lbl_8055E96C;
   extern void *lbl_8055E964;
-  void *node;
-  void *item;
-  for (node = lbl_8055E96C; node != 0; node = *((void **) (((char *) node) + 0x54)))
+  void *group;
+  void *set;
+  for (group = lbl_8055E96C; group != 0; group = *((void **) (((char *) group) + 0x54)))
   {
-    for (item = lbl_8055E964; item != 0; item = *((void **) (((char *) item) + 0x34)))
+    for (set = lbl_8055E964; set != 0; set = *((void **) (((char *) set) + 0x34)))
     {
-      if (findOmlGroup(item, node) != -1)
+      if (findOmlGroup(set, group) != -1)
       {
-        int used = *((int *) (((char *) node) + 0x2C));
-        int base = *((int *) (((char *) node) + 0x28));
-        *((int *) (((char *) node) + 0x2C)) = used + 1;
-        *((void **) (((char *) base) + (used * 4))) = item;
+        int childCount = *((int *) (((char *) group) + 0x2C));
+        int children = *((int *) (((char *) group) + 0x28));
+        *((int *) (((char *) group) + 0x2C)) = childCount + 1;
+        *((void **) (((char *) children) + (childCount * 4))) = set;
       }
     }
   }
