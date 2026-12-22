@@ -691,7 +691,7 @@ extern u8 gWudStringTable[];
 extern u8 wudCB[];
 extern u8 lbl_8055DC11;
 extern u8 lbl_803934C0[];
-extern u8 lbl_8055DC48;
+extern u8 gWudFoundRssi;
 extern u8 lbl_8055DC49;
 extern void btaDmSearchCallback(s32, void *);
 extern s32 fn_80069178(void);
@@ -1562,7 +1562,7 @@ void wudSyncDeviceFiber(void) {
         u8 result = 1;
         u8 *dev = base + 0xB60;
         if (lbl_8055DC49 != 0) {
-            if (memcmp(dev + 6, strings + 0x1A0, 0x10) == 0 && (s8)lbl_8055DC48 > (s8)state->b[0x68B]) {
+            if (memcmp(dev + 6, strings + 0x1A0, 0x10) == 0 && (s8)gWudFoundRssi > (s8)state->b[0x68B]) {
                 result = 5;
             }
         } else {
@@ -29798,7 +29798,7 @@ void btaDmSearchCallback(s32 searchEvent, void *arg) {
                            eventData[7], eventData[8], (s8)eventData[9]);
         rssiValue = eventData[9];
         inquiryState = wudCB[0x667];
-        lbl_8055DC48 = rssiValue;
+        gWudFoundRssi = rssiValue;
         if (inquiryState == 1)
             goto low_timeout;
         if (inquiryState == 0) {

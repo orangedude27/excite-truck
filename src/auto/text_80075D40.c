@@ -691,7 +691,7 @@ extern u8 gWudStringTable[];
 extern u8 wudCB[];
 extern u8 lbl_8055DC11;
 extern u8 lbl_803934C0[];
-extern u8 lbl_8055DC48;
+extern u8 gWudFoundRssi;
 extern u8 lbl_8055DC49;
 extern void btaDmSearchCallback(s32, void *);
 extern s32 fn_80069178(void);
