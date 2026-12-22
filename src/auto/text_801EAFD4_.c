@@ -345,8 +345,6 @@ extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
 #pragma dont_inline on
 /* Byte-swap the stored big-endian 32-bit offset in place, then add the load base to make it a pointer (skip if zero). */ void applyWordRelocation(void *word, s32 loadBase) {
     u8 b0, b1, b2, b3;
-    /* Byte-swap the stored 32-bit word in place, then add the base address to
-     * turn the stored (big-endian) offset into a pointer, unless it is zero. */
     b0 = ((u8 *)word)[0];
     b3 = ((u8 *)word)[3];
     ((u8 *)word)[0] = b3;
