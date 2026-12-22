@@ -11,7 +11,7 @@ extern char *getVehicleByNumber(s32);
 extern s32 *findVehicleByFlags(s32, s32);
 extern s32 isBaseDriverId(s32, s32);
 extern s32 getPlayerEntryCount(void);
-extern char lbl_80558A08[8];
+extern char kTrailerLabel[8];
 extern char lbl_80558A10[1];
 extern f32 lbl_805601F0;
 
@@ -200,7 +200,7 @@ u32 getTrackRootObject(void);
         ListEntry_Cpp tmp;
         s32 j;
         tmp.kind = 0x54;
-        COPY_STR(tmp.name, lbl_80558A08, 0x40);
+        COPY_STR(tmp.name, kTrailerLabel, 0x40);
         COPY_STR(tmp.label, lbl_80558A10, 0x20);
         tmp.key = -0x1F;
         tmp.key2 = -0x1F;
