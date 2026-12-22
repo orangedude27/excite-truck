@@ -182,7 +182,6 @@ static inline void *StrmLoadDynamicCast(void *object, const void *wanted) {
 extern "C" s32 fn_80128668(void);
 extern "C" const char lbl_80324E88[];
 extern "C" const char lbl_80325520[];
-extern "C" u8 lbl_8055DE58;
 extern "C" void OSInitMutex(void*);
 extern "C" void NWC24Data_Init(void*);
 extern "C" s32 fn_800FAB98(void*, void*);
