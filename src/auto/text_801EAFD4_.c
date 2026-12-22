@@ -687,12 +687,7 @@ extern void MlistSort(s32);
     initEnvironmentSystems();
 }
 
-typedef struct {
-    void **vt;
-} Obj;
-
 #define gEBContext gEBSceneContext
-#define MLIST_Clear MlistClear
 
 typedef struct {
     s32 root;
