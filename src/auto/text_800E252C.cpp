@@ -595,8 +595,8 @@ void *fn_800E279C(void *arg0)
   ((LLTmp *) (p + 0x14))->next = &((LLTmp *) (p + 0x14))->next;
   ((LLTmp *) (p + 0x14))->prev = &((LLTmp *) (p + 0x14))->next;
   ((LLTmp *) (p + 0x20))->a = 0;
-  ((LLTmp *) (p + 0x20))->prev = &((LLTmp *) (p + 0x20))->next;
   ((LLTmp *) (p + 0x20))->next = &((LLTmp *) (p + 0x20))->next;
+  ((LLTmp *) (p + 0x20))->prev = &((LLTmp *) (p + 0x20))->next;
   fn_8002F53C(p + 0x2C, &__ct__Q46nw4hbm3snd6detail7AxVoiceFv, &__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1B0, 0x40);
   p[0x6C30] = 0;
   p[0x6C31] = 1;
@@ -737,7 +737,6 @@ static inline nw4hbm::ut::detail::LinkListNode *AxVoiceListNode(void *p)
 #pragma always_inline reset
 extern "C" void fn_800E2E24(void *self)
 {
-  unsigned int temp;
   if ((*((unsigned char *) (((char *) self) + 0x6C30))) == 0)
   {
     if (AIGetDMAStatus() == 0)
@@ -750,8 +749,7 @@ extern "C" void fn_800E2E24(void *self)
     int i = 0;
     do
     {
-      temp = base + 0x2C;
-      if ((temp + (offset & 0xFFu)) == 0)
+      if (((base + (offset & 0xFFu)) + 0x2C) == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
       }
@@ -1368,23 +1366,35 @@ extern const char lbl_80321FE8[];
 #pragma opt_common_subs off
 extern "C" void fn_800E3DDC(void *arg0, void *arg1)
 {
+  struct Mgr
+  {
+    char pad0[0x14];
+    char activeList[0xC];
+    char freeList[0x4];
+    char pad1[8];
+    void *head;
+    char pad2[0x6c31 - 0x1c];
+    unsigned char flag;
+  };
+  register void *self = arg0;
+  register void *voice = arg1;
   void *it1;
   void *it2;
-  unsigned int outerLevel = OSDisableInterrupts();
-  unsigned int level = OSDisableInterrupts();
-  if (arg1 == 0)
+  register unsigned int outerLevel = OSDisableInterrupts();
+  register unsigned int level = OSDisableInterrupts();
+  if (voice == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, 0x233, lbl_80322130);
   }
-  void *link = ((char *) arg1) + 0x1A8;
-  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(((char *) arg0) + 0x14, link);
-  void *end = ((char *) arg0) + 0x24;
-  if (arg1 == 0)
+  register void *link = ((char *) voice) + 0x1A8;
+  Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(((char *) self) + 0x14, link);
+  void *end = ((char *) self) + 0x24;
+  if (voice == 0)
   {
     Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322154, (short) 0x233, lbl_80322130);
   }
   it1 = end;
-  Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(((char *) arg0) + 0x20, &it1, link);
+  Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(((char *) self) + 0x20, &it1, link);
   OSRestoreInterrupts(level);
   level = OSDisableInterrupts();
   if (arg1 == 0)
@@ -1553,14 +1563,17 @@ extern "C" void fn_800E41EC(void)
     __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
     lbl_8055DE18 = 1;
   }
-  void *node = *((void **) (lbl_80407F6C + 0xC));
-  char *base = lbl_80407F6C;
+  register void *node = *((void **) (lbl_80407F6C + 0xC));
+  register char *base = lbl_80407F6C;
   goto loop_cond;
   do
   {
     void *current = node;
     node = *((void **) current);
-    (void) ((current != 0) || (Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010), 0));
+    if (current == 0)
+    {
+      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010);
+    }
     (*((void (**)()) (((char *) current) + 8)))();
 loop_cond:
     if (((signed char) lbl_8055DE18) == 0)
@@ -2127,7 +2140,7 @@ extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *voice) {
 #pragma pop
 extern float lbl_80560F44;
 extern const char lbl_803222A0[];
-extern "C" void fn_800E5E74(void *, int, int, int, int, int, int);
+extern "C" void setChannelVoiceAddress(void *, int, int, int, int, int, int);
 extern "C" void fn_800E68EC(void *, int, volatile unsigned char, void *, int);
 extern "C" void SetVoiceMixMode(void *, int);
 extern double lbl_80560F48;
@@ -2274,7 +2287,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
             out->coef[21] = param->coef[21];
             out->coef[22] = param->coef[22];
             out->coef[23] = param->coef[23];
-            fn_800E5E74(arg0, channel, wave->loop != 0, voice->format, (int)param->dataAddr, wave->loopStart, wave->loopEnd);
+            setChannelVoiceAddress(arg0, channel, wave->loop != 0, voice->format, (int)param->dataAddr, wave->loopStart, wave->loopEnd);
             if (voice->format == AX_FORMAT_ADPCM) {   /* only ADPCM waves carry envelope and mix data */
                 ((void (*)(void *, int, int, void *))fn_800E68EC)(arg0, channel, voice->format, env);
                 ((void (*)(void *, int, int, void *))fn_800E6A44)(arg0, channel, voice->format, mix);
@@ -2885,7 +2898,7 @@ extern "C" void AXSetVoiceSampleAddress(void *, void *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
+extern "C" void setChannelVoiceAddress(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
     const char *f = lbl_803221A8;
     char *self = (char *)arg0;
     unsigned int end;

@@ -2087,7 +2087,7 @@ extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *voice) {
 #pragma pop
 extern float lbl_80560F44;
 extern const char lbl_803222A0[];
-extern "C" void fn_800E5E74(void *, int, int, int, int, int, int);
+extern "C" void setChannelVoiceAddress(void *, int, int, int, int, int, int);
 extern "C" void fn_800E68EC(void *, int, volatile unsigned char, void *, int);
 extern "C" void SetVoiceMixMode(void *, int);
 extern double lbl_80560F48;
@@ -2234,7 +2234,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
             out->coef[21] = param->coef[21];
             out->coef[22] = param->coef[22];
             out->coef[23] = param->coef[23];
-            fn_800E5E74(arg0, channel, wave->loop != 0, voice->format, (int)param->dataAddr, wave->loopStart, wave->loopEnd);
+            setChannelVoiceAddress(arg0, channel, wave->loop != 0, voice->format, (int)param->dataAddr, wave->loopStart, wave->loopEnd);
             if (voice->format == AX_FORMAT_ADPCM) {   /* only ADPCM waves carry envelope and mix data */
                 ((void (*)(void *, int, int, void *))fn_800E68EC)(arg0, channel, voice->format, env);
                 ((void (*)(void *, int, int, void *))fn_800E6A44)(arg0, channel, voice->format, mix);
@@ -2855,7 +2855,7 @@ extern "C" void AXSetVoiceSampleAddress(void *, void *);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
+extern "C" void setChannelVoiceAddress(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
     static char s_file[0x258] = "snd_AxVoice.cpp";
     static char s_msg1[0x38] = "NW4HBM:Failed assertion channelIndex < CHANNEL_MAX";
     static char s_msg2[] = "NW4HBM:Failed assertion false";
