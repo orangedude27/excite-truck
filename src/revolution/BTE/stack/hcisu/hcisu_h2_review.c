@@ -365,15 +365,15 @@ void btm_sec_pin_code_request_timeout(void) {
 }
 
 /* ---- GAP_Init@0x80082674 ---- */
-extern u8 lbl_803C3740[]; // gap_cb
+extern u8 gapControlBlock[]; // gap_cb
 extern void fn_800826D4(void); // gap_conn_init
 
 void GAP_Init(void) {
-    memset(&lbl_803C3740[0], 0, 0x3AC);
+    memset(&gapControlBlock[0], 0, 0x3AC);
 
-    *(void**)&lbl_803C3740[0x20] = gap_conn_cb;
-    *(void**)&lbl_803C3740[0x24] = gap_inq_cb;
-    lbl_803C3740[0x28] = 5;
+    *(void**)&gapControlBlock[0x20] = gap_conn_cb;
+    *(void**)&gapControlBlock[0x24] = gap_inq_cb;
+    gapControlBlock[0x28] = 5;
 
     fn_800826D4();
 }

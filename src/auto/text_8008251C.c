@@ -473,7 +473,7 @@ extern char btmWrongDevHandleStr[];
 extern u8 lbl_802EEB60[];
 extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
-extern u8 lbl_803C3740[];
+extern u8 gapControlBlock[];
 extern void fn_800826D4(void);
 extern void gap_conn_cb(void *);
 extern void gap_inq_cb(void *);
@@ -2887,13 +2887,13 @@ BOOLEAN WBT_ExtCreateRecord(void) {
     return TRUE;
 }
 
-/* --- the GAP control block, lbl_803C3740, 0x3AC bytes zeroed by GAP_Init ---
+/* --- the GAP control block, gapControlBlock, 0x3AC bytes zeroed by GAP_Init ---
  * trace level at 0x28 (BT_TRACE_LEVEL_*), the two BTM callbacks at 0x20/0x24,
  * the L2CAP callbacks at 0x84..0xA8 and the eight connection blocks
  * (tGAP_CONN_VIEW below) from 0xAC.  What is left is the single
  * GAP_FindAddr_byname request the stack can have running, whose fields the
  * macros below name: */
-#define gap_cb                    lbl_803C3740
+#define gap_cb                    gapControlBlock
 #define gap_find_addr_cback(cb)   (*(void (**)(u32, u16 *))((u8 *)(cb) + 0x2C)) /* the user's tGAP_CALLBACK, called with a GAP_EVT_* and the result below */
 #define gap_find_addr_inq_rec(cb) (*(void **)((u8 *)(cb) + 0x30))               /* inquiry DB record whose name is being read */
 #define gap_find_addr_result(cb)  ((u16 *)((u8 *)(cb) + 0x34))                  /* status for that callback, its BD_ADDR at +2, the name looked for at +8 */
@@ -2932,14 +2932,14 @@ typedef struct {
 
 void GAP_Init(void) {
     /* Initialize the GAP control block (zeroed) and install default L2CAP callbacks. */
-    memset(lbl_803C3740, 0, 0x3AC);
-    *(void **)(lbl_803C3740 + 0x20) = gap_conn_cb;
-    *(void **)(lbl_803C3740 + 0x24) = gap_inq_cb;
-    *(u8 *)(lbl_803C3740 + 0x28) = 5;
+    memset(gapControlBlock, 0, 0x3AC);
+    *(void **)(gapControlBlock + 0x20) = gap_conn_cb;
+    *(void **)(gapControlBlock + 0x24) = gap_inq_cb;
+    *(u8 *)(gapControlBlock + 0x28) = 5;
     fn_800826D4();
 }
 
-extern u8 lbl_803C3740[];
+extern u8 gapControlBlock[];
 typedef struct {
     u8 inq[0x3C];
     u8 disc_comp[0x34];

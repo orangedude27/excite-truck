@@ -473,7 +473,7 @@ extern char btmWrongDevHandleStr[];
 extern u8 lbl_802EEB60[];
 extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
-extern u8 lbl_803C3740[];
+extern u8 gapControlBlock[];
 extern void fn_800826D4(void);
 extern void gap_conn_cb(void *);
 extern void gap_inq_cb(void *);
@@ -15283,13 +15283,13 @@ BOOLEAN WBT_ExtCreateRecord(void) {
     return TRUE;
 }
 
-/* --- the GAP control block, lbl_803C3740, 0x3AC bytes zeroed by GAP_Init ---
+/* --- the GAP control block, gapControlBlock, 0x3AC bytes zeroed by GAP_Init ---
  * trace level at 0x28 (BT_TRACE_LEVEL_*), the two BTM callbacks at 0x20/0x24,
  * the L2CAP callbacks at 0x84..0xA8 and the eight connection blocks
  * (tGAP_CONN_VIEW below) from 0xAC.  What is left is the single
  * GAP_FindAddr_byname request the stack can have running, whose fields the
  * macros below name: */
-#define gap_cb                    lbl_803C3740
+#define gap_cb                    gapControlBlock
 #define gap_find_addr_cback(cb)   (*(void (**)(u32, u16 *))((u8 *)(cb) + 0x2C)) /* the user's tGAP_CALLBACK, called with a GAP_EVT_* and the result below */
 #define gap_find_addr_inq_rec(cb) (*(void **)((u8 *)(cb) + 0x30))               /* inquiry DB record whose name is being read */
 #define gap_find_addr_result(cb)  ((u16 *)((u8 *)(cb) + 0x34))                  /* status for that callback, its BD_ADDR at +2, the name looked for at +8 */
@@ -15328,14 +15328,14 @@ typedef struct {
 
 void GAP_Init(void) {
     /* Initialize the GAP control block (zeroed) and install default L2CAP callbacks. */
-    memset(lbl_803C3740, 0, 0x3AC);
-    *(void **)(lbl_803C3740 + 0x20) = gap_conn_cb;
-    *(void **)(lbl_803C3740 + 0x24) = gap_inq_cb;
-    *(u8 *)(lbl_803C3740 + 0x28) = 5;
+    memset(gapControlBlock, 0, 0x3AC);
+    *(void **)(gapControlBlock + 0x20) = gap_conn_cb;
+    *(void **)(gapControlBlock + 0x24) = gap_inq_cb;
+    *(u8 *)(gapControlBlock + 0x28) = 5;
     fn_800826D4();
 }
 
-extern u8 lbl_803C3740[];
+extern u8 gapControlBlock[];
 typedef struct {
     u8 inq[0x3C];
     u8 disc_comp[0x34];
@@ -15344,18 +15344,18 @@ typedef struct {
 } GapTraceStrings;
 extern void gap_connect_cfm(), gap_config_ind(u16, void *), gap_config_cfm(u32, u16 *), gap_disconnect_ind(u16, BOOLEAN), gap_data_ind(u16, void *), gap_congestion_ind(u16, u16);
 void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status);
-/* Registers GAP's L2CAP application callbacks in the GAP control block (lbl_803C3740). */
+/* Registers GAP's L2CAP application callbacks in the GAP control block (gapControlBlock). */
 void fn_800826D4(void) {
- *(void **)(lbl_803C3740+0x84)=gap_connect_ind;
- *(void **)(lbl_803C3740+0x88)=gap_connect_cfm;
- *(void **)(lbl_803C3740+0x8c)=0;
- *(void **)(lbl_803C3740+0x90)=gap_config_ind;
- *(void **)(lbl_803C3740+0x94)=gap_config_cfm;
- *(void **)(lbl_803C3740+0x98)=gap_disconnect_ind;
- *(void **)(lbl_803C3740+0x9c)=0;
- *(void **)(lbl_803C3740+0xa0)=0;
- *(void **)(lbl_803C3740+0xa4)=gap_data_ind;
- *(void **)(lbl_803C3740+0xa8)=gap_congestion_ind;
+ *(void **)(gapControlBlock+0x84)=gap_connect_ind;
+ *(void **)(gapControlBlock+0x88)=gap_connect_cfm;
+ *(void **)(gapControlBlock+0x8c)=0;
+ *(void **)(gapControlBlock+0x90)=gap_config_ind;
+ *(void **)(gapControlBlock+0x94)=gap_config_cfm;
+ *(void **)(gapControlBlock+0x98)=gap_disconnect_ind;
+ *(void **)(gapControlBlock+0x9c)=0;
+ *(void **)(gapControlBlock+0xa0)=0;
+ *(void **)(gapControlBlock+0xa4)=gap_data_ind;
+ *(void **)(gapControlBlock+0xa8)=gap_congestion_ind;
 }
 
 extern u8 lbl_80559078[],lbl_80317310[],lbl_80317354[];
@@ -15402,7 +15402,7 @@ void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status) {
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
 void gap_connect_cfm(u32 cid, s32 result) {
-    u8 *entry = lbl_803C3740 + 0xAC;
+    u8 *entry = gapControlBlock + 0xAC;
     u8 i;
     u16 psm;
     for (i = 0; i < 8; i++, entry += 0x60) {
@@ -15425,7 +15425,7 @@ found:
         GKI_freebuf(GKI_dequeue((BUFFER_Q *)(entry + 0x14)));
     entry[0] = 0;
     {
-        u8 *p = lbl_803C3740 + 0xAC;
+        u8 *p = gapControlBlock + 0xAC;
         for (i = 0; i < 8; i++, p += 0x60) {
             if (p[0] != 0 && *(u16 *)(p + 0x10) == psm)
                 return;
@@ -15435,7 +15435,7 @@ found:
 }
 void gap_config_ind(u16 cid, void *p_cfg) {
 #pragma optimization_level 3
-    u8 *conn = lbl_803C3740 + 0xAC;
+    u8 *conn = gapControlBlock + 0xAC;
     u8 *res;
     u8 i;
     u8 flag;
@@ -15469,7 +15469,7 @@ found:
 #pragma optimization_level 4
 void gap_config_cfm(u32 cid, u16 *p_cfg) {
     u16 psm;
-    u8 *ccb = (u8 *)&lbl_803C3740 + 0xAC;
+    u8 *ccb = (u8 *)&gapControlBlock + 0xAC;
     u8 i = 0;
     while (i < 8) {
         if (ccb[0] != 0 && *(u16 *)(ccb + 6) == cid) goto found;
@@ -15493,7 +15493,7 @@ found:
         GKI_freebuf(GKI_dequeue((BUFFER_Q *)(ccb + 0x14)));
     ccb[0] = 0;
     {
-        u8 *scan = (u8 *)((unsigned long)lbl_803C3740 + 0xAC);
+        u8 *scan = (u8 *)((unsigned long)gapControlBlock + 0xAC);
         u8 j = 0;
         while (j < 8) {
             if (scan[0] != 0 && *(u16 *)(scan + 0x10) == psm) return;
@@ -15517,11 +15517,11 @@ void gap_disconnect_ind(u16 cid, BOOLEAN ack_needed)
     u32 i;
     u16 psm;
 
-    if (lbl_803C3740[0x28] >= 4) {
+    if (gapControlBlock[0x28] >= 4) {
         bteLogMsg1(0xE0003, lbl_80317380, cid);
     }
 
-    entry = lbl_803C3740 + 0xAC;
+    entry = gapControlBlock + 0xAC;
     i = 0;
     for (group = 0; group < 2; group++) {
         for (slot = 0; slot < 4; slot++, entry += 0x60) {
@@ -15544,7 +15544,7 @@ found:
     }
     entry[0] = 0;
 
-    p = lbl_803C3740 + 0xAC;
+    p = gapControlBlock + 0xAC;
     i = 0;
     for (group = 0; group < 2; group++) {
         for (slot = 0; slot < 4; slot++, p += 0x60) {
@@ -15562,7 +15562,7 @@ psm_found:
 
 void gap_data_ind(u16 cid, void *p_buf) {
 #pragma optimization_level 3
-    u8 *conn = lbl_803C3740 + 0xAC;
+    u8 *conn = gapControlBlock + 0xAC;
     u8 *res;
     u8 i;
 
@@ -15591,10 +15591,10 @@ void gap_congestion_ind(u16 cid, u16 congest) {
     u8 *res;
     u16 i;
 
-    if (lbl_803C3740[0x28] >= 4) {
+    if (gapControlBlock[0x28] >= 4) {
         bteLogMsg2(0xE0003, lbl_803173A8, congest, cid);
     }
-    p = lbl_803C3740 + 0xAC;
+    p = gapControlBlock + 0xAC;
     for (i = 0; i < 8; i++, p += 0x60) {
         if (p[0] != 0 && *(u16 *)(p + 6) == cid) {
             res = p;
@@ -15621,7 +15621,7 @@ void btm_cback(u32 index, void *param) {
 
     if (index >= 2) return;
 
-    p_elem = &lbl_803C3740[(u16)index * 0x10];
+    p_elem = &gapControlBlock[(u16)index * 0x10];
     if (p_elem[0xF] == 0) return;
 
     switch (*(u16 *)(p_elem + 0xC)) {
@@ -15629,17 +15629,17 @@ void btm_cback(u32 index, void *param) {
         inq_res.results = ((u8 *)param)[1];
         inq_res.status = ((u8 *)param)[0] == 0 ? 0 : 0x114;
         param = &inq_res;
-        if (lbl_803C3740[0x28] >= 4) {
+        if (gapControlBlock[0x28] >= 4) {
             bteLogMsg2(0xE0003, p_trace, inq_res.status, inq_res.results);
         }
         break;
     case 3:
         if (*(u16 *)param != 0) {
-            if (lbl_803C3740[0x28] >= 4) {
+            if (gapControlBlock[0x28] >= 4) {
                 bteLogMsg1(0xE0003, p_trace + 0x3C, *(u16 *)param);
             }
         } else {
-            if (lbl_803C3740[0x28] >= 4) {
+            if (gapControlBlock[0x28] >= 4) {
                 bteLogMsg0(0xE0003, p_trace + 0x70);
             }
         }
@@ -15659,7 +15659,7 @@ void btm_cback(u32 index, void *param) {
         default: res = 0x114; break;
         }
         *(u16 *)param = res;
-        if (lbl_803C3740[0x28] >= 4) {
+        if (gapControlBlock[0x28] >= 4) {
             bteLogMsg1(0xE0003, p_trace + 0x98, res);
         }
         break;
@@ -15686,7 +15686,7 @@ extern char lbl_80317558[];
 extern char lbl_8031759C[];
 /* GAP find-address-by-name callback: processes remote name read results during inquiry, updates the output record/status, invokes the completion callback, and clears the in-progress state. */
 void gap_find_addr_name_cb(void *param) {
-    u8 *cb = lbl_803C3740;
+    u8 *cb = gapControlBlock;
     u16 *result = (u16 *)(cb + 0x34);
     u8 *evt = (u8 *)param;
     void *inqRec;
@@ -15752,7 +15752,7 @@ extern void gap_find_addr_name_cb(void *);
  * callback and release the request.  param is BTM's inquiry result: byte 0 is
  * its tBTM_STATUS, byte 1 how many devices answered. */
 void gap_find_addr_inq_cb(u8 *param) {
-    u8 *cb = lbl_803C3740;
+    u8 *cb = gapControlBlock;
     u16 *result = gap_find_addr_result(cb);
     void *inqRec;
     u16 status;
