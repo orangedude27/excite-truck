@@ -75,6 +75,7 @@ extern void __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC(void*);
 extern void DrawList_ResetAndBeginMode2(int);
 #pragma push
 #pragma processor 750
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 #pragma pool_data on
 #pragma pool_strings off
@@ -94,6 +95,7 @@ void fn_8024BE04(void) {
     zero = lbl_8056390C;
     one = lbl_80563908;
     z = zero - lbl_80563910;
+    mp = m;
     for (i = 0;; i++) {
         m[0] = one; m[1] = zero; m[2] = zero; m[3] = zero;
         m[4] = one; m[5] = zero; m[6] = zero; m[7] = zero;
