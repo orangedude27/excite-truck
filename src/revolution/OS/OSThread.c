@@ -1089,5 +1089,3 @@ void OSSleepTicks(s64 ticks) {
     OSCancelAlarm(&alarm);
     OSRestoreInterrupts(enabled);
 }
-
-/* End of OSThread. */
