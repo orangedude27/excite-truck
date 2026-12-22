@@ -686,19 +686,19 @@ extern u8 sShadowMapReady;
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void loadShadowMapTextures(int arg0)
+/* Load the shadow-map scene's textures: register the env map (cenvmap/shwenv by mode), ambmap and imap, add every registered imap%d.tex to the numbered list, then create the 0x100 shadow-map render target and mark the set ready. */ void loadShadowMapTextures(int mode)
 {
   char name[0x20];
-  const char *first = "cenvmap.tex";
+  const char *envName = "cenvmap.tex";
   const char *texName;
   s32 i;
   s32 count;
   lbl_8048897C_entry *entries;
   s32 resource;
-  sShadowMapModeState = arg0;
+  sShadowMapModeState = mode;
   sTexturesLoaded = 1;
-  texName = first;
-  if (arg0 == 1)
+  texName = envName;
+  if (mode == 1)
   {
     texName = "shwenv.tex";
   }
@@ -721,7 +721,7 @@ void loadShadowMapTextures(int arg0)
 
   resource = createRenderTargetTexture(0x100, 0x100, 0, 1);
   sShadowMapTexture = resource;
-  setTextureSlotName(resource, first);
+  setTextureSlotName(resource, envName);
   setTextureSlotName(sEnvMapSlot, "bad*name.tex");
   TextureSlot_setModes(sShadowMapTexture, 6, 0x50);
   isNotShadowMapMode();
