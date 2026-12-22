@@ -172,6 +172,8 @@ void SeqTrack::ReleaseAllChannel(int release) {
     AxManager::GetInstance().UnlockUpdateVoicePriority();
 }
 
+// Pause (or unpause) every active channel on the track that is not already in
+// that state.
 void SeqTrack::PauseAllChannel(bool flag) {
     ut::AutoInterruptLock lock;
 
