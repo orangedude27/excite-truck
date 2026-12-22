@@ -231,12 +231,6 @@ int FileCd_create(void) {
 }
 #pragma cplusplus reset
 #pragma pop
-extern unsigned int lbl_8055D1B0;
-extern char lbl_8034D074[];
-extern char lbl_8034D098[];
-extern void DVDInit(void);
-extern void OSReport(const char *, ...);
-                           
 extern int DVDReadAsyncPrio(void *, void *, int, int, int, int);
 extern int DVDGetCommandBlockStatus(void *);
 extern unsigned int lbl_8055D1BC;
