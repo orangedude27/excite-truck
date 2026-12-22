@@ -310,14 +310,15 @@ bool SoundArchiveFileReader::ReadSoundArchivePlayerInfo(SoundArchive::SoundArchi
     return true;
 }
 
+/* Returns the label-string id of sound `id`, or INVALID_ID. */
 u32 SoundArchiveFileReader::GetSoundStringId(u32 id) const {
-    const SoundArchiveFile::SoundCommonInfo* info = impl_GetSoundInfo(id);
+    const SoundArchiveFile::SoundCommonInfo* pCmnInfo = impl_GetSoundInfo(id);
 
-    if (info == NULL) {
+    if (pCmnInfo == NULL) {
         return SoundArchive::INVALID_ID;
     }
 
-    return info->stringId;
+    return pCmnInfo->stringId;
 }
 
 u32 SoundArchiveFileReader::GetPlayerCount() const {
