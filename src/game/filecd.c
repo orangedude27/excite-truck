@@ -349,8 +349,6 @@ void FileCd_reportEmptyFormat(void) {
 extern unsigned char lbl_804DBAA0[];
 extern char lbl_8034D164[];
 extern int DVDReadPrio(void*, void*, int, int, int);
-extern int DVDReadAsyncPrio(void*, void*, int, int, int, int);
-extern int DVDGetCommandBlockStatus(void*);
 extern int DVDGetDriveStatus(void);
 extern void VIFlush(void);
 extern void VIWaitForRetrace(void);
