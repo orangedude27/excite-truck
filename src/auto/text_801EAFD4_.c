@@ -476,7 +476,6 @@ next:
     ((Dispatch *)object)->dispatch(argB, argA);
 }
 #pragma cplusplus reset
-/* Empty stub. */
 /* Empty placeholder in the scene-node/model-system module; no callers found. */ void noopModelSystemStub(void) {
 
 }
