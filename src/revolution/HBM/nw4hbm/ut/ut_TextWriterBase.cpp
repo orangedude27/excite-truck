@@ -215,7 +215,7 @@ template <typename charT> f32 TextWriterBase<charT>::PrintImpl(const charT* str,
             if (operation == OPERATION_NEXT_LINE) {
                 NW4HBMAssertPointerValid_Line(context.str, 1097);
 
-                if (IsDrawFlagSet(0x3, 0x1)) {
+                if (IsDrawFlagSet(DRAWFLAG_MASK_ALIGN_TEXT, DRAWFLAG_ALIGN_TEXT_CENTER)) {
                     int remain = length - (context.str - str);
                     f32 width = CalcLineWidth(context.str, remain);
                     f32 offset = (textWidth - width) / 2.0f;
