@@ -919,15 +919,15 @@ extern double __fabs(double);
 }
 #pragma cplusplus reset
 #pragma pop
-extern f32 getEBScaleFactor(void);
-#define gEBDefaultValue gEBDefaultScale
-/* Returns the EB ("Simple Model") scale parameter (default 0.5, overridable from the loaded resource archive). */ f32 getEBScaleFactor(void) {
-    return gEBDefaultValue;
+/* Returns the EB ("Simple Model") scale parameter (default 0.5, overridable from
+   the loaded resource archive). */
+f32 getEBScaleFactor(void) {
+    return gEBDefaultScale;
 }
-#undef gEBDefaultValue
 
-/* Run the EB ("Simple Model") resource fallback if the scene context was never loaded. */ void ensureEBSceneContextLoaded(void) {
-    // If the EB resource context was never loaded, run its fallback path.
+/* Run the EB ("Simple Model") resource fallback if the scene context was never
+   loaded. */
+void ensureEBSceneContextLoaded(void) {
     if (*(s32 *)&gEBSceneContext == 0) {
         loadEBResourceFallback();
     }
