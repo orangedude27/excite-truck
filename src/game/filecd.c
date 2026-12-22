@@ -135,10 +135,9 @@ void *FileDisk_allocNode(int size, const char *tag)
 #pragma scheduling on
 
 #pragma scheduling invalid_target
-/* Release a DVD file node back to the 16-slot "fdo" pool (FileDisk_allocNode hands
- * them out).  The node is the slot base plus one; if it isn't one of our
- * slots, panic with the owner pointer. */
-/* Return a FileDisk node to the fdo pool by clearing its slot's used flag; panic if the pointer is not one of our 16 nodes. */ void FileDisk_freeNode(void *node) {
+// Return a FileDisk node to the fdo pool by clearing its slot's used flag
+// (the node is the slot base plus one); panic if it isn't one of our 16 nodes.
+void FileDisk_freeNode(void *node) {
     unsigned char *slotBase;
     int slotIndex;
     slotBase = fdoPool;
