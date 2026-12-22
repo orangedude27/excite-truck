@@ -139,6 +139,7 @@ int SeqTrack::ParseNextTick(bool doNoteOn) {
     return 0;
 }
 
+// Stop every channel on the track immediately and clear the channel list.
 void SeqTrack::StopAllChannel() {
     ut::AutoInterruptLock lock;
     for (Channel* it = mChannelList; it != NULL; it = it->GetNextTrackChannel()) {
