@@ -343,13 +343,13 @@ u32 SoundArchiveFileReader::GetGroupCount() const {
 const char* SoundArchiveFileReader::GetSoundLabelString(u32 id) const { return GetString(GetSoundStringId(id)); }
 
 u32 SoundArchiveFileReader::GetSoundUserParam(u32 id) const {
-    const SoundArchiveFile::SoundCommonInfo* info = impl_GetSoundInfo(id);
+    const SoundArchiveFile::SoundCommonInfo* pCmnInfo = impl_GetSoundInfo(id);
 
-    if (info == NULL) {
+    if (pCmnInfo == NULL) {
         return 0;
     }
 
-    return info->userParam[0];
+    return pCmnInfo->userParam[0];
 }
 
 u32 SoundArchiveFileReader::GetFileCount() const {
