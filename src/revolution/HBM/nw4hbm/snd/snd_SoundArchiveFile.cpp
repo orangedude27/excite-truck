@@ -195,7 +195,6 @@ bool SoundArchiveFileReader::ReadStrmSoundInfo(u32 id, SoundArchive::StrmSoundIn
 }
 
 bool SoundArchiveFileReader::ReadWaveSoundInfo(u32 id, SoundArchive::WaveSoundInfo* info) const {
-
     const SoundArchiveFile::WaveSoundInfo* pSrc = impl_GetWaveSoundInfo(id);
 
     if (pSrc == NULL) {
