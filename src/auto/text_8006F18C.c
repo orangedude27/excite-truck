@@ -511,7 +511,7 @@ extern void port_release_port(void *);
 extern void rfc_check_mcb_active(void *);
 extern u8 gHiddControlBlock[];
 extern char lbl_80317700[];
-extern void fn_80086468(void *);
+extern void hidd_pm_timer(void *);
 u8 btm_sec_start_authorization(u8 *p);
 extern void *l2cu_allocate_lcb(u8 *);
 extern BOOLEAN l2cu_create_conn(void *);
@@ -3121,7 +3121,7 @@ typedef void (*hidd_pm_callback)(u32, u8, void *);
 extern void hidd_pm_proc_mode_change(s32 arg0, u8 arg1, s32 arg2);
 
 
-extern void fn_80086468(void *timer);
+extern void hidd_pm_timer(void *timer);
 
 
 extern s32 HID_HostGetSDPRecord(void *addr, void *p_db, u32 db_len, void *sdp_cback);

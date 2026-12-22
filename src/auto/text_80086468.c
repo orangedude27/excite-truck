@@ -512,7 +512,7 @@ extern void port_release_port(void *);
 extern void rfc_check_mcb_active(void *);
 extern u8 gHiddControlBlock[];
 extern char lbl_80317700[];
-extern void fn_80086468(void *);
+extern void hidd_pm_timer(void *);
 u8 btm_sec_start_authorization(u8 *p);
 extern void *l2cu_allocate_lcb(u8 *);
 extern BOOLEAN l2cu_create_conn(void *);
@@ -17042,7 +17042,7 @@ typedef void (*hidd_pm_callback)(u32, u8, void *);
 void hidd_pm_proc_mode_change(s32 arg0, u8 arg1, s32 arg2) {
     /* HID device power-mode change callback: on error notifies the host callback (event 4);
        on success updates mode/interval, reconciles a pending request (0x78) or on idle copies
-       the active power-mode params and arms a 0x3C-tick timer to fn_80086468, then notifies
+       the active power-mode params and arms a 0x3C-tick timer to hidd_pm_timer, then notifies
        the host callback (event 3) with the new interval. */
     u8 sp8;
     u16 spA;
@@ -17073,7 +17073,7 @@ void hidd_pm_proc_mode_change(s32 arg0, u8 arg1, s32 arg2) {
         memcpy(gHiddControlBlock + 0x70, gHiddControlBlock + 0x4C, 0xA);
         hidd_pm_set_now(gHiddControlBlock + 0x4C);
         gHiddControlBlock[0x6F] = 0;
-        *(void (**)(void *))(gHiddControlBlock + 0x44) = fn_80086468;
+        *(void (**)(void *))(gHiddControlBlock + 0x44) = hidd_pm_timer;
         btu_start_timer(gHiddControlBlock + 0x34, 0x16, 0x3C);
     }
     callback = *(hidd_pm_callback *)(gHiddControlBlock + 0xC4);
@@ -17081,7 +17081,7 @@ void hidd_pm_proc_mode_change(s32 arg0, u8 arg1, s32 arg2) {
 }
 
 /* Timer callback: copy the secondary saved power-mode params into the pending slot, apply them, and mark the mode as active. */
-void fn_80086468(void *timer) {
+void hidd_pm_timer(void *timer) {
     memcpy(gHiddControlBlock + 0x70, gHiddControlBlock + 0x56, 0xA);
     hidd_pm_set_now(gHiddControlBlock + 0x56);
     gHiddControlBlock[0x6F] = 1;
