@@ -945,7 +945,7 @@ typedef struct {
 
 extern u8 btmControlBlock[];
 extern u8 lbl_80316320[];
-extern char lbl_803164B8[];
+extern char btmWarningSetEventFilterFailedStr[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];
 extern u8 btmEscoConnRspNoResourcesStr[];
@@ -10654,7 +10654,7 @@ void btm_event_filter_complete(UINT8 *p_param) {
 
     if (*p_param != HCI_SUCCESS) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_WARNING)
-            bteLogMsg1(TRACE_LAYER_BTM | TRACE_TYPE_WARNING, lbl_803164B8, *p_param); /* "BTM Warning: Set Event Filter Failed (HCI returned 0x%x)" */
+            bteLogMsg1(TRACE_LAYER_BTM | TRACE_TYPE_WARNING, btmWarningSetEventFilterFailedStr, *p_param); /* "BTM Warning: Set Event Filter Failed (HCI returned 0x%x)" */
         status = BTM_ERR_PROCESSING;
     } else {
         status = BTM_SUCCESS;

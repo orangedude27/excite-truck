@@ -945,7 +945,7 @@ typedef struct {
 
 extern u8 btmControlBlock[];
 extern u8 lbl_80316320[];
-extern char lbl_803164B8[];
+extern char btmWarningSetEventFilterFailedStr[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];
 extern u8 btmEscoConnRspNoResourcesStr[];
