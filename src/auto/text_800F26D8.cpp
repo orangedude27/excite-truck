@@ -1407,12 +1407,6 @@ extern "C" const char lbl_80325A1C[];
 extern "C" const char lbl_803259F0[];
 extern "C" const char lbl_80325A60[];
 extern "C" const char lbl_80325A34[];
-#pragma push
-#pragma use_lmw_stmw off
-#pragma scheduling on
-extern "C" s32 SetupMram__Q36nw4hbm3snd18SoundArchivePlayerFPCQ36nw4hbm3snd12SoundArchivePvUl(void *self, const void *archive, void *buffer, u32 size);
-
-#pragma pop
 extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void *);
 extern "C" void SetPlayableSoundCount__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void detail_SetPlayableSoundLimit__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
