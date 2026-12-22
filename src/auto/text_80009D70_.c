@@ -471,7 +471,7 @@ void loadTrackResources(void* track)
     extern s32 loadStreamBankById(const char*);
     extern f32 lbl_805601F4;
     extern u8 kTrackPathFormat;
-    extern u8 lbl_80558A3C;
+    extern u8 kSpeechBankName;
 
     char* base = gTrackEffectNames;
     char* db = sWeatherValFile;
@@ -524,7 +524,7 @@ void loadTrackResources(void* track)
     }
     PostProgressMessage(db + 0x58, 1, 1, lbl_805601F4);
     notifyMixerOfEvent(db + 0x68);
-    speechBankId = (u32)loadStreamBankById((const char*)&lbl_80558A3C);
+    speechBankId = (u32)loadStreamBankById((const char*)&kSpeechBankName);
     advanceProgressMessage();
 }
 #pragma pop
