@@ -96,32 +96,6 @@ extern void rfc_send_msc();
 extern u8 HID_HostCloseDev(u8);
 static tBTM_STATUS btm_set_inq_event_filter(UINT8, UINT8 *);
 
-typedef struct {
-    u8 pad0[0x25];
-    u8 link_key[16];
-    u8 pad35[0x41];
-    u8 sec_flags_76;
-    u8 pad77[0x0A];
-    u8 sec_flags_81;
-} tBTM_SEC_DEV_REC_MATCH_VIEW;
-
-typedef struct {
-    u8 pad0[4];
-    u32 unk_0x04;
-    u8 pad08[0x10];
-    u16 hci_handle;
-    u8 pad1A[2];
-    u8 bd_addr[6];
-    u8 dev_class[3];
-    u8 pad25[0x10];
-    u8 sec_bd_name[0x41];
-    u8 sec_flags;
-    u8 pad77[8];
-    u8 sec_state;
-    u8 pad80;
-    u8 sm4;
-} tBTM_SEC_DEV_REC_DISCONNECT_VIEW;
-
 /* Number of extra link key notifiers registered in btm_cb (btm_cb+0x1924). */
 #define BTM_SEC_MAX_LINK_KEY_NOTIFY_CALLBACKS 2
 
