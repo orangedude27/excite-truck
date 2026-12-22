@@ -173,7 +173,7 @@ static s32 doCoverCallback(s32 ret, void* context) {
     dvdContext = (dvdContext_t*)context;
     	if (dvdContext->contextMagic != 0xFEEBDAED) {
         OSReport("(doCoverCallback) Error - context mangled!\n");
-        dvdContext->contextMagic = 0xfeebdaed;
+        		dvdContext->contextMagic = 0xFEEBDAED;
         goto out;
     }
     if (dvdContext->callback != NULL) {
