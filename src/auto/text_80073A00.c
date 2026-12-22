@@ -947,7 +947,7 @@ extern u8 lbl_80316320[];
 extern char lbl_803164B8[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];
-extern u8 lbl_80316570[];
+extern u8 btmEscoConnRspNoResourcesStr[];
 extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
@@ -958,7 +958,7 @@ extern char lbl_80315D00[];
 extern char lbl_8031669C[];
 extern char lbl_80317720[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
-extern u8 lbl_80316570[];
+extern u8 btmEscoConnRspNoResourcesStr[];
 extern u8 lbl_80315FBC[];
 
 typedef struct {

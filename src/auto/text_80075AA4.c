@@ -948,7 +948,7 @@ extern u8 lbl_80316320[];
 extern char lbl_803164B8[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];
-extern u8 lbl_80316570[];
+extern u8 btmEscoConnRspNoResourcesStr[];
 extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
@@ -959,7 +959,7 @@ extern char lbl_80315D00[];
 extern char lbl_8031669C[];
 extern char lbl_80317720[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
-extern u8 lbl_80316570[];
+extern u8 btmEscoConnRspNoResourcesStr[];
 extern u8 lbl_80315FBC[];
 
 typedef struct {
@@ -2475,7 +2475,7 @@ static void btm_esco_conn_rsp(UINT16 sco_inx, UINT8 hci_status, BD_ADDR bda, tBT
     p_buf = GKI_getpoolbuf(2); /* the HCI command to answer with */
     if (p_buf == 0) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_ERROR) {
-            bteLogMsg0(0xD0000, (void *)lbl_80316570); /* "btm_esco_conn_rsp -> No Resources" */
+            bteLogMsg0(0xD0000, (void *)btmEscoConnRspNoResourcesStr); /* "btm_esco_conn_rsp -> No Resources" */
         }
         return;
     }

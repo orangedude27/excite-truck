@@ -949,7 +949,7 @@ extern u8 lbl_80316320[];
 extern char lbl_803164B8[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];
-extern u8 lbl_80316570[];
+extern u8 btmEscoConnRspNoResourcesStr[];
 extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
@@ -960,7 +960,7 @@ extern char lbl_80315D00[];
 extern char lbl_8031669C[];
 extern char lbl_80317720[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
-extern u8 lbl_80316570[];
+extern u8 btmEscoConnRspNoResourcesStr[];
 extern u8 lbl_80315FBC[];
 
 typedef struct {
@@ -11484,7 +11484,7 @@ static void btm_esco_conn_rsp(UINT16 sco_inx, UINT8 hci_status, BD_ADDR bda, tBT
     p_buf = GKI_getpoolbuf(2); /* the HCI command to answer with */
     if (p_buf == 0) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_ERROR) {
-            bteLogMsg0(0xD0000, (void *)lbl_80316570); /* "btm_esco_conn_rsp -> No Resources" */
+            bteLogMsg0(0xD0000, (void *)btmEscoConnRspNoResourcesStr); /* "btm_esco_conn_rsp -> No Resources" */
         }
         return;
     }
@@ -12787,7 +12787,7 @@ void bta_sys_disable(void) {
 }
 
 tBTM_STATUS BTM_ChangeEScoLinkParms(u16 sco_inx, tBTM_CHG_ESCO_PARAMS *p_parms) {
-    u8 *strBase = lbl_80316570;
+    u8 *strBase = btmEscoConnRspNoResourcesStr;
     u8 *pp = (u8 *)p_parms;
     u8 *p_sco;
     u8 *p_setup;
@@ -12819,7 +12819,7 @@ tBTM_STATUS BTM_ChangeEScoLinkParms(u16 sco_inx, tBTM_CHG_ESCO_PARAMS *p_parms) 
         bteLogMsg1(0xD0002, strBase + 0x28C, *(u16 *)(p_sco + 0x185E));
     }
     if (btmControlBlock[0x27C0] >= 3) {
-        bteLogMsg6(0xD0002, lbl_80316570 + 0x8C, *(u32 *)(p_sco + 0x1868), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt);
+        bteLogMsg6(0xD0002, btmEscoConnRspNoResourcesStr + 0x8C, *(u32 *)(p_sco + 0x1868), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt);
     }
     if (btsnd_hcic_setup_esco_conn(*(u16 *)(p_sco + 0x185E), *(u32 *)(p_sco + 0x1868), *(u32 *)(p_setup + 4), *(u16 *)(pp + 0), *(u16 *)(p_setup + 0xA), *(pp + 4), temp_pkt) == 0) {
         return BTM_NO_RESOURCES;
