@@ -3253,7 +3253,4 @@ extern "C" void* __array_delete(void*, void*, int, int);
 extern "C" void Setup__Q46nw4hbm3snd6detail10StrmPlayerFPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeader(void *, const void *);
 extern "C" void Free__Q44nw4r3snd6detail14StrmBufferPoolFPv(void *, void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
-extern "C" f32 lbl_805610C0;
-extern "C" f32 lbl_805610C4;
-extern "C" const char lbl_80326768[];
-extern "C" const char lbl_803269A0[];
+
