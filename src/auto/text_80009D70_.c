@@ -50,7 +50,7 @@ body:
     if ((s8)c != 0) goto decr;
 }
 extern void boundedSprintf(void*, s32, void*, s32);
-extern u8 lbl_80558A14;
+extern u8 kCarPathFormat;
 extern void queueResourceSetTocLoad(void*);
 extern void releaseResourceSet(void*);
 extern void noopTrackEffectQueueHook(void);
@@ -252,7 +252,7 @@ u32 getTrackRootObject(void);
  * the resource callback (queueResourceSetTocLoad on load, releaseResourceSet
  * on release).  `carName` is a string pointer the callers pass as s32. */
 void formatCarPathAndCallback(void (*resourceCallback)(void *), s32 carName) DECOMP_DONT_INLINE {
-#define CAR_PATH_FMT lbl_80558A14 /* "%s.car" */
+#define CAR_PATH_FMT kCarPathFormat /* "%s.car" */
     char pathBuffer[0x20];
     ((void (*)(void *, s32, void *, s32, ...))boundedSprintf)(pathBuffer, 0x20, &CAR_PATH_FMT, carName);
     resourceCallback(pathBuffer);
