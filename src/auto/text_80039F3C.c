@@ -72,14 +72,23 @@ void cbForNandWriteFile(int writeResult) {
     }
 }
 
+#pragma push
+#pragma pool_data on
 void cbForNandOpenFile(int arg0) {
- char *base = lbl_8037B640;
- if (arg0 == 0) {
-  if (NANDWriteAsync(base, base+0x160, 0x80, cbForNandWriteFile, base+0x90) != 0 &&
-      NANDCloseAsync(base, cbForNandCloseFile, base+0x90) != 0 && lbl_8055D8D0 != 0) lbl_8055D8D0(2,0);
- } else if (lbl_8055D8D0 != 0) lbl_8055D8D0(2,0);
+    static char s_info[0x90];
+    static char s_cmd[0xD0];
+    static char s_buf[0x80];
+    if (arg0 == 0) {
+        if (NANDWriteAsync(s_info, s_buf, 0x80, cbForNandWriteFile, s_cmd) != 0 &&
+            NANDCloseAsync(s_info, cbForNandCloseFile, s_cmd) != 0 &&
+            sNandErrorReportCallback != 0) {
+            sNandErrorReportCallback(2, 0);
+        }
+    } else if (sNandErrorReportCallback != 0) {
+        sNandErrorReportCallback(2, 0);
+    }
 }
-
+#pragma pop
 /* NAND async step: open/create /shared2/test/dvderror.dat, or report failure via the registered callback. */
 /* Completion callback for NANDPrivateCreateAsync of /shared2/test/dvderror.dat: on success (0) or already-exists (-6), open the file for writing via NANDPrivateOpenAsync; report failure (2) through the registered callback if any step fails. */ void cbForNandCreateFile(int createResult) {
     if (createResult == 0 || createResult == -6) {
