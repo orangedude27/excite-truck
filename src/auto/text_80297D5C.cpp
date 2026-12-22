@@ -1014,7 +1014,6 @@ extern "C" void initEffectEntry(void *slots, unsigned int id) {
     *(float*)((char*)manager + 0xF8) = value;
 }
 
-#pragma scheduling invalid_target
 extern "C" void updateEffectDrawFades(void *arg0)
 {
   float dt = readFrameTime();
