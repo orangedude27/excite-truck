@@ -194,10 +194,11 @@ int FileCd_create(void) {
 
 #pragma push
 #pragma cplusplus on
-/* Open a DVD path as a FileDisk node from the fdo pool: seed vtable/owner, strip a leading prefix, fetch its info block, cursor at start; 0 on failure */ /* Open a file by path: allocate a FileDisk node from the fdo pool, resolve its DVD info and return it with its cursor at the start, or 0 on failure. */ extern "C" void *FileCd_open(void *owner, char *path) {
-    // filecd "open": carve a FileDisk node out of this TU's "fdo" pool, point it
-    // at "path" on the DVD and hand it back with its read cursor at the start of
-    // the file.  Returns 0 when the pool is full or the file is not on the disc.
+// Open a DVD path as a FileDisk node from the fdo pool: carve a node out of
+// the pool, point it at "path" on the DVD, fetch its info block and return it
+// with its read cursor at the start of the file; 0 when the pool is full or
+// the file is not on the disc.
+extern "C" void *FileCd_open(void *owner, char *path) {
     char pathBuf[0x100];
     FileDisk *file;
     char *pathName;
