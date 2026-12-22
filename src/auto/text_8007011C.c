@@ -434,7 +434,7 @@ extern void rfc_port_sm_disc_wait_ua(void *, s32, void *);
 extern void GAP_Init(void);
 extern void bta_sys_init(void);
 extern void fn_80071510(void *, s32, u8);
-extern u8 *lbl_80559018;
+extern u8 *pBtaPmCfg;
 extern u8 btaDmBondedDevList[];
 extern void bta_dm_pm_cback(u8, u8, u8, u8 *);
 extern void bta_dm_pm_btm_cback(void *, s8, s16, s8);
@@ -1929,7 +1929,7 @@ typedef const u8 (*tBTA_DM_ST_TBL)[BTA_DM_SEARCH_NUM_COLS];
 extern const tBTA_DM_ST_TBL bta_dm_search_st_tbl[];
 extern const tBTA_DM_ACTION bta_dm_search_action[];
 
-extern u8 *lbl_80559018;
+extern u8 *pBtaPmCfg;
 extern u8 *lbl_8055901C;
 extern u8 lbl_802EE8F0[];
 extern u8 lbl_80315188[];

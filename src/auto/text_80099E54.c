@@ -434,7 +434,7 @@ extern void rfc_port_sm_disc_wait_ua(void *, s32, void *);
 extern void GAP_Init(void);
 extern void bta_sys_init(void);
 extern void fn_80071510(void *, s32, u8);
-extern u8 *lbl_80559018;
+extern u8 *pBtaPmCfg;
 extern u8 btaDmBondedDevList[];
 extern void bta_dm_pm_cback(u8, u8, u8, u8 *);
 extern void bta_dm_pm_btm_cback(void *, s8, s16, s8);
@@ -6424,7 +6424,7 @@ BOOLEAN bta_dm_search_sm_execute(BT_HDR *p_msg) {
 void fn_8007403C(void) {
     /* Clear the BTA DM power-management state and, if PM is configured, register the PM callbacks. */
     memset(btaDmBondedDevList, 0, 0x2E);
-    if (lbl_80559018[1] != 0) {
+    if (pBtaPmCfg[1] != 0) {
         setBtaPmCallback((s32)bta_dm_pm_cback);
         BTM_PmRegister(3, btaDmControlBlock + 0x95,
                        (tBTM_PM_STATUS_CBACK *)bta_dm_pm_btm_cback);
@@ -6436,7 +6436,7 @@ void btaDmPmDeregister(void) {
     BTM_PmRegister(4, btaDmControlBlock + 0x95, 0);
 }
 
-extern u8 *lbl_80559018;
+extern u8 *pBtaPmCfg;
 extern u8 *lbl_8055901C;
 extern u8 lbl_802EE8F0[];
 extern u8 lbl_80315188[];
@@ -6466,7 +6466,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
             BTM_SetLinkPolicy(peer_addr, &policy);
         }
     }
-    cfg = lbl_80559018;
+    cfg = pBtaPmCfg;
     for (i = 1; i <= cfg[1]; i++) {
         if (id == cfg[i * 3] && (cfg[i * 3 + 1] == 255 || app_id == cfg[i * 3 + 1]))
             break;
@@ -6481,7 +6481,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
             break;
         }
     }
-    spec_idx = (cfgEnt = &lbl_80559018[i * 3])[2];
+    spec_idx = (cfgEnt = &pBtaPmCfg[i * 3])[2];
     if (lbl_8055901C[spec_idx * 74 + status * 8 + 2] == 0)
         return;
     for (j = 0; j < btaDmBondedDevList[0]; j++) {
@@ -6489,7 +6489,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
         if (id == entry[7] && app_id == entry[8] && bdcmp(entry + 1, peer_addr) == 0)
             break;
     }
-    cfgEnt = &lbl_80559018[i * 3];
+    cfgEnt = &pBtaPmCfg[i * 3];
     __repair_spec_idx_1 = cfgEnt[2];
     if (lbl_8055901C[__repair_spec_idx_1 * 74 + status * 8 + 2] == 16) {
         if (j != btaDmBondedDevList[0]) {
@@ -6562,7 +6562,7 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
         off = j * 9;
         if (bdcmp(btaDmBondedDevList + off + 1, peer_addr) != 0)
             continue;
-        cfg = lbl_80559018;
+        cfg = pBtaPmCfg;
         for (i = 1; i <= cfg[1]; i++) {
             if (cfg[i * 3] == btaDmBondedDevList[off + 7] &&
                 (cfg[i * 3 + 1] == 0xFF || cfg[i * 3 + 1] == btaDmBondedDevList[off + 8]))
