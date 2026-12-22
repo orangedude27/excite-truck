@@ -935,11 +935,11 @@ void ensureEBSceneContextLoaded(void) {
 #pragma cplusplus on
 extern "C" void mrModelUnregisterTextures(s32);
 extern "C" void releaseModelInstance(s32);
+/* Release side of the EB scene loader: when the model node has a valid instance
+   id (word 1 != -1) unregister its textures (textureId) and release the model
+   instance; when the node's type (word 0) is 1, notify the cached model system
+   (virtual slot 3) that the node is going away. */
 extern "C" void releaseEBModelNode(s32 unused, void *node, s32 textureId) {
-    /* Release side of the EB scene loader: when the model node has a valid
-       instance id (word 4 != -1) unregister its textures (textureId) and
-       release the model instance; when the node's type (word 0) is 1, notify
-       the cached model system (virtual slot 3) that the node is going away. */
     if (((s32 *)node)[1] != -1) {
         mrModelUnregisterTextures(textureId);
         releaseModelInstance(((s32 *)node)[1]);
