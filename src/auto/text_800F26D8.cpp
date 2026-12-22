@@ -428,26 +428,10 @@ struct SeqChannelObj_800F0E64 {
         sc[j] = v;
     }
 };
-extern "C" void UpdateChannelParam__Q46nw4hbm3snd6detail8SeqTrackFv(void *self);
-
-
-extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *, u8);
-extern "C" void clearChannelCallback(void *);
-
-#pragma push
-#pragma use_lmw_stmw off
-
-#pragma pop
-
 extern "C" void Stop__Q46nw4hbm3snd6detail7ChannelFv(void *);
-extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(void *, int);
 
 extern "C" const char lbl_80324690[];
 extern "C" const char lbl_803246D4[];
-#pragma push
-#pragma use_lmw_stmw off
-
-#pragma pop
 
 extern "C" void fn_800F1E50(void *object, f32 value) {
     /* Set the float field at offset 0x8 of object with interrupts disabled. */
