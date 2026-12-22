@@ -407,10 +407,10 @@ BOOL DVDLowStopMotor(BOOL eject, BOOL saving, DVDLowCallback callback) {
     s32 rv;
 
     requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    	dvdContext = newContext(callback, TRANSACTION_CB);
 
-    nextCommandBuf(&freeCommandBuf);
-    diCommand[freeCommandBuf].theCommand = 0xE3;
+	nextCommandBuf(&freeCommandBuf);
+	diCommand[freeCommandBuf].theCommand = 0xE3;
     diCommand[freeCommandBuf].arg[0] = eject;
     diCommand[freeCommandBuf].arg[1] = saving;
 
