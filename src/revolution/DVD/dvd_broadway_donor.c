@@ -721,7 +721,7 @@ BOOL DVDLowReportKey(DVDVideoReportKey* reportKey, u32 format, u32 lsn, DVDLowCa
     s32 rv;
 
     requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    dvdContext = newContext(callback, TRANSACTION_CB);
 
     nextCommandBuf(&freeCommandBuf);
     diCommand[freeCommandBuf].theCommand = 0xA4;
