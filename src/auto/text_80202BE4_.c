@@ -41,7 +41,7 @@ extern s32 sEnvMapSlot;
 extern s32 sEnvMapTexture;
 extern s32 lbl_8055ED0C;
 extern u8 sShadowMapEnabled;
-extern u8 lbl_8055ED08;
+extern u8 sShadowMapReady;
 extern int __cntlzw(unsigned int);
 extern f32 lbl_80563134, lbl_80563138, lbl_8056313C;
 extern void Texture_BindRenderTarget(s32);
@@ -644,7 +644,7 @@ void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 {
   u8 stack[0x60];
   Texture_BindRenderTarget(sShadowMapTexture);
-  if (lbl_8055ED08 != 0)
+  if (sShadowMapReady != 0)
   {
     selectViewTexture(sShadowMapTexture, 0);
     ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
@@ -670,7 +670,7 @@ void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
       fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) stack);
     }
     selectViewTexture(-1, 0);
-    lbl_8055ED08 = (short) (lbl_8055ED08 == 0);
+    sShadowMapReady = (short) (sShadowMapReady == 0);
   }
 }
 #pragma pop
@@ -681,7 +681,7 @@ extern s32 setTextureSlotName(s32, const char *);
 extern s32 TextureSlot_setModes(s32, s32, s32);
 extern s32 createRenderTargetTexture(s32, s32, s32, s32);
 extern const char lbl_8033BA88[];
-extern u8 lbl_8055ED08;
+extern u8 sShadowMapReady;
 #pragma push
 #pragma pool_data on
 #pragma pool_strings off
@@ -725,7 +725,7 @@ void loadShadowMapTextures(int arg0)
   setTextureSlotName(sEnvMapSlot, "bad*name.tex");
   TextureSlot_setModes(sShadowMapTexture, 6, 0x50);
   isNotShadowMapMode();
-  lbl_8055ED08 = 1;
+  sShadowMapReady = 1;
 }
 #pragma pop
 /* Release a resource handle slot if it is valid and mark it as unused (-2). */
