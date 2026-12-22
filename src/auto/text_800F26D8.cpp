@@ -1552,7 +1552,7 @@ extern "C" const char lbl_8032606C[];
 extern "C" const char lbl_80326094[];
 extern "C" const char lbl_803260AC[];
 extern "C" const char lbl_803260F0[];
-extern "C" u8 lbl_80326264[];
+extern "C" u8 kNullPointerMsg_2[];
 extern "C" u8 kLinkListHFile_2[];
 extern "C" u8 lbl_80326294[];
 extern "C" u8 kLinkListHFile_3[];
@@ -1997,7 +1997,7 @@ extern "C" void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3sn
   extern u8 kLinkListHFile_3[];
   extern u8 lbl_80326294[];
   extern u8 kLinkListHFile_2[];
-  extern u8 lbl_80326264[];
+  extern u8 kNullPointerMsg_2[];
 #pragma pop
 extern "C" void Cancel__Q46nw4hbm3snd6detail18SoundArchiveLoaderFv(void *);
 extern "C" void fn_800F7110(void *self, unsigned long taskId) {
@@ -2345,7 +2345,7 @@ static inline void SndPrioList_PopFront(u8 *list) {
 }
 static inline void SndPrioList_Insert(u8 *list, SndPrioListIter it, u8 *obj) {
     if (obj == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_2, 0x233, (const char *)lbl_80326264);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_2, 0x233, (const char *)kNullPointerMsg_2);
     }
     SndPrioListIter pos = it;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(list, &pos.node, obj + 0xC8);
@@ -2408,7 +2408,7 @@ static inline void SoundPlayer_InsertPriorityList_Str(s32 player, void *sound) {
         pos = *(void **)pos;
     }
     if (sound == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_2, 0x233, (const char *)lbl_80326264);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_2, 0x233, (const char *)kNullPointerMsg_2);
     }
     it = pos;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator((u8 *)(player + 0xC), &it, (u8 *)sound + 0xC8);
@@ -2670,7 +2670,7 @@ static inline void SoundPlayer_InsertPriorityList(s32 player, void *sound) {
         pos = *(void **)pos;
     }
     if (sound == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_2, 0x233, (const char *)lbl_80326264);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile_2, 0x233, (const char *)kNullPointerMsg_2);
     }
     it = pos;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator((u8 *)(player + 0xC), &it, (u8 *)sound + 0xC8);
