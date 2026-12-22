@@ -570,9 +570,11 @@ extern "C" void destroyCachedSubsystem(s32 *slot) {
     }
     *(ThreadObject **)slot = 0;
 }
-/* Load the Simple Model EB (FRAG) resource through the resource manager, build its object/material lists and optional extra setup, then open its parameter and sound archives and record their handles and default scale. */ extern "C" s32 loadEBResource(void *resourceMgr) {
-    /* Load the "Simple Model" EB resource (FARG, version 0x15), build its object
-       and material lists, then open its parameter/sound archives and record their handles. */
+/* Load the "Simple Model" EB resource (tag "FARG", version 0x15): byte-swap and
+   bind its display lists, build the object/material lists, then open its
+   parameter/sound archives and record their handles and the default scale
+   (overridden by an "MRJT" item of the parameter archive when present). */
+extern "C" s32 loadEBResource(void *resourceMgr) {
     u8 hasExtraSetup;
     u8 spare8;
     u32 spareSize;
@@ -582,14 +584,9 @@ extern "C" void destroyCachedSubsystem(s32 *slot) {
     char *archivePath;
     s32 handle;
 
-#define gEBContext gEBSceneContext
-#define gEBDefaultValue gEBDefaultScale
-#define gParamHandle gParamModelHandle
-#define gSoundHandle gSoundModelHandle
-
-    gEBContext = (s32 *)((void *(*)(void *, s32, u32 *, u32 *, u8 *, u8 *))getResourceData)(
+    gEBSceneContext = (s32 *)((void *(*)(void *, s32, u32 *, u32 *, u8 *, u8 *))getResourceData)(
         resourceMgr, 0x47524146, &version, &spareSize, &spare8, &hasExtraSetup);
-    if (gEBContext == 0)
+    if (gEBSceneContext == 0)
         goto no_resource;
     if (version != 0x15)
         goto bad_resource;
@@ -597,14 +594,14 @@ extern "C" void destroyCachedSubsystem(s32 *slot) {
     resetRenderScaleFactors();
     cacheEBValues();
     if (hasExtraSetup != 0) {
-        applyWordRelocation(gEBContext, (s32)gEBContext);
-        fixupDisplayList(*gEBContext, (s32)gEBContext);
-        resolveStoredPointer((char *)gEBContext + 4, (s32)gEBContext);
-        resolveStoredPointer((char *)gEBContext + 8, (s32)gEBContext);
-        fn_802CDDC8((void *)gEBContext[1], gEBContext[1]);
-        fn_802CDDC8((void *)gEBContext[2], gEBContext[2]);
+        applyWordRelocation(gEBSceneContext, (s32)gEBSceneContext);
+        fixupDisplayList(*gEBSceneContext, (s32)gEBSceneContext);
+        resolveStoredPointer((char *)gEBSceneContext + 4, (s32)gEBSceneContext);
+        resolveStoredPointer((char *)gEBSceneContext + 8, (s32)gEBSceneContext);
+        fn_802CDDC8((void *)gEBSceneContext[1], gEBSceneContext[1]);
+        fn_802CDDC8((void *)gEBSceneContext[2], gEBSceneContext[2]);
     }
-    initDisplayList(*gEBContext);
+    initDisplayList(*gEBSceneContext);
     ((void (*)(void))initCachedSubsystems)();
     goto common;
 
@@ -616,28 +613,25 @@ no_resource:
     initWorldGridWaterFallback();
 
 common:
-    gEBDefaultValue = sEBDefaultScale;
+    gEBDefaultScale = sEBDefaultScale;
     archivePath = strings + 0x194;
     if (isResourceRegistered(archivePath) != 0) {
         handle = mrModelCreateFromPath(archivePath, 0, 0);
-        gParamHandle = handle;
+        gParamModelHandle = handle;
         valueOut = 0;
         if (((s32 (*)(s32, void *, f32 **))findMRJTItemValue)(handle, strings + 0x1A0, &valueOut) != 0)
-            gEBDefaultValue = *valueOut;
+            gEBDefaultScale = *valueOut;
     } else {
-        gParamHandle = -1;
+        gParamModelHandle = -1;
     }
-    gSoundHandle = mrModelCreateFromPath(strings + 0x1B0, 0, 0);
-    return gEBContext != 0;
-
-#undef gSoundHandle
-#undef gParamHandle
-#undef gEBDefaultValue
-#undef gEBContext
+    gSoundModelHandle = mrModelCreateFromPath(strings + 0x1B0, 0, 0);
+    return gEBSceneContext != 0;
 }
 
 #pragma pop
 #pragma cplusplus reset
+/* Byte-swap the stored big-endian 32-bit offset in place, then add the context
+   base to make it a pointer (skip if zero). */
 void resolveStoredPointer(void *stored, s32 contextBase) {
     u8 b0, b1, b2, b3;
     /* Byte-swap the stored 32-bit word in place, then add the base address to
