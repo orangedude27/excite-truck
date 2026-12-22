@@ -612,7 +612,8 @@ OSThread* GXGetCurrentGXThread(void)
     return __GXCurrentThread;
 }
 
-void *GXInitVtxDescList(void) {
+void *GXInitVtxDescList(void)
+{
     void *previousThread = __GXCurrentThread;
     __GXCurrentThread = 0;
     return previousThread;
