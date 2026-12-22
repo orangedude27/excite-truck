@@ -13681,7 +13681,7 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
  */
 void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
     extern char btmSecAuthCompleteStr[]; /* "Security Manager: auth_complete status:%d State:%d" */
-    extern char lbl_80316B6C[]; /* "btm_restore_mode: Authen Enable -> %d" */
+    extern char btmRestoreModeAuthenEnableStr[]; /* "btm_restore_mode: Authen Enable -> %d" */
     extern BOOL btsnd_hcic_write_pin_type_8008543C(u32); /* = btsnd_hcic_write_auth_enable */
     extern u8 btm_sec_execute_procedure(void *);
     register tBTM_SEC_DEV_REC_FULL_VIEW *dev =
@@ -13706,7 +13706,7 @@ void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_DEBUG) {
             authen_enable = (btm_cb_security_mode == BTM_SEC_MODE_LINK);
             ((void (*)(u32, void *, u32))bteLogMsg1)(TRACE_LAYER_BTM | TRACE_TYPE_DEBUG,
-                                                      lbl_80316B6C, authen_enable);
+                                                      btmRestoreModeAuthenEnableStr, authen_enable);
         }
         btsnd_hcic_write_pin_type_8008543C(
             (u8)(btm_cb_security_mode == BTM_SEC_MODE_LINK));
@@ -13902,7 +13902,7 @@ extern UINT8 lbl_80316F14[];
  * callee-saved register over the whole function instead of reloading it.
  */
 void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) {
-    extern char lbl_80316B6C[]; /* "btm_restore_mode: Authen Enable -> %d" */
+    extern char btmRestoreModeAuthenEnableStr[]; /* "btm_restore_mode: Authen Enable -> %d" */
     tBTM_SEC_DEV_REC_FULL_VIEW *p_dev_rec;
     UINT8 rc;
     UINT8 *entry;
@@ -13938,7 +13938,7 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
             btmControlBlock[0x197B] = 0;
             if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_DEBUG)
                 ((void (*)(UINT32, void *, UINT32))bteLogMsg1)(
-                    TRACE_LAYER_BTM | TRACE_TYPE_DEBUG, lbl_80316B6C,
+                    TRACE_LAYER_BTM | TRACE_TYPE_DEBUG, btmRestoreModeAuthenEnableStr,
                     (btmControlBlock[0x1978] - BTM_SEC_MODE_LINK) == 0); /* security_mode */
             btsnd_hcic_write_pin_type_8008543C(/* = btsnd_hcic_write_auth_enable */
                 (UINT8)((btmControlBlock[0x1978] - BTM_SEC_MODE_LINK) == 0));
