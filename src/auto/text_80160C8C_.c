@@ -192,7 +192,7 @@ extern unsigned char lbl_8032FCB0[];
 extern int gCarTable[];
 extern float lbl_80561848;
 extern unsigned char sItemRegistry[0x10];
-extern int lbl_8055E304;
+extern int selectedSubtaskIndex;
 extern s32 sTitleAttrKey;
 extern s32 sNoAttrDefault;
 extern u8 gTutorialSkipSound;
@@ -650,11 +650,11 @@ void *clearGateChallengeEntryList(void *challenge, s32 deleteFlag) {
 
 #pragma dont_inline on
 /* Handles simple system events when available; event 3 clears a flag and runs cleanup, returning success. */
-/* Handles system event 3 for an active challenge task: clears the selected subtask index (lbl_8055E304) and restarts the physics fade via restartPhysicsFade, returning 1 if handled. */ s32 handleChallengeSystemEvent(s32 eventId) {
+/* Handles system event 3 for an active challenge task: clears the selected subtask index (selectedSubtaskIndex) and restarts the physics fade via restartPhysicsFade, returning 1 if handled. */ s32 handleChallengeSystemEvent(s32 eventId) {
     if (isChallengeTaskActive() != 0) {
         switch (eventId) {
         case 3:
-            lbl_8055E304 = 0;
+            selectedSubtaskIndex = 0;
             restartPhysicsFade();
             return 1;
         }
@@ -748,11 +748,11 @@ void initContestEntryList(void) {
     gTutorialSkipSound = 0;
     buildContestEntries();
     if (*(s32 *)(sItemRegistry + 4) > 1) {
-        lbl_8055E304 = 0;
+        selectedSubtaskIndex = 0;
         sCurrentContestEntry = **(s32 **)sItemRegistry;
     } else {
         sCurrentContestEntry = 0;
-        lbl_8055E304 = -1;
+        selectedSubtaskIndex = -1;
     }
     index = 0;
     byteOffset = 0;
@@ -916,7 +916,7 @@ extern s32 sTutorialLevelValue;
 #pragma cplusplus on
 /* Pick the contest entry at the selected menu index (if in range) into sCurrentContestEntry, run its virtual update (slot 0x18), and clear the entry-active flag. */ extern "C" void updateSelectedContestEntry(void) {
     // Select entry by index from the global list, call its virtual update (vfunc6), then clear active flag.
-    #define SELECTED_INDEX lbl_8055E304
+    #define SELECTED_INDEX selectedSubtaskIndex
     #define ENTRY_LIST_PTR *((char **)sItemRegistry)
     #define ENTRY_LIST_COUNT *(s32 *)(sItemRegistry + 4)
     #define CURRENT_ENTRY sCurrentContestEntry
@@ -1623,13 +1623,13 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
         }
         *(f32 *)(mgr+0x8C)+=lbl_80561858;
         if (mgr[0x90]) {
-            if (((Dummy_801638A0 *)mgr)->f8()&&lbl_8055E304==getUnlockedChallengeLevelCount()) {
+            if (((Dummy_801638A0 *)mgr)->f8()&&selectedSubtaskIndex==getUnlockedChallengeLevelCount()) {
                 s32 old=sTutorialLevelValue;
                 lbl_8055E2DC=1;
                 lbl_8055A0B4=old;
                 sTutorialLevelValue=old+1;
             } else lbl_8055E2DC=0;
-            lbl_8055E304=0;
+            selectedSubtaskIndex=0;
             if (*(s32 *)(sItemRegistry+4)>0) restartPhysicsFade();
         }
     }
@@ -2055,13 +2055,13 @@ done:
         }
         *(f32 *)(mgr + 0x8C) += lbl_80561858;
         if (mgr[0x90]) {
-            if (((State_80162BA8 *)mgr)->f10() && lbl_8055E304 == getUnlockedChallengeLevelCount()) {
+            if (((State_80162BA8 *)mgr)->f10() && selectedSubtaskIndex == getUnlockedChallengeLevelCount()) {
                 s32 stepCount = sTutorialLevelValue;
                 lbl_8055E2DC = 1;
                 lbl_8055A0B4 = stepCount;
                 sTutorialLevelValue = stepCount + 1;
             } else lbl_8055E2DC = 0;
-            lbl_8055E304 = 0;
+            selectedSubtaskIndex = 0;
             if (*(s32 *)(sItemRegistry + 4) > 0) restartPhysicsFade();
         }
     }
@@ -2408,8 +2408,8 @@ extern "C" void resetGateChallengeWithTimeout(void *arg0) {
     *(u8 *)(self + 0x56C) = 0;
     *(u8 *)(self + 0x56D) = 0;
     *(float *)(self + 0x574) = resetValue;
-    if (lbl_8055E304 > 0)
-        RingChallengeMaster_SelectSet(0, 0, lbl_8055E304 - 1);
+    if (selectedSubtaskIndex > 0)
+        RingChallengeMaster_SelectSet(0, 0, selectedSubtaskIndex - 1);
 }
 #pragma cplusplus reset
 #pragma scheduling on
@@ -2511,13 +2511,13 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         }
         *(f32 *)(mgr+0x8C)+=lbl_80561858;
         if (mgr[0x90]) {
-            if (((Dummy_801638A0 *)mgr)->f8()&&lbl_8055E304==getUnlockedChallengeLevelCount()) {
+            if (((Dummy_801638A0 *)mgr)->f8()&&selectedSubtaskIndex==getUnlockedChallengeLevelCount()) {
                 s32 prevStep=sTutorialLevelValue;
                 lbl_8055E2DC=1;
                 lbl_8055A0B4=prevStep;
                 sTutorialLevelValue=prevStep+1;
             } else lbl_8055E2DC=0;
-            lbl_8055E304=0;
+            selectedSubtaskIndex=0;
             if (*(s32 *)(sItemRegistry+4)>0) restartPhysicsFade();
         }
     }
@@ -3322,7 +3322,7 @@ extern s32 gCarCount;
  * array of pointers -- see initContestEntryList), and the entry the player picked, which
  * the manager makes its current sub-task (sCurrentContestEntry). */
 #define subtask_list sItemRegistry
-#define selected_subtask_index lbl_8055E304
+#define selected_subtask_index selectedSubtaskIndex
 
 /* The challenge level-select menu sub-task (vtable lbl_8032F790): the fields
  * resetLevelSelectMenu resets, initChallengeLevelSelectMenu seeds and handleMenuNavigationInput edits from menu input. */
@@ -3670,7 +3670,7 @@ void *__AXGetStudio_80165834(void) {
      * a cached object's virtual method (slot 12). Always returns 0. */
 #define cacheSlotActive gCarTable
 #define cacheTableBase sItemRegistry
-#define cacheObjectIndex lbl_8055E304
+#define cacheObjectIndex selectedSubtaskIndex
 #define cacheDefaultValue lbl_80561848
     struct CacheObject {
         virtual void f0();
