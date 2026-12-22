@@ -895,19 +895,20 @@ s32 OSResumeThread(OSThread* thread) {
     return prevSuspend;
 }
 
-/* Increment a thread's suspend count; if newly suspended, remove it from
- * scheduling or its wait queue as appropriate and trigger rescheduling. */
+/* Increment a thread's suspend count; if it was not suspended before, take it off
+ * the CPU or out of its wait queue as appropriate and trigger a reschedule. Returns
+ * the suspend count from before this call. */
 s32 OSSuspendThread(OSThread* thread) {
-    BOOL interrupts;
-    s32 previousSuspend;
+    BOOL enabled;
+    s32 prevSuspend;
     OSThread* next;
     OSThread* prev;
     OSThread* tail;
 
-    interrupts = OSDisableInterrupts();
-    previousSuspend = thread->suspend++;
+    enabled = OSDisableInterrupts();
+    prevSuspend = thread->suspend++;
 
-    if (previousSuspend == 0) {
+    if (prevSuspend == 0) {
         switch (thread->state) {
         case OS_THREAD_STATE_RUNNING:
             RunQueueHint = TRUE;
@@ -943,7 +944,7 @@ s32 OSSuspendThread(OSThread* thread) {
             thread->prev = tail;
             thread->next = NULL;
             thread->queue->tail = thread;
-            tail = thread;
+            tail = thread; // leftover of the SDK's queue code; never read again
 
             if (thread->mutex != NULL) {
                 UpdatePriority(thread->mutex->thread);
@@ -956,8 +957,8 @@ s32 OSSuspendThread(OSThread* thread) {
         __OSReschedule();
     }
 
-    OSRestoreInterrupts(interrupts);
-    return previousSuspend;
+    OSRestoreInterrupts(enabled);
+    return prevSuspend;
 }
 
 void OSSleepThread(OSThreadQueue* queue) {
