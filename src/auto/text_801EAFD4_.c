@@ -380,7 +380,9 @@ void applyFieldRelocation(void *field, s32 loadBase) {
     if (*(s32 *)field) *(s32 *)field += loadBase;
 }
 
-/* Empty stub in the Graf display-list fixup unit; no source callers, likely a vtable/callback slot. */ void noopGrafDisplayListStub(void) {
+/* Empty stub in the Graf display-list fixup unit; no source callers, likely a
+   vtable/callback slot. */
+void noopGrafDisplayListStub(void) {
 }
 
 #pragma dont_inline on
