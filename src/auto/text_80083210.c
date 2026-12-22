@@ -1292,7 +1292,6 @@ void DeleteFlushCallback(s32 status) {
 void fn_80068F28(s32 result) {
     extern void debugPrint(const char *, ...);
     extern char lbl_80313210[];
-    extern u8 wudCB[];
     extern void OSCancelAlarm(OSAlarm *);
     extern void postBtaDisableEvent(void);
     debugPrint(lbl_80313210, result, wudCB[0x11]);
