@@ -2931,9 +2931,9 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         if (dataPos) dataPos += 0x80000000;
         startPos = 0;
         switch (fmt) {
-        case 0: startPos = ((unsigned int)loopStart % 14) + (dataPos * 2) + (((unsigned int)loopStart / 14) * 16) + 2; break;
-        case 25: startPos = dataPos + loopStart; break;
-        case 10: startPos = (dataPos >> 1) + loopStart; break;
+        case AX_FORMAT_ADPCM: startPos = ((unsigned int)loopStart % 14) + (dataPos * 2) + (((unsigned int)loopStart / 14) * 16) + 2; break;
+        case AX_FORMAT_PCM8: startPos = dataPos + loopStart; break;
+        case AX_FORMAT_PCM16: startPos = (dataPos >> 1) + loopStart; break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     } else {
@@ -2942,9 +2942,9 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         if (zeroBuffer) zeroBuffer += 0x80000000;
         startPos = 0;
         switch (fmt) {
-        case 0: startPos = zeroBuffer * 2 + 2; break;
-        case 25: startPos = zeroBuffer; break;
-        case 10: startPos = zeroBuffer >> 1; break;
+        case AX_FORMAT_ADPCM: startPos = zeroBuffer * 2 + 2; break;
+        case AX_FORMAT_PCM8: startPos = zeroBuffer; break;
+        case AX_FORMAT_PCM16: startPos = zeroBuffer >> 1; break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     }
@@ -2954,9 +2954,9 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         if (dataPos) dataPos += 0x80000000;
         currentPos = 0;
         switch (fmt) {
-        case 0: currentPos = dataPos * 2 + 2; break;
-        case 25: currentPos = dataPos; break;
-        case 10: currentPos = dataPos >> 1; break;
+        case AX_FORMAT_ADPCM: currentPos = dataPos * 2 + 2; break;
+        case AX_FORMAT_PCM8: currentPos = dataPos; break;
+        case AX_FORMAT_PCM16: currentPos = dataPos >> 1; break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     }
@@ -2966,13 +2966,13 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         if (dataPos2) dataPos2 += 0x80000000;
         endPos = 0;
         switch (fmt) {
-        case 0: {
+        case AX_FORMAT_ADPCM: {
             unsigned int last = loopEnd - 1;
             endPos = (last % 14) + (dataPos2 * 2) + ((last / 14) * 16) + 2;
             break;
         }
-        case 25: endPos = dataPos2 + loopEnd - 1; break;
-        case 10: endPos = loopEnd + (dataPos2 >> 1) - 1; break;
+        case AX_FORMAT_PCM8: endPos = dataPos2 + loopEnd - 1; break;
+        case AX_FORMAT_PCM16: endPos = loopEnd + (dataPos2 >> 1) - 1; break;
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     }
