@@ -401,11 +401,6 @@ struct SeqChannelObj_800F0E64 {
         sc[j] = v;
     }
 };
-extern "C" void UpdateChannelParam__Q46nw4hbm3snd6detail8SeqTrackFv(void *self);
-
-
-extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *, u8);
-extern "C" void clearChannelCallback(void *);
 
 #pragma push
 #pragma use_lmw_stmw off
