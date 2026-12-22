@@ -15,40 +15,6 @@ extern char kTrailerLabel[8];
 extern char kEmptyString[1];
 extern f32 kF32Zero;
 
-typedef struct ListEntry_80009DC8 {
-    s32 kind;
-    char name[0x40];
-    char label[0x20];
-    f32 f64;
-    s32 key;
-    s32 key2;
-    union {
-        u8 raw;
-        struct {
-            u8 hi : 6;
-            u8 lo : 2;
-        };
-    } bits;
-    s32 f74;
-} ListEntry_80009DC8;
-
-static inline void StoreEntry_80009DC8(ListEntry_80009DC8 *dst, ListEntry_80009DC8 src) {
-    *dst = src;
-}
-
-static inline void CopyStr_80009DC8(char *dst, const char *src, s32 n) {
-    u8 c;
-    goto body;
-decr:
-    if (--n <= 0) {
-        dst[-1] = 0;
-        return;
-    }
-body:
-    c = *src++;
-    *dst++ = c;
-    if ((s8)c != 0) goto decr;
-}
 extern void boundedSprintf(void*, s32, void*, s32);
 extern u8 kCarPathFormat;
 extern void queueResourceSetTocLoad(void*);
