@@ -485,7 +485,6 @@ next:
 }
 
 #pragma dont_inline on
-/* Walk the node tree rooted at node using a dispatch context whose vtable is gModelNodeReleaseVtable. */
 /* Walk the scene node tree rooted at node with a temporary visitor context whose virtual callback releases each model node (releaseEBModelNode). */ void dispatchSceneNodes(s32 node) {
     s32 dispatchContext;
     dispatchContext = (s32)gModelNodeReleaseVtable;
