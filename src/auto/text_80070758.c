@@ -410,7 +410,7 @@ static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
 }
 extern uusb_cb_t lbl_803BD1E0;
 #define gUusbControl lbl_803BD1E0
-extern char lbl_803142C8[];
+extern char hcisuLogReadIntrDataCBStr[];
 extern char lbl_803BE240[];
 __declspec(section ".sdata") extern char lbl_80558FF8[];
 __declspec(section ".sdata") extern char lbl_80559000[];
@@ -4527,7 +4527,7 @@ void uusb_CloseDeviceCB(s8 status) {
 
 void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
     extern char lbl_803BD240[];
-    char *report = lbl_803142C8;
+    char *report = hcisuLogReadIntrDataCBStr;
     BT_HDR *copy;
     s32 size, i;
     u32 zero;
@@ -4577,7 +4577,7 @@ void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
     s32 size, i;
     u8 *p;
     BT_HDR *copy;
-    char *report=lbl_803142C8;
+    char *report=hcisuLogReadIntrDataCBStr;
     uusb_cb_t *control=&lbl_803BD1E0;
     if(control->state!=2) {
         if(control->at_0x28) OSReport(report+0x15c);
@@ -4620,9 +4620,9 @@ void uusb_issue_bulk_read(void) {
     /* Submit an asynchronous USB bulk read: grab a GKI buffer, build the event
        header whose length field points at a 32-byte-aligned payload area, then
        start the transfer into that area.  On failure, release the buffer. */
-    extern char lbl_803142C8[];
+    extern char hcisuLogReadIntrDataCBStr[];
     extern u16 GetGkiBufferSize(u32);
-    char *logBase = lbl_803142C8;
+    char *logBase = hcisuLogReadIntrDataCBStr;
     u8 *buf;
     u8 *dataBuf;
     s32 status;
@@ -4661,10 +4661,10 @@ void uusb_issue_bulk_read(void) {
 /* Submit an async USB interrupt read with a 32-byte-aligned payload; release
  * the GKI buffer if the transfer could not be started. */
 void uusb_issue_intr_read(void) {
-    extern char lbl_803142C8[];
+    extern char hcisuLogReadIntrDataCBStr[];
     extern u16 GetGkiBufferSize(u32);
     extern void uusb_ReadIntrDataCB(s32, BT_HDR *);
-    char *logBase = lbl_803142C8;
+    char *logBase = hcisuLogReadIntrDataCBStr;
     u8 *buf;
     u8 *dataBuf;
     s32 status;
@@ -4702,11 +4702,11 @@ void uusb_issue_intr_read(void) {
 void uusb_WriteCtrlDataCB(s32 arg0, void *arg1) {
 char *__repair_addr;
 
-    extern char lbl_803142C8[];
+    extern char hcisuLogReadIntrDataCBStr[];
     extern s32 IUSB_WriteCtrlMsgAsync(s32, s32, s32, s32, s32, u32, void *, void *, void *);
     register u8 *control;
     register int status = arg0;
-    register char *report = lbl_803142C8;
+    register char *report = hcisuLogReadIntrDataCBStr;
     u16 offset;
     u8 *temp;
 
@@ -4748,11 +4748,11 @@ __repair_addr = (char *)(control + 0x44);
 }
 #pragma pop
 void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
-    extern char lbl_803142C8[];
+    extern char hcisuLogReadIntrDataCBStr[];
     extern s32 IUSB_WriteBlkMsgAsync(s32, u32, u32, void *, void (*)(void), void *);
     register u8 *control;
     register int status = arg0;
-    register char *report = lbl_803142C8;
+    register char *report = hcisuLogReadIntrDataCBStr;
     u16 offset;
     if (lbl_803BD1E0.at_0x28 != 0) {
         OSReport(report + 0x518, status);
@@ -4827,7 +4827,7 @@ void UUSB_Register(tUUSB *uusb) {
     extern s32 lbl_8055DC60;
     extern s32 lbl_8055DC64;
     extern s32 lbl_80558FF0;
-    register char *report = lbl_803142C8;
+    register char *report = hcisuLogReadIntrDataCBStr;
     u8 *c = (u8 *)&lbl_803BD1E0;
     u8 pool0;
     u8 pool1;
@@ -4892,10 +4892,10 @@ void UUSB_Register(tUUSB *uusb) {
 
 
 void UUSB_Open(tUUSB *uusb, void *callback) {
-    extern char lbl_803142C8[];
+    extern char hcisuLogReadIntrDataCBStr[];
     extern s32 lbl_80558FF0;
     register uusb_cb_t *controlBlock = &lbl_803BD1E0;
-    register char *logBase = lbl_803142C8;
+    register char *logBase = hcisuLogReadIntrDataCBStr;
     u8 *controlBytes = (u8 *)controlBlock;
 
     /* Open the USB device: validate state/IDs, store callback, start I/O, reset counter. */
@@ -4936,7 +4936,7 @@ u16 UUSB_Write(s32 arg0, u8 *arg1, u16 arg2, BT_HDR *arg3) {
     extern s32 IUSB_WriteCtrlMsgAsync(s32, s32, s32, s32, s32, u32, void *, void *, void *);
     extern s32 IUSB_WriteBlkMsgAsync(s32, u32, u32, void *, void (*)(void), void *);
     s32 ret = 0;
-    char *report = lbl_803142C8;
+    char *report = hcisuLogReadIntrDataCBStr;
     uusb_cb_t *cb;
     u16 i;
     BT_HDR *buf;
