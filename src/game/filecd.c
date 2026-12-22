@@ -236,7 +236,6 @@ extern int DVDGetCommandBlockStatus(void *);
 extern unsigned int lbl_8055D1BC;
 extern char lbl_8034D180[];
 #define fileCdMsgDvdReadFails lbl_8034D180 /* "filecd: DVDRead fails!" */
-extern void DVDInit(void);
 extern int DVDClose(void *);
 extern void FileDisk_freeNode(void *);
 #pragma small_data off
