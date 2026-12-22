@@ -217,10 +217,12 @@ test:
 #pragma pool_strings off
 #pragma readonly_strings off
 void initEffectEmitterLists(void) {
-    char *base = (char *)&gPrimaryEmitterList;
-    clearEmitterList(base);
-    clearEmitterList(base + 0x104);
-    clearEffectTableCache(base + 0x208);
+    static char list0[0x104];
+    static char list1[0x104];
+    static char list2[0x104];
+    clearEmitterList(list0);
+    clearEmitterList(list1);
+    clearEffectTableCache(list2);
     gCurrentEmitter = 0;
     gEmitterCommitPending = 1;
     lbl_8055F748 = 0;
@@ -231,7 +233,7 @@ void resetEmitterListCaches(void) {
     noopEmitterCacheResetHook();
     resetEffectTableCacheCount(base + 0x208);
     resetEmitterListCount(base + 0x104);
-    resetEmitterListCount(base);
+    resetEmitterListCount(base + 0);
 }
 #pragma pop
 extern void clearEmitterList(void *);
