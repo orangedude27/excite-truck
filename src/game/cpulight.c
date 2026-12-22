@@ -439,13 +439,14 @@ void CpuLight_InvalidatePositionArray(void) {
 #pragma push
 #pragma optimization_level 2
 void enableCpuLighting(void) {
-    unsigned char enable;
+    #pragma opt_propagation off
+    int enable;
     gxApplyTransformRecord(0);
     drawFifoTriangles(0, 0, 0, 0);
     enable = 1;
-    GXSetZMode(enable, 3, enable);
-    GXSetNumChans(enable);
-    GXSetChanCtrl(4, 0, enable, enable, 0, 0, 2);
+    GXSetZMode(1, 3, 1);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
     gCpuLightEnableFlag = enable;
 }
 #pragma pop
