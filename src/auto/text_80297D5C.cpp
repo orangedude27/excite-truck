@@ -1018,31 +1018,25 @@ extern "C" void initEffectEntry(void *slots, unsigned int id) {
 extern "C" void updateEffectDrawFades(void *arg0)
 {
   float dt = readFrameTime();
-  float f2, f4, f5, f6;
   char *p = (char *) arg0;
-  f5 = onePointZero;
-  f4 = zeroConstantFloat;
-  f6 = lbl_80564594;
-  f2 = lbl_805645E0;
   for (int i = 0; i < 4; i++, p += 0x40)
   {
     int state = *((int *) (p + 0x34));
     if (state == 1)
     {
-      float val = (*((float *) (p + 0x3C))) + (dt * f6);
-      val = (f5 < val) ? (f5) : (val);
-      val = (val > f4) ? (val) : (f4);
+      float val = (*((float *) (p + 0x3C))) + (dt / 4.0f);
+      val = (1.0f < val) ? (1.0f) : (val);
+      val = (val > 0.0f) ? (val) : (0.0f);
       *((float *) (p + 0x3C)) = val;
     }
     else
       if (state == 2)
     {
-      double val = (*((float *) (p + 0x3C))) + ((-dt) * f6);
-      val = (f5 < val) ? (f5) : (val);
-      val = (val > f4) ? (val) : (f4);
+      float val = (*((float *) (p + 0x3C))) + ((-dt) / 4.0f);
+      val = (1.0f < val) ? (1.0f) : (val);
+      val = (val > 0.0f) ? (val) : (0.0f);
       *((float *) (p + 0x3C)) = val;
-      float fv = val;
-      if (((int) (f2 * fv)) < 1)
+      if (((int) (255.0f * (float)(double)val)) < 1)
       {
         *((int *) (p + 0x34)) = 0;
       }
