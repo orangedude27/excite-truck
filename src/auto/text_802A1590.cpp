@@ -614,41 +614,34 @@ extern "C" s32 s_optionFlags;
 extern "C" f32 lbl_80564738, lbl_8056473C;
 #pragma scheduling invalid_target
 extern "C" void fn_802A1CC4(void) {
-char *__repair_addr;
-
-    u8 config[0x90];
+    struct EfSettings cfg;
     void *name = lbl_803499E8;
     s32 enabled = ((s_optionFlags & 1) && (s_optionFlags & 8)) ? 1 : 0;
     if (enabled != 0) {
-        clearEffectArgs(config);
-        *(int *)(config + 0x04) = 0x80;
-__repair_addr = (char *)(config + 0x08);
-
-        *(f32 *)(__repair_addr) = 0.35f;
-        *(f32 *)(config + 0x0C) = 1.0f;
-        *(int *)(config + 0x00) = 0;
-        *(f32 *)(config + 0x10) = 1.0f;
-        *(f32 *)(config + 0x14) = 1.0f;
-        *(f32 *)(config + 0x18) = 1.0f;
-        *(f32 *)(config + 0x1C) = 1.0f;
-        *(f32 *)(config + 0x20) = 1.0f;
-        *(f32 *)(config + 0x24) = 1.0f;
-        *(f32 *)(config + 0x30) = 0.5f;
-        *(int *)(config + 0x44) = 5;
-        *(f32 *)(config + 0x50) = 1.0f;
-        *(f32 *)(config + 0x54) = 0.75f;
-        *(f32 *)(config + 0x58) = -0.25f;
-        *(f32 *)(config + 0x5C) = 0.25f;
-        *(f32 *)(config + 0x70) = 0.0f;
-        *(f32 *)(config + 0x68) = 0.0f;
-        *(f32 *)(config + 0x60) = 0.0f;
-        *(f32 *)(config + 0x6C) = 1.0f;
-        *(f32 *)(config + 0x64) = 1.0f;
-        *(f32 *)(config + 0x74) = 0.0f;
-        gTrailEffectHandle = ((int (*)(void *, void *, void *, int, f32, f32, f32, f32, f32, f32))createParticleEffect)(
-            config, lbl_803499F4, name, 0,
-            0.25f, -0.25f, 0.75f,
-            0.5f, 1.0f, 0.35f);
+        clearEffectArgs(&cfg);
+        cfg.maxEntries = 0x80;
+        cfg.life = lbl_8056472C;
+        cfg.phaseStep = lbl_80564730;
+        cfg.type = 0;
+        cfg.spawnRadiusX = lbl_80564730;
+        cfg.spawnHeight = lbl_80564730;
+        cfg.spawnRadiusZ = lbl_80564730;
+        cfg.spreadX = lbl_80564730;
+        cfg.spreadY = lbl_80564730;
+        cfg.spreadZ = lbl_80564730;
+        cfg.gravity = lbl_80564734;
+        cfg.priority = 5;
+        cfg.sizeSpeed = lbl_80564730;
+        cfg.size = lbl_80564738;
+        cfg.alphaFade = lbl_8056473C;
+        cfg.alpha = lbl_80564740;
+        cfg.redFade = zeroFloatConstant;
+        cfg.greenFade = zeroFloatConstant;
+        cfg.blueFade = zeroFloatConstant;
+        cfg.green = lbl_80564730;
+        cfg.blue = lbl_80564730;
+        cfg.red = zeroFloatConstant;
+        gTrailEffectHandle = ((s32 (*)(void *, void *, void *))createParticleEffect)(&cfg, lbl_803499F4, name);
     } else {
         gTrailEffectHandle = 0;
     }
@@ -1436,8 +1429,8 @@ extern "C" void fn_802A33D4(const void *arg0, const void *arg1, s32 arg2)
     }
   }
   {
-    s32 a0 = *((s32 *) (item + 0x7C));
     s32 a1 = *((s32 *) (item + 0x80));
+    s32 a0 = *((s32 *) (item + 0x7C));
     a[0] = a0;
     a[1] = a1;
     a[2] = *((s32 *) (item + 0x84));
@@ -1535,8 +1528,10 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
     if (*(const f32 *)((const char *)terrain + 8) > 2500.0f) {
         return;
     }
-    if (*(f32 *)(wheel + 0x98) < 5.0f && *(f32 *)(wheel + 0x94) < 10.0f) {
-        return;
+    if (*(f32 *)(wheel + 0x98) < 5.0f) {
+        if (*(f32 *)(wheel + 0x94) < 10.0f) {
+            return;
+        }
     }
     f32 sign = (*(f32 *)(wheel + 0x70) > 0.0f) ? 1.0f : -1.0f;
     f32 vel[3];
