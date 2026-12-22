@@ -355,13 +355,18 @@ extern void* memcpy(void*, const void*, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
-/* Read DVD data through the shared read buffer, retrying on drive errors and advancing the file cursor. */ int DVDFileReadBuffered(void *arg0, void *arg1, int arg2)
+/* Buffered read of len bytes from a DVD file node at its cursor: read the covering
+ * 32-byte-aligned sectors into the shared DVD buffer, retrying (and reporting the
+ * drive status) while the drive is unhappy, then copy out the requested bytes and
+ * advance the cursor.  Returns the byte count, 0 for an empty request, -1 on failure. */
+int DVDFileReadBuffered(void *node, void *dst, int len)
 {
-  struct DVDFile
+  struct Node
   {
-    char pad[4];
-    char info[1];
-    int cursor[0x21];
+    char vtable[4];   // 0x00
+    char handle[1];   // 0x04 the DVD handle used by the DVD services
+    int body[0x20];   // 0x08
+    int cursor;       // 0x88 next read position
   } *file;
   int filePos;
   int alignedPos;
@@ -373,15 +378,15 @@ extern void* memcpy(void*, const void*, unsigned int);
   int driveStatus;
   int blockStatus;
   int bytesToCopy;
-  if (arg2 == 0)
+  if (len == 0)
   {
     return 0;
   }
-  file = (struct DVDFile *) arg0;
-  filePos = *((int *) (((char *) arg0) + 0x88));
+  file = (struct Node *) node;
+  filePos = file->cursor;
   alignedPos = filePos & (~3);
   bufferOffset = filePos - alignedPos;
-  readSize = ((arg2 + bufferOffset) + 0x1F) & (~0x1F);
+  readSize = ((len + bufferOffset) + 0x1F) & (~0x1F);
   if (readSize > 0x20000)
   {
     readSize = 0x20000;
@@ -391,16 +396,16 @@ extern void* memcpy(void*, const void*, unsigned int);
   {
     if (attempt != 0)
     {
-      bytesRead = DVDReadPrio(file->info, gDvdReadBuffer, readSize, alignedPos, 2);
+      bytesRead = DVDReadPrio(file->handle, gDvdReadBuffer, readSize, alignedPos, 2);
     }
     else
     {
-      bytesRead = DVDReadAsyncPrio(file->info, gDvdReadBuffer, readSize, alignedPos, 0, 2);
+      bytesRead = DVDReadAsyncPrio(file->handle, gDvdReadBuffer, readSize, alignedPos, 0, 2);
       if (bytesRead > 0)
       {
         for (;;)
         {
-          blockStatus = DVDGetCommandBlockStatus(file->info);
+          blockStatus = DVDGetCommandBlockStatus(file->handle);
           if (blockStatus == 0)
           {
             break;
@@ -426,14 +431,14 @@ extern void* memcpy(void*, const void*, unsigned int);
   }
 
   bytesToCopy = bytesRead - bufferOffset;
-  if (bytesToCopy > arg2)
+  if (bytesToCopy > len)
   {
-    bytesToCopy = arg2;
+    bytesToCopy = len;
   }
   if (bytesToCopy > 0)
   {
-    memcpy(arg1, gDvdReadBuffer + bufferOffset, bytesToCopy);
-    *((int *) (((char *) arg0) + 0x88)) += bytesToCopy;
+    memcpy(dst, gDvdReadBuffer + bufferOffset, bytesToCopy);
+    file->cursor += bytesToCopy;
     return bytesToCopy;
   }
   if (bytesToCopy == 0)
