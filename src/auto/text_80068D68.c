@@ -480,7 +480,7 @@ extern void gap_inq_cb(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
 extern char lbl_8031A188[];
-extern char lbl_803192C0[];
+extern char rfcPortParNegIndLogStr[];
 extern char lbl_803192E0[];
 extern void *port_find_dlci_port(unsigned int);
 extern void rfc_port_timer_start(void *, u16);
@@ -21968,7 +21968,7 @@ void PORT_ParNegInd(void *mcb, u8 dlci, u16 mtu, u8 mode, u8 param) {
 
     port = (u8 *)port_find_mcb_dlci_port(mcb, dlci);
     if (lbl_803C4828[0x414] >= 4)
-        bteLogMsg2(0x90003, lbl_803192C0, dlci, mtu);
+        bteLogMsg2(0x90003, rfcPortParNegIndLogStr, dlci, mtu);
     if (port == 0) {
         port = (u8 *)port_find_dlci_port(dlci);
         if (port == 0) {

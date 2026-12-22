@@ -480,7 +480,7 @@ extern void gap_inq_cb(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
 extern char lbl_8031A188[];
-extern char lbl_803192C0[];
+extern char rfcPortParNegIndLogStr[];
 extern char lbl_803192E0[];
 extern void *port_find_dlci_port(unsigned int);
 extern void rfc_port_timer_start(void *, u16);
