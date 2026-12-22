@@ -237,7 +237,7 @@ extern char lbl_8034D180[];
 extern int DVDClose(void *);
 extern void FileDisk_freeNode(void *);
 #pragma small_data off
-extern char lbl_8034D0E4[];
+extern char fileCdMsgCloseFails[];
 #pragma small_data on
 /* Deleting destructor for a FileDisk DVD file node: reset its vtable, close the
  * embedded DVD handle when valid (logging failures), and release the node back
@@ -251,7 +251,7 @@ extern char lbl_8034D0E4[];
             *(void **)fileNode = &lbl_8034D130;
         }
         if (*((unsigned char *)fileNode + 0x80) != 0 && DVDClose((char *)fileNode + 4) == 0) {
-            Abend_Log((const char *)&lbl_8034D0E4, (char *)fileNode + 0x40);
+            Abend_Log((const char *)&fileCdMsgCloseFails, (char *)fileNode + 0x40);
         }
         if (freeSlot > 0) {
             releaseNode = FileDisk_freeNode;
