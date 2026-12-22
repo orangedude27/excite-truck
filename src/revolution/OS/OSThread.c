@@ -192,6 +192,8 @@ void OSClearStack(u8 val) {
     }
 }
 
+/* Put a thread on the tail of its priority's run queue, set its run-queue bit and
+ * tell the scheduler that the ready set changed. */
 static void SetRun(OSThread* thread) {
     OSThreadQueue* queue;
     OSThread* tail;
