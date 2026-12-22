@@ -18842,10 +18842,6 @@ done:
 extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
-extern char lbl_8031801C[];
-extern char lbl_80318040[];
-extern char lbl_8031806C[];
-extern char lbl_80318090[];
 u8 setL2capTraceLevel(u8 level) {
 #define L2CAP_TRACE_LEVEL_QUERY 0xFF /* 0xFF means "read without changing" */
     /* Set the L2CAP trace level in l2cb, or read it unchanged for the query value. */
