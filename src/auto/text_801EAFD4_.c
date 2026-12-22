@@ -960,8 +960,6 @@ extern "C" void releaseEBModelNode(s32 unused, void *node, s32 textureId) {
 }
 #pragma cplusplus reset
 #pragma pop
-/* Empty stub. */
 /* Unreferenced empty stub (blr only) at the end of the model-system unit. */ void noopStub801EC19C(void) {
-
 }
 
