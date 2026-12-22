@@ -60,6 +60,7 @@ template <typename charT> void TextWriterBase<charT>::SetCharSpace(f32 charSpace
     mCharSpace = charSpace;
 }
 
+// Extra spacing inserted between lines when laying out text.
 template <typename charT> f32 TextWriterBase<charT>::GetLineSpace() const { return mLineSpace; }
 
 template <typename charT> f32 TextWriterBase<charT>::GetCharSpace() const {
