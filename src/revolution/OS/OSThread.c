@@ -216,6 +216,7 @@ static void SetRun(OSThread* thread) {
     RunQueueHint = TRUE;
 }
 
+// Kept out of line on purpose: the original calls it from every run-queue removal.
 static void UnsetRun(OSThread* thread) DECOMP_DONT_INLINE {
     /* Remove a thread from its run queue and clear the run-queue bit if empty. */
     OSThreadQueue* queue;
