@@ -326,6 +326,7 @@ void SeqTrack::ChannelCallbackFunc(Channel* dropChannel, Channel::ChannelCallbac
 
     NW4HBMPanic_Line(553);
 }
+
 void SeqTrack::SetMute(SeqMute mute) {
     ut::AutoInterruptLock lock;
     switch (mute) {
