@@ -94,7 +94,7 @@ void __OSThreadInit(void) {
     thread->nextActive = NULL;
     OS_THREAD_QUEUE.tail = thread;
 
-    OSClearContext(&IdleContext);
+    OSClearContext(&Idle.ctx);
     Reschedule = 0;
 }
 
