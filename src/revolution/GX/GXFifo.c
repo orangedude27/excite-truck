@@ -39,6 +39,7 @@ static void __GXWriteFifoIntEnable(u8 hiWatermarkEn, u8 loWatermarkEn)
     GX_SET_CP_REG(1, __GXData->cpEnable);
 }
 
+// Enable/disable the CPU-GP FIFO link (cpEnable bit 4).
 static void __GXFifoLink(u8 en)
 {
     SET_REG_FIELD(__GXData->cpEnable, 1, 4, (en != 0) ? 1 : 0);
