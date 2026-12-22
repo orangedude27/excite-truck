@@ -162,7 +162,6 @@ extern "C" void Abend_Panic(const char *, ...);
 extern "C" void Abend_Log(const char *, ...);
 extern "C" char sGrafUnrecognizedModelType[];
 extern "C" char sFixupDisplayListUnrecognizedNodeType[];
-#pragma cplusplus on
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 extern "C" void fixupDisplayList(s32 firstNode, register s32 resourceBase) {
