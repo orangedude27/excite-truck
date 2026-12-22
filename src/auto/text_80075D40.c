@@ -1553,7 +1553,7 @@ extern void appMemFree(s32);
 
 
 __declspec(section ".sdata") extern u8 gHcisuTypeLengths[];
-__declspec(section ".sdata") extern u8 lbl_80560D00[];
+__declspec(section ".sdata") extern u8 gHcisuTypeMarkers[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma push

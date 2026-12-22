@@ -1600,7 +1600,7 @@ extern void uusbEventCallback(s32 event, s32 status);
 
 
 __declspec(section ".sdata") extern u8 gHcisuTypeLengths[];
-__declspec(section ".sdata") extern u8 lbl_80560D00[];
+__declspec(section ".sdata") extern u8 gHcisuTypeMarkers[];
 #pragma push
 #pragma use_lmw_stmw off
 extern s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1);

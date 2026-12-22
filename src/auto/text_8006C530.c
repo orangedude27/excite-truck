@@ -4297,7 +4297,7 @@ void gkiPoolFree(void *block) {
 }
 
 __declspec(section ".sdata") extern u8 gHcisuTypeLengths[];
-__declspec(section ".sdata") extern u8 lbl_80560D00[];
+__declspec(section ".sdata") extern u8 gHcisuTypeMarkers[];
 #pragma push
 #pragma use_lmw_stmw off
 s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1) {
@@ -4350,7 +4350,7 @@ for (;;) {
         if (*(void **)(var_r15 + var_r23) != 0) {
             *(u16 *)(*(u8 **)(var_r15 + var_r23) + 2) = 0;
             *(u16 *)*(u8 **)(var_r15 + var_r23) =
-                *(u16 *)(lbl_80560D00 + (var_r22[0x14] * 2) - 2);
+                *(u16 *)(gHcisuTypeMarkers + (var_r22[0x14] * 2) - 2);
             *(u16 *)(*(u8 **)(var_r15 + var_r23) + 4) = 0;
             var_r22[0x1A] = 1;
         } else {
