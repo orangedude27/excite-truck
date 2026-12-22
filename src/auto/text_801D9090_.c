@@ -53,7 +53,7 @@ struct MorphGroup {
     struct MorphGroup *next; // 0x54
 };
 // One "oml" item of the oml_lists sub-table of wlmodels.val, built by
-// buildModelListFromDtb and linked into the list at lbl_8055E964; fn_801D91D8 fills in
+// buildModelListFromDtb and linked into the list at lbl_8055E964; linkOmlSetsToMorphGroups fills in
 // groups from the morph groups that name it. Its models are the 2^groupCount
 // variants of the set, one per combination of its groups being active.
 struct OmlModelSet {
@@ -207,7 +207,7 @@ static inline int findOmlGroup(void *item, void *node)
   return -1;
 }
 
-void fn_801D91D8(void)
+void linkOmlSetsToMorphGroups(void)
 {
   extern void *lbl_8055E96C;
   extern void *lbl_8055E964;
@@ -249,7 +249,7 @@ struct MorphGroup *getMorphGroupByIndex(int steps) {
 // Start up the terrain morph / "wl model" system: build the morph group list
 // from mmorph.val's "morph_group" items (their regions resolved against
 // mregion.val), the "oml" model-set list from wlmodels.val, link the two
-// together (fn_801D91D8), and load the wlmap.mod model they drive.
+// together (linkOmlSetsToMorphGroups), and load the wlmap.mod model they drive.
 extern "C" void initTerrainMorphData(void) {
     extern char lbl_80339108[];        // wlDataNames: the table/model names below
     extern void *lbl_8055AD60;         // the string "oml"; only its address is passed on
@@ -275,7 +275,7 @@ extern "C" void initTerrainMorphData(void) {
             if (wlModelTable != 0) {
                 subTable = ((struct DtbTable *)wlModelTable)->get(base + nameOmlLists);
                 buildModelListFromDtb(&omlList, subTable, &lbl_8055AD60, 0);
-                fn_801D91D8();
+                linkOmlSetsToMorphGroups();
                 releaseValueFile(wlModelTable);
             }
             releaseValueFile(morphGroupTable);
