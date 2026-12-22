@@ -267,6 +267,7 @@ EXICallback EXISetExiCallback(EXIChannel chan, EXICallback callback) {
     return old;
 }
 
+/* Probe and attach each channel in turn, resetting its control registers. */
 void EXIProbeReset(void) {
     OS_EXI_LAST_INSERT[0] = OS_EXI_LAST_INSERT[1] = 0;
     Ecb[EXI_CHAN_0].lastInsert = Ecb[EXI_CHAN_1].lastInsert = 0;
