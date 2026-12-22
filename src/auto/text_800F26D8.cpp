@@ -3242,10 +3242,6 @@ extern "C" void VoiceCallbackFunc__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3s
 
 extern "C" const char lbl_80326C7C[];
 extern "C" const char lbl_80326C58[];
-#pragma push
-#pragma use_lmw_stmw off
-
-#pragma pop
 
 extern "C" void SetAdpcmLoopContext__Q56nw4hbm3snd6detail10StrmPlayer11LoadCommandFiPUs(void* self, int count, u16* values);
 
