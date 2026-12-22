@@ -17081,7 +17081,7 @@ void hidd_pm_proc_mode_change(s32 arg0, u8 arg1, s32 arg2) {
 }
 
 /* Timer callback: copy the secondary saved power-mode params into the pending slot, apply them, and mark the mode as active. */
-void hidd_pm_timer(void *timer) {
+/* GKI timer callback: copy the pending saved power-mode params (+0x56..+0x5F) over the active copy at +0x70, apply them with hidd_pm_set_now, and set the pending-mode flag at +0x6F. */ void hidd_pm_timer(void *timer) {
     memcpy(gHiddControlBlock + 0x70, gHiddControlBlock + 0x56, 0xA);
     hidd_pm_set_now(gHiddControlBlock + 0x56);
     gHiddControlBlock[0x6F] = 1;
