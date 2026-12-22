@@ -190,7 +190,7 @@ struct GameVirtualObject {
 };
 
 #pragma scheduling invalid_target
-void fn_800049C0(void) DECOMP_DONT_INLINE {
+void seedRngFromStartupCalendar(void) DECOMP_DONT_INLINE {
     struct NameTable { const char* names[10]; };
     struct { u32 date[6]; struct NameTable table; } local;
     int lang_result;
@@ -354,7 +354,7 @@ extern int fn_80028F94(char*, const char*, int);
     noopSceneCallbackInitHook();
     PumpSystemTasks();
     ClearKeyHistory();
-    fn_800049C0();
+    seedRngFromStartupCalendar();
 }
 
 #pragma scheduling invalid_target
