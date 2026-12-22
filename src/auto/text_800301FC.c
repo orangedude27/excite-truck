@@ -25,7 +25,7 @@ extern u8 gCCBuffers[];
 extern u16 lbl_8055D730;
 extern u16 gCCMask2;
 extern s32 lbl_8055D738;
-extern void *lbl_8055D744;
+extern void *gCCWritePtr;
 extern s32 lbl_8055D748;
 extern s32 AXRmtCpuPtr;
 extern s32 AXRmtDspPtr;
@@ -869,7 +869,7 @@ void *gdev_cc_initialize(void)
 {
   u8 *ret = &gCCBuffers[lbl_8055D748 * 0x300];
   lbl_8055D748 = (lbl_8055D748 + 1) & 1;
-  lbl_8055D744 = &gCCBuffers[lbl_8055D748 * 0x300];
+  gCCWritePtr = &gCCBuffers[lbl_8055D748 * 0x300];
   return ret;
 }
 
@@ -910,7 +910,7 @@ enum {
  * getCCMessageItemCount hands back, and the buffer is flushed to memory at the end.
  * Called by AXOutNewFrame and by the audio start-up AXOutInit. */
 /* Build the DSP command buffer describing voice block, DMA buffer, AUX inputs and ring lists, then flush it to the DSP. */ /* Build the DSP command buffer describing voice block, DMA buffer, AUX inputs and ring lists, then flush it to the DSP. */ void CircleBufferReadBytes(u32 voiceBlock, u32 dmaBuffer, void *ringLists) {
-#define ccWritePtr  lbl_8055D744 /* write position in the current CC buffer */
+#define ccWritePtr  gCCWritePtr /* write position in the current CC buffer */
 #define ccMessageId lbl_8055D73C /* running total of the items written */
 #define ccMode      lbl_8055D740 /* audio mode; 2 selects the DPL2 items */
 #define ccReady     lbl_8055D738 /* send the wave table item when set */
@@ -1181,7 +1181,7 @@ void CircleBufferWriteBytes(void) {
        flag it ready, and load the three 16-bit CC mask values (0x8000). */
 #define ccMode        lbl_8055D740
 #define ccBufferIndex lbl_8055D748
-#define ccWritePtr    lbl_8055D744
+#define ccWritePtr    gCCWritePtr
 #define ccReady       lbl_8055D738
 #define ccMask1       gCCMask1
 #define ccMask2       gCCMask2

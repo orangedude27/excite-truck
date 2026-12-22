@@ -21,7 +21,7 @@ extern u16 gCCMask2;
 extern u16 gCCMask1;
 extern u32 lbl_8055D738;
 extern u32 lbl_8055D740;
-extern u32 lbl_8055D744;
+extern u32 gCCWritePtr;
 extern u32 lbl_8055D748;
 
 void usr_puts_serial(void) {
@@ -35,7 +35,7 @@ void* gdev_cc_initialize(void) {
     u32 next = (old + 1) & 1;
 
     lbl_8055D748 = next;
-    lbl_8055D744 = (u32)gCCBuffers + next * 0x300;
+    gCCWritePtr = (u32)gCCBuffers + next * 0x300;
 
     return &gCCBuffers[old * 0x300];
 }
@@ -45,7 +45,7 @@ void CircleBufferWriteBytes(void) {
 
     lbl_8055D740 = 0;
     lbl_8055D748 = 0;
-    lbl_8055D744 = (u32)gCCBuffers;
+    gCCWritePtr = (u32)gCCBuffers;
     lbl_8055D738 = 1;
     gCCMask1 = mask;
     gCCMask2 = mask;
