@@ -540,13 +540,13 @@ extern "C" void initCachedSubsystems(void) {
 }
 #pragma cplusplus reset
 
-/* No-op stub. */
-/* Empty placeholder in the scene-node/model-system module; no callers found. */ void noopSceneNodeStub(void) {
-
+/* Empty placeholder in the scene-node/model-system module; no callers found. */
+void noopSceneNodeStub(void) {
 }
 
-/* Call a zero-arg getter, store its result in the cache slot, and return that value. */ s32 cacheGetterResult(s32 *cacheSlot, s32 getter) {
-    /* Calls a zero-argument getter, stores its result in a cache slot, and returns that value. */
+/* Call the zero-argument getter, store its result in the cache slot, and return
+   that value. */
+s32 cacheGetterResult(s32 *cacheSlot, s32 getter) {
     register s32 (*get)(void) = (s32 (*)(void))getter;
     register s32 *slot = cacheSlot;
     *slot = get();
@@ -556,8 +556,9 @@ extern "C" void initCachedSubsystems(void) {
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
-/* Destroy the cached subsystem object in this slot with the virtual deleting destructor, then clear the slot. */ extern "C" void destroyCachedSubsystem(s32 *slot) {
-    /* Destroy the cached subsystem object stored in this slot, if any, and clear the slot. */
+/* Destroy the cached subsystem object in this slot with the virtual deleting
+   destructor, then clear the slot. */
+extern "C" void destroyCachedSubsystem(s32 *slot) {
     class ThreadObject {
     public:
         virtual void destroy(int);
