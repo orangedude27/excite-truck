@@ -48,7 +48,10 @@ static inline void initLast_8027AB54(Last8027AB54 *last) {
 void fn_8027AB54(void) {
     fn_8000D838(lbl_8055F628);
     sState_804A21E8[0] = 0;
-    initState_8027AB54(sState_804A21E8);
+    sState_804A21E8[1] = 0x7B;
+    sState_804A21E8[2] = 0;
+    sState_804A21E8[3] = 0;
+    sState_804A21E8[4] = 0;
     lbl_8055F630 = 0x7F000000;
     initObj_8027AB54(&sObj1_804A278C);
     __register_global_object(&sObj1_804A278C, deleteObjectIfFlagged, sDtor1_804A2780);
