@@ -405,13 +405,13 @@ bool SoundArchiveFileReader::ReadFilePos(u32 fileId, u32 id, SoundArchive::FileP
         return false;
     }
 
-    const SoundArchiveFile::FileInfo* info = Util::GetDataRefAddress0(pFileTable->items[fileId], mInfo);
+    const SoundArchiveFile::FileInfo* pFileInfo = Util::GetDataRefAddress0(pFileTable->items[fileId], mInfo);
 
-    if (info == NULL) {
+    if (pFileInfo == NULL) {
         return false;
     }
 
-    const SoundArchiveFile::FilePosTable* pPosTable = Util::GetDataRefAddress0(info->filePosTableRef, mInfo);
+    const SoundArchiveFile::FilePosTable* pPosTable = Util::GetDataRefAddress0(pFileInfo->filePosTableRef, mInfo);
 
     if (pPosTable == NULL) {
         return false;
