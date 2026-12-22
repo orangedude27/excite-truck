@@ -111,8 +111,8 @@ extern "C" void visitSceneNodes(s32 *firstNode, void *context) {
 #pragma dont_inline off
 
 #pragma dont_inline on
-/* Reset the pair of global float scale factors (passed to the scene render call) to 1.0. */
-/* Reset the pair of global float scale factors passed to the scene render call to 1.0. */ void resetRenderScaleFactors(void) {
+/* Reset the pair of global float scale factors passed to the scene render call to 1.0. */
+void resetRenderScaleFactors(void) {
     gRenderScaleFactors[0] = scaleOne;
     gRenderScaleFactors[1] = scaleOne;
 }
