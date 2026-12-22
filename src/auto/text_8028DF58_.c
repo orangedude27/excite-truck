@@ -219,7 +219,7 @@ test:
 static char sEmitterList0[0x104];
 static char sEmitterList1[0x104];
 static char sEmitterList2[0x104];
-void initEffectEmitterLists(void) {
+/* Resets the effect emitter state at init: empties the three emitter lists and the table cache, clears the current-emitter index, marks a commit pending and zeroes the shared emitter word. */ void initEffectEmitterLists(void) {
     clearEmitterList(sEmitterList0);
     clearEmitterList(sEmitterList1);
     clearEffectTableCache(sEmitterList2);
