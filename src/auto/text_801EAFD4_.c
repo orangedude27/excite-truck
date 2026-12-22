@@ -929,7 +929,6 @@ extern double __fabs(double);
 }
 #pragma cplusplus reset
 #pragma pop
-extern f32 gEBDefaultScale;
 extern f32 getEBScaleFactor(void);
 #define gEBDefaultValue gEBDefaultScale
 /* Returns the EB ("Simple Model") scale parameter (default 0.5, overridable from the loaded resource archive). */ f32 getEBScaleFactor(void) {
