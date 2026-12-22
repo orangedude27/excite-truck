@@ -490,8 +490,8 @@ extern "C" void FileDisk_seekRelative(void *file, int delta) {
     ((Dummy_802E4688 *)file)->m6(offset + delta);
 }
 #pragma cplusplus off
-/* FileDisk::flush (vtable slot 0x28) - a DVD file node is read-only and buffered
- * by the DVD services, so there is nothing for it to flush. */
-/* FileDisk::flush (vtable slot 0x28): no-op — disc nodes are read-only and buffered by the DVD services, so nothing needs flushing. */ void FileDisk_flush(void) {
+// FileDisk::flush (vtable slot 0x28): no-op -- disc nodes are read-only and
+// buffered by the DVD services, so nothing needs flushing.
+void FileDisk_flush(void) {
 }
 
