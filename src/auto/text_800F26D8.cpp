@@ -3148,7 +3148,7 @@ extern "C" const char lbl_80326B8C[];
 extern "C" const char lbl_8032687C[];
 #pragma push
 #pragma small_data off
-extern "C" u8 memorySoundArchive[];
+
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void UpdateBufferAllPlayers__Q46nw4hbm3snd6detail10StrmPlayerFv(void);
