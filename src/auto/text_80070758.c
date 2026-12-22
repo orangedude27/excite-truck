@@ -11830,7 +11830,7 @@ void btuScoDataFree(void *p_msg) {
 }
 
 /* Initializes a BTA protocol timer control block with its period (ms) and timer id. */
-void ptim_timer_init(void *p_cb, s32 period, u8 timer_id) {
+/* Initialize a BTA protocol timer control block: clear its timer list queue, set its period (ms) and GKI timer id. */ void ptim_timer_init(void *p_cb, s32 period, u8 timer_id) {
     initTimerListQueue(p_cb);
     ((tPTIM_CB *)p_cb)->period = period;
     ((tPTIM_CB *)p_cb)->timer_id = timer_id;
