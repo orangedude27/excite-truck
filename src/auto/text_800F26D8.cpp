@@ -3152,8 +3152,6 @@ extern "C" const char lbl_8032687C[];
 #pragma push
 #pragma use_lmw_stmw off
 
-extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC490(void);
-
 #pragma push
 #pragma small_data off
 #pragma use_lmw_stmw off
