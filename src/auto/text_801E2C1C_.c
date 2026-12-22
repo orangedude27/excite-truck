@@ -309,7 +309,7 @@ extern char lbl_803398E4[];
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-#pragma scheduling 603
+#pragma scheduling off
 void computeWorldTransform(void *out, void *in, s32 arg2) {
     struct Matrix { s32 m[9]; };
     struct Vector { s32 v[3]; };
@@ -337,7 +337,9 @@ void computeWorldTransform(void *out, void *in, s32 arg2) {
         register s32 a2;
         register s32 a1;
         register s32 a0;
-        a0=src[0]; a1=src[1]; a2=src[2]; a3=src[3];
+        s32 temp;
+        temp = src[0];
+        a0=temp; a1=src[1]; a2=src[2]; a3=src[3];
         a4=src[4]; a5=src[5]; a6=src[6]; a7=src[7];
         a8=src[8]; a9=src[9]; a10=src[10]; a11=src[11];
         ((s32 *)&local.parent)[0]=a0; ((s32 *)&local.parent)[1]=a1; ((s32 *)&local.parent)[2]=a2; ((s32 *)&local.parent)[3]=a3;
