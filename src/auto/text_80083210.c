@@ -7325,7 +7325,7 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
      * change.  A rejected transaction is reported to the application callback
      * straight away instead. */
     extern char hidHostWriteDevErrorStr[]; /* "HID_HostWriteDev Error %d" */
-    extern char lbl_8031555C[]; /* "bta_hh_write_dev_act:: cmd type = %d" */
+    extern char btaHhWriteDevActCmdTypeStr[]; /* "bta_hh_write_dev_act:: cmd type = %d" */
     u8 *p_cb = (u8 *)p_dev;     /* tBTA_HH_DEV_CB: addr +0x08, w4_evt +0x10, app_id +0x15, hid_handle +0x16, vp +0x17 */
     u8 *p_cmd = (u8 *)p_msg;    /* tBTA_HH_DATA::api_sndcmd: t_type +0x08, param +0x09, rpt_id +0x0A, data +0x0C, p_data +0x10 */
     tBTA_HH_CBDATA cbdata = {BTA_HH_OK, 0};
@@ -7365,7 +7365,7 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
     case HID_TRANS_DATAC:
     default: /* not expected */
         if (sBtaTraceLevel >= 5) /* APPL_TRACE_DEBUG1 */
-            bteLogMsg1(0x504, lbl_8031555C, p_cmd[8]);
+            bteLogMsg1(0x504, btaHhWriteDevActCmdTypeStr, p_cmd[8]);
         break;
     }
 
