@@ -119,6 +119,8 @@ OSThread* OSGetCurrentThread(void) {
     return OS_CURRENT_THREAD;
 }
 
+/* Bring the thread in from the scheduler and load its saved context: the caller
+ * does not come back on this thread's stack. */
 static void __OSSwitchThread(OSThread* thread) {
     OSSetCurrentThread(thread);
     OSSetCurrentContext(&thread->context);
