@@ -119,6 +119,8 @@ void GXCPInterruptHandler(__OSInterrupt interrupt, OSContext* context)
     }
 }
 
+// Initialize a FIFO descriptor over [base, base+size): set its limits to the
+// default watermarks (size-16K hi, half size lo) and its pointers to base.
 void GXInitFifoBase(GXFifoObj* fifo, void* base, u32 size)
 {
     __GXFifoObj* realFifo = (__GXFifoObj*)fifo;
