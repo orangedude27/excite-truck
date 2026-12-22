@@ -65,7 +65,7 @@ public:
 #pragma pop
 typedef struct VObj { struct VObjVt { int pad[8]; void (*fn)(struct VObj *, int); } *vt; char pad[0x84]; int off; } VObj;
 typedef struct VtObj88 { struct VtObj88Vt { int pad[8]; void (*fn)(struct VtObj88 *, int); } *vt; char pad[0x84]; int off; } VtObj88;
-extern unsigned int lbl_8055FF38;
+extern unsigned int gFileCdBlock;
 extern unsigned int lbl_8055D1B0;
 extern char lbl_8034D074[];
 extern char lbl_8034D098[];
@@ -97,9 +97,9 @@ extern void Abend_Log(const char *, ...);
 extern char lbl_8034D198[];
 #define fileCdMsgWriteNotSupported lbl_8034D198 /* "filecd: write not supported (%s)" */
 // "fds" allocator for the FileCd unit: ignores size/tag and always hands out
-// this TU's one static block lbl_8055FF38.
+// this TU's one static block gFileCdBlock.
 unsigned int *allocFileCdBlock(void) {
-#define fileCdBlock lbl_8055FF38
+#define fileCdBlock gFileCdBlock
     return &fileCdBlock;
 #undef fileCdBlock
 }
