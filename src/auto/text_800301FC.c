@@ -21,7 +21,7 @@ extern void noopTrkReadCallback(void);
 extern void AXOutQuit(void);
 extern void CircleBufferWriteBytes(void);
 extern void *lbl_8055D740;
-extern u8 lbl_8035E820[];
+extern u8 gCCBuffers[];
 extern u16 lbl_8055D730;
 extern u16 gCCMask2;
 extern s32 lbl_8055D738;
@@ -867,9 +867,9 @@ void* getCCMessageItemCount(void) {
 #pragma dont_inline on
 void *gdev_cc_initialize(void)
 {
-  u8 *ret = &lbl_8035E820[lbl_8055D748 * 0x300];
+  u8 *ret = &gCCBuffers[lbl_8055D748 * 0x300];
   lbl_8055D748 = (lbl_8055D748 + 1) & 1;
-  lbl_8055D744 = &lbl_8035E820[lbl_8055D748 * 0x300];
+  lbl_8055D744 = &gCCBuffers[lbl_8055D748 * 0x300];
   return ret;
 }
 
@@ -1188,7 +1188,7 @@ void CircleBufferWriteBytes(void) {
 #define ccMask3       lbl_8055D730
     ccMode = 0;
     ccBufferIndex = 0;
-    ccWritePtr = lbl_8035E820;
+    ccWritePtr = gCCBuffers;
     ccReady = 1;
     ccMask1 = 0x8000;
     ccMask2 = 0x8000;
