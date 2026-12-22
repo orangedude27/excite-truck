@@ -674,10 +674,10 @@ void *destroyObjectWithHandle(void *object, int deleteFlag) {
     return object;
 }
 
+#pragma push
 #pragma cplusplus on
-#pragma ppc_psq_save off
-#pragma paired_single off
-#pragma opt_common_subs off
+#pragma processor 750
+#pragma use_lmw_stmw off
 extern "C" void loadRingSetConfig(void *arg0) {
     class Cfg {
     public:
@@ -755,8 +755,7 @@ get:
         }
     }
 }
-#pragma opt_common_subs on
-#pragma cplusplus reset
+#pragma pop
 
 #pragma ppc_psq_save on
 void appendRingSetEntry(void *entries, void * __restrict entry) {
@@ -3692,10 +3691,10 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
     s32 d;
     register void *data;
     register void *item;
+    u32 r25;
     s32 r4v;
-    s32 r25;
     s32 cond;
-    void *info;
+    register void *info;
     void *ent;
     volatile f32 sp1C, sp18, sp14, sp10, spC, sp8;
     f32 x, y, dx, dy;
@@ -3726,7 +3725,7 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
                     sp1C = y;
                     sp8 = dx;
                     spC = dy;
-                    r25 = ((f32)mslSqrt(dx * dx + dy * dy, y, x, dx, dy) > *(f32 *)((u8 *)item + 0x34));
+                    r25 = ((f32)mslSqrt(dx * dx + dy * dy, y, x, dx, dy) > *(f32 *)((u8 *)item + 0x34)) ? 1 : 0;
                     d = (PSVECDotProduct((u8 *)item + 0x18, (u8 *)data + 0x54, *(f32 *)((u8 *)item + 0x34)) < 0.0f);
                     if (*(s32 *)((u8 *)holder + 0x10) == *(s32 *)((u8 *)*(void **)((u8 *)holder + 4) + 4) - 1 && r25) {
                         result = 0;
@@ -3758,15 +3757,15 @@ extern "C" s32 fn_8017133C(void *arg0, s32 arg1, s8 *arg2) {
         }
         if (result == 0 &&
             *(s32 *)((u8 *)(void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4)) + 0x10) == 0x50434152) {
-            info = (void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4));
-            if (((Pcr *)*(void **)((u8 *)info + 0x270C))->m3() & 0x10) {
+            data = (void *)getRegisteredObject(*(s32 *)((u8 *)(*(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index)) + 4));
+            if (((Pcr *)*(void **)((u8 *)data + 0x270C))->m3() & 0x10) {
                 ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
                 if (*(u8 *)((u8 *)ent + 8) == 0) {
                     *(u8 *)((u8 *)ent + 8) = 1;
                     *(f32 *)((u8 *)ent + 0xC) = 0.0f;
                 }
             } else {
-                if (!(((Pcr *)*(void **)((u8 *)info + 0x270C))->m3() & 0x10)) {
+                if (!(((Pcr *)*(void **)((u8 *)data + 0x270C))->m3() & 0x10)) {
                     ent = *(void **)((u8 *)*(void **)((u8 *)arg0 + 4) + index);
                     if (*(u8 *)((u8 *)ent + 8) != 0) {
                         *(u8 *)((u8 *)ent + 8) = 0;
