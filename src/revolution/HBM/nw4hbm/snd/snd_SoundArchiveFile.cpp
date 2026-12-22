@@ -362,9 +362,9 @@ u32 SoundArchiveFileReader::GetFileCount() const {
     return pFileTable->count;
 }
 
+/* Resolves file table entry `id` through the data refs and copies its size,
+   wave-data size, external path and position-table count into `info`. */
 bool SoundArchiveFileReader::ReadFileInfo(u32 id, SoundArchive::FileInfo* info) const {
-    // Resolve the archive file table entry `id` through the data refs and copy its
-    // size, wave-data size, external path and position-table count into `info`.
     const SoundArchiveFile::FileTable* pFileTable = Util::GetDataRefAddress0(mInfo->fileTableRef, mInfo);
 
     if (pFileTable == NULL) {
