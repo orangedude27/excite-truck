@@ -1024,7 +1024,6 @@ s32 nw4hbm::snd::detail::SoundArchiveFileReader::ConvertLabelStringToId(const nw
 #pragma pop
 
 extern "C" void *GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(s32, u32, void *);
-extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...);
 extern "C" u64 lbl_8055DE50;
 extern "C" u64 lbl_8055DE54;
 #pragma push
