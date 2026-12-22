@@ -1,10 +1,4 @@
-extern unsigned char btaHhEnableEvtLogStr[];
-extern unsigned char gWudDevInfo[];
-extern unsigned char gHiddControlBlock[];
 extern unsigned char gHcisuH2ChunkCfg[];
-extern void WUDiMoveTopStdDevInfoPtr(unsigned char *);
-void l2cu_send_peer_disc_rsp(void *p_lcb, int remote_id, int local_cid, int remote_cid);
-extern unsigned char l2cu_lcb_disconnecting(void);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
