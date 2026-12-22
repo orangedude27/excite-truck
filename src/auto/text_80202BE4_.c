@@ -39,7 +39,7 @@ extern struct lbl_8048897C_t gNumberedTextureList;
 extern s32 sShadowMapTexture;
 extern s32 sEnvMapSlot;
 extern s32 sEnvMapTexture;
-extern s32 lbl_8055ED0C;
+extern s32 sImapSlot;
 extern u8 sShadowMapEnabled;
 extern u8 sShadowMapReady;
 extern int __cntlzw(unsigned int);
@@ -203,8 +203,8 @@ void fn_80202D50(f32 *arg0) {
             ha = ((s32 (*)(s32))getTextureSlotTexObj)(a->w0);
             hb = ((s32 (*)(s32))getTextureSlotTexObj)(b->w0);
             ((void (*)(s32, s32, s32, f32))drBlendTextures)(
-                ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C), hb, ha, t);
-            r = ((s32 (*)(s32))getTextureSlotTexObj)(lbl_8055ED0C);
+                ((s32 (*)(s32))getTextureSlotTexObj)(sImapSlot), hb, ha, t);
+            r = ((s32 (*)(s32))getTextureSlotTexObj)(sImapSlot);
             break;
         }
     }
@@ -704,7 +704,7 @@ void loadShadowMapTextures(int arg0)
   }
   sEnvMapSlot = RegisterTextureByName(texName, 0);
   sEnvMapTexture = RegisterTextureByName("ambmap.tex", 0);
-  lbl_8055ED0C = RegisterTextureByName("imap.tex", 0);
+  sImapSlot = RegisterTextureByName("imap.tex", 0);
   for (i = 0; i < 0x5A; i++)
   {
     boundedSprintf(name, 0x20, "imap%d.tex", i);
@@ -757,7 +757,7 @@ void loadShadowMapTextures(int arg0)
     }
     releaseTextureHandle(&sEnvMapSlot);
     releaseTextureHandle(&sEnvMapTexture);
-    releaseTextureHandle(&lbl_8055ED0C);
+    releaseTextureHandle(&sImapSlot);
     ((void (*)(void *))gxSetDrawState)(0);
     gxSetBumpMapGfxState(0);
     resourceListUnused = (struct lbl_8048897C_t *)((s32)&gNumberedTextureList - 0x8000);
