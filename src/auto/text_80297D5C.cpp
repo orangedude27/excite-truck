@@ -661,14 +661,16 @@ extern "C" void updateEffectSystem(void *arg0) {
             float *p = (float *)(*(char **)arg0 + offset);
             if (v == p) {
                 float x, y, z;
-                float m10, m11, m12, m00, m01, m02, m20, m21, m22;
-                m10 = m[3]; m11 = m[4]; m12 = m[5]; m00 = m[0]; m01 = m[1]; m02 = m[2]; m20 = m[6]; m21 = m[7]; m22 = m[8];
+                float m00, m10, m20, m01, m11, m21, m02, m12, m22;
+                m10 = m[3]; m11 = m[4]; m12 = m[5];
+                m00 = m[0]; m01 = m[1]; m02 = m[2];
+                m20 = m[6]; m21 = m[7]; m22 = m[8];
                 x = p[0]; y = p[1]; z = p[2];
                 v[0] = z * m20 + (x * m00 + y * m10);
                 v[1] = z * m21 + (x * m01 + y * m11);
                 v[2] = z * m22 + (x * m02 + y * m12);
             } else {
-                float m10, m00, m20, m01, m11, m21, m02, m12, m22;
+                float m00, m01, m02, m10, m11, m12, m20, m21, m22;
                 m10 = m[3]; m00 = m[0]; m20 = m[6];
                 v[0] = p[2] * m20 + (p[0] * m00 + p[1] * m10);
                 m11 = m[4]; m01 = m[1]; m21 = m[7];
