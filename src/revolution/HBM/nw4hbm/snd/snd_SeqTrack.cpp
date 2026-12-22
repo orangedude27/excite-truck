@@ -293,6 +293,7 @@ void SeqTrack::UpdateChannelParam() {
 }
 
 // Return every channel on the track to the pool and clear the channel list.
+// Free every channel on the track and clear the channel list.
 void SeqTrack::FreeAllChannel() {
     ut::AutoInterruptLock lock;
     for (Channel* it = mChannelList; it != NULL; it = it->GetNextTrackChannel()) {
