@@ -1298,9 +1298,8 @@ void fn_8025539C(void *arg0, s32 arg1) {
             *(float *)((char *)arg0 + 0xF8) = output[2];
             arg1 = (s32)((Query *)result)->find(lbl_8055C198);
             if (arg1 != 0) {
-                value = ((Query *)(void *)arg1)->value(lbl_8055C1A0, lbl_80563A04);
                 stats = (float *)(strings + 0xD0);
-                stats[1] = value;
+                stats[1] = ((Query *)(void *)arg1)->value(lbl_8055C1A0, lbl_80563A04);
                 stats[2] = ((Query *)(void *)arg1)->value(strings + 0x150, lbl_80563A04);
                 stats[4] = ((Query *)(void *)arg1)->value(lbl_8055C1A8, lbl_80563A04);
                 stats[5] = ((Query *)(void *)arg1)->value(strings + 0x15C, lbl_80563A04);
@@ -1332,7 +1331,7 @@ void fn_8025539C(void *arg0, s32 arg1) {
     WaitForNamedResource(gStringPool + 0x1F0);
     WaitForNamedResource(gStringPool + 0x1FC);
     ensureResourceLoaded(gStringPool + 0x208); /* make sure this one is loaded */
-    fn_80203C50(mode != 0);            /* env/ambient/illumination map textures */
+    loadShadowMapTextures(mode != 0);            /* env/ambient/illumination map textures */
     resetWheelSubsystem();                     /* wheelmod class table */
     sCurrentUiView = 0;
     initUiStunParts();                     /* the two UI cameras */

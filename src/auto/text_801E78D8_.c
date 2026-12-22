@@ -155,7 +155,7 @@ void resetSoundGroupCount(void) {
     lbl_8055EB38 = 0; lbl_8055EB34 = 0; lbl_8055EB08 = 1;
     updateProgressMessage(lbl_8055AF18, lbl_80562DA4);
     Event_ClearAllHandlers(); memset(&viewFlags, 0, 4); viewFlags = *(long *)(scene + 0x3e0);
-    PumpSystemTasks(); buildDifficultyInfo(); fn_80203C50(2); resetWheelSubsystem(); initCarInfo();
+    PumpSystemTasks(); buildDifficultyInfo(); loadShadowMapTextures(2); resetWheelSubsystem(); initCarInfo();
     createRaceResultTables(scene); PumpSystemTasks(); fn_80176460(scene + 0x3e4, scene, &viewFlags);
     if ((unsigned char)gSceneOwnedElsewhere == 0) noopWorldBeginHook(scene);
     resetPendingEntryCountThunk(); initTransientWorldSystems(scene); initClothSystems(); resetViewToDefaults(scene + 0x3e4);
@@ -429,19 +429,19 @@ void updateFrameData(void) {
     typedef struct { long a[8]; } Copy32;
     typedef struct { long a[2]; } Copy8;
     char *obj;
+    long long t0, t1;
     float g, h;
     long i, j;
     char *dst;
     char *src;
     float scale;
     unsigned long idx;
-    long long t0, t1;
     t0 = ((long long (*)())KERNEL_GetTimeUs)();
     obj = (char *)waitForPhysicsInit();
-    if (0.5f < ((*(float *)obj) - sLastFrameTime)) g = ((*(float *)obj) - sLastFrameTime); else g = 0.5f;
-    if (g > -0.5f) g = -0.5f; else g = g;
+    if (lbl_80562DB4 < ((*(float *)obj) - sLastFrameTime)) g = ((*(float *)obj) - sLastFrameTime); else g = lbl_80562DB4;
+    if (g > lbl_80562DB8) g = lbl_80562DB8; else g = g;
     h = (float)(double)g;
-    if (h > 0.0f) h = 0.0f; else h = h;
+    if (h > lbl_80562DBC) h = lbl_80562DBC; else h = h;
     sDeltaTimeSeconds = h;
     temp2 = (float *)obj;
     sLastFrameTime = *temp2;
@@ -475,7 +475,7 @@ void updateFrameData(void) {
         resetFrameSubsystems();
     }
     for (i = 0; i < lbl_8055EB38; i++)
-        updateWorldObject(((long *)lbl_8055EB40)[i], (char *)obj + 0x2ee8);
+        updateWorldObject(((long *)lbl_8055EB40)[i], (char *)playerFrameData + 0x2ee8);
     for (i = 0, j = 0; i < (long)getRealCarRecordCount(); i++, j += 0x38)
         updateCarRecordLiveState(i, (char *)playerFrameData + j + 0x3a0);
     noopPhysicsStub();

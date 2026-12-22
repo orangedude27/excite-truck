@@ -686,7 +686,7 @@ extern u8 lbl_8055ED08;
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_80203C50(int arg0)
+void loadShadowMapTextures(int arg0)
 {
   char name[0x20];
   const char *first = "cenvmap.tex";
