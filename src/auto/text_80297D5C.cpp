@@ -645,51 +645,54 @@ static inline void XformPoint(const float *m, XformVec *dst, const XformVec *src
 }
 #pragma push
 #pragma processor 750
-extern "C" void updateEffectSystem(void *arg0) {
-    float v[3];
-    float now;
+extern "C" void updateEffectSystem(void *system) {
+    /* For each car slot with a live effect (remaining time > 0), transform the slot's
+       position by the car's snapshot matrix and advance the car's FX sequence; when the
+       sequence has ended, mark the slot finished (-1). */
+    float out[3];
+    float time;
     int offset;
-    int i;
-    now = getGameTimeSeconds();
-    i = 0;
+    int index;
+    time = getGameTimeSeconds();
+    index = 0;
     offset = 0;
     goto test;
     do {
-        char *items = *(char **)arg0;
+        char *items = *(char **)system;
         if (*(float *)(items + offset + 0x1C) > 0.0f) {
-            const float *m = (const float *)GetCarSnapshot(i);
-            float *p = (float *)(*(char **)arg0 + offset);
-            if (v == p) {
+            const float *matrix = (const float *)GetCarSnapshot(index);
+            float *pos = (float *)(*(char **)system + offset);
+            if (out == pos) {
                 float x, y, z;
                 float m00, m10, m20, m01, m11, m21, m02, m12, m22;
-                m10 = m[3]; m11 = m[4]; m12 = m[5];
-                m00 = m[0]; m01 = m[1]; m02 = m[2];
-                m20 = m[6]; m21 = m[7]; m22 = m[8];
-                x = p[0]; y = p[1]; z = p[2];
-                v[0] = z * m20 + (x * m00 + y * m10);
-                v[1] = z * m21 + (x * m01 + y * m11);
-                v[2] = z * m22 + (x * m02 + y * m12);
+                m10 = matrix[3]; m11 = matrix[4]; m12 = matrix[5];
+                m00 = matrix[0]; m01 = matrix[1]; m02 = matrix[2];
+                m20 = matrix[6]; m21 = matrix[7]; m22 = matrix[8];
+                x = pos[0]; y = pos[1]; z = pos[2];
+                out[0] = z * m20 + (x * m00 + y * m10);
+                out[1] = z * m21 + (x * m01 + y * m11);
+                out[2] = z * m22 + (x * m02 + y * m12);
             } else {
                 float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-                m10 = m[3]; m00 = m[0]; m20 = m[6];
-                v[0] = p[2] * m20 + (p[0] * m00 + p[1] * m10);
-                m11 = m[4]; m01 = m[1]; m21 = m[7];
-                v[1] = p[2] * m21 + (p[0] * m01 + p[1] * m11);
-                m12 = m[5]; m02 = m[2]; m22 = m[8];
-                v[2] = p[2] * m22 + (p[0] * m02 + p[1] * m12);
+                m10 = matrix[3]; m00 = matrix[0]; m20 = matrix[6];
+                out[0] = pos[2] * m20 + (pos[0] * m00 + pos[1] * m10);
+                m11 = matrix[4]; m01 = matrix[1]; m21 = matrix[7];
+                out[1] = pos[2] * m21 + (pos[0] * m01 + pos[1] * m11);
+                m12 = matrix[5]; m02 = matrix[2]; m22 = matrix[8];
+                out[2] = pos[2] * m22 + (pos[0] * m02 + pos[1] * m12);
             }
-            v[0] += m[9];
-            v[1] += m[10];
-            v[2] += m[11];
-            p = (float *)(*(char **)arg0 + offset);
-            if (updateFXSequence(*(void **)((char *)arg0 + 8), v, p, now - p[7]) == 0) {
-                *(float *)(*(char **)arg0 + offset + 0x1C) = -1.0f;
+            out[0] += matrix[9];
+            out[1] += matrix[10];
+            out[2] += matrix[11];
+            pos = (float *)(*(char **)system + offset);
+            if (updateFXSequence(*(void **)((char *)system + 8), out, pos, time - pos[7]) == 0) {
+                *(float *)(*(char **)system + offset + 0x1C) = -1.0f;
             }
         }
         offset += 0x20;
-        i++;
+        index++;
 test:;
-    } while (i < getTrackCount());
+    } while (index < getTrackCount());
 }
 #pragma pop
 /* Switch one entry of the race effect container on or off.  entryIndex picks the
