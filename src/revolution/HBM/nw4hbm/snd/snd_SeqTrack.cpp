@@ -462,6 +462,7 @@ void SeqTrack::SetRemoteFxSend(WPADChannel remoteIndex, f32 send) {
 }
 
 // Set track variable `varNo` to `value` (asserts the index is in range).
+// Set one of the sequence's track variables (validated index, no lock).
 void SeqTrack::SetTrackVariable(int varNo, s16 value) {
     NW4HBMAssertHeaderClampedLValue_Line(varNo, 0, VARIABLE_NUM, 740);
     mTrackVariable[varNo] = value;
