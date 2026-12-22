@@ -2538,7 +2538,6 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
     extern u8 BTM_SetAfhChannels(u8, u8);
     extern char lbl_80313550[];
     extern char lbl_80313568[];
-    extern u8 wudCB[];
 #define WUD_LIB_STATUS_3 3
     struct WudControlBlock { char pad[0x688]; s8 libStatus; };
     s32 success = 0;
