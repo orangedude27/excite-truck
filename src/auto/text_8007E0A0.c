@@ -1924,7 +1924,7 @@ extern u8 lbl_80315A64[];
 extern void bta_hh_free_buf(void *);
 
 
-extern u8 lbl_80315CE0[];
+extern u8 setPacketTypeMaskStr[];
 s32 btsnd_hcic_auth_request_80084478(u16);
 s32 btsnd_hcic_auth_request_800844F4(u16);
 s32 btsnd_hcic_auth_request_80084570(u16);

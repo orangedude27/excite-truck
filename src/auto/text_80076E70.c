@@ -1932,7 +1932,7 @@ done:
     return acl_index;
 }
 
-extern u8 lbl_80315CE0[];
+extern u8 setPacketTypeMaskStr[];
 s32 btsnd_hcic_auth_request_80084478(u16);
 s32 btsnd_hcic_auth_request_800844F4(u16);
 s32 btsnd_hcic_auth_request_80084570(u16);
@@ -2015,7 +2015,7 @@ void btm_acl_created(BD_ADDR bda, DEV_CLASS dev_class, BD_NAME dev_name,
                         }
                         if (btm_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
                             bteLogMsg1(TRACE_LAYER_BTM | TRACE_TYPE_EVENT,
-                                        lbl_80315CE0,
+                                        setPacketTypeMaskStr,
                                         pkt_types); /* "SetPacketType Mask -> 0x%04x" */
                         }
                         if (btsnd_hcic_change_conn_type(*(u16 *)p_new,
@@ -2301,7 +2301,7 @@ void btm_read_remote_version_complete(u8 *p) {
    are already known: re-derive its packet types, apply the default link policy, store the
    policy settings in the entry, and report the new link to the upper layer. */
 void btm_read_remote_features_complete(UINT8 *p) {
-    extern u8 lbl_80315CE0[]; /* "SetPacketType Mask -> 0x%04x" */
+    extern u8 setPacketTypeMaskStr[]; /* "SetPacketType Mask -> 0x%04x" */
     u8 *acl = btmControlBlock + 0x34; /* btm_cb.acl_db, one tACL_CONN every 0x11C bytes */
     u16 handle;
     u16 pkt_types;
@@ -2332,7 +2332,7 @@ void btm_read_remote_features_complete(UINT8 *p) {
                 if (btmControlBlock[0x636] >= 3) pkt_types |= *(u16 *)(btmControlBlock + 0x654) & 0x3306;
                 else pkt_types &= ~0x3306;
                 if (btm_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
-                    bteLogMsg1(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80315CE0, pkt_types);
+                    bteLogMsg1(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, setPacketTypeMaskStr, pkt_types);
                 }
                 if (btsnd_hcic_change_conn_type(*(u16 *)acl, pkt_types)) *(u16 *)(acl + 2) = pkt_types; /* pkt_types_mask */
                 if (btm_cb_def_link_policy) BTM_SetLinkPolicy(acl + 8, &btm_cb_def_link_policy); /* remote_addr */
