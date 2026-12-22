@@ -195,8 +195,8 @@ void fn_801D9120(float *out, float *values, int count, float weight)
 static inline int findOmlGroup(void *item, void *node)
 {
   int count = *((int *) (((char *) item) + 4));
-  int i;
   int off = 0;
+  int i;
   for (i = 0; i < count; i++)
   {
     if ((*((void **) (((char *) (*((void **) item))) + off))) == node)
@@ -210,42 +210,23 @@ void fn_801D91D8(void)
 {
   extern void *lbl_8055E96C;
   extern void *lbl_8055E964;
-  int count;
-  int i;
-  int off;
   void *node;
   void *item;
   for (node = lbl_8055E96C; node != 0; node = *((void **) (((char *) node) + 0x54)))
   {
     for (item = lbl_8055E964; item != 0; item = *((void **) (((char *) item) + 0x34)))
     {
-      count = *((int *) (((char *) item) + 4));
-      i = 0;
-      off = 0;
-      for (; i < count; i++)
-      {
-        if ((*((void **) (((char *) (*((void **) item))) + off))) == node)
-        {
-          node = *((void **) (((char *) node) + 0x54));
-          goto have_it;
-        }
-        off += 4;
-      }
-
-      i = -1;
-      have_it:
-      if (i != (-1))
+      if (findOmlGroup(item, node) != -1)
       {
         int used = *((int *) (((char *) node) + 0x2C));
         int base = *((int *) (((char *) node) + 0x28));
-        *((int *) (((char *) node) + 0x2C)) = used + 1;
+        int *temp;
+        temp = (int *) (((char *) node) + 0x2C);
+        *temp = used + 1;
         *((void **) (((char *) base) + (used * 4))) = item;
       }
-
     }
-
   }
-
 }
 
 extern void *lbl_8055E96C;
