@@ -692,7 +692,7 @@ extern u8 wudCB[];
 extern u8 lbl_8055DC11;
 extern u8 lbl_803934C0[];
 extern u8 gWudFoundRssi;
-extern u8 lbl_8055DC49;
+extern u8 gWudFoundCount;
 extern void btaDmSearchCallback(s32, void *);
 extern s32 fn_80069178(void);
 extern s32 fn_800692D0(void);
@@ -1552,7 +1552,7 @@ void wudSyncDeviceFiber(void) {
             if (timer_state == 3) r = 8;
             sp30[1] = r;
         }
-        lbl_8055DC49 = 0;
+        gWudFoundCount = 0;
         memset(base + 0xB60, 0, 0x108);
         BTA_DmSearch(sp30, 0, (u32)btaDmSearchCallback);
         state->b[0xC] = 3;
@@ -1561,7 +1561,7 @@ void wudSyncDeviceFiber(void) {
     case 4: {
         u8 result = 1;
         u8 *dev = base + 0xB60;
-        if (lbl_8055DC49 != 0) {
+        if (gWudFoundCount != 0) {
             if (memcmp(dev + 6, strings + 0x1A0, 0x10) == 0 && (s8)gWudFoundRssi > (s8)state->b[0x68B]) {
                 result = 5;
             }
@@ -29808,7 +29808,7 @@ write_timeout:
         memcpy(lbl_803934C0 + 6, eventData + 6, 0x40);
         dbSearchTime = *(u32 *)(eventData + 0x100);
         *(u32 *)(lbl_803934C0 + 0x100) = dbSearchTime;
-        lbl_8055DC49++;
+        gWudFoundCount++;
         debugPrint(debugFormats + 0x9C4,
                            lbl_803934C0[0], lbl_803934C0[1],
                            lbl_803934C0[2], lbl_803934C0[3],
@@ -29821,7 +29821,7 @@ write_timeout:
         break;
     case BTA_DM_SEARCH_CANCEL_CMPL_EVT:
         debugPrint(debugFormats + 0xA18);
-        lbl_8055DC49 = 0;
+        gWudFoundCount = 0;
         memset(lbl_803934C0, 0, 0x108);
         wudCB[0xC] = 4;
         break;
