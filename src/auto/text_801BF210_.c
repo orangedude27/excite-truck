@@ -798,14 +798,11 @@ void fn_801C02F4(void *arg0) {
     struct Mat43 {
         float m[4][3];
     };
-    extern float lbl_805628B8, lbl_805628BC, lbl_805628E8, lbl_805628EC;
     extern void resetObjectFully(void *);
-    void *self;
     struct Mat43 mat;
-    float f = lbl_805628E8;
+    float f = -1000.0f;
 
     *(int *)((char *)arg0 + 0x1EC) = 0;
-    self = arg0;
     *(float *)((char *)arg0 + 0x218) = f;
     if (*(int *)((char *)arg0 + 0x1EC) != 0) {
         *(int *)((char *)arg0 + 0x1F0) = 0;
@@ -814,41 +811,41 @@ void fn_801C02F4(void *arg0) {
     }
     resetObjectFully(arg0);
 
-    mat.m[0][0] = lbl_805628BC;
-    mat.m[0][1] = lbl_805628B8;
-    mat.m[0][2] = lbl_805628B8;
-    mat.m[1][0] = lbl_805628B8;
-    mat.m[1][1] = lbl_805628BC;
-    mat.m[1][2] = lbl_805628B8;
-    mat.m[2][0] = lbl_805628B8;
-    mat.m[2][1] = lbl_805628B8;
-    mat.m[2][2] = lbl_805628BC;
-    mat.m[3][0] = lbl_805628B8;
-    mat.m[3][2] = lbl_805628B8;
-    mat.m[3][1] = lbl_805628EC;
+    mat.m[0][0] = 1.0f;
+    mat.m[0][1] = 0.0f;
+    mat.m[0][2] = 0.0f;
+    mat.m[1][0] = 0.0f;
+    mat.m[1][1] = 1.0f;
+    mat.m[1][2] = 0.0f;
+    mat.m[2][0] = 0.0f;
+    mat.m[2][1] = 0.0f;
+    mat.m[2][2] = 1.0f;
+    mat.m[3][0] = 0.0f;
+    mat.m[3][2] = 0.0f;
+    mat.m[3][1] = -500.0f;
 
-    *(int *)((char *)self + 0x1F4) = -1;
-    *(int *)((char *)self + 0x1F8) = 0;
-    *(struct Mat43 *)((char *)self + 0x3C) = mat;
-    ((void (*)(void *))updateNodeTransform)(self);
+    *(int *)((char *)arg0 + 0x1F4) = -1;
+    *(int *)((char *)arg0 + 0x1F8) = 0;
+    *(struct Mat43 *)((char *)arg0 + 0x3C) = mat;
+    ((void (*)(void *))updateNodeTransform)(arg0);
 
     {
         float f0, f1, f2;
-        f2 = lbl_805628B8;
-        f1 = lbl_805628E8;
-        f0 = lbl_805628BC;
-        *(float *)((char *)self + 0x118) = f2;
-        *(float *)((char *)self + 0x11C) = f2;
-        *(float *)((char *)self + 0x120) = f2;
-        *(float *)((char *)self + 0x124) = f2;
-        *(float *)((char *)self + 0x128) = f2;
-        *(float *)((char *)self + 0x12C) = f2;
-        *(float *)((char *)self + 0x260) = f2;
-        *(float *)((char *)self + 0x264) = f1;
-        *(float *)((char *)self + 0x268) = f2;
-        *(float *)((char *)self + 0x26C) = f2;
-        *(float *)((char *)self + 0x270) = f0;
-        *(float *)((char *)self + 0x274) = f2;
+        f2 = 0.0f;
+        f1 = -1000.0f;
+        f0 = 1.0f;
+        *(float *)((char *)arg0 + 0x118) = f2;
+        *(float *)((char *)arg0 + 0x11C) = f2;
+        *(float *)((char *)arg0 + 0x120) = f2;
+        *(float *)((char *)arg0 + 0x124) = f2;
+        *(float *)((char *)arg0 + 0x128) = f2;
+        *(float *)((char *)arg0 + 0x12C) = f2;
+        *(float *)((char *)arg0 + 0x260) = f2;
+        *(float *)((char *)arg0 + 0x264) = f1;
+        *(float *)((char *)arg0 + 0x268) = f2;
+        *(float *)((char *)arg0 + 0x26C) = f2;
+        *(float *)((char *)arg0 + 0x270) = f0;
+        *(float *)((char *)arg0 + 0x274) = f2;
     }
 }
 #pragma pop
