@@ -239,10 +239,10 @@ extern void FileDisk_freeNode(void *);
 #pragma small_data off
 extern char fileCdMsgCloseFails[];
 #pragma small_data on
-/* Deleting destructor for a FileDisk DVD file node: reset its vtable, close the
- * embedded DVD handle when valid (logging failures), and release the node back
- * to the pool when shouldFree > 0. */
-/* FileDisk node release (vtable slot 0x30): restores the node vtable, closes its DVD handle when valid, and returns the node to the pool when freeSlot is set. */ void *FileDisk_release(void *fileNode, int freeSlot) {
+// FileDisk node release (vtable slot 0x30): restore the node vtable, close the
+// embedded DVD handle when valid (logging failures), and return the node to the
+// pool when freeSlot is set.
+void *FileDisk_release(void *fileNode, int freeSlot) {
     void (*releaseNode)(void *);
     if (fileNode != 0) {
         if (*((unsigned char *)fileNode + 0x80) != 0) {
