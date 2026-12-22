@@ -302,7 +302,8 @@ s32 ISFS_CreateDirAsync(const char* path, u32 attr, u32 ownerPerm,
                           sizeof(FSFileIoctl), NULL, 0, _isfsFuncCb, block);
 }
 
-/* Reads directory entries synchronously via IOS FS ioctl, returning file names and optionally updating the file count on success. */
+/* Reads directory entries synchronously via the IOS FS ioctl, returning the
+ * file names and optionally updating the file count on success. */
 s32 ISFS_ReadDir(const char* path, char* filesOut, u32* fileCountOut) {
     s32 ret;
     FSCommandBlock* block;
