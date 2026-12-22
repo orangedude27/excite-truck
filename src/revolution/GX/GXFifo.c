@@ -21,6 +21,7 @@ u32 __GXOverflowCount;
 static GXBool GPFifoReady;
 static GXBool CPUFifoReady;
 
+// Clear the CP FIFO high/low watermark interrupt flags (cpClr bits 0/1).
 static void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr)
 {
     SET_REG_FIELD(__GXData->cpClr, 1, 0, hiWatermarkClr);
