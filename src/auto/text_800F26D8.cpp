@@ -944,7 +944,6 @@ extern "C" s32 detail_OpenGroupWaveDataStream__Q36nw4hbm3snd12SoundArchiveCFUlPv
 
 #pragma pop
 
-extern "C" const char lbl_80324868[];
 extern "C" void fn_800F2EAC(void *self, void *arg) {
     u8 *object = (u8 *)self;
     const char *base = lbl_80324868;
