@@ -524,10 +524,26 @@ void __GXCleanGPFifo()
     OSRestoreInterrupts(enabled);
 }
 
-void GXGetFifoPtrs(const GXFifoObj* fifo, void** readPtr, void** writePtr) { const __GXFifoObj* r = (const __GXFifoObj*)fifo; *readPtr = r->rdPtr; *writePtr = r->wrPtr; }
-void* GXGetFifoBase(const GXFifoObj* fifo) { return ((const __GXFifoObj*)fifo)->base; }
-u32 GXGetFifoSize(const GXFifoObj* fifo) { return ((const __GXFifoObj*)fifo)->size; }
-extern u32 __GXBreakPtAddress;
+// Return the FIFO's read and write pointers.
+void GXGetFifoPtrs(const GXFifoObj* fifo, void** readPtr, void** writePtr)
+{
+    const __GXFifoObj* realFifo = (const __GXFifoObj*)fifo;
+    *readPtr = realFifo->rdPtr;
+    *writePtr = realFifo->wrPtr;
+}
+
+// Return the FIFO's base address.
+void* GXGetFifoBase(const GXFifoObj* fifo)
+{
+    return ((const __GXFifoObj*)fifo)->base;
+}
+
+// Return the FIFO's size in bytes.
+u32 GXGetFifoSize(const GXFifoObj* fifo)
+{
+    return ((const __GXFifoObj*)fifo)->size;
+}
+
 void GXEnableBreakPt(void *break_pt) {
     u32 address = (u32)break_pt;
     s32 interruptState = OSDisableInterrupts();
