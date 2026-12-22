@@ -470,7 +470,7 @@ extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char btmWrongDevHandleStr[];
-extern u8 lbl_802EEB60[];
+extern u8 btaHhActionTbl[];
 extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 gapControlBlock[];

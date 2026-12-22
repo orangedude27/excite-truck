@@ -471,7 +471,7 @@ extern u8 setL2capTraceLevel(u8);
 extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char btmWrongDevHandleStr[];
-extern u8 lbl_802EEB60[];
+extern u8 btaHhActionTbl[];
 extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 gapControlBlock[];
@@ -7708,7 +7708,7 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
         action = table[event * 2];
         new_state = 0xC;
         if (action != new_state)
-            ((void (*)(tBTA_HH_DEV_CB *, void *))*(u32 *)(lbl_802EEB60 + action * 4))(p_cb, p_data);
+            ((void (*)(tBTA_HH_DEV_CB *, void *))*(u32 *)(btaHhActionTbl + action * 4))(p_cb, p_data);
         new_state = *((u8 *)p_cb + 0x1C);
         if (state != new_state && sBtaTraceLevel >= 5) {
             switch (state) {
