@@ -153,6 +153,8 @@ void SeqTrack::StopAllChannel() {
     mChannelList = NULL;
 }
 
+// Release every active channel on the track (optionally giving them a release
+// time); the sequence player is notified through each channel's callback.
 void SeqTrack::ReleaseAllChannel(int release) {
     UpdateChannelParam();
 
