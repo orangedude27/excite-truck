@@ -811,7 +811,6 @@ extern "C" void emitFixedRotationEffectThunk(void*, void*, void*, f32);
 extern "C" void spawnTrailParticle(void*, void*, void*, f32);
 #pragma push
 #pragma processor 750
-#pragma scheduling 603
 extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
 #pragma use_lmw_stmw off
     unsigned char* p;
@@ -841,9 +840,10 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
         vec[0] = x; vec[1] = y; vec[2] = z;
         MtxMultVecLocal(*(unsigned char**)arg1, vec, vec);
         {
-            vec[0] += *(f32*)(*(unsigned char**)arg1 + 0x24);
-            vec[1] += *(f32*)(*(unsigned char**)arg1 + 0x28);
-            vec[2] += *(f32*)(*(unsigned char**)arg1 + 0x2c);
+            unsigned char* base = *(unsigned char**)arg1;
+            vec[0] += *(f32*)(base + 0x24);
+            vec[1] += *(f32*)(base + 0x28);
+            vec[2] += *(f32*)(base + 0x2c);
             fb = *(f32*)(*(unsigned char**)arg1 + 0x14c);
             fa = *(f32*)(*(unsigned char**)arg1 + 0x110);
             fa = (fa > fb) ? fa : fb;
