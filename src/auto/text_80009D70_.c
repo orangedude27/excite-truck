@@ -377,11 +377,11 @@ void unloadTrackResources(void *track) {
 #undef sOverlaysResource
 }
 
-extern u8 lbl_8034F520[];
+extern u8 sAXStudioState[];
 /* Returns the game's AX studio state block: a 0x80-byte .bss buffer holding
  * the mixer/studio state that the AX sound library updates each frame. */
 void *__AXGetStudio_8000AC2C(void) {
-#define sAxStudio lbl_8034F520 /* 0x80-byte AX studio state block */
+#define sAxStudio sAXStudioState /* 0x80-byte AX studio state block */
     return sAxStudio;
 #undef sAxStudio
 }

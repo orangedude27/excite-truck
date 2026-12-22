@@ -4,7 +4,7 @@
  * (unattributed duplicates of SDK AX helpers, dispatched indirectly via
  * function-pointer tables):
  *
- *   __AXGetStudio_8000AC2C      -> &lbl_8034F520
+ *   __AXGetStudio_8000AC2C      -> &sAXStudioState
  *   __AXGetStudio_8000D82C      -> &lbl_802FC200
  *   __AXGetStudio_800324C4      -> &lbl_80363BE0  (AXSTUDIOStorage)
  *   __AXFXGetLfoSinTable_8003313C -> &lbl_80363C60
@@ -17,7 +17,7 @@
  */
 
 extern u8 lbl_80363BE0[0x80];
-extern u8 lbl_8034F520[0x80];
+extern u8 sAXStudioState[0x80];
 extern u8 lbl_802FC200[];
 extern u16 lbl_80363C60[];
 
@@ -26,7 +26,7 @@ extern u32 AXOutDspInitDone;
 extern u32 lbl_8055DA44;
 
 void* __AXGetStudio_8000AC2C(void) {
-    return &lbl_8034F520;
+    return &sAXStudioState;
 }
 
 void* __AXGetStudio_8000D82C(void) {
