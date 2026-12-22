@@ -477,7 +477,7 @@ extern u8 gapControlBlock[];
 
 extern void gap_conn_cb(void *);
 extern void gap_inq_cb(void *);
-extern u8 lbl_802EEBD8[];
+extern u8 btaHhStateTbls[];
 extern char *bta_hh_evt_code(u32);
 extern char sdpServiceDiscoveryNameStr[];
 extern char rfcPortParNegIndLogStr[];

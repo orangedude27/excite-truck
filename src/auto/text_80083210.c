@@ -477,7 +477,7 @@ extern u8 gapControlBlock[];
 extern void fn_800826D4(void);
 extern void gap_conn_cb(void *);
 extern void gap_inq_cb(void *);
-extern u8 lbl_802EEBD8[];
+extern u8 btaHhStateTbls[];
 extern char *bta_hh_evt_code(u32);
 extern char sdpServiceDiscoveryNameStr[];
 extern char rfcPortParNegIndLogStr[];
@@ -7647,7 +7647,7 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
             }
             ((void (*)(u32, void *, u8, char *, char *))bteLogMsg3)(0x503, strings + 0x78, state, state_name, bta_hh_evt_code(event));
         }
-        table = *(u8 **)(lbl_802EEBD8 + ((*(volatile u8 *)((u8 *)p_cb + 0x1C) - 1) * 4));
+        table = *(u8 **)(btaHhStateTbls + ((*(volatile u8 *)((u8 *)p_cb + 0x1C) - 1) * 4));
         event = (u8)event;
         *((u8 *)p_cb + 0x1C) = table[event * 2 + 1];
         action = table[event * 2];
