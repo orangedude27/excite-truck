@@ -192,6 +192,20 @@ void fn_801D9120(float *out, float *values, int count, float weight)
 #pragma pop
 #pragma dont_inline off
 #pragma scheduling default
+static inline int findOmlGroup(void *item, void *node)
+{
+  int count = *((int *) (((char *) item) + 4));
+  int i;
+  int off = 0;
+  for (i = 0; i < count; i++)
+  {
+    if ((*((void **) (((char *) (*((void **) item))) + off))) == node)
+      return i;
+    off += 4;
+  }
+  return -1;
+}
+
 void fn_801D91D8(void)
 {
   extern void *lbl_8055E96C;
