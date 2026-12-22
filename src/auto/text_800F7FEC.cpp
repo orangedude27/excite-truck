@@ -278,7 +278,6 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
     extern "C" void* __dt__10TitleSceneFv(void*, s32);
     extern "C" void __register_global_object(void*, void*, void*, void*);
     extern "C" s32 OSSendMessage(void*, void*, u32);
-extern "C" void OSInitMutex(void*);
 extern "C" const char lbl_80326768[];
 /* The snd_StrmPlayer.cpp string pool: the file string followed by its messages. */
 struct StrmPlayerMsgPool {
