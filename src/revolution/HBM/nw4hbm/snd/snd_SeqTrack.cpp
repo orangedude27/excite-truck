@@ -90,6 +90,7 @@ void SeqTrack::SetSeqData(const void* base, s32 offset) {
 }
 
 void SeqTrack::Close() {
+    // Ends every voice on the track and returns its channels to the pool.
     ReleaseAllChannel(-1);
     FreeAllChannel();
 }
