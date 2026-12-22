@@ -1148,7 +1148,7 @@ extern "C" const char lbl_80321F50[];
 #pragma scheduling reset
 
 
-extern "C" s32 ReadFilePos__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlUlPQ46nw4hbm3snd12SoundArchive7FilePos(void *arg0, u32 fileIndex, u32 playerIndex, void *filePos);
+
 
 extern "C" int strcmp(const char *, const char *);
 extern "C" const char lbl_80324A8C[]; /* "NW4HBM:Failed assertion id < mStringTable->offsetTable.count" */
