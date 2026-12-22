@@ -151,14 +151,14 @@ static BOOL __OSIsThreadActive(OSThread* thread) {
  * interrupts; the returned value is the previous count, so the caller can restore
  * it with OSEnableScheduler. */
 s32 OSDisableScheduler(void) {
-    s32 oldCount;
-    BOOL intEnabled = OSDisableInterrupts();
+    s32 prevCount;
+    BOOL enabled = OSDisableInterrupts();
 
-    oldCount = Reschedule++;
+    prevCount = Reschedule++;
 
-    OSRestoreInterrupts(intEnabled);
+    OSRestoreInterrupts(enabled);
 
-    return oldCount;
+    return prevCount;
 }
 
 /* Re-enable thread rescheduling by decrementing Reschedule (undoing one
