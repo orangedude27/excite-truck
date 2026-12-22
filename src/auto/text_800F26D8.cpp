@@ -1134,7 +1134,7 @@ extern "C" char lbl_805598B0;
 
 
 
-extern "C" s32 GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(void *reader);
+
 
 
 extern "C" const char lbl_80559898;
