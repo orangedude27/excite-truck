@@ -36,7 +36,7 @@ extern void initRandomAndResources(void);
 extern void Abend_Log(const char*, void (*)(void), ...);
 extern const char sAppMainLogFormat[];
 extern const char lbl_802FAF24[];
-extern const u32 lbl_802ED680[10];
+extern const u32 sSizeTextureNameTable[10];
 extern int  isGxTestOptionSet(void);
 extern int  isModelTestOptionSet(void);
 extern int  isPaHintOptionSet(void);
@@ -196,7 +196,7 @@ void seedRngFromStartupCalendar(void) DECOMP_DONT_INLINE {
     int lang_result;
     u32 c, d, b, a, e, f, g;
 
-    local.table = *(const struct NameTable*)lbl_802ED680;
+    local.table = *(const struct NameTable*)sSizeTextureNameTable;
     KERNEL_ReadStartupCalendar(&local);
 
     a = *(u16*)((u8*)&local.date[1]);
