@@ -2023,7 +2023,7 @@ u8 WUDiClearUnregisteredDevice(void) {
 #pragma opt_strength_reduction reset
 void wudInitFiber(void)
 {
-    extern u8 lbl_8055DC38;
+    extern u8 gWudVscParam;
     extern u8 wudDownloadData[];
     extern u32 wudDownloadHeader;
     extern u32 wudDownloadTotal;
@@ -2076,7 +2076,7 @@ void wudInitFiber(void)
                 second = (second << 8) + byte;
                 wudDownloadHeader = first;
                 wudDownloadTotal = second;
-                BTM_VendorSpecificCommand(0xFC4F, 1, &lbl_8055DC38, (tBTM_VSC_CMPL_CB *)WUDiStartDownloadCallback);
+                BTM_VendorSpecificCommand(0xFC4F, 1, &gWudVscParam, (tBTM_VSC_CMPL_CB *)WUDiStartDownloadCallback);
             } else {
                 wudInitSub();
             }
