@@ -1868,30 +1868,33 @@ void fn_801AD148(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1)
 }
 extern void initSpring(void *, void *, void *, void *, f32, f32);
 #pragma scheduling on
-void initSpringPreservingRestLength(void *arg0, void *arg1, void *arg2, Vec *arg3, f32 farg1, f32 farg0) {
-    Vec sp20;
-    Vec sp14;
+/* (Re)initialize a spring between a body's anchor point and a target point (a world point
+   when there is no second body), keeping the spring's current rest length: the distance is
+   measured first, initSpring zeroes it, and the saved value is put back afterwards. */
+void initSpringPreservingRestLength(Spring *spring, void *anchor, void *otherBody, Vec *targetPoint, f32 strength, f32 range) {
+    Vec anchorWorld;
+    Vec targetWorld;
     Vec delta;
     f32 z, y, x;
-    f32 distance;
-    transformPointToWorld(*(void **)((char *)arg0 + 0x34), &sp20, arg1);
-    if (arg2 != 0) {
-        transformPointToWorld(arg2, &sp14, arg3);
+    f32 savedRestLength;
+    transformPointToWorld(spring->body, &anchorWorld, anchor);
+    if (otherBody != 0) {
+        transformPointToWorld(otherBody, &targetWorld, targetPoint);
     } else {
-        x = arg3->x;
-        y = arg3->y;
-        z = arg3->z;
-        sp14.x = x;
-        sp14.y = y;
-        sp14.z = z;
+        x = targetPoint->x;
+        y = targetPoint->y;
+        z = targetPoint->z;
+        targetWorld.x = x;
+        targetWorld.y = y;
+        targetWorld.z = z;
     }
-    delta.x = sp14.x - sp20.x;
-    delta.y = sp14.y - sp20.y;
-    delta.z = sp14.z - sp20.z;
-    ((Spring *)arg0)->restLength = PSVECMag(&delta);
-    distance = ((Spring *)arg0)->restLength;
-    initSpring(arg0, arg3, arg2, arg1, farg1, farg0);
-    ((Spring *)arg0)->restLength = distance;
+    delta.x = targetWorld.x - anchorWorld.x;
+    delta.y = targetWorld.y - anchorWorld.y;
+    delta.z = targetWorld.z - anchorWorld.z;
+    spring->restLength = PSVECMag(&delta);
+    savedRestLength = spring->restLength;
+    initSpring(spring, targetPoint, otherBody, anchor, strength, range);
+    spring->restLength = savedRestLength;
 }
 
 /* Measure a spring and apply it.  Both ends are brought into the world: the
