@@ -345,7 +345,7 @@ void FileCd_reportEmptyFormat(void) {
 }
 
 extern unsigned char gDvdReadBuffer[];
-extern char lbl_8034D164[];
+extern char fileCdMsgDvdStatus[];
 extern int DVDReadPrio(void*, void*, int, int, int);
 extern int DVDGetDriveStatus(void);
 extern void VIFlush(void);
@@ -420,7 +420,7 @@ extern void* memcpy(void*, const void*, unsigned int);
     {
       break;
     }
-    OSReport(lbl_8034D164, driveStatus);
+    OSReport(fileCdMsgDvdStatus, driveStatus);
     VIFlush();
     VIWaitForRetrace();
   }
