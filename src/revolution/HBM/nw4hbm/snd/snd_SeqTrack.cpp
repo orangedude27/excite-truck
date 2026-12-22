@@ -95,6 +95,8 @@ void SeqTrack::Close() {
     FreeAllChannel();
 }
 
+// Ticks down each channel's remaining length; release channels that hit zero,
+// and advance the sweep on channels that don't auto-update it.
 void SeqTrack::UpdateChannelLength() {
     for (Channel* it = mChannelList; it != NULL; it = it->GetNextTrackChannel()) {
 
