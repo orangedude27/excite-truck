@@ -23,4 +23,3 @@ void fn_80216CBC(void)
   p[4] = 0;
   lbl_8055EF6C = 0x7F000000;
 }
-#pragma cplusplus reset
