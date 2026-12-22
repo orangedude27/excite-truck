@@ -74,11 +74,11 @@ void cbForNandWriteFile(int writeResult) {
 
 #pragma push
 #pragma pool_data on
-void cbForNandOpenFile(int arg0) {
+/* Completion callback for the NANDOpenAsync of /shared2/test/dvderror.dat: on success start the async write of the error data, on failure report it through the error callback. */ void cbForNandOpenFile(int openResult) {
     static char s_info[0x90];
     static char s_cmd[0xD0];
     static char s_buf[0x80];
-    if (arg0 == 0) {
+    if (openResult == 0) {
         if (NANDWriteAsync(s_info, s_buf, 0x80, cbForNandWriteFile, s_cmd) != 0 &&
             NANDCloseAsync(s_info, cbForNandCloseFile, s_cmd) != 0 &&
             sNandErrorReportCallback != 0) {
