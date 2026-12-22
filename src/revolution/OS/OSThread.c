@@ -127,9 +127,7 @@ static void __OSSwitchThread(OSThread* thread) {
 
 BOOL OSIsThreadTerminated(OSThread* thread) {
     return thread->state == OS_THREAD_STATE_MORIBUND ||
-                   thread->state == OS_THREAD_STATE_EXITED
-               ? TRUE
-               : FALSE;
+           thread->state == OS_THREAD_STATE_EXITED;
 }
 
 static BOOL __OSIsThreadActive(OSThread* thread) {
