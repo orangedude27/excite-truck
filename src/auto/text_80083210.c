@@ -413,7 +413,7 @@ extern uusb_cb_t gUusbControlBlock;
 extern char hcisuLogReadIntrDataCBStr[];
 extern char gUusbFiberStack[];
 __declspec(section ".sdata") extern char sHexByteSpace[];
-__declspec(section ".sdata") extern char lbl_80559000[];
+__declspec(section ".sdata") extern char sNewlineStr[];
 extern void a2dpSendMediaTaskMsg(void *);
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
 extern BOOL l2cap_link_chk_pkt_end(void);
@@ -4545,7 +4545,7 @@ void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
         for (i = 0; i < length; i++, p++) {
             if (control->at_0x28) OSReport(sHexByteSpace, *p);
         }
-        if (gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
+        if (gUusbControlBlock.at_0x28) OSReport(sNewlineStr);
         OSSwitchFiberEx((u32)copy, 0, 0, 0, a2dpSendMediaTaskMsg, lbl_803BD240 + 0x1000);
         GKI_freebuf(buf);
     }
@@ -4553,7 +4553,7 @@ void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
 }
 
 extern char sHexByteSpace[];
-extern char lbl_80559000[];
+extern char sNewlineStr[];
 void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
     s32 size, i;
     u8 *p;
@@ -4583,7 +4583,7 @@ void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
             for(i=0;i<(s32)copy->len;p++,i++) {
                 if(gUusbControlBlock.at_0x28) OSReport(sHexByteSpace,*p);
             }
-            if(gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
+            if(gUusbControlBlock.at_0x28) OSReport(sNewlineStr);
             copy=l2cap_link_chk_pkt_start(copy);
             if((u32)copy != 0 && (u8)l2cap_link_chk_pkt_end() != 0) {
                 OSSwitchFiberEx((u32)copy,0,0,0,a2dpSendMediaTaskMsg,gUusbFiberStack+0x1000);
@@ -4932,7 +4932,7 @@ u16 UUSB_Write(s32 arg0, u8 *arg1, u16 arg2, BT_HDR *arg3) {
     for (i = 0; i < arg2; i++) {
         if (cb->at_0x28) OSReport(sHexByteSpace, arg1[i]);
     }
-    if (gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
+    if (gUusbControlBlock.at_0x28) OSReport(sNewlineStr);
     if (arg0 == 2) goto bulk;
     if (arg0 >= 2) goto done;
     if (arg0 == 0) goto control;

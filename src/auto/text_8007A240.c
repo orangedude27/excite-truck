@@ -413,7 +413,7 @@ extern uusb_cb_t gUusbControlBlock;
 extern char hcisuLogReadIntrDataCBStr[];
 extern char gUusbFiberStack[];
 __declspec(section ".sdata") extern char sHexByteSpace[];
-__declspec(section ".sdata") extern char lbl_80559000[];
+__declspec(section ".sdata") extern char sNewlineStr[];
 extern void a2dpSendMediaTaskMsg(void *);
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
 extern BOOL l2cap_link_chk_pkt_end(void);
@@ -1610,7 +1610,7 @@ extern void uusb_CloseDeviceCB(s8 status);
 
 
 extern char sHexByteSpace[];
-extern char lbl_80559000[];
+extern char sNewlineStr[];
 
 extern s32 IUSB_ReadBlkMsgAsync(s32, u32, u32, void *, void (*)(void), void *);
 #pragma push
