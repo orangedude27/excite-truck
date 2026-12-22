@@ -235,8 +235,14 @@ void TRKInitializeNub(void)
 
   *((volatile u32 *) 0xCD006C00) = (*((volatile u32 *) 0xCD006C00)) & (~2U);
   *((volatile u32 *) 0xCD006C00) = ((*((volatile u32 *) 0xCD006C00)) & (~1U)) | 1U;
-  while (((*((volatile u32 *) 0xCD006C08)) & 0x7FFFFFFFU) == ((*((volatile u32 *) 0xCD006C08)) & 0x7FFFFFFFU))
   {
+    register u32 a, b;
+    do {
+      a = *((volatile u32 *) 0xCD006C08);
+      a &= 0x7FFFFFFFU;
+      b = *((volatile u32 *) 0xCD006C08);
+      b &= 0x7FFFFFFFU;
+    } while (a == b);
   }
 
   start = (s64) OSGetTime();
@@ -861,11 +867,10 @@ void* getCCMessageItemCount(void) {
 #pragma dont_inline on
 void *gdev_cc_initialize(void)
 {
-  s32 old = lbl_8055D748;
-  s32 next = (old + 1) & 1;
-  lbl_8055D748 = next;
-  lbl_8055D744 = ((u8 *) (&lbl_8035E820)) + (next * 0x300);
-  return ((u8 *) (&lbl_8035E820)) + ((old * 0x300) & 0xFF);
+  u8 *ret = &lbl_8035E820[lbl_8055D748 * 0x300];
+  lbl_8055D748 = (lbl_8055D748 + 1) & 1;
+  lbl_8055D744 = &lbl_8035E820[lbl_8055D748 * 0x300];
+  return ret;
 }
 
 extern void DCFlushRange(void *, u32);
@@ -1638,7 +1643,7 @@ s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
     }
     index = *(volatile s32 *)&AXRmtCpuPtr;
     for (i = count; i > 0; i--) {
-        *arg1++ = ((s16 *)(lbl_8035EE60 + arg0 * 0x168))[index];
+        *arg1++ = *(s16 *)((index << 1) + (lbl_8035EE60 + arg0 * 0x168));
         index++;
         if (index >= AXRmtBuffLen) index = 0;
     }
