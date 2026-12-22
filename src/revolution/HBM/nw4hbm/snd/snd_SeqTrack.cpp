@@ -185,6 +185,7 @@ void SeqTrack::PauseAllChannel(bool flag) {
     }
 }
 
+// Prepend a channel to the track's channel list.
 void SeqTrack::AddChannel(Channel* channel) {
     ut::AutoInterruptLock lock;
     channel->SetNextTrackChannel(mChannelList);
