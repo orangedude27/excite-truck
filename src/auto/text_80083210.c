@@ -2402,7 +2402,6 @@ s8 wudGetStatus(void) {
     return (s8)disableChannel;
 }
 
-extern u8 wudCB[];
 /* Return the number of queued entries in the device state (tail minus head)
  * with interrupts disabled. */
 u8 wudGetQueueCount(void)
