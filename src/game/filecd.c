@@ -243,10 +243,11 @@ extern char fileCdMsgCloseFails[];
 void *FileDisk_release(void *fileNode, int freeSlot) {
     void (*releaseNode)(void *);
     if (fileNode != 0) {
+        // The original restores the vtable under both halves of this test.
         if (*((unsigned char *)fileNode + 0x80) != 0) {
-            *(void **)fileNode = &lbl_8034D130;
+            *(void **)fileNode = &FileDiskVTable;
         } else {
-            *(void **)fileNode = &lbl_8034D130;
+            *(void **)fileNode = &FileDiskVTable;
         }
         if (*((unsigned char *)fileNode + 0x80) != 0 && DVDClose((char *)fileNode + 4) == 0) {
             Abend_Log((const char *)&fileCdMsgCloseFails, (char *)fileNode + 0x40);
