@@ -190,29 +190,29 @@ struct GameVirtualObject {
 };
 
 #pragma scheduling invalid_target
-void seedRngFromStartupCalendar(void) DECOMP_DONT_INLINE {
+/* Seed RNG slot 6 from the startup calendar's date/time halfwords, then draw a random index and probe the size-texture names (the existence checks are stubs that always miss). */ void seedRngFromStartupCalendar(void) DECOMP_DONT_INLINE {
     struct NameTable { const char* names[10]; };
-    struct { u32 date[6]; struct NameTable table; } local;
-    int lang_result;
-    u32 c, d, b, a, e, f, g;
+    struct { u32 date[6]; struct NameTable table; } calendar;
+    int randomIndex;
+    u32 halfwordC, halfwordD, halfwordB, halfwordA, scaledA, scaledC, scaledB;
 
-    local.table = *(const struct NameTable*)sSizeTextureNameTable;
-    KERNEL_ReadStartupCalendar(&local);
+    calendar.table = *(const struct NameTable*)sSizeTextureNameTable;
+    KERNEL_ReadStartupCalendar(&calendar);
 
-    a = *(u16*)((u8*)&local.date[1]);
-    b = *(u16*)((u8*)&local.date[2]);
-    c = *(u16*)((u8*)&local.date[1] + 2);
-    d = *(u16*)((u8*)&local.date[2] + 2);
+    halfwordA = *(u16*)((u8*)&calendar.date[1]);
+    halfwordB = *(u16*)((u8*)&calendar.date[2]);
+    halfwordC = *(u16*)((u8*)&calendar.date[1] + 2);
+    halfwordD = *(u16*)((u8*)&calendar.date[2] + 2);
 
-    e = a * 43200;
-    f = c * 3600;
-    g = b * 60;
+    scaledA = halfwordA * 43200;
+    scaledC = halfwordC * 3600;
+    scaledB = halfwordB * 60;
 
-    seedRngSlot(6, (d ^ f) & (b << 8), (g ^ e) & (d << 8));
+    seedRngSlot(6, (halfwordD ^ scaledC) & (halfwordB << 8), (scaledB ^ scaledA) & (halfwordD << 8));
 
-    lang_result = randomInt(6, 10);
+    randomIndex = randomInt(6, 10);
     if (resourceExists(sLogosPssName) != 0) {
-        resourceExists(local.table.names[lang_result]);
+        resourceExists(calendar.table.names[randomIndex]);
     }
 }
 #pragma scheduling on
