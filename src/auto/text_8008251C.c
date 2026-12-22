@@ -2951,7 +2951,7 @@ void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status);
 /* BTE gap_conn_init (gap_conn.c): install GAP's L2CAP registration callbacks in
  * the GAP control block gap_cb, +0x84..+0xA8 (connect ind/cfm, config ind/cfm,
  * disconnect ind, data ind, congestion); the three unused slots are cleared. */
-void gap_init(void) {
+/* BTE gap_conn_init (gap_conn.c): install GAP's L2CAP registration callbacks into the GAP control block gap_cb at +0x84..+0xA8 (connect/config/disconnect/data/congestion ind+cfm); unused slots cleared. */ void gap_init(void) {
  *(void **)(gap_cb+0x84)=gap_connect_ind;
  *(void **)(gap_cb+0x88)=gap_connect_cfm;
  *(void **)(gap_cb+0x8c)=0;
