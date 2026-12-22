@@ -454,7 +454,7 @@ static OSThread* SelectThread(BOOL force) {
 
         } while (RunQueueBits == 0);
 
-        OSClearContext(&IdleContext);
+        OSClearContext(&Idle.ctx);
     }
 
     RunQueueHint = FALSE;
