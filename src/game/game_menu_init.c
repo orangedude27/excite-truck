@@ -35,7 +35,7 @@ extern void beginFrameHook(void);
 extern void initRandomAndResources(void);
 extern void Abend_Log(const char*, void (*)(void), ...);
 extern const char sAppMainLogFormat[];
-extern const char lbl_802FAF24[];
+extern const char sLogosPssName[];
 extern const u32 sSizeTextureNameTable[10];
 extern int  isGxTestOptionSet(void);
 extern int  isModelTestOptionSet(void);
@@ -211,7 +211,7 @@ void seedRngFromStartupCalendar(void) DECOMP_DONT_INLINE {
     seedRngSlot(6, (d ^ f) & (b << 8), (g ^ e) & (d << 8));
 
     lang_result = randomInt(6, 10);
-    if (resourceExists(lbl_802FAF24) != 0) {
+    if (resourceExists(sLogosPssName) != 0) {
         resourceExists(local.table.names[lang_result]);
     }
 }
