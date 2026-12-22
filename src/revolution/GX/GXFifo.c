@@ -134,6 +134,8 @@ void GXInitFifoBase(GXFifoObj* fifo, void* base, u32 size)
     GXInitFifoPtrs(fifo, base, base);
 }
 
+// Set a FIFO's read/write pointers (interrupts off) and recompute its pending
+// byte count, wrapping around the buffer size when needed.
 void GXInitFifoPtrs(GXFifoObj* fifo, void* readPtr, void* writePtr)
 {
     __GXFifoObj* realFifo = (__GXFifoObj*)fifo;
