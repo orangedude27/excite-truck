@@ -374,6 +374,8 @@ void SeqTrack::SetMute(SeqMute mute) {
 
 // Set the track's silence flag and apply it to every channel, with the fade
 // time scaled to a third of a tick.
+// Set/clear the parser's silence flag and apply it to every channel with a
+// fade of (fadeTime + 2) / 3.
 void SeqTrack::SetSilence(bool silence, int fadeTime) {
     mParserTrackParam.silenceFlag = silence;
 
