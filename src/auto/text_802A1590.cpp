@@ -49,7 +49,7 @@ static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *
     } else {
         dst[0] = z * *(f32 *)(m + 0x18) + (y * *(f32 *)(m + 0xC) + x * *(f32 *)m);
         dst[1] = z * *(f32 *)(m + 0x1C) + (y * *(f32 *)(m + 0x10) + dst[0] * *(f32 *)(m + 4));
-        dst[2] = z * *(f32 *)(m + 0x20) + (y * *(f32 *)(m + 0x14) + dst[0] * *(f32 *)(m + 8));
+        dst[2] = z * *(f32 *)(m + 0x20) + (dst[1] * *(f32 *)(m + 0x14) + dst[0] * *(f32 *)(m + 8));
     }
 }
 static inline void MtxMultVecLocal2(const f32 *pose, const f32 *src, f32 *dst) {
