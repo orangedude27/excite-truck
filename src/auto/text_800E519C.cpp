@@ -2877,9 +2877,9 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         unsigned short startHi, startLo;  /* 0x04 loop start address */
         unsigned short endHi, endLo;      /* 0x08 loop end address */
         unsigned short curHi, curLo;      /* 0x0C playhead */
-    } rec;
-    char *entry;
-    int i;
+    } sampleAddr;
+    char *voiceSlot;
+    int voiceOut;
     if (channelIndex >= 2) {
         Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x396, s_msg1);
     }
@@ -2934,17 +2934,17 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         default: Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x561, s_msg2); break;
         }
     }
-    rec.flag = loopFlag;
-    rec.format = format;
-    rec.startHi = startPos >> 16;
-    rec.startLo = startPos;
-    rec.endHi = endPos >> 16;
-    rec.endLo = endPos;
-    rec.curHi = currentPos >> 16;
-    rec.curLo = currentPos;
-    entry = (char *)self + channelIndex * 0x10;
-    for (i = 0; i < self->voiceOutCount; entry += 4, i++) {
-        AXSetVoiceSampleAddress(*(void **)(entry + 0xC), &rec);
+    sampleAddr.flag = loopFlag;
+    sampleAddr.format = format;
+    sampleAddr.startHi = startPos >> 16;
+    sampleAddr.startLo = startPos;
+    sampleAddr.endHi = endPos >> 16;
+    sampleAddr.endLo = endPos;
+    sampleAddr.curHi = currentPos >> 16;
+    sampleAddr.curLo = currentPos;
+    voiceSlot = (char *)self + channelIndex * 0x10;
+    for (voiceOut = 0; voiceOut < self->voiceOutCount; voiceSlot += 4, voiceOut++) {
+        AXSetVoiceSampleAddress(*(void **)(voiceSlot + 0xC), &sampleAddr);
     }
 }
 #pragma pop
