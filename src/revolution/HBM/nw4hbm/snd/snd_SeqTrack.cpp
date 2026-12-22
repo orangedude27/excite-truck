@@ -111,6 +111,9 @@ void SeqTrack::UpdateChannelLength() {
     }
 }
 
+// Advance the track's parser through one tick: honor the wait/note-finish
+// pause, then parse until the tick's wait is exhausted; returns -1 when the
+// sequence finished, 0 otherwise.
 int SeqTrack::ParseNextTick(bool doNoteOn) {
     if (mParserTrackParam.noteFinishWait) {
         if (mChannelList != NULL) {
