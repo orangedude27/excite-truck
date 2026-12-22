@@ -463,8 +463,8 @@ int FileDisk_readAsync(void *file, void *dst, int len) {
     return 1;
 }
 #pragma scheduling on
-/* FileDisk::isReadDone — true when the DVD command block is idle (status 0). */
-/* FileDisk::isReadDone: true when the DVD command block is idle (status 0). */ int FileDisk_isReadDone(void *file) {
+// FileDisk::isReadDone: true when the DVD command block is idle (status 0).
+int FileDisk_isReadDone(void *file) {
     return DVDGetCommandBlockStatus((char *)file + 4) == 0;
 }
 
