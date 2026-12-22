@@ -3679,13 +3679,6 @@ s32 GetFirstGkiBuffer(s32 *queue) {
     return *queue;
 }
 
-extern void GKIDisable(void);
-extern void GKI_enableRVL(void);
-extern u8 gkiTaskIdStub(void);
-extern u32 lbl_803946C0[];
-extern u8 wudCB[0x1000];
-extern u16 lbl_80394680[];
-extern u32 lbl_80393628[];
 /* GKI queue walk (GKI_getnext): given the current BT_HDR user buffer, return
  * the next queued user buffer, or 0 at the end.  The BUFFER_HDR_T link at buf-8
  * holds the next header's base, so skip its 8-byte size to reach the BT_HDR. */
