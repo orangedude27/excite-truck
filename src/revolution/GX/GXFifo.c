@@ -60,6 +60,8 @@ static void __GXFifoReadDisable()
     GX_SET_CP_REG(1, __GXData->cpEnable);
 }
 
+// FIFO overflow interrupt: count it, mask overflow interrupts, clear the hi
+// watermark flag and suspend the thread that filled the FIFO.
 static void GXOverflowHandler(__OSInterrupt interrupt, OSContext* context)
 {
     __GXOverflowCount++;
