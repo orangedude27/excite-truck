@@ -288,7 +288,6 @@ bool SoundArchiveFileReader::ReadGroupItemInfo(u32 groupId, u32 itemId, SoundArc
 }
 
 bool SoundArchiveFileReader::ReadSoundArchivePlayerInfo(SoundArchive::SoundArchivePlayerInfo* info) const {
-
     const SoundArchiveFile::SoundArchivePlayerInfo* pSrc =
         Util::GetDataRefAddress0(mInfo->soundArchivePlayerInfoRef, mInfo);
 
