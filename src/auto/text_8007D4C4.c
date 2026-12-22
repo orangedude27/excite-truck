@@ -1423,7 +1423,7 @@ extern char lbl_8031377C[];
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
 extern char lbl_80319994[];
-extern u16 lbl_80394680[];
+extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; 
 
 extern u16 lbl_803946A0[];
@@ -1458,7 +1458,7 @@ extern void GKI_enableRVL(void);
 extern u8 gkiTaskIdStub(void);
 extern u32 gkiControlBlock[];
 extern u8 wudCB[0x1000];
-extern u16 lbl_80394680[];
+extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[];
 
 

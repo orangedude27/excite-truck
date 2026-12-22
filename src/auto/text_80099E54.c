@@ -3040,7 +3040,7 @@ void WUDiMoveBottomSmpDevInfoPtr_8006B98C(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 extern char lbl_80319994[];
-extern u16 lbl_80394680[];
+extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY] */
 /* Address of the device currently on a WUD device handle: the SDK's
  * BD_ADDR_PTR _WUDGetDevAddr(UINT8 handle) (include/revolution/WUD/WUD.h).
@@ -3066,7 +3066,7 @@ u16 _WUDGetQueuedSize(s8 handle) {
     u16 queuedSize;
     s32 enabled = OSDisableInterrupts();
     if (handle >= 0 && handle < 0x10) {
-        queuedSize = lbl_80394680[handle];
+        queuedSize = gWudQueuedSize[handle];
     } else {
         queuedSize = 0;
     }
@@ -3689,7 +3689,7 @@ extern void GKI_enableRVL(void);
 extern u8 gkiTaskIdStub(void);
 extern u32 gkiControlBlock[];
 extern u8 wudCB[0x1000];
-extern u16 lbl_80394680[];
+extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[];
 /* GKI queue walk (GKI_getnext): given the current BT_HDR user buffer, return
  * the next queued user buffer, or 0 at the end.  The BUFFER_HDR_T link at buf-8
@@ -29363,7 +29363,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
                 pInfo = lbl_803935C8;
             }
             ((u32 *)wudDevAddrTable)[data[7]] = (u32)(pInfo + 0x40);
-            lbl_80394680[data[7]] = 0;
+            gWudQueuedSize[data[7]] = 0;
             lbl_803946A0[data[7]] = 0;
             if (pInfo[0x5B] == 3 || pInfo[0x5B] == 1) {
                 ((void (*)(u8 *))WUDiMoveTopSmpDevInfoPtr)(pInfo);
@@ -29389,7 +29389,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
         base[0x664]--;
         debugPrint((char *)strings + 0x94, data[1], data[0]);
         ((u32 *)wudDevAddrTable)[data[1]] = 0;
-        lbl_80394680[data[1]] = 0;
+        gWudQueuedSize[data[1]] = 0;
         lbl_803946A0[data[1]] = 0;
         if (*(void (**)(u32, s32))(base + 0x670) != 0) {
             (*(void (**)(u32, s32))(base + 0x670))(data[1], 0);
@@ -29444,7 +29444,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
             s32 i = 0;
             for (i = 0; i < *(u16 *)(data + 4); i++) {
                 if (dev[6] < 0x10) {
-                    lbl_80394680[dev[6]] = *(u16 *)(dev + 8);
+                    gWudQueuedSize[dev[6]] = *(u16 *)(dev + 8);
                     lbl_803946A0[dev[6]] = *(u16 *)(dev + 0xA);
                 }
                 dev += 6;
