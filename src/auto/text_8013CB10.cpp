@@ -230,7 +230,7 @@ extern "C" void *fn_80145E70(const char *);
 extern "C" void **getRaceStateBlock(void);
 extern "C" u8 *getContestSlotEntry(void *);
 extern "C" s32 fn_80171698(void);
-extern "C" s32 __AXGetStudio_8000AC2C(void);
+extern "C" s32 AXGetStudio(void);
 extern "C" void *getQuietValueFile(const char *);
 extern "C" void releaseValueFile(void *);
 extern "C" void addFloatSliderRow(const char *, void *, f32, f32, f32);
@@ -927,7 +927,7 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     }
     mgr = getContestSlotEntry(*getRaceStateBlock());
     s32 res18 = ((V18 *)*(void **)(mgr + 0x20))->v18(base + 0x98, &lbl_80559D20);
-    s32 studio = __AXGetStudio_8000AC2C();
+    s32 studio = AXGetStudio();
     char buf[256];
     boundedSprintf(buf, 0x100, base + 0xA4, studio, res18);
     void *docA = getQuietValueFile(buf);
@@ -1286,9 +1286,8 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
 {
   int s[9];
   float *p = (float *) arg0;
-  float unit = kZeroScalar;
-  p[4] = unit;
-  p[1] = unit;
+  p[4] = 0.0f;
+  p[1] = 0.0f;
   float t = arg1 / PSQUATMultiply(arg0, ((char *) arg0) + 0xC);
   float p0y = p[1];
   float p0z = p[2];
@@ -1300,8 +1299,8 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
   float midy = p0y + (lbl_80561498 * (p1y - p0y));
   float midx = p0x + (lbl_80561498 * (p1x - p0x));
   *((float *) (&s[8])) = midz;
-  *((float *) (&s[7])) = midy;
   *((float *) (&s[6])) = midx;
+  *((float *) (&s[7])) = midy;
   float az = midz + (t * (p0z - midz));
   float ay = midy + (t * (p0y - midy));
   float ax = midx + (t * (p0x - midx));
@@ -1639,8 +1638,6 @@ extern "C" s32 lbl_8055E1C0;
 #pragma processor 750
 #pragma opt_common_subs off
 extern "C" void fn_8013EB30(void *arg0) {
-char *__repair_addr;
-
     union Vec3 { u32 w[3]; f32 f[3]; };
     u8 *self = (u8 *)arg0;
     f32 elapsed = getCurrentGameTime() - *(f32 *)(self + 0x290);
@@ -1653,11 +1650,13 @@ char *__repair_addr;
         s32 total = *(s32 *)(lbl_8042FB3C + 4);
         if (total - idx < 3) {
             Vec3 a;
-            if (item[0x1E] != 0) {
+            while (item[0x1E] != 0) {
                 PathNode *nodes = PathGroupAt(self)->nodes;
-                while (item[0x1E] != 0) {
-                    PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
-                    item = (PathNode *)item == last ? (u8 *)nodes : item + 0x24;
+                PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
+                if ((PathNode *)item == last) {
+                    item = (u8 *)nodes;
+                } else {
+                    item += 0x24;
                 }
             }
             {
@@ -1677,9 +1676,7 @@ char *__repair_addr;
                 s32 groupIdx;
                 if (*(u8 **)(self + 0x28C) != item) {
                     *(u8 **)(self + 0x28C) = item;
-__repair_addr = (char *)(self + 0x290);
-
-                    *(f32 *)(__repair_addr) = getCurrentGameTime();
+                    *(f32 *)(self + 0x290) = getCurrentGameTime();
                 }
                 a = *(Vec3 *)item;
                 b = *(Vec3 *)(item + 0xC);
@@ -2139,7 +2136,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   {
     f32 v = getTimerFraction((f32 *) (b + 0xA8));
     s32 c = timerFractionToAlpha(v);
-    s32 col = 0xFF7F00 | (c << 24);
+    s32 col = (c << 24) | 0xFF7F00;
     computeHudTimerPoints(outA, outB, v);
     f32 t = (v - lbl_805614E4) / lbl_80561554;
     f32 f = lbl_805614AC;
@@ -2154,7 +2151,8 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     f32 q = x / (*((f32 *) (lbl_8042FB3C + 8)));
     f32 one = 1.0f;
     f32 diff = one - q;
-    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) drawScreenSpaceLines)((((s32) (255.0f * diff)) << 24) | 0xFFFFFF, (s32) (100.0f * (one - diff)), *((s32 *) (a0 + 0xA8)), 320.0f, 160.0f, 50.0f, 0.0f, 1.57079637f, 0.062831856f, 0.0f, 0.0f, one, one);
+    f32 alpha = 255.0f * diff;
+    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) drawScreenSpaceLines)((((s32) alpha) << 24) | 0xFFFFFF, (s32) (100.0f * (one - diff)), *((s32 *) (a0 + 0xA8)), 320.0f, 160.0f, 50.0f, 0.0f, lbl_80561524, lbl_80561564, 0.0f, 0.0f, one, one);
   }
 }
 #pragma pop

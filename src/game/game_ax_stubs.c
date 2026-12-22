@@ -4,7 +4,7 @@
  * (unattributed duplicates of SDK AX helpers, dispatched indirectly via
  * function-pointer tables):
  *
- *   __AXGetStudio_8000AC2C      -> &sAXStudioState
+ *   AXGetStudio      -> &sAXStudioState
  *   __AXGetStudio_8000D82C      -> &lbl_802FC200
  *   __AXGetStudio_800324C4      -> &lbl_80363BE0  (AXSTUDIOStorage)
  *   __AXFXGetLfoSinTable_8003313C -> &lbl_80363C60
@@ -25,7 +25,7 @@ extern u32 s_pendingDspRequest;
 extern u32 AXOutDspInitDone;
 extern u32 lbl_8055DA44;
 
-void* __AXGetStudio_8000AC2C(void) {
+void* AXGetStudio(void) {
     return &sAXStudioState;
 }
 

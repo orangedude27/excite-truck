@@ -202,12 +202,13 @@ unsigned long long fn_80139C5C(const void *arg0) {
         point += 2;
     }
     {
-        union { float f; unsigned int u; } y, x;
+        union { float f;
+float __repair_f_1; unsigned int u; } y, x;
+        float scale = lbl_80561414;
         float yd = b[1] - b[3];
         float xd = b[0] - b[2];
-        float scale = lbl_80561414;
         y.f = b[3] + scale * yd;
-        x.f = b[2] + scale * xd;
+        x.__repair_f_1 = b[2] + scale * xd;
         return ((unsigned long long)x.u << 32) | y.u;
     }
 }
@@ -312,7 +313,7 @@ void destroyResourceContainer(void *container) {
 }
 
 extern int getEventNameById(int); /* zone id -> its name string; kept int here, cast at the call */
-extern void *__AXGetStudio_8000AC2C(void); /* -> the device/directory name buffer used in archive paths */
+extern void *AXGetStudio(void); /* -> the device/directory name buffer used in archive paths */
 extern char *gameStrrchr(char *, int); /* strrchr: last occurrence of the character */
 extern int sprintf(char *, const char *, ...);
 extern char *strchr(const char *, int);
@@ -355,7 +356,7 @@ extern __declspec(section ".sdata") const char lbl_80559C58[];
     if (hasSlash) {
         strncpy(path, (char *)entryPath, 0x80);
     } else {
-        sprintf(path, lbl_8032C0E4, __AXGetStudio_8000AC2C(), entryPath); /* "*%s/%s.va0" */
+        sprintf(path, lbl_8032C0E4, AXGetStudio(), entryPath); /* "*%s/%s.va0" */
     }
     gResourceTable = ((int (*)(char *))getQuietValueFile)(path);
     if (gResourceTable == 0 && !hasSlash) {
