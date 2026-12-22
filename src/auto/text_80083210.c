@@ -5526,7 +5526,6 @@ void btu_start_timer(void *p_tle, UINT16 event, UINT32 timeout) {
 
 #pragma pop
 
-extern unsigned char gHcisuH2ChunkCfg[];
 extern unsigned char sBtaSys[];
 void removeTimerFromBtuQueue(void *p_tle) {
     /* Remove a timer entry from the main BTU timer queue (btu_cb.timer_queue at gHcisuH2ChunkCfg+0x40). */
