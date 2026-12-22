@@ -1131,11 +1131,7 @@ extern "C" void StopAllSound__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound_800F8880(void *, void *);
 #pragma push
 #pragma small_data off
-    extern u8 kLinkListHFile_3[];
-  extern u8 kNullPointerMsg_3[];
-  extern u8 kLinkListHFile_2[];
-  extern u8 kNullPointerMsg_2[];
-#pragma pop
+    #pragma pop
 extern "C" void Cancel__Q46nw4hbm3snd6detail18SoundArchiveLoaderFv(void *);
 
 /* Resolve bank and wave data for a sequence note-on and create the sound; returns the created sound or NULL. */
