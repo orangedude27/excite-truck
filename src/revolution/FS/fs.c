@@ -503,6 +503,8 @@ end:
     return ret;
 }
 
+/* Copies owner/group IDs and attributes/permissions from the returned
+ * FSFileIoctl into the caller's outputs. */
 static s32 _FSGetAttrCb(s32 result, FSCommandBlock* block) {
     FSFileIoctl* fileIoctl;
 
