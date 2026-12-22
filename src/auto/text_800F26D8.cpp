@@ -1990,15 +1990,6 @@ extern "C" void detail_SortPriorityList__Q36nw4hbm3snd11SoundPlayerFv(void *);
 extern "C" void Update__Q36nw4hbm3snd11SoundPlayerFv(void *);
 extern "C" void StopAllSound__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound_800F8880(void *, void *);
-#pragma push
-#pragma small_data off
-  extern u8 lbl_803262E8[];
-  extern u8 lbl_803262C4[];
-  extern u8 kLinkListHFile_3[];
-  extern u8 kNullPointerMsg_3[];
-  extern u8 kLinkListHFile_2[];
-  extern u8 kNullPointerMsg_2[];
-#pragma pop
 extern "C" void Cancel__Q46nw4hbm3snd6detail18SoundArchiveLoaderFv(void *);
 extern "C" void fn_800F7110(void *self, unsigned long taskId) {
     /* Cancel a pending sound task by id through the global sound TaskManager. */
