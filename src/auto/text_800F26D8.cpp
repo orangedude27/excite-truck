@@ -2691,16 +2691,6 @@ extern "C" void OSResumeThread(void *);
 extern "C" s32 soundThreadRun(s32);
 extern "C" const char lbl_80326450[];
 extern "C" const char lbl_80326464[];
-#pragma push
-#pragma optimization_level 3
-
-#pragma pop
-
-#pragma push
-#pragma scheduling on
-extern "C" void* GetInstance__Q46nw4hbm3snd6detail11SoundThreadFv(void);
-
-#pragma pop
 extern "C" void* __dt__10TitleSceneFv(void* this_, s32 flag);
 
 
