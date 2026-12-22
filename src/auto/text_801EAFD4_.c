@@ -688,6 +688,7 @@ extern void MlistSort(s32);
 }
 
 #define gEBContext gEBSceneContext
+#define gEBContext gEBSceneContext
 typedef struct {
     s32 root;
     s32 materialListA;
