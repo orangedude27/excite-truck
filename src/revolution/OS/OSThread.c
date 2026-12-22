@@ -16,8 +16,6 @@ static struct {
     u8 pad[0x10];     // at 0x2C8
     OSThread thread;  // at 0x2D8
 } Idle;
-#define IdleContext Idle.ctx
-#define IdleThread Idle.thread
 
 static volatile s32 Reschedule = 0; // >0 while OSDisableScheduler is in effect
 static volatile BOOL RunQueueHint = FALSE; // a thread joined a run queue
