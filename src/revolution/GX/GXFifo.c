@@ -588,7 +588,8 @@ void GXEnableBreakPt(void *break_pt)
 
     ((void (*)(s32))OSRestoreInterrupts)(interruptState);
 }
-void GXDisableBreakPt(void) {
+void GXDisableBreakPt(void)
+{
     int savedInterruptState;
     unsigned int cpStatus;
     unsigned int clearedCpStatus;
