@@ -433,7 +433,7 @@ extern void rfc_port_sm_opened(void *, u16, void *);
 extern void rfc_port_sm_disc_wait_ua(void *, s32, void *);
 extern void GAP_Init(void);
 extern void bta_sys_init(void);
-extern void fn_80071510(void *, s32, u8);
+extern void ptim_timer_init(void *, s32, u8);
 extern u8 *pBtaPmCfg;
 extern u8 btaDmBondedDevList[];
 extern void bta_dm_pm_cback(u8, u8, u8, u8 *);
@@ -5616,7 +5616,7 @@ void btaSysBusy(void *arg0, void *arg1, void *arg2) {
  * record the owning GKI task id, and cache the configured trace level. */
 void bta_sys_init(void) {
     memset(sBtaSys, 0, 0x8C);
-    fn_80071510(sBtaSys + 0x68, 0x3E8, lbl_80559038[3]);
+    ptim_timer_init(sBtaSys + 0x68, 0x3E8, lbl_80559038[3]);
     sBtaSys[0x7D] = gkiTaskIdStub();
     sBtaTraceLevel = lbl_80559038[4];
 }
@@ -11775,7 +11775,7 @@ void setBtaTraceLevel(u8 level) {
 }
 
 /* Initializes a BTA protocol timer control block with its period (ms) and timer id. */
-void fn_80071510(void *p_cb, s32 period, u8 timer_id) {
+void ptim_timer_init(void *p_cb, s32 period, u8 timer_id) {
     initTimerListQueue(p_cb);
     ((s32 *)p_cb)[3] = period;
     ((u8 *)p_cb)[0x10] = timer_id;

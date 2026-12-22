@@ -433,7 +433,7 @@ extern void rfc_port_sm_opened(void *, u16, void *);
 extern void rfc_port_sm_disc_wait_ua(void *, s32, void *);
 extern void GAP_Init(void);
 extern void bta_sys_init(void);
-extern void fn_80071510(void *, s32, u8);
+extern void ptim_timer_init(void *, s32, u8);
 extern u8 *pBtaPmCfg;
 extern u8 btaDmBondedDevList[];
 extern void bta_dm_pm_cback(u8, u8, u8, u8 *);
@@ -2068,7 +2068,7 @@ void wudInitFiber(void)
     u8 *base = wudCB;
     u8 *strings = gWudStringTable;
     u8 version[10];
-    u8 state;
+    s8 state;
 
     switch (base[0xF]) {
     case 1:
@@ -2154,8 +2154,8 @@ u8 fn_8006A1DC(void) {
     u8 two = 2;
     u32 value = 0x10000;
     u8 three = 3;
-    u16 v;
 
+    u8 *p;
     memset(gBtDeviceInfoArray, 0, 0x461);
     SCGetBtDeviceInfoArray(gBtDeviceInfoArray);
     entry = gBtDeviceInfoArray + 1;
@@ -2863,23 +2863,28 @@ void wudInitSub(void) {
 
 extern u8 BTA_DmAddDevice(u8 *, u8 *, u32, u8);
 extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
+#pragma push
+#pragma pool_data on
 void wudRegisterDevice(void) {
+    struct WudDscp {
+        u16 dl_len;
+        u8 *dsc_list;
+    };
     u8 *base = gWudStringTable;
     u8 *control = wudCB;
     u8 *info = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
     u8 status;
     BOOL interrupt;
     u8 state;
+    volatile struct WudDscp dscp;
     f64 argData;
-    volatile u16 sp10;
-    volatile u32 sp14;
     status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
     debugPrint((const char *)(base + 0x5D8), status);
     if (memcmp(info, base + 0x1A0, 0x10) == 0) {
-        sp10 = 0xD9;
-        sp14 = (u32)base;
+        dscp.dl_len = 0xD9;
+        dscp.dsc_list = (u8 *)gWudStringTable;
         debugPrint((const char *)(base + 0x5F0));
-        argData = *(f64 *)&sp10;
+        argData = *(f64 *)&dscp;
         BTA_HhAddDev(info + 0x40, *(u16 *)(info + 0x5E), info[0x57], info[0x58], &argData);
     }
     interrupt = OSDisableInterrupts();
@@ -2891,7 +2896,7 @@ void wudRegisterDevice(void) {
     }
     OSRestoreInterrupts(interrupt);
 }
-
+#pragma pop
 extern void BTA_HhRemoveDev(u8);
 extern u8 wudDeleteSecDevice(u8 *);  /* critical-section wrapper around BTM_SecDeleteDevice */
 int wudRemoveDevice(void *addr) {
@@ -5700,7 +5705,7 @@ void btaSysBusy(void *arg0, void *arg1, void *arg2) {
  * record the owning GKI task id, and cache the configured trace level. */
 void bta_sys_init(void) {
     memset(sBtaSys, 0, 0x8C);
-    fn_80071510(sBtaSys + 0x68, 0x3E8, lbl_80559038[3]);
+    ptim_timer_init(sBtaSys + 0x68, 0x3E8, lbl_80559038[3]);
     sBtaSys[0x7D] = gkiTaskIdStub();
     sBtaTraceLevel = lbl_80559038[4];
 }
@@ -11859,7 +11864,7 @@ void setBtaTraceLevel(u8 level) {
 }
 
 /* Initializes a BTA protocol timer control block with its period (ms) and timer id. */
-void fn_80071510(void *p_cb, s32 period, u8 timer_id) {
+void ptim_timer_init(void *p_cb, s32 period, u8 timer_id) {
     initTimerListQueue(p_cb);
     ((s32 *)p_cb)[3] = period;
     ((u8 *)p_cb)[0x10] = timer_id;

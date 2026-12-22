@@ -433,7 +433,7 @@ extern void rfc_port_sm_opened(void *, u16, void *);
 extern void rfc_port_sm_disc_wait_ua(void *, s32, void *);
 extern void GAP_Init(void);
 extern void bta_sys_init(void);
-extern void fn_80071510(void *, s32, u8);
+extern void ptim_timer_init(void *, s32, u8);
 extern u8 *pBtaPmCfg;
 extern u8 btaDmBondedDevList[];
 extern void bta_dm_pm_cback(u8, u8, u8, u8 *);
