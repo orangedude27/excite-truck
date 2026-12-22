@@ -100,6 +100,8 @@ static void GXBreakPointHandler(__OSInterrupt interrupt, OSContext* context)
     }
 }
 
+// CP interrupt entry: latch cpStatus and dispatch underflow, overflow and
+// break-point handlers per the cpEnable/cpStatus bits.
 void GXCPInterruptHandler(__OSInterrupt interrupt, OSContext* context)
 {
     __GXData->cpStatus = GX_GET_CP_REG(0);
