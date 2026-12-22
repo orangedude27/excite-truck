@@ -476,8 +476,9 @@ int FileDisk_writeReadOnly(void *fileDisk) {
     return -1;
 }
 #pragma scheduling on
-/* Return the current read position (FileDisk::cursor at offset 0x88) of the DVD file node. */
-/* FileDisk::getCursor: returns the current read position stored on the node at +0x88. */ int FileDisk_getCursor(void *node) {
+// FileDisk::getCursor: returns the current read position stored on the node
+// (FileDisk.cursor, +0x88).
+int FileDisk_getCursor(void *node) {
     return *(int *)((char *)node + 0x88);
 }
 
