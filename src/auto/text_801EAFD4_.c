@@ -658,8 +658,25 @@ extern void runUIFallbackCleanup(void);
 extern void initEnvironmentSystems(void);
 extern void MRModel_ReleaseModel(s32);
 extern void MlistSort(s32);
-/* Shut down the EB context: stop its sound handles, tear down and free the active object if present, otherwise run fallback cleanup. */
-/* Shut down the EB scene context: release its sound/param model handles, then destroy the active context (dispatch, cached subsystems, resource release) or run the UI fallback cleanup. */ void shutdownEBSceneContext(void) {
+extern void MlistClear(s32);
+extern void getPlayerDrawListSlot(s32);
+extern f32 getPlayerProgress(s32);
+extern void renderWaterReflection(f32);
+extern s32 GetRacerCount(void);
+extern void refreshWaveGridFromActiveEntry(void);
+
+/* The loaded EB ("Simple Model") scene: the resource header word followed by the
+   two material lists handed to the draw pass. */
+typedef struct {
+    s32 root;
+    s32 materialListA;
+    s32 materialListB;
+} EBContext;
+
+/* Shut down the EB scene context: release its sound/param model handles, then
+   destroy the active context (dispatch, cached subsystems, resource release) or
+   run the UI fallback cleanup. */
+void shutdownEBSceneContext(void) {
     MRModel_ReleaseModel(gSoundModelHandle);
     gSoundModelHandle = -1;
     if (gParamModelHandle != -1) {
@@ -675,28 +692,19 @@ extern void MlistSort(s32);
     }
     runUIFallbackCleanup();
 }
-/* Scene-init step of WorldBeginCommon: sort the EB scene context's two material lists so their draw order is built; with no EB scene active, initialize the environment systems instead. */ void initSceneMaterials(void) {
-    /* If an EB context is active, prepare its two subordinate resource lists; otherwise run the fallback cleanup. */
+
+/* Scene-init step of WorldBeginCommon: sort the EB scene context's two material
+   lists so their draw order is built; with no EB scene active, initialize the
+   environment systems instead. */
+void initSceneMaterials(void) {
     if (gEBSceneContext != 0) {
-        MlistSort(((s32 *)gEBSceneContext)[1]);
-        MlistSort(((s32 *)gEBSceneContext)[2]);
+        MlistSort(((EBContext *)gEBSceneContext)->materialListA);
+        MlistSort(((EBContext *)gEBSceneContext)->materialListB);
         return;
     }
     initEnvironmentSystems();
 }
 
-typedef struct {
-    s32 root;
-    s32 materialListA;
-    s32 materialListB;
-} EBContext;
-
-extern void MlistClear(s32);
-extern void getPlayerDrawListSlot(s32);
-extern f32 getPlayerProgress(s32);
-extern void renderWaterReflection(f32);
-extern s32 GetRacerCount(void);
-extern void refreshWaveGridFromActiveEntry(void);
 /* Clear both material lists of the EB scene context, if one is loaded. */
 void clearSceneMaterialLists(void) {
     if (gEBSceneContext != 0) {
