@@ -3331,7 +3331,7 @@ extern WPADCB* _wpdcb[WPAD_MAX_CONTROLLERS];
 extern u8 wpadResetDone;
 #define _reset wpadResetDone /* WPADReset guard: set once the subsystem is torn down */
 extern void* gWpadMotorEnabled;
-extern u8 lbl_80393058[0x468];
+extern u8 gBtDeviceInfoArray[0x468];
 extern OSAlarm lbl_8038F4C0;
 extern u8 lbl_8055DC19;
 extern u8 gWpadSpeakerVolume;
@@ -4196,7 +4196,7 @@ void fn_8005F3E8(s32 chan, s32 arg1) {
    free channel, record the address there and flag the BT info for saving. */
 s32 WPADiAssignChannel(u8 devHandle) {
 #define chanInUse    wpadChannelInUse
-#define btInfoArray  lbl_80393058
+#define btInfoArray  gBtDeviceInfoArray
 #define btInfoDirty  lbl_8055DC11
     BD_ADDR_PTR devAddr;
     int chan;
@@ -4379,7 +4379,7 @@ void WPADiCloseChannel(s32 chan)
     WPADCB* cb;
     BOOL intrEnabled;
 
-    memset(lbl_80393058 + (chan + 10) * 0x46 + 1, 0, 0x46);
+    memset(gBtDeviceInfoArray + (chan + 10) * 0x46 + 1, 0, 0x46);
     lbl_8055DC11 = TRUE;
     cb = gWPADCBs[chan];
     intrEnabled = OSDisableInterrupts();

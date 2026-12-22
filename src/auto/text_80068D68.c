@@ -710,7 +710,7 @@ extern void SCFlushAsync(void *);
 extern void btaDmSearchCancel(void);
 extern void WUDStoredLinkKeyCallback(void *);
 extern void debugPrint(const char *, ...);
-extern u8 lbl_80393058[];
+extern u8 gBtDeviceInfoArray[];
 extern char lbl_80313238[];
 extern u8 lbl_803C0D48[];
 extern u8 hidHostCb[];
@@ -1430,13 +1430,13 @@ s32 fn_80069178(void) {
         return 0x16;
     }
 
-    memset(lbl_80393058 + 1, 0, 0x2BC);
+    memset(gBtDeviceInfoArray + 1, 0, 0x2BC);
 
     interrupts = OSDisableInterrupts();
     device_info = wudCB;
     index = device_info[0x12];
     OSRestoreInterrupts(interrupts);
-    lbl_80393058[0] = (u8)index;
+    gBtDeviceInfoArray[0] = (u8)index;
 
     index = 0;
     count = 0;
@@ -1454,8 +1454,8 @@ s32 fn_80069178(void) {
 
         if (record[0x59] != 0) {
             if (record[0x5B] == 0 || record[0x5B] == 2 || record[0x5B] == 4) {
-                memcpy(lbl_80393058 + (u8)count * 0x46 + 1, record + 0x40, 6);
-                memcpy((lbl_80393058 + 7) + (u8)count * 0x46, record, 0x40);
+                memcpy(gBtDeviceInfoArray + (u8)count * 0x46 + 1, record + 0x40, 6);
+                memcpy((gBtDeviceInfoArray + 7) + (u8)count * 0x46, record, 0x40);
                 count++;
             }
         }
@@ -1463,7 +1463,7 @@ s32 fn_80069178(void) {
     } while ((u32)index < 0xA);
 
     debugPrint(lbl_80313238, count);
-    if (SCSetBtDeviceInfoArray(lbl_80393058) != 0) {
+    if (SCSetBtDeviceInfoArray(gBtDeviceInfoArray) != 0) {
         return 0x19;
     }
     return 0x16;
@@ -1955,7 +1955,7 @@ void deleteAllDevicesFiber(void) {
     extern s32 SCSetBtDeviceInfoArray(void *);
     extern void SCFlushAsync(void *);
     extern void OSCancelAlarm(OSAlarm *);
-    extern u8 lbl_80393058[];
+    extern u8 gBtDeviceInfoArray[];
     u8 connectable;
     u8 *wud = wudCB;
     u8 deleteState = wud[0xD];
@@ -1974,8 +1974,8 @@ void deleteAllDevicesFiber(void) {
         break;
     case 5:
         if (SCCheckStatus() != 0) break;
-        memset(lbl_80393058, 0, 0x461);
-        if (SCSetBtDeviceInfoArray(lbl_80393058) != 0) {
+        memset(gBtDeviceInfoArray, 0, 0x461);
+        if (SCSetBtDeviceInfoArray(gBtDeviceInfoArray) != 0) {
             wud[0xD] = 6;
             SCFlushAsync(DeleteFlushCallback);
         }
@@ -2126,7 +2126,7 @@ void wudInitFiber(void)
 }
 
 extern u8 wudCB[];
-extern u8 lbl_80393058[];
+extern u8 gBtDeviceInfoArray[];
 extern void wudInitFiber(void);
 extern void wudBootFiber(void);
 extern u8 fn_8006A1DC(void);
@@ -2156,12 +2156,12 @@ u8 fn_8006A1DC(void) {
     u8 three = 3;
     u16 v;
 
-    memset(lbl_80393058, 0, 0x461);
-    SCGetBtDeviceInfoArray(lbl_80393058);
-    entry = lbl_80393058 + 1;
-    addr = lbl_80393058 + 7;
+    memset(gBtDeviceInfoArray, 0, 0x461);
+    SCGetBtDeviceInfoArray(gBtDeviceInfoArray);
+    entry = gBtDeviceInfoArray + 1;
+    addr = gBtDeviceInfoArray + 7;
     i = 0;
-    while (i < lbl_80393058[0]) {
+    while (i < gBtDeviceInfoArray[0]) {
         dev = WUDiGetNewDevInfo();
         memcpy(dev + 0x40, entry, 6);
         memcpy(dev, addr, 0x40);
@@ -2217,7 +2217,7 @@ u8 fn_8006A1DC(void) {
     u8 substate = wudControl[0x11];
     switch (substate) {
     case 1:
-        if (SCCheckStatus() == 0 && SCSetBtDeviceInfoArray(lbl_80393058) != 0) {
+        if (SCCheckStatus() == 0 && SCSetBtDeviceInfoArray(gBtDeviceInfoArray) != 0) {
             SCFlushAsync(fn_80068F28);
             substate = 2;
         } else {

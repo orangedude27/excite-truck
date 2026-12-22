@@ -709,7 +709,7 @@ extern void SCFlushAsync(void *);
 extern void btaDmSearchCancel(void);
 extern void WUDStoredLinkKeyCallback(void *);
 extern void debugPrint(const char *, ...);
-extern u8 lbl_80393058[];
+extern u8 gBtDeviceInfoArray[];
 extern char lbl_80313238[];
 extern u8 lbl_803C0D48[];
 extern u8 hidHostCb[];
@@ -1340,7 +1340,7 @@ extern void wudInitFiber(void);
 
 
 extern u8 wudCB[];
-extern u8 lbl_80393058[];
+extern u8 gBtDeviceInfoArray[];
                               
 extern u8 fn_8006A1DC(void);
 extern void fn_8006BAD8(u32, u8 *);
