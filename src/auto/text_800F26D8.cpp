@@ -3032,10 +3032,6 @@ extern "C" s32 fn_800FAF10(void *arg0, void *arg1, u32 arg2, s32 arg3) {
 }
 
 extern "C" void fn_8002F53C(void *, void *, void *, int, int);
-#pragma push
-#pragma use_lmw_stmw off
-
-#pragma pop
 extern "C" void constructStrmLoadCommand(void *arg0);
 
 
