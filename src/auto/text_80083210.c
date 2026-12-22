@@ -2085,7 +2085,6 @@ void wudInitFiber(void)
     }
 }
 
-extern u8 wudCB[];
 extern u8 gBtDeviceInfoArray[];
 extern void wudInitFiber(void);
 extern void wudBootFiber(void);
