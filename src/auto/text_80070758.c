@@ -4249,7 +4249,7 @@ void uusbEventCallback(s32 event, s32 status) {
     dispatchShutdownCallback((s8)status);
 }
 
-__declspec(section ".sdata") extern u8 lbl_80560CF8[];
+__declspec(section ".sdata") extern u8 gHcisuTypeLengths[];
 __declspec(section ".sdata") extern u8 lbl_80560D00[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -4310,7 +4310,7 @@ for (;;) {
             bteLogMsg0(0x70000, lbl_80314258);
             var_r22[0x1A] = 2;
         }
-        *(u16 *)(var_r21 + 6) = lbl_80560CF8[var_r22[0x14] - 1];
+        *(u16 *)(var_r21 + 6) = gHcisuTypeLengths[var_r22[0x14] - 1];
         /* fall through */
     case 1:
         buf = *(u8 **)(var_r15 + var_r23);
@@ -4331,7 +4331,7 @@ for (;;) {
                 }
             }
             *(u16 *)(var_r21 + 6) = var_r18;
-            if ((u32)var_r18 + lbl_80560CF8[var_r22[0x14] - 1] + 8 >
+            if ((u32)var_r18 + gHcisuTypeLengths[var_r22[0x14] - 1] + 8 >
                 fn_8006D8D0((u32)*(void **)(var_r15 + var_r23))) {
                 GKI_freebuf(*(void **)(var_r15 + var_r23));
                 *(void **)(var_r15 + var_r23) = 0;

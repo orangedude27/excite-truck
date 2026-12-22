@@ -1599,7 +1599,7 @@ extern void gkiPoolFree(void);
 extern void uusbEventCallback(s32 event, s32 status);
 
 
-__declspec(section ".sdata") extern u8 lbl_80560CF8[];
+__declspec(section ".sdata") extern u8 gHcisuTypeLengths[];
 __declspec(section ".sdata") extern u8 lbl_80560D00[];
 #pragma push
 #pragma use_lmw_stmw off
