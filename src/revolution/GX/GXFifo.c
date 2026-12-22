@@ -553,7 +553,8 @@ u32 GXGetFifoSize(const GXFifoObj* fifo)
     return ((const __GXFifoObj*)fifo)->size;
 }
 
-void GXEnableBreakPt(void *break_pt) {
+void GXEnableBreakPt(void *break_pt)
+{
     u32 address = (u32)break_pt;
     s32 interruptState = OSDisableInterrupts();
     s32 value;
