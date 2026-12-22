@@ -2338,7 +2338,7 @@ loop_check:
 
 #pragma cplusplus on
 #pragma scheduling on
-extern "C" void resetGateChallengeWithTimeout(void *arg0) {
+/* Reset the timed gate challenge: rebuild the popup list from the "title" descriptor, reset every gate entry, clear the progress flags and timer, then re-select the ring set of the selected sub-task. */ extern "C" void resetGateChallengeWithTimeout(void *challenge) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
@@ -2351,63 +2351,63 @@ extern "C" void resetGateChallengeWithTimeout(void *arg0) {
     extern void zoneLiteOrientationUpdateThunk(f32 *, f32 *, f32, f32);
     extern void setZoneLiteForceSlot(s32);
     extern s32 RingChallengeMaster_SelectSet(s32, s32, s32);
-    s32 i;
-    u32 j;
+    s32 index;
+    u32 pointIndex;
     char *self;
-    char *obj2;
-    s32 secondOffset;
-    char *child;
-    s32 firstOffset;
-    s32 *entry;
-    float resetValue;
+    char *gate;
+    s32 gateOffset;
+    char *gatePoint;
+    s32 entryOffset;
+    s32 *popupEntry;
+    float initValue;
 
-    resetValue = -1000.0f;
-    *(s32 *)((char *)arg0 + 8) = 0;
-    self = (char *)arg0;
-    i = 0;
-    *(u8 *)((char *)arg0 + 0x10) = 0;
-    firstOffset = 0;
-    *(float *)((char *)arg0 + 0xC) = resetValue;
-    while (i < *(s32 *)(self + 0x38)) {
+    initValue = -1000.0f;
+    *(s32 *)((char *)challenge + 8) = 0;
+    self = (char *)challenge;
+    index = 0;
+    *(u8 *)((char *)challenge + 0x10) = 0;
+    entryOffset = 0;
+    *(float *)((char *)challenge + 0xC) = initValue;
+    while (index < *(s32 *)(self + 0x38)) {
         void *obj = *(void **)(self + 4);
-        entry = (s32 *)(*(char **)(self + 0x34) + firstOffset);
+        popupEntry = (s32 *)(*(char **)(self + 0x34) + entryOffset);
         void *result = ((Dummy *)obj)->f4(&sTitleAttrKey, &sNoAttrDefault);
-        pushPopup(result, entry[0], (void (*)())fn_80161438, entry[1]);
-        firstOffset += 8;
-        i++;
+        pushPopup(result, popupEntry[0], (void (*)())fn_80161438, popupEntry[1]);
+        entryOffset += 8;
+        index++;
     }
 
-    resetValue = 0.0f;
+    initValue = 0.0f;
     *(s32 *)(self + 0x94) = 0;
-    i = 0;
-    *(float *)(self + 0x98) = resetValue;
-    secondOffset = 0;
+    index = 0;
+    *(float *)(self + 0x98) = initValue;
+    gateOffset = 0;
     *(u8 *)(self + 0x88) = 0;
-    *(float *)(self + 0x8C) = resetValue;
+    *(float *)(self + 0x8C) = initValue;
     *(u8 *)(self + 0x90) = 0;
     *(u8 *)(self + 0x91) = 0;
     *(u8 *)(self + 0x9C) = 1;
-    while (i < *(s32 *)(self + 0xE4)) {
-        obj2 = (char *)*(void **)(self + 0xE0) + secondOffset;
-        snapPointToGround(obj2);
-        *(float *)(obj2 + 4) += *(float *)(obj2 + 0x38);
-        if (*(s32 *)(obj2 + 0x34) != 0) {
-            for (j = 0, child = obj2 + 0xC; j < 2; j++, child += 0xC)
-                snapPointToGround(child);
+    while (index < *(s32 *)(self + 0xE4)) {
+        gate = (char *)*(void **)(self + 0xE0) + gateOffset;
+        snapPointToGround(gate);
+        *(float *)(gate + 4) += *(float *)(gate + 0x38);
+        if (*(s32 *)(gate + 0x34) != 0) {
+            for (pointIndex = 0, gatePoint = gate + 0xC; pointIndex < 2; pointIndex++, gatePoint += 0xC)
+                snapPointToGround(gatePoint);
         }
-        *(u8 *)(obj2 + 0x3C) = 1;
-        if (*(s32 *)(obj2 + 0x34) != 0) {
-            ((void (*)(void *, void *))zoneLiteOrientationUpdateThunk)(obj2 + 0x24, obj2 + 0x2C);
+        *(u8 *)(gate + 0x3C) = 1;
+        if (*(s32 *)(gate + 0x34) != 0) {
+            ((void (*)(void *, void *))zoneLiteOrientationUpdateThunk)(gate + 0x24, gate + 0x2C);
             setZoneLiteForceSlot(1);
         }
-        secondOffset += 0x48;
-        i++;
+        gateOffset += 0x48;
+        index++;
     }
 
-    resetValue = 0.0f;
+    initValue = 0.0f;
     *(u8 *)(self + 0x56C) = 0;
     *(u8 *)(self + 0x56D) = 0;
-    *(float *)(self + 0x574) = resetValue;
+    *(float *)(self + 0x574) = initValue;
     if (selectedSubtaskIndex > 0)
         RingChallengeMaster_SelectSet(0, 0, selectedSubtaskIndex - 1);
 }
