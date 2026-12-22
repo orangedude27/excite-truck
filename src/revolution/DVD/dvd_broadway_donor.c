@@ -1014,9 +1014,9 @@ BOOL DVDLowMaskCoverInterrupt(void) {
     s32 rv;
 
     nextCommandBuf(&freeCommandBuf);
-    diCommand[freeCommandBuf].theCommand = 0x86;
-    requestInProgress = true;
-    dvdContext = newContext(callback, 1);
+    	diCommand[freeCommandBuf].theCommand = 0x86;
+	requestInProgress = true;
+	dvdContext = newContext(callback, TRANSACTION_CB);
 
     rv = IOS_IoctlAsync(DiFD, 0x86, &diCommand[freeCommandBuf], sizeof(diCommand_t), 0, 0, doTransactionCallback, dvdContext);
 
