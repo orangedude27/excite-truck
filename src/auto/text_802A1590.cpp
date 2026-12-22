@@ -612,35 +612,37 @@ extern "C" int lbl_803499E8[];
 extern "C" int lbl_803499F4[];
 extern "C" s32 s_optionFlags;
 extern "C" f32 lbl_80564738, lbl_8056473C;
+/* Creates the terrain trail particle effect ("paint trail" on the "splash.tex" texture)
+   when the option flags enable it, and stores its handle in gTrailEffectHandle. */
 extern "C" void createTerrainTrailEffect(void) {
-    struct EfSettings cfg;
-    void *name = lbl_803499E8;
-    s32 enabled = ((s_optionFlags & 1) && (s_optionFlags & 8)) ? 1 : 0;
-    if (enabled != 0) {
-        clearEffectArgs(&cfg);
-        cfg.maxEntries = 0x80;
-        cfg.life = lbl_8056472C;
-        cfg.phaseStep = lbl_80564730;
-        cfg.type = 0;
-        cfg.spawnRadiusX = lbl_80564730;
-        cfg.spawnHeight = lbl_80564730;
-        cfg.spawnRadiusZ = lbl_80564730;
-        cfg.spreadX = lbl_80564730;
-        cfg.spreadY = lbl_80564730;
-        cfg.spreadZ = lbl_80564730;
-        cfg.gravity = lbl_80564734;
-        cfg.priority = 5;
-        cfg.sizeSpeed = lbl_80564730;
-        cfg.size = lbl_80564738;
-        cfg.alphaFade = lbl_8056473C;
-        cfg.alpha = lbl_80564740;
-        cfg.redFade = zeroFloatConstant;
-        cfg.greenFade = zeroFloatConstant;
-        cfg.blueFade = zeroFloatConstant;
-        cfg.green = lbl_80564730;
-        cfg.blue = lbl_80564730;
-        cfg.red = zeroFloatConstant;
-        gTrailEffectHandle = ((s32 (*)(void *, void *, void *))createParticleEffect)(&cfg, lbl_803499F4, name);
+    struct EfSettings args;
+    void *textureName = lbl_803499E8; /* "splash.tex" */
+    s32 trailEnabled = ((s_optionFlags & 1) && (s_optionFlags & 8)) ? 1 : 0;
+    if (trailEnabled != 0) {
+        clearEffectArgs(&args);
+        args.maxEntries = 0x80;
+        args.life = lbl_8056472C;
+        args.phaseStep = lbl_80564730;
+        args.type = 0;
+        args.spawnRadiusX = lbl_80564730;
+        args.spawnHeight = lbl_80564730;
+        args.spawnRadiusZ = lbl_80564730;
+        args.spreadX = lbl_80564730;
+        args.spreadY = lbl_80564730;
+        args.spreadZ = lbl_80564730;
+        args.gravity = lbl_80564734;
+        args.priority = 5;
+        args.sizeSpeed = lbl_80564730;
+        args.size = lbl_80564738;
+        args.alphaFade = lbl_8056473C;
+        args.alpha = lbl_80564740;
+        args.redFade = zeroFloatConstant;
+        args.greenFade = zeroFloatConstant;
+        args.blueFade = zeroFloatConstant;
+        args.green = lbl_80564730;
+        args.blue = lbl_80564730;
+        args.red = zeroFloatConstant;
+        gTrailEffectHandle = ((s32 (*)(void *, void *, void *))createParticleEffect)(&args, lbl_803499F4, textureName);
     } else {
         gTrailEffectHandle = 0;
     }
