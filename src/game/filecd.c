@@ -171,9 +171,10 @@ extern "C" void *createFileCd(void) {
     return 0;
 }
 #pragma cplusplus reset
-/* FileCd::release: free the object through its no-op deallocator when destroyFlag is positive, then return it unchanged. */ /* FileCd::release: if object is non-null and destroyFlag is positive, call the no-op FileCd deallocator, then return object unchanged. */ int FileCd_release(int object, int destroyFlag) {
+// FileCd::release: if object is non-null and destroyFlag is positive, call the
+// no-op FileCd deallocator, then return object unchanged.
+int FileCd_release(int object, int destroyFlag) {
     void (*freeFn)(void);
-    /* FileCd::release: free the object through its no-op deallocator when destroying, then return it. */
     if (object != 0 && destroyFlag > 0) {
         freeFn = fileCdFreeBlock;
         freeFn();
