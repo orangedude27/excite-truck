@@ -1309,7 +1309,7 @@ void wudSyncAlarmHandler(void) {
     wudCB[0xC] = 1;
 }
 
-extern u8 lbl_80393028[];
+extern u8 gWudSyncAlarm[];
 
 /* Interrupt-protected reads of the WUD control block state bytes. */
 static inline u8 WUDGetState665(void) {
@@ -1408,8 +1408,8 @@ u8 fn_80068F94(void) {
             OSRestoreInterrupts(interrupts);
             if (state2 == 4) wudCB[0xC] = 0xE;
         }
-        OSCreateAlarm((OSAlarm *)lbl_80393028);
-        OSSetAlarm((OSAlarm *)lbl_80393028,
+        OSCreateAlarm((OSAlarm *)gWudSyncAlarm);
+        OSSetAlarm((OSAlarm *)gWudSyncAlarm,
                    (s64)(interval * ((*(u32 *)0x800000F8) >> 2)),
                    (OSAlarmHandler)wudSyncAlarmHandler);
         return 0x18;

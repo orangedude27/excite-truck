@@ -1239,7 +1239,7 @@ void appMemFree(s32 block);
 
 extern char lbl_803131C4[];
 
-extern u8 lbl_80393028[];
+extern u8 gWudSyncAlarm[];
 
 /* Interrupt-protected reads of the WUD control block state bytes. */
 static inline u8 WUDGetState665(void) {
