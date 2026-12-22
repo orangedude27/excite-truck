@@ -96,12 +96,10 @@ extern void Abend_Panic(void *, ...);
 extern void Abend_Log(const char *, ...);
 extern char lbl_8034D198[];
 #define fileCdMsgWriteNotSupported lbl_8034D198 /* "filecd: write not supported (%s)" */
-// "fds" allocator for the FileCd unit: ignores size/tag and always hands out
-// this TU's one static block gFileCdBlock.
+/* "fds" allocator for the FileCd unit: ignores the requested size and tag and
+ * always hands out this TU's single static FileCd block. */
 unsigned int *allocFileCdBlock(void) {
-#define fileCdBlock gFileCdBlock
-    return &fileCdBlock;
-#undef fileCdBlock
+    return &gFileCdBlock;
 }
 
 // No-op deallocator (FileCd_free) for the one static FileCd block handed out by
