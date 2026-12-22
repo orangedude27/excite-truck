@@ -627,8 +627,6 @@ common:
    base to make it a pointer (skip if zero). */
 void resolveStoredPointer(void *stored, s32 contextBase) {
     u8 b0, b1, b2, b3;
-    /* Byte-swap the stored 32-bit word in place, then add the base address to
-     * turn the stored (big-endian) offset into a pointer, unless it is zero. */
     b0 = ((u8 *)stored)[0];
     b3 = ((u8 *)stored)[3];
     ((u8 *)stored)[0] = b3;
