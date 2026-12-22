@@ -831,7 +831,6 @@ extern f32 sFloat255;
 extern f32 sFloatTwo;
 extern double cos(double);
 extern double sin(double);
-extern double fabs(double);
 extern void DrawList_copyCurrentMatrix(f32 *);
 extern void MRModel_SetInstanceTransform(s32, f32 *);
 extern void DrawList_warnFullscreenAddUnsupported(u32);
