@@ -2167,7 +2167,6 @@ u32 nw4hbm::snd::SoundArchivePlayer::detail_ConvertLabelStringToSoundId(const ch
 #pragma pop
 #pragma pop
 extern "C" void *__dt__Q36nw4hbm3snd9SoundHeapFv(void*, int);
-extern "C" void *__dt__Q36nw4hbm3snd9SoundHeapFv(void *, int);
 
 extern "C" s32 fn_800F65F0(void *, void **, u32, s32, s32, s32, void *, s32);
 
