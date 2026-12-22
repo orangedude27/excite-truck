@@ -412,7 +412,7 @@ extern uusb_cb_t gUusbControlBlock;
 #define gUusbControl gUusbControlBlock
 extern char hcisuLogReadIntrDataCBStr[];
 extern char gUusbFiberStack[];
-__declspec(section ".sdata") extern char lbl_80558FF8[];
+__declspec(section ".sdata") extern char sHexByteSpace[];
 __declspec(section ".sdata") extern char lbl_80559000[];
 extern void a2dpSendMediaTaskMsg(void *);
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
@@ -1555,7 +1555,7 @@ __declspec(section ".sdata") extern u8 gHcisuTypeMarkers[];
 #pragma use_lmw_stmw off
 #pragma pop
 
-extern char lbl_80558FF8[];
+extern char sHexByteSpace[];
 extern char lbl_80559000[];
 
 extern s32 IUSB_ReadBlkMsgAsync(s32, u32, u32, void *, void (*)(void), void *);

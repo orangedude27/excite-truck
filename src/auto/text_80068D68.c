@@ -412,7 +412,7 @@ extern uusb_cb_t gUusbControlBlock;
 #define gUusbControl gUusbControlBlock
 extern char hcisuLogReadIntrDataCBStr[];
 extern char gUusbFiberStack[];
-__declspec(section ".sdata") extern char lbl_80558FF8[];
+__declspec(section ".sdata") extern char sHexByteSpace[];
 __declspec(section ".sdata") extern char lbl_80559000[];
 extern void a2dpSendMediaTaskMsg(void *);
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
@@ -4625,7 +4625,7 @@ void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
         control = &gUusbControlBlock;
         p = (u8 *)(copy + 1) + copy->offset;
         for (i = 0; i < length; i++, p++) {
-            if (control->at_0x28) OSReport(lbl_80558FF8, *p);
+            if (control->at_0x28) OSReport(sHexByteSpace, *p);
         }
         if (gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
         OSSwitchFiberEx((u32)copy, 0, 0, 0, a2dpSendMediaTaskMsg, lbl_803BD240 + 0x1000);
@@ -4634,7 +4634,7 @@ void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
     uusb_issue_intr_read();
 }
 
-extern char lbl_80558FF8[];
+extern char sHexByteSpace[];
 extern char lbl_80559000[];
 void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
     s32 size, i;
@@ -4663,7 +4663,7 @@ void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
             if(control->at_0x28) OSReport(report+0x238,copy->len,copy->offset,size);
             p=(u8*)(copy+1)+copy->offset;
             for(i=0;i<(s32)copy->len;p++,i++) {
-                if(gUusbControlBlock.at_0x28) OSReport(lbl_80558FF8,*p);
+                if(gUusbControlBlock.at_0x28) OSReport(sHexByteSpace,*p);
             }
             if(gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
             copy=l2cap_link_chk_pkt_start(copy);
@@ -5012,7 +5012,7 @@ u16 UUSB_Write(s32 arg0, u8 *arg1, u16 arg2, BT_HDR *arg3) {
     if (gUusbControlBlock.at_0x28) OSReport(report + 0x928, arg0, arg2);
     cb = &gUusbControlBlock;
     for (i = 0; i < arg2; i++) {
-        if (cb->at_0x28) OSReport(lbl_80558FF8, arg1[i]);
+        if (cb->at_0x28) OSReport(sHexByteSpace, arg1[i]);
     }
     if (gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
     if (arg0 == 2) goto bulk;
