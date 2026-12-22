@@ -55,7 +55,7 @@ typedef union { volatile unsigned char u8; volatile unsigned int u32; } GXCopyFi
 #define GXCopyWGFifo (*(GXCopyFifo *)0xCC008000)
 #define GX_WGPIPE_WPAR 0x0C008000 /* WPAR value aiming the write-gather pipe at 0xCC008000 */
 #define WPAR_BUSY 0x1             /* WPAR low bit: write-gather pipe still draining */
-extern unsigned int lbl_8055D968;
+extern unsigned int gFinishThreadQueue;
 extern unsigned int lbl_8055D930;
 extern unsigned int lbl_8055D938;
 extern unsigned int lbl_8055D93C;
@@ -1061,7 +1061,7 @@ void GXSetDrawSyncCallback(void) {
     {
         s32 state2 = OSDisableInterrupts();
         while (gDrawDoneFlag == 0) {
-            OSSleepThread(&lbl_8055D968);
+            OSSleepThread(&gFinishThreadQueue);
         }
         ((void (*)(s32))OSRestoreInterrupts)(state2);
     }
@@ -1197,7 +1197,7 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(void);
 extern void OSClearContext(void *);
 extern void OSSetCurrentContext(void *);
-extern unsigned int lbl_8055D968;
+extern unsigned int gFinishThreadQueue;
 extern unsigned char gDrawDoneFlag;
 
 typedef struct { char pad[0x2C8]; } OSContext;
@@ -1255,7 +1255,7 @@ void GXSetChanAmbColor(short intr, void *ctx) {
         OSClearContext(local);
         OSSetCurrentContext(ctx);
     }
-    OSWakeupThread(&lbl_8055D968);
+    OSWakeupThread(&gFinishThreadQueue);
 }
 
 void __GXPEInit(void) {
@@ -1263,7 +1263,7 @@ void __GXPEInit(void) {
        and enable the PE-related OS interrupts and PE control bits. */
     __OSSetInterruptHandler(0x12, (GXPEIntrHandler)GXInitSpecularDir);
     __OSSetInterruptHandler(0x13, (GXPEIntrHandler)GXSetChanAmbColor);
-    OSInitThreadQueue(&lbl_8055D968);
+    OSInitThreadQueue(&gFinishThreadQueue);
     __OSUnmaskInterrupts(0x2000);
     __OSUnmaskInterrupts(0x1000);
 

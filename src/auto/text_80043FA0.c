@@ -55,7 +55,7 @@ typedef union { volatile unsigned char u8; volatile unsigned int u32; } GXCopyFi
 #define GXCopyWGFifo (*(GXCopyFifo *)0xCC008000)
 #define GX_WGPIPE_WPAR 0x0C008000 /* WPAR value aiming the write-gather pipe at 0xCC008000 */
 #define WPAR_BUSY 0x1             /* WPAR low bit: write-gather pipe still draining */
-extern unsigned int lbl_8055D968;
+extern unsigned int gFinishThreadQueue;
 extern unsigned int lbl_8055D930;
 extern unsigned int lbl_8055D938;
 extern unsigned int lbl_8055D93C;
@@ -743,7 +743,7 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(void);
 extern void OSClearContext(void *);
 extern void OSSetCurrentContext(void *);
-extern unsigned int lbl_8055D968;
+extern unsigned int gFinishThreadQueue;
 extern unsigned char gDrawDoneFlag;
 
 typedef struct { char pad[0x2C8]; } OSContext;
