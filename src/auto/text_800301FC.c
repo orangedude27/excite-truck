@@ -26,7 +26,7 @@ extern u16 lbl_8055D730;
 extern u16 gCCMask2;
 extern s32 lbl_8055D738;
 extern void *gCCWritePtr;
-extern s32 lbl_8055D748;
+extern s32 gCCBufferIndex;
 extern s32 AXRmtCpuPtr;
 extern s32 AXRmtDspPtr;
 extern s32 AXRmtBuffLen;
@@ -867,9 +867,9 @@ void* getCCMessageItemCount(void) {
 #pragma dont_inline on
 void *gdev_cc_initialize(void)
 {
-  u8 *ret = &gCCBuffers[lbl_8055D748 * 0x300];
-  lbl_8055D748 = (lbl_8055D748 + 1) & 1;
-  gCCWritePtr = &gCCBuffers[lbl_8055D748 * 0x300];
+  u8 *ret = &gCCBuffers[gCCBufferIndex * 0x300];
+  gCCBufferIndex = (gCCBufferIndex + 1) & 1;
+  gCCWritePtr = &gCCBuffers[gCCBufferIndex * 0x300];
   return ret;
 }
 
@@ -1180,7 +1180,7 @@ void CircleBufferWriteBytes(void) {
        buffer index, point the trace writer at the static 0x300-byte buffer,
        flag it ready, and load the three 16-bit CC mask values (0x8000). */
 #define ccMode        lbl_8055D740
-#define ccBufferIndex lbl_8055D748
+#define ccBufferIndex gCCBufferIndex
 #define ccWritePtr    gCCWritePtr
 #define ccReady       lbl_8055D738
 #define ccMask1       gCCMask1

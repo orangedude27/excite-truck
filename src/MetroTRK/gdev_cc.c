@@ -7,7 +7,7 @@
  *   CircleBufferWriteBytes@80031C30 -> initializes the CC ring-buffer state
  *
  * Shared state: ring buffer at gCCBuffers (0x300 stride), sbss
- * lbl_8055D720..lbl_8055D748 (write/timing/count words).
+ * lbl_8055D720..gCCBufferIndex (write/timing/count words).
  * TU stays unconfigured/review only.
  */
 
@@ -22,7 +22,7 @@ extern u16 gCCMask1;
 extern u32 lbl_8055D738;
 extern u32 lbl_8055D740;
 extern u32 gCCWritePtr;
-extern u32 lbl_8055D748;
+extern u32 gCCBufferIndex;
 
 void usr_puts_serial(void) {
     lbl_8055D728 = 0;
@@ -31,10 +31,10 @@ void usr_puts_serial(void) {
 }
 
 void* gdev_cc_initialize(void) {
-    u32 old = lbl_8055D748;
+    u32 old = gCCBufferIndex;
     u32 next = (old + 1) & 1;
 
-    lbl_8055D748 = next;
+    gCCBufferIndex = next;
     gCCWritePtr = (u32)gCCBuffers + next * 0x300;
 
     return &gCCBuffers[old * 0x300];
@@ -44,7 +44,7 @@ void CircleBufferWriteBytes(void) {
     u16 mask = 0x8000;
 
     lbl_8055D740 = 0;
-    lbl_8055D748 = 0;
+    gCCBufferIndex = 0;
     gCCWritePtr = (u32)gCCBuffers;
     lbl_8055D738 = 1;
     gCCMask1 = mask;
