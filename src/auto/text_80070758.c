@@ -418,9 +418,9 @@ extern void a2dpSendMediaTaskMsg(void *);
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
 extern BOOL l2cap_link_chk_pkt_end(void);
 extern u8 gUusbDeviceOpenFlag;
-extern u8 lbl_8055DC51;
+extern u8 gUusbInitializedFlag;
 #define gUusbDeviceOpen gUusbDeviceOpenFlag
-#define gUusbInitialized lbl_8055DC51
+#define gUusbInitialized gUusbInitializedFlag
 extern void uusb_CloseDeviceCB(s8);
 extern void uusb_issue_intr_read(void);
 extern void uusb_issue_bulk_read(void);
@@ -4836,9 +4836,9 @@ void UUSB_Register(tUUSB *uusb) {
     GKIDisable();
     c[0x29] = 5;
     GKI_enableRVL();
-    if (lbl_8055DC51 == 0) {
+    if (gUusbInitializedFlag == 0) {
         c[0x28] = 0;
-        lbl_8055DC51 = 1;
+        gUusbInitializedFlag = 1;
     }
     if (IPCCltInit() != 0) {
         if (gUusbControlBlock.at_0x28 != 0) OSReport(report + 0x670);
@@ -5070,7 +5070,7 @@ typedef struct uusb_cb_t {
 extern uusb_cb_t gUusbControlBlock;
 extern OSAlarm lbl_803C0A20;
 extern void uusb_CloseDeviceCB(s8);
-extern u8 lbl_8055DC51;
+extern u8 gUusbInitializedFlag;
 extern s32 IUSB_CloseDeviceAsync(s32 fd, void (*callback)(void), void *arg);
 typedef enum {
     USB_IOCTLV_CTRLMSG,
@@ -5086,7 +5086,7 @@ extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 i
     GKIDisable();
     gUusbControlBlock.state = 5;
     gUusbControlBlock.at_0x28 = 0;
-    lbl_8055DC51 = 0;
+    gUusbInitializedFlag = 0;
     GKI_enableRVL();
 }
 

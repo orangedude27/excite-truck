@@ -418,9 +418,9 @@ extern void a2dpSendMediaTaskMsg(void *);
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
 extern BOOL l2cap_link_chk_pkt_end(void);
 extern u8 gUusbDeviceOpenFlag;
-extern u8 lbl_8055DC51;
+extern u8 gUusbInitializedFlag;
 #define gUusbDeviceOpen gUusbDeviceOpenFlag
-#define gUusbInitialized lbl_8055DC51
+#define gUusbInitialized gUusbInitializedFlag
 extern void uusb_CloseDeviceCB(s8);
 extern void uusb_issue_intr_read(void);
 extern void uusb_issue_bulk_read(void);
@@ -1670,7 +1670,7 @@ typedef struct uusb_cb_t {
 extern uusb_cb_t gUusbControlBlock;
 extern OSAlarm lbl_803C0A20;
 extern void uusb_CloseDeviceCB(s8);
-extern u8 lbl_8055DC51;
+extern u8 gUusbInitializedFlag;
 extern s32 IUSB_CloseDeviceAsync(s32 fd, void (*callback)(void), void *arg);
 typedef enum {
     USB_IOCTLV_CTRLMSG,
