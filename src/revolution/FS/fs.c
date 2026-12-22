@@ -835,9 +835,9 @@ s32 ISFS_GetFileStats(s32 fd, FSFileStats* statsOut) {
     return IOS_Seek(fd, offset, mode);
 }
 
+/* Allocates a command block and starts an asynchronous seek on an ISFS file. */
 s32 ISFS_SeekAsync(s32 fd, s32 offset, IPCSeekMode mode,
                    FSAsyncCallback callback, void* callbackArg) {
-    /* Allocate a command block and start an asynchronous seek on an ISFS file. */
     FSCommandBlock* block;
 
     block = (FSCommandBlock*)iosAllocAligned(hId, sizeof(FSCommandBlock), 32);
