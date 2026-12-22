@@ -479,7 +479,7 @@ extern void gap_conn_cb(void *);
 extern void gap_inq_cb(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
-extern char lbl_8031A188[];
+extern char sdpServiceDiscoveryNameStr[];
 extern char rfcPortParNegIndLogStr[];
 extern char rfcPortParNegIndNoPortStr[];
 extern void *port_find_dlci_port(unsigned int);
@@ -26907,7 +26907,7 @@ UINT8 *add_attr(UINT8 *p, tSDP_DISCOVERY_DB *p_db, tSDP_DISC_REC *p_rec, UINT16 
 #pragma pop
 void sdp_init(void) {
     u8 *cb;
-    char *log = lbl_8031A188;
+    char *log = sdpServiceDiscoveryNameStr;
     u8 *reg_info;
     register u32 zero = 0;
     memset(btcb, 0, 0x4634);
@@ -26965,9 +26965,9 @@ void sdp_connect_ind(u8 *addr, u16 cid, u16 psm, u8 status) {
 /* Match note: preserve status, log base, and handle locals to reproduce target registers. */
 void sdp_connect_cfm(u16 cid, u16 result) {
     extern tCONN_CB *l2cu_find_lcb_by_handle_80099E54(UINT16);
-    extern char lbl_8031A188[];
+    extern char sdpServiceDiscoveryNameStr[];
     u16 status = result;
-    char *log = lbl_8031A188;
+    char *log = sdpServiceDiscoveryNameStr;
     u16 handle = cid;
     tCONN_CB *p_ccb;
     u16 (*p_callback)(u16);
@@ -27033,7 +27033,7 @@ stored:
 
 void sdp_config_cfm(u16 cid, u16 *p_cfg_result) {
     /* L2CAP config-confirm callback for SDP: find connection control block, mark configured or fail/disconnect with status, and start/notify as needed. */
-    register char *messages = lbl_8031A188;
+    register char *messages = sdpServiceDiscoveryNameStr;
     tCONN_CB *ccb;
     u8 flags;
     void (*callback)(u16);
@@ -27147,7 +27147,7 @@ void sdp_data_ind(u16 l2cap_cid, void *p_msg) {
  * requests an L2CAP connection on PSM 1. On success stores the returned CID in
  * the CCB; on failure logs and releases the CCB. */
 tCONN_CB *sdp_conn_originate(UINT8 *p_bd_addr) {
-    char *log = lbl_8031A188;
+    char *log = sdpServiceDiscoveryNameStr;
     tCONN_CB *p_ccb;
     UINT16 cid;
 

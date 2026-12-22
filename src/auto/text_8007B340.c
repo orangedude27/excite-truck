@@ -478,7 +478,7 @@ extern void gap_conn_cb(void *);
 extern void gap_inq_cb(void *);
 extern u8 lbl_802EEBD8[];
 extern char *bta_hh_evt_code(u32);
-extern char lbl_8031A188[];
+extern char sdpServiceDiscoveryNameStr[];
 extern char rfcPortParNegIndLogStr[];
 extern char rfcPortParNegIndNoPortStr[];
 extern void *port_find_dlci_port(unsigned int);
