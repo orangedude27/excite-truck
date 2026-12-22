@@ -794,7 +794,7 @@ static inline void helper_801C02F4(void *self, int flag) {
 #pragma scheduling reset
 #pragma opt_peephole reset
 #pragma opt_propagation reset
-void fn_801C02F4(void *arg0) {
+void initSceneNodeDefaults(void *arg0) {
     struct Mat43 {
         float m[4][3];
     };
