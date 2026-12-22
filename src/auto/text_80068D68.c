@@ -15354,7 +15354,7 @@ void GAP_Init(void) {
     *(void **)(gapControlBlock + 0x20) = gap_conn_cb;
     *(void **)(gapControlBlock + 0x24) = gap_inq_cb;
     *(u8 *)(gapControlBlock + 0x28) = 5;
-    fn_800826D4();
+    gap_init();
 }
 
 extern u8 gapControlBlock[];

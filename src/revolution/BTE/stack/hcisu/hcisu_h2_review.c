@@ -366,7 +366,7 @@ void btm_sec_pin_code_request_timeout(void) {
 
 /* ---- GAP_Init@0x80082674 ---- */
 extern u8 gapControlBlock[]; // gap_cb
-extern void fn_800826D4(void); // gap_conn_init
+extern void gap_init(void); // gap_conn_init
 
 void GAP_Init(void) {
     memset(&gapControlBlock[0], 0, 0x3AC);
@@ -375,7 +375,7 @@ void GAP_Init(void) {
     *(void**)&gapControlBlock[0x24] = gap_inq_cb;
     gapControlBlock[0x28] = 5;
 
-    fn_800826D4();
+    gap_init();
 }
 
 /* ---- gap_convert_btm_status@0x800837CC ---- */

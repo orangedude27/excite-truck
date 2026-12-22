@@ -474,7 +474,7 @@ extern u8 btaHhActionTbl[];
 extern u8 rfcCrctable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 gapControlBlock[];
-extern void fn_800826D4(void);
+extern void gap_init(void);
 extern void gap_conn_cb(void *);
 extern void gap_inq_cb(void *);
 extern u8 btaHhStateTbls[];
@@ -2936,7 +2936,7 @@ void GAP_Init(void) {
     *(void **)(gapControlBlock + 0x20) = gap_conn_cb;
     *(void **)(gapControlBlock + 0x24) = gap_inq_cb;
     *(u8 *)(gapControlBlock + 0x28) = 5;
-    fn_800826D4();
+    gap_init();
 }
 
 extern u8 gapControlBlock[];
@@ -2951,7 +2951,7 @@ void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status);
 /* BTE gap_conn_init (gap_conn.c): install GAP's L2CAP registration callbacks in
  * the GAP control block gap_cb, +0x84..+0xA8 (connect ind/cfm, config ind/cfm,
  * disconnect ind, data ind, congestion); the three unused slots are cleared. */
-void fn_800826D4(void) {
+void gap_init(void) {
  *(void **)(gap_cb+0x84)=gap_connect_ind;
  *(void **)(gap_cb+0x88)=gap_connect_cfm;
  *(void **)(gap_cb+0x8c)=0;
