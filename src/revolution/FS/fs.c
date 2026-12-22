@@ -127,10 +127,10 @@ typedef struct FSCommandBlock {
     }; // at 0x10C
 } FSCommandBlock;
 
-static s32 __fsFd = -1;
-static char* __devfs = NULL;
-static u32 s_asyncCount = 0; /* _asynCnt */
-static s32 hId;
+static s32 __fsFd = -1;      // handle of the open "/dev/fs" device
+static char* __devfs = NULL; // "/dev/fs" copy carved out of the IPC arena
+static u32 s_asyncCount = 0; // async ISFS requests in flight
+static s32 hId;              // heap backing the FS command blocks
 
 static s32 _FSGetStatsCb(s32 result, FSCommandBlock* block);
 static s32 _FSReadDirCb(s32 result, FSCommandBlock* block);
