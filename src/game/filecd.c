@@ -345,7 +345,7 @@ void FileCd_reportEmptyFormat(void) {
     return *(int *)((char *)node + 0x8C);
 }
 
-extern unsigned char lbl_804DBAA0[];
+extern unsigned char gDvdReadBuffer[];
 extern char lbl_8034D164[];
 extern int DVDReadPrio(void*, void*, int, int, int);
 extern int DVDGetDriveStatus(void);
@@ -392,11 +392,11 @@ extern void* memcpy(void*, const void*, unsigned int);
   {
     if (attempt != 0)
     {
-      bytesRead = DVDReadPrio(file->info, lbl_804DBAA0, readSize, alignedPos, 2);
+      bytesRead = DVDReadPrio(file->info, gDvdReadBuffer, readSize, alignedPos, 2);
     }
     else
     {
-      bytesRead = DVDReadAsyncPrio(file->info, lbl_804DBAA0, readSize, alignedPos, 0, 2);
+      bytesRead = DVDReadAsyncPrio(file->info, gDvdReadBuffer, readSize, alignedPos, 0, 2);
       if (bytesRead > 0)
       {
         for (;;)
@@ -433,7 +433,7 @@ extern void* memcpy(void*, const void*, unsigned int);
   }
   if (bytesToCopy > 0)
   {
-    memcpy(arg1, lbl_804DBAA0 + bufferOffset, bytesToCopy);
+    memcpy(arg1, gDvdReadBuffer + bufferOffset, bytesToCopy);
     *((int *) (((char *) arg0) + 0x88)) += bytesToCopy;
     return bytesToCopy;
   }
