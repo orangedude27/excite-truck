@@ -53,6 +53,7 @@ static void __GXFifoReadEnable()
     GX_SET_CP_REG(1, __GXData->cpEnable);
 }
 
+// Disable CP FIFO reads (cpEnable bit 0).
 static void __GXFifoReadDisable()
 {
     SET_REG_FIELD(__GXData->cpEnable, 1, 0, 0);
