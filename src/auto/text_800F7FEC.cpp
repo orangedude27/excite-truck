@@ -333,7 +333,7 @@ extern "C" const char lbl_803247E0[];
 extern "C" const char lbl_803247F8[];
 extern "C" u32 OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(u32);
-extern "C" const char lbl_80324390[];
+extern "C" const char kSndSeqTrackFile[];
 extern "C" const char lbl_803244FC[];
 extern "C" const char lbl_80324534[];
 extern "C" const char lbl_803245B8[];
@@ -346,11 +346,11 @@ extern "C" s32 deleteStrmElementIfDeleting(s32, s32);
 /* Set envelope sustain level (valid range 0-16); panics on out-of-range value. */
 extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi_800F0E9C(void *self, int sustainLevel) {
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
-    extern const char lbl_80324390[];
+    extern const char kSndSeqTrackFile[];
     extern const char lbl_803243A4[];
     int isValid = sustainLevel >= 0 && sustainLevel <= 0x10;
     if (!isValid)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324390, 0x25, lbl_803243A4, sustainLevel, 0, 0x10);
+        Panic__Q26nw4hbm2dbFPCciPCce(kSndSeqTrackFile, 0x25, lbl_803243A4, sustainLevel, 0, 0x10);
     *((unsigned char *)self + 4) = sustainLevel;
 }
 
@@ -462,7 +462,7 @@ extern "C" void fn_800F1E50(void *object, f32 value) {
 
 extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_800F1E90(void *self, float volume) {
     /* Validate and store the sequence player volume at offset 0xC under interrupt disable. */
-    if (!(volume >= 0.0f)) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80324390, 0x25b, (const char *)lbl_803244D4);
+    if (!(volume >= 0.0f)) Panic__Q26nw4hbm2dbFPCciPCce((const char *)kSndSeqTrackFile, 0x25b, (const char *)lbl_803244D4);
     unsigned int interruptLevel = OSDisableInterrupts();
     *(float *)((unsigned char *)self + 0xC) = volume;
     OSRestoreInterrupts(interruptLevel);
@@ -526,7 +526,7 @@ extern "C" void fn_800F2084(void* track, f32 value) {
 extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_800F20C4(void *self, int bus, float value) {
     /* Set this sequence player's FX send level for the given aux bus (0-2) at +0x24, with range check, under interrupt-disabled section. */
     int isValidBus = bus >= 0 && bus < 3;
-    if (!isValidBus) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324390, 0x295, lbl_803244FC, bus, 0, 3);
+    if (!isValidBus) Panic__Q26nw4hbm2dbFPCciPCce(kSndSeqTrackFile, 0x295, lbl_803244FC, bus, 0, 3);
     int interruptLevel = OSDisableInterrupts();
     *(float *)((char *)self + bus * 4 + 0x24) = value;
     OSRestoreInterrupts(interruptLevel);
@@ -535,7 +535,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
 extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_800F2160(void *self, int bus, float value) {
     /* Set this sequence player's FX send level for an aux bus, with interrupt-safe update. */
     int valid = bus >= 0 && bus < 4;
-    if (!valid) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324390, 0x2A3, lbl_80324534, bus, 0, 4);
+    if (!valid) Panic__Q26nw4hbm2dbFPCciPCce(kSndSeqTrackFile, 0x2A3, lbl_80324534, bus, 0, 4);
     int level = OSDisableInterrupts();
     *(float *)((char *)self + bus * 4 + 0x30) = value;
     OSRestoreInterrupts(level);
@@ -544,7 +544,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
 extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_800F21FC(void *self, int bus, float value) {
     /* Set this sequence player's FX send level for the given remote index (0-3) at +0x40, with range check, under interrupt-disabled section. */
     int isValidBus = bus >= 0 && bus < 4;
-    if (!isValidBus) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324390, 0x2B0, lbl_80324534, bus, 0, 4);
+    if (!isValidBus) Panic__Q26nw4hbm2dbFPCciPCce(kSndSeqTrackFile, 0x2B0, lbl_80324534, bus, 0, 4);
     int interruptLevel = OSDisableInterrupts();
     *(float *)((char *)self + bus * 4 + 0x40) = value;
     OSRestoreInterrupts(interruptLevel);
@@ -563,7 +563,7 @@ extern "C" extern u32 OSDisableInterrupts(void);
 struct Fn800F2330Args { s32 values[9]; };
 extern "C" s32 lbl_802F4DB8[];
 extern "C" void *fn_800F2330(void *a, s32 key, s32 vel, s32 arg3, s32 reuse) {
- const char *file=lbl_80324390;
+ const char *file=kSndSeqTrackFile;
  u8 *p=(u8*)a; void *c;
  s32 valid=0;
  if(key>=0 && key<=127) valid=1;

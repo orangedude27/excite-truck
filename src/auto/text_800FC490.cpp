@@ -334,7 +334,7 @@ extern "C" const char lbl_803247E0[];
 extern "C" const char lbl_803247F8[];
 extern "C" u32 OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(u32);
-extern "C" const char lbl_80324390[];
+extern "C" const char kSndSeqTrackFile[];
 extern "C" const char lbl_803244FC[];
 extern "C" const char lbl_80324534[];
 extern "C" const char lbl_803245B8[];
