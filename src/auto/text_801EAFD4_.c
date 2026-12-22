@@ -645,7 +645,6 @@ common:
 
 #pragma pop
 #pragma cplusplus reset
-extern void resolveStoredPointer(void *, s32);
 void resolveStoredPointer(void *stored, s32 contextBase) {
     u8 b0, b1, b2, b3;
     /* Byte-swap the stored 32-bit word in place, then add the base address to
