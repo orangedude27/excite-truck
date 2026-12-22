@@ -75,7 +75,7 @@ extern void __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_8024A1AC(void*);
 extern void DrawList_ResetAndBeginMode2(int);
 #pragma push
 #pragma processor 750
-#pragma scheduling 604
+#pragma scheduling 603
 #pragma use_lmw_stmw off
 #pragma pool_data on
 #pragma pool_strings off
