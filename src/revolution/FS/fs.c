@@ -385,7 +385,8 @@ static s32 _FSReadDirCb(s32 result, FSCommandBlock* block) {
     return IPC_RESULT_OK;
 }
 
-/* Issues an asynchronous IOS FS ioctl to read directory entries into filesOut and return the file count via fileCountOut/callback. */
+/* Issues an asynchronous IOS FS ioctl that reads directory entries into
+ * filesOut and publishes the file count through fileCountOut and the callback. */
 s32 ISFS_ReadDirAsync(const char* path, char* filesOut, u32* fileCountOut,
                       FSAsyncCallback callback, void* callbackArg) {
     FSCommandBlock* block;
