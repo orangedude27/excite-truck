@@ -2852,10 +2852,13 @@ extern "C" int GetCurrentPlayingSample__Q46nw4hbm3snd6detail7AxVoiceCFv(void *se
 extern const char lbl_80322400[];
 extern "C" void AXSetVoiceSampleAddress(void *, void *);
 #pragma push
-#pragma use_lmw_stmw off
-#pragma scheduling on
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
-    const char *f = lbl_803221A8;
+    static char s_file[0x258] = "snd_AxVoice.cpp";
+    static char s_msg1[0x38] = "NW4HBM:Failed assertion channelIndex < CHANNEL_MAX";
+    static char s_msg2[] = "NW4HBM:Failed assertion false";
     char *self = (char *)arg0;
     unsigned int end;
     unsigned int cur;
@@ -2872,7 +2875,7 @@ extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, 
     char *entry;
     int i;
     if (arg1 >= 2) {
-        Panic__Q26nw4hbm2dbFPCciPCce(f, 0x396, f + 0x258);
+        Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x396, s_msg1);
     }
     if (arg2 != 0) {
         int fmt = *(int *)(self + 0x118);
@@ -2883,7 +2886,7 @@ extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, 
         case 0: start = ((unsigned int)arg5 % 14) + (off * 2) + (((unsigned int)arg5 / 14) * 16) + 2; break;
         case 25: start = off + arg5; break;
         case 10: start = (off >> 1) + arg5; break;
-        default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x561, s_msg2); break;
         }
     } else {
         unsigned int addr = (unsigned int)GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(Instance__15EmissionManagerFv());
@@ -2894,7 +2897,7 @@ extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, 
         case 0: start = addr * 2 + 2; break;
         case 25: start = addr; break;
         case 10: start = addr >> 1; break;
-        default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x561, s_msg2); break;
         }
     }
     {
@@ -2906,7 +2909,7 @@ extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, 
         case 0: cur = off * 2 + 2; break;
         case 25: cur = off; break;
         case 10: cur = off >> 1; break;
-        default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x561, s_msg2); break;
         }
     }
     {
@@ -2922,7 +2925,7 @@ extern "C" void fn_800E5E74(void *arg0, int arg1, int arg2, int arg3, int arg4, 
         }
         case 25: end = off2 + arg6 - 1; break;
         case 10: end = arg6 + (off2 >> 1) - 1; break;
-        default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x561, s_msg2); break;
         }
     }
     rec.flag = arg2;
