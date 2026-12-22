@@ -17,6 +17,7 @@ __GXFifoObj GPFifo;
 
 void* __GXCurrentBP;
 u32 __GXOverflowCount;
+extern u32 __GXBreakPtAddress;
 
 static GXBool GPFifoReady;
 static GXBool CPUFifoReady;
