@@ -84,7 +84,7 @@ typedef struct {
     int count;
     unsigned char wrap;
 } GXFifoObjInternal;
-extern unsigned int lbl_8055D974;
+extern unsigned int gDrawDoneCallback;
 extern f32 lbl_80560B40;
 extern f64 lbl_80560B48;
 extern f32 lbl_80560B88;
@@ -1233,10 +1233,10 @@ void GXInitSpecularDir(unsigned int intr, void *currentCtx) {
 }
 /* Atomically sets and returns the previous value of the light-object index global. */
 unsigned int GXLoadLightObjIndx(unsigned int lightObjIndex) {
-    unsigned int previousIndex = lbl_8055D974;
+    unsigned int previousIndex = gDrawDoneCallback;
 
     OSDisableInterrupts();
-    lbl_8055D974 = lightObjIndex;
+    gDrawDoneCallback = lightObjIndex;
     OSRestoreInterrupts();
     return previousIndex;
 }
@@ -1248,10 +1248,10 @@ void GXSetChanAmbColor(short intr, void *ctx) {
 
     __peReg[5] |= 8;
     lbl_8055D970 = 1;
-    if (lbl_8055D974 != 0) {
+    if (gDrawDoneCallback != 0) {
         OSClearContext(local);
         OSSetCurrentContext(local);
-        ((void (*)(void))lbl_8055D974)();
+        ((void (*)(void))gDrawDoneCallback)();
         OSClearContext(local);
         OSSetCurrentContext(ctx);
     }

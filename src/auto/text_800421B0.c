@@ -84,7 +84,7 @@ typedef struct {
     int count;
     unsigned char wrap;
 } GXFifoObjInternal;
-extern unsigned int lbl_8055D974;
+extern unsigned int gDrawDoneCallback;
 extern f32 lbl_80560B40;
 extern f64 lbl_80560B48;
 extern f32 lbl_80560B88;
@@ -1267,8 +1267,8 @@ void GXInitTexObj(void *obj, void *image, unsigned short width, unsigned short h
   {
     u32 mode0;
     u32 mode1;
-    volatile int image0;
-    volatile short image3;
+    u32 image0;
+    u32 image3;
     void *userData;
     u32 fmt;
     u32 tlutName;

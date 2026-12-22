@@ -84,7 +84,7 @@ typedef struct {
     int count;
     unsigned char wrap;
 } GXFifoObjInternal;
-extern unsigned int lbl_8055D974;
+extern unsigned int gDrawDoneCallback;
 extern f32 lbl_80560B40;
 extern f64 lbl_80560B48;
 extern f32 lbl_80560B88;
@@ -955,12 +955,15 @@ extern unsigned int lbl_80303C80[];
 
 
 typedef u32 GXFogType;
+#pragma push
+#pragma opt_common_subs on
+#pragma use_lmw_stmw off
 void GXSetFog(int type, GXColor color, f32 start, f32 end, f32 near, f32 far) {
     f32 a, c;
     u32 a_bits, c_bits;
 
-    register u32 fogParamReg0 = 0;
     u32 fogColorReg = 0;
+    u32 fogParamReg0 = 0;
     u32 fogParamReg1 = 0;
     register u32 fogParamReg2 = 0;
     u32 fogParamReg3 = 0;
@@ -1037,7 +1040,7 @@ void GXSetFog(int type, GXColor color, f32 start, f32 end, f32 near, f32 far) {
 
     *(u16 *)((u8 *)__GXData + 2) = 0;
 }
-
+#pragma pop
 void GXSetFogRangeAdj(int adjEnable, u16 center, const u16 *rangeAdjTable) {
     u32 fogRangeReg;
     u32 fogRangeKReg;

@@ -84,7 +84,7 @@ typedef struct {
     int count;
     unsigned char wrap;
 } GXFifoObjInternal;
-extern unsigned int lbl_8055D974;
+extern unsigned int gDrawDoneCallback;
 extern f32 lbl_80560B40;
 extern f64 lbl_80560B48;
 extern f32 lbl_80560B88;
