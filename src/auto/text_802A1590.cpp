@@ -51,9 +51,12 @@ static inline void MtxMultVecLocal(const unsigned char *m, const f32 *src, f32 *
         f32 m20 = *(f32 *)(m + 0x18);
         f32 m21 = *(f32 *)(m + 0x1C);
         f32 m22 = *(f32 *)(m + 0x20);
-        dst[0] = z * m20 + (x * m00 + y * m10);
-        dst[1] = z * m21 + (x * m01 + y * m11);
-        dst[2] = z * m22 + (x * m02 + y * m12);
+        f32 t0 = x * m00 + y * m10;
+        f32 t1 = x * m01 + y * m11;
+        f32 t2 = x * m02 + y * m12;
+        dst[0] = z * m20 + t0;
+        dst[1] = z * m21 + t1;
+        dst[2] = z * m22 + t2;
     } else {
         dst[0] = z * *(f32 *)(m + 0x18) + (y * *(f32 *)(m + 0xC) + x * *(f32 *)m);
         dst[1] = z * *(f32 *)(m + 0x1C) + (y * *(f32 *)(m + 0x10) + dst[0] * *(f32 *)(m + 4));
