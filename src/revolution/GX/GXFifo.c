@@ -152,6 +152,7 @@ void GXInitFifoPtrs(GXFifoObj* fifo, void* readPtr, void* writePtr)
     OSRestoreInterrupts(enabled);
 }
 
+// Set a FIFO's high and low watermark values.
 void GXInitFifoLimits(GXFifoObj* fifo, u32 hiWatermark, u32 loWatermark)
 {
     __GXFifoObj* realFifo = (__GXFifoObj*)fifo;
