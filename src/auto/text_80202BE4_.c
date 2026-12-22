@@ -37,7 +37,7 @@ typedef struct { s32 w0; s32 w1; } lbl_8048897C_entry;
 struct lbl_8048897C_t { lbl_8048897C_entry* ptr; s32 count; s32 unk_08; s32 unk_0C; };
 extern struct lbl_8048897C_t gNumberedTextureList;
 extern s32 sShadowMapTexture;
-extern s32 lbl_8055ED00;
+extern s32 sEnvMapSlot;
 extern s32 sEnvMapTexture;
 extern s32 lbl_8055ED0C;
 extern u8 sShadowMapEnabled;
@@ -265,7 +265,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[12].u = work[15].u;
         fn_80202D50((void *)&work[10].f);
         PSVECCrossProduct((f32 *)&work[19].f, (f32 *)&work[22].f, (f32 *)&work[16].f);
-        DrawList_beginMode2Draw(lbl_8055ED00, (s32)&work[16].f);
+        DrawList_beginMode2Draw(sEnvMapSlot, (s32)&work[16].f);
         scale = lbl_805630F4;
         {
             typedef struct { u32 w[9]; } Mtx33W;
@@ -284,7 +284,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[8].u = work[5].u;
         work[9].u = work[6].u;
         fn_80202D50((void *)&work[7].f);
-        DrawList_ResetAndBeginMode2(lbl_8055ED00);
+        DrawList_ResetAndBeginMode2(sEnvMapSlot);
         zero = lbl_805630CC;
         one = lbl_805630D4;
         (*(f32 *)((u8 *)arg2 + 4)) = zero;
@@ -702,7 +702,7 @@ void loadShadowMapTextures(int arg0)
   {
     texName = "shwenv.tex";
   }
-  lbl_8055ED00 = RegisterTextureByName(texName, 0);
+  sEnvMapSlot = RegisterTextureByName(texName, 0);
   sEnvMapTexture = RegisterTextureByName("ambmap.tex", 0);
   lbl_8055ED0C = RegisterTextureByName("imap.tex", 0);
   for (i = 0; i < 0x5A; i++)
@@ -722,7 +722,7 @@ void loadShadowMapTextures(int arg0)
   resource = createRenderTargetTexture(0x100, 0x100, 0, 1);
   sShadowMapTexture = resource;
   setTextureSlotName(resource, first);
-  setTextureSlotName(lbl_8055ED00, "bad*name.tex");
+  setTextureSlotName(sEnvMapSlot, "bad*name.tex");
   TextureSlot_setModes(sShadowMapTexture, 6, 0x50);
   isNotShadowMapMode();
   lbl_8055ED08 = 1;
@@ -755,7 +755,7 @@ void loadShadowMapTextures(int arg0)
         freeTextureSlot();
         sShadowMapTexture = -2;
     }
-    releaseTextureHandle(&lbl_8055ED00);
+    releaseTextureHandle(&sEnvMapSlot);
     releaseTextureHandle(&sEnvMapTexture);
     releaseTextureHandle(&lbl_8055ED0C);
     ((void (*)(void *))gxSetDrawState)(0);
