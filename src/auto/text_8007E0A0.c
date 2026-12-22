@@ -408,8 +408,8 @@ static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
     }
     return 0;
 }
-extern uusb_cb_t lbl_803BD1E0;
-#define gUusbControl lbl_803BD1E0
+extern uusb_cb_t gUusbControlBlock;
+#define gUusbControl gUusbControlBlock
 extern char hcisuLogReadIntrDataCBStr[];
 extern char lbl_803BE240[];
 __declspec(section ".sdata") extern char lbl_80558FF8[];
@@ -1591,7 +1591,7 @@ extern s32 lbl_80558FF4;
 extern u32 lbl_8055DC54;
 extern u32 lbl_8055DC58;
 
-/* uusb control block at lbl_803BD1E0 (96 bytes): fd @0, state u8 @0x29,
+/* uusb control block at gUusbControlBlock (96 bytes): fd @0, state u8 @0x29,
  * BUFFER_Q acl_q @0x2C, BUFFER_Q sco_q @0x3C. */
 #ifndef UUSB_CB_DEFINED_EARLY
 typedef struct uusb_cb_t {
@@ -1606,7 +1606,7 @@ typedef struct uusb_cb_t {
 } uusb_cb_t;
 #endif
 
-extern uusb_cb_t lbl_803BD1E0;
+extern uusb_cb_t gUusbControlBlock;
 extern OSAlarm lbl_803C0A20;
 extern void uusb_CloseDeviceCB(s8);
 extern u8 lbl_8055DC51;

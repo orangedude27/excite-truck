@@ -408,8 +408,8 @@ static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
     }
     return 0;
 }
-extern uusb_cb_t lbl_803BD1E0;
-#define gUusbControl lbl_803BD1E0
+extern uusb_cb_t gUusbControlBlock;
+#define gUusbControl gUusbControlBlock
 extern char hcisuLogReadIntrDataCBStr[];
 extern char lbl_803BE240[];
 __declspec(section ".sdata") extern char lbl_80558FF8[];
@@ -4533,19 +4533,19 @@ void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
     u32 zero;
     uusb_cb_t *control;
     u8 *p;
-    if (lbl_803BD1E0.at_0x28) OSReport(report);
-    zero = ((u8 *)&lbl_803BD1E0)[0x2B] = 0;
-    if (lbl_803BD1E0.state != 2) {
-        if (lbl_803BD1E0.at_0x28) OSReport(report + 0x28);
-        if (lbl_803BD1E0.at_0x28) OSReport(report + 0x6c);
+    if (gUusbControlBlock.at_0x28) OSReport(report);
+    zero = ((u8 *)&gUusbControlBlock)[0x2B] = 0;
+    if (gUusbControlBlock.state != 2) {
+        if (gUusbControlBlock.at_0x28) OSReport(report + 0x28);
+        if (gUusbControlBlock.at_0x28) OSReport(report + 0x6c);
         GKI_freebuf(buf);
-        GKI_delete_pool(((u8 *)&lbl_803BD1E0)[0x1c]);
-        ((u8 *)&lbl_803BD1E0)[0x1c] = 0xff;
+        GKI_delete_pool(((u8 *)&gUusbControlBlock)[0x1c]);
+        ((u8 *)&gUusbControlBlock)[0x1c] = 0xff;
         return;
     }
     if ((u32)buf != zero) {
         if (length <= 0) {
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0xdc, length);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0xdc, length);
             GKI_freebuf(buf);
             return;
         }
@@ -4558,13 +4558,13 @@ void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
         buf->event = 0x1000;
         size = ((((s32)(u16)buf->len) + buf->offset + 8) & ~3) + 4;
         memcpy(copy, buf, size);
-        if (lbl_803BD1E0.at_0x28) OSReport(report + 0x114, copy->len, copy->offset, size);
-        control = &lbl_803BD1E0;
+        if (gUusbControlBlock.at_0x28) OSReport(report + 0x114, copy->len, copy->offset, size);
+        control = &gUusbControlBlock;
         p = (u8 *)(copy + 1) + copy->offset;
         for (i = 0; i < length; i++, p++) {
             if (control->at_0x28) OSReport(lbl_80558FF8, *p);
         }
-        if (lbl_803BD1E0.at_0x28) OSReport(lbl_80559000);
+        if (gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
         OSSwitchFiberEx((u32)copy, 0, 0, 0, a2dpSendMediaTaskMsg, lbl_803BD240 + 0x1000);
         GKI_freebuf(buf);
     }
@@ -4578,13 +4578,13 @@ void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
     u8 *p;
     BT_HDR *copy;
     char *report=hcisuLogReadIntrDataCBStr;
-    uusb_cb_t *control=&lbl_803BD1E0;
+    uusb_cb_t *control=&gUusbControlBlock;
     if(control->state!=2) {
         if(control->at_0x28) OSReport(report+0x15c);
-        if(lbl_803BD1E0.at_0x28) OSReport(report+0x1a0);
+        if(gUusbControlBlock.at_0x28) OSReport(report+0x1a0);
         GKI_freebuf(buf);
-        GKI_delete_pool(((u8*)&lbl_803BD1E0)[0x1d]);
-        ((u8*)&lbl_803BD1E0)[0x1d]=0xff;
+        GKI_delete_pool(((u8*)&gUusbControlBlock)[0x1d]);
+        ((u8*)&gUusbControlBlock)[0x1d]=0xff;
         return;
     }
     if(length<=0) {
@@ -4600,9 +4600,9 @@ void uusb_ReadBulkDataCB(s32 length, BT_HDR *buf) {
             if(control->at_0x28) OSReport(report+0x238,copy->len,copy->offset,size);
             p=(u8*)(copy+1)+copy->offset;
             for(i=0;i<(s32)copy->len;p++,i++) {
-                if(lbl_803BD1E0.at_0x28) OSReport(lbl_80558FF8,*p);
+                if(gUusbControlBlock.at_0x28) OSReport(lbl_80558FF8,*p);
             }
-            if(lbl_803BD1E0.at_0x28) OSReport(lbl_80559000);
+            if(gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
             copy=l2cap_link_chk_pkt_start(copy);
             if((u32)copy != 0 && (u8)l2cap_link_chk_pkt_end() != 0) {
                 OSSwitchFiberEx((u32)copy,0,0,0,a2dpSendMediaTaskMsg,lbl_803BE240+0x1000);
@@ -4628,11 +4628,11 @@ void uusb_issue_bulk_read(void) {
     s32 status;
 
     for (;;) {
-        buf = GKI_getpoolbuf(lbl_803BD1E0.pool_id);
+        buf = GKI_getpoolbuf(gUusbControlBlock.pool_id);
         if (buf != 0) {
             break;
         }
-        if (lbl_803BD1E0.at_0x28 != 0) {
+        if (gUusbControlBlock.at_0x28 != 0) {
             OSReport(logBase + 0x280);
         }
     }
@@ -4642,14 +4642,14 @@ void uusb_issue_bulk_read(void) {
     *(u16 *)(buf + 2) = 0;
     *(u16 *)(buf + 4) = dataBuf - (buf + 8);
 
-    status = IUSB_ReadBlkMsgAsync(lbl_803BD1E0.fd, lbl_803BD1E0.endpoint,
+    status = IUSB_ReadBlkMsgAsync(gUusbControlBlock.fd, gUusbControlBlock.endpoint,
                                   GetGkiBufferSize((u32)buf) - 0x28 - *(u16 *)(buf + 4),
                                   dataBuf, (void (*)(void))uusb_ReadBulkDataCB, buf);
     if (status != 0) {
-        if (lbl_803BD1E0.at_0x28 != 0) {
+        if (gUusbControlBlock.at_0x28 != 0) {
             OSReport(logBase + 0x2D4, status);
         }
-        if (lbl_803BD1E0.at_0x28 != 0) {
+        if (gUusbControlBlock.at_0x28 != 0) {
             OSReport(logBase + 0x320, status);
         }
         GKI_freebuf(buf);
@@ -4670,11 +4670,11 @@ void uusb_issue_intr_read(void) {
     s32 status;
 
     for (;;) {
-        buf = GKI_getpoolbuf(lbl_803BD1E0.intr_pool_id);
+        buf = GKI_getpoolbuf(gUusbControlBlock.intr_pool_id);
         if (buf != 0) {
             break;
         }
-        if (lbl_803BD1E0.at_0x28 != 0) {
+        if (gUusbControlBlock.at_0x28 != 0) {
             OSReport(logBase + 0x378);
         }
     }
@@ -4684,20 +4684,20 @@ void uusb_issue_intr_read(void) {
     *(u16 *)(buf + 2) = 0;
     *(u16 *)(buf + 4) = dataBuf - (buf + 8);
 
-    status = IUSB_ReadIntrMsgAsync(lbl_803BD1E0.fd, lbl_803BD1E0.intr_endpoint,
+    status = IUSB_ReadIntrMsgAsync(gUusbControlBlock.fd, gUusbControlBlock.intr_endpoint,
                                    GetGkiBufferSize((u32)buf) - 0x28 - *(u16 *)(buf + 4),
                                    dataBuf, (void (*)(void))uusb_ReadIntrDataCB, buf);
     if (status != 0) {
-        if (lbl_803BD1E0.at_0x28 != 0) {
+        if (gUusbControlBlock.at_0x28 != 0) {
             OSReport(logBase + 0x3CC, status);
         }
-        if (lbl_803BD1E0.at_0x28 != 0) {
+        if (gUusbControlBlock.at_0x28 != 0) {
             OSReport(logBase + 0x404, status);
         }
         GKI_freebuf(buf);
     }
 
-    ((u8 *)&lbl_803BD1E0)[0x2B] = 1;
+    ((u8 *)&gUusbControlBlock)[0x2B] = 1;
 }
 void uusb_WriteCtrlDataCB(s32 arg0, void *arg1) {
 char *__repair_addr;
@@ -4710,34 +4710,34 @@ char *__repair_addr;
     u16 offset;
     u8 *temp;
 
-    if (lbl_803BD1E0.at_0x28 != 0)
+    if (gUusbControlBlock.at_0x28 != 0)
         OSReport(report + 0x460, status);
 
-    if (status < 0 && lbl_803BD1E0.at_0x28 != 0)
+    if (status < 0 && gUusbControlBlock.at_0x28 != 0)
         OSReport(report + 0x498, status);
 
     if (arg1 != 0) {
         GKI_freebuf(arg1);
         GKIDisable();
-        ((u8 *)&lbl_803BD1E0)[0x48] = ((u8 *)&lbl_803BD1E0)[0x48] - 1;
+        ((u8 *)&gUusbControlBlock)[0x48] = ((u8 *)&gUusbControlBlock)[0x48] - 1;
         GKI_enableRVL();
     }
 
     {
-        control = (u8 *)&lbl_803BD1E0;
+        control = (u8 *)&gUusbControlBlock;
 __repair_addr = (char *)(control + 0x44);
 
         if (control[0x48] < 5 && *(u16 *)(__repair_addr) != 0) {
             arg1 = GKI_dequeue((BUFFER_Q *)(control + 0x3C));
             offset = *(u16 *)((u8 *)arg1 + 4);
             temp = (u8 *)arg1 + 8;
-            if (IUSB_WriteCtrlMsgAsync(lbl_803BD1E0.fd, 0x20, 0, 0, 0,
+            if (IUSB_WriteCtrlMsgAsync(gUusbControlBlock.fd, 0x20, 0, 0, 0,
                                        *(u16 *)((u8 *)arg1 + 2),
                                        temp + offset,
                                        (void *)uusb_WriteCtrlDataCB, arg1) < 0) {
                 if (control[0x28] != 0)
                     OSReport(report + 0x4D0);
-                GKI_enqueue_head((BUFFER_Q *)((u8 *)&lbl_803BD1E0 + 0x3C), arg1);
+                GKI_enqueue_head((BUFFER_Q *)((u8 *)&gUusbControlBlock + 0x3C), arg1);
                 return;
             }
             GKIDisable();
@@ -4754,10 +4754,10 @@ void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
     register int status = arg0;
     register char *report = hcisuLogReadIntrDataCBStr;
     u16 offset;
-    if (lbl_803BD1E0.at_0x28 != 0) {
+    if (gUusbControlBlock.at_0x28 != 0) {
         OSReport(report + 0x518, status);
     }
-    if (status < 0 && lbl_803BD1E0.at_0x28 != 0) {
+    if (status < 0 && gUusbControlBlock.at_0x28 != 0) {
         OSReport(report + 0x550, status);
     }
     if (arg1 != 0) {
@@ -4765,22 +4765,22 @@ void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
         temp = (void *)arg1;
         GKI_freebuf(temp);
         GKIDisable();
-        ((u8 *)&lbl_803BD1E0)[0x38] = ((u8 *)&lbl_803BD1E0)[0x38] - 1;
+        ((u8 *)&gUusbControlBlock)[0x38] = ((u8 *)&gUusbControlBlock)[0x38] - 1;
         GKI_enableRVL();
     }
     {
-        control = (u8 *)&lbl_803BD1E0;
+        control = (u8 *)&gUusbControlBlock;
         if (control[0x38] < 5 && *(u16 *)(control + 0x34) != 0) {
             arg1 = (s32)GKI_dequeue((BUFFER_Q *)(control + 0x2C));
             offset = *(u16 *)((u8 *)arg1 + 4);
-            if (IUSB_WriteBlkMsgAsync(lbl_803BD1E0.fd, control[0x10],
+            if (IUSB_WriteBlkMsgAsync(gUusbControlBlock.fd, control[0x10],
                                       *(u16 *)((u8 *)arg1 + 2),
                                       (u8 *)arg1 + offset + 8,
                                       (void (*)(void))uusb_WriteBulkDataCB, (void *)arg1) < 0) {
                 if (control[0x28] != 0) {
                     OSReport(report + 0x588);
                 }
-                GKI_enqueue_head((BUFFER_Q *)((u8 *)&lbl_803BD1E0 + 0x2C), (void *)arg1);
+                GKI_enqueue_head((BUFFER_Q *)((u8 *)&gUusbControlBlock + 0x2C), (void *)arg1);
                 return;
             }
             GKIDisable();
@@ -4806,16 +4806,16 @@ s32 uusb_get_devId(u32 vendorId, u32 productId) {
     s32 deviceId;
     if (lbl_8055DC58 == 1) {
         if (lbl_8055DC54 == 0) {
-            deviceId = IUSB_OpenDeviceIds(lbl_80559004, (u16)vendorId, (u16)productId, (s32 *)&lbl_803BD1E0);
+            deviceId = IUSB_OpenDeviceIds(lbl_80559004, (u16)vendorId, (u16)productId, (s32 *)&gUusbControlBlock);
         } else if (lbl_8055DC54 == 1) {
-            deviceId = IUSB_OpenDeviceIds(lbl_80559008, (u16)vendorId, (u16)productId, (s32 *)&lbl_803BD1E0);
+            deviceId = IUSB_OpenDeviceIds(lbl_80559008, (u16)vendorId, (u16)productId, (s32 *)&gUusbControlBlock);
         }
     } else {
-        deviceId = IUSB_OpenDeviceIds(lbl_80559008, (u16)vendorId, (u16)productId, (s32 *)&lbl_803BD1E0);
+        deviceId = IUSB_OpenDeviceIds(lbl_80559008, (u16)vendorId, (u16)productId, (s32 *)&gUusbControlBlock);
     }
     if (deviceId < 0) {
-        if (lbl_803BD1E0.at_0x28 != 0) OSReport(lbl_80314898, deviceId, 0x57E, 0x305);
-        if (lbl_803BD1E0.at_0x28 != 0) OSReport(lbl_803148F8);
+        if (gUusbControlBlock.at_0x28 != 0) OSReport(lbl_80314898, deviceId, 0x57E, 0x305);
+        if (gUusbControlBlock.at_0x28 != 0) OSReport(lbl_803148F8);
     } else {
         lbl_80558FF4 = deviceId;
     }
@@ -4828,11 +4828,11 @@ void UUSB_Register(tUUSB *uusb) {
     extern s32 lbl_8055DC64;
     extern s32 lbl_80558FF0;
     register char *report = hcisuLogReadIntrDataCBStr;
-    u8 *c = (u8 *)&lbl_803BD1E0;
+    u8 *c = (u8 *)&gUusbControlBlock;
     u8 pool0;
     u8 pool1;
 
-    memset(&lbl_803BD1E0, 0, 0x4C);
+    memset(&gUusbControlBlock, 0, 0x4C);
     GKIDisable();
     c[0x29] = 5;
     GKI_enableRVL();
@@ -4841,22 +4841,22 @@ void UUSB_Register(tUUSB *uusb) {
         lbl_8055DC51 = 1;
     }
     if (IPCCltInit() != 0) {
-        if (lbl_803BD1E0.at_0x28 != 0) OSReport(report + 0x670);
+        if (gUusbControlBlock.at_0x28 != 0) OSReport(report + 0x670);
         return;
     }
     if (IUSB_OpenLib() != 0) {
-        if (lbl_803BD1E0.at_0x28 != 0) OSReport(report + 0x6A8);
+        if (gUusbControlBlock.at_0x28 != 0) OSReport(report + 0x6A8);
         return;
     }
-    *(tUUSB **)((u8 *)&lbl_803BD1E0 + 0x24) = uusb;
+    *(tUUSB **)((u8 *)&gUusbControlBlock + 0x24) = uusb;
     if (lbl_8055DC5C == 1) {
-        *(s32 *)((u8 *)&lbl_803BD1E0 + 0x14) = lbl_8055DC60;
-        *(s32 *)((u8 *)&lbl_803BD1E0 + 0x18) = lbl_8055DC64;
+        *(s32 *)((u8 *)&gUusbControlBlock + 0x14) = lbl_8055DC60;
+        *(s32 *)((u8 *)&gUusbControlBlock + 0x18) = lbl_8055DC64;
     } else {
-        *(s32 *)((u8 *)&lbl_803BD1E0 + 0x14) = 0x57E;
-        *(s32 *)((u8 *)&lbl_803BD1E0 + 0x18) = 0x305;
+        *(s32 *)((u8 *)&gUusbControlBlock + 0x14) = 0x57E;
+        *(s32 *)((u8 *)&gUusbControlBlock + 0x18) = 0x305;
     }
-    c = (u8 *)&lbl_803BD1E0;
+    c = (u8 *)&gUusbControlBlock;
     c[0x10] = 0;
     c[0x11] = 0;
     c[0x12] = 0;
@@ -4865,8 +4865,8 @@ void UUSB_Register(tUUSB *uusb) {
         if (c[0x28] != 0) OSReport(report + 0x6E0);
         return;
     }
-    if (lbl_803BD1E0.at_0x28 != 0) OSReport(report + 0x720, lbl_803BD1E0.fd);
-    c = (u8 *)&lbl_803BD1E0;
+    if (gUusbControlBlock.at_0x28 != 0) OSReport(report + 0x720, gUusbControlBlock.fd);
+    c = (u8 *)&gUusbControlBlock;
     c[0x10] = 2;
     c[0x11] = 0x82;
     c[0x12] = 0x81;
@@ -4880,12 +4880,12 @@ void UUSB_Register(tUUSB *uusb) {
     pool1 = GKI_create_pool(0x708, 0x1E, 1, 0);
     c[0x1D] = pool1;
     if (c[0x1C] == 0xFF || pool1 == 0xFF) {
-        if (lbl_803BD1E0.at_0x28 != 0) OSReport(report + 0x768);
+        if (gUusbControlBlock.at_0x28 != 0) OSReport(report + 0x768);
         return;
     }
     if (c[0x28] != 0) OSReport(report + 0x7A4);
     GKIDisable();
-    ((u8 *)&lbl_803BD1E0)[0x29] = 4;
+    ((u8 *)&gUusbControlBlock)[0x29] = 4;
     GKI_enableRVL();
     lbl_80558FF0 = 1;
 }
@@ -4894,7 +4894,7 @@ void UUSB_Register(tUUSB *uusb) {
 void UUSB_Open(tUUSB *uusb, void *callback) {
     extern char hcisuLogReadIntrDataCBStr[];
     extern s32 lbl_80558FF0;
-    register uusb_cb_t *controlBlock = &lbl_803BD1E0;
+    register uusb_cb_t *controlBlock = &gUusbControlBlock;
     register char *logBase = hcisuLogReadIntrDataCBStr;
     u8 *controlBytes = (u8 *)controlBlock;
 
@@ -4908,9 +4908,9 @@ validate:
     if (controlBytes[0x1D] != 0xFF) goto open_device;
 
 bad_ids:
-    if (lbl_803BD1E0.at_0x28 != 0) OSReport(logBase + 0x838);
-    if (lbl_803BD1E0.at_0x28 != 0) OSReport(logBase + 0x870, ((u8 *)&lbl_803BD1E0)[0x1C]);
-    if (lbl_803BD1E0.at_0x28 != 0) OSReport(logBase + 0x8A0, ((u8 *)&lbl_803BD1E0)[0x1D]);
+    if (gUusbControlBlock.at_0x28 != 0) OSReport(logBase + 0x838);
+    if (gUusbControlBlock.at_0x28 != 0) OSReport(logBase + 0x870, ((u8 *)&gUusbControlBlock)[0x1C]);
+    if (gUusbControlBlock.at_0x28 != 0) OSReport(logBase + 0x8A0, ((u8 *)&gUusbControlBlock)[0x1D]);
     goto done;
 
 open_device:
@@ -4941,23 +4941,23 @@ u16 UUSB_Write(s32 arg0, u8 *arg1, u16 arg2, BT_HDR *arg3) {
     u16 i;
     BT_HDR *buf;
     u8 *data;
-    if (((u8 *)&lbl_803BD1E0)[0x29] != 2) {
-        if (lbl_803BD1E0.at_0x28) OSReport(report + 0x8d0);
+    if (((u8 *)&gUusbControlBlock)[0x29] != 2) {
+        if (gUusbControlBlock.at_0x28) OSReport(report + 0x8d0);
         return 0;
     }
-    if (lbl_803BD1E0.at_0x28) OSReport(report + 0x908, GetGkiBufferSize((u32)arg3) - 8);
-    if (lbl_803BD1E0.at_0x28) OSReport(report + 0x928, arg0, arg2);
-    cb = &lbl_803BD1E0;
+    if (gUusbControlBlock.at_0x28) OSReport(report + 0x908, GetGkiBufferSize((u32)arg3) - 8);
+    if (gUusbControlBlock.at_0x28) OSReport(report + 0x928, arg0, arg2);
+    cb = &gUusbControlBlock;
     for (i = 0; i < arg2; i++) {
         if (cb->at_0x28) OSReport(lbl_80558FF8, arg1[i]);
     }
-    if (lbl_803BD1E0.at_0x28) OSReport(lbl_80559000);
+    if (gUusbControlBlock.at_0x28) OSReport(lbl_80559000);
     if (arg0 == 2) goto bulk;
     if (arg0 >= 2) goto done;
     if (arg0 == 0) goto control;
     goto done;
 control:
-        cb = &lbl_803BD1E0;
+        cb = &gUusbControlBlock;
         buf = GKI_getpoolbuf(((u8 *)cb)[0x1c]);
         if (buf == 0) {
             if (cb->at_0x28) OSReport(report + 0x958);
@@ -4968,20 +4968,20 @@ control:
         buf->offset = data - ((u8 *)buf + 8);
         memcpy(data, arg1, arg2);
         if (((u8 *)cb)[0x48] < 5 && *(u16 *)((u8 *)cb + 0x44) == 0) {
-            ret = IUSB_WriteCtrlMsgAsync(lbl_803BD1E0.fd, 0x20, 0, 0, 0, arg2, data, (void *)uusb_WriteCtrlDataCB, buf);
+            ret = IUSB_WriteCtrlMsgAsync(gUusbControlBlock.fd, 0x20, 0, 0, 0, arg2, data, (void *)uusb_WriteCtrlDataCB, buf);
         } else {
-            GKI_enqueue((BUFFER_Q *)((u8 *)&lbl_803BD1E0 + 0x3c), buf);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0x99c, *(u16 *)((u8 *)&lbl_803BD1E0 + 0x44));
+            GKI_enqueue((BUFFER_Q *)((u8 *)&gUusbControlBlock + 0x3c), buf);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0x99c, *(u16 *)((u8 *)&gUusbControlBlock + 0x44));
             return 0;
         }
         if (ret != 0) {
             if (cb->at_0x28) OSReport(report + 0x9d0);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0xa34, ret, ((u8 *)&lbl_803BD1E0)[0x48]);
-            if (ret != -0x16 && lbl_803BD1E0.at_0x28) OSReport(report + 0xa90, ret, ((u8 *)&lbl_803BD1E0)[0x38]);
-            if (ret == -8 && lbl_803BD1E0.at_0x28) OSReport(report + 0xb00, ret, ((u8 *)&lbl_803BD1E0)[0x38]);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0x9d0);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0xa34, ret, ((u8 *)&gUusbControlBlock)[0x48]);
+            if (ret != -0x16 && gUusbControlBlock.at_0x28) OSReport(report + 0xa90, ret, ((u8 *)&gUusbControlBlock)[0x38]);
+            if (ret == -8 && gUusbControlBlock.at_0x28) OSReport(report + 0xb00, ret, ((u8 *)&gUusbControlBlock)[0x38]);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0x9d0);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0x9d0);
             GKI_freebuf(buf);
         } else {
             GKIDisable();
@@ -4990,35 +4990,35 @@ control:
         }
         goto done;
 bulk:
-        buf = GKI_getpoolbuf(((u8 *)&lbl_803BD1E0)[0x1d]);
+        buf = GKI_getpoolbuf(((u8 *)&gUusbControlBlock)[0x1d]);
         if (!buf) {
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0xb6c);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0xb6c);
             return 0;
         }
         buf->len = arg2;
         data = (u8 *)(((u32)buf + 0x27) & ~0x1F);
         buf->offset = data - ((u8 *)buf + 8);
         memcpy(data, arg1, arg2);
-        if (arg2 > 0xbe && lbl_803BD1E0.at_0x28) OSReport(report + 0xbb0);
-        if (((u8 *)&lbl_803BD1E0)[0x38] < 5 && *(u16 *)((u8 *)&lbl_803BD1E0 + 0x34) == 0) {
-            ret = IUSB_WriteBlkMsgAsync(lbl_803BD1E0.fd, ((u8 *)&lbl_803BD1E0)[0x10], arg2, data, (void (*)(void))uusb_WriteBulkDataCB, buf);
+        if (arg2 > 0xbe && gUusbControlBlock.at_0x28) OSReport(report + 0xbb0);
+        if (((u8 *)&gUusbControlBlock)[0x38] < 5 && *(u16 *)((u8 *)&gUusbControlBlock + 0x34) == 0) {
+            ret = IUSB_WriteBlkMsgAsync(gUusbControlBlock.fd, ((u8 *)&gUusbControlBlock)[0x10], arg2, data, (void (*)(void))uusb_WriteBulkDataCB, buf);
         } else {
-            GKI_enqueue((BUFFER_Q *)((u8 *)&lbl_803BD1E0 + 0x2c), buf);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0xbdc, *(u16 *)((u8 *)&lbl_803BD1E0 + 0x34));
+            GKI_enqueue((BUFFER_Q *)((u8 *)&gUusbControlBlock + 0x2c), buf);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0xbdc, *(u16 *)((u8 *)&gUusbControlBlock + 0x34));
             return 0;
         }
         if (ret != 0) {
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0xc10, ret, ((u8 *)&lbl_803BD1E0)[0x38]);
-            if (ret != -0x16 && lbl_803BD1E0.at_0x28) OSReport(report + 0xc6c, ret, ((u8 *)&lbl_803BD1E0)[0x38]);
-            if (ret == -8 && lbl_803BD1E0.at_0x28) OSReport(report + 0xcdc, ret, ((u8 *)&lbl_803BD1E0)[0x38]);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
-            if (lbl_803BD1E0.at_0x28) OSReport(report + 0x9d0);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0x9d0);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0x9d0);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0xc10, ret, ((u8 *)&gUusbControlBlock)[0x38]);
+            if (ret != -0x16 && gUusbControlBlock.at_0x28) OSReport(report + 0xc6c, ret, ((u8 *)&gUusbControlBlock)[0x38]);
+            if (ret == -8 && gUusbControlBlock.at_0x28) OSReport(report + 0xcdc, ret, ((u8 *)&gUusbControlBlock)[0x38]);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0x9d0);
+            if (gUusbControlBlock.at_0x28) OSReport(report + 0x9d0);
             GKI_freebuf(buf);
         } else {
             GKIDisable();
-            ((u8 *)&lbl_803BD1E0)[0x38]++;
+            ((u8 *)&gUusbControlBlock)[0x38]++;
             GKI_enableRVL();
         }
 done:
@@ -5028,7 +5028,7 @@ done:
 void UUSB_Close(void *unused) {
 
 #define gkiEnable   GKI_enableRVL
-#define uusbControl lbl_803BD1E0
+#define uusbControl gUusbControlBlock
     extern s32 IUSB_CloseDeviceAsync(s32, void (*)(void), void *);
     /* Close the USB HCI transport: clear the control-block state inside a
      * critical section, drain and free every queued ACL/SCO buffer, then hand
@@ -5052,7 +5052,7 @@ void UUSB_Close(void *unused) {
 #undef gkiDisable
 }
 
-/* uusb control block at lbl_803BD1E0 (96 bytes): fd @0, state u8 @0x29,
+/* uusb control block at gUusbControlBlock (96 bytes): fd @0, state u8 @0x29,
  * BUFFER_Q acl_q @0x2C, BUFFER_Q sco_q @0x3C. */
 #ifndef UUSB_CB_DEFINED_EARLY
 typedef struct uusb_cb_t {
@@ -5067,7 +5067,7 @@ typedef struct uusb_cb_t {
 } uusb_cb_t;
 #endif
 
-extern uusb_cb_t lbl_803BD1E0;
+extern uusb_cb_t gUusbControlBlock;
 extern OSAlarm lbl_803C0A20;
 extern void uusb_CloseDeviceCB(s8);
 extern u8 lbl_8055DC51;
@@ -5084,8 +5084,8 @@ extern s32 __IntrBlkMsgInt(s32 fd, u32 endpoint, u32 length, void* buffer, s32 i
 /* Shut down the USB Bluetooth transport: reset the control-block state and queue flags, clear the initialized flag, and re-enable interrupts. */ void uusbClose(void) {
     uusbCloseNoop();
     GKIDisable();
-    lbl_803BD1E0.state = 5;
-    lbl_803BD1E0.at_0x28 = 0;
+    gUusbControlBlock.state = 5;
+    gUusbControlBlock.at_0x28 = 0;
     lbl_8055DC51 = 0;
     GKI_enableRVL();
 }
