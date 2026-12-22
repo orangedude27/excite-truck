@@ -222,6 +222,7 @@ static s32 _isfsFuncCb(s32 result, void* arg) {
     return result;
 }
 
+/* Copies the returned FSStats from the command block into the caller's output. */
 static s32 _FSGetStatsCb(s32 result, FSCommandBlock* block) {
     if (result == IPC_RESULT_OK) {
         memcpy(block->getStatsCtx.statsOut, block->ioctlWork, sizeof(FSStats));
