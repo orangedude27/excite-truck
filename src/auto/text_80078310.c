@@ -140,8 +140,6 @@ typedef struct {
     UINT8   trace_level;                 /* 0x27C0 BTM trace level */
 } tBTM_CB_SEC_VIEW;
 
-#define btm_cb_sec (*(tBTM_CB_SEC_VIEW *)btmControlBlock)
-
 /*
  * The btm_cb (btmControlBlock) members the security manager uses, named from the
  * code that reads them.  Reading them through tBTM_CB_SEC_VIEW instead changes
