@@ -731,9 +731,10 @@ extern "C" void frameCachedSubsystems(void) {
 void noopEBEffectsStub(void) {
 }
 
-/* In multiplayer (racer count > 1), read the player's config value and refresh the water-surface reflection for it. */ void updatePlayerWaterReflection(s32 playerIndex) {
+/* In multiplayer (racer count > 1), read the player's config value and refresh
+   the water-surface reflection for it. */
+void updatePlayerWaterReflection(s32 playerIndex) {
     f32 waterValue;
-    /* In multiplayer, notify the player's race slot of its current value. */
     if (GetRacerCount() > 1) {
         waterValue = getPlayerProgress(playerIndex);
         getPlayerDrawListSlot(playerIndex);
