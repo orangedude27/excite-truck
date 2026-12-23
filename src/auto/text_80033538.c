@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern unsigned int axProfileEnabled;
-extern unsigned int lbl_8055D7F4;
+extern unsigned int axProfileNext;
 extern unsigned int lbl_8055D7F8;
 extern unsigned char *lbl_8055D7FC;
 extern int OSDisableInterrupts(void);
@@ -271,11 +271,11 @@ void *__AXGetCurrentProfile(void)
   int offset;
   if (axProfileEnabled != 0)
   {
-    index = lbl_8055D7F4;
+    index = axProfileNext;
     profile = lbl_8055D7FC;
     offset = index * 0x38;
     profile = profile + offset;
-    lbl_8055D7F4 = (index + 1) % lbl_8055D7F8;
+    axProfileNext = (index + 1) % lbl_8055D7F8;
     return profile;
   }
   return 0;
