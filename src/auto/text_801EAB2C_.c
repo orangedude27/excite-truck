@@ -68,7 +68,7 @@ void initBaseObject(void * __restrict object) {
 }
 
 #pragma cplusplus on
-/* Step one world object (world:wobjects[]): virtual slot 0x20 gets value plus the object's +0x34 offset field. */ extern "C" void updateWorldObject(void *wobject, int value) {
+extern "C" void updateWorldObject(void *wobject, int value) {
     /* Forward value plus this object's +0x34 offset to its virtual slot 8. */
     int offset = *(int *)((char *)wobject + 0x34);
     ((Dummy_801EAB90 *)wobject)->m6(value + offset);
