@@ -480,8 +480,6 @@ void calc_dpd_variable(void *arg0, s8 arg1) {
    device, gathers and validates the reported object centres, selects a one- or
    two-object pair, and caches its direction, length and horizon in the KPAD state. */
 void read_kpad_dpd(void *kp, void *uwp, s32 devType) {
-#define kObjFrameMin lbl_8055D9A8
-#define kObjFrameMax lbl_8055D9A0
 #define kUprightDotMax lbl_80558ECC
 #define kAccDotMax lbl_80558EC8
     u8 *base = (u8 *)kp;
