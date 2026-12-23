@@ -12,15 +12,20 @@ extern void initMapMarkerRecord(void);
 extern void freeMapMarkerRecordIfAllocated(void);
 extern void freeMapMarkerRecordArray(void);
 extern void initUnsetValues(void);
-#pragma opt_propagation off
+static unsigned char sVec3Array[0x15][0xc];
+static unsigned char sMapMarkerDtor[0xc];
+static unsigned char sMapMarkerArray[0x10][0x14];
+static unsigned char sUnsetValueArray[4][0x48];
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_8001B92C(void) {
-    #pragma scheduling off
-    register char *base asm("r31") = lbl_803582C0;
-    #pragma scheduling 603
     fn_8000D838(lbl_8055D5A8);
     lbl_8055D5B0 = 0x7f000000;
-    fn_8002F53C(base + 0, noopVec3ElementInit, 0, 0xc, 0x15);
-    fn_8002F53C(base + 0x108, initMapMarkerRecord, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
-    __register_global_object(0, freeMapMarkerRecordArray, base + 0xfc);
-    fn_8002F53C(base + 0x248, initUnsetValues, 0, 0x48, 4);
+    fn_8002F53C(sVec3Array, noopVec3ElementInit, 0, 0xc, 0x15);
+    fn_8002F53C(sMapMarkerArray, initMapMarkerRecord, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
+    __register_global_object(0, freeMapMarkerRecordArray, sMapMarkerDtor);
+    fn_8002F53C(sUnsetValueArray, initUnsetValues, 0, 0x48, 4);
 }
+#pragma pop
