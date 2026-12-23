@@ -346,6 +346,7 @@ void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
 
 /* Sets one TEV stage's inputs: texture map/coordinate, color channel (via the c2r color-to-register map), and updates the texture-coordinate enable bit. */
 void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color) {
+    /* GXChannelID -> TEV RAS color-channel select. */
     static int c2r[] = {0, 1, 0, 1, 0, 1, 7, 5, 6};
 
     u32* reg;
