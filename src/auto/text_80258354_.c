@@ -537,7 +537,6 @@ found:
 #pragma pop
 extern int stricmp(const char *, const char *);
 extern int fontGlyphHeight(int, int, int);
-extern double lbl_80563AD8;
 
 /* The per-text object UIObjects_impl keeps (0x14 bytes, alloc name "gText";
  * created by addUITextEntry). */
