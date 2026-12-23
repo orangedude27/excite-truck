@@ -1751,10 +1751,7 @@ extern "C" void fn_800FA7E0(void *self);
 #pragma pop
 
 #pragma use_lmw_stmw off
-extern "C" void Setup__Q46nw4hbm3snd6detail14StrmBufferPoolFPvUli(void *this_, void *buffer, u32 size, s32 count);
-
 #pragma use_lmw_stmw reset
-extern "C" void resetSoundSubobjectQueue(void* arg0);
 
 
 extern "C" void Free__Q44nw4r3snd6detail14StrmBufferPoolFPv(void *self, void *ptr) __attribute__((noinline)) {
