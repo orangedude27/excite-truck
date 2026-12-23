@@ -397,10 +397,10 @@ extern "C" void loadValueFileIntoTable(long arg0, long *arg1, signed char arg2)
     virtual void v0();
     virtual Item *at(long);
   };
-  ((char *) arg0)[0xBCC] = arg2;
   register char *self = (char *) arg0;
-  unsigned long i;
+  long i;
   Item *item;
+  ((char *) arg0)[0xBCC] = arg2;
   *((ValueFile **) (self + 4)) = (ValueFile *) getQuietValueFile(arg1);
   if ((*((ValueFile **) (self + 4))) == 0)
   {
@@ -450,10 +450,10 @@ extern "C" void loadValueFileIntoTable(long arg0, long *arg1, signed char arg2)
                 n = len;
               }
               *((long *) (dst + 0x1C)) = n;
-              for (j = 0, offset = 0; j < (*((long *) (dst + 0x1C))); j++, offset += 0x3C)
+              for (j = 0; j < (*((long *) (dst + 0x1C))); j++)
               {
-                char *d = *((char **) (dst + 0x18)) + offset;
-                char *s = *((char **) (src + 0x18)) + offset;
+                char *d = *((char **) (dst + 0x18)) + j * 0x3C;
+                char *s = *((char **) (src + 0x18)) + j * 0x3C;
                 d[4] = s[4];
                 *((long *) (d + 8)) = *((long *) (s + 8));
                 *((long *) (d + 0xC)) = *((long *) (s + 0xC));
@@ -897,7 +897,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
     };
     char *a0 = (char *)arg0;
     register long k;
-    unsigned long temp;
+    long temp;
     k = 0;
     do {
         Group *group = (Group *)getPlayerGroupSlot((void *)k);
@@ -923,12 +923,7 @@ extern "C" void fn_8027BCD0(void *arg0, long arg1) {
                 foundIdx = -1;
             found:
                 if (foundIdx == -1) {
-                    long cnt = *(long *)(a0 + 4);
-                    long baseAddr = *(long *)a0;
-                    temp = baseAddr;
-                    temp += cnt * 0x18;
-                    rec = (char *)temp;
-                    *(long *)(a0 + 4) = cnt + 1;
+                    rec = *(char **)a0 + (*(long *)(a0 + 4))++ * 0x18;
                     *(long *)(rec + 0) = obj->m6();
                     *(long *)(rec + 4) = entry->m1();
                     *(long *)(rec + 8) = j;
@@ -1297,7 +1292,7 @@ long destroyEventPathOracle(long arg0, long arg1) {
     if (arg0 != 0) {
         char *end = (char *)arg0 + 0x10000;
         *(long *)(arg0 + 4) = 0;
-        *(long *)(end - 0x50F0) = 0;
+        *(long *)(arg0 + 0xAF10) = 0;
         i = 0;
         offset = 0;
         while (i < *(long *)(arg0 + 0xB00C)) {
