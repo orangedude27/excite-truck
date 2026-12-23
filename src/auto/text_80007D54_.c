@@ -8,8 +8,7 @@ extern int lbl_8055D33C;
 extern void *sRaceState;
 extern char lbl_8034EE84[];
 #pragma push
-#pragma processor 750
-#pragma scheduling on
+#pragma scheduling off
 void fn_80007D54(void) {
     fn_8000D838(&lbl_8055D330);
     sRaceState = lbl_8034EE84;
