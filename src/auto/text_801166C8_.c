@@ -4724,88 +4724,98 @@ void decodeRunLengthBandBlock(void *band, void *reader) {
     *(u32 *)reader = value; *(u32 *)((u8 *)reader + 8) = bitCount;
 }
 
-void decodeSignedTreeBandBlock(void *arg0, void *arg1, void *arg2) {
-    u32 *src;
-    u32 value, remain, index, node, bit, mask;
-    s32 count;
-    u32 width;
-    u8 *out, *lookup, *table;
-    if (*(u32 *)arg0 != *(u32 *)((u8 *)arg0 + 4)) return;
-    remain = *(u32 *)((u8 *)arg1 + 8);
-    index = *(u32 *)((u8 *)arg0 + 0x28);
-    src = *(u32 **)((u8 *)arg1 + 4);
-    value = *(u32 *)arg1;
-    if (remain < index) {
-        u32 next = *src++;
-        count = (value | (next << remain)) & (0xffffffffU >> (32 - index));
-        value = next >> (index - remain);
-        remain = remain + 32 - index;
+/* Decode one band block whose values come from a Huffman tree (node index widths
+ * at tree+0x100, child tables at tree+0x140, current node at tree+0x180): each
+ * value is a 7-bit magnitude with a sign bit, stored biased by 128.  Nothing is
+ * done while the previous block is still published; a negative count memsets the
+ * block's first byte over the leftover bytes. */
+void decodeSignedTreeBandBlock(void *band, void *reader, void *tree) {
+    u32 *in;                                        /* next input word */
+    u32 value, bitCount, countBits, node, bit, mask;
+    s32 count;                                     /* values this block holds (negative: fill mode) */
+    u32 indexBits;                                /* bits of a lookup index */
+    u8 *dst, *lookup, *symbol;
+    if (*(u32 *)band != *(u32 *)((u8 *)band + 4)) return;
+    bitCount = *(u32 *)((u8 *)reader + 8);
+    countBits = *(u32 *)((u8 *)band + 0x28);
+    in = *(u32 **)((u8 *)reader + 4);
+    value = *(u32 *)reader;
+    /* How many values this block holds, refilling the word buffer when short. */
+    if (bitCount < countBits) {
+        u32 next = *in++;
+        count = (value | (next << bitCount)) & (0xffffffffU >> (32 - countBits));
+        value = next >> (countBits - bitCount);
+        bitCount = bitCount + 32 - countBits;
     } else {
-        count = value & (0xffffffffU >> (32 - index));
-        value >>= index;
-        remain -= index;
+        count = value & (0xffffffffU >> (32 - countBits));
+        value >>= countBits;
+        bitCount -= countBits;
     }
     if (count != 0) {
-        out = *(u8 **)((u8 *)arg0 + 0x2c);
-        width = *(u32 *)((u8 *)arg0 + 0x20);
-        table = (u8 *)arg0 + 0x10;
-        lookup = *(u8 **)((u8 *)arg0 + 0x24);
-        *(u8 **)arg0 = out;
-        *(u8 **)((u8 *)arg0 + 4) = out + count;
-        node = *(u32 *)((u8 *)arg2 + 0x180);
-        if (remain == 0) { bit = *src++; value = bit >> 1; remain = 31; }
-        else { bit = value; value >>= 1; remain--; }
+        dst = *(u8 **)((u8 *)band + 0x2c);
+        indexBits = *(u32 *)((u8 *)band + 0x20);
+        symbol = (u8 *)band + 0x10;
+        lookup = *(u8 **)((u8 *)band + 0x24);
+        *(u8 **)band = dst;
+        *(u8 **)((u8 *)band + 4) = dst + count;
+        node = *(u32 *)((u8 *)tree + 0x180);
+        /* The sign bit, refilling the word buffer when it ran dry. */
+        if (bitCount == 0) { bit = *in++; value = bit >> 1; bitCount = 31; }
+        else { bit = value; value >>= 1; bitCount--; }
         if (bit & 1) count = -20 - count;
-        mask = 0xffffffffU >> (32 - width);
+        mask = 0xffffffffU >> (32 - indexBits);
         do {
-            u32 n = *(u32 *)((u8 *)arg2 + node * 4 + 0x100);
+            u32 n = *(u32 *)((u8 *)tree + node * 4 + 0x100);
             u32 tmp;
             count--;
-            if (remain >= n) {
-                u32 entry = (*(u8 **)((u8 *)arg2 + node * 4 + 0x140))[value & (0xffffffffU >> (32 - n))];
-                node = *((u8 *)arg2 + node * 16 + (entry & 15));
+            /* One tree step: n bits of index into this node's child table. */
+            if (bitCount >= n) {
+                u32 entry = (*(u8 **)((u8 *)tree + node * 4 + 0x140))[value & (0xffffffffU >> (32 - n))];
+                node = *((u8 *)tree + node * 16 + (entry & 15));
                 entry >>= 4;
-                value >>= entry; remain -= entry;
+                value >>= entry; bitCount -= entry;
             } else {
-                u32 next = *src;
-                u32 bits = value | (next << remain);
-                u32 entry = (*(u8 **)((u8 *)arg2 + node * 4 + 0x140))[bits & (0xffffffffU >> (32 - n))];
-                node = *((u8 *)arg2 + node * 16 + (entry & 15));
+                u32 next = *in;
+                u32 bits = value | (next << bitCount);
+                u32 entry = (*(u8 **)((u8 *)tree + node * 4 + 0x140))[bits & (0xffffffffU >> (32 - n))];
+                node = *((u8 *)tree + node * 16 + (entry & 15));
                 entry >>= 4;
-                if (remain >= entry) { value >>= entry; remain -= entry; }
-                else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
+                if (bitCount >= entry) { value >>= entry; bitCount -= entry; }
+                else { value = next >> (entry - bitCount); in++; bitCount = bitCount + 32 - entry; }
             }
+            /* The band's own lookup: indexBits of index select a 4-bit value. */
             {
                 u32 next, entry;
-                if (remain >= width) {
+                if (bitCount >= indexBits) {
                     entry = lookup[value & mask];
-                    tmp = table[entry & 15];
+                    tmp = symbol[entry & 15];
                     entry >>= 4;
-                    value >>= entry; remain -= entry;
+                    value >>= entry; bitCount -= entry;
                 } else {
-                    next = *src;
-                    entry = lookup[(value | (next << remain)) & mask];
-                    tmp = table[entry & 15];
+                    next = *in;
+                    entry = lookup[(value | (next << bitCount)) & mask];
+                    tmp = symbol[entry & 15];
                     entry >>= 4;
-                    if (remain >= entry) { value >>= entry; remain -= entry; }
-                    else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
+                    if (bitCount >= entry) { value >>= entry; bitCount -= entry; }
+                    else { value = next >> (entry - bitCount); in++; bitCount = bitCount + 32 - entry; }
                 }
             }
+            /* Tree child and band value join into a signed 7-bit magnitude, stored biased. */
             {
                 u32 c = tmp | (node << 4);
                 u32 v = c & 127;
                 if (c & 128) v = (u8)(-v);
-                *out++ = v + 128;
+                *dst++ = v + 128;
             }
         } while (count > 0);
-        if (count < -22) memset(*(u8 **)((u8 *)arg0 + 0x2c), **(u8 **)((u8 *)arg0 + 0x2c), -(count + 21));
-        *(u32 *)((u8 *)arg2 + 0x180) = node;
+        if (count < -22) memset(*(u8 **)((u8 *)band + 0x2c), **(u8 **)((u8 *)band + 0x2c), -(count + 21));
+        *(u32 *)((u8 *)tree + 0x180) = node;
     } else {
-        out = *(u8 **)((u8 *)arg0 + 0x2c);
-        *(u8 **)((u8 *)arg0 + 4) = out; *(u8 **)arg0 = out + 4;
+        dst = *(u8 **)((u8 *)band + 0x2c);
+        *(u8 **)((u8 *)band + 4) = dst; *(u8 **)band = dst + 4;
     }
-    *(u32 **)((u8 *)arg1 + 4) = src;
-    *(u32 *)arg1 = value; *(u32 *)((u8 *)arg1 + 8) = remain;
+    *(u32 **)((u8 *)reader + 4) = in;
+    *(u32 *)reader = value; *(u32 *)((u8 *)reader + 8) = bitCount;
 }
 
 #pragma push
