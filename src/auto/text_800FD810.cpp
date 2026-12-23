@@ -1728,12 +1728,6 @@ extern "C" s32 OSJoinThread(void *, s32);
 extern "C" const char lbl_80326450[];
 extern "C" const char lbl_80326488[];
 
-extern "C" void soundThreadAxCallback(void);
-
-
-extern "C" s32 soundThreadRun(s32 arg0);
-
-
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" s32 OSReceiveMessage(void *, void *, s32);
