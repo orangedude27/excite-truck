@@ -577,6 +577,9 @@ u32 GXGetFifoSize(const GXFifoObj* fifo)
     return ((const __GXFifoObj*)fifo)->size;
 }
 
+// Enable the CP break point at break_pt (interrupts off): clear the existing
+// break-point state, write the address into the CP registers, remember it in
+// __GXBreakPtAddress and turn break-point interrupts on.
 void GXEnableBreakPt(void *break_pt)
 {
     u32 address = (u32)break_pt;
