@@ -3,7 +3,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 void AIRegisterDMACallback_800591F0(s32);
-void fn_802D992C(void);
+void updateDvdDriveState(void);
 void onPowerButtonPressed(void);
 extern s32 gDvdDriveState;
 extern u8 sDvdResetPending;
@@ -29,7 +29,7 @@ extern char powerButtonPressedFlag;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_802D992C(void)
+void updateDvdDriveState(void)
 {
   s32 count = ((u32) __cntlzw((u32) (gDvdDriveState - 1))) >> 5;
   s32 driveStatus = DVDGetDriveStatus();
@@ -187,11 +187,11 @@ extern void shutdownDrawAndTextureState(void);
 
 /* Registers the AI DMA callback (the DVD state poller) and the power/reset callback. */
 /* Registers the AI DMA callback (the DVD state poller) and the power/reset callback. */ void registerAIDmaAndPowerCallbacks(void) {
-    AIRegisterDMACallback_800591F0((s32)fn_802D992C);
+    AIRegisterDMACallback_800591F0((s32)updateDvdDriveState);
     OSSetPowerCallback((OSStateCallback)onPowerButtonPressed);
 }
 
 /* Unregister the AI DMA callback by clearing the global AI DMA callback slot to NULL. */ void unregisterAIDmaCallback(void) {
-    /* Unregister the AI DMA callback (the DVD state poller fn_802D992C) by clearing it to NULL. */
+    /* Unregister the AI DMA callback (the DVD state poller updateDvdDriveState) by clearing it to NULL. */
     AIRegisterDMACallback_800591F0(0);
 }
