@@ -385,6 +385,7 @@ u32 GXSetDispCopyYScale(f32 vscale)
     __GXData->bpSentNot = GX_FALSE;
 }
 
+/* Sets the display copy's gamma correction. */
 void GXSetDispCopyGamma(GXGamma gamma)
 {
     SET_REG_FIELD(__GXData->cpDisp, 2, 7, gamma);
