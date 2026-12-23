@@ -1764,9 +1764,6 @@ extern "C" void Free__Q44nw4r3snd6detail14StrmBufferPoolFPv(void *self, void *pt
     OSRestoreInterrupts(savedInterruptState);
 }
 
-extern "C" void NWC24Data_Init(void* data);
-
-
 extern "C" const char lbl_80326518[];
 extern "C" const char lbl_80326688[];
 extern "C" const char lbl_80326738[];
