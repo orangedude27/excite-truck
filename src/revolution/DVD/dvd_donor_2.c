@@ -1868,7 +1868,8 @@ u32 __DVDGetCoverStatus(void) {
     OSRestoreInterrupts(enabled);
 }
 
-static void Callback(s32 result, DVDCommandBlock* block) {
+/* __DVDPrepareResetAsync completion callback: marks the reset-prepared spin loop done. */
+static void cbResetPrepared(s32 result, DVDCommandBlock* block) {
 #pragma unused(result)
 #pragma unused(block)
 
@@ -1878,7 +1879,7 @@ static void Callback(s32 result, DVDCommandBlock* block) {
 void __DVDPrepareReset(void) {
     OSDisableInterrupts();
     Prepared = FALSE;
-    __DVDPrepareResetAsync(Callback);
+    __DVDPrepareResetAsync(cbResetPrepared);
     OSEnableInterrupts();
 
     while (Prepared != TRUE) {
