@@ -356,7 +356,6 @@ extern double __fabs(double);
 #pragma dont_inline reset
 #pragma pop
 
-#pragma scheduling invalid_target
 void fn_801AEBD0(void)
 {
   int value = gRaceLapCountTarget;
@@ -364,10 +363,10 @@ void fn_801AEBD0(void)
   int share;
   int count = lbl_80435780[0x3C0 / 4];
   int remainder;
-  for (i = 0; i < ((char) count); i++)
+  for (i = 0; i < ((CompetitorTable *)lbl_80435780)->count; i++)
   {
-    short *item = (short *) ((*gRaceResultTable) + (i * 0x1C));
-    value -= item[0x14 / 2];
+    RaceResult *item = ((RaceResult *)(*gRaceResultTable)) + i;
+    value -= item->score;
   }
 
   share = value / 3;
