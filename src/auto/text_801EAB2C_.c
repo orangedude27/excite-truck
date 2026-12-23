@@ -11,7 +11,6 @@ extern void *memset(void *, int, unsigned int);
 
 extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
-extern void initBaseObject(void*);
 #pragma cplusplus on
 /* Virtual layout of the base object (vtable gBaseObjectVTable): 7 int-argument slots. */
 class BaseObjectClass {
