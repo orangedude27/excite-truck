@@ -351,6 +351,7 @@ u32 SoundArchiveFileReader::GetSoundUserParam(u32 id) const {
     return pCmnInfo->userParam[0];
 }
 
+/* Returns 0 (the `false` below) when the archive has no file table. */
 u32 SoundArchiveFileReader::GetFileCount() const {
     SoundArchiveFile::FileTable const* pFileTable = Util::GetDataRefAddress0(mInfo->fileTableRef, mInfo);
 
