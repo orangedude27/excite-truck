@@ -1154,9 +1154,6 @@ extern "C" const char lbl_80325670[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void *__ct__Q46nw4hbm3snd18SoundArchivePlayer16StrmDataLoadTaskFPvUlliUllbRQ56nw4hbm3snd6detail10StrmPlayer11LoadCommandRCQ36nw4hbm3snd12SoundArchiveUlUlR7OSMutex(void *self, void *arg1, unsigned long arg2, long arg3, int arg4, unsigned long arg5, long arg6, bool arg7, __StrmLoadCommandRef &arg8, const __StrmSoundArchiveRef &arg9, unsigned long arg10, unsigned long arg11, __StrmMutexRef &arg12);
-
-#pragma pop
 extern "C" void DCInvalidateRange(s32, u32);
 extern "C" void DCFlushRange(s32, s32);
 extern "C" void *memcpy(void *, const void *, u32);
