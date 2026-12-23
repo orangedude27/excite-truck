@@ -308,7 +308,6 @@ void *copyPadStateRecord(void *dst, int padIndex) {
 #undef copyControllerConfig
 }
 
-extern void *gActiveController;
 /* Return the active/focused controller index (gActiveController, -1 means none), used to gate per-controller processing. */
 void *getActiveControllerIndex(void) {
     return gActiveController;
