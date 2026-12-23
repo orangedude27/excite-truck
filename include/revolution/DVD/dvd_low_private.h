@@ -1,9 +1,5 @@
-#ifndef _REVOLUTION_DVD_LOW_PRIVATE_H
-#define _REVOLUTION_DVD_LOW_PRIVATE_H
-
-#include <revolution/dvd.h>
-
-/* Disk layout constants shared by the DVD low-level driver donor units. */
+/* Moved to src/revolution/DVD/dvd_low_private.h (the DVD units' include path
+   does not reach this tree); include that header from the donor sources. */
 #define DISK_TOC_OFFSET 0x40000
 #define DISK_TOC_SIZE ROUND_UP(sizeof(DVDGameToc), 32)
 
