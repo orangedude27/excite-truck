@@ -175,7 +175,7 @@ void GXSetTevColorOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale 
     gxdt->lastWriteWasXF = 0;
 }
 
-void GXSetTevColorS10(GXTevRegID id, GXColorS10 color) {
+/* Uploads a 10-bit signed color to TEV color register id (11-bit RA/BG fields, same repeated BG write as GXSetTevColor). */ void GXSetTevColorS10(GXTevRegID id, GXColorS10 color) {
     u32 sRG;
     u32 sBA;
     u32 regRA;
