@@ -36,7 +36,7 @@ extern void resetPrimaryEmitterPlayback(void);
 extern void updateEffectSubsystems(void);
 extern void resetEffectSystems(void);
 extern void resetSkidSystemIfActive(void);
-extern void fn_8029222C(void);
+extern void deactivateAllFlareEffects(void);
 extern void noopTruckEffectsInitHook(void);
 extern void noopTrackEffectsResetHook(void);
 extern void updateTrackEffectsAndClearScreenRects(void);
@@ -296,7 +296,7 @@ void initGameSubsystems(s32 initOptions) {
     updateEffectSubsystems();
     resetEffectSystems();
     resetSkidSystemIfActive();
-    fn_8029222C();
+    deactivateAllFlareEffects();
     noopTruckEffectsInitHook();
     noopTrackEffectsResetHook();
     updateTrackEffectsAndClearScreenRects();
@@ -358,7 +358,7 @@ extern void resetPrimaryEmitterPlayback(void);
 extern void updateEffectSubsystems(void);
 extern void resetEffectSystems(void);
 extern void resetSkidSystemIfActive(void);
-extern void fn_8029222C(void);
+extern void deactivateAllFlareEffects(void);
 extern void noopTruckEffectsInitHook(void);
 extern void noopTrackEffectsResetHook(void);
 extern void updateTrackEffectsAndClearScreenRects(void);
@@ -676,8 +676,8 @@ extern "C" Vec3i_80287F90 fn_80287F90(void **arg1, s32 arg2, s32 arg3, s32 *src)
         Abend_Panic(sModelNoFeatureMsg, arg2);
     }
     c = src[2];
-    b = src[1];
     a = src[0];
+    b = src[1];
     sp8[0] = a;
     obj = *(Ifc **)arg1;
     sp8[1] = b;

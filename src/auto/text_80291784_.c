@@ -469,7 +469,7 @@ void releaseLensFlareSystem(void) {
 }
 
 #pragma processor 750
-void fn_8029222C(void) {
+void deactivateAllFlareEffects(void) {
     char *p;
     int count;
     if (gLensFlareActive == 0) return;
