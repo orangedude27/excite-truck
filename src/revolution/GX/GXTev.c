@@ -38,7 +38,8 @@ static u32 TEVAOpTableST1[] = {
     0xC108FF80, // passclr
 };
 
-/* Sets the color and alpha combiner operations of one TEV stage from the GXTevMode lookup tables. */ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
+/* Sets the color and alpha combiner operations of one TEV stage from the GXTevMode lookup tables. */
+void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     u32* colorOp;
     u32* alphaOp;
     u32 tevReg;
