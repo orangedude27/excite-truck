@@ -200,7 +200,6 @@ void copyDescriptor(void *object, void *descriptor) {
     return object;
 }
 
-/* No-op stub. */
 /* Unreferenced empty stub (blr only) between freeBaseObjectIfDeleting and getCameraDepth. */ void noopStub801EAF60(void) {
 
 }
