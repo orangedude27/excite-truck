@@ -1047,7 +1047,6 @@ extern "C" void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3sn
 #pragma push
 #pragma small_data off
     #pragma pop
-extern "C" void detail_SortPriorityList__Q36nw4hbm3snd11SoundPlayerFv(void* arg0);
 
 /* Resolve bank and wave data for a sequence note-on and create the sound; returns the created sound or NULL. */
 void *nw4hbm::snd::SoundArchivePlayer::SeqNoteOnCallback::NoteOn(
