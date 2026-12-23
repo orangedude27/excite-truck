@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern unsigned int lbl_8055D7F0;
+extern unsigned int axProfileEnabled;
 extern unsigned int lbl_8055D7F4;
 extern unsigned int lbl_8055D7F8;
 extern unsigned char *lbl_8055D7FC;
@@ -269,7 +269,7 @@ void *__AXGetCurrentProfile(void)
   unsigned char *profile;
   unsigned int index;
   int offset;
-  if (lbl_8055D7F0 != 0)
+  if (axProfileEnabled != 0)
   {
     index = lbl_8055D7F4;
     profile = lbl_8055D7FC;
