@@ -20,22 +20,20 @@ extern int lbl_8055F3D8;
 extern int lbl_8055F3E0;
 extern float lbl_80563B90;
 
+#pragma push
+#pragma scheduling 603
 void fn_80262EF8(void) {
-    typedef struct {
-        volatile unsigned int words[8];
-        Obj80262EF8 obj;
-    } Region;
-    Region *r = (Region *)lbl_80498F00;
     fn_8000D838(&lbl_8055F3D8);
-    r->words[8] = (unsigned int)lbl_8033D618;
-    r->obj.unk_18 = lbl_80563B90;
-    r->words[0] = 0;
-    r->words[1] = 0x7B;
-    r->words[2] = 0;
-    r->words[3] = 0;
-    r->words[4] = 0;
+    sObj_80498F20.vtable = lbl_8033D618;
+    sObj_80498F20.unk_18 = lbl_80563B90;
+    lbl_80498F00[1] = 0x7B;
+    lbl_80498F00[0] = 0;
+    lbl_80498F00[2] = 0;
+    lbl_80498F00[3] = 0;
+    lbl_80498F00[4] = 0;
     lbl_8055F3E0 = 0x7F000000;
-    r->obj.unk_14 = 0;
-    r->words[8] = (unsigned int)lbl_80345F70;
-    __register_global_object((void *)&r->obj, safeDeleteObject15, (void *)&r->words[5]);
+    sObj_80498F20.unk_14 = 0;
+    sObj_80498F20.vtable = lbl_80345F70;
+    __register_global_object(&sObj_80498F20, safeDeleteObject15, sDtorLink_80498F14);
 }
+#pragma pop
