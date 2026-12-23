@@ -3633,9 +3633,11 @@ void *rfc_alloc_multiplexer_channel(u8 *, s8);
 #pragma push
 #pragma pool_data on
 void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
-    static char s_msg0[] __attribute__((aligned(4))) = "rfc_find_lcid_mcb LCID:0x%x";
-    static char s_msg1[0x70] __attribute__((aligned(4))) = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
-    static char s_msg2[] __attribute__((aligned(4))) = "RFCOMM_ConfigCnf LCID:0x%x";
+    static char s_msg0[] = "rfc_find_lcid_mcb LCID:0x%x";
+    static char s_msg1[] = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
+    static char s_pad0[] = "RFCOMM_ConnectCnf LCID:0x%x";
+    static char s_pad1[] = "RFCOMM_ConfigInd LCID:0x%x";
+    static char s_msg2[] = "RFCOMM_ConfigCnf LCID:0x%x";
     s32 index = (s32)arg0 - 0x40;
     void *port;
     u16 port_lcid;
