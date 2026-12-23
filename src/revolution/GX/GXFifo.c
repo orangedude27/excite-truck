@@ -380,6 +380,7 @@ static void __GXSaveFifoCPStat()
     GX_SAVE_CP_FIFO_COUNT(GPFifo);
 }
 
+// Read the PI's CPU-FIFO write pointer and wrap flag (PI reg 5) into CPUFifo.
 static void __GXSaveFifoPIStat()
 {
     u32 reg = GX_GET_PI_REG(5);
