@@ -299,6 +299,9 @@ s32 select_2obj_continue(void *arg0) {
 
 extern f32 lbl_8055D9A0[2];
 extern f32 lbl_8055D9A8[2];
+/* The on-screen object frame the DPD tracker clamps to: min corner, max corner. */
+#define kObjFrameMin lbl_8055D9A8
+#define kObjFrameMax lbl_8055D9A0
 #pragma push
 #pragma scheduling on
 s32 select_1obj_first(void *arg0)
