@@ -31,7 +31,7 @@ extern u8 gSeqHeapVTable[];
 extern int fn_80128668();
 extern void MRModel_SetInstanceTransform();
 extern int writePhysicsDebugChunk(int, int, int);
-extern float lbl_80562E60;
+extern float kIdentityMatrixOne;
 extern float lbl_80562E64;
 extern short lbl_80562E28;
 extern u8 lbl_80339E60[];
@@ -44,7 +44,7 @@ void initBaseObject(void * __restrict object) {
     float a;
     void *vptr = &kBaseVTable;
     float *p = (float *)object;
-    a = lbl_80562E60;
+    a = kIdentityMatrixOne;
     b = lbl_80562E64;
     *(float volatile *)((char *)object + 4) = a;
     *(int *)object = (int)vptr;
