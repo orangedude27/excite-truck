@@ -15,7 +15,7 @@ int lbl_80498F00[5] = {0};
 static int sDtorLink_80498F14[3] = {0};
 static Obj80262EF8 sObj_80498F20 = {0};
 extern unsigned char lbl_8033D618[];
-extern unsigned char lbl_80345F70[];
+extern unsigned char sTimedUiGroupVtable[];
 extern int lbl_8055F3D8;
 extern int lbl_8055F3E0;
 extern float lbl_80563B90;
@@ -33,7 +33,7 @@ void fn_80262EF8(void) {
     lbl_80498F00[4] = 0;
     lbl_8055F3E0 = 0x7F000000;
     sObj_80498F20.unk_14 = 0;
-    sObj_80498F20.vtable = lbl_80345F70;
+    sObj_80498F20.vtable = sTimedUiGroupVtable;
     __register_global_object(&sObj_80498F20, safeDeleteObject15, sDtorLink_80498F14);
 }
 #pragma pop

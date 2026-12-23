@@ -2182,7 +2182,8 @@ extern "C" s32 runMessageDialogFlow(s32 arg0, s32 arg1, s32 arg2) {
     s32 state, zero;
     s32 context0, context2, context3, context4;
     s32 value0, value1, value2, value3, value4;
-    s32 labelB860, labelB820, labelD404, labelB824, labelB830, labelD3F8;
+    s32 labelD3F8, labelD404, labelB820, labelB824, labelB830;
+    register s32 labelB860;
 
     stack[0] = 2;
     labelD3F8 = (s32)lbl_8033D3F8;
@@ -2195,15 +2196,15 @@ extern "C" s32 runMessageDialogFlow(s32 arg0, s32 arg1, s32 arg2) {
     value0 = values[0];
     value1 = values[1];
     value2 = values[2];
-    value4 = values[4];
     value3 = values[3];
+    value4 = values[4];
     ctx = lbl_802F9EB8;
     context0 = *ctx++;
     context2 = ctx[1];
     context3 = ctx[2];
-    context4 = ctx[3];
     zero = 0;
     labelD404 = (s32)lbl_8033D404;
+    context4 = ctx[3];
     labelB820 = (s32)&lbl_8055B820;
     labelB824 = (s32)&lbl_8055B824;
     labelB830 = (s32)&lbl_8055B830;
@@ -2213,25 +2214,25 @@ extern "C" s32 runMessageDialogFlow(s32 arg0, s32 arg1, s32 arg2) {
     stack[6] = labelB820;
     stack[7] = 2;
     stack[8] = (s32)&stack[0];
-    stack[9] = zero;
     stack[10] = zero;
+    stack[9] = zero;
     stack[11] = labelB820;
-    stack[12] = zero;
     stack[13] = zero;
+    stack[17] = 6;
     stack[14] = -2;
+    stack[12] = zero;
+    stack[20] = 0x1B;
+    stack[19] = -1;
+    stack[22] = 6;
+    stack[18] = zero;
     stack[15] = zero;
     stack[16] = labelB860;
-    stack[17] = 6;
-    stack[18] = zero;
-    stack[19] = -1;
-    stack[20] = 0x1B;
     stack[21] = labelB860;
-    stack[22] = 6;
     stack[23] = zero;
     stack[24] = -2;
     stack[25] = 0xD;
-    stack[26] = labelD404;
     stack[27] = 3;
+    stack[26] = labelD404;
     stack[29] = 4;
     stack[30] = zero;
     stack[31] = labelB824;
@@ -2239,8 +2240,8 @@ extern "C" s32 runMessageDialogFlow(s32 arg0, s32 arg1, s32 arg2) {
     stack[33] = arg0;
     stack[34] = 0x20;
     stack[35] = zero;
-    stack[36] = labelB830;
     stack[37] = 3;
+    stack[36] = labelB830;
     stack[38] = arg1;
     stack[39] = 4;
     stack[40] = zero;
@@ -2250,10 +2251,10 @@ extern "C" s32 runMessageDialogFlow(s32 arg0, s32 arg1, s32 arg2) {
     stack[44] = value3;
     stack[45] = value4;
     stack[1] = context0;
-    stack[2] = (s32)&stack[6];
-    stack[3] = context2;
     stack[4] = context3;
+    stack[2] = (s32)&stack[6];
     stack[5] = context4;
+    stack[3] = context2;
     if (arg2 == 0) {
         stack[3] = (s32)defaultResultCallback;
     }
@@ -3116,7 +3117,7 @@ done:
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-/* Unoverridden default at vtable slot 0x24 of the timed UI-group controller family (base vtable lbl_8033D618, instances lbl_80345F70 and lbl_803489C0); does nothing. */ extern "C" void timedUiGroupSlot24Stub(void) {
+/* Unoverridden default at vtable slot 0x24 of the timed UI-group controller family (base vtable lbl_8033D618, instances sTimedUiGroupVtable and lbl_803489C0); does nothing. */ extern "C" void timedUiGroupSlot24Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
@@ -3141,7 +3142,7 @@ done:
  * the expired flag at +0x1C and hides the group) and shows the group again
  * once the 1.5 s timer expires (slot 0x1C tickTimedUiGroup / tickTimedUiGroupCopy; slot 0x58
  * reports whether it is still running).  The two global instances registered
- * by fn_80262EF8 and initGlobalUiObjects use the derived vtables lbl_80345F70 and
+ * by fn_80262EF8 and initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and
  * lbl_803489C0, and neither overrides this slot, so it does nothing. */
 /* Empty default hook at vtable slot 0x3C of the UI-group timeout controller (no derived vtable overrides it). */ extern "C" void uiGroupTimeoutNoopHook(void *controller) {
 
@@ -3157,7 +3158,7 @@ done:
 
 /* Base default for vtable slot 0x48 of the timed UI-group controller class
  * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
- * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0).  That
+ * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0).  That
  * class hides UI group 0x1D when started (slot 0xC resetTimedUiGroup / resetTimedUiGroupCopy)
  * and shows it again once its 1.5 s timer expires (slot 0x1C tickTimedUiGroup /
  * tickTimedUiGroupCopy), while slot 0x58 reports whether it is still running.  None of
@@ -3168,7 +3169,7 @@ done:
 
 /* Empty default for vtable slot 0x4C of the timed UI-group controller family
  * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
- * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0).
+ * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0).
  * The class implements only the timer start (slot 0xC), the 1.5 s expiry tick
  * (slot 0x1C) and the still-running test (slot 0x58), so every vtable of the
  * family keeps this default and it does nothing. */
@@ -3178,7 +3179,7 @@ extern "C" void timedUiGroupSlot4CStub(void *self) {
 
 /* Base default for vtable slot 0x50 of the timed UI-group controller class
  * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
- * initGlobalUiObjects use the derived vtables lbl_80345F70 and lbl_803489C0), the
+ * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0), the
  * first of the two message slots 0x50/0x54 that sit just before the
  * still-running test at slot 0x58.  The class implements only the timer start
  * (slot 0xC), the expiry tick (slot 0x1C) and that test, so no vtable of the
