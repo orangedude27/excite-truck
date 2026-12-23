@@ -856,8 +856,13 @@ long sumPlayerGroupResourceSizes(long, long, long, long);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void collectEventPathObjectRecords(void *arg0, long arg1) {
-    class Obj {
+extern "C" void collectEventPathObjectRecords(void *outTable, long unusedArg1) {
+    /* Collect one 0x18-byte record per event object in the current player's three career
+       groups (gEventPathGroups slots 0-2) into the caller's keyed table ({ char *data;
+       long count; }, stride 0x18): a record for a new object id is appended, and a record
+       whose id is already in the table has its +0x14 flag byte OR'd with the flag pair
+       entry->m7() && obj->m15(). */
+    class EventPathObject {
     public:
         virtual void m0();
         virtual long m1();
@@ -876,46 +881,45 @@ extern "C" void collectEventPathObjectRecords(void *arg0, long arg1) {
         virtual void m14();
         virtual long m15();
     };
-    class Entry {
+    class EventPathEntry {
     public:
         virtual void m0();
         virtual long m1();
         virtual void m2();
         virtual void m3();
         virtual long m4();
-        virtual Obj *m5(long);
+        virtual EventPathObject *m5(long);
         virtual void m6();
         virtual long m7();
         virtual void m8();
         virtual long m9();
     };
-    class Group {
+    class EventPathGroup {
     public:
         virtual void m0();
         virtual long m1();
-        virtual Entry *m2(long);
+        virtual EventPathEntry *m2(long);
     };
-    char *a0 = (char *)arg0;
-    register long k;
-    long temp;
-    k = 0;
+    char *table = (char *)outTable;
+    register long groupIndex;
+    groupIndex = 0;
     do {
-        Group *group = (Group *)getPlayerGroupSlot((void *)k);
-        long j;
-        for (j = 0; j < group->m1(); j++) {
-            Entry *entry = group->m2(j);
-            long i;
-            for (i = 0; i < entry->m4(); i++) {
-                Obj *obj = entry->m5(i);
-                long key = obj->m6();
+        EventPathGroup *group = (EventPathGroup *)getPlayerGroupSlot((void *)groupIndex);
+        long entryIndex;
+        for (entryIndex = 0; entryIndex < group->m1(); entryIndex++) {
+            EventPathEntry *entry = group->m2(entryIndex);
+            long objectIndex;
+            for (objectIndex = 0; objectIndex < entry->m4(); objectIndex++) {
+                EventPathObject *obj = entry->m5(objectIndex);
+                long objectId = obj->m6();
                 long idx;
                 long foundIdx;
                 long off;
-                char *rec;
+                char *record;
                 long flag;
-                for (idx = 0, off = 0; idx < *(long *)((int)a0 + 4); off += 0x18, idx++) {
-                    long elem = *(long *)(*(char **)a0 + off);
-                    if (elem == key) {
+                for (idx = 0, off = 0; idx < *(long *)((int)table + 4); off += 0x18, idx++) {
+                    long elem = *(long *)(*(char **)table + off);
+                    if (elem == objectId) {
                         foundIdx = idx;
                         goto found;
                     }
@@ -923,32 +927,32 @@ extern "C" void collectEventPathObjectRecords(void *arg0, long arg1) {
                 foundIdx = -1;
             found:
                 if (foundIdx == -1) {
-                    rec = *(char **)a0 + (*(long *)(a0 + 4))++ * 0x18;
-                    *(long *)(rec + 0) = obj->m6();
-                    *(long *)(rec + 4) = entry->m1();
-                    *(long *)(rec + 8) = j;
-                    *(long *)(rec + 0xC) = obj->m1();
-                    *(long *)(rec + 0x10) = obj->m5();
+                    record = *(char **)table + (*(long *)(table + 4))++ * 0x18;
+                    *(long *)(record + 0) = obj->m6();
+                    *(long *)(record + 4) = entry->m1();
+                    *(long *)(record + 8) = entryIndex;
+                    *(long *)(record + 0xC) = obj->m1();
+                    *(long *)(record + 0x10) = obj->m5();
                     flag = 0;
                     if (entry->m7() != 0) {
                         if (obj->m15() != 0)
                             flag = 1;
                     }
-                    *(unsigned char *)(rec + 0x14) = flag;
-                    *(unsigned char *)(rec + 0x15) = entry->m9();
+                    *(unsigned char *)(record + 0x14) = flag;
+                    *(unsigned char *)(record + 0x15) = entry->m9();
                 } else {
-                    rec = *(char **)a0 + foundIdx * 0x18;
+                    record = *(char **)table + foundIdx * 0x18;
                     flag = 0;
                     if (entry->m7() != 0) {
                         if (obj->m15() != 0)
                             flag = 1;
                     }
-                    *(unsigned char *)(rec + 0x14) = ((*(unsigned char *)(rec + 0x14) | flag) != 0);
+                    *(unsigned char *)(record + 0x14) = ((*(unsigned char *)(record + 0x14) | flag) != 0);
                 }
             }
         }
-        k++;
-    } while (k < 3);
+        groupIndex++;
+    } while (groupIndex < 3);
 }
 #pragma cplusplus reset
 #pragma pop
