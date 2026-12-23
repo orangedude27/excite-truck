@@ -1343,7 +1343,6 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
 /* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */
 /* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */ void vec3DotProduct(void) { PSVECDotProduct(); }
 
-#pragma scheduling invalid_target
 void approachVector3(void *unused, float *out, float *a, float *b, float t)
 {
   float bx;
@@ -1376,7 +1375,6 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   ;
   out[1] = ry; out[2] = az + pz;
 }
-#pragma scheduling on
 /* Single-precision square root: delegates to the double sqrt wrapper and rounds back to float. */ float floatSqrt(float x) {
     // Single-precision square root: call the double sqrt wrapper and round the result back to float.
     return (float)mslSqrt(x);
@@ -1413,8 +1411,6 @@ extern void DrawList_restoreProjection(void *, int);
 #pragma processor 750
 #pragma dont_inline on
 void fn_8025AE18(void *arg0) {
-char *__repair_addr;
-
     char *obj = (char *)arg0;
     float matrix[9];
     float values[5];
@@ -1424,16 +1420,14 @@ char *__repair_addr;
     char *camera, *other;
     int a, b, index;
     float ratio, size, x, z, y, old, t;
-__repair_addr = (char *)(obj + 0x50);
-
-    if (*(int *)(__repair_addr) == -1 || *(unsigned char *)(obj + 0x4A) == 0) return;
+    if (*(int *)(obj + 0x50) == -1 || *(unsigned char *)(obj + 0x4A) == 0) return;
     copyNineWords(obj + 0x54, ((void *(*)(void *))identityPointerSource)(obj + 0x84));
     other = (char *)getCurrentUIContext();
     x = *(float *)(other + 0x38);
     buildScaleMatrix3x3(matrix, x, x, x);
     mat33Mul(obj + 0x54, obj + 0x54, matrix);
     MRModel_GetBoundingBoxArray(*(int *)(obj + 0x50), ranges);
-    *(struct RenderWords5 *)values = *(struct RenderWords5 *)lbl_802FA628;
+    *(struct RenderWords5 *)values = *(const struct RenderWords5 *)lbl_802FA628;
     index = *(int *)(obj + 0x4C);
     if (index <= 0) {
         Abend_Log(lbl_80345218);
