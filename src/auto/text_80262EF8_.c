@@ -11,7 +11,9 @@ typedef struct Obj80262EF8 {
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void safeDeleteObject15(void);
-extern unsigned int lbl_80498F00[];
+int lbl_80498F00[5] = {0};
+static int sDtorLink_80498F14[3] = {0};
+static Obj80262EF8 sObj_80498F20 = {0};
 extern unsigned char lbl_8033D618[];
 extern unsigned char lbl_80345F70[];
 extern int lbl_8055F3D8;
