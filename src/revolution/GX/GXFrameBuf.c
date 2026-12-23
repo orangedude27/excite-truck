@@ -33,6 +33,7 @@ GXRenderModeObj GXEurgb60Hz480ProgSoft = {
     22, 640, 480, 480, 40, 0, 640, 480, 0, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 8, 8, 10, 12, 10, 8, 8 }
 };
 
+/* Copies a render mode (unless in == out) and shrinks it by the overscan margins, shifting the VI origin to compensate. */
 #if defined(VERSION_R4QK01)
 void GXAdjustForOverscan(const GXRenderModeObj* rIn, GXRenderModeObj* rOut, u16 horiz, u16 vert)
 #else
