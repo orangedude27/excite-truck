@@ -5,7 +5,7 @@ extern float gPictureDepth;
 extern float getPictureWidth(int, int);
 extern float getPictureHeight(int, int);
 extern void drawPictureScaled(int, int, int, float, float, float, float);
-extern float lbl_80563ACC;
+extern float gPictureHalf;
 extern void releaseArtSet(int);
 extern void releaseFontBlock(int);
 extern void fn_80128668(void *);
@@ -317,7 +317,7 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
   }
   else if (flags & 4)
   {
-    x -= lbl_80563ACC * width;
+    x -= gPictureHalf * width;
   }
   if (flags & 0x40)
   {
@@ -325,7 +325,7 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
   }
   else if (flags & 0x10)
   {
-    y += lbl_80563ACC * height;
+    y += gPictureHalf * height;
   }
   ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, gPictureDepth, width, height, *((int *) (index + 0x44)), colorIndex);
 }
@@ -369,7 +369,7 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
   }
   else if (flags & 4)
   {
-    x -= lbl_80563ACC * c;
+    x -= gPictureHalf * c;
   }
   if (flags & 0x40)
   {
@@ -377,7 +377,7 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
   }
   else if (flags & 0x10)
   {
-    y += lbl_80563ACC * s;
+    y += gPictureHalf * s;
   }
   ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, gPictureDepth, c, s, *((int *) (index + 0x44)), colorIndex);
 }
