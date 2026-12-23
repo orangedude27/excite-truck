@@ -1724,9 +1724,6 @@ s32 nw4hbm::snd::detail::SoundThread::Shutdown() {
 }
 
 #pragma pop
-extern "C" s32 OSJoinThread(void *, s32);
-extern "C" const char lbl_80326450[];
-extern "C" const char lbl_80326488[];
 
 #pragma push
 #pragma use_lmw_stmw off
