@@ -4810,83 +4810,84 @@ void decodeSignedTreeBandBlock(void *arg0, void *arg1, void *arg2) {
 
 #pragma push
 #pragma opt_propagation on
-void decodeGroupCodedBandBlock(void *arg0, void *arg1, void *arg2) {
-    u32 *src;
-    u32 value, remain, index, node, bit, mask;
+/* Decode one band block (group-coded variant): each output byte is the Huffman lookup's symbol nibble ORed with the tree node's nibble; the selector bit negates the count for a negative run. */
+void decodeGroupCodedBandBlock(void *band, void *reader, void *workBuffer) {
+    u32 *in;
+    u32 value, bitCount, countBits, node, bit, mask;
     s32 count;
     u32 width;
-    u8 *out, *lookup, *table;
-    if (*(u32 *)arg0 != *(u32 *)((u8 *)arg0 + 4)) return;
-    remain = *(u32 *)((u8 *)arg1 + 8);
-    index = *(u32 *)((u8 *)arg0 + 0x28);
-    src = *(u32 **)((u8 *)arg1 + 4);
-    value = *(u32 *)arg1;
-    if (remain < index) {
-        u32 next = *src++;
-        count = (value | (next << remain)) & (0xffffffffU >> (32 - index));
-        value = next >> (index - remain);
-        remain = remain + 32 - index;
+    u8 *out, *lookup, *symbol;
+    if (*(u32 *)band != *(u32 *)((u8 *)band + 4)) return;
+    bitCount = *(u32 *)((u8 *)reader + 8);
+    countBits = *(u32 *)((u8 *)band + 0x28);
+    in = *(u32 **)((u8 *)reader + 4);
+    value = *(u32 *)reader;
+    if (bitCount < countBits) {
+        u32 next = *in++;
+        count = (value | (next << bitCount)) & (0xffffffffU >> (32 - countBits));
+        value = next >> (countBits - bitCount);
+        bitCount = bitCount + 32 - countBits;
     } else {
-        count = value & (0xffffffffU >> (32 - index));
-        value >>= index;
-        remain -= index;
+        count = value & (0xffffffffU >> (32 - countBits));
+        value >>= countBits;
+        bitCount -= countBits;
     }
     if (count != 0) {
-        out = *(u8 **)((u8 *)arg0 + 0x2c);
-        width = *(u32 *)((u8 *)arg0 + 0x20);
-        table = (u8 *)arg0 + 0x10;
-        lookup = *(u8 **)((u8 *)arg0 + 0x24);
-        *(u8 **)arg0 = out;
-        *(u8 **)((u8 *)arg0 + 4) = out + count;
-        node = *(u32 *)((u8 *)arg2 + 0x180);
-        if (remain == 0) { bit = *src++; value = bit >> 1; remain = 31; }
-        else { bit = value; value >>= 1; remain--; }
+        out = *(u8 **)((u8 *)band + 0x2c);
+        width = *(u32 *)((u8 *)band + 0x20);
+        symbol = (u8 *)band + 0x10;
+        lookup = *(u8 **)((u8 *)band + 0x24);
+        *(u8 **)band = out;
+        *(u8 **)((u8 *)band + 4) = out + count;
+        node = *(u32 *)((u8 *)workBuffer + 0x180);
+        if (bitCount == 0) { bit = *in++; value = bit >> 1; bitCount = 31; }
+        else { bit = value; value >>= 1; bitCount--; }
         if (bit & 1) count = -20 - count;
         mask = 0xffffffffU >> (32 - width);
         do {
-            u32 n = *(u32 *)((u8 *)arg2 + node * 4 + 0x100);
+            u32 n = *(u32 *)((u8 *)workBuffer + node * 4 + 0x100);
             u32 tmp;
             count--;
-            if (remain >= n) {
-                u32 entry = (*(u8 **)((u8 *)arg2 + node * 4 + 0x140))[value & (0xffffffffU >> (32 - n))];
-                node = *((u8 *)arg2 + node * 16 + (entry & 15));
+            if (bitCount >= n) {
+                u32 entry = (*(u8 **)((u8 *)workBuffer + node * 4 + 0x140))[value & (0xffffffffU >> (32 - n))];
+                node = *((u8 *)workBuffer + node * 16 + (entry & 15));
                 entry >>= 4;
-                value >>= entry; remain -= entry;
+                value >>= entry; bitCount -= entry;
             } else {
-                u32 next = *src;
-                u32 bits = value | (next << remain);
-                u32 entry = (*(u8 **)((u8 *)arg2 + node * 4 + 0x140))[bits & (0xffffffffU >> (32 - n))];
-                node = *((u8 *)arg2 + node * 16 + (entry & 15));
+                u32 next = *in;
+                u32 bits = value | (next << bitCount);
+                u32 entry = (*(u8 **)((u8 *)workBuffer + node * 4 + 0x140))[bits & (0xffffffffU >> (32 - n))];
+                node = *((u8 *)workBuffer + node * 16 + (entry & 15));
                 entry >>= 4;
-                if (remain >= entry) { value >>= entry; remain -= entry; }
-                else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
+                if (bitCount >= entry) { value >>= entry; bitCount -= entry; }
+                else { value = next >> (entry - bitCount); in++; bitCount = bitCount + 32 - entry; }
             }
             {
                 u32 next, entry;
-                if (remain >= width) {
+                if (bitCount >= width) {
                     entry = lookup[value & mask];
-                    tmp = table[entry & 15];
+                    tmp = symbol[entry & 15];
                     entry >>= 4;
-                    value >>= entry; remain -= entry;
+                    value >>= entry; bitCount -= entry;
                 } else {
-                    next = *src;
-                    entry = lookup[(value | (next << remain)) & mask];
-                    tmp = table[entry & 15];
+                    next = *in;
+                    entry = lookup[(value | (next << bitCount)) & mask];
+                    tmp = symbol[entry & 15];
                     entry >>= 4;
-                    if (remain >= entry) { value >>= entry; remain -= entry; }
-                    else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
+                    if (bitCount >= entry) { value >>= entry; bitCount -= entry; }
+                    else { value = next >> (entry - bitCount); in++; bitCount = bitCount + 32 - entry; }
                 }
             }
             *out++ = tmp | (node << 4);
         } while (count > 0);
-        if (count < -22) memset(*(u8 **)((u8 *)arg0 + 0x2c), **(u8 **)((u8 *)arg0 + 0x2c), -(count + 21));
-        *(u32 *)((u8 *)arg2 + 0x180) = node;
+        if (count < -22) memset(*(u8 **)((u8 *)band + 0x2c), **(u8 **)((u8 *)band + 0x2c), -(count + 21));
+        *(u32 *)((u8 *)workBuffer + 0x180) = node;
     } else {
-        out = *(u8 **)((u8 *)arg0 + 0x2c);
-        *(u8 **)((u8 *)arg0 + 4) = out; *(u8 **)arg0 = out + 4;
+        out = *(u8 **)((u8 *)band + 0x2c);
+        *(u8 **)((u8 *)band + 4) = out; *(u8 **)band = out + 4;
     }
-    *(u32 **)((u8 *)arg1 + 4) = src;
-    *(u32 *)arg1 = value; *(u32 *)((u8 *)arg1 + 8) = remain;
+    *(u32 **)((u8 *)reader + 4) = in;
+    *(u32 *)reader = value; *(u32 *)((u8 *)reader + 8) = bitCount;
 }
 #pragma pop
 /* Decode one block of a band whose samples come from a Huffman lookup table,
