@@ -105,17 +105,14 @@ extern "C" f32 fn_8019DF88(void*, f32*, void*, f32*, f32*, f32, f32);
 #pragma always_inline on
 static inline void Fn8019DF88MultVec(const f32 *m, const f32 *src, f32 *dst) {
     if (dst == src) {
-        f32 p0 = src[1] * m[3], p1 = src[1] * m[4], p5 = src[1] * m[5];
-        f32 p2 = src[0] * m[0], p3 = src[0] * m[1], p4 = src[0] * m[2];
-        f32 p6 = src[2] * m[6], p7 = src[2] * m[7], p8 = src[2] * m[8];
-        f32 x = p6 + (p2 + p0), y = p7 + (p3 + p1), z = p8 + (p4 + p5);
+        f32 x = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
+        f32 y = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
+        f32 z = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
         dst[0] = x; dst[1] = y; dst[2] = z;
     } else {
-        f32 q0 = src[1] * m[3], q1 = src[1] * m[4], q5 = src[1] * m[5];
-        f32 q2 = src[0] * m[0], q3 = src[0] * m[1], q4 = src[0] * m[2];
-        f32 q6 = src[2] * m[6], q7 = src[2] * m[7], q8 = src[2] * m[8];
-        f32 x0 = q6 + (q2 + q0), y0 = q7 + (q3 + q1), z0 = q8 + (q4 + q5);
-        dst[0] = x0; dst[1] = y0; dst[2] = z0;
+        dst[0] = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
+        dst[1] = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
+        dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
     }
 }
 #pragma always_inline reset
@@ -1273,7 +1270,7 @@ static inline f32 fn_8019AC44_max(f32 a, f32 b) {
 
 extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
     Vec work[64]; s32 count, sp8; Vec p70,p64,delta,p4c,p40,p34,p28,p1c,p10;
-    f32 dot,mag,limit,scale,varf1,f31,dx,dy,dz,tx,ty,tz,ux,uy,uz,vx,vy,vz,px,py,pz; void* body=*(void**)((u8*)arg0+4);
+    f32 dot,mag,limit,scale,varf1,f31,dx,dy,dz,tx,ty,tz,ux,uy,uz,vx,vy,vz,pz,py,px; void* body=*(void**)((u8*)arg0+4);
     if (trackMesh!=0) { count=0x40; fn_801CF080((s32)trackMesh,arg1,work,&count,0,farg0); Vec *wp = work; for(s32 i=0;i<count;wp++,++i) fn_8019A820(arg0,arg1,(s32)wp,0x6e,0,farg0); }
     if (probeContactTwice((u8*)body+0x6c,arg1,&p70,(s32)&p64,(s32)&sp8,farg0)!=0) {
         dx=((Vec*)arg1)->x-p70.x; dy=((Vec*)arg1)->y-p70.y; dz=((Vec*)arg1)->z-p70.z; delta.x=dx; delta.y=dy; delta.z=dz;
@@ -1311,8 +1308,9 @@ extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
             varf1=lbl_805622D4; varf1 = (varf1 > f31) ? varf1 : f31;
             typedef void(*Call2)(void*,s32,Vec*,Vec*,s32,s32,s32,f32);
             Call2 c=(Call2)(*(u32*)(*(u32*)arg0+0x20));c(arg0,0,&p10,&p70,sp8,0,0,varf1);
-        } else fn_801B34DC(arg0,0,&p70,&p10,&p64,sp8);
-    } else {((Vec*)arg2)->x=s_floatZero;((Vec*)arg2)->y=s_floatZero;((Vec*)arg2)->z=s_floatZero;}
+            fn_801B34DC(arg0,0,&p70,&p10,&p64,sp8);
+        }
+    } else {f32 s=s_floatZero;((Vec*)arg2)->x=s;((Vec*)arg2)->y=s;((Vec*)arg2)->z=s;}
 }
 #pragma pop
 
@@ -2200,9 +2198,9 @@ extern "C" s32 fn_8019DAB0(void *arg0, void *arg1)
     return 1;
   }
   {
-    void *shape = *((void **)(((u8 *)arg0) + 0xC));
     f32 radius = *((f32 *)(((u8 *)arg0) + 0x28));
     f32 width = *((f32 *)(((u8 *)arg0) + 0x24));
+    void *shape = *((void **)(((u8 *)arg0) + 0xC));
     Vec plus;
     Vec minus;
     Vec axis = *((Vec *)(((u8 *)shape) + 0x18));
@@ -2225,6 +2223,8 @@ extern "C" s32 fn_8019DAB0(void *arg0, void *arg1)
 }
 #pragma pop
 extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
+char *__repair_addr;
+
     struct Interface {
         virtual ~Interface() {}
         virtual void m0() = 0;
@@ -2244,7 +2244,9 @@ extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
     Vec delta;
     void *shape1 = *(void **)((u8 *)arg1 + 0xC);
     void *shape0 = *(void **)((u8 *)arg0 + 0xC);
-    delta.x = *(f32 *)((u8 *)shape0 + 0x24) - *(f32 *)((u8 *)shape1 + 0x24);
+__repair_addr = (char *)((u8 *)shape0 + 0x24);
+
+    delta.x = *(f32 *)(__repair_addr) - *(f32 *)((u8 *)shape1 + 0x24);
     delta.y = *(f32 *)((u8 *)shape0 + 0x28) - *(f32 *)((u8 *)shape1 + 0x28);
     delta.z = *(f32 *)((u8 *)shape0 + 0x2C) - *(f32 *)((u8 *)shape1 + 0x2C);
     f32 radius1 = ((Interface *)arg1)->getRadius();
@@ -2264,11 +2266,10 @@ extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
         Vec minus;
         Vec axis = *((Vec *)(((u8 *)shape) + 0x18));
         Vec center = *((Vec *)(((u8 *)shape) + 0x24));
-        f32 negRadius;
+        f32 negRadius = -radius2;
         plus.x = center.x + (axis.x * radius2);
         plus.y = center.y + (axis.y * radius2);
         plus.z = center.z + (axis.z * radius2);
-        negRadius = -radius2;
         minus.x = center.x + (axis.x * negRadius);
         minus.y = center.y + (axis.y * negRadius);
         minus.z = center.z + (axis.z * negRadius);
@@ -2627,11 +2628,11 @@ dispatch:
     return fn_8019E500(arg0, arg1);
 main:
     Fn8019E874Xf b = *((Fn8019E874Obj*)arg1)->GetXf();
-    Fn8019E874Xf a = *(Fn8019E874Xf*)((u8*)*(void**)((u8*)arg0 + 0xC));
+    Fn8019E874Xf a = **(Fn8019E874Xf**)((u8*)arg0 + 0xC);
     f32 dx = a.pos.x - b.pos.x;
     f32 dy = a.pos.y - b.pos.y;
-    f32 dz = a.pos.z - b.pos.z;
     p.x = a.pos.x;
+    f32 dz = a.pos.z - b.pos.z;
     p.y = a.pos.y;
     p.z = a.pos.z;
     d.x = dx;
@@ -2712,19 +2713,29 @@ extern void fn_8019A820(void*, s32, s32, s32, f32);
 
 #pragma scheduling on
 extern "C" void fn_8019EBE0(void *self, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    s32 obj = *(s32 *)((u8 *)self + 4);
-    s32 v1 = (s32)self;
-    s32 v2 = a;
-    s32 v3 = b;
-    s32 v4 = c;
-    s32 v5 = d;
-    s32 v6 = e;
-    s32 v7 = f;
+    s32 obj;
+    
+    s32 v3;
+    s32 v4;
+    s32 v5;
+    s32 v6;
+    s32 v7;
+    s32 temp;
+    obj = *(s32 *)((u8 *)self + 4);
+    temp = a;
+    v3 = b;
+    v4 = c;
+    v5 = d;
+    v6 = e;
+    v7 = f;
     if (obj != 0) {
-        applyExternalImpulse(obj, v1, v2, v3, v4, v5, v6);
+        s32 v1;
+        do { v1 = (s32)self; } while (0);
+        applyExternalImpulse(obj, v1, temp, v3, v4, v5, v6);
         obj = 0;
     } else {
-        obj = *(s32 *)((u8 *)self + 8);
+        temp = *(s32 *)((u8 *)self + 8);
+        obj = temp;
     }
     if (obj != 0) hitSoeventTrigger(obj, v4, v7, v3);
 }
@@ -2969,9 +2980,9 @@ extern "C" void fn_8019F1D4(void* arg0, void* arg1, void* arg2) {
     f32 scaleA;
     f32 width;
     width = *(f32*)((u8*)arg0 + 0x24);
-    scaleA = width * lbl_805622DC;
-    left = *(f32*)((u8*)arg0 + 0x34);
     mid = *(f32*)((u8*)arg0 + 0x38);
+    left = *(f32*)((u8*)arg0 + 0x34);
+    scaleA = width * lbl_805622DC;
     right = *(f32*)((u8*)arg0 + 0x3C);
     x0 = left + scaleA;
     x1 = mid + scaleA;
@@ -3123,13 +3134,14 @@ extern "C" void fn_8019F414(void *arg0) {
 extern "C" void *fn_8019F564(void *arg0, s32 arg1, const void *arg2, s32 arg3, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f)
 {
   extern char lbl_80333A58[];
-  f32 m;
-  if (e > f)
-    m = e;
-  else
-    m = f;
-  m = (d > m) ? d : m;
-  *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
+  f32 m = (e > f) ? e : f;
+  s32 *temp;
+  if (d > m)
+  {
+    m = d;
+  }
+  temp = (s32 *) (((u8 *) arg0) + 0xC);
+  *temp = arg1;
   *((s32 *) (((u8 *) arg0) + 4)) = arg3;
   *((s32 *) (((u8 *) arg0) + 0x18)) = 0x53504852;
   *((s32 *) (((u8 *) arg0) + 8)) = 0;
@@ -3521,11 +3533,11 @@ extern "C" void fn_801A01E0(void* arg0, void* arg1, void* arg2) {
     first[0] = x0;
     inputA[1] = value;
     first[2] = z0;
-    first[1] = y0;
     inputB[2] = y;
-    inputB[1] = x;
-    inputB[0] = value;
     inputB[3] = z;
+    inputB[0] = value;
+    inputB[1] = x;
+    first[1] = y0;
     second[0] = x1;
     second[1] = y1;
     second[2] = z1;
@@ -3564,9 +3576,7 @@ extern "C" void fn_801A0258(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 fa
         object->field44 = zero; object->field48 = zero;
         object->field4C = 0; object->field50 = zero;
         object->field28 = x; object->field2C = y; object->field30 = z;
-        if (type != 0) {
-            addOffsetVector((void *)type, (Vec *)&object->field28);
-        }
+        if (type) addOffsetVector((void *)type, (Vec *)((u8 *)object + 0x28));
     }
     addCollisionGroupChild(arg0, object);
 }
@@ -6388,8 +6398,6 @@ extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* ar
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
-char *__repair_addr;
-
     u8* p = (u8*)arg0;
     u8* q = p + 4;
     s32 magic;
@@ -6404,9 +6412,7 @@ char *__repair_addr;
             q += 0x18;
         }
     }
-__repair_addr = (char *)(p + 0x48);
-
-    *(s32*)(__repair_addr) = 0;
+    *(s32*)(p + 0x48) = 0;
     magic = *(s32*)((u8*)arg2 + 0x18);
     if (arg1) Swap4((u8*)&magic);
     switch (magic) {
