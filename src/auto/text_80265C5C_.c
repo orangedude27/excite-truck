@@ -1,29 +1,36 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-unsigned int lbl_80498F58[5] = {0};
-static unsigned int sDtorLink_80498F6C[3] = {0};
-static unsigned int sGlobalObj_80498F78[3 + 50] = {0};
-extern unsigned int lbl_8055F438;
-extern unsigned int lbl_8055F440;
+struct InlineBufferObject_80265C5C {
+    unsigned char *data;
+    int length;
+    int capacity;
+    unsigned char inlineBuffer[200];
+};
+
+int lbl_80498F58[5] = {0};
+static int sDtorLink_80498F6C[3] = {0};
+static struct InlineBufferObject_80265C5C sGlobalObj_80498F78 = {0};
+extern int lbl_8055F438;
+extern int lbl_8055F440;
 extern void fn_8000D838(void *);
 extern void *cleanupGlobalObject(void *, int);
-extern void __register_global_object(void *, void *(*)(void *, int), void *);
+extern void __register_global_object(void *, void *, void *);
 
+#pragma push
+#pragma scheduling 603
+#pragma opt_propagation off
 void fn_80265C5C(void) {
-    unsigned char *const base = (unsigned char *)lbl_80498F58;
-    unsigned char *object;
-
     fn_8000D838(&lbl_8055F438);
-    *(unsigned int *)(base + 0x0) = 0;
-    *(unsigned int *)(base + 0x4) = 0x7B;
-    *(unsigned int *)(base + 0x8) = 0;
-    *(unsigned int *)(base + 0xC) = 0;
-    *(unsigned int *)(base + 0x10) = 0;
+    lbl_80498F58[0] = 0;
+    lbl_80498F58[2] = 0;
     lbl_8055F440 = 0x7F000000;
-    object = base + 0x20;
-    *(unsigned int *)(object + 0x0) = (unsigned int)(object + 0xC);
-    *(unsigned int *)(object + 0x4) = 0;
-    *(unsigned int *)(object + 0x8) = 0x32;
-    __register_global_object(object, cleanupGlobalObject, base + 0x14);
+    lbl_80498F58[1] = 0x7B;
+    lbl_80498F58[3] = 0;
+    lbl_80498F58[4] = 0;
+    sGlobalObj_80498F78.data = sGlobalObj_80498F78.inlineBuffer;
+    sGlobalObj_80498F78.capacity = 0x32;
+    sGlobalObj_80498F78.length = 0;
+    __register_global_object(&sGlobalObj_80498F78, cleanupGlobalObject, sDtorLink_80498F6C);
 }
+#pragma pop
