@@ -8,7 +8,7 @@ extern u8 sDefaultPadConfigTemplate[0x20];
 void updatePadState(void *state, s32 controllerIndex, void *config);
 s32 RjoyIsPadConnected(s32);
 
-void *copyPadStateRecord(void *arg0, int arg1);
+void *copyPadStateRecord(void *dst, int padIndex);
 extern u8 gPadFieldOffsets[];
 extern u8 sJoyUpdateLabel[];
 extern u8 sAnalogInputEnabled;
