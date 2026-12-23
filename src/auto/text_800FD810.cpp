@@ -416,8 +416,6 @@ extern "C" const char lbl_803246D4[];
 
 #pragma pop
 
-extern "C" f32 lbl_8056107C;
-
 extern "C" void *seqPlayerNoteOn(void *, s32, void *);
 extern "C" void setChannelNote(void *, s32, s32, f32);
 extern "C" void SetAttack__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
