@@ -292,7 +292,7 @@ void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorCha
     gxdt->lastWriteWasXF = FALSE;
 }
 
-/* Programs the alpha test: the two compare functions, their reference values and the combine op, all in one RAS register. */ /* Sets the two alpha-compare tests, their references and the AND/OR combination. */
+/* Sets the two alpha-compare tests, their reference values and the AND/OR combination in one RAS register. */
 void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1) {
     u32 reg = 0xF3000000;
 
