@@ -474,6 +474,7 @@ u32 GXGetFifoCount(const GXFifoObj* fifo)
     return (u32)realFifo->count;
 }
 
+// True when a FIFO's write pointer has wrapped past its end.
 GXBool GXGetFifoWrap(const GXFifoObj* fifo)
 {
     __GXFifoObj* realFifo = (__GXFifoObj*)fifo;
