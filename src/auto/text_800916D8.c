@@ -390,12 +390,6 @@ static inline u8 *btm_bda_to_acl_inl(u8 *bda) {
     }
     return 0;
 }
-extern uusb_cb_t gUusbControlBlock;
-#define gUusbControl gUusbControlBlock
-extern char hcisuLogReadIntrDataCBStr[];
-extern char gUusbFiberStack[];
-__declspec(section ".sdata") extern char sHexByteSpace[];
-__declspec(section ".sdata") extern char sNewlineStr[];
 extern void a2dpSendMediaTaskMsg(void *);
 extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
 extern BOOL l2cap_link_chk_pkt_end(void);
