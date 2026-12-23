@@ -55,7 +55,7 @@ void fn_80177814(int * __restrict arg0)
 {
   arg0[0] = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
   lbl_8055E464 += 0x9947;
-  *(arg0 + 1) = (KERNEL_GetTimeMs() + lbl_8055E464) % 30000;
+  arg0[1] = (lbl_8055E464 + KERNEL_GetTimeMs()) % 30000;
   lbl_8055E464 += 0x2F1CD;
 }
 #pragma pop
@@ -404,7 +404,7 @@ void fn_80177F40(void)
     float *src;
     int i;
     int __repair_phase_i;
-    float scale = lbl_80561B50;
+    float scale = 59.94f;
     dst = (float *) (base + 0x170);
     src = (float *) (base + 0x44);
     for (i = 0; i < 0x4B; i++)
@@ -418,7 +418,7 @@ void fn_80177F40(void)
     cur = lbl_8055A300;
     if ((cur >= 0) && (cur < 0x4B))
     {
-      float s = (float) sin(lbl_80561B54 * (lbl_80561B58 * sCurrentGameTime));
+      float s = (float) sin((sCurrentGameTime * lbl_80561B58) * lbl_80561B54);
       setMorphAudioWeight(cur, lbl_80561B5C + (lbl_80561B5C * s));
     }
     DispatchAlarmEvents();
@@ -1093,7 +1093,7 @@ extern void initDamageCarInfoTable(void);
 extern void enterReplayMode(void);
 extern void initAllManagers(void);
 extern void loadSoeventValueFiles(void);
-extern void fn_801D4734(void);
+extern void initActionSequenceEffect(void);
 extern void raceStartResolveAseLinks(void);
 extern void initTerrainMorphData(void);
 extern void pathmanCreate(void);
@@ -1184,7 +1184,7 @@ void fn_80178DD4(int arg0)
   loadSoeventValueFiles();
   __AXDSPInitCallback_801D32D0();
   initTerrainMorphData();
-  fn_801D4734();
+  initActionSequenceEffect();
   activateStatManager();
   fn_801DEC18();
   PumpSystemTasks();
@@ -1462,7 +1462,7 @@ extern "C" void fn_80179320(void)
   };
   extern float animLerpFraction;
   float initial = 1.0f;
-  int offset;
+  register int offset;
   register char *base = (char *) sRacerObjectTable;
   register int i_1;
   register int i_2;
@@ -1531,15 +1531,11 @@ extern "C" void fn_80179320(void)
     i_3 += 8;
   }
   while (offset < 4);
-  base[0x32F0] = 0;
   bytes = base + 0x32F0;
-  (base + 0x32F0)[0x108] = 0;
-  (base + 0x32F0)[0x210] = 0;
-  (base + 0x32F0)[0x318] = 0;
-  (base + 0x32F0)[0x420] = 0;
-  (base + 0x32F0)[0x528] = 0;
-  (base + 0x32F0)[0x630] = 0;
-  bytes[0x738] = 0;
+  for (offset = 0; offset < 8; offset++)
+  {
+    bytes[offset * 0x108] = 0;
+  }
   mpClientEmptySessionResetStub(base + 0x32F0);
   resetDamageCarInfoTable();
   if (gameLoopWantsRestart() == 0)

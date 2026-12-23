@@ -150,7 +150,7 @@ extern void *lookupActionSequence();
 #pragma scheduling invalid_target
 #pragma cplusplus on
 #pragma opt_strength_reduction off
-extern "C" void fn_801D4734(void) {
+extern "C" void initActionSequenceEffect(void) {
 #pragma push
 #pragma pool_data on
 #pragma pool_strings off
@@ -1347,19 +1347,19 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
                 entry = (int *)(*(int *)((char *)out + 0x10) + n * 8);
                 entry[0] = ((Dummy *)object)->get(name);
                 boundedSprintf(name, 0x14, base + 0x190, i);
-                f = ((Dummy *)object)->value(name, f32Zero);
+                f = ((Dummy *)object)->value(name, 0.0f);
                 ((float *)entry)[1] = f * f;
             }
         }
         {
-            *(float *)((char *)out + 0x60) = ((Dummy *)object)->value(&lbl_8055AC90, f32Zero);
+            *(float *)((char *)out + 0x60) = ((Dummy *)object)->value(&lbl_8055AC90, 0.0f);
             *(float *)((char *)out + 0x64) = ((Dummy *)object)->value(&lbl_8055AC98, *(float *)((char *)out + 0x60));
         }
         {
             Vec3 v;
-            v.x = f32Zero;
-            v.y = f32Zero;
-            v.z = f32Zero;
+            v.x = 0.0f;
+            v.y = 0.0f;
+            v.z = 0.0f;
             const Vec3 &r = ((Dummy *)object)->vector2(&lbl_8055ACA0, v);
             *(float *)((char *)out + 0x3C) = r.x;
             *(float *)((char *)out + 0x40) = r.y;
@@ -1373,15 +1373,15 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
         }
         {
             Vec3 v;
-            v.y = f32Zero;
-            v.x = f32Zero;
-            v.z = f32Zero;
+            v.y = 0.0f;
+            v.x = 0.0f;
+            v.z = 0.0f;
             const Vec3 &r = ((Dummy *)object)->vector2(base + 0x1A0, v);
             *(float *)((char *)out + 0x54) = r.x;
             *(float *)((char *)out + 0x58) = r.y;
             *(float *)((char *)out + 0x5C) = r.z;
         }
-        *(int *)((char *)out + 0x68) = (int)(lbl_80562B0C * ((Dummy *)object)->value(base + 0x1AC, lbl_80562AEC));
+        *(int *)((char *)out + 0x68) = (int)(59.94f * ((Dummy *)object)->value(base + 0x1AC, -1.0f));
         if (out != 0) {
             addToSecondDispatchList((s32)((char *)out + 4));
             *(int *)((char *)out + 0x8) = 1;
@@ -2403,8 +2403,8 @@ copy_done:
     *(float *)((char *)arg0 + 0x28) = obj->value(&sDelayKey, 0.0f);
     second = -1.0f;
     *(float *)((char *)arg0 + 0x30) = obj->value(&sLengthKey, second);
-    *(int *)((char *)arg0 + 4) = 1;
     *(float *)((char *)arg0 + 0x2C) = 0.0f;
+    *(int *)((char *)arg0 + 4) = 1;
     *((char *)arg0 + 0x34) = 0;
     *(int *)((char *)arg0 + 0x38) = createSoundObject(lbl_803388C8, 1);
     return 1;
