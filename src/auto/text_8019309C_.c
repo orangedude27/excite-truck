@@ -1124,8 +1124,8 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   register float one = 1.0f;
   register float out = 0.0f;
   float lim[2];
-  float t;
   float current;
+  float t;
   float value;
   float adjust;
   float scale;
@@ -1152,10 +1152,10 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
   factor = (factor > gLevelMin) ? (factor) : (gLevelMin);
   f[0x220 / 4] = current + (factor * (high - current));
   weight = sampleAutomationEntry(*((int *) (((char *) arg0) + 0x290)), &sample);
-  v2e4 = f[0x2E4 / 4];
   c184 = 5.0f;
-  v2cc = f[0x2CC / 4];
+  v2e4 = f[0x2E4 / 4];
   c1C0 = 1.5f;
+  v2cc = f[0x2CC / 4];
   f[0x220 / 4] = f[0x220 / 4] + (weight * (sample - f[0x220 / 4]));
   c184A488 = c184 * lbl_8055A488;
   c1C0A488 = c1C0 * lbl_8055A488;
@@ -1829,9 +1829,8 @@ extern char lbl_803332D8[];
 extern float lbl_805621A0;
 extern void Abend_Panic(const char *, ...);
 void fn_801958D8(void *arg0) {
-    void *tmp;
     int state;
-    float f;
+    void *tmp;
 
     tmp = *((void **)((char *)arg0 + 0x288));
     state = *((int *)((char *)tmp + 0x24));
@@ -1846,8 +1845,7 @@ void fn_801958D8(void *arg0) {
             *((float *)((char *)arg0 + 0x1E8)) = -1000.0f;
             break;
         case 3:
-            f = *((float *)((char *)arg0 + 0x26C));
-            *((float *)((char *)arg0 + 0x1DC)) = f;
+            *((float *)((char *)arg0 + 0x1DC)) = *((float *)((char *)arg0 + 0x26C));
             *((float *)((char *)arg0 + 0x2C0)) =
                 (*((float *)((char *)arg0 + 0x278)) > 0.0f) ? 1.0f : -1.0f;
             break;
@@ -3616,7 +3614,7 @@ void fn_80197BD0(AIDriver *o, AIDriverControlOut *out)
 #pragma cplusplus reset
 extern float lbl_80562184, lbl_80562290, lbl_80562294;
 extern float lbl_8055A48C;
-extern void fn_8019813C(void *, void *, float, float);
+extern void setAiCarSteerTarget(void *, void *, float, float);
 #pragma scheduling on
 int fn_80197FE4(void *arg0, void *arg1)
 {
@@ -3690,7 +3688,7 @@ int fn_80197FE4(void *arg0, void *arg1)
     }
     if ((allowed && in_range) && angle_ok)
     {
-      fn_8019813C(arg0, arg1, *((float *) (((char *) arg1) + 8)), projected_x);
+      setAiCarSteerTarget(arg0, arg1, *((float *) (((char *) arg1) + 8)), projected_x);
       result = 1;
     }
   }
@@ -3698,7 +3696,7 @@ int fn_80197FE4(void *arg0, void *arg1)
 }
 #pragma push
 #pragma scheduling gekko
-void fn_8019813C(void * __restrict arg0, void * __restrict arg1, float arg2, float arg3) {
+void setAiCarSteerTarget(void * __restrict arg0, void * __restrict arg1, float arg2, float arg3) {
     int should_update = 1;
     float event_time;
     float result;
