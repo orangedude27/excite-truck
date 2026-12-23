@@ -79,6 +79,7 @@ void GXAdjustForOverscan(GXRenderModeObj* rIn, GXRenderModeObj* rOut, u16 horiz,
     rOut->viYOrigin = rIn->viYOrigin + vert;
 }
 
+/* Sets the display-copy source rectangle (pixel coords, size stored as width/height minus one) in the CP registers. */
 void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht)
 {
     __GXData->cpDispSrc = 0;
