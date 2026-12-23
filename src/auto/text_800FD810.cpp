@@ -1217,7 +1217,6 @@ extern "C" void DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv(void* start,
 
 #pragma push
 #pragma scheduling off
-extern "C" void __ct__Q36nw4hbm3snd11SoundPlayerFv(void* self);
 
 #pragma pop
 
