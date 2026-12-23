@@ -166,7 +166,8 @@ void GXSetDispCopyDst(u16 wd, u16 ht)
     SET_REG_FIELD(__GXData->cpTex, 3, 4, peTexFmt);
 }
 
-/* Set the display-copy frame/field selection (cpDisp bits 12-13) and clear the texture-copy's bits 12-13. */ void GXSetDispCopyFrame2Field(GXCopyMode mode)
+/* Set the display-copy frame/field selection (cpDisp bits 12-13) and clear the texture-copy's bits 12-13. */ /* Selects which field of frame 2 the display copy reads; the texture copy's field bits are cleared. */
+void GXSetDispCopyFrame2Field(GXCopyMode mode)
 {
     SET_REG_FIELD(__GXData->cpDisp, 2, 12, mode);
     SET_REG_FIELD(__GXData->cpTex, 2, 12, 0);
