@@ -7,14 +7,9 @@ extern unsigned int lbl_8055D7F8;
 extern unsigned char *lbl_8055D7FC;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
-                                     
+
 extern double cos(double);
 extern double mslSqrt(float);
-extern float lbl_80560AEC;
-extern float lbl_80560AF0;
-extern float lbl_80560AF4;
-extern float lbl_80560AF8;
-extern float lbl_80560AFC;
 /* Set an SPU voice's type word (+0x14A) and raise the parameter-block update flag (sync bit 0x8), with interrupts masked. */
 void spuSetVoiceType(void *voice, short type) {
     int irqState;
