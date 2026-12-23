@@ -51,6 +51,8 @@ void fn_802D992C(void)
     case 10:
 
     case 11:
+
+    default:
       if (OSGetResetButtonState())
     {
       lbl_8055FE40 = 1;
@@ -63,15 +65,11 @@ void fn_802D992C(void)
     }
       break;
 
-    default:
-      break;
-
   }
 
-  if ((count != 0)) {
-      if ((gDvdDriveState != 2)) {
-        gDvdDriveState = 1;
-      }
+  if ((count != 0) && (gDvdDriveState != 2))
+  {
+    gDvdDriveState = 1;
   }
   if (gDvdDriveState != lbl_8055FE44)
   {
