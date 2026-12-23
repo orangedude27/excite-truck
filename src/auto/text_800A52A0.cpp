@@ -136,7 +136,7 @@ extern "C" s32 fn_800A9DC0(void *object, void *iterator, s32 arg2, s32 arg3, s32
  u8 *d0,*d1,*d2,*d3,*d4;
  if (((s32 (*)(u8 *,u8 *,s32,s32,u32,s32,s32 *))VFiPFDIR_CheckEntry)((u8 *)object,it+0x4c,arg2,flags,arg3,arg4,arg5)==1) {
   if ((flags&15)==15) {
-   if (VFiPFENT_LoadLFNEntryFieldsFromBuf(object,it+0x4c)) { ((u8 *)object)[0x20a]=0; *(u16 *)object=0; }
+   if (VFiPFENT_LoadLFNEntryFieldsFromBuf(object,it+0x4c)) { ((u8 *)object)[0x20a]=0; { u16 __repair_narrow = 0; *(u16 *)object = __repair_narrow; } }
   } else { ((u8 *)object)[0x20a]=0; *(u16 *)object=0; }
   return -1;
  }
@@ -172,7 +172,7 @@ extern "C" s32 fn_800A9DC0(void *object, void *iterator, s32 arg2, s32 arg3, s32
  *(u32 *)((u8 *)object+0x234)=((u32)hiSwap<<16)|loSwap;
  *(u32 *)((u8 *)object+0x238)=*(u32 *)(it+0x44);
  *(u16 *)((u8 *)object+0x23c)=*(u16 *)(it+0x48);
- if (attr && !*(u32 *)((u8 *)object+0x234)) *(u32 *)((u8 *)object+0x234)=1;
+ if (attr != 0 && !*(u32 *)((u8 *)object+0x234)) *(u32 *)((u8 *)object+0x234)=1;
  return 0;
 }
 #pragma pop
@@ -1770,30 +1770,24 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
 
 extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
     u16 value;
-    u32 shift;
-    u32 result;
-
     getDeviceGeometry(*(void **)((u8 *)arg0 + 4), &value);
-    if (arg2 == value) {
+    if (arg2 == value)
         return arg1 + M2C_FIELD(arg0, u32 *, 0xC);
-    }
-    shift = (value >> 9) & 0x7F;
-    result = M2C_FIELD(arg0, u32 *, 0xC);
-    if (shift == 2) {
+    u32 shift1 = (value >> 9) & 0x7F;
+    u32 result = M2C_FIELD(arg0, u32 *, 0xC);
+    if (shift1 == 2)
         result <<= 1;
-    } else if (shift == 4) {
+    else if (shift1 == 4)
         result <<= 2;
-    } else if (shift == 8) {
+    else if (shift1 == 8)
         result <<= 3;
-    }
-    shift = (arg2 >> 9) & 0x7F;
-    if (shift == 2) {
+    u32 shift2 = (arg2 >> 9) & 0x7F;
+    if (shift2 == 2)
         result >>= 1;
-    } else if (shift == 4) {
+    else if (shift2 == 4)
         result >>= 2;
-    } else if (shift == 8) {
+    else if (shift2 == 8)
         result >>= 3;
-    }
     return arg1 + result;
 }
 
@@ -3600,34 +3594,26 @@ extern "C" s32 getEntryInfo(void *arg0) {
         return result;
     }
     setPathLocalStr(local.path, object + 0x1C);
-    goto process;
-
-retry:
-    if (M2C_FIELD(arg0, u32 *, 0x10) >= 0xF423F) {
-        return 10;
-    }
-
-process:
-    *(s32 *)(local.parsed + 0x234) = M2C_FIELD(arg0, s32 *, 0xC);
-    VFiPFENT_InitIterator(local.input, local.temp,
-                (s32)M2C_FIELD(arg0, void **, 8),
-                (s32)(local.parsed + 0x234));
-    result = ((s32 (*)(void *, void *, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(
-        local.input, local.parsed, (s32)M2C_FIELD(arg0, u32 *, 0x10),
-        (s32)local.path, (s32)M2C_FIELD(arg0, u8 *, 0x1B), 0,
-        &local.valueC, (s32 *)&local.value8);
-    if (result != 0) {
-        return result;
-    }
-    M2C_FIELD(arg0, u32 *, 0x10) = local.value8 + 1;
-    if ((local.value8 - 0xF0000) == 0x423F) {
-        return 3;
-    }
-    {
-        u32 limit = 0xF423F;
-        if (local.value8 < limit) {
-            goto retry;
+    while (local.value8 < 0xF423F) {
+        if (M2C_FIELD(arg0, u32 *, 0x10) >= 0xF423F) {
+            return 10;
         }
+        *(s32 *)(local.parsed + 0x234) = M2C_FIELD(arg0, s32 *, 0xC);
+        VFiPFENT_InitIterator(local.input, local.temp,
+                    (s32)M2C_FIELD(arg0, void **, 8),
+                    (s32)(local.parsed + 0x234));
+        result = ((s32 (*)(void *, void *, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(
+            local.input, local.parsed, (s32)M2C_FIELD(arg0, u32 *, 0x10),
+            (s32)local.path, (s32)M2C_FIELD(arg0, u8 *, 0x1B), 0,
+            &local.valueC, (s32 *)&local.value8);
+        if (result != 0) {
+            return result;
+        }
+        M2C_FIELD(arg0, u32 *, 0x10) = local.value8 + 1;
+        if ((local.value8 - 0xF0000) == 0x423F) {
+            return 3;
+        }
+        break;
     }
 
     strCopyBytes((char *)(object + 0x22D), (char *)(local.parsed + 0x20E));
