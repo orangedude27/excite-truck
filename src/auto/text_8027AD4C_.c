@@ -856,7 +856,7 @@ long sumPlayerGroupResourceSizes(long, long, long, long);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_8027BCD0(void *arg0, long arg1) {
+extern "C" void collectEventPathObjectRecords(void *arg0, long arg1) {
     class Obj {
     public:
         virtual void m0();
@@ -1230,15 +1230,15 @@ extern "C" void registerEventPathFile(void *arg0, long arg1, void *arg2) {
     char *record;
     void *outerItem;
     void *innerItem;
-    int outerIndex;
     int innerIndex;
+    int outerIndex;
 
     outerList = getValueFile(arg2);
     if (outerList == 0)
         return;
 
     {
-        unsigned int outerCount = ctx->outerCount++;
+        int outerCount = ctx->outerCount++;
         ctx->outerArray[outerCount] = outerList;
     }
     outerIndex = 0;

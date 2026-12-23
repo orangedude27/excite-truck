@@ -184,7 +184,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
     extern void compareElementStringsIgnoreCase(const char **, const char **);
     extern void initValueTable(void *);
     extern void qsortWrapper(void *, int, int, void *);
-    extern void fn_8027BCD0(void *);
+    extern void collectEventPathObjectRecords(void *);
     extern s32 getEventDisplayName(s32);
     extern const char *getEventEnvironName(s32);
     extern int getEveRecordCount(void);
@@ -296,7 +296,7 @@ s32 fn_8024974C(s32 *arg0, s32 *arg1, s32 *arg2, int arg3) {
         *(s32 *)((char *)block + 4) = 0;
     }
     soundEntryTable = block;
-    fn_8027BCD0(block);
+    collectEventPathObjectRecords(block);
     lbl_8055F291 = 0;
     *arg0 = -1;
     *arg1 = 5;
@@ -749,7 +749,7 @@ extern int getEveRecord();
 extern int getEventContestEntry();
 extern void LoadIntOptionValue(s32, s32, s32 *);
 extern s32 setIntOption(s32, s32, s32);
-extern void fn_8027BCD0(void *);
+extern void collectEventPathObjectRecords(void *);
 extern u8 fn_8024B070(s32 *, s32 **);
 extern s32 lbl_8055BF10;
 extern s32 lbl_8055BF14;
@@ -769,7 +769,7 @@ static inline s32 find_eve_entry(s32 *entry, s32 count, s32 key) {
  * Returns 1 when a valid selection was found and stored, 0 otherwise. */
 s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
     extern void *getContestSlotEntry(s32);
-    /* Table of 0x18-byte records filled by fn_8027BCD0, keyed by object id at
+    /* Table of 0x18-byte records filled by collectEventPathObjectRecords, keyed by object id at
      * +0; `bytes` is its inline storage. */
     struct KeyTable {
         void *data;
@@ -795,7 +795,7 @@ s32 MEvent_SelectMultiplayer(s32 *cupIndex, s32 *eventIndex, s32 *mirrorMode) {
     *(volatile s32 *)&table.count = 0;
     *(volatile void **)&table.data = table.bytes;
     *(volatile s32 *)&table.size = 0x80;
-    fn_8027BCD0(&table);
+    collectEventPathObjectRecords(&table);
     key = -1;
 
     scanIndex = *cupIndex;
