@@ -41,7 +41,8 @@ void pollControllerSnapshots(void) {
 }
 #pragma push
 #pragma scheduling 603
-/* Fill the two 0x20-byte pad config tables (gPadConfig, sDefaultPadConfigTemplate) with their default entries; initPadSystem calls it once. */ void initPadConfigDefaults(void) {
+/* Fill the two 0x20-byte pad config tables (gPadConfig, sDefaultPadConfigTemplate) with their default entries; initPadSystem calls it once. */
+void initPadConfigDefaults(void) {
     u16 *temp;
     gPadConfig[0] = 1;
     gPadConfig[2] = 0;
