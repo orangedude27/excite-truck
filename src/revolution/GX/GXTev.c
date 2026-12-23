@@ -203,7 +203,7 @@ void GXSetTevColorS10(GXTevRegID id, GXColorS10 color) {
     gxdt->lastWriteWasXF = 0;
 }
 
-/* Uploads a constant color to TEV K-color register id (RA/BG pair with the type field set to 8-bit RGB). */ /* Writes a TEV key color's RA/RG registers (8-bit RGBA, key-enable set). */
+/* Uploads a constant color to TEV K-color register id (RA/BG pair with the type field set to 8-bit RGB). */
 void GXSetTevKColor(GXTevKColorID id, GXColor color) {
     u32 rgba;
     u32 regRA;
