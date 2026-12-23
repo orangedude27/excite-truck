@@ -434,7 +434,6 @@ extern "C" s32 isFieldNonzero(void *obj) __attribute__((noinline)) {
     return (negField | field) >> 31 & 1;
 }
 
-M2C_UNK GetGroupCount__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFv(s32);
 #pragma dont_inline on
 
 #pragma dont_inline off
