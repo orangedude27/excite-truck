@@ -6,8 +6,10 @@ extern int lbl_8055DF78;
 extern char lbl_8032A4B8[];
 extern void *gHeapRingPrimary[];
 extern void *gHeapRingSecondary[];
-#pragma scheduling 603
 void fn_80129290(void) {
+    void *v;
     fn_8000D838(&lbl_8055DF78);
-    gHeapRingSecondary[0] = gHeapRingPrimary[0] = lbl_8032A4B8;
+    v = lbl_8032A4B8;
+    gHeapRingSecondary[0] = v;
+    gHeapRingPrimary[0] = v;
 }
