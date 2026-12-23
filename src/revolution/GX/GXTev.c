@@ -86,7 +86,8 @@ void GXSetTevColorIn(GXTevStageID stage, GXTevColorArg a, GXTevColorArg b, GXTev
     gxdt->lastWriteWasXF = FALSE;
 }
 
-/* Selects the a/b/c/d alpha-combiner inputs of one TEV stage and re-sends its TEVA register. */ void GXSetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg a, GXTevAlphaArg b, GXTevAlphaArg c, GXTevAlphaArg d) {
+/* Selects the a/b/c/d alpha-combiner inputs of one TEV stage and re-sends its TEVA register. */ /* Sets the four alpha inputs (A-D) of one TEV stage's alpha combiner. */
+void GXSetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg a, GXTevAlphaArg b, GXTevAlphaArg c, GXTevAlphaArg d) {
     u32 tevReg;
 
     tevReg = gxdt->teva[stage];
