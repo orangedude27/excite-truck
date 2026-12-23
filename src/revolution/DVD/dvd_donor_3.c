@@ -1717,7 +1717,8 @@ void DVDPause(void) {
     OSRestoreInterrupts(enabled);
 }
 
-/* Sets the DVD auto-invalidation flag and returns its previous value. */ BOOL DVDSetAutoInvalidation(BOOL autoInval) {
+/* Sets the DVD auto-invalidation flag and returns its previous value. */
+BOOL DVDSetAutoInvalidation(BOOL autoInval) {
     BOOL prev = autoInvalidation;
     autoInvalidation = autoInval;
     return prev;
