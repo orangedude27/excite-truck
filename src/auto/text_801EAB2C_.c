@@ -33,10 +33,10 @@ extern void MRModel_SetInstanceTransform();
 extern int writePhysicsDebugChunk(int, int, int);
 extern float kIdentityMatrixOne;
 extern float kIdentityMatrixZero;
-extern short lbl_80562E28;
+extern short kField38MinusTwo;
 extern u8 lbl_80339E60[];
 #define kBaseVTable lbl_80339E60
-#define kField38Init lbl_80562E28 /* -2 */
+#define kField38Init kField38MinusTwo /* -2 */
 void initBaseObject(void * __restrict object) {
     /* Initialize a base sound object: install the base vtable, set the embedded
      * transform to the identity-like pattern [1,0,0,0]*3, and default +0x38 to -2. */
