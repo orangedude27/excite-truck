@@ -446,6 +446,9 @@ const char* SoundArchiveFileReader::GetString(u32 id) const {
     return static_cast<const char*>(GetPtrConst(mStringBase, mStringTable->offsetTable.items[id]));
 }
 
+/* Walks the string-tree for `label`: each interior node names a bit of the label
+   (byte `bit >> 3`, bit `7 - (bit & 7)`) that decides between leftIdx and rightIdx;
+   a leaf (flags & 1) holds the string id to compare against. */
 u32 SoundArchiveFileReader::ConvertLabelStringToId(const SoundArchiveFile::StringTree* pTree, const char* label) const {
     if (pTree == NULL) {
         return SoundArchive::INVALID_ID;
