@@ -128,7 +128,7 @@ void GXSetTevColorOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale 
     gxdt->lastWriteWasXF = FALSE;
 }
 
-/* Same as GXSetTevColorOp but for the alpha combiner of one TEV stage. */ /* Sets the alpha combiner's operation, bias, scale, clamp and output register for one TEV stage. */
+/* Sets the alpha combiner's operation, bias, scale, clamp and output register for one TEV stage (same encoding as GXSetTevColorOp). */
 void GXSetTevAlphaOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool doClamp,
                      GXTevRegID outReg) {
     u32 tevReg;
