@@ -1814,9 +1814,6 @@ extern "C" void constructStrmLoadCommand(void *arg0);
 
 
 extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete);
-
-
-#pragma push
 #pragma use_lmw_stmw off
 
 #pragma pop
