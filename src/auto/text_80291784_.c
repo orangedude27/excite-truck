@@ -124,16 +124,14 @@ extern "C" int populateFlareTable(void *arg0, void *arg1, void *arg2) {
     register float result3;
     best = 0.0f;
     *(int *)((char *)base + 0x120) = 0;
-    typedef struct { Entry entries[8]; int count; float f1, f2, f3; } Table;
-    Table *tbl = (Table *)base;
-    while (tbl->count < 8) {
+    while (*(int *)((char *)base + 0x120) < 8) {
         query_object = manager->getQuery();
         if (query_object == 0) break;
         result1 = randFloatInRange(0, lbl_80564488, lbl_8056448C);
         result2 = randFloatInRange(0, lbl_80564490, lbl_80564494);
         result3 = randFloatInRange(0, lbl_80564498, lbl_80564494);
         result2 = query_object->getFloat((char *)&lbl_8055C924, result2);
-        entry = &tbl->entries[tbl->count];
+        entry = (Entry *)((char *)base + *(int *)((char *)base + 0x120) * 0x24);
         entry->x = 0.0f; entry->y = 0.0f; entry->z = 0.0f;
         entry->id = RegisterTextureByName(query_object->getSetting((char *)&lbl_8055C930), 0);
         entry->unk10 = 0; entry->flags = 0;
@@ -141,7 +139,8 @@ extern "C" int populateFlareTable(void *arg0, void *arg1, void *arg2) {
         entry->value1 = query_object->getFloat((char *)&lbl_8055C938, result1);
         entry->value2 = query_object->getFloat((char *)&lbl_8055C940, result3);
         best = (best > entry->value1) ? best : entry->value1;
-        ++tbl->count;
+        int *count = (int *)((char *)base + 0x120);
+        *count = *count + 1;
     }
 finish:
     *(float *)((char *)base + 0x124) = manager->getFinal(lbl_80349140);
@@ -238,15 +237,12 @@ finish:
   }
 #pragma scheduling on
 #pragma opt_common_subs off
-void fn_80291B9C(void *arg0, float *arg1, float arg2) {
-    float c;
-    float b;
-    float a;
+void fn_80291B9C(void *arg0, float * __restrict arg1, float arg2) {
+    float c = arg1[2];
+    float b = arg1[1];
+    float a = arg1[0];
     char *entry;
     int i;
-    a = arg1[0];
-    c = arg1[2];
-    b = arg1[1];
     *((float *)((char *)arg0 + 0x130)) = a;
     *((float *)((char *)arg0 + 0x134)) = b;
     *((float *)((char *)arg0 + 0x138)) = c;
@@ -292,7 +288,7 @@ void drawFlareQuad(void *arg0, int arg1) {
         float y;
         float z;
     };
-    struct Vec3 pos = *(struct Vec3 *)arg0;
+    struct Vec3 pos;
     float a[3];
     float b[3];
     float minX;
@@ -303,6 +299,8 @@ void drawFlareQuad(void *arg0, int arg1) {
     float c;
     unsigned int color;
     int amount;
+
+    pos = *(struct Vec3 *)arg0;
 
     minX = 0.2f * (float)sScreenWidth;
     target = ((float)__fabs(pos.x - 0.5f * (float)sScreenWidth) - minX) /
@@ -317,7 +315,7 @@ void drawFlareQuad(void *arg0, int arg1) {
         return;
     }
 
-    color = (color & 0x00FFFFFF) | (amount << 24);
+    color = (amount << 24) | (color & 0x00FFFFFF);
     if (arg1 == 0) {
         angle = fmodThunk((pos.x - pos.y) / 50.0f, 6.2831855f);
         s = sin(angle);
@@ -391,9 +389,9 @@ void drawFlareTable(void *arg0) {
         float vz, vy, vx;
         scale = 1.0f < scale ? 1.0f : scale;
         scale = scale > 0.0f ? scale : 0.0f;
-        vz = scale * (e[2] - s[2]) + s[2];
-        vy = scale * (e[1] - s[1]) + s[1];
-        vx = scale * (e[0] - s[0]) + s[0];
+        vz = (e[2] - s[2]) * scale + s[2];
+        vy = (e[1] - s[1]) * scale + s[1];
+        vx = (e[0] - s[0]) * scale + s[0];
         v[2] = vz;
         v[0] = vx;
         v[1] = vy;
@@ -472,22 +470,13 @@ void releaseLensFlareSystem(void) {
 
 #pragma processor 750
 void fn_8029222C(void) {
-    int *base;
     char *p;
     int count;
-    int zero;
     if (gLensFlareActive == 0) return;
-    p = (char *)&gFlareTable;
-    base = (int *)p;
-    count = 0;
-    zero = 0;
-    goto check;
-loop:
-    p[0x14] = zero;
-    p += 0x24;
-    count++;
-check:
-    if (count < base[0x48]) goto loop;
+    for (count = 0, p = (char *)&gFlareTable; count < (&gFlareTable)[0x48]; count++) {
+        p[0x14] = 0;
+        p += 0x24;
+    }
     *((char *)&gSunFlareEffect + 0x14) = 0;
 }
 /* Per-frame lens-flare pass: when flares are active and enabled, temporarily disable view-range clipping, draw the on-screen sun flare and the flare-table billboards, then restore the previous view-range setting. */ /* Debug draw hook gated on two flags: temporarily disable view-range clipping, refresh the track camera and effect overlays when enabled, then restore the previous view-range setting. */ void drawLensFlares(void)
