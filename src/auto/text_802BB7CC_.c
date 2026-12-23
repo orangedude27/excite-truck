@@ -111,7 +111,7 @@ extern char lbl_8055CF18;
 int dumpMatMapLayers(void *arg0, int arg1) {
 #pragma scheduling on
     struct Image {
-        int width;
+        unsigned int width;
         int height;
         unsigned int *pixels;
     };
@@ -141,7 +141,10 @@ int dumpMatMapLayers(void *arg0, int arg1) {
                         pix |= ((drSampleTexture((void *)*p, y, x) >> 8) & 0xFF) << shift;
                     }
                 }
-                image->pixels[(image->height - 1 - x) * image->width + y] = pix;
+                {
+                    int row = image->height - 1 - x;
+                    image->pixels[row * image->width + y] = pix;
+                }
             }
         }
         dst = filename;
@@ -474,8 +477,8 @@ extern double lbl_80564D08;
 int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg0) {
     unsigned char sp10[6];
     unsigned char sp8[6];
-    int cur;
     int x;
+    int cur;
     short y;
     int bad;
     unsigned char base, old;
@@ -500,7 +503,7 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
                 for (k = 0; k < 6; ++k) {
                     float b = (float)sp8[k];
                     float a = (float)sp10[k];
-                    float f = a + farg0 * (b - a);
+                    float f = a + (b - a) * farg0;
                     if (f < 0.0f) f = f - 0.5f;
                     else f = 0.5f + f;
                     sp8[k] = (int)f & 0xFF;
