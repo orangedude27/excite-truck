@@ -28,7 +28,7 @@ extern void destroyUiGlobalObject(void);
 #pragma push
 #pragma scheduling 603
 #pragma pool_data on
-void fn_802114F4(void) {
+void initTrackMusicStatics(void) {
     fn_8000D838(lbl_8055EEB0);
     lbl_80489C88.a = 0;
     lbl_80489C88.b = 123;

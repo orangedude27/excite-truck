@@ -1,6 +1,6 @@
 // trackmusic — track music ("TrackMusic: Found song", TrkMusDash).
 // Recovered TU window 0x8020F3B4..0x802114F4+thunk (see docs/attribution_analysis.md).
-// Static-init thunk fn_802114F4 (+ .ctors slot 0x802ED3A8) remains in
+// Static-init thunk initTrackMusicStatics (+ .ctors slot 0x802ED3A8) remains in
 // auto/text_802114F4_.c pending a promotion pass.
 extern char *getScannedSongPath(long);  // path of entry i of the dash's scanned music table
 #pragma cplusplus on
@@ -220,9 +220,8 @@ void trackMusicShufflePlayOrder(void)
   {
     for (i = 0; i < count; i++)
     {
-      long index = gTrackMusicPlayOrder.m_count;
-      gTrackMusicPlayOrder.m_count = index + 1;
-      gTrackMusicPlayOrder.m_entries[index] = i;
+      long *p = &gTrackMusicPlayOrder.m_entries[gTrackMusicPlayOrder.m_count++];
+      *p = i;
     }
 
     for (i = 0; i < gTrackMusicPlayOrder.m_count; i++)
@@ -230,8 +229,10 @@ void trackMusicShufflePlayOrder(void)
       long index = randomInt(6);
       long *e = gTrackMusicPlayOrder.m_entries;
       long temp = e[i];
-      e[i] = e[index];
-      e[index] = temp;
+      long *a = &e[i];
+      long *b = &e[index];
+      *a = *b;
+      *b = temp;
     }
     gTrackMusicOrderCursor = 0;
   }
