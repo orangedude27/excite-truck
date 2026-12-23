@@ -8,7 +8,7 @@ void onPowerButtonPressed(void);
 extern s32 gDvdDriveState;
 extern u8 lbl_8055FE40;
 extern s32 lbl_8055FE44;
-extern char lbl_8034C838[];
+extern char sDvdErrorFormat[];
 extern void *jumptable_8034C848[];
 extern s32 DVDGetDriveStatus(void);
 extern BOOL OSGetResetButtonState(void);
@@ -74,7 +74,7 @@ void fn_802D992C(void)
   if (gDvdDriveState != lbl_8055FE44)
   {
     lbl_8055FE44 = gDvdDriveState;
-    OSReport(lbl_8034C838, lbl_8055FE44);
+    OSReport(sDvdErrorFormat, lbl_8055FE44);
   }
   if (GXGetCurrentGXThread())
   {
