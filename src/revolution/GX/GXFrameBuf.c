@@ -219,6 +219,7 @@ static u32 __GXGetNumXfbLines(u32 efbHt, u32 iScale)
     return realHt;
 }
 
+/* Largest Y scale factor for which every scaled EFB row still fits inside xfbHeight. */
 f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight)
 {
     f32 fScale, yScale;
