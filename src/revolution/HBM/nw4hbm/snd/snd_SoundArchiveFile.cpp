@@ -446,7 +446,6 @@ const char* SoundArchiveFileReader::GetString(u32 id) const {
 }
 
 u32 SoundArchiveFileReader::ConvertLabelStringToId(const SoundArchiveFile::StringTree* pTree, const char* label) const {
-
     if (pTree == NULL) {
         return SoundArchive::INVALID_ID;
     }
