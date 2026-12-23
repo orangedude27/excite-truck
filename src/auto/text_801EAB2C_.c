@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 #include <types.h>
-extern char lbl_80488228[];
+extern char gEmptyPartName[];
 extern void BoneHandleAlloc_markInitialized(void);
 extern int newPartKeyThunk(int, void *, int, int, void *, int);
 extern void MRModel_SubmitInstanceAt(int, void *, int, int);
@@ -146,7 +146,7 @@ void submitObjectModelInstance(void *object) {
         BoneHandleAlloc_markInitialized();
         keyParams[0] = *(s32 *)((char *)object + 0x78);
         keyParams[1] = -0x100;
-        partKey = newPartKeyThunk(1, lbl_80488228, 0x50, 1, keyParams, 2);
+        partKey = newPartKeyThunk(1, gEmptyPartName, 0x50, 1, keyParams, 2);
     }
     MRModel_SubmitInstanceAt(*(s32 *)((char *)object + 0x70), (char *)object + 4, partKey, *(s32 *)((char *)object + 0x74));
 }
