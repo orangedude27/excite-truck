@@ -5400,10 +5400,12 @@ extern "C" s32 IPC_initHeap(void) {
 
 #pragma processor gekko
 extern "C" s32 fn_800BBEA4(IosDevice *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+char *__repair_addr;
+
     const char *str = sdCardMessages;
     s32 r30 = 3;
     s32 field10 = *(s32 *)((u8 *)arg0 + 0x10);
-    u32 res;
+    s32 res;
 
     if (sdLibHeap < 0) {
         res = (s32)0xC1000000;
@@ -5417,8 +5419,10 @@ extern "C" s32 fn_800BBEA4(IosDevice *arg0, s32 arg1, s32 *arg2, s32 arg3) {
         } else {
             sdCardBusy = 1;
             OSUnlockMutex(sdCardMutex);
+__repair_addr = (char *)((u8 *)arg0 + 0x24);
 
-            if (*(u32 *)((u8 *)arg0 + 0x24) == 1) {
+
+            if (*(u32 *)(__repair_addr) == 1) {
                 s32 sp18[6];
                 res = runSdCardCommand(*(s32 *)arg0, 7, 3, 2, 0, 0, 0, 0, 0, (s32)sp18, 0, 0);
                 *(s32 *)((u8 *)arg0 + 0x24) = 2;
@@ -8566,7 +8570,7 @@ extern "C" void fn_800C2F98(s32 *in, s32 *out, s32 *negOut) {
     product = (s64)value * coefficient;
     coefficient = *k++;
     result = (s32)(product >> 20);
-    second = coefficient * (s64)value;
+    second = (s64)value * coefficient;
     negative = (s32)(second >> 20);
     out[6] = result;
     negOut[-6] = negative;
@@ -9409,7 +9413,7 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
     }
     var_r28 += 0x100;
     var_r27 += 0x40;
-    var_r17 += 0x80;
+    var_r17 = var_r17 + 0x80;
     var_r26 += 0x20;
     var_r16 += 0x40;
     ++var_r22;
