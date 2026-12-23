@@ -225,14 +225,4 @@ float PSVECDotProduct(float *, float *, float);
         delta, (float *)((u8 *)camera + 0x18));
 }
 
-extern void *DrawList_getCurrentMatrix(void);
-extern float PSVECDotProduct(float *, float *, float);
-extern void copyTransformFields();
-extern void BoneHandleAlloc_markInitialized(void);
-extern int newPartKeyThunk(int, void *, int, int, void *, int);
-extern void MRModel_SubmitInstanceAt(int, void *, int, int);
-extern void MRModel_ReleaseModel(s32);
-extern s32 mrModelCreateFromPath(s32, s32, s32);
-extern void initBaseObject(void*);
-extern void appendInitRecord(void*, s32);
-extern u8 gSeqHeapVTable[];
+
