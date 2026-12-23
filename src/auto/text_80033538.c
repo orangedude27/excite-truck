@@ -134,7 +134,6 @@ void AXSetVoiceAdpcmParams(void *vpb, void *adpcm) {
 }
 
 /* Copy an AXPBSRC parameter block into the voice's SRC fields (0x1E8) with interrupts disabled, then flag the voice's SRC for re-sync (bit 0x20000). */ void AXSetVoiceSrcParams(void *vpb, void *src) {
-    /* Copy AXPBSRC parameters into the voice's parameter block and mark SRC sync. */
     int savedInterruptState;
     savedInterruptState = OSDisableInterrupts();
     *(unsigned short *)((char *)vpb + 0x1E8) = *(unsigned short *)src;
