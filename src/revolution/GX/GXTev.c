@@ -127,7 +127,7 @@ void GXSetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg a, GXTevAlphaArg b, GXTev
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetTevAlphaOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool doClamp,
+/* Same as GXSetTevColorOp but for the alpha combiner of one TEV stage. */ void GXSetTevAlphaOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool doClamp,
                      GXTevRegID outReg) {
     u32 tevReg;
 
