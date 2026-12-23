@@ -1034,11 +1034,6 @@ extern "C" const char lbl_80324E88[];
 
 extern "C" char lbl_80325684[];
 extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(unsigned long);
-extern "C" void *GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(void);
-extern "C" void UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(void *);
-extern "C" const char lbl_80325640[];
-extern "C" const char lbl_80324E88[];
-extern "C" const char lbl_80324EA4[];
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void *, void *);
 extern "C" void detail_SortPriorityList__Q36nw4hbm3snd11SoundPlayerFv(void *);
 extern "C" void Update__Q36nw4hbm3snd11SoundPlayerFv(void *);
