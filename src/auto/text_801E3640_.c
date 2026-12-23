@@ -46,13 +46,12 @@ extern void PSVECCrossProduct(const float *, const float *, float *);
 void fn_801E3640(const void *arg0, float *arg1) {
     const float *in = (const float *)arg0;
     float basis[3];
-    float x = in[0];
-    float y = in[1];
-    float z = in[2];
-    arg1[6] = x;
-    arg1[7] = y;
-    arg1[8] = z;
-    if (0.01f > (float)__fabs(x) && 0.01f > (float)__fabs(z)) {
+    float temp;
+    temp = in[1];
+    arg1[6] = in[0];
+    arg1[7] = temp;
+    arg1[8] = in[2];
+    if (0.01f > (float)__fabs(in[0]) && 0.01f > (float)__fabs(in[2])) {
         basis[0] = 0.0f;
         basis[1] = 0.0f;
         basis[2] = 1.0f;
@@ -249,9 +248,6 @@ void releaseWhiteTextureAndSphereModel(void) {
     MRModel_ReleaseModel(gSphereModel);
 }
 
-#pragma push
-#pragma processor 750
-#pragma scheduling invalid_target
 void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
     extern float s_floatEpsilon[];
     extern float lbl_80562CF4;
@@ -321,8 +317,8 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
         register float ay = ((float *)arg0)[1];
         register float az = ((float *)arg0)[2];
         p->id = arg2;
-        p->u = 0.1f * i;
-        p->v = 0.1f * i;
+        p->u = lbl_80562D10 * i;
+        p->v = lbl_80562D10 * i;
         p->x = p->x + ax;
         p->y = p->y + ay;
         p->z = p->z + az;
