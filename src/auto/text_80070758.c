@@ -29539,7 +29539,7 @@ void WUDDeviceStatusCallback(u32 deviceStatus) {
 
 void WUDStoredLinkKeyCallback(void *msg);
 extern void *WUDiGetNewDevInfo(void);
-extern const char lbl_80558FE8;
+extern const char sWudSourceFileName;
 void WUDStoredLinkKeyCallback(void *msg) {
     char *fmt;
     tBTM_BD_ADDR_LINK_KEY_PAIR *pPair;
@@ -29621,7 +29621,7 @@ void WUDStoredLinkKeyCallback(void *msg) {
         wcb[0xe] = 0;
         break;
     default: /* OS_ERROR("Unknown event\n") */
-        OSPanic((char *)&lbl_80558FE8, 0xe34, fmt + 0xcf4);
+        OSPanic((char *)&sWudSourceFileName, 0xe34, fmt + 0xcf4);
         break;
     }
 }
@@ -29992,7 +29992,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
 
     case 16:
         debugPrint((const char *)strings + 0xAAC, pData[1]);
-        OSPanic(&lbl_80558FE8, 0xD9C,
+        OSPanic(&sWudSourceFileName, 0xD9C,
                 (const char *)strings + 0xAD4);
         break;
     }

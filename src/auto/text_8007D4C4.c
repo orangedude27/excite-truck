@@ -5127,7 +5127,7 @@ extern u32 gWudReady;
 
 void WUDStoredLinkKeyCallback(void *msg);
 extern void *WUDiGetNewDevInfo(void);
-extern const char lbl_80558FE8;
+extern const char sWudSourceFileName;
 
 extern u8 gWudStringTable[];
 extern u8 gWudDevInfo[];
