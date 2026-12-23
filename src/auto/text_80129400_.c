@@ -226,8 +226,9 @@ u8 readPadField(void *padIndex, int fieldIndex) {
     return 0;
 }
 
-/* Shut down controller input during kernel teardown: unregister the per-frame controller-snapshot callback (pollControllerSnapshots), then reset/close the WPAD controllers (RjoyShutdown). */
-/* Shut controller input down at kernel teardown: unregister the per-frame controller-snapshot callback, then shut the WPAD controllers down. */ void shutdownPadInput(void) {
+/* Shuts controller input down at kernel teardown: unregisters the per-frame snapshot
+   callback (pollControllerSnapshots), then closes the WPAD controllers (RjoyShutdown). */
+void shutdownPadInput(void) {
     removeBgCallback(pollControllerSnapshots);
     RjoyShutdown();
 }
