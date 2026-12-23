@@ -424,6 +424,7 @@ static void __GXSaveFifo()
     OSRestoreInterrupts(enabled);
 }
 
+// True when a GP FIFO has been set with GXSetGPFifo.
 GXBool __GXIsGPFifoReady()
 {
     return GPFifoReady;
