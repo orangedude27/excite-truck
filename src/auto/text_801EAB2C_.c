@@ -30,6 +30,8 @@ extern void appendInitRecord(void*, s32);
 extern u8 gSeqHeapVTable[];
 
 extern int fn_80128668();
+/* C++ operator delete: MemFreeRing(object, 3). Project-wide rename is blocked (~260 units reference it). */
+#define freeCppObject fn_80128668
 extern void MRModel_SetInstanceTransform();
 extern int writePhysicsDebugChunk(int, int, int);
 extern float kIdentityMatrixOne;
