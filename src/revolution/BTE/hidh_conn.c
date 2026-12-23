@@ -813,15 +813,6 @@ static UINT8 find_conn_by_cid(UINT16 cid)
 
 /* The HID connection deregistration helper is matched in the auto unit at
  * 0x80089248, the original's last function of this range; defining it here
- * would duplicate the symbol.
+ * would duplicate the symbol.  The unused-when-HID_HOST_MAX_CONN_RETRY-is-0
+ * hidh_conn_retry stub the reference source carries is likewise not here.
  */
-
-static void hidh_conn_retry(UINT8 dhandle)
-{
-	tHID_HOST_DEV_CTB *p_dev = &hh_cb.devices[dhandle];
-
-	p_dev->conn.conn_state = HID_CONN_STATE_UNUSED;
-	p_dev->conn.timer_entry.param = (TIMER_PARAM_TYPE)dhandle;
-	btu_start_timer(&p_dev->conn.timer_entry, BTU_TTYPE_HID_HOST_REPAGE_TO,
-	                HID_HOST_REPAGE_WIN);
-}
