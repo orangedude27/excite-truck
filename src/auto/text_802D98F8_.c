@@ -6,7 +6,7 @@ void AIRegisterDMACallback_800591F0(s32);
 void fn_802D992C(void);
 void onPowerButtonPressed(void);
 extern s32 gDvdDriveState;
-extern u8 lbl_8055FE40;
+extern u8 sDvdResetPending;
 extern s32 lbl_8055FE44;
 extern char sDvdErrorFormat[];
 extern void *jumptable_8034C848[];
@@ -55,12 +55,12 @@ void fn_802D992C(void)
     default:
       if (OSGetResetButtonState())
     {
-      lbl_8055FE40 = 1;
+      sDvdResetPending = 1;
     }
     else
-      if (lbl_8055FE40)
+      if (sDvdResetPending)
     {
-      lbl_8055FE40 = 0;
+      sDvdResetPending = 0;
       gDvdDriveState = 1;
     }
       break;
