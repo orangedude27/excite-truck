@@ -69,7 +69,7 @@ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetTevColorIn(GXTevStageID stage, GXTevColorArg a, GXTevColorArg b, GXTevColorArg c, GXTevColorArg d) {
+/* Selects the a/b/c/d color-combiner inputs of one TEV stage and re-sends its TEVC register. */ void GXSetTevColorIn(GXTevStageID stage, GXTevColorArg a, GXTevColorArg b, GXTevColorArg c, GXTevColorArg d) {
     u32 tevReg;
 
     tevReg = gxdt->tevc[stage];
