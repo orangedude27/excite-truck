@@ -1802,10 +1802,7 @@ enum { STRM_CODEC_ADPCM = 2 };
 
 #pragma use_lmw_stmw off
 
-extern "C" s32 StrmFile_GetAdpcmParam(void *arg0, void *arg1, s32 index);
-
 #pragma use_lmw_stmw reset
-extern "C" s32 fn_800FAF10(void *arg0, void *arg1, u32 arg2, s32 arg3);
 
 
 extern "C" void fn_8002F53C(void *, void *, void *, int, int);
