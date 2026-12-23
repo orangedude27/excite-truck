@@ -5047,22 +5047,6 @@ void UUSB_Close(void *unused) {
 #undef gkiDisable
 }
 
-/* uusb control block at gUusbControlBlock (96 bytes): fd @0, state u8 @0x29,
- * BUFFER_Q acl_q @0x2C, BUFFER_Q sco_q @0x3C. */
-#ifndef UUSB_CB_DEFINED_EARLY
-typedef struct uusb_cb_t {
-    s32 fd;              /* 0x0 */
-    u8 pad4[0x24];
-    u8 at_0x28;
-    u8 state;            /* 0x29 */
-    u8 pad2A[2];
-    BUFFER_Q acl_q;      /* 0x2C */
-    u8 pad38[4];
-    BUFFER_Q sco_q;      /* 0x3C */
-} uusb_cb_t;
-#endif
-
-extern uusb_cb_t gUusbControlBlock;
 extern OSAlarm lbl_803C0A20;
 extern void uusb_CloseDeviceCB(s8);
 extern u8 gUusbInitializedFlag;
