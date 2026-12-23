@@ -3,7 +3,7 @@
 
 extern unsigned int axProfileEnabled;
 extern unsigned int axProfileNext;
-extern unsigned int lbl_8055D7F8;
+extern unsigned int axProfileSlotCount;
 extern unsigned char *lbl_8055D7FC;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
@@ -275,7 +275,7 @@ void *__AXGetCurrentProfile(void)
     profile = lbl_8055D7FC;
     offset = index * 0x38;
     profile = profile + offset;
-    axProfileNext = (index + 1) % lbl_8055D7F8;
+    axProfileNext = (index + 1) % axProfileSlotCount;
     return profile;
   }
   return 0;
