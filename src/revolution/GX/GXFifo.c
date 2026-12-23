@@ -481,6 +481,7 @@ GXBool GXGetFifoWrap(const GXFifoObj* fifo)
     return realFifo->wrap;
 }
 
+// Install the CP break-point callback, returning the previous one.
 GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback cb)
 {
     GXBreakPtCallback oldcb = BreakPointCB;
