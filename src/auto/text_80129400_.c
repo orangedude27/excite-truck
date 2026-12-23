@@ -200,9 +200,10 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
   while (fieldIndex < 0xE);
   ((void (*)(void *)) updateAutoRepeat)((u8 *) state);
 }
-/* Initializes audio/session state, registers pollControllerSnapshots, resets the 0x38-byte
- * buffer at gPadFieldOffsets to -1, and passes it to rjoyInitFieldOffsets. */
-/* Initialize controller input: RjoyInit, register the per-frame JoyUpdate bg callback, load default pad state, set the analog-input-enabled flag, and fill the pad field-offset table. */ void initPadSystem(void) {
+/* Initializes controller input: RjoyInit, registers the per-frame JoyUpdate bg callback
+   that refreshes the snapshots, loads the default pad config, enables analog input, and
+   fills the pad field-offset table (first cleared to -1). */
+void initPadSystem(void) {
     RjoyInit();
     addBgCallback(pollControllerSnapshots, sJoyUpdateLabel);
     initPadConfigDefaults();
