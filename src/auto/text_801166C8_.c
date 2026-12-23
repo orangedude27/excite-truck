@@ -329,9 +329,8 @@ u32 arcCloseDir(void) {
 
 u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
-    
     s32 temp_r4_2;
-    s32 temp_r8;
+    u32 temp_r8;
     u32 temp_r10;
     u32 temp_r9_2;
     u32 temp_r0;
@@ -430,7 +429,7 @@ s32 binkGetTimeMs(void) {
     delta = time - (((u64)saved_high << 32) | saved_low);
     quotient = (u32)(delta >> 32) * 70699U;
     remainder = delta - (quotient * 60750ULL);
-    return (s32)(quotient + (u32)((remainder * 0x8A15866BULL) >> 47));
+    return (s32)((u32)((remainder * 0x8A15866BULL) >> 47) + quotient);
 }
 
 extern void* axfxGetPendingSize(void);
@@ -2559,7 +2558,7 @@ s32 fn_80119DD0(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     *(u32 *)(ctx + 0x9C) = ((count * 0x32) / 1000 + 0xFF) & ~0xFF;
     if (*(u32 *)((u8 *)arg5 + 0x14) != 0 && *(u32 *)((u8 *)arg5 + 0x18) != 0) {
         int divisor = *(u32 *)((u8 *)arg5 + 0x14);
-        u64 numerator = (u64)count * *(u32 *)((u8 *)arg5 + 0x18) * *(u32 *)((u8 *)arg5 + 8);
+        u64 numerator = (u64)count * *(u32 *)((u8 *)arg5 + 8) * *(u32 *)((u8 *)arg5 + 0x18);
         rate = (u32)(numerator / divisor);
     } else {
         rate = *(u32 *)(ctx + 0x9C);
@@ -2643,8 +2642,8 @@ extern void TRKGetFreeBuffer(void *);
 void fn_8011A1A0(u32 *data, u32 size) {
     #pragma scheduling off
     union { u32 *p; u32 i; } u;
-    u32 groups;
     u32 count;
+    u32 groups;
     u.p = data;
     count = (size + 3) >> 2;
     if (count == 0) return;
@@ -2793,27 +2792,25 @@ u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     u32 newPosition;
     
     u32 remaining;
-    if (arg1 != -1) {
-        if (*offset != (u32)arg1) {
-            *offset = (u32)arg1;
-            current = *offset;
-            result = dvdReadSync((u8 *)arg0 + 0x54, current + *base, arg2, arg3);
-            if (result != arg3) {
-                *(s32 *)((u8 *)arg0 + 0x20) = 1;
-                dvdStreamCancel(arg0);
-            }
-            current = *offset;
-            newPosition = current + result;
-            *offset = newPosition;
-            end = *(u32 *)((u8 *)arg0 + 0xB8);
-            current = *offset;
-            
-            remaining = end - current;
-            *(u32 *)((u8 *)arg0 + 0x98) = current;
-            remaining = remaining < *capacityPtr ? remaining : *capacityPtr;
-            *(u32 *)((u8 *)arg0 + 0x48) = remaining;
-            fn_8011A1A0((u32 *)arg2, result);
+    if (arg1 != -1 && *offset != (u32)arg1) {
+        *offset = (u32)arg1;
+        current = *offset;
+        result = dvdReadSync((u8 *)arg0 + 0x54, current + *base, arg2, result);
+        if (result != arg3) {
+            *(s32 *)((u8 *)arg0 + 0x20) = 1;
+            dvdStreamCancel(arg0);
         }
+        current = *offset;
+        newPosition = current + result;
+        *offset = newPosition;
+        end = *(u32 *)((u8 *)arg0 + 0xB8);
+        current = *offset;
+        
+        remaining = end - current;
+        *(u32 *)((u8 *)arg0 + 0x98) = current;
+        remaining = remaining < *capacityPtr ? remaining : *capacityPtr;
+        *(u32 *)((u8 *)arg0 + 0x48) = remaining;
+        fn_8011A1A0((u32 *)arg2, result);
     }
     return result;
 }
@@ -3257,19 +3254,10 @@ f32 decodePackedFloat(s32 packed) {
     return result;
 }
 
-void fn_8011AE68(volatile unsigned int out, f32 *in, u32 count, f32 scale)
+unsigned char fn_8011AE68(volatile unsigned int out, f32 *in, u32 count, f32 scale)
 {
   u16 *dest = (u16 *) (out - 2);
-  while (count != 0)
-  {
-    s32 value = (s32) ((*in) * scale);
-    value = (value < (-0x8000)) ? (-0x8000) : (value);
-    value = (value > 0x7FFF) ? (0x7FFF) : (value);
-    *(++dest) = (u16) (value + 0x7FFF);
-    in++;
-    count--;
-  }
-
+ do { while (count != 0) { s32 value = (s32) ((*in) * scale); value = (value < (-0x8000)) ? (-0x8000) : (value); value = (value > 0x7FFF) ? (0x7FFF) : (value); *(++dest) = (u16) (value + 0x7FFF); in++; count--; } } while (0);
 }
 
 #pragma push
@@ -3413,23 +3401,26 @@ decode:
     if (!var_r0_3) {
         register s32 temp_r18 = var_r29 - var_r3;
         memset(var_r27, 0, temp_r18 << 2);
-        var_r4_2 = arg3 + var_r28;
-        var_r3 = var_r29;
-        var_r27 += temp_r18;
-        var_r5_2 = (u32 *)arg4 + var_r28;
-        while (var_r29 > (u32)(*var_r5_2 * 2)) {
-            var_f29 = *var_r4_2;
-            var_r5_2++;
-            var_r4_2++;
-            var_r28++;
-            var_f28 = -var_f29;
+        {
+            s32 off = var_r28 << 2;
+            var_r4_2 = (f32 *)((u8 *)arg3 + off);
+            var_r3 = var_r29;
+            var_r27 += temp_r18;
+            var_r5_2 = (u32 *)((u8 *)arg4 + off);
+            while (var_r29 > (u32)(*var_r5_2 * 2)) {
+                var_f29 = *var_r4_2;
+                var_r4_2++;
+                var_r5_2++;
+                var_r28++;
+                var_f28 = -var_f29;
+            }
         }
     } else {
         temp_r6 = var_r28 * 4;
         var_r7 = (u32 *)arg4 + var_r28;
         var_r8 = arg3 + var_r28;
         temp_r9 = -1U >> (0x20 - var_r0_3);
-        while (var_r3 < var_r29) {
+        for (; var_r3 < var_r29; ) {
                 if (var_r3 == (u32)(*var_r7 * 2)) {
                     var_f29 = *var_r8;
                     var_r7++;
@@ -8839,7 +8830,6 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
     s32 *t_1;
     s32 *t_2;
     s32 i;
-    s32 t0;
 
     t_1 = tmp;
     for (i = 0; i < 8; i++) {
@@ -8880,9 +8870,12 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
             s32 g0 = o3 + o1;
             s32 g1 = o3 - o1;
             s32 h0 = ((o0 + o2) * 0xEC8) >> 11;
-            s32 h1 = (h0 + ((o0 * -0x14E8) >> 11)) - g0;
-            s32 h2 = ((g1 * 0xB50) >> 11) - h1;
-            s32 h3 = (((o2 * 0x8A9) >> 11) - h0) + h2;
+            s32 h1 = h0 + ((o0 * -0x14E8) >> 11);
+            s32 h2 = (g1 * 0xB50) >> 11;
+            s32 h3 = ((o2 * 0x8A9) >> 11) - h0;
+            h1 -= g0;
+            h2 -= h1;
+            h3 += h2;
             in++;
             quant++;
             t_1[0] = f0 + g0;
@@ -8898,8 +8891,8 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
     }
     t_2 = tmp;
     for (i = 0; i < 8; i++) {
+        s32 r28 = (((t_2[2] - t_2[6]) * 0xB50) >> 11);
         s32 r27 = t_2[2] + t_2[6];
-        s32 r28 = (((t_2[2] - t_2[6]) * 0xB50) >> 11) - r27;
         s32 r30 = t_2[5] - t_2[3];
         s32 r25 = t_2[5] + t_2[3];
         s32 r6 = t_2[1] - t_2[7];
@@ -8909,12 +8902,19 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
         s32 r29 = r24 + r25;
         s32 r11 = r26 + r27;
         s32 r7 = ((r30 + r6) * 0xEC8) >> 11;
-        s32 r24b = r25b + r28;
-        s32 r9 = (r7 + ((r30 * -0x14E8) >> 11)) - r29;
-        s32 r0 = r26 - r27;
-        s32 r25c = r25b - r28;
-        s32 r26b = (((r24 - r25) * 0xB50) >> 11) - r9;
-        s32 r24c = (((r6 * 0x8A9) >> 11) - r7) + r26b;
+        s32 r24b;
+        s32 r9;
+        s32 r0;
+        s32 r25c;
+        s32 r26b;
+        s32 r24c;
+        r28 -= r27;
+        r24b = r25b + r28;
+        r9 = (r7 + ((r30 * -0x14E8) >> 11)) - r29;
+        r0 = r26 - r27;
+        r25c = r25b - r28;
+        r26b = (((r24 - r25) * 0xB50) >> 11) - r9;
+        r24c = (((r6 * 0x8A9) >> 11) - r7) + r26b;
         out[0] = (r11 + r29 + 0x7F) >> 8;
         out[7] = ((r11 - r29) + 0x7F) >> 8;
         out[1] = (r24b + r9 + 0x7F) >> 8;
