@@ -107,6 +107,7 @@ void GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht)
     SET_REG_FIELD(__GXData->cpTexSize, 8, 24, 0x4A);
 }
 
+/* Sets the display-copy destination stride (2-byte pixels packed into 32-pixel units); the height argument is unused by the hardware register. */
 void GXSetDispCopyDst(u16 wd, u16 ht)
 {
     u16 stride;
