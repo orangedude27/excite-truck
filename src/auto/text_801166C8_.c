@@ -28,7 +28,7 @@ extern s32 lbl_8055DED4;
 extern u32 binkTickTryLock(s32, void *);
 extern void *memcpy(void *, const void *, u32);
 
-extern void fn_8011AF94(f32 *, s32, void *, f32 *, s32);
+extern void decodeRunLengthCoefficients(f32 *, s32, void *, f32 *, s32);
 extern void fftReal(s32, s32, f32 *, s32, s32);
 /* Ooura's real-sequence DCT; the linked symbol stays fftDct. */
 #define oouraDct fftDct
@@ -3290,7 +3290,7 @@ volatile unsigned long long fn_8011AED8(s32 outArg, f32 *in, u32 count, f32 scal
 #pragma pop
 extern u8 lbl_80329B50[];
 extern f32 lbl_805611E0;
-void fn_8011AF94(f32 *arg0, s32 arg1, void *arg2, f32 *arg3, s32 arg4) {
+void decodeRunLengthCoefficients(f32 *arg0, s32 arg1, void *arg2, f32 *arg3, s32 arg4) {
     u32 var_r29;
     s32 var_r28;
     f32 *var_r27;
@@ -3558,7 +3558,7 @@ __repair_literal = 2;
             if (index > 95) index = 95;
             factors[j] = lbl_80329BC8[index];
         }
-        fn_8011AF94(p, size, &bits, factors, arg8);
+        decodeRunLengthCoefficients(p, size, &bits, factors, arg8);
         if (mode) fftDct(size, 1, p, arg3, arg4);
         else fftReal(size, -1, p, arg3, arg4);
         p += size;
