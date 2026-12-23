@@ -690,7 +690,7 @@ extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 extern u8 gWudStringTable[];
 extern u8 wudCB[];
 extern u8 gBtDeviceInfoDirty;
-extern u8 lbl_803934C0[];
+extern u8 gWudFoundDevInfo[];
 extern u8 gWudFoundRssi;
 extern u8 gWudFoundCount;
 extern void btaDmSearchCallback(s32, void *);

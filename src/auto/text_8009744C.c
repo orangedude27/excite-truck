@@ -690,7 +690,7 @@ extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 extern u8 gWudStringTable[];
 extern u8 wudCB[];
 extern u8 gBtDeviceInfoDirty;
-extern u8 lbl_803934C0[];
+extern u8 gWudFoundDevInfo[];
 extern u8 gWudFoundRssi;
 extern u8 gWudFoundCount;
 extern void btaDmSearchCallback(s32, void *);
@@ -29815,16 +29815,16 @@ write_timeout:
         debugPrint(debugFormats + 0x9B0);
         break;
     case BTA_DM_DISC_RES_EVT:
-        memcpy(lbl_803934C0, eventData, 6);
-        memcpy(lbl_803934C0 + 6, eventData + 6, 0x40);
+        memcpy(gWudFoundDevInfo, eventData, 6);
+        memcpy(gWudFoundDevInfo + 6, eventData + 6, 0x40);
         dbSearchTime = *(u32 *)(eventData + 0x100);
-        *(u32 *)(lbl_803934C0 + 0x100) = dbSearchTime;
+        *(u32 *)(gWudFoundDevInfo + 0x100) = dbSearchTime;
         gWudFoundCount++;
         debugPrint(debugFormats + 0x9C4,
-                           lbl_803934C0[0], lbl_803934C0[1],
-                           lbl_803934C0[2], lbl_803934C0[3],
-                           lbl_803934C0[4], lbl_803934C0[5],
-                           lbl_803934C0 + 6, dbSearchTime);
+                           gWudFoundDevInfo[0], gWudFoundDevInfo[1],
+                           gWudFoundDevInfo[2], gWudFoundDevInfo[3],
+                           gWudFoundDevInfo[4], gWudFoundDevInfo[5],
+                           gWudFoundDevInfo + 6, dbSearchTime);
         break;
     case BTA_DM_DISC_CMPL_EVT:
         debugPrint(debugFormats + 0xA04);
@@ -29833,7 +29833,7 @@ write_timeout:
     case BTA_DM_SEARCH_CANCEL_CMPL_EVT:
         debugPrint(debugFormats + 0xA18);
         gWudFoundCount = 0;
-        memset(lbl_803934C0, 0, 0x108);
+        memset(gWudFoundDevInfo, 0, 0x108);
         wudCB[0xC] = 4;
         break;
     default:
