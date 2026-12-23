@@ -7,7 +7,7 @@ void fn_802D992C(void);
 void onPowerButtonPressed(void);
 extern s32 gDvdDriveState;
 extern u8 sDvdResetPending;
-extern s32 lbl_8055FE44;
+extern s32 sLastReportedDvdState;
 extern char sDvdErrorFormat[];
 extern void *jumptable_8034C848[];
 extern s32 DVDGetDriveStatus(void);
@@ -71,10 +71,10 @@ void fn_802D992C(void)
   {
     gDvdDriveState = 1;
   }
-  if (gDvdDriveState != lbl_8055FE44)
+  if (gDvdDriveState != sLastReportedDvdState)
   {
-    lbl_8055FE44 = gDvdDriveState;
-    OSReport(sDvdErrorFormat, lbl_8055FE44);
+    sLastReportedDvdState = gDvdDriveState;
+    OSReport(sDvdErrorFormat, sLastReportedDvdState);
   }
   if (GXGetCurrentGXThread())
   {
