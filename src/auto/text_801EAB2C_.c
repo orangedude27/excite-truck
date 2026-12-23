@@ -34,8 +34,8 @@ extern int writePhysicsDebugChunk(int, int, int);
 extern float kIdentityMatrixOne;
 extern float kIdentityMatrixZero;
 extern short kField38MinusTwo;
-extern u8 lbl_80339E60[];
-#define kBaseVTable lbl_80339E60
+extern u8 gBaseObjectVTable[];
+#define kBaseVTable gBaseObjectVTable
 #define kField38Init kField38MinusTwo /* -2 */
 void initBaseObject(void * __restrict object) {
     /* Initialize a base sound object: install the base vtable, set the embedded
