@@ -1067,65 +1067,24 @@ extern "C" void updateEffectDrawFades(void *fades)
 }
 
 #pragma opt_propagation off
-extern "C" int fn_802996B0(void *arg0, int *out)
-{
-  int state;
-  int best = -1;
-  int found = 0;
-  int idx;
-  state = *((int *) (((char *) arg0) + 0x34));
-  idx = 0;
-  if (state == ((float) 0))
-  {
-    *out = idx;
-    return 1;
-  }
-  if ((state == 2) && ((!found) || ((*((float *) (((char *) arg0) + 0x38))) < (*((float *) (((char *) arg0) - 8))))))
-  {
-    best = 0;
-    found = 1;
-  }
-  state = *((int *) (((char *) arg0) + 0x74));
-  idx = 1;
-  if (state == 0)
-  {
-    *out = idx;
-    return 1;
-  }
-  if ((state == 2) && ((!found) || ((*((float *) (((char *) arg0) + 0x78))) < (*((float *) ((((char *) arg0) + (best << 6)) + 0x38))))))
-  {
-    best = 1;
-    found = 1;
-  }
-  state = *((int *) (((char *) arg0) + 0xB4));
-  idx = 2;
-  if (state == 0)
-  {
-    *out = idx;
-    return 1;
-  }
-  if ((state == 2) && ((!found) || ((*((float *) (((char *) arg0) + 0xB8))) < (*((float *) ((((char *) arg0) + (best << 6)) + 0x38))))))
-  {
-    best = 2;
-    found = 1;
-  }
-  state = *((int *) (((char *) arg0) + 0xF4));
-  idx = 3;
-  if (state == 0)
-  {
-    *out = idx;
-    return 1;
-  }
-  if ((state == 2) && ((!found) || ((*((float *) (((char *) arg0) + 0xF8))) < (*((float *) ((((char *) arg0) + (best << 6)) + 0x38))))))
-  {
-    best = 3;
-    found = 1;
-  }
-  if (found)
-  {
-    *out = best;
-  }
-  return found;
+extern "C" int fn_802996B0(void *arg0, int *out) {
+    struct Elem { u8 pad[0x34]; int state; float val; u8 pad2[4]; };
+    struct Elem *e = (struct Elem *)arg0;
+    int i, best = -1, found = 0;
+    for (i = 0; i < 4; i++) {
+        if (e[i].state == 0) {
+            *out = i;
+            return 1;
+        }
+        if (e[i].state == 2) {
+            if (!found || e[i].val < e[best].val) {
+                best = i;
+                found = 1;
+            }
+        }
+    }
+    if (found) *out = best;
+    return found;
 }
 #pragma opt_propagation reset
 
@@ -2159,67 +2118,67 @@ extern "C" void updateDrawListActiveFlag(int, int, float, float, float, float, f
 #pragma processor 750
 extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3, void *arg4, float f, float arg6)
 {
-    struct V3
-    {
-        float x;
-        float y;
-        float z;
-    };
-    V3 *a = (V3 *)arg3;
-    V3 *b = (V3 *)arg4;
-    V3 t;
-    V3 s;
-    V3 r;
-    V3 q;
-    float sp14;
-    float sp10;
-    float spC;
-    float sp8;
-    float neg;
-    float h1;
-    float h2;
-    float px;
-    volatile short pad;
-    float py;
-    float pz;
-    float cx;
-    float temp;
-    float temp2;
-    float temp3;
-    getBackfireTileUV(arg0, arg2, &sp14, &sp10, &spC, &sp8);
-    temp = -f;
-    neg = temp;
-    cx = c[0];
-    temp = c[2];
-    temp3 = a->x;
-    px = cx + (temp3 * neg);
-    temp2 = a->y;
-    py = c[1] + (temp2 * neg);
-    q.x = px;
-    q.y = py;
-    h1 = lbl_8056460C * f;
-    h2 = lbl_805645D8;
-    h2 *= f;
-    pz = temp + (a->z * neg);
-    q.x = px + (((V3 *)arg4)->x * f);
-    q.y = py + (((V3 *)arg4)->y * f);
-    q.z = pz + (b->z * f);
-    r.x = q.x + (a->x * h1);
-    r.y = (0, q.y + (a->y * h1));
-    if (1)
-    {
-        r.z = q.z + (h1 * a->z);
-        s.x = q.x + (b->x * h2);
-        s.y = q.y + ((&h2)[0] * b->y);
-        s.z = q.z + (b->z * h2);
-        t.x = r.x + (b->x * h2);
-        t.y = r.y + (((V3 *)arg4)->y * h2);
-    }
-    t.z = (0, r.z + (((V3 *)arg4)->z * h2));
-    updateDrawListActiveFlag(0xC0FFFFFF, 0, q.x, q.y, q.z, sp14, spC);
-    updateDrawListActiveFlag(0xC0FFFFFF, 0, r.x, r.y, r.z, sp10, spC);
-    updateDrawListActiveFlag(0xC0FFFFFF, 1, s.x, s.y, s.z, (0, sp14), (0, sp8));
-    updateDrawListActiveFlag(0xC0FFFFFF, 1, t.x, t.y, t.z, sp10, (0, sp8));
+  struct V3
+  {
+    float x;
+    float y;
+    float z;
+  };
+  V3 *a = (V3 *) arg3;
+  V3 *b = (V3 *) arg4;
+  V3 t;
+  V3 s;
+  V3 r;
+  V3 q;
+  float sp14;
+  float sp10;
+  float spC;
+  float sp8;
+  float neg;
+  float h1;
+  float h2;
+  float px;
+  volatile short pad;
+  float py;
+  float pz;
+  float cx;
+  float temp;
+  float temp2;
+  float temp3;
+  getBackfireTileUV(arg0, arg2, &sp14, &sp10, &spC, &sp8);
+  temp = -f;
+  neg = temp;
+  cx = c[0];
+  temp = c[2];
+  temp3 = a->x;
+  px = cx + (temp3 * neg);
+  temp2 = a->y;
+  py = c[1] + (temp2 * (&neg)[0]);
+  q.x = px;
+  q.y = py;
+  h1 = lbl_8056460C * f;
+  h2 = lbl_805645D8;
+  h2 *= f;
+  pz = temp + (a->z * neg);
+  q.x += (((V3 *) arg4)->x * f);
+  q.y += (((V3 *) arg4)->y * f);
+  q.z = pz + (b->z * f);
+  r.x = q.x + (a->x * h1);
+  r.y = (0, q.y + (a->y * h1));
+  if (1)
+  {
+    r.z = q.z + (h1 * a->z);
+    s.x = q.x + (b->x * h2);
+    s.y = q.y + ((&h2)[0] * b->y);
+    s.z = q.z + (b->z * h2);
+    t.x = r.x + (b->x * h2);
+    t.y = r.y + (((V3 *) arg4)->y * h2);
+  }
+  t.z = (0, r.z + (((V3 *) arg4)->z * h2));
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, q.x, q.y, q.z, sp14, spC);
+  updateDrawListActiveFlag(0xC0FFFFFF, 0, r.x, r.y, r.z, sp10, spC);
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, s.x, s.y, s.z, (0, sp14), (0, sp8));
+  updateDrawListActiveFlag(0xC0FFFFFF, 1, t.x, t.y, t.z, sp10, (0, sp8));
 }
 #pragma pop
 
@@ -2252,13 +2211,13 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   temp2 = p[9] + (a * neg);
   b = p[7];
   c = p[8];
-  v[1] = p[10] + (b * neg);
   h = lbl_8056460C * f;
+  v[1] = p[10] + (b * neg);
   v[0] = temp2;
   v[2] = p[11] + (c * neg);
   v[3] = v[0] + (p[3] * h);
-  v[4] = v[1] + (((0, p[4])) * h);
   v[5] = v[2] + (p[5] * h);
+  v[4] = v[1] + (p[4] * h);
   v[6] = v[0] + (a * h);
   v[7] = v[1] + (b * h);
   v[8] = v[2] + (c * h);
@@ -2278,8 +2237,8 @@ extern "C" void fn_8029B43C(void *arg0, void *entry, unsigned char arg2, float f
   v[1] = p[10] + (b2 * neg2);
   v[2] = p[11] + (c2 * neg2);
   v[3] = v[0] + (p[3] * h2);
-  v[4] = v[1] + (p[4] * h2);
   v[5] = v[2] + (p[5] * h2);
+  v[4] = v[1] + (p[4] * h2);
   v[6] = v[0] + (a2 * h2);
   v[7] = v[1] + (b2 * h2);
   v[8] = v[2] + (c2 * h2);
