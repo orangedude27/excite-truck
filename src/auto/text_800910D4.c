@@ -3632,35 +3632,35 @@ void *rfc_alloc_multiplexer_channel(u8 *, s8);
 
 #pragma push
 #pragma pool_data on
-void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
+/* L2CA config-confirm callback: find the MCB for the LCID and, when it matches, dispatch the config-cnf event (0xB) to the port's state machine. */ void RFCOMM_ConfigCnf_800910D4(u32 lcid, u8 *pData) {
     static char s_msg0[] = "rfc_find_lcid_mcb LCID:0x%x";
     static char s_msg1[] = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
     static char s_pad0[] = "RFCOMM_ConnectCnf LCID:0x%x";
     static char s_pad1[] = "RFCOMM_ConfigInd LCID:0x%x";
     static char s_msg2[] = "RFCOMM_ConfigCnf LCID:0x%x";
-    s32 index = (s32)arg0 - 0x40;
-    void *port;
-    u16 port_lcid;
-    if (index >= 10) {
+    s32 portIndex = (s32)lcid - 0x40;
+    void *pMcb;
+    u16 mcbLcid;
+    if (portIndex >= 10) {
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90000, s_msg0, arg0);
-        port = NULL;
+            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90000, s_msg0, lcid);
+        pMcb = NULL;
     } else {
-        port = *(void **)(lbl_803C4828 + index * 4 + 0x3C);
-        if (port != NULL) {
-            port_lcid = *(u16 *)((u8 *)port + 0x68);
-            if (port_lcid != arg0) {
+        pMcb = *(void **)(lbl_803C4828 + portIndex * 4 + 0x3C);
+        if (pMcb != NULL) {
+            mcbLcid = *(u16 *)((u8 *)pMcb + 0x68);
+            if (mcbLcid != lcid) {
                 if (lbl_803C4828[0x414] >= 2)
-                    ((void (*)(u32, void *, u32, u32))bteLogMsg2)(0x90001, s_msg1, arg0, port_lcid);
-                port = NULL;
+                    ((void (*)(u32, void *, u32, u32))bteLogMsg2)(0x90001, s_msg1, lcid, mcbLcid);
+                pMcb = NULL;
             }
         }
     }
-    if (port == NULL) {
+    if (pMcb == NULL) {
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90000, s_msg2, arg0);
+            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90000, s_msg2, lcid);
     } else {
-        ((void (*)(void *, u32, u8 *))rfcMxSmExecute)(port, 0xB, arg1);
+        ((void (*)(void *, u32, u8 *))rfcMxSmExecute)(pMcb, 0xB, pData);
     }
 }
 #pragma pop
