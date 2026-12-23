@@ -239,7 +239,7 @@ extern void     port_flow_control_peer(tPORT *p_port, BOOLEAN enable, UINT16 cou
 ** Functions provided by the port_rfc.c
 */
 extern int  port_open_continue (tPORT *p_port);
-extern void port_start_port_open (tPORT *p_port);
+
 extern void port_start_par_neg (tPORT *p_port);
 extern void port_start_control (tPORT *p_port);
 extern void port_start_close (tPORT *p_port);
