@@ -24,7 +24,6 @@ public:
     virtual void updateWithOffset(int);
 };
 #pragma cplusplus off
-extern void copyTransformFields();
 extern void appendInitRecord(void*, s32);
 extern u8 gSeqHeapVTable[];
 
