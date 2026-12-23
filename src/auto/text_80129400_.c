@@ -10,7 +10,7 @@ s32 RjoyIsPadConnected(s32);
 
 void *copyPadStateRecord(void *arg0, int arg1);
 extern u8 gPadFieldOffsets[];
-extern u8 lbl_8032A5B0[];
+extern u8 sJoyUpdateLabel[];
 extern u8 lbl_8055DFD0;
 extern f32 lbl_80561248;
 extern f32 lbl_8056124C;
@@ -202,7 +202,7 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
  * buffer at gPadFieldOffsets to -1, and passes it to rjoyInitFieldOffsets. */
 /* Initialize controller input: RjoyInit, register the per-frame JoyUpdate bg callback, load default pad state, set the analog-input-enabled flag, and fill the pad field-offset table. */ void initPadSystem(void) {
     RjoyInit();
-    addBgCallback(pollControllerSnapshots, lbl_8032A5B0);
+    addBgCallback(pollControllerSnapshots, sJoyUpdateLabel);
     initPadConfigDefaults();
     lbl_8055DFD0 = 1;
     memset(gPadFieldOffsets, -1, 0x38);
