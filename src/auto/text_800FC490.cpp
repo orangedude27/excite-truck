@@ -279,7 +279,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
     extern "C" void __register_global_object(void*, void*, void*, void*);
     extern "C" s32 OSSendMessage(void*, void*, u32);
 extern "C" void OSInitMutex(void*);
-extern "C" const char lbl_80326768[];
+extern "C" const char kStrmPlayerCppFile[];
 /* The snd_StrmPlayer.cpp string pool: the file string followed by its messages. */
 struct StrmPlayerMsgPool {
     char file[0x238];
@@ -1989,7 +1989,7 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
     #define STRM_VOICE       0x438
     #define STRM_NODE        0x08
     #define STRM_PLAYER_LIST memorySoundArchive
-    #define SND_STRM_CPP     lbl_80326768
+    #define SND_STRM_CPP     kStrmPlayerCppFile
     #define STRM_ASSERT_MSG  lbl_803267AC
     #define LINKLIST_CPP     lbl_80326C4C
     #define NULL_POINTER_MSG lbl_80326C28
@@ -2067,7 +2067,7 @@ void nw4hbm::snd::detail::StrmPlayer::Pause(bool arg1) {
         }
         if (paused != self[0x4D]) {
             if (*(s32*)(self + 0x438) == 0) {
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0xD1,
+                Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0xD1,
                                              lbl_803267AC);
             }
             Pause__Q46nw4hbm3snd6detail7AxVoiceFb(
@@ -2102,7 +2102,7 @@ extern "C" void UpdateLoadingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFQ66nw4
 extern "C" void UpdateBuffer__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
 extern "C" const char lbl_80326B68[];
 extern "C" const char lbl_80326B8C[];
-extern "C" const char lbl_80326768[];
+extern "C" const char kStrmPlayerCppFile[];
 extern "C" const char lbl_8032687C[];
 #pragma push
 #pragma small_data off
@@ -2145,7 +2145,7 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC508(void) 
     #define strmPlayerList memorySoundArchive      /* nw4hbm::ut::LinkList sPlayerList */
     #define linkListH lbl_80326B8C           /* "LinkList.h" */
     #define nullPointerMsg lbl_80326B68      /* "NW4HBM:Pointer must not be NULL (p)" */
-    #define strmPlayerCpp lbl_80326768       /* "snd_StrmPlayer.cpp" */
+    #define strmPlayerCpp kStrmPlayerCppFile       /* "snd_StrmPlayer.cpp" */
     #define listNotEmptyMsg lbl_8032687C     /* "NW4HBM:Failed assertion sPlayerList.IsEmpty()" */
     LinkListIter begin;                          /* LinkList::GetBeginIter() */
     begin.node = *(void**)&strmPlayerList[0x04]; /* the list's first node */
@@ -2197,7 +2197,7 @@ extern "C" f32 getStrmPlayerMainOutVolume(void *player) { return *(f32 *)((u8 *)
 /* snd_StrmPlayer.cpp's assertion strings.  Each player there keeps one FX send
  * level per aux bus (nw4hbm::snd::AuxBus); the setters update the array with
  * interrupts off.  The library's own message still calls the bus "remoteIndex". */
-#define SND_STRMPLAYER_CPP ((const char *)lbl_80326768) /* "snd_StrmPlayer.cpp" */
+#define SND_STRMPLAYER_CPP ((const char *)kStrmPlayerCppFile) /* "snd_StrmPlayer.cpp" */
 #define STR_REMOTE_OOB     ((const char *)lbl_803268E4) /* "remoteIndex is out of bounds(%d)\n%d <= remoteIndex < %d not satisfied" */
 #define AUX_BUS_COUNT      4                            /* aux buses a player sends to */
 #define STRM_FX_SEND(p, bus) (*(f32 *)((u8 *)(p) + 0x480 + (bus) * 4)) /* 0x480 FX send level of one aux bus */
@@ -2208,7 +2208,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail10StrmPlayerFQ36nw4hbm3snd6AuxBus
      * player, updating the stored send level with interrupts disabled. */
     int valid = 0;
     if (bus >= 0 && bus < 3) valid = 1;
-    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0x309, lbl_803268AC, bus, 0, 3);
+    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x309, lbl_803268AC, bus, 0, 3);
     u32 token = OSDisableInterrupts();
     *(f32 *)((u8 *)self + 0x464 + bus * 4) = value;
     OSRestoreInterrupts(token);
@@ -2216,12 +2216,12 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail10StrmPlayerFQ36nw4hbm3snd6AuxBus
 
 extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail10StrmPlayerCFQ36nw4hbm3snd6AuxBus(void *self, s32 bus) {
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...);
-    extern const char lbl_80326768[];
+    extern const char kStrmPlayerCppFile[];
     extern const char lbl_803268AC[];
     s32 isBusValid = 0;
     /* Return the FX send level for aux bus 0-2 from this seq player (+0x464), panicking if the bus index is out of range. */
     if (bus >= 0 && bus < 3) isBusValid = 1;
-    if (isBusValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0x310, lbl_803268AC, bus, 0, 3);
+    if (isBusValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x310, lbl_803268AC, bus, 0, 3);
     return *(f32 *)((u8 *)self + 0x464 + bus * 4);
 }
 
@@ -2242,7 +2242,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
     /* Set this sequence player's FX send level for an aux bus, with interrupt-safe update. */
     int valid = 0;
     if (bus >= 0 && bus < 4) valid = 1;
-    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0x322, lbl_803268E4, bus, 0, 4);
+    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x322, lbl_803268E4, bus, 0, 4);
     u32 token = OSDisableInterrupts();
     *(f32 *)((u8 *)self + 0x470 + bus * 4) = value;
     OSRestoreInterrupts(token);
@@ -2254,7 +2254,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_8
     if (auxBus >= 0 && auxBus < 4)
         isValidBus = 1;
     if (isValidBus == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0x329, lbl_803268E4, auxBus, 0, 4);
+        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x329, lbl_803268E4, auxBus, 0, 4);
     return *(f32 *)(self + auxBus * 4 + 0x470);
 }
 
@@ -2272,14 +2272,14 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
 
 extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_800FC974(void *self, s32 bus) {
     /* nw4hbm::snd::detail::SeqPlayer::GetFxSend(AuxBus) const: return FX send level for bus 0..3
-       (stored at self+0x480), panicking if out of range. Strings: lbl_80326768="snd_SeqPlayer.cpp",
+       (stored at self+0x480), panicking if out of range. Strings: kStrmPlayerCppFile="snd_SeqPlayer.cpp",
        lbl_803268E4="remoteIndex is out of bounds...". */
     s32 isValidBus = 0;
     if (bus >= 0 && bus < 4) {
         isValidBus = 1;
     }
     if (isValidBus == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0x336, lbl_803268E4, bus, 0, 4);
+        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x336, lbl_803268E4, bus, 0, 4);
     }
     return *(f32 *)((u8 *)self + 0x480 + bus * 4);
 }
@@ -2288,7 +2288,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
     /* Sets this sequence player's FX send level for the given aux bus (interrupt-safe). */
     s32 isBusValid = 0;
     if (bus >= 0 && bus < 4) isBusValid = 1;
-    if (isBusValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0x33C, STR_REMOTE_OOB, bus, 0, 4);
+    if (isBusValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x33C, STR_REMOTE_OOB, bus, 0, 4);
     u32 interrupts = OSDisableInterrupts();
     *(f32 *)((u8 *)player + 0x490 + bus * 4) = fxSend;
     OSRestoreInterrupts(interrupts);
@@ -2387,5 +2387,5 @@ extern "C" void Free__Q44nw4r3snd6detail14StrmBufferPoolFPv(void *, void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" f32 lbl_805610C0;
 extern "C" f32 lbl_805610C4;
-extern "C" const char lbl_80326768[];
+extern "C" const char kStrmPlayerCppFile[];
 extern "C" const char lbl_803269A0[];

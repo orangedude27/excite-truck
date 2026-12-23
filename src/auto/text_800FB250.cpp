@@ -279,7 +279,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
     extern "C" void __register_global_object(void*, void*, void*, void*);
     extern "C" s32 OSSendMessage(void*, void*, u32);
 extern "C" void OSInitMutex(void*);
-extern "C" const char lbl_80326768[];
+extern "C" const char kStrmPlayerCppFile[];
 /* The snd_StrmPlayer.cpp string pool: the file string followed by its messages. */
 struct StrmPlayerMsgPool {
     char file[0x238];
@@ -2897,8 +2897,7 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     u8 *p = (u8 *)arg0;
     volatile u32 *vp = (volatile u32 *)p;
     u32 zero = 0;
-    struct { void *node; } listCursor;
-    void *&insertPosRef = listCursor.node;
+    void *it;
     void *head0 = p + 0x98;
     void *tail = p + 0xa4;
     void *vtable = (void *)lbl_80326A28;
@@ -2919,21 +2918,15 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     *(void **)(p + 0xa8) = tail;
     ((Init8)fn_8002F53C)(p + 0xac, (void *)constructStrmLoadCommand, (void *)deleteStrmElementIfDeleting, 0x1c, 0x20, vtable, head0, tail);
     vp[0x438 / 4] = zero;
-    listCursor.node = p + 0x98;
     u32 offset, i;
-    i = 0;
-    offset = 0;
-    do {
+    for (i = 0, offset = 0; i < 0x20; ++i, offset += 0x1c) {
         u8 *node = p + 0xac + offset;
         *(void **)(node + 4) = arg0;
-        listCursor.node = p + 0x98;
         if (node == 0)
             Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326C7C, 0x233, lbl_80326C58);
-        void *insertPos = insertPosRef;
-        Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(p + 0x94, (void **)&insertPos, node + 0x14);
-        ++i;
-        offset += 0x1c;
-    } while (i < 0x20);
+        it = p + 0x98;
+        Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(p + 0x94, (void **)&it, node + 0x14);
+    }
     return arg0;
 }
 #pragma pop
@@ -2972,7 +2965,7 @@ extern "C" s32 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14
         virtual s32 Start(void *, void *, void *, u32) { return 0; }
     };
     if (pool == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0x5A, lbl_8032677C);
+        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x5A, lbl_8032677C);
     if (*((u8 *)self + 0x48))
         ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(self);
     InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(self, priority);
@@ -2984,12 +2977,16 @@ extern "C" s32 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14
     s32 result = ((Callback *)callback)->Start((void *)NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv, self, self, arg6);
     if (result != 2) {
         if (result < 2) {
-            if (result != 0) {
-                switch (result) {
-                case 1:
-                    ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(self);
-                    break;
-                }
+            switch (result) {
+            case 0:
+                break;
+            case 1:
+                ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(self);
+                break;
+            case 2:
+                break;
+            default:
+                break;
             }
         }
     }
@@ -3011,7 +3008,7 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
     #define STRM_VOICE       0x438
     #define STRM_NODE        0x08
     #define STRM_PLAYER_LIST memorySoundArchive
-    #define SND_STRM_CPP     lbl_80326768
+    #define SND_STRM_CPP     kStrmPlayerCppFile
     #define STRM_ASSERT_MSG  lbl_803267AC
     #define LINKLIST_CPP     lbl_80326C4C
     #define NULL_POINTER_MSG lbl_80326C28
@@ -3095,7 +3092,7 @@ void nw4hbm::snd::detail::StrmPlayer::Pause(bool arg1) {
         }
         if (paused != self[0x4D]) {
             if (*(s32*)(self + 0x438) == 0) {
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326768, 0xD1,
+                Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0xD1,
                                              lbl_803267AC);
             }
             Pause__Q46nw4hbm3snd6detail7AxVoiceFb(
@@ -3127,7 +3124,7 @@ extern "C" void UpdateLoadingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFQ66nw4
 extern "C" void UpdateBuffer__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
 extern "C" const char lbl_80326B68[];
 extern "C" const char lbl_80326B8C[];
-extern "C" const char lbl_80326768[];
+extern "C" const char kStrmPlayerCppFile[];
 extern "C" const char lbl_8032687C[];
 #pragma push
 #pragma small_data off
@@ -3150,7 +3147,7 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC508(void);
 /* snd_StrmPlayer.cpp's assertion strings.  Each player there keeps one FX send
  * level per aux bus (nw4hbm::snd::AuxBus); the setters update the array with
  * interrupts off.  The library's own message still calls the bus "remoteIndex". */
-#define SND_STRMPLAYER_CPP ((const char *)lbl_80326768) /* "snd_StrmPlayer.cpp" */
+#define SND_STRMPLAYER_CPP ((const char *)kStrmPlayerCppFile) /* "snd_StrmPlayer.cpp" */
 #define STR_REMOTE_OOB     ((const char *)lbl_803268E4) /* "remoteIndex is out of bounds(%d)\n%d <= remoteIndex < %d not satisfied" */
 #define AUX_BUS_COUNT      4                            /* aux buses a player sends to */
 #define STRM_FX_SEND(p, bus) (*(f32 *)((u8 *)(p) + 0x480 + (bus) * 4)) /* 0x480 FX send level of one aux bus */
@@ -3242,5 +3239,5 @@ extern "C" void Free__Q44nw4r3snd6detail14StrmBufferPoolFPv(void *, void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" f32 lbl_805610C0;
 extern "C" f32 lbl_805610C4;
-extern "C" const char lbl_80326768[];
+extern "C" const char kStrmPlayerCppFile[];
 extern "C" const char lbl_803269A0[];
