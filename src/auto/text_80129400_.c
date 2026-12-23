@@ -125,8 +125,8 @@ void updateAnalogStickDirections(void *state, s32 controllerIndex, void *params)
     }
 }
 
-/* Update an input state's auto-repeat timer and repeat count. */
-/* Advance an input state's auto-repeat: after the initial 250 ms delay (then every 125 ms while held), re-arm the timer and bump the repeat count; reset the timer when the input is inactive. */ void updateAutoRepeat(void *state) {
+/* Advance an input state's auto-repeat: after the initial 250 ms delay (then every 125 ms while held), re-arm the timer and bump the repeat count; reset the timer when the input is inactive. */
+void updateAutoRepeat(void *state) {
     u8 *bytes = (u8 *)state;
     s32 nowMs = KERNEL_GetTimeMs();
     s32 repeatCount;
