@@ -121,7 +121,6 @@ void* __dt__Q28PSSystem7SeqHeapFv_801EACF8(void* this_, s32 flag) {
     return this_;
 }
 
-/* Draw the model handle stored at +0x3C of the object using the transform matrix embedded at +4. */
 /* Draw the model handle at +0x3C of an object using the transform matrix embedded at +4. */ void drawModelInstanceWithObjectTransform(void* obj) {
     MRModel_SetInstanceTransform(*(s32*)((u8*)obj + 0x3C), (u8*)obj + 4);
 }
