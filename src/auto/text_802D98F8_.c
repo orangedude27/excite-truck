@@ -14,7 +14,7 @@ extern s32 DVDGetDriveStatus(void);
 extern BOOL OSGetResetButtonState(void);
 extern void OSReport(const char *, ...);
 extern void *GXGetCurrentGXThread(void);
-extern void fn_802D3DAC(void);
+extern void reinitGXVertexState(void);
 extern int __cntlzw(unsigned int);
 extern char powerButtonMessage[];
 extern char powerButtonPressedFlag;
@@ -78,7 +78,7 @@ void fn_802D992C(void)
   }
   if (GXGetCurrentGXThread())
   {
-    fn_802D3DAC();
+    reinitGXVertexState();
   }
 }
 

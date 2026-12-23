@@ -1816,7 +1816,9 @@ void fn_802D09E8(void) {
             int r = FileOpenSecondary(tileCaptureFilename);
             lbl_8055D10C = r;
             if (r == -1) {
-                Abend_Log(base + 0x428, tileCaptureFilename);
+                char *temp;
+                temp = base + 0x428;
+                Abend_Log(temp, tileCaptureFilename);
                 tileCaptureActive = 0;
                 tileCaptureIndex = -1;
                 return;
@@ -1828,7 +1830,7 @@ void fn_802D09E8(void) {
                     gXfbBlock[2] * gTileGridWidth, gXfbBlock[3] * gTileGridHeight);
             }
         }
-        if ((int)tileCaptureIndex < gTileGridWidth * gTileGridHeight) {
+        if ((long)tileCaptureIndex < (long)(gTileGridWidth * gTileGridHeight)) {
             rem = (long)tileCaptureIndex % gTileGridWidth;
             div = (long)tileCaptureIndex / gTileGridWidth;
             Abend_Log(base + 0x458, (char *)(tileCaptureIndex + 1));
@@ -3233,10 +3235,10 @@ void *gxGetSceneTexObj(void) {
 #pragma scheduling on
 #pragma dont_inline on
 void gxApplyRequestedBlendMode(void) {
-    if ((unsigned int)gRequestedBlendMode == (unsigned int)gNoBlendMode) {
+    if (gRequestedBlendMode == gNoBlendMode) {
         GXSetBlendMode(0, 0, 0, 5);
     } else {
-        int lowMapped;
+        unsigned int lowMapped;
         int high;
         int low;
         high = gRequestedBlendMode >> 8;
@@ -3644,8 +3646,8 @@ extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
 }
 
 #pragma push
-#pragma opt_lifetimes off
-void fn_802D3DAC(void) {
+#pragma scheduling on
+void reinitGXVertexState(void) {
     int id;
 
     id = lbl_8055FDD0;
