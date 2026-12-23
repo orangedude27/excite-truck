@@ -287,7 +287,6 @@ void fn_8000AF1C(void *arg0)
   resetSoundSystem();
   gxResetFrameCopyState(0);
 }
-#pragma scheduling on
 #pragma dont_inline reset
   #pragma pop
   
