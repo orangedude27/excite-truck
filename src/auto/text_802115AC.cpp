@@ -3117,7 +3117,7 @@ done:
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-/* Unoverridden default at vtable slot 0x24 of the timed UI-group controller family (base vtable lbl_8033D618, instances sTimedUiGroupVtable and lbl_803489C0); does nothing. */ extern "C" void timedUiGroupSlot24Stub(void) {
+/* Unoverridden default at vtable slot 0x24 of the timed UI-group controller family (base vtable sEmptyWidgetVtable, instances sTimedUiGroupVtable and lbl_803489C0); does nothing. */ extern "C" void timedUiGroupSlot24Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
@@ -3133,11 +3133,11 @@ done:
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 
-/* Unoverridden default at vtable slot 0x38 of the timed UI-group controller family (base vtable lbl_8033D618); does nothing. */ extern "C" void timedUiGroupSlot38Stub(void) {
+/* Unoverridden default at vtable slot 0x38 of the timed UI-group controller family (base vtable sEmptyWidgetVtable); does nothing. */ extern "C" void timedUiGroupSlot38Stub(void) {
 }
 
 /* Empty default hook at vtable slot 0x3C of the UI-group timeout controller.
- * That class (base vtable lbl_8033D618) hides UI group 0x1D when started (its
+ * That class (base vtable sEmptyWidgetVtable) hides UI group 0x1D when started (its
  * slot 0xC resetTimedUiGroup / resetTimedUiGroupCopy stores the start time at +0x18, clears
  * the expired flag at +0x1C and hides the group) and shows the group again
  * once the 1.5 s timer expires (slot 0x1C tickTimedUiGroup / tickTimedUiGroupCopy; slot 0x58
@@ -3148,7 +3148,7 @@ done:
 
 }
 
-/* Unoverridden default at vtable slot 0x40 of the timed UI-group controller family (base vtable lbl_8033D618); does nothing. */ extern "C" void timedUiGroupSlot40Stub(void) {
+/* Unoverridden default at vtable slot 0x40 of the timed UI-group controller family (base vtable sEmptyWidgetVtable); does nothing. */ extern "C" void timedUiGroupSlot40Stub(void) {
     /* Empty no-op: an unoverridden default vtable method with no behaviour. */
 }
 
@@ -3157,7 +3157,7 @@ done:
 }
 
 /* Base default for vtable slot 0x48 of the timed UI-group controller class
- * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
+ * (base vtable sEmptyWidgetVtable; the instances registered by fn_80262EF8 and
  * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0).  That
  * class hides UI group 0x1D when started (slot 0xC resetTimedUiGroup / resetTimedUiGroupCopy)
  * and shows it again once its 1.5 s timer expires (slot 0x1C tickTimedUiGroup /
@@ -3168,7 +3168,7 @@ done:
 }
 
 /* Empty default for vtable slot 0x4C of the timed UI-group controller family
- * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
+ * (base vtable sEmptyWidgetVtable; the instances registered by fn_80262EF8 and
  * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0).
  * The class implements only the timer start (slot 0xC), the 1.5 s expiry tick
  * (slot 0x1C) and the still-running test (slot 0x58), so every vtable of the
@@ -3178,7 +3178,7 @@ extern "C" void timedUiGroupSlot4CStub(void *self) {
 }
 
 /* Base default for vtable slot 0x50 of the timed UI-group controller class
- * (base vtable lbl_8033D618; the instances registered by fn_80262EF8 and
+ * (base vtable sEmptyWidgetVtable; the instances registered by fn_80262EF8 and
  * initGlobalUiObjects use the derived vtables sTimedUiGroupVtable and lbl_803489C0), the
  * first of the two message slots 0x50/0x54 that sit just before the
  * still-running test at slot 0x58.  The class implements only the timer start
@@ -3196,7 +3196,7 @@ extern "C" void timedUiGroupSlot4CStub(void *self) {
     return 0;
 }
 
-/* Unoverridden default at vtable slot 0x34 of the timed UI-group controller family (base vtable lbl_8033D618); does nothing. */ extern "C" void timedUiGroupSlot34Stub(void) {
+/* Unoverridden default at vtable slot 0x34 of the timed UI-group controller family (base vtable sEmptyWidgetVtable); does nothing. */ extern "C" void timedUiGroupSlot34Stub(void) {
     /* Empty no-op: a default widget-wrapper vtable method with no behaviour. */
 }
 

@@ -14,7 +14,7 @@ extern void safeDeleteObject15(void);
 int sTimedUiGroupMenuEntry[5] = {0};
 static int sDtorLink_80498F14[3] = {0};
 static Obj80262EF8 sObj_80498F20 = {0};
-extern unsigned char lbl_8033D618[];
+extern unsigned char sEmptyWidgetVtable[];
 extern unsigned char sTimedUiGroupVtable[];
 extern int lbl_8055F3D8;
 extern int lbl_8055F3E0;
@@ -24,7 +24,7 @@ extern float lbl_80563B90;
 #pragma scheduling 603
 void fn_80262EF8(void) {
     fn_8000D838(&lbl_8055F3D8);
-    sObj_80498F20.vtable = lbl_8033D618;
+    sObj_80498F20.vtable = sEmptyWidgetVtable;
     sObj_80498F20.unk_18 = lbl_80563B90;
     sTimedUiGroupMenuEntry[1] = 0x7B;
     sTimedUiGroupMenuEntry[0] = 0;

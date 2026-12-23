@@ -46,7 +46,7 @@ extern void resetAndFreeObject(void);
 extern void __register_global_object(void *, void (*)(void), void *);
 extern int lbl_8055F678;
 extern float lbl_80564200;
-extern unsigned char lbl_8033D618[];
+extern unsigned char sEmptyWidgetVtable[];
 extern unsigned char lbl_803489C0[];
 extern int lbl_8055F670;
 
@@ -55,7 +55,7 @@ extern int lbl_8055F670;
 /* Static initializer for the global UI objects: link a static-destructor record, set up the UI widget (base then derived vtable) and its float payload, seed the menu state words, then build and register the destructors of the widget list and the EBI entry list (capacity 5 each). */ void initGlobalUiObjects(void) {
     fn_8000D838(&lbl_8055F670);
 
-    sObj1.vtable = lbl_8033D618;
+    sObj1.vtable = sEmptyWidgetVtable;
     sObj1.unk18 = lbl_80564200;
     gUiMenuState.unk0 = 0;
     gUiMenuState.unk4 = 0x7b;
