@@ -360,7 +360,6 @@ typedef struct {
     u8 pad228[8];
 } tBTA_HH_CB_MATCH;
 
-#define UUSB_CB_DEFINED_EARLY 1
 extern u8 btmControlBlock[];
 extern char btmCancelRemoteDeviceNameLogStr[];
 extern void bteLogMsg0(u32, void *);
