@@ -12,10 +12,14 @@ extern void initMapMarkerRecord(void);
 extern void freeMapMarkerRecordIfAllocated(void);
 extern void freeMapMarkerRecordArray(void);
 extern void initUnsetValues(void);
-static unsigned char sVec3Array[0x15][0xc];
-static unsigned char sMapMarkerDtor[0xc];
-static unsigned char sMapMarkerArray[0x10][0x14];
-static unsigned char sUnsetValueArray[4][0x48];
+struct Vec3Elem_8001B92C { unsigned int a, b, c; };
+struct MapMarkerDtor_8001B92C { unsigned int a, b, c; };
+struct MapMarker_8001B92C { unsigned int a, b, c, d, e; };
+struct UnsetVal_8001B92C { unsigned int data[0x12]; };
+static struct Vec3Elem_8001B92C sVec3Array[0x15];
+static struct MapMarkerDtor_8001B92C sMapMarkerDtor;
+static struct MapMarker_8001B92C sMapMarkerArray[0x10];
+static struct UnsetVal_8001B92C sUnsetValueArray[4];
 #pragma push
 #pragma pool_data on
 #pragma pool_strings off
@@ -25,7 +29,7 @@ void fn_8001B92C(void) {
     lbl_8055D5B0 = 0x7f000000;
     fn_8002F53C(sVec3Array, noopVec3ElementInit, 0, 0xc, 0x15);
     fn_8002F53C(sMapMarkerArray, initMapMarkerRecord, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
-    __register_global_object(0, freeMapMarkerRecordArray, sMapMarkerDtor);
+    __register_global_object(0, freeMapMarkerRecordArray, &sMapMarkerDtor);
     fn_8002F53C(sUnsetValueArray, initUnsetValues, 0, 0x48, 4);
 }
 #pragma pop
