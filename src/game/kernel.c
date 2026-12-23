@@ -519,25 +519,25 @@ void advanceVideoRing(void *ring) {
 
 #pragma push
 #pragma opt_schedule off
-void fillStackGuardRegion(void) {
+/* Paints the 0x7400-byte stack region below this frame with 0x53FFEEDD and stores the painted top and bottom in sStackGuardInfo, so an abend dump can tell how deep the stack grew; logs the requested size in KB and the top address. */ void fillStackGuardRegion(void) {
     extern char sStackCheckLogStr[];
-    int local[2];
-    int **heap = (int **)sStackGuardInfo;
-    int size;
-    register int count;
-    register int i;
+    int paintTop[2];
+    int **guardInfo = (int **)sStackGuardInfo;
+    int stackSize;
+    register int wordCount;
+    register int wordIndex;
 
     sStackGuardInfo[0] = 0x7400;
-    heap[1] = local;
-    size = sStackGuardInfo[0];
-    Abend_Log(sStackCheckLogStr, size / 1024, local);
-    count = sStackGuardInfo[0] / 4;
-    for (i = 0; i < count; i++) {
-        (*(int **)&sStackGuardInfo[1])[-i] = 0x53FFEEDD;
+    guardInfo[1] = paintTop;
+    stackSize = sStackGuardInfo[0];
+    Abend_Log(sStackCheckLogStr, stackSize / 1024, paintTop);
+    wordCount = sStackGuardInfo[0] / 4;
+    for (wordIndex = 0; wordIndex < wordCount; wordIndex++) {
+        (*(int **)&sStackGuardInfo[1])[-wordIndex] = 0x53FFEEDD;
     }
     *(int **)((char *)sStackGuardInfo + 8) =
         (int *)((char *)(*(int **)((char *)sStackGuardInfo + 4)) +
-                (-(count - 1) * 4));
+                (-(wordCount - 1) * 4));
 }
 /* At shutdown, scan stack-guard words from deepest to shallowest and report
  * measured stack usage at the first guard word whose magic value was overwritten. */
