@@ -271,7 +271,7 @@ void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel) {
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorChan green, GXTevColorChan blue,
+/* Programs one TEV swap-mode table: red/green go in one K-sel register and blue/alpha in the next. */ void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorChan green, GXTevColorChan blue,
                            GXTevColorChan alpha) {
     u32* reg;
 
