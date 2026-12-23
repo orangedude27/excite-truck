@@ -3290,185 +3290,199 @@ volatile unsigned long long fn_8011AED8(s32 outArg, f32 *in, u32 count, f32 scal
 #pragma pop
 extern u8 lbl_80329B50[];
 extern f32 lbl_805611E0;
-void decodeRunLengthCoefficients(f32 *arg0, s32 arg1, void *arg2, f32 *arg3, s32 arg4) {
-    u32 var_r29;
-    s32 var_r28;
-    f32 *var_r27;
-    u32 *var_r26;
-    u32 var_r25;
-    u32 var_r24;
-    f32 *var_r4;
-    f32 *var_r4_2;
-    u32 *var_r7;
-    s32 var_r5_3;
-    f32 var_f1;
-    f32 var_f29;
-    f32 var_f28;
-    u32 *var_r5;
-    u32 *var_r5_2;
-    f32 *var_r8;
-    s32 temp_r0;
-    s32 temp_r18;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r5_3;
-    s32 temp_r6;
-    s32 temp_r6_2;
-    s32 var_ctr;
-    s32 var_r0_2;
-    s32 var_r0_3;
-    f32 temp_f31;
-    u32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r5_2;
-    u32 temp_r10;
-    u32 var_r0;
-    u32 var_r24_2;
-    u32 var_r4_3;
-    u32 var_r3;
+/* Bink audio's run-length coefficient block decoder.  Each run of the block
+ * starts with a length bit (8 coefficients, or a count taken from
+ * lbl_80329B50) and then a bits-per-value width: a zero width clears the run to
+ * silence, otherwise every coefficient of the run reads a magnitude and, when
+ * non-zero, its sign, and is written scaled by the gain of the band it falls in
+ * (bandPositions holds each band's start as half a coefficient index, bandGains
+ * the band's magnitude).  The bit-reader state is handed back for the next
+ * block. */
+void decodeRunLengthCoefficients(f32 *dst, s32 coefCount, void *reader, f32 *bandGains, s32 bandPositions) {
+    u32 runEnd;
+    s32 bandIndex;
+    f32 *out;
+    u32 *in;
+    u32 value;
+    u32 bitCount;
+    f32 *gainScan;
+    f32 *gainScanSkipped;
+    u32 *bandPosPtr;
+    s32 magnitude;
+    f32 signedGain;
+    f32 bandGain;
+    f32 negBandGain;
+    u32 *posScan;
+    u32 *posScanSkipped;
+    f32 *bandGainPtr;
+    s32 shiftCount;
+    s32 runLength;
+    s32 shiftedBits;
+    s32 mergedBits;
+    s32 unusedTemp;
+    s32 bandByteOffset;
+    s32 mergedBits2;
+    s32 unusedCounter;
+    s32 runIndex;
+    s32 valueBits;
+    f32 zeroScale;
+    u32 bitMask;
+    u32 nextWord;
+    u32 nextWord2;
+    u32 nextWord3;
+    u32 bitWord;
+    u32 unusedValue;
+    u32 signWord;
+    u32 index;
 
-    var_f29 = lbl_805611E0;
-    var_f28 = var_f29;
-    var_r26 = ((BitReader8011 *)arg2)->next;
-    var_r25 = ((BitReader8011 *)arg2)->value;
-    var_r24 = ((BitReader8011 *)arg2)->count;
-    var_r4 = arg3;
-    var_r5 = (u32 *)arg4;
-    var_r28 = 0;
+    bandGain = lbl_805611E0;
+    negBandGain = bandGain;
+    in = ((BitReader8011 *)reader)->next;
+    value = ((BitReader8011 *)reader)->value;
+    bitCount = ((BitReader8011 *)reader)->count;
+    gainScan = bandGains;
+    posScan = (u32 *)bandPositions;
+    bandIndex = 0;
     goto init_test;
 init_body:
-    var_f29 = *var_r4;
-    var_r4++;
-    var_r5++;
-    var_r28++;
-    var_f28 = -var_f29;
+    /* The stream opens with the bands that start at coefficient zero. */
+    bandGain = *gainScan;
+    gainScan++;
+    posScan++;
+    bandIndex++;
+    negBandGain = -bandGain;
 init_test:
-    var_r0 = (u32)*var_r5 << 1;
-    if (var_r0 < 2U) goto init_body;
+    bitWord = (u32)*posScan << 1;
+    if (bitWord < 2U) goto init_body;
 
-    temp_f31 = lbl_805611E0;
-    var_r27 = (f32 *)((u8 *)arg0 + 8);
-    var_r3 = 2U;
+    zeroScale = lbl_805611E0;
+    out = (f32 *)((u8 *)dst + 8);
+    index = 2U;
     goto outer_test;
 
 decode:
-    if (var_r24 == 0) {
-        var_r0 = *var_r26;
-        var_r24 = 0x1F;
-        var_r26++;
-        var_r25 = var_r0 >> 1U;
+    /* One length bit: clear = eight coefficients, set = the 4-bit table entry. */
+    if (bitCount == 0) {
+        bitWord = *in;
+        bitCount = 0x1F;
+        in++;
+        value = bitWord >> 1U;
     } else {
-        var_r0 = var_r25;
-        var_r25 = var_r25 >> 1U;
-        var_r24--;
+        bitWord = value;
+        value = value >> 1U;
+        bitCount--;
     }
-    if (var_r0 & 1) {
-        if (var_r24 < 4U) {
-            temp_r5 = *var_r26;
-            temp_r0 = 4 - var_r24;
-            var_r26++;
-            temp_r4 = temp_r5 << var_r24;
-            var_r24 += 0x1C;
-            temp_r4_2 = var_r25 | temp_r4;
-            var_r25 = temp_r5 >> temp_r0;
-            var_r0_2 = temp_r4_2 & 0xF;
+    if (bitWord & 1) {
+        if (bitCount < 4U) {
+            nextWord = *in;
+            shiftCount = 4 - bitCount;
+            in++;
+            shiftedBits = nextWord << bitCount;
+            bitCount += 0x1C;
+            mergedBits = value | shiftedBits;
+            value = nextWord >> shiftCount;
+            runIndex = mergedBits & 0xF;
         } else {
-            var_r0_2 = var_r25 & 0xF;
-            var_r25 = var_r25 >> 4U;
-            var_r24 -= 4;
+            runIndex = value & 0xF;
+            value = value >> 4U;
+            bitCount -= 4;
         }
-        var_r29 = var_r3 + (lbl_80329B50[var_r0_2] * 8U);
+        runEnd = index + (lbl_80329B50[runIndex] * 8U);
     } else {
-        var_r29 = var_r3 + 8U;
+        runEnd = index + 8U;
     }
-    if (var_r29 > (u32)arg1) var_r29 = arg1;
+    if (runEnd > (u32)coefCount) runEnd = coefCount;
 
-    if (var_r24 < 4U) {
-        temp_r5_2 = *var_r26;
-        temp_r0 = 4 - var_r24;
-        var_r26++;
-        temp_r4 = temp_r5_2 << var_r24;
-        var_r24 += 0x1C;
-        temp_r4_2 = var_r25 | temp_r4;
-        var_r25 = temp_r5_2 >> temp_r0;
-        var_r0_3 = temp_r4_2 & 0xF;
+    /* Bits per coefficient in this run; zero means the run is all zeros. */
+    if (bitCount < 4U) {
+        nextWord2 = *in;
+        shiftCount = 4 - bitCount;
+        in++;
+        shiftedBits = nextWord2 << bitCount;
+        bitCount += 0x1C;
+        mergedBits = value | shiftedBits;
+        value = nextWord2 >> shiftCount;
+        valueBits = mergedBits & 0xF;
     } else {
-        var_r0_3 = var_r25 & 0xF;
-        var_r25 = var_r25 >> 4U;
-        var_r24 -= 4;
+        valueBits = value & 0xF;
+        value = value >> 4U;
+        bitCount -= 4;
     }
 
-    if (!var_r0_3) {
-        register s32 temp_r18 = var_r29 - var_r3;
-        memset(var_r27, 0, temp_r18 << 2);
+    if (!valueBits) {
+        register s32 runLength = runEnd - index;
+        memset(out, 0, runLength << 2);
         {
-            s32 off = var_r28 << 2;
-            var_r4_2 = (f32 *)((u8 *)arg3 + off);
-            var_r3 = var_r29;
-            var_r27 += temp_r18;
-            var_r5_2 = (u32 *)((u8 *)arg4 + off);
-            while (var_r29 > (u32)(*var_r5_2 * 2)) {
-                var_f29 = *var_r4_2;
-                var_r4_2++;
-                var_r5_2++;
-                var_r28++;
-                var_f28 = -var_f29;
+            s32 off = bandIndex << 2;
+            gainScanSkipped = (f32 *)((u8 *)bandGains + off);
+            index = runEnd;
+            out += runLength;
+            posScanSkipped = (u32 *)((u8 *)bandPositions + off);
+            /* Walk past the bands this zero run swallowed. */
+            while (runEnd > (u32)(*posScanSkipped * 2)) {
+                bandGain = *gainScanSkipped;
+                gainScanSkipped++;
+                posScanSkipped++;
+                bandIndex++;
+                negBandGain = -bandGain;
             }
         }
     } else {
-        temp_r6 = var_r28 * 4;
-        var_r7 = (u32 *)arg4 + var_r28;
-        var_r8 = arg3 + var_r28;
-        temp_r9 = -1U >> (0x20 - var_r0_3);
-        for (; var_r3 < var_r29; ) {
-                if (var_r3 == (u32)(*var_r7 * 2)) {
-                    var_f29 = *var_r8;
-                    var_r7++;
-                    var_r8++;
-                    var_r28++;
-                    var_f28 = -var_f29;
+        bandByteOffset = bandIndex * 4;
+        bandPosPtr = (u32 *)bandPositions + bandIndex;
+        bandGainPtr = bandGains + bandIndex;
+        bitMask = -1U >> (0x20 - valueBits);
+        for (; index < runEnd; ) {
+                /* Take the next band's gain when this coefficient starts it. */
+                if (index == (u32)(*bandPosPtr * 2)) {
+                    bandGain = *bandGainPtr;
+                    bandPosPtr++;
+                    bandGainPtr++;
+                    bandIndex++;
+                    negBandGain = -bandGain;
                 }
-                if ((u32)var_r24 < var_r0_3) {
-                    temp_r10 = *var_r26;
-                    temp_r6_2 = var_r25 | (temp_r10 << var_r24);
-                    var_r26++;
-                    var_r25 = temp_r10 >> (var_r0_3 - var_r24);
-                    var_r5_3 = temp_r9 & temp_r6_2;
-                    var_r24 = var_r24 + 0x20 - var_r0_3;
+                if ((u32)bitCount < valueBits) {
+                    nextWord3 = *in;
+                    mergedBits2 = value | (nextWord3 << bitCount);
+                    in++;
+                    value = nextWord3 >> (valueBits - bitCount);
+                    magnitude = bitMask & mergedBits2;
+                    bitCount = bitCount + 0x20 - valueBits;
                 } else {
-                    var_r5_3 = var_r25 & temp_r9;
-                    var_r25 = var_r25 >> var_r0_3;
-                    var_r24 -= var_r0_3;
+                    magnitude = value & bitMask;
+                    value = value >> valueBits;
+                    bitCount -= valueBits;
                 }
-                if (var_r5_3 != 0) {
-                    if (var_r24 == 0) {
-                        var_r4_3 = *var_r26;
-                        var_r24 = 0x1F;
-                        var_r26++;
-                        var_r25 = var_r4_3 >> 1U;
+                if (magnitude != 0) {
+                    /* A non-zero coefficient carries its sign in the next bit. */
+                    if (bitCount == 0) {
+                        signWord = *in;
+                        bitCount = 0x1F;
+                        in++;
+                        value = signWord >> 1U;
                     } else {
-                        var_r4_3 = var_r25;
-                        var_r25 = var_r25 >> 1U;
-                        var_r24--;
+                        signWord = value;
+                        value = value >> 1U;
+                        bitCount--;
                     }
-                    if (var_r4_3 & 1) var_f1 = var_f28;
-                    else var_f1 = var_f29;
-                    *var_r27 = (f32)var_r5_3 * var_f1;
-                    var_r27++;
+                    if (signWord & 1) signedGain = negBandGain;
+                    else signedGain = bandGain;
+                    *out = (f32)magnitude * signedGain;
+                    out++;
                 } else {
-                    *var_r27 = 0.0f;
-                    var_r27++;
+                    *out = 0.0f;
+                    out++;
                 }
-                var_r3++;
+                index++;
             }
     }
     goto outer_test;
 
 outer_test:
-    if (var_r3 < (u32)arg1) goto decode;
-    ((BitReader8011 *)arg2)->next = var_r26;
-    ((BitReader8011 *)arg2)->value = var_r25;
-    ((BitReader8011 *)arg2)->count = var_r24;
+    if (index < (u32)coefCount) goto decode;
+    ((BitReader8011 *)reader)->next = in;
+    ((BitReader8011 *)reader)->value = value;
+    ((BitReader8011 *)reader)->count = bitCount;
 }
 
 #pragma push
