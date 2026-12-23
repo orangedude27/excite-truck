@@ -372,7 +372,7 @@ weight_done:
     path->y = current->y + (float)(double)weight * (next->y - current->y);
 }
 #pragma scheduling on
-void fn_80266070(PhysCamOffsetCfg *cfg, float *out, float *base, float *vec) {
+void fn_80266070(void *arg0, void *arg1, void *arg2, void *arg3) {
     float scaled[3];
     float mag;
     float f;
@@ -380,12 +380,14 @@ void fn_80266070(PhysCamOffsetCfg *cfg, float *out, float *base, float *vec) {
     float xOut;
     float yOut;
     float zOut;
-    float scale = cfg->scale;
-    scaled[0] = vec[0] * scale;
-    scaled[1] = vec[1] * scale;
-    scaled[2] = vec[2] * scale;
-    mag = PSVECMag(vec);
-    f = cfg->liftScale * mag;
+    float *out = (float *)arg1;
+    float *base = (float *)arg2;
+    float scale = *(float *)((char *)arg0 + 0x10);
+    scaled[0] = *(float *)((char *)arg3 + 0) * scale;
+    scaled[1] = *(float *)((char *)arg3 + 4) * scale;
+    scaled[2] = *(float *)((char *)arg3 + 8) * scale;
+    mag = PSVECMag(arg3);
+    f = *(float *)((char *)arg0 + 0x14) * mag;
     y = scaled[1] + f;
     xOut = base[0] + scaled[0];
     yOut = base[1] + y;
@@ -393,6 +395,7 @@ void fn_80266070(PhysCamOffsetCfg *cfg, float *out, float *base, float *vec) {
     out[0] = xOut;
     out[1] = yOut;
     out[2] = zOut;
+    scaled[1] = y;
 }
 extern float lbl_8055C4C0;
 extern float lbl_80563C2C;
@@ -1756,7 +1759,8 @@ done:
 }
 #pragma dont_inline reset
 
-extern float lbl_80563C20, lbl_80563C2C, lbl_80563C8C, lbl_80563C90, lbl_80563C94;
+extern float lbl_80563C20, lbl_80563C2C;
+extern const float lbl_80563C8C, lbl_80563C90, lbl_80563C94;
 extern float mslSqrt(void*, float, float, float, float, float, float, float, float);
 extern void snapPointToGround(void*, float, float, float, float, float, float, float);
 extern void PSVECCrossProduct(void*, void*, void*);
