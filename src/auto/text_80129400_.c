@@ -147,7 +147,6 @@ void updateAutoRepeat(void *state) {
     }
 }
 
-extern void updateAnalogStickDirections(void *, s32, void *);
 #pragma use_lmw_stmw off
 void updatePadState(void *state, s32 controllerIndex, void *config)
 {
