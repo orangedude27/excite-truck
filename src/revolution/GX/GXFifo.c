@@ -615,6 +615,8 @@ void GXEnableBreakPt(void *break_pt)
 
     ((void (*)(s32))OSRestoreInterrupts)(interruptState);
 }
+// Disable the CP break point: clear its enable bit in the CP status register
+// and forget the address.
 void GXDisableBreakPt(void)
 {
     int savedInterruptState;
