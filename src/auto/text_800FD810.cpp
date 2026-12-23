@@ -846,10 +846,7 @@ struct ArchiveStream {
 extern "C" void *LoadGroup__Q46nw4hbm3snd6detail18SoundArchiveLoaderFUlPQ36nw4hbm3snd22SoundMemoryAllocatablePPvUl(void *self, u32 groupId, void *allocator, void **outWave, u32 blockSize);
 
 #pragma pop
-extern "C" void OSLockMutex(void *);
-extern "C" void OSUnlockMutex(void *);
-extern "C" void *detail_OpenFileStream__Q36nw4hbm3snd12SoundArchiveCFUlPvi(void *, unsigned long, void *, int);
-#pragma push
+extern "C" void DCStoreRange(void *, u32);
 #pragma use_lmw_stmw off
 
 #pragma pop
