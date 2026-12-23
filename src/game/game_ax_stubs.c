@@ -63,7 +63,7 @@ void __AXDSPInitCallback_800B7860(void) {
  * auto_03_801293B4_text, auto_03_80129400_text):
  *
  *   __AXGetStudio_80129164     -> &stkaUnknownName
- *   __AXFXGetLfoSinTable_801297F4 -> &gPadFieldOffsets_
+ *   getPadFieldOffsets -> &gPadFieldOffsets_
  *   __AXDSPInitCallback_801293D0 -> s_flag = 0 (sAXDspInitDone)
  *   __AXGetStudio_80165834     -> &sAXDmaBufferData
  *   __AXDSPInitCallback_801769E0 -> s_flag = 1 (gSoundInitState)
@@ -100,7 +100,7 @@ void* __AXGetStudio_80129164(void) {
     return &stkaUnknownName;
 }
 
-s32* __AXFXGetLfoSinTable_801297F4(void) {
+s32* getPadFieldOffsets(void) {
     return (s32*)gPadFieldOffsets;
 }
 

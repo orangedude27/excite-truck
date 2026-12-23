@@ -173,7 +173,7 @@ public:
     int fieldOffset;
     int pressed = 0;
     if (copyPadStateRecord(padRecord, padIndex) != 0) {
-        fieldOffset = *(int *)(__AXFXGetLfoSinTable_801297F4() + 0x30);
+        fieldOffset = *(int *)(getPadFieldOffsets() + 0x30);
         if (*(padRecord + 0x20 + fieldOffset) != 0)
             pressed = 1;
     }
@@ -289,22 +289,20 @@ unsigned long long fn_80171FF0(void *arg0, int arg1, float angle, float step)
   while (arg1-- > 0)
   {
     float newY, newX, bx, by;
-    float temp;
     off[0] = angle;
     off[1] = 0.0f;
     rad = randFloatInRange(3, 0.0f, 6.2831855f);
-    temp = off[0];
-    x = temp;
+    x = off[0];
     c = (float)cos(rad);
     s = (float)sin(rad);
-    newY = x * s + off[1] * c;
+    newY = off[1] * c + x * s;
     newX = off[0] * c - off[1] * s;
     off[1] = newY;
     off[0] = newX;
     bx = ((float *)arg0)[0];
     by = ((float *)arg0)[1];
-    pos[1] = by + off[1];
     pos[0] = bx + off[0];
+    pos[1] = by + off[1];
     if (isPositionClear(pos) != 0)
     {
       break;

@@ -255,7 +255,7 @@ void fn_8026B8A0(void) {
 extern s32 isTileCaptureActive(void);
 extern s32 __AXGetStackHead_80137CFC(s32);
 extern s32 copyPadStateRecord(f32 *, s32);
-extern u8 *__AXFXGetLfoSinTable_801297F4(void);
+extern u8 *getPadFieldOffsets(void);
 extern s32 lbl_8055F4EC;
 extern u8 lbl_8055F500;
 extern s32 restoreSavedInputState(f32 *);
@@ -552,7 +552,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
             var_r3 = 0;
         }
         if (copyPadStateRecord(&(*(f32 *)(localFrame + (0x2a4 - 0x10))), var_r3) != 0) {
-            temp_r0 = (*(s32 *)((u8 *)(__AXFXGetLfoSinTable_801297F4()) + (0x28)));
+            temp_r0 = (*(s32 *)((u8 *)(getPadFieldOffsets()) + (0x28)));
             if (temp_r0 >= 0) {
                 temp_r5 = *((u8 *)(localFrame + 0x2b4) + temp_r0);
                 if (((s32) temp_r5 != 0) && ((s32) lbl_8055F500 == 0)) {
