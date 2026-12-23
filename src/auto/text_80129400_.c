@@ -11,7 +11,7 @@ s32 RjoyIsPadConnected(s32);
 void *copyPadStateRecord(void *arg0, int arg1);
 extern u8 gPadFieldOffsets[];
 extern u8 sJoyUpdateLabel[];
-extern u8 lbl_8055DFD0;
+extern u8 sAnalogInputEnabled;
 extern f32 lbl_80561248;
 extern f32 lbl_8056124C;
 extern void pollControllerSnapshots(void);
@@ -84,7 +84,7 @@ void recordInputAction(s32 action, s32 controllerIndex) {
     /* From analog axes in inputSource, derive directional press flags when enabled, detect newly-pressed directions, store flags/active marker, and emit an action if a new direction was pressed. */
     if (inputSource[0] != 0) {
         directionFlags = *(s32*)(inputState + 0x5C);
-        if (directionFlags == 0 && inputSource[1] != 0 && lbl_8055DFD0 != 0) {
+        if (directionFlags == 0 && inputSource[1] != 0 && sAnalogInputEnabled != 0) {
             axisValue = *(f32*)(inputState + 0x1C);
             if (axisValue < lbl_80561248) {
                 directionFlags |= 8;
@@ -204,7 +204,7 @@ void updatePadState(void *state, s32 controllerIndex, void *config)
     RjoyInit();
     addBgCallback(pollControllerSnapshots, sJoyUpdateLabel);
     initPadConfigDefaults();
-    lbl_8055DFD0 = 1;
+    sAnalogInputEnabled = 1;
     memset(gPadFieldOffsets, -1, 0x38);
     rjoyInitFieldOffsets(gPadFieldOffsets);
 }
