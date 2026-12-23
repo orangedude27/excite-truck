@@ -63,7 +63,6 @@ void initBaseObject(void * __restrict object) {
     *(short *)((char *)object + 0x38) = kField38Init;
 }
 
-/* Trampoline during SeqHeap setup: forward (id, object+0x34, object) to writePhysicsDebugChunk. */
 /* Constructor helper for model instances: forwards (id, descriptor stream at object+0x34, object) to writePhysicsDebugChunk. */ void appendInitRecord(void *instance, long recordId) {
     writePhysicsDebugChunk(recordId, (long)instance + 0x34, (long)instance);
 }
