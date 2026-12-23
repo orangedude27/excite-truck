@@ -168,7 +168,7 @@ extern "C" void fillLineParams(void *arg0, void *arg1) {
     }
 }
 #pragma pop
-#pragma scheduling invalid_target
+#pragma scheduling 603
 extern void buildAiExceptionList(void *, int);
 extern void fillLineParams(void *, void *);
 extern const char sExceptionsSection[];
