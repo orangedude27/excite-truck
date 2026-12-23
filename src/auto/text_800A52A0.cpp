@@ -3563,17 +3563,18 @@ finish:
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 getEntryInfo(void *arg0) {
+/* Looks one directory entry up for a file-info block: builds the requested path, asks the FAT layer for the entry at the current directory index, then copies that entry's time/date/size, attribute and 8.3 name into the block, preferring the volume's five-slot cache when it already knows the entry. */
+extern "C" s32 getEntryInfo(void *fileInfo) {
     struct Local {
-        u32 value8;
-        s32 valueC;
-        u8 path[0x10];
-        u8 temp[0x10];
-        u8 input[0x38];
-        u8 parsed[0x240];
+        u32 entryIndex;      /* out: index of the directory entry found */
+        s32 entrySector;     /* out: sector/offset of that entry */
+        u8 path[0x10];       /* PF path context holding the requested name */
+        u8 temp[0x10];       /* scratch for the entry iterator */
+        u8 input[0x38];      /* directory-iterator state */
+        u8 parsed[0x240];    /* the parsed on-disc directory entry */
     } local;
 
-    u8 *object = (u8 *)arg0;
+    u8 *info = (u8 *)fileInfo;   /* the caller's file-info block being filled in */
     s32 result;
     s32 index;
     s32 offset;
@@ -3582,67 +3583,67 @@ extern "C" s32 getEntryInfo(void *arg0) {
     u16 key2;
     u8 *volume;
 
-    local.valueC = 0;
-    local.value8 = 0;
+    local.entrySector = 0;
+    local.entryIndex = 0;
     index = 0;
-    if ((M2C_FIELD(arg0, u32 *, 0x14) & 1) == 1) {
-        result = initPathStringRange(local.path, (s32)(object + 0x1C), 1);
+    if ((M2C_FIELD(fileInfo, u32 *, 0x14) & 1) == 1) {
+        result = initPathStringRange(local.path, (s32)(info + 0x1C), 1);
     } else {
-        result = initPathStringRange(local.path, (s32)(object + 0x444), 2);
+        result = initPathStringRange(local.path, (s32)(info + 0x444), 2);
     }
     if (result != 0) {
         return result;
     }
-    setPathLocalStr(local.path, object + 0x1C);
-    while (local.value8 < 0xF423F) {
-        if (M2C_FIELD(arg0, u32 *, 0x10) >= 0xF423F) {
+    setPathLocalStr(local.path, info + 0x1C);
+    while (local.entryIndex < 0xF423F) {
+        if (M2C_FIELD(fileInfo, u32 *, 0x10) >= 0xF423F) {
             return 10;
         }
-        *(s32 *)(local.parsed + 0x234) = M2C_FIELD(arg0, s32 *, 0xC);
+        *(s32 *)(local.parsed + 0x234) = M2C_FIELD(fileInfo, s32 *, 0xC);
         VFiPFENT_InitIterator(local.input, local.temp,
-                    (s32)M2C_FIELD(arg0, void **, 8),
+                    (s32)M2C_FIELD(fileInfo, void **, 8),
                     (s32)(local.parsed + 0x234));
         result = ((s32 (*)(void *, void *, s32, s32, s32, s32, s32 *, s32 *))findVFiPDirectoryEntry)(
-            local.input, local.parsed, (s32)M2C_FIELD(arg0, u32 *, 0x10),
-            (s32)local.path, (s32)M2C_FIELD(arg0, u8 *, 0x1B), 0,
-            &local.valueC, (s32 *)&local.value8);
+            local.input, local.parsed, (s32)M2C_FIELD(fileInfo, u32 *, 0x10),
+            (s32)local.path, (s32)M2C_FIELD(fileInfo, u8 *, 0x1B), 0,
+            &local.entrySector, (s32 *)&local.entryIndex);
         if (result != 0) {
             return result;
         }
-        M2C_FIELD(arg0, u32 *, 0x10) = local.value8 + 1;
-        if ((local.value8 - 0xF0000) == 0x423F) {
+        M2C_FIELD(fileInfo, u32 *, 0x10) = local.entryIndex + 1;
+        if ((local.entryIndex - 0xF0000) == 0x423F) {
             return 3;
         }
         break;
     }
 
-    strCopyBytes((char *)(object + 0x22D), (char *)(local.parsed + 0x20E));
-    if ((M2C_FIELD(arg0, u32 *, 0x14) & 2) == 2) {
+    strCopyBytes((char *)(info + 0x22D), (char *)(local.parsed + 0x20E));
+    if ((M2C_FIELD(fileInfo, u32 *, 0x14) & 2) == 2) {
         ((s32 (*)(s16 *, s32))VFiPFPATH_transformInUnicode)(
-            (s16 *)(object + 0x64C), (s32)(object + 0x22D));
+            (s16 *)(info + 0x64C), (s32)(info + 0x22D));
     }
 
     if (*(u16 *)local.parsed != 0) {
         if ((((u32)vfManagerBlock[0x60 / 4] & 2U) == 2U)) {
             vfManagerBlock[0x60 / 4] = (vfManagerBlock[0x60 / 4] & ~3) | 1;
             VFiPFPATH_transformFromUnicodeToNormal(
-                (u16 *)(object + 0x23A), (u16 *)local.parsed);
+                (u16 *)(info + 0x23A), (u16 *)local.parsed);
             vfManagerBlock[0x60 / 4] = (vfManagerBlock[0x60 / 4] & ~3) | 2;
         } else {
             VFiPFPATH_transformFromUnicodeToNormal(
-                (u16 *)(object + 0x23A), (u16 *)local.parsed);
+                (u16 *)(info + 0x23A), (u16 *)local.parsed);
         }
-        if ((M2C_FIELD(arg0, u32 *, 0x14) & 2) == 2) {
-            strCopyWide((u16 *)(object + 0x666), (u16 *)local.parsed);
+        if ((M2C_FIELD(fileInfo, u32 *, 0x14) & 2) == 2) {
+            strCopyWide((u16 *)(info + 0x666), (u16 *)local.parsed);
         }
     } else {
-        object[0x23A] = 0;
-        if ((M2C_FIELD(arg0, u32 *, 0x14) & 2) == 2) {
-            *(u16 *)(object + 0x666) = 0;
+        info[0x23A] = 0;
+        if ((M2C_FIELD(fileInfo, u32 *, 0x14) & 2) == 2) {
+            *(u16 *)(info + 0x666) = 0;
         }
     }
 
-    volume = (u8 *)M2C_FIELD(arg0, void **, 8);
+    volume = (u8 *)M2C_FIELD(fileInfo, void **, 8);
     if (*(s32 *)(volume + 0x161C) != 0) {
         key0 = *(u32 *)(local.parsed + 0x22C);
         key1 = *(u32 *)(local.parsed + 0x238);
@@ -3650,19 +3651,19 @@ extern "C" s32 getEntryInfo(void *arg0) {
         key2 = *(u16 *)(local.parsed + 0x23C);
         offset = 0;
         while (index < 5) {
-            u8 *entry = volume + offset;
-            u32 flags = *(u32 *)(entry + 0x40);
+            u8 *cacheEntry = volume + offset;
+            u32 flags = *(u32 *)(cacheEntry + 0x40);
             if ((flags & 1) != 0 && (flags & 2) != 0 &&
-                key0 == *(u32 *)(entry + 0x2A8) &&
-                key1 == *(u32 *)(entry + 0x2B4) &&
-                key2 == *(u16 *)(entry + 0x2B8)) {
-                *(u32 *)(object + 0x228) = *(u32 *)((volume + 0x2A4) + (index * 0x29C));
-                *(u16 *)(object + 0x224) = *(u16 *)((u8 *)M2C_FIELD(arg0, void **, 8) + index * 0x29C + 0x2A0);
-                *(u16 *)(object + 0x226) = *(u16 *)((u8 *)M2C_FIELD(arg0, void **, 8) + index * 0x29C + 0x2A2);
-                object[0x22C] = ((u8 *)M2C_FIELD(arg0, void **, 8))[index * 0x29C + 0x298];
-                object[0x18] = ((u8 *)M2C_FIELD(arg0, void **, 8))[index * 0x29C + 0x286];
-                object[0x19] = ((u8 *)M2C_FIELD(arg0, void **, 8))[index * 0x29C + 0x287];
-                object[0x1A] = ((u8 *)M2C_FIELD(arg0, void **, 8))[index * 0x29C + 0x288];
+                key0 == *(u32 *)(cacheEntry + 0x2A8) &&
+                key1 == *(u32 *)(cacheEntry + 0x2B4) &&
+                key2 == *(u16 *)(cacheEntry + 0x2B8)) {
+                *(u32 *)(info + 0x228) = *(u32 *)((volume + 0x2A4) + (index * 0x29C));
+                *(u16 *)(info + 0x224) = *(u16 *)((u8 *)M2C_FIELD(fileInfo, void **, 8) + index * 0x29C + 0x2A0);
+                *(u16 *)(info + 0x226) = *(u16 *)((u8 *)M2C_FIELD(fileInfo, void **, 8) + index * 0x29C + 0x2A2);
+                info[0x22C] = ((u8 *)M2C_FIELD(fileInfo, void **, 8))[index * 0x29C + 0x298];
+                info[0x18] = ((u8 *)M2C_FIELD(fileInfo, void **, 8))[index * 0x29C + 0x286];
+                info[0x19] = ((u8 *)M2C_FIELD(fileInfo, void **, 8))[index * 0x29C + 0x287];
+                info[0x1A] = ((u8 *)M2C_FIELD(fileInfo, void **, 8))[index * 0x29C + 0x288];
                 break;
             }
             offset += 0x29C;
@@ -3670,14 +3671,14 @@ extern "C" s32 getEntryInfo(void *arg0) {
         }
     }
 
-    if (*(s32 *)((u8 *)M2C_FIELD(arg0, void **, 8) + 0x161C) == 0 || index == 5) {
-        *(u32 *)(object + 0x228) = *(u32 *)(local.parsed + 0x228);
-        *(u16 *)(object + 0x224) = *(u16 *)(local.parsed + 0x224);
-        *(u16 *)(object + 0x226) = *(u16 *)(local.parsed + 0x226);
-        object[0x22C] = local.parsed[0x21C];
-        object[0x18] = local.parsed[0x20A];
-        object[0x19] = local.parsed[0x20B];
-        object[0x1A] = local.parsed[0x20C];
+    if (*(s32 *)((u8 *)M2C_FIELD(fileInfo, void **, 8) + 0x161C) == 0 || index == 5) {
+        *(u32 *)(info + 0x228) = *(u32 *)(local.parsed + 0x228);
+        *(u16 *)(info + 0x224) = *(u16 *)(local.parsed + 0x224);
+        *(u16 *)(info + 0x226) = *(u16 *)(local.parsed + 0x226);
+        info[0x22C] = local.parsed[0x21C];
+        info[0x18] = local.parsed[0x20A];
+        info[0x19] = local.parsed[0x20B];
+        info[0x1A] = local.parsed[0x20C];
     }
     return 0;
 }
