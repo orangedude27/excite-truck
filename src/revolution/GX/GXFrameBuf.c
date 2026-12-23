@@ -93,6 +93,7 @@ void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht)
     SET_REG_FIELD(__GXData->cpDispSize, 8, 24, 0x4A);
 }
 
+/* Sets the texture-copy source rectangle (pixel coords, size stored as width/height minus one) in the CP registers. */
 void GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht)
 {
     __GXData->cpTexSrc = 0;
