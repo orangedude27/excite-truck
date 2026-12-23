@@ -13,15 +13,16 @@ extern void MRModel_ReleaseModel(s32);
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern void initBaseObject(void*);
 #pragma cplusplus on
-class Dummy_801EAB90 {
+/* Virtual layout of the base object (vtable gBaseObjectVTable): 7 int-argument slots. */
+class BaseObjectClass {
 public:
-    virtual void d0(int);
-    virtual void d1(int);
-    virtual void d2(int);
-    virtual void d3(int);
-    virtual void d4(int);
-    virtual void d5(int);
-    virtual void m6(int);
+    virtual void vfunc0(int);
+    virtual void vfunc1(int);
+    virtual void vfunc2(int);
+    virtual void vfunc3(int);
+    virtual void vfunc4(int);
+    virtual void vfunc5(int);
+    virtual void updateWithOffset(int);
 };
 #pragma cplusplus off
 extern void copyTransformFields();
@@ -35,14 +36,12 @@ extern float kIdentityMatrixOne;
 extern float kIdentityMatrixZero;
 extern short kField38MinusTwo;
 extern u8 gBaseObjectVTable[];
-#define kBaseVTable gBaseObjectVTable
-#define kField38Init kField38MinusTwo /* -2 */
 void initBaseObject(void * __restrict object) {
     /* Initialize a base sound object: install the base vtable, set the embedded
      * transform to the identity-like pattern [1,0,0,0]*3, and default +0x38 to -2. */
     float b;
     float a;
-    void *vptr = &kBaseVTable;
+    void *vptr = (void *)gBaseObjectVTable;
     float *p = (float *)object;
     a = kIdentityMatrixOne;
     b = kIdentityMatrixZero;
@@ -60,7 +59,7 @@ void initBaseObject(void * __restrict object) {
     p[10] = b;
     p[11] = b;
     p[12] = b;
-    *(short *)((char *)object + 0x38) = kField38Init;
+    *(short *)((char *)object + 0x38) = kField38MinusTwo;
 }
 
 /* Constructor helper for model instances: forwards (id, descriptor stream at object+0x34, object) to writePhysicsDebugChunk. */ void appendInitRecord(void *instance, long recordId) {
@@ -71,7 +70,7 @@ void initBaseObject(void * __restrict object) {
 extern "C" void updateWorldObject(void *wobject, int value) {
     /* Forward value plus this object's +0x34 offset to its virtual slot 8. */
     int offset = *(int *)((char *)wobject + 0x34);
-    ((Dummy_801EAB90 *)wobject)->m6(value + offset);
+    ((BaseObjectClass *)wobject)->updateWithOffset(value + offset);
 }
 #pragma cplusplus off
 void copyTransformFields(void *dest, const void *src) {
