@@ -339,7 +339,8 @@ void updateAllPadStates(void) {
     } while (index < 4);
 }
 
-/* Always-on feature flag: control/widget key-to-value registration is always enabled; callers gate inserting an entry into the global name/value table on this nonzero result. */
+/* Feature gate that is compiled in: always returns nonzero so callers always take the
+   widget key/value registration path. */
 s32 isWidgetTrackingEnabled(void) {
     return 1;
 }
