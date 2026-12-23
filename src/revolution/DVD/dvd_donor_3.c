@@ -1011,7 +1011,8 @@ static void stateCoverClosed_CMD(DVDCommandBlock* block) {
     DVDLowReadDiskID(&CurrDiskID, cbForStateCoverClosed);
 }
 
-/* Cover-close interrupt handler: stamps the interrupt type, then dispatches to the timeout, security-error, ID-check (with retry reset) or generic-error state. */ static void cbForStateCoverClosed(u32 intType) {
+/* Cover-close interrupt handler: stamps the interrupt type, then dispatches to the timeout, security-error, ID-check (with retry reset) or generic-error state. */
+static void cbForStateCoverClosed(u32 intType) {
     StampIntType(intType);
 
     if (intType == DVD_INTTYPE_TIME) {
