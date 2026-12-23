@@ -307,7 +307,7 @@ void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, 
     gxdt->lastWriteWasXF = FALSE;
 }
 
-/* Enables the Z-texture (depth dithering) compare: packs the bias and op into the Z-bias register and maps the texture format to its compare mode (24-bit and unknown formats use GX_TF_Z24X8's slot). */ /* Sets the Z-texture operation, depth format and bias. */
+/* Sets the Z-texture operation, depth format and bias: the bias goes in one RAS register and the format/op code in the next (unknown formats use the 24-bit slot). */
 void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
     u32 biasReg;
     u32 formatReg;
