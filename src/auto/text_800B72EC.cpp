@@ -5257,7 +5257,7 @@ return result;
 
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
+/* Open SD card device deviceId through IOS (path from sdCardPaths, errors reported via sdCardMessages), store the handle in the caller's device info block and reset its counters; returns 0xC1000000 if the SD library heap is not up. */ extern "C" s32 openSdCardDevice(s32 deviceId, void **deviceInfoOut) {
     const char *pathTable;
     const char *messages = sdCardMessages;
     u32 zero;
@@ -5267,13 +5267,13 @@ extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
     if (sdLibHeap < 0) {
         returnValue = (s32)0xC1000000;
     } else {
-        if ((u32)arg0 >= 4) {
+        if ((u32)deviceId >= 4) {
             OSReport(messages + 0x498);
             return -4;
         }
 
         {
-            u32 ptr = (u32)*arg1;
+            u32 ptr = (u32)*deviceInfoOut;
             zero = 0;
             if (ptr == zero) {
                 OSReport(messages + 0x4BC);
@@ -5282,29 +5282,29 @@ extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
         }
 
         pathTable = (const char *)sdCardPaths;
-        handle = IOS_Open(pathTable + ((u32)arg0 << 5), 0);
+        handle = IOS_Open(pathTable + ((u32)deviceId << 5), 0);
         if (handle < 0) {
             if (handle == -2) {
                 OSReport(messages + 0x2DC,
-                         pathTable + (arg0 * 0x20));
+                         pathTable + (deviceId * 0x20));
             } else if (handle == -6) {
                 OSReport(messages + 0x2F0,
-                         pathTable + (arg0 * 0x20));
+                         pathTable + (deviceId * 0x20));
             } else {
                 OSReport(messages + 0x304,
-                         pathTable + (arg0 * 0x20), handle);
+                         pathTable + (deviceId * 0x20), handle);
             }
         }
 
-        *(s32 *)*arg1 = handle;
-        if (*(s32 *)*arg1 < 0) {
+        *(s32 *)*deviceInfoOut = handle;
+        if (*(s32 *)*deviceInfoOut < 0) {
             returnValue = -1;
             OSReport(messages + 0x4E0);
         }
 
-        *(s32 *)((u8 *)*arg1 + 0x24) = 0;
-        *(s32 *)((u8 *)*arg1 + 0x18) = 0x4000;
-        *(s32 *)((u8 *)*arg1 + 0x20) = 0;
+        *(s32 *)((u8 *)*deviceInfoOut + 0x24) = 0;
+        *(s32 *)((u8 *)*deviceInfoOut + 0x18) = 0x4000;
+        *(s32 *)((u8 *)*deviceInfoOut + 0x20) = 0;
     }
     return returnValue;
 }
