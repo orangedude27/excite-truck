@@ -7,7 +7,7 @@ extern unsigned int lbl_8055D7F8;
 extern unsigned char *lbl_8055D7FC;
 extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
-extern int OSDisableInterrupts(void);
+                                     
 extern double cos(double);
 extern double mslSqrt(float);
 extern float lbl_80560AEC;
