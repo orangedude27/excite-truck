@@ -11,7 +11,6 @@ extern unsigned char l2cu_lcb_disconnecting(void);
 #include <stdarg.h>
 #include <printf.h>
 #include "revolution/BTE/stack/include/btm_api.h"
-struct BtaHhFindMessages { u8 found[0x24]; u8 inUse[0x34]; u8 limit[0x2C]; };
 #include "revolution/BTE/stack/include/gap_api.h"
 #define btm_sco_chk_pend_unpark btm_sco_chk_pend_unpark_old2
 #include "revolution/BTE/stack/btm/btm_int.h"
