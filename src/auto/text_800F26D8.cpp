@@ -3168,7 +3168,7 @@ extern "C" const char lbl_8032687C[];
 #define AUX_BUS_COUNT      4                            /* aux buses a player sends to */
 #define STRM_FX_SEND(p, bus) (*(f32 *)((u8 *)(p) + 0x480 + (bus) * 4)) /* 0x480 FX send level of one aux bus */
 
-extern "C" const char lbl_803268AC[];
+extern "C" const char kBusOutOfRangeMsg[];
 
 extern "C" const char lbl_803268E4[];
 

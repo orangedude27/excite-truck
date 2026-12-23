@@ -2202,13 +2202,13 @@ extern "C" f32 getStrmPlayerMainOutVolume(void *player) { return *(f32 *)((u8 *)
 #define AUX_BUS_COUNT      4                            /* aux buses a player sends to */
 #define STRM_FX_SEND(p, bus) (*(f32 *)((u8 *)(p) + 0x480 + (bus) * 4)) /* 0x480 FX send level of one aux bus */
 
-extern "C" const char lbl_803268AC[];
+extern "C" const char kBusOutOfRangeMsg[];
 extern "C" void SetFxSend__Q46nw4hbm3snd6detail10StrmPlayerFQ36nw4hbm3snd6AuxBusf(void *self, s32 bus, f32 value) {
     /* Set the FX send amount for an aux bus (0 <= bus < 3) on this sequence
      * player, updating the stored send level with interrupts disabled. */
     int valid = 0;
     if (bus >= 0 && bus < 3) valid = 1;
-    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x309, lbl_803268AC, bus, 0, 3);
+    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x309, kBusOutOfRangeMsg, bus, 0, 3);
     u32 token = OSDisableInterrupts();
     *(f32 *)((u8 *)self + 0x464 + bus * 4) = value;
     OSRestoreInterrupts(token);
@@ -2217,11 +2217,11 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail10StrmPlayerFQ36nw4hbm3snd6AuxBus
 extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail10StrmPlayerCFQ36nw4hbm3snd6AuxBus(void *self, s32 bus) {
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...);
     extern const char kStrmPlayerCppFile[];
-    extern const char lbl_803268AC[];
+    extern const char kBusOutOfRangeMsg[];
     s32 isBusValid = 0;
     /* Return the FX send level for aux bus 0-2 from this seq player (+0x464), panicking if the bus index is out of range. */
     if (bus >= 0 && bus < 3) isBusValid = 1;
-    if (isBusValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x310, lbl_803268AC, bus, 0, 3);
+    if (isBusValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x310, kBusOutOfRangeMsg, bus, 0, 3);
     return *(f32 *)((u8 *)self + 0x464 + bus * 4);
 }
 
