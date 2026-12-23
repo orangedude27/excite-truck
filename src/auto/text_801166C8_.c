@@ -4711,48 +4711,87 @@ void decodeRunLengthBandBlock(void *band, void *reader) {
 }
 
 void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
- u32 *p;
- u32 bits, n, width, tree, sign, mask;
- s32 out;
- u32 w2;
- u8 *dst, *table, *lut;
- if(M2C_FIELD(arg0,u32*,0)!=M2C_FIELD(arg0,u32*,4)) return;
- n=M2C_FIELD(arg1,u32*,8); width=M2C_FIELD(arg0,u32*,0x28); p=M2C_FIELD(arg1,u32**,4); bits=M2C_FIELD(arg1,u32*,0);
- if(n<width){u32 x=*p++; out=(bits|(x<<n))&(-1U>>(32-width)); bits=x>>(width-n); n=n+32-width;} else {out=bits&(-1U>>(32-width)); bits>>=width; n-=width;}
- if(out){
-  dst=M2C_FIELD(arg0,u8**,0x2C); M2C_FIELD(arg0,u8**,0)=dst; M2C_FIELD(arg0,u8**,4)=dst+out;
-  w2=M2C_FIELD(arg0,u32*,0x20); table=M2C_FIELD(arg0,u8**,0x24); lut=(u8*)arg0+0x10;
-  tree=M2C_FIELD(arg2,u32*,0x180);
-  if(n==0){sign=*p++; bits=sign>>1; n=31;} else {sign=bits; bits>>=1; n--;}
-  if(sign&1) out=-20-out;
-  mask=-1U>>(32-w2);
-  do {
-   u32 entry;
-   u32 w = *(u32*)((u8*)arg2+tree*4+0x100);
-   u32 v, c;
-   out--;
-   if(n>=w){
-    u32 entry=(*(u8**)((u8*)arg2+tree*4+0x140))[bits&(-1U>>(32-w))];
-    tree=((u8 (*)[16])arg2)[tree][entry&15]; entry>>=4; bits>>=entry; n-=entry;
-   } else {
-    u32 x=*p;
-    u32 entry=(*(u8**)((u8*)arg2+tree*4+0x140))[(bits|(x<<n))&(-1U>>(32-w))];
-    tree=((u8 (*)[16])arg2)[tree][entry&15]; entry>>=4;
-    if(n>=entry){bits>>=entry;n-=entry;} else {p++; bits=x>>(entry-n); n=n+32-entry;}
-   }
-   if(n>=w2){
-    u32 entry=table[bits&mask]; v=lut[entry&15]; entry>>=4; bits>>=entry; n-=entry;
-   } else {
-    u32 x=*p;
-    u32 entry=table[(bits|(x<<n))&mask]; v=lut[entry&15]; entry>>=4;
-    if(n>=entry){bits>>=entry;n-=entry;} else {p++; bits=x>>(entry-n); n=n+32-entry;}
-   }
-   c=v|(tree<<4); v=c&127; if(c&128)v=(u8)(-v); *dst++=v+128;
-  } while(out>0);
-  if(out < -22) memset(M2C_FIELD(arg0,u8**,0x2C),*(u8*)M2C_FIELD(arg0,u8**,0x2C),-(out+21));
-  M2C_FIELD(arg2,u32*,0x180)=tree;
- } else {dst=M2C_FIELD(arg0,u8**,0x2C);M2C_FIELD(arg0,u8**,4)=dst;M2C_FIELD(arg0,u8**,0)=dst+4;}
- M2C_FIELD(arg1,u32**,4)=p;M2C_FIELD(arg1,u32*,0)=bits;M2C_FIELD(arg1,u32*,8)=n;
+    u32 *src;
+    u32 value, remain, index, node, bit, mask;
+    s32 count;
+    u32 width;
+    u8 *out, *lookup, *table;
+    if (*(u32 *)arg0 != *(u32 *)((u8 *)arg0 + 4)) return;
+    remain = *(u32 *)((u8 *)arg1 + 8);
+    index = *(u32 *)((u8 *)arg0 + 0x28);
+    src = *(u32 **)((u8 *)arg1 + 4);
+    value = *(u32 *)arg1;
+    if (remain < index) {
+        u32 next = *src++;
+        count = (value | (next << remain)) & (0xffffffffU >> (32 - index));
+        value = next >> (index - remain);
+        remain = remain + 32 - index;
+    } else {
+        count = value & (0xffffffffU >> (32 - index));
+        value >>= index;
+        remain -= index;
+    }
+    if (count != 0) {
+        out = *(u8 **)((u8 *)arg0 + 0x2c);
+        width = *(u32 *)((u8 *)arg0 + 0x20);
+        table = (u8 *)arg0 + 0x10;
+        lookup = *(u8 **)((u8 *)arg0 + 0x24);
+        *(u8 **)arg0 = out;
+        *(u8 **)((u8 *)arg0 + 4) = out + count;
+        node = *(u32 *)((u8 *)arg2 + 0x180);
+        if (remain == 0) { bit = *src++; value = bit >> 1; remain = 31; }
+        else { bit = value; value >>= 1; remain--; }
+        if (bit & 1) count = -20 - count;
+        mask = 0xffffffffU >> (32 - width);
+        do {
+            u32 n = *(u32 *)((u8 *)arg2 + node * 4 + 0x100);
+            u32 tmp;
+            count--;
+            if (remain >= n) {
+                u32 entry = (*(u8 **)((u8 *)arg2 + node * 4 + 0x140))[value & (0xffffffffU >> (32 - n))];
+                node = *((u8 *)arg2 + node * 16 + (entry & 15));
+                entry >>= 4;
+                value >>= entry; remain -= entry;
+            } else {
+                u32 next = *src;
+                u32 bits = value | (next << remain);
+                u32 entry = (*(u8 **)((u8 *)arg2 + node * 4 + 0x140))[bits & (0xffffffffU >> (32 - n))];
+                node = *((u8 *)arg2 + node * 16 + (entry & 15));
+                entry >>= 4;
+                if (remain >= entry) { value >>= entry; remain -= entry; }
+                else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
+            }
+            {
+                u32 next, entry;
+                if (remain >= width) {
+                    entry = lookup[value & mask];
+                    tmp = table[entry & 15];
+                    entry >>= 4;
+                    value >>= entry; remain -= entry;
+                } else {
+                    next = *src;
+                    entry = lookup[(value | (next << remain)) & mask];
+                    tmp = table[entry & 15];
+                    entry >>= 4;
+                    if (remain >= entry) { value >>= entry; remain -= entry; }
+                    else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
+                }
+            }
+            {
+                u32 c = tmp | (node << 4);
+                u32 v = c & 127;
+                if (c & 128) v = (u8)(-v);
+                *out++ = v + 128;
+            }
+        } while (count > 0);
+        if (count < -22) memset(*(u8 **)((u8 *)arg0 + 0x2c), **(u8 **)((u8 *)arg0 + 0x2c), -(count + 21));
+        *(u32 *)((u8 *)arg2 + 0x180) = node;
+    } else {
+        out = *(u8 **)((u8 *)arg0 + 0x2c);
+        *(u8 **)((u8 *)arg0 + 4) = out; *(u8 **)arg0 = out + 4;
+    }
+    *(u32 **)((u8 *)arg1 + 4) = src;
+    *(u32 *)arg1 = value; *(u32 *)((u8 *)arg1 + 8) = remain;
 }
 
 #pragma push
