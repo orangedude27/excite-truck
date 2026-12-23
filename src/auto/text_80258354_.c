@@ -383,7 +383,7 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
 }
 /* Look up a named UI object in the manager's table (0x48-byte UIObjectEntry
  * records, case-insensitive) and return the width of the picture it shows via
- * getPictureWidth, or 0.0f (lbl_80563AD0) when the name is not found. */
+    * getPictureWidth, or 0.0f when the name is not found. */
 float getUIObjectPictureWidth(void *mgr, const char *name) {
     int index = 0;
     int offset = 0;
