@@ -2198,7 +2198,7 @@ extern "C" f32 getStrmPlayerMainOutVolume(void *player) { return *(f32 *)((u8 *)
  * level per aux bus (nw4hbm::snd::AuxBus); the setters update the array with
  * interrupts off.  The library's own message still calls the bus "remoteIndex". */
 #define SND_STRMPLAYER_CPP ((const char *)kStrmPlayerCppFile) /* "snd_StrmPlayer.cpp" */
-#define STR_REMOTE_OOB     ((const char *)lbl_803268E4) /* "remoteIndex is out of bounds(%d)\n%d <= remoteIndex < %d not satisfied" */
+#define STR_REMOTE_OOB     ((const char *)kRemoteIndexOutOfRangeMsg) /* "remoteIndex is out of bounds(%d)\n%d <= remoteIndex < %d not satisfied" */
 #define AUX_BUS_COUNT      4                            /* aux buses a player sends to */
 #define STRM_FX_SEND(p, bus) (*(f32 *)((u8 *)(p) + 0x480 + (bus) * 4)) /* 0x480 FX send level of one aux bus */
 
@@ -2237,12 +2237,12 @@ extern "C" s32 getStrmPlayerOutputLineFlag(void *strmPlayer) {
     return *(s32 *)((u8 *)strmPlayer + 0x458);
 }
 
-extern "C" const char lbl_803268E4[];
+extern "C" const char kRemoteIndexOutOfRangeMsg[];
 extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_800FC7B4(void *self, s32 bus, f32 value) {
     /* Set this sequence player's FX send level for an aux bus, with interrupt-safe update. */
     int valid = 0;
     if (bus >= 0 && bus < 4) valid = 1;
-    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x322, lbl_803268E4, bus, 0, 4);
+    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x322, kRemoteIndexOutOfRangeMsg, bus, 0, 4);
     u32 token = OSDisableInterrupts();
     *(f32 *)((u8 *)self + 0x470 + bus * 4) = value;
     OSRestoreInterrupts(token);
@@ -2254,7 +2254,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_8
     if (auxBus >= 0 && auxBus < 4)
         isValidBus = 1;
     if (isValidBus == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x329, lbl_803268E4, auxBus, 0, 4);
+        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x329, kRemoteIndexOutOfRangeMsg, auxBus, 0, 4);
     return *(f32 *)(self + auxBus * 4 + 0x470);
 }
 
@@ -2273,13 +2273,13 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
 extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_800FC974(void *self, s32 bus) {
     /* nw4hbm::snd::detail::SeqPlayer::GetFxSend(AuxBus) const: return FX send level for bus 0..3
        (stored at self+0x480), panicking if out of range. Strings: kStrmPlayerCppFile="snd_SeqPlayer.cpp",
-       lbl_803268E4="remoteIndex is out of bounds...". */
+       kRemoteIndexOutOfRangeMsg="remoteIndex is out of bounds...". */
     s32 isValidBus = 0;
     if (bus >= 0 && bus < 4) {
         isValidBus = 1;
     }
     if (isValidBus == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x336, lbl_803268E4, bus, 0, 4);
+        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x336, kRemoteIndexOutOfRangeMsg, bus, 0, 4);
     }
     return *(f32 *)((u8 *)self + 0x480 + bus * 4);
 }

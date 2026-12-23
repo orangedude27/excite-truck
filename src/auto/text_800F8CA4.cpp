@@ -2758,13 +2758,13 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC508(void);
  * level per aux bus (nw4hbm::snd::AuxBus); the setters update the array with
  * interrupts off.  The library's own message still calls the bus "remoteIndex". */
 #define SND_STRMPLAYER_CPP ((const char *)kStrmPlayerCppFile) /* "snd_StrmPlayer.cpp" */
-#define STR_REMOTE_OOB     ((const char *)lbl_803268E4) /* "remoteIndex is out of bounds(%d)\n%d <= remoteIndex < %d not satisfied" */
+#define STR_REMOTE_OOB     ((const char *)kRemoteIndexOutOfRangeMsg) /* "remoteIndex is out of bounds(%d)\n%d <= remoteIndex < %d not satisfied" */
 #define AUX_BUS_COUNT      4                            /* aux buses a player sends to */
 #define STRM_FX_SEND(p, bus) (*(f32 *)((u8 *)(p) + 0x480 + (bus) * 4)) /* 0x480 FX send level of one aux bus */
 
 extern "C" const char kBusOutOfRangeMsg[];
 
-extern "C" const char lbl_803268E4[];
+extern "C" const char kRemoteIndexOutOfRangeMsg[];
 
 extern "C" void InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(void* player, s32 priority);
 
