@@ -4808,19 +4808,21 @@ void fn_8011D378(void *arg0, void *arg1, void *arg2) {
                 if (remain >= entry) { value >>= entry; remain -= entry; }
                 else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
             }
-            if (remain >= width) {
-                u32 entry = lookup[value & mask];
-                tmp = table[entry & 15];
-                entry >>= 4;
-                value >>= entry; remain -= entry;
-            } else {
-                u32 next = *src;
-                u32 idx = (value | (next << remain)) & mask;
-                u32 entry = lookup[idx];
-                tmp = table[entry & 15];
-                entry >>= 4;
-                if (remain >= entry) { value >>= entry; remain -= entry; }
-                else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
+            {
+                u32 next, entry;
+                if (remain >= width) {
+                    entry = lookup[value & mask];
+                    tmp = table[entry & 15];
+                    entry >>= 4;
+                    value >>= entry; remain -= entry;
+                } else {
+                    next = *src;
+                    entry = lookup[(value | (next << remain)) & mask];
+                    tmp = table[entry & 15];
+                    entry >>= 4;
+                    if (remain >= entry) { value >>= entry; remain -= entry; }
+                    else { value = next >> (entry - remain); src++; remain = remain + 32 - entry; }
+                }
             }
             *out++ = tmp | (node << 4);
         } while (count > 0);
@@ -5464,9 +5466,11 @@ typedef struct { u32 old; u32 cur; } Idx8011FC2C;
 void fn_8011FE20(u32 **arg0, u32 arg1) {
     void *newBuffer;
     void *newSizes;
-    u32 base;
     u32 rounded;
+    u32 base;
     u32 extra;
+    u32 baseRem;
+    u32 rem;
     if (lbl_80559950 == gAxfxBufferCount) {
         newBuffer = axfxAllocBlock(lbl_80559950 << 4);
         newSizes = (u8 *)newBuffer + (lbl_80559950 << 3);
@@ -5481,7 +5485,9 @@ void fn_8011FE20(u32 **arg0, u32 arg1) {
     }
     base = (u32)gAxfxPendingSize;
     rounded = arg1 + 0x1F;
-    extra = (((base >> 5) & 0x1F) + 0x21 - ((rounded >> 5) & 0x1F)) % 0x20;
+    baseRem = (base >> 5) & 0x1F;
+    rem = (rounded >> 5) & 0x1F;
+    extra = (baseRem + 0x21 - rem) & 0x1F;
     arg1 = rounded & ~0x1F;
     arg1 += extra << 5;
     gAxfxPendingSize = (void *)(base + arg1);
