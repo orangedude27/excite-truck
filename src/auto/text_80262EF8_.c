@@ -42,7 +42,7 @@ extern float lbl_80563B90;
    then install the base and the derived widget vtable on the controller object
    and register its destructor. */
 void initTimedUiGroup(void) {
-    registerStaticDtorOnChain_placeholder(&sTimedUiGroupDtorRecord);
+    fn_8000D838(&sTimedUiGroupDtorRecord);
     sTimedUiGroupObj.vtable = sEmptyWidgetVtable;
     sTimedUiGroupObj.unk_18 = lbl_80563B90;
     sTimedUiGroupMenuState.unk4 = 0x7B;
