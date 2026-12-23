@@ -1189,13 +1189,6 @@ extern "C" void *__dt__Q36nw4hbm3snd9SoundHeapFv(void *, int);
 
 extern "C" s32 fn_800F65F0(void *, void **, u32, s32, s32, s32, void *, s32);
 
-extern "C" void *__dt__Q36nw4hbm3snd18SoundArchivePlayerFv(void *, s32);
-
-extern "C" void detail_AttachSound__Q36nw4hbm3snd11SoundHandleFPQ46nw4hbm3snd6detail10BasicSound(void **handle, void *sound);
-
-
-extern void DetachSound__Q34nw4r3snd11SoundHandleFv(void **handle);
-
 
 #pragma push
 #pragma small_data off
