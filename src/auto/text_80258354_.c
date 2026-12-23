@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern float lbl_80563AD0;
+extern float gPictureDepth;
 extern float getPictureWidth(int, int);
 extern float getPictureHeight(int, int);
 extern void drawPictureScaled(int, int, int, float, float, float, float);
@@ -327,7 +327,7 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
   {
     y += lbl_80563ACC * height;
   }
-  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, width, height, *((int *) (index + 0x44)), colorIndex);
+  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, gPictureDepth, width, height, *((int *) (index + 0x44)), colorIndex);
 }
 #pragma opt_common_subs off
 /* Find the named entry in the UI object manager's table (0x48-byte UIObjectEntry records, case-insensitive) and draw its art-set picture scaled by `scale`; flags 2/4 anchor x right/centre and 0x40/0x10 anchor y below/centre; colorIndex tints the quad. */ void drawUIObjectPictureScaled(void *mgr, const char *name, int flags, int colorIndex, float x, float y, float scale)
@@ -379,7 +379,7 @@ void drawUIObjectPicture(void *mgr, const char *name, int flags, int colorIndex,
   {
     y += lbl_80563ACC * s;
   }
-  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, lbl_80563AD0, c, s, *((int *) (index + 0x44)), colorIndex);
+  ((void (*)(int, float, float, float, float, float, int, int)) drawPictureScaled)(*((int *) (index + 0x40)), x, y, gPictureDepth, c, s, *((int *) (index + 0x44)), colorIndex);
 }
 /* Look up a named UI object in the manager's table (0x48-byte UIObjectEntry
  * records, case-insensitive) and return the width of the picture it shows via
@@ -394,7 +394,7 @@ loop:
     if (((unsigned int)__cntlzw(result) >> 5)) {
         /* Match: stop scanning (both arms go to `found`; the split keeps the
          * target's beq/b branch pair). */
-        if (lbl_80563AD0) goto found;
+        if (gPictureDepth) goto found;
         else goto found;
     }
     offset += 0x48;
@@ -407,7 +407,7 @@ found:
         UIObjectEntry *entry = (UIObjectEntry *)((char *)*(unsigned int *)((char *)mgr + 4) + index * 0x48);
         return getPictureWidth((int)entry->art, entry->item);
     }
-    return lbl_80563AD0;
+    return gPictureDepth;
 }
 
 /* Look up a named UI object in the manager's table (0x48-byte UIObjectEntry
@@ -421,7 +421,7 @@ float getUIObjectPictureHeight(void *mgr, int name) {
 loop:
     compareResult = stricmp((const char *)(*(unsigned int *)((char *)mgr + 4) + offset), (const char *)name);
     if (((unsigned int)__cntlzw(compareResult) >> 5)) {
-        if (lbl_80563AD0) goto found;
+        if (gPictureDepth) goto found;
         else goto found;
     }
     offset += 0x48;
@@ -434,7 +434,7 @@ found:
         UIObjectEntry *entry = (UIObjectEntry *)((char *)*(unsigned int *)((char *)mgr + 4) + index * 0x48);
         return getPictureHeight((int)entry->art, entry->item);
     }
-    return lbl_80563AD0;
+    return gPictureDepth;
 }
 
 #pragma push
@@ -699,7 +699,7 @@ void setNamedSoundVolume(void *mgr, const char *name, float value) {
 loop:
     cmp = stricmp((const char *)(*(unsigned int *)((char *)mgr + 0xD9C) + offset), name);
     if (((unsigned int)__cntlzw(cmp) >> 5)) {
-        if (lbl_80563AD0) goto found;
+        if (gPictureDepth) goto found;
         else goto found;
     }
     offset += 0x2C;
