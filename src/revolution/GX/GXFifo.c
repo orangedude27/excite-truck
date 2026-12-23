@@ -442,6 +442,7 @@ void GXGetGPStatus(GXBool* overhi, GXBool* underlow, GXBool* readIdle, GXBool* c
     *brkpt = (int)GET_REG_FIELD(__GXData->cpStatus, 1, 4);
 }
 
+// Return the CPU FIFO state (flushing first) in fifo; false when none is set.
 GXBool GXGetCPUFifo(GXFifoObj* fifo)
 {
     __GXFifoObj* realFifo = (__GXFifoObj*)fifo;
