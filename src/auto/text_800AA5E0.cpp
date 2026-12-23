@@ -1849,7 +1849,6 @@ extern "C" s32 fn_800AB0C0(u8 *p_ent, u32 arg1)
   }
   return 0;
 }
-#pragma pop
 
 extern "C" s32 VFiPFENT_findEmptyTailSFN(void *, void *, u32 *);
 extern "C" s32 VFiPFPATH_parseShortNameNumeric(char *, u32);
