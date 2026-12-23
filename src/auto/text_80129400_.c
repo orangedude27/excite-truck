@@ -233,8 +233,8 @@ void shutdownPadInput(void) {
     RjoyShutdown();
 }
 
-/* Count how many of the 4 controller ports report connected/ready. */
-/* Count how many of the 4 controller ports report connected/ready. */ s32 countConnectedPads(void) {
+/* Counts how many of the 4 controller ports report a connected pad. */
+s32 countConnectedPads(void) {
     s32 count = 0;
     s32 port = 0;
     do {
