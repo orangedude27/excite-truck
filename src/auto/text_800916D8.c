@@ -361,7 +361,6 @@ typedef struct {
 } tBTA_HH_CB_MATCH;
 
 extern u8 btmControlBlock[];
-extern char btmCancelRemoteDeviceNameLogStr[];
 extern void bteLogMsg0(u32, void *);
 extern s32 btsnd_hcic_link_key_neg_reply_800843D8(u8 *);
 extern BOOLEAN l2c_link_hci_conn_comp(UINT8 status, UINT16 handle, UINT8 *p_bda);
