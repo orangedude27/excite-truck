@@ -675,7 +675,7 @@ typedef struct t_l2c_ccb_view {
 extern void l2c_init(void);
 extern char lbl_803181F0[];
 extern void fn_80089E40(void *, u8, void *);
-extern u8 lbl_803151D8[];
+extern u8 btaHhDebugStrings[];
 extern char lbl_8031801C[];
 extern char lbl_80318040[];
 extern char lbl_8031806C[];
@@ -1949,7 +1949,7 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
 void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
     u16 sm_event = 0x1710;
     void *p504;
-    u8 *base504 = lbl_803151D8;
+    u8 *base504 = btaHhDebugStrings;
     BT_HDR *pdata = arg3;
     u8 xx;
     if (sBtaTraceLevel >= 5) {
@@ -5094,7 +5094,7 @@ extern u32 euartEnabled;
 extern char btmWrongDevHandleStr[];
 extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
-extern u8 lbl_803151D8[];
+extern u8 btaHhDebugStrings[];
 extern char lbl_80319EC0[];
 extern char lbl_8031669C[];
 

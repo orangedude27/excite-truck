@@ -675,7 +675,7 @@ typedef struct t_l2c_ccb_view {
 extern void l2c_init(void);
 extern char lbl_803181F0[];
 extern void fn_80089E40(void *, u8, void *);
-extern u8 lbl_803151D8[];
+extern u8 btaHhDebugStrings[];
 extern char lbl_8031801C[];
 extern char lbl_80318040[];
 extern char lbl_8031806C[];
@@ -4858,7 +4858,7 @@ extern u32 euartEnabled;
 extern char btmWrongDevHandleStr[];
 extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
-extern u8 lbl_803151D8[];
+extern u8 btaHhDebugStrings[];
 extern char lbl_80319EC0[];
 extern char lbl_8031669C[];
 
