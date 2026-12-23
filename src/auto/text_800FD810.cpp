@@ -1197,15 +1197,7 @@ extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self);
 #pragma push
 #pragma small_data off
 #pragma use_lmw_stmw off
-extern "C" void* __dt__Q36nw4hbm3snd9SoundHeapFv(void* self, int shouldDelete);
-
 #pragma pop
-extern "C" void soundHeapCreate(void* self);
-
-
-extern "C" void DisposeCallbackFunc__Q36nw4hbm3snd9SoundHeapFPvUlPv(void* start,
-                                                                    unsigned long size,
-                                                                    void* user);
 
 
 #pragma push
