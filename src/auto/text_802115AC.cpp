@@ -1899,34 +1899,35 @@ extern "C" s32 lbl_802F9EA4[];
 extern "C" u8 sEmptyItemLabel;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-extern "C" s32 loadTransitionFile(void *arg0) {
+/* Transition-file dialog: unless a single movie is playing, log the file name with the shared message format strings and run a two-entry UI dialog (a label showing the file name and an OK button with id 0xD) over the shared descriptor flow. */
+extern "C" s32 loadTransitionFile(void *fileName) {
     struct Header { s32 v[5]; };
     struct MenuEntry { void *label; s32 type; void *value; s32 flags; s32 id; };
     struct Menu { struct MenuEntry entries[2]; struct Header footer; };
-    struct Menu menu;
+    struct Menu dialog;
     struct Header header;
-    u8 *base = kNoLastLayoutSentinel;
+    u8 *dataBlob = kNoLastLayoutSentinel;
     if (isSingleMovieMode() == 0) {
-        Abend_Log((const char *)(base + 0x72C), arg0);
-        menu.entries[0].type = 3;
-        menu.entries[0].label = (void *)(base + 0x750);
-        menu.entries[0].value = arg0;
-        menu.entries[0].flags = 0;
-        menu.entries[0].id = 0;
-        menu.entries[1].type = 6;
-        menu.entries[1].label = (void *)&sEmptyItemLabel;
-        menu.entries[1].value = 0;
-        menu.entries[1].flags = -2;
-        menu.entries[1].id = 0xD;
-        menu.footer.v[0] = lbl_80490510[0];
-        menu.footer.v[1] = lbl_80490510[1];
-        menu.footer.v[2] = lbl_80490510[2];
-        menu.footer.v[3] = lbl_80490510[3];
-        menu.footer.v[4] = lbl_80490510[4];
+        Abend_Log((const char *)(dataBlob + 0x72C), fileName);
+        dialog.entries[0].type = 3;
+        dialog.entries[0].label = (void *)(dataBlob + 0x750);
+        dialog.entries[0].value = fileName;
+        dialog.entries[0].flags = 0;
+        dialog.entries[0].id = 0;
+        dialog.entries[1].type = 6;
+        dialog.entries[1].label = (void *)&sEmptyItemLabel;
+        dialog.entries[1].value = 0;
+        dialog.entries[1].flags = -2;
+        dialog.entries[1].id = 0xD;
+        dialog.footer.v[0] = lbl_80490510[0];
+        dialog.footer.v[1] = lbl_80490510[1];
+        dialog.footer.v[2] = lbl_80490510[2];
+        dialog.footer.v[3] = lbl_80490510[3];
+        dialog.footer.v[4] = lbl_80490510[4];
         header = *(struct Header *)lbl_802F9EA4;
-        header.v[1] = (s32)&menu;
+        header.v[1] = (s32)&dialog;
         ((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(header.v, -999, -999, 1);
-        Abend_Log((const char *)(base + 0x760), arg0);
+        Abend_Log((const char *)(dataBlob + 0x760), fileName);
     }
 }
 #pragma scheduling on
@@ -2172,8 +2173,7 @@ extern "C" s32 runMessageDialogFlow(s32 arg0, s32 arg1, s32 arg2) {
     s32 state, zero;
     s32 context0, context2, context3, context4;
     s32 value0, value1, value2, value3, value4;
-    s32 labelD3F8, labelD404, labelB820, labelB824, labelB830;
-    register s32 labelB860;
+    s32 labelD3F8, labelD404, labelB820, labelB824, labelB830, labelB860;
 
     stack[0] = 2;
     labelD3F8 = (s32)lbl_8033D3F8;
@@ -2299,8 +2299,8 @@ extern "C" s32 fn_80214FE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         struct MenuEntry entries[6];
         struct Header footer;
     };
-    struct Menu menu;
     struct DialogObj obj;
+    struct Menu menu;
     struct Header header;
     s32 state;
     s32 result;
