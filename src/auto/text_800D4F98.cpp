@@ -3199,7 +3199,7 @@ extern u16 readBitStreamBits(u8 *arg0, s32 arg1, u32 *arg2);
 extern "C" void fn_800C2A88(volatile s32 *, volatile s32 *, volatile s32 *, volatile s32 *);
 extern "C" void fn_800C2C18(s32 *, s32 *, s32 *, s32 *);
 extern "C" void fn_800C2DBC(s32 *, s32 *, s32 *);
-extern "C" void fn_800C2F98(s32 *, s32 *, s32 *);
+extern "C" void scaleMirrorSamples9(s32 *, s32 *, s32 *);
 extern "C" void fn_800C21D8(s32 *, s32 *);
 extern "C" void fn_800C1E88(const s32 *, const s32 *, s32 *);
 extern "C" void combinePairsPlain(volatile u32 *, const volatile u32 *, const volatile u32 *);
@@ -3281,7 +3281,7 @@ extern "C" void fn_800C2DBC(s32 *arg0, s32 *arg1, s32 *arg2);
 
 
 extern "C" s32 lbl_8031D778[];
-extern "C" void fn_800C2F98(s32 *in, s32 *out, s32 *negOut);
+extern "C" void scaleMirrorSamples9(s32 *in, s32 *out, s32 *negOut);
 
 
 extern "C" const s32 lbl_8031D790[];

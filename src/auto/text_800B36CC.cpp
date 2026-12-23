@@ -17456,7 +17456,7 @@ u16 readBitStreamBits(u8 *arg0, s32 arg1, u32 *arg2) {
 extern "C" void fn_800C2A88(volatile s32 *, volatile s32 *, volatile s32 *, volatile s32 *);
 extern "C" void fn_800C2C18(s32 *, s32 *, s32 *, s32 *);
 extern "C" void fn_800C2DBC(s32 *, s32 *, s32 *);
-extern "C" void fn_800C2F98(s32 *, s32 *, s32 *);
+extern "C" void scaleMirrorSamples9(s32 *, s32 *, s32 *);
 extern "C" void fn_800C21D8(s32 *, s32 *);
 extern "C" void fn_800C1E88(const s32 *, const s32 *, s32 *);
 extern "C" void combinePairsPlain(volatile u32 *, const volatile u32 *, const volatile u32 *);
@@ -17510,7 +17510,7 @@ extern "C" u32 fn_800C0E7C(TransformState800C *self, s32 (*a90)[36], s32 (*a48)[
                             fn_800C2590(*p90, *p48, p4, p4b);
                         else
                             fn_800C280C(*p90, *p48, p4, p4b);
-                        fn_800C2F98(&(*p90)[18], *p48, &(*p48)[17]);
+                        scaleMirrorSamples9(&(*p90)[18], *p48, &(*p48)[17]);
                     }
                     if (*flags & 4) {
                         if (!(i & 1))
@@ -18134,7 +18134,7 @@ extern "C" void fn_800C2DBC(s32 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 extern "C" s32 lbl_8031D778[];
-extern "C" void fn_800C2F98(s32 *in, s32 *out, s32 *negOut) {
+extern "C" void scaleMirrorSamples9(s32 *in, s32 *out, s32 *negOut) {
     const s32 *k = lbl_8031D778;
     s32 zero = 0;
     s32 value;
