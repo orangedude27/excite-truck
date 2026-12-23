@@ -492,6 +492,8 @@ GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback cb)
     return oldcb;
 }
 
+// Set up the CP interrupt handler, remember the current thread and clear the
+// FIFO state.
 void __GXFifoInit()
 {
     __OSSetInterruptHandler(__OS_INTERRUPT_PI_CP, GXCPInterruptHandler);
