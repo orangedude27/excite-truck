@@ -8548,8 +8548,8 @@ extern "C" void fn_800C2DBC(s32 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 extern "C" s32 lbl_8031D778[];
-extern "C" void scaleMirrorSamples9(s32 *in, s32 *out, s32 *negOut) {
-    const s32 *k = lbl_8031D778;
+/* Split 9 samples into forward out[i] and mirrored negOut[-i]: the first 6 pass through with the mirror zeroed, the last 3 are scaled by the Q20 coefficient pairs in lbl_8031D778. */ extern "C" void scaleMirrorSamples9(s32 *in, s32 *out, s32 *negOut) {
+    const s32 *coeffs = lbl_8031D778;
     s32 zero = 0;
     s32 value;
     s32 coefficient;
@@ -8566,9 +8566,9 @@ extern "C" void scaleMirrorSamples9(s32 *in, s32 *out, s32 *negOut) {
     value = in[5]; out[5] = value; negOut[-5] = zero;
 
     value = in[6];
-    coefficient = *k++;
+    coefficient = *coeffs++;
     product = (s64)value * coefficient;
-    coefficient = *k++;
+    coefficient = *coeffs++;
     result = (s32)(product >> 20);
     second = (s64)value * coefficient;
     negative = (s32)(second >> 20);
@@ -8576,9 +8576,9 @@ extern "C" void scaleMirrorSamples9(s32 *in, s32 *out, s32 *negOut) {
     negOut[-6] = negative;
 
     value = in[7];
-    coefficient = *k++;
+    coefficient = *coeffs++;
     product = (s64)value * coefficient;
-    coefficient = *k++;
+    coefficient = *coeffs++;
     second = (s64)value * coefficient;
     result = (s32)(product >> 20);
     negative = (s32)(second >> 20);
@@ -8586,9 +8586,9 @@ extern "C" void scaleMirrorSamples9(s32 *in, s32 *out, s32 *negOut) {
     negOut[-7] = negative;
 
     value = in[8];
-    coefficient = *k++;
+    coefficient = *coeffs++;
     product = (s64)value * coefficient;
-    coefficient = *k++;
+    coefficient = *coeffs++;
     second = (s64)value * coefficient;
     result = (s32)(product >> 20);
     negative = (s32)(second >> 20);
