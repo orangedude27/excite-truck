@@ -155,15 +155,15 @@ bool SoundArchiveFileReader::ReadSound3DParam(u32 id, SoundArchive::Sound3DParam
         return false;
     }
 
-    SoundArchiveFile::Sound3DParam const* arParam = Util::GetDataRefAddress0(pSrc->param3dRef, mInfo);
+    SoundArchiveFile::Sound3DParam const* arParam3d = Util::GetDataRefAddress0(pSrc->param3dRef, mInfo);
 
-    if (arParam == NULL) {
+    if (arParam3d == NULL) {
         return false;
     }
 
-    param->flags = arParam->flags;
-    param->decayCurve = arParam->decayCurve;
-    param->decayRatio = arParam->decayRatio;
+    param->flags = arParam3d->flags;
+    param->decayCurve = arParam3d->decayCurve;
+    param->decayRatio = arParam3d->decayRatio;
 
     return true;
 }
