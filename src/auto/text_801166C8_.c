@@ -8566,6 +8566,8 @@ void fn_80124AD8(void *arg0, void *arg1)
   ((f32 *) arg0)[15] = (f32) (temp_f5_3 - temp_f6_4);
 }
 
+#pragma push
+#pragma scheduling off
 void fn_80124CE8(void *arg0, void *arg1) {
     f32 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v30, v29, v28, v27, v26, v25, v24, v23, v22, v21, v20, v19;
     f32 temp;
@@ -8576,10 +8578,10 @@ void fn_80124CE8(void *arg0, void *arg1) {
     v4 = ((f32 *)arg0)[12];
     v9 = v1 - v0;
     v7 = v1 + v0;
-    v10 = v5 + v4;
-    v8 = v5 - v4;
     v3 = ((f32 *)arg0)[2];
+    v10 = v5 + v4;
     v2 = ((f32 *)arg0)[11];
+    v8 = v5 - v4;
     v6 = v3 - v2;
     v28 = ((f32 *)arg1)[4];
     v2 = v3 + v2;
@@ -8686,8 +8688,7 @@ void fn_80124CE8(void *arg0, void *arg1) {
     ((f32 *)arg0)[14] = v1;
     ((f32 *)arg0)[15] = v0;
 }
-
-#pragma opt_propagation off
+#pragma pop
 /* Fixed-size (n == 8) forward FFT, called by fftForwardTransform: combine the four
  * +/-0x10 pairs into sums and differences, then fold those across +/-8 with a sign
  * swap on the second half to write the eight in-place complex outputs (re/im pairs).
