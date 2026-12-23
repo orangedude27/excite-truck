@@ -434,12 +434,12 @@ void StackAlloc_copyInt(int arg0, const void *arg1, int arg2);
 #pragma push
 #pragma scheduling 603
 void StackAlloc_copyInt(int arg0, const void *arg1, int arg2) {
-    extern int lbl_804DB458[];
+    extern int gGxIntParams[];
     extern signed char lbl_8055FE58;
     const int *src = (const int *)arg1;
     register int i;
     for (i = 0; i < arg2; i++) {
-        lbl_804DB458[arg0 + i] = src[i];
+        gGxIntParams[arg0 + i] = src[i];
     }
     lbl_8055FE58 = 1;
 }

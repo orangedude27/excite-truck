@@ -2026,7 +2026,7 @@ void fn_802D0EEC(void) {
     extern unsigned int lbl_8055FD74;
     extern unsigned int gTevColor2;
     extern unsigned char lbl_8055FE58;
-    extern int lbl_804DB458[];
+    extern int gGxIntParams[];
     extern float lbl_80564FC4;
     extern unsigned short gNoBlendMode;
     extern unsigned short gAppliedBlendMode;
@@ -2127,7 +2127,7 @@ void fn_802D0EEC(void) {
     }
 
     if (lbl_8055FE58 != 0) {
-        packed = ((unsigned int (*)(unsigned int))gxArgbToRgba)(lbl_804DB458[1]);
+        packed = ((unsigned int (*)(unsigned int))gxArgbToRgba)(gGxIntParams[1]);
         tevColor[3] = packed;
         tevColor[0] = packed >> 24;
         tevColor[1] = packed >> 16;
