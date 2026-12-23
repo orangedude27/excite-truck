@@ -1214,9 +1214,6 @@ extern "C" void *__ct__Q36nw4hbm3snd9SoundHeapFv(void *self);
 
 #pragma pop
 
-extern void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound_800F8880(void *player, void *sound);
-
-
 #pragma push
 #pragma opt_common_subs off
 
