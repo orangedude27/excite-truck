@@ -4710,7 +4710,7 @@ void decodeRunLengthBandBlock(void *band, void *reader) {
     *(u32 *)reader = value; *(u32 *)((u8 *)reader + 8) = bitCount;
 }
 
-void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
+void decodeSignedTreeBandBlock(void *arg0, void *arg1, void *arg2) {
     u32 *src;
     u32 value, remain, index, node, bit, mask;
     s32 count;
@@ -5398,7 +5398,7 @@ void binkInitPlaneSizes(void *planeSizes, u32 width) {
 }
 
 extern void binkDecodeBandPattern(void *, void *);
-extern void fn_8011D0E8(void *, void *, void *);
+extern void decodeSignedTreeBandBlock(void *, void *, void *);
 extern void decodeGroupCodedBandBlock(void *, void *, void *);
 s32 *fn_8011E0B4(s32 arg0, s32 arg1, s32 width, s32 height, s32 format, s32 *buffers, s32 offset, s32 flags) {
     u8 work[0x450];
@@ -5412,7 +5412,7 @@ s32 *fn_8011E0B4(s32 arg0, s32 arg1, s32 width, s32 height, s32 format, s32 *buf
     *(s32 *)(base + 0) = zero;
     *(s32 *)(base + 8) = zero;
     *(s32 *)(base + 0x414) = rowBytes;
-    decode = (format & 0x8000) ? fn_8011D0E8 : decodeGroupCodedBandBlock;
+    decode = (format & 0x8000) ? decodeSignedTreeBandBlock : decodeGroupCodedBandBlock;
     *(void **)(base + 0x408) = (void *)decode;
     initBandState(buffers[0], base + 0x1D0, 0x200, width, 4, 1, 0);
     initBandState(buffers[1], base + 0x1A0, 0x200, (u32)width >> 1, 4, 1, 0);
