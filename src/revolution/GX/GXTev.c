@@ -259,7 +259,7 @@ void GXSetTevKColor(GXTevKColorID id, GXColor color) {
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel rasSel, GXTevSwapSel texSel) {
+/* Sets the raster/tex swap-mode selects of one TEV stage in its TEVA register's top two fields. */ void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel rasSel, GXTevSwapSel texSel) {
     u32* reg = &gxdt->teva[stage];
     GX_SET_REG(*reg, rasSel, 30, 31);
     GX_SET_REG(*reg, texSel, 28, 29);
