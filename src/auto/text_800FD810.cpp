@@ -441,11 +441,6 @@ extern "C" s32 isFieldNonzero(void *obj) __attribute__((noinline)) {
 extern "C" s32 getSoundIdFromLabelString(void *archive, s32 labelString);
 
 
-M2C_UNK GetSoundType__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUl(s32);
-
-M2C_UNK ReadSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive9SoundInfo(s32);
-
-M2C_UNK ReadSeqSoundInfo__Q46nw4hbm3snd6detail22SoundArchiveFileReaderCFUlPQ46nw4hbm3snd12SoundArchive12SeqSoundInfo(s32);
 extern "C" s32 soundArchiveReadSeqSoundInfo(void *archive);
 
 
