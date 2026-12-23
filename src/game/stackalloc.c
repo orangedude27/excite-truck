@@ -431,6 +431,8 @@ if (arg2 > 0)
 }
 void StackAlloc_copyInt(int arg0, const void *arg1, int arg2);
 #pragma opt_propagation on
+#pragma push
+#pragma scheduling 603
 void StackAlloc_copyInt(int arg0, const void *arg1, int arg2) {
     extern int lbl_804DB458[];
     extern signed char lbl_8055FE58;
@@ -441,6 +443,7 @@ void StackAlloc_copyInt(int arg0, const void *arg1, int arg2) {
     }
     lbl_8055FE58 = 1;
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling invalid_target
@@ -859,23 +862,28 @@ void StackAlloc_applyCurrent(void *record) {
     }
     alloc->status = entry->status;
 }
-void fn_802DABA4(const float *arg0_in) {
-  const float * arg0;
+void fn_802DABA4(const float *arg0) {
     float sp[12];
-  arg0 = arg0_in;
-  arg0_in = 0;
-    sp[0] = arg0[0] * 10.0f;
-    sp[1] = arg0[1] * 10.0f;
-    sp[2] = arg0[2] * 10.0f;
-    sp[3] = arg0[0] * -10.0f;
-    sp[4] = arg0[1] * -10.0f;
-    sp[5] = arg0[2] * -10.0f;
-    sp[6] = arg0[3] * 10.0f;
-    sp[7] = arg0[4] * 10.0f;
-    sp[8] = arg0[5] * 10.0f;
-    sp[9] = arg0[3] * -10.0f;
-    sp[10] = arg0[4] * -10.0f;
-    sp[11] = arg0[5] * -10.0f;
+    float temp;
+    float pos;
+    float neg;
+    do {
+    temp = arg0[0];
+    pos = 10.0f;
+    sp[0] = temp * pos;
+    sp[1] = arg0[1] * pos;
+    sp[2] = arg0[2] * pos;
+    neg = -10.0f;
+    sp[3] = arg0[0] * neg;
+    sp[4] = arg0[1] * neg;
+    sp[5] = arg0[2] * neg;
+    sp[6] = arg0[3] * pos;
+    sp[7] = arg0[4] * pos;
+    sp[8] = arg0[5] * pos;
+    sp[9] = arg0[3] * neg;
+    sp[10] = arg0[4] * neg;
+    sp[11] = arg0[5] * neg;
+    } while (0);
     StackAlloc_applyCurrent(StackAlloc_queueVec3(0x4C, sp, 4));
 }
 
