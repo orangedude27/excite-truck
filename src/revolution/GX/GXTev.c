@@ -367,7 +367,7 @@ void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
     GX_BP_LOAD_REG(*reg);
 
     gxdt->lastWriteWasXF = FALSE;
-    gxdt->gxDirtyFlags |= 1;
+    gxdt->gxDirtyFlags |= GX_DIRTY_SU_TEX;
 }
 
 void GXSetNumTevStages(u8 count) {
