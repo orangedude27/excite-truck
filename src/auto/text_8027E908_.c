@@ -513,6 +513,9 @@ extern "C" void fn_8027EEE4(int arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma use_lmw_stmw off
+#pragma opt_propagation off
 extern "C" void fn_8027F09C(int arg0) {
     extern void boundedSprintf(char *, int, const char *, ...);
     extern int getLocalizedText(int);
@@ -532,18 +535,22 @@ extern "C" void fn_8027F09C(int arg0) {
     int b0, b1, b2, b3, b4;
     int a0, a2, a3, a4;
     register int c7d8, six, b860, minusTwo, thirteen;
-    register int z0 = 0, z1 = 0, z2 = 0;
+    register int z0, z1, z2;
+    register int three;
 
     boundedSprintf(local.buffer, 0x64, base + 0x3D8, arg0);
+    z0 = 0;
     local.args[5] = z0;
     local.args[6] = 5;
     local.args[7] = (int)lbl_804B3018;
+    z1 = 0;
     local.args[8] = z0;
     local.args[9] = z0;
     result1 = getLocalizedText((int)(base + 0x40C));
     local.args[12] = result1;
     local.args[10] = (int)&lbl_8055C7D0;
     local.args[11] = 3;
+    z2 = 0;
     local.args[13] = z1;
     local.args[14] = z0;
     result2 = getLocalizedText((int)local.buffer);
@@ -594,9 +601,6 @@ extern "C" void fn_8027F09C(int arg0) {
     ((int (*)(int *, int, int, int))runDescriptorUiFlow)(
         local.args, -0x3E7, -0x3E7, 1);
 }
-
-#pragma cplusplus off
-#pragma dont_inline reset
 #pragma pop
 
 struct AnimWaitList {
@@ -1452,10 +1456,14 @@ extern "C" int fn_802808D0(void) {
             return -1;
         }
         static int isActive(void *entry) {
+            struct Entry {
+                char pad[0x60];
+                CheckObj *obj;
+            };
+            Entry *e = (Entry *)entry;
             int active = 0;
-            if (*(void **)((char *)entry + 0x60) != 0) {
-                if (getResetRequestedFlag() != 0 ||
-                    ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
+            if (e->obj != 0) {
+                if (getResetRequestedFlag() != 0 || e->obj->f7()) {
                     active = 1;
                 }
             }
@@ -1477,15 +1485,7 @@ extern "C" int fn_802808D0(void) {
 
     index = Finder::find(gUiEntryList.items, gUiEntryList.count, (void *)gSelectedEntry);
     if (index >= 0) {
-        int active = 0;
-        void *entry = gUiEntryList.items[index];
-        if (*(void **)((char *)entry + 0x60) != 0) {
-            if (getResetRequestedFlag() != 0 ||
-                ((CheckObj *)*(void **)((char *)entry + 0x60))->f7()) {
-                active = 1;
-            }
-        }
-        if (active) {
+        if (Finder::isActive(gUiEntryList.items[index])) {
             ((void (*)(char *, int, const char *, ...))boundedSprintf)(
                 buffer, 0x1E, lbl_80348480,
                 Finder::getSlot((void *)gSelectedEntry) + 1);
@@ -2710,12 +2710,12 @@ extern "C" int fn_80283B58(void) {
             i++;
             if (i >= count) i = 0;
         } while (items[i]->sub == 0 && i != idx);
-        if (i >= 0 && i < list.count && items[i]->sub != 0) {
+        if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && items[i]->sub != 0) {
             selectedEbiEntry = (void *)items[i];
         } else {
             selectedEbiEntry = 0;
         }
-        if (i >= 0 && i < list.count && items[i]->sub != 0) {
+        if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && items[i]->sub != 0) {
             obj = items[i];
             if (obj != 0) {
                 const char *s;
