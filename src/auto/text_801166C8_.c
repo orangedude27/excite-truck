@@ -3,7 +3,7 @@
 #include <types.h>
 typedef struct { f32 x, y; } V2_80121848;
 extern void fn_8012440C(void *, void *);
-extern void fn_80124CE8(void *, void *);
+extern void fftSplitSwapKernel(void *, void *);
 extern f64 cos(f64);
 extern f64 sin(f64);
 extern f32 lbl_80561210;
@@ -346,8 +346,9 @@ u32 multiplyDivide(s32 arg0, s32 arg1, s32 arg2) {
     u32 var_r7;
     u32 sep_var_r7;
 
-    temp_r8 = (s32)(((u64)(u32)arg0 * (u32)arg1) >> 32);
-    temp_r9 = (u32)arg0 * (u32)arg1;
+    u64 prod = (u64)(u32)arg0 * (u32)arg1;
+    temp_r8 = (u32)(prod >> 32);
+    temp_r9 = (u32)prod;
     if ((((u32)arg2 & ((u32)arg2 - 1)) == 0)) {
         temp_r3 = __cntlzw((u32)arg2);
         return ((u32)temp_r8 << (temp_r3 + 1)) | (temp_r9 >> (0x1F - temp_r3));
@@ -7835,13 +7836,13 @@ void fftSplitCore(s32 count, void *out, s32 twiddleBaseIndex, void *twiddleBase)
     } else {
         void *twiddles = (u8 *)twiddleTable + ((twiddleBaseIndex - 0x10) * 4);
         fn_80124AD8(out, twiddles);
-        fn_80124CE8((u8 *)out + 0x40, twiddles);
+        fftSplitSwapKernel((u8 *)out + 0x40, twiddles);
         fn_80124AD8((u8 *)out + 0x80, twiddles);
         fn_80124AD8((u8 *)out + 0xC0, twiddles);
     }
 }
 extern void fn_8012440C(void *, void *);
-extern void fn_80124CE8(void *, void *);
+extern void fftSplitSwapKernel(void *, void *);
 /* Mirror-branch twin of fftSplitCore: run the four quarter-size butterfly kernels over dst (count 0x40 or 0x80) with the mirrored twiddle branch on quarters 1 and 3. */ void fftSplitCoreMirror(s32 count, void *dst, s32 srcIndex, void *src) {
     /* Apply one of two DCT/transform kernels to dst based on count, using src at the given index offsets. */
     void *twiddleTable = src;
@@ -7858,9 +7859,9 @@ extern void fn_80124CE8(void *, void *);
     } else {
         void *twiddles = (u8 *)twiddleTable + ((srcIndex - 0x10) * 4);
         fn_80124AD8(dst, twiddles);
-        fn_80124CE8((u8 *)dst + 0x40, twiddles);
+        fftSplitSwapKernel((u8 *)dst + 0x40, twiddles);
         fn_80124AD8((u8 *)dst + 0x80, twiddles);
-        fn_80124CE8((u8 *)dst + 0xC0, twiddles);
+        fftSplitSwapKernel((u8 *)dst + 0xC0, twiddles);
     }
 }
 
@@ -8568,7 +8569,7 @@ void fn_80124AD8(void *arg0, void *arg1)
 
 #pragma push
 #pragma scheduling off
-void fn_80124CE8(void *arg0, void *arg1) {
+void fftSplitSwapKernel(void *arg0, void *arg1) {
     f32 v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v31, v30, v29, v28, v27, v26, v25, v24, v23, v22, v21, v20, v19;
     f32 temp;
     temp = ((f32 *)arg0)[4];
