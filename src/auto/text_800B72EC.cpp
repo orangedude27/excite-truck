@@ -9523,20 +9523,23 @@ extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2)
 
 #pragma push
 #pragma opt_lifetimes off
-void fftButterflyStride8(s32* arg0, s32* arg1, s32* arg2) {
+/* Stride-8 butterfly stage of the 32-point fixed-point FFT: over two 16-lane
+ * blocks, store each of the 8 lane pairs' sum in `sum` and the difference
+ * scaled by a per-lane fixed-point coefficient (>> 24) in `diff`. */
+void fftButterflyStride8(s32 *sum, s32 *diff, s32 *scales) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        s32 s, d, a, b;
-        s = arg0[0] + arg1[0]; d = arg0[0] - arg1[0]; arg0[0] = s; arg1[0] = (s32)(((s64)d * arg2[0]) >> 24);
-        s = arg0[1] + arg1[1]; d = arg0[1] - arg1[1]; arg0[1] = s; arg1[1] = (s32)(((s64)d * arg2[1]) >> 24);
-        s = arg0[2] + arg1[2]; d = arg0[2] - arg1[2]; arg0[2] = s; arg1[2] = (s32)(((s64)d * arg2[2]) >> 24);
-        s = arg0[3] + arg1[3]; d = arg0[3] - arg1[3]; arg0[3] = s; arg1[3] = (s32)(((s64)d * arg2[3]) >> 24);
-        s = arg0[4] + arg1[4]; d = arg0[4] - arg1[4]; arg0[4] = s; arg1[4] = (s32)(((s64)d * arg2[4]) >> 24);
-        s = arg0[5] + arg1[5]; d = arg0[5] - arg1[5]; arg0[5] = s; arg1[5] = (s32)(((s64)d * arg2[5]) >> 24);
-        s = (a = arg0[6]) - (-arg1[6]); d = a - arg1[6]; arg0[6] = s; arg1[6] = (s32)(((s64)d * arg2[6]) >> 24);
-        s = arg0[7] + arg1[7]; d = arg0[7] - arg1[7]; arg0[7] = s; arg1[7] = (s32)(((s64)d * arg2[7]) >> 24);
-        arg0 += 16;
-        arg1 += 16;
+        s32 s, d, a;
+        s = sum[0] + diff[0]; d = sum[0] - diff[0]; sum[0] = s; diff[0] = (s32)(((s64)d * scales[0]) >> 24);
+        s = sum[1] + diff[1]; d = sum[1] - diff[1]; sum[1] = s; diff[1] = (s32)(((s64)d * scales[1]) >> 24);
+        s = sum[2] + diff[2]; d = sum[2] - diff[2]; sum[2] = s; diff[2] = (s32)(((s64)d * scales[2]) >> 24);
+        s = sum[3] + diff[3]; d = sum[3] - diff[3]; sum[3] = s; diff[3] = (s32)(((s64)d * scales[3]) >> 24);
+        s = sum[4] + diff[4]; d = sum[4] - diff[4]; sum[4] = s; diff[4] = (s32)(((s64)d * scales[4]) >> 24);
+        s = sum[5] + diff[5]; d = sum[5] - diff[5]; sum[5] = s; diff[5] = (s32)(((s64)d * scales[5]) >> 24);
+        s = (a = sum[6]) - (-diff[6]); d = a - diff[6]; sum[6] = s; diff[6] = (s32)(((s64)d * scales[6]) >> 24);
+        s = sum[7] + diff[7]; d = sum[7] - diff[7]; sum[7] = s; diff[7] = (s32)(((s64)d * scales[7]) >> 24);
+        sum += 16;
+        diff += 16;
     }
 }
 #pragma pop
