@@ -1479,7 +1479,7 @@ extern "C" int activateSelectedEntryTrail(void) {
     extern int playUiSound(int);
     extern void boundedSprintf();
     extern void activateTrailByName(char *);
-    extern char lbl_80348480[];
+    extern char sSelectTrailNameFormat[];
     char buffer[0x1E];
     int index;
 
@@ -1487,7 +1487,7 @@ extern "C" int activateSelectedEntryTrail(void) {
     if (index >= 0) {
         if (Finder::isActive(gUiEntryList.items[index])) {
             ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-                buffer, 0x1E, lbl_80348480,
+                buffer, 0x1E, sSelectTrailNameFormat,
                 Finder::getSlot((void *)gSelectedEntry) + 1);
             activateTrailByName(buffer);
             return 1;
