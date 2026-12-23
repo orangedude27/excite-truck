@@ -424,7 +424,6 @@ extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...);
 extern "C" f32 lbl_80561080;
 extern "C" f64 lbl_805610A0;
-extern "C" extern u32 OSDisableInterrupts(void);
 struct Fn800F2330Args { s32 values[9]; };
 extern "C" s32 lbl_802F4DB8[];
 
