@@ -895,10 +895,10 @@ extern float getGameTimeSeconds(int);
 extern void noopTerrainChunkScaleHook(int, int, float, float, float, float, float, float, float, float, float, float, float, float, float);
 extern void noopTerrainChunkHook(void);
 extern void probeGroundSurface(short *, float *);
-extern int fn_802996B0(int *);
+extern int findReusableEffectSlot(int *);
 extern int lbl_8055CA70, lbl_8055CA7C;
 extern float zeroConstantFloat, lbl_805645D8, lbl_805645DC;
-extern "C" int fn_802996B0(void *, int *);
+extern "C" int findReusableEffectSlot(void *, int *);
 #pragma push
 #pragma processor 750
 #pragma paired_single off
@@ -930,7 +930,7 @@ extern "C" void addEffectEntry(void *arg0, unsigned int arg1, void *arg2, void *
   float *out;
   int i;
   work.angle = arg5;
-  if (fn_802996B0(arg0, &work.index) == 0)
+  if (findReusableEffectSlot(arg0, &work.index) == 0)
   {
     return;
   }
@@ -1067,7 +1067,7 @@ extern "C" void updateEffectDrawFades(void *fades)
 }
 
 #pragma opt_propagation off
-extern "C" int fn_802996B0(void *arg0, int *out) {
+extern "C" int findReusableEffectSlot(void *arg0, int *out) {
     struct Elem { u8 pad[0x34]; int state; float val; u8 pad2[4]; };
     struct Elem *e = (struct Elem *)arg0;
     int i, best = -1, found = 0;
@@ -1707,8 +1707,6 @@ extern float lbl_80564614;
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float farg0, float farg1) {
-int __repair_literal;
-
     int limit;
     float* point;
     unsigned char* entry;
@@ -1731,9 +1729,7 @@ int __repair_literal;
             velocity = (float*)((char*)arg2 + 0x34);
             int count = 1;
             int samples = (int)(farg0 * *(float*)((char*)arg2 + 0x50));
-__repair_literal = 1;
-
-            if (samples > __repair_literal) count = samples;
+            if (samples > 1) count = samples;
             limit = 4;
             if (count < 4) limit = count;
             dt = farg0 / (float)limit;
@@ -1741,9 +1737,12 @@ __repair_literal = 1;
             for (i = 0; i < limit; i++) {
                 float square;
                 float time = (float)-i * dt;
-                delta[2] = velocity[2] * time;
-                delta[0] = velocity[0] * time;
-                delta[1] = velocity[1] * time + -0.5f * (square = time * time);
+                z = velocity[2] * time;
+                x = velocity[0] * time;
+                y = velocity[1] * time + -0.5f * (square = time * time);
+                delta[2] = z;
+                delta[0] = x;
+                delta[1] = y;
                 point = (float*)entry;
                 for (j = 0; j < 2; j++, point += 3) {
                     pos[0] = point[0] + delta[0];
@@ -2358,7 +2357,7 @@ extern "C" void fn_8029B43C(void*, void*, unsigned char, float, float, float, fl
 #pragma use_lmw_stmw off
 extern "C" void fn_8029B824(void *arg0)
 {
-  int value;
+  unsigned int value;
   char *item;
   int i;
   char *entry;
@@ -2389,10 +2388,10 @@ extern "C" void fn_8029B824(void *arg0)
         transformPoint(item + 0x24, ((char *) object) + 0x24, value);
         mat33Mul(item, object, value);
         scale = *((float *) (entry + 0x30));
-        z = (*((float *) (item + 0x2C))) + ((*((float *) (item + 0x14))) * scale);
-        x = (*((float *) (item + 0x24))) + ((*((float *) (item + 0x0C))) * scale);
-        y = (*((float *) (item + 0x28))) + ((*((float *) (item + 0x10))) * scale);
         az = (*((float *) (item + 0x14))) * scale;
+        x = (*((float *) (item + 0x24))) + ((*((float *) (item + 0x0C))) * scale);
+        z = (*((float *) (item + 0x2C))) + az;
+        y = (*((float *) (item + 0x28))) + ((*((float *) (item + 0x10))) * scale);
         scratch[6] = x;
         scratch[1] = y;
         scratch[5] = z;
