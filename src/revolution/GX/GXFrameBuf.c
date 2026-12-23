@@ -173,6 +173,7 @@ void GXSetDispCopyFrame2Field(GXCopyMode mode)
     SET_REG_FIELD(__GXData->cpTex, 2, 12, 0);
 }
 
+/* Sets the top/bottom copy clamp for both the display and texture copies. */
 void GXSetCopyClamp(GXCopyClamp clamp)
 {
     u8 clmpT = (clamp & GX_CLAMP_TOP) == 1;
