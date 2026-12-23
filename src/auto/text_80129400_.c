@@ -316,8 +316,9 @@ void setActiveController(void *controllerIndex) {
     gActiveController = controllerIndex;
 }
 
-/* Initialize the 4 controller state slots (0x80 bytes each) from the default config template at sDefaultPadConfigTemplate. */ void initPadStates(void) {
-    /* Initialize 4 controller state entries using the default configuration template. */
+/* Initializes the 4 controller input-state slots (0x80 bytes each) from the default
+   config template sDefaultPadConfigTemplate. */
+void initPadStates(void) {
     u8 *controllerStates = sPadStateRecords;
     s32 controllerIndex = 0;
     do {
