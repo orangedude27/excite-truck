@@ -373,5 +373,5 @@ void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
 void GXSetNumTevStages(u8 count) {
     GX_SET_REG(gxdt->genMode, count - 1, 18, 21);
 
-    gxdt->gxDirtyFlags |= 0x4;
+    gxdt->gxDirtyFlags |= GX_DIRTY_GEN_MODE;
 }
