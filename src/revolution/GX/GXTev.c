@@ -1,6 +1,11 @@
 #include <revolution/gx.h>
 #include <revolution/gx/GXHardware.h>
 
+/* Raw TEV combiner register images indexed by GXTevMode (modulate, decal, blend,
+   replace, passclr), one pair of tables for the color combiner (TEVC) and one for
+   the alpha combiner (TEVA).  Stage 0 and stage 1+ need different bit layouts, so
+   each combiner has a table per stage kind.  GXSetTevOp splices the relevant
+   fields into the cached stage register. */
 static u32 TEVCOpTableST0[] = {
     0xC008F8AF, // modulate
     0xC008A89F, // decal
