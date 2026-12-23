@@ -5272,10 +5272,10 @@ extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
             return -4;
         }
 
-        zero = 0;
         {
-            u32 p = (u32)*arg1;
-            if (zero == p) {
+            u32 ptr = (u32)*arg1;
+            zero = 0;
+            if (ptr == zero) {
                 OSReport(messages + 0x4BC);
                 return -4;
             }
