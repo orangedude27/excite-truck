@@ -1228,7 +1228,7 @@ extern "C" void *__dt__Q36nw4hbm3snd11SoundPlayerFv(void *arg0, s32 arg1);
 
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-extern void StopAllSound__Q36nw4hbm3snd11SoundPlayerFi(void *player, s32 fadeTime);
+extern "C" void StopAllSound__Q36nw4hbm3snd11SoundPlayerFi(void *player, s32 fadeTime);
 
 #pragma opt_common_subs reset
 
