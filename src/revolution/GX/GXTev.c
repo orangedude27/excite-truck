@@ -227,7 +227,7 @@ void GXSetTevKColor(GXTevKColorID id, GXColor color) {
     gxdt->lastWriteWasXF = 0;
 }
 
-/* Selects which K-color constant feeds the color combiner of one TEV stage (two stages share each K-sel register). */ /* Selects which key color feeds a TEV stage. */
+/* Selects which K-color constant feeds the color combiner of one TEV stage (two stages share each K-sel register). */
 void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel) {
     u32* reg;
 
