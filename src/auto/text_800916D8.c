@@ -341,22 +341,6 @@ typedef struct {
 
 extern void rfc_port_sm_execute(void *, u16, void *);
 extern char rfcNullPortEventStr[];
-typedef struct uusb_cb_t {
-    s32 fd;
-    u8 pad4[0x0D];
-    u8 endpoint;
-    u8 intr_endpoint;
-    u8 pad13[0x09];
-    u8 intr_pool_id;
-    u8 pool_id;
-    u8 pad1E[0x0A];
-    u8 at_0x28;
-    u8 state;
-    u8 pad2A[2];
-    BUFFER_Q acl_q;
-    u8 pad38[4];
-    BUFFER_Q sco_q;
-} uusb_cb_t;
 typedef struct {
     u8 pad0[0x12];
     u8 index;
