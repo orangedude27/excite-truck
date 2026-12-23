@@ -85,7 +85,7 @@ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg a, GXTevAlphaArg b, GXTevAlphaArg c, GXTevAlphaArg d) {
+/* Selects the a/b/c/d alpha-combiner inputs of one TEV stage and re-sends its TEVA register. */ void GXSetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg a, GXTevAlphaArg b, GXTevAlphaArg c, GXTevAlphaArg d) {
     u32 tevReg;
 
     tevReg = gxdt->teva[stage];
