@@ -306,7 +306,7 @@ void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorCha
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
+/* Enables the Z-texture (depth dithering) compare: packs the bias and op into the Z-bias register and maps the texture format to its compare mode (24-bit and unknown formats use GX_TF_Z24X8's slot). */ void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
     u32 val1;
     u32 val2;
     u32 val3;
