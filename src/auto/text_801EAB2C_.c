@@ -115,7 +115,7 @@ void* __dt__Q28PSSystem7SeqHeapFv_801EACF8(void* this_, s32 flag) {
         MRModel_ReleaseModel(*(s32*)((u8*)this_ + 0x3C));
 
         if (flag > 0) {
-            fn_80128668(this_);
+            freeCppObject(this_);
         }
     }
 
