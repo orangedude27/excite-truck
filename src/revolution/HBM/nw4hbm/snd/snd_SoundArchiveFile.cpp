@@ -521,18 +521,19 @@ SoundArchiveFile::SoundInfoOffset SoundArchiveFileReader::impl_GetSoundInfoOffse
     }
 
     if (GetVersion() >= NW4HBM_VERSION(1, 1)) {
-        const SoundArchiveFile::SoundCommonInfo* info = Util::GetDataRefAddress0(pTable->items[id], mInfo);
+        const SoundArchiveFile::SoundCommonInfo* pCmnInfo = Util::GetDataRefAddress0(pTable->items[id], mInfo);
 
-        if (info == NULL) {
+        if (pCmnInfo == NULL) {
             return INVALID_DATA_REF;
         }
 
-        return info->soundInfoRef;
+        return pCmnInfo->soundInfoRef;
     }
 
     SoundArchiveFile::SoundInfoOffset ref;
 
-    //! TODO: Why is the offset changed?
+    //! TODO: Why is the offset changed? (the 1.0 layout keeps the seq/strm/wave info
+    //! directly after the 0x1C-byte common info instead of behind a data ref)
     ref.refType = pTable->items[id].refType;
     ref.dataType = pTable->items[id].dataType;
     ref.value = pTable->items[id].value + 0x1C;
