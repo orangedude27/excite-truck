@@ -13,7 +13,7 @@ extern u8 gPadFieldOffsets[];
 extern u8 sJoyUpdateLabel[];
 extern u8 sAnalogInputEnabled;
 extern f32 sStickAxisNegativeThreshold;
-extern f32 lbl_8056124C;
+extern f32 sStickAxisPositiveThreshold;
 extern void pollControllerSnapshots(void);
 void RjoyInit(void);
 void addBgCallback(void *, void *);
@@ -88,13 +88,13 @@ void recordInputAction(s32 action, s32 controllerIndex) {
             axisValue = *(f32*)(inputState + 0x1C);
             if (axisValue < sStickAxisNegativeThreshold) {
                 directionFlags |= 8;
-            } else if (axisValue > lbl_8056124C) {
+            } else if (axisValue > sStickAxisPositiveThreshold) {
                 directionFlags |= 2;
             }
             axisValue = *(f32*)(inputState + 0x20);
             if (axisValue < sStickAxisNegativeThreshold) {
                 directionFlags |= 1;
-            } else if (axisValue > lbl_8056124C) {
+            } else if (axisValue > sStickAxisPositiveThreshold) {
                 directionFlags |= 4;
             }
         }
