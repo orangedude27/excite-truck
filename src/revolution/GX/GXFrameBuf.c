@@ -186,7 +186,8 @@ void GXSetDispCopyFrame2Field(GXCopyMode mode)
     SET_REG_FIELD(__GXData->cpTex, 1, 1, clmpB);
 }
 
-/* Return how many XFB lines efbHt EFB lines cover at the 8.8 fixed-point scale iScale, clamped to 1024. */ static u32 __GXGetNumXfbLines(u32 efbHt, u32 iScale)
+/* Return how many XFB lines efbHt EFB lines cover at the 8.8 fixed-point scale iScale, clamped to 1024. */ /* Number of XFB lines the scaled EFB rows occupy at the 8.8 fixed-point scale iScale, clamped to 0x400. */
+static u32 __GXGetNumXfbLines(u32 efbHt, u32 iScale)
 {
     u32 count;
     u32 realHt;
