@@ -3439,7 +3439,7 @@ done:
 
 extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *, int, int, void *);
 extern "C" void CalcAXPBRMTMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP11_AXPBRMTMIX(void *, int, int, void *);
-extern "C" void axUpdateVoiceParams(void *, void *);
+extern "C" void AXUpdateVoiceParams(void *, void *);
 extern "C" void AXSetVoiceRemoteMixEnable(void *, int);
 extern "C" void AXSetVoiceRemoteMix(void *, void *);
 extern "C" void UpdateAxMix__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
@@ -3455,7 +3455,7 @@ extern "C" void UpdateAxMix__Q46nw4hbm3snd6detail7AxVoiceFv(void *self) {
         slotIdx = 0;
         while (slotIdx < *((int *)((char *)self + 0x108))) {
             CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(self, rowIdx, slotIdx, axMix);
-            axUpdateVoiceParams(*((void **)(slot + 0xC)), axMix);
+            AXUpdateVoiceParams(*((void **)(slot + 0xC)), axMix);
             if (*((unsigned int *)((char *)self + 0x13C)) <= 1) {
                 AXSetVoiceRemoteMixEnable(*((void **)(slot + 0xC)), 0);
             } else {

@@ -839,10 +839,13 @@ void *fn_802E5AE8(char *arg0)
   {
     return 0;
   }
-  { unsigned int v = 0xCFFE; res->unkC = v; }
-  if (res->unkC != 0xCFFE)
   {
-    Abend_Panic(msg + 0x2C4, arg0);
+    unsigned short *p = &res->unkC;
+    *p = 0xCFFE;
+    if (*p != 0xCFFE)
+    {
+      Abend_Panic(msg + 0x2C4, arg0);
+    }
   }
   f31 = ((float) (res->size >> 1)) / lbl_80565138;
   aligned = (res->size + 0x3F) & (~0x3F);
@@ -1112,7 +1115,7 @@ void voiceMixerUpdate(void) {
     extern void TRKSetCCMode(int);
     extern void SetVoiceMixMode(void *, int);
     extern void spuSetVoiceType(int, int);
-    extern void axUpdateVoiceParams(void *, void *);
+    extern void AXUpdateVoiceParams(void *, void *);
     extern void AXSetVoiceVolumeDelta(void *, void *);
     extern void AXSetVoiceSampleAddress(void *, void *);
     extern void AXSetVoiceAdpcmParams(void *, void *);
@@ -1314,7 +1317,7 @@ void voiceMixerUpdate(void) {
                         sp80[2] = 32767.0f * (f4 * f2);
                         sp80[16] = 32767.0f * (f1 * f0);
                         sp80[12] = 32767.0f * (f4 * f0);
-                        axUpdateVoiceParams(*(void **)(v + 4), &sp80[0]);
+                        AXUpdateVoiceParams(*(void **)(v + 4), &sp80[0]);
                         r16 = VI(0x18);
                         flags |= r16;
                         if (r16 != 0) AXSetVoiceRemoteMixEnable(*(void **)(v + 4), 1);
