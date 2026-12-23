@@ -430,6 +430,8 @@ GXBool __GXIsGPFifoReady()
     return GPFifoReady;
 }
 
+// Latch cpStatus and report the overflow, underflow, read-idle, command-idle
+// and break-point status flags.
 void GXGetGPStatus(GXBool* overhi, GXBool* underlow, GXBool* readIdle, GXBool* cmdIdle, GXBool* brkpt)
 {
     __GXData->cpStatus = GX_GET_CP_REG(0);
