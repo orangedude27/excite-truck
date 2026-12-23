@@ -2894,8 +2894,6 @@ typedef struct {
 #define hh_cb_callback          (*(tHID_HOST_DEV_CALLBACK *)(hidHostCb + 0x340))
 #define hh_cb_trace_level       (hidHostCb[0x401])
 
-extern u8 hidHostCb[];
-extern u8 gHiddControlBlock[];
 extern u8 hidh_conn_reg(void);
 extern u8 hidh_conn_initiate();
 
