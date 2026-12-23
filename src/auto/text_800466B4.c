@@ -108,26 +108,27 @@ extern f32 lbl_80560C20;
 
 void select_1obj_continue_head(void *arg0, void *arg1)
 {
-  u8 *input = ((u8 *) arg1) + 0x20;
-  u8 *output = ((u8 *) arg0) + 0xEC;
-  u8 *end = ((u8 *) arg0) + 0xC8;
+  typedef struct { s16 x; s16 y; u16 size; u16 pad; } DpdIn;
+  typedef struct { f32 x; f32 y; s8 state; u8 flag; u16 pad; } DpdOut;
+  DpdIn *input = (DpdIn *)(((u8 *) arg1) + 0x20);
+  DpdOut *output = (DpdOut *)(((u8 *) arg0) + 0xEC);
   do
   {
-    if ((*((u16 *) (input + 4))) != 0)
+    if (input->size != 0)
     {
-      *((f32 *) (output + 0)) = (0.001953125f * ((f32) (*((s16 *) (input + 0))))) - 0.9990234375f;
-      *((f32 *) (output + 4)) = (0.001953125f * ((f32) (*((s16 *) (input + 2))))) - 0.7490234375f;
-      output[8] = 0;
-      output[9] = 0;
+      output->x = (0.001953125f * (f32)input->x) - 0.9990234375f;
+      output->y = (0.001953125f * (f32)input->y) - 0.7490234375f;
+      output->state = 0;
+      output->flag = 0;
     }
     else
     {
-      ((s8 *)output)[8] = -1;
+      output->state = -1;
     }
-    output -= 0xC;
-    input -= 8;
+    output--;
+    input--;
   }
-  while (output >= ((u8 *)arg0 + 0xC8));
+  while (output >= (DpdOut *)(((u8 *) arg0) + 0xC8));
 }
 
 extern f32 lbl_80558EB8;
@@ -307,8 +308,6 @@ s32 select_1obj_first(void *arg0)
   KPADObject *op1;
   f32 vx;
   f32 vy;
-  Vec2 p1;
-  Vec2 p2;
   vx = (kp->sec_nrm_hori.x * kp->acc_horizon.x) + (kp->sec_nrm_hori.y * kp->acc_horizon.y);
   vy = (kp->sec_nrm_hori.y * kp->acc_horizon.x) - (kp->sec_nrm_hori.x * kp->acc_horizon.y);
   vx *= kp->trust_sec_length;
@@ -320,29 +319,33 @@ s32 select_1obj_first(void *arg0)
     {
       continue;
     }
-    p1.x = op1->center.x - vx;
-    p1.y = op1->center.y - vy;
-    p2.x = op1->center.x + vx;
-    p2.y = op1->center.y + vy;
-    if ((((p1.x <= ((Vec2 *) lbl_8055D9A8)->x) || (p1.x >= ((Vec2 *) lbl_8055D9A0)->x)) || (p1.y <= ((Vec2 *) lbl_8055D9A8)->y)) || (p1.y >= ((Vec2 *) lbl_8055D9A0)->y))
     {
-      if ((((p2.x > ((Vec2 *) lbl_8055D9A8)->x) && (p2.x < ((Vec2 *) lbl_8055D9A0)->x)) && (p2.y > ((Vec2 *) lbl_8055D9A8)->y)) && (p2.y < ((Vec2 *) lbl_8055D9A0)->y))
+      Vec2 p1;
+      Vec2 p2;
+      p1.x = op1->center.x - vx;
+      p1.y = op1->center.y - vy;
+      p2.x = op1->center.x + vx;
+      p2.y = op1->center.y + vy;
+      if ((((p1.x <= lbl_8055D9A8[0]) || (p1.x >= lbl_8055D9A0[0])) || (p1.y <= lbl_8055D9A8[1])) || (p1.y >= lbl_8055D9A0[1]))
       {
-        kp->kobj_regular[1] = *op1;
-        kp->kobj_regular[0].center = p1;
-        (*(new_var = &kp))->kobj_regular[0].flags.f.error_fg = 0;
-        kp->kobj_regular[0].flags.f.state_fg = -1;
+        if ((((p2.x > lbl_8055D9A8[0]) && (p2.x < lbl_8055D9A0[0])) && (p2.y > lbl_8055D9A8[1])) && (p2.y < lbl_8055D9A0[1]))
+        {
+          kp->kobj_regular[1] = *op1;
+          kp->kobj_regular[0].center = p1;
+          kp->kobj_regular[0].flags.f.error_fg = 0;
+          kp->kobj_regular[0].flags.f.state_fg = -1;
+          return -1;
+        }
+      }
+      else
+        if ((((p2.x <= lbl_8055D9A8[0]) || (p2.x >= lbl_8055D9A0[0])) || (p2.y <= lbl_8055D9A8[1])) || (p2.y >= lbl_8055D9A0[1]))
+      {
+        kp->kobj_regular[0] = *op1;
+        kp->kobj_regular[1].center = p2;
+        kp->kobj_regular[1].flags.f.error_fg = 0;
+        kp->kobj_regular[1].flags.f.state_fg = -1;
         return -1;
       }
-    }
-    else
-      if ((((p2.x <= ((Vec2 *) lbl_8055D9A8)->x) || (p2.x >= ((Vec2 *) lbl_8055D9A0)->x)) || (p2.y <= ((Vec2 *) lbl_8055D9A8)->y)) || (p2.y >= ((Vec2 *) lbl_8055D9A0)->y))
-    {
-      kp->kobj_regular[0] = *op1;
-      kp->kobj_regular[1].center = p2;
-      kp->kobj_regular[1].flags.f.error_fg = 0;
-      kp->kobj_regular[1].flags.f.state_fg = -1;
-      return -1;
     }
   }
   while ((++op1) < (&kp->kobj_sample[WPAD_DPD_MAX_OBJECTS]));
