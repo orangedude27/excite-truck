@@ -605,14 +605,6 @@ typedef struct t_l2c_ccb_view {
    "pending" (l2c_int.h's L2CAP_CHNL_CONNECT_TOUT_EXT). */
 #define L2CAP_CHNL_CONNECT_TOUT_EXT  120
 
-extern void l2c_init(void);
-extern char lbl_803181F0[];
-extern void fn_80089E40(void *, u8, void *);
-extern u8 lbl_803151D8[];
-extern char lbl_8031801C[];
-extern char lbl_80318040[];
-extern char lbl_8031806C[];
-extern char lbl_80318090[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern void l2c_link_hci_conn_req(u8 *bd_addr);
 extern u8 l2cuGetDefaultLinkRole(void);
