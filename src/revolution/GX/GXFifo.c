@@ -639,6 +639,7 @@ OSThread* GXGetCurrentGXThread(void)
     return __GXCurrentThread;
 }
 
+// Clear the current GX thread and return the previous one (name is the original symbol).
 void *GXInitVtxDescList(void)
 {
     void *previousThread = __GXCurrentThread;
