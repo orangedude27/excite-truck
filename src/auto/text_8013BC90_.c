@@ -116,7 +116,10 @@ __declspec(section ".sdata") extern const char lbl_80559CF0[];
 #pragma readonly_strings off
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fillLineParams(void *arg0, void *arg1) {
+/* Fill a resource's line-parameter block from a VALT selector's "lookahead"
+ * record: defaults first (setDefaultLineParams), then min_t, max_t, min_dist,
+ * curv_dist and curv_t override them when the record exists. */
+extern "C" void fillLineParams(void *resource, void *selector) {
     class Selector {
     public:
         virtual void v0();
@@ -154,17 +157,17 @@ extern "C" void fillLineParams(void *arg0, void *arg1) {
         virtual void v7();
         virtual float get(const char *, float);
     };
-    float *v = (float *)arg0;
-    void *p;
+    float *params = (float *)resource;
+    void *lookahead;
 
-    setDefaultLineParams(arg0);
-    p = ((Selector *)arg1)->select("lookahead");
-    if (p != 0) {
-        v[0] = ((Getter *)p)->get(lbl_80559CE0, v[0]);
-        v[1] = ((Getter *)p)->get(lbl_80559CE8, v[1]);
-        v[2] = ((Getter *)p)->get("min_dist", v[2]);
-        v[4] = ((Getter *)p)->get("curv_dist", v[4]);
-        v[3] = ((Getter *)p)->get(lbl_80559CF0, v[3]);
+    setDefaultLineParams(resource);
+    lookahead = ((Selector *)selector)->select("lookahead");
+    if (lookahead != 0) {
+        params[0] = ((Getter *)lookahead)->get("min_t", params[0]);
+        params[1] = ((Getter *)lookahead)->get("max_t", params[1]);
+        params[2] = ((Getter *)lookahead)->get("min_dist", params[2]);
+        params[4] = ((Getter *)lookahead)->get("curv_dist", params[4]);
+        params[3] = ((Getter *)lookahead)->get("curv_t", params[3]);
     }
 }
 #pragma pop
