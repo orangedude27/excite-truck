@@ -433,13 +433,13 @@ void StackAlloc_copyInt(int arg0, const void *arg1, int arg2);
 #pragma opt_propagation on
 #pragma push
 #pragma scheduling 603
-void StackAlloc_copyInt(int arg0, const void *arg1, int arg2) {
+/* Copy `count` ints from `values` into the shared int parameter table gGxIntParams starting at element `firstIndex` and mark the table pending, so the next gx state flush pushes gGxIntParams[1] to TEV color register 3. */ void StackAlloc_copyInt(int firstIndex, const void *values, int count) {
     extern int gGxIntParams[];
     extern signed char gGxIntParamsPending;
-    const int *src = (const int *)arg1;
-    register int i;
-    for (i = 0; i < arg2; i++) {
-        gGxIntParams[arg0 + i] = src[i];
+    const int *source = (const int *)values;
+    register int element;
+    for (element = 0; element < count; element++) {
+        gGxIntParams[firstIndex + element] = source[element];
     }
     gGxIntParamsPending = 1;
 }
