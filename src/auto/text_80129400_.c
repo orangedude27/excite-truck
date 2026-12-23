@@ -68,7 +68,7 @@ void initPadConfigDefaults(void) {
     *(u16 *)(sDefaultPadConfigTemplate + 0x14) = 0;
 }
 #pragma pop
-void recordInputAction(s32 arg0, s32 arg1);
+void recordInputAction(s32 action, s32 controllerIndex);
 #pragma dont_inline recordInputAction
 /* Enqueue an input shot: low 12 bits carry the action/trigger id, upper 4 bits the controller index. */
 void recordInputAction(s32 action, s32 controllerIndex) {
