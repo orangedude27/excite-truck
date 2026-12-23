@@ -1790,6 +1790,8 @@ finish:
 }
 
 extern "C" s32 VFiPFCACHE_WriteData(s32, void *, s32, u16, u32, u32 *, u32);
+#pragma push
+#pragma scheduling on
 extern "C" s32 fn_800AB0C0(u8 *p_ent, u32 arg1)
 {
   u8 buf[32];
