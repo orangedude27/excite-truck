@@ -101,7 +101,7 @@ void GXSetTevOp(GXTevStageID stage, GXTevMode mode) {
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetTevColorOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool doClamp,
+/* Sets the color-combiner op/bias/scale/clamp and output register of one TEV stage; compare-style ops (op > 1) encode their sub-op in the scale field and force bias 3. */ void GXSetTevColorOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool doClamp,
                      GXTevRegID outReg) {
     u32 tevReg;
 
