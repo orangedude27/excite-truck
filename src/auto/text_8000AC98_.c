@@ -209,7 +209,6 @@ extern int Abend_Log();
 #pragma small_data off
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-#pragma scheduling invalid_target
 void fn_8000AF1C(void *arg0)
 {
   int zero = 0;
@@ -357,8 +356,8 @@ void fn_8000B150(void *arg0) {
     buildCompetitorSummary(arg0);
     *(unsigned char *)((char *)arg0 + 0xE) = lbl_8055D3D5;
     if (lbl_8055D3D5 == 0) {
-        (*(int *)&lbl_8055D3E8)++;
-        *(int *)((char *)arg0 + 8) = *(volatile int *)&lbl_8055D3E8;
+        lbl_8055D3E8++;
+        *(int *)((char *)arg0 + 8) = lbl_8055D3E8;
         Abend_Log(lbl_802FBF38, lbl_8055D3E8);
     }
     i = 0;
