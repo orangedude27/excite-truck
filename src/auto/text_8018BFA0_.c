@@ -1901,7 +1901,7 @@ extern float lbl_80562038;
 extern float lbl_8056203C;
 extern float lbl_80562040;
 #pragma scheduling invalid_target
-void fn_8018F538(void *arg0, void *arg1) {
+void packCarColorState(void *arg0, void *arg1) {
     f32 __repair_pin_0;
     unsigned char *src;
     unsigned char *dst;

@@ -224,8 +224,8 @@ void fn_8018185C(void *arg0, const float *arg1)
 {
   float *out = (float *) arg0;
   register float slope1;
-  float y;
   float x;
+  float y;
   float delta;
   float out10;
   float denom;
@@ -242,9 +242,9 @@ void fn_8018185C(void *arg0, const float *arg1)
   float temp6;
   temp4 = arg1[1];
   temp2 = temp4;
+  out[6] = 1.35152f * arg1[5];
   x = temp2;
   out[7] = x;
-  out[6] = 1.35152f * arg1[5];
   out[10] = arg1[3];
   x = (x > 1e-05f) ? (x) : (1e-05f);
   temp5 = arg1[3];
@@ -554,7 +554,7 @@ extern void resetObjectFully(void *);
 extern void resetVehicleState(void *);
 extern int getRequestedPhysicsMode(void);
 extern void updateCarColorFade(int);
-extern void fn_8018F538();
+extern void packCarColorState();
 extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
 extern void constructPhob(void);
@@ -1331,7 +1331,7 @@ extern "C" void resetVehicleState(void *veh) {
 /* Per-tick car-state sync: pack the physics state into the +0x1E44 buffer and copy it into the carstate entry at +0x328; in post-race mode 2, for a non-PCAR record without flag 0x4, apply the color-fade adjustment and copy the entry back into the buffer. */ void syncCarStateEntry(void *self) {
     unsigned char *base = (unsigned char *)self;
     if (*(int *)(base + 0x328) != 0) {
-        fn_8018F538(base, base + 0x1E44);
+        packCarColorState(base, base + 0x1E44);
         CarStateCopyIn(*(int *)(base + 0x328), base + 0x1E44);
         if (getRequestedPhysicsMode() == 2 && *(unsigned int *)(base + 0x10) != 0x50434152 && (*(unsigned char *)(base + 0x260) & 4) == 0) {
             updateCarColorFade(*(int *)(base + 0x328));
@@ -2610,7 +2610,8 @@ void fn_8018A654(void *arg0, void *arg1) {
     void *result;
     int count;
 
-    if (*(volatile signed char *)((char *)arg1 + 0xec) != 0) {
+    signed char c = *((signed char *)arg1 + 0xec);
+    if (c != 0) {
         result = loadCarMesh((char *)arg1 + 0xec);
         *(void **)((char *)arg0 + 0x26c0) = result;
         if (*(int *)((char *)result + 0x10) > 0) {
@@ -2643,16 +2644,34 @@ void fn_8018A654(void *arg0, void *arg1) {
 extern void fn_801C1CBC(void *, int, void *, int, void *, int, void *);
 void fn_8018A750(void *arg0, int arg_sp0)
 {
-  struct Point { float x, y, z, a, b; };
-  struct Link { int a, b; float distance, value; };
-  struct Anchor { int index; void *matrix; int unused; };
+  struct Point
+  {
+    float x;
+    float y;
+    float z;
+    float a;
+    float b;
+  };
+  struct Link
+  {
+    int a;
+    int b;
+    float distance;
+    float value;
+  };
+  struct Anchor
+  {
+    int index;
+    void *matrix;
+    int unused;
+  };
   struct Point points[8];
   struct Link links[4];
   struct Anchor anchors[4];
   char *base = (char *) arg0;
   int handle = *((int *) (base + 0x26C4));
   int count;
-  int count2;
+  volatile unsigned long count2;
   int twice;
   if (handle != 0)
   {
@@ -2667,11 +2686,11 @@ void fn_8018A750(void *arg0, int arg_sp0)
     if (count > 0)
     {
       struct Link *vec = links;
-      int slot = 0;
+      unsigned char slot = 0;
       struct Anchor *entry = anchors;
       int k = 0;
-      float one = lbl_80561CD0;
       float half = lbl_80561CDC;
+      float one = lbl_80561CD0;
       do
       {
         struct Point *pt = &points[i * 2];
@@ -2680,22 +2699,23 @@ void fn_8018A750(void *arg0, int arg_sp0)
         pt[0].z = *((float *) (base + 0x9C));
         pt[0].a = one;
         pt[0].b = half;
-        *(V3 *)&pt[1] = *(V3 *)&pt[0];
+        *((V3 *) (&pt[1])) = *((V3 *) (&pt[0]));
         vec->a = slot;
         pt[1].a = one;
         pt[1].b = half;
         vec->b = slot + 1;
         vec->distance = lbl_80561CAC;
-        vec->value = one - (*((float *) (((char *) (*((void * volatile *) (base + 0x26C0))) + 0xA8) + k)));
+        vec->value = one - (*((float *) ((((char *) (*((void * volatile *) (base + 0x26C0)))) + 0xA8) + k)));
         entry->index = slot;
         entry->matrix = (void *) (base + 0x70);
         entry->unused = 0;
-        entry += 1;
         vec += 1;
+        entry += 1;
         slot += 2;
         k += 8;
         i += 1;
-      } while (i < (*((int *) (((char *) (*((void * volatile *) (base + 0x26C0)))) + 0xC8))));
+      }
+      while (i < (*((int *) (((char *) (*((void * volatile *) (base + 0x26C0)))) + 0xC8))));
     }
     fn_801C1CBC((void *) (*((int *) (base + 0x26C8))), twice, points, count, links, count2, anchors);
   }
@@ -3591,7 +3611,7 @@ extern void resetObjectFully(void *);
 extern void resetVehicleState(void *);
 extern int getRequestedPhysicsMode(void);
 extern void updateCarColorFade(int);
-extern void fn_8018F538();
+extern void packCarColorState();
 extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
 extern void constructPhob(void);
