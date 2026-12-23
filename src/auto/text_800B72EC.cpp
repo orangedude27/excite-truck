@@ -3945,8 +3945,8 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
     u16 index;
     u8 *entry;
     u8 *found = 0;
-    u32 sectors;
     u32 groups;
+    u32 sectors;
     u8 *out = (u8 *)arg1;
 
     pfkGetSemaphore(sNandSlotLock);
@@ -3966,13 +3966,14 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
         return -0x14;
     }
     sectors = *(u32 *)(found + 0x54) >> 9;
+    groups = sectors / 255;
     *(u8 *)(out + 7) = 0x3F;
     *(u32 *)(out + 0xC) = 0;
     *(u8 *)(out + 6) = 0xFF;
     *(u32 *)(out + 0x10) = 0;
     *(u32 *)out = sectors;
     *(u16 *)(out + 8) = 0x200;
-    *(u16 *)(out + 4) = ((sectors / 255) / 63) >> 9;
+    *(u16 *)(out + 4) = (groups / 63) >> 9;
     pfkReleaseSemaphore(sNandSlotLock);
     return 0;
 }
@@ -4613,7 +4614,7 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
     u8 count;
     u8 *out;
     u8 *record;
-    u32 j;
+    s32 j;
 
     if (arg1 == 0 || arg2 == 0)
         return 0;
@@ -4634,9 +4635,9 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
                         break;
                 }
             }
-            if ((u32)count == (u32)arg2)
-                break;
         }
+        if ((u32)count == (u32)arg2)
+            break;
     }
     return count;
 }
@@ -4848,9 +4849,9 @@ extern "C" s32 getSdCardCapacity(u32 *outSize, u16 *outBlockSize) {
     u32 info[4];
     u32 word0;
     u32 one;
-    u32 word1;
+    s32 word1;
     u16 shift;
-    u32 clamp;
+    u16 clamp;
     u16 factor;
     u16 exponent;
     u16 scale;
@@ -4876,7 +4877,11 @@ extern "C" s32 getSdCardCapacity(u32 *outSize, u16 *outBlockSize) {
     size = mantissa * factor;
 
     scale = (9 <= exponent) ? exponent : 9;
-    clamp = (0xB >= scale) ? scale : 0xB;
+    if (scale <= 0xB) {
+        clamp = scale;
+    } else {
+        clamp = 0xB;
+    }
     shift = clamp - 9;
     multiplier = 1 << shift;
     *outSize = size * multiplier;
@@ -5250,10 +5255,12 @@ done:
 return result;
 }
 
+#pragma push
+#pragma opt_propagation off
 extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
     const char *pathTable;
     const char *messages = sdCardMessages;
-    u32 zero = 0;
+    u32 zero;
     s32 handle;
     s32 returnValue = 0;
 
@@ -5265,9 +5272,13 @@ extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
             return -4;
         }
 
-        if ((u32)*arg1 == zero) {
-            OSReport(messages + 0x4BC);
-            return -4;
+        zero = 0;
+        {
+            u32 p = (u32)*arg1;
+            if (zero == p) {
+                OSReport(messages + 0x4BC);
+                return -4;
+            }
         }
 
         pathTable = (const char *)sdCardPaths;
@@ -5297,7 +5308,7 @@ extern "C" s32 openSdCardDevice(s32 arg0, void **arg1) {
     }
     return returnValue;
 }
-
+#pragma pop
 extern "C" s32 runSdCardCommand(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 sdCardBusy;
 extern "C" s32 *sdIoctlBuffer;
@@ -8006,19 +8017,17 @@ extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
     s32 *combinedOut = combined;
     s32 *scale = mirrorDeltaScales;
     s32 *filteredOut = filtered;
-    s32 i;
-    for (i = 0; i < 9; i++) {
+    for (s32 i = 0; i < 9; i++) {
         s32 left = *input++;
         s32 k = *coeff++;
         s32 c = *scale++;
-        s32 reverseIndex = 0x11 - i;
+        s32 forward = (s32)(((s64)left * k) >> 20);
+        s32 reverseIndex = 17 - i;
         s32 right = arg0[reverseIndex];
         s32 reverseK = mirrorSampleWeights[reverseIndex];
-        s32 forward = fixedMul20(left, k);
-        s32 reverse = fixedMul20(right, reverseK);
+        s32 reverse = (s32)(((s64)right * reverseK) >> 20);
         *combinedOut++ = forward + reverse;
-        s32 delta = forward - reverse;
-        *filteredOut++ = fixedMul20(c, delta);
+        *filteredOut++ = (s32)(((s64)(forward - reverse) * c) >> 20);
     }
     decodeInterleavedSampleBlocks(combined, filtered, arg1);
 }
@@ -8111,12 +8120,13 @@ extern "C" void applyNineTapFIRFilter(void *arg0, s32 *out) {
     s32 D = (s32)(((s64)e3 * kD) >> 20);
     s32 E = (s32)(((s64)f1 * kE) >> 20);
     s32 g1 = d35 - d80;
-    s32 g2 = d35 + d62;
+    s32 g2 = d62 + d35;
     s32 g3 = (d35 - d62) + d80;
     s32 h = (t4 * 2) - s17;
     s32 F;
     s32 G;
-    out[6] = -(s4 * 2) + sum;
+    s32 s4_2 = -(s4 * 2);
+    out[6] = s4_2 + sum;
     out[8] = h + (C + D);
     F = (s32)(((s64)g1 * kF) >> 20);
     out[2] = D - (h + B);
@@ -8134,7 +8144,7 @@ extern "C" void applyNineTapFIRFilter(void *arg0, s32 *out) {
 #pragma scheduling 750
 extern "C" void fn_800C1E88(const s32 *a, const s32 *b, s32 *out) {
     s32 b5, b4;
-    s64 p;
+    s64 p = 0;
     s32 i;
     s32 a0 = a[0];
     s32 a1 = a[1];
@@ -8376,7 +8386,9 @@ extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *o2, s32 *o3)
   s32 c0 = *(t++);
   s32 c1 = *(t++);
   s32 p0 = (s32) ((((s64) x0) * c0) >> 20);
-  o2[0] = a1[0] + p0;
+  s32 temp;
+  temp = a1[0] + p0;
+  o2[0] = temp;
   s32 q0 = (s32) ((((s64) a0[0]) * c1) >> 20);
   s32 x1 = a0[1];
   o3[0] = q0 - a1[17];
@@ -8432,7 +8444,7 @@ extern "C" void fn_800C280C(s32 *a0, s32 *a1, s32 *o2, s32 *o3)
   s32 k0 = *(t++);
   s32 k1 = *(t++);
   s32 p8 = (s32) ((((s64) x8) * k0) >> 20);
-  volatile unsigned short q8 = (s32) ((((s64) x8) * k1) >> 20);
+  unsigned short q8 = (s32) ((((s64) x8) * k1) >> 20);
   o2[512] = p8 + a1[8];
   o3[-512] = q8 - a1[9];
 }
@@ -8488,10 +8500,9 @@ extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *c, s32 *d) {
     s32 *b_end = b + 17;
     s32 *k = lbl_8031D718;
     s32 x;
-    s32 __repair_x_1;
 
     x = -(*a++); *c = *b++; *d = -(x + *b_end--); c += 64; d -= 64;
-    __repair_x_1 = -(*a++); *c = -(*b++); *d = __repair_x_1 + *b_end--; c += 64; d -= 64;
+    x = -(*a++); *c = -(*b++); *d = x + *b_end--; c += 64; d -= 64;
     x = -(*a++); *c = *b++; *d = -(x + *b_end--); c += 64; d -= 64;
     x = -(*a++); *c = -(*b++); *d = x + *b_end--; c += 64; d -= 64;
     x = -(*a++); *c = *b++; *d = -(x + *b_end--); c += 64; d -= 64;
@@ -8513,8 +8524,10 @@ extern "C" void fn_800C2C18(s32 *a, s32 *b, s32 *c, s32 *d) {
     }
     {
         s32 v = *a++;
-        *c = (s32)(((s64)v * *k++) >> 20) + *b++;
-        *d = -((s32)(((s64)v * *k++) >> 20) + *b_end--);
+        s64 p0 = (s64)v * *k++;
+        s64 p1 = (s64)v * *k++;
+        *c = (s32)(p0 >> 20) + *b++;
+        *d = -((s32)(p1 >> 20) + *b_end--);
         c += 64; d -= 64;
     }
 }
@@ -9516,7 +9529,7 @@ void fn_800C5298(s32* arg0, s32* arg1, s32* arg2) {
         s = arg0[3] + arg1[3]; d = arg0[3] - arg1[3]; arg0[3] = s; arg1[3] = (s32)(((s64)d * arg2[3]) >> 24);
         s = arg0[4] + arg1[4]; d = arg0[4] - arg1[4]; arg0[4] = s; arg1[4] = (s32)(((s64)d * arg2[4]) >> 24);
         s = arg0[5] + arg1[5]; d = arg0[5] - arg1[5]; arg0[5] = s; arg1[5] = (s32)(((s64)d * arg2[5]) >> 24);
-         s = (arg1[6]) + (a = arg0[6]); d = a - (arg1[6]); arg0[6] = s; arg1[6] = (s32)(((s64)d * arg2[6]) >> 24);
+        s = (a = arg0[6]) - (-arg1[6]); d = a - arg1[6]; arg0[6] = s; arg1[6] = (s32)(((s64)d * arg2[6]) >> 24);
         s = arg0[7] + arg1[7]; d = arg0[7] - arg1[7]; arg0[7] = s; arg1[7] = (s32)(((s64)d * arg2[7]) >> 24);
         arg0 += 16;
         arg1 += 16;
@@ -11935,16 +11948,13 @@ extern "C" void fn_800C7774(u8 *self)
 {
     const char *file = (const char *)lbl_8031D840;
     char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
-    char *p;
-    s32 len1;
+    char *p = start;
+    s32 len1 = 0;
     s32 len2;
     s32 count;
     s32 i;
     u8 *q;
     void *buf;
-
-    len1 = 0;
-    p = start;
 
     while (*p != 0) {
         if (*p == ',') break;
@@ -11953,7 +11963,7 @@ extern "C" void fn_800C7774(u8 *self)
     }
     buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
     *(void **)(self + 0xA4) = buf;
-    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x318, file + 0xCE0);
+    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x318, file + 0xCE0);
     strncpy(*(char **)(self + 0xA4), start, len1);
     (*(char **)(self + 0xA4))[len1] = 0;
     start = start + ((len1) + 1);
