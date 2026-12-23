@@ -712,7 +712,7 @@ extern void WUDStoredLinkKeyCallback(void *);
 extern void debugPrint(const char *, ...);
 extern u8 gBtDeviceInfoArray[];
 extern char lbl_80313238[];
-extern u8 lbl_803C0D48[];
+extern u8 btaHhCb[];
 extern u8 hidHostCb[];
 extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 report_id, BT_HDR *pbuf);
 typedef s32 hidh_trans_t;
@@ -1877,7 +1877,7 @@ extern void btaHhCoClose();
 void bta_hh_get_acl_q_info(void);
 #pragma pop
 void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
-#define btaHhCback (*(void (**)(u32, void *, void *))(lbl_803C0D48 + 0x224))
+#define btaHhCback (*(void (**)(u32, void *, void *))(btaHhCb + 0x224))
     /* HID-host state machine's write-device action (bta_hh_act.c): hand the
      * queued HID transaction to the HID host.  Once it is accepted the device
      * control block remembers what the transaction needs -- the handshake event
@@ -1900,11 +1900,11 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
             bteLogMsg1(0x500, hidHostWriteDevErrorStr, result);
         cbdata.status = BTA_HH_ERR;
         if (p_cmd[8] != HID_TRANS_CONTROL && p_cmd[8] != HID_TRANS_DATA) {
-            btaHhCback(event, &cbdata, lbl_803C0D48);
+            btaHhCback(event, &cbdata, btaHhCb);
             return;
         }
         if (p_cmd[9] == BTA_HH_CTRL_VIRTUAL_CABLE_UNPLUG)
-            btaHhCback(BTA_HH_VC_UNPLUG_EVT, &cbdata, lbl_803C0D48);
+            btaHhCback(BTA_HH_VC_UNPLUG_EVT, &cbdata, btaHhCb);
         return;
     }
 
@@ -1978,8 +1978,8 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
     case 7:
     case 8:
         for (xx = 0; xx < 16; xx++) {
-            if (arg0 == lbl_803C0D48[(xx << 5) + 0x26]) {
-                lbl_803C0D48[(xx << 5) + 0x27] = 1;
+            if (arg0 == btaHhCb[(xx << 5) + 0x26]) {
+                btaHhCb[(xx << 5) + 0x27] = 1;
                 break;
             }
         }
@@ -2159,7 +2159,7 @@ extern u8 btmControlBlock[];
 extern u8 lbl_80317008[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
-extern u8 lbl_803C0D48[];
+extern u8 btaHhCb[];
 extern u8 lbl_80315A64[];
 extern void *GKI_getbuf(u16);
 extern void bta_hh_free_buf(void *);

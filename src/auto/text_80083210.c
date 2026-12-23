@@ -710,7 +710,7 @@ extern void WUDStoredLinkKeyCallback(void *);
 extern void debugPrint(const char *, ...);
 extern u8 gBtDeviceInfoArray[];
 extern char lbl_80313238[];
-extern u8 lbl_803C0D48[];
+extern u8 btaHhCb[];
 extern u8 hidHostCb[];
 extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 report_id, BT_HDR *pbuf);
 typedef s32 hidh_trans_t;
@@ -6745,20 +6745,20 @@ void bta_hh_api_enable(void *enableRequest) {
     u8 deviceIndex;
 
     hidh_init();
-    memset(lbl_803C0D48, 0, sizeof(tBTA_HH_CB_MATCH));
+    memset(btaHhCb, 0, sizeof(tBTA_HH_CB_MATCH));
     HID_HostSetSecurityLevel(&lbl_80559058, *((u8 *)enableRequest + 8));
     if (HID_HostRegister(bta_hh_cback) == 0) {
-        ((tBTA_HH_CB_MATCH *)lbl_803C0D48)->p_cback =
+        ((tBTA_HH_CB_MATCH *)btaHhCb)->p_cback =
             *(void **)((u8 *)enableRequest + 0x30);
         status = 0;
         for (deviceIndex = 0; deviceIndex < 0x10; deviceIndex++) {
-            ((tBTA_HH_CB_MATCH *)lbl_803C0D48)->kdev[deviceIndex].state = 1;
-            ((tBTA_HH_CB_MATCH *)lbl_803C0D48)->kdev[deviceIndex].hid_handle = 0xFF;
-            ((tBTA_HH_CB_MATCH *)lbl_803C0D48)->kdev[deviceIndex].index = deviceIndex;
-            ((tBTA_HH_CB_MATCH *)lbl_803C0D48)->cb_index[deviceIndex] = 0x10;
+            ((tBTA_HH_CB_MATCH *)btaHhCb)->kdev[deviceIndex].state = 1;
+            ((tBTA_HH_CB_MATCH *)btaHhCb)->kdev[deviceIndex].hid_handle = 0xFF;
+            ((tBTA_HH_CB_MATCH *)btaHhCb)->kdev[deviceIndex].index = deviceIndex;
+            ((tBTA_HH_CB_MATCH *)btaHhCb)->cb_index[deviceIndex] = 0x10;
         }
     }
-    (*(void (**)(u32, void *, void *))(lbl_803C0D48 + 0x224))(0, &status, lbl_803C0D48);
+    (*(void (**)(u32, void *, void *))(btaHhCb + 0x224))(0, &status, btaHhCb);
 }
 
 /* Disable the BTA HID host: if no disable is pending, deregister the HID host,
@@ -6770,23 +6770,23 @@ void bta_hh_api_disable(void) {
     UINT8 status;
     void (*disableCb)(int, void *);
 
-    if (*(void **)(lbl_803C0D48 + 0x224) == NULL)
+    if (*(void **)(btaHhCb + 0x224) == NULL)
         return;
-    if (lbl_803C0D48[0x22D] == 0) {
+    if (btaHhCb[0x22D] == 0) {
         status = 0;
         if (HID_HostDeregister() != HID_SUCCESS)
             status = 6;
         for (deviceIndex = 0; deviceIndex < 0x10; deviceIndex++)
-            bta_hh_free_buf(lbl_803C0D48 + deviceIndex * 0x20 + 0x14);
-        bta_hh_free_buf(lbl_803C0D48 + 0x228);
-        disableCb = *(void (**)(int, void *))(lbl_803C0D48 + 0x224);
+            bta_hh_free_buf(btaHhCb + deviceIndex * 0x20 + 0x14);
+        bta_hh_free_buf(btaHhCb + 0x228);
+        disableCb = *(void (**)(int, void *))(btaHhCb + 0x224);
         (*disableCb)(1, &status);
-        memset(lbl_803C0D48, 0, 0x230);
+        memset(btaHhCb, 0, 0x230);
     } else {
-        lbl_803C0D48[0x22E] = 1;
+        btaHhCb[0x22E] = 1;
         for (deviceIndex = 0; deviceIndex < 0x10; deviceIndex++) {
-            if (lbl_803C0D48[deviceIndex * 0x20 + 0x2C] == 3)
-                bta_hh_sm_execute((tBTA_HH_DEV_CB *)(lbl_803C0D48 + deviceIndex * 0x20 + 0x10), 0x1701, NULL);
+            if (btaHhCb[deviceIndex * 0x20 + 0x2C] == 3)
+                bta_hh_sm_execute((tBTA_HH_DEV_CB *)(btaHhCb + deviceIndex * 0x20 + 0x10), 0x1701, NULL);
         }
     }
 }
@@ -6802,11 +6802,11 @@ void bta_hh_disc_cmpl(void) {
     if (HID_HostDeregister() != HID_SUCCESS)
         status = 6;
     for (deviceIndex = 0; deviceIndex < 0x10; deviceIndex++)
-        bta_hh_free_buf(lbl_803C0D48 + deviceIndex * 0x20 + 0x14);
-    bta_hh_free_buf(lbl_803C0D48 + 0x228);
-    disableCb = *(void (**)(int, void *))(lbl_803C0D48 + 0x224);
+        bta_hh_free_buf(btaHhCb + deviceIndex * 0x20 + 0x14);
+    bta_hh_free_buf(btaHhCb + 0x228);
+    disableCb = *(void (**)(int, void *))(btaHhCb + 0x224);
     (*disableCb)(1, &status);
-    memset(lbl_803C0D48, 0, 0x230);
+    memset(btaHhCb, 0, 0x230);
 }
 extern u8 bta_hh_tod_spt(void *, u8);
 /* SDP callback for HID host: on success, ensures device type is supported, adds the
@@ -6815,7 +6815,7 @@ extern u8 bta_hh_tod_spt(void *, u8);
 void bta_hh_sdp_cback(s32 result, u16 attr_mask, void *sdp_rec) {
     u8 cb_index;
     u8 status = 0x10;
-    void *p_cb = *(void **)(lbl_803C0D48 + 0x210);
+    void *p_cb = *(void **)(btaHhCb + 0x210);
     void *p_sdp_rec = sdp_rec;
     if (result == 0) {
         if (*(u8 *)((u8 *)p_cb + 0x14) != 0) {
@@ -6828,7 +6828,7 @@ void bta_hh_sdp_cback(s32 result, u16 attr_mask, void *sdp_rec) {
             if (*(u8 *)((u8 *)p_cb + 0x16) == 0xFF) {
                 status = HID_HostAddDev((u8 *)p_cb + 8, attr_mask, &cb_index);
                 if (status == 0) {
-                    *(u8 *)(lbl_803C0D48 + 0x214 + cb_index) = *(u8 *)((u8 *)p_cb + 0x12);
+                    *(u8 *)(btaHhCb + 0x214 + cb_index) = *(u8 *)((u8 *)p_cb + 0x12);
                     ((void (*)(void *, u8, u16, void *, u8, u8))bta_hh_add_device_to_list)(p_cb, cb_index, attr_mask, (u8 *)p_sdp_rec + 0x68, *(u8 *)((u8 *)p_sdp_rec + 0x64), *(u8 *)((u8 *)p_cb + 0x15));
                 } else {
                     *(u8 *)((u8 *)p_cb + 0x15) = 0;
@@ -6838,7 +6838,7 @@ void bta_hh_sdp_cback(s32 result, u16 attr_mask, void *sdp_rec) {
             status = 0xFF;
         }
     }
-    bta_hh_free_buf(lbl_803C0D48 + 0x228);
+    bta_hh_free_buf(btaHhCb + 0x228);
     bta_hh_sm_execute((tBTA_HH_DEV_CB *)p_cb, 0x1707, &status);
 }
 
@@ -6866,7 +6866,7 @@ void bta_hh_start_sdp(void *arg0, void *arg1) {
             if (status == 0) {
                 ((void (*)(void *, u8, u16, s32, u8, u8))bta_hh_add_device_to_list)(
                     arg0, hidHandle, *(u16 *)(devCb + 0xE), 0, devCb[0x13], devCb[0x15]);
-                ((u8 *)lbl_803C0D48 + hidHandle)[0x214] = devCb[0x12];
+                ((u8 *)btaHhCb + hidHandle)[0x214] = devCb[0x12];
             }
         }
 
@@ -6874,10 +6874,10 @@ void bta_hh_start_sdp(void *arg0, void *arg1) {
         return;
     }
 
-    if (*(void **)(lbl_803C0D48 + 0x228) == 0) {
+    if (*(void **)(btaHhCb + 0x228) == 0) {
         sdpBuf = GKI_getbuf(*(u16 *)(pBtaHhCfg + 8));
-        *(void **)(lbl_803C0D48 + 0x228) = sdpBuf;
-        *(void **)(lbl_803C0D48 + 0x210) = arg0;
+        *(void **)(btaHhCb + 0x228) = sdpBuf;
+        *(void **)(btaHhCb + 0x210) = arg0;
         status = (u8)HID_HostGetSDPRecord(eventData + 8, sdpBuf,
                                           *(u16 *)(pBtaHhCfg + 8),
                                           bta_hh_sdp_cback);
@@ -6885,7 +6885,7 @@ void bta_hh_start_sdp(void *arg0, void *arg1) {
             if (sBtaTraceLevel >= 5)
                 bteLogMsg1(0x504, lbl_80315260, status);
             status = 7;
-            bta_hh_free_buf(lbl_803C0D48 + 0x228);
+            bta_hh_free_buf(btaHhCb + 0x228);
         }
     }
 
@@ -6917,7 +6917,7 @@ void bta_hh_sdp_cmpl(void *arg0, u8 *status) {
     if (hciStatus == 0) return;
     if (status[0] == 0xFF) eventData[6] = 0xA;
     else eventData[6] = 7;
-    ((void (*)(u32, void *))(*(void **)(lbl_803C0D48 + 0x224)))(2, eventData);
+    ((void (*)(u32, void *))(*(void **)(btaHhCb + 0x224)))(2, eventData);
     bta_hh_sm_execute(arg0, 0x1701, 0);
     if (*((u8 *)arg0 + 0x15) == 0 && *((u8 *)arg0 + 0x19) == 0)
         bta_hh_clean_up_kdev(arg0);
@@ -6933,7 +6933,7 @@ void bta_hh_api_disc_act(void *cb, void *p_data) {
     evtData[1] = devHandle;
     evtData[0] = 6;
     if (HID_HostCloseDev(devHandle)) {
-        (*(void (**)(int, u8 *))(lbl_803C0D48 + 0x224))(3, evtData);
+        (*(void (**)(int, u8 *))(btaHhCb + 0x224))(3, evtData);
     }
 }
 
@@ -6951,7 +6951,7 @@ void bta_hh_open_cmpl_act(void *arg0, void *arg1) {
     memset(local, 0, 8);
     local[7] = handle;
     bdAddrCopy(local, dev + 8);
-    cb = lbl_803C0D48;
+    cb = btaHhCb;
     cb[0x22D]++;
     btaHhCoOpen(dev[0x16], dev[0x13], *(u16 *)(dev + 0xE), dev[0x15]);
     bta_sys_conn_open(0x17, dev[0x15], (s32)(u32)(dev + 8));
@@ -7047,7 +7047,7 @@ void bta_hh_handsk_act(u8 *p_cb, s32 *p_data) {
         default: status = 5; break;
         }
         hs_data[0] = status;
-        (*(cback_t *)(lbl_803C0D48 + 0x224))(*(u16 *)(p_cb + 0x10), hs_data);
+        (*(cback_t *)(btaHhCb + 0x224))(*(u16 *)(p_cb + 0x10), hs_data);
         *(u16 *)(p_cb + 0x10) = 0;
         break;
     case 5: case 7: case 9:
@@ -7061,7 +7061,7 @@ void bta_hh_handsk_act(u8 *p_cb, s32 *p_data) {
         default: status = 5; break;
         }
         cback_data[0] = status;
-        (*(cback_t *)(lbl_803C0D48 + 0x224))(*(u16 *)(p_cb + 0x10), cback_data);
+        (*(cback_t *)(btaHhCb + 0x224))(*(u16 *)(p_cb + 0x10), cback_data);
         *(u16 *)(p_cb + 0x10) = 0;
         break;
     case 2:
@@ -7070,7 +7070,7 @@ void bta_hh_handsk_act(u8 *p_cb, s32 *p_data) {
         conn[6] = status;
         conn[7] = p_cb[0x16];
         bdAddrCopy(conn, p_cb + 8);
-        (*(cback_t *)(lbl_803C0D48 + 0x224))(*(u16 *)(p_cb + 0x10), conn);
+        (*(cback_t *)(btaHhCb + 0x224))(*(u16 *)(p_cb + 0x10), conn);
         bta_hh_trace_dev_db();
         *(u16 *)(p_cb + 0x10) = 0;
         if (conn[6] == 0) p_cb[0x1a] = 1;
@@ -7159,7 +7159,7 @@ second_trace:
 data_done:
     btaSysBusy((void *)0x17, (void *)(u32)cb[0x15], cb + 8);
     btaSysIdle((void *)0x17, (void *)(u32)cb[0x15], cb + 8);
-    (*(void (**)(u16, void *))(lbl_803C0D48 + 0x224))(
+    (*(void (**)(u16, void *))(btaHhCb + 0x224))(
         *(u16 *)(cb + 0x10), cfm);
     *(u16 *)(cb + 0x10) = 0;
     bta_hh_free_buf(&buf);
@@ -7187,16 +7187,16 @@ void bta_hh_close_act(u8 *p_cb, u8 *p_data) {
         conn[6] = res;
         bdAddrCopy(conn, p_cb + 8);
         HID_HostCloseDev(p_cb[0x16]);
-        (*(void (**)(u32, void *, void *))(lbl_803C0D48 + 0x224))(2, conn, lbl_803C0D48);
+        (*(void (**)(u32, void *, void *))(btaHhCb + 0x224))(2, conn, btaHhCb);
         bta_hh_trace_dev_db();
         return;
     }
     btaHhCoClose(p_cb[0x16], p_cb[0x15]);
     bta_sys_conn_open_8007116C(0x17, p_cb[0x15], (s32)(p_cb + 8));
-    lbl_803C0D48[0x22D]--;
+    btaHhCb[0x22D]--;
     p_cb[0x1A] = 0;
     if (status[0] != 0) status[0] = 6;
-    (*(void (**)(u32, void *, void *))(lbl_803C0D48 + 0x224))(evt, status, lbl_803C0D48);
+    (*(void (**)(u32, void *, void *))(btaHhCb + 0x224))(evt, status, btaHhCb);
     if (p_cb[0x17] != 0) {
         HID_HostRemoveDev(p_cb[0x16]);
         bta_hh_clean_up_kdev(p_cb);
@@ -7204,25 +7204,25 @@ void bta_hh_close_act(u8 *p_cb, u8 *p_data) {
     bta_hh_trace_dev_db();
     p_cb[0x17] = 0;
     *(u16 *)(p_cb + 0x10) = 0;
-    if (lbl_803C0D48[0x22D] == 0 && lbl_803C0D48[0x22E] != 0) {
+    if (btaHhCb[0x22D] == 0 && btaHhCb[0x22E] != 0) {
         disc[0] = 0;
         if (HID_HostDeregister() != 0) disc[0] = 6;
         for (xx = 0; (u8)xx < 0x10; xx++)
-            bta_hh_free_buf(lbl_803C0D48 + ((u8)xx << 5) + 0x14);
-        bta_hh_free_buf(lbl_803C0D48 + 0x228);
-        (*(void (**)(u32, void *))(lbl_803C0D48 + 0x224))(1, disc);
-        memset(lbl_803C0D48, 0, 0x230);
+            bta_hh_free_buf(btaHhCb + ((u8)xx << 5) + 0x14);
+        bta_hh_free_buf(btaHhCb + 0x228);
+        (*(void (**)(u32, void *))(btaHhCb + 0x224))(1, disc);
+        memset(btaHhCb, 0, 0x230);
     }
 }
 
 void bta_hh_get_dscp_done(void *pData) {
-    /* Notify the BTA HID-host callback (at lbl_803C0D48+0x224) of event 10,
+    /* Notify the BTA HID-host callback (at btaHhCb+0x224) of event 10,
        BTA_HH_GET_DSCP_EVT (report-descriptor result), passing pData. */
-    (*(void (**)(int, void *))(lbl_803C0D48 + 0x224))(10, pData);
+    (*(void (**)(int, void *))(btaHhCb + 0x224))(10, pData);
 }
 
 void bta_hh_maint_dev_act(void *devCbArg, void *eventArg) {
-    extern unsigned char lbl_803C0D48[];
+    extern unsigned char btaHhCb[];
     extern char lbl_80315530[];
     extern u8 sBtaTraceLevel;
     extern u8 HID_HostRemoveDev(u32);
@@ -7254,7 +7254,7 @@ add:
             resultCb.status = 0;
             resultCb.dev = hostDevHandle;
             ((void (*)(void *, u8, u16, u32, u8, u8))bta_hh_add_device_to_list)(devCbArg, hostDevHandle, *(u16 *)((u8 *)eventArg + 0xE), 0, *(u8 *)((u8 *)eventArg + 0x12), *(u8 *)((u8 *)eventArg + 0x13));
-            *((u8 *)(lbl_803C0D48 + hostDevHandle) + 0x214) = *(u8 *)((u8 *)devCbArg + 0x12);
+            *((u8 *)(btaHhCb + hostDevHandle) + 0x214) = *(u8 *)((u8 *)devCbArg + 0x12);
         }
     } else {
         resultCb.dev = *(u8 *)((u8 *)devCbArg + 0x16);
@@ -7275,7 +7275,7 @@ remove:
 default_case:
     if (sBtaTraceLevel >= 5) bteLogMsg0(0x504, lbl_80315530);
 finish:
-    (*(void (**)(u16, void *, void *))(lbl_803C0D48 + 0x224))(*(u16 *)((u8 *)eventArg + 0x10), &resultCb, lbl_803C0D48);
+    (*(void (**)(u16, void *, void *))(btaHhCb + 0x224))(*(u16 *)((u8 *)eventArg + 0x10), &resultCb, btaHhCb);
 }
 
 #pragma push
@@ -7293,7 +7293,7 @@ void bta_hh_get_acl_q_info(void) {
     count = 0;
     memset(info, 0, 0x1E);
     config = hidHostCb;
-    entry_base = lbl_803C0D48;
+    entry_base = btaHhCb;
     for (i = 0; i < 0x10; i++) {
         u8 *entry = entry_base + ((u32)i << 5);
         if (entry[0x28] != 0 && entry[0x2C] == 3) {
@@ -7311,12 +7311,12 @@ void bta_hh_get_acl_q_info(void) {
     *(u16 *)(info + 0) = *(u16 *)(l2cbControlBlock + 4);
     *(u16 *)(info + 2) = *(u16 *)(l2cbControlBlock + 2);
     *(u16 *)(info + 4) = count;
-    ((void (*)(u32, void *, u16, u16))*(void **)(lbl_803C0D48 + 0x224))(
+    ((void (*)(u32, void *, u16, u16))*(void **)(btaHhCb + 0x224))(
         0xF, info, *(u16 *)(l2cbControlBlock + 2), *(u16 *)(l2cbControlBlock + 4));
 }
 #pragma pop
 void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
-#define btaHhCback (*(void (**)(u32, void *, void *))(lbl_803C0D48 + 0x224))
+#define btaHhCback (*(void (**)(u32, void *, void *))(btaHhCb + 0x224))
     /* HID-host state machine's write-device action (bta_hh_act.c): hand the
      * queued HID transaction to the HID host.  Once it is accepted the device
      * control block remembers what the transaction needs -- the handshake event
@@ -7339,11 +7339,11 @@ void bta_hh_write_dev_act(void *p_dev, void *p_msg) {
             bteLogMsg1(0x500, hidHostWriteDevErrorStr, result);
         cbdata.status = BTA_HH_ERR;
         if (p_cmd[8] != HID_TRANS_CONTROL && p_cmd[8] != HID_TRANS_DATA) {
-            btaHhCback(event, &cbdata, lbl_803C0D48);
+            btaHhCback(event, &cbdata, btaHhCb);
             return;
         }
         if (p_cmd[9] == BTA_HH_CTRL_VIRTUAL_CABLE_UNPLUG)
-            btaHhCback(BTA_HH_VC_UNPLUG_EVT, &cbdata, lbl_803C0D48);
+            btaHhCback(BTA_HH_VC_UNPLUG_EVT, &cbdata, btaHhCb);
         return;
     }
 
@@ -7417,8 +7417,8 @@ void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3) {
     case 7:
     case 8:
         for (xx = 0; xx < 16; xx++) {
-            if (arg0 == lbl_803C0D48[(xx << 5) + 0x26]) {
-                lbl_803C0D48[(xx << 5) + 0x27] = 1;
+            if (arg0 == btaHhCb[(xx << 5) + 0x26]) {
+                btaHhCb[(xx << 5) + 0x27] = 1;
                 break;
             }
         }
@@ -7593,7 +7593,7 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
     u16 temp;
     memset(callback_data, 0, 0x20);
     if (p_cb == NULL) {
-        if (*(u32 *)(lbl_803C0D48 + 0x224) != 0) {
+        if (*(u32 *)(btaHhCb + 0x224) != 0) {
             switch (event) {
             case 0x1700:
                 callback_event = 2;
@@ -7633,7 +7633,7 @@ void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data) {
                 break;
             }
             if (callback_event != 0)
-                ((void (*)(UINT16, void *, void *))*(u32 *)(lbl_803C0D48 + 0x224))(callback_event, callback_data, lbl_803C0D48);
+                ((void (*)(UINT16, void *, void *))*(u32 *)(btaHhCb + 0x224))(callback_event, callback_data, btaHhCb);
         }
     } else {
         state = *((u8 *)p_cb + 0x1C);
@@ -7706,13 +7706,13 @@ BOOLEAN bta_hh_hdl_event(BT_HDR *p_msg) {
         if (*(UINT16 *)((u8 *)p_msg + 0x10) == 0x0B) {
             index = bta_hh_find_cb((u8 *)p_msg + 8);
         } else {
-            index = *(lbl_803C0D48 + p_msg->layer_specific + 0x214);
+            index = *(btaHhCb + p_msg->layer_specific + 0x214);
         }
     } else if (p_msg->layer_specific < 0x10) {
-        index = *(lbl_803C0D48 + p_msg->layer_specific + 0x214);
+        index = *(btaHhCb + p_msg->layer_specific + 0x214);
     }
     if (index != 0x10) {
-        addr = (u32)lbl_803C0D48 + ((u32)index << 5);
+        addr = (u32)btaHhCb + ((u32)index << 5);
         p_cb = (tBTA_HH_DEV_CB *)(addr + 0x10);
     }
     if (sBtaTraceLevel >= 5) {
@@ -7757,7 +7757,7 @@ extern "C" u8 bta_hh_find_cb(u8 *bd_addr) {
     extern u8 lbl_80565228;
     struct { u8 *base; } devices;
     struct { u8 *base; } table;
-    devices.base = lbl_803C0D48;
+    devices.base = btaHhCb;
     u8 *&controls = devices.base;
     table.base = lbl_803159E0;
     u8 *&messages = table.base;
@@ -7780,8 +7780,8 @@ extern "C" u8 bta_hh_find_cb(u8 *bd_addr) {
     }
 
     for (i = 0; i < 0x10; i++) {
-        if (lbl_803C0D48[(i << 5) + 0x28] == 0) {
-            bdAddrCopy(lbl_803C0D48 + ((u32)i << 5) + 0x18, bd_addr);
+        if (btaHhCb[(i << 5) + 0x28] == 0) {
+            bdAddrCopy(btaHhCb + ((u32)i << 5) + 0x18, bd_addr);
             break;
         }
     }
@@ -7791,7 +7791,7 @@ extern "C" u8 bta_hh_find_cb(u8 *bd_addr) {
 }
 #pragma pop
 /* Clean up a BTA HID host device control block: clear its callback index in
- * lbl_803C0D48 (+0x214 indexed by dev_cb+0x16), release the buffer slot at +4
+ * btaHhCb (+0x214 indexed by dev_cb+0x16), release the buffer slot at +4
  * via bta_hh_free_buf, zero the 0x20-byte block, then restore state (+0x12), set
  * flags/state byte at +0x1C to 1, and mark index (+0x16) as 0xFF. */
 void bta_hh_clean_up_kdev(void *dev_cb) {
@@ -7800,7 +7800,7 @@ void bta_hh_clean_up_kdev(void *dev_cb) {
 
     index = *((u8 *)dev_cb + 0x16);
     if (index != 0xFF) {
-        *(u8 *)((u32)lbl_803C0D48 + (u32)index + 0x214) = 0x10;
+        *(u8 *)((u32)btaHhCb + (u32)index + 0x214) = 0x10;
     }
     state = *((u8 *)dev_cb + 0x12);
     bta_hh_free_buf((u8 *)dev_cb + 4);
@@ -7814,7 +7814,7 @@ extern u8 btmControlBlock[];
 extern u8 lbl_80317008[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
-extern u8 lbl_803C0D48[];
+extern u8 btaHhCb[];
 extern u8 lbl_80315A64[];
 extern void *GKI_getbuf(u16);
 extern void bta_hh_free_buf(void *);
@@ -7872,11 +7872,11 @@ void bta_hh_trace_dev_db(void) {
     index = 0;
     do {
         if (sBtaTraceLevel >= 5) {
-            deviceEntry = lbl_803C0D48 + ((u8)index << 5);
+            deviceEntry = btaHhCb + ((u8)index << 5);
             ((void (*)(u32, void *, u8, u8, u8))bteLogMsg3)(0x504, traceStrings + 0x220, (u8)index, deviceEntry[0x28], deviceEntry[0x26]);
         }
         if (sBtaTraceLevel >= 5) {
-            deviceEntry = lbl_803C0D48 + ((u8)index << 5);
+            deviceEntry = btaHhCb + ((u8)index << 5);
             ((void (*)(u32, void *, u16, u8, u8, u8))bteLogMsg4)(0x504, traceStrings + 0x244, *(u16 *)(deviceEntry + 0x1E), deviceEntry[0x2C], deviceEntry[0x23], deviceEntry[0x22]);
         }
         index++;

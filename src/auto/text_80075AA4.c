@@ -712,7 +712,7 @@ extern void WUDStoredLinkKeyCallback(void *);
 extern void debugPrint(const char *, ...);
 extern u8 gBtDeviceInfoArray[];
 extern char lbl_80313238[];
-extern u8 lbl_803C0D48[];
+extern u8 btaHhCb[];
 extern u8 hidHostCb[];
 extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 report_id, BT_HDR *pbuf);
 typedef s32 hidh_trans_t;
@@ -1856,14 +1856,14 @@ extern void bta_hh_start_sdp(void *, void *);
 
 extern void btaHhCoClose();
 
-/* Notify the BTA HID-host callback (lbl_803C0D48+0x224) of BTA_HH_GET_DSCP_EVT (event 10) with the report-descriptor result. */ void bta_hh_get_dscp_done(void *reportDesc) {
-    /* Notify the BTA HID-host callback (at lbl_803C0D48+0x224) of event 10,
+/* Notify the BTA HID-host callback (btaHhCb+0x224) of BTA_HH_GET_DSCP_EVT (event 10) with the report-descriptor result. */ void bta_hh_get_dscp_done(void *reportDesc) {
+    /* Notify the BTA HID-host callback (at btaHhCb+0x224) of event 10,
        BTA_HH_GET_DSCP_EVT (report-descriptor result), passing pData. */
-    (*(void (**)(int, void *))(lbl_803C0D48 + 0x224))(10, reportDesc);
+    (*(void (**)(int, void *))(btaHhCb + 0x224))(10, reportDesc);
 }
 
 void bta_hh_maint_dev_act(void *devCbArg, void *eventArg) {
-    extern unsigned char lbl_803C0D48[];
+    extern unsigned char btaHhCb[];
     extern char lbl_80315530[];
     extern u8 sBtaTraceLevel;
     extern u8 HID_HostRemoveDev(u32);
@@ -1895,7 +1895,7 @@ add:
             resultCb.status = 0;
             resultCb.dev = hostDevHandle;
             ((void (*)(void *, u8, u16, u32, u8, u8))bta_hh_add_device_to_list)(devCbArg, hostDevHandle, *(u16 *)((u8 *)eventArg + 0xE), 0, *(u8 *)((u8 *)eventArg + 0x12), *(u8 *)((u8 *)eventArg + 0x13));
-            *((u8 *)(lbl_803C0D48 + hostDevHandle) + 0x214) = *(u8 *)((u8 *)devCbArg + 0x12);
+            *((u8 *)(btaHhCb + hostDevHandle) + 0x214) = *(u8 *)((u8 *)devCbArg + 0x12);
         }
     } else {
         resultCb.dev = *(u8 *)((u8 *)devCbArg + 0x16);
@@ -1916,7 +1916,7 @@ remove:
 default_case:
     if (sBtaTraceLevel >= 5) bteLogMsg0(0x504, lbl_80315530);
 finish:
-    (*(void (**)(u16, void *, void *))(lbl_803C0D48 + 0x224))(*(u16 *)((u8 *)eventArg + 0x10), &resultCb, lbl_803C0D48);
+    (*(void (**)(u16, void *, void *))(btaHhCb + 0x224))(*(u16 *)((u8 *)eventArg + 0x10), &resultCb, btaHhCb);
 }
 
 #pragma push
@@ -1967,7 +1967,7 @@ extern u8 btmControlBlock[];
 extern u8 lbl_80317008[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
-extern u8 lbl_803C0D48[];
+extern u8 btaHhCb[];
 extern u8 lbl_80315A64[];
 extern void *GKI_getbuf(u16);
 extern void bta_hh_free_buf(void *);
