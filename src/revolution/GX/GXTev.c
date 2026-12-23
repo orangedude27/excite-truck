@@ -244,7 +244,8 @@ void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel) {
     gxdt->lastWriteWasXF = FALSE;
 }
 
-/* Selects which K-color constant feeds the alpha combiner of one TEV stage (two stages share each K-sel register). */ void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel) {
+/* Selects which K-color constant feeds the alpha combiner of one TEV stage (two stages share each K-sel register). */ /* Selects which key alpha feeds a TEV stage. */
+void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel) {
     u32* reg;
 
     reg = &gxdt->tevKsel[stage >> 1];
