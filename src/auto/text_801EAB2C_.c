@@ -196,7 +196,7 @@ void copyDescriptor(void *object, void *descriptor) {
 /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleteFlag > 0, then return it. */ s32 freeBaseObjectIfDeleting(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        freeCppObject();
     }
     return object;
 }
