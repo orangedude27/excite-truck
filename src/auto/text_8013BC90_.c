@@ -106,10 +106,6 @@ extern float lbl_80561490;
 #pragma dont_inline reset
 
 extern void setDefaultLineParams(void *);
-extern char lbl_8032C3D8[];
-__declspec(section ".sdata") extern const char lbl_80559CE0[];
-__declspec(section ".sdata") extern const char lbl_80559CE8[];
-__declspec(section ".sdata") extern const char lbl_80559CF0[];
 #pragma push
 #pragma pool_data on
 #pragma pool_strings off
