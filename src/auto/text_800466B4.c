@@ -304,10 +304,14 @@ extern f32 lbl_8055D9A8[2];
 #define kObjFrameMax lbl_8055D9A0
 #pragma push
 #pragma scheduling on
+/* 1-object mode, first sample: offset each valid sample object's center by the
+ * trusted horizon vector (sec_nrm_hori rotated by acc_horizon, scaled by
+ * trust_sec_length).  When one of the two offset points lies outside the object
+ * frame and the other inside, publish the regular object clamped to the outside
+ * point and return -1; otherwise return 0. */
 s32 select_1obj_first(void *arg0)
 {
   KPADInsideStatus *kp = (KPADInsideStatus *) arg0;
-  KPADInsideStatus **new_var;
   KPADObject *op1;
   f32 vx;
   f32 vy;
@@ -329,9 +333,9 @@ s32 select_1obj_first(void *arg0)
       p1.y = op1->center.y - vy;
       p2.x = op1->center.x + vx;
       p2.y = op1->center.y + vy;
-      if ((((p1.x <= lbl_8055D9A8[0]) || (p1.x >= lbl_8055D9A0[0])) || (p1.y <= lbl_8055D9A8[1])) || (p1.y >= lbl_8055D9A0[1]))
+      if ((((p1.x <= kObjFrameMin[0]) || (p1.x >= kObjFrameMax[0])) || (p1.y <= kObjFrameMin[1])) || (p1.y >= kObjFrameMax[1]))
       {
-        if ((((p2.x > lbl_8055D9A8[0]) && (p2.x < lbl_8055D9A0[0])) && (p2.y > lbl_8055D9A8[1])) && (p2.y < lbl_8055D9A0[1]))
+        if ((((p2.x > kObjFrameMin[0]) && (p2.x < kObjFrameMax[0])) && (p2.y > kObjFrameMin[1])) && (p2.y < kObjFrameMax[1]))
         {
           kp->kobj_regular[1] = *op1;
           kp->kobj_regular[0].center = p1;
@@ -341,7 +345,7 @@ s32 select_1obj_first(void *arg0)
         }
       }
       else
-        if ((((p2.x <= lbl_8055D9A8[0]) || (p2.x >= lbl_8055D9A0[0])) || (p2.y <= lbl_8055D9A8[1])) || (p2.y >= lbl_8055D9A0[1]))
+        if ((((p2.x <= kObjFrameMin[0]) || (p2.x >= kObjFrameMax[0])) || (p2.y <= kObjFrameMin[1])) || (p2.y >= kObjFrameMax[1]))
       {
         kp->kobj_regular[0] = *op1;
         kp->kobj_regular[1].center = p2;
