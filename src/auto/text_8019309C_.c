@@ -1917,6 +1917,8 @@ void fn_801958D8(void *arg0) {
 
 #pragma scheduling on
 void fn_80195B28(void *arg0, float arg1) {
+char *__repair_addr;
+
     float *p = (float *)arg0;
     float *table;
     float value;
@@ -1927,10 +1929,11 @@ void fn_80195B28(void *arg0, float arg1) {
     unsigned int selected;
 
     if (p[0x234 / 4] < p[0x26C / 4] || 0.0f != arg1) {
-        table = (float *)getRaceStateBlock();
-        tableValue = *(unsigned int *)((char *)table + 4);
-        if (((0x180201u - tableValue) | (tableValue - 0x180201u)) >> 31) {
-            index = *(int *)((char *)arg0 + 0x268);
+        table = (float *)__AXFXGetLfoSinTable_801769CC();
+        if (((0x180201u - (tableValue = *(unsigned int *)((char *)table + 4))) | (tableValue - 0x180201u)) >> 31) {
+__repair_addr = (char *)((char *)arg0 + 0x268);
+
+            index = *(int *)(__repair_addr);
             selected = (unsigned int)__cntlzw(index - 1) >> 5;
             table = lbl_80333308;
             if (selected)
@@ -2622,17 +2625,17 @@ extern "C" void fn_8019684C(void) {
         virtual void update();
     };
     struct Controllers { Controller *entries[8]; int count; };
-    int mode, i;
     List active, inactive;
+    int mode, i;
     Controllers *controllers;
     Controller **iter;
     active.count = 0;
     inactive.count = 0;
     mode = getGlobalModeFlagPrevFrame();
     for (i = 0; i < 8; i++) {
-        AIDriver *obj = ((AIDriver **)gAIDriverTable)[i];
-        if (obj && fn_80134A44(i) && obj->enabled) {
-            if (mode || obj->inactiveFlag) inactive.entry[inactive.count++] = obj;
+        void *obj = ((void **)gAIDriverTable)[i];
+        if (obj && fn_80134A44(i) && *((unsigned char *)obj + 0x2A4)) {
+            if (mode || *((unsigned char *)obj + 0x2A5)) inactive.entry[inactive.count++] = obj;
             else active.entry[active.count++] = obj;
         }
     }
@@ -2645,7 +2648,7 @@ extern "C" void fn_8019684C(void) {
     for (i = 0; i < active.count; i++) dispatchAIDriverState(active.entry[i]);
     for (i = 0; i < active.count; i++) easeAIDriverBlendValue(active.entry[i]);
     iter = (Controller **)lbl_804349E0;
-    controllers = (Controllers *)iter;
+    controllers = (Controllers *)lbl_804349E0;
     for (i = 0; i < controllers->count; i++) {
         (*iter)->update();
         iter++;
@@ -2670,6 +2673,9 @@ void fn_80196AA0(void *arg0)
   volatile float slots[2];
   int state = 0;
   float difference;
+  void *outputBase;
+  void *inputBase;
+  void *out;
   float vecA[3];
   float vecB[3];
   difference = (*((float *) (((char *) arg0) + 0x26C))) - (*((float *) (((char *) arg0) + 0x218)));
@@ -2714,8 +2720,6 @@ void fn_80196AA0(void *arg0)
   case0:
   {
     void *object = *((void **) (((char *) arg0) + 0x294));
-    void *outputBase;
-    void *inputBase;
     float factor = lbl_80562258;
     vecA[0] = (*((float *) (((char *) object) + 0x88))) * factor;
     vecA[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
@@ -2730,11 +2734,11 @@ void fn_80196AA0(void *arg0)
     float high = gLevelMin;
     float low = gLevelMax;
     float value = low;
-    float result = -((low * (*((float *) (((char *) arg0) + 0x40)))) + ((*((float *) (((char *) arg0) + 0x44))) * (-high)));
+    float result = -((low * (*((float *) (((char *) arg0) + 0x40)))) + (((-high) * (*((float *) (((char *) arg0) + 0x44))))));
     slots[0] = high;
     slots[1] = low;
     value = (value < result) ? (result) : (value);
-    value = (lbl_805621A4 < value) ? (lbl_805621A4) : (value);
+    value = (value > lbl_805621A4) ? (lbl_805621A4) : (value);
     setTruckSteerValue(*((void **) (((char *) arg0) + 0x294)), value);
     setCarGearDir(*((void **) (((char *) arg0) + 0x294)), -1);
     setTruckBrakeValue(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
@@ -2749,12 +2753,11 @@ void fn_80196AA0(void *arg0)
       {
         void *object = *((void **) (((char *) arg0) + 0x294));
         float factor = lbl_8056225C;
-        void *out;
         vecB[0] = (*((float *) (((char *) object) + 0x88))) * factor;
         vecB[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
         vecB[2] = (*((float *) (((char *) object) + 0x90))) * factor;
         out = *((void **) (((char *) arg0) + 0x294));
-        applyForceAtPoint(object, vecB, ((char *) out) + 0x94, factor);
+        applyForceAtPoint((void *) (*((void * volatile *) (((char *) arg0) + 0x294))), vecB, ((char *) out) + 0x94, factor);
       }
     }
     goto done;
@@ -2892,7 +2895,7 @@ void fn_80196DC4(void *arg0)
   float u;
   float v;
   float w;
-  int s;
+  
   int n;
   int i;
   float zero;
@@ -2930,23 +2933,23 @@ void fn_80196DC4(void *arg0)
   {
     struct Table *t = *((struct Table **) (&defaultProxer));
     struct Entry *e;
-    s = *((int *) (obj + 0x290));
-    e = *((struct Entry **) ((((i + (t->count * 2)) * 4) + (t->base + (s * t->stride))) + 0x18));
+    c2 = *((int *) (obj + 0x290));
+    e = *((struct Entry **) ((((i + (t->count * 2)) * 4) + (t->base + (c2 * t->stride))) + 0x18));
     if (e == 0)
     {
       break;
     }
-    if (((s == e->w0C) ? (e->b8) : (e->b10)) == 0)
+    if (((c2 == e->w0C) ? (e->b8) : (e->b10)) == 0)
     {
       break;
     }
     L.info.e = e;
     if (e != 0)
     {
-      readProxPairDelta(e, s, &L.info.f[0]);
-      readProxPairSpeedDelta(e, s, &L.info.f[2]);
-      L.info.b = (s == e->w0C) ? (e->b8) : (e->b10);
-      L.info.w = (s == e->w0C) ? (e->w14) : (e->w0C);
+      readProxPairDelta(e, c2, &L.info.f[0]);
+      readProxPairSpeedDelta(e, c2, &L.info.f[2]);
+      L.info.b = (c2 == e->w0C) ? (e->b8) : (e->b10);
+      L.info.w = (c2 == e->w0C) ? (e->w14) : (e->w0C);
     }
     else
     {
@@ -3700,7 +3703,7 @@ void fn_8019813C(void * __restrict arg0, void * __restrict arg1, float arg2, flo
     float event_time;
     float result;
     float weight;
-    unsigned int index;
+    int index;
 
     if (*((u8 *)arg0 + 0x11C) != 0 && arg2 > *((float *)((char *)arg0 + 0x124))) {
         should_update = 0;
@@ -3713,13 +3716,12 @@ void fn_8019813C(void * __restrict arg0, void * __restrict arg1, float arg2, flo
     index = *((int *)((char *)arg1 + 0x18));
     result = (*(float *)((char *)arg0 + 0x270) + event_time) - *((volatile float *)&lbl_805621E4);
 
-    should_update = 1;
-    *((u8 *)arg0 + 0x11C) = should_update;
+    *((u8 *)arg0 + 0x11C) = 1;
     *((float *)((char *)arg0 + 0x128)) = arg3;
     *((float *)((char *)arg0 + 0x124)) = arg2;
     *((float *)((char *)arg0 + 0x12C)) = weight;
     *((float *)((char *)arg0 + 0x130)) = result;
-    *((int *)((char *)arg0 + 0x138)) = index;
+    *((int *)((char *)arg0 + 0x138)) = *((int *)((char *)arg1 + 0x18));
 }
 #pragma pop
 extern float lbl_80562298, lbl_8056229C, lbl_805622A0, lbl_805622A4, lbl_8056227C, lbl_8056221C;
@@ -3735,9 +3737,7 @@ void fn_801981A0(void *arg0, void *arg1) {
 
     temp_r5 = o->followCooldown;
     if (temp_r5 > 0) {
-        int temp;
-        temp = temp_r5 - 1;
-        o->followCooldown = temp;
+        o->followCooldown = temp_r5 - 1;
     }
     if (o->followActive != 0) {
         if (o->followCarId != o->prevFollowCarId) {
