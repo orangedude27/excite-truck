@@ -469,13 +469,13 @@ void releaseLensFlareSystem(void) {
 }
 
 #pragma processor 750
-void deactivateAllFlareEffects(void) {
-    char *p;
+/* While the lens flare is active, clear the +0x14 active byte of every gFlareTable entry (count at +0x120, stride 0x24) and of gSunFlareEffect. */ void deactivateAllFlareEffects(void) {
+    char *entry;
     int count;
     if (gLensFlareActive == 0) return;
-    for (count = 0, p = (char *)&gFlareTable; count < (&gFlareTable)[0x48]; count++) {
-        p[0x14] = 0;
-        p += 0x24;
+    for (count = 0, entry = (char *)&gFlareTable; count < (&gFlareTable)[0x48]; count++) {
+        entry[0x14] = 0;
+        entry += 0x24;
     }
     *((char *)&gSunFlareEffect + 0x14) = 0;
 }
