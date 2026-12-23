@@ -975,7 +975,6 @@ void stepClothWithWind(void *arg0, float *arg1, float arg2)
 extern float constOne;
 extern float lbl_80562FD4;
 extern float lbl_80562FD8;
-#pragma scheduling invalid_target
 void fn_801F64E4(void *arg0, float *arg1, float arg2)
 {
   float sp10;
@@ -1236,17 +1235,15 @@ void drawClothMesh(void *rawArg) {
                 );
                 idx2 = j + i * arg0->cols;
                 {
-                    ClothTex_801F6880 *tc2 = &arg0->texcoords[idx2];
-                    ClothVec_801F6880 *v2 = &arg0->vertices[idx2];
-                    float tv2 = tc2->v;
-                    float tu2 = tc2->u;
+                    float tv2 = arg0->texcoords[idx2].v;
+                    float tu2 = arg0->texcoords[idx2].u;
                     updateDrawListActiveFlag(
-                        tc2->color,
+                        arg0->texcoords[idx2].color,
                         j > 0,
-                        v2,
-                        v2->x,
-                        v2->y,
-                        v2->z,
+                        &arg0->vertices[idx2],
+                        arg0->vertices[idx2].x,
+                        arg0->vertices[idx2].y,
+                        arg0->vertices[idx2].z,
                         tu2,
                         tv2
                     );
@@ -1735,8 +1732,8 @@ void fn_801F7400(void *out, void *base, void *obj)
 {
   volatile int *dstI = (volatile int *) out;
   volatile float *dstF = (volatile float *) out;
-  char *recordA;
   char *recordB;
+  char *recordA;
   char *recordC;
   int indexA;
   int indexB;
