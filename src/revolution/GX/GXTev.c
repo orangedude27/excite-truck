@@ -384,7 +384,7 @@ void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXCha
     gxdt->gxDirtyFlags |= GX_DIRTY_SU_TEX;
 }
 
-void GXSetNumTevStages(u8 count) {
+/* Sets how many TEV stages are active (the register stores count - 1) and marks gen mode dirty. */ void GXSetNumTevStages(u8 count) {
     GX_SET_REG(gxdt->genMode, count - 1, 18, 21);
 
     gxdt->gxDirtyFlags |= GX_DIRTY_GEN_MODE;
