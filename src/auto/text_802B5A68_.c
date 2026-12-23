@@ -139,7 +139,8 @@ u32 getDebugViewModeName(s32 mode) {
 extern void *gDebugEntryIndex;
 s32 getSelectedDebugEntry(void *arg0) {
 #pragma push
-#pragma scheduling 603
+#pragma opt_propagation off
+#pragma scheduling 604
     struct {
         s32 *data;
         s32 count;
@@ -149,9 +150,8 @@ s32 getSelectedDebugEntry(void *arg0) {
     s32 result;
     s32 index;
     void *object;
-    s32 *bufPtr;
 
-    workspace.data = (bufPtr = workspace.buf);
+    workspace.data = workspace.buf;
     workspace.capacity = 0x10;
     workspace.count = 0;
     object = ((void *(*)(void))getCurrentMaterialSet)();
@@ -434,11 +434,11 @@ void fn_802B5F98(void) {
     index = 0;
     for (i = -0x200; i <= 0x200; i += 8) {
         for (j = -0x200; j <= 0x200; j += 8, index++) {
-            x = 2.0f * (float)i;
-            z = 2.0f * (float)j;
+            x = (float)i * 2.0f;
+            z = (float)j * 2.0f;
             height = getGroundHeightAndNormal(points, x, z);
-            u = (1.0f / 1024.0f) * (float)(i + 0x200);
-            v = (1.0f / 1024.0f) * (float)(j + 0x200);
+            u = (float)(i + 0x200) / 1024.0f;
+            v = (float)(j + 0x200) / 1024.0f;
             File_writef(handle, base + 0x60, x, height, z);
             File_writef(handle, base + 0x78, u, v);
             File_writef(handle, base + 0x8c, points[0], points[1], points[2]);
@@ -786,7 +786,7 @@ extern "C" void fn_802B6804(void) {
     };
     typedef struct {
         void *name;
-        s32 timeBits;
+        u32 timeBits;
         s32 value;
         s32 unkC;
         f32 time10;
@@ -827,63 +827,51 @@ extern "C" void fn_802B6804(void) {
         step = *(f32 *)((u8 *)timing + 0x14);
     }
 
-    typedef struct {
-        Item *items;
-        s32 count;
-    } List;
-    i = 0;
-    offset = 0;
-    goto loop_test;
-loop_body:
-    item = (Item *)((u8 *)((List *)&gDebugRecordList)->items + offset);
-    best = *item->currentPtr;
-    if ((u32)item->current < (u32)best)
-        item->current = best;
+    for (i = 0, offset = 0; i < ((s32 *)&gDebugRecordList)[1]; offset += 0x28, i++) {
+        item = (Item *)((u8 *)*(u32 *)&gDebugRecordList + offset);
+        best = *item->currentPtr;
+        if ((u32)item->current < (u32)best)
+            item->current = best;
 
-    source = (volatile const u8 *)recordA;
-    first.name = *(void * volatile *)(source + 0);
-    s32 bitsA;
-    s32 valueA;
-    valueA = *(volatile const s32 *)(source + 4);
-    bitsA = *(volatile const s32 *)(source + 8);
-    first.value = bitsA;
-    first.timeBits = valueA;
-    first.unkC = *(volatile const s32 *)(source + 0xC);
-    f32 time10A = *(volatile const f32 *)(source + 0x10);
-    first.time10 = time10A;
-    first.unk14 = *(volatile const s32 *)(source + 0x14);
-    first.unk18 = *(volatile const s32 *)(source + 0x18);
-    first.unk1C = *(volatile const s32 *)(source + 0x1C);
-    *(f32 *)((u8 *)&first + 8) += step * (f32)i;
+        source = (volatile const u8 *)recordA;
+        first.name = *(void * volatile *)(source + 0);
+        s32 bitsA;
+        s32 valueA;
+        valueA = *(volatile const s32 *)(source + 4);
+        bitsA = *(volatile const s32 *)(source + 8);
+        first.value = bitsA;
+        first.timeBits = valueA;
+        first.unkC = *(volatile const s32 *)(source + 0xC);
+        f32 time10A = *(volatile const f32 *)(source + 0x10);
+        first.time10 = time10A;
+        first.unk14 = *(volatile const s32 *)(source + 0x14);
+        first.unk18 = *(volatile const s32 *)(source + 0x18);
+        first.unk1C = *(volatile const s32 *)(source + 0x1C);
+        *(f32 *)((u8 *)&first + 8) += step * (f32)i;
 
-    if (lbl_8055FA30)
-        selected = item->current;
-    else
-        selected = *item->currentPtr;
-    hudSetEntryText(&first, lbl_8055CE74, selected);
+        if (lbl_8055FA30)
+            selected = item->current;
+        else
+            selected = *item->currentPtr;
+        hudSetEntryText(&first, lbl_8055CE74, selected);
 
-    source = (volatile const u8 *)recordB;
-    second.name = *(void * volatile *)(source + 0);
-    s32 bitsB;
-    s32 valueB;
-    valueB = *(volatile const s32 *)(source + 4);
-    bitsB = *(volatile const s32 *)(source + 8);
-    second.value = bitsB;
-    second.timeBits = valueB;
-    second.unkC = *(volatile const s32 *)(source + 0xC);
-    f32 time10B = *(volatile const f32 *)(source + 0x10);
-    second.time10 = time10B;
-    second.unk14 = *(volatile const s32 *)(source + 0x14);
-    second.unk18 = *(volatile const s32 *)(source + 0x18);
-    second.unk1C = *(volatile const s32 *)(source + 0x1C);
-    *(f32 *)((u8 *)&second + 8) += step * (f32)i;
-    hudSetEntryText(&second, lbl_8055CE70, item);
-
-    offset += 0x28;
-    i++;
-loop_test:
-    if (i < ((s32 *)&gDebugRecordList)[1])
-        goto loop_body;
+        source = (volatile const u8 *)recordB;
+        second.name = *(void * volatile *)(source + 0);
+        s32 bitsB;
+        s32 valueB;
+        valueB = *(volatile const s32 *)(source + 4);
+        bitsB = *(volatile const s32 *)(source + 8);
+        second.value = bitsB;
+        second.timeBits = valueB;
+        second.unkC = *(volatile const s32 *)(source + 0xC);
+        f32 time10B = *(volatile const f32 *)(source + 0x10);
+        second.time10 = time10B;
+        second.unk14 = *(volatile const s32 *)(source + 0x14);
+        second.unk18 = *(volatile const s32 *)(source + 0x18);
+        second.unk1C = *(volatile const s32 *)(source + 0x1C);
+        *(f32 *)((u8 *)&second + 8) += step * (f32)i;
+        hudSetEntryText(&second, lbl_8055CE70, item);
+    }
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -2026,13 +2014,12 @@ void fn_802B83CC(void)
     }
     actionEntry = (Fn802B83CCEntry *) ((volatile void *) (&lbl_8034A95C[i]));
     callbackState = (Struct804BFF80 *) (&gDebugInputState);
-    if (actionEntry->action(difference, callbackState->str1) != 0)
+    if (actionEntry->action(difference, ((Struct804BFF80 *) (&gDebugInputState))->str1) != 0)
     {
-      *((Struct804BFF80_Entry *) (&callbackState->unk54)) = *((Struct804BFF80_Entry *) (&gDebugInputState));
+      *((Struct804BFF80_Entry *) (&callbackState->unk54)) = *((Struct804BFF80_Entry *) (&callbackState->unk0));
     }
     return;
   }
-
 }
 /* Rescale the UI state's X and Y fields from the live framebuffer resolution to the fixed 640x480 reference grid. */
 /* Rescale the input state's X/Y fields from the live framebuffer resolution to the fixed 640x480 reference grid. */ void scaleDebugInputToReferenceResolution(void *inputState) {
@@ -2330,16 +2317,16 @@ void registerDebugCounter(const char *arg0, s32 arg1) {
     };
     struct DebugRec {
         struct DebugName name;
-        u32 value;
+        s32 value;
         s32 zero;
     } rec;
     struct DebugList {
         struct DebugRec *items;
         s32 count;
     };
+    s32 n;
     const char *src;
     char *dst;
-    s32 n;
     struct DebugRec *out;
 
     if (isSoftWaterMapPresent() != 0) {
