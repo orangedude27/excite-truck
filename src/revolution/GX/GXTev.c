@@ -309,37 +309,37 @@ void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, 
 
 /* Enables the Z-texture (depth dithering) compare: packs the bias and op into the Z-bias register and maps the texture format to its compare mode (24-bit and unknown formats use GX_TF_Z24X8's slot). */ /* Sets the Z-texture operation, depth format and bias. */
 void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias) {
-    u32 val1;
-    u32 val2;
-    u32 val3;
+    u32 biasReg;
+    u32 formatReg;
+    u32 fmtCode;
 
-    val1 = 0;
-    GX_SET_REG(val1, bias, 8, 31);
-    GX_SET_REG(val1, 0xF4, 0, 7);
+    biasReg = 0;
+    GX_SET_REG(biasReg, bias, 8, 31);
+    GX_SET_REG(biasReg, 0xF4, 0, 7);
 
-    val2 = 0;
+    formatReg = 0;
     switch (format) {
         case GX_TF_Z8:
-            val3 = 0;
+            fmtCode = 0;
             break;
         case GX_TF_Z16:
-            val3 = 1;
+            fmtCode = 1;
             break;
         case GX_TF_Z24X8:
-            val3 = 2;
+            fmtCode = 2;
             break;
         default:
-            val3 = 2;
+            fmtCode = 2;
             break;
     }
 
-    GX_SET_REG(val2, val3, 30, 31);
-    GX_SET_REG(val2, op, 28, 29);
-    GX_SET_REG(val2, 0xF5, 0, 7);
+    GX_SET_REG(formatReg, fmtCode, 30, 31);
+    GX_SET_REG(formatReg, op, 28, 29);
+    GX_SET_REG(formatReg, 0xF5, 0, 7);
 
-    GX_BP_LOAD_REG(val1);
+    GX_BP_LOAD_REG(biasReg);
 
-    GX_BP_LOAD_REG(val2);
+    GX_BP_LOAD_REG(formatReg);
 
     gxdt->lastWriteWasXF = FALSE;
 }
