@@ -29,7 +29,7 @@ extern char powerButtonPressedFlag;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void updateDvdDriveState(void)
+/* Advance the DVD drive state machine from DVDGetDriveStatus (fatal/paused/ready map to gDvdDriveState 0/2/3-6), latch the reset button in unexpected states, report state changes with "DVDError: %d", and re-init GX vertex state when the GX thread is current. */ void updateDvdDriveState(void)
 {
   s32 count = ((u32) __cntlzw((u32) (gDvdDriveState - 1))) >> 5;
   s32 driveStatus = DVDGetDriveStatus();
