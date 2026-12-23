@@ -1901,71 +1901,72 @@ extern float lbl_80562038;
 extern float lbl_8056203C;
 extern float lbl_80562040;
 #pragma scheduling invalid_target
-void packCarColorState(void *arg0, void *arg1) {
+/* Packs the car's render color state into the compact carstate buffer: converts every color entry's three float channels (stored in the -0.508..0.508 range) to 0..255 bytes, then stores the 17 body-part color indices and the part-update bitmask. */
+void packCarColorState(void *car, void *state) {
     f32 __repair_pin_0;
-    unsigned char *src;
-    unsigned char *dst;
-    float v;
+    unsigned char *carBytes;
+    unsigned char *out;
+    float channel;
     int i;
-    float c_half;
-    float c_255;
-    float c_zero;
-    float c_div;
-    float c_neg;
-    float c_one;
+    float roundBias;
+    float byteScale;
+    float fZero;
+    float rangeSpan;
+    float rangeMin;
+    float fOne;
 
-    c_one = 1.0f;
-    c_zero = 0.0f;
-    c_neg = -0.508f;
-    c_div = 1.016f;
-    c_255 = 255.0f;
-    c_half = 0.5f;
+    fOne = 1.0f;
+    fZero = 0.0f;
+    rangeMin = -0.508f;
+    rangeSpan = 1.016f;
+    byteScale = 255.0f;
+    roundBias = 0.5f;
 
-    src = (unsigned char *)arg0;
-    dst = (unsigned char *)arg1;
-    *(float *)(dst + 0x290) = *(float *)(src + 0x2690);
-    *(float *)(dst + 0x294) = *(float *)(src + 0x2698);
-    *(int *)(dst + 0x298) = *(int *)(src + 0x268C);
+    carBytes = (unsigned char *)car;
+    out = (unsigned char *)state;
+    *(float *)(out + 0x290) = *(float *)(carBytes + 0x2690);
+    *(float *)(out + 0x294) = *(float *)(carBytes + 0x2698);
+    *(int *)(out + 0x298) = *(int *)(carBytes + 0x268C);
 
-    for (i = 0; i < *(int *)((unsigned char *)arg0 + 0x5F8); i++) {
-        v = (*(float *)(src + 0x5FC) - c_neg) / c_div;
-        v = (c_one < v) ? c_one : v;
-        v = (v > c_zero) ? v : c_zero;
-        dst[0] = (unsigned char)(int)(c_half + (c_zero + v * c_255));
+    for (i = 0; i < *(int *)((unsigned char *)car + 0x5F8); i++) {
+        channel = (*(float *)(carBytes + 0x5FC) - rangeMin) / rangeSpan;
+        channel = (fOne < channel) ? fOne : channel;
+        channel = (channel > fZero) ? channel : fZero;
+        out[0] = (unsigned char)(int)(roundBias + (fZero + channel * byteScale));
 
-        v = (*(float *)(src + 0x600) - c_neg) / c_div;
-        v = (c_one < v) ? c_one : v;
-        v = (v > c_zero) ? v : c_zero;
-        dst[1] = (unsigned char)(int)(c_half + (c_zero + v * c_255));
+        channel = (*(float *)(carBytes + 0x600) - rangeMin) / rangeSpan;
+        channel = (fOne < channel) ? fOne : channel;
+        channel = (channel > fZero) ? channel : fZero;
+        out[1] = (unsigned char)(int)(roundBias + (fZero + channel * byteScale));
 
-        v = (*(float *)(src + 0x604) - c_neg) / c_div;
-        v = (c_one < v) ? c_one : v;
-        v = (v > c_zero) ? v : c_zero;
-        dst[2] = (unsigned char)(int)(c_half + (c_zero + v * c_255));
+        channel = (*(float *)(carBytes + 0x604) - rangeMin) / rangeSpan;
+        channel = (fOne < channel) ? fOne : channel;
+        channel = (channel > fZero) ? channel : fZero;
+        out[2] = (unsigned char)(int)(roundBias + (fZero + channel * byteScale));
 
-        src += 0xC;
-        dst += 4;
+        carBytes += 0xC;
+        out += 4;
     }
 
-    dst = (unsigned char *)arg1;
-    *(unsigned char *)(dst + 0x2A0) = *(int *)((unsigned char *)arg0 + 0x15A8);
-    *(unsigned char *)(dst + 0x2A1) = *(int *)((unsigned char *)arg0 + 0x1628);
-    *(unsigned char *)(dst + 0x2A2) = *(int *)((unsigned char *)arg0 + 0x16A8);
-    *(unsigned char *)(dst + 0x2A3) = *(int *)((unsigned char *)arg0 + 0x1728);
-    *(unsigned char *)(dst + 0x2A4) = *(int *)((unsigned char *)arg0 + 0x17A8);
-    *(unsigned char *)(dst + 0x2A5) = *(int *)((unsigned char *)arg0 + 0x1828);
-    *(unsigned char *)(dst + 0x2A6) = *(int *)((unsigned char *)arg0 + 0x18A8);
-    *(unsigned char *)(dst + 0x2A7) = *(int *)((unsigned char *)arg0 + 0x1928);
-    *(unsigned char *)(dst + 0x2A8) = *(int *)((unsigned char *)arg0 + 0x19A8);
-    *(unsigned char *)(dst + 0x2A9) = *(int *)((unsigned char *)arg0 + 0x1A28);
-    *(unsigned char *)(dst + 0x2AA) = *(int *)((unsigned char *)arg0 + 0x1AA8);
-    *(unsigned char *)(dst + 0x2AB) = *(int *)((unsigned char *)arg0 + 0x1B28);
-    *(unsigned char *)(dst + 0x2AC) = *(int *)((unsigned char *)arg0 + 0x1BA8);
-    *(unsigned char *)(dst + 0x2AD) = *(int *)((unsigned char *)arg0 + 0x1C28);
-    *(unsigned char *)(dst + 0x2AE) = *(int *)((unsigned char *)arg0 + 0x1CA8);
-    *(unsigned char *)(dst + 0x2AF) = *(int *)((unsigned char *)arg0 + 0x1D28);
-    *(unsigned char *)(dst + 0x2B0) = *(int *)((unsigned char *)arg0 + 0x1DA8);
-    *(int *)(dst + 0x29C) = *(int *)((unsigned char *)arg0 + 0x1E3C);
+    out = (unsigned char *)state;
+    *(unsigned char *)(out + 0x2A0) = *(int *)((unsigned char *)car + 0x15A8);
+    *(unsigned char *)(out + 0x2A1) = *(int *)((unsigned char *)car + 0x1628);
+    *(unsigned char *)(out + 0x2A2) = *(int *)((unsigned char *)car + 0x16A8);
+    *(unsigned char *)(out + 0x2A3) = *(int *)((unsigned char *)car + 0x1728);
+    *(unsigned char *)(out + 0x2A4) = *(int *)((unsigned char *)car + 0x17A8);
+    *(unsigned char *)(out + 0x2A5) = *(int *)((unsigned char *)car + 0x1828);
+    *(unsigned char *)(out + 0x2A6) = *(int *)((unsigned char *)car + 0x18A8);
+    *(unsigned char *)(out + 0x2A7) = *(int *)((unsigned char *)car + 0x1928);
+    *(unsigned char *)(out + 0x2A8) = *(int *)((unsigned char *)car + 0x19A8);
+    *(unsigned char *)(out + 0x2A9) = *(int *)((unsigned char *)car + 0x1A28);
+    *(unsigned char *)(out + 0x2AA) = *(int *)((unsigned char *)car + 0x1AA8);
+    *(unsigned char *)(out + 0x2AB) = *(int *)((unsigned char *)car + 0x1B28);
+    *(unsigned char *)(out + 0x2AC) = *(int *)((unsigned char *)car + 0x1BA8);
+    *(unsigned char *)(out + 0x2AD) = *(int *)((unsigned char *)car + 0x1C28);
+    *(unsigned char *)(out + 0x2AE) = *(int *)((unsigned char *)car + 0x1CA8);
+    *(unsigned char *)(out + 0x2AF) = *(int *)((unsigned char *)car + 0x1D28);
+    *(unsigned char *)(out + 0x2B0) = *(int *)((unsigned char *)car + 0x1DA8);
+    *(int *)(out + 0x29C) = *(int *)((unsigned char *)car + 0x1E3C);
 }
 #pragma scheduling on
 void resetSceneLights(void *sceneState) {
