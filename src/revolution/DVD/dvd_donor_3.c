@@ -1988,7 +1988,8 @@ u32 __DVDGetCoverStatus(void) {
     return DVD_COVER_CLOSED;
 }
 
-/* SDK DVD: async variant of __DVDPrepareReset — with interrupts off, clear the waiting queue, then store the callback for the cancel path or hand it to DVDCancelAllAsync. */ void __DVDPrepareResetAsync(DVDCommandCallback callback) {
+/* SDK DVD: async variant of __DVDPrepareReset — with interrupts off, clear the waiting queue, then store the callback for the cancel path or hand it to DVDCancelAllAsync. */
+void __DVDPrepareResetAsync(DVDCommandCallback callback) {
     BOOL enabled = OSDisableInterrupts();
 
     __DVDClearWaitingQueue();
