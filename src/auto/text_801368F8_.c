@@ -266,9 +266,6 @@ void setProxerRowActive(void *proxerObj, s32 carIndex, signed char active) {
 }
 
 #pragma push
-#pragma opt_lifetimes on
-#pragma processor gekko
-#pragma scheduling on
 void fn_80136EA4(void *arg0, s32 arg1) {
     s32 values[3];
     s32 *source;
@@ -285,7 +282,7 @@ void fn_80136EA4(void *arg0, s32 arg1) {
     index = *(s32 *)arg0;
     base = *(s32 *)((char *)arg0 + 0x10);
     destination = base + arg1 * stride;
-    destination += index * 8;
+    destination += (index *= 8);
     destination += 0x18;
     fn_801376A8((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
 }
@@ -583,12 +580,12 @@ extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) 
     s32 index;
     s32 temp;
     CompareMethod *method;
-    *(s32 *)(arg0 + 4) = arg3;
-    length = *(s32 *)arg0;
+    ((Proxer *)arg0)->sortIndex = arg3;
+    length = ((Proxer *)arg0)->carCount;
     method = (CompareMethod *)arg2;
     start = 0;
     do {
-        index = start; index += 1;
+        index = start + 1;
         item = arg1 + index;
         end = length;
         flag = 1;
