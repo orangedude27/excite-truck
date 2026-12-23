@@ -566,7 +566,7 @@ static inline s32 CacheEntFind(s32 key) {
 }
 extern "C" s32 lbl_8031D7C0[];
 extern "C" void fn_800C51BC(s32 *, s32 *, s32 *);
-extern "C" void fn_800C5298(s32 *, s32 *, s32 *);
+extern "C" void fftButterflyStride8(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride4(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride2(void *, void *, void *);
 extern "C" void fftButterflyStride1(void *, void *, s32 *);
@@ -3348,7 +3348,7 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1);
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2);
 
 
-extern void fn_800C5298(s32* arg0, s32* arg1, s32* arg2);
+extern void fftButterflyStride8(s32* arg0, s32* arg1, s32* arg2);
 
 
 extern void fftButterflyStride4(s32 *a, s32 *b, s32 *coeff);
@@ -4582,7 +4582,7 @@ extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
     temp_r30 = arg1 * 0x30;
     wpadChannelInfoReceived[arg1] = zero;
     OSCreateAlarm((OSAlarm *) (base + temp_r30));
-    OSCreateAlarm((OSAlarm *) ((base + 0xC0) + (temp_r30)));
+    OSCreateAlarm((OSAlarm *) ((base + 0xC0) + temp_r30));
     *((void **) ((base + 0x180) + (arg1 * 4))) = arg0;
   }
   return arg0;

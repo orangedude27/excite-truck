@@ -556,7 +556,7 @@ static inline s32 CacheEntFind(s32 key) {
 }
 extern "C" s32 lbl_8031D7C0[];
 extern "C" void fn_800C51BC(s32 *, s32 *, s32 *);
-extern "C" void fn_800C5298(s32 *, s32 *, s32 *);
+extern "C" void fftButterflyStride8(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride4(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride2(void *, void *, void *);
 extern "C" void fftButterflyStride1(void *, void *, s32 *);
@@ -1995,25 +1995,23 @@ extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1) {
     u32 sp8;
     s32 base;
     s32 i;
-    s32 ret;
+    
 
-    ret = vfClaimCachePage(arg0, -1, &sp10, &spC);
-    if (ret != 0)
-        return ret;
+    base = vfClaimCachePage(arg0, -1, &sp10, &spC);
+    if (base != 0)
+        return base;
 
     base = *(s32 *)((u8 *)arg0 + 0x30) + ((arg1 - 2) << *((u8 *)arg0 + 0x21));
     for (i = 0; (u32)i < *((u8 *)arg0 + 6); i++) {
         if (readVolumeData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
-                        0, *(u16 *)arg0, &sp8, 1) == 0 &&
-            *(u16 *)arg0 == sp8) {
-            vfMemset(*(s32 *)((u8 *)sp10 + 8), 0);
-            if (VFiPFCACHE_WriteData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
-                            0, *(u16 *)arg0, &sp8, 1) != 0 ||
-                sp8 != *(u16 *)arg0)
-                break;
-        } else {
+                        0, *(u16 *)arg0, &sp8, 1) != 0 ||
+            *(u16 *)arg0 != sp8)
             break;
-        }
+        vfMemset(*(s32 *)((u8 *)sp10 + 8), 0);
+        if (VFiPFCACHE_WriteData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
+                        0, *(u16 *)arg0, &sp8, 1) != 0 ||
+            sp8 != *(u16 *)arg0)
+            break;
     }
 
     VFiPFCACHE_FreeFATPage_800A8E10(arg0, sp10);
@@ -3977,13 +3975,13 @@ retryCheck:
 #pragma scheduling invalid_target
 extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
     extern s32 VFiPFFAT_WriteSectorToCache(void *, void *, u16, u16, s32);
-    u16 sp8;
+    u8 sp8[2];
     u16 bits = *(u16 *)arg0;
     u32 offset = arg1 << 1;
     u8 shift = *((u8 *)arg0 + 0x20);
     u32 indexValue = *(u32 *)((u8 *)arg0 + 0x28) + (offset >> shift);
     u32 sectorValue = offset & (bits - 1);
-    __sthbrx(arg2, &sp8, 0);
+    __sthbrx(arg2, sp8, 0);
     u16 index = indexValue;
     u16 sector = sectorValue;
     u32 i;
@@ -6946,7 +6944,7 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1);
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2);
 
 
-extern void fn_800C5298(s32* arg0, s32* arg1, s32* arg2);
+extern void fftButterflyStride8(s32* arg0, s32* arg1, s32* arg2);
 
 
 extern void fftButterflyStride4(s32 *a, s32 *b, s32 *coeff);

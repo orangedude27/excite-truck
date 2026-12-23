@@ -606,7 +606,7 @@ static inline s32 CacheEntFind(s32 key) {
 }
 extern "C" s32 lbl_8031D7C0[];
 extern "C" void fn_800C51BC(s32 *, s32 *, s32 *);
-extern "C" void fn_800C5298(s32 *, s32 *, s32 *);
+extern "C" void fftButterflyStride8(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride4(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride2(void *, void *, void *);
 extern "C" void fftButterflyStride1(void *, void *, s32 *);
@@ -1770,24 +1770,30 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
 
 extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
     u16 value;
+    u32 shift;
+    u32 result;
+
     getDeviceGeometry(*(void **)((u8 *)arg0 + 4), &value);
-    if (arg2 == value)
+    if (arg2 == value) {
         return arg1 + M2C_FIELD(arg0, u32 *, 0xC);
-    u32 shift = (value >> 9) & 0x7F;
-    u32 result = M2C_FIELD(arg0, u32 *, 0xC);
-    if (shift == 2)
+    }
+    shift = (value >> 9) & 0x7F;
+    result = M2C_FIELD(arg0, u32 *, 0xC);
+    if (shift == 2) {
         result <<= 1;
-    else if (shift == 4)
+    } else if (shift == 4) {
         result <<= 2;
-    else if (shift == 8)
+    } else if (shift == 8) {
         result <<= 3;
-    u32 shift2 = (arg2 >> 9) & 0x7F;
-    if (shift2 == 2)
+    }
+    shift = (arg2 >> 9) & 0x7F;
+    if (shift == 2) {
         result >>= 1;
-    else if (shift2 == 4)
+    } else if (shift == 4) {
         result >>= 2;
-    else if (shift2 == 8)
+    } else if (shift == 8) {
         result >>= 3;
+    }
     return arg1 + result;
 }
 
@@ -2117,8 +2123,8 @@ extern "C" s32 fn_800A7774(void *a, void *out, void *base, void *data, u16 count
   u8 *end;
   u32 flags;
   *((void **) out) = base;
-  u32 n = ((u32) count) / (((*((u16 *) a)) >> 9) * ((u32) sizearg));
   u32 step = ((*((u16 *) a)) >> 9) * ((u32) sizearg);
+  u32 n = ((u32) count) / (((*((u16 *) a)) >> 9) * ((u32) sizearg));
   if (n == 0)
   {
     return 0x1e;
@@ -3617,8 +3623,11 @@ process:
     if ((local.value8 - 0xF0000) == 0x423F) {
         return 3;
     }
-    if (local.value8 < 0xF423F) {
-        goto retry;
+    {
+        u32 limit = 0xF423F;
+        if (local.value8 < limit) {
+            goto retry;
+        }
     }
 
     strCopyBytes((char *)(object + 0x22D), (char *)(local.parsed + 0x20E));
@@ -5889,7 +5898,7 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1);
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2);
 
 
-extern void fn_800C5298(s32* arg0, s32* arg1, s32* arg2);
+extern void fftButterflyStride8(s32* arg0, s32* arg1, s32* arg2);
 
 
 extern void fftButterflyStride4(s32 *a, s32 *b, s32 *coeff);

@@ -606,7 +606,7 @@ static inline s32 CacheEntFind(s32 key) {
 }
 extern "C" s32 lbl_8031D7C0[];
 extern "C" void fn_800C51BC(s32 *, s32 *, s32 *);
-extern "C" void fn_800C5298(s32 *, s32 *, s32 *);
+extern "C" void fftButterflyStride8(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride4(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride2(void *, void *, void *);
 extern "C" void fftButterflyStride1(void *, void *, s32 *);
@@ -10082,9 +10082,7 @@ temp_r6 = frame.sp2C;
 if (temp_r6 > 0x20A) {
 var_r31_2 = 0;
 } else {
-s32 *data;
-data = (s32 *)frame.sp20;
-var_r4 = *(u16 *)((u8 *)data + temp_r6);
+var_r4 = *(u16 *)((u8 *)frame.sp20 + temp_r6);
 frame.sp2C = temp_r6 + 2;
 var_r0 = 0;
 if ((var_r4 >= 0x61) && (var_r4 <= 0x7A)) {
@@ -10111,13 +10109,12 @@ var_r31_2 = 0;
 } else {
 frame.sp2C = temp_r6 + 1;
 u8 *path_ptr = (u8 *)frame.sp20;
-var_r29_2 = (s8)*(path_ptr + temp_r6);
+var_r29_2 = *(s8 *)(path_ptr + temp_r6);
 if (M2C_FIELD(vfManagerBlock, s32 (**)(s8, s32, void *), 0x54)(var_r29_2, 1, (void *)path_ptr) != 0) {
 temp_r4 = frame.sp2C;
 u8 *base_ptr = (u8 *)frame.sp20;
-u32 hi = (var_r29_2 << 8) & 0xFF00;
 frame.sp2C = temp_r4 + 1;
-var_r29_2 = (u16)(hi + *(base_ptr + temp_r4));
+var_r29_2 = (u16)(((var_r29_2 << 8) & 0xFF00) + *(base_ptr + temp_r4));
 }
 var_r3_2 = 0;
 if (((u16)var_r29_2 >= 0x61) && ((u16)var_r29_2 <= 0x7A)) {
@@ -19097,7 +19094,7 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
 
     permuteFftInput(sp, (void *)arg0, 0);
     fn_800C51BC(sp, sp + 16, (s32 *)lbl_8031D7C0);
-    fn_800C5298(sp, sp + 8, (s32 *)((u8 *)lbl_8031D7C0 + 0x40));
+    fftButterflyStride8(sp, sp + 8, (s32 *)((u8 *)lbl_8031D7C0 + 0x40));
     fftButterflyStride4(sp, sp + 4, (s32 *)((u8 *)lbl_8031D7C0 + 0x60));
     fftButterflyStride2(sp, sp + 2, (void *)((u8 *)lbl_8031D7C0 + 0x70));
     fftButterflyStride1(sp, sp + 1, (s32 *)((u8 *)lbl_8031D7C0 + 0x78));
@@ -19175,7 +19172,7 @@ extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2)
     }
 }
 
-void fn_800C5298(s32* arg0, s32* arg1, s32* arg2) {
+void fftButterflyStride8(s32* arg0, s32* arg1, s32* arg2) {
     s32 i;
     for (i = 0; i < 2; i++) {
         s32 s, d, a, b;
