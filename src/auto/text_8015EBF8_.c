@@ -1145,14 +1145,21 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
   dist = fn_80160588(arg2_, desc4, (char *) arg2_ + 0x10) - *(float *) (src + 0xC);
   if (dist > lbl_805617D4 && dist < arg4_)
   {
-    float temp;
+    float lo;
+    float hi;
+    float posPlusH;
+    float posMinusH;
     pos = vec2CrossZ(arg2_, desc4, (char *) arg2_ + 0x10);
-    temp = *(float *) (src + 0xC);
-    h = temp;
-    low = -lbl_80561800 * lbl_805617DC;
-    if (pos + h > low)
+    h = *(float *) (src + 0xC);
+    lo = -lbl_80561800 * lbl_805617DC;
+    posPlusH = pos + h;
+    if (posPlusH > lo)
     {
-      if (pos - h < (high = lbl_80561800 * lbl_805617DC))
+      posMinusH = pos - h;
+      hi = lbl_80561800 * lbl_805617DC;
+      low = lo;
+      high = hi;
+      if (posMinusH < hi)
       {
         switch (*(s16 *) (src + 2))
         {
@@ -1198,19 +1205,23 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
   }
 }
 
-float fn_80160588(void * __restrict arg0, void * __restrict arg1, void * __restrict arg2) {
-    volatile f32 d[2];
-    f32 dx, dy, t0, t1, r;
-    f32 temp;
-    dx = ((f32 *)arg1)[0] - ((f32 *)arg2)[0];
-    t0 = ((f32 *)arg0)[0] * dx;
-    temp = ((f32 *)arg1)[1] - ((f32 *)arg2)[1];
-    dy = temp;
-    t1 = ((f32 *)arg0)[1] * dy;
-    d[0] = dx;
-    r = t0 + t1;
-    d[1] = dy;
-    return r;
+float fn_80160588(void * __restrict dir, void * __restrict projected, void * __restrict current) {
+    volatile float d[2];
+    float dotY;
+    float dotX;
+    float offsetY;
+    float offsetX;
+    float dirY;
+    float dirX;
+    offsetX = ((float *)projected)[0] - ((float *)current)[0];
+    offsetY = ((float *)projected)[1] - ((float *)current)[1];
+    dirX = ((float *)dir)[0];
+    dirY = ((float *)dir)[1];
+    dotX = dirX * offsetX;
+    d[0] = offsetX;
+    dotY = dirY * offsetY;
+    d[1] = offsetY;
+    return dotX + dotY;
 }
 
 #pragma scheduling on
