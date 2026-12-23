@@ -519,7 +519,7 @@ void advanceVideoRing(void *ring) {
 
 #pragma push
 #pragma opt_schedule off
-void fn_802E27F0(void) {
+void fillStackGuardRegion(void) {
     extern char lbl_8034CD00[];
     int local[2];
     int **heap = (int **)sStackGuardInfo;
@@ -595,7 +595,7 @@ extern void initMp3Music(void);
 extern void initGraphicsSubsystem(void);
 extern void initHomeButtonChannel2(void);
 extern void KERNEL_ReadStartupCalendar(void *);
-extern void fn_802E27F0(void);
+extern void fillStackGuardRegion(void);
 extern void addBgCallback(void *, void *);
 extern char lbl_8034CCE0[];
 
@@ -620,7 +620,7 @@ struct StartupCalendar {
 
 #pragma scheduling on
 /* Start-up: bring up the OS and every engine subsystem in order, log the date and time
- * the game started, then arm the stack watermark check - fn_802E27F0 fills the guard
+ * the game started, then arm the stack watermark check - fillStackGuardRegion fills the guard
  * area with 0x53FFEEDD and checkStackGuard, registered under the name "check_stack",
  * reports "STACK OVERRUN!" once that marker is gone.  Returning 1 is main()'s cue to
  * run the matching shutdown (KERNEL_Shutdown) and panic. */
@@ -654,7 +654,7 @@ int KERNEL_Init(void) {
     KERNEL_ReadStartupCalendar(&startTime);
     Abend_Log(KERNEL_DATE_FORMAT, startTime.month, startTime.day, startTime.year, startTime.weekDay);
     Abend_Log(KERNEL_TIME_FORMAT, startTime.hour, startTime.minute, startTime.second);
-    fn_802E27F0();
+    fillStackGuardRegion();
     addBgCallback(checkStackGuard, KERNEL_STACK_CHECK_NAME);
     return 1;
 }
