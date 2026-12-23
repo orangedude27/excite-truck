@@ -371,46 +371,145 @@ extern "C" void byteSwapRst0Header(s32 arg0)
 {
   volatile u8 *p = (volatile u8 *)arg0;
   volatile s32 s48, s44, s40, s3C, s38, s34, s30, s2C, s28, s24, s20, s1C, s18, s14, s10, sC, s8;
-  u8 k9, kC, kD, k10, k11, k14, k15, k18, k19, k1C, k1D, k20, k21, k24, k25, k28, k29;
+  u8 k29, k28, k25, k24, k21, k20, k1D, k1C, k19, k18, k15, k14, k11, k10, kD, kC, k9;
   u8 b0, b1, b2, b3, b4, b5, b6, b7, b8, bB;
+  u8 t_2;
+  u8 t_3;
+  u8 t_4;
+  u8 t_5;
+  u8 t_6;
+  u8 t_7;
+  u8 t_8;
+  u8 t_9;
+  u8 t_10;
+  u8 t_11;
+  u8 t_12;
+  u8 t_13;
+  u8 t_14;
+  u8 t_15;
+  u8 t_16;
+  u8 t_17;
+  u8 t_18;
+  u8 t_19;
+  u8 t_20;
+  u8 t_21;
+  u8 t_22;
+  u8 t_23;
+  u8 t_24;
+  u8 t_25;
+  u8 t_26;
+  u8 t_27;
+  u8 t_28;
+  u8 t_29;
+  u8 t_30;
+  u8 t_31;
+  u8 t_32;
+  u8 t_33;
+  u8 t_34;
   u8 temp;
-  u8 t;
-
-  t = p[0xA];  temp = p[0x9]; k9  = temp;  s48 = t;
-  t = p[0xF];  kC  = p[0xC];  s8  = t;
-  t = p[0xE];  kD  = p[0xD];  sC  = t;
-  t = p[0x13]; k10 = p[0x10]; s10 = t;
-  t = p[0x12]; k11 = p[0x11]; s14 = t;
-  t = p[0x17]; k14 = p[0x14]; s18 = t;
-  t = p[0x16]; k15 = p[0x15]; s1C = t;
-  t = p[0x1B]; k18 = p[0x18]; s20 = t;
-  t = p[0x1A]; k19 = p[0x19]; s24 = t;
-  t = p[0x1F]; k1C = p[0x1C]; s28 = t;
-  t = p[0x1E]; k1D = p[0x1D]; s2C = t;
-  t = p[0x23]; k20 = p[0x20]; s30 = t;
-  t = p[0x22]; k21 = p[0x21]; s34 = t;
-  t = p[0x27]; k24 = p[0x24]; s38 = t;
-  t = p[0x26]; k25 = p[0x25]; s3C = t;
-  t = p[0x2B]; k28 = p[0x28]; s40 = t;
-  t = p[0x2A]; k29 = p[0x29]; s44 = t;
-
-  t = (u8)s48; b0 = p[0x0]; p[0x9] = t;
-  t = (u8)s8;  b3 = p[0x3]; p[0xC] = t;
-  t = (u8)sC;  b1 = p[0x1]; p[0xD] = t;
-  t = (u8)s10; b2 = p[0x2]; p[0x10] = t;
-  t = (u8)s14; b4 = p[0x4]; p[0x11] = t;
-  b7 = p[0x7]; t = (u8)s18; b5 = p[0x5]; b6 = p[0x6]; p[0x14] = t;
-  t = (u8)s1C; b8 = p[0x8]; bB = p[0xB]; p[0x15] = t;
-  t = (u8)s20; p[0x0] = b3; p[0x18] = t;
-  t = (u8)s24; p[0x3] = b0; p[0x19] = t;
-  t = (u8)s28; p[0x1] = b2; p[0x1C] = t;
-  t = (u8)s2C; p[0x2] = b1; p[0x1D] = t;
-  t = (u8)s30; p[0x4] = b7; p[0x20] = t;
-  t = (u8)s34; p[0x7] = b4; p[0x21] = t;
-  t = (u8)s38; p[0x5] = b6; p[0x24] = t;
-  t = (u8)s3C; p[0x6] = b5; p[0x25] = t;
-  t = (u8)s40; p[0x8] = bB; p[0x28] = t;
-  t = (u8)s44;
+  temp = p[0x9];
+  k9 = temp;
+  s48 = (p[0xA]);
+  t_2 = p[0xF];
+  kC = p[0xC];
+  s8 = t_2;
+  t_3 = p[0xE];
+  kD = p[0xD];
+  sC = t_3;
+  t_4 = p[0x13];
+  k10 = p[0x10];
+  s10 = t_4;
+  t_5 = p[0x12];
+  k11 = p[0x11];
+  s14 = t_5;
+  t_6 = p[0x17];
+  k14 = p[0x14];
+  s18 = t_6;
+  t_7 = p[0x16];
+  k15 = p[0x15];
+  s1C = t_7;
+  t_8 = p[0x1B];
+  k18 = p[0x18];
+  s20 = t_8;
+  t_9 = p[0x1A];
+  k19 = p[0x19];
+  s24 = t_9;
+  t_10 = p[0x1F];
+  k1C = p[0x1C];
+  s28 = t_10;
+  t_11 = p[0x1E];
+  k1D = p[0x1D];
+  s2C = t_11;
+  t_12 = p[0x23];
+  k20 = p[0x20];
+  s30 = t_12;
+  t_13 = p[0x22];
+  k21 = p[0x21];
+  s34 = t_13;
+  t_14 = p[0x27];
+  k24 = p[0x24];
+  s38 = t_14;
+  t_15 = p[0x26];
+  k25 = p[0x25];
+  s3C = t_15;
+  t_16 = p[0x2B];
+  k28 = p[0x28];
+  s40 = t_16;
+  t_17 = p[0x2A];
+  k29 = p[0x29];
+  s44 = t_17;
+  t_18 = (u8)s48;
+  b0 = p[0x0];
+  p[0x9] = t_18;
+  t_19 = (u8)s8;
+  b3 = p[0x3];
+  p[0xC] = t_19;
+  t_20 = (u8)sC;
+  b1 = p[0x1];
+  p[0xD] = t_20;
+  t_21 = (u8)s10;
+  b2 = p[0x2];
+  p[0x10] = t_21;
+  t_22 = (u8)s14;
+  b4 = p[0x4];
+  p[0x11] = t_22;
+  b7 = p[0x7];
+  t_23 = (u8)s18;
+  b5 = p[0x5];
+  b6 = p[0x6];
+  p[0x14] = t_23;
+  t_24 = (u8)s1C;
+  b8 = p[0x8];
+  bB = p[0xB];
+  p[0x15] = t_24;
+  t_25 = (u8)s20;
+  p[0x0] = b3;
+  p[0x18] = t_25;
+  t_26 = (u8)s24;
+  p[0x3] = b0;
+  p[0x19] = t_26;
+  t_27 = (u8)s28;
+  p[0x1] = b2;
+  p[0x1C] = t_27;
+  t_28 = (u8)s2C;
+  p[0x2] = b1;
+  p[0x1D] = t_28;
+  t_29 = (u8)s30;
+  p[0x4] = b7;
+  p[0x20] = t_29;
+  t_30 = (u8)s34;
+  p[0x7] = b4;
+  p[0x21] = t_30;
+  t_31 = (u8)s38;
+  p[0x5] = b6;
+  p[0x24] = t_31;
+  t_32 = (u8)s3C;
+  p[0x6] = b5;
+  p[0x25] = t_32;
+  t_33 = (u8)s40;
+  p[0x8] = bB;
+  p[0x28] = t_33;
+  t_34 = (u8)s44;
   p[0xB] = b8;
   p[0xA] = k9;
   p[0xF] = kC;
@@ -428,9 +527,8 @@ extern "C" void byteSwapRst0Header(s32 arg0)
   p[0x27] = k24;
   p[0x26] = k25;
   p[0x2B] = k28;
-  p[0x29] = t;
+  p[0x29] = t_34;
   p[0x2A] = k29;
-
   {
     u8 c = p[0x2C];
     u8 e = p[0x2F];
@@ -1565,10 +1663,12 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
     u8 *destination, *source, byte;
     void *parser;
     u8 parseBuffer[0x40];
+    s32 *temp2;
 
     if (*(s32 *)(self + 0xB8) == 2 && streamCloseThunk(*(s32 *)(self + 0xB4)) != 0 &&
         ((u32 (*)(void *))isResourceSetLoadReady)(arg0) != 0) {
-        closeStreamHandle(*(s32 *)(self + 0xB4));
+        temp2 = (s32 *)(self + 0xB4);
+        closeStreamHandle(*temp2);
         *(s32 *)(self + 0xB4) = -1;
         fn_8012D33C((u32 *)(self + 0x6C), (u32 *)*(void **)(self + 0xC8));
         byteSwapRst0Header((s32)(self + 0x6C));
@@ -1931,6 +2031,8 @@ extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#pragma push
+#pragma scheduling off
 extern "C" void teardownResourceSet(s32 arg0) {
     u8 *self = (u8 *)arg0;
     s32 off;
@@ -1979,35 +2081,17 @@ extern "C" void teardownResourceSet(s32 arg0) {
         break;
     }
 }
-extern "C" void fn_8012D33C(u32 *arg0, u32 *arg1)
-{
-  unsigned char v4 = arg1[4];
-  u32 v2 = arg1[2];
-  u32 v9 = arg1[9];
-  u32 v0 = arg1[0];
-  u32 v3 = arg1[3];
-  u32 v5 = arg1[5];
-  u32 v6 = arg1[6];
-  u32 v7 = arg1[7];
-  u32 v8 = arg1[8];
-  u32 v12 = arg1[12];
-  u32 v10 = arg1[10];
-  unsigned short v1 = arg1[1];
-  u32 v11 = arg1[11];
-  arg0[0] = v0;
-  arg0[1] = v1;
-  arg0[2] = v2;
-  arg0[3] = v3;
-  arg0[4] = v4;
-  arg0[5] = v5;
-  arg0[6] = v6;
-  arg0[7] = v7;
-  arg0[8] = v8;
-  arg0[9] = v9;
-  arg0[10] = v10;
-  arg0[11] = v11;
-  arg0[12] = v12;
+#pragma pop
+#pragma push
+#pragma scheduling 603
+#pragma push
+#pragma cplusplus off
+void fn_8012D33C(u32 * __restrict arg0, u32 * __restrict arg1) {
+    struct Copy48 { s32 m[12]; };
+    *(struct Copy48 *)arg0 = *(struct Copy48 *)arg1;
+    arg0[12] = arg1[12];
 }
+#pragma pop
 /* Readiness gate tested by advanceResourceSetLoad for a load request in state 2
    (LOAD_REQ_STATUS) whose stream handle (LOAD_REQ_HANDLE) reports data, before the stream is
    closed and the 13-word block header and entry table consumed. It ignores the request and
