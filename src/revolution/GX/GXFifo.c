@@ -461,6 +461,7 @@ GXBool GXGetCPUFifo(GXFifoObj* fifo)
     return GX_TRUE;
 }
 
+// Return the GP FIFO descriptor pointer.
 GXFifoObj* GXGetGPFifo()
 {
     return (GXFifoObj*)&GPFifo;
