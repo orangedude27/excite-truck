@@ -22,7 +22,7 @@ extern float lbl_80563B90;
 
 #pragma push
 #pragma scheduling 603
-void fn_80262EF8(void) {
+void initTimedUiGroup(void) {
     fn_8000D838(&lbl_8055F3D8);
     sObj_80498F20.vtable = sEmptyWidgetVtable;
     sObj_80498F20.unk_18 = lbl_80563B90;
