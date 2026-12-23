@@ -1,39 +1,58 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct Obj80262EF8 {
+#include <types.h>
+#include <static_dtor.h>
+
+/* The five-word UI/menu descriptor the menu builders read for this controller;
+   word 1 holds its menu id (0x7B). */
+typedef struct {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkC;
+    int unk10;
+} TimedUiGroupMenuState;
+
+/* The global timed UI-group controller widget: vtable (the base one first, the
+   derived one once the instance is set up), a payload word and a float payload. */
+typedef struct {
     void *vtable;
     unsigned char unk_04[0x10];
     unsigned int unk_14;
     float unk_18;
-} Obj80262EF8;
+} TimedUiGroupWidget;
 
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void safeDeleteObject15(void);
-int sTimedUiGroupMenuEntry[5] = {0};
-static int sDtorLink_80498F14[3] = {0};
-static Obj80262EF8 sObj_80498F20 = {0};
+TimedUiGroupMenuState sTimedUiGroupMenuState = {0};
+static int sDtorLink_80498F14[3] = {0};          /* destructor-chain link of sTimedUiGroupObj */
+static TimedUiGroupWidget sTimedUiGroupObj = {0};
 extern unsigned char sEmptyWidgetVtable[];
 extern unsigned char sTimedUiGroupVtable[];
-extern int lbl_8055F3D8;
-extern int lbl_8055F3E0;
+extern StaticDtorRecord sTimedUiGroupDtorRecord; /* this unit's static-destructor record, in .sbss */
+extern unsigned int lbl_8055F3E0;                /* menu word written as 0x7F000000 */
 extern float lbl_80563B90;
 
 #pragma push
 #pragma scheduling 603
+/* Static initializer of the global timed UI-group controller: chain this unit's
+   static-destructor record, seed the five-word menu descriptor (menu id 0x7B),
+   then install the base and the derived widget vtable on the controller object
+   and register its destructor. */
 void initTimedUiGroup(void) {
-    fn_8000D838(&lbl_8055F3D8);
-    sObj_80498F20.vtable = sEmptyWidgetVtable;
-    sObj_80498F20.unk_18 = lbl_80563B90;
-    sTimedUiGroupMenuEntry[1] = 0x7B;
-    sTimedUiGroupMenuEntry[0] = 0;
-    sTimedUiGroupMenuEntry[2] = 0;
-    sTimedUiGroupMenuEntry[3] = 0;
-    sTimedUiGroupMenuEntry[4] = 0;
+    fn_8000D838(&sTimedUiGroupDtorRecord);
+    sTimedUiGroupObj.vtable = sEmptyWidgetVtable;
+    sTimedUiGroupObj.unk_18 = lbl_80563B90;
+    sTimedUiGroupMenuState.unk4 = 0x7B;
+    sTimedUiGroupMenuState.unk0 = 0;
+    sTimedUiGroupMenuState.unk8 = 0;
+    sTimedUiGroupMenuState.unkC = 0;
+    sTimedUiGroupMenuState.unk10 = 0;
     lbl_8055F3E0 = 0x7F000000;
-    sObj_80498F20.unk_14 = 0;
-    sObj_80498F20.vtable = sTimedUiGroupVtable;
-    __register_global_object(&sObj_80498F20, safeDeleteObject15, sDtorLink_80498F14);
+    sTimedUiGroupObj.unk_14 = 0;
+    sTimedUiGroupObj.vtable = sTimedUiGroupVtable;
+    __register_global_object(&sTimedUiGroupObj, safeDeleteObject15, sDtorLink_80498F14);
 }
 #pragma pop
