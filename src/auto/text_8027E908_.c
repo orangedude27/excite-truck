@@ -1434,8 +1434,14 @@ extern int suppressUiKeySound(void);
 
 #pragma scheduling invalid_target
 #pragma cplusplus on
+/* Activate the trail effect of the UI entry the player has selected: the entry
+ * must be present in gUiEntryList and still active (its object exists and the
+ * object reports itself active, or a reset is pending), in which case the
+ * "select_<slot>" trail is activated and 1 returned; otherwise the key sound is
+ * suppressed and the error sound played, and 0 returned. */
 extern "C" int activateSelectedEntryTrail(void) {
-    class CheckObj {
+    /* Only the entry object's vtable slot 7 is needed here. */
+    class UiEntryObject {
     public:
         virtual void f0();
         virtual void f1();
@@ -1444,10 +1450,10 @@ extern "C" int activateSelectedEntryTrail(void) {
         virtual void f4();
         virtual void f5();
         virtual void f6();
-        virtual int f7();
+        virtual int isActive();
     };
-    struct Finder {
-        static int find(void **items, int count, void *key) {
+    struct EntryQuery {
+        static int findEntryIndex(void **items, int count, void *key) {
             int i;
             for (i = 0; i < count; i++) {
                 if (items[i] == key)
@@ -1455,24 +1461,25 @@ extern "C" int activateSelectedEntryTrail(void) {
             }
             return -1;
         }
-        static int isActive(void *entry) {
+        static int entryIsActive(void *entry) {
             struct Entry {
                 char pad[0x60];
-                CheckObj *obj;
+                UiEntryObject *obj;
             };
             Entry *e = (Entry *)entry;
             int active = 0;
             if (e->obj != 0) {
-                if (getResetRequestedFlag() != 0 || e->obj->f7()) {
+                if (getResetRequestedFlag() != 0 || e->obj->isActive()) {
                     active = 1;
                 }
             }
             return active;
         }
-        static int getSlot(void *key) {
+        static int getEntrySlot(void *key) {
+            /* Slot 5 is the entry's own fixed slot; anything else is listed. */
             if (*(unsigned char *)((char *)key + 0x64) != 0)
                 return 5;
-            return find(gUiEntryList.items, gUiEntryList.count, key);
+            return findEntryIndex(gUiEntryList.items, gUiEntryList.count, key);
         }
     };
     extern int getResetRequestedFlag(void);
@@ -1480,16 +1487,16 @@ extern "C" int activateSelectedEntryTrail(void) {
     extern void boundedSprintf();
     extern void activateTrailByName(char *);
     extern char sSelectTrailNameFormat[];
-    char buffer[0x1E];
-    int index;
+    char effectName[0x1E];
+    int entryIndex;
 
-    index = Finder::find(gUiEntryList.items, gUiEntryList.count, (void *)gSelectedEntry);
-    if (index >= 0) {
-        if (Finder::isActive(gUiEntryList.items[index])) {
+    entryIndex = EntryQuery::findEntryIndex(gUiEntryList.items, gUiEntryList.count, (void *)gSelectedEntry);
+    if (entryIndex >= 0) {
+        if (EntryQuery::entryIsActive(gUiEntryList.items[entryIndex])) {
             ((void (*)(char *, int, const char *, ...))boundedSprintf)(
-                buffer, 0x1E, sSelectTrailNameFormat,
-                Finder::getSlot((void *)gSelectedEntry) + 1);
-            activateTrailByName(buffer);
+                effectName, 0x1E, sSelectTrailNameFormat,
+                EntryQuery::getEntrySlot((void *)gSelectedEntry) + 1);
+            activateTrailByName(effectName);
             return 1;
         }
         suppressUiKeySound();
