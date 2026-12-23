@@ -28,18 +28,24 @@ extern void destroyUiGlobalObject(void);
 #pragma push
 #pragma scheduling 603
 #pragma pool_data on
+/* Static initializer of the track-music unit (.ctors slot 0x802ED3A8): seeds the
+ * five-word track-music state block (default 123), sets the 0x7F000000 default,
+ * puts the two 0x80-entry arrays on their inline storage and registers both of
+ * them plus this unit's record on the static-destructor chain. */
 void initTrackMusicStatics(void) {
-    fn_8000D838(lbl_8055EEB0);
+    fn_8000D838(lbl_8055EEB0);          /* this unit's static-destructor record */
     lbl_80489C88.a = 0;
     lbl_80489C88.b = 123;
     lbl_80489C88.c = 0;
     lbl_80489C88.d = 0;
     lbl_80489C88.e = 0;
     lbl_8055EEB8 = 0x7f000000;
+    /* The path list: entries point into its own 0x80-entry storage. */
     sObj1_802114F4.data = sObj1_802114F4.storage;
     sObj1_802114F4.capacity = 0x80;
     sObj1_802114F4.count = 0;
     __register_global_object(&sObj1_802114F4, destroyRegisteredObject, &sDtorLink1_802114F4);
+    /* The UI-side array next to it, with its own destructor. */
     sObj2_802114F4.data = sObj2_802114F4.storage;
     sObj2_802114F4.capacity = 0x80;
     sObj2_802114F4.count = 0;
