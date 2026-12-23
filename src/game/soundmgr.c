@@ -184,7 +184,7 @@ extern "C" void *fn_80207990(void *arg0, void *arg1) {
     object->slots[7].ptr = object->fieldC;
     object->slots[8].ptr = object->fieldC;
     object->field8 = 0;
-    addBgObject(object, lbl_8033BDF0, (signed long)object->field8);
+    ((void (*)(void *, const char *))addBgObject)(object, lbl_8033BDF0);
     object->field4 = ((struct Callback *)arg1)->f4();
     return arg0;
 }
@@ -489,8 +489,7 @@ void fn_80207F34(void *arg0)
     do
     {
       done = 1;
-      row = 0;
-      while ((rem > 0) && (row < 9))
+      for (row = 0; (rem > 0) && (row < 9); ++row)
       {
         signed long c = counts[row];
         if (c)
@@ -512,7 +511,6 @@ void fn_80207F34(void *arg0)
             counts[row] = 0;
           }
         }
-        ++row;
       }
 
     }
@@ -570,15 +568,13 @@ extern "C" signed long fn_8020815C(void *arg0) {
     void *entry;
     void *owner;
 
-    limit = *(signed long *)((signed long)lbl_802F9DC8 +
-             (signed long)getSoundQuality() * 0x2C);
+    int q = (int)getSoundQuality();
+    limit = *(signed long *)((char *)lbl_802F9DC8 + (q * 0x2C));
     matches = 0;
     i = 0;
     offset = 0;
     while (i < *(signed long *)((char *)arg0 + 0x10)) {
-        void *temp;
-        temp = *(void **)((char *)*(void ***)((char *)arg0 + 0xC) + offset);
-        entry = temp;
+        entry = *(void **)((char *)*(void ***)((char *)arg0 + 0xC) + offset);
         owner = *(void **)((char *)entry + 0xC);
         if (((Obj *)owner)->check() == 1) {
             matches++;
@@ -714,7 +710,6 @@ typedef struct SndClassList {
 #pragma dont_inline reset
 
 #pragma push
-#pragma scheduling invalid_target
 void SoundMgr_insertSoundIntoClassList(void *arg0, void *arg1)
 {
     typedef struct { int *ptr; int count; } Ent;
