@@ -126,9 +126,6 @@ void* __dt__Q28PSSystem7SeqHeapFv_801EACF8(void* this_, s32 flag) {
 }
 
 #pragma dont_inline on
-/* Constructs an object: runs base initialization, installs vtable gModelInstanceVTable,
- * initializes the embedded subobject at +0x34, clears the 0x40-byte payload at
- * +0x3C, and marks the handle at +0x70 as invalid (-1). */
 /* Construct a model-instance scene object: run base init, install the class vtable, append the creation record to the descriptor stream at +0x34, clear the 0x40-byte descriptor block and mark the model instance handle (+0x70) invalid (-1). */ void *initModelInstanceObject(void *object, s32 initRecord) {
     initBaseObject(object);
     *(void **)object = gModelInstanceVTable;
