@@ -1863,12 +1863,16 @@ void fn_8018F2C0(void *arg0, void *arg1) {
     *(int *)(d + 0x268C) = *(int *)(s + 0x298);
     *(float *)(d + 0x2698) = *(float *)(s + 0x294);
     for (i = 0; i < *(int *)((char *)arg0 + 0x5F8); i++) {
-        *(float *)(d + 0x5FC) = Chan_8018F2C0(p[0]);
-        *(float *)(d + 0x600) = Chan_8018F2C0(p[1]);
-        *(float *)(d + 0x604) = Chan_8018F2C0(p[2]);
+        float r, g, b;
+        r = Chan_8018F2C0(p[0]);
+        *(float *)(d + 0x5FC) = r;
+        g = Chan_8018F2C0(p[1]);
+        *(float *)(d + 0x600) = g;
+        b = Chan_8018F2C0(p[2]);
+        *(float *)(d + 0x604) = b;
         *(float *)(d + 0xD94) = *(float *)(d + 0x5FC);
         *(float *)(d + 0xD98) = *(float *)(d + 0x600);
-        *(float *)(d + 0xD9C) = *(float *)(d + 0x604);
+        *(float *)(d + 0xD9C) = b;
         p += 4;
         d += 0xC;
     }
@@ -1903,9 +1907,19 @@ void fn_8018F538(void *arg0, void *arg1) {
     unsigned char *dst;
     float v;
     int i;
-    float hi = 255.0f;
-    float one = 1.0f;
-    float lo = 0.0f;
+    float c_half;
+    float c_255;
+    float c_zero;
+    float c_div;
+    float c_neg;
+    float c_one;
+
+    c_one = 1.0f;
+    c_zero = 0.0f;
+    c_neg = -0.508f;
+    c_div = 1.016f;
+    c_255 = 255.0f;
+    c_half = 0.5f;
 
     src = (unsigned char *)arg0;
     dst = (unsigned char *)arg1;
@@ -1914,20 +1928,20 @@ void fn_8018F538(void *arg0, void *arg1) {
     *(int *)(dst + 0x298) = *(int *)(src + 0x268C);
 
     for (i = 0; i < *(int *)((unsigned char *)arg0 + 0x5F8); i++) {
-        v = (*(float *)(src + 0x5FC) - -0.508f) / (__repair_pin_0 = 1.016f);
-        v = (1.0f < v) ? 1.0f : v;
-        v = (v > lo) ? v : lo;
-        dst[0] = (unsigned char)(int)(0.5f + (lo + v * hi));
+        v = (*(float *)(src + 0x5FC) - c_neg) / c_div;
+        v = (c_one < v) ? c_one : v;
+        v = (v > c_zero) ? v : c_zero;
+        dst[0] = (unsigned char)(int)(c_half + (c_zero + v * c_255));
 
-        v = (*(float *)(src + 0x600) - -0.508f) / (__repair_pin_0 = 1.016f);
-        v = (1.0f < v) ? 1.0f : v;
-        v = (v > lo) ? v : lo;
-        dst[1] = (unsigned char)(int)(0.5f + (lo + v * hi));
+        v = (*(float *)(src + 0x600) - c_neg) / c_div;
+        v = (c_one < v) ? c_one : v;
+        v = (v > c_zero) ? v : c_zero;
+        dst[1] = (unsigned char)(int)(c_half + (c_zero + v * c_255));
 
-        v = (*(float *)(src + 0x604) - -0.508f) / (__repair_pin_0 = 1.016f);
-        v = (1.0f < v) ? 1.0f : v;
-        v = (v > lo) ? v : lo;
-        dst[2] = (unsigned char)(int)(0.5f + (lo + v * hi));
+        v = (*(float *)(src + 0x604) - c_neg) / c_div;
+        v = (c_one < v) ? c_one : v;
+        v = (v > c_zero) ? v : c_zero;
+        dst[2] = (unsigned char)(int)(c_half + (c_zero + v * c_255));
 
         src += 0xC;
         dst += 4;
@@ -2049,6 +2063,7 @@ extern "C" void fn_8018F76C(void *arg0, int arg1) {
     if ((float)__fabs((double)val) < 5.0f) {
         float k;
         if (val > 0.0f) {
+            k = 0.0f;
             k = *(float *)(state + 0x23AC);
         } else {
             k = *(float *)(state + 0x23AC);
