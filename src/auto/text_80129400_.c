@@ -212,8 +212,7 @@ void initPadSystem(void) {
     rjoyInitFieldOffsets(gPadFieldOffsets);
 }
 
-// Returns a pointer to the global 14-entry s32 offset table used by the audio/session
-// field lookups (reset to -1 by initPadSystem).
+/* Returns the global 14-entry s32 pad field-offset table (reset to -1 by initPadSystem). */
 void *__AXFXGetLfoSinTable_801297F4(void) { return gPadFieldOffsets; }
 
 /* Load a 0x70-byte record for the given id and return the byte at fieldOffset[fieldIndex] within its payload, or 0 when unavailable. */
