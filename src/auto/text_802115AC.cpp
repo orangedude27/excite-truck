@@ -1900,42 +1900,32 @@ extern "C" u8 sEmptyItemLabel;
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 extern "C" s32 loadTransitionFile(void *arg0) {
-    struct MapS { s32 a; s32 pad; s32 b; s32 c; s32 d; };
-    s32 *values;
-    struct MapS *map;
-    s32 args[20];
+    struct Header { s32 v[5]; };
+    struct MenuEntry { void *label; s32 type; void *value; s32 flags; s32 id; };
+    struct Menu { struct MenuEntry entries[2]; struct Header footer; };
+    struct Menu menu;
+    struct Header header;
     u8 *base = kNoLastLayoutSentinel;
     if (isSingleMovieMode() == 0) {
-        s32 m0, m2, m3, m4;
         Abend_Log((const char *)(base + 0x72C), arg0);
-        args[5] = (s32)(base + 0x750);
-        map = (struct MapS *)lbl_802F9EA4;
-        values = lbl_80490510;
-        m0 = map->a;
-        m2 = map->b;
-        m3 = map->c;
-        m4 = map->d;
-        args[1] = 0;
-        args[7] = (s32)arg0;
-        args[8] = 0;
-        args[9] = 0;
-        args[11] = 6;
-        args[6] = 3;
-        args[10] = (s32)&sEmptyItemLabel;
-        args[12] = 0;
-        args[13] = -2;
-        args[14] = 0xD;
-        args[15] = values[0];
-        args[16] = values[1];
-        args[17] = values[2];
-        args[18] = values[3];
-        args[19] = values[4];
-        args[0] = m0;
-        args[2] = m2;
-        args[3] = m3;
-        args[4] = m4;
-        args[1] = (s32)&args[5];
-        runDescriptorUiFlow(args, -0x3E7, -0x3E7, 1, m4, m3, m2, m0);
+        menu.entries[0].type = 3;
+        menu.entries[0].label = (void *)(base + 0x750);
+        menu.entries[0].value = arg0;
+        menu.entries[0].flags = 0;
+        menu.entries[0].id = 0;
+        menu.entries[1].type = 6;
+        menu.entries[1].label = (void *)&sEmptyItemLabel;
+        menu.entries[1].value = 0;
+        menu.entries[1].flags = -2;
+        menu.entries[1].id = 0xD;
+        menu.footer.v[0] = lbl_80490510[0];
+        menu.footer.v[1] = lbl_80490510[1];
+        menu.footer.v[2] = lbl_80490510[2];
+        menu.footer.v[3] = lbl_80490510[3];
+        menu.footer.v[4] = lbl_80490510[4];
+        header = *(struct Header *)lbl_802F9EA4;
+        header.v[1] = (s32)&menu;
+        ((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(header.v, -999, -999, 1);
         Abend_Log((const char *)(base + 0x760), arg0);
     }
 }
