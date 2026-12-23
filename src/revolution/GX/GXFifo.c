@@ -509,6 +509,9 @@ void __GXFifoInit()
     GPFifoReady = GX_FALSE;
 }
 
+// Drain the GP FIFO: with FIFO reads and interrupts off, set its read pointer to
+// the write pointer and count to 0 in GPFifo and the CP regs, relink the CPU FIFO
+// when linked, then re-enable break-point/overflow handling and FIFO reads.
 void __GXCleanGPFifo()
 {
     BOOL enabled;
