@@ -2032,7 +2032,7 @@ extern "C" void fn_8012D024_old(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling 750
 extern "C" void teardownResourceSet(s32 arg0) {
     u8 *self = (u8 *)arg0;
     s32 off;
