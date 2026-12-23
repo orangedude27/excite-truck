@@ -105,7 +105,7 @@ extern void *allocSimpleTgaBuffer(int, int);
 extern void freeSimpleTgaBuffer(void *);
 extern int saveSimpleTga(int, void *);
 extern char *strchr(const char *, int);
-extern char lbl_8055CF18;
+extern char sTgaExtension;
 #pragma push
 #pragma scheduling off
 int dumpMatMapLayers(void *arg0, int arg1) {
@@ -165,7 +165,7 @@ body1:
         }
         dst2 = filename;
         m = 0x80;
-        src = (char *)&lbl_8055CF18;
+        src = (char *)&sTgaExtension;
         goto scan;
         for (;;) {
             m--;
@@ -503,7 +503,7 @@ int paintWaterLayer(short arg0, int arg1, int arg2, signed char arg3, float farg
                 for (k = 0; k < 6; ++k) {
                     float b = (float)sp8[k];
                     float a = (float)sp10[k];
-                    float f = a + (b - a) * farg0;
+                    float f = a + farg0 * (b - a);
                     if (f < 0.0f) f = f - 0.5f;
                     else f = 0.5f + f;
                     sp8[k] = (int)f & 0xFF;
