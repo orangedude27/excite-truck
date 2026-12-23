@@ -85,7 +85,10 @@ void buildIA8LookupRows(void *dest, unsigned int size, int rowStride) {
         }
     }
 }
-#pragma optimization_level 2
+#pragma push
+#pragma scheduling on
+#pragma optimization_level 4
+#pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma dont_inline on
 int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
@@ -98,8 +101,8 @@ int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
   register unsigned int total3;
   register unsigned int total2;
   register unsigned int total;
-  total = ((unsigned int) count) * ((unsigned int) stride);
-  outerCount = ((unsigned int) outerBytes) >> 2;
+  total = (unsigned int)count * (unsigned int)stride;
+  outerCount = (unsigned int)outerBytes >> 2;
   innerCount = total >> 3;
   total2 = total << 1;
   total3 = (total << 2) - total;
@@ -114,28 +117,24 @@ int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
     {
       do
       {
-        unsigned int *s = (unsigned int *) (((char *) src) + srcOffset);
-        unsigned int *d = (unsigned int *) (((char *) dst) + dstOffset);
+        unsigned int *s = (unsigned int *)((char *)src + srcOffset);
+        unsigned int *d = (unsigned int *)((char *)dst + dstOffset);
         d[0] = s[0];
         d[1] = s[1];
-        d[2] = (((((((((((*((unsigned int *) (((char *) s) + total))) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-        d[3] = *((unsigned int *) ((((char *) s) + total) + 4));
-        d[4] = *((unsigned int *) (((char *) s) + total2));
-        d[6] = *((unsigned int *) (((char *) s) + total3));
-        d[5] = *((unsigned int *) ((((char *) s) + total2) + 4));
+        d[2] = *(unsigned int *)((char *)s + total);
+        d[3] = *(unsigned int *)((char *)s + total + 4);
+        d[4] = *(unsigned int *)((char *)s + total2);
+        d[5] = *(unsigned int *)((char *)s + total2 + 4);
+        d[6] = *(unsigned int *)((char *)s + total3);
+        d[7] = *(unsigned int *)((char *)s + total3 + 4);
         srcOffset += 8;
-        d[7] = *((unsigned int *) ((((char *) s) + total3) + 4));
         dstOffset += 0x20;
-      }
-      while ((--i) != 0);
+      } while (--i != 0);
     }
     row += 4;
   }
-
 }
-#pragma dont_inline reset
-#pragma use_lmw_stmw reset
-#pragma optimization_level reset
+#pragma pop
 /* Initialize a GX texture object with nearest filtering, the same wrap mode on
  * both axes, no mipmaps, and all LOD/bias values zeroed. */
 int initGXTexObj(int width, int height, int texFmt, int wrapST, void *texObj, int image) {
