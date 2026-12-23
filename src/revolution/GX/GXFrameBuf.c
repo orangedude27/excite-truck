@@ -252,6 +252,7 @@ f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight)
     return fScale;
 }
 
+/* Writes the Y-scale RAS register (0x4E) for vscale and returns the resulting XFB line count. */
 u32 GXSetDispCopyYScale(f32 vscale)
 {
     u8 enable;
