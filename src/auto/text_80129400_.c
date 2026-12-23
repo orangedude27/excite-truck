@@ -215,8 +215,9 @@ void initPadSystem(void) {
 /* Returns the global 14-entry s32 pad field-offset table (reset to -1 by initPadSystem). */
 void *__AXFXGetLfoSinTable_801297F4(void) { return gPadFieldOffsets; }
 
-/* Load a 0x70-byte record for the given id and return the byte at fieldOffset[fieldIndex] within its payload, or 0 when unavailable. */
-/* Load a 0x70-byte record for the given pad and return the byte at fieldOffset[fieldIndex] within its payload, or 0 when unavailable. */ u8 readPadField(void *padIndex, int fieldIndex) {
+/* Loads pad `padIndex`'s 0x64-byte state record through copyPadStateRecord and returns the
+   byte at fieldOffset[fieldIndex] inside it, or 0 when the pad is unavailable. */
+u8 readPadField(void *padIndex, int fieldIndex) {
     u8 buffer[0x70];
     s32 offset;
     if (copyPadStateRecord(buffer, (int)padIndex) != 0) {
