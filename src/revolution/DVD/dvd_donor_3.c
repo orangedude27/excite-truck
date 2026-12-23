@@ -253,7 +253,6 @@ static void StampCommand(u32 command, u32 param1, u32 param2) {
     OSRestoreInterrupts(enabled);
 }
 
-
 inline void StampIntType(u32 intType) {
     BOOL enabled = OSDisableInterrupts();
 
