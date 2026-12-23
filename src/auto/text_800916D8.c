@@ -608,8 +608,6 @@ typedef struct t_l2c_ccb_view {
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern void l2c_link_hci_conn_req(u8 *bd_addr);
 extern u8 l2cuGetDefaultLinkRole(void);
-extern char lbl_80318BE8[];
-extern char lbl_80318C08[];
 typedef BOOLEAN l2c_conn_ret;
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 extern u8 gWudStringTable[];
