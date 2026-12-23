@@ -8,7 +8,6 @@ extern unsigned char messageStrings[];
 extern unsigned char lbl_8055E038;
 extern unsigned int lbl_8055E040;
 extern void *gLocaleInfo;
-#pragma scheduling invalid_target
 void fn_80131444(void)
 {
   struct Copy29
@@ -17,7 +16,7 @@ void fn_80131444(void)
   };
   struct Header
   {
-    unsigned int a;
+    int a;
     unsigned int b;
     unsigned int c;
     unsigned int d;
