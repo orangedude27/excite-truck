@@ -151,33 +151,37 @@ extern void *lookupActionSequence();
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 extern "C" void fn_801D4734(void) {
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
     struct Mgr { virtual void v0(); virtual int v1(void *); virtual void v2(); virtual char *v3(void *); };
-    extern char lbl_80338460;
     extern char gActionSequenceEffect[];
     extern signed char gActionSequenceEffectActive;
-    extern float lbl_80562AD8;
     extern void *createSound3D(void *, int, void *, void *);
     extern void loadActionSequences(char *);
     extern void *getContestSlotEntry(void *);
-    extern void **getRaceStateBlock(void);
-    char *base = &lbl_80338460;
+    extern void **__AXFXGetLfoSinTable_801769CC(void);
+    static char s0[] = "rumble.sfx";
+    static char s1[] = "actseq.val";
+    static char s2[] = "action_sequence_file";
     void *obj;
     void *manager;
     Mgr *m;
-    int zero = 0;
     gActionSequenceEffectActive = 1;
-    obj = createSound3D(&base[zero], 5, gActionSequenceEffect + 8, gActionSequenceEffect + 0x14);
+    obj = createSound3D(s0, 5, gActionSequenceEffect + 8, gActionSequenceEffect + 0x14);
     *(void **)gActionSequenceEffect = obj;
     if (obj != 0) {
-        *(float *)((char *)obj + 0x6C) = lbl_80562AD8;
+        *(float *)((char *)obj + 0x6C) = 100.0f;
     }
-    loadActionSequences(base + 0xC);
-    manager = getContestSlotEntry(*getRaceStateBlock());
+    loadActionSequences(s1);
+    manager = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
     m = *(Mgr **)((char *)manager + 0x20);
-    if (m->v1(base + 0x18) != 0) {
-        char *r = m->v3(base + 0x18);
+    if (m->v1(s2) != 0) {
+        char *r = m->v3(s2);
         loadActionSequences(r);
     }
+#pragma pop
 }
 #pragma pop
 
@@ -1992,7 +1996,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         virtual void v9();
         virtual int flag(char *, int);
         virtual Vec3 vector(char *);
-        virtual Vec3 vector2(char *, Vec3);
+        virtual Vec3 vector2(const char *, const Vec3);
     };
     char *base = &lbl_80338460;
     int id;
@@ -2021,7 +2025,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         return 0;
     }
     {
-        const Vec3 &v = obj->vector2(&lbl_8055ACD4, *(const Vec3 *)&Vec3(f32Zero, f32Zero, f32Zero));
+        const Vec3 &v = obj->vector2(&lbl_8055ACD4, Vec3(f32Zero, f32Zero, f32Zero));
         ((float *)out)[9] = v.x;
         ((float *)out)[10] = v.y;
         ((float *)out)[11] = v.z;
