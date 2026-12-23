@@ -32,7 +32,7 @@ extern int fn_80128668();
 extern void MRModel_SetInstanceTransform();
 extern int writePhysicsDebugChunk(int, int, int);
 extern float kIdentityMatrixOne;
-extern float lbl_80562E64;
+extern float kIdentityMatrixZero;
 extern short lbl_80562E28;
 extern u8 lbl_80339E60[];
 #define kBaseVTable lbl_80339E60
@@ -45,7 +45,7 @@ void initBaseObject(void * __restrict object) {
     void *vptr = &kBaseVTable;
     float *p = (float *)object;
     a = kIdentityMatrixOne;
-    b = lbl_80562E64;
+    b = kIdentityMatrixZero;
     *(float volatile *)((char *)object + 4) = a;
     *(int *)object = (int)vptr;
     p[1] = a;
