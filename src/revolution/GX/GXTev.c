@@ -153,7 +153,8 @@ void GXSetTevAlphaOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale 
     gxdt->lastWriteWasXF = FALSE;
 }
 
-/* Uploads a color to TEV color register id as the RA and BG register pair (each holds two 8-bit channels); the original sends the BG register three times. */ void GXSetTevColor(GXTevRegID id, GXColor color) {
+/* Uploads a color to TEV color register id as the RA and BG register pair (each holds two 8-bit channels); the original sends the BG register three times. */ /* Writes a TEV stage's RA/RG color registers from 8-bit RGBA channels. */
+void GXSetTevColor(GXTevRegID id, GXColor color) {
     u32 rgba;
     u32 regRA;
     u32 regBG;
