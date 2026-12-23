@@ -12,7 +12,7 @@ void *copyPadStateRecord(void *arg0, int arg1);
 extern u8 gPadFieldOffsets[];
 extern u8 sJoyUpdateLabel[];
 extern u8 sAnalogInputEnabled;
-extern f32 lbl_80561248;
+extern f32 sStickAxisNegativeThreshold;
 extern f32 lbl_8056124C;
 extern void pollControllerSnapshots(void);
 void RjoyInit(void);
@@ -86,13 +86,13 @@ void recordInputAction(s32 action, s32 controllerIndex) {
         directionFlags = *(s32*)(inputState + 0x5C);
         if (directionFlags == 0 && inputSource[1] != 0 && sAnalogInputEnabled != 0) {
             axisValue = *(f32*)(inputState + 0x1C);
-            if (axisValue < lbl_80561248) {
+            if (axisValue < sStickAxisNegativeThreshold) {
                 directionFlags |= 8;
             } else if (axisValue > lbl_8056124C) {
                 directionFlags |= 2;
             }
             axisValue = *(f32*)(inputState + 0x20);
-            if (axisValue < lbl_80561248) {
+            if (axisValue < sStickAxisNegativeThreshold) {
                 directionFlags |= 1;
             } else if (axisValue > lbl_8056124C) {
                 directionFlags |= 4;
