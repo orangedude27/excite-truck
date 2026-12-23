@@ -925,7 +925,7 @@ int fn_8027F958(int *selection, void *collection) {
     extern unsigned char lbl_8055F6A0;
     extern float lbl_805641F8, lbl_805641FC, lbl_80564200;
     extern int getLocalizedText(int);
-    extern int fn_802808D0(void), goBackToListEntry(void), returnToPageEntry(void), prevEntryOnPage(void);
+    extern int activateSelectedEntryTrail(void), goBackToListEntry(void), returnToPageEntry(void), prevEntryOnPage(void);
     extern FN81138_RET playSelectionAndUnlockTrails(void);
     extern int nextEntryOnPage(void), isUiObjectSelected(void);
     typedef void *(*GetItem)(void *, int);
@@ -1230,7 +1230,7 @@ int fn_8027F958(int *selection, void *collection) {
     stack.menu.entries[28].id = (int)(0x126);
     stack.menu.entries[29].label = (void *)(&sEmptyItemLabel);
     stack.menu.entries[29].type = (int)(6);
-    stack.menu.entries[29].value = (void *)(&fn_802808D0);
+    stack.menu.entries[29].value = (void *)(&activateSelectedEntryTrail);
     stack.menu.entries[29].flags = (int)(-2);
     stack.menu.entries[29].id = (int)(0xD);
     stack.menu.entries[30].label = (void *)(&sEmptyItemLabel);
@@ -1434,7 +1434,7 @@ extern int suppressUiKeySound(void);
 
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" int fn_802808D0(void) {
+extern "C" int activateSelectedEntryTrail(void) {
     class CheckObj {
     public:
         virtual void f0();
