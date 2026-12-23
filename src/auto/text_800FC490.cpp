@@ -16,7 +16,7 @@ extern "C" void *__ct__Q46nw4hbm3snd18SoundArchivePlayer16StrmDataLoadTaskFPvUll
 extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(void *, unsigned char);
 extern "C" void Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" const char lbl_80326C28[];
-extern "C" const char lbl_803267AC[];
+extern "C" const char kStrmVoiceNullMsg[];
 extern "C" const char lbl_80326C4C[];
 extern "C" unsigned char memorySoundArchive[];
 typedef signed char s8;
@@ -1990,7 +1990,7 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
     #define STRM_NODE        0x08
     #define STRM_PLAYER_LIST memorySoundArchive
     #define SND_STRM_CPP     kStrmPlayerCppFile
-    #define STRM_ASSERT_MSG  lbl_803267AC
+    #define STRM_ASSERT_MSG  kStrmVoiceNullMsg
     #define LINKLIST_CPP     lbl_80326C4C
     #define NULL_POINTER_MSG lbl_80326C28
     u8 *player = (u8 *)this;
@@ -2048,7 +2048,7 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
 #pragma pop
 extern "C" void ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
 
-extern "C" const char lbl_803267AC[];
+extern "C" const char kStrmVoiceNullMsg[];
 void nw4hbm::snd::detail::StrmPlayer::Pause(bool arg1) {
     /* Pauses or resumes stream playback, propagating the paused state to the underlying AxVoice when active. */
     u8* self = (u8*)this;
@@ -2068,7 +2068,7 @@ void nw4hbm::snd::detail::StrmPlayer::Pause(bool arg1) {
         if (paused != self[0x4D]) {
             if (*(s32*)(self + 0x438) == 0) {
                 Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0xD1,
-                                             lbl_803267AC);
+                                             kStrmVoiceNullMsg);
             }
             Pause__Q46nw4hbm3snd6detail7AxVoiceFb(
                 *(void**)(self + 0x438), paused);
