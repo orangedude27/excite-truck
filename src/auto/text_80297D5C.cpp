@@ -1067,9 +1067,9 @@ extern "C" void updateEffectDrawFades(void *fades)
 }
 
 #pragma opt_propagation off
-extern "C" int findReusableEffectSlot(void *arg0, int *out) {
+/* Return the first free effect slot (state 0) of the four 0x40-byte slots, else the fading slot (state 2) with the oldest start time; store its index in *out and return 1, or 0 if none. */ extern "C" int findReusableEffectSlot(void *slots, int *out) {
     struct Elem { u8 pad[0x34]; int state; float val; u8 pad2[4]; };
-    struct Elem *e = (struct Elem *)arg0;
+    struct Elem *e = (struct Elem *)slots;
     int i, best = -1, found = 0;
     for (i = 0; i < 4; i++) {
         if (e[i].state == 0) {
