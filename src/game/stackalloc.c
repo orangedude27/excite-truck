@@ -435,13 +435,13 @@ void StackAlloc_copyInt(int arg0, const void *arg1, int arg2);
 #pragma scheduling 603
 void StackAlloc_copyInt(int arg0, const void *arg1, int arg2) {
     extern int gGxIntParams[];
-    extern signed char lbl_8055FE58;
+    extern signed char gGxIntParamsPending;
     const int *src = (const int *)arg1;
     register int i;
     for (i = 0; i < arg2; i++) {
         gGxIntParams[arg0 + i] = src[i];
     }
-    lbl_8055FE58 = 1;
+    gGxIntParamsPending = 1;
 }
 #pragma pop
 

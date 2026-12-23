@@ -2025,7 +2025,7 @@ typedef struct {
 void fn_802D0EEC(void) {
     extern unsigned int lbl_8055FD74;
     extern unsigned int gTevColor2;
-    extern unsigned char lbl_8055FE58;
+    extern unsigned char gGxIntParamsPending;
     extern int gGxIntParams[];
     extern float lbl_80564FC4;
     extern unsigned short gNoBlendMode;
@@ -2126,14 +2126,14 @@ void fn_802D0EEC(void) {
         s->raw[0xB0] = 1;
     }
 
-    if (lbl_8055FE58 != 0) {
+    if (gGxIntParamsPending != 0) {
         packed = ((unsigned int (*)(unsigned int))gxArgbToRgba)(gGxIntParams[1]);
         tevColor[3] = packed;
         tevColor[0] = packed >> 24;
         tevColor[1] = packed >> 16;
         tevColor[2] = packed >> 8;
         ((void (*)(int, void *))GXSetTevColor)(3, (void *)tevColor);
-        lbl_8055FE58 = 0;
+        gGxIntParamsPending = 0;
     }
 
     fog = &s->fog;
