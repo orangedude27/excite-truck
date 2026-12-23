@@ -446,6 +446,7 @@ extern f32 lbl_8056494C;
 __declspec(section ".data") extern f32 s_floatEpsilon;
 #pragma push
 #pragma processor 750
+#pragma scheduling 603
 #pragma paired off
 #pragma paired_single off
 #pragma use_lmw_stmw off
