@@ -110,8 +110,12 @@ extern char lbl_8032C3D8[];
 __declspec(section ".sdata") extern const char lbl_80559CE0[];
 __declspec(section ".sdata") extern const char lbl_80559CE8[];
 __declspec(section ".sdata") extern const char lbl_80559CF0[];
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
+#pragma scheduling 603
 #pragma cplusplus on
-#pragma scheduling invalid_target
 extern "C" void fillLineParams(void *arg0, void *arg1) {
     class Selector {
     public:
@@ -136,7 +140,7 @@ extern "C" void fillLineParams(void *arg0, void *arg1) {
         virtual void v18();
         virtual void v19();
         virtual void v20();
-        virtual void *select(char *);
+        virtual void *select(const char *);
     };
     class Getter {
     public:
@@ -151,21 +155,20 @@ extern "C" void fillLineParams(void *arg0, void *arg1) {
         virtual float get(const char *, float);
     };
     float *v = (float *)arg0;
-    char *names = lbl_8032C3D8;
     void *p;
 
     setDefaultLineParams(arg0);
-    p = ((Selector *)arg1)->select(names);
+    p = ((Selector *)arg1)->select("lookahead");
     if (p != 0) {
         v[0] = ((Getter *)p)->get(lbl_80559CE0, v[0]);
         v[1] = ((Getter *)p)->get(lbl_80559CE8, v[1]);
-        v[2] = ((Getter *)p)->get(names + 0xC, v[2]);
-        v[4] = ((Getter *)p)->get(names + 0x18, v[4]);
+        v[2] = ((Getter *)p)->get("min_dist", v[2]);
+        v[4] = ((Getter *)p)->get("curv_dist", v[4]);
         v[3] = ((Getter *)p)->get(lbl_80559CF0, v[3]);
     }
 }
-#pragma scheduling on
-#pragma cplusplus reset
+#pragma pop
+#pragma scheduling invalid_target
 extern void buildAiExceptionList(void *, int);
 extern void fillLineParams(void *, void *);
 extern const char sExceptionsSection[];
