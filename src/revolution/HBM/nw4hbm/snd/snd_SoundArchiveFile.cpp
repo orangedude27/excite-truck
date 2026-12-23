@@ -92,6 +92,9 @@ void SoundArchiveFileReader::SetInfoChunk(const void* infoChunk, u32 size) {
     mInfo = &infoBlock->info;
 }
 
+/* Maps sound id `id` to its sound type (SEQ/STRM/WAVE), or SOUND_TYPE_INVALID when
+   the table entry is missing. Before file version 1.1 the type sits in the table
+   entry itself; newer archives keep it in the resolved SoundCommonInfo. */
 SoundType SoundArchiveFileReader::GetSoundType(u32 id) const {
     SoundType soundType;
 
