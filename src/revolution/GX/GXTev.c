@@ -291,7 +291,7 @@ void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel rasSel, GXTevSwapSel texS
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1) {
+/* Programs the alpha test: the two compare functions, their reference values and the combine op, all in one RAS register. */ void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1) {
     u32 reg = 0xF3000000;
 
     GX_SET_REG(reg, ref0, 24, 31);
