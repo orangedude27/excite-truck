@@ -151,7 +151,7 @@ void GXSetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg a, GXTevAlphaArg b, GXTev
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetTevColor(GXTevRegID id, GXColor color) {
+/* Uploads a color to TEV color register id as the RA and BG register pair (each holds two 8-bit channels); the original sends the BG register three times. */ void GXSetTevColor(GXTevRegID id, GXColor color) {
     u32 rgba;
     u32 regRA;
     u32 regBG;
