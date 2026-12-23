@@ -467,6 +467,7 @@ GXFifoObj* GXGetGPFifo()
     return (GXFifoObj*)&GPFifo;
 }
 
+// Pending byte count of a FIFO.
 u32 GXGetFifoCount(const GXFifoObj* fifo)
 {
     __GXFifoObj* realFifo = (__GXFifoObj*)fifo;
