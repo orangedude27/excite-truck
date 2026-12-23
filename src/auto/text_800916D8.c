@@ -339,11 +339,8 @@ typedef struct {
     u8 timer_entry[0x18];
 } tHID_HOST_DEV_VIEW;
 
-extern void *WUDiGetNewDevInfo(void);
 extern void rfc_port_sm_execute(void *, u16, void *);
 extern char rfcNullPortEventStr[];
-extern char btmSetAfhChannelsLogStr[];
-extern char l2capNoBufConnReqStr[];
 typedef struct uusb_cb_t {
     s32 fd;
     u8 pad4[0x0D];
