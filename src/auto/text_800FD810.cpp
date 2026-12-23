@@ -1150,9 +1150,7 @@ extern "C" const char lbl_80325670[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
-struct __StrmLoadCommandRef;
-struct __StrmSoundArchiveRef;
-struct __StrmMutexRef;
+#pragma scheduling on
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling on
