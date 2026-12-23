@@ -108,8 +108,12 @@ extern char *strchr(const char *, int);
 extern char sTgaExtension;
 #pragma push
 #pragma scheduling off
-int dumpMatMapLayers(void *arg0, int arg1) {
+int dumpMatMapLayers(void *namePath, int layerSetIndex) {
 #pragma scheduling on
+    /* Render one material-map layer set into a 0x200x0x200 TGA: each texel composites the
+       low bytes of the three layer textures in sMatMapLayerTextures[layerSetIndex] (one per
+       byte, X flipped), then saves it beside namePath with its extension replaced by
+       ".tga" (sTgaExtension). */
     struct Image {
         unsigned int width;
         int height;
@@ -117,41 +121,41 @@ int dumpMatMapLayers(void *arg0, int arg1) {
     };
     struct Image *image;
     int *layers;
-    int *p;
-    int y, x, pix, shift, k;
+    int *layerPtr;
+    int y, x, pixel, shift, layerCount;
     char filename[0x80];
-    int n;
+    int nameSpaceLeft;
     char *dst;
     char *src;
-    int m;
+    int suffixSpaceLeft;
     char *dst2;
     char *dot;
     char *name;
 
-    name = (char *)arg0;
+    name = (char *)namePath;
     image = (struct Image *)allocSimpleTgaBuffer(0x200, 0x200);
     if (image != 0) {
-        layers = &sMatMapLayerTextures[arg1];
+        layers = &sMatMapLayerTextures[layerSetIndex];
         for (y = 0; y < 0x200; y++) {
             for (x = 0; x < 0x200; x++) {
-                pix = 0;
-                p = layers;
-                for (k = 0, shift = 0; k < 3; k++, p++, shift += 8) {
-                    if (*p != 0) {
-                        pix |= ((drSampleTexture((void *)*p, y, x) >> 8) & 0xFF) << shift;
+                pixel = 0;
+                layerPtr = layers;
+                for (layerCount = 0, shift = 0; layerCount < 3; layerCount++, layerPtr++, shift += 8) {
+                    if (*layerPtr != 0) {
+                        pixel |= ((drSampleTexture((void *)*layerPtr, y, x) >> 8) & 0xFF) << shift;
                     }
                 }
                 {
                     int row = image->height - 1 - x;
-                    image->pixels[row * image->width + y] = pix;
+                    image->pixels[row * image->width + y] = pixel;
                 }
             }
         }
         dst = filename;
-        n = 0x80;
+        nameSpaceLeft = 0x80;
         goto body1;
         for (;;) {
-            if (--n <= 0) {
+            if (--nameSpaceLeft <= 0) {
                 *--dst = 0;
                 break;
             }
@@ -164,19 +168,19 @@ body1:
             *dot = 0;
         }
         dst2 = filename;
-        m = 0x80;
+        suffixSpaceLeft = 0x80;
         src = (char *)&sTgaExtension;
         goto scan;
         for (;;) {
-            m--;
+            suffixSpaceLeft--;
             dst2++;
 scan:
             if (*dst2 == 0) break;
         }
-        if (m > 0) {
+        if (suffixSpaceLeft > 0) {
             goto body2;
             for (;;) {
-                if (--m <= 0) {
+                if (--suffixSpaceLeft <= 0) {
                     *--dst2 = 0;
                     break;
                 }
