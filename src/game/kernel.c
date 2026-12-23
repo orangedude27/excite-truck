@@ -101,6 +101,7 @@ int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
   register unsigned int total3;
   register unsigned int total2;
   register unsigned int total;
+  do {
   total = (unsigned int)count * (unsigned int)stride;
   outerCount = (unsigned int)outerBytes >> 2;
   innerCount = total >> 3;
@@ -109,27 +110,25 @@ int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
   dstOffset = 0;
   outer = 0;
   row = 0;
+  } while (0);
   for (; outer < outerCount; outer++)
   {
     unsigned int srcOffset = row * total;
-    unsigned int i = innerCount;
-    if (i != 0)
+    unsigned int i;
+    for (i = 0; i < innerCount; i++)
     {
-      do
-      {
-        unsigned int *s = (unsigned int *)((char *)src + srcOffset);
-        unsigned int *d = (unsigned int *)((char *)dst + dstOffset);
-        d[0] = s[0];
-        d[1] = s[1];
-        d[2] = *(unsigned int *)((char *)s + total);
-        d[3] = *(unsigned int *)((char *)s + total + 4);
-        d[4] = *(unsigned int *)((char *)s + total2);
-        d[5] = *(unsigned int *)((char *)s + total2 + 4);
-        d[6] = *(unsigned int *)((char *)s + total3);
-        d[7] = *(unsigned int *)((char *)s + total3 + 4);
-        srcOffset += 8;
-        dstOffset += 0x20;
-      } while (--i != 0);
+      unsigned int *s = (unsigned int *)((char *)src + srcOffset);
+      unsigned int *d = (unsigned int *)((char *)dst + dstOffset);
+      d[0] = s[0];
+      d[1] = s[1];
+      d[2] = *(unsigned int *)((char *)s + total);
+      d[3] = *(unsigned int *)((char *)s + total + 4);
+      d[4] = *(unsigned int *)((char *)s + total2);
+      d[5] = *(unsigned int *)((char *)s + total2 + 4);
+      d[6] = *(unsigned int *)((char *)s + total3);
+      d[7] = *(unsigned int *)((char *)s + total3 + 4);
+      srcOffset += 8;
+      dstOffset += 0x20;
     }
     row += 4;
   }
@@ -525,8 +524,8 @@ void fn_802E27F0(void) {
     int local[2];
     int **heap = (int **)sStackGuardInfo;
     int size;
-    int count;
-    int i;
+    register int count;
+    register int i;
 
     sStackGuardInfo[0] = 0x7400;
     heap[1] = local;
@@ -534,7 +533,7 @@ void fn_802E27F0(void) {
     Abend_Log(lbl_8034CD00, size / 1024, local);
     count = sStackGuardInfo[0] / 4;
     for (i = 0; i < count; i++) {
-        (*(int **)((char *)sStackGuardInfo + 4))[-i] = 0x53FFEEDD;
+        (*(int **)&sStackGuardInfo[1])[-i] = 0x53FFEEDD;
     }
     *(int **)((char *)sStackGuardInfo + 8) =
         (int *)((char *)(*(int **)((char *)sStackGuardInfo + 4)) +
