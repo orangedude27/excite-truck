@@ -302,11 +302,9 @@ void *copyPadStateRecord(void *dst, int padIndex) {
     return (void *)connected;
 }
 
-// Thin wrapper: copies controllerIndex's 0x64-byte config record into dst (see copyPadStateRecord).
-/* Wrapper used by updatePointerState: copies the pad's 0x64-byte state record into dst via copyPadStateRecord. */ void *copyPointerStateRecord(void *dst, int controllerIndex) {
-#define copyControllerConfig copyPadStateRecord
-    return copyControllerConfig(dst, controllerIndex);
-#undef copyControllerConfig
+/* Wrapper used by updatePointerState: copies the pad's 0x64-byte state record into dst via copyPadStateRecord. */
+void *copyPointerStateRecord(void *dst, int controllerIndex) {
+    return copyPadStateRecord(dst, controllerIndex);
 }
 
 /* Return the active/focused controller index (gActiveController, -1 means none), used to gate per-controller processing. */
