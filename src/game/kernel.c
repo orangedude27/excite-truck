@@ -520,7 +520,7 @@ void advanceVideoRing(void *ring) {
 #pragma push
 #pragma opt_schedule off
 void fillStackGuardRegion(void) {
-    extern char lbl_8034CD00[];
+    extern char sStackCheckLogStr[];
     int local[2];
     int **heap = (int **)sStackGuardInfo;
     int size;
@@ -530,7 +530,7 @@ void fillStackGuardRegion(void) {
     sStackGuardInfo[0] = 0x7400;
     heap[1] = local;
     size = sStackGuardInfo[0];
-    Abend_Log(lbl_8034CD00, size / 1024, local);
+    Abend_Log(sStackCheckLogStr, size / 1024, local);
     count = sStackGuardInfo[0] / 4;
     for (i = 0; i < count; i++) {
         (*(int **)&sStackGuardInfo[1])[-i] = 0x53FFEEDD;
