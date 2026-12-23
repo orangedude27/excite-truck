@@ -9,77 +9,69 @@ extern double fabs(double);
 extern double __fabs(double);
 extern double mslSqrt(float);
 extern double atan2Thunk(float, float);
-extern float lbl_805612B8;
-extern float lbl_805612BC;
-extern float lbl_805612C0;
+extern const float lbl_805612B8;
+extern const float lbl_805612BC;
+extern const float lbl_805612C0;
 extern float s_floatEpsilon[];
 #define s_floatEpsilon s_floatEpsilon[0]
 
 #pragma push
+#pragma scheduling 603
 #pragma processor 750
 void fn_8012F57C(float *out, float *a, const float *b, float t)
 {
   float qa[4];
   float qb[4];
   float d;
-  float a3 = a[3];
   float s;
   float ang;
   float w;
   float u;
-  float a0 = a[0];
-  float a1 = a[1];
-  float a2 = a[2];
-  float temp;
-  temp = (((a3 * b[3]) + (a0 * b[0])) + (a1 * b[1])) + (a2 * b[2]);
-  d = temp;
-  if ((d - 1) < (lbl_805612B8 - 1))
+
+  d = a[3] * b[3] + a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  if (d < lbl_805612B8)
   {
     d = -d;
-    a2 = a2 * lbl_805612BC;
-    a1 = a1 * lbl_805612BC;
-    a0 = a0 * lbl_805612BC;
-    a3 = a3 * lbl_805612BC;
-    a[1] = a1;
-    a[0] = a0;
-    a[2] = a2;
-    a[3] = a3;
+    a[0] = a[0] * lbl_805612BC;
+    a[1] = a[1] * lbl_805612BC;
+    a[2] = a[2] * lbl_805612BC;
+    a[3] = a[3] * lbl_805612BC;
   }
-  s = mslSqrt(__fabs(lbl_805612C0 - (d * d)));
-  if (((float) __fabs(s)) < s_floatEpsilon)
+  s = mslSqrt(__fabs(lbl_805612C0 - d * d));
+  if ((float)__fabs(s) < s_floatEpsilon)
   {
-    float t0 = a[0];
-    float t1 = a[1];
-    float t2 = a[2];
-    float t3 = a[3];
-    out[0] = t0;
-    out[1] = t1;
-    out[2] = t2;
-    out[3] = t3;
+    float a0 = a[0];
+    float a1 = a[1];
+    float a2 = a[2];
+    float a3 = a[3];
+    out[0] = a0;
+    out[1] = a1;
+    out[2] = a2;
+    out[3] = a3;
     return;
   }
   ang = atan2Thunk(s, d);
   d = lbl_805612C0 / s;
-  w = (float) sin((lbl_805612C0 - t) * ang);
+  w = (float)sin((lbl_805612C0 - t) * ang);
   w = d * w;
-  u = (float) sin(t * ang);
+  u = (float)sin(t * ang);
   u = d * u;
   qa[0] = a[0] * w;
-  qb[1] = b[1] * u;
-  qa[2] = a[2] * w;
-  qb[2] = b[2] * u;
-  qb[0] = b[0] * u;
   qa[1] = a[1] * w;
+  qa[2] = a[2] * w;
   qa[3] = a[3] * w;
+  qb[0] = b[0] * u;
+  qb[1] = b[1] * u;
+  qb[2] = b[2] * u;
   qb[3] = b[3] * u;
   out[0] = qa[0] + qb[0];
-  out[1] = qb[1] + qa[1];
+  out[1] = qa[1] + qb[1];
   out[2] = qa[2] + qb[2];
   out[3] = qa[3] + qb[3];
-  s = (((out[3] * out[3]) + (out[2] * out[2])) + (out[1] * out[1])) + (out[0] * out[0]);
-  if (!(((float) __fabs(s)) <= s_floatEpsilon))
+  s = out[3] * out[3] + out[2] * out[2] + out[1] * out[1] + out[0] * out[0];
+  if (!((float)__fabs(s) <= s_floatEpsilon))
   {
-    s = lbl_805612C0 / ((float) mslSqrt(s));
+    s = lbl_805612C0 / (float)mslSqrt(s);
     out[0] = out[0] * s;
     out[1] = out[1] * s;
     out[2] = out[2] * s;
