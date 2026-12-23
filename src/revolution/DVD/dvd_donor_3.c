@@ -282,7 +282,7 @@ void DVDInit(void) {
 }
 
 static void stateReadingFST(void) {
-    // UB if called?
+    // Storing a function pointer through a data pointer is UB, but the SDK does it.
     LastState = (DVDCommandState)stateReadingFST;
 
     // clang-format off
