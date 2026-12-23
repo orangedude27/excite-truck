@@ -1,7 +1,7 @@
 #include "revolution/gx.h"
 #include "revolution/vi/vitypes.h"
 
-GXRenderModeObj GXNtsc480IntDf = { /* unused: absent from the original image */
+static GXRenderModeObj GXNtsc480IntDf = { /* unused: absent from the original image */
     0, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 8, 8, 10, 12, 10, 8, 8 }
 };
 
