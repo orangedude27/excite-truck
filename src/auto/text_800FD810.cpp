@@ -967,11 +967,6 @@ extern "C" s32 detail_GetFileWaveDataAddress__Q36nw4hbm3snd18SoundArchivePlayerC
 extern "C" void DetachSound__Q34nw4hbm3snd11SoundHandleFv(void **);
 extern "C" void detail_AttachSound__Q36nw4hbm3snd11SoundHandleFPQ46nw4hbm3snd6detail10BasicSound(void **, void *);
 extern "C" void setSoundId(void *, s32);
-extern "C" void *allocSeqSound(s32, s32, s32, s32, s32, s32, void *);
-#define allocStreamSound allocStrmSoundInstance
-extern "C" void *allocStreamSound(s32, s32, s32, s32, s32, s32, void *);
-#define allocWaveSound allocWaveSoundInstance
-extern "C" void *allocWaveSound(s32, s32, s32, s32, s32, s32, void *);
 extern "C" const char lbl_80325870[];
 extern "C" const char lbl_80325894[];
 extern "C" const char lbl_803258A0[];
