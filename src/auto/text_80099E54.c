@@ -84,8 +84,6 @@ typedef struct {
     u16 l2cap_status;
     u16 remote_cid;
 } tL2C_CONN_INFO;
-typedef struct { UINT8 tod; UINT8 app_id; } BtaHhSptTodLocal;
-typedef struct { UINT8 max_devt_spt; UINT8 _pad[3]; BtaHhSptTodLocal *p_devt_list; } BtaHhCfgLocal;
 extern u8 gkiTaskIdStub(void);
   extern char gkiErrStrBufSizeTooBig[];
   extern char l2capLogW4L2caConRspEvtStr[];
