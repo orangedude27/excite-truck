@@ -3207,7 +3207,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
         u32 v2 = *(u32*)((u8*)arg1 + 0x08);
         u32 v1 = *(u32*)((u8*)arg1 + 0x04);
         u32 v0 = *(u32*)((u8*)arg1 + 0x00);
-        u32 v14 = *(u32*)((u8*)arg1 + 0x38);
+        u32 v14 = *(volatile u32*)((u8*)arg1 + 0x38);
         *(u32*)((u8*)arg0 + 0x54) = v0;
         *(u32*)((u8*)arg0 + 0x58) = v1;
         *(u32*)((u8*)arg0 + 0x5C) = v2;
@@ -4796,7 +4796,7 @@ void fn_8011D0E8(void *arg0, void *arg1, void *arg2) {
 
 #pragma push
 #pragma opt_propagation on
-void fn_8011D378(void *arg0, void *arg1, void *arg2) {
+void decodeGroupCodedBandBlock(void *arg0, void *arg1, void *arg2) {
     u32 *src;
     u32 value, remain, index, node, bit, mask;
     s32 count;
@@ -5399,7 +5399,7 @@ void binkInitPlaneSizes(void *planeSizes, u32 width) {
 
 extern void binkDecodeBandPattern(void *, void *);
 extern void fn_8011D0E8(void *, void *, void *);
-extern void fn_8011D378(void *, void *, void *);
+extern void decodeGroupCodedBandBlock(void *, void *, void *);
 s32 *fn_8011E0B4(s32 arg0, s32 arg1, s32 width, s32 height, s32 format, s32 *buffers, s32 offset, s32 flags) {
     u8 work[0x450];
     u8 *base = work + 8;
@@ -5412,7 +5412,7 @@ s32 *fn_8011E0B4(s32 arg0, s32 arg1, s32 width, s32 height, s32 format, s32 *buf
     *(s32 *)(base + 0) = zero;
     *(s32 *)(base + 8) = zero;
     *(s32 *)(base + 0x414) = rowBytes;
-    decode = (format & 0x8000) ? fn_8011D0E8 : fn_8011D378;
+    decode = (format & 0x8000) ? fn_8011D0E8 : decodeGroupCodedBandBlock;
     *(void **)(base + 0x408) = (void *)decode;
     initBandState(buffers[0], base + 0x1D0, 0x200, width, 4, 1, 0);
     initBandState(buffers[1], base + 0x1A0, 0x200, (u32)width >> 1, 4, 1, 0);
