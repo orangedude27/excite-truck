@@ -2311,7 +2311,7 @@ extern "C" s32 handleDebugViewerInput(s32 inputId) {
 }
 #pragma cplusplus reset
 #pragma pop
-void registerDebugCounter(const char *arg0, s32 arg1) {
+/* Register a debug counter: copy its name into a stack record and append {name, value, 0} to the global debug-record list, unless the soft-water map is present. */ void registerDebugCounter(const char *counterName, s32 counterValue) {
     struct DebugName {
         char s[32];
     };
@@ -2333,7 +2333,7 @@ void registerDebugCounter(const char *arg0, s32 arg1) {
         return;
     }
 
-    src = arg0;
+    src = counterName;
     dst = rec.name.s;
     n = 32;
     while ((*dst++ = *src++) != 0) {
@@ -2345,7 +2345,7 @@ void registerDebugCounter(const char *arg0, s32 arg1) {
 
     out = &((struct DebugList *)&gDebugRecordList)->items[((struct DebugList *)&gDebugRecordList)->count++];
     out->name = rec.name;
-    out->value = rec.value = arg1;
+    out->value = rec.value = counterValue;
     out->zero = rec.zero = 0;
 }
 #pragma small_data on
