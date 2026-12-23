@@ -3696,30 +3696,34 @@ int fn_80197FE4(void *arg0, void *arg1)
 }
 #pragma push
 #pragma scheduling gekko
-void setAiCarSteerTarget(void * __restrict arg0, void * __restrict arg1, float arg2, float arg3) {
+/* Record a moving truck's steer target on an AI driver: skip when a target is
+   already active and the new targetX (+0x124) is larger, otherwise latch the
+   target fields (+0x11C..+0x138) and an end time blended from the driver's
+   speed (+0x270), the target's time (+0x10) and the constant 0.888889. */
+void setAiCarSteerTarget(void * __restrict driver, void * __restrict target, float targetX, float projectedX) {
     int should_update = 1;
-    float event_time;
-    float result;
+    float target_time;
+    float end_time;
     float weight;
-    int index;
+    int target_index; /* dead load, but the match needs it live */
 
-    if (*((u8 *)arg0 + 0x11C) != 0 && arg2 > *((float *)((char *)arg0 + 0x124))) {
+    if (*((u8 *)driver + 0x11C) != 0 && targetX > *((float *)((char *)driver + 0x124))) {
         should_update = 0;
     }
     if (should_update == 0) {
         return;
     }
-    event_time = *((float *)((char *)arg1 + 0x10));
-    weight = *((volatile float *)((char *)arg1 + 4));
-    index = *((int *)((char *)arg1 + 0x18));
-    result = (*(float *)((char *)arg0 + 0x270) + event_time) - *((volatile float *)&lbl_805621E4);
+    target_time = *((float *)((char *)target + 0x10));
+    weight = *((volatile float *)((char *)target + 4));
+    target_index = *((int *)((char *)target + 0x18));
+    end_time = (*(float *)((char *)driver + 0x270) + target_time) - *((volatile float *)&lbl_805621E4);
 
-    *((u8 *)arg0 + 0x11C) = 1;
-    *((float *)((char *)arg0 + 0x128)) = arg3;
-    *((float *)((char *)arg0 + 0x124)) = arg2;
-    *((float *)((char *)arg0 + 0x12C)) = weight;
-    *((float *)((char *)arg0 + 0x130)) = result;
-    *((int *)((char *)arg0 + 0x138)) = *((int *)((char *)arg1 + 0x18));
+    *((u8 *)driver + 0x11C) = 1;
+    *((float *)((char *)driver + 0x128)) = projectedX;
+    *((float *)((char *)driver + 0x124)) = targetX;
+    *((float *)((char *)driver + 0x12C)) = weight;
+    *((float *)((char *)driver + 0x130)) = end_time;
+    *((int *)((char *)driver + 0x138)) = *((int *)((char *)target + 0x18));
 }
 #pragma pop
 extern float lbl_80562298, lbl_8056229C, lbl_805622A0, lbl_805622A4, lbl_8056227C, lbl_8056221C;
