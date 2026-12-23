@@ -11,7 +11,7 @@ typedef struct Obj80262EF8 {
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void safeDeleteObject15(void);
-int lbl_80498F00[5] = {0};
+int sTimedUiGroupMenuEntry[5] = {0};
 static int sDtorLink_80498F14[3] = {0};
 static Obj80262EF8 sObj_80498F20 = {0};
 extern unsigned char lbl_8033D618[];
@@ -26,11 +26,11 @@ void fn_80262EF8(void) {
     fn_8000D838(&lbl_8055F3D8);
     sObj_80498F20.vtable = lbl_8033D618;
     sObj_80498F20.unk_18 = lbl_80563B90;
-    lbl_80498F00[1] = 0x7B;
-    lbl_80498F00[0] = 0;
-    lbl_80498F00[2] = 0;
-    lbl_80498F00[3] = 0;
-    lbl_80498F00[4] = 0;
+    sTimedUiGroupMenuEntry[1] = 0x7B;
+    sTimedUiGroupMenuEntry[0] = 0;
+    sTimedUiGroupMenuEntry[2] = 0;
+    sTimedUiGroupMenuEntry[3] = 0;
+    sTimedUiGroupMenuEntry[4] = 0;
     lbl_8055F3E0 = 0x7F000000;
     sObj_80498F20.unk_14 = 0;
     sObj_80498F20.vtable = sTimedUiGroupVtable;

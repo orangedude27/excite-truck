@@ -519,7 +519,7 @@ void *SelectorItem_deletingDestructor(SelectorItem *item, s32 deleteFlag) {
 extern void *lbl_8055F3E4;
 extern u8 lbl_8055F3E8;
 extern s32 lbl_802FA6C0[];
-extern u8 lbl_80498F00[];
+extern u8 sTimedUiGroupMenuEntry[];
 extern s32 getGameMode(void);
 extern void unloadModeResources(void);
 extern void loadModeResourcesThunk(s32);
@@ -653,7 +653,7 @@ extern "C" void fn_80260954(s32 arg0) {
           initSelectorKeyBindingRow(&frame.objects[15], 0xD, -2, (s32)selectorOpenGroup);
           initSelectorKeyBindingRow(&frame.objects[16], 0x121, 0, (s32)selectorOpenItemDetails);
           initSelectorKeyBindingRow(&frame.objects[17], 0x1B, -1, (s32)selectorCloseGroup);
-          copyFiveWordBlock((s32 *)&frame.objects[18], (s32 *)&lbl_80498F00);
+          copyFiveWordBlock((s32 *)&frame.objects[18], (s32 *)&sTimedUiGroupMenuEntry);
       
           args[0] = table[0];
           args[1] = table[1];
@@ -1325,7 +1325,7 @@ extern "C" void fn_80261AF0(s32 *arg0, s32 arg1)
     };
     struct MenuEntry {
         const void *label;
-        s32 type;
+        u32 type;
         s32 value;
         s32 flags;
         s32 id;
@@ -1375,7 +1375,7 @@ extern "C" void fn_80261AF0(s32 *arg0, s32 arg1)
         MenuEntry((const void *)&lbl_8055C420, getLocalizedText(buffer)),
         MenuEntry(13, -2),
         MenuEntry(selectChallengeOption),
-        *(MenuEntry *)lbl_80498F00
+        *(MenuEntry *)sTimedUiGroupMenuEntry
     };
 
     Header descriptor = *(Header *)lbl_802FA6D4;
