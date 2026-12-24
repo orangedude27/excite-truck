@@ -1177,7 +1177,7 @@ extern void OSReport(const char *msg, ...);
 extern const char wudDeviceStatusCallbackStr[];
 extern const char wudUsbFatalErrorWarningStr[];
 extern const char lbl_805590A4;
-extern char lbl_8031A620[];
+extern char usbErrPrefixStr[];
 extern u8 lbl_8055DC90;
 #include "revolution/BTE/stack/include/sdp_api.h"
 #include "revolution/BTE/stack/include/l2c_api.h"
@@ -28181,12 +28181,12 @@ void sdpu_sort_attr_list(UINT16 num_attr, tSDP_DISCOVERY_DB *p_db) {
  *
  * gUusbDeviceFd is the library's IOS heap handle (its static "hId"):
  * IUSB_OpenLib() creates the heap and every work buffer/control block below
- * is allocated from it.  lbl_8031A620 is the pool holding this library's
+ * is allocated from it.  usbErrPrefixStr is the pool holding this library's
  * debug format strings; USB_LOG()/USB_ERR() print "USB: "/"USB ERR: " and
  * then the string found at an offset in that pool.
  * ------------------------------------------------------------------------- */
 #define usbHeapId gUusbDeviceFd
-#define usbDebugStrings lbl_8031A620
+#define usbDebugStrings usbErrPrefixStr
 
 /* Offsets of the format strings inside the USB debug string pool. */
 enum {
@@ -28262,7 +28262,7 @@ static void USB_ERR(const char *fmt, ...) {
     va_list list;
 
     if (lbl_8055DC90) {
-        OSReport(lbl_8031A620);
+        OSReport(usbErrPrefixStr);
         va_start(list, fmt);
         vprintf(fmt, list);
         va_end(list);
@@ -28273,7 +28273,7 @@ s32 IUSB_OpenLib(void) {
     extern s32 gUusbDeviceFd;
     extern s32 lbl_8055DC88;
     extern u32 lbl_8055DC8C;
-    register char *msgs = lbl_8031A620;
+    register char *msgs = usbErrPrefixStr;
     s32 result = 0;
     s32 interruptState;
     s32 heapId;
@@ -28321,7 +28321,7 @@ u32 uusbCloseNoop(void) {
 s32 _intBlkCtrlCb(s32 arg0, void *arg1) {
     extern s32 iosFree(s32, void *);
     extern s32 gUusbDeviceFd;
-    register char *base = lbl_8031A620;
+    register char *base = usbErrPrefixStr;
     unsigned char *block = arg1;
     long result;
     void *entry;
@@ -28359,7 +28359,7 @@ s32 _intBlkCtrlCb(s32 arg0, void *arg1) {
 extern s32 IOS_Open(const char *, s32);
 /* Opens an IOS USB device node for the given device name/vendor/product and stores the fd. */
 s32 IUSB_OpenDeviceIds(const char *name, u16 vendorId, u16 productId, s32 *fd) {
-    register char *base = lbl_8031A620;
+    register char *base = usbErrPrefixStr;
     s32 result;
     char *block = 0;
     s32 freeResult;
@@ -28394,7 +28394,7 @@ extern s32 iosFree(s32, void *);
 extern s32 IOS_CloseAsync(s32, s32 (*)(s32, void *), void *);
 /* Asynchronously closes an IOS USB device, allocating a control block to carry the callback and freeing it on failure. */
 s32 IUSB_CloseDeviceAsync_dup(s32 device, void (*callback)(void), void *callbackArg) {
-    char *logBase = lbl_8031A620;
+    char *logBase = usbErrPrefixStr;
     void *ctrlBlock;
     s32 result;
     USB_LOG(logBase + 0x1FC);
@@ -28530,7 +28530,7 @@ s32 IUSB_WriteBlkMsgAsync_dup(s32 fd, u32 endpoint, u32 length, void* buffer,
 }
 
 s32 __CtrlMsgInt(s32 fd, s8 reqType, s8 req, u16 value, u16 index, u16 length, void *buffer, void *callback, void *callbackArg, u8 async) {
-    register char *base = lbl_8031A620;
+    register char *base = usbErrPrefixStr;
     s32 fr;
     char *blk;
     char *a;

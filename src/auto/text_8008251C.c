@@ -1177,7 +1177,7 @@ extern void OSReport(const char *msg, ...);
 extern const char wudDeviceStatusCallbackStr[];
 extern const char wudUsbFatalErrorWarningStr[];
 extern const char lbl_805590A4;
-extern char lbl_8031A620[];
+extern char usbErrPrefixStr[];
 extern u8 lbl_8055DC90;
 #include "revolution/BTE/stack/include/sdp_api.h"
 #include "revolution/BTE/stack/include/l2c_api.h"
@@ -4283,12 +4283,12 @@ extern char lbl_8031A5A4[];
  *
  * gUusbDeviceFd is the library's IOS heap handle (its static "hId"):
  * IUSB_OpenLib() creates the heap and every work buffer/control block below
- * is allocated from it.  lbl_8031A620 is the pool holding this library's
+ * is allocated from it.  usbErrPrefixStr is the pool holding this library's
  * debug format strings; USB_LOG()/USB_ERR() print "USB: "/"USB ERR: " and
  * then the string found at an offset in that pool.
  * ------------------------------------------------------------------------- */
 #define usbHeapId gUusbDeviceFd
-#define usbDebugStrings lbl_8031A620
+#define usbDebugStrings usbErrPrefixStr
 
 /* Offsets of the format strings inside the USB debug string pool. */
 enum {
