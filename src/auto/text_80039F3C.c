@@ -142,12 +142,6 @@ void __DVDStoreErrorCode(int errorId, void (*completionCallback)(int, int)) {
     }
 }
 
-extern int NANDPrivateCreateAsync(const char *, int, void *, void *, void *);
-extern char lbl_80302368[];
-extern void cbForNandCreateFile(int);
-extern int NANDPrivateCreateAsync(const char *, int, void *, void *, void *);
-extern char lbl_80302368[];
-extern void cbForNandCreateFile(int);
 /* NAND async step after creating the error-report directory: create /shared2/test/dvderror.dat
  * or report failure via the registered callback. */
 void fn_8003A10C(int result) {
