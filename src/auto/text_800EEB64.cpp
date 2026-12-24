@@ -109,7 +109,7 @@ extern u8 lbl_80412A6C[];
 #pragma pop
 
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFb(void*, bool);
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 
 #pragma push
 #pragma small_data off
@@ -2938,31 +2938,22 @@ extern "C" s32 AXRmtGetSamples(s32, void*, s32);
 extern "C" void AXRmtAdvancePtr(s32);
 extern "C" void* fn_800EE5E8(void*, void*);
 #pragma push
-#pragma scheduling on
-#pragma use_lmw_stmw off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_800EEBA8(void* arg0, u64 unused1, u64 unused2) {
-    s16 dead_count_0 = 0;
-    s16 dead_count_1 = 0;
-    s16 dead_count_2 = 0;
-    s16 dead_count_3 = 0;
-    extern u8 lbl_803238F8[];
-    const char* message = (const char*)lbl_803238F8;
     u8 sampleBuffer[0x48];
-    u8* state;
+    s32 i;
     u8* end;
     u8* channel;
-    s32 i;
+    u8* state;
 
     if ((s8)lbl_8055DE40 == 0) {
         state = lbl_804127A8;
         state[0] = 0;
         channel = state + 0x38;
         end = state + 0x2B8;
-        do { initRemoteSpeaker(channel); channel += 0xA0;            dead_count_0++;
-            dead_count_1++;
-            dead_count_2++;
-            dead_count_3++;
- } while (channel < end);
+        do { initRemoteSpeaker(channel); channel += 0xA0; } while (channel < end);
         *(s32*)(state + 0x64) = 0;
         *(s32*)(state + 0x104) = 1;
         *(s32*)(state + 0x1A4) = 2;
@@ -2971,19 +2962,19 @@ extern "C" void fn_800EEBA8(void* arg0, u64 unused1, u64 unused2) {
     }
     state = lbl_804127A8;
     if (state + 8 != (u8*)arg0)
-        Panic__Q26nw4hbm2dbFPCciPCce(message, 0x8D, message + 0x6C);
+        Panic__Q26nw4hbm2dbFPCciPCce("snd_RemoteSpeakerManager.cpp", 0x8D, "NW4HBM:Failed assertion &manager.mRemoteSpeakerAlarm == alarm");
     if (AXRmtGetSamplesLeft() >= 0x28) {
         channel = state + 0x38;
         i = 0;
         do {
             if (state[0x39] != 0) {
                 if (AXRmtGetSamples(i, sampleBuffer, 0x28) != 0x28)
-                    Warning__Q26nw4hbm2dbFPCciPCce(message, 0x9D, message + 0xAC);
+                    Warning__Q26nw4hbm2dbFPCciPCce("snd_RemoteSpeakerManager.cpp", 0x9D, "wrong remote sample size");
                 fn_800EE5E8(channel, sampleBuffer);
             }
             ++i;
-            channel += 0xA0;
             state += 0xA0;
+            channel += 0xA0;
         } while (i < 4);
         AXRmtAdvancePtr(0x28);
     }
@@ -3200,7 +3191,7 @@ extern "C" int Start__Q46nw4hbm3snd6detail9SeqPlayerFv(void* player) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sLinkListFileName, 0x233, (const char*)sPointerNullMsg);
     char* slot = iterator;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(lbl_80412A6C, (void**)&slot, (char*)player + 0x100);
-    *((unsigned char*)player + 0x14) = *((unsigned char*)Instance__15EmissionManagerFv() + 0x6C32);
+    *((unsigned char*)player + 0x14) = *((unsigned char*)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv() + 0x6C32);
     *((unsigned char*)player + 0x17) = 1;
     return 1;
 }
@@ -3269,7 +3260,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...)
 extern "C" void OSRestoreInterrupts(u32);
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFb(void*, bool);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void*, void*, void*);
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void Pause__Q46nw4hbm3snd6detail9SeqPlayerFb(void* self, bool pause) {
     /* Pause or unpause the sequence player: store the pause flag and pause all 16 track slots. */
     u32 level;
@@ -3704,7 +3695,7 @@ extern "C" void fn_800F0360(void *self) {
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0x399, file + 0x314);
     if (*(u8 *)((u8 *)player + 0x15) != 0 && *(u8 *)((u8 *)player + 0x17) != 0) {
         if (*(u8 *)((u8 *)player + 0x18) == 0 && *(u8 *)((u8 *)player + 0x19) == 0 &&
-            (*(u8 *)((u8 *)player + 0x14) != 0 || *((u8 *)Instance__15EmissionManagerFv() + 0x6C32) == 0)) {
+            (*(u8 *)((u8 *)player + 0x14) != 0 || *((u8 *)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv() + 0x6C32) == 0)) {
             register s32 ticks = 0;
             while (*(u16 *)((u8 *)player + 0x88) >= 0x1A0) {
                 ticks++;

@@ -250,7 +250,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
   extern "C" s32 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv(void);
   extern "C" void *GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void);
   extern "C" void shutdownRemoteSpeakerManager(void *);
-  extern "C" void *Instance__15EmissionManagerFv(void);
+  extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
     extern "C" void fn_800E2F84(void *);
     #pragma push
     #pragma small_data off

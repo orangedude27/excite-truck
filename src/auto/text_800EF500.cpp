@@ -109,7 +109,7 @@ extern u8 lbl_80412A6C[];
 #pragma pop
 
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFb(void*, bool);
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 
 #pragma push
 #pragma small_data off
@@ -3200,7 +3200,7 @@ extern "C" int Start__Q46nw4hbm3snd6detail9SeqPlayerFv(void* player) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sLinkListFileName, 0x233, (const char*)sPointerNullMsg);
     char* slot = iterator;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(sSeqPlayerList, (void**)&slot, (char*)player + 0x100);
-    *((unsigned char*)player + 0x14) = *((unsigned char*)Instance__15EmissionManagerFv() + 0x6C32);
+    *((unsigned char*)player + 0x14) = *((unsigned char*)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv() + 0x6C32);
     *((unsigned char*)player + 0x17) = 1;
     return 1;
 }
@@ -3269,7 +3269,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...)
 extern "C" void OSRestoreInterrupts(u32);
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFb(void*, bool);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void*, void*, void*);
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void Pause__Q46nw4hbm3snd6detail9SeqPlayerFb(void* self, bool pause) {
     /* Pause or unpause the sequence player: store the pause flag and pause all 16 track slots. */
     u32 level;
@@ -3687,7 +3687,9 @@ extern "C" s16* GetVariablePtr__Q46nw4hbm3snd6detail9SeqPlayerFi(void* this_, s3
 }
 
 #pragma push
-#pragma opt_peephole off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void fn_800F0360(void *self) {
     struct Manager {
         virtual void unused0();
@@ -3695,18 +3697,16 @@ extern "C" void fn_800F0360(void *self) {
         virtual void RemoveTrack(void *);
     };
     register void *player = self;
-    char *file = (char *)lbl_80323B28;
     register s32 i;
     if (*(u8 *)((u8 *)player + 0x15) == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x398, file + 0x2F0);
+        Panic__Q26nw4hbm2dbFPCciPCce("snd_SeqPlayer.cpp", 0x398, "msg_398_placeholder");
     if (*(u8 *)((u8 *)player + 0x17) == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(file, 0x399, file + 0x314);
+        Panic__Q26nw4hbm2dbFPCciPCce("snd_SeqPlayer.cpp", 0x399, "msg_399_placeholder");
     if (*(u8 *)((u8 *)player + 0x15) != 0 && *(u8 *)((u8 *)player + 0x17) != 0) {
         if (*(u8 *)((u8 *)player + 0x18) == 0 && *(u8 *)((u8 *)player + 0x19) == 0 &&
-            (*(u8 *)((u8 *)player + 0x14) != 0 || *((u8 *)Instance__15EmissionManagerFv() + 0x6C32) == 0)) {
-            register s32 ticks = 0;
-            while (*(u16 *)((u8 *)player + 0x88) >= 0x1A0) {
-                ticks++;
+            (*(u8 *)((u8 *)player + 0x14) != 0 || *((u8 *)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv() + 0x6C32) == 0)) {
+            register s32 ticks;
+            for (ticks = 0; *(u16 *)((u8 *)player + 0x88) >= 0x1A0; ticks++) {
                 *(u16 *)((u8 *)player + 0x88) -= 0x1A0;
             }
             f32 tickDelta = *(u16 *)((u8 *)player + 0x92);
@@ -3737,7 +3737,7 @@ extern "C" void fn_800F0360(void *self) {
                         valid = 0;
                         if (state >= 0 && state < 16) valid = 1;
                         if (valid == 0)
-                            Panic__Q26nw4hbm2dbFPCciPCce(file, 0x2FD, file + 0x14, state, 0, 16);
+                            Panic__Q26nw4hbm2dbFPCciPCce("snd_SeqPlayer.cpp", 0x2FD, "msg_2fd_placeholder", state, 0, 16);
                         seq = state > 15 ? (void *)temp : *(void **)(entry + 0x9C);
                         if (seq != 0) {
                             Close__Q46nw4hbm3snd6detail8SeqTrackFv(seq);
@@ -3764,6 +3764,7 @@ extern "C" void fn_800F0360(void *self) {
         } while (i < 16);
     }
 }
+#pragma pop
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv(void) {
 #define seqPlayerList lbl_80412A6C   /* nw4hbm::ut::LinkList of SeqPlayers */
 #define linkListH lbl_80324024        /* "LinkList.h" */

@@ -255,7 +255,7 @@ check:
 extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *);
 extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
-extern "C" void *Instance__15EmissionManagerFv(void);
+extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void stopEmission(void *);
 extern "C" void resumeEmission(void *);
 extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
@@ -271,7 +271,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void
     struct { unsigned int irq; } irqHolder;
     unsigned int &level = irqHolder.irq;
     level = OSDisableInterrupts();
-    stopEmission(Instance__15EmissionManagerFv());
+    stopEmission(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
     void *channel = *(void **)((char *)self + 0x30);
     while (channel != 0) {
         if (*(unsigned char *)((char *)channel + 0x3A) != 0) {
@@ -289,7 +289,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void
         }
         channel = *(void **)((char *)channel + 0xE4);
     }
-    resumeEmission(Instance__15EmissionManagerFv());
+    resumeEmission(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
     OSRestoreInterrupts(level);
 }
 /* Pause or unpause all active AxVoices on the WsdTrack's channel list. */

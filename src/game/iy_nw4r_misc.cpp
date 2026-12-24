@@ -7,7 +7,7 @@
  *   GetFrameMaterial__Q36nw4hbm3lyt6WindowCFUl
  *   SinFIdx__Q24nw4r4mathFf / CosFIdx__Q24nw4r4mathFf
  *   __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8
- *   Instance__15EmissionManagerFv
+ *   GetInstance__Q46nw4hbm3snd6detail9AxManagerFv
  *   GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv
  *
  * Review-only; not configured.
@@ -133,7 +133,7 @@ extern "C" void __register_global_object(void* p, void* dtor, void* allocator);
 extern u8 lbl_80407F60[];
 #pragma pop
 
-extern "C" void* Instance__15EmissionManagerFv(void) {
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
     if (lbl_8055DE18 == 0) {
         fn_800E279C(&lbl_80407F6C);
         __register_global_object(&lbl_80407F6C, (void*)&fn_800E2D74,

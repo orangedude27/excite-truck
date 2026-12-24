@@ -5,7 +5,7 @@
  extern "C" char lbl_80327CAC[];
  extern "C" char lbl_8041D4C4[];
  extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void*, void**, void*);
- extern "C" void* Instance__15EmissionManagerFv(void);
+ extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 
 extern "C" float lbl_80561124;
 extern "C" char lbl_80327930[];
@@ -339,7 +339,7 @@ extern "C" int Start__Q46nw4hbm3snd6detail9WsdPlayerFv(void* player) {
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(
         lbl_8041D4C4, (void**)&slot, (char*)player + 0x14);
     *((unsigned char*)player + 0x1C) =
-        *((unsigned char*)Instance__15EmissionManagerFv() + 0x6C32);
+        *((unsigned char*)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv() + 0x6C32);
     *((unsigned char*)player + 0x1F) = 1;
     return 1;
 }
@@ -622,7 +622,7 @@ extern "C" void fn_80101130(void)
   char *node;
   void *callback;
   char *end;
-  char *strings;
+  register char *strings;
   strings = lbl_80327930;
   node = *((char **) (lbl_8041D4C4 + 4));
   end = lbl_8041D4C4 + 4;
@@ -648,7 +648,7 @@ extern "C" void fn_80101130(void)
     {
       goto next;
     }
-    if (((track[0x20] != 0) || (track[0x21] != 0)) || ((track[0x1C] == 0) && (((unsigned char *) Instance__15EmissionManagerFv())[0x6C32] != 0)))
+    if (((track[0x20] != 0) || (track[0x21] != 0)) || ((track[0x1C] == 0) && (((unsigned char *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv())[0x6C32] != 0)))
     {
       goto update;
     }
@@ -701,7 +701,7 @@ extern "C" char lbl_80327C7C[];
 extern "C" char lbl_80327AC4[];
 extern "C" char lbl_80327CAC[];
 extern "C" char lbl_80327C88[];
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void*, void**, void*);
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFb(void*, unsigned char);
 extern "C" char lbl_8041D4C4[];

@@ -264,7 +264,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
   extern "C" s32 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv(void);
   extern "C" void *GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void);
   extern "C" void shutdownRemoteSpeakerManager(void *);
-  extern "C" void *Instance__15EmissionManagerFv(void);
+  extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
     extern "C" void fn_800E2F84(void *);
     #pragma push
     #pragma small_data off
@@ -2573,7 +2573,7 @@ extern "C" const char lbl_80326464[];
         manager = GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv();
         shutdownRemoteSpeakerManager(manager);
 
-        manager = Instance__15EmissionManagerFv();
+        manager = GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
         shutdownEmissionManager(manager);
 
         sSoundSystemInitialized = 0;
@@ -2636,7 +2636,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail11SoundThreadFl(void *threadObj, s32 
         return 1;
     }
     self[0x2394] = 1;
-    if (((u8 *)Instance__15EmissionManagerFv())[0x6c30] == 0) {
+    if (((u8 *)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv())[0x6c30] == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326450, 0x44, lbl_80326464);
     }
     OSInitThreadQueue(self + 0x2318);
@@ -2753,11 +2753,11 @@ already_built:
 /* SoundThread's OSThread entry: init its message queue (+0x2338), register the AX mix callback node (+0x2378), run the message loop, then unregister and return 0. */ extern "C" s32 soundThreadRun(s32 self) {
     /* Sound thread entry: set up message queue and AX callback, run thread loop, then clean up. */
     OSInitMessageQueue((void*)(self + 0x2338), (void*)(self + 0x2358), 8);
-    void* axManager = Instance__15EmissionManagerFv();
+    void* axManager = GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
     RegisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNodePFv_v(
         axManager, (void*)(self + 0x2378), soundThreadAxCallback);
     fn_800FA7E0((void*)self);
-    axManager = Instance__15EmissionManagerFv();
+    axManager = GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
     UnregisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNode(
         axManager, (void*)(self + 0x2378));
     return 0;
@@ -2782,6 +2782,8 @@ extern "C" void detail_StopAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void);
 extern "C" const char lbl_803264AC[];
 extern "C" const char lbl_803264D0[];
 extern "C" void fn_800FA7E0(void *self) {
+char *__repair_addr;
+
     unsigned long message;
     unsigned long state;
     u8 *p = (u8 *)self;
@@ -2791,7 +2793,7 @@ extern "C" void fn_800FA7E0(void *self) {
             void *mutex = p + 0x2320;
             OSLockMutex(mutex);
             unsigned long tick = OSGetTick();
-            Instance__15EmissionManagerFv();
+            GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
             fn_800E3228();
             UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv();
             fn_80101130();
@@ -2812,13 +2814,17 @@ extern "C" void fn_800FA7E0(void *self) {
             UpdateAllChannel__Q46nw4hbm3snd6detail7ChannelFv();
             nextSndRandom();
             state = OSDisableInterrupts();
-            Instance__15EmissionManagerFv();
+            GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
             UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv();
             OSRestoreInterrupts(state);
-            *(u32 *)(p + 0x2390) = OSGetTick() - tick;
+__repair_addr = (char *)(p + 0x2390);
+
+            *(u32 *)(__repair_addr) = OSGetTick() - tick;
             {
-                LinkListIter it = { *(void **)(p + 0x2388) };
-                while (it.node != (void *)(p + 0x2388)) {
+                LinkListIter begin;
+                begin.node = *(void **)(p + 0x2388);
+                LinkListIter it = begin;
+                while ((void *)(p + 0x2388) != it.node) {
                     DummyWorkerLink *node = (DummyWorkerLink *)it.node;
                     it.node = *(void **)it.node;
                     if (node == 0)

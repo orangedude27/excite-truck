@@ -188,7 +188,7 @@ check:
 extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *);
 extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
-extern "C" void *Instance__15EmissionManagerFv(void);
+extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void stopEmission(void *);
 extern "C" void resumeEmission(void *);
 extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);

@@ -696,7 +696,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8(void *self, 
 }
 
 #pragma dont_inline on
-extern "C" void *Instance__15EmissionManagerFv(void) {
+extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
     /* Returns the singleton EmissionManager instance, constructing it once and
      * registering its global destructor. */
     if ((signed char)lbl_8055DE18 == 0) {
@@ -812,17 +812,18 @@ extern "C" void fn_800E2F84(void *self)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
       }
-      void *voice = ((char *) node) - 0x1A8;
+      char *voice = ((char *) node) - 0x1A8;
       if (voice == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220F4, 0x193, lbl_803220D0);
       }
       Stop__Q46nw4hbm3snd6detail7AxVoiceFv(voice);
       Free__Q46nw4hbm3snd6detail7AxVoiceFv(voice);
-      void (*callback)(void *, int, void *) = *((void (**)(void *, int, void *)) (((char *) voice) + 0x10C));
+      void (*callback)(void *, int, void *) = *((void (**)(void *, int, void *)) (voice + 0x10C));
       if (callback != 0)
       {
-        callback(voice, 2, *((void **) (((char *) voice) + 0x110)));
+        callback(voice, 2, *((void **) (voice + 0x110)));
+        base = (char *) self;
       }
     }
 
@@ -1837,7 +1838,7 @@ extern "C" int UpdateAxVolume__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
                 char *row;
                 char *col;
                 int i, j;
-                if (PAUSE != 0 || MUTE != 0 || *(unsigned char *)((char *)Instance__15EmissionManagerFv() + 0x6C33) != 0) {
+                if (PAUSE != 0 || MUTE != 0 || *(unsigned char *)((char *)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv() + 0x6C33) != 0) {
                     row = (char *)voice_;
                     for (j = 0; j < CHANNEL_COUNT; row += 0x10, j++) {
                         col = row;
@@ -1994,7 +1995,7 @@ extern "C" int Acquire__Q46nw4hbm3snd6detail7AxVoiceFiiiPFPQ46nw4hbm3snd6detail7
     if (result == 0)
     {
       remaining = total - made;
-      manager = (char *) Instance__15EmissionManagerFv();
+      manager = (char *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
       node = *((char **) (manager + 0x18));
       sentinel = manager + 0x18;
       while (node != sentinel)
@@ -2131,7 +2132,7 @@ extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *voice) {
     UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(
         GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(), voice);
     FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(
-        Instance__15EmissionManagerFv(), voice);
+        GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(), voice);
     *((unsigned char *)voice + 0x11C) = zero;
     OSRestoreInterrupts(interruptState);
 }
@@ -2730,7 +2731,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(voi
     }
 }
 
-extern "C" void *Instance__15EmissionManagerFv(void);
+extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void fn_800E3DDC(void *, void *);
 extern "C" void SetPriority__Q46nw4hbm3snd6detail7AxVoiceFi(void *voice, int priority) {
     /* Set this AxVoice's priority (0-255), asserting on out-of-range values, then notify the emission manager. */
@@ -2742,7 +2743,7 @@ extern "C" void SetPriority__Q46nw4hbm3snd6detail7AxVoiceFi(void *voice, int pri
         Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x306, lbl_803223BC, priority, 0, 0xFF);
     }
     *(int *)((char *)voice + 0x124) = priority;
-    fn_800E3DDC(Instance__15EmissionManagerFv(), voice);
+    fn_800E3DDC(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(), voice);
 }
 
 /* Get the DSP's current sample address for this AX voice, or 0 if none. */
@@ -2796,7 +2797,7 @@ extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
         playPos.s = ((unsigned int)posHi << 16) + posLo;
         OSRestoreInterrupts(innerLevel);
     }
-    void *manager = Instance__15EmissionManagerFv();
+    void *manager = GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
     zeroBuffer = (unsigned int)GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(manager);
     format = *(int *)((char *)self + 0x118);
     if (zeroBuffer != 0) zeroBuffer += 0x80000000;
@@ -2935,7 +2936,7 @@ extern "C" void setChannelVoiceAddress(void *voice, int channelIndex, int loopFl
         default: Panic__Q26nw4hbm2dbFPCciPCce(f, 0x561, f + 0x290); break;
         }
     } else {
-        unsigned int zeroBuffer = (unsigned int)GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(Instance__15EmissionManagerFv());
+        unsigned int zeroBuffer = (unsigned int)GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
         int fmt = self->format;
         if (zeroBuffer) zeroBuffer += 0x80000000;
         startPos = 0;
@@ -3178,7 +3179,7 @@ extern "C" void StopAtPoint__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(AxVoice *self, 
        an ADPCM frame carrying two units of header every 14 samples. */
     nw4hbm::ut::AutoInterruptLock lock;
 #pragma dont_inline on
-    void *axManager = Instance__15EmissionManagerFv();
+    void *axManager = GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
     register unsigned int zeroBuffer = (unsigned int)GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(axManager);
     unsigned int format = self->format;
     if (zeroBuffer) zeroBuffer += 0x80000000;
@@ -3437,7 +3438,7 @@ extern float lbl_80560F5C;
     masterVolume = panMax;                    /* 1.0f */
     masterVolume *= *(float *)(base + 0x188);       /* main volume */
     ramping = 0;
-    masterVolume *= getEmissionEngineGain(Instance__15EmissionManagerFv());
+    masterVolume *= getEmissionEngineGain(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
     if (base[0x122] != 0) masterVolume = volumeMin;  /* muted: 0.0f */
     volumeScale = lbl_80560F5C;                     /* 32767.0f */
     columnVolume = base;
@@ -3737,7 +3738,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   f29 = f22;
   f28 = f22;
   f27 = f22;
-  int mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
+  int mode = getEmissionManagerMode((int *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
   switch (mode)
   {
     case 3:
@@ -3763,7 +3764,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   {
     f24 = volumeMin;
   }
-  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
   switch (mode)
   {
     case 3:
@@ -3826,7 +3827,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
       f24b = panMax;
     }
   }
-  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
   switch (mode)
   {
     case 2:
@@ -3863,7 +3864,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   float t24 = CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(spC);
   float t26 = CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(-spC);
   float t25 = CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F7C);
-  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
   switch (mode)
   {
     case 3:
@@ -3916,7 +3917,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
 
   float s25 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(sp8);
   float s26 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F54 - sp8);
-  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
   switch (mode)
   {
     case 0:
@@ -3973,7 +3974,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   }
   float v26 = *((float *) (self + 0x14c));
   float v16 = *((float *) (((char *) arg0) + 0x150));
-  mode = getEmissionManagerMode((int *) Instance__15EmissionManagerFv());
+  mode = getEmissionManagerMode((int *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
   switch (mode)
   {
     case 3:
@@ -5040,7 +5041,7 @@ extern "C" void VoiceCallback__Q46nw4hbm3snd6detail7AxVoiceFPv(void *arg0) {
     UnregisterDisposeCallback__Q46nw4hbm3snd6detail22DisposeCallbackManagerFPQ46nw4hbm3snd6detail19DisposeCallbackBase(
         GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv(), voice);
     FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(
-        Instance__15EmissionManagerFv(), voice);
+        GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(), voice);
     *(unsigned char *)(voice + 0x11F) = zero;
     *(unsigned char *)(voice + 0x11D) = zero;
     *(int *)(voice + 0x104) = zero;

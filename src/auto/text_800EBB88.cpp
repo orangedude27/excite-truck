@@ -109,7 +109,7 @@ extern u8 lbl_80412A6C[];
 #pragma pop
 
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFb(void*, bool);
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 
 #pragma push
 #pragma small_data off
@@ -1684,7 +1684,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...)
 extern "C" void OSRestoreInterrupts(u32);
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFb(void*, bool);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void*, void*, void*);
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 
 void nw4hbm::snd::detail::SeqPlayer::SetVolume(float volume) {
     /* Set the sequence player's volume (offset 0x1C), asserting it is non-negative. */

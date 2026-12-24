@@ -109,7 +109,7 @@ extern u8 lbl_80412A6C[];
 #pragma pop
 
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFb(void*, bool);
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 
 #pragma push
 #pragma small_data off
@@ -3258,7 +3258,7 @@ extern "C" int Start__Q46nw4hbm3snd6detail9SeqPlayerFv(void* player) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sLinkListFileName, 0x233, (const char*)sPointerNullMsg);
     char* slot = iterator;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(lbl_80412A6C, (void**)&slot, (char*)player + 0x100);
-    *((unsigned char*)player + 0x14) = *((unsigned char*)Instance__15EmissionManagerFv() + 0x6C32);
+    *((unsigned char*)player + 0x14) = *((unsigned char*)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv() + 0x6C32);
     *((unsigned char*)player + 0x17) = 1;
     return 1;
 }
@@ -3327,7 +3327,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...)
 extern "C" void OSRestoreInterrupts(u32);
 extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFb(void*, bool);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void*, void*, void*);
-extern "C" void* Instance__15EmissionManagerFv(void);
+extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void Pause__Q46nw4hbm3snd6detail9SeqPlayerFb(void* self, bool pause) {
     /* Pause or unpause the sequence player: store the pause flag and pause all 16 track slots. */
     u32 level;
@@ -3762,7 +3762,7 @@ extern "C" void fn_800F0360(void *self) {
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0x399, file + 0x314);
     if (*(u8 *)((u8 *)player + 0x15) != 0 && *(u8 *)((u8 *)player + 0x17) != 0) {
         if (*(u8 *)((u8 *)player + 0x18) == 0 && *(u8 *)((u8 *)player + 0x19) == 0 &&
-            (*(u8 *)((u8 *)player + 0x14) != 0 || *((u8 *)Instance__15EmissionManagerFv() + 0x6C32) == 0)) {
+            (*(u8 *)((u8 *)player + 0x14) != 0 || *((u8 *)GetInstance__Q46nw4hbm3snd6detail9AxManagerFv() + 0x6C32) == 0)) {
             register s32 ticks = 0;
             while (*(u16 *)((u8 *)player + 0x88) >= 0x1A0) {
                 ticks++;

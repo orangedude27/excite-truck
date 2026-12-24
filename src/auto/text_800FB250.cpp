@@ -264,7 +264,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
   extern "C" s32 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv(void);
   extern "C" void *GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void);
   extern "C" void shutdownRemoteSpeakerManager(void *);
-  extern "C" void *Instance__15EmissionManagerFv(void);
+  extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
     extern "C" void fn_800E2F84(void *);
     #pragma push
     #pragma small_data off
@@ -2919,14 +2919,18 @@ extern "C" void * __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void *arg0) {
     ((Init8)fn_8002F53C)(p + 0xac, (void *)constructStrmLoadCommand, (void *)deleteStrmElementIfDeleting, 0x1c, 0x20, vtable, head0, tail);
     vp[0x438 / 4] = zero;
     u32 offset, i;
-    for (i = 0, offset = 0; i < 0x20; ++i, offset += 0x1c) {
+    i = 0;
+    offset = 0;
+    do {
         u8 *node = p + 0xac + offset;
         *(void **)(node + 4) = arg0;
         if (node == 0)
             Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326C7C, 0x233, lbl_80326C58);
         it = p + 0x98;
         Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(p + 0x94, (void **)&it, node + 0x14);
-    }
+        ++i;
+        offset += 0x1c;
+    } while (i < 0x20);
     return arg0;
 }
 #pragma pop
