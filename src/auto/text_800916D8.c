@@ -875,7 +875,7 @@ extern u8 btmEscoConnRspNoResourcesStr[];
 extern void btaDmRmtNameNotifyCback(u8 *, u8 *, u8 *);
 extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
-extern u16 lbl_802EE990[];
+extern u16 btaServiceIdUuidLkupTbl[];
 void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char btmSecApplicationRegisteredStr[];
 extern char btmRoleChangeReqDeclinedStr[];
@@ -2446,7 +2446,7 @@ void bta_dm_search_start(void *p_msg);
 
 /* bta_service_id_to_uuid_lkup_tbl (SDK bta_dm_int.c): the service class UUID to
  * look for in the SDP database, one per (1-based) service index. */
-#define bta_service_id_to_uuid_lkup_tbl         lbl_802EE990
+#define bta_service_id_to_uuid_lkup_tbl         btaServiceIdUuidLkupTbl
 
 /* bta_dm_sdp_callback (SDK bta_dm_act.c): what the SDP search calls when it
  * ends; it posts BTA_DM_SDP_RESULT_EVT with the SDP status. */
@@ -2541,7 +2541,7 @@ extern void *GKI_getbuf(u16);
 
 extern u16 lbl_80560D10;
 extern u16 lbl_80560D12;
-extern u16 lbl_802EE990[];
+extern u16 btaServiceIdUuidLkupTbl[];
 extern void postSdpResultToDmTask(s16);
 
 extern u8 lbl_80316834[];
