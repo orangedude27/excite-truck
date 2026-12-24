@@ -1160,7 +1160,7 @@ extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 btmSecReadTrustedMask(void *);
 extern char sBtaHhCoOpenText[];
 extern char sdpRcvdL2capCfgIndUnknownCidStr[];
-extern char lbl_8031A2EC[];
+extern char sdpRcvdCfgIndSentCfgCfmStr[];
 extern char lbl_803157DC[];
 extern char lbl_803BF240[2000];
 extern char lbl_803BFA20[0x5000];
@@ -27025,7 +27025,7 @@ stored:
     ((u8 *)config)[2] = 0;
     *(u16 *)config = 0;
     L2CA_ConfigRsp(cid, config);
-    if (btcb[0x4630] >= 4) bteLogMsg1(0xA0003, lbl_8031A2EC, cid);
+    if (btcb[0x4630] >= 4) bteLogMsg1(0xA0003, sdpRcvdCfgIndSentCfgCfmStr, cid);
     ((u8 *)lcb)[1] |= 2;
     if (((u8 *)lcb)[1] & 4) {
         ((u8 *)lcb)[0] = 3;
