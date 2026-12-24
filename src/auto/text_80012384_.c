@@ -73,9 +73,8 @@ void ResetProgressMessageBlock(void) {
 extern char sProgressMessagePending;
 #pragma push
 #pragma processor 750
-/* Start a progress message: copy its text into the ProgressMessage record, reset its
- * accumulated progress, stamp the start time and mark it pending (sProgressMessagePending = 1). */
-/* Start a progress message: copy the text into the global ProgressMessage record, reset its accumulated progress, stamp the start time and mark it active and pending. */ void PostProgressMessage(const char *text, float target) {
+/* Start a progress message: copy the text into the global ProgressMessage record, reset its accumulated progress, stamp the start time and mark it active and pending. */
+void PostProgressMessage(const char *text, float target) {
     register char *message = sProgressMessage;
     register int active = 1;
     register int zeroByte = 0;
