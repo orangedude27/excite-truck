@@ -840,7 +840,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
 
 #pragma scheduling on
 /* Returns the EmissionManager's engine gain: the product of three time-based fades, each interpolating from a start to an end factor over a frame count. */
-/* Returns the EmissionManager's engine gain: the product of three fade envelopes (start/end factor + end/current frame), each interpolating start + cur*(end-start)/endTime once cur < endTime, else its end factor. */ extern "C" f32 getEmissionEngineGain(const void *emissionManager) {
+/* Returns the EmissionManager's engine gain: the product of three fade envelopes (start/end factor + end/current frame), each interpolating start + cur*(end-start)/endTime once cur < endTime, else its end factor. */ extern "C" f32 GetOutputVolume__Q46nw4hbm3snd6detail9AxManagerCFv(const void *emissionManager) {
     int b = *(int *)((const char *)emissionManager + 0x6C4C);
     int a = *(int *)((const char *)emissionManager + 0x6C50);
     float x;
@@ -3420,7 +3420,7 @@ extern float lbl_80560F5C;
 /* Update the volumes of every AX voice of this AxVoice (nw4hbm::snd::detail::AxVoice);
    the 0x10 bit of the update flags at self[0x123] asks for it.  The volume a column
    wants is the main volume (self+0x188) times the EmissionManager's engine factor
-   (getEmissionEngineGain) times the column's own volume (self+0x94 + column*0x1C), forced to
+   (GetOutputVolume__Q46nw4hbm3snd6detail9AxManagerCFv) times the column's own volume (self+0x94 + column*0x1C), forced to
    0.0 while self[0x122] mutes it, and scaled to the 16-bit AX range by 32767.  Each
    voice is handed its start volume and the delta that ramps it to the target in 96
    mix frames; the ramp starts from the column's previous volume (self+0x18C[]) once
@@ -3438,7 +3438,7 @@ extern float lbl_80560F5C;
     masterVolume = panMax;                    /* 1.0f */
     masterVolume *= *(float *)(base + 0x188);       /* main volume */
     ramping = 0;
-    masterVolume *= getEmissionEngineGain(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
+    masterVolume *= GetOutputVolume__Q46nw4hbm3snd6detail9AxManagerCFv(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
     if (base[0x122] != 0) masterVolume = volumeMin;  /* muted: 0.0f */
     volumeScale = lbl_80560F5C;                     /* 32767.0f */
     columnVolume = base;
