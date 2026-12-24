@@ -23,7 +23,6 @@ extern char sProgressMessagePending;
 extern char *strncpy(char *, const char *, size_t);
 extern void *memset(void *, int, size_t);
 extern int KERNEL_GetTimeMs(void);
-      void updateProgressMessage(const char *, float);
 extern float lbl_80560348;
 extern int screenWidthPx;
 extern int screenHeightPx;
