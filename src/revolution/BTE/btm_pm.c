@@ -37,8 +37,6 @@
 #include "hcidefs.h"
 #include "hcimsgs.h"
 
-#define BTM_PM_STORED_MASK		0x80
-
 #define BTM_PM_NUM_SET_MODES	3
 
 enum
