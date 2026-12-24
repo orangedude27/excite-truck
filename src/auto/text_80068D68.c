@@ -1159,7 +1159,7 @@ extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 btmSecReadTrustedMask(void *);
 extern char sBtaHhCoOpenText[];
-extern char lbl_8031A2C0[];
+extern char sdpRcvdL2capCfgIndUnknownCidStr[];
 extern char lbl_8031A2EC[];
 extern char lbl_803157DC[];
 extern char lbl_803BF240[2000];
@@ -1368,7 +1368,10 @@ u8 fn_80068F94(void) {
         interrupts = OSDisableInterrupts();
         if (offset < 0) goto high_record;
         if (offset >= 0xA) goto high_record;
-        scan_base = (u8 *)((u32)record + (u32)i + 0x64);
+        {
+            u8 *p = (u8 *)((u32)record + (u32)i);
+            scan_base = p + 0x64;
+        }
         goto selected_record;
     high_record:
         scan_base = (u8 *)((u32)record + ((u32)(offset - 0xA) * 0x60u) + 0x424);
@@ -1473,22 +1476,22 @@ s32 wudHandlePairingDone(void) {
     u8 *record;
     u8 *offset;
     u8 *base = wudCB;
-    s32 i;
+    
     s32 interruptState;
     tBTM_PM_PWR_MD mode;
     s32 callback;
 
     if (base[0x667] != 0) {
-        i = 0;
+        callback = 0;
         offset = (u8 *)0;
-        while (i < 0x10) {
+        while (callback < 0x10) {
             interruptState = OSDisableInterrupts();
-            if (i < 0) goto high_record;
-            if (i >= 0xA) goto high_record;
+            if (callback < 0) goto high_record;
+            if (callback >= 0xA) goto high_record;
             record = (u8 *)((u32)wudCB + (u32)offset + 0x64);
             goto selected_record;
         high_record:
-            record = (u8 *)((u32)base + ((u32)(i - 0xA) * 0x60u) + 0x424);
+            record = (u8 *)((u32)base + ((u32)(callback - 0xA) * 0x60u) + 0x424);
         selected_record:
             OSRestoreInterrupts(interruptState);
             if (record[0x59] == 8) {
@@ -1500,7 +1503,7 @@ s32 wudHandlePairingDone(void) {
                 BTM_SetPowerMode(wudCB[0x68A], record + 0x40, &mode);
                 return 0xE;
             }
-            i++;
+            callback++;
             offset += 0x60;
         }
     }
@@ -27064,7 +27067,7 @@ void sdp_config_ind(u16 cid, void *config) {
     tCONN_CB *lcb = l2cu_find_lcb_by_handle_80099E54(cid);
     u16 mtu;
     if (lcb == NULL) {
-        if (btcb[0x4630] >= 2) bteLogMsg1(0xA0001, lbl_8031A2C0, cid);
+        if (btcb[0x4630] >= 2) bteLogMsg1(0xA0001, sdpRcvdL2capCfgIndUnknownCidStr, cid);
         return;
     }
     if (((u8 *)config)[2] == 0) {

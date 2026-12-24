@@ -1159,7 +1159,7 @@ extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 btmSecReadTrustedMask(void *);
 extern char sBtaHhCoOpenText[];
-extern char lbl_8031A2C0[];
+extern char sdpRcvdL2capCfgIndUnknownCidStr[];
 extern char lbl_8031A2EC[];
 extern char lbl_803157DC[];
 extern char lbl_803BF240[2000];
@@ -27003,7 +27003,7 @@ void sdp_config_ind(u16 cid, void *config) {
     tCONN_CB *lcb = l2cu_find_lcb_by_handle_80099E54(cid);
     u16 mtu;
     if (lcb == NULL) {
-        if (btcb[0x4630] >= 2) bteLogMsg1(0xA0001, lbl_8031A2C0, cid);
+        if (btcb[0x4630] >= 2) bteLogMsg1(0xA0001, sdpRcvdL2capCfgIndUnknownCidStr, cid);
         return;
     }
     if (((u8 *)config)[2] == 0) {
