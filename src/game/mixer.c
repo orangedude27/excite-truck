@@ -59,7 +59,7 @@ extern char lbl_8033BEF8[];
 #define MIXER_DEVICE_COUNT lbl_80489238[MIXER_DEVICE_MAX]
 #define MIXER_SELECTED_DEVICE lbl_80489238[7]
 extern char lbl_8033BF08[];
-extern char lbl_8055B4E0;
+extern char sQualityConfigKey;
 extern void LoadFloatOption(int, void *, float *);
 extern void setFloatOption(int, void *, float);
 extern void LoadIntOptionValue(int, void *, void *);
@@ -91,7 +91,7 @@ extern void SetSoundQuality(int);
 void ReloadMixerSettings(void) {
     /* Reload the saved [SOUND] "effects_volume" and "quality" options and apply them. */
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
-#define CONFIG_KEY_QUALITY lbl_8055B4E0
+#define CONFIG_KEY_QUALITY sQualityConfigKey
 #define OPTIONS_SECTION_SOUND 4
     LoadFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, &baseEffectsVolume);
     SetEffectsVolume(baseEffectsVolume);
@@ -142,7 +142,7 @@ void ReloadMixerSettings(void) {
 #define NULL_MIXER_VTABLE sNullMixerVtable         /* the null backend's vtable */
 #define CONFIG_KEY_MIXER sMixerConfigKey          /* "mixer": the selected device */
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8 /* "effects_volume" */
-#define CONFIG_KEY_QUALITY lbl_8055B4E0          /* "quality": the sound quality */
+#define CONFIG_KEY_QUALITY sQualityConfigKey          /* "quality": the sound quality */
 #define DEFAULT_EFFECTS_VOLUME maxMixerVolume    /* 1.0f */
 #define MIXER_CALLBACK_NAME sMixerName       /* "Mixer": the reload hook's name */
 #define gMixerReloadSlot lbl_8055B4DC          /* that hook's slot, freed on shutdown */
