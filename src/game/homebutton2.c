@@ -233,7 +233,6 @@ extern void spuSpeakerApplyConfiguredVolumes(void);
 extern void RjoyUpdateMotorEnabled(void);
 extern s32 RjoyGetKpadStatus(s32);
 extern void ConfigCacheWpadSettings(void);
-extern s32 gWpadInfo[];
 /* Process a pending Home-button menu request. Before the menu can open, silence
  * every Wiimote's rumble and back up the UI buffer; then snapshot the four
  * controllers' KPAD status, report the result, and hand the console back to the
