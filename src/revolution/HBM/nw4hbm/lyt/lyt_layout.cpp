@@ -364,16 +364,16 @@ Pane* Layout::BuildPaneObj(s32 kind, const void* dataPtr, const ResBlockSet& res
         }
 
         case res::OBJECT_SIGNATURE_TEXT_BOX: {
-            const res::TextBox* pBlock = static_cast<const res::TextBox*>(dataPtr);
+            const res::TextBox* pResTextBox = static_cast<const res::TextBox*>(dataPtr);
 
-            pPane = CreateObject<TextBox>(pBlock, resBlockSet);
+            pPane = CreateObject<TextBox>(pResTextBox, resBlockSet);
             break;
         }
 
         case res::OBJECT_SIGNATURE_WINDOW: {
-            const res::Window* pBlock = static_cast<const res::Window*>(dataPtr);
+            const res::Window* pResWindow = static_cast<const res::Window*>(dataPtr);
 
-            pPane = CreateObject<Window>(pBlock, resBlockSet);
+            pPane = CreateObject<Window>(pResWindow, resBlockSet);
             break;
         }
 
