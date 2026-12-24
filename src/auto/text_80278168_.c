@@ -16,10 +16,13 @@ static char sBlendArr3[0xC0];
 #pragma push
 #pragma pool_data on
 void constructCameraBlendGlobalArrays(void) {
-    fn_8000D838(lbl_8055F590);
-    fn_8002F53C(sBlendArr0, noopBlendRec0Ctor, 0, 0x50, 4);
-    fn_8002F53C(sBlendArr1, noopBlendRecordCtor, 0, 0x48, 0x30);
-    fn_8002F53C(sBlendArr2, initCameraObject, 0, 0x228, 4);
-    fn_8002F53C(sBlendArr3, noopMatrixElementInit, 0, 0x30, 4);
+    /* Global-constructor (.ctors) entry: register a static-destructor record, then build the
+     * camera-blend (x4), camera-object (x4) and matrix-element (x4) record arrays via the
+     * array-initializer helper. */
+    registerStaticDtorRecord(lbl_8055F590);
+    constructArrayElements(sBlendArr0, noopBlendRec0Ctor, 0, 0x50, 4);
+    constructArrayElements(sBlendArr1, noopBlendRecordCtor, 0, 0x48, 0x30);
+    constructArrayElements(sBlendArr2, initCameraObject, 0, 0x228, 4);
+    constructArrayElements(sBlendArr3, noopMatrixElementInit, 0, 0x30, 4);
 }
 #pragma pop
