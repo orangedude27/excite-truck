@@ -369,7 +369,6 @@ void SetEffectsVolume(float volume) {
     return gSoundQuality;
 }
 
-extern void Abend_Log(const char *, ...);
 extern const char sMixerSetSoundModeNoopMsg[];
 #define MIXER_SET_SOUND_MODE_NOOP_MSG sMixerSetSoundModeNoopMsg /* "mixer: MixerSetSoundMode is a NOOP" */
 #pragma scheduling invalid_target
