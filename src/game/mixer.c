@@ -472,14 +472,16 @@ extern int fn_80128668(void);
 extern float baseEffectsVolume;
 extern void LoadIntOptionValue(int, void *, void *);
 #pragma scheduling on
+/* Return the text of the "Sound:NoSound" message: resolve the lazy record when its
+   generation is stale, then hand back its cached value. */
 int getNoSoundMessageText(void) {
-    struct Config { int pad; int value; unsigned int version; };
-    extern struct Config gNoSoundMessageRecord;
+    struct MessageRecord { int pad; int value; unsigned int version; };
+    extern struct MessageRecord gNoSoundMessageRecord;
     extern unsigned int cacheGeneration;
-    extern void resolveLocalizedMessage(struct Config *);
-    struct Config *c = &gNoSoundMessageRecord;
-    if (c->version != cacheGeneration)
-        resolveLocalizedMessage(c);
+    extern void resolveLocalizedMessage(struct MessageRecord *);
+    struct MessageRecord *record = &gNoSoundMessageRecord;
+    if (record->version != cacheGeneration)
+        resolveLocalizedMessage(record);
     return gNoSoundMessageRecord.value;
 }
 /* Trivial mixer helper: returns the supplied value advanced by 4. */
