@@ -55,11 +55,8 @@ void reservedNoOp1(void) {
     return;
 }
 
-extern s32 getActivePhysicsMode(void);
-extern s32 getRealCarRecordCount(void);
-extern u8 lbl_8034EE84[];
 #pragma scheduling invalid_target
-/* Reset the session mode flags in lbl_8034EE84 from the current game mode. */
+/* Reset the session mode flags in sSessionModeFlags from the current game mode. */
 void resetSessionModeFlags(void) {
     s32 mode = getActivePhysicsMode();
     s32 *w = (s32 *)lbl_8034EE84;
