@@ -436,7 +436,8 @@ void setSoundGroupVolume(float *handleVolume, float volume) {
 extern int fn_80128668(void);
 #pragma push
 #pragma inline_depth(0)
-/* Overall mixer gain for voices: scales the full-volume maxMixerVolume by every active mixer volume handle; VoiceMixerDevice_Update stores the result as gMasterVolume. */ float computeOverallMixerGain(void) {
+/* Overall mixer gain for voices: scales the full-volume maxMixerVolume by every active mixer volume handle; VoiceMixerDevice_Update stores the result as gMasterVolume. */
+float computeOverallMixerGain(void) {
     return scaleByVolumeHandles(maxMixerVolume);
 }
 #pragma pop
