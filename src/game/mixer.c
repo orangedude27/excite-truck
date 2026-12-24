@@ -335,7 +335,7 @@ extern "C" void RegisterMixerDevice(void *devicePtr, int mode) {
 
 #pragma cplusplus reset
 /* Return the effective master volume (relative to the configured effects volume), recomputed by UpdateMasterVolume from the active mixer volume handles. */
-/* Returns the effective master volume (relative to the configured effects volume), recomputed by UpdateMasterVolume from the active mixer volume handles. */ float getEffectiveMasterVolume(void) {
+float getEffectiveMasterVolume(void) {
     return effectiveMasterVolume;
 }
 
