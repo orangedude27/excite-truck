@@ -407,10 +407,10 @@ extern void destroyNodeList(void *, int);
 // takes it back out; an entry lives until its reference count reaches zero.
 #define CACHE_ENTRY_MAX 8
 typedef struct CacheTable {
-    CacheEntry entry[CACHE_ENTRY_MAX];
+    LineInfoCacheEntry entry[CACHE_ENTRY_MAX];
     int count; // at 0x240
 } CacheTable;
-#define CACHE_ENTRY_SIZE sizeof(CacheEntry)
+#define CACHE_ENTRY_SIZE sizeof(LineInfoCacheEntry)
 #define CACHE_COUNT (*(int *)(lineInfoCache + 0x240))
 
 // The game's compiler copies an entry's 64-byte name (bytes 4..0x43 of the
