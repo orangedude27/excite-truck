@@ -72,16 +72,6 @@ extern void selectHeapRing(void);
 extern void initHomeButton(void *);
 extern void *memset(void *, int, unsigned int);
 #pragma scheduling on
-  extern char gHomeBtn2Resources[];
-  extern char gHomeBtn2Strings[];
-extern void boundedSprintf(void *, s32, void *, s32);
-extern s32 FileLookup(void *);
-extern void Abend_Panic(void *, void *);
-extern s32 getFileSize(s32);
-extern void setHeapPendingSize(s32);
-extern s32 operatorNewArray(s32, void *);
-extern void readFileOrPanic(s32, s32, s32);
-extern void closeFileHandle(s32 *);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 /* Return the localized homeBtn_*.arc filename for the console language, resetting out-of-range values to Japanese. */
