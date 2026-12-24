@@ -956,7 +956,7 @@ extern u16 lbl_802EE990[];
 void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char btmSecApplicationRegisteredStr[];
 extern char btmRoleChangeReqDeclinedStr[];
-extern char lbl_8031669C[];
+extern char btmScoConnReqNoOneWantsStr[];
 extern char lbl_80317720[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
 extern u8 btmEscoConnRspNoResourcesStr[];
@@ -11617,7 +11617,7 @@ void btm_sco_conn_req(BD_ADDR bda, DEV_CLASS dev_class, tBTM_SCO_TYPE link_type)
         }
     }
     if (btmControlBlock[0x27C0] >= 2)
-        bteLogMsg0(0xD0001, lbl_8031669C);
+        bteLogMsg0(0xD0001, btmScoConnReqNoOneWantsStr);
     btm_esco_conn_rsp(3, 0x0D, p_bda, NULL);
 }
 
@@ -29947,7 +29947,7 @@ extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
 extern u8 btaHhDebugStrings[];
 extern char lbl_80319EC0[];
-extern char lbl_8031669C[];
+extern char btmScoConnReqNoOneWantsStr[];
 /* Build an HCI Write Inquiry Mode command (opcode 0x0C45) with the given mode and send it. */
 void btsndHcicWriteInquiryMode(void *cmdBuf, u8 mode) {
     *(u16 *)((u8 *)cmdBuf + 2) = 4;

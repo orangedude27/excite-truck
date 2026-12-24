@@ -955,7 +955,7 @@ extern u16 lbl_802EE990[];
 void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char btmSecApplicationRegisteredStr[];
 extern char btmRoleChangeReqDeclinedStr[];
-extern char lbl_8031669C[];
+extern char btmScoConnReqNoOneWantsStr[];
 extern char lbl_80317720[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
 extern u8 btmEscoConnRspNoResourcesStr[];
@@ -4770,7 +4770,7 @@ extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
 extern u8 btaHhDebugStrings[];
 extern char lbl_80319EC0[];
-extern char lbl_8031669C[];
+extern char btmScoConnReqNoOneWantsStr[];
 extern void btsndHcicWriteInquiryMode(void *cmdBuf, u8 mode);
 
 
