@@ -16,7 +16,7 @@ void *memset(void *, int, unsigned int);
 extern char lbl_8034C918[];
 __declspec(section ".sdata") extern char sGlyphLookupChar[];
 __declspec(section ".sdata") extern char sRomTextureName[];
-extern int gDebugFontTextBlock, lbl_8055FE7C, gDebugFontTexture;
+extern int gDebugFontTextBlock, sGlyphSheet, gDebugFontTexture;
 /* lbl_8034C918: the debug font's name string followed by its log messages. */
 typedef struct {
     char name[0xC];
@@ -49,10 +49,10 @@ void initDebugFont(void) {
         return;
     }
     b = 0;
-    *(volatile int *)&lbl_8055FE7C = 0;
+    *(volatile int *)&sGlyphSheet = 0;
     c = 0;
     d = 0;
-    OSGetFontTexture(sGlyphLookupChar, &lbl_8055FE7C, (int *)&c, (int *)&d, (int *)&b);
+    OSGetFontTexture(sGlyphLookupChar, &sGlyphSheet, (int *)&c, (int *)&d, (int *)&b);
     {
         unsigned char config[0x34];
         unsigned char cfg2[0x20];
@@ -64,7 +64,7 @@ void initDebugFont(void) {
         *(int *)(config + 0x28) = 0x200;
         memset(cfg2, 0, 0x20);
         *(int *)cfg2 = 0;
-        *(int *)(cfg2 + 4) = lbl_8055FE7C;
+        *(int *)(cfg2 + 4) = sGlyphSheet;
         *(void **)(config+0x2c) = cfg2;
         gDebugFontTexture = drCreateTexture(config, sRomTextureName);
     }
