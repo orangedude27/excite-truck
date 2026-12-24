@@ -13,7 +13,8 @@
  * pair 1 guarded at the 0xD0000000 alias, pairs 2-7 disabled. */
 
 static BOOL OnShutdown(BOOL final, u32 event);
-static OSShutdownFunctionInfo AlarmShutdownFuncInfo = {OnShutdown, 127};
+static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
+#define AlarmShutdownFuncInfo ShutdownFunctionInfo
 
 u32 OSGetPhysicalMem1Size(void) {
     /* Return the console's physical MEM1 size from the hardware config register. */
