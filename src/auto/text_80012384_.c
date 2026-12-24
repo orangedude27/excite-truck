@@ -106,8 +106,8 @@ void advanceProgressMessage(void) {
     ((void(*)(const char *, float))updateProgressMessage)(sProgressUpdateText, sProgressHundred);
 }
 
-/* Clear the active progress message and replace its text. */
-/* Copy a new message into the ProgressMessage text buffer at offset 1, NUL-terminate it, and clear the flag byte at offset 0. */ void dropProgressMessage(const char *message) {
+/* Copy a new message into the ProgressMessage text buffer at offset 1, NUL-terminate it, and clear the flag byte at offset 0. */
+void dropProgressMessage(const char *message) {
     register char *dst = sProgressMessage + 1;
     strncpy(dst, message, 0x7f);
     sProgressMessage[0x80] = 0;
