@@ -1130,7 +1130,7 @@ extern void initTimerListQueue(void *);
 extern void btaPostTaskMsg(void *);
   extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char rfcLcidTraceStrs[];
-extern char lbl_803164F4[];
+extern char btmInqComplCallbackLogStr[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
@@ -10814,7 +10814,7 @@ void btm_process_inq_complete(UINT8 status, UINT8 unused) {
             *(u16 *)(cleanup_base + 0x16E0) = zero;
             *(u16 *)(cleanup_base + 0x16E2) = zero;
             if (btmControlBlock[0x27C0] >= 5)
-                bteLogMsg2(0xD0004, lbl_803164F4,
+                bteLogMsg2(0xD0004, btmInqComplCallbackLogStr,
                             base[0x183E], base[0x183F]);
             if (callback != NULL)
                 callback(base + 0x183E);

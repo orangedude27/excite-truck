@@ -1080,7 +1080,7 @@ extern void initTimerListQueue(void *);
 extern void btaPostTaskMsg(void *);
   extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char rfcLcidTraceStrs[];
-extern char lbl_803164F4[];
+extern char btmInqComplCallbackLogStr[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
