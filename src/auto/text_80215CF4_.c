@@ -19,7 +19,7 @@ extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, 
 #pragma push
 #pragma peephole on
 #pragma pool_data on
-#pragma scheduling 603
+#pragma scheduling 604
 extern "C" void fn_80215CF4(void) {
     struct S0 {
         unsigned int f0;
@@ -40,10 +40,10 @@ extern "C" void fn_80215CF4(void) {
         char pad14[0x54 - 0x14];
         void init(void *v) {
             f0 = 0;
-            f4 = -1;
             f8 = 0;
-            f10 = 0;
+            f4 = -1;
             fc = v;
+            f10 = 0;
         }
     };
     struct S1E0 {
