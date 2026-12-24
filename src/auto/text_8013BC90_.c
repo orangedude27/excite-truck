@@ -1,8 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-typedef struct { double a, b, c, d, e, f, g, h; } Key64;
-typedef struct CacheEntry { void *obj; unsigned char name[0x40]; int ref; } CacheEntry;
+/* The 64-byte name a LineInfo cache entry is filed under (lookupLineInfo's key). */
+typedef struct { double a, b, c, d, e, f, g, h; } LineInfoKey;
+/* One slot of the lineInfoCache table: the resource, its name, its reference count. */
+typedef struct LineInfoCacheEntry { void *obj; unsigned char name[0x40]; int ref; } LineInfoCacheEntry;
+/* Temporary aliases while the scattered uses below are renamed. */
+#define Key64 LineInfoKey
+#define CacheEntry LineInfoCacheEntry
+#define CacheSrc LineInfoValueFile
 extern int strcmp(const char *, const char *);
 extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
