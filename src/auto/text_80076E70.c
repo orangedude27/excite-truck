@@ -685,7 +685,7 @@ extern u8 hiddDisconnectStr[];
 extern char hidControlRegistrationFailedStr[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
-extern char lbl_80316E08[];
+extern char btmSecConnectReqFromNotPairedStr[];
 extern u32 euartEnabled;
 extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];

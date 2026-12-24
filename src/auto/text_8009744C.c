@@ -721,7 +721,7 @@ extern u8 hiddDisconnectStr[];
 extern char hidControlRegistrationFailedStr[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
-extern char lbl_80316E08[];
+extern char btmSecConnectReqFromNotPairedStr[];
 extern u32 euartEnabled;
 extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
@@ -13502,7 +13502,7 @@ void btm_sec_conn_req(u8 *bd_addr, u8 *dev_class) {
     if (btmControlBlock[0x197A] != 0 &&
         ((dev = (u8 *)btm_find_dev(bd_addr)) == 0 || (dev[0x76] & 0x10) == 0)) {
         if (btmControlBlock[0x27C0] >= 4)
-            bteLogMsg0(0xD0003, lbl_80316E08);
+            bteLogMsg0(0xD0003, btmSecConnectReqFromNotPairedStr);
         buf = GKI_getpoolbuf(2);
         if (buf != 0) ((void (*)(void *, u8 *, u8))btsnd_hcic_reject_conn)(buf, bd_addr, 0xF);
         return;
