@@ -378,8 +378,8 @@ void SetEffectsVolume(float volume) {
 }
 
 extern void Abend_Log(const char *, ...);
-extern const char lbl_8033C024[];
-#define MIXER_SET_SOUND_MODE_NOOP_MSG lbl_8033C024 /* "mixer: MixerSetSoundMode is a NOOP" */
+extern const char sMixerSetSoundModeNoopMsg[];
+#define MIXER_SET_SOUND_MODE_NOOP_MSG sMixerSetSoundModeNoopMsg /* "mixer: MixerSetSoundMode is a NOOP" */
 #pragma scheduling invalid_target
 /* Null mixer's sound-mode setter: does nothing but log that the requested sound mode is ignored. */
 void NullMixerSetSoundMode(void) {
