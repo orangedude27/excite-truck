@@ -6,7 +6,6 @@
 #include "revolution/hbm/nw4hbm/snd/AxManager.h"
 #include "revolution/hbm/nw4hbm/ut.h"
 
-#include <string.h>
 #include <limits.h>
 
 #include "revolution/dvd.h"
