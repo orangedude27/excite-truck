@@ -141,13 +141,6 @@ extern char emptyNameString;
     return 0;
 }
 
-extern char lbl_80340394[];
-extern char lbl_803403CC[];
-extern char lbl_80340408[];
-int countBackgroundQuads(void);
-void releaseBackgroundQuad(void *);
-void Abend_Log(void *);
-
 void *operatorNew(int, const char *);
 void fn_80128668(void *);
 int getCurrentUIContext(void);
