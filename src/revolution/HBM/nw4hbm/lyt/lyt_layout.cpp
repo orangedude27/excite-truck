@@ -81,6 +81,8 @@ Layout::Layout() :
     mLayoutSize(0.0f, 0.0f),
     mOriginType(0) {}
 
+// Free the group container, the root pane tree (unless the caller owns it) and every
+// animation transform; all of them were allocated through the layout's allocator.
 Layout::~Layout() {
     if (mpGroupContainer) {
         mpGroupContainer->~GroupContainer();
