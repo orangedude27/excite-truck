@@ -19,9 +19,9 @@ extern void *memset(void *, int, unsigned int);
 extern float baseEffectsVolume;
 extern float effectiveMasterVolume;
 extern float scaleByVolumeHandles(float);
-extern char lbl_80489258[];
+extern char gMixerVolumeHandles[];
 
-/* Mixer volume-handle table (bss lbl_80489258): up to 8 named volume handles.
+/* Mixer volume-handle table (bss gMixerVolumeHandles): up to 8 named volume handles.
  * A sound subsystem opens one with allocMixerVolumeHandle(name) to scale the master
  * volume, sets its value with setSoundGroupVolume and gives it back with
  * releaseMixerVolumeHandle; scaleByVolumeHandles multiplies the handles that have a name (an empty
@@ -32,8 +32,8 @@ struct MixerVolumeHandle {
     /* 0x0 */ float volume;
     /* 0x4 */ const char *name;
 };
-#define MIXER_VOLUME_HANDLES ((struct MixerVolumeHandle *)lbl_80489258)
-#define MIXER_VOLUME_HANDLE_COUNT (*(int *)(lbl_80489258 + 0x40))
+#define MIXER_VOLUME_HANDLES ((struct MixerVolumeHandle *)gMixerVolumeHandles)
+#define MIXER_VOLUME_HANDLE_COUNT (*(int *)(gMixerVolumeHandles + 0x40))
 #define MIXER_VOLUME_HANDLE_MAX 8
 
 extern float maxMixerVolume;
