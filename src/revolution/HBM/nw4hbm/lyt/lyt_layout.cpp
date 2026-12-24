@@ -247,6 +247,8 @@ AnimTransform* Layout::CreateAnimTransform(const void* anmResBuf, ResourceAccess
             case 'pai1':
                 NW4HBMAssert_Line(ret == 0, 321);
 
+                // Only the animation kinds this class can drive are accepted: 'RLAN'
+                // (the legacy pane/material animation set) plus the individual info types.
                 switch (detail::GetSignatureInt(pFileHead->signature)) {
                     case 'RLAN':
                     case res::AnimationInfo::ANIM_INFO_PANE_PAIN_SRT:
