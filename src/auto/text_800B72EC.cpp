@@ -5847,6 +5847,7 @@ extern "C" void fn_800BD710(void *arg0, s16 arg1, s16 arg2, void *arg3, void *ar
     s16 tv = *(s16 *)((u8 *)obj + arg2 * 2 + 0xA6E);
     *out1 = fn_800C0E7C_fxmul(v, tv);
 }
+#pragma pop
 
 extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
 extern "C" s16 fn_800BDE18(s32, s32, s32, s32 *);
