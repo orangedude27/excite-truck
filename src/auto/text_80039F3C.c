@@ -243,8 +243,6 @@ void __DVDShowFatalMessage(void) {
 #undef kFallbackLanguage
 }
 #pragma opt_propagation reset
-extern void __DVDShowFatalMessage(void);
-extern void (*lbl_8055D8D0)(int, int);
 int DVDSetAutoFatalMessaging(int enable) {
     /* Enable or disable the automatic DVD fatal-error message handler, returning whether
      * it was previously enabled. The callback swap is protected by disabled interrupts. */
