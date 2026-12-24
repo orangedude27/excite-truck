@@ -359,7 +359,8 @@ void HomeMenu_request(void) {
     }
 }
 
-/* Return HomeMenu_active, the flag raised by HomeMenu_processRequest while the Wii Home menu is open; callers use it to suppress gameplay and input handling. */ char HomeMenu_isActive(void) {
+/* Return HomeMenu_active, the flag raised by HomeMenu_processRequest while the Wii Home menu is open; callers use it to suppress gameplay and input handling. */
+char HomeMenu_isActive(void) {
     return HomeMenu_active;
 }
 
