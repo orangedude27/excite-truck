@@ -279,8 +279,8 @@ AnimTransform* Layout::CreateAnimTransform(const void* anmResBuf, ResourceAccess
     return ret;
 }
 
+// Bind pAnimTrans to the root pane's subtree when this layout has one.
 void Layout::BindAnimation(AnimTransform* pAnimTrans) {
-    // Bind pAnimTrans to the root pane's subtree when this layout has one.
     if (mpRootPane) {
         mpRootPane->BindAnimation(pAnimTrans, true);
     }
