@@ -99,28 +99,8 @@ typedef struct {
     } u;
 } MX_FRAME;
 extern s32 gUusbDeviceFd;
-extern void wudInitSub(void);
-extern void l2cu_release_ccb(void *);
-extern void l2cu_send_peer_connect_req(void *);
-extern void *iosAllocAligned(s32, u32, u32);
-extern s32 iosFree(s32, void *);
 static void USB_LOG(const char *, ...);
 static void USB_ERR(const char *, ...);
-extern void bta_hh_add_device_to_list(void *, s8, s16, void *, s32, s32);
-extern char btmPairingDoneStr[];
-extern char l2capNoBufEchoReqStr[];
-extern char gkiErrStrBufSizeZero[];
-extern u32 gkiControlBlock[];
-extern u8 *pBtaHhCfg;
-extern void gkiExceptionHandler();
-extern char btmSecEncryptChangeLogStr[];
-extern char btmRoleSwitchEventStr[];
-extern char btmReadLinkQualityLogStr[];
-extern s32 btsnd_hcic_auth_request_800858B0(u16);
-extern void btm_sec_collision_timeout(void);
-extern void rfc_send_rpn();
-extern void rfc_send_msc();
-extern u8 HID_HostCloseDev(u8);
 static tBTM_STATUS btm_set_inq_event_filter(UINT8, UINT8 *);
 
 typedef struct {
