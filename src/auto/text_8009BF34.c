@@ -677,7 +677,7 @@ extern char l2capNoBufSetIdleTimeoutStr[];
 extern void fn_80089E40(void *, u8, void *);
 extern u8 btaHhDebugStrings[];
 extern char l2caDisconnectReqLogStr[];
-extern char lbl_80318040[];
+extern char l2capNoBufDiscReqStr[];
 extern char lbl_8031806C[];
 extern char lbl_80318090[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
@@ -18740,7 +18740,7 @@ BOOLEAN L2CA_DisconnectReq(UINT16 cid) {
     p_ccb = l2cu_find_ccb_by_cid(0, cid);
     if (p_ccb == 0) {
         if (l2cbControlBlock[0] >= 2) {
-            bteLogMsg1(0x80001, lbl_80318040, cid);
+            bteLogMsg1(0x80001, l2capNoBufDiscReqStr, cid);
         }
         return 0;
     }
@@ -18875,7 +18875,7 @@ extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char l2caDisconnectReqLogStr[];
-extern char lbl_80318040[];
+extern char l2capNoBufDiscReqStr[];
 extern char lbl_8031806C[];
 extern char lbl_80318090[];
 u8 setL2capTraceLevel(u8 level) {

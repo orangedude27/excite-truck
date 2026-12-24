@@ -3314,7 +3314,7 @@ extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char l2caDisconnectReqLogStr[];
-extern char lbl_80318040[];
+extern char l2capNoBufDiscReqStr[];
 extern char lbl_8031806C[];
 extern char lbl_80318090[];
 

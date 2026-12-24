@@ -676,7 +676,7 @@ extern char l2capNoBufSetIdleTimeoutStr[];
 extern void fn_80089E40(void *, u8, void *);
 extern u8 btaHhDebugStrings[];
 extern char l2caDisconnectReqLogStr[];
-extern char lbl_80318040[];
+extern char l2capNoBufDiscReqStr[];
 extern char lbl_8031806C[];
 extern char lbl_80318090[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
@@ -3410,7 +3410,7 @@ extern void bteLogMsg1(u32, void *, u16);
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char l2caDisconnectReqLogStr[];
-extern char lbl_80318040[];
+extern char l2capNoBufDiscReqStr[];
 extern char lbl_8031806C[];
 extern char lbl_80318090[];
 /* Set the L2CAP trace level in l2cb, or read it unchanged for the 0xFF query value. */
