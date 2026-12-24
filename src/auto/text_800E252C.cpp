@@ -444,7 +444,7 @@ static inline float UpdRamp(UpdRampFields *s) {
 extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, unsigned int);
 extern "C" void *fn_80128668(void *);
 extern "C" void *__register_global_object(void *, void *, void *);
-extern "C" void *fn_800E279C(void *);
+extern "C" void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *);
 extern "C" unsigned char lbl_8055DE18;
 struct EmissionManagerAlloc { char pad0[0xC]; void *next; char pad1[0x6C2C-0x10]; void *callback; };
 #pragma push
@@ -576,7 +576,7 @@ extern "C" void initLinkList(void *);
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-void *fn_800E279C(void *arg0)
+void *__ct__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
 {
   u8 *p = (u8 *) arg0;
   *((volatile int *) (p + 0xC)) = 0;
@@ -700,7 +700,7 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
     /* Returns the singleton EmissionManager instance, constructing it once and
      * registering its global destructor. */
     if ((signed char)lbl_8055DE18 == 0) {
-        fn_800E279C(&lbl_80407F6C);
+        __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
         __register_global_object(&lbl_80407F6C, (void *)fn_800E2D74, &lbl_80407F60);
         lbl_8055DE18 = 1;
     }
@@ -1558,7 +1558,7 @@ extern "C" void fn_800E41EC(void)
 {
   if (((signed char) lbl_8055DE18) == 0)
   {
-    fn_800E279C(&lbl_80407F6C);
+    __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
     __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
     lbl_8055DE18 = 1;
   }
@@ -1577,7 +1577,7 @@ extern "C" void fn_800E41EC(void)
 loop_cond:
     if (((signed char) lbl_8055DE18) == 0)
     {
-      fn_800E279C(&lbl_80407F6C);
+      __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
       __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
       lbl_8055DE18 = 1;
     }
@@ -1585,7 +1585,7 @@ loop_cond:
   while (((void *) (base + 0xC)) != node);
   if (((signed char) lbl_8055DE18) == 0)
   {
-    fn_800E279C(base);
+    __ct__Q46nw4hbm3snd6detail9AxManagerFv(base);
     __register_global_object(base, (void *) fn_800E2D74, &lbl_80407F60);
     lbl_8055DE18 = 1;
   }
@@ -1593,7 +1593,7 @@ loop_cond:
   {
     if (((signed char) lbl_8055DE18) == 0)
     {
-      fn_800E279C(&lbl_80407F6C);
+      __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
       __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
       lbl_8055DE18 = 1;
     }

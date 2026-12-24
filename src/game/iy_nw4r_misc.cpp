@@ -124,7 +124,7 @@ extern u8 lbl_80407F6C[]; // singleton storage
 #pragma pop
 extern s8 lbl_8055DE18;   // initialized flag
 
-extern "C" void fn_800E279C(void* p);   // ctor
+extern "C" void __ct__Q46nw4hbm3snd6detail9AxManagerFv(void* p);   // ctor
 extern "C" void fn_800E2D74(void* p);   // dtor
 extern "C" void __register_global_object(void* p, void* dtor, void* allocator);
 
@@ -135,7 +135,7 @@ extern u8 lbl_80407F60[];
 
 extern "C" void* GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
     if (lbl_8055DE18 == 0) {
-        fn_800E279C(&lbl_80407F6C);
+        __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
         __register_global_object(&lbl_80407F6C, (void*)&fn_800E2D74,
                                  (void*)&lbl_80407F60);
         lbl_8055DE18 = 1;
