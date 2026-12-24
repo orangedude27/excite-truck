@@ -111,10 +111,10 @@ extern char s_valExtension, s_jumpEntryName;
 extern "C" void loadJumpCamCircles(void) {
 /* Load the JumpCam trigger circles listed in the "jump_file" value file for the current contest slot. */
 #pragma pool_data on
-    static char sJumpFile[] = "jump_file";
-    static char sErrOpen[] = "JumpCam: Could not open jump file %s!";
-    static char sLoaded[] = "JumpCam: Loaded %d jumps from file %s";
-    static char sNoFile[] = "JumpCam: no jumps file";
+    static const char sJumpFile[] = "jump_file";
+    static const char sErrOpen[] = "JumpCam: Could not open jump file %s!";
+    static const char sLoaded[] = "JumpCam: Loaded %d jumps from file %s";
+    static const char sNoFile[] = "JumpCam: no jumps file";
     class FileName {
     public:
         virtual void v00();
