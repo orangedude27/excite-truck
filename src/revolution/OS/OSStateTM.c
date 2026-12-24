@@ -147,7 +147,7 @@ exit:
 void __OSShutdownToSBY(void) {
 #define in_args ((u32*)StmImInBuf)
 
-    VI_HW_REGS[VI_DCR] = 0;  // display off
+    VI_HW_REGS[VI_DCR] = 0;  /* display off */
 
     // clang-format off
 #line 276
