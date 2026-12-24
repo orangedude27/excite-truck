@@ -13,7 +13,6 @@ extern f32 kMarkSize;   /* 10.0f */
 extern f32 kMarkScaleX; /* 300.0f */
 extern f32 kMarkScaleY; /* 200.0f */
 extern u32 gOverlayManager[];
-extern f32 constFloatZero;
 extern u8 sFrameTimeStats[];
 extern u8 *sRaceState;
 extern void *getSceneState(void);
