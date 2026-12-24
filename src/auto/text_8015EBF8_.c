@@ -1121,7 +1121,7 @@ s32 arrayElementCount(void *header) {
 }
 #pragma dont_inline reset
 
-extern float fn_80160588(void *, void *, void *);
+extern float dotDirectionWithOffset(void *, void *, void *);
 extern float vec2CrossZ(void *, void *, void *);
 extern float sSpectrumBinScale, lbl_805617D4, lbl_805617DC, lbl_805617E8, lbl_80561800, lbl_80561828;
 #pragma push
@@ -1142,7 +1142,7 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
   int last;
   int i;
 
-  dist = fn_80160588(arg2_, desc4, (char *) arg2_ + 0x10) - *(float *) (src + 0xC);
+  dist = dotDirectionWithOffset(arg2_, desc4, (char *) arg2_ + 0x10) - *(float *) (src + 0xC);
   if (dist > lbl_805617D4 && dist < arg4_)
   {
     float lo;
@@ -1205,7 +1205,7 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
   }
 }
 
-float fn_80160588(void * __restrict dir, void * __restrict projected, void * __restrict current) {
+float dotDirectionWithOffset(void * __restrict dir, void * __restrict projected, void * __restrict current) {
     volatile float d[2];
     float dotY;
     float dotX;
