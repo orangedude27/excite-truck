@@ -49,8 +49,8 @@ enum SoundQuality {
 };
 #define gSoundQuality lbl_8055EDA8
 extern int lbl_80489238[4];
-extern char lbl_8033BEF8[];
-/* Messages in the lbl_8033BEF8 string block used by the mixer device registry. */
+extern char sEffectsVolumeConfigKey[];
+/* Messages in the sEffectsVolumeConfigKey string block used by the mixer device registry. */
 #define MIXER_BOGUS_NAME_OFF 0x60 /* "Dream 9407," */
 #define MIXER_BOGUS_MSG_OFF 0x70  /* "tossing bogus mixer: %s" */
 #define MIXER_FULL_MSG_OFF 0x88   /* "too many sound devices: %s" */
@@ -90,7 +90,7 @@ extern void SetSoundQuality(int);
 
 void ReloadMixerSettings(void) {
     /* Reload the saved [SOUND] "effects_volume" and "quality" options and apply them. */
-#define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
+#define CONFIG_KEY_EFFECTS_VOLUME sEffectsVolumeConfigKey
 #define CONFIG_KEY_QUALITY sQualityConfigKey
 #define OPTIONS_SECTION_SOUND 4
     LoadFloatOption(OPTIONS_SECTION_SOUND, CONFIG_KEY_EFFECTS_VOLUME, &baseEffectsVolume);
@@ -108,7 +108,7 @@ void ReloadMixerSettings(void) {
  * with the global "effects_volume".  Event 0 resets effects volume to the default,
  * event 3 loads the player's value into effects, events 1/2 copy effects back to the player. */
 /* Identity-event callback: keeps the player's "player_sfx_vol" setting in sync with the global "effects_volume" (0 resets, 3 loads player value, 1/2 copy effects back). */ void identEventCallback(int playerSlot, int event) {
-#define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
+#define CONFIG_KEY_EFFECTS_VOLUME sEffectsVolumeConfigKey
 #define CONFIG_KEY_PLAYER_SFX_VOL lbl_8033BF08
 #define OPTIONS_SECTION_SOUND     4
     float volume = 1.0f;
@@ -141,7 +141,7 @@ void ReloadMixerSettings(void) {
 #define NULL_MIXER_NAME sNullMixerName           /* "Null Mixer": operator-new tag */
 #define NULL_MIXER_VTABLE sNullMixerVtable         /* the null backend's vtable */
 #define CONFIG_KEY_MIXER sMixerConfigKey          /* "mixer": the selected device */
-#define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8 /* "effects_volume" */
+#define CONFIG_KEY_EFFECTS_VOLUME sEffectsVolumeConfigKey /* "effects_volume" */
 #define CONFIG_KEY_QUALITY sQualityConfigKey          /* "quality": the sound quality */
 #define DEFAULT_EFFECTS_VOLUME maxMixerVolume    /* 1.0f */
 #define MIXER_CALLBACK_NAME sMixerName       /* "Mixer": the reload hook's name */
@@ -309,7 +309,7 @@ extern "C" void RegisterMixerDevice(void *devicePtr, int mode) {
         virtual void end();                    /* 0x24 shut the backend down */
     };
     MixerDevice *device = (MixerDevice *)devicePtr;
-    const char *messages = lbl_8033BEF8; /* string pool; the registry messages sit past the config keys */
+    const char *messages = sEffectsVolumeConfigKey; /* string pool; the registry messages sit past the config keys */
     int registerDevice;
     unsigned int count;
 
@@ -350,7 +350,7 @@ extern "C" void RegisterMixerDevice(void *devicePtr, int mode) {
 #pragma cplusplus on
 #define gEffectsVolume baseEffectsVolume
 #define MIN_EFFECTS_VOLUME minMixerVolume
-#define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8
+#define CONFIG_KEY_EFFECTS_VOLUME sEffectsVolumeConfigKey
 void SetEffectsVolume(float volume) {
     /* Clamp the effects volume to [0,1], publish it to config under "effects_volume", then recompute the effective master volume. */
     float clamped = 1.0f < volume ? 1.0f : volume;
