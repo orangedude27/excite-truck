@@ -15,7 +15,7 @@ int Abend_Log(const char *, ...);
 void *memset(void *, int, unsigned int);
 extern char lbl_8034C918[];
 __declspec(section ".sdata") extern char sGlyphLookupChar[];
-__declspec(section ".sdata") extern char lbl_8055D138[];
+__declspec(section ".sdata") extern char sRomTextureName[];
 extern int gDebugFontTextBlock, lbl_8055FE7C, gDebugFontTexture;
 /* lbl_8034C918: the debug font's name string followed by its log messages. */
 typedef struct {
@@ -66,7 +66,7 @@ void initDebugFont(void) {
         *(int *)cfg2 = 0;
         *(int *)(cfg2 + 4) = lbl_8055FE7C;
         *(void **)(config+0x2c) = cfg2;
-        gDebugFontTexture = drCreateTexture(config, lbl_8055D138);
+        gDebugFontTexture = drCreateTexture(config, sRomTextureName);
     }
 }
 #pragma pop
