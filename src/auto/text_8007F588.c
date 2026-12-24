@@ -943,7 +943,7 @@ typedef struct {
 } AXFX_REVERBHI_EXP_FREE_VIEW;
 
 extern u8 btmControlBlock[];
-extern u8 lbl_80316320[];
+extern u8 btmSetDiscoverabilityLogStr[];
 extern char btmWarningSetEventFilterFailedStr[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];

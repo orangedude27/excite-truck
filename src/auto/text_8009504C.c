@@ -944,7 +944,7 @@ typedef struct {
 } AXFX_REVERBHI_EXP_FREE_VIEW;
 
 extern u8 btmControlBlock[];
-extern u8 lbl_80316320[];
+extern u8 btmSetDiscoverabilityLogStr[];
 extern char btmWarningSetEventFilterFailedStr[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
 __declspec(section ".sdata") extern u8 lbl_80560D34[];
@@ -9987,7 +9987,7 @@ tBTM_STATUS BTM_SetDiscoverability(UINT16 inq_mode, UINT16 window, UINT16 interv
     if (inqWindow == 0) inqWindow = 0x12;
     if (inqInterval == 0) inqInterval = 0x800;
     if (*(u8 *)(btmControlBlock + 0x27C0) >= 3)
-        ((void (*)(u32, void *, s32, s32, s32))bteLogMsg3)(0xD0002, lbl_80316320, discoverMode, inqWindow, inqInterval);
+        ((void (*)(u32, void *, s32, s32, s32))bteLogMsg3)(0xD0002, btmSetDiscoverabilityLogStr, discoverMode, inqWindow, inqInterval);
     if (discoverMode != 0) {
         if ((u32)inqWindow < 0x12U || (u32)inqWindow > 0x1000U ||
             (u32)inqInterval < 0x12U || (u32)inqInterval > 0x1000U ||
