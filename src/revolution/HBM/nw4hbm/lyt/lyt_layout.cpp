@@ -343,6 +343,8 @@ void Layout::SetTagProcessor(ut::TagProcessorBase<wchar_t>* pTagProcessor) {
     SetTagProcessorImpl(mpRootPane, pTagProcessor);
 }
 
+// Create the Pane subclass a pane data block asks for; an unknown object signature is a
+// fatal error (the resource does not belong to this build of the library).
 Pane* Layout::BuildPaneObj(s32 kind, const void* dataPtr, const ResBlockSet& resBlockSet) {
     Pane* pPane;
 
