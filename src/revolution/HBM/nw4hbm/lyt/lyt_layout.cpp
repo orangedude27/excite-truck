@@ -351,7 +351,6 @@ Pane* Layout::BuildPaneObj(s32 kind, const void* dataPtr, const ResBlockSet& res
         }
 
         case res::OBJECT_SIGNATURE_WINDOW: {
-            // block?
             const res::Window* pBlock = static_cast<const res::Window*>(dataPtr);
 
             pPane = CreateObject<Window>(pBlock, resBlockSet);
