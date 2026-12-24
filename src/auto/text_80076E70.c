@@ -867,21 +867,6 @@ typedef struct AXFX_REVERBHI_EXP_VIEW {
     f32 sendGain;                  /* 0x144 */
 } AXFX_REVERBHI_EXP_VIEW;
 
-extern void AXFXReverbHiExpCallback();
-extern u8 lbl_8031ABD8[];
-extern f32 lbl_80560D58;
-extern f32 lbl_80560D5C;
-extern f32 lbl_80560D60;
-extern f32 lbl_80560D64;
-extern f32 lbl_80560D78;
-extern f64 lbl_80560D80;
-extern f32 lbl_80560D88;
-extern f64 lbl_80560D90;
-extern u8 lbl_8031AC98[];
-extern f32 lbl_80560D50;
-extern f32 lbl_80560D54;
-extern u32 lbl_80560D28;
-
 typedef struct {
     void *earlyLine[3];
     u32 earlyPos[3];
