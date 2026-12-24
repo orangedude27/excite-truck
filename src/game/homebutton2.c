@@ -311,8 +311,7 @@ extern void C_MTXOrtho(void *, float, float, float, float, float, float);
 extern void GXSetProjection(void *, int);
 extern void drawHomeButtonOverlay(void);
 extern void gxInitRenderState(void);
-extern s32 HomeMenu_isWidescreen(void);
-extern float kHomeBtn2Zero, kHomeBtn2One, kHomeMenuOrthoTop, kHomeMenuOrthoBottom;
+extern float kHomeMenuOrthoTop, kHomeMenuOrthoBottom;
 extern float kHomeMenuOrthoLeftWide, kHomeMenuOrthoRightWide, kHomeMenuOrthoNear, kHomeMenuOrthoLeft4x3, kHomeMenuOrthoRight4x3;
 #pragma dont_inline on
 /* Set up GX for the Home menu's 2D overlay while the menu is active: viewport
