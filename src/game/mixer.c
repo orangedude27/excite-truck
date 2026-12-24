@@ -223,7 +223,7 @@ int GetMixerDevice(int index) {
 /* Return the index of the currently selected mixer device. */
 /* Return the index of the currently selected mixer device. */ int GetSelectedMixerDevice(void) { return MIXER_SELECTED_DEVICE; }
 
-extern const char lbl_8033BF28[];
+extern const char sMixerHandleLeakedMsg[];
 extern char sMixerConfigKey;
 extern int gMixerReloadSlotHandle;
 extern void Abend_Panic(const char *, ...);
@@ -231,7 +231,7 @@ extern void setIntOption(int, void *, int);
 extern void releaseCallbackSlot(int, void (*)(void));
 #pragma scheduling default
 #pragma cplusplus on
-extern "C" const char lbl_8033BF28[];
+extern "C" const char sMixerHandleLeakedMsg[];
 extern "C" char sMixerConfigKey;
 extern "C" int gMixerReloadSlotHandle;
 extern "C" void Abend_Panic(const char *, ...);
@@ -255,7 +255,7 @@ extern "C" void shutdownMixer(int closeDevices) {
     while (i < MIXER_VOLUME_HANDLE_COUNT) {
         handleName = handleIt->name;
         if (handleName != 0) {
-            Abend_Panic(lbl_8033BF28, handleName);
+            Abend_Panic(sMixerHandleLeakedMsg, handleName);
         }
         handleIt++;
         i++;
