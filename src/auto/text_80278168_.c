@@ -15,7 +15,7 @@ static char sBlendArr3[0xC0];
 
 #pragma push
 #pragma pool_data on
-void fn_80278168(void) {
+void constructCameraBlendGlobalArrays(void) {
     fn_8000D838(lbl_8055F590);
     fn_8002F53C(sBlendArr0, noopBlendRec0Ctor, 0, 0x50, 4);
     fn_8002F53C(sBlendArr1, noopBlendRecordCtor, 0, 0x48, 0x30);

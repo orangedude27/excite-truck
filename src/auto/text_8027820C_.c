@@ -36,12 +36,12 @@ extern char sPendingMovieName[];
 
 extern char cscriptRecording;
 /* No-op element constructor: fn_8002F53C calls it once per element while
- * fn_80278168 builds the 0x48-byte record array at cameraBlendRecords+0x188; the
+ * constructCameraBlendGlobalArrays builds the 0x48-byte record array at cameraBlendRecords+0x188; the
  * elements need no per-element initialization. */
 /* No-op per-element constructor used while building the camera blend record array. */ void noopBlendRecordCtor(void) {}
 
 /* No-op element constructor for the four 0x50-byte camera-blend records at
- * cameraBlendRecords+0: fn_8002F53C calls it once per element while fn_80278168
+ * cameraBlendRecords+0: fn_8002F53C calls it once per element while constructCameraBlendGlobalArrays
  * builds the camera-blend array; the records need no per-element setup. */
 /* No-op per-element constructor for the four camera-blend records at cameraBlendRecords+0. */ void noopBlendRec0Ctor(void) {}
 
@@ -225,14 +225,16 @@ void fn_8027847C(void *arg0) {
             Abend_Log(base+0x90);
         }
         if (*(unsigned char *)&moviePlayingBack && gFrameCount!=lbl_8055F5C4) {
-            register int start = playStartTick;
             lbl_8055F5C4=gFrameCount;
-            frame=gFrameCount-start;
-            if (frame>=0 && frame<=playEndTick-start && start<=playEndTick && frame%2==0) {
-                Abend_Log(base+0xa8,frame);
-                boundedSprintf(buffer,256,base+0xd0,sPendingMovieName,frame/2);
-                gxSetTileGrid(2,2,1);
-                requestScreenshot(buffer,1);
+            frame=gFrameCount-playStartTick;
+            if (frame>=0) {
+                int diff = playEndTick - playStartTick;
+                if (frame <= diff && playStartTick <= playEndTick && frame % 2 == 0) {
+                    Abend_Log(base+0xa8,frame);
+                    boundedSprintf(buffer,256,base+0xd0,sPendingMovieName,frame/2);
+                    gxSetTileGrid(2,2,1);
+                    requestScreenshot(buffer,1);
+                }
             }
         }
     } else {
