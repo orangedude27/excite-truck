@@ -472,7 +472,7 @@ extern int fn_80128668(void);
 extern float baseEffectsVolume;
 extern void LoadIntOptionValue(int, void *, void *);
 #pragma scheduling on
-int fn_8020921C(void) {
+int getNoSoundMessageText(void) {
     struct Config { int pad; int value; unsigned int version; };
     extern struct Config gNoSoundMessageRecord;
     extern unsigned int cacheGeneration;
