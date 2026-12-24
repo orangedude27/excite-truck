@@ -18,9 +18,6 @@ public:
     virtual int has(const char *);
 };
 #pragma cplusplus reset
-struct CacheVt;
-typedef struct CacheObj { struct CacheVt *vt; } CacheObj;
-struct CacheVt { void *pad[2]; void *(*m2)(CacheObj *, char *); void *pad3; int (*m4)(CacheObj *, char *); };
 extern unsigned char lineInfoCache[];
 extern char *strchr(const char *, int);
 extern char *gameStrrchr(char *, int);
