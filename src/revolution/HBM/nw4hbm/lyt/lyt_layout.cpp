@@ -47,9 +47,6 @@ template <class T, typename Param1, typename Param2> T* CreateObject(Param1 p1, 
         return NULL;
     }
 }
-} // unnamed namespace
-
-namespace {
 
 void SetTagProcessorImpl(Pane* pPane, ut::TagProcessorBase<wchar_t>* pTagProcessor) {
     if (TextBox* pTextBox = ut::DynamicCast<TextBox*>(pPane)) {
