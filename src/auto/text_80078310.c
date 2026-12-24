@@ -1074,7 +1074,7 @@ extern void OSReport(const char *msg, ...);
 
                                            
 
-extern const char lbl_80313BB0[];
+extern const char wudDeviceStatusCallbackStr[];
 extern const char lbl_80313BCC[];
 extern const char lbl_805590A4;
 extern char lbl_8031A620[];

@@ -1161,7 +1161,7 @@ extern void OSReport(const char *msg, ...);
 
                                            
 
-extern const char lbl_80313BB0[];
+extern const char wudDeviceStatusCallbackStr[];
 extern const char lbl_80313BCC[];
 extern const char lbl_805590A4;
 extern char lbl_8031A620[];
@@ -29462,7 +29462,7 @@ void btaHhCoClose(void) {
 
 /* Logs a wireless USB device status callback and reports a fatal USB error. */
 void WUDDeviceStatusCallback(u32 deviceStatus) {
-    debugPrint(lbl_80313BB0);
+    debugPrint(wudDeviceStatusCallbackStr);
     if (deviceStatus == 2) {
         OSReport(lbl_80313BCC);
     }
