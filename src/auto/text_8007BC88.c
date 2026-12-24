@@ -954,7 +954,7 @@ extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
 void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char btmSecApplicationRegisteredStr[];
-extern char lbl_80315D00[];
+extern char btmRoleChangeReqDeclinedStr[];
 extern char lbl_8031669C[];
 extern char lbl_80317720[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
