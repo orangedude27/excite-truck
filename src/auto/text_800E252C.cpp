@@ -710,16 +710,16 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
 /* nw4hbm::snd::detail::AxManager deleting destructor: destroys the embedded
  * memory-sound-archive and voice arrays and the three LinkLists, and frees the
  * object itself when deleteFlag > 0. */
-extern "C" void *deleteEmissionManager(void *manager, int deleteFlag) {
-    if (manager != 0) {
-        __array_delete((char *)manager + 0x6ccc, (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xc, 3);
-        __array_delete((char *)manager + 0x2c, (void *)__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1b0, 0x40);
-        if ((char *)manager + 0x20 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 0x20, 0);
-        if ((char *)manager + 0x14 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 0x14, 0);
-        if ((char *)manager + 8 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 8, 0);
-        if (deleteFlag > 0) freeRingObject3(manager);
+/* AxManager deleting destructor: destroys the embedded sound-archive and 0x40-voice arrays and the three LinkLists, then frees the object itself when shouldDelete > 0. */ extern "C" void *deleteEmissionManager(void *axManager, int shouldDelete) {
+    if (axManager != 0) {
+        __array_delete((char *)axManager + 0x6ccc, (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xc, 3);
+        __array_delete((char *)axManager + 0x2c, (void *)__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1b0, 0x40);
+        if ((char *)axManager + 0x20 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)axManager + 0x20, 0);
+        if ((char *)axManager + 0x14 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)axManager + 0x14, 0);
+        if ((char *)axManager + 8 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)axManager + 8, 0);
+        if (shouldDelete > 0) freeRingObject3(axManager);
     }
-    return manager;
+    return axManager;
 }
 
 #pragma push
