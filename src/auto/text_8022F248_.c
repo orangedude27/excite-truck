@@ -129,8 +129,7 @@ extern char emptyNameString;
 #pragma scheduling on
 
 /* Find and return the overlay-quad list node whose quad's texture name matches
-   the given name (case-insensitive), or NULL if none is found.
-   (Proposed name: FindOverlayQuadByName) */
+   the given name (case-insensitive),     or NULL if none is found. */
 /* Find the overlay-quad list node whose quad texture name matches (case-insensitive), or NULL if none. */ void *findOverlayQuadByName(char *name) {
     void *node = lbl_8055F014;
     while (node != 0) {
