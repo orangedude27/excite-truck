@@ -1415,14 +1415,15 @@ extern "C" void ChangeVoicePriority__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3s
   OSRestoreInterrupts(outerLevel);
 }
 extern "C" void UnlockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *manager) {
-    /* Stop the sound emission manager: clear its active flag inside a critical
-     * section so no emissions are processed while channels are being released. */
-    struct EmissionManager {
+    /* Unlock the deferred voice-priority update: clear mUpdateVoicePrioFlag
+     * inside a critical section so no voice priorities change while channels
+     * are being released. */
+    struct AxManagerFlags {
         unsigned char pad[0x6C31];
-        unsigned char active;
+        unsigned char updateVoicePrioFlag;
     };
     OSDisableInterrupts();
-    ((struct EmissionManager *)manager)->active = 0;
+    ((struct AxManagerFlags *)manager)->updateVoicePrioFlag = 0;
     ((void (*)(void))OSRestoreInterrupts)();
 }
 
