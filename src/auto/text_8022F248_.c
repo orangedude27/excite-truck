@@ -68,7 +68,7 @@ typedef struct QuadVtx {
 } QuadVtx;
 
 #define QUAD_INDEXES sQuadIndexes /* {0, 1, 3, 0, 3, 2}: the quad's two triangles */
-#define FLOAT_ZERO lbl_805635FC   /* 0.0f, this unit's float zero in .sdata2 */
+#define FLOAT_ZERO sQuadBasisZero   /* 0.0f, this unit's float zero in .sdata2 */
 #define RAND_SCALE lbl_80563608   /* 1.0e7f: fixed-point scale of the random
                                     * steps updateOverlayQuadWander adds to a quad */
 #define gBackQuadList gBackQuadListHead /* head of the OverlayQuad list (QuadNode) */
@@ -83,7 +83,7 @@ int countBackgroundQuads(void);
 void releaseBackgroundQuad(void *);
 void Abend_Log(void *);
 extern void *gBackQuadListHead;
-extern float lbl_805635FC;
+extern float sQuadBasisZero;
 extern float sQuadBasisOne;
 void updateOverlayQuadWander();
 float getFrameDeltaTime(void);
@@ -571,7 +571,7 @@ void setRotationFromEuler(void *matrix, const Vec3 *angles) {
 }
 #pragma pop
 /* Resets an overlay quad to identity-like defaults: identity basis matrix, white/opaque color, and zeroed scroll state. */ void initOverlayQuad(void *quad) {
-    float zero = lbl_805635FC;
+    float zero = sQuadBasisZero;
     float one = sQuadBasisOne;
     *(float *)((char *)quad + 4) = zero;
     *(float *)((char *)quad + 0) = one;
