@@ -168,7 +168,7 @@ void GXLoadPosMtxImm(const Mtx mtx, u32 id) {
     WriteMTXPS3x3(&WGPIPE, mtx);
 }
 
-void GXLoadNrmMtxIndx3x3(u16 index, u32 id) {
+/* GX SDK: load normal matrix slot id from a 3x3 matrix already in memory (indexed XF load). */ void GXLoadNrmMtxIndx3x3(u16 index, u32 id) {
     // Normal matrices are 3x3
     GX_FIFO_LOAD_INDX_B(id * 3 + GX_XF_MEM_NRMMTX, 3 * 3 - 1, index);
 }
