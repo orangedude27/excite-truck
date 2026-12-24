@@ -1416,7 +1416,7 @@ extern "C" void ChangeVoicePriority__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3s
   }
   OSRestoreInterrupts(outerLevel);
 }
-extern "C" void stopEmission(void *manager) {
+extern "C" void UnlockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *manager) {
     /* Stop the sound emission manager: clear its active flag inside a critical
      * section so no emissions are processed while channels are being released. */
     struct EmissionManager {

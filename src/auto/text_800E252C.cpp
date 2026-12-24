@@ -1465,7 +1465,7 @@ extern "C" void ChangeVoicePriority__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3s
   }
   OSRestoreInterrupts(outerLevel);
 }
-/* Stop the sound emission manager: clear its active flag inside a critical section. */ extern "C" void stopEmission(void *manager) {
+/* Stop the sound emission manager: clear its active flag inside a critical section. */ extern "C" void UnlockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *manager) {
     /* Stop the sound emission manager: clear its active flag inside a critical
      * section so no emissions are processed while channels are being released. */
     struct EmissionManager {
@@ -1487,7 +1487,7 @@ extern "C" void LockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *
         unsigned char pad1[0x6c31 - 0x1c];
         unsigned char active;                  /* +0x6C31: 1 while emission is running */
     };
-    /* Turn AX emission back on (counterpart of stopEmission) and, with interrupts
+    /* Turn AX emission back on (counterpart of UnlockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv) and, with interrupts
      * off, hand every aux-bus input buffer the voices queued while emission was
      * off to TRKProcessInput, then restore interrupts. */
     struct Manager *mgr = (Manager *)manager;
