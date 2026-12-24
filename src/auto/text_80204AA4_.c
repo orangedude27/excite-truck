@@ -63,8 +63,6 @@ int findSceneTypeIndex(const char *);
 #pragma dont_inline reset
 #pragma pop
 
-/* Name-to-index lookup thunk: forward a difficulty name (e.g. "easy") to
- * findSceneTypeIndex, which matches it against the difficulty table. */
 /* Look up a difficulty name (e.g. "easy"): a thunk that forwards to findSceneTypeIndex, which matches it against the 3-entry type table and panics if none matches. */ int findDifficultyByName(const char *name) {
     return findSceneTypeIndex(name);
 }
