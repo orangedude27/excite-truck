@@ -714,11 +714,11 @@ void SoundMgr_insertSoundIntoClassList(void *arg0, void *arg1)
 {
     typedef struct { int *ptr; int count; } Ent;
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
-    Hdr *h = (Hdr *)arg0;
     int idx = *(int *)((char *)arg1 + 0x44);
     void *obj = arg1;
-    int off = idx * 8;
+    Hdr *h = (Hdr *)arg0;
     Ent *ent = &h->ents[idx];
+    int off = idx * 8;
     int *p = ent->ptr;
     int i;
     memmove(p + 1, p, (h->total - (p - h->base)) * 4);
@@ -728,7 +728,7 @@ void SoundMgr_insertSoundIntoClassList(void *arg0, void *arg1)
     *(void **)ent->ptr = obj;
     ((signed long *)((char *)h + off))[6]++;
     h->total++;
-    ((void (*)(void *))SoundMgr_noopInsertHook)(obj);
+    ((void (*)(void *))SoundMgr_noopInsertHook)(h);
 }
 #pragma pop
 
@@ -810,23 +810,27 @@ extern "C" signed long SoundMgr_isPositionalClass(void* soundMgr, signed long sn
 }
 
 extern char lbl_8033BE80[];
-void fn_80208620(void* arg0, void* arg1) {
+#pragma push
+#pragma opt_common_subs off
+extern "C" void fn_80208620(void* arg0, void* arg1) {
     typedef struct { int *ptr; int count; } Ent;
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
     Hdr *h = (Hdr*)arg0;
     int idx = *(int*)((char*)arg1 + 0x44);
+    int off = idx * 8;
     int *found = 0;
     int i;
     int j;
     for (i = 0; i < h->ents[idx].count; i++) {
         if ((void*)h->ents[idx].ptr[i] == arg1) {
-            found = &h->ents[idx].ptr[i];
+            found = &((Ent*)((char*)&h->ents[0] + off))->ptr[i];
             break;
         }
     }
     if (found != 0) {
+        Ent *e2 = (Ent*)((char*)&h->ents[0] + off);
         h->total -= 1;
-        h->ents[idx].count -= 1;
+        e2->count -= 1;
         memmove(found, found + 1, (h->total - (found - h->base)) * 4);
         for (j = idx + 1; j < 9; j++) {
             h->ents[j].ptr--;
@@ -835,6 +839,7 @@ void fn_80208620(void* arg0, void* arg1) {
         Abend_Panic(lbl_8033BE80, (char*)arg1 + 0x37);
     }
 }
+#pragma pop
 /* The sound device (mixer) this manager plays on lives at +0x90: it is the
  * object fn_80207990 was handed, one of the devices of the mixer list
  * (src/game/mixer.c).  Its vtable is +0x08 destroy, +0x0C getName,
