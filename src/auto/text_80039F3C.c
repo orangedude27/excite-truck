@@ -16,7 +16,7 @@ extern unsigned char lbl_8037B8C0[];
 extern const char lbl_80302848[];
 extern unsigned char sIpcReady;
 extern unsigned char sContextsReady;
-extern char *lbl_8055D8F8;
+extern char *sDevicePathBuf;
 extern const char lbl_80558E20[8];
 extern int IPCCltInit(void);
 extern void *IPCGetBufferLo(void);
@@ -418,8 +418,8 @@ static inline int allocateStructures(const char *msg) {
         return 0;
     }
 
-    lbl_8055D8F8 = (char *)ddrAllocAligned32(32, msg);
-    if (lbl_8055D8F8 == (void *)0) {
+    sDevicePathBuf = (char *)ddrAllocAligned32(32, msg);
+    if (sDevicePathBuf == (void *)0) {
         OSReport(msg + 0xE4);
         return 0;
     }
@@ -481,8 +481,8 @@ int DVDLowInit(void) {
         }
     }
 
-    strncpy(lbl_8055D8F8, lbl_80558E20, 32);
-    result = IOS_Open(lbl_8055D8F8, 0);
+    strncpy(sDevicePathBuf, lbl_80558E20, 32);
+    result = IOS_Open(sDevicePathBuf, 0);
     lbl_80558E18 = result;
 
     if (result >= 0) {
