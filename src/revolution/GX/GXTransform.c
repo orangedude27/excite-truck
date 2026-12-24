@@ -173,7 +173,7 @@ void GXLoadPosMtxImm(const Mtx mtx, u32 id) {
     GX_FIFO_LOAD_INDX_B(id * 3 + GX_XF_MEM_NRMMTX, 3 * 3 - 1, index);
 }
 
-void GXSetCurrentMtx(u32 id) {
+/* GX SDK: select which position/normal matrix slot the geometry pipeline uses, and mark the matrix indices dirty. */ void GXSetCurrentMtx(u32 id) {
     GX_XF_SET_MATRIXINDEX0_GEOM(gxdt->matrixIndex0, id);
     gxdt->gxDirtyFlags |= GX_DIRTY_MTX_IDX;
 }
