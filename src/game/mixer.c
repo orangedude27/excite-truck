@@ -456,8 +456,6 @@ extern int fn_80128668(void);
     return 0;
 }
 
-extern float baseEffectsVolume;
-extern void LoadIntOptionValue(int, void *, void *);
 #pragma scheduling on
 /* Return the text of the "Sound:NoSound" message: resolve the lazy record when its
    generation is stale, then hand back its cached value. */
