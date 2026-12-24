@@ -1641,11 +1641,11 @@ extern "C" s32 fn_8010C7EC(s32 object, s32 deleteFlag) {
 }
 
 extern "C" s32 fn_8010C82C(s32 arg0, s32 arg1, void *arg2) {
- extern const char lbl_80329458[]; extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*,int,const char*,...);
+ extern const char utTagProcessorBaseCppFile[]; extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*,int,const char*,...);
  extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(s32), fn_8010D9E4(s32);
  extern s32 GetFont__Q36nw4hbm2ut10CharWriterCFv_8010DB5C(s32), IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(s32);
  extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32,f32,f32); extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
- const char* file = lbl_80329458;
+ const char* file = utTagProcessorBaseCppFile;
  s32 p = (s32)arg2;
  if (arg1 >= 32) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x55, file + 0x18);
  register u32 top = (u32)p & 0xFF000000U;
@@ -1703,12 +1703,12 @@ extern "C" s32 fn_8010C82C(s32 arg0, s32 arg1, void *arg2) {
 }
 #pragma optimization_level reset
 extern "C" s32 fn_8010CBAC(void *self, void *arg0, s32 arg1, void *arg2) {
- extern const char lbl_80329458[];
+ extern const char utTagProcessorBaseCppFile[];
  extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*,int,const char*,...);
  extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(s32), fn_8010D9E4(s32);
  extern s32 GetFont__Q36nw4hbm2ut10CharWriterCFv_8010DB5C(s32), IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(s32);
  extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32,f32,f32); extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
- const char *base=lbl_80329458;
+ const char *base=utTagProcessorBaseCppFile;
  s32 r4,r5,r6,r7,r8,r9,r10;
  register u32 p=(u32)arg0, hi=p&0xFF000000;
  r5=1; r6=1; r7=1; r8=1; r9=1; r10=1;
@@ -1775,7 +1775,7 @@ extern "C" s32 fn_8010D0F0(s32 object, s32 deleteFlag) {
 
 #pragma opt_propagation off
 extern "C" s32 fn_8010D130(s32 arg0, s32 arg1, void *arg2) {
-    extern const char lbl_80329458[];
+    extern const char utTagProcessorBaseCppFile[];
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32);
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32);
@@ -1786,7 +1786,7 @@ extern "C" s32 fn_8010D130(s32 arg0, s32 arg1, void *arg2) {
     extern s32 IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(s32);
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
     extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32, f32);
-    const char *file = lbl_80329458;
+    const char *file = utTagProcessorBaseCppFile;
     s32 p;
     s32 hi;
     s32 r4, r5, r6, r7, r8, r9;
@@ -1842,12 +1842,12 @@ extern "C" s32 fn_8010D130(s32 arg0, s32 arg1, void *arg2) {
 extern "C" s32 fn_8010D4B0(void *self, void *arg0, s32 arg1, void *arg2) {
 int __repair_literal;
 
- extern const char lbl_80329458[];
+ extern const char utTagProcessorBaseCppFile[];
  extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*,int,const char*,...);
  extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(s32), GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106658(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(s32), GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(s32), fn_80111C10(s32);
  extern s32 GetFont__Q36nw4hbm2ut10CharWriterCFv_801120E8(s32), IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(s32);
  extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32,f32,f32); extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
- const char *base=lbl_80329458;
+ const char *base=utTagProcessorBaseCppFile;
  s32 r4,r5,r6,r7,r8,r9,r10;
  register u32 p=(u32)arg0, hi=p&0xFF000000;
  r5=1; r6=1; r7=1; r8=1; r9=1; r10=1;
