@@ -39,6 +39,7 @@
 
 #define BTM_PM_NUM_SET_MODES	3
 
+/* Winner of comparing two power modes: either mode, or their compatible overlap */
 enum
 {
 	BTM_PM_GET_MD1			= 1,
