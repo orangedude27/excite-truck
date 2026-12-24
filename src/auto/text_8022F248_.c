@@ -573,7 +573,6 @@ void setRotationFromEuler(void *matrix, const Vec3 *angles) {
 /* Resets an overlay quad to identity-like defaults: identity basis matrix, white/opaque color, and zeroed scroll state. */ void initOverlayQuad(void *quad) {
     float zero = lbl_805635FC;
     float one = lbl_8056360C;
-    /* Initializes an overlay quad to identity-like defaults (matrix, white/opaque colors, and zeroed scroll state). */
     *(float *)((char *)quad + 4) = zero;
     *(float *)((char *)quad + 0) = one;
     *(float *)((char *)quad + 8) = zero;
