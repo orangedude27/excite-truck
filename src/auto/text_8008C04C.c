@@ -1132,7 +1132,7 @@ extern void btaPostTaskMsg(void *);
   extern void bteLogMsg1(u32 code, void *msg, u16 param);
   extern char rfcLcidTraceStrs[];
 extern char btmInqComplCallbackLogStr[];
-extern char lbl_80319D48[];
+extern char portDiscWaitUaEventIgnoredStr[];
 extern char lbl_80319EC0[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void bteLogMsg6(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
@@ -23989,7 +23989,7 @@ void rfc_port_sm_opened(void *p_port, u16 event, void *p_data)
 void rfc_port_sm_disc_wait_ua(void *p_port, s32 event, void *p_data) {
     extern u8 lbl_803C4828[];
     extern char lbl_80319AC4[];
-    extern char lbl_80319D48[];
+    extern char portDiscWaitUaEventIgnoredStr[];
     extern void bteLogMsg1(u32, void *, u16);
     extern void bteLogMsg2(u32, void *, u16, u16);
     extern void rfc_port_closed(void *);
@@ -24035,7 +24035,7 @@ void rfc_port_sm_disc_wait_ua(void *p_port, s32 event, void *p_data) {
     case 12:
     default:
         if (lbl_803C4828[0x414] >= 2)
-            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90001, lbl_80319D48, event);
+            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90001, portDiscWaitUaEventIgnoredStr, event);
         return;
     }
 }
