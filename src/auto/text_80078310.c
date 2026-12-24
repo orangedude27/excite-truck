@@ -1006,7 +1006,7 @@ void btu_stop_timer(void *);
 #define BTA_HH_DISABLE_EVT 1
 #define BTA_HH_API_CLOSE_EVT 0x1701
 extern void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data);
-extern u8 lbl_80315CA0[];
+extern u8 btmAclCreatedDupLogStr[];
 extern u8 lbl_80559060[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
 extern u8 sBtaSys[];
@@ -2091,7 +2091,7 @@ void btm_chg_all_acl_pkt_types(BOOLEAN start) {
     u16 mask, pkt, temp;
     u8 mode, sp8;
     u8 spC[12];
-    ctx.log = lbl_80315CA0;
+    ctx.log = btmAclCreatedDupLogStr;
     p = btmControlBlock + 0x34;
     if (start) {
         for (ctx.i = 0; ctx.i < 4; ++ctx.i, p += 0x11C) {

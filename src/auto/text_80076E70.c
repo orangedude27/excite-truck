@@ -1055,7 +1055,7 @@ void btu_stop_timer(void *);
 #define BTA_HH_DISABLE_EVT 1
 #define BTA_HH_API_CLOSE_EVT 0x1701
 extern void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data);
-extern u8 lbl_80315CA0[];
+extern u8 btmAclCreatedDupLogStr[];
 extern u8 lbl_80559060[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
 extern u8 sBtaSys[];
@@ -1881,7 +1881,7 @@ void btm_acl_created(BD_ADDR bda, DEV_CLASS dev_class, BD_NAME dev_name,
         *(u16 *)acl = hci_handle;
         acl[0x11A] = link_role;
         if (btm_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
-            bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80315CA0,
+            bteLogMsg6(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, btmAclCreatedDupLogStr,
                         bda[0], bda[1], bda[2], bda[3], bda[4],
                         bda[5]); /* "Duplicate btm_acl_created: RemBdAddr: ..." */
         }
@@ -2091,7 +2091,7 @@ extern void *btmGetLocalFeatures(void);
  * not support, per its local feature set. */
 tBTM_STATUS BTM_SetLinkPolicy(BD_ADDR remote_bda, UINT16 *settings)
 {
-    u8 *strings = lbl_80315CA0;
+    u8 *strings = btmAclCreatedDupLogStr;
     u8 *features;
     u32 value;
     u8 *acl;
