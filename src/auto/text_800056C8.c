@@ -39,7 +39,7 @@ extern s32 notifyArenaMasterOfPlayer(s32);
 extern s32 uiFrameNoopHook(void);
 extern void releaseArtSet(s32);
 extern u8 resultsOverlayVTable[];
-extern u8 lbl_8034EE84[0x100];
+extern u8 sSessionModeBlock[0x100];
 extern u8 sUiFrameHookFlag;
 
 extern s32 gOverlayManager[0x100];
@@ -82,7 +82,7 @@ extern s32 dispatchPlayerOverlayHandler(s32, s32, s32);
  * and drawAllPlayerHuds updates the ones it picked.  Every overlay answers slot
  * 0x38 of its vtable with a "this overlay is finished" byte, which is what
  * selectPlayerHudOverlays asks the scene overlays before letting go of them.
- * sRaceState points at the per-session state block at lbl_8034EE84.
+ * sRaceState points at the per-session state block at sSessionModeBlock.
  * The overlays' own vtables (lbl_802FB2DC .. lbl_802FB520, one per class) answer
  * slot 0x14 with "take the screen", 0x18 with "give it back", 0x1C with the init
  * fn_80005C88 runs right after storing the vtable (and resetHudOverlays runs again to
@@ -115,7 +115,7 @@ typedef struct OverlayManager {
     s32 field60;     /* 0x60 */
 } OverlayManager;
 
-typedef struct SessionState { /* lbl_8034EE84, what sRaceState points at */
+typedef struct SessionState { /* sSessionModeBlock, what sRaceState points at */
     u8 pad0[0x08];
     void *field08;   /* 0x08: the object getSceneState hands out at startup; the
                       * word at its +4 holds flags the HUD code tests (0x80000) */
@@ -128,7 +128,7 @@ typedef struct SessionState { /* lbl_8034EE84, what sRaceState points at */
 
 #define OVERLAY_MGR ((OverlayManager *)gOverlayManager)
 #define SESSION     ((SessionState *)sRaceState)
-#define gSessionState lbl_8034EE84
+#define gSessionState sSessionModeBlock
 #define Player_getCarSlot GetPlayerCarIndex
 #define Car_getEntry getCarRecord
 #define Hud_queryPlayerFlags queryArenaPlayerFlags
@@ -756,7 +756,7 @@ void noopHudTimerCallback(void) { return; }
 }
 
 #pragma cplusplus on
-/* Clear HUD session flag bits 0x80|0x07 and 0x600 in the flag word at lbl_8034EE84+0x20, then invoke vfunc 7 on the current player's HUD overlay (entry in gOverlayManager, indexed by sessionState[7]). */ extern "C" void clearHudFlagsAndRefreshOverlay(void) {
+/* Clear HUD session flag bits 0x80|0x07 and 0x600 in the flag word at sSessionModeBlock+0x20, then invoke vfunc 7 on the current player's HUD overlay (entry in gOverlayManager, indexed by sessionState[7]). */ extern "C" void clearHudFlagsAndRefreshOverlay(void) {
     /* Clear session flag bits 0x80|0x07 and 0x600, then dispatch vfunc 7 on the current player's overlay. */
     struct Dummy {
         virtual void v0();
@@ -768,7 +768,7 @@ void noopHudTimerCallback(void) { return; }
         virtual void v6();
         virtual void v7();
     };
-    u32 *sessionState = (u32 *)lbl_8034EE84;
+    u32 *sessionState = (u32 *)sSessionModeBlock;
     s32 *session;
     sessionState[8] &= 0xFFFFFF78;
     sessionState[8] &= 0xFFFFF9FF;
@@ -1245,7 +1245,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
     initUiFontHandles((u8 *)names + 0x1EC);   /* "uifnt_o.gtx": the HUD's font texture */
     fn_8000F884();
     InitDashSoundPlayer();
-    session = lbl_8034EE84;
+    session = sSessionModeBlock;
     ((SessionState *)session)->field08 = getSceneState();
     ((SessionState *)session)->playerCount = getPlayerEntryCount();
     dashboardVolumeHandle = allocMixerVolumeHandle((u8 *)names + 0x1F8);     /* the "dashboard" sound group */

@@ -6,7 +6,7 @@
 extern s32 copyPadStateRecord(f32 *, s32);
 extern s32 getActivePhysicsMode(void);
 extern s32 getRealCarRecordCount(void);
-extern u8 lbl_8034EE84[];
+extern u8 sSessionModeBlock[];
 extern void mslSqrt();
 extern void queueColoredQuad(s32, f32, f32, f32, f32);
 extern f32 lbl_80560110;
@@ -59,15 +59,15 @@ void reservedNoOp1(void) {
 /* Reset the session mode flags in sSessionModeFlags from the current game mode. */
 void resetSessionModeFlags(void) {
     s32 mode = getActivePhysicsMode();
-    s32 *w = (s32 *)lbl_8034EE84;
+    s32 *w = (s32 *)sSessionModeBlock;
     w[1] = mode;
-    lbl_8034EE84[0] = 0;
+    sSessionModeBlock[0] = 0;
     if (mode == 2 && getRealCarRecordCount() > 1) {
-        lbl_8034EE84[0] = 1;
+        sSessionModeBlock[0] = 1;
     }
-    lbl_8034EE84[1] = 1;
-    if (((s32 *)lbl_8034EE84)[1] == 0) {
-        lbl_8034EE84[1] = 0;
+    sSessionModeBlock[1] = 1;
+    if (((s32 *)sSessionModeBlock)[1] == 0) {
+        sSessionModeBlock[1] = 0;
     }
 }
 #pragma opt_unroll_loops off

@@ -652,7 +652,7 @@ s32 fn_80014AE4(void)
   s32 var_r6;
   s32 result;
   s32 var_r9;
-  s32 var_r8;
+  char var_r8;
   s32 *new_var;
   void *temp_r11;
   var_r6 = 0;
@@ -745,7 +745,7 @@ void updateLapInfoHudDisplay(void *hudOverlay) {
 }
 #pragma pop
 
-/* The per-session state block (lbl_8034EE84) that sRaceState points at;
+/* The per-session state block (sSessionModeBlock) that sRaceState points at;
  * what the race HUD reads every frame. */
 typedef struct RaceSession {
     u8 pad0[0x08];
@@ -1237,8 +1237,8 @@ void fn_80015770(void *arg0, f32 x, f32 y, f32 a, f32 b, f32 c)
     f32 k1;
     f32 k2;
 
-    vec[0] = lbl_80560360;
-    vec[1] = lbl_80560360;
+    vec[0] = 0.0f;
+    vec[1] = 0.0f;
     vec[2] = c;
     buildEulerRotationMatrix(mtx, vec);
     z = lbl_80560360;
@@ -1342,15 +1342,13 @@ void mat33Mul(void *arg0, void *arg1, void *arg2) {
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
     f32 temp;
-    f32 temp2;
 
     if ((arg0 == arg1) || (arg0 == arg2)) {
         f32 temp_f10, temp_f1, temp_f19, temp_f12, temp_f3, temp_f9, temp_f0, temp_f20;
         f32 temp_f11, temp_f18, temp_f7, temp_f6, temp_f1_2, temp_f0_2, temp_f2;
         f32 temp_f4, temp_f5, temp_f8;
 
-        temp2 = a[1];
-        temp_f10 = temp2; temp_f1 = b[3]; temp_f12 = b[4]; temp_f3 = a[7];
+        temp_f10 = a[1]; temp_f1 = b[3]; temp_f12 = b[4]; temp_f3 = a[7];
         temp_f19 = a[4]; temp_f0 = b[0]; temp = a[0]; temp_f9 = temp; temp_f20 = a[3];
         temp_f11 = b[1]; temp_f18 = a[6]; temp_f7 = b[5]; temp_f6 = b[2];
         temp_f0_2 = b[6]; temp_f1_2 = a[2]; temp_f4 = a[8]; temp_f2 = a[5];
@@ -1436,8 +1434,6 @@ extern void gameToScreenPosition(f32*,f32*,s32,f32,f32);
 #pragma processor 750
 #pragma scheduling on
 extern "C" void fn_80015F30(void* arg0) {
-char *__repair_addr;
-
  struct Desc { s32 a; f32 x,y; s32 d; f32 w,h; s32 g,k; };
  struct Copy { s32 a,x,y,d; f32 w; s32 h,g,k; };
  class Obj { public:
@@ -1454,9 +1450,7 @@ char *__repair_addr;
  high=0.785398185f;
  void* mgr=*(void**)((u8*)sRaceState+0x2c);
  f32 speed=*(f32*)((u8*)sRaceState+0x10);
-__repair_addr = (char *)((u8*)mgr+0x2a8);
-
- value=*(f32*)(__repair_addr);
+ value=*(f32*)((u8*)mgr+0x2a8);
  s32 positive=(f32)((f64(*)(void*,f32,f64))fmodThunk)(mgr,speed,period)>0.5f;
  s32 flag=0;
  void* obj;
@@ -1489,7 +1483,9 @@ __repair_addr = (char *)((u8*)mgr+0x2a8);
  desc=((Obj*)obj)->find(base+0x24c);
  if(desc) {
   high=low+value*(high-low);
-  gameToScreenPosition(&x,&y,desc->d,desc->x,desc->y);
+  f32 dx = desc->x;
+  f32 dy = desc->y;
+  gameToScreenPosition(&x,&y,desc->d,dx,dy);
   fn_80015770(arg0,x,y,desc->w,desc->h,high);
  }
  obj=*(void**)((u8*)arg0+0x50);
