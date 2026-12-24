@@ -7,7 +7,7 @@ extern char sNullMixerName[];
 extern char sNullMixerVtable[];
 extern char sMixerName;
 extern void *gSoundModeSetting;
-extern int lbl_8055B4DC;
+extern int gMixerReloadSlotHandle;
 extern char sMixerConfigKey;
 extern void *operatorNew(int, void *);
 extern void registerIdentCallback(void *);
@@ -145,7 +145,7 @@ void ReloadMixerSettings(void) {
 #define CONFIG_KEY_QUALITY sQualityConfigKey          /* "quality": the sound quality */
 #define DEFAULT_EFFECTS_VOLUME maxMixerVolume    /* 1.0f */
 #define MIXER_CALLBACK_NAME sMixerName       /* "Mixer": the reload hook's name */
-#define gMixerReloadSlot lbl_8055B4DC          /* that hook's slot, freed on shutdown */
+#define gMixerReloadSlot gMixerReloadSlotHandle          /* that hook's slot, freed on shutdown */
 #define MIXER_SELECTED_OFFSET 0x1C             /* registry field holding the index */
 #define OPTIONS_SECTION_SOUND 4                /* the [SOUND] options section */
 
@@ -225,7 +225,7 @@ int GetMixerDevice(int index) {
 
 extern const char lbl_8033BF28[];
 extern char sMixerConfigKey;
-extern int lbl_8055B4DC;
+extern int gMixerReloadSlotHandle;
 extern void Abend_Panic(const char *, ...);
 extern void setIntOption(int, void *, int);
 extern void releaseCallbackSlot(int, void (*)(void));
@@ -233,7 +233,7 @@ extern void releaseCallbackSlot(int, void (*)(void));
 #pragma cplusplus on
 extern "C" const char lbl_8033BF28[];
 extern "C" char sMixerConfigKey;
-extern "C" int lbl_8055B4DC;
+extern "C" int gMixerReloadSlotHandle;
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void setIntOption(int, void *, int);
 extern "C" void releaseCallbackSlot(int, void (*)(void));
