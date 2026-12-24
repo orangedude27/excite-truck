@@ -3855,7 +3855,7 @@ AllocVoice__Q46nw4hbm3snd6detail9AxManagerFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56
 FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice = .text:0x800E3CF4; // type:function size:0xE8
 ChangeVoicePriority__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice = .text:0x800E3DDC; // type:function size:0x250
 stopEmission = .text:0x800E402C; // type:function size:0x38
-resumeEmission = .text:0x800E4064; // type:function size:0x104
+LockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv = .text:0x800E4064; // type:function size:0x104
 UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv = .text:0x800E4168; // type:function size:0x84
 AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv = .text:0x800E41EC; // type:function size:0x178
 axManagerShutdownEffect = .text:0x800E4364; // type:function size:0x158

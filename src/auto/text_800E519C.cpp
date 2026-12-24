@@ -1431,7 +1431,7 @@ extern "C" void stopEmission(void *manager) {
 extern "C" void TRKProcessInput(void *, unsigned int);
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void resumeEmission(void *manager) {
+extern "C" void LockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *manager) {
     struct Manager {
         unsigned char pad0[0x18];
         void *head;

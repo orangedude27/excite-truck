@@ -366,7 +366,7 @@ extern "C" void fn_800F1080(void *self, int base, int span) {
 
 extern "C" void UpdateChannelParam__Q46nw4hbm3snd6detail8SeqTrackFv(void*);
 extern "C" void stopEmission(void*);
-extern "C" void resumeEmission(void*);
+extern "C" void LockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void*);
 extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void*, int);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void*);
 extern "C" const char lbl_803243F0[];
