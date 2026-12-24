@@ -65,7 +65,7 @@ s32 HomeMenu_isWidescreen(void) {
 extern s32 gWpadInfo[];
 extern s32 gHomeBtn2UiBuffer, gHomeBtn2UiRes;
 extern u8 gHomeBtn2Ready;
-extern u8 lbl_8055D2F0;
+extern u8 sHomeBtn2HeapTag;
 extern f32 kHomeBtn2Zero, lbl_805651E4, kHomeBtn2One, kHomeBtn2Two;
 extern u8 SCGetLanguage(void);
 extern void selectHeapRing(void);
@@ -126,7 +126,7 @@ void initHomeButtonChannel2(void) {
     setHeapPendingSize(0x20);
 
     resources = gHomeBtn2Resources;
-    buffer = (void *)operatorNewArray(0x80000, (void *)&lbl_8055D2F0);
+    buffer = (void *)operatorNewArray(0x80000, (void *)&sHomeBtn2HeapTag);
     *(void **)(resources + 0x10) = buffer;
     memset(buffer, 0, 0x80000);
     *(s32 *)(resources + 0x24) = 0x80000;
