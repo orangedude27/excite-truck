@@ -490,7 +490,7 @@ void __VISetRevolutionModeSimple(void) {
 
     __VISetCCSEL(VI_TRUE);
     __VISetOverSampling(VI_TRUE);
-    dtv = VIGetDTVStatus();
+    dtv = getComponentCableStatus();
     __VISetYUVSEL((VIBool)dtv);
     __VISetTiming(VI_TMG_GAME);
     __VISetVolume(0x8E, 0x8E);
