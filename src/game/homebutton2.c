@@ -45,21 +45,21 @@ s32 HomeMenu_isWidescreen(void) {
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-s32 loadHomeBtn2File(s32 arg0) {
-    char sp10[0x40];
-    s32 sp8;
-    s32 temp_r30;
-    s32 temp_r31;
-    ((void (*)(void *, s32, void *, ...))boundedSprintf)(sp10, 0x40, "homeButton2/%s", arg0);
-    sp8 = FileLookup(sp10);
-    if (sp8 == -1)
-        ((void (*)(void *, ...))Abend_Panic)("homebtn: can't open %s", sp10);
-    temp_r30 = getFileSize(sp8);
+/* Load the archive file "homeButton2/&lt;name&gt;" into a fresh 0x20-tagged heap block and return it, panicking when it cannot be opened or read. */ s32 loadHomeBtn2File(s32 name) {
+    char pathBuf[0x40];
+    s32 fileId;
+    s32 fileSize;
+    s32 buffer;
+    ((void (*)(void *, s32, void *, ...))boundedSprintf)(pathBuf, 0x40, "homeButton2/%s", name);
+    fileId = FileLookup(pathBuf);
+    if (fileId == -1)
+        ((void (*)(void *, ...))Abend_Panic)("homebtn: can't open %s", pathBuf);
+    fileSize = getFileSize(fileId);
     setHeapPendingSize(0x20);
-    temp_r31 = operatorNewArray(temp_r30, "homeFile");
-    readFileOrPanic(sp8, temp_r31, temp_r30);
-    closeFileHandle(&sp8);
-    return temp_r31;
+    buffer = operatorNewArray(fileSize, "homeFile");
+    readFileOrPanic(fileId, buffer, fileSize);
+    closeFileHandle(&fileId);
+    return buffer;
 }
 #pragma pop
 #pragma dont_inline reset
