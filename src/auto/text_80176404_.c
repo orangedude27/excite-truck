@@ -15,10 +15,7 @@ extern u32 lbl_8055E390;
 extern volatile s32 lbl_8055E398;
 extern volatile s32 lbl_8055E39C;
 extern volatile s32 lbl_8055E3A0;
-  
-#pragma scheduling invalid_target
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
+
 void fn_80176404(void) {
     s32 zero;
     s32 v;
