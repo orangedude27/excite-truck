@@ -282,9 +282,6 @@ extern "C" void loadJumpCamCircles(void) {
     deleteThreads__6SystemFv_8026B178(&heartSfx);
 }
 
-extern unsigned char jumpCamSlotStates[];
-extern int jumpCamCircleCount;
-extern int whoshSfx, heartSfx;
 extern void *memset(void *, int, unsigned int);
 extern int getDeitySlotCount(void);
 extern void updateJumpCamSlot(int);
