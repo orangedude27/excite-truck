@@ -87,7 +87,7 @@ extern float lbl_805635FC;
 extern float lbl_8056360C;
 void updateOverlayQuadWander();
 float getFrameDeltaTime(void);
-void mat33SetRotationY();
+void mat33SetRotationY(void *, float);
 void mat33SetRotationX(void *, float);
 void mat33Mul(void *, void *, void *);
 void mat33SetRotationZ(void *, float);
@@ -561,22 +561,24 @@ extern void mat33Mul(void *, void *, void *);
     quad->mtx.m[2][2] = zAxis[2];
 }
 
+#pragma push
+#pragma processor 750
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
 #pragma scheduling on
 void fn_8022FF10(void *arg0, void *arg1) {
-    struct Vec3 { f32 x, y, z; };
-    const struct Vec3 *angles = (const struct Vec3 *)arg1;
+    const Vec3_8022FF10 *angles = (const Vec3_8022FF10 *)arg1;
     f32 stepMatrix[9];
     f32 yaw = angles->y;
     f32 pitch = angles->x;
     f32 roll = angles->z;
-    mat33SetRotationY(arg0, yaw);
+    ((void (*)(void *, float))mat33SetRotationY)(arg0, yaw);
     mat33SetRotationX(stepMatrix, pitch);
     mat33Mul(arg0, arg0, stepMatrix);
     mat33SetRotationZ(stepMatrix, roll);
     mat33Mul(arg0, arg0, stepMatrix);
 }
+#pragma pop
 /* Resets an overlay quad to identity-like defaults: identity basis matrix, white/opaque color, and zeroed scroll state. */ void initOverlayQuad(void *quad) {
     float zero = lbl_805635FC;
     float one = lbl_8056360C;
