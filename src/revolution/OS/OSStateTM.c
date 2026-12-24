@@ -85,8 +85,8 @@ OSStateCallback OSSetPowerCallback(OSStateCallback callback) {
     return old;
 }
 
-// Reads and clears the latched reset button state, registering the STM event
-// handler if it has not been registered yet.
+    /* Reads and clears the latched reset button state, registering the STM event
+     * handler if it has not been registered yet. */
 BOOL OSGetResetButtonState(void) {
     BOOL enabled;
     BOOL state;
