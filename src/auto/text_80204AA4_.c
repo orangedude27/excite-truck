@@ -1,7 +1,6 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-#define M2F(e, t, o) (*(t)((char *)(e) + (o)))
 extern char sDifficultyAllocTag[];
 extern void *getSceneState(void);
 extern void *operatorNew(int, void *);
