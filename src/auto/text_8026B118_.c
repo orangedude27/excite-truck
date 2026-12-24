@@ -12,7 +12,7 @@ extern unsigned char sJumpCamConfig[];
 typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0xC]; unsigned char d[1]; } T8026B644;
 extern int heartSfx, whoshSfx, jumpCamCircleCount;
 extern float sOneF;
-extern float sThreeF, sJumpCamActiveValue, lbl_80563D74, sCurrentGameTime;
+extern float sThreeF, sJumpCamActiveValue, sJumpCamInactiveValue, sCurrentGameTime;
 extern unsigned char jumpCamSlotStates[];
 extern void *getRegisteredObject(void);
 extern int getActiveRacerCount(void);
@@ -262,7 +262,7 @@ extern "C" void loadJumpCamCircles(void) {
                 resumeSoundManager();
                 setGameFlowState(1);
                 setAudioActive(0);
-                ((struct Ent *)((char *)jumpCamSlotStates + off))->v = lbl_80563D74;
+                ((struct Ent *)((char *)jumpCamSlotStates + off))->v = sJumpCamInactiveValue;
             }
         }
     }
