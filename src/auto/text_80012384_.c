@@ -23,7 +23,7 @@ extern char sProgressMessagePending;
 extern char *strncpy(char *, const char *, size_t);
 extern void *memset(void *, int, size_t);
 extern int KERNEL_GetTimeMs(void);
-extern float lbl_80560348;
+extern float sFadeAlpha255;
 extern int screenWidthPx;
 extern int screenHeightPx;
 extern void DrawList_beginOrthoDefault(void);
@@ -49,7 +49,7 @@ void *deleteArtSetHolder(void *self, int deleteFlag) {
 /* Draw a screen-filling fade quad: set the fade blend, clamp 255*opacity into an alpha byte and cover the screen with it, then restore the normal draw mode. */ void drawScreenFade(float opacity) {
     int color;
     DrawList_beginOrthoDefault();
-    color = ((int)(lbl_80560348 * opacity) > 0) ? (int)(lbl_80560348 * opacity) : 0;
+    color = ((int)(sFadeAlpha255 * opacity) > 0) ? (int)(sFadeAlpha255 * opacity) : 0;
     color = (color >= 0xff ? 0xff : color);
     drawSolidScreenQuad(-0x14, -0x14, screenWidthPx + 0x14, screenHeightPx + 0x14, color << 24);
     DrawList_endOrtho();
