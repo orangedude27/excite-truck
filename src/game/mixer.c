@@ -493,7 +493,8 @@ void nullMixerDeviceNoopSlot20(void) {
  * The voice backend's slot +0x24 (endVoiceMixer) reports every sound still left in
  * its 512-entry sound list at shutdown and frees that list; the null backend
  * allocates no list and has no hardware to stop, so there is nothing to release. */
-/* Null Mixer's slot +0x24 method (the voice backend's shutdown/release-all): nothing to release. */ void nullMixerDeviceNoopSlot24(void) {
+/* Null Mixer's slot +0x24 method (the voice backend's shutdown/release-all): nothing to release. */
+void nullMixerDeviceNoopSlot24(void) {
 
 }
 
