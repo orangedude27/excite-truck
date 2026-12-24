@@ -22,17 +22,17 @@ void drawFifoTriangles(s32, s32, s32, s32);       /* indexed triangles straight 
 void HomeMenu_drawUIAndFlush(void);                     /* draws the home-button UI, flushes the FIFO and waits for the GPU */
 void HomeMenu_endFrame(void);                     /* closes the frame: clears the FIFO state */
 void PumpSystemTasks(void);
-  extern s32 ConfigGetAspectRatio(void);
-  extern char gHomeBtn2Resources[];
-  extern char gHomeBtn2Strings[];
-  void boundedSprintf(void *, s32, void *, s32);
-  s32 FileLookup(void *);
-  void Abend_Panic(void *, void *);
-  s32 getFileSize(s32);
-  void setHeapPendingSize(s32);
-  s32 operatorNewArray(s32, void *);
-  void readFileOrPanic(s32, s32, s32);
-  void closeFileHandle(s32 *);
+extern s32 ConfigGetAspectRatio(void);
+extern char gHomeBtn2Resources[];
+extern char gHomeBtn2Strings[];
+void boundedSprintf(void *, s32, void *, s32);
+s32 FileLookup(void *);
+void Abend_Panic(void *, void *);
+s32 getFileSize(s32);
+void setHeapPendingSize(s32);
+s32 operatorNewArray(s32, void *);
+void readFileOrPanic(s32, s32, s32);
+void closeFileHandle(s32 *);
 /* Return true when the console's configured aspect ratio is 16:9 (widescreen). */
 s32 HomeMenu_isWidescreen(void) {
     return ConfigGetAspectRatio() == SC_ASPECT_WIDE;
