@@ -284,7 +284,7 @@ copied:
   int slotIndex;
   int cacheCount;
   unsigned char *cacheCursor;
-  CacheSrc *valueFile;
+      LineInfoValueFile *valueFile;
   char *baseName;
   void *resource;
   void *handle;
