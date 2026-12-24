@@ -254,10 +254,7 @@ copied:
 
 }
 
-/* Hook run on a freshly built CacheResource by the cache lookup lookupLineInfo, just
- * after lineInfoResourceInitHook1 and before the resource is filed in the cache table
- * (lineInfoCache); the shipped game leaves it empty. */
-/* Hook run on a freshly built CacheResource by lookupLineInfo, just after lineInfoResourceInitHook1 and before the resource is filed in lineInfoCache; empty in the shipped game. */ void lineInfoResourceInitHook2(CacheResource *resource) {
+/* Second of the two empty hooks lookupLineInfo runs on a freshly built CacheResource, just after lineInfoResourceInitHook1 and before filing it in lineInfoCache. */ void lineInfoResourceInitHook2(CacheResource *resource) {
 
 }
 
