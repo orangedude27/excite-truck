@@ -498,7 +498,6 @@ int getNoSoundMessageText(void) {
 
 }
 
-extern void *operatorNew(int, void *);
 extern char sNullSoundName[];
 extern char sNullSoundVtable[];
 /* Allocate a 12-byte "Null Sound" object: on success install its vtable and set value 3. */
