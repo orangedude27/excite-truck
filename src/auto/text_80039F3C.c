@@ -12,7 +12,7 @@ extern int IOS_IoctlAsync(int, int, void *, int, void *, int, void (*)(int, void
 extern unsigned char sCallbackInProgress;
 extern unsigned char sBreakRequested;
 extern int sReadLength;
-extern unsigned char lbl_8037B8C0[];
+extern unsigned char sCoverRegisterBuf[];
 extern const char lbl_80302848[];
 extern unsigned char sIpcReady;
 extern unsigned char sContextsReady;
@@ -314,7 +314,7 @@ int doPrepareCoverRegisterCallback(int result, void *context) {
     int status = result;
 
     lbl_8055D8E0 = 0;
-    ((unsigned int *)lbl_8037B8A0)[1] = *(unsigned int *)&lbl_8037B8C0;
+    ((unsigned int *)lbl_8037B8A0)[1] = *(unsigned int *)&sCoverRegisterBuf;
     if (*(unsigned int *)((char *)context + 0xC) != 0xFEEBDAED) {
         OSReport(lbl_80302848);
         *(unsigned int *)((char *)context + 0xC) = 0xFEEBDAED;
@@ -1208,7 +1208,7 @@ int fn_8003BB58(void *arg0)
     lbl_8055D8E8 = 0;
   }
   callbackEntry = ((unsigned char *) lbl_8037B820) + (slot * 0x20);
-  result = IOS_IoctlAsync(lbl_80558E18, 0x7A, lbl_8055D8FC + (lbl_8055D8E4 * 0x20), 0x20, &lbl_8037B8C0, 0x20, (void (*)(int, void *)) doPrepareCoverRegisterCallback, callbackEntry);
+  result = IOS_IoctlAsync(lbl_80558E18, 0x7A, lbl_8055D8FC + (lbl_8055D8E4 * 0x20), 0x20, &sCoverRegisterBuf, 0x20, (void (*)(int, void *)) doPrepareCoverRegisterCallback, callbackEntry);
   if (result != 0)
   {
     OSReport(msg + 0xB30, result);
