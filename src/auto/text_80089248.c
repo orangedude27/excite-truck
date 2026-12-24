@@ -841,7 +841,7 @@ typedef struct {
 /* sdp_cb.ccb[]: the SDP_MAX_CONNECTIONS connection control blocks, after the
    control block's tL2CAP_CFG_INFO. */
 #define sdp_cb_ccb    ((tCONN_CB_BUILD_VIEW *)(btcb + 0x3C))
-extern char lbl_80317A54[];
+extern char hiddRcvdL2capCfgIndUnknownCidStr[];
 extern char lbl_80317A80[];
 #include "revolution/BTE/stack/include/wbt_api.h"
 extern void AXFXReverbHiExpShutdown();
