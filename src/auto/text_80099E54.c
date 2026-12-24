@@ -5193,7 +5193,7 @@ void btuPeriodicAlarmCallback(void) {
 }
 
 extern s32 lbl_80558FF0;
-extern char lbl_802EE8D8[];
+extern char uusbHcisuIfTbl[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
 extern void btuInit();
@@ -5211,8 +5211,8 @@ int bteInitStack(void) {
     GKI_enableRVL();
     btuInit();
     lbl_8055DC6C = &lbl_80559048;
-    sHcisuIf = (hcisu_if *)lbl_802EE8D8;
-    ((void (*)(unsigned int, void *))bte_hcisu_task)(0u, lbl_802EE8D8);
+    sHcisuIf = (hcisu_if *)uusbHcisuIfTbl;
+    ((void (*)(unsigned int, void *))bte_hcisu_task)(0u, uusbHcisuIfTbl);
     goto wait_check;
 wait_delay:
     ((void (*)(s32))gkiDelay)(100);

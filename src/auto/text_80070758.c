@@ -5225,7 +5225,7 @@ void bteLogMsg3(u32 traceSetMask, void *fmtStr) {
 }
 
 extern s32 lbl_80558FF0;
-extern char lbl_802EE8D8[];
+extern char uusbHcisuIfTbl[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
 extern void btuInit();
@@ -5239,7 +5239,7 @@ int bteInitStack(void) {
 #define gShutdownCallback  lbl_8055DC74   /* shutdown-callback slot (written by bteShutdownStack) */
 #define p_hcisu_cfg        lbl_8055DC6C   /* tHCI_CFG* handed to the transport's open (bte.h) */
 #define p_hcisu_if         sHcisuIf   /* registered HCI transport interface (bte.h) */
-#define uusbHcisuIf        lbl_802EE8D8   /* const tHCI_IF table: init/open/close/send/handle_event */
+#define uusbHcisuIf        uusbHcisuIfTbl   /* const tHCI_IF table: init/open/close/send/handle_event */
 #define hcisuCfg           lbl_80559048   /* tHCI_CFG words consumed by hcisu_h2_open (UUSB ids) */
 #define btPeriodicAlarm    lbl_803C0A20   /* OSAlarm driving the BTU msg-handler fiber */
 #define usbOpenPending     lbl_80558FF0   /* 1 after UUSB_Register, cleared by UUSB_Open */
