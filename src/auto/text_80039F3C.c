@@ -15,7 +15,7 @@ extern int sReadLength;
 extern unsigned char lbl_8037B8C0[];
 extern const char lbl_80302848[];
 extern unsigned char lbl_8055D8ED;
-extern unsigned char lbl_8055D8EC;
+extern unsigned char sContextsReady;
 extern char *lbl_8055D8F8;
 extern const char lbl_80558E20[8];
 extern int IPCCltInit(void);
@@ -451,7 +451,7 @@ static inline void initDvdContexts(void) {
     base[3].magic = 0xFEEBDAED;
     base[3].id = 3;
     lbl_8055D8E8 = 0;
-    lbl_8055D8EC = 1;
+    sContextsReady = 1;
 }
 #pragma scheduling 750
 
@@ -475,9 +475,9 @@ int DVDLowInit(void) {
             return 0;
         }
 
-        if (!lbl_8055D8EC) {
+        if (!sContextsReady) {
             initDvdContexts();
-            lbl_8055D8EC = 1;
+            sContextsReady = 1;
         }
     }
 
