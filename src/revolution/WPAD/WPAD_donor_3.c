@@ -175,7 +175,8 @@ static WPADResult __wpadSync(WPADChannel chan) {
     return _wpadInfoResult[chan];
 }
 
-static OSShutdownFunctionInfo AlarmShutdownFuncInfo = {OnShutdown, 127};
+static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
+#define AlarmShutdownFuncInfo ShutdownFunctionInfo
 
 static inline WPADCB* __GetControlBlock(s32 chan) {
     return _wpdcb[chan];
