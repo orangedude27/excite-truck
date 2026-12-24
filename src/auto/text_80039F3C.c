@@ -11,7 +11,7 @@ extern unsigned char lbl_8037B820[];
 extern int IOS_IoctlAsync(int, int, void *, int, void *, int, void (*)(int, void *), void *);
 extern unsigned char sCallbackInProgress;
 extern unsigned char sBreakRequested;
-extern int lbl_8055D8F4;
+extern int sReadLength;
 extern unsigned char lbl_8037B8C0[];
 extern const char lbl_80302848[];
 extern unsigned char lbl_8055D8ED;
@@ -267,7 +267,7 @@ int doTransactionCallback(int intType, void *context) {
 #define requestInProgress  lbl_8055D8E0
 #define callbackInProgress sCallbackInProgress
 #define breakRequested     sBreakRequested
-#define readLength         lbl_8055D8F4
+#define readLength         sReadLength
 #define DVD_LOW_CTX_MAGIC  0xFEEBDAED
 #define kMangledContextMsg lbl_80302848
     /* DVD low-level transaction-completion callback: validate the context's
@@ -702,7 +702,7 @@ int fn_8003AC24(void *arg0) {
 
     lbl_8055D8E0 = one;
     callbackContext = (unsigned char *)newContext(callback, one, msgBase);
-    lbl_8055D8F4 = length;
+    sReadLength = length;
     nextCommandBuf();
     *(unsigned char *)(lbl_8055D8FC + lbl_8055D8E4 * 0x20) = 0x8D;
     *(unsigned int *)(lbl_8055D8FC + lbl_8055D8E4 * 0x20 + 4) = length;
@@ -1074,7 +1074,7 @@ int fn_8003B69C(int arg0, void *arg1)
     if (next >= 4) lbl_8055D8E8 = 0;
 
     callbackCtx = (unsigned char *)&((DVDLowContext *)lbl_8037B820)[slot];
-    lbl_8055D8F4 = size;
+    sReadLength = size;
     nextCommandBuf();
     lbl_8055D8FC[lbl_8055D8E4 * 0x20] = 0x71;
     *((unsigned int *)((lbl_8055D8FC + (lbl_8055D8E4 * 0x20)) + 4)) = (unsigned int)size;
