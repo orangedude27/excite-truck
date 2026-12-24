@@ -330,7 +330,7 @@ copied:
   if (cachedEntry == 0)
   {
     resource = 0;
-    valueFile = (CacheSrc *) getQuietValueFile(sLineInfoValFile);
+            valueFile = (LineInfoValueFile *) getQuietValueFile(sLineInfoValFile);
     if (valueFile != 0)
     {
       baseName = copyBasename(baseNameBuf, 0x80, (char *) (&keyName));
