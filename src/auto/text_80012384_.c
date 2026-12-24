@@ -43,7 +43,7 @@ void *deleteArtSetHolder(void *self, int deleteFlag) {
             releaseArtSet(resource);
         }
         *(void **)((char *)self + 0x50) = 0;
-        if (deleteFlag > 0) fn_80128668(self);
+        if (deleteFlag > 0) freeCppObject(self);
     }
     return self;
 }
