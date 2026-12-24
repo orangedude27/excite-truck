@@ -118,6 +118,8 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
     f32 sideX, sideY, sideZ;
     f32 upX, upY, upZ;
 
+    f32 eps;
+
     out->position.x = arg0->x;
     out->position.y = arg0->y;
     out->position.z = arg0->z;
@@ -125,10 +127,12 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
     delta.y = arg1->y - out->position.y;
     delta.z = arg1->z - out->position.z;
     dot = PSVECDotProduct(&delta, &delta);
-    if (dot < floatOneConst) return;
-    if ((f32)__fabs((double)delta.x) < 0.01f &&
-        (f32)__fabs((double)delta.z) < 0.01f) {
-        return;
+    if (dot < 1.0f) return;
+    eps = lbl_80563E34;
+    if (eps > (f32)__fabs((double)delta.x)) {
+        if (eps > (f32)__fabs((double)delta.z)) {
+            return;
+        }
     }
     out->forward.x = delta.x;
     out->forward.y = delta.y;
@@ -137,7 +141,8 @@ void fn_8026E870(Vec *__restrict arg0, Vec *__restrict arg1, void *arg2, Vec *ar
     PSVECCrossProduct(&out->forward, &out->side, &out->up);
     sideZ = out->side.z;
     sideY = out->side.y;
-    side.x = (out->side.x);
+    sideX = out->side.x;
+    side.x = sideX;
     side.y = sideY;
     side.z = sideZ;
     upZ = out->forward.z;
@@ -195,39 +200,60 @@ done:
 }
 
 extern f32 lbl_80563E40, lbl_80563E44, lbl_80563E48, lbl_80563E4C;
+#pragma push
+#pragma optimize_for_size on
 f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     f32 value;
     switch (arg0) {
-    case 6:
-        return lbl_80563E48;
     case 4:
         return lbl_80563E40;
     case 5:
         return lbl_80563E44;
+    case 6:
+        return lbl_80563E48;
     case 7:
+        return lbl_80563E44;
     case 8:
+        return lbl_80563E40;
     case 9:
+        return lbl_80563E40;
     case 10:
+        return lbl_80563E40;
     case 11:
+        return lbl_80563E40;
     case 12:
+        return lbl_80563E40;
     case 13:
+        return lbl_80563E40;
     case 14:
+        return lbl_80563E40;
     case 15:
+        return lbl_80563E40;
     case 16:
+        return lbl_80563E40;
     case 17:
+        return lbl_80563E40;
     case 18:
+        return lbl_80563E40;
     case 19:
+        return lbl_80563E40;
     case 20:
+        return lbl_80563E40;
     case 21:
+        return lbl_80563E40;
     case 22:
+        return lbl_80563E40;
     case 23:
-    default:
         value = lbl_80563E48 + lbl_80563E4C * farg0;
-        if (value < lbl_80563E40)
+        if (value < lbl_80563E40) {
             return value;
+        }
+        return lbl_80563E40;
+    default:
         return lbl_80563E40;
     }
 }
+#pragma pop
 
 #pragma pop
 
@@ -353,8 +379,10 @@ extern f32 lbl_80563E80;
 #pragma scheduling invalid_target
 void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
     f32 *entry = cameraPitchCurveTable + (*arg0 * 4);
-    f32 curve, curve2, t, blend, factor, dx, dy, dz, a, b;
+    f32 curve, curve2, t, blend, factor, a, b;
     volatile Vec delta;
+    f32 temp;
+    f32 temp2;
     curve = entry[3];
     if (curve < -1.0f) curve = -1.0f;
     else if (curve > floatOneConst) curve = floatOneConst;
@@ -366,23 +394,23 @@ void fn_8026ED64(s32 *arg0, Vec *arg1, Vec *arg2, f32 farg0) {
         a *= curve; b *= curve; a *= curve; curve = a - b;
     }
     t = (entry[1] - floatZeroConst) / lbl_80563E7C;
-    if (t < floatOneConst) t = floatOneConst;
-    if (t > floatZeroConst) t = floatZeroConst;
-    factor = floatZeroConst + t * floatOneConst;
+    if (floatOneConst < t) t = floatOneConst;
+    else t = t;
+    if (t > floatZeroConst) t = t;
+    else t = floatZeroConst;
+    temp = t * floatOneConst;
+    factor = temp + floatZeroConst;
     factor = factor * curve;
     factor = lbl_80563E80 * factor;
     factor = farg0 * factor;
     arg1->y = arg1->y + factor;
-    dx = arg2->x - arg1->x;
-    dy = arg2->y - arg1->y;
-    dz = arg2->z - arg1->z;
-    delta.x = dx; delta.y = dy; delta.z = dz;
+    delta.x = (arg2->x - arg1->x); delta.y = (arg2->y - arg1->y); delta.z = (arg2->z - arg1->z);
     curve2 = entry[3];
     if (curve2 < -1.0f) curve2 = -1.0f;
     else if (curve2 > floatOneConst) curve2 = floatOneConst;
     else if (curve2 > floatZeroConst) {
         a = lbl_80563E70 * curve2; b = lbl_80563E74 * curve2;
-        a *= curve2; b *= curve2; a *= curve2; curve2 = a + b;
+        a *= curve2; b *= curve2; a *= curve2; temp2 = a + b; curve2 = temp2;
     } else {
         a = lbl_80563E70 * curve2; b = lbl_80563E74 * curve2;
         a *= curve2; b *= curve2; a *= curve2; curve2 = a - b;
