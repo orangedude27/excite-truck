@@ -1169,16 +1169,10 @@ void copyTransformFromParam(void *destRecord, int paramIndex) {
 #pragma processor 750
 void fn_801F3514(void *arg0)
 {
-  extern float lbl_80562F74;
-  extern float lbl_80562F78;
-  extern float lbl_80562F7C;
-  extern float lbl_80562F80;
-  extern float lbl_80562F84;
-  extern float lbl_80562F88;
-  extern float lbl_80562F8C;
-  extern float lbl_80562F64;
-  extern float lbl_8055EC04;
+  extern float lbl_80562F44;
   extern float lbl_80562F48;
+  extern float lbl_80562F8C;
+  extern float lbl_8055EC04;
   extern char lbl_8033ABC4[];
   extern char lbl_8033ABF0[];
   extern char lbl_8033AC18[];
@@ -1194,53 +1188,38 @@ void fn_801F3514(void *arg0)
   float v[3];
   float f31;
   float f30;
-  float sq;
   char *p = (char *) arg0;
   if ((*((int *) (p + 0x10))) == 0)
   {
-    float c;
-    float b;
-    float a;
-    a = lbl_80562F40;
-    b = lbl_80562F74;
-    lbl_80562F74 = b;
-    c = lbl_80562F78;
     *((int *) (p + 0x10)) = 0xFDFEE7;
-    *((float *) (p + 4)) = a;
-    *((float *) (p + 8)) = b;
-    *((float *) (p + 0xC)) = c;
+    *((float *) (p + 4)) = 0.0f;
+    *((float *) (p + 8)) = 250.0f;
+    *((float *) (p + 0xC)) = -150.0f;
     Abend_Log(lbl_8033ABC4);
   }
   if ((*getWeatherState()) == 1)
   {
-    float c;
-    float b;
-    float a;
-    b = lbl_80562F7C;
-    a = lbl_80562F40;
-    c = lbl_80562F80;
     *((int *) (p + 0x10)) = 0x75889B;
-    *((float *) (p + 4)) = a;
-    *((float *) (p + 8)) = b;
-    *((float *) (p + 0xC)) = c;
+    *((float *) (p + 4)) = 0.0f;
+    *((float *) (p + 8)) = 100.0f;
+    *((float *) (p + 0xC)) = 30.0f;
   }
-  setLightAmbientColor(*((int *) (((char *) arg0) + 0x10)));
-  setSunFlareColor(*((int *) (((char *) arg0) + 0x10)));
-  v[0] = (*((float *) (((char *) arg0) + 4))) * lbl_80562F48;
-  v[1] = (*((float *) (((char *) arg0) + 8))) * lbl_80562F48;
-  v[2] = (*((float *) (((char *) arg0) + 0xC))) * lbl_80562F48;
+  setLightAmbientColor(*((int *) (p + 0x10)));
+  setSunFlareColor(*((int *) (p + 0x10)));
+  v[0] = (*((float *) (p + 4))) * lbl_80562F48;
+  v[1] = (*((float *) (p + 8))) * lbl_80562F48;
+  v[2] = (*((float *) (p + 0xC))) * lbl_80562F48;
   PSVECNormalize(v, v);
-  sq = v[2] * v[2];
-  f30 = (float) mslSqrt((v[0] * v[0]) + sq);
+  f30 = (float) mslSqrt((v[2] * v[2]) + (v[0] * v[0]));
   f31 = -v[1];
   if (((float) atan(f31 / f30)) < lbl_8055EC04)
   {
-    Abend_Log(lbl_8033AC18, (lbl_80562F84 * ((float) atan(f31 / f30))) / lbl_80562F88, (lbl_80562F84 * lbl_8055EC04) / lbl_80562F88);
+    Abend_Log(lbl_8033AC18, (180.0f * ((float) atan(f31 / f30))) / 3.1415927f, (180.0f * lbl_8055EC04) / 3.1415927f);
     v[0] = v[0] * (((float) cos(lbl_8055EC04)) / f30);
     v[1] = -((float) sin(lbl_8055EC04));
     v[2] = v[2] * (((float) cos(lbl_8055EC04)) / f30);
   }
-  Abend_Log(lbl_8033ABF0, lbl_80562F64 + ((lbl_80562F8C * (-v[0])) / (lbl_80562F44 + ((0, -v[1])))), lbl_80562F64 + ((lbl_80562F8C * (-v[2])) / (lbl_80562F44 + (-v[1]))));
+  Abend_Log(lbl_8033ABF0, 0.5f + ((lbl_80562F8C * (-v[0])) / (lbl_80562F44 + ((0, -v[1])))), 0.5f + ((lbl_80562F8C * (-v[2])) / (lbl_80562F44 + (-v[1]))));
   DrawList_setGlobalDirection(v);
 }
 #pragma pop
@@ -1514,8 +1493,6 @@ extern void *constructNewArray(void *, void *, int, int, int);
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033AA90, lbl_8033AA18, lbl_8033AA24;
-#pragma processor 750
-#pragma scheduling invalid_target
 void fn_801F3D34(void *arg0, int arg1, void *arg2) {
     float temp_f31;
     void *temp_r31;
@@ -1703,8 +1680,8 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     lo = v[0];
     hi = hi - lo;
     factor = lbl_80562F64;
-    start = hi * factor;
     baseX = config->x;
+    start = hi * factor;
     lo = lo + start;
     end = config->end;
     start = config->start;
@@ -1824,7 +1801,7 @@ __declspec(section ".data") extern int lbl_8033AAA8, lbl_8033AA60;
 #pragma small_data off
 #pragma pop
 #pragma cplusplus on
-extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4) {
+extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, register int arg3, int arg4) {
     struct Dummy {
         virtual void v0() = 0;
         virtual void v1() = 0;
