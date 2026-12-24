@@ -875,7 +875,7 @@ extern "C" int DVDGetDriveStatus(void);
 extern "C" void TRKSetCCMask1(unsigned short);
 extern "C" void TRKSetCCMask2(unsigned short);
 extern "C" void TRKSetCCMask3(unsigned short);
-extern "C" void fn_800E3228(void *arg0)
+extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
 {
   int status;
   unsigned char temp;

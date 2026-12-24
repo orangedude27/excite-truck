@@ -2767,7 +2767,7 @@ already_built:
 #pragma use_lmw_stmw off
 extern "C" s32 OSReceiveMessage(void *, void *, s32);
 extern "C" u32 OSGetTick(void);
-extern "C" void fn_800E3228(void);
+extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv(void);
 extern "C" void fn_80101130(void);
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC490(void);
@@ -2794,7 +2794,7 @@ char *__repair_addr;
             OSLockMutex(mutex);
             unsigned long tick = OSGetTick();
             GetInstance__Q46nw4hbm3snd6detail9AxManagerFv();
-            fn_800E3228();
+            Update__Q46nw4hbm3snd6detail9AxManagerFv();
             UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv();
             fn_80101130();
             UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC490();

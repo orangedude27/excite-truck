@@ -2510,7 +2510,7 @@ extern "C" s32 soundThreadRun(s32 arg0);
 #pragma use_lmw_stmw off
 extern "C" s32 OSReceiveMessage(void *, void *, s32);
 extern "C" u32 OSGetTick(void);
-extern "C" void fn_800E3228(void);
+extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv(void);
 extern "C" void fn_80101130(void);
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FC490(void);
