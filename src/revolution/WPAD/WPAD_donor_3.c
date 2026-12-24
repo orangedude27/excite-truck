@@ -951,7 +951,7 @@ void WPADInit(void) {
 
 #if !defined(VERSION_R4QE01) && !defined(VERSION_R4QJ01)
     if (!_regShutdown) {
-        OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
+        OSRegisterShutdownFunction(&ShutdownFunctionInfo);
         _regShutdown = TRUE;
     }
 
