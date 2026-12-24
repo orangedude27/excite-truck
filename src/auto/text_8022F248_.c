@@ -97,7 +97,6 @@ extern char gBackDoubleStartMsg[];
 extern char gCurrentQuad[];
 extern char emptyNameString;
 #pragma scheduling invalid_target
-/* gBack init: warn if started twice, then reset the current quad's name to empty. */
 /* gBack init: panic if the quad list is non-empty (started twice), then reset the current quad's texture name to empty. */ void initBackgroundQuad(void) {
     if (gBackQuadList != 0) {
         ((void (*)(const char *, ...))Abend_Panic)(gBackDoubleStartMsg);
