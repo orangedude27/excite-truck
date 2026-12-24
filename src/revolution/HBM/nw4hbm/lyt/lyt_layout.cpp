@@ -143,6 +143,7 @@ bool Layout::Build(const void* lytResBuf, ResourceAccessor* pResAcsr) {
 
             break;
 
+            // Resource list blocks: remembered in the set handed to every pane built below.
             case 'txl1':
                 resBlockSet.pTextureList = static_cast<res::TextureList*>(dataPtr);
                 break;
