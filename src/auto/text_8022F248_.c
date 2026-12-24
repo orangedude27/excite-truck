@@ -501,7 +501,7 @@ int randomIntInRange(int, int, int);
 
 extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
-extern void fn_8022FF10(void *, void *);
+extern void fn_8022FF10();
 extern void mat33Mul(void *, void *, void *);
 /* One frame of a quad's scroll and drift, run by updateOverlayQuadFrame right after
  * updateOverlayQuadWander has wandered the two values: the scroll offset becomes a turn
@@ -562,7 +562,6 @@ extern void mat33Mul(void *, void *, void *);
 }
 
 #pragma push
-#pragma processor 750
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
 #pragma scheduling on
@@ -572,7 +571,7 @@ void fn_8022FF10(void *arg0, void *arg1) {
     f32 yaw = angles->y;
     f32 pitch = angles->x;
     f32 roll = angles->z;
-    ((void (*)(void *, float))mat33SetRotationY)(arg0, yaw);
+    mat33SetRotationY(arg0, yaw);
     mat33SetRotationX(stepMatrix, pitch);
     mat33Mul(arg0, arg0, stepMatrix);
     mat33SetRotationZ(stepMatrix, roll);
