@@ -231,15 +231,6 @@ extern void setIntOption(int, void *, int);
 extern void releaseCallbackSlot(int, void (*)(void));
 #pragma scheduling default
 #pragma cplusplus on
-extern "C" const char sMixerHandleLeakedMsg[];
-extern "C" char sMixerConfigKey;
-extern "C" int gMixerReloadSlotHandle;
-extern "C" void Abend_Panic(const char *, ...);
-extern "C" void setIntOption(int, void *, int);
-extern "C" void releaseCallbackSlot(int, void (*)(void));
-#pragma cplusplus reset
-#pragma scheduling default
-#pragma cplusplus on
 extern "C" void shutdownMixer(int closeDevices) {
     /* Mixer shutdown: report every volume handle still held by a sound group,
      * optionally close all registered sound devices, then persist the selected
