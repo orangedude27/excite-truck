@@ -67,7 +67,7 @@ typedef struct QuadVtx {
     f32 s, t;         /* 0x10, 0x14: texture coordinates */
 } QuadVtx;
 
-#define QUAD_INDEXES lbl_802F9FB0 /* {0, 1, 3, 0, 3, 2}: the quad's two triangles */
+#define QUAD_INDEXES sQuadIndexes /* {0, 1, 3, 0, 3, 2}: the quad's two triangles */
 #define FLOAT_ZERO lbl_805635FC   /* 0.0f, this unit's float zero in .sdata2 */
 #define RAND_SCALE lbl_80563608   /* 1.0e7f: fixed-point scale of the random
                                     * steps updateOverlayQuadWander adds to a quad */
@@ -382,7 +382,7 @@ void drawOverlayQuad(OverlayQuad *quad) {
     extern void DrawList_beginMode2Draw(int, QuadMtx *);
     extern void DrawList_SubmitTriangles(QuadVtx *, int, u16 *, int);
     extern void DrawList_RestoreNormalMode(void);
-    extern unsigned short lbl_802F9FB0[6];
+    extern unsigned short sQuadIndexes[6];
     QuadVtx __declspec(align(16)) vtx[4];
     QuadMtx world, local;
     QuadVtx v0, v1, v2, v3;
