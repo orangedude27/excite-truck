@@ -150,36 +150,36 @@ extern void *lookupActionSequence();
 #pragma scheduling invalid_target
 #pragma cplusplus on
 #pragma opt_strength_reduction off
-extern "C" void initActionSequenceEffect(void) {
+/* Starts the action-sequence effect: activates it, creates the "rumble.sfx" 3D sound at full volume, loads "actseq.val", and loads the contest manager's "action_sequence_file" override when present. */ extern "C" void initActionSequenceEffect(void) {
 #pragma push
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-    struct Mgr { virtual void v0(); virtual int v1(void *); virtual void v2(); virtual char *v3(void *); };
+    struct ValueNode { virtual void v0(); virtual int has(char *); virtual void v2(); virtual char *get(char *); };
     extern char gActionSequenceEffect[];
     extern signed char gActionSequenceEffectActive;
     extern void *createSound3D(void *, int, void *, void *);
     extern void loadActionSequences(char *);
     extern void *getContestSlotEntry(void *);
-    extern void **__AXFXGetLfoSinTable_801769CC(void);
-    static char s0[] = "rumble.sfx";
-    static char s1[] = "actseq.val";
-    static char s2[] = "action_sequence_file";
-    void *obj;
-    void *manager;
-    Mgr *m;
+    extern void **getRaceStateBlock(void);
+    static char rumbleFile[] = "rumble.sfx";
+    static char actSeqVal[] = "actseq.val";
+    static char aseFileKey[] = "action_sequence_file";
+    void *rumbleSound;
+    void *slotEntry;
+    ValueNode *node;
     gActionSequenceEffectActive = 1;
-    obj = createSound3D(s0, 5, gActionSequenceEffect + 8, gActionSequenceEffect + 0x14);
-    *(void **)gActionSequenceEffect = obj;
-    if (obj != 0) {
-        *(float *)((char *)obj + 0x6C) = 100.0f;
+    rumbleSound = createSound3D(rumbleFile, 5, gActionSequenceEffect + 8, gActionSequenceEffect + 0x14);
+    *(void **)gActionSequenceEffect = rumbleSound;
+    if (rumbleSound != 0) {
+        *(float *)((char *)rumbleSound + 0x6C) = 100.0f;
     }
-    loadActionSequences(s1);
-    manager = getContestSlotEntry(*__AXFXGetLfoSinTable_801769CC());
-    m = *(Mgr **)((char *)manager + 0x20);
-    if (m->v1(s2) != 0) {
-        char *r = m->v3(s2);
-        loadActionSequences(r);
+    loadActionSequences(actSeqVal);
+    slotEntry = getContestSlotEntry(*getRaceStateBlock());
+    node = *(ValueNode **)((char *)slotEntry + 0x20);
+    if (node->has(aseFileKey) != 0) {
+        char *aseFile = node->get(aseFileKey);
+        loadActionSequences(aseFile);
     }
 #pragma pop
 }
