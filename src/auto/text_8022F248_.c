@@ -444,7 +444,7 @@ int randomIntInRange(int, int, int);
  * clamped to +-scrollLimit.  With driftOn, each drift velocity is first pushed
  * back by one driftStep once the quad's translation has left +-driftRange,
  * then takes a random step of +-driftStep and is clamped to +-driftLimit. */
-/* Advance an overlay quad's random-walk scroll offset and drift velocities one frame, clamping each inside its configured limit. */ void updateOverlayQuadWander(OverlayQuad *quad) {
+void updateOverlayQuadWander(OverlayQuad *quad) {
     float scale, value;
     int randRange;
 
