@@ -357,8 +357,9 @@ void releaseBackgroundQuad(void *quad) {
     setCurrentOverlayQuad();
     releaseTextureRef(((OverlayQuad *)quad)->texIndex);
     removeBackgroundQuad(quad);
-    fn_80128668(quad);
+    freeCppObject(quad);
 }
+#undef freeCppObject
 
 /* Copy/configure the transform/related block at +0x24 from src to dst using the
  * current context from getCurrentUIContext, then run the follow-up step mat33Mul. */
