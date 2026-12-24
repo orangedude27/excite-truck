@@ -5,7 +5,7 @@
 #include "revolution/SC/scapi.h" /* SCSoundMode: the console sound mode */
 extern char sNullMixerName[];
 extern char sNullMixerVtable[];
-extern char lbl_8055B4F0;
+extern char sMixerName;
 extern void *lbl_8055B4D8;
 extern int lbl_8055B4DC;
 extern char lbl_8055B4E8;
@@ -144,7 +144,7 @@ void ReloadMixerSettings(void) {
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8 /* "effects_volume" */
 #define CONFIG_KEY_QUALITY lbl_8055B4E0          /* "quality": the sound quality */
 #define DEFAULT_EFFECTS_VOLUME maxMixerVolume    /* 1.0f */
-#define MIXER_CALLBACK_NAME lbl_8055B4F0       /* "Mixer": the reload hook's name */
+#define MIXER_CALLBACK_NAME sMixerName       /* "Mixer": the reload hook's name */
 #define gMixerReloadSlot lbl_8055B4DC          /* that hook's slot, freed on shutdown */
 #define MIXER_SELECTED_OFFSET 0x1C             /* registry field holding the index */
 #define OPTIONS_SECTION_SOUND 4                /* the [SOUND] options section */
