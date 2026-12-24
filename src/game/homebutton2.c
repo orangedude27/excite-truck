@@ -45,7 +45,7 @@ s32 HomeMenu_isWidescreen(void) {
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-s32 fn_802EC4E8(s32 arg0) {
+s32 loadHomeBtn2File(s32 arg0) {
     char sp10[0x40];
     s32 sp8;
     s32 temp_r30;
@@ -143,10 +143,10 @@ void initHomeButtonChannel2(void) {
     memset(buffer, 0, 0x80000);
     *(s32 *)(resources + 0x24) = 0x80000;
     *(s32 *)(resources + 0x1C) = SCGetLanguage();
-    *(s32 *)(resources + 0x00) = fn_802EC4E8((s32)getHomeBtnArchiveName());
-    *(s32 *)(resources + 0x04) = fn_802EC4E8((s32)file04Path);
-    *(s32 *)(resources + 0x08) = fn_802EC4E8((s32)file08Path);
-    *(s32 *)(resources + 0x0C) = fn_802EC4E8((s32)file0CPath);
+    *(s32 *)(resources + 0x00) = loadHomeBtn2File((s32)getHomeBtnArchiveName());
+    *(s32 *)(resources + 0x04) = loadHomeBtn2File((s32)file04Path);
+    *(s32 *)(resources + 0x08) = loadHomeBtn2File((s32)file08Path);
+    *(s32 *)(resources + 0x0C) = loadHomeBtn2File((s32)file0CPath);
     *(s32 *)(resources + 0x14) = zero;
     *(s32 *)(resources + 0x18) = zero;
     *(s32 *)(resources + 0x20) = zero;
@@ -159,7 +159,7 @@ void initHomeButtonChannel2(void) {
     buffer = (void *)operatorNewArray(0x19000, uiBufferName);
     gHomeBtn2UiBuffer = (s32)buffer;
     memset(buffer, zero, 0x19000);
-    gHomeBtn2UiRes = fn_802EC4E8((s32)uiResPath);
+    gHomeBtn2UiRes = loadHomeBtn2File((s32)uiResPath);
     initHomeButton(resources);
     gHomeBtn2Ready = 1;
 }
@@ -180,7 +180,7 @@ extern void *memset(void *, int, unsigned int);
 
 /* Home-button channel 2's resource block at gHomeBtn2Resources: initHomeButtonChannel2() fills it
  * in at start-up and shutdownHomeButtonChannel2() releases it at shutdown.  The handles are
- * what fn_802EC4E8() returns for the names after this file's string block. */
+ * what loadHomeBtn2File() returns for the names after this file's string block. */
 struct HomeBtn2Resources {
     s32 homeBtnArc;   /* 0x00: the per-language homeBtn_*.arc file */
     s32 file04;       /* 0x04: file opened from base + 0x100 */
