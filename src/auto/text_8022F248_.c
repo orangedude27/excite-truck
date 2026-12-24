@@ -19,7 +19,8 @@ typedef struct QuadMtx {
     f32 m[4][3];
 } QuadMtx;
 
-typedef struct { f32 x, y, z; } Vec3_8022FF10;
+typedef struct { f32 x, y, z; } Vec3;
+typedef Vec3 Vec3_8022FF10;
 
 typedef struct OverlayQuad {
     QuadMtx mtx;      /* 0x00: transform, composed with the current one on draw */
