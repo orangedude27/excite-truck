@@ -435,10 +435,6 @@ void releaseMixerVolumeHandle(void **handlePtr) {
 }
 #pragma pop
 
-extern float maxMixerVolume;
-extern float minMixerVolume;
-extern float scaleByVolumeHandles(float);
-extern void UpdateMasterVolume(float *);
 extern int fn_80128668(void);
 #pragma push
 #pragma inline_depth(0)
