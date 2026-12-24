@@ -270,7 +270,7 @@ extern "C" void loadJumpCamCircles(void) {
 #pragma pop
 
 /* Load the feedback-SFX value file, read the effects-volume option and create the two feedback sounds. */ void loadFeedbackSfx(void) {
-    T8026B644 *cfg = (T8026B644 *)sJumpCamConfig;
+    JumpCamSfxConfig *cfg = (JumpCamSfxConfig *)sJumpCamConfig;
     loadJumpCamCircles();
     LoadFloatOption(4, cfg->b, &sFeedbackSfxVolume);
     createFeedbackSound((void **)&heartSfx, cfg->c);
