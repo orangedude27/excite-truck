@@ -217,7 +217,7 @@ s32 __OSSetIdleLEDMode(u32 mode) {
 #define in_args ((u32*)StmImInBuf)
 
     if (!StmReady) {
-        return -6;
+        return STM_ERR_NOT_READY;
     }
 
     in_args[0] = mode;
