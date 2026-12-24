@@ -209,7 +209,7 @@ void initSoundMixer(int initBackends) {
 }
 
 /* Return the number of registered sound devices in the mixer registry. */
-/* Return the number of registered sound devices in the mixer registry. */ int GetMixerDeviceCount(void) { return MIXER_DEVICE_COUNT; }
+int GetMixerDeviceCount(void) { return MIXER_DEVICE_COUNT; }
 
 int GetMixerDevice(int index) {
     /* Return the sound-device handle registered at the given slot of the mixer
