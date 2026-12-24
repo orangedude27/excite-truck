@@ -82,7 +82,7 @@ inline void Copy6Floats(register f32* dst, register const f32* src) {
     gxdt->gxDirtyFlags |= GX_DIRTY_PROJECTION;
 }
 
-void GXGetProjectionv(f32 proj[GX_PROJECTION_SZ]) {
+/* GX SDK: read the cached projection back into a 7-float array: element 0 is the projection type flag (0 = perspective), the rest are the stored projection registers. */ void GXGetProjectionv(f32 proj[GX_PROJECTION_SZ]) {
     proj[0] = gxdt->projType != GX_PERSPECTIVE ? 1.0f : 0.0f;
     LoadProjPS(proj + 1);
 }
