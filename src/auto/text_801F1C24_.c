@@ -1532,8 +1532,7 @@ void fn_801F3D34(void *arg0, int arg1, void *arg2) {
     *(float *)((char *)temp_r3 + 0x14) = temp_f31;
     (*(int *)((char *)temp_r31 + 8))++;
 }
-#pragma scheduling on
-#pragma processor default
+#pragma pop
 /* Empty stub. */
 /* Empty per-element constructor for the 0x18-byte record array built in fn_801F3D34 (does nothing). */ void noopArrayElementConstructor(void) {
 
