@@ -5114,24 +5114,11 @@ extern char sUsbCloseFailureMsg[];
 extern u32 gWudReady;
 
 
-void WUDStoredLinkKeyCallback(void *msg);
-extern void *WUDiGetNewDevInfo(void);
-extern const char sWudSourceFileName;
-
-extern u8 gWudStringTable[];
-extern u8 gWudDevInfo[];
-
-
 u8 WUDGetLinkNumber(void);
 
-
-extern s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks);
 #pragma push
 #pragma scheduling on
 #pragma pop
-extern u32 euartEnabled;
-extern char btmWrongDevHandleStr[];
-extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
 extern u8 btaHhDebugStrings[];
 extern char lbl_80319EC0[];
