@@ -5,10 +5,6 @@
 typedef struct { double a, b, c, d, e, f, g, h; } LineInfoKey;
 /* One slot of the lineInfoCache table: the resource, its name, its reference count. */
 typedef struct LineInfoCacheEntry { void *obj; unsigned char name[0x40]; int ref; } LineInfoCacheEntry;
-/* Temporary aliases while the scattered uses below are renamed. */
-#define Key64 LineInfoKey
-#define CacheEntry LineInfoCacheEntry
-#define CacheSrc LineInfoValueFile
 extern int strcmp(const char *, const char *);
 extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
