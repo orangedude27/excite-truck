@@ -486,13 +486,14 @@ void fn_8000F884(void) {
     extern s32 lbl_80558AA0;
     extern s32 lbl_80558A9C;
     extern f32 lbl_8055D4D8;
+    extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4;
     s32 *tab = gGlyphIndexTable;
     char *base = (char *)tab;
     s32 count;
     u32 id;
-    u32 id2;
+u32 __repair_phase_id;
     s32 handle;
-s32 __repair_result_handle;
+    
     f32 c;
     u8 *p;
     s32 n;
@@ -526,20 +527,20 @@ s32 __repair_result_handle;
                 *(f32 *)(p + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], n);
                 *(f32 *)(p + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], n);
             }
-            c = 13.0f;
+            c = lbl_805602E8;
             ((f32 *)sArtSetHolderObject)[0] = c;
             ((f32 *)sArtSetHolderObject)[1] = c;
             ((f32 *)sArtSetHolderObject)[3] = c;
             ((f32 *)sArtSetHolderObject)[2] = c;
         }
     } else {
-        id2 = lbl_80558A9C;
-        handle = ArtSetGet(id2);
+        __repair_phase_id = lbl_80558A9C;
+        handle = ArtSetGet(__repair_phase_id);
         sArtSetHolderObject[0x14] = handle;
         if (handle == 0) {
-            Abend_Log(lbl_802FC5CC, id2);
+            Abend_Log(lbl_802FC5CC, __repair_phase_id);
         } else if (countArtSetEntries(handle) < 4) {
-            Abend_Log(lbl_802FC590, id2);
+            Abend_Log(lbl_802FC590, __repair_phase_id);
             releaseArtSet(sArtSetHolderObject[0x14]);
         } else {
             sArtSetHolderObject[0x15] = 0x66000000;
@@ -551,7 +552,7 @@ s32 __repair_result_handle;
                 *(f32 *)(p + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], n);
                 *(f32 *)(p + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], n);
             }
-            c = 23.0f;
+            c = lbl_805602EC;
             ((f32 *)sArtSetHolderObject)[0] = c;
             ((f32 *)sArtSetHolderObject)[1] = c;
             ((f32 *)sArtSetHolderObject)[3] = c;
@@ -559,9 +560,9 @@ s32 __repair_result_handle;
         }
     }
     if (count > 2) {
-        lbl_8055D4D8 = 128.0f;
+        lbl_8055D4D8 = lbl_805602F0;
     } else {
-        lbl_8055D4D8 = 240.0f;
+        lbl_8055D4D8 = lbl_805602F4;
     }
     if (count == 1) {
         tab[1] = 0;
@@ -1195,7 +1196,7 @@ void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
     register u32 *configA, *configB;
     register Unk0x18 *base, *current, *following;
     register f32 temp_f0, temp_f4, temp_f5, temp_f6, temp_f7, temp_f8, temp_f9;
-    u32 word;
+    s32 word;
     s32 a0, a1, a2, b0, b1, b2;
     register s32 value484, value488;
     s32 temp;
@@ -1284,11 +1285,11 @@ void fn_80010D88(f64 farg0, f64 farg1, f64 farg2) {
     register Unk0x18 *following;
     register s32 value484;
     register s32 value488;
-    f32 temp_f0;
-    f32 temp_f5;
-    f32 temp_f6;
-    f32 temp_f4_2;
-    f32 temp_f4_1;
+    register f32 temp_f0;
+    register f32 temp_f5;
+    register f32 temp_f6;
+    register f32 temp_f4_2;
+    register f32 temp_f4_1;
     u32 word;
 
     index = gQueuedQuadCount;
@@ -1438,9 +1439,9 @@ void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
     char *n;
     base = (Unk80350F88 *)&gHudList0;
     idx = base->unk_0x288;
-    n = name;
     base->unk_0x288 = idx + 1;
     entry = &base->entries[idx];
+    n = name;
     strncpy((char *)entry->name, n, 0x28);
     entry->unk_0x28 = 0;
     entry->unk_0x2C = a2;
@@ -1523,8 +1524,9 @@ void addTextToHudList2(char *name, s32 id) {
     }
 }
 #pragma push
+#pragma optimization_level 3
 #pragma use_lmw_stmw off
-#pragma scheduling 603
+#pragma scheduling off
 void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     s32 idx;
     Unk80350F88 *base;
@@ -2767,12 +2769,13 @@ void fn_8000EF74(register s32 arg0) {
     if (*(s32 *)((u8 *)&gHudList2 + 0x288) != 0) {
         if (arg0 < 0) temp_f29 = getHudScreenCenterX();
         else temp_f29 = getLayoutRegionBaseX(arg0);
-        root = (u8 *)&gHudList2;
-        entry1 = root;
+        entry1 = root = (u8 *)&gHudList2;
         temp_f30 = gFloatZero;
-        for (i1 = 0; i1 < *(s32 *)(root + 0x288); i1++) {
+        i1 = 0;
+        while (i1 < *(s32 *)(root + 0x288)) {
             temp_f30 += getCenterItemScale(*(s32 *)(entry1 + 0x40));
             entry1 += 0x40;
+            i1++;
         }
         temp_f30 *= (f32)gUiTextScaleDivisor;
         temp_f28 = getHudListTop(arg0, temp_f30);
