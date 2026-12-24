@@ -96,7 +96,7 @@ extern const char lbl_80322094[];
 extern const char lbl_80322070[];
 extern const char sndAxManagerCppName[];
 extern const char zeroBufferNotCreatedMsg[];
-extern const char lbl_80322790[];
+extern const char sndBasicSoundCppName[];
 extern const char lbl_80322830[];
 extern const char lbl_80322858[];
 extern const char lbl_80322708[];
@@ -4725,7 +4725,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail10BasicSoundFv(void *self) {
         sends[i] *= GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_800F87F8(UF(void *, 0x10), i);
         valid = 0;
         if (i >= 0 && i < 4) valid = 1;
-        if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322790, 0x377, lbl_803227A4, i, 0, 4);
+        if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x377, lbl_803227A4, i, 0, 4);
         sends[i] = ((UpdSound *)self)->aux[i] * sends[i];
     }
     p->p28(f31);
@@ -4806,7 +4806,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail10BasicSoundFi(void *this
         if (priority <= 0x7F) valid = 1;
     }
     if (!valid) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322790, 0x202, lbl_803227EC, priority, 0, 0x7F);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x202, lbl_803227EC, priority, 0, 0x7F);
     }
     *(char *)((char *)this_ + 0x74) = priority;
     void *player = *(void **)((char *)this_ + 0x10);
@@ -4820,7 +4820,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail10BasicSoundFi(void *this
 extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf(void *sound, float volume) {
     /* Sets the initial volume at +0x8C, asserting that volume is non-negative. */
     if (!(volume >= 0.0f)) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322790, 0x216, lbl_80322830);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x216, lbl_80322830);
     }
     *(float *)((char *)sound + 0x8C) = volume;
 }
@@ -4838,7 +4838,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail10BasicSoundFfi(void *this_, floa
     float currentVolume;
 
     if (!(volume >= 0.0f)) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322790, 0x225, lbl_80322830);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x225, lbl_80322830);
     }
     SoundFields *sound = (SoundFields *)this_;
     s32 fadeDuration = sound->fadeDuration;
@@ -4858,7 +4858,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail10BasicSoundFfi(void *this_, floa
 extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800E9AAC(void *sound, float volume) {
     /* Sets the initial volume at +0x98, asserting that volume is non-negative. */
     if (!(volume >= 0.0f)) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322790, 0x234, lbl_80322858);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x234, lbl_80322858);
     }
     *(float *)((char *)sound + 0x98) = volume;
 }
