@@ -1467,8 +1467,6 @@ static void gki_remove_pool_from_list_local(UINT8 pool_id)
 }
 
 extern s32 gkiOsMalloc(void);
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw reset
 extern void gkiExceptionHandler();
 extern void gkiPoolFree();
 extern char lbl_80314240[];
