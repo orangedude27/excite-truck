@@ -645,7 +645,7 @@ extern char lbl_8033BE70[];
 
 /* One sound class in the manager's list table: nine of these at +0x14, one per
  * SndClass, all pointing into the single array at +0x0C whose size is +0x10
- * (SoundMgr_insertSoundIntoClassList inserts into them and shifts the later ones, fn_80208620 removes). */
+ * (SoundMgr_insertSoundIntoClassList inserts into them and shifts the later ones, SoundMgr_removeSound removes). */
 typedef struct SndClassList {
     SoundMgrObj *items;     /* the class's objects, in the shared array */
     signed long count;
@@ -812,7 +812,7 @@ extern "C" signed long SoundMgr_isPositionalClass(void* soundMgr, signed long sn
 extern char lbl_8033BE80[];
 #pragma push
 #pragma opt_common_subs off
-extern "C" void fn_80208620(void* arg0, void* arg1) {
+extern "C" void SoundMgr_removeSound(void* arg0, void* arg1) {
     typedef struct { int *ptr; int count; } Ent;
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
     Hdr *h = (Hdr*)arg0;

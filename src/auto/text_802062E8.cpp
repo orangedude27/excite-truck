@@ -62,7 +62,7 @@ public:
 extern char soundBaseVtable;
 __declspec(section ".rodata") extern char soundBaseVtable;
 extern int gSoundManager;
-extern "C" void fn_80208620(int, void *);
+extern "C" void SoundMgr_removeSound(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
 extern "C" void SoundDash_update(void*, int, int);
@@ -393,7 +393,7 @@ extern "C" void *initSoundBase(void *object, int name, int handle) {
         int voiceHandle = *(int *)((char *)soundObject + 0xC);
         *(void **)soundObject = (void *)&soundBaseVtable;
         if (voiceHandle != 0) {
-            fn_80208620(gSoundManager, soundObject);
+            SoundMgr_removeSound(gSoundManager, soundObject);
             Sound_releaseVoice(gSoundManager, *(int *)((char *)soundObject + 0xC));
             *(int *)((char *)soundObject + 0xC) = 0;
         }
@@ -713,7 +713,7 @@ extern float lbl_8056321C;
 extern float lbl_80563200;
 extern char soundBaseVtable;
 __declspec(section ".rodata") extern char soundBaseVtable;
-extern "C" void fn_80208620(int, void *);
+extern "C" void SoundMgr_removeSound(int, void *);
 extern "C" void Sound_releaseVoice(int, int);
 extern "C" int fn_80128668(void *);
 /* Returns an object to the Sound3D pool and destroys the pool when its use count reaches zero. */
@@ -750,7 +750,7 @@ extern float lbl_805631F8, lbl_805631FC, lbl_80563208;
 #pragma dont_inline on
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_80206D3C(const void *self, const void *list, int count)
+extern "C" void fn_80206D3C(void *self, void *list, int count)
 {
   register unsigned char *p = (unsigned char *) self;
   float vec[3];
@@ -765,37 +765,39 @@ extern "C" void fn_80206D3C(const void *self, const void *list, int count)
     it = (unsigned char *) list;
     for (i = 0; i < count; it += 0xC, ++i)
     {
-      register float *pos = *((float **) (p + 0x74));
-      register unsigned char *item = *((unsigned char **) (it + 4));
+      float *pos = *((float **) (p + 0x74));
+      unsigned char *item = *((unsigned char **) (it + 4));
       float dx = pos[0] - (*((float *) (item + 0x24)));
       vec[0] = dx;
       float dy = pos[1] - (*((float *) (item + 0x28)));
       vec[1] = dy;
       float dz = pos[2] - (*((float *) (item + 0x2C)));
       vec[2] = dz;
-      float outX = ((*((float *) (item + 8))) * dz) + ((dy * (*((float *) (item + 4)))) + ((0, dx * (*((float *) item)))));
-      float outY = (dz * (*((float *) (item + 0x14)))) + ((0, (dx * (*((float *) (item + 0xC)))) + ((0, dy * (*((float *) (item + ((unsigned long long) 0x10))))))));
-      float outZ = (dz * (*((float *) (item + 0x20)))) + ((dy * (*((float *) (item + 0x1C)))) + (dx * (*((float *) (item + 0x18)))));
+      float m01 = *((float *) (item + 4));
+      float m00 = *((float *) item);
+      float m11 = *((float *) (item + 0x10));
+      float m10 = *((float *) (item + 0xC));
+      float m21 = *((float *) (item + 0x1C));
+      float m20 = *((float *) (item + 0x18));
+      float m02 = *((float *) (item + 8));
+      float m12 = *((float *) (item + 0x14));
+      float m22 = *((float *) (item + 0x20));
+      float outX = (dz * m02) + ((dx * m00) + (dy * m01));
+      float outY = (dz * m12) + ((dx * m10) + (dy * m11));
+      float outZ = (dz * m22) + ((dx * m20) + (dy * m21));
       vec[0] = outX;
       vec[1] = outY;
       vec[2] = outZ;
       float dot = PSVECDotProduct(vec, vec);
       float radius = margin + (*((float *) (p + 0x6C)));
-      dummy_label_833452:
-      ;
-
-      ;
-      ;
-      ;
-      ;
-      ;
       if (dot < (radius * radius))
       {
         float value = *((float *) (p + 8));
         p[0x64] = 1;
         value = (value < threshold) ? (value) : (threshold);
-        float scaled = (0, value * Sound3D_distanceScale(vec, *((float *) (p + 0x6C))));
-        *((float *) (p + 0x68)) = ((*((float *) (p + 0x68))) > scaled) ? (*((float *) (p + 0x68))) : (scaled);
+        float scaled = value * Sound3D_distanceScale(vec, *((float *) (p + 0x6C)));
+        float cur = *((float *) (p + 0x68));
+        *((float *) (p + 0x68)) = (cur > scaled) ? cur : scaled;
       }
     }
 
