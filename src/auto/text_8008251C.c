@@ -725,7 +725,7 @@ extern char btmSecConnectReqFromNotPairedStr[];
 extern u32 euartEnabled;
 extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
-extern char lbl_8031A50C[];
+extern char sdpNoBufForSearchRspStr[];
 extern u8 lbl_80317298[];
 extern UINT8 lbl_802EED40[];
 extern void sdp_deactivate_ccb(void *);

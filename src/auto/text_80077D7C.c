@@ -725,7 +725,7 @@ extern char btmSecConnectReqFromNotPairedStr[];
 extern u32 euartEnabled;
 extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
-extern char lbl_8031A50C[];
+extern char sdpNoBufForSearchRspStr[];
 extern u8 lbl_80317298[];
 extern UINT8 lbl_802EED40[];
 extern void sdp_deactivate_ccb(void *);
@@ -4343,7 +4343,7 @@ build_response:
     buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (buf == NULL) {
         if (btcb[0x4630] >= 1) {
-            bteLogMsg0(0xA0000, lbl_8031A50C);
+            bteLogMsg0(0xA0000, sdpNoBufForSearchRspStr);
         }
         return;
     }
@@ -4485,7 +4485,7 @@ static void process_service_search_attr_req(tCONN_CB *p_ccb, UINT16 trans_num,
     p_buf = (BT_HDR *)GKI_getpoolbuf(2);
     if (p_buf == NULL) {
         if (btcb[0x4630] >= 1)
-            bteLogMsg0(0xA0000, lbl_8031A50C);
+            bteLogMsg0(0xA0000, sdpNoBufForSearchRspStr);
         return;
     }
 
