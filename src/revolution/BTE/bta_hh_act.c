@@ -457,7 +457,7 @@ void bta_hh_ctrl_dat_act(tBTA_HH_DEV_CB *p_cb, tBTA_HH_DATA *p_data)
 		break;
 
 	case BTA_HH_GET_PROTO_EVT:
-		hs_data.rsp_data.proto_mode = (UINT8)*data; // ?
+		hs_data.rsp_data.proto_mode = (UINT8)*data;
 		break;
 
 	default:
