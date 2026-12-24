@@ -46,7 +46,8 @@ void *deleteArtSetHolder(void *self, int deleteFlag) {
 }
 #pragma push
 #pragma processor 750
-/* Draw a screen-filling fade quad: set the fade blend, clamp 255*opacity into an alpha byte and cover the screen with it, then restore the normal draw mode. */ void drawScreenFade(float opacity) {
+/* Draw a screen-filling fade quad: set the fade blend, clamp 255*opacity into an alpha byte and cover the screen with it, then restore the normal draw mode. */
+void drawScreenFade(float opacity) {
     int color;
     DrawList_beginOrthoDefault();
     color = ((int)(sFadeAlpha255 * opacity) > 0) ? (int)(sFadeAlpha255 * opacity) : 0;
