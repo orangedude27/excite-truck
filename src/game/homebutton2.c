@@ -66,7 +66,7 @@ extern s32 gWpadInfo[];
 extern s32 gHomeBtn2UiBuffer, gHomeBtn2UiRes;
 extern u8 gHomeBtn2Ready;
 extern u8 lbl_8055D2F0;
-extern f32 kHomeBtn2Zero, lbl_805651E4, lbl_805651E8, lbl_805651EC;
+extern f32 kHomeBtn2Zero, lbl_805651E4, kHomeBtn2One, lbl_805651EC;
 extern u8 SCGetLanguage(void);
 extern void selectHeapRing(void);
 extern void initHomeButton(void *);
@@ -139,7 +139,7 @@ void initHomeButtonChannel2(void) {
     *(s32 *)(resources + 0x18) = zero;
     *(s32 *)(resources + 0x20) = zero;
     ((f32 *)resources)[0x2C / 4] = lbl_805651E4;
-    ((f32 *)resources)[0x30 / 4] = lbl_805651E8;
+    ((f32 *)resources)[0x30 / 4] = kHomeBtn2One;
     ((f32 *)resources)[0x28 / 4] = lbl_805651EC;
     setHeapPendingSize(0x20);
     selectHeapRing();
@@ -314,7 +314,7 @@ extern void GXSetProjection(void *, int);
 extern void drawHomeButtonOverlay(void);
 extern void gxInitRenderState(void);
 extern s32 HomeMenu_isWidescreen(void);
-extern float kHomeBtn2Zero, lbl_805651E8, lbl_805651F0, lbl_805651F4;
+extern float kHomeBtn2Zero, kHomeBtn2One, lbl_805651F0, lbl_805651F4;
 extern float lbl_805651F8, lbl_805651FC, lbl_80565200, lbl_80565204, lbl_80565208;
 #pragma dont_inline on
 /* Set up GX for the Home menu's 2D overlay while the menu is active: viewport
@@ -324,7 +324,7 @@ extern float lbl_805651F8, lbl_805651FC, lbl_80565200, lbl_80565204, lbl_8056520
 void HomeMenu_setupGXForOverlay(void) {
 #define gHomeMenuActive HomeMenu_active
 #define gViewportOrigin kHomeBtn2Zero
-#define gViewportFar lbl_805651E8
+#define gViewportFar kHomeBtn2One
 #define gOrthoTop lbl_805651F0
 #define gOrthoBottom lbl_805651F4
 #define gOrthoLeftWide lbl_805651F8
