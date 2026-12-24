@@ -3316,7 +3316,7 @@ extern void fn_80089E40(void *, u8, void *);
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
 extern char l2caDisconnectRspLogStr[];
-extern char lbl_80318090[];
+extern char l2capNoBufDiscRspStr[];
 
 
 extern void l2c_csm_closed(void *, u16, void *);

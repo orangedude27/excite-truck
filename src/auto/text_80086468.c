@@ -679,7 +679,7 @@ extern u8 btaHhDebugStrings[];
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
 extern char l2caDisconnectRspLogStr[];
-extern char lbl_80318090[];
+extern char l2capNoBufDiscRspStr[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern void l2c_link_hci_conn_req(u8 *bd_addr);
 extern u8 l2cuGetDefaultLinkRole(void);
@@ -18762,7 +18762,7 @@ BOOLEAN L2CA_DisconnectRsp(UINT16 cid)
     if (p_ccb == NULL) {
         if (l2cb_trace_level >= BT_TRACE_LEVEL_WARNING) /* "L2CAP - no CCB for L2CA_disc_rsp, CID: %d" */
         {
-            bteLogMsg1(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, lbl_80318090, cid);
+            bteLogMsg1(TRACE_LAYER_L2CAP | TRACE_TYPE_WARNING, l2capNoBufDiscRspStr, cid);
         }
         return FALSE;
     }
@@ -18874,7 +18874,7 @@ extern void fn_80089E40(void *, u8, void *);
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
 extern char l2caDisconnectRspLogStr[];
-extern char lbl_80318090[];
+extern char l2capNoBufDiscRspStr[];
 u8 setL2capTraceLevel(u8 level) {
 #define L2CAP_TRACE_LEVEL_QUERY 0xFF /* 0xFF means "read without changing" */
     /* Set the L2CAP trace level in l2cb, or read it unchanged for the query value. */
