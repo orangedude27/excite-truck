@@ -1915,8 +1915,6 @@ void fn_801958D8(void *arg0) {
 
 #pragma scheduling on
 void fn_80195B28(void *arg0, float arg1) {
-char *__repair_addr;
-
     float *p = (float *)arg0;
     float *table;
     float value;
@@ -1929,9 +1927,7 @@ char *__repair_addr;
     if (p[0x234 / 4] < p[0x26C / 4] || 0.0f != arg1) {
         table = (float *)__AXFXGetLfoSinTable_801769CC();
         if (((0x180201u - (tableValue = *(unsigned int *)((char *)table + 4))) | (tableValue - 0x180201u)) >> 31) {
-__repair_addr = (char *)((char *)arg0 + 0x268);
-
-            index = *(int *)(__repair_addr);
+            index = *(int *)((char *)arg0 + 0x268);
             selected = (unsigned int)__cntlzw(index - 1) >> 5;
             table = lbl_80333308;
             if (selected)
@@ -2671,22 +2667,16 @@ void fn_80196AA0(void *arg0)
   volatile float slots[2];
   int state = 0;
   float difference;
-  void *outputBase;
-  void *inputBase;
-  void *out;
   float vecA[3];
   float vecB[3];
   difference = (*((float *) (((char *) arg0) + 0x26C))) - (*((float *) (((char *) arg0) + 0x218)));
-  if (difference < limits[0])
+  for (state = 0; state < 2; state++)
   {
-    goto out;
+    if (difference < limits[state])
+    {
+      break;
+    }
   }
-  state = 1;
-  if (difference >= limits[1])
-  {
-    state = 2;
-  }
-  out:
   {
     void *flags = *((void **) (((char *) arg0) + 0x298));
     if (((*((unsigned char *) (((char *) flags) + 0x17C))) == 0) || ((*((unsigned char *) (((char *) flags) + 0x108))) == 0))
@@ -2718,6 +2708,8 @@ void fn_80196AA0(void *arg0)
   case0:
   {
     void *object = *((void **) (((char *) arg0) + 0x294));
+    void *outputBase;
+    void *inputBase;
     float factor = lbl_80562258;
     vecA[0] = (*((float *) (((char *) object) + 0x88))) * factor;
     vecA[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
@@ -2751,6 +2743,7 @@ void fn_80196AA0(void *arg0)
       {
         void *object = *((void **) (((char *) arg0) + 0x294));
         float factor = lbl_8056225C;
+        void *out;
         vecB[0] = (*((float *) (((char *) object) + 0x88))) * factor;
         vecB[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
         vecB[2] = (*((float *) (((char *) object) + 0x90))) * factor;
@@ -2845,7 +2838,6 @@ extern int fn_80197FE4(void *, void *);
 extern int readProxPairDelta(void *, int, float *);
 extern int readProxPairSpeedDelta(void *, int, float *);
 extern int lbl_802F9578[3];
-#pragma scheduling invalid_target
 void fn_80196DC4(void *arg0)
 {
   struct Cnt
@@ -2893,7 +2885,7 @@ void fn_80196DC4(void *arg0)
   float u;
   float v;
   float w;
-  
+  int s;
   int n;
   int i;
   float zero;
@@ -2931,23 +2923,23 @@ void fn_80196DC4(void *arg0)
   {
     struct Table *t = *((struct Table **) (&defaultProxer));
     struct Entry *e;
-    c2 = *((int *) (obj + 0x290));
-    e = *((struct Entry **) ((((i + (t->count * 2)) * 4) + (t->base + (c2 * t->stride))) + 0x18));
+    s = *((int *) (obj + 0x290));
+    e = *((struct Entry **) ((((i + (t->count * 2)) * 4) + (t->base + (s * t->stride))) + 0x18));
     if (e == 0)
     {
       break;
     }
-    if (((c2 == e->w0C) ? (e->b8) : (e->b10)) == 0)
+    if (((s == e->w0C) ? (e->b8) : (e->b10)) == 0)
     {
       break;
     }
     L.info.e = e;
     if (e != 0)
     {
-      readProxPairDelta(e, c2, &L.info.f[0]);
-      readProxPairSpeedDelta(e, c2, &L.info.f[2]);
-      L.info.b = (c2 == e->w0C) ? (e->b8) : (e->b10);
-      L.info.w = (c2 == e->w0C) ? (e->w14) : (e->w0C);
+      readProxPairDelta(e, s, &L.info.f[0]);
+      readProxPairSpeedDelta(e, s, &L.info.f[2]);
+      L.info.b = (s == e->w0C) ? (e->b8) : (e->b10);
+      L.info.w = (s == e->w0C) ? (e->w14) : (e->w0C);
     }
     else
     {
@@ -3795,7 +3787,7 @@ void fn_801981A0(void *arg0, void *arg1) {
                     o->followTimer = one;
                     var_f1 = (o->laneSide == 1) ? one : gLevelMax;
                     var_f0 = ((o->followLateral - (lbl_8056221C * (lbl_80562174 * var_f1))) > gLevelMin) ? gLevelMax : lbl_805621A4;
-                    var_f1 = o->followBias + ((-var_f0) * (lbl_805622A4 * var_f5));
+                    var_f1 = o->followBias + ((lbl_805622A4 * var_f5) * (-var_f0));
                     var_f1 = (var_f4 < var_f1) ? var_f4 : var_f1;
                     temp_f0_3 = -var_f4;
                     var_f1 = (var_f1 > temp_f0_3) ? var_f1 : temp_f0_3;
