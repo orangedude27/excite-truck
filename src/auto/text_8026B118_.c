@@ -11,7 +11,7 @@ extern unsigned char sJumpCamConfig[];
 /* JumpCam config table at sJumpCamConfig: a = UI/format strings; b = "effects_volume" key; c = "heart.sfx" key; d = "whosh.sfx" key. */
 typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0xC]; unsigned char d[1]; } T8026B644;
 extern int heartSfx, whoshSfx, jumpCamCircleCount;
-extern float lbl_80563D68;
+extern float sOneF;
 extern float lbl_80563D6C, lbl_80563D70, lbl_80563D74, sCurrentGameTime;
 extern unsigned char jumpCamSlotStates[];
 extern void *getRegisteredObject(void);
@@ -95,7 +95,7 @@ extern "C" void addJumpCamCircle(void *entryObject) {
     point.bits = entry->getPair((unsigned int)&sKeyCirclePoint);
     circle[0] = point.values[0];
     circle[1] = point.values[1];
-    circle[2] = entry->getFloat((unsigned int)&sKeyCircleRadius, lbl_80563D68);
+    circle[2] = entry->getFloat((unsigned int)&sKeyCircleRadius, sOneF);
 }
 #pragma scheduling on
 #pragma cplusplus reset
@@ -196,7 +196,7 @@ extern "C" void loadJumpCamCircles(void) {
         int off = arg0 << 4;
         struct Ent *e = (struct Ent *)((char *)jumpCamSlotStates + off);
         if (e->on != 0) {
-            if ((*(int *)(p + 0x2620) >= 2 && t - e->t > lbl_80563D68) ||
+            if ((*(int *)(p + 0x2620) >= 2 && t - e->t > sOneF) ||
                 t - ((struct Ent *)((char *)jumpCamSlotStates + off))->t > lbl_80563D6C) {
                 unsigned char *o;
                 e->on = 0;
@@ -246,8 +246,8 @@ extern "C" void loadJumpCamCircles(void) {
                 tab += 3;
                 j++;
             }
-            if (t - ((struct Ent *)((char *)jumpCamSlotStates + off))->t < lbl_80563D68 && *(int *)(p + 0x2620) == 0) {
-                if (*(float *)(p + 0x64) - QueryGroundHeightAtXZ(p + 0x6C, *(float *)(p + 0x60), *(float *)(p + 0x68)) > lbl_80563D68) {
+            if (t - ((struct Ent *)((char *)jumpCamSlotStates + off))->t < sOneF && *(int *)(p + 0x2620) == 0) {
+                if (*(float *)(p + 0x64) - QueryGroundHeightAtXZ(p + 0x6C, *(float *)(p + 0x60), *(float *)(p + 0x68)) > sOneF) {
                     unsigned char *o;
                     e->on = 1;
                     o = (unsigned char *)whoshSfx;
