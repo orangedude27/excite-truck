@@ -10,6 +10,7 @@ extern void createFeedbackSound(void **, void *);
 extern unsigned char sJumpCamConfig[];
 /* JumpCam config table at sJumpCamConfig: a = UI/format strings; b = "effects_volume" key; c = "heart.sfx" key; d = "whosh.sfx" key. */
 typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0xC]; unsigned char d[1]; } T8026B644;
+typedef T8026B644 JumpCamSfxConfig;
 extern int heartSfx, whoshSfx, jumpCamCircleCount;
 extern float sOneF;
 extern float sThreeF, sJumpCamActiveValue, sJumpCamInactiveValue, sCurrentGameTime;
