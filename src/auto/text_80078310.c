@@ -573,7 +573,7 @@ typedef struct t_l2c_ccb_view {
 #define L2CAP_CHNL_CONNECT_TOUT_EXT  120
 
 extern void l2c_init(void);
-extern char lbl_803181F0[];
+extern char l2capNoBufSetIdleTimeoutStr[];
 extern void fn_80089E40(void *, u8, void *);
 extern u8 btaHhDebugStrings[];
 extern char lbl_8031801C[];
