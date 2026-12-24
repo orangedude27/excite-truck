@@ -250,7 +250,7 @@ copied:
     return line;
 }
 #pragma scheduling on
-/* First of two empty hooks lookupLineInfo runs on a freshly built CacheResource before caching it (its twin is lineInfoResourceInitHook2). */ void lineInfoResourceInitHook1(CacheResource *lineInfo) {
+/* First of two empty hooks lookupLineInfo runs on a freshly built CacheResource before caching it (its twin is the second hook below). */ void lineInfoResourceInitHook1(CacheResource *lineInfo) {
 
 }
 
