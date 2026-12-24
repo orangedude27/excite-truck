@@ -106,7 +106,7 @@ extern double cos(double);
 extern double sin(double);
 extern void invalidateIndex(void *);
 extern void initVehicleParamsDefaults(void *);
-extern void fn_801BDA74(int, float *);
+extern void initVehicleMassRecords(int, float *);
 extern int vehicleSlotIndex, massRecords, csRecords, ccRecords, cxBuffer;
 extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_80562854;
 #pragma push
@@ -167,7 +167,7 @@ void initVehicleSlot(void) {
     o29[0xC] = z2.x; o29[0xD] = z2.y; o29[0xE] = z2.z; o29[0xF] = z2.w;
 
     initVehicleParamsDefaults(buf);
-    fn_801BDA74(idx, buf);
+    initVehicleMassRecords(idx, buf);
 }
 #pragma pop
 /* Alias of fn_80279D40: fill the 0x138-byte vehicle parameter block `params`
@@ -184,7 +184,7 @@ extern char lbl_8055E7A0_c[];
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-void fn_801BDA74(int idx, float *p)
+void initVehicleMassRecords(int idx, float *p)
 {
 int __repair_literal;
 

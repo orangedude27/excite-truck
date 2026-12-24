@@ -100,7 +100,7 @@ extern void fn_8018F2C0(void *, void *);
 extern void resetCarToDefaultAppearance(void *);
 extern void noopStub(void *);
 extern void fn_8017B2D0(void *, float, float, float, float);
-extern void fn_801BDA74(int, void *, float);
+extern void initVehicleMassRecords(int, void *, float);
 extern void fillCarEntry();
 extern void initCarEngineSound();
 extern void Abend_Log(const char *, ...);
@@ -768,7 +768,7 @@ void fn_80182074(void *arg0, void *arg1) {
     *(PhysRecBlock *)(a + 0x4E4) = *(PhysRecBlock *)(a + 0x3AC);
     for (i = 0; i < 7; i++) *(float *)(a + 0x574 + i * 4) = *(float *)(a + 0x43C + i * 4);
     *(int *)(a + 0x590) = *(int *)(a + 0x458); *(int *)(a + 0x594) = *(int *)(a + 0x45C); *(int *)(a + 0x598) = *(int *)(a + 0x460);
-    ((void (*)(int, void *, int, int, float, float, float, float, float, float))fn_801BDA74)(*(int *)(a + 0x1EC), a + 0x32C, *(int *)(a + 0x45C), *(int *)(a + 0x458), *(float *)(a + 0x450), *(float *)(a + 0x44C), *(float *)(a + 0x448), *(float *)(a + 0x444), *(float *)(a + 0x440), *(float *)(a + 0x43C));
+    ((void (*)(int, void *, int, int, float, float, float, float, float, float))initVehicleMassRecords)(*(int *)(a + 0x1EC), a + 0x32C, *(int *)(a + 0x45C), *(int *)(a + 0x458), *(float *)(a + 0x450), *(float *)(a + 0x44C), *(float *)(a + 0x448), *(float *)(a + 0x444), *(float *)(a + 0x440), *(float *)(a + 0x43C));
     node = 0;
     getCCRecordBase(*(int *)(a + 0x1EC), &node);
     *(float *)(a + 0x2450) = ((float *)node)[4]; *(float *)(a + 0x2454) = ((float *)node)[5]; *(float *)(a + 0x2458) = ((float *)node)[6];
@@ -1244,7 +1244,7 @@ extern "C" void resetVehicleState(void *veh) {
     *(float *)(p + 0x26b4) = 0.0f;
     *(float *)(p + 0x26b8) = 0.0f;
     *(float *)(p + 0x26bc) = 0.0f;
-    ((void (*)(int, void *))fn_801BDA74)(*(int *)(p + 0x1ec), p + 0x32c);
+    ((void (*)(int, void *))initVehicleMassRecords)(*(int *)(p + 0x1ec), p + 0x32c);
 
     TrailArrays *ca = (TrailArrays *)p;
     for (n = 0; n < 0xa2; n++) {
@@ -2507,7 +2507,7 @@ extern "C" void applyVehicleTuning(void *car, float a1, float a2, float a3, floa
     x = *(float *)((char *)car + 0x32C);
     *(float *)((char *)car + 0xD4) = x;
     *(float *)((char *)car + 0xE4) = 1.0f / x;
-    fn_801BDA74(*(int *)((char *)car + 0x1EC), (void *)((unsigned int)car + 0x32C), x);
+    initVehicleMassRecords(*(int *)((char *)car + 0x1EC), (void *)((unsigned int)car + 0x32C), x);
     fillCarEntry((char *)carEntryArray + *(int *)((char *)car + 0x1EC) * 0x34, *(int *)((char *)car + 0x1EC));
     initCarEngineSound((char *)gCarStateRecords + *(int *)((char *)car + 0x1EC) * 0x9C, *(int *)((char *)car + 0x1EC));
 }
