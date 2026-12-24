@@ -466,7 +466,7 @@ extern u8 HID_HostOpenDev(u32);
 extern u8 HID_HostRemoveDev(u32);
 extern u8 HID_HostAddDev(u8 *, u16, u8 *);
 extern s32 HID_HostSetSecurityLevel(void *, u8);
-extern char lbl_803152B0[];
+extern char btaHhSdpCmplStatusStr[];
 extern char lbl_803152D0[];
 extern u8 lbl_80559058;
 extern char lbl_80319278[];

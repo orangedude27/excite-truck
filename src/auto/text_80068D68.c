@@ -501,7 +501,7 @@ extern u8 HID_HostOpenDev(u32);
 extern u8 HID_HostRemoveDev(u32);
 extern u8 HID_HostAddDev(u8 *, u16, u8 *);
 extern s32 HID_HostSetSecurityLevel(void *, u8);
-extern char lbl_803152B0[];
+extern char btaHhSdpCmplStatusStr[];
 extern char lbl_803152D0[];
 extern u8 lbl_80559058;
 extern char lbl_80319278[];
@@ -1368,7 +1368,7 @@ u8 fn_80068F94(void) {
         interrupts = OSDisableInterrupts();
         if (offset < 0) goto high_record;
         if (offset >= 0xA) goto high_record;
-        scan_base = record + i + 0x64;
+        scan_base = (u8 *)((u32)record + (u32)i + 0x64);
         goto selected_record;
     high_record:
         scan_base = (u8 *)((u32)record + ((u32)(offset - 0xA) * 0x60u) + 0x424);
@@ -1390,8 +1390,8 @@ u8 fn_80068F94(void) {
     }
     if ((s8)base[0x668] > 0) base[0x668]--;
     if ((s8)base[0x668] == -1) {
-        register s32 interval;
         register u8 timer_state;
+        register s32 interval;
         ((s8 *)base)[0x668] = -2;
         interrupts = OSDisableInterrupts();
         timer_state = wudCB[0x665];
@@ -1463,10 +1463,11 @@ s32 wudSyncBtDeviceInfo(void) {
     } while ((u32)index < 0xA);
 
     debugPrint(lbl_80313238, count);
-    if (SCSetBtDeviceInfoArray(gBtDeviceInfoArray) != 0) {
+    if (SCSetBtDeviceInfoArray(gBtDeviceInfoArray) != 0) { goto __repair_guard_body; }
+return 0x16;
+__repair_guard_body: {
         return 0x19;
     }
-    return 0x16;
 }
 s32 wudHandlePairingDone(void) {
     u8 *record;
@@ -1484,10 +1485,7 @@ s32 wudHandlePairingDone(void) {
             interruptState = OSDisableInterrupts();
             if (i < 0) goto high_record;
             if (i >= 0xA) goto high_record;
-            {
-                u8 *slot = (u8 *)((u32)wudCB + (u32)offset);
-                record = slot + 0x64;
-            }
+            record = (u8 *)((u32)wudCB + (u32)offset + 0x64);
             goto selected_record;
         high_record:
             record = (u8 *)((u32)base + ((u32)(i - 0xA) * 0x60u) + 0x424);
@@ -2148,32 +2146,26 @@ u8 fn_8006A1DC(void) {
     u8 *entry;
     u8 *addr;
     s32 i;
-    u8 *dev;
-    u8 one = 1;
-    u8 zero = 0;
-    u8 two = 2;
-    u32 value = 0x10000;
-    u8 three = 3;
+    WUDDevInfoSlot *dev;
 
-    u8 *p;
     memset(gBtDeviceInfoArray, 0, 0x461);
     SCGetBtDeviceInfoArray(gBtDeviceInfoArray);
     entry = gBtDeviceInfoArray + 1;
     addr = gBtDeviceInfoArray + 7;
     i = 0;
     while (i < gBtDeviceInfoArray[0]) {
-        dev = WUDiGetNewDevInfo();
-        memcpy(dev + 0x40, entry, 6);
-        memcpy(dev, addr, 0x40);
-        dev[0x59] = one;
-        dev[0x5B] = zero;
-        dev[0x5C] = two;
-        if (memcmp(dev, strings + 0x37C, 0x13) == 0) {
-            dev[0x57] = two;
-            *(u16 *)(dev + 0x5E) = value - 0x7F8C;
-            dev[0x58] = three;
-            debugPrint(strings + 0x1CC, dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45]);
-            debugPrint(strings + 0x390, dev);
+        dev = (WUDDevInfoSlot *)WUDiGetNewDevInfo();
+        memcpy(dev->devAddr, entry, 6);
+        memcpy(dev->conf, addr, 0x40);
+        dev->status = 1;
+        dev->flags[1] = 0;
+        dev->flags[2] = 2;
+        if (memcmp(dev->conf, strings + 0x37C, 0x13) == 0) {
+            dev->subclass = 2;
+            dev->hhAttrMask = 0x8074;
+            dev->appID = 3;
+            debugPrint(strings + 0x1CC, dev->devAddr[0], dev->devAddr[1], dev->devAddr[2], dev->devAddr[3], dev->devAddr[4], dev->devAddr[5]);
+            debugPrint(strings + 0x390, dev->conf);
         }
         entry += 0x46;
         addr += 0x46;
@@ -2881,8 +2873,11 @@ void wudRegisterDevice(void) {
     status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
     debugPrint((const char *)(base + 0x5D8), status);
     if (memcmp(info, base + 0x1A0, 0x10) == 0) {
-        dscp.dl_len = 0xD9;
-        dscp.dsc_list = (u8 *)gWudStringTable;
+        {
+            register u8 *dsc = base;
+            dscp.dl_len = 0xD9;
+            dscp.dsc_list = dsc;
+        }
         debugPrint((const char *)(base + 0x5F0));
         argData = *(f64 *)&dscp;
         BTA_HhAddDev(info + 0x40, *(u16 *)(info + 0x5E), info[0x57], info[0x58], &argData);
@@ -6987,7 +6982,7 @@ void bta_hh_sdp_cmpl(void *arg0, u8 *status) {
     u8 eventData[8];
     u8 hciStatus;
     if (sBtaTraceLevel >= 5)
-        bteLogMsg1(0x504, lbl_803152B0, status[0]);
+        bteLogMsg1(0x504, btaHhSdpCmplStatusStr, status[0]);
     memset(eventData, 0, 8);
     eventData[7] = *((u8 *)arg0 + 0x16);
     bdAddrCopy(eventData, (u8 *)arg0 + 8);

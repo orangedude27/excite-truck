@@ -488,7 +488,7 @@ extern u8 HID_HostOpenDev(u32);
 extern u8 HID_HostRemoveDev(u32);
 extern u8 HID_HostAddDev(u8 *, u16, u8 *);
 extern s32 HID_HostSetSecurityLevel(void *, u8);
-extern char lbl_803152B0[];
+extern char btaHhSdpCmplStatusStr[];
 extern char lbl_803152D0[];
 extern u8 lbl_80559058;
 extern char lbl_80319278[];
@@ -6888,7 +6888,7 @@ void bta_hh_sdp_cmpl(void *arg0, u8 *status) {
     u8 eventData[8];
     u8 hciStatus;
     if (sBtaTraceLevel >= 5)
-        bteLogMsg1(0x504, lbl_803152B0, status[0]);
+        bteLogMsg1(0x504, btaHhSdpCmplStatusStr, status[0]);
     memset(eventData, 0, 8);
     eventData[7] = *((u8 *)arg0 + 0x16);
     bdAddrCopy(eventData, (u8 *)arg0 + 8);
