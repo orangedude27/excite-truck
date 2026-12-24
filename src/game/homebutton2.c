@@ -25,7 +25,6 @@ void PumpSystemTasks(void);
   extern s32 ConfigGetAspectRatio(void);
   extern char gHomeBtn2Resources[];
   extern char gHomeBtn2Strings[];
-  extern void *jumptable_8034EA80[];
   void boundedSprintf(void *, s32, void *, s32);
   s32 FileLookup(void *);
   void Abend_Panic(void *, void *);
