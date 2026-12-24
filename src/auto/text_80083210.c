@@ -1233,10 +1233,10 @@ void WPADDbgPrint(const char *fmt, ...) {
 #pragma unused(fmt)
 }
 
-extern char lbl_803131A4[];
+extern char sAppMemAllocLogStr[];
 /* Logs and dispatches an application memory allocation through the WUD callback table. */
 s32 wudAppMemAlloc(void *size) {
-#define sAppMemAllocLog lbl_803131A4
+#define sAppMemAllocLog sAppMemAllocLogStr
     debugPrint(sAppMemAllocLog);
     return (*(s32 (**)(void *))(wudCB + 0x674))(size);
 #undef sAppMemAllocLog

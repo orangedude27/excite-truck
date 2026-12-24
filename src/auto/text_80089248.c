@@ -1230,7 +1230,7 @@ extern void initBteProfiles(void);
 extern void initBteCoreLayers(void);
 extern void OSCancelAlarm(OSAlarm *alarm);
 
-extern char lbl_803131A4[];
+extern char sAppMemAllocLogStr[];
 extern s32 wudAppMemAlloc(void *size);
 
 

@@ -1236,13 +1236,13 @@ void WPADDbgPrint(const char *fmt, ...) {
 #pragma unused(fmt)
 }
 
-extern char lbl_803131A4[];
+extern char sAppMemAllocLogStr[];
 /* WUD's App_MEMalloc (this unit's copy of src/revolution/WUD/WUD.c): report the
    request, then let the allocator hook registered in the WUD control block
    (wudCB+0x674, the SDK's _wcb.allocFunc, which sits 0x80 higher in the layouts
    that include stdList[]) carve out the block and return it. */
 s32 wudAppMemAlloc(u32 size) {
-    debugPrint(lbl_803131A4 /* "App_MEMalloc\n" */);
+    debugPrint(sAppMemAllocLogStr /* "App_MEMalloc\n" */);
     return ((s32 (*)(u32))(*(u32 *)(wudCB + 0x674)))(size);
 }
 
