@@ -4906,7 +4906,8 @@ extern "C" void detachGeneralSoundHandle(void *sound) {
     return self;
 }
 
-/* Returns the address of the nw4r sound library's shared dummy value (s_sndDummy). */
+/* Returns the address of the nw4r sound library's shared dummy value, used as a
+ * default target by several sound-library pointers. */
 extern "C" int *getSndDummyAddress(void) {
     return &sndDummyValue;
 }
