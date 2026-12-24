@@ -90,7 +90,7 @@ void fn_80253258(void)
   v1[0] = 0.0f;
   v1[1] = 250.0f;
   v1[2] = -150.0f;
-  v2[0] = (float)(double)v1[0] * (-1.0f);
+  v2[0] = (-1.0f) * ((0, v1[0]));
   v2[1] = v1[1] * ((0, -1.0f));
   v2[2] = v1[2] * ((0, -1.0f));
   PSVECNormalize(v2, v2);
@@ -384,10 +384,10 @@ copy_done:
         var_f0 = stack.spC;
         var_r4_2 = (unsigned char *)var_r4_2 + 0x24;
         *(float *)((unsigned char *)var_r5_2 + 0x42C) = var_f2;
-        *(float *)((unsigned char *)var_r5_2 + 0x430) = var_f0;
         temp_f1_2 = temp_f29 * sp8;
-        var_r6_2 += 1;
+        *(float *)((unsigned char *)var_r5_2 + 0x430) = var_f0;
         *(float *)((unsigned char *)var_r5_2 + 0x434) = temp_f1_2;
+        var_r6_2 += 1;
         stack.sp10 = temp_f1_2;
     }
     fn_80253890(arg0, stack.sp38);
@@ -1298,7 +1298,7 @@ void fn_8025539C(void *arg0, s32 arg1) {
             *(float *)((char *)arg0 + 0xF8) = output[2];
             arg1 = (s32)((Query *)result)->find(lbl_8055C198);
             if (arg1 != 0) {
-                stats = (float *)(strings + 0xD0);
+                stats = (float *)(gStringPool + 0xD0);
                 stats[1] = ((Query *)(void *)arg1)->value(lbl_8055C1A0, lbl_80563A04);
                 stats[2] = ((Query *)(void *)arg1)->value(strings + 0x150, lbl_80563A04);
                 stats[4] = ((Query *)(void *)arg1)->value(lbl_8055C1A8, lbl_80563A04);
@@ -1422,19 +1422,19 @@ void *fn_80255758(void *arg0, s32 arg1, s32 arg2) {
         {
             s32 index2;
             void **cursor2;
-            cursor2 = gCarStreamRecords;
+            void *obj2;
+            void **slot2;
             index2 = 0;
+            cursor2 = gCarStreamRecords;
             while (index2 < gCarStreamRecordCount) {
                 if (((unsigned int)__cntlzw((unsigned int)getLoadState(*(s32 *)((u8 *)*cursor2 + 0x20))) >> 5)) {
-                    void **slot2;
-                    void *obj2;
                     obj2 = gCarStreamRecords[index2];
+                    slot2 = &gCarStreamRecords[index2];
                     if (obj2) {
                         destroyResourceHandle(*(s32 *)((u8 *)obj2 + 0x20));
                         ((s32 (*)(void *))fn_80128668)(obj2);
                     }
                     gCarStreamRecordCount--;
-                    slot2 = &gCarStreamRecords[index2];
                     memmove(slot2, slot2 + 1, (gCarStreamRecordCount - index2) * 4);
                     goto finish;
                 }
@@ -1642,9 +1642,9 @@ void fn_80255B5C(void *arg0) {
     extern void releaseLastUiCameraSlot(void);
     extern int stricmp(const char *, const char *);
     Obj58 *obj58 = (Obj58 *)arg0;
+    char *dst;
+    register s32 i;
     register StringEntry **entries;
-    register long i;
-    register void *record;
 
     destroyUiCarObject(*(void **)((char *)arg0 + 8));
     if (obj78->name78[0] != 0) {
@@ -2097,7 +2097,7 @@ extern void setDrawListColor(s32);            /* light diffuse colour */
 extern void setLightAmbientColor(s32);            /* light ambient colour */
 extern void buildCameraBasis(void *);         /* camera-relative orthonormal basis */
 extern void applyViewBasisToRenderState(void *);
-extern void fn_802ABE58(void *, float *, s32 *, float); /* level -> scale + colour */
+extern void updateCarPreviewWave(void *, float *, s32 *, float); /* level -> scale + colour */
 extern void fn_80253CA4(void *, void *, float *, void *); /* the four wheels */
 extern void drawCarPreviewMode1(void *, s32, float);
 extern void MRModel_SetInstanceTransform(s32, void *);    /* set a model's transform */
@@ -2152,7 +2152,7 @@ extern float lbl_80563A00, lbl_80563A04, lbl_80563A14, lbl_80563AA4, lbl_8055F33
     setLightAmbientColor(UI_LIGHT_AMBIENT);
     buildCameraBasis(frame + 0x80);
     applyViewBasisToRenderState(frame + 0x80);
-    fn_802ABE58(&model->level, (float *)(frame + 0x4),
+    updateCarPreviewWave(&model->level, (float *)(frame + 0x4),
                 (s32 *)frame, lbl_8055F334);
 
     if (*(u8 *)model->vehicle != 0)

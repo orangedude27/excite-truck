@@ -718,7 +718,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
       {
         var_f1 = lbl_80564A4C;
       }
-      var_f21 = var_f1 + (temp_f18 + (temp_f17 * ((temp_f14 - temp_f31) / temp_f16)));
+      var_f21 = (temp_f18 + (temp_f17 * ((temp_f14 - temp_f31) / temp_f16))) + var_f1;
       if ((*((unsigned char *) (obj + 0xF4))) != 0)
       {
         var_f21 *= temp_f19;
@@ -1279,7 +1279,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
 
 #pragma push
 #pragma scheduling on
-void fn_802ABE58(volatile float *arg0, float *arg1, int *arg2, float delta) {
+void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float delta) {
     unsigned char green;
     unsigned char red;
     unsigned char blue;
