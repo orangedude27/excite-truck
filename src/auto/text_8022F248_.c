@@ -271,7 +271,7 @@ void *quad;
 
 extern char lbl_803403DC[]; /* "gBack: Texture %s not found for background." */
 extern char gBackQuadTag;
-extern float sDriftRangeDefault, sDriftStepDefault, sDriftLimitDefault, lbl_805635F4, lbl_805635F8; /* 30, 0.18, 4.5, 0.0015, 0.035: default overlay layout */
+extern float sDriftRangeDefault, sDriftStepDefault, sDriftLimitDefault, sScrollStepDefault, lbl_805635F8; /* 30, 0.18, 4.5, 0.0015, 0.035: default overlay layout */
 extern int isResourceRegistered(void *);
 extern int RegisterTextureByName(void *, int);
 void initOverlayQuad(void *);
@@ -312,7 +312,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
         *(float *)((char *)quad + 0xa0) = driftRange;
         driftLimit = sDriftLimitDefault;
         *(float *)((char *)quad + 0x7c) = z;
-        scrollStep = lbl_805635F4;
+        scrollStep = sScrollStepDefault;
         *(float *)((char *)quad + 0xac) = driftStep;
         scrollLimit = lbl_805635F8;
         *(float *)((char *)quad + 0xb0) = driftLimit;
