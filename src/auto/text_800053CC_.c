@@ -111,16 +111,6 @@ s32 hasArenaOverlay(void) {
     return 0;
 }
 
-extern u32 gOverlayManager[];
-extern void *getSceneState(void);
-extern s32 getPlayerConfigLong(s32);
-extern void *getCarMgrEntry(void);
-extern s32 isArenaSlotAvailable(s32);
-extern f32 constFloatZero;
-extern u8 sFrameTimeStats[];
-extern s32 KERNEL_GetTimeMs(void);
-extern s32 isPlayerOutOfRace(s32);
-extern u8 *sRaceState;
 /* Returns 1 when every player passes the per-player gate, 0 if any fails. */
 s32 allPlayersPassGate(void) {
     s32 i = 0;
