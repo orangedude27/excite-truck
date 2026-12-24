@@ -36,7 +36,7 @@ static BOOL StmEhRegistered;
 
 static s32 StmEhDesc;  /* "/dev/stm/eventhook" handle */
 
-static s32 StmImDesc;  // "/dev/stm/immediate" handle
+static s32 StmImDesc;  /* "/dev/stm/immediate" handle */
 
 static BOOL StmReady;
 static BOOL ResetDown;
