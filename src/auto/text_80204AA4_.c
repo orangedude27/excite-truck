@@ -162,12 +162,6 @@ extern "C" int boundedSprintf(void *, int, const char *, ...);
 extern "C" double atof(const char *);
 #pragma push
 #pragma scheduling invalid_target
-/* Read one difficulty setting of the current scene as a number.  The setting is
- * looked up in the difficulty info block buildDifficultyInfo published in sDifficultyInfo:
- * first as "<contest>_<name>" in the stage's difficulty set, then in the
- * scene's, and if neither has it as the plain "<name>" in both.  A setting none
- * of them has is reported with the 'Difficulty: "%s" was not found' message and
- * reads as 0.0; the value string the lookup returns is parsed with atof. */
 /* Read a current-scene difficulty setting as a float: try the contest-prefixed key in the stage set then scene set, then the plain key; panic if none has it. */ extern "C" float getDifficultySettingFloat(const char *name) {
     /* A difficulty setting set: has() at +0xC, the value string get() at +0x14. */
     class DifficultySet {
