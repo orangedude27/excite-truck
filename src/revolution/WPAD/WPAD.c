@@ -1396,7 +1396,7 @@ void WPADiInitSub(void) {
 
 void WPADInit(void) {
     if (!_regShutdown) {
-        OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
+        OSRegisterShutdownFunction(&ShutdownFunctionInfo);
         _regShutdown = TRUE;
     }
 
