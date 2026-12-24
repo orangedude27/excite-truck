@@ -121,8 +121,8 @@ void callDrawScreenFade(void) {
 
 #pragma push
 #pragma scheduling on
+/* Reset the progress message block (sProgressMessage) to defaults and mark it inactive (not dirty). */
 void resetProgressStateBlock(void) {
-    /* Reset the progress message block (sProgressMessage) to defaults and mark it inactive (not dirty). */
     register char *progressState = sProgressMessage;
     register int zero = 0;
     progressState[0] = zero;
