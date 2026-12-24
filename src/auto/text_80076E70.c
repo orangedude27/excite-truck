@@ -1333,12 +1333,6 @@ static inline BOOL StartSyncDeviceBusy(void) {
     return 1;
 }
 
-s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks);
-#pragma use_lmw_stmw reset
-
-extern s32 StartSyncDevice(u8, s8, BOOL);
-extern void btaDmSearchCancel(void);
-
 s32 WUDSetDisableChannel(s8 afhChannel);
 
 extern u32 wudDownloadHeader;
