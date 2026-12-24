@@ -706,16 +706,10 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
     }
     return &lbl_80407F6C;
 }
-/* Readability alias: rename_symbol to deleteEmissionManager is blocked because the
- * review-only file src/game/iy_nw4r_misc.cpp (not a configured build unit) still
- * references __dt__Q46nw4hbm3snd6detail9AxManagerFv, so the rename rolls back unbuildable; configure.py is not
- * agent-editable so that file cannot be given a build rule either. The alias keeps the
- * source readable; the emitted symbol is unchanged. */
-#define deleteEmissionManager __dt__Q46nw4hbm3snd6detail9AxManagerFv
 /* nw4hbm::snd::detail::AxManager deleting destructor: destroys the embedded
  * memory-sound-archive and voice arrays and the three LinkLists, and frees the
  * object itself when deleteFlag > 0. */
-extern "C" void *deleteEmissionManager(void *manager, int deleteFlag) {
+extern "C" void *__dt__Q46nw4hbm3snd6detail9AxManagerFv(void *manager, int deleteFlag) {
     if (manager != 0) {
         __array_delete((char *)manager + 0x6ccc, (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xc, 3);
         __array_delete((char *)manager + 0x2c, (void *)__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1b0, 0x40);
