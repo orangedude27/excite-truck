@@ -308,7 +308,7 @@ void GXSetZScaleOffset(f32 scale, f32 offset) {
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXSetClipMode(GXClipMode mode) {
+/* GX SDK: enable or disable clipping by writing the XF clip-disable register. */ void GXSetClipMode(GXClipMode mode) {
     GX_XF_LOAD_REG(GX_XF_REG_CLIPDISABLE, mode);
     gxdt->lastWriteWasXF = TRUE;
 }
