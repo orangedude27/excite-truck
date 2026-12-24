@@ -3,7 +3,7 @@
 // Static-init thunk initNoSoundMessageModule (+ .ctors slot 0x802ED380) remains in
 // auto/text_80209410_.c pending a promotion pass.
 #include "revolution/SC/scapi.h" /* SCSoundMode: the console sound mode */
-extern char lbl_8033BF18[];
+extern char sNullMixerName[];
 extern char lbl_8033C058[];
 extern char lbl_8055B4F0;
 extern void *lbl_8055B4D8;
@@ -138,7 +138,7 @@ void ReloadMixerSettings(void) {
  * selected device at +0x1C; the selected device doubles as the "mixer" option,
  * so the options module reads and writes that field directly. */
 #define gSoundMode (*(int *)&lbl_8055B4D8)     /* the sound mode the mixer runs in */
-#define NULL_MIXER_NAME lbl_8033BF18           /* "Null Mixer": operator-new tag */
+#define NULL_MIXER_NAME sNullMixerName           /* "Null Mixer": operator-new tag */
 #define NULL_MIXER_VTABLE lbl_8033C058         /* the null backend's vtable */
 #define CONFIG_KEY_MIXER lbl_8055B4E8          /* "mixer": the selected device */
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8 /* "effects_volume" */
