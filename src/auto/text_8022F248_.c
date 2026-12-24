@@ -270,7 +270,7 @@ void *quad;
     *(float *)((char *)dst + 0xB0) = field;
 }
 
-extern char lbl_803403DC[]; /* "gBack: Texture %s not found for background." */
+extern char gBackTextureMissingMsg[]; /* "gBack: Texture %s not found for background." */
 extern char gBackQuadTag;
 extern float sDriftRangeDefault, sDriftStepDefault, sDriftLimitDefault, sScrollStepDefault, sScrollLimitDefault; /* 30, 0.18, 4.5, 0.0015, 0.035: default overlay layout */
 extern int isResourceRegistered(void *);
@@ -298,7 +298,7 @@ void *createOverlayQuad(char *textureName, unsigned char scrollOn, unsigned char
         *(int *)((char *)quad + 0x80) = texScale;
     } else {
         *(int *)((char *)quad + 0x30) = -1;
-        ((void (*)(const char *, ...))Abend_Log)(lbl_803403DC, textureName);
+        ((void (*)(const char *, ...))Abend_Log)(gBackTextureMissingMsg, textureName);
         *(int *)((char *)quad + 0x80) = 0;
     }
     strcpy((char *)quad + 0x3c, textureName);
