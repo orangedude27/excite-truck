@@ -453,7 +453,6 @@ extern void rfc_port_timer_start(void *, u16);
 extern void port_select_mtu(void *);
 extern void rfcommParNegRsp(void *, u16, u16, u16, u16, u16, u16);
 extern void rfc_send_dm(void *, u8, u8);
-extern unsigned char gHcisuH2ChunkCfg[];
 extern u16 UUSB_Write(s32, u8 *, u16, BT_HDR *);
 extern void sdp_connect_ind(u8 *, u16, u16, u8);
 extern void sdp_connect_cfm(u16, u16);
