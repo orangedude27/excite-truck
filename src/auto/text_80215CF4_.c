@@ -19,7 +19,7 @@ extern "C" void qsort(void *, unsigned int, unsigned int, int (*)(const void *, 
 #pragma push
 #pragma peephole on
 #pragma pool_data on
-#pragma scheduling 603
+#pragma scheduling 750
 extern "C" void fn_80215CF4(void) {
     struct S0 {
         unsigned int f0;
@@ -35,9 +35,16 @@ extern "C" void fn_80215CF4(void) {
         int f4;
         char f8;
         char pad9[3];
-        int fc;
+        void *fc;
         int f10;
         char pad14[0x54 - 0x14];
+        void init(void *v) {
+            f0 = 0;
+            f4 = -1;
+            f8 = 0;
+            f10 = 0;
+            fc = v;
+        }
     };
     struct S1E0 {
         int f0;
@@ -83,11 +90,7 @@ extern "C" void fn_80215CF4(void) {
     initLocalizedMessage(bss_144, lbl_8033D684);
     initFloatGauge(bss_160, lbl_8055EF50, lbl_80563434, lbl_80563454, lbl_80563450, lbl_80563434, lbl_80563450);
     __register_global_object(bss_160, &destroyFloatGauge, bss_150);
-    bss_18C.f0 = 0;
-    bss_18C.f8 = 0;
-    bss_18C.fc = (int)&lbl_8033D6F0[0];
-    bss_18C.f4 = -1;
-    bss_18C.f10 = 0;
+    bss_18C.init(lbl_8033D6F0);
     __register_global_object(&bss_18C, &freeGlobalCppObjectOnDeleteFlag, bss_180);
     bss_1E0.f4 = 0;
     bss_1E0.fc = 0;
