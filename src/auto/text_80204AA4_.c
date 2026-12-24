@@ -69,9 +69,6 @@ int findSceneTypeIndex(const char *);
 
 #pragma cplusplus on
 #pragma dont_inline on
-/* Build the 0x14-byte "difficulty" info block for the current scene (scene type,
- * property group, current difficulty value, stage value and contest name) and
- * publish it through sDifficultyInfo. */
 /* Build the 0x14-byte difficulty info block for the current scene (type, value-file group, stage value, contest name) and publish it via sDifficultyInfo. */ extern "C" void buildDifficultyInfo(void)
 {
     #define DIFFICULTY_READY  sDifficultyReady   /* info block is valid */
