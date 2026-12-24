@@ -326,7 +326,7 @@ static s32 __OSStateEventHandler(s32 result, void* arg) {
         __OSRegisterStateEvent();
     }
 
-    if (out_args[0] == 0x800) {
+    if (out_args[0] == STM_EVENT_POWER) {
         enabled = OSDisableInterrupts();
 
         callback = PowerCallback;
