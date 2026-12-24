@@ -66,7 +66,7 @@ extern s32 gWpadInfo[];
 extern s32 gHomeBtn2UiBuffer, gHomeBtn2UiRes;
 extern u8 gHomeBtn2Ready;
 extern u8 lbl_8055D2F0;
-extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
+extern f32 kHomeBtn2Zero, lbl_805651E4, lbl_805651E8, lbl_805651EC;
 extern u8 SCGetLanguage(void);
 extern void selectHeapRing(void);
 extern void initHomeButton(void *);
@@ -112,16 +112,16 @@ void initHomeButtonChannel2(void) {
 
     wpadConfig = gWpadInfo;
     wpadConfig[3] = zero;
-    ((f32 *)wpadConfig)[1] = lbl_805651E0;
-    ((f32 *)wpadConfig)[2] = lbl_805651E0;
-    ((f32 *)wpadConfig)[5] = lbl_805651E0;
-    ((f32 *)wpadConfig)[6] = lbl_805651E0;
+    ((f32 *)wpadConfig)[1] = kHomeBtn2Zero;
+    ((f32 *)wpadConfig)[2] = kHomeBtn2Zero;
+    ((f32 *)wpadConfig)[5] = kHomeBtn2Zero;
+    ((f32 *)wpadConfig)[6] = kHomeBtn2Zero;
     wpadConfig[7] = zero;
-    ((f32 *)wpadConfig)[9] = lbl_805651E0;
-    ((f32 *)wpadConfig)[10] = lbl_805651E0;
+    ((f32 *)wpadConfig)[9] = kHomeBtn2Zero;
+    ((f32 *)wpadConfig)[10] = kHomeBtn2Zero;
     wpadConfig[11] = zero;
-    ((f32 *)wpadConfig)[13] = lbl_805651E0;
-    ((f32 *)wpadConfig)[14] = lbl_805651E0;
+    ((f32 *)wpadConfig)[13] = kHomeBtn2Zero;
+    ((f32 *)wpadConfig)[14] = kHomeBtn2Zero;
     wpadConfig[15] = zero;
     setHeapPendingSize(0x20);
 
@@ -314,7 +314,7 @@ extern void GXSetProjection(void *, int);
 extern void drawHomeButtonOverlay(void);
 extern void gxInitRenderState(void);
 extern s32 HomeMenu_isWidescreen(void);
-extern float lbl_805651E0, lbl_805651E8, lbl_805651F0, lbl_805651F4;
+extern float kHomeBtn2Zero, lbl_805651E8, lbl_805651F0, lbl_805651F4;
 extern float lbl_805651F8, lbl_805651FC, lbl_80565200, lbl_80565204, lbl_80565208;
 #pragma dont_inline on
 /* Set up GX for the Home menu's 2D overlay while the menu is active: viewport
@@ -323,7 +323,7 @@ extern float lbl_805651F8, lbl_805651FC, lbl_80565200, lbl_80565204, lbl_8056520
  * ratio.  Draw the home-button UI quad and reinitialize the render state. */
 void HomeMenu_setupGXForOverlay(void) {
 #define gHomeMenuActive HomeMenu_active
-#define gViewportOrigin lbl_805651E0
+#define gViewportOrigin kHomeBtn2Zero
 #define gViewportFar lbl_805651E8
 #define gOrthoTop lbl_805651F0
 #define gOrthoBottom lbl_805651F4
@@ -331,7 +331,7 @@ void HomeMenu_setupGXForOverlay(void) {
 #define gOrthoRightWide lbl_805651FC
 #define gOrthoLeft4x3 lbl_80565204
 #define gOrthoRight4x3 lbl_80565208
-#define gOrthoNear lbl_805651E0
+#define gOrthoNear kHomeBtn2Zero
 #define gOrthoFar lbl_80565200
     u8 projection[0x40];
     u16 *renderDims;
