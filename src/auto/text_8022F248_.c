@@ -171,7 +171,6 @@ void addBackgroundQuad(OverlayQuad *quad) {
 /* Copies an overlay quad into the current-quad buffer (gCurrentQuad) that createOverlayQuad clones and getCurrentOverlayQuad reads back; the texture index is reset to -1 because the caller is releasing the quad. */ void setCurrentOverlayQuad(quad)
 void *quad;
 {
-    /* Copies a 0xB4-byte configuration/state record from arg0 into the global buffer at gCurrentQuad, including fixed fields, a string at +0x3C, and trailing float/byte values. */
     struct Pair { unsigned int a; unsigned int b; };
     struct Pair *srcPairs = (struct Pair *)quad;
     struct Pair *dstPairs = (struct Pair *)gCurrentQuad;
