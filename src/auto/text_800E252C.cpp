@@ -94,7 +94,7 @@ public:
 }}
 extern const char lbl_80322094[];
 extern const char lbl_80322070[];
-extern const char lbl_80321F80[];
+extern const char sndAxManagerCppName[];
 extern const char zeroBufferNotCreatedMsg[];
 extern const char lbl_80322790[];
 extern const char lbl_80322830[];
@@ -741,7 +741,7 @@ extern "C" void fn_800E2E24(void *self)
   {
     if (AIGetDMAStatus() == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80321F80, 0x6E, lbl_80321F94);
+      Panic__Q26nw4hbm2dbFPCciPCce(sndAxManagerCppName, 0x6E, lbl_80321F94);
     }
     unsigned int base = (unsigned int) self;
     nw4hbm::ut::detail::LinkListImpl::Iterator iterator;
@@ -1139,7 +1139,7 @@ extern "C" void *GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(void *se
         int outputMode;   /* +0x00 nw4hbm::snd::OutputMode */
         void *zeroBuffer; /* +0x04 zero buffer, held as a DSP-mirror-relative address */
     };
-#define sndAxManagerCpp lbl_80321F80     /* "snd_AxManager.cpp" */
+#define sndAxManagerCpp sndAxManagerCppName     /* "snd_AxManager.cpp" */
 #define zeroBufferNotCreated zeroBufferNotCreatedMsg /* "Zero buffer is not created." */
     AxManager *manager = (AxManager *)self;
     if (manager->zeroBuffer == 0) {
@@ -1288,7 +1288,7 @@ acquire_setup:
     voice = (char *)node - 0x1A8;
     if (voice == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220F4, 0x193, lbl_803220D0);
     if (!Acquire__Q46nw4hbm3snd6detail7AxVoiceFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(voice, count, columns, priority, callback, callbackArg)) {
-        Warning__Q26nw4hbm2dbFPCciPCce(lbl_80321F80, 0x1F1, lbl_80321FC8);
+        Warning__Q26nw4hbm2dbFPCciPCce(sndAxManagerCppName, 0x1F1, lbl_80321FC8);
         OSRestoreInterrupts(interruptState);
         return 0;
     }
@@ -1341,7 +1341,7 @@ extern const char lbl_80321FE8[];
 #pragma use_lmw_stmw off
 /* Detaches voice from the manager's free-voice link list (manager+0x14) and inserts it before the active-list end sentinel (manager+0x20/+0x24), with interrupts disabled; DB_ASSERT null checks on voice (0x21D) and the list node (0x233). */ extern "C" void FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(void *manager, void *voice) {
     if (voice == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80321F80, 0x21D, lbl_80321FE8);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxManagerCppName, 0x21D, lbl_80321FE8);
     }
     unsigned int firstState = OSDisableInterrupts();
     unsigned int secondState = OSDisableInterrupts();

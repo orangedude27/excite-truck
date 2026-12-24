@@ -151,7 +151,7 @@ extern "C" void* GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(
     void* p;
 
     if (((void**)this_)[0x04 / 4] == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80321F80, 0x172,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sndAxManagerCppName, 0x172,
                                      (const char*)zeroBufferNotCreatedMsg);
     }
 
