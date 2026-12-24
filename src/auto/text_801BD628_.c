@@ -114,61 +114,63 @@ extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_8056285
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling 603
+/* Take the next vehicle slot, clear its mass/cs/cc/cx records, write default
+ * spawn position/orientation, and init the mass records from default params. */
 void initVehicleSlot(void) {
     int idx = vehicleSlotIndex;
-    float *o30;
-    float *o29;
-    void *o28;
-    void *o27;
-    V4_801BDA74 v0, v1, v2, v3;
-    V4_801BDA74 q, a0, a1, a2, z0, z1, z2;
-    float buf[78];
+    float *massRec;
+    float *csRec;
+    void *ccRec;
+    void *cxRec;
+    Vec4 pos, vel, angVel, acc;
+    Vec4 quat, matRowX, matRowY, matRowZ, zeroVec, zeroVec2, zeroVec3;
+    float params[78];
     float angle;
-    float c;
-    float s;
+    float cosHalf;
+    float sinHalf;
 
     vehicleSlotIndex = idx + 1;
-    o30 = (float *)(massRecords + (idx * 0xB0));
-    o29 = (float *)(csRecords + (idx * 0x1F0));
-    o28 = (void *)(ccRecords + (idx * 0x190));
-    o27 = (void *)(cxBuffer + (idx * 0x14));
-    memset(o30, 0, 0xB0);
-    memset(o29, 0, 0x1F0);
-    memset(o28, 0, 0x190);
-    memset(o27, 0, 0x14);
-    invalidateIndex(o27);
+    massRec = (float *)(massRecords + (idx * 0xB0));
+    csRec = (float *)(csRecords + (idx * 0x1F0));
+    ccRec = (void *)(ccRecords + (idx * 0x190));
+    cxRec = (void *)(cxBuffer + (idx * 0x14));
+    memset(massRec, 0, 0xB0);
+    memset(csRec, 0, 0x1F0);
+    memset(ccRec, 0, 0x190);
+    memset(cxRec, 0, 0x14);
+    invalidateIndex(cxRec);
 
-    v0.x = 0.0f; v0.y = 2.0f; v0.z = 0.0f;
-    o30[0] = v0.x; o30[1] = v0.y; o30[2] = v0.z; o30[3] = v0.w;
-    v1.x = 0.0f; v1.y = 0.0f; v1.z = 0.0f;
-    o30[0x14] = v1.x; o30[0x15] = v1.y; o30[0x16] = v1.z; o30[0x17] = v1.w;
-    v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0001f;
-    o30[0x18] = v2.x; o30[0x19] = v2.y; o30[0x1a] = v2.z; o30[0x1b] = v2.w;
-    v3.x = 0.0f; v3.y = 0.0f; v3.z = 0.0f;
-    o30[0x28] = v3.x; o30[0x29] = v3.y; o30[0x2a] = v3.z; o30[0x2b] = v3.w;
+    pos.x = 0.0f; pos.y = 2.0f; pos.z = 0.0f;
+    massRec[0] = pos.x; massRec[1] = pos.y; massRec[2] = pos.z; massRec[3] = pos.w;
+    vel.x = 0.0f; vel.y = 0.0f; vel.z = 0.0f;
+    massRec[0x14] = vel.x; massRec[0x15] = vel.y; massRec[0x16] = vel.z; massRec[0x17] = vel.w;
+    angVel.x = 0.0f; angVel.y = 0.0f; angVel.z = 0.0001f;
+    massRec[0x18] = angVel.x; massRec[0x19] = angVel.y; massRec[0x1a] = angVel.z; massRec[0x1b] = angVel.w;
+    acc.x = 0.0f; acc.y = 0.0f; acc.z = 0.0f;
+    massRec[0x28] = acc.x; massRec[0x29] = acc.y; massRec[0x2a] = acc.z; massRec[0x2b] = acc.w;
 
     angle = 0.0f;
-    c = (float)cos(0.5f * angle);
-    s = (float)sin(0.5f * angle);
-    q.x = 0.0f; q.y = 0.0f; q.z = s; q.w = c;
-    o30[0x10] = q.x; o30[0x11] = q.y; o30[0x12] = q.z; o30[0x13] = q.w;
+    cosHalf = (float)cos(0.5f * angle);
+    sinHalf = (float)sin(0.5f * angle);
+    quat.x = 0.0f; quat.y = 0.0f; quat.z = sinHalf; quat.w = cosHalf;
+    massRec[0x10] = quat.x; massRec[0x11] = quat.y; massRec[0x12] = quat.z; massRec[0x13] = quat.w;
 
-    a0.x = 1.0f; a0.y = 0.0f; a0.z = 0.0f;
-    o30[4] = a0.x; o30[5] = a0.y; o30[6] = a0.z; o30[7] = a0.w;
-    a1.x = 0.0f; a1.y = 1.0f; a1.z = 0.0f;
-    o30[8] = a1.x; o30[9] = a1.y; o30[10] = a1.z; o30[11] = a1.w;
-    a2.x = 0.0f; a2.y = 0.0f; a2.z = 1.0f;
-    o30[12] = a2.x; o30[13] = a2.y; o30[14] = a2.z; o30[15] = a2.w;
+    matRowX.x = 1.0f; matRowX.y = 0.0f; matRowX.z = 0.0f;
+    massRec[4] = matRowX.x; massRec[5] = matRowX.y; massRec[6] = matRowX.z; massRec[7] = matRowX.w;
+    matRowY.x = 0.0f; matRowY.y = 1.0f; matRowY.z = 0.0f;
+    massRec[8] = matRowY.x; massRec[9] = matRowY.y; massRec[10] = matRowY.z; massRec[11] = matRowY.w;
+    matRowZ.x = 0.0f; matRowZ.y = 0.0f; matRowZ.z = 1.0f;
+    massRec[12] = matRowZ.x; massRec[13] = matRowZ.y; massRec[14] = matRowZ.z; massRec[15] = matRowZ.w;
 
-    z0.x = 0.0f; z0.y = 0.0f; z0.z = 0.0f; z0.w = 0.0f;
-    o29[0x64] = z0.x; o29[0x65] = z0.y; o29[0x66] = z0.z; o29[0x67] = z0.w;
-    z1.x = 0.0f; z1.y = 0.0f; z1.z = 0.0f; z1.w = 0.0f;
-    o29[0x68] = z1.x; o29[0x69] = z1.y; o29[0x6a] = z1.z; o29[0x6b] = z1.w;
-    z2.x = 0.0f; z2.y = 0.0f; z2.z = 0.0f; z2.w = 0.0f;
-    o29[0xC] = z2.x; o29[0xD] = z2.y; o29[0xE] = z2.z; o29[0xF] = z2.w;
+    zeroVec.x = 0.0f; zeroVec.y = 0.0f; zeroVec.z = 0.0f; zeroVec.w = 0.0f;
+    csRec[0x64] = zeroVec.x; csRec[0x65] = zeroVec.y; csRec[0x66] = zeroVec.z; csRec[0x67] = zeroVec.w;
+    zeroVec2.x = 0.0f; zeroVec2.y = 0.0f; zeroVec2.z = 0.0f; zeroVec2.w = 0.0f;
+    csRec[0x68] = zeroVec2.x; csRec[0x69] = zeroVec2.y; csRec[0x6a] = zeroVec2.z; csRec[0x6b] = zeroVec2.w;
+    zeroVec3.x = 0.0f; zeroVec3.y = 0.0f; zeroVec3.z = 0.0f; zeroVec3.w = 0.0f;
+    csRec[0xC] = zeroVec3.x; csRec[0xD] = zeroVec3.y; csRec[0xE] = zeroVec3.z; csRec[0xF] = zeroVec3.w;
 
-    initVehicleParamsDefaults(buf);
-    initVehicleMassRecords(idx, buf);
+    initVehicleParamsDefaults(params);
+    initVehicleMassRecords(idx, params);
 }
 #pragma pop
 /* Alias of fn_80279D40: fill the 0x138-byte vehicle parameter block `params`
