@@ -273,16 +273,12 @@ extern "C" void loadJumpCamCircles(void) {
 #pragma pop
 
 /* Load the feedback-SFX value file, read the effects-volume option and create the two feedback sounds. */ void loadFeedbackSfx(void) {
-#define heartSfx lbl_8055F4D0
-#define whoshSfx lbl_8055F4CC
     /* Load the feedback-SFX value file, read the effects-volume option and load the two feedback SFX. */
     T8026B644 *cfg = (T8026B644 *)lbl_80346988;
     loadJumpCamCircles();
     LoadFloatOption(4, cfg->b, &sFeedbackSfxVolume);
-    createFeedbackSound((void **)&heartSfx, cfg->c);
-    createFeedbackSound((void **)&whoshSfx, cfg->d);
-#undef heartSfx
-#undef whoshSfx
+    createFeedbackSound((void **)&lbl_8055F4D0, cfg->c);
+    createFeedbackSound((void **)&lbl_8055F4CC, cfg->d);
 }
 /* Tear down the feedback SFX loaded by loadFeedbackSfx: reset the jump-cam circle count and destroy the whosh/heart sound objects. */ void shutdownFeedbackSfx(void) {
     /* Tear down the thread lists: reset the active slot count and delete both thread groups. */
