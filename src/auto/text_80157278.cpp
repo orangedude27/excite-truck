@@ -1328,32 +1328,6 @@ extern void lbl_8032F350(void);
     s32 count = list[1]++;
     items[count] = listener;
 }
-static inline int BonusListenerList_Find(void *obj) {
-    UnkFD34 *l = (UnkFD34 *)bonusListenerList;
-    void **p = (void **)l->items;
-    int n = *(volatile int *)&l->count;
-    int i = 0;
-    for (; i < n; i++) {
-        if (*p == obj) return i;
-        p++;
-    }
-    return -1;
-}
-
-static inline void BonusListenerList_RemoveAt(int index) {
-    UnkFD34 *l;
-    int last;
-    if (index < 0) return;
-    l = (UnkFD34 *)bonusListenerList;
-    if (index >= l->count) return;
-    last = l->count - 1;
-    if (index != last) {
-        void **items = (void **)((UnkFD34 *)bonusListenerList)->items;
-        items[index] = items[last];
-    }
-    ((UnkFD34 *)bonusListenerList)->count = ((UnkFD34 *)bonusListenerList)->count - 1;
-}
-
 extern "C" void fn_8015857C(u32 arg0) {
     int index = 0;
     UnkFD34 *l = (UnkFD34 *)bonusListenerList;
