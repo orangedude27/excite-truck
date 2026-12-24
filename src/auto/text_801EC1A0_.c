@@ -8,10 +8,8 @@ extern u32 lbl_8055EB90;
 extern f32 lbl_8055EB94;
 extern f32 lbl_80562E80;
 extern int fn_8000D838(void *);
-#pragma scheduling invalid_target
 void fn_801EC1A0(void) {
     fn_8000D838(&lbl_8055EB88);
     *(volatile u32 *)&lbl_8055EB90 = 0xFFFF0000;
     *(volatile f32 *)&lbl_8055EB94 = *(volatile f32 *)&lbl_80562E80;
 }
-#pragma scheduling on
