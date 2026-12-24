@@ -226,8 +226,6 @@ int GetMixerDevice(int index) {
 int GetSelectedMixerDevice(void) { return MIXER_SELECTED_DEVICE; }
 
 extern const char sMixerHandleLeakedMsg[];
-extern char sMixerConfigKey;
-extern int gMixerReloadSlotHandle;
 extern void Abend_Panic(const char *, ...);
 extern void setIntOption(int, void *, int);
 extern void releaseCallbackSlot(int, void (*)(void));
