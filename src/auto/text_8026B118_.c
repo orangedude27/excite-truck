@@ -133,28 +133,28 @@ extern "C" void loadJumpCamCircles(void) {
         virtual const char *getName();
     };
     char name[12];
-    register int zeroOrHandle = 0;
+    register int handleOrCount = 0;
     void *slot;
     FileName *nameObj;
     register Iterator *it;
     register int index;
     register Entry *entry;
     char *dot;
-    jumpCamCircleCount = zeroOrHandle;
+    jumpCamCircleCount = handleOrCount;
     slot = getContestSlotEntry(*getRaceStateBlock());
     nameObj = *(FileName **)((char *)slot + 0x20);
     dot = nameObj->getFileName(sJumpFile, 0);
     if (dot != 0) {
         strncpy(name, dot, 11);
         dot = strchr(name, '.');
-        if (dot) *dot = zeroOrHandle;
+        if (dot) *dot = handleOrCount;
         gameStrcat(name, (const char *)&s_valExtension);
         if (!isResourceRegistered(name)) {
             Abend_Log(sErrOpen, name);
             return;
         }
-        zeroOrHandle = (int)getValueFile(name);
-        it = (Iterator *)zeroOrHandle;
+        handleOrCount = (int)getValueFile(name);
+        it = (Iterator *)handleOrCount;
         index = 0;
         do {
             entry = (Entry *)it->next(index++);
