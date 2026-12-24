@@ -1317,7 +1317,7 @@ extern "C" void FreeVoice__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7
 }
 
 #pragma opt_common_subs off
-extern "C" void fn_800E3DDC(void *arg0, void *arg1)
+extern "C" void ChangeVoicePriority__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(void *arg0, void *arg1)
 {
   struct Mgr
   {
@@ -2680,7 +2680,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(voi
 }
 
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
-extern "C" void fn_800E3DDC(void *, void *);
+extern "C" void ChangeVoicePriority__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(void *, void *);
 extern "C" void SetPriority__Q46nw4hbm3snd6detail7AxVoiceFi(void *voice, int priority) {
     /* Set this AxVoice's priority (0-255), asserting on out-of-range values, then notify the emission manager. */
     int valid = 0;
@@ -2691,7 +2691,7 @@ extern "C" void SetPriority__Q46nw4hbm3snd6detail7AxVoiceFi(void *voice, int pri
         Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x306, lbl_803223BC, priority, 0, 0xFF);
     }
     *(int *)((char *)voice + 0x124) = priority;
-    fn_800E3DDC(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(), voice);
+    ChangeVoicePriority__Q46nw4hbm3snd6detail9AxManagerFPQ46nw4hbm3snd6detail7AxVoice(GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(), voice);
 }
 
 /* Get the DSP's current sample address for this AX voice, or 0 if none. */
