@@ -75,14 +75,14 @@ copied:
 extern float sDefaultMinT;
 extern float sDefaultMaxT;
 extern float sDefaultMinDist;
-extern float lbl_8056148C;
+extern float sDefaultCurvDist;
 extern float lbl_80561490;
 /* Default line parameters written into CacheResource.params by setDefaultLineParams. */
 #define DEFAULT_MIN_T    sDefaultMinT /* 0.5  */
 #define DEFAULT_MAX_T    sDefaultMaxT /* 1.5  */
 #define DEFAULT_MIN_DIST sDefaultMinDist /* 13.0 */
 #define DEFAULT_CURV_T   lbl_80561490 /* 0.0  */
-#define DEFAULT_CURV_DIST lbl_8056148C /* 60.0 */
+#define DEFAULT_CURV_DIST sDefaultCurvDist /* 60.0 */
 #pragma dont_inline on
 /* Fills a resource's line-parameter block (+0x00..+0x10) with the defaults: min_t=0.5, max_t=1.5, min_dist=13, curv_t=0, curv_dist=60. */ void setDefaultLineParams(void *resource) {
     /* Fill a resource's line parameters with the defaults: min_t=0.5, max_t=1.5,
