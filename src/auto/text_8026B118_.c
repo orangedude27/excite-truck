@@ -7,8 +7,8 @@ extern float sFeedbackSfxVolume;
 extern void loadJumpCamCircles(void);
 extern void LoadFloatOption(int, void *, float *);
 extern void createFeedbackSound(void **, void *);
-extern unsigned char lbl_80346988[];
-/* JumpCam config table at lbl_80346988: a = UI/format strings; b = "effects_volume" key; c = "heart.sfx" key; d = "whosh.sfx" key. */
+extern unsigned char sJumpCamConfig[];
+/* JumpCam config table at sJumpCamConfig: a = UI/format strings; b = "effects_volume" key; c = "heart.sfx" key; d = "whosh.sfx" key. */
 typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0xC]; unsigned char d[1]; } T8026B644;
 extern int lbl_8055F4D0, lbl_8055F4CC, jumpCamCircleCount;
 extern float lbl_80563D68;
@@ -274,7 +274,7 @@ extern "C" void loadJumpCamCircles(void) {
 
 /* Load the feedback-SFX value file, read the effects-volume option and create the two feedback sounds. */ void loadFeedbackSfx(void) {
     /* Load the feedback-SFX value file, read the effects-volume option and load the two feedback SFX. */
-    T8026B644 *cfg = (T8026B644 *)lbl_80346988;
+    T8026B644 *cfg = (T8026B644 *)sJumpCamConfig;
     loadJumpCamCircles();
     LoadFloatOption(4, cfg->b, &sFeedbackSfxVolume);
     createFeedbackSound((void **)&lbl_8055F4D0, cfg->c);
