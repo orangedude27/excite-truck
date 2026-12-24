@@ -261,14 +261,6 @@ copied:
 
 }
 
-extern int strcmp(const char *, const char *);
-extern void *getQuietValueFile(const char *);
-extern void releaseValueFile(void *);
-extern void *fn_8013184C(void);
-extern void Abend_Log(const char *, ...);
-extern const char sLineInfoValFile[];
-extern const char sLineInfoUsingTableMsg[];
-typedef struct CacheTableV { CacheEntry entry[8]; int count; } CacheTableV;
 #pragma cplusplus on
 #pragma scheduling on
 #pragma opt_common_subs off
