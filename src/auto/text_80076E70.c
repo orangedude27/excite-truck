@@ -430,8 +430,6 @@ extern char btaInitDoneStr[];
 extern u32 gWudReady;
 extern u8 gTraceLevel;
 extern int bteInitStack(void);
-extern void GKIDisable(void);
-extern void GKI_enableRVL(void);
 extern void setBtaTraceLevel(u8);
 extern void stopProtocolTimer(void *, s32, void *);
 extern u8 setL2capTraceLevel(u8);
