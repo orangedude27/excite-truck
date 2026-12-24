@@ -712,8 +712,6 @@ int fn_8003AC24(void *arg0) {
 }
 
 #pragma opt_propagation off
-/* DVDLow async raw-DI read: queue command 0xE3 in the next command-buffer slot and
- * dispatch it through IOS_IoctlAsync, reporting the IOS error if the dispatch fails. */
 /* Queues an async raw DI read of command 0xE3 with the given offset and length, dispatching it through IOS and reporting an error if dispatch fails. */ int DVDLowRawReadAsync(int offset, int length, int callback) {
     const char *msg = lbl_80302848;
     unsigned int one = 1;
