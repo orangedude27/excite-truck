@@ -157,7 +157,7 @@ void GXLoadPosMtxImm(const Mtx mtx, u32 id) {
     WriteMTXPS4x3(&WGPIPE, mtx);
 }
 
-void GXLoadPosMtxIndx(u16 index, u32 id) {
+/* GX SDK: load position matrix slot id from a 4x3 matrix already in memory instead of the fifo (indexed XF load). */ void GXLoadPosMtxIndx(u16 index, u32 id) {
     // Position matrices are 4x3
     GX_FIFO_LOAD_INDX_A(id * 4 + GX_XF_MEM_POSMTX, 4 * 3 - 1, index);
 }
