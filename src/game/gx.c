@@ -699,7 +699,7 @@ void initGraphicsSubsystem(void) {
     extern void gxBufferManagerNoopCallback(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
     extern void serviceBackgroundTasks(void), initializeVI(void), setHeapPendingSize(int), selectHeapRing(void);
     extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
-    extern void HomeMenu_endFrame(void), fn_802DACD4(void), registerAIDmaAndPowerCallbacks(void), BoneHandleAlloc_init(void);
+    extern void HomeMenu_endFrame(void), initDebugFont(void), registerAIDmaAndPowerCallbacks(void), BoneHandleAlloc_init(void);
     extern void setGxRenderStateFlags(void *), setRequestedBlendMode(unsigned short), clearZQueryPool(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
     extern int GXInit(int, int), GXGetTexBufferSize(int, int, int, int, int);
@@ -755,7 +755,7 @@ void initGraphicsSubsystem(void) {
     Abend_Log(msgBase + 0x2FC);
     serviceBackgroundTasks();
     ((void (*)(void))gxRegisterResetCallback)();
-    fn_802DACD4();
+    initDebugFont();
     registerAIDmaAndPowerCallbacks();
     viSetPreRetraceCallback((int)fn_802CF10C);
     serviceBackgroundTasks();
@@ -1357,13 +1357,13 @@ typedef struct GxPendingTevState {
     lbl_804C97D0[3] = 0;
     lbl_804C97D0[0x5C] = 1;
 }
-#pragma pop
+#pragma scheduling generic
 void gxSetDefaultLightDirection(float *p, float v) {
     extern char lbl_804C97D0[0x60];
     float z, y, x;
     float *out;
-    x = p[0];
     out = (float *)((unsigned char *)&lbl_804C97D0 + 0xC);
+    x = p[0];
     y = p[1];
     z = p[2];
     out[0] = x;
@@ -1372,7 +1372,6 @@ void gxSetDefaultLightDirection(float *p, float v) {
     out[3] = v;
     *((unsigned char *)&lbl_804C97D0 + 0x5C) = 1;
 }
-#pragma pop
 void gxApplyPendingClear(void);
 #pragma push
 #pragma paired off
@@ -1503,8 +1502,8 @@ extern void gxLoadDefaultIndTexMtx(void);
 #pragma opt_lifetimes on
 int fn_802D0514(const void *source)
 {
-  unsigned int b;
   unsigned int __rise;
+  unsigned int b;
   extern unsigned long gGxRecordIndex;
   extern void *gGxRecordTable;
   register unsigned int *src;
@@ -1574,8 +1573,8 @@ int fn_802D0514(const void *source)
 #pragma pop
 void gxApplyTransformRecord(int arg0)
 {
-  int *rec32;
   unsigned char *a;
+  int *rec32;
   unsigned char *rec8;
   float tmp[12];
   if (((unsigned) arg0) == ((unsigned) lbl_8055FD8C))
@@ -1590,9 +1589,9 @@ void gxApplyTransformRecord(int arg0)
     int t1, t0;
     base += offset;
     rec32 = (int *) base;
-    rec8 = base;
     d = (int *) gViewMtx;
     t1 = rec32[0];
+    rec8 = base;
     t0 = rec32[1];
     *(d++) = t1;
     *(d++) = t0;
@@ -1908,9 +1907,7 @@ void fn_802D0C98(void) {
     temp_r31 = (unsigned short)GXSetDispCopyYScale(
         GXGetYScaleFactor(*(unsigned short *)((unsigned char *)gCurrentRenderMode + 6),
                           *(unsigned short *)((unsigned char *)gCurrentRenderMode + 8)));
-    GXSetDispCopySrc(0, 0,
-                     *(unsigned short *)((display = (unsigned char *)gCurrentRenderMode) + 4),
-                     *(unsigned short *)(display + 6));
+    GXSetDispCopySrc(0, 0, *(unsigned short *)((display = (unsigned char *)gCurrentRenderMode) + 4), *(unsigned short *)(display + 6));
     GXSetDispCopyDst(*(unsigned short *)((unsigned char *)gCurrentRenderMode + 4), temp_r31);
     GXSetCopyFilter(*((unsigned char *)gCurrentRenderMode + 0x19),
                     (unsigned char *)gCurrentRenderMode + 0x1A, 1,
@@ -2297,8 +2294,8 @@ void gxInitPointLight(void *light, const float *a, const float *b, const unsigne
     vec[0]=x; vec[1]=y; vec[2]=z;
     mag=PSVECMag(vec);
     mag = mag > lbl_80564F80 ? mag : lbl_80564F80;
-    vz=vec[2]; vx=vec[0]; vy=vec[1];
-    k=-1.0f/mag;
+    vx=vec[0]; vy=vec[1]; vz=vec[2];
+    k=lbl_80564F90/mag;
     bx=b[0];
     z=vz*k; x=vx*k; y=vy*k;
     by=b[1]; bz=-b[2];
@@ -3235,7 +3232,8 @@ void *gxGetSceneTexObj(void) {
 #pragma scheduling on
 #pragma dont_inline on
 void gxApplyRequestedBlendMode(void) {
-    if (gRequestedBlendMode == gNoBlendMode) {
+    unsigned short req = gRequestedBlendMode;
+    if (req == gNoBlendMode) {
         GXSetBlendMode(0, 0, 0, 5);
     } else {
         unsigned int lowMapped;
@@ -3648,11 +3646,10 @@ extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
 #pragma push
 #pragma scheduling on
 void reinitGXVertexState(void) {
-    int id;
+    unsigned int id;
 
-    id = lbl_8055FDD0;
-    if ((id & 0x3F) == 0) {
-        OSReport(lbl_8034C204, id);
+    if (((id = lbl_8055FDD0) & 0x3F) == 0) {
+        do { OSReport(lbl_8034C204, id); } while (0);
     }
     GXInitVtxDescList(lbl_8055FDD0++);
     GXDisableBreakPt();

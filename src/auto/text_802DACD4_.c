@@ -29,7 +29,7 @@ typedef struct {
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_802DACD4(void) {
+void initDebugFont(void) {
     volatile int b, c, d;
     int font;
     setHeapPendingSize(0x20);
@@ -71,7 +71,7 @@ void fn_802DACD4(void) {
 }
 #pragma pop
 
-/* Free debug font/text resources initialized by fn_802DACD4, if present. */
+/* Free debug font/text resources initialized by initDebugFont, if present. */
 /* Free the debug font/text resources allocated at init, if present. */ void freeDebugFontResources(void) {
     if (gDebugFontTextBlock != 0) {
         drFreeTexture(gDebugFontTexture);
