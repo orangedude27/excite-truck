@@ -959,10 +959,11 @@ extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
     *(void**)arg0 = &lbl_8032EDD4[0];
     struct Elem { f32 x; f32 y; };
     Elem* q = (Elem*)((u8*)arg0 + 0x24C);
+    Elem* end = q + 8;
     do {
         q->x = 0.0f;
         q++;
-    } while (q < (Elem*)((u8*)arg0 + 0x28C));
+    } while (q < end);
     temp2 = (u8*)arg0;
     *(s32*)(temp2 + 0x298) = arg2;
     *(f32*)(temp2 + 0x290) = 0.0f;
@@ -1002,129 +1003,41 @@ extern "C" void* JumpComboTracker_create(void* self, s32 config, s32 courseIndex
 }
 extern "C" void *fn_80157DA0(void *self, s32 arg1, s32 arg2)
 {
-  extern void *lbl_8032EF08;
-  extern float F32_HALF;
-  extern char s_bonusTrackerBaseVtable[];
-  char *base = (char *) self;
-  char *p;
-  char *q;
-  char *r6;
-  char *r4;
-  char *end2;
-  s32 r8;
-  s32 dist;
-  s32 r9;
-  char *end;
-  s32 v3;
-  s32 v6;
-  s32 r10;
-  s32 v7;
-  u32 ctr;
-  u32 ctr2;
-  p = base + 0x14;
-  *((void **) (base + 8)) = p;
-  *((void **) base) = s_bonusTrackerBaseVtable;
-  *((int *) (base + 0x10)) = 10;
-  *((int *) (base + 0xc)) = 0;
-  do
-  {
-    memset(p, 0, 4);
-    p += 0x38;
-  }
-  while (p < (base + 0x244));
-  *((s32 *) (base + 4)) = arg2;
-  q = base + 0x280;
-  *((int *) (base + 0xc)) = 0;
-  *((s32 *) (base + 0x244)) = arg1;
-  *((int *) (base + 0x258)) = 0;
-  *((float *) (base + 0x250)) = F32_HALF;
-  *((int *) (base + 0x268)) = 0;
-  *((void **) base) = &lbl_8032EF08;
-  *((int *) (base + 0x248)) = 0;
-  *((int *) (base + 0x270)) = 0;
-  *((int *) (base + 0x274)) = 0;
-  if ((((q + 1) - 1) - 1) < ((end = base + 0x2f0) - 1))
-  {
-    r6 = base + 0x280;
-    dist = end - r6;
-    r10 = (r9 = (r8 = dist + 0xf) / 16) - -1;
-    r4 = base + 0x270;
-    if (r10 > 8)
-    {
-      v6 = 0;
-      v3 = 0;
-      if (r6 <= end)
-      {
-        v7 = 1;
-        if ((!(((u32) dist) & 0x80000000)) && (((u32) r8) & 0x80000000))
-        {
-          v7 = 0;
-        }
-        if (v7 != 0)
-        {
-          v6 = 1;
-        }
-      }
-      if (v6 != 0)
-      {
-        s32 s9 = (r9 & 0xFFFFu) & 0x80000000;
-        r9 = 1;
-        if (((s9 == 0) && (s9 != ((s32) (((((((r10 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0x80000000)))) != 0.0f)
-        {
-          r9 = 0;
-        }
-        if (r9 != 0)
-        {
-          v3 = 1;
-        }
-      }
-      if (v3 != 0)
-      {
-        ctr = ((u32) ((r4 + 0x7f) - q)) >> 7;
-        if (q < r4)
-        {
-          do
-          {
-            *((int *) (q + 0)) = 0;
-            *((int *) (q + 4)) = 0;
-            *((int *) (q + 0x10)) = 0;
-            *((int *) (q + 0x14)) = 0;
-            *((int *) (q + 0x20)) = 0;
-            *((int *) (q + 0x24)) = 0;
-            *((int *) (q + 0x30)) = 0;
-            *((int *) (q + 0x34)) = 0;
-            *((int *) (q + 0x40)) = 0;
-            *((int *) (q + 0x44)) = 0;
-            *((int *) (q + 0x50)) = 0;
-            *((int *) (0x54 + q)) = 0;
-            *((int *) (q + 0x60)) = 0;
-            *((int *) (q + 0x64)) = 0;
-            *((int *) (q + 0x70)) = 0;
-            *((int *) (q + 0x74)) = 0;
-            q += 0x80;
-            ctr -= 1;
-          }
-          while (ctr != 0);
-        }
-      }
-    }
-    end2 = base + 0x2f0;
-    ctr2 = ((u32) ((end2 + 0xf) - q)) >> 4;
-    if (q < end2)
-    {
-      do
-      {
-        *((int *) (q + 0)) = 0;
-        *((int *) (q + 4)) = 0;
+    extern char lbl_8032EF08[];
+    extern char s_bonusTrackerBaseVtable[];
+    char *base = (char *)self;
+    char *p;
+    char *q;
+    char *end;
+
+    p = base + 0x14;
+    *(void **)(base + 0x8) = p;
+    *(void **)base = s_bonusTrackerBaseVtable;
+    *(s32 *)(base + 0x10) = 10;
+    *(s32 *)(base + 0xc) = 0;
+    do {
+        memset(p, 0, 4);
+        p += 0x38;
+    } while (p < base + 0x244);
+
+    *(s32 *)(base + 0xc) = 0;
+    *(s32 *)(base + 0x4) = arg2;
+    *(s32 *)(base + 0x244) = arg1;
+    *(s32 *)(base + 0x258) = 0;
+    *(f32 *)(base + 0x250) = 0.5f;
+    *(s32 *)(base + 0x268) = 0;
+    *(s32 *)(base + 0x248) = 0;
+    *(void **)base = lbl_8032EF08;
+    q = base + 0x270;
+    do {
+        *(s32 *)(q + 0x0) = 0;
+        *(s32 *)(q + 0x4) = 0;
         q += 0x10;
-        ctr2 -= 1;
-      }
-      while (ctr2 != 0);
-    }
-  }
-  *((int *) (base + 0x26c)) = 0;
-  *((char *) (base + 0x2f0)) = 0;
-  return self;
+    } while (q < (char *)self + 0x2f0);
+
+    *(s32 *)(base + 0x26c) = 0;
+    *(u8 *)(base + 0x2f0) = 0;
+    return self;
 }
 #pragma scheduling on
 extern "C" f32 F32_ONE;
@@ -1201,7 +1114,7 @@ extern "C" f32 lbl_8056176C;
 extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     struct Tail {
         u8 pad244[0x244];
-        s32 field244;
+        u32 field244;
         s32 field248;
         f32 field24C;
         f32 field250;
@@ -1415,8 +1328,6 @@ extern void lbl_8032F350(void);
     s32 count = list[1]++;
     items[count] = listener;
 }
-#pragma push
-#pragma scheduling invalid_target
 extern "C" void fn_8015857C(u32 arg0) {
     int index = 0;
     UnkFD34 *l = (UnkFD34 *)bonusListenerList;
@@ -1442,7 +1353,6 @@ found:
         ((UnkFD34 *)bonusListenerList)->count = ((UnkFD34 *)bonusListenerList)->count - 1;
     }
 }
-#pragma pop
 /* Index of a bonus event name in sBonusCategoryNames (15 entries) via stricmp, or -1 if absent. */ extern "C" s32 getBonusCategoryIndex(const char* name) {
     const char** entry = (const char**)sBonusCategoryNames;
     u32 index = 0;
@@ -2642,6 +2552,8 @@ s32 fn_80158D04(void *);
 #pragma scheduling 603
 #pragma processor 750
 extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
+int __repair_literal;
+
     u8 *p = (u8 *)a;
     Fn8015889C *self = (Fn8015889C *)a;
     f32 result;
@@ -2653,7 +2565,9 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
     s32 i;
     f32 t;
     s32 reward = *(const s32 *)((const u8 *)arg1 + 0x2620);
-    if (reward > 0) {
+__repair_literal = 0;
+
+    if (reward > __repair_literal) {
         *(f32 *)(p + 0x270) = *(f32 *)(p + 0x270) + lbl_8056177C;
     } else {
         *(f32 *)(p + 0x270) = F32_ZERO;
@@ -2680,11 +2594,11 @@ extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
         *(s32 *)(p + 0x274) = 1;
     }
     if (*(f32 *)(p + 0x270) > lbl_805617A8) {
-        s32 n = *(s32 *)(p + 0x278);
-        *(s32 *)(p + 0x274) = 0;
+        register s32 n = *(s32 *)(p + 0x278);
+        *(s32 *)(p + 0x274) = zero;
         if (n > 0) {
             pushAwardStatEvent((void *)0x50204, *(s32 *)(p + 4));
-            *(s32 *)(p + 0x278) = 0;
+            *(s32 *)(p + 0x278) = zero;
         }
     }
     t = *(f32 *)(p + 0x254) - 0.0166834f;
@@ -2718,8 +2632,8 @@ extern "C" void fn_8015B0A4(Unk801577F0* arg0) {
             ((void (*)(void*, s32, s32))pushAwardStatEvent)(r3, arg0->m4, count);
         }
         arg0->m260 = 0;
-        f32 a = F32_ZERO;
         Unk801577F0* self = arg0;
+        f32 a = F32_ZERO;
         f = F32_ONE;
         self->m254 = a;
         self->m25c = f;
@@ -2879,8 +2793,14 @@ extern "C" f32 fn_8015B404(void* arg0) {
                 *(f32*)(p + 0x24C) = t - one;
             }
             u8* o = (u8*)getRegisteredObject(i);
-            s32 flag = (o != 0) ? !((f32)__fabs(*(f32*)(o + 0x2690)) <= s_floatEpsilon[0]) : 0;
-            if (flag || ((bool)(*(f32*)(p + 0x24C) > s_floatEpsilon[0])) == false) {
+            s32 flag;
+            s32 more;
+            if (o != 0) {
+                flag = !((f32)__fabs(*(f32*)(o + 0x2690)) <= s_floatEpsilon[0]);
+            } else {
+                flag = 0;
+            }
+            if (flag || (*(f32*)(p + 0x24C) > s_floatEpsilon[0]) == 0) {
                 *(f32*)(p + 0x24C) = zero;
                 *(u8*)(base + 0x294) = flag;
                 f32 d = *(f32*)(p + 0x250);
@@ -3591,15 +3511,17 @@ extern "C" void scoreBonusValue(Unk801577F0* arg0, f32* scoreVal) {
 extern "C" u32 alwaysTrueCallbackStub(void) { return 1; }
 
 #pragma push
-#pragma scheduling 603
-extern "C" s32 fn_8015CC30(void* arg0) {
-    f32 val = *(f32*)((u8*)arg0 + 0x250);
-    if (val < F32_ZERO) {
-        val = val - F32_HALF;
+#pragma processor 750
+#pragma scheduling off
+extern "C" s32 fn_8015CC30(void *arg0) {
+    f32 value = *(f32*)((u8*)arg0 + 0x250);
+    f32 roundedValue;
+    if (value < F32_ZERO) {
+        roundedValue = value - F32_HALF;
     } else {
-        val = F32_HALF + val;
+        roundedValue = F32_HALF + value;
     }
-    return (s32)val;
+    return (s32)roundedValue;
 }
 #pragma pop
 /* Set the gain (field +0x250) applied to the current record's value; resetBonusTrackerRecords
@@ -3856,27 +3778,27 @@ extern "C" s32 getPendingScoreCount(void* object) {
 // Trivial callback stub in this vtable group; always returns 1 (true), like alwaysTrueStubB.
 extern "C" u32 alwaysTrueStubC(void) { return 1; }
 
-extern "C" void fn_8015D384(Unk801577F0* arg0) {
-int __repair_literal;
-
-    s32 count = arg0->m260;
-    s32 zero = 0;
-    arg0->m264 = zero;
-__repair_literal = 0;
-
-    if (count > __repair_literal) {
-        void* resource = *(void**)((u8*)arg0 + 0x258);
-        if (resource != 0) {
-            ((void (*)(void*, s32, s32))pushAwardStatEvent)(resource, *(s32*)((u8*)arg0 + 4), count);
-        }
-        arg0->m260 = 0;
-        f32 z5c, z54;
-        z54 = F32_ZERO;
-        z5c = F32_ONE;
-        arg0->m254 = z54;
-        arg0->m25c = z5c;
-        arg0->v31();
+extern "C" volatile unsigned long long fn_8015D384(Unk801577F0 *arg0)
+{
+  s32 count = arg0->m260;
+  s32 zero = 0;
+  arg0->m264 = zero;
+  if (count > 0)
+  {
+    void *resource = *((void **) (((u8 *) arg0) + 0x258));
+    if (resource != 0)
+    {
+      pushAwardStatEvent(resource, *((s32 *) (((u8 *) arg0) + 4)));
     }
+    arg0->m260 = 0;
+    f32 z5c;
+    f32 z54;
+    z54 = F32_ZERO;
+    z5c = F32_ONE;
+    arg0->m254 = z54;
+    arg0->m25c = z5c;
+    arg0->v31();
+  }
 }
 
 /* Void twin of finalizeBonusAccumulator: finalize the bonus accumulator
@@ -3935,9 +3857,7 @@ extern "C" s32 fn_8015D504(Unk801577F0* arg0, s32 arg1) {
     for (; i < count; i++) {
         s32 value = *(s32*)((u8*)arg0->mData + offset + 0x14);
         if (arg1 < value) goto out;
-        if (value >= 0) goto cont;
-        goto out;
-cont:
+        if (value < 0) goto out;
         offset += 0x38;
     }
     i = 0;
