@@ -957,7 +957,7 @@ extern char btmRoleChangeReqDeclinedStr[];
 extern char btmScoConnReqNoOneWantsStr[];
 extern char hiddErrNotRegisteredStr[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
-extern u8 lbl_80315FBC[];
+extern u8 btmRssiCompleteLogStr[];
 
 typedef struct {
     UINT16 dl_len;
@@ -8729,7 +8729,7 @@ void btm_read_rssi_complete(u8 *hciEvent) {
             results.rssi = (s8)hciEvent[3];
             if (btmControlBlock[0x27C0] >= 4)
                 ((void (*)(u32, void *, s32, u32))bteLogMsg2)(
-                    0xD0003, lbl_80315FBC, results.rssi, results.hci_status);
+                    0xD0003, btmRssiCompleteLogStr, results.rssi, results.hci_status);
             for (aclIndex = 0; aclIndex < 4; aclIndex++, aclRec += 0x11C) {
                 if (aclRec[0x119] != 0 && connHandle == *(u16 *)aclRec) {
                     memcpy(results.rem_bda, aclRec + 8, 6);

@@ -960,7 +960,7 @@ extern char btmScoConnReqNoOneWantsStr[];
 extern char hiddErrNotRegisteredStr[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
 extern u8 btmEscoConnRspNoResourcesStr[];
-extern u8 lbl_80315FBC[];
+extern u8 btmRssiCompleteLogStr[];
 
 typedef struct {
     UINT16 dl_len;
