@@ -176,7 +176,7 @@ BOOL __OSGetResetButtonStateRaw(void) {
 }
 
 /* Sets the VI force-dimming state via the STM device; returns 0 if busy, -10 if STM not ready. */
-s32 __OSSetVIForceDimming(u32 arg0, u32 arg1, u32 arg2) {
+s32 __OSSetVIForceDimming(u32 enabled, u32 yShift, u32 xShift) {
 #define in_args ((u32*)StmVdInBuf)
 
     BOOL interrupts;
@@ -196,7 +196,7 @@ s32 __OSSetVIForceDimming(u32 arg0, u32 arg1, u32 arg2) {
     OSRestoreInterrupts(interrupts);
 
     // Screen brightness
-    in_args[0] = arg1 << 3 | arg2 | arg0 << 7;
+    in_args[0] = yShift << 3 | xShift | enabled << 7;
 
     in_args[1] = 0;
     in_args[2] = 0;
