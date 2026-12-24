@@ -58,10 +58,12 @@ void SetTagProcessorImpl(Pane* pPane, ut::TagProcessorBase<wchar_t>* pTagProcess
     }
 }
 
-} // anonymous namespace
+} // unnamed namespace
 
 namespace nw4hbm {
 namespace lyt {
+
+MEMAllocator* Layout::mspAllocator;
 
 Layout::Layout() :
     mpRootPane(NULL),
