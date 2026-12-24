@@ -1820,7 +1820,7 @@ extern "C" void* detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11So
     return 0;
 }
 
-extern "C" void fn_800E2E24(void);
+extern "C" void Init__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" s32 SCInit(void);
 extern "C" u32 SCCheckStatus(void);
 extern "C" u8 SCGetSoundMode(void);

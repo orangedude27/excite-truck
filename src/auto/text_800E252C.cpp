@@ -735,7 +735,7 @@ static inline nw4hbm::ut::detail::LinkListNode *AxVoiceListNode(void *p)
   return (nw4hbm::ut::detail::LinkListNode *) ((char *) p + 0x1A8);
 }
 #pragma always_inline reset
-extern "C" void fn_800E2E24(void *self)
+extern "C" void Init__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
 {
   if ((*((unsigned char *) (((char *) self) + 0x6C30))) == 0)
   {

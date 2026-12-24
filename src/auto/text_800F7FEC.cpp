@@ -2817,7 +2817,7 @@ struct BasicSoundLayout {
 #define UT_LINKLIST_H       ((const char *)lbl_80323834) /* "LinkList.h" */
 #define UT_PTR_P_MSG        ((const char *)lbl_80323810) /* "NW4HBM:Pointer must not be NULL (p)" */
 
-extern "C" void fn_800E2E24(void);
+extern "C" void Init__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" s32 SCInit(void);
 extern "C" u32 SCCheckStatus(void);
 extern "C" u8 SCGetSoundMode(void);

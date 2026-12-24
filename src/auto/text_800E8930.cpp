@@ -721,7 +721,7 @@ extern "C" void *fn_800E2D74(void *self, int deleteFlag) {
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void fn_800E2E24(void *self)
+extern "C" void Init__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
 {
   if ((*((unsigned char *) (((char *) self) + 0x6C30))) == 0)
   {
