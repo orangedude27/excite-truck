@@ -8,7 +8,7 @@ extern char sNullMixerVtable[];
 extern char sMixerName;
 extern void *lbl_8055B4D8;
 extern int lbl_8055B4DC;
-extern char lbl_8055B4E8;
+extern char sMixerConfigKey;
 extern void *operatorNew(int, void *);
 extern void registerIdentCallback(void *);
 extern int ConfigGetSCSoundMode(void); /* config.c: the cached SCSoundMode */
@@ -140,7 +140,7 @@ void ReloadMixerSettings(void) {
 #define gSoundMode (*(int *)&lbl_8055B4D8)     /* the sound mode the mixer runs in */
 #define NULL_MIXER_NAME sNullMixerName           /* "Null Mixer": operator-new tag */
 #define NULL_MIXER_VTABLE sNullMixerVtable         /* the null backend's vtable */
-#define CONFIG_KEY_MIXER lbl_8055B4E8          /* "mixer": the selected device */
+#define CONFIG_KEY_MIXER sMixerConfigKey          /* "mixer": the selected device */
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8 /* "effects_volume" */
 #define CONFIG_KEY_QUALITY lbl_8055B4E0          /* "quality": the sound quality */
 #define DEFAULT_EFFECTS_VOLUME maxMixerVolume    /* 1.0f */
@@ -224,7 +224,7 @@ int GetMixerDevice(int index) {
 /* Return the index of the currently selected mixer device. */ int GetSelectedMixerDevice(void) { return MIXER_SELECTED_DEVICE; }
 
 extern const char lbl_8033BF28[];
-extern char lbl_8055B4E8;
+extern char sMixerConfigKey;
 extern int lbl_8055B4DC;
 extern void Abend_Panic(const char *, ...);
 extern void setIntOption(int, void *, int);
@@ -232,7 +232,7 @@ extern void releaseCallbackSlot(int, void (*)(void));
 #pragma scheduling default
 #pragma cplusplus on
 extern "C" const char lbl_8033BF28[];
-extern "C" char lbl_8055B4E8;
+extern "C" char sMixerConfigKey;
 extern "C" int lbl_8055B4DC;
 extern "C" void Abend_Panic(const char *, ...);
 extern "C" void setIntOption(int, void *, int);
