@@ -369,7 +369,8 @@ static VIGamma __gamma;
 void __VIResetGamma(void) { __VISetGammaImm(&gammaSet[VI_GM_1_0]); }
 #endif
 
-/* Send the VI's current gamma correction table (gammaSet[__gamma]) to the hardware over I2C. */ void __VISetGamma(void) { __VISetGammaImm(&gammaSet[__gamma]); }
+/* Send the VI's current gamma correction table (gammaSet[__gamma]) to the hardware over I2C. */
+void __VISetGamma(void) { __VISetGammaImm(&gammaSet[__gamma]); }
 
 void VISetGamma(VIGamma gamma) {
     if (__gamma != gamma) {
