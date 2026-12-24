@@ -514,11 +514,11 @@ int getNoSoundMessageText(void) {
 
 extern void *operatorNew(int, void *);
 extern char sNullSoundName[];
-extern char lbl_8033C0E8[];
+extern char sNullSoundVtable[];
 /* Allocate a 12-byte "Null Sound" object: on success install its vtable and set value 3. */
 void SoundCreateNullSource(void) {
 #define sNullSoundTag sNullSoundName
-#define sNullSoundVTable lbl_8033C0E8
+#define sNullSoundVTable sNullSoundVtable
     struct Obj { void *vtable; int pad; int value; };
     struct Obj *soundObj = (struct Obj *)operatorNew(12, sNullSoundTag);
 
@@ -603,7 +603,7 @@ void SoundTimer_SetRunning(void *timer) {
 #undef state
 }
 
-/* The rest of the "Null Sound" vtable (lbl_8033C0E8): the sound's control methods.
+/* The rest of the "Null Sound" vtable (sNullSoundVtable): the sound's control methods.
  * A null sound is bookkeeping only -- a state word and a timer -- so every control
  * the voice backend (vtable lbl_8033C3F4) implements on its VoiceSnd does nothing
  * here.  Each stub below is marked with its vtable slot and the voice backend's
@@ -619,7 +619,7 @@ void SoundTimer_SetRunning(void *timer) {
 
 }
 
-/* Null Sound method, slot +0x40 of the "Null Sound" vtable (lbl_8033C0E8): set the
+/* Null Sound method, slot +0x40 of the "Null Sound" vtable (sNullSoundVtable): set the
  * sound's surround pan.  The voice backend's slot +0x40 (voiceSndSetSurroundPan) stores it in
  * VoiceSnd+0x28, which its mixer tick hands to the voice's surround-pan setter; a
  * null sound has no voice to hand it to, so it ignores the value. */
@@ -627,7 +627,7 @@ void SoundTimer_SetRunning(void *timer) {
 
 }
 
-/* Null Sound method, slot +0x34 of the "Null Sound" vtable (lbl_8033C0E8): set the
+/* Null Sound method, slot +0x34 of the "Null Sound" vtable (sNullSoundVtable): set the
  * sound's volume.  The voice backend's slot +0x34 (voiceSndSetVolume) stores it in
  * VoiceSnd+0x1C, which its mixer tick multiplies with the sound group's volume to
  * get the voice gain; a null sound plays nothing, so it ignores the value. */
@@ -636,11 +636,11 @@ void SoundTimer_SetRunning(void *timer) {
 }
 
 /* +0x38 a sound query the voice backend answers "no" to as well (voiceSndFalseQueryStub). */
-/* Null Sound method, vtable slot +0x38 (lbl_8033C0E8): a sound query that always answers 0; the voice backend's slot voiceSndFalseQueryStub answers 0 as well. */ int nullSoundFalseQueryStub(void) {
+/* Null Sound method, vtable slot +0x38 (sNullSoundVtable): a sound query that always answers 0; the voice backend's slot voiceSndFalseQueryStub answers 0 as well. */ int nullSoundFalseQueryStub(void) {
     return 0;
 }
 
-/* "Null Sound" (the null mixer backend's Sound object, vtable lbl_8033C0E8),
+/* "Null Sound" (the null mixer backend's Sound object, vtable sNullSoundVtable),
  * vtable slot +0x54 Set3D: hand the sound its 3D placement.  A null sound is
  * bookkeeping only -- a vtable, a timer and a state word -- so there is no
  * position to store.  The voice backend never implemented the method either:
@@ -650,7 +650,7 @@ void SoundTimer_SetRunning(void *timer) {
 
 }
 
-/* "Null Sound" (the null mixer backend's Sound object, vtable lbl_8033C0E8),
+/* "Null Sound" (the null mixer backend's Sound object, vtable sNullSoundVtable),
  * vtable slot +0x58: the Sound interface method between Set3D (+0x54) and
  * setParam (+0x5C).  No recovered game code calls it through a sound, and the
  * voice backend's SndVoice leaves the same slot empty as well (voiceSndSlot58Stub),
@@ -659,7 +659,7 @@ void SoundTimer_SetRunning(void *timer) {
 
 }
 
-/* "Null Sound" (the null mixer backend's Sound object, vtable lbl_8033C0E8),
+/* "Null Sound" (the null mixer backend's Sound object, vtable sNullSoundVtable),
  * vtable slot +0x5C setParam: take the parameter block a Sound3D queued at
  * Sound3D+0x50.  Sound3D::update (Sound3D_update) hands it over once and clears
  * the queue.  A null sound has no mix parameters to receive, and the voice
@@ -669,4 +669,4 @@ void SoundTimer_SetRunning(void *timer) {
 }
 extern void *operatorNew(int, void *);
 extern char sNullSoundName[];
-extern char lbl_8033C0E8[];
+extern char sNullSoundVtable[];
