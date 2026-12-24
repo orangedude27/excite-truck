@@ -66,7 +66,7 @@ extern s32 gWpadInfo[];
 extern s32 gHomeBtn2UiBuffer, gHomeBtn2UiRes;
 extern u8 gHomeBtn2Ready;
 extern u8 sHomeBtn2HeapTag;
-extern f32 kHomeBtn2Zero, lbl_805651E4, kHomeBtn2One, kHomeBtn2Two;
+extern f32 kHomeBtn2Zero, kHomeBtn2Field2C, kHomeBtn2One, kHomeBtn2Two;
 extern u8 SCGetLanguage(void);
 extern void selectHeapRing(void);
 extern void initHomeButton(void *);
@@ -138,7 +138,7 @@ void initHomeButtonChannel2(void) {
     *(s32 *)(resources + 0x14) = zero;
     *(s32 *)(resources + 0x18) = zero;
     *(s32 *)(resources + 0x20) = zero;
-    ((f32 *)resources)[0x2C / 4] = lbl_805651E4;
+    ((f32 *)resources)[0x2C / 4] = kHomeBtn2Field2C;
     ((f32 *)resources)[0x30 / 4] = kHomeBtn2One;
     ((f32 *)resources)[0x28 / 4] = kHomeBtn2Two;
     setHeapPendingSize(0x20);
