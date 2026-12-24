@@ -4,7 +4,7 @@
 #include "types.h"
 
 /* --- Named overlay quads -------------------------------------------
- * A list of 0xB4-byte textured quads hangs off lbl_8055F014: createOverlayQuad
+ * A list of 0xB4-byte textured quads hangs off gBackQuadListHead: createOverlayQuad
  * creates one from a texture name, findOverlayQuadByName finds it by name,
  * addBackgroundQuad/removeBackgroundQuad add and remove list nodes, and drawOverlayQuad draws
  * one.  gCurrentQuad holds the "current" settings a quad is copied in and
@@ -48,7 +48,7 @@ typedef struct OverlayQuad {
     f32 driftLimit;   /* 0xB0: drift clamp (0x805635F0 = 4.5f) */
 } OverlayQuad;
 
-/* One node of the background-quad list whose head is lbl_8055F014; the allocator
+/* One node of the background-quad list whose head is gBackQuadListHead; the allocator
  * tag lbl_803403CC names these "gBack tracker".  addBackgroundQuad links a node in at
  * the end, removeBackgroundQuad unlinks one by payload and frees it. */
 typedef struct QuadNode {
@@ -71,7 +71,7 @@ typedef struct QuadVtx {
 #define FLOAT_ZERO lbl_805635FC   /* 0.0f, this unit's float zero in .sdata2 */
 #define RAND_SCALE lbl_80563608   /* 1.0e7f: fixed-point scale of the random
                                     * steps updateOverlayQuadWander adds to a quad */
-#define gBackQuadList lbl_8055F014 /* head of the OverlayQuad list (QuadNode) */
+#define gBackQuadList gBackQuadListHead /* head of the OverlayQuad list (QuadNode) */
 #define gBackLeakMsg lbl_80340394  /* "gBack: Some backgrounds still set, deallocating now:" */
 #define gBackNotFoundMsg lbl_80340408 /* "Asked to forget background %s that I don't remeber." */
 
@@ -82,7 +82,7 @@ extern char lbl_80340408[];
 int countBackgroundQuads(void);
 void releaseBackgroundQuad(void *);
 void Abend_Log(void *);
-extern void *lbl_8055F014;
+extern void *gBackQuadListHead;
 extern float lbl_805635FC;
 extern float lbl_8056360C;
 void updateOverlayQuadWander();
@@ -130,7 +130,7 @@ void deallocateRemainingBackgrounds(void) {
 /* Find and return the overlay-quad list node whose quad's texture name matches
    the given name (case-insensitive), or NULL if none is found. */
 void *findOverlayQuadByName(char *name) {
-    void *node = lbl_8055F014;
+    void *node = gBackQuadListHead;
     while (node != 0) {
         if (stricmp((char *)*(void **)node + 0x3c, name) == 0) return node;
         node = *(void **)((char *)node + 8);
