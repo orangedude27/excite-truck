@@ -264,13 +264,7 @@ extern "C" double atof(const char *);
 __declspec(section ".sdata") extern const char sYesString[];
 __declspec(section ".sdata") extern const char sTrueString[];
 #pragma cplusplus on
-/* Is the current scene's difficulty setting `name` switched on?  The setting is
- * looked up in the difficulty info block buildDifficultyInfo published in sDifficultyInfo:
- * first as "<contest>_<name>" in the stage's difficulty set, then in the scene's,
- * and if neither has it as the plain "<name>" in both.  A setting none of them
- * has is reported with the 'Difficulty: "%s" was not found' message and reads as
- * off.  The string the lookup returns is the flag: only "yes" and "true" are on. */
-/* Report whether the current scene's difficulty setting `name` is on (via the stage/scene difficulty sets, then the plain name). */ extern "C" int isDifficultySettingOn(const char *settingName) {
+/* Report whether the current scene's difficulty setting `name` is on (via the stage/scene difficulty sets, then the plain name); only "yes" and "true" count as on. */ extern "C" int isDifficultySettingOn(const char *settingName) {
     #define DIFFICULTY_INFO sDifficultyInfo  /* the published difficulty info block */
     #define KEY_FORMAT      sDifficultyKeyFormat  /* "%s_%s" */
     #define NOT_FOUND_MSG   sDifficultyNotFoundMsg  /* Difficulty: "%s" was not found */
