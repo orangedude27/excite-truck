@@ -233,7 +233,7 @@ AnimTransform* Layout::CreateAnimTransform(const void* anmResBuf, ResourceAccess
 
     for (int i = 0; i < pFileHead->dataBlocks; i++) {
         switch (detail::GetSignatureInt(pDataBlockHead->kind)) {
-            case 'pai1': // painting? idk
+            case 'pai1':
                 NW4HBMAssert_Line(ret == 0, 321);
 
                 switch (detail::GetSignatureInt(pFileHead->signature)) {
