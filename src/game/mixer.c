@@ -4,7 +4,7 @@
 // auto/text_80209410_.c pending a promotion pass.
 #include "revolution/SC/scapi.h" /* SCSoundMode: the console sound mode */
 extern char sNullMixerName[];
-extern char lbl_8033C058[];
+extern char sNullMixerVtable[];
 extern char lbl_8055B4F0;
 extern void *lbl_8055B4D8;
 extern int lbl_8055B4DC;
@@ -139,7 +139,7 @@ void ReloadMixerSettings(void) {
  * so the options module reads and writes that field directly. */
 #define gSoundMode (*(int *)&lbl_8055B4D8)     /* the sound mode the mixer runs in */
 #define NULL_MIXER_NAME sNullMixerName           /* "Null Mixer": operator-new tag */
-#define NULL_MIXER_VTABLE lbl_8033C058         /* the null backend's vtable */
+#define NULL_MIXER_VTABLE sNullMixerVtable         /* the null backend's vtable */
 #define CONFIG_KEY_MIXER lbl_8055B4E8          /* "mixer": the selected device */
 #define CONFIG_KEY_EFFECTS_VOLUME lbl_8033BEF8 /* "effects_volume" */
 #define CONFIG_KEY_QUALITY lbl_8055B4E0          /* "quality": the sound quality */
@@ -297,7 +297,7 @@ extern "C" void RegisterMixerDevice(void *devicePtr, int mode) {
     /* Sound-mixer backend interface.  CodeWarrior reserves the first two vtable
        slots for the deleting and complete destructors, so the first method
        declared here lands at +0x8; the two backends in the game implement this
-       table ("Null Mixer" lbl_8033C058, "Voice Mixer" gVoiceMixerVtable). */
+       table ("Null Mixer" sNullMixerVtable, "Voice Mixer" gVoiceMixerVtable). */
     struct MixerDevice {
         virtual void close(int deleteObject);  /* 0x8 deleting destructor */
         virtual const char *name();            /* 0xC backend name */
@@ -485,7 +485,7 @@ int getNoSoundMessageText(void) {
     return gNoSoundMessageRecord.value;
 }
 /* Trivial mixer helper: returns the supplied value advanced by 4. */
-/* Null Mixer device method, slot +0x10 (reset) of the Null Mixer vtable (lbl_8033C058); the Voice backend's slot is VoiceSound_ResetState. The null backend keeps no voice state, so this just returns its argument advanced 4 bytes (the state block's count-slot offset). */ int resetNullMixerVoiceState(int statePtr) { return statePtr + 4; }
+/* Null Mixer device method, slot +0x10 (reset) of the Null Mixer vtable (sNullMixerVtable); the Voice backend's slot is VoiceSound_ResetState. The null backend keeps no voice state, so this just returns its argument advanced 4 bytes (the state block's count-slot offset). */ int resetNullMixerVoiceState(int statePtr) { return statePtr + 4; }
 
 /* Trivial mixer helper: always reports 1 (boolean true / success). Identical to alwaysTrueMixerStub2. */
 /* Constant-true mixer slot stub: always reports 1 (success/true); its sibling slot method alwaysTrueMixerStub2 does the same. */ int alwaysTrueMixerStub(void) { return 1; }
@@ -494,7 +494,7 @@ int getNoSoundMessageText(void) {
 /* Null-mixer vtable slot (0x80209270): always reports true, like alwaysTrueMixerStub before it. */ int alwaysTrueMixerStub2(void) { return 1; }
 
 /* Null-mixer backend device method, slot +0x20 of the Null Mixer vtable
- * (lbl_8033C058), just past its createSound (+0x1C, Sound_CreateNullSource
+ * (sNullMixerVtable), just past its createSound (+0x1C, Sound_CreateNullSource
  * SoundCreateNullSource).  Slot +0x20 is the mixer's per-frame tick -- the voice backend
  * implements it as VoiceMixerDevice_Update, which walks its sound list and updates every
  * playing sound.  The null backend has no sounds and no hardware to act on, so
@@ -504,7 +504,7 @@ int getNoSoundMessageText(void) {
 	return;
 }
 
-/* Null Mixer device method, slot +0x24 of the "Null Mixer" vtable (lbl_8033C058).
+/* Null Mixer device method, slot +0x24 of the "Null Mixer" vtable (sNullMixerVtable).
  * The voice backend's slot +0x24 (endVoiceMixer) reports every sound still left in
  * its 512-entry sound list at shutdown and frees that list; the null backend
  * allocates no list and has no hardware to stop, so there is nothing to release. */
