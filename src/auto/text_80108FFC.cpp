@@ -94,26 +94,26 @@ enum FontCodeMapType {
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" void* __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void* self, int doFree) {
-    extern const char lbl_80328680[];
-    const char* file = lbl_80328680;
+    extern const char utLinkListCppFile[];
+    const char* file = utLinkListCppFile;
     if (self != 0) {
         void* head = (char*)self + 4;
         void* node = *(void**)head;
         while (head != node) {
             void* next = *(void**)node;
             if (*(s32*)self == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x60, file + 0x10);
+                Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x60, file + 0x10);
             if (node == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x61, file + 0x34);
+                Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x61, file + 0x34);
             if (head == node)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x62, file + 0x58);
+                Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x62, file + 0x58);
             void* prevNode = *(void**)((char*)node + 4);
             void* nextNode = *(void**)node;
             if (nextNode == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x65, file + 0x80);
+                Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x65, file + 0x80);
             *(void**)((char*)nextNode + 4) = prevNode;
             if (prevNode == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x67, file + 0xA8);
+                Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x67, file + 0xA8);
             *(void**)prevNode = nextNode;
             --*(s32*)self;
             *(void**)node = 0;
@@ -127,7 +127,7 @@ extern "C" void* __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void* self, int doFre
 }
 
 extern "C" void* Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void* self, void** iterator) {
-    extern const char lbl_80328680[];
+    extern const char utLinkListCppFile[];
     struct LocalSelf { int count; void* first; };
     register void* stop;
     void* head;
@@ -136,9 +136,9 @@ extern "C" void* Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12L
     const char* file;
     void* next;
     void* zero;
-    file = lbl_80328680;
+    file = utLinkListCppFile;
     if (*iterator == &((LocalSelf*)self)->first)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x1F, file + 0xD0);
+        Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x1F, file + 0xD0);
     iterator = (void**)*iterator;
     head = (char*)self + 4;
     zero = 0;
@@ -146,18 +146,18 @@ extern "C" void* Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12L
     while ((void*)iterator != stop) {
         next = *(void**)iterator;
         if (*(s32*)self == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x60, file + 0x10);
+            Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x60, file + 0x10);
         if (!iterator)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x61, file + 0x34);
+            Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x61, file + 0x34);
         if ((void*)iterator == head)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x62, file + 0x58);
+            Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x62, file + 0x58);
         nextNode = *(void**)iterator;
         prevNode = *(void**)((char*)iterator + 4);
         if (!nextNode)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x65, file + 0x80);
+            Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x65, file + 0x80);
         *(void**)((char*)nextNode + 4) = prevNode;
         if (!prevNode)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x67, file + 0xA8);
+            Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x67, file + 0xA8);
         *(void**)prevNode = nextNode;
         --*(s32*)self;
         *(void**)iterator = zero;
@@ -172,13 +172,13 @@ extern "C" void* Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12L
 extern "C" void Clear__Q46nw4hbm2ut6detail12LinkListImplFv(void *self)
 {
   void *head;
-  extern const char lbl_80328680[];
+  extern const char utLinkListCppFile[];
   void *nextNode;
   void *prev;
   void *next;
   void *node;
   void *list = self;
-  const char *const file = lbl_80328680;
+  const char *const file = utLinkListCppFile;
   node = *((void **) (((char *) list) + 4));
   head = ((char *) list) + (((((((((((4 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu);
   while (node != head)
@@ -186,26 +186,26 @@ extern "C" void Clear__Q46nw4hbm2ut6detail12LinkListImplFv(void *self)
     next = *((void **) node);
     if ((*((s32 *) list)) == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x60, file + 0x10);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x60, file + 0x10);
     }
     if (node == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x61, file + 0x34);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x61, file + 0x34);
     }
     if (node == head)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x62, file + 0x58);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x62, file + 0x58);
     }
     prev = *((void **) (((char *) node) + 4));
     nextNode = *((void **) node);
     if (nextNode == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x65, file + 0x80);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x65, file + 0x80);
     }
     *((void **) (((char *) nextNode) + 4)) = prev;
     if (!prev)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328680, 0x67, file + 0xA8);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListCppFile, 0x67, file + 0xA8);
     }
     *((void **) prev) = nextNode;
     --(*((s32 *) list));
@@ -217,9 +217,9 @@ extern "C" void Clear__Q46nw4hbm2ut6detail12LinkListImplFv(void *self)
 }
 #pragma use_lmw_stmw off
 extern "C" void* Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void* arg0, void** arg1, void* arg2) {
-    extern const char lbl_80328680[];
+    extern const char utLinkListCppFile[];
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-    const char* file = lbl_80328680;
+    const char* file = utLinkListCppFile;
     void* node;
     void* prev;
     if (arg2 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x4A, file + 0x34);
@@ -238,9 +238,9 @@ extern "C" void* Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12
 }
 #pragma use_lmw_stmw off
 extern "C" void* Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(int* arg0, void* arg1) {
-    extern const char lbl_80328680[];
+    extern const char utLinkListCppFile[];
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-    const char* file = lbl_80328680;
+    const char* file = utLinkListCppFile;
     void* next;
     void* prev;
     if (*arg0 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x60, file + 0x10);
