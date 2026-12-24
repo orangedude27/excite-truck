@@ -9,9 +9,6 @@ extern s32 lbl_8055F1DC;
 extern s32 lbl_804987F8[];
 void fn_8000D838(void *);
 
-#pragma scheduling invalid_target
-#pragma opt_propagation off
-#pragma opt_dead_assignments off
 void fn_8023FDC8(void) {
     s32 v;
     s32 *p;
