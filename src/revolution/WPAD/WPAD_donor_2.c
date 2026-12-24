@@ -841,7 +841,7 @@ void WPADInit() {
     _recCnt = 0;
 
     if (!_regShutdown) {
-        OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
+        OSRegisterShutdownFunction(&ShutdownFunctionInfo);
         _regShutdown = TRUE;
     }
 
