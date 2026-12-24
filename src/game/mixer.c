@@ -85,7 +85,8 @@ float scaleByVolumeHandles(float baseVolume) {
     return baseVolume;
 }
 
-/* Recompute the effective master volume from the base effects volume and all active mixer volume handles; the pointer argument is unused. */ void UpdateMasterVolume(float *unusedVolume) {
+/* Recompute the effective master volume from the base effects volume and all active mixer volume handles; the pointer argument is unused. */
+void UpdateMasterVolume(float *unusedVolume) {
     effectiveMasterVolume = scaleByVolumeHandles(baseEffectsVolume);
 }
 
