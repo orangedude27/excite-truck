@@ -471,8 +471,8 @@ int getNoSoundMessageText(void) {
 /* Null Mixer device method, slot +0x10 (reset) of the Null Mixer vtable (sNullMixerVtable); the Voice backend's slot is VoiceSound_ResetState. The null backend keeps no voice state, so this just returns its argument advanced 4 bytes (the state block's count-slot offset). */
 int resetNullMixerVoiceState(int statePtr) { return statePtr + 4; }
 
-/* Trivial mixer helper: always reports 1 (boolean true / success). Identical to alwaysTrueMixerStub2. */
-/* Constant-true mixer slot stub: always reports 1 (success/true); its sibling slot method alwaysTrueMixerStub2 does the same. */ int alwaysTrueMixerStub(void) { return 1; }
+/* Constant-true mixer slot stub: always reports 1 (success/true); its sibling slot method alwaysTrueMixerStub2 does the same. */
+int alwaysTrueMixerStub(void) { return 1; }
 
 /* Null-backend virtual stub: always reports true (1). */
 /* Null-mixer vtable slot (0x80209270): always reports true, like alwaysTrueMixerStub before it. */ int alwaysTrueMixerStub2(void) { return 1; }
