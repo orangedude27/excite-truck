@@ -385,14 +385,11 @@ __declspec(section ".sdata") extern const char sTrueString[];
 #undef FREE_CONTEST_INFO
 }
 
-extern const char sDifficultyValFile[];
-extern void *getValueFile(const char *);
-extern int getContestSlotCount(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma scheduling invalid_target
-extern "C" int getDifficultyProperty(const char *propName, int typeIndex, int stageIndex) {
+/* Look up a difficulty property string of a scene type/stage and return its value string. */ extern "C" int getDifficultyProperty(const char *propName, int typeIndex, int stageIndex) {
     /* Look up a difficulty property string.
      *
      * Opens the "difficulty.val" value group and takes the property set it holds
