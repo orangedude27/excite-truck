@@ -120,7 +120,7 @@ extern "C" float CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(float);
 extern "C" float CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(float);
 extern "C" void AXSetVoiceSrcParams(void *, short *);
 extern "C" void AXSetVoiceTempo(void *, float);
-extern const char lbl_803227EC[];
+extern const char priorityOutOfBoundsMsg[];
 extern "C" void detail_RemovePriorityList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound(void *, void *);
 extern "C" void detail_InsertPriorityList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound(void *, void *);
 extern const char sndAxVoiceStrings[];
@@ -4859,7 +4859,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail10BasicSoundFi(void *this
         if (priority <= 0x7F) valid = 1;
     }
     if (!valid) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x202, lbl_803227EC, priority, 0, 0x7F);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x202, priorityOutOfBoundsMsg, priority, 0, 0x7F);
     }
     *(char *)((char *)this_ + 0x74) = priority;
     void *player = *(void **)((char *)this_ + 0x10);
