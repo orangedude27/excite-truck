@@ -697,8 +697,8 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8(void *self, 
 
 #pragma dont_inline on
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
-    /* Returns the singleton EmissionManager instance, constructing it once and
-     * registering its global destructor. */
+    /* Returns the AxManager singleton (nw4hbm::snd::detail::AxManager::GetInstance),
+ * constructing it once and registering its global destructor. */
     if ((signed char)lbl_8055DE18 == 0) {
         __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
         __register_global_object(&lbl_80407F6C, (void *)__dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
