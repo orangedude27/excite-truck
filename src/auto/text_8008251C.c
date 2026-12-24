@@ -718,7 +718,7 @@ extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 repo
 typedef s32 hidh_trans_t;
 extern u8 hidh_conn_snd_data(u8 dev_handle, hidh_trans_t trans_type, u8 param, u16 data, u8 report_id, BT_HDR *buf);
 extern u8 lbl_8031787C[];
-extern char lbl_80317838[];
+extern char hidControlRegistrationFailedStr[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
 extern char lbl_80316E08[];

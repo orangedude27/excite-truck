@@ -719,7 +719,7 @@ extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 repo
 typedef s32 hidh_trans_t;
 extern u8 hidh_conn_snd_data(u8 dev_handle, hidh_trans_t trans_type, u8 param, u16 data, u8 report_id, BT_HDR *buf);
 extern u8 lbl_8031787C[];
-extern char lbl_80317838[];
+extern char hidControlRegistrationFailedStr[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
 extern char lbl_80316E08[];
@@ -17675,7 +17675,7 @@ u8 hidh_conn_reg(void) {
     /* Register HID control/interrupt L2CAP PSMs and initialize HID control block state. */
     extern unsigned char hidHostCb[];
     extern unsigned char lbl_802EEC18[];
-    extern char lbl_80317838[];
+    extern char hidControlRegistrationFailedStr[];
     extern char lbl_80317858[];
     unsigned char *hidhCb = hidHostCb;
 
@@ -17684,7 +17684,7 @@ u8 hidh_conn_reg(void) {
     hidhCb[0x364] = 1;
     *(UINT16 *)(hidhCb + 0x366) = 0xFFFF;
     if ((u8)L2CA_Register(0x11, (tL2CAP_APPL_INFO *)lbl_802EEC18) == 0) {
-        if (hidhCb[0x401] >= 1) bteLogMsg0(0x1E0000, lbl_80317838);
+        if (hidhCb[0x401] >= 1) bteLogMsg0(0x1E0000, hidControlRegistrationFailedStr);
         return 0xE;
     }
     if ((u8)L2CA_Register(0x13, (tL2CAP_APPL_INFO *)lbl_802EEC18) == 0) {
@@ -17770,7 +17770,7 @@ void hidh_sec_check_complete_term(u8 *bd_addr, void *p_ref_data, u8 res) {
 void hidh_l2cif_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm, UINT8 l2cap_id) {
     extern void hidh_sec_check_complete_term(u8 *, void *, u8);
     BOOLEAN bAccept = TRUE;
-    char *strings = lbl_80317838;
+    char *strings = hidControlRegistrationFailedStr;
     tHID_HOST_DEV_CTB_VIEW *p_dev;
     int i;
     tHID_HOST_DEV_CTB_VIEW *entry;
@@ -17879,7 +17879,7 @@ void hidh_sec_check_complete_orig(BD_ADDR bd_addr, void *p_ref_data, UINT8 res) 
        control L2CAP channel; on failure or connect error, disconnect channels and
        report status via the registered callback. */
     u8 *p_dev = (u8 *)p_ref_data;
-    char *strings = lbl_80317838;
+    char *strings = hidControlRegistrationFailedStr;
     u8 dhandle = (u8)((p_dev - hidHostCb) / 0x34);
     u8 *record_failure;
     u8 *record_success;
@@ -17935,7 +17935,7 @@ void hidh_sec_check_complete_orig(BD_ADDR bd_addr, void *p_ref_data, UINT8 res) 
    runs the BTM security check for the control channel (or marks the interrupt
    channel as waiting for its configuration) and asks for the L2CAP config. */
 static void hidh_l2cif_connect_cfm(u32 l2cap_cid, s32 result) {
-    char *strings = lbl_80317838;
+    char *strings = hidControlRegistrationFailedStr;
     UINT8 dhandle;
     tHID_CONN_VIEW *p_hcon = NULL;
     tHID_HOST_DEV_CTB_VIEW *p_dev = NULL;
@@ -18080,7 +18080,7 @@ static void hidh_l2cif_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
    HID_CONN_STATE_CONFIG, the device is marked connected and the application is
    told HID_HDEV_EVT_OPEN. */
 static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
-    char *strings = lbl_80317838;
+    char *strings = hidControlRegistrationFailedStr;
     UINT8 dhandle;
     tHID_HOST_DEV_CTB_VIEW *p_dev;
     tHID_CONN_VIEW *p_hcon = NULL;
