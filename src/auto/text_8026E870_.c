@@ -200,60 +200,39 @@ done:
 }
 
 extern f32 lbl_80563E40, lbl_80563E44, lbl_80563E48, lbl_80563E4C;
-#pragma push
-#pragma optimize_for_size on
 f32 getCameraPitchForMode(s32 arg0, void *arg1, f32 farg0) {
     f32 value;
     switch (arg0) {
+    case 6:
+        return lbl_80563E48;
     case 4:
         return lbl_80563E40;
     case 5:
         return lbl_80563E44;
-    case 6:
-        return lbl_80563E48;
     case 7:
-        return lbl_80563E44;
     case 8:
-        return lbl_80563E40;
     case 9:
-        return lbl_80563E40;
     case 10:
-        return lbl_80563E40;
     case 11:
-        return lbl_80563E40;
     case 12:
-        return lbl_80563E40;
     case 13:
-        return lbl_80563E40;
     case 14:
-        return lbl_80563E40;
     case 15:
-        return lbl_80563E40;
     case 16:
-        return lbl_80563E40;
     case 17:
-        return lbl_80563E40;
     case 18:
-        return lbl_80563E40;
     case 19:
-        return lbl_80563E40;
     case 20:
-        return lbl_80563E40;
     case 21:
-        return lbl_80563E40;
     case 22:
-        return lbl_80563E40;
     case 23:
-        value = lbl_80563E48 + lbl_80563E4C * farg0;
-        if (value < lbl_80563E40) {
-            return value;
-        }
-        return lbl_80563E40;
     default:
+        value = lbl_80563E48 + lbl_80563E4C * farg0;
+        if (value < lbl_80563E40)
+            return value;
         return lbl_80563E40;
     }
 }
-#pragma pop
 
 #pragma pop
 
