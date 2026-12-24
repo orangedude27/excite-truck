@@ -337,7 +337,6 @@ __declspec(section ".sdata") extern const char sTrueString[];
     #undef TRUE_STRING
 }
 #pragma cplusplus reset
-/* Clear the active contest configuration and release its resources. */
 /* Clear the published difficulty info block's contest fields, release its value-file group, and free it. */ void releaseDifficultyInfo(void) {
 #define FREE_CONTEST_INFO fn_80128668 /* operator delete: MemFreeRing(info, 3) */
     /* The published difficulty info block (0x14 bytes, same layout as the DifficultyInfo
