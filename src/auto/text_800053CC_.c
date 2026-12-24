@@ -93,7 +93,8 @@ s32 hasArenaOverlay(void) {
 }
 
 #pragma dont_inline on
-/* Returns nonzero when the player's car is out of the race: the arena master does not accept its slot (isArenaSlotAvailable == 0), or mode flag 0x100 is set and the car's live state (+0x30) is 3 or its +0x34 flag is set. */ s32 isPlayerOutOfRace(s32 playerIndex) {
+/* Returns nonzero when the player's car is out of the race: the arena master does not accept its slot (isArenaSlotAvailable == 0), or mode flag 0x100 is set and the car's live state (+0x30) is 3 or its +0x34 flag is set. */
+s32 isPlayerOutOfRace(s32 playerIndex) {
     s32 modeFlags = ((s32 *)getSceneState())[1];
     s32 carIndex = getPlayerConfigLong(playerIndex);
     u8 *car = (u8 *)getCarMgrEntry();
