@@ -211,13 +211,6 @@ extern "C" double atof(const char *);
     return (float)atof((const char *)valueString);
 }
 #pragma pop
-/* Read one difficulty setting of the current scene as its value string.  The
- * setting is looked up in the difficulty info block buildDifficultyInfo published in
- * sDifficultyInfo: first as "<contest>_<name>" in the stage's difficulty set, then
- * in the scene's, and if neither has it as the plain "<name>" in both.  A
- * setting none of them has is reported with the 'Difficulty: "%s" was not
- * found' message and reads as 0.  getDifficultySettingFloat is the same lookup with the
- * string parsed as a number. */
 #pragma push
 #pragma scheduling invalid_target
 /* Looks up a current-scene difficulty setting's value string, trying the contest-prefixed key in the stage then scene difficulty sets and then the plain key, panicking if none has it. */ extern "C" int getDifficultySettingString(const char *settingName) {
