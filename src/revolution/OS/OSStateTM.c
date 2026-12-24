@@ -154,7 +154,7 @@ void __OSShutdownToSBY(void) {
     OS_ASSERT(StmReady, "Error: The firmware doesn't support shutdown feature.\n");
     // clang-format on
 
-    in_args[0] = 0;  // ioctl argument word: nothing to ask for
+    in_args[0] = 0;  /* ioctl argument word: nothing to ask for */
     IOS_Ioctl(StmImDesc, STM_IOCTL_SHUTDOWN_TO_SBY, StmImInBuf,
               sizeof(StmImInBuf), StmImOutBuf, sizeof(StmImOutBuf));
     LockUp();
