@@ -1349,11 +1349,6 @@ extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 extern void BTA_HhRemoveDev(u8);
 extern u8 wudDeleteSecDevice(u8 *);
 
-extern u16 gWudQueuedSize[];
-extern u32 wudDevAddrTable[]; 
-
-extern u16 gWudQueuedTxSize[];
-
 #pragma push
 #pragma use_lmw_stmw off
 void gki_init_free_queue(UINT8 id, UINT16 size, UINT16 total, void *p_mem);
