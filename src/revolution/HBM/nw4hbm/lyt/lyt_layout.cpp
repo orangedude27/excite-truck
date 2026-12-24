@@ -14,8 +14,6 @@ namespace {
 using namespace nw4hbm;
 using namespace nw4hbm::lyt;
 
-void SetTagProcessorImpl(Pane* pPane, ut::TagProcessorBase<wchar_t>* pTagProcesssor);
-
 // Placement-new helpers: every layout object is carved out of the memory that the
 // layout's MEM allocator hands out, so no heap is used here. The variadic overloads
 // (one and two parameters) mirror the constructors of the pane/resource subclasses.
