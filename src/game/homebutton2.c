@@ -315,7 +315,7 @@ extern void drawHomeButtonOverlay(void);
 extern void gxInitRenderState(void);
 extern s32 HomeMenu_isWidescreen(void);
 extern float kHomeBtn2Zero, kHomeBtn2One, kHomeMenuOrthoTop, kHomeMenuOrthoBottom;
-extern float kHomeMenuOrthoLeftWide, lbl_805651FC, lbl_80565200, lbl_80565204, lbl_80565208;
+extern float kHomeMenuOrthoLeftWide, kHomeMenuOrthoRightWide, lbl_80565200, lbl_80565204, lbl_80565208;
 #pragma dont_inline on
 /* Set up GX for the Home menu's 2D overlay while the menu is active: viewport
  * and scissor from the current render dimensions, simple TEV/Z/blend state, and
@@ -328,7 +328,7 @@ void HomeMenu_setupGXForOverlay(void) {
 #define gOrthoTop kHomeMenuOrthoTop
 #define gOrthoBottom kHomeMenuOrthoBottom
 #define gOrthoLeftWide kHomeMenuOrthoLeftWide
-#define gOrthoRightWide lbl_805651FC
+#define gOrthoRightWide kHomeMenuOrthoRightWide
 #define gOrthoLeft4x3 lbl_80565204
 #define gOrthoRight4x3 lbl_80565208
 #define gOrthoNear kHomeBtn2Zero
