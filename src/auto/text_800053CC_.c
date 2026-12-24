@@ -26,8 +26,6 @@ extern s32 isArenaSlotAvailable(s32);       /* arena master: nonzero when the ca
 extern s32 KERNEL_GetTimeMs(void);
 extern s32 isPlayerOutOfRace(s32);
 
-// split_file divides it into the game's real files (file_status shows its range).
-
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
