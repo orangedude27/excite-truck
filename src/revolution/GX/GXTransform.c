@@ -283,7 +283,7 @@ void GXSetZScaleOffset(f32 scale, f32 offset) {
     gxdt->lastWriteWasXF = FALSE;
 }
 
-void GXGetScissor(u32* x, u32* y, u32* w, u32* h) {
+/* GX SDK: read the scissor rectangle back out of the cached BP registers, undoing the 342-unit bias. */ void GXGetScissor(u32* x, u32* y, u32* w, u32* h) {
     u32 y2, y1;
     u32 x2, x1;
 
