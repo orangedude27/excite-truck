@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "math.h"
 extern char s_floatEpsilon[];
-extern float sEffectHalf, sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, lbl_80564AA8;
 extern const double lbl_80564A40;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
@@ -1026,7 +1026,7 @@ void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
     extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, sUnity;
-    extern float sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C;
+    extern float sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
     extern int gSavedTintDrawState[4];
@@ -1070,7 +1070,7 @@ void fn_802AB770(int arg0) {
         *(float *)(state + 0xE4) += sWavePhaseStep * delta;
     wave = sFloatZero;
     if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon))
-        wave = lbl_80564A9C * (float)(int)randFloatBetween(wave, sUnity);
+        wave = sWaveAmplitude * (float)(int)randFloatBetween(wave, sUnity);
     angleBelowLimit = angle < sWaveAngleMax;
     active = 1;
     if (angleBelowLimit != 0) {
@@ -1319,7 +1319,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     wave = sFloatZero;
     withinTolerance = magnitude <= *(float *)(void *)&s_floatEpsilon;
     if (withinTolerance == 0)
-        wave = lbl_80564A9C * (float)(int)randFloatBetween(sFloatZero, sUnity);
+        wave = sWaveAmplitude * (float)(int)randFloatBetween(sFloatZero, sUnity);
 
     angleBelowLimit = angle < sWaveAngleMax;
     active = 1;
@@ -1376,7 +1376,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
-extern float sEffectHalf, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, lbl_80564AA8;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 unsigned char randomIntInRange(int, int, int);
