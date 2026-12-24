@@ -812,31 +812,34 @@ extern "C" signed long SoundMgr_isPositionalClass(void* soundMgr, signed long sn
 extern char sSoundMgrRemoveNotFoundMsg[];
 #pragma push
 #pragma opt_common_subs off
-extern "C" void SoundMgr_removeSound(void* arg0, void* arg1) {
-    typedef struct { int *ptr; int count; } Ent;
-    typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
-    Hdr *h = (Hdr*)arg0;
-    int idx = *(int*)((char*)arg1 + 0x44);
-    int off = idx * 8;
+/* Remove one sound from the manager: find its pointer in its class list
+   (panic if it is not there), compact the flat entry array after it and
+   shift every later class list's start down by one entry. */
+extern "C" void SoundMgr_removeSound(void* soundMgr, void* sound) {
+    typedef struct { int *ptr; int count; } ClassList;
+    typedef struct { char pad0[0xc]; int *base; int total; ClassList lists[9]; } Header;
+    Header *header = (Header*)soundMgr;
+    int classIndex = *(int*)((char*)sound + 0x44);
+    int listOff = classIndex * 8;
     int *found = 0;
     int i;
     int j;
-    for (i = 0; i < h->ents[idx].count; i++) {
-        if ((void*)h->ents[idx].ptr[i] == arg1) {
-            found = &((Ent*)((char*)&h->ents[0] + off))->ptr[i];
+    for (i = 0; i < header->lists[classIndex].count; i++) {
+        if ((void*)header->lists[classIndex].ptr[i] == sound) {
+            found = &((ClassList*)((char*)&header->lists[0] + listOff))->ptr[i];
             break;
         }
     }
     if (found != 0) {
-        Ent *e2 = (Ent*)((char*)&h->ents[0] + off);
-        h->total -= 1;
-        e2->count -= 1;
-        memmove(found, found + 1, (h->total - (found - h->base)) * 4);
-        for (j = idx + 1; j < 9; j++) {
-            h->ents[j].ptr--;
+        ClassList *slot = (ClassList*)((char*)&header->lists[0] + listOff);
+        header->total -= 1;
+        slot->count -= 1;
+        memmove(found, found + 1, (header->total - (found - header->base)) * 4);
+        for (j = classIndex + 1; j < 9; j++) {
+            header->lists[j].ptr--;
         }
     } else {
-        Abend_Panic(sSoundMgrRemoveNotFoundMsg, (char*)arg1 + 0x37);
+        Abend_Panic(sSoundMgrRemoveNotFoundMsg, (char*)sound + 0x37);
     }
 }
 #pragma pop
