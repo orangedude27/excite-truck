@@ -1435,11 +1435,11 @@ extern "C" void LockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *
         unsigned char pad0[0x18];
         void *head;
         unsigned char pad1[0x6c31 - 0x1c];
-        unsigned char active;
+        unsigned char updateVoicePrioFlag;
     };
-    /* Walk the emission manager's linked list with interrupts off; for each
-     * enabled element, feed every non-null buffer in its row/column table to
-     * TRKProcessInput, then restore interrupts. */
+    /* Lock the deferred voice-priority update: walk the AxManager's active-voice
+     * list with interrupts off and apply each voice's pending AX updates, then
+     * restore interrupts. */
     struct Manager *mgr = (Manager *)manager;
     struct { unsigned int irq; } irqHolder;
     unsigned int &level = irqHolder.irq;
@@ -1449,7 +1449,7 @@ extern "C" void LockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *
     void *&sentinel = sentinelHolder.end;
     level = OSDisableInterrupts();
     node = mgr->head;
-    mgr->active = 1;
+    mgr->updateVoicePrioFlag = 1;
     sentinel = &mgr->head;
     while (node != sentinel) {
         if (node == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23d, lbl_803220A0);
