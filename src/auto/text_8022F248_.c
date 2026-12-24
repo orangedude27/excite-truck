@@ -271,7 +271,7 @@ void *quad;
 
 extern char lbl_803403DC[]; /* "gBack: Texture %s not found for background." */
 extern char gBackQuadTag;
-extern float lbl_805635E8, lbl_805635EC, lbl_805635F0, lbl_805635F4, lbl_805635F8; /* 30, 0.18, 4.5, 0.0015, 0.035: default overlay layout */
+extern float sDriftRangeDefault, lbl_805635EC, lbl_805635F0, lbl_805635F4, lbl_805635F8; /* 30, 0.18, 4.5, 0.0015, 0.035: default overlay layout */
 extern int isResourceRegistered(void *);
 extern int RegisterTextureByName(void *, int);
 void initOverlayQuad(void *);
