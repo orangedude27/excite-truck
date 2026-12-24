@@ -706,6 +706,7 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
     }
     return &lbl_80407F6C;
 }
+#define freeRingObject3 fn_80128668
 /* nw4hbm::snd::detail::AxManager deleting destructor: destroys the embedded
  * memory-sound-archive and voice arrays and the three LinkLists, and frees the
  * object itself when deleteFlag > 0. */
@@ -716,7 +717,7 @@ extern "C" void *deleteEmissionManager(void *manager, int deleteFlag) {
         if ((char *)manager + 0x20 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 0x20, 0);
         if ((char *)manager + 0x14 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 0x14, 0);
         if ((char *)manager + 8 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 8, 0);
-        if (deleteFlag > 0) fn_80128668(manager);
+        if (deleteFlag > 0) freeRingObject3(manager);
     }
     return manager;
 }
