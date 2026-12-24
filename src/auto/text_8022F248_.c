@@ -566,16 +566,18 @@ extern void mat33Mul(void *, void *, void *);
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
 #pragma scheduling on
-void setRotationFromEuler(void *arg0, const Vec3_8022FF10 *angles) {
+/* Compose the yaw/pitch/roll Euler angles into a 3x3 rotation matrix:
+ * R = Ry(yaw) * Rx(pitch) * Rz(roll). */
+void setRotationFromEuler(void *matrix, const Vec3 *angles) {
     f32 stepMatrix[9];
     f32 yaw = angles->y;
     f32 pitch = angles->x;
     f32 roll = angles->z;
-    mat33SetRotationY(arg0, yaw);
+    mat33SetRotationY(matrix, yaw);
     mat33SetRotationX(stepMatrix, pitch);
-    mat33Mul(arg0, arg0, stepMatrix);
+    mat33Mul(matrix, matrix, stepMatrix);
     mat33SetRotationZ(stepMatrix, roll);
-    mat33Mul(arg0, arg0, stepMatrix);
+    mat33Mul(matrix, matrix, stepMatrix);
 }
 #pragma pop
 /* Resets an overlay quad to identity-like defaults: identity basis matrix, white/opaque color, and zeroed scroll state. */ void initOverlayQuad(void *quad) {
