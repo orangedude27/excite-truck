@@ -519,7 +519,7 @@ void GXSetDispCopyGamma(GXGamma gamma)
     __GXData->bpSentNot = GX_FALSE;
 }
 
-void GXClearBoundingBox()
+/* Reset the bounding-box registers (BP min 0x55 / max 0x56) to their full-range initial values. */ void GXClearBoundingBox()
 {
     u32 reg;
 
