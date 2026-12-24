@@ -201,7 +201,7 @@ s32 __OSSetVIForceDimming(u32 enabled, u32 yShift, u32 xShift) {
     StmVdInUse = TRUE;
     OSRestoreInterrupts(interrupts);
 
-    // Screen brightness
+    /* Screen brightness */
     in_args[0] = yShift << 3 | xShift | enabled << 7;
 
     in_args[1] = 0;
