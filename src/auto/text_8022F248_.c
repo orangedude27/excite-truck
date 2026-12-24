@@ -107,8 +107,8 @@ extern char emptyNameString;
  * the overlay system is torn down, report the leak and deallocate them -
  * releaseBackgroundQuad copies the quad in as the current one, releases its texture,
  * unlinks its node and frees the quad.  The list head is read once before the
- * loop and the loop's test variable is cleared in the body, so only the first
-    * node is deallocated and the head is left on the node after it. */
+  * loop and the loop's test variable is cleared in the body, so only the first
+ * node is deallocated and the head is left on the node after it. */
 void deallocateRemainingBackgrounds(void) {
     QuadNode *remaining;
     QuadNode *node;
