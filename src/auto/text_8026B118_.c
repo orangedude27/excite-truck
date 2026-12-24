@@ -10,7 +10,7 @@ extern void createFeedbackSound(void **, void *);
 extern unsigned char sJumpCamConfig[];
 /* JumpCam config table at sJumpCamConfig: a = UI/format strings; b = "effects_volume" key; c = "heart.sfx" key; d = "whosh.sfx" key. */
 typedef struct { unsigned char a[0xA0]; unsigned char b[0x10]; unsigned char c[0xC]; unsigned char d[1]; } T8026B644;
-extern int heartSfx, lbl_8055F4CC, jumpCamCircleCount;
+extern int heartSfx, whoshSfx, jumpCamCircleCount;
 extern float lbl_80563D68;
 extern float lbl_80563D6C, lbl_80563D70, lbl_80563D74, sCurrentGameTime;
 extern unsigned char jumpCamSlotStates[];
@@ -28,7 +28,7 @@ extern void requestCameraMode(int, int, int);
 /* No-op per-entry constructor callback for the fixed-size object pool built by initArenaEventPool. */
 /* No-op per-entry constructor callback for the fixed-size object pool built by initArenaEventPool; this build leaves each slot empty. */ void arenaEventSlotCtor(void) {}
 
-extern int heartSfx, lbl_8055F4CC;
+extern int heartSfx, whoshSfx;
 #pragma dont_inline on
 /* Get a sound object by id (via createSoundObject) into *outObj and, if found, set
  * its float at +0x8 to sFeedbackSfxVolume (marking +0x4D when it changes). */
@@ -250,7 +250,7 @@ extern "C" void loadJumpCamCircles(void) {
                 if (*(float *)(p + 0x64) - QueryGroundHeightAtXZ(p + 0x6C, *(float *)(p + 0x60), *(float *)(p + 0x68)) > lbl_80563D68) {
                     unsigned char *o;
                     e->on = 1;
-                    o = (unsigned char *)lbl_8055F4CC;
+                    o = (unsigned char *)whoshSfx;
                     if (o != 0) {
                         o[0x49] = 1;
                         o[0x4B] = 0;
@@ -278,18 +278,18 @@ extern "C" void loadJumpCamCircles(void) {
     loadJumpCamCircles();
     LoadFloatOption(4, cfg->b, &sFeedbackSfxVolume);
     createFeedbackSound((void **)&heartSfx, cfg->c);
-    createFeedbackSound((void **)&lbl_8055F4CC, cfg->d);
+    createFeedbackSound((void **)&whoshSfx, cfg->d);
 }
 /* Tear down the feedback SFX loaded by loadFeedbackSfx: reset the jump-cam circle count and destroy the whosh/heart sound objects. */ void shutdownFeedbackSfx(void) {
     /* Tear down the thread lists: reset the active slot count and delete both thread groups. */
     jumpCamCircleCount = 0;
-    deleteThreads__6SystemFv_8026B178(&lbl_8055F4CC);
+    deleteThreads__6SystemFv_8026B178(&whoshSfx);
     deleteThreads__6SystemFv_8026B178(&heartSfx);
 }
 
 extern unsigned char jumpCamSlotStates[];
 extern int jumpCamCircleCount;
-extern int lbl_8055F4CC, heartSfx;
+extern int whoshSfx, heartSfx;
 extern void *memset(void *, int, unsigned int);
 extern int getDeitySlotCount(void);
 extern void updateJumpCamSlot(int);
