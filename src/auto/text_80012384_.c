@@ -71,7 +71,6 @@ void ResetProgressMessageBlock(void) {
     sProgressMessageDirty = 1;
 }
 
-extern char sProgressMessagePending;
 #pragma push
 #pragma processor 750
 /* Start a progress message: copy the text into the global ProgressMessage record, reset its accumulated progress, stamp the start time and mark it active and pending. */
