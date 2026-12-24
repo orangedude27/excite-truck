@@ -9,12 +9,9 @@ extern s32 getRealCarRecordCount(void);
 extern u8 sSessionModeBlock[];
 extern void mslSqrt();
 extern void queueColoredQuad(s32, f32, f32, f32, f32);
-extern f32 lbl_80560110;
-extern f32 lbl_80560114;
-extern f32 lbl_80560118;
-#define kMarkSize lbl_80560110
-#define kMarkScaleX lbl_80560114
-#define kMarkScaleY lbl_80560118
+extern f32 kMarkSize;   /* 10.0f */
+extern f32 kMarkScaleX; /* 300.0f */
+extern f32 kMarkScaleY; /* 200.0f */
 extern u32 gOverlayManager[];
 extern f32 constFloatZero;
 extern u8 sFrameTimeStats[];
