@@ -174,18 +174,23 @@ bool Layout::Build(const void* lytResBuf, ResourceAccessor* pResAcsr) {
 
                 break;
 
-            case 'pas1': // pane start?
+            // 'pas1' opens a child-pane range: the pane blocks that follow are appended
+            // to the most recent pane as its children.
+            case 'pas1':
                 NW4HBMAssertPointerNonnull_Line(pLastPane, 249);
                 pParentPane = pLastPane;
                 break;
 
-            case 'pae1': // pane end?
+            // 'pae1' closes that range and returns to the enclosing pane.
+            case 'pae1':
                 pLastPane = pParentPane;
                 pParentPane = pLastPane->GetParent();
                 break;
 
             case 'grp1':
                 if (!bReadRootGroup) {
+                    // First group block only marks the container; the groups themselves
+                    // are the grp1 blocks nested one level inside 'grs1'/'gre1'.
                     bReadRootGroup = true;
                     mpGroupContainer = CreateObject<GroupContainer>();
                 } else if (mpGroupContainer && groupNestLevel == 1) {
@@ -196,11 +201,13 @@ bool Layout::Build(const void* lytResBuf, ResourceAccessor* pResAcsr) {
                 }
                 break;
 
-            case 'grs1': // group start?
+            // 'grs1'/'gre1' bracket one nesting level of group blocks; only the outermost
+            // level holds real groups, deeper levels describe groups inside groups.
+            case 'grs1':
                 groupNestLevel++;
                 break;
 
-            case 'gre1': // group end?
+            case 'gre1':
                 groupNestLevel--;
                 break;
         }
