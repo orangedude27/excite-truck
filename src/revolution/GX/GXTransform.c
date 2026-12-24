@@ -259,7 +259,7 @@ void GXSetZScaleOffset(f32 scale, f32 offset) {
     gxdt->gxDirtyFlags |= GX_DIRTY_VIEWPORT;
 }
 
-void GXSetScissor(u32 x, u32 y, u32 w, u32 h) {
+/* GX SDK: set the scissor rectangle (screen coordinates plus the 342-unit bias) into the top-left/bottom-right BP registers and send them. */ void GXSetScissor(u32 x, u32 y, u32 w, u32 h) {
     u32 x1, y1, x2, y2;
     u32 reg;
 
