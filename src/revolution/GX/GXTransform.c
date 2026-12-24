@@ -253,8 +253,9 @@ void GXGetViewportv(f32 view[GX_VIEWPORT_SZ]) {
 }
 
 void GXSetZScaleOffset(f32 scale, f32 offset) {
-    gxdt->offsetZ = (f32)0xFFFFFF * offset;      // ???
-    gxdt->scaleZ = 1.0f + (f32)0xFFFFFF * scale; // ???
+    // Depth scale/offset are stored in 24-bit depth-buffer units (0xFFFFFF == 1.0).
+    gxdt->offsetZ = (f32)0xFFFFFF * offset;
+    gxdt->scaleZ = 1.0f + (f32)0xFFFFFF * scale;
     gxdt->gxDirtyFlags |= GX_DIRTY_VIEWPORT;
 }
 
