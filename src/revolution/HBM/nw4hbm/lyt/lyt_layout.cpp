@@ -9,6 +9,15 @@
 
 #define CONVERT_OFFSET_TO_PTR(type_, ptr_, offset_) reinterpret_cast<type_*>(reinterpret_cast<u32>(ptr_) + offset_)
 
+namespace nw4hbm {
+namespace lyt {
+
+// Storage for Layout's static allocator; the application installs one before loading resources.
+MEMAllocator* Layout::mspAllocator;
+
+} // namespace lyt
+} // namespace nw4hbm
+
 namespace {
 // These helpers are file-local but belong to nw4hbm::lyt, so pull both scopes in.
 using namespace nw4hbm;
