@@ -3373,7 +3373,7 @@ extern void btm_sco_acl_removed(u8 *);
 
 extern void *l2cu_find_lcb_by_handle(u16 handle);
 
-extern char lbl_80318BE8[];
+extern char l2capFailedToAllocateLcbStr[];
 
 extern char lbl_80318D98[];
 void l2c_link_adjust_allocation(void);

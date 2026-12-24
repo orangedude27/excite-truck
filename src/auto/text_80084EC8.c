@@ -683,7 +683,7 @@ extern char l2capNoBufDiscRspStr[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern void l2c_link_hci_conn_req(u8 *bd_addr);
 extern u8 l2cuGetDefaultLinkRole(void);
-extern char lbl_80318BE8[];
+extern char l2capFailedToAllocateLcbStr[];
 extern char lbl_80318C08[];
 typedef BOOLEAN l2c_conn_ret;
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
@@ -19650,7 +19650,7 @@ void l2c_link_hci_conn_req(u8 *bd_addr)
         if (p_lcb == 0) {
             btsnd_hcic_reject_conn(p_buf, bd_addr, 0x14);
             if (l2cbControlBlock[0] >= 1)
-                bteLogMsg0(0x80000, lbl_80318BE8);
+                bteLogMsg0(0x80000, l2capFailedToAllocateLcbStr);
         } else {
             p_lcb->link_role = l2cuGetDefaultLinkRole();
             btsnd_hcic_accept_conn(p_buf, bd_addr, p_lcb->link_role);
@@ -19920,13 +19920,13 @@ s32 l2c_link_send_to_lower(void *p_lcb, void *p_buf) {
     return 1;
 }
 
-extern char lbl_80318BE8[];
+extern char l2capFailedToAllocateLcbStr[];
 void l2c_link_check_send_pkts(void *arg0, u8 arg1, void *arg2, u8 arg3) {
 char *__repair_addr;
 
     u8 *p_lcb = (u8 *)arg0;
     u8 *p_buf = (u8 *)arg2;
-    register char *p_trace = lbl_80318BE8;
+    register char *p_trace = l2capFailedToAllocateLcbStr;
     register u8 *p_ccb;
     u8 mode;
     tBTM_PM_PWR_MD pm;
@@ -19938,7 +19938,7 @@ __repair_addr = (char *)(p_lcb + 0x3A);
             p_ccb = *(u8 **)(p_lcb + 8);
             while (p_ccb != 0) {
                 if (l2cbControlBlock[0] >= 2)
-                    bteLogMsg1(0x80001, lbl_80318BE8 + 0xE4, *(u16 *)(p_ccb + 0x14));
+                    bteLogMsg1(0x80001, l2capFailedToAllocateLcbStr + 0xE4, *(u16 *)(p_ccb + 0x14));
                 if (*(void **)(*(u8 **)(p_ccb + 0x30) + 0x28) != 0) {
                     if (l2cbControlBlock[0] >= 3)
                         bteLogMsg1(0x80002, p_trace + 0x110, *(u16 *)(p_ccb + 0x14));
