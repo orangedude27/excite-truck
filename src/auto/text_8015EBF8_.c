@@ -1205,7 +1205,8 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
   }
 }
 
-float dotDirectionWithOffset(void * __restrict dir, void * __restrict projected, void * __restrict current) {
+/* Returns the 2-D dot product of a direction with the vector from current to projected (how far the projected point lies along that direction). */
+float dotDirectionWithOffset(void * __restrict direction, void * __restrict projectedPoint, void * __restrict currentPoint) {
     volatile float d[2];
     float dotY;
     float dotX;
@@ -1213,10 +1214,10 @@ float dotDirectionWithOffset(void * __restrict dir, void * __restrict projected,
     float offsetX;
     float dirY;
     float dirX;
-    offsetX = ((float *)projected)[0] - ((float *)current)[0];
-    offsetY = ((float *)projected)[1] - ((float *)current)[1];
-    dirX = ((float *)dir)[0];
-    dirY = ((float *)dir)[1];
+    offsetX = ((float *)projectedPoint)[0] - ((float *)currentPoint)[0];
+    offsetY = ((float *)projectedPoint)[1] - ((float *)currentPoint)[1];
+    dirX = ((float *)direction)[0];
+    dirY = ((float *)direction)[1];
     dotX = dirX * offsetX;
     d[0] = offsetX;
     dotY = dirY * offsetY;
