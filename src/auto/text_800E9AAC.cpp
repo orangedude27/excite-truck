@@ -4856,10 +4856,6 @@ extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800E9AAC(vo
     *(float *)((char *)sound + 0x98) = volume;
 }
 
-#pragma push
-#pragma small_data off
-extern float lbl_80560FB0;
-#pragma pop
 /* Set nw4hbm::snd::detail::BasicSound's external pan (mExtPan at offset 0x90);
  * the per-frame update reads it and forwards it to the voice. */
 extern "C" void setSoundExtPan(void *sound, float pan) {
