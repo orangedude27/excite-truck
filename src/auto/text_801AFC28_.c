@@ -77,10 +77,10 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801AFD70(void *this_,
 
 #pragma push
 #pragma processor 750
-#pragma scheduling 603
+#pragma use_lmw_stmw off
+#pragma ppc_psq_save off
+#pragma scheduling 750
 void fn_801AFDCC(void *body, void *params) {
-char *__repair_addr;
-
     char *a = (char *)body;
     char *b = (char *)params;
     float v[3];
@@ -89,9 +89,7 @@ char *__repair_addr;
     char *obj;
     float temp;
     initPhobBody();
-__repair_addr = (char *)(b + 0x20);
-
-    sq = *(float *)(__repair_addr) * *(float *)(b + 0x20);
+    sq = *(float *)(b + 0x20) * *(float *)(b + 0x20);
     f31 = 0.0254f * *(float *)(b + 0x18);
     f29 = *(float *)(b + 0x24);
     temp = 4.45f * *(float *)(b + 0x1C) / 0.0254f;
@@ -142,9 +140,7 @@ __repair_addr = (char *)(b + 0x20);
         }
     }
 }
-
-#pragma scheduling 603
-#pragma processor gekko
+#pragma pop
 void fn_801AFF64(void *arg0, int arg1) {
     struct WordPair { unsigned int a, b; };
     unsigned char *src = (unsigned char *)arg0;
