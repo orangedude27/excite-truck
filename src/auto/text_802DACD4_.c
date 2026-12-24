@@ -65,7 +65,7 @@ void fn_802DACD4(void) {
         memset(cfg2, 0, 0x20);
         *(int *)cfg2 = 0;
         *(int *)(cfg2 + 4) = lbl_8055FE7C;
-        *(void **)(config + 0x2c) = cfg2;
+        *(void **)(config+0x2c) = cfg2;
         gDebugFontTexture = drCreateTexture(config, lbl_8055D138);
     }
 }
