@@ -954,7 +954,7 @@ extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
 void *sdpFindAttributeInRec(void **head, u32 attr);
-extern char lbl_80316870[];
+extern char btmSecApplicationRegisteredStr[];
 extern char lbl_80315D00[];
 extern char lbl_8031669C[];
 extern char lbl_80317720[];

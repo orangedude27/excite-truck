@@ -941,7 +941,7 @@ extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
 void *sdpFindAttributeInRec(void **head, u32 attr);
-extern char lbl_80316870[];
+extern char btmSecApplicationRegisteredStr[];
 extern char lbl_80315D00[];
 extern char lbl_8031669C[];
 extern char lbl_80317720[];
@@ -12874,7 +12874,7 @@ BOOLEAN BTM_SecRegister(tBTM_APPL_INFO *p_cb_info) {
 
     *(struct Copy24 *)(btm_cb_bytes + 0x190C) = *(struct Copy24 *)p_cb_info;
     if (btm_cb_bytes[0x27C0] >= 4)
-        bteLogMsg0(0xD0003, lbl_80316870);
+        bteLogMsg0(0xD0003, btmSecApplicationRegisteredStr);
     return TRUE;
 }
 
@@ -12959,7 +12959,7 @@ typedef struct {
  * protocol, service id and name is updated, otherwise the first free record is
  * taken (and the last one reused when none is free). */
 BOOLEAN BTM_SetSecurityLevel(BOOLEAN is_originator, char *p_name, UINT8 service_id, UINT16 sec_level, UINT16 psm, UINT32 mx_proto_id, UINT32 mx_chan_id) {
-    char *trace = lbl_80316870; /* this file's trace strings */
+    char *trace = btmSecApplicationRegisteredStr; /* this file's trace strings */
     tBTM_SEC_SERV_REC_HERE *p_srec;
     UINT16 index;
     UINT16 first_unused_record;
@@ -13102,7 +13102,7 @@ tBTM_STATUS BTM_SecBond(BD_ADDR bd_addr, UINT8 pin_len, UINT8 *p_pin, UINT32 tru
     tBTM_INQ_INFO *p_inq_info;
     UINT8 value;              /* btm_cb.devcb.local_features[0], then the HCI command status */
     UINT8 allow_role_switch;
-    register char *messages = lbl_80316870;
+    register char *messages = btmSecApplicationRegisteredStr;
     register tBTM_SEC_DEV_REC_FULL_VIEW *dev;
     register UINT8 *pin = p_pin;
     register UINT32 *mask = trusted_mask;
@@ -13236,7 +13236,7 @@ tBTM_STATUS btm_sec_l2cap_access_req(BD_ADDR bd_addr, UINT16 psm, UINT16 handle,
     u8 *p_serv;
     u8 *p_next;
     u8 *dev;
-    u8 *messages = (u8 *)lbl_80316870;
+    u8 *messages = (u8 *)btmSecApplicationRegisteredStr;
     UINT32 i;
     UINT32 j;
     UINT8 sec_flags;
@@ -14185,7 +14185,7 @@ void btm_sec_pin_code_request(UINT8 *p_bda) {
     /* Handle the controller's HCI Pin Code Request event for device p_bda:
        answer it from a fixed/stored PIN, reject it, or pass it up to the
        application's PIN callback with a timeout running. */
-    u8 *trace = (u8 *)lbl_80316870;
+    u8 *trace = (u8 *)btmSecApplicationRegisteredStr;
     s32 count;
     u8 *cb = btmControlBlock; /* &btm_cb */
     tBTM_SEC_DEV_REC *p_dev_rec;
@@ -14314,8 +14314,8 @@ void btm_sec_update_clock_offset(UINT16 handle, UINT16 clock_offset) {
    access is granted, BTM_CMD_STARTED while one of them is running and
    BTM_NO_RESOURCES when one of them could not be started. */
 u8 btm_sec_execute_procedure(void *p_dev_rec) {
-    extern char lbl_80316870[];
-    char *messages = lbl_80316870;
+    extern char btmSecApplicationRegisteredStr[];
+    char *messages = btmSecApplicationRegisteredStr;
     tBTM_SEC_DEV_REC_FULL_VIEW *dev = (tBTM_SEC_DEV_REC_FULL_VIEW *)p_dev_rec;
     void *p_lcb;
     u8 saved_state;

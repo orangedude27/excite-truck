@@ -953,7 +953,7 @@ extern void bta_dm_disc_remname_cback(u8 *);
 extern void bta_dm_find_services(u8 *);
 extern u16 lbl_802EE990[];
 void *sdpFindAttributeInRec(void **head, u32 attr);
-extern char lbl_80316870[];
+extern char btmSecApplicationRegisteredStr[];
 extern char lbl_80315D00[];
 extern char lbl_8031669C[];
 extern char lbl_80317720[];
@@ -3463,7 +3463,7 @@ void btm_sec_pin_code_request(UINT8 *p_bda) {
     /* Handle the controller's HCI Pin Code Request event for device p_bda:
        answer it from a fixed/stored PIN, reject it, or pass it up to the
        application's PIN callback with a timeout running. */
-    u8 *trace = (u8 *)lbl_80316870;
+    u8 *trace = (u8 *)btmSecApplicationRegisteredStr;
     s32 count;
     u8 *cb = btmControlBlock; /* &btm_cb */
     tBTM_SEC_DEV_REC *p_dev_rec;
@@ -3592,8 +3592,8 @@ void btm_sec_update_clock_offset(UINT16 handle, UINT16 clock_offset) {
    access is granted, BTM_CMD_STARTED while one of them is running and
    BTM_NO_RESOURCES when one of them could not be started. */
 u8 btm_sec_execute_procedure(void *p_dev_rec) {
-    extern char lbl_80316870[];
-    char *messages = lbl_80316870;
+    extern char btmSecApplicationRegisteredStr[];
+    char *messages = btmSecApplicationRegisteredStr;
     tBTM_SEC_DEV_REC_FULL_VIEW *dev = (tBTM_SEC_DEV_REC_FULL_VIEW *)p_dev_rec;
     void *p_lcb;
     u8 saved_state;

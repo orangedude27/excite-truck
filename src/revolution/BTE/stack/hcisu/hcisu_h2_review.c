@@ -223,7 +223,7 @@ void btm_discovery_db_init(void) {
 
 /* ---- BTM_CancelRemoteDeviceName@0x8007B6F4 ---- */
 extern u8 btmCancelRemoteDeviceNameLogStr[];
-extern u8 lbl_80316870[];
+extern u8 btmSecApplicationRegisteredStr[];
 extern u8 lbl_80317008[];
 extern void bteLogMsg0(u32 code, void* msg); // BTM_TRACE
 extern BOOL btsnd_hcic_link_key_neg_reply_800843D8(void* bda);
@@ -311,7 +311,7 @@ tBTM_STATUS_BRIDGE BTM_SecRegister(tBTM_APPL_INFO* p_cb_info) {
     *(u32*)&btm_cb[0x1920] = p_cb_info->at_0x00[5];
 
     if (btm_cb[0x27C0] >= 4) {
-        bteLogMsg0(0xD0003, (void*)&lbl_80316870);
+        bteLogMsg0(0xD0003, (void*)&btmSecApplicationRegisteredStr);
     }
 
     return TRUE;
