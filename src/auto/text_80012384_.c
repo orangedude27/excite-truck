@@ -19,6 +19,7 @@ extern char sProgressUpdateText[];
 extern float sProgressHundred;
 extern float sProgressZero;
 extern char sProgressMessageDirty;
+extern char sProgressMessagePending;
 extern char *strncpy(char *, const char *, size_t);
 extern void *memset(void *, int, size_t);
 extern int KERNEL_GetTimeMs(void);
