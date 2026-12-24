@@ -572,7 +572,7 @@ void __OSInitMemoryProtection(void) {
     __OSSetInterruptHandler(OS_INTR_MEM_2, MEMIntrruptHandler);
     __OSSetInterruptHandler(OS_INTR_MEM_3, MEMIntrruptHandler);
     __OSSetInterruptHandler(OS_INTR_MEM_ADDRESS, MEMIntrruptHandler);
-    OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
+    OSRegisterShutdownFunction(&ShutdownFunctionInfo);
 
     BATConfig();
     __OSUnmaskInterrupts(OS_INTR_MASK(OS_INTR_MEM_ADDRESS));
