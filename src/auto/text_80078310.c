@@ -857,7 +857,7 @@ void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char btmSecApplicationRegisteredStr[];
 extern char btmRoleChangeReqDeclinedStr[];
 extern char btmScoConnReqNoOneWantsStr[];
-extern char lbl_80317720[];
+extern char hiddErrNotRegisteredStr[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
 extern u8 btmEscoConnRspNoResourcesStr[];
 extern u8 lbl_80315FBC[];

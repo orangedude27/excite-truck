@@ -955,7 +955,7 @@ void *sdpFindAttributeInRec(void **head, u32 attr);
 extern char btmSecApplicationRegisteredStr[];
 extern char btmRoleChangeReqDeclinedStr[];
 extern char btmScoConnReqNoOneWantsStr[];
-extern char lbl_80317720[];
+extern char hiddErrNotRegisteredStr[];
 extern tBTM_SEC_DEV_REC *btm_find_oldest_dev(void);
 extern u8 lbl_80315FBC[];
 
@@ -17508,7 +17508,7 @@ u8 HID_HostOpenDev(u32 arg0) {
 #pragma optimization_level 3
 u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param,
                          u16 data, u8 report_id, BT_HDR *pbuf) {
-    char *messages = lbl_80317720;
+    char *messages = hiddErrNotRegisteredStr;
     u8 status = 0;
 
     if (hidHostCb[0x400] == 0) {
@@ -17564,7 +17564,7 @@ u8 HID_HostCloseDev(u8 dev_handle) {
  * Returns a tHID_STATUS: HID_SUCCESS, or HID_ERR_NO_RESOURCES if BTM has no free
  * service record, which is traced as "Security Registration <n> failed". */
 s32 HID_HostSetSecurityLevel(void *serv_name, u8 sec_lvl) {
-    char *messages = lbl_80317720;
+    char *messages = hiddErrNotRegisteredStr;
 
     if (!BTM_SetSecurityLevel(FALSE, serv_name, HID_SERVICE_ATTR_MASK, sec_lvl, HID_PSM_CONTROL, 6, 1)) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_ERROR)
