@@ -1172,7 +1172,7 @@ extern int vsprintf(char *s, const char *format, va_list arg);
 extern int sprintf(char *s, const char *format, ...);
 extern void OSReport(const char *msg, ...);
 
-extern void OSReport(const char *msg, ...);
+                                           
 
 extern const char lbl_80313BB0[];
 extern const char lbl_80313BCC[];
@@ -1907,9 +1907,9 @@ extern u8 lbl_80315A64[];
 extern void *GKI_getbuf(u16);
 extern void bta_hh_free_buf(void *);
 
-extern u8 *pBtaHhCfg;
-extern u8 lbl_80315A64[];
-extern void bta_hh_free_buf(void *);
+                     
+                         
+                                    
 /* Set btm_cb's init defaults: link_policy_settings 0x7D00 and acl_disc_reason 0xFF (HCI error code). */ void btmSetInitDefaults(void) {
     /* BTM init defaults: set control-block field +0x4C6 to 0x7D00 and byte +0x27BF to 0xFF. */
     *(u16 *)(btmControlBlock + 0x4C6) = 0x7D00;
@@ -3846,7 +3846,7 @@ extern void l2cu_send_peer_connect_rsp(void *, u16, u16);
 extern void l2c_csm_closed(void *, u16, void *);
 extern void l2c_csm_orig_w4_sec_comp(void *, u16, void *);
 extern void l2c_csm_w4_l2ca_connect_rsp(void *, u16, void *);
-extern void l2c_csm_config(void *, L2C_CSM_EVT, void *);
+                                                        
 
 extern char lbl_803183B0[];
 
@@ -4384,8 +4384,8 @@ extern void sdp_snd_service_search_req(tCONN_CB *, u8, u8 *);
 
 extern void process_service_search_rsp(void *, UINT8 *, UINT16);
 extern char lbl_8031A028[];
-extern void process_service_search_rsp(void *, UINT8 *, UINT16);
-extern char lbl_8031A028[];
+                                                                
+                           
 
 extern char lbl_8031A050[];
 
