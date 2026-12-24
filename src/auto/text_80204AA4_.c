@@ -286,7 +286,7 @@ extern "C" void Abend_Panic(const char *, ...);
 }
 #pragma cplusplus reset
 
-__declspec(section ".sdata") extern const char lbl_8055B4B4[];
+__declspec(section ".sdata") extern const char sYesString[];
 __declspec(section ".sdata") extern const char lbl_8055B4B8[];
 #pragma cplusplus on
 /* Is the current scene's difficulty setting `name` switched on?  The setting is
@@ -299,7 +299,7 @@ __declspec(section ".sdata") extern const char lbl_8055B4B8[];
     #define DIFFICULTY_INFO sDifficultyInfo  /* the published difficulty info block */
     #define KEY_FORMAT      sDifficultyKeyFormat  /* "%s_%s" */
     #define NOT_FOUND_MSG   sDifficultyNotFoundMsg  /* Difficulty: "%s" was not found */
-    #define YES_STRING      lbl_8055B4B4  /* "yes" */
+    #define YES_STRING      sYesString  /* "yes" */
     #define TRUE_STRING     lbl_8055B4B8  /* "true" */
     class DifficultySet {
     public:
@@ -586,7 +586,7 @@ inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
      * no set defines it; return 1 when the value is "yes" or "true", otherwise 0. */
     #define STAGE_KEY_FORMAT sDifficultyKeyFormat /* "%s_%s" */
     #define NOT_FOUND_PANIC  sDifficultyNotFoundMsg /* 'Difficulty: "%s" was not found' */
-    #define YES_VALUE        lbl_8055B4B4 /* "yes" */
+    #define YES_VALUE        sYesString /* "yes" */
     #define TRUE_VALUE       lbl_8055B4B8 /* "true" */
     #define KEY_BUF_SIZE     0x64
     DiffLookup802054EC lookup(typeIndex, stageIndex);
