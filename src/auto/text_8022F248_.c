@@ -69,7 +69,7 @@ typedef struct QuadVtx {
 
 #define QUAD_INDEXES sQuadIndexes /* {0, 1, 3, 0, 3, 2}: the quad's two triangles */
 #define FLOAT_ZERO sQuadBasisZero   /* 0.0f, this unit's float zero in .sdata2 */
-#define RAND_SCALE lbl_80563608   /* 1.0e7f: fixed-point scale of the random
+#define RAND_SCALE sRandStepScale   /* 1.0e7f: fixed-point scale of the random
                                     * steps updateOverlayQuadWander adds to a quad */
 #define gBackQuadList gBackQuadListHead /* head of the OverlayQuad list (QuadNode) */
 #define gBackLeakMsg gBackLeakWarning  /* "gBack: Some backgrounds still set, deallocating now:" */
@@ -431,7 +431,7 @@ void drawOverlayQuad(OverlayQuad *quad) {
     DrawList_RestoreNormalMode();
 }
 #pragma pop
-extern float lbl_80563608;
+extern float sRandStepScale;
 int randomIntInRange(int, int, int);
 #pragma push
 #pragma processor 750
