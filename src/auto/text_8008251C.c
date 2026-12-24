@@ -843,7 +843,7 @@ typedef struct {
    control block's tL2CAP_CFG_INFO. */
 #define sdp_cb_ccb    ((tCONN_CB_BUILD_VIEW *)(btcb + 0x3C))
 extern char hiddRcvdL2capCfgIndUnknownCidStr[];
-extern char lbl_80317A80[];
+extern char hiddRcvdCfgIndSentCfgCfmStr[];
 #include "revolution/BTE/stack/include/wbt_api.h"
 extern void AXFXReverbHiExpShutdown();
 BOOL AXFXReverbHiExpInit(void*);

@@ -842,7 +842,7 @@ typedef struct {
    control block's tL2CAP_CFG_INFO. */
 #define sdp_cb_ccb    ((tCONN_CB_BUILD_VIEW *)(btcb + 0x3C))
 extern char hiddRcvdL2capCfgIndUnknownCidStr[];
-extern char lbl_80317A80[];
+extern char hiddRcvdCfgIndSentCfgCfmStr[];
 #include "revolution/BTE/stack/include/wbt_api.h"
 extern void AXFXReverbHiExpShutdown();
 BOOL AXFXReverbHiExpInit(void*);
@@ -3117,7 +3117,7 @@ static void hidh_l2cif_config_ind(UINT16 l2cap_cid, tL2CAP_CFG_INFO *p_cfg)
             bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_WARNING, hiddRcvdL2capCfgIndUnknownCidStr, l2cap_cid); /* "HID - Rcvd L2CAP cfg ind, unknown CID: 0x%x" */
     } else {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_80317A80, l2cap_cid); /* "HID - Rcvd cfg ind, sent cfg cfm, CID: 0x%x" */
+            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_EVENT, hiddRcvdCfgIndSentCfgCfmStr, l2cap_cid); /* "HID - Rcvd cfg ind, sent cfg cfm, CID: 0x%x" */
 
         /* Remember the remote MTU size, never trusting the peer to send more
            than we can take */
