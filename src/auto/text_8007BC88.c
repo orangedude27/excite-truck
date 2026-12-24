@@ -726,7 +726,7 @@ extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
 extern char sdpNoBufForSearchRspStr[];
 extern u8 eventMismatchOpcodeLogStr[];
-extern UINT8 lbl_802EED40[];
+extern UINT8 sdpBaseUuid[];
 extern void sdp_deactivate_ccb(void *);
 #include "revolution/BTE/stack/sdp/sdpint.h"
 typedef struct {
@@ -4196,7 +4196,7 @@ extern char lbl_8031A5A4[];
    Bluetooth SIG base UUID 00000000-0000-1000-8000-00805F9B34FB that 16- and
    32-bit UUIDs are expanded into before they are compared.  The game's symbols
    can't be renamed yet, so alias it here. */
-#define sdp_base_uuid lbl_802EED40
+#define sdp_base_uuid sdpBaseUuid
 
 /* ---------------------------------------------------------------------------
  * Revolution SDK USB library (usb.c) internals.

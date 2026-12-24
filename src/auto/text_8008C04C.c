@@ -727,7 +727,7 @@ extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
 extern char sdpNoBufForSearchRspStr[];
 extern u8 eventMismatchOpcodeLogStr[];
-extern UINT8 lbl_802EED40[];
+extern UINT8 sdpBaseUuid[];
 extern void sdp_deactivate_ccb(void *);
 #include "revolution/BTE/stack/sdp/sdpint.h"
 typedef struct {
@@ -28009,11 +28009,11 @@ UINT8 *sdpu_get_len_from_type (UINT8 *p, UINT8 type, UINT32 *p_len)
 
 /* Checks whether a 128-bit UUID uses the Bluetooth base UUID by comparing bytes 4..15. */
 BOOLEAN sdpu_is_base_uuid(UINT8 *p_uuid) {
-    extern UINT8 lbl_802EED40[];
+    extern UINT8 sdpBaseUuid[];
     u16 index;
 
     for (index = 4; index < 16; index++) {
-        if (lbl_802EED40[index] != p_uuid[index]) return FALSE;
+        if (sdpBaseUuid[index] != p_uuid[index]) return FALSE;
     }
     return TRUE;
 }
@@ -28022,7 +28022,7 @@ BOOLEAN sdpu_is_base_uuid(UINT8 *p_uuid) {
    Bluetooth SIG base UUID 00000000-0000-1000-8000-00805F9B34FB that 16- and
    32-bit UUIDs are expanded into before they are compared.  The game's symbols
    can't be renamed yet, so alias it here. */
-#define sdp_base_uuid lbl_802EED40
+#define sdp_base_uuid sdpBaseUuid
 
 /*******************************************************************************
 **
