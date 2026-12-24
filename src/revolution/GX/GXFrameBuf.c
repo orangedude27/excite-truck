@@ -220,7 +220,7 @@ static u32 __GXGetNumXfbLines(u32 efbHt, u32 iScale)
 }
 
 /* Largest Y scale factor for which every scaled EFB row still fits inside xfbHeight. */
-f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight)
+/* Search the integer XFB line target whose quantized 8.8 scale covers xfbHeight, and return the resulting Y scale. */ f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight)
 {
     f32 fScale, yScale;
     u32 iScale;
