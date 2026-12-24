@@ -34,6 +34,9 @@ extern void releaseArtSet(void *);
    Its project-wide rename is blocked by ~260 referencing units, so alias it here. */
 #define freeCppObject fn_80128668
 extern void fn_80128668(void *);
+/* Scheduling mode required by the code below: removing this line changes the
+   generated code of every function that follows it (the #pragma push/pop scopes
+   included), so it is not boilerplate. */
 #pragma scheduling invalid_target
 /* Destroying-destructor for an art set holder: release and clear its art set ref at +0x50, and optionally delete the object */
 void *deleteArtSetHolder(void *self, int deleteFlag) {
