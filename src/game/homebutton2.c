@@ -156,15 +156,6 @@ extern void shutdownHomeButtonController(void);
 extern void freeNewArrayBlock(s32);
 extern char gHomeBtn2UnremovedMsg[];
 extern char gHomeBtn2Callbacks[];
-extern s32 gHomeBtn2UiBuffer;
-extern s32 gHomeBtn2UiRes;
-extern u8 gHomeBtn2Ready;
-extern s32 gWpadInfo[];
-extern f32 lbl_805651E0, lbl_805651E4, lbl_805651E8, lbl_805651EC;
-extern u8 SCGetLanguage(void);
-extern void selectHeapRing(void);
-extern void initHomeButton(void *);
-extern void *memset(void *, int, unsigned int);
 
 /* Home-button channel 2's resource block at gHomeBtn2Resources: initHomeButtonChannel2() fills it
  * in at start-up and shutdownHomeButtonChannel2() releases it at shutdown.  The handles are
