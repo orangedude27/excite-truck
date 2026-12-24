@@ -176,7 +176,6 @@ struct HomeBtn2Resources {
 /* The home-button callbacks registered by the game (gHomeBtn2Callbacks); a slot still
  * set when the kernel shuts the module down is fatal. */
 #define HOMEBTN2_CALLBACK_COUNT 8
-#define HOMEBTN2_UNREMOVED_MSG (gHomeBtn2UnremovedMsg) /* "homebtn: callback %p never removed" */
 
 #pragma scheduling invalid_target
 /* Home-button channel 2 shutdown, the mirror of initHomeButtonChannel2(): clears the
