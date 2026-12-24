@@ -41,6 +41,7 @@ extern char lbl_80302384[];
 extern void fn_8003A10C(int);
 extern char lbl_8037B6D0[];
 extern int NANDPrivateCreateDirAsync(const char *, int, int, void (*)(int), void *);
+extern int NANDPrivateCreateAsync(const char *, int, void *, void *, void *);
 extern void (*lbl_8055D8D0)(int, int);
 extern int NANDCloseAsync(void *, void *, void *);
 extern int NANDWriteAsync(void *, void *, int, void *, void *);
