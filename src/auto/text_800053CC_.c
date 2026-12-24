@@ -24,7 +24,6 @@ extern s32 getPlayerConfigLong(s32);
 extern void *getCarMgrEntry(void); /* called with the car index already in r3 (returned there by getPlayerConfigLong) */
 extern s32 isArenaSlotAvailable(s32);       /* arena master: nonzero when the car's slot is accepted */
 extern s32 KERNEL_GetTimeMs(void);
-extern s32 isPlayerOutOfRace(s32);
 
 #pragma push
 #pragma processor 750
