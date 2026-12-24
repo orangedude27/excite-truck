@@ -57,7 +57,7 @@ inline void Copy6Floats(register f32* dst, register const f32* src) {
     WGPIPE.i = gxdt->projType;
 }
 
-void GXSetProjection(const Mtx44 proj, GXProjectionType type) {
+/* GX SDK: copy a 4x4 projection matrix into the cached XF projection registers (only the six fields the hardware keeps), turning the third column into the row-major layout the XF expects and picking the orthographic or perspective column from type. */ void GXSetProjection(const Mtx44 proj, GXProjectionType type) {
     gxdt->projType = type;
 
     gxdt->proj[0] = proj[0][0];
