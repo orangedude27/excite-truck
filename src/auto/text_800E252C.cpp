@@ -2,7 +2,7 @@ typedef int s32;
 struct LLTmp { int a; void* next; void* prev; };
 struct ElemTmp { float f1; float f2; int i1; int i2; };
 extern float lbl_80560F20;
-extern float lbl_80560F24;
+extern float kOneScalar;
 extern double lbl_80560F28;
 extern float lbl_80560F30;
 static inline void FillTmp(ElemTmp* end, ElemTmp* q, float f) { do { q->f1 = f; q->f2 = f; q->i1 = 0; q->i2 = 0; q++; } while (q < end); }
@@ -951,7 +951,7 @@ extern "C" void fn_800E3228(void *arg0)
     float upper;
     unsigned char *entry;
     int i;
-    upper = lbl_80560F24;
+    upper = kOneScalar;
     entry = (unsigned char *) arg0;
     lower = lbl_80560F20;
     i = 0;
@@ -1003,7 +1003,7 @@ extern "C" void fn_800E3228(void *arg0)
         int total;
         count = *((volatile int *) (entry + 0x6CA8));
         total = *((volatile int *) (entry + 0x6CA4));
-        product = lbl_80560F24;
+        product = kOneScalar;
         if (count >= total)
         {
           first = *((float *) (entry + 0x6CA0));
