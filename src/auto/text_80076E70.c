@@ -1082,7 +1082,7 @@ extern void btaPostTaskMsg(void *);
   extern char rfcLcidTraceStrs[];
 extern char btmInqComplCallbackLogStr[];
 extern char portDiscWaitUaEventIgnoredStr[];
-extern char lbl_80319EC0[];
+extern char rfcTimerStartTimeoutLogStr[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void bteLogMsg6(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
@@ -5121,6 +5121,6 @@ u8 WUDGetLinkNumber(void);
 #pragma pop
 extern u8 lbl_80559060[];
 extern u8 btaHhDebugStrings[];
-extern char lbl_80319EC0[];
+extern char rfcTimerStartTimeoutLogStr[];
 extern char btmScoConnReqNoOneWantsStr[];
 

@@ -1133,7 +1133,7 @@ extern void btaPostTaskMsg(void *);
   extern char rfcLcidTraceStrs[];
 extern char btmInqComplCallbackLogStr[];
 extern char portDiscWaitUaEventIgnoredStr[];
-extern char lbl_80319EC0[];
+extern char rfcTimerStartTimeoutLogStr[];
 extern void bteLogMsg2(u32 code, void *msg, u16 param1, u16 param2);
 extern void bteLogMsg6(u32 code, void *msg, s32 param1, s32 param2, u16 param3, u16 param4, u8 param5, u16 param6);
 extern u8 lbl_803C4828[];
@@ -25361,7 +25361,7 @@ void *rfc_alloc_multiplexer_channel(u8 *addr, s8 is_initiator) {
             memcpy(channel + 0x62, addr, 6);
             GKI_init_qAlt(channel + 0x18);
             channel[0x6D] = is_initiator;
-            if (lbl_803C4828[0x414] >= 4) bteLogMsg1(0x90003, lbl_80319EC0, 0x3C);
+            if (lbl_803C4828[0x414] >= 4) bteLogMsg1(0x90003, rfcTimerStartTimeoutLogStr, 0x3C);
             *(void **)(channel + 0x10) = channel;
             btu_start_timer(channel, 0xB, 0x3C);
             lbl_803C4828[0x65] = j;
@@ -25392,7 +25392,7 @@ void rfc_release_multiplexer_channel(void *p_mcb) {
 /* Start the RFCOMM multiplexer control block's timer and optionally log the timeout. */
 void rfc_timer_start(void *p_mcb, u16 timeout) {
     if (lbl_803C4828[0x414] >= 4) {
-        bteLogMsg1(0x90003, lbl_80319EC0, timeout);
+        bteLogMsg1(0x90003, rfcTimerStartTimeoutLogStr, timeout);
     }
     *(void **)((u8 *)p_mcb + 0x10) = p_mcb;
     btu_start_timer(p_mcb, 0xB, timeout);
@@ -25442,7 +25442,7 @@ void rfc_check_mcb_active(void *p_mcb) {
         return;
     }
     if (lbl_803C4828[0x414] >= 4) {
-        bteLogMsg1(0x90003, lbl_80319EC0, 2);
+        bteLogMsg1(0x90003, rfcTimerStartTimeoutLogStr, 2);
     }
     *(void **)(mcb + 0x10) = p_mcb;
     btu_start_timer(p_mcb, 0xB, 2);
@@ -30013,7 +30013,7 @@ extern char btmWrongDevHandleStr[];
 extern void *jumptable_803159A0[];
 extern u8 lbl_80559060[];
 extern u8 btaHhDebugStrings[];
-extern char lbl_80319EC0[];
+extern char rfcTimerStartTimeoutLogStr[];
 extern char btmScoConnReqNoOneWantsStr[];
 /* Build an HCI Write Inquiry Mode command (opcode 0x0C45) with the given mode and send it. */
 void btsndHcicWriteInquiryMode(void *cmdBuf, u8 mode) {
