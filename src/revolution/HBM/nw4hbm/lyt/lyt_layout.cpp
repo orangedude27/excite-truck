@@ -135,7 +135,9 @@ bool Layout::Build(const void* lytResBuf, ResourceAccessor* pResAcsr) {
             case 'lyt1': {
                 res::Layout* pResLyt = static_cast<res::Layout*>(dataPtr);
 
-                mOriginType = pResLyt->originType != 0; // ?
+                // Origin type 0 anchors the layout at its top-left corner, 1 at its
+                // centre (see GetLayoutRect).
+                mOriginType = pResLyt->originType != 0;
                 mLayoutSize = pResLyt->layoutSize;
             }
 
