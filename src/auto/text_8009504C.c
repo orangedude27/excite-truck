@@ -1161,7 +1161,7 @@ extern s32 btmSecReadTrustedMask(void *);
 extern char sBtaHhCoOpenText[];
 extern char sdpRcvdL2capCfgIndUnknownCidStr[];
 extern char sdpRcvdCfgIndSentCfgCfmStr[];
-extern char lbl_803157DC[];
+extern char btaHhHdlEventLogStr[];
 extern char lbl_803BF240[2000];
 extern char lbl_803BFA20[0x5000];
 extern char lbl_80559040[4]; /* "%s\n" */
@@ -7735,7 +7735,7 @@ BOOLEAN bta_hh_hdl_event(BT_HDR *p_msg) {
         p_cb = (tBTA_HH_DEV_CB *)(addr + 0x10);
     }
     if (sBtaTraceLevel >= 5) {
-        bteLogMsg2(0x504, lbl_803157DC, p_msg->layer_specific, index);
+        bteLogMsg2(0x504, btaHhHdlEventLogStr, p_msg->layer_specific, index);
     }
     bta_hh_sm_execute(p_cb, p_msg->event, p_msg);
 done:
