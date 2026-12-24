@@ -293,8 +293,8 @@ void Layout::UnbindAnimation(AnimTransform* pAnimTransform) {
     }
 }
 
+// Unbind every animation transform from the root pane's subtree.
 void Layout::UnbindAllAnimation() {
-    // Unbind every animation transform from the root pane's subtree.
     UnbindAnimation(NULL);
 }
 
@@ -305,22 +305,22 @@ void Layout::SetAnimationEnable(AnimTransform* pAnimTransform, bool bEnable) {
     }
 }
 
+// Recalculate the layout's model-view matrix for the root pane's subtree.
 void Layout::CalculateMtx(const DrawInfo& drawInfo) {
-    // Recalculate the layout's model-view matrix for the root pane's subtree.
     if (mpRootPane) {
         mpRootPane->CalculateMtx(drawInfo);
     }
 }
 
+// Draw the layout's root pane subtree with the given draw state.
 void Layout::Draw(const DrawInfo& drawInfo) {
-    // Draw the layout's root pane subtree with the given draw state.
     if (mpRootPane) {
         mpRootPane->Draw(drawInfo);
     }
 }
 
+// Advance the animation of the layout's root pane subtree.
 void Layout::Animate(u32 option) {
-    // Advance the animation of the layout's root pane subtree.
     if (mpRootPane) {
         mpRootPane->Animate(option);
     }
