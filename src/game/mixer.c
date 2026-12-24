@@ -40,14 +40,14 @@ extern float maxMixerVolume;
 extern float minMixerVolume;
 extern void UpdateMasterVolume(float *);
 
-extern void *lbl_8055EDA8;
+extern void *gSoundQualitySlot;
 /* Sound quality (config key "quality"): 0..2, kept in the void* slot gSoundQuality. */
 enum SoundQuality {
     SOUND_QUALITY_LOW = 0,
     SOUND_QUALITY_MEDIUM = 1,
     SOUND_QUALITY_HIGH = 2
 };
-#define gSoundQuality lbl_8055EDA8
+#define gSoundQuality gSoundQualitySlot
 extern int gMixerDeviceRegistry[4];
 extern char sEffectsVolumeConfigKey[];
 /* Messages in the sEffectsVolumeConfigKey string block used by the mixer device registry. */
