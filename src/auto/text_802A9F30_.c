@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "math.h"
 extern char s_floatEpsilon[];
-extern float sEffectHalf, lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
 extern const double lbl_80564A40;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
@@ -1026,7 +1026,7 @@ void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
     extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, lbl_805649FC;
-    extern float lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C;
+    extern float lbl_80564A00, lbl_80564A34, lbl_80564A68, lbl_80564A8C, sFixedWaveAngle, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
     extern int gSavedTintDrawState[4];
@@ -1063,7 +1063,7 @@ void fn_802AB770(int arg0) {
         }
         angle = *(float *)((char *)snap + 0x4C);
     }
-    if (lbl_8055F92C != 0) angle = lbl_80564A98;
+    if (lbl_8055F92C != 0) angle = sFixedWaveAngle;
     if (*(float *)(state + 0xE4) > sEffectHalf)
         *(float *)(state + 0xE4) = randFloatBetween(lbl_80564A8C, lbl_80564A68);
     else
@@ -1300,7 +1300,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     green = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xFA, 0xFF);
     blue = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xF0, 0xFF);
     color = ((unsigned int)blue << 16) | 0xFF000000;
-    angle = lbl_80564A98;
+    angle = sFixedWaveAngle;
     low = (unsigned int)red | ((unsigned int)green << 8);
     *arg2 = low | color;
 
@@ -1376,7 +1376,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
-extern float sEffectHalf, lbl_80564A34, lbl_80564A68, lbl_80564A8C, lbl_80564A98, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, lbl_80564A34, lbl_80564A68, lbl_80564A8C, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 unsigned char randomIntInRange(int, int, int);
