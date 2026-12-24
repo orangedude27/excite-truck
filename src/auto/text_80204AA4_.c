@@ -24,7 +24,6 @@ extern void releaseValueFile(int);
 extern void fn_80128668(void *);
 #pragma dont_inline findSceneTypeIndex
 int findSceneTypeIndex(const char *);
-/* Return the contest-name string for the current scene's type, or 0 if unknown. */
 /* Return the contest-name string for the current scene's type ("excite"/"zone"/"fs"), or 0 if unknown. */ int *getSceneContestName(void) {
     int sceneType = *(int *)((char *)getContestSlotEntry() + 8);
     switch (sceneType) {
