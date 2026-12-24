@@ -199,7 +199,7 @@ void GXLoadPosMtxImm(const Mtx mtx, u32 id) {
     }
 }
 
-void __GXSetViewport(void) {
+/* Push the cached viewport into the XF: scale/offset from the viewport rect (with the 342-unit screen bias) and the near/far depth scaled by the Z scale, as six floats. */ void __GXSetViewport(void) {
     f32 a, b, c, d, e, f;
     f32 near, far;
 
