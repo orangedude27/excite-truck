@@ -55,7 +55,8 @@ void reservedNoOp1(void) {
 }
 
 #pragma scheduling invalid_target
-/* Reset the session mode flags in sSessionModeFlags from the current game mode. */
+/* Reset the session mode block from the current physics mode: remember the mode,
+ * flag byte 0 when two or more car records race in mode 2, and arm byte 1. */
 void resetSessionModeFlags(void) {
     s32 mode = getActivePhysicsMode();
     s32 *w = (s32 *)sSessionModeBlock;
