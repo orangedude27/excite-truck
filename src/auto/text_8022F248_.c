@@ -501,7 +501,7 @@ extern void mat33Mul(void *, void *, void *);
  * Multiplying basis rows around like that lets them drift out of true, so the
  * last step re-orthonormalises them (y comes from x and z, z again from x
  * and y) and writes the three back. */
-/* Apply a frame of scroll rotation and drift to an overlay quad's transform and re-orthonormalise its basis rows. */ void applyOverlayQuadScrollDrift(OverlayQuad *quad, float dt) {
+void applyOverlayQuadScrollDrift(OverlayQuad *quad, float dt) {
     float rot[9];      /* the scroll rotation setRotationFromEuler builds */
     float eulers[3];   /* x, y, z turn; only the z scroll is set here */
     float step[3];     /* this frame's drift, added to the translation row */
