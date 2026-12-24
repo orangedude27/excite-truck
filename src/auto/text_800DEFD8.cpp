@@ -534,7 +534,7 @@ extern s32 fn_8002F72C(void*,const void*);
 extern u16 fn_8002F768(s32*);
 extern f32 GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(s32);
 extern f32 lbl_80560ED0;
-extern const char lbl_80320560[],lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],lbl_80320B10[],lbl_80320B48[];
+extern const char lbl_80320560[],lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],nw4hbmPointerErrorMsg[],lbl_80320B48[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 struct Context { s32 writer,str; u32 x,y; s32 flags; } context;
@@ -825,7 +825,7 @@ f32 rect[4];
         var_r6_7 = 1;
     }
     if (var_r6_7 == 0) {
-        ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+        ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     var_r26 = fn_8002F768(&reader.cursor);
     temp_f27 = lbl_80560ED0;
@@ -1018,7 +1018,7 @@ block_241:
             var_r3_8 = 1;
         }
         if (var_r3_8 == 0) {
-            ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+            ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
         }
         var_r26 = fn_8002F768(&reader.cursor);
         saved.left = *(f32*)(((s32)arg0_ptr) + 0);

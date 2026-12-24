@@ -1375,7 +1375,7 @@ extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
 extern f32 lbl_80561178;
-extern const char lbl_80329530[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],lbl_80329824[],lbl_80320AFC[],lbl_80320AC4[],lbl_80320B48[],lbl_80320B10[];
+extern const char lbl_80329530[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],lbl_80329824[],lbl_80320AFC[],lbl_80320AC4[],lbl_80320B48[],nw4hbmPointerErrorMsg[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 f32 rect[4];
@@ -3737,7 +3737,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
         var_r6_6 = 1;
     }
     if (var_r6_6 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     temp_f28 = lbl_80561178;
     var_r27 = arrayVirtualDispatchThunk(&reader.cursor);
@@ -3923,7 +3923,7 @@ block_268:
             var_r3_8 = 1;
         }
         if (var_r3_8 == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
         }
         var_r27 = arrayVirtualDispatchThunk(&reader.cursor);
         goto loop_279;
@@ -4041,7 +4041,7 @@ extern void freeRing3CppObjectIfDeleting(void*,unsigned int);
 extern void fn_8010E3BC(void*,f32*,s32,s32);
 extern f32 fn_80110D68(s32,f32*,f32*,s32,s32);
 extern f32 lbl_80561178,lbl_80561188;
-extern const char lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],lbl_80320B10[],lbl_80320B48[],lbl_80329530[];
+extern const char lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],nw4hbmPointerErrorMsg[],lbl_80320B48[],lbl_80329530[];
  extern const char lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],lbl_80329824[];
  class TagProcessor { public: virtual void dummy(); virtual s32 process(u16,s32*); };
  class FontMetrics { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual s32 ascent(); };
@@ -4284,7 +4284,7 @@ extern const char lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lb
         var_r6_4 = 1;
     }
     if (var_r6_4 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     temp_f31 = lbl_80561178;
     temp_f25 = lbl_80561188;
@@ -4664,7 +4664,7 @@ block_275:
                 var_r3_12 = 1;
             }
             if (var_r3_12 == 0) {
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+                Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
             }
             var_r19 = (reader.*reader.next)();
             goto loop_286;
@@ -5794,7 +5794,7 @@ extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
 extern f32 lbl_80561178;
-extern const char lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80329530[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],lbl_80329824[],lbl_80320AFC[],lbl_80320AC4[],lbl_80320B48[],lbl_80320B10[];
+extern const char lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80329530[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],lbl_80329824[],lbl_80320AFC[],lbl_80320AC4[],lbl_80320B48[],nw4hbmPointerErrorMsg[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 struct Context { s32 writer,str; u32 x,y; s32 flags; } context;
@@ -6030,7 +6030,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
         var_r6_6 = 1;
     }
     if (var_r6_6 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     var_r28 = arrayVirtualDispatchThunk(&reader.cursor);
     temp_f28 = lbl_80561178;
@@ -6187,7 +6187,7 @@ block_264:
         var_r3_8 = 1;
     }
     if (var_r3_8 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     var_r28 = arrayVirtualDispatchThunk(&reader.cursor);
     var_r3 = 0;
@@ -6322,7 +6322,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                     extern void fn_80112EA0(void*,f32*,s32,s32);
                     extern f32 fn_80115848(s32,f32*,f32*,s32,s32);
                     extern f32 lbl_80561178,lbl_80561188;
-                    extern const char lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],lbl_80320B10[],lbl_80320B48[],lbl_80329530[];
+                    extern const char lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],nw4hbmPointerErrorMsg[],lbl_80320B48[],lbl_80329530[];
                      nw4hbm::ut::CharWriter copyRight;
                      nw4hbm::ut::CharWriter copyCenter;
                      class Reader { public: s32 cursor; u16 (Reader::*next)(); };
@@ -6564,7 +6564,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                            var_r6_4 = 1;
                        }
                        if (var_r6_4 == 0) {
-                           Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+                           Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
                        }
                        temp_f31 = lbl_80561178;
                        temp_f25 = lbl_80561188;
@@ -6946,7 +6946,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                                    var_r3_12 = 1;
                                }
                                if (var_r3_12 == 0) {
-                                   Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, lbl_80320B10, (s32) &reader.cursor);
+                                   Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
                                }
                                var_r19 = (reader.*reader.next)();
                                goto loop_286;
