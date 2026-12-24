@@ -13,7 +13,7 @@
  * pair 1 guarded at the 0xD0000000 alias, pairs 2-7 disabled. */
 
 static BOOL OnShutdown(BOOL final, u32 event);
-static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
+static OSShutdownFunctionInfo AlarmShutdownFuncInfo = {OnShutdown, 127};
 
 u32 OSGetPhysicalMem1Size(void) {
     /* Return the console's physical MEM1 size from the hardware config register. */
@@ -571,7 +571,7 @@ void __OSInitMemoryProtection(void) {
     __OSSetInterruptHandler(OS_INTR_MEM_2, MEMIntrruptHandler);
     __OSSetInterruptHandler(OS_INTR_MEM_3, MEMIntrruptHandler);
     __OSSetInterruptHandler(OS_INTR_MEM_ADDRESS, MEMIntrruptHandler);
-    OSRegisterShutdownFunction(&ShutdownFunctionInfo);
+    OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
 
     BATConfig();
     __OSUnmaskInterrupts(OS_INTR_MASK(OS_INTR_MEM_ADDRESS));

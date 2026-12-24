@@ -173,7 +173,7 @@ _end:
     return result;
 }
 
-static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
+static OSShutdownFunctionInfo AlarmShutdownFuncInfo = {OnShutdown, 127};
 
 static s32 WPADiSendData(s32 chan, WPADCommand command) {
     WPADCB* p = _wpdcb[chan];
@@ -847,7 +847,7 @@ void WPADInit() {
     _recCnt = 0;
 
     if (!_regShutdown) {
-        OSRegisterShutdownFunction(&ShutdownFunctionInfo);
+        OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
         _regShutdown = TRUE;
     }
 

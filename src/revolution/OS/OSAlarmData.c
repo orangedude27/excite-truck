@@ -2,4 +2,4 @@
 
 BOOL OnReset(BOOL final, u32 event);
 
-OSShutdownFunctionInfo ShutdownFunctionInfo = {OnReset, 0xFFFFFFFF};
+OSShutdownFunctionInfo AlarmShutdownFuncInfo = {OnReset, 0xFFFFFFFF};

@@ -175,7 +175,7 @@ static WPADResult __wpadSync(WPADChannel chan) {
     return _wpadInfoResult[chan];
 }
 
-static OSShutdownFunctionInfo ShutdownFunctionInfo = {OnShutdown, 127};
+static OSShutdownFunctionInfo AlarmShutdownFuncInfo = {OnShutdown, 127};
 
 static inline WPADCB* __GetControlBlock(s32 chan) {
     return _wpdcb[chan];
@@ -950,7 +950,7 @@ void WPADInit(void) {
 
 #if !defined(VERSION_R4QE01) && !defined(VERSION_R4QJ01)
     if (!_regShutdown) {
-        OSRegisterShutdownFunction(&ShutdownFunctionInfo);
+        OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
         _regShutdown = TRUE;
     }
 
@@ -1024,7 +1024,7 @@ void WPADInit(void) {
 #if defined(VERSION_R4QE01) || defined(VERSION_R4QJ01)
 void WPADInit(void) {
     if (!_regShutdown) {
-        OSRegisterShutdownFunction(&ShutdownFunctionInfo);
+        OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
         _regShutdown = TRUE;
     }
 

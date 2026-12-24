@@ -2,7 +2,7 @@
 #include <revolution/DVD.h>
 #include <revolution/OS.h>
 
-extern OSShutdownFunctionInfo ShutdownFunctionInfo;
+extern OSShutdownFunctionInfo AlarmShutdownFuncInfo;
 static void DecrementerExceptionHandler(u8 type, OSContext* ctx);
 
 static OSAlarmQueue AlarmQueue;
@@ -26,7 +26,7 @@ void __OSInitAlarm(void) {
         AlarmQueue.head = AlarmQueue.tail = NULL;
         __OSSetExceptionHandler(OS_ERR_DECREMENTER,
                                 DecrementerExceptionHandler);
-        OSRegisterShutdownFunction(&ShutdownFunctionInfo);
+        OSRegisterShutdownFunction(&AlarmShutdownFuncInfo);
     }
 }
 
