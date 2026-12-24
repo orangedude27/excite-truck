@@ -48,16 +48,16 @@ enum SoundQuality {
     SOUND_QUALITY_HIGH = 2
 };
 #define gSoundQuality lbl_8055EDA8
-extern int lbl_80489238[4];
+extern int gMixerDeviceRegistry[4];
 extern char sEffectsVolumeConfigKey[];
 /* Messages in the sEffectsVolumeConfigKey string block used by the mixer device registry. */
 #define MIXER_BOGUS_NAME_OFF 0x60 /* "Dream 9407," */
 #define MIXER_BOGUS_MSG_OFF 0x70  /* "tossing bogus mixer: %s" */
 #define MIXER_FULL_MSG_OFF 0x88   /* "too many sound devices: %s" */
 #define MIXER_DEVICE_MAX 6
-#define MIXER_DEVICES lbl_80489238
-#define MIXER_DEVICE_COUNT lbl_80489238[MIXER_DEVICE_MAX]
-#define MIXER_SELECTED_DEVICE lbl_80489238[7]
+#define MIXER_DEVICES gMixerDeviceRegistry
+#define MIXER_DEVICE_COUNT gMixerDeviceRegistry[MIXER_DEVICE_MAX]
+#define MIXER_SELECTED_DEVICE gMixerDeviceRegistry[7]
 extern char sPlayerSfxVolConfigKey[];
 extern char sQualityConfigKey;
 extern void LoadFloatOption(int, void *, float *);
@@ -133,7 +133,7 @@ void ReloadMixerSettings(void) {
 #undef OPTIONS_SECTION_SOUND
 }
 
-/* Names the mixer start-up works with.  The device registry (lbl_80489238) is
+/* Names the mixer start-up works with.  The device registry (gMixerDeviceRegistry) is
  * MIXER_DEVICE_MAX device pointers, the number registered at +0x18 and the
  * selected device at +0x1C; the selected device doubles as the "mixer" option,
  * so the options module reads and writes that field directly. */
@@ -288,7 +288,7 @@ extern "C" int strncmp(const char *, const char *, unsigned int);
 extern "C" void Abend_Log(const char *, ...);
 /* Register one sound-mixer backend ("Null Mixer", "Voice Mixer", ...) in the
  * mixer's device registry (real name: Mixer_RegisterDevice). The registry holds
- * at most MIXER_DEVICE_MAX (6) device pointers at lbl_80489238 (+0x18 is the
+ * at most MIXER_DEVICE_MAX (6) device pointers at gMixerDeviceRegistry (+0x18 is the
  * count). A device whose name matches the hard-coded bogus name, and any device
  * past the 6th, is refused with a message and destroyed. mode 0 registers the
  * device as it stands; mode 1 registers it only if its startup method (+0x18)
