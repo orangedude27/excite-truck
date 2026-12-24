@@ -513,11 +513,11 @@ int getNoSoundMessageText(void) {
 }
 
 extern void *operatorNew(int, void *);
-extern char lbl_8033C1C0[];
+extern char sNullSoundName[];
 extern char lbl_8033C0E8[];
 /* Allocate a 12-byte "Null Sound" object: on success install its vtable and set value 3. */
 void SoundCreateNullSource(void) {
-#define sNullSoundTag lbl_8033C1C0
+#define sNullSoundTag sNullSoundName
 #define sNullSoundVTable lbl_8033C0E8
     struct Obj { void *vtable; int pad; int value; };
     struct Obj *soundObj = (struct Obj *)operatorNew(12, sNullSoundTag);
@@ -668,5 +668,5 @@ void SoundTimer_SetRunning(void *timer) {
 
 }
 extern void *operatorNew(int, void *);
-extern char lbl_8033C1C0[];
+extern char sNullSoundName[];
 extern char lbl_8033C0E8[];
