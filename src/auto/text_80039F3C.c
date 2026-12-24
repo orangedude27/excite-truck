@@ -1080,10 +1080,6 @@ int fn_8003B69C(int arg0, void *arg1)
     }
     return 1;
 }
-/* DVDLowSeek: issue an async DVD low-level seek to the given byte offset.
- * Claims the next context slot (fatally reporting a taken/magic-corrupt slot),
- * stores the seek offset in the command buffer, and submits ioctl 0xAB through
- * doTransactionCallback; returns 0 if the submission failed, else 1. */
 /* Issue an async DVD low-level seek to the given byte offset; returns 0 on failure. */ int DVDLowSeekAsync(void *offset, void *callback)
 {
   const char *msgBase = lbl_80302848;
