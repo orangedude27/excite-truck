@@ -1305,8 +1305,6 @@ typedef struct {
     u16 shorts2[16];
 } WUDInitClearView;
 
-extern u8 wudCB[];
-
 
 extern char lbl_803134A0[];
 /* Sets the simple-sync completion callback and returns the previous one. */
