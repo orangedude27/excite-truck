@@ -676,7 +676,7 @@ extern void fn_80089E40(void *, u8, void *);
 extern u8 btaHhDebugStrings[];
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
-extern char lbl_8031806C[];
+extern char l2caDisconnectRspLogStr[];
 extern char lbl_80318090[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern void l2c_link_hci_conn_req(u8 *bd_addr);
@@ -18723,7 +18723,7 @@ BOOLEAN L2CA_DisconnectRsp(UINT16 cid)
 
     if (l2cb_trace_level >= BT_TRACE_LEVEL_API) /* "L2CA_DisconnectRsp()  CID: 0x%04x" */
     {
-        bteLogMsg1(TRACE_LAYER_L2CAP | TRACE_TYPE_API, lbl_8031806C, cid);
+        bteLogMsg1(TRACE_LAYER_L2CAP | TRACE_TYPE_API, l2caDisconnectRspLogStr, cid);
     }
 
     /* Find the channel control block. We don't know the link it is on. */

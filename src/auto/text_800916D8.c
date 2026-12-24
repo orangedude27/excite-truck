@@ -3315,7 +3315,7 @@ extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
-extern char lbl_8031806C[];
+extern char l2caDisconnectRspLogStr[];
 extern char lbl_80318090[];
 
 

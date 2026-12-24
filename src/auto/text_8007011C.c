@@ -677,7 +677,7 @@ extern void fn_80089E40(void *, u8, void *);
 extern u8 btaHhDebugStrings[];
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
-extern char lbl_8031806C[];
+extern char l2caDisconnectRspLogStr[];
 extern char lbl_80318090[];
 extern void *l2cu_find_lcb_by_bd_addr(u8 *addr);
 extern void l2c_link_hci_conn_req(u8 *bd_addr);
@@ -3268,7 +3268,7 @@ extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern void fn_80089E40(void *, u8, void *);
 extern char l2caDisconnectReqLogStr[];
 extern char l2capNoBufDiscReqStr[];
-extern char lbl_8031806C[];
+extern char l2caDisconnectRspLogStr[];
 extern char lbl_80318090[];
 extern u8 setL2capTraceLevel(u8 level);
 
