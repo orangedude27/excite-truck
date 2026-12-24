@@ -1291,13 +1291,12 @@ void *initEventPathRegistry(void *registry, long context) {
 
 #pragma scheduling priority
 long destroyEventPathOracle(long arg0, long arg1) {
-    long offset;
+    unsigned long offset;
     long i;
     if (arg0 != 0) {
-        char *end = (char *)arg0 + 0x10000;
         *(long *)(arg0 + 4) = 0;
-        *(long *)(arg0 + 0xAF10) = 0;
         i = 0;
+        *(long *)(arg0 + 0xAF10) = 0;
         offset = 0;
         while (i < *(long *)(arg0 + 0xB00C)) {
             releaseValueFile(*(long *)(*(long *)(arg0 + 0xB008) + offset));
@@ -1450,8 +1449,6 @@ extern "C" long isCareerPathCleared(void *pathRecord) {
 }
 #pragma cplusplus reset
 
-#pragma push
-#pragma scheduling invalid_target
 long careerBracketReachedHandler(void *arg0) {
     char *name;
     long index;
@@ -1462,7 +1459,6 @@ long careerBracketReachedHandler(void *arg0) {
     return isCareerPathCleared(getEventPathRecord((void *)gEventPathOracle,
         *(char **)((char *)getEventPathRecordByIndex((void *)gEventPathOracle, index - 1) + 4)));
 }
-#pragma pop
 /* Career-path branch handler for dispatchContestEventByName: a constant "return true" predicate
  * (the challenge-path handler challengeEventPathHandler behaves the same). */
 long careerEventPathHandler(void) { return 1; }
