@@ -3841,7 +3841,6 @@ typedef struct {
 #define L2C_LCB_POOL_SIZE 4
 
 
-extern void *GKI_dequeue(BUFFER_Q *);
 extern void btm_remove_sco_links(u8 *);
 extern void btm_acl_removed(u8 *);
 extern void l2c_link_adjust_allocation(void);
