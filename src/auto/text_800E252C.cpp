@@ -77,7 +77,7 @@ extern "C" void AXGetAuxBCallback(void *, void *);
 extern "C" void AXGetAuxCCallback(void *, void *);
 extern "C" void DCFlushRange(void *, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
-extern "C" void fn_800E41EC(void);
+extern "C" void AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern const char aiNotInitializedMsg[];
 extern const char lbl_80322130[], lbl_80322154[];
 extern unsigned char lbl_80407E60[];
@@ -769,7 +769,7 @@ extern "C" void Init__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
     AXRegisterAuxACallback(0, 0);
     AXRegisterAuxBCallback(0, 0);
     AXRegisterAuxCCallback(0, 0);
-    *((void **) (((char *) self) + 0x6C2C)) = AIRegisterDMACallback(fn_800E41EC);
+    *((void **) (((char *) self) + 0x6C2C)) = AIRegisterDMACallback(AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv);
     *((unsigned char *) (((char *) self) + 0x6C30)) = 1;
     OSRestoreInterrupts(irq);
   }
@@ -1554,7 +1554,7 @@ extern "C" void UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
     OSRestoreInterrupts(level);
 }
 #pragma use_lmw_stmw reset
-extern "C" void fn_800E41EC(void)
+extern "C" void AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv(void)
 {
   if (((signed char) lbl_8055DE18) == 0)
   {
