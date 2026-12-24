@@ -80,7 +80,7 @@ extern "C" void *memset(void *, int, unsigned int);
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void AXSetVoiceAdpcmParams(void *, void *);
 extern "C" void fn_800E41EC(void);
-extern const char lbl_80321F94[];
+extern const char aiNotInitializedMsg[];
 extern const char lbl_80322130[], lbl_80322154[];
 extern unsigned char lbl_80407E60[];
 namespace nw4hbm { namespace ut {
@@ -729,7 +729,7 @@ extern "C" void fn_800E2E24(void *self)
   {
     if (AIGetDMAStatus() == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(sndAxManagerCppName, 0x6E, lbl_80321F94);
+      Panic__Q26nw4hbm2dbFPCciPCce(sndAxManagerCppName, 0x6E, aiNotInitializedMsg);
     }
     unsigned int base = (unsigned int) self;
     nw4hbm::ut::detail::LinkListImpl::Iterator iterator;
