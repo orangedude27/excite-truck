@@ -322,29 +322,18 @@ extern float kHomeMenuOrthoLeftWide, kHomeMenuOrthoRightWide, kHomeMenuOrthoNear
  * an orthographic projection whose horizontal extent follows the console aspect
  * ratio.  Draw the home-button UI quad and reinitialize the render state. */
 void HomeMenu_setupGXForOverlay(void) {
-#define gHomeMenuActive HomeMenu_active
-#define gViewportOrigin kHomeBtn2Zero
-#define gViewportFar kHomeBtn2One
-#define gOrthoTop kHomeMenuOrthoTop
-#define gOrthoBottom kHomeMenuOrthoBottom
-#define gOrthoLeftWide kHomeMenuOrthoLeftWide
-#define gOrthoRightWide kHomeMenuOrthoRightWide
-#define gOrthoLeft4x3 kHomeMenuOrthoLeft4x3
-#define gOrthoRight4x3 kHomeMenuOrthoRight4x3
-#define gOrthoNear kHomeBtn2Zero
-#define gOrthoFar kHomeMenuOrthoNear
     u8 projection[0x40];
     u16 *renderDims;
     float viewportOrigin;
-    if ((u8)gHomeMenuActive != 0) {
+    if ((u8)HomeMenu_active != 0) {
         GXClearVtxDesc();
         GXSetVtxAttrFmt(4, 9, 0, 4, 0);
         GXSetVtxAttrFmt(4, 0xB, 0, 1, 0);
         GXSetVtxDesc(9, 1);
         GXSetVtxDesc(0xB, 1);
         renderDims = getCurrentRenderMode();
-        viewportOrigin = gViewportOrigin;
-        GXSetViewport(viewportOrigin, viewportOrigin, (float)renderDims[2], (float)renderDims[3], viewportOrigin, gViewportFar);
+        viewportOrigin = kHomeBtn2Zero;
+        GXSetViewport(viewportOrigin, viewportOrigin, (float)renderDims[2], (float)renderDims[3], viewportOrigin, kHomeBtn2One);
         GXSetScissor(0, 0, renderDims[2], renderDims[3]);
         GXSetNumChans(1);
         GXSetNumTexGens(0);
@@ -355,24 +344,13 @@ void HomeMenu_setupGXForOverlay(void) {
         GXSetZMode(1, 3, 1);
         GXSetCurrentMtx(3);
         if (HomeMenu_isWidescreen() != 0)
-            C_MTXOrtho(projection, gOrthoTop, gOrthoBottom, gOrthoLeftWide, gOrthoRightWide, gOrthoNear, gOrthoFar);
+            C_MTXOrtho(projection, kHomeMenuOrthoTop, kHomeMenuOrthoBottom, kHomeMenuOrthoLeftWide, kHomeMenuOrthoRightWide, kHomeBtn2Zero, kHomeMenuOrthoNear);
         else
-            C_MTXOrtho(projection, gOrthoTop, gOrthoBottom, gOrthoLeft4x3, gOrthoRight4x3, gOrthoNear, gOrthoFar);
+            C_MTXOrtho(projection, kHomeMenuOrthoTop, kHomeMenuOrthoBottom, kHomeMenuOrthoLeft4x3, kHomeMenuOrthoRight4x3, kHomeBtn2Zero, kHomeMenuOrthoNear);
         GXSetProjection(projection, 1);
-        if ((u8)gHomeMenuActive != 0) drawHomeButtonOverlay();
+        if ((u8)HomeMenu_active != 0) drawHomeButtonOverlay();
         gxInitRenderState();
     }
-#undef gOrthoFar
-#undef gOrthoNear
-#undef gOrthoRight4x3
-#undef gOrthoLeft4x3
-#undef gOrthoRightWide
-#undef gOrthoLeftWide
-#undef gOrthoBottom
-#undef gOrthoTop
-#undef gViewportFar
-#undef gViewportOrigin
-#undef gHomeMenuActive
 }
 #pragma dont_inline off
 void HomeMenu_request(void) {
