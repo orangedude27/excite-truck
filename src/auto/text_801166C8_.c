@@ -5881,7 +5881,7 @@ extern void fftSplitCore(s32, void *, s32, void *);
 extern void fftBitReverse(s32, s32, void *);
 extern void fn_80123E98(void *, void *);
 extern void bitReverseFFTBuffer(void *);
-extern void fn_80124AD8(void *, void *);
+extern void fftSplitDirectKernel(void *, void *);
 extern void reorderFFT16ResultFwd(void *);
 extern void fftFixed8(void *);
 extern void fftRadix2Butterfly(void *);
@@ -5910,7 +5910,7 @@ extern void fftRadix2Butterfly(void *);
             fn_80123E98(samples, (u8 *)w + (nw - 8) * 4);
             bitReverseFFTBuffer(samples);
         } else {
-            fn_80124AD8(samples, w);
+            fftSplitDirectKernel(samples, w);
             reorderFFT16ResultFwd(samples);
         }
     } else {
@@ -5945,7 +5945,7 @@ extern void fn_80122518(s32, u8 *, void *);
      * that -- and last the bit-reversal permutation with conjugation
      * (fn_80121400, bitrv2conj), which puts the decimation-in-frequency result
      * back in natural order.
-     * n == 32 and n == 16: their fixed butterfly (fn_80123E98, fn_80124AD8)
+     * n == 32 and n == 16: their fixed butterfly (fn_80123E98, fftSplitDirectKernel)
      * followed by the fixed permutation that orders it.
      * n == 8 and n == 4: a single stage of four (fftInverseFixed8) or two
      * (fftRadix2Butterfly) samples. */
@@ -5969,7 +5969,7 @@ extern void fn_80122518(s32, u8 *, void *);
             fn_80123E98(data, (u8 *)twiddles + (twiddleLen - 8) * 4);
             reorderFFT32Result(data);
         } else {
-            fn_80124AD8(data, twiddles);
+            fftSplitDirectKernel(data, twiddles);
             reorderFFT16Result(data);
         }
     } else {
@@ -7835,10 +7835,10 @@ void fftSplitCore(s32 count, void *out, s32 twiddleBaseIndex, void *twiddleBase)
         return;
     } else {
         void *twiddles = (u8 *)twiddleTable + ((twiddleBaseIndex - 0x10) * 4);
-        fn_80124AD8(out, twiddles);
+        fftSplitDirectKernel(out, twiddles);
         fftSplitSwapKernel((u8 *)out + 0x40, twiddles);
-        fn_80124AD8((u8 *)out + 0x80, twiddles);
-        fn_80124AD8((u8 *)out + 0xC0, twiddles);
+        fftSplitDirectKernel((u8 *)out + 0x80, twiddles);
+        fftSplitDirectKernel((u8 *)out + 0xC0, twiddles);
     }
 }
 extern void fn_8012440C(void *, void *);
@@ -7858,9 +7858,9 @@ extern void fftSplitSwapKernel(void *, void *);
         return;
     } else {
         void *twiddles = (u8 *)twiddleTable + ((srcIndex - 0x10) * 4);
-        fn_80124AD8(dst, twiddles);
+        fftSplitDirectKernel(dst, twiddles);
         fftSplitSwapKernel((u8 *)dst + 0x40, twiddles);
-        fn_80124AD8((u8 *)dst + 0x80, twiddles);
+        fftSplitDirectKernel((u8 *)dst + 0x80, twiddles);
         fftSplitSwapKernel((u8 *)dst + 0xC0, twiddles);
     }
 }
@@ -8434,7 +8434,7 @@ void fn_8012440C(void *arg0, void *arg1) {
         a[31] = s3 - w2;
     }
 }
-void fn_80124AD8(void *arg0, void *arg1)
+void fftSplitDirectKernel(void *arg0, void *arg1)
 {
   f32 temp_f0;
   f32 temp_f0_2;
