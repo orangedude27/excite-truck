@@ -4877,8 +4877,8 @@ extern "C" void forwardFloatToOwnedChild(void *sound, float value) {
     target->vf15(value);
 }
 
-/* Copies the four ambient sound arguments (info, value, callback, byte size) into the BasicSound fields at +0x18..+0x24. */ extern "C" void setSoundAllocArgs(void *soundObj, int info, int value, int cback, int size) {
-    /* Copy the four words of a sound's ambient argument (info, value, callback, byte size) into the BasicSound at +0x18. */
+/* Copies the four ambient sound arguments (info, value, callback, byte size) into the BasicSound fields at +0x18..+0x24. */
+extern "C" void setSoundAllocArgs(void *soundObj, int info, int value, int cback, int size) {
     *(int *)((char *)soundObj + 0x18) = info;
     *(int *)((char *)soundObj + 0x1C) = value;
     *(int *)((char *)soundObj + 0x20) = cback;
