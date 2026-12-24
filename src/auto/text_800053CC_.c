@@ -29,9 +29,8 @@ extern s32 isPlayerOutOfRace(s32);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-/* If player-0 pad state is available, compute the squared stick magnitude, take its square root, and queue a small blue debug marker quad at the scaled stick position. */ void drawPadDebugMarker(void) {
-    /* If a player-0 state record is available, compute the squared magnitude of
-       its first two floats and queue a small blue debug marker at (300*x, 200*y). */
+/* If player-0 pad state is available, compute the squared stick magnitude, take its square root, and queue a small blue debug marker quad at the scaled stick position. */
+void drawPadDebugMarker(void) {
     float padState[25];
     if (copyPadStateRecord(padState, 0) != 0) {
         float xSquared = padState[0] * padState[0];
