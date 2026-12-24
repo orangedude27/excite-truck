@@ -27,8 +27,6 @@ extern "C" void freeRing3CppObjectIfDeleting(void*, unsigned int);
 extern "C" u8 resFontGetConstantTwo(void);
 extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
 extern "C" s32 fn_80128668(void);
-extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
-extern "C" s32 fn_80128668(void);
 extern "C" void* constructResFontBase(void*, const void*);
 extern "C" const char lbl_803290E8[];
 extern "C" const char lbl_803293A8[];
