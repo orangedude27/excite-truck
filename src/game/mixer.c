@@ -484,7 +484,8 @@ int alwaysTrueMixerStub2(void) { return 1; }
  * playing sound.  The null backend has no sounds and no hardware to act on, so
  * this method does nothing; nullMixerDeviceNoopSlot24 is the same no-op for slot +0x24
  * (the voice backend's shutdown/release-all, endVoiceMixer). */
-/* Null Mixer's slot +0x20 method (the mixer per-frame tick): no sounds, no hardware, so it does nothing. */ void nullMixerDeviceNoopSlot20(void) {
+/* Null Mixer's slot +0x20 method (the mixer per-frame tick): no sounds, no hardware, so it does nothing. */
+void nullMixerDeviceNoopSlot20(void) {
 	return;
 }
 
