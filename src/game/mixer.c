@@ -422,9 +422,8 @@ void releaseMixerVolumeHandle(void **handlePtr) {
 
 #pragma push
 #pragma inline_depth(0)
-/* Clamp a mixer volume handle's level to [minMixerVolume, maxMixerVolume], store it and recompute the effective master volume. */ void setSoundGroupVolume(float *handleVolume, float volume) {
-    /* Clamp a mixer volume handle's level to [minMixerVolume, maxMixerVolume]
-     * (0.0f..1.0f), store it, and recompute the effective master volume. */
+/* Clamp a mixer volume handle's level to [minMixerVolume, maxMixerVolume] (0.0f..1.0f), store it and recompute the effective master volume. */
+void setSoundGroupVolume(float *handleVolume, float volume) {
     if (handleVolume != 0) {
         float clampedVolume = maxMixerVolume < volume ? maxMixerVolume : volume;
         clampedVolume = clampedVolume > minMixerVolume ? clampedVolume : minMixerVolume;
