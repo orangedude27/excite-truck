@@ -236,7 +236,7 @@ static u8 __cc2 = 0xFF;
 static u8 __cc3 = 0xFF;
 static u8 __cc4 = 0xFF;
 
-// this need to be here because of .sdata order
+/* this need to be here because of .sdata order */
 #if !defined(VERSION_R4QK01)
 static u32 __tvType = 0xFF;
 #endif
