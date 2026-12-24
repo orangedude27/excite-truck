@@ -523,8 +523,8 @@ int deleteMixerObjectAndReturn2(int object, int deleteFlag) {
     return object;
 }
 
-/* Trivial mixer helper: always reports 1 (boolean true / success). */
-/* Constant-true mixer device slot stub: always reports 1 (true/success); no C caller, reached only through the device's method table. */ int alwaysTrueMixerDeviceStub(void) { return 1; }
+/* Constant-true mixer device slot stub: always reports 1 (true/success); no C caller, reached only through the device's method table. */
+int alwaysTrueMixerDeviceStub(void) { return 1; }
 
 extern int KERNEL_GetTimeMs(void);
 /* Shared layout of the sound-timer objects manipulated by the helpers below. */
