@@ -123,7 +123,7 @@ extern "C" void AXSetVoiceTempo(void *, float);
 extern const char lbl_803227EC[];
 extern "C" void detail_RemovePriorityList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound(void *, void *);
 extern "C" void detail_InsertPriorityList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound(void *, void *);
-extern const char lbl_803221A8[];
+extern const char sndAxVoiceStrings[];
 extern const char lbl_803222F0[];
 extern const char lbl_80322438[];
 extern const char lbl_80322010[];
@@ -1855,7 +1855,7 @@ extern "C" int Acquire__Q46nw4hbm3snd6detail7AxVoiceFiiiPFPQ46nw4hbm3snd6detail7
 {
   unsigned int interruptState;
   int total;
-  const char *fileName = lbl_803221A8;
+  const char *fileName = sndAxVoiceStrings;
   int buffers[8];
   int valid;
   int rows;
@@ -2206,7 +2206,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
         if (*(void **)(row + 0xC) != 0) {   /* the channel has an AX voice */
             const WaveChannelParam *param = (const WaveChannelParam *)(inst + 0x10);
             AxVoiceChannel *out = (AxVoiceChannel *)(output + 0x2C);
-            if (param->dataAddr == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x1BC, lbl_803222A0);
+            if (param->dataAddr == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x1BC, lbl_803222A0);
             out->dataAddr = param->dataAddr;
             out->coef[0] = param->coef[0];
             out->coef[1] = param->coef[1];
@@ -2562,7 +2562,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(void *voice,
     /* Set the clamped remote output volume for a remote channel on this AxVoice and mark params dirty when changed. */
     int isValidIndex = 0;
     if (remoteIndex >= 0 && remoteIndex < 4) isValidIndex = 1;
-    if (isValidIndex == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x2C2, lbl_803222F0, remoteIndex, 0, 4);
+    if (isValidIndex == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x2C2, lbl_803222F0, remoteIndex, 0, 4);
     f32 clampedVolume;
     if (volume > panMax) {
         clampedVolume = panMax;
@@ -2606,7 +2606,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(voi
         valid = 1;
     }
     if (valid == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x2D9, lbl_80322338, channel, 0, 3);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x2D9, lbl_80322338, channel, 0, 3);
     }
 
     float result;
@@ -2634,7 +2634,7 @@ extern "C" void SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(void *voice, int 
     int isValidIndex = 0;
     if (remoteIndex >= 0 && remoteIndex < 4) isValidIndex = 1;
     /* snd_AxVoice.cpp:0x2E5, "remoteIndex is out of bounds(%d)" */
-    if (isValidIndex == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x2E5, lbl_803222F0, remoteIndex, 0, 4);
+    if (isValidIndex == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x2E5, lbl_803222F0, remoteIndex, 0, 4);
     send += panMax;                          /* panMax = 1.0f */
     f32 clampedSend;
     if (send > panMax) {                     /* upper bound 1.0f */
@@ -2658,7 +2658,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(voi
         valid = 1;
     }
     if (valid == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x2F1, lbl_803222F0, channel, 0, 4);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x2F1, lbl_803222F0, channel, 0, 4);
     }
 
     float result;
@@ -2686,7 +2686,7 @@ extern "C" void SetPriority__Q46nw4hbm3snd6detail7AxVoiceFi(void *voice, int pri
         if (priority <= 0xFF) valid = 1;
     }
     if (!valid) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x306, lbl_803223BC, priority, 0, 0xFF);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x306, lbl_803223BC, priority, 0, 0xFF);
     }
     *(int *)((char *)voice + 0x124) = priority;
     fn_800E3DDC(Instance__15EmissionManagerFv(), voice);
@@ -2752,14 +2752,14 @@ extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
     case 0: zeroEnd.e = zeroBuffer * 2 + 2; break;
     case 25: zeroEnd.e = zeroBuffer; break;
     case 10: zeroEnd.e = zeroBuffer >> 1; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x561, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438); break;
     }
     posLimit = zeroEnd.e;
     switch (*(int *)((char *)self + 0x118)) {
     case 0: posLimit = zeroEnd.e + 0x200; break;
     case 25: posLimit = zeroEnd.e + 0x100; break;
     case 10: posLimit = zeroEnd.e + 0x80; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x362, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x362, lbl_80322438); break;
     }
     if (zeroEnd.e <= playPos.s && playPos.s < posLimit) { OSRestoreInterrupts(irqState.i); return 1; }
     OSRestoreInterrupts(irqState.i);
@@ -2806,7 +2806,7 @@ __repair_addr = (char *)(p + 0x2C);
         }
         case 25: result = position - *size; break;
         case 10: result = position - ((unsigned int)*size >> 1); break;
-        default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, lbl_80322438); break;
         }
         OSRestoreInterrupts(level);
         return result + 1;
@@ -2831,7 +2831,7 @@ __repair_addr = (char *)(p + 0x2C);
         }
         case 25: result = position - *size; break;
         case 10: result = position - ((unsigned int)*size >> 1); break;
-        default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, lbl_80322438); break;
         }
         OSRestoreInterrupts(level);
         return result;
@@ -2844,7 +2844,7 @@ extern "C" void AXSetVoiceSampleAddress(void *, void *);
 #pragma use_lmw_stmw off
 #pragma scheduling on
 extern "C" void setChannelVoiceAddress(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {
-    const char *f = lbl_803221A8;
+    const char *f = sndAxVoiceStrings;
     char *self = (char *)arg0;
     unsigned int end;
     unsigned int cur;
@@ -2980,7 +2980,7 @@ extern "C" void SetLoopStart__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(void *self, in
         loopAddress = (dspAddress >> 1) + sampleCount;
         break;
     default:
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x561, lbl_80322438);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438);
         break;
     }
     unsigned int *voice = (unsigned int *)((char *)self + channelIndex * 0x10);
@@ -3059,7 +3059,7 @@ void nw4hbm::snd::detail::AxVoice::SetLoopEnd(int channelIndex, const void *addr
         endAddress = (dspAddress >> 1) + sampleCount - 1;
         break;
     default:
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x561, lbl_80322438);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438);
         break;
     }
     unsigned int *entry = (unsigned int *)((char *)this + channelIndex * 0x10);
@@ -3127,7 +3127,7 @@ extern "C" void StopAtPoint__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(AxVoice *self, 
     case AX_FORMAT_ADPCM: silencePos = zeroBuffer * 2 + 2; break;
     case AX_FORMAT_PCM8: silencePos = zeroBuffer; break;
     case AX_FORMAT_PCM16: silencePos = zeroBuffer >> 1; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x561, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438); break;
     }
     unsigned int stopAddr = (unsigned int)address;
     int stopFormat = self->format;
@@ -3141,7 +3141,7 @@ extern "C" void StopAtPoint__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(AxVoice *self, 
     }
     case AX_FORMAT_PCM8: stopPos = stopAddr + length - 1; break;
     case AX_FORMAT_PCM16: stopPos = length + (stopAddr >> 1) - 1; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x561, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438); break;
     }
     void **slot = (void **)((char *)self + channelIndex * 0x10);
     unsigned int startHi = (unsigned int)silencePos >> 16;
@@ -3274,7 +3274,7 @@ extern "C" void *memset(void *, int, unsigned int);
 extern "C" void AXSetVoiceAdpcmParams(void *, void *);
 extern "C" void fn_800E68EC(void *arg0, int arg1, volatile unsigned char arg2, void *arg3, int arg4)
 {
-  const char *message = lbl_803221A8;
+  const char *message = sndAxVoiceStrings;
   void **entry;
   unsigned char sp8[0x28];
   int i;
@@ -3325,7 +3325,7 @@ extern "C" void fn_800E68EC(void *arg0, int arg1, volatile unsigned char arg2, v
 
 #pragma opt_lifetimes off
 extern "C" void fn_800E6A44(void *arg0, int arg1, int arg2, void *arg3) {
-    const char *file = lbl_803221A8;
+    const char *file = sndAxVoiceStrings;
     unsigned short mix[3];
     unsigned char *voice;
     int i;
@@ -3534,7 +3534,7 @@ extern "C" int GetDspAddressBySample__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hb
     }
     case 25: result = (int)(base + arg1); break;
     case 10: result = (int)((base >> 1) + arg1); break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x561, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438); break;
     }
     return result;
 }
@@ -3548,7 +3548,7 @@ extern "C" int GetSampleByDspAddress__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hb
     case 0: { unsigned int delta = sampleAddress - address * 2; result = ((delta & 15) + ((delta >> 4) * 14)) - 2; break; }
     case 25: result = sampleAddress - address; break;
     case 10: result = sampleAddress - (address >> 1); break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x583, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, lbl_80322438); break;
     }
     return result;
 }
@@ -3563,7 +3563,7 @@ extern "C" unsigned int GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hb
         break;
     case 25: sampleCount = byteCount; break;
     case 10: sampleCount = byteCount >> 1; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x5A4, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x5A4, lbl_80322438); break;
     }
     return sampleCount;
 }
@@ -4933,7 +4933,7 @@ extern "C" int deleteObjectIfDeleting8(int object, int deleteFlag) {
 extern "C" int *getSndDummyAddress(void) {
     return &s_sndDummy;
 }
-extern const char lbl_803221A8[];
+extern const char sndAxVoiceStrings[];
 extern const char lbl_80322438[];
 extern float panMax;
 extern float volumeMin;
@@ -4959,7 +4959,7 @@ extern "C" void VoiceCallback__Q46nw4hbm3snd6detail7AxVoiceFPv(void *arg0) {
     int zero = 0;
 
     if (voice == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803221A8, 0x51F, lbl_80322470);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x51F, lbl_80322470);
     }
 
     void (*ownerCallback)(void *, int, void *) = (void (*)(void *, int, void *))(*(void ***)(voice + 0x10C));
