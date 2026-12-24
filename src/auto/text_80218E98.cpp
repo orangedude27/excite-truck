@@ -3073,18 +3073,10 @@ extern "C" void fn_8021CB4C(void *arg0, s32 arg1) {
         virtual void v27();
         virtual s32 get();
     };
-    volatile s32 spC;
-    volatile s32 sp8;
-    register s32 result;
-    register s32 start;
-    First *first;
 
     gxCanvasSwitch(arg1);
-    first = *(First **)((u8 *)arg0 + 0x248);
-    first->call();
-    start = ((Second *)arg0)->get();
-    sp8 = 0x43300000;
-    spC = (start - (start = *(s32 *)((u8 *)arg0 + 0x254))) ^ 0x80000000;
+    (*(First **)((u8 *)arg0 + 0x248))->call();
+    (f64)(((Second *)arg0)->get() - *(s32 *)((u8 *)arg0 + 0x254));
 }
 /* Draw a slider/tab widget: draw its track at the widget's screen-centred
  * position, then offset the tab by scrollRate * (current value - base value)
@@ -3860,8 +3852,8 @@ extern "C" void fn_8021E1C8(void *arg0, s32 arg1, s32 arg2)
         *((s32 *) (((u8 *) arg0) + 0x260)) = -1;
         var_r5 = temp_r4_2;
       }
-      temp_r4_3 = *((s32 **) (((u8 *) arg0) + 0x248));
-      temp_r4_4 = temp_r4_3[1] + temp_r4_3[2];
+      u8 *p = *((u8 **) (((u8 *) arg0) + 0x248));
+      temp_r4_4 = *((s32 *) (p + 4)) + *((s32 *) (p + 8));
       if (var_r5 >= temp_r4_4)
       {
         *((s32 *) (((u8 *) arg0) + 0x260)) = 1;
@@ -3991,14 +3983,14 @@ extern "C" s32 stringListGetEntry(s32, s32, s32 *, s32, s32);
 #pragma scheduling invalid_target
 extern "C" void fn_8021E51C(void *widget, s32 arg1) {
     s32 scratch;
-    s32 itemIndex;
-    s32 entryBaseIndex;
-    s32 visibleRow;
-    s32 isSelectedRow;
-    s32 yBase;
-    s32 xBase;
-    s32 itemTextPtr;
-    s32 drawFlags;
+    register s32 yBase;
+    register s32 entryBaseIndex;
+    register s32 visibleRow;
+    register s32 drawFlags;
+    register s32 isSelectedRow;
+    register s32 itemIndex;
+    register s32 xBase;
+    register s32 itemTextPtr;
 
     void *entries = *(void **)((u8 *)widget + 0x248);
     entryBaseIndex = 0;
@@ -4020,9 +4012,10 @@ draw_row:
     }
     itemTextPtr = ((s32 (*)(s32, s32, s32 *))stringListGetEntry)(
         *(s32 *)((u8 *)widget + 0x244), itemIndex, 0);
-    drawTextIntArgs(7, xBase + 2,
-                yBase + visibleRow * *(s32 *)((u8 *)widget + 0x258) + 2,
-                0, 0, 0, itemTextPtr, isSelectedRow | drawFlags, oneScalar);
+    ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32, f32, s32))drawTextIntArgs)(
+        7, xBase + 2,
+        yBase + visibleRow * *(s32 *)((u8 *)widget + 0x258) + 2,
+        0, 0, 0, itemTextPtr, isSelectedRow | drawFlags, 1.0f, 0);
     ++visibleRow;
 
 check_visible_rows:
@@ -5863,7 +5856,7 @@ extern "C" void drawCanvasText(s32, s32, const char *, s32);
 #pragma push
 #pragma scheduling invalid_target
 extern "C" void fn_80221F9C(s32 temp_r23, s32 arg1) {
-    u32 var_r31;
+    s32 var_r31;
     s32 temp_r30;
     s32 temp_r29;
     s32 temp_r28;
@@ -5898,7 +5891,7 @@ outer_body:
     drawCanvasText(var_r24 + 2, temp_r23 + 2, (const char *)((u8 *)items + var_r31 + 4), temp_r30);
     if (var_r22 == *(s32 *)((u8 *)arg0 + 0x24C)) {
         temp_r20 = *(s32 *)((u8 *)temp_r21 + 8);
-        gxCanvasFillRect(var_r24, temp_r23 + 0xA, var_r24 + 0x32, temp_r23 + (temp_r20 + 1) * 0xA, temp_r29);
+        gxCanvasFillRect(var_r24, temp_r23 + 0xA, var_r24 + 0x32, (temp_r20 + 1) * 0xA + temp_r23, temp_r29);
         var_r26 = temp_r23 + 0xB;
         var_r25 = temp_r23 + 0xC;
         var_r20 = 0;
@@ -6553,7 +6546,7 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
     count = *(s32 *)(input + 8);
     *(void **)obj = sTextWidgetVtable;
     *(s32 *)(obj + 0x2C8) = count;
-    *(s32 *)(obj + 0x2CC) = data;
+    *(s32 *)(obj + 0x2CC) = arg4;
     texture = ((s32 (*)(const char *, const char *))loadFontTexture)(
         (const char *)lbl_8033DA84, sTextWidgetVtable);
     scale = 18.0f;
@@ -7632,7 +7625,7 @@ extern "C" void *constructTextBoxWidget(void *arg0, s32 arg1, void *arg2) {
     f32 sp10;
     f32 spC;
     f32 sp8;
-    ((void *(*)(void *, void *))constructUiWidgetFromLayout)((void *)self, p2);
+    ((void *(*)(void *, void *))constructUiWidgetFromLayout)((void *)arg0, arg2);
     *(void *volatile *)self = lbl_8033E1C4;
     strcpy((char *)(self + 0x259), &lbl_8055B88C);
     self[0x258] = 0;
@@ -7655,10 +7648,9 @@ extern "C" void *constructTextBoxWidget(void *arg0, s32 arg1, void *arg2) {
     *(s32 *)(self + 0x24C) = *(s32 *)((u8 *)p2 + 0x90);
     *(s32 *)(self + 0x250) = *(s32 *)((u8 *)p2 + 4);
     {
-        s32 ticks = ((s32 (*)(void))fontGlyphHeight)();
+        *(f32 *)(self + 0x254) = *(f32 *)((u8 *)p2 + 0x1C) / (f32)((s32 (*)(void))fontGlyphHeight)();
         *(u8 *)(self + 0x299) = 0;
         *(s32 *)(self + 0x29C) = 0;
-        *(f32 *)(self + 0x254) = *(f32 *)((u8 *)p2 + 0x1C) / (f32)ticks;
     }
     memcpy(&sp10, (u8 *)p2 + 0xA4, 4);
     memcpy(&spC, (u8 *)p2 + 0xA8, 4);
@@ -8706,7 +8698,7 @@ extern "C" void *fn_80226CBC(void *arg0, void *arg1) {
     memcpy(&y, arg + 0xA8, 4);
     memcpy(&z, arg + 0xAC, 4);
     f32 lim = *(f32 *)s_floatEpsilon;
-    if (!(lim >= (f32)__fabs((double)x) && lim >= (f32)__fabs((double)y) && lim >= (f32)__fabs((double)z)))
+    if (! (lim >= (f32)__fabs((double)x)) || ! (lim >= (f32)__fabs((double)y)) || ! (lim >= (f32)__fabs((double)z)))
         applyPictureEulerRotation(self, x, y, z);
     return self;
 }
