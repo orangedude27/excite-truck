@@ -269,6 +269,7 @@ void Layout::BindAnimation(AnimTransform* pAnimTrans) {
     }
 }
 
+// Remove pAnimTransform from the root pane's subtree.
 void Layout::UnbindAnimation(AnimTransform* pAnimTransform) {
     if (mpRootPane) {
         mpRootPane->UnbindAnimation(pAnimTransform, true);
