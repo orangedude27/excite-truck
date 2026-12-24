@@ -74,7 +74,6 @@ extern void *memset(void *, int, unsigned int);
 #pragma scheduling on
   extern char gHomeBtn2Resources[];
   extern char gHomeBtn2Strings[];
-  extern void *jumptable_8034EA80[];
 extern void boundedSprintf(void *, s32, void *, s32);
 extern s32 FileLookup(void *);
 extern void Abend_Panic(void *, void *);
