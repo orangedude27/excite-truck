@@ -118,6 +118,8 @@ extern u64 KERNEL_GetTimeUs(void);
     Abend_Log(messages + 0xD0);
 }
 
+#pragma push
+#pragma pool_data on
 void fn_8012766C(void) {
     u8 *base = gProfilerChannels;
     u8 *r3 = base + 0;
