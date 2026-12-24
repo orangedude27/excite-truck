@@ -4017,7 +4017,8 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
 
     entries = base + 0x40;
     for (i = 0; i < 0x17; i++) {
-        u8 *entry = entries + (u32)(u16)i * 0xF0;
+        u32 off = (u32)(u16)i * 0xF0;
+        u8 *entry = entries + off;
         if (strCmpBytes(entry + 4, (u8 *)arg0) == 0)
             return 0;
         if (*(s32 *)entry == 0) {
@@ -5761,6 +5762,8 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 
 
 extern s32 lbl_802F3238[];
+#pragma push
+#pragma scheduling on
 extern "C" void fn_800BD710(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4) {
     u8 *t = (u8 *)lbl_802F3238;
     s32 *tab0 = (s32 *)lbl_802F3238;
@@ -8021,7 +8024,8 @@ extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
     s32 *combinedOut = combined;
     s32 *scale = mirrorDeltaScales;
     s32 *filteredOut = filtered;
-    for (s32 i = 0; i < 9; i++) {
+    s32 i = 0;
+    while (i < 9) {
         s32 left = *input++;
         s32 k = *coeff++;
         s32 c = *scale++;
@@ -8032,6 +8036,7 @@ extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
         s32 reverse = (s32)(((s64)right * reverseK) >> 20);
         *combinedOut++ = forward + reverse;
         *filteredOut++ = (s32)(((s64)(forward - reverse) * c) >> 20);
+        i++;
     }
     decodeInterleavedSampleBlocks(combined, filtered, arg1);
 }
@@ -11957,7 +11962,7 @@ extern "C" void fn_800C7774(u8 *self)
     char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
     char *p = start;
     s32 len1 = 0;
-    s32 len2;
+    u32 len2;
     s32 count;
     s32 i;
     u8 *q;
@@ -11970,7 +11975,7 @@ extern "C" void fn_800C7774(u8 *self)
     }
     buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
     *(void **)(self + 0xA4) = buf;
-    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file + 0, 0x318, file + 0xCE0);
+    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x318, file + 0xCE0);
     strncpy(*(char **)(self + 0xA4), start, len1);
     (*(char **)(self + 0xA4))[len1] = 0;
     start = start + ((len1) + 1);
