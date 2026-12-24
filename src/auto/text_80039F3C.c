@@ -14,7 +14,7 @@ extern unsigned char sBreakRequested;
 extern int sReadLength;
 extern unsigned char lbl_8037B8C0[];
 extern const char lbl_80302848[];
-extern unsigned char lbl_8055D8ED;
+extern unsigned char sIpcReady;
 extern unsigned char sContextsReady;
 extern char *lbl_8055D8F8;
 extern const char lbl_80558E20[8];
@@ -462,8 +462,8 @@ int DVDLowInit(void) {
     const char *msg = lbl_80302848;
     int result;
 
-    if (!lbl_8055D8ED) {
-        lbl_8055D8ED = 1;
+    if (!sIpcReady) {
+        sIpcReady = 1;
 
         result = IPCCltInit();
         if (result != 0) {
