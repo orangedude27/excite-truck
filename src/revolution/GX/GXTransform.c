@@ -298,7 +298,7 @@ void GXSetZScaleOffset(f32 scale, f32 offset) {
     *h = y2 - y1 + 1;
 }
 
-void GXSetScissorBoxOffset(u32 ox, u32 oy) {
+/* GX SDK: set the scissor-box offset (in half-pixel units, biased by 342) that moves the scissor origin for copy operations. */ void GXSetScissorBoxOffset(u32 ox, u32 oy) {
     u32 cmd = 0;
     GX_BP_SET_SCISSOROFFSET_OX(cmd, (ox + 342) / 2);
     GX_BP_SET_SCISSOROFFSET_OY(cmd, (oy + 342) / 2);
