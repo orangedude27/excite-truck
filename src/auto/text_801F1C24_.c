@@ -1493,6 +1493,7 @@ extern void *constructNewArray(void *, void *, int, int, int);
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern int lbl_8033AA90, lbl_8033AA18, lbl_8033AA24;
+#pragma processor 750
 void fn_801F3D34(void *arg0, int arg1, void *arg2) {
     float temp_f31;
     void *temp_r31;
