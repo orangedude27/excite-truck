@@ -291,7 +291,6 @@ extern void updateJumpCamSlot(int);
 extern void deleteThreads__6SystemFv_8026B178(void *);
 #pragma scheduling invalid_target
 /* Clear the per-player jump-cam slot state table (eight 16-byte entries in jumpCamSlotStates). */ void resetAllJumpCamSlots(void) {
-    /* Clear the per-player state table (jumpCamSlotStates): eight 16-byte entries. */
     void *table = jumpCamSlotStates;
     memset(table, 0, 0x80);
 }
