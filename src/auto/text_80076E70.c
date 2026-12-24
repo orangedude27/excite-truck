@@ -5110,9 +5110,6 @@ s32 IUSB_WriteBlkMsgAsync_dup(s32 fd, u32 endpoint, u32 length, void* buffer,
 }
 
 
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw reset
-
 extern void __FreeDelayLine(void *);
 extern void __BzeroDelayLines(void *);
 extern BOOL __AllocDelayLine(AXFX_REVERBHI_EXP_FREE_VIEW *);
