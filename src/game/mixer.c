@@ -652,6 +652,4 @@ void SoundTimer_SetRunning(void *timer) {
 /* Null Sound's slot +0x5C setParam: a null sound has no mix parameters, so it ignores the queued block. */ void nullSoundSetParamStub(void *paramBlock) {
 
 }
-extern void *operatorNew(int, void *);
-extern char sNullSoundName[];
 extern char sNullSoundVtable[];
