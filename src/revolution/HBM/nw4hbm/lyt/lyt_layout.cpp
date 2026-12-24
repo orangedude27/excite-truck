@@ -280,9 +280,10 @@ void Layout::UnbindAllAnimation() {
     UnbindAnimation(NULL);
 }
 
-void Layout::SetAnimationEnable(AnimTransform* pAnimTransform, bool enable) {
+// Enable or disable one animation transform over the root pane's whole subtree.
+void Layout::SetAnimationEnable(AnimTransform* pAnimTransform, bool bEnable) {
     if (mpRootPane) {
-        mpRootPane->SetAnimationEnable(pAnimTransform, enable, true);
+        mpRootPane->SetAnimationEnable(pAnimTransform, bEnable, true);
     }
 }
 
