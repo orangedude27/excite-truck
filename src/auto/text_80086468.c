@@ -726,7 +726,7 @@ extern u32 euartEnabled;
 extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
 extern char sdpNoBufForSearchRspStr[];
-extern u8 lbl_80317298[];
+extern u8 eventMismatchOpcodeLogStr[];
 extern UINT8 lbl_802EED40[];
 extern void sdp_deactivate_ccb(void *);
 #include "revolution/BTE/stack/sdp/sdpint.h"
@@ -15112,7 +15112,7 @@ void btu_hcif_command_status_evt(UINT8 *p, UINT16 len) {
             cmd = cmd_base + 0xA;
             if (queued_opcode != opcode) {
                 cmd = 0;
-                ((void (*)(u32, void *, u16))bteLogMsg2)(0x70001, &lbl_80317298, opcode);
+                ((void (*)(u32, void *, u16))bteLogMsg2)(0x70001, &eventMismatchOpcodeLogStr, opcode);
             }
         }
         if (btuHcifBufferQueueEmpty(gHcisuH2ChunkCfg + 0x70) == 0)

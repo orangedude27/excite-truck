@@ -726,7 +726,7 @@ extern u32 euartEnabled;
 extern void removeTimerFromBtuQueue(void *ptr);
 extern u8 btcb[];
 extern char sdpNoBufForSearchRspStr[];
-extern u8 lbl_80317298[];
+extern u8 eventMismatchOpcodeLogStr[];
 extern UINT8 lbl_802EED40[];
 extern void sdp_deactivate_ccb(void *);
 #include "revolution/BTE/stack/sdp/sdpint.h"
