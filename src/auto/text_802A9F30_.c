@@ -1279,7 +1279,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
 
 #pragma push
 #pragma scheduling on
-void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float delta) {
+/* Advance the car-preview wave level (re-randomizing when it passes sEffectHalf), pick a random wave jitter and tint, and write the wave scale and 0xAARRGGBB colour for the preview draw. */ void updateCarPreviewWave(volatile float *level, float *waveScale, int *waveColor, float delta) {
     unsigned char green;
     unsigned char red;
     unsigned char blue;
@@ -1302,18 +1302,18 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     color = ((unsigned int)blue << 16) | 0xFF000000;
     angle = sFixedWaveAngle;
     low = (unsigned int)red | ((unsigned int)green << 8);
-    *arg2 = low | color;
+    *waveColor = low | color;
 
     {
         float dummy;
         if (*(volatile unsigned char *)&gUseFixedWaveAngle == 0)
             dummy = angle;
     }
-    current = *arg0;
+    current = *level;
     if (current > sEffectHalf)
-        *arg0 = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
+        *level = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
     else
-        *arg0 = current + sWavePhaseStep * delta;
+        *level = current + sWavePhaseStep * delta;
 
     magnitude = (float)fabs(delta);
     wave = sFloatZero;
@@ -1332,8 +1332,8 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 
     result = sFloatZero;
     if (active != 0)
-        result = sWaveScaleFactor * *arg0 - wave;
-    *arg1 = result;
+        result = sWaveScaleFactor * *level - wave;
+    *waveScale = result;
 }
 /* Begin a tinted draw of the vehicle: stash the state endCarTintDraw has to put
  * back, then tint the model with `tint` (0xRRGGBB) and switch the global scale
