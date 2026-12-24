@@ -2,7 +2,6 @@
 #include <revolution/DVD.h>
 #include <revolution/OS.h>
 
-BOOL OnReset(BOOL final, u32 event);
 extern OSShutdownFunctionInfo ShutdownFunctionInfo;
 static void DecrementerExceptionHandler(u8 type, OSContext* ctx);
 
