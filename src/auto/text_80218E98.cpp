@@ -3031,8 +3031,11 @@ extern "C" s32 fn_80128668(void *);
 }
 
 #pragma scheduling invalid_target
-extern "C" void drawSliderOnCanvas(void *arg0, s32 arg1) {
-    struct First {
+/* Slider widget draw virtual (vtable slot 0x24): switch to the given canvas, draw the
+   widget's resource image, then form its own virtual value minus the tab image width
+   at +0x254 as a double (the shipped build discards the result). */
+extern "C" void drawSliderOnCanvas(void *widget, s32 canvas) {
+    struct ResourceImage {
         virtual void v0();
         virtual void v1();
         virtual void v2();
@@ -3042,7 +3045,7 @@ extern "C" void drawSliderOnCanvas(void *arg0, s32 arg1) {
         virtual void v6();
         virtual void call();
     };
-    struct Second {
+    struct WidgetQuery {
         virtual void v0();
         virtual void v1();
         virtual void v2();
@@ -3074,9 +3077,9 @@ extern "C" void drawSliderOnCanvas(void *arg0, s32 arg1) {
         virtual s32 get();
     };
 
-    gxCanvasSwitch(arg1);
-    (*(First **)((u8 *)arg0 + 0x248))->call();
-    (f64)(((Second *)arg0)->get() - *(s32 *)((u8 *)arg0 + 0x254));
+    gxCanvasSwitch(canvas);
+    (*(ResourceImage **)((u8 *)widget + 0x248))->call();
+    (f64)(((WidgetQuery *)widget)->get() - *(s32 *)((u8 *)widget + 0x254));
 }
 /* Draw a slider/tab widget: draw its track at the widget's screen-centred
  * position, then offset the tab by scrollRate * (current value - base value)
