@@ -53,7 +53,7 @@ extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
 extern int lbl_8055CC60, lbl_8055CC64;
-extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, sUnity, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
@@ -72,7 +72,7 @@ void getViewScaleRange(int *, int *, int *);
 void setViewScaleRange(float, float, float);
 extern int gSavedTintDrawState[4];
 extern unsigned char gSavedScaleOnFlag;
-extern float lbl_805649FC;
+extern float sUnity;
 extern float lbl_80564AAC;
 void destroyEffect(int);
 void fn_80128668(void *);
@@ -437,7 +437,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     }
 
     if ((float)fabs(delta) <= *(float *)s_floatEpsilon) return;
-    if (!(randFloatBetween(sFloatZero, lbl_805649FC) < arg0->amount)) return;
+    if (!(randFloatBetween(sFloatZero, sUnity) < arg0->amount)) return;
 
     angle = randFloatBetween(lbl_80564A48, lbl_80564A4C);
     forward = *(Vec *)arg1;
@@ -463,7 +463,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
     if (*(float *)((char *)arg1 + 0x4C) >= lbl_80564A50 - *(float *)s_floatEpsilon) {
         calldir = dir;
         callpos = pos;
-        emitEffectEntryJittered(*(int *)gUiStunParts, &callpos, &calldir, lbl_805649FC);
+        emitEffectEntryJittered(*(int *)gUiStunParts, &callpos, &calldir, sUnity);
     }
 }
 #pragma pop
@@ -472,7 +472,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
 #pragma processor 750
 void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
     /* Fade ramp for one per-object effect entry: while the entry's trigger flag
-       (+0xEC) is set, ramp its fade amount (+0xF0) up toward 1.0 (lbl_805649FC)
+       (+0xEC) is set, ramp its fade amount (+0xF0) up toward 1.0 (sUnity)
        at 2.0/sec (lbl_80564A04) and clear the flag; otherwise ramp it down toward
        0.0 (sFloatZero) while the truck's state byte (+0x118) is clear, or snap it
        to 0.0 when that byte is set or the truck's flags (+0x68) have bit 3. */
@@ -489,7 +489,7 @@ void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
         unsigned char m_state;         /* +0x118: set forces the fade to 0 */
     };
     extern void getPlayerConfigLong(int);
-    extern float sFloatZero, lbl_805649FC, lbl_80564A04;  /* 0.0, 1.0, 2.0 */
+    extern float sFloatZero, sUnity, lbl_80564A04;  /* 0.0, 1.0, 2.0 */
     struct EffectEntry *entry = (struct EffectEntry *)effectEntry;
     struct TruckState *truckState = (struct TruckState *)truck;
     volatile unsigned char *triggerFlag = &entry->m_triggerFlag;
@@ -500,7 +500,7 @@ void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
         step = *(volatile float *)&lbl_80564A04;
         current = *fadeAmount;
         delta = step * frameTime;
-        limit = *(volatile float *)&lbl_805649FC;
+        limit = *(volatile float *)&sUnity;
         *triggerFlag = 0;
         current += delta;
         entry->m_fadeAmount = current < limit ? current : limit;
@@ -584,7 +584,7 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
 /* Reserved per-object draw step in the stunt-car effect pass: drawCarEffects calls it between the air-stream trail (fn_802AAD5C) and the entry-puff quads (fn_802AAF04) for every object, but it draws nothing in this build. */ void reservedCarEffectDrawStep(int drawList, int entry, int object) {}
 
 extern int lbl_8055CC64;
-extern float sFloatZero, sEffectHalf, lbl_805649F8, lbl_805649FC;
+extern float sFloatZero, sEffectHalf, lbl_805649F8, sUnity;
 extern float lbl_80564A20, sWavePhaseStep, lbl_80564A4C, lbl_80564A54;
 extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
 extern __declspec(section ".sdata2") const double lbl_80564A40;
@@ -604,7 +604,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
   extern float sFloatZero;
   extern float sEffectHalf;
   extern float lbl_805649F8;
-  extern float lbl_805649FC;
+  extern float sUnity;
   extern float lbl_80564A20;
   extern float sWavePhaseStep;
   extern float lbl_80564A4C;
@@ -694,7 +694,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
     sp88 = (double) (*((float *) (&frame.words[7])));
     temp_f30 = sFloatZero;
     sp90 = (double) (*((float *) (&frame.words[8])));
-    temp_f31 = lbl_805649FC;
+    temp_f31 = sUnity;
     sp98 = (double) sWavePhaseStep;
     temp_f19 = lbl_805649F8;
     temp_f16 = lbl_80564A20;
@@ -760,7 +760,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         color = ((((int) var_f0) << 0x18) | 0xFF0000) | 0xFFFF;
         if (var_r26 != 0)
         {
-          var_f4 = lbl_805649FC;
+          var_f4 = sUnity;
         }
         else
         {
@@ -809,21 +809,21 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         five = 5;
         frame.s1.field_04 = 0x12C;
         frame.s1.field_08 = sWaveScaleMax;
-        frame.s1.field_0C = lbl_805649FC;
+        frame.s1.field_0C = sUnity;
         frame.s1.field_00 = two;
         frame.s1.field_48 = sEffectHalf;
         frame.s1.field_44 = five;
         frame.v[2].x = sFloatZero;
-        frame.v[2].y = lbl_805649FC;
+        frame.v[2].y = sUnity;
         frame.v[2].z = sFloatZero;
         frame.s1.vA.x = sFloatZero;
-        frame.s1.vA.y = lbl_805649FC;
+        frame.s1.vA.y = sUnity;
         frame.s1.vA.z = sFloatZero;
         frame.v[3].x = lbl_80564A6C;
-        frame.v[3].y = lbl_805649FC;
+        frame.v[3].y = sUnity;
         frame.v[3].z = lbl_80564A6C;
         frame.s1.vB.x = lbl_80564A6C;
-        frame.s1.vB.y = lbl_805649FC;
+        frame.s1.vB.y = sUnity;
         frame.s1.vB.z = lbl_80564A6C;
         frame.s1.vC.x = sFloatZero;
         frame.s1.vC.y = lbl_80564A70;
@@ -832,9 +832,9 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         frame.s1.field_60 = lbl_80564A78;
         frame.s1.field_68 = lbl_80564A78;
         frame.s1.field_70 = lbl_80564A78;
-        frame.s1.field_64 = lbl_805649FC;
-        frame.s1.field_6C = lbl_805649FC;
-        frame.s1.field_74 = lbl_805649FC;
+        frame.s1.field_64 = sUnity;
+        frame.s1.field_6C = sUnity;
+        frame.s1.field_74 = sUnity;
         frame.s1.field_58 = sFloatZero;
         frame.s1.field_5C = lbl_80564A7C;
         tempB = frame.s1.field_08 * frame.s1.field_08;
@@ -849,7 +849,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         clearEffectArgs(&frame.s2);
         frame.s2.field_04 = 0x60;
         frame.s2.field_08 = sEffectHalf;
-        frame.s2.field_0C = lbl_805649FC;
+        frame.s2.field_0C = sUnity;
         frame.s2.field_00 = two;
         frame.s2.field_48 = sEffectHalf;
         frame.s2.field_44 = five;
@@ -859,12 +859,12 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         frame.s2.vA.x = sFloatZero;
         frame.s2.vA.y = sFloatZero;
         frame.s2.vA.z = sFloatZero;
-        frame.v[1].x = lbl_805649FC;
-        frame.v[1].y = lbl_805649FC;
-        frame.v[1].z = lbl_805649FC;
-        frame.s2.vB.x = lbl_805649FC;
-        frame.s2.vB.y = lbl_805649FC;
-        frame.s2.vB.z = lbl_805649FC;
+        frame.v[1].x = sUnity;
+        frame.v[1].y = sUnity;
+        frame.v[1].z = sUnity;
+        frame.s2.vB.x = sUnity;
+        frame.s2.vB.y = sUnity;
+        frame.s2.vB.z = sUnity;
         frame.s2.vC.x = sFloatZero;
         frame.s2.vC.y = lbl_80564A00;
         frame.s2.vC.z = sFloatZero;
@@ -880,7 +880,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         frame.s2.field_50 = sWaveScaleMin;
         frame.s2.field_54 = lbl_80564A90;
         frame.s2.field_78 = lbl_80564A94;
-        frame.s2.field_7C = lbl_805649FC;
+        frame.s2.field_7C = sUnity;
         stunPartEntries[1] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s2, &lbl_8055CC80, lbl_80349E08);
     }
     gUiStunParts = stunPartEntries;
@@ -1025,7 +1025,7 @@ check:
 void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
     extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
-    extern float sFloatZero, sEffectHalf, lbl_805649FC;
+    extern float sFloatZero, sEffectHalf, sUnity;
     extern float lbl_80564A00, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
@@ -1070,7 +1070,7 @@ void fn_802AB770(int arg0) {
         *(float *)(state + 0xE4) += sWavePhaseStep * delta;
     wave = sFloatZero;
     if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon))
-        wave = lbl_80564A9C * (float)(int)randFloatBetween(wave, lbl_805649FC);
+        wave = lbl_80564A9C * (float)(int)randFloatBetween(wave, sUnity);
     angleBelowLimit = angle < lbl_80564A00;
     active = 1;
     if (angleBelowLimit != 0) {
@@ -1085,7 +1085,7 @@ void fn_802AB770(int arg0) {
     gSavedScaleOnFlag = setViewRangeEnabled(1);
     gSavedTintDrawState[0] = setModelColor(obj);
     getViewScaleRange(&gSavedTintDrawState[1], &gSavedTintDrawState[2], &gSavedTintDrawState[3]);
-    setViewScaleRange(result, lbl_80564AAC + result, lbl_805649FC);
+    setViewScaleRange(result, lbl_80564AAC + result, sUnity);
 }
 #pragma opt_lifetimes reset
 // Restore the draw state saved by fn_802AB770: model colour,
@@ -1110,7 +1110,7 @@ extern void clearEffectArgs(void *);
 extern void commitPrimaryEmitter(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
-extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, sUnity, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
@@ -1136,7 +1136,7 @@ extern float lbl_8055CC80;
     extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
-    extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+    extern float sFloatZero, sEffectHalf, sUnity, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
     extern void *gUiStunParts;
     initEffectsSystem();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
@@ -1146,21 +1146,21 @@ extern float lbl_8055CC80;
         five = 5;
         defs.sparkDef.field_04 = 0x12C;
         defs.sparkDef.field_08 = sWaveScaleMax;
-        defs.sparkDef.field_0C = lbl_805649FC;
+        defs.sparkDef.field_0C = sUnity;
         defs.sparkDef.field_00 = two;
         defs.sparkDef.field_48 = sEffectHalf;
         defs.sparkDef.field_44 = five;
         defs.v[2].x = sFloatZero;
-        defs.v[2].y = lbl_805649FC;
+        defs.v[2].y = sUnity;
         defs.v[2].z = sFloatZero;
         defs.sparkDef.vA.x = sFloatZero;
-        defs.sparkDef.vA.y = lbl_805649FC;
+        defs.sparkDef.vA.y = sUnity;
         defs.sparkDef.vA.z = sFloatZero;
         defs.v[3].x = lbl_80564A6C;
-        defs.v[3].y = lbl_805649FC;
+        defs.v[3].y = sUnity;
         defs.v[3].z = lbl_80564A6C;
         defs.sparkDef.vB.x = lbl_80564A6C;
-        defs.sparkDef.vB.y = lbl_805649FC;
+        defs.sparkDef.vB.y = sUnity;
         defs.sparkDef.vB.z = lbl_80564A6C;
         defs.sparkDef.vC.x = sFloatZero;
         defs.sparkDef.vC.y = lbl_80564A70;
@@ -1169,9 +1169,9 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_60 = lbl_80564A78;
         defs.sparkDef.field_68 = lbl_80564A78;
         defs.sparkDef.field_70 = lbl_80564A78;
-        defs.sparkDef.field_64 = lbl_805649FC;
-        defs.sparkDef.field_6C = lbl_805649FC;
-        defs.sparkDef.field_74 = lbl_805649FC;
+        defs.sparkDef.field_64 = sUnity;
+        defs.sparkDef.field_6C = sUnity;
+        defs.sparkDef.field_74 = sUnity;
         defs.sparkDef.field_58 = sFloatZero;
         defs.sparkDef.field_5C = lbl_80564A7C;
         t31 = sWaveScaleMax * sWaveScaleMax;
@@ -1188,7 +1188,7 @@ extern float lbl_8055CC80;
         clearEffectArgs(&defs.puffDef);
         defs.puffDef.field_04 = 0x60;
         defs.puffDef.field_08 = sEffectHalf;
-        defs.puffDef.field_0C = lbl_805649FC;
+        defs.puffDef.field_0C = sUnity;
         defs.puffDef.field_00 = two;
         defs.puffDef.field_48 = sEffectHalf;
         defs.puffDef.field_44 = five;
@@ -1198,12 +1198,12 @@ extern float lbl_8055CC80;
         defs.puffDef.vA.x = sFloatZero;
         defs.puffDef.vA.y = sFloatZero;
         defs.puffDef.vA.z = sFloatZero;
-        defs.v[1].x = lbl_805649FC;
-        defs.v[1].y = lbl_805649FC;
-        defs.v[1].z = lbl_805649FC;
-        defs.puffDef.vB.x = lbl_805649FC;
-        defs.puffDef.vB.y = lbl_805649FC;
-        defs.puffDef.vB.z = lbl_805649FC;
+        defs.v[1].x = sUnity;
+        defs.v[1].y = sUnity;
+        defs.v[1].z = sUnity;
+        defs.puffDef.vB.x = sUnity;
+        defs.puffDef.vB.y = sUnity;
+        defs.puffDef.vB.z = sUnity;
         defs.puffDef.vC.x = sFloatZero;
         defs.puffDef.vC.y = lbl_80564A00;
         defs.puffDef.vC.z = sFloatZero;
@@ -1219,7 +1219,7 @@ extern float lbl_8055CC80;
         defs.puffDef.field_50 = sWaveScaleMin;
         defs.puffDef.field_54 = lbl_80564A90;
         defs.puffDef.field_78 = lbl_80564A94;
-        defs.puffDef.field_7C = lbl_805649FC;
+        defs.puffDef.field_7C = sUnity;
         parts->entryPuff = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.puffDef, &lbl_8055CC80, lbl_80349E08);
     }
     gUiStunParts = parts;
@@ -1246,7 +1246,7 @@ void shutdownUiStunPartEffect(void) {
 void emitStunParticleInBox(const void *object, const void *direction, float halfWidth, float halfDepth, float halfHeight) {
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
-    extern float lbl_80564A04, lbl_80564A48, lbl_80564A4C, sFloatZero, lbl_805649FC;
+    extern float lbl_80564A04, lbl_80564A48, lbl_80564A4C, sFloatZero, sUnity;
     extern void *gUiStunParts;
     extern double cos(double), sin(double);
     Vec pos, emitPos, dirVec, sideAxis, forwardAxis;
@@ -1271,7 +1271,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
     pos.z += ((float *)((char *)object + 0xC))[2] * scale;
     dirVec = *(Vec *)direction;
     emitPos = pos;
-    emitEffectEntryJittered(*(int *)gUiStunParts, &emitPos, &dirVec, lbl_805649FC);
+    emitEffectEntryJittered(*(int *)gUiStunParts, &emitPos, &dirVec, sUnity);
 }
 
 /* Draw the primary particle-emitter list (mode 0) via the particle draw routine. */
@@ -1319,7 +1319,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     wave = sFloatZero;
     withinTolerance = magnitude <= *(float *)(void *)&s_floatEpsilon;
     if (withinTolerance == 0)
-        wave = lbl_80564A9C * (float)(int)randFloatBetween(sFloatZero, lbl_805649FC);
+        wave = lbl_80564A9C * (float)(int)randFloatBetween(sFloatZero, sUnity);
 
     angleBelowLimit = angle < lbl_80564A00;
     active = 1;
@@ -1350,7 +1350,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 #define Scale_Get getViewScaleRange         /* reads back (start, end, rate) */
 #define Scale_Set setViewScaleRange         /* sets (start, end, rate) */
 #define TINT_SCALE_RANGE lbl_80564AAC /* 1000.0f: how far above scale it ramps */
-#define TINT_SCALE_RATE lbl_805649FC  /* 1.0f */
+#define TINT_SCALE_RATE sUnity  /* 1.0f */
 
     savedScaleOn = Scale_SetOn(1);
     savedDrawState[0] = Color_Set(tint);
