@@ -29,7 +29,7 @@ static GXRenderModeObj GXEurgb60Hz480Prog = { /* unused: absent from the origina
     22, 640, 480, 480, 40, 0, 640, 480, 0, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 0, 0, 21, 22, 21, 0, 0 }
 };
 
-GXRenderModeObj GXEurgb60Hz480ProgSoft = {
+static GXRenderModeObj GXEurgb60Hz480ProgSoft = { /* unused: absent from the original image */
     22, 640, 480, 480, 40, 0, 640, 480, 0, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 8, 8, 10, 12, 10, 8, 8 }
 };
 
