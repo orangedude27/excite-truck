@@ -450,7 +450,7 @@ void GXSetDispCopyGamma(GXGamma gamma)
     __GXData->bpSentNot = GX_FALSE;
 }
 
-void GXCopyTex(void* dest, GXBool clear)
+/* Copy the texture-copy source to the given external framebuffer (dest is masked to a physical address; clear sets the EFB to black afterwards), emitting the texture-copy raster registers in one batch. */ void GXCopyTex(void* dest, GXBool clear)
 {
     u32 reg;
     u32 tempPeCtrl;
