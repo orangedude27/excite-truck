@@ -176,6 +176,7 @@ void __OSHotReset(void) {
     LockUp();
 }
 
+/* Raw reset-button latch straight from the PI interrupt status (does not clear it). */
 BOOL __OSGetResetButtonStateRaw(void) {
     return (!(PI_HW_REGS[PI_INTSR] & PI_INTSR_RSWST)) ? TRUE : FALSE;
 }
