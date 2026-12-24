@@ -1334,6 +1334,7 @@ static inline BOOL StartSyncDeviceBusy(void) {
 }
 
 s32 WUDSetDisableChannel(s8 afhChannel);
+#pragma use_lmw_stmw reset
 
 extern u32 wudDownloadHeader;
 extern u32 wudDownloadOffset;
