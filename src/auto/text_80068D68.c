@@ -504,7 +504,7 @@ extern s32 HID_HostSetSecurityLevel(void *, u8);
 extern char btaHhSdpCmplStatusStr[];
 extern char btaHhSdpCmplHostOpenDevFailedStr[];
 extern u8 lbl_80559058;
-extern char lbl_80319278[];
+extern char portStartCnfResultStr[];
 extern char lbl_80319290[];
 extern void RFCOMM_ParNegReq(void *, s32, s32);
 extern void rfc_release_multiplexer_channel(void *);
@@ -21904,7 +21904,7 @@ void PORT_StartCnf(void *mux_id, u16 status) {
     u8 no_ports_up = 1;
 
     if (lbl_803C4828[0x414] >= 4)
-        bteLogMsg1(0x90003, lbl_80319278, status);
+        bteLogMsg1(0x90003, portStartCnfResultStr, status);
 
     p_port = lbl_803C4828 + 0x68;
     for (i = 0; i < 5; i++, p_port += 0xA4) {
