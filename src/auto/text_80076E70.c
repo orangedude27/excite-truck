@@ -1289,10 +1289,6 @@ extern void SCFlushAsync(void *);
 #pragma use_lmw_stmw off
 
 
-void wudSaveBtInfo(void);
-
-void wudSaveBtInfo(void);
-
 typedef struct {
     u8 pad0[0xCC8];
     u32 words[16];
