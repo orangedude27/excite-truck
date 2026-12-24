@@ -565,8 +565,7 @@ extern void mat33Mul(void *, void *, void *);
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
 #pragma scheduling on
-void fn_8022FF10(void *arg0, void *arg1) {
-    const Vec3_8022FF10 *angles = (const Vec3_8022FF10 *)arg1;
+void fn_8022FF10(void *arg0, const Vec3_8022FF10 *angles) {
     f32 stepMatrix[9];
     f32 yaw = angles->y;
     f32 pitch = angles->x;
