@@ -4923,8 +4923,7 @@ extern void fn_80128668(void);
 
 /* Returns the address of the nw4r sound library's shared dummy value (s_sndDummy). */
 extern "C" int *getSndDummyAddress(void) {
-    extern int s_sndDummy;
-    return &s_sndDummy;
+    return &sndDummyValue;
 }
 extern const char sndAxVoiceStrings[];
 extern const char invalidFormatMsg[];
