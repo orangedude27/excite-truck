@@ -536,9 +536,7 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
             return (int)(x < 0.0f ? x - 0.5f : 0.5f + x);
         }
         static inline unsigned int packColor(int a, int r, int g, int b) {
-  unsigned int temp;
-            temp = (((unsigned int)(a & 0xFF)) << 24) | (((unsigned int)(r & 0xFF)) << 16) | (((unsigned int)(g & 0xFF)) << 8) | ((unsigned int)(b & 0xFF));
-            return temp;
+            return ((((unsigned int)(g & 0xFF)) << 8) | ((unsigned int)(b & 0xFF))) | ((((unsigned int)(a & 0xFF)) << 24) | (((unsigned int)(r & 0xFF)) << 16));
         }
     };
     float *arg;
@@ -558,14 +556,15 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
             unsigned char r, g, b;
             unsigned int color;
             float px = arg[0];
-            float py = arg[1];
             float pz = arg[2];
+            float py = arg[1];
             sp8 = px;
             spC = py;
             sp10 = pz;
             if (i > 1) {
                 n = (0x10 - (i + 1)) / 2;
             }
+    unsigned int lo, hi;
             r = lbl_8055CC70;
             g = lbl_8055CC78;
             b = lbl_8055CC74;
@@ -1039,8 +1038,8 @@ void fn_802AB770(int arg0) {
     extern int setModelColor(int);
     extern void getViewScaleRange(int *, int *, int *);
     extern void setViewScaleRange(float, float, float);
-    register char *state;
-    register int obj;
+    char *state;
+    int obj;
     unsigned char green;
     unsigned char red;
     unsigned char blue;
@@ -1052,16 +1051,18 @@ void fn_802AB770(int arg0) {
     int angleBelowLimit;
     int angleWithinLimit;
     int active;
-    state = (char *)(gCarEffectEntries + arg0 * 0x108);
-    obj = GetCarSnapshot(arg0);
-    delta = readFrameTime();
-    if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon)) {
-        red = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0x8C, 0xFF);
-        green = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xFA, 0xFF);
-        blue = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xF0, 0xFF);
-        *(int *)(state + 0xE8) = (int)(0xFF000000u | ((unsigned int)blue << 16) | ((unsigned int)green << 8) | (unsigned int)red);
+    state = (char *)(arg0 * 0x108 + gCarEffectEntries);
+    {
+        int snap = GetCarSnapshot(arg0);
+        delta = readFrameTime();
+        if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon)) {
+            red = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0x8C, 0xFF);
+            green = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xFA, 0xFF);
+            blue = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xF0, 0xFF);
+            *(int *)(state + 0xE8) = (int)(0xFF000000u | ((unsigned int)blue << 16) | ((unsigned int)green << 8) | (unsigned int)red);
+        }
+        angle = *(float *)((char *)snap + 0x4C);
     }
-    angle = *(float *)((char *)obj + 0x4C);
     if (lbl_8055F92C != 0) angle = lbl_80564A98;
     if (*(float *)(state + 0xE4) > sEffectHalf)
         *(float *)(state + 0xE4) = randFloatBetween(lbl_80564A8C, lbl_80564A68);
@@ -1278,7 +1279,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
 
 #pragma push
 #pragma scheduling on
-void fn_802ABE58(volatile float *arg0, volatile float *arg1, int *arg2, float delta) {
+void fn_802ABE58(volatile float *arg0, float *arg1, int *arg2, float delta) {
     unsigned char green;
     unsigned char red;
     unsigned char blue;
