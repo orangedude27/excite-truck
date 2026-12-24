@@ -99,7 +99,7 @@ extern const char lbl_80322070[];
 extern const char sndAxManagerCppName[];
 extern const char zeroBufferNotCreatedMsg[];
 extern const char sndBasicSoundCppName[];
-extern const char lbl_80322830[];
+extern const char assertVolumePositiveMsg[];
 extern const char lbl_80322858[];
 extern const char lbl_80322708[];
 extern const char lbl_80322734[];
@@ -4882,7 +4882,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail10BasicSoundFi(void *this
 extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf(void *sound, float volume) {
     /* Sets the initial volume at +0x8C, asserting that volume is non-negative. */
     if (!(volume >= 0.0f)) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x216, lbl_80322830);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x216, assertVolumePositiveMsg);
     }
     *(float *)((char *)sound + 0x8C) = volume;
 }
@@ -4900,7 +4900,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail10BasicSoundFfi(void *this_, floa
     float currentVolume;
 
     if (!(volume >= 0.0f)) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x225, lbl_80322830);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x225, assertVolumePositiveMsg);
     }
     SoundFields *sound = (SoundFields *)this_;
     s32 fadeDuration = sound->fadeDuration;
