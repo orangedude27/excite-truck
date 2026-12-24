@@ -16,8 +16,9 @@ extern void *fn_8013184C(void);
 extern void Abend_Log(const char *, ...);
 extern const char sLineInfoValFile[];
 extern const char sLineInfoUsingTableMsg[];
+/* The value-file source lookupLineInfo reads table names from (has/open). */
 #pragma cplusplus on
-class CacheSrc {
+class LineInfoValueFile {
 public:
     virtual void *open(const char *);
     virtual void v1();
