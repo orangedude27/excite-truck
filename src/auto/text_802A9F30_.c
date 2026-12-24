@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "math.h"
 extern char s_floatEpsilon[];
-extern float sEffectHalf, lbl_80564A00, lbl_80564A34, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, lbl_80564A00, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
 extern const double lbl_80564A40;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
@@ -221,7 +221,7 @@ extern float lbl_80564A24;
 extern float lbl_80564A28;
 extern float lbl_80564A2C;
 extern float lbl_80564A30;
-extern float lbl_80564A34;
+extern float sWavePhaseStep;
 extern float lbl_80564A38;
 extern float lbl_8055CC68;
 static inline void transform_802AA25C(float *m, float *src, float *dst) {
@@ -388,7 +388,7 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
                     dst[5] = dst[-1] + c.z / 8.0f;
                     if (absDelta > *(float *)s_floatEpsilon) {
                         if (randFloatBetween(0.0f, 1.0f) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && randFloatBetween(0.0f, 1.0f) > t28) {
-                            float f18 = randFloatBetween(lbl_80564A34, lbl_80564A38);
+                            float f18 = randFloatBetween(sWavePhaseStep, lbl_80564A38);
                             mid.x = dst[0] + f18 * (dst[3] - dst[0]);
                             mid.y = dst[1] + f18 * (dst[4] - dst[1]);
                             mid.z = dst[2] + f18 * (dst[5] - dst[2]);
@@ -585,7 +585,7 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
 
 extern int lbl_8055CC64;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, lbl_805649FC;
-extern float lbl_80564A20, lbl_80564A34, lbl_80564A4C, lbl_80564A54;
+extern float lbl_80564A20, sWavePhaseStep, lbl_80564A4C, lbl_80564A54;
 extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
 extern __declspec(section ".sdata2") const double lbl_80564A40;
 #pragma push
@@ -606,7 +606,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
   extern float lbl_805649F8;
   extern float lbl_805649FC;
   extern float lbl_80564A20;
-  extern float lbl_80564A34;
+  extern float sWavePhaseStep;
   extern float lbl_80564A4C;
   extern float lbl_80564A54;
   extern float lbl_80564A58;
@@ -695,7 +695,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
     temp_f30 = sFloatZero;
     sp90 = (double) (*((float *) (&frame.words[8])));
     temp_f31 = lbl_805649FC;
-    sp98 = (double) lbl_80564A34;
+    sp98 = (double) sWavePhaseStep;
     temp_f19 = lbl_805649F8;
     temp_f16 = lbl_80564A20;
     temp_f17 = lbl_80564A60;
@@ -1026,7 +1026,7 @@ void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
     extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, lbl_805649FC;
-    extern float lbl_80564A00, lbl_80564A34, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C;
+    extern float lbl_80564A00, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
     extern int gSavedTintDrawState[4];
@@ -1067,7 +1067,7 @@ void fn_802AB770(int arg0) {
     if (*(float *)(state + 0xE4) > sEffectHalf)
         *(float *)(state + 0xE4) = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
     else
-        *(float *)(state + 0xE4) += lbl_80564A34 * delta;
+        *(float *)(state + 0xE4) += sWavePhaseStep * delta;
     wave = sFloatZero;
     if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon))
         wave = lbl_80564A9C * (float)(int)randFloatBetween(wave, lbl_805649FC);
@@ -1075,7 +1075,7 @@ void fn_802AB770(int arg0) {
     active = 1;
     if (angleBelowLimit != 0) {
         angleValue = (float)fmodThunk(angle, lbl_80564AA0);
-        angleWithinLimit = angleValue > lbl_80564A34;
+        angleWithinLimit = angleValue > sWavePhaseStep;
         if (angleWithinLimit == 0)
             active = 0;
     }
@@ -1313,7 +1313,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     if (current > sEffectHalf)
         *arg0 = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
     else
-        *arg0 = current + lbl_80564A34 * delta;
+        *arg0 = current + sWavePhaseStep * delta;
 
     magnitude = (float)fabs(delta);
     wave = sFloatZero;
@@ -1325,7 +1325,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     active = 1;
     if (angleBelowLimit != 0) {
         angleValue = (float)fmodThunk(angle, lbl_80564AA0);
-        angleWithinLimit = angleValue > lbl_80564A34;
+        angleWithinLimit = angleValue > sWavePhaseStep;
         if (angleWithinLimit == 0)
             active = 0;
     }
@@ -1376,7 +1376,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
-extern float sEffectHalf, lbl_80564A34, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 unsigned char randomIntInRange(int, int, int);
