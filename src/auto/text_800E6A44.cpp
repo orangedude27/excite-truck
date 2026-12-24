@@ -97,7 +97,7 @@ public:
 extern const char lbl_80322094[];
 extern const char lbl_80322070[];
 extern const char lbl_80321F80[];
-extern const char lbl_80321FAC[];
+extern const char zeroBufferNotCreatedMsg[];
 extern const char lbl_80322790[];
 extern const char lbl_80322830[];
 extern const char lbl_80322858[];
@@ -1124,7 +1124,7 @@ extern "C" void *GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(void *se
         void *zeroBuffer; /* +0x04 zero buffer, held as a DSP-mirror-relative address */
     };
 #define sndAxManagerCpp lbl_80321F80     /* "snd_AxManager.cpp" */
-#define zeroBufferNotCreated lbl_80321FAC /* "Zero buffer is not created." */
+#define zeroBufferNotCreated zeroBufferNotCreatedMsg /* "Zero buffer is not created." */
     AxManager *manager = (AxManager *)self;
     if (manager->zeroBuffer == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sndAxManagerCpp, 0x172, zeroBufferNotCreated);

@@ -22,7 +22,7 @@ extern "C" void fn_80128668(void*);
 extern u8 lbl_80320C14[];
 extern u8 lbl_80320CC8[];
 extern u8 zzPlaceholderAxMgrCppFile[];
-extern u8 lbl_80321FAC[];
+extern u8 zeroBufferNotCreatedMsg[];
 extern u8 lbl_80320E38[];      // nw4r math SinCosTbl (4 f32/entry)
 extern u8 lbl_80320E38_alias[];
 #pragma pop
@@ -152,7 +152,7 @@ extern "C" void* GetZeroBufferAddress__Q46nw4hbm3snd6detail9AxManagerFv(
 
     if (((void**)this_)[0x04 / 4] == NULL) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80321F80, 0x172,
-                                     (const char*)lbl_80321FAC);
+                                     (const char*)zeroBufferNotCreatedMsg);
     }
 
     p = ((void**)this_)[0x04 / 4];
