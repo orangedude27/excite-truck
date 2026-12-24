@@ -223,7 +223,7 @@ void GXLoadPosMtxImm(const Mtx mtx, u32 id) {
     WGPIPE.f = f;
 }
 
-void GXSetViewportJitter(f32 ox, f32 oy, f32 sx, f32 sy, f32 near, f32 far,
+/* GX SDK: like GXSetViewport but nudges the vertical origin by half a pixel on even fields so interlaced output does not flicker. */ void GXSetViewportJitter(f32 ox, f32 oy, f32 sx, f32 sy, f32 near, f32 far,
                          u32 nextField) {
     if (nextField == GX_FIELD_EVEN) {
         oy -= 0.5f;
