@@ -1379,16 +1379,6 @@ extern void BTA_HhAddDev(const u8 *, u16, u8, u8, const void *);
 extern void BTA_HhRemoveDev(u8);
 extern u8 wudDeleteSecDevice(u8 *);
 
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
-extern char lbl_8031377C[];
-
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw reset
-
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw reset
-extern char lbl_80319994[];
 extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; 
 
