@@ -45,7 +45,7 @@ s32 HomeMenu_isWidescreen(void) {
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-/* Load the archive file "homeButton2/&lt;name&gt;" into a fresh 0x20-tagged heap block and return it, panicking when it cannot be opened or read. */ s32 loadHomeBtn2File(s32 name) {
+/* Load the archive file "homeButton2/name" into a fresh 0x20-tagged heap block and return it, panicking when it cannot be opened or read. */ s32 loadHomeBtn2File(s32 name) {
     char pathBuf[0x40];
     s32 fileId;
     s32 fileSize;
