@@ -825,7 +825,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
 #pragma pop
 
 #pragma scheduling on
-/* Returns the EmissionManager's engine gain: the product of three time-based fades, each interpolating from a start to an end factor over a frame count. */
+/* AxManager::GetOutputVolume: the product of the home-button-menu, aux and master volume fades, each interpolating from a start to an end factor over a frame count. */
 extern "C" f32 GetOutputVolume__Q46nw4hbm3snd6detail9AxManagerCFv(const void *emitter) {
     int b = *(int *)((const char *)emitter + 0x6C4C);
     int a = *(int *)((const char *)emitter + 0x6C50);
