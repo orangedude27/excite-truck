@@ -169,9 +169,6 @@ extern double __fabs(double);
 #pragma scheduling invalid_target
 #pragma push
 #pragma processor 750
-/* Steps the rain/thunder sound state each frame: picks a new rain spell or thunderclap
- * time, eases the volume toward its target, and asks the thunder sound to play at the
- * scheduled instant. The force flag makes the change happen immediately. */
 /* Steps the rain/thunder sound state each frame, easing rain volume and triggering thunder at its scheduled time. */ void stepWeatherSounds(void) {
     float currentTime = sCurrentGameTime;
     char *sound = gWeatherSound;
