@@ -33,8 +33,6 @@ int findSceneTypeIndex(const char *);
     }
 }
 
-/* Return the 0xC-byte type descriptor {name, display name, property key}
- * for the given scene/type index. */
 /* Return the 0xC-byte type descriptor {name, display name, property key} for a scene/type index. */ void *getSceneTypeEntry(int typeIndex) {
     return sTypeEntries + typeIndex * TYPE_ENTRY_SIZE;
 }
