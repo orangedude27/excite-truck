@@ -255,6 +255,10 @@ extern "C" void __as__11_GXColorS10FRC11_GXColorS10(GXColorS10 *dst, const GXCol
     dst->a = src->a;
 }
 
+extern "C" void tevSwapModeAssign(u8 *arg0, u8 *arg1) {
+    *arg0 = *arg1;
+}
+
 /* Compiler-generated TexSRT::operator= (copy translate, rotate and scale). */
 extern "C" nw4hbm::lyt::TexSRT& __as__Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT(
         nw4hbm::lyt::TexSRT* pDst, const nw4hbm::lyt::TexSRT& src) {
