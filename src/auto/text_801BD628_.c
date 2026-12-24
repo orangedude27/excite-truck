@@ -113,7 +113,7 @@ extern float lbl_80562838, lbl_8056283C, lbl_8056284C, lbl_80562850, lbl_8056285
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-void fn_801BD808(void) {
+void initVehicleSlot(void) {
     int idx = vehicleSlotIndex;
     float *o30;
     float *o29;

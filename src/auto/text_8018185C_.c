@@ -276,20 +276,21 @@ void fn_8018185C(void *arg0, const float *arg1)
 #pragma scheduling on
 
 void fn_801819A0(void *dst, float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
-    float b, a, d, c;
     float values[6];
-    float temp;
-    float temp2;
+    float a, b, c, d;
+    float t0, t1, t2, t3;
     a = arg1[0x54 / 4];
     b = arg1[0x50 / 4];
     c = arg1[0x5C / 4];
     d = arg1[0x58 / 4];
+    t0 = a * scale;
+    t1 = b * scale;
+    t2 = t0 / lbl_80561CC4;
+    t3 = t1 / lbl_80561CC8;
     values[4] = arg1[0x68 / 4];
     values[5] = arg1[0x60 / 4];
-    temp = (a * scale) / lbl_80561CC4;
-    values[0] = temp;
-    temp2 = (b * scale) / lbl_80561CC8;
-    values[2] = temp2;
+    values[0] = t2;
+    values[2] = t3;
     values[1] = c * farg2;
     values[3] = d * farg1;
     fn_8018185C(dst, values);
@@ -305,16 +306,21 @@ float getDirtyScaledTruckValue(void *truck) {
 }
 
 float fn_80181A48(void *arg0) {
-    volatile float *p = gCarTable;
+    float *p = gCarTable;
     float f;
     if (*((unsigned char *)arg0 + 0x259D)) {
         p += 18;
+        goto read7;
     } else if (gLfoModeFlag) {
+        float temp;
         p += 26;
+        temp = p[13];
+        f = temp;
     } else {
         p += 8;
+read7:
+        f = p[7];
     }
-    f = p[7];
     return *((float *)((unsigned char *)arg0 + 0x2D0)) + f;
 }
 /* Return a truck tuning value from the alternate parameter table when the LFO mode flag is set, otherwise from the normal table. */
@@ -558,7 +564,7 @@ extern void packCarColorState();
 extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
 extern void constructPhob(void);
-extern void fn_801BD808(void *);
+extern void initVehicleSlot(void *);
 extern char sCarBaseVTable[];
 extern int gCarCount;
 /* Construct/init an object: initialize base state, install vtable, initialize per-instance data, and register it in the global instance list. */
@@ -567,7 +573,7 @@ extern int gCarCount;
     constructPhob();
     *(int **)objectBytes = (int *)sCarBaseVTable;
     *(short *)(objectBytes + 0x2B4) = -1;
-    fn_801BD808(sCarBaseVTable);
+    initVehicleSlot(sCarBaseVTable);
     ((void **)gCarTable)[gCarCount++] = object;
     return object;
 }
@@ -2610,9 +2616,9 @@ void fn_8018A654(void *arg0, void *arg1) {
     void *result;
     int count;
 
-    signed char c = *((signed char *)arg1 + 0xec);
-    if (c != 0) {
-        result = loadCarMesh((char *)arg1 + 0xec);
+    char *name = (char *)arg1 + 0xec;
+    if (*name != 0) {
+        result = loadCarMesh(name);
         *(void **)((char *)arg0 + 0x26c0) = result;
         if (*(int *)((char *)result + 0x10) > 0) {
             *(int *)((char *)arg0 + 0x26c4) = createParticleSimFromParams();
@@ -3615,5 +3621,5 @@ extern void packCarColorState();
 extern void CarStateCopyOut(int, void *);
 extern void CarStateCopyIn(int, void *);
 extern void constructPhob(void);
-extern void fn_801BD808(void *);
+extern void initVehicleSlot(void *);
 extern int gCarCount;

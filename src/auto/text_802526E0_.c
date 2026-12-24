@@ -16,7 +16,7 @@ extern u8 gUiCameraTable[];
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8, lbl_805639E8;
 extern u8 lbl_8055F310;
 extern const char lbl_803447A8[];
-void fn_801BD808(void);
+void initVehicleSlot(void);
 void initVehicleParamsDefaults(void *);
 void fn_801BDA74(s32, void *);
 void initUiCameraSlot(s32);
@@ -171,7 +171,7 @@ void createUiCameraView(void) {
     u8 scratch[0x138];
     s32 slotIndex = gNextUiCameraSlot;
     gNextUiCameraSlot = slotIndex + 1;
-    fn_801BD808();
+    initVehicleSlot();
     initVehicleParamsDefaults(scratch);
     fn_801BDA74(slotIndex, scratch);
     memset(gUiCameraTable + slotIndex * 0x78, 0, 0x78);
@@ -217,14 +217,15 @@ void runVehicleSimStep(void)
   float p3[3];
   float c3[3];
   u8 *dst;
-  int j;
   int i;
+  int i_b;
+  int j;
   float phase;
 
   getVehicleRecordArrays(&a, &b, &c, &d, &count);
-  for (i = 0; i < count; i++)
+  for (i_b = 0; i_b < count; i_b++)
   {
-    fn_8025280C((void *) (a + (i * 0xb0)), *((float *) ((&lbl_8055F300) + 4)));
+    fn_8025280C((void *) (a + (i_b * 0xb0)), *((float *) ((&lbl_8055F300) + 4)));
   }
 
   carPostUpdate();
@@ -299,7 +300,7 @@ void runVehicleSimStep(void)
 #pragma pop
 
 extern s8 gUiCamerasDirty;
-extern void fn_801BD808(void);
+extern void initVehicleSlot(void);
 extern void initVehicleParamsDefaults(void *);
 extern void fn_801BDA74(s32, void *);
 extern void initUiCameraSlot(s32);
@@ -430,7 +431,7 @@ extern u8 gUiCameraTable[];
 extern f32 lbl_8055F30C, lbl_805639CC, lbl_805639E0, lbl_805639F8, lbl_805639E8;
 extern u8 lbl_8055F310;
 extern const char lbl_803447A8[];
-void fn_801BD808(void);
+void initVehicleSlot(void);
 void initVehicleParamsDefaults(void *);
 void fn_801BDA74(s32, void *);
 void initUiCameraSlot(s32);
