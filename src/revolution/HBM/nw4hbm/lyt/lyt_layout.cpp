@@ -51,13 +51,6 @@ template <class T, typename Param1, typename Param2> T* CreateObject(Param1 p1, 
 }
 } // unnamed namespace
 
-namespace nw4hbm {
-namespace lyt {
-
-MEMAllocator* Layout::mspAllocator;
-} // namespace lyt
-} // namespace nw4hbm
-
 namespace {
 
 void SetTagProcessorImpl(Pane* pPane, ut::TagProcessorBase<wchar_t>* pTagProcessor) {
