@@ -156,6 +156,8 @@ bool Layout::Build(const void* lytResBuf, ResourceAccessor* pResAcsr) {
                 resBlockSet.pMaterialList = static_cast<res::MaterialList*>(dataPtr);
                 break;
 
+            // Pane blocks: build the pane, keep the first one as the root, and attach the
+            // rest to the parent opened by the surrounding 'pas1'.
             case 'pan1':
             case 'bnd1':
             case 'pic1':
