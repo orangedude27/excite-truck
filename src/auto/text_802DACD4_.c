@@ -14,7 +14,7 @@ void *OSGetFontTexture(void *, int *, int *, int *, int *);
 int Abend_Log(const char *, ...);
 void *memset(void *, int, unsigned int);
 extern char lbl_8034C918[];
-__declspec(section ".sdata") extern char lbl_8055D130[];
+__declspec(section ".sdata") extern char sGlyphLookupChar[];
 __declspec(section ".sdata") extern char lbl_8055D138[];
 extern int gDebugFontTextBlock, lbl_8055FE7C, gDebugFontTexture;
 /* lbl_8034C918: the debug font's name string followed by its log messages. */
@@ -52,7 +52,7 @@ void initDebugFont(void) {
     *(volatile int *)&lbl_8055FE7C = 0;
     c = 0;
     d = 0;
-    OSGetFontTexture(lbl_8055D130, &lbl_8055FE7C, (int *)&c, (int *)&d, (int *)&b);
+    OSGetFontTexture(sGlyphLookupChar, &lbl_8055FE7C, (int *)&c, (int *)&d, (int *)&b);
     {
         unsigned char config[0x34];
         unsigned char cfg2[0x20];
