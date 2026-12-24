@@ -114,16 +114,38 @@ extern void getWindVector(f32 *);
 extern float getDisplayAspectScale(void);
 static inline void Mtx33MultVec_802A6470(const f32 *m, const f32 *src, f32 *dst) {
     if (src == dst) {
-        f32 x = src[2] * m[2] + (src[0] * m[0] + src[1] * m[1]);
-        f32 y = src[2] * m[5] + (src[0] * m[3] + src[1] * m[4]);
-        f32 z = src[2] * m[8] + (src[0] * m[6] + src[1] * m[7]);
+        f32 t0 = src[1] * m[1];
+        f32 t1 = src[0] * m[0];
+        f32 t2 = src[2] * m[2];
+        f32 x = t2 + (t1 + t0);
+        f32 u0 = src[1] * m[4];
+        f32 u1 = src[0] * m[3];
+        f32 u2 = src[2] * m[5];
+        f32 y = u2 + (u1 + u0);
+        f32 w0 = src[1] * m[7];
+        f32 w1 = src[0] * m[6];
+        f32 w2 = src[2] * m[8];
+        f32 z = w2 + (w1 + w0);
         dst[0] = x;
         dst[1] = y;
         dst[2] = z;
     } else {
-        dst[0] = src[2] * m[2] + (src[0] * m[0] + src[1] * m[1]);
-        dst[1] = src[2] * m[5] + (src[0] * m[3] + src[1] * m[4]);
-        dst[2] = src[2] * m[8] + (src[0] * m[6] + src[1] * m[7]);
+        f32 t0 = src[1] * m[1];
+        f32 t1 = src[0] * m[0];
+        f32 t2 = src[2] * m[2];
+        dst[0] = t2 + (t1 + t0);
+        {
+            f32 u0 = src[1] * m[4];
+            f32 u1 = src[0] * m[3];
+            f32 u2 = src[2] * m[5];
+            dst[1] = u2 + (u1 + u0);
+        }
+        {
+            f32 w0 = src[1] * m[7];
+            f32 w1 = src[0] * m[6];
+            f32 w2 = src[2] * m[8];
+            dst[2] = w2 + (w1 + w0);
+        }
     }
 }
 static inline f32 dot_802A53B0(f32 ax, f32 bx, f32 ay, f32 by, f32 az, f32 bz) {
@@ -459,6 +481,8 @@ int sprintf(char *, const char *, ...);
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void fn_802A50F8(void) {
+char *__repair_addr;
+
     struct Init { s32 a, b; f32 c[28]; };
     struct Frame { u8 pad[0x18]; struct Init init; u8 unkTail[0x10]; };
     struct Lookup {
@@ -500,11 +524,13 @@ extern "C" void fn_802A50F8(void) {
     frame.init.c[25] = lbl_8056485C;
     frame.init.c[23] = lbl_8056485C;
     initPtr = &frame.init;
-    weatherParticleEffect = createParticleEffect(initPtr, 0x80 + base, base + 0x1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
+    weatherParticleEffect = createParticleEffect(initPtr, base + 0x80, base + 0x1c, lbl_80564870, lbl_8056486C, lbl_8056485C, lbl_80564868);
     entry = particleEffectEntryPool;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
-        *(s32 *)(entry + 0xC0) = 0;
+__repair_addr = (char *)(entry + 0xC0);
+
+        *(s32 *)(__repair_addr) = 0;
         if (((s32 (*)(void *, s32))sceneObjectMatchesName)(track, (s32)&lbl_8055CBE8)) {
             section = getSceneObjectByName(track, (s32)&lbl_8055CBE8);
             *(s32 *)(entry + 0xC0) = 0;
@@ -808,15 +834,13 @@ extern s32 mistItemCount;
 s32 destroySnowSystem(s32 arg0, s32 arg1)
 {
   s32 temp;
-  s32 b;
   s32 *p = (s32 *)arg0;
   if (arg0 != 0)
   {
     s32 neg = -1;
     releaseTextureRef(p[4]);
-    b = p[3];
     p[4] = neg;
-    releaseTextureRef(b);
+    releaseTextureRef(p[3]);
     temp = p[0];
     p[3] = neg;
     if (temp != 0)
@@ -1230,6 +1254,12 @@ void fn_802A6838(void *arg0) {
     float divisor;
     float dt;
     float speed;
+    float scale;
+    float one;
+    float curve;
+    float product;
+    double absX;
+    double absY;
     float ax;
     float ay;
     float rx;
@@ -1237,12 +1267,6 @@ void fn_802A6838(void *arg0) {
     float end;
     float start;
     float next;
-    float scale;
-    float one;
-    float curve;
-    float product;
-    double absX;
-    double absY;
 
     divisor = getDisplayAspectScale();
     dt = *(float *)(p + 0x20);
@@ -1252,8 +1276,11 @@ void fn_802A6838(void *arg0) {
     while (*(int *)(p + 4) < *(int *)(p + 8)) {
         curve = randFloatBetween(lbl_80564858, lbl_8056485C);
         product = scale * curve;
-        samples[1] = *(float *)(p + 0x54) * (scale - product);
-        samples[0] = *(float *)(p + 0x50) * (scale - product);
+        {
+            float factor = scale - product;
+            samples[1] = *(float *)(p + 0x54) * factor;
+            samples[0] = *(float *)(p + 0x50) * factor;
+        }
         absX = __fabs((double)samples[0]);
         absY = __fabs((double)samples[1]);
         ay = one - (float)absY;
@@ -1331,6 +1358,7 @@ extern f32 lbl_805648A4;
 #pragma scheduling invalid_target
 void fn_802A6A7C(void *arg0)
 {
+    f32 dx;
   struct Obj
   {
     u8 pad0[0x10];
@@ -1344,10 +1372,12 @@ void fn_802A6A7C(void *arg0)
   f32 disp[3];
   f32 in[3];
   long pad;
+  f32 dy;
+  f32 dz;
   fn_802A6E34(obj);
   {
-    f32 x = lbl_80564858;
-    f32 y = lbl_8056485C;
+    f32 x = 0.0f;
+    f32 y = 1.0f;
     in[0] = x; in[1] = y; in[2] = x;
     if ((obj->axis == (&in[0])) != 0)
     {
@@ -1374,9 +1404,7 @@ void fn_802A6A7C(void *arg0)
   if (!checkPlayerEntryFlags(obj->model))
   {
     f32 s;
-    f32 dx = obj->pos[0] - m[9];
-    f32 dy;
-    f32 dz;
+    dx = obj->pos[0] - m[9];
     disp[0] = dx;
     dy = obj->pos[1] - m[10];
     disp[1] = dy;
@@ -1386,22 +1414,22 @@ void fn_802A6A7C(void *arg0)
       f32 m1 = m[1];
       f32 m0 = m[0];
       f32 m4 = m[4];
-      f32 m3 = m[3];
       f32 m7 = m[7];
-      f32 m6 = m[6];
+      f32 m3 = m[3];
       f32 m2 = m[2];
       f32 m5 = m[5];
+      f32 m6 = m[6];
       f32 m8 = m[8];
       f32 o0 = (dz * m2) + ((dx * m0) + (dy * m1));
       f32 o1 = (dz * m5) + ((dx * m3) + (dy * m4));
       f32 o2 = (dz * m8) + ((dx * m6) + (dy * m7));
       disp[0] = o0; disp[1] = o1; disp[2] = o2;
     }
-    s = lbl_805648A4;
-    obj->vel[0] = obj->axis[0] + (disp[0] * s);
+    s = -1.5f;
+    obj->vel[0] = obj->axis[0] + (s * disp[0]);
     obj->vel[1] = obj->axis[1] + (disp[1] * s);
     obj->vel[2] = obj->axis[2] + (disp[2] * s);
-    s = lbl_805648B0 * (lbl_8056485C / ((f32) mslSqrt(PSVECDotProduct(obj->vel, obj->vel))));
+    s = 0.25f * (1.0f / ((f32) mslSqrt(PSVECDotProduct(obj->vel, obj->vel))));
     obj->vel[0] = obj->vel[0] * s;
     obj->vel[1] = obj->vel[1] * s;
     obj->vel[2] = obj->vel[2] * s;
@@ -1411,13 +1439,15 @@ void fn_802A6A7C(void *arg0)
   else
   {
     f32 ax0 = obj->axis[0];
-    f32 s = lbl_805648B0;
+    f32 ax1 = obj->axis[1];
+    f32 ax2 = obj->axis[2];
+    f32 s = 0.25f;
     f32 vx = ax0 * s;
-    f32 vy = obj->axis[1] * s;
+    dx = ax1 * s;
     obj->vel[0] = vx;
-    obj->vel[1] = vy;
-    obj->vel[2] = obj->axis[2] * s;
-    generateEffectSamples(obj, vy, vx, s);
+    obj->vel[1] = dx;
+    obj->vel[2] = ax2 * s;
+    generateEffectSamples(obj, dx, vx, s);
   }
   obj->pos[0] = m[9];
   do
@@ -1520,52 +1550,40 @@ void fn_802A6F70(void *arg0, void *arg1) {
     f32 zVelocity;
     f32 xBase;
     f32 yBase;
+    f32 zBase;
     f32 radiusBase;
     u8 *out;
     s32 offset;
     s32 count;
-    f32 temp;
     divisor = getDisplayAspectScale();
     dt = *(f32 *)((u8 *)arg0 + 0x14);
     speed = dt / divisor;
     scale = lbl_805648C0 * getWeatherDeltaTime();
-    temp = *(f32 *)((u8 *)arg0 + 0x3C) * scale;
-    offset = 0;
-    xVelocity = *(f32 *)((u8 *)arg0 + 0x38) * scale;
-    count = 0;
-    xBase = *(f32 *)((u8 *)arg1 + 0);
-    yVelocity = temp;
-    yBase = *(f32 *)((u8 *)arg1 + 4);
-    zVelocity = *(f32 *)((u8 *)arg0 + 0x40) * scale;
-    offsetVec.x = xBase + xVelocity;
-    xVelocity = *(f32 *)((u8 *)arg1 + 8);
-    offsetVec.y = yBase + yVelocity;
+    offsetVec.x = *(f32 *)((u8 *)arg1 + 0) + *(f32 *)((u8 *)arg0 + 0x38) * scale;
+    offsetVec.y = *(f32 *)((u8 *)arg1 + 4) + *(f32 *)((u8 *)arg0 + 0x3C) * scale;
+    offsetVec.z = *(f32 *)((u8 *)arg1 + 8) + *(f32 *)((u8 *)arg0 + 0x40) * scale;
     out = *(u8 **)arg0;
-    offsetVec.z = xVelocity + zVelocity;
     radiusBase = lbl_805648B0;
-    goto check;
-loop:
-    {
-        u8 *pointBase = *(u8 **)arg0;
-        pointVec.x = *(f32 *)(offset + (s32) pointBase) + offsetVec.x;
-        pointVec.y = *(f32 *)(pointBase + offset + 4) + offsetVec.y;
-        pointVec.z = *(f32 *)(pointBase + offset + 8) + offsetVec.z;
+    for (count = 0, offset = 0; count < *(s32 *)((u8 *)arg0 + 4); count++) {
+        V3A70E4 *pointBase = (V3A70E4 *)(*(u8 **)arg0 + offset);
+        pointVec.x = pointBase->x + offsetVec.x;
+        pointVec.y = pointBase->y + offsetVec.y;
+        pointVec.z = pointBase->z + offsetVec.z;
+        if (pointVec.z > *(f32 *)((u8 *)arg0 + 0x18) &&
+            pointVec.z < *(f32 *)((u8 *)arg0 + 0x1C)) {
+            f32 rx = radiusBase + pointVec.z * speed;
+            if (pointVec.x * pointVec.x < rx * rx) {
+                f32 ry = radiusBase + pointVec.z * dt;
+                if (pointVec.y * pointVec.y < ry * ry) {
+                    *(f32 *)(out + 0) = pointVec.x;
+                    *(f32 *)(out + 4) = pointVec.y;
+                    *(f32 *)(out + 8) = pointVec.z;
+                    out += 0xC;
+                }
+            }
+        }
+        offset += 0xC;
     }
-    if (pointVec.z > *(f32 *)((u8 *)arg0 + 0x18) &&
-        pointVec.z < *(f32 *)((u8 *)arg0 + 0x1C) &&
-        pointVec.x * pointVec.x < (radiusBase + pointVec.z * speed) *
-            (radiusBase + pointVec.z * speed) &&
-        pointVec.y * pointVec.y < (radiusBase + pointVec.z * dt) *
-            (radiusBase + pointVec.z * dt)) {
-        *(f32 *)(out + 0) = pointVec.x;
-        *(f32 *)(out + 4) = pointVec.y;
-        *(f32 *)(out + 8) = pointVec.z;
-        out += 0xC;
-    }
-    count++;
-    offset += 0xC;
-check:
-    if (count < *(s32 *)((u8 *)arg0 + 4)) goto loop;
     *(s32 *)((u8 *)arg0 + 4) =
         ((s32)(out - *(u8 **)arg0)) / 12;
 }
@@ -1627,13 +1645,13 @@ void fn_802A71C4(void *arg0)
   dt = *((volatile f32 *) (p + 0x14));
   threshold = *((volatile f32 *) (p + 0x34));
   speed = dt / divisor;
-  if (threshold >= lbl_805648C4)
+  if (threshold >= -0.01f)
   {
-    scale = lbl_80564850;
-    one = lbl_8056485C;
+    scale = 0.5f;
+    one = 1.0f;
     while (((*((volatile s32 *) (p + 4))) ^ 0) < (*((volatile s32 *) (p + 8))))
     {
-      curve = randFloatBetween(lbl_80564858, lbl_8056485C);
+      curve = randFloatBetween(0.0f, 1.0f);
       temp = scale * curve;
       a = temp;
       factor = scale - a;
@@ -1670,15 +1688,15 @@ void fn_802A71C4(void *arg0)
   {
     while ((*((volatile s32 *) (p + 4))) < (*((volatile s32 *) (p + 8))))
     {
-      f32 curve2 = randFloatBetween(lbl_80564858, lbl_8056485C);
+      curve = randFloatBetween(lbl_80564858, lbl_8056485C);
       {
         f32 localThreshold = *((volatile f32 *) (p + 0x34));
-        f32 squared = curve2 * curve2;
+        f32 squared = curve * curve;
         f32 negativeThreshold = -localThreshold;
         f32 localStart = *((f32 *) ((u8 *) arg0 + 0x18));
         f32 localEnd = *((f32 *) ((u8 *) arg0 + 0x1C));
-        f32 bend = (squared - curve2) * negativeThreshold;
-        f32 distance = (curve2 + bend) * (localEnd - localStart);
+        f32 bend = (squared - curve) * negativeThreshold;
+        f32 distance = (curve + bend) * (localEnd - localStart);
         f32 v[3];
         f32 newxLocal = localStart + distance;
         rx = randFloatBetween(-newxLocal, newxLocal);
