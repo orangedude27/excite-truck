@@ -712,17 +712,19 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
  * agent-editable so that file cannot be given a build rule either. The alias keeps the
  * source readable; the emitted symbol is unchanged. */
 #define deleteEmissionManager __dt__Q46nw4hbm3snd6detail9AxManagerFv
-/* EmissionManager deleting destructor: destroys embedded subobjects/arrays and optionally frees the object. */
-extern "C" void *deleteEmissionManager(void *self, int deleteFlag) {
-    if (self != 0) {
-        __array_delete((char *)self + 0x6ccc, (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xc, 3);
-        __array_delete((char *)self + 0x2c, (void *)__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1b0, 0x40);
-        if ((char *)self + 0x20 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)self + 0x20, 0);
-        if ((char *)self + 0x14 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)self + 0x14, 0);
-        if ((char *)self + 8 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)self + 8, 0);
-        if (deleteFlag > 0) fn_80128668(self);
+/* nw4hbm::snd::detail::AxManager deleting destructor: destroys the embedded
+ * memory-sound-archive and voice arrays and the three LinkLists, and frees the
+ * object itself when deleteFlag > 0. */
+extern "C" void *deleteEmissionManager(void *manager, int deleteFlag) {
+    if (manager != 0) {
+        __array_delete((char *)manager + 0x6ccc, (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xc, 3);
+        __array_delete((char *)manager + 0x2c, (void *)__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1b0, 0x40);
+        if ((char *)manager + 0x20 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 0x20, 0);
+        if ((char *)manager + 0x14 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 0x14, 0);
+        if ((char *)manager + 8 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)manager + 8, 0);
+        if (deleteFlag > 0) fn_80128668(manager);
     }
-    return self;
+    return manager;
 }
 
 #pragma push
