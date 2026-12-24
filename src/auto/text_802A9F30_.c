@@ -4,7 +4,7 @@ extern char s_floatEpsilon[];
 extern float sEffectHalf, sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, sWaveScaleFactor;
 extern const double lbl_80564A40;
 extern double sWaveAnglePeriod;
-extern unsigned char lbl_8055F92C;
+extern unsigned char gUseFixedWaveAngle;
 extern unsigned char randomIntInRange(int, int, int);
 extern float randFloatBetween(float, float);
 extern double fmodThunk(float, double);
@@ -890,7 +890,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
     Event_RegisterHandler(fn_802A9F30, 0xF);
     Event_RegisterHandler(activateTrailEventHandler, 0x10);
     Event_RegisterHandler(stunSparkEventHandler, 0x11);
-    *(char *)&lbl_8055F92C = (*(int *)((char *)getSceneState() + 4) == 0x180304);
+    *(char *)&gUseFixedWaveAngle = (*(int *)((char *)getSceneState() + 4) == 0x180304);
 }
 #pragma pop
 
@@ -907,13 +907,13 @@ void noopCarEffectEntryCtor(void) {}
     extern void releaseTextureRef(int);
     extern s32 fn_802A9F30(void *), activateTrailEventHandler(s32 *);
     extern s32 stunSparkEventHandler(void *);
-    extern unsigned char lbl_8055F92C;
+    extern unsigned char gUseFixedWaveAngle;
     extern void *gUiStunParts;
     extern int gCarEffectEntries, lbl_8055CC60, lbl_8055CC64;
     int *object;
     int *buffer;
 
-    lbl_8055F92C = 0;
+    gUseFixedWaveAngle = 0;
     EventUnInstallHandler((void (*)(void))fn_802A9F30);
     EventUnInstallHandler((void (*)(void))activateTrailEventHandler);
     EventUnInstallHandler((void (*)(void))stunSparkEventHandler);
@@ -1024,7 +1024,7 @@ check:
 #pragma opt_lifetimes off
 void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
-    extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
+    extern unsigned char gUseFixedWaveAngle, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, sUnity;
     extern float sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude;
     extern float sWaveScaleFactor, lbl_80564AAC;
@@ -1063,7 +1063,7 @@ void fn_802AB770(int arg0) {
         }
         angle = *(float *)((char *)snap + 0x4C);
     }
-    if (lbl_8055F92C != 0) angle = sFixedWaveAngle;
+    if (gUseFixedWaveAngle != 0) angle = sFixedWaveAngle;
     if (*(float *)(state + 0xE4) > sEffectHalf)
         *(float *)(state + 0xE4) = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
     else
@@ -1306,7 +1306,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 
     {
         float dummy;
-        if (*(volatile unsigned char *)&lbl_8055F92C == 0)
+        if (*(volatile unsigned char *)&gUseFixedWaveAngle == 0)
             dummy = angle;
     }
     current = *arg0;
@@ -1378,7 +1378,7 @@ struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
 extern float sEffectHalf, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, sWaveScaleFactor;
 extern double sWaveAnglePeriod;
-extern unsigned char lbl_8055F92C;
+extern unsigned char gUseFixedWaveAngle;
 unsigned char randomIntInRange(int, int, int);
 float randFloatBetween(float, float);
 double fmodThunk(float, double);
