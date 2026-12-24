@@ -599,8 +599,7 @@ void setRotationFromEuler(void *matrix, const Vec3 *angles) {
     applyOverlayQuadScrollDrift(quad, scale);
 }
 
-/* Returns the number of nodes on the background-quad list. */
-/* Return the number of nodes on the background-quad list */ int countBackgroundQuads(void) {
+/* Return the number of nodes on the background-quad list. */ int countBackgroundQuads(void) {
     int count = 0;
     QuadNode *node = gBackQuadList;
     while (node != 0) {
