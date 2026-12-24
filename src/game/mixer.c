@@ -476,9 +476,10 @@ int fn_8020921C(void) {
     struct Config { int pad; int value; unsigned int version; };
     extern struct Config gNoSoundMessageRecord;
     extern unsigned int cacheGeneration;
-    extern void resolveLocalizedMessage(void);
-    if (gNoSoundMessageRecord.version != cacheGeneration)
-        resolveLocalizedMessage();
+    extern void resolveLocalizedMessage(struct Config *);
+    struct Config *c = &gNoSoundMessageRecord;
+    if (c->version != cacheGeneration)
+        resolveLocalizedMessage(c);
     return gNoSoundMessageRecord.value;
 }
 /* Trivial mixer helper: returns the supplied value advanced by 4. */
