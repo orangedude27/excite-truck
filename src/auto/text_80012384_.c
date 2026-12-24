@@ -114,12 +114,10 @@ void dropProgressMessage(const char *message) {
     sProgressMessage[0] = 0;
 }
 
-extern void drawScreenFade(float);
-/* Tail-call thunk: forwards the per-frame fade fraction (arriving in f1) straight to
- * the fade renderer (drawScreenFade), which clamps 255*opacity into an alpha and draws a
- * screen-filling quad. The void-function cast avoids argument setup so the call emits
- * a bare tail branch instead of a call/return pair. */
-/* Tail-call thunk: forwards the per-frame fade fraction (in f1) straight to drawScreenFade, which clamps 255*opacity into an alpha and draws a screen-filling fade quad. */ void callDrawScreenFade(void) {
+#pragma push
+#pragma scheduling on
+/* Tail-call thunk: forwards the per-frame fade fraction (in f1) straight to drawScreenFade, which clamps 255*opacity into an alpha and draws a screen-filling fade quad. */
+void callDrawScreenFade(void) {
     ((void(*)(void))drawScreenFade)();
 }
 
