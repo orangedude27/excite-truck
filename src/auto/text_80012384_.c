@@ -32,8 +32,8 @@ extern void drawSolidScreenQuad(int, int, int, int, int);
 extern void releaseArtSet(void *);
 extern void fn_80128668(void *);
 #pragma scheduling invalid_target
-/* Destructor-like cleanup: release the owned resource at offset 0x50, clear it, and optionally free the object when arg1 > 0. */
-/* Destroying-destructor for an art set holder: release and clear its art set ref at +0x50, and optionally delete the object */ void *deleteArtSetHolder(void *self, int deleteFlag) {
+/* Destroying-destructor for an art set holder: release and clear its art set ref at +0x50, and optionally delete the object */
+void *deleteArtSetHolder(void *self, int deleteFlag) {
     if (self != 0) {
         void *resource = *(void **)((char *)self + 0x50);
         if (resource != 0) {
