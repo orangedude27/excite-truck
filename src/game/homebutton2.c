@@ -41,23 +41,27 @@ s32 HomeMenu_isWidescreen(void) {
   
 #pragma scheduling invalid_target
 #pragma dont_inline on
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 s32 fn_802EC4E8(s32 arg0) {
     char sp10[0x40];
-    char *base = gHomeBtn2Strings;
-    s32 temp_r30;
     s32 sp8;
+    s32 temp_r30;
     s32 temp_r31;
-    ((void (*)(void *, s32, void *, ...))boundedSprintf)(sp10, 0x40, base, arg0);
+    ((void (*)(void *, s32, void *, ...))boundedSprintf)(sp10, 0x40, "homeButton2/%s", arg0);
     sp8 = FileLookup(sp10);
     if (sp8 == -1)
-        ((void (*)(void *, ...))Abend_Panic)(base + 0x10, sp10);
+        ((void (*)(void *, ...))Abend_Panic)("homebtn: can't open %s", sp10);
     temp_r30 = getFileSize(sp8);
     setHeapPendingSize(0x20);
-    temp_r31 = operatorNewArray(temp_r30, base + 0x28);
+    temp_r31 = operatorNewArray(temp_r30, "homeFile");
     readFileOrPanic(sp8, temp_r31, temp_r30);
     closeFileHandle(&sp8);
     return temp_r31;
 }
+#pragma pop
 #pragma dont_inline reset
 extern s32 gWpadInfo[];
 extern s32 gHomeBtn2UiBuffer, gHomeBtn2UiRes;
