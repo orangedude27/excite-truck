@@ -169,7 +169,6 @@ extern const char sDifficultyNotFoundMsg[];
 #pragma cplusplus on
 extern "C" int boundedSprintf(void *, int, const char *, ...);
 extern "C" double atof(const char *);
-extern "C" void Abend_Panic(const char *, ...);
 #pragma push
 #pragma scheduling invalid_target
 /* Read one difficulty setting of the current scene as a number.  The setting is
