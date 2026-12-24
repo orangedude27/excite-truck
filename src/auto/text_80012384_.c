@@ -114,8 +114,6 @@ void dropProgressMessage(const char *message) {
     sProgressMessage[0] = 0;
 }
 
-#pragma push
-#pragma scheduling on
 /* Tail-call thunk: forwards the per-frame fade fraction (in f1) straight to drawScreenFade, which clamps 255*opacity into an alpha and draws a screen-filling fade quad. */
 void callDrawScreenFade(void) {
     ((void(*)(void))drawScreenFade)();
