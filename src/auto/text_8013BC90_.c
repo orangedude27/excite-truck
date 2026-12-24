@@ -24,10 +24,10 @@ extern char *gameStrrchr(char *, int);
 extern void *operatorNew(int, const char *);
 extern void initLineBlocks(void *);
 extern void setDefaultLineParamsTail(void *lineParams);
-extern const char lbl_8032C414[];
+extern const char sLineInfoTag[];
 
 /* The heap tag every LineInfo is allocated under. */
-#define LINE_INFO_TAG lbl_8032C414 /* "LineInfo" */
+#define LINE_INFO_TAG sLineInfoTag /* "LineInfo" */
 
 // A LineInfo: the record the resource cache (lineInfoCache) holds a resource
 // under its name, as buildLineInfo builds it around a loaded resource and
