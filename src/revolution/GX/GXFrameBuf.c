@@ -25,7 +25,7 @@ static GXRenderModeObj GXEurgb60Hz480IntDf = { /* unused: absent from the origin
     20, 640, 480, 480, 40, 0, 640, 480, 1, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 8, 8, 10, 12, 10, 8, 8 }
 };
 
-GXRenderModeObj GXEurgb60Hz480Prog = {
+static GXRenderModeObj GXEurgb60Hz480Prog = { /* unused: absent from the original image */
     22, 640, 480, 480, 40, 0, 640, 480, 0, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 0, 0, 21, 22, 21, 0, 0 }
 };
 
