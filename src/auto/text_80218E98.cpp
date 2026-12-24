@@ -3031,7 +3031,7 @@ extern "C" s32 fn_80128668(void *);
 }
 
 #pragma scheduling invalid_target
-extern "C" void fn_8021CB4C(void *arg0, s32 arg1) {
+extern "C" void drawSliderOnCanvas(void *arg0, s32 arg1) {
     struct First {
         virtual void v0();
         virtual void v1();
