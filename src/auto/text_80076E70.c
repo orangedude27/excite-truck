@@ -5114,16 +5114,6 @@ extern s32 __InitParams(void *);
 
 f64 powThunk(f64, f32);
 u32 __cvt_fp2unsigned(f32);
-extern u8 lbl_8031ABD8[];
-extern f32 lbl_80560D58;
-extern f32 lbl_80560D5C;
-extern f32 lbl_80560D60;
-extern f32 lbl_80560D64;
-extern f32 lbl_80560D78;
-extern f64 lbl_80560D80;
-extern f32 lbl_80560D88;
-extern f64 lbl_80560D90;
-extern u8 lbl_8031AC98[];
 
 extern void *lbl_805590B0;
 extern void *lbl_805590B4;
