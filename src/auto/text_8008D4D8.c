@@ -511,7 +511,7 @@ extern void rfc_release_multiplexer_channel(void *);
 extern void port_release_port(void *);
 extern void rfc_check_mcb_active(void *);
 extern u8 gHiddControlBlock[];
-extern char lbl_80317700[];
+extern char hiddProcRepageTimeoutStr[];
 extern void hidd_pm_timer(void *);
 u8 btm_sec_start_authorization(u8 *p);
 extern void *l2cu_allocate_lcb(u8 *);
@@ -16964,7 +16964,7 @@ void hidd_proc_repage_timeout(void)
     void (*callback)(u8, u8, void *);
 
     if (gHiddControlBlock[0x141] >= 5) {
-        bteLogMsg0(0x1E0004, lbl_80317700);
+        bteLogMsg0(0x1E0004, hiddProcRepageTimeoutStr);
     }
 
     cb = gHiddControlBlock;

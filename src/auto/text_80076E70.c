@@ -475,7 +475,7 @@ extern void RFCOMM_ParNegReq(void *, s32, s32);
 extern void rfc_release_multiplexer_channel(void *);
 extern void port_release_port(void *);
 extern void rfc_check_mcb_active(void *);
-extern char lbl_80317700[];
+extern char hiddProcRepageTimeoutStr[];
 extern void hidd_pm_timer(void *);
 u8 btm_sec_start_authorization(u8 *p);
 extern void *l2cu_allocate_lcb(u8 *);
