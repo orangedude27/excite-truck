@@ -377,7 +377,6 @@ void NullMixerSetSoundMode(void) {
     Abend_Log(MIXER_SET_SOUND_MODE_NOOP_MSG);
 }
 #undef MIXER_SET_SOUND_MODE_NOOP_MSG
-extern void *gSoundModeSetting;
 /* Get the configured sound mode (0/1/2, set in initSoundMixer from config). */
 /* Get the configured sound mode (0/1/2, set in initSoundMixer from config). */ int getSoundMode(void) {
     return gSoundMode;
