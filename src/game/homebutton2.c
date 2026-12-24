@@ -13,8 +13,6 @@ extern u8 gHomeMenuMode;
 extern s8 HomeMenu_requestPending;
 extern u8 gHandoverRequested;
 extern u8 gHandoverRunning;
-/* The renderer of src/game/gx.c and src/game/drgc_surf.c, used by the handover
- * loop below to keep the screen covered while the Home Menu starts up. */
 s32 soundRunPendingRequest(void);                      /* runs a pending sound request; 1 when it did work */
 void HomeMenu_beginFrame(void);                     /* opens a frame: resets the GX state, sets the FIFO break point */
 void HomeMenu_setFade(s32 color, s32 on);        /* fade colour (aRGB) and whether to fade with it */
