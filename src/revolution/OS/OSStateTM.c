@@ -312,7 +312,7 @@ static s32 __OSStateEventHandler(s32 result, void* arg) {
 
     StmEhRegistered = FALSE;
 
-    if (out_args[0] == 0x20000) {
+    if (out_args[0] == STM_EVENT_RESET) {
         if (__OSGetResetButtonStateRaw()) {
             enabled = OSDisableInterrupts();
 
