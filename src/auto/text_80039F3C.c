@@ -568,7 +568,6 @@ int DVDLowAsyncIoctl(void *buffer, void *callback) {
     return 1;
 }
 extern int IOS_IoctlvAsync(int, int, int, int, void *, void *, void *);
-extern int doTransactionCallback(int, void *);
 #pragma scheduling 750
 #pragma opt_propagation off
 int DVDLowOpenPartition(unsigned int offset, const void *ticket, unsigned int certsSize, const void *certs, void *tmd, void *callback)
