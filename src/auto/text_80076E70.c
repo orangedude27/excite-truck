@@ -1353,7 +1353,6 @@ extern u8 wudDeleteSecDevice(u8 *);
 #pragma use_lmw_stmw off
 void gki_init_free_queue(UINT8 id, UINT16 size, UINT16 total, void *p_mem);
 #pragma pop
-extern void gki_init_free_queue(UINT8, UINT16, UINT16, void *);
 
 
 void *GKI_getbuf(UINT16 size);
