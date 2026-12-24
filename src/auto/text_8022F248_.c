@@ -223,7 +223,7 @@ void *quad;
  * Copies a configuration/state record from the global gCurrentQuad buffer into dst.
  * Mirrors setCurrentOverlayQuad's field layout but reads from the global buffer (omits string copy and 0x30 write).
  */
-/* Reads the current overlay quad (gCurrentQuad) back out into dst - transform, color and layout fields, but not the texture index or name. */ void copyCurrentOverlayQuad(void *dst) {
+void copyCurrentOverlayQuad(void *dst) {
     struct Pair { unsigned int a; unsigned int b; };
     unsigned int *srcWords = (unsigned int *)gCurrentQuad;
     struct Pair *dstPairs = (struct Pair *)dst;
