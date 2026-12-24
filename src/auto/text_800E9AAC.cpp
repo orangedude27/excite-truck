@@ -4899,8 +4899,6 @@ extern "C" void detachGeneralSoundHandle(void *sound) {
     sound = ((BasicSoundVt *)sound)->GetPlayer();
     ((SoundPlayerVt *)sound)->soundId = soundId;
 }
-/* The nw4r sound library's shared dummy value, used as a default target by
-   several sound-library pointers. */
 /* CodeWarrior deleting-destructor helper: free the object through the heap free when deleting, then return it. */ extern "C" int deleteObjectIfDeleting8(int self, int deleteFlag) {
     if (self != 0 && deleteFlag > 0) {
         fn_80128668();
