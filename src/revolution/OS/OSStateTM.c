@@ -49,6 +49,7 @@ static void __OSDefaultPowerCallback(void);
 static s32 __OSStateEventHandler(s32 result, void* arg);
 static void LockUp(void);
 
+/* Set the reset-state callback, registering the STM event handler if needed, and return the previous callback. */
 OSStateCallback OSSetResetCallback(OSStateCallback callback) {
     BOOL enabled;
     OSStateCallback old;
