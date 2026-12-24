@@ -11,7 +11,7 @@ extern int getContestSlotCount(void);
 extern char lbl_802F9D68[];
 #define sTypeEntries   lbl_802F9D68 /* 0xC-byte descriptors: {name, display name, property key} */
 #define TYPE_ENTRY_SIZE 0xC
-extern char lbl_8033BBA0[];
+extern char sDifficultyLevelNotFoundMsg[];
 extern int *sDifficultyInfo;
 extern int sContestNameExcite;
 extern int sContestNameZone;
@@ -63,7 +63,7 @@ int findSceneTypeIndex(const char *);
         index++;
         entry++;
     }
-    Abend_Panic(lbl_8033BBA0, name);
+    Abend_Panic(sDifficultyLevelNotFoundMsg, name);
     return 0;
 }
 #pragma dont_inline reset
