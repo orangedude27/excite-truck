@@ -74,7 +74,6 @@ void initDebugFont(void) {
 }
 #pragma pop
 
-/* Free debug font/text resources initialized by initDebugFont, if present. */
 /* Free the debug font/text resources allocated at init, if present. */ void freeDebugFontResources(void) {
     if (gDebugFontTextBlock != 0) {
         drFreeTexture(gDebugFontTexture);
