@@ -16,7 +16,9 @@ using namespace nw4hbm::lyt;
 
 void SetTagProcessorImpl(Pane* pPane, ut::TagProcessorBase<wchar_t>* pTagProcesssor);
 
-// wait until these guys hear about c++11
+// Placement-new helpers: every layout object is carved out of the memory that the
+// layout's MEM allocator hands out, so no heap is used here. The variadic overloads
+// (one and two parameters) mirror the constructors of the pane/resource subclasses.
 template <class T> T* CreateObject() {
     void* pMem = Layout::AllocMemory(sizeof(T));
 
