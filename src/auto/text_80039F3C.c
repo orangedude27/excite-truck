@@ -636,11 +636,6 @@ int DVDLowOpenPartition(unsigned int offset, const void *ticket, unsigned int ce
   return 1;
 }
 #pragma opt_propagation reset
-extern unsigned int lbl_8055D8E4, lbl_8055D8E8;
-extern unsigned char *lbl_8055D8FC;
-extern unsigned int lbl_80558E18;
-extern unsigned char lbl_8037B820[];
-extern int IOS_IoctlAsync(int, int, void *, int, void *, int, void (*)(int, void *), void *);
 #pragma scheduling on
 int fn_8003AC24(void *arg0) {
     const char *msg = lbl_80302848;
