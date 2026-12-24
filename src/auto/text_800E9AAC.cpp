@@ -4869,8 +4869,9 @@ extern "C" void setSoundExtSurroundPan(void *sound, float value) {
     *(float *)((char *)sound + 0x94) = value;
 }
 
-/* Forward a float value to the child object (voice) owned by this sound. */ extern "C" void forwardFloatToOwnedChild(void *sound, float value) {
-    /* Get an owned object from the source and forward the float value to it. */
+/* Forward a float (this sound's volume) to the voice it owns: ask the sound for
+ * the voice, then set that voice's volume through the vtable. */
+extern "C" void forwardFloatToOwnedChild(void *sound, float value) {
     VfObjF *owner = (VfObjF *)sound;
     VfObjF *target = owner->vf22();
     target->vf15(value);
