@@ -364,7 +364,7 @@ copied:
     }
     if (resource != 0)
     {
-      Key64 tmp;
+              LineInfoKey tmp;
       unsigned char *s = (unsigned char *) (&tmp);
       unsigned char *t = lineInfoCache;
       int idx;
