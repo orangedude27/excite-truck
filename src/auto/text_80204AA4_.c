@@ -507,30 +507,19 @@ __declspec(section ".sdata") extern const char sTrueString[];
     #undef NOT_FOUND_PANIC
     #undef KEY_BUF_SIZE
 }
-class PropSet802054EC { public: virtual void f0(); virtual int has(const char *); virtual void f2(); virtual const char *get(const char *); };
-struct Lookup802054EC { int typeIndex; void *group; void *current; void *stage; void *contest; };
-static inline const char *FindProp802054EC(volatile Lookup802054EC *l, const char *name) {
-    void *set = l->stage;
-    if (set != 0 && ((PropSet802054EC *)set)->has(name) != 0) {
-        set = l->stage;
-        return ((PropSet802054EC *)set)->get(name);
-    }
-    set = l->current;
-    if (((PropSet802054EC *)set)->has(name) != 0) {
-        set = l->current;
-        return ((PropSet802054EC *)set)->get(name);
-    }
-    return 0;
-}
-class DiffLookup802054EC {
+/* Vtable layout of a "difficulty.val" property set: has() at +0xC, the value string get() at +0x14. */
+class PropertySetVTable { public: virtual void f0(); virtual int has(const char *); virtual void f2(); virtual const char *get(const char *); };
+/* Resolves the "difficulty.val" property sets for a scene type (and its stage, when one applies):
+   the stage's own set wins over the type's default set; releases the value group when done. */
+class DifficultyPropertyLookup {
 public:
     int typeIndex;
     void *group;
     void *current;
     void *stage;
     void *contest;
-    DiffLookup802054EC(int type, int stageIndex);
-    ~DiffLookup802054EC() {
+    DifficultyPropertyLookup(int type, int stageIndex);
+    ~DifficultyPropertyLookup() {
         void *g = group;
         contest = 0;
         current = 0;
@@ -540,19 +529,19 @@ public:
     }
     const char *Find(const char *name) {
         void *set = stage;
-        if (set != 0 && ((PropSet802054EC *)set)->has(name) != 0) {
+        if (set != 0 && ((PropertySetVTable *)set)->has(name) != 0) {
             set = stage;
-            return ((PropSet802054EC *)set)->get(name);
+            return ((PropertySetVTable *)set)->get(name);
         }
         set = current;
-        if (((PropSet802054EC *)set)->has(name) != 0) {
+        if (((PropertySetVTable *)set)->has(name) != 0) {
             set = current;
-            return ((PropSet802054EC *)set)->get(name);
+            return ((PropertySetVTable *)set)->get(name);
         }
         return 0;
     }
 };
-inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
+inline DifficultyPropertyLookup::DifficultyPropertyLookup(int type, int stageIndex) {
     class ValueGroup { public: virtual void *get(int); };
     class StageProps { public: virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19(); virtual void f20(); virtual void *get(int); };
     char *entry;
@@ -574,16 +563,15 @@ inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
     }
 }
 #pragma dont_inline off
-/* Read a difficulty property as a boolean: true when its value string is "yes" or "true", checking the stage-specific key before the plain name. */ extern "C" int Difficulty_ReadBool(const char *propName, int typeIndex, int stageIndex) {
-    /* Read a difficulty property as a boolean: resolve its value string first under the
-     * stage-specific "<contest>_<propName>" key, then under the plain name, panicking if
-     * no set defines it; return 1 when the value is "yes" or "true", otherwise 0. */
+/* Read a difficulty property as a boolean: resolve its value string first under the
+ * stage-specific "<contest>_<propName>" key, then under the plain name, panicking if
+ * no set defines it; return 1 when the value is "yes" or "true", otherwise 0. */ extern "C" int Difficulty_ReadBool(const char *propName, int typeIndex, int stageIndex) {
     #define STAGE_KEY_FORMAT sDifficultyKeyFormat /* "%s_%s" */
     #define NOT_FOUND_PANIC  sDifficultyNotFoundMsg /* 'Difficulty: "%s" was not found' */
     #define YES_VALUE        sYesString /* "yes" */
     #define TRUE_VALUE       sTrueString /* "true" */
     #define KEY_BUF_SIZE     0x64
-    DiffLookup802054EC lookup(typeIndex, stageIndex);
+    DifficultyPropertyLookup lookup(typeIndex, stageIndex);
     char keyBuf[KEY_BUF_SIZE];
     const char *value = 0;
     void *contestName = lookup.contest;
