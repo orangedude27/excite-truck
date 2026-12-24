@@ -1,6 +1,5 @@
 #include "types.h"
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+// JumpCam feedback SFX and trigger-circle unit (0x8026B118-0x8026B7C8).
 
 extern void *createSoundObject(int, int);
 extern float sFeedbackSfxVolume;
