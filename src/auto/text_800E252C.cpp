@@ -454,7 +454,7 @@ extern char lbl_80407F60[];
 #pragma pop
 extern "C" void *__array_delete(void *, void *, int, int);
 extern "C" void *__dt__Q46nw4hbm3snd6detail7AxVoiceFv(void *, int);
-extern "C" void *__dt__Q46nw4hbm3snd6detail9AxManagerFv(void *, int);
+extern "C" void *deleteEmissionManager(void *, int);
 extern "C" void TRKGetFreeBuffer(void *);
 extern "C" void ApplyPendingAxUpdates__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 #pragma push
@@ -701,7 +701,7 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
      * registering its global destructor. */
     if ((signed char)lbl_8055DE18 == 0) {
         __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-        __register_global_object(&lbl_80407F6C, (void *)__dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
+        __register_global_object(&lbl_80407F6C, (void *)deleteEmissionManager, &lbl_80407F60);
         lbl_8055DE18 = 1;
     }
     return &lbl_80407F6C;
@@ -709,7 +709,7 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
 /* nw4hbm::snd::detail::AxManager deleting destructor: destroys the embedded
  * memory-sound-archive and voice arrays and the three LinkLists, and frees the
  * object itself when deleteFlag > 0. */
-extern "C" void *__dt__Q46nw4hbm3snd6detail9AxManagerFv(void *manager, int deleteFlag) {
+extern "C" void *deleteEmissionManager(void *manager, int deleteFlag) {
     if (manager != 0) {
         __array_delete((char *)manager + 0x6ccc, (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xc, 3);
         __array_delete((char *)manager + 0x2c, (void *)__dt__Q46nw4hbm3snd6detail7AxVoiceFv, 0x1b0, 0x40);
@@ -1555,7 +1555,7 @@ extern "C" void AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv(void)
   if (((signed char) lbl_8055DE18) == 0)
   {
     __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-    __register_global_object(&lbl_80407F6C, (void *) __dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
+    __register_global_object(&lbl_80407F6C, (void *) deleteEmissionManager, &lbl_80407F60);
     lbl_8055DE18 = 1;
   }
   register void *node = *((void **) (lbl_80407F6C + 0xC));
@@ -1574,7 +1574,7 @@ loop_cond:
     if (((signed char) lbl_8055DE18) == 0)
     {
       __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-      __register_global_object(&lbl_80407F6C, (void *) __dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
+      __register_global_object(&lbl_80407F6C, (void *) deleteEmissionManager, &lbl_80407F60);
       lbl_8055DE18 = 1;
     }
   }
@@ -1582,7 +1582,7 @@ loop_cond:
   if (((signed char) lbl_8055DE18) == 0)
   {
     __ct__Q46nw4hbm3snd6detail9AxManagerFv(base);
-    __register_global_object(base, (void *) __dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
+    __register_global_object(base, (void *) deleteEmissionManager, &lbl_80407F60);
     lbl_8055DE18 = 1;
   }
   if ((*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C))) != 0)
@@ -1590,7 +1590,7 @@ loop_cond:
     if (((signed char) lbl_8055DE18) == 0)
     {
       __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-      __register_global_object(&lbl_80407F6C, (void *) __dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
+      __register_global_object(&lbl_80407F6C, (void *) deleteEmissionManager, &lbl_80407F60);
       lbl_8055DE18 = 1;
     }
     void (*cb)(void *) = (void (*)(void *)) (*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C)));
