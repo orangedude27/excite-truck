@@ -394,7 +394,6 @@ copied:
 extern void freeRingAllocBlock(int);
 extern void fn_80128668(void *);
 extern void destroyNodeList(void *, int);
-extern unsigned char lineInfoCache[];
 
 // The resource cache: CACHE_ENTRY_MAX entries with the number in use right
 // behind them. lookupLineInfo files a resource under its name here and CacheTable_releaseResource
