@@ -253,7 +253,7 @@ static u32 __GXGetNumXfbLines(u32 efbHt, u32 iScale)
 }
 
 /* Writes the Y-scale RAS register (0x4E) for vscale and returns the resulting XFB line count. */
-u32 GXSetDispCopyYScale(f32 vscale)
+/* Set the display-copy Y scale (zoom) and return the number of XFB lines the copy height covers. */ u32 GXSetDispCopyYScale(f32 vscale)
 {
     u8 enable;
     u32 iScale;
