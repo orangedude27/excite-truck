@@ -346,7 +346,7 @@ void removeBackgroundQuad(OverlayQuad *quad) {
     node->refCount = 0;
     node->next = 0;
     node->payload = 0;
-    fn_80128668(node);
+    freeCppObject(node);
 }
 
 void releaseBackgroundQuad(void *quad) {
