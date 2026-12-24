@@ -58,7 +58,7 @@ extern char sEffectsVolumeConfigKey[];
 #define MIXER_DEVICES lbl_80489238
 #define MIXER_DEVICE_COUNT lbl_80489238[MIXER_DEVICE_MAX]
 #define MIXER_SELECTED_DEVICE lbl_80489238[7]
-extern char lbl_8033BF08[];
+extern char sPlayerSfxVolConfigKey[];
 extern char sQualityConfigKey;
 extern void LoadFloatOption(int, void *, float *);
 extern void setFloatOption(int, void *, float);
@@ -109,7 +109,7 @@ void ReloadMixerSettings(void) {
  * event 3 loads the player's value into effects, events 1/2 copy effects back to the player. */
 /* Identity-event callback: keeps the player's "player_sfx_vol" setting in sync with the global "effects_volume" (0 resets, 3 loads player value, 1/2 copy effects back). */ void identEventCallback(int playerSlot, int event) {
 #define CONFIG_KEY_EFFECTS_VOLUME sEffectsVolumeConfigKey
-#define CONFIG_KEY_PLAYER_SFX_VOL lbl_8033BF08
+#define CONFIG_KEY_PLAYER_SFX_VOL sPlayerSfxVolConfigKey
 #define OPTIONS_SECTION_SOUND     4
     float volume = 1.0f;
     switch (event) {
