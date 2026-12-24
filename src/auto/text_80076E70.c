@@ -80,11 +80,6 @@ typedef struct {
 } tL2C_CONN_INFO;
 typedef struct { UINT8 tod; UINT8 app_id; } BtaHhSptTodLocal;
 typedef struct { UINT8 max_devt_spt; UINT8 _pad[3]; BtaHhSptTodLocal *p_devt_list; } BtaHhCfgLocal;
-extern u8 gkiTaskIdStub(void);
-  extern char gkiErrStrBufSizeTooBig[];
-  extern char l2capLogW4L2caConRspEvtStr[];
-  void rfc_send_buf_uih();
-void rfc_process_mx_message();
 
 /* logical struct used for decoding RFCOMM MX frames (see rfc_int.h) */
 typedef struct {
