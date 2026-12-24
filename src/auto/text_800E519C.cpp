@@ -1204,7 +1204,7 @@ extern const char lbl_80322154[];
 extern const char lbl_80322130[];
 #pragma push
 #pragma scheduling on
-extern "C" void *fn_800E3954(char *self, int count, int columns, int priority, void (*callback)(void *, int, void *), void *callbackArg) {
+extern "C" void *AllocVoice__Q46nw4hbm3snd6detail9AxManagerFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(char *self, int count, int columns, int priority, void (*callback)(void *, int, void *), void *callbackArg) {
 
     int stolen;
     void *node;
