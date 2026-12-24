@@ -140,7 +140,8 @@ extern char emptyNameString;
 }
 
 void *operatorNew(int, const char *);
-void fn_80128668(void *);
+void fn_80128668(void *); /* operator-delete thunk for background-quad objects */
+#define freeCppObject fn_80128668
 int getCurrentUIContext(void);
 void transformPoint(void *, void *, int);
 /* Append one background overlay quad to the tracker list gBackQuadList: allocate
