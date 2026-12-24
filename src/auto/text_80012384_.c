@@ -30,6 +30,9 @@ extern void DrawList_beginOrthoDefault(void);
 extern void DrawList_endOrtho(void);
 extern void drawSolidScreenQuad(int, int, int, int, int);
 extern void releaseArtSet(void *);
+/* fn_80128668 is the game's C++ "new" deallocator: MemFreeRing(object, 3).
+   Its project-wide rename is blocked by ~260 referencing units, so alias it here. */
+#define freeCppObject fn_80128668
 extern void fn_80128668(void *);
 #pragma scheduling invalid_target
 /* Destroying-destructor for an art set holder: release and clear its art set ref at +0x50, and optionally delete the object */
