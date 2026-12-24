@@ -12,7 +12,7 @@ extern char lbl_8055EA20;
 extern char lbl_804874D4[];
 extern char lbl_804874B8[];
 extern unsigned char lbl_8055EA22;
-extern unsigned char lbl_8055EA22;
+                                  
 extern const float lbl_80562CAC;  /* 0.0f */
 extern float lbl_80562CC8;
 extern const float lbl_80562CCC;  /* 0.25f: rain-spell scale on the rain volume */
