@@ -5763,7 +5763,7 @@ extern "C" void fn_800BC538(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3, u8 *arg4, s1
 
 extern s32 lbl_802F3238[];
 #pragma push
-#pragma scheduling on
+#pragma scheduling 603
 extern "C" void fn_800BD710(void *arg0, s16 arg1, s16 arg2, void *arg3, void *arg4) {
     u8 *t = (u8 *)lbl_802F3238;
     s32 *tab0 = (s32 *)lbl_802F3238;
