@@ -1153,7 +1153,7 @@ extern void rfc_send_rls(void *, u8, s32, u8);
 extern void rfc_check_send_cmd(void *, void *);
 extern void rfc_send_pn(void *, s32, s32, s32, s32, s32);
 extern void rfcMxSmExecute(void *, s32, s16 *);
-extern char lbl_803140D0[];
+extern char invalidAppIdStr[];
 extern char lbl_80315048[];
 extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
@@ -29509,7 +29509,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
 /* WUD application-data callback: app_id 3 (HID) reports go to the registered HID-receive callback; other ids are logged as invalid. */ void wudAppCallback(void *reportHandle, void *reportData, void *reportLength, void *devHandle, void *devField, u32 appId) {
 #define kWudControlBlock wudCB
 #define kHidRecvCallbackOffset 0x66C
-#define kInvalidAppIdMsg lbl_803140D0
+#define kInvalidAppIdMsg invalidAppIdStr
 #define DebugPrintf debugPrint
     /* Dispatch a WUD event with app_id 3 to the registered HID-receive callback; other ids are logged as invalid. */
     u32 *controlBlock = (u32 *)&kWudControlBlock;
