@@ -49,7 +49,7 @@ typedef struct OverlayQuad {
 } OverlayQuad;
 
 /* One node of the background-quad list whose head is gBackQuadListHead; the allocator
- * tag lbl_803403CC names these "gBack tracker".  addBackgroundQuad links a node in at
+ * tag gBackTrackerAllocTag names these "gBack tracker".  addBackgroundQuad links a node in at
  * the end, removeBackgroundQuad unlinks one by payload and frees it. */
 typedef struct QuadNode {
     void *payload;         /* 0x00: the OverlayQuad this node tracks */
@@ -77,7 +77,7 @@ typedef struct QuadVtx {
 
 
 extern char gBackLeakWarning[];
-extern char lbl_803403CC[];
+extern char gBackTrackerAllocTag[];
 extern char gBackForgetWarning[];
 int countBackgroundQuads(void);
 void releaseBackgroundQuad(void *);
@@ -144,7 +144,7 @@ void fn_80128668(void *); /* operator-delete thunk for background-quad objects *
 int getCurrentUIContext(void);
 void transformPoint(void *, void *, int);
 /* Append one background overlay quad to the tracker list gBackQuadList: allocate
- * a 0xC-byte "gBack tracker" node (lbl_803403CC), link it at the end of the list
+ * a 0xC-byte "gBack tracker" node (gBackTrackerAllocTag), link it at the end of the list
  * and initialize it as {payload = quad, refCount = 1, next = 0}.  A NULL quad is
  * ignored; createOverlayQuad calls this for every new quad and removeBackgroundQuad
  * unlinks the node again when the quad goes away. */
@@ -153,14 +153,14 @@ void addBackgroundQuad(OverlayQuad *quad) {
     if (quad == 0) return;
     node = gBackQuadList;
     if (node == 0) {
-        node = operatorNew(0xc, lbl_803403CC);
+        node = operatorNew(0xc, gBackTrackerAllocTag);
         gBackQuadList = node;
         *(void **)node = quad;
         *(int *)((char *)gBackQuadList + 4) = 1;
         *(void **)((char *)gBackQuadList + 8) = 0;
     } else {
         while (node->next != 0) node = node->next;
-        node->next = operatorNew(0xc, lbl_803403CC);
+        node->next = operatorNew(0xc, gBackTrackerAllocTag);
         node = node->next;
         node->payload = quad;
         node->refCount = 1;
