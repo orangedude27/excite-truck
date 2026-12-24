@@ -25,13 +25,9 @@ extern float QueryGroundHeightAtXZ(void *, float, float);
 extern int sKeyCirclePoint, sKeyCircleRadius;
 extern unsigned char jumpCamCircles[];
 extern void requestCameraMode(int, int, int);
-/* No-op per-entry constructor callback for the fixed-size object pool built by initArenaEventPool. */
 /* No-op per-entry constructor callback for the fixed-size object pool built by initArenaEventPool; this build leaves each slot empty. */ void arenaEventSlotCtor(void) {}
 
-extern int heartSfx, whoshSfx;
 #pragma dont_inline on
-/* Get a sound object by id (via createSoundObject) into *outObj and, if found, set
- * its float at +0x8 to sFeedbackSfxVolume (marking +0x4D when it changes). */
 /* Create the feedback SFX with this id via createSoundObject into *outObj; if its volume field (+8 float) differs from sFeedbackSfxVolume, raise the changed flag (+0x4D) and update the field. */ void createFeedbackSound(void **outObj, void *soundId) {
     void *obj = createSoundObject((int)soundId, 0);
     float value;
