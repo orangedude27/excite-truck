@@ -278,7 +278,7 @@ copied:
  * Returns NULL when nothing could be opened or built. */
 /* Look up the LineInfo cache slot filed under `name`, building and filing it if absent, and return its resource with the reference count bumped (NULL when it cannot be built). */ extern "C" void *lookupLineInfo(char *name)
 {
-  Key64 keyName;
+      LineInfoKey keyName;
   char baseNameBuf[0x80];
   unsigned char *cachedEntry;
   int slotIndex;
