@@ -1175,7 +1175,7 @@ extern void OSReport(const char *msg, ...);
 extern void OSReport(const char *msg, ...);
 
 extern const char wudDeviceStatusCallbackStr[];
-extern const char lbl_80313BCC[];
+extern const char wudUsbFatalErrorWarningStr[];
 extern const char lbl_805590A4;
 extern char lbl_8031A620[];
 extern u8 lbl_8055DC90;
@@ -29493,7 +29493,7 @@ void btaHhCoClose(void) {
 void WUDDeviceStatusCallback(u32 deviceStatus) {
     debugPrint(wudDeviceStatusCallbackStr);
     if (deviceStatus == 2) {
-        OSReport(lbl_80313BCC);
+        OSReport(wudUsbFatalErrorWarningStr);
     }
 }
 
