@@ -9,7 +9,7 @@ extern unsigned char *lbl_8055D8FC;
 extern unsigned int lbl_80558E18;
 extern unsigned char lbl_8037B820[];
 extern int IOS_IoctlAsync(int, int, void *, int, void *, int, void (*)(int, void *), void *);
-extern unsigned char lbl_8055D8E1;
+extern unsigned char sCallbackInProgress;
 extern unsigned char lbl_8055D900;
 extern int lbl_8055D8F4;
 extern unsigned char lbl_8037B8C0[];
@@ -265,7 +265,7 @@ void __DVDPrintFatalMessage(void) {
 #pragma scheduling 750
 int doTransactionCallback(int intType, void *context) {
 #define requestInProgress  lbl_8055D8E0
-#define callbackInProgress lbl_8055D8E1
+#define callbackInProgress sCallbackInProgress
 #define breakRequested     lbl_8055D900
 #define readLength         lbl_8055D8F4
 #define DVD_LOW_CTX_MAGIC  0xFEEBDAED
@@ -320,13 +320,13 @@ int doPrepareCoverRegisterCallback(int result, void *context) {
         *(unsigned int *)((char *)context + 0xC) = 0xFEEBDAED;
     } else {
         if (*(unsigned int *)context != 0) {
-            lbl_8055D8E1 = 1;
+            sCallbackInProgress = 1;
             if (lbl_8055D900 == 1) {
                 lbl_8055D900 = 0;
                 status |= 8;
             }
             ((int (*)(int))*(unsigned int *)context)(status);
-            lbl_8055D8E1 = 0;
+            sCallbackInProgress = 0;
         }
     }
     *(unsigned char *)((char *)context + 8) = 0;
