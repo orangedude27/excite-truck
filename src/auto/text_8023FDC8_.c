@@ -23,6 +23,3 @@ void fn_8023FDC8(void) {
     lbl_8055F1DC = 0xFFFF0000;
     lbl_8055F1D8 = 0x7F000000;
 }
-#pragma opt_dead_assignments reset
-#pragma opt_propagation reset
-#pragma scheduling on
