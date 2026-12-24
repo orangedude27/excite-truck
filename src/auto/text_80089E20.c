@@ -716,7 +716,7 @@ extern u8 hidHostCb[];
 extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 report_id, BT_HDR *pbuf);
 typedef s32 hidh_trans_t;
 extern u8 hidh_conn_snd_data(u8 dev_handle, hidh_trans_t trans_type, u8 param, u16 data, u8 report_id, BT_HDR *buf);
-extern u8 lbl_8031787C[];
+extern u8 hiddDisconnectStr[];
 extern char hidControlRegistrationFailedStr[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
@@ -2998,7 +2998,7 @@ extern u8 hidh_conn_initiate();
 #pragma pop
 #pragma pop
 
-extern u8 lbl_8031787C[];
+extern u8 hiddDisconnectStr[];
 
 
 extern char lbl_8031799C[];
@@ -3348,7 +3348,7 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
             /* hidh_conn_disconnect(dhandle): the device is unplugging from us. */
             p_dev = hh_cb_dev(dhandle);
             if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
-                bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_8031787C); /* "HID - disconnect" */
+                bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, hiddDisconnectStr); /* "HID - disconnect" */
             }
             if (p_dev->conn.ctrl_cid != 0 ||
                 p_dev->conn.intr_cid != 0) {

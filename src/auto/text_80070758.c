@@ -718,7 +718,7 @@ extern u8 hidHostCb[];
 extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 report_id, BT_HDR *pbuf);
 typedef s32 hidh_trans_t;
 extern u8 hidh_conn_snd_data(u8 dev_handle, hidh_trans_t trans_type, u8 param, u16 data, u8 report_id, BT_HDR *buf);
-extern u8 lbl_8031787C[];
+extern u8 hiddDisconnectStr[];
 extern char hidControlRegistrationFailedStr[];
 extern void *l2cu_find_ccb_by_cid(void *, u16);
 extern u8 sBtaDmSearch[];
@@ -17709,7 +17709,7 @@ u8 hidh_conn_disconnect(u32 deviceIndex) {
 
     connBase = hidHostCb + deviceIndex * 0x34;
     if (hidHostCb[0x401] >= 4) {
-        bteLogMsg0(0x1E0003, lbl_8031787C);
+        bteLogMsg0(0x1E0003, hiddDisconnectStr);
     }
     if (*(u16 *)(connBase + 0x14) == 0) {
         if (*(u16 *)(connBase + 0x16) == 0) {
@@ -17730,7 +17730,7 @@ done:
     return 0;
 }
 
-extern u8 lbl_8031787C[];
+extern u8 hiddDisconnectStr[];
 void hidh_sec_check_complete_term(u8 *bd_addr, void *p_ref_data, u8 res) {
     /* HID security procedure callback: on success when connection is in pairing state, send L2CAP connect response and config request; on failure, mark failure and disconnect any active L2CAP channels. */
     u8 *hidhCb = hidHostCb;
@@ -17748,7 +17748,7 @@ void hidh_sec_check_complete_term(u8 *bd_addr, void *p_ref_data, u8 res) {
         *(u16 *)(conn + 0x1A) = 0xF;
         connRec = hidHostCb + connIndex * 0x34;
         if (hidHostCb[0x401] >= 4) {
-            bteLogMsg0(0x1E0003, lbl_8031787C);
+            bteLogMsg0(0x1E0003, hiddDisconnectStr);
         }
         if (*(u16 *)(connRec + 0x14) != 0 || *(u16 *)(connRec + 0x16) != 0) {
             connRec[0x10] = 5;
@@ -18343,7 +18343,7 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
             /* hidh_conn_disconnect(dhandle): the device is unplugging from us. */
             p_dev = hh_cb_dev(dhandle);
             if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT) {
-                bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_8031787C); /* "HID - disconnect" */
+                bteLogMsg0(TRACE_LAYER_HID | TRACE_TYPE_EVENT, hiddDisconnectStr); /* "HID - disconnect" */
             }
             if (p_dev->conn.ctrl_cid != 0 ||
                 p_dev->conn.intr_cid != 0) {
