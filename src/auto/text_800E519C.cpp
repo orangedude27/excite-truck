@@ -100,7 +100,7 @@ extern const char sndAxManagerCppName[];
 extern const char zeroBufferNotCreatedMsg[];
 extern const char sndBasicSoundCppName[];
 extern const char assertVolumePositiveMsg[];
-extern const char lbl_80322858[];
+extern const char assertPitchRangeMsg[];
 extern const char lbl_80322708[];
 extern const char lbl_80322734[];
 extern "C" unsigned int GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6detail4Util7RefTypeUlPCv(unsigned char, unsigned int, const void *);
@@ -4937,7 +4937,7 @@ extern "C" void SetVolume__Q46nw4hbm3snd6detail10BasicSoundFfi(void *this_, floa
 extern "C" void SetInitialVolume__Q46nw4hbm3snd6detail10BasicSoundFf_800E9AAC(void *sound, float volume) {
     /* Sets the initial volume at +0x98, asserting that volume is non-negative. */
     if (!(volume >= 0.0f)) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x234, lbl_80322858);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndBasicSoundCppName, 0x234, assertPitchRangeMsg);
     }
     *(float *)((char *)sound + 0x98) = volume;
 }
