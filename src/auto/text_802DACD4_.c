@@ -30,6 +30,9 @@ typedef struct {
 #pragma pool_strings off
 #pragma readonly_strings off
 void initDebugFont(void) {
+    /* Allocate the OSFontData block, load the ROM font and create its texture:
+       looking up sGlyphLookupChar finds the glyph sheet that becomes the
+       texture source; on font-init failure the block is freed and cleared. */
     volatile int b, c, d;
     int font;
     setHeapPendingSize(0x20);
@@ -54,19 +57,19 @@ void initDebugFont(void) {
     d = 0;
     OSGetFontTexture(sGlyphLookupChar, &sGlyphSheet, (int *)&c, (int *)&d, (int *)&b);
     {
-        unsigned char config[0x34];
-        unsigned char cfg2[0x20];
-        memset(config, 0, 0x34);
-        *(int *)(config + 4) = 1;
-        *(int *)config = 0x48;
-        *(int *)(config + 0x20) = 1;
-        *(int *)(config + 0x24) = 0x200;
-        *(int *)(config + 0x28) = 0x200;
-        memset(cfg2, 0, 0x20);
-        *(int *)cfg2 = 0;
-        *(int *)(cfg2 + 4) = sGlyphSheet;
-        *(void **)(config+0x2c) = cfg2;
-        gDebugFontTexture = drCreateTexture(config, sRomTextureName);
+        unsigned char texConfig[0x34];
+        unsigned char texSource[0x20];
+        memset(texConfig, 0, 0x34);
+        *(int *)(texConfig + 4) = 1;
+        *(int *)texConfig = 0x48;
+        *(int *)(texConfig + 0x20) = 1;
+        *(int *)(texConfig + 0x24) = 0x200;
+        *(int *)(texConfig + 0x28) = 0x200;
+        memset(texSource, 0, 0x20);
+        *(int *)texSource = 0;
+        *(int *)(texSource + 4) = sGlyphSheet;
+        *(void **)(texConfig+0x2c) = texSource;
+        gDebugFontTexture = drCreateTexture(texConfig, sRomTextureName);
     }
 }
 #pragma pop
