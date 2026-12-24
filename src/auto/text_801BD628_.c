@@ -7,7 +7,6 @@ static inline void Vec801BD_Copy(Vec801BD *dst, const Vec801BD *src) {
     dst->x = x; dst->y = y; dst->z = z;
 }
 typedef struct { float x, y, z, w; } Vec4;
-typedef Vec4 V4_801BDA74;
 extern float massPosBound;
 __declspec(section ".sdata") extern char csListTag[];
 __declspec(section ".sdata") extern char ccListTag[];
