@@ -1,3 +1,6 @@
+// nw4hbm::lyt::Layout - the root object of a layout resource. It owns the pane tree,
+// the group container and the animation transform list, builds them from the data
+// blocks of a binary layout file, and forwards drawing/animation to the root pane.
 #include "revolution/hbm/nw4hbm/lyt/layout.h"
 
 #include "revolution/hbm/nw4hbm/lyt/bounding.h"
