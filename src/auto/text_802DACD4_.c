@@ -26,48 +26,50 @@ typedef struct {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_802DACD4(void) {
- register const char *message=lbl_8034C918;
- volatile int b,c,d;
- int font;
- setHeapPendingSize(0x20);
- if ((unsigned short)OSGetFontEncode()==0) {
-  font=0x20120;
- } else {
-  font=0x120F00;
- }
- gDebugFontTextBlock=taggedMemAlloc((void *)message,font);
- font=OSInitFont();
- if (OSGetFontEncode()==0x120F00) Abend_Log(message+0xC);
- if (font==0) {
-  Abend_Log(message+0x30);
-  freeRingAllocBlock(gDebugFontTextBlock);
-  gDebugFontTextBlock=0;
-  return;
- }
- b=0;
- *(volatile int *)&lbl_8055FE7C=0;
- c=0;
- d=0;
- OSGetFontTexture(lbl_8055D130,&lbl_8055FE7C,(int *)&c,(int *)&d,(int *)&b);
- {
-  unsigned char config[0x34];
-  unsigned char cfg2[0x20];
-  memset(config,0,0x34);
-  *(int *)(config+4)=1;
-  *(int *)config=0x48;
-  *(int *)(config+0x20)=1;
-  *(int *)(config+0x24)=0x200;
-  *(int *)(config+0x28)=0x200;
-  memset(cfg2,0,0x20);
-  *(int *)cfg2=0;
-  *(int *)(cfg2+4)=lbl_8055FE7C;
-  *(void **)(config+0x2c)=cfg2;
-  gDebugFontTexture=drCreateTexture(config,lbl_8055D138);
- }
+    volatile int b, c, d;
+    int font;
+    setHeapPendingSize(0x20);
+    if ((unsigned short)OSGetFontEncode() == 0) {
+        font = 0x20120;
+    } else {
+        font = 0x120F00;
+    }
+    gDebugFontTextBlock = taggedMemAlloc("OSFontData", font);
+    font = OSInitFont();
+    if (OSGetFontEncode() == 0x120F00)
+        Abend_Log("bootscrn: using SJIS font encoding");
+    if (font == 0) {
+        Abend_Log("dr: can't init ROM font!");
+        freeRingAllocBlock(gDebugFontTextBlock);
+        gDebugFontTextBlock = 0;
+        return;
+    }
+    b = 0;
+    *(volatile int *)&lbl_8055FE7C = 0;
+    c = 0;
+    d = 0;
+    OSGetFontTexture(lbl_8055D130, &lbl_8055FE7C, (int *)&c, (int *)&d, (int *)&b);
+    {
+        unsigned char config[0x34];
+        unsigned char cfg2[0x20];
+        memset(config, 0, 0x34);
+        *(int *)(config + 4) = 1;
+        *(int *)config = 0x48;
+        *(int *)(config + 0x20) = 1;
+        *(int *)(config + 0x24) = 0x200;
+        *(int *)(config + 0x28) = 0x200;
+        memset(cfg2, 0, 0x20);
+        *(int *)cfg2 = 0;
+        *(int *)(cfg2 + 4) = lbl_8055FE7C;
+        *(void **)(config + 0x2c) = cfg2;
+        gDebugFontTexture = drCreateTexture(config, lbl_8055D138);
+    }
 }
 #pragma pop
-#pragma scheduling on
 
 /* Free debug font/text resources initialized by fn_802DACD4, if present. */
 /* Free the debug font/text resources allocated at init, if present. */ void freeDebugFontResources(void) {
