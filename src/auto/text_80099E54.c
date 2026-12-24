@@ -1117,7 +1117,7 @@ static inline u8 hh_get_trans_status(s32 result) {
 extern void initTimerListQueue(void *);
 extern void btaPostTaskMsg(void *);
   extern void bteLogMsg1(u32 code, void *msg, u16 param);
-  extern char lbl_803196B8[];
+  extern char rfcLcidTraceStrs[];
 extern char lbl_803164F4[];
 extern char lbl_80319D48[];
 extern char lbl_80319EC0[];
@@ -22797,7 +22797,7 @@ void RFCOMM_ConnectInd(BD_ADDR bd_addr, UINT16 lcid, UINT16 psm, UINT8 id) {
 #pragma opt_propagation off
 void RFCOMM_ConnectCnf(u16 arg0, s16 arg1) {
     s32 index = (s32)arg0 - 0x40;
-    char *trace_msg = lbl_803196B8;
+    char *trace_msg = rfcLcidTraceStrs;
     u16 lcid = arg0;
     void *port;
     u16 port_lcid;
@@ -22805,7 +22805,7 @@ void RFCOMM_ConnectCnf(u16 arg0, s16 arg1) {
 
     if (index >= 10) {
         if (lbl_803C4828[0x414] >= 1)
-            bteLogMsg1(0x90000, lbl_803196B8, lcid);
+            bteLogMsg1(0x90000, rfcLcidTraceStrs, lcid);
         port = NULL;
     } else {
         port = *(void **)(lbl_803C4828 + index * 4 + 0x3C);
@@ -22813,7 +22813,7 @@ void RFCOMM_ConnectCnf(u16 arg0, s16 arg1) {
             port_lcid = *(u16 *)((u8 *)port + 0x68);
             if (port_lcid != lcid) {
                 if (lbl_803C4828[0x414] >= 2)
-                    bteLogMsg2(0x90001, lbl_803196B8 + 0x1C, lcid, port_lcid);
+                    bteLogMsg2(0x90001, rfcLcidTraceStrs + 0x1C, lcid, port_lcid);
                 port = NULL;
             }
         }
@@ -22829,7 +22829,7 @@ void RFCOMM_ConnectCnf(u16 arg0, s16 arg1) {
 #pragma pop
 void RFCOMM_ConfigInd(u32 arg0, u8 *arg1) {
     s32 index = (s32)arg0 - 0x40;
-    char *trace_msg = lbl_803196B8;
+    char *trace_msg = rfcLcidTraceStrs;
     void *port;
     u16 port_lcid;
     if (index >= 10) {
@@ -22857,7 +22857,7 @@ void RFCOMM_ConfigInd(u32 arg0, u8 *arg1) {
 
 void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
     s32 index = (s32)arg0 - 0x40;
-    char *trace_msg = lbl_803196B8;
+    char *trace_msg = rfcLcidTraceStrs;
     void *port;
     u16 port_lcid;
     if (index >= 10) {
@@ -22890,7 +22890,7 @@ void RFCOMM_QoSViolationInd_800911DC(void) {
 }
 
 void RFCOMM_DisconnectInd(u16 arg0, s32 arg1) {
-    register char *messages = lbl_803196B8;
+    register char *messages = rfcLcidTraceStrs;
     s32 temp_r0 = arg0 - 0x40;
     void *var_r30;
 
@@ -23079,7 +23079,7 @@ void RFCOMM_BufDataInd(u32 lcid, BT_HDR *p_buf) {
 #pragma push
 #pragma opt_common_subs off
 void RFCOMM_CongestionStatusInd(UINT16 lcid, BOOLEAN is_congested) {
-    register char *messages = lbl_803196B8;
+    register char *messages = rfcLcidTraceStrs;
     void *p_mcb;
     s32 index;
     u16 mcb_lcid;
