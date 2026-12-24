@@ -706,7 +706,7 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
     }
     return &lbl_80407F6C;
 }
-/* EmissionManager deleting destructor: destroys embedded subobjects/arrays and optionally frees the object. */
+/* AxManager deleting destructor: destroys the embedded subobject arrays and optionally frees the object. */
 extern "C" void *__dt__Q46nw4hbm3snd6detail9AxManagerFv(void *self, int deleteFlag) {
     if (self != 0) {
         __array_delete((char *)self + 0x6ccc, (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8, 0xc, 3);
