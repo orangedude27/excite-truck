@@ -17,7 +17,7 @@ extern const char lbl_80302848[];
 extern unsigned char sIpcReady;
 extern unsigned char sContextsReady;
 extern char *sDevicePathBuf;
-extern const char lbl_80558E20[8];
+extern const char sDiDevicePath[8];
 extern int IPCCltInit(void);
 extern void *IPCGetBufferLo(void);
 extern void *IPCGetBufferHi(void);
@@ -481,7 +481,7 @@ int DVDLowInit(void) {
         }
     }
 
-    strncpy(sDevicePathBuf, lbl_80558E20, 32);
+    strncpy(sDevicePathBuf, sDiDevicePath, 32);
     result = IOS_Open(sDevicePathBuf, 0);
     lbl_80558E18 = result;
 
