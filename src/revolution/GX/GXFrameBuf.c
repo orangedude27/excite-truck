@@ -9,7 +9,7 @@ static GXRenderModeObj GXNtsc480Prog = { /* unused: absent from the original ima
     2, 640, 480, 480, 40, 0, 640, 480, 0, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 0, 0, 21, 22, 21, 0, 0 }
 };
 
-GXRenderModeObj GXNtsc480ProgSoft = {
+static GXRenderModeObj GXNtsc480ProgSoft = { /* unused: absent from the original image */
     2, 640, 480, 480, 40, 0, 640, 480, 0, 0, 0, { 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6 }, { 8, 8, 10, 12, 10, 8, 8 }
 };
 
