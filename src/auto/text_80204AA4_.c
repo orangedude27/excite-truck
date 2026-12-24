@@ -287,7 +287,7 @@ extern "C" void Abend_Panic(const char *, ...);
 #pragma cplusplus reset
 
 __declspec(section ".sdata") extern const char sYesString[];
-__declspec(section ".sdata") extern const char lbl_8055B4B8[];
+__declspec(section ".sdata") extern const char sTrueString[];
 #pragma cplusplus on
 /* Is the current scene's difficulty setting `name` switched on?  The setting is
  * looked up in the difficulty info block buildDifficultyInfo published in sDifficultyInfo:
@@ -300,7 +300,7 @@ __declspec(section ".sdata") extern const char lbl_8055B4B8[];
     #define KEY_FORMAT      sDifficultyKeyFormat  /* "%s_%s" */
     #define NOT_FOUND_MSG   sDifficultyNotFoundMsg  /* Difficulty: "%s" was not found */
     #define YES_STRING      sYesString  /* "yes" */
-    #define TRUE_STRING     lbl_8055B4B8  /* "true" */
+    #define TRUE_STRING     sTrueString  /* "true" */
     class DifficultySet {
     public:
         virtual void unused0();
@@ -587,7 +587,7 @@ inline DiffLookup802054EC::DiffLookup802054EC(int type, int stageIndex) {
     #define STAGE_KEY_FORMAT sDifficultyKeyFormat /* "%s_%s" */
     #define NOT_FOUND_PANIC  sDifficultyNotFoundMsg /* 'Difficulty: "%s" was not found' */
     #define YES_VALUE        sYesString /* "yes" */
-    #define TRUE_VALUE       lbl_8055B4B8 /* "true" */
+    #define TRUE_VALUE       sTrueString /* "true" */
     #define KEY_BUF_SIZE     0x64
     DiffLookup802054EC lookup(typeIndex, stageIndex);
     char keyBuf[KEY_BUF_SIZE];
