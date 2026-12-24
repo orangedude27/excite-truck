@@ -72,11 +72,11 @@ typedef struct QuadVtx {
 #define RAND_SCALE lbl_80563608   /* 1.0e7f: fixed-point scale of the random
                                     * steps updateOverlayQuadWander adds to a quad */
 #define gBackQuadList gBackQuadListHead /* head of the OverlayQuad list (QuadNode) */
-#define gBackLeakMsg lbl_80340394  /* "gBack: Some backgrounds still set, deallocating now:" */
+#define gBackLeakMsg gBackLeakWarning  /* "gBack: Some backgrounds still set, deallocating now:" */
 #define gBackNotFoundMsg lbl_80340408 /* "Asked to forget background %s that I don't remeber." */
 
 
-extern char lbl_80340394[];
+extern char gBackLeakWarning[];
 extern char lbl_803403CC[];
 extern char lbl_80340408[];
 int countBackgroundQuads(void);
