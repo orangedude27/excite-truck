@@ -63,8 +63,6 @@ void SetTagProcessorImpl(Pane* pPane, ut::TagProcessorBase<wchar_t>* pTagProcess
 namespace nw4hbm {
 namespace lyt {
 
-MEMAllocator* Layout::mspAllocator;
-
 Layout::Layout() :
     mpRootPane(NULL),
     mpGroupContainer(NULL),
