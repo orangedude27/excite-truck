@@ -809,7 +809,7 @@ extern "C" signed long SoundMgr_isPositionalClass(void* soundMgr, signed long sn
     }
 }
 
-extern char lbl_8033BE80[];
+extern char sSoundMgrRemoveNotFoundMsg[];
 #pragma push
 #pragma opt_common_subs off
 extern "C" void SoundMgr_removeSound(void* arg0, void* arg1) {
@@ -836,7 +836,7 @@ extern "C" void SoundMgr_removeSound(void* arg0, void* arg1) {
             h->ents[j].ptr--;
         }
     } else {
-        Abend_Panic(lbl_8033BE80, (char*)arg1 + 0x37);
+        Abend_Panic(sSoundMgrRemoveNotFoundMsg, (char*)arg1 + 0x37);
     }
 }
 #pragma pop
