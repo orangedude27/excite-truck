@@ -209,6 +209,7 @@ void fn_8012766C(void) {
         if (*c.p != NULL) (*c.p)(0);
     }
 }
+#pragma pop
 
 #pragma scheduling on
 /* Reset the sound system: clear all channel/group state, then mark the active channels and groups. */ void resetSoundSystem(void* alarm) {
