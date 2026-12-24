@@ -689,10 +689,6 @@ int fn_8003AC24(void *arg0) {
 }
 #pragma scheduling reset
 
-/* DVDLow async raw-DI command 0x8D: build a 0x20-byte command block (command byte,
- * length and input) in the next command-buffer slot and submit it through
- * IOS_IoctlAsync using buffer/length as the transfer. Frees the claimed context
- * if dispatch fails; returns 0 on failure, else 1. */
 /* Queue an asynchronous DVD low-level unencrypted read (ioctl 0x8D): build the command block in the next buffer slot with the transfer length and disc offset, submit it with buffer/length as the data transfer, and release the claimed context slot if dispatch fails. Returns 0 on failure, 1 on success. */ int DVDLowUnencryptedReadAsync(void *buffer, int length, int offset, void *callback) {
     const char *msgBase = lbl_80302848;
     unsigned int one = 1;
