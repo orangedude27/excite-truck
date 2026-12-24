@@ -194,7 +194,7 @@ struct HomeBtn2Resources {
     i = 0;
     do {
         if (*callback != 0)
-            ((void (*)(void *, ...))Abend_Panic)(HOMEBTN2_UNREMOVED_MSG, (void *)*callback);
+            ((void (*)(void *, ...))Abend_Panic)(gHomeBtn2UnremovedMsg, (void *)*callback);
         ++i;
         ++callback;
     } while (i < HOMEBTN2_CALLBACK_COUNT);
