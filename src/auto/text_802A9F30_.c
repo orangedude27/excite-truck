@@ -3,7 +3,7 @@
 extern char s_floatEpsilon[];
 extern float sEffectHalf, sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, lbl_80564AA8;
 extern const double lbl_80564A40;
-extern double lbl_80564AA0;
+extern double sWaveAnglePeriod;
 extern unsigned char lbl_8055F92C;
 extern unsigned char randomIntInRange(int, int, int);
 extern float randFloatBetween(float, float);
@@ -1028,7 +1028,7 @@ void fn_802AB770(int arg0) {
     extern float sFloatZero, sEffectHalf, sUnity;
     extern float sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude;
     extern float lbl_80564AA8, lbl_80564AAC;
-    extern double lbl_80564AA0;
+    extern double sWaveAnglePeriod;
     extern int gSavedTintDrawState[4];
     extern double __fabs(double);
     extern float readFrameTime(void);
@@ -1074,7 +1074,7 @@ void fn_802AB770(int arg0) {
     angleBelowLimit = angle < sWaveAngleMax;
     active = 1;
     if (angleBelowLimit != 0) {
-        angleValue = (float)fmodThunk(angle, lbl_80564AA0);
+        angleValue = (float)fmodThunk(angle, sWaveAnglePeriod);
         angleWithinLimit = angleValue > sWavePhaseStep;
         if (angleWithinLimit == 0)
             active = 0;
@@ -1324,7 +1324,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     angleBelowLimit = angle < sWaveAngleMax;
     active = 1;
     if (angleBelowLimit != 0) {
-        angleValue = (float)fmodThunk(angle, lbl_80564AA0);
+        angleValue = (float)fmodThunk(angle, sWaveAnglePeriod);
         angleWithinLimit = angleValue > sWavePhaseStep;
         if (angleWithinLimit == 0)
             active = 0;
@@ -1377,7 +1377,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
 extern float sEffectHalf, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, lbl_80564AA8;
-extern double lbl_80564AA0;
+extern double sWaveAnglePeriod;
 extern unsigned char lbl_8055F92C;
 unsigned char randomIntInRange(int, int, int);
 float randFloatBetween(float, float);
