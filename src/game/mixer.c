@@ -6,7 +6,7 @@
 extern char sNullMixerName[];
 extern char sNullMixerVtable[];
 extern char sMixerName;
-extern void *lbl_8055B4D8;
+extern void *gSoundModeSetting;
 extern int lbl_8055B4DC;
 extern char sMixerConfigKey;
 extern void *operatorNew(int, void *);
@@ -137,7 +137,7 @@ void ReloadMixerSettings(void) {
  * MIXER_DEVICE_MAX device pointers, the number registered at +0x18 and the
  * selected device at +0x1C; the selected device doubles as the "mixer" option,
  * so the options module reads and writes that field directly. */
-#define gSoundMode (*(int *)&lbl_8055B4D8)     /* the sound mode the mixer runs in */
+#define gSoundMode (*(int *)&gSoundModeSetting)     /* the sound mode the mixer runs in */
 #define NULL_MIXER_NAME sNullMixerName           /* "Null Mixer": operator-new tag */
 #define NULL_MIXER_VTABLE sNullMixerVtable         /* the null backend's vtable */
 #define CONFIG_KEY_MIXER sMixerConfigKey          /* "mixer": the selected device */
@@ -386,7 +386,7 @@ void NullMixerSetSoundMode(void) {
     Abend_Log(MIXER_SET_SOUND_MODE_NOOP_MSG);
 }
 #undef MIXER_SET_SOUND_MODE_NOOP_MSG
-extern void *lbl_8055B4D8;
+extern void *gSoundModeSetting;
 /* Get the configured sound mode (0/1/2, set in initSoundMixer from config). */
 /* Get the configured sound mode (0/1/2, set in initSoundMixer from config). */ int getSoundMode(void) {
     return gSoundMode;
