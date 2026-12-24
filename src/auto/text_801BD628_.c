@@ -119,65 +119,55 @@ void fn_801BD808(void) {
     float *o29;
     void *o28;
     void *o27;
-    struct { float q[7][4]; float m[4][4]; float buf[78]; } tmp;
-    float z, s, c;
-    float z2, one;
-    o30 = (float *)(massRecords + idx * 0xB0);
+    V4_801BDA74 v0, v1, v2, v3;
+    V4_801BDA74 q, a0, a1, a2, z0, z1, z2;
+    float buf[78];
+    float angle;
+    float c;
+    float s;
+
     vehicleSlotIndex = idx + 1;
-    o29 = (float *)(csRecords + idx * 0x1F0);
-    o28 = (void *)(ccRecords + idx * 0x190);
-    o27 = (void *)(cxBuffer + idx * 0x14);
+    o30 = (float *)(massRecords + (idx * 0xB0));
+    o29 = (float *)(csRecords + (idx * 0x1F0));
+    o28 = (void *)(ccRecords + (idx * 0x190));
+    o27 = (void *)(cxBuffer + (idx * 0x14));
     memset(o30, 0, 0xB0);
     memset(o29, 0, 0x1F0);
     memset(o28, 0, 0x190);
     memset(o27, 0, 0x14);
     invalidateIndex(o27);
-    z = lbl_80562838;
-    {
-        float two, eps, hz, m33, m23, m13, m03;
-        two = lbl_8056284C;
-        o30[0] = z;
-        eps = lbl_80562850;
-        o30[1] = two;
-        hz = lbl_80562854 * z;
-        o30[2] = z;
-        m33 = tmp.m[3][3];
-        o30[3] = m33;
-        o30[0x14] = z;
-        m23 = tmp.m[2][3];
-        o30[0x15] = z; o30[0x16] = z; o30[0x17] = m23;
-        m13 = tmp.m[1][3];
-        o30[0x18] = z; o30[0x19] = z; o30[0x1a] = eps;
-        m03 = tmp.m[0][3];
-        o30[0x1b] = m13;
-        o30[0x28] = z; o30[0x29] = z; o30[0x2a] = z;
-        tmp.m[3][0] = z; tmp.m[3][1] = two; tmp.m[3][2] = z;
-        tmp.m[2][0] = z; tmp.m[2][1] = z; tmp.m[2][2] = z;
-        tmp.m[1][0] = z; tmp.m[1][1] = z; tmp.m[1][2] = eps;
-        tmp.m[0][0] = z; tmp.m[0][1] = z; tmp.m[0][2] = z;
-        o30[0x2b] = m03;
-        c = (float)cos(hz);
-        s = (float)sin(lbl_80562854 * z);
-    }
-    z2 = lbl_80562838;
-    one = lbl_8056283C;
-    o30[0x10] = z2; o30[0x11] = z2; o30[0x12] = s; o30[0x13] = c;
-    o30[4] = one; o30[5] = z2; o30[6] = z2; o30[7] = tmp.q[5][3];
-    o30[8] = z2; o30[9] = one; o30[10] = z2; o30[11] = tmp.q[4][3];
-    o30[12] = z2; o30[13] = z2; o30[14] = one; o30[15] = tmp.q[3][3];
-    o29[0x64] = z2; o29[0x65] = z2; o29[0x66] = z2; o29[0x67] = z2;
-    o29[0x68] = z2; o29[0x69] = z2; o29[0x6a] = z2; o29[0x6b] = z2;
-    o29[0xc] = z2; o29[0xd] = z2; o29[0xe] = z2;
-    tmp.q[6][0] = z2; tmp.q[6][1] = z2; tmp.q[6][2] = s; tmp.q[6][3] = c;
-    tmp.q[5][0] = one; tmp.q[5][1] = z2; tmp.q[5][2] = z2;
-    tmp.q[4][0] = z2; tmp.q[4][1] = one; tmp.q[4][2] = z2;
-    tmp.q[3][0] = z2; tmp.q[3][1] = z2; tmp.q[3][2] = one;
-    tmp.q[2][0] = z2; tmp.q[2][1] = z2; tmp.q[2][2] = z2; tmp.q[2][3] = z2;
-    tmp.q[1][0] = z2; tmp.q[1][1] = z2; tmp.q[1][2] = z2; tmp.q[1][3] = z2;
-    tmp.q[0][0] = z2; tmp.q[0][1] = z2; tmp.q[0][2] = z2; tmp.q[0][3] = z2;
-    o29[0xf] = z2;
-    ((void (*)())initVehicleParamsDefaults)(tmp.buf);
-    ((void (*)(int, void *))fn_801BDA74)(idx, tmp.buf);
+
+    v0.x = 0.0f; v0.y = 2.0f; v0.z = 0.0f;
+    o30[0] = v0.x; o30[1] = v0.y; o30[2] = v0.z; o30[3] = v0.w;
+    v1.x = 0.0f; v1.y = 0.0f; v1.z = 0.0f;
+    o30[0x14] = v1.x; o30[0x15] = v1.y; o30[0x16] = v1.z; o30[0x17] = v1.w;
+    v2.x = 0.0f; v2.y = 0.0f; v2.z = 0.0001f;
+    o30[0x18] = v2.x; o30[0x19] = v2.y; o30[0x1a] = v2.z; o30[0x1b] = v2.w;
+    v3.x = 0.0f; v3.y = 0.0f; v3.z = 0.0f;
+    o30[0x28] = v3.x; o30[0x29] = v3.y; o30[0x2a] = v3.z; o30[0x2b] = v3.w;
+
+    angle = 0.0f;
+    c = (float)cos(0.5f * angle);
+    s = (float)sin(0.5f * angle);
+    q.x = 0.0f; q.y = 0.0f; q.z = s; q.w = c;
+    o30[0x10] = q.x; o30[0x11] = q.y; o30[0x12] = q.z; o30[0x13] = q.w;
+
+    a0.x = 1.0f; a0.y = 0.0f; a0.z = 0.0f;
+    o30[4] = a0.x; o30[5] = a0.y; o30[6] = a0.z; o30[7] = a0.w;
+    a1.x = 0.0f; a1.y = 1.0f; a1.z = 0.0f;
+    o30[8] = a1.x; o30[9] = a1.y; o30[10] = a1.z; o30[11] = a1.w;
+    a2.x = 0.0f; a2.y = 0.0f; a2.z = 1.0f;
+    o30[12] = a2.x; o30[13] = a2.y; o30[14] = a2.z; o30[15] = a2.w;
+
+    z0.x = 0.0f; z0.y = 0.0f; z0.z = 0.0f; z0.w = 0.0f;
+    o29[0x64] = z0.x; o29[0x65] = z0.y; o29[0x66] = z0.z; o29[0x67] = z0.w;
+    z1.x = 0.0f; z1.y = 0.0f; z1.z = 0.0f; z1.w = 0.0f;
+    o29[0x68] = z1.x; o29[0x69] = z1.y; o29[0x6a] = z1.z; o29[0x6b] = z1.w;
+    z2.x = 0.0f; z2.y = 0.0f; z2.z = 0.0f; z2.w = 0.0f;
+    o29[0xC] = z2.x; o29[0xD] = z2.y; o29[0xE] = z2.z; o29[0xF] = z2.w;
+
+    initVehicleParamsDefaults(buf);
+    fn_801BDA74(idx, buf);
 }
 #pragma pop
 /* Alias of fn_80279D40: fill the 0x138-byte vehicle parameter block `params`
@@ -364,8 +354,8 @@ void fn_801BE168(int index, float (*m)[3], const float *a, const float *b) {
     int j, k, i;
     float *o, *dst;
     float m00 = m[0][0], m11 = m[1][1], m22 = m[2][2];
-    float temp2;
     float *temp;
+    float temp2;
     temp2 = *(float *)&m[3][0];
     temp = (float *)(massRecords + index * 0xB0);
     dst = temp;
