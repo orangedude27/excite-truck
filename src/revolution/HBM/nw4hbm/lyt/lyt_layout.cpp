@@ -10,7 +10,7 @@
 #define CONVERT_OFFSET_TO_PTR(type_, ptr_, offset_) reinterpret_cast<type_*>(reinterpret_cast<u32>(ptr_) + offset_)
 
 namespace {
-// pretend this is nw4hbm::lyt
+// These helpers are file-local but belong to nw4hbm::lyt, so pull both scopes in.
 using namespace nw4hbm;
 using namespace nw4hbm::lyt;
 
