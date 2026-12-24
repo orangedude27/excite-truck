@@ -782,7 +782,7 @@ extern const char lbl_803220F4[];
 extern const char lbl_803220D0[];
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" void fn_800E2F84(void *self)
+extern "C" void Shutdown__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
 {
   char *base = (char *) self;
   if ((*((unsigned char *) (base + 0x6C30))) != 0)

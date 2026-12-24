@@ -265,7 +265,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
   extern "C" void *GetInstance__Q46nw4hbm3snd6detail20RemoteSpeakerManagerFv(void);
   extern "C" void shutdownRemoteSpeakerManager(void *);
   extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
-    extern "C" void fn_800E2F84(void *);
+    extern "C" void Shutdown__Q46nw4hbm3snd6detail9AxManagerFv(void *);
     #pragma push
     #pragma small_data off
     extern u8 titleSceneStorage[];
@@ -2550,7 +2550,7 @@ extern "C" const char lbl_80326464[];
 #define sFailedAssertionResult        lbl_80326400   /* "NW4HBM:Failed assertion result" */
 
 
-#define shutdownEmissionManager       fn_800E2F84    /* EmissionManager shutdown: stop/free AxVoices, unregister AI/AUX callbacks */
+#define shutdownEmissionManager       Shutdown__Q46nw4hbm3snd6detail9AxManagerFv    /* EmissionManager shutdown: stop/free AxVoices, unregister AI/AUX callbacks */
 
 /* Shut down the nw4hbm sound system (SoundThread, TaskThread, remote speakers, emission manager) and clear the init flag, if initialized. */ extern "C" void ShutdownSoundSystemImpl(void) {
     void *manager;
