@@ -84,7 +84,7 @@ void releaseBackgroundQuad(void *);
 void Abend_Log(void *);
 extern void *gBackQuadListHead;
 extern float lbl_805635FC;
-extern float lbl_8056360C;
+extern float sQuadBasisOne;
 void updateOverlayQuadWander();
 float getFrameDeltaTime(void);
 void mat33SetRotationY(void *, float);
@@ -572,7 +572,7 @@ void setRotationFromEuler(void *matrix, const Vec3 *angles) {
 #pragma pop
 /* Resets an overlay quad to identity-like defaults: identity basis matrix, white/opaque color, and zeroed scroll state. */ void initOverlayQuad(void *quad) {
     float zero = lbl_805635FC;
-    float one = lbl_8056360C;
+    float one = sQuadBasisOne;
     *(float *)((char *)quad + 4) = zero;
     *(float *)((char *)quad + 0) = one;
     *(float *)((char *)quad + 8) = zero;
