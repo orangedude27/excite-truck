@@ -164,7 +164,6 @@ done:
 #undef DIFFICULTY_INFO
 }
 
-extern double atof(const char *);
 __declspec(section ".sdata") extern const char sDifficultyKeyFormat[];
 extern const char sDifficultyNotFoundMsg[];
 #pragma cplusplus on
