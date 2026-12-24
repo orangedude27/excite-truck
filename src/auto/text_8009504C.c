@@ -711,7 +711,7 @@ extern void btaDmSearchCancel(void);
 extern void WUDStoredLinkKeyCallback(void *);
 extern void debugPrint(const char *, ...);
 extern u8 gBtDeviceInfoArray[];
-extern char lbl_80313238[];
+extern char devicesStoredIntoScStr[];
 extern u8 btaHhCb[];
 extern u8 hidHostCb[];
 extern u8 HID_HostWriteDev(u8 dev_handle, u8 t_type, u8 param, u16 data, u8 report_id, BT_HDR *pbuf);
@@ -1462,7 +1462,7 @@ s32 wudSyncBtDeviceInfo(void) {
         index++;
     } while ((u32)index < 0xA);
 
-    debugPrint(lbl_80313238, count);
+    debugPrint(devicesStoredIntoScStr, count);
     if (SCSetBtDeviceInfoArray(gBtDeviceInfoArray) != 0) {
         return 0x19;
     }
