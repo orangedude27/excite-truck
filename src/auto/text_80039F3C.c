@@ -90,7 +90,6 @@ void cbForNandWriteFile(int writeResult) {
     }
 }
 #pragma pop
-/* NAND async step: open/create /shared2/test/dvderror.dat, or report failure via the registered callback. */
 /* Completion callback for NANDPrivateCreateAsync of /shared2/test/dvderror.dat: on success (0) or already-exists (-6), open the file for writing via NANDPrivateOpenAsync; report failure (2) through the registered callback if any step fails. */ void cbForNandCreateFile(int createResult) {
     if (createResult == 0 || createResult == -6) {
         if (NANDPrivateOpenAsync(sDvderrorPath, sNandDvderrorFileInfo, 2, cbForNandOpenFile, sNandDvderrorCmdBlock) != 0 &&
