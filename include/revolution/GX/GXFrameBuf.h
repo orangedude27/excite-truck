@@ -21,11 +21,6 @@ typedef struct _GXRenderModeObj {
     u8 vfilter[7];            // at 0x32
 } GXRenderModeObj;
 
-extern GXRenderModeObj GXNtsc480IntDf;
-extern GXRenderModeObj GXPal528IntDf;
-extern GXRenderModeObj GXEurgb60Hz480IntDf;
-extern GXRenderModeObj GXMpal480IntDf;
-
 void GXSetDispCopySrc(u16 x, u16 y, u16 w, u16 h);
 void GXSetTexCopySrc(u16 x, u16 y, u16 w, u16 h);
 
