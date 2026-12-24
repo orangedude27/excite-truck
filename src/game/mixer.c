@@ -442,8 +442,8 @@ float computeOverallMixerGain(void) {
 }
 #pragma pop
 
-/* CodeWarrior deleting-destructor helper: free a non-null object via operator delete when deleting, then return the object. */
-/* Deleting-destructor helper: frees the mixer object via operator delete (fn_80128668) when deleteFlag > 0, then returns it. */ int freeMixerObjectIfDeleting(int object, int deleteFlag) {
+/* Deleting-destructor helper: frees the mixer object via operator delete (fn_80128668) when deleteFlag > 0, then returns it. */
+int freeMixerObjectIfDeleting(int object, int deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
