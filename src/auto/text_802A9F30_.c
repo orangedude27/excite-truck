@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "math.h"
 extern char s_floatEpsilon[];
-extern float sEffectHalf, sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, lbl_80564AA8;
+extern float sEffectHalf, sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, sWaveScaleFactor;
 extern const double lbl_80564A40;
 extern double sWaveAnglePeriod;
 extern unsigned char lbl_8055F92C;
@@ -1027,7 +1027,7 @@ void fn_802AB770(int arg0) {
     extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, sUnity;
     extern float sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude;
-    extern float lbl_80564AA8, lbl_80564AAC;
+    extern float sWaveScaleFactor, lbl_80564AAC;
     extern double sWaveAnglePeriod;
     extern int gSavedTintDrawState[4];
     extern double __fabs(double);
@@ -1080,7 +1080,7 @@ void fn_802AB770(int arg0) {
             active = 0;
     }
     result = sFloatZero;
-    if (active != 0) result = lbl_80564AA8 * *(float *)(state + 0xE4) - wave;
+    if (active != 0) result = sWaveScaleFactor * *(float *)(state + 0xE4) - wave;
     obj = *(int *)(state + 0xE8);
     gSavedScaleOnFlag = setViewRangeEnabled(1);
     gSavedTintDrawState[0] = setModelColor(obj);
@@ -1332,7 +1332,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 
     result = sFloatZero;
     if (active != 0)
-        result = lbl_80564AA8 * *arg0 - wave;
+        result = sWaveScaleFactor * *arg0 - wave;
     *arg1 = result;
 }
 /* Begin a tinted draw of the vehicle: stash the state endCarTintDraw has to put
@@ -1376,7 +1376,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
-extern float sEffectHalf, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, lbl_80564AA8;
+extern float sEffectHalf, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude, sWaveScaleFactor;
 extern double sWaveAnglePeriod;
 extern unsigned char lbl_8055F92C;
 unsigned char randomIntInRange(int, int, int);
