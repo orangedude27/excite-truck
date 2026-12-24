@@ -125,7 +125,7 @@ extern "C" void detail_RemovePriorityList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm
 extern "C" void detail_InsertPriorityList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound(void *, void *);
 extern const char sndAxVoiceStrings[];
 extern const char lbl_803222F0[];
-extern const char lbl_80322438[];
+extern const char invalidFormatMsg[];
 extern const char lbl_80322010[];
 extern const char lbl_80322034[];
 extern "C" float lbl_80560FB4;
@@ -2752,14 +2752,14 @@ extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *self) {
     case 0: zeroEnd.e = zeroBuffer * 2 + 2; break;
     case 25: zeroEnd.e = zeroBuffer; break;
     case 10: zeroEnd.e = zeroBuffer >> 1; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, invalidFormatMsg); break;
     }
     posLimit = zeroEnd.e;
     switch (*(int *)((char *)self + 0x118)) {
     case 0: posLimit = zeroEnd.e + 0x200; break;
     case 25: posLimit = zeroEnd.e + 0x100; break;
     case 10: posLimit = zeroEnd.e + 0x80; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x362, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x362, invalidFormatMsg); break;
     }
     if (zeroEnd.e <= playPos.s && playPos.s < posLimit) { OSRestoreInterrupts(irqState.i); return 1; }
     OSRestoreInterrupts(irqState.i);
@@ -2806,7 +2806,7 @@ __repair_addr = (char *)(p + 0x2C);
         }
         case 25: result = position - *size; break;
         case 10: result = position - ((unsigned int)*size >> 1); break;
-        default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, lbl_80322438); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, invalidFormatMsg); break;
         }
         OSRestoreInterrupts(level);
         return result + 1;
@@ -2831,7 +2831,7 @@ __repair_addr = (char *)(p + 0x2C);
         }
         case 25: result = position - *size; break;
         case 10: result = position - ((unsigned int)*size >> 1); break;
-        default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, lbl_80322438); break;
+        default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, invalidFormatMsg); break;
         }
         OSRestoreInterrupts(level);
         return result;
@@ -2980,7 +2980,7 @@ extern "C" void SetLoopStart__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(void *self, in
         loopAddress = (dspAddress >> 1) + sampleCount;
         break;
     default:
-        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, invalidFormatMsg);
         break;
     }
     unsigned int *voice = (unsigned int *)((char *)self + channelIndex * 0x10);
@@ -3059,7 +3059,7 @@ void nw4hbm::snd::detail::AxVoice::SetLoopEnd(int channelIndex, const void *addr
         endAddress = (dspAddress >> 1) + sampleCount - 1;
         break;
     default:
-        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438);
+        Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, invalidFormatMsg);
         break;
     }
     unsigned int *entry = (unsigned int *)((char *)this + channelIndex * 0x10);
@@ -3127,7 +3127,7 @@ extern "C" void StopAtPoint__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(AxVoice *self, 
     case AX_FORMAT_ADPCM: silencePos = zeroBuffer * 2 + 2; break;
     case AX_FORMAT_PCM8: silencePos = zeroBuffer; break;
     case AX_FORMAT_PCM16: silencePos = zeroBuffer >> 1; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, invalidFormatMsg); break;
     }
     unsigned int stopAddr = (unsigned int)address;
     int stopFormat = self->format;
@@ -3141,7 +3141,7 @@ extern "C" void StopAtPoint__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(AxVoice *self, 
     }
     case AX_FORMAT_PCM8: stopPos = stopAddr + length - 1; break;
     case AX_FORMAT_PCM16: stopPos = length + (stopAddr >> 1) - 1; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, invalidFormatMsg); break;
     }
     void **slot = (void **)((char *)self + channelIndex * 0x10);
     unsigned int startHi = (unsigned int)silencePos >> 16;
@@ -3534,7 +3534,7 @@ extern "C" int GetDspAddressBySample__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hb
     }
     case 25: result = (int)(base + arg1); break;
     case 10: result = (int)((base >> 1) + arg1); break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x561, invalidFormatMsg); break;
     }
     return result;
 }
@@ -3548,7 +3548,7 @@ extern "C" int GetSampleByDspAddress__Q46nw4hbm3snd6detail7AxVoiceFPCvUlQ56nw4hb
     case 0: { unsigned int delta = sampleAddress - address * 2; result = ((delta & 15) + ((delta >> 4) * 14)) - 2; break; }
     case 25: result = sampleAddress - address; break;
     case 10: result = sampleAddress - (address >> 1); break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x583, invalidFormatMsg); break;
     }
     return result;
 }
@@ -3563,7 +3563,7 @@ extern "C" unsigned int GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hb
         break;
     case 25: sampleCount = byteCount; break;
     case 10: sampleCount = byteCount >> 1; break;
-    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x5A4, lbl_80322438); break;
+    default: Panic__Q26nw4hbm2dbFPCciPCce(sndAxVoiceStrings, 0x5A4, invalidFormatMsg); break;
     }
     return sampleCount;
 }
@@ -4927,7 +4927,7 @@ extern "C" int *getSndDummyAddress(void) {
     return &s_sndDummy;
 }
 extern const char sndAxVoiceStrings[];
-extern const char lbl_80322438[];
+extern const char invalidFormatMsg[];
 extern float panMax;
 extern float volumeMin;
 class ShutdownA { public: virtual ~ShutdownA(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual ShutdownA *get(); };
