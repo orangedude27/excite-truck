@@ -450,8 +450,8 @@ int freeMixerObjectIfDeleting(int object, int deleteFlag) {
     return object;
 }
 
-/* Trivial mixer stub: always reports 0 (false); no source callers found, likely a backend option/callback placeholder. */ int alwaysFalseMixerStub(void) {
-    // Trivial mixer helper stub; always reports 0 (false).
+/* Trivial mixer stub: always reports 0 (false); no source callers found, likely a backend option/callback placeholder. */
+int alwaysFalseMixerStub(void) {
     return 0;
 }
 
