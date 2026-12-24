@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "math.h"
 extern char s_floatEpsilon[];
-extern float sEffectHalf, lbl_80564A00, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
 extern const double lbl_80564A40;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
@@ -53,7 +53,7 @@ extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
 extern int lbl_8055CC60, lbl_8055CC64;
-extern float sFloatZero, sEffectHalf, sUnity, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
@@ -866,7 +866,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         frame.s2.vB.y = sUnity;
         frame.s2.vB.z = sUnity;
         frame.s2.vC.x = sFloatZero;
-        frame.s2.vC.y = lbl_80564A00;
+        frame.s2.vC.y = sWaveAngleMax;
         frame.s2.vC.z = sFloatZero;
         frame.s2.field_34 = lbl_80564A74;
         frame.s2.field_70 = lbl_80564A78;
@@ -1026,7 +1026,7 @@ void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
     extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, sUnity;
-    extern float lbl_80564A00, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C;
+    extern float sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
     extern int gSavedTintDrawState[4];
@@ -1071,7 +1071,7 @@ void fn_802AB770(int arg0) {
     wave = sFloatZero;
     if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon))
         wave = lbl_80564A9C * (float)(int)randFloatBetween(wave, sUnity);
-    angleBelowLimit = angle < lbl_80564A00;
+    angleBelowLimit = angle < sWaveAngleMax;
     active = 1;
     if (angleBelowLimit != 0) {
         angleValue = (float)fmodThunk(angle, lbl_80564AA0);
@@ -1110,7 +1110,7 @@ extern void clearEffectArgs(void *);
 extern void commitPrimaryEmitter(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
-extern float sFloatZero, sEffectHalf, sUnity, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
@@ -1136,7 +1136,7 @@ extern float lbl_8055CC80;
     extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
-    extern float sFloatZero, sEffectHalf, sUnity, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+    extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
     extern void *gUiStunParts;
     initEffectsSystem();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
@@ -1205,7 +1205,7 @@ extern float lbl_8055CC80;
         defs.puffDef.vB.y = sUnity;
         defs.puffDef.vB.z = sUnity;
         defs.puffDef.vC.x = sFloatZero;
-        defs.puffDef.vC.y = lbl_80564A00;
+        defs.puffDef.vC.y = sWaveAngleMax;
         defs.puffDef.vC.z = sFloatZero;
         defs.puffDef.field_34 = lbl_80564A74;
         defs.puffDef.field_70 = lbl_80564A78;
@@ -1321,7 +1321,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     if (withinTolerance == 0)
         wave = lbl_80564A9C * (float)(int)randFloatBetween(sFloatZero, sUnity);
 
-    angleBelowLimit = angle < lbl_80564A00;
+    angleBelowLimit = angle < sWaveAngleMax;
     active = 1;
     if (angleBelowLimit != 0) {
         angleValue = (float)fmodThunk(angle, lbl_80564AA0);
