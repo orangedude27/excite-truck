@@ -1153,7 +1153,7 @@ extern void rfc_check_send_cmd(void *, void *);
 extern void rfc_send_pn(void *, s32, s32, s32, s32, s32);
 extern void rfcMxSmExecute(void *, s32, s16 *);
 extern char invalidAppIdStr[];
-extern char lbl_80315048[];
+extern char btaDmDisableTimerCbackStr[];
 extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 btmSecReadTrustedMask(void *);

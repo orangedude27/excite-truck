@@ -1153,7 +1153,7 @@ extern void rfc_check_send_cmd(void *, void *);
 extern void rfc_send_pn(void *, s32, s32, s32, s32, s32);
 extern void rfcMxSmExecute(void *, s32, s16 *);
 extern char invalidAppIdStr[];
-extern char lbl_80315048[];
+extern char btaDmDisableTimerCbackStr[];
 extern u8 btaDmControlBlock[];
 extern void bta_dm_signal_strength_timer_cback(void *);
 extern s32 btmSecReadTrustedMask(void *);
@@ -11923,7 +11923,7 @@ void bta_dm_disable(void) {
 void bta_dm_disable_timer_cback(void) {
     u8 device_index;
     if (sBtaTraceLevel >= 4) {
-        bteLogMsg0(0x503, lbl_80315048);
+        bteLogMsg0(0x503, btaDmDisableTimerCbackStr);
     }
     if (BTM_GetNumAclLinks() && btaDmControlBlock[0x101] == 0) {
         for (device_index = 0; device_index < btaDmControlBlock[0x4D]; device_index++) {
@@ -12477,7 +12477,7 @@ void bta_dm_search_result(void *p_data) {
  * continue discovering the next device. */
 void fn_80072524(void) {
     if (sBtaTraceLevel >= 4)
-        bteLogMsg0(0x503, lbl_80315048);
+        bteLogMsg0(0x503, btaDmDisableTimerCbackStr);
     sBtaDmSearch[0x78] = 0;
     bta_dm_discover_next_device();
 }
