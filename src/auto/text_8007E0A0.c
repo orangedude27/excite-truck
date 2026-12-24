@@ -1706,7 +1706,7 @@ void btaStartTimer(s32 p_tle, u16 type, s32 timeout);
 
 extern char lbl_80315088[];
 extern int strncpy(char *, const char *, unsigned int);
-extern u32 lbl_802EE9C0[];
+extern u32 btaServiceIdBtmSrvIdLkupTbl[];
 
 /* bta_dm_cb, the BTA Device Manager control block.  The SDK name belongs to the
  * unbuilt reference source src/revolution/BTE/bta/dm/bta_dm_act.c, so its
@@ -2514,7 +2514,7 @@ typedef struct {
 #define BTM_TRUSTED_MASK_WORDS  2
 #define BTA_DM_LAST_SERVICE_ID  0x17
 
-#define bta_service_id_to_btm_srv_id_lkup_tbl   lbl_802EE9C0
+#define bta_service_id_to_btm_srv_id_lkup_tbl   btaServiceIdBtmSrvIdLkupTbl
 #define BTM_ReadTrustedMask                     btmSecReadTrustedMask  /* -> device record + 0x10 */
 
 

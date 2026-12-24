@@ -5747,7 +5747,7 @@ void bta_sys_event(BT_HDR *msg) {
 
 extern char lbl_80315088[];
 extern int strncpy(char *, const char *, unsigned int);
-extern u32 lbl_802EE9C0[];
+extern u32 btaServiceIdBtmSrvIdLkupTbl[];
 u8 bta_dm_authorize_cback(const void *bd_addr, const void *dev_class, const char *bd_name,
                          u8 *service_name, u8 service_id, int is_originator) {
     /* Build a security-authorize event (copy BD addr, copy name, map service_id
@@ -5760,7 +5760,7 @@ u8 bta_dm_authorize_cback(const void *bd_addr, const void *dev_class, const char
     bdAddrCopy(sec_event, bd_addr);
     strncpy((char *)sec_event + 0x06, bd_name, 0x20);
     while (service_index < 0x18) {
-        if (lbl_802EE9C0[service_index] == service_id) {
+        if (btaServiceIdBtmSrvIdLkupTbl[service_index] == service_id) {
             sec_event[0xFE] = service_index;
             break;
         }
@@ -6345,7 +6345,7 @@ u8 BTA_DmAddDevice(u8 *bd_addr, u8 *link_key, u32 trusted_mask, u8 is_trusted) {
             serviceBit = 1u << trustedIndex;
             if ((trusted_mask & serviceBit) != 0u) {
                 trusted_mask &= ~serviceBit;
-                btmServiceId = lbl_802EE9C0[trustedIndex];
+                btmServiceId = btaServiceIdBtmSrvIdLkupTbl[trustedIndex];
                 maskWordOffset = (btmServiceId >> 3) & 0x3FCu;
                 maskBitIndex = btmServiceId - (btmServiceId & 0x1FE0u);
                 *(u32 *)((u8 *)serviceMask + maskWordOffset) |= 1u << maskBitIndex;
@@ -12036,7 +12036,7 @@ typedef struct {
 #define BTM_TRUSTED_MASK_WORDS  2
 #define BTA_DM_LAST_SERVICE_ID  0x17
 
-#define bta_service_id_to_btm_srv_id_lkup_tbl   lbl_802EE9C0
+#define bta_service_id_to_btm_srv_id_lkup_tbl   btaServiceIdBtmSrvIdLkupTbl
 #define BTM_ReadTrustedMask                     btmSecReadTrustedMask  /* -> device record + 0x10 */
 
 /* Sends the application's answer to a device authorization request back to BTM:
