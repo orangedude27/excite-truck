@@ -4889,21 +4889,16 @@ extern "C" void setSoundExtSurroundPan(void *sound, float value) {
 }
 
 /* Return nonzero if a general SoundHandle is attached to this BasicSound (its +0x08 mGeneralHandle). */
-/* Return nonzero if a general SoundHandle is attached to this BasicSound (its +0x08 mGeneralHandle). */ extern "C" int hasGeneralSoundHandle(void *sound) {
+extern "C" int hasGeneralSoundHandle(void *sound) {
     return *(int *)((char *)sound + 8) != 0;
 }
 
-extern "C" void DetachSound__Q34nw4r3snd11SoundHandleFv(void *);
 /* Detach the general SoundHandle (mGeneralHandle, +0x08) from this BasicSound. */
-/* Detach the general SoundHandle (mGeneralHandle, +0x08) from this BasicSound. */ extern "C" void detachGeneralSoundHandle(void *sound) {
+extern "C" void detachGeneralSoundHandle(void *sound) {
     DetachSound__Q34nw4r3snd11SoundHandleFv(*(void **)((char *)sound + 8));
 }
 
-#pragma push
-#pragma small_data off
-#pragma pop
 /* Stores the archive sound id on the BasicSound (+0x78) and on the player returned by GetPlayer (+0x04). */ extern "C" void setSoundId(void *sound, int soundId) {
-    /* Store the archive sound id on the sound and on the player that plays it. */
     ((nw4hbm::snd::detail::BasicSound *)sound)->soundId = soundId;
     sound = ((BasicSoundVt *)sound)->GetPlayer();
     ((SoundPlayerVt *)sound)->soundId = soundId;
