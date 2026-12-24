@@ -501,7 +501,7 @@ int randomIntInRange(int, int, int);
 
 extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
-extern void fn_8022FF10();
+extern void setRotationFromEuler();
 extern void mat33Mul(void *, void *, void *);
 /* One frame of a quad's scroll and drift, run by updateOverlayQuadFrame right after
  * updateOverlayQuadWander has wandered the two values: the scroll offset becomes a turn
@@ -511,7 +511,7 @@ extern void mat33Mul(void *, void *, void *);
  * last step re-orthonormalises them (y comes from x and z, z again from x
  * and y) and writes the three back. */
 /* Apply a frame of scroll rotation and drift to an overlay quad's transform and re-orthonormalise its basis rows. */ void applyOverlayQuadScrollDrift(OverlayQuad *quad, float dt) {
-    float rot[9];      /* the scroll rotation fn_8022FF10 builds */
+    float rot[9];      /* the scroll rotation setRotationFromEuler builds */
     float eulers[3];   /* x, y, z turn; only the z scroll is set here */
     float step[3];     /* this frame's drift, added to the translation row */
     float zAxis[3];
@@ -523,7 +523,7 @@ extern void mat33Mul(void *, void *, void *);
     eulers[1] = 0.0f;
     eulers[2] = quad->scrollOffset * dt;
     if (quad->scrollOn) {
-        fn_8022FF10(rot, eulers);
+        setRotationFromEuler(rot, eulers);
         mat33Mul(quad, quad, rot);
     }
     step[0] = quad->driftVelX * dt;
@@ -565,7 +565,7 @@ extern void mat33Mul(void *, void *, void *);
 #pragma use_lmw_stmw off
 #pragma optimize_for_size off
 #pragma scheduling on
-void fn_8022FF10(void *arg0, const Vec3_8022FF10 *angles) {
+void setRotationFromEuler(void *arg0, const Vec3_8022FF10 *angles) {
     f32 stepMatrix[9];
     f32 yaw = angles->y;
     f32 pitch = angles->x;

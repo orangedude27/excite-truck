@@ -368,8 +368,8 @@ extern "C" void initTreeClassEntries(void) {
     f32 blank;
     register f32 diagonal;
     f32 pos[12];
-    entry = gTreeClasses;
     names = lbl_8034AED0;
+    entry = gTreeClasses;
     diagonal = lbl_80564E54;
     blank = lbl_80564E50;
     depth = lbl_80564E58;
@@ -377,8 +377,10 @@ extern "C" void initTreeClassEntries(void) {
         int count;
         char *index;
         char *name;
+        char *obj;
         entry[0x28] = ((Dispatch *)*(void **)(entry + (int)0x30))->hasFlag(names + 0x54, zero) == zero;
-        if (char *obj = (char *)((Dispatch *)*(void **)(entry + 0x30))->find(names + 0x60)) {
+        obj = (char *)((Dispatch *)*(void **)(entry + 0x30))->find(names + 0x60);
+        if (obj) {
             *(f32 *)(entry + 0x2c) = ((Dispatch *)obj)->getValue(names + 0x6c);
             index = ((Dispatch *)obj)->getResource(lbl_8055CFA4);
             count = ((Dispatch *)obj)->getCount(lbl_8055CFAC);
@@ -431,7 +433,7 @@ extern "C" void initTreeClassEntries(void) {
 }
 #pragma pop
 extern "C" f64 sin(f32);
-extern "C" void fn_8022FF10(void *, void *);
+extern "C" void setRotationFromEuler(void *, void *);
 extern "C" void mat33Mul(void *, void *, void *);
 extern f32 lbl_80564E50, lbl_80564E54, lbl_80564E5C, lbl_80564E60;
 extern f32 lbl_80564E64, lbl_80564E68, lbl_80564E6C;
@@ -491,7 +493,7 @@ extern "C" void updateTreeHitSwings(float time)
         s.vec[0] = hit->axis[0] * swingAngle;
         s.vec[1] = hit->axis[1] * swingAngle;
         s.vec[2] = hit->axis[2] * swingAngle;
-        fn_8022FF10(s.rot, s.vec);
+        setRotationFromEuler(s.rot, s.vec);
         mat33Mul(&s.pose, &s.pose, s.rot);
         *(struct Pose *)hit->tree = s.pose;
       }

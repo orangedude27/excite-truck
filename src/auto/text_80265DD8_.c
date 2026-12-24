@@ -164,7 +164,7 @@ extern int KERNEL_GetTimeMs(void);
 extern void setSoundGroupVolume(int, float);
 extern int Sound_isActive(void);
 extern void Sound_start(void);
-extern void fn_8022FF10(void *, void *);
+extern void setRotationFromEuler(void *, void *);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern int pendingTrackDeltas[];
@@ -761,7 +761,7 @@ extern float queryGroundHeight(float, float);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802671CC(PhysCamFrame *frame, int arg1)
+void fn_802671CC(void *arg0, int arg1)
 {
   struct Scratch
   {
@@ -779,12 +779,12 @@ void fn_802671CC(PhysCamFrame *frame, int arg1)
   float ystep;
   float best;
   int i;
-  matrix = frame->rot;
-  z = frame->nearZ;
-  delta = z * frame->fovTan;
+  matrix = (float *) arg0;
+  z = *((float *) (((char *) arg0) + 0x48));
+  delta = z * (*((float *) (((char *) arg0) + 0x34)));
   xstep = delta / sDisplayAspectScale;
-  widthValue = (float) frame->width;
-  ystep = (widthValue * delta) / (heightValue = (float) frame->height);
+  widthValue = (float) (*((int *) (((char *) arg0) + 0x44)));
+  ystep = (widthValue * delta) / (heightValue = (float) (*((int *) (((char *) arg0) + 0x40))));
   out = scratch.output;
   in = scratch.input;
   best = lbl_80563C20;
@@ -829,7 +829,7 @@ void fn_802671CC(PhysCamFrame *frame, int arg1)
       m20 = matrix[6];
       m21 = matrix[7];
       m22 = matrix[8];
-      o0 = (tz * m20) + ((tx * m00) + (ty * m10));
+      o0 = (tz * m20) + ((ty * m10) + (tx * m00));
       o1 = (tz * m21) + ((tx * m01) + (ty * m11));
       o2 = (tz * m22) + ((tx * m02) + (ty * m12));
       out[0] = o0;
@@ -861,9 +861,9 @@ void fn_802671CC(PhysCamFrame *frame, int arg1)
     best = (best > heightDiff) ? best : heightDiff;
   }
 
-  if ((frame->mode != 0x11) && (frame->mode != 0x15))
+  if (((*((int *) (((char *) arg0) + 0x58))) != 0x11) && ((*((int *) (((char *) arg0) + 0x58))) != 0x15))
   {
-    frame->pos[1] += best;
+    *((float *) (((char *) arg0) + 0x28)) += best;
   }
   (void) arg1;
 }
@@ -1459,8 +1459,8 @@ void Camera_updateReplaySpin(void *arg0) {
         turnAxis.x = FLOAT_ZERO;
         turnAxis.y = spin;                     /* radians about the up (Y) axis */
         turnAxis.z = FLOAT_ZERO;
-        /* fn_8022FF10 builds a rotation matrix from these axis angles */
-        fn_8022FF10(turnMatrix, &turnAxis);
+        /* setRotationFromEuler builds a rotation matrix from these axis angles */
+        setRotationFromEuler(turnMatrix, &turnAxis);
         /* mat33Mul applies that rotation to the offset copy in place */
         mat33Mul(&spun, &spun, turnMatrix);
         level = -level;
@@ -1775,8 +1775,8 @@ struct InputVec {
 #pragma processor 750
 void fn_80268BD4(void *out, int arg1, float t, float angle)
 {
-  float *inp = (float *) arg1;
-  float *b = *((float **) (((char *) inp) + 0x14));
+  const float *inp = (const float *) arg1;
+  const float *b = *((const float *const *) (((const char *) inp) + 0x14));
   float vec[4];
   float rot[2];
   float scale;
