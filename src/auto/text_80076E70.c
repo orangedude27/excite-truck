@@ -470,7 +470,7 @@ extern char btaHhSdpCmplStatusStr[];
 extern char btaHhSdpCmplHostOpenDevFailedStr[];
 extern u8 lbl_80559058;
 extern char portStartCnfResultStr[];
-extern char lbl_80319290[];
+extern char portStartCnfFailedResultStr[];
 extern void RFCOMM_ParNegReq(void *, s32, s32);
 extern void rfc_release_multiplexer_channel(void *);
 extern void port_release_port(void *);

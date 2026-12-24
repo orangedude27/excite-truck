@@ -492,7 +492,7 @@ extern char btaHhSdpCmplStatusStr[];
 extern char btaHhSdpCmplHostOpenDevFailedStr[];
 extern u8 lbl_80559058;
 extern char portStartCnfResultStr[];
-extern char lbl_80319290[];
+extern char portStartCnfFailedResultStr[];
 extern void RFCOMM_ParNegReq(void *, s32, s32);
 extern void rfc_release_multiplexer_channel(void *);
 extern void port_release_port(void *);
@@ -21824,7 +21824,7 @@ void PORT_StartCnf(void *mux_id, u16 status) {
             }
 
             if (lbl_803C4828[0x414] >= 2)
-                bteLogMsg1(0x90001, lbl_80319290, status);
+                bteLogMsg1(0x90001, portStartCnfFailedResultStr, status);
             if (status == 4)
                 p_port[0xE] = 0x18;
             else
