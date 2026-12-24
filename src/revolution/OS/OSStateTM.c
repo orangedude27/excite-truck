@@ -11,6 +11,10 @@ typedef enum {
     STM_IOCTL_SET_IDLE_LED_MODE = 0x6002,
 } OSStateTMIoctl;
 
+/* State-event codes carried in the eventhook output buffer. */
+#define STM_EVENT_RESET 0x20000
+#define STM_EVENT_POWER 0x800
+
 /* Error the STM helpers return when the STM devices were never opened. */
 #define STM_ERR_NOT_READY (-6)
 
