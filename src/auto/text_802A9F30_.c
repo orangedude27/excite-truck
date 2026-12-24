@@ -1,7 +1,7 @@
 #include "revolution/MTX/mtxtypes.h"
 #include "math.h"
 extern char s_floatEpsilon[];
-extern float sEffectHalf, lbl_80564A00, lbl_80564A34, lbl_80564A68, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, lbl_80564A00, lbl_80564A34, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
 extern const double lbl_80564A40;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
@@ -53,7 +53,7 @@ extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
 extern int lbl_8055CC60, lbl_8055CC64;
-extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
@@ -808,7 +808,7 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
         two = 2;
         five = 5;
         frame.s1.field_04 = 0x12C;
-        frame.s1.field_08 = lbl_80564A68;
+        frame.s1.field_08 = sWaveScaleMax;
         frame.s1.field_0C = lbl_805649FC;
         frame.s1.field_00 = two;
         frame.s1.field_48 = sEffectHalf;
@@ -1026,7 +1026,7 @@ void fn_802AB770(int arg0) {
     extern int gCarEffectEntries;
     extern unsigned char lbl_8055F92C, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, lbl_805649FC;
-    extern float lbl_80564A00, lbl_80564A34, lbl_80564A68, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C;
+    extern float lbl_80564A00, lbl_80564A34, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C;
     extern float lbl_80564AA8, lbl_80564AAC;
     extern double lbl_80564AA0;
     extern int gSavedTintDrawState[4];
@@ -1065,7 +1065,7 @@ void fn_802AB770(int arg0) {
     }
     if (lbl_8055F92C != 0) angle = sFixedWaveAngle;
     if (*(float *)(state + 0xE4) > sEffectHalf)
-        *(float *)(state + 0xE4) = randFloatBetween(sWaveScaleMin, lbl_80564A68);
+        *(float *)(state + 0xE4) = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
     else
         *(float *)(state + 0xE4) += lbl_80564A34 * delta;
     wave = sFloatZero;
@@ -1110,7 +1110,7 @@ extern void clearEffectArgs(void *);
 extern void commitPrimaryEmitter(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
-extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
@@ -1136,7 +1136,7 @@ extern float lbl_8055CC80;
     extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
-    extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, lbl_80564A68, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+    extern float sFloatZero, sEffectHalf, lbl_805649FC, lbl_80564A00, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
     extern void *gUiStunParts;
     initEffectsSystem();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
@@ -1145,7 +1145,7 @@ extern float lbl_8055CC80;
         two = 2;
         five = 5;
         defs.sparkDef.field_04 = 0x12C;
-        defs.sparkDef.field_08 = lbl_80564A68;
+        defs.sparkDef.field_08 = sWaveScaleMax;
         defs.sparkDef.field_0C = lbl_805649FC;
         defs.sparkDef.field_00 = two;
         defs.sparkDef.field_48 = sEffectHalf;
@@ -1174,11 +1174,11 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_74 = lbl_805649FC;
         defs.sparkDef.field_58 = sFloatZero;
         defs.sparkDef.field_5C = lbl_80564A7C;
-        t31 = lbl_80564A68 * lbl_80564A68;
+        t31 = sWaveScaleMax * sWaveScaleMax;
         t13 = lbl_80564A80 * (lbl_80564A70 / t31);
-        t3 = sEffectHalf * t13 * (lbl_80564A68 * lbl_80564A68);
+        t3 = sEffectHalf * t13 * (sWaveScaleMax * sWaveScaleMax);
         t2 = lbl_80564A84 - t3;
-        t2 = t2 / lbl_80564A68;
+        t2 = t2 / sWaveScaleMax;
         defs.sparkDef.field_4C = t13;
         defs.sparkDef.field_50 = t2;
         defs.sparkDef.field_54 = lbl_80564A58;
@@ -1311,7 +1311,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
     }
     current = *arg0;
     if (current > sEffectHalf)
-        *arg0 = randFloatBetween(sWaveScaleMin, lbl_80564A68);
+        *arg0 = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
     else
         *arg0 = current + lbl_80564A34 * delta;
 
@@ -1376,7 +1376,7 @@ void updateCarPreviewWave(volatile float *arg0, float *arg1, int *arg2, float de
 }
 struct Obj802AAC80 { char pad[0xEC]; unsigned char flag; float value; };
 struct Ctrl802AAC80 { char pad[0x68]; unsigned int flags; char pad2[0xAC]; unsigned char flag; };
-extern float sEffectHalf, lbl_80564A34, lbl_80564A68, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
+extern float sEffectHalf, lbl_80564A34, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, lbl_80564A9C, lbl_80564AA8;
 extern double lbl_80564AA0;
 extern unsigned char lbl_8055F92C;
 unsigned char randomIntInRange(int, int, int);
