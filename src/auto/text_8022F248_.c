@@ -109,8 +109,7 @@ extern char emptyNameString;
  * releaseBackgroundQuad copies the quad in as the current one, releases its texture,
  * unlinks its node and frees the quad.  The list head is read once before the
  * loop and the loop's test variable is cleared in the body, so only the first
- * node is deallocated and the head is left on the node after it.
- * (Proposed name: DeallocateRemainingBackgrounds) */
+    * node is deallocated and the head is left on the node after it. */
 /* Shutdown check: if the background-quad list still holds nodes, log the leak and free the first one (a quirk of the original loop). */ void deallocateRemainingBackgrounds(void) {
     QuadNode *remaining;
     QuadNode *node;
