@@ -454,7 +454,7 @@ extern char lbl_80407F60[];
 #pragma pop
 extern "C" void *__array_delete(void *, void *, int, int);
 extern "C" void *__dt__Q46nw4hbm3snd6detail7AxVoiceFv(void *, int);
-extern "C" void *fn_800E2D74(void *, int);
+extern "C" void *__dt__Q46nw4hbm3snd6detail9AxManagerFv(void *, int);
 extern "C" void TRKGetFreeBuffer(void *);
 extern "C" void ApplyPendingAxUpdates__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 #pragma push
@@ -701,17 +701,17 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
      * registering its global destructor. */
     if ((signed char)lbl_8055DE18 == 0) {
         __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-        __register_global_object(&lbl_80407F6C, (void *)fn_800E2D74, &lbl_80407F60);
+        __register_global_object(&lbl_80407F6C, (void *)__dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
         lbl_8055DE18 = 1;
     }
     return &lbl_80407F6C;
 }
 /* Readability alias: rename_symbol to deleteEmissionManager is blocked because the
  * review-only file src/game/iy_nw4r_misc.cpp (not a configured build unit) still
- * references fn_800E2D74, so the rename rolls back unbuildable; configure.py is not
+ * references __dt__Q46nw4hbm3snd6detail9AxManagerFv, so the rename rolls back unbuildable; configure.py is not
  * agent-editable so that file cannot be given a build rule either. The alias keeps the
  * source readable; the emitted symbol is unchanged. */
-#define deleteEmissionManager fn_800E2D74
+#define deleteEmissionManager __dt__Q46nw4hbm3snd6detail9AxManagerFv
 /* EmissionManager deleting destructor: destroys embedded subobjects/arrays and optionally frees the object. */
 extern "C" void *deleteEmissionManager(void *self, int deleteFlag) {
     if (self != 0) {
@@ -1559,7 +1559,7 @@ extern "C" void AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv(void)
   if (((signed char) lbl_8055DE18) == 0)
   {
     __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-    __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
+    __register_global_object(&lbl_80407F6C, (void *) __dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
     lbl_8055DE18 = 1;
   }
   register void *node = *((void **) (lbl_80407F6C + 0xC));
@@ -1578,7 +1578,7 @@ loop_cond:
     if (((signed char) lbl_8055DE18) == 0)
     {
       __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-      __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
+      __register_global_object(&lbl_80407F6C, (void *) __dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
       lbl_8055DE18 = 1;
     }
   }
@@ -1586,7 +1586,7 @@ loop_cond:
   if (((signed char) lbl_8055DE18) == 0)
   {
     __ct__Q46nw4hbm3snd6detail9AxManagerFv(base);
-    __register_global_object(base, (void *) fn_800E2D74, &lbl_80407F60);
+    __register_global_object(base, (void *) __dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
     lbl_8055DE18 = 1;
   }
   if ((*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C))) != 0)
@@ -1594,7 +1594,7 @@ loop_cond:
     if (((signed char) lbl_8055DE18) == 0)
     {
       __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-      __register_global_object(&lbl_80407F6C, (void *) fn_800E2D74, &lbl_80407F60);
+      __register_global_object(&lbl_80407F6C, (void *) __dt__Q46nw4hbm3snd6detail9AxManagerFv, &lbl_80407F60);
       lbl_8055DE18 = 1;
     }
     void (*cb)(void *) = (void (*)(void *)) (*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C)));
