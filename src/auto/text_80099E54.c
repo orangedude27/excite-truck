@@ -1149,7 +1149,7 @@ extern char sBtaHhCoOpenText[];
 extern char sdpRcvdL2capCfgIndUnknownCidStr[];
 extern char sdpRcvdCfgIndSentCfgCfmStr[];
 extern char btaHhHdlEventLogStr[];
-extern char lbl_803BF240[2000];
+extern char bteReportBuffer[2000];
 extern char lbl_803BFA20[0x5000];
 extern char lbl_80559040[4]; /* "%s\n" */
 extern u8 sBteTargetMode;
@@ -5112,11 +5112,11 @@ void LogMsg(UINT32 trace_set_mask, const char *fmt_str, ...) {
     // Formats a variadic trace message into the shared log buffer and reports it.
     va_list list;
     va_start(list, fmt_str);
-    vsprintf(lbl_803BF240, fmt_str, list);
+    vsprintf(bteReportBuffer, fmt_str, list);
     va_end(list);
 
-    sprintf(lbl_803BF240, lbl_80559040, lbl_803BF240);
-    OSReport(lbl_803BF240);
+    sprintf(bteReportBuffer, lbl_80559040, bteReportBuffer);
+    OSReport(bteReportBuffer);
 }
 
 /* BTE LogMsg_0: forward a trace message to LogMsg only when the BTE target is serial app. */
