@@ -55,9 +55,9 @@ extern "C" int initParticleSim(int arg0, int arg1, int arg2, int arg3, int arg4)
     int size = size2 + size1;
     int memory = operatorNewArray(size + total, lbl_80336AF0);
     int step12 = arg1 * 0xC;
+    int p = memory + step12;
     base[0] = memory;
     base[9] = memory;
-    int p = memory + step12;
     base[10] = p;
     p += step12;
     base[11] = p;
@@ -131,18 +131,18 @@ void integrateParticlePositions(void *arg0) {
         Vec3 *p1 = &sim->prev[i];
         Vec3 *p2 = &sim->acc[i];
         Vec3 tmp = *p0;
-        register float a = 1.995f;
-        register float b = -0.995f;
-        p0->x *= a;
-        p0->y *= a;
-        p0->z *= a;
-        p0->x += p1->x * b;
-        p0->y += p1->y * b;
-        p0->z += p1->z * b;
+        float a = 1.995f;
+        float b = -0.995f;
+        p0->x = p0->x * a;
+        p0->y = p0->y * a;
+        p0->z = p0->z * a;
+        p0->x = p0->x + p1->x * b;
+        p0->y = p0->y + p1->y * b;
+        p0->z = p0->z + p1->z * b;
         float dt2 = sim->dt * sim->dt;
-        p0->x += p2->x * dt2;
-        p0->y += p2->y * dt2;
-        p0->z += p2->z * dt2;
+        p0->x = p0->x + p2->x * dt2;
+        p0->y = p0->y + p2->y * dt2;
+        p0->z = p0->z + p2->z * dt2;
         *p1 = tmp;
     }
 }
@@ -664,8 +664,8 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
     char *a = (char *)arg0;
     Arg1 *b = (Arg1 *)arg1;
     char *q;
-    float out[3], x, y, z, zero, e, d;
     register float bound;
+    float out[3], x, y, z, d, e, zero;
     const float *v;
     float *dst, *base;
     int i, index, first, second;
@@ -695,8 +695,8 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
                 m4 = m[4]; m1 = m[1]; m7 = m[7];
                 m5 = m[5]; m2 = m[2]; m8 = m[8];
                 out[0] = v[2]*m6 + (v[0]*m0 + v[1]*m3);
-                out[1] = v[2]*m7 + (v[0]*m1 + v[1]*m4);
-                out[2] = v[2]*m8 + (v[0]*m2 + v[1]*m5);
+                out[1] = v[2]*m7 + (v[1]*m4 + v[0]*m1);
+                out[2] = v[2]*m8 + (v[1]*m5 + v[0]*m2);
             }
             x = out[0] + m[9]; y = out[1] + m[10]; z = out[2] + m[11];
             out[0] = x; out[1] = y; out[2] = z;
@@ -713,7 +713,7 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
             (*(int **)(a + 0x38))[index] = 1;
         }
     }
-    bound = -0.001f;
+    bound = lbl_80562928;
     for (i = 0; i < b->count1; i++) {
         char *qbase = *(char **)(a + 0x48);
         B1 *p = &b->arr4[i];
@@ -767,7 +767,7 @@ extern "C" void PSVECCrossProduct(const float *, const float *, float *);
 #pragma use_lmw_stmw off
 extern "C" void fn_801C256C(void *arg0, float *arg1, float *arg2, float *arg3) {
 #pragma opt_common_subs off
-#pragma scheduling invalid_target
+#pragma scheduling 603
     char *base = (char *)arg0;
     volatile float cross[3];
     float delta[3];
@@ -778,12 +778,11 @@ extern "C" void fn_801C256C(void *arg0, float *arg1, float *arg2, float *arg3) {
 loop:
     {
         char *sourceData = *(char **)(base + 0x24);
-        float cx = arg2[0];
         float cy = arg2[1];
+        float cx = arg2[0];
         float cz = arg2[2];
         float temp;
-        temp = *(float *)(sourceData + offset);
-        delta[0] = temp - cx;
+        delta[0] = (temp = *(float *)(sourceData + offset)) - cx;
         delta[1] = *(float *)(sourceData + offset + 4) - cy;
         delta[2] = *(float *)(sourceData + offset + 8) - cz;
         PSVECCrossProduct(arg3, delta, (float *)cross);
@@ -811,99 +810,60 @@ check:
 }
 #pragma scheduling on
 extern float lbl_80562930;
-extern "C" unsigned int fn_801C2694(const void *arg0, float *arg1, int *arg2, const float *arg3, const float *arg4, const float *arg5)
-{
-  float scaled[3];
-  int i = 0;
-  float *p;
-  int *temp;
-  int off = 0;
-  int i2;
-  int off2;
-  scaled[0] = arg5[0] * lbl_80562930;
-  scaled[1] = arg5[1] * lbl_80562930;
-  scaled[2] = arg5[2] * lbl_80562930;
-  *((float *) (((char *) arg0) + 0x5C)) = arg3[1];
-  *((float *) (((char *) arg0) + 0x60)) = arg3[2];
-  *((float *) (((char *) arg0) + 0x58)) = arg3[0];
-  *((float *) (((char *) arg0) + 0x64)) = arg4[0];
-  *((float *) (((char *) arg0) + 0x68)) = arg4[1];
-  *((float *) (((char *) arg0) + 0x6C)) = arg4[2];
-  goto check1;
-  loop1:
-  p = (float *) ((*((char **) (((char *) arg0) + 0x2C))) + off);
+extern "C" void fn_801C2694(void *arg0, float *arg1, int *arg2, const Vec3 *arg3, const Vec3 *arg4, const Vec3 *arg5) {
+    float scaled[3];
+    int i, off;
+    int i2, off2;
+    int n;
 
-  ++i;
-  temp = (int *) (((char *) arg0) + 0x14);
-  p[0] += scaled[0];
-  off += 0xC;
-  p[1] += scaled[1];
-  p[2] += scaled[2];
-  check1:
-  if (i < (*temp))
-  {
-    goto loop1;
-  }
+    *(Vec3 *)((char *)arg0 + 0x58) = *arg3;
+    *(Vec3 *)((char *)arg0 + 0x64) = *arg4;
+    const float s = 0.0110011f;
+    scaled[0] = arg5->x * s;
+    scaled[1] = arg5->y * s;
+    scaled[2] = arg5->z * s;
 
-  stepParticleSim(((int) arg0) & 0xFFFFu);
-  int n = *((int *) (((char *) arg0) + 0x14));
-  i2 = 0;
-  off2 = 0;
-  goto check2;
-  loop2:
-  {
-    float *q = (float *) ((*((char **) (((char *) arg0) + 0x24))) + off2);
-    ++i2;
-    off2 += 0xC;
-    arg1[0] = q[0];
-    arg1[1] = q[1];
-    arg1[2] = q[2];
-    arg1 += 3;
-  }
+    for (i = 0, off = 0; i < *(int *)((char *)arg0 + 0x14); i++, off += 0xC) {
+        float *p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
+        p[0] += scaled[0];
+        p[1] += scaled[1];
+        p[2] += scaled[2];
+    }
 
-  check2:
-  if (i2 < (*((int *) (((char *) arg0) + 0x14))))
-  {
-    goto loop2;
-  }
+    stepParticleSim((int)arg0);
 
-  *arg2 = n;
+    n = *(int *)((char *)arg0 + 0x14);
+    for (i2 = 0, off2 = 0; i2 < *(int *)((char *)arg0 + 0x14); i2++, off2 += 0xC) {
+        float *q = (float *)(*(char **)((char *)arg0 + 0x24) + off2);
+        arg1[0] = q[0];
+        arg1[1] = q[1];
+        arg1[2] = q[2];
+        arg1 += 3;
+    }
+
+    *arg2 = n;
 }
 extern float lbl_80562930;
 extern float lbl_80562928;
 extern "C" float PSQUATMultiply(void *, void *, void *);
-extern "C" void offsetResourceVertices(void *arg0, float *arg1, float *arg2, float *arg3) {
-#pragma scheduling invalid_target
-    float f5 = arg3[0] * lbl_80562930;
-    float f0 = arg3[2] * lbl_80562930;
-    float f4 = arg3[1] * lbl_80562930;
-    float a0 = arg1[0];
-    float a1 = arg1[1];
-    float a2 = arg1[2];
-    float b0 = arg2[0];
-    float b1 = arg2[1];
-    float b2 = arg2[2];
-    int i = 0;
-    float *p;
-    int off = 0;
-    *(float *)((char *)arg0 + 0x58) = a0;
-    *(float *)((char *)arg0 + 0x5C) = a1;
-    *(float *)((char *)arg0 + 0x60) = a2;
-    *(float *)((char *)arg0 + 0x64) = b0;
-    *(float *)((char *)arg0 + 0x68) = b1;
-    *(float *)((char *)arg0 + 0x6C) = b2;
-    goto check;
-loop:
-    p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
-    ++i;
-    p[0] += f5;
-    off += 0xC;
-    p[1] += f4;
-    p[2] += f0;
-check:
-    if (i < *(int *)((char *)arg0 + 0x14))
-        goto loop;
-        stepParticleSim((int)arg0);
+extern "C" void offsetResourceVertices(void *arg0, const Vec3 *arg1, const Vec3 *arg2, const Vec3 *arg3) {
+    float scaled[3];
+    int i, off;
+
+    *(Vec3 *)((char *)arg0 + 0x58) = *arg1;
+    *(Vec3 *)((char *)arg0 + 0x64) = *arg2;
+    float s = 0.0110011f;
+    scaled[0] = arg3->x * s;
+    scaled[1] = arg3->y * s;
+    scaled[2] = arg3->z * s;
+    for (i = 0, off = 0; i < *(int *)((char *)arg0 + 0x14); i++, off += 0xC) {
+        float *p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
+        p[0] += scaled[0];
+        p[1] += scaled[1];
+        p[2] += scaled[2];
+    }
+
+    stepParticleSim((int)arg0);
 }
 #pragma push
 #pragma processor 750
@@ -1010,7 +970,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
     *outExtra = *(unsigned int *)((unsigned char *)obj + 0x28);
 }
 
-extern "C" int gWireframeColor;
+extern "C" const int gWireframeColor;
 extern "C" float lbl_80562948;
 extern "C" void drawSolidBeam(float *, float *, int, float);
 struct Vec3f { float x, y, z; };
