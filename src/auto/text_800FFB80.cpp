@@ -86,7 +86,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
     extern int OSDisableInterrupts(void);
     extern void OSRestoreInterrupts(int);
     extern void pushNodeOntoListAtomic(void*, void*);
-    extern const char lbl_803276D8[];
+    extern const char soundInstanceManagerFile[];
     extern const char lbl_803276B0[];
     extern const char lbl_803257D4[];
     extern const char lbl_803257B0[];
@@ -109,7 +109,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
     Shutdown__Q46nw4hbm3snd6detail10BasicSoundFv(self);
     player = *(struct WaveSoundPlayer **)((char *)self + 0x1B0);
     if (self == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803276D8, 0x86, lbl_803276B0);
+        Panic__Q26nw4hbm2dbFPCciPCce(soundInstanceManagerFile, 0x86, lbl_803276B0);
     interrupts = OSDisableInterrupts();
     if (player->activeList.head == 0) {
         OSRestoreInterrupts(interrupts);
