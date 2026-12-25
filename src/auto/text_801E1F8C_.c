@@ -264,7 +264,7 @@ static inline void QueryTree(void *g, void *p, f32 scale) {
 
 #pragma push
 #pragma processor 750
-#pragma dont_inline on
+#pragma dont_inline off
 #pragma auto_inline off
 #pragma cplusplus on
 extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
@@ -280,6 +280,53 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
         virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11();
         virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15();
     };
+    class QuadTree {
+      public:
+        void query(void *p, f32 scale) {
+            s32 xi = (s32)(scale * ((f32 *)p)[24]);
+            s32 zi = (s32)(scale * ((f32 *)p)[26]);
+            s32 minX = -0x2625A00;
+            s32 minZ = minX;
+            s32 maxX = 0x2625A00;
+            s32 maxZ = maxX;
+            s32 idx = 0;
+            for (;;) {
+                u16 *range = (u16 *)((char *)*(void **)((char *)this + 0x10) + idx * 8);
+                s32 end, k, midX, midZ;
+                k = range[0];
+                end = range[1];
+                for (; k < end; k++) {
+                    u16 tri = *(u16 *)((char *)*(void **)((char *)this + 0x0C) + k * 2);
+                    void *tobj = *(void **)((char *)*(void **)((char *)this + 4) + tri * 4);
+                    if (*(u8 *)((char *)tobj + 0x40))
+                        collideGroupSolidsWithObject(*(void **)((char *)tobj + 0x3C), p);
+                }
+                if (range[2] == 0)
+                    break;
+                idx = range[2];
+                midX = (minX + maxX) >> 1;
+                midZ = (minZ + maxZ) >> 1;
+                if (zi <= midZ) {
+                    maxZ = midZ;
+                    if (xi <= midX)
+                        maxX = midX;
+                    else {
+                        minX = midX;
+                        idx += 1;
+                    }
+                } else {
+                    minZ = midZ;
+                    if (xi <= midX) {
+                        maxX = midX;
+                        idx += 2;
+                    } else {
+                        minX = midX;
+                        idx += 3;
+                    }
+                }
+            }
+        }
+    };
     void **slot;
     s32 i;
     void *grp;
@@ -291,9 +338,6 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
     void *hits[5];
     s32 cnt;
     f32 scale;
-    s32 xi, zi;
-    s32 minX, minZ, maxX, maxZ;
-    unsigned int idx;
     s32 i2, j2;
     void *p;
     for (i = 0; i < arg1; i++) {
@@ -324,100 +368,10 @@ extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
                     node = *(void ***)((char *)node + 4);
                 }
             }
-            item = primaryCollisionGroup;
-            if (item) {
-                minX = -0x2625A00;
-                maxX = 0x2625A00;
-                minZ = minX;
-                maxZ = maxX;
-                register xi = (s32)(scale * ((f32 *)p)[24]);
-                zi = (s32)(scale * ((f32 *)p)[26]);
-                idx = 0;
-                for (;;) {
-                    u16 *range = (u16 *)((char *)*(void **)((char *)item + 0x10) + idx * 8);
-                    s32 end, k, midX, midZ;
-                    k = range[0];
-                    end = range[1];
-                    for (; k < end; k++) {
-                        u16 tri = *(u16 *)((char *)*(void **)((char *)item + 0x0C) + k * 2);
-                        void *tobj = *(void **)((char *)*(void **)((char *)item + 4) + tri * 4);
-                        if (*(u8 *)((char *)tobj + 0x40))
-                            collideGroupSolidsWithObject(*(void **)((char *)tobj + 0x3C), p);
-                    }
-                    if (range[2] == 0)
-                        break;
-                    {
-                        idx = range[2];
-                        midX = (minX + maxX) >> 1;
-                        midZ = (minZ + maxZ) >> 1;
-                        if (zi <= midZ) {
-                            maxZ = midZ;
-                            if (xi <= midX)
-                                maxX = midX;
-                            else {
-                                minX = midX;
-                                idx += 1;
-                            }
-                        } else {
-                            minZ = midZ;
-                            if (xi <= midX) {
-                                maxX = midX;
-                                idx += 2;
-                            } else {
-                                minX = midX;
-                                idx += 3;
-                            }
-                        }
-                    }
-                }
-            }
-            item = secondaryCollisionGroup;
-            if ((s32)item != 0) {
-                minX = -0x2625A00;
-                maxX = 0x2625A00;
-                minZ = minX;
-                maxZ = maxX;
-                xi = (s32)(scale * ((f32 *)p)[24]);
-                zi = (s32)(scale * ((f32 *)p)[26]);
-                idx = 0;
-                for (;;) {
-                    u16 *range = (u16 *)((char *)*(void **)((char *)item + 0x10) + idx * 8);
-                    s32 end, k, midX, midZ;
-                    k = range[0];
-                    end = range[1];
-                    for (; k < end; k++) {
-                        u16 tri = *(u16 *)((char *)*(void **)((char *)item + 0x0C) + k * 2);
-                        void *tobj = *(void **)((char *)*(void **)((char *)item + 4) + tri * 4);
-                        if (*(u8 *)((char *)tobj + 0x40))
-                            collideGroupSolidsWithObject(*(void **)((char *)tobj + 0x3C), p);
-                    }
-                    if (range[2] == 0)
-                        break;
-                    {
-                        idx = range[2];
-                        midX = (minX + maxX) >> 1;
-                        midZ = (minZ + maxZ) >> 1;
-                        if (zi <= midZ) {
-                            maxZ = midZ;
-                            if (xi <= midX)
-                                maxX = midX;
-                            else {
-                                minX = midX;
-                                idx += 1;
-                            }
-                        } else {
-                            minZ = midZ;
-                            if (xi <= midX) {
-                                maxX = midX;
-                                idx += 2;
-                            } else {
-                                minX = midX;
-                                idx += 3;
-                            }
-                        }
-                    }
-                }
-            }
+            if (primaryCollisionGroup != 0)
+                ((QuadTree *)primaryCollisionGroup)->query(p, scale);
+            if (secondaryCollisionGroup != 0)
+                ((QuadTree *)secondaryCollisionGroup)->query(p, scale);
         }
     }
 }
