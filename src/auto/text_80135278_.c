@@ -112,23 +112,26 @@ static Diffs2_80135278 fn_80135278_diff(float *b, float *c) {
 }
 
 #pragma scheduling 603
-float nodeAlongDistance(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
+/* Signed distance of `point` from `origin` along the 2-D direction `dir`: the dot
+ * product dir . (point - origin). The path code uses it as "how far along the
+ * node's direction the point is". */
+float nodeAlongDistance(float * __restrict dir, float * __restrict point, void * __restrict origin) {
     volatile float d[2];
-    float r2;
-    float r1;
-    float dy;
-    float dx;
-    float y;
-    float x;
-    dx = arg1[0] - ((float *)arg2)[0];
-    dy = arg1[1] - ((float *)arg2)[1];
-    x = arg0[0];
-    y = arg0[1];
-    r1 = x * dx;
-    d[0] = dx;
-    r2 = y * dy;
-    d[1] = dy;
-    return r1 + r2;
+    float yTerm;
+    float xTerm;
+    float offsetY;
+    float offsetX;
+    float dirY;
+    float dirX;
+    offsetX = point[0] - ((float *)origin)[0];
+    offsetY = point[1] - ((float *)origin)[1];
+    dirX = dir[0];
+    dirY = dir[1];
+    xTerm = dirX * offsetX;
+    d[0] = offsetX;
+    yTerm = dirY * offsetY;
+    d[1] = offsetY;
+    return xTerm + yTerm;
 }
 #pragma scheduling invalid_target
 /* Constructs a PathFollower: installs its vtable, zeroes the embedded sample fields, then PathFollower_Reset via resetPathFollower. */ void *constructPathFollower(Unk_80135278 *follower) {
