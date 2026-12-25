@@ -1333,7 +1333,7 @@ static inline int BonusListenerList_Find(void *obj) {
     UnkFD34 *l = (UnkFD34 *)bonusListenerList;
     s32 *p = l->items;
     int i = 0;
-    for (; i < l->count; i++) {
+    for (; i < ((volatile UnkFD34 *)l)->count; i++) {
         if ((void *)*p == obj) return i;
         p++;
     }
@@ -1355,6 +1355,7 @@ static inline void BonusListenerList_RemoveAt(int index) {
     }
     ((UnkFD34 *)bonusListenerList)[0].count = ((UnkFD34 *)bonusListenerList)[0].count - 1;
 }
+#pragma push
 #pragma inline_depth(8)
 #pragma auto_inline on
 #pragma dont_inline off
@@ -1364,10 +1365,7 @@ extern "C" void fn_8015857C(void *object) {
     if (index == -1) return;
     BonusListenerList_RemoveAt(index);
 }
-#pragma always_inline reset
-#pragma dont_inline reset
-#pragma auto_inline reset
-#pragma inline_depth(smart)
+#pragma pop
 /* Index of a bonus event name in sBonusCategoryNames (15 entries) via stricmp, or -1 if absent. */ extern "C" s32 getBonusCategoryIndex(const char* name) {
     const char** entry = (const char**)sBonusCategoryNames;
     u32 index = 0;
