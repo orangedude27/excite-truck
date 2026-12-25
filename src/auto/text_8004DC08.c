@@ -109,11 +109,13 @@ extern int DVDLowAsyncIoctl(void *buffer, void *callback);
 extern void DVDLowOpenPartition(unsigned int partition, int arg1, int arg2, int arg3, void *buffer, void *callback);
 extern void DVDLowInit(void);
 extern int IOS_Open(const char *path, int mode);
-extern int IOS_Close(void);
+extern int IOS_Close();
 extern int _ES_GetTicketViews(int *fd, unsigned int title_hi, unsigned int title_lo, void *views, unsigned int *count);
 extern int _ES_LaunchTitle(int *fd, unsigned int title_hi, unsigned int title_lo, void *views);
 extern void OSReport(const char *format, ...);
 extern void __OSLaunchMenu(void);
+#pragma push
+#pragma pool_data on
 #pragma use_lmw_stmw off
 void fn_8004DDFC(void)
 {
@@ -144,7 +146,7 @@ void fn_8004DDFC(void)
   lbl_8055DA2C = 0;
   base = lbl_8037D900 + 0x10000;
   mem = lbl_8037D900;
-  ((int (*)(void *, int, int, int, int, int, int, void *)) fn_8003AC24)((void *) asyncLaunchResultCallback, state.b2, state.b1, state.b0, 0, -1, 1, mem);
+  ((int (*)(void *, int, int, int, int, int, int, void *)) DVDLowClosePartition)((void *) asyncLaunchResultCallback, state.b2, state.b1, state.b0, 0, -1, 1, mem);
   if (lbl_8055DA2C != 0)
   {
     if (lbl_8055DA2C != ((void *) 1))
@@ -158,7 +160,7 @@ void fn_8004DDFC(void)
   entry = (unsigned int *) (base - 0x4300);
   lbl_8055DA40 = (unsigned int *) entry;
   lbl_8055DA2C = 0;
-  fn_8003AD88((unsigned int *) (base - 0x4300), 0x20, 0x10000, (void *) asyncLaunchResultCallback);
+  DVDLowUnencryptedRead((unsigned int *) (base - 0x4300), 0x20, 0x10000, (void *) asyncLaunchResultCallback);
   if (lbl_8055DA2C != 0)
   {
     if (lbl_8055DA2C != ((void *) 1))
@@ -172,7 +174,7 @@ void fn_8004DDFC(void)
   entry = (unsigned int *) (base - 0x42E0);
   lbl_8055DA3C = (unsigned int *) entry;
   lbl_8055DA2C = 0;
-  fn_8003AD88((unsigned int *) (base - 0x42E0), 0x20, *((int *) (((unsigned char *) lbl_8055DA40) + 4)), (void *) asyncLaunchResultCallback);
+  DVDLowUnencryptedRead((unsigned int *) (base - 0x42E0), 0x20, *((int *) (((unsigned char *) lbl_8055DA40) + 4)), (void *) asyncLaunchResultCallback);
   if (lbl_8055DA2C != 0)
   {
     if (lbl_8055DA2C != ((void *) 1))
@@ -211,7 +213,7 @@ void fn_8004DDFC(void)
     }
   }
   lbl_8055DA2C = 0;
-  ((int (*)(void *)) fn_8003AC24)((void *) asyncLaunchResultCallback);
+  ((int (*)(void *)) DVDLowClosePartition)((void *) asyncLaunchResultCallback);
   if (lbl_8055DA2C != 0)
   {
     if (lbl_8055DA2C != ((void *) 1))
@@ -261,7 +263,7 @@ void fn_8004DDFC(void)
   }
   DVDLowInit();
   lbl_8055DA2C = 0;
-  fn_8003A834(base + 0x740, (void *) asyncLaunchResultCallback);
+  DVDLowReadDiskID(base + 0x740, (void *) asyncLaunchResultCallback);
   if (lbl_8055DA2C != 0)
   {
     if (lbl_8055DA2C != ((void *) 1))
@@ -275,7 +277,7 @@ void fn_8004DDFC(void)
   entry = (unsigned int *) (base - 0x4300);
   lbl_8055DA40 = (unsigned int *) entry;
   lbl_8055DA2C = 0;
-  fn_8003AD88(entry, 0x20, 0x10000, (void *) asyncLaunchResultCallback);
+  DVDLowUnencryptedRead(entry, 0x20, 0x10000, (void *) asyncLaunchResultCallback);
   if (lbl_8055DA2C != 0)
   {
     if (lbl_8055DA2C != ((void *) 1))
@@ -289,7 +291,7 @@ void fn_8004DDFC(void)
   entry = (unsigned int *) (base - 0x42E0);
   lbl_8055DA3C = (unsigned int *) entry;
   lbl_8055DA2C = 0;
-  fn_8003AD88(entry, 0x20, *((int *) (((unsigned char *) lbl_8055DA40) + 4)), (void *) asyncLaunchResultCallback);
+  DVDLowUnencryptedRead(entry, 0x20, *((int *) (((unsigned char *) lbl_8055DA40) + 4)), (void *) asyncLaunchResultCallback);
   if (lbl_8055DA2C != 0)
   {
     if (lbl_8055DA2C != ((void *) 1))
