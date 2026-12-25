@@ -541,10 +541,6 @@ void fn_80008F98(void)
   unsigned int var_r25;
   int var_r24;
   int var_r31;
-  float var_f30;
-  float var_f29;
-  float var_f31;
-  float var_f27;
   float var_f1;
   float var_f25;
   float var_f24;
@@ -554,7 +550,6 @@ void fn_80008F98(void)
   extern float lbl_805601B8;
   extern float lbl_805601D4;
   extern float lbl_805601D8;
-  extern double lbl_805601C8;
   p27 = lbl_802FB8F0;
   Abend_Log((void *) (0x1B0 + p27));
   setGameFlowState(1);
@@ -564,15 +559,7 @@ void fn_80008F98(void)
   restartPhysicsFade();
   beginCscriptMovieRecording();
   var_r25 = isPhysicsReady() == 0;
-  var_f27 = lbl_805601BC;
   var_r24 = 0;
-  var_f30 = lbl_805601E0;
-  var_f29 = lbl_805601DC;
-  var_f31 = lbl_805601E4;
-  {
-    double dmag = lbl_805601C8;
-    (void) dmag;
-  }
   while (var_r26 == 0)
   {
     unsigned int t = (unsigned int) isPhysicsReady();
@@ -596,8 +583,8 @@ void fn_80008F98(void)
     initDefaultViewMatrix((void *) tmp);
     DrawList_loadMatrix((void *) tmp);
     setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
-    spC = var_f27;
-    sp8 = var_f27;
+    spC = 0.0f;
+    sp8 = 0.0f;
     getPlaybackRangeSeconds(&spC, &sp8);
     var_f1 = getGameTimeSeconds();
     var_r31 = 0;
@@ -607,20 +594,20 @@ void fn_80008F98(void)
     }
     if ((isCscriptMoviePlayingBack() == 0) || (var_r31 == 0))
     {
-      var_f25 = (var_f29 * ((float) sScreenWidth)) - var_f30;
-      var_f24 = (var_f29 * ((float) sScreenHeight)) - var_f30;
+      var_f25 = (0.5f * ((float) sScreenWidth)) - 20.0f;
+      var_f24 = (0.5f * ((float) sScreenHeight)) - 20.0f;
       drawUITextf(-1, 10, lbl_805589F0, lbl_805601B8, var_f25, var_f24, var_f1);
-      var_f24 += var_f31;
+      var_f24 += -25.0f;
       if (isCscriptRecordingActive() != 0)
       {
         drawUITextf((int) 0xFFFF0000, 10, lbl_805589F8, lbl_805601B8, var_f25, var_f24);
       }
-      var_f24 += var_f31;
+      var_f24 += -25.0f;
       if (isCscriptRecordingActive() == 0)
       {
         drawUITextf((int) 0xFF8040FF, 10, p27 + 0x1C0, lbl_805601B8, var_f25, var_f24, spC);
       }
-      var_f24 += var_f31;
+      var_f24 += -25.0f;
       if (isCscriptRecordingActive() == 0)
       {
         drawUITextf((int) 0xFF4080FF, 10, p27 + 0x1CC, lbl_805601B8, var_f25, var_f24, sp8);
@@ -645,8 +632,6 @@ void fn_80008F98(void)
           break;
 
         case 0x2C:
-
-        case 0x2E:
           break;
 
         case 0x31:
@@ -664,22 +649,23 @@ void fn_80008F98(void)
           resetMoviePlaybackState();
           break;
 
+        case 0x2D:
         case 0x30:
           endCscriptMovieRecording();
           __AXDSPInitCallback_801769E0();
           restartPhysicsFade();
           if ((code & 0xFFFF) == 0x30)
-        {
-          int v = lbl_8055D398;
-          lbl_8055D398 = v + 1;
-          sprintf(buf, lbl_805589FC, v);
-          queueMoviePlayback(buf);
-          Abend_Log((void *) (p27 + 0x218), buf);
-        }
-        else
-        {
-          Abend_Log((void *) (p27 + 0x23C));
-        }
+          {
+            int v = lbl_8055D398;
+            lbl_8055D398 = v + 1;
+            sprintf(buf, lbl_805589FC, v);
+            queueMoviePlayback(buf);
+            Abend_Log((void *) (p27 + 0x218), buf);
+          }
+          else
+          {
+            Abend_Log((void *) (p27 + 0x23C));
+          }
           requestCameraMode(0x19, 0, 1);
           break;
 
@@ -693,14 +679,14 @@ void fn_80008F98(void)
 
         case 0x113:
           if (isPhysicsReady() != 0)
-        {
-          Sound_start();
-        }
-        else
-        {
-          __AXDSPInitCallback_801769E0();
-        }
-          setMoviePlayFlag(((var_f29 * ((float) sScreenWidth)) - var_f30) * 0);
+          {
+            Sound_start();
+          }
+          else
+          {
+            __AXDSPInitCallback_801769E0();
+          }
+          setMoviePlayFlag(0);
           break;
 
         case 0x73:
