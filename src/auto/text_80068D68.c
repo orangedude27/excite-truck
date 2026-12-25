@@ -3106,7 +3106,7 @@ void WUDiMoveBottomSmpDevInfoPtr_8006B98C(void *arg0) {
     OSRestoreInterrupts(interrupts);
 }
 #pragma use_lmw_stmw reset
-extern char lbl_80319994[];
+extern char rfcMxSmStateWaitSabmeLogStr[];
 extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY] */
 /* Address of the device currently on a WUD device handle: the SDK's
@@ -23504,7 +23504,7 @@ void rfc_mx_sm_state_wait_sabme(void *p_mcb, s32 event, void *p_data) {
     tRFC_MCB_VIEW *mcb = (tRFC_MCB_VIEW *)p_mcb;
 
     if (rfc_cb_trace_level >= 4)
-        ((void (*)(u32, void *, s32))bteLogMsg1)(0x90003, lbl_80319994, event);
+        ((void (*)(u32, void *, s32))bteLogMsg1)(0x90003, rfcMxSmStateWaitSabmeLogStr, event);
 
     switch (event) {
     case RFC_MX_EVENT_DISC_IND:

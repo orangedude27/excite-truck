@@ -1346,7 +1346,7 @@ extern char newEntryIndexLogStr[];
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-extern char lbl_80319994[];
+extern char rfcMxSmStateWaitSabmeLogStr[];
 extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; 
 
@@ -3853,7 +3853,7 @@ void rfc_mx_sm_state_wait_sabme(void *p_mcb, s32 event, void *p_data) {
     tRFC_MCB_VIEW *mcb = (tRFC_MCB_VIEW *)p_mcb;
 
     if (rfc_cb_trace_level >= 4)
-        ((void (*)(u32, void *, s32))bteLogMsg1)(0x90003, lbl_80319994, event);
+        ((void (*)(u32, void *, s32))bteLogMsg1)(0x90003, rfcMxSmStateWaitSabmeLogStr, event);
 
     switch (event) {
     case RFC_MX_EVENT_DISC_IND:

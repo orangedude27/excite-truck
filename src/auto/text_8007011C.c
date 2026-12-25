@@ -1441,7 +1441,7 @@ extern void WUDiMoveTopSmpDevInfoPtr(u8 *arg0, void *arg1);
 extern void WUDiMoveBottomSmpDevInfoPtr_8006B98C(void *arg0);
 
 #pragma use_lmw_stmw reset
-extern char lbl_80319994[];
+extern char rfcMxSmStateWaitSabmeLogStr[];
 extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY] */
 

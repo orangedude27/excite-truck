@@ -1422,7 +1422,7 @@ extern char newEntryIndexLogStr[];
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
-extern char lbl_80319994[];
+extern char rfcMxSmStateWaitSabmeLogStr[];
 extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[]; 
 
