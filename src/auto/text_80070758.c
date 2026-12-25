@@ -1220,7 +1220,7 @@ extern void UUSB_Close(void *uusb);
 void uusbClose(void);
 
 extern hcisu_if *sHcisuIf;
-extern void *lbl_8055DC6C;
+extern void *sHcisuInterface;
 extern s32 lbl_8055DC74;
 extern void GKI_freebuf(void *);
 extern void GKI_shutdown(void);
@@ -5111,7 +5111,7 @@ void bte_hcisu_task(void) {
         }
 
         if (sHcisuIf->open != NULL) {
-            sHcisuIf->open(lbl_8055DC6C);
+            sHcisuIf->open(sHcisuInterface);
         }
     }
 }
@@ -5237,7 +5237,7 @@ extern u8 btaDmIsDeviceUp(void);
  * BTA_DmIsDeviceUp until the device reports up. */
 int bteInitStack(void) {
 #define gShutdownCallback  lbl_8055DC74   /* shutdown-callback slot (written by bteShutdownStack) */
-#define p_hcisu_cfg        lbl_8055DC6C   /* tHCI_CFG* handed to the transport's open (bte.h) */
+#define p_hcisu_cfg        sHcisuInterface   /* tHCI_CFG* handed to the transport's open (bte.h) */
 #define p_hcisu_if         sHcisuIf   /* registered HCI transport interface (bte.h) */
 #define uusbHcisuIf        uusbHcisuIfTbl   /* const tHCI_IF table: init/open/close/send/handle_event */
 #define hcisuCfg           lbl_80559048   /* tHCI_CFG words consumed by hcisu_h2_open (UUSB ids) */

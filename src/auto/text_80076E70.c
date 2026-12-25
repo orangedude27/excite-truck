@@ -1168,7 +1168,7 @@ extern void UUSB_Close(void *uusb);
 void uusbClose(void);
 
 extern hcisu_if *sHcisuIf;
-extern void *lbl_8055DC6C;
+extern void *sHcisuInterface;
 extern s32 lbl_8055DC74;
 extern void GKI_freebuf(void *);
 extern void GKI_shutdown(void);

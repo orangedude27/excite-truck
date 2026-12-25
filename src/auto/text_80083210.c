@@ -1216,7 +1216,7 @@ extern void UUSB_Close(void *uusb);
 void uusbClose(void);
 
 extern hcisu_if *sHcisuIf;
-extern void *lbl_8055DC6C;
+extern void *sHcisuInterface;
 extern s32 lbl_8055DC74;
 extern void GKI_freebuf(void *);
 extern void GKI_shutdown(void);
@@ -5091,7 +5091,7 @@ void bte_hcisu_task(void) {
         }
 
         if (sHcisuIf->open != NULL) {
-            sHcisuIf->open(lbl_8055DC6C);
+            sHcisuIf->open(sHcisuInterface);
         }
     }
 }
@@ -5221,7 +5221,7 @@ int bteInitStack(void) {
     GKI_init();
     GKI_enableRVL();
     btuInit();
-    lbl_8055DC6C = &lbl_80559048;
+    sHcisuInterface = &lbl_80559048;
     sHcisuIf = (hcisu_if *)uusbHcisuIfTbl;
     ((void (*)(unsigned int, void *))bte_hcisu_task)(0u, uusbHcisuIfTbl);
     goto wait_check;
