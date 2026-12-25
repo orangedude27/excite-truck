@@ -22,12 +22,12 @@ void *fn_801D9CC4(void *arg0)
   int type = 0;
   u8 flag = 0;
   volatile u8 *base;
+  u8 t;
   int i;
   int j;
   u32 off;
   volatile u8 *e;
   volatile u8 *r;
-  u8 t;
   base = (volatile u8 *) getResourceData(arg0, 0x50507468, &type, 0, 0, &flag);
   if (base == 0)
   {
@@ -41,24 +41,24 @@ void *fn_801D9CC4(void *arg0)
   }
   if (flag != 0)
   {
-    SWAP4(base, 0);
+    SWAP4T(base, 0, t);
     e = base + 4;
     for (i = 0; i < *((s32 *) base); e += 0x18, i++)
     {
-      SWAP4(e, 0x10);
-      SWAP4(e, 0x14);
+      SWAP4T(e, 0x10, t);
+      SWAP4T(e, 0x14, t);
       *((u32 *) (e + 0x14)) = (u32) (base + (*((u32 *) (e + 0x14))));
       for (j = 0, off = 0; j < (*((s32 *) (e + 0x10))); j++, off += 0x20)
       {
         r = ((volatile u8 *) (*((u32 *) (e + 0x14)))) + off;
-        SWAP4(r, 0);
-        SWAP4(r, 4);
-        SWAP4(r, 8);
-        SWAP4(r, 0xC);
-        SWAP4(r, 0x10);
-        SWAP4(r, 0x14);
-        SWAP4(r, 0x18);
-        SWAP4(r, 0x1C);
+        SWAP4T(r, 0, t);
+        SWAP4T(r, 4, t);
+        SWAP4T(r, 8, t);
+        SWAP4T(r, 0xC, t);
+        SWAP4T(r, 0x10, t);
+        SWAP4T(r, 0x14, t);
+        SWAP4T(r, 0x18, t);
+        SWAP4T(r, 0x1C, t);
       }
     }
   }
@@ -283,6 +283,99 @@ extern double __fabs(double);
 extern int findPathSegment(void *, void **, void **, float *);
 extern float __fabsf(float);
 #pragma push
+#pragma cplusplus on
+struct PathVec3 {
+    float x, y, z;
+    PathVec3 operator-(const PathVec3 &o) const {
+        PathVec3 r;
+        r.x = x - o.x; r.y = y - o.y; r.z = z - o.z;
+        return r;
+    }
+    PathVec3 operator*(float s) const {
+        PathVec3 r;
+        r.x = x * s; r.y = y * s; r.z = z * s;
+        return r;
+    }
+    static PathVec3 lerp(const PathVec3 &a, const PathVec3 &b, float t) {
+        PathVec3 r;
+        r.z = a.z + t * (b.z - a.z);
+        r.y = a.y + t * (b.y - a.y);
+        r.x = a.x + t * (b.x - a.x);
+        return r;
+    }
+};
+struct PathQuat {
+    float x, y, z, w;
+    PathQuat operator+(const PathQuat &o) const {
+        PathQuat r;
+        r.x = x + o.x; r.y = y + o.y; r.z = z + o.z; r.w = w + o.w;
+        return r;
+    }
+    PathQuat operator*(float s) const {
+        PathQuat r;
+        r.x = x * s; r.y = y * s; r.z = z * s; r.w = w * s;
+        return r;
+    }
+    void nlerp(const PathQuat &a, const PathQuat &b, float t) {
+        float omt = 1.0f - t;
+        w = a.w * omt + b.w * t;
+        z = a.z * omt + b.z * t;
+        y = a.y * omt + b.y * t;
+        x = a.x * omt + b.x * t;
+        float inv = 1.0f / (float)mslSqrt(x * x + (y * y + (w * w + z * z)));
+        y *= inv;
+        z *= inv;
+        x *= inv;
+        w *= inv;
+    }
+    void toMatrix(float *m) const {
+        float x2 = x + x;
+        float y2 = y + y;
+        float z2 = z + z;
+        float xx = x * x2;
+        float yy = y * y2;
+        float zz = z * z2;
+        float xy = x * y2;
+        float xz = x * z2;
+        float yz = y * z2;
+        float wx = w * x2;
+        float wy = w * y2;
+        float wz = w * z2;
+        m[0] = 1.0f - (yy + zz);
+        m[4] = 1.0f - (xx + zz);
+        m[6] = xz + wy;
+        m[3] = xy - wz;
+        m[1] = xy + wz;
+        m[7] = yz - wx;
+        m[2] = xz - wy;
+        m[5] = yz + wx;
+        m[8] = 1.0f - (xx + yy);
+    }
+    PathVec3 toAxisAngle() const {
+        PathVec3 r;
+        float angle = (float)acosThunk(w);
+        float s = (float)sin(angle);
+        if ((float)__fabs(s) > s_floatEpsilon) {
+            float k = 2.0f * angle / s;
+            r.x = x * k; r.y = y * k; r.z = z * k;
+        } else {
+            r.x = 0.0f; r.y = 0.0f; r.z = 0.0f;
+        }
+        return r;
+    }
+};
+struct PathKeyframe {
+    float time;
+    PathVec3 pos;
+    PathQuat rot;
+};
+struct PathMatrix34 {
+    float m[9];
+    PathVec3 pos;
+};
+#pragma cplusplus off
+#pragma pop
+#pragma push
 #pragma scheduling 603
 #pragma processor 750
 int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
@@ -292,9 +385,13 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     float inv, sc, len, w, omt;
     float *m = (float *)arg1, *d = (float *)arg2, *r = (float *)arg3;
     if (findPathSegment(arg0, (void **)&a, (void **)&b, &t) != 0) {
-        tr[2] = t * (b[3] - a[3]) + a[3];
-        tr[1] = t * (b[2] - a[2]) + a[2];
-        tr[0] = t * (b[1] - a[1]) + a[1];
+        {
+            float *pa = a;
+            float *pb = b;
+            tr[2] = pa[3] + t * (pb[3] - pa[3]);
+            tr[1] = pa[2] + t * (pb[2] - pa[2]);
+            tr[0] = pa[1] + t * (pb[1] - pa[1]);
+        }
         m[11] = tr[2];
         m[10] = tr[1];
         m[9] = tr[0];
