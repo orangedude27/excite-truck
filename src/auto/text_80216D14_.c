@@ -584,8 +584,8 @@ check:
 error:
     {
         extern void Abend_Log(const char *, ...);
-        extern char lbl_8033D824[];
-        Abend_Log(lbl_8033D824); /* "Couldn't find widget." */
+        extern char sWidgetNotFoundMsg[];
+        Abend_Log(sWidgetNotFoundMsg); /* "Couldn't find widget." */
     }
 }
 #pragma cplusplus reset
