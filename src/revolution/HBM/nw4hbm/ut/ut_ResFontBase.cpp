@@ -100,6 +100,8 @@ CharWidths ResFontBase::GetDefaultCharWidths() const {
 }
 
 void ResFontBase::SetDefaultCharWidths(const CharWidths& widths) {
+    // The gap in "& widths" is deliberate: NW4HBMAssertPointerValid_Line stringifies its
+    // argument, and the ROM's assert message reads "& widths(=%p) ...".
     // clang-format off
     NW4HBMAssertPointerValid_Line(this, 330);
     NW4HBMAssertPointerValid_Line(mFontInfo, 331);
