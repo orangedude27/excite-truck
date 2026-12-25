@@ -128,7 +128,7 @@ void clearUiKeySoundSuppression(void) {
 }
 
 extern char sImgExtSuffix[];
-extern char lbl_8055B870[];
+extern char sDialogBgName[];
 extern char lbl_8033D808[];
 extern int isResourceRegistered(char *);
 extern int gxGetImageArt(char *);
@@ -138,7 +138,7 @@ extern void gxCanvasCreateDefault(void *, int, int);
 extern int stricmp(char *, char *);
 extern char *strstr(char *, char *);
 __declspec(section ".sdata") extern char sImgExtSuffix[];
-__declspec(section ".sdata") extern char lbl_8055B870[];
+__declspec(section ".sdata") extern char sDialogBgName[];
 #pragma push
 #pragma cplusplus on
 /* Constructs a UI menu group: stores its draw origin and the caller's options, makes a
@@ -192,7 +192,7 @@ extern "C" void *UiGroup_Init(void *arg0, char *backgroundPath, int originX, int
             } else {
                 Abend_Log(lbl_8033D808 /* "UI: missing background %s" */, backgroundPath);
             }
-        } else if (stricmp(backgroundPath, lbl_8055B870 /* "none" */) == 0) {
+        } else if (stricmp(backgroundPath, sDialogBgName /* "none" */) == 0) {
             *(char *)(group + 0xDE4) = 1;
         }
     }
