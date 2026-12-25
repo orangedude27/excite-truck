@@ -8,11 +8,9 @@ extern double lbl_80564418;
 extern float lbl_8055F710;
 
 #pragma push
-#pragma scheduling off
+#pragma processor 750
 void fn_8028DF24(void) {
-#pragma scheduling off
     fn_8000D838(&lbl_8055F708);
     lbl_8055F710 = (float)mslLog2(lbl_80564418);
-#pragma scheduling reset
 }
 #pragma pop
