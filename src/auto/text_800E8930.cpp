@@ -3,7 +3,6 @@ struct LLTmp { int a; void* next; void* prev; };
 struct ElemTmp { float f1; float f2; int i1; int i2; };
 extern float lbl_80560F20;
 extern float kOneScalar;
-extern double lbl_80560F28;
 extern float lbl_80560F30;
 static inline void FillTmp(ElemTmp* end, ElemTmp* q, float f) { do { q->f1 = f; q->f2 = f; q->i1 = 0; q->i2 = 0; q++; } while (q < end); }
 typedef unsigned int u32;
