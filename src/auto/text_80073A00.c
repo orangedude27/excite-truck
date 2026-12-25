@@ -1641,7 +1641,7 @@ extern char sIusbOh0[4];
 extern char sIusbOh1[4];
 extern s32 lbl_80558FF4;
 extern u32 sUusbHostId;
-extern u32 lbl_8055DC58;
+extern u32 sUusbMultiHostEnable;
 extern s32 uusb_get_devId(u32 vendorId, u32 productId);
 
 
