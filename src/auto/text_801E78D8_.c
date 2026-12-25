@@ -476,7 +476,7 @@ void updateFrameData(void) {
     }
     for (i = 0; i < lbl_8055EB38; i++)
         updateWorldObject(((long *)lbl_8055EB40)[i], (char *)playerFrameData + 0x2ee8);
-    for (i = 0, j = 0; i < (long)getRealCarRecordCount(); i++, j += 0x38)
+    for (j = 0, i = 0; i < (long)getRealCarRecordCount(); i++, j += 0x38)
         updateCarRecordLiveState(i, (char *)playerFrameData + j + 0x3a0);
     noopPhysicsStub();
     beginParticleUpdatePassThunk();
@@ -1448,7 +1448,7 @@ void drawCourseModel(void) {
 extern void *getValueFile(void);
 extern void releaseValueFile(void *);
 extern int strcollThunk(const char *, const char *, int);
-extern double getGroundHeightAndNormal(long, float, float);
+extern float getGroundHeightAndNormal(long, float, float);
 extern double mslSqrt(float);
 extern void createStaticObjectInstance(void *, void *, long);
 extern long mrModelCreateFromPath(void *, long, long);
