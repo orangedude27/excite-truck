@@ -2276,7 +2276,7 @@ int drawMeshWireframe(int, f32 *);
 void **getArenaMaster(void);
 int setVehicleSlotPendingFlag(int, int);
 extern f32 lbl_80561CAC;
-#pragma dont_inline clearTrailerCarPendingFlag
+#pragma dont_inline on
 /* Clears the pending flag and notifies its handler, then resets the object's timer. */
 void clearTrailerCarPendingFlag(void *car) {
 #define sZero lbl_80561CAC
@@ -2287,6 +2287,7 @@ void clearTrailerCarPendingFlag(void *car) {
     *(float *)((char *)car + 0x26A8) = sZero;
 #undef sZero
 }
+#pragma dont_inline reset
 
 #pragma opt_propagation off
 #pragma dont_inline on
@@ -3453,7 +3454,7 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
   float loop_base;
   float loop_min;
   int i;
-  char var_r5;
+  int var_r5;
   unsigned char *var_r3;
   unsigned char *var_r4;
   void *obj;
@@ -3490,8 +3491,8 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
   value3 = lbl_80561CDC + (lbl_80561CAC + (lbl_80561F60 * lbl_80561CD0));
   *((signed char *) (((char *) arg1) + 0x24)) = (signed char) color;
   *((signed char *) (((char *) arg1) + 0x3C)) = (0, (signed char) value3);
-  obj = *((void **) (((char *) arg0) + ((0, 0x270))));
-  ret = ((BA54CallObj *) obj)->method4(color, lbl_80561CDC);
+  ret = *((void **) (((char *) arg0) + ((0, 0x270)))); obj=(void *)ret;
+  ret = ((void *(*)(void *))(*(void ***)obj)[6])(obj);
   *((int *) (((char *) arg1) + 0x40)) = ((int (*)(void *, void *)) samplePathNodeValue)(ret, ((char *) ret) + 4);
   if ((*((unsigned char *) (((char *) arg1) + 0x3C))) == 0)
   {
@@ -3522,7 +3523,7 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
       var_r5 |= 1;
     }
     var_f0 = ((*((float *) (var_r3 + 0xC))) - loop_min) * loop_base;
-    var_f0 = (var_f0 > loop_max) ? (loop_max) : (var_f0);
+    var_f0 = (loop_max < var_f0) ? (loop_max) : (var_f0);
     var_f0 = (var_f0 > loop_min) ? (var_f0) : (loop_min);
     var_r4[2] = (signed char) (loop_base + (loop_min + (var_f0 * loop_scale)));
     var_f0_2 = ((*((float *) (var_r3 + 8))) - loop_height) / loop_height_scale;
