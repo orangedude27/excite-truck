@@ -60,12 +60,14 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
  * in the low two bits of +0x260.  Anything that is not a racer vehicle reports
  * slot 0; the caller turns the slot into that player's 0x38-byte record
  * (getPlayerDrawListSlot). */
+#pragma dont_inline on
 /* Return the split-screen player slot (0-3) for a racer vehicle (type 0x50); non-racer vehicles report slot 0. */ int getRacerVehiclePlayerSlot(void *vehicle) {
     if (*(int *)((unsigned char *)vehicle + 0x1F0) == 0x50) {
         return *(unsigned char *)((unsigned char *)vehicle + 0x260) & 3;
     }
     return 0;
 }
+#pragma dont_inline reset
 
 extern char lbl_8032BFB8[];
 extern char lbl_8032BFC8[];
@@ -92,123 +94,142 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_801390B0(void *, float *, float *, int, float, float);
 extern double __fabs(double);
-#pragma use_lmw_stmw off
-void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
-int *temp2;
-#pragma dont_inline on
-    float v[30];
-    float f25, f28, f23, f24, f26, f27, f29, f30, f31, f22, f21;
-    float t0, t1, t2, t3, t4, t5, k, mag, ex, ey, ez, inv, vx, vy;
-    float cl0, cl1, u, w;
-    char *o1, *o2, *ip, *cur;
-    int n;
+#pragma processor 750
+#pragma cplusplus on
+extern "C" void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
+    struct Obj390 {
+        virtual void v0() = 0;
+        virtual void v1() = 0;
+        virtual char *v2(void *) = 0;
+    };
+    struct Vec2 {
+        float x, y;
+    };
+    struct Vec3 {
+        float x, y, z;
+    };
+    struct Transform {
+        float m[3][3];
+        Vec3 origin;
+        inline void transform(Vec3 *dst, const Vec3 *src) const {
+            if (dst == src) {
+                float x = src->z * m[0][2] + (src->x * m[0][0] + src->y * m[0][1]);
+                float y = src->z * m[1][2] + (src->x * m[1][0] + src->y * m[1][1]);
+                float z = src->z * m[2][2] + (src->x * m[2][0] + src->y * m[2][1]);
+                dst->x = x;
+                dst->y = y;
+                dst->z = z;
+            } else {
+                dst->x = src->z * m[0][2] + (src->x * m[0][0] + src->y * m[0][1]);
+                dst->y = src->z * m[1][2] + (src->x * m[1][0] + src->y * m[1][1]);
+                dst->z = src->z * m[2][2] + (src->x * m[2][0] + src->y * m[2][1]);
+            }
+        }
+        inline void transformInPlace(Vec3 *v) const {
+            float x = v->z * m[0][2] + (v->x * m[0][0] + v->y * m[0][1]);
+            float y = v->z * m[1][2] + (v->x * m[1][0] + v->y * m[1][1]);
+            float z = v->z * m[2][2] + (v->x * m[2][0] + v->y * m[2][1]);
+            v->x = x;
+            v->y = y;
+            v->z = z;
+        }
+    };
+    struct Helper {
+        static inline float remapClamp(float v, float inMin, float inMax, float outMin, float outMax) {
+            float t = (v - inMin) / (inMax - inMin);
+            if (1.0f < t) {
+                t = 1.0f;
+            }
+            t = (t > 0.0f) ? t : 0.0f;
+            return outMin + t * (outMax - outMin);
+        }
+    };
 
-    o1 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFB8);
+    char *o1 = ((Obj390 *)arg0)->v2(lbl_8032BFB8);
     drawArtPanel(o1, -1, arg1);
-    o2 = ((Obj390 *)arg0)->vt->fn(arg0, lbl_8032BFC8);
-    { __typeof__(v[10]) __load_first = v[10]; temp2 = (int *) & __load_first; }
-    *temp2 = *(int *)(o2 + 4);
-    *(int *)&v[11] = *(int *)(o2 + 8);
-    v[0] = *(float *)(o2 + 0x10);
-    v[1] = *(float *)(o2 + 0x14);
-    v[8] = v[10] + v[0];
-    v[9] = v[11] + v[1];
-    ip = getPlayerDrawListSlot(getRacerVehiclePlayerSlot((void *)getRegisteredObject(arg2)));
-    if ((float)__fabs((double)*(float *)(ip + 0x18)) > s_floatEpsilon ||
-        (float)__fabs((double)*(float *)(ip + 0x20)) > s_floatEpsilon) {
-        float temp;
-        temp = *(float *)(ip + 0x18);
-        ex = temp;
-        ey = *(float *)(ip + 0x20);
-        v[6] = ex;
-        v[7] = ey;
-        ez = *(float *)(ip + 0x24);
-        inv = lbl_805613E0 / (float)mslSqrt(ex * ex + ey * ey);
-        vx = v[6] * inv;
-        vy = v[7] * inv;
-        v[25] = lbl_805613E4;
-        v[24] = vx;
-        v[26] = vy;
-        v[6] = vy;
-        v[7] = (float)-vx;
-        v[18] = vy;
-        v[19] = lbl_805613E4;
-        v[20] = (float)-vx;
-        v[21] = lbl_805613E4;
-        v[22] = lbl_805613E0;
-        v[23] = lbl_805613E4;
-        v[27] = ez;
-        v[28] = *(float *)(ip + 0x28);
-        v[29] = *(float *)(ip + 0x2C);
+    char *o2 = ((Obj390 *)arg0)->v2(lbl_8032BFC8);
+
+    Vec2 rectMin = *(Vec2 *)(o2 + 4);
+    Vec2 rectMax;
+    Vec2 fwd;
+    Vec2 heading2D;
+    Vec2 screenPos;
+    Vec2 rectSize;
+    rectSize.x = *(float *)(o2 + 0x10);
+    rectSize.y = *(float *)(o2 + 0x14);
+    rectMax.x = rectMin.x + rectSize.x;
+    rectMax.y = rectMin.y + rectSize.y;
+
+    char *ip = (char *)getPlayerDrawListSlot(getRacerVehiclePlayerSlot((void *)getRegisteredObject(arg2)));
+    if (!((float)__fabs((double)*(float *)(ip + 0x18)) <= s_floatEpsilon) ||
+        !((float)__fabs((double)*(float *)(ip + 0x20)) <= s_floatEpsilon)) {
+        fwd.x = *(float *)(ip + 0x18);
+        fwd.y = *(float *)(ip + 0x20);
+        float inv = 1.0f / (float)mslSqrt(fwd.x * fwd.x + fwd.y * fwd.y);
+        fwd.x *= inv;
+        fwd.y *= inv;
+
+        Transform xf;
+        xf.m[2][0] = fwd.x;
+        xf.m[2][1] = 0.0f;
+        xf.m[2][2] = fwd.y;
+
+        float fx = fwd.x;
+        fwd.x = fwd.y;
+        fwd.y = -fx;
+
+        xf.m[0][0] = fwd.x;
+        xf.m[0][1] = 0.0f;
+        xf.m[0][2] = (float)fwd.y;
+        xf.m[1][0] = 0.0f;
+        xf.m[1][1] = 1.0f;
+        xf.m[1][2] = 0.0f;
+
+        xf.origin.x = *(float *)(ip + 0x24);
+        xf.origin.y = *(float *)(ip + 0x28);
+        xf.origin.z = *(float *)(ip + 0x2C);
+
         DrawList_ResetAndBeginMode2(arg1);
         if (beginDrawListPass(0x20) != 0) {
-            f31 = lbl_80561408;
-            f30 = lbl_80561404;
-            f29 = lbl_80561400;
-            f27 = lbl_805613FC;
-            f26 = lbl_805613F8;
-            f24 = lbl_805613F4;
-            f23 = lbl_805613F0;
-            f28 = lbl_805613E4;
-            f25 = lbl_805613E0;
-            for (n = gCarCount - 1; n >= 0; n--) {
-                cur = (char *)getRegisteredObject(n);
+            for (int n = gCarCount - 1; n >= 0; n--) {
+                char *cur = (char *)getRegisteredObject(n);
                 if (isArenaSlotAvailable(n) != 0) {
-                    if ((float *)&v[15] == (float *)((char *)cur + 0x54)) {
-                        float c54 = *(float *)(cur + 0x54);
-                        float c58 = *(float *)(cur + 0x58);
-                        float c5c = *(float *)(cur + 0x5C);
-                        v[15] = c5c * v[20] + (c54 * v[18] + c58 * v[19]);
-                        v[16] = c5c * v[23] + (c54 * v[21] + c58 * v[22]);
-                        v[17] = c5c * v[26] + (c54 * v[24] + c58 * v[25]);
-                    } else {
-                        v[15] = *(float *)(cur + 0x5C) * v[20] + (*(float *)(cur + 0x54) * v[18] + *(float *)(cur + 0x58) * v[19]);
-                        v[16] = *(float *)(cur + 0x5C) * v[23] + (*(float *)(cur + 0x54) * v[21] + *(float *)(cur + 0x58) * v[22]);
-                        v[17] = *(float *)(cur + 0x5C) * v[26] + (*(float *)(cur + 0x54) * v[24] + *(float *)(cur + 0x58) * v[25]);
+                    Vec3 rotDir;
+                    xf.transform(&rotDir, (const Vec3 *)(cur + 0x54));
+
+                    heading2D.x = rotDir.x;
+                    heading2D.y = rotDir.z * -1.0f;
+                    float mag = (float)mslSqrt(heading2D.x * heading2D.x + heading2D.y * heading2D.y);
+                    if (0.01f > mag) {
+                        mag = 0.01f;
                     }
-                    v[4] = v[15];
-                    v[5] = v[17] * f23;
-                    mag = (float)mslSqrt(v[15] * v[15] + v[5] * v[5]);
-                    if (f24 > mag) mag = f24;
-                    k = f25 / mag;
-                    v[4] *= k;
-                    v[5] *= k;
-                    t0 = *(float *)(cur + 0x60) - v[27];
-                    t1 = *(float *)(cur + 0x64) - v[28];
-                    t2 = *(float *)(cur + 0x68) - v[29];
-                    v[12] = t2 * v[20] + (t0 * v[18] + t1 * v[19]);
-                    v[13] = t2 * v[23] + (t0 * v[21] + t1 * v[22]);
-                    v[14] = t2 * v[26] + (t0 * v[24] + t1 * v[25]);
-                    mag = PSVECMag((void *)&v[12]);
-                    t3 = f26 * farg0;
-                    cl0 = (mag - t3) / (f27 * farg0 - t3);
-                    if (f25 < cl0) cl0 = f25;
-                    cl0 = cl0 <= f28 ? f28 : cl0;
-                    f22 = f25 + cl0 * f29;
-                    t3 = f27 * farg0;
-                    cl1 = (mag - t3) / (f30 * farg0 - t3);
-                    if (f25 < cl1) cl1 = f25;
-                    if (cl1 <= f28) cl1 = f28;
-                    f21 = f25 + cl1 * f31;
-                    if (mag > farg0) {
-                        t4 = PSVECMag((void *)&v[12]);
-                        if ((float)__fabs((double)t4) > s_floatEpsilon) {
-                            k = farg0 / t4;
-                            v[12] *= k;
-                            v[13] *= k;
-                            v[14] *= k;
+                    float k = 1.0f / mag;
+                    heading2D.x *= k;
+                    heading2D.y *= k;
+
+                    Vec3 relPos;
+                    relPos.x = *(float *)(cur + 0x60) - xf.origin.x;
+                    relPos.y = *(float *)(cur + 0x64) - xf.origin.y;
+                    relPos.z = *(float *)(cur + 0x68) - xf.origin.z;
+                    xf.transformInPlace(&relPos);
+
+                    float dist = PSVECMag(&relPos);
+                    float scale = Helper::remapClamp(dist, 0.7f * farg0, 2.0f * farg0, 1.0f, 0.6f);
+                    float alpha = Helper::remapClamp(dist, 2.0f * farg0, 6.0f * farg0, 1.0f, 0.3f);
+
+                    if (dist > farg0) {
+                        float len = PSVECMag(&relPos);
+                        if (!((float)__fabs((double)len) <= s_floatEpsilon)) {
+                            float s = farg0 / len;
+                            relPos.x *= s;
+                            relPos.y *= s;
+                            relPos.z *= s;
                         }
                     }
-                    t5 = -farg0;
-                    u = (v[12] - t5) / (farg0 - t5);
-                    if (f25 < u) u = f25;
-                    if (u <= f28) u = f28;
-                    w = (v[14] - farg0) / (-farg0 - farg0);
-                    v[2] = v[10] + (u * (v[8] - v[10]));
-                    if (f25 < w) w = f25;
-                    if (w <= f28) w = f28;
-                    v[3] = v[11] + (w * (v[9] - v[11]));
-                    fn_801390B0(arg0, (float *)&v[2], (float *)&v[4], n == arg2, f22, f21);
+
+                    screenPos.x = Helper::remapClamp(relPos.x, -farg0, farg0, rectMin.x, rectMax.x);
+                    screenPos.y = Helper::remapClamp(relPos.z, farg0, -farg0, rectMin.y, rectMax.y);
+                    fn_801390B0(arg0, &screenPos.x, &heading2D.x, n == arg2, scale, alpha);
                 }
             }
             DrawList_endMeshPass();
@@ -216,3 +237,4 @@ int *temp2;
         DrawList_RestoreNormalMode();
     }
 }
+#pragma cplusplus reset
