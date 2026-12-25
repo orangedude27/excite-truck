@@ -1157,6 +1157,8 @@ extern "C" void fn_8017353C(void *arg0)
   obj->f28 = createSoundObject(base + 0x448, 1);
   obj->f2C = createSoundObject(base + 0x454, 1);
 }
+#pragma always_inline reset
+#pragma inline_max_total_size reset
 #pragma cplusplus reset
 
 extern void destroyEntrySetHolder(int, int);
