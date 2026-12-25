@@ -23,7 +23,10 @@ void GXSetTevIndirect(GXTevStageID tevStage, GXIndTexStageID texStage,
     gxdt->lastWriteWasXF = FALSE;
 }
 
-/* Load one of the nine indirect-texture matrices (0/1/2, S0-S2, T0-T2) into the IndTexMtx A/B/C register pair via three BP loads; matrix entries are scaled by 1024 and the exponent biased by 17. Invalid ids index matrix 0. */ void GXSetIndTexMtx(GXIndTexMtxID id, const f32 offset[2][3], s8 scaleExp) {
+/* Load one of the nine indirect-texture matrices (0/1/2, S0-S2, T0-T2) into the
+ * IndTexMtx A/B/C register pair via three BP loads; matrix entries are scaled
+ * by 1024 and the exponent biased by 17. Invalid ids index matrix 0. */
+void GXSetIndTexMtx(GXIndTexMtxID id, const f32 offset[2][3], s8 scaleExp) {
     u32 mtxIndex;
     u32 bpCmd;
 
