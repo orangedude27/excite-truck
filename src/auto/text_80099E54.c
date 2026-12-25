@@ -3498,7 +3498,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
     /* Enqueue a buffer at the tail of a GKI queue after validating its header/magic and link status. */
     extern u32 gkiControlBlock[];
     extern char gkiEnqueueBufCorruptedStr[];
-    extern char lbl_803141DC[];
+    extern char gkiEnqueueBufAlreadyLinkedStr[];
     extern void gkiExceptionHandler(void);
     BUFFER_HDR_T *p_hdr = (BUFFER_HDR_T *)((u8 *)p_buf - 8);
     u8 pool_id;
@@ -3529,7 +3529,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
         return;
     }
     if (p_hdr->status != BUF_STATUS_UNLINKED) {
-        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFF9, lbl_803141DC);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFF9, gkiEnqueueBufAlreadyLinkedStr);
         return;
     }
 
