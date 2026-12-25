@@ -29,16 +29,10 @@ typedef struct Rec2_801A7A5C {
     unsigned char pad[3];
 } Rec2_801A7A5C;
 typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
-static struct {
-    Rec_801A7A5C curr[4];
-    Rec_801A7A5C prev[4];
-    Tail_801A7A5C ptr;
-    Tail_801A7A5C prevPtr;
-} sControllerState;
-#define sCurrControllerRows (sControllerState.curr)
-#define sPrevControllerRows (sControllerState.prev)
-#define sCurrPointerCopy (sControllerState.ptr)
-#define sPrevPointerCopy (sControllerState.prevPtr)
+static Rec_801A7A5C sCurrControllerRows[4];
+static Rec_801A7A5C sPrevControllerRows[4];
+static Tail_801A7A5C sCurrPointerCopy;
+static Tail_801A7A5C sPrevPointerCopy;
 extern unsigned char sPointerState[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
 extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
