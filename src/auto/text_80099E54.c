@@ -2528,7 +2528,7 @@ s32 wudStopSimpleSyncLoop(void) {
 s32 WUDSetDisableChannel(s8 afhChannel) {
     extern void debugPrint(const char *, ...);
     extern u8 BTM_SetAfhChannels(u8, u8);
-    extern char lbl_80313550[];
+    extern char wudSetDisableChannelStr[];
     extern char lbl_80313568[];
     extern u8 wudCB[];
 #define WUD_LIB_STATUS_3 3
@@ -2540,7 +2540,7 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
     s32 libStatus;
     s32 enabled;
     u8 status;
-    debugPrint(lbl_80313550);
+    debugPrint(wudSetDisableChannelStr);
     if (afhChannel < 0 || afhChannel > 0xD) return 0;
     enabled = OSDisableInterrupts();
     libStatus = p->libStatus;
