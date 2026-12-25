@@ -1133,7 +1133,7 @@ extern void initGarageOverlay(void);
 extern void fn_801DEC18(void);
 extern void fn_801DF6FC(void);
 extern void constructBoostMan(void);
-extern void loadWeatherSounds();
+extern void loadWeatherSounds(void);
 extern void initTrackCollisionGroup(void);
 extern void initCollisionSystem(void);
 extern void finalizeStaticObjectSystem(void);
@@ -1273,14 +1273,11 @@ void fn_80178DD4(int arg0)
   PumpSystemTasks();
   Deity_snapshotScheduleBaseTime();
   initDebugTimeline();
-  {
-    unsigned char one = 1;
-    s_weatherInit[4] = 0;
-    ((unsigned char *)s_weatherInit)[0x14] = one;
-    s_weatherInit[7] = 0;
-    s_weatherInit[6] = 0;
-    loadWeatherSounds(s_weatherInit, one);
-  }
+  ((unsigned char *)s_weatherInit)[0x14] = 1;
+  s_weatherInit[4] = 0;
+  s_weatherInit[7] = 0;
+  s_weatherInit[6] = 0;
+  loadWeatherSounds();
   raceStartResolveAseLinks();
   registerReplayEventHandler(9, (void *) handleReplayTextCommand);
   field = (int *) (&lbl_8055E418);
