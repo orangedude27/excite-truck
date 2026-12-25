@@ -111,11 +111,26 @@ static Diffs2_80135278 fn_80135278_diff(float *b, float *c) {
     return r;
 }
 
-float fn_80135278(float *a, float *b, float *c) {
-    return a[0] * (b[0] - c[0]) + a[1] * (b[1] - c[1]);
+#pragma scheduling 603
+float fn_80135278(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
+    volatile float d[2];
+    float r2;
+    float r1;
+    float dy;
+    float dx;
+    float y;
+    float x;
+    dx = arg1[0] - ((float *)arg2)[0];
+    dy = arg1[1] - ((float *)arg2)[1];
+    x = arg0[0];
+    y = arg0[1];
+    r1 = x * dx;
+    d[0] = dx;
+    r2 = y * dy;
+    d[1] = dy;
+    return r1 + r2;
 }
 #pragma scheduling invalid_target
-#pragma scheduling on
 /* Constructs a PathFollower: installs its vtable, zeroes the embedded sample fields, then PathFollower_Reset via resetPathFollower. */ void *constructPathFollower(Unk_80135278 *follower) {
     /* Construct a path follower: install the PathFollower vtable, initialise its
      * embedded sample (no node, zero fraction, "not found" tag), then reset state. */
@@ -313,6 +328,7 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     float zero;
     float epsilon;
     float one;
+    float dx1, dy1, dx2, dy2;
     State *st = (State *)arg3;
     int i;
     st->unk8 = *(s32 *)((char *)arg0 + 0xC);
@@ -323,24 +339,27 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
     }
     if (st->node == 0) return;
 
+    one = 1.0f;
+    epsilon = 0.0005f;
+    zero = 0.0f;
     for (i = 0; i < 10; i++) {
         node = st->node;
         fraction = st->frac;
         next = *(void **)((char *)node + 0x14);
-        scratch[2] = *(float *)((char *)node + 8) + (*(float *)((char *)next + 8) - *(float *)((char *)node + 8)) * fraction;
-        scratch[3] = *(float *)((char *)node + 0xC) + (*(float *)((char *)next + 0xC) - *(float *)((char *)node + 0xC)) * fraction;
-        scratch[4] = *(float *)node + (*(float *)next - *(float *)node) * fraction;
-        scratch[5] = *(float *)((char *)node + 4) + (*(float *)((char *)next + 4) - *(float *)((char *)node + 4)) * fraction;
+        scratch[2] = *(float *)((char *)node + 8) + fraction * (*(float *)((char *)next + 8) - *(float *)((char *)node + 8));
+        scratch[3] = *(float *)((char *)node + 0xC) + fraction * (*(float *)((char *)next + 0xC) - *(float *)((char *)node + 0xC));
+        scratch[4] = *(float *)node + fraction * (*(float *)next - *(float *)node);
+        scratch[5] = *(float *)((char *)node + 4) + fraction * (*(float *)((char *)next + 4) - *(float *)((char *)node + 4));
         length = (float)mslSqrt(scratch[2] * scratch[2] + scratch[3] * scratch[3]);
-        length = 1.0f / length;
+        length = one / length;
         scratch[2] *= length;
         scratch[3] *= length;
         scratch[0] = ((float *)arg1)[0] - scratch[4];
         scratch[1] = ((float *)arg1)[1] - scratch[5];
         dot = scratch[2] * scratch[0] + scratch[3] * scratch[1];
-        if ((float)__fabs((double)dot) < 0.0005f) break;
-        if (dot < 0.0f) {
-            st->frac = 0.0f;
+        if ((float)__fabs((double)dot) < epsilon) break;
+        if (dot < zero) {
+            st->frac = zero;
             break;
         }
         while (dot > *(float *)((char *)st->node + 0x18)) {
@@ -992,11 +1011,10 @@ void samplePathAtPoint(PathSample *sample, void *path, void *point) {
 }
 float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
 {
-  register s32 unk34;
+  register s32 pos;
   register s32 offset;
   register void *data;
-  register s32 count;
-  register s32 pos;
+  register s32 unk34;
   register s32 same;
   s32 i;
   s32 j;
@@ -1019,10 +1037,9 @@ float fn_801365C4(Unk_80135278 *a, Unk_80135278 *b)
     length = *((unsigned long *) (((char *) data) + 0x18));
     pos = (length + (pos - unk34)) % length;
   }
-  count = a->unk_54;
-  i = ((count + offset) + (pos >> 16)) % count;
-  j = (i + 1) % count;
-  value = (a->unk_8 * (b->unk_50[j] - b->unk_50[((count + offset) + (pos >> 16)) % count])) + b->unk_50[i];
+  i = ((pos >> 16) + (a->unk_54 + offset)) % a->unk_54;
+  j = (i + 1) % a->unk_54;
+  value = (a->unk_8 * (b->unk_50[j] - b->unk_50[((pos >> 16) + (a->unk_54 + offset)) % a->unk_54])) + b->unk_50[i];
   if (same)
   {
     result = (a->unk_8 * (a->unk_50[j] - a->unk_50[i])) + a->unk_50[i];
