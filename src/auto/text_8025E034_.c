@@ -416,7 +416,7 @@ void* __dt__Q28PSSystem7SeqHeapFv_8025E614(void* arg0, int arg1) {
 #pragma cplusplus on
 #pragma push
 #pragma scheduling 603
-extern "C" int updateTimesScreenCountdown(void) {
+/* Per-frame "times" screen tick: while the countdown at timesScreenCtx+0x10 is positive, decrement it, refill the event rows from the record lists (DbgCtx::populate) and leave only the selected time pane visible per event row. */ extern "C" int updateTimesScreenCountdown(void) {
     typedef SeqObj Obj;
     struct SeqObjPlain {
         virtual int v8();
