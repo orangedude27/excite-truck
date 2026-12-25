@@ -195,6 +195,35 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
         dst[i] = q3; dst[3] = q0; dst[j] = q1; dst[k] = q2;
     }
 }
+static inline void mtx_to_quat_v(float m[3][3], float *q) {
+    register float *dst asm("r31");
+    float sum = m[0][0] + m[1][1] + m[2][2];
+    float sn, inv, q3, q0, q1, q2;
+    int i, j, k;
+    if (sum > lbl_80562970) {
+        sn = (float)mslSqrt(sOneFloat + sum);
+        inv = lbl_80562974 / sn;
+        q3 = lbl_80562974 * sn;
+        q0 = inv * (m[1][2] - m[2][1]);
+        q1 = inv * (m[2][0] - m[0][2]);
+        q2 = inv * (m[0][1] - m[1][0]);
+        q[3] = q3; q[0] = q0; q[1] = q1; q[2] = q2;
+    } else {
+        dst = q;
+        i = 0;
+        if (*(volatile float *)&m[1][1] > *(volatile float *)&m[0][0]) i = 1;
+        if (m[2][2] > m[i][i]) i = 2;
+        j = (i + 1) % 3;
+        k = (j + 1) % 3;
+        sn = (float)mslSqrt(sOneFloat + (m[i][i] - (m[j][j] + m[k][k])));
+        inv = lbl_80562974 / sn;
+        q3 = lbl_80562974 * sn;
+        q0 = inv * (m[j][k] - m[k][j]);
+        q1 = inv * (m[i][j] + m[j][i]);
+        q2 = inv * (m[i][k] + m[k][i]);
+        dst[i] = q3; dst[3] = q0; dst[j] = q1; dst[k] = q2;
+    }
+}
 #pragma scheduling invalid_target
 /* Returns factor raised to the non-negative integer power count by repeated multiplication from 1.0f. */ f32 floatPow(s32 count, f32 factor) {
     // Return factor^count for non-negative count (accumulates from 1.0f).
@@ -2145,18 +2174,9 @@ static inline void sndvec_copy(Vec *dst, Vec *src) {
 #pragma push
 #pragma opt_propagation on
 funcptr_t fn_801C7990(void) {
-    Unk_80437D88 *s = &lbl_80437D88;
-    Vec *src = &s->f_4E0;
-    Vec *dst1 = &s->f_6F8;
-    Vec *dst2 = &s->f_4D4;
-
-    s->f_6F8.x = src->x;
-    s->f_6F8.y = src->y;
-    s->f_6F8.z = src->z;
+    sndvec_copy(&sDebugPosSlot, &sDebugRefPosition);
     sDebugPosFlag = 1;
-    s->f_4D4.x = src->x;
-    s->f_4D4.y = src->y;
-    s->f_4D4.z = src->z;
+    sndvec_copy(&savedDebugPosition, &sDebugRefPosition);
     lbl_8055E868 = saveDebugReferencePosition;
     return saveDebugReferencePosition;
 }
@@ -2274,7 +2294,7 @@ void fn_801C7C04(void) {
     switch (*(s32 *)(obj + 0x210)) {
     case 2:
         *(f32 *)(obj + 0x220) = lbl_80562970;
-        b[1] = ep[2]; b[0] = *(f32 *)(base + 0x710);
+        b[1] = *(f32 *)((char *)ep + 8); b[0] = *ep;
         *(f32 *)(obj + 0x218) = b[0]; *(f32 *)(obj + 0x21C) = b[1];
         break;
     case 0:
@@ -2351,7 +2371,8 @@ static inline void fn_801C7FE4_copyVec(Vec *dst, const Vec *src) {
     dst->z = src->z;
 }
 
-#pragma opt_propagation off
+#pragma push
+#pragma pool_data on
 void fn_801C7FE4(void) {
     extern char lbl_80336FB0[];
     Unk_80437D88 *base = &lbl_80437D88;
@@ -2365,7 +2386,7 @@ void fn_801C7FE4(void) {
     *(s32 *)((char *)obj + 0x10) = parseWhoListMask((s32)obj + 0x14);
     *(s32 *)((char *)obj + 0x10) &= ~parseWhoListMask((s32)obj + 0x114);
     {
-        Vec *src = (Vec *)((char *)base + 0x4E0);
+        Vec *src = &sDebugRefPosition;
         Vec *dst = (Vec *)((char *)obj + 0x214);
         dst->x = src->x;
         dst->y = src->y;
@@ -2374,7 +2395,6 @@ void fn_801C7FE4(void) {
     sprintf((char *)base + 0x238, lbl_80336FB0, *(f32 *)obj);
     qsort((void *)sTimelineEntryTable, sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
 }
-#pragma opt_propagation reset
 extern f32 lbl_805629B4;
 extern f32 sTimelineEventBoundMin, sTimelineEventBoundMax;
 extern s32 lbl_8055E854;
@@ -3300,7 +3320,7 @@ void menuActivate(f32 arg0)
   strcpy(sDebugConsoleLine, emptyLineString);
   entry = &(*((struct Entry **) (((char *) sDebugMenuTable) + (gDebugMenuIndex * 0x10))))[gDebugMenuItem];
   entry->callback(entry);
-  id = *((s32 *) (((int) ((*((s32 *) (((u32) sDebugMenuTable) + (gDebugMenuIndex << 4)))) + (gDebugMenuItem << 4))) + 0x8));
+  id = ((struct Entry *)((gDebugMenuItem << 4) + *((u32 *)((u32)sDebugMenuTable + (gDebugMenuIndex << 4)))))->id;
   if (id == 0x22)
   {
     gDebugMenuIndex = lbl_8055E870;
@@ -4190,9 +4210,11 @@ void fn_801C6E40(void) {
         f32 f58;
         u8 f5C;
     } Obj_t;
+    static char bss_238[0x130];
+    static char bss_368[0x100];
+    static Transform_t bss_468;
+    static Transform_t bss_498;
     Obj_t *obj;
-    Transform_t *mat;
-    char *base = (char *)&lbl_80437D88;
     struct {
         Mtx33_t rot;
         Vec vec;
@@ -4207,25 +4229,23 @@ void fn_801C6E40(void) {
     f32 scale;
     f32 inv;
 
-    lbl_8055E830 = (f32)atof(base + 0x368);
+    lbl_8055E830 = (f32)atof(bss_368);
     obj = (Obj_t *)appendTimelineEntry();
-    mat = (Transform_t *)(base + 0x468);
     obj->f08 = 1;
     obj->f54 = sSavedFov;
-    obj->pos.x = mat->pos.x;
-    obj->pos.y = mat->pos.y;
-    obj->pos.z = mat->pos.z;
-    obj->r[0] = mat->r[0];
-    obj->r[1] = mat->r[1];
-    obj->r[2] = mat->r[2];
+    obj->pos.x = bss_468.pos.x;
+    obj->pos.y = bss_468.pos.y;
+    obj->pos.z = bss_468.pos.z;
+    obj->r[0] = bss_468.r[0];
+    obj->r[1] = bss_468.r[1];
+    obj->r[2] = bss_468.r[2];
     obj->f58 = obj->f00 + lbl_8055E830;
     obj->f5C = 1;
     if (lbl_8055E830 > 0.01f) {
-        s32 k;
-        swz = *(Mtx33_t *)mat;
+        swz = *(Mtx33_t *)&bss_468;
         transpose3x3Matrix(&swz);
-        mat33Mul((s32)&delta.rot, (void *)(base + 0x498), (s32)&swz);
-        fn_80144CD0((f32 *)&delta.vec, (f32 *)&((Transform_t *)(base + 0x498))->pos, (f32 *)mat);
+        mat33Mul((s32)&delta.rot, &bss_498, (s32)&swz);
+        fn_80144CD0((f32 *)&delta.vec, (f32 *)&bss_498.pos, (f32 *)&bss_468);
         {
             f32 (*m)[3] = delta.rot.m;
             trace = delta.rot.m[0][0] + delta.rot.m[1][1] + delta.rot.m[2][2];
@@ -4238,11 +4258,11 @@ void fn_801C6E40(void) {
                 quat[1] = invRoot * (delta.rot.m[2][0] - delta.rot.m[0][2]);
                 quat[2] = invRoot * (delta.rot.m[0][1] - delta.rot.m[1][0]);
             } else {
-                s32 k;
+                s32 i, j, k;
                 f32 *qp = quat;
                 f32 invRoot;
                 i = 0;
-                if (*(volatile f32 *)&m[1][1] > *(volatile f32 *)&m[0][0]) i = 1;
+                if (*(volatile f32 *)&delta.rot.m[1][1] > *(volatile f32 *)&delta.rot.m[0][0]) i = 1;
                 if (m[2][2] > m[i][i]) i = 2;
                 j = (i + 1) % 3;
                 k = (j + 1) % 3;
@@ -4282,7 +4302,7 @@ void fn_801C6E40(void) {
         obj->linVel.y = 0.0f;
         obj->linVel.z = 0.0f;
     }
-    sprintf(base + 0x238, lbl_80336EA8, obj->f00);
+    sprintf(bss_238, lbl_80336EA8, obj->f00);
     qsort((void *)sTimelineEntryTable, (size_t)sTimelineEntryCount, 0x30C, (int (*)(const void *, const void *))compareTimelineEntries);
     setDebugTextEntryActive(0);
 }
