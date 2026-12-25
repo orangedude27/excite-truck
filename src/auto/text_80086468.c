@@ -2514,7 +2514,7 @@ s32 WUDStartFastSyncSimple(void) {
     return started;
 }
 
-extern char lbl_80313520[];
+extern char wudStopSyncSimpleStr[];
 extern void btaDmSearchCancel(void);
 /* Stop simple WUD sync: if the library is running, request a sync stop and clear the sync loop count. */
 s32 wudStopSyncSimple(void) {
@@ -2522,7 +2522,7 @@ s32 wudStopSyncSimple(void) {
     s32 result;
     register WUDSyncControlView *wudCb;
 
-    debugPrint(lbl_80313520);
+    debugPrint(wudStopSyncSimpleStr);
     wudCb = (WUDSyncControlView *)wudCB;
     result = 0;
     interrupts = OSDisableInterrupts();

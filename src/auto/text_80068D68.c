@@ -2549,9 +2549,9 @@ s32 WUDStartFastSyncSimple(void) {
     return started;
 }
 
-extern char lbl_80313520[];
+extern char wudStopSyncSimpleStr[];
 extern void btaDmSearchCancel(void);
-#define STR_WUD_STOP_SYNC_SIMPLE lbl_80313520 /* "WUDStopSyncSimple()\n" log line */
+#define STR_WUD_STOP_SYNC_SIMPLE wudStopSyncSimpleStr /* "WUDStopSyncSimple()\n" log line */
 /* Stop simple WUD sync: if the library is running, request a sync stop and clear
  * the sync loop count.  Its descriptive name cannot be applied with rename_symbol
  * (wudStopSimpleSyncLoop is referenced from 29 auto units), so the alias below carries it. */

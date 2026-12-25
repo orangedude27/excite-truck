@@ -1296,7 +1296,7 @@ s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks);
 extern char wudStartSyncSimpleStr[];
 extern s32 StartSyncDevice(u8, s8, BOOL);
 
-extern char lbl_80313520[];
+extern char wudStopSyncSimpleStr[];
 extern void btaDmSearchCancel(void);
 
 s32 WUDSetDisableChannel(s8 afhChannel);
