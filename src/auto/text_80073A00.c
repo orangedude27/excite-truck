@@ -2205,7 +2205,7 @@ extern void bta_hh_disc_cmpl(void);
 
 extern u8 bta_hh_tod_spt(void *, u8);
 
-extern char lbl_80315230[];
+extern char btaHhStartSdpSkipKnownDevicesStr[];
 extern char lbl_80315260[];
 extern s32 HID_HostGetSDPRecord(void *, void *, u32, void *);
 extern void bta_hh_start_sdp(void *arg0, void *arg1);

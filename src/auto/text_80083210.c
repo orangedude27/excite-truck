@@ -6842,7 +6842,7 @@ void bta_hh_sdp_cback(s32 result, u16 attr_mask, void *sdp_rec) {
     bta_hh_sm_execute((tBTA_HH_DEV_CB *)p_cb, 0x1707, &status);
 }
 
-extern char lbl_80315230[];
+extern char btaHhStartSdpSkipKnownDevicesStr[];
 extern char lbl_80315260[];
 extern s32 HID_HostGetSDPRecord(void *, void *, u32, void *);
 void bta_hh_start_sdp(void *arg0, void *arg1) {
@@ -6859,7 +6859,7 @@ void bta_hh_start_sdp(void *arg0, void *arg1) {
     if (devCb[0x15] != 0) {
         status = 0;
         if (sBtaTraceLevel >= 5)
-            bteLogMsg0(0x504, lbl_80315230);
+            bteLogMsg0(0x504, btaHhStartSdpSkipKnownDevicesStr);
 
         if (devCb[0x16] == 0xFF) {
             status = HID_HostAddDev(devCb + 8, *(u16 *)(devCb + 0xE), &hidHandle);
