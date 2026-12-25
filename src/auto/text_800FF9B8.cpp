@@ -135,12 +135,12 @@ extern "C" int freeRing3ObjectIfDeleting(int object, int deleteFlag) {
 /* Set the channel priority on this wave sound (0..127) and forward to its sequence player. */
 extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail9WaveSoundFi_800FFC9C(int self, int priority) {
     extern const char sndWaveSoundFile[];
-    extern const char lbl_803275A8[];
+    extern const char priorityBoundsMsg[];
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
     extern void SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi_80100FA8(int, int);
     int isValid = 0;
     if (priority >= 0 && priority <= 0x7F) isValid = 1;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndWaveSoundFile, 0x85, lbl_803275A8, priority, 0, 0x7F);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndWaveSoundFile, 0x85, priorityBoundsMsg, priority, 0, 0x7F);
     SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi_80100FA8(self + 0xD8, priority);
 }
 
