@@ -1,25 +1,16 @@
 #include <types.h>
 
-static char sLinePool0[0xA8] = "line_basename";
-static char sLinePad0[4] = " ";
-static char sLinePoolAC[4] = " ";
-static char sLinePadAC[8] = " ";
-static char sLinePadAC2[4] = " ";
-static char sLinePoolBC[4] = " ";
-static char sLinePadBC[0x18] = " ";
-static char sLinePoolD8[0x10] = " ";
-static char sLinePoolE8[0x40] = " ";
-static char sLinePool128[0x18] = " ";
-static char sLinePad128[4] = " ";
-static char sLinePool144[4] = " ";
-static char sLinePad144[8] = " ";
-static char sLinePad144b[4] = " ";
-static char sLinePool154[4] = " ";
-static char sLinePad154[0x10] = " ";
-static char sLinePool168[0x38] = " ";
-static char sLinePool1A0[0x10] = " ";
-static char sLinePad1A0[4] = " ";
-static char sLinePool1B4[4] = " ";
+static char sLinePool0[0x168] = "line_basename";
+static char sLinePool168[0x60] = " ";
+#define sLinePoolAC (sLinePool0 + 0xAC)
+#define sLinePoolBC (sLinePool0 + 0xBC)
+#define sLinePoolD8 (sLinePool0 + 0xD8)
+#define sLinePoolE8 (sLinePool0 + 0xE8)
+#define sLinePool128 (sLinePool0 + 0x128)
+#define sLinePool144 (sLinePool0 + 0x144)
+#define sLinePool154 (sLinePool0 + 0x154)
+#define sLinePool1A0 (sLinePool168 + 0x38)
+#define sLinePool1B4 (sLinePool168 + 0x4C)
 
 extern "C" void doNothingStubC(s32 arg0 = 0);
 
