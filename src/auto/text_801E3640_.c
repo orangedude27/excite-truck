@@ -161,15 +161,12 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
     }
     updateDrawListActiveFlag(arg2, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
-      float x = out[0] + (arg0[3] * lbl_80562D00);
-      float y = out[1] + (arg0[4] * lbl_80562D00);
-      float z = out[2] + (arg0[5] * lbl_80562D00);
-      x += arg0[0] * lbl_80562D04;
-      z += arg0[2] * lbl_80562D04;
-      y += arg0[1] * lbl_80562D04;
-      out[0] = x;
-      out[1] = y;
-      out[2] = z;
+      out[0] += arg0[3] * lbl_80562D00;
+      out[1] += arg0[4] * lbl_80562D00;
+      out[2] += arg0[5] * lbl_80562D00;
+      out[0] += arg0[0] * lbl_80562D04;
+      out[1] += arg0[1] * lbl_80562D04;
+      out[2] += arg0[2] * lbl_80562D04;
     }
     updateDrawListActiveFlag(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
@@ -200,15 +197,12 @@ void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
     }
     updateDrawListActiveFlag(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
-      float x = out[0] + (arg0[3] * lbl_80562D04);
-      float y = out[1] + (arg0[4] * lbl_80562D04);
-      float z = out[2] + (arg0[5] * lbl_80562D04);
-      x += arg0[0] * lbl_80562D00;
-      z += arg0[2] * lbl_80562D00;
-      y += arg0[1] * lbl_80562D00;
-      out[0] = x;
-      out[1] = y;
-      out[2] = z;
+      out[0] += arg0[3] * lbl_80562D04;
+      out[1] += arg0[4] * lbl_80562D04;
+      out[2] += arg0[5] * lbl_80562D04;
+      out[0] += arg0[0] * lbl_80562D00;
+      out[1] += arg0[1] * lbl_80562D00;
+      out[2] += arg0[2] * lbl_80562D00;
     }
     updateDrawListActiveFlag(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
     {
@@ -319,9 +313,9 @@ void fn_801E3CB4(void *arg0, void *arg1, int arg2, float farg0) {
         p->id = arg2;
         p->u = lbl_80562D10 * i;
         p->v = lbl_80562D10 * i;
-        p->x = p->x + ax;
-        p->y = p->y + ay;
-        p->z = p->z + az;
+        p->x = ax + p->x;
+        p->y = ay + p->y;
+        p->z = az + p->z;
     }
     pts[0].id = result;
     {
