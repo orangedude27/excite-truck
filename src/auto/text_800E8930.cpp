@@ -541,46 +541,46 @@ extern "C" float Atan2FIdx__Q24nw4r4mathFff(float y, float x) {
      * atan(|y|/divisor) from a value/slope table, then add the quadrant base angle;
      * returns an angle index in 1/256-turn units. */
     if (0.0f == x && 0.0f == y) return 0.0f;
-    float divisor, angleOffset = lbl_80560F04, negX;
+    float divisor, angleOffset = kZero, negX;
     int subtractOffset;
-    if (x >= lbl_80560F04) {
-        if (y >= lbl_80560F04) {
+    if (x >= kZero) {
+        if (y >= kZero) {
             if (x >= y) { divisor = x; subtractOffset = 0; }
-            else { divisor = y; angleOffset = lbl_80560F0C; y = x; subtractOffset = 1; }
+            else { divisor = y; angleOffset = kQuarterTurn; y = x; subtractOffset = 1; }
         } else {
             y = -y;
             if (x >= y) { divisor = x; subtractOffset = 1; }
-            else { divisor = y; angleOffset = lbl_80560F10; y = x; subtractOffset = 0; }
+            else { divisor = y; angleOffset = kNegQuarterTurn; y = x; subtractOffset = 0; }
         }
     } else {
-        if (y >= lbl_80560F04) {
+        if (y >= kZero) {
             negX = -x;
-            if (negX >= y) { divisor = negX; angleOffset = lbl_80560F14; subtractOffset = 1; }
-            else { divisor = y; angleOffset = lbl_80560F0C; y = negX; subtractOffset = 0; }
+            if (negX >= y) { divisor = negX; angleOffset = kHalfTurn; subtractOffset = 1; }
+            else { divisor = y; angleOffset = kQuarterTurn; y = negX; subtractOffset = 0; }
         } else {
             negX = -x;
             y = -y;
-            if (negX >= y) { divisor = negX; angleOffset = lbl_80560F18; subtractOffset = 0; }
-            else { divisor = y; angleOffset = lbl_80560F10; y = negX; subtractOffset = 1; }
+            if (negX >= y) { divisor = negX; angleOffset = kNegHalfTurn; subtractOffset = 0; }
+            else { divisor = y; angleOffset = kNegQuarterTurn; y = negX; subtractOffset = 1; }
         }
     }
     struct AtanEntry { f32 value, slope; };
     if (subtractOffset) {
         y = y / divisor;
-        y = y * lbl_80560F08;
+        y = y * kAtanScale;
         u16 tableIndex = __OSf32tou16(y);
         f32 wholeIndex = __OSu16tof32(&tableIndex);
         u32 byteOffset = tableIndex * 8;
-        struct AtanEntry *atanTable = (struct AtanEntry *)lbl_80321E48;
-        return angleOffset - (atanTable[tableIndex].value + (y - wholeIndex) * *(f32 *)((char *)lbl_80321E48 + byteOffset + 4));
+        struct AtanEntry *atanTable = (struct AtanEntry *)ATAN_TABLE;
+        return angleOffset - (atanTable[tableIndex].value + (y - wholeIndex) * *(f32 *)((char *)ATAN_TABLE + byteOffset + 4));
     } else {
         y = y / divisor;
-        y = y * lbl_80560F08;
+        y = y * kAtanScale;
         u16 tableIndex = __OSf32tou16(y);
         f32 wholeIndex = __OSu16tof32(&tableIndex);
         u32 byteOffset = tableIndex * 8;
-        struct AtanEntry *atanTable = (struct AtanEntry *)lbl_80321E48;
-        return angleOffset + (atanTable[tableIndex].value + (y - wholeIndex) * *(f32 *)((char *)lbl_80321E48 + byteOffset + 4));
+        struct AtanEntry *atanTable = (struct AtanEntry *)ATAN_TABLE;
+        return angleOffset + (atanTable[tableIndex].value + (y - wholeIndex) * *(f32 *)((char *)ATAN_TABLE + byteOffset + 4));
     }
 }
 
