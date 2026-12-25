@@ -3582,7 +3582,7 @@ extern f64 lbl_805611E8;
 extern f64 lbl_805611F0;
 extern f32 lbl_805611F8;
 extern f64 lbl_80561200;
-void *fn_8011B584(u32 arg0, register s32 arg1, s32 arg2) {
+void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
     u32 *sp18;
     u32 *sp14;
     u32 *sp10;
@@ -3609,7 +3609,6 @@ void *fn_8011B584(u32 arg0, register s32 arg1, s32 arg2) {
     u32 var_ctr_2;
 
     var_r3 = arg0;
-    var_r24 = arg1;
     if (var_r3 >= 0xAC44U) {
         var_r30 = 0x800;
     } else {
@@ -3622,8 +3621,8 @@ void *fn_8011B584(u32 arg0, register s32 arg1, s32 arg2) {
     temp_r28 = var_r30 * arg1 * 2;
     if (temp_r26 == 0) {
         var_r3 *= arg1;
-        var_r24 = 1;
         var_r30 *= arg1;
+        arg1 = 1;
     }
     temp_r29 = var_r30 >> 1U;
     temp_r27 = (u32) (var_r3 + 1) >> 1U;
@@ -3671,7 +3670,7 @@ void *fn_8011B584(u32 arg0, register s32 arg1, s32 arg2) {
     M2C_FIELD(temp_r3, u32 **, 0x2C) = spC;
     M2C_FIELD(temp_r3, u32 **, 0x14) = sp8;
     M2C_FIELD(temp_r3, s32 *, 0x30) = arg2;
-    M2C_FIELD(temp_r3, s32 *, 0x10) = var_r24;
+    M2C_FIELD(temp_r3, s32 *, 0x10) = arg1;
     M2C_FIELD(temp_r3, u32 *, 0x1C) = var_r31;
     M2C_FIELD(temp_r3, u32 *, 0) = var_r30;
     M2C_FIELD(temp_r3, u32 *, 8) = temp_r28;
@@ -9542,6 +9541,9 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
         var_r27 = var_r27 - 1; \
     } \
 } while (0)
+#pragma opt_dead_code on
+#pragma opt_common_subs on
+#pragma opt_lifetimes on
 void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
     u8 buf[0xC0];
     s32 temp_r7_2;
@@ -9601,7 +9603,7 @@ void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
             var_r26 += 1;
         }
         var_r11_2 = var_r9;
-        while (var_r11_2 < var_r10) {
+        while ((u32)var_r11_2 < (u32)var_r10) {
             temp_r26 = *var_r11_2;
             if ((s32)temp_r26 != 0) {
                 RB8011(var_r24);
