@@ -99,6 +99,7 @@ extern "C" void collideSolidGroups(void *group, void *other) {
 #pragma pop
 #pragma scheduling invalid_target
 #pragma push
+#pragma dont_inline on
 #pragma cplusplus on
 /* Hand `object` to every solid of the collision group `group`: its solids are an
  * array at +0x14 with their count at +0x24, and each one's collide method
