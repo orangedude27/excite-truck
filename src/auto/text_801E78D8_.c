@@ -15,6 +15,7 @@ extern long *operatorNewArray(long, void *);
 extern void updateProgressMessage(const char *, float);
 extern void noopSceneLifecycleCallback(void);
 extern void Abend_Log(const char *, ...);
+extern void WaitForNamedResource(const char *);
 extern void HomeMenu_setMode(long);
 extern void randomizeWindDirection(void);
 extern void buildScenePhysicsObjects(long);
@@ -1488,73 +1489,112 @@ struct WallVec3 {
     }
 };
 struct WallMtx { WallVec3 right, up, dir, pos; };
-#pragma pop
-void fn_801E96D8(long arg0)
+#pragma push
+#pragma dont_inline off
+#pragma cplusplus on
+extern "C" void fn_801E96D8(long arg0)
 {
-    typedef struct { float x, y; } Vec2;
-    typedef struct { float x, y, z; } Vec;
-    typedef struct { Vec right, up, dir, pos; } WallMtx;
+    struct SlotObj {
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual long getString(const char *, long);
+    };
+    struct ValueNode {
+        virtual const char *getName();
+        virtual long hasKey(const char *);
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void v5();
+        virtual void v6();
+        virtual void v7();
+        virtual void v8();
+        virtual void v9();
+        virtual void v10();
+        virtual void v11();
+        virtual void v12();
+        virtual WallVec2 getVec2(const char *);
+    };
+    struct ValueFile {
+        virtual void v0();
+        virtual ValueNode *getNode(long);
+    };
+    struct BoxShape {
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void v5();
+        virtual void v6();
+        virtual void v7();
+        virtual void v8();
+        virtual void v9();
+        virtual void v10();
+        virtual void v11();
+        virtual void v12();
+        virtual void v13();
+        virtual void setType(long);
+    };
 
     void *contestSlot;
     char *sbase;
-    void **valueFile;
-    void **node;
+    ValueFile *valueFile;
+    ValueNode *node;
     long idx;
-    long isRight;
     long hasLine;
     long done;
     long pointIdx;
     long count;
     long hasPoint;
-    Vec2 start2d;
-    Vec2 next2d;
-    Vec prevPos;
-    Vec curPos;
-    Vec mid;
-    WallMtx mtx;
-    char keyBuf[16];
+    long tailres;
     float halfLen;
     void *vol;
-    long tailres;
-    void *slotObj;
+    WallMtx mtx;
+    WallVec3 prevPos;
+    char keyBuf[16];
+    WallVec3 curPos;
+    WallVec3 mid;
 
     sbase = lbl_80339BA0;
     contestSlot = (void *)getContestSlotEntry(*(long *)(arg0 + 0x3E4));
-    slotObj = *(void **)((char *)contestSlot + 0x20);
-    if (((long (*)(void *, void *, long))(*(void ***)slotObj)[6])(slotObj, sbase + 0x1DC, 0) != 0)
+    if ((*(SlotObj **)((char *)contestSlot + 0x20))->getString(sbase + 0x1DC, 0) != 0)
     {
-        valueFile = getValueFile();
+        valueFile = (ValueFile *)getValueFile();
         idx = 0;
-        node = ((void **(*)(void *, long))(*(void ***)valueFile)[3])(valueFile, 0);
+        node = valueFile->getNode(0);
         while (node != 0)
         {
-            tailres = strcollThunk(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF2C, 5) == 0;
-            strcollThunk(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF34, 4);
-            hasLine = strstr(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF3C) != 0;
-            if (strcmp(((char *(*)(void *))(*(void ***)node)[2])(node), lbl_8055AF44) != 0 &&
-                ((long (*)(void *, void *))(*(void ***)node)[3])(node, lbl_8055AF4C) != 0)
+            tailres = strcollThunk(node->getName(), lbl_8055AF2C, 5) == 0;
+            strcollThunk(node->getName(), lbl_8055AF34, 4);
+            hasLine = strstr(node->getName(), lbl_8055AF3C) != 0;
+            if (strcmp(node->getName(), lbl_8055AF44) != 0 &&
+                node->hasKey(lbl_8055AF4C) != 0)
             {
                 done = 0;
                 pointIdx = 1;
                 count = 0;
-                start2d = ((Vec2 (*)(void *, void *))(*(void ***)node)[15])(node, lbl_8055AF4C);
-                prevPos.x = start2d.x;
+                WallVec2 start2d = node->getVec2(lbl_8055AF4C);
                 prevPos.y = 0.0f;
+                prevPos.x = start2d.x;
                 prevPos.z = start2d.y;
                 prevPos.y = getGroundHeightAndNormal(0, start2d.x, start2d.y);
                 do
                 {
+                    WallVec2 next2d;
                     boundedSprintf(keyBuf, 16, lbl_8055AF58, pointIdx);
                     hasPoint = 1;
-                    if (((long (*)(void *, void *))(*(void ***)node)[3])(node, keyBuf) != 0)
+                    if (node->hasKey(keyBuf) != 0)
                     {
-                        next2d = ((Vec2 (*)(void *, void *))(*(void ***)node)[15])(node, keyBuf);
+                        next2d = node->getVec2(keyBuf);
                     }
                     else
                     {
                         if (!hasLine)
                         {
-                            next2d = ((Vec2 (*)(void *, void *))(*(void ***)node)[15])(node, lbl_8055AF4C);
+                            next2d = node->getVec2(lbl_8055AF4C);
                         }
                         else
                         {
@@ -1564,20 +1604,15 @@ void fn_801E96D8(long arg0)
                     }
                     if (hasPoint)
                     {
-                        float curY;
                         curPos.x = next2d.x;
                         curPos.y = 0.0f;
                         curPos.z = next2d.y;
-                        curY = getGroundHeightAndNormal(0, next2d.x, next2d.y);
-                        curPos.y = curY;
+                        curPos.y = getGroundHeightAndNormal(0, next2d.x, next2d.y);
 
                         mid.x = curPos.x + 0.5f * (prevPos.x - curPos.x);
-                        mid.y = curY + 0.5f * (prevPos.y - curY);
+                        mid.y = curPos.y + 0.5f * (prevPos.y - curPos.y);
                         mid.z = curPos.z + 0.5f * (prevPos.z - curPos.z);
-
-                        mtx.pos.x = mid.x;
-                        mtx.pos.y = mid.y;
-                        mtx.pos.z = mid.z;
+                        mtx.pos = mid;
                         mtx.dir.x = curPos.x - prevPos.x;
                         mtx.dir.y = 0.0f;
                         mtx.dir.z = curPos.z - prevPos.z;
@@ -1615,31 +1650,27 @@ void fn_801E96D8(long arg0)
                             *(long *)((char *)vol + 0x34) = 0;
                             *(float *)((char *)vol + 0x30) = lbl_80562DF0 + (float)mslSqrt(lbl_80562DF0 * lbl_80562DF0 + lbl_80562E20 * lbl_80562E20 + halfLen * halfLen);
                         }
-                        ((void (*)(void *, long))(*(void ***)vol)[16])(vol, 0x3EA);
+                        ((BoxShape *)vol)->setType(0x3EA);
                         createStaticObjectInstance(vol, &mtx, -1);
                         pointIdx += 1;
                         count += 1;
-                        prevPos.x = curPos.x;
-                        prevPos.y = curPos.y;
-                        prevPos.z = curPos.z;
+                        prevPos = curPos;
                     }
                     PumpSystemTasks();
                 } while (!done);
-                Abend_Log(sbase + 0x1E8, count, ((char *(*)(void *))(*(void ***)node)[2])(node));
+                Abend_Log(sbase + 0x1E8, count, node->getName());
             }
             idx += 1;
-            node = ((void **(*)(void *, long))(*(void ***)valueFile)[3])(valueFile, idx);
+            node = valueFile->getNode(idx);
         }
         releaseValueFile(valueFile);
     }
-    slotObj = *(void **)((char *)contestSlot + 0x20);
-    tailres = ((long (*)(void *, void *, long))(*(void ***)slotObj)[6])(slotObj, sbase + 0x204, 0);
+    tailres = (*(SlotObj **)((char *)contestSlot + 0x20))->getString(sbase + 0x204, 0);
     if (tailres != 0)
     {
         sCourseModelHandle = mrModelCreateFromPath((void *)tailres, 0, 0);
     }
 }
-
 #pragma pop
 /* Release the loaded course model, if one is loaded, then clear its handle. */ void releaseCourseModel(void) {
     /* Release the current model, if one is loaded, then clear its handle. */
