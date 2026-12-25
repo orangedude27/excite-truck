@@ -1019,6 +1019,7 @@ struct ParamEntry_8017353C
 };
 
 #pragma always_inline on
+#pragma inline_max_total_size 10000
 static inline ParamEntry_8017353C makeParam_8017353C(int kind, const char *name, void *ptr)
 {
   ParamEntry_8017353C e;
@@ -1027,7 +1028,6 @@ static inline ParamEntry_8017353C makeParam_8017353C(int kind, const char *name,
   e.ptr = ptr;
   return e;
 }
-#pragma always_inline reset
 
 extern "C" void fn_8017353C(void *arg0)
 {
