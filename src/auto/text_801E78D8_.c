@@ -1469,6 +1469,8 @@ extern float lbl_80562DB4;
 extern const float lbl_80562DF0;
 extern float lbl_80562E1C;
 extern const float lbl_80562E20;
+#pragma push
+#pragma dont_inline off
 #pragma cplusplus on
 struct WallVec2 {
     float x, y;
@@ -1486,7 +1488,7 @@ struct WallVec3 {
     }
 };
 struct WallMtx { WallVec3 right, up, dir, pos; };
-#pragma cplusplus off
+#pragma pop
 void fn_801E96D8(long arg0)
 {
     typedef struct { float x, y; } Vec2;
