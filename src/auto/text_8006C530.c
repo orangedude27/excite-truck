@@ -1,22 +1,22 @@
-static char sWudHhStr0[0x14] = "BTA_HH_ENABLE_EVT\n";
-static char sWudHhStr1[0x14] = "BTA_HH_DISABLE_EVT\n";
-static char sWudHhStr2[0x14] = "BTA_HH_OPEN_EVT\n";
-static char sWudHhStr3[0x34] = "handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
-static char sWudHhStr4[0x10] = "error code: %d\n";
-static char sWudHhStr5[0x14] = "BTA_HH_CLOSE_EVT\n";
-static char sWudHhStr6[0x24] = "device handle : %d   status = %d\n";
-static char sWudHhStr7[0x14] = "BTA_HH_SET_RPT_EVT\n";
-static char sWudHhStr8[0x14] = "BTA_HH_GET_RPT_EVT\n";
-static char sWudHhStr9[0x18] = "BTA_HH_SET_PROTO_EVT\n";
-static char sWudHhStr10[0x18] = "BTA_HH_GET_PROTO_EVT\n";
-static char sWudHhStr11[0x18] = "BTA_HH_SET_IDLE_EVT\n";
-static char sWudHhStr12[0x18] = "BTA_HH_GET_IDLE_EVT\n";
-static char sWudHhStr13[0x18] = "BTA_HH_GET_DCSP_EVT\n";
-static char sWudHhStr14[0x14] = "BTA_HH_ADD_DEV_EVT\n";
-static char sWudHhStr15[0x40] = "result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
-static char sWudHhStr16[0x14] = "BTA_HH_RMV_DEV_EVT\n";
-static char sWudHhStr17[0x18] = "BTA_HH_VS_UNPLUG_EVT\n";
-static char sWudHhStr18[0x28] = "WARNING: link num count is modified.\n";
+static char sWudHhStr0[] = "BTA_HH_ENABLE_EVT\n";
+static char sWudHhStr1[] = "BTA_HH_DISABLE_EVT\n";
+static char sWudHhStr2[] = "BTA_HH_OPEN_EVT\n";
+static char sWudHhStr3[] = "handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
+static char sWudHhStr4[] = "error code: %d\n";
+static char sWudHhStr5[] = "BTA_HH_CLOSE_EVT\n";
+static char sWudHhStr6[] = "device handle : %d   status = %d\n";
+static char sWudHhStr7[] = "BTA_HH_SET_RPT_EVT\n";
+static char sWudHhStr8[] = "BTA_HH_GET_RPT_EVT\n";
+static char sWudHhStr9[] = "BTA_HH_SET_PROTO_EVT\n";
+static char sWudHhStr10[] = "BTA_HH_GET_PROTO_EVT\n";
+static char sWudHhStr11[] = "BTA_HH_SET_IDLE_EVT\n";
+static char sWudHhStr12[] = "BTA_HH_GET_IDLE_EVT\n";
+static char sWudHhStr13[] = "BTA_HH_GET_DCSP_EVT\n";
+static char sWudHhStr14[] = "BTA_HH_ADD_DEV_EVT\n";
+static char sWudHhStr15[] = "result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
+static char sWudHhStr16[] = "BTA_HH_RMV_DEV_EVT\n";
+static char sWudHhStr17[] = "BTA_HH_VS_UNPLUG_EVT\n";
+static char sWudHhStr18[] = "WARNING: link num count is modified.\n";
 extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char gWudDevInfo[];
 extern unsigned char gHiddControlBlock[];
@@ -29399,15 +29399,15 @@ void fn_8006CAA8(u32 event, u8 *data) {
     u8 *pInfo;
     switch (event) {
     case 0:
-        debugPrint("BTA_HH_ENABLE_EVT\n");
+        debugPrint(sWudHhStr0);
         *(u32 *)(base + 0x6C0) |= 1;
         break;
     case 1:
-        debugPrint("BTA_HH_DISABLE_EVT\n");
+        debugPrint(sWudHhStr1);
         break;
     case 2: {
-        debugPrint("BTA_HH_OPEN_EVT\n");
-        debugPrint("handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n", data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint(sWudHhStr2);
+        debugPrint(sWudHhStr3, data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
         if (data[6] == 0) {
             pInfo = gWudDevInfo;
             if (memcmp(gWudDevInfo + 0x40, data, 6) != 0) {
@@ -29439,7 +29439,7 @@ void fn_8006CAA8(u32 event, u8 *data) {
                 (*(void (**)(u32, s32))(base + 0x670))(data[7], 1);
             }
         } else {
-            debugPrint("error code: %d\n", data[6]);
+            debugPrint(sWudHhStr4, data[6]);
             if (memcmp(data, gWudDevInfo + 0x40, 6) == 0 && base[0xC] != 0 && gWudDevInfo[0x59] == 2) {
                 if (WUDiGetDevInfo(data) != 0 && data[6] == 12) {
                     wudRemoveDevice(data);
@@ -29451,9 +29451,9 @@ void fn_8006CAA8(u32 event, u8 *data) {
         break;
     }
     case 3: {
-        debugPrint("BTA_HH_CLOSE_EVT\n");
+        debugPrint(sWudHhStr5);
         base[0x664]--;
-        debugPrint("device handle : %d   status = %d\n", data[1], data[0]);
+        debugPrint(sWudHhStr6, data[1], data[0]);
         ((u32 *)wudDevAddrTable)[data[1]] = 0;
         gWudQueuedSize[data[1]] = 0;
         gWudQueuedTxSize[data[1]] = 0;
@@ -29463,46 +29463,46 @@ void fn_8006CAA8(u32 event, u8 *data) {
         break;
     }
     case 4:
-        debugPrint("BTA_HH_SET_RPT_EVT\n");
+        debugPrint(sWudHhStr7);
         break;
     case 5:
-        debugPrint("BTA_HH_GET_RPT_EVT\n");
+        debugPrint(sWudHhStr8);
         break;
     case 6:
-        debugPrint("BTA_HH_SET_PROTO_EVT\n");
+        debugPrint(sWudHhStr9);
         break;
     case 7:
-        debugPrint("BTA_HH_GET_PROTO_EVT\n");
+        debugPrint(sWudHhStr10);
         break;
     case 8:
-        debugPrint("BTA_HH_SET_IDLE_EVT\n");
+        debugPrint(sWudHhStr11);
         break;
     case 9:
-        debugPrint("BTA_HH_GET_IDLE_EVT\n");
+        debugPrint(sWudHhStr12);
         break;
     case 10:
-        debugPrint("BTA_HH_GET_DCSP_EVT\n");
+        debugPrint(sWudHhStr13);
         break;
     case 11: {
-        debugPrint("BTA_HH_ADD_DEV_EVT\n");
-        debugPrint("result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n", data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint(sWudHhStr14);
+        debugPrint(sWudHhStr15, data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
         pInfo = WUDiGetDevInfo(data);
         pInfo[0x56] = data[7];
         break;
     }
     case 12: {
-        debugPrint("BTA_HH_RMV_DEV_EVT\n");
-        debugPrint("result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n", data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint(sWudHhStr16);
+        debugPrint(sWudHhStr15, data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
         break;
     }
     case 13:
-        debugPrint("BTA_HH_VS_UNPLUG_EVT\n");
+        debugPrint(sWudHhStr17);
         break;
     case 15: {
         *(u16 *)(base + 0x6C4) = *(u16 *)(data + 0);
         *(u16 *)(base + 0x6C6) = *(u16 *)(data + 2);
         if (base[0x665] < *(u16 *)(data + 4)) {
-            OSReport("WARNING: link num count is modified.\n");
+            OSReport(sWudHhStr18);
             base[0x665] = *(u16 *)(data + 4);
         }
         {
