@@ -1524,7 +1524,7 @@ void addTextToHudList2(char *name, s32 id) {
     }
 }
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 1
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
@@ -1821,158 +1821,125 @@ extern f32 gFloatZero, lbl_80560290, lbl_805602F4, lbl_805602FC;
 extern f32 lbl_80560320, lbl_80560324, lbl_80560328, lbl_8056032C;
 extern f32 lbl_80560330, lbl_80560334, lbl_80560338, lbl_8056033C;
 extern f32 lbl_80560340, lbl_80560344;
-void fn_80011A5C(s32 arg0)
+void fn_80011A5C(s32 numPlayers)
 {
-  f32 sp[20];
-  s32 sp14;
-  s32 sp10;
-  s32 spC;
-  s32 sp8;
-  f32 *var_r5;
-  f32 temp_f0;
-  f32 temp_f11;
-  f32 temp_f1_2;
-  f32 temp_f2;
-  f32 temp_f2_2;
-  f32 temp_f30;
-  f32 temp_f31;
-  f32 temp_f3;
-  f32 temp_f3_2;
-  f32 temp_f4;
-  f32 temp_f5;
-  f32 temp_f5_2;
-  f32 temp_f6;
-  f32 temp_f7;
-  f32 temp_f7_2;
-  f32 temp_f8;
-  f32 temp_f8_2;
-  f32 c44;
-  f32 cFC;
-  s32 temp_r0_2;
-  s32 temp_r3_4;
-  s32 var_ctr;
-  u8 *base;
-  u8 *temp_r3;
-  u8 *temp_r3_2;
-  u8 *temp_r3_3;
-  u8 *var_r4;
+    typedef struct LayoutBox {
+        f32 top;
+        f32 left;
+        f32 right;
+        f32 bottom;
+        f32 unk10;
+    } LayoutBox;
+    typedef struct RegionBox {
+        f32 top;
+        f32 left;
+        f32 right;
+        f32 bottom;
+        f32 centerX;
+        f32 centerY;
+    } RegionBox;
 
-  base = (u8 *) gQueuedQuadEntries;
-  lbl_8055D4A0 = arg0;
-  computeLayoutRegionInsets(&spC, &sp8, &sp14, &sp10);
-  temp_f5 = (f32) sp14;
-  temp_f6 = (f32) sp10;
-  temp_f7 = (f32) spC;
-  temp_f8 = (f32) sp8;
-  if (arg0 == 1)
-  {
-    sp[0] = temp_f7;
-    sp[3] = temp_f8;
-    sp[1] = temp_f5;
-    sp[2] = temp_f6;
-    sp[4] = lbl_80560320;
-  }
-  else if (arg0 == 2)
-  {
-    sp[0] = temp_f7;
-    sp[3] = gFloatZero;
-    sp[1] = temp_f5;
-    sp[2] = temp_f6;
-    sp[5] = gFloatZero;
-    sp[8] = temp_f8;
-    sp[6] = temp_f5;
-    sp[7] = temp_f6;
-    sp[4] = lbl_80560320;
-    sp[9] = lbl_80560320;
-  }
-  else
-  {
-    sp[0] = temp_f7;
-    sp[3] = gFloatZero;
-    sp[1] = temp_f5;
-    sp[2] = lbl_80560290;
-    sp[5] = temp_f7;
-    sp[8] = gFloatZero;
-    sp[6] = lbl_80560290;
-    sp[7] = temp_f6;
-    sp[10] = gFloatZero;
-    sp[13] = temp_f8;
-    sp[11] = temp_f5;
-    sp[12] = lbl_80560290;
-    sp[15] = gFloatZero;
-    sp[18] = temp_f8;
-    sp[16] = lbl_80560290;
-    sp[17] = temp_f6;
-    sp[4] = (lbl_80560290 - temp_f5) / 2.0f;
-    temp_f0 = (temp_f6 - lbl_80560290) / 2.0f;
-    sp[9] = temp_f0;
-    sp[14] = (lbl_80560290 - temp_f5) / 2.0f;
-    sp[19] = temp_f0;
-  }
-  temp_r3 = base + 0x1814;
-  temp_f3 = lbl_80560324 + temp_f8;
-  temp_f4 = lbl_805602F4 - temp_f7;
-  temp_f1_2 = lbl_80560320 - temp_f6;
-  temp_f2 = lbl_80560328 + temp_f5;
-  *((f32 *) (base + 0x1814)) = temp_f4;
-  *((f32 *) (temp_r3 + 0xC)) = temp_f3;
-  *((f32 *) (temp_r3 + 4)) = temp_f2;
-  *((f32 *) (temp_r3 + 8)) = (lbl_80560320 - temp_f6);
-  if (arg0 < 3)
-  {
-    temp_r3_2 = base + 0x1800;
-    *((f32 *) (base + 0x1800)) = temp_f4;
-    *((f32 *) (temp_r3_2 + 4)) = temp_f2;
-    *((f32 *) (temp_r3_2 + 8)) = temp_f1_2;
-    *((f32 *) (temp_r3_2 + 0xC)) = temp_f3;
-    *((f32 *) (temp_r3_2 + 0x10)) = *((f32 *) (temp_r3 + 0x10));
-  }
-  else
-  {
-    temp_r3_3 = base + 0x1800;
-    *((f32 *) (temp_r3_3 + 0xC)) = lbl_80560330 + temp_f8;
-    *((f32 *) (base + 0x1800)) = lbl_8056032C - temp_f7;
-    *((f32 *) (temp_r3_3 + 4)) = lbl_80560334 + temp_f5;
-    *((f32 *) (temp_r3_3 + 8)) = lbl_80560338 - temp_f6;
-  }
-  temp_f5 = 480.0f;
-  c44 = lbl_80560344;
-  temp_f6 = -480.0f;
-  cFC = 640.0f;
-  var_r5 = sp;
-  temp_r3 = base + 0x1878;
-  temp_r3_4 = lbl_8055D4A0 ^ 1;
-  temp_r0_2 = lbl_8055D4A0 ^ 2;
-  temp_r3_4 = ((((u32) ((temp_r3_4 >> 1) - (temp_r3_4 & lbl_8055D4A0))) >> 0x1FU) + 1) * 2;
-  temp_r0_2 = ((((u32) ((temp_r0_2 >> 1) - (temp_r0_2 & lbl_8055D4A0))) >> 0x1FU) + 1) * 2;
-  var_r4 = base + 0x1828;
-  for (var_ctr = lbl_8055D4A0; var_ctr > 0; var_ctr--)
-  {
-    *((f32 *) (var_r4 + 0)) = *((f32 *) (((u8 *) var_r5) + 0));
-    *((f32 *) (var_r4 + 4)) = *((f32 *) (((u8 *) var_r5) + 4));
-    temp_f30 = temp_f5 / ((f32) temp_r3_4);
-    temp_f31 = temp_f30 - (*((f32 *) (((u8 *) var_r5) + 0)));
-    *((f32 *) (var_r4 + 8)) = *((f32 *) (((u8 *) var_r5) + 8));
-    temp_f11 = *((f32 *) (((u8 *) var_r5) + 0xC));
-    temp_f8_2 = *((f32 *) (((u8 *) var_r5) + 4));
-    temp_f5_2 = *((f32 *) (((u8 *) var_r5) + 8));
-    *((f32 *) (var_r4 + 0xC)) = *((f32 *) (((u8 *) var_r5) + 0xC));
-    *((f32 *) (var_r4 + 0x10)) = *((f32 *) (((u8 *) var_r5) + 0x10));
-    var_r5 += 5;
-    var_r4 += 0x14;
-    *((f32 *) (temp_r3 + 0)) = temp_f31;
-    temp_f7_2 = (temp_f6 / ((f32) temp_r3_4)) + temp_f11;
-    temp_f2_2 = (c44 / ((f32) temp_r0_2)) + temp_f8_2;
-    temp_f3_2 = (cFC / ((f32) temp_r0_2)) - temp_f5_2;
-    *((f32 *) (temp_r3 + 4)) = temp_f2_2;
-    *((f32 *) (temp_r3 + 0xC)) = temp_f7_2;
-    *((f32 *) (temp_r3 + 8)) = temp_f3_2;
-    *((f32 *) (temp_r3 + 0x10)) = (*((f32 *) (temp_r3 + 4)) + *((f32 *) (temp_r3 + 8))) / 2.0f;
-    *((f32 *) (temp_r3 + 0x14)) = (*((f32 *) (temp_r3 + 0)) + *((f32 *) (temp_r3 + 0xC))) / 2.0f;
-    temp_r3 += 0x18;
-  }
+    LayoutBox sp[4];
+    s32 insetLeft;
+    s32 insetRight;
+    s32 insetTop;
+    s32 insetBottom;
+    f32 fLeft, fRight, fTop, fBottom;
+    u8 *base;
+    LayoutBox *boxA;
+    LayoutBox *boxB;
+    LayoutBox *boxes;
+    RegionBox *regions;
+    s32 i;
+    s32 count;
+    s32 divY, divX;
 
-  lbl_8055D4A4 = 1;
+    base = (u8 *)gQueuedQuadEntries;
+    lbl_8055D4A0 = numPlayers;
+    computeLayoutRegionInsets(&insetTop, &insetBottom, &insetLeft, &insetRight);
+    fLeft = (f32)insetLeft;
+    fRight = (f32)insetRight;
+    fTop = (f32)insetTop;
+    fBottom = (f32)insetBottom;
+    if (numPlayers == 1) {
+        sp[0].top = fTop;
+        sp[0].bottom = fBottom;
+        sp[0].left = fLeft;
+        sp[0].right = fRight;
+        sp[0].unk10 = 320.0f;
+    } else if (numPlayers == 2) {
+        sp[0].top = fTop;
+        sp[0].bottom = 0.0f;
+        sp[0].left = fLeft;
+        sp[0].right = fRight;
+        sp[1].top = 0.0f;
+        sp[1].bottom = fBottom;
+        sp[1].left = fLeft;
+        sp[1].right = fRight;
+        sp[0].unk10 = 320.0f;
+        sp[1].unk10 = 320.0f;
+    } else {
+        sp[0].top = fTop;
+        sp[0].bottom = 0.0f;
+        sp[0].left = fLeft;
+        sp[0].right = 5.0f;
+        sp[1].top = fTop;
+        sp[1].bottom = 0.0f;
+        sp[1].left = 5.0f;
+        sp[1].right = fRight;
+        sp[2].top = 0.0f;
+        sp[2].bottom = fBottom;
+        sp[2].left = fLeft;
+        sp[2].right = 5.0f;
+        sp[3].top = 0.0f;
+        sp[3].bottom = fBottom;
+        sp[3].left = 5.0f;
+        sp[3].right = fRight;
+        sp[0].unk10 = (5.0f - fLeft) / 2.0f;
+        sp[1].unk10 = (fRight - 5.0f) / 2.0f;
+        sp[2].unk10 = (5.0f - fLeft) / 2.0f;
+        sp[3].unk10 = (fRight - 5.0f) / 2.0f;
+    }
+
+    boxB = (LayoutBox *)(base + 0x1814);
+    boxB->top = 240.0f - fTop;
+    boxB->bottom = -240.0f + fBottom;
+    boxB->left = -320.0f + fLeft;
+    boxB->right = 320.0f - fRight;
+
+    boxA = (LayoutBox *)(base + 0x1800);
+    if (numPlayers < 3) {
+        boxA->top = boxB->top;
+        boxA->left = boxB->left;
+        boxA->right = boxB->right;
+        boxA->bottom = boxB->bottom;
+        boxA->unk10 = boxB->unk10;
+    } else {
+        boxA->top = 120.0f - fTop;
+        boxA->bottom = -120.0f + fBottom;
+        boxA->left = -160.0f + fLeft;
+        boxA->right = 160.0f - fRight;
+    }
+
+    count = lbl_8055D4A0;
+    divY = ((count > 1) + 1) * 2;
+    divX = ((count > 2) + 1) * 2;
+    boxes = (LayoutBox *)(base + 0x1828);
+    regions = (RegionBox *)(base + 0x1878);
+    for (i = 0; i < count; i++) {
+        boxes[i].top = sp[i].top;
+        boxes[i].left = sp[i].left;
+        boxes[i].right = sp[i].right;
+        boxes[i].bottom = sp[i].bottom;
+        boxes[i].unk10 = sp[i].unk10;
+        regions[i].top = (480.0f / (f32)divY) - sp[i].top;
+        regions[i].bottom = (-480.0f / (f32)divY) + sp[i].bottom;
+        regions[i].left = (-640.0f / (f32)divX) + sp[i].left;
+        regions[i].right = (640.0f / (f32)divX) - sp[i].right;
+        regions[i].centerX = (regions[i].left + regions[i].right) / 2.0f;
+        regions[i].centerY = (regions[i].top + regions[i].bottom) / 2.0f;
+    }
+    lbl_8055D4A4 = 1;
 }
 
 /* Returns the stored top Y of the first column of HUD layout region regionId from gLayoutRegionTops. */ f32 getLayoutRegionTop(s32 regionId) {
@@ -2016,7 +1983,6 @@ void fn_80011A5C(s32 arg0)
     return gScreenLayoutBox[0];
 }
 
-extern f32 gScreenLayoutBox[];
 /* Bottom edge of the whole-screen layout box gScreenLayoutBox, stored as {top, left, right, bottom}. */
 /* Bottom edge of the whole-screen layout box gScreenLayoutBox ({top, left, right, bottom}). */ f32 getScreenLayoutBottom(void) {
     return gScreenLayoutBox[3];
@@ -2447,21 +2413,6 @@ s32 hudTextColorForIndex(s32 colorIndex) {
 }
 
 void fn_8000E3B4(s32 arg0) {
-int __repair_literal;
-
-    extern f32 gHudBarWidth;
-    extern f32 gHudBarHeight;
-    extern f32 gFloatHalf;
-    extern f32 gFloatHundred;
-    extern f32 gFloatOne;
-    extern f32 gUiTextInset;
-    extern f32 gFloatZero;
-    extern f32 lbl_80560284;
-    extern f32 lbl_80560288;
-    extern f32 lbl_8056028C;
-    extern f32 lbl_80560290;
-    extern f64 lbl_80560298;
-    extern f32 lbl_805602A0;
     extern s32 sHudColorGray;
     extern s32 lbl_80558AA4;
     extern char lbl_80558AA8;
@@ -2479,6 +2430,7 @@ int __repair_literal;
     extern f32 getPictureWidth(s32, s32);
     extern f32 getRegionAnchorTop(s32);
     extern s32 hudTextColorForIndex(s32);
+    extern void drawHudBarRow(const void *, s32, f32, f32);
     extern s32 hudBarColorForPercent(s32);
     extern void drawShadowedText(s32, s32, const char *, f32, f32, f32, ...);
     extern s32 formatOrdinalString(s32, s32);
@@ -2486,46 +2438,46 @@ int __repair_literal;
     extern int sprintf(char *, const char *, ...);
     char buf[16];
     char *base, *entry;
-    s32 i, a, b;
-    f32 width, y, h, inset, x, x0, x1, x2, y1, aWidth, limit, v, q;
-__repair_literal = 1;
-
-    if (*(s32 *)((char *)&gHudList0 + 0x288) < __repair_literal) return;
+    s32 color, i, a, b;
+    f32 width, y, h, inset, aWidth, x0, x2, x, x1, y1, limit, v, half;
+    if (*(s32 *)((char *)&gHudList0 + 0x288) < 1) return;
     if (arg0 < 0) y = getScreenLayoutTop();
     else y = getLayoutRegionTop(arg0);
-    a = getGlyphRecordWord1(0);
-    h = getPictureHeight(gHudList0, a);
+    h = getPictureHeight(gHudList0, (a = getGlyphRecordWord1(0)));
     limit = getRegionAnchorTop(arg0) - h;
-    v = gFloatZero;
+    v = 0.0f;
     v = v < limit ? v : limit;
-    y = v + y - lbl_80560284;
+    y = v + y - 50.0f;
     if (arg0 < 0) width = getScreenLayoutLeft();
     else width = getLayoutRegionLeft(arg0);
+    inset = *(u8 *)((char *)&gHudList0 + 4) ? 56.0f : 0.0f;
     base = (char *)&gHudList0;
-    inset = *(u8 *)(base + 4) ? lbl_80560288 : gFloatZero;
-    limit = gFloatZero;
+    limit = 0.0f;
+    color = sHudColorGray;
+    half = gFloatHalf;
     entry = base + 8;
     for (i = 0; i < *(s32 *)(base + 0x288); entry += 0x40, i++) {
+        f32 temp;
         a = getGlyphRecordWord1(*(s32 *)(entry + 0x38));
         b = getGlyphRecordWord2(*(s32 *)(entry + 0x38));
         aWidth = getPictureWidth(gHudList0, a) + inset;
         h = getPictureHeight(gHudList0, a);
-        x = (width + aWidth - lbl_8056028C) * *(f32 *)(entry + 0x3c) + lbl_8056028C - aWidth;
+        temp = width + aWidth - -5.0f;
+        x = -5.0f + *(f32 *)(entry + 0x3c) * temp - aWidth;
         getPictureWidth(gHudList0, b);
-        x0 = x + lbl_80560290;
-        x2 = x + aWidth;
-        y1 = gFloatOne + (y - h * gFloatHalf);
-        x2 = x2 - lbl_80560290;
-        x1 = lbl_80560290 + x0;
+        x0 = 5.0f + x;
+        x2 = x + aWidth - 5.0f;
+        y1 = 1.0f + (y - h * half);
+        x1 = 5.0f + x0;
         switch (*(s32 *)(entry + 0x38)) {
         case 1:
-            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
+            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
             break;
         case 2:
-            drawShadowedText(-1, 0x12, (const char *)&lbl_80558AAC, gFloatOne,
-                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AA8, gFloatOne) + x1, y1, *(s32 *)(entry + 0x2c));
-            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, gFloatOne,
-                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AB0, gFloatOne) + x1, y1, entry);
+            drawShadowedText(-1, 0x12, (const char *)&lbl_80558AAC, 1.0f,
+                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AA8, 1.0f) + x1, y1, *(s32 *)(entry + 0x2c));
+            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, 1.0f,
+                        ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AB0, 1.0f) + x1, y1, entry);
             break;
         case 3:
             sprintf(buf, (const char *)&lbl_80558AAC, *(s32 *)(entry + 0x2c));
@@ -2533,27 +2485,30 @@ __repair_literal = 1;
             case 5: formatOrdinalString(*(s32 *)(entry + 0x2c), (s32)buf); break;
             case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry + 0x2c)); break;
             }
-            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
-            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, gFloatOne, x2 - gUiTextInset, y1, buf);
+            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x2 - 4.0f, y1, buf);
             break;
         case 4:
-            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
-            drawShadowedText(-1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - gUiTextInset, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
+            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawShadowedText(-1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x2 - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 5:
-            drawShadowedText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, gFloatOne, x1, y1, entry);
-            if ((f32)((f64 (*)(f32, f64))fmodThunk)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > lbl_805602A0)
-                drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, gFloatOne, x2 - gUiTextInset, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
+            drawShadowedText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            if ((f32)((f64 (*)(f32, f64))fmodThunk)(((f32 (*)(void))getGameTimeSeconds)(), 0.5) > 0.1f)
+                drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x2 - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 6:
             a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
             drawHudBarRow(entry, a, x0 + inset, y1);
             break;
         case 7:
-            a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
-            drawHudBarRow(entry, a, x0 + inset, y1);
-            q = (f32)*(u32 *)(entry + 0x34) * gHudBarWidth / gFloatHundred;
-            drawSolidQuad(sHudColorGray, x0 + inset + q, y1 + gHudBarHeight * gFloatHalf, gHudBarWidth - q, gHudBarHeight);
+            {
+                f32 xStart;
+                a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
+                drawHudBarRow(entry, a, x0 + inset, y1);
+                xStart = (x0 + inset) + (f32)*(s32 *)(entry + 0x34) * 89.0f / 100.0f;
+                drawSolidQuad(color, xStart, y1 + 17.0f * half, (89.0f + (x0 + inset)) - xStart, 17.0f);
+            }
             break;
         case 8:
             a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
@@ -2564,7 +2519,7 @@ __repair_literal = 1;
             break;
         }
         limit = limit > *(f32 *)(entry + 0x3c) ? limit : *(f32 *)(entry + 0x3c);
-        y -= h - gFloatOne;
+        y -= h - 1.0f;
     }
 }
 
@@ -2585,7 +2540,7 @@ void fn_8000E874(s32 arg0) {
     char buf[16];
     char *entry, *end;
     s32 i, a, b, color;
-    f32 width, y, h, inset, x, y1, aWidth, limit, half, twenty, two, v;
+    f32 width, y, h, inset, limit, x, y1, aWidth, half, twenty, two, v;
     if (*(s32 *)((char *)&gHudList1 + 0x288) < 1) return;
     if (arg0 < 0) width = getScreenLayoutLeft();
     else width = getLayoutRegionWidth(arg0);
@@ -2609,7 +2564,7 @@ void fn_8000E874(s32 arg0) {
         f32 x1, x2;
         a = getGlyphRecordWord1(*(s32 *)(entry + 0x38));
         b = getGlyphRecordWord2(*(s32 *)(entry + 0x38));
-        aWidth = getPictureWidth(gHudList1, a) + inset;
+        aWidth = inset + getPictureWidth(gHudList1, a);
         h = getPictureHeight(gHudList1, a);
         x = 5.0f + (f32)sScreenWidth;
         x += *(f32 *)(entry + 0x3c) * (width - x);
@@ -2678,7 +2633,6 @@ void fn_8000E874(s32 arg0) {
     getPictureWidth(gHudList1, a);
     getPictureWidth(gHudList1, b);
     getPictureHeight(gHudList1, a);
-    x = (f32)sScreenWidth;
 }
 #pragma pop
 /* The draw scale of a DCIT center item of the given kind.
