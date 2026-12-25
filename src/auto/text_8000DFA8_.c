@@ -63,11 +63,11 @@ typedef struct Unk0x18 {
     s32 unk_0x10; /* colorTop */
     s32 unk_0x14; /* colorBottom */
 } Unk0x18;
-static Unk0x18 gQueuedQuadEntries[0x100];
-static f32 gScreenLayoutBox[5];
-static f32 sFullScreenLayoutBox[5];
-static f32 regionAnchorRecords[20];
-static f32 gLayoutRegionTops[4][6];
+Unk0x18 gQueuedQuadEntries[0x100];
+f32 gScreenLayoutBox[5];
+f32 sFullScreenLayoutBox[5];
+f32 regionAnchorRecords[20];
+f32 gLayoutRegionTops[4][6];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
 extern void beginQuadDrawBatch(void);
 extern void restoreNormalRenderMode(void);
