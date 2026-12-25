@@ -3229,11 +3229,12 @@ void *gxGetSceneTexObj(void) {
     return &state->texObj;
 }
 
-#pragma scheduling on
+#pragma scheduling generic
 #pragma dont_inline on
 void gxApplyRequestedBlendMode(void) {
+    unsigned short none = gNoBlendMode;
     unsigned short req = gRequestedBlendMode;
-    if (req == gNoBlendMode) {
+    if (req == none) {
         GXSetBlendMode(0, 0, 0, 5);
     } else {
         unsigned int lowMapped;
