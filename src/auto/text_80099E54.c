@@ -2585,10 +2585,10 @@ s32 fn_8006AE20(s32 arg0)
 {
     /* Set the HID connection callback in the WUD control block and return the previous one. */
     extern void debugPrint(const char *, ...);
-    extern const char lbl_803135A0[];
+    extern const char wudSetHidConnCallbackStr[];
     s32 prev;
     s32 enabled;
-    debugPrint(lbl_803135A0);
+    debugPrint(wudSetHidConnCallbackStr);
     enabled = OSDisableInterrupts();
     prev = *(s32 *)(wudCB + 0x670);
     *(s32 *)(wudCB + 0x670) = arg0;

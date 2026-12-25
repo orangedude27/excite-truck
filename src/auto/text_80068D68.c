@@ -2644,10 +2644,10 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
 s32 fn_8006AE20(s32 connCallback)
 {
     extern void debugPrint(const char *, ...);
-    extern const char lbl_803135A0[];
+    extern const char wudSetHidConnCallbackStr[];
     s32 previousCallback;
     s32 interruptState;
-    debugPrint(lbl_803135A0);
+    debugPrint(wudSetHidConnCallbackStr);
     interruptState = OSDisableInterrupts();
     previousCallback = *(s32 *)(wudCB + 0x670);
     *(s32 *)(wudCB + 0x670) = connCallback;
