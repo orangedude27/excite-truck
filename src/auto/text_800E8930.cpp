@@ -4933,11 +4933,10 @@ extern int sndDummyValue;
 /* The nw4r sound library's shared dummy value, used as a default target by
    several sound-library pointers. */
 #define s_sndDummy sndDummyValue
-extern void fn_80128668(void);
 extern "C" int deleteObjectIfDeleting8(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        freeCppObject();
     }
     return object;
 }
