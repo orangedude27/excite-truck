@@ -125,7 +125,8 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
 #pragma pop
 
 #pragma use_lmw_stmw reset
-/* Deleting destructor for a memory-ring source-3 object: free it via the C++ deallocator when the delete flag is positive, then return the pointer. */ extern "C" int freeRing3ObjectIfDeleting(int obj, int flag) {
+/* Deleting destructor for a memory-ring source-3 object: free it via the C++ deallocator when the delete flag is positive, then return the pointer. */
+extern "C" int freeRing3ObjectIfDeleting(int obj, int flag) {
     extern void fn_80128668(void);
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (obj != 0 && flag > 0) fn_80128668();
