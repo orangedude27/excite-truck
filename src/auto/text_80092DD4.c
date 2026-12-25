@@ -1292,11 +1292,11 @@ void DeleteFlushCallback(s32 status) {
  * shutdown work message. */
 void fn_80068F28(s32 result) {
     extern void debugPrint(const char *, ...);
-    extern char lbl_80313210[];
+    extern char shutFlushCallbackLogStr[];
     extern u8 wudCB[];
     extern void OSCancelAlarm(OSAlarm *);
     extern void postBtaDisableEvent(void);
-    debugPrint(lbl_80313210, result, wudCB[0x11]);
+    debugPrint(shutFlushCallbackLogStr, result, wudCB[0x11]);
     OSCancelAlarm((OSAlarm *)(wudCB + 0x690));
     wudCB[0x11] = 3;
     postBtaDisableEvent();

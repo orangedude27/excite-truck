@@ -1293,11 +1293,11 @@ void DeleteFlushCallback(s32 status) {
  * mark shutdown done (state 3) and post the BTA-disable work message. */
 void fn_80068F28(s32 status) {
     extern void debugPrint(const char *, ...);
-    extern char lbl_80313210[];
+    extern char shutFlushCallbackLogStr[];
     extern u8 wudCB[];
     extern void OSCancelAlarm(OSAlarm *);
     extern void postBtaDisableEvent(void);
-    debugPrint(lbl_80313210, status, wudCB[0x11]);
+    debugPrint(shutFlushCallbackLogStr, status, wudCB[0x11]);
     OSCancelAlarm((OSAlarm *)(wudCB + 0x690));
     wudCB[0x11] = 3;
     postBtaDisableEvent();
