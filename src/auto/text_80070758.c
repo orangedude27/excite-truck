@@ -1283,9 +1283,9 @@ void SyncFlushCallback(s32 status) {
  * and advances delete state to 8 if it was non-zero. */
 void DeleteFlushCallback(s32 status) {
     extern void debugPrint(const char *, ...);
-    extern u8 lbl_803131E8[];
+    extern u8 deleteFlushCallbackLogStr[];
     extern u8 wudCB[];
-    debugPrint((const char *)lbl_803131E8, status, wudCB[0xD]);
+    debugPrint((const char *)deleteFlushCallbackLogStr, status, wudCB[0xD]);
     if (wudCB[0xD] != 0) wudCB[0xD] = 8;
 }
 
