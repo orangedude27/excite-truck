@@ -1328,30 +1328,82 @@ extern void lbl_8032F350(void);
     s32 count = list[1]++;
     items[count] = listener;
 }
-extern "C" void fn_8015857C(u32 arg0) {
-    int index = 0;
+#pragma always_inline on
+static inline int BonusListenerList_Find(void *obj) {
     UnkFD34 *l = (UnkFD34 *)bonusListenerList;
-    int count = ((volatile UnkFD34 *)l)->count;
-    s32 *p = l->items;
-    for (; index < count; index++) {
-        if ((u32)*p == arg0) goto found;
+    void **p = (void **)l->items;
+    int i = 0;
+    for (; i < l->count; i++) {
+        if (*p == obj) return i;
         p++;
     }
-    index = -1;
-found:
-    if (index == -1) return;
+    return -1;
+}
+
+static inline void BonusListenerList_RemoveAt(int index) {
+    int last;
+    int c;
+    UnkFD34 *l;
     if (index < 0) return;
-    {
-        int c = ((volatile UnkFD34 *)l)->count;
-        int last;
-        if (index >= c) return;
-        last = c - 1;
-        if (index != last) {
-            s32 *items = ((UnkFD34 *)bonusListenerList)->items;
-            items[index] = items[last];
-        }
-        ((UnkFD34 *)bonusListenerList)->count = ((UnkFD34 *)bonusListenerList)->count - 1;
+    l = (UnkFD34 *)bonusListenerList;
+    c = ((volatile UnkFD34 *)l)->count;
+    if (index >= c) return;
+    last = c - 1;
+    if (index != last) {
+        void **items = (void **)((UnkFD34 *)bonusListenerList)[0].items;
+        items[index] = items[last];
     }
+    ((UnkFD34 *)bonusListenerList)[0].count = ((UnkFD34 *)bonusListenerList)[0].count - 1;
+}
+#pragma always_inline reset
+extern "C" void fn_8015857C(u32 arg0)
+{
+  UnkFD34 *l = (UnkFD34 *) bonusListenerList;
+  int index = 0;
+  int count = ((volatile UnkFD34 *) l)->count;
+  s32 *p = l->items;
+  for (; index < count; index++)
+  {
+    if (((u32) (*p)) == (arg0 & 0xFF))
+    {
+      if (((volatile UnkFD34 *) l)->count ^ 0)
+      {
+        goto found;
+      }
+      else
+      {
+        goto found;
+      }
+    }
+    p++;
+  }
+
+  index = -1;
+  found:
+  if (index == (-((short) 1)))
+  {
+    return;
+  }
+
+  if (index < 0)
+  {
+    return;
+  }
+  {
+    int c = ((volatile UnkFD34 *) l)->count;
+    int last;
+    if ((index + 1) > c)
+    {
+      return;
+    }
+    last = c - 1;
+    if (index != last)
+    {
+      s32 *items = ((UnkFD34 *) bonusListenerList)->items;
+      items[index] = items[last];
+    }
+    ((UnkFD34 *) bonusListenerList)->count = ((UnkFD34 *) bonusListenerList)->count - 1;
+  }
 }
 /* Index of a bonus event name in sBonusCategoryNames (15 entries) via stricmp, or -1 if absent. */ extern "C" s32 getBonusCategoryIndex(const char* name) {
     const char** entry = (const char**)sBonusCategoryNames;
