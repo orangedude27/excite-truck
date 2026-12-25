@@ -1,16 +1,25 @@
 #include <types.h>
 
-static char sLinePool0[0xAC] = "line_basename";
-static char sLinePoolAC[0x10] = " ";
-static char sLinePoolBC[0x1C] = " ";
+static char sLinePool0[0xA8] = "line_basename";
+static char sLinePad0[4] = " ";
+static char sLinePoolAC[4] = " ";
+static char sLinePadAC[8] = " ";
+static char sLinePadAC2[4] = " ";
+static char sLinePoolBC[4] = " ";
+static char sLinePadBC[0x18] = " ";
 static char sLinePoolD8[0x10] = " ";
 static char sLinePoolE8[0x40] = " ";
-static char sLinePool128[0x1C] = " ";
-static char sLinePool144[0x10] = " ";
-static char sLinePool154[0x14] = " ";
+static char sLinePool128[0x18] = " ";
+static char sLinePad128[4] = " ";
+static char sLinePool144[4] = " ";
+static char sLinePad144[8] = " ";
+static char sLinePad144b[4] = " ";
+static char sLinePool154[4] = " ";
+static char sLinePad154[0x10] = " ";
 static char sLinePool168[0x38] = " ";
-static char sLinePool1A0[0x14] = " ";
-static char sLinePool1B4[0x10] = " ";
+static char sLinePool1A0[0x10] = " ";
+static char sLinePad1A0[4] = " ";
+static char sLinePool1B4[4] = " ";
 
 extern "C" void doNothingStubC(s32 arg0 = 0);
 
@@ -326,7 +335,6 @@ extern "C" void fn_801564B0(void) {
 
     u8 path[0x40];
     char input[0x10], text[0x20];
-    register u8 *base = sLineBasenameKey;
     register const char *format;
     register s32 line;
     register const char *suffix;
@@ -336,17 +344,17 @@ extern "C" void fn_801564B0(void) {
     register Reader *reader;
     void *wrapper;
 
-    WaitForNamedResource(base + 0xAC);
+    WaitForNamedResource(sLinePoolAC);
     helper = operatorNew(8, (const char *)&lbl_80559FD0);
     if (helper != 0) {
         *(void **)helper = lbl_8032E46C;
         s32 helperId = loadIdealLineResource((void *)formatTrackDataPath(path, 0x40));
         *(s32 *)((u8 *)helper + 4) = helperId;
         if (helperId == 0)
-            Abend_Panic((const char *)base + 0xBC, path);
+            Abend_Panic(sLinePoolBC, path);
     }
 
-    reader = ((Reader *)(long)getContestParamTable())->open((const char *)base + 0xD8);
+    reader = ((Reader *)(long)getContestParamTable())->open(sLinePoolD8);
     if (reader != 0) {
         resource = (Config *)operatorNew(0x124, (const char *)&lbl_80559FD4);
         if (resource != 0) {
@@ -419,9 +427,9 @@ extern "C" void fn_801564B0(void) {
                 entry->kind = category;
             }
             if (resource->count == 0)
-                Abend_Panic((const char *)base + 0xE8);
+                Abend_Panic(sLinePoolE8);
 
-            IndexReader *list = (IndexReader *)reader->open((const char *)base + 0x128);
+            IndexReader *list = (IndexReader *)reader->open(sLinePool128);
             if (list != 0) {
                 s32 index = 0;
                 void *item;
@@ -434,9 +442,9 @@ extern "C" void fn_801564B0(void) {
             }
 
             {
-                f32 v0 = reader->value((const char *)base + 0x144, lbl_80561738);
+                f32 v0 = reader->value(sLinePool144, lbl_80561738);
                 resource->value0 = v0;
-                f32 v1 = reader->value((const char *)base + 0x154, lbl_8056173C);
+                f32 v1 = reader->value(sLinePool154, lbl_8056173C);
                 resource->value1 = v1;
             }
             {
@@ -444,7 +452,7 @@ extern "C" void fn_801564B0(void) {
                 const char *ocs = oc == 1 ? (const char *)&sEmptyStr : (const char *)&lbl_80559FF0;
                 s32 cnt = resource->count;
                 const char *cs = cnt == 1 ? (const char *)&sEmptyStr : (const char *)&lbl_80559FF0;
-                Abend_Log((const char *)base + 0x168, cnt, cs, oc, ocs,
+                Abend_Log(sLinePool168, cnt, cs, oc, ocs,
                             resource->value0, resource->value1);
             }
             ((ConfigVtable *)resource)->dispose();
@@ -454,13 +462,13 @@ extern "C" void fn_801564B0(void) {
         if (resource != 0) {
             resource->vtable = lbl_8032E448;
             TextManager *textManager = (TextManager *)getContestParamTable();
-            char *value = textManager->get((const char *)base, (const char *)&sEmptyStr);
-            value = textManager->get((const char *)base + 0x1A0, value);
+            char *value = textManager->get(sLinePool0, (const char *)&sEmptyStr);
+            value = textManager->get(sLinePool1A0, value);
             ((Helper *)resource)->id = loadRacingLineRes((s32)value, helper);
         }
     }
 
-    wrapper = operatorNew(0xC, (const char *)base + 0x1B4);
+    wrapper = operatorNew(0xC, sLinePool1B4);
     if (wrapper != 0) {
         *(void **)wrapper = lbl_8032E3F8;
         *(void **)((u8 *)wrapper + 8) = helper;
