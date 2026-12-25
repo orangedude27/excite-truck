@@ -2448,6 +2448,7 @@ void WUDiMoveTopOfDisconnectedSmpDevice(WUDDevInfo* pInfo) {
     OSRestoreInterrupts(enabled);
 }
 
+#if !defined(VERSION_REXE01)
 void WUDiMoveTopStdDevInfoPtr(WUDDevInfo* pInfo) {
     WUDCB* p = &_wcb;
     BOOL enabled;
@@ -2582,6 +2583,12 @@ void WUDiMoveTopOfDisconnectedStdDevice(WUDDevInfo* pInfo) {
 
     OSRestoreInterrupts(enabled);
 }
+#else
+void WUDiMoveTopStdDevInfoPtr(WUDDevInfo* pInfo) { (void)pInfo; }
+void WUDiMoveBottomStdDevInfoPtr(WUDDevInfo* pInfo) { (void)pInfo; }
+WUDDevInfo* WUDiGetRemoveStdDevice(void) { return NULL; }
+void WUDiMoveTopOfDisconnectedStdDevice(WUDDevInfo* pInfo) { (void)pInfo; }
+#endif
 
 BOOL WUDIsBusy(void) {
     WUDCB* p = &_wcb;
