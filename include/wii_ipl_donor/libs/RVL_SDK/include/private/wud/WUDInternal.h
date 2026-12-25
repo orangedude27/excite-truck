@@ -162,9 +162,11 @@ typedef struct WUDCB {
     WUDDevInfoList* smpListTail;                        // 0x18
     WUDDevInfoList smpList[WUD_MAX_DEV_ENTRY_FOR_SMP];  // 0x1C
 
+#if !defined(VERSION_REXE01)
     WUDDevInfoList* stdListHead;                        // 0x64
     WUDDevInfoList* stdListTail;                        // 0x68
     WUDDevInfoList stdList[WUD_MAX_DEV_ENTRY_FOR_STD];  // 0x6C
+#endif
 
     WUDDevInfo stdDevs[WUD_MAX_DEV_ENTRY_FOR_STD];  // 0xE4
     WUDDevInfo smpDevs[WUD_MAX_DEV_ENTRY_FOR_SMP];  // 0x4A4
