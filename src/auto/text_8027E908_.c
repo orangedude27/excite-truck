@@ -219,7 +219,6 @@ extern "C" char lbl_8055C7A8;
 extern "C" char lbl_8055C7B0;
 extern "C" char lbl_8055C7B8;
 extern "C" char lbl_8055C7C0;
-#pragma scheduling invalid_target
 extern "C" void initCareerManager(void) {
     class InitObj {
     public:
@@ -3533,17 +3532,14 @@ void fn_802857A8(void *arg0) {
     extern char lbl_8055C86C;
     extern unsigned int ebiEntryList[];
     extern char lbl_80347E50[];
-    char *base = lbl_80347E50;
     unsigned char *p = (unsigned char *)arg0;
-    void **vt;
-    register void *obj;
-    int a, b;
-    int mode, i, count;
-    float alpha;
-    char *d;
-    long n;
+    char *base = lbl_80347E50;
+    void *obj;
+    int b, a;
+    int mode;
     const char *s;
-    char ch;
+    long n;
+    char *d;
     char tmp0[0x64], tmp1[0x64], tmp2[0x64], tmp3[0x64], other[0x14], *stack;
     p[0x18] = 1;
     *(int *)(p + 0x1c) = getUiCustomControlGroup();
@@ -3555,9 +3551,8 @@ void fn_802857A8(void *arg0) {
         p[0x50] = 1;
         *(int *)(p + 0x48) = a;
         *(int *)(p + 0x4c) = b;
-        alpha = lbl_80564200;
         *(int *)(p + 0x68) = a;
-        *(float *)(p + 0x64) = alpha;
+        *(float *)(p + 0x64) = 0.0f;
 #pragma cplusplus on
         {
             class Child {
@@ -3583,8 +3578,8 @@ void fn_802857A8(void *arg0) {
             c = (Child *)*(void **)(p + 0x60);
             if (c) {
                 formatGroupedInt((char *)(p + 0x6c), 0x1e, (const char *)c->v8());
-                n = 0x1e;
                 s = lbl_8055C818;
+                n = 0x1e;
                 d = (char *)(p + 0x6c);
                 while (*d != 0) { --n; ++d; }
                 if (n > 0) {
@@ -3594,8 +3589,8 @@ void fn_802857A8(void *arg0) {
                 }
                 c = (Child *)*(void **)(p + 0x60);
                 formatGroupedInt(other, 0x14, (const char *)c->v13());
-                d = (char *)(p + 0x6c);
                 n = 0x1e;
+                d = (char *)(p + 0x6c);
                 while (*d != 0) { --n; ++d; }
                 if (n > 0) {
                     s = other + 1;
@@ -3630,32 +3625,30 @@ void fn_802857A8(void *arg0) {
                 else *(int *)(p + 0x9c) = 0;
                 c = (Child *)*(void **)(p + 0x60);
                 mode = c->v9();
-                if (mode >= 0) {
-                    if (mode < 5) {
-                        stack = (char *)__AXGetStackHead();
-                        if (((int (*)(const char *, const char *))stricmp)(stack, (char *)(p + 0x8a)) != 0) {
-                            if (!mode) {
-                                ((Drawer *)getCareerManager())->v12(base + 0x1a0);
-                                s = base + 0xb24;
-                                boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
-                                    fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
-                                activateTrailByName(tmp2);
-                                addAnimToWaitFor(tmp2);
-                            } else {
-                                ((Drawer *)getCareerManager())->v12(base + 0x180);
-                                s = base + 0xb30;
-                                boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
-                                    fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
-                                activateTrailByName(tmp3);
-                                addAnimToWaitFor(tmp3);
-                            }
+                if (mode >= 0 && mode < 5) {
+                    stack = (char *)__AXGetStackHead();
+                    if (((int (*)(const char *, const char *))stricmp)(stack, (char *)(p + 0x8a)) != 0) {
+                        if (!mode) {
+                            ((Drawer *)getCareerManager())->v12(base + 0x1a0);
+                            s = base + 0xb24;
+                            boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
+                                fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
+                            activateTrailByName(tmp2);
+                            addAnimToWaitFor(tmp2);
+                        } else {
+                            ((Drawer *)getCareerManager())->v12(base + 0x180);
+                            s = base + 0xb30;
+                            boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
+                                fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
+                            activateTrailByName(tmp3);
+                            addAnimToWaitFor(tmp3);
                         }
-                        {
-                            register char *dst = (char *)(p + 0x8a);
-                            n = 10;
-                            while ((*dst++ = *stack++) != 0) {
-                                if ((int)--n <= 0) { dst[-1] = 0; break; }
-                            }
+                    }
+                    {
+                        register char *dst = (char *)(p + 0x8a);
+                        n = 10;
+                        while ((*dst++ = *stack++) != 0) {
+                            if ((int)--n <= 0) { dst[-1] = 0; break; }
                         }
                     }
                 }
