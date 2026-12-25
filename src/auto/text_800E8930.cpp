@@ -47,8 +47,6 @@ extern "C" void SetDecay__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void Start__Q46nw4hbm3snd6detail7ChannelFRCQ46nw4hbm3snd6detail8WaveDatal(void *, const void *, int);
-extern float lbl_80560F88, lbl_80560F8C, lbl_80560F90;
-extern double lbl_80560F98, lbl_80560FA0;
 extern "C" int IsPlayFinished__Q46nw4hbm3snd6detail7AxVoiceCFv(void *);
 extern "C" void fn_800E6A44(void *, int, int, void *);
 extern "C" void axSetVoiceAdpcmLoop(void *, void *);
