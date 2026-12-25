@@ -4612,8 +4612,6 @@ extern "C" void Pause__Q46nw4hbm3snd6detail10BasicSoundFbi(void *self, bool paus
     *(unsigned char *)((char *)sound + 0x66) = (unsigned int)((-count) & ~count) >> 31;
 }
 
-extern "C" float lbl_80560FB4;
-extern double lbl_80560FB8;
 extern "C" void FadeIn__Q44nw4r3snd6detail10BasicSoundFi(void* self, int frames) {
     // Restart the volume ramp toward full volume (1.0), unless a fade-to-stop is pending.
     struct BasicSoundFields {
