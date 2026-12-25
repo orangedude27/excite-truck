@@ -7443,15 +7443,21 @@ void* arg0, s32 arg1, void* arg2,
 s32 arg3, s32 arg4, s32 arg5, s32 arg6, s16 arg7,
 s32 arg8, s16* arg9, s16* arg10
 ) {
+struct HuffmanTables800C0440 {
+s16 tab0[2][3][16];
+s16 tab1[2][3][20];
+u8 pad1B0[0x20];
+s16 decodeTable[18];
+u32 maskTable[17];
+};
 Fn800C0440Context* ctx = (Fn800C0440Context*)arg0;
 void* sp8 = arg2;
 s16 spC = arg7;
-s16 spE;
 s16 sp10;
-s32 sp14 = arg4 & 1;
+s16 spE;
 s32 sp18;
 s32 maxOutput;
-u8* table = (u8*)lbl_802F3D60;
+HuffmanTables800C0440* tables = (HuffmanTables800C0440*)lbl_802F3D60;
 s32 i;
 s32 outputIndex;
 s16* output;
@@ -7469,13 +7475,11 @@ s16 x;
 s16 y;
 s32 count1Limit;
 
-if (sp14 != 0) {
+if (arg4 & 1) {
 s32 tile = *(s32*)((u8*)arg0 + 4);
 s16 row = *(s16*)((u8*)arg0 + 0x1C);
-s16 (*tab0)[3][16] = (s16 (*)[3][16])table;
-s16 (*tab1)[3][20] = (s16 (*)[3][20])(table + 0xC0);
-sp10 = tab0[tile][row][arg5];
-spE = tab1[tile][row][arg5 + arg6];
+sp10 = ((HuffmanTables800C0440*)lbl_802F3D60)->tab0[tile][row][arg5];
+spE = ((HuffmanTables800C0440*)lbl_802F3D60)->tab1[tile][row][arg5 + arg6];
 } else if (arg4 & 0x10) {
 sp10 = 0x24;
 } else {
@@ -7483,11 +7487,11 @@ sp10 = (s16)lbl_80559270[*(s32*)((u8*)arg0 + 4)];
 }
 
 maxOutput = arg3 * 2;
-sp18 = (sp14 != 0) ? 3 : 2;
+sp18 = (arg4 & 1) ? 3 : 2;
 output = (s16*)sp8;
 inputCursor = arg9;
-u32* maskTable = (u32*)(table + 0x1F4);
-s16* decodeTable = (s16*)(table + 0x1D0);
+u32* maskTable = tables->maskTable;
+s16* decodeTable = tables->decodeTable;
 outputIndex = 0;
 i = 0;
 while (i < sp18) {
@@ -7502,7 +7506,7 @@ type = 0x10;
 if (i == 0) {
 maxForPass = sp10;
 }
-if (sp14 != 0) {
+if (arg4 & 1) {
 if (i == 1) {
 maxForPass = spE;
 }
@@ -7525,15 +7529,15 @@ u32 b1;
 u32 val;
 bits = ctx->bitIndex;
 nextBits = bits + 4;
-ctx->bitIndex = nextBits;
 shift = 0x10 - (bits & 7);
+ctx->bitIndex = nextBits;
 byteIndex = (bits >> 3) & 0x1FFF;
-b0 = ((const u8*)arg1)[byteIndex];
-byteIndex = (byteIndex + 1) & 0x1FFF;
+b0 = ((const u8*)arg1)[byteIndex++];
+byteIndex &= 0x1FFF;
 b1 = ((const u8*)arg1)[byteIndex];
-val = maskTable[shift];
+val = ((b0 << 8) | b1) & maskTable[shift];
 ctx->bitIndex = nextBits - 0x14;
-val = (((b0 << 8) | b1) & val) >> (shift - 4);
+val = val >> (shift - 4);
 raw |= ((val & 0xF) << 12);
 } else {
 ctx->bitIndex -= 0x10;
@@ -8227,7 +8231,6 @@ extern "C" void combinePairsNegOdd(volatile s32 *output, const volatile s32 *lef
 
 extern s32 lbl_8031D5E0[];
 #pragma push
-#pragma scheduling off
 extern "C" void fn_800C21D8(s32* arg0, s32* arg1) {
     union PtrU { u32 i; s32 *p; };
     register union PtrU qu, pu;
