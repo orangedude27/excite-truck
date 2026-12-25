@@ -75,6 +75,36 @@ typedef struct {
     f32 crosstalk;
 } AutoReverbHi;
 
+static u32 sReverbEarlyTime[8][3] = {
+    { 0x009D, 0x01DF, 0x033D },
+    { 0x013D, 0x0329, 0x045D },
+    { 0x01DF, 0x03AD, 0x05CF },
+    { 0x0281, 0x04EB, 0x079D },
+    { 0x031D, 0x0683, 0x0A13 },
+    { 0x03C7, 0x076D, 0x0B57 },
+    { 0x0463, 0x0883, 0x0D55 },
+    { 0x04FF, 0x09AD, 0x0F31 },
+};
+static f32 sReverbEarlyGain[8][3] = {
+    { 0.4f, -1.0f, 0.3f },
+    { 0.5f, -0.95f, 0.3f },
+    { 0.6f, -0.9f, 0.3f },
+    { 0.75f, -0.85f, 0.3f },
+    { -0.9f, 0.8f, 0.3f },
+    { -1.0f, 0.7f, 0.3f },
+    { -1.0f, 0.7f, 0.3f },
+    { -1.0f, 0.7f, 0.3f },
+};
+static u32 sReverbFusedTime[7][8] = {
+    { 0x06FD, 0x07CF, 0x091D, 0x01B1, 0x0095, 0x002F, 0x0049, 0x0043 },
+    { 0x0095, 0x0125, 0x01C1, 0x00FB, 0x0067, 0x002F, 0x0049, 0x0043 },
+    { 0x03B3, 0x0551, 0x05FB, 0x01B1, 0x0089, 0x002F, 0x0049, 0x0043 },
+    { 0x04FF, 0x05FB, 0x07B5, 0x01FD, 0x0095, 0x002F, 0x0049, 0x0043 },
+    { 0x05FB, 0x0737, 0x08F9, 0x0233, 0x00B3, 0x002F, 0x0049, 0x0043 },
+    { 0x071F, 0x0935, 0x0A85, 0x023B, 0x0089, 0x002F, 0x0049, 0x0043 },
+    { 0x071F, 0x0935, 0x0A85, 0x023B, 0x00B3, 0x002F, 0x0049, 0x0043 },
+};
+
 
 /* Forward declare tL2C_CONN_INFO for l2c_csm_w4_l2ca_connect_rsp */
 typedef struct {
@@ -29022,7 +29052,7 @@ s32 __InitParams(void *arg0) {
   for (var_r24 = 0; var_r24 < 3U; var_r24++)
   {
     *(s32 *)(var_r26 + 0x68) = 0;
-    temp_r0 = *(u32 *)(var_r28 + (*(u32 *)(cfg + 0x11C) << 5) + var_r24 * 4);
+    temp_r0 = *(u32 *)((var_r28 + var_r24 * 4) + (*(u32 *)(cfg + 0x11C) << 5));
     *(u32 *)(var_r26 + 0x74) = temp_r0;
     *(f32 *)(var_r26 + 0x8C) = (f32)powThunk(10.0, (-3.0f * (f32)temp_r0) / (32000.0f * (*(f32 *)(cfg + 0x120))));
     var_r26 += 4;
