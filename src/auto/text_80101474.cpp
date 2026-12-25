@@ -260,8 +260,6 @@ extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" void UnlockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *);
 extern "C" void LockUpdateVoicePriority__Q46nw4hbm3snd6detail9AxManagerFv(void *);
 extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
-extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *);
-extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw off
 extern "C" const char lbl_80327D00[];
 #pragma use_lmw_stmw off
