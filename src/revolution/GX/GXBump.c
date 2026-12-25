@@ -46,7 +46,7 @@ void GXSetIndTexMtx(GXIndTexMtxID id, const f32 offset[2][3], s8 scaleExp) {
     case GX_ITM_T2:
         mtxIndex = id - GX_ITM_T0;
         break;
-    case 4:
+    case 4: // enum gaps between the id groups are invalid; they index matrix 0
     case 8:
     default:
         mtxIndex = 0;
