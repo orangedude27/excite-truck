@@ -306,8 +306,6 @@ extern "C" void updateVehicleNodeForces(VehicleNode *node, VehicleBody *veh) {
     *(f32 *)((u8 *)obj + 0x24) = zeroVec.z;
 }
 
-   #pragma scheduling invalid_target
- #pragma ctrloop on
 void *fn_801AE180(void) {
     s32 temp_r12, temp_r3, temp_r8_2, temp_r9, var_r4, var_r5, var_r5_2, var_r8;
     u32 temp_r11;
