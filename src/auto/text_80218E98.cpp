@@ -2152,6 +2152,8 @@ static inline void Rot3Vec_8021B460(f32 *m, f32 *src, f32 *dst) {
 }
 #pragma always_inline reset
 
+#pragma push
+#pragma dont_inline off
 /* Styled dynamic text widget constructor (layout node factory case): base-construct the
  * label, install gStyledTextWidgetVtable, allocate a UI style from the layout descriptor,
  * then build the widget's local transform from the descriptor's position/rotation fields. */
@@ -2233,6 +2235,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     }
     return arg0;
 }
+#pragma pop
 
 #pragma dont_inline on
 /* UIStyle_release releases one UI style record (counterpart of UIStyle_allocate); its
