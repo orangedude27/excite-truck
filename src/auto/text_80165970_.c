@@ -247,6 +247,8 @@ extern float lbl_805618CC;
 #pragma use_lmw_stmw off
 #pragma small_data on
 #pragma scheduling invalid_target
+#pragma pool_strings off
+#pragma readonly_strings off
 #pragma cplusplus on
 extern "C" void loadTuningParams(void **arg0) {
     char *strings = lbl_8032FCC0;
@@ -267,7 +269,7 @@ extern "C" void loadTuningParams(void **arg0) {
     value = obj->getFloat(strings + 0x30);
     *(float *)((char *)&gTuningParams + 0x34) = value;
     value = obj->getFloatDefault(strings + 0x3C, lbl_805618A8);
-    *(float *)((char *)&gTuningParams + 0x38) = value;
+    *(volatile float *)((volatile char *)&gTuningParams + 0x38) = value;
     value = obj->getFloatDefault(strings + 0x50, *(float *)((char *)&gTuningParams + 0x2c));
     *(float *)((char *)&gTuningParams + 0x30) = value;
     value = obj->getFloatDefault(strings + 0x60, lbl_805618AC);
@@ -518,10 +520,10 @@ extern char lbl_8032FF08[];
 #pragma push
 void fn_801662FC(void)
 {
-  unsigned char flag;
   unsigned char count;
+  unsigned char flag;
   count = lbl_8055E330;
-  flag = (unsigned char)((volatile unsigned int)__cntlzw(count - 0xff) >> 5);
+  flag = count == 255;
   lbl_8055E330 = count + 1;
   lbl_8055E329 = flag;
   if (flag && lbl_8055E328)
@@ -570,7 +572,6 @@ void fn_801663C8(int count, const void *records, const void *config)
   float value;
   int notDefault;
   int type;
-  Holder *h;
   Entry *p;
   lbl_8055E324 = computeContestTotalTime((int) config);
   loadOrbitTuning();
@@ -592,8 +593,7 @@ void fn_801663C8(int count, const void *records, const void *config)
   for (i = 0; i < count; i++)
   {
     notDefault = ((Record *) records)[i].type == 0x50;
-    h = (0, *((Holder **) (&gAutomationList)));
-    p = &h->entries[h->used++];
+    p = &((Holder *)((0, *((Holder **) (&gAutomationList)))))->entries[((Holder *)((0, *((Holder **) (&gAutomationList)))))->used++];
     p->id = i;
     p->flag = (signed char) notDefault;
   }
@@ -687,12 +687,13 @@ void fn_80166898(void) {
     register unsigned int offset;
     unsigned char *p1;
     register unsigned char *p2;
-    register int minusOne;
+    register unsigned int minusOne;
     register char *countPtr;
     register unsigned char *holder;
     float arg1;
     float arg2;
     float callArg;
+    unsigned char *temp;
     zero = lbl_8056189C;
     zeroInt = 0;
     gFinishWarningShown = zeroInt;
@@ -704,7 +705,8 @@ void fn_80166898(void) {
     sPlayerProgressTimer = zero;
     lbl_8055E31C = zero;
     while (i < *(int *)((char *)*(unsigned char * volatile *)&gAutomationList + 4)) {
-        holder = *(unsigned char * volatile *)&gAutomationList;
+        temp = *(unsigned char * volatile *)&gAutomationList;
+        holder = temp;
         p1 = *(unsigned char **)holder + offset;
         arg1 = lbl_805618E4;
         arg2 = lbl_805618E8;
@@ -729,10 +731,10 @@ void fn_80166898(void) {
         i += 1;
     }
     scale = lbl_805618A0;
+    minusOne = -1;
     countPtr = (char *)&roleEntryTable + 4;
     offset = zeroInt;
     j = (short)zeroInt;
-    minusOne = -1;
     while (j < *(int *)countPtr) {
         callArg = lbl_8056189C;
         p2 = *(unsigned char **)&roleEntryTable + offset;
@@ -769,11 +771,11 @@ extern "C" void fn_80166A24(void)
   unsigned char *object;
   int wasActive;
   unsigned char *var_r27;
+  int var_r28;
   int var_r29;
   int var_r30;
   unsigned char *temp_r31;
   unsigned char *params;
-  int var_r28;
   float time;
   float delta;
   float emptyValue;
@@ -810,10 +812,10 @@ extern "C" void fn_80166A24(void)
 
   }
   ((void (*)(void)) fn_801662FC)();
+  params = (unsigned char *) (&gTuningParams);
   previous = lbl_80561898;
   emptyValue = lbl_805618D0;
-  params = (unsigned char *) (&gTuningParams);
-  for (var_r28 = 0, var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&gAutomationList)))) + 4))); var_r29 += 0x88, var_r30++)
+  for (var_r30 = 0, var_r29 = 0; var_r30 < (*((int *) (((unsigned char *) (*((unsigned char * volatile *) (&gAutomationList)))) + 4))); var_r29 += 0x88, var_r30++)
   {
     temp_r31 = (*((unsigned char * volatile *) (*((unsigned char * volatile *) (&gAutomationList))))) + var_r29;
     object = (unsigned char *) ((int (*)(int)) getDeitySlot)(*((int *) temp_r31));
@@ -880,13 +882,13 @@ extern "C" void fn_80166A24(void)
     }
     else
     {
-      temp_r31[0x5C] = var_r28;
-      temp_r31[0x5E] = var_r28;
-      temp_r31[0x5D] = var_r28;
-      temp_r31[0x5F] = var_r28;
-      temp_r31[0x60] = var_r28;
+      temp_r31[0x5C] = 0;
+      temp_r31[0x5E] = 0;
+      temp_r31[0x5D] = 0;
+      temp_r31[0x5F] = 0;
+      temp_r31[0x60] = 0;
       *((float *) (temp_r31 + 0x24)) = emptyValue;
-      memset(temp_r31 + 0x64, var_r28, 0x24);
+      memset(temp_r31 + 0x64, 0, 0x24);
     }
   }
 
