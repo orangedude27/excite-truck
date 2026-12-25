@@ -122,10 +122,12 @@ namespace nw4hbm { namespace snd { namespace detail {
 class Channel { public: enum ChannelCallbackStatus { Status }; };
 class WsdTrack { public: struct WsdCallback { virtual int f0() const; virtual int GetWave(void *, void *, void *, int, int, int, unsigned long) const; }; static void ChannelCallbackFunc(Channel *, Channel::ChannelCallbackStatus, unsigned long); void Close(); int ParseNextTick(const WsdCallback *, unsigned long, bool); int Parse(const WsdCallback *, unsigned long, bool); };
 }}}
-extern int wsdPlayerNoopOverride(int);
-extern int InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(int);
-extern int deleteObjectIfDeleting25(int);
-extern int initSoundParamBlock(void *, int, int, int);
+// Targets of the this-adjusting thunks below.  They live in other units of the nw4hbm
+// sound library, so they are declared extern "C" to bind to their real (unmangled)
+// symbols; each thunk passes one argument and lets the rest fall through unchanged.
+extern "C" void wsdPlayerNoopOverride(int);                                   // ignores its argument
+extern "C" void InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(int);   // r4/r5 pass through
+extern "C" void initSoundParamBlock(void *paramBlock);
 extern float lbl_80561128;
 extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, unsigned int);
 extern "C" void *fn_80128668(void *);
@@ -139,26 +141,25 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80101474(void *self, 
     return self;
 }
 
-/* This-adjusting thunk: subtract the 8-byte multiple-inheritance offset to recover the
- * base subobject's `this`, then tail-call the no-op virtual wsdPlayerNoopOverride. */
+/* This-adjusting thunk: step back 8 bytes to the base subobject's `this`, then tail-call
+ * the no-op virtual wsdPlayerNoopOverride (which ignores the pointer). */
 extern "C" void soundNoopVirtualThunk(s32 subobjectThis) {
     wsdPlayerNoopOverride(subobjectThis - 8);
 }
 
-/* Virtual thunk: adjusts `this` by -8 to the base WsdPlayer subobject and tail-calls WsdPlayer::InvalidateData (the range arguments pass through unchanged in r4/r5). */
+/* This-adjusting thunk: step back 8 bytes to the base subobject's `this` and tail-call
+ * WsdPlayer::InvalidateData; its two range arguments pass through in r4/r5. */
 extern "C" void wsdPlayerInvalidateDataThunk(s32 derivedThis) {
     InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(derivedThis - 8);
 }
 
-/* Deleting-destructor thunk: adjust the secondary base pointer back to the complete
- * object (-8), then run the CodeWarrior deleting-destructor helper. */
+/* This-adjusting thunk: step back 8 bytes to the base subobject's `this` and tail-call
+ * the parameter-block initializer. */
 extern "C" void deletingDtorThunkAdjust8(s32 baseObject) {
-    deleteObjectIfDeleting25(baseObject - 8);
+    initSoundParamBlock((void *)(baseObject - 8));
 }
 
-extern int initSoundParamBlock(void *, void *, int, int, int);
 #pragma scheduling on
-extern void initSoundParamBlock(void *);
 extern "C" void Init__Q46nw4hbm3snd6detail8WsdTrackFPQ46nw4hbm3snd6detail9WsdPlayer(void *arg0, void *arg1) {
     /* nw4hbm::snd::detail::WsdTrack::Init: bind a track to its owning WsdPlayer and
        reset its playback state, channel count, sequencer sub-object and channel list. */
