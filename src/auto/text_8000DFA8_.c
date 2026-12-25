@@ -63,7 +63,7 @@ typedef struct Unk0x18 {
     s32 unk_0x10; /* colorTop */
     s32 unk_0x14; /* colorBottom */
 } Unk0x18;
-static Unk0x18 gQueuedQuadEntries[0x100];
+static Unk0x18 gQueuedQuadEntries[0x100] = { 0 };
 static f32 gScreenLayoutBox[5] = { 0.0f };
 static f32 sFullScreenLayoutBox[5] = { 0.0f };
 static f32 regionAnchorRecords[20] = { 0.0f };
