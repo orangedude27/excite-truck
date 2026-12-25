@@ -1,4 +1,17 @@
 #include <types.h>
+
+static char sLinePool0[0xAC] = "line_basename";
+static char sLinePoolAC[0x10] = " ";
+static char sLinePoolBC[0x1C] = " ";
+static char sLinePoolD8[0x10] = " ";
+static char sLinePoolE8[0x40] = " ";
+static char sLinePool128[0x1C] = " ";
+static char sLinePool144[0x10] = " ";
+static char sLinePool154[0x14] = " ";
+static char sLinePool168[0x38] = " ";
+static char sLinePool1A0[0x14] = " ";
+static char sLinePool1B4[0x10] = " ";
+
 extern "C" void doNothingStubC(s32 arg0 = 0);
 
 extern "C" void doNothingStubB(s32 arg0 = 0);
@@ -723,10 +736,11 @@ extern "C" s32 fn_80156C84(void *arg0, s32 arg1) {
         }
     }
 
-    if (getGreenFlagTimeRemaining() > lbl_80561744) {
+    if (getGreenFlagTimeRemaining() > lbl_80561744) { goto __repair_guard_body; }
+return *(s32 *)((u8 *)self + off + 0xE8);
+__repair_guard_body: {
         return *(s32 *)((u8 *)self + 0xE8);
     }
-    return *(s32 *)((u8 *)self + off + 0xE8);
 }
 #pragma pop
 extern s32 randomIntInRange(s32, s32, s32);
@@ -852,10 +866,10 @@ extern "C" void fn_80156F6C(void *arg0) {
         s32 category;
         if (*(f32 *)((u8 *)obj + 0x34) > threshold) {
             category = 1;
+        } else if (*(f32 *)((u8 *)obj + 0x34) <= threshold) {
+            category = 0;
         } else {
-            if (*(f32 *)((u8 *)obj + 0x34) <= threshold) {
-                category = 0;
-            }
+            category = 0;
         }
         s32 offset = 0;
         s32 j = 0;
@@ -869,8 +883,8 @@ extern "C" void fn_80156F6C(void *arg0) {
                 count = index + 1;
                 array[index] = *(volatile u32 *)entry;
             }
-            j++;
             offset += 8;
+            j++;
         }
         s32 divisor = count;
         if (divisor > 0) {
