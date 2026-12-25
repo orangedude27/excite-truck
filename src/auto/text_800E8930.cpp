@@ -1685,7 +1685,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail7AxVoiceFv(void *this_, int deleteFla
         }
 
         if (deleteFlags > 0) {
-            fn_80128668(this_);
+            freeCppObject(this_);
         }
     }
     return this_;
