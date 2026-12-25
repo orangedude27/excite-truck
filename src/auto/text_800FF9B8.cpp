@@ -150,7 +150,7 @@ extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12L
 extern "C" const char linkListFileA[];
 extern "C" const char nullPointerMsgB[];
 extern "C" const char linkListFileB[];
-extern "C" const char lbl_803257E0[];
+extern "C" const char nullPointerMsgC[];
 #pragma opt_propagation off
 extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9WaveSoundFi_800FFD24(void* sound, int requestedPriority) {
     /* WaveSound::SetPlayerPriority: forward the request to BasicSound, then remove
@@ -182,7 +182,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9WaveSoundFi_800FFD24(voi
     u32 &listEnd = sentinelHolder.v;
     while (cursor != listEnd) {
         int nodePriority;
-        if (cursor == 0) Panic__Q26nw4hbm2dbFPCciPCce(linkListFileB, 0x23d, lbl_803257E0);
+        if (cursor == 0) Panic__Q26nw4hbm2dbFPCciPCce(linkListFileB, 0x23d, nullPointerMsgC);
         int rawNodePriority = *(unsigned char*)(cursor - 0x44) + *(int*)(cursor - 0x78);
         if (rawNodePriority > 0x7F) {
             nodePriority = 0x7F;

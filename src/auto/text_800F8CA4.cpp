@@ -1,5 +1,5 @@
 #define Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode
-extern "C" const char lbl_80325834[],lbl_80325810[],linkListFileB[],lbl_803257E0[],lbl_80325864[],lbl_80325840[],linkListFileA[],nullPointerMsgB[],lbl_80325F10[],lbl_80325F38[],lbl_80325F50[],lbl_80325F94[];
+extern "C" const char lbl_80325834[],lbl_80325810[],linkListFileB[],nullPointerMsgC[],lbl_80325864[],lbl_80325840[],linkListFileA[],nullPointerMsgB[],lbl_80325F10[],lbl_80325F38[],lbl_80325F50[],lbl_80325F94[];
 extern "C" const char lbl_80324868[];
 extern "C" void* __ct__Q46nw4hbm3snd6detail13SeqFileReaderFPCv(void*, void*);
 extern "C" void* GetBaseAddress__Q46nw4hbm3snd6detail13SeqFileReaderCFv(void*);
@@ -2247,7 +2247,7 @@ extern "C" void *allocWaveSoundInstance(s32 player, s32 priority, s32 requestedP
         }
         firstNode = *(u8 **)((u8 *)manager + 8);
         if (firstNode == 0) {
-            PANIC(linkListFileB, 0x23D, lbl_803257E0);
+            PANIC(linkListFileB, 0x23D, nullPointerMsgC);
         }
         lowestSound = firstNode - 0xB8; /* the sound its manager node (+0xB8) belongs to */
         if (lowestSound == 0) {
@@ -2284,7 +2284,7 @@ extern "C" void *allocWaveSoundInstance(s32 player, s32 priority, s32 requestedP
     scratch.end = (u32)manager + 8;
     while ((u32)scanNode != scratch.end) {
         if (scanNode == 0) {
-            PANIC(linkListFileB, 0x23D, lbl_803257E0);
+            PANIC(linkListFileB, 0x23D, nullPointerMsgC);
         }
         if (listPriority < ClampS32(*(u8 *)((u8 *)scanNode - 0x44) + *(s32 *)((u8 *)scanNode - 0x78), 0, 0x7F)) {
             break;
