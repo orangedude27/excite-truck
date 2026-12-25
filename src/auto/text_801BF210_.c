@@ -8,7 +8,6 @@ static inline void fv3_sub(const FV3 *a, const FV3 *b, FV3 *out) {
     out->x = x; out->y = y; out->z = z;
 }
 static inline void noopPtVal(FV3 a, FV3 b) {}
-static inline void noopPtPtr(const FV3 *a, const FV3 *b) {}
 extern float PSVECDotProduct(void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern void mat33Mul(void *, void *, void *);
@@ -859,11 +858,11 @@ static inline void helper_801C02F4(void *self, int flag) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-int fn_801C0454(void *arg0) {
+void fn_801C0454(void *arg0) {
     extern void vec3Copy(float *, float *);
     extern void noopMatrixElementInit(void *);
     extern void fn_8017C7C8(void *, void *, void *);
-    extern int queryGroundFromPoint(void *, float *, float *, void *, int);
+    extern int queryGroundFromPoint(void *, float *, float *, void *);
     extern void fn_801C2694(int, void *, int *, float *, float *, void *, void *);
     extern float squareFloat(float);
     extern void concatTransform34(void *, void *, void *, int);
@@ -878,76 +877,67 @@ int fn_801C0454(void *arg0) {
     extern float lbl_805628F8;
     extern float lbl_805628FC;
     struct Pt { float x, y, z; };
-    struct {
-        float sp8;
-        int spC;
-        struct Pt tmpPts[16];
-        float spD0[3];
-        float spDC[3];
-        float spE8[3];
-        float spF4[3];
-        float sp100[12];
-        float sp130[12];
-        struct Pt pts[14];
-    } frame;
+    struct Mat33 { float m[9]; };
+    struct Pt pts[8];
+    float sp130[12];
+    float sp100[12];
+    float spF4[3];
+    float spE8[3];
+    float spDC[3];
+    float spD0[3];
+    int spC;
+    float sp8;
     int i;
-    int n;
     float f31;
-    if (*(int *)((char *)arg0 + 0x1EC) != 0) {
+    int temp;
+    temp = *(int *)((char *)arg0 + 0x1EC);
+    if (temp != 0) {
         if (*(int *)((char *)arg0 + 0x214) != 0) {
-            fn_8017C7C8(arg0, frame.spF4, frame.spE8);
-            frame.spC = 8;
-            *(int *)&frame.spDC[0] = *(int *)((char *)arg0 + 0x60);
-            *(int *)&frame.spDC[1] = *(int *)((char *)arg0 + 0x64);
-            *(int *)&frame.spDC[2] = *(int *)((char *)arg0 + 0x68);
-            if (queryGroundFromPoint((char *)arg0 + 0x6C, frame.spDC, frame.spD0, &frame.sp8, *(int *)((char *)arg0 + 0x60)) != 0) {
-                frame.spDC[0] = frame.spDC[0] + (frame.spD0[0] * lbl_805628C8);
-                frame.spDC[1] = frame.spDC[1] + (frame.spD0[1] * lbl_805628C8);
-                frame.spDC[2] = frame.spDC[2] + (frame.spD0[2] * lbl_805628C8);
-                frame.spD0[0] = frame.spD0[0] * lbl_805628F0;
-                frame.spD0[1] = frame.spD0[1] * lbl_805628F0;
-                frame.spD0[2] = frame.spD0[2] * lbl_805628F0;
-                frame.spD0[0] = frame.spD0[0] + (*(float *)((char *)arg0 + 0x26C) * lbl_805628F4);
-                frame.spD0[1] = frame.spD0[1] + (*(float *)((char *)arg0 + 0x270) * lbl_805628F4);
-                frame.spD0[2] = frame.spD0[2] + (*(float *)((char *)arg0 + 0x274) * lbl_805628F4);
-                PSVECNormalize(frame.spD0, frame.spD0);
-                *(float *)((char *)arg0 + 0x260) = frame.spDC[0];
-                *(float *)((char *)arg0 + 0x264) = frame.spDC[1];
-                *(float *)((char *)arg0 + 0x268) = frame.spDC[2];
-                *(float *)((char *)arg0 + 0x26C) = frame.spD0[0];
-                *(float *)((char *)arg0 + 0x270) = frame.spD0[1];
-                *(float *)((char *)arg0 + 0x274) = frame.spD0[2];
-                fn_801C2694(*(int *)((char *)arg0 + 0x214), frame.pts, &frame.spC, frame.spDC, frame.spD0, frame.spF4, frame.spE8);
-                n = frame.spC;
-                for (i = 0; i < n; i++) {
-                    frame.tmpPts[i] = frame.pts[i];
-                    frame.tmpPts[i].y += lbl_805628F8;
+            fn_8017C7C8(arg0, spF4, spE8);
+            spC = 8;
+            *(struct Pt *)spDC = *(struct Pt *)((char *)arg0 + 0x60);
+            if (queryGroundFromPoint((char *)arg0 + 0x6C, spDC, spD0, &sp8) != 0) {
+                spDC[0] = spDC[0] + (spD0[0] * lbl_805628C8);
+                spDC[1] = spDC[1] + (spD0[1] * lbl_805628C8);
+                spDC[2] = spDC[2] + (spD0[2] * lbl_805628C8);
+                spD0[0] = spD0[0] * lbl_805628F0;
+                spD0[1] = spD0[1] * lbl_805628F0;
+                spD0[2] = spD0[2] * lbl_805628F0;
+                spD0[0] = spD0[0] + (*(float *)((char *)arg0 + 0x26C) * lbl_805628F4);
+                spD0[1] = spD0[1] + (*(float *)((char *)arg0 + 0x270) * lbl_805628F4);
+                spD0[2] = spD0[2] + (*(float *)((char *)arg0 + 0x274) * lbl_805628F4);
+                PSVECNormalize(spD0, spD0);
+                *(float *)((char *)arg0 + 0x260) = spDC[0];
+                *(float *)((char *)arg0 + 0x264) = spDC[1];
+                *(float *)((char *)arg0 + 0x268) = spDC[2];
+                *(float *)((char *)arg0 + 0x26C) = spD0[0];
+                *(float *)((char *)arg0 + 0x270) = spD0[1];
+                *(float *)((char *)arg0 + 0x274) = spD0[2];
+                fn_801C2694(*(int *)((char *)arg0 + 0x214), pts, &spC, spDC, spD0, spF4, spE8);
+                for (i = 0; i < spC; i++) {
+                    FV3 a = *(FV3 *)&pts[i];
+                    FV3 b = a;
+                    b.y += lbl_805628F8;
+                    noopPtVal(a, b);
                 }
-                noopMatrixElementInit(&frame.sp100[0]);
-                vec3Copy(&frame.sp100[9], &frame.pts[*(int *)((char *)arg0 + 0x21C)].x);
-                vec3_sub(&frame.sp100[0], &frame.pts[*(int *)((char *)arg0 + 0x224)].x, &frame.pts[*(int *)((char *)arg0 + 0x220)].x);
-                vec3_sub(&frame.sp100[3], &frame.pts[*(int *)((char *)arg0 + 0x22C)].x, &frame.pts[*(int *)((char *)arg0 + 0x228)].x);
-                crossProduct(&frame.sp100[6], &frame.sp100[0], &frame.sp100[3]);
+                noopMatrixElementInit(&sp100[0]);
+                vec3Copy(&sp100[9], &pts[*(int *)((char *)arg0 + 0x21C)].x);
+                vec3_sub(&sp100[0], &pts[*(int *)((char *)arg0 + 0x224)].x, &pts[*(int *)((char *)arg0 + 0x220)].x);
+                vec3_sub(&sp100[3], &pts[*(int *)((char *)arg0 + 0x22C)].x, &pts[*(int *)((char *)arg0 + 0x228)].x);
+                crossProduct(&sp100[6], &sp100[0], &sp100[3]);
                 f31 = squareFloat(lbl_805628FC);
-                if (((float (*)(void *))vectorSquaredLength)(&frame.sp100[6]) > f31) {
-                    orthonormalizeBasisInPlace(&frame.sp100[0]);
+                if (((float (*)(void *))vectorSquaredLength)(&sp100[6]) > f31) {
+                    orthonormalizeBasisInPlace(&sp100[0]);
                 } else {
-                    setIdentityMat3(&frame.sp100[0]);
+                    setIdentityMat3(&sp100[0]);
                 }
-                ((void (*)(void *, void *, void *))concatTransform34)(frame.sp130, (char *)arg0 + 0x230, &frame.sp100[0]);
-                {
-                    struct Pt *dst = (struct Pt *)((char *)arg0 + 0x3C);
-                    struct Pt *src = (struct Pt *)frame.sp130;
-                    dst[0] = src[0];
-                    dst[1] = src[1];
-                    dst[2] = src[2];
-                    dst[3] = src[3];
-                }
+                ((void (*)(void *, void *, void *))concatTransform34)(sp130, (char *)arg0 + 0x230, &sp100[0]);
+                *(struct Mat33 *)((char *)arg0 + 0x3C) = *(struct Mat33 *)&sp130[0];
+                *(struct Pt *)((char *)arg0 + 0x60) = *(struct Pt *)&sp130[9];
                 ((void (*)(void *))updateNodeTransform)(arg0);
             }
         }
     }
-    return 0;
 }
 #pragma pop
 
