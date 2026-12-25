@@ -101,7 +101,7 @@ extern unsigned char lbl_80560C70, lbl_80560C71, lbl_80560C72, lbl_80560C73;
 extern void *lbl_8055DA34;
 extern unsigned int *lbl_8055DA38, *lbl_8055DA3C, *lbl_8055DA40;
 extern int fn_8003AC24(void *callback, ...);
-extern int DVDLowClosePartition(void *callback, ...);
+extern int DVDLowClosePartition(void *callback);
 extern int DVDLowUnencryptedRead(void *buffer, int length, int offset, void *callback);
 extern int DVDLowReadDiskID(void *buffer, void *callback);
 extern int DVDLowUnencryptedReadAsync(void *buffer, int length, int input, void *callback);
