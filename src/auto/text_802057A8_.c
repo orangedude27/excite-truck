@@ -230,7 +230,6 @@ void drawSplitScreenRacerProgress(void)
 }
 #pragma pop
 extern int lbl_802F9D90[4];
-extern float lbl_805631D4, lbl_805631EC;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
