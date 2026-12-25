@@ -4775,7 +4775,7 @@ void uusb_WriteBulkDataCB(s32 arg0, s32 arg1) {
 #pragma pop
 extern s32 IUSB_OpenDeviceIds(const char *, u16, u16, s32 *);
 extern char hcisuErrIusbOpenStr[];
-extern char lbl_803148F8[];
+extern char hcisuNoSuitableBtStr[];
 extern char sIusbOh0[4];
 extern char sIusbOh1[4];
 extern s32 sUusbDeviceId;
@@ -4795,7 +4795,7 @@ s32 uusb_get_devId(u32 vendorId, u32 productId) {
     }
     if (deviceId < 0) {
         if (gUusbControlBlock.at_0x28 != 0) OSReport(hcisuErrIusbOpenStr, deviceId, 0x57E, 0x305);
-        if (gUusbControlBlock.at_0x28 != 0) OSReport(lbl_803148F8);
+        if (gUusbControlBlock.at_0x28 != 0) OSReport(hcisuNoSuitableBtStr);
     } else {
         sUusbDeviceId = deviceId;
     }

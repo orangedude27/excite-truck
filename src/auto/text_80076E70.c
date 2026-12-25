@@ -1482,7 +1482,7 @@ extern s32 IUSB_ReadBlkMsgAsync(s32, u32, u32, void *, void (*)(void), void *);
 #pragma pop
 extern s32 IUSB_OpenDeviceIds(const char *, u16, u16, s32 *);
 extern char hcisuErrIusbOpenStr[];
-extern char lbl_803148F8[];
+extern char hcisuNoSuitableBtStr[];
 extern char sIusbOh0[4];
 extern char sIusbOh1[4];
 extern s32 sUusbDeviceId;
