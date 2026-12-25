@@ -37,8 +37,7 @@ extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, 
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(int, unsigned char);
-extern int ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(int);
-extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void *, int);
+extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void *self, int release);
 extern "C" int clearChannelCallback(void *);
 extern "C" const char lbl_80328178[];
 extern "C" const char lbl_8032818C[];
