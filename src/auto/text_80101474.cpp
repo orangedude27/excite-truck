@@ -1,4 +1,6 @@
-// Code of main that had no source file yet: decomp.wtf gave it this one.
+// nw4hbm::ut::CharWriter (the "ut_CharWriter.cpp" copy of the library: cursor,
+// fixed-width text fields, SetupGX and Print) plus the nw4hbm::snd::detail
+// WsdTrack / MemorySoundArchive code that was linked into this unit.
 extern "C" const char lbl_80327CB8[];
 extern "C" const char lbl_80327CCC[];
 extern "C" void clampChannelFrameCounter(void *, int);
