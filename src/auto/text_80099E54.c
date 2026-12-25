@@ -1151,7 +1151,7 @@ extern char sdpRcvdCfgIndSentCfgCfmStr[];
 extern char btaHhHdlEventLogStr[];
 extern char bteReportBuffer[2000];
 extern char lbl_803BFA20[0x5000];
-extern char lbl_80559040[4]; /* "%s\n" */
+extern char sNewlineReportFmt[4]; /* "%s\n" */
 extern u8 sBteTargetMode;
 extern u32 uusbCloseNoop(void);
 extern void btu_task_msg_handler(void);
@@ -5115,7 +5115,7 @@ void LogMsg(UINT32 trace_set_mask, const char *fmt_str, ...) {
     vsprintf(bteReportBuffer, fmt_str, list);
     va_end(list);
 
-    sprintf(bteReportBuffer, lbl_80559040, bteReportBuffer);
+    sprintf(bteReportBuffer, sNewlineReportFmt, bteReportBuffer);
     OSReport(bteReportBuffer);
 }
 
