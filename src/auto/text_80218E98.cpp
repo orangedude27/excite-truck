@@ -2167,8 +2167,8 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         (const char *)arg2, 8, arg3, *(s32 *)((u8 *)arg1 + 0x10));
     *(void **)arg0 = (void *)&gStyledTextWidgetVtable;
 
-    s32 parms[22] = {0};
     *(u8 *)((u8 *)arg0 + 0x36C) = (u8)(*(u32 *)((u8 *)arg1 + 4) >> 31);
+    s32 parms[22] = {0};
     parms[0] = (s32)((u8 *)arg1 + 0x20);
     *(f32 *)&parms[1] = *(f32 *)((u8 *)arg1 + 0x1C);
     parms[2] = *(s32 *)((u8 *)arg1 + 4);
@@ -2206,20 +2206,34 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     vec[0] = (f32)*(s32 *)((u8 *)arg1 + 8) - lbl_805634F0;
     vec[1] = lbl_805634F4 - (f32)*(s32 *)((u8 *)arg1 + 0xC);
     {
-        f32 *src = vec;
         f32 *dst = transformed;
+        f32 *src = vec;
         if (dst == src) {
-            f32 x = src[0], y = src[1], z = src[2];
-            f32 rx = z * matrix[6] + (x * matrix[0] + y * matrix[3]);
-            f32 ry = z * matrix[7] + (x * matrix[1] + y * matrix[4]);
-            f32 rz = z * matrix[8] + (x * matrix[2] + y * matrix[5]);
+            f32 y = src[1], x = src[0];
+            f32 m10 = matrix[3], m00 = matrix[0];
+            f32 m11 = matrix[4], m01 = matrix[1];
+            f32 m02 = matrix[2], m12 = matrix[5];
+            f32 m20 = matrix[6], m21 = matrix[7], m22 = matrix[8];
+            f32 z = src[2];
+            f32 rx = z * m20 + (x * m00 + y * m10);
+            f32 ry = z * m21 + (x * m01 + y * m11);
+            f32 rz = z * m22 + (x * m02 + y * m12);
             dst[0] = rx;
             dst[1] = ry;
             dst[2] = rz;
         } else {
-            dst[0] = src[2] * matrix[6] + (src[0] * matrix[0] + src[1] * matrix[3]);
-            dst[1] = src[2] * matrix[7] + (src[0] * matrix[1] + src[1] * matrix[4]);
-            dst[2] = src[2] * matrix[8] + (src[0] * matrix[2] + src[1] * matrix[5]);
+            f32 y = src[1], x = src[0];
+            f32 m10 = matrix[3], m00 = matrix[0];
+            f32 m11 = matrix[4], m01 = matrix[1];
+            f32 m02 = matrix[2], m12 = matrix[5];
+            f32 m20 = matrix[6], m21 = matrix[7], m22 = matrix[8];
+            f32 z = src[2];
+            f32 rx = z * m20 + (x * m00 + y * m10);
+            f32 ry = z * m21 + (x * m01 + y * m11);
+            f32 rz = z * m22 + (x * m02 + y * m12);
+            dst[0] = rx;
+            dst[1] = ry;
+            dst[2] = rz;
         }
     }
     matrix[9] += transformed[0];
@@ -2240,20 +2254,34 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         vec[0] = -vec[0];
         vec[1] = -vec[1];
         {
-            f32 *src = vec;
             f32 *dst = transformed2;
+            f32 *src = vec;
             if (dst == src) {
-                f32 x = src[0], y = src[1], z = src[2];
-                f32 rx = z * matrix[6] + (x * matrix[0] + y * matrix[3]);
-                f32 ry = z * matrix[7] + (x * matrix[1] + y * matrix[4]);
-                f32 rz = z * matrix[8] + (x * matrix[2] + y * matrix[5]);
+                f32 y = src[1], x = src[0];
+                f32 m10 = matrix[3], m00 = matrix[0];
+                f32 m11 = matrix[4], m01 = matrix[1];
+                f32 m02 = matrix[2], m12 = matrix[5];
+                f32 m20 = matrix[6], m21 = matrix[7], m22 = matrix[8];
+                f32 z = src[2];
+                f32 rx = z * m20 + (x * m00 + y * m10);
+                f32 ry = z * m21 + (x * m01 + y * m11);
+                f32 rz = z * m22 + (x * m02 + y * m12);
                 dst[0] = rx;
                 dst[1] = ry;
                 dst[2] = rz;
             } else {
-                dst[0] = src[2] * matrix[6] + (src[0] * matrix[0] + src[1] * matrix[3]);
-                dst[1] = src[2] * matrix[7] + (src[0] * matrix[1] + src[1] * matrix[4]);
-                dst[2] = src[2] * matrix[8] + (src[0] * matrix[2] + src[1] * matrix[5]);
+                f32 y = src[1], x = src[0];
+                f32 m10 = matrix[3], m00 = matrix[0];
+                f32 m11 = matrix[4], m01 = matrix[1];
+                f32 m02 = matrix[2], m12 = matrix[5];
+                f32 m20 = matrix[6], m21 = matrix[7], m22 = matrix[8];
+                f32 z = src[2];
+                f32 rx = z * m20 + (x * m00 + y * m10);
+                f32 ry = z * m21 + (x * m01 + y * m11);
+                f32 rz = z * m22 + (x * m02 + y * m12);
+                dst[0] = rx;
+                dst[1] = ry;
+                dst[2] = rz;
             }
         }
         matrix[9] += transformed2[0];
@@ -5066,7 +5094,7 @@ extern "C" void fn_802200AC(void *arg0) {
     s32 *mode = *(s32 **)((u8 *)arg0 + 0x258);
     if (mode != 0 && *mode == *(s32 *)((u8 *)arg0 + 0x25C))
         enabled = 1;
-    u32 stateB;
+    s32 stateB;
     s32 a;
     s32 b;
     s32 colorA;
@@ -5116,8 +5144,8 @@ extern "C" void fn_802200AC(void *arg0) {
     temp = cB * lbl_805634C8;
     temp2 = zeroScalar + temp;
     progress = temp2;
-    height = (sp14 - getPictureWidth(a, enabled)) - height;
-    step = progress + (sp14 + step);
+    temp = (sp14 - getPictureWidth(a, enabled)) - height;
+    temp2 = progress + (sp14 + step);
     colorA = -1;
     colorB = -1;
     if (scale <= *(f32 *)&s_floatEpsilon) {
@@ -5139,12 +5167,12 @@ extern "C" void fn_802200AC(void *arg0) {
     if (a != 0) {
         f32 e = getPictureWidth(a, enabled);
         f32 h = getPictureHeight(a, enabled);
-        drawPictureScaled(a, enabled, colorA, height, sp10 + (h - range) / 2.0f, zeroScalar, e, h);
+        drawPictureScaled(a, enabled, colorA, temp, sp10 + (h - range) / 2.0f, zeroScalar, e, h);
     }
     if (b != 0) {
         f32 e = getPictureWidth(b, stateB);
         f32 h = getPictureHeight(b, stateB);
-        drawPictureScaled(b, stateB, colorB, step, sp10 + (h - range) / 2.0f, zeroScalar, e, h);
+        drawPictureScaled(b, stateB, colorB, temp2, sp10 + (h - range) / 2.0f, zeroScalar, e, h);
     }
 }
 #pragma pop
