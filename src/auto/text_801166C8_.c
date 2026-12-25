@@ -1378,6 +1378,7 @@ signed long fn_801186B8(void* arg0) {
     signed long tmp;
     signed long tmp2;
     signed long curTick;
+    signed long found;
     m = (unsigned char*)arg0;
     needClose = 0;
     if (m == 0) return 0;
@@ -1416,8 +1417,8 @@ signed long fn_801186B8(void* arg0) {
         if (*(signed long*)(m + 0x25C) == 0) {
             signed long d = multiplyDivide(0x3E8, *(signed long*)(m + 0x2A8), *(signed long*)(m + 0x2A4));
             *(signed long*)(*(signed long*)(m + 0x2B4) + n * 4) = *(signed long*)(m + 0x260) - d;
-            *(signed long*)(m + 0x12C) = 0;
             *(signed long*)(m + 0x25C) = *(signed long*)(m + 0x260);
+            *(signed long*)(m + 0x12C) = 0;
             *(signed long*)(m + 0x128) = 0;
         } else if (*(signed long*)(m + 0x2E8) != 0) {
             BinkMgr_RefillStreams(m);
@@ -1429,12 +1430,10 @@ signed long fn_801186B8(void* arg0) {
         {
             for (n = 0; n < *(signed long*)(m + 0xD0); n++) {
                 signed long found;
-                signed long w = 0;
                 first = *(signed long*)list;
                 list += 4;
                 for (found = 0; found < *(signed long*)(m + 0x2E8); found++) {
-                    if (n == *(signed long*)(*(signed long*)(m + 0x244) + w)) goto found_track;
-                    w += 4;
+                    if (n == ((signed long*)*(signed long*)(m + 0x244))[found]) goto found_track;
                 }
                 found = -1;
             found_track:
@@ -1510,7 +1509,7 @@ signed long fn_801186B8(void* arg0) {
                 *(signed long*)(m + 0x264) = t2;
                 *(signed long*)(m + 0x298) += t - *(signed long*)(m + 0x260);
                 *(signed long*)(m + 0x294) += t2 - t;
-                *(signed long*)(m + 0x2D4) = *(signed long*)(m + 0x10) = *(signed long*)(m + 0xC);
+                *(signed long*)(m + 0x10) = *(signed long*)(m + 0x2D4) = *(signed long*)(m + 0xC);
                 *(signed long*)(m + 0x11C) = 0;
             }
         }
@@ -6029,15 +6028,13 @@ void fn_80121400(s32 n, s32 *map, f32 *data) {
     f32 *a = data;
     int j, j1, j2, k, k1, l, m, m2;
     float xr, xi, yr, yi;
-    int temp;
     ip[0] = 0;
     l = n;
     m = 1;
     while ((m << 3) < l) {
         l >>= 1;
         for (j = 0; j < m; j++) {
-            temp = m + j;
-            ip[temp] = ip[j] + l;
+            ip[m + j] = ip[j] + l;
         }
         m <<= 1;
     }
@@ -6066,16 +6063,16 @@ void fn_80121400(s32 n, s32 *map, f32 *data) {
                 yr = a[k1]; yi = -a[k1 + 1];
                 a[j1] = yr; a[j1 + 1] = yi; a[k1] = xr; a[k1 + 1] = xi;
             }
-            j1 = 2 * k + ip[k];
-            j2 = j1 + m2;
-            l = j2 + m2;
-            l += m2;
-            a[j1 + 1] = -a[j1 + 1];
-            xr = a[j2]; xi = -a[j2 + 1];
-            yr = a[l - m2]; yi = -a[l - m2 + 1];
-            a[j2] = yr; a[j2 + 1] = yi;
-            a[l - m2] = xr; a[l - m2 + 1] = xi;
-            a[l + 1] = -a[l + 1];
+            k1 = 2 * k + ip[k];
+            a[k1 + 1] = -a[k1 + 1];
+            j1 = k1 + m2;
+            k1 = j1 + m2;
+            xr = a[j1]; xi = -a[j1 + 1];
+            yr = a[k1]; yi = -a[k1 + 1];
+            a[j1] = yr; a[j1 + 1] = yi;
+            a[k1] = xr; a[k1 + 1] = xi;
+            k1 += m2;
+            a[k1 + 1] = -a[k1 + 1];
         }
     } else {
         a[1] = -a[1];
