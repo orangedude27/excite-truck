@@ -192,7 +192,7 @@ extern "C" void *UiGroup_Init(void *arg0, char *backgroundPath, int originX, int
             } else {
                 Abend_Log(sMissingBackgroundMsg /* "UI: missing background %s" */, backgroundPath);
             }
-        } else if (stricmp(backgroundPath, sDialogBgName /* "none" */) == 0) {
+        } else if (stricmp(backgroundPath, sDialogBgName /* "dialog": draw no background */) == 0) {
             *(char *)(group + 0xDE4) = 1;
         }
     }
