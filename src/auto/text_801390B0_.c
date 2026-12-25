@@ -96,6 +96,7 @@ extern void fn_801390B0(void *, float *, float *, int, float, float);
 extern double __fabs(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma scheduling 603
 #pragma cplusplus on
 extern "C" void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     struct Obj390 {
@@ -156,8 +157,8 @@ extern "C" void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
     Vec2 heading2D;
     Vec2 screenPos;
     Vec2 rectSize;
-    rectSize.x = *(float *)(o2 + 0x10);
     rectSize.y = *(float *)(o2 + 0x14);
+    rectSize.x = *(float *)(o2 + 0x10);
     rectMax.x = rectMin.x + rectSize.x;
     rectMax.y = rectMin.y + rectSize.y;
 
