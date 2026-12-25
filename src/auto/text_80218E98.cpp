@@ -2152,19 +2152,13 @@ static inline void Rot3Vec_8021B460(f32 *m, f32 *src, f32 *dst) {
 }
 #pragma always_inline reset
 
-#pragma push
-#pragma dont_inline off
+#pragma dont_inline on
 /* Styled dynamic text widget constructor (layout node factory case): base-construct the
  * label, install gStyledTextWidgetVtable, allocate a UI style from the layout descriptor,
  * then build the widget's local transform from the descriptor's position/rotation fields. */
 extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 matrix[12];
     f32 matrix2[9];
-    f32 vec[3];
-    f32 rot[3];
-    f32 transformed[3];
-    f32 transformed2[3];
-    f32 vector2[3];
     s32 made;
     f32 zero;
     f32 one;
@@ -2204,12 +2198,30 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     matrix[10] = zero;
     matrix[11] = zero;
 
-    vec[0] = 0.0f;
-    vec[1] = 0.0f;
-    vec[2] = 0.0f;
+    f32 vec[3] = {0};
+    f32 rot[3];
+    f32 transformed[3];
+    f32 transformed2[3];
+    f32 vector2[3];
     vec[0] = (f32)*(s32 *)((u8 *)arg1 + 8) - lbl_805634F0;
     vec[1] = lbl_805634F4 - (f32)*(s32 *)((u8 *)arg1 + 0xC);
-    Rot3Vec_8021B460(matrix, vec, transformed);
+    {
+        f32 *src = vec;
+        f32 *dst = transformed;
+        if (dst == src) {
+            f32 x = src[0], y = src[1], z = src[2];
+            f32 rx = z * matrix[6] + (x * matrix[0] + y * matrix[3]);
+            f32 ry = z * matrix[7] + (x * matrix[1] + y * matrix[4]);
+            f32 rz = z * matrix[8] + (x * matrix[2] + y * matrix[5]);
+            dst[0] = rx;
+            dst[1] = ry;
+            dst[2] = rz;
+        } else {
+            dst[0] = src[2] * matrix[6] + (src[0] * matrix[0] + src[1] * matrix[3]);
+            dst[1] = src[2] * matrix[7] + (src[0] * matrix[1] + src[1] * matrix[4]);
+            dst[2] = src[2] * matrix[8] + (src[0] * matrix[2] + src[1] * matrix[5]);
+        }
+    }
     matrix[9] += transformed[0];
     matrix[10] += transformed[1];
     matrix[11] += transformed[2];
@@ -2227,7 +2239,23 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         mat33Mul(matrix, matrix2, matrix);
         vec[0] = -vec[0];
         vec[1] = -vec[1];
-        Rot3Vec_8021B460(matrix, vec, transformed2);
+        {
+            f32 *src = vec;
+            f32 *dst = transformed2;
+            if (dst == src) {
+                f32 x = src[0], y = src[1], z = src[2];
+                f32 rx = z * matrix[6] + (x * matrix[0] + y * matrix[3]);
+                f32 ry = z * matrix[7] + (x * matrix[1] + y * matrix[4]);
+                f32 rz = z * matrix[8] + (x * matrix[2] + y * matrix[5]);
+                dst[0] = rx;
+                dst[1] = ry;
+                dst[2] = rz;
+            } else {
+                dst[0] = src[2] * matrix[6] + (src[0] * matrix[0] + src[1] * matrix[3]);
+                dst[1] = src[2] * matrix[7] + (src[0] * matrix[1] + src[1] * matrix[4]);
+                dst[2] = src[2] * matrix[8] + (src[0] * matrix[2] + src[1] * matrix[5]);
+            }
+        }
         matrix[9] += transformed2[0];
         matrix[10] += transformed2[1];
         matrix[11] += transformed2[2];
