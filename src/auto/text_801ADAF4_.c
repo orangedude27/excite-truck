@@ -405,7 +405,6 @@ void *fn_801AE180(void) {
     *(s32 *)((u8 *)temp_r5 + 4) = temp_r3 + 1;
     return (u8 *)temp_r5 + temp_r3 * 0x28 + 8;
 }
- #pragma ctrloop reset
  #pragma scheduling on
 void fn_801AE4C4(void) {
     void *result = (void *)operatorNew(8, &lbl_8033596C);
