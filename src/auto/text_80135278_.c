@@ -112,7 +112,7 @@ static Diffs2_80135278 fn_80135278_diff(float *b, float *c) {
 }
 
 #pragma scheduling 603
-float fn_80135278(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
+float nodeAlongDistance(float * __restrict arg0, float * __restrict arg1, void * __restrict arg2) {
     volatile float d[2];
     float r2;
     float r1;
@@ -215,7 +215,7 @@ float fn_80135278(float * __restrict arg0, float * __restrict arg1, void * __res
  *
  * The stretches form a circular list whose first entry sits at list + 0x1C;
  * one runs from its own (x, y) in its (dirX, dirY) direction, so
- * fn_80135278(&node->dirX, point, (float *)node) says how far ahead of the
+ * nodeAlongDistance(&node->dirX, point, (float *)node) says how far ahead of the
  * stretch's start the point lies along it.  The first pass looks for the pair
  * of stretches that straddle the point - ahead of this one, behind the next -
  * and keeps the node of the pair whose line the point sits closest to,
@@ -235,9 +235,9 @@ void *findPathStretch(float *point, void *unused, void *list) {
     startSide = PATH_ZERO;
     bestNode = 0;
     do {
-        if (fn_80135278(&node->dirX, point, (float *)node) > startSide) {
+        if (nodeAlongDistance(&node->dirX, point, (float *)node) > startSide) {
             PathNode *next = node->next;
-            if (fn_80135278(&next->dirX, point, (float *)next) < startSide) {
+            if (nodeAlongDistance(&next->dirX, point, (float *)next) < startSide) {
                 float dy;
                 float dx;
                 float normalY;
@@ -282,7 +282,7 @@ void *findPathStretch(float *point, void *unused, void *list) {
             normalY = -node->dirX;
             across = normalX * dx + normalY * dy;
             acrossSquared = across * across;
-            along = fn_80135278(&node->dirX, point, (float *)node);
+            along = nodeAlongDistance(&node->dirX, point, (float *)node);
             dist = along * along;
             dist += acrossSquared;
             if (dist < nearestLimit) {
@@ -374,22 +374,15 @@ void fn_801355C0(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4) {
 s32 pathFollowerStep(Unk_80135278 *self, const float *point)
 {
   extern double mslSqrt(float);
-  extern float lbl_80561334;
-  extern float lbl_80561338;
   s32 result;
   s32 count;
   s32 count2;
   register char *node;
-  float x;
-  float dx;
-  float __repair_phase_dx;
-  float dy;
   float inv;
   float d;
   float t;
   if (projectPointOnPathDefault((void *) self, (void *) point, (void *) (&self->unk_4), (void *) (&self->unk_8)) == 0)
   {
-    float y;
     node = (char *) self->unk_4;
     result = 2;
     t = self->unk_8;
@@ -397,55 +390,55 @@ s32 pathFollowerStep(Unk_80135278 *self, const float *point)
     self->unk_24 = (*((float *) (node + 4))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 4))) - (*((float *) (node + 4)))));
     self->unk_10 = (*((float *) (node + 8))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 8))) - (*((float *) (node + 8)))));
     self->unk_14 = (*((float *) (node + 12))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 12))) - (*((float *) (node + 12)))));
-    inv = lbl_80561324 / ((float) mslSqrt((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
-    x = self->unk_10 * inv;
-    dx = point[0] - self->unk_20;
-    dy = point[1] - self->unk_24;
-    y = inv * self->unk_14;
-    self->unk_14 = y; self->unk_10 = x;
-    self->unk_18 = dx; self->unk_1c = dy;
-    self->unk_28 = ((float) __fabs((dy * x) + ((-dx) * y))) > (4.575f + ((*((float *) (((char *) self->unk_4) + 0x28))) * 0.5f));
-    d = ((x * dx) + (y * dy)) / (*((float *) (node + 0x18)));
-    if (lbl_80561324 < (t + d))
+    inv = 1.0f / ((float) mslSqrt((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
+    self->unk_10 *= inv;
+    self->unk_14 *= inv;
+    self->unk_18 = point[0] - self->unk_20;
+    self->unk_1c = point[1] - self->unk_24;
     {
-      t = lbl_80561320;
+      float limit = 4.575f + ((*((float *) (((char *) self->unk_4) + 0x28))) * 0.5f);
+      self->unk_28 = ((float) __fabs((self->unk_1c * self->unk_10) + ((-self->unk_18) * self->unk_14))) > limit;
+    }
+    d = ((self->unk_10 * self->unk_18) + (self->unk_14 * self->unk_1c)) / (*((float *) (node + 0x18)));
+    if ((t + d) > 1.0f)
+    {
+      t = 0.0f;
       count = 1000;
+      result = 2;
       while (count--)
       {
         node = *((char **) (node + 0x14));
-        result = 2;
         if ((*((s32 *) (node + 0x10))) == 0)
         {
           result = 0;
         }
         self->unk_20 = *((float *) node);
-        __repair_phase_dx = point[0] - self->unk_20;
         self->unk_24 = *((float *) (node + 4));
-        dy = point[1] - self->unk_24;
         self->unk_10 = *((float *) (node + 8));
         self->unk_14 = *((float *) (node + 12));
-        self->unk_18 = __repair_phase_dx; self->unk_1c = dy;
-        d = ((self->unk_10 * __repair_phase_dx) + (self->unk_14 * dy)) / (*((float *) (node + 0x18)));
-        if (d < lbl_80561324)
+        self->unk_18 = point[0] - self->unk_20;
+        self->unk_1c = point[1] - self->unk_24;
+        d = ((self->unk_10 * self->unk_18) + (self->unk_14 * self->unk_1c)) / (*((float *) (node + 0x18)));
+        if (d < 1.0f)
         {
           t = (t > d) ? (t) : (d);
           break;
         }
       }
-
     }
     else
     {
       t += d;
-      if (t < lbl_80561320)
+      if (t < 0.0f)
       {
-        result = 3; count2 = 10;
+        result = 3;
+        count2 = 10;
         if ((*((u8 *) (node + 0x34))) == 0)
         {
-          while (t < lbl_80561320)
+          while (t < 0.0f)
           {
             char *data = (char *) self->unk_2c;
-            t += lbl_80561324;
+            t += 1.0f;
             if (node != (*((char **) (((char *) self->unk_2c) + 0x1c))))
             {
               node -= 0x3c;
@@ -457,15 +450,14 @@ s32 pathFollowerStep(Unk_80135278 *self, const float *point)
             }
             if ((--count2) == 0)
             {
-              t = lbl_80561320;
+              t = 0.0f;
               break;
             }
           }
-
         }
         else
         {
-          t = lbl_80561320;
+          t = 0.0f;
         }
       }
     }
@@ -473,17 +465,22 @@ s32 pathFollowerStep(Unk_80135278 *self, const float *point)
     self->unk_8 = t;
     return result;
   }
-  node = (char *) self->unk_4;
-  t = self->unk_8;
-  self->unk_20 = (*((float *) node)) + (t * ((*((float *) (*((char **) (node + 0x14))))) - (*((float *) node))));
-  self->unk_24 = (*((float *) (node + 4))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 4))) - (*((float *) (node + 4)))));
-  self->unk_10 = (*((float *) (node + 8))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 8))) - (*((float *) (node + 8)))));
-  self->unk_14 = (*((float *) (node + 12))) + (t * ((*((float *) ((*((char **) (node + 0x14))) + 12))) - (*((float *) (node + 12)))));
-  inv = lbl_80561324 / ((float) mslSqrt((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
-  self->unk_10 *= inv; self->unk_14 *= inv;
-  self->unk_18 = point[0] - self->unk_20;
-  self->unk_1c = point[1] - self->unk_24;
-  return 2;
+  else
+  {
+    float t2;
+    node = (char *) self->unk_4;
+    t2 = self->unk_8;
+    self->unk_20 = (*((float *) node)) + (t2 * ((*((float *) (*((char **) (node + 0x14))))) - (*((float *) node))));
+    self->unk_24 = (*((float *) (node + 4))) + (t2 * ((*((float *) ((*((char **) (node + 0x14))) + 4))) - (*((float *) (node + 4)))));
+    self->unk_10 = (*((float *) (node + 8))) + (t2 * ((*((float *) ((*((char **) (node + 0x14))) + 8))) - (*((float *) (node + 8)))));
+    self->unk_14 = (t2 * ((*((float *) ((*((char **) (node + 0x14))) + 12))) - (*((float *) (node + 12))))) + (*((float *) (node + 12)));
+    inv = 1.0f / ((float) mslSqrt((self->unk_10 * self->unk_10) + (self->unk_14 * self->unk_14)));
+    self->unk_10 *= inv;
+    self->unk_14 *= inv;
+    self->unk_18 = point[0] - self->unk_20;
+    self->unk_1c = point[1] - self->unk_24;
+    return 2;
+  }
 }
 /* Place a path sample: start from the stretch the follower's path begins with and walk
    the circular stretch list until the next stretch starts at or beyond `distance` (or the
