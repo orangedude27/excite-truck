@@ -506,14 +506,14 @@ extern "C" f32 SinFIdx__Q24nw4r4mathFf(f32 angle) {
     f32 wholePart = __OSu16tof32(&quantized);
     u32 tableIndex = quantized & 0xFF;
     u32 byteOffset = tableIndex * 0x10;
-    struct SinEntry *sineTable = (struct SinEntry *)lbl_80320E38;
+    struct SinEntry *sineTable = (struct SinEntry *)SIN_COS_TABLE;
     f32 sineValue;
     f32 sineSlope;
     f32 fraction = absAngle - wholePart;
-    sineSlope = *(f32 *)((char *)lbl_80320E38 + byteOffset + 8);
+    sineSlope = *(f32 *)((char *)SIN_COS_TABLE + byteOffset + 8);
     sineValue = sineTable[tableIndex].s;
     f32 result = sineValue + fraction * sineSlope;
-    if (angle < lbl_80560F04) result = -result;
+    if (angle < kZero) result = -result;
     return result;
 }
 
