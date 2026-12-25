@@ -1594,12 +1594,21 @@ extern float s_floatEpsilon, animLerpFraction, lbl_805624AC;
 struct Pair_801ACB30 { int a, b; };
 static inline void transform_801ACB30(const float *m, const float *src, float *dst) {
     if (dst == src) {
-        float rx = (src[2] * m[6]) + ((src[0] * m[0]) + (src[1] * m[3]));
-        float ry = (src[2] * m[7]) + ((src[0] * m[1]) + (src[1] * m[4]));
-        float rz = (src[2] * m[8]) + ((src[0] * m[2]) + (src[1] * m[5]));
-        dst[0] = rx;
-        dst[1] = ry;
-        dst[2] = rz;
+        float m3 = m[3];
+        float y = src[1];
+        float m4 = m[4];
+        float m5 = m[5];
+        float m0 = m[0];
+        float x = src[0];
+        float m1 = m[1];
+        float m2 = m[2];
+        float m6 = m[6];
+        float z = src[2];
+        float m7 = m[7];
+        float m8 = m[8];
+        dst[0] = (z * m6) + ((x * m0) + (y * m3));
+        dst[1] = (z * m7) + ((x * m1) + (y * m4));
+        dst[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
         {
             float m3 = m[3];
