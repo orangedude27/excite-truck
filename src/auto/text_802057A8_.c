@@ -22,28 +22,27 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
-extern float lbl_80563194, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0;
+extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C, lbl_805631A0, lbl_805631A4, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, lbl_805631C4, lbl_805631C8, lbl_805631CC, lbl_805631D0, lbl_805631D4, lbl_805631D8, lbl_805631DC, lbl_805631E0, lbl_805631E4, lbl_805631E8, lbl_805631EC, lbl_805631F0, lbl_805631F4;
 #pragma dont_inline on
 extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
 extern int sScreenWidth;
 extern int sScreenHeight;
-extern float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C;
-extern float lbl_805631A0, lbl_805631A4, lbl_805631A8;
 #pragma scheduling invalid_target
 void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg4, float arg5) {
     float coords[3];
     float fx;
     float fy;
-
-    fy = lbl_805631A0 + (arg3 * lbl_805631A4);
-    fx = arg2 - lbl_80563194;
-    fx *= lbl_80563198;
-    fx *= lbl_8056319C;
-    fx = lbl_80563190 + fx;
+    float temp;
+    temp = arg2 - (-1.0f);
+    fx = temp;
+    fx *= 0.5f;
+    fx *= (0.51f - 0.49f);
+    fx = 0.49f + fx;
+    fy = 0.93f + (0.07f - 0.93f) * ((arg3 - 0.0f) * 1.0f);
 
     coords[0] = (float)sScreenWidth * fx;
     coords[1] = (float)sScreenHeight * fy;
-    coords[2] = lbl_805631A8;
+    coords[2] = 0.0f;
     ((void (*)(int, int, float, float, float, float, float))updateDrawListActiveFlag)(
         arg0, arg1, coords[0], coords[1], coords[2], arg4, arg5);
 }
@@ -139,8 +138,8 @@ void drawSplitScreenRacerProgress(void)
   kD0 = lbl_805631D0; kD8 = lbl_805631D8; kDC = lbl_805631DC; kE0 = lbl_805631E0;
   for (; i < n; i++)
   {
-          col = GetPlayerCarIndex(i);
-      if (isArenaSlotAvailable(col) == 0)
+    col = GetPlayerCarIndex(i);
+    if (isArenaSlotAvailable(col) == 0)
     {
       continue;
     }
@@ -165,12 +164,9 @@ void drawSplitScreenRacerProgress(void)
     {
       f0 = k1;
     }
-    if (k0 > f0)
-    {
-      f0 = k0;
-    }
+    f0 = (f0 > k0) ? f0 : k0;
     c4 = (int) (k0 + (f0 * kC8));
-    c24 = (c4 << 24) | (((i == 0) ? (0xFFFF0000) : (0xFF0000FF)) & 0xFFFF); c23 = c24 & 0xFF7F7F7F;
+    c24 = (c4 << 24) | (((i == 0) ? (0xFFFF0000) : (0xFF0000FF)) & 0xFFFFFF); c23 = c24 & 0xFF7F7F7F;
     if (i == 0)
     {
       f18 = lbl_80563194;
@@ -187,10 +183,7 @@ void drawSplitScreenRacerProgress(void)
     {
       f2 = k1;
     }
-    if (k0 > f2)
-    {
-      f2 = k0;
-    }
+    f2 = (f2 > k0) ? f2 : k0;
     temp_f14 = temp_f15 + (f2 * (k1 - temp_f15));
     if (((unsigned char) c4) != 0)
     {
@@ -211,10 +204,7 @@ void drawSplitScreenRacerProgress(void)
       {
         f1 = k1;
       }
-      if (k0 > f1)
-      {
-        f1 = k0;
-      }
+      f1 = (f1 > k0) ? f1 : k0;
       f20 = f20 - (((float) sp20) + (f1 * ((float) sp18)));
       if (k0 > f20)
       {
@@ -227,7 +217,7 @@ void drawSplitScreenRacerProgress(void)
     }
     if (gMpovCarTexture != (-2))
     {
-      ((void (*)(int)) DrawList_beginProjection)(0);
+      DrawList_beginProjection(gMpovCarTexture);
       beginDrawListPass(4);
       drawSplitScreenVertex(-1, 0, temp_f16, temp_f14, lbl_805631B8, lbl_805631A8);
       drawSplitScreenVertex(-1, 0, lbl_805631A8, temp_f14, lbl_805631B8, lbl_805631B8);
@@ -238,7 +228,6 @@ void drawSplitScreenRacerProgress(void)
       DrawList_RestoreNormalMode();
     }
   }
-
 }
 #pragma pop
 extern int lbl_802F9D90[4];
@@ -261,8 +250,7 @@ void drawSplitScreenCenterBands(void)
   float temp;
   DrawList_beginProjection(-1);
   beginDrawListPass(0x10);
-  f3 = 0.01f * ((float) sScreenWidth);
-  f3 *= 0.5f;
+  f3 = (0.01f * ((float) sScreenWidth)) / 2.0f;
   {
     float new_var = (float) sScreenWidth;
     f31 = new_var / 2.0f;
@@ -357,8 +345,11 @@ void drawSplitScreenStartFinishText(void) {
         lbl_8055ED71 = 1;
     }
     if (*(unsigned int *)(lbl_804891DC + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_804891DC);
-    drawUITextf(-1, 0xC, ((int *)lbl_804891DC)[1], lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)sScreenHeight);
-    f31 = lbl_805631A0 * (float)sScreenHeight + lbl_805631F4;
+    {
+        int msg = *(int *)(lbl_804891DC + 4);
+        drawUITextf(-1, 0xC, msg, lbl_805631F0, lbl_80563198 * (float)sScreenWidth, lbl_805631CC + lbl_805631E4 * (float)sScreenHeight);
+    }
+    f31 = (float)sScreenHeight * lbl_805631A0 + lbl_805631F4;
     if (*(unsigned int *)(lbl_804891D0 + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_804891D0);
     drawUITextf(-1, 0x24, *(int *)(lbl_804891D0 + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, f31);
     DrawList_loadMatrix(&cam);
