@@ -11,6 +11,9 @@ extern s16 lbl_8055F5DC;
 extern s32 lbl_804A16D0[];
 void fn_8000D838(void *);
 
+#pragma scheduling invalid_target
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
 void fn_802789B4(void)
 {
   s32 v;
@@ -30,3 +33,6 @@ void fn_802789B4(void)
   lbl_8055F5DA = 0x405;
   lbl_8055F5DC = 0x401;
 }
+#pragma opt_dead_assignments reset
+#pragma opt_propagation reset
+#pragma scheduling on
