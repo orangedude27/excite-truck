@@ -5905,8 +5905,8 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
 #pragma scheduling 750
 extern "C" s16 fn_800BDD7C(s32 arg0, s32 arg1, s32 *arg2) {
     u32 value = ((s32 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 0xC, arg2);
-    while ((value & 0xFFFFU) != 0xFFFU) {
-        value = (value << 1) & 0xFFFEU;
+    while ((u16)value != 0xFFF) {
+        value = (value * 2) & 0xFFFEU;
         value |= ((s32 (*)(s32, s32, s32, s32 *))fn_800BDE18)(arg0, arg1, 1, arg2);
         if (*arg2 > 0x3FFF)
             return 0;
@@ -6377,7 +6377,7 @@ extern "C" s32 parseAudioStreamHeader(void *stream, s32 header, s32 unused) {
     if (((s16 (*)(s32, s32, s32 *))fn_800BDD7C)(0x400, header, &bitPosition) == 0) return 8;
     one = 1;
     rateBit = (s16)fn_800BDE18(card->unk278, header, one, &bitPosition);
-    if (fn_800BDE18(card->unk278, header, 2, &bitPosition) != 1) return 0xD;
+    if ((s16)fn_800BDE18(card->unk278, header, 2, &bitPosition) != 1) return 0xD;
     if (rateBit == 0) card->unk4 = one; /* the stream runs at half rate */
     else card->unk4 = zero;
     one = 1;
@@ -8132,8 +8132,7 @@ extern "C" void applyNineTapFIRFilter(void *arg0, s32 *out) {
     s32 h = (t4 * 2) - s17;
     s32 F;
     s32 G;
-    s32 s4_2 = -(s4 * 2);
-    out[6] = s4_2 + sum;
+    out[6] = -(s4 * 2) + sum;
     out[8] = h + (C + D);
     F = (s32)(((s64)g1 * kF) >> 20);
     out[2] = D - (h + B);
@@ -8336,53 +8335,72 @@ extern "C" void fn_800C21D8(s32* arg0, s32* arg1) {
 #pragma pop
 extern "C" s32 lbl_8031D670[];
 #pragma push
-extern "C" void fn_800C2590(s32 *a0, s32 *a1, s32 *o2, s32 *o3) {
-    s32 *t = (s32 *)lbl_8031D670;
-    s32 x0 = a0[0]; s32 c0 = *t++; s32 c1 = *t++;
-    s32 p0 = (s32)(((s64)x0 * c0) >> 20);
-    o2[0] = (a1[0]) + (p0);
-    s32 q0 = (s32)(((s64)(a0[0]) * c1) >> 20);
-    o3[0] = q0 + a1[17];
-    s32 x1 = a0[1]; s32 d0 = *t++; s32 d1 = *t++;
-    s32 p1 = (s32)(((s64)x1 * d0) >> 20);
-    o2[64] = p1 + a1[1];
-    s32 q1 = (s32)(((s64)(a0[1]) * d1) >> 20);
-    o3[-64] = q1 + a1[16];
-    s32 x2 = a0[2]; s32 e0 = *t++; s32 e1 = *t++;
-    s32 p2 = (s32)(((s64)x2 * e0) >> 20);
-    o2[128] = p2 + a1[2];
-    s32 q2 = (s32)(((s64)x2 * e1) >> 20);
-    o3[-128] = q2 + a1[15];
-    s32 x3 = a0[3]; s32 f0 = *t++; s32 f1 = *t++;
-    s32 p3 = (s32)(((s64)x3 * f0) >> 20);
-    o2[192] = p3 + a1[3];
-    s32 q3 = (s32)(((s64)x3 * f1) >> 20);
-    o3[-192] = q3 + a1[14];
-    s32 x4 = a0[4]; s32 g0 = *t++; s32 g1 = *t++;
-    s32 p4 = (s32)(((s64)x4 * g0) >> 20);
-    o2[256] = p4 + a1[4];
-    s32 q4 = (s32)(((s64)x4 * g1) >> 20);
-    o3[-256] = q4 + a1[13];
-    s32 x5 = a0[5]; s32 h0 = *t++; s32 h1 = *t++;
-    s32 p5 = (s32)(((s64)x5 * h0) >> 20);
-    o2[320] = p5 + a1[5];
-    s32 q5 = (s32)(((s64)x5 * h1) >> 20);
-    o3[-320] = q5 + a1[12];
-    s32 x6 = a0[6]; s32 i0 = *t++; s32 i1 = *t++;
-    s32 p6 = (s32)(((s64)x6 * i0) >> 20);
-    o2[384] = p6 + a1[6];
-    s32 q6 = (s32)(((s64)x6 * i1) >> 20);
-    o3[-384] = q6 + a1[11];
-    s32 x7 = a0[7]; s32 j0 = *t++; s32 j1 = *t++;
-    s32 p7 = (s32)(((s64)x7 * j0) >> 20);
-    o2[448] = p7 + a1[7];
-    s32 q7 = (s32)(((s64)x7 * j1) >> 20);
-    o3[-448] = q7 + a1[10];
-    s32 x8 = a0[8]; s32 k0 = *t++; s32 k1 = *t++;
-    s32 p8 = (s32)(((s64)x8 * k0) >> 20);
-    o2[512] = p8 + a1[8];
-    s32 q8 = (s32)(((s64)x8 * k1) >> 20);
-    o3[-512] = q8 + a1[9];
+extern "C" void fn_800C2590(s32 *a0, s32 *a1, s32 *o2, s32 *o3)
+{
+  s32 *t = (s32 *) lbl_8031D670;
+  s32 x0 = a0[0];
+  s32 c0 = *(t++);
+  s32 c1 = *(t++);
+  s32 p0 = (s32) ((((s64) x0) * c0) >> 20);
+  o2[0] = a1[0] + p0;
+  s32 q0 = (s32) ((((s64) a0[0]) * c1) >> 20);
+  o3[0] = q0 + a1[17];
+  s32 x1 = a0[1];
+  s32 d0 = *(t++);
+  s32 d1 = *(t++);
+  s32 p1 = (s32) ((((s64) x1) * d0) >> 20);
+  o2[64] = a1[1] + p1;
+  s32 q1 = (s32) ((((s64) a0[1]) * d1) >> 20);
+  o3[-64] = q1 + a1[16];
+  s32 x2 = a0[2];
+  s32 e0 = *(t++);
+  s32 e1 = *(t++);
+  s32 p2 = (s32) ((((s64) x2) * e0) >> 20);
+  o2[128] = p2 + a1[2];
+  s32 q2;
+  o3[-128] = ((s32) ((((s64) x2) * e1) >> 20)) + a1[15];
+  s32 x3 = a0[3];
+  s32 f0 = *(t++);
+  s32 f1 = *(t++);
+  s32 p3 = (s32) ((((s64) x3) * f0) >> 20);
+  o2[192] = p3 + a1[3];
+  s32 q3 = (s32) ((((s64) x3) * f1) >> 20);
+  s32 x4 = a0[4];
+  o3[-192] = q3 + a1[14];
+  s32 g0 = *(t++);
+  s32 g1 = *(t++);
+  s32 p4;
+  o2[256] = ((s32) ((((s64) x4) * g0) >> 20)) + a1[4];
+  s32 q4 = (s32) ((((s64) x4) * g1) >> 20);
+  o3[-256] = q4 + a1[13];
+  s32 x5 = a0[5];
+  s32 h0 = *(t++);
+  s32 h1 = *(t++);
+  s32 p5 = (s32) ((((s64) x5) * h0) >> 20);
+  o2[320] = p5 + a1[5];
+  s32 q5 = (s32) ((((s64) x5) * h1) >> 20);
+  o3[-320] = q5 + a1[12];
+  s32 x6 = a0[6];
+  s32 i0 = *(t++);
+  s32 i1 = *(t++);
+  s32 p6 = (s32) ((((s64) x6) * i0) >> 20);
+  o2[384] = p6 + a1[6];
+  s32 q6 = (s32) ((((s64) x6) * i1) >> 20);
+  o3[-384] = q6 + a1[11];
+  s32 x7 = a0[7];
+  s32 j0 = *(t++);
+  s32 j1 = *(t++);
+  s32 p7 = (s32) ((((s64) x7) * j0) >> 20);
+  o2[448] = p7 + a1[7];
+  s32 q7 = (s32) ((((s64) x7) * j1) >> 20);
+  o3[-448] = q7 + a1[10];
+  s32 x8 = a0[8];
+  s32 k0 = *(t++);
+  s32 k1 = *(t++);
+  s32 p8 = (s32) ((((s64) x8) * k0) >> 20);
+  o2[512] = p8 + a1[8];
+  s32 q8 = (s32) ((((s64) x8) * k1) >> 20);
+  o3[-512] = q8 + a1[9];
 }
 #pragma pop
 extern u32 lbl_8031D6B8[];
