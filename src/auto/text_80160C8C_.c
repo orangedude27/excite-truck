@@ -2796,7 +2796,6 @@ extern "C" void fn_80163F7C(void *arg0)
     }
   }
 }
-#pragma scheduling on
 #pragma cplusplus off
 /* Release the beam object's resources: free each entry's point table, destroy its sound sub-object, release its texture and model handles. */
 int releaseBeamObjectResources(void *beamObject) {
