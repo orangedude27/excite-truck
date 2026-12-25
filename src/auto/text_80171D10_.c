@@ -1138,6 +1138,7 @@ void fn_8017353C(void *arg0)
   obj->f28 = createSoundObject(base + 0x448, 1);
   obj->f2C = createSoundObject(base + 0x454, 1);
 }
+#pragma cplusplus reset
 
 extern void destroyEntrySetHolder(int, int);
 extern void deleteThreads__6SystemFv_80173A2C(void *);
@@ -1549,7 +1550,7 @@ void fn_8017431C(int arg0, int arg1)
   float dist;
   if ((*((unsigned char *) ((arg0 + (arg1 * 0x1C)) + 0x90))) != 0)
   {
-    obj = (char *) fn_8017960C(arg1);
+    obj = (char *) getRegisteredObject(arg1);
     resetCarToDefaultAppearance();
     cam.mark = -1;
     invalidateIndex(&cam.mark);
@@ -1603,11 +1604,11 @@ void fn_8017431C(int arg0, int arg1)
       else
       {
         float d;
-        dz = tgt[2] - sp38[1];
-        dx = tgt[0] - sp38[0];
-        sp30[1] = tgt[2]; sp30[0] = tgt[0];
-        sp28[1] = dz; sp28[0] = dx;
-        d = (float) mslSqrt((dx * dx) + (dz * dz));
+        sp30[0] = tgt[0];
+        sp30[1] = tgt[2];
+        sp28[0] = tgt[0] - sp38[0];
+        sp28[1] = tgt[2] - sp38[1];
+        d = (float) mslSqrt((sp28[0] * sp28[0]) + (sp28[1] * sp28[1]));
         if (fltMinDist > d)
         {
           dist = fltMinDist;
