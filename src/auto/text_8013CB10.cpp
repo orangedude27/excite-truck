@@ -1911,36 +1911,38 @@ struct RenderData {
     /* 0x24 */ f32 p24;
 };
 #pragma scheduling on
-extern "C" void drawZoneHudGauge(const void *arg0, const void *arg1, const void *arg2) {
+/* Draw the zone HUD gauge: a timer-driven sweep of screen-space lines plus two
+   label texts and a panel scaled by the same timer progress. */
+extern "C" void drawZoneHudGauge(const void *hudObj, const void *arg1, const void *hud) {
     struct VString { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *); };
     struct VStringFloat { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *, f32); };
     struct RenderData { u32 f0; u32 pos[2]; u32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; };
-    f32 delta, progress, scale, normalized, factor, f28, f27, f29;
-    register u8 *dataObj;
+    f32 delta, progress, scale, normalized, factor, posZ, posX, posY;
+    register u8 *hudBytes;
     register char *labels;
-    s32 drawCount, active = 0;
+    s32 sweepLines, active = 0;
     s32 enabled;
-    void *result;
-    void *firstResult;
+    void *secondText;
+    void *firstText;
     RenderData data;
-    enabled = *(s32 *)((u8 *)arg2 + 0x104);
-    dataObj = (u8 *)arg2;
+    enabled = *(s32 *)((u8 *)hud + 0x104);
+    hudBytes = (u8 *)hud;
     labels = (char *)zoneHudLayout;
     if (enabled != 0) {
-        delta = getGameElapsedSeconds(dataObj + 0xC8) - *(f32 *)(dataObj + 0xCC);
+        delta = getGameElapsedSeconds(hudBytes + 0xC8) - *(f32 *)(hudBytes + 0xCC);
         active = 0;
         if (delta >= 0.0f) {
-            if (delta < *(f32 *)(dataObj + 0xC8)) active = 1;
+            if (delta < *(f32 *)(hudBytes + 0xC8)) active = 1;
         }
         if (active != 0) {
-            delta = (getTimerFraction((f32 *)(dataObj + 0xC8)) - 0.5f) / 0.5f;
+            delta = (getTimerFraction((f32 *)(hudBytes + 0xC8)) - 0.5f) / 0.5f;
             factor = (1.0f < delta) ? 1.0f : delta;
             factor = (factor > 0.0f) ? factor : 0.0f;
             scale = kZeroScalar + factor * lbl_805614AC;
         } else {
             scale = 1.0f;
         }
-        delta = getCurrentGameTime() - *(f32 *)(dataObj + 0x84);
+        delta = getCurrentGameTime() - *(f32 *)(hudBytes + 0x84);
         delta -= *(f32 *)(lbl_8042FB3C + 0x24);
         {
             f32 zero = kZeroScalar;
@@ -1953,36 +1955,36 @@ extern "C" void drawZoneHudGauge(const void *arg0, const void *arg1, const void 
             factor = value * lbl_805614BC;
         }
         progress = 1.0f + factor;
-        firstResult = ((VStringFloat *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x394, factor);
-        f28 = *(f32 *)((u8 *)firstResult + 0x10) * scale;
-        f27 = *(f32 *)((u8 *)firstResult + 4);
-        f29 = *(f32 *)((u8 *)firstResult + 8);
-        drawCount = (s32)(360.0f * progress);
-        if (drawCount > 0) {
+        firstText = ((VStringFloat *)*(void **)((u8 *)hudObj + 0x54))->v10(labels + 0x394, factor);
+        posZ = *(f32 *)((u8 *)firstText + 0x10) * scale;
+        posX = *(f32 *)((u8 *)firstText + 4);
+        posY = *(f32 *)((u8 *)firstText + 8);
+        sweepLines = (s32)(360.0f * progress);
+        if (sweepLines > 0) {
             ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
-                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.01745329238474369f, 0.0f, 0.0f, 1.0f, 1.0f,
-                (unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0));
+                posX, posY, posZ, 0.0f, 1.5707963705062866f, 0.01745329238474369f, 0.0f, 0.0f, 1.0f, 1.0f,
+                (unsigned long)0xFF00FF00, sweepLines, *(s32 *)((u8 *)hudObj + 0xB0));
             ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
-                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
-                (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0));
+                posX, posY, posZ, 0.0f, 1.5707963705062866f, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
+                (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)hudObj + 0xB0));
             {
-                f32 step = 0.01745329238474369f * (f32)drawCount;
+                f32 step = 0.01745329238474369f * (f32)sweepLines;
                 ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
-                    f27, f29, f28, 0.0f, 1.5707963705062866f + step, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
-                    (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0));
+                    posX, posY, posZ, 0.0f, 1.5707963705062866f + step, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
+                    (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)hudObj + 0xB0));
             }
         }
-        ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3A0);
-        result = ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3B0);
-        data = *(RenderData *)result;
-        *(f32 *)&data.pos[0] = *(f32 *)((u8 *)firstResult + 4);
-        *(f32 *)&data.pos[1] = *(f32 *)((u8 *)firstResult + 8);
+        ((VString *)*(void **)((u8 *)hudObj + 0x54))->v10(labels + 0x3A0);
+        secondText = ((VString *)*(void **)((u8 *)hudObj + 0x54))->v10(labels + 0x3B0);
+        data = *(RenderData *)secondText;
+        *(f32 *)&data.pos[0] = *(f32 *)((u8 *)firstText + 4);
+        *(f32 *)&data.pos[1] = *(f32 *)((u8 *)firstText + 8);
         renderRectToTopLeft(&data);
         scaleRectAboutCenter(&data, scale);
         delta = (progress - 0.2f) / -0.2f;
         factor = (1.0f < delta) ? 1.0f : delta;
         factor = (factor > 0.0f) ? factor : 0.0f;
-        drawArtPanel(&data, lerpPackedColor(0xFFFFFF, -1, 1.0f + factor * lbl_805614BC), *(s32 *)((u8 *)arg0 + 0xAC));
+        drawArtPanel(&data, lerpPackedColor(0xFFFFFF, -1, 1.0f + factor * lbl_805614BC), *(s32 *)((u8 *)hudObj + 0xAC));
     }
 }
 /* Empty no-op stage of the zone HUD draw pass (drawZoneHudPlayer): called with no
