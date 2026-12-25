@@ -103,6 +103,7 @@ extern "C" void fn_801DF6FC(void) {
     VList *list;
     VFile *iter;
     int i;
+    char *p_a1;
     char *p;
     char *entry_dst;
     int i_a1;
@@ -132,8 +133,8 @@ extern "C" void fn_801DF6FC(void) {
             for (j = 0; (entry = (VEntry *)list->getEntry(j)) != 0; j++) {
                 p = entry->getType();
                 if (stricmp(p, "score") == 0) {
-                    char *p_a1;
                     char *q;
+                    char *p_a1;
                     keep = entry->getFloat("score");
                     p_a1 = entry->getStr("name");
                     f = entry->getFloat("damage_thresh");
@@ -159,6 +160,7 @@ extern "C" void fn_801DF6FC(void) {
 #pragma pop
 #pragma push
 #pragma processor 750
+#pragma use_lmw_stmw off
 __declspec(section ".sdata") extern char lbl_8055AE58[];
 #pragma cplusplus on
 extern "C" int GetPlayerCarIndex(int);
