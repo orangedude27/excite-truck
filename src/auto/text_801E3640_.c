@@ -9,6 +9,10 @@ extern float s_floatEpsilon[];
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+/* .sdata2 constants shared by the debug-draw helpers in this unit:
+   lbl_80562CF0 = 0.01f, lbl_80562CF4 = 0.0f, lbl_80562CF8 = 1.0f,
+   lbl_80562CFC = -1.0f, lbl_80562D00 = 2.0f, lbl_80562D04 = -2.0f,
+   lbl_80562D10 = 0.25f, lbl_80562D28 = 0.866f. */
 extern float lbl_80562CF4, lbl_80562CF8, lbl_80562CFC, lbl_80562D00, lbl_80562D04, lbl_80562D28;
 extern int beginDrawListPass(int);
 extern void DrawList_ResetAndBeginMode2(int);
