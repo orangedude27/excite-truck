@@ -1010,19 +1010,7 @@ extern unsigned char lbl_8055A2D0;
 extern unsigned char lbl_8055A2D4;
 extern unsigned char lbl_8055A2D8;
 extern float lbl_80561AB4;
-#pragma cplusplus on
-#pragma always_inline on
-#pragma inline_max_total_size 10000
-struct ParamEntry_8017353C
-{
-  int kind;
-  const char *name;
-  void *ptr;
-  ParamEntry_8017353C() {}
-  ParamEntry_8017353C(int k, const char *n, void *p) : kind(k), name(n), ptr(p) {}
-};
-
-extern "C" void fn_8017353C(void *arg0)
+void fn_8017353C(void *arg0)
 {
   struct Obj
   {
