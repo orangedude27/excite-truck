@@ -11,6 +11,8 @@
 #endif
 
 typedef enum {
+    // Async message kinds; the value doubles as the number of block->clean[]
+    // entries the callback frees (BULKMSG frees 3, CTRLMSG frees 7, ...).
     USB_NCLEAN_CLOSEDEVICE = 0,
 #if defined(VERSION_R4QK01)
     USB_NCLEAN_MSG2 = 2,
