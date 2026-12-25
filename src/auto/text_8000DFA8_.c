@@ -64,8 +64,9 @@ typedef struct Unk0x18 {
     s32 unk_0x14; /* colorBottom */
 } Unk0x18;
 static Unk0x18 gQueuedQuadEntries[0x100];
-static f32 gScreenLayoutBox[5];
-static f32 sFullScreenLayoutBox[5];
+static f32 sLayoutBoxes[2][5];
+#define gScreenLayoutBox sLayoutBoxes[0]
+#define sFullScreenLayoutBox sLayoutBoxes[1]
 static f32 regionAnchorRecords[20];
 static f32 gLayoutRegionTops[4][6];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
@@ -1823,38 +1824,16 @@ extern f32 lbl_80560330, lbl_80560334, lbl_80560338, lbl_8056033C;
 extern f32 lbl_80560340, lbl_80560344;
 void fn_80011A5C(s32 numPlayers)
 {
-    typedef struct LayoutBox {
-        f32 top;
-        f32 left;
-        f32 right;
-        f32 bottom;
-        f32 unk10;
-    } LayoutBox;
-    typedef struct RegionBox {
-        f32 top;
-        f32 left;
-        f32 right;
-        f32 bottom;
-        f32 centerX;
-        f32 centerY;
-    } RegionBox;
-
-    LayoutBox sp[4];
+    f32 sp[4][5];
     s32 insetLeft;
     s32 insetRight;
     s32 insetTop;
     s32 insetBottom;
     f32 fLeft, fRight, fTop, fBottom;
-    u8 *base;
-    LayoutBox *boxA;
-    LayoutBox *boxB;
-    LayoutBox *boxes;
-    RegionBox *regions;
     s32 i;
     s32 count;
     s32 divY, divX;
 
-    base = (u8 *)gQueuedQuadEntries;
     lbl_8055D4A0 = numPlayers;
     computeLayoutRegionInsets(&insetTop, &insetBottom, &insetLeft, &insetRight);
     fLeft = (f32)insetLeft;
@@ -1862,82 +1841,78 @@ void fn_80011A5C(s32 numPlayers)
     fTop = (f32)insetTop;
     fBottom = (f32)insetBottom;
     if (numPlayers == 1) {
-        sp[0].top = fTop;
-        sp[0].bottom = fBottom;
-        sp[0].left = fLeft;
-        sp[0].right = fRight;
-        sp[0].unk10 = 320.0f;
+        sp[0][0] = fTop;
+        sp[0][3] = fBottom;
+        sp[0][1] = fLeft;
+        sp[0][2] = fRight;
+        sp[0][4] = 320.0f;
     } else if (numPlayers == 2) {
-        sp[0].top = fTop;
-        sp[0].bottom = 0.0f;
-        sp[0].left = fLeft;
-        sp[0].right = fRight;
-        sp[1].top = 0.0f;
-        sp[1].bottom = fBottom;
-        sp[1].left = fLeft;
-        sp[1].right = fRight;
-        sp[0].unk10 = 320.0f;
-        sp[1].unk10 = 320.0f;
+        sp[0][0] = fTop;
+        sp[0][3] = 0.0f;
+        sp[0][1] = fLeft;
+        sp[0][2] = fRight;
+        sp[1][0] = 0.0f;
+        sp[1][3] = fBottom;
+        sp[1][1] = fLeft;
+        sp[1][2] = fRight;
+        sp[0][4] = 320.0f;
+        sp[1][4] = 320.0f;
     } else {
-        sp[0].top = fTop;
-        sp[0].bottom = 0.0f;
-        sp[0].left = fLeft;
-        sp[0].right = 5.0f;
-        sp[1].top = fTop;
-        sp[1].bottom = 0.0f;
-        sp[1].left = 5.0f;
-        sp[1].right = fRight;
-        sp[2].top = 0.0f;
-        sp[2].bottom = fBottom;
-        sp[2].left = fLeft;
-        sp[2].right = 5.0f;
-        sp[3].top = 0.0f;
-        sp[3].bottom = fBottom;
-        sp[3].left = 5.0f;
-        sp[3].right = fRight;
-        sp[0].unk10 = (5.0f - fLeft) / 2.0f;
-        sp[1].unk10 = (fRight - 5.0f) / 2.0f;
-        sp[2].unk10 = (5.0f - fLeft) / 2.0f;
-        sp[3].unk10 = (fRight - 5.0f) / 2.0f;
+        sp[0][0] = fTop;
+        sp[0][3] = 0.0f;
+        sp[0][1] = fLeft;
+        sp[0][2] = 5.0f;
+        sp[1][0] = fTop;
+        sp[1][3] = 0.0f;
+        sp[1][1] = 5.0f;
+        sp[1][2] = fRight;
+        sp[2][0] = 0.0f;
+        sp[2][3] = fBottom;
+        sp[2][1] = fLeft;
+        sp[2][2] = 5.0f;
+        sp[3][0] = 0.0f;
+        sp[3][3] = fBottom;
+        sp[3][1] = 5.0f;
+        sp[3][2] = fRight;
+        sp[0][4] = (5.0f - fLeft) / 2.0f;
+        sp[1][4] = (fRight - 5.0f) / 2.0f;
+        sp[2][4] = (5.0f - fLeft) / 2.0f;
+        sp[3][4] = (fRight - 5.0f) / 2.0f;
     }
 
-    boxB = (LayoutBox *)(base + 0x1814);
-    boxB->top = 240.0f - fTop;
-    boxB->bottom = -240.0f + fBottom;
-    boxB->left = -320.0f + fLeft;
-    boxB->right = 320.0f - fRight;
+    sFullScreenLayoutBox[0] = 240.0f - fTop;
+    sFullScreenLayoutBox[3] = -240.0f + fBottom;
+    sFullScreenLayoutBox[1] = -320.0f + fLeft;
+    sFullScreenLayoutBox[2] = 320.0f - fRight;
 
-    boxA = (LayoutBox *)(base + 0x1800);
     if (numPlayers < 3) {
-        boxA->top = boxB->top;
-        boxA->left = boxB->left;
-        boxA->right = boxB->right;
-        boxA->bottom = boxB->bottom;
-        boxA->unk10 = boxB->unk10;
+        gScreenLayoutBox[0] = sFullScreenLayoutBox[0];
+        gScreenLayoutBox[1] = sFullScreenLayoutBox[1];
+        gScreenLayoutBox[2] = sFullScreenLayoutBox[2];
+        gScreenLayoutBox[3] = sFullScreenLayoutBox[3];
+        gScreenLayoutBox[4] = sFullScreenLayoutBox[4];
     } else {
-        boxA->top = 120.0f - fTop;
-        boxA->bottom = -120.0f + fBottom;
-        boxA->left = -160.0f + fLeft;
-        boxA->right = 160.0f - fRight;
+        gScreenLayoutBox[0] = 120.0f - fTop;
+        gScreenLayoutBox[3] = -120.0f + fBottom;
+        gScreenLayoutBox[1] = -160.0f + fLeft;
+        gScreenLayoutBox[2] = 160.0f - fRight;
     }
 
     count = lbl_8055D4A0;
     divY = ((count > 1) + 1) * 2;
     divX = ((count > 2) + 1) * 2;
-    boxes = (LayoutBox *)(base + 0x1828);
-    regions = (RegionBox *)(base + 0x1878);
     for (i = 0; i < count; i++) {
-        boxes[i].top = sp[i].top;
-        boxes[i].left = sp[i].left;
-        boxes[i].right = sp[i].right;
-        boxes[i].bottom = sp[i].bottom;
-        boxes[i].unk10 = sp[i].unk10;
-        regions[i].top = (480.0f / (f32)divY) - sp[i].top;
-        regions[i].bottom = (-480.0f / (f32)divY) + sp[i].bottom;
-        regions[i].left = (-640.0f / (f32)divX) + sp[i].left;
-        regions[i].right = (640.0f / (f32)divX) - sp[i].right;
-        regions[i].centerX = (regions[i].left + regions[i].right) / 2.0f;
-        regions[i].centerY = (regions[i].top + regions[i].bottom) / 2.0f;
+        regionAnchorRecords[i * 5 + 0] = sp[i][0];
+        regionAnchorRecords[i * 5 + 1] = sp[i][1];
+        regionAnchorRecords[i * 5 + 2] = sp[i][2];
+        regionAnchorRecords[i * 5 + 3] = sp[i][3];
+        regionAnchorRecords[i * 5 + 4] = sp[i][4];
+        gLayoutRegionTops[i][0] = (480.0f / (f32)divY) - sp[i][0];
+        gLayoutRegionTops[i][3] = (-480.0f / (f32)divY) + sp[i][3];
+        gLayoutRegionTops[i][1] = (-640.0f / (f32)divX) + sp[i][1];
+        gLayoutRegionTops[i][2] = (640.0f / (f32)divX) - sp[i][2];
+        gLayoutRegionTops[i][4] = (gLayoutRegionTops[i][1] + gLayoutRegionTops[i][2]) / 2.0f;
+        gLayoutRegionTops[i][5] = (gLayoutRegionTops[i][0] + gLayoutRegionTops[i][3]) / 2.0f;
     }
     lbl_8055D4A4 = 1;
 }
