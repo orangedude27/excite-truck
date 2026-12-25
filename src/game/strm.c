@@ -12,7 +12,7 @@
 extern int closeFileHandle(int *);
 extern int findStreamEntryBySector(int);
 extern int FileLookup(void *);
-extern void fileStreamSeek(int);
+extern void fileStreamSeek(int fileHandle, int offset);
 extern void File_read(int, void *, int);
 extern unsigned char sStreamEntries[];
 extern int sStreamEntryCount;
