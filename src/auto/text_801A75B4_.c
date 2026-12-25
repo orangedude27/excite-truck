@@ -29,6 +29,10 @@ typedef struct Rec2_801A7A5C {
     unsigned char pad[3];
 } Rec2_801A7A5C;
 typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
+static Rec_801A7A5C sCurrControllerRows[4];
+static Rec_801A7A5C sPrevControllerRows[4];
+static Tail_801A7A5C sCurrPointerCopy;
+static Tail_801A7A5C sPrevPointerCopy;
 extern unsigned char sPointerState[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
 extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
@@ -350,8 +354,8 @@ static inline void copy_recs_801A7A5C(Rec_801A7A5C *src, Rec_801A7A5C *dst, char
 }
 void fn_801A7A5C(void)
 {
+  Tail_801A7A5C *tail = (Tail_801A7A5C *) ((char *) gControllerConfig + 0x320);
   char *base = (char *) gControllerConfig;
-  Tail_801A7A5C *tail = (Tail_801A7A5C *) (base + 0x320);
   float zero = 0.0f;
   Rec_801A7A5C *src;
   Rec_801A7A5C *dst;
@@ -1315,12 +1319,15 @@ int getMaxControlBindingIndex(void) {
 }
 
 void fn_801A9050(void *arg0, int arg1) {
-    volatile int zeros[8];
-    const char **table = (const char **)gControlBindingTable;
-    const char *name = *(const char **)((char *)table + arg1 * 8);
-    zeros[0] = 0; zeros[1] = 0; zeros[2] = 0; zeros[3] = 0;
-    zeros[4] = 0; zeros[5] = 0; zeros[6] = 0; zeros[7] = 0;
-    ((void (*)(void *, const char *, int *))findInputBindingByName)(arg0, name, (int *)zeros);
+    struct Zeros {
+        int a, b, c, d, e, f, g, h;
+    };
+    volatile struct Zeros z;
+    int zero;
+    zero = 0;
+    z.a = zero; z.b = zero; z.c = zero; z.d = zero;
+    z.e = zero; z.f = zero; z.g = zero; z.h = zero;
+    findInputBindingByName(arg0, gControlBindingTable[arg1 * 2]);
 }
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */
 /* Copies the display name of the input binding matching keySpec into outName, truncating to maxLen and always NUL-terminating. */ void getInputBindingName(char *outName, int maxLen, const char *keySpec) {
