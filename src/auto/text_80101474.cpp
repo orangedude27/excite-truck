@@ -595,7 +595,6 @@ extern "C" unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(void
     return ch;
 }
 
-extern "C" const char lbl_80328030[];
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(void *arg0) {
