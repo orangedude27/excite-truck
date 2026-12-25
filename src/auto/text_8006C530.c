@@ -503,7 +503,7 @@ extern u8 HID_HostAddDev(u8 *, u16, u8 *);
 extern s32 HID_HostSetSecurityLevel(void *, u8);
 extern char btaHhSdpCmplStatusStr[];
 extern char btaHhSdpCmplHostOpenDevFailedStr[];
-extern u8 lbl_80559058;
+extern u8 sHidSecurityLevel;
 extern char portStartCnfResultStr[];
 extern char portStartCnfFailedResultStr[];
 extern void RFCOMM_ParNegReq(void *, s32, s32);
@@ -6814,7 +6814,7 @@ void bta_hh_api_enable(void *enableRequest) {
 
     hidh_init();
     memset(btaHhCb, 0, sizeof(tBTA_HH_CB_MATCH));
-    HID_HostSetSecurityLevel(&lbl_80559058, *((u8 *)enableRequest + 8));
+    HID_HostSetSecurityLevel(&sHidSecurityLevel, *((u8 *)enableRequest + 8));
     if (HID_HostRegister(bta_hh_cback) == 0) {
         ((tBTA_HH_CB_MATCH *)btaHhCb)->p_cback =
             *(void **)((u8 *)enableRequest + 0x30);
@@ -6973,7 +6973,7 @@ void bta_hh_sdp_cmpl(void *arg0, u8 *status) {
     hciStatus = status[0];
     if (hciStatus == 0) {
         if (*((u8 *)arg0 + 0x19) == 0) {
-            HID_HostSetSecurityLevel(&lbl_80559058, *((u8 *)arg0 + 0x14));
+            HID_HostSetSecurityLevel(&sHidSecurityLevel, *((u8 *)arg0 + 0x14));
             hciStatus = HID_HostOpenDev(*((u8 *)arg0 + 0x16));
             if (hciStatus != 0) {
                 if (sBtaTraceLevel >= 5)

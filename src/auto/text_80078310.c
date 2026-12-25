@@ -403,7 +403,7 @@ extern u8 HID_HostAddDev(u8 *, u16, u8 *);
 extern s32 HID_HostSetSecurityLevel(void *, u8);
 extern char btaHhSdpCmplStatusStr[];
 extern char btaHhSdpCmplHostOpenDevFailedStr[];
-extern u8 lbl_80559058;
+extern u8 sHidSecurityLevel;
 extern char portStartCnfResultStr[];
 extern char portStartCnfFailedResultStr[];
 extern void RFCOMM_ParNegReq(void *, s32, s32);
