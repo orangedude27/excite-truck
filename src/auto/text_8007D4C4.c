@@ -1830,7 +1830,7 @@ extern void bta_dm_pm_set_mode(u8 *, u8);
 typedef struct { u8 f0, f1, f2; } PmCfgEntry;
 #pragma scheduling 750
 extern tBTM_PM_PWR_MD *lbl_80559020;
-extern u8 lbl_803151B4[];
+extern u8 btaDmActNoMorePmTimersLogStr[];
 extern void bta_dm_pm_timer_cback(void *);
 
 extern u8 HID_HostRegister(void *);

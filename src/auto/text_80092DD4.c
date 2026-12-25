@@ -6519,7 +6519,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
     bta_dm_pm_set_mode(peer_addr, 0);
 }
 extern tBTM_PM_PWR_MD *lbl_80559020;
-extern u8 lbl_803151B4[];
+extern u8 btaDmActNoMorePmTimersLogStr[];
 extern void bta_dm_pm_timer_cback(void *);
 void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
     u8 *cfg;
@@ -6610,7 +6610,7 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
         }
         if (i == 3) {
             if (sBtaTraceLevel >= 2)
-                bteLogMsg0(0x501, lbl_803151B4);
+                bteLogMsg0(0x501, btaDmActNoMorePmTimersLogStr);
             return;
         }
     }
