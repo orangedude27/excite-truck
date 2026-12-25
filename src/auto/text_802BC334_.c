@@ -142,81 +142,74 @@ void queryGroundFromPointNoContext(void *, s32, s32);
 #pragma scheduling invalid_target
 void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const float *arg4)
 {
-    float c;
+    float sp14[3];
+    float sp8[3];
+    volatile int pad;
     float scale;
-  float sp14[3];
-  float sp8[3];
-  float one;
-  float f1;
-  float f2;
-  float f3;
-  volatile int pad;
-  float zero;
-  float f5;
-  f3 = arg3[1];
-  f2 = arg3[2];
-  one = lbl_80564D18;
-  f5 = arg3[0];
-  arg0[9] = f5;
-  zero = (unsigned long long) 0.0f;
-  arg0[10] = zero;
-  arg0[11] = f3;
-  arg0[6] = f2;
-  arg0[7] = 0.0f;
-  f1 = arg3[3];
-  arg0[8] = f1;
-  arg0[3] = 0.0f;
-  arg0[4] = one;
-  arg0[5] = 0.0f;
-  PSVECCrossProduct((Vec *) (arg0 + 3), (Vec *) (arg0 + 6), (Vec *) arg0);
-  sp14[0] = 0.0f;
-  sp14[1] = lbl_80564D18;
-  sp14[2] = 0.0f;
-  queryGroundFromPointNoContext(9 + arg0, (s32) sp14, 0);
-  arg2[0] = sp14[0];
-  arg2[1] = sp14[1];
-  arg2[2] = sp14[2];
-  arg0[10] -= scaledXZLength((void *) sp14, arg4[21]);
-  if (((u32) sp8) == ((u32) (((char *) arg4) + 0x34)))
-  {
-    float x0 = arg0[0];
-    float x2 = arg0[2];
-    float x3 = arg0[3];
-    float x4 = arg0[4];
-    float x5 = arg0[5];
-    float x1 = arg0[1];
-    float x6 = arg0[6];
-    float x7 = arg0[7];
-    float b = arg4[14];
-    float a = arg4[13];
-    float x8 = arg0[8];
-    c = arg4[15];
-    sp8[0] = ((x3 * b) + (a * x0)) + (c * x6);
-    sp8[1] = ((b * x4) + (x1 * a)) + (c * x7);
-    sp8[2] = ((x2 * a) + (x5 * b)) + (c * x8);
-  }
-  else
-  {
-    {
-      float tb = arg0[3] * arg4[14];
-      float tc = arg0[6] * arg4[15];
-      float ta = arg0[0] * arg4[13];
-      sp8[0] = tc + (ta + tb);
+    float basis6, basis7, basis8;
+
+    arg0[9] = arg3[0];
+    arg0[10] = 0.0f;
+    arg0[11] = arg3[1];
+    arg0[6] = arg3[2];
+    arg0[7] = 0.0f;
+    arg0[8] = arg3[3];
+    arg0[3] = 0.0f;
+    arg0[4] = 1.0f;
+    arg0[5] = 0.0f;
+    PSVECCrossProduct((Vec *)(arg0 + 3), (Vec *)(arg0 + 6), (Vec *)arg0);
+    sp14[0] = 0.0f;
+    sp14[1] = 1.0f;
+    sp14[2] = 0.0f;
+    queryGroundFromPointNoContext(arg0 + 9, (s32)sp14, 0);
+    arg2[0] = sp14[0];
+    arg2[1] = sp14[1];
+    arg2[2] = sp14[2];
+    arg0[10] -= scaledXZLength((void *)sp14, arg4[21]);
+    if (sp8 == (const float *)((const char *)arg4 + 0x34)) {
+        float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
+        m3 = arg0[3];
+        y = arg4[14];
+        m4 = arg0[4];
+        m5 = arg0[5];
+        m0 = arg0[0];
+        x = arg4[13];
+        m1 = arg0[1];
+        m2 = arg0[2];
+        m6 = arg0[6];
+        z = arg4[15];
+        m7 = arg0[7];
+        m8 = arg0[8];
+        sp8[0] = (z * m6) + ((x * m0) + (y * m3));
+        sp8[1] = (z * m7) + ((x * m1) + (y * m4));
+        sp8[2] = (z * m8) + ((x * m2) + (y * m5));
+    } else {
+        basis6 = arg0[6];
+        {
+            float m6, m0, m3;
+            m3 = arg0[3];
+            m0 = arg0[0];
+            m6 = basis6;
+            sp8[0] = (arg4[15] * m6) + ((arg4[13] * m0) + (arg4[14] * m3));
+        }
+        basis7 = arg0[7];
+        {
+            float m7, m1, m4;
+            m4 = arg0[4];
+            m1 = arg0[1];
+            m7 = basis7;
+            sp8[1] = (arg4[15] * m7) + ((arg4[13] * m1) + (arg4[14] * m4));
+            if (1) {}
+        }
+        basis8 = arg0[8];
+        {
+            float m8, m2, m5;
+            m5 = arg0[5];
+            m2 = arg0[2];
+            m8 = basis8;
+            sp8[2] = (arg4[15] * m8) + ((arg4[13] * m2) + (arg4[14] * m5));
+        }
     }
-    {
-      float tb = arg0[4] * arg4[14];
-      float tc = arg0[7] * arg4[15];
-      float ta = arg0[1] * arg4[13];
-      sp8[1] = tc + (ta + tb);
-    }
-    {
-      float tb = arg0[5] * arg4[14];
-      float ta = arg0[2] * arg4[13];
-      float tc = arg0[8] * arg4[15];
-      sp8[2] = tc + (ta + tb);
-    }
-  }
-  {
     scale = arg3[4];
     sp8[0] *= scale;
     sp8[1] *= scale;
@@ -224,58 +217,57 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
     arg1[9] = arg0[9] + sp8[0];
     arg1[10] = arg0[10] + sp8[1];
     arg1[11] = arg0[11] + sp8[2];
-  }
-  if (((((u32) (arg1 + 6)) == ((u32) (((char *) arg4) + 0x40))) != 0) != 0)
-  {
-    float x0 = arg0[0];
-    float x2 = arg0[2];
-    float x3 = arg0[3];
-    float x4 = arg0[4];
-    float x5 = arg0[5];
-    float x1 = arg0[1];
-    float x6 = arg0[6];
-    float x7 = arg0[7];
-    float x8 = arg0[8];
-    float a = arg4[16];
-    float b = arg4[17];
-    c = arg4[18];
-    arg1[6] = ((x3 * b) + (a * x0)) + (c * x6);
-    arg1[7] = ((b * x4) + (a * x1)) + (x7 * c);
-    arg1[8] = ((a * x2) + (b * x5)) + (c * x8);
-  }
-  else
-  {
-    {
-      float t1 = arg0[3] * arg4[17];
-      float t2 = arg0[6] * arg4[18];
-      float t0 = arg0[0] * arg4[16];
-      arg1[6] = t2 + (t0 + t1);
+    if ((arg1 + 6) == (const float *)((const char *)arg4 + 0x40)) {
+        float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
+        m3 = arg0[3];
+        y = arg4[17];
+        m4 = arg0[4];
+        m5 = arg0[5];
+        m0 = arg0[0];
+        x = arg4[16];
+        m1 = arg0[1];
+        m2 = arg0[2];
+        m6 = arg0[6];
+        z = arg4[18];
+        m7 = arg0[7];
+        m8 = arg0[8];
+        arg1[6] = (z * m6) + ((x * m0) + (y * m3));
+        arg1[7] = (z * m7) + ((x * m1) + (y * m4));
+        arg1[8] = (z * m8) + ((x * m2) + (y * m5));
+    } else {
+        basis6 = arg0[6];
+        {
+            float m6, m0, m3;
+            m3 = arg0[3];
+            m0 = arg0[0];
+            m6 = basis6;
+            arg1[6] = (arg4[18] * m6) + ((arg4[16] * m0) + (arg4[17] * m3));
+        }
+        basis7 = arg0[7];
+        {
+            float m7, m1, m4;
+            m4 = arg0[4];
+            m1 = arg0[1];
+            m7 = basis7;
+            arg1[7] = (arg4[18] * m7) + ((arg4[16] * m1) + (arg4[17] * m4));
+            if (1) {}
+        }
+        basis8 = arg0[8];
+        {
+            float m8, m2, m5;
+            m5 = arg0[5];
+            m2 = arg0[2];
+            m8 = basis8;
+            arg1[8] = (arg4[18] * m8) + ((arg4[16] * m2) + (arg4[17] * m5));
+        }
     }
-    {
-      float t1 = arg0[4] * arg4[17];
-      float t0 = arg0[1] * arg4[16];
-      float t2 = arg0[7] * arg4[18];
-      arg1[7] = t2 + (t0 + t1);
-    }
-    {
-      float t1 = arg0[5] * arg4[17];
-      float t0 = arg0[2] * arg4[16];
-      float t2 = arg0[8] * arg4[18];
-      arg1[8] = t2 + (t0 + t1);
-    }
-  }
-  {
-    float z = 0.0f;
-    float o = lbl_80564D18;
+    arg1[0] = 1.0f;
     arg1[1] = 0.0f;
-    arg1[0] = o;
     arg1[2] = 0.0f;
-  }
-  PSVECCrossProduct((Vec *) (arg1 + 6), (Vec *) arg1, (Vec *) (arg1 + 3));
-  PSVECCrossProduct((Vec *) (arg1 + 3), (Vec *) (arg1 + 6), (Vec *) arg1);
-  PSVECNormalize((Vec *) (arg1 + 3), (Vec *) (arg1 + 3));
-  PSVECNormalize((Vec *) arg1, (Vec *) arg1);
-  {
+    PSVECCrossProduct((Vec *)(arg1 + 6), (Vec *)arg1, (Vec *)(arg1 + 3));
+    PSVECCrossProduct((Vec *)(arg1 + 3), (Vec *)(arg1 + 6), (Vec *)arg1);
+    PSVECNormalize((Vec *)(arg1 + 3), (Vec *)(arg1 + 3));
+    PSVECNormalize((Vec *)arg1, (Vec *)arg1);
     scale = arg3[4];
     arg0[0] *= scale;
     arg0[1] *= scale;
@@ -286,7 +278,6 @@ void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const
     arg0[6] *= scale;
     arg0[7] *= scale;
     arg0[8] *= scale;
-  }
 }
 #define TUBE_TAG 0x54554245          /* fourcc stored at +0x18 of TUBE collision shapes (see text_8015EBF8_.c) */
 #pragma cplusplus on
@@ -391,11 +382,11 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
       int w5;
       curveData.f6 = f3;
       f2 = f2 + lbl_80564D24;
-      w4 = arg2->curve.w4;
+      w5 = arg2->curve.w5;
       w1 = arg2->curve.w1;
       w2 = arg2->curve.w2;
       w3 = arg2->curve.w3;
-      w5 = arg2->curve.w5;
+      w4 = arg2->curve.w4;
       scale = *((volatile float *) (((char *) arg1) + 0x10));
       w0 = arg2->curve.w0;
       curveData.w0 = w0;
@@ -767,7 +758,7 @@ void *operatorNew(int, int);
 int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
 #pragma push
-#pragma use_lmw_stmw off
+#pragma cplusplus on
 void *fn_802BD414(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
@@ -782,6 +773,7 @@ void *fn_802BD414(int arg0, volatile int *arg1)
   }
   return (void *) result;
 }
+#pragma pop
 void *fn_802BD478(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
@@ -795,6 +787,7 @@ void *fn_802BD478(int arg0, volatile int *arg1)
   }
   return (void *) result;
 }
+#pragma pop
 /* Byte-swap the loaded treelist.trl TLST block in place and add loadBase to every stored offset to turn them into pointers. */ void swapTreeListBlock(void *block, int loadBase) {
     extern void fn_802BD69C(void *, int);
     extern void fn_802BD5B0(void *, int);
@@ -842,7 +835,8 @@ extern "C" void fn_802BD5B0(void *arg0, int arg1) {
     extern int addInts(int, int);
     extern float lbl_80564D30;
     unsigned char *p = (unsigned char *)arg0;
-    register unsigned char *entry;
+    unsigned char tmp;
+    unsigned char *entry;
     int offset;
     unsigned int i;
     float zero;
