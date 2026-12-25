@@ -1241,30 +1241,31 @@ public:
 #pragma processor 750
 extern "C" void fn_8013E054(void *outPtr, void *objPtr, f32 angle) {
     u8 *out = (u8 *)outPtr;
-    TVec2 center = ((TVec2 (*)(void *, const char *))(*(void ***)objPtr)[0x3C / 4])(objPtr, lbl_80559D58);
-    TVec2 tanv = ((TVec2 (*)(void *, const char *))(*(void ***)objPtr)[0x3C / 4])(objPtr, sTanStr);
-    f32 a = center.x;
-    register f32 c = tanv.x;
-    f32 d = tanv.y;
-    f32 negAngle = -angle;
-    f32 nc = -c;
-    f32 b = center.y;
-    f32 temp;
-    f32 temp2;
-    do {
-  f32 temp3; temp3 = nc * negAngle; temp = temp3; } while (0);
-    *(f32 *)(out + 4) = kZeroScalar;
+    TObjFn8013E054 *obj = (TObjFn8013E054 *)objPtr;
+    TVec2 center = obj->v3C(lbl_80559D58);
+    TVec2 tanv = obj->v3C(sTanStr);
+    f32 tmp = tanv.x;
+    tanv.x = tanv.y;
+    tanv.y = -tmp;
+
+    TVec2 p;
+    p.x = center.x + tanv.x * angle;
+    p.y = center.y + tanv.y * angle;
+    *(f32 *)(out + 0x0C) = p.x;
     *(f32 *)(out + 0x10) = kZeroScalar;
-    *(f32 *)(out + 0xC) = a + d * angle;
-    *(f32 *)(out + 0x8) = b + temp;
-    temp2 = negAngle * d;
-    *(f32 *)(out + 0x0) = a + temp2;
-    *(f32 *)(out + 0x14) = b + nc * angle;
+    *(f32 *)(out + 0x14) = p.y;
+
+    p.x = center.x + tanv.x * -angle;
+    p.y = center.y + tanv.y * -angle;
+    *(f32 *)(out + 0x00) = p.x;
+    *(f32 *)(out + 0x04) = kZeroScalar;
+    *(f32 *)(out + 0x08) = p.y;
+
     invalidateIndex((s16 *)(out + 0x1C));
-    register u8 flag = ((u8 (*)(void *, const char *))(*(void ***)objPtr)[0xC / 4])(objPtr, lbl_80559D60);
+    u8 flag = obj->vC(lbl_80559D60);
     *(u8 *)(out + 0x1E) = flag;
     if (flag) {
-        *(f32 *)(out + 0x20) = ((f32 (*)(void *, const char *))(*(void ***)objPtr)[0x24 / 4])(objPtr, lbl_80559D60);
+        *(f32 *)(out + 0x20) = obj->v24(lbl_80559D60);
     }
 }
 #pragma pop
@@ -1650,13 +1651,11 @@ extern "C" void fn_8013EB30(void *arg0) {
         s32 total = *(s32 *)(lbl_8042FB3C + 4);
         if (total - idx < 3) {
             Vec3 a;
-            while (item[0x1E] != 0) {
-                PathNode *nodes = PathGroupAt(self)->nodes;
-                PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
-                if ((PathNode *)item == last) {
-                    item = (u8 *)nodes;
-                } else {
-                    item += 0x24;
+            if (item[0x1E] != 0) {
+                PathNode *nodes = PathGroupAt(((u8 *)arg0))->nodes;
+                while (item[0x1E] != 0) {
+                    PathNode *last = &PathGroupAt(self)->nodes[PathGroupAt(self)->count] - 1;
+                    item = (PathNode *)item == last ? (u8 *)nodes : item + 0x24;
                 }
             }
             {
@@ -1777,10 +1776,8 @@ extern "C" void fn_8013ED74(void *arg0) {
     if (list.count > 0) {
         f32 v = readFrameTime();
         if (!((f32)__fabs((f64)v) <= *(f32 *)&s_floatEpsilon)) {
-            u32 off;
-            k = 0;
-            off = 0;
-            while (k < list.count) {
+            s32 off;
+            for (k = 0, off = 0; k < list.count; off += 8, k++) {
                 it = *(u8 **)((u8 *)list.data + off);
                 if (it[0x1E] == 0) {
                     w = 0;
@@ -1790,8 +1787,6 @@ extern "C" void fn_8013ED74(void *arg0) {
                         it += 0xC;
                     } while (w < 2);
                 }
-                off += 8;
-                k++;
             }
         }
         ((void (*)(void *, void *))fn_80140D1C)(arg0, &list);
@@ -1916,7 +1911,7 @@ struct RenderData {
     /* 0x24 */ f32 p24;
 };
 #pragma scheduling on
-extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
+extern "C" void fn_8013F0A0(const void *arg0, const void *arg1, const void *arg2) {
     struct VString { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *); };
     struct VStringFloat { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *, f32); };
     struct RenderData { u32 f0; u32 pos[2]; u32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; };
@@ -1964,15 +1959,18 @@ extern "C" void fn_8013F0A0(void *arg0, void *arg1, void *arg2) {
         f29 = *(f32 *)((u8 *)firstResult + 8);
         drawCount = (s32)(360.0f * progress);
         if (drawCount > 0) {
-            ((void (*)(f32, f32, f32, f32, f32, f32, unsigned long, s32, f32, f32, f32, f32, s32))drawScreenSpaceLines)(
-                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.01745329238474369f,
-                (unsigned long)0xFF00FF00, drawCount, 0.0f, 0.0f, 1.0f, 1.0f, *(s32 *)((u8 *)arg0 + 0xB0));
-            ((void (*)(f32, f32, f32, f32, f32, f32, unsigned long, s32, f32, f32, f32, f32, s32))drawScreenSpaceLines)(
-                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.06981316953897476f,
-                (unsigned long)0xFF000000, 1, 0.0f, 0.0f, 1.0f, 1.0f, *(s32 *)((u8 *)arg0 + 0xB0));
-            ((void (*)(f32, f32, f32, f32, f32, f32, unsigned long, s32, f32, f32, f32, f32, s32))drawScreenSpaceLines)(
-                f27, f29, f28, 0.0f, 1.5707963705062866f + 0.01745329238474369f * (f32)drawCount, 0.06981316953897476f,
-                (unsigned long)0xFF000000, 1, 0.0f, 0.0f, 1.0f, 1.0f, *(s32 *)((u8 *)arg0 + 0xB0));
+            ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
+                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.01745329238474369f, 0.0f, 0.0f, 1.0f, 1.0f,
+                (unsigned long)0xFF00FF00, drawCount, *(s32 *)((u8 *)arg0 + 0xB0));
+            ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
+                f27, f29, f28, 0.0f, 1.5707963705062866f, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
+                (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0));
+            {
+                f32 step = 0.01745329238474369f * (f32)drawCount;
+                ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, unsigned long, s32, s32))drawScreenSpaceLines)(
+                    f27, f29, f28, 0.0f, 1.5707963705062866f + step, 0.06981316953897476f, 0.0f, 0.0f, 1.0f, 1.0f,
+                    (unsigned long)0xFF000000, 1, *(s32 *)((u8 *)arg0 + 0xB0));
+            }
         }
         ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3A0);
         result = ((VString *)*(void **)((u8 *)arg0 + 0x54))->v10(labels + 0x3B0);
@@ -2674,9 +2672,9 @@ extern "C" void fn_80140D1C(void *arg0, void *arg1, void *arg2)
     st.idx = 0;
   }
   RingBuf8013D2C4 *rb = (RingBuf8013D2C4 *)(((u8 *)arg0) + 0xC0);
-  for (i = 0; rb->peek(i) != 0; i++)
+  for (count = 0; rb->peek(count) != 0; count++)
   {
-    fn_80140B98(arg0, *(void **)(rb->peek(i) + 8), 4);
+    fn_80140B98(arg0, *(void **)(rb->peek(count) + 8), 4);
   }
 }
 #pragma pop
@@ -3659,7 +3657,6 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
 #pragma processor 750
 extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
 {
-#pragma scheduling 603
   u8 *table;
   f32 scale;
   u8 *items;
@@ -3671,7 +3668,8 @@ extern "C" s32 fn_801427DC(void *arg0, s32 arg1)
   table = *((u8 **) (((u8 *) arg0) + 0x64));
   scale = *((f32 *) (lbl_8042FB3C + 0x1C));
   items = *((u8 **) (table + 4));
-  do { item = items + (arg1 * 0x14); } while (0);
+  __repair_rows: { item = items + (arg1 * 0x14); }
+if (0) goto __repair_rows;
   do { do { do { first = (f32) (*((s32 *) (item + 0x10))); } while (0); } while (0); } while (0);
   value = ((0, first * scale)) * (second = (f32) (*((s32 *) (item + 0xC))));
   if (value < kZeroScalar)
@@ -3900,12 +3898,10 @@ extern "C" u8 *fn_80142C9C(u8 *arg0, s32 arg1) {
     u8 *array = *(u8 **)(base + 4);
     u8 *end = array + offset * 0x24;
     u8 *out = array;
-    if (result != end - 0x24) {
-        out = result + 0x24;
+    if (result == end - 0x24) {
     } else {
-        goto done;
+        out = result + 0x24;
     }
-done:
     return out;
 }
 
