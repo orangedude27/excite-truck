@@ -406,12 +406,11 @@ extern void *ArtSetGet(void *);
 s32 getUnlockedChallengeLevelCount(void) {
     return sTutorialLevelValue - gTutorialChallengeCount;
 }
+#pragma pop
 
+#pragma push
 #pragma cplusplus on
-#pragma processor 750
-#pragma ppc_psq_save off
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 extern "C" char lbl_8032F790[];
 extern "C" void addBonusListener(void *);
 extern "C" s32 getBonusCategoryIndex(s32);
@@ -699,9 +698,8 @@ extern "C" void fn_80161438(s32 arg0, s32 arg1, s32 arg_sp0) {
         }
         temp_r3_3 = ((Service *)sUiManager)->find((const char *)text + 0xF0);
         f32 value4 = *(f32 *)((u8 *)temp_r3_3 + 4);
-        f32 value8 = *(f32 *)((u8 *)temp_r3_3 + 8);
-        (void)0;
         s32 valueC = *(s32 *)((u8 *)temp_r3_3 + 0xC);
+        f32 value8 = *(volatile f32 *)((u8 *)temp_r3_3 + 8);
         gameToScreenPosition(&spC, &sp8, valueC, value4, value8);
         f32 firstValue = *(f32 *)((u8 *)temp_r3 + 0x10);
         f32 settingValue = *(f32 *)((u8 *)temp_r3_3 + 0x10);
@@ -1675,33 +1673,23 @@ extern "C" void fn_801625E0(const void *arg0) {
     *(u8 *)((char *)arg0 + 0x90) = 0;
     *(u8 *)((char *)arg0 + 0x91) = 0;
     *(u8 *)((char *)arg0 + 0x9C) = 1;
-    {
-        s32 offset2;
-        s32 i2;
-        i2 = 0;
-        offset2 = 0;
-        while (i2 < *(s32 *)((char *)arg0 + 0xE4)) {
-            char *obj = (char *)*(void **)((char *)arg0 + 0xE0) + offset2;
-            char *child;
-            u32 j;
-            snapPointToGround(obj);
-            *(float *)(obj + 4) += *(float *)(obj + 0x38);
-            if (*(s32 *)(obj + 0x34) != 0) {
-                child = obj + 0xC;
-                j = 0;
-                do {
-                    snapPointToGround(child);
-                    child += 0xC;
-                    j++;
-                } while (j < 2);
+    for (s32 i2 = 0; i2 < *(s32 *)((char *)arg0 + 0xE4); i2++) {
+        char *obj = (char *)*(void **)((char *)arg0 + 0xE0) + i2 * 0x48;
+        char *child;
+        u32 j;
+        snapPointToGround(obj);
+        *(float *)(obj + 4) += *(float *)(obj + 0x38);
+        if (*(s32 *)(obj + 0x34) != 0) {
+            child = obj + 0xC;
+            for (u32 j = 0; j < 2; j++) {
+                snapPointToGround(child);
+                child += 0xC;
             }
-            *(u8 *)(obj + 0x3C) = 1;
-            if (*(s32 *)(obj + 0x34) != 0) {
-                ((void (*)(void *, void *))zoneLiteOrientationUpdateThunk)(obj + 0x24, obj + 0x2C);
-                setZoneLiteForceSlot(1);
-            }
-            offset2 += 0x48;
-            i2++;
+        }
+        *(u8 *)(obj + 0x3C) = 1;
+        if (*(s32 *)(obj + 0x34) != 0) {
+            ((void (*)(void *, void *))zoneLiteOrientationUpdateThunk)(obj + 0x24, obj + 0x2C);
+            setZoneLiteForceSlot(1);
         }
     }
 }
