@@ -215,7 +215,7 @@ void Pane::CalculateMtx(const DrawInfo& drawInfo) {
         {
             math::VEC2 scale(mScale);
 
-            if (drawInfo.IsLocationAdjust() && detail::TestBit(mFlag, 2)) {
+            if (drawInfo.IsLocationAdjust() && detail::TestBit(mFlag, BIT_LOCATION_ADJUST)) {
                 scale.x *= drawInfo.GetLocationAdjustScale().x;
                 scale.y *= drawInfo.GetLocationAdjustScale().y;
             }
