@@ -946,13 +946,12 @@ void fn_802B6AC0(void) {
     struct Scratch { char path[0x20]; char formatBuffer[0x40]; char imageBuffer[0x40]; } scratch;
     float seconds;
     s32 val;
+s32 __repair_result_val;
     s32 below;
-    s32 zero;
-    s32 *state;
     s32 result;
-    s32 mode;
+    s32 folder;
     s32 index;
-    
+    u32 x;
     u32 column;
     u32 height;
     u32 width;
@@ -965,25 +964,26 @@ void fn_802B6AC0(void) {
     struct Texture *texture;
     char c;
     char c2;
-    val = KERNEL_GetTimeMs();
-    seconds = (float)val / gMsPerSecond;
+
+    __repair_result_val = KERNEL_GetTimeMs();
+    seconds = (float)__repair_result_val / 1000.0f;
     below = seconds - *(float *)((u8 *)&gDebugTextureRefreshTimer + 4) < gDebugTextureRefreshTimer;
     if (below)
         return;
-    val = KERNEL_GetTimeMs();
-    zero = 0;
-    seconds = (float)val / gMsPerSecond;
-    (state = (s32 *)&lbl_804BE7D8)[1] = 0;
+
+    __repair_result_val = KERNEL_GetTimeMs();
+    seconds = (float)__repair_result_val / 1000.0f;
+    ((s32 *)&lbl_804BE7D8)[1] = 0;
     *(float *)((u8 *)&gDebugTextureRefreshTimer) = seconds;
-    mode = getDebugTextureFolder(gDebugViewMode);
-    ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.imageBuffer, 0x40, lbl_8055CE88, mode);
+    folder = getDebugTextureFolder(gDebugViewMode);
+    ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.imageBuffer, 0x40, lbl_8055CE88, folder);
     result = FileFindFirst(scratch.imageBuffer, scratch.path, 0x20);
     if ((u32)result + 0x10000U != 0xFFFFU) {
-        register char *suffix = (char *)lbl_8055CE98;
+        register const char *suffix = lbl_8055CE98;
         do {
-            index = state[1];
+            index = ((s32 *)&lbl_804BE7D8)[1];
             entry = (struct Entry *)(*(u32 *)&lbl_804BE7D8 + index * 0x128);
-            state[1] = index + 1;
+            ((s32 *)&lbl_804BE7D8)[1] = index + 1;
             {
                 s32 remaining = 0x20;
                 char *dst = entry->name;
@@ -1007,7 +1007,7 @@ void fn_802B6AC0(void) {
             entry->width = 0;
             exists = isSaveStateClear();
             if ((u8)exists == 0) clearHeapVerboseFlag();
-            ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.formatBuffer, 0x40, lbl_8055CE90, mode, scratch.path);
+            ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.formatBuffer, 0x40, lbl_8055CE90, folder, scratch.path);
             texture = (struct Texture *)loadSimpleTga(scratch.formatBuffer);
             if (texture != 0) {
                 width = texture->width;
@@ -1020,8 +1020,8 @@ void fn_802B6AC0(void) {
                     entry->height = entry->height > 0x10U ? 0x10 : entry->height;
                 }
                 {
-                    u32 byteOffset = 0;
-                    for (mode = 0; mode < entry->width; mode++, byteOffset += 4) {
+                    u32 byteOffset;
+                    for (x = 0, byteOffset = 0; x < entry->width; x++, byteOffset += 4) {
                         for (column = 0; column < entry->height; column++) {
                             pixel = *(u32 *)((u8 *)texture->pixels + byteOffset +
                                 ((texture->height - 1 - column) * texture->width * 4));
@@ -1032,7 +1032,7 @@ void fn_802B6AC0(void) {
                             if (component > color) color = component;
                             component = pixel >> 24;
                             if (component > color) color = component;
-                            entry->pixels[mode + column * entry->width] = (u8)color;
+                            entry->pixels[x + column * entry->width] = (u8)color;
                         }
                     }
                 }
@@ -1047,7 +1047,7 @@ void fn_802B6AC0(void) {
                     entryName++;
                 }
                 if (remaining > 0) {
-                    char *src = suffix;
+                    const char *src = suffix;
                     goto copy2;
                     dec2:
                     if (--remaining <= 0) {
@@ -1062,7 +1062,7 @@ void fn_802B6AC0(void) {
                     done2:;
                 }
             }
-        } while ((state[1] + 1 <= state[2]) &&
+        } while ((((s32 *)&lbl_804BE7D8)[1] + 1 <= ((s32 *)&lbl_804BE7D8)[2]) &&
                  fileFindNext(result, scratch.path, 0x20) != 0);
         FileFind_Close(result);
     }
@@ -1791,7 +1791,7 @@ extern "C" void fn_802B7D4C(void) {
         return;
     }
     object = ((void *(*)(void))getCurrentMaterialSet)();
-    workspace[0] = (s32)&workspace[3]; workspace[2] = 16; state = 0; workspace[1] = 0;
+    workspace[0] = (s32)&workspace[3]; workspace[2] = 16; workspace[1] = 0; state = 0;
     getTweakers((s32)workspace, (void **)&state, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
     status = base + 0x338;
     if (*state != 0) status = lbl_8055CEB8;
