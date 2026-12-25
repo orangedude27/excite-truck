@@ -1499,7 +1499,7 @@ extern char lbl_803148F8[];
 extern char sIusbOh0[4];
 extern char sIusbOh1[4];
 extern s32 lbl_80558FF4;
-extern u32 lbl_8055DC54;
+extern u32 sUusbHostId;
 extern u32 lbl_8055DC58;
 
 extern void uusb_CloseDeviceCB(s8);

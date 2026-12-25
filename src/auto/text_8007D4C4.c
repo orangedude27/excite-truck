@@ -1575,7 +1575,7 @@ extern char lbl_803148F8[];
 extern char sIusbOh0[4];
 extern char sIusbOh1[4];
 extern s32 lbl_80558FF4;
-extern u32 lbl_8055DC54;
+extern u32 sUusbHostId;
 extern u32 lbl_8055DC58;
 
 /* uusb control block at gUusbControlBlock (96 bytes): fd @0, state u8 @0x29,

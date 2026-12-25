@@ -4846,15 +4846,15 @@ extern char lbl_803148F8[];
 extern char sIusbOh0[4];
 extern char sIusbOh1[4];
 extern s32 lbl_80558FF4;
-extern u32 lbl_8055DC54;
+extern u32 sUusbHostId;
 extern u32 lbl_8055DC58;
 s32 uusb_get_devId(u32 vendorId, u32 productId) {
     /* Open a USB device by VID/PID on the selected host, store its fd on success, and log/report failures. */
     s32 deviceId;
     if (lbl_8055DC58 == 1) {
-        if (lbl_8055DC54 == 0) {
+        if (sUusbHostId == 0) {
             deviceId = IUSB_OpenDeviceIds(sIusbOh0, (u16)vendorId, (u16)productId, (s32 *)&gUusbControlBlock);
-        } else if (lbl_8055DC54 == 1) {
+        } else if (sUusbHostId == 1) {
             deviceId = IUSB_OpenDeviceIds(sIusbOh1, (u16)vendorId, (u16)productId, (s32 *)&gUusbControlBlock);
         }
     } else {
