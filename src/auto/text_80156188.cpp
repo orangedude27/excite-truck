@@ -1,16 +1,20 @@
 #include <types.h>
 
-static char sLinePool0[0x168] = "line_basename";
-static char sLinePool168[0x60] = " ";
-#define sLinePoolAC (sLinePool0 + 0xAC)
-#define sLinePoolBC (sLinePool0 + 0xBC)
-#define sLinePoolD8 (sLinePool0 + 0xD8)
-#define sLinePoolE8 (sLinePool0 + 0xE8)
-#define sLinePool128 (sLinePool0 + 0x128)
-#define sLinePool144 (sLinePool0 + 0x144)
-#define sLinePool154 (sLinePool0 + 0x154)
-#define sLinePool1A0 (sLinePool168 + 0x38)
-#define sLinePool1B4 (sLinePool168 + 0x4C)
+static char sLinePool0[] =
+    "line_basename\0\0\0"
+    "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    "0123456789abcdef0123456789a";
+static char sLinePoolAC[] = "0123456789abcde";
+static char sLinePoolBC[] = "0123456789abcdef0123456789a";
+static char sLinePoolD8[] = "0123456789abcde";
+static char sLinePoolE8[] = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde";
+static char sLinePool128[] = "0123456789abcdef0123456789a";
+static char sLinePool144[] = "0123456789abcde";
+static char sLinePool154[] = "0123456789abcdefghi";
+static char sLinePool168[] = "0123456789abcdef0123456789abcdef0123456789abcdef0123456";
+static char sLinePool1A0[] = "0123456789abcdefghi";
+static char sLinePool1B4[] = "0123456789abcde";
 
 extern "C" void doNothingStubC(s32 arg0 = 0);
 
