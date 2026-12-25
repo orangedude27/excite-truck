@@ -1416,47 +1416,25 @@ extern "C" void dispatchUiGroupSound(void *group, int groupId, int soundId, int 
     }
 }
 #pragma opt_lifetimes off
-void uiWindowSetNodeContext(void *arg0, int arg1, void *arg2) {
-    const unsigned int *src = (const unsigned int *)arg2;
-    unsigned int a;
-    unsigned int b;
-    unsigned int *dst = (unsigned int *)((char *)arg0 + arg1 * 0x3C + 0x6A0);
-    unsigned int c;
-    float z;
-    float y;
-    float x;
-    float *fsrc = (float *)arg2;
-
-    a = src[0];
-    b = src[1];
-    c = src[2];
-    dst[0] = a;
-    a = src[3];
-    dst[1] = b;
-    b = src[4];
-    dst[2] = c;
-    c = src[5];
-    dst[3] = a;
-    a = src[6];
-    dst[4] = b;
-    b = src[7];
-    dst[5] = c;
-    c = src[8];
-    dst[6] = a;
-    a = src[9];
-    dst[7] = b;
-    b = src[10];
-    dst[8] = c;
-    c = src[11];
-    dst[9] = a;
-    x = fsrc[12];
-    dst[10] = b;
-    y = fsrc[13];
-    dst[11] = c;
-    z = fsrc[14];
-    ((float *)dst)[12] = x;
-    ((float *)dst)[13] = y;
-    ((float *)dst)[14] = z;
+extern "C" void uiWindowSetNodeContext(void *window, int nodeId, const void *src) {
+    const unsigned int *s = (const unsigned int *)src;
+    const float *fs = (const float *)src;
+    char *dst = (char *)window + nodeId * 0x3C;
+    *(unsigned int *)(dst + 0x6A0) = s[0];
+    *(unsigned int *)(dst + 0x6A4) = s[1];
+    *(unsigned int *)(dst + 0x6A8) = s[2];
+    *(unsigned int *)(dst + 0x6AC) = s[3];
+    *(unsigned int *)(dst + 0x6B0) = s[4];
+    *(unsigned int *)(dst + 0x6B4) = s[5];
+    *(unsigned int *)(dst + 0x6B8) = s[6];
+    *(unsigned int *)(dst + 0x6BC) = s[7];
+    *(unsigned int *)(dst + 0x6C0) = s[8];
+    *(unsigned int *)(dst + 0x6C4) = s[9];
+    *(unsigned int *)(dst + 0x6C8) = s[10];
+    *(unsigned int *)(dst + 0x6CC) = s[11];
+    *(float *)(dst + 0x6D0) = fs[12];
+    *(float *)(dst + 0x6D4) = fs[13];
+    *(float *)(dst + 0x6D8) = fs[14];
 }
 #pragma opt_lifetimes reset
 /* UiGroup_AddWidget - register a child widget under the menu group `parent`:
