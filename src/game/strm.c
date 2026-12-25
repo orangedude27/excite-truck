@@ -143,8 +143,6 @@ fail:
     return fileId;
 }
 #pragma pop
-/* Stream-end callback thunk: tail-calls fileStreamClose to end the file stream for
- * the handle in r3 (the branch keeps the argument register intact). */
 /* Stream-end callback thunk: tail-calls fileStreamClose for the handle in r3, keeping the argument register intact. */ void streamCloseThunk(void) { fileStreamClose(); }
 
 /* Close a file/stream handle passed by value: forward its address so closeFileHandle invalidates the local copy. */
