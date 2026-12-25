@@ -695,7 +695,7 @@ void __a1_21_user_data(u8 chan, u8* data)
 
     enable = OSDisableInterrupts();
     p_wpd = _wpdcb[chan];
-    p_status = (WPADStatus*)(p_wpd->rxBufs + p_wpd->rxBufIndex);
+    p_status = (WPADStatus*)(p_wpd->rxBufs + *(u8*)((u8*)p_wpd + 0x806));
     p_clear = (u8*)(p_status);
     for (i = 0; i < WPAD_RX_DATASIZE; i++)
     {
@@ -778,7 +778,7 @@ void __a1_21_user_data(u8 chan, u8* data)
     p_status->err = WPAD_ERR_BUSY;
     p_status->dev = p_wpd->devType;
 
-    p_wpd->rxBufIndex = (u8)((p_wpd->rxBufIndex) ? 0 : 1);
+    *(u8*)((u8*)p_wpd + 0x806) = (u8)((*(u8*)((u8*)p_wpd + 0x806)) ? 0 : 1);
 
     OSRestoreInterrupts(enable);
 }
