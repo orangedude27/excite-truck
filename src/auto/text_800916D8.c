@@ -1161,7 +1161,7 @@ s32 wudAppMemAlloc(void *size);
 extern char lbl_803131B4[];
 void appMemFree(s32 block);
 
-extern char lbl_803131C4[];
+extern char syncFlushCallbackLogStr[];
 
 extern u8 gWudSyncAlarm[];
 

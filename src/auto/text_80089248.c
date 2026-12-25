@@ -1238,7 +1238,7 @@ extern char lbl_803131B4[];
 extern void appMemFree(s32 block);
 
 
-extern char lbl_803131C4[];
+extern char syncFlushCallbackLogStr[];
 
 extern u8 gWudSyncAlarm[];
 

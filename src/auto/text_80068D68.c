@@ -1254,7 +1254,7 @@ void appMemFree(s32 block) {
     ((void (*)(s32))(*(u32 *)(wudCB + 0x678)))(block);
 }
 
-extern char lbl_803131C4[];
+extern char syncFlushCallbackLogStr[];
 /* WUD's completion hook for the asynchronous SCFlush that starts the Bluetooth
  * stack shutdown: it prints the flush status together with the sync state it
  * was running under, and once the sync state machine has left WUD_STATE_START
@@ -1268,7 +1268,7 @@ void SyncFlushCallback(s32 status) {
     enum { WUD_STATE_SYNC_COMPLETE = 23 };
     enum { SC_STATUS_OK = 0 };
 
-    debugPrint(lbl_803131C4 /* "SyncFlushCallback() : %d, Sync: %d\n" */, status,
+    debugPrint(syncFlushCallbackLogStr /* "SyncFlushCallback() : %d, Sync: %d\n" */, status,
                       wudCB[0xC] /* _wcb.syncState */);
     if (wudCB[0xC] != WUD_STATE_START) {
         if (status == SC_STATUS_OK)
@@ -29694,10 +29694,13 @@ void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
 u8 WUDGetLinkNumber(void);
 void fn_8006BAD8(u32 event, u8 *data)
 {
+    typedef struct { u8 b[0x1000]; } WUDBlock;
+    typedef struct { u8 b[0x60]; } WUDWork;
     u8 *base = wudCB;
-    u8 *strings = gWudStringTable;
+    const u8 *strings = gWudStringTable;
+    WUDBlock *wcb = (WUDBlock *)wudCB;
     u8 *scbase;
-    u8 *work;
+    WUDWork *work;
     u8 *work_5;
     u8 *work_3;
     u8 *pInfo;
@@ -29709,20 +29712,19 @@ void fn_8006BAD8(u32 event, u8 *data)
     u8 i;
     OSTime now;
     u32 scale;
-    u8 *wcb = base;
     debugPrint((char *)strings + 0x6ec);
     switch (event) {
     case 0: {
-        memcpy(wcb + 0x682, data, 6);
+        memcpy(wcb->b + 0x682, data, 6);
         debugPrint((char *)strings + 0x708);
-        debugPrint((char *)strings + 0x718, wcb[0x682], wcb[0x683], wcb[0x684], wcb[0x685], wcb[0x686], wcb[0x687]);
+        debugPrint((char *)strings + 0x718, wcb->b[0x682], wcb->b[0x683], wcb->b[0x684], wcb->b[0x685], wcb->b[0x686], wcb->b[0x687]);
         BTA_HhEnable(0x12, fn_8006CAA8);
-        wcb[0xF] = 1;
-        OSCreateAlarm((OSAlarm *)(wcb + 0x690));
+        wcb->b[0xF] = 1;
+        OSCreateAlarm((OSAlarm *)(wcb->b + 0x690));
         now = __OSGetSystemTime();
         scale = ((*(volatile u32 *)0x800000F8 >> 2) / 1000) * 10;
-        ((void (*)(void *, u64, u32, u32, void (*)(u32, u32)))OSSetPeriodicAlarm)(wcb + 0x690, now, 0, scale, (void (*)(u32, u32))wudInitAlarm);
-        wcb[0x688] = 2;
+        ((void (*)(void *, u64, u32, u32, void (*)(u32, u32)))OSSetPeriodicAlarm)(wcb->b + 0x690, now, 0, scale, (void (*)(u32, u32))wudInitAlarm);
+        wcb->b[0x688] = 2;
         break;
     }
     case 1: {
@@ -29732,12 +29734,12 @@ void fn_8006BAD8(u32 event, u8 *data)
     }
     case 2: {
         debugPrint((char *)strings + 0x754);
-        if (wcb[0x669] == 0)
-            pinSrc = wcb + 0x682;
+        if (wcb->b[0x669] == 0)
+            pinSrc = wcb->b + 0x682;
         else
             pinSrc = data;
-        work[0x5A] = 1;
-        work = base + 0xC68;
+        work = (WUDWork *)(base + 0xC68);
+        work->b[0x5A] = 1;
         intr = OSDisableInterrupts();
         pin[0] = pinSrc[5];
         pin[1] = pinSrc[4];
@@ -29771,7 +29773,6 @@ void fn_8006BAD8(u32 event, u8 *data)
         break;
     }
     case 5: {
-        char *msg;
         debugPrint((char *)strings + 0x82c);
         debugPrint((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
         pInfo = WUDiGetDevInfo(data);
@@ -29780,19 +29781,22 @@ void fn_8006BAD8(u32 event, u8 *data)
             if (memcmp(data, work_5 + 0x40, 6) == 0)
                 pInfo = work_5;
         }
-        if (pInfo == 0 || (intr = OSDisableInterrupts(), linked = base[0x665], OSRestoreInterrupts(intr), linked == 4)) {
+        if (pInfo == 0 || (intr = OSDisableInterrupts(), linked = ((WUDBlock *)base)->b[0x665], OSRestoreInterrupts(intr), linked == 4)) {
+            char *fmt;
+            char *msg;
             btm_remove_acl(data);
+            fmt = (char *)strings + 0x86c;
             msg = (char *)strings + 0x8a0;
             if (pInfo == 0)
                 msg = (char *)strings + 0x894;
-            debugPrint((char *)strings + 0x86c, msg, data[0], data[1], data[2], data[3], data[4], data[5]);
+            debugPrint(fmt, msg, data[0], data[1], data[2], data[3], data[4], data[5]);
             break;
         }
         st = 3;
         if (pInfo[0x59] == 2)
             st = 12;
         pInfo[0x59] = st;
-        wcb[0x665]++;
+        wcb->b[0x665]++;
         break;
     }
     case 6: {
@@ -29800,36 +29804,33 @@ void fn_8006BAD8(u32 event, u8 *data)
         debugPrint((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
         debugPrint((char *)strings + 0x8c8, data[6]);
         pInfo = WUDiGetDevInfo(data);
-        {
-            u8 *work6 = base + 0xC68;
-            if (pInfo != 0) {
-                pInfo[0x59] = 1;
-                wcb[0x665]--;
-                if (memcmp(work6 + 0x40, data, 6) == 0) {
-                    wcb[0xC] = 0xFF;
-                    if (data[6] == 0x15) {
-                        scbase = base + 0x6F8;
-                        for (i = 0; i < 4; i++) {
-                            u8 *entry = scbase + (i + 10) * 0x46 + 1;
-                            if (memcmp(entry, data, 6) == 0) {
-                                memset(entry, 0, 0x46);
-                                gBtDeviceInfoDirty = 1;
-                            }
-                        }
+        if (pInfo != 0) {
+            pInfo[0x59] = 1;
+            wcb->b[0x665]--;
+            if (memcmp(((WUDWork *)(base + 0xC68))->b + 0x40, data, 6) == 0) {
+                wcb->b[0xC] = 0xFF;
+            }
+            if (data[6] == 0x15) {
+                scbase = base + 0x6F8;
+                for (i = 0; i < 4; i++) {
+                    u8 *entry = (scbase + 1) + (i + 10) * 0x46;
+                    if (memcmp(entry, data, 6) == 0) {
+                        memset(entry, 0, 0x46);
+                        gBtDeviceInfoDirty = 1;
                     }
                 }
+            }
+        } else {
+            if (memcmp(((WUDWork *)(base + 0xC68))->b + 0x40, data, 6) == 0) {
+                wcb->b[0xC] = 0xFF;
+                wcb->b[0x665]--;
             } else {
-                if (memcmp(work6 + 0x40, data, 6) == 0) {
-                    wcb[0xC] = 0xFF;
-                    wcb[0x665]--;
-                } else {
-                    debugPrint((char *)strings + 0x8d4);
-                }
+                debugPrint((char *)strings + 0x8d4);
             }
         }
-        if (wcb[0x665] >= 0xFA) {
+        if (wcb->b[0x665] >= 0xFA) {
             OSReport((char *)strings + 0x8f0);
-            wcb[0x665] = 0;
+            wcb->b[0x665] = 0;
         }
         break;
     }

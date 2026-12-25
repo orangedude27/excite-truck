@@ -1253,7 +1253,7 @@ void appMemFree(s32 block) {
 #undef sAppMemFreeLog
 }
 
-extern char lbl_803131C4[];
+extern char syncFlushCallbackLogStr[];
 /* WUD's completion hook for the asynchronous SCFlush that starts the Bluetooth
  * stack shutdown: it prints the flush status together with the sync state it
  * was running under, and once the sync state machine has left WUD_STATE_START
@@ -1267,7 +1267,7 @@ void SyncFlushCallback(s32 status) {
     enum { WUD_STATE_SYNC_COMPLETE = 23 };
     enum { SC_STATUS_OK = 0 };
 
-    debugPrint(lbl_803131C4 /* "SyncFlushCallback() : %d, Sync: %d\n" */, status,
+    debugPrint(syncFlushCallbackLogStr /* "SyncFlushCallback() : %d, Sync: %d\n" */, status,
                       wudCB[0xC] /* _wcb.syncState */);
     if (wudCB[0xC] != WUD_STATE_START) {
         if (status == SC_STATUS_OK)
