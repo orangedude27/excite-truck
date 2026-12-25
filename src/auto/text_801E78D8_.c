@@ -1352,6 +1352,7 @@ struct SceneCars {
 };
 #pragma cplusplus off
 #pragma pop
+typedef int CarStructsGuard_;
 void fn_801E8F10(long arg0) {
     register long *e;
     volatile struct Loc78 loc;
