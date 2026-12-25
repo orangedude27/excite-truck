@@ -722,6 +722,7 @@ void mat33Mul(void *, void *, void *);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
+/* Update a wheel's effect transform from its source record: draw-state flags, tire-radius-adjusted position transformed by the source matrix, Euler spin rotations, and optional scale. */
 void updateWheelEffectTransform(const void *wheel, const void *source, const void *srcMatrix, float scale)
 {
   typedef struct {
