@@ -1,19 +1,19 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-static char s_sfmarker[12] = "sfmarker";
-static char s_trackmap_val[16] = "trackmap.val";
-static char s_TrackMap[12] = "TrackMap";
-static char s_tex_size[12] = "tex_size";
-static char s_min_speed[12] = "min_speed";
-static char s_max_speed[12] = "max_speed";
-static char s_line_wid[12] = "line_wid";
-static char s_icon_scale[12] = "icon_scale";
-static char s_mapline_tex[12] = "mapline.tex";
-static char s_mapline2_tex[16] = "mapline2.tex";
-static char s_truckdraw[12] = "truckdraw";
-static char s_mapback_tex[12] = "mapback.tex";
-static char s_mapfront_tex[16] = "mapfront.tex";
+static char s_sfmarker[] = "sfmarker";
+static char s_trackmap_val[] = "trackmap.val";
+static char s_TrackMap[] = "TrackMap";
+static char s_tex_size[] = "tex_size";
+static char s_min_speed[] = "min_speed";
+static char s_max_speed[] = "max_speed";
+static char s_line_wid[] = "line_wid";
+static char s_icon_scale[] = "icon_scale";
+static char s_mapline_tex[] = "mapline.tex";
+static char s_mapline2_tex[] = "mapline2.tex";
+static char s_truckdraw[] = "truckdraw";
+static char s_mapback_tex[] = "mapback.tex";
+static char s_mapfront_tex[] = "mapfront.tex";
 
 #pragma small_data off
 extern char lbl_803583C8[];
@@ -145,14 +145,13 @@ extern "C" void* fn_80019C68(int arg0) {
   virtual unsigned long long vec(void*);
  };
  char *alloc;
- char *base=lbl_802FD618;
  char *p;
  void *resource,*node;
  union { unsigned long long bits; float f[2]; } xy;
  float v[2];
  initDirectionRing();
  if(lbl_8055D5B8==0) {
- alloc=(char*)operatorNew(0x18,base);
+ alloc=(char*)operatorNew(0x18,s_sfmarker);
  if(alloc) {
  *(int*)alloc=(int)ArtSetGet(lbl_802FD6CC);
  findDecalTrackCrossing(alloc+8,v);
@@ -164,42 +163,42 @@ extern "C" void* fn_80019C68(int arg0) {
  lbl_8055D5B4=alloc;
  ++lbl_8055D5B8;
  } else ++lbl_8055D5B8;
- alloc=base+12;
+ alloc=s_trackmap_val;
  if(isResourceRegistered(alloc)) {
  p=lbl_80358508+arg0*0x48;
  *(int*)p=-2; *(int*)(p+4)=-2; *(int*)(p+8)=-2; *(int*)(p+12)=-2; *(int*)(p+20)=-2; *(int*)(p+24)=-2;
  resource=getValueFile(alloc);
- node=((Res*)resource)->get(base+28);
+ node=((Res*)resource)->get(s_TrackMap);
  if(node) {
  *(float*)(p+40)=((Res*)node)->f(lbl_80558C70);
- *(float*)(p+28)=((Res*)node)->f(base+40);
+ *(float*)(p+28)=((Res*)node)->f(s_tex_size);
  xy.bits=((Res*)node)->vec(lbl_80558C78);
  { float y=xy.f[1]; float x=xy.f[0];
  *(float*)(p+32)=x;
  *(float*)(p+32)=x-*(float*)(p+28)*lbl_80560420;
  *(float*)(p+36)=y-*(float*)(p+28)*lbl_80560420;
  }
- *(float*)(p+44)=((Res*)node)->def(base+52,lbl_80560428);
- *(float*)(p+48)=((Res*)node)->def(base+64,lbl_8056042C);
+ *(float*)(p+44)=((Res*)node)->def(s_min_speed,lbl_80560428);
+ *(float*)(p+48)=((Res*)node)->def(s_max_speed,lbl_8056042C);
  *(float*)(p+52)=((Res*)node)->def(lbl_80558C80,*(float*)(p+40)/lbl_80560430);
  *(float*)(p+56)=((Res*)node)->def(lbl_80558C88,*(float*)(p+40)/lbl_80560434);
- *(float*)(p+60)=((Res*)node)->def(base+76,lbl_80560438);
- *(float*)(p+64)=((Res*)node)->def(base+88,lbl_80560424);
+ *(float*)(p+60)=((Res*)node)->def(s_line_wid,lbl_80560438);
+ *(float*)(p+64)=((Res*)node)->def(s_icon_scale,lbl_80560424);
  }
  releaseValueFile(resource);
  *(int*)(p+4)=createRenderTargetTexture((int)*(float*)(p+28),(int)*(float*)(p+28),0,0x21);
- *(int*)(p+12)=(int)RegisterTextureByName(base+100,0);
- *(int*)(p+8)=(int)RegisterTextureByName(base+112,0);
+ *(int*)(p+12)=(int)RegisterTextureByName(s_mapline_tex,0);
+ *(int*)(p+8)=(int)RegisterTextureByName(s_mapline2_tex,0);
  DrawList_beginFrame(); bakeTrackMarkerTexture(p); DrawList_shutdown();
- alloc=(char*)operatorNew(0x4c,base+128);
+ alloc=(char*)operatorNew(0x4c,s_truckdraw);
  if(alloc) {
  *(int*)alloc=(int)ArtSetGet(lbl_802FD6C0);
  memset(alloc+4,0,0x40);
  *(int*)(alloc+68)=0; *(int*)(alloc+72)=-1;
  }
  *(char**)(p+16)=alloc;
- *(int*)(p+20)=(int)RegisterTextureByName(base+140,0);
- *(int*)(p+24)=(int)RegisterTextureByName(base+152,0);
+ *(int*)(p+20)=(int)RegisterTextureByName(s_mapback_tex,0);
+ *(int*)(p+24)=(int)RegisterTextureByName(s_mapfront_tex,0);
  *(int*)(p+68)=arg0;
  return p;
  }
