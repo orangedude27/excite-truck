@@ -722,104 +722,104 @@ void mat33Mul(void *, void *, void *);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void updateWheelEffectTransform(const void *arg0, const void *arg1, const void *arg2, float scale)
+void updateWheelEffectTransform(const void *wheel, const void *source, const void *srcMatrix, float scale)
 {
   typedef struct {
     float m[9];
   } Mat33;
-  int flags = *(int *)((char *)arg1 + 0x60);
+  int flags = *(int *)((char *)source + 0x60);
   float matrix[9];
   float matrix2[9];
   Vec point;
   Vec angles;
   Vec angles2;
-  float *m = (float *)arg2;
+  float *m = (float *)srcMatrix;
   int mode;
   float y;
 
   if (flags & 8) {
-    *(int *)((char *)arg0 + 4) = 3;
+    *(int *)((char *)wheel + 4) = 3;
     return;
   }
   if (flags & 2) {
-    *(int *)((char *)arg0 + 4) = 2;
+    *(int *)((char *)wheel + 4) = 2;
   } else if (flags & 4) {
-    *(int *)((char *)arg0 + 4) = 1;
+    *(int *)((char *)wheel + 4) = 1;
   } else {
-    *(int *)((char *)arg0 + 4) = 0;
+    *(int *)((char *)wheel + 4) = 0;
   }
-  if (*(float *)((char *)arg1 + 0x30) > 30.0f) {
-    *(int *)((char *)arg0 + 4) |= 0x10;
+  if (*(float *)((char *)source + 0x30) > 30.0f) {
+    *(int *)((char *)wheel + 4) |= 0x10;
   }
 
-  point = *(Vec *)arg1;
-  point.y += GetWheelTireRadius((void **)arg0);
-  *(float *)((char *)arg0 + 0x48) = *(float *)((char *)arg1 + 0x34);
+  point = *(Vec *)source;
+  point.y += GetWheelTireRadius((void **)wheel);
+  *(float *)((char *)wheel + 0x48) = *(float *)((char *)source + 0x34);
 
-  mode = *(int *)((char *)arg0 + 0xc);
+  mode = *(int *)((char *)wheel + 0xc);
   mode = (mode == 0 || mode == 2);
 
-  if ((Vec *)((char *)arg0 + 0x3c) == &point) {
+  if ((Vec *)((char *)wheel + 0x3c) == &point) {
     float px, py, pz;
     float m00, m10, m20, m01, m11, m21, m02, m12, m22;
     m10 = m[3]; m11 = m[4]; m12 = m[5];
     m00 = m[0]; m01 = m[1]; m02 = m[2];
     m20 = m[6]; m21 = m[7]; m22 = m[8];
     px = point.x; py = point.y; pz = point.z;
-    ((Vec *)((char *)arg0 + 0x3c))->x = pz * m20 + (px * m00 + py * m10);
-    ((Vec *)((char *)arg0 + 0x3c))->y = pz * m21 + (px * m01 + py * m11);
-    ((Vec *)((char *)arg0 + 0x3c))->z = pz * m22 + (px * m02 + py * m12);
+    ((Vec *)((char *)wheel + 0x3c))->x = pz * m20 + (px * m00 + py * m10);
+    ((Vec *)((char *)wheel + 0x3c))->y = pz * m21 + (px * m01 + py * m11);
+    ((Vec *)((char *)wheel + 0x3c))->z = pz * m22 + (px * m02 + py * m12);
   } else {
     float m00, m10, m20, m01, m11, m21, m02, m12, m22;
     m10 = m[3]; m00 = m[0]; m20 = m[6];
-    ((Vec *)((char *)arg0 + 0x3c))->x = point.z * m20 + (point.x * m00 + point.y * m10);
+    ((Vec *)((char *)wheel + 0x3c))->x = point.z * m20 + (point.x * m00 + point.y * m10);
     m11 = m[4]; m01 = m[1]; m21 = m[7];
     {
       float py = point.y;
       float px = point.x;
       float pz = point.z;
-      ((Vec *)((char *)arg0 + 0x3c))->y = pz * m21 + (px * m01 + py * m11);
+      ((Vec *)((char *)wheel + 0x3c))->y = pz * m21 + (px * m01 + py * m11);
     }
     m12 = m[5]; m02 = m[2]; m22 = m[8];
     {
       float py = point.y;
       float px = point.x;
       float pz = point.z;
-      ((Vec *)((char *)arg0 + 0x3c))->z = pz * m22 + (px * m02 + py * m12);
+      ((Vec *)((char *)wheel + 0x3c))->z = pz * m22 + (px * m02 + py * m12);
     }
   }
-  ((Vec *)((char *)arg0 + 0x3c))->x += m[9];
-  ((Vec *)((char *)arg0 + 0x3c))->y += m[10];
-  ((Vec *)((char *)arg0 + 0x3c))->z += m[11];
+  ((Vec *)((char *)wheel + 0x3c))->x += m[9];
+  ((Vec *)((char *)wheel + 0x3c))->y += m[10];
+  ((Vec *)((char *)wheel + 0x3c))->z += m[11];
 
-  *(Mat33 *)((char *)arg0 + 0x18) = *(Mat33 *)m;
+  *(Mat33 *)((char *)wheel + 0x18) = *(Mat33 *)m;
 
   {
-    float az = *(float *)((char *)arg1 + 0x2c);
+    float az = *(float *)((char *)source + 0x2c);
     angles.x = 0.0f;
     angles.y = 0.0f;
     angles.z = az;
   }
   buildEulerRotationMatrix(matrix, (float *)&angles);
-  mat33Mul((char *)arg0 + 0x18, matrix, (char *)arg0 + 0x18);
+  mat33Mul((char *)wheel + 0x18, matrix, (char *)wheel + 0x18);
 
-  y = *(float *)((char *)arg1 + 0x28) + (mode ? 0.0f : 3.1415927f);
+  y = *(float *)((char *)source + 0x28) + (mode ? 0.0f : 3.1415927f);
   angles2.x = 0.0f;
   angles2.y = y;
   angles2.z = 0.0f;
   buildEulerRotationMatrix(matrix2, (float *)&angles2);
-  mat33Mul((char *)arg0 + 0x18, matrix2, (char *)arg0 + 0x18);
+  mat33Mul((char *)wheel + 0x18, matrix2, (char *)wheel + 0x18);
 
   if (!((float)__fabs(scale - 1.0f) <= s_floatEpsilon)) {
-    ((float *)((char *)arg0 + 0x18))[0] *= scale;
-    ((float *)((char *)arg0 + 0x18))[1] *= scale;
-    ((float *)((char *)arg0 + 0x18))[2] *= scale;
-    ((float *)((char *)arg0 + 0x18))[3] *= scale;
-    ((float *)((char *)arg0 + 0x18))[4] *= scale;
-    ((float *)((char *)arg0 + 0x18))[5] *= scale;
-    ((float *)((char *)arg0 + 0x18))[6] *= scale;
-    ((float *)((char *)arg0 + 0x18))[7] *= scale;
-    ((float *)((char *)arg0 + 0x18))[8] *= scale;
+    ((float *)((char *)wheel + 0x18))[0] *= scale;
+    ((float *)((char *)wheel + 0x18))[1] *= scale;
+    ((float *)((char *)wheel + 0x18))[2] *= scale;
+    ((float *)((char *)wheel + 0x18))[3] *= scale;
+    ((float *)((char *)wheel + 0x18))[4] *= scale;
+    ((float *)((char *)wheel + 0x18))[5] *= scale;
+    ((float *)((char *)wheel + 0x18))[6] *= scale;
+    ((float *)((char *)wheel + 0x18))[7] *= scale;
+    ((float *)((char *)wheel + 0x18))[8] *= scale;
   }
 }
 #pragma pop
