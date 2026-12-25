@@ -1289,32 +1289,29 @@ void fn_8026DAA8(void *arg0) {
     switch ((s32)gCameraMode) {
     case 3:
         if (lbl_8055F4F0 >= 0) {
-            u32 local[12];
-            f32 up[3];
+            typedef struct { f32 m[9]; } Mtx33_t;
+            typedef struct { Mtx33_t rot; V3 pos; } Xform_t;
+            Xform_t local;
+            V3 up;
             s32 id = getCameraSubject(0);
-            u32 *source = (u32 *)((u8 *)getRegisteredObject(lbl_8055F4F0) + 0x3C);
+            Xform_t *source = (Xform_t *)((u8 *)getRegisteredObject(lbl_8055F4F0) + 0x3C);
             u8 *other = (u8 *)getRegisteredObject(id);
 
-            *(Block2 *)&local[0] = *(Block2 *)&source[0];
-            *(Block2 *)&local[2] = *(Block2 *)&source[2];
-            *(Block2 *)&local[4] = *(Block2 *)&source[4];
-            *(Block2 *)&local[6] = *(Block2 *)&source[6];
-            local[8] = source[8];
-            *(Block2 *)&local[9] = *(Block2 *)&source[9];
-            local[11] = source[11];
+            local.rot = source->rot;
+            local.pos = source->pos;
 
-            ((f32 *)local)[9] += ((f32 *)sCurrentDebugMatrix)[9];
-            ((f32 *)local)[10] += ((f32 *)sCurrentDebugMatrix)[10];
-            ((f32 *)local)[11] += ((f32 *)sCurrentDebugMatrix)[11];
+            local.pos.x += ((f32 *)sCurrentDebugMatrix)[9];
+            local.pos.y += ((f32 *)sCurrentDebugMatrix)[10];
+            local.pos.z += ((f32 *)sCurrentDebugMatrix)[11];
 
-            up[0] = lbl_80563D78;
-            up[1] = lbl_80563D94;
-            up[2] = lbl_80563D78;
-            buildLookAtMatrixCore((f32 *)((u8 *)self + 0x58), (f32 *)&local[9], (f32 *)(other + 0x60), up);
+            up.x = 0.0f;
+            up.y = 1.0f;
+            up.z = 0.0f;
+            buildLookAtMatrixCore((f32 *)((u8 *)self + 0x58), &local.pos.x, (f32 *)(other + 0x60), &up.x);
         } else {
             f32 *matrix = (f32 *)((u8 *)self + 0x58);
-            f32 a = lbl_80563D78;
-            f32 b = lbl_80563D94;
+            f32 a = 0.0f;
+            f32 b = 1.0f;
             matrix[1] = a;
             matrix[0] = b;
             matrix[2] = a;
@@ -1331,7 +1328,7 @@ void fn_8026DAA8(void *arg0) {
         break;
     case 4: {
         s32 id = getCameraSubject(0);
-        u8 *base = (u8 *)fn_8017960C(id) + 0x3C;
+        u8 *base = (u8 *)getRegisteredObject(id) + 0x3C;
         transformPoint((u8 *)self + 0x7C, (u8 *)sCurrentDebugMatrix + 0x24, base);
         mat33Mul((u8 *)self + 0x58, sCurrentDebugMatrix, base);
         break;
@@ -1351,11 +1348,10 @@ void fn_8026DAA8(void *arg0) {
     }
 
     {
-        f32 z = lbl_80563D78;
         *(f32 *)((u8 *)self + 0xBC) = sCurrentFov;
-        *(f32 *)((u8 *)self + 0x120) = z;
-        *(f32 *)((u8 *)self + 0x124) = z;
-        *(f32 *)((u8 *)self + 0x128) = z;
+        *(f32 *)((u8 *)self + 0x120) = 0.0f;
+        *(f32 *)((u8 *)self + 0x124) = 0.0f;
+        *(f32 *)((u8 *)self + 0x128) = 0.0f;
     }
 
     *(Block8 *)lbl_8049A1C0 = *(Block8 *)((u8 *)self + 0x58);
@@ -1373,7 +1369,6 @@ extern char lbl_80346A70[];
 extern f32 lbl_80563E18;
 extern void Abend_Log(const char *, ...);
 #pragma push
-#pragma opt_propagation off
 #pragma dont_inline on
 void fn_8026DDD8(s32 arg0) {
     f32 *g;
