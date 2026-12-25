@@ -23,9 +23,6 @@ extern unsigned int strlen(const char *);
 __declspec(section ".data") extern s32 gHudList2;
 
 
-extern f32 gScreenLayoutBox[];
-extern f32 regionAnchorRecords[];
-
 extern s32 gDefaultUiFont;
 extern s32 gUiTextScaleDivisor;
 extern f32 gUITextScale;
@@ -55,7 +52,6 @@ extern s32 sHudColorWhite64;
 extern s32 sHudColorBlack64;
 extern s32 lbl_802ED758[4];
 extern s32 lbl_802ED770[4];
-extern f32 gLayoutRegionTops[][6];
 
 /* Buffered HUD gradient-quad entry (0x18 bytes): left, top, width, height and two
  * corner colours (top, bottom); replayed by flushQueuedQuads via drawGradientQuad. */
@@ -67,7 +63,11 @@ typedef struct Unk0x18 {
     s32 unk_0x10; /* colorTop */
     s32 unk_0x14; /* colorBottom */
 } Unk0x18;
-extern Unk0x18 gQueuedQuadEntries[0x100];
+static Unk0x18 gQueuedQuadEntries[0x100];
+static f32 gScreenLayoutBox[5];
+static f32 sFullScreenLayoutBox[5];
+static f32 regionAnchorRecords[20];
+static f32 gLayoutRegionTops[4][6];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
 extern void beginQuadDrawBatch(void);
 extern void restoreNormalRenderMode(void);
