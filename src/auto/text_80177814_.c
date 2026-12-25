@@ -1706,6 +1706,7 @@ extern int gameStateBlock;
     return table[slotId][1]++;
 }
 
+#ifndef STATE_SUB_DEFINED
 #pragma push
 #pragma cplusplus on
 struct StateSub16 {
@@ -1736,6 +1737,7 @@ int s_vec2Init[0x1004 / 4];
 int s_vec3Init[0x1008 / 4];
 char s_stateBuf32F0[0x840];
 #pragma pop
+#endif
 
 #pragma push
 extern int isReplayModeActive();
