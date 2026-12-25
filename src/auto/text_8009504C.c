@@ -6056,7 +6056,7 @@ s32 bta_dm_l2cap_server_compress_cback(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s
 void bta_dm_compress_cback(s32 event, u8 service, u8 id, s32 addr) {
     extern u8 *lbl_80559014;
     extern u8 lbl_803C0B68[];
-    extern char lbl_8031510C[], lbl_80315148[];
+    extern char btaDmCompressCbackOpenLogStr[], lbl_80315148[];
     int found;
     u8 k, j, i;
     u8 *table;
@@ -6087,7 +6087,7 @@ void bta_dm_compress_cback(s32 event, u8 service, u8 id, s32 addr) {
                     bdAddrCopy(current, (void *)addr);
                     current[8] = 1;
                     if (sBtaTraceLevel >= 4)
-                        ((void (*)(u32, void *, u8, u8, u8))bteLogMsg3)(0x503, lbl_8031510C, base[offset + 7], base[offset + 6], base[offset + 8]);
+                        ((void (*)(u32, void *, u8, u8, u8))bteLogMsg3)(0x503, btaDmCompressCbackOpenLogStr, base[offset + 7], base[offset + 6], base[offset + 8]);
                 }
                 return;
             }
