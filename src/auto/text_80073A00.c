@@ -1876,7 +1876,7 @@ extern void bta_dm_link_quality_cback(unsigned char *p_result);
 
 
 extern u8 lbl_803C0B68[];
-extern u8 lbl_803150DC[];
+extern u8 btaDmL2capServerCompressCbackLogStr[];
 
 extern void bta_dm_compress_cback(s32 event, u8 service, u8 id, s32 addr);
 

@@ -6058,7 +6058,7 @@ void bta_dm_link_quality_cback(unsigned char *p_result) {
 }
 
 extern u8 lbl_803C0B68[];
-extern u8 lbl_803150DC[];
+extern u8 btaDmL2capServerCompressCbackLogStr[];
 // Looks up a BTA DM L2CAP server entry by BD address and forwards the compress callback for its BTA ID.
 s32 bta_dm_l2cap_server_compress_cback(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     u8 *entry = lbl_803C0B68;
@@ -6069,7 +6069,7 @@ s32 bta_dm_l2cap_server_compress_cback(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s
     while (i < 5) {
         if (entry[8] == 1 && bdcmp(scan, (u8 *)arg0) == 0) {
             if (sBtaTraceLevel >= 4) {
-                bteLogMsg1(0x503, lbl_803150DC, lbl_803C0B68[i * 9 + 6]);
+                bteLogMsg1(0x503, btaDmL2capServerCompressCbackLogStr, lbl_803C0B68[i * 9 + 6]);
             }
             result = ((s32 (*)(u8, s32, s32))getLinkCompressionState)(
                 lbl_803C0B68[i * 9 + 6], arg7, arg8

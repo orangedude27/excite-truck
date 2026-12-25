@@ -1690,7 +1690,7 @@ extern void bdAddrCopy(void *, const void *);
 extern void *GKI_getbuf(unsigned short);
 
 extern u8 lbl_803C0B68[];
-extern u8 lbl_803150DC[];
+extern u8 btaDmL2capServerCompressCbackLogStr[];
 
 void bta_dm_compress_cback(s32 event, u8 service, u8 id, s32 addr);
 
