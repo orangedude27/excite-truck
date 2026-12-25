@@ -951,9 +951,9 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
     int i;
     upper = kOneScalar;
     entry = (unsigned char *) arg0;
-    lower = lbl_80560F20;
-    i = 0;
-    scale = lbl_80560F30;
+          lower = kGainFloor;
+      i = 0;
+      scale = kGainScale;
     for (; i < 3; i++, entry += 0x10)
     {
       int changed = 0;
