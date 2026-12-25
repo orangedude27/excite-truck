@@ -1151,7 +1151,7 @@ extern "C" void updateActiveUiWidgets(void *group) {
 #pragma cplusplus off
 #pragma scheduling on
 #pragma pop
-extern float kAlphaOpaque, lbl_80563498;
+extern float kAlphaOpaque, kFadeAlphaLimit;
 extern int isLastLayoutUnset(void);
 extern void screenToCentered(float *,float *,int,int);
 extern void gxDrawPictureAt(void *,int,float,float,float);
@@ -1186,7 +1186,7 @@ extern void *getCurrentUIContext(void);
     } else if(isLastLayoutUnset() && !*(unsigned char *)((char*)base+0xde4)) {
         setSavedFadeColor(0xff000000); HomeMenu_applySavedFade(3);
     }
-    zero=uiMenuZero; one=kAlphaOpaque; limit=lbl_80563498;
+    zero=uiMenuZero; one=kAlphaOpaque; limit=kFadeAlphaLimit;
     entry=base; current=-1;
     for(i=0;i<*(int *)((char*)base+0x430);entry=(void*)((char*)entry+4),i++) {
         int active=0;
