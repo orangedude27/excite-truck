@@ -862,9 +862,11 @@ void constructMarkerEntryDefaults(void *);
 void constructObjectEntryDefaults(void *);
 #pragma cplusplus off
 #pragma cplusplus on
+#pragma scheduling on
 extern "C" void constructMarkerEntryDefaults(void *);
 extern "C" void constructObjectEntryDefaults(void *);
 extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
+    #pragma scheduling on
     struct Blk { struct { s32 m[9]; } a; struct { s32 v[3]; } b; };
     struct Item {
         virtual const char *name();
@@ -2617,7 +2619,7 @@ first_body:
         if (*(s32 *)(item + 0xC) == 1) {
             MRModel_SetInstanceTransform(*(s32 *)item, item + 0x14);
         }
-        suboff += 0x44;
+        suboff = suboff + 0x44;
         j += 1;
 first_check:
         if (j < *(s32 *)((u8 *)*(void **)entry + 4)) {
