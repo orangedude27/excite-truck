@@ -6377,7 +6377,7 @@ extern "C" s32 parseAudioStreamHeader(void *stream, s32 header, s32 unused) {
     if (((s16 (*)(s32, s32, s32 *))fn_800BDD7C)(0x400, header, &bitPosition) == 0) return 8;
     one = 1;
     rateBit = (s16)fn_800BDE18(card->unk278, header, one, &bitPosition);
-    if ((s16)fn_800BDE18(card->unk278, header, 2, &bitPosition) != 1) return 0xD;
+    if (fn_800BDE18(card->unk278, header, 2, &bitPosition) != 1) return 0xD;
     if (rateBit == 0) card->unk4 = one; /* the stream runs at half rate */
     else card->unk4 = zero;
     one = 1;
