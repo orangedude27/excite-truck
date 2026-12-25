@@ -257,7 +257,7 @@ void Pane::CalculateMtx(const DrawInfo& drawInfo) {
     f32 savedGlobalAlpha = drawInfo.GetGlobalAlpha();
     bool savedInfluencedAlpha = drawInfo.IsInfluencedAlpha();
 
-    bool modulateChildren = detail::TestBit(mFlag, 1) && mAlpha != 0xff;
+    bool modulateChildren = detail::TestBit(mFlag, BIT_INFLUENCED_ALPHA) && mAlpha != 0xff;
 
     if (modulateChildren) {
         // mt = mutable, probably
