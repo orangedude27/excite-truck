@@ -418,6 +418,9 @@ extern "C" s32 getBonusCategoryIndex(s32);
 static inline void fn_80160CF4_clear(void *p) {
     (void)p;
 }
+inline void *operator new(unsigned long, void *p) {
+    return p;
+}
 extern "C" int stricmp(const char *, const char *);
 extern "C" char lbl_8055A0D4;
 extern "C" f32 lbl_8056183C;
