@@ -2488,7 +2488,7 @@ s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks) {
 }
 #pragma use_lmw_stmw reset
 
-extern char lbl_803134F0[];
+extern char wudStartSyncSimpleStr[];
 extern s32 StartSyncDevice(u8, s8, BOOL);
 /* Start a simple fast sync; if it cannot start, invoke the sync-simple callback with failure status. */
 s32 WUDStartFastSyncSimple(void) {
@@ -2496,7 +2496,7 @@ s32 WUDStartFastSyncSimple(void) {
     BOOL interrupts;
     void (*callback)(s32, s32);
 
-    debugPrint(lbl_803134F0);
+    debugPrint(wudStartSyncSimpleStr);
     started = StartSyncDevice(1, -1, 0);
     interrupts = OSDisableInterrupts();
     callback = *(void (**)(s32, s32))(wudCB + 4);

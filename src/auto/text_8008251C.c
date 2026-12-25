@@ -1396,7 +1396,7 @@ extern s32 StartSyncDevice(u8 syncType, s8 syncLoopNum, BOOL syncSkipChecks);
 
 #pragma use_lmw_stmw reset
 
-extern char lbl_803134F0[];
+extern char wudStartSyncSimpleStr[];
 extern s32 StartSyncDevice(u8, s8, BOOL);
 
 extern char lbl_80313520[];
