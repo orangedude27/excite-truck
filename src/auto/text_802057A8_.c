@@ -22,7 +22,7 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
-extern const float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C, lbl_805631A0, lbl_805631A4, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, lbl_805631C4, alphaScale255, iconScale3, lbl_805631D0, lbl_805631D4, lbl_805631D8, lbl_805631DC, lbl_805631E0, lbl_805631E4, lbl_805631E8, lbl_805631EC, lbl_805631F0, lbl_805631F4;
+extern const float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C, lbl_805631A0, lbl_805631A4, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, fadeRampWidth, alphaScale255, iconScale3, lbl_805631D0, lbl_805631D4, lbl_805631D8, lbl_805631DC, lbl_805631E0, lbl_805631E4, lbl_805631E8, lbl_805631EC, lbl_805631F0, lbl_805631F4;
 #pragma dont_inline on
 extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
 extern int sScreenWidth;
@@ -113,7 +113,7 @@ void drawSplitScreenRacerProgress(void) {
             if (lbl_805631B8 < prog) {
                 prog = lbl_805631B8;
             }
-            t = (prog - lbl_805631A8) / lbl_805631C4;
+            t = (prog - lbl_805631A8) / fadeRampWidth;
             if (lbl_805631B8 < t) {
                 t = lbl_805631B8;
             }
