@@ -29006,75 +29006,55 @@ extern f32 lbl_80560D88;
 extern f64 lbl_80560D90;
 extern u8 lbl_8031AC98[];
 s32 __InitParams(void *arg0) {
-  f32 temp_f0_3, temp_f0_4, temp_f0_5, temp_f0_6;
-  f32 temp_f1, temp_f3, temp_f4;
-  s32 temp_r6, temp_r8;
-  u32 temp_r0, temp_r4, var_r24;
-  u8 *base;
-  u8 *cfg;
-  u8 *temp_r3, *temp_r4_2, *temp_r5, *temp_r7, *var_r26, *var_r28;
-  temp_r4 = *(u32 *)((u8 *)arg0 + 0x110);
-  base = lbl_8031ABD8;
-  cfg = (u8 *)arg0;
-  if (temp_r4 >= 8U) return 0;
-  temp_f4 = *(f32 *)(cfg + 0x118);
-  if (temp_f4 < 0.0f || temp_f4 > *(f32 *)(cfg + 0x114)) return 0;
-  if (*(u32 *)(cfg + 0x11C) >= 6U) return 0;
-  if (*(f32 *)(cfg + 0x120) < 0.0f) return 0;
-  if ((*(f32 *)(cfg + 0x124)) < 0.0f || (*(f32 *)(cfg + 0x124)) > 1.0f) return 0;
-  if ((*(f32 *)(cfg + 0x128)) < 0.0f || (*(f32 *)(cfg + 0x128)) > 1.0f) return 0;
-  temp_f0_3 = *(f32 *)(cfg + 0x12C);
-  if (temp_f0_3 < 0.0f || temp_f0_3 > 1.0f) return 0;
-  temp_f3 = *(f32 *)(cfg + 0x130);
-  if (temp_f3 < 0.0f || temp_f3 > 1.0f) return 0;
-  temp_f0_4 = *(f32 *)(cfg + 0x134);
-  if (temp_f0_4 < 0.0f || temp_f0_4 > 1.0f) return 0;
-  temp_f0_5 = *(f32 *)(cfg + 0x140);
-  if (temp_f0_5 < 0.0f || temp_f0_5 > 1.0f) return 0;
-  temp_f0_6 = *(f32 *)(cfg + 0x144);
-  if (temp_f0_6 < 0.0f || temp_f0_6 > 1.0f) return 0;
-  temp_r8 = temp_r4 * 0xC;
-  temp_r5 = base + 0x60;
-  temp_r7 = base + temp_r8;
-  temp_r6 = *(s32 *)(temp_r7 + 8);
-  temp_r4_2 = temp_r5 + temp_r8;
-  *(s32 *)(cfg + 0x18) = temp_r6;
-  *(s32 *)(cfg + 0xC) = temp_r6 - *(s32 *)(base + temp_r8);
-  *(f32 *)(cfg + 0x20) = temp_f3 * *(f32 *)(temp_r5 + (u32)temp_r8) * 0.6f;
-  *(s32 *)(cfg + 0x10) = temp_r6 - *(s32 *)(temp_r7 + 4);
-  *(f32 *)(cfg + 0x24) = temp_f3 * *(f32 *)(temp_r4_2 + 4) * 0.6f;
-  *(s32 *)(cfg + 0x14) = temp_r6 - *(s32 *)(temp_r7 + 8);
-  *(f32 *)(cfg + 0x28) = temp_f3 * *(f32 *)(temp_r4_2 + 8) * 0.6f;
-  *(s32 *)(cfg + 0x38) = 0;
-  *(u32 *)(cfg + 0x3C) = (u32)(32000.0f * temp_f4);
-  var_r26 = cfg;
-  var_r28 = base + 0xC0;
-  for (var_r24 = 0; var_r24 < 3U; var_r24++)
-  {
-    *(s32 *)(var_r26 + 0x68) = 0;
-    temp_r0 = *(u32 *)((var_r28 + var_r24 * 4) + (*(u32 *)(cfg + 0x11C) << 5));
-    *(u32 *)(var_r26 + 0x74) = temp_r0;
-    *(f32 *)(var_r26 + 0x8C) = (f32)powThunk(10.0, (-3.0f * (f32)temp_r0) / (32000.0f * (*(f32 *)(cfg + 0x120))));
-    var_r26 += 4;
+  AXFX_REVERBHI_EXP_VIEW *fx = (AXFX_REVERBHI_EXP_VIEW *)arg0;
+  u32 i;
+
+  if (fx->earlyMode >= 8U) return 0;
+  if (fx->preDelayTime < 0.0f || fx->preDelayTime > fx->preDelayTimeMax) return 0;
+  if (fx->fusedMode >= 6U) return 0;
+  if (fx->fusedTime < 0.0f) return 0;
+  if (fx->coloration < 0.0f || fx->coloration > 1.0f) return 0;
+  if (fx->damping < 0.0f || fx->damping > 1.0f) return 0;
+  if (fx->crosstalk < 0.0f || fx->crosstalk > 1.0f) return 0;
+  if (fx->earlyGain < 0.0f || fx->earlyGain > 1.0f) return 0;
+  if (fx->fusedGain < 0.0f || fx->fusedGain > 1.0f) return 0;
+  if (fx->outGain < 0.0f || fx->outGain > 1.0f) return 0;
+  if (fx->sendGain < 0.0f || fx->sendGain > 1.0f) return 0;
+
+  fx->earlyLength = sReverbEarlyTime[fx->earlyMode][2];
+  fx->earlyPos[0] = fx->earlyLength - sReverbEarlyTime[fx->earlyMode][0];
+  fx->earlyCoef[0] = fx->earlyGain * sReverbEarlyGain[fx->earlyMode][0] * 0.6f;
+  fx->earlyPos[1] = fx->earlyLength - sReverbEarlyTime[fx->earlyMode][1];
+  fx->earlyCoef[1] = fx->earlyGain * sReverbEarlyGain[fx->earlyMode][1] * 0.6f;
+  fx->earlyPos[2] = fx->earlyLength - sReverbEarlyTime[fx->earlyMode][2];
+  fx->earlyCoef[2] = fx->earlyGain * sReverbEarlyGain[fx->earlyMode][2] * 0.6f;
+
+  fx->preDelayPos = 0;
+  fx->preDelayLength = (u32)(32000.0f * fx->preDelayTime);
+
+  for (i = 0; i < 3U; i++) {
+    fx->combPos[i] = 0;
+    fx->combLength[i] = sReverbFusedTime[fx->fusedMode][i];
+    fx->combCoef[i] = (f32)powThunk(10.0, (-3.0f * (f32)fx->combLength[i]) / (32000.0f * fx->fusedTime));
   }
-  *(s32 *)(cfg + 0xB0) = 0;
-  temp_r3 = base + 0xC0 + (*(u32 *)(cfg + 0x11C) << 5);
-  *(s32 *)(cfg + 0xB8) = *(s32 *)(temp_r3 + 0xC);
-  *(s32 *)(cfg + 0xB4) = 0;
-  *(s32 *)(cfg + 0xBC) = *(s32 *)(temp_r3 + 0x10);
-  *(s32 *)(cfg + 0xD4) = 0;
-  *(s32 *)(cfg + 0xE0) = *(s32 *)(temp_r3 + 0x14);
-  *(s32 *)(cfg + 0xD8) = 0;
-  *(s32 *)(cfg + 0xE4) = *(s32 *)(temp_r3 + 0x18);
-  *(s32 *)(cfg + 0xDC) = 0;
-  *(s32 *)(cfg + 0xE8) = *(s32 *)(temp_r3 + 0x1C);
-  *(f32 *)(cfg + 0xF8) = *(f32 *)(cfg + 0x124);
-  temp_f1 = 1.0f - *(f32 *)(cfg + 0x128);
-  *(f32 *)(cfg + 0x108) = temp_f1;
-  if (temp_f1 > 0.95f) *(f32 *)(cfg + 0x108) = 0.95f;
-  *(f32 *)(cfg + 0xFC) = 0.0f;
-  *(f32 *)(cfg + 0x100) = 0.0f;
-  *(f32 *)(cfg + 0x104) = 0.0f;
+
+  fx->allpassPos[0] = 0;
+  fx->allpassLength[0] = sReverbFusedTime[fx->fusedMode][3];
+  fx->allpassPos[1] = 0;
+  fx->allpassLength[1] = sReverbFusedTime[fx->fusedMode][4];
+  fx->lastAllpassPos[0] = 0;
+  fx->lastAllpassLength[0] = sReverbFusedTime[fx->fusedMode][5];
+  fx->lastAllpassPos[1] = 0;
+  fx->lastAllpassLength[1] = sReverbFusedTime[fx->fusedMode][6];
+  fx->lastAllpassPos[2] = 0;
+  fx->lastAllpassLength[2] = sReverbFusedTime[fx->fusedMode][7];
+
+  fx->allpassCoef = fx->coloration;
+  fx->lpfCoef = 1.0f - fx->damping;
+  if (fx->lpfCoef > 0.95f) fx->lpfCoef = 0.95f;
+  fx->lastLpfOut[0] = 0.0f;
+  fx->lastLpfOut[1] = 0.0f;
+  fx->lastLpfOut[2] = 0.0f;
   return 1;
 }
 
