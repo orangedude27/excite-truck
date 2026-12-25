@@ -101,6 +101,9 @@ extern unsigned char lbl_80560C70, lbl_80560C71, lbl_80560C72, lbl_80560C73;
 extern void *lbl_8055DA34;
 extern unsigned int *lbl_8055DA38, *lbl_8055DA3C, *lbl_8055DA40;
 extern int fn_8003AC24(void *callback, ...);
+extern int DVDLowClosePartition(void *callback, ...);
+extern int DVDLowUnencryptedRead(void *buffer, int length, int offset, void *callback);
+extern int DVDLowReadDiskID(void *buffer, void *callback);
 extern int DVDLowUnencryptedReadAsync(void *buffer, int length, int input, void *callback);
 extern int DVDLowAsyncIoctl(void *buffer, void *callback);
 extern void DVDLowOpenPartition(unsigned int partition, int arg1, int arg2, int arg3, void *buffer, void *callback);
@@ -357,7 +360,7 @@ void __OSLaunchMenu(void)
   state.b1 = b1;
   state.b2 = b2;
   state.b3 = b3;
-  result = ((int (*)(const char *, int, unsigned char, unsigned char, unsigned char)) IOS_Open)(&lbl_80558F40, 0, b2, b1, b0);
+  result = ((int (*)(const char *, int, unsigned char, unsigned char, unsigned char)) IOS_Open)(&lbl_80558F40, error, b2, b1, b0);
   state.fd = result;
   if (result < 0)
   {
