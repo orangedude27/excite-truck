@@ -64,9 +64,8 @@ typedef struct Unk0x18 {
     s32 unk_0x14; /* colorBottom */
 } Unk0x18;
 static Unk0x18 gQueuedQuadEntries[0x100];
-static f32 sLayoutBoxes[2][5];
-#define gScreenLayoutBox sLayoutBoxes[0]
-#define sFullScreenLayoutBox sLayoutBoxes[1]
+static f32 gScreenLayoutBox[5];
+static f32 sFullScreenLayoutBox[5];
 static f32 regionAnchorRecords[20];
 static f32 gLayoutRegionTops[4][6];
 extern void drawGradientQuad(f32, f32, f32, f32, s32, s32);
@@ -1902,17 +1901,18 @@ void fn_80011A5C(s32 numPlayers)
     divY = ((count > 1) + 1) * 2;
     divX = ((count > 2) + 1) * 2;
     for (i = 0; i < count; i++) {
-        regionAnchorRecords[i * 5 + 0] = sp[i][0];
-        regionAnchorRecords[i * 5 + 1] = sp[i][1];
-        regionAnchorRecords[i * 5 + 2] = sp[i][2];
-        regionAnchorRecords[i * 5 + 3] = sp[i][3];
-        regionAnchorRecords[i * 5 + 4] = sp[i][4];
-        gLayoutRegionTops[i][0] = (480.0f / (f32)divY) - sp[i][0];
-        gLayoutRegionTops[i][3] = (-480.0f / (f32)divY) + sp[i][3];
-        gLayoutRegionTops[i][1] = (-640.0f / (f32)divX) + sp[i][1];
-        gLayoutRegionTops[i][2] = (640.0f / (f32)divX) - sp[i][2];
-        gLayoutRegionTops[i][4] = (gLayoutRegionTops[i][1] + gLayoutRegionTops[i][2]) / 2.0f;
-        gLayoutRegionTops[i][5] = (gLayoutRegionTops[i][0] + gLayoutRegionTops[i][3]) / 2.0f;
+        s32 j;
+        f32 *dst = &regionAnchorRecords[i * 5];
+        f32 *reg = gLayoutRegionTops[i];
+        for (j = 0; j < 5; j++) {
+            dst[j] = sp[i][j];
+        }
+        reg[0] = (480.0f / (f32)divY) - sp[i][0];
+        reg[3] = (-480.0f / (f32)divY) + sp[i][3];
+        reg[1] = (-640.0f / (f32)divX) + sp[i][1];
+        reg[2] = (640.0f / (f32)divX) - sp[i][2];
+        reg[4] = (reg[1] + reg[2]) / 2.0f;
+        reg[5] = (reg[0] + reg[3]) / 2.0f;
     }
     lbl_8055D4A4 = 1;
 }
