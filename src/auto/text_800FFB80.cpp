@@ -87,7 +87,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
     extern void OSRestoreInterrupts(int);
     extern void pushNodeOntoListAtomic(void*, void*);
     extern const char soundInstanceManagerFile[];
-    extern const char lbl_803276B0[];
+    extern const char nullPointerMsgA[];
     extern const char linkListFileA[];
     extern const char lbl_803257B0[];
     extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void*, void*);
@@ -109,7 +109,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
     Shutdown__Q46nw4hbm3snd6detail10BasicSoundFv(self);
     player = *(struct WaveSoundPlayer **)((char *)self + 0x1B0);
     if (self == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(soundInstanceManagerFile, 0x86, lbl_803276B0);
+        Panic__Q26nw4hbm2dbFPCciPCce(soundInstanceManagerFile, 0x86, nullPointerMsgA);
     interrupts = OSDisableInterrupts();
     if (player->activeList.head == 0) {
         OSRestoreInterrupts(interrupts);
