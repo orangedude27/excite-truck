@@ -22,7 +22,7 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
-extern const float lbl_80563190, lbl_80563194, lbl_80563198, lbl_8056319C, lbl_805631A0, lbl_805631A4, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
+extern const float lbl_80563190, sideLeft, lbl_80563198, lbl_8056319C, lbl_805631A0, lbl_805631A4, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
 #pragma dont_inline on
 extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
 extern int sScreenWidth;
@@ -50,13 +50,13 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
 /* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */ void drawSplitScreenDivider(void) {
     DrawList_beginProjection(-1);
     beginDrawListPass(0x20);
-    drawSplitScreenVertex(-1, 0, lbl_80563194, lbl_805631A8, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, sideLeft, lbl_805631A8, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 0, lbl_805631B8, lbl_805631A8, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 1, lbl_80563194, lbl_805631BC, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 1, sideLeft, lbl_805631BC, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 1, lbl_805631B8, lbl_805631BC, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 0, lbl_80563194, lbl_805631C0, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, sideLeft, lbl_805631C0, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 0, lbl_805631B8, lbl_805631C0, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 1, lbl_80563194, lbl_805631B8, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 1, sideLeft, lbl_805631B8, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 1, lbl_805631B8, lbl_805631B8, lbl_805631A8, lbl_805631A8);
     DrawList_endMeshPass();
     DrawList_RestoreNormalMode();
@@ -121,7 +121,7 @@ void drawSplitScreenRacerProgress(void) {
             alpha = (int)(lbl_805631A8 + t * alphaScale255);
             color1 = ((unsigned int)alpha << 24) | (((i == 0) ? 0xFFFF0000U : 0xFF0000FFU) & 0x00FFFFFFU);
             color2 = color1 & 0xFF7F7F7FU;
-            side = (i == 0) ? lbl_80563194 : lbl_805631B8;
+            side = (i == 0) ? sideLeft : lbl_805631B8;
             scale = iconScale3;
             iconW = side * scale;
             iconH = iconHeightBase * (iconWidthScale * scale);
@@ -273,9 +273,9 @@ void drawSplitScreenStartFinishText(void) {
     cam.c = src->c;
     cam.d = src->d;
     buildOrthoProjectionMatrix(&buf);
-    buf.m[3] *= lbl_80563194;
-    buf.m[4] *= lbl_80563194;
-    buf.m[5] *= lbl_80563194;
+    buf.m[3] *= sideLeft;
+    buf.m[4] *= sideLeft;
+    buf.m[5] *= sideLeft;
     DrawList_loadMatrix(&buf);
     if ((signed char)lbl_8055ED70 == 0) {
         initLocalizedMessage(lbl_804891D0, lbl_8033BC18);
