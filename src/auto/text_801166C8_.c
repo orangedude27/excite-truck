@@ -9543,7 +9543,6 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
     } \
 } while (0)
 #pragma push
-#pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs on
 #pragma opt_lifetimes on
