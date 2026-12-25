@@ -1004,66 +1004,61 @@ static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
 #pragma push
 #pragma opt_common_subs off
 extern "C" void drawMeshWireframe(void *arg0, const float *arg1) {
-    int color;
     int count = *(int *)((char *)arg0 + 0x18);
-    int i = 0;
-    if (count > 0) {
-        color = gWireframeColor;
-        for (; i < count; i++) {
-            int *indices = (int *)(*(char **)((char *)arg0 + 0x48) + i * 0x14);
-            int ia = indices[0];
-            int ib = indices[1];
-            Vec3f a = (*(Vec3f **)((char *)arg0 + 0x24))[ia];
-            Vec3f b = (*(Vec3f **)((char *)arg0 + 0x24))[ib];
-            Vec3f outA;
-            Vec3f outB;
-            {
-                const float *m = arg1;
-                const Vec3f *src = &a;
-                Vec3f *dst = &outA;
-                if (dst == src) {
-                    float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
-                    m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
-                    m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
-                    m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
-                    dst->x = (z * m6) + ((x * m0) + (y * m3));
-                    dst->y = (z * m7) + ((x * m1) + (y * m4));
-                    dst->z = (z * m8) + ((x * m2) + (y * m5));
-                } else {
-                    float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
-                    m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
-                    m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
-                    m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
-                    dst->x = (z * m6) + ((x * m0) + (y * m3));
-                    dst->y = (z * m7) + ((x * m1) + (y * m4));
-                    dst->z = (z * m8) + ((x * m2) + (y * m5));
-                }
-                { float x = dst->x + m[9]; float y = dst->y + m[10]; float z = dst->z + m[11]; dst->x = x; dst->y = y; dst->z = z; }
+    for (int i = 0; i < count; i++) {
+        int *indices = (int *)(*(char **)((char *)arg0 + 0x48) + i * 0x14);
+        int ia = indices[0];
+        int ib = indices[1];
+        Vec3f a = (*(Vec3f **)((char *)arg0 + 0x24))[ia];
+        Vec3f b = (*(Vec3f **)((char *)arg0 + 0x24))[ib];
+        Vec3f outA;
+        Vec3f outB;
+        {
+            const float *m = arg1;
+            const Vec3f *src = &a;
+            Vec3f *dst = &outA;
+            if (dst == src) {
+                float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
+                m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
+                m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
+                m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
+                dst->x = (z * m6) + ((x * m0) + (y * m3));
+                dst->y = (z * m7) + ((x * m1) + (y * m4));
+                dst->z = (z * m8) + ((x * m2) + (y * m5));
+            } else {
+                float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
+                m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
+                m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
+                m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
+                dst->x = (z * m6) + ((x * m0) + (y * m3));
+                dst->y = (z * m7) + ((x * m1) + (y * m4));
+                dst->z = (z * m8) + ((x * m2) + (y * m5));
             }
-            {
-                const float *m = arg1;
-                const Vec3f *src = &b;
-                Vec3f *dst = &outB;
-                if (dst == src) {
-                    float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
-                    m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
-                    m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
-                    m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
-                    dst->x = (z * m6) + ((x * m0) + (y * m3));
-                    dst->y = (z * m7) + ((x * m1) + (y * m4));
-                    dst->z = (z * m8) + ((x * m2) + (y * m5));
-                } else {
-                    float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
-                    m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
-                    m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
-                    m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
-                    dst->x = (z * m6) + ((x * m0) + (y * m3));
-                    dst->y = (z * m7) + ((x * m1) + (y * m4));
-                    dst->z = (z * m8) + ((x * m2) + (y * m5));
-                }
-                { float x = dst->x + m[9]; float y = dst->y + m[10]; float z = dst->z + m[11]; dst->x = x; dst->y = y; dst->z = z; }
-            }
-            drawSolidBeam(&outA.x, &outB.x, color, lbl_80562948);
+            { float x = dst->x + m[9]; float y = dst->y + m[10]; float z = dst->z + m[11]; dst->x = x; dst->y = y; dst->z = z; }
         }
+        {
+            const float *m = arg1;
+            const Vec3f *src = &b;
+            Vec3f *dst = &outB;
+            if (dst == src) {
+                float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
+                m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
+                m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
+                m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
+                dst->x = (z * m6) + ((x * m0) + (y * m3));
+                dst->y = (z * m7) + ((x * m1) + (y * m4));
+                dst->z = (z * m8) + ((x * m2) + (y * m5));
+            } else {
+                float m3, y, x, m0, m1, m4, z, m6, m7, m2, m5, m8;
+                m3 = m[3]; y = src->y; m4 = m[4]; m5 = m[5];
+                m0 = m[0]; x = src->x; m1 = m[1]; m2 = m[2];
+                m6 = m[6]; z = src->z; m7 = m[7]; m8 = m[8];
+                dst->x = (z * m6) + ((x * m0) + (y * m3));
+                dst->y = (z * m7) + ((x * m1) + (y * m4));
+                dst->z = (z * m8) + ((x * m2) + (y * m5));
+            }
+            { float x = dst->x + m[9]; float y = dst->y + m[10]; float z = dst->z + m[11]; dst->x = x; dst->y = y; dst->z = z; }
+        }
+        drawSolidBeam(&outA.x, &outB.x, gWireframeColor, lbl_80562948);
     }
 }
