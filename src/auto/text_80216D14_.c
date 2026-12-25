@@ -127,7 +127,7 @@ void clearUiKeySoundSuppression(void) {
     gUiKeySoundSuppressed = 0;
 }
 
-extern char lbl_8055B868[];
+extern char sImgExtSuffix[];
 extern char lbl_8055B870[];
 extern char lbl_8033D808[];
 extern int isResourceRegistered(char *);
@@ -137,7 +137,7 @@ extern void uiContextRelease();
 extern void gxCanvasCreateDefault(void *, int, int);
 extern int stricmp(char *, char *);
 extern char *strstr(char *, char *);
-__declspec(section ".sdata") extern char lbl_8055B868[];
+__declspec(section ".sdata") extern char sImgExtSuffix[];
 __declspec(section ".sdata") extern char lbl_8055B870[];
 #pragma push
 #pragma cplusplus on
@@ -186,7 +186,7 @@ extern "C" void *UiGroup_Init(void *arg0, char *backgroundPath, int originX, int
     *(int *)(group + 4) = 0;
     *(int *)(group + 8) = 0;
     if (backgroundPath != (char *)0 && (signed char)*backgroundPath != 0) {
-        if (strstr(backgroundPath, lbl_8055B868 /* ".img" */) != (char *)0) {
+        if (strstr(backgroundPath, sImgExtSuffix /* ".img" */) != (char *)0) {
             if (isResourceRegistered(backgroundPath) != 0) {
                 *(int *)(group + 8) = gxGetImageArt(backgroundPath);
             } else {
