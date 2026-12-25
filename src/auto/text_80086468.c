@@ -4825,7 +4825,7 @@ void UUSB_Register(tUUSB *uusb) {
     extern u8 sUusbVidPidOverrideEnable;
     extern s32 sUusbOverrideVid;
     extern s32 sUusbOverridePid;
-    extern s32 lbl_80558FF0;
+    extern s32 sUusbOpenPending;
     register char *report = hcisuLogReadIntrDataCBStr;
     u8 *c = (u8 *)&gUusbControlBlock;
     u8 pool0;
@@ -4886,13 +4886,13 @@ void UUSB_Register(tUUSB *uusb) {
     GKIDisable();
     ((u8 *)&gUusbControlBlock)[0x29] = 4;
     GKI_enableRVL();
-    lbl_80558FF0 = 1;
+    sUusbOpenPending = 1;
 }
 
 
 void UUSB_Open(tUUSB *uusb, void *callback) {
     extern char hcisuLogReadIntrDataCBStr[];
-    extern s32 lbl_80558FF0;
+    extern s32 sUusbOpenPending;
     register uusb_cb_t *controlBlock = &gUusbControlBlock;
     register char *logBase = hcisuLogReadIntrDataCBStr;
     u8 *controlBytes = (u8 *)controlBlock;
@@ -4919,7 +4919,7 @@ open_device:
     GKI_enableRVL();
     uusb_issue_intr_read();
     uusb_issue_bulk_read();
-    lbl_80558FF0 = 0;
+    sUusbOpenPending = 0;
 
 done:
     return;
@@ -5222,7 +5222,7 @@ void btuPeriodicAlarmCallback(void) {
 #undef btuMsgHandlerStack
 }
 
-extern s32 lbl_80558FF0;
+extern s32 sUusbOpenPending;
 extern char uusbHcisuIfTbl[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
@@ -5247,7 +5247,7 @@ int bteInitStack(void) {
 wait_delay:
     ((void (*)(s32))gkiDelay)(100);
 wait_check:
-    if (lbl_80558FF0 != 0) { goto wait_delay; }
+    if (sUusbOpenPending != 0) { goto wait_delay; }
     initBteLayers();
     startTime = __OSGetSystemTime();
     timeLo = (u32)startTime;

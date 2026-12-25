@@ -1616,7 +1616,7 @@ extern u32 uusbCloseNoop(void);
 
 void bteLogMsg3(u32 traceMask, void *format);
 
-extern s32 lbl_80558FF0;
+extern s32 sUusbOpenPending;
 extern char uusbHcisuIfTbl[];
 extern u8 lbl_80559048;
 extern void initBteLayers();

@@ -1712,7 +1712,7 @@ extern void bteLogMsg3(u32 traceMask, void *format);
 extern void bteLogMsg6(u32 traceMask, void *format, s32 p1, s32 p2, u16 p3, u16 p4, u8 p5, u16 p6);
 
 
-extern s32 lbl_80558FF0;
+extern s32 sUusbOpenPending;
 extern char uusbHcisuIfTbl[];
 extern u8 lbl_80559048;
 extern void initBteLayers();
