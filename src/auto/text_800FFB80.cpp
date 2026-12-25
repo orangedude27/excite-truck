@@ -198,9 +198,8 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9WaveSoundFi_800FFD24(voi
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((unsigned char*)priorityList + 4, &insertPos, listNode);
 }
 #pragma opt_propagation reset
-/* Return non-zero when this WaveSound's +0x1AC field is set (the value passed
- * to waveSoundDetachHandle, cleared by the constructor constructWaveSound). */
-/* Return 1 when this wave sound has a temp special handle attached (WaveSound::mTempSpecialHandle at +0x1AC, non-null), else 0. */ extern "C" int isWaveSoundTempSpecialHandleAttached(void *waveSound) {
+/* Return 1 when this wave sound has a temp special handle attached (WaveSound::mTempSpecialHandle at +0x1AC, non-null), else 0. */
+extern "C" int isWaveSoundTempSpecialHandleAttached(void *waveSound) {
     return *(int *)((char *)waveSound + 0x1AC) != 0;
 }
 
