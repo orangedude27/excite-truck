@@ -195,35 +195,6 @@ static inline void mtx_to_quat(float m[3][3], float *q) {
         dst[i] = q3; dst[3] = q0; dst[j] = q1; dst[k] = q2;
     }
 }
-static inline void mtx_to_quat_v(float m[3][3], float *q) {
-    register float *dst asm("r31");
-    float sum = m[0][0] + m[1][1] + m[2][2];
-    float sn, inv, q3, q0, q1, q2;
-    int i, j, k;
-    if (sum > lbl_80562970) {
-        sn = (float)mslSqrt(sOneFloat + sum);
-        inv = lbl_80562974 / sn;
-        q3 = lbl_80562974 * sn;
-        q0 = inv * (m[1][2] - m[2][1]);
-        q1 = inv * (m[2][0] - m[0][2]);
-        q2 = inv * (m[0][1] - m[1][0]);
-        q[3] = q3; q[0] = q0; q[1] = q1; q[2] = q2;
-    } else {
-        dst = q;
-        i = 0;
-        if (*(volatile float *)&m[1][1] > *(volatile float *)&m[0][0]) i = 1;
-        if (m[2][2] > m[i][i]) i = 2;
-        j = (i + 1) % 3;
-        k = (j + 1) % 3;
-        sn = (float)mslSqrt(sOneFloat + (m[i][i] - (m[j][j] + m[k][k])));
-        inv = lbl_80562974 / sn;
-        q3 = lbl_80562974 * sn;
-        q0 = inv * (m[j][k] - m[k][j]);
-        q1 = inv * (m[i][j] + m[j][i]);
-        q2 = inv * (m[i][k] + m[k][i]);
-        dst[i] = q3; dst[3] = q0; dst[j] = q1; dst[k] = q2;
-    }
-}
 #pragma scheduling invalid_target
 /* Returns factor raised to the non-negative integer power count by repeated multiplication from 1.0f. */ f32 floatPow(s32 count, f32 factor) {
     // Return factor^count for non-negative count (accumulates from 1.0f).
