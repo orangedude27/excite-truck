@@ -5691,7 +5691,7 @@ void bta_sys_init(void) {
 
 /* Dispatches a BTA system event to the registered handler for its subsystem id, or frees it if unhandled/disabled. */
 void bta_sys_event(BT_HDR *msg) {
-    extern char lbl_80315010[];
+    extern char btaGotEventLogStr[];
     extern char lbl_80315024[];
     extern u8 sBtaSys[];
     extern void bteLogMsg1(u32, void *, u16);
@@ -5700,7 +5700,7 @@ void bta_sys_event(BT_HDR *msg) {
     u8 shouldFree = 1;
 
     if (sBtaTraceLevel >= 4)
-        bteLogMsg1(0x503, lbl_80315010, msg->event);
+        bteLogMsg1(0x503, btaGotEventLogStr, msg->event);
     subsystemId = msg->event >> 8;
     /* sBtaSys+0x7E: system disabled flag */
     if (sBtaSys[0x7E] != 0) {
