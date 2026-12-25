@@ -29,10 +29,16 @@ typedef struct Rec2_801A7A5C {
     unsigned char pad[3];
 } Rec2_801A7A5C;
 typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
-static Rec_801A7A5C sCurrControllerRows[4];
-static Rec_801A7A5C sPrevControllerRows[4];
-static Tail_801A7A5C sCurrPointerCopy;
-static Tail_801A7A5C sPrevPointerCopy;
+static struct {
+    Rec_801A7A5C curr[4];
+    Rec_801A7A5C prev[4];
+    Tail_801A7A5C ptr;
+    Tail_801A7A5C prevPtr;
+} sControllerState;
+#define sCurrControllerRows (sControllerState.curr)
+#define sPrevControllerRows (sControllerState.prev)
+#define sCurrPointerCopy (sControllerState.ptr)
+#define sPrevPointerCopy (sControllerState.prevPtr)
 extern unsigned char sPointerState[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
 extern int sScreenWidth; /* screen width (640) */
 extern int sScreenHeight; /* screen height (480) */
@@ -1007,163 +1013,134 @@ float fn_801A85E8(void *arg0)
   ((struct Config *) (base + 0x320))->flags[2] = saved.bytes[10];
   return result;
 }
-int fn_801A8A10(void *arg0)
-{
-  struct Row
-  {
-    float floats[8];
-    unsigned char bytes[32];
-    unsigned int words[8];
-    unsigned char last;
-  };
-  struct Config
-  {
-    float value0;
-    float value1;
-    unsigned char flags[3];
-  };
-  struct Row *output;
-  struct Config *config;
-  volatile char *base;
-  struct Row *row;
-  struct Row *source;
-  volatile char *sourceBase;
-  struct Config *active;
-  struct Row snapshot;
-  union 
-  {
-    unsigned int words[3];
-    float values[2];
-    unsigned char bytes[12];
-  } saved;
-  unsigned short index;
-  int result;
-  if ((*((int *) arg0)) == 1)
-  {
-    return 0;
-  }
-  base = (volatile char *) gControllerConfig;
-  index = *((int *) (((char *) arg0) + 4));
-  row = (struct Row *) (base + (index * 0x64));
-  snapshot = *row;
-  output = (struct Row *) (base + ((*((int *) (((char *) arg0) + (4 & 0xFFu)))) * 0x64));
-  sourceBase = ((volatile char *) gControllerConfig) + 0x190;
-  source = (struct Row *) (sourceBase + (index * 0x64));
-  row->floats[0] = *((volatile float *) (sourceBase + (index * 0x64)));
-  output->floats[1] = source->floats[1];
-  output->floats[2] = source->floats[2];
-  output->floats[3] = source->floats[3];
-  output->floats[4] = source->floats[4];
-  output->floats[5] = source->floats[5];
-  output->floats[6] = source->floats[6];
-  output->floats[7] = source->floats[7];
-  output->bytes[0] = source->bytes[0];
-  output->bytes[1] = source->bytes[1];
-  output->bytes[2] = source->bytes[2];
-  output->bytes[3] = source->bytes[3];
-  output->bytes[4] = source->bytes[4];
-  output->bytes[5] = source->bytes[5];
-  output->bytes[6] = source->bytes[6];
-  output->bytes[7] = source->bytes[7];
-  output->bytes[8] = source->bytes[8];
-  output->bytes[9] = source->bytes[9];
-  output->bytes[10] = source->bytes[10];
-  output->bytes[11] = source->bytes[11];
-  output->bytes[12] = source->bytes[12];
-  output->bytes[13] = source->bytes[13];
-  output->bytes[14] = source->bytes[14];
-  output->bytes[15] = source->bytes[15];
-  output->bytes[16] = source->bytes[16];
-  output->bytes[17] = source->bytes[17];
-  output->bytes[18] = source->bytes[18];
-  output->bytes[19] = source->bytes[19];
-  output->bytes[20] = source->bytes[20];
-  output->bytes[21] = source->bytes[21];
-  output->bytes[22] = source->bytes[22];
-  output->bytes[23] = source->bytes[23];
-  output->bytes[24] = source->bytes[24];
-  output->bytes[25] = source->bytes[25];
-  output->bytes[26] = source->bytes[26];
-  output->bytes[27] = source->bytes[27];
-  output->bytes[28] = source->bytes[28];
-  output->bytes[29] = source->bytes[29];
-  output->bytes[30] = source->bytes[30];
-  output->bytes[31] = source->bytes[31];
-  output->words[0] = source->words[0];
-  output->words[1] = source->words[1];
-  output->words[2] = source->words[2];
-  output->words[3] = source->words[3];
-  output->words[4] = source->words[4];
-  output->words[5] = source->words[5];
-  output->words[6] = source->words[6];
-  output->words[7] = source->words[7];
-  output->last = source->last;
-  config = (struct Config *) (base + 0x320);
-  active = (struct Config *) (base + 0x32C);
-  saved.words[0] = ((unsigned int *) config)[0];
-  saved.words[1] = ((unsigned int *) config)[1];
-  saved.words[2] = ((unsigned int *) config)[2];
-  config->value0 = active->value0;
-  config->value1 = active->value1;
-  config->flags[0] = active->flags[0];
-  config->flags[1] = active->flags[1];
-  config->flags[2] = active->flags[2];
-  result = isControlValuePressed();
-  row->floats[0] = snapshot.floats[0];
-  output->floats[1] = snapshot.floats[1];
-  output->floats[2] = snapshot.floats[2];
-  output->floats[3] = snapshot.floats[3];
-  output->floats[4] = snapshot.floats[4];
-  output->floats[5] = snapshot.floats[5];
-  output->floats[6] = snapshot.floats[6];
-  output->floats[7] = snapshot.floats[7];
-  output->bytes[0] = snapshot.bytes[0];
-  output->bytes[1] = snapshot.bytes[1];
-  output->bytes[2] = snapshot.bytes[2];
-  output->bytes[3] = snapshot.bytes[3];
-  output->bytes[4] = snapshot.bytes[4];
-  output->bytes[5] = snapshot.bytes[5];
-  output->bytes[6] = snapshot.bytes[6];
-  output->bytes[7] = snapshot.bytes[7];
-  output->bytes[8] = snapshot.bytes[8];
-  output->bytes[9] = snapshot.bytes[9];
-  output->bytes[10] = snapshot.bytes[10];
-  output->bytes[11] = snapshot.bytes[11];
-  output->bytes[12] = snapshot.bytes[12];
-  output->bytes[13] = snapshot.bytes[13];
-  output->bytes[14] = snapshot.bytes[14];
-  output->bytes[15] = snapshot.bytes[15];
-  output->bytes[16] = snapshot.bytes[16];
-  output->bytes[17] = snapshot.bytes[17];
-  output->bytes[18] = snapshot.bytes[18];
-  output->bytes[19] = snapshot.bytes[19];
-  output->bytes[20] = snapshot.bytes[20];
-  output->bytes[21] = snapshot.bytes[21];
-  output->bytes[22] = snapshot.bytes[22];
-  output->bytes[23] = snapshot.bytes[23];
-  output->bytes[24] = snapshot.bytes[24];
-  output->bytes[25] = snapshot.bytes[25];
-  output->bytes[26] = snapshot.bytes[26];
-  output->bytes[27] = snapshot.bytes[27];
-  output->bytes[28] = snapshot.bytes[28];
-  output->bytes[29] = snapshot.bytes[29];
-  output->bytes[30] = snapshot.bytes[30];
-  output->bytes[31] = snapshot.bytes[31];
-  output->words[0] = snapshot.words[0];
-  output->words[1] = snapshot.words[1];
-  output->words[2] = snapshot.words[2];
-  output->words[3] = snapshot.words[3];
-  output->words[4] = snapshot.words[4];
-  output->words[5] = snapshot.words[5];
-  output->words[6] = snapshot.words[6];
-  output->words[7] = snapshot.words[7];
-  output->last = snapshot.last;
-  config->value0 = saved.values[0];
-  config->value1 = saved.values[1];
-  config->flags[0] = saved.bytes[8];
-  config->flags[1] = saved.bytes[9];
-  config->flags[2] = saved.bytes[10];
-  return result;
+int fn_801A8A10(void *arg0) {
+    Rec_801A7A5C snapshot;
+    Tail_801A7A5C saved;
+    int idx;
+    int result;
+
+    if (*(int *)arg0 == 1) {
+        return 0;
+    }
+
+    idx = ((int *)arg0)[1];
+    snapshot = sCurrControllerRows[idx];
+    saved = sCurrPointerCopy;
+    sCurrControllerRows[idx].f[0] = sPrevControllerRows[idx].f[0];
+    sCurrControllerRows[idx].f[1] = sPrevControllerRows[idx].f[1];
+    sCurrControllerRows[idx].f[2] = sPrevControllerRows[idx].f[2];
+    sCurrControllerRows[idx].f[3] = sPrevControllerRows[idx].f[3];
+    sCurrControllerRows[idx].f[4] = sPrevControllerRows[idx].f[4];
+    sCurrControllerRows[idx].f[5] = sPrevControllerRows[idx].f[5];
+    sCurrControllerRows[idx].f[6] = sPrevControllerRows[idx].f[6];
+    sCurrControllerRows[idx].f[7] = sPrevControllerRows[idx].f[7];
+    sCurrControllerRows[idx].b[0] = sPrevControllerRows[idx].b[0];
+    sCurrControllerRows[idx].b[1] = sPrevControllerRows[idx].b[1];
+    sCurrControllerRows[idx].b[2] = sPrevControllerRows[idx].b[2];
+    sCurrControllerRows[idx].b[3] = sPrevControllerRows[idx].b[3];
+    sCurrControllerRows[idx].b[4] = sPrevControllerRows[idx].b[4];
+    sCurrControllerRows[idx].b[5] = sPrevControllerRows[idx].b[5];
+    sCurrControllerRows[idx].b[6] = sPrevControllerRows[idx].b[6];
+    sCurrControllerRows[idx].b[7] = sPrevControllerRows[idx].b[7];
+    sCurrControllerRows[idx].b[8] = sPrevControllerRows[idx].b[8];
+    sCurrControllerRows[idx].b[9] = sPrevControllerRows[idx].b[9];
+    sCurrControllerRows[idx].b[10] = sPrevControllerRows[idx].b[10];
+    sCurrControllerRows[idx].b[11] = sPrevControllerRows[idx].b[11];
+    sCurrControllerRows[idx].b[12] = sPrevControllerRows[idx].b[12];
+    sCurrControllerRows[idx].b[13] = sPrevControllerRows[idx].b[13];
+    sCurrControllerRows[idx].b[14] = sPrevControllerRows[idx].b[14];
+    sCurrControllerRows[idx].b[15] = sPrevControllerRows[idx].b[15];
+    sCurrControllerRows[idx].b[16] = sPrevControllerRows[idx].b[16];
+    sCurrControllerRows[idx].b[17] = sPrevControllerRows[idx].b[17];
+    sCurrControllerRows[idx].b[18] = sPrevControllerRows[idx].b[18];
+    sCurrControllerRows[idx].b[19] = sPrevControllerRows[idx].b[19];
+    sCurrControllerRows[idx].b[20] = sPrevControllerRows[idx].b[20];
+    sCurrControllerRows[idx].b[21] = sPrevControllerRows[idx].b[21];
+    sCurrControllerRows[idx].b[22] = sPrevControllerRows[idx].b[22];
+    sCurrControllerRows[idx].b[23] = sPrevControllerRows[idx].b[23];
+    sCurrControllerRows[idx].b[24] = sPrevControllerRows[idx].b[24];
+    sCurrControllerRows[idx].b[25] = sPrevControllerRows[idx].b[25];
+    sCurrControllerRows[idx].b[26] = sPrevControllerRows[idx].b[26];
+    sCurrControllerRows[idx].b[27] = sPrevControllerRows[idx].b[27];
+    sCurrControllerRows[idx].b[28] = sPrevControllerRows[idx].b[28];
+    sCurrControllerRows[idx].b[29] = sPrevControllerRows[idx].b[29];
+    sCurrControllerRows[idx].b[30] = sPrevControllerRows[idx].b[30];
+    sCurrControllerRows[idx].b[31] = sPrevControllerRows[idx].b[31];
+    sCurrControllerRows[idx].w[0] = sPrevControllerRows[idx].w[0];
+    sCurrControllerRows[idx].w[1] = sPrevControllerRows[idx].w[1];
+    sCurrControllerRows[idx].w[2] = sPrevControllerRows[idx].w[2];
+    sCurrControllerRows[idx].w[3] = sPrevControllerRows[idx].w[3];
+    sCurrControllerRows[idx].w[4] = sPrevControllerRows[idx].w[4];
+    sCurrControllerRows[idx].w[5] = sPrevControllerRows[idx].w[5];
+    sCurrControllerRows[idx].w[6] = sPrevControllerRows[idx].w[6];
+    sCurrControllerRows[idx].w[7] = sPrevControllerRows[idx].w[7];
+    sCurrControllerRows[idx].c = sPrevControllerRows[idx].c;
+
+    sCurrPointerCopy.x = sPrevPointerCopy.x;
+    sCurrPointerCopy.y = sPrevPointerCopy.y;
+    sCurrPointerCopy.a = sPrevPointerCopy.a;
+    sCurrPointerCopy.b = sPrevPointerCopy.b;
+    sCurrPointerCopy.c = sPrevPointerCopy.c;
+
+    result = ((int (*)(void *))isControlValuePressed)(arg0);
+
+    sCurrControllerRows[idx].f[0] = snapshot.f[0];
+    sCurrControllerRows[idx].f[1] = snapshot.f[1];
+    sCurrControllerRows[idx].f[2] = snapshot.f[2];
+    sCurrControllerRows[idx].f[3] = snapshot.f[3];
+    sCurrControllerRows[idx].f[4] = snapshot.f[4];
+    sCurrControllerRows[idx].f[5] = snapshot.f[5];
+    sCurrControllerRows[idx].f[6] = snapshot.f[6];
+    sCurrControllerRows[idx].f[7] = snapshot.f[7];
+    sCurrControllerRows[idx].b[0] = snapshot.b[0];
+    sCurrControllerRows[idx].b[1] = snapshot.b[1];
+    sCurrControllerRows[idx].b[2] = snapshot.b[2];
+    sCurrControllerRows[idx].b[3] = snapshot.b[3];
+    sCurrControllerRows[idx].b[4] = snapshot.b[4];
+    sCurrControllerRows[idx].b[5] = snapshot.b[5];
+    sCurrControllerRows[idx].b[6] = snapshot.b[6];
+    sCurrControllerRows[idx].b[7] = snapshot.b[7];
+    sCurrControllerRows[idx].b[8] = snapshot.b[8];
+    sCurrControllerRows[idx].b[9] = snapshot.b[9];
+    sCurrControllerRows[idx].b[10] = snapshot.b[10];
+    sCurrControllerRows[idx].b[11] = snapshot.b[11];
+    sCurrControllerRows[idx].b[12] = snapshot.b[12];
+    sCurrControllerRows[idx].b[13] = snapshot.b[13];
+    sCurrControllerRows[idx].b[14] = snapshot.b[14];
+    sCurrControllerRows[idx].b[15] = snapshot.b[15];
+    sCurrControllerRows[idx].b[16] = snapshot.b[16];
+    sCurrControllerRows[idx].b[17] = snapshot.b[17];
+    sCurrControllerRows[idx].b[18] = snapshot.b[18];
+    sCurrControllerRows[idx].b[19] = snapshot.b[19];
+    sCurrControllerRows[idx].b[20] = snapshot.b[20];
+    sCurrControllerRows[idx].b[21] = snapshot.b[21];
+    sCurrControllerRows[idx].b[22] = snapshot.b[22];
+    sCurrControllerRows[idx].b[23] = snapshot.b[23];
+    sCurrControllerRows[idx].b[24] = snapshot.b[24];
+    sCurrControllerRows[idx].b[25] = snapshot.b[25];
+    sCurrControllerRows[idx].b[26] = snapshot.b[26];
+    sCurrControllerRows[idx].b[27] = snapshot.b[27];
+    sCurrControllerRows[idx].b[28] = snapshot.b[28];
+    sCurrControllerRows[idx].b[29] = snapshot.b[29];
+    sCurrControllerRows[idx].b[30] = snapshot.b[30];
+    sCurrControllerRows[idx].b[31] = snapshot.b[31];
+    sCurrControllerRows[idx].w[0] = snapshot.w[0];
+    sCurrControllerRows[idx].w[1] = snapshot.w[1];
+    sCurrControllerRows[idx].w[2] = snapshot.w[2];
+    sCurrControllerRows[idx].w[3] = snapshot.w[3];
+    sCurrControllerRows[idx].w[4] = snapshot.w[4];
+    sCurrControllerRows[idx].w[5] = snapshot.w[5];
+    sCurrControllerRows[idx].w[6] = snapshot.w[6];
+    sCurrControllerRows[idx].w[7] = snapshot.w[7];
+    sCurrControllerRows[idx].c = snapshot.c;
+
+    sCurrPointerCopy.x = saved.x;
+    sCurrPointerCopy.y = saved.y;
+    sCurrPointerCopy.a = saved.a;
+    sCurrPointerCopy.b = saved.b;
+    sCurrPointerCopy.c = saved.c;
+
+    return result;
 }
 #pragma pop
 
