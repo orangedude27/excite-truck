@@ -198,7 +198,7 @@ Material* Pane::FindMaterialByName(const char* findName, bool bRecursive) {
 }
 
 void Pane::CalculateMtx(const DrawInfo& drawInfo) {
-    // this doesnt even get referenced, an entirely new constant is generated lol
+    // MWCC ignores this precomputed value and regenerates the 1/255 constant anyway.
     const f32 invAlpha = 1.0f / 255.0f;
 
     // Panes that are hidden, and that the caller does not want calculated
