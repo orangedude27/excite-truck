@@ -1350,6 +1350,7 @@ struct SceneCars {
     CarRec recs[8];
     long count;
 };
+#pragma cplusplus off
 #pragma pop
 void fn_801E8F10(long arg0) {
     register long *e;
