@@ -1330,10 +1330,10 @@ extern void lbl_8032F350(void);
 }
 #pragma always_inline on
 static inline int BonusListenerList_Find(void *obj) {
+    int i;
     UnkFD34 *l = (UnkFD34 *)bonusListenerList;
-    void **p = (void **)l->items;
-    int i = 0;
-    for (; i < l->count; i++) {
+    void **p = (void **)((UnkFD34 *)bonusListenerList)[0].items;
+    for (i = 0; i < l->count; i++) {
         if (*p == obj) return i;
         p++;
     }
@@ -1355,56 +1355,19 @@ static inline void BonusListenerList_RemoveAt(int index) {
     }
     ((UnkFD34 *)bonusListenerList)[0].count = ((UnkFD34 *)bonusListenerList)[0].count - 1;
 }
-#pragma always_inline reset
-extern "C" void fn_8015857C(u32 arg0)
-{
-  UnkFD34 *l = (UnkFD34 *) bonusListenerList;
-  int index = 0;
-  int count = ((volatile UnkFD34 *) l)->count;
-  s32 *p = l->items;
-  for (; index < count; index++)
-  {
-    if (((u32) (*p)) == (arg0 & 0xFF))
-    {
-      if (((volatile UnkFD34 *) l)->count ^ 0)
-      {
-        goto found;
-      }
-      else
-      {
-        goto found;
-      }
-    }
-    p++;
-  }
-
-  index = -1;
-  found:
-  if (index == (-((short) 1)))
-  {
-    return;
-  }
-
-  if (index < 0)
-  {
-    return;
-  }
-  {
-    int c = ((volatile UnkFD34 *) l)->count;
-    int last;
-    if ((index + 1) > c)
-    {
-      return;
-    }
-    last = c - 1;
-    if (index != last)
-    {
-      s32 *items = ((UnkFD34 *) bonusListenerList)->items;
-      items[index] = items[last];
-    }
-    ((UnkFD34 *) bonusListenerList)->count = ((UnkFD34 *) bonusListenerList)->count - 1;
-  }
+#pragma inline_depth(8)
+#pragma auto_inline on
+#pragma dont_inline off
+#pragma always_inline on
+extern "C" void fn_8015857C(void *object) {
+    int index = BonusListenerList_Find(object);
+    if (index == -1) return;
+    BonusListenerList_RemoveAt(index);
 }
+#pragma always_inline reset
+#pragma dont_inline reset
+#pragma auto_inline reset
+#pragma inline_depth(smart)
 /* Index of a bonus event name in sBonusCategoryNames (15 entries) via stricmp, or -1 if absent. */ extern "C" s32 getBonusCategoryIndex(const char* name) {
     const char** entry = (const char**)sBonusCategoryNames;
     u32 index = 0;
