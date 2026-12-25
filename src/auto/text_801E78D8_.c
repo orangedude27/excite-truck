@@ -1310,49 +1310,6 @@ extern char lbl_804881E8[];
 extern void invalidateIndex(void *);
 extern void constructHeapVehicleRenderObject(void *, void *);
 extern void constructVehicleRenderObject(void *, void *);
-#pragma push
-#pragma dont_inline off
-#pragma cplusplus on
-struct CarTag {
-    long v;
-    inline CarTag() {}
-    inline CarTag(const CarTag &o) : v(o.v) {}
-};
-struct CarRec {
-    CarTag tag;
-    char str1[0x40];
-    char str2[0x20];
-    long a64;
-    long a68;
-    long a6c;
-    unsigned char c70;
-    long a74;
-};
-struct CarLoc {
-    CarRec r;
-    long idx;
-    inline CarLoc(const CarRec &rec, long i) : r(rec), idx(i) {}
-};
-struct CarCtx {
-    long w0;
-    long w1;
-    char pad0[0x10];
-    char pad[0x40];
-    char field58[0x10];
-    inline CarCtx(long a, long b) {
-        w0 = a;
-        w1 = b;
-        memset(pad, 0, 0x50);
-        invalidateIndex(field58);
-    }
-};
-struct SceneCars {
-    CarRec recs[8];
-    long count;
-};
-#pragma cplusplus off
-#pragma pop
-typedef int CarStructsGuard_;
 void fn_801E8F10(long arg0) {
     register long *e;
     volatile struct Loc78 loc;
