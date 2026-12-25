@@ -143,7 +143,7 @@ __declspec(section ".sdata") extern char sDialogBgName[];
 #pragma cplusplus on
 /* Constructs a UI menu group: stores its draw origin and the caller's options, makes a
  * default 4x4 canvas at +0xC, loads the background art named by backgroundPath (an
- * ".img" path, or "none" to mark the group as having no background) into +0x8, clears
+ * ".img" path, or "dialog" to mark the group as having no background) into +0x8, clears
  * the 32 sound-group bits at +0x46D and the selection list, then copies the identity UI
  * render matrix (from the shared UI context pushed here and released at the end) into
  * all 31 widget states at +0x6A0.
