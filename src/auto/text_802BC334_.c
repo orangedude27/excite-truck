@@ -140,144 +140,145 @@ void PSVECNormalize(const Vec *, Vec *);
 void queryGroundFromPointNoContext(void *, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
-void buildGroundAlignedTreeFrame(float *arg0, float *arg1, float *arg2, const float *arg3, const float *arg4)
+/* Build a tree's ground-aligned placement frame: orthonormalize the basis from the placement vectors, snap the position toward the ground, and write the ground point plus the scaled curve-basis frames. */
+void buildGroundAlignedTreeFrame(float *frame, float *outFrame, float *groundPoint, const float *placement, const float *curve)
 {
-    float sp14[3];
-    float sp8[3];
+    float groundProbe[3];
+    float basisOffset[3];
     volatile int pad;
     float scale;
     float basis6, basis7, basis8;
 
-    arg0[9] = arg3[0];
-    arg0[10] = 0.0f;
-    arg0[11] = arg3[1];
-    arg0[6] = arg3[2];
-    arg0[7] = 0.0f;
-    arg0[8] = arg3[3];
-    arg0[3] = 0.0f;
-    arg0[4] = 1.0f;
-    arg0[5] = 0.0f;
-    PSVECCrossProduct((Vec *)(arg0 + 3), (Vec *)(arg0 + 6), (Vec *)arg0);
-    sp14[0] = 0.0f;
-    sp14[1] = 1.0f;
-    sp14[2] = 0.0f;
-    queryGroundFromPointNoContext(arg0 + 9, (s32)sp14, 0);
-    arg2[0] = sp14[0];
-    arg2[1] = sp14[1];
-    arg2[2] = sp14[2];
-    arg0[10] -= scaledXZLength((void *)sp14, arg4[21]);
-    if (sp8 == (const float *)((const char *)arg4 + 0x34)) {
+    frame[9] = placement[0];
+    frame[10] = 0.0f;
+    frame[11] = placement[1];
+    frame[6] = placement[2];
+    frame[7] = 0.0f;
+    frame[8] = placement[3];
+    frame[3] = 0.0f;
+    frame[4] = 1.0f;
+    frame[5] = 0.0f;
+    PSVECCrossProduct((Vec *)(frame + 3), (Vec *)(frame + 6), (Vec *)frame);
+    groundProbe[0] = 0.0f;
+    groundProbe[1] = 1.0f;
+    groundProbe[2] = 0.0f;
+    queryGroundFromPointNoContext(frame + 9, (s32)groundProbe, 0);
+    groundPoint[0] = groundProbe[0];
+    groundPoint[1] = groundProbe[1];
+    groundPoint[2] = groundProbe[2];
+    frame[10] -= scaledXZLength((void *)groundProbe, curve[21]);
+    if (basisOffset == (const float *)((const char *)curve + 0x34)) {
         float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
-        m3 = arg0[3];
-        y = arg4[14];
-        m4 = arg0[4];
-        m5 = arg0[5];
-        m0 = arg0[0];
-        x = arg4[13];
-        m1 = arg0[1];
-        m2 = arg0[2];
-        m6 = arg0[6];
-        z = arg4[15];
-        m7 = arg0[7];
-        m8 = arg0[8];
-        sp8[0] = (z * m6) + ((x * m0) + (y * m3));
-        sp8[1] = (z * m7) + ((x * m1) + (y * m4));
-        sp8[2] = (z * m8) + ((x * m2) + (y * m5));
+        m3 = frame[3];
+        y = curve[14];
+        m4 = frame[4];
+        m5 = frame[5];
+        m0 = frame[0];
+        x = curve[13];
+        m1 = frame[1];
+        m2 = frame[2];
+        m6 = frame[6];
+        z = curve[15];
+        m7 = frame[7];
+        m8 = frame[8];
+        basisOffset[0] = (z * m6) + ((x * m0) + (y * m3));
+        basisOffset[1] = (z * m7) + ((x * m1) + (y * m4));
+        basisOffset[2] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        basis6 = arg0[6];
+        basis6 = frame[6];
         {
             float m6, m0, m3;
-            m3 = arg0[3];
-            m0 = arg0[0];
+            m3 = frame[3];
+            m0 = frame[0];
             m6 = basis6;
-            sp8[0] = (arg4[15] * m6) + ((arg4[13] * m0) + (arg4[14] * m3));
+            basisOffset[0] = (curve[15] * m6) + ((curve[13] * m0) + (curve[14] * m3));
         }
-        basis7 = arg0[7];
+        basis7 = frame[7];
         {
             float m7, m1, m4;
-            m4 = arg0[4];
-            m1 = arg0[1];
+            m4 = frame[4];
+            m1 = frame[1];
             m7 = basis7;
-            sp8[1] = (arg4[15] * m7) + ((arg4[13] * m1) + (arg4[14] * m4));
+            basisOffset[1] = (curve[15] * m7) + ((curve[13] * m1) + (curve[14] * m4));
             if (1) {}
         }
-        basis8 = arg0[8];
+        basis8 = frame[8];
         {
             float m8, m2, m5;
-            m5 = arg0[5];
-            m2 = arg0[2];
+            m5 = frame[5];
+            m2 = frame[2];
             m8 = basis8;
-            sp8[2] = (arg4[15] * m8) + ((arg4[13] * m2) + (arg4[14] * m5));
+            basisOffset[2] = (curve[15] * m8) + ((curve[13] * m2) + (curve[14] * m5));
         }
     }
-    scale = arg3[4];
-    sp8[0] *= scale;
-    sp8[1] *= scale;
-    sp8[2] *= scale;
-    arg1[9] = arg0[9] + sp8[0];
-    arg1[10] = arg0[10] + sp8[1];
-    arg1[11] = arg0[11] + sp8[2];
-    if ((arg1 + 6) == (const float *)((const char *)arg4 + 0x40)) {
+    scale = placement[4];
+    basisOffset[0] *= scale;
+    basisOffset[1] *= scale;
+    basisOffset[2] *= scale;
+    outFrame[9] = frame[9] + basisOffset[0];
+    outFrame[10] = frame[10] + basisOffset[1];
+    outFrame[11] = frame[11] + basisOffset[2];
+    if ((outFrame + 6) == (const float *)((const char *)curve + 0x40)) {
         float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
-        m3 = arg0[3];
-        y = arg4[17];
-        m4 = arg0[4];
-        m5 = arg0[5];
-        m0 = arg0[0];
-        x = arg4[16];
-        m1 = arg0[1];
-        m2 = arg0[2];
-        m6 = arg0[6];
-        z = arg4[18];
-        m7 = arg0[7];
-        m8 = arg0[8];
-        arg1[6] = (z * m6) + ((x * m0) + (y * m3));
-        arg1[7] = (z * m7) + ((x * m1) + (y * m4));
-        arg1[8] = (z * m8) + ((x * m2) + (y * m5));
+        m3 = frame[3];
+        y = curve[17];
+        m4 = frame[4];
+        m5 = frame[5];
+        m0 = frame[0];
+        x = curve[16];
+        m1 = frame[1];
+        m2 = frame[2];
+        m6 = frame[6];
+        z = curve[18];
+        m7 = frame[7];
+        m8 = frame[8];
+        outFrame[6] = (z * m6) + ((x * m0) + (y * m3));
+        outFrame[7] = (z * m7) + ((x * m1) + (y * m4));
+        outFrame[8] = (z * m8) + ((x * m2) + (y * m5));
     } else {
-        basis6 = arg0[6];
+        basis6 = frame[6];
         {
             float m6, m0, m3;
-            m3 = arg0[3];
-            m0 = arg0[0];
+            m3 = frame[3];
+            m0 = frame[0];
             m6 = basis6;
-            arg1[6] = (arg4[18] * m6) + ((arg4[16] * m0) + (arg4[17] * m3));
+            outFrame[6] = (curve[18] * m6) + ((curve[16] * m0) + (curve[17] * m3));
         }
-        basis7 = arg0[7];
+        basis7 = frame[7];
         {
             float m7, m1, m4;
-            m4 = arg0[4];
-            m1 = arg0[1];
+            m4 = frame[4];
+            m1 = frame[1];
             m7 = basis7;
-            arg1[7] = (arg4[18] * m7) + ((arg4[16] * m1) + (arg4[17] * m4));
+            outFrame[7] = (curve[18] * m7) + ((curve[16] * m1) + (curve[17] * m4));
             if (1) {}
         }
-        basis8 = arg0[8];
+        basis8 = frame[8];
         {
             float m8, m2, m5;
-            m5 = arg0[5];
-            m2 = arg0[2];
+            m5 = frame[5];
+            m2 = frame[2];
             m8 = basis8;
-            arg1[8] = (arg4[18] * m8) + ((arg4[16] * m2) + (arg4[17] * m5));
+            outFrame[8] = (curve[18] * m8) + ((curve[16] * m2) + (curve[17] * m5));
         }
     }
-    arg1[0] = 1.0f;
-    arg1[1] = 0.0f;
-    arg1[2] = 0.0f;
-    PSVECCrossProduct((Vec *)(arg1 + 6), (Vec *)arg1, (Vec *)(arg1 + 3));
-    PSVECCrossProduct((Vec *)(arg1 + 3), (Vec *)(arg1 + 6), (Vec *)arg1);
-    PSVECNormalize((Vec *)(arg1 + 3), (Vec *)(arg1 + 3));
-    PSVECNormalize((Vec *)arg1, (Vec *)arg1);
-    scale = arg3[4];
-    arg0[0] *= scale;
-    arg0[1] *= scale;
-    arg0[2] *= scale;
-    arg0[3] *= scale;
-    arg0[4] *= scale;
-    arg0[5] *= scale;
-    arg0[6] *= scale;
-    arg0[7] *= scale;
-    arg0[8] *= scale;
+    outFrame[0] = 1.0f;
+    outFrame[1] = 0.0f;
+    outFrame[2] = 0.0f;
+    PSVECCrossProduct((Vec *)(outFrame + 6), (Vec *)outFrame, (Vec *)(outFrame + 3));
+    PSVECCrossProduct((Vec *)(outFrame + 3), (Vec *)(outFrame + 6), (Vec *)outFrame);
+    PSVECNormalize((Vec *)(outFrame + 3), (Vec *)(outFrame + 3));
+    PSVECNormalize((Vec *)outFrame, (Vec *)outFrame);
+    scale = placement[4];
+    frame[0] *= scale;
+    frame[1] *= scale;
+    frame[2] *= scale;
+    frame[3] *= scale;
+    frame[4] *= scale;
+    frame[5] *= scale;
+    frame[6] *= scale;
+    frame[7] *= scale;
+    frame[8] *= scale;
 }
 #define TUBE_TAG 0x54554245          /* fourcc stored at +0x18 of TUBE collision shapes (see text_8015EBF8_.c) */
 #pragma cplusplus on
