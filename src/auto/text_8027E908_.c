@@ -341,12 +341,12 @@ void fn_8027ED78(int arg0, int arg1, int arg2) {
     int cm2 = -2;
     int c13 = 13;
     int *atable = (int *)&lbl_802FA848;
-    CareerMenuItem *bp = (CareerMenuItem *)&gUiMenuState;
-    int b0 = (int)bp->name;
-    int b1 = bp->type;
-    int b2 = (int)bp->data;
-    int b3 = bp->a;
-    int b4 = bp->b;
+    int *bp = (int *)&gUiMenuState;
+    int b0 = bp[0];
+    int b1 = bp[1];
+    int b2 = bp[2];
+    int b3 = bp[3];
+    int b4 = bp[4];
     int a0 = *atable++;
     int a2 = atable[1];
     int a3 = atable[2];
@@ -2717,7 +2717,7 @@ extern "C" int fn_80283B58(void) {
             i++;
             if (i >= count) i = 0;
         } while (items[i]->sub == 0 && i != idx);
-        if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && items[i]->sub != 0) {
+        if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && ((Obj * volatile *)items)[i]->sub != 0) {
             selectedEbiEntry = (void *)items[i];
         } else {
             selectedEbiEntry = 0;
@@ -2947,46 +2947,31 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
         virtual void setup(int, int, int);
         virtual void finish(int, int);
     };
-    int var_r31;
     struct Options { int fields[5]; } options;
-    register int copy0;
-    unsigned long copy1;
-    register int copy2;
-    unsigned copy3;
-    register unsigned long copy4;
-    int var_r26_2;
-    Node *node2;
-    int var_r0;
-    List *list;
     int spC;
-    int temp_r25;
     int sp8;
+    int temp_r25;
     int temp_r26;
-    Node *node;
-    unsigned char *stateBytes;
     int var_r26;
     int var_r26_3;
     int var_r30;
+    Node *node;
+    int var_r31;
+    int var_r0;
+    List *list;
     Child *child;
     Sequence *sequence;
+    unsigned char *stateBytes;
 
-    list = (List *)arg1;
     lbl_8055F67C = 0;
-    options.fields[0] = (copy0 = arg2[0]);
-    options.fields[1] = (copy1 = arg2[1]);
-    copy2 = arg2[2];
-    options.fields[2] = copy2;
-    copy3 = arg2[3];
-    options.fields[3] = copy3;
-    options.fields[4] = (copy4 = arg2[4]);
+    options = *(const struct Options *)arg2;
+    temp_r25 = (*arg0 == -1);
     spC = -1;
-    temp_r25 = (*arg0 + 1) == 0;
     sp8 = -1;
-    list = (List *)arg1;
     if ((unsigned)temp_r25 != 0) {
         var_r26 = 0;
-        while (var_r26 < list->count()) {
-            node = list->at(var_r26);
+        while (var_r26 < ((List *)arg1)->count()) {
+            node = ((List *)arg1)->at(var_r26);
             if (node->isEmpty() == 0) {
                 spC = var_r26;
                 var_r26_3 = 0;
@@ -3011,31 +2996,31 @@ extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *a
             sp8 = 0;
         }
     } else {
-        var_r26_3 = 0;
-        while (var_r26_3 < list->count()) {
-            node = list->at(var_r26_3);
+        var_r26 = 0;
+        while (var_r26 < ((List *)arg1)->count()) {
+            node = ((List *)arg1)->at(var_r26);
             var_r30 = 0;
             while (var_r30 < node->count()) {
                 child = node->at(var_r30);
                 if (*arg0 == child->value()) {
+                    spC = var_r26;
                     sp8 = var_r30;
-                    spC = var_r26_3;
                 }
                 var_r30 += 1;
             }
-            var_r26_3++;
+            var_r26++;
         }
     }
+    int prevSpC = spC;
     var_r0 = temp_r25 == 0;
     var_r31 = 0;
-    var_r30 = spC;
     while (var_r0 != 0 || fn_8027F958(&spC, arg1) != 0) {
-        node2 = list->at(spC);
-        if (spC != var_r30) {
+        Node *node2 = ((List *)arg1)->at(spC);
+        if (spC != prevSpC) {
             sp8 = 0;
-            var_r30 = spC;
-            temp_r26 = fn_802812B4(&sp8, node2, options.fields, arg1);
         }
+        prevSpC = spC;
+        temp_r26 = fn_802812B4(&sp8, node2, options.fields, arg1);
         stateBytes = (unsigned char *)&options.fields[4];
         if (stateBytes[1] != 0) {
             fn_8027EEE4(node2->state() + 1);
@@ -4407,11 +4392,12 @@ extern "C" void *fn_8028732C(void *arg0, int arg1) {
         virtual void *get();
     };
     void *cached = *(void **)((char *)arg0 + 8);
-    if (cached != 0 && arg1 == *(int *)((char *)arg0 + 12)) {
-        return cached;
+    if (cached != 0) {
+        if (arg1 == *(int *)((char *)arg0 + 12)) {
+            return cached;
+        }
     }
-    Obj *obj = *(Obj **)((char *)arg0 + 4);
-    return obj->get();
+    return (*(Obj **)((char *)arg0 + 4))->get();
 }
 #pragma cplusplus off
 /* Empty no-op stub in the title (ebi::title) code; has no effect. */ void noopTitleStub80287360(void) {
