@@ -410,6 +410,7 @@ s32 getUnlockedChallengeLevelCount(void) {
 
 #pragma push
 #pragma cplusplus on
+#pragma ppc_psq_save off
 #pragma use_lmw_stmw off
 extern "C" char lbl_8032F790[];
 extern "C" void addBonusListener(void *);
