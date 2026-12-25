@@ -7278,7 +7278,7 @@ void bta_hh_get_dscp_done(void *pData) {
 
 void bta_hh_maint_dev_act(void *devCbArg, void *eventArg) {
     extern unsigned char btaHhCb[];
-    extern char lbl_80315530[];
+    extern char invalidCommandStr[];
     extern u8 sBtaTraceLevel;
     extern u8 HID_HostRemoveDev(u32);
     /* Maintain an HID host device: add on event 11, remove on 12, else log invalid. */
@@ -7328,7 +7328,7 @@ remove:
     }
     goto finish;
 default_case:
-    if (sBtaTraceLevel >= 5) bteLogMsg0(0x504, lbl_80315530);
+    if (sBtaTraceLevel >= 5) bteLogMsg0(0x504, invalidCommandStr);
 finish:
     (*(void (**)(u16, void *, void *))(btaHhCb + 0x224))(*(u16 *)((u8 *)eventArg + 0x10), &resultCb, btaHhCb);
 }
