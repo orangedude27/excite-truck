@@ -1651,7 +1651,7 @@ extern "C" void __ct__Q46nw4hbm3snd6detail7AxVoiceFv(void *voice) {
 extern "C" int deleteObjectIfDeleting6(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
-        fn_80128668();
+        freeCppObject();
     }
     return object;
 }
