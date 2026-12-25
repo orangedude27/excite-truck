@@ -1377,7 +1377,7 @@ typedef struct {
 
 extern u8 wudCB[];
 
-extern char lbl_803134A0[];
+extern char wudSetSyncDeviceCallbackStr[];
 
 #pragma use_lmw_stmw off
 static inline BOOL StartSyncDeviceBusy(void) {

@@ -2436,13 +2436,13 @@ void WUDSetSniffMode(BD_ADDR addr, s32 interval)
     BTM_SetPowerMode(pmState[0x68A], addr, &powerMode);
 }
 
-extern char lbl_803134A0[];
+extern char wudSetSyncDeviceCallbackStr[];
 /* Sets the simple-sync completion callback and returns the previous one. */
 void (*WUDSetSyncSimpleCallback(void (*callback)(s32, s32)))(s32, s32) {
     void (*previousCallback)(s32, s32);
     s32 enabled;
 
-    debugPrint(lbl_803134A0);
+    debugPrint(wudSetSyncDeviceCallbackStr);
     enabled = OSDisableInterrupts();
     previousCallback = *(void (**)(s32, s32))(wudCB + 4);
     *(void (**)(s32, s32))(wudCB + 4) = callback;
