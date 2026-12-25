@@ -760,9 +760,9 @@ extern "C" void Init__Q46nw4hbm3snd6detail9AxManagerFv(void *self)
       offset = offset + 0x1B0;
     }
     while (i < 0x40);
-    memset(lbl_80407E60, 0, 0x100);
-    DCFlushRange(lbl_80407E60, 0x100);
-    *((void **) (((char *) self) + 4)) = lbl_80407E60;
+    memset(axZeroBuffer, 0, 0x100);
+    DCFlushRange(axZeroBuffer, 0x100);
+    *((void **) (((char *) self) + 4)) = axZeroBuffer;
     unsigned int irq = OSDisableInterrupts();
     AXGetAuxACallback(((char *) self) + 0x6CF0, ((char *) self) + 0x6CFC);
     AXGetAuxBCallback(((char *) self) + 0x6CF4, ((char *) self) + 0x6D00);
