@@ -1,44 +1,22 @@
-static struct {
-    char enable[0x14];
-    char disable[0x14];
-    char open[0x14];
-    char openFmt[0x34];
-    char errCode[0x10];
-    char close[0x14];
-    char closeFmt[0x24];
-    char setRpt[0x14];
-    char getRpt[0x14];
-    char setProto[0x18];
-    char getProto[0x18];
-    char setIdle[0x18];
-    char getIdle[0x18];
-    char getDcsp[0x18];
-    char addDev[0x14];
-    char devFmt[0x40];
-    char rmvDev[0x14];
-    char vsUnplug[0x18];
-    char warnLink[0x28];
-} sWudHhLogStrs = {
-    "BTA_HH_ENABLE_EVT\n",
-    "BTA_HH_DISABLE_EVT\n",
-    "BTA_HH_OPEN_EVT\n",
-    "handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",
-    "error code: %d\n",
-    "BTA_HH_CLOSE_EVT\n",
-    "device handle : %d   status = %d\n",
-    "BTA_HH_SET_RPT_EVT\n",
-    "BTA_HH_GET_RPT_EVT\n",
-    "BTA_HH_SET_PROTO_EVT\n",
-    "BTA_HH_GET_PROTO_EVT\n",
-    "BTA_HH_SET_IDLE_EVT\n",
-    "BTA_HH_GET_IDLE_EVT\n",
-    "BTA_HH_GET_DCSP_EVT\n",
-    "BTA_HH_ADD_DEV_EVT\n",
-    "result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",
-    "BTA_HH_RMV_DEV_EVT\n",
-    "BTA_HH_VS_UNPLUG_EVT\n",
-    "WARNING: link num count is modified.\n",
-};
+static char sWudHhStr0[0x14] = "BTA_HH_ENABLE_EVT\n";
+static char sWudHhStr1[0x14] = "BTA_HH_DISABLE_EVT\n";
+static char sWudHhStr2[0x14] = "BTA_HH_OPEN_EVT\n";
+static char sWudHhStr3[0x34] = "handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
+static char sWudHhStr4[0x10] = "error code: %d\n";
+static char sWudHhStr5[0x14] = "BTA_HH_CLOSE_EVT\n";
+static char sWudHhStr6[0x24] = "device handle : %d   status = %d\n";
+static char sWudHhStr7[0x14] = "BTA_HH_SET_RPT_EVT\n";
+static char sWudHhStr8[0x14] = "BTA_HH_GET_RPT_EVT\n";
+static char sWudHhStr9[0x18] = "BTA_HH_SET_PROTO_EVT\n";
+static char sWudHhStr10[0x18] = "BTA_HH_GET_PROTO_EVT\n";
+static char sWudHhStr11[0x18] = "BTA_HH_SET_IDLE_EVT\n";
+static char sWudHhStr12[0x18] = "BTA_HH_GET_IDLE_EVT\n";
+static char sWudHhStr13[0x18] = "BTA_HH_GET_DCSP_EVT\n";
+static char sWudHhStr14[0x14] = "BTA_HH_ADD_DEV_EVT\n";
+static char sWudHhStr15[0x40] = "result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n";
+static char sWudHhStr16[0x14] = "BTA_HH_RMV_DEV_EVT\n";
+static char sWudHhStr17[0x18] = "BTA_HH_VS_UNPLUG_EVT\n";
+static char sWudHhStr18[0x28] = "WARNING: link num count is modified.\n";
 extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char gWudDevInfo[];
 extern unsigned char gHiddControlBlock[];
