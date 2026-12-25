@@ -4870,7 +4870,7 @@ s32 uusb_get_devId(u32 vendorId, u32 productId) {
 }
 
 void UUSB_Register(tUUSB *uusb) {
-    extern u8 lbl_8055DC5C;
+    extern u8 sUusbVidPidOverrideEnable;
     extern s32 lbl_8055DC60;
     extern s32 lbl_8055DC64;
     extern s32 lbl_80558FF0;
@@ -4896,7 +4896,7 @@ void UUSB_Register(tUUSB *uusb) {
         return;
     }
     *(tUUSB **)((u8 *)&gUusbControlBlock + 0x24) = uusb;
-    if (lbl_8055DC5C == 1) {
+    if (sUusbVidPidOverrideEnable == 1) {
         *(s32 *)((u8 *)&gUusbControlBlock + 0x14) = lbl_8055DC60;
         *(s32 *)((u8 *)&gUusbControlBlock + 0x18) = lbl_8055DC64;
     } else {
