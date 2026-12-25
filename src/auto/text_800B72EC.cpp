@@ -5852,8 +5852,8 @@ extern "C" s16 fn_800BDD7C(s32, s32, s32 *);
 extern "C" s16 fn_800BDE18(s32, s32, s32, s32 *);
 extern s16 lbl_802F3418[];
 extern s16 lbl_802F3478[];
-extern "C" const s32 lbl_802F33C8[8];
-extern "C" const s32 lbl_802F33E8[8];
+extern "C" s32 lbl_802F33C8[];
+extern "C" s32 lbl_802F33E8[];
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
