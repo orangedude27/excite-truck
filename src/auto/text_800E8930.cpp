@@ -4168,7 +4168,7 @@ extern "C" void *initBankFileReader(void *reader, const void *bank) {
 
 extern "C" int deleteSoundCppObject(int object, int deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
-    if (object != 0 && deleteFlag > 0) fn_80128668();
+    if (object != 0 && deleteFlag > 0) freeCppObject();
     return object;
 }
 
