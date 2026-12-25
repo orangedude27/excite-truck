@@ -136,7 +136,7 @@ fail:
     fileId = FileLookup(entry + 0x10);
     if (fileId == -1) return -1;
     byteOffset = (sector - *(int *)entry) << 11;
-    ((void (*)(int, int))fileStreamSeek)(fileId, byteOffset);
+    fileStreamSeek(fileId, byteOffset);
     bytesToRead = (*(int *)(entry + 8) - byteOffset + 0x1f) & ~0x1f;
     if (bytesToRead > maxBytes) bytesToRead = maxBytes;
     File_read(fileId, dst, bytesToRead);
