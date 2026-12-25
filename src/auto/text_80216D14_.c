@@ -127,8 +127,6 @@ void clearUiKeySoundSuppression(void) {
     gUiKeySoundSuppressed = 0;
 }
 
-extern char sImgExtSuffix[];
-extern char sDialogBgName[];
 extern char sMissingBackgroundMsg[];
 extern int isResourceRegistered(char *);
 extern int gxGetImageArt(char *);
