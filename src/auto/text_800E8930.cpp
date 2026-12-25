@@ -526,7 +526,7 @@ extern "C" f32 CosFIdx__Q24nw4r4mathFf(f32 angle) {
     while (absAngle >= 65536.0f) absAngle -= 65536.0f;
     u16 quantized = __OSf32tou16(absAngle);
     f32 wholePart = __OSu16tof32(&quantized);
-    struct TrigEntry *entry = (struct TrigEntry *)((char *)lbl_80320E38 + ((quantized * 0x10) & 0xFF0));
+    struct TrigEntry *entry = (struct TrigEntry *)((char *)SIN_COS_TABLE + ((quantized * 0x10) & 0xFF0));
     f32 fraction = absAngle - wholePart;
     return entry->c + fraction * entry->cd;
 }
