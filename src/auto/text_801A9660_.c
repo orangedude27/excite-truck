@@ -1594,21 +1594,12 @@ extern float s_floatEpsilon, animLerpFraction, lbl_805624AC;
 struct Pair_801ACB30 { int a, b; };
 static inline void transform_801ACB30(const float *m, const float *src, float *dst) {
     if (dst == src) {
-        float m3 = m[3];
-        float y = src[1];
-        float m4 = m[4];
-        float m5 = m[5];
-        float m0 = m[0];
         float x = src[0];
-        float m1 = m[1];
-        float m2 = m[2];
-        float m6 = m[6];
+        float y = src[1];
         float z = src[2];
-        float m7 = m[7];
-        float m8 = m[8];
-        dst[0] = (z * m6) + ((x * m0) + (y * m3));
-        dst[1] = (z * m7) + ((x * m1) + (y * m4));
-        dst[2] = (z * m8) + ((x * m2) + (y * m5));
+        dst[0] = (z * m[6]) + ((x * m[0]) + (y * m[3]));
+        dst[1] = (z * m[7]) + ((x * m[1]) + (y * m[4]));
+        dst[2] = (z * m[8]) + ((x * m[2]) + (y * m[5]));
     } else {
         {
             float m3 = m[3];
@@ -1669,10 +1660,12 @@ void fn_801ACB30(void *arg0, int arg1) {
     }
     *(short *)(out + 12) = *(short *)(p + 0x6C);
     if (*(void **)(p + 0x23C) != 0) {
+        float *qsrc;
         char *q;
         transform_801ACB30((float *)(p + 0x3C), (float *)(p + 0x244), st);
         q = *(char **)(p + 0x23C);
-        transform_801ACB30((float *)(q + 0x3C), (float *)(q + 0x244), st2);
+        qsrc = (float *)(q + 0x244);
+        transform_801ACB30((float *)(q + 0x3C), qsrc, st2);
     }
 }
 
@@ -2046,21 +2039,25 @@ extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
     register float factor = 0.8f;
     float sp14[3];
     float sp8[3];
-    float a0, a1, a2;
-    float b0, b1, b2;
+    register float temp_f2;
+    register float temp_f1;
+    register float temp_f0;
+    float temp;
+    float temp2;
+    float temp3;
 
     sp14[0] = *(float *)((char *)arg0 + 4) * scale;
     sp14[1] = *(float *)((char *)arg0 + 8) * scale;
     sp14[2] = *(float *)((char *)arg0 + 0xC) * scale;
-    b2 = *(float *)((char *)arg1 + 0x68);
-    a2 = *(float *)((char *)arg0 + 0x18);
-    b1 = *(float *)((char *)arg1 + 0x64);
-    a1 = *(float *)((char *)arg0 + 0x14);
-    b0 = *(float *)((char *)arg1 + 0x60);
-    a0 = *(float *)((char *)arg0 + 0x10);
-    sp8[2] = a2 + factor * (b2 - a2);
-    sp8[0] = a0 + factor * (b0 - a0);
-    sp8[1] = a1 + factor * (b1 - a1);
+    temp3 = *(float *)((char *)arg1 + 0x68);
+    temp = *(float *)((char *)arg0 + 0x18);
+    temp2 = *(float *)((char *)arg0 + 0x14) + ((*(float *)((char *)arg1 + 0x64) - *(float *)((char *)arg0 + 0x14)) * factor);
+    temp_f2 = temp + ((temp3 - temp) * factor);
+    temp_f1 = temp2;
+    temp_f0 = *(float *)((char *)arg0 + 0x10) + ((*(float *)((char *)arg1 + 0x60) - *(float *)((char *)arg0 + 0x10)) * factor);
+    sp8[0] = temp_f0;
+    sp8[1] = temp_f1;
+    sp8[2] = temp_f2;
     ((Obj *)arg1)->v16(sp14, sp8,
                        *(int *)((char *)arg0 + 0x1C),
                        *(int *)((char *)arg0 + 0x20));
