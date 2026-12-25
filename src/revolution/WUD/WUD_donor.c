@@ -1277,6 +1277,7 @@ BOOL WUDInit(void) {
             i == WUD_MAX_DEV_ENTRY_FOR_SMP - 1 ? NULL : &p->smpList[i + 1];
     }
 
+#if !defined(VERSION_REXE01)
     p->stdListTail = &p->stdList[WUD_MAX_DEV_ENTRY_FOR_STD - 1];
     p->stdListHead = &p->stdList[0];
 
@@ -1286,6 +1287,7 @@ BOOL WUDInit(void) {
         p->stdList[i].next =
             i == WUD_MAX_DEV_ENTRY_FOR_STD - 1 ? NULL : &p->stdList[i + 1];
     }
+#endif
 
     p->syncStdCB = NULL;
     p->syncSmpCB = NULL;
