@@ -1469,9 +1469,24 @@ extern float lbl_80562DB4;
 extern const float lbl_80562DF0;
 extern float lbl_80562E1C;
 extern const float lbl_80562E20;
-typedef struct WallVec2 { float x, y; } WallVec2;
-typedef struct WallVec3 { float x, y, z; } WallVec3;
-typedef struct WallMtx { WallVec3 right, up, dir, pos; } WallMtx;
+#pragma cplusplus on
+struct WallVec2 {
+    float x, y;
+    inline WallVec2& operator=(const WallVec2& o) { x = o.x; y = o.y; return *this; }
+};
+struct WallVec3 {
+    float x, y, z;
+    inline WallVec3& operator=(const WallVec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    inline WallVec3 lerp(const WallVec3& o, float t) const {
+        WallVec3 r;
+        r.x = x + t * (o.x - x);
+        r.y = y + t * (o.y - y);
+        r.z = z + t * (o.z - z);
+        return r;
+    }
+};
+struct WallMtx { WallVec3 right, up, dir, pos; };
+#pragma cplusplus off
 void fn_801E96D8(long arg0)
 {
     typedef struct { float x, y; } Vec2;
