@@ -1,6 +1,20 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+static char s_sfmarker[12] = "sfmarker";
+static char s_trackmap_val[16] = "trackmap.val";
+static char s_TrackMap[12] = "TrackMap";
+static char s_tex_size[12] = "tex_size";
+static char s_min_speed[12] = "min_speed";
+static char s_max_speed[12] = "max_speed";
+static char s_line_wid[12] = "line_wid";
+static char s_icon_scale[12] = "icon_scale";
+static char s_mapline_tex[12] = "mapline.tex";
+static char s_mapline2_tex[16] = "mapline2.tex";
+static char s_truckdraw[12] = "truckdraw";
+static char s_mapback_tex[12] = "mapback.tex";
+static char s_mapfront_tex[16] = "mapfront.tex";
+
 #pragma small_data off
 extern char lbl_803583C8[];
 #pragma small_data on
@@ -730,6 +744,8 @@ extern float lbl_80560418, lbl_80560420, lbl_80560424, lbl_80560440;
 #pragma use_lmw_stmw off
 #pragma push
 void drawTrackMarkerPath(int arg0, float farg0) {
+char *__repair_addr;
+
     unsigned char sp20[0x38];
     int n, result, i;
     float y, x, t, step, texscale2, angle, ratio, inv, ratio2;
@@ -745,7 +761,9 @@ void drawTrackMarkerPath(int arg0, float farg0) {
         return;
     }
     shape = *(void **)(sp20 + 0x2c);
-    step = *(float *)((char *)shape + 8);
+__repair_addr = (char *)((char *)shape + 8);
+
+    step = *(float *)(__repair_addr);
     ratio2 = step / farg0;
     n = (int)ratio2;
     if (ratio2 - n > lbl_80560420) n++;
