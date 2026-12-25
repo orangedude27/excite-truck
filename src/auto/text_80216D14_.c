@@ -1151,7 +1151,7 @@ extern "C" void updateActiveUiWidgets(void *group) {
 #pragma cplusplus off
 #pragma scheduling on
 #pragma pop
-extern float lbl_80563494, lbl_80563498;
+extern float kAlphaOpaque, lbl_80563498;
 extern int isLastLayoutUnset(void);
 extern void screenToCentered(float *,float *,int,int);
 extern void gxDrawPictureAt(void *,int,float,float,float);
@@ -1186,7 +1186,7 @@ extern void *getCurrentUIContext(void);
     } else if(isLastLayoutUnset() && !*(unsigned char *)((char*)base+0xde4)) {
         setSavedFadeColor(0xff000000); HomeMenu_applySavedFade(3);
     }
-    zero=uiMenuZero; one=lbl_80563494; limit=lbl_80563498;
+    zero=uiMenuZero; one=kAlphaOpaque; limit=lbl_80563498;
     entry=base; current=-1;
     for(i=0;i<*(int *)((char*)base+0x430);entry=(void*)((char*)entry+4),i++) {
         int active=0;
@@ -1204,7 +1204,7 @@ extern void *getCurrentUIContext(void);
             }
             if (*(float *)((char*)obj+0x20)>=zero) alpha=one-*(float *)((char*)obj+0x20);
             else if (*(float *)((char*)obj+0x1c)>=zero) alpha=*(float *)((char*)obj+0x1c);
-            else if (*(unsigned char *)((char*)obj+0x1a)) alpha=lbl_80563494;
+            else if (*(unsigned char *)((char*)obj+0x1a)) alpha=kAlphaOpaque;
             else alpha=zero;
             pushed=0;
             if(alpha<limit && *(void **)((char*)base+0x444)) {
@@ -1216,7 +1216,7 @@ extern void *getCurrentUIContext(void);
                 state.a=src->a; state.b=src->b; state.c=src->c;
                 if (*(float *)((char*)obj+0x20)>=zero) innerAlpha=one-*(float *)((char*)obj+0x20);
                 else if (*(float *)((char*)obj+0x1c)>=zero) innerAlpha=*(float *)((char*)obj+0x1c);
-                else if (*(unsigned char *)((char*)obj+0x1a)) innerAlpha=lbl_80563494;
+                else if (*(unsigned char *)((char*)obj+0x1a)) innerAlpha=kAlphaOpaque;
                 else innerAlpha=zero;
                 c=*(int *)((char*)obj+8); b=*(int *)((char*)obj+4); a=*(int *)((char*)obj+0x238);
                 result=((struct VObj2 *)obj)->f78();
