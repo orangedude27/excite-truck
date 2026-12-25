@@ -251,7 +251,6 @@ extern float lbl_805618CC;
 #pragma readonly_strings off
 #pragma cplusplus on
 extern "C" void loadTuningParams(void **arg0) {
-    char *strings = lbl_8032FCC0;
     char *text;
     char *match;
     Dummy80165B78 *obj2;
@@ -260,32 +259,32 @@ extern "C" void loadTuningParams(void **arg0) {
     float value;
 
     obj = ((Dummy80165B78 *)arg0)->getObject(&lbl_8055A170);
-    value = obj->getFloat(strings);
+    value = obj->getFloat("switchline_lon");
     *(float *)((char *)&gTuningParams + 0x28) = value;
-    value = obj->getFloat(strings + 0x10);
+    value = obj->getFloat("crazyline_lon");
     *(float *)((char *)&gTuningParams + 0x2c) = value;
-    value = obj->getFloatDefault(strings + 0x20, lbl_805618A4);
+    value = obj->getFloatDefault("crazyline_wid", lbl_805618A4);
     *(float *)((char *)&gTuningParams + 0x3c) = value;
-    value = obj->getFloat(strings + 0x30);
+    value = obj->getFloat("park_lon");
     *(float *)((char *)&gTuningParams + 0x34) = value;
-    value = obj->getFloatDefault(strings + 0x3C, lbl_805618A8);
-    *(volatile float *)((volatile char *)&gTuningParams + 0x38) = value;
-    value = obj->getFloatDefault(strings + 0x50, *(float *)((char *)&gTuningParams + 0x2c));
+    value = obj->getFloatDefault("infinite_turbo_lon", lbl_805618A8);
+    *(float *)((char *)&gTuningParams + 0x38) = value;
+    value = obj->getFloatDefault("suicide_lon", *(float *)((char *)&gTuningParams + 0x2c));
     *(float *)((char *)&gTuningParams + 0x30) = value;
-    value = obj->getFloatDefault(strings + 0x60, lbl_805618AC);
+    value = obj->getFloatDefault("low_gravity_lon", lbl_805618AC);
     *(float *)((char *)&gTuningParams + 0x44) = value;
-    value = obj->getFloatDefault(strings + 0x70, lbl_805618AC);
+    value = obj->getFloatDefault("tree_destroy_lon", lbl_805618AC);
     *(float *)((char *)&gTuningParams + 0x40) = value;
-    value = obj->getFloat(strings + 0x84);
+    value = obj->getFloat("freeze_orbit_lon");
     *(float *)((char *)&gTuningParams + 0x48) = value;
-    value = obj->getFloatDefault(strings + 0x98, lbl_805618B0);
+    value = obj->getFloatDefault("speedboost_plon", lbl_805618B0);
     *(float *)((char *)&gTuningParams + 0x64) = value;
     value = obj->getFloatDefault(&lbl_8055A178, lbl_805618B0);
     *(float *)((char *)&gTuningParams + 0x68) = value;
-    value = obj->getFloatDefault(strings + 0xA8, lbl_805618B4);
+    value = obj->getFloatDefault("turbo_enabled_throttle", lbl_805618B4);
     *(float *)((char *)&gTuningParams + 0x50) = value;
 
-    text = obj->getString(strings + 0x84);
+    text = obj->getString("freeze_orbit_lon");
     match = strchr(text, 0x4C);
     if (match != 0) {
         scale = getPathProgress((int)match);
@@ -296,27 +295,27 @@ extern "C" void loadTuningParams(void **arg0) {
     *(volatile float *)((volatile char *)&gTuningParams + 0x48) = lbl_8055E324 - value;
 
     *((volatile unsigned char *)&gTuningParams + 0x4C) =
-        obj->getFlag(strings + 0xC0, 1);
+        obj->getFlag("hold_cycle_when_deviant", 1);
     *((volatile unsigned char *)&gTuningParams + 0x4D) =
-        obj->getFlag(strings + 0xD8, 1);
+        obj->getFlag("track_player_speed", 1);
     *((volatile unsigned char *)&gTuningParams + 0x4E) =
-        obj->getFlag(strings + 0xEC, 0);
+        obj->getFlag("turbo_tap_enabled", 0);
 
-    obj2 = obj->getObject(strings + 0x100);
+    obj2 = obj->getObject("speedfactor");
     *(float *)((char *)&gTuningParams + 0x0) = obj2->getFloat(strMinLonKey);
     *(float *)((char *)&gTuningParams + 0x8) = obj2->getFloat(&lbl_8055A180);
     *(float *)((char *)&gTuningParams + 0x4) = obj2->getFloat(strMaxLonKey);
     *(float *)((char *)&gTuningParams + 0xc) = obj2->getFloat(&lbl_8055A188);
-    *(float *)((char *)&gTuningParams + 0x10) = obj2->getFloat(strings + 0x10C);
-    *(float *)((char *)&gTuningParams + 0x14) = obj2->getFloat(strings + 0x118);
-    *(float *)((char *)&gTuningParams + 0x18) = obj2->getFloatDefault(strings + 0x124, lbl_805618A8);
-    *(float *)((char *)&gTuningParams + 0x1c) = obj2->getFloatDefault(strings + 0x134, lbl_805618B8);
-    *(float *)((char *)&gTuningParams + 0x20) = obj2->getFloatDefault(strings + 0x144, lbl_805618BC);
-    *(float *)((char *)&gTuningParams + 0x24) = obj2->getFloatDefault(strings + 0x154, lbl_805618C0);
-    *(float *)((char *)&gTuningParams + 0x54) = getDifficultySettingFloat(strings + 0x164);
-    *(float *)((char *)&gTuningParams + 0x58) = getDifficultySettingFloat(strings + 0x178);
-    *(float *)((char *)&gTuningParams + 0x5c) = obj->getFloatDefault(strings + 0x194, lbl_805618C4);
-    value = (float)((Dummy80165B78D *)obj)->getFloatDefaultDouble(strings + 0x1A8, lbl_805618C8);
+    *(float *)((char *)&gTuningParams + 0x10) = obj2->getFloat("set_freq");
+    *(float *)((char *)&gTuningParams + 0x14) = obj2->getFloat("set_speed");
+    *(float *)((char *)&gTuningParams + 0x18) = obj2->getFloatDefault("min_close_lon", lbl_805618A8);
+    *(float *)((char *)&gTuningParams + 0x1c) = obj2->getFloatDefault("max_close_lon", lbl_805618B8);
+    *(float *)((char *)&gTuningParams + 0x20) = obj2->getFloatDefault("min_close_sf", lbl_805618BC);
+    *(float *)((char *)&gTuningParams + 0x24) = obj2->getFloatDefault("max_close_sf", lbl_805618C0);
+    *(float *)((char *)&gTuningParams + 0x54) = getDifficultySettingFloat("orbit_speed_adjust");
+    *(float *)((char *)&gTuningParams + 0x58) = getDifficultySettingFloat("orbit_player_dist_adjust");
+    *(float *)((char *)&gTuningParams + 0x5c) = obj->getFloatDefault("turtle_enable_time", lbl_805618C4);
+    value = (float)((Dummy80165B78D *)obj)->getFloatDefaultDouble("turtle_player_speed_mph", lbl_805618C8);
     *(float *)((char *)&gTuningParams + 0x60) = value * lbl_805618CC;
 }
 
@@ -609,7 +608,6 @@ void fn_801663C8(int count, const void *records, const void *config)
  * kept because they hold the compiler's FPR/GPR allocation. */
 void *initAutomationEntry(void *entry)
 {
-  extern unsigned char gTuningParams;
   char *params = (char *) (&gTuningParams);
   float maxPeriod;
   float periodScale;
