@@ -802,11 +802,8 @@ int fn_801787B4(void *arg0)
     extern s64 getCountdownRemainingUs(s32 *);
     extern s32 gFrameCount;
     extern s32 s_optionFlags;
-    extern float lbl_80561B5C;
-    extern float lbl_80561B68;
     extern float animLerpBase;
     extern float animLerpFraction;
-    extern double lbl_80561B70;
     char *tbl = sMessagePool;
     s32 result;
     s32 *p = (s32 *)arg0;
@@ -833,21 +830,17 @@ int fn_801787B4(void *arg0)
         return 1;
     }
     if (getGameFlowState() == 2) {
-        float limit;
         f31 = getGlobalTimeScale();
         now = KERNEL_GetTimeUs();
         delta = (s32)(now - *(s64 *)(p + 6));
         delta = delta > 0 ? delta : 0;
         w = delta < 0xC350 ? delta : 0xC350;
-        scale = lbl_80561B68;
-        limit = lbl_80561B48;
-        scale *= f31;
-        p[7] = (s32)now;
-        p[6] = (s32)(now >> 32);
-        if (scale < limit) {
-            var = scale - lbl_80561B5C;
+        *(s64 *)(p + 6) = now;
+        scale = 16683.0f * f31;
+        if (scale < 0.0f) {
+            var = scale - 0.5f;
         } else {
-            var = lbl_80561B5C + scale;
+            var = 0.5f + scale;
         }
         vi = (s32)var;
         if (physicsReadyFlag == 0) {
@@ -903,15 +896,9 @@ int fn_801787B4(void *arg0)
                         s64 t2;
                         s64 t3;
                         Abend_Log(tbl + 0x14C, result);
-                        t2 = getCountdownRemainingUs(p);
-                        Abend_Log(tbl + 0x178, (s32)t2, (s32)(t2 >> 32), (s32)t2);
-                        {
-                            u32 diff = gFrameCount - p[0];
-                            s64 sum = (s64)(s32)diff * 0x412B + *(s64 *)(p + 2);
-                            Abend_Log(tbl + 0x19C, (s32)diff * 0x412B, (s32)(sum >> 32), (s32)sum);
-                        }
-                        t3 = KERNEL_GetTimeUs();
-                        Abend_Log(tbl + 0x1C0, (s32)t3, (s32)(t3 >> 32), (s32)t3);
+                        Abend_Log(tbl + 0x178, getCountdownRemainingUs(p));
+                        Abend_Log(tbl + 0x19C, *(s64 *)(p + 2) + (s64)(gFrameCount - p[0]) * 0x412B);
+                        Abend_Log(tbl + 0x1C0, KERNEL_GetTimeUs());
                     }
                     *((u8 *)p + 0x14) = 1;
                 }
