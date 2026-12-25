@@ -1911,7 +1911,7 @@ struct RenderData {
     /* 0x24 */ f32 p24;
 };
 #pragma scheduling on
-extern "C" void fn_8013F0A0(const void *arg0, const void *arg1, const void *arg2) {
+extern "C" void drawZoneHudGauge(const void *arg0, const void *arg1, const void *arg2) {
     struct VString { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *); };
     struct VStringFloat { virtual void d0(); virtual void d1(); virtual u8 *v10(const char *, f32); };
     struct RenderData { u32 f0; u32 pos[2]; u32 fC; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; };
@@ -1986,7 +1986,7 @@ extern "C" void fn_8013F0A0(const void *arg0, const void *arg1, const void *arg2
     }
 }
 /* Empty no-op stage of the zone HUD draw pass (drawZoneHudPlayer): called with no
- * arguments between the progress-gauge stage fn_8013F0A0 and the icon/text
+ * arguments between the progress-gauge stage drawZoneHudGauge and the icon/text
  * stage fn_8013F580, and its body compiles to a bare 'blr'.  The original
  * kept the call site, so the (empty) function has to stay in the build. */
 /* Empty no-op stage of the zone HUD draw pass (drawZoneHudPlayer); the original kept the call site, so this must stay. */ extern "C" void zoneHudNoopStage(void) {
@@ -2542,7 +2542,7 @@ extern "C" void drawZoneHudPlayer(void *hud, int playerIndex) {
     Ent *records = *(Ent **)((char *)hud + 0xB8);
     playerRecord = records + recordIndex;
     if (((int (*)(int))isActiveGameplay)(playerIndex) == 0) {
-        fn_8013F0A0(hud, (void *)playerIndex, playerRecord);
+        drawZoneHudGauge(hud, (void *)playerIndex, playerRecord);
         ((void (*)(void *, void *, void *))zoneHudNoopStage)(hud, (void *)playerIndex, playerRecord);
         fn_8013F580(hud, (void *)playerIndex, playerRecord);
         drawGateStarArt(hud, playerIndex, playerRecord);
@@ -3499,10 +3499,9 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     }
     row = getCurrentZoneEntry(a);
     {
-        f32 scale = *(f32 *)(lbl_8042FB3C + 0x1C);
         f32 first = (f32)*(s32 *)(row + 0x10);
-        f32 second = (f32)*(s32 *)(row + 0xC);
-        f32 scaled = first * scale * second;
+        f32 prod = *(f32 *)(lbl_8042FB3C + 0x1C) * first;
+        f32 scaled = prod * (f32)*(s32 *)(row + 0xC);
         f32 adj;
         if (scaled < kZeroScalar) {
             adj = scaled - lbl_80561498;
@@ -3552,20 +3551,20 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     *(f32 *)(b + 0xCC) = getGameElapsedSeconds(b + 0xC8);
     *(s32 *)(b + 0x10C) += *(s32 *)(b + 0x80);
     *(f32 *)(b + 0x9C) = getGameElapsedSeconds(b + 0x98);
-    row = getCurrentZoneEntry(a);
+    f32 delta = *(f32 *)(getCurrentZoneEntry(a) + 8);
     if (lbl_8055E1BC) {
         f32 x = *(f32 *)(b + 0x94);
-        f32 f = x + *(f32 *)(row + 8) / lbl_8056149C;
-        f = f < lbl_805614AC ? f : lbl_805614AC;
+        f32 f = x + delta / lbl_8056149C;
+        f = lbl_805614AC < f ? lbl_805614AC : f;
         f = f > kZeroScalar ? f : kZeroScalar;
         f64 r = f;
         *(f32 *)(b + 0x94) = f;
         if (x < (f32)r) {
             *(f32 *)(b + 0xEC) = (f32)r - x;
         } else {
-            long close = *(f32*)&s_floatEpsilon >= (f32)__fabs(r);
+            long close = (f32)__fabs(r) <= *(f32*)&s_floatEpsilon;
             if (close != 0) {
-                if (!(*(f32*)&s_floatEpsilon >= (f32)__fabs((f64)x))) {
+                if (!((f32)__fabs((f64)x) <= *(f32*)&s_floatEpsilon)) {
                     if (*(s32 *)(b + 0xE4) > 0) {
                         *(s32 *)(b + 0xF4) = *(s32 *)(b + 0xE4);
                         *(f32 *)(b + 0xF0) = getCurrentGameTime();
