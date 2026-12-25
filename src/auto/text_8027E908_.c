@@ -2917,7 +2917,11 @@ extern "C" int startCredits(int, int, int);
 extern "C" void fn_8027F09C(int);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma cplusplus on
-extern "C" int selectMenuItemValue(int *arg0, void *arg1, const int *arg2, const void *arg3) {
+/* Find the menu item whose child value matches *selectedValue (-1: the first
+   available one), apply the options' state-byte effects while walking the list,
+   and store the chosen value back through selectedValue; returns 1 when the
+   selection changed, 0 when an effect consumed it (e.g. credits start). */
+extern "C" int selectMenuItemValue(int *selectedValue, void *itemList, const int *optionsIn, const void *arg3) {
     class Child {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
@@ -2948,82 +2952,82 @@ extern "C" int selectMenuItemValue(int *arg0, void *arg1, const int *arg2, const
         virtual void finish(int, int);
     };
     struct Options { int fields[5]; } options;
-    int spC;
-    int sp8;
-    int temp_r25;
-    int temp_r26;
-    int var_r26;
-    int var_r26_3;
-    int var_r30;
+    int selNode;
+    int selChild;
+    int firstItemMode;
+    int adjusted;
+    int i;
+    int j;
+    int k;
     Node *node;
-    int var_r31;
-    int var_r0;
+    int changed;
+    int keepGoing;
     List *list;
     Child *child;
     Sequence *sequence;
     unsigned char *stateBytes;
 
     lbl_8055F67C = 0;
-    options = *(const struct Options *)arg2;
-    temp_r25 = (*arg0 == -1);
-    spC = -1;
-    sp8 = -1;
-    if ((unsigned)temp_r25 != 0) {
-        var_r26 = 0;
-        while (var_r26 < ((List *)arg1)->count()) {
-            node = ((List *)arg1)->at(var_r26);
+    options = *(const struct Options *)optionsIn;
+    firstItemMode = (*selectedValue == -1);
+    selNode = -1;
+    selChild = -1;
+    if ((unsigned)firstItemMode != 0) {
+        i = 0;
+        while (i < ((List *)itemList)->count()) {
+            node = ((List *)itemList)->at(i);
             if (node->isEmpty() == 0) {
-                spC = var_r26;
-                var_r26_3 = 0;
-                while (var_r26_3 < node->count()) {
-                    child = node->at(var_r26_3);
+                selNode = i;
+                j = 0;
+                while (j < node->count()) {
+                    child = node->at(j);
                     if (child->isZero() == 0) {
-                        sp8 = var_r26_3;
+                        selChild = j;
                         break;
                     }
-                    var_r26_3++;
+                    j++;
                 }
             } else {
-                var_r26 += 1;
+                i += 1;
                 continue;
             }
             break;
         }
-        if (spC < 0) {
-            spC = 0;
+        if (selNode < 0) {
+            selNode = 0;
         }
-        if (0 > sp8) {
-            sp8 = 0;
+        if (0 > selChild) {
+            selChild = 0;
         }
     } else {
-        var_r26 = 0;
-        while (var_r26 < ((List *)arg1)->count()) {
-            node = ((List *)arg1)->at(var_r26);
-            var_r30 = 0;
-            while (var_r30 < node->count()) {
-                child = node->at(var_r30);
-                if (*arg0 == child->value()) {
-                    spC = var_r26;
-                    sp8 = var_r30;
+        i = 0;
+        while (i < ((List *)itemList)->count()) {
+            node = ((List *)itemList)->at(i);
+            k = 0;
+            while (k < node->count()) {
+                child = node->at(k);
+                if (*selectedValue == child->value()) {
+                    selNode = i;
+                    selChild = k;
                 }
-                var_r30 += 1;
+                k += 1;
             }
-            var_r26++;
+            i++;
         }
     }
-    int prevSpC = spC;
-    var_r0 = temp_r25 == 0;
-    var_r31 = 0;
-    while (var_r0 != 0 || fn_8027F958(&spC, arg1) != 0) {
-        Node *node2 = ((List *)arg1)->at(spC);
-        if (spC != prevSpC) {
-            sp8 = 0;
+    int prevNode = selNode;
+    keepGoing = firstItemMode == 0;
+    changed = 0;
+    while (keepGoing != 0 || fn_8027F958(&selNode, itemList) != 0) {
+        Node *curNode = ((List *)itemList)->at(selNode);
+        if (selNode != prevNode) {
+            selChild = 0;
         }
-        prevSpC = spC;
-        temp_r26 = fn_802812B4(&sp8, node2, options.fields, arg1);
+        prevNode = selNode;
+        adjusted = fn_802812B4(&selChild, curNode, options.fields, itemList);
         stateBytes = (unsigned char *)&options.fields[4];
         if (stateBytes[1] != 0) {
-            fn_8027EEE4(node2->state() + 1);
+            fn_8027EEE4(curNode->state() + 1);
         }
         if (stateBytes[2] != 0) {
             sequence = (Sequence *)constructChassisList(1);
@@ -3034,28 +3038,28 @@ extern "C" int selectMenuItemValue(int *arg0, void *arg1, const int *arg2, const
                 sequence->hide(1);
             }
         }
-        if ((stateBytes[0] != 0 && node2->state() == 1) ||
-            (stateBytes[1] != 0 && node2->state() == 2)) {
+        if ((stateBytes[0] != 0 && curNode->state() == 1) ||
+            (stateBytes[1] != 0 && curNode->state() == 2)) {
             int flag = stateBytes[2] == 0;
-            startCredits(flag, node2->state() == 2, 1);
+            startCredits(flag, curNode->state() == 2, 1);
         }
         if (stateBytes[1] != 0) {
             return 0;
         }
-        if (stateBytes[0] != 0 && node2->state() < 2) {
-            fn_8027F09C(node2->state() + 1);
+        if (stateBytes[0] != 0 && curNode->state() < 2) {
+            fn_8027F09C(curNode->state() + 1);
         }
         memset(options.fields, 0, 0x14);
-        if (temp_r26 != 0) {
-            child = node2->at(sp8);
-            *arg0 = child->value();
-            var_r31 = 1;
+        if (adjusted != 0) {
+            child = curNode->at(selChild);
+            *selectedValue = child->value();
+            changed = 1;
             goto exit_loop;
         }
-        var_r0 = 0;
+        keepGoing = 0;
     }
 exit_loop:
-    return var_r31;
+    return changed;
 }
 extern "C" int getUnlockableCount(void);
 extern "C" void *getUnlockableEntry(int);
