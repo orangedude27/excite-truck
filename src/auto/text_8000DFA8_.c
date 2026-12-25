@@ -1524,10 +1524,9 @@ void addTextToHudList2(char *name, s32 id) {
     }
 }
 #pragma push
-#pragma processor gekko
 #pragma optimization_level 3
 #pragma use_lmw_stmw off
-#pragma scheduling on
+#pragma scheduling 603
 void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     s32 idx;
     Unk80350F88 *base;
