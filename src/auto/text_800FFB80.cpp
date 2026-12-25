@@ -192,4 +192,3 @@ extern "C" int waveSoundGetPlayerAddress(int sound) { return sound + 0xD8; }
 extern "C" u32 *getSndPointerDefaultAddr(void) {
     return &gpSndPointerDefault;
 }
-#pragma use_lmw_stmw off
