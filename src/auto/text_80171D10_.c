@@ -1016,9 +1016,18 @@ struct ParamEntry_8017353C
   int kind;
   const char *name;
   void *ptr;
-  ParamEntry_8017353C() {}
-  ParamEntry_8017353C(int k, const char *n, void *p) : kind(k), name(n), ptr(p) {}
 };
+
+#pragma always_inline on
+static inline ParamEntry_8017353C makeParam_8017353C(int kind, const char *name, void *ptr)
+{
+  ParamEntry_8017353C e;
+  e.kind = kind;
+  e.name = name;
+  e.ptr = ptr;
+  return e;
+}
+#pragma always_inline reset
 
 extern "C" void fn_8017353C(void *arg0)
 {
