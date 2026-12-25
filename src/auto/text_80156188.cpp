@@ -1,27 +1,17 @@
 #include <types.h>
 
-static struct { char s[0xA8]; } sLinePool0_s = { "line_basename" };
-static struct { u32 pad; char s[0xC]; } sLinePoolAC_s = { 1, " " };
-static struct { u32 pad; char s[0x1C]; } sLinePoolBC_s = { 1, " " };
-static struct { char s[0x10]; } sLinePoolD8_s = { " " };
-static struct { char s[0x40]; } sLinePoolE8_s = { " " };
-static struct { char s[0x18]; } sLinePool128_s = { " " };
-static struct { u32 pad; char s[0xC]; } sLinePool144_s = { 1, " " };
-static struct { u32 pad; char s[0x14]; } sLinePool154_s = { 1, " " };
-static struct { char s[0x38]; } sLinePool168_s = { " " };
-static struct { char s[0x10]; } sLinePool1A0_s = { " " };
-static struct { u32 pad; char s[0xC]; } sLinePool1B4_s = { 1, " " };
-#define sLinePool0 (sLinePool0_s.s)
-#define sLinePoolAC (sLinePoolAC_s.s)
-#define sLinePoolBC (sLinePoolBC_s.s)
-#define sLinePoolD8 (sLinePoolD8_s.s)
-#define sLinePoolE8 (sLinePoolE8_s.s)
-#define sLinePool128 (sLinePool128_s.s)
-#define sLinePool144 (sLinePool144_s.s)
-#define sLinePool154 (sLinePool154_s.s)
-#define sLinePool168 (sLinePool168_s.s)
-#define sLinePool1A0 (sLinePool1A0_s.s)
-#define sLinePool1B4 (sLinePool1B4_s.s)
+static char sLinePool0[0xAC] = "line_basename";
+static char sLinePoolAC[15] = " ";
+static char sLinePoolBC[15] = " ";
+static char sLinePadBC[12] = " ";
+static char sLinePoolD8[0x10] = " ";
+static char sLinePoolE8[0x40] = " ";
+static char sLinePool128[0x1C] = " ";
+static char sLinePool144[15] = " ";
+static char sLinePool154[15] = " ";
+static char sLinePool168[0x38] = " ";
+static char sLinePool1A0[0x14] = " ";
+static char sLinePool1B4[15] = " ";
 
 extern "C" void doNothingStubC(s32 arg0 = 0);
 
