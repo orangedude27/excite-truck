@@ -499,19 +499,18 @@ extern float  lbl_80563FC4, lbl_80563FD8, lbl_80563FFC, lbl_80564000, lbl_805640
 #pragma push
 #pragma processor 750
 int fn_80274730(void *arg0, float arg1, float arg2, float arg3, float arg4) {
-char *__repair_addr;
-
     float up[3], forward[3], side[3], right[3];
     char *p=arg0;
     float x,y,z,d,scale,dist,lower,angle,ratio,speed,v;
     float th;
-__repair_addr = (char *)(p+0x4c);
-
-    x=(*(float *)(__repair_addr))-(*(float *)(p+0x7c)); y=(*(float *)(p+0x50))-(*(float *)(p+0x80)); z=(*(float *)(p+0x54))-(*(float *)(p+0x84));
+    x=(*(float *)(p+0x4c))-(*(float *)(p+0x7c)); y=(*(float *)(p+0x50))-(*(float *)(p+0x80)); z=(*(float *)(p+0x54))-(*(float *)(p+0x84));
     (*(float *)(p+0x70))=x; (*(float *)(p+0x74))=y; (*(float *)(p+0x78))=z;
     th=s_floatEpsilon[0];
-    if ((float)__fabs((double)x)<=th && (float)__fabs((double)z)<=th) {
-        (*(float *)(p+0x70))=(*(float *)(p+0xd8)); (*(float *)(p+0x78))=(*(float *)(p+0xe0));
+    if ((float)__fabs((*(float *)(p+0x70)))<=th) {
+        float az=(float)__fabs((*(float *)(p+0x78)));
+        if (az<=th) {
+            (*(float *)(p+0x70))=(*(float *)(p+0xd8)); (*(float *)(p+0x78))=(*(float *)(p+0xe0));
+        }
     }
     up[0]=lbl_80563FB0; up[1]=lbl_80563FAC; up[2]=lbl_80563FB0;
     PSVECCrossProduct(up,p+0x70,p+0x58);
@@ -768,12 +767,13 @@ extern float lbl_80563FA8;
     fn_80274730(cam, lbl_80563FA8, lbl_80564014, lbl_80564018, lbl_8056401C);
 }
 
-static inline void helper_80274F74(void *arg0, void *arg1) {
+static inline void helper_80274F74(void *arg0, void *arg1, float angle) {
     float magnitude;
     float scale;
     float cosine;
     float y;
     float z;
+    float angleCopy = angle;
     float sine;
     float x;
 
@@ -827,13 +827,13 @@ static inline void helper_80274F74(void *arg0, void *arg1) {
         *(float *)((char *)arg0 + 0x74) = f0;
         *(float *)((char *)arg0 + 0x78) = f1;
     }
+    *(float *)((char *)arg0 + 0xBC) = angleCopy;
 }
 
 #pragma push
 #pragma scheduling 603
 void fn_80274F74(void *arg0, void *arg1, float angle) {
-    helper_80274F74(arg0, arg1);
-    *(float *)((char *)arg0 + 0xBC) = angle;
+    helper_80274F74(arg0, arg1, angle);
 }
 #pragma pop
 extern float PSVECDotProduct(float *, float *);
@@ -886,8 +886,8 @@ void fn_802751AC(void *arg0) {
     struct Mtx34 localMtx;
     struct Preset preset;
     float rotRad[3];
-    float mag;
     float scale;
+    float mag;
     float x;
     float s;
     float c;
@@ -907,12 +907,12 @@ void fn_802751AC(void *arg0) {
     preset.pos = src->pos;
     preset.fovBits = src->fovBits;
     self->cur = self->base;
-    localMtx.pos[2] = preset.pos.z;
-    localMtx.pos[1] = preset.pos.y;
     localMtx.pos[0] = preset.pos.x;
-    rotRad[0] = rx;
-    rotRad[1] = ry;
+    localMtx.pos[1] = preset.pos.y;
+    localMtx.pos[2] = preset.pos.z;
     rotRad[2] = rz;
+    rotRad[1] = ry;
+    rotRad[0] = rx;
 
     mag = PSVECMag(rotRad);
     if (mag > lbl_80564020) {
@@ -1191,14 +1191,14 @@ void fn_80275938(void *arg0) {
         c = (float)cos(mag);
         t = lbl_80563FAC - c;
         localMtx.m[0] = c + (t * (x * x));
-        localMtx.m[1] = (y * (t * x)) + (s * z);
-        localMtx.m[2] = (z * (t * x)) - (s * y);
-        localMtx.m[3] = (y * (t * x)) - (s * z);
         localMtx.m[4] = c + (t * (y * y));
-        localMtx.m[5] = (z * (t * y)) + (s * x);
-        localMtx.m[6] = (z * (t * x)) + (s * y);
-        localMtx.m[7] = (z * (t * y)) - (s * x);
         localMtx.m[8] = c + (t * (z * z));
+        localMtx.m[1] = (y * (t * x)) + (s * z);
+        localMtx.m[3] = (y * (t * x)) - (s * z);
+        localMtx.m[2] = (z * (t * x)) - (s * y);
+        localMtx.m[6] = (z * (t * x)) + (s * y);
+        localMtx.m[5] = (z * (t * y)) + (s * x);
+        localMtx.m[7] = (z * (t * y)) - (s * x);
     } else {
         float f0 = lbl_80563FB0;
         float f1 = lbl_80563FAC;
@@ -1261,7 +1261,7 @@ void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
     pos.y = py;
     temp2 = pos.z;
     temp.z = temp2 + (factor * ((*((float *) (p + 0xEC))) - temp2));
-    temp.y = py + (factor * ((*((float *) (p + 0xE8))) - py));
+    temp.y = pos.y + (factor * ((*((float *) (p + 0xE8))) - pos.y));
     temp.x = pos.x + (factor * ((*((float *) (p + 0xE4))) - ((0, pos.x))));
     pos.x = temp.x;
     pos.y = temp.y;
@@ -1275,13 +1275,16 @@ void fn_80275B9C(void *arg0, float farg0, float farg1, float farg2)
   up.x = lbl_80563FB0;
   up.y = lbl_80563FAC;
   up.z = lbl_80563FB0;
-  do { buildLookAtMatrix((float *) (&pos), (float *) (p + 0xE4), arg0, (float *) (&up)); } while (0);
+  __repair_rows: { buildLookAtMatrix((float *) (&pos), (float *) (p + 0xE4), arg0, (float *) (&up)); }
+if (0) goto __repair_rows;
   *((float *) (p + 0xBC)) = lbl_80564040;
 }
 #pragma push
 #pragma use_lmw_stmw off
 void fn_80275D0C(void *arg0, void *arg1)
 {
+    int record_index;
+    int unused_choice;
   struct Words12
   {
     unsigned int value[12];
@@ -1308,68 +1311,57 @@ void fn_80275D0C(void *arg0, void *arg1)
   float z;
   float y;
   float mag;
-  float scale;
   float c;
-  float t;
-  float m2;
-  float m1;
-  float m0;
-  float zero;
-  float one;
   work.local_14 = lbl_802FA7F8;
   *((struct Words12 *) (((char *) arg0) + ((unsigned long long) 0x58))) = *((struct Words12 *) (((char *) arg0) + 0xC0));
   work.sp54[0] = *((float *) (((char *) arg0) + 0xE4));
-  work.sp54[1] = *((float *) (((char *) arg0) + 0xE8));
-  do
-  {
-    work.sp54[2] = *((float *) (((char *) arg0) + 0xEC)); work.sp48[0] = *((float *) (((char *) arg0) + 0xD8)); work.sp48[1] = *((float *) (((char *) arg0) + 0xDC)); work.sp48[2] = *((float *) (((char *) arg0) + 0xE0)); work.sp3C[0] = lbl_80563FB0; work.sp3C[1] = lbl_80563FAC;
-  }
-  while (0);
+  record_index = 1;
+  unused_choice = arg0 ? 1 : 2;
+  work.sp54[record_index] = *((float *) (((char *) arg0) + 0xE8));
+  work.sp54[2] = *((float *) (((char *) arg0) + 0xEC));
+  work.sp48[0] = *((float *) (((char *) arg0) + 0xD8));
+  work.sp48[record_index] = *((float *) (((char *) arg0) + 0xDC));
+  work.sp48[2] = *((float *) (((char *) arg0) + 0xE0));
+  work.sp3C[0] = lbl_80563FB0;
+  work.sp3C[record_index] = lbl_80563FAC;
   work.sp3C[2] = lbl_80563FB0;
   PSVECCrossProduct(work.sp3C, work.sp48, work.sp30);
   PSVECCrossProduct(work.sp48, work.sp30, work.sp3C);
-  m2 = ((float *) (&work.local_14))[5] * lbl_80564024;
-  m1 = ((float *) (&work.local_14))[4] * lbl_80564024;
-  m0 = ((float *) (&work.local_14))[3] * lbl_80564024;
-  work.sp84[1] = ((float *) (&work.local_14))[1];
+  work.sp84[record_index] = ((float *) (&work.local_14))[record_index];
   work.sp84[0] = ((float *) (&work.local_14))[0];
   work.sp84[2] = ((float *) (&work.local_14))[2];
-  work.sp8[0] = m0;
-  work.sp8[1] = m1;
-  work.sp8[2] = m2;
+  work.sp8[0] = (lbl_80564024 * ((float *) (&work.local_14))[3]);
+  work.sp8[record_index] = (((float *) (&work.local_14))[4] * lbl_80564024);
+  work.sp8[2] = (((float *) (&work.local_14))[5] * lbl_80564024);
   mag = PSVECMag(work.sp8);
   if (mag > lbl_80564020)
   {
-    scale = lbl_80563FAC / mag;
-    x = scale * work.sp8[0];
-    y = scale * work.sp8[1];
-    z = scale * work.sp8[2];
+    x = (lbl_80563FAC / mag) * work.sp8[0];
+    y = (lbl_80563FAC / mag) * work.sp8[record_index];
+    z = (lbl_80563FAC / mag) * work.sp8[2];
     s = (float) sin(mag);
     c = (float) cos(mag);
-    t = lbl_80563FAC - c;
-    work.matrix[0] = c + (t * (x * x));
-    work.matrix[1] = (y * (t * x)) + (s * z);
-    work.matrix[3] = (y * (t * x)) - (s * z);
-    work.matrix[2] = (z * (t * x)) - (s * y);
-    work.matrix[4] = (0, c + (t * (y * y)));
-    work.matrix[5] = (s * x) + (z * (t * y));
-    work.matrix[6] = (z * (t * x)) + (s * y);
-    work.matrix[7] = (z * (t * y)) - (s * x);
-    work.matrix[8] = c + (t * (z * z));
+    work.matrix[0] = c + ((lbl_80563FAC - c) * (x * x));
+    work.matrix[record_index] = (s * z) + (y * ((lbl_80563FAC - c) * x));
+    work.matrix[3] = (y * ((lbl_80563FAC - c) * x)) - (s * z);
+    work.matrix[2] = (z * ((lbl_80563FAC - c) * x)) - (s * y);
+    work.matrix[4] = (0, c + ((lbl_80563FAC - c) * ((0, y * y))));
+    work.matrix[6] = (z * ((lbl_80563FAC - c) * x)) + (s * y);
+    work.matrix[5] = (s * x) + (z * ((lbl_80563FAC - c) * y));
+    work.matrix[7] = (z * ((lbl_80563FAC - c) * y)) - (s * x);
+    work.matrix[8] = c + ((lbl_80563FAC - c) * (z * z));
   }
   else
   {
-    zero = lbl_80563FB0;
-    one = lbl_80563FAC;
-    work.matrix[1] = zero;
-    work.matrix[0] = one;
-    work.matrix[2] = zero;
-    work.matrix[3] = zero;
-    work.matrix[4] = one;
-    work.matrix[5] = zero;
-    work.matrix[6] = zero;
-    work.matrix[7] = zero;
-    work.matrix[8] = one;
+    work.matrix[record_index] = lbl_80563FB0;
+    work.matrix[0] = lbl_80563FAC;
+    work.matrix[2] = lbl_80563FB0;
+    work.matrix[3] = lbl_80563FB0;
+    work.matrix[4] = lbl_80563FAC;
+    work.matrix[5] = lbl_80563FB0;
+    work.matrix[6] = lbl_80563FB0;
+    work.matrix[7] = lbl_80563FB0;
+    work.matrix[8] = lbl_80563FAC;
   }
   transformPoint(((char *) arg0) + 0x7C, work.sp84, work.sp30);
   mat33Mul(((char *) arg0) + 0x58, work.matrix, work.sp30);
