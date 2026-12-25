@@ -9692,7 +9692,6 @@ done:
     ((BitReader8011 *)arg1)->value = var_r28;
     ((BitReader8011 *)arg1)->count = var_r27;
 }
-#pragma pop
 extern void fn_80126A10(s8 *, void *, u32);
 void addDecodedResidualBlock8x8(u8 *dstBlock, s32 dstPitch, s32 bitReader, s32 maxCoeffs, u8 *srcBlock, s32 srcPitch) {
     // Decodes one 8x8 block of signed 8-bit residuals from the bit stream at
