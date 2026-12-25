@@ -1056,7 +1056,7 @@ void btu_stop_timer(void *);
 #define BTA_HH_API_CLOSE_EVT 0x1701
 extern void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data);
 extern u8 btmAclCreatedDupLogStr[];
-extern u8 lbl_80559060[1];
+extern u8 sDefaultDevClassBytes[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
 extern u8 sBtaSys[];
 extern u8 sBtaTraceLevel;
@@ -5119,7 +5119,7 @@ u8 WUDGetLinkNumber(void);
 #pragma push
 #pragma scheduling on
 #pragma pop
-extern u8 lbl_80559060[];
+extern u8 sDefaultDevClassBytes[];
 extern u8 btaHhDebugStrings[];
 extern char rfcTimerStartTimeoutLogStr[];
 extern char btmScoConnReqNoOneWantsStr[];

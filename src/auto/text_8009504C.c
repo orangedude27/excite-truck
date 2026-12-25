@@ -1107,7 +1107,7 @@ void btu_stop_timer(void *);
 #define BTA_HH_API_CLOSE_EVT 0x1701
 extern void bta_hh_sm_execute(tBTA_HH_DEV_CB *p_cb, UINT16 event, void *p_data);
 extern u8 btmAclCreatedDupLogStr[];
-extern u8 lbl_80559060[1];
+extern u8 sDefaultDevClassBytes[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
 extern u8 sBtaSys[];
 extern u8 sBtaTraceLevel;
@@ -9082,7 +9082,7 @@ tBTM_SEC_DEV_REC *btm_find_oldest_dev(void) {
  * handlers (btm_read_local_version/features/buf_size_complete) advance the
  * state machine from here. */
 void btm_dev_init(void) {
-    memcpy(btm_cb_dev_class, &lbl_80559060, 3);
+    memcpy(btm_cb_dev_class, &sDefaultDevClassBytes, 3);
     BTM_CB_PAGE_TIMEOUT = 0x1400;
     *(u32 *)(btmControlBlock + 0x584) = 1;   /* HCI command-sequencing slots */
     *(u32 *)(btmControlBlock + 0x5A0) = 2;
@@ -29957,7 +29957,7 @@ void WUDVendorSpecificCallback(u8 len, u8 *pData) {
 extern u32 euartEnabled;
 extern char btmWrongDevHandleStr[];
 extern void *jumptable_803159A0[];
-extern u8 lbl_80559060[];
+extern u8 sDefaultDevClassBytes[];
 extern u8 btaHhDebugStrings[];
 extern char rfcTimerStartTimeoutLogStr[];
 extern char btmScoConnReqNoOneWantsStr[];
