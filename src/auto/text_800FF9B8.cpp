@@ -37,7 +37,7 @@ extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, unsigned int)
 extern "C" void *fn_80128668(void *);
 extern "C" void __ct__Q44nw4r3snd6detail10BasicSoundFv(void *);
 extern "C" void __ct__Q46nw4hbm3snd6detail9WsdPlayerFv(void *, void *);
-extern "C" char lbl_803275EC[];
+extern "C" char waveSoundVtable[];
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FF9B8(void *self, int shouldDelete) {
     /* Scalar deleting destructor: destroy the base link-list impl, then free this object when requested. */
     if (self != 0) {
@@ -47,13 +47,13 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FF9B8(void *self, 
     return self;
 }
 
-/* Construct a WaveSound: initialize its BasicSound base, set vtable lbl_803275EC,
+/* Construct a WaveSound: initialize its BasicSound base, set vtable waveSoundVtable,
  * construct the embedded WsdPlayer at +0xD8, store the owner/player pointer at +0x1B0,
  * and clear the field at +0x1AC. */
 /* Construct a nw4hbm::snd::detail::WaveSound: initialize the BasicSound base, install the WaveSound vtable, construct the embedded WsdPlayer at +0xD8, and store the owning instance manager (+0x1B0) with the field at +0x1AC cleared. */ extern "C" void *constructWaveSound(void *sound, int instanceManager) {
     __ct__Q44nw4r3snd6detail10BasicSoundFv(sound);
-    *(void **)sound = lbl_803275EC;
-    __ct__Q46nw4hbm3snd6detail9WsdPlayerFv((char *)sound + 0xD8, lbl_803275EC);
+    *(void **)sound = waveSoundVtable;
+    __ct__Q46nw4hbm3snd6detail9WsdPlayerFv((char *)sound + 0xD8, waveSoundVtable);
     *(int *)((char *)sound + 0x1B0) = instanceManager;
     *(int *)((char *)sound + 0x1AC) = 0;
     return sound;
