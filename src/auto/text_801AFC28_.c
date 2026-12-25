@@ -79,7 +79,7 @@ void *__dt__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv_801AFD70(void *this_,
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma ppc_psq_save off
-#pragma scheduling 603
+#pragma scheduling off
 void fn_801AFDCC(void *body, void *params) {
     char *a = (char *)body;
     char *b = (char *)params;
@@ -131,15 +131,16 @@ void fn_801AFDCC(void *body, void *params) {
         *(float *)(obj + 0x28) = vx;
         *(float *)(obj + 0x2C) = vy;
         *(float *)(obj + 0x30) = vz;
-        if (body != 0) {
-            addOffsetVector(body, obj + 0x28);
+        if (body == 0) {
+        return;
+    }
+    addOffsetVector(body, obj + 0x28);
             appendMeasuredChild(body, obj);
             *(char *)(a + 0x1E8) = 1;
             *(float *)(a + 0x1EC) = 0.0f;
             sEffectObjects[(*(int *)&sEffectCount)++] = body;
         }
     }
-}
 #pragma pop
 void fn_801AFF64(void *arg0, int arg1) {
     struct WordPair { unsigned int a, b; };
