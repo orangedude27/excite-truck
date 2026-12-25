@@ -2543,7 +2543,7 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
     extern void debugPrint(const char *, ...);
     extern u8 BTM_SetAfhChannels(u8, u8);
     extern char wudSetDisableChannelStr[];
-    extern char lbl_80313568[];
+    extern char btmSetAfhChannelsResultLogStr[];
     extern u8 wudCB[];
 #define WUD_LIB_STATUS_3 3
     struct WudControlBlock { char pad[0x688]; s8 libStatus; };
@@ -2572,7 +2572,7 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
             if (last > 0x4E) last = 0x4E;
         }
         status = BTM_SetAfhChannels((u8)first, (u8)last);
-        debugPrint(lbl_80313568, status);
+        debugPrint(btmSetAfhChannelsResultLogStr, status);
         success = 1;
     }
 #undef WUD_LIB_STATUS_3
