@@ -6438,7 +6438,7 @@ void btaDmPmDeregister(void) {
 extern u8 *pBtaPmCfg;
 extern u8 *lbl_8055901C;
 extern u8 lbl_802EE8F0[];
-extern u8 lbl_80315188[];
+extern u8 btaDmActNoMoreConnectedServiceCbsLogStr[];
 extern u8 btaDmBondedDevList[];
 extern tBTM_STATUS fn_8007A2C8(u16 *);
 extern void bta_dm_pm_set_mode(u8 *, u8);
@@ -6499,7 +6499,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
     } else if (j == btaDmBondedDevList[0]) {
         if (btaDmBondedDevList[0] == 5) {
             if (sBtaTraceLevel >= 2)
-                bteLogMsg0(1281, lbl_80315188);
+                bteLogMsg0(1281, btaDmActNoMoreConnectedServiceCbsLogStr);
             return;
         }
         entry = btaDmBondedDevList + j * 9;

@@ -1838,7 +1838,7 @@ BOOLEAN bta_dm_search_sm_execute(BT_HDR *p_msg);
 extern u8 *pBtaPmCfg;
 extern u8 *lbl_8055901C;
 extern u8 lbl_802EE8F0[];
-extern u8 lbl_80315188[];
+extern u8 btaDmActNoMoreConnectedServiceCbsLogStr[];
 extern u8 btaDmBondedDevList[];
 extern tBTM_STATUS fn_8007A2C8(u16 *);
 extern void bta_dm_pm_set_mode(u8 *, u8);
