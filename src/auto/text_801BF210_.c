@@ -7,6 +7,8 @@ static inline void fv3_sub(const FV3 *a, const FV3 *b, FV3 *out) {
     float x = a->x - b->x, y = a->y - b->y, z = a->z - b->z;
     out->x = x; out->y = y; out->z = z;
 }
+static inline void noopPtVal(FV3 a, FV3 b) {}
+static inline void noopPtPtr(const FV3 *a, const FV3 *b) {}
 extern float PSVECDotProduct(void *, void *);
 extern void PSVECNormalize(void *, void *);
 extern void mat33Mul(void *, void *, void *);
@@ -1107,9 +1109,9 @@ void fn_801C0E94(void *arg0, int arg1)
   extern float animLerpFraction;
   extern char s_floatEpsilon[];
   unsigned char *src = (unsigned char *) arg0;
-  unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
   float base = lbl_805628BC;
   float top = animLerpFraction;
+  unsigned char *dst = ((unsigned char *) arg1) + (*((unsigned int *) (src + 8)));
   float delta = top - base;
   if (((float) fabs(delta)) <= (*((float *) s_floatEpsilon)))
   {
