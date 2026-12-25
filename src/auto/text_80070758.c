@@ -3564,7 +3564,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
 void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
     extern u32 gkiControlBlock[];
     extern char gkiEnqueueBufCorruptedStr[];
-    extern char lbl_803141FC[];
+    extern char gkiEnqueueHeadBufAlreadyLinkedStr[];
     extern void gkiExceptionHandler(void);
     /* Prepends a buffer to the head of a GKI queue after inline damage/status checks,
        updating queue links/count and buffer status under interrupt protection. */
@@ -3596,7 +3596,7 @@ void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
         return;
     }
     if (p_hdr->status != BUF_STATUS_UNLINKED) {
-        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFF9, lbl_803141FC);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFF9, gkiEnqueueHeadBufAlreadyLinkedStr);
         return;
     }
 
