@@ -862,7 +862,6 @@ void constructMarkerEntryDefaults(void *);
 void constructObjectEntryDefaults(void *);
 #pragma cplusplus off
 #pragma cplusplus on
-#pragma scheduling gekko
 extern "C" void constructMarkerEntryDefaults(void *);
 extern "C" void constructObjectEntryDefaults(void *);
 extern "C" s8 fn_8016C768(void *arg0, void *arg1, void *arg2) {
