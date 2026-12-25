@@ -77,143 +77,155 @@ void fn_801E3640(const void *arg0, float *arg1) {
 #pragma processor 750
 #pragma scheduling 603
 #pragma use_lmw_stmw off
-void drawTransformAxisFrame(const float *arg0, int arg1, int arg2)
+/* Draw the axes of a 3x4 transform (three basis columns at 0..8, translation at
+ * 9..11) as debug strips: a square in the transform's local z = -1 plane and then
+ * the three basis axes as beams of length 2, each vertex appended to the mesh
+ * pass opened here with one of the two packed vertex colours. */
+void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
 {
-  float outbuf[3];
-  float inbuf[3];
-  float *in;
-  float *out;
-  float c;
-  float half;
-  int i;
+  float pointBuf[3];
+  float cornerBuf[3];
+  float *corner;
+  float *point;
+  float planeZ;
+  float axisSpan;
+  int step;
   DrawList_ResetAndBeginMode2(gWhiteTextureId);
   if (beginDrawListPass(0x11) != 0)
   {
-    out = outbuf;
-    in = inbuf;
-    c = lbl_80562CFC;
-    half = lbl_80562D00;
-    out[0] = lbl_80562CF4;
-    out[1] = lbl_80562CF4;
-    out[2] = lbl_80562CF4;
-    i = 0;
+    point = pointBuf;
+    corner = cornerBuf;
+    planeZ = lbl_80562CFC;
+    axisSpan = lbl_80562D00;
+    point[0] = lbl_80562CF4;
+    point[1] = lbl_80562CF4;
+    point[2] = lbl_80562CF4;
+    step = 0;
     do
     {
-      in[0] = ((i + (i >> 1)) & 1) ? lbl_80562CF8 : lbl_80562CFC;
-      in[1] = (float)((i & 2) ? lbl_80562CF8 : lbl_80562CFC);
-      in[2] = c;
-      if (out == in)
+      /* Corner of the local z = planeZ square: x flips every step, y every two
+         steps, z stays at planeZ; the fifth step closes the outline. */
+      corner[0] = ((step + (step >> 1)) & 1) ? lbl_80562CF8 : lbl_80562CFC;
+      corner[1] = (float)((step & 2) ? lbl_80562CF8 : lbl_80562CFC);
+      corner[2] = planeZ;
+      if (point == corner)
       {
+        /* Both arms are identical: the original inlined this matrix multiply
+           twice, and the pointer test is part of the matched instruction stream. */
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
-        y = in[1];
-        m3 = arg0[3]; m4 = arg0[4]; m5 = arg0[5];
-        m0 = arg0[0]; m1 = arg0[1]; m2 = arg0[2];
-        m6 = arg0[6]; m7 = arg0[7]; m8 = arg0[8];
-        x = in[0];
-        z = in[2];
-        out[0] = z * m6 + (x * m0 + y * m3);
-        out[1] = z * m7 + (x * m1 + y * m4);
-        out[2] = z * m8 + (x * m2 + y * m5);
+        y = corner[1];
+        m3 = transform[3]; m4 = transform[4]; m5 = transform[5];
+        m0 = transform[0]; m1 = transform[1]; m2 = transform[2];
+        m6 = transform[6]; m7 = transform[7]; m8 = transform[8];
+        x = corner[0];
+        z = corner[2];
+        point[0] = z * m6 + (x * m0 + y * m3);
+        point[1] = z * m7 + (x * m1 + y * m4);
+        point[2] = z * m8 + (x * m2 + y * m5);
       }
       else
       {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
-        y = in[1];
-        m3 = arg0[3]; m4 = arg0[4]; m5 = arg0[5];
-        m0 = arg0[0]; m1 = arg0[1]; m2 = arg0[2];
-        m6 = arg0[6]; m7 = arg0[7]; m8 = arg0[8];
-        x = in[0];
-        z = in[2];
-        out[0] = z * m6 + (x * m0 + y * m3);
-        out[1] = z * m7 + (x * m1 + y * m4);
-        out[2] = z * m8 + (x * m2 + y * m5);
+        y = corner[1];
+        m3 = transform[3]; m4 = transform[4]; m5 = transform[5];
+        m0 = transform[0]; m1 = transform[1]; m2 = transform[2];
+        m6 = transform[6]; m7 = transform[7]; m8 = transform[8];
+        x = corner[0];
+        z = corner[2];
+        point[0] = z * m6 + (x * m0 + y * m3);
+        point[1] = z * m7 + (x * m1 + y * m4);
+        point[2] = z * m8 + (x * m2 + y * m5);
       }
+      /* Move the corner into world space. */
       {
-        float x = out[0] + arg0[9];
-        float y = out[1] + arg0[10];
-        float z = out[2] + arg0[11];
-        out[0] = x;
-        out[1] = y;
-        out[2] = z;
+        float x = point[0] + transform[9];
+        float y = point[1] + transform[10];
+        float z = point[2] + transform[11];
+        point[0] = x;
+        point[1] = y;
+        point[2] = z;
       }
-      updateDrawListActiveFlag(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+      /* Append the vertex (position, u, v); 0 starts and 1 continues the strip. */
+      updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+      /* ... and the matching corner pushed one axis span along the local Y axis. */
       {
-        float x = out[0] + (arg0[6] * half);
-        float y = out[1] + (arg0[7] * half);
-        float z = out[2] + (arg0[8] * half);
-        out[0] = x;
-        out[1] = y;
-        out[2] = z;
+        float x = point[0] + (transform[6] * axisSpan);
+        float y = point[1] + (transform[7] * axisSpan);
+        float z = point[2] + (transform[8] * axisSpan);
+        point[0] = x;
+        point[1] = y;
+        point[2] = z;
       }
-      updateDrawListActiveFlag(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
-      ++i;
+      updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+      ++step;
     }
-    while (i < 5);
+    while (step < 5);
+    /* From the last corner, run the local X axis: two vertices an axis span apart. */
     {
-      float x = out[0] + (arg0[0] * lbl_80562D00);
-      float y = out[1] + (arg0[1] * lbl_80562D00);
-      float z = out[2] + (arg0[2] * lbl_80562D00);
-      out[0] = x;
-      out[1] = y;
-      out[2] = z;
+      float x = point[0] + (transform[0] * lbl_80562D00);
+      float y = point[1] + (transform[1] * lbl_80562D00);
+      float z = point[2] + (transform[2] * lbl_80562D00);
+      point[0] = x;
+      point[1] = y;
+      point[2] = z;
     }
-    updateDrawListActiveFlag(arg2, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorB, 0, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
     {
-      out[0] += arg0[3] * lbl_80562D00;
-      out[1] += arg0[4] * lbl_80562D00;
-      out[2] += arg0[5] * lbl_80562D00;
-      out[0] += arg0[0] * lbl_80562D04;
-      out[1] += arg0[1] * lbl_80562D04;
-      out[2] += arg0[2] * lbl_80562D04;
+      point[0] += transform[3] * lbl_80562D00;
+      point[1] += transform[4] * lbl_80562D00;
+      point[2] += transform[5] * lbl_80562D00;
+      point[0] += transform[0] * lbl_80562D04;
+      point[1] += transform[1] * lbl_80562D04;
+      point[2] += transform[2] * lbl_80562D04;
     }
-    updateDrawListActiveFlag(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
     {
-      float x = out[0] + (arg0[0] * lbl_80562D00);
-      float y = out[1] + (arg0[1] * lbl_80562D00);
-      float z = out[2] + (arg0[2] * lbl_80562D00);
-      out[0] = x;
-      out[1] = y;
-      out[2] = z;
+      float x = point[0] + (transform[0] * lbl_80562D00);
+      float y = point[1] + (transform[1] * lbl_80562D00);
+      float z = point[2] + (transform[2] * lbl_80562D00);
+      point[0] = x;
+      point[1] = y;
+      point[2] = z;
     }
-    updateDrawListActiveFlag(arg2, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
     {
-      float x = out[0] + (arg0[6] * lbl_80562D04);
-      float y = out[1] + (arg0[7] * lbl_80562D04);
-      float z = out[2] + (arg0[8] * lbl_80562D04);
-      out[0] = x;
-      out[1] = y;
-      out[2] = z;
+      float x = point[0] + (transform[6] * lbl_80562D04);
+      float y = point[1] + (transform[7] * lbl_80562D04);
+      float z = point[2] + (transform[8] * lbl_80562D04);
+      point[0] = x;
+      point[1] = y;
+      point[2] = z;
     }
-    updateDrawListActiveFlag(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorA, 0, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
     {
-      float x = out[0] + (arg0[0] * lbl_80562D04);
-      float y = out[1] + (arg0[1] * lbl_80562D04);
-      float z = out[2] + (arg0[2] * lbl_80562D04);
-      out[0] = x;
-      out[1] = y;
-      out[2] = z;
+      float x = point[0] + (transform[0] * lbl_80562D04);
+      float y = point[1] + (transform[1] * lbl_80562D04);
+      float z = point[2] + (transform[2] * lbl_80562D04);
+      point[0] = x;
+      point[1] = y;
+      point[2] = z;
     }
-    updateDrawListActiveFlag(arg1, 0, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorA, 0, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
     {
-      out[0] += arg0[3] * lbl_80562D04;
-      out[1] += arg0[4] * lbl_80562D04;
-      out[2] += arg0[5] * lbl_80562D04;
-      out[0] += arg0[0] * lbl_80562D00;
-      out[1] += arg0[1] * lbl_80562D00;
-      out[2] += arg0[2] * lbl_80562D00;
+      point[0] += transform[3] * lbl_80562D04;
+      point[1] += transform[4] * lbl_80562D04;
+      point[2] += transform[5] * lbl_80562D04;
+      point[0] += transform[0] * lbl_80562D00;
+      point[1] += transform[1] * lbl_80562D00;
+      point[2] += transform[2] * lbl_80562D00;
     }
-    updateDrawListActiveFlag(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
     {
-      float x = out[0] + (arg0[0] * lbl_80562D04);
-      float y = out[1] + (arg0[1] * lbl_80562D04);
-      float z = out[2] + (arg0[2] * lbl_80562D04);
-      out[0] = x;
-      out[1] = y;
-      out[2] = z;
+      float x = point[0] + (transform[0] * lbl_80562D04);
+      float y = point[1] + (transform[1] * lbl_80562D04);
+      float z = point[2] + (transform[2] * lbl_80562D04);
+      point[0] = x;
+      point[1] = y;
+      point[2] = z;
     }
-    updateDrawListActiveFlag(arg1, 1, out[0], out[1], out[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
     DrawList_endMeshPass();
   }
   DrawList_RestoreNormalMode();
