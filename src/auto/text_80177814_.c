@@ -1723,18 +1723,6 @@ struct StateSub20 {
     float e;
 };
 
-struct WeatherSoundInit {
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-    int f10;
-    unsigned char f14;
-    unsigned char pad[3];
-    int f18;
-    int f1c;
-};
-
 /* Zero-at-boot templates that updateRaceStateBuffer and fn_80178DD4 share
  * (the build places them at the original .bss offsets). */
 StateSub16 s_sub384Init;
@@ -1742,7 +1730,7 @@ int s_carEventInit[4][2];
 StateSub20 s_sub57cInit;
 float s_weightsInit[0x25c / 4];
 int s_stateFlags2A0[8];
-WeatherSoundInit s_weatherInit;
+int s_weatherInit[8];
 int s_vec1Init[0x1004 / 4];
 int s_vec2Init[0x1004 / 4];
 int s_vec3Init[0x1008 / 4];
