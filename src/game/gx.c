@@ -3644,12 +3644,12 @@ extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
 }
 
 #pragma push
-#pragma scheduling on
+#pragma scheduling 750
 void reinitGXVertexState(void) {
     unsigned int id;
 
     if (((id = lbl_8055FDD0) & 0x3F) == 0) {
-        do { OSReport(lbl_8034C204, id); } while (0);
+        OSReport(lbl_8034C204, id);
     }
     GXInitVtxDescList(lbl_8055FDD0++);
     GXDisableBreakPt();
