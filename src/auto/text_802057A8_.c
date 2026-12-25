@@ -296,7 +296,6 @@ void drawSplitScreenCenterBands(void)
   DrawList_RestoreNormalMode();
 }
 #pragma pop
-extern float lbl_80563198, lbl_805631A0, lbl_805631CC, lbl_805631E4, lbl_805631F0, lbl_805631F4;
 extern double lbl_805631B0;
 extern char lbl_804891D0[];
 extern char lbl_804891DC[];
