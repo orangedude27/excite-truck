@@ -913,7 +913,7 @@ extern f32 lbl_80560D78;
 extern f64 lbl_80560D80;
 extern f32 lbl_80560D88;
 extern f64 lbl_80560D90;
-extern u8 lbl_8031AC98[];
+extern u8 sReverbCombAllpassTable[];
 extern f32 lbl_80560D50;
 extern f32 lbl_80560D54;
 extern u32 lbl_80560D28;
@@ -28714,7 +28714,7 @@ BOOL AXFXReverbHiExpInit(void *arg0) {
     /* Bring the exponential reverb into service with interrupts masked: raise the
      * active flag, refuse a negative pre-delay time, size every delay line from
      * the early-mode table (sReverbEarlyModeTable) and the comb/all-pass table
-     * (lbl_8031AC98), allocate and zero the lines and initialize the filter
+     * (sReverbCombAllpassTable), allocate and zero the lines and initialize the filter
      * parameters -- on any failure shut the effect down and report FALSE. */
     BOOL mask;
     AXFX_REVERBHI_EXP_VIEW *fx;
@@ -28733,14 +28733,14 @@ BOOL AXFXReverbHiExpInit(void *arg0) {
     }
     fx->earlyMaxLength = *(u32 *)(sReverbEarlyModeTable + 0x5C);
     fx->preDelayMaxLength = (u32)(32000.0f * preMax);
-    fx->combMaxLength[0] = *(u32 *)(lbl_8031AC98 + 0xC0);
-    fx->combMaxLength[1] = *(u32 *)(lbl_8031AC98 + 0xC4);
-    fx->combMaxLength[2] = *(u32 *)(lbl_8031AC98 + 0xC8);
-    fx->allpassMaxLength[0] = *(u32 *)(lbl_8031AC98 + 0xCC);
-    fx->allpassMaxLength[1] = *(u32 *)(lbl_8031AC98 + 0xD0);
-    fx->lastAllpassMaxLength[0] = *(u32 *)(lbl_8031AC98 + 0xD4);
-    fx->lastAllpassMaxLength[1] = *(u32 *)(lbl_8031AC98 + 0xD8);
-    fx->lastAllpassMaxLength[2] = *(u32 *)(lbl_8031AC98 + 0xDC);
+    fx->combMaxLength[0] = *(u32 *)(sReverbCombAllpassTable + 0xC0);
+    fx->combMaxLength[1] = *(u32 *)(sReverbCombAllpassTable + 0xC4);
+    fx->combMaxLength[2] = *(u32 *)(sReverbCombAllpassTable + 0xC8);
+    fx->allpassMaxLength[0] = *(u32 *)(sReverbCombAllpassTable + 0xCC);
+    fx->allpassMaxLength[1] = *(u32 *)(sReverbCombAllpassTable + 0xD0);
+    fx->lastAllpassMaxLength[0] = *(u32 *)(sReverbCombAllpassTable + 0xD4);
+    fx->lastAllpassMaxLength[1] = *(u32 *)(sReverbCombAllpassTable + 0xD8);
+    fx->lastAllpassMaxLength[2] = *(u32 *)(sReverbCombAllpassTable + 0xDC);
     if (!__AllocDelayLine((AXFX_REVERBHI_EXP_FREE_VIEW *)fx)) {
         BOOL m2 = OSDisableInterrupts();
         fx->active |= 1;
@@ -29035,7 +29035,7 @@ extern f32 lbl_80560D78;
 extern f64 lbl_80560D80;
 extern f32 lbl_80560D88;
 extern f64 lbl_80560D90;
-extern u8 lbl_8031AC98[];
+extern u8 sReverbCombAllpassTable[];
 s32 __InitParams(void *arg0) {
     f32 temp_f0, temp_f0_2, temp_f0_3, temp_f0_4, temp_f0_5, temp_f0_6;
     f32 temp_f1, temp_f2, temp_f29, temp_f30, temp_f31, temp_f3, temp_f4;

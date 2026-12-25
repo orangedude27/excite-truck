@@ -912,7 +912,7 @@ extern f32 lbl_80560D78;
 extern f64 lbl_80560D80;
 extern f32 lbl_80560D88;
 extern f64 lbl_80560D90;
-extern u8 lbl_8031AC98[];
+extern u8 sReverbCombAllpassTable[];
 extern f32 lbl_80560D50;
 extern f32 lbl_80560D54;
 extern u32 lbl_80560D28;
@@ -4354,7 +4354,7 @@ extern f32 lbl_80560D78;
 extern f64 lbl_80560D80;
 extern f32 lbl_80560D88;
 extern f64 lbl_80560D90;
-extern u8 lbl_8031AC98[];
+extern u8 sReverbCombAllpassTable[];
 extern s32 __InitParams(void *arg0);
 
 
