@@ -1133,30 +1133,33 @@ extern void initGarageOverlay(void);
 extern void fn_801DEC18(void);
 extern void fn_801DF6FC(void);
 extern void constructBoostMan(void);
-extern void loadWeatherSounds(void *, int);
+extern void loadWeatherSounds();
 extern void initTrackCollisionGroup(void);
 extern void initCollisionSystem(void);
 extern void finalizeStaticObjectSystem(void);
 extern void beginPreRaceMusic(void);
 extern void Camera_Init(void);
 extern void loadFeedbackSfx(void);
- #pragma push
- #pragma use_lmw_stmw off
+extern char sMessagePool_803318F8[];
+#pragma push
+#pragma use_lmw_stmw off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 void fn_80178DD4(int arg0)
 {
-  register char *table = sMessagePool;
-  register char *base = (0, (char *) sRacerObjectTable);
-  register int var_r28;
-  register int var_r27_1;
-  register int var_r27_2;
-  register int var_r26_1;
-  register int var_r26_2;
-  register int var_r31;
-  register int version;
+  static char s_dataPad[0x220 - 0x34] = { 1 };
+  static char s_str220[0x10] = "LineSampler";
+  static char s_str230[0x0c] = "RegElem";
+  static char s_str23c[] = "GameState";
+  int i;
   int value;
-  int __repair_result_value;
   int *field;
   void *object;
+  int stream;
+  int pass;
+
+  (void)s_dataPad;
   __AXDSPInitCallback_801D0CF0();
   activeCarCount = *getConfiguredCarCount();
   createCarelemgrPair();
@@ -1168,33 +1171,26 @@ void fn_80178DD4(int arg0)
   fn_80177814(&lbl_8055E418);
   fn_80177814(&lbl_8055E420);
   fn_80177814(&lbl_8055E428);
-  __repair_result_value = operatorNew(0x68, table + 0x220);
-  if (__repair_result_value != 0)
+  value = operatorNew(0x68, s_str220);
+  if (value != 0)
   {
     value = initLineSampler(value, 0, 0);
   }
   gSessionOwner = (void *) value;
-  memset(base + 0x32F0, 0, 0x840);
+  memset(s_stateBuf32F0, 0, 0x840);
   field = (int *) (&lbl_8055E418);
   seedRngSlot(4, lbl_8055E418, field[1]);
   field = (int *) (&lbl_8055E420);
   seedRngSlot(3, lbl_8055E420, field[1]);
   field = (int *) (&lbl_8055E428);
   seedRngSlot(5, lbl_8055E428, field[1]);
-  var_r28 = (int) (((char *) sRacerObjectTable) + 0);
-  var_r26_1 = 0;
-  var_r31 = -1;
-  do
+  for (i = 0; i < 4; i++)
   {
-    *((int *) var_r28) = var_r31;
-    memset((void *) (((int) (base + 0x10)) + (var_r26_1 * 8)), 0, 8);
-    var_r26_1 += 1;
-    var_r28 += 4;
+    ((int *)&s_sub384Init)[i] = -1;
+    memset(s_carEventInit[i], 0, 8);
   }
-  while (var_r26_1 < 4);
   sRecordPlayerCount = (void *) getPlayerEntryCount();
-  var_r31 = 0;
-  gRotationSweepIndex = var_r31;
+  gRotationSweepIndex = 0;
   PumpSystemTasks();
   resetReplayState();
   initPhobPools();
@@ -1223,70 +1219,68 @@ void fn_80178DD4(int arg0)
   constructBoostMan();
   invokeArenaMasterVirtualF4();
   finalizeStaticObjectSystem();
-  registeredElements = (void **) operatorNewArray(0x800, table + 0x230);
+  registeredElements = (void **) operatorNewArray(0x800, s_str230);
   initTrackCollisionGroup();
-  field = (int *) (base + 0x2A0);
-  *field = var_r31;
-  field[1] = var_r31;
-  field[2] = var_r31;
-  field[3] = var_r31;
-  field[4] = var_r31;
-  field[5] = var_r31;
-  field[6] = var_r31;
-  field[7] = var_r31;
-  menuHoldsGameFlag = var_r31;
-  menuHoldsGamePrevFrame = var_r31;
-  gGlobalModeFlag = var_r31;
-  gGlobalModeFlagPrevFrame = var_r31;
-  registeredElementCount = var_r31;
-  *((int *) (base + 0x22E8)) = var_r31;
-  *((int *) (base + 0x2E0)) = var_r31;
-  *((int *) (base + 0x12E4)) = var_r31;
-  var_r26_2 = MemStreamPtr_create(arg0);
+  s_stateFlags2A0[0] = 0;
+  s_stateFlags2A0[1] = 0;
+  s_stateFlags2A0[2] = 0;
+  s_stateFlags2A0[3] = 0;
+  s_stateFlags2A0[4] = 0;
+  s_stateFlags2A0[5] = 0;
+  s_stateFlags2A0[6] = 0;
+  s_stateFlags2A0[7] = 0;
+  menuHoldsGameFlag = 0;
+  menuHoldsGamePrevFrame = 0;
+  gGlobalModeFlag = 0;
+  gGlobalModeFlagPrevFrame = 0;
+  registeredElementCount = 0;
+  s_vec3Init[0] = 0;
+  s_vec1Init[0] = 0;
+  s_vec2Init[0] = 0;
+  stream = MemStreamPtr_create(arg0);
   fn_801AE4C4();
   PumpSystemTasks();
-  var_r27_2 = 0;
-  do
+  for (pass = 0; pass < 3; pass++)
   {
-    MemStreamPtr_rewind((void *) var_r26_2);
-    while (loadStreamObjectOfType((void *) var_r26_2, &object, var_r27_2) != 0)
+    MemStreamPtr_rewind((void *) stream);
+    while (loadStreamObjectOfType((void *) stream, &object, pass) != 0)
     {
-      if (object != (4 * 0))
+      if (object != 0)
       {
         addRegisteredObject((void **) object);
       }
     }
-
-    var_r27_2 += 1;
   }
-  while (var_r27_2 < 3);
   PumpSystemTasks();
-  MemStreamPtr_destroy((void *) var_r26_2);
+  MemStreamPtr_destroy((void *) stream);
   initReplayRecording();
   initCollisionSystem();
   PumpSystemTasks();
   initExtImpTabPool(0x200);
-  raceStepCount = var_r31;
-  value = 1;
-  version = (int) sRecordPlayerCount;
-  if (version > 1)
   {
-    value = version;
+    int count = 1;
+    raceStepCount = 0;
+    if ((int) sRecordPlayerCount > 1)
+    {
+      count = (int) sRecordPlayerCount;
+    }
+    raceCarCount = count;
+    gActiveRacerCount = (void *) count;
   }
-  raceCarCount = value;
-  gActiveRacerCount = (void *) value;
   Camera_Init();
-  gameStateBlock = taggedMemAlloc(table + 0x23C, physicsDebugStreamOffset + 0x2EE8);
+  gameStateBlock = taggedMemAlloc(s_str23c, physicsDebugStreamOffset + 0x2EE8);
   buildFenceRopeThunk();
   PumpSystemTasks();
   Deity_snapshotScheduleBaseTime();
   initDebugTimeline();
-  field = (int *) (base + 0x2C0);
-  *(((unsigned char *) field) + 0x14) = 1;
-  field[4] = var_r31;
-  field[7] = var_r31;
-  field[6] = var_r31;
-  loadWeatherSounds(field, 1);
+  {
+    unsigned char one = 1;
+    s_weatherInit[4] = 0;
+    ((unsigned char *)s_weatherInit)[0x14] = one;
+    s_weatherInit[7] = 0;
+    s_weatherInit[6] = 0;
+    loadWeatherSounds(s_weatherInit, one);
+  }
   raceStartResolveAseLinks();
   registerReplayEventHandler(9, (void *) handleReplayTextCommand);
   field = (int *) (&lbl_8055E418);
