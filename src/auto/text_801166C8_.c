@@ -9542,11 +9542,6 @@ void fn_80126018(void *arg0, BitReader8011 *arg1) {
         var_r27 = var_r27 - 1; \
     } \
 } while (0)
-#pragma push
-#pragma use_lmw_stmw on
-#pragma opt_common_subs on
-#pragma opt_lifetimes on
-#pragma scheduling 750
 void fn_80126A10(s8 *arg0, void *arg1, u32 arg2) {
     u8 buf[0xC0];
     s32 temp_r7_2;
