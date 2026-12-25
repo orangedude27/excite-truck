@@ -7274,8 +7274,6 @@ void fftSplitFlatLoops(s32 length, void *data, s32 twiddleOffset, void *twiddleB
 }
 
 #pragma scheduling off
-#pragma push
-#pragma scheduling on
 void fftApplyTwiddles(s32 arg0, volatile f32 *input, f32 *arg2)
 {
   f32 *arg1 = (f32 *) input;
