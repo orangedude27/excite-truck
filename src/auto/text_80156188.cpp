@@ -1,27 +1,27 @@
 #include <types.h>
 
-static struct { u32 a; char b[0xAC - 4]; } sLinePool0_s = { 1 };
-static struct { u32 a; char b[0x10 - 4]; } sLinePoolAC_s = { 1 };
-static struct { u32 a; char b[0x1C - 4]; } sLinePoolBC_s = { 1 };
-static struct { u32 a; char b[0x10 - 4]; } sLinePoolD8_s = { 1 };
-static struct { u32 a; char b[0x40 - 4]; } sLinePoolE8_s = { 1 };
-static struct { u32 a; char b[0x1C - 4]; } sLinePool128_s = { 1 };
-static struct { u32 a; char b[0x10 - 4]; } sLinePool144_s = { 1 };
-static struct { u32 a; char b[0x14 - 4]; } sLinePool154_s = { 1 };
-static struct { u32 a; char b[0x38 - 4]; } sLinePool168_s = { 1 };
-static struct { u32 a; char b[0x14 - 4]; } sLinePool1A0_s = { 1 };
-static struct { u32 a; char b[0x10 - 4]; } sLinePool1B4_s = { 1 };
-#define sLinePool0 ((char *)&sLinePool0_s)
-#define sLinePoolAC ((char *)&sLinePoolAC_s)
-#define sLinePoolBC ((char *)&sLinePoolBC_s)
-#define sLinePoolD8 ((char *)&sLinePoolD8_s)
-#define sLinePoolE8 ((char *)&sLinePoolE8_s)
-#define sLinePool128 ((char *)&sLinePool128_s)
-#define sLinePool144 ((char *)&sLinePool144_s)
-#define sLinePool154 ((char *)&sLinePool154_s)
-#define sLinePool168 ((char *)&sLinePool168_s)
-#define sLinePool1A0 ((char *)&sLinePool1A0_s)
-#define sLinePool1B4 ((char *)&sLinePool1B4_s)
+static struct { char s[0xA8]; } sLinePool0_s = { "line_basename" };
+static struct { u32 pad; char s[0xC]; } sLinePoolAC_s = { 1, " " };
+static struct { u32 pad; char s[0x1C]; } sLinePoolBC_s = { 1, " " };
+static struct { char s[0x10]; } sLinePoolD8_s = { " " };
+static struct { char s[0x40]; } sLinePoolE8_s = { " " };
+static struct { char s[0x18]; } sLinePool128_s = { " " };
+static struct { u32 pad; char s[0xC]; } sLinePool144_s = { 1, " " };
+static struct { u32 pad; char s[0x14]; } sLinePool154_s = { 1, " " };
+static struct { char s[0x38]; } sLinePool168_s = { " " };
+static struct { char s[0x10]; } sLinePool1A0_s = { " " };
+static struct { u32 pad; char s[0xC]; } sLinePool1B4_s = { 1, " " };
+#define sLinePool0 (sLinePool0_s.s)
+#define sLinePoolAC (sLinePoolAC_s.s)
+#define sLinePoolBC (sLinePoolBC_s.s)
+#define sLinePoolD8 (sLinePoolD8_s.s)
+#define sLinePoolE8 (sLinePoolE8_s.s)
+#define sLinePool128 (sLinePool128_s.s)
+#define sLinePool144 (sLinePool144_s.s)
+#define sLinePool154 (sLinePool154_s.s)
+#define sLinePool168 (sLinePool168_s.s)
+#define sLinePool1A0 (sLinePool1A0_s.s)
+#define sLinePool1B4 (sLinePool1B4_s.s)
 
 extern "C" void doNothingStubC(s32 arg0 = 0);
 
@@ -346,7 +346,7 @@ extern "C" void fn_801564B0(void) {
     register Reader *reader;
     void *wrapper;
 
-    /* Uses unsized static char[] .data pool for 4-byte aligned offsets */
+    /* Uses static struct .data pool for 4-byte aligned offsets */
     WaitForNamedResource(sLinePoolAC);
     helper = operatorNew(8, (const char *)&lbl_80559FD0);
     if (helper != 0) {
