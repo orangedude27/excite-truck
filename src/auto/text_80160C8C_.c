@@ -410,6 +410,7 @@ s32 getUnlockedChallengeLevelCount(void) {
 
 #pragma push
 #pragma cplusplus on
+#pragma processor 750
 #pragma ppc_psq_save off
 #pragma use_lmw_stmw off
 extern "C" char lbl_8032F790[];
@@ -417,9 +418,6 @@ extern "C" void addBonusListener(void *);
 extern "C" s32 getBonusCategoryIndex(s32);
 static inline void fn_80160CF4_clear(void *p) {
     (void)p;
-}
-inline void *operator new(unsigned long, void *p) {
-    return p;
 }
 extern "C" int stricmp(const char *, const char *);
 extern "C" char lbl_8055A0D4;
