@@ -494,12 +494,14 @@ static u8 WUDiSaveDeviceToNand(void) {
 
     _scArray.numRegist = WUDiGetDevNumber();
 
+#if !defined(VERSION_REXE01)
     for (pIt = _wcb.stdListHead, i = 0; pIt != NULL; i++, pIt = pIt->next) {
         WUD_BDCPY(_scArray.regist[i].addr, pIt->devInfo->devAddr);
 
         memcpy(&_scArray.regist[i].info, &pIt->devInfo->conf,
                sizeof(SCDevInfo));
     }
+#endif
 
     DEBUGPrint("%d devices is stored into SC.\n", i);
 
