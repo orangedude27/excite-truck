@@ -903,7 +903,7 @@ typedef struct AXFX_REVERBHI_EXP_VIEW {
 } AXFX_REVERBHI_EXP_VIEW;
 
 extern void AXFXReverbHiExpCallback();
-extern u8 lbl_8031ABD8[];
+extern u8 sReverbEarlyModeTable[];
 extern f32 lbl_80560D58;
 extern f32 lbl_80560D5C;
 extern f32 lbl_80560D60;
@@ -4339,7 +4339,7 @@ extern void __FreeDelayLine(void *arg0);
 
 f64 powThunk(f64, f32);
 u32 __cvt_fp2unsigned(f32);
-extern u8 lbl_8031ABD8[];
+extern u8 sReverbEarlyModeTable[];
 extern f32 lbl_80560D58;
 extern f32 lbl_80560D5C;
 extern f32 lbl_80560D60;

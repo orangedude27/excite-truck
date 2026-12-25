@@ -934,7 +934,7 @@ typedef struct AXFX_REVERBHI_EXP_VIEW {
 } AXFX_REVERBHI_EXP_VIEW;
 
 extern void AXFXReverbHiExpCallback();
-extern u8 lbl_8031ABD8[];
+extern u8 sReverbEarlyModeTable[];
 extern f32 lbl_80560D58;
 extern f32 lbl_80560D5C;
 extern f32 lbl_80560D60;
@@ -28682,7 +28682,7 @@ extern s32 __InitParams(void *);
 BOOL AXFXReverbHiExpInit(void *arg0) {
     /* Bring the exponential reverb into service with interrupts masked: raise the
      * active flag, refuse a negative pre-delay time, size every delay line from
-     * the early-mode table (lbl_8031ABD8) and the comb/all-pass table
+     * the early-mode table (sReverbEarlyModeTable) and the comb/all-pass table
      * (lbl_8031AC98), allocate and zero the lines and initialize the filter
      * parameters -- on any failure shut the effect down and report FALSE. */
     BOOL mask;
@@ -28700,7 +28700,7 @@ BOOL AXFXReverbHiExpInit(void *arg0) {
         OSRestoreInterrupts(mask);
         return FALSE;
     }
-    fx->earlyMaxLength = *(u32 *)(lbl_8031ABD8 + 0x5C);
+    fx->earlyMaxLength = *(u32 *)(sReverbEarlyModeTable + 0x5C);
     fx->preDelayMaxLength = (u32)(32000.0f * preMax);
     fx->combMaxLength[0] = *(u32 *)(lbl_8031AC98 + 0xC0);
     fx->combMaxLength[1] = *(u32 *)(lbl_8031AC98 + 0xC4);
@@ -28995,7 +28995,7 @@ void __FreeDelayLine(void *arg0) {
 
 f64 powThunk(f64, f32);
 u32 __cvt_fp2unsigned(f32);
-extern u8 lbl_8031ABD8[];
+extern u8 sReverbEarlyModeTable[];
 extern f32 lbl_80560D58;
 extern f32 lbl_80560D5C;
 extern f32 lbl_80560D60;
