@@ -584,9 +584,8 @@ extern "C" void *createRecordCollection(int arg0)
   };
   int flagA;
   int bit2;
-  int i;
-  int j;
   int cnt;
+  int i;
   int limit;
   int filtered;
   int bit1;
@@ -856,7 +855,7 @@ extern void setExcitePointsCapped(int arg0);
 extern void resetPlayerDriver(int arg0);
 extern void initCareerManagerThunk(void);
 extern void destroyCareerManagerThunk(void);
-extern int fn_802840FC(int *arg0, void *arg1, unsigned char *arg2);
+extern int selectMenuItemValue(int *arg0, void *arg1, unsigned char *arg2);
 extern int areAllListEntriesValid(void *arg0);
 extern int getUnlockableValue(void *arg0);
 extern int fn_8001931C(void *arg0);
@@ -922,7 +921,7 @@ int __repair_phase_bab1;
   list = ((void *(*)(int)) cb)(arg1);
   initCareerManagerThunk();
   memset(frame, 0, 0x14);
-  while (fn_802840FC(&key, list, frame) != 0)
+  while (selectMenuItemValue(&key, list, frame) != 0)
   {
     memset(frame, 0, 0x14);
     if (((int (*)(int *, int *, int, int)) resolveDefaultVehicle)(&sp10, &spC, *((int *) (((char *) getContestSlotEntry(key)) + 4)), arg1) != 0)

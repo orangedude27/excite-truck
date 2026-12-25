@@ -2917,7 +2917,7 @@ extern "C" int startCredits(int, int, int);
 extern "C" void fn_8027F09C(int);
 extern "C" void *memset(void *, int, unsigned int);
 #pragma cplusplus on
-extern "C" int fn_802840FC(int *arg0, void *arg1, const int *arg2, const void *arg3) {
+extern "C" int selectMenuItemValue(int *arg0, void *arg1, const int *arg2, const void *arg3) {
     class Child {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
