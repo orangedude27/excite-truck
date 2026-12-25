@@ -2899,7 +2899,7 @@ void *WUDiGetDevInfo(u8 *bdAddr) {
     return devInfo;
 }
 #pragma use_lmw_stmw on
-extern char lbl_8031377C[];
+extern char newEntryIndexLogStr[];
 void *WUDiGetNewDevInfo(void) {
     /* Return a free WUD device-info slot (first unused std slot when not SMP mode, else current new-dev slot). */
     struct DevInfo { u8 data[0x60]; };
@@ -2915,7 +2915,7 @@ void *WUDiGetNewDevInfo(void) {
         entry = base;
         for (i = 0; i < 10; i++) {
             if (entry[0xBD] == 0) {
-                debugPrint(lbl_8031377C, i);
+                debugPrint(newEntryIndexLogStr, i);
                 result = &((struct WUDView *)base)->stdDevs[i];
                 break;
             }

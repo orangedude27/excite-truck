@@ -1429,7 +1429,7 @@ extern int wudRemoveDevice(void *addr);
 extern void *WUDiGetDevInfo(u8 *bdAddr);
 
 #pragma use_lmw_stmw on
-extern char lbl_8031377C[];
+extern char newEntryIndexLogStr[];
 extern void *WUDiGetNewDevInfo(void);
 
 

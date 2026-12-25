@@ -1416,7 +1416,7 @@ extern u8 wudDeleteSecDevice(u8 *);
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
-extern char lbl_8031377C[];
+extern char newEntryIndexLogStr[];
 
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw reset
