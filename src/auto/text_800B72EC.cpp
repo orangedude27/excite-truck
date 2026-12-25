@@ -8620,9 +8620,7 @@ extern "C" s32 lbl_8031D778[];
     negOut[-8] = negative;
 }
 
-extern "C" s32 lbl_8031D790[];
-#pragma push
-#pragma optimization_level 1
+extern "C" const s32 lbl_8031D790[];
 extern "C" void fn_800C3088(volatile s32 *out, const volatile s32 *a, const volatile s32 *b, const volatile s32 *c) {
     s32 term1;
     s32 term2;
@@ -8689,7 +8687,6 @@ extern "C" void fn_800C3088(volatile s32 *out, const volatile s32 *a, const vola
     out[35] = 0;
     out[29] = term1;
 }
-#pragma pop
 
 #pragma dont_inline applySynthStages
 /* Two-stage wavetable synth: one synthSamplePair with the primary coefficient bank, then a 15-step synthSampleBlock; mode 0 writes the block with wider spacing (out + 4). */
