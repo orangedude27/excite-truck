@@ -81,152 +81,96 @@ extern double lbl_805631B0;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
-void drawSplitScreenRacerProgress(void)
-{
-  double sp20;
-  double sp18;
-  double bias;
-  float temp_f14;
-  float temp_f15;
-  float kD4;
-  float temp_f16;
-  float temp_f19;
-  float temp_f21;
-  float f1;
-  float f0;
-  float f2;
-  float k0;
-  float k1;
-  float f18;
-  float kC4;
-  float f20;
-  float kD8;
-  float kC8;
-  float kCC;
-  float kD0;
-  float kDC;
-  float kE0;
-  int n;
-  int i;
-  int col;
-  int col2;
-  int c24;
-  int c23;
-  int c4;
-  int cnt;
-  void *obj;
-  union 
-  {
-    struct 
-    {
-      unsigned int hi;
-      unsigned int lo;
-    } w;
-    double d;
-  } conv;
-  temp_f21 = getPathProgress();
-  temp_f19 = temp_f21 * ((float) (*((int *) (((char *) getGameStateSub()) + ((8 & 0xFFu) & 0xFFu)))));
-  n = GetRacerCount();
-  sp18 = lbl_805631E8; k0 = lbl_805631A8; i = 0;
-  sp20 = lbl_805631E4; k1 = lbl_805631B8; bias = lbl_805631B0;
-  kC4 = lbl_805631C4;
-  if (1)
-  {
-    kC8 = lbl_805631C8; kCC = lbl_805631CC; kD4 = lbl_805631D4;
-  }
-  kD0 = lbl_805631D0; kD8 = lbl_805631D8; kDC = lbl_805631DC; kE0 = lbl_805631E0;
-  for (; i < n; i++)
-  {
-    col = GetPlayerCarIndex(i);
-    if (isArenaSlotAvailable(col) == 0)
-    {
-      continue;
+void drawSplitScreenRacerProgress(void) {
+    float y2;
+    float pathLen = getPathProgress();
+    float totalLen = pathLen * (float)(*(int *)((char *)getGameStateSub() + 8));
+    int n = GetRacerCount();
+    int i;
+
+    for (i = 0; i < n; i++) {
+        int carIdx = GetPlayerCarIndex(i);
+        if (isArenaSlotAvailable(carIdx)) {
+            void *obj = getCarRecord(carIdx);
+            int lap = *(int *)((char *)obj + 0x1C);
+            float dist = *(float *)(*(char **)((char *)obj + 8) + 0x2C8);
+            float prog;
+            float t;
+            int alpha;
+            unsigned int color1;
+            unsigned int color2;
+            float side;
+            float scale;
+            float iconW;
+            float iconH;
+            float y;
+
+            if (lap == 0) {
+                lap = 1;
+                dist = lbl_805631A8;
+            }
+            prog = (dist + (float)(lap - 1) * pathLen) / totalLen;
+            if (lbl_805631B8 < prog) {
+                prog = lbl_805631B8;
+            }
+            t = (prog - lbl_805631A8) / lbl_805631C4;
+            if (lbl_805631B8 < t) {
+                t = lbl_805631B8;
+            }
+            t = (t > lbl_805631A8) ? t : lbl_805631A8;
+            alpha = (int)(lbl_805631A8 + t * lbl_805631C8);
+            color1 = ((unsigned int)alpha << 24) | (((i == 0) ? 0xFFFF0000U : 0xFF0000FFU) & 0x00FFFFFFU);
+            color2 = color1 & 0xFF7F7F7FU;
+            side = (i == 0) ? lbl_80563194 : lbl_805631B8;
+            scale = lbl_805631CC;
+            iconW = side * scale;
+            iconH = lbl_805631D0 * (lbl_805631D4 * scale);
+            t = (prog - lbl_805631A8) / lbl_805631B8;
+            if (lbl_805631B8 < t) {
+                t = lbl_805631B8;
+            }
+            t = (t > lbl_805631A8) ? t : lbl_805631A8;
+            y = iconH + t * (lbl_805631B8 - iconH);
+
+            if ((unsigned char)alpha != 0) {
+                DrawList_beginProjection(-1);
+                beginDrawListPass(6);
+                drawSplitScreenVertex(color1 & 0x00FFFFFFU, 0, side, y, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color2 & 0x00FFFFFFU, 0, lbl_805631A8, y, lbl_805631A8, lbl_805631A8);
+                y2 = y - lbl_805631D8;
+                if (lbl_805631A8 > y2) {
+                    y2 = lbl_805631A8;
+                }
+                drawSplitScreenVertex(color1, 1, side, y2, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color2, 1, lbl_805631A8, y2, lbl_805631A8, lbl_805631A8);
+                t = (y2 - lbl_805631DC) / lbl_805631E0;
+                if (lbl_805631B8 < t) {
+                    t = lbl_805631B8;
+                }
+                t = (t > lbl_805631A8) ? t : lbl_805631A8;
+                y2 -= (lbl_805631E4 + t * lbl_805631E8);
+                if (lbl_805631A8 > y2) {
+                    y2 = lbl_805631A8;
+                }
+                drawSplitScreenVertex(color1 & 0x00FFFFFFU, 1, side, y2, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color2 & 0x00FFFFFFU, 1, lbl_805631A8, y2, lbl_805631A8, lbl_805631A8);
+                DrawList_endMeshPass();
+                DrawList_RestoreNormalMode();
+            }
+
+            if (gMpovCarTexture != -2) {
+                DrawList_beginProjection(gMpovCarTexture);
+                beginDrawListPass(4);
+                drawSplitScreenVertex(-1, 0, iconW, y, lbl_805631B8, lbl_805631A8);
+                drawSplitScreenVertex(-1, 0, lbl_805631A8, y, lbl_805631B8, lbl_805631B8);
+                y -= iconH;
+                drawSplitScreenVertex(-1, 1, iconW, y, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(-1, 1, lbl_805631A8, y, lbl_805631A8, lbl_805631B8);
+                DrawList_endMeshPass();
+                DrawList_RestoreNormalMode();
+            }
+        }
     }
-    obj = getCarRecord(col);
-    cnt = *((int *) (((char *) obj) + 0x1C));
-    f1 = *((float *) (((char *) (*((void **) (((char *) obj) + 8)))) + 0x2C8));
-    if (cnt == 0)
-    {
-      cnt = 1; f1 = lbl_805631A8;
-    }
-    conv.w.hi = 0x43300000; conv.w.lo = ((unsigned int) (cnt - 1)) ^ 0x80000000U;
-    {
-      float delta = (float) (conv.d - bias);
-      f1 = (f1 + (delta * temp_f21)) / temp_f19;
-    }
-    if (k1 < f1)
-    {
-      f1 = k1;
-    }
-    f0 = (f1 - k0) / kC4;
-    if (k1 < f0)
-    {
-      f0 = k1;
-    }
-    f0 = (f0 > k0) ? f0 : k0;
-    c4 = (int) (k0 + (f0 * kC8));
-    c24 = (c4 << 24) | (((i == 0) ? (0xFFFF0000) : (0xFF0000FF)) & 0xFFFFFF); c23 = c24 & 0xFF7F7F7F;
-    if (i == 0)
-    {
-      f18 = lbl_80563194;
-    }
-    else
-      if (1)
-    {
-      f18 = lbl_805631B8;
-    }
-    temp_f16 = f18 * kCC;
-    temp_f15 = kD0 * (kD4 * kCC);
-    f2 = (f1 - k0) / k1;
-    if (k1 < f2)
-    {
-      f2 = k1;
-    }
-    f2 = (f2 > k0) ? f2 : k0;
-    temp_f14 = temp_f15 + (f2 * (k1 - temp_f15));
-    if (((unsigned char) c4) != 0)
-    {
-      DrawList_beginProjection(-1);
-      beginDrawListPass(6);
-      col = c24 & 0xFFFFFF; col2 = c23 & 0xFFFFFF;
-      drawSplitScreenVertex(c24 & 0xFFFFFF, 0, f18, temp_f14, lbl_805631A8, lbl_805631A8);
-      drawSplitScreenVertex(col2, 0, lbl_805631A8, temp_f14, lbl_805631A8, lbl_805631A8);
-      f20 = temp_f14 - kD8;
-      if (k0 > f20)
-      {
-        f20 = k0;
-      }
-      drawSplitScreenVertex(c24, 1, f18, f20, lbl_805631A8, lbl_805631A8);
-      drawSplitScreenVertex(c23, 1, lbl_805631A8, f20, lbl_805631A8, lbl_805631A8);
-      f1 = (f20 - kDC) / kE0;
-      if (k1 < f1)
-      {
-        f1 = k1;
-      }
-      f1 = (f1 > k0) ? f1 : k0;
-      f20 = f20 - (((float) sp20) + (f1 * ((float) sp18)));
-      if (k0 > f20)
-      {
-        f20 = k0;
-      }
-      drawSplitScreenVertex(col, 1, f18, f20, lbl_805631A8, lbl_805631A8);
-      drawSplitScreenVertex(c23 & 0xFFFFFF, 1, lbl_805631A8, f20, lbl_805631A8, lbl_805631A8);
-      DrawList_endMeshPass();
-      DrawList_RestoreNormalMode();
-    }
-    if (gMpovCarTexture != (-2))
-    {
-      DrawList_beginProjection(gMpovCarTexture);
-      beginDrawListPass(4);
-      drawSplitScreenVertex(-1, 0, temp_f16, temp_f14, lbl_805631B8, lbl_805631A8);
-      drawSplitScreenVertex(-1, 0, lbl_805631A8, temp_f14, lbl_805631B8, lbl_805631B8);
-      temp_f14 = temp_f14 - temp_f15;
-      drawSplitScreenVertex(-1, 1, temp_f16, temp_f14, lbl_805631A8, lbl_805631A8);
-      drawSplitScreenVertex(-1, 1, lbl_805631A8, temp_f14, lbl_805631A8, lbl_805631B8);
-      DrawList_endMeshPass();
-      DrawList_RestoreNormalMode();
-    }
-  }
 }
 #pragma pop
 extern int lbl_802F9D90[4];
