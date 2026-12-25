@@ -217,8 +217,8 @@ extern "C" int getWaveSoundPlayer(int waveSound) {
 /* Returns the address of the WsdPlayer embedded in this WaveSound, at +0xD8. */
 extern "C" int waveSoundGetPlayerAddress(int sound) { return sound + 0xD8; }
 
-/* Return the address of gpSndPointerDefault, the sound-library pointer global that initSndPointerDefault defaults to &sndDummyValue. */ extern "C" u32 *getSndPointerDefaultAddr(void) {
-    /* Return the address of the sound-library pointer global initialized to the shared nw4r sound dummy value. */
+/* Return the address of gpSndPointerDefault, the sound-library pointer global that initSndPointerDefault defaults to &sndDummyValue. */
+extern "C" u32 *getSndPointerDefaultAddr(void) {
     return &gpSndPointerDefault;
 }
 #pragma use_lmw_stmw off
