@@ -66,15 +66,15 @@ extern "C" int deleteObjectIfDeleting25(int ptr, int count) {
     return ptr;
 }
 
-extern "C" const char lbl_80327500[];
+extern "C" const char sndWaveSoundFile[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void Prepare__Q46nw4hbm3snd6detail9WsdPlayerFPCviiPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUl(void *, const void *, long, int, const nw4hbm::snd::detail::WsdTrack::WsdCallback *, unsigned long);
 #pragma use_lmw_stmw off
 void nw4hbm::snd::detail::WaveSound::Prepare(const void *arg1, long arg2, int arg3, const nw4hbm::snd::detail::WsdTrack::WsdCallback *arg4, unsigned long arg5) {
-    const char *base = lbl_80327500;
-    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327500, 0x43, base + 0x18);
-    if (arg4 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327500, 0x44, base + 0x48);
-    if (*(int *)((char *)this + 0x10) == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327500, 0x45, base + 0x74);
+    const char *base = sndWaveSoundFile;
+    if (arg1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndWaveSoundFile, 0x43, base + 0x18);
+    if (arg4 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndWaveSoundFile, 0x44, base + 0x48);
+    if (*(int *)((char *)this + 0x10) == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndWaveSoundFile, 0x45, base + 0x74);
     this->unk_0x58();
     Prepare__Q46nw4hbm3snd6detail9WsdPlayerFPCviiPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUl((char *)this + 0xD8, arg1, arg2, arg3, arg4, arg5);
 }
@@ -134,13 +134,13 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9WaveSoundFv_800FFB80(void *self) 
 
 /* Set the channel priority on this wave sound (0..127) and forward to its sequence player. */
 extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail9WaveSoundFi_800FFC9C(int self, int priority) {
-    extern const char lbl_80327500[];
+    extern const char sndWaveSoundFile[];
     extern const char lbl_803275A8[];
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
     extern void SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi_80100FA8(int, int);
     int isValid = 0;
     if (priority >= 0 && priority <= 0x7F) isValid = 1;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327500, 0x85, lbl_803275A8, priority, 0, 0x7F);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndWaveSoundFile, 0x85, lbl_803275A8, priority, 0, 0x7F);
     SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi_80100FA8(self + 0xD8, priority);
 }
 
