@@ -1179,7 +1179,7 @@ extern const char wudDeviceStatusCallbackStr[];
 extern const char wudUsbFatalErrorWarningStr[];
 extern const char lbl_805590A4;
 extern char usbErrPrefixStr[];
-extern u8 lbl_8055DC90;
+extern u8 sUsbDebugLogFlag;
 #include "revolution/BTE/stack/include/sdp_api.h"
 #include "revolution/BTE/stack/include/l2c_api.h"
 #include "revolution/BTE/stack/include/hidd_api.h"
@@ -28227,7 +28227,7 @@ typedef struct USBCommandBlock {
 /* Log a formatted USB debug message when USB debug logging is enabled. */
 static void USB_LOG(const char *fmt, ...) {
     va_list list;
-    if (lbl_8055DC90) {
+    if (sUsbDebugLogFlag) {
         OSReport((const char *)&lbl_805590A4);
         va_start(list, fmt);
         vprintf(fmt, list);
@@ -28239,7 +28239,7 @@ static void USB_LOG(const char *fmt, ...) {
 static void USB_ERR(const char *fmt, ...) {
     va_list list;
 
-    if (lbl_8055DC90) {
+    if (sUsbDebugLogFlag) {
         OSReport(usbErrPrefixStr);
         va_start(list, fmt);
         vprintf(fmt, list);

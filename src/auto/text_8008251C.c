@@ -1178,7 +1178,7 @@ extern const char wudDeviceStatusCallbackStr[];
 extern const char wudUsbFatalErrorWarningStr[];
 extern const char lbl_805590A4;
 extern char usbErrPrefixStr[];
-extern u8 lbl_8055DC90;
+extern u8 sUsbDebugLogFlag;
 #include "revolution/BTE/stack/include/sdp_api.h"
 #include "revolution/BTE/stack/include/l2c_api.h"
 #include "revolution/BTE/stack/include/hidd_api.h"
