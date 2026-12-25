@@ -4306,7 +4306,7 @@ s32 hcisu_h2_receive_msg(u16 arg0, u8 *arg1) {
     extern u16 fn_8006D8D0(u32);
     extern BT_HDR *l2cap_link_chk_pkt_start(BT_HDR *);
     extern BOOL l2cap_link_chk_pkt_end(void);
-    extern char lbl_80314258[];
+    extern char hcisUnableToAllocateBufStr[];
     extern char lbl_80314294[];
     u8 sp8;
     register u8 *var_r15 = arg1;
@@ -4354,7 +4354,7 @@ for (;;) {
             *(u16 *)(*(u8 **)(var_r15 + var_r23) + 4) = 0;
             var_r22[0x1A] = 1;
         } else {
-            bteLogMsg0(0x70000, lbl_80314258);
+            bteLogMsg0(0x70000, hcisUnableToAllocateBufStr);
             var_r22[0x1A] = 2;
         }
         *(u16 *)(var_r21 + 6) = gHcisuTypeLengths[var_r22[0x14] - 1];
