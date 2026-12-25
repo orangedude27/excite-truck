@@ -795,7 +795,6 @@ extern void *GetCarSnapshot(s32);
 extern f32 kScalarOne, kScalarTwoPointFive, lbl_80564348, kScalarZero, kScalarFive, kScalarNegOnePointFive, kScalarOnePointFive, lbl_80564374, lbl_80564378, lbl_8056437C, lbl_80564380, lbl_80564384, lbl_80564388, lbl_8056438C, lbl_80564390, lbl_80564394, lbl_80564398;
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" s32 fn_8028B500(void *arg0) {
     class Emitter {
@@ -909,14 +908,14 @@ s32 fn_8028B93C(const f32 *arg0)
   f32 y = fn_8028B93C_half(arg0[1]);
   f32 z = fn_8028B93C_half((0, arg0[2]));
   dir[1] = y;
-  dir[2] = z;
   dir[0] = x;
+  dir[2] = z;
   radius = lbl_805643A0 * PSVECMag((f32 *) arg0);
   for (i = 0; i < 2; i++)
   {
-    temp_z = randFloatBetween(-0.15f, 0.15f) + arg0[5];
-    temp_y = randFloatBetween(-0.15f, 0.15f) + arg0[4];
-    temp_x = randFloatBetween(-0.15f, 0.15f) + arg0[3];
+    temp_z = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[5];
+    temp_y = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[4];
+    temp_x = randFloatBetween(lbl_805643A4, lbl_805643A8) + arg0[3];
     pos[1] = temp_y;
     pos[2] = temp_z;
     pos[0] = temp_x;
@@ -952,10 +951,14 @@ extern f32 lbl_80564394;
 extern s32 randomIntBetween(s32, s32, f32, f32, f32);
 extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 s32 fn_8028BA9C(void *arg0) {
+char *__repair_addr;
+
     f32 c, b, a, scale;
     f32 values[3];
     s32 temp;
-    a = *(f32 *)((u8 *)arg0 + 0xC);
+__repair_addr = (char *)((u8 *)arg0 + 0xC);
+
+    a = *(f32 *)(__repair_addr);
     scale = 0.05f;
     b = *(f32 *)((u8 *)arg0 + 0x10);
     c = *(f32 *)((u8 *)arg0 + 0x14);
@@ -1179,7 +1182,7 @@ void fn_8028BED4(void *arg0, s32 arg1, void *arg2, void *arg3, f32 farg0)
   struct Ring
   {
     void *data;
-    s32 head;
+    u32 head;
     s32 tail;
   } *ring = (struct Ring *) arg0;
   f32 *src = (f32 *) arg2;
@@ -1656,14 +1659,14 @@ s32 fn_8028CD80(s32 arg0, s32 arg1, void *arg2, f32 *arg3, f32 farg0)
   struct Ring
   {
     void *data;
-    s32 head;
+    u32 head;
     s32 tail;
   } *ring = (struct Ring *) arg0;
   f32 *src = (f32 *) arg2;
-  f32 *vel = (f32 *) arg3;
-  s32 count;
-  s32 limit;
-  s32 i;
+  f32 *vel = arg3;
+  register s32 count;
+  register s32 limit;
+  register s32 i;
   f32 now;
   f32 src0;
   f32 src1;
@@ -1676,15 +1679,16 @@ s32 fn_8028CD80(s32 arg0, s32 arg1, void *arg2, f32 *arg3, f32 farg0)
   f32 rand2;
   f32 *dst;
   now = getGameTimeSeconds();
-  count = ring->tail - ring->head;
+  count = ring->tail;
+  count -= ring->head;
   limit = arg1 & (((-arg1) & (~arg1)) >> 31);
   if (limit < count)
   {
     count = limit;
   }
-  for (i = 0; i < count; i++)
+  for (i = 0; i < count;)
   {
-    dst = (f32 *) (((u8 *) ring->data) + ((ring->head & 0xFFFF) + i) * 0x28);
+    dst = (f32 *) (((u8 *) ring->data) + (((ring->head & 0xFFFF) + i) * 0x28));
     src0 = src[0];
     src1 = src[1];
     dst[0] = src0;
@@ -1701,6 +1705,7 @@ s32 fn_8028CD80(s32 arg0, s32 arg1, void *arg2, f32 *arg3, f32 farg0)
     rand1 = randFloatBetween(-12.5664f, 12.5664f);
     rand2 = randFloatBetween(-12.5664f, 12.5664f);
     dst[6] = rand2;
+    i++;
     dst[7] = rand1;
     dst[8] = rand0;
     dst[9] = now;
