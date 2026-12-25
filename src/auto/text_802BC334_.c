@@ -140,7 +140,7 @@ void PSVECNormalize(const Vec *, Vec *);
 void queryGroundFromPointNoContext(void *, s32, s32);
 #pragma push
 #pragma scheduling invalid_target
-void fn_802BC588(float *arg0, float *arg1, float *arg2, const float *arg3, const float *arg4)
+void buildGroundAlignedTreeFrame(float *arg0, float *arg1, float *arg2, const float *arg3, const float *arg4)
 {
     float sp14[3];
     float sp8[3];
@@ -346,7 +346,7 @@ struct Arg2 {
     char pad31[3];
     struct CurveData curve;
 };
-extern void fn_802BC588();
+extern void buildGroundAlignedTreeFrame();
 extern int addTreeToClass(void *, int);
 extern void *createStaticObjectInstance(void *, void *, int);
 extern int lbl_8055FAB0;
@@ -360,7 +360,7 @@ void fn_802BCA8C(void *arg0, void *arg1, struct Arg2 *arg2)
   void *result;
   float scale;
   int flag;
-  fn_802BC588(((char *) arg0) + 0xC, sp28, arg0, arg1, arg2);
+  buildGroundAlignedTreeFrame(((char *) arg0) + 0xC, sp28, arg0, arg1, arg2);
   value = addTreeToClass(((char *) arg0) + 0xC, arg2->val28);
   if ((*((unsigned char *) (&lbl_8055FAB0))) != 0)
   {
@@ -443,27 +443,35 @@ extern "C" void fn_802BCBDC(void) {
     class Query {
     public:
         virtual void m0();
+        virtual Query *getItem(int);
         virtual void m2();
-        virtual void m1();
-        virtual void m3();
-        virtual void m4();
+        virtual void *getString(const char *);
+        virtual const char *getStringDefault(const char *, const char *);
         virtual void m5();
         virtual void m6();
-        virtual void m7();
-        virtual void m8();
+        virtual float getFloat(const char *);
+        virtual float getFloatDefault(const char *, float);
         virtual void m9();
-        virtual void m10();
-        virtual void m11();
-        virtual void m12();
+        virtual int getBoolDefault(const char *, int);
         virtual Vec get(const char *);
+        virtual void m12();
+        virtual void m13();
+        virtual void m14();
+        virtual void m15();
+        virtual void m16();
+        virtual void m17();
+        virtual void m18();
+        virtual void m19();
+        virtual void m20();
+        virtual void *getAttr23(const char *);
     };
     char *entry;
     register s32 count;
+    register Query *item;
     register unsigned long i;
-    register void *item;
     void *list;
-    register char *rdata = (char *)&lbl_8034AB38;
-    register float half;
+    char *rdata = (char *)&lbl_8034AB38;
+    float half;
     Vec bounds[2];
     Vec center;
     float dx, nx, dy, dz;
@@ -475,32 +483,32 @@ extern "C" void fn_802BCBDC(void) {
     if (!list)
         return;
     half = halfExtentScale;
-    for (i = 0; (item = ((void *(*)(void *, int))(*(void ***)sTreeValueFile)[3])(sTreeValueFile, i)) != 0; i++) {
+    for (i = 0; (item = ((Query *)sTreeValueFile)->getItem(i)) != 0; i++) {
         if (((int (*)(void *))UMatItem_IsDynoThunk)(item) != 0) {
             count = *(int *)((char *)&sTreeVolumeList + 4);
             entry = *(char **)&sTreeVolumeList + count * 0x60;
             *(int *)((char *)&sTreeVolumeList + 4) = count + 1;
-            *(void **)entry = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, lbl_8055CF40);
-            *(void **)(entry + 4) = ((void *(*)(void *, const char *))(*(void ***)item)[23])(item, rdata + 0x38);
-            value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x44);
+            *(void **)entry = item->getString(lbl_8055CF40);
+            *(void **)(entry + 4) = item->getAttr23(rdata + 0x38);
+            value = item->getString(rdata + 0x44);
             *(void **)(entry + 0x18) = callCallback(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0x1C) = getTreeModelForDrawCost(*(void **)(entry + 0x18));
             *(int *)(entry + 0x20) = registerTreeModelTexture(*(void **)(entry + 0x18));
             *(int *)(entry + 0x24) = getTreeModelDrawCost(*(void **)(entry + 0x1C));
-            value = ((void *(*)(void *, const char *))(*(void ***)item)[5])(item, rdata + 0x50);
+            value = item->getString(rdata + 0x50);
             *(void **)(entry + 8) = callCallback(MRModel_LoadModel, (int)value);
             *(void **)(entry + 0xC) = getTreeModelForDrawCost(*(void **)(entry + 8));
             *(int *)(entry + 0x10) = registerTreeModelTexture(*(void **)(entry + 8));
             *(int *)(entry + 0x14) = getTreeModelDrawCost(*(void **)(entry + 0xC));
-            *(float *)(entry + 0x5C) = ((float (*)(void *, const char *, float))(*(void ***)item)[10])(item, rdata + 0x5C, lbl_80564D14);
-            *(unsigned char *)(entry + 0x30) = ((int (*)(void *, const char *, int))(*(void ***)item)[12])(item, rdata + 0x68, 1);
-            ((void (*)(void *, const char *, const char *))(*(void ***)item)[6])(item, rdata + 0x74, lbl_8055CF48);
+            *(float *)(entry + 0x5C) = item->getFloatDefault(rdata + 0x5C, 0.0f);
+            *(unsigned char *)(entry + 0x30) = item->getBoolDefault(rdata + 0x68, 1);
+            item->getStringDefault(rdata + 0x74, lbl_8055CF48);
             *(int *)(entry + 0x2C) = surfaceTypeFromName();
             *(int *)(entry + 0x28) = addTreeClass(item);
-            *(Vec *)&bounds[0].x = ((Query *)item)->get(lbl_8055CF50);
-            *(Vec *)&bounds[1].x = ((Query *)item)->get(lbl_8055CF58);
+            *(Vec *)&bounds[0].x = item->get(lbl_8055CF50);
+            *(Vec *)&bounds[1].x = item->get(lbl_8055CF58);
             {
-                float minX = bounds[0].x, minY = bounds[0].y, minZ = bounds[0].z;
+                register float minX = bounds[0].x, minY = bounds[0].y, minZ = bounds[0].z;
                 float maxX = bounds[1].x, maxY = bounds[1].y, maxZ = bounds[1].z;
                 dx = maxX - minX;
                 nx = minX - maxX;
@@ -521,8 +529,8 @@ extern "C" void fn_802BCBDC(void) {
             *(float *)(entry + 0x48) = bounds[0].z - bounds[1].z;
             *(float *)(entry + 0x4C) = PSVECMag((Vec *)(entry + 0x40)) * half;
             PSVECNormalize((Vec *)(entry + 0x40), (Vec *)(entry + 0x40));
-            *(float *)(entry + 0x50) = ((float (*)(void *, const char *))(*(void ***)item)[9])(item, lbl_8055CF60);
-            *(float *)(entry + 0x54) = ((float (*)(void *, const char *))(*(void ***)item)[9])(item, rdata + 0x80);
+            *(float *)(entry + 0x50) = item->getFloat(lbl_8055CF60);
+            *(float *)(entry + 0x54) = item->getFloat(rdata + 0x80);
             *(int *)(entry + 0x58) = 0;
         }
     }
