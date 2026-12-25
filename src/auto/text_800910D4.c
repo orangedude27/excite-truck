@@ -1515,7 +1515,7 @@ extern s32 gkiOsMalloc(void);
 #pragma use_lmw_stmw reset
 extern void gkiExceptionHandler();
 extern void gkiPoolFree();
-extern char lbl_80314240[];
+extern char gkiDeletingBadPoolStr[];
 static void gki_remove_pool_from_list_del(UINT8 pool_id) {
     tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)gkiControlBlock + 0x54);
     UINT8 i;

@@ -3813,7 +3813,7 @@ UINT8 GKI_create_pool(UINT16 size, UINT16 count, UINT8 permission, void *p_mem_p
 #pragma use_lmw_stmw reset
 extern void gkiExceptionHandler();
 extern void gkiPoolFree();
-extern char lbl_80314240[];
+extern char gkiDeletingBadPoolStr[];
 static void gki_remove_pool_from_list_del(UINT8 pool_id) {
     tGKI_COM_CB *p_cb = (tGKI_COM_CB *)((u8 *)gkiControlBlock + 0x54);
     UINT8 i;
@@ -3854,7 +3854,7 @@ void GKI_delete_pool(UINT8 pool_id) {
     p_cb->curr_total_no_of_pools--;
     goto unlock;
 bad_pool:
-    ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_DELETE_POOL_BAD_QID, lbl_80314240);
+    ((void (*)(u16, const char *))gkiExceptionHandler)(GKI_ERROR_DELETE_POOL_BAD_QID, gkiDeletingBadPoolStr);
 unlock:
     GKI_enableRVL();
 }
