@@ -1164,7 +1164,7 @@ extern char sdpRcvdL2capCfgIndUnknownCidStr[];
 extern char sdpRcvdCfgIndSentCfgCfmStr[];
 extern char btaHhHdlEventLogStr[];
 extern char bteReportBuffer[2000];
-extern char lbl_803BFA20[0x5000];
+extern char sBtuMsgHandlerStack[0x5000];
 extern char sNewlineReportFmt[4]; /* "%s\n" */
 extern u8 sBteTargetMode;
 extern u32 uusbCloseNoop(void);
@@ -5215,9 +5215,9 @@ void bteLogMsg3(u32 traceSetMask, void *fmtStr) {
 }
 
 /* Periodic-alarm callback (armed by bteInitStack): switch execution to the
- * BTE/BTU task message-handler fiber, using the stack in lbl_803BFA20 + 0x1000. */
+ * BTE/BTU task message-handler fiber, using the stack in sBtuMsgHandlerStack + 0x1000. */
 /* Periodic-alarm callback (armed by bteInitStack): switch to the BTU task message-handler fiber using the top of its 0x1000 stack buffer. */ void btuPeriodicAlarmCallback(void) {
-#define btuMsgHandlerStack lbl_803BFA20
+#define btuMsgHandlerStack sBtuMsgHandlerStack
     /* Periodic BTU alarm callback: switch execution to the BTA/BTU task's
      * message-handler fiber, using the top of its dedicated stack buffer. */
     OSSwitchFiber(btu_task_msg_handler, (u8 *)&btuMsgHandlerStack + 0x1000);
