@@ -486,7 +486,6 @@ extern float volumeMin;
 #pragma small_data off
 extern float lbl_80560FB0;
 #pragma pop
-extern float lbl_80560F00;
 extern float lbl_80560F04;
 typedef signed short s16;
 #define TYPES_H
