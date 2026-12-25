@@ -1469,6 +1469,9 @@ extern float lbl_80562DB4;
 extern const float lbl_80562DF0;
 extern float lbl_80562E1C;
 extern const float lbl_80562E20;
+typedef struct WallVec2 { float x, y; } WallVec2;
+typedef struct WallVec3 { float x, y, z; } WallVec3;
+typedef struct WallMtx { WallVec3 right, up, dir, pos; } WallMtx;
 void fn_801E96D8(long arg0)
 {
     typedef struct { float x, y; } Vec2;
