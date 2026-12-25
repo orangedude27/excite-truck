@@ -1391,12 +1391,14 @@ void WUDShutdown(void) {
     memset(_scArray.devices, 0,
            sizeof(SCBtDeviceInfo) * WUD_MAX_DEV_ENTRY_FOR_STD);
 
+#if !defined(VERSION_REXE01)
     for (i = 0, pIt = _wcb.stdListHead; pIt != NULL; pIt = pIt->next, i++) {
         WUD_BDCPY(_scArray.devices[i].addr, pIt->devInfo->devAddr);
 
         memcpy(&_scArray.devices[i].info, &pIt->devInfo->conf,
                sizeof(SCDevInfo));
     }
+#endif
 
     p->shutdownState = WUD_STATE_SHUTDOWN_STORE_SETTINGS;
 
