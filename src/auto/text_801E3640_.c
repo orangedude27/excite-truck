@@ -97,9 +97,9 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
     corner = cornerBuf;
     planeZ = lbl_80562CFC;
     axisSpan = lbl_80562D00;
-    point[0] = lbl_80562CF4;
-    point[1] = lbl_80562CF4;
-    point[2] = lbl_80562CF4;
+    point[0] = 0.0f;
+    point[1] = 0.0f;
+    point[2] = 0.0f;
     step = 0;
     do
     {
@@ -148,7 +148,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
         point[2] = z;
       }
       /* Append the vertex (position, u, v); 0 starts and 1 continues the strip. */
-      updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+      updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], 0.0f, 0.0f);
       /* ... and the matching corner pushed one axis span along the local Y axis. */
       {
         float x = point[0] + (transform[6] * axisSpan);
@@ -158,7 +158,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
         point[1] = y;
         point[2] = z;
       }
-      updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+      updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], 0.0f, 0.0f);
       ++step;
     }
     while (step < 5);
@@ -171,7 +171,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
       point[1] = y;
       point[2] = z;
     }
-    updateDrawListActiveFlag(colorB, 0, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorB, 0, point[0], point[1], point[2], 0.0f, 0.0f);
     {
       point[0] += transform[3] * lbl_80562D00;
       point[1] += transform[4] * lbl_80562D00;
@@ -180,7 +180,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
       point[1] += transform[1] * lbl_80562D04;
       point[2] += transform[2] * lbl_80562D04;
     }
-    updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], 0.0f, 0.0f);
     {
       float x = point[0] + (transform[0] * lbl_80562D00);
       float y = point[1] + (transform[1] * lbl_80562D00);
@@ -189,7 +189,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
       point[1] = y;
       point[2] = z;
     }
-    updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorB, 1, point[0], point[1], point[2], 0.0f, 0.0f);
     {
       float x = point[0] + (transform[6] * lbl_80562D04);
       float y = point[1] + (transform[7] * lbl_80562D04);
@@ -198,7 +198,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
       point[1] = y;
       point[2] = z;
     }
-    updateDrawListActiveFlag(colorA, 0, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorA, 0, point[0], point[1], point[2], 0.0f, 0.0f);
     {
       float x = point[0] + (transform[0] * lbl_80562D04);
       float y = point[1] + (transform[1] * lbl_80562D04);
@@ -207,7 +207,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
       point[1] = y;
       point[2] = z;
     }
-    updateDrawListActiveFlag(colorA, 0, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorA, 0, point[0], point[1], point[2], 0.0f, 0.0f);
     {
       point[0] += transform[3] * lbl_80562D04;
       point[1] += transform[4] * lbl_80562D04;
@@ -216,7 +216,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
       point[1] += transform[1] * lbl_80562D00;
       point[2] += transform[2] * lbl_80562D00;
     }
-    updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], 0.0f, 0.0f);
     {
       float x = point[0] + (transform[0] * lbl_80562D04);
       float y = point[1] + (transform[1] * lbl_80562D04);
@@ -225,7 +225,7 @@ void drawTransformAxisFrame(const float *transform, int colorA, int colorB)
       point[1] = y;
       point[2] = z;
     }
-    updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], lbl_80562CF4, lbl_80562CF4);
+    updateDrawListActiveFlag(colorA, 1, point[0], point[1], point[2], 0.0f, 0.0f);
     DrawList_endMeshPass();
   }
   DrawList_RestoreNormalMode();
