@@ -1973,7 +1973,7 @@ extern void bta_hh_start_sdp(void *arg0, void *arg1);
 
 extern void btaHhCoOpen();
 
-extern char lbl_8031531C[];
+extern char btaHhOpenActDeviceConnectedStr[];
 extern void bta_hh_start_sdp(void *, void *);
 
 extern void btaHhCoClose();

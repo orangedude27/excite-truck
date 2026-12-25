@@ -7037,7 +7037,7 @@ void bta_hh_open_cmpl_act(void *arg0, void *arg1) {
     dev[0x19] = 0;
 }
 
-extern char lbl_8031531C[];
+extern char btaHhOpenActDeviceConnectedStr[];
 extern void bta_hh_start_sdp(void *, void *);
 void bta_hh_open_act(void *arg0, void *arg1) {
     /* Open a HID host device: log handle, re-enter SM if busy, or start SDP discovery. */
@@ -7051,7 +7051,7 @@ void bta_hh_open_act(void *arg0, void *arg1) {
         deviceHandle = devCb[0x16];
 
     if (sBtaTraceLevel >= 4)
-        bteLogMsg1(0x503, lbl_8031531C, deviceHandle);
+        bteLogMsg1(0x503, btaHhOpenActDeviceConnectedStr, deviceHandle);
 
     if (devCb[0x15] != 0) {
         bta_hh_sm_execute((tBTA_HH_DEV_CB *)arg0, 0x170B, arg1);
