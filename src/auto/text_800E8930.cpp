@@ -714,12 +714,12 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8(void *self, 
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void) {
     /* Returns the singleton EmissionManager instance, constructing it once and
      * registering its global destructor. */
-    if ((signed char)lbl_8055DE18 == 0) {
-        __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-        __register_global_object(&lbl_80407F6C, (void *)deleteEmissionManager, &lbl_80407F60);
-        lbl_8055DE18 = 1;
+    if ((signed char)emissionManagerConstructed == 0) {
+        __ct__Q46nw4hbm3snd6detail9AxManagerFv(&emissionManager);
+        __register_global_object(&emissionManager, (void *)deleteEmissionManager, &emissionManagerDtorRecord);
+        emissionManagerConstructed = 1;
     }
-    return &lbl_80407F6C;
+    return &emissionManager;
 }
 /* EmissionManager deleting destructor: destroys embedded subobjects/arrays and optionally frees the object. */
 extern "C" void *deleteEmissionManager(void *self, int deleteFlag) {
@@ -729,7 +729,7 @@ extern "C" void *deleteEmissionManager(void *self, int deleteFlag) {
         if ((char *)self + 0x20 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)self + 0x20, 0);
         if ((char *)self + 0x14 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)self + 0x14, 0);
         if ((char *)self + 8 != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv((char *)self + 8, 0);
-        if (deleteFlag > 0) fn_80128668(self);
+        if (deleteFlag > 0) freeCppObject(self);
     }
     return self;
 }
