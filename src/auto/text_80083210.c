@@ -3498,7 +3498,7 @@ void *GKI_read_mbox(UINT8 mbox) {
 void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
     /* Enqueue a buffer at the tail of a GKI queue after validating its header/magic and link status. */
     extern u32 gkiControlBlock[];
-    extern char lbl_803141C0[];
+    extern char gkiEnqueueBufCorruptedStr[];
     extern char lbl_803141DC[];
     extern void gkiExceptionHandler(void);
     BUFFER_HDR_T *p_hdr = (BUFFER_HDR_T *)((u8 *)p_buf - 8);
@@ -3526,7 +3526,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
         damaged = 1;
     }
     if (damaged != 0) {
-        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFFF, lbl_803141C0);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFFF, gkiEnqueueBufCorruptedStr);
         return;
     }
     if (p_hdr->status != BUF_STATUS_UNLINKED) {
@@ -3550,7 +3550,7 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
 
 void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
     extern u32 gkiControlBlock[];
-    extern char lbl_803141C0[];
+    extern char gkiEnqueueBufCorruptedStr[];
     extern char lbl_803141FC[];
     extern void gkiExceptionHandler(void);
     /* Prepends a buffer to the head of a GKI queue after inline damage/status checks,
@@ -3579,7 +3579,7 @@ void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
         damaged = 1;
     }
     if (damaged != 0) {
-        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFFF, lbl_803141C0);
+        ((void (*)(u16, const char *))gkiExceptionHandler)(0xFFFF, gkiEnqueueBufCorruptedStr);
         return;
     }
     if (p_hdr->status != BUF_STATUS_UNLINKED) {
