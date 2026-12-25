@@ -18,7 +18,7 @@ extern unsigned char sStreamEntries[];
 extern int sStreamEntryCount;
 extern int sStreamNextSector;
 extern signed char sStreamActive;
-extern const char lbl_8034D7D8[];
+extern const char sStrmEndLogFormat[];
 extern int Abend_Log(const char *, ...);
 #pragma dont_inline on
 /* Convert a byte count to the number of 2048-byte sectors needed to hold it,
@@ -55,7 +55,7 @@ int findStreamEntryBySector(int sector) {
 #pragma scheduling 603
 /* End streaming: clear sStreamActive and log how many of the 0x100 stream entries are in use and how many sectors were consumed. */ void StreamEnd(void) {
     sStreamActive = 0;
-    Abend_Log(lbl_8034D7D8, sStreamEntryCount, 0x100, sStreamNextSector);
+    Abend_Log(sStrmEndLogFormat, sStreamEntryCount, 0x100, sStreamNextSector);
 }
 #pragma pop
 extern int stricmp(const char *, const char *);
