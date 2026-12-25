@@ -29005,8 +29005,8 @@ extern f64 lbl_80560D80;
 extern f32 lbl_80560D88;
 extern f64 lbl_80560D90;
 extern u8 lbl_8031AC98[];
-s32 __InitParams(void *arg0) {
-  AXFX_REVERBHI_EXP_VIEW *fx = (AXFX_REVERBHI_EXP_VIEW *)arg0;
+/* Validate the AXFX reverb-hi-exp parameters and derive the delay-line lengths and comb/all-pass coefficients from them; returns 0 on invalid input. */ s32 __InitParams(void *reverb) {
+  AXFX_REVERBHI_EXP_VIEW *fx = (AXFX_REVERBHI_EXP_VIEW *)reverb;
   u32 i;
 
   if (fx->earlyMode >= 8U) return 0;
