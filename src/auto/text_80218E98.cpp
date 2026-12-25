@@ -2263,9 +2263,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     }
     return arg0;
 }
-#pragma pop
 
-#pragma dont_inline on
 /* UIStyle_release releases one UI style record (counterpart of UIStyle_allocate); its
  * rename to uiStyleRelease is blocked by the unconfigured leftover
  * src/game/iy_nw4r_snd.cpp (ninja: unknown target), so alias it locally. */
