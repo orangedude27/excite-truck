@@ -1416,25 +1416,25 @@ extern "C" void dispatchUiGroupSound(void *group, int groupId, int soundId, int 
     }
 }
 #pragma opt_lifetimes off
-extern "C" void uiWindowSetNodeContext(void *window, int nodeId, const void *src) {
-    const unsigned int *s = (const unsigned int *)src;
-    const float *fs = (const float *)src;
-    char *dst = (char *)window + nodeId * 0x3C;
-    *(unsigned int *)(dst + 0x6A0) = s[0];
-    *(unsigned int *)(dst + 0x6A4) = s[1];
-    *(unsigned int *)(dst + 0x6A8) = s[2];
-    *(unsigned int *)(dst + 0x6AC) = s[3];
-    *(unsigned int *)(dst + 0x6B0) = s[4];
-    *(unsigned int *)(dst + 0x6B4) = s[5];
-    *(unsigned int *)(dst + 0x6B8) = s[6];
-    *(unsigned int *)(dst + 0x6BC) = s[7];
-    *(unsigned int *)(dst + 0x6C0) = s[8];
-    *(unsigned int *)(dst + 0x6C4) = s[9];
-    *(unsigned int *)(dst + 0x6C8) = s[10];
-    *(unsigned int *)(dst + 0x6CC) = s[11];
-    *(float *)(dst + 0x6D0) = fs[12];
-    *(float *)(dst + 0x6D4) = fs[13];
-    *(float *)(dst + 0x6D8) = fs[14];
+/* Copy a UI node's 15-word context block (12 ints + 3 floats) from src into the window's per-node slot at 0x6A0. */ extern "C" void uiWindowSetNodeContext(void *window, int nodeId, const void *src) {
+    const unsigned int *srcWords = (const unsigned int *)src;
+    const float *srcFloats = (const float *)src;
+    char *nodeSlot = (char *)window + nodeId * 0x3C;
+    *(unsigned int *)(nodeSlot + 0x6A0) = srcWords[0];
+    *(unsigned int *)(nodeSlot + 0x6A4) = srcWords[1];
+    *(unsigned int *)(nodeSlot + 0x6A8) = srcWords[2];
+    *(unsigned int *)(nodeSlot + 0x6AC) = srcWords[3];
+    *(unsigned int *)(nodeSlot + 0x6B0) = srcWords[4];
+    *(unsigned int *)(nodeSlot + 0x6B4) = srcWords[5];
+    *(unsigned int *)(nodeSlot + 0x6B8) = srcWords[6];
+    *(unsigned int *)(nodeSlot + 0x6BC) = srcWords[7];
+    *(unsigned int *)(nodeSlot + 0x6C0) = srcWords[8];
+    *(unsigned int *)(nodeSlot + 0x6C4) = srcWords[9];
+    *(unsigned int *)(nodeSlot + 0x6C8) = srcWords[10];
+    *(unsigned int *)(nodeSlot + 0x6CC) = srcWords[11];
+    *(float *)(nodeSlot + 0x6D0) = srcFloats[12];
+    *(float *)(nodeSlot + 0x6D4) = srcFloats[13];
+    *(float *)(nodeSlot + 0x6D8) = srcFloats[14];
 }
 #pragma opt_lifetimes reset
 /* UiGroup_AddWidget - register a child widget under the menu group `parent`:
