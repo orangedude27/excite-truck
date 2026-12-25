@@ -1034,7 +1034,7 @@ extern u8 sDefaultDevClassBytes[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
 extern u8 sBtaSys[];
 extern u8 sBtaTraceLevel;
-extern u8 *lbl_80559038;
+extern u8 *sBtaSysConfig;
 extern void bta_hh_trace_dev_db(void);
 
 static inline u8 hh_get_trans_status(s32 result) {

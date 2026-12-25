@@ -1112,7 +1112,7 @@ extern u8 sDefaultDevClassBytes[1];
 extern s32 btsnd_hcic_reset_800857CC(void);
 extern u8 sBtaSys[];
 extern u8 sBtaTraceLevel;
-extern u8 *lbl_80559038;
+extern u8 *sBtaSysConfig;
 extern void bta_hh_trace_dev_db(void);
 
 static inline u8 hh_get_trans_status(s32 result) {
@@ -5670,9 +5670,9 @@ void bta_sys_conn_open_8007116C(s32 connId, s32 param1, s32 param2) {
  * record the owning GKI task id, and cache the configured trace level. */
 void bta_sys_init(void) {
     memset(sBtaSys, 0, 0x8C);
-    ptim_timer_init(sBtaSys + 0x68, 0x3E8, lbl_80559038[3]);
+    ptim_timer_init(sBtaSys + 0x68, 0x3E8, sBtaSysConfig[3]);
     sBtaSys[0x7D] = gkiTaskIdStub();
-    sBtaTraceLevel = lbl_80559038[4];
+    sBtaTraceLevel = sBtaSysConfig[4];
 }
 
 /* Dispatches a BTA system event to the registered handler for its subsystem id, or frees it if unhandled/disabled. */
@@ -5721,10 +5721,10 @@ void bta_sys_event(BT_HDR *msg) {
     ((u32 *)sBtaSys)[subSysId & 0xFF] = cback;
 }
 
-/* Post msg to the BTA task's GKI mailbox (task id at sBtaSys+0x7D, mailbox id at lbl_80559038+2). */ void btaPostTaskMsg(void *msg) {
+/* Post msg to the BTA task's GKI mailbox (task id at sBtaSys+0x7D, mailbox id at sBtaSysConfig+2). */ void btaPostTaskMsg(void *msg) {
     /* Post msg to the BTA task's GKI mailbox: task id at +0x7D of the BTA
-     * system control block (sBtaSys), mailbox id at +2 of lbl_80559038. */
-    GKI_send_msg(sBtaSys[0x7D], lbl_80559038[2], msg);
+     * system control block (sBtaSys), mailbox id at +2 of sBtaSysConfig. */
+    GKI_send_msg(sBtaSys[0x7D], sBtaSysConfig[2], msg);
 }
 
 /* Stops a BTA system timer by removing the given timer-list entry from the
