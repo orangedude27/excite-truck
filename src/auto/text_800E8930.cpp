@@ -109,9 +109,29 @@ extern float volumeMin;
 extern float lbl_80560F40;
 extern float lbl_80560F58;
 extern float panMin;
-extern float lbl_80560F54;
 extern float lbl_80560F7C;
 extern float lbl_80560F80;
+
+/* Named small-data constants and globals used by this file's sound/math code. */
+#define kZero lbl_80560F04 /* 0.0f */
+#define kAtanScale lbl_80560F08 /* 32.0f: atan ratio -> table index */
+#define kQuarterTurn lbl_80560F0C /* 64.0f: quadrant base angle (1/256-turn units) */
+#define kNegQuarterTurn lbl_80560F10 /* -64.0f */
+#define kHalfTurn lbl_80560F14 /* 128.0f */
+#define kNegHalfTurn lbl_80560F18 /* -128.0f */
+#define SIN_COS_TABLE lbl_80320E38 /* 256 entries: {sin, cos, sinSlope, cosSlope} */
+#define ATAN_TABLE lbl_80321E48 /* atan(|y|/x) value/slope pairs */
+#define kGainFloor lbl_80560F20 /* 0.0f: lower clamp of a fade product */
+#define kGainScale lbl_80560F30 /* 32768.0f: fade product -> CC-mask value */
+#define kRefSampleRate lbl_80560F40 /* 32000.0f: the 32 kHz rate reference */
+#define kFieldDepth lbl_80560F54 /* 2.0f: the pan field's full depth */
+#define kZeroVolume lbl_80560FB0 /* 0.0f */
+#define kFullVolume lbl_80560FB4 /* 1.0f */
+#define emissionManager lbl_80407F6C /* the one AxManager (EmissionManager) instance */
+#define emissionManagerDtorRecord lbl_80407F60 /* its global destructor record */
+#define emissionManagerConstructed lbl_8055DE18 /* set once the instance is constructed */
+#define axZeroBuffer lbl_80407E60 /* 0x100 zeroed bytes; AxManager+4, DSP-mirror relative */
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(obj, 3) */
 extern "C" float CalcPanRatio__Q46nw4hbm3snd6detail4UtilFf(float);
 extern "C" float CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(float);
 extern "C" float CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(float);
