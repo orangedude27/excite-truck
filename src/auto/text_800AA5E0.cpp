@@ -2249,6 +2249,34 @@ block_107:
     return 0;
 }
 
+struct VFResolveIter {
+    s32 position;
+    void *volume;
+    u8 dir[4];
+    u32 dirCluster;
+    s32 *unk10;
+    u8 pad14[0x28];
+    void *unk3C;
+    s32 index;
+    u32 sector;
+    u16 sectorOff;
+    s16 entriesPerSectorMask;
+    u8 buf[0x20];
+    u8 shift;
+};
+
+struct VFResolveEntry {
+    u8 pad0[0xC];
+    u32 unkC;
+    u8 pad10[0x1FE];
+    u8 shortname[2];
+    u8 pad210[0xC];
+    u8 attr;
+    u8 pad21D[0x13];
+    s32 unk230;
+    u32 cluster;
+};
+
 extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     struct LocalIter {
         s32 position;
