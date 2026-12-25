@@ -1046,6 +1046,38 @@ void* getActiveRacerCount(void) {
     resetTerrainWeights();
 }
 
+#define STATE_SUB_DEFINED
+#pragma push
+#pragma cplusplus on
+struct StateSub16 {
+    int a;
+    int b;
+    int c;
+    int d;
+};
+
+struct StateSub20 {
+    int a;
+    int b;
+    float c;
+    float d;
+    float e;
+};
+
+/* Zero-at-boot templates that fn_80178DD4 and updateRaceStateBuffer share
+ * (the build places them at the original .bss offsets). */
+StateSub16 s_sub384Init;
+int s_carEventInit[4][2];
+StateSub20 s_sub57cInit;
+float s_weightsInit[0x25c / 4];
+int s_stateFlags2A0[8];
+int s_weatherInit[8];
+int s_vec1Init[0x1004 / 4];
+int s_vec2Init[0x1004 / 4];
+int s_vec3Init[0x1008 / 4];
+char s_stateBuf32F0[0x840];
+#pragma pop
+
 extern char sMessagePool[];
 extern int physicsDebugStreamOffset;
 extern int lbl_8055E418;
