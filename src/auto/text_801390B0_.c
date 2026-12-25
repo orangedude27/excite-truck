@@ -35,7 +35,7 @@ extern "C" void fn_801390B0(void *arg0, float *arg1, float *arg2, int arg3, floa
     obj = ((Obj390 *)arg0)->v2(tbl);
     temp = farg0 * *(float *)(obj + 0x14);
     f3 = temp * lbl_805613E8;
-    f4 = farg0 * *(float *)(obj + 0x10) * lbl_805613E8;
+    f4 = (float)(farg0 * *(float *)(obj + 0x10)) * lbl_805613E8;
     d[2] = arg2[0] * f3;
     d[3] = arg2[1] * f3;
     d[0] = arg2[1] * f4;
@@ -92,8 +92,6 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void fn_801390B0(void *, float *, float *, int, float, float);
 extern double __fabs(double);
-#pragma scheduling invalid_target
-#pragma processor 603
 #pragma use_lmw_stmw off
 void fn_80139318(void *arg0, int arg1, int arg2, float farg0) {
 int *temp2;
