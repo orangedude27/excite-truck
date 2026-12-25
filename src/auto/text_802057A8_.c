@@ -81,8 +81,8 @@ extern double lbl_805631B0;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
-void drawSplitScreenRacerProgress(void) {
-    float y2;
+/* Draw each racer's split-screen progress bar and car icon: bar height tracks lap progress, icon alpha fades in near the start, colors mark player 1 (red) vs player 2 (blue). */ void drawSplitScreenRacerProgress(void) {
+    float barTop;
     float pathLen = getPathProgress();
     float totalLen = pathLen * (float)(*(int *)((char *)getGameStateSub() + 8));
     int n = GetRacerCount();
@@ -137,23 +137,23 @@ void drawSplitScreenRacerProgress(void) {
                 beginDrawListPass(6);
                 drawSplitScreenVertex(color1 & 0x00FFFFFFU, 0, side, y, lbl_805631A8, lbl_805631A8);
                 drawSplitScreenVertex(color2 & 0x00FFFFFFU, 0, lbl_805631A8, y, lbl_805631A8, lbl_805631A8);
-                y2 = y - barTopInset;
-                if (lbl_805631A8 > y2) {
-                    y2 = lbl_805631A8;
+                barTop = y - barTopInset;
+                if (lbl_805631A8 > barTop) {
+                    barTop = lbl_805631A8;
                 }
-                drawSplitScreenVertex(color1, 1, side, y2, lbl_805631A8, lbl_805631A8);
-                drawSplitScreenVertex(color2, 1, lbl_805631A8, y2, lbl_805631A8, lbl_805631A8);
-                t = (y2 - barFadeBase) / barFadeRange;
+                drawSplitScreenVertex(color1, 1, side, barTop, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color2, 1, lbl_805631A8, barTop, lbl_805631A8, lbl_805631A8);
+                t = (barTop - barFadeBase) / barFadeRange;
                 if (lbl_805631B8 < t) {
                     t = lbl_805631B8;
                 }
                 t = (t > lbl_805631A8) ? t : lbl_805631A8;
-                y2 -= (barShiftBase + t * barShiftRange);
-                if (lbl_805631A8 > y2) {
-                    y2 = lbl_805631A8;
+                barTop -= (barShiftBase + t * barShiftRange);
+                if (lbl_805631A8 > barTop) {
+                    barTop = lbl_805631A8;
                 }
-                drawSplitScreenVertex(color1 & 0x00FFFFFFU, 1, side, y2, lbl_805631A8, lbl_805631A8);
-                drawSplitScreenVertex(color2 & 0x00FFFFFFU, 1, lbl_805631A8, y2, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color1 & 0x00FFFFFFU, 1, side, barTop, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color2 & 0x00FFFFFFU, 1, lbl_805631A8, barTop, lbl_805631A8, lbl_805631A8);
                 DrawList_endMeshPass();
                 DrawList_RestoreNormalMode();
             }
