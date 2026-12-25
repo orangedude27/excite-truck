@@ -249,7 +249,7 @@ typedef struct WheelModRecord {
 /* One wheel of a car, as the module above attaches it (0x4C bytes, createWheelObject
  * allocates them).  constructWheelInstance and initDetachedWheelInstance fill one in for a car's wheel
  * slot, registerWheelEntry registers it in the (car, wheel) table gWheelEntryTable, and
- * fn_801F0F78 writes its world matrix and spin angle every frame; drawWheelInstance
+ * updateWheelEffectTransform writes its world matrix and spin angle every frame; drawWheelInstance
  * below hands the model to the model manager. */
 typedef struct WheelInstance {
     /* 0x00 */ WheelMod *mod;            /* the wheel record, looked up by name */
@@ -722,7 +722,7 @@ void mat33Mul(void *, void *, void *);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void fn_801F0F78(const void *arg0, const void *arg1, const void *arg2, float scale)
+void updateWheelEffectTransform(const void *arg0, const void *arg1, const void *arg2, float scale)
 {
   typedef struct {
     float m[9];

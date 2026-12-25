@@ -255,7 +255,7 @@ void setupSlopeFromPoints(void *out, void *parent, int index, int value, float s
     extern float lbl_80562E8C;
     register void *result;
     Vec3 first, second;
-    float dx, dy, slopeX, slopeY;
+    float slopeX, slopeY, dx, dy;
     float temp2;
     float temp3;
     float temp4;
@@ -1101,7 +1101,7 @@ void drawVehicleInteriorView(void *arg0)
 }
 
 extern void copyTransformFields(void *, void *);
-extern void fn_801F0F78(long, long, void *, float);
+extern void updateWheelEffectTransform(long, long, void *, float);
 extern float lbl_80562E90;
 extern float __fabsf(float);
 #pragma opt_common_subs off
@@ -1166,7 +1166,7 @@ extern float __fabsf(float);
     data = 0;
     dataOffset = 0;
     do {
-        fn_801F0F78(*(long *)(entrySlot + 0x4D4),
+        updateWheelEffectTransform(*(long *)(entrySlot + 0x4D4),
                     (long)(*(char **)((char *)effect + 0x3C) + dataOffset + 0x7C),
                     (char *)effect + 4,
                     *(float *)((char *)effect + 0x4D0));
@@ -1205,11 +1205,13 @@ void fn_801EDF18(void* arg0) {
     index = *(long*)((char*)arg0 + 0x480) - 1;
     while (index >= 0 && temp_f31 < (*(float*)((char*)arg0 + index * 8 + 0x404) * *(float*)((char*)arg0 + index * 8 + 0x404))) index--;
     if (index < 0) return;
-    if (*(long*)((char*)arg0 + 0x40) != GetPlayerCarIndex(-1)) {
-    } else if (GetPlayerConfigFlag2(-1) != 0) {
-    } else {
-        return;
-    }
+#pragma push
+#pragma opt_propagation off
+    if (*(long*)((char*)arg0 + 0x40) != GetPlayerCarIndex(-1)) goto process;
+    if (GetPlayerConfigFlag2(-1) != 0) goto process;
+    return;
+#pragma pop
+process:
     firstValue = *(volatile long*)((char*)arg0 + 0x28);
     secondValue = *(volatile long*)((char*)arg0 + 0x2C);
     settings.first = firstValue;
