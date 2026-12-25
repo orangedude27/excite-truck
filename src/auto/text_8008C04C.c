@@ -4525,7 +4525,7 @@ void uusb_CloseDeviceCB(s8 status) {
 }
 
 void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
-    extern char lbl_803BD240[];
+    extern char sA2dpSendMediaStack[];
     char *report = hcisuLogReadIntrDataCBStr;
     BT_HDR *copy;
     s32 size, i;
@@ -4564,7 +4564,7 @@ void uusb_ReadIntrDataCB(s32 length, BT_HDR *buf) {
             if (control->at_0x28) OSReport(sHexByteSpace, *p);
         }
         if (gUusbControlBlock.at_0x28) OSReport(sNewlineStr);
-        OSSwitchFiberEx((u32)copy, 0, 0, 0, a2dpSendMediaTaskMsg, lbl_803BD240 + 0x1000);
+        OSSwitchFiberEx((u32)copy, 0, 0, 0, a2dpSendMediaTaskMsg, sA2dpSendMediaStack + 0x1000);
         GKI_freebuf(buf);
     }
     uusb_issue_intr_read();
