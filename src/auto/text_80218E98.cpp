@@ -2152,7 +2152,6 @@ static inline void Rot3Vec_8021B460(f32 *m, f32 *src, f32 *dst) {
 }
 #pragma always_inline reset
 
-#pragma dont_inline on
 /* Styled dynamic text widget constructor (layout node factory case): base-construct the
  * label, install gStyledTextWidgetVtable, allocate a UI style from the layout descriptor,
  * then build the widget's local transform from the descriptor's position/rotation fields. */
@@ -2235,6 +2234,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     return arg0;
 }
 
+#pragma dont_inline on
 /* UIStyle_release releases one UI style record (counterpart of UIStyle_allocate); its
  * rename to uiStyleRelease is blocked by the unconfigured leftover
  * src/game/iy_nw4r_snd.cpp (ninja: unknown target), so alias it locally. */
@@ -5037,15 +5037,16 @@ extern "C" void fn_802200AC(void *arg0) {
     s32 *mode = *(s32 **)((u8 *)arg0 + 0x258);
     if (mode != 0 && *mode == *(s32 *)((u8 *)arg0 + 0x25C))
         enabled = 1;
-    f32 adj = step - (f32)gxGetImageWidth(*(s32 *)((u8 *)arg0 + 0x254));
-    f32 t = floatHalf * adj;
-    s32 stateB;
+    u32 stateB;
     s32 a;
     s32 b;
     s32 colorA;
     s32 colorB;
-    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32))gxDrawPictureUV)(
-        *(s32 *)((u8 *)arg0 + 0x254), enabled, sp14 + t, sp10 + (height - range) * floatHalf, zeroScalar, progress, height, zeroScalar, zeroScalar, scale, sp14, t);
+    ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))gxDrawPictureUV)(
+        *(s32 *)((u8 *)arg0 + 0x254), enabled,
+        sp14 + 0.5f * (step - (f32)gxGetImageWidth(*(s32 *)((u8 *)arg0 + 0x254))),
+        sp10 + (height - range) / 2.0f,
+        0.0f, progress, height, 0.0f, 0.0f, scale, 1.0f);
     a = getMenuArrowArtSet(0);
     b = getMenuArrowArtSet(1);
     s32 check = 0;
@@ -5109,12 +5110,12 @@ extern "C" void fn_802200AC(void *arg0) {
     if (a != 0) {
         f32 e = getPictureWidth(a, enabled);
         f32 h = getPictureHeight(a, enabled);
-        drawPictureScaled(a, enabled, colorA, height, sp10 + floatHalf * (h - range), zeroScalar, e, h);
+        drawPictureScaled(a, enabled, colorA, height, sp10 + (h - range) / 2.0f, zeroScalar, e, h);
     }
     if (b != 0) {
         f32 e = getPictureWidth(b, stateB);
         f32 h = getPictureHeight(b, stateB);
-        drawPictureScaled(b, stateB, colorB, step, sp10 + floatHalf * (h - range), zeroScalar, e, h);
+        drawPictureScaled(b, stateB, colorB, step, sp10 + (h - range) / 2.0f, zeroScalar, e, h);
     }
 }
 #pragma pop
@@ -5648,61 +5649,62 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
     Object *self = (Object *)arg0;
     Child *child;
     s32 childBase;
+    s32 left;
+    s32 right;
+    s32 top;
+    s32 bottom;
+    s32 color;
     gxCanvasSwitch(arg1);
     if (self->flag == 0) {
         clipImageHalvesVertical(arg1, self->texture, self->x, self->y,
                     self->end - self->y, 0);
     } else {
-        s32 top = self->y;
-        s32 left = self->x;
+        s32 y = self->y;
+        s32 x = self->x;
         s32 result = ((Vf78 *)arg0)->get();
-        clipImageHalvesHorizontal(arg1, self->texture, left, top, result, 0);
+        clipImageHalvesHorizontal(arg1, self->texture, x, y, result, 0);
     }
     child = self->child;
     childBase = child->base;
     if (child->length < childBase) {
         if (self->flag == 0) {
-            s32 left = self->x + 1;
-            s32 top = self->y;
-            f32 scale = (f32)(self->end - (self->y)) / (f32)childBase;
+            s32 x = self->x;
+            left = x + 1;
+            f32 scale = (f32)(self->end - self->y) / (f32)childBase;
             s32 scroll = ((Vf78 *)arg0)->get();
-            s32 right = self->x + scroll - 1;
-            child = self->child;
-            s32 y0 = top + (s32)(scale * (f32)child->offset) + 5;
-            s32 y1 = top + (s32)(scale * (f32)(child->offset + child->length)) - 5;
-            if (y1 - 1 > y0 + 1 && right - 1 > (self->x + 1) + 1) {
-                s32 overlay = self->overlay;
-                if (overlay != 0) {
-                    s32 diff = gxGetImageWidth(self->texture) - gxGetImageWidth(overlay);
-                    clipImageHalvesVertical(arg1, overlay, (self->x + 1) + ((diff + (diff < 0)) >> 1),
-                                y0, y1 - y0, 0);
+            right = x + scroll - 1;
+            top = self->y + (s32)(scale * (f32)self->child->offset) + 5;
+            bottom = self->y + (s32)(scale * (f32)(self->child->offset + self->child->length)) - 5;
+            if (bottom - 1 > top + 1 && right - 1 > left + 1) {
+                if (self->overlay != 0) {
+                    s32 diff = gxGetImageWidth(self->texture) - gxGetImageWidth(self->overlay);
+                    clipImageHalvesVertical(arg1, self->overlay, left + diff / 2,
+                                top, bottom - top, 0);
                 } else {
-                    gxCanvasFillRect(left, y0, right, y1, gxDefaultFillColor);
-                    s32 color = lbl_8055FBE0;
-                    gxCanvasFillRect(left, y1 - 1, right, y1, color);
-                    gxCanvasFillRect(right - 1, y0, right, y1, color);
+                    gxCanvasFillRect(left, top, right, bottom, gxDefaultFillColor);
+                    color = lbl_8055FBE0;
+                    gxCanvasFillRect(left, bottom - 1, right, bottom, color);
+                    gxCanvasFillRect(right - 1, top, right, bottom, color);
                     color = lbl_8055FBFC;
-                    gxCanvasFillRect(left, y0, right, y0 + 1, color);
-                    gxCanvasFillRect(left, y0, left + 1, y1, color);
+                    gxCanvasFillRect(left, top, right, top + 1, color);
+                    gxCanvasFillRect(left, top, left + 1, bottom, color);
                 }
             }
         } else {
             s32 scroll = ((Vf78 *)arg0)->get();
-            child = self->child;
             f32 scale = (f32)scroll / (f32)childBase;
-            s32 left = self->x + (s32)(scale * (f32)child->offset) + 5;
-            s32 top = self->y + 1;
-            s32 bottom = self->end - 1;
-            s32 right = self->x + (s32)(scale * (f32)(child->offset + child->length)) - 5;
+            left = self->x + (s32)(scale * (f32)self->child->offset) + 5;
+            right = self->x + (s32)(scale * (f32)(self->child->offset + self->child->length)) - 5;
+            bottom = self->end - 1;
+            top = self->y + 1;
             if (right - 1 > left + 1 && bottom - 1 > top + 1) {
-                s32 overlay = self->overlay;
-                if (overlay != 0) {
-                    s32 diff = gxGetImageHeight(self->texture) - gxGetImageHeight(overlay);
-                    clipImageHalvesHorizontal(arg1, overlay, left, top + ((diff + (diff < 0)) >> 1),
+                if (self->overlay != 0) {
+                    s32 diff = gxGetImageHeight(self->texture) - gxGetImageHeight(self->overlay);
+                    clipImageHalvesHorizontal(arg1, self->overlay, left, top + diff / 2,
                                 right - left, 0);
                 } else {
                     gxCanvasFillRect(left, top, right, bottom, gxDefaultFillColor);
-                    s32 color = lbl_8055FBE0;
+                    color = lbl_8055FBE0;
                     gxCanvasFillRect(left, bottom - 1, right, bottom, color);
                     gxCanvasFillRect(right - 1, top, right, bottom, color);
                     color = lbl_8055FBFC;
@@ -5732,7 +5734,6 @@ extern "C" void fn_80221970(void *arg0) {
     Object *self = (Object *)arg0;
     Child *child;
     s32 base;
-    s32 pad;
     unsigned int x;
     s32 left;
     s32 color;
@@ -5744,6 +5745,7 @@ extern "C" void fn_80221970(void *arg0) {
     s32 bottom;
     
     f32 scale;
+f32 __repair_scale_1;
     f32 spC;
     f32 sp8;
     s32 temp;
@@ -5785,11 +5787,11 @@ extern "C" void fn_80221970(void *arg0) {
         } else {
             scroll = ((Vf78 *)arg0)->get();
             child = self->child;
-            scale = (f32)scroll / (f32)base;
+            __repair_scale_1 = (f32)scroll / (f32)base;
             scroll = self->y + 1;
             bottom = self->end - 1;
-            left = self->x + (s32)(scale * (f32)child->offset) + 5;
-            right = self->x + (s32)(scale * (f32)(child->offset + child->length)) - 5;
+            left = self->x + (s32)(__repair_scale_1 * (f32)child->offset) + 5;
+            right = self->x + (s32)(__repair_scale_1 * (f32)(child->offset + child->length)) - 5;
             if (right - 1 > left + 1 && bottom - 1 > scroll + 1) {
                 if (self->overlay != 0) {
                     diff = gxGetImageHeight(self->texture) - gxGetImageHeight(self->overlay);
@@ -6390,33 +6392,29 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
     f32 sp2C, sp30, sp34;
   }
   stack;
-  register f32 temp_f31;
-  register f32 temp_f30;
-  register f32 temp_f29;
-  register f32 temp_f28;
-  register f32 var_f28_2;
-  register f32 temp_f1;
-  register f32 temp_f0;
-  register f32 temp_f1_2;
-  register f32 temp_f2;
-  register f32 temp_f3;
-  register s32 temp_r31;
-  register s32 var_r30;
-  register void *temp_r29;
-  register void *temp_r28;
-  register void *temp_r27;
-  register long var_r26;
-  register void *temp_r25;
-  register char *temp_r24;
-  register f32 *var_r23;
-  register f32 *var_r22;
-  register s32 var_r21;
+  f32 temp_f31;
+  f32 temp_f30;
+  f32 temp_f29;
+  f32 temp_f28;
+  f32 var_f28_2;
+  f32 temp_f1;
+  f32 temp_f0;
+  f32 temp_f1_2;
+  f32 temp_f2;
+  f32 temp_f3;
+  s32 temp_r31;
+  s32 var_r30;
+  void *temp_r29;
+  void *temp_r28;
+  char *temp_r27;
+  long var_r26;
+  f32 *var_r23;
+  f32 *var_r22;
+  s32 var_r21;
   void *temp_r3;
   u32 *copyDst;
   u32 *copySrc;
-  s32 callWidth;
   (void)arg1;
-  temp_r25 = arg0;
   temp_r3 = *(void **)((u8 *)arg0 + 0x244);
   temp_r31 = *(s32 *)((u8 *)temp_r3 + 8);
   temp_f1 = ((f32 (*)(void *))getActiveTimeSeconds)(arg0);
@@ -6425,104 +6423,87 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   temp_f31 = temp_f0 * temp_f1;
   if (temp_r31 <= 0) return;
   temp_f28 = zeroScalar;
-  var_r21 = 0;
-  goto loop3_test;
-  loop3_body:
-  temp_f28 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)(temp_r3 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r21, 0)), oneScalar);
-  var_r21++;
-  loop3_test:
-  if (var_r21 < temp_r31) goto loop3_body;
-  temp_f3 = lbl_805634D8 * *(f32 *)((u8 *)temp_r25 + 0x250);
+  for (var_r21 = 0; var_r21 < temp_r31; var_r21++) {
+    temp_f28 += getTextWidth(*(s32 *)((u8 *)arg0 + 0x248), (s32)((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)arg0 + 0x244), var_r21, 0), oneScalar);
+  }
+  temp_f3 = lbl_805634D8 * *(f32 *)((u8 *)arg0 + 0x250);
   temp_f3 -= temp_f28;
   temp_f30 = temp_f3 / (f32)temp_r31;
   temp_f1 = temp_f30 * (f32)temp_r31;
   temp_f1 = temp_f28 + temp_f1;
   temp_f29 = lbl_80563528 / temp_f1;
-  ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)( &stack.sp10, &stack.spC, *(s32 *)((u8 *)temp_r25 + 4), *(s32 *)((u8 *)temp_r25 + 8), temp_f1, temp_f3);
+  ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)( &stack.sp10, &stack.spC, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), temp_f1, temp_f3);
   temp_r29 = (void *)getCurrentUIContext();
   temp_r28 = uiContextNewFromTransform(*(f32 *)((u8 *)temp_r29 + 0x30));
   var_f28_2 = zeroScalar;
-  var_r23 = &stack.sp2C;
-  var_r22 = &stack.sp14;
-  var_r30 = 0;
   var_r21 = 0;
-  goto outer_test;
-  outer_body:
-  temp_r27 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)temp_r25 + 0x244), var_r30, 0);
-  temp_r24 = (char *)temp_r27;
-  var_r26 = 0;
-  goto inner_test;
-  inner_body:
-  sprintf(stack.sp8, lbl_8055B8A8, (s32)(s8)*temp_r24);
-  copyDst = (u32 *)temp_r28;
-  copySrc = (u32 *)temp_r29;
-  {
-    u32 a = copySrc[0], b = copySrc[1];
-    copyDst[0] = a;
-    copyDst[1] = b;
-    b = copySrc[3];
-    a = copySrc[2];
-    copyDst[2] = a;
-    copyDst[3] = b;
-    b = copySrc[5];
-    a = copySrc[4];
-    copyDst[4] = a;
-    copyDst[5] = b;
-    b = copySrc[7];
-    a = copySrc[6];
-    copyDst[6] = a;
-    copyDst[7] = b;
-    copyDst[8] = copySrc[8];
-    b = copySrc[10];
-    a = copySrc[9];
-    copyDst[9] = a;
-    copyDst[10] = b;
-    copyDst[11] = copySrc[11];
+  for (var_r30 = 0; var_r30 < temp_r31; var_r30++) {
+    temp_r27 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)arg0 + 0x244), var_r30, 0);
+    for (var_r26 = 0; var_r26 < strlen(temp_r27); var_r26++) {
+      sprintf(stack.sp8, lbl_8055B8A8, (s32)(s8)temp_r27[var_r26]);
+      copyDst = (u32 *)temp_r28;
+      copySrc = (u32 *)temp_r29;
+      {
+        u32 a = copySrc[0], b = copySrc[1];
+        copyDst[0] = a;
+        copyDst[1] = b;
+        b = copySrc[3];
+        a = copySrc[2];
+        copyDst[2] = a;
+        copyDst[3] = b;
+        b = copySrc[5];
+        a = copySrc[4];
+        copyDst[4] = a;
+        copyDst[5] = b;
+        b = copySrc[7];
+        a = copySrc[6];
+        copyDst[6] = a;
+        copyDst[7] = b;
+        copyDst[8] = copySrc[8];
+        b = copySrc[10];
+        a = copySrc[9];
+        copyDst[9] = a;
+        copyDst[10] = b;
+        copyDst[11] = copySrc[11];
+      }
+      *(volatile u32 *)&stack.sp2C = var_r21;
+      *(volatile u32 *)&stack.sp30 = var_r21;
+      *(volatile u32 *)&stack.sp34 = var_r21;
+      *(volatile f32 *)&stack.sp2C = stack.sp10;
+      *(volatile f32 *)&stack.sp30 = stack.spC;
+      if (&stack.sp14 == &stack.sp2C)
+      {
+        f32 x = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
+        f32 y = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
+        f32 z = (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]) + stack.sp34 * ((f32 *)temp_r28)[8];
+        stack.sp14 = x;
+        stack.sp18 = y;
+        stack.sp1C = z;
+      }
+      else
+      {
+        stack.sp14 = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
+        stack.sp18 = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
+        stack.sp1C = (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]) + stack.sp34 * ((f32 *)temp_r28)[8];
+      }
+      ((f32 *)temp_r28)[9] += stack.sp14;
+      ((f32 *)temp_r28)[10] += stack.sp18;
+      temp_f2 = ((f32 *)temp_r28)[11];
+      temp_f1_2 = temp_f2 + stack.sp1C;
+      ((f32 *)temp_r28)[11] = temp_f1_2;
+      *(volatile u32 *)&stack.sp20.z = var_r21;
+      stack.sp20.x = var_r21;
+      stack.sp20.y = var_r21;
+      stack.sp20.z = temp_f29 * var_f28_2 + temp_f31;
+      ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)( &sp38, &stack.sp20, temp_f1_2, temp_f2);
+      mat33Mul(temp_r28, &sp38, temp_r28);
+      pushUIContext(temp_r28);
+      drawTextLine(stack.sp8, *(s32 *)((u8 *)arg0 + 0x248), *(s32 *)((u8 *)arg0 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)arg0 + 0x250)), oneScalar, zeroScalar, oneScalar);
+      popUIContext();
+      var_f28_2 += getTextWidth(*(s32 *)((u8 *)arg0 + 0x248), (s32)stack.sp8, oneScalar);
+    }
+    var_f28_2 += temp_f30;
   }
-  *(volatile u32 *)&stack.sp2C = var_r21;
-  *(volatile u32 *)&stack.sp30 = var_r21;
-  *(volatile u32 *)&stack.sp34 = var_r21;
-  *(volatile f32 *)&stack.sp2C = stack.sp10;
-  *(volatile f32 *)&stack.sp30 = stack.spC;
-  if (var_r23 == var_r22)
-  {
-    f32 x = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
-    f32 y = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
-    f32 z = (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]) + stack.sp34 * ((f32 *)temp_r28)[8];
-    stack.sp14 = x;
-    stack.sp18 = y;
-    stack.sp1C = z;
-  }
-  else
-  {
-    stack.sp14 = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
-    stack.sp18 = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
-    stack.sp1C = (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]) + stack.sp34 * ((f32 *)temp_r28)[8];
-  }
-  ((f32 *)temp_r28)[9] += stack.sp14;
-  ((f32 *)temp_r28)[10] += stack.sp18;
-  temp_f2 = ((f32 *)temp_r28)[11];
-  temp_f1_2 = temp_f2 + stack.sp1C;
-  ((f32 *)temp_r28)[11] = temp_f1_2;
-  *(volatile u32 *)&stack.sp20.z = var_r21;
-  stack.sp20.x = var_r21;
-  stack.sp20.y = var_r21;
-  stack.sp20.z = temp_f29 * var_f28_2 + temp_f31;
-  ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)( &sp38, &stack.sp20, temp_f1_2, temp_f2);
-  mat33Mul(temp_r28, &sp38, temp_r28);
-  pushUIContext(temp_r28);
-  callWidth = *(s32 *)((u8 *)temp_r25 + 0x248);
-  drawTextLine(stack.sp8, callWidth, *(s32 *)((u8 *)temp_r25 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)temp_r25 + 0x250)), oneScalar, zeroScalar, oneScalar);
-  popUIContext();
-  var_f28_2 += getTextWidth(*(s32 *)((u8 *)temp_r25 + 0x248), (s32)stack.sp8, oneScalar);
-  var_r26++;
-  temp_r24++;
-  inner_test:
-  if (var_r26 < strlen((char *)temp_r27)) goto inner_body;
-  var_f28_2 += temp_f30;
-  var_r30++;
-  outer_test:
-  if (var_r30 < temp_r31) goto outer_body;
   uiContextRelease(temp_r28);
 }
 
@@ -6676,8 +6657,8 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
     }
 
     i = *self->selPtr;
-    f32 sw = (f32)(*(volatile s32 *)&screenWidthPx);
-    f32 sh = (f32)(*(volatile s32 *)&screenHeightPx);
+    (f32)(*(volatile s32 *)&screenWidthPx);
+    (f32)(*(volatile s32 *)&screenHeightPx);
     f32 left = selX - self->widths[i] / 2.0f - self->padX / 2.0f + 4.0f;
     f32 boxH = self->scale * (f32)fontGlyphHeight((void *)self->font) + 2.0f;
     f32 boxW = self->padX + self->widths[i];
@@ -8926,10 +8907,12 @@ extern "C" void fn_802272D4(void *arg0) {
             }
         }
         f32 *m = *(f32 **)(p + 0x260);
-        m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f; m[4] = 1.0f; m[5] = 0.0f; m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f; m[9] = 0.0f; m[10] = 0.0f; m[11] = 0.0f;
+        f32 zero = 0.0f;
+        f32 one = 1.0f;
+        m[0] = one; m[1] = zero; m[2] = zero; m[3] = zero; m[4] = one; m[5] = zero; m[6] = zero; m[7] = zero; m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero;
+        v.x = (f32)-screenWidthPx / 2.0f;
+        v.y = (f32)-screenHeightPx / 2.0f;
         v.z = 0.0f;
-        v.x = (f32)-screenWidthPx * 0.5f;
-        v.y = (f32)-screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
         LocalRot::mul(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&r);
         m[9] += r.x; m[10] += r.y; m[11] += r.z;
@@ -8942,9 +8925,9 @@ extern "C" void fn_802272D4(void *arg0) {
         void *h = *(void **)(p + 0x260);
         ((void (*)(void *, f32 *))buildEulerRotationMatrix)(sp2C, &v.x);
         mat33Mul(h, sp2C, h);
+        v.x = (f32)screenWidthPx / 2.0f;
+        v.y = (f32)screenHeightPx / 2.0f;
         v.z = 0.0f;
-        v.x = (f32)screenWidthPx * 0.5f;
-        v.y = (f32)screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
         LocalRot::mul(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&t);
         m[9] += t.x; m[10] += t.y; m[11] += t.z;
@@ -10716,16 +10699,13 @@ extern "C" void fn_8022A210(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
   register s32 width = arg3;
   register void *obj = arg0;
   register s32 height = arg4;
-  f32 scratch[24];
+  f32 scratch[26];
   register f32 temp_f31;
   register f32 var_f30;
   register f32 var_f2;
   register f32 temp_f0;
-  register f32 temp_f0_2;
-  register f32 temp_f11;
-  register f32 temp_f12;
-  register f32 axisValue;
   register f32 axisZero;
+  register f32 axisValue;
   register f32 deltaY;
   register f32 deltaX;
   register f32 deltaZ;
@@ -10756,7 +10736,7 @@ extern "C" void fn_8022A210(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
   second = source[6];
   first = source[7];
   *((u32 *) (((u8 *) arg0) + 0x20)) = second;
-  *((u32 *) (((u8 *) obj) + 0x24)) = first & 0xFF;
+  *((u32 *) (((u8 *) obj) + 0x24)) = first;
   first = source[8];
   *((u32 *) (((u8 *) obj) + 0x28)) = first;
   second = source[9];
@@ -10768,7 +10748,7 @@ extern "C" void fn_8022A210(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
   scratch[4] = axisZero;
   scratch[5] = axisValue;
   scratch[6] = axisZero;
-  ((void (*)(void *, f32 *, s32, f32)) buildEulerRotationMatrix)(&scratch[16], &scratch[4], ((s32) second), scratch[5]);
+  ((void (*)(void *, f32 *)) buildEulerRotationMatrix)(&scratch[16], &scratch[4]);
   dst = ((u8 *) obj) + 8;
   mat33Mul((void *) dst, &scratch[16], (void *) dst);
   MRModel_GetBoundingBoxArray(*((s32 *) (((u8 *) obj) + 4)), &scratch[10]);
@@ -10786,47 +10766,26 @@ extern "C" void fn_8022A210(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
   var_f2 = (var_f2 > temp_f0) ? (var_f2) : (temp_f0);
   var_f30 = (var_f30 > var_f2) ? (var_f30) : (var_f2);
   *((f32 *) (((u8 *) obj) + 0x34)) += var_f30;
-  temp_f11 = scratch[12] + ((scratch[13] - scratch[12]) * floatHalf);
-  temp_f0_2 = scratch[14] + ((scratch[15] - scratch[14]) * floatHalf);
-  temp_f12 = scratch[10] + ((scratch[11] - scratch[10]) * floatHalf);
-  scratch[7] = temp_f12;
-  scratch[8] = temp_f11;
-  scratch[9] = temp_f0_2;
+  scratch[9] = scratch[14] + ((scratch[15] - scratch[14]) * floatHalf);
+  scratch[8] = scratch[12] + ((scratch[13] - scratch[12]) * floatHalf);
+  scratch[7] = scratch[10] + ((scratch[11] - scratch[10]) * floatHalf);
   f32 *out = &scratch[7];
-  volatile f32 *in = &scratch[7];
-  f32 x;
-  f32 y;
-  f32 z;
+  f32 *in = &scratch[7];
+  f32 *mat = (f32 *) (((u8 *) obj) + 8);
   if (out == in)
   {
-    volatile f32 *mat = (volatile f32 *) obj;
-    f32 m3 = mat[5];
-    f32 m0 = mat[2];
-    f32 m7 = mat[9];
-    f32 m4 = mat[6];
-    f32 m1 = mat[3];
-    f32 m5 = mat[7];
-    f32 m6 = mat[8];
-    f32 m2 = mat[4];
-    f32 p0 = temp_f12 * m0;
-    f32 m8 = mat[10];
-    f32 p1 = temp_f11 * m3;
-    f32 p3;
-    f32 p4 = temp_f11 * m4;
-    f32 p2;
-    f32 p5 = temp_f0_2 * m6;
-    out[0] = (p0 + p1) + p5;
-    f32 p6;
-    f32 p7;
-    f32 p8;
-    out[1] = (temp_f0_2 * m7) + ((m1 * temp_f12) + p4);
-    out[2] = ((temp_f12 * m2) + (temp_f11 * m5)) + (temp_f0_2 * m8);
+    f32 x = ((in[0] * mat[0]) + (in[1] * mat[3])) + (in[2] * mat[6]);
+    f32 y = ((in[0] * mat[1]) + (in[1] * mat[4])) + (in[2] * mat[7]);
+    f32 z = ((in[0] * mat[2]) + (in[1] * mat[5])) + (in[2] * mat[8]);
+    out[0] = x;
+    out[1] = y;
+    out[2] = z;
   }
   else
   {
-    out[0] = ((temp_f12 * (*((f32 *) (((u8 *) obj) + 8)))) + (temp_f11 * (*((f32 *) (((u8 *) obj) + 0x14))))) + (temp_f0_2 * (*((f32 *) (((u8 *) obj) + 0x20))));
-    out[1] = ((x * (*((f32 *) (((u8 *) obj) + 0xC)))) + (y * (*((f32 *) (((u8 *) obj) + 0x18))))) + (z * (*((f32 *) (((u8 *) obj) + 0x24))));
-    out[2] = ((x * (*((f32 *) (((u8 *) obj) + 0x10)))) + (y * (*((f32 *) (((u8 *) obj) + 0x1C))))) + (z * (*((f32 *) (((u8 *) obj) + 0x28))));
+    out[0] = ((in[0] * mat[0]) + (in[1] * mat[3])) + (in[2] * mat[6]);
+    out[1] = ((in[0] * mat[1]) + (in[1] * mat[4])) + (in[2] * mat[7]);
+    out[2] = ((in[0] * mat[2]) + (in[1] * mat[5])) + (in[2] * mat[8]);
   }
   *((f32 *) (((u8 *) obj) + 0x2C)) -= scratch[7];
   *((f32 *) (((u8 *) obj) + 0x30)) -= scratch[8];
