@@ -6833,7 +6833,7 @@ void bta_hh_sdp_cback(s32 result, u16 attr_mask, void *sdp_rec) {
 }
 
 extern char btaHhStartSdpSkipKnownDevicesStr[];
-extern char lbl_80315260[];
+extern char btaHhStartSdpGetRecordFailStr[];
 extern s32 HID_HostGetSDPRecord(void *, void *, u32, void *);
 void bta_hh_start_sdp(void *arg0, void *arg1) {
     /* Start SDP for an incoming HID connection, or skip SDP and add a known device. */
@@ -6873,7 +6873,7 @@ void bta_hh_start_sdp(void *arg0, void *arg1) {
                                           bta_hh_sdp_cback);
         if (status != 0) {
             if (sBtaTraceLevel >= 5)
-                bteLogMsg1(0x504, lbl_80315260, status);
+                bteLogMsg1(0x504, btaHhStartSdpGetRecordFailStr, status);
             status = 7;
             bta_hh_free_buf(btaHhCb + 0x228);
         }
