@@ -1524,6 +1524,7 @@ void addTextToHudList2(char *name, s32 id) {
     }
 }
 #pragma push
+#pragma processor gekko
 #pragma optimization_level 3
 #pragma use_lmw_stmw off
 #pragma scheduling on
