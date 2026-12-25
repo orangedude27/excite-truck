@@ -98,9 +98,41 @@ extern float randFloatInRange(int, float, float, float);
 
 extern unsigned char gAutomationEnabled;
 extern unsigned char gFinishWarningShown;
+struct OrbitTuningParams {
+    float minLon;
+    float maxLon;
+    float unk08;
+    float unk0C;
+    float setFreq;
+    float setSpeed;
+    float minCloseLon;
+    float maxCloseLon;
+    float minCloseSf;
+    float maxCloseSf;
+    float switchlineLon;
+    float crazylineLon;
+    float suicideLon;
+    float parkLon;
+    float infiniteTurboLon;
+    float crazylineWid;
+    float treeDestroyLon;
+    float lowGravityLon;
+    float freezeOrbitLon;
+    unsigned char holdCycleWhenDeviant;
+    unsigned char trackPlayerSpeed;
+    unsigned char turboTapEnabled;
+    unsigned char pad4F;
+    float turboEnabledThrottle;
+    float orbitSpeedAdjust;
+    float orbitPlayerDistAdjust;
+    float turtleEnableTime;
+    float turtlePlayerSpeedMph;
+    float speedboostPlon;
+    float rjPlon;
+};
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern unsigned char gTuningParams;
+__declspec(section ".data") extern struct OrbitTuningParams gTuningParams;
 extern unsigned char roleEntryTable;
 #pragma pop
 extern float lbl_8056189C;
@@ -114,7 +146,6 @@ extern int getDeitySlot();
 extern float getPathProgress(int);
 extern float lbl_8056189C;
 extern double lbl_80561890;
-extern unsigned char gTuningParams;
 __declspec(section ".data") extern unsigned char roleEntryTable;
 extern float sPlayerProgressTimer;
 #pragma push
