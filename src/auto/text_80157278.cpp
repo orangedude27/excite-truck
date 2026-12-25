@@ -1330,10 +1330,10 @@ extern void lbl_8032F350(void);
 }
 #pragma always_inline on
 static inline int BonusListenerList_Find(void *obj) {
-    int i;
     UnkFD34 *l = (UnkFD34 *)bonusListenerList;
     void **p = (void **)((UnkFD34 *)bonusListenerList)[0].items;
-    for (i = 0; i < l->count; i++) {
+    int i = 0;
+    for (; i < l->count; i++) {
         if (*p == obj) return i;
         p++;
     }
