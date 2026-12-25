@@ -5624,7 +5624,7 @@ void bta_sys_init(void) {
 /* Dispatches a BTA system event to the registered handler for its subsystem id, or frees it if unhandled/disabled. */
 void bta_sys_event(BT_HDR *msg) {
     extern char btaGotEventLogStr[];
-    extern char lbl_80315024[];
+    extern char btaGotUnregisteredEventLogStr[];
     extern u8 sBtaSys[];
     extern void bteLogMsg1(u32, void *, u16);
     extern void postBtaDmDisableEvent(void);
@@ -5645,7 +5645,7 @@ void bta_sys_event(BT_HDR *msg) {
         void *handlerReg = *(void **)(sBtaSys + subsystemId * 4);
         shouldFree = ((u8 (*)(BT_HDR *))*(void **)handlerReg)(msg);
     } else if (sBtaTraceLevel >= 2) {
-        bteLogMsg1(0x501, lbl_80315024, subsystemId);
+        bteLogMsg1(0x501, btaGotUnregisteredEventLogStr, subsystemId);
     }
     if (shouldFree)
         GKI_freebuf(msg);
