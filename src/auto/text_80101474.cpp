@@ -1678,33 +1678,6 @@ void nw4hbm::ut::CharWriter::PrintGlyph(float x, float y, float z, const Glyph &
     *fifo = x1; *fifo = y1; *fifo = z; *fifoi = *(int *)(self + 0x14); *fifos = u1; *fifos = v1;
     *fifo = x; *fifo = y1; *fifo = z; *fifoi = *(int *)(self + 0x10); *fifos = u0; *fifos = v1;
 }
-extern "C" void GXSetFog(int, void *, unsigned char, unsigned char, float, float, float, float);
-extern "C" void GXSetTevSwapModeTable(int, int, int, int, int);
-extern "C" void GXSetZTexture(int, int, int);
-extern "C" void GXSetNumChans(int);
-extern "C" void GXSetChanCtrl(int, int, int, int, int, int, int);
-extern "C" void GXSetNumTexGens(int);
-extern "C" void GXSetTexCoordGen2(int, int, int, int, int, int);
-extern "C" void GXSetNumIndStages(int);
-extern "C" void GXSetBlendMode(int, int, int, int);
-extern "C" void GXSetNumTevStages(int);
-extern "C" void GXSetTevDirect(int);
-extern "C" void GXSetTevSwapMode(int, int, int);
-extern "C" void GXSetTevOrder(int, int, int, int);
-extern "C" void GXSetTevColor(int, void *, int, int, int);
-extern "C" void GXSetTevColorIn(int, int, int, int, int);
-extern "C" void GXSetTevAlphaIn(int, int, int, int, int);
-extern "C" void GXSetTevColorOp(int, int, int, int, int, int);
-extern "C" void GXSetTevAlphaOp(int, int, int, int, int, int);
-extern "C" void GXSetVtxAttrFmt(int, int, int, int, int);
-extern "C" void GXClearVtxDesc(void);
-extern "C" void GXSetVtxDesc(int, int);
-extern "C" void __register_global_object(void *, void *, void *);
-extern "C" void deleteCppObjectElement(void);
-extern "C" unsigned char lbl_8055DE90;
-extern "C" unsigned char lbl_8055DE94, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
-extern "C" float lbl_80561150;
-extern "C" unsigned char lbl_8041D4D0[];
 #pragma opt_propagation reset
 extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned int arg0, unsigned int arg1) {
     unsigned char sp10[4], spc[4], sp8[4];
