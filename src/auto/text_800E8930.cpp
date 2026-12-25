@@ -705,7 +705,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800E2CB8(void *self, 
      * free the object when requested (shouldDelete > 0). */
     if (self != 0) {
         __dt__Q46nw4hbm2ut6detail12LinkListImplFv(self, 0);
-        if (shouldDelete > 0) fn_80128668(self);
+        if (shouldDelete > 0) freeCppObject(self);
     }
     return self;
 }
