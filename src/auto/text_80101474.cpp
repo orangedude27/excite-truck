@@ -1339,7 +1339,6 @@ extern "C" float GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(void *arg0) {
     return *(float *)((char *)arg0 + 0x28);
 }
 
-extern const char lbl_80328178[0x400];
 #pragma opt_peephole off
 extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
     struct FontVTable {
