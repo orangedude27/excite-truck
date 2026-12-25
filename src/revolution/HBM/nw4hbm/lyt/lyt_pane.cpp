@@ -203,7 +203,7 @@ void Pane::CalculateMtx(const DrawInfo& drawInfo) {
 
     // Panes that are hidden, and that the caller does not want calculated
     // anyway, keep their previous matrices.
-    if (!detail::TestBit(mFlag, 0) && !drawInfo.IsInvisiblePaneCalculateMtx()) {
+    if (!detail::TestBit(mFlag, BIT_VISIBLE) && !drawInfo.IsInvisiblePaneCalculateMtx()) {
         return;
     }
 
