@@ -1369,6 +1369,7 @@ extern char lbl_80346A70[];
 extern f32 lbl_80563E18;
 extern void Abend_Log(const char *, ...);
 #pragma push
+#pragma opt_propagation off
 #pragma dont_inline on
 void fn_8026DDD8(s32 arg0) {
     f32 *g;
