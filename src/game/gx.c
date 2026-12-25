@@ -3644,7 +3644,7 @@ extern void GXLoadTexMtxImm(void *, unsigned int, unsigned char);
 }
 
 #pragma push
-#pragma scheduling 604
+#pragma scheduling on
 void reinitGXVertexState(void) {
     unsigned int id;
 
