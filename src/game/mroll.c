@@ -1929,211 +1929,211 @@ extern "C" void Abend_Panic(char *, ...);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-extern "C" void MRoll_updateControllerScreen(void *arg0) {
-    register unsigned refreshIndex;
-    s32 mode;
-    s32 i, selected, selectedValue, current, previous;
-    s32 modeA, modeB;
-    s32 tick, quotient;
-    u8 *loopBase, *base, *slot, *widget, *entry, *child, *list;
-    unsigned outer;
-    int c;
-    u8 *src;
-    s32 n;
-    u8 *dst;
+extern "C" void MRoll_updateControllerScreen(void *screen) {
+    register unsigned panelIndex;
+    s32 bothSelected;
+    s32 i, selectedCount, selectedValue, newState, oldState;
+    s32 port0State, port1State;
+    s32 pollTick, quotient;
+    u8 *panel, *firstPanel, *firstPanelSlot, *rowList, *entry, *child, *list;
+    unsigned panelNumber;
+    int ch;
+    u8 *srcName;
+    s32 room;
+    u8 *dstName;
 
-    tick = sControllerScreenTick + 1;
-    sControllerScreenTick = tick;
-    if (tick - (tick / 10) * 10 == 0) {
-        base = (u8 *)arg0;
-        slot = base + 0x18;
-        outer = 0;
+    pollTick = sControllerScreenTick + 1;
+    sControllerScreenTick = pollTick;
+    if (pollTick - (pollTick / 10) * 10 == 0) {
+        firstPanel = (u8 *)screen;
+        firstPanelSlot = firstPanel + 0x18;
+        panelNumber = 0;
         do {
-            if (*(s32 *)(base + 0x34) > 1 &&
-                RjoyIsPadConnected(**(s32 **)(*(u8 **)(base + 0x18) + 0x34)) == 0) {
-                widget = *(u8 **)slot;
-                **(s32 **)(widget + 0x34) = -1;
-                *(s32 *)(*(u8 **)(widget + 0x28) + 0xD8) =
-                    **(s32 **)(widget + 0x34);
+            if (*(s32 *)(firstPanel + 0x34) > 1 &&
+                RjoyIsPadConnected(**(s32 **)(*(u8 **)(firstPanel + 0x18) + 0x34)) == 0) {
+                rowList = *(u8 **)firstPanelSlot;
+                **(s32 **)(rowList + 0x34) = -1;
+                *(s32 *)(*(u8 **)(rowList + 0x28) + 0xD8) =
+                    **(s32 **)(rowList + 0x34);
 
 #pragma optimize_for_size on
-                selected = **(s32 **)(widget + 0x34);
-                if (0 > selected) {
-                    src = (u8 *)&lbl_8055BD60;
-                    dst = widget + 0x39;
-                    n = 0x20;
+                selectedCount = **(s32 **)(rowList + 0x34);
+                if (0 > selectedCount) {
+                    srcName = (u8 *)&lbl_8055BD60;
+                    dstName = rowList + 0x39;
+                    room = 0x20;
                     goto copy_check0;
 copy_check_loop0:
-                    --n;
-                    if (n > 0) goto copy_check0;
-                    dst[-1] = 0;
+                    --room;
+                    if (room > 0) goto copy_check0;
+                    dstName[-1] = 0;
                     goto copy_done0;
 copy_check0:
-                    c = (signed char)*src++;
-                    *dst++ = (u8)c;
-                    if (c == 0) goto copy_done0;
+                    ch = (signed char)*srcName++;
+                    *dstName++ = (u8)ch;
+                    if (ch == 0) goto copy_done0;
                     goto copy_check_loop0;
 copy_done0:;
                 } else {
-                    s32 n1;
-                    u8 *dst1;
-                    src = getControllerSocketName(selected);
-                    dst1 = widget + 0x39;
-                    n1 = 0x20;
+                    s32 room1;
+                    u8 *dstName1;
+                    srcName = getControllerSocketName(selectedCount);
+                    dstName1 = rowList + 0x39;
+                    room1 = 0x20;
                     goto copy_check1;
 copy_check_loop1:
-                    --n1;
-                    if (n1 > 0) goto copy_check1;
-                    dst1[-1] = 0;
+                    --room1;
+                    if (room1 > 0) goto copy_check1;
+                    dstName1[-1] = 0;
                     goto copy_done1;
 copy_check1:
-                    c = (signed char)*src++;
-                    *dst1++ = (u8)c;
-                    if (c != 0) goto copy_check_loop1;
+                    ch = (signed char)*srcName++;
+                    *dstName1++ = (u8)ch;
+                    if (ch != 0) goto copy_check_loop1;
 copy_done1:;
                 }
 
 #pragma optimize_for_size off
                 {
-                    s32 i0;
-                    s32 sv0;
-                    u8 *entry0 = widget;
-                    i0 = 0;
+                    s32 rowIndex;
+                    s32 selection;
+                    u8 *rowCursor = rowList;
+                    rowIndex = 0;
                     goto init_child_check;
 init_child_body:
-                    sv0 = **(s32 **)(widget + 0x34);
-                    n = (*(u8 *)(widget + 0x38) != 0 &&
-                         i0 == *(s32 *)(widget + 0x30));
-                    child = *(u8 **)(entry0 + 0x18);
-                    *(u8 *)child = (u8)n;
-                    *(s32 *)(child + 4) = sv0;
-                    entry0 += 4;
-                    i0 += 1;
+                    selection = **(s32 **)(rowList + 0x34);
+                    room = (*(u8 *)(rowList + 0x38) != 0 &&
+                         rowIndex == *(s32 *)(rowList + 0x30));
+                    child = *(u8 **)(rowCursor + 0x18);
+                    *(u8 *)child = (u8)room;
+                    *(s32 *)(child + 4) = selection;
+                    rowCursor += 4;
+                    rowIndex += 1;
 init_child_check:
-                    if (i0 < *(volatile s32 *)(widget + 0x2C)) goto init_child_body;
+                    if (rowIndex < *(volatile s32 *)(rowList + 0x2C)) goto init_child_body;
                 }
-                *(s32 *)(slot + (int)0x1C) = 1;
+                *(s32 *)(firstPanelSlot + (int)0x1C) = 1;
             }
-            outer += 1;
-            base += 0x20;
-            slot += 0x20;
-        } while (outer < 2U);
+            panelNumber += 1;
+            firstPanel += 0x20;
+            firstPanelSlot += 0x20;
+        } while (panelNumber < 2U);
     }
 
 #pragma optimize_for_size on
-    modeA = *(s32 *)((u8 *)arg0 + 0x34);
-    selected = 0;
-    mode = 0;
-    if (modeA <= 1) goto mode_a_ok;
-    if (modeA == 4) goto mode_a_ok;
-    mode = 0;
+    port0State = *(s32 *)((u8 *)screen + 0x34);
+    selectedCount = 0;
+    bothSelected = 0;
+    if (port0State <= 1) goto mode_a_ok;
+    if (port0State == 4) goto mode_a_ok;
+    bothSelected = 0;
     goto mode_done;
 mode_a_ok:
-    if (modeA == 4) selected = 1;
-    modeB = *(s32 *)((u8 *)arg0 + 0x54);
-    if (modeB <= 1) goto mode_b_ok;
-    if (modeB == 4) goto mode_b_ok;
-    mode = 0;
+    if (port0State == 4) selectedCount = 1;
+    port1State = *(s32 *)((u8 *)screen + 0x54);
+    if (port1State <= 1) goto mode_b_ok;
+    if (port1State == 4) goto mode_b_ok;
+    bothSelected = 0;
     goto mode_done;
 mode_b_ok:
-    if (modeB == 4) selected++;
-    mode = selected >= 2;
+    if (port1State == 4) selectedCount++;
+    bothSelected = selectedCount >= 2;
 mode_done:
 #pragma optimize_for_size off
-    if (*(u8 *)((u8 *)arg0 + 0x58) != (unsigned)mode) {
-        *(s32 *)((u8 *)arg0 + 0x30) = 0;
-        *(s32 *)((u8 *)arg0 + 0x50) = 0;
+    if (*(u8 *)((u8 *)screen + 0x58) != (unsigned)bothSelected) {
+        *(s32 *)((u8 *)screen + 0x30) = 0;
+        *(s32 *)((u8 *)screen + 0x50) = 0;
     }
 
-    loopBase = (u8 *)arg0 + 0x18;
-    for (refreshIndex = 0; refreshIndex < 2U; refreshIndex++, loopBase += 0x20) {
-        current = *(s32 *)(loopBase + 0x1C);
-        previous = *(s32 *)(loopBase + 0x18);
-        if (current != previous) {
-            switch (current) {
+    panel = (u8 *)screen + 0x18;
+    for (panelIndex = 0; panelIndex < 2U; panelIndex++, panel += 0x20) {
+        newState = *(s32 *)(panel + 0x1C);
+        oldState = *(s32 *)(panel + 0x18);
+        if (newState != oldState) {
+            switch (newState) {
             case 0:
                 break;
             case 1:
-                showActiveWindowGroup(*(s32 *)(loopBase + 4));
-                hideActiveWindowGroup(*(s32 *)(loopBase + 8));
-                hideActiveWindowGroup(*(s32 *)(loopBase + 0x0C));
+                showActiveWindowGroup(*(s32 *)(panel + 4));
+                hideActiveWindowGroup(*(s32 *)(panel + 8));
+                hideActiveWindowGroup(*(s32 *)(panel + 0x0C));
                 break;
             case 2:
             case 3:
-                hideActiveWindowGroup(*(s32 *)(loopBase + 4));
-                showActiveWindowGroup(*(s32 *)(loopBase + 8));
-                hideActiveWindowGroup(*(s32 *)(loopBase + 0x0C));
-                showActiveWindowGroup(*(s32 *)(loopBase + 0x14));
-                if (refreshIndex != 0 && *(s32 *)(loopBase + (s32)0x1C) == 2) {
-                    hideActiveWindowGroup(*(s32 *)(loopBase + 0x10));
+                hideActiveWindowGroup(*(s32 *)(panel + 4));
+                showActiveWindowGroup(*(s32 *)(panel + 8));
+                hideActiveWindowGroup(*(s32 *)(panel + 0x0C));
+                showActiveWindowGroup(*(s32 *)(panel + 0x14));
+                if (panelIndex != 0 && *(s32 *)(panel + (s32)0x1C) == 2) {
+                    hideActiveWindowGroup(*(s32 *)(panel + 0x10));
                 } else {
-                    showActiveWindowGroup(*(s32 *)(loopBase + 0x10));
+                    showActiveWindowGroup(*(s32 *)(panel + 0x10));
                 }
                 {
-                    u8 *list1 = *(u8 **)loopBase;
-                    s32 i1;
-                    s32 sv1;
-                    u8 *entry1;
-                    *(u8 *)(list1 + 0x38) = 1;
-                    entry1 = list1;
-                    i1 = 0;
+                    u8 *rowList1 = *(u8 **)panel;
+                    s32 rowIndex1;
+                    s32 selection1;
+                    u8 *rowCursor1;
+                    *(u8 *)(rowList1 + 0x38) = 1;
+                    rowCursor1 = rowList1;
+                    rowIndex1 = 0;
                     goto on_child_check;
 on_child_body:
-                    sv1 = **(s32 **)(list1 + 0x34);
-                    n = (*(u8 *)(list1 + 0x38) != 0 &&
-                         i1 == *(s32 *)(list1 + 0x30));
-                    child = *(u8 **)(entry1 + 0x18);
-                    *(u8 *)child = (u8)n;
-                    *(s32 *)(child + 4) = sv1;
-                    entry1 += 4;
-                    i1++;
+                    selection1 = **(s32 **)(rowList1 + 0x34);
+                    room = (*(u8 *)(rowList1 + 0x38) != 0 &&
+                         rowIndex1 == *(s32 *)(rowList1 + 0x30));
+                    child = *(u8 **)(rowCursor1 + 0x18);
+                    *(u8 *)child = (u8)room;
+                    *(s32 *)(child + 4) = selection1;
+                    rowCursor1 += 4;
+                    rowIndex1++;
 on_child_check:
-                    if (i1 < *(volatile s32 *)(list1 + 0x2C)) goto on_child_body;
+                    if (rowIndex1 < *(volatile s32 *)(rowList1 + 0x2C)) goto on_child_body;
                 }
                 break;
             case 4:
-                hideActiveWindowGroup(*(s32 *)(loopBase + 4));
-                showActiveWindowGroup(*(s32 *)(loopBase + 8));
-                showActiveWindowGroup(*(s32 *)(loopBase + 0x0C));
-                hideActiveWindowGroup(*(s32 *)(loopBase + 0x14));
-                showActiveWindowGroup(*(s32 *)(loopBase + 0x10));
+                hideActiveWindowGroup(*(s32 *)(panel + 4));
+                showActiveWindowGroup(*(s32 *)(panel + 8));
+                showActiveWindowGroup(*(s32 *)(panel + 0x0C));
+                hideActiveWindowGroup(*(s32 *)(panel + 0x14));
+                showActiveWindowGroup(*(s32 *)(panel + 0x10));
                 {
-                    u8 *list2 = *(u8 **)loopBase;
-                    s32 i2;
-                    s32 sv2;
-                    u8 *entry2;
-                    *(u8 *)(list2 + 0x38) = 0;
-                    entry2 = list2;
-                    i2 = 0;
+                    u8 *rowList2 = *(u8 **)panel;
+                    s32 rowIndex2;
+                    s32 selection2;
+                    u8 *rowCursor2;
+                    *(u8 *)(rowList2 + 0x38) = 0;
+                    rowCursor2 = rowList2;
+                    rowIndex2 = 0;
                     goto off_child_check;
 off_child_body:
-                    sv2 = **(s32 **)(list2 + 0x34);
-                    n = (*(u8 *)(list2 + 0x38) != 0 &&
-                         i2 == *(s32 *)(list2 + 0x30));
-                    child = *(u8 **)(entry2 + 0x18);
-                    *(u8 *)child = (u8)n;
-                    *(s32 *)(child + 4) = sv2;
-                    entry2 += 4;
-                    i2++;
+                    selection2 = **(s32 **)(rowList2 + 0x34);
+                    room = (*(u8 *)(rowList2 + 0x38) != 0 &&
+                         rowIndex2 == *(s32 *)(rowList2 + 0x30));
+                    child = *(u8 **)(rowCursor2 + 0x18);
+                    *(u8 *)child = (u8)room;
+                    *(s32 *)(child + 4) = selection2;
+                    rowCursor2 += 4;
+                    rowIndex2++;
 off_child_check:
-                    if (i2 < *(volatile s32 *)(list2 + 0x2C)) goto off_child_body;
+                    if (rowIndex2 < *(volatile s32 *)(rowList2 + 0x2C)) goto off_child_body;
                 }
                 break;
             default:
-                Abend_Panic(lbl_80342840, current, refreshIndex);
+                Abend_Panic(lbl_80342840, newState, panelIndex);
                 break;
             }
-            *(s32 *)(loopBase + 0x18) = *(s32 *)(loopBase + 0x1C);
+            *(s32 *)(panel + 0x18) = *(s32 *)(panel + 0x1C);
         }
     }
 
-    (mode != 0 ? showActiveWindowGroup : hideActiveWindowGroup)(0x1E);
-    if (mode != 0) {
+    (bothSelected != 0 ? showActiveWindowGroup : hideActiveWindowGroup)(0x1E);
+    if (bothSelected != 0) {
         for (i = 7; i <= 0xA; i++) {
             hideActiveWindowGroup(i);
         }
     }
-    *(u8 *)((u8 *)arg0 + 0x58) = (u8)mode;
+    *(u8 *)((u8 *)screen + 0x58) = (u8)bothSelected;
     if (MRollBothControllersReady() == 0) {
         sSelectionResultReady = 1;
         sSelectionResult = 0;
