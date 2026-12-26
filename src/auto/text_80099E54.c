@@ -11466,7 +11466,7 @@ static void btm_esco_conn_rsp(UINT16 sco_inx, UINT8 hci_status, BD_ADDR bda, tBT
 }
 
 extern char btmLinkScoBwStr[];
-extern char lbl_8031664C[];
+extern char btmScoChkPendUnparkStr[];
 extern void btm_chg_all_acl_pkt_types(BOOLEAN);
 /* Called for every HCI mode change event (the parked link's return to active is
  * mode == HCI_MODE_ACTIVE): each (e)SCO record that was left waiting for that
@@ -11494,7 +11494,7 @@ void btm_sco_chk_pend_unpark(UINT8 hci_status, UINT16 hci_handle, UINT8 mode) {
         if (hci_handle != acl_handle)
             goto next;
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_API)
-            bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_API, lbl_8031664C, acl_handle, btm_cb_desired_sco_mode);
+            bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_API, btmScoChkPendUnparkStr, acl_handle, btm_cb_desired_sco_mode);
         btm_chg_all_acl_pkt_types(TRUE);
         if (btm_cb_esco_supported == 0) {
             /* 1.1 controller: the record's eSCO packet types become SCO ones */

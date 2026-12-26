@@ -2771,7 +2771,7 @@ static void btm_esco_conn_rsp(UINT16 sco_inx, UINT8 hci_status, BD_ADDR bda, tBT
 }
 
 extern char btmLinkScoBwStr[];
-extern char lbl_8031664C[];
+extern char btmScoChkPendUnparkStr[];
 extern void btm_chg_all_acl_pkt_types(BOOLEAN);
 
 void btm_remove_sco_links(BD_ADDR bd_addr);
