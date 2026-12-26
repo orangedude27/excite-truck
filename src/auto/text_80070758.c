@@ -12070,7 +12070,7 @@ void bta_dm_auth_reply(tBTA_DM_AUTH_REPLY *p_data) {
 }
 
 extern void bta_dm_inq_results_cb(u8 *);
-extern void fn_80072A98(void *);
+extern void btaDmInquiryCmpltCback(void *);
 /* Start a BTA device-manager inquiry: clear the inquiry DB, save search callbacks/state, and begin BTM inquiry. */
 void bta_dm_search_start(void *p_msg) {
     BTM_ClearInqDb(0);
@@ -12078,7 +12078,7 @@ void bta_dm_search_start(void *p_msg) {
     *(u32 *)(sBtaDmSearch + 8) = *(u32 *)((u8 *)p_msg + 0x14);
     BTM_StartInquiry((tBTM_INQ_PARMS *)((u8 *)p_msg + 8),
                      (tBTM_INQ_RESULTS_CB *)bta_dm_inq_results_cb,
-                     (tBTM_CMPL_CB *)fn_80072A98);
+                     (tBTM_CMPL_CB *)btaDmInquiryCmpltCback);
 }
 
 /* Cancel an active device search: stop inquiry (and notify cancel) or, if not inquiring, cancel remote name lookup when discovery is idle. */
@@ -12720,7 +12720,7 @@ void bta_dm_inq_results_cb(u8 *p_inq) {
 }
 
 /* BTM inquiry-complete callback: allocates and posts a BTA_DM_INQUIRY_CMPL_EVT to the DM search task. */
-void fn_80072A98(void *arg0) {
+void btaDmInquiryCmpltCback(void *arg0) {
     /* arg0: tBTM_INQ_RESULTS* from BTM; num_resp is the byte at +1. */
     void *p_msg = GKI_getbuf(0x110);
     if (p_msg != 0) {

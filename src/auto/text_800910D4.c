@@ -2506,7 +2506,7 @@ typedef struct {
 
 
 extern void bta_dm_inq_results_cb(u8 *);
-extern void fn_80072A98(void *);
+extern void btaDmInquiryCmpltCback(void *);
 void bta_dm_search_start(void *p_msg);
 
 /* BTA device-manager search: SDK names for this (older) BTE revision's DM

@@ -2820,7 +2820,7 @@ typedef struct {
 #define BTM_ReadTrustedMask                     btmSecReadTrustedMask  /* -> device record + 0x10 */
 
 extern void bta_dm_inq_results_cb(u8 *);
-extern void fn_80072A98(void *);
+extern void btaDmInquiryCmpltCback(void *);
 
 /* BTA device-manager search: SDK names for this (older) BTE revision's DM
  * search control block and the BTA system helpers around it.  bta_dm_int.h and
@@ -2964,7 +2964,7 @@ extern void postSdpResultToDmTask(s16 arg0);
 extern void bta_dm_inq_results_cb(u8 *p_inq);
 
 
-extern void fn_80072A98(void *arg0);
+extern void btaDmInquiryCmpltCback(void *arg0);
 
 
 extern void btaDmRmtNameNotifyCback(u8 *bdAddr, u8 *devClass, u8 *bdName);
