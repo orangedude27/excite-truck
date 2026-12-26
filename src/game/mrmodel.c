@@ -2106,45 +2106,50 @@ extern float PSQUATMultiply(void *, void *);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline MRModel_LinkDisplayEntry
-void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, float fa, float fb, float fc) {
-    register void *instance2;
+/* Draw a model instance under a temporary group mask of 8 and a cull mode: queue the caller's
+ * bone vector {boneX, boneY, cullDistance}, transform the instance's stored world position by
+ * the caller's 3x4 matrix and view-cull it; if visible, reset/submit display entries around a
+ * pass that culls each masked group by its SPHL position's distance from the draw matrix and
+ * links display entries for the group's eligible elements. */
+void MRModel_SubmitInstanceWithBoneCull(int instanceId, const float *transform, int cullMode, float boneX, float boneY, float cullDistance) {
+    register void *instanceRaw;
     void *node;
     int j;
-    struct ElementList *inner_info;
-    int offset;
+    struct ElementList *elementList;
+    int groupOffset;
     int nodeSlotOffset;
-    int inner_offset;
-    void *r21;
-    int r20;
-    struct GroupList *groups;
+    int elementOffset;
+    void *boneHandle;
+    int transformRecord;
+    struct GroupList *groupList;
     int i;
     struct GroupEntry *entry;
     unsigned char entryStatus;
     struct {
         unsigned char status;
         unsigned char pad[3];
-        float scalar;
-        float vec2[3];
-        float vec1[3];
+        float depth;
+        float groupPos[3];
+        float instancePos[3];
     } local;
     struct ModelInstance *instance;
-    float *rot;
+    float *storedPos;
     float *out;
     const float *input;
-    float savedScalar;
-    int savedCull;
-    unsigned long savedMask;
+    float viewDepth;
+    int savedCullMode;
+    unsigned long savedGroupMask;
 
-    r21 = ((void *(*)(float, float, float))queueBoneVec3Thunk)(fa, fb, fc);
-    savedCull = setCachedCullMode(arg2);
-    savedMask = groupDrawMask;
+    boneHandle = ((void *(*)(float, float, float))queueBoneVec3Thunk)(boneX, boneY, cullDistance);
+    savedCullMode = setCachedCullMode(cullMode);
+    savedGroupMask = groupDrawMask;
     groupDrawMask = 8;
-    instance2 = MRModel_GetInstance(arg0);
-    rot = (float *)((char *)*(void **)((char *)instance2 + 4) + 0x20);
-    instance = (struct ModelInstance *)instance2;
-    out = local.vec1;
-    input = arg1;
-    if (out == rot) {
+    instanceRaw = MRModel_GetInstance(instanceId);
+    storedPos = (float *)((char *)*(void **)((char *)instanceRaw + 4) + 0x20);
+    instance = (struct ModelInstance *)instanceRaw;
+    out = local.instancePos;
+    input = transform;
+    if (out == storedPos) {
         float x, y, z;
         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
         m3 = input[3];
@@ -2156,9 +2161,9 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
         m6 = input[6];
         m7 = input[7];
         m8 = input[8];
-        x = rot[0];
-        y = rot[1];
-        z = rot[2];
+        x = storedPos[0];
+        y = storedPos[1];
+        z = storedPos[2];
         out[0] = z * m6 + (x * m0 + y * m3);
         out[1] = z * m7 + (x * m1 + y * m4);
         out[2] = z * m8 + (x * m2 + y * m5);
@@ -2174,11 +2179,11 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
         m12 = input[5];
         m02 = input[2];
         m22 = input[8];
-        out[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
-        y = rot[1];
-        out[1] = rot[2] * m21 + (rot[0] * m01 + y * m11);
-        y = rot[1];
-        out[2] = rot[2] * m22 + (rot[0] * m02 + y * m12);
+        out[0] = storedPos[2] * m20 + (storedPos[0] * m00 + storedPos[1] * m10);
+        y = storedPos[1];
+        out[1] = storedPos[2] * m21 + (storedPos[0] * m01 + y * m11);
+        y = storedPos[1];
+        out[2] = storedPos[2] * m22 + (storedPos[0] * m02 + y * m12);
     }
     {
         float tx = out[0] + input[9];
@@ -2188,18 +2193,18 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
         out[1] = ty;
         out[2] = tz;
     }
-    if (((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)instance2 + 4) + 0x1C), local.vec1, &local.status, &local.scalar) != 0) {
-        r20 = gxAllocTransformRecord((void *)arg1);
-        groups = instance->groups;
+    if (((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)instanceRaw + 4) + 0x1C), local.instancePos, &local.status, &local.depth) != 0) {
+        transformRecord = gxAllocTransformRecord((void *)transform);
+        groupList = instance->groups;
         if ((unsigned char)gModelBatchActive == 0) {
             mrModelResetDisplayEntries();
         }
         nodeSlotOffset = instance->nodeSlot << 2;
-        for (i = 0, offset = 0; i < groups->count; offset += 0x10, i++) {
+        for (i = 0, groupOffset = 0; i < groupList->count; groupOffset += 0x10, i++) {
             int bitIndex;
             int ok;
             char *posBase;
-            entry = (struct GroupEntry *)(groups->items + offset);
+            entry = (struct GroupEntry *)(groupList->items + groupOffset);
             bitIndex = entry->bitIndex;
             if (groupDrawMask & (1 << bitIndex)) {
                 entryStatus = local.status;
@@ -2207,8 +2212,8 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
                 if (posBase == 0) {
                     ok = 1;
                 } else {
-                    float *grot = (float *)(posBase + offset);
-                    if (local.vec2 == grot) {
+                    float *grot = (float *)(posBase + groupOffset);
+                    if (local.groupPos == grot) {
                         float x, y, z;
                         float m0, m3, m6, m1, m4, m7, m2, m5, m8;
                         m3 = input[3];
@@ -2223,9 +2228,9 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
                         x = grot[0];
                         y = grot[1];
                         z = grot[2];
-                        local.vec2[0] = z * m6 + (x * m0 + y * m3);
-                        local.vec2[1] = z * m7 + (x * m1 + y * m4);
-                        local.vec2[2] = z * m8 + (x * m2 + y * m5);
+                        local.groupPos[0] = z * m6 + (x * m0 + y * m3);
+                        local.groupPos[1] = z * m7 + (x * m1 + y * m4);
+                        local.groupPos[2] = z * m8 + (x * m2 + y * m5);
                     } else {
                         float m00, m10, m20, m01, m11, m21, m02, m12, m22;
                         float y;
@@ -2238,34 +2243,34 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
                         m12 = input[5];
                         m02 = input[2];
                         m22 = input[8];
-                        local.vec2[0] = grot[2] * m20 + (grot[0] * m00 + grot[1] * m10);
+                        local.groupPos[0] = grot[2] * m20 + (grot[0] * m00 + grot[1] * m10);
                         y = grot[1];
-                        local.vec2[1] = grot[2] * m21 + (grot[0] * m01 + y * m11);
+                        local.groupPos[1] = grot[2] * m21 + (grot[0] * m01 + y * m11);
                         y = grot[1];
-                        local.vec2[2] = grot[2] * m22 + (grot[0] * m02 + y * m12);
+                        local.groupPos[2] = grot[2] * m22 + (grot[0] * m02 + y * m12);
                     }
                     {
-                        float tx = local.vec2[0] + input[9];
-                        float ty = local.vec2[1] + input[10];
-                        float tz = local.vec2[2] + input[11];
-                        local.vec2[0] = tx;
-                        local.vec2[1] = ty;
-                        local.vec2[2] = tz;
+                        float tx = local.groupPos[0] + input[9];
+                        float ty = local.groupPos[1] + input[10];
+                        float tz = local.groupPos[2] + input[11];
+                        local.groupPos[0] = tx;
+                        local.groupPos[1] = ty;
+                        local.groupPos[2] = tz;
                     }
                     {
                         float *matPos = (float *)DrawList_getCurrentMatrix() + 9;
-                        float dist = PSQUATMultiply(local.vec2, matPos);
-                        float tol = *(const float *)(posBase + offset + 12);
-                        ok = (dist - tol) < fc;
+                        float dist = PSQUATMultiply(local.groupPos, matPos);
+                        float tol = *(const float *)(posBase + groupOffset + 12);
+                        ok = (dist - tol) < cullDistance;
                     }
                 }
                 if (!ok)
                     continue;
-                savedScalar = local.scalar;
-                inner_info = entry->elements;
-                for (j = 0, inner_offset = 0; j < inner_info->count; inner_offset += 4, j++) {
+                viewDepth = local.depth;
+                elementList = entry->elements;
+                for (j = 0, elementOffset = 0; j < elementList->count; elementOffset += 4, j++) {
                     int valid = 0;
-                    struct ModelElement *elem = (struct ModelElement *)*(void **)(inner_info->items + inner_offset);
+                    struct ModelElement *elem = (struct ModelElement *)*(void **)(elementList->items + elementOffset);
                     unsigned int type = elem->type;
                     if (type < 13) {
                         int skip;
@@ -2284,11 +2289,11 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
                         if (skip) valid = 0;
                     }
                     if (valid) {
-                        void *r4;
+                        void *lookupData;
                         node = *(void **)(nodeSlotOffset + (int)elem + 0x14);
-                        ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(entry, node, r20, (int)r21, entryStatus);
-                        r4 = ((void *(*)(void *))noopModelDisplayDataLookup)((void *)entry->id);
-                        clampTextureSlotWeight(*(int *)node, r4, savedScalar, *(float *)((char *)r4 + 0x18));
+                        ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(entry, node, transformRecord, (int)boneHandle, entryStatus);
+                        lookupData = ((void *(*)(void *))noopModelDisplayDataLookup)((void *)entry->id);
+                        clampTextureSlotWeight(*(int *)node, lookupData, viewDepth, *(float *)((char *)lookupData + 0x18));
                     }
                 }
             }
@@ -2297,8 +2302,8 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
             MRModel_SubmitDisplayEntries(-1);
         }
     }
-    groupDrawMask = savedMask;
-    setCachedCullMode(savedCull);
+    groupDrawMask = savedGroupMask;
+    setCachedCullMode(savedCullMode);
 }
 #pragma pop
 /* Sets gModelMode, the model manager's mode selector: 1 normally, 2 when
