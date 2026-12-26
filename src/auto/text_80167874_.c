@@ -657,6 +657,7 @@ group_check:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma push
+#pragma opt_common_subs off
 void fn_80168104(void)
 {
   extern void *DrawList_getCurrentMatrix();
