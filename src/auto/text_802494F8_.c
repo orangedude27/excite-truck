@@ -644,6 +644,10 @@ void *listRecordDeletingDestructor(void *self, s32 deleteFlag) {
 #pragma pop
 extern char lbl_80343E7C[];
 extern int getEventContestEntry();
+extern int getEveRecord();
+extern const char *getEventEnvironName(s32);
+extern int getCurrentEventName(int);
+extern int stricmp(const char *, const char *);
 static inline s32 find_archive_index(void *record, s32 count) {
     s32 i;
     for (i = 0; i < count; i++) {
