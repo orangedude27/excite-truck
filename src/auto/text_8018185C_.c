@@ -1,3 +1,11 @@
+#pragma cplusplus on
+extern "C" {
+float gCarTable[8];
+float normalTruckParams[10];
+float sDirtyTruckParams[8];
+float alternateTruckParams[16];
+}
+#pragma cplusplus reset
 extern const float lbl_80561CA0, lbl_80561CA4, lbl_80561CA8;
 typedef struct { char pad[0xec]; signed char flag; } FlagStruct_8A654;
 extern void fn_8017D160(void *, unsigned char *, unsigned char *, int *, int *, float);
