@@ -2258,7 +2258,7 @@ void storeLocalBdAddr(u8 *event) {
 }
 
 /* RealName: BTM_ReadLocalVersion (tentative). Returns BTM status 0 on success or 0xC if local version info in btmControlBlock is not ready (<4 bytes at 0x64E); copies five u16 version fields from offsets 0x636..0x63E into outVersion. */
-tBTM_STATUS btmGetVersionInfo(u16 *outVersion) {
+/* Copy the five local BTM version u16 fields from the control block; 0xC if the version info is not ready. */ tBTM_STATUS btmGetVersionInfo(u16 *outVersion) {
     volatile u16 *btmCb = (volatile u16 *)btmControlBlock;
     u16 version0;
     u16 version1;
