@@ -159,6 +159,8 @@ static u8* SearchNextLine_(u8* buf, s32 lines) {
     return NULL;
 }
 
+/* Returns the first line after buf that starts with '.', i.e. the start of the
+   next map-file section header, or NULL at the end of the text. */
 static u8* SearchNextSection_(u8* buf) {
     NW4HBMAssertPointerNonnull_Line(GetCharPtr_, 397);
 
