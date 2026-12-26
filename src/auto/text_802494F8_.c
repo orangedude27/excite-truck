@@ -1215,7 +1215,7 @@ u8 fn_8024B070(s32 *arg0, s32 **arg1) {
 extern void *getContestSlotEntry(s32);
 extern int strlen(const char *);
 extern int strncmp(const char *, const char *, unsigned int);
-extern s32 lbl_8055BFC0;
+extern s32 sNameKey;
 extern s32 sCareerPrefix;
 extern s32 sTexPathFormat;
 extern char lbl_804989AC[];
@@ -1242,7 +1242,7 @@ s32 getContestSlotTexturePath(s32 arg0) {
 
     manager = ((void *(*)(s32))getContestSlotEntry)(arg0);
     object = *(void **)((char *)manager + 0x20);
-    result = ((Obj *)object)->get((const char *)&lbl_8055BFC0);
+    result = ((Obj *)object)->get((const char *)&sNameKey);
     prefix = (char *)&sCareerPrefix;
     if (strncmp(result, prefix, strlen(prefix)) == 0) {
         result += strlen(prefix);
