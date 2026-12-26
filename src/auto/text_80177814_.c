@@ -788,7 +788,11 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
 
 #pragma push
 #pragma processor 750
-int getFrameStepCount(void *arg0)
+/* Frame-step timer query: return 1 while a profile option or cscript movie blocks stepping,
+   10 while the scripted-movie gate or startup wait holds the game, 3 for the two-option debug
+   gate, otherwise the elapsed-time-derived catch-up step count clamped per mode (replay 4,
+   restart 12, normal 8). */
+int getFrameStepCount(void *entry)
 {
     extern int isProfileOptionSet(void);
     extern int checkScriptedMovieGate(void);
@@ -804,22 +808,22 @@ int getFrameStepCount(void *arg0)
     extern s32 s_optionFlags;
     extern float animLerpBase;
     extern float animLerpFraction;
-    char *tbl = sMessagePool;
-    s32 result;
-    s32 *p = (s32 *)arg0;
-    s32 r28;
-    float f31;
-    s64 now;
-    s32 delta;
-    s32 w;
-    float scale;
-    float var;
-    s32 vi;
-    s32 ip;
-    s32 flag;
-    s32 state;
-    s32 c;
-    s64 t;
+    char *msgBase = sMessagePool;
+    s32 stepCount;
+    s32 *entry32 = (s32 *)entry;
+    s32 physicsHold;
+    float timeScale;
+    s64 nowUs;
+    s32 elapsedUs;
+    s32 elapsedClamped;
+    float lerpScale;
+    float lerpVal;
+    s32 divFrames;
+    s32 wholeSteps;
+    s32 optionsGate;
+    s32 flowState;
+    s32 clamped;
+    s64 startUs;
     if (isProfileOptionSet() != 0) {
         return 1;
     }
@@ -830,86 +834,86 @@ int getFrameStepCount(void *arg0)
         return 1;
     }
     if (getGameFlowState() == 2) {
-        f31 = getGlobalTimeScale();
-        now = KERNEL_GetTimeUs();
-        delta = (s32)(now - *(s64 *)(p + 6));
-        delta = delta > 0 ? delta : 0;
-        w = delta < 0xC350 ? delta : 0xC350;
-        *(s64 *)(p + 6) = now;
-        scale = 16683.0f * f31;
-        if (scale < 0.0f) {
-            var = scale - 0.5f;
+        timeScale = getGlobalTimeScale();
+        nowUs = KERNEL_GetTimeUs();
+        elapsedUs = (s32)(nowUs - *(s64 *)(entry32 + 6));
+        elapsedUs = elapsedUs > 0 ? elapsedUs : 0;
+        elapsedClamped = elapsedUs < 0xC350 ? elapsedUs : 0xC350;
+        *(s64 *)(entry32 + 6) = nowUs;
+        lerpScale = 16683.0f * timeScale;
+        if (lerpScale < 0.0f) {
+            lerpVal = lerpScale - 0.5f;
         } else {
-            var = 0.5f + scale;
+            lerpVal = 0.5f + lerpScale;
         }
-        vi = (s32)var;
+        divFrames = (s32)lerpVal;
         if (physicsReadyFlag == 0) {
-            animLerpFraction += (float)w / (float)(vi < 1 ? 1 : vi);
+            animLerpFraction += (float)elapsedClamped / (float)(divFrames < 1 ? 1 : divFrames);
         }
-        ip = (s32)animLerpFraction;
-        animLerpFraction -= (float)ip;
-        *((u8 *)p + 0x14) = 1;
-        return physicsReadyFlag ? 1 : ip;
+        wholeSteps = (s32)animLerpFraction;
+        animLerpFraction -= (float)wholeSteps;
+        *((u8 *)entry + 0x14) = 1;
+        return physicsReadyFlag ? 1 : wholeSteps;
     }
     animLerpFraction = animLerpBase;
-    flag = ((s_optionFlags & 1) != 0 && (s_optionFlags & 0x600) != 0) ? 1 : 0;
-    if (flag != 0) {
-        *((u8 *)p + 0x14) = 1;
+    optionsGate = ((s_optionFlags & 1) != 0 && (s_optionFlags & 0x600) != 0) ? 1 : 0;
+    if (optionsGate != 0) {
+        *((u8 *)entry + 0x14) = 1;
         return 3;
     }
-    result = 1;
-    state = getGameFlowState();
-    r28 = 1;
-    if (physicsReadyFlag == 0 && state == 1) {
-        r28 = 0;
+    stepCount = 1;
+    flowState = getGameFlowState();
+    physicsHold = 1;
+    if (physicsReadyFlag == 0 && flowState == 1) {
+        physicsHold = 0;
     }
-    if (state == 0) {
-        result = 10;
+    if (flowState == 0) {
+        stepCount = 10;
         if ((u8)gFrameCount < 0x80 && (u8)(gFrameCount - 10) > 0x80) {
             KERNEL_WaitMilliseconds(0x14);
         }
     }
-    if (r28 == 0) {
-        if (*((u8 *)p + 0x14) != 0) {
-            p[0] = gFrameCount;
-            t = KERNEL_GetTimeUs();
-            *((u8 *)p + 0x14) = 0;
-            *(s64 *)(p + 2) = (t + 0x2000) & ~(s64)0x3FFF;
+    if (physicsHold == 0) {
+        if (*((u8 *)entry + 0x14) != 0) {
+            entry32[0] = gFrameCount;
+            startUs = KERNEL_GetTimeUs();
+            *((u8 *)entry + 0x14) = 0;
+            *(s64 *)(entry32 + 2) = (startUs + 0x2000) & ~(s64)0x3FFF;
         } else {
-            result = ((s32)getCountdownRemainingUs(p) + 0x2095) / 16683;
+            stepCount = ((s32)getCountdownRemainingUs(entry32) + 0x2095) / 16683;
             if (isReplayMode() != 0) {
-                if ((result < 0 ? -result : result) > 10) {
-                    *((u8 *)p + 0x14) = 1;
+                if ((stepCount < 0 ? -stepCount : stepCount) > 10) {
+                    *((u8 *)entry + 0x14) = 1;
                 }
-                c = result > 0 ? result : 0;
-                result = c < 4 ? c : 4;
+                clamped = stepCount > 0 ? stepCount : 0;
+                stepCount = clamped < 4 ? clamped : 4;
             } else if (gameLoopWantsRestart() != 0) {
-                if (result > 12) {
-                    result = 12;
+                if (stepCount > 12) {
+                    stepCount = 12;
                 }
             } else {
-                if (result > 8) {
-                    *((u8 *)p + 0x14) = 1;
+                if (stepCount > 8) {
+                    *((u8 *)entry + 0x14) = 1;
                 }
-                if (result < -8) {
-                    if (result < -16) {
+                if (stepCount < -8) {
+                    if (stepCount < -16) {
                         s64 t2;
                         s64 t3;
-                        Abend_Log(tbl + 0x14C, result);
-                        Abend_Log(tbl + 0x178, getCountdownRemainingUs(p));
-                        Abend_Log(tbl + 0x19C, *(s64 *)(p + 2) + (s64)(gFrameCount - p[0]) * 0x412B);
-                        Abend_Log(tbl + 0x1C0, KERNEL_GetTimeUs());
+                        Abend_Log(msgBase + 0x14C, stepCount);
+                        Abend_Log(msgBase + 0x178, getCountdownRemainingUs(entry32));
+                        Abend_Log(msgBase + 0x19C, *(s64 *)(entry32 + 2) + (s64)(gFrameCount - entry32[0]) * 0x412B);
+                        Abend_Log(msgBase + 0x1C0, KERNEL_GetTimeUs());
                     }
-                    *((u8 *)p + 0x14) = 1;
+                    *((u8 *)entry + 0x14) = 1;
                 }
-                c = result > 0 ? result : 0;
-                result = c < 8 ? c : 8;
+                clamped = stepCount > 0 ? stepCount : 0;
+                stepCount = clamped < 8 ? clamped : 8;
             }
         }
     } else {
-        *((u8 *)p + 0x14) = 1;
+        *((u8 *)entry + 0x14) = 1;
     }
-    return result;
+    return stepCount;
 }
 extern void DBPrintf_80179758(const char *fmt, ...);
 extern s32 gFrameCount;
