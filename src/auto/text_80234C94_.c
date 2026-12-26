@@ -848,9 +848,3 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
 #pragma opt_propagation reset
 
 #pragma scheduling on
-extern void drawPictureScaled(int, int, int, float, float, float, float, float);
-extern const char sArtPictureNotFoundMsg[];
-extern const char STR_ART_WIDTH_MISSING[];
-extern float sArtZeroFloat;
-extern int isResourceRegistered(const char *);
-extern int RegisterTextureByName(const char *, int);
