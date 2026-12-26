@@ -2790,7 +2790,7 @@ extern void btmInitSecurityMode(s8 securityMode);
 extern void btmSecDevReset(void);
 
 
-extern char lbl_80316E44[];
+extern char secMgrRmtNameCompleteStr[];
 extern void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8 status);
 
 

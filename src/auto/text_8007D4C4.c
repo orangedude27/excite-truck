@@ -2985,7 +2985,7 @@ tBTM_STATUS btm_sec_mx_access_request(BD_ADDR bd_addr, UINT16 psm, BOOLEAN is_or
                                UINT32 mx_proto_id, UINT32 mx_chan_id,
                                tBTM_SEC_CALLBACK *p_callback, void *p_ref_data);
 
-extern char lbl_80316E44[];
+extern char secMgrRmtNameCompleteStr[];
 
 extern UINT8 btm_sec_execute_procedure(void *);
 extern UINT8 lbl_80316F14[];

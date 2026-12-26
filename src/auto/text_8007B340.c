@@ -2773,7 +2773,7 @@ extern void btmInitSecurityMode(s8 securityMode);
 extern void btmSecDevReset(void);
 
 
-extern char lbl_80316E44[];
+extern char secMgrRmtNameCompleteStr[];
 
 extern UINT8 btm_sec_execute_procedure(void *);
 extern UINT8 lbl_80316F14[];

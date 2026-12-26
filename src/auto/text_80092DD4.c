@@ -13561,7 +13561,7 @@ void btm_sec_abort_access_req(BD_ADDR bd_addr) {
     }
 }
 
-extern char lbl_80316E44[];
+extern char secMgrRmtNameCompleteStr[];
 /* Called when the remote name request for a device ends, with p_bd_name and
  * status from the HCI Remote_Name_Request_Complete event (a failed request
  * carries no address).  The name goes into the device record, everyone waiting
@@ -13601,7 +13601,7 @@ void btm_sec_rmt_name_request_complete(UINT8 *p_bd_addr, UINT8 *p_bd_name, UINT8
     }
 
     if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_EVENT) /* "Security Manager: rmt_name_complete status:%d State:%d" */
-        bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316E44, status,
+        bteLogMsg2(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, secMgrRmtNameCompleteStr, status,
                     p_dev_rec ? p_dev_rec->sec_state : 0);
 
     if (!p_dev_rec)
