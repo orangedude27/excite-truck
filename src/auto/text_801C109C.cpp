@@ -519,124 +519,157 @@ extern "C" int initParticleSim(int, int, int, int, int);
 #pragma processor 750
 #pragma use_lmw_stmw off
 extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *arg4, int arg5, void *arg6) {
-    register float zero = 0.0f;
-    register int one = 1;
-    char *base = (char *)arg0;
-    char *src = (char *)arg2;
-    *(int *)(base + 0x14) = 0;
-    *(int *)(base + 0x18) = 0;
-    *(int *)(base + 0x1C) = 0;
-    *(int *)(base + 0x20) = 0;
-    if (arg1 > 0) {
-        int i;
-        for (i = 0; i < arg1; i++) {
-            int index = *(int *)(base + 0x14);
-            float x, y, z;
-            float (*p)[3];
-            *(int *)(base + 0x14) = index + 1;
-            p = (float (*)[3])*(char **)(base + 0x24);
-            p[index][0] = x = *(float *)(src + 0);
-            p[index][1] = y = *(float *)(src + 4);
-            p[index][2] = z = *(float *)(src + 8);
-            p = (float (*)[3])*(char **)(base + 0x28);
-            p[index][0] = x;
-            p[index][1] = y;
-            p[index][2] = z;
-            p = (float (*)[3])*(char **)(base + 0x2C);
-            p[index][0] = zero;
-            p[index][1] = zero;
-            p[index][2] = zero;
-            (*(float **)(base + 0x30))[index] = *(float *)(src + 0x10);
-            (*(float **)(base + 0x34))[index] = *(float *)(src + 0xC);
-            (*(int **)(base + 0x38))[index] = one;
-            src += 0x14;
-        }
+#pragma scheduling 603
+    struct ParticleInit {
+        float x, y, z;
+        float rad;
+        float invMass;
+    };
+    struct ConstraintInit {
+        int first;
+        int second;
+        float len;
+        float factor;
+    };
+    struct AnchorInit {
+        int first;
+        float *mat;
+        Vec3 *pos;
+    };
+    struct Constraint {
+        int first;
+        int second;
+        float restLen;
+        unsigned char flag;
+        float stiffness;
+    };
+    struct Anchor {
+        int first;
+        float *mat;
+        Vec3 offset;
+        unsigned char active;
+    };
+    struct ParticleSim {
+        char pad00[0x14];
+        int numParticles;   // 0x14
+        int numConstraints; // 0x18
+        int numAnchors;     // 0x1C
+        int numOther;       // 0x20
+        Vec3 *pos;          // 0x24
+        Vec3 *prev;         // 0x28
+        Vec3 *acc;          // 0x2C
+        float *invMass;     // 0x30
+        float *rad;         // 0x34
+        int *active;        // 0x38
+        char pad3C[0x0C];
+        Constraint *constraints; // 0x48
+        Anchor *anchors;    // 0x4C
+    };
+
+    ParticleSim *sim = (ParticleSim *)arg0;
+    int i;
+    sim->numParticles = 0;
+    sim->numConstraints = 0;
+    sim->numAnchors = 0;
+    sim->numOther = 0;
+
+    ParticleInit *pInit = (ParticleInit *)arg2;
+    for (i = 0; i < arg1; i++) {
+        int idx = sim->numParticles++;
+        Vec3 *p = sim->pos;
+        float x = pInit->x;
+        float y = pInit->y;
+        float z = pInit->z;
+        float invMass = pInit->invMass;
+        float rad = pInit->rad;
+        p[idx].x = x;
+        p[idx].y = y;
+        p[idx].z = z;
+        p = sim->prev;
+        p[idx].x = x;
+        p[idx].y = y;
+        p[idx].z = z;
+        p = sim->acc;
+        p[idx].x = 0.0f;
+        p[idx].y = 0.0f;
+        p[idx].z = 0.0f;
+        sim->invMass[idx] = invMass;
+        sim->rad[idx] = rad;
+        sim->active[idx] = 1;
+        pInit++;
     }
-    {
-        char *p = (char *)arg4;
-        int i;
-        float bound = -0.001f;
-        for (i = 0; i < arg3; i++) {
-            float v;
-            float factor;
-            char *q;
-            int idx, first, second;
-            if ((float)__fabs((factor = *(float *)(p + 0xC))) <= s_floatEpsilon[0])
-                factor = 1.0f;
-            idx = *(int *)(base + 0x18);
-            first = *(int *)p;
-            second = *(int *)(p + 4);
-            v = *(float *)(p + 8);
-            *(int *)(base + 0x18) = idx + 1;
-            q = *(char **)(base + 0x48) + idx * 0x14;
-            *(int *)q = first;
-            *(int *)(q + 4) = second;
-            v = v + PSQUATMultiply((void *)(*(char **)(base + 0x24) + first * 12), (void *)(*(char **)(base + 0x24) + second * 12), (void *)(long)first);
-            *(float *)(q + 8) = v;
-            *(float *)(q + 0x10) = (float)__fabs(factor);
-            *(unsigned char *)(q + 0xC) = factor < bound;
-            p += 0x10;
+
+    ConstraintInit *cInit = (ConstraintInit *)arg4;
+    for (i = 0; i < arg3; i++) {
+        float factor = cInit->factor;
+        if ((float)__fabs(factor) <= s_floatEpsilon[0]) {
+            factor = 1.0f;
         }
+        int idx = sim->numConstraints;
+        int first = cInit->first;
+        int second = cInit->second;
+        float len = cInit->len;
+        sim->numConstraints = idx + 1;
+        Constraint *arr = sim->constraints;
+        arr[idx].first = first;
+        Constraint *c = &arr[idx];
+        c->second = second;
+        float dist = ((float (*)(void *, void *))PSQUATMultiply)(&sim->pos[first], &sim->pos[second]);
+        c->restLen = len + dist;
+        c->stiffness = (float)__fabs(factor);
+        c->flag = factor < -0.001f;
+        cInit++;
     }
-    {
-        char *rec = (char *)arg6;
-        int i;
-        for (i = 0; i < arg5; i++) {
-            char *object = *(char **)(rec + 8);
-            int index;
-            char *q;
-            float x, y, z;
-            int first;
-            if (object != 0) {
-                float *mat = (float *)*(int *)(rec + 4);
-                Vec3 t;
-                first = *(int *)rec;
-                index = *(int *)(base + 0x1C);
-                t.x = *(float *)object - mat[9];
-                t.y = *((float *)object + 1) - mat[10];
-                t.z = *((float *)object + 2) - mat[11];
-                x = t.z * mat[6] + (t.x * mat[0] + t.y * mat[3]);
-                y = t.z * mat[7] + (t.x * mat[1] + t.y * mat[4]);
-                z = t.z * mat[8] + (t.x * mat[2] + t.y * mat[5]);
-                *(int *)(base + 0x1C) = index + 1;
-                q = *(char **)(base + 0x4C) + index * 0x18;
-                *(unsigned char *)(q + 0x14) = 1;
-                *(int *)q = first;
-                *(float **)(q + 4) = mat;
-                t.x = x;
-                t.y = y;
-                t.z = z;
-                *(float *)(q + 8) = t.x;
-                *(float *)(q + 0xC) = t.y;
-                *(float *)(q + 0x10) = t.z;
-            } else {
-                float *mat = (float *)*(int *)(rec + 4);
-                char *points;
-                Vec3 t;
-                first = *(int *)rec;
-                points = *(char **)(base + 0x24) + first * 12;
-                index = *(int *)(base + 0x1C);
-                q = *(char **)(base + 0x4C) + index * 0x18;
-                t.x = *(float *)points - mat[9];
-                t.y = *((float *)points + 1) - mat[10];
-                t.z = *((float *)points + 2) - mat[11];
-                x = t.z * mat[6] + (t.x * mat[0] + t.y * mat[3]);
-                y = t.z * mat[7] + (t.x * mat[1] + t.y * mat[4]);
-                z = t.z * mat[8] + (t.x * mat[2] + t.y * mat[5]);
-                *(int *)(base + 0x1C) = index + 1;
-                *(unsigned char *)(q + 0x14) = 1;
-                *(int *)q = first;
-                *(float **)(q + 4) = mat;
-                t.x = x;
-                t.y = y;
-                t.z = z;
-                *(float *)(q + 8) = t.x;
-                *(float *)(q + 0xC) = t.y;
-                *(float *)(q + 0x10) = t.z;
-            }
-            (*(int **)(base + 0x38))[first] = 0;
-            rec += 12;
+
+    AnchorInit *aInit = (AnchorInit *)arg6;
+    for (i = 0; i < arg5; i++) {
+        Vec3 *obj = aInit->pos;
+        if (obj != 0) {
+            float *mat = aInit->mat;
+            int first = aInit->first;
+            Vec3 v;
+            v.x = obj->x - mat[9];
+            v.y = obj->y - mat[10];
+            v.z = obj->z - mat[11];
+            float x = v.z * mat[2] + (v.x * mat[0] + v.y * mat[1]);
+            float y = v.z * mat[5] + (v.x * mat[3] + v.y * mat[4]);
+            float z = v.z * mat[8] + (v.x * mat[6] + v.y * mat[7]);
+            v.x = x;
+            v.y = y;
+            v.z = z;
+            int idx = sim->numAnchors++;
+            Anchor *a = &sim->anchors[idx];
+            a->active = 1;
+            a->first = first;
+            a->mat = mat;
+            a->offset.x = v.x;
+            a->offset.y = v.y;
+            a->offset.z = v.z;
+            sim->active[first] = 0;
+        } else {
+            float *mat = aInit->mat;
+            int first = aInit->first;
+            Vec3 v;
+            v.x = sim->pos[first].x - mat[9];
+            v.y = sim->pos[first].y - mat[10];
+            v.z = sim->pos[first].z - mat[11];
+            float x = v.z * mat[2] + (v.x * mat[0] + v.y * mat[1]);
+            float y = v.z * mat[5] + (v.x * mat[3] + v.y * mat[4]);
+            float z = v.z * mat[8] + (v.x * mat[6] + v.y * mat[7]);
+            v.x = x;
+            v.y = y;
+            v.z = z;
+            int idx = sim->numAnchors++;
+            Anchor *a = &sim->anchors[idx];
+            a->active = 1;
+            a->first = first;
+            a->mat = mat;
+            a->offset.x = v.x;
+            a->offset.y = v.y;
+            a->offset.z = v.z;
+            sim->active[first] = 0;
         }
+        aInit++;
     }
 }
 #pragma pop
@@ -811,19 +844,25 @@ check:
 extern float lbl_80562930;
 extern "C" void fn_801C2694(void *arg0, float *arg1, int *arg2, const Vec3 *arg3, const Vec3 *arg4, const Vec3 *arg5) {
     float scaled[3];
-    int i, off;
-    int i2, off2;
     int n;
+    int i;
+    float *p;
+    int off;
+    float *q;
+    int off2;
+    int i2;
+    float temp;
 
     *(Vec3 *)((char *)arg0 + 0x58) = *arg3;
     *(Vec3 *)((char *)arg0 + 0x64) = *arg4;
-    const float s = 0.0110011f;
-    scaled[0] = arg5->x * s;
-    scaled[1] = arg5->y * s;
-    scaled[2] = arg5->z * s;
+    float x = arg5->x;
+    temp = 0.0110011f;
+    scaled[0] = x * temp;
+    scaled[1] = arg5->y * temp;
+    scaled[2] = arg5->z * temp;
 
     for (i = 0, off = 0; i < *(int *)((char *)arg0 + 0x14); i++, off += 0xC) {
-        float *p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
+        p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
         p[0] += scaled[0];
         p[1] += scaled[1];
         p[2] += scaled[2];
@@ -833,7 +872,7 @@ extern "C" void fn_801C2694(void *arg0, float *arg1, int *arg2, const Vec3 *arg3
 
     n = *(int *)((char *)arg0 + 0x14);
     for (i2 = 0, off2 = 0; i2 < *(int *)((char *)arg0 + 0x14); i2++, off2 += 0xC) {
-        float *q = (float *)(*(char **)((char *)arg0 + 0x24) + off2);
+        q = (float *)(*(char **)((char *)arg0 + 0x24) + off2);
         arg1[0] = q[0];
         arg1[1] = q[1];
         arg1[2] = q[2];
