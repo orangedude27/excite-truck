@@ -7802,13 +7802,13 @@ char *bta_hh_evt_code(u32 event) {
 #pragma push
 #pragma cplusplus on
 extern "C" u8 bta_hh_find_cb(u8 *bd_addr) {
-    extern u8 lbl_803159E0[];
+    extern u8 foundKdevCbStr[];
     extern u8 lbl_80565228;
     struct { u8 *base; } devices;
     struct { u8 *base; } table;
     devices.base = btaHhCb;
     u8 *&controls = devices.base;
-    table.base = lbl_803159E0;
+    table.base = foundKdevCbStr;
     u8 *&messages = table.base;
     u8 i;
 
@@ -7908,11 +7908,11 @@ BOOLEAN bta_hh_tod_spt(void *p_dev_cb, UINT8 sub_class) {
 
 void bta_hh_trace_dev_db(void) {
     /* Traces the HID host device database when debug tracing is enabled. */
-    extern u8 lbl_803159E0[];
+    extern u8 foundKdevCbStr[];
     extern void bteLogMsg0(u32, void *);
     extern void bteLogMsg3(u32, void *);
     extern void bteLogMsg4(u32, void *);
-    u8 *traceStrings = lbl_803159E0;
+    u8 *traceStrings = foundKdevCbStr;
     u32 index;
     u8 *deviceEntry;
 
