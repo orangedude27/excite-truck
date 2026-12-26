@@ -204,7 +204,7 @@ __declspec(section ".sdata") extern char redPropName[];
 __declspec(section ".sdata") extern char greenPropName[];
 __declspec(section ".sdata") extern char bluePropName[];
 __declspec(section ".sdata") extern char sizePropName[];
-__declspec(section ".sdata") extern char lbl_8055CA24[];
+__declspec(section ".sdata") extern char offsetPropName[];
 extern float lbl_80564550;
 extern float lbl_80564554;
 #pragma scheduling 603
@@ -267,7 +267,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
         dst[7] = src[7];
 
     const Vec3 &result = ((Node *)node)->getVector(
-        lbl_8055CA24, Vec3(*(Vec3 *)((char *)arg2 + 0x20)));
+        offsetPropName, Vec3(*(Vec3 *)((char *)arg2 + 0x20)));
     dst[8] = result.x;
     dst[9] = result.y;
     dst[10] = result.z;
