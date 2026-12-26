@@ -4154,33 +4154,53 @@ static inline s32 sumScoredCounts(Unk801577F0* arg0) {
  for(;i<arg0->mCount;i++) sum+=*(s32*)(arg0->mData+i*0x38+4);
  return sum;
 }
-extern "C" void drawBonusTrackerLine(const Unk801577F0* arg0, void* arg1) {
- struct Obj {
- virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3(); virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7(); virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11(); virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15(); virtual s32 v16(); virtual s32 v17(); virtual s32 v18(); virtual s32 v19(); virtual s32 v20(); virtual s32 v21(); virtual s32 v22(); virtual s32 v23(); virtual s32 v24(); virtual s32 v25(); virtual s32 v26(); virtual s32 v27(); virtual s32 v28(); virtual s32 v29();
- };
- struct Adaptor {
- virtual void v0(); virtual void v1(s32,...); virtual void v2(s32,...);
- virtual void v3(s32,...); virtual void v4(); virtual void v5(s32);
- virtual void v6(s32); virtual void v7(); virtual void v8(s32);
- };
- struct Provider { virtual void v0(); virtual Adaptor* v1(); };
- Unk801577F0* self = (Unk801577F0*)arg0;
- s32 sum = sumScoredCounts(self);
- Obj* obj = (Obj*)arg0;
- Adaptor* a = ((Provider*)arg1)->v1();
- if (a) {
- a->v1((s32)lbl_8055A058, obj->v25());
- a->v2((s32)lbl_8055A06C, sum);
- a->v6(obj->v29());
- s32 value = (s32)sumRecordTotals(self);
- char buf[16];
- a->v3((s32)lbl_8055A058, formatScoreWithCommas(buf, 16, value));
- a->v5(value);
- obj->v22();
- a->v4();
- s32 limit = obj->v17();
- if (obj->v21() >= limit) a->v8(1);
- }
+/* Draw this bonus tracker's line into the popup its display hands out: the extra value, the scored count, the comma-formatted value total and the progress category; refresh/update commit the line, and the popup is marked complete once the scored index reaches the record count. */ extern "C" void drawBonusTrackerLine(const Unk801577F0* arg0, void* arg1) {
+    /* Tracker virtual interface; the game vtables start with two destructor slots,
+     * so v0 here is the slot at 0x8. Only the slots this line uses are named. */
+    struct Tracker {
+        virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3(); virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7(); virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11(); virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15(); virtual s32 v16();
+        virtual s32 getRecordCount();  /* 0x4C records this tracker holds */
+        virtual s32 v18(); virtual s32 v19(); virtual s32 v20();
+        virtual s32 getIndex();        /* 0x5C record being scored */
+        virtual s32 refresh();         /* 0x60 hook while the popup is being filled */
+        virtual s32 v23(); virtual s32 v24();
+        virtual s32 v25();             /* 0x6C value shown by the extra line */
+        virtual s32 v26(); virtual s32 v27(); virtual s32 v28();
+        virtual s32 GetType();         /* 0x7C bonus category */
+    };
+    /* Bonus popup the display hands out; the print* setters take a printf-style
+     * format plus the value (lbl_8055A058 is "%s", lbl_8055A06C is "%d") and
+     * update() commits what was printed. */
+    struct Adaptor {
+        virtual void v0();
+        virtual void printExtra(s32 fmt, ...);  /* 0x0C */
+        virtual void printCount(s32 fmt, ...);  /* 0x10 */
+        virtual void printScore(s32 fmt, ...);  /* 0x14 */
+        virtual void update();                  /* 0x18 */
+        virtual void setScore(s32 score);       /* 0x1C */
+        virtual void setProgress(s32 type);     /* 0x20 */
+        virtual void v7();                      /* 0x24 */
+        virtual void setState(s32 state);       /* 0x28 */
+    };
+    /* The display the tracker's drawToDisplay slot is handed; its 0x0C slot is the popup. */
+    struct Display { virtual void v0(); virtual Adaptor* getPopup(); };
+    Unk801577F0* tracker = (Unk801577F0*)arg0;
+    s32 scoredSum = sumScoredCounts(tracker);
+    Tracker* obj = (Tracker*)arg0;
+    Adaptor* popup = ((Display*)arg1)->getPopup();
+    if (popup) {
+        popup->printExtra((s32)lbl_8055A058, obj->v25());
+        popup->printCount((s32)lbl_8055A06C, scoredSum);
+        popup->setProgress(obj->GetType());
+        s32 score = (s32)sumRecordTotals(tracker);
+        char text[16];
+        popup->printScore((s32)lbl_8055A058, formatScoreWithCommas(text, 16, score));
+        popup->setScore(score);
+        obj->refresh();
+        popup->update();
+        s32 recordCount = obj->getRecordCount();
+        if (obj->getIndex() >= recordCount) popup->setState(1);
+    }
 }
 #pragma pop
 /* No-op stub used by bonus-tracker vtables. */
