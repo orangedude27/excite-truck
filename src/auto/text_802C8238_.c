@@ -6,6 +6,11 @@ __declspec(section ".sdata") extern unsigned char lbl_8055FC18;
 extern char gDisplayEntryPool[];
 #pragma push
 #pragma scheduling 603
+/* Static initialiser of the model-display unit: register its static-destructor
+ * record (the record at lbl_8055FC18, tagged 0x31 and pushed on the chain head by
+ * fn_8000D838), then clear the display-entry pool and the per-model instance,
+ * display-entry and name-override pools.  The static arrays below are what place
+ * those pools at their original .bss offsets. */
 void initModelDisplayStatics(void) {
     static int gDisplayEntryPool_local[4];
     static char pad[0x48];
