@@ -76,7 +76,7 @@ extern "C" int boundedSprintf(char *, int, const char *, ...);
 extern "C" void *getVehicleByNumber(s32);
 extern "C" void *memset(void *, int, unsigned int);
 extern const char lbl_8033C7A0[];
-extern const char lbl_8055B648;
+extern const char carSoundTag;
 extern float lbl_8056336C;
 extern "C" void *CarSound_create(void *arg0);
 #pragma push
@@ -101,7 +101,7 @@ void *CarSound_create(void *arg0) {
     void *child;
     u32 bit;
 
-    obj = (CarSound *)operatorNew(0x74, (const char *)&lbl_8055B648);
+    obj = (CarSound *)operatorNew(0x74, (const char *)&carSoundTag);
     if (obj != 0) {
         obj->vtable = lbl_8033C8C4;
         obj->owner = arg0;
