@@ -197,6 +197,23 @@ static inline void transform_vec_values(const f32 *matrix, const f32 *src, f32 *
     dst[2] += matrix[11];
 }
 #define transform_vec(matrix, src, dst) transform_vec_values(matrix, src, dst, (src)[0], (src)[1], (src)[2])
+static inline void transform_vec_real(const f32 *m, const f32 *src, f32 *dst) {
+    if (src == dst) {
+        f32 nx = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
+        f32 ny = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
+        f32 nz = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
+        dst[0] = nx;
+        dst[1] = ny;
+        dst[2] = nz;
+    } else {
+        dst[0] = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
+        dst[1] = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
+        dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
+    }
+    dst[0] += m[9];
+    dst[1] += m[10];
+    dst[2] += m[11];
+}
 extern s32 releaseFontBlockUse(s32);
 extern void Abend_Log(const char *);
 extern void Abend_Panic(const char *);
@@ -487,7 +504,6 @@ loop_test:
 #pragma scheduling invalid_target
 void drawTextWithTransform(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f32 sy, f32 sp) {
     register char *curText;
-    s32 off;
     f32 spC;
     f32 sp8;
     f32 half;
@@ -501,7 +517,7 @@ void drawTextWithTransform(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f3
         u16 code;
         char *next;
         u8 c;
-        s32 off;
+        register s32 off;
 
         if (ch == '\\') {
             s32 eo;
@@ -712,8 +728,6 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
 #pragma push
 #pragma scheduling invalid_target
 void fn_80232230(void) {
-char *__repair_addr;
-
     int i;
     char *stringBase;
     Fn80232230_Record *record;
@@ -721,11 +735,8 @@ char *__repair_addr;
     struct Fn80232230_Entry *entry;
     s32 count;
     f32 temp_f31;
-__repair_addr = (char *)(gArtSetRecords + 4);
 
-
-    *(s32 *)(__repair_addr) = 0;
-    stringBase = lbl_80340440;
+    *(s32 *)(gArtSetRecords + 4) = 0;
     list = (struct Fn80232230_List *)getQuietValueFile(lbl_80340440 + 0x94);
     if (list != NULL) {
         temp_f31 = lbl_8056368C;
@@ -953,8 +964,8 @@ void resetFontTemplateWord(void) {
 }
 
 f32 getTextWidth(s32 font, char *text, f32 extra) {
-    register f32 height;
-    register f32 width;
+    f32 height;
+    f32 width;
     f64 escapeWidth;
     f32 escapeScale;
     register s32 index;
@@ -993,8 +1004,10 @@ char_body:
             if (strcollThunk((const char *)character, token, strlen(token)) == 0) {
                 entry = *(u8 **)gArtSetRecords + (u32)tokenIndex * 0x1C;
                 if (*(s32 *)(entry + 0xC) != 0) {
+                    f32 t;
                     escapeScale /= getPictureHeight(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10));
-                    escapeWidth = *(f32 *)(entry + 4) * (escapeScale * getPictureWidth(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10)))
+                    t = escapeScale * getPictureWidth(*(s32 *)(entry + 0xC), *(s32 *)(entry + 0x10));
+                    escapeWidth = *(f32 *)(entry + 4) * t
                                 + *(f32 *)(entry + 4) * (*(f32 *)(entry + 0x18) * escapeScale);
                 } else {
                     escapeWidth = escapeScale * *(f32 *)(entry + 4);
@@ -1259,9 +1272,6 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
   s32 pos;
   s32 pass;
   u8 *base;
-  u8 *next;
-  u8 *p;
-  s32 off;
   f32 temp;
   
   debugHookTextColor(&arg2);
@@ -1321,17 +1331,19 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
       {
         u8 *g;
         u16 code;
+        s32 off;
+        u8 *next;
+        u8 *p = &((u8 *)text)[pos];
         u8 ch = ((u8 *)text)[pos];
-        p = &((u8 *)text)[pos];
         if ((ch & 0xF0) == 0xE0)
         {
-          next = p + 3;
           code = (((ch & 0xF) << 12) | ((p[1] & 0x3F) << 6)) | (p[2] & 0x3F);
+          next = p + 3;
         }
         else if ((ch & 0xE0) == 0xC0)
         {
-          next = p + 2;
           code = ((ch & 0x1F) << 6) | __rlwinm(p[1], 0, 26, 23);
+          next = p + 2;
         }
         else
         {
@@ -1660,7 +1672,8 @@ match:
     }
 
     glyphs = *(u8 **)(font + 0x10);
-    glyph = glyphs + (u16)codepoint * 0x1C;
+    consumed = (u16)codepoint;
+    glyph = glyphs + consumed * 0x1C;
     index += next - character;
     width += *(f32 *)(glyph + 4);
     height += *(f32 *)glyph + *(f32 *)(glyph + 8);
@@ -1867,6 +1880,7 @@ extern void DrawList_ResetAndBeginMode2(s32);
 #pragma use_lmw_stmw off
 void flushTextQueue(void)
 {
+  u8 *temp;
   typedef struct TextEntry {
     char text[0x40];
     f32 x;
@@ -1888,7 +1902,6 @@ void flushTextQueue(void)
   s32 i;
   s32 charIndex;
   s32 nameIndex;
-  TextEntry *record;
   s32 *colorPtr;
   u8 *object;
   s32 glyphOffset;
@@ -1906,7 +1919,8 @@ void flushTextQueue(void)
   u8 *end;
   u8 c;
 
-  object = (u8 *) lbl_8055F058;
+  temp = (u8 *) lbl_8055F058;
+  object = temp;
   for (mode = ((*((u8 **) (object + 8))) != 0) + 1; mode > 0; mode--)
   {
     if (mode == 2)
@@ -1925,7 +1939,7 @@ void flushTextQueue(void)
     {
       for (i = 0; i < (*((s32 *) (((u8 *) (&lbl_8055F058)) + 4))); i++)
       {
-        record = &((TextEntry *) textQueueBase)[i];
+        TextEntry *record = &((TextEntry *) textQueueBase)[i];
 
         f26 = record->y;
         f28 = ((f32) object[4]) * record->scale;
