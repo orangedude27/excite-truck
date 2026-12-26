@@ -30,7 +30,7 @@ extern "C" {
     double atof(const char *);
     char *strchr(const char *, int);
     float getDifficultySettingFloat(const char *);
-    extern char strConfigKey, strRjPlonKey, strMinSfKey, lbl_8055A188;
+    extern char strConfigKey, strRjPlonKey, strMinSfKey, strMaxSfKey;
     extern float lbl_805618A4, lbl_805618A8, lbl_805618AC, lbl_805618B0, lbl_805618B4;
     extern float lbl_805618B8, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
 }
@@ -336,7 +336,7 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0x0) = obj2->getFloat(strMinLonKey);
     *(float *)((char *)&gTuningParams + 0x8) = obj2->getFloat(&strMinSfKey);
     *(float *)((char *)&gTuningParams + 0x4) = obj2->getFloat(strMaxLonKey);
-    *(float *)((char *)&gTuningParams + 0xc) = obj2->getFloat(&lbl_8055A188);
+    *(float *)((char *)&gTuningParams + 0xc) = obj2->getFloat(&strMaxSfKey);
     *(float *)((char *)&gTuningParams + 0x10) = obj2->getFloat("set_freq");
     *(float *)((char *)&gTuningParams + 0x14) = obj2->getFloat("set_speed");
     *(float *)((char *)&gTuningParams + 0x18) = obj2->getFloatDefault("min_close_lon", lbl_805618A8);
