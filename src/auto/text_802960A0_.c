@@ -208,7 +208,7 @@ __declspec(section ".sdata") extern char offsetPropName[];
 extern float s_size_half;
 extern float s_size_sqrt2;
 #pragma scheduling 603
-extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
+extern "C" int applyFlipBookFrameProps(void *arg0, void *arg1, void *__restrict arg2) {
     struct Vec3 { float x, y, z; };
     class Node {
     public:
@@ -459,13 +459,13 @@ extern "C" void *FlipBook_create(char *name, void *config) {
                     frameCount++;
                 } else {
                     if (isDefaultName(node) != 0) {
-                        fn_802964EC(defaultFrame, node, defaultFrame);
+                        applyFlipBookFrameProps(defaultFrame, node, defaultFrame);
                     }
                     otherCount++;
                 }
             }
             if (config != 0) {
-                fn_802964EC(defaultFrame, config, defaultFrame);
+                applyFlipBookFrameProps(defaultFrame, config, defaultFrame);
             }
             if (frameCount != 0) {
                 valid = 1;
@@ -485,7 +485,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
                     void *frameNode = iterator->get(index);
                     if (frameNode == 0) break;
                     if (isFrameEntry(frameNode) != 0) {
-                        if (fn_802964EC((char *)*(void **)((char *)book + 0x24) + dstOffset - skipped, frameNode, defaultFrame) == 0) {
+                        if (applyFlipBookFrameProps((char *)*(void **)((char *)book + 0x24) + dstOffset - skipped, frameNode, defaultFrame) == 0) {
                             valid = 0;
                         }
                     } else {
@@ -509,7 +509,7 @@ extern "C" void *FlipBook_create(char *name, void *config) {
 }
 #pragma pop
 /* Empty element constructor handed to constructNewArray for the 0x30-byte frame records a
-   FlipBook allocates at +0x24; fn_802964EC fills each record afterwards, so no setup is needed. */
+   FlipBook allocates at +0x24; applyFlipBookFrameProps fills each record afterwards, so no setup is needed. */
 void flipBookFrameCtor(void) {}
 
 /* FlipBook_release: drop one reference to a FlipBook by tail-calling the
