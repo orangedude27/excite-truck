@@ -119,6 +119,7 @@ typedef struct UnlockableTable {
 }
 #pragma cplusplus reset
 #pragma push
+#pragma scheduling on
 #pragma cplusplus on
 extern "C" void fn_80018CCC(void) {
     struct Manager { virtual void unused(); virtual void *get(int); };
