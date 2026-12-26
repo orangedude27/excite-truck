@@ -446,18 +446,24 @@ extern "C" void fn_8000F4F0(void)
     if (p && q)
     {
       a.unk_0x00 = p->unk_0x00;
-      a.unk_0x04 = p->unk_0x04;
-      a.unk_0x08 = p->unk_0x08;
+      {
+        s32 a8 = p->unk_0x08;
+        s32 a4 = p->unk_0x04;
+        a.unk_0x08 = a8;
+        a.unk_0x04 = a4;
+      }
       a.unk_0x0C = p->unk_0x0C;
       a.unk_0x10 = p->unk_0x10;
       a.unk_0x14 = p->unk_0x14;
       a.unk_0x18 = p->unk_0x18;
       a.unk_0x1C = p->unk_0x1C;
       b.unk_0x00 = q->unk_0x00;
-      b4 = q->unk_0x04;
-      b8 = q->unk_0x08;
-      b.unk_0x08 = b8;
-      b.unk_0x04 = b4;
+      {
+        s32 b8_ = q->unk_0x08;
+        s32 b4_ = q->unk_0x04;
+        b.unk_0x08 = b8_;
+        b.unk_0x04 = b4_;
+      }
       b.unk_0x0C = q->unk_0x0C;
       b.unk_0x10 = q->unk_0x10;
       b.unk_0x14 = q->unk_0x14;
@@ -1567,79 +1573,76 @@ void drawAllHudLists(s32 playerIndex) {
 }
 
 extern f32 getPictureWidth(s32, s32);
-#pragma scheduling invalid_target
-void drawUiFrameAt(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
-{
-  volatile f32 spC;
-  volatile f32 sp8;
-  f32 temp_f0;
-  f32 temp_f0_2;
-  f32 temp_f1;
-  f32 temp_f1_10;
-  f32 temp_f1_11;
-  f32 temp_f1_2;
-  f32 temp_f1_3;
-  f32 temp_f1_4;
-  f32 temp_f1_5;
-  f32 temp_f1_6;
-  f32 temp_f1_7;
-  f32 temp_f1_9;
-  f32 temp_f26;
-  f32 temp_f26_2;
-  f32 temp_f26_3;
-  f32 temp_f26_4;
-  f32 temp_f27;
-  f32 temp_f2;
-  f32 temp_f5;
-  temp_f26 = getPictureWidth(arg1, 0);
-  temp_f5 = getPictureHeight(arg1, 0);
-  sp8 = farg0;
-  spC = farg1;
-  drawPictureScaled(arg1, 0, arg0, (f32) ((f64) farg0), (f32) ((f64) farg1), gFloatZero, temp_f26, temp_f5);
-  temp_f1 = getPictureWidth(arg1, 1);
-  spC = farg1;
-  sp8 = (farg0 + farg2) - temp_f1;
-  drawPictureScaled(arg1, 1, arg0, sp8, (f32) ((f64) farg1), gFloatZero, temp_f1, getPictureHeight(arg1, 1));
-  temp_f26_2 = getPictureWidth(arg1, 2);
-  temp_f1_2 = getPictureHeight(arg1, 2);
-  sp8 = farg0;
-  spC = temp_f1_2 + (farg1 - farg3);
-  drawPictureScaled(arg1, 2, arg0, farg0, spC, gFloatZero, temp_f26_2, getPictureHeight(arg1, 2));
-  temp_f1_3 = getPictureWidth(arg1, 3);
-  sp8 = (farg0 + farg2) - temp_f1_3;
-  temp_f2 = getPictureHeight(arg1, 3);
-  spC = temp_f2 + (farg1 - farg3);
-  drawPictureScaled(arg1, 3, arg0, sp8, spC, gFloatZero, temp_f1_3, getPictureHeight(arg1, 3));
-  temp_f1_4 = getPictureWidth(arg1, 0);
-  temp_f0 = farg0 + temp_f1_4;
-  spC = farg1;
-  sp8 = temp_f0;
-  temp_f26_3 = farg2 - (temp_f1_4 + getPictureWidth(arg1, 1));
-  drawPictureScaled(arg1, 4, arg0, sp8, (f32) ((f64) farg1), gFloatZero, temp_f26_3, getPictureHeight(arg1, 0));
-  temp_f1_5 = getPictureWidth(arg1, 2);
-  sp8 = farg0 + temp_f1_5;
-  temp_f26_4 = farg2 - (temp_f1_5 + getPictureWidth(arg1, 3));
-  temp_f1_6 = getPictureHeight(arg1, 2);
-  temp_f2 = temp_f1_6 + (farg1 - farg3);
-  drawPictureScaled(arg1, 5, arg0, sp8, temp_f2, gFloatZero, temp_f26_4, temp_f1_6);
-  spC = temp_f2;
-  temp_f2 = getPictureWidth(arg1, 0);
-  temp_f1_7 = getPictureHeight(arg1, 0);
-  temp_f0_2 = farg1 - temp_f1_7;
-  sp8 = farg0;
-  spC = temp_f0_2;
-  drawPictureScaled(arg1, 6, arg0, farg0, spC, gFloatZero, temp_f2, farg3 - (temp_f1_7 + getPictureHeight(arg1, 2)));
-  temp_f2 = getPictureWidth(arg1, 1);
-  sp8 = (farg0 + farg2) - temp_f2;
-  temp_f1_9 = getPictureHeight(arg1, 1);
-  spC = farg1 - temp_f1_9;
-  drawPictureScaled(arg1, 7, arg0, sp8, spC, gFloatZero, temp_f2, farg3 - (temp_f1_9 + getPictureHeight(arg1, 3)));
-  temp_f1_10 = getPictureWidth(arg1, 0);
-  sp8 = farg0 + temp_f1_10;
-  temp_f27 = (farg2 - temp_f1_10) - getPictureWidth(arg1, 1);
-  temp_f1_11 = getPictureHeight(arg1, 0);
-  spC = farg1 - temp_f1_11;
-  drawPictureScaled(arg1, 8, arg0, (0, sp8), spC, gFloatZero, temp_f27, (farg3 - temp_f1_11) - getPictureHeight(arg1, 2));
+void drawUiFrameAt(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+    struct {
+        f32 x;
+        f32 y;
+    } pos;
+    f32 w;
+    f32 h;
+    f32 t;
+
+    w = getPictureWidth(arg1, 0);
+    h = getPictureHeight(arg1, 0);
+    pos.x = farg0;
+    pos.y = farg1;
+    drawPictureScaled(arg1, 0, arg0, pos.x, pos.y, gFloatZero, w, h);
+
+    w = getPictureWidth(arg1, 1);
+    pos.x = (farg0 + farg2) - w;
+    pos.y = farg1;
+    h = getPictureHeight(arg1, 1);
+    drawPictureScaled(arg1, 1, arg0, pos.x, pos.y, gFloatZero, w, h);
+
+    w = getPictureWidth(arg1, 2);
+    t = getPictureHeight(arg1, 2);
+    pos.x = farg0;
+    pos.y = t + (farg1 - farg3);
+    h = getPictureHeight(arg1, 2);
+    drawPictureScaled(arg1, 2, arg0, pos.x, pos.y, gFloatZero, w, h);
+
+    w = getPictureWidth(arg1, 3);
+    pos.x = (farg0 + farg2) - w;
+    t = getPictureHeight(arg1, 3);
+    pos.y = t + (farg1 - farg3);
+    h = getPictureHeight(arg1, 3);
+    drawPictureScaled(arg1, 3, arg0, pos.x, pos.y, gFloatZero, w, h);
+
+    t = getPictureWidth(arg1, 0);
+    pos.x = farg0 + t;
+    pos.y = farg1;
+    w = farg2 - (t + getPictureWidth(arg1, 1));
+    h = getPictureHeight(arg1, 0);
+    drawPictureScaled(arg1, 4, arg0, pos.x, pos.y, gFloatZero, w, h);
+
+    t = getPictureWidth(arg1, 2);
+    pos.x = farg0 + t;
+    w = farg2 - (t + getPictureWidth(arg1, 3));
+    h = getPictureHeight(arg1, 2);
+    pos.y = h + (farg1 - farg3);
+    drawPictureScaled(arg1, 5, arg0, pos.x, pos.y, gFloatZero, w, h);
+
+    w = getPictureWidth(arg1, 0);
+    t = getPictureHeight(arg1, 0);
+    pos.x = farg0;
+    pos.y = farg1 - t;
+    h = farg3 - (t + getPictureHeight(arg1, 2));
+    drawPictureScaled(arg1, 6, arg0, pos.x, pos.y, gFloatZero, w, h);
+
+    w = getPictureWidth(arg1, 1);
+    pos.x = (farg0 + farg2) - w;
+    t = getPictureHeight(arg1, 1);
+    pos.y = farg1 - t;
+    h = farg3 - (t + getPictureHeight(arg1, 3));
+    drawPictureScaled(arg1, 7, arg0, pos.x, pos.y, gFloatZero, w, h);
+
+    t = getPictureWidth(arg1, 0);
+    pos.x = farg0 + t;
+    w = (farg2 - t) - getPictureWidth(arg1, 1);
+    t = getPictureHeight(arg1, 0);
+    pos.y = farg1 - t;
+    h = (farg3 - t) - getPictureHeight(arg1, 2);
+    drawPictureScaled(arg1, 8, arg0, pos.x, pos.y, gFloatZero, w, h);
 }
 #pragma scheduling on
 extern f64 sin(f32);
@@ -2478,11 +2481,13 @@ void fn_8000E3B4(s32 arg0) {
             break;
         case 7:
             {
+                f32 barX;
                 f32 xStart;
                 a = hudBarColorForPercent(*(s32 *)(entry + 0x2c));
                 drawHudBarRow(entry, a, x0 + inset, y1);
-                xStart = (x0 + inset) + (f32)*(s32 *)(entry + 0x34) * 89.0f / 100.0f;
-                drawSolidQuad(color, xStart, y1 + 17.0f * half, (89.0f + (x0 + inset)) - xStart, 17.0f);
+                barX = x0 + inset;
+                xStart = barX + 89.0f * (f32)*(s32 *)(entry + 0x34) / 100.0f;
+                drawSolidQuad(color, xStart, y1 + 17.0f * half, (89.0f + barX) - xStart, 17.0f);
             }
             break;
         case 8:
