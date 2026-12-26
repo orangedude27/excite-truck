@@ -1464,6 +1464,10 @@ extern "C" void seedRngSlot(int, int, int);
 extern "C" void setGameFrameCount(int);
 extern "C" int gameLoopWantsRestart(void);
 extern "C" int isReplayModeActive(void);
+/* Reset the whole race scene for a (re)start: clear the tuning, terrain-weight,
+ * RNG, camera, collision, AI, audio and weather state, re-seed the RNGs from the
+ * timer, re-run the pre-race initialisers, bump the race step counter and notify
+ * every manager, registered element and physics listener. */
 extern "C" void resetRaceScene(void)
 {
   /* Dispatch virtual slot 0x10 (3rd declared method; MWCC keeps 2 hidden vtable
@@ -1476,7 +1480,7 @@ extern "C" void resetRaceScene(void)
   };
   extern float animLerpFraction;
   int i;
-  int old;
+  int previousStep;
   gRotationSweepIndex = 0;
   animLerpFraction = 1.0f;
   gPendingTuningReset = 0;
@@ -1488,9 +1492,9 @@ extern "C" void resetRaceScene(void)
     fn_80177814(&sRngSeedScratch1);
     fn_80177814(&sRngSeedScratch2);
   }
-  seedRngSlot(4, sRngSeedScratch0, *((int *) (((char *) (&sRngSeedScratch0)) + 4)));
-  seedRngSlot(3, sRngSeedScratch1, *((int *) (((char *) (&sRngSeedScratch1)) + 4)));
-  seedRngSlot(5, sRngSeedScratch2, *((int *) (((char *) (&sRngSeedScratch2)) + 4)));
+  seedRngSlot(4, ((int *) (&sRngSeedScratch0))[0], ((int *) (&sRngSeedScratch0))[1]);
+  seedRngSlot(3, ((int *) (&sRngSeedScratch1))[0], ((int *) (&sRngSeedScratch1))[1]);
+  seedRngSlot(5, ((int *) (&sRngSeedScratch2))[0], ((int *) (&sRngSeedScratch2))[1]);
   setGameFrameCount(0);
   resetMorphGroups();
   __AXDSPInitCallback_801B8BE8();
@@ -1533,9 +1537,9 @@ extern "C" void resetRaceScene(void)
     s_weatherInit[7] = 0;
     s_weatherInit[6] = 0;
   }
-  old = raceStepCount;
-  raceStepCount = old + 1;
-  rearmAiCarProximityRecords(old);
+  previousStep = raceStepCount;
+  raceStepCount = previousStep + 1;
+  rearmAiCarProximityRecords(previousStep);
   resetAwardsAndRefreshFlags();
   resetActionSequenceEffect();
   initDebugActionTimeline();
