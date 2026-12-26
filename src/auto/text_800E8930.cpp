@@ -4915,7 +4915,6 @@ extern "C" void setSoundId(void *sound, int soundId) {
     sound = ((BasicSoundVt *)sound)->GetPlayer();
     ((SoundPlayerVt *)sound)->soundId = soundId;
 }
-extern int sndDummyValue;
 /* The nw4r sound library's shared dummy value, used as a default target by
    several sound-library pointers. */
 #define s_sndDummy sndDummyValue
