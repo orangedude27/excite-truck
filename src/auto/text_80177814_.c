@@ -1072,7 +1072,7 @@ char s_stateBuf32F0[0x840];
 extern char sMessagePool[];
 extern int physicsDebugStreamOffset;
 extern int sRngSeedScratch0;
-extern int lbl_8055E420;
+extern int sRngSeedScratch1;
 extern int lbl_8055E428;
 extern int raceCarCount;
 extern unsigned char gGlobalModeFlag;
@@ -1160,7 +1160,7 @@ void fn_80178DD4(int arg0)
   PumpSystemTasks();
   enterReplayMode();
   fn_80177814(&sRngSeedScratch0);
-  fn_80177814(&lbl_8055E420);
+  fn_80177814(&sRngSeedScratch1);
   fn_80177814(&lbl_8055E428);
   value = operatorNew(0x68, s_str220);
   if (value != 0)
@@ -1171,8 +1171,8 @@ void fn_80178DD4(int arg0)
   memset(s_stateBuf32F0, 0, 0x840);
   field = (int *) (&sRngSeedScratch0);
   seedRngSlot(4, sRngSeedScratch0, field[1]);
-  field = (int *) (&lbl_8055E420);
-  seedRngSlot(3, lbl_8055E420, field[1]);
+  field = (int *) (&sRngSeedScratch1);
+  seedRngSlot(3, sRngSeedScratch1, field[1]);
   field = (int *) (&lbl_8055E428);
   seedRngSlot(5, lbl_8055E428, field[1]);
   for (i = 0; i < 4; i++)
@@ -1273,8 +1273,8 @@ void fn_80178DD4(int arg0)
   registerReplayEventHandler(9, (void *) handleReplayTextCommand);
   field = (int *) (&sRngSeedScratch0);
   seedRngSlot(4, sRngSeedScratch0, field[1]);
-  field = (int *) (&lbl_8055E420);
-  seedRngSlot(3, lbl_8055E420, field[1]);
+  field = (int *) (&sRngSeedScratch1);
+  seedRngSlot(3, sRngSeedScratch1, field[1]);
   seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
   PumpSystemTasks();
   resetRaceScene();
@@ -1485,11 +1485,11 @@ extern "C" void resetRaceScene(void)
   if (isReplayModeActive() != 0)
   {
     fn_80177814(&sRngSeedScratch0);
-    fn_80177814(&lbl_8055E420);
+    fn_80177814(&sRngSeedScratch1);
     fn_80177814(&lbl_8055E428);
   }
   seedRngSlot(4, sRngSeedScratch0, *((int *) (((char *) (&sRngSeedScratch0)) + 4)));
-  seedRngSlot(3, lbl_8055E420, *((int *) (((char *) (&lbl_8055E420)) + 4)));
+  seedRngSlot(3, sRngSeedScratch1, *((int *) (((char *) (&sRngSeedScratch1)) + 4)));
   seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
   setGameFrameCount(0);
   resetMorphGroups();
