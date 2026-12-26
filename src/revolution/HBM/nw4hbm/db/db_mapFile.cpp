@@ -91,10 +91,10 @@ bool MapFile_Exists(void) { return sMapFileList ? true : false; }
 /* Reads one character from a memory buffer. */
 static u8 GetCharOnMem_(u8 const* buf) { return *buf; }
 
+/* Reads one byte from the DVD-backed map file at a mapped address, refilling the
+   0x200-byte cache block (32-byte aligned read with interrupts disabled) when the
+   address falls outside the cached range. */
 static u8 GetCharOnDvd_(u8 const* fileAddress) {
-    /* Reads one byte from the DVD-backed map file at a mapped address, refilling
-       the 0x200-byte cache block (32-byte aligned read with interrupts disabled)
-       when the address falls outside the cached range. */
     u32 endOffset;
     s32 blockOffset;
     s32 const bufferOffset = sMapBufOffset;
