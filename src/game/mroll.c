@@ -1733,7 +1733,7 @@ extern char lbl_80342840[];
 extern char lbl_8055BD60;
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80242738(void *arg0, s32 arg1)
+void MRoll_initControllerScreen(void *arg0, s32 arg1)
 {
     struct MRollSlot {
         u8 *widget;
