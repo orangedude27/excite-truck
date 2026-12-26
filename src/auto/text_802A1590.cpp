@@ -717,7 +717,7 @@ extern "C" f32 lbl_80564730, lbl_80564748, lbl_8056474C, lbl_80564750;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void fn_802A1F88(void *arg0) {
+extern "C" void updateCarTrailScroll(void *arg0) {
     register f32 step;
     register f32 bound;
     register f32 max;
@@ -1411,7 +1411,7 @@ extern "C" void* __dt__14CollisionSpaceFv_802A3370(void* self, s32 shouldDelete)
     return self;
 }
 
-extern "C" void fn_802A33D4(const void *arg0, const void *arg1, s32 arg2)
+extern "C" void fn_802A33D4(void *arg0, const void *arg1, s32 arg2)
 {
   f32 limit;
   f32 value;
@@ -1442,8 +1442,8 @@ extern "C" void fn_802A33D4(const void *arg0, const void *arg1, s32 arg2)
     }
   }
   {
-    s32 a1 = *((s32 *) (item + 0x80));
     s32 a0 = *((s32 *) (item + 0x7C));
+    s32 a1 = *((s32 *) (item + 0x80));
     a[0] = a0;
     a[1] = a1;
     a[2] = *((s32 *) (item + 0x84));
