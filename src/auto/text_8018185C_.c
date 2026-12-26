@@ -374,6 +374,7 @@ static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
 
 #pragma push
 #pragma processor 750
+#pragma scheduling on
 #pragma pool_strings off
 #pragma readonly_strings off
 #pragma cplusplus on
@@ -451,7 +452,7 @@ extern "C" void fn_80181AFC(void)
         addFloatSliderRow((int)"Nonboost slowdown", (int)&alternateTruckParams[12], lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
     }
 
-    if (isDifficultySettingOn("unlimited_turbo")) {
+    if (isDifficultySettingOn((void *)"unlimited_turbo")) {
         alternateTruckParams[3] = lbl_80561CAC;
     } else {
         alternateTruckParams[3] = turboBurn;
