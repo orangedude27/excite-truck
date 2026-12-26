@@ -42,7 +42,7 @@ extern void *memset(void*, int, unsigned long);
 extern char lbl_802FD618[];
 extern char lbl_802FD6CC[];
 extern char lbl_802FD6C0[];
-extern char lbl_80358508[];
+extern char sTruckDrawRecords[];
 extern char lbl_80558C70[8];
 extern char lbl_80558C78[8];
 extern char lbl_80558C80[8];
@@ -165,7 +165,7 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  } else ++sTrackMarkerRefs;
  alloc=s_trackmap_val;
  if(isResourceRegistered(alloc)) {
- p=lbl_80358508+arg0*0x48;
+ p=sTruckDrawRecords+arg0*0x48;
  *(int*)p=-2; *(int*)(p+4)=-2; *(int*)(p+8)=-2; *(int*)(p+12)=-2; *(int*)(p+20)=-2; *(int*)(p+24)=-2;
  resource=getValueFile(alloc);
  node=((Res*)resource)->get(s_TrackMap);
