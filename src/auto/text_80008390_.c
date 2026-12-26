@@ -530,43 +530,46 @@ void updateReplayOverlay(s32 inputAction) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+/* Debug replay loop: shows the "debug replay!" overlay with the movie A/B ticks and the current
+   time, and handles pad keys that set A/B points, reset, queue playback, toggle recording/demo
+   and camera modes until ESC quits. */
 void updateDebugReplay(void)
 {
-  char buf[0x50];
-  char tmp[0x30];
-  float spC;
-  float sp8;
-  char *p27;
-  int var_r26;
-  unsigned int var_r25;
-  int var_r24;
-  int var_r31;
-  float var_f1;
-  float var_f25;
-  float var_f24;
+  char movieName[0x50];
+  char viewMatrix[0x30];
+  float playbackStart;
+  float playbackEnd;
+  char *replayStrings;
+  int quitRequested;
+  unsigned int lastPhysicsReady;
+  int audioRestartPending;
+  int inPlaybackRange;
+  float gameTime;
+  float textX;
+  float textY;
   extern char gReplayStrings[];
   extern int sScreenWidth;
   extern int sScreenHeight;
   extern float sOneFloatConst;
   extern float sThousandFloatConst;
   extern float sFovConst;
-  p27 = gReplayStrings;
-  Abend_Log((void *) (0x1B0 + p27));
+  replayStrings = gReplayStrings;
+  Abend_Log((void *) (0x1B0 + replayStrings));
   setGameFlowState(1);
   setCscriptDemoActive(1);
-  var_r26 = 0;
+  quitRequested = 0;
   __AXDSPInitCallback_801769E0();
   restartPhysicsFade();
   beginCscriptMovieRecording();
-  var_r25 = isPhysicsReady() == 0;
-  var_r24 = 0;
-  while (var_r26 == 0)
+  lastPhysicsReady = isPhysicsReady() == 0;
+  audioRestartPending = 0;
+  while (quitRequested == 0)
   {
-    unsigned int t = (unsigned int) isPhysicsReady();
-    if (t != var_r25)
+    unsigned int physicsReady = (unsigned int) isPhysicsReady();
+    if (physicsReady != lastPhysicsReady)
     {
-      var_r25 = t;
-      if (t == 0)
+      lastPhysicsReady = physicsReady;
+      if (physicsReady == 0)
       {
         resumeSoundManager();
       }
@@ -580,72 +583,72 @@ void updateDebugReplay(void)
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     updateGameFrame(1, 0);
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
-    initDefaultViewMatrix((void *) tmp);
-    DrawList_loadMatrix((void *) tmp);
+    initDefaultViewMatrix((void *) viewMatrix);
+    DrawList_loadMatrix((void *) viewMatrix);
     setCameraProjection(sOneFloatConst, sThousandFloatConst, sFovConst);
-    spC = 0.0f;
-    sp8 = 0.0f;
-    getPlaybackRangeSeconds(&spC, &sp8);
-    var_f1 = getGameTimeSeconds();
-    var_r31 = 0;
-    if ((var_f1 >= spC) && (var_f1 <= sp8))
+    playbackStart = 0.0f;
+    playbackEnd = 0.0f;
+    getPlaybackRangeSeconds(&playbackStart, &playbackEnd);
+    gameTime = getGameTimeSeconds();
+    inPlaybackRange = 0;
+    if ((gameTime >= playbackStart) && (gameTime <= playbackEnd))
     {
-      var_r31 = 1;
+      inPlaybackRange = 1;
     }
-    if ((isCscriptMoviePlayingBack() == 0) || (var_r31 == 0))
+    if ((isCscriptMoviePlayingBack() == 0) || (inPlaybackRange == 0))
     {
-      var_f25 = (0.5f * ((float) sScreenWidth)) - 20.0f;
-      var_f24 = (0.5f * ((float) sScreenHeight)) - 20.0f;
-      drawUITextf(-1, 10, sTimeFormat, sOneFloatConst, var_f25, var_f24, var_f1);
-      var_f24 += -25.0f;
+      textX = (0.5f * ((float) sScreenWidth)) - 20.0f;
+      textY = (0.5f * ((float) sScreenHeight)) - 20.0f;
+      drawUITextf(-1, 10, sTimeFormat, sOneFloatConst, textX, textY, gameTime);
+      textY += -25.0f;
       if (isCscriptRecordingActive() != 0)
       {
-        drawUITextf((int) 0xFFFF0000, 10, sRecordingString, sOneFloatConst, var_f25, var_f24);
+        drawUITextf((int) 0xFFFF0000, 10, sRecordingString, sOneFloatConst, textX, textY);
       }
-      var_f24 += -25.0f;
+      textY += -25.0f;
       if (isCscriptRecordingActive() == 0)
       {
-        drawUITextf((int) 0xFF8040FF, 10, p27 + 0x1C0, sOneFloatConst, var_f25, var_f24, spC);
+        drawUITextf((int) 0xFF8040FF, 10, replayStrings + 0x1C0, sOneFloatConst, textX, textY, playbackStart);
       }
-      var_f24 += -25.0f;
+      textY += -25.0f;
       if (isCscriptRecordingActive() == 0)
       {
-        drawUITextf((int) 0xFF4080FF, 10, p27 + 0x1CC, sOneFloatConst, var_f25, var_f24, sp8);
+        drawUITextf((int) 0xFF4080FF, 10, replayStrings + 0x1CC, sOneFloatConst, textX, textY, playbackEnd);
       }
     }
     DrawList_shutdown();
     updateFrameDeltaTime();
     initPadStates();
     endFrameFlush();
-    if (var_r24 != 0)
+    if (audioRestartPending != 0)
     {
-      var_r24 = 0;
+      audioRestartPending = 0;
       __AXDSPInitCallback_801769E0();
     }
     if (isInputPending() != 0)
     {
-      int code = readLatestKey();
-      switch ((unsigned short) code)
+      int key = readLatestKey();
+      switch ((unsigned short) key)
       {
         case 0x1B:
-          var_r26 = 1;
+          quitRequested = 1;
           break;
 
         case 0x2C:
           break;
 
         case 0x31:
-          setMoviePlayStartTick(var_f1);
-          Abend_Log((void *) (p27 + 0x1D8));
+          setMoviePlayStartTick(gameTime);
+          Abend_Log((void *) (replayStrings + 0x1D8));
           break;
 
         case 0x32:
-          setCscriptMovieEndTick(var_f1);
-          Abend_Log((void *) (p27 + 0x1EC));
+          setCscriptMovieEndTick(gameTime);
+          Abend_Log((void *) (replayStrings + 0x1EC));
           break;
 
         case 0x2B:
-          Abend_Log((void *) (p27 + 0x200));
+          Abend_Log((void *) (replayStrings + 0x200));
           resetMoviePlaybackState();
           break;
 
@@ -654,17 +657,17 @@ void updateDebugReplay(void)
           endCscriptMovieRecording();
           __AXDSPInitCallback_801769E0();
           restartPhysicsFade();
-          if ((code & 0xFFFF) == 0x30)
+          if ((key & 0xFFFF) == 0x30)
           {
-            int v = sMoviePlayCount;
-            sMoviePlayCount = v + 1;
-            sprintf(buf, sMovieNameFormat, v);
-            queueMoviePlayback(buf);
-            Abend_Log((void *) (p27 + 0x218), buf);
+            int movieIndex = sMoviePlayCount;
+            sMoviePlayCount = movieIndex + 1;
+            sprintf(movieName, sMovieNameFormat, movieIndex);
+            queueMoviePlayback(movieName);
+            Abend_Log((void *) (replayStrings + 0x218), movieName);
           }
           else
           {
-            Abend_Log((void *) (p27 + 0x23C));
+            Abend_Log((void *) (replayStrings + 0x23C));
           }
           requestCameraMode(0x19, 0, 1);
           break;
@@ -690,7 +693,7 @@ void updateDebugReplay(void)
           break;
 
         case 0x73:
-          var_r24 = 1;
+          audioRestartPending = 1;
           setMoviePlayFlag(0);
           Sound_start();
           break;
