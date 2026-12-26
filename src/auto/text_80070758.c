@@ -943,7 +943,6 @@ typedef struct {
     u32 lastAllpassMaxLength[3];
 } AXFX_REVERBHI_EXP_FREE_VIEW;
 
-extern u8 btmControlBlock[];
 extern u8 btmSetDiscoverabilityLogStr[];
 extern char btmWarningSetEventFilterFailedStr[];
 __declspec(section ".sdata") extern u8 lbl_80560D30[];
