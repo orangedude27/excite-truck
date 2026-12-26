@@ -31,7 +31,7 @@ extern "C" {
     char *strchr(const char *, int);
     float getDifficultySettingFloat(const char *);
     extern char strConfigKey, strRjPlonKey, strMinSfKey, strMaxSfKey;
-    extern float kCrazylineWidDefault, kLonMinus100Default, lbl_805618AC, lbl_805618B0, lbl_805618B4;
+    extern float kCrazylineWidDefault, kLonMinus100Default, kLonMinus1000Default, lbl_805618B0, lbl_805618B4;
     extern float lbl_805618B8, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
 }
 class Dummy80165B78 {
@@ -264,7 +264,7 @@ extern char *strchr(const char *, int);
 extern float getDifficultySettingFloat(const char *);
 extern float kCrazylineWidDefault;
 extern float kLonMinus100Default;
-extern float lbl_805618AC;
+extern float kLonMinus1000Default;
 extern float lbl_805618B0;
 extern float lbl_805618B4;
 extern float lbl_805618B8;
@@ -302,9 +302,9 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0x38) = value;
     value = obj->getFloatDefault("suicide_lon", *(float *)((char *)&gTuningParams + 0x2c));
     *(float *)((char *)&gTuningParams + 0x30) = value;
-    value = obj->getFloatDefault("low_gravity_lon", lbl_805618AC);
+    value = obj->getFloatDefault("low_gravity_lon", kLonMinus1000Default);
     *(float *)((char *)&gTuningParams + 0x44) = value;
-    value = obj->getFloatDefault("tree_destroy_lon", lbl_805618AC);
+    value = obj->getFloatDefault("tree_destroy_lon", kLonMinus1000Default);
     *(float *)((char *)&gTuningParams + 0x40) = value;
     value = obj->getFloat("freeze_orbit_lon");
     *(float *)((char *)&gTuningParams + 0x48) = value;
