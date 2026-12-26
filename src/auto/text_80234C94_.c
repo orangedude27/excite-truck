@@ -764,7 +764,7 @@ void addDynoTexEntry(DynoTexPool *namePool, int userValue, const char *name) {
 
 #pragma push
 #pragma processor 750
-extern float lbl_805636C8;
+extern float sFloatStateSentinel;
 extern void* markTextureSlotUsed(int);
 extern float setFloatStateStub(float);
 #pragma opt_propagation off
@@ -802,7 +802,7 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
         offset += 0x2C;
     }
     if (drawHandle == -2) return;
-    scale = setFloatStateStub(lbl_805636C8);
+    scale = setFloatStateStub(sFloatStateSentinel);
     if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uRight = sArtZeroFloat; else uRight = sArtOneFloat;
     if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uLeft = sArtOneFloat; else uLeft = sArtZeroFloat;
     spanY = (float)height;
