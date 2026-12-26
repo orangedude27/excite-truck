@@ -1106,159 +1106,159 @@ extern "C" s32 fn_80241354(void *arg0, s32 arg1)
   s32 direction = arg1;
   s32 active = 0;
   void *child;
-  char c;
-  int n;
-  char *dst;
-  char *src;
   int count;
   int index;
   int frame;
   int boundary;
-  float k5;
-  float temp;
-  float start;
-  float end;
-  float t;
-  float curve;
   int result;
-  result = ((int (*)(void *)) (*((void **) ((*(char **) (base + 0x0C)) + 0x10))))(arg0);
+  result = ((MRollSelector *) arg0)->v2();
   if (result != 0)
   {
     active = 1;
     switch (direction)
     {
       case 0x127:
+      {
         index = (*((int *) (base + 0x2C))) + 1;
         *((int *) (base + 0x2C)) = index;
         count = *((int *) (((char *) (*((void **) (base + 0x28)))) + 0x98));
         boundary = 0;
         if (index >= count)
-      {
-        *((int *) (base + 0x2C)) = count - 1;
-        boundary = 1;
-      }
+        {
+          *((int *) (base + 0x2C)) = count - 1;
+          boundary = 1;
+        }
         if (boundary != 0)
-      {
-        suppressUiKeySound();
-        playUiSound(1);
-        goto done;
-      }
+        {
+          suppressUiKeySound();
+          playUiSound(1);
+          goto done;
+        }
         if ((*((void **) (base + 0x28))) != 0)
-      {
-        index = *((volatile int *) (base + 0x2C));
-        child = getVehicleSlotRecord(*((void **) (base + 0x28)), *((int *) (base + 0x3C)));
-        *((int *) (((char *) child) + 4)) = index;
-      }
+        {
+          index = *((volatile int *) (base + 0x2C));
+          child = getVehicleSlotRecord(*((void **) (base + 0x28)), *((int *) (base + 0x3C)));
+          *((int *) (((char *) child) + 4)) = index;
+        }
         index = *((int *) (base + 0x2C));
         *((signed char *) (base + 0x5C)) = 0;
         if ((index >= 0) && (index < (*((int *) (((char *) (*((void **) (base + 0x28)))) + 0x98)))))
-      {
-        child = *((void **) ((((char *) (*((void **) (base + 0x28)))) + 0x64) + (index * 4)));
-        *(*((void ***) (base + 0x34))) = child;
-        setMenuIconSelectionValue(*((void **) (base + 0x38)), child);
-        ((int (*)(void *, int, char *, ...)) boundedSprintf)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
-        src = (char *) getLocalizedText(base + 0x5C);
-        dst = base + 0x5C;
-        n = 0x40;
-        goto copy_body_forward;
-        copy_check_forward:
-        if ((--n) <= 0)
         {
-          dst[-1] = 0;
-          goto copy_done_forward;
-        }
+          char c;
+          int n;
+          char *dst;
+          char *src;
+          child = *((void **) ((((char *) (*((void **) (base + 0x28)))) + 0x64) + (index * 4)));
+          *(*((void ***) (base + 0x34))) = child;
+          setMenuIconSelectionValue(*((void **) (base + 0x38)), child);
+          ((int (*)(void *, int, char *, ...)) boundedSprintf)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
+          src = (char *) getLocalizedText(base + 0x5C);
+          dst = base + 0x5C;
+          n = 0x40;
+          goto copy_body_forward;
+          copy_check_forward:
+          if ((--n) <= 0)
+          {
+            dst[-1] = 0;
+            goto copy_done_forward;
+          }
 
-        copy_body_forward:
-        c = *(src++);
+          copy_body_forward:
+          c = *(src++);
 
-        *(dst++) = c;
-        if (((signed char) c) != 0)
-        {
-          goto copy_check_forward;
+          *(dst++) = c;
+          if (((signed char) c) != 0)
+          {
+            goto copy_check_forward;
+          }
+          copy_done_forward:
+          ;
         }
-        copy_done_forward:
-        ;
-      }
         **((int **) (base + 0x30)) = *((int *) (base + 0x2C));
         frame = (int) (getActiveTimeSeconds() * 1000.0f);
-        temp = ((float) (frame - (*((int *) (base + 0x48))))) / 250.0f;
-        t = (1.0f < temp) ? (1.0f) : (temp);
+        float temp = ((float) (frame - (*((int *) (base + 0x48))))) / 250.0f;
+        float t = (1.0f < temp) ? (1.0f) : (temp);
         t = (t > 0.0f) ? (t) : (0.0f);
-        curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
-        k5 = 5.0f;
+        float curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
         *((int *) (base + 0x48)) = frame;
-        *((float *) (base + 0x58)) = k5;
-        end = *((float *) (base + 0x50));
-        start = *((float *) (base + 0x4C));
+        *((float *) (base + 0x58)) = 5.0f;
+        float end = *((float *) (base + 0x50));
+        float start = *((float *) (base + 0x4C));
         *((float *) (base + 0x4C)) = start + (curve * (end - start));
         *((float *) (base + 0x50)) = (float) (*((int *) (base + 0x2C)));
         break;
+      }
 
       case 0x125:
+      {
         index = (*((int *) (base + 0x2C))) - 1;
         *((int *) (base + 0x2C)) = index;
         boundary = 0;
         if (index < 0)
-      {
-        *((int *) (base + 0x2C)) = 0;
-        boundary = 1;
-      }
+        {
+          *((int *) (base + 0x2C)) = 0;
+          boundary = 1;
+        }
         if (boundary != 0)
-      {
-        suppressUiKeySound();
-        playUiSound(1);
-        goto done;
-      }
+        {
+          suppressUiKeySound();
+          playUiSound(1);
+          goto done;
+        }
         if ((*((void **) (base + 0x28))) != 0)
-      {
-        index = *((volatile int *) (base + 0x2C));
-        child = getVehicleSlotRecord(*((void **) (base + 0x28)), *((int *) (base + 0x3C)));
-        *((int *) (((char *) child) + 4)) = index;
-      }
+        {
+          index = *((volatile int *) (base + 0x2C));
+          child = getVehicleSlotRecord(*((void **) (base + 0x28)), *((int *) (base + 0x3C)));
+          *((int *) (((char *) child) + 4)) = index;
+        }
         index = *((int *) (base + 0x2C));
         *((signed char *) (base + 0x5C)) = 0;
         if ((index >= 0) && (index < (*((int *) (((char *) (*((void **) (base + 0x28)))) + 0x98)))))
-      {
-        child = *((void **) ((((char *) (*((void **) (base + 0x28)))) + 0x64) + (index * 4)));
-        *(*((void ***) (base + 0x34))) = child;
-        setMenuIconSelectionValue(*((void **) (base + 0x38)), child);
-        ((int (*)(void *, int, char *, ...)) boundedSprintf)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
-        src = (char *) getLocalizedText(base + 0x5C);
-        dst = base + 0x5C;
-        n = 0x40;
-        goto copy_body_backward;
-        copy_check_backward:
-        if ((--n) <= 0)
         {
-          dst[-1] = 0;
-          goto copy_done_backward;
-        }
+          char c;
+          int n;
+          char *dst;
+          char *src;
+          child = *((void **) ((((char *) (*((void **) (base + 0x28)))) + 0x64) + (index * 4)));
+          *(*((void ***) (base + 0x34))) = child;
+          setMenuIconSelectionValue(*((void **) (base + 0x38)), child);
+          ((int (*)(void *, int, char *, ...)) boundedSprintf)(base + 0x5C, 0x40, lbl_8034287C, (*((int *) (base + 0x2C))) + 1);
+          src = (char *) getLocalizedText(base + 0x5C);
+          dst = base + 0x5C;
+          n = 0x40;
+          goto copy_body_backward;
+          copy_check_backward:
+          if ((--n) <= 0)
+          {
+            dst[-1] = 0;
+            goto copy_done_backward;
+          }
 
-        copy_body_backward:
-        c = *(src++);
+          copy_body_backward:
+          c = *(src++);
 
-        *(dst++) = c;
-        if (((signed char) c) != 0)
-        {
-          goto copy_check_backward;
+          *(dst++) = c;
+          if (((signed char) c) != 0)
+          {
+            goto copy_check_backward;
+          }
+          copy_done_backward:
+          ;
         }
-        copy_done_backward:
-        ;
-      }
         **((int **) (base + 0x30)) = *((int *) (base + 0x2C));
         frame = (int) (getActiveTimeSeconds() * 1000.0f);
-        temp = ((float) (frame - (*((int *) (base + 0x48))))) / 250.0f;
-        t = (1.0f < temp) ? (1.0f) : (temp);
+        float temp = ((float) (frame - (*((int *) (base + 0x48))))) / 250.0f;
+        float t = (1.0f < temp) ? (1.0f) : (temp);
         t = (t > 0.0f) ? (t) : (0.0f);
-        curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
-        k5 = 5.0f;
+        float curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
         *((int *) (base + 0x48)) = frame;
-        *((float *) (base + 0x54)) = k5;
-        end = *((float *) (base + 0x50));
-        start = *((float *) (base + 0x4C));
+        *((float *) (base + 0x54)) = 5.0f;
+        float end = *((float *) (base + 0x50));
+        float start = *((float *) (base + 0x4C));
         *((float *) (base + 0x4C)) = start + (curve * (end - start));
         *((float *) (base + 0x50)) = (float) (*((int *) (base + 0x2C)));
         break;
+      }
 
       default:
 
@@ -1929,7 +1929,7 @@ extern "C" void Abend_Panic(char *, ...);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-extern "C" void fn_80242B1C(void *arg0) {
+extern "C" void MRoll_updateControllerScreen(void *arg0) {
     register unsigned refreshIndex;
     s32 mode;
     s32 i, selected, selectedValue, current, previous;
