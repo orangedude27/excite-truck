@@ -43,7 +43,7 @@ __declspec(section ".sdata") extern const char s_link_tag[];
 __declspec(section ".sdata") extern const char s_link_bone_i[];
 __declspec(section ".sdata") extern const char s_link_bone_j[];
 __declspec(section ".sdata") extern const char s_link_linear[];
-__declspec(section ".sdata") extern const char lbl_8055C698[];
+__declspec(section ".sdata") extern const char s_link_planar[];
 __declspec(section ".sdata") extern const char lbl_8055C6A0[];
 __declspec(section ".sdata") extern const char lbl_8055C6A8[];
 __declspec(section ".sdata") extern const char lbl_8055C6B0[];
@@ -286,7 +286,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *file, File_8027
           entry->id1 = child->getInt(s_link_bone_i);
           entry->id2 = child->getInt(s_link_bone_j);
           entry->f8 = child->getFloat(s_link_linear);
-          entry->fC = child->getFloat(lbl_8055C698);
+          entry->fC = child->getFloat(s_link_planar);
           entry->f10 = child->getFloatDefault(lbl_8055C6A0, 0.0f);
           if ((entry->id1 < 1) || (entry->id1 >= 0xA2))
           {
