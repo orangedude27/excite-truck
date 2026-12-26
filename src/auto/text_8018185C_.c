@@ -3577,7 +3577,6 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
 
   return 0x44;
 }
-#pragma scheduling on
 #pragma cplusplus reset
 /* Build an identity 3x4 transform (identity rotation, zero translation) and,
  * if the object has a debug-draw handle at +0x26C4, draw its wireframe through
