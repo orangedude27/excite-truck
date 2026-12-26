@@ -22,7 +22,6 @@ typedef struct {
     s32             vehicleId;      /* 0x000: vehicle number */
     unsigned char   state[0x2B4];   /* 0x004: the state block */
 } CarStateEntry;                    /* 0x2B8 */
-#pragma opt_propagation off
 void initCarStateEntryFields(arg0)
 void *arg0;
 {
