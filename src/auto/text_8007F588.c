@@ -3051,7 +3051,7 @@ void btm_sec_auth_complete(register UINT16 handle, register UINT8 status) {
 
 /* Handles master-key completion by logging and notifying the registered callback. */
 void btm_sec_mkey_comp_event(u16 handle, u8 status, u8 event) {
-    extern char lbl_80316EB0[];
+    extern char secMgrMkeyCompStr[];
     extern u8 lbl_80560D40;
     extern u8 lbl_80560D41;
     extern u8 lbl_80560D42;
@@ -3071,7 +3071,7 @@ void btm_sec_mkey_comp_event(u16 handle, u8 status, u8 event) {
     fallback_bd_addr[5] = lbl_80560D45;
 
     if (btmControlBlock[0x27C0] >= 4) {
-        bteLogMsg2(0xD0003, lbl_80316EB0, status,
+        bteLogMsg2(0xD0003, secMgrMkeyCompStr, status,
                     device != 0 ? ((u8 *)device)[0x7F] : 0);
     }
 
