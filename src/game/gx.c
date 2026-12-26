@@ -1462,7 +1462,7 @@ extern void gxLoadDefaultIndTexMtx(void);
 
 #pragma push
 #pragma opt_lifetimes on
-int fn_802D0514(const void *source)
+int gxAllocTransformRecord(const void *source)
 {
   unsigned int __rise;
   unsigned int b;

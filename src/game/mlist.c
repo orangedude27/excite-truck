@@ -7,7 +7,7 @@ extern int getTextureSlotFilter(int);
 extern char lbl_8034BBE0[];
 extern float lbl_80564F58;
 extern float lbl_80564F5C;
-extern int fn_802D0514(int);
+extern int gxAllocTransformRecord(int);
 extern unsigned char *gAXDmaBuffer;
 // Shared draw context: per-object type/visibility flags at +0x00, draw-entry handles at +0x64.
 #define gDrawContext gAXDmaBuffer
@@ -340,7 +340,7 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
     id[0] = lbl_80564F58; id[1] = lbl_80564F5C; id[2] = lbl_80564F5C; id[3] = lbl_80564F5C;
     id[4] = lbl_80564F58; id[5] = lbl_80564F5C; id[6] = lbl_80564F5C; id[7] = lbl_80564F5C;
     id[8] = lbl_80564F58; id[9] = lbl_80564F5C; id[10] = lbl_80564F5C; id[11] = lbl_80564F5C;
-    v = ((int (*)(void *))fn_802D0514)(id);
+    v = ((int (*)(void *))gxAllocTransformRecord)(id);
     drawCtx->handles[0] = v;
 
     p = arg2;
@@ -348,7 +348,7 @@ void fn_802CD37C(void *arg0, void *arg1, float *arg2, int arg3, float farg0, flo
         int i_arm;
         DrawCtx *q = drawCtx;
         for (i_arm = 0; i_arm < arg3; i_arm++) {
-            q->handles[1] = ((int (*)(void *))fn_802D0514)(p);
+            q->handles[1] = ((int (*)(void *))gxAllocTransformRecord)(p);
             p += 12;
             q = (DrawCtx *)((char *)q + 4);
         }
@@ -501,11 +501,11 @@ void MlistSetObjectDraw(void *objectList, int objectIndex, float *transform) {
         int drawHandles[0x100];          /* +0x64: draw-entry handle per object */
     };
     struct DrawContext *context = (struct DrawContext *)gDrawContext;
-    context->drawHandles[objectIndex] = ((int (*)(float *))fn_802D0514)(transform);
+    context->drawHandles[objectIndex] = ((int (*)(float *))gxAllocTransformRecord)(transform);
 }
 
 extern unsigned char *gAXDmaBuffer;
-extern int fn_802D0514(int);
+extern int gxAllocTransformRecord(int);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -574,145 +574,162 @@ static inline void MlistCallV3(void *object, void *context) {
 }
 #pragma cplusplus off
 #pragma opt_propagation off
-void fn_802CDB5C(int arg0) {
-    #pragma opt_propagation off
-    struct Item {
-        unsigned short id;
-        unsigned short type;
-        unsigned short state;
-        unsigned short pad;
-        void *object;
-    };
-    struct {
-        int context30;
-        int context34;
-        int context28;
-        int context2C;
-        struct Item cur;
-        int pad;
-        int config38;
-        int config3C;
-        int config40;
-        int config44;
-        float matrix[12];
-    } work;
-    char *record;
-    char *itemBase;
-    int outerEnd;
-    int itemCount2;
+void fn_802CDB5C(int arg0)
+{
+  struct Item
+  {
+    unsigned short id;
+    unsigned short type;
+    unsigned short state;
+    unsigned short pad;
     void *object;
-    char *context;
-    unsigned char *table;
-    int outerIndex;
-    unsigned int lastEntry;
-    int recordId;
-    int started;
-    int itemCount;
-    struct Item *item;
-    int cursor;
-    int callbackCount;
-    int i;
-    float *fxTable;
-    char *config;
-    int handle;
-    int a, b, c, d, e, f, g, h;
-
-    setAXDspInitDone(&lbl_8034BBEC);
-    writeAXDmaBuffer(&lbl_804C1480);
-    context = (char *)gCurrentMlistContext;
-    config = context + arg0 * 0x10;
-    a = *(int *)(context + 0x28);
-    b = *(int *)(context + 0x2C);
-    c = *(int *)(config + 0x38);
-    d = *(int *)(config + 0x3C);
-    e = *(int *)(config + 0x40);
-    f = *(int *)(config + 0x44);
-    g = *(int *)(context + 0x30);
-    h = *(int *)(context + 0x34);
-    table = gAXDmaBuffer;
-    work.context28 = a;
-    work.context2C = b;
-    work.config38 = c;
-    work.config3C = d;
-    work.config40 = e;
-    work.config44 = f;
-    work.context30 = g;
-    work.context34 = h;
-    work.matrix[0] = lbl_80564F58;
-    work.matrix[1] = lbl_80564F5C;
-    work.matrix[2] = lbl_80564F5C;
-    work.matrix[3] = lbl_80564F5C;
-    work.matrix[4] = lbl_80564F58;
-    work.matrix[5] = lbl_80564F5C;
-    work.matrix[6] = lbl_80564F5C;
-    work.matrix[7] = lbl_80564F5C;
-    work.matrix[8] = lbl_80564F58;
-    work.matrix[9] = lbl_80564F5C;
-    work.matrix[10] = lbl_80564F5C;
-    work.matrix[11] = lbl_80564F5C;
-
-    handle = ((int (*)(float *, int, int, int, int, int, int, int, float))fn_802D0514)(
-        work.matrix, work.context30, work.config44, work.config40,
-        work.config3C, work.config38, work.context2C, work.context28,
-        lbl_80564F58);
-    gxApplyTransformRecord(handle);
-    outerIndex = work.config38;
-    fxTable = lbl_804C5480;
-    record = (char *)work.context34 + outerIndex * 0x1C;
-    *(int *)(table + 0x64) = handle;
-    itemBase = (char *)work.context2C;
-    outerEnd = work.config3C;
-    lastEntry = 0;
-    for (; outerIndex < outerEnd; record += 0x1C, outerIndex++) {
-        int itemStart = *(int *)(record + 0x14);
-        itemCount = *(int *)(record + 0x18) - itemStart;
-        recordId = *(int *)(record + 0x10);
-        item = (struct Item *)(itemBase + itemStart * 12);
-        itemCount2 = itemCount * 2;
-        started = 0;
-        cursor = 0;
-        callbackCount = 0;
-        for (i = 0; i < itemCount; i++) {
-            work.cur = *item++;
-            if ((table[work.cur.id] & 0x7F) != work.cur.type)
-                continue;
-            if (started == 0) {
-                started = 1;
-                DrawList_setupMode2(recordId);
-                cursor = reserveListSlotRunCursor(itemCount2);
-                if (cursor == 0) {
-                    DrawList_RestoreNormalMode();
-                    started = 0;
-                    break;
-                }
-            }
-            handle = *(int *)(table + work.cur.state * 4 + 0x64);
-            if (lastEntry != (unsigned int)handle) {
-                lastEntry = (unsigned int)handle;
-                gxApplyTransformRecord(handle);
-                cursor += 0x10;
-                callbackCount++;
-            }
-            object = work.cur.object;
-            drRenderSurface(object);
-            clampTextureSlotWeight(recordId, fxTable[work.cur.id],
-                        *(float *)((char *)object + 8));
-            cursor += 0x10;
-            callbackCount++;
+  };
+  struct 
+  {
+    int context30;
+    int context34;
+    int context28;
+    int context2C;
+    volatile struct Item cur;
+    int pad;
+    int config38;
+    int config3C;
+    int config40;
+    int config44;
+    float matrix[12];
+  } work;
+  char *record;
+  char *itemBase;
+  int outerEnd;
+  int itemCount2;
+  void *object;
+  char *context;
+  unsigned char *table;
+  int outerIndex;
+  unsigned int lastEntry;
+  int recordId;
+  unsigned char pad2;
+  int started;
+  int itemCount;
+  struct Item *item;
+  int cursor;
+  int callbackCount;
+  int i;
+  float *fxTable;
+  char *config;
+  int handle;
+  int a;
+  int b;
+  int c;
+  int d;
+  int e;
+  int f;
+  int g;
+  int h;
+  setAXDspInitDone(&lbl_8034BBEC);
+  writeAXDmaBuffer(&lbl_804C1480);
+  context = (char *) gCurrentMlistContext;
+  config = context + (arg0 * 0x10);
+  a = *((int *) (context + 0x28));
+  b = *((int *) (context + 0x2C));
+  c = *((int *) (config + 0x38));
+  d = *((int *) (config + 0x3C));
+  e = *((int *) (config + 0x40));
+  f = *((int *) (config + 0x44));
+  g = *((int *) (context + 0x30));
+  h = *((int *) (context + 0x34));
+  table = gAXDmaBuffer;
+  work.context28 = a;
+  work.context2C = b;
+  work.config38 = c;
+  work.config3C = d;
+  work.config40 = e;
+  work.config44 = f;
+  work.context30 = g;
+  work.context34 = h;
+  work.matrix[0] = lbl_80564F58;
+  work.matrix[1] = lbl_80564F5C;
+  work.matrix[2] = lbl_80564F5C;
+  work.matrix[3] = lbl_80564F5C;
+  work.matrix[4] = lbl_80564F58;
+  work.matrix[5] = lbl_80564F5C;
+  work.matrix[6] = lbl_80564F5C;
+  work.matrix[7] = lbl_80564F5C;
+  work.matrix[8] = lbl_80564F58;
+  work.matrix[9] = lbl_80564F5C;
+  work.matrix[10] = lbl_80564F5C;
+  work.matrix[11] = lbl_80564F5C;
+  handle = ((int (*)(float *, int, int, int, int, int, int, int, float)) gxAllocTransformRecord)(work.matrix, work.context30, work.config44, work.config40, work.config3C, work.config38, work.context2C, work.context28, lbl_80564F58);
+  gxApplyTransformRecord(handle);
+  outerIndex = work.config38;
+  fxTable = lbl_804C5480;
+  record = ((char *) ((0, work.context34))) - (-(outerIndex * 0x1C));
+  *((int *) (table + 0x64)) = handle;
+  itemBase = (char *) work.context2C;
+  outerEnd = work.config3C;
+  lastEntry = 0;
+  for (; outerIndex < outerEnd; record += 0x1C, outerIndex++)
+  {
+    int itemStart = *((int *) (record + 0x14));
+    itemCount = (*((int *) (record + 0x18))) - itemStart;
+    recordId = *((int *) (record + 0x10));
+    item = (struct Item *) (itemBase + (itemStart * 12));
+    itemCount2 = itemCount * 2;
+    started = 0;
+    cursor = 0;
+    callbackCount = 0;
+    for (i = 0; i < itemCount; i++)
+    {
+      work.cur = *item;
+      item++;
+      if (work.cur.type != (table[work.cur.id] & 0x7F))
+      {
+        continue;
+      }
+      if (started == 0)
+      {
+        started = 1;
+        DrawList_setupMode2(recordId);
+        cursor = reserveListSlotRunCursor(itemCount2);
+        if (cursor == 0)
+        {
+          DrawList_RestoreNormalMode();
+          started = 0;
+          break;
         }
-        if (started != 0) {
-            finishListSlotRun(callbackCount);
-            DrawList_RestoreNormalMode();
-        }
+      }
+      handle = *((int *) ((table + (work.cur.state * 4)) + 0x64));
+      if (lastEntry != ((unsigned int) handle))
+      {
+        lastEntry = (unsigned int) handle;
+        gxApplyTransformRecord(handle);
+        cursor += 0x10;
+        callbackCount++;
+      }
+      object = work.cur.object;
+      drRenderSurface(object);
+      clampTextureSlotWeight(recordId, fxTable[work.cur.id], *((float *) (((char *) object) + 8)));
+      cursor += 0x10;
+      callbackCount++;
     }
-    mlistEndSubmitHook();
-    __AXDSPInitCallback_801293D0();
-    i = work.config40;
-    callbackCount = work.config44;
-    for (; i < callbackCount; i++) {
-        object = (*(void ***)(context + 0x90))[i];
-        MlistCallV3(object, context);
+
+    if (started != 0)
+    {
+      finishListSlotRun(callbackCount);
+      DrawList_RestoreNormalMode();
     }
+  }
+
+  mlistEndSubmitHook();
+  __AXDSPInitCallback_801293D0();
+  i = work.config40;
+  callbackCount = work.config44;
+  for (; i < callbackCount; i++)
+  {
+    object = (*((void ***) (context + 0x90)))[i];
+    MlistCallV3(object, context);
+  }
+
 }
 #pragma opt_propagation reset
 void mlistRelocatePointer(int *, int);
@@ -727,8 +744,8 @@ void fn_802CDDC8(void *arg0, int arg1)
 {
   volatile unsigned char *base = (unsigned char *) arg0;
   volatile unsigned char *rec;
-  unsigned char t_1;
   unsigned char t_2;
+  unsigned char t_1;
   unsigned char t_3;
   unsigned char t_4;
   unsigned char t_5;
@@ -767,10 +784,7 @@ void fn_802CDDC8(void *arg0, int arg1)
     unsigned char a2 = base[1];
     unsigned char a3 = base[2];
     unsigned char a4 = base[4];
-    unsigned char a5 = base[7];
-    unsigned char a6 = base[5];
-    unsigned char a7 = base[6];
-    unsigned char a8 = base[8];
+    unsigned char a8 = base[8]; unsigned char a7 = base[6]; unsigned char a6 = base[5]; unsigned char a5 = base[7];
     unsigned char a9 = base[0xB];
     unsigned char a10 = base[9];
     unsigned char a11 = base[0xA];

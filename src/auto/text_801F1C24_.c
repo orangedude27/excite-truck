@@ -1495,13 +1495,15 @@ extern void *constructNewArray(void *, void *, int, int, int);
 __declspec(section ".data") extern int lbl_8033AA90, lbl_8033AA18, lbl_8033AA24;
 #pragma processor 750
 void fn_801F3D34(void *arg0, int arg1, void *arg2) {
+char *__repair_addr;
+
     float temp_f31;
     void *temp_r31;
     int temp_r30;
     void *temp_r3;
-    float temp_f2;
-    float temp_f1;
     float temp_f0;
+    float temp_f1;
+    float temp_f2;
     if (*(void **)((char *)arg0 + 4) == 0) {
         temp_r31 = operatorNew(0xC, &lbl_8055B158);
         if (temp_r31 != 0) {
@@ -1509,7 +1511,9 @@ void fn_801F3D34(void *arg0, int arg1, void *arg2) {
             temp_r3 = operatorNewArray(0x190, &lbl_8033AA18);
             *(void **)((char *)temp_r31 + 4) =
                 constructNewArray(temp_r3, noopArrayElementConstructor, 0, 0x18, 0x10);
-            *(int *)((char *)temp_r31 + 8) = 0;
+__repair_addr = (char *)((char *)temp_r31 + 8);
+
+            *(int *)(__repair_addr) = 0;
         }
         *(void **)((char *)arg0 + 4) = temp_r31;
         MlistAddDrawEntry(arg1, temp_r31);
@@ -1658,9 +1662,8 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     struct Record *entry;
     struct Pool *pool;
     float v[6];
-    float hi, start, end, baseY, baseX, factor, lo;
+    float rate, end, bz, by, bx, factor, midX;
     int count, kind;
-    float temp;
     if (owner->pool == 0) {
         register void *allocated = operatorNew(0x548, (void *)lbl_8033AB0C);
         if (allocated) {
@@ -1676,39 +1679,19 @@ void fn_801F405C(void *arg0, void *arg1, void *arg2, int arg3) {
     count = pool->count;
     entry = (struct Record *)((char *)pool + count * 0x1C);
     MRModel_GetBoundingBoxArray(config->kind, (float *)v);
-    hi = v[1];
-    lo = v[0];
-    hi = hi - lo;
     factor = lbl_80562F64;
-    baseX = config->x;
-    start = hi * factor;
-    lo = lo + start;
+    bx = config->x;
+    midX = v[0] + (v[1] - v[0]) * factor;
     end = config->end;
-    start = config->start;
-    start = start - end;
-    hi = lbl_80562F44;
-    baseY = config->y;
-    hi = hi / start;
+    rate = lbl_80562F44 / (config->start - end);
+    by = config->y;
+    bz = config->z;
     kind = config->kind;
-    baseX = baseX + lo;
-    entry->x = baseX;
-    start = v[3];
-    baseX = v[2];
-    start = start - baseX;
-    start = start * factor;
-    start = baseX + start;
-    start = baseY + start;
-    entry->y = start;
-    start = v[5];
-    temp = v[4];
-    baseY = temp;
-    start = start - baseY;
-    start = start * factor;
-    start = baseY + start;
-    start = config->z + start;
-    entry->z = start;
+    entry->x = bx + midX;
+    entry->y = by + (v[2] + (v[3] - v[2]) * factor);
+    entry->z = bz + (v[4] + (v[5] - v[4]) * factor);
     entry->kind = kind;
-    entry->rate = hi;
+    entry->rate = rate;
     entry->end = end;
     ((volatile int *)((char *)pool + pool->count * 0x1C))[7] = arg3;
     pool->count = pool->count + 1;
@@ -1987,7 +1970,7 @@ extern void MlistSetObjectDraw(int, int, float *);
  * list -- {vtable, entries, count} with 0x18-byte entries -- build a rotation
  * about Y by spinRate * game-time, combine it with the entry's own 3x3 matrix,
  * append the entry's position and submit the 3x4 transform as that object's
- * draw transform (MlistSetObjectDraw -> fn_802D0514). */
+ * draw transform (MlistSetObjectDraw -> gxAllocTransformRecord). */
 #pragma scheduling invalid_target
 /* For each spin-list entry, build a Y-axis rotation by spinRate * game-time, combine it with the entry's base matrix and position, and submit the 3x4 transform as that object's draw transform. */ void submitSpinTransforms(register void *spinList, register int drawContext) {
     struct SpinEntry {

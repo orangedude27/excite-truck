@@ -41,7 +41,7 @@ extern const char lbl_8034B1D8[];
 extern s8 gModelBatchActive;
 extern s8 gModelDisplayDirty;
 extern void DrawList_beginMode2Draw(int, void *);
-extern int fn_802D0514(void *);
+extern int gxAllocTransformRecord(void *);
 char *getTextureSlotName(char *);
 int stricmp(const char *, const char *);
 extern const char lbl_8034B3DC[];
@@ -1465,7 +1465,7 @@ void DrawModelInstance(int instanceId) {
 
 #pragma opt_propagation reset
 void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
-    extern int fn_802D0514(void *);
+    extern int gxAllocTransformRecord(void *);
     struct LocalResult {
         unsigned char status;
         unsigned char padding[3];
@@ -1535,7 +1535,7 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
     }
     ok = isPointInViewVolume(out, &local.status, &local.scalar, *(float *)((char *)groupHeader + 0x1C));
     if (ok)
-        MRModel_SubmitInstance(arg0, fn_802D0514(arg1), arg2, local.status, local.scalar);
+        MRModel_SubmitInstance(arg0, gxAllocTransformRecord(arg1), arg2, local.status, local.scalar);
     groupDrawMask = previousMask;
 }
 extern unsigned char gModelDrawContext[];
@@ -1732,7 +1732,7 @@ void MRModel_SubmitInstanceWithTexture(int instanceId, const float *transform, i
         if ((u8)gModelBatchActive != 0) {
             int i;
             displayNode = MRModel_FindDisplayNode(slot);
-            xform = (const float *)fn_802D0514((void *)xform);
+            xform = (const float *)gxAllocTransformRecord((void *)xform);
             for (i = 0; i < *(int *)groups; i++) {
                 char *group = *(char **)((char *)groups + 4) + i * 0x10;
                 ((void (*)(void *, void *, int, int, int))MRModel_LinkDisplayEntry)(group, displayNode, (int)xform, -1, local.status);
@@ -1757,10 +1757,10 @@ void MRModel_SubmitInstanceWithTexture(int instanceId, const float *transform, i
 /* Tail-call thunk: forwards the caller's six-float transform to fn_802DABA4, which scales it into a 12-float array and queues it as a draw record. */ void applyViewBasisToRenderState(const float *transform) { fn_802DABA4(transform); }
 
 /* Queue the caller's 12-float model transform as a draw record, then select it
- * as the current GX state: fn_802D0514 returns the new record's handle and
+ * as the current GX state: gxAllocTransformRecord returns the new record's handle and
  * gxApplyTransformRecord applies that record. */
 /* Queue the caller's 12-float model transform as a draw record, then select it as the current GX state. */ void MRModelSetTransform(void *transform) {
-    gxApplyTransformRecord(fn_802D0514(transform));
+    gxApplyTransformRecord(gxAllocTransformRecord(transform));
 }
 
 void applyNullTransformRecord(void);
@@ -2189,7 +2189,7 @@ void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, f
         out[2] = tz;
     }
     if (((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)instance2 + 4) + 0x1C), local.vec1, &local.status, &local.scalar) != 0) {
-        r20 = fn_802D0514((void *)arg1);
+        r20 = gxAllocTransformRecord((void *)arg1);
         groups = instance->groups;
         if ((unsigned char)gModelBatchActive == 0) {
             mrModelResetDisplayEntries();
