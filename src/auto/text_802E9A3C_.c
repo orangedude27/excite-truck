@@ -607,7 +607,7 @@ int validateMp3StreamInfo(int *info, int isRetry) {
 
 #pragma push
 #pragma dont_inline on
-void fn_802EAB28(void) {
+void mp3WorkerThread(void) {
     struct NodeVT { void *a, *b, *c; long (*seek)(void *, long); long (*size)(void *); long (*read)(void *, char *, long); };
     struct NodeObj { struct NodeVT *vt; };
     extern int OSReport(const char *, ...);
@@ -1110,7 +1110,7 @@ void initMp3Music(void)
   extern void OSResumeThread(void *);
   extern void addBgCallback();
   extern int readPcmStreamSamples();
-  extern void fn_802EAB28(void);
+  extern void mp3WorkerThread(void);
   extern void fn_802E9EB8(void);
   int i;
   float f;
@@ -1157,7 +1157,7 @@ void initMp3Music(void)
   InitSDFileSystemHandle();
   *(volatile char *)&gMp3ThreadRunning = 1;
   *(volatile char *)&gMp3ThreadExited = 0;
-  if (OSCreateThread(gMp3Thread, fn_802EAB28, 0, gMp3ThreadStack + 0x3FE0, 0x3FE0, 14, 1) == 0)
+  if (OSCreateThread(gMp3Thread, mp3WorkerThread, 0, gMp3ThreadStack + 0x3FE0, 0x3FE0, 14, 1) == 0)
   {
     Abend_Panic(strBase + 0x6E0);
   }
