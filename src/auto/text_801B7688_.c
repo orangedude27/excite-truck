@@ -71,8 +71,9 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
     struct Vector *value;
     float t;
   };
-  struct Vector *p = ((struct Args *) arg1)->value;
-  float t = ((struct Args *) arg1)->t;
+  struct Args *args = (struct Args *) arg1;
+  struct Vector *p = args->value;
+  float t = args->t;
   float angle = farg1;
   float offset = farg0;
   volatile double temp;
@@ -96,7 +97,7 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
       value[2] += normW * offset;
       value[3] += (float)negZ * offset;
       ((float *) (&temp))[0] = normW;
-      ((float *) (&temp))[1] = (float) negZ;
+      ((float *) (&temp))[1] = negZ;
     }
     offset = (float) cos(angle);
     {
@@ -112,8 +113,6 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
   setupGroundCameraFrame(arg0, &value[2], value);
   *((int *) (((char *) arg0) + 0x3C)) = 0;
 }
-#pragma pop
-#pragma scheduling on
 extern void samplePathAhead(void *, float);
 extern void samplePathAtDistance(void *, float);
 #pragma push
@@ -238,20 +237,20 @@ void PSVECCrossProduct(float *, float *, float *);
 void PSVECNormalize(float *, float *);
 #pragma push
 #pragma scheduling 603
-void fn_801B7BA8(float *arg0_in, float *arg1, float *arg2) {
-  float * arg0;
+void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
     float a[3];
     float b[3];
     float c[3];
+    const float *p1 = arg1;
+    const float *p2 = arg2;
     float v, w, u, z, y, x;
-  arg0 = arg0_in;
 
-    y = arg1[1];
-    u = arg2[0];
+    y = p1[1];
+    u = p2[0];
     w = 0.0f;
-    x = arg1[0];
-    z = arg1[2];
-    v = arg2[1];
+    x = p1[0];
+    z = p1[2];
+    v = p2[1];
     a[0] = x;
     a[1] = y;
     a[2] = z;
@@ -328,8 +327,8 @@ void setupGroundCameraFrame(int arg0, float *arg1, float *arg2)
   p1z = (b + (arg2[1] * 0.5f)) + (z * 0.5f);
   p0x = a + (arg2[0] * -0.5f);
   p0z = b + (arg2[1] * -0.5f);
-  xf.p.x = a;
   xf.p.y = 0.0f;
+  xf.p.x = a;
   xf.p.z = b;
   normal[0] = 0.0f;
   normal[1] = 1.0f;
