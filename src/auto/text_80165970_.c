@@ -31,7 +31,7 @@ extern "C" {
     char *strchr(const char *, int);
     float getDifficultySettingFloat(const char *);
     extern char strConfigKey, strRjPlonKey, strMinSfKey, strMaxSfKey;
-    extern float kCrazylineWidDefault, lbl_805618A8, lbl_805618AC, lbl_805618B0, lbl_805618B4;
+    extern float kCrazylineWidDefault, kLonMinus100Default, lbl_805618AC, lbl_805618B0, lbl_805618B4;
     extern float lbl_805618B8, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
 }
 class Dummy80165B78 {
@@ -263,7 +263,7 @@ extern double atof(const char *);
 extern char *strchr(const char *, int);
 extern float getDifficultySettingFloat(const char *);
 extern float kCrazylineWidDefault;
-extern float lbl_805618A8;
+extern float kLonMinus100Default;
 extern float lbl_805618AC;
 extern float lbl_805618B0;
 extern float lbl_805618B4;
@@ -298,7 +298,7 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0x3c) = value;
     value = obj->getFloat("park_lon");
     *(float *)((char *)&gTuningParams + 0x34) = value;
-    value = obj->getFloatDefault("infinite_turbo_lon", lbl_805618A8);
+    value = obj->getFloatDefault("infinite_turbo_lon", kLonMinus100Default);
     *(float *)((char *)&gTuningParams + 0x38) = value;
     value = obj->getFloatDefault("suicide_lon", *(float *)((char *)&gTuningParams + 0x2c));
     *(float *)((char *)&gTuningParams + 0x30) = value;
@@ -339,7 +339,7 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0xc) = obj2->getFloat(&strMaxSfKey);
     *(float *)((char *)&gTuningParams + 0x10) = obj2->getFloat("set_freq");
     *(float *)((char *)&gTuningParams + 0x14) = obj2->getFloat("set_speed");
-    *(float *)((char *)&gTuningParams + 0x18) = obj2->getFloatDefault("min_close_lon", lbl_805618A8);
+    *(float *)((char *)&gTuningParams + 0x18) = obj2->getFloatDefault("min_close_lon", kLonMinus100Default);
     *(float *)((char *)&gTuningParams + 0x1c) = obj2->getFloatDefault("max_close_lon", lbl_805618B8);
     *(float *)((char *)&gTuningParams + 0x20) = obj2->getFloatDefault("min_close_sf", lbl_805618BC);
     *(float *)((char *)&gTuningParams + 0x24) = obj2->getFloatDefault("max_close_sf", lbl_805618C0);
