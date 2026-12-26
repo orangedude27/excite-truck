@@ -4620,7 +4620,7 @@ extern "C" u8 lbl_802F3218[];
 }
 
 #pragma dont_inline on
-extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
+/* Collect status bytes for up to maxCount SD-card records whose id matches cardId, writing them to outBytes. */ extern "C" u8 querySdStatusByte(s32 cardId, u8 *outBytes, s32 maxCount) {
     u8 *groupBase;
     u32 i;
     u8 count;
@@ -4628,27 +4628,27 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
     u8 *record;
     u8 j;
 
-    if (arg1 == 0 || arg2 == 0)
+    if (outBytes == 0 || maxCount == 0)
         return 0;
 
     record = (u8 *)resourceManagerState + 0x61C;
     groupBase = (u8 *)vfManagerBlock;
-    out = arg1;
+    out = outBytes;
     count = 0;
     for (i = 0; i < 0x1A; i++, record += 0x28) {
         if (isRecordFlag2Set((u32 *)record) != 0 &&
-            *(u32 *)(record + 4) == (u32)arg0) {
+            *(u32 *)(record + 4) == (u32)cardId) {
             u8 *group = groupBase + 0xA0;
             for (j = 0; j < 0x1A; j++, group += 0x1FC8) {
                 if (*(u32 *)(group + 0x1FBC) == (u32)record) {
                     count++;
                     *out++ = *(u8 *)(group + 0x1F8E);
-                    if ((u32)count == (u32)arg2)
+                    if ((u32)count == (u32)maxCount)
                         break;
                 }
             }
         }
-        if ((u32)count == (u32)arg2)
+        if ((u32)count == (u32)maxCount)
             break;
     }
     return count;
