@@ -428,7 +428,7 @@ extern "C" s32 NANDGetLengthAsync(void *, u32 *);
 extern "C" s32 NANDSeek(void *, s32, s32);
 extern "C" s32 NANDClose(void *);
 extern "C" s32 NANDOpen(void *, void *, s32);
-extern "C" u8 lbl_80405D58[];
+extern "C" u8 sDeviceSlotTable[];
 extern "C" s32 NANDWrite(void *, const void *, u32);
 extern "C" u32 lbl_8055DDB0;
 extern "C" const char lbl_8031E960[];
@@ -726,12 +726,12 @@ extern "C" s32 homeButtonPaneNames[];
 extern "C" s32 lbl_802F4588[];
 struct BatteryRec { u8 b[0x18]; };
 struct NandFileSlot { u32 id; u8 pad[0xE8]; s32 err; };
-extern "C" u8 lbl_80405D58[];
+extern "C" u8 sDeviceSlotTable[];
 static inline s32 findNandSlot(u32 handle, NandFileSlot **out) {
     u16 i;
     for (i = 0; i < 0x17; i++) {
-        if (((NandFileSlot *)lbl_80405D58)[i].id == handle) {
-            *out = &((NandFileSlot *)lbl_80405D58)[i];
+        if (((NandFileSlot *)sDeviceSlotTable)[i].id == handle) {
+            *out = &((NandFileSlot *)sDeviceSlotTable)[i];
             return 0;
         }
     }
@@ -3638,7 +3638,7 @@ extern "C" s32 nandInitOnceAndSubmitEntry(s32 commandEntry) {
 }
 
 extern "C" s32 fiPrepare(s32, void *, s32);
-extern "C" unsigned char lbl_80405D58[];
+extern "C" unsigned char sDeviceSlotTable[];
 #pragma dont_inline on
 /* Acquire a NAND file-state slot for a file handle, reusing an existing or free slot and marking it busy. */ extern "C" s32 NandAcquireFileSlot(s32 fileHandle) {
     /* NAND prfile2: acquire a file-state slot for fileHandle.  Reject a slot
@@ -3646,7 +3646,7 @@ extern "C" unsigned char lbl_80405D58[];
      * handle, else a free one; open a new slot and mark it busy on success.
      * Errors: -20 bad handle, -21 slot busy, -22 no free slot.
      * (lbl_/fn_ names kept: rename_symbol unavailable for game symbols.) */
-    #define NandSlots     lbl_80405D58
+    #define NandSlots     sDeviceSlotTable
     #define NandSemaphore sNandSlotLock
     #define SLOT_STRIDE   0xF0
     #define SLOT_COUNT    0x17
@@ -3705,7 +3705,7 @@ extern "C" s32 retryInitNandSlot(s32 fileId) {
      * find the matching slot, temporarily set its opening flag while calling
      * fiPrepare in retry mode, then clear the flag and unlock.
      * Errors: -20 bad handle / slot not found, -22 no matching slot. */
-    #define NandSlots     lbl_80405D58
+    #define NandSlots     sDeviceSlotTable
     #define NandSemaphore sNandSlotLock
     #define SLOT_STRIDE   0xF0
     #define SLOT_COUNT    0x17
@@ -3792,7 +3792,7 @@ extern "C" s32 NandSlot_writeSectors(s32, s32, s32, s32, s32 *, s32);
 }
 
 #pragma opt_common_subs off
-#define NandSlots     lbl_80405D58
+#define NandSlots     sDeviceSlotTable
 #define NandSemaphore sNandSlotLock
 #define SLOT_STRIDE   0xf0
 #define SLOT_COUNT    0x17
@@ -3900,7 +3900,7 @@ extern "C" s32 resetNandFileHandle(s32 fileId)
 #undef SLOT_HANDLE
 #pragma opt_common_subs reset
 extern "C" s32 NANDClose(void *);
-#define NandSlots     lbl_80405D58
+#define NandSlots     sDeviceSlotTable
 #define NandSemaphore sNandSlotLock
 #define SLOT_STRIDE   0xf0
 #define SLOT_COUNT    0x17
@@ -3940,7 +3940,7 @@ extern "C" s32 nandCloseFile(s32 fileId) {
 #undef SLOT_COUNT
 #undef SLOT_HANDLE
 
-extern "C" u8 lbl_80405D58[];
+extern "C" u8 sDeviceSlotTable[];
 extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
     u16 index;
     u8 *entry;
@@ -3955,7 +3955,7 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
         return -0x14;
     }
     for (index = 0; index < 0x17; index++) {
-        entry = (u8 *)lbl_80405D58 + index * 0xF0;
+        entry = (u8 *)sDeviceSlotTable + index * 0xF0;
         if (*(u32 *)entry == (u32)arg0) {
             found = entry;
             break;
@@ -4040,7 +4040,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1) {
 }
 #pragma pop
 /* One entry of the prfile2 file-state table: 0x17 slots of 0xF0 bytes at
- * lbl_80405D58 (the table inside the prfile2 control block at s_nandCurrentDir,
+ * sDeviceSlotTable (the table inside the prfile2 control block at s_nandCurrentDir,
  * which fn_800B94EC clears and puts its semaphore on).  Each slot holds one
  * NAND file opened to carry a FAT image, tagged with the file handle that
  * owns it; the table is walked by handle under the sNandSlotLock semaphore. */
@@ -4053,8 +4053,8 @@ struct PF2FileSlot {
     u32 padE8;       /* 0xE8 */
     s32 error;       /* 0xEC error the last operation on this slot left */
 };
-#define PF2_FILE_SLOTS   lbl_80405D58
-#define PF2_SLOT_AT(off) ((struct PF2FileSlot *)(lbl_80405D58 + (off)))
+#define PF2_FILE_SLOTS   sDeviceSlotTable
+#define PF2_SLOT_AT(off) ((struct PF2FileSlot *)(sDeviceSlotTable + (off)))
 #define PF2_SLOT_SIZE    0xF0
 #define PF2_SLOT_COUNT   0x17
 
@@ -4192,8 +4192,8 @@ extern "C" s32 NandSlot_writeSectors(s32 count, s32 data, s32 startBlock, s32 bl
     slot = 0;
     for (slotIndex = 0; slotIndex < 0x17; slotIndex++) {
         slotOffset = slotIndex * 0xF0;
-        if (*(u32 *)(lbl_80405D58 + slotOffset) == (u32)handle) {
-            slot = lbl_80405D58 + slotOffset;
+        if (*(u32 *)(sDeviceSlotTable + slotOffset) == (u32)handle) {
+            slot = sDeviceSlotTable + slotOffset;
             break;
         }
     }
@@ -4243,8 +4243,8 @@ extern "C" s32 NandSlot_writeSectors(s32 count, s32 data, s32 startBlock, s32 bl
             u16 j;
             for (j = 0; j < 0x17; j++) {
                 offset = j * 0xF0;
-                if (*(u32 *)(lbl_80405D58 + offset) == (u32)handle) {
-                    *(s32 *)(lbl_80405D58 + offset + 0xEC) = nandResult;
+                if (*(u32 *)(sDeviceSlotTable + offset) == (u32)handle) {
+                    *(s32 *)(sDeviceSlotTable + offset + 0xEC) = nandResult;
                     break;
                 }
             }
@@ -4261,8 +4261,8 @@ extern "C" s32 NandSlot_writeSectors(s32 count, s32 data, s32 startBlock, s32 bl
             u16 j;
             for (j = 0; j < 0x17; j++) {
                 offset = j * 0xF0;
-                if (*(u32 *)(lbl_80405D58 + offset) == (u32)handle) {
-                    *(s32 *)(lbl_80405D58 + offset + 0xEC) = nandResult;
+                if (*(u32 *)(sDeviceSlotTable + offset) == (u32)handle) {
+                    *(s32 *)(sDeviceSlotTable + offset + 0xEC) = nandResult;
                     break;
                 }
             }
@@ -4278,8 +4278,8 @@ fail:
         u16 j;
         for (j = 0; j < 0x17; j++) {
             offset = j * 0xF0;
-            if (*(u32 *)(lbl_80405D58 + offset) == (u32)handle) {
-                *(s32 *)(lbl_80405D58 + offset + 0xEC) = nandResult;
+            if (*(u32 *)(sDeviceSlotTable + offset) == (u32)handle) {
+                *(s32 *)(sDeviceSlotTable + offset + 0xEC) = nandResult;
                 break;
             }
         }

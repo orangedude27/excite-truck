@@ -478,7 +478,7 @@ extern "C" s32 NANDGetLengthAsync(void *, u32 *);
 extern "C" s32 NANDSeek(void *, s32, s32);
 extern "C" s32 NANDClose(void *);
 extern "C" s32 NANDOpen(void *, void *, s32);
-extern "C" u8 lbl_80405D58[];
+extern "C" u8 sDeviceSlotTable[];
 extern "C" s32 NANDWrite(void *, const void *, u32);
 extern "C" u32 lbl_8055DDB0;
 extern "C" const char lbl_8031E960[];
@@ -776,12 +776,12 @@ extern "C" s32 homeButtonPaneNames[];
 extern "C" s32 lbl_802F4588[];
 struct BatteryRec { u8 b[0x18]; };
 struct NandFileSlot { u32 id; u8 pad[0xE8]; s32 err; };
-extern "C" u8 lbl_80405D58[];
+extern "C" u8 sDeviceSlotTable[];
 static inline s32 findNandSlot(u32 handle, NandFileSlot **out) {
     u16 i;
     for (i = 0; i < 0x17; i++) {
-        if (((NandFileSlot *)lbl_80405D58)[i].id == handle) {
-            *out = &((NandFileSlot *)lbl_80405D58)[i];
+        if (((NandFileSlot *)sDeviceSlotTable)[i].id == handle) {
+            *out = &((NandFileSlot *)sDeviceSlotTable)[i];
             return 0;
         }
     }
@@ -5282,7 +5282,7 @@ extern "C" s32 formatNandFatImage(void *fileState);
 #pragma pop
 
 extern "C" s32 fiPrepare(s32, void *, s32);
-extern "C" unsigned char lbl_80405D58[];
+extern "C" unsigned char sDeviceSlotTable[];
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -5294,7 +5294,7 @@ extern "C" s32 NandSlot_writeSectors(s32, s32, s32, s32, s32 *, s32);
 #pragma dont_inline on
 
 #pragma opt_common_subs off
-#define NandSlots     lbl_80405D58
+#define NandSlots     sDeviceSlotTable
 #define NandSemaphore sNandSlotLock
 #define SLOT_STRIDE   0xf0
 #define SLOT_COUNT    0x17
@@ -5314,7 +5314,7 @@ extern "C" s32 NandSlot_writeSectors(s32, s32, s32, s32, s32 *, s32);
 #pragma opt_common_subs reset
 extern "C" s32 NANDClose(void *);
 
-extern "C" u8 lbl_80405D58[];
+extern "C" u8 sDeviceSlotTable[];
 
 #pragma dont_inline reset
 
@@ -5330,7 +5330,7 @@ extern "C" s32 fn_800B94EC(s32 arg0, s32 arg1);
 
 
 /* One entry of the prfile2 file-state table: 0x17 slots of 0xF0 bytes at
- * lbl_80405D58 (the table inside the prfile2 control block at s_nandCurrentDir,
+ * sDeviceSlotTable (the table inside the prfile2 control block at s_nandCurrentDir,
  * which fn_800B94EC clears and puts its semaphore on).  Each slot holds one
  * NAND file opened to carry a FAT image, tagged with the file handle that
  * owns it; the table is walked by handle under the sNandSlotLock semaphore. */
@@ -5343,8 +5343,8 @@ struct PF2FileSlot {
     u32 padE8;       /* 0xE8 */
     s32 error;       /* 0xEC error the last operation on this slot left */
 };
-#define PF2_FILE_SLOTS   lbl_80405D58
-#define PF2_SLOT_AT(off) ((struct PF2FileSlot *)(lbl_80405D58 + (off)))
+#define PF2_FILE_SLOTS   sDeviceSlotTable
+#define PF2_SLOT_AT(off) ((struct PF2FileSlot *)(sDeviceSlotTable + (off)))
 #define PF2_SLOT_SIZE    0xF0
 #define PF2_SLOT_COUNT   0x17
 
