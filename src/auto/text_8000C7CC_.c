@@ -577,7 +577,7 @@ extern void drawWordWrappedText(s32, s32, f32, f32, f32, f32, const char *, ...)
 extern void flushQueuedDrawing(void);
 extern f32 lbl_80560248;
 extern s32 sAudioSlotNameKey0;
-extern s32 lbl_80560244;
+extern s32 sAudioSlotNameKey1;
 extern const char lbl_80558A70[];
 #pragma cplusplus on
 #pragma scheduling on
@@ -619,7 +619,7 @@ extern "C" void drawPauseMenuAudioPanel(void) {
     temp = ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x12C);
     if (temp == 0) return;
     names[0] = sAudioSlotNameKey0;
-    names[1] = lbl_80560244;
+    names[1] = sAudioSlotNameKey1;
     ((void (*)(f32 *, f32 *, f32, f32, s32))gameToScreenPosition)(&out0, &out1, *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8), *(s32 *)((u8 *)temp + 0xC));
     s32 name = getLocalizedText(names[menuAudioSlot]);
     f32 t10 = *(f32 *)((u8 *)temp + 0x10);
