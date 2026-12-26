@@ -242,7 +242,7 @@ void checkArtListNotStarted(void) {
     }
 }
 
-extern char lbl_8055B9E8[4];
+extern char sArtSetName[4];
 extern char lbl_8055B9F0[4];
 extern char *gameStrrchr(char *, int);
 /* gArtGet: return the loaded art set for a resource name, bumping its
@@ -264,7 +264,7 @@ void *ArtSetGet(const char *resourceName) {
         artSet->refCount += 1;
         return artSet;
     }
-    artSet = operatorNew(0x8C, lbl_8055B9E8);
+    artSet = operatorNew(0x8C, sArtSetName);
     artSet->drawHandle = RegisterTextureByName(fullName, 0);
     if (artSet->drawHandle == -1)
         Abend_Panic(tbl + 0x14C, fullName);
