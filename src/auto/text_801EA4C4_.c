@@ -95,7 +95,7 @@ void destroyCarInfo(void) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" s32 carTypeIsReal(s32, s32);
-extern "C" void installCarRecord(s32 arg0, s32 arg1, const void *arg2) {
+/* Copy the car definition into CarMgr record `index` (0xBC-byte CarMgrEntry at +0x44), mark it active ('P' always, 'R' only when isRCarInPlay agrees), store `recordValue` at +8, and raise the block's entryCount/realCount high-water marks. */ extern "C" void installCarRecord(s32 index, s32 recordValue, const void *carDef) {
     struct CarDef {
         s32 carType;
         char name1[0x40];
@@ -109,23 +109,23 @@ extern "C" void installCarRecord(s32 arg0, s32 arg1, const void *arg2) {
     u8 active;
     s32 allow;
     u8 *entry;
-    const struct CarDef *src;
-    struct CarDef *dst;
-    src = (const struct CarDef *)arg2;
-    entry = (u8 *)(carMgrInfo + arg0 * 0xBC);
-    dst = (struct CarDef *)(entry + 0x44);
-    *dst = *src;
+    const struct CarDef *def;
+    struct CarDef *record;
+    def = (const struct CarDef *)carDef;
+    entry = (u8 *)(carMgrInfo + index * 0xBC);
+    record = (struct CarDef *)(entry + 0x44);
+    *record = *def;
     active = 1;
-    if (src->carType != 0x50) {
+    if (def->carType != 0x50) {
         allow = 0;
-        if (src->carType == 0x52 && ((s32 (*)(s32))isRCarInPlay)(arg0) != 0) allow = 1;
+        if (def->carType == 0x52 && ((s32 (*)(s32))isRCarInPlay)(index) != 0) allow = 1;
         if (allow == 0) active = 0;
     }
     entry[0] = active;
-    *(s32 *)(entry + 8) = arg1;
-    *(s32 *)(entry + 4) = arg0;
-    if (arg0 >= *(s32 *)(carMgrInfo + 0x5E0)) *(s32 *)(carMgrInfo + 0x5E0) = arg0 + 1;
-    if (carTypeIsReal(src->carType, 0) != 0 && arg0 >= *(s32 *)(carMgrInfo + 0x5E4)) *(s32 *)(carMgrInfo + 0x5E4) = arg0 + 1;
+    *(s32 *)(entry + 8) = recordValue;
+    *(s32 *)(entry + 4) = index;
+    if (index >= *(s32 *)(carMgrInfo + 0x5E0)) *(s32 *)(carMgrInfo + 0x5E0) = index + 1;
+    if (carTypeIsReal(def->carType, 0) != 0 && index >= *(s32 *)(carMgrInfo + 0x5E4)) *(s32 *)(carMgrInfo + 0x5E4) = index + 1;
 }
 #pragma pop
 /* Number of real car records: CarMgrTail.realCount at block offset +0x5E4, one past the highest car record whose type is real. */
