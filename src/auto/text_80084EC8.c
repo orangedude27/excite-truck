@@ -9292,7 +9292,7 @@ extern void l2cu_device_reset(void);
  * re-queued, the local device name is re-sent, and the pin type re-applied. */
 void btm_reset_complete(void) {
     extern u8 btmControlBlock[];
-    extern char lbl_803160F0[];
+    extern char btmResetCompleteStr[];
     extern void bteLogMsg0(u32, void *);
     extern void btsndHcicReadBufferSize();
     void (*callback)(void *);
@@ -9300,7 +9300,7 @@ void btm_reset_complete(void) {
     u8 *p;
 
     if (btm_cb_trace_level >= 4)
-        bteLogMsg0(0xD0003, lbl_803160F0);
+        bteLogMsg0(0xD0003, btmResetCompleteStr);
 
     callback = *(void (**)(void *))(btmControlBlock + 0x620);
     if (callback != 0) {
