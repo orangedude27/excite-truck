@@ -47,7 +47,7 @@ __declspec(section ".sdata") extern const char s_link_planar[];
 __declspec(section ".sdata") extern const char s_link_break_force[];
 __declspec(section ".sdata") extern const char s_wheel_bone_id[];
 __declspec(section ".sdata") extern const char s_wheel_x_scale[];
-__declspec(section ".sdata") extern const char lbl_8055C6B8[];
+__declspec(section ".sdata") extern const char s_wheel_y_scale[];
 __declspec(section ".sdata") extern const char lbl_8055C6C0[];
 static char s_travel_min[] = "travel_min";
 static char s_travel_max[] = "travel_max";
@@ -311,7 +311,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *file, File_8027
       {
         entry20F4->id = wres->getInt(s_wheel_bone_id);
         entry20F4->f4 = wres->getFloatDefault(s_wheel_x_scale, 0.0f);
-        entry20F4->f8 = wres->getFloatDefault(lbl_8055C6B8, 0.0f);
+        entry20F4->f8 = wres->getFloatDefault(s_wheel_y_scale, 0.0f);
         entry20F4->fC = wres->getFloatDefault(lbl_8055C6C0, 0.0f);
       }
     }
