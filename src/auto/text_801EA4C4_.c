@@ -95,7 +95,10 @@ void destroyCarInfo(void) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" s32 carTypeIsReal(s32, s32);
-/* Copy the car definition into CarMgr record `index` (0xBC-byte CarMgrEntry at +0x44), mark it active ('P' always, 'R' only when isRCarInPlay agrees), store `recordValue` at +8, and raise the block's entryCount/realCount high-water marks. */ extern "C" void installCarRecord(s32 index, s32 recordValue, const void *carDef) {
+extern "C" void installCarRecord(s32 index, s32 recordValue, const void *carDef) {
+/* Copy the car definition into CarMgr record `index` (0xBC-byte CarMgrEntry at +0x44),
+   mark it active ('P' always, 'R' only when isRCarInPlay agrees), store `recordValue`
+   at +8, and raise the block's entryCount/realCount high-water marks. */
     struct CarDef {
         s32 carType;
         char name1[0x40];
