@@ -126,7 +126,7 @@ extern s32 lbl_802ED6D8[];
 extern s32 lbl_8055D370;
 extern s32 lbl_805601B0;
 extern char sTimeFormat[8];
-extern char lbl_805589F8[4];
+extern char sRecordingString[4];
 extern char lbl_805589FC[8];
 extern int lbl_8055D398;
 extern float lbl_805601B8;
@@ -600,7 +600,7 @@ void updateDebugReplay(void)
       var_f24 += -25.0f;
       if (isCscriptRecordingActive() != 0)
       {
-        drawUITextf((int) 0xFFFF0000, 10, lbl_805589F8, lbl_805601B8, var_f25, var_f24);
+        drawUITextf((int) 0xFFFF0000, 10, sRecordingString, lbl_805601B8, var_f25, var_f24);
       }
       var_f24 += -25.0f;
       if (isCscriptRecordingActive() == 0)
