@@ -31,7 +31,7 @@ extern "C" {
     char *strchr(const char *, int);
     float getDifficultySettingFloat(const char *);
     extern char strConfigKey, strRjPlonKey, strMinSfKey, strMaxSfKey;
-    extern float kCrazylineWidDefault, kLonMinus100Default, kLonMinus1000Default, lbl_805618B0, lbl_805618B4;
+    extern float kCrazylineWidDefault, kLonMinus100Default, kLonMinus1000Default, kPlonMinus250Default, lbl_805618B4;
     extern float lbl_805618B8, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
 }
 class Dummy80165B78 {
@@ -265,7 +265,7 @@ extern float getDifficultySettingFloat(const char *);
 extern float kCrazylineWidDefault;
 extern float kLonMinus100Default;
 extern float kLonMinus1000Default;
-extern float lbl_805618B0;
+extern float kPlonMinus250Default;
 extern float lbl_805618B4;
 extern float lbl_805618B8;
 extern float lbl_805618BC;
@@ -308,9 +308,9 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0x40) = value;
     value = obj->getFloat("freeze_orbit_lon");
     *(float *)((char *)&gTuningParams + 0x48) = value;
-    value = obj->getFloatDefault("speedboost_plon", lbl_805618B0);
+    value = obj->getFloatDefault("speedboost_plon", kPlonMinus250Default);
     *(float *)((char *)&gTuningParams + 0x64) = value;
-    value = obj->getFloatDefault(&strRjPlonKey, lbl_805618B0);
+    value = obj->getFloatDefault(&strRjPlonKey, kPlonMinus250Default);
     *(float *)((char *)&gTuningParams + 0x68) = value;
     value = obj->getFloatDefault("turbo_enabled_throttle", lbl_805618B4);
     *(float *)((char *)&gTuningParams + 0x50) = value;
