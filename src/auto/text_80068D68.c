@@ -9755,7 +9755,7 @@ void btm_vsc_complete(UINT8 *p, UINT16 cc_opcode, UINT16 evt_len, tBTM_CMPL_CB *
     }
 }
 
-extern char lbl_803161E0[];
+extern char btmVendorEventStr[];
 extern char btmCancelRemoteDeviceNameLogStr[];
 
 /* btm_cb (btmControlBlock) members the vendor-specific-event handler uses, kept as
@@ -9782,7 +9782,7 @@ void btm_vendor_specific_evt(UINT8 *p, UINT8 evt_len) {
     u8 *btm = btmControlBlock;
     void (*p_vend_spec_cb)(UINT8, UINT8 *);
     if (vsb_lmp_subversion(btm) != 0x12 && btm[0x27C0] >= BTM_TRACE_LEVEL_EVENT) {
-        bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_803161E0);
+        bteLogMsg0(TRACE_LAYER_BTM | TRACE_TYPE_EVENT, btmVendorEventStr);
     }
     p_vend_spec_cb = vsb_p_vend_spec_cb(btm);
     vsb_p_vsc_cback(btm) = 0;

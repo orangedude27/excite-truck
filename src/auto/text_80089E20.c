@@ -2116,7 +2116,7 @@ void *btmGetLocalDeviceClass(void);
 /* btm_cb.dev_status_cb: the WUD device-status callback slot (+0x568). */
 #define vsb_p_dev_status_cb(b) (*(s32 *)((b) + 0x568))
 
-extern char lbl_803161E0[];
+extern char btmVendorEventStr[];
 extern char btmCancelRemoteDeviceNameLogStr[];
 
 /* btm_cb (btmControlBlock) members the vendor-specific-event handler uses, kept as
