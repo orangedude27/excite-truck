@@ -1096,7 +1096,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
   s32 direction = arg1;
   s32 active = 0;
   void *child;
-  unsigned char c;
+  char c;
   int n;
   char *dst;
   char *src;
@@ -1736,274 +1736,185 @@ extern char lbl_8055BD60;
 #pragma use_lmw_stmw off
 void fn_80242738(void *arg0, s32 arg1)
 {
-  u8 *child;
-  register unsigned refreshIndex;
-  s32 outer;
-  s32 i;
-  s32 n;
-  s32 selected;
-  s32 selectedValue;
-  s32 current;
-  s32 previous;
-  s32 modeA;
-  s32 modeB;
-  s32 mode;
-  u8 *base;
-  u8 *widget;
-  u8 *entry;
-  u8 *src;
-  u8 *list;
-  signed char c;
-  u8 *dst;
-  *((volatile u8 *) (&lbl_8055F1FC)) = 0;
-  base = (u8 *) arg0;
-  outer = 0;
-  do
-  {
-    widget = *((u8 **) (base + 0x18));
-    *(*((s32 **) (widget + 0x34))) = outer;
-    *((s32 *) ((*((u8 **) (widget + 0x28))) + 0xD8)) = *(*((s32 **) (widget + 0x34)));
-    selected = *(*((s32 **) (widget + 0x34)));
-    if (0 > selected)
-    {
-      src = (u8 *) (&lbl_8055BD60);
-      dst = widget + 0x39;
-      n = 0x20;
-      goto copy_check0;
-      copy_check_loop0:
-      --n;
+    struct MRollSlot {
+        u8 *widget;
+        s32 group1;
+        s32 group2;
+        s32 group3;
+        s32 group4;
+        s32 group5;
+        s32 prevState;
+        s32 currState;
+    };
+    struct MRollScreen {
+        u8 pad0[0x18];
+        struct MRollSlot slots[2];
+        u8 allReady;
+    };
+    struct MRollScreen *screen = (struct MRollScreen *)arg0;
+    u8 *base;
+    s32 outer;
+    s32 i;
+    s32 mode;
+    s32 selected;
+    unsigned refreshIndex;
+    struct MRollSlot *slot;
 
-      if (n > 0)
-      {
-        goto copy_check0;
-      }
-      dst[-1] = 0;
-      goto copy_done0;
-      copy_check0:
-      c = *(src++);
-
-      *(dst++) = (u8) c;
-      if (c != 0)
-      {
-        goto copy_check_loop0;
-      }
-      copy_done0:
-      ;
-
-      ;
-      ;
-      ;
-      ;
-      child = *((u8 **) (entry + 0x18));
-    }
-    else
-    {
-      src = getControllerSocketName(selected);
-      dst = widget + 0x39;
-      n = 0x20;
-      goto copy_check1;
-      copy_check_loop1:
-      --n;
-
-      if (n > 0)
-      {
-        goto copy_check1;
-      }
-      dst[-1] = 0;
-      goto copy_done1;
-      copy_check1:
-      c = *(src++);
-
-      *(dst++) = (u8) c;
-      if (c != 0)
-      {
-        goto copy_check_loop1;
-      }
-      copy_done1:
-      ;
-
-      ;
-      ;
-      ;
-      ;
-    }
-    entry = widget;
-    i = 0;
-    goto init_child_check;
-    init_child_body:
-    selectedValue = *(*((s32 **) (widget + 0x34)));
-
-    n = ((*((u8 *) (widget + 0x38))) != 0) && (i == (*((s32 *) (widget + 0x30))));
-    child = *((u8 **) (entry + 0x18));
-    *((u8 *) child) = (u8) n;
-    *((s32 *) (child + 4)) = selectedValue;
-    entry += 4;
-    i += 1;
-    init_child_check:
-    if (i < (*((volatile s32 *) (widget + 0x2C))))
-    {
-      goto init_child_body;
-    }
-
-    *((s32 *) (base + 0x34)) = 2;
-    outer += 1;
-    base += 0x20;
-  }
-  while (outer < 2);
-  *((u8 *) (((u8 *) arg0) + 0x58)) = 0;
-  child = (u8 *) arg0;
-  *((s32 *) (((u8 *) arg0) + 0x30)) = 0;
-  *((s32 *) (child + 0x50)) = 0;
-  modeA = *((s32 *) (((u8 *) arg0) + 0x34));
-  selected = 0;
-  mode = 0;
-  if (modeA <= 1)
-  {
-    goto mode_a_ok;
-  }
-  if (modeA == 4)
-  {
-    goto mode_a_ok;
-  }
-  mode = 0;
-  goto mode_done;
-  mode_a_ok:
-  if (modeA == 4)
-  {
-    selected = 1;
-  }
-
-  modeB = *((s32 *) (((u8 *) arg0) + 0x54));
-  if (modeB <= 1)
-  {
-    goto mode_b_ok;
-  }
-  if (modeB == 4)
-  {
-    goto mode_b_ok;
-  }
-  mode = 0;
-  goto mode_done;
-  mode_b_ok:
-  if (modeB == 4)
-  {
-    if (1)
-    {
-      selected++;
-    }
-  }
-
-  mode = selected >= 2;
-  mode_done:
-  if ((*((u8 *) (((u8 *) arg0) + 0x58))) != ((unsigned) mode))
-  {
-    *((s32 *) (((u8 *) arg0) + 0x30)) = 0;
-    *((s32 *) (((u8 *) arg0) + 0x50)) = 0;
-  }
-
-  base = ((u8 *) arg0) + 0x18;
-  for (refreshIndex = 0; refreshIndex < 2U; refreshIndex++, base += 0x20)
-  {
-    current = *((s32 *) (base + 0x1C));
-    previous = *((s32 *) (base + 0x18));
-    if (current != previous)
-    {
-      switch (current)
-      {
-        case 0:
-          break;
-
-        case 1:
-          showActiveWindowGroup(*((s32 *) (base + 4)));
-          hideActiveWindowGroup(*((s32 *) (base + 8)));
-          hideActiveWindowGroup(*((s32 *) (base + 0x0C)));
-          break;
-
-        case 2:
-
-        case 3:
-          hideActiveWindowGroup(*((s32 *) (base + 4)));
-          showActiveWindowGroup(*((s32 *) (base + 8)));
-          hideActiveWindowGroup(*((s32 *) (base + 0x0C)));
-          showActiveWindowGroup(*((s32 *) (base + 0x14)));
-          if ((refreshIndex != 0) && ((*((s32 *) (base + ((s32) 0x1C)))) == 2))
-        {
-          hideActiveWindowGroup(*((s32 *) (base + 0x10)));
+    *((volatile u8 *)(&lbl_8055F1FC)) = 0;
+    base = (u8 *)arg0;
+    outer = 0;
+    do {
+        u8 *widget = *(u8 **)(base + 0x18);
+        *(*(s32 **)(widget + 0x34)) = outer;
+        *(s32 *)(*(u8 **)(widget + 0x28) + 0xD8) = *(*(s32 **)(widget + 0x34));
+        if (*(*(s32 **)(widget + 0x34)) < 0) {
+            char *src = &lbl_8055BD60;
+            int n = 0x20;
+            char *dst = (char *)(widget + 0x39);
+            while ((signed char)(*dst++ = *src++) != 0) {
+                if (--n <= 0) {
+                    dst[-1] = 0;
+                    break;
+                }
+            }
+        } else {
+            char *src = (char *)getControllerSocketName(*(*(s32 **)(widget + 0x34)));
+            int n = 0x20;
+            char *dst = (char *)(widget + 0x39);
+            while ((signed char)(*dst++ = *src++) != 0) {
+                if (--n <= 0) {
+                    dst[-1] = 0;
+                    break;
+                }
+            }
         }
-        else
         {
-          showActiveWindowGroup(*((s32 *) (base + 0x10)));
+            u8 *entry = widget;
+            i = 0;
+            while (i < *(volatile s32 *)(widget + 0x2C)) {
+                s32 selectedValue = *(*(s32 **)(widget + 0x34));
+                s32 isSelected = (*(u8 *)(widget + 0x38) != 0) && (i == *(s32 *)(widget + 0x30));
+                u8 *child = *(u8 **)(entry + 0x18);
+                entry += 4;
+                i++;
+                *(u8 *)child = (u8)isSelected;
+                *(s32 *)(child + 4) = selectedValue;
+            }
         }
-          list = *((u8 **) base);
-          *((u8 *) (list + 0x38)) = 1;
-          entry = list;
-          i = 0;
-          goto on_child_check;
-          on_child_body:
-        selectedValue = *(*((s32 **) (list + 0x34)));
+        *(s32 *)(base + 0x34) = 2;
+        outer++;
+        base += 0x20;
+    } while (outer < 2);
 
-          n = ((*((u8 *) (list + 0x38))) != 0) && (i == (*((s32 *) (list + 0x30))));
-          child = *((u8 **) (entry + 0x18));
-          *((u8 *) child) = (u8) n;
-          *((s32 *) (child + 4)) = selectedValue;
-          entry += 4;
-          i++;
-          on_child_check:
-        if (i < (*((volatile s32 *) (list + 0x2C))))
-        {
-          goto on_child_body;
-        }
-
-          break;
-
-        case 4:
-          hideActiveWindowGroup(*((s32 *) (base + 4)));
-          showActiveWindowGroup(*((s32 *) (base + 8)));
-          hideActiveWindowGroup(*((s32 *) (base + 0x0C)));
-          showActiveWindowGroup(*((s32 *) (base + 0x14)));
-          showActiveWindowGroup(*((s32 *) (base + 0x10)));
-          list = *((u8 **) base);
-          *((u8 *) (list + 0x38)) = 0;
-          entry = list;
-          i = 0;
-          goto off_child_check;
-          off_child_body:
-        selectedValue = *(*((s32 **) (list + 0x34)));
-
-          n = ((*((u8 *) (list + 0x38))) != 0) && (i == (*((s32 *) (list + 0x30))));
-          child = *((u8 **) (entry + 0x18));
-          *((u8 *) child) = (u8) n;
-          *((s32 *) (child + 4)) = selectedValue;
-          entry += 4;
-          i++;
-          off_child_check:
-        if (i < (*((volatile s32 *) (list + 0x2C))))
-        {
-          goto off_child_body;
-        }
-
-          break;
-
-        default:
-          Abend_Panic(lbl_80342840, current, refreshIndex);
-          break;
-
-      }
-
-      *((s32 *) (base + 0x18)) = *((s32 *) (base + 0x1C));
-    }
-  }
-
-  ((mode != 0) ? (showActiveWindowGroup) : (hideActiveWindowGroup))(0x1E);
-  if (mode != 0)
-  {
-    for (i = 7; i <= 0xA; i++)
-    {
-      hideActiveWindowGroup(i);
+    screen->allReady = 0;
+    for (i = 0; i < 2; i++) {
+        screen->slots[i].prevState = 0;
     }
 
-  }
-  *((u8 *) (((u8 *) arg0) + 0x58)) = (u8) mode;
+    selected = 0;
+    for (i = 0; i < 2; i++) {
+        s32 s = screen->slots[i].currState;
+        if (s > 1 && s != 4) {
+            mode = 0;
+            goto mode_done;
+        }
+        if (s == 4) {
+            selected++;
+        }
+    }
+    mode = (selected >= 2);
+mode_done:
+    if (screen->allReady != (unsigned)mode) {
+        for (i = 0; i < 2; i++) {
+            screen->slots[i].prevState = 0;
+        }
+    }
+
+    slot = screen->slots;
+    for (refreshIndex = 0; refreshIndex < 2U; refreshIndex++, slot++) {
+        s32 current = slot->currState;
+        s32 previous = slot->prevState;
+        if (current != previous) {
+            switch (current) {
+            case 0:
+                break;
+            case 1:
+                showActiveWindowGroup(slot->group1);
+                hideActiveWindowGroup(slot->group2);
+                hideActiveWindowGroup(slot->group3);
+                break;
+            case 2:
+            case 3:
+                hideActiveWindowGroup(slot->group1);
+                showActiveWindowGroup(slot->group2);
+                hideActiveWindowGroup(slot->group3);
+                showActiveWindowGroup(slot->group5);
+                if (refreshIndex != 0 && slot->currState == 2) {
+                    hideActiveWindowGroup(slot->group4);
+                } else {
+                    showActiveWindowGroup(slot->group4);
+                }
+                {
+                    u8 *list = slot->widget;
+                    u8 *child;
+                    s32 idx;
+                    s32 selectedValue;
+                    u8 *entry;
+                    s32 isSelected;
+                    *(u8 *)(list + 0x38) = 1;
+                    entry = list;
+                    for (idx = 0; idx < *(volatile s32 *)(list + 0x2C);) {
+                        selectedValue = *(*(s32 **)(list + 0x34));
+                        isSelected = (*(u8 *)(list + 0x38) != 0) && (idx == *(s32 *)(list + 0x30));
+                        child = *(u8 **)(entry + 0x18);
+                        entry += 4;
+                        idx++;
+                        *(u8 *)child = (u8)isSelected;
+                        *(s32 *)(child + 4) = selectedValue;
+                    }
+                }
+                break;
+            case 4:
+                hideActiveWindowGroup(slot->group1);
+                showActiveWindowGroup(slot->group2);
+                showActiveWindowGroup(slot->group3);
+                hideActiveWindowGroup(slot->group5);
+                showActiveWindowGroup(slot->group4);
+                {
+                    u8 *list = slot->widget;
+                    u8 *child;
+                    s32 idx;
+                    s32 selectedValue;
+                    u8 *entry;
+                    s32 isSelected;
+                    *(u8 *)(list + 0x38) = 0;
+                    entry = list;
+                    for (idx = 0; idx < *(volatile s32 *)(list + 0x2C);) {
+                        selectedValue = *(*(s32 **)(list + 0x34));
+                        isSelected = (*(u8 *)(list + 0x38) != 0) && (idx == *(s32 *)(list + 0x30));
+                        child = *(u8 **)(entry + 0x18);
+                        entry += 4;
+                        idx++;
+                        *(u8 *)child = (u8)isSelected;
+                        *(s32 *)(child + 4) = selectedValue;
+                    }
+                }
+                break;
+            default:
+                Abend_Panic(lbl_80342840, current, refreshIndex);
+                break;
+            }
+            slot->prevState = slot->currState;
+        }
+    }
+
+    ((mode != 0) ? showActiveWindowGroup : hideActiveWindowGroup)(0x1E);
+    if (mode != 0) {
+        for (i = 7; i <= 0xA; i++) {
+            hideActiveWindowGroup(i);
+        }
+    }
+    screen->allReady = (u8)mode;
 }
 #pragma pop
 extern s32 lbl_8055F1F8;
@@ -2061,40 +1972,47 @@ copy_check_loop0:
 copy_check0:
                     c = (signed char)*src++;
                     *dst++ = (u8)c;
-                    if (c != 0) goto copy_check_loop0;
+                    if (c == 0) goto copy_done0;
+                    goto copy_check_loop0;
 copy_done0:;
                 } else {
+                    s32 n1;
+                    u8 *dst1;
                     src = getControllerSocketName(selected);
-                    n = 0x20;
-                    dst = widget + 0x39;
+                    dst1 = widget + 0x39;
+                    n1 = 0x20;
                     goto copy_check1;
 copy_check_loop1:
-                    --n;
-                    if (n > 0) goto copy_check1;
-                    dst[-1] = 0;
+                    --n1;
+                    if (n1 > 0) goto copy_check1;
+                    dst1[-1] = 0;
                     goto copy_done1;
 copy_check1:
                     c = (signed char)*src++;
-                    *dst++ = (u8)c;
+                    *dst1++ = (u8)c;
                     if (c != 0) goto copy_check_loop1;
 copy_done1:;
                 }
 
 #pragma optimize_for_size off
-                entry = widget;
-                i = 0;
-                goto init_child_check;
+                {
+                    s32 i0;
+                    s32 sv0;
+                    u8 *entry0 = widget;
+                    i0 = 0;
+                    goto init_child_check;
 init_child_body:
-                register selectedValue = **(s32 **)(widget + 0x34);
-                n = (*(u8 *)(widget + 0x38) != 0 &&
-                     i == *(s32 *)(widget + 0x30));
-                child = *(u8 **)(entry + 0x18);
-                *(u8 *)child = (u8)n;
-                *(s32 *)(child + 4) = selectedValue;
-                entry += 4;
-                i += 1;
+                    sv0 = **(s32 **)(widget + 0x34);
+                    n = (*(u8 *)(widget + 0x38) != 0 &&
+                         i0 == *(s32 *)(widget + 0x30));
+                    child = *(u8 **)(entry0 + 0x18);
+                    *(u8 *)child = (u8)n;
+                    *(s32 *)(child + 4) = sv0;
+                    entry0 += 4;
+                    i0 += 1;
 init_child_check:
-                if (i < *(volatile s32 *)(widget + 0x2C)) goto init_child_body;
+                    if (i0 < *(volatile s32 *)(widget + 0x2C)) goto init_child_body;
+                }
                 *(s32 *)(slot + (int)0x1C) = 1;
             }
             outer += 1;
@@ -2152,22 +2070,27 @@ mode_done:
                 } else {
                     showActiveWindowGroup(*(s32 *)(loopBase + 0x10));
                 }
-                list = *(u8 **)loopBase;
-                *(u8 *)(list + 0x38) = 1;
-                entry = list;
-                i = 0;
-                goto on_child_check;
+                {
+                    u8 *list1 = *(u8 **)loopBase;
+                    s32 i1;
+                    s32 sv1;
+                    u8 *entry1;
+                    *(u8 *)(list1 + 0x38) = 1;
+                    entry1 = list1;
+                    i1 = 0;
+                    goto on_child_check;
 on_child_body:
-                selectedValue = **(s32 **)(list + 0x34);
-                n = (*(u8 *)(list + 0x38) != 0 &&
-                     i == *(s32 *)(list + 0x30));
-                child = *(u8 **)(entry + 0x18);
-                *(u8 *)child = (u8)n;
-                *(s32 *)(child + 4) = selectedValue;
-                entry += 4;
-                i++;
+                    sv1 = **(s32 **)(list1 + 0x34);
+                    n = (*(u8 *)(list1 + 0x38) != 0 &&
+                         i1 == *(s32 *)(list1 + 0x30));
+                    child = *(u8 **)(entry1 + 0x18);
+                    *(u8 *)child = (u8)n;
+                    *(s32 *)(child + 4) = sv1;
+                    entry1 += 4;
+                    i1++;
 on_child_check:
-                if (i < *(volatile s32 *)(list + 0x2C)) goto on_child_body;
+                    if (i1 < *(volatile s32 *)(list1 + 0x2C)) goto on_child_body;
+                }
                 break;
             case 4:
                 hideActiveWindowGroup(*(s32 *)(loopBase + 4));
@@ -2175,25 +2098,30 @@ on_child_check:
                 showActiveWindowGroup(*(s32 *)(loopBase + 0x0C));
                 hideActiveWindowGroup(*(s32 *)(loopBase + 0x14));
                 showActiveWindowGroup(*(s32 *)(loopBase + 0x10));
-                list = *(u8 **)loopBase;
-                *(u8 *)(list + 0x38) = 0;
-                entry = list;
-                i = 0;
-                goto off_child_check;
+                {
+                    u8 *list2 = *(u8 **)loopBase;
+                    s32 i2;
+                    s32 sv2;
+                    u8 *entry2;
+                    *(u8 *)(list2 + 0x38) = 0;
+                    entry2 = list2;
+                    i2 = 0;
+                    goto off_child_check;
 off_child_body:
-                selectedValue = **(s32 **)(list + 0x34);
-                n = (*(u8 *)(list + 0x38) != 0 &&
-                     i == *(s32 *)(list + 0x30));
-                child = *(u8 **)(entry + 0x18);
-                *(u8 *)child = (u8)n;
-                *(s32 *)(child + 4) = selectedValue;
-                entry += 4;
-                i++;
+                    sv2 = **(s32 **)(list2 + 0x34);
+                    n = (*(u8 *)(list2 + 0x38) != 0 &&
+                         i2 == *(s32 *)(list2 + 0x30));
+                    child = *(u8 **)(entry2 + 0x18);
+                    *(u8 *)child = (u8)n;
+                    *(s32 *)(child + 4) = sv2;
+                    entry2 += 4;
+                    i2++;
 off_child_check:
-                if (i < *(volatile s32 *)(list + 0x2C)) goto off_child_body;
+                    if (i2 < *(volatile s32 *)(list2 + 0x2C)) goto off_child_body;
+                }
                 break;
             default:
-                Abend_Panic(lbl_80342840, 0, refreshIndex);
+                Abend_Panic(lbl_80342840, current, refreshIndex);
                 break;
             }
             *(s32 *)(loopBase + 0x18) = *(s32 *)(loopBase + 0x1C);
@@ -2215,12 +2143,20 @@ off_child_check:
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
 s32 fn_80242F68(void *arg0, s32 arg1) {
+    int flag;
     u8 *base = (u8 *)arg0;
     s32 channel = getInputNibble();
-    s32 active, selected, i, state0, pp, eq, cond;
-    s32 modeB, mode, cntSel, ret;
-    u8 *slot;
-    if (channel >= 2) return 0;
+    s32 selected;
+    s32 pp;
+    s32 i;
+    register u8 *slot;
+    s32 state0;
+    s32 active;
+    unsigned long eq;
+    s32 cond;
+    s32 modeB, mode;
+    s32 cntSel;
+    if (2 <= channel) return 0;
     slot = base + channel * 0x20;
     state0 = *(s32 *)(slot + 0x34);
     pp = **(s32 **)(*(u8 **)(slot + 0x18) + 0x34);
@@ -2235,21 +2171,29 @@ s32 fn_80242F68(void *arg0, s32 arg1) {
             slot = base + active * 0x20;
             *(s32 *)(slot + 0x34) -= 1;
             if (*(s32 *)(slot + 0x34) == 1) {
-                if (active == 0) { lbl_8055F1FC = 1; lbl_8055F200 = 0; }
-                else { suppressUiKeySound(); playUiSound(1); }
+                if (active == 0) {
+                    lbl_8055F1FC = 1;
+                    lbl_8055F200 = 0;
+                } else {
+                    suppressUiKeySound();
+                    playUiSound(1);
+                }
                 *(s32 *)(slot + 0x34) = 2;
             }
             {
+                void *e;
+                s32 v;
                 u8 *obj = *(u8 **)(slot + 0x18);
-                u8 *cur = obj;
+                u8 *cur = (*(u8 **)(slot + 0x18));
                 *(s32 *)(obj + 0x30) = (*(s32 *)(slot + 0x34) != 2);
                 i = 0;
                 goto upd_check0;
 upd_body0:
                 {
-                    s32 v = **(s32 **)(obj + 0x34);
-                    s32 sel = (*(u8 *)(obj + 0x38) != 0 && i == *(s32 *)(obj + 0x30)) ? 1 : 0;
-                    void *e = *(void **)(cur + 0x18);
+                    s32 sel;
+                    v = **(s32 **)(obj + 0x34);
+                    sel = (*(u8 *)(obj + 0x38) != 0 && i == *(s32 *)(obj + 0x30)) ? 1 : 0;
+                    e = *(void **)(cur + 0x18);
                     cur += 4; i++;
                     *(u8 *)e = (u8)sel;
                     *(s32 *)((u8 *)e + 4) = v;
@@ -2257,105 +2201,149 @@ upd_body0:
 upd_check0:
                 if (i < *(s32 *)(obj + 0x2C)) goto upd_body0;
             }
-        } else { lbl_8055F1FC = 1; lbl_8055F200 = 0; }
-        ret = 1; goto finish;
+        } else {
+            lbl_8055F1FC = 1;
+            lbl_8055F200 = 0;
+        }
+        break;
     case 0xD:
         {
-            s32 v0 = *(s32 *)((u8 *)arg0 + 0x34);
-            cntSel = 0; mode = 0;
+            s32 v0;
+            v0 = *(s32 *)((u8 *)arg0 + 0x34);
+            cntSel = 0;
+            mode = 0;
             if (v0 <= 1) goto mode_a_ok;
             if (v0 == 4) goto mode_a_ok;
-            mode = 0; goto mode_done;
+            mode = 0;
+            goto mode_done;
 mode_a_ok:
             if (v0 == 4) cntSel = 1;
             modeB = *(s32 *)((u8 *)arg0 + 0x54);
             if (modeB <= 1) goto mode_b_ok;
             if (modeB == 4) goto mode_b_ok;
-            mode = 0; goto mode_done;
+            mode = 0;
+            goto mode_done;
 mode_b_ok:
             if (modeB == 4) cntSel++;
             mode = cntSel >= 2;
 mode_done:;
             if (mode != 0) {
-                if (channel == 0) { lbl_8055F1FC = 1; lbl_8055F200 = 2; }
-                else { suppressUiKeySound(); playUiSound(1); }
-                ret = 1; goto finish;
+                if (channel == 0) {
+                    lbl_8055F1FC = 1;
+                    lbl_8055F200 = 2;
+                } else {
+                    suppressUiKeySound();
+                    playUiSound(1);
+                }
+                break;
             }
         }
         if (active >= 0) {
             s32 cnt2 = 0;
+            s32 st;
             slot = base + active * 0x20;
-            if (*(s32 *)(slot + 0x34) > 1 && *(s32 *)(slot + 0x34) != 4) cnt2++;
-            if (*(s32 *)(slot + 0x34) > 1 && *(s32 *)(slot + 0x34) != 4) cnt2++;
-            if (cnt2 <= 0) { ret = 0; goto finish; }
-            if (*(s32 *)(slot + 0x34) > 1) {
+            st = *(volatile s32 *)(slot + 0x34);
+            if (st > 1 && st != 4) cnt2++;
+            st = *(volatile s32 *)(slot + 0x34);
+            if (st > 1 && st != 4) cnt2++;
+            if (cnt2 <= 0) break;
+            if (*(volatile s32 *)(slot + 0x34) > 1) {
                 u8 *obj = *(u8 **)(slot + 0x18);
+                unsigned done;
                 if (*(u8 *)(obj + 0x38)) {
-                    u8 *cur2 = obj; s32 idx = 0, done = 0;
+                    s32 idx = 0;
+                    u8 *cur2 = obj;
                     while (idx < *(s32 *)(obj + 0x2C)) {
                         u8 *ee = *(u8 **)(cur2 + 0x18);
                         s32 (*fn)(void *) = ((s32 (**)(void *))(*(void **)((u8 *)ee + 0xC)))[5];
-                        if (fn((void *)ee) == 0) { done = *(u8 *)(obj + 0x38); goto scan_done; }
+                        if (fn((void *)ee) == 0) {
+                            done = 0;
+                            goto scan_done;
+                        }
                         cur2 += 4; idx++;
                     }
-                    done = *(u8 *)(obj + 0x38);
+                }
+                done = *(u8 *)(obj + 0x38);
 scan_done:
-                    if (done != 0) {
-                        s32 ns = *(s32 *)(slot + 0x34) + 1;
-                        u8 *cur3 = obj;
-                        *(s32 *)(slot + 0x34) = ns;
-                        *(s32 *)(obj + 0x30) = (ns != 2);
+                if (done) {
+                    *(s32 *)(slot + 0x34) += 1;
+                    {
+                        void *e;
+                        s32 v;
+                        u8 *obj2 = *(u8 **)(slot + 0x18);
+                        u8 *cur3 = obj2;
+                        *(s32 *)(obj2 + 0x30) = (*(s32 *)(slot + 0x34) != 2);
                         i = 0;
                         goto upd_check1;
 upd_body1:
                         {
-                            s32 v = **(s32 **)(obj + 0x34);
-                            s32 sel = (*(u8 *)(obj + 0x38) != 0 && i == *(s32 *)(obj + 0x30)) ? 1 : 0;
-                            void *e = *(void **)(cur3 + 0x18);
+                            s32 sel;
+                            v = **(s32 **)(obj2 + 0x34);
+                            sel = (*(u8 *)(obj2 + 0x38) != 0 && i == *(s32 *)(obj2 + 0x30)) ? 1 : 0;
+                            e = *(void **)(cur3 + 0x18);
                             cur3 += 4; i++;
                             *(u8 *)e = (u8)sel;
                             *(s32 *)((u8 *)e + 4) = v;
                         }
 upd_check1:
-                        if (i < *(s32 *)(obj + 0x2C)) goto upd_body1;
+                        if (i < *(s32 *)(obj2 + 0x2C)) goto upd_body1;
                     }
                 }
             }
         } else if (selected >= 0) {
-            s32 off = selected << 5;
-            u8 *obj = *(u8 **)((u8 *)arg0 + off + 0x18);
-            u8 *dst, *src; s32 n; signed char c;
+            u8 *obj;
+            long off = selected << 5;
+            signed char c;
+            u8 *src;
+            s32 n;
+            u8 *dst;
+            obj = *(u8 **)((u8 *)arg0 + off + 0x18);
             **(s32 **)(obj + 0x34) = channel;
             *(s32 *)(*(u8 **)(obj + 0x28) + 0xD8) = **(s32 **)(obj + 0x34);
             if (**(s32 **)(obj + 0x34) < 0) {
-                src = (u8 *)&lbl_8055BD60; dst = obj + 0x39; n = 0x20;
+                src = (u8 *)&lbl_8055BD60;
+                dst = obj + 0x39;
+                n = 0x20;
                 goto copy_check0;
-copy_loop0:
-                --n; if (n > 0) goto copy_check0;
-                dst[-1] = 0; goto copy_done0;
+do {
+                --n;
+                if (n > 0) goto copy_check0;
+                dst[-1] = 0;
+                goto copy_done0;
 copy_check0:
-                c = *src++; *dst++ = (u8)c;
-                if (c != 0) goto copy_loop0;
+                c = *src++;
+                *dst++ = (u8)c;
+                } while (c != 0);
 copy_done0:;
             } else {
-                src = getControllerSocketName(**(s32 **)(obj + 0x34)); dst = obj + 0x39; n = 0x20;
+                src = getControllerSocketName(**(s32 **)(obj + 0x34));
+                dst = obj + 0x39;
+                n = 0x20;
                 goto copy_check1;
 copy_loop1:
-                --n; if (n > 0) goto copy_check1;
-                dst[-1] = 0; goto copy_done1;
+                --n;
+                if (n > 0) goto copy_check1;
+                dst[-1] = 0;
+                goto copy_done1;
 copy_check1:
-                c = *src++; *dst++ = (u8)c;
+                flag = *src++;
+                c = flag;
+                *dst++ = (u8)c;
                 if (c != 0) goto copy_loop1;
 copy_done1:;
             }
             {
-                u8 *cur4 = obj; i = 0;
+                void *e;
+                s32 v;
+                u8 *cur4 = obj;
+                i = 0;
                 goto upd_check2;
 upd_body2:
                 {
-                    s32 v = **(s32 **)(obj + 0x34);
-                    s32 sel = (*(u8 *)(obj + 0x38) != 0 && i == *(s32 *)(obj + 0x30)) ? 1 : 0;
-                    void *e = *(void **)(cur4 + 0x18);
+                    s32 sel;
+                    v = **(s32 **)(obj + 0x34);
+                    sel = (*(u8 *)(obj + 0x38) != 0 && i == *(s32 *)(obj + 0x30)) ? 1 : 0;
+                    e = *(void **)(cur4 + 0x18);
                     cur4 += 4; i++;
                     *(u8 *)e = (u8)sel;
                     *(s32 *)((u8 *)e + 4) = v;
@@ -2363,12 +2351,13 @@ upd_body2:
 upd_check2:
                 if (i < *(s32 *)(obj + 0x2C)) goto upd_body2;
             }
-            *(s32 *)((u8 *)arg0 + off + 0x34) = 2;
+            *(s32 *)((u8 *)arg0 + (s32)off + 0x34) = 2;
         }
-        ret = 1; goto finish;
-    case 0x6F: ret = 1; goto finish;
-    default: ret = 0; goto finish;
+        break;
+    case 0x6F:
+        break;
+    default:
+        return 0;
     }
-finish:
-    return ret;
+    return 1;
 }
