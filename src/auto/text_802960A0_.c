@@ -33,21 +33,21 @@ extern "C" void fn_802960A0(float *pos, unsigned int color, int tex, float s, do
     float ns = -s;
     float t9 = m[0] * ns, t12 = m[1] * ns, t25 = m[2] * ns;
     float f5, f4, f6, px, py, pz, k, f13, f12, f11;
-    v[0] = t9; v[1] = t12; v[2] = t25;
-    f5 = t12 + m[4] * s;
+    v[1] = t12; v[0] = t9; v[2] = t25;
     f4 = t25 + m[5] * s;
     f6 = t9 + m[3] * s;
+    f5 = t12 + m[4] * s;
     px = pos[0]; py = pos[1]; pz = pos[2];
     vtx[0].x = px + f6; vtx[0].y = py + f5; vtx[0].z = pz + f4;
-    vtx[2].x = px + f6 * lbl_80564548; vtx[2].y = py + f5 * lbl_80564548; vtx[2].z = pz + f4 * lbl_80564548;
+    vtx[2].x = px + f6 * -1.0f; vtx[2].y = py + f5 * -1.0f; vtx[2].z = pz + f4 * -1.0f;
     uv[0].u = u0; uv[0].v = v0;
     uv[1].u = u1; uv[1].v = v0;
     uv[2].u = u1; uv[2].v = v1;
     uv[3].u = u0; uv[3].v = v1;
-    k = lbl_8056454C * s;
+    k = 2.0f * s;
     f13 = f6 + m[0] * k; f12 = f5 + m[1] * k; f11 = f4 + m[2] * k;
     vtx[1].x = px + f13; vtx[1].y = py + f12; vtx[1].z = pz + f11;
-    vtx[3].x = px + f13 * lbl_80564548; vtx[3].y = py + f12 * lbl_80564548; vtx[3].z = pz + f11 * lbl_80564548;
+    vtx[3].x = px + f13 * -1.0f; vtx[3].y = py + f12 * -1.0f; vtx[3].z = pz + f11 * -1.0f;
     v[0] = f13; v[1] = f12; v[2] = f11;
     vtx[0].u = uv[0].u; vtx[0].v = uv[0].v;
     vtx[1].u = uv[1].u; vtx[1].v = uv[1].v;
@@ -207,7 +207,7 @@ __declspec(section ".sdata") extern char lbl_8055CA1C[];
 __declspec(section ".sdata") extern char lbl_8055CA24[];
 extern float lbl_80564550;
 extern float lbl_80564554;
-#pragma scheduling 603
+#pragma scheduling 750
 extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     struct Vec3 { float x, y, z; };
     class Node {
