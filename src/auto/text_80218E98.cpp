@@ -2206,9 +2206,9 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     vec[0] = (f32)*(s32 *)((u8 *)arg1 + 8) - lbl_805634F0;
     vec[1] = lbl_805634F4 - (f32)*(s32 *)((u8 *)arg1 + 0xC);
     {
-        f32 *dst = transformed;
         f32 *src = vec;
-        if (dst == src) {
+        f32 *dst = transformed;
+        if (src == dst) {
             f32 y = src[1], x = src[0];
             f32 m10 = matrix[3], m00 = matrix[0];
             f32 m11 = matrix[4], m01 = matrix[1];
@@ -2256,7 +2256,7 @@ extern "C" void *fn_8021B460(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         {
             f32 *dst = transformed2;
             f32 *src = vec;
-            if (dst == src) {
+            if (src == dst) {
                 f32 y = src[1], x = src[0];
                 f32 m10 = matrix[3], m00 = matrix[0];
                 f32 m11 = matrix[4], m01 = matrix[1];
@@ -5072,7 +5072,7 @@ extern "C" f32 lbl_80563508;
 extern "C" f32 lbl_8056350C;
 #pragma push
 #pragma processor 750
-extern "C" void fn_802200AC(void *arg0) {
+extern "C" void drawValueSlider(void *arg0) {
     f32 *value = *(f32 **)((u8 *)arg0 + 0x244);
     f32 scale;
     f32 temp;
@@ -5181,7 +5181,7 @@ extern "C" s32 handleValueSliderKey(void *slider, s32 key) {
      * lbl_8033E7F4). While its cached selection entry (+0x258) still matches the
      * id at +0x25C: LEFT/RIGHT step the value at *+0x244 by +0x250 within the
      * bounds +0x248/+0x24C and stamp the decrease/increase time at +0x260/+0x264
-     * (the draw fn_802200AC fades the bar ends from it); UP/DOWN move the
+     * (the draw drawValueSlider fades the bar ends from it); UP/DOWN move the
      * selection in the parent list at +0x2C when it has several entries.
      * Returns 1 when the key was handled. */
     struct ValueSlider {
@@ -6438,17 +6438,15 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   {
     s32 x, y;
     f32 z;
-  }
-  ;
-  f32 sp38[10];
+  };
+  f32 sp38[9];
   struct Scratch
   {
     char sp8[4];
     f32 spC, sp10, sp14, sp18, sp1C;
     TransformArgs sp20;
     f32 sp2C, sp30, sp34;
-  }
-  stack;
+  } stack;
   f32 temp_f31;
   f32 temp_f30;
   f32 temp_f29;
@@ -6456,8 +6454,6 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   f32 var_f28_2;
   f32 temp_f1;
   f32 temp_f0;
-  f32 temp_f1_2;
-  f32 temp_f2;
   f32 temp_f3;
   s32 temp_r31;
   s32 var_r30;
@@ -6465,12 +6461,8 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   void *temp_r28;
   char *temp_r27;
   long var_r26;
-  f32 *var_r23;
-  f32 *var_r22;
   s32 var_r21;
   void *temp_r3;
-  u32 *copyDst;
-  u32 *copySrc;
   (void)arg1;
   temp_r3 = *(void **)((u8 *)arg0 + 0x244);
   temp_r31 = *(s32 *)((u8 *)temp_r3 + 8);
@@ -6489,70 +6481,61 @@ extern "C" void fn_80222CFC(void *arg0, s32 arg1) {
   temp_f1 = temp_f30 * (f32)temp_r31;
   temp_f1 = temp_f28 + temp_f1;
   temp_f29 = lbl_80563528 / temp_f1;
-  ((void (*)(f32 *, f32 *, s32, s32, f32, f32))screenToCentered)( &stack.sp10, &stack.spC, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8), temp_f1, temp_f3);
+  screenToCentered(&stack.sp10, &stack.spC, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
   temp_r29 = (void *)getCurrentUIContext();
-  temp_r28 = uiContextNewFromTransform(*(f32 *)((u8 *)temp_r29 + 0x30));
+  temp_r28 = ((void *(*)(void *, f32))uiContextNewFromTransform)(temp_r29, *(f32 *)((u8 *)temp_r29 + 0x30));
   var_f28_2 = zeroScalar;
   var_r21 = 0;
   for (var_r30 = 0; var_r30 < temp_r31; var_r30++) {
     temp_r27 = ((char *(*)(s32, s32, s32))stringListGetEntry)( *(s32 *)((u8 *)arg0 + 0x244), var_r30, 0);
     for (var_r26 = 0; var_r26 < strlen(temp_r27); var_r26++) {
       sprintf(stack.sp8, lbl_8055B8A8, (s32)(s8)temp_r27[var_r26]);
-      copyDst = (u32 *)temp_r28;
-      copySrc = (u32 *)temp_r29;
-      {
-        u32 a = copySrc[0], b = copySrc[1];
-        copyDst[0] = a;
-        copyDst[1] = b;
-        b = copySrc[3];
-        a = copySrc[2];
-        copyDst[2] = a;
-        copyDst[3] = b;
-        b = copySrc[5];
-        a = copySrc[4];
-        copyDst[4] = a;
-        copyDst[5] = b;
-        b = copySrc[7];
-        a = copySrc[6];
-        copyDst[6] = a;
-        copyDst[7] = b;
-        copyDst[8] = copySrc[8];
-        b = copySrc[10];
-        a = copySrc[9];
-        copyDst[9] = a;
-        copyDst[10] = b;
-        copyDst[11] = copySrc[11];
-      }
+      *(MatrixCopy_8021AA18 *)temp_r28 = *(const MatrixCopy_8021AA18 *)temp_r29;
+      *(VectorCopy_8021AA18 *)((u8 *)temp_r28 + 0x24) = *(const VectorCopy_8021AA18 *)((u8 *)temp_r29 + 0x24);
       *(volatile u32 *)&stack.sp2C = var_r21;
       *(volatile u32 *)&stack.sp30 = var_r21;
       *(volatile u32 *)&stack.sp34 = var_r21;
       *(volatile f32 *)&stack.sp2C = stack.sp10;
       *(volatile f32 *)&stack.sp30 = stack.spC;
-      if (&stack.sp14 == &stack.sp2C)
       {
-        f32 x = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
-        f32 y = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
-        f32 z = (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]) + stack.sp34 * ((f32 *)temp_r28)[8];
-        stack.sp14 = x;
-        stack.sp18 = y;
-        stack.sp1C = z;
-      }
-      else
-      {
-        stack.sp14 = (stack.sp10 * ((f32 *)temp_r28)[0] + stack.spC * ((f32 *)temp_r28)[3]) + stack.sp34 * ((f32 *)temp_r28)[6];
-        stack.sp18 = (stack.sp10 * ((f32 *)temp_r28)[1] + stack.spC * ((f32 *)temp_r28)[4]) + stack.sp34 * ((f32 *)temp_r28)[7];
-        stack.sp1C = (stack.sp10 * ((f32 *)temp_r28)[2] + stack.spC * ((f32 *)temp_r28)[5]) + stack.sp34 * ((f32 *)temp_r28)[8];
+        f32 *m = (f32 *)temp_r28;
+        if (&stack.sp14 == &stack.sp2C)
+        {
+          f32 y = stack.spC, x = stack.sp10;
+          f32 m10 = m[3], m00 = m[0];
+          f32 m11 = m[4], m01 = m[1];
+          f32 m12 = m[5], m02 = m[2];
+          f32 m20 = m[6], z = stack.sp34, m21 = m[7], m22 = m[8];
+          f32 rx = z * m20 + (x * m00 + y * m10);
+          f32 ry = z * m21 + (x * m01 + y * m11);
+          f32 rz = z * m22 + (x * m02 + y * m12);
+          stack.sp14 = rx;
+          stack.sp18 = ry;
+          stack.sp1C = rz;
+        }
+        else
+        {
+          f32 y = stack.spC, x = stack.sp10;
+          f32 m10 = m[3], m00 = m[0], m20 = m[6], z = stack.sp34;
+          stack.sp14 = z * m20 + (x * m00 + y * m10);
+          {
+            f32 m11 = m[4], m01 = m[1], m21 = m[7];
+            stack.sp18 = z * m21 + (x * m01 + y * m11);
+          }
+          {
+            f32 m12 = m[5], m02 = m[2], m22 = m[8];
+            stack.sp1C = z * m22 + (x * m02 + y * m12);
+          }
+        }
       }
       ((f32 *)temp_r28)[9] += stack.sp14;
       ((f32 *)temp_r28)[10] += stack.sp18;
-      temp_f2 = ((f32 *)temp_r28)[11];
-      temp_f1_2 = temp_f2 + stack.sp1C;
-      ((f32 *)temp_r28)[11] = temp_f1_2;
+      ((f32 *)temp_r28)[11] += stack.sp1C;
       *(volatile u32 *)&stack.sp20.z = var_r21;
       stack.sp20.x = var_r21;
       stack.sp20.y = var_r21;
-      stack.sp20.z = temp_f29 * var_f28_2 + temp_f31;
-      ((void (*)(void *, void *, f32, f32))buildEulerRotationMatrix)( &sp38, &stack.sp20, temp_f1_2, temp_f2);
+      stack.sp20.z = temp_f31 + temp_f29 * var_f28_2;
+      ((void (*)(void *, void *))buildEulerRotationMatrix)(&sp38, &stack.sp20);
       mat33Mul(temp_r28, &sp38, temp_r28);
       pushUIContext(temp_r28);
       drawTextLine(stack.sp8, *(s32 *)((u8 *)arg0 + 0x248), *(s32 *)((u8 *)arg0 + 0x24C), 9, zeroScalar, (*(f32 *)((u8 *)arg0 + 0x250)), oneScalar, zeroScalar, oneScalar);
@@ -6585,9 +6568,9 @@ extern "C" void *fn_802230A4(u8 *obj, s32 arg1, s32 arg2, u8 *input, s32 arg4) {
 
     constructUiWidgetBase(obj, arg1, arg2, 0, 0, 0);
     count = *(s32 *)(input + 8);
-    *(void **)obj = sTextWidgetVtable;
-    *(s32 *)(obj + 0x2C8) = count;
-    *(s32 *)(obj + 0x2CC) = arg4;
+    ((s32 *)obj)[0] = (s32)sTextWidgetVtable;
+    ((s32 *)obj)[0x2C8 / 4] = count;
+    ((s32 *)obj)[0x2CC / 4] = data;
     texture = ((s32 (*)(const char *, const char *))loadFontTexture)(
         (const char *)lbl_8033DA84, sTextWidgetVtable);
     scale = 18.0f;
