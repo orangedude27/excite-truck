@@ -3646,7 +3646,7 @@ void nw4r::snd::detail::Voice::TransformDpl2Pan(float *outPan, float *outSurroun
         /* to the left of centre, the two above mirrored */
         float ratio = -back / x;
         float scale = DPL2_X_FRONT * ratio - DPL2_X_SIDE;
-        float depth = DPL2_Y_BIAS + (lbl_80560F54 * back - DPL2_Y_BACK * x);
+        float depth = DPL2_Y_BIAS + (kFieldDepth * back - DPL2_Y_BACK * x);
         scale *= absX;
         *outPan = scale;
         *outSurround = depth;
