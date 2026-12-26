@@ -9,7 +9,7 @@
 // its destructor releases them again. The race-only sounds stay null in
 // the other modes.
 typedef struct CarSound {
-    void *vtable;         // at 0x0, this class's vtable, lbl_8033C8C4:
+    void *vtable;         // at 0x0, this class's vtable, carSoundVtable:
                           // +0x8 destructor CarSound_destroy, +0xC per-frame update
                           // fn_8020E598, then one handler per sound -- +0x10..+0x30
                           // and +0x30 re-arm or set the volume of a sound, +0x34
@@ -67,7 +67,7 @@ struct Sound {
     virtual void v1();
     virtual void v2();
 };
-extern void *lbl_8033C8C4[];
+extern void *carSoundVtable[];
 extern "C" void fn_80128668(void *);
 extern "C" void *operatorNew(int, const char *);
 extern "C" void *createSound3D(const char *, int, void *, void *);
@@ -103,7 +103,7 @@ void *CarSound_create(void *arg0) {
 
     obj = (CarSound *)operatorNew(0x74, (const char *)&carSoundTag);
     if (obj != 0) {
-        obj->vtable = lbl_8033C8C4;
+        obj->vtable = carSoundVtable;
         obj->owner = arg0;
         left = (u8 *)arg0 + 0x118;
         right = (u8 *)arg0 + 0x60;
@@ -215,7 +215,7 @@ void *CarSound_create(void *arg0) {
     u32 i;
     if (snd != 0) {
         sound = snd->backfire;
-        snd->vtable = lbl_8033C8C4;
+        snd->vtable = carSoundVtable;
         if (sound != 0) { if (sound != 0) ((Sound *)sound)->release(1); }
         boostSlot = (u8 *)snd;
         i = 0;
@@ -862,7 +862,7 @@ void CarSound_ResetNiceLand(void *carSound) {
         *(signed char *)((char *)sound + 0x4A) = 0;
     }
 }
-/* CarSound vtable slot 0x34 (vtable lbl_8033C8C4): does nothing.  Its siblings in
+/* CarSound vtable slot 0x34 (vtable carSoundVtable): does nothing.  Its siblings in
  * that table -- CarSound_ResetOverheatStart, CarSound_ResetWaterBounce, CarSound_ResetNiceLand, CarSound_ResetBadland, CarSound_ResetBoostTurboTap
  * and CarSound_ResetWaterSink -- each re-arm one of the car's sounds by raising the sound's
  * +0x49 update flag and clearing its +0x4A/+0x4B stop/play requests; the sound
