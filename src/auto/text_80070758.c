@@ -9843,7 +9843,7 @@ tBTM_STATUS BTM_WriteStoredLinkKey(UINT8 num_keys, BD_ADDR *bd_addr, LINK_KEY *l
 }
 
 tBTM_STATUS BTM_DeleteStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb) {
-    extern u8 lbl_803162E8[];
+    extern u8 btmDeleteStoredLinkKeyStr[];
     extern u8 lbl_80559064;
     extern u8 lbl_8055906C;
     extern s32 btsnd_hcic_switch_role_8008515C(BD_ADDR, UINT8);
@@ -9859,7 +9859,7 @@ tBTM_STATUS BTM_DeleteStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb) 
     if (btmControlBlock[0x27C0] >= 4) {
         bteLogMsg1(
             0xD0003,
-            lbl_803162E8,
+            btmDeleteStoredLinkKeyStr,
             deleteAll ? (u16)&lbl_80559064 : (u16)&lbl_8055906C
         );
     }
