@@ -4141,7 +4141,6 @@ extern "C" s32 lbl_8055A06C[1];
 #pragma auto_inline on
 #pragma dont_inline off
 #pragma always_inline on
-#pragma processor 750
 static inline f32 fn8015DD9CSumFloat(Unk801577F0* arg0) {
  f32 total=F32_ZERO;
  for(s32 i=0;i<arg0->mCount;i++) total+=*(f32*)(arg0->mData+i*0x38+12);
