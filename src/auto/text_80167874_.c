@@ -307,7 +307,6 @@ extern int *destroyPickupRecord(int *, int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void initPickupManager(void) {
     class DummyShortItem {
@@ -344,26 +343,35 @@ extern "C" void initPickupManager(void) {
     public:
         virtual void v0();
         virtual s32 check(s32 value);
-        virtual void apply(DummyArg1 *item, void *manager, s32 *coords);
+        virtual void apply(DummyArg1 *item, void *manager, f32 *coords);
+    };
+    struct Vec3 {
+        f32 x;
+        f32 y;
+        f32 z;
+    };
+    struct Raw3 {
+        s32 a;
+        s32 b;
+        s32 c;
     };
     extern char lbl_80330000[];
     extern char lbl_80330234[], lbl_80330248[], lbl_8033025C[], lbl_80330270[];
-    extern f32 lbl_802F9514[3];
+    extern Raw3 lbl_802F9514;
     extern s32 gPickupManager;
     extern f32 lbl_80561938;
     struct Local {
         DummyParamLocal *sp8;
         DummyParamLocal *spC;
-        DummyParamLocal *sp14;
         DummyParamLocal *sp10;
-        s32 sp18[3];
+        DummyParamLocal *sp14;
+        Vec3 sp18;
         s32 pad24;
         f32 sp28[6];
         DummyParamLocal **sp40[5];
     } local;
-    register u8 *base;
-    register void *manager;
-    register s32 zero;
+    u8 *base;
+    void *manager;
     s32 i;
     u8 *entry;
     DummyItem *object;
@@ -381,35 +389,34 @@ extern "C" void initPickupManager(void) {
 
     base = (u8 *)lbl_80330000;
     object = (DummyItem *)*(void **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
-    local.sp10 = (DummyParamLocal *)lbl_8033025C;
     local.sp14 = (DummyParamLocal *)lbl_80330270;
-    local.sp40[0] = &local.sp8;
+    local.sp10 = (DummyParamLocal *)lbl_8033025C;
     local.spC = (DummyParamLocal *)lbl_80330248;
     local.sp8 = (DummyParamLocal *)lbl_80330234;
-    zero = 0;
-    local.sp40[4] = (DummyParamLocal **)zero;
+    local.sp40[0] = &local.sp8;
     local.sp40[1] = &local.sp14;
     local.sp40[2] = &local.sp10;
     local.sp40[3] = &local.spC;
+    local.sp40[4] = 0;
 
-    manager = operatorNew(0x1E15C, base + 0x1D8, &local.sp10, &local.sp14);
+    manager = ((void *(*)(s32, void *))operatorNew)(0x1E15C, base + 0x1D8);
     if (manager) {
         *(void **)manager = (u8 *)manager + 0xC;
         *(s32 *)((u8 *)manager + 8) = 0x1388;
-        *(s32 *)((u8 *)manager + 4) = zero;
+        *(s32 *)((u8 *)manager + 4) = 0;
         fn_8002F53C((u8 *)manager + 0xC, initPickupRecord, destroyPickupRecord, 0x18, 0x1388);
         scale = lbl_80561938;
         *(u8 **)((u8 *)manager + 0x1D4CC) = (u8 *)manager + 0x1D4D8;
         *(s32 *)((u8 *)manager + 0x1D4D4) = 0x64;
-        *(s32 *)((u8 *)manager + 0x1D4D0) = zero;
+        *(s32 *)((u8 *)manager + 0x1D4D0) = 0;
         entry = base + 0x20;
-        i = zero;
+        i = 0;
         do {
-            value = mrModelCreateFromPath(*(s32 *)(entry + 4), zero, zero);
+            value = mrModelCreateFromPath(*(s32 *)(entry + 4), 0, 0);
             *(s32 *)(entry + 0x10) = value;
-            *(s32 *)(entry + 0x1C) = zero;
+            *(s32 *)(entry + 0x1C) = 0;
             if (value != -1) {
-                MRModel_GetBoundingBoxArray((void *)value, local.sp28);
+                ((void (*)(void *, f32 *))MRModel_GetBoundingBoxArray)((void *)value, local.sp28);
                 f2 = local.sp28[5] - local.sp28[4];
                 f3 = local.sp28[3] - local.sp28[2];
                 if (f3 > f2) {
@@ -429,22 +436,20 @@ extern "C" void initPickupManager(void) {
             i++;
             entry += 0x20;
         } while (5 > i);
-        *((u8 *)manager + 0x1E158) = zero;
+        *((u8 *)manager + 0x1E158) = 0;
     }
     gPickupManager = (s32)manager;
     if (object->v1((const char *)base + 0x1E8) != 0) {
-        local.sp18[0] = ((s32 *)lbl_802F9514)[0];
-        local.sp18[1] = ((s32 *)lbl_802F9514)[1];
-        local.sp18[2] = ((s32 *)lbl_802F9514)[2];
-        result = (s32)object->getObject((const char *)base + 0x1F4, local.sp18[1], local.sp18[0], lbl_802F9514);
+        *(Raw3 *)&local.sp18 = lbl_802F9514;
+        result = (s32)((DummyShortItem *)object)->getObject((const char *)base + 0x1F4);
         if (((u32)(-result | result) >> 31) != 0) {
             child = ((DummyShortItem *)object)->getObject((const char *)base + 0x1F4);
-            f1 = ((DummyItem *)child)->v8((const char *)base + 0x200, *(f32 *)&local.sp18[0]);
-            *(f32 *)&local.sp18[0] = f1;
-            f1 = ((DummyItem *)child)->v8((const char *)base + 0x210, *(f32 *)&local.sp18[1]);
-            *(f32 *)&local.sp18[1] = f1;
-            f1 = ((DummyItem *)child)->v8((const char *)base + 0x220, *(f32 *)&local.sp18[2]);
-            *(f32 *)&local.sp18[2] = f1;
+            f1 = ((DummyItem *)child)->v8((const char *)base + 0x200, local.sp18.x);
+            local.sp18.x = f1;
+            f1 = ((DummyItem *)child)->v8((const char *)base + 0x210, local.sp18.y);
+            local.sp18.y = f1;
+            f1 = ((DummyItem *)child)->v8((const char *)base + 0x220, local.sp18.z);
+            local.sp18.z = f1;
         }
         ((void (*)(void *, void *))(*(void ***)object)[5])(object, base + 0x1E8);
         container = (DummyContainerLocal *)getQuietValueFile();
@@ -453,10 +458,10 @@ extern "C" void initPickupManager(void) {
             goto item_check;
         item_body:
             for (slot = local.sp40; *slot != 0; slot++) {
-                register value = (s32)((DummyArg1 *)item)->getName();
-                if (((DummyParamLocal *)*slot)->check(value) != 0) {
+                s32 value2 = (s32)((DummyArg1 *)item)->getName();
+                if (((DummyParamLocal *)*slot)->check(value2) != 0) {
                     ((DummyParamLocal *)*slot)->apply(
-                        item, (void *)gPickupManager, local.sp18);
+                        item, (void *)gPickupManager, &local.sp18.x);
                     break;
                 }
             }
@@ -674,11 +679,10 @@ void fn_80168104(void)
   struct _PermuterAnon1 d;
   unsigned char *data = (unsigned char *) DrawList_getCurrentMatrix();
   int i = 0;
-  unsigned int offset;
+  int offset;
   pos.x = *((float *) (data + 0x24));
   pos.y = *((float *) (data + 0x2C));
-  offset = 0;
-  for (; i < (*((int *) (((unsigned char *) gPickupManager) + 0x1D4D0))); offset += 0x20, i++)
+  for (i = 0, offset = 0; i < (*((int *) (((unsigned char *) gPickupManager) + 0x1D4D0))); offset += 0x20, i++)
   {
     unsigned char *entry = (*((unsigned char **) (((unsigned char *) gPickupManager) + 0x1D4CC))) + offset;
     int j;
@@ -777,10 +781,10 @@ void updatePickupGroups(void)
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801683F4(void *arg0, s32 arg1) {
+char *__repair_addr;
+
     extern s32 gObjectPrevPositions[];
     extern s32 gPickupManager;
-    extern f32 lbl_80561924;
-    extern f32 lbl_80561950;
     extern f64 mslSqrt(f32);
     extern void *getRegisteredObject(s32);
     struct Result {
@@ -799,8 +803,8 @@ void fn_801683F4(void *arg0, s32 arg1) {
     struct Vec2 min;
     struct Vec2 max;
     struct Vec2 d;
-    s32 tableIndex;
     u32 offset;
+    s32 tableIndex;
     s32 num;
     s32 i;
     s32 j;
@@ -821,30 +825,37 @@ void fn_801683F4(void *arg0, s32 arg1) {
     object = getRegisteredObject(arg1);
     tableIndex = arg1 * 4;
     if (gObjectPrevPositions[tableIndex] == gFrameCount - 1) {
-        pos.x = *(f32 *)((u8 *)object + 0x60);
+__repair_addr = (char *)((u8 *)object + 0x60);
+
+        pos.x = *(f32 *)(__repair_addr);
         num = 0;
         pos.z = *(f32 *)((u8 *)object + 0x68);
-        min.x = lbl_80561924;
-        min.z = lbl_80561924;
-        max.x = lbl_80561924;
-        max.z = lbl_80561924;
-        radius = lbl_80561924;
+        min.x = 0.0f;
+        min.z = 0.0f;
+        max.x = 0.0f;
+        max.z = 0.0f;
+        radius = 0.0f;
         bounds = *(s32 *)((u8 *)object + 0x24) > 0 ? *(void **)((u8 *)object + 0x14) : 0;
         if (bounds != 0) {
+            f32 ext;
             delta.x = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 4) - *(f32 *)((u8 *)object + 0x60);
             delta.y = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 8) - *(f32 *)((u8 *)object + 0x64);
             delta.z = *(f32 *)((u8 *)gObjectPrevPositions + tableIndex * 4 + 0xC) - *(f32 *)((u8 *)object + 0x68);
-            tx = (delta.y * *(f32 *)((u8 *)object + 0x40) + delta.z * *(f32 *)((u8 *)object + 0x44)) + (delta.x * *(f32 *)((u8 *)object + 0x3C));
-            ty = delta.x * *(f32 *)((u8 *)object + 0x48) + delta.y * *(f32 *)((u8 *)object + 0x4C) + delta.z * *(f32 *)((u8 *)object + 0x50);
-            tz = delta.x * *(f32 *)((u8 *)object + 0x54) + delta.y * *(f32 *)((u8 *)object + 0x58) + delta.z * *(f32 *)((u8 *)object + 0x5C);
-            delta.x = tx + delta.z * *(f32 *)((u8 *)object + 0x44);
-            delta.y = ty + delta.z * *(f32 *)((u8 *)object + 0x50);
-            delta.z = tz + delta.z * *(f32 *)((u8 *)object + 0x5C);
+            tx = delta.z * *(f32 *)((u8 *)object + 0x44) + (delta.x * *(f32 *)((u8 *)object + 0x3C) + delta.y * *(f32 *)((u8 *)object + 0x40));
+            ty = delta.z * *(f32 *)((u8 *)object + 0x50) + (delta.x * *(f32 *)((u8 *)object + 0x48) + delta.y * *(f32 *)((u8 *)object + 0x4C));
+            tz = delta.z * *(f32 *)((u8 *)object + 0x5C) + (delta.x * *(f32 *)((u8 *)object + 0x54) + delta.y * *(f32 *)((u8 *)object + 0x58));
+            delta.x = tx;
+            delta.y = ty;
+            delta.z = tz;
             resource = *(void **)((u8 *)bounds + 0x17C);
-            min.x = (delta.x < lbl_80561924 ? delta.x : lbl_80561924) - lbl_80561950 * *(f32 *)((u8 *)resource + 0x24);
-            min.z = (delta.z < lbl_80561924 ? delta.z : lbl_80561924) - lbl_80561950 * *(f32 *)((u8 *)resource + 0x2C);
-            max.x = (delta.x > lbl_80561924 ? delta.x : lbl_80561924) + lbl_80561950 * *(f32 *)((u8 *)resource + 0x24);
-            max.z = (delta.z > lbl_80561924 ? delta.z : lbl_80561924) + lbl_80561950 * *(f32 *)((u8 *)resource + 0x2C);
+            ext = *(f32 *)((u8 *)resource + 0x24);
+            min.x = (delta.x < 0.0f ? delta.x : 0.0f) - 1.1f * ext;
+            ext = *(f32 *)((u8 *)resource + 0x2C);
+            min.z = (delta.z < 0.0f ? delta.z : 0.0f) - 1.1f * ext;
+            ext = *(f32 *)((u8 *)resource + 0x24);
+            max.x = (delta.x > 0.0f ? delta.x : 0.0f) + 1.1f * ext;
+            ext = *(f32 *)((u8 *)resource + 0x2C);
+            max.z = (delta.z > 0.0f ? delta.z : 0.0f) + 1.1f * ext;
             radius = (f32)mslSqrt(
                 *(f32 *)((u8 *)resource + 0x24) * *(f32 *)((u8 *)resource + 0x24)
               + *(f32 *)((u8 *)resource + 0x2C) * *(f32 *)((u8 *)resource + 0x2C));
@@ -872,10 +883,10 @@ void fn_801683F4(void *arg0, s32 arg1) {
                         tx = dx * *(f32 *)((u8 *)object + 0x3C) + dy * *(f32 *)((u8 *)object + 0x40);
                         ty = dx * *(f32 *)((u8 *)object + 0x48) + dy * *(f32 *)((u8 *)object + 0x4C);
                         tz = dx * *(f32 *)((u8 *)object + 0x54) + dy * *(f32 *)((u8 *)object + 0x58);
-                        local.y = ty + dz * *(f32 *)((u8 *)object + 0x50);
-                        local.x = tx + dz * *(f32 *)((u8 *)object + 0x44);
-                        local.z = tz + dz * *(f32 *)((u8 *)object + 0x5C);
-                        r = recordObject != 0 ? *(f32 *)((u8 *)recordObject + 0x14) : lbl_80561924;
+                        local.y = dz * *(f32 *)((u8 *)object + 0x50) + ty;
+                        local.x = dz * *(f32 *)((u8 *)object + 0x44) + tx;
+                        local.z = dz * *(f32 *)((u8 *)object + 0x5C) + tz;
+                        r = recordObject != 0 ? *(f32 *)((u8 *)recordObject + 0x14) : 0.0f;
                         if (local.x + r > min.x && local.x - r < max.x &&
                             local.z + r > min.z && local.z - r < max.z) {
                             record[0x14] = 1;
