@@ -3274,7 +3274,6 @@ void *GKI_getbuf(UINT16 size) {
 
 /* Allocate a buffer from a GKI pool free queue, or fall back to GKI_getbuf(pool size). */
 void *GKI_getpoolbuf(UINT8 pool_id) {
-    extern u32 gkiControlBlock[];
     extern void GKIDisable(void);
     extern void GKI_enableRVL(void);
     extern u8 gkiTaskIdStub(void);
