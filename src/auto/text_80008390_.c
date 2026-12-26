@@ -128,7 +128,7 @@ extern s32 lbl_805601B0;
 extern char sTimeFormat[8];
 extern char sRecordingString[4];
 extern char sMovieNameFormat[8];
-extern int lbl_8055D398;
+extern int sMoviePlayCount;
 extern float lbl_805601B8;
 extern float lbl_805601BC;
 extern float lbl_805601DC;
@@ -656,8 +656,8 @@ void updateDebugReplay(void)
           restartPhysicsFade();
           if ((code & 0xFFFF) == 0x30)
           {
-            int v = lbl_8055D398;
-            lbl_8055D398 = v + 1;
+            int v = sMoviePlayCount;
+            sMoviePlayCount = v + 1;
             sprintf(buf, sMovieNameFormat, v);
             queueMoviePlayback(buf);
             Abend_Log((void *) (p27 + 0x218), buf);
