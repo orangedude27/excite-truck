@@ -10353,13 +10353,13 @@ tBTM_STATUS BTM_CancelRemoteDeviceName(void) {
 
 tBTM_INQ_INFO *BTM_InqDbRead(BD_ADDR p_bda) {
     /* Look up a device by BD_ADDR in the BTM inquiry database and return its inquiry info, or NULL if not found. */
-    extern char lbl_80316484[];
+    extern char btmInqDbReadLogStr[];
     u32 index;
     u8 *btmCb = btmControlBlock;
     u8 *inqEntry = btmCb + 0x16E4;
 
     if (btmCb[0x27C0] >= 3) {
-        bteLogMsg6(0xD0002, lbl_80316484,
+        bteLogMsg6(0xD0002, btmInqDbReadLogStr,
                     p_bda[0], p_bda[1], p_bda[2],
                     p_bda[3], p_bda[4], p_bda[5]);
     }
