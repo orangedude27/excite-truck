@@ -4398,7 +4398,7 @@ extern void __ct__Q46nw4hbm3snd6detail14BankFileReaderFPCv(void *);
 extern char lbl_80322880[];
 extern "C" void __ct__Q44nw4r3snd6detail10BasicSoundFv(void *arg0) {
     /* Construct BasicSound: set vtable and initialize runtime fields to defaults. */
-    float zeroFloat = lbl_80560FB0;
+    float zeroFloat = kZeroVolume;
     void *vtable = &lbl_80322880;
     int zero = 0;
     int minusOne = -1;
