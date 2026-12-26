@@ -1037,7 +1037,7 @@ extern "C" s32 countChildrenNamed(TObjC *, const char *);
 extern "C" s32 countEntriesNamed(TObj60 *, const char *);
 extern "C" void projectNodeOntoNeighborLine(void *, void *, void *);
 extern "C" void fn_8013E054(void *, void *, f32);
-extern "C" void fn_8013E19C(void *, f32);
+extern "C" void scalePathNode(void *, f32);
 extern "C" void copyPathNode(void *, void *);
 extern "C" f32 vectorLength2D(void *);
 #pragma push
@@ -1058,7 +1058,7 @@ static inline void initPathGroup(PathGroup *group, TPathElement *element, PathGr
         float scale = (2.0f * vectorLength2D(&tangent)) * getDifficultySettingFloat(base + 0x1c0);
         for (int i = 0; i < group->count; i++) {
             copyPathNode(&group->nodes[i], &previous->nodes[i]);
-            fn_8013E19C(&group->nodes[i], scale);
+            scalePathNode(&group->nodes[i], scale);
         }
     } else {
         int count = countEntriesNamed((TObj60 *)element, &sZoneStr);
@@ -1283,18 +1283,18 @@ extern "C" void fn_8013E054(void *outPtr, void *objPtr, f32 angle) {
 
 #pragma push
 #pragma scheduling invalid_target
-// Overload: used by fn_8013E19C for f32 return, fn_80140B98 uses the void version
+// Overload: used by scalePathNode for f32 return, fn_80140B98 uses the void version
 extern "C" f32 PSQUATMultiply(void *, void *);
 extern "C" void PSQUATMultiply_v(const Quaternion* a, const Quaternion* b, Quaternion* prod);
 
-// Wrapper that matches the 2-arg call signature used in fn_80140B98 and fn_8013E19C
+// Wrapper that matches the 2-arg call signature used in fn_80140B98 and scalePathNode
 static inline f32 PSQUATMultiply_f32(void *a, void *b) {
     return PSQUATMultiply(a, b);
 }
 extern "C" f32 lbl_80561498, kZeroScalar;
 #pragma push
 #pragma processor 750
-extern "C" void fn_8013E19C(void *arg0, float arg1)
+extern "C" void scalePathNode(void *arg0, float arg1)
 {
   int s[9];
   float *p = (float *) arg0;
@@ -1338,7 +1338,7 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
 /* Copies one path node over another: the six words of its two edge points, the float at
    0x18, the short at 0x1C, the flag byte at 0x1E and the value at 0x20. loadPathGroups
    starts a new path group by copying the previous group's nodes and then scaling the
-   copies with fn_8013E19C. */
+   copies with scalePathNode. */
 /* Copies one path node over another: edge points, field_18, the short, the flag byte and the value. */ extern "C" void copyPathNode(void *destPtr, void *srcPtr) {
     /* A path node as fn_8013E054 builds it: the two 3D points of the road's edges at
        this node (their y is the constant at kZeroScalar), a short written through
