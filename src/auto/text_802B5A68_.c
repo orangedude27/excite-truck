@@ -1761,7 +1761,7 @@ void setupBrushColumn(void);
 }
 
 #pragma cplusplus on
-extern "C" void setupTweakerDebugPanel(void) {
+/* Build the debug viewer's mode-0 "tweakers" panel: layer status (Smooth/Clumpy), the two column headers, and the selected object's tweaker records with a per-row color step. */ extern "C" void setupTweakerDebugPanel(void) {
     class Dummy {
     public:
         virtual void v0();
@@ -1769,7 +1769,7 @@ extern "C" void setupTweakerDebugPanel(void) {
         virtual void v2();
         virtual void *get(const char *);
     };
-    s32 workspace[51];
+    s32 tweakerWorkspace[51];
     s32 selected[3];
     u8 *state;
     MenuRenderCopy first, second;
@@ -1790,8 +1790,8 @@ extern "C" void setupTweakerDebugPanel(void) {
         return;
     }
     object = ((void *(*)(void))getCurrentMaterialSet)();
-    workspace[0] = (s32)&workspace[3]; workspace[2] = 16; workspace[1] = 0; state = 0;
-    getTweakers((s32)workspace, (void **)&state, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
+    tweakerWorkspace[0] = (s32)&tweakerWorkspace[3]; tweakerWorkspace[2] = 16; tweakerWorkspace[1] = 0; state = 0;
+    getTweakers((s32)tweakerWorkspace, (void **)&state, *(s32 *)((u8 *)object + 8), debugSelectedObjectIndex);
     status = base + 0x338;
     if (*state != 0) status = lbl_8055CEB8;
 
@@ -1820,8 +1820,8 @@ extern "C" void setupTweakerDebugPanel(void) {
     step = *(f32 *)((u8 *)((Dummy *)gDebugHandler)->get(base + 0x238) + 0x14);
     i = 0;
     offset = 0;
-    for (; i < workspace[1]; ++i) {
-        entry = (s32 *)((u8 *)workspace[0] + offset);
+    for (; i < tweakerWorkspace[1]; ++i) {
+        entry = (s32 *)((u8 *)tweakerWorkspace[0] + offset);
         ((void (*)(char *, s32, const char *, ...))(s32 (*)(char *, s32, const char *, s32))boundedSprintf)(name, 32, base + 0x360, i);
         line.pair = first.pair;
         line.unkC = first.unkC;
@@ -1855,9 +1855,9 @@ extern "C" void setupTweakerDebugPanel(void) {
     }
 
     formatDebugTextEntry(((Dummy *)gDebugHandler)->call(lbl_8055CE68), base + 0x3B0, debugSelectedObjectIndex + 1);
-    workspace[0] = 0;
-    workspace[1] = 0;
-    workspace[2] = 0;
+    tweakerWorkspace[0] = 0;
+    tweakerWorkspace[1] = 0;
+    tweakerWorkspace[2] = 0;
 }
 #pragma cplusplus reset
 #pragma opt_common_subs off
