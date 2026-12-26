@@ -2683,8 +2683,6 @@ extern "C" int initRecordValueInPlace(void *, int, int, int, int);
 extern "C" int getStatCurrentValue(void *);
 extern "C" int formatTime(void *, int, int);
 extern "C" int getLocalizedText(int);
-#pragma push
-#pragma scheduling 603
 extern "C" int fn_80283B58(void) {
     class Child {
     public:
@@ -2716,17 +2714,19 @@ extern "C" int fn_80283B58(void) {
             i++;
             if (i >= count) i = 0;
         } while (items[i]->sub == 0 && i != idx);
-        if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && ((Obj * volatile *)items)[i]->sub != 0) {
-            selectedEbiEntry = (void *)items[i];
-        } else {
-            selectedEbiEntry = 0;
+        {
+            Obj *cand;
+            if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && (cand = ((Obj * volatile *)items)[i])->sub != 0) {
+                selectedEbiEntry = (void *)cand;
+            } else {
+                selectedEbiEntry = 0;
+            }
         }
         if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && items[i]->sub != 0) {
             obj = items[i];
             if (obj != 0) {
                 const char *s;
                 char *d;
-                int a, b;
                 unsigned char c;
                 char tmp[0x20];
                 s = obj->sub->f3();
@@ -2751,9 +2751,7 @@ extern "C" int fn_80283B58(void) {
                     *d++ = c;
                     if ((signed char)c == 0) break;
                 }
-                a = obj->sub->f9();
-                b = obj->sub->f8();
-                initRecordValueInPlace(tmp, getCurrentIdentSlot(), 0x20507, b, a);
+                initRecordValueInPlace(tmp, getCurrentIdentSlot(), 0x20507, obj->sub->f8(), obj->sub->f9());
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
                     formatTime(base + 0x140, 0x14, 3);
@@ -2817,12 +2815,15 @@ extern "C" int fn_80283E28(void) {
             i--;
             if (i < 0) i += count;
         } while (items[i]->sub == 0 && i != idx);
-        if (i >= 0 && i < list.count && items[i]->sub != 0) {
-            selectedEbiEntry = (void *)items[i];
-        } else {
-            selectedEbiEntry = 0;
+        {
+            Obj *cand;
+            if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && (cand = ((Obj * volatile *)items)[i])->sub != 0) {
+                selectedEbiEntry = (void *)cand;
+            } else {
+                selectedEbiEntry = 0;
+            }
         }
-        if (i >= 0 && i < list.count && items[i]->sub != 0) {
+        if (i >= 0 && i < ((volatile List *)(base + 0xE0))->count && items[i]->sub != 0) {
             obj = items[i];
             if (obj != 0) {
                 const char *s;
@@ -2852,9 +2853,7 @@ extern "C" int fn_80283E28(void) {
                     *d++ = c;
                     if ((signed char)c == 0) break;
                 }
-                a = obj->sub->f9();
-                b = obj->sub->f8();
-                initRecordValueInPlace(tmp, getCurrentIdentSlot(), 0x20507, b, a);
+                initRecordValueInPlace(tmp, getCurrentIdentSlot(), 0x20507, obj->sub->f8(), obj->sub->f9());
                 if (statValueIsSet(tmp) != 0) {
                     getStatCurrentValue(tmp);
                     formatTime(base + 0x140, 0x14, 3);
@@ -3532,9 +3531,9 @@ void fn_802857A8(void *arg0) {
     extern char lbl_8055C86C;
     extern unsigned int ebiEntryList[];
     extern char lbl_80347E50[];
-    unsigned char *p = (unsigned char *)arg0;
     char *base = lbl_80347E50;
-    void *obj;
+    unsigned char *p = (unsigned char *)arg0;
+    register void *obj;
     int b, a;
     int mode;
     const char *s;
@@ -3604,7 +3603,7 @@ void fn_802857A8(void *arg0) {
                         ((Drawer *)getCareerManager())->v12(base + 0x1bc);
                         s = base + 0xb00;
                         boundedSprintf(tmp0, 0x64, &lbl_8055C86C, s,
-                            fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
+                            fn_80283814_find((void **)ebiEntryList[0], p, ebiEntryList[1]) + 1);
                         activateTrailByName(tmp0);
                         addAnimToWaitFor(tmp0);
                     }
@@ -3615,7 +3614,7 @@ void fn_802857A8(void *arg0) {
                         ((Drawer *)getCareerManager())->v12(base + 0x1e0);
                         s = base + 0xb10;
                         boundedSprintf(tmp1, 0x64, &lbl_8055C86C, s,
-                            fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
+                            fn_80283814_find((void **)ebiEntryList[0], p, ebiEntryList[1]) + 1);
                         activateTrailByName(tmp1);
                         addAnimToWaitFor(tmp1);
                     }
@@ -3632,14 +3631,14 @@ void fn_802857A8(void *arg0) {
                             ((Drawer *)getCareerManager())->v12(base + 0x1a0);
                             s = base + 0xb24;
                             boundedSprintf(tmp2, 0x64, &lbl_8055C86C, s,
-                                fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
+                                fn_80283814_find((void **)ebiEntryList[0], p, ebiEntryList[1]) + 1);
                             activateTrailByName(tmp2);
                             addAnimToWaitFor(tmp2);
                         } else {
                             ((Drawer *)getCareerManager())->v12(base + 0x180);
                             s = base + 0xb30;
                             boundedSprintf(tmp3, 0x64, &lbl_8055C86C, s,
-                                fn_80283814_find((void **)ebiEntryList[0], arg0, ebiEntryList[1]) + 1);
+                                fn_80283814_find((void **)ebiEntryList[0], p, ebiEntryList[1]) + 1);
                             activateTrailByName(tmp3);
                             addAnimToWaitFor(tmp3);
                         }
@@ -3652,7 +3651,7 @@ void fn_802857A8(void *arg0) {
                         }
                     }
                 }
-                *(int *)(p + 0x94) = (arg0 == selectedEbiEntry);
+                *(int *)(p + 0x94) = ((void *)p == selectedEbiEntry);
             } else {
                 p[0x6c] = 0;
                 p[0x8a] = 0;
