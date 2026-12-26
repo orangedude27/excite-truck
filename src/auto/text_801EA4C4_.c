@@ -138,8 +138,7 @@ s32 getRealCarRecordCount(void) {
 #undef gCarInfoBlock
 }
 
-/* Return the address of the CarMgr car record with the given index (records are 0xBC-byte CarMgrEntry structs in the carMgrInfo table). */
-/* Returns the address of the index'th 0xBC-byte CarMgrEntry in the carMgrInfo table. */ s32 getCarRecord(s32 carIndex) {
+/* Return the address of the index'th 0xBC-byte CarMgrEntry in the carMgrInfo table. */ s32 getCarRecord(s32 carIndex) {
     return carMgrInfo + (carIndex * sizeof(struct CarMgrEntry));
 }
 
