@@ -304,7 +304,7 @@ void Pane::DrawSelf(const DrawInfo& drawInfo) {
 void Pane::Animate(u32 option) {
     AnimateSelf(option);
 
-    if (detail::TestBit(mFlag, 0) || !(option & 1)) {
+    if (detail::TestBit(mFlag, BIT_VISIBLE) || !(option & ANIMOPTION_SKIP_INVISIBLE)) {
         for (PaneList::Iterator it = mChildList.GetBeginIter(); it != mChildList.GetEndIter(); it++) {
             it->Animate(option);
         }
