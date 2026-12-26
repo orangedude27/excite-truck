@@ -137,6 +137,8 @@ static u8 GetCharOnDvd_(u8 const* fileAddress) {
     return static_cast<u8>(sMapBuf[offset]);
 }
 
+/* Returns the start of the line `lines` newlines after buf, or NULL when the
+   text ends first. */
 static u8* SearchNextLine_(u8* buf, s32 lines) {
     u8 c;
 
