@@ -853,15 +853,16 @@ event_done:
 }
 
 #pragma use_lmw_stmw off
-s32 fn_8024A6EC(s32* arg0, void* arg1) {
-    extern int MRollBothControllersReady(void);
-    extern void* buildArchiveEntryList(void*, void*, int);
-    extern void selectEntryByName(void*, char*);
-    extern s32 configGetEntryName(void*, s32);
+#pragma opt_propagation off
+s32 fn_8024A6EC(s32 *arg0, void *arg1) {
+    extern int MRollBothControllersReady();
+    extern void *buildArchiveEntryList(void *, void *, int);
+    extern void selectEntryByName(void *, char *);
+    extern s32 configGetEntryName(void *, s32);
     extern s32 getRecordThirdFieldAddress(s32, s32);
     extern s32 getRecordFieldAddress(s32, s32);
     extern s32 getRecordExtraFieldAddress(s32, s32);
-    extern s32 runDescriptorUiFlow(s32*, s32, s32, s32, s32, s32, s32, s32);
+    extern s32 runDescriptorUiFlow(s32 *, s32, s32, s32, s32, s32, s32, s32);
     extern char lbl_80343998[];
     extern s32 lbl_802FA4E8[];
     extern s32 sModuleParameterBlock[];
@@ -869,59 +870,86 @@ s32 fn_8024A6EC(s32* arg0, void* arg1) {
     extern int lbl_8055BF88, lbl_8055BF90, lbl_8055BF98, lbl_8055BFA0;
     extern int lbl_8055BFA8, lbl_8055BFB0, lbl_8055BFB8;
     extern int sEmptyItemLabel;
-    char work[0x2B0];
-    s32 cfg[0xB0];
-    char* base = lbl_80343998;
-    register s32 zero = 0;
-    s32 three = 3;
-    int r;
-    s32 temp;
+    typedef struct { s32 w[5]; } Desc5;
+    struct {
+        Desc5 header;
+        s32 pad;
+        Desc5 items[32];
+        s32 work[0xA4];
+    } f;
+    s32 *work;
+    char *base = lbl_80343998;
+    s32 z_1;
+    s32 z_2;
+    s32 z_3;
+    s32 z_4;
+    s32 z_5;
+    s32 z_6;
+    s32 z_7;
+    s32 z_8;
+    s32 z_9;
+    s32 z_10;
+    s32 z_11;
+    s32 z_12;
+    s32 z_13;
+    s32 z_14;
+    s32 z_15;
+    s32 z_16;
+    s32 z_17;
+    s32 r;
     if (MRollBothControllersReady() == 0) return 0;
-    buildArchiveEntryList(work + 0x18, (void*)arg1, 0);
-    selectEntryByName(work + 0x18, (char*)*arg0);
-    temp = (s32)(work + 0x18);
-    cfg[8] = temp; cfg[6] = (s32)&lbl_8055BF68; cfg[7] = 5; cfg[9] = 0; cfg[10] = 0;
-    cfg[13] = configGetEntryName(work + 0x18, 0); cfg[12] = three; cfg[11] = (s32)(base + 0x118);
-    cfg[14] = zero; cfg[15] = 0; cfg[17] = 0; cfg[16] = (s32)(base + 0x118); cfg[18] = 0; cfg[19] = 1; cfg[20] = 0;
-    cfg[23] = configGetEntryName(work + 0x18, 1); cfg[22] = three; cfg[21] = (s32)(base + 0x124);
-    cfg[24] = 0; cfg[25] = 0; cfg[27] = 0; cfg[26] = (s32)(base + 0x124); cfg[28] = 0; cfg[29] = 2; cfg[30] = 0;
-    cfg[33] = configGetEntryName(work + 0x18, 2); cfg[32] = three; cfg[31] = (s32)(base + 0x130);
-    cfg[34] = 0; cfg[35] = 0; cfg[37] = 0; cfg[36] = (s32)(base + 0x130); cfg[38] = 0; cfg[39] = three; cfg[40] = 0;
-    cfg[43] = configGetEntryName(work + 0x18, 3); cfg[42] = three; cfg[41] = (s32)(base + 0x13C);
-    cfg[44] = 0; cfg[45] = 0; cfg[47] = 0; cfg[46] = (s32)(base + 0x13C); cfg[48] = 0; cfg[49] = 4; cfg[50] = 0;
-    cfg[53] = configGetEntryName(work + 0x18, 4); cfg[52] = three; cfg[51] = (s32)(base + 0x148);
-    cfg[54] = 0; cfg[55] = 0; cfg[57] = 0; cfg[56] = (s32)(base + 0x148); cfg[58] = 0; cfg[59] = 5; cfg[60] = 0;
-    cfg[63] = configGetEntryName(work + 0x18, 5); cfg[62] = three; cfg[61] = (s32)(base + 0x154);
-    cfg[64] = 0; cfg[65] = 0; cfg[67] = 0; cfg[66] = (s32)(base + 0x154); cfg[68] = 0; cfg[69] = 6; cfg[70] = 0;
-    cfg[73] = configGetEntryName(work + 0x18, 6); cfg[72] = three; cfg[71] = (s32)(base + 0x160);
-    cfg[74] = 0; cfg[75] = 0; cfg[77] = 0; cfg[76] = (s32)(base + 0x160); cfg[78] = 0; cfg[79] = 7; cfg[80] = 0;
-    cfg[83] = getRecordFieldAddress(temp, 0); cfg[82] = three; cfg[81] = (s32)&lbl_8055BF70; cfg[84] = 0; cfg[85] = 0;
-    cfg[88] = getRecordThirdFieldAddress(temp, 0); cfg[87] = three; cfg[86] = (s32)(base + 0x16C); cfg[89] = 0; cfg[90] = 0;
-    cfg[93] = getRecordExtraFieldAddress(temp, 0); cfg[92] = 2; cfg[91] = (s32)&lbl_8055BF78; cfg[94] = 0; cfg[95] = 0;
-    cfg[98] = getRecordFieldAddress(temp, 1); cfg[97] = three; cfg[96] = (s32)&lbl_8055BF80; cfg[99] = 0; cfg[100] = 0;
-    cfg[103] = getRecordThirdFieldAddress(temp, 1); cfg[102] = three; cfg[101] = (s32)(base + 0x178); cfg[104] = 0; cfg[105] = 0;
-    cfg[108] = getRecordExtraFieldAddress(temp, 1); cfg[107] = 2; cfg[106] = (s32)&lbl_8055BF88; cfg[109] = 0; cfg[110] = 0;
-    cfg[113] = getRecordFieldAddress(temp, 2); cfg[112] = three; cfg[111] = (s32)&lbl_8055BF90; cfg[114] = 0; cfg[115] = 0;
-    cfg[118] = getRecordThirdFieldAddress(temp, 2); cfg[117] = three; cfg[116] = (s32)(base + 0x184); cfg[119] = 0; cfg[120] = 0;
-    cfg[123] = getRecordExtraFieldAddress(temp, 2); cfg[122] = 2; cfg[121] = (s32)&lbl_8055BF98; cfg[124] = 0; cfg[125] = 0;
-    cfg[128] = getRecordFieldAddress(temp, 3); cfg[127] = three; cfg[126] = (s32)&lbl_8055BFA0; cfg[129] = 0; cfg[130] = 0;
-    cfg[133] = getRecordThirdFieldAddress(temp, 3); cfg[132] = three; cfg[131] = (s32)(base + 0x190); cfg[134] = 0; cfg[135] = 0;
-    cfg[138] = getRecordExtraFieldAddress(temp, 3); cfg[137] = 2; cfg[136] = (s32)&lbl_8055BFA8; cfg[139] = 0; cfg[140] = 0;
-    cfg[143] = getRecordFieldAddress(temp, 4); cfg[142] = three; cfg[141] = (s32)&lbl_8055BFB0; cfg[144] = 0; cfg[145] = 0;
-    cfg[148] = getRecordThirdFieldAddress(temp, 4); cfg[147] = three; cfg[146] = (s32)(base + 0x19C); cfg[149] = 0; cfg[150] = 0;
-    cfg[153] = getRecordExtraFieldAddress(temp, 4);
-    cfg[151] = (s32)&lbl_8055BFB8; cfg[152] = 2; cfg[154] = 0; cfg[155] = 0; cfg[156] = (s32)&sEmptyItemLabel;
-    cfg[161] = sModuleParameterBlock[0]; cfg[162] = sModuleParameterBlock[1]; cfg[163] = sModuleParameterBlock[2];
-    cfg[157] = 0; cfg[158] = 0; cfg[159] = -1; cfg[160] = 0x1b;
-    cfg[164] = sModuleParameterBlock[3]; cfg[165] = sModuleParameterBlock[4];
-    cfg[0] = lbl_802FA4E8[0]; cfg[1] = (s32)&cfg[6]; cfg[2] = lbl_802FA4E8[2]; cfg[3] = lbl_802FA4E8[3]; cfg[4] = lbl_802FA4E8[4];
-    r = runDescriptorUiFlow(cfg, -0x3E7, -0x3E7, 1, lbl_802FA4E8[4], lbl_802FA4E8[3], lbl_802FA4E8[2], lbl_802FA4E8[0]);
+    ((void (*)(void *, void *))buildArchiveEntryList)(f.work, arg1);
+    selectEntryByName(f.work, (char *)*arg0);
+    work = f.work;
+    f.items[0].w[0] = (s32)&lbl_8055BF68; f.items[0].w[1] = 5; f.items[0].w[2] = (s32)work; f.items[0].w[3] = 0; f.items[0].w[4] = 0;
+    z_1 = 0; f.items[1].w[2] = configGetEntryName(work, 0); f.items[1].w[1] = 3; f.items[1].w[0] = (s32)(base + 0x118); f.items[1].w[3] = z_1; f.items[1].w[4] = 0;
+    f.items[2].w[1] = 0; f.items[2].w[0] = (s32)(base + 0x118); f.items[2].w[2] = 0; f.items[2].w[3] = 1; f.items[2].w[4] = 0;
+    z_2 = 0; f.items[3].w[2] = configGetEntryName(work, 1); f.items[3].w[1] = 3; f.items[3].w[0] = (s32)(base + 0x124); f.items[3].w[3] = z_2; f.items[3].w[4] = 0;
+    f.items[4].w[1] = 0; f.items[4].w[0] = (s32)(base + 0x124); f.items[4].w[2] = 0; f.items[4].w[3] = 2; f.items[4].w[4] = 0;
+    z_3 = 0; f.items[5].w[2] = configGetEntryName(work, 2); f.items[5].w[1] = 3; f.items[5].w[0] = (s32)(base + 0x130); f.items[5].w[3] = z_3; f.items[5].w[4] = 0;
+    f.items[6].w[1] = 0; f.items[6].w[0] = (s32)(base + 0x130); f.items[6].w[2] = 0; f.items[6].w[3] = 3; f.items[6].w[4] = 0;
+    z_4 = 0; f.items[7].w[2] = configGetEntryName(work, 3); f.items[7].w[1] = 3; f.items[7].w[0] = (s32)(base + 0x13C); f.items[7].w[3] = z_4; f.items[7].w[4] = 0;
+    f.items[8].w[1] = 0; f.items[8].w[0] = (s32)(base + 0x13C); f.items[8].w[2] = 0; f.items[8].w[3] = 4; f.items[8].w[4] = 0;
+    z_5 = 0; f.items[9].w[2] = configGetEntryName(work, 4); f.items[9].w[1] = 3; f.items[9].w[0] = (s32)(base + 0x148); f.items[9].w[3] = z_5; f.items[9].w[4] = 0;
+    f.items[10].w[1] = 0; f.items[10].w[0] = (s32)(base + 0x148); f.items[10].w[2] = 0; f.items[10].w[3] = 5; f.items[10].w[4] = 0;
+    z_6 = 0; f.items[11].w[2] = configGetEntryName(work, 5); f.items[11].w[1] = 3; f.items[11].w[0] = (s32)(base + 0x154); f.items[11].w[3] = z_6; f.items[11].w[4] = 0;
+    f.items[12].w[1] = 0; f.items[12].w[0] = (s32)(base + 0x154); f.items[12].w[2] = 0; f.items[12].w[3] = 6; f.items[12].w[4] = 0;
+    z_7 = 0; f.items[13].w[2] = configGetEntryName(work, 6); f.items[13].w[1] = 3; f.items[13].w[0] = (s32)(base + 0x160); f.items[13].w[3] = z_7; f.items[13].w[4] = 0;
+    f.items[14].w[1] = 0; f.items[14].w[0] = (s32)(base + 0x160); f.items[14].w[2] = 0; f.items[14].w[3] = 7; f.items[14].w[4] = 0;
+    z_8 = 0; f.items[15].w[2] = getRecordFieldAddress((s32)work, 0); f.items[15].w[1] = 3; f.items[15].w[0] = (s32)&lbl_8055BF70; f.items[15].w[3] = z_8; f.items[15].w[4] = 0;
+    z_9 = 0; f.items[16].w[2] = getRecordThirdFieldAddress((s32)work, 0); f.items[16].w[1] = 3; f.items[16].w[0] = (s32)(base + 0x16C); f.items[16].w[3] = z_9; f.items[16].w[4] = 0;
+    f.items[17].w[2] = getRecordExtraFieldAddress((s32)work, 0); f.items[17].w[1] = 2; f.items[17].w[0] = (s32)&lbl_8055BF78; f.items[17].w[3] = 0; f.items[17].w[4] = 0;
+    z_10 = 0; f.items[18].w[2] = getRecordFieldAddress((s32)work, 1); f.items[18].w[1] = 3; f.items[18].w[0] = (s32)&lbl_8055BF80; f.items[18].w[3] = z_10; f.items[18].w[4] = 0;
+    z_11 = 0; f.items[19].w[2] = getRecordThirdFieldAddress((s32)work, 1); f.items[19].w[1] = 3; f.items[19].w[0] = (s32)(base + 0x178); f.items[19].w[3] = z_11; f.items[19].w[4] = 0;
+    f.items[20].w[2] = getRecordExtraFieldAddress((s32)work, 1); f.items[20].w[1] = 2; f.items[20].w[0] = (s32)&lbl_8055BF88; f.items[20].w[3] = 0; f.items[20].w[4] = 0;
+    z_12 = 0; f.items[21].w[2] = getRecordFieldAddress((s32)work, 2); f.items[21].w[1] = 3; f.items[21].w[0] = (s32)&lbl_8055BF90; f.items[21].w[3] = z_12; f.items[21].w[4] = 0;
+    z_13 = 0; f.items[22].w[2] = getRecordThirdFieldAddress((s32)work, 2); f.items[22].w[1] = 3; f.items[22].w[0] = (s32)(base + 0x184); f.items[22].w[3] = z_13; f.items[22].w[4] = 0;
+    f.items[23].w[2] = getRecordExtraFieldAddress((s32)work, 2); f.items[23].w[1] = 2; f.items[23].w[0] = (s32)&lbl_8055BF98; f.items[23].w[3] = 0; f.items[23].w[4] = 0;
+    z_14 = 0; f.items[24].w[2] = getRecordFieldAddress((s32)work, 3); f.items[24].w[1] = 3; f.items[24].w[0] = (s32)&lbl_8055BFA0; f.items[24].w[3] = z_14; f.items[24].w[4] = 0;
+    z_15 = 0; f.items[25].w[2] = getRecordThirdFieldAddress((s32)work, 3); f.items[25].w[1] = 3; f.items[25].w[0] = (s32)(base + 0x190); f.items[25].w[3] = z_15; f.items[25].w[4] = 0;
+    f.items[26].w[2] = getRecordExtraFieldAddress((s32)work, 3); f.items[26].w[1] = 2; f.items[26].w[0] = (s32)&lbl_8055BFA8; f.items[26].w[3] = 0; f.items[26].w[4] = 0;
+    z_16 = 0; f.items[27].w[2] = getRecordFieldAddress((s32)work, 4); f.items[27].w[1] = 3; f.items[27].w[0] = (s32)&lbl_8055BFB0; f.items[27].w[3] = z_16; f.items[27].w[4] = 0;
+    z_17 = 0; f.items[28].w[2] = getRecordThirdFieldAddress((s32)work, 4); f.items[28].w[1] = 3; f.items[28].w[0] = (s32)(base + 0x19C); f.items[28].w[3] = z_17; f.items[28].w[4] = 0;
+    f.items[29].w[2] = getRecordExtraFieldAddress((s32)work, 4); f.items[29].w[1] = 2; f.items[29].w[0] = (s32)&lbl_8055BFB8; f.items[29].w[3] = 0; f.items[29].w[4] = 0;
+    f.items[30].w[1] = 6; f.items[30].w[0] = (s32)&sEmptyItemLabel; f.items[30].w[2] = 0; f.items[30].w[3] = -1; f.items[30].w[4] = 0x1b;
+    f.items[31].w[0] = sModuleParameterBlock[0]; f.items[31].w[1] = sModuleParameterBlock[1]; f.items[31].w[2] = sModuleParameterBlock[2]; f.items[31].w[3] = sModuleParameterBlock[3]; f.items[31].w[4] = sModuleParameterBlock[4];
+    f.header = *(const Desc5 *)lbl_802FA4E8;
+    f.header.w[1] = (s32)f.items;
+    r = ((s32 (*)(Desc5 *, s32, s32, s32))runDescriptorUiFlow)(&f.header, -0x3E7, -0x3E7, 1);
     if (r != -1) {
-        *arg0 = configGetEntryName(work + 0x18, r - 1);
+        *arg0 = configGetEntryName(work, r - 1);
+        work[6] = 0;
+        work[7] = 0;
+        work[8] = 0;
         return 1;
     }
+    work[6] = 0;
+    work[7] = 0;
+    work[8] = 0;
     return 0;
 }
+#pragma opt_propagation reset
+#pragma use_lmw_stmw reset
 /* Destructor of the archive entry-list object (vtable ArchiveList_vtable): drops
  * the entry-array descriptor at +0x18 (array pointer, count and capacity; the
  * entries themselves live in the inline buffer at +0x24, so nothing is freed),
@@ -998,7 +1026,7 @@ s32 fn_8024ACB4(s32 *arg0, s32 arg1, void *arg2) {
     label = name + 0x16c;
     config.words[52] = three;
     config.words[51] = (s32)label;
-    config.words[54] = zero;
+    config.words[54] = 0;
     config.words[55] = zero;
     config.words[59] = getSoundMatchValue(work, 0);
     config.words[57] = zero;
@@ -1154,10 +1182,11 @@ static inline s32 findEntry8024B070(s32 **arg1, s32 *arg0, s32 n) {
     return -1;
 }
 
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling reset
 u8 fn_8024B070(s32 *arg0, s32 **arg1) {
-    s32 sp8;
     s32 i = findEntry8024B070(arg1, arg0, *(const s32 *)((const u8 *)arg1 + 4));
+    s32 sp8;
     if (i >= 0) {
         sp8 = *(s32 *)((u8 *)*arg1 + i * 0x18 + 0xC);
     } else {
@@ -1201,25 +1230,19 @@ s32 fn_8024B178(s32 arg0) {
     void *object;
     char *result;
     char *prefix;
-    register s32 comparison;
     char *buffer;
-    char *suffix;
 
     manager = ((void *(*)(s32))getContestSlotEntry)(arg0);
     object = *(void **)((char *)manager + 0x20);
     result = ((Obj *)object)->get((const char *)&lbl_8055BFC0);
     prefix = (char *)&lbl_8055BFC8;
-    comparison = strncmp(result, prefix, strlen(prefix));
-    if (comparison != 0)
-        goto mismatch;
-    suffix = result;
-    result += strlen(prefix);
+    if (strncmp(result, prefix, strlen(prefix)) == 0) {
+        result += strlen(prefix);
+    }
     buffer = lbl_804989AC;
     ((void (*)(void *, int, const char *, ...))boundedSprintf)(
-        buffer, 0x21, (const char *)&lbl_8055BFD0, suffix);
+        buffer, 0x21, (const char *)&lbl_8055BFD0, result);
     return (s32)buffer;
-mismatch:
-    return comparison;
 }
 #pragma pop
 /* RealName: CompareArchiveEntryByName (qsort comparator: flagged entries first, then case-insensitive name) */
