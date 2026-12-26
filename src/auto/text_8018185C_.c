@@ -371,10 +371,11 @@ static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
 }
 
 #pragma push
-#pragma paired_single off
+#pragma processor 750
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_80181AFC(void)
+#pragma cplusplus on
+extern "C" void fn_80181AFC(void)
 {
     int isE3;
     float turboBurn;
