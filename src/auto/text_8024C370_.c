@@ -30,6 +30,7 @@ extern char fmt_percent_s[];
 /* Intentionally empty options-menu selection handler (case 13): choosing it has no side effects. */ void noopMenuSelectionHandler(void) {}
 
 int sprintf(char *, const char *, ...);
+extern unsigned int strlen(const char *);
 extern void drawTextLine(char *, int, int, int, float, float, float, float, float);
 extern char lbl_8055C08C;
 extern float lbl_80563930, lbl_80563940;
@@ -620,16 +621,18 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
 }
 extern char lbl_80343FC4[];
 extern char lbl_80343FF0[];
-#pragma scheduling reset
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings off
 int fn_8024CEF0(void) {
     if (((int (*)(void))isIdentSlotEmpty)() != 0)
         return 1;
-    {
-        register char *msg = lbl_80343FC4;
-        register char *title = lbl_80343FF0;
-        return ((int (*)(void *, void *, int))showConfirmBox)(title, msg, 0);
-    }
+    return ((int (*)(void *, void *, int))showConfirmBox)(
+        (void *)"Create Profile",
+        (void *)"Do you really want overwrite this profile?",
+        0);
 }
+#pragma pop
 /* "New profile" action: run the slot-select dialog with the overwrite prompt (fn_8024CEF0) and store the chosen slot in *selectedSlot (0 = cancelled). */ int pickNewProfileSlot(int *selectedSlot) {
     /* "New profile" action of the player-select menu: run the slot-select
      * dialog with the overwrite-confirmation prompt (fn_8024CEF0, "Do you
@@ -915,8 +918,10 @@ int fn_8024D394(void *arg0, int arg1) {
             if (i != 0) {
                 length = strlen(*(char **)((char *)arg0 + 0x44));
                 if (length != 0) {
-                    for (; i <= length; ++i)
+                    while (i <= length) {
                         ((char **)((char *)arg0 + 0x44))[0][i - 1] = ((char **)((char *)arg0 + 0x44))[0][i];
+                        ++i;
+                    }
                     *(int *)((char *)arg0 + 0x48) = *(int *)((char *)arg0 + 0x48) - 1;
                     ((char **)((char *)arg0 + 0x44))[0][length - 1] = 0;
                     *(unsigned char *)((char *)arg0 + 0x60) = 1;
