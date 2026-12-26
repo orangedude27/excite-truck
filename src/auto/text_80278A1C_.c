@@ -44,7 +44,7 @@ __declspec(section ".sdata") extern const char s_link_bone_i[];
 __declspec(section ".sdata") extern const char s_link_bone_j[];
 __declspec(section ".sdata") extern const char s_link_linear[];
 __declspec(section ".sdata") extern const char s_link_planar[];
-__declspec(section ".sdata") extern const char lbl_8055C6A0[];
+__declspec(section ".sdata") extern const char s_link_break_force[];
 __declspec(section ".sdata") extern const char lbl_8055C6A8[];
 __declspec(section ".sdata") extern const char lbl_8055C6B0[];
 __declspec(section ".sdata") extern const char lbl_8055C6B8[];
@@ -287,7 +287,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *file, File_8027
           entry->id2 = child->getInt(s_link_bone_j);
           entry->f8 = child->getFloat(s_link_linear);
           entry->fC = child->getFloat(s_link_planar);
-          entry->f10 = child->getFloatDefault(lbl_8055C6A0, 0.0f);
+          entry->f10 = child->getFloatDefault(s_link_break_force, 0.0f);
           if ((entry->id1 < 1) || (entry->id1 >= 0xA2))
           {
             Abend_Panic(s_link_out_of_range, entry->id1);
