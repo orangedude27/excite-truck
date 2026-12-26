@@ -1043,18 +1043,21 @@ static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
 }
 #pragma push
 #pragma opt_common_subs off
-extern "C" void drawMeshWireframe(void *arg0, const float *arg1) {
-    int count = *(int *)((char *)arg0 + 0x18);
-    for (int i = 0; i < count; i++) {
-        int *indices = (int *)(*(char **)((char *)arg0 + 0x48) + i * 0x14);
-        int ia = indices[0];
-        int ib = indices[1];
-        Vec3f a = (*(Vec3f **)((char *)arg0 + 0x24))[ia];
-        Vec3f b = (*(Vec3f **)((char *)arg0 + 0x24))[ib];
+extern "C" void drawMeshWireframe(void *mesh, const float *xform) {
+    // mesh: +0x18 edge count, +0x24 Vec3f vertex array, +0x48 edge list (20 bytes
+    // per edge; its first two words are the edge's vertex indices).
+    // xform: 4x3 affine transform (9 matrix floats, then a 3-float translation).
+    int edgeCount = *(int *)((char *)mesh + 0x18);
+    for (int i = 0; i < edgeCount; i++) {
+        int *edge = (int *)(*(char **)((char *)mesh + 0x48) + i * 0x14);
+        int ia = edge[0];
+        int ib = edge[1];
+        Vec3f a = (*(Vec3f **)((char *)mesh + 0x24))[ia];
+        Vec3f b = (*(Vec3f **)((char *)mesh + 0x24))[ib];
         Vec3f outA;
         Vec3f outB;
         {
-            const float *m = arg1;
+            const float *m = xform;
             const Vec3f *src = &a;
             Vec3f *dst = &outA;
             if (dst == src) {
@@ -1077,7 +1080,7 @@ extern "C" void drawMeshWireframe(void *arg0, const float *arg1) {
             { float x = dst->x + m[9]; float y = dst->y + m[10]; float z = dst->z + m[11]; dst->x = x; dst->y = y; dst->z = z; }
         }
         {
-            const float *m = arg1;
+            const float *m = xform;
             const Vec3f *src = &b;
             Vec3f *dst = &outB;
             if (dst == src) {
