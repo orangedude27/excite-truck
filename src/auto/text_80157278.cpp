@@ -4141,12 +4141,12 @@ extern "C" s32 lbl_8055A06C[1];
 #pragma auto_inline on
 #pragma dont_inline off
 #pragma always_inline on
-static inline f32 fn8015DD9CSumFloat(const Unk801577F0* arg0) {
+static inline f32 fn8015DD9CSumFloat(Unk801577F0* arg0) {
  f32 total=F32_ZERO;
  for(s32 i=0;i<arg0->mCount;i++) total+=*(f32*)(arg0->mData+i*0x38+12);
  return total;
 }
-static inline s32 fn8015DD9CSumInt(const Unk801577F0* arg0) {
+static inline s32 fn8015DD9CSumInt(Unk801577F0* arg0) {
  s32 i=0;
  s32 sum=0;
  for(;i<arg0->mCount;i++) sum+=*(s32*)(arg0->mData+i*0x38+4);
