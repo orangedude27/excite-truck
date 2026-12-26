@@ -91,7 +91,7 @@ static u8 GetCharOnDvd_(u8 const* fileAddress) {
        when the address falls outside the cached range. */
     u32 endOffset;
     s32 blockOffset;
-    const s32 bufferOffset = sMapBufOffset;
+    s32 const bufferOffset = sMapBufOffset;
     s32 addressValue = (s32)(reinterpret_cast<u32>(fileAddress) & ~0x80000000);
     s32 offset = addressValue - bufferOffset;
 
