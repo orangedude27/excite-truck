@@ -127,7 +127,7 @@ extern s32 lbl_8055D370;
 extern s32 lbl_805601B0;
 extern char sTimeFormat[8];
 extern char sRecordingString[4];
-extern char lbl_805589FC[8];
+extern char sMovieNameFormat[8];
 extern int lbl_8055D398;
 extern float lbl_805601B8;
 extern float lbl_805601BC;
@@ -658,7 +658,7 @@ void updateDebugReplay(void)
           {
             int v = lbl_8055D398;
             lbl_8055D398 = v + 1;
-            sprintf(buf, lbl_805589FC, v);
+            sprintf(buf, sMovieNameFormat, v);
             queueMoviePlayback(buf);
             Abend_Log((void *) (p27 + 0x218), buf);
           }
