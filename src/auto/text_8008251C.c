@@ -471,7 +471,7 @@ extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char btmWrongDevHandleStr[];
 extern u8 btaHhActionTbl[];
-extern u8 rfcCrctable[];
+extern u8 rfcCrcTable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 gapControlBlock[];
 extern void gap_init(void);

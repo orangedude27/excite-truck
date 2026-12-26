@@ -471,7 +471,7 @@ extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char btmWrongDevHandleStr[];
 extern u8 btaHhActionTbl[];
-extern u8 rfcCrctable[];
+extern u8 rfcCrcTable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 gapControlBlock[];
 extern void gap_init(void);
@@ -25255,15 +25255,15 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
     }
 }
 
-/* RFCOMM frame check sequence: CRC-8 (table rfcCrctable) over the first `length`
+/* RFCOMM frame check sequence: CRC-8 (table rfcCrcTable) over the first `length`
    bytes of `buffer`, seeded with 0xFF and returned complemented. */
-/* RFCOMM frame check sequence: CRC-8 (table rfcCrctable) over `length` bytes of `buffer`, seeded 0xFF, returned complemented. */ u8 rfcCalcFcs(u16 length, u8 *buffer) {
+/* RFCOMM frame check sequence: CRC-8 (table rfcCrcTable) over `length` bytes of `buffer`, seeded 0xFF, returned complemented. */ u8 rfcCalcFcs(u16 length, u8 *buffer) {
     u8 crc = 0xFF;
     u8 *ptr = buffer;
     u16 count = length;
 
     while (count-- != 0) {
-        crc = rfcCrctable[crc ^ *ptr++];
+        crc = rfcCrcTable[crc ^ *ptr++];
     }
     return (u8)(0xFF - crc);
 }
@@ -25271,9 +25271,9 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
 #pragma push
 #pragma scheduling on
 /* rfc_int.h's rfc_check_fcs() for this build: continue the RFCOMM CRC-8
-   (rfcCrctable, seeded 0xFF) over `len` bytes at `buffer` and then over the
+   (rfcCrcTable, seeded 0xFF) over `len` bytes at `buffer` and then over the
    received FCS byte; a valid frame leaves the 0xCF residue. */
-/* rfc_int.h's rfc_check_fcs(): CRC-8 (table rfcCrctable, seed 0xFF) over len bytes plus the received FCS byte; valid frames leave the 0xCF residue. */ u8 rfc_validate_fcs(len, buffer, receivedFcs)
+/* rfc_int.h's rfc_check_fcs(): CRC-8 (table rfcCrcTable, seed 0xFF) over len bytes plus the received FCS byte; valid frames leave the 0xCF residue. */ u8 rfc_validate_fcs(len, buffer, receivedFcs)
 u16 len;
 u8 *buffer;
 u8 receivedFcs;
@@ -25282,10 +25282,10 @@ u8 receivedFcs;
     u8 *ptr = buffer;
     u16 length = len;
     while (length-- != 0) {
-        crc = rfcCrctable[crc ^ *ptr];
+        crc = rfcCrcTable[crc ^ *ptr];
         ptr++;
     }
-    crc = rfcCrctable[crc ^ receivedFcs];
+    crc = rfcCrcTable[crc ^ receivedFcs];
     return crc == 0xCF;
 }
 #pragma pop

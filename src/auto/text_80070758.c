@@ -472,7 +472,7 @@ extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char btmWrongDevHandleStr[];
 extern u8 btaHhActionTbl[];
-extern u8 rfcCrctable[];
+extern u8 rfcCrcTable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 gapControlBlock[];
 extern void gap_init(void);
@@ -25297,7 +25297,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
 /* Compute the RFCOMM frame check sequence: an 8-bit CRC over length bytes of
    buffer, seeded with 0xFF and using rfc_crctable, with the result complemented. */
 u8 rfcCalcFcs(u16 length, u8 *buffer) {
-    u8 *crctable = rfcCrctable;
+    u8 *crctable = rfcCrcTable;
     u8 crc = 0xFF;
     u8 *ptr = buffer;
     u16 count = length;
@@ -25320,10 +25320,10 @@ u8 arg2;
     u8 *ptr = arg1;
     u16 length = arg0;
     while (length-- != 0) {
-        crc = rfcCrctable[crc ^ *ptr];
+        crc = rfcCrcTable[crc ^ *ptr];
         ptr++;
     }
-    crc = rfcCrctable[crc ^ arg2];
+    crc = rfcCrcTable[crc ^ arg2];
     return crc == 0xCF;
 }
 #pragma pop

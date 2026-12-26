@@ -471,7 +471,7 @@ extern u8 setBteTraceLevel(u8);
 extern void SCInit(void);
 extern char btmWrongDevHandleStr[];
 extern u8 btaHhActionTbl[];
-extern u8 rfcCrctable[];
+extern u8 rfcCrcTable[];
 extern u8 rfcCalcFcs(u16, u8 *);
 extern u8 gapControlBlock[];
 extern void gap_conn_cb(void *);
@@ -3960,10 +3960,10 @@ u8 arg2;
     u8 *ptr = arg1;
     u16 length = arg0;
     while (length-- != 0) {
-        crc = rfcCrctable[crc ^ *ptr];
+        crc = rfcCrcTable[crc ^ *ptr];
         ptr++;
     }
-    crc = rfcCrctable[crc ^ arg2];
+    crc = rfcCrcTable[crc ^ arg2];
     return crc == 0xCF;
 }
 #pragma pop
