@@ -1071,7 +1071,7 @@ char s_stateBuf32F0[0x840];
 
 extern char sMessagePool[];
 extern int physicsDebugStreamOffset;
-extern int lbl_8055E418;
+extern int sRngSeedScratch0;
 extern int lbl_8055E420;
 extern int lbl_8055E428;
 extern int raceCarCount;
@@ -1159,7 +1159,7 @@ void fn_80178DD4(int arg0)
   initAllManagers();
   PumpSystemTasks();
   enterReplayMode();
-  fn_80177814(&lbl_8055E418);
+  fn_80177814(&sRngSeedScratch0);
   fn_80177814(&lbl_8055E420);
   fn_80177814(&lbl_8055E428);
   value = operatorNew(0x68, s_str220);
@@ -1169,8 +1169,8 @@ void fn_80178DD4(int arg0)
   }
   gSessionOwner = (void *) value;
   memset(s_stateBuf32F0, 0, 0x840);
-  field = (int *) (&lbl_8055E418);
-  seedRngSlot(4, lbl_8055E418, field[1]);
+  field = (int *) (&sRngSeedScratch0);
+  seedRngSlot(4, sRngSeedScratch0, field[1]);
   field = (int *) (&lbl_8055E420);
   seedRngSlot(3, lbl_8055E420, field[1]);
   field = (int *) (&lbl_8055E428);
@@ -1271,8 +1271,8 @@ void fn_80178DD4(int arg0)
   loadWeatherSounds();
   raceStartResolveAseLinks();
   registerReplayEventHandler(9, (void *) handleReplayTextCommand);
-  field = (int *) (&lbl_8055E418);
-  seedRngSlot(4, lbl_8055E418, field[1]);
+  field = (int *) (&sRngSeedScratch0);
+  seedRngSlot(4, sRngSeedScratch0, field[1]);
   field = (int *) (&lbl_8055E420);
   seedRngSlot(3, lbl_8055E420, field[1]);
   seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
@@ -1484,11 +1484,11 @@ extern "C" void resetRaceScene(void)
   resetTerrainWeights();
   if (isReplayModeActive() != 0)
   {
-    fn_80177814(&lbl_8055E418);
+    fn_80177814(&sRngSeedScratch0);
     fn_80177814(&lbl_8055E420);
     fn_80177814(&lbl_8055E428);
   }
-  seedRngSlot(4, lbl_8055E418, *((int *) (((char *) (&lbl_8055E418)) + 4)));
+  seedRngSlot(4, sRngSeedScratch0, *((int *) (((char *) (&sRngSeedScratch0)) + 4)));
   seedRngSlot(3, lbl_8055E420, *((int *) (((char *) (&lbl_8055E420)) + 4)));
   seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
   setGameFrameCount(0);
