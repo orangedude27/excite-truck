@@ -10315,14 +10315,14 @@ tBTM_STATUS BTM_CancelInquiry(void) {
 }
 
 tBTM_STATUS BTM_StartInquiry(tBTM_INQ_PARMS *params, tBTM_INQ_RESULTS_CB *results_cb, tBTM_CMPL_CB *complete_cb) {
-    extern u8 lbl_803163EC[];
+    extern u8 btmStartInquiryLogStr[];
     typedef struct { u8 b0,b1,b2,b3,b4,b5,b6,b7,b8,b9; } Bytes10;
     u8 *state = btmControlBlock;
     u8 *p = (u8 *)params;
     s32 mode, filter;
     u8 status;
     if (state[0x27C0] >= 3)
-        ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(0xD0002, lbl_803163EC, p[0], p[1], p[2], p[3]);
+        ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(0xD0002, btmStartInquiryLogStr, p[0], p[1], p[2], p[3]);
     if (state[0x1848] != 0 || state[0x1844] != 0) return 2;
     if (p[0] != 0 && p[0] != 1) return 5;
     if (btmIsDeviceUp() == 0) return 6;
