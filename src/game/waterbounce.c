@@ -83,138 +83,124 @@ extern "C" void *fn_8020DE74(void *arg0);
 #pragma processor 750
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
-#pragma optimize_for_size on
+#pragma optimize_for_size off
+#pragma opt_strength_reduction off
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
 void *fn_8020DE74(void *arg0) {
     char name[0x20];
-    register const char *labels __asm("r31") = lbl_8033C7A0;
-    register CarSound *obj __asm("r30");
-    register void *right __asm("r29");
-    register s32 is_race __asm("r28");
-    register void *left __asm("r27");
-    register void *group __asm("r26");
-    register u32 one __asm("r24") = 1;
-    register u32 i __asm("r23");
-    register u32 offset __asm("r22");
-    register void **slot __asm("r21");
+    CarSound *obj;
+    void *right;
+    s32 is_race;
+    void *left;
+    void *group;
+    u32 i;
+    u32 offset;
+    CarSound *slot;
     void *child;
-    register float initial asm("f31");
     u32 bit;
 
     obj = (CarSound *)operatorNew(0x74, (const char *)&lbl_8055B648);
     if (obj != 0) {
-    obj->vtable = lbl_8033C8C4;
-    obj->owner = arg0;
-    left = (u8 *)arg0 + 0x118;
-    right = (u8 *)arg0 + 0x60;
-    group = *(void **)((u8 *)arg0 + 0x1ec);
-    is_race = *(u32 *)((u8 *)arg0 + 0x10) == 0x50434152;
+        obj->vtable = lbl_8033C8C4;
+        obj->owner = arg0;
+        left = (u8 *)arg0 + 0x118;
+        right = (u8 *)arg0 + 0x60;
+        group = *(void **)((u8 *)arg0 + 0x1ec);
+        is_race = *(u32 *)((u8 *)arg0 + 0x10) == 0x50434152;
 
-    if (is_race != 0) {
-        obj->waterBounce = createSound3D(labels, 5, left, right);
-        obj->airtime = createSound3D(labels + 0x10, 8, left, right);
-    } else {
-        obj->waterBounce = 0;
-        obj->airtime = 0;
-    }
-    obj->backfire = createSound3D(labels + 0x1c, 5, left, right);
-    obj->boostCount = 0;
-    memset(obj->boosts, 0, 8);
-    obj->lastBoost = 0;
-
-    initial = lbl_80563368;
-    i = 0;
-    offset = 0;
-    do {
-        boundedSprintf(name, 0x20, labels + 0x2c, i + 1);
-        slot = (void **)((u8 *)obj + offset);
-        child = createSound3D(name, 5, left, right);
-        slot[4] = child;
-        if (child == 0) break;
-        *(void **)((u8 *)child + 0x10) = group;
-        child = slot[4];
-        if (initial != *(float *)((u8 *)child + 4)) {
-            *(u8 *)((u8 *)child + 0x4e) = one;
-            *(float *)((u8 *)child + 4) = initial;
+        if (is_race != 0) {
+            obj->waterBounce = createSound3D("waterbounce.sfx", 5, left, right);
+            obj->airtime = createSound3D("airtime.sfx", 8, left, right);
+        } else {
+            obj->waterBounce = 0;
+            obj->airtime = 0;
         }
-        i++;
-        obj->lastBoost = slot[4];
-        offset += 4;
-        obj->boostCount += 1;
-    } while (i < 2);
+        obj->backfire = createSound3D("backfire.sfx", 5, left, right);
+        obj->boostCount = 0;
+        memset(obj->boosts, 0, 8);
+        obj->lastBoost = 0;
 
-    if (is_race != 0) obj->boostManual = createSound3D(labels + 0x38, 5, left, right);
-    else obj->boostManual = 0;
-    child = *(void * volatile *)((u8 *)obj + 8);
-    if (child != 0) {
-        *(void **)((u8 *)child + 0x10) = group;
-        {
-            float desired = lbl_8056336C;
-            child = *(void * volatile *)((u8 *)obj + 8);
-            if (desired != *(float *)((u8 *)child + 4)) {
-            *(u8 *)((u8 *)child + 0x4e) = 1;
-            *(float *)((u8 *)child + 4) = desired;
+        for (i = 0, offset = 0; i < 2; i++, offset += 4) {
+            boundedSprintf(name, 0x20, "boost%d.sfx", i + 1);
+            slot = (CarSound *)((u8 *)obj + offset);
+            slot->boosts[0] = createSound3D(name, 5, left, right);
+            if (slot->boosts[0] == 0) break;
+            *(void **)((u8 *)slot->boosts[0] + 0x10) = group;
+            child = slot->boosts[0];
+            if (1.0f != *(float *)((u8 *)child + 4)) {
+                *(u8 *)((u8 *)child + 0x4e) = 1;
+                *(float *)((u8 *)child + 4) = 1.0f;
+            }
+            obj->lastBoost = slot->boosts[0];
+            obj->boostCount += 1;
+        }
+
+        if (is_race != 0) obj->boostManual = createSound3D("boost_manual.sfx", 5, left, right);
+        else obj->boostManual = 0;
+        child = obj->backfire;
+        if (child != 0) {
+            *(void **)((u8 *)child + 0x10) = group;
+            child = obj->backfire;
+            if (2.0f != *(float *)((u8 *)child + 4)) {
+                *(u8 *)((u8 *)child + 0x4e) = 1;
+                *(float *)((u8 *)child + 4) = 2.0f;
             }
         }
-    }
-    child = obj->waterBounce;
-    if (child != 0) *(void **)((u8 *)child + 0x10) = group;
-    child = obj->airtime;
-    if (child != 0) *(void **)((u8 *)child + 0x10) = group;
+        child = obj->waterBounce;
+        if (child != 0) *(void **)((u8 *)child + 0x10) = group;
+        child = obj->airtime;
+        if (child != 0) *(void **)((u8 *)child + 0x10) = group;
 
-    if (is_race != 0) obj->carGnd1 = createSound3D(labels + 0x4c, 5, left, right);
-    else obj->carGnd1 = 0;
-    obj->badland = createSound3D(labels + 0x5c, 5, left, right);
-    obj->waterDrive = createSound3D(labels + 0x68, 5, left, right);
-    if (is_race != 0) {
-        obj->waterIn = createSound3D(labels + 0x78, 5, left, right);
-        obj->waterOut = createSound3D(labels + 0x88, 5, left, right);
-    } else {
-        obj->waterIn = 0;
-        obj->waterOut = 0;
-    }
-    child = obj->waterDrive;
-    if (child != 0) *(void **)((u8 *)child + 0x10) = group;
-    child = obj->waterIn;
-    if (child != 0) *(void **)((u8 *)child + 0x10) = group;
-    child = obj->waterOut;
-    if (child != 0) *(void **)((u8 *)child + 0x10) = group;
-    child = createSound3D(labels + 0x98, 5, left, right);
-    obj->dirtSkid = child;
-    if (child != 0) *(void **)((u8 *)child + 0x10) = group;
+        if (is_race != 0) obj->carGnd1 = createSound3D("car_gnd1.sfx", 5, left, right);
+        else obj->carGnd1 = 0;
+        obj->badland = createSound3D("badland.sfx", 5, left, right);
+        obj->waterDrive = createSound3D("waterdrive.sfx", 5, left, right);
+        if (is_race != 0) {
+            obj->waterIn = createSound3D("water_in.sfx", 5, left, right);
+            obj->waterOut = createSound3D("water_out.sfx", 5, left, right);
+        } else {
+            obj->waterIn = 0;
+            obj->waterOut = 0;
+        }
+        child = obj->waterDrive;
+        if (child != 0) *(void **)((u8 *)child + 0x10) = group;
+        child = obj->waterIn;
+        if (child != 0) *(void **)((u8 *)child + 0x10) = group;
+        child = obj->waterOut;
+        if (child != 0) *(void **)((u8 *)child + 0x10) = group;
+        child = createSound3D("dirtskid.sfx", 5, left, right);
+        obj->dirtSkid = child;
+        if (child != 0) *(void **)((u8 *)child + 0x10) = group;
 
-    if (is_race != 0) {
-        obj->niceLand = createSound3D(labels + 0xa8, 5, left, right);
-        obj->boostTurboTap = createSound3D(labels + 0xb8, 5, left, right);
-        obj->heatBeep = createSoundDash(labels + 0xcc, 1, group, 2);
-        obj->overheat = createSoundDash(labels + 0xdc, 1, group, 2);
-        obj->overheatStart = createSoundDash(labels + 0xec, 1, group, 2);
-        obj->waterSink = createSoundDash(labels + 0x100, 1, group, 0);
-        obj->invulnerable = createSoundDash(labels + 0x110, 1, group, 0);
-    } else {
-        obj->niceLand = 0;
-        obj->boostTurboTap = 0;
-        obj->heatBeep = 0;
-        obj->overheat = 0;
-        obj->overheatStart = 0;
-        obj->waterSink = 0;
-        obj->invulnerable = 0;
-    }
-    {
-        float reset = lbl_80563370;
-        obj->value60 = reset;
+        if (is_race != 0) {
+            obj->niceLand = createSound3D("niceland.sfx", 5, left, right);
+            obj->boostTurboTap = createSound3D("boost_turbotap.sfx", 5, left, right);
+            obj->heatBeep = createSoundDash("heatbeep.sfx", 1, group, 2);
+            obj->overheat = createSoundDash("overheat.sfx", 1, group, 2);
+            obj->overheatStart = createSoundDash("overheat_start.sfx", 1, group, 2);
+            obj->waterSink = createSoundDash("watersink.sfx", 1, group, 0);
+            obj->invulnerable = createSoundDash("invulnerable.sfx", 1, group, 0);
+        } else {
+            obj->niceLand = 0;
+            obj->boostTurboTap = 0;
+            obj->heatBeep = 0;
+            obj->overheat = 0;
+            obj->overheatStart = 0;
+            obj->waterSink = 0;
+            obj->invulnerable = 0;
+        }
+        obj->value60 = 0.0f;
         obj->flag70 = 0;
-        obj->value64 = reset;
-        obj->value68 = reset;
-        obj->value6c = reset;
-    }
-    obj->flags58 = 0;
-    obj->flag72 = 0;
-    child = getVehicleByNumber(*(s32 *)((u8 *)arg0 + 0x25c));
-    bit = (*(u32 *)((u8 *)child + 0xa0) >> 2) & 1;
-    obj->flag71 = bit;
+        obj->value64 = 0.0f;
+        obj->value68 = 0.0f;
+        obj->value6c = 0.0f;
+        obj->flags58 = 0;
+        obj->flag72 = 0;
+        child = getVehicleByNumber(*(s32 *)((u8 *)arg0 + 0x25c));
+        bit = (*(u32 *)((u8 *)child + 0xa0) >> 2) & 1;
+        obj->flag71 = bit;
     }
     return obj;
 }
