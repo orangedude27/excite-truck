@@ -103,7 +103,7 @@ extern "C" void registerWorldObject(void *);
 extern "C" void *fn_801FC12C(void *);
 extern "C" void fn_801FC048(void *);
 extern "C" void spawnPolyvolEffect(void *);
-extern "C" void fn_801FBF48(void *);
+extern "C" void createRingShape(void *);
 extern "C" void fn_801FBEA8(void *);
 extern "C" void *createStaticObject(void **, s32, s32, s32, s32, void *);
 extern "C" void prependNodeToList(void **, void *);
@@ -2881,7 +2881,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
         case 0: case 9: r24 = fn_801FC12C(self + 0x10c); break;
         case 8: r24 = ((FnPtr)fn_801FC048)(self + 0x10c); break;
         case 4: r24 = ((FnPtr)spawnPolyvolEffect)(self + 0x10c); break;
-        case 3: r24 = ((FnPtr)fn_801FBF48)(self + 0x10c); break;
+        case 3: r24 = ((FnPtr)createRingShape)(self + 0x10c); break;
         case 16: r24 = ((FnPtr)fn_801FBEA8)(self + 0x10c); break;
         default: Abend_Panic(base + 0x510); r24 = 0; break;
         }
@@ -3122,7 +3122,7 @@ extern "C" void fn_801FBEA8(void *__restrict arg0) {
     }
 }
 #pragma pop
-extern "C" void fn_801FBF48(void *__restrict arg0) {
+extern "C" void createRingShape(void *__restrict arg0) {
     void *__restrict obj = operatorNew(0x2C, lbl_8033B52C);
     if (obj != 0) {
         f32 x = *(f32 *)((char *)arg0 + 0x58);
