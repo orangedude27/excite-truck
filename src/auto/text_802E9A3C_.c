@@ -633,7 +633,7 @@ void fn_802EAB28(void) {
     extern char lbl_805587E0[];
     extern char lbl_805584A0;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
-    extern int lbl_8055D25C, lbl_8055D260, lbl_8055D264, lbl_8055D268, pcmChannelCount;
+    extern int gCardSampleRate, lbl_8055D260, lbl_8055D264, lbl_8055D268, pcmChannelCount;
     extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, pcmReadPos, lbl_805600BC, pcmUnderrunCount, lbl_805600CC;
     extern char lbl_805600C9;
     long zero = 0;
@@ -843,15 +843,15 @@ void fn_802EAB28(void) {
                             }
                         }
                         if (lbl_80560098 != 0) {
-                            lbl_8055D25C = info[1];
+                            gCardSampleRate = info[1];
                             lbl_8055D268 = info[2];
-                            if (lbl_8055D25C != lbl_8055D260 || lbl_8055D268 != pcmChannelCount || (unsigned char)lbl_805600C9 != 0) {
+                            if (gCardSampleRate != lbl_8055D260 || lbl_8055D268 != pcmChannelCount || (unsigned char)lbl_805600C9 != 0) {
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x504);
                                 while (*(int *)((char *)&pcmUnderrunCount + 4) < 4 && (unsigned char)gSoundStartPending == 0 && (unsigned char)gSoundEnabled != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
                                 }
                                 pcmChannelCount = lbl_8055D268;
-                                lbl_8055D264 = lbl_8055D25C;
+                                lbl_8055D264 = gCardSampleRate;
                                 ((long (*)(char *, ...))Abend_Log)(base + 0x528);
                                 while (lbl_8055D260 != lbl_8055D264 && (unsigned char)gSoundStartPending == 0 && (unsigned char)gSoundEnabled != 0) {
                                     ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 + (((*tb >> 2) / 250) & 0x0FFFFFFC));
@@ -1082,7 +1082,7 @@ int notifyMp3KernelReset(int resetType) {
 #pragma opt_strength_reduction off
 void initMp3Music(void)
 {
-  extern int lbl_8055D25C;
+  extern int gCardSampleRate;
   extern int lbl_8055D260;
   extern int lbl_8055D264;
   extern int spuStreamSlots;
@@ -1118,7 +1118,7 @@ void initMp3Music(void)
 
   *(volatile int *)&lbl_8055D260 = -1;
   *(volatile int *)&lbl_8055D264 = 0xAC44;
-  lbl_8055D25C = *(volatile int *)&lbl_8055D264;
+  gCardSampleRate = *(volatile int *)&lbl_8055D264;
   gPendingTrackMusicSong = (void *) (-1);
   mp3DecodeBuffer = (int) operatorNewArray(0xED80, strBase + 0x6BC);
   pcmBufferSize = 0x47FC0;
