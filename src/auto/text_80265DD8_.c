@@ -1169,8 +1169,6 @@ extern float animLerpFraction, lbl_80563C68, lbl_80563C70, lbl_80563C74, lbl_805
  #pragma push
  #pragma inline auto
  extern double __ieee754_tan(float), __fabs(double);
-#pragma push
-#pragma opt_unroll_loops off
 void fn_802678E8(void *arg0, int arg1)
 {
   struct Frame
