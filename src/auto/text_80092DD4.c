@@ -10129,7 +10129,7 @@ done:
     return BTM_SUCCESS;
 }
 
-extern u8 lbl_8031637C[];
+extern u8 btmSetConnectabilityLogStr[];
 extern void btsndHcicWriteScanEnable(u8 *, u8);
 extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 tBTM_STATUS BTM_SetConnectability(UINT16 page_mode, UINT16 window, UINT16 interval) {
@@ -10156,7 +10156,7 @@ valid_mode:
 
     if (btmControlBlock[0x27C0] >= 3)
         ((void (*)(u32, void *, u16, u16, u16))bteLogMsg3)(
-            0xD0002, lbl_8031637C, (u16)connectableMode, (u16)pageWindow, (u16)pageInterval);
+            0xD0002, btmSetConnectabilityLogStr, (u16)connectableMode, (u16)pageWindow, (u16)pageInterval);
 
     if ((u32)connectableMode == 1U) {
         if ((u32)pageWindow < 0x12U || (u32)pageWindow > 0x1000U ||

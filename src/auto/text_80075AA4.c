@@ -2232,7 +2232,7 @@ extern void btsndHcicWritePageScanType(void *, u8);
 extern void btsndHcicWriteInquiryMode(void *, UINT8);
 extern u8 btmIsDeviceUp(void);
 
-extern u8 lbl_8031637C[];
+extern u8 btmSetConnectabilityLogStr[];
 extern void btsndHcicWriteScanEnable(u8 *, u8);
 extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 
