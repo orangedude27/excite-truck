@@ -299,6 +299,7 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
     f32 b[3];
     f32 x;
     f32 sn;
+    f32 sn_arm;
 
     copyBytes((u8 *)mtxA.pos, (u8 *)p + 8, 12);
     copyBytes((u8 *)mtxB.pos, (u8 *)q + 8, 12);
@@ -342,25 +343,26 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
     }
 
     {
+        f32 x_arm;
         f32 mag = PSVECMag(a);
         if (mag > 0.0001f) {
             f32 k = 1.0f / mag;
             f32 y, z, c, t;
-            x = k * a[0];
+            x_arm = k * a[0];
             y = k * a[1];
             z = k * a[2];
-            sn = (f32)sin(mag);
+            sn_arm = (f32)sin(mag);
             c = (f32)cos(mag);
             t = 1.0f - c;
-            mtxA.rot[0] = c + t * (x * x);
+            mtxA.rot[0] = c + t * (x_arm * x_arm);
             mtxA.rot[4] = c + t * (y * y);
             mtxA.rot[8] = c + t * (z * z);
-            mtxA.rot[1] = (t * x) * y + sn * z;
-            mtxA.rot[3] = (t * x) * y - sn * z;
-            mtxA.rot[2] = (t * x) * z - sn * y;
-            mtxA.rot[6] = (t * x) * z + sn * y;
-            mtxA.rot[5] = (t * y) * z + sn * x;
-            mtxA.rot[7] = (t * y) * z - sn * x;
+            mtxA.rot[1] = (t * x_arm) * y + sn_arm * z;
+            mtxA.rot[3] = (t * x_arm) * y - sn_arm * z;
+            mtxA.rot[2] = (t * x_arm) * z - sn_arm * y;
+            mtxA.rot[6] = (t * x_arm) * z + sn_arm * y;
+            mtxA.rot[5] = (t * y) * z + sn_arm * x_arm;
+            mtxA.rot[7] = (t * y) * z - sn_arm * x_arm;
         } else {
             mtxA.rot[0] = 1.0f;
             mtxA.rot[1] = 0.0f;
@@ -523,8 +525,7 @@ s32 fn_8017A804(void *arg0, void *arg1) {
         i=0;
         if(*(volatile f32 *)&m[1][1]>*(volatile f32 *)&m[0][0])i=1;
         if(*(volatile f32 *)&m[2][2]>*(volatile f32 *)&m[i][i])i=2;
-        j=(i+1)%3;
-        k=(j+1)%3;
+        k=((j=(i+1)%3)+1)%3;
         t=(f32)((double (*)(float))mslSqrt)(1.0f+(m[i][i]-(m[j][j]+m[k][k])));
         scale=0.5f/t;
         qp[i]=0.5f*t;
@@ -538,16 +539,13 @@ s32 fn_8017A804(void *arg0, void *arg1) {
         scale=(2.0f*angle)/si;
         v[0]=q[0]*scale; v[1]=q[1]*scale; v[2]=q[2]*scale;
     }else{v[0]=0.0f;v[1]=0.0f;v[2]=0.0f;}
-    x=(v[0]-lbl_80561B84)/lbl_80561B88;
-    x=1.0f<x?1.0f:x;
+    x=(1.0f<((v[0]-(-6.2831854820251465f))/12.566370964050293f))?1.0f:((v[0]-(-6.2831854820251465f))/12.566370964050293f);
     x=x>0.0f?x:0.0f;
-    y=(v[1]-lbl_80561B84)/lbl_80561B88;
     ((s16*)arg1)[0]=(s16)(0.5f+(lbl_80561B7C+x*lbl_80561B80));
-    y=1.0f<y?1.0f:y;
+    y=(1.0f<((v[1]-(-6.2831854820251465f))/12.566370964050293f))?1.0f:((v[1]-(-6.2831854820251465f))/12.566370964050293f);
     y=y>0.0f?y:0.0f;
-    z=(v[2]-lbl_80561B84)/lbl_80561B88;
     ((s16*)arg1)[1]=(s16)(0.5f+(lbl_80561B7C+y*lbl_80561B80));
-    z=1.0f<z?1.0f:z;
+    z=(1.0f<((v[2]-(-6.2831854820251465f))/12.566370964050293f))?1.0f:((v[2]-(-6.2831854820251465f))/12.566370964050293f);
     z=z>0.0f?z:0.0f;
     ((s16*)arg1)[2]=(s16)(0.5f+(lbl_80561B7C+z*lbl_80561B80));
     return 20;
@@ -703,8 +701,7 @@ void setupBoxCollisionVolume(void *volume, void *descriptor) {
 
 extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
-#pragma optimize_for_size on
-#pragma unroll off
+#pragma optimization_level 4
 void fn_8017AE94(void *arg0, float *arg1, float *arg2, float farg0)
 {
   float *base = (float *) arg0;
