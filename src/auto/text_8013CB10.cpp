@@ -1294,13 +1294,13 @@ static inline f32 PSQUATMultiply_f32(void *a, void *b) {
 extern "C" f32 lbl_80561498, kZeroScalar;
 #pragma push
 #pragma processor 750
-extern "C" void scalePathNode(void *arg0, float arg1)
+/* Rescale a path node's two edge points about their midpoint by `scale` (normalized by PSQUATMultiply), swapping the endpoints. */ extern "C" void scalePathNode(void *node, float scale)
 {
   int s[9];
-  float *p = (float *) arg0;
+  float *p = (float *) node;
   p[4] = 0.0f;
   p[1] = 0.0f;
-  float t = arg1 / PSQUATMultiply(arg0, ((char *) arg0) + 0xC);
+  float t = scale / PSQUATMultiply(node, ((char *) node) + 0xC);
   float p0y, p0z, p0x, p1x, p1y, p1z;
   p1z = p[5];
   p0z = p[2];
