@@ -757,9 +757,9 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
 {
   extern float sCurrentGameTime;
   extern float lbl_80561324;
-  extern float lbl_80561338;
-  extern float lbl_80561340;
-  extern float lbl_80561348;
+  extern const float lbl_80561338;
+  extern const float lbl_80561340;
+  extern const float lbl_80561348;
   char *self = (char *) arg0;
   struct 
   {
@@ -788,9 +788,9 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
   }
   locals.node = *((char **) (self + 4));
   locals.fraction = *((float *) (self + 8));
-  changed = ((((unsigned int) locals.node) - ((unsigned int) (*((char **) (self + 0x60))))) | (((unsigned int) (*((char **) (self + 0x60)))) - ((unsigned int) locals.node))) >> 31;
+  changed = locals.node != (*((char **) (self + 0x60)));
   locals.saved = *((int *) (self + 0xC));
-  status = pathFollowerStepThunk();
+  status = ((int (*)(void *, void *)) pathFollowerStepThunk)(arg0, arg1);
   base = *((int *) (self + 0x34));
   start = *((unsigned int *) (locals.node + 0x10));
   if (base != 0)
@@ -880,11 +880,20 @@ volatile int fn_80136068(void *arg0, void *arg1, int arg2)
     old48 = *((float *) (self + 0x48));
     old40 = *((float *) (self + 0x40));
     *((float *) (self + 0x48)) = (*((float *) ((*((char **) (self + 4))) + 0x1C))) + ((*((float *) ((*((char **) (self + 4))) + 0x18))) * (*((float *) (self + 8))));
-    *((float *) (self + 0x40)) = ((*((float *) (self + 0x18))) * (*((float *) (self + 0x14)))) + ((-(*((float *) (self + 0x10)))) * ((0, (double) (*((float *) (self + 0x1C))))));
+    *((float *) (self + 0x40)) = ((*((float *) (self + 0x18))) * (*((float *) (self + 0x14)))) + ((-(*((float *) (self + 0x10)))) * (*((float *) (self + 0x1C))));
     keep = 1;
     if (!changed)
     {
-      if ((((*((unsigned char *) ((*((char **) (self + ((0, 4))))) + 0x35))) == (*((unsigned char *) (locals.node + 0x35)))) && ((*((unsigned char *) ((*((char **) (self + 4))) + ((0, 0x34))))) == (*((unsigned char *) (locals.node + 0x34))))) != 0U)
+      char *cur = *((char * volatile *) (self + 4));
+      int diff = 1;
+      if ((*((unsigned char *) (locals.node + 0x35))) == (*((unsigned char *) (cur + 0x35))))
+      {
+        if ((*((unsigned char *) (locals.node + 0x34))) == (*((unsigned char *) (cur + 0x34))))
+        {
+          diff = 0;
+        }
+      }
+      if (!diff)
       {
         keep = 0;
       }
@@ -1097,10 +1106,10 @@ typedef struct {
     return *(float *)((char *)entry + 8);
 }
 #pragma cplusplus reset
-/* Scene-init wrapper: forwards to fn_801564B0, which loads the PSSystem setup data and installs
+/* Scene-init wrapper: forwards to installSceneCallbackSingleton, which loads the PSSystem setup data and installs
  * the global callback singleton (sSceneCallbackSingleton). Called just before AI car setup (fn_8013477C). */
-/* Scene-init wrapper: forwards to fn_801564B0, which loads the PSSystem setup data and installs sSceneCallbackSingleton; called from beginWorldCommon just before AI car setup. */ void createSceneCallbackSingleton(void) {
-    fn_801564B0();
+/* Scene-init wrapper: forwards to installSceneCallbackSingleton, which loads the PSSystem setup data and installs sSceneCallbackSingleton; called from beginWorldCommon just before AI car setup. */ void createSceneCallbackSingleton(void) {
+    installSceneCallbackSingleton();
 }
 
 /* Scene-teardown wrapper: forwards to deleteSceneCallbackSingleton, which destroys the global PSSystem callback singleton and clears its pointer. */ void destroySceneCallbackSingleton(void) {
