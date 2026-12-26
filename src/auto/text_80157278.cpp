@@ -4141,6 +4141,7 @@ extern "C" s32 lbl_8055A06C[1];
 #pragma auto_inline on
 #pragma dont_inline off
 #pragma always_inline on
+#pragma processor 750
 static inline f32 fn8015DD9CSumFloat(Unk801577F0* arg0) {
  f32 total=F32_ZERO;
  for(s32 i=0;i<arg0->mCount;i++) total+=*(f32*)(arg0->mData+i*0x38+12);
@@ -4152,6 +4153,8 @@ static inline s32 fn8015DD9CSumInt(Unk801577F0* arg0) {
  for(;i<arg0->mCount;i++) sum+=*(s32*)(arg0->mData+i*0x38+4);
  return sum;
 }
+#pragma push
+#pragma processor 750
 extern "C" void fn_8015DD9C(Unk801577F0* arg0, void* arg1) {
  struct Obj {
  virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3(); virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7(); virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11(); virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15(); virtual s32 v16(); virtual s32 v17(); virtual s32 v18(); virtual s32 v19(); virtual s32 v20(); virtual s32 v21(); virtual s32 v22(); virtual s32 v23(); virtual s32 v24(); virtual s32 v25(); virtual s32 v26(); virtual s32 v27(); virtual s32 v28(); virtual s32 v29();
@@ -4162,21 +4165,21 @@ extern "C" void fn_8015DD9C(Unk801577F0* arg0, void* arg1) {
  virtual void v6(s32); virtual void v7(); virtual void v8(s32);
  };
  struct Provider { virtual void v0(); virtual Adaptor* v1(); };
- s32 sum=fn8015DD9CSumInt(arg0);
- Adaptor* a=((Provider*)arg1)->v1();
- Obj* obj=(Obj*)arg0;
- if(a) {
- a->v1((s32)lbl_8055A058,obj->v25());
- a->v2((s32)lbl_8055A06C,sum);
+ s32 sum = fn8015DD9CSumInt(arg0);
+ Obj* obj = (Obj*)arg0;
+ Adaptor* a = ((Provider*)arg1)->v1();
+ if (a) {
+ a->v1((s32)lbl_8055A058, obj->v25());
+ a->v2((s32)lbl_8055A06C, sum);
  a->v6(obj->v29());
- s32 value=(s32)fn8015DD9CSumFloat(arg0);
+ s32 value = (s32)fn8015DD9CSumFloat(arg0);
  char buf[16];
- a->v3((s32)lbl_8055A058,formatScoreWithCommas(buf,16,value));
+ a->v3((s32)lbl_8055A058, formatScoreWithCommas(buf, 16, value));
  a->v5(value);
  obj->v22();
  a->v4();
- s32 limit=obj->v17();
- if(obj->v21()>=limit) a->v8(1);
+ s32 limit = obj->v17();
+ if (obj->v21() >= limit) a->v8(1);
  }
 }
 #pragma pop
