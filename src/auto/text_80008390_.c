@@ -120,7 +120,7 @@ extern u8 lbl_8055D39D;
 extern s32 sScreenWidth;
 extern s32 sScreenHeight;
 extern f32 sThousandFloatConst;
-extern f32 lbl_805601D8;
+extern f32 sFovConst;
 extern f32 lbl_805601E8;
 extern s32 lbl_802ED6D8[];
 extern s32 lbl_8055D370;
@@ -549,7 +549,7 @@ void updateDebugReplay(void)
   extern int sScreenHeight;
   extern float sOneFloatConst;
   extern float sThousandFloatConst;
-  extern float lbl_805601D8;
+  extern float sFovConst;
   p27 = gReplayStrings;
   Abend_Log((void *) (0x1B0 + p27));
   setGameFlowState(1);
@@ -582,7 +582,7 @@ void updateDebugReplay(void)
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     initDefaultViewMatrix((void *) tmp);
     DrawList_loadMatrix((void *) tmp);
-    setCameraProjection(sOneFloatConst, sThousandFloatConst, lbl_805601D8);
+    setCameraProjection(sOneFloatConst, sThousandFloatConst, sFovConst);
     spC = 0.0f;
     sp8 = 0.0f;
     getPlaybackRangeSeconds(&spC, &sp8);
@@ -1035,7 +1035,7 @@ skip16:
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         initDefaultViewMatrix(view);
         DrawList_loadMatrix(view);
-        setCameraProjection(sOneFloatConst, sThousandFloatConst, lbl_805601D8);
+        setCameraProjection(sOneFloatConst, sThousandFloatConst, sFovConst);
         if (var22 != 0) {
             callDrawScreenFade((float)var21 / 59.0f);
             pauseSoundManager();
