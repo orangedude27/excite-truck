@@ -7822,9 +7822,9 @@ extern void fftSplitSwapKernel(void *, void *);
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
 #pragma opt_common_subs on
-void fft32Butterfly(void *arg0, void *arg1) {
-    f32 *a = (f32 *)arg0;
-    f32 *w = (f32 *)arg1;
+/* Fixed 32-point FFT butterfly: 16 complex samples (re/im pairs) through the split-radix stage with the W1/W2 twiddles expanded to W0..W3. */ void fft32Butterfly(void *samples, void *twiddles) {
+    f32 *a = (f32 *)samples;
+    f32 *w = (f32 *)twiddles;
     f32 wn4r, wk1r, wk1i, x0r, x0i, x1r, x1i, x2r, x2i, x3r, x3i;
     f32 y0r, y0i, y1r, y1i, y2r, y2i, y3r, y3i, y4r, y4i, y5r, y5i;
     f32 y6r, y6i, y7r, y7i, y8r, y8i, y9r, y9i, y10r, y10i, y11r, y11i;
