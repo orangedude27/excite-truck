@@ -3867,7 +3867,7 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   }
 
   float s25 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(sp8);
-  float s26 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560F54 - sp8);
+      float s26 = CalcSurroundPanRatio__Q46nw4hbm3snd6detail4UtilFf(kFieldDepth - sp8);
   mode = getEmissionManagerMode((int *) GetInstance__Q46nw4hbm3snd6detail9AxManagerFv());
   switch (mode)
   {
