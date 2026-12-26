@@ -182,11 +182,6 @@ s32 getRealCarRecordCount(void) {
     *(s32 *)((u8 *)carMgrInfo + (place << 2) + 0x5E8) = recordIndex;
 }
 #pragma pop
-/* CarMgr::info: give record `index` the car type `carType` and say whether that
-   type puts the car in play at all.  A 'P' car is always in play; an 'R' car
-   only while isRCarInPlay agrees (it is a stub that always says no in this
-   build, and takes the record's index); any other type leaves the record
-   inactive.  installCarRecord does the same for a whole car definition. */
 /* Give CarMgr record `index` the car type `carType` and mark it active ('P' always; 'R' only if isRCarInPlay agrees; otherwise inactive). */ void setCarRecordType(s32 index, s32 carType) {
     u8 active;
     s32 allowed;
