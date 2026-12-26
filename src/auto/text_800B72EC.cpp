@@ -3941,22 +3941,24 @@ extern "C" s32 nandCloseFile(s32 fileId) {
 #undef SLOT_HANDLE
 
 extern "C" u8 sDeviceSlotTable[];
-extern "C" s32 getSlotDiskInfo(s32 arg0, void *arg1) {
+extern "C" s32 getSlotDiskInfo(s32 deviceId, void *infoOut) {
+    // Look up the device slot with id `deviceId` in sDeviceSlotTable (23 x 0xF0
+    // records) and fill the caller's DiskInfo geometry from its +0x54 byte size.
     u16 index;
     u8 *entry;
     u8 *found = 0;
     u32 sectors;
     u32 groups;
-    u8 *out = (u8 *)arg1;
+    u8 *out = (u8 *)infoOut;
 
     pfkGetSemaphore(sNandSlotLock);
-    if (arg0 == 0 || arg1 == 0) {
+    if (deviceId == 0 || infoOut == 0) {
         pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
     for (index = 0; index < 0x17; index++) {
         entry = (u8 *)sDeviceSlotTable + index * 0xF0;
-        if (*(u32 *)entry == (u32)arg0) {
+        if (*(u32 *)entry == (u32)deviceId) {
             found = entry;
             break;
         }
@@ -3974,7 +3976,7 @@ extern "C" s32 getSlotDiskInfo(s32 arg0, void *arg1) {
         u32 media_attr;
         void *format_param;
     };
-    struct DiskInfo *info = (struct DiskInfo *)arg1;
+    struct DiskInfo *info = (struct DiskInfo *)infoOut;
     sectors = *(u32 *)(found + 0x54) >> 9;
     info->total_sectors = sectors;
     info->cylinders = ((sectors / 255) / 63) >> 9;
