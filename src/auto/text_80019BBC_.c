@@ -19,7 +19,7 @@ static char s_mapfront_tex[] = "mapfront.tex";
 extern char lbl_803583C8[];
 #pragma small_data on
 extern int lbl_8055D5B8;
-extern void *lbl_8055D5B4;
+extern void *sTrackMarker;
 extern void releaseArtSet(int);
 extern void fn_80128668(void *);
 extern void releaseTextureRef(int);
@@ -160,7 +160,7 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  *(float*)(alloc+16)=0.0f;
  { float a=v[0]; *(float*)(alloc+20)=(float)atan2Thunk(v[1],a); }
  }
- lbl_8055D5B4=alloc;
+ sTrackMarker=alloc;
  ++lbl_8055D5B8;
  } else ++lbl_8055D5B8;
  alloc=s_trackmap_val;
@@ -228,7 +228,7 @@ extern "C" float queryFloatOrDefault(void *obj, int index, float fallback) {
  * marker, then releases the record's own textures and TruckDraw.  Each texture
  * id is left at -2 so a second call cannot release it again. */
 extern "C" void TruckDraw_destroyRecord(int *record) {
-#define gTrackMarker      lbl_8055D5B4 /* the TrackMarker every truck-draw record shares */
+#define gTrackMarker      sTrackMarker /* the TrackMarker every truck-draw record shares */
 #define gTrackMarkerRefs  lbl_8055D5B8 /* how many records are alive and using it */
 #define gMapMarkerRecords lbl_803583C8 /* the 16 ring-challenge map markers, 0x14 bytes each */
 #define releaseTexture    releaseTextureRef  /* drop one reference to a texture-table entry */
@@ -319,7 +319,7 @@ extern double atan2Thunk(f32, f32);
 extern void *getCarRecord(s32);
 extern s32 getRealCarRecordCount(void);
 extern void *memset(void *, int, unsigned long);
-extern void *lbl_8055D5B4;
+extern void *sTrackMarker;
 extern s32 findCarDefById(s32);
 extern f32 lbl_80560420;
 extern f32 lbl_80560424;
@@ -387,7 +387,7 @@ void fn_8001A1F4(void *obj, f32 x, f32 y, f32 width, f32 height) {
     if (obj == 0) return;
     s.objKey = *(s32 *)((u8 *)obj + 0x44);
     s.resource = GetPlayerCarIndex(s.objKey);
-    s.global = lbl_8055D5B4;
+    s.global = sTrackMarker;
     source = (u32 *)getPlayerDrawListSlot(s.objKey);
     destination = frame.matrix;
     b = source[6]; a = source[8]; destination[6] = b;
