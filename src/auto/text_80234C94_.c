@@ -324,11 +324,6 @@ __declspec(section ".data") extern float s_floatEpsilon;
 extern float sArtOneFloat;
 extern float sArtHalfFloat;
 extern void *getCurrentUIContext(void);
-static inline int is_close(float a, float b) {
-    if ((float)__fabs(a - b) <= s_floatEpsilon)
-        return 1;
-    return 0;
-}
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
 extern void DrawList_beginMode2Draw(int, int);
