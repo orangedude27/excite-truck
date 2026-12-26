@@ -3575,7 +3575,7 @@ extern "C" unsigned int GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hb
     return sampleCount;
 }
 
-extern float panMax, volumeMin, lbl_80560F54, lbl_80560F60, lbl_80560F64, lbl_80560F68, lbl_80560F6C, lbl_80560F70, lbl_80560F74, lbl_80560F78;
+extern float lbl_80560F54, lbl_80560F60, lbl_80560F64, lbl_80560F68, lbl_80560F6C, lbl_80560F70, lbl_80560F74, lbl_80560F78;
 
 /* The blends TransformDpl2Pan maps a voice's 2D pan point through, all f32s
    this unit keeps in its small data section.  The generic ones next to them
