@@ -12512,7 +12512,7 @@ void bta_dm_search_result(void *p_data) {
 
 /* Timeout callback during discovery: if verbose, log; clear in-progress flag and
  * continue discovering the next device. */
-void btaDmSearchTimerCback(void) {
+/* Discovery timeout callback: optionally trace, clear the in-progress flag at btaDmSearch+0x78, and continue discovering the next device. */ void btaDmSearchTimerCback(void) {
     if (sBtaTraceLevel >= 4)
         bteLogMsg0(0x503, btaDmDisableTimerCbackStr);
     sBtaDmSearch[0x78] = 0;
