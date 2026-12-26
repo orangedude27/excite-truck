@@ -2630,7 +2630,7 @@ extern void TRKGetFreeBuffer(void *);
     return &fn_80119DD0;
 }
 
-void fn_8011A1A0(u32 *data, u32 size) {
+void byteSwapWords(u32 *data, u32 size) {
     #pragma scheduling off
     union { u32 *p; u32 i; } u;
     u32 count;
@@ -2800,7 +2800,7 @@ u32 dvdStreamReadAt(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     *(u32 *)((u8 *)arg0 + 0x98) = current;
     remaining = remaining < *capacityPtr ? remaining : *capacityPtr;
     *(u32 *)((u8 *)arg0 + 0x48) = remaining;
-    fn_8011A1A0((u32 *)arg2, result);
+    byteSwapWords((u32 *)arg2, result);
     return result;
 }
 /* Paces a stream read: converts byteCount at the stream's rate into milliseconds, adds the debt left over since startTick, then busy-waits until that pacing debt is slept off. */ void dvdStreamPaceRead(void *stream, s32 byteCount, s32 startTick) {
@@ -3001,7 +3001,7 @@ done:
 #pragma pop
 extern u32 dvdReadSync(void *, u32, s32, u32);
 extern void dvdStreamPaceRead(void *, s32, s32);
-extern void fn_8011A1A0(u32 *, u32);
+extern void byteSwapWords(u32 *, u32);
 u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
     DvdStream *stream = (DvdStream *)arg0;
     u32 seek = (u32)arg2;
@@ -3125,7 +3125,7 @@ u32 fn_8011A8FC(void *arg0, s32 arg1, s32 arg2, void *arg3, u32 arg4) {
     }
     if (stream->fill + 0x8000 > ((volatile DvdStream *)stream)->available)
         stream->available = stream->fill;
-    fn_8011A1A0((u32 *)buf0, total);
+    byteSwapWords((u32 *)buf0, total);
     return total;
 }
 
