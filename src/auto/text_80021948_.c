@@ -24,12 +24,18 @@ void tipsCameraDefaultCtor(void) {
 }
 
 static inline void SubBlock_split(SubBlock *ths, unsigned int sz) {
-    Block *bp = (Block *)(((unsigned int)ths->block & ~1) | 1);
-    unsigned int origsize = ths->size & ~7;
-    int isfree = !(ths->size & 2);
-    int isprevalloc = ths->size & 4;
-    SubBlock *np = (SubBlock *)((unsigned char *)ths + sz);
+    int isfree;
+    int isprevalloc;
+    SubBlock *np;
+    Block *bp;
+    unsigned int origsize;
     int this_alloc;
+
+    origsize = ths->size & ~7;
+    isfree = !(ths->size & 2);
+    isprevalloc = ths->size & 4;
+    np = (SubBlock *)((unsigned char *)ths + sz);
+    bp = (Block *)(((unsigned int)ths->block & ~1) | 1);
 
     ths->block = bp;
     ths->size = sz;
