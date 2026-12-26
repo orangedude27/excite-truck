@@ -168,7 +168,7 @@ extern void *loadStabResource(const char *);
 extern int releaseStabResource(void *);
 extern int getStabRowCount(void);
 extern char *stabGetCellString(void *, int, int);
-extern char lbl_8055B9E0[5];
+extern char sArtPictureName[5];
 extern unsigned char strArtLoadFailPanicMsg[];
 #pragma scheduling invalid_target
 /* Load the STAB table named by resourceName into artSet's linked list of ArtPicture rectangles at +0x88 (texture rect columns 0-3, width from column 4, height from column 5); panic with strArtLoadFailPanicMsg if the resource is not registered. */ void ArtSet_loadPictures(void *artSet, const char *resourceName) {
@@ -178,7 +178,7 @@ extern unsigned char strArtLoadFailPanicMsg[];
         void *lastPicture = 0;
         int row;
         for (row = 0; row < rowCount; row++) {
-            void *picture = operatorNew(0x1c, lbl_8055B9E0);
+            void *picture = operatorNew(0x1c, sArtPictureName);
             *(float *)picture = (float)atof(stabGetCellString(table, row, 0));
             *(float *)((char *)picture + 4) = (float)atof(stabGetCellString(table, row, 1));
             *(float *)((char *)picture + 8) = (float)atof(stabGetCellString(table, row, 2));
