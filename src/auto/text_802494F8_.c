@@ -1217,7 +1217,7 @@ extern int strlen(const char *);
 extern int strncmp(const char *, const char *, unsigned int);
 extern s32 lbl_8055BFC0;
 extern s32 sCareerPrefix;
-extern s32 lbl_8055BFD0;
+extern s32 sTexPathFormat;
 extern char lbl_804989AC[];
 #pragma scheduling invalid_target
 #pragma dont_inline on
@@ -1249,7 +1249,7 @@ s32 getContestSlotTexturePath(s32 arg0) {
     }
     buffer = lbl_804989AC;
     ((void (*)(void *, int, const char *, ...))boundedSprintf)(
-        buffer, 0x21, (const char *)&lbl_8055BFD0, result);
+        buffer, 0x21, (const char *)&sTexPathFormat, result);
     return (s32)buffer;
 }
 #pragma pop
