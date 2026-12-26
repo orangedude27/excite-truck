@@ -73,7 +73,7 @@ typedef struct ArtSet {
     ArtPicture *pictures;        /* 0x88 */
 } ArtSet;
 extern void Abend_Panic(const char *, ...);
-extern char lbl_80340670[];
+extern char strArtTracker[];
 extern unsigned char lbl_80340680[];
 extern void *sArtList;
 /* Scalar-deleting style destructor/cleanup for a small 3-word object: clears
@@ -114,7 +114,7 @@ extern void *sArtList;
     if (artSet != 0) {
         entry = (int *)sArtList;
         if (entry == 0) {
-            entry = operatorNew(8, lbl_80340670);
+            entry = operatorNew(8, strArtTracker);
             sArtList = entry;
             *entry = artSet;
             entry = (int *)sArtList;
@@ -122,7 +122,7 @@ extern void *sArtList;
         } else {
             while (entry[1] != 0)
                 entry = (int *)entry[1];
-            entry[1] = (int)operatorNew(8, lbl_80340670);
+            entry[1] = (int)operatorNew(8, strArtTracker);
             entry = (int *)entry[1];
             entry[0] = artSet;
             entry[1] = 0;
@@ -248,7 +248,7 @@ extern char *gameStrrchr(char *, int);
 /* gArtGet: return the loaded art set for a resource name, bumping its
  * reference count, or create it (texture handle + the ".tab" picture table). */
 void *ArtSetGet(const char *resourceName) {
-    char *tbl = (char *)lbl_80340670;
+    char *tbl = (char *)strArtTracker;
     char fullName[0x80];
     char tableName[0x80];
     ArtSet *artSet;
