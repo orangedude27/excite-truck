@@ -1086,7 +1086,7 @@ extern float lbl_8056375C, lbl_80563760, lbl_80563764;
 #pragma processor reset
 extern void suppressUiKeySound(void);
 extern int playUiSound(int);
-extern float getActiveTimeSeconds(int *);
+extern float getActiveTimeSeconds();
 extern float lbl_80563764, lbl_80563768, lbl_8056376C, lbl_80563770;
 extern float lbl_80563774, lbl_80563778, lbl_8056377C;
 #pragma scheduling on
@@ -1106,15 +1106,12 @@ s32 fn_80241354(void *arg0, s32 arg1)
   int boundary;
   int *animation;
   float temp;
-  float diff;
   float start;
   float end;
   float t;
   float curve;
-  register void *vtable = *((void **) (base + 0x0C));
-  register void *method = *((void **) (((char *) vtable) + 0x10));
   int result;
-  result = ((int (*)(void *)) method)(arg0);
+  result = ((int (*)(void *)) (*((void **) ((*(char **) (base + 0x0C)) + 0x10))))(arg0);
   if (result != 0)
   {
     active = 1;
@@ -1171,22 +1168,19 @@ s32 fn_80241354(void *arg0, s32 arg1)
         }
         copy_done_forward:
         ;
-
-        ;
-        ;
       }
+        index = *((int *) (base + 0x2C));
         animation = *((int **) (base + 0x30));
-        *animation = *((int *) (base + 0x2C));
-        frame = (int) (getActiveTimeSeconds(animation) * lbl_80563768);
-        temp = ((float) (frame - (*((int *) (base + 0x48))))) / lbl_8056376C;
-        t = (lbl_80563764 < temp) ? (lbl_80563764) : (temp);
-        t = (t > gZeroF32) ? (t) : (gZeroF32);
-        curve = (t < lbl_80563770) ? (lbl_80563770) : ((t > lbl_80563764) ? (lbl_80563764) : ((t > gZeroF32) ? ((t * ((lbl_80563774 * t) * t)) + ((lbl_80563778 * t) * t)) : ((t * ((lbl_80563774 * t) * t)) - ((lbl_80563778 * t) * t))));
+        *animation = index;
+        frame = (int) (getActiveTimeSeconds(animation) * 1000.0f);
+        temp = ((float) (frame - (*((int *) (base + 0x48))))) / 250.0f;
+        t = (1.0f < temp) ? (1.0f) : (temp);
+        t = (t > 0.0f) ? (t) : (0.0f);
+        curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
         end = *((float *) (base + 0x50));
         start = *((float *) (base + 0x4C));
-        ;
         *((int *) (base + 0x48)) = frame;
-        *((float *) (base + 0x58)) = lbl_8056377C;
+        *((float *) (base + 0x58)) = 5.0f;
         *((float *) (base + 0x4C)) = start + (curve * (end - start));
         *((float *) (base + 0x50)) = (float) (*((int *) (base + 0x2C)));
         break;
@@ -1241,22 +1235,19 @@ s32 fn_80241354(void *arg0, s32 arg1)
         }
         copy_done_backward:
         ;
-
-        ;
-        ;
       }
+        index = *((int *) (base + 0x2C));
         animation = *((int **) (base + 0x30));
-        *animation = *((int *) (base + 0x2C));
-        frame = (int) (getActiveTimeSeconds(animation) * lbl_80563768);
-        temp = ((float) (frame - (*((int *) (base + 0x48))))) / lbl_8056376C;
-        t = (lbl_80563764 < temp) ? (lbl_80563764) : (temp);
-        t = (t > gZeroF32) ? (t) : (gZeroF32);
-        curve = (t < lbl_80563770) ? (lbl_80563770) : ((t > lbl_80563764) ? (lbl_80563764) : ((t > gZeroF32) ? ((t * ((lbl_80563774 * t) * t)) + ((lbl_80563778 * t) * t)) : ((t * ((lbl_80563774 * t) * t)) - ((lbl_80563778 * t) * t))));
+        *animation = index;
+        frame = (int) (getActiveTimeSeconds(animation) * 1000.0f);
+        temp = ((float) (frame - (*((int *) (base + 0x48))))) / 250.0f;
+        t = (1.0f < temp) ? (1.0f) : (temp);
+        t = (t > 0.0f) ? (t) : (0.0f);
+        curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
         end = *((float *) (base + 0x50));
         start = *((float *) (base + 0x4C));
-        diff = end - start;
         *((int *) (base + 0x48)) = frame;
-        *((float *) (base + 0x54)) = lbl_8056377C;
+        *((float *) (base + 0x54)) = 5.0f;
         *((float *) (base + 0x4C)) = start + (curve * (end - start));
         *((float *) (base + 0x50)) = (float) (*((int *) (base + 0x2C)));
         break;
@@ -1272,7 +1263,6 @@ s32 fn_80241354(void *arg0, s32 arg1)
   }
   done:
   return active;
-
 }
 extern float lbl_80563780, lbl_80563784, lbl_80563788, lbl_8056378C, lbl_80563790, lbl_80563794;
 extern float getActiveTimeSeconds();
