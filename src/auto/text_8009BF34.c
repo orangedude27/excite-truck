@@ -13457,7 +13457,7 @@ scan_early:
     return rc;
 }
 
- extern u8 lbl_80316DC8[];
+ extern u8 secMgrMxSvcNotFoundStr[];
 
 tBTM_STATUS btm_sec_mx_access_request(BD_ADDR bd_addr, UINT16 psm, BOOLEAN is_originator,
                                UINT32 mx_proto_id, UINT32 mx_chan_id,
@@ -13496,7 +13496,7 @@ found:
         if (p_callback != 0)
             (*p_callback)(bd_addr, p_ref_data, 4);
         if (btmControlBlock[0x27C0] >= 1)
-            ((void (*)(u32, void *, u32, u32, u32))bteLogMsg3)(0xD0000, lbl_80316DC8, psm, mx_proto_id, mx_chan_id);
+            ((void (*)(u32, void *, u32, u32, u32))bteLogMsg3)(0xD0000, secMgrMxSvcNotFoundStr, psm, mx_proto_id, mx_chan_id);
         return;
     }
 

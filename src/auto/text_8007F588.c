@@ -2768,7 +2768,7 @@ extern u8 btm_sec_execute_procedure(void *);
 extern u8 secMgrAuthUnauthStr[];
 extern u8 secMgrAuthStatusStr[];
 
- extern u8 lbl_80316DC8[];
+ extern u8 secMgrMxSvcNotFoundStr[];
 
 /* Set the BTM security mode and clear the pairing device address to "none" (all 0xFF). */
 /* Set the BTM security mode and clear the pairing device address to none (all 0xFF). */ void btmInitSecurityMode(s8 securityMode) {

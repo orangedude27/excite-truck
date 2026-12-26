@@ -2765,7 +2765,7 @@ extern u8 btm_sec_execute_procedure(void *);
 extern u8 secMgrAuthUnauthStr[];
 extern u8 secMgrAuthStatusStr[];
 
- extern u8 lbl_80316DC8[];
+ extern u8 secMgrMxSvcNotFoundStr[];
 
 extern void btmInitSecurityMode(s8 securityMode);
 

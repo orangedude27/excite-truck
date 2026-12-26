@@ -2989,7 +2989,7 @@ extern u8 btm_sec_execute_procedure(void *);
 extern u8 secMgrAuthUnauthStr[];
 extern u8 secMgrAuthStatusStr[];
 
- extern u8 lbl_80316DC8[];
+ extern u8 secMgrMxSvcNotFoundStr[];
 
 tBTM_STATUS btm_sec_mx_access_request(BD_ADDR bd_addr, UINT16 psm, BOOLEAN is_originator,
                                UINT32 mx_proto_id, UINT32 mx_chan_id,
