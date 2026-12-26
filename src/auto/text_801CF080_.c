@@ -454,7 +454,7 @@ extern void PSVECCrossProduct(const float *, const float *, float *);
 
 extern void drawSolidBeam(void *, void *, int, float);
 extern float zeroShared;
-extern float lbl_80562A40;
+extern float oneShared;
 extern float sBeamWidth;
 #pragma push
 #pragma processor 750
@@ -491,16 +491,16 @@ void drawMeshWireframeBeams(void *arg0, float *arg1)
   else
   {
     float zero = zeroShared;
-    float one = lbl_80562A40;
+    float one = oneShared;
     ((float *) m)[1] = zero;
-    ((float *) m)[0] = lbl_80562A40;
+    ((float *) m)[0] = oneShared;
     ((float *) m)[2] = zero;
     ((float *) m)[3] = zero;
     ((float *) m)[4] = one;
     ((float *) m)[5] = zero;
     ((float *) m)[6] = zero;
     ((float *) m)[7] = zero;
-    ((float *) m)[8] = lbl_80562A40;
+    ((float *) m)[8] = oneShared;
     ((float *) m)[9] = zero;
     ((float *) m)[10] = zero;
     ((float *) m)[11] = zero;
