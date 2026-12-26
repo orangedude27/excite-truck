@@ -4025,12 +4025,10 @@ extern "C" void CalcAXPBMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP8_AXPBMIX(void *arg
   out[0x0b] = 0;
   out[0x15] = 0;
   out[0x0d] = 0;
-  out[0x0f] = 0;
-  out[0x17] = 0;
+      out[0x0f] = 0;
+    out[0x17] = 0;
 }
 
-extern float volumeMin, lbl_80560F80;
-extern float panMax, volumeMin, lbl_80560F80;
 #pragma push
 #pragma processor 750
 extern "C" void CalcAXPBRMTMIX__Q46nw4hbm3snd6detail7AxVoiceFiiP11_AXPBRMTMIX(void* self, int a, int b, void* out) {
