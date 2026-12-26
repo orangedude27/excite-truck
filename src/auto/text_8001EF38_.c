@@ -647,7 +647,7 @@ extern void *resolveRecordName(const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-int getAchievementStatTotal(int arg0, const char *arg1) {
+/* Sum a stat's counter values (offset statIndex*4) across the profile, global and pending achievement regions for the resolved record name. */ int getAchievementStatTotal(int statIndex, const char *recordName) {
     int offset;
     char *name;
     int total;
@@ -657,10 +657,10 @@ int getAchievementStatTotal(int arg0, const char *arg1) {
     int i;
     int i_b;
 
-    name = (char *)resolveRecordName(arg1);
+    name = (char *)resolveRecordName(recordName);
     total = 0;
     region = gAchievementProfileCounters + getCurrentIdentSlot() * 0x820;
-    offset = arg0 * 4;
+    offset = statIndex * 4;
     nameTable = region + 0x50;
     valueTable = region + offset;
     for (i_b = 0; (unsigned int)i_b < 0x32; i_b++) {
