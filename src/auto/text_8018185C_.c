@@ -462,7 +462,7 @@ extern "C" void fn_80181AFC(void)
         alternateTruckParams[3] = turboBurn;
     }
 
-    lbl_8055A3B5 = false;
+    lbl_8055A3B5 = 0;
 }
 #pragma opt_propagation reset
 #pragma pop
@@ -567,7 +567,7 @@ extern void *getVehicleByNumber(int);
 extern void beginListenerContexts(int);
 extern int fn_80209448(void *, int);
 extern int SquealSound_create(void *);
-extern int fn_8020DE74(void *);
+extern int CarSound_create(void *);
 extern void fn_8018C5A0(void *, void *);
 extern void fn_8018A654(void *, void *);
 extern void noopCarBuildHook(void);
@@ -753,7 +753,7 @@ void fn_80182074(void *arg0, void *arg1) {
     isPcar = *(int *)(b) == 0x50434152;
     *(int *)(a + 0x257C) = fn_80209448(a, *(int *)(b));
     if ((unsigned)isPcar) *(int *)(a + 0x2580) = SquealSound_create(a); else *(int *)(a + 0x2580) = 0;
-    *(int *)(a + 0x2584) = fn_8020DE74(a);
+    *(int *)(a + 0x2584) = CarSound_create(a);
     beginListenerContexts(*(int *)(a + 0x1EC));
     releaseValueFile(cfg);
     flag = 0;

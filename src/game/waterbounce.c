@@ -4,7 +4,7 @@
 // auto/text_8020F3AC_.c pending a promotion pass.
 #include "types.h"
 
-// One truck's sound effects. fn_8020DE74() creates the sounds named below --
+// One truck's sound effects. CarSound_create() creates the sounds named below --
 // createSound3D() makes the 3D ones, createSoundDash() the dashboard ones -- and
 // its destructor releases them again. The race-only sounds stay null in
 // the other modes.
@@ -78,7 +78,7 @@ extern "C" void *memset(void *, int, unsigned int);
 extern const char lbl_8033C7A0[];
 extern const char lbl_8055B648;
 extern float lbl_8056336C;
-extern "C" void *fn_8020DE74(void *arg0);
+extern "C" void *CarSound_create(void *arg0);
 #pragma push
 #pragma processor 750
 #pragma cplusplus reset
@@ -88,7 +88,7 @@ extern "C" void *fn_8020DE74(void *arg0);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void *fn_8020DE74(void *arg0) {
+void *CarSound_create(void *arg0) {
     char name[0x20];
     CarSound *obj;
     void *right;
@@ -206,10 +206,10 @@ void *fn_8020DE74(void *arg0) {
 }
 #pragma pop
 // The "carsnd" object's deleting destructor: releases every sound
-// fn_8020DE74() created for the truck and, when deleteMemory is positive,
+// CarSound_create() created for the truck and, when deleteMemory is positive,
 // frees the object itself. The vtable goes back first, so a sound torn down
 // from here sees the object as dead.
-/* Deleting destructor: install the vtable, release all sounds created by fn_8020DE74, then free the object when deleteMemory > 0. */ extern "C" void *CarSound_destroy(CarSound *snd, s32 deleteFlag) {
+/* Deleting destructor: install the vtable, release all sounds created by CarSound_create, then free the object when deleteMemory > 0. */ extern "C" void *CarSound_destroy(CarSound *snd, s32 deleteFlag) {
     void *sound;
     u8 *boostSlot;
     u32 i;
