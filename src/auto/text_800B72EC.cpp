@@ -4615,7 +4615,7 @@ extern "C" u8 querySdStatusByte(s32 arg0, u8 *arg1, s32 arg2) {
     u8 count;
     u8 *out;
     u8 *record;
-    s32 j;
+    u8 j;
 
     if (arg1 == 0 || arg2 == 0)
         return 0;
@@ -7656,90 +7656,81 @@ extern "C" u8 lbl_8031C2E0[];
 #pragma use_lmw_stmw on
 extern "C" void fn_800C08A8(void *arg0, s32 arg1, s32 arg2, s16 *arg3, s32 arg4, s32 arg5, s16 *arg6)
 {
-  s32 var_r7;
   s16 *var_r12;
+  s32 var_r7;
   s16 *var_r5;
   s16 var_r0;
   s16 var_r31;
   s16 var_r30;
   s16 var_r29;
-  u32 temp_r26;
-  u32 temp_r26_b2;
-  s32 temp_r27;
-  u32 temp_r28;
-  s32 temp_r26_2;
+  Fn800C08A8Context *ctx = (Fn800C08A8Context *)arg0;
+  u8 byte0;
+  u8 byte1;
+  u32 cursor;
+  u32 byteIndex;
+  s32 maskShift;
+  u32 rawValue;
+  s32 entry;
+  u32 bitPos;
   s32 shift;
-  u32 temp_r0;
-  s32 temp_r27_2;
   var_r7 = arg4;
   var_r12 = arg3 + var_r7;
   for (; var_r7 < arg1; var_r12 += 4, var_r7 += 4)
   {
-    temp_r26 = *((u32 *) (((char *) arg0) + 0xC));
-    temp_r28 = temp_r26 + 6;
-    temp_r27 = 0x10 - (temp_r26 & 7);
-    *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
-    temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-    temp_r26 = ((const u8 *) arg2)[temp_r26_2++];
-    temp_r26_2 &= 0x1FFF;
-    temp_r27_2 = ((const u8 *) arg2)[temp_r26_2];
-    temp_r26 = (temp_r26 << 8) | temp_r27_2;
-    temp_r26 = temp_r26 & bitMasks[temp_r27];
-    temp_r0 = (temp_r26 >> (temp_r27 - 6)) & 0xFFFF;
-    temp_r27_2 = lbl_8031C2E0[temp_r0];
-    var_r0 = (s16) ((temp_r27_2 >> 3U) & 1);
-    temp_r26_b2 = temp_r28 - (temp_r27_2 >> 4);
-    var_r31 = (s16) ((temp_r27_2 >> 2U) & 1);
-    var_r30 = (s16) ((temp_r27_2 >> 1U) & 1);
-    var_r29 = (s16) (temp_r27_2 & 1);
-    *((u32 *) (((char *) arg0) + 0xC)) = temp_r26_b2;
+    cursor = ctx->bitIndex;
+    byteIndex = (cursor >> 3U) & 0x1FFF;
+    maskShift = 0x10 - (cursor & 7);
+    ctx->bitIndex = cursor + 6;
+    byte0 = ((const u8 *) arg2)[byteIndex++];
+    byteIndex &= 0x1FFF;
+    byte1 = ((const u8 *) arg2)[byteIndex];
+    rawValue = ((u32)byte0 << 8) | byte1;
+    entry = lbl_8031C2E0[(u16)((rawValue & bitMasks[maskShift]) >> (maskShift - 6))];
+    ctx->bitIndex -= (entry >> 4);
+    var_r0 = (s16) ((entry >> 3U) & 1);
+    var_r31 = (s16) ((entry >> 2U) & 1);
+    var_r30 = (s16) ((entry >> 1U) & 1);
+    var_r29 = (s16) (entry & 1);
     if (var_r0 != 0)
     {
-      temp_r28 = temp_r26_b2 + 1;
-      *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
-      shift = 8 - (temp_r26_b2 & 7);
+      bitPos = ctx->bitIndex;
+      ctx->bitIndex = bitPos + 1;
+      shift = 8 - (bitPos & 7);
       shift -= 1;
-      temp_r26_2 = (temp_r26_b2 >> 3U) & 0x1FFF;
-      if ((((s32) ((const u8 *) arg2)[temp_r26_2]) >> shift) & 1)
+      if ((((s32) ((const u8 *) arg2)[(bitPos >> 3U) & 0x1FFF]) >> shift) & 1)
       {
         var_r0 = -var_r0;
       }
     }
     if (var_r31 != 0)
     {
-      temp_r26 = *((u32 *) (((char *) arg0) + 0xC));
-      temp_r28 = temp_r26 + 1;
-      *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
-      shift = 8 - (temp_r26 & 7);
+      bitPos = ctx->bitIndex;
+      ctx->bitIndex = bitPos + 1;
+      shift = 8 - (bitPos & 7);
       shift -= 1;
-      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-      if ((((s32) ((const u8 *) arg2)[temp_r26_2]) >> shift) & 1)
+      if ((((s32) ((const u8 *) arg2)[(bitPos >> 3U) & 0x1FFF]) >> shift) & 1)
       {
         var_r31 = -var_r31;
       }
     }
     if (var_r30 != 0)
     {
-      temp_r26 = *((u32 *) (((char *) arg0) + 0xC));
-      temp_r28 = temp_r26 + 1;
-      *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
-      shift = 8 - (temp_r26 & 7);
+      bitPos = ctx->bitIndex;
+      ctx->bitIndex = bitPos + 1;
+      shift = 8 - (bitPos & 7);
       shift -= 1;
-      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-      if ((((s32) ((const u8 *) arg2)[temp_r26_2]) >> shift) & 1)
+      if ((((s32) ((const u8 *) arg2)[(bitPos >> 3U) & 0x1FFF]) >> shift) & 1)
       {
         var_r30 = -var_r30;
       }
     }
     if (var_r29 != 0)
     {
-      temp_r26 = *((u32 *) (((char *) arg0) + 0xC));
-      temp_r28 = temp_r26 + 1;
-      *((u32 *) (((char *) arg0) + 0xC)) = temp_r28;
-      shift = 8 - (temp_r26 & 7);
+      bitPos = ctx->bitIndex;
+      ctx->bitIndex = bitPos + 1;
+      shift = 8 - (bitPos & 7);
       shift -= 1;
-      temp_r26_2 = (temp_r26 >> 3U) & 0x1FFF;
-      if ((((s32) ((const u8 *) arg2)[temp_r26_2]) >> shift) & 1)
+      if ((((s32) ((const u8 *) arg2)[(bitPos >> 3U) & 0x1FFF]) >> shift) & 1)
       {
         var_r29 = -var_r29;
       }
