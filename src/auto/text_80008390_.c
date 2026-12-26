@@ -129,7 +129,7 @@ extern char sTimeFormat[8];
 extern char sRecordingString[4];
 extern char sMovieNameFormat[8];
 extern int sMoviePlayCount;
-extern float lbl_805601B8;
+extern float sOneFloatConst;
 extern float lbl_805601BC;
 extern float lbl_805601DC;
 extern float lbl_805601E0;
@@ -213,7 +213,7 @@ extern s32 HomeMenu_isActive(void);
 extern s32 lbl_805589EC;
 extern u8 lbl_8055D37A;
 extern f32 lbl_8055D394;
-extern f32 lbl_805601B8;
+extern f32 sOneFloatConst;
 extern f32 lbl_805601BC;
 extern f32 lbl_805601D0;
 #pragma dont_inline on
@@ -255,10 +255,10 @@ s32 updateUiModeFromPad(void) {
         bit = *(volatile u32 *)(sp + 0x40) - 1;
         if (bit <= 7 && ((1 << bit) & 0x8B))
             allowed = 1;
-        if (allowed == 0 && lbl_8055D394 > lbl_805601B8 && lbl_805589EC != 4)
+        if (allowed == 0 && lbl_8055D394 > sOneFloatConst && lbl_805589EC != 4)
             lbl_805589EC = 4;
         if (lbl_805589EC != old) {
-            if (lbl_8055D394 > lbl_805601B8)
+            if (lbl_8055D394 > sOneFloatConst)
                 goto set_timer;
             if (old != 4)
                 goto restore_old;
@@ -343,15 +343,15 @@ void updateReplayOverlay(s32 inputAction) {
         /* Fade in over the first 600 ms, then fade back out during the last 3 s. */
         fadeElapsedMs = gReplayClock[1] - s_fadeTimer.fadeInStartMs;
         if (fadeElapsedMs < 0x258) {
-            fade = lbl_805601B8;
+            fade = sOneFloatConst;
             fadeRatio = (f32)fadeElapsedMs / lbl_805601B4;
             fade = (fade < fadeRatio) ? fade : fadeRatio;
             fade = (fade > lbl_805601BC) ? fade : lbl_805601BC;
         } else {
-            fade = lbl_805601B8;
+            fade = sOneFloatConst;
         }
         if (gReplayClock[1] - s_fadeTimer.fadeOutStartMs < 0xBB8) {
-            fade = lbl_805601B8 - fade;
+            fade = sOneFloatConst - fade;
         }
         slideY = lbl_805601BC;
         slideX = lbl_805601C0 * fade;
@@ -547,7 +547,7 @@ void updateDebugReplay(void)
   extern char gReplayStrings[];
   extern int sScreenWidth;
   extern int sScreenHeight;
-  extern float lbl_805601B8;
+  extern float sOneFloatConst;
   extern float lbl_805601D4;
   extern float lbl_805601D8;
   p27 = gReplayStrings;
@@ -582,7 +582,7 @@ void updateDebugReplay(void)
     DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
     initDefaultViewMatrix((void *) tmp);
     DrawList_loadMatrix((void *) tmp);
-    setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
+    setCameraProjection(sOneFloatConst, lbl_805601D4, lbl_805601D8);
     spC = 0.0f;
     sp8 = 0.0f;
     getPlaybackRangeSeconds(&spC, &sp8);
@@ -596,21 +596,21 @@ void updateDebugReplay(void)
     {
       var_f25 = (0.5f * ((float) sScreenWidth)) - 20.0f;
       var_f24 = (0.5f * ((float) sScreenHeight)) - 20.0f;
-      drawUITextf(-1, 10, sTimeFormat, lbl_805601B8, var_f25, var_f24, var_f1);
+      drawUITextf(-1, 10, sTimeFormat, sOneFloatConst, var_f25, var_f24, var_f1);
       var_f24 += -25.0f;
       if (isCscriptRecordingActive() != 0)
       {
-        drawUITextf((int) 0xFFFF0000, 10, sRecordingString, lbl_805601B8, var_f25, var_f24);
+        drawUITextf((int) 0xFFFF0000, 10, sRecordingString, sOneFloatConst, var_f25, var_f24);
       }
       var_f24 += -25.0f;
       if (isCscriptRecordingActive() == 0)
       {
-        drawUITextf((int) 0xFF8040FF, 10, p27 + 0x1C0, lbl_805601B8, var_f25, var_f24, spC);
+        drawUITextf((int) 0xFF8040FF, 10, p27 + 0x1C0, sOneFloatConst, var_f25, var_f24, spC);
       }
       var_f24 += -25.0f;
       if (isCscriptRecordingActive() == 0)
       {
-        drawUITextf((int) 0xFF4080FF, 10, p27 + 0x1CC, lbl_805601B8, var_f25, var_f24, sp8);
+        drawUITextf((int) 0xFF4080FF, 10, p27 + 0x1CC, sOneFloatConst, var_f25, var_f24, sp8);
       }
     }
     DrawList_shutdown();
@@ -1035,7 +1035,7 @@ skip16:
         DrawList_setViewport(0, 0, sScreenWidth, sScreenHeight);
         initDefaultViewMatrix(view);
         DrawList_loadMatrix(view);
-        setCameraProjection(lbl_805601B8, lbl_805601D4, lbl_805601D8);
+        setCameraProjection(sOneFloatConst, lbl_805601D4, lbl_805601D8);
         if (var22 != 0) {
             callDrawScreenFade((float)var21 / 59.0f);
             pauseSoundManager();
