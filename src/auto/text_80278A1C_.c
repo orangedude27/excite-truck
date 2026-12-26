@@ -40,7 +40,7 @@ extern const f32 lbl_805640D0;
 extern const char* lbl_802FA838[4];
 __declspec(section ".sdata") extern const char s_bone_name_fmt[];
 __declspec(section ".sdata") extern const char s_link_tag[];
-__declspec(section ".sdata") extern const char lbl_8055C688[];
+__declspec(section ".sdata") extern const char s_link_bone_i[];
 __declspec(section ".sdata") extern const char lbl_8055C68C[];
 __declspec(section ".sdata") extern const char lbl_8055C690[];
 __declspec(section ".sdata") extern const char lbl_8055C698[];
@@ -283,7 +283,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *file, File_8027
         if (stricmp(child->getName(), s_link_tag) == 0)
         {
           Entry20EC *entry = &((Entry20EC *) car->items20EC)[car->count20F0++];
-          entry->id1 = child->getInt(lbl_8055C688);
+          entry->id1 = child->getInt(s_link_bone_i);
           entry->id2 = child->getInt(lbl_8055C68C);
           entry->f8 = child->getFloat(lbl_8055C690);
           entry->fC = child->getFloat(lbl_8055C698);
