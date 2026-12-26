@@ -7,9 +7,12 @@ static inline void transform_802A8A4C(f32 *m, f32 *src, f32 *dst) {
         dst[1]=z*m[7]+(x*m[1]+y*m[4]);
         dst[2]=z*m[8]+(x*m[2]+y*m[5]);
     } else {
-        dst[0]=src[2]*m[6]+(src[0]*m[0]+src[1]*m[3]);
-        dst[1]=src[2]*m[7]+(src[0]*m[1]+src[1]*m[4]);
-        dst[2]=src[2]*m[8]+(src[0]*m[2]+src[1]*m[5]);
+        f32 x=src[0], y=src[1], z=src[2];
+        x = z*m[6]+(x*m[0]+y*m[3]);
+        dst[0] = x;
+        y = z*m[7]+(x*m[1]+y*m[4]);
+        dst[1] = y;
+        dst[2] = z*m[8]+(x*m[2]+y*m[5]);
     }
 }
 extern f32 PSVECDotProduct(const void *, const void *);
@@ -57,6 +60,9 @@ void emptyPoolEntryCtor(void);
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 #pragma scheduling 603
+#pragma pool_strings off
+#pragma readonly_strings off
+#pragma pool_data on
 extern "C" void fn_802A81F0(void) {
     struct Mgr {
         virtual void m0(); virtual void *child(int);
@@ -67,11 +73,9 @@ extern "C" void fn_802A81F0(void) {
         virtual float getd(const char *, float); virtual void m9(); virtual void m10(); virtual void m11();
         virtual void m12(); virtual long long get2(const char *);
     };
-    struct Cfg { char unk0[0x68]; char unk68[4]; };
-    int off;
     int *tbl;
-    Cfg *cfg = (Cfg *)lbl_80349D08;
-    char *entry; /* cfg pooled */
+    int off;
+    char *entry;
     int i;
     Mgr *mgr;
     int index;
@@ -84,17 +88,17 @@ extern "C" void fn_802A81F0(void) {
     char name[0x40];
     char tmp[8];
     gModelGroupRegistry[1] = 0;
-    mgr = (Mgr *)getQuietValueFile(cfg->unk0);
+    mgr = (Mgr *)getQuietValueFile((void *)"birds.val");
     if (!mgr) return;
-    index = 1;
-    obj = (Obj *)mgr->child(0);
+    index = 0;
+    obj = (Obj *)mgr->child(index++);
     base = 0.0f;
     found = 0;
     while (obj) {
-        if (stricmp(obj->name(), lbl_8055CC38) == 0) {
+        if (stricmp(obj->name(), "flock") == 0) {
             tbl = (int *)gModelGroupRegistry[0];
             off = gModelGroupRegistry[1]++ << 2;
-            entry = (char *)operatorNew(0x578, lbl_8055CC38);
+            entry = (char *)operatorNew(0x578, (void *)"flock");
             if (entry) {
                 *(char **)(entry + 0x28) = entry + 0x34;
                 *(int *)(entry + 0x30) = 4;
@@ -103,7 +107,7 @@ extern "C" void fn_802A81F0(void) {
                 *(int *)(entry + 0x70) = 0;
                 *(int *)(entry + 0x2c) = 0;
                 for (i = 0; i < *(int *)(entry + 0x30); i++) {
-                    boundedSprintf(name, 0x40, lbl_8055CC40, i);
+                    boundedSprintf(name, 0x40, "model%d", i);
                     if (obj->has(name)) {
                         j = mrModelCreateFromPath((int)obj->get(name), 0, 0);
                         {
@@ -115,25 +119,25 @@ extern "C" void fn_802A81F0(void) {
                     }
                 }
                 *(int *)(entry + 0x70) = 0;
-                k = obj->count(lbl_8055CC48);
+                k = obj->count("birds");
                 for (i = 0; i < k; i++)
                     *(int *)(entry + 0x70) += 1;
-                ra.ll = obj->get2(lbl_8055CC50);
+                ra.ll = obj->get2("pt");
                 rb.d = ra.d;
                 *(float *)(entry + 0x60) = rb.f[0];
                 *(float *)(entry + 0x64) = base;
                 *(float *)(entry + 0x68) = rb.f[1];
-                ofs = obj->getf(lbl_8055CC54);
+                ofs = obj->getf("hit");
                 invalidateIndex(tmp);
                 probeGroundSurface(tmp, entry + 0x60);
                 *(float *)(entry + 0x64) += ofs;
-                *(float *)(entry + 0x44) = obj->getd(cfg->unk0 + 0xc, 100.0f);
-                *(float *)(entry + 0x48) = obj->getd(cfg->unk0 + 0x18, 30.0f);
-                *(float *)(entry + 0x4c) = obj->getd(cfg->unk0 + 0x24, 20.0f);
-                *(float *)(entry + 0x50) = obj->getd(cfg->unk0 + 0x30, 30.0f);
-                *(float *)(entry + 0x54) = obj->getd(cfg->unk0 + 0x40, 70.0f);
-                *(float *)(entry + 0x58) = obj->getd(cfg->unk0 + 0x50, 45.0f);
-                *(float *)(entry + 0x5c) = obj->getd(cfg->unk0 + 0x5c, 180.0f);
+                *(float *)(entry + 0x44) = obj->getd("flock_rad", 100.0f);
+                *(float *)(entry + 0x48) = obj->getd("bird_rad", 30.0f);
+                *(float *)(entry + 0x4c) = obj->getd("flock_speed", 20.0f);
+                *(float *)(entry + 0x50) = obj->getd("bird_speed_min", 30.0f);
+                *(float *)(entry + 0x54) = obj->getd("bird_speed_max", 70.0f);
+                *(float *)(entry + 0x58) = obj->getd("flock_turn", 45.0f);
+                *(float *)(entry + 0x5c) = obj->getd("bird_turn", 180.0f);
             }
             *(int *)((char *)tbl + off) = (int)entry;
             found++;
@@ -141,10 +145,9 @@ extern "C" void fn_802A81F0(void) {
         obj = (Obj *)mgr->child(index);
         index++;
     }
-    Abend_Log(cfg->unk68, found);
+    Abend_Log("Birds: loaded %d flocks", found);
     releaseValueFile(mgr);
 }
-#pragma cplusplus reset
 #pragma pop
 
 extern void fn_80128668(void *);
@@ -458,8 +461,8 @@ void updateModelGroupInstanceTransforms(void) {
     f32 fy;
     s32 i;
     s32 *table;
-    u32 offset;
-    u32 vec;
+    register u32 offset;
+    register u32 vec;
     void *entry;
     s32 j;
 
