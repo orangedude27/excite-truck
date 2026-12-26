@@ -320,7 +320,7 @@ void Pane::AnimateSelf(u32 option) {
         }
     }
 
-    if ((detail::TestBit(mFlag, 0) || !(option & 1)) && mpMaterial) {
+    if ((detail::TestBit(mFlag, BIT_VISIBLE) || !(option & ANIMOPTION_SKIP_INVISIBLE)) && mpMaterial) {
         mpMaterial->Animate();
     }
 }
