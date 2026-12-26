@@ -80,43 +80,43 @@ static inline void Block_unlink(Block *ths, SubBlock *sb) {
     }
 }
 
-void *Block_subBlock(void *arg0, unsigned int size, unsigned int *outMax) {
-    Block *ths = (Block *)arg0;
-    SubBlock *st;
-    SubBlock *sb;
-    unsigned int sb_size;
-    unsigned int max_found;
+/* Carves a sub-block of at least `size` out of a block's free list: splits the first big-enough sub-block, unlinks it, marks it allocated, and records the largest free size seen; returns 0 when the list ran out. */ void *Block_subBlock(void *block, unsigned int size, unsigned int *outMax) {
+    Block *blk = (Block *)block;
+    SubBlock *first;
+    SubBlock *found;
+    unsigned int foundSize;
+    unsigned int maxSize;
 
-    st = *(SubBlock **)((unsigned char *)ths + (ths->size & ~7) - 4);
-    if (st == 0) {
-        ths->max_size = 0;
+    first = *(SubBlock **)((unsigned char *)blk + (blk->size & ~7) - 4);
+    if (first == 0) {
+        blk->max_size = 0;
         return 0;
     }
-    sb = st;
-    sb_size = sb->size & ~7;
-    max_found = sb_size;
-    while (sb_size < size) {
-        sb = sb->next;
-        sb_size = sb->size & ~7;
-        if (max_found < sb_size)
-            max_found = sb_size;
-        if (sb == st) {
-            ths->max_size = max_found;
+    found = first;
+    foundSize = found->size & ~7;
+    maxSize = foundSize;
+    while (foundSize < size) {
+        found = found->next;
+        foundSize = found->size & ~7;
+        if (maxSize < foundSize)
+            maxSize = foundSize;
+        if (found == first) {
+            blk->max_size = maxSize;
             if (outMax != 0)
-                *outMax = max_found - 8;
+                *outMax = maxSize - 8;
             return 0;
         }
     }
-    if (sb_size - size >= 0x50)
-        SubBlock_split(sb, size);
-    *(SubBlock **)((unsigned char *)ths + (ths->size & ~7) - 4) = sb->next;
+    if (foundSize - size >= 0x50)
+        SubBlock_split(found, size);
+    *(SubBlock **)((unsigned char *)blk + (blk->size & ~7) - 4) = found->next;
     {
-        unsigned int w0 = sb->size;
-        sb->size = w0 | 2;
-        *(unsigned int *)((unsigned char *)sb + (w0 & ~7)) |= 4;
+        unsigned int w0 = found->size;
+        found->size = w0 | 2;
+        *(unsigned int *)((unsigned char *)found + (w0 & ~7)) |= 4;
     }
-    Block_unlink(ths, sb);
+    Block_unlink(blk, found);
     if (outMax != 0)
-        *outMax = (sb->size & ~7) - 8;
-    return sb;
+        *outMax = (found->size & ~7) - 8;
+    return found;
 }
