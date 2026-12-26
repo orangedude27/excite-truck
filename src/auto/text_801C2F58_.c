@@ -1032,7 +1032,8 @@ extern char lbl_80437E30[];
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801C56AC(void)
+#pragma cplusplus on
+extern "C" void fn_801C56AC(void)
 {
   char *cfg;
   s32 i;
@@ -1040,31 +1041,12 @@ void fn_801C56AC(void)
   void *vobj;
   void *obj2;
   float buf[20];
-  float c74;
-  float c90;
-  float c6C;
-  float cB8;
-  float cAC;
-  float cB4;
-  float c70;
   float var_f23;
-  float c78;
-  float cBC;
   if (((u8) sDebugModeEnabled) == 0)
   {
     return;
   }
   cfg = lbl_80437E30;
-  c6C = sOneFloat;
-  c70 = lbl_80562970;
-  c90 = lbl_80562990;
-  cB4 = lbl_805629B4;
-  cAC = lbl_805629AC;
-  cB8 = lbl_805629B8;
-  c74 = lbl_80562974;
-  c78 = sTenFloat;
-  cBC = lbl_805629BC;
-  var_f23 = 0;
   i = 0;
   for (;;)
   {
@@ -1074,11 +1056,14 @@ void fn_801C56AC(void)
       return;
     }
     var_f23 = *((float *) (cfg + 8));
-    setTruckFloat25EC(obj, lbl_80562970);
-    setTruckFloat25E8(obj, sOneFloat);
+    setTruckFloat25EC(obj, 0.0f);
+    setTruckFloat25E8(obj, 1.0f);
     resetCarGearDir(obj);
-    setTruckSteerValue(obj, lbl_80562970);
-    vobj = ((void *(*)()) (*((void ***) getDeitySlotThunk(i)))[6])();
+    setTruckSteerValue(obj, 0.0f);
+    {
+      void *slot = getDeitySlotThunk(i);
+      vobj = ((void *(*)(void *)) (*((void ***) slot))[6])(slot);
+    }
     buf[6] = *((float *) (((u8 *) obj) + 0x60));
     buf[7] = *((float *) (((u8 *) obj) + 0x68));
     pathFollowerStepThunk(vobj, &buf[6]);
@@ -1095,8 +1080,8 @@ void fn_801C56AC(void)
       s32 cfg4;
       cfg4 = *((s32 *) (cfg + 4));
       idx = 1;
-      buf[4] = c70;
-      buf[5] = c70;
+      buf[4] = 0.0f;
+      buf[5] = 0.0f;
       if (cfg4 > 1)
       {
         idx = ((i + sPlayerCount) - cfg4) % sPlayerCount;
@@ -1113,9 +1098,9 @@ void fn_801C56AC(void)
         float amount;
         float k;
         amount = *((float *) (cfg + 0x10));
-        if (cB4 > amount)
+        if (5.0f > amount)
         {
-          amount = cB4;
+          amount = 5.0f;
         }
         advancePathFollower(vobj, &buf[4], &buf[2], 0, 0, amount);
         k = *((float *) (cfg + 0xC));
@@ -1124,17 +1109,16 @@ void fn_801C56AC(void)
       }
       else
       {
-        float k = *((float *) (cfg + 0xC));
         float o44;
         float o3c;
-        buf[5] = *((float *) (((u8 *) obj2) + 0x68));
         buf[4] = *((float *) (((u8 *) obj2) + 0x60));
-        o3c = *((float *) (((u8 *) obj) + 0x3C));
+        buf[5] = *((float *) (((u8 *) obj2) + 0x68));
         o44 = *((float *) (((u8 *) obj) + 0x44));
+        o3c = *((float *) (((u8 *) obj) + 0x3C));
         buf[1] = o44;
         buf[0] = o3c;
-        buf[5] = buf[5] + (o44 * k);
-        buf[4] = buf[4] + (k * o3c);
+        buf[5] = buf[5] + (o44 * (*((float *) (cfg + 0xC))));
+        buf[4] = buf[4] + (o3c * (*((float *) (cfg + 0xC))));
       }
       {
         float vx;
@@ -1144,15 +1128,15 @@ void fn_801C56AC(void)
         buf[4] = vx;
         buf[5] = vy;
         buf[11] = vx;
-        buf[12] = c70;
+        buf[12] = 0.0f;
         buf[13] = vy;
         {
           float dot;
           float v;
           dot = PSVECDotProduct((Vec *) (&buf[11]), (Vec *) (((u8 *) obj) + 0x3C));
-          v = (cAC * dot) + (cB8 * (-(*((float *) (((u8 *) obj) + 0x128)))));
-          v = (c6C < v) ? (c6C) : (v);
-          v = (v > c90) ? (v) : (c90);
+          v = (0.1f * dot) + (0.9f * (-(*((float *) (((u8 *) obj) + 0x128)))));
+          v = (1.0f < v) ? (1.0f) : (v);
+          v = (v > -1.0f) ? (v) : (-1.0f);
           setTruckSteerValue(obj, v);
         }
       }
@@ -1164,11 +1148,11 @@ void fn_801C56AC(void)
         buf[9] = (*((float *) (((u8 *) obj2) + 0x64))) - (*((float *) (((u8 *) obj) + 0x64)));
         buf[10] = (*((float *) (((u8 *) obj2) + 0x68))) - (*((float *) (((u8 *) obj) + 0x68)));
         var_f23 = PSVECDotProduct((Vec *) (&buf[8]), (Vec *) (((u8 *) obj) + 0x54)) - (*((float *) (cfg + 0x10)));
-        tmp16 = c74 + ((*((float *) (cfg + 8))) - (*((float *) (((u8 *) obj) + 0x25D4))));
-        buf[17] = c70;
+        tmp16 = 0.5f + ((*((float *) (cfg + 8))) - (*((float *) (((u8 *) obj) + 0x25D4))));
+        buf[17] = 0.0f;
         o2_25d4 = *((float *) (((u8 *) obj2) + 0x25D4));
         buf[18] = o2_25d4;
-        buf[19] = c70;
+        buf[19] = 0.0f;
         buf[14] = -var_f23;
         buf[15] = *((float *) (((u8 *) obj) + 0x25D4));
         buf[16] = tmp16;
@@ -1180,22 +1164,22 @@ void fn_801C56AC(void)
           float base;
           t = classifyMotionPair(&buf[14], buf[16], o2_25d4);
           f21 = t;
-          v0 = c78 * t;
-          v0 = (c6C < v0) ? (c6C) : (v0);
-          v0 = (v0 > c70) ? (v0) : (c70);
+          v0 = 10.0f * t;
+          v0 = (1.0f < v0) ? (1.0f) : (v0);
+          v0 = (v0 > 0.0f) ? (v0) : (0.0f);
           setTruckSteeringField25E0(obj, v0);
           v1 = -f21;
-          v1 = (c6C < v1) ? (c6C) : (v1);
-          v1 = (v1 > c70) ? (v1) : (c70);
+          v1 = (1.0f < v1) ? (1.0f) : (v1);
+          v1 = (v1 > 0.0f) ? (v1) : (0.0f);
           setTruckBrakeValue(obj, v1);
-          base = (*((float *) (((u8 *) obj2) + 0x25D4))) + (c74 * ((*((float *) (cfg + 8))) - (*((float *) (((u8 *) obj2) + 0x25D4)))));
-          if (var_f23 > c70)
+          base = (*((float *) (((u8 *) obj2) + 0x25D4))) + (0.5f * ((*((float *) (cfg + 8))) - (*((float *) (((u8 *) obj2) + 0x25D4)))));
+          if (var_f23 > 0.0f)
           {
-            var_f23 = base + (c74 * (var_f23 * (*((float *) (cfg + 8)))));
+            var_f23 = base + (0.5f * (var_f23 * (*((float *) (cfg + 8)))));
           }
           else
           {
-            var_f23 = base + (cBC * (var_f23 * (*((float *) (cfg + 8)))));
+            var_f23 = base + (2.0f * (var_f23 * (*((float *) (cfg + 8)))));
           }
         }
       }
@@ -1205,13 +1189,13 @@ void fn_801C56AC(void)
       s32 _t = *((s32 *) (cfg + 0));
       if (_t == 5)
       {
-        setTruckSteeringField25E0(obj, sOneFloat);
-        setTruckBrakeValue(obj, lbl_80562970);
+        setTruckSteeringField25E0(obj, 1.0f);
+        setTruckBrakeValue(obj, 0.0f);
         {
           float x;
           x = *((float *) (cfg + 0xC));
-          x = (c6C < x) ? (c6C) : (x);
-          x = (x > c90) ? (x) : (c90);
+          x = (1.0f < x) ? (1.0f) : (x);
+          x = (x > -1.0f) ? (x) : (-1.0f);
           setTruckSteerValue(obj, x);
         }
         goto LloopEnd;
@@ -1237,21 +1221,21 @@ void fn_801C56AC(void)
       {
         float a;
         float b;
-        a = c74 * (var_f23 - o);
-        a = (c6C < a) ? (c6C) : (a);
-        a = (a > c70) ? (a) : (c70);
+        a = 0.5f * (var_f23 - o);
+        a = (1.0f < a) ? (1.0f) : (a);
+        a = (a > 0.0f) ? (a) : (0.0f);
         setTruckSteeringField25E0(obj, a);
-        b = c74 * (o - var_f23);
-        b = (c6C < b) ? (c6C) : (b);
-        b = (b > c70) ? (b) : (c70);
+        b = 0.5f * (o - var_f23);
+        b = (1.0f < b) ? (1.0f) : (b);
+        b = (b > 0.0f) ? (b) : (0.0f);
         setTruckBrakeValue(obj, b);
       }
       else
       {
-        setTruckSteeringField25E0(obj, lbl_80562970);
-        setTruckBrakeValue(obj, sOneFloat);
-        setTruckFloat25EC(obj, lbl_80562970);
-        setTruckFloat25E8(obj, sOneFloat);
+        setTruckSteeringField25E0(obj, 0.0f);
+        setTruckBrakeValue(obj, 1.0f);
+        setTruckFloat25EC(obj, 0.0f);
+        setTruckFloat25E8(obj, 1.0f);
         resetCarGearDir(obj);
       }
     }
