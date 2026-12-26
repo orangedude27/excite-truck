@@ -74,7 +74,7 @@ typedef struct ArtSet {
 } ArtSet;
 extern void Abend_Panic(const char *, ...);
 extern char strArtTracker[];
-extern unsigned char lbl_80340680[];
+extern unsigned char strArtForgetPanicMsg[];
 extern void *sArtList;
 /* Scalar-deleting style destructor/cleanup for a small 3-word object: clears
  * its three 32-bit fields to 0 and, if deleteFlags > 0, frees the storage.
@@ -140,7 +140,7 @@ void forgetArt(unsigned int artSet) {
     prev = 0;
     while (*node != artSet) {
         if (node == 0)
-            Abend_Panic((const char *)lbl_80340680, artSet);
+            Abend_Panic((const char *)strArtForgetPanicMsg, artSet);
         prev = node;
         node = (unsigned int *)node[1];
     }
