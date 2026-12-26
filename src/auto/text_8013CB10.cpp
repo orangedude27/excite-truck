@@ -604,6 +604,8 @@ extern "C" f32 lbl_805614B0;
 extern "C" f32 PSQUATMultiply(void *, void *);
 #pragma processor 750
 extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
+char *__repair_addr;
+
     struct Vec2 { f32 x, y; };
     Vec center;
     Vec pPos;
@@ -626,8 +628,10 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
     s32 res = 0;
     u8 *p = getRegisteredObject(arg1);
     f32 t = *(f32 *)(p + 0x5bc);
+__repair_addr = (char *)(p + 0x94);
 
-    pPos.x = *(f32 *)(p + 0x94) + *(f32 *)(p + 0x54) * t;
+
+    pPos.x = *(f32 *)(__repair_addr) + *(f32 *)(p + 0x54) * t;
     pPos.z = *(f32 *)(p + 0x9c) + *(f32 *)(p + 0x5c) * t;
     pPos.y = *(f32 *)(p + 0x98) + *(f32 *)(p + 0x58) * t;
 
@@ -874,9 +878,8 @@ extern "C" char sZstmClassName[5];
 #undef ZstmVtable
 }
 
-#pragma push
-#pragma scheduling invalid_target
 #pragma dont_inline off
+#pragma use_lmw_stmw off
 extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     struct V18 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual s32 v18(const char *, const char *); };
     struct V30 {
@@ -889,10 +892,10 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
         virtual void d1();
         virtual s32 v10(const char *);
     };
-    ZoneMaster *obj = (ZoneMaster *)arg0;
     u8 *src = (u8 *)arg1;
+    u8 *self = (u8 *)arg0;
+    ZoneMaster *obj = (ZoneMaster *)arg0;
     const char *base = (const char *)zoneHudLayout;
-    u8 *self = (u8 *)obj;
     f32 fc0 = lbl_805614C0;
     obj->vt = lbl_8032CAF0;
     obj->sa.init();
@@ -904,13 +907,13 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     obj->rb.init();
     obj->sub.init();
     obj->zoneTex.init();
-    void *w0 = fn_80145E70(base + 0x0);
+    void *w0 = createSaveObject(base + 0x0);
     obj->w54 = w0;
     obj->sa.push(w0);
-    void *w1 = fn_80145E70(base + 0xC);
+    void *w1 = createSaveObject(base + 0xC);
     obj->w58 = w1;
     obj->sa.push(w1);
-    void *w2 = fn_80145E70(base + 0x1C);
+    void *w2 = createSaveObject(base + 0x1C);
     obj->w5C = w2;
     obj->sa.push(w2);
     obj->a0 = RegisterTextureByName(base + 0x2C, 0);
@@ -997,7 +1000,6 @@ extern "C" void *fn_8013D2C4(void *arg0, void *arg1) {
     self[0x258] = 0;
     return self;
 }
-#pragma pop
 
 extern "C" u8 lbl_8032CAF0[];
 extern "C" u8 lbl_8032CBB8[];
@@ -1299,12 +1301,13 @@ extern "C" void fn_8013E19C(void *arg0, float arg1)
   p[4] = 0.0f;
   p[1] = 0.0f;
   float t = arg1 / PSQUATMultiply(arg0, ((char *) arg0) + 0xC);
-  float p0y = p[1];
-  float p0z = p[2];
-  float p0x = p[0];
-  float p1x = p[3];
-  float p1y = p[4];
-  float p1z = p[5];
+  float p0y, p0z, p0x, p1x, p1y, p1z;
+  p1z = p[5];
+  p0z = p[2];
+  p1y = p[4];
+  p0y = p[1];
+  p1x = p[3];
+  p0x = p[0];
   float midz = p0z + (lbl_80561498 * (p1z - p0z));
   float midy = p0y + (lbl_80561498 * (p1y - p0y));
   float midx = p0x + (lbl_80561498 * (p1x - p0x));
@@ -2137,6 +2140,7 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
   f32 outB[2];
   f32 tmp = getGameElapsedSeconds(b + 0xA8) - (*((f32 *) (b + 0xAC)));
   s32 flag = 0;
+  f32 temp;
   if ((tmp >= kZeroScalar) && (tmp < (*((f32 *) (b + 0xA8)))))
   {
     flag = 1;
@@ -2155,13 +2159,14 @@ extern "C" void fn_8013F918(void *arg0, void *arg1, void *arg2)
     ((void (*)(s32, s32, void *, f32, f32, f32, ...)) drawScaledText)(col, 0xC, &lbl_8032C96C, res, kZeroScalar, layoutYToScreenY(outA[1]));
   }
   f32 x = *((f32 *) (b + 0x94));
-  if (x < (*((f32 *) (lbl_8042FB3C + 8))))
+  temp = *((f32 *) (lbl_8042FB3C + 8));
+  if (x < temp)
   {
     f32 q = x / (*((f32 *) (lbl_8042FB3C + 8)));
     f32 one = 1.0f;
     f32 diff = one - q;
     f32 alpha = 255.0f * diff;
-    ((void (*)(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32)) drawScreenSpaceLines)((((s32) alpha) << 24) | 0xFFFFFF, (s32) (100.0f * (one - diff)), *((s32 *) (a0 + 0xA8)), 320.0f, 160.0f, 50.0f, 0.0f, lbl_80561524, lbl_80561564, 0.0f, 0.0f, one, one);
+    ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32)) drawScreenSpaceLines)(320.0f, 160.0f, 50.0f, 0.0f, lbl_80561524, lbl_80561564, 0.0f, 0.0f, one, one, (((s32) alpha) << 24) | 0xFFFFFF, (s32) (100.0f * (one - diff)), *((s32 *) (a0 + 0xA8)));
   }
 }
 #pragma pop
@@ -5045,7 +5050,7 @@ extern "C" int fn_801433A8(unsigned char *self, int unused, int event)
             child[0x4C] = 0;
           }
           self[0x13C] = 0;
-          *((float *) (self + 0x138)) = now - lbl_805614AC;
+          *((float *) (self + 0x138)) = sCurrentGameTime - 1.0f;
         }
       }
     }
