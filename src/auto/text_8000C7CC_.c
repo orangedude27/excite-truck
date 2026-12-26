@@ -246,23 +246,24 @@ __declspec(section ".sdata") extern char lbl_80558A7C[];
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 extern "C" void fn_8000D1DC(void) {
-    struct Dummy { public: virtual void *f2(); virtual s32 *get3(const char *); virtual void *f4(); virtual s32 *get5(const char *); };
-    struct Info { u32 a, b, c, d; f32 e; u32 f, g, h; };
-    struct Update { u32 value, x, y, flags; f32 z, w; u32 color; };
+    class Dummy { public: virtual void *f2(); virtual s32 *get3(const char *); virtual void *f4(); virtual s32 *get5(const char *); };
+    struct Vec2 { f32 x, y; };
+    struct Info { u32 a; struct Vec2 pos; u32 d; f32 e; u32 f, g, h; };
+    struct Update { u32 value; struct Vec2 pos; u32 flags; f32 w, h; u32 color; };
     f32 matrix[12];
     char name0[0x20], name1[0x20];
     struct Info item;
     struct Update out;
     u8 alpha;
     f32 baseVal, scale, factor, selectedVal;
-    f32 temp_f0, temp_f1, temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, temp_f7;
-    s32 temp_r8;
-    s32 i, selected;
-    u8 *base = lbl_802FC058;
+    s32 drawMode;
+    register u8 *base = lbl_802FC058;
+    s32 i;
     s32 *obj;
+    bool selected;
     if (audioFlagB != 0) {
         fn_8000C964();
-        goto done;
+        return;
     }
     if (menuFrameCallback != 0) {
         ((void (*)(void))(u32)menuFrameCallback)();
@@ -273,7 +274,7 @@ extern "C" void fn_8000D1DC(void) {
     drawSolidQuad(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
     if (audioFlagD != 0) {
         fn_8000CD24();
-        goto done;
+        return;
     }
     if (menuSaveObject != 0) {
         setUiText(menuSaveObject, lbl_80558A7C, lbl_80558A70, getLocalizedText((s32)(base + 0x198)));
@@ -287,9 +288,7 @@ extern "C" void fn_8000D1DC(void) {
                 boundedSprintf(name1, 0x20, lbl_80558A74, i);
                 selected = (i == menuSelectedIndex);
                 obj = ((Dummy *)menuSaveObject)->get3(name1);
-                item.a = obj[0]; item.b = obj[1]; item.c = obj[2]; item.d = obj[3];
-                item.e = ((f32 *)obj)[4];
-                item.f = obj[5]; item.g = obj[6]; item.h = obj[7];
+                item = *(struct Info *)obj;
                 alpha = 0xFF;
                 selectedVal = factor;
                 if (selected != 0) computeHighlightPulse(&alpha, &selectedVal, &item.g, 1);
@@ -297,26 +296,16 @@ extern "C" void fn_8000D1DC(void) {
                 obj = ((Dummy *)menuSaveObject)->get5(name0);
                 if (obj != 0) {
                     if (((s32 (*)(s32))isMenuSlotEnabled)(i) == 0) obj[6] = (obj[6] & 0xFFFFFF) | 0x80000000;
-                    ((void (*)(void *, void *, const char *, s32))hudDrawWidgetArt)(menuSaveObject, obj, (const char *)base + 0xA4, ((-selected | selected) >> 31) + 2);
+                    drawMode = ((-selected | selected) >> 31) + 2;
+                    ((void (*)(void *, void *, const char *, s32))hudDrawWidgetArt)(menuSaveObject, obj, (const char *)base + 0xA4, drawMode);
                     if (selected != 0) {
-                        out.value = obj[0]; out.x = obj[1]; out.y = obj[2]; out.flags = obj[3]; out.z = ((f32 *)obj)[4]; out.w = ((f32 *)obj)[5];
-                        temp_f0 = baseVal + selectedVal;
-                        temp_f2 = *(f32 *)&out.y;
-                        temp_f1 = out.z;
-                        temp_f7 = out.w;
-                        temp_f5 = scale * temp_f1 * selectedVal;
-                        temp_r8 = obj[6];
-                        temp_f4 = *(f32 *)&out.x - temp_f5;
-                        temp_f3 = scale * temp_f7 * selectedVal;
-                        out.z = temp_f1 * temp_f0;
-                        temp_f1_2 = temp_f2 - temp_f3;
-                        *(f32 *)&out.x = temp_f4;
-                        *(f32 *)&out.y = temp_f1_2;
-                        out.w = temp_f7 * temp_f0;
-                        out.color = (temp_r8 & 0x00FF0000) | ((u32)alpha << 24) | (temp_r8 & 0xFFFF);
-                        ((void (*)(void *, void *, const char *, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32))hudDrawWidgetArt)(
-                            menuSaveObject, &out, (const char *)base + 0xA4, 1, alpha, temp_r8,
-                            temp_f1_2, temp_f2, temp_f3, temp_f4, temp_f5, selectedVal, temp_f7);
+                        out = *(struct Update *)obj;
+                        out.pos.x -= (scale * out.w) * selectedVal;
+                        out.pos.y -= (scale * out.h) * selectedVal;
+                        out.w *= baseVal + selectedVal;
+                        out.h *= baseVal + selectedVal;
+                        out.color = (out.color & 0x00FF0000) | ((u32)alpha << 24) | (out.color & 0xFFFF);
+                        ((void (*)(void *, void *, const char *, s32))hudDrawWidgetArt)(menuSaveObject, &out, (const char *)base + 0xA4, 1);
                     }
                 }
                 hudSetEntryText(&item, lbl_80558A70, (const char *)getLocalizedText(*(s32 *)(base + 0x40 + i * 4)));
@@ -328,7 +317,6 @@ extern "C" void fn_8000D1DC(void) {
         ((Dummy *)menuSaveObject)->get3((const char *)base + 0xC0);
         drawEntryText();
     }
-done:
     flushQueuedDrawing();
     DrawList_resetAlpha();
 }
@@ -506,9 +494,7 @@ s32 labels[2];
 u8 alpha;
 f32 baseVal, scale, factor, selectedVal;
 s32 drawMode;
-static u8 data_pad[0x40] = { 1 };
-static s32 data_tbl[10] = { 1 };
-register u8 *base = data_pad;
+register u8 *base = s_data_802FC058;
 register s32 *labelp;
 register s32 i, selected;
 register s32 *obj;
@@ -519,7 +505,7 @@ drawSolidQuad(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230
 if (menuSaveObject != 0) {
 labels[0] = lbl_80560210;
 labels[1] = lbl_80560214;
-setUiText(menuSaveObject, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(data_tbl[menuSelectedIndex]));
+setUiText(menuSaveObject, (const char *)base + 0x68, lbl_80558A70, getLocalizedText(s_table_802FC098[menuSelectedIndex]));
 setUiText(menuSaveObject, (const char *)base + 0x78, lbl_80558A70, getLocalizedText((s32)(base + 0x84)));
 factor = lbl_80560234;
 labelp = labels;
@@ -617,8 +603,8 @@ extern "C" void fn_8000CD24(void) {
     u8 *base = lbl_802FC058;
     void *object;
     void *temp;
-    f32 out1;
     f32 out0;
+    f32 out1;
     s32 names[2];
 
     service = (ConfigService *)menuSaveObject;
@@ -633,9 +619,8 @@ extern "C" void fn_8000CD24(void) {
     temp = ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x12C);
     if (temp == 0) return;
     names[0] = lbl_80560240;
-    f32 x = *(f32 *)((u8 *)temp + 4);
     names[1] = lbl_80560244;
-    gameToScreenPosition(&out0, &out1, *(s32 *)((u8 *)temp + 0xC), x, *(f32 *)((u8 *)temp + 8));
+    ((void (*)(f32 *, f32 *, f32, f32, s32))gameToScreenPosition)(&out0, &out1, *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8), *(s32 *)((u8 *)temp + 0xC));
     s32 name = getLocalizedText(names[menuAudioSlot]);
     f32 t10 = *(f32 *)((u8 *)temp + 0x10);
     ((void (*)(s32, s32, f32, f32, f32, f32, const char *, ...))drawWordWrappedText)(
