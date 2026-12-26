@@ -2624,7 +2624,7 @@ s32 wudSetHidRecvCallback(s32 arg0)
     return previousCallback;
 }
 
-s32 fn_8006AE20(s32 arg0)
+s32 wudSetHidConnCallback(s32 arg0)
 {
     /* Set the HID connection callback in the WUD control block and return the previous one. */
     extern void debugPrint(const char *, ...);

@@ -2643,7 +2643,7 @@ s32 WUDSetDisableChannel(s8 afhChannel) {
  * interrupts disabled and returns the previous one. The descriptive symbol name can't
  * be applied yet: this function is also referenced from src/auto/text_8008B31C.c,
  * which has no build target. */
-s32 fn_8006AE20(s32 connCallback)
+s32 wudSetHidConnCallback(s32 connCallback)
 {
     extern void debugPrint(const char *, ...);
     extern const char wudSetHidConnCallbackStr[];
