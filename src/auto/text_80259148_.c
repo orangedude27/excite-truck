@@ -12,7 +12,7 @@ extern float lbl_80563AEC;
 extern float lbl_80563AF0;
 __declspec(section ".sdata2") extern double lbl_80563B00;
 __declspec(section ".rodata") extern float s_floatEpsilon;
-__declspec(section ".sdata") extern unsigned char lbl_8055C380[];
+__declspec(section ".sdata") extern unsigned char sBlankLabel[];
 extern unsigned char lbl_8055F67C;
 
 extern float lbl_80563AE8;
@@ -937,7 +937,7 @@ extern "C" void fn_8025A204(void) {
         if (result >= 0) {
             writeTextNumber(state.spareText, 0x14, result);
         } else {
-            src = (char *)lbl_8055C380;
+            src = (char *)sBlankLabel;
             count = 0x14;
             dst = state.spareText;
             while ((*dst++ = *src++) != 0) {
@@ -954,7 +954,7 @@ extern "C" void fn_8025A204(void) {
                 if (count <= 0) { dst[-1] = 0; break; }
             }
         } else {
-            src = (char *)lbl_8055C380;
+            src = (char *)sBlankLabel;
             count = 0x32;
             dst = state.title;
             while ((*dst++ = *src++) != 0) {
@@ -1046,7 +1046,7 @@ void runAchievementBannerMenu(void) {
         if (result >= 0) {
             writeTextNumber(state.spareText, 0x14, result);
         } else {
-            src = (char *)lbl_8055C380;
+            src = (char *)sBlankLabel;
             count = 0x14;
             dst = state.spareText;
             while ((*dst++ = *src++) != 0) {
@@ -1063,7 +1063,7 @@ void runAchievementBannerMenu(void) {
                 if (count <= 0) { dst[-1] = 0; break; }
             }
         } else {
-            src = (char *)lbl_8055C380;
+            src = (char *)sBlankLabel;
             count = 0x32;
             dst = state.title;
             while ((*dst++ = *src++) != 0) {
@@ -1816,7 +1816,7 @@ extern char lbl_80344E20[];
         writeTextNumber(row->goalText, 0x14, result);
     } else {
         goalDst = (unsigned char *)(row->goalText);  // last threshold: blank the text
-        goalSrc = lbl_8055C380;
+        goalSrc = sBlankLabel;
         goalLeft = 0x14;
         goto goal_copy;
 goal_next:
@@ -1847,7 +1847,7 @@ name_copy:
         goto name_next;
     } else {
         blankDst = (unsigned char *)(row->rankName);  // nothing named: blank it
-        blankSrc = lbl_8055C380;
+        blankSrc = sBlankLabel;
         blankLeft = 0x32;
         goto blank_copy;
 blank_next:
@@ -1993,7 +1993,7 @@ shown_done:;
         writeTextNumber(row->goalText, 0x14, result);
     } else {
         goalDst = (unsigned char *)(row->goalText);  // no threshold left: blank the text
-        goalSrc = lbl_8055C380;
+        goalSrc = sBlankLabel;
         goalLeft = 0x14;
         goto goal_copy;
 goal_next:
@@ -2024,7 +2024,7 @@ rank_copy:
         goto rank_next;
     } else {
         blankDst = (unsigned char *)(row->rankName);  // nothing to name: blank it
-        blankSrc = lbl_8055C380;
+        blankSrc = sBlankLabel;
         blankLeft = 0x32;
         goto blank_copy;
 blank_next:
