@@ -45,7 +45,7 @@ __declspec(section ".sdata") extern const char s_link_bone_j[];
 __declspec(section ".sdata") extern const char s_link_linear[];
 __declspec(section ".sdata") extern const char s_link_planar[];
 __declspec(section ".sdata") extern const char s_link_break_force[];
-__declspec(section ".sdata") extern const char lbl_8055C6A8[];
+__declspec(section ".sdata") extern const char s_wheel_bone_id[];
 __declspec(section ".sdata") extern const char lbl_8055C6B0[];
 __declspec(section ".sdata") extern const char lbl_8055C6B8[];
 __declspec(section ".sdata") extern const char lbl_8055C6C0[];
@@ -309,7 +309,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *file, File_8027
       memset(entry20F4, 0, sizeof(Entry20F4));
       if (wres != NULL)
       {
-        entry20F4->id = wres->getInt(lbl_8055C6A8);
+        entry20F4->id = wres->getInt(s_wheel_bone_id);
         entry20F4->f4 = wres->getFloatDefault(lbl_8055C6B0, 0.0f);
         entry20F4->f8 = wres->getFloatDefault(lbl_8055C6B8, 0.0f);
         entry20F4->fC = wres->getFloatDefault(lbl_8055C6C0, 0.0f);
