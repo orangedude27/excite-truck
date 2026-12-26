@@ -194,7 +194,7 @@ extern "C" int fn_802CAC28(void *, int);
 extern "C" int RegisterTextureByName(void *, int);
 __declspec(section ".sdata") extern char colorPropName[];
 __declspec(section ".sdata") extern char texPropName[];
-__declspec(section ".sdata") extern char lbl_8055C9EC[];
+__declspec(section ".sdata") extern char tPropName[];
 __declspec(section ".sdata") extern char lbl_8055C9F0[];
 __declspec(section ".sdata") extern char lbl_8055C9F4[];
 __declspec(section ".sdata") extern char lbl_8055C9F8[];
@@ -231,7 +231,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     float *dst = (float *)arg0;
     int *word = (int *)((char *)arg0 + 0x14);
 
-    dst[0] = ((Node *)node)->getFloatDefault(lbl_8055C9EC, src[0]);
+    dst[0] = ((Node *)node)->getFloatDefault(tPropName, src[0]);
     dst[1] = ((Node *)node)->getFloatDefault(lbl_8055C9F0, src[1]);
     dst[2] = ((Node *)node)->getFloatDefault(lbl_8055C9F4, src[2]);
     dst[3] = ((Node *)node)->getFloatDefault(lbl_8055C9F8, src[3]);
