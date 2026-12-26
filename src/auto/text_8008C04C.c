@@ -2093,7 +2093,7 @@ extern u8 gBtDeviceInfoArray[];
 extern void wudInitFiber(void);
 extern void wudBootFiber(void);
 extern u8 fn_8006A1DC(void);
-extern void fn_8006BAD8(u32, u8 *);
+extern void wudBtEnableCallback(u32, u8 *);
 extern s32 SCCheckStatus(void);
 extern s32 BTA_EnableBluetooth(void *);
 extern s32 SCSetBtDeviceInfoArray(void *);
@@ -2160,7 +2160,7 @@ void wudBootFiber(void)
     case 3:
         OSCancelAlarm((OSAlarm *)(wudCB + 0x690));
         wudCB[0x688] = 1;
-        BTA_EnableBluetooth(fn_8006BAD8);
+        BTA_EnableBluetooth(wudBtEnableCallback);
         wudCB[0x10] = 4;
         break;
     }
@@ -29626,7 +29626,7 @@ void usbCloseDoneCallback(u32 result) {
 }
 
 u8 WUDGetLinkNumber(void);
-void fn_8006BAD8(u32 event, u8 *data)
+void wudBtEnableCallback(u32 event, u8 *data)
 {
     u8 *base = wudCB;
     u8 *strings = gWudStringTable;
