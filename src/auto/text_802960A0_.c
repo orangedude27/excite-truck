@@ -201,7 +201,7 @@ __declspec(section ".sdata") extern char v1PropName[];
 __declspec(section ".sdata") extern char v2PropName[];
 __declspec(section ".sdata") extern char alphaPropName[];
 __declspec(section ".sdata") extern char redPropName[];
-__declspec(section ".sdata") extern char lbl_8055CA0C[];
+__declspec(section ".sdata") extern char greenPropName[];
 __declspec(section ".sdata") extern char lbl_8055CA14[];
 __declspec(section ".sdata") extern char lbl_8055CA1C[];
 __declspec(section ".sdata") extern char lbl_8055CA24[];
@@ -246,9 +246,9 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
         *word &= 0xFF00FFFF;
         *word |= ((Node *)node)->getInt(redPropName) << 16;
     }
-    if (((Node *)node)->has(lbl_8055CA0C)) {
+    if (((Node *)node)->has(greenPropName)) {
         *word &= 0xFFFF00FF;
-        *word |= ((Node *)node)->getInt(lbl_8055CA0C) << 8;
+        *word |= ((Node *)node)->getInt(greenPropName) << 8;
     }
     if (((Node *)node)->has(lbl_8055CA14)) {
         *word &= 0xFFFFFF00;
