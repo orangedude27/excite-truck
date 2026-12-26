@@ -1095,7 +1095,7 @@ void initMp3Music(void)
   extern char gMp3SlotName;
   extern char gSongTableMutex;
   extern char gMp3Thread[0x400];
-  extern char lbl_805544A0[0x4000];
+  extern char gMp3ThreadStack[0x4000];
   extern float lbl_805651C0;
   extern float lbl_805651CC;
   extern void *operatorNewArray(int, void *);
@@ -1157,7 +1157,7 @@ void initMp3Music(void)
   InitSDFileSystemHandle();
   *(volatile char *)&gMp3ThreadRunning = 1;
   *(volatile char *)&gMp3ThreadExited = 0;
-  if (OSCreateThread(gMp3Thread, fn_802EAB28, 0, lbl_805544A0 + 0x3FE0, 0x3FE0, 14, 1) == 0)
+  if (OSCreateThread(gMp3Thread, fn_802EAB28, 0, gMp3ThreadStack + 0x3FE0, 0x3FE0, 14, 1) == 0)
   {
     Abend_Panic(strBase + 0x6E0);
   }
