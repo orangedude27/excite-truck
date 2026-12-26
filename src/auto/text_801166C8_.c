@@ -7989,6 +7989,11 @@ void fn_80123E98(void *arg0, void *arg1) {
     a[7] = x1i - x3r;
 }
 #pragma pop
+
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_dead_code on
+#pragma opt_common_subs on
 void fn_8012440C(void *arg0, void *arg1) {
     f32 *a = (f32 *)arg0;
     f32 *w = (f32 *)arg1;
