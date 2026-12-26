@@ -2306,7 +2306,7 @@ tBTM_STATUS BTM_SetDeviceClass(DEV_CLASS dev_class) {
 tBTM_STATUS BTM_VendorSpecificCommand(UINT16 opcode, UINT8 param_len, UINT8 *p_param_buf, tBTM_VSC_CMPL_CB *p_cb)
 {
     extern char btmVendorSpecCmdLogStr[];
-    extern char lbl_8031619C[];
+    extern char btmVendorCmdFailStr[];
     void *buffer;
     UINT8 *btmCb;
 
@@ -2317,7 +2317,7 @@ tBTM_STATUS BTM_VendorSpecificCommand(UINT16 opcode, UINT8 param_len, UINT8 *p_p
     btmCb = btmControlBlock;
     if (btmCb[0x650] != 0) {
         if (btmCb[0x27C0] >= 4) {
-            bteLogMsg0(0xD0003, lbl_8031619C);
+            bteLogMsg0(0xD0003, btmVendorCmdFailStr);
         }
         return 2;
     }
