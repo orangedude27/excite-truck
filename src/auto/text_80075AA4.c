@@ -1964,7 +1964,7 @@ extern void *jumptable_803159A0[];
 #pragma pop
 
 extern u8 btmControlBlock[];
-extern u8 lbl_80317008[];
+extern u8 btmSecPinCodeReqTimeoutStr[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
 extern u8 btaHhCb[];
@@ -2754,7 +2754,7 @@ extern UINT8 lbl_80316F14[];
 
 extern char lbl_80316FC8[];
 
-extern u8 lbl_80317008[];
+extern u8 btmSecPinCodeReqTimeoutStr[];
 
 extern char lbl_80317280[];
 extern void l2c_link_role_changed(u8 *, u8);

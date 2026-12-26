@@ -2036,7 +2036,7 @@ extern void bta_hh_clean_up_kdev(void *dev_cb);
 
 
 extern u8 btmControlBlock[];
-extern u8 lbl_80317008[];
+extern u8 btmSecPinCodeReqTimeoutStr[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
 extern u8 btaHhCb[];
@@ -2799,7 +2799,7 @@ extern UINT8 lbl_80316F14[];
 
 extern char lbl_80316FC8[];
 
-extern u8 lbl_80317008[];
+extern u8 btmSecPinCodeReqTimeoutStr[];
 
 extern u8 btm_sec_execute_procedure(void *p_dev_rec);
 

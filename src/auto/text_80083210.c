@@ -7811,7 +7811,7 @@ void bta_hh_clean_up_kdev(void *dev_cb) {
 }
 
 extern u8 btmControlBlock[];
-extern u8 lbl_80317008[];
+extern u8 btmSecPinCodeReqTimeoutStr[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
 extern u8 btaHhCb[];
@@ -14179,7 +14179,7 @@ void btm_sec_pin_code_request_timeout(void) {
     u8 *btmCb = btmControlBlock;
 
     if (btmCb[0x27C0] >= 4) {
-        bteLogMsg0(0xD0003, lbl_80317008);
+        bteLogMsg0(0xD0003, btmSecPinCodeReqTimeoutStr);
     }
     *(u32 *)(btmCb + 0x194C) = 0;
     memset(btmControlBlock + 0x1954, 0xFF, 6);

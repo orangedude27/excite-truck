@@ -224,7 +224,7 @@ void btm_discovery_db_init(void) {
 /* ---- BTM_CancelRemoteDeviceName@0x8007B6F4 ---- */
 extern u8 btmCancelRemoteDeviceNameLogStr[];
 extern u8 btmSecApplicationRegisteredStr[];
-extern u8 lbl_80317008[];
+extern u8 btmSecPinCodeReqTimeoutStr[];
 extern void bteLogMsg0(u32 code, void* msg); // BTM_TRACE
 extern BOOL btsnd_hcic_link_key_neg_reply_800843D8(void* bda);
 
@@ -354,7 +354,7 @@ void btm_sec_pin_code_request_timeout(void) {
     u8* btm_cb = btmControlBlock;
 
     if (btm_cb[0x27C0] >= 4) {
-        bteLogMsg0(0xD0003, (void*)&lbl_80317008);
+        bteLogMsg0(0xD0003, (void*)&btmSecPinCodeReqTimeoutStr);
     }
 
     *(u32*)&btm_cb[0x194C] = 0;
