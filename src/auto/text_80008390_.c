@@ -12,7 +12,7 @@ extern void setCameraFlags(s32);
 #pragma small_data off
 typedef struct { s32 *data; s32 count; char pad[0x40]; } IdList;
 extern IdList gSoundTestCommandIds;
-extern char lbl_802FB8F0[];
+extern char gReplayStrings[];
 extern char lbl_8034F3B0[];
 #pragma small_data on
 extern void *gReplayOverlay;
@@ -544,13 +544,13 @@ void updateDebugReplay(void)
   float var_f1;
   float var_f25;
   float var_f24;
-  extern char lbl_802FB8F0[];
+  extern char gReplayStrings[];
   extern int sScreenWidth;
   extern int sScreenHeight;
   extern float lbl_805601B8;
   extern float lbl_805601D4;
   extern float lbl_805601D8;
-  p27 = lbl_802FB8F0;
+  p27 = gReplayStrings;
   Abend_Log((void *) (0x1B0 + p27));
   setGameFlowState(1);
   setCscriptDemoActive(1);
@@ -785,7 +785,7 @@ void fn_80009534(void) {
     var16 = 0;
     gRestartRequestFlags = var16;
 
-    p24 = lbl_802FB8F0;
+    p24 = gReplayStrings;
     ((u8 *)&gRestartRequestFlags)[1] = var16;
     setReplayModeEnabled(0);
     getPlayerEntryCount();
