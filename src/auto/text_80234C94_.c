@@ -2,7 +2,7 @@
 #pragma ppc_psq_save off
 extern void drawPictureScaled(int, int, int, float, float, float, float, float);
 extern const char sArtPictureNotFoundMsg[];
-extern const char STR_ART_WIDTH_MISSING[];
+extern const char strArtWidthMissing[];
 extern float sArtZeroFloat;
 extern int isResourceRegistered(const char *);
 extern int RegisterTextureByName(const char *, int);
@@ -627,7 +627,7 @@ float getPictureWidth(int resourceSet, int index) {
         return sArtZeroFloat;
     picture = (ArtPicture *)getArtPicture((ArtSet *)(void *)resourceSet, index);
     if (picture == 0) {
-        Abend_Log(STR_ART_WIDTH_MISSING, resourceSet, index);
+        Abend_Log(strArtWidthMissing, resourceSet, index);
         return sArtZeroFloat;
     }
     return picture->width;
