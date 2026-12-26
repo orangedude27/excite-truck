@@ -354,6 +354,10 @@ extern char sLocaleInitialized;
 extern void loadLanguageResource();
 #pragma scheduling on
 #pragma use_lmw_stmw off
+/* Locale module initialiser: mark the locale ready, load the current language's
+ * resource, then copy its seven number-format records (and the comma-decimal
+ * flag) into the runtime format block and set the decimal separator to ',' or
+ * '.' accordingly. */
 void initializeLocaleFormat(void)
 {
   typedef struct {
@@ -366,19 +370,19 @@ void initializeLocaleFormat(void)
     Rec10 records[7];
     unsigned char commaDecimal;
   } LocaleFmtDst;
-  LocaleFmtSrc *s;
-  LocaleFmtDst *d;
-  int i;
+  LocaleFmtSrc *loadedFormat;
+  LocaleFmtDst *runtimeFormat;
+  int recordIndex;
   sLocaleInitialized = 1;
   sLocaleDataBlock = -1;
   loadLanguageResource(currentLanguageIndex);
-  s = (LocaleFmtSrc *)lbl_8042F4B8;
-  d = (LocaleFmtDst *)lbl_80423054;
-  for (i = 0; i < 7; i++) {
-    d->records[i] = s->records[i];
+  loadedFormat = (LocaleFmtSrc *)lbl_8042F4B8;
+  runtimeFormat = (LocaleFmtDst *)lbl_80423054;
+  for (recordIndex = 0; recordIndex < 7; recordIndex++) {
+    runtimeFormat->records[recordIndex] = loadedFormat->records[recordIndex];
   }
-  d->commaDecimal = s->commaDecimal;
-  lbl_80423054[0] = s->commaDecimal ? ',' : '.';
+  runtimeFormat->commaDecimal = loadedFormat->commaDecimal;
+  lbl_80423054[0] = loadedFormat->commaDecimal ? ',' : '.';
 }
 /* Shut the Locale module down: release the language resource archive, forget the
  * message table and wipe every cached message string. */
