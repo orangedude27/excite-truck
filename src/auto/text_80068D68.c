@@ -2266,9 +2266,9 @@ typedef struct {
 #pragma push
 #pragma opt_common_subexpr off
 s32 fn_8006A460(s32 arg0) {
-    register u8 *var_r6;
+    u8 *var_r6;
     s32 temp_r10;
-    register s32 var_r10;
+    s32 var_r10;
     void *var_r0;
     void *var_r0_2;
     void *var_r0_3;
@@ -3114,7 +3114,7 @@ extern u32 wudDevAddrTable[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY]
 /* Address of the device currently on a WUD device handle: the SDK's
  * BD_ADDR_PTR _WUDGetDevAddr(UINT8 handle) (include/revolution/WUD/WUD.h).
  * wudDevAddrTable holds, per handle, a pointer to the devAddr field of that
- * device's info block; fn_8006CAA8 fills the entry when a device links up and
+ * device's info block; wudHhEventCallback fills the entry when a device links up and
  * clears it to 0 when it drops, so 0 means "nothing on this handle" as well as
  * "no such handle".  The ROM keeps the argument in a full word: it compares it
  * unsigned against the table size and only takes the low byte as the index. */
@@ -29393,7 +29393,7 @@ u8 WUDGetLinkNumber(void) {
 extern u16 gWudQueuedSize[];
 extern u16 gWudQueuedTxSize[];
 extern u32 wudDevAddrTable[];
-void fn_8006CAA8(u32 event, u8 *data) {
+void wudHhEventCallback(u32 event, u8 *data) {
     u8 *base = wudCB;
     u8 *strings = btaHhEnableEvtLogStr;
     u8 *pInfo;
@@ -29719,7 +29719,7 @@ void fn_8006BAD8(u32 event, u8 *data)
         memcpy(wcb->b + 0x682, data, 6);
         debugPrint((char *)strings + 0x708);
         debugPrint((char *)strings + 0x718, wcb->b[0x682], wcb->b[0x683], wcb->b[0x684], wcb->b[0x685], wcb->b[0x686], wcb->b[0x687]);
-        BTA_HhEnable(0x12, fn_8006CAA8);
+        BTA_HhEnable(0x12, wudHhEventCallback);
         wcb->b[0xF] = 1;
         OSCreateAlarm((OSAlarm *)(wcb->b + 0x690));
         now = __OSGetSystemTime();

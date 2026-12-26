@@ -3045,7 +3045,7 @@ extern u32 wudDevAddrTable[]; /* the SDK's _dev_handle_to_bda[WUD_MAX_DEV_ENTRY]
 /* Address of the device currently on a WUD device handle: the SDK's
  * BD_ADDR_PTR _WUDGetDevAddr(UINT8 handle) (include/revolution/WUD/WUD.h).
  * wudDevAddrTable holds, per handle, a pointer to the devAddr field of that
- * device's info block; fn_8006CAA8 fills the entry when a device links up and
+ * device's info block; wudHhEventCallback fills the entry when a device links up and
  * clears it to 0 when it drops, so 0 means "nothing on this handle" as well as
  * "no such handle".  The ROM keeps the argument in a full word: it compares it
  * unsigned against the table size and only takes the low byte as the index. */
@@ -29310,7 +29310,7 @@ u8 WUDGetLinkNumber(void) {
     return linkedNum;
 }
 
-void fn_8006CAA8(u32 event, u8 *data) {
+void wudHhEventCallback(u32 event, u8 *data) {
     u8 *base = wudCB;
     u8 *strings = btaHhEnableEvtLogStr;
     u8 *pInfo;
@@ -29634,7 +29634,7 @@ void fn_8006BAD8(u32 event, u8 *data)
         memcpy(wcb + 0x682, data, 6);
         debugPrint((char *)strings + 0x708);
         debugPrint((char *)strings + 0x718, wcb[0x682], wcb[0x683], wcb[0x684], wcb[0x685], wcb[0x686], wcb[0x687]);
-        BTA_HhEnable(0x12, fn_8006CAA8);
+        BTA_HhEnable(0x12, wudHhEventCallback);
         wcb[0xF] = 1;
         OSCreateAlarm((OSAlarm *)(wcb + 0x690));
         now = __OSGetSystemTime();
