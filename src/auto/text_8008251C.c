@@ -1932,7 +1932,7 @@ extern u8 *lbl_8055901C;
 extern u8 lbl_802EE8F0[];
 extern u8 btaDmActNoMoreConnectedServiceCbsLogStr[];
 extern u8 btaDmBondedDevList[];
-extern tBTM_STATUS fn_8007A2C8(u16 *);
+extern tBTM_STATUS btmGetVersionInfo(u16 *);
 extern void bta_dm_pm_set_mode(u8 *, u8);
 typedef struct { u8 f0, f1, f2; } PmCfgEntry;
 #pragma scheduling 750
@@ -2239,7 +2239,7 @@ s32 btsnd_hcic_inq_cancel_80085850(void);
 extern char btmSetAfhChannelsLogStr[];
 extern void btmSecDevReset(void);
 
-extern tBTM_STATUS fn_8007A2C8(u16 *outVersion);
+extern tBTM_STATUS btmGetVersionInfo(u16 *outVersion);
 
 
 extern void *btmGetLocalDeviceClass(void);

@@ -2057,7 +2057,7 @@ void wudInitFiber(void)
     extern u32 wudDownloadHeader;
     extern u32 wudDownloadTotal;
     extern void WUDiStartDownloadCallback(s32);
-    extern tBTM_STATUS fn_8007A2C8(u16 *);
+    extern tBTM_STATUS btmGetVersionInfo(u16 *);
     u8 *base = wudCB;
     u8 *strings = gWudStringTable;
     u8 version[10];
@@ -2077,7 +2077,7 @@ void wudInitFiber(void)
     case 3:
         if (base[0xE] == 0) {
             OSCancelAlarm((OSAlarm *)(base + 0x690));
-            fn_8007A2C8((u16 *)version);
+            btmGetVersionInfo((u16 *)version);
             debugPrint((const char *)(strings + 0x2C0), version[0]);
             debugPrint((const char *)(strings + 0x2D8), *(u16 *)(version + 2));
             debugPrint((const char *)(strings + 0x2F0), version[4]);
@@ -6471,7 +6471,7 @@ extern u8 *lbl_8055901C;
 extern u8 lbl_802EE8F0[];
 extern u8 btaDmActNoMoreConnectedServiceCbsLogStr[];
 extern u8 btaDmBondedDevList[];
-extern tBTM_STATUS fn_8007A2C8(u16 *);
+extern tBTM_STATUS btmGetVersionInfo(u16 *);
 extern void bta_dm_pm_set_mode(u8 *, u8);
 typedef struct { u8 f0, f1, f2; } PmCfgEntry;
 #pragma scheduling 750
@@ -6487,7 +6487,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
     s32 spec_idx;
     s32 __repair_spec_idx_1;
     u8 *cfgEnt;
-    if (fn_8007A2C8((u16 *)version) == 0 && *(u16 *)(version + 6) == 15 && version[0] < 3) {
+    if (btmGetVersionInfo((u16 *)version) == 0 && *(u16 *)(version + 6) == 15 && version[0] < 3) {
         if (status == 4) {
             policy = *(u16 *)(lbl_802EE8F0 + 4) & 11;
             BTM_SetLinkPolicy(peer_addr, &policy);
@@ -9617,7 +9617,7 @@ void storeLocalBdAddr(u8 *event) {
 }
 
 /* RealName: BTM_ReadLocalVersion (tentative). Returns BTM status 0 on success or 0xC if local version info in btmControlBlock is not ready (<4 bytes at 0x64E); copies five u16 version fields from offsets 0x636..0x63E into outVersion. */
-tBTM_STATUS fn_8007A2C8(u16 *outVersion) {
+tBTM_STATUS btmGetVersionInfo(u16 *outVersion) {
     volatile u16 *btmCb = (volatile u16 *)btmControlBlock;
     u16 version0;
     u16 version1;
