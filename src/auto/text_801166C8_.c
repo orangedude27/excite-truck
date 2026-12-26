@@ -829,7 +829,7 @@ extern s32 lbl_8055993C;
 extern s32 lbl_80559940;
 extern u32 lbl_8055DEDC;
 extern s32 lbl_8055DED4;
-extern void *fn_8011B584(u32, s32, s32);
+extern void *createVoiceDelayEffect(u32, s32, s32);
 extern void *createTickObject(s32);
 extern void registerTickListener(void *, void *, s32, s32);
 s32 *fn_8011770C(void *arg0, s32 arg1) {
@@ -1298,7 +1298,7 @@ err_free_alloc:
                             textureMode = 1;
                         }
                         __repair_phase_magic = (u16)lastFlag;
-    texture = fn_8011B584(__repair_phase_magic,
+    texture = createVoiceDelayEffect(__repair_phase_magic,
                                               ((lastFlag >> 29) & 1) + 1,
                                               textureMode);
                         *(void **)((allocated->field_2F0 + dstOffset) + 0x3C) = texture;
@@ -3577,7 +3577,7 @@ extern f64 lbl_805611E8;
 extern f64 lbl_805611F0;
 extern f32 lbl_805611F8;
 extern f64 lbl_80561200;
-void *fn_8011B584(u32 arg0, s32 arg1, s32 arg2) {
+void *createVoiceDelayEffect(u32 arg0, s32 arg1, s32 arg2) {
     u32 *sp18;
     u32 *sp14;
     u32 *sp10;
