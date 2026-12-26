@@ -1,8 +1,16 @@
-static unsigned char s_wudCB_bss[0x6F8];
-static unsigned char s_wudScArray_bss[0x570];
-static unsigned char s_wudWork_bss[0x60];
-static unsigned int s_wudWords_bss[16];
-static unsigned char s_wudPad_bss[0x1018];
+static struct {
+    unsigned char cb[0x6F8];
+    unsigned char scArray[0x570];
+    unsigned char work[0x60];
+} s_wudCB_bss_blk;
+#define s_wudCB_bss (s_wudCB_bss_blk.cb)
+#define s_wudScArray_bss (s_wudCB_bss_blk.scArray)
+#define s_wudWork_bss (s_wudCB_bss_blk.work)
+static struct {
+    unsigned int words[16];
+    unsigned char pad[0x1018];
+} s_wudWords_bss_blk;
+#define s_wudWords_bss (s_wudWords_bss_blk.words)
 static unsigned short s_wudShorts1_bss[16];
 static unsigned short s_wudShorts2_bss[16];
 extern unsigned char btaHhEnableEvtLogStr[];
@@ -2259,46 +2267,32 @@ typedef struct {
 #pragma opt_common_subexpr off
 s32 fn_8006A460(s32 arg0) {
     register u8 *var_r6;
-    u32 temp_r10;
-    s32 temp_r26;
-    s32 temp_r3;
-    s32 var_ctr;
+    s32 temp_r10;
     register s32 var_r10;
-    u64 temp_ret;
-    void *temp_r7;
-    void *temp_r8;
-    void *temp_r9;
     void *var_r0;
     void *var_r0_2;
     void *var_r0_3;
     void *var_r0_4;
     u32 ready;
-    u8 *base;
     register u8 *setup;
-    register u32 *words;
-    register u16 *shorts1;
-    register u16 *shorts2;
+    u8 *inner;
     s32 init_zero = 0;
     register s32 old_state;
     register s32 lock_state;
     s32 i;
-    register s32 n;
     register u32 zero = 0;
     register u32 one = 1;
     u64 now;
     u32 scale;
 
-    if ((ready = gWudReady, base = wudCB, setup = base, ready != 0)) {
+    if ((ready = gWudReady, setup = s_wudCB_bss, ready != 0)) {
         return 0;
     }
     old_state = OSDisableInterrupts();
-    words = (u32 *)(base + 0xCC8);
-    shorts1 = (u16 *)(base + 0x1D20);
-    shorts2 = (u16 *)(base + 0x1D40);
     for (i = 0; i < 16; i++) {
-        words[i] = init_zero;
-        shorts1[i] = init_zero;
-        shorts2[i] = init_zero;
+        s_wudWords_bss[i] = init_zero;
+        s_wudShorts1_bss[i] = init_zero;
+        s_wudShorts2_bss[i] = init_zero;
     }
 
     *(u8 **)(setup + 0x18) = setup + 0x58;
@@ -2361,13 +2355,14 @@ s32 fn_8006A460(s32 arg0) {
     *(u16 *)(setup + 0x6C6) = 0xA;
 
     lock_state = OSDisableInterrupts();
-    memset(base + 0x64, 0, 0x3C0);
-    memset(base + 0x424, 0, 0x240);
-    *(u8 *)(base + 0x12) = 0;
-    *(u8 *)(base + 0x13) = 0;
-    *(u8 *)(base + 0x664) = 0;
-    *(u8 *)(base + 0x665) = 0;
-    *(u8 *)(base + 0x666) = 0;
+    inner = s_wudCB_bss;
+    memset(inner + 0x64, 0, 0x3C0);
+    memset(inner + 0x424, 0, 0x240);
+    *(u8 *)(inner + 0x12) = 0;
+    *(u8 *)(inner + 0x13) = 0;
+    *(u8 *)(inner + 0x664) = 0;
+    *(u8 *)(inner + 0x665) = 0;
+    *(u8 *)(inner + 0x666) = 0;
     OSRestoreInterrupts(lock_state);
     *(u8 *)(setup + 0x10) = one;
     OSRestoreInterrupts(old_state);
