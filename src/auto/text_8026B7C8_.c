@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-extern void fn_8002F53C();
+extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void jumpCamCircleSlotCtor(void);
 extern unsigned char lbl_8049A010[];
 extern unsigned char jumpCamCircles[];
