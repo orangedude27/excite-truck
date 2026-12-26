@@ -633,7 +633,7 @@ float getPictureWidth(int resourceSet, int index) {
     return picture->width;
 }
 #pragma dont_inline reset
-extern const char STR_ART_HEIGHT_MISSING[];
+extern const char strArtHeightMissing[];
 #pragma dont_inline on
 /* Return the height of the picture at index in an art set, or 0.0f when the set or picture is missing (logged). */ float getPictureHeight(int resourceSet, int index) {
     /* Return the float height at +0x10 for the looked-up art node, or 0.0f if missing. */
@@ -643,7 +643,7 @@ extern const char STR_ART_HEIGHT_MISSING[];
         return sArtZeroFloat;
     picture = getArtPicture((void *)resourceSet, index);
     if (picture == 0) {
-        Abend_Log(STR_ART_HEIGHT_MISSING, resourceSet, index);
+        Abend_Log(strArtHeightMissing, resourceSet, index);
         return sArtZeroFloat;
     }
     return *(float *)((char *)picture + 0x10);
