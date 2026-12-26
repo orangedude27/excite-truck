@@ -199,7 +199,7 @@ static inline void transform_vec_values(const f32 *matrix, const f32 *src, f32 *
 #define transform_vec(matrix, src, dst) transform_vec_values(matrix, src, dst, (src)[0], (src)[1], (src)[2])
 static inline void transform_vec_real(const f32 *m, const f32 *src, f32 *dst) {
     if (src == dst) {
-        f32 t0 = src[0] * m[0] + src[1] * m[3];
+        f32 t0 = src[1] * m[3] + src[0] * m[0];
         f32 t1 = src[0] * m[1] + src[1] * m[4];
         f32 t2 = src[0] * m[2] + src[1] * m[5];
         f32 nx = src[2] * m[6] + t0;
@@ -209,9 +209,9 @@ static inline void transform_vec_real(const f32 *m, const f32 *src, f32 *dst) {
         dst[1] = ny;
         dst[2] = nz;
     } else {
-        dst[0] = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
-        dst[1] = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
-        dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
+        dst[0] = src[2] * m[6] + (src[1] * m[3] + src[0] * m[0]);
+        dst[1] = src[2] * m[7] + (src[1] * m[4] + src[0] * m[1]);
+        dst[2] = src[2] * m[8] + (src[1] * m[5] + src[0] * m[2]);
     }
     dst[0] += m[9];
     dst[1] += m[10];
@@ -423,8 +423,7 @@ f32 outX, outY, outZ;
 #pragma scheduling invalid_target
 void fn_80231780(void *arg0) {
     f32 f25, f26, f27, f28, f29, f30, f31;
-    volatile f32 sp10, spC, sp8;
-    f32 x, y, z;
+    f32 pos[3];
     u8 *record;
     s32 color;
     s32 offset;
@@ -450,14 +449,14 @@ loop_body:
         color = applyGlobalBrightness((*(s32 *)(record + 0x18) & 0xFF000000) | 0x00FFFFFF);
 
     if (*(s32 *)(object + 0x0C) != 0) {
-        z = *(f32 *)(record + 0x0C);
-        y = *(f32 *)(record + 8);
-        x = *(f32 *)(record + 4);
-        sp8 = x;
-        spC = y;
-        sp10 = z;
+        f32 z = *(f32 *)(record + 0x0C);
+        f32 y = *(f32 *)(record + 8);
+        f32 x = *(f32 *)(record + 4);
+        pos[0] = x;
+        pos[1] = y;
+        pos[2] = z;
         if (arg0 != 0) {
-            transform_vec_values((f32 *)arg0, (const f32 *)&sp8, (f32 *)&sp8, x, y, z);
+            transform_vec_real((const f32 *)arg0, pos, pos);
         }
         {
             f32 rate = *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
@@ -465,9 +464,9 @@ loop_body:
             rate = (rate > f31) ? rate : f31;
             ratio = f30 / rate;
             drawPictureScaled(*(s32 *)(object + 0x0C), *(s32 *)(object + 0x10), color,
-                        sp8 - f29 * (ratio * *(f32 *)(record + 0x14) - *(f32 *)(record + 0x14)),
-                        spC + f29 * (ratio * *(f32 *)(record + 0x10) - *(f32 *)(record + 0x10)),
-                        sp10, ratio * *(f32 *)(record + 0x14), ratio * *(f32 *)(record + 0x10));
+                        pos[0] - f29 * (ratio * *(f32 *)(record + 0x14) - *(f32 *)(record + 0x14)),
+                        pos[1] + f29 * (ratio * *(f32 *)(record + 0x10) - *(f32 *)(record + 0x10)),
+                        pos[2], ratio * *(f32 *)(record + 0x14), ratio * *(f32 *)(record + 0x10));
         }
     } else {
         if (arg0 != 0)
