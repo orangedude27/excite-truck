@@ -140,12 +140,47 @@ extern "C" int fn_80259224(void **arg0) {
     public:
         virtual void destroy(int);
     };
-    struct UiItem {
+    struct Entry {
         const void *label;
         int type;
-        int value;
+        const void *value;
         int unkC;
         int unk10;
+        inline Entry(const void *v) {
+            value = v;
+            type = 5;
+            label = 0;
+            unkC = 0;
+            unk10 = 0;
+        }
+        inline Entry(void (*cb)(int, float), const void *l, int c) {
+            value = (const void *)cb;
+            type = 8;
+            label = l;
+            unkC = c;
+            unk10 = 0;
+        }
+        inline Entry(const void *l, int v) {
+            label = l;
+            type = 3;
+            value = (const void *)v;
+            unkC = 0;
+            unk10 = 0;
+        }
+        inline Entry(int t, const void *l, const void *v, int c = 0, int d = 0) {
+            type = t;
+            label = l;
+            value = v;
+            unkC = c;
+            unk10 = d;
+        }
+        inline Entry(const Entry &o) {
+            label = o.label;
+            type = o.type;
+            value = o.value;
+            unkC = o.unkC;
+            unk10 = o.unk10;
+        }
     };
     struct DialogObj {
         void *vtable;
@@ -159,41 +194,25 @@ extern "C" int fn_80259224(void **arg0) {
         float mtx[9];
         int tex;
     };
-    struct FlowBlock {
-        const void *label;
-        int type;
-        void *callback;
-        int unkC;
-        int unk10;
-        int unk14;
-        int unk18;
-        void *button;
-        int unk20;
-        int unk24;
-        UiItem items[10];
-        int tail[5];
-    };
     struct FlowDesc {
-        int w0;
-        void *block;
-        int w2;
-        int w3;
-        int w4;
+        int v[5];
+    };
+    struct Pair {
+        int a;
+        int b;
     };
 
-    FlowDesc flowDesc;
     DialogObj dialog;
     char levelBuf[32][5];
-    FlowBlock flow;
     int i;
     unsigned char *src;
     int size;
     void *button;
     int n;
-    unsigned char *dst;
     int count;
-    int result;
+    unsigned char *dst;
     DialogObj *dlg = &dialog;
+    char *base = (char *)lbl_80344DE0;
 
     dialog.vtable = (void *)&lbl_80345158;
     dialog.sound = -1;
@@ -208,12 +227,12 @@ extern "C" int fn_80259224(void **arg0) {
     dialog.mtx[8] = sUnitFloat;
     dialog.rankName[0] = 0;
     dialog.levelText[0] = 0;
-    dialog.tex = RegisterTextureByName((char *)lbl_80344DE0 + 0x108, 0, sUnitFloat);
+    dialog.tex = RegisterTextureByName(base + 0x108, 0, sUnitFloat);
     dialog.flag4A = 0;
     dialog.level = 5;
 
     if (isAchievementUnlockFeatureEnabled() != 0) {
-        void *buttonA = operatorNew(0x78, (char *)lbl_80344DE0 + 0x114);
+        void *buttonA = operatorNew(0x78, base + 0x114);
         if (buttonA) {
             int owner = *(int *)((char *)arg0 + 0x18);
             *(int *)((char *)buttonA + 0x14) = 0;
@@ -226,7 +245,7 @@ extern "C" int fn_80259224(void **arg0) {
         }
         button = buttonA;
     } else {
-        void *buttonB = operatorNew(0x78, (char *)lbl_80344DE0 + 0x114);
+        void *buttonB = operatorNew(0x78, base + 0x114);
         if (buttonB) {
             int owner = *(int *)((char *)arg0 + 0x18);
             int maxLvl = *(int *)((char *)arg0 + 0xC8);
@@ -242,11 +261,10 @@ extern "C" int fn_80259224(void **arg0) {
     }
 
     size = *(int *)((char *)arg0 + 0xC8);
-    dialog.level = size;
-    src = getAchievementLevelName(*(int *)((char *)arg0 + 0x18), size);
+    src = getAchievementLevelName(*(int *)((char *)arg0 + 0x18), dialog.level = size);
     if (src) {
-        dst = (unsigned char *)dialog.rankName;
         count = 0x32;
+        dst = (unsigned char *)dialog.rankName;
         while ((signed char)(*dst++ = *src++) != 0) {
             if (--count <= 0) {
                 dst[-1] = 0;
@@ -257,7 +275,7 @@ extern "C" int fn_80259224(void **arg0) {
         dialog.rankName[0] = 0;
     }
     if (size > 0) {
-        ((int (*)(char *, int, const char *, ...))boundedSprintf)(dialog.levelText, 0x14, (char *)lbl_80344DE0 + 0x128, size);
+        ((int (*)(char *, int, const char *, ...))boundedSprintf)(dialog.levelText, 0x14, base + 0x128, size);
     } else {
         dialog.levelText[0] = 0;
     }
@@ -267,81 +285,28 @@ extern "C" int fn_80259224(void **arg0) {
                     getAchievementLevelValue(*(int *)((char *)arg0 + 0x18), i));
     }
 
-    flow.button = button;
-    flow.callback = (void *)onAchievementScriptValue;
-    flow.type = 8;
-    flow.label = dbgEmptyLabel;
-    flow.unkC = 2;
-    flow.unk10 = 0;
-    flow.unk18 = 5;
-    flow.unk14 = 0;
-    flow.unk20 = 0;
-    flow.unk24 = 0;
-    flow.items[0].type = 0x13;
-    flow.items[0].label = lbl_8055C264;
-    flow.items[0].value = (int)&dialog;
-    flow.items[0].unkC = 0;
-    flow.items[0].unk10 = 0;
-    flow.items[1].type = 3;
-    flow.items[1].label = lbl_8055C264;
-    flow.items[1].value = (int)((char *)button + 0x20);
-    flow.items[1].unkC = 0;
-    flow.items[1].unk10 = 0;
+    Entry entries[13] = {
+        Entry(onAchievementScriptValue, dbgEmptyLabel, 2),
+        Entry(button),
+        Entry(0x13, lbl_8055C264, &dialog, 0, 0),
+        Entry(3, lbl_8055C264, (char *)button + 0x20, 0, 0),
+        Entry(3, base + 0x134, ((void *(*)(int))getAchievementSrcCoefId)(*(int *)((char *)arg0 + 0x18)), 0, 0),
+        Entry(base + 0x148, ((Pair *)(base + 0xC0))[*(int *)((char *)arg0 + 0x24)].b),
+        Entry(3, lbl_8055C26C, levelBuf[0], 0, 0),
+        Entry(3, lbl_8055C274, levelBuf[1], 0, 0),
+        Entry(3, lbl_8055C27C, levelBuf[2], 0, 0),
+        Entry(3, lbl_8055C284, levelBuf[3], 0, 0),
+        Entry(3, lbl_8055C28C, levelBuf[4], 0, 0),
+        Entry(6, sEmptyItemLabel, 0, -1, 0x1B),
+        *(Entry *)lbl_80498E98,
+    };
 
-    result = ((int (*)(int))getAchievementSrcCoefId)(*(int *)((char *)arg0 + 0x18));
-
-    flow.items[2].type = 3;
-    flow.items[2].label = (char *)lbl_80344DE0 + 0x134;
-    flow.items[2].value = result;
-    flow.items[2].unkC = 0;
-    flow.items[2].unk10 = 0;
-    flow.items[3].label = (char *)lbl_80344DE0 + 0x148;
-    flow.items[3].type = 3;
-    flow.items[3].value = *((int *)((char *)lbl_80344DE0 + 0xC0 + *(int *)((char *)arg0 + 0x24) * 8) + 1);
-    flow.items[3].unkC = 0;
-    flow.items[3].unk10 = 0;
-    flow.items[4].type = 3;
-    flow.items[4].label = lbl_8055C26C;
-    flow.items[4].value = (int)levelBuf[0];
-    flow.items[4].unkC = 0;
-    flow.items[4].unk10 = 0;
-    flow.items[5].type = 3;
-    flow.items[5].label = lbl_8055C274;
-    flow.items[5].value = (int)levelBuf[1];
-    flow.items[5].unkC = 0;
-    flow.items[5].unk10 = 0;
-    flow.items[6].type = 3;
-    flow.items[6].label = lbl_8055C27C;
-    flow.items[6].value = (int)levelBuf[2];
-    flow.items[6].unkC = 0;
-    flow.items[6].unk10 = 0;
-    flow.items[7].type = 3;
-    flow.items[7].label = lbl_8055C284;
-    flow.items[7].value = (int)levelBuf[3];
-    flow.items[7].unkC = 0;
-    flow.items[7].unk10 = 0;
-    flow.items[8].type = 3;
-    flow.items[8].label = lbl_8055C28C;
-    flow.items[8].value = (int)levelBuf[4];
-    flow.items[8].unkC = 0;
-    flow.items[8].unk10 = 0;
-    flow.items[9].type = 6;
-    flow.items[9].label = sEmptyItemLabel;
-    flow.items[9].value = 0;
-    flow.items[9].unkC = -1;
-    flow.items[9].unk10 = 0x1B;
-    flow.tail[0] = lbl_80498E98[0];
-    flow.tail[1] = lbl_80498E98[1];
-    flow.tail[2] = lbl_80498E98[2];
-    flow.tail[3] = lbl_80498E98[3];
-    flow.tail[4] = lbl_80498E98[4];
-
-    flowDesc = *(FlowDesc *)lbl_802FA63C;
-    flowDesc.block = &flow;
+    FlowDesc flowDesc = *(FlowDesc *)lbl_802FA63C;
+    flowDesc.v[1] = (int)entries;
 
     setUiAnimeForceActiveFlag();
     requestSpeakerRefreshSkip();
-    n = runDescriptorUiFlow((int *)&flowDesc, -0x3E7, -0x3E7, 1);
+    n = runDescriptorUiFlow(flowDesc.v, -0x3E7, -0x3E7, 1);
 
     if (button)
         ((Dialog_80259224 *)button)->destroy(1);
@@ -1030,7 +995,7 @@ extern void Abend_Panic(const char *, int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8025A50C(void) {
+void runAchievementBannerMenu(void) {
     extern unsigned char *getAchievementLevelName(int, int);
     struct State {
         char pad0[0x0C]; volatile int state; volatile int object; volatile int selected; volatile int next;

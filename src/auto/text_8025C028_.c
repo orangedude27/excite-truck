@@ -23,7 +23,7 @@ extern int sEmptyLabel, lbl_8055BABC, lbl_8055C394, lbl_8055C39C, sEmptyItemLabe
 extern char lbl_80345264[];
 extern MenuHeader gMenuSavedValues, lbl_802FA650;
 extern int runDescriptorUiFlow(void *, int, int, int);
-extern void fn_8025A50C(void), fn_8025CE78(void), fn_8025E034(void);
+extern void runAchievementBannerMenu(void), fn_8025CE78(void), fn_8025E034(void);
 
 extern void* uiMenuIndexSave;
 extern void setActiveWindowMenuIndex(void*);
@@ -73,6 +73,7 @@ void fn_8025CC78(void *p, int arg1) {
     float tmpA, tmpB;
     unsigned int color, packed;
     int blue, green, red;
+    int scale;
     char *item;
     if (*(unsigned char *)((char *)p + 0x20) == 0)
         return;
@@ -93,11 +94,12 @@ void fn_8025CC78(void *p, int arg1) {
     f29 = *(float *)(item + 0x34);
     color = *(unsigned int *)((char *)p + 0x24);
     drawTexturedQuad(*(int *)(item + 0x20), -1, outC, out8, f25, f24, f26, f27, f28, f29);
-    blue = (int)(unsigned char)color * 65025;
+    scale = 65025;
+    blue = (int)(unsigned char)color * scale;
     blue = (blue / 256) / 256;
-    green = (int)(unsigned char)(color >> 8) * 65025;
+    green = (int)(unsigned char)(color >> 8) * scale;
     green = (green / 256) / 256;
-    red = (int)(unsigned char)(color >> 16) * 65025;
+    red = (int)(unsigned char)(color >> 16) * scale;
     red = (red / 256) / 256;
     packed = (red & 255) << 16;
     packed |= 0xFF000000;
@@ -115,11 +117,9 @@ void fn_8025C054(void)
   int running;
   Menu menu;
   void *temp;
-  void *temp2;
   menu.entries[0].type = 8;
   menu.entries[0].label = &sEmptyLabel;
-  temp2 = (void *) applyUiMenuIndex;
-  temp = temp2;
+  temp = (void *) applyUiMenuIndex;
   menu.entries[0].value = temp;
   menu.entries[0].flags = 0;
   menu.entries[0].id = 0;
@@ -161,7 +161,7 @@ void fn_8025C054(void)
     switch (runDescriptorUiFlow(menu.header.v, -999, -999, 1))
     {
       case 0:
-        fn_8025A50C();
+        runAchievementBannerMenu();
         break;
 
       case 1:
