@@ -8,7 +8,7 @@
 extern float PSVECDotProduct(const float *, const float *);
 typedef Vec Vec801CF;
 extern f32 s_floatEpsilon[]; /* [0] = 2^-23: "outside the triangle" tolerance */
-extern f32 lbl_80562A38, lbl_80562A3C; /* 0.0f and 0.001f */
+extern f32 zeroShared, lbl_80562A3C; /* 0.0f and 0.001f */
 extern float PSVECSquareDistance(const float *, const float *);
 
 /* 'PMSh' triangle mesh, read from "track.msh" by loadTrackMesh; swapMeshBytes
@@ -92,7 +92,7 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
         local.z = pos[2];
     }
     maxCount = *count;
-    zero = lbl_80562A38;
+    zero = zeroShared;
     n = 0;
     for (node = 0, nodeOff = 0; (unsigned)node < *(s32 *)(mesh + 4); nodeOff += 0x18, node++) {
         u8 *nd = *(u8 **)mesh + nodeOff;
@@ -276,7 +276,7 @@ void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius)
     MeshNode *node;
     s32 t;
     MeshTri *tri;
-    f32 zero = lbl_80562A38;
+    f32 zero = zeroShared;
     f32 eps = lbl_80562A3C;
     hit = 0;
     for (n = 0, nodeOff = 0; n < mesh->nodeCount; nodeOff += 0x18, n++) {
@@ -453,7 +453,7 @@ extern void DrawList_copyCurrentMatrix(float *);
 extern void PSVECCrossProduct(const float *, const float *, float *);
 
 extern void drawSolidBeam(void *, void *, int, float);
-extern float lbl_80562A38;
+extern float zeroShared;
 extern float lbl_80562A40;
 extern float sBeamWidth;
 #pragma push
@@ -490,7 +490,7 @@ void drawMeshWireframeBeams(void *arg0, float *arg1)
   }
   else
   {
-    float zero = lbl_80562A38;
+    float zero = zeroShared;
     float one = lbl_80562A40;
     ((float *) m)[1] = zero;
     ((float *) m)[0] = lbl_80562A40;
@@ -509,7 +509,7 @@ void drawMeshWireframeBeams(void *arg0, float *arg1)
   tx = ((float *) m)[9];
   ty = ((float *) m)[10];
   tz = ((float *) m)[11];
-  threshold = lbl_80562A38;
+  threshold = zeroShared;
   for (i = 0, offset = 0; i < (*((int *) (((char *) arg0) + 0x14))); offset += 0x3C, i++)
   {
     char *index = ((char *) (*((void **) (((char *) arg0) + 0x10)))) + offset;
