@@ -3234,7 +3234,7 @@ extern "C" void UpdateAxSrc__Q46nw4hbm3snd6detail7AxVoiceFb(void *arg0, int arg1
   v.offset = 0;
   v.i = 0;
   {
-    ratio = ((*((float *) (v.self + 0x184))) * scale) / lbl_80560F40;
+          ratio = ((*((float *) (v.self + 0x184))) * scale) / kRefSampleRate;
   }
   while (v.i < (*((int *) (v.self + 0x108))))
   {
