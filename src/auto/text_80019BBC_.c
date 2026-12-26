@@ -127,82 +127,89 @@ struct TruckDraw {
     }
 };
 
-extern "C" void* TruckDraw_createRecord(int arg0) {
- struct Res {
-  virtual void *get(void*);
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual float f(void*);
-  virtual float def(void*, float);
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual unsigned long long vec(void*);
- };
- char *alloc;
- char *p;
- void *resource,*node;
- union { unsigned long long bits; float f[2]; } xy;
- float v[2];
- initDirectionRing();
- if(sTrackMarkerRefs==0) {
- alloc=(char*)operatorNew(0x18,s_sfmarker);
- if(alloc) {
- *(int*)alloc=(int)ArtSetGet(s_mapsf_art);
- findDecalTrackCrossing(alloc+8,v);
- { float x=v[0]; v[0]=v[1]; v[1]=-x; }
- *(int*)(alloc+4)=0;
- *(float*)(alloc+16)=0.0f;
- { float a=v[0]; *(float*)(alloc+20)=(float)atan2Thunk(v[1],a); }
- }
- sTrackMarker=alloc;
- ++sTrackMarkerRefs;
- } else ++sTrackMarkerRefs;
- alloc=s_trackmap_val;
- if(isResourceRegistered(alloc)) {
- p=sTruckDrawRecords+arg0*0x48;
- *(int*)p=-2; *(int*)(p+4)=-2; *(int*)(p+8)=-2; *(int*)(p+12)=-2; *(int*)(p+20)=-2; *(int*)(p+24)=-2;
- resource=getValueFile(alloc);
- node=((Res*)resource)->get(s_TrackMap);
- if(node) {
- *(float*)(p+40)=((Res*)node)->f(s_width_key);
- *(float*)(p+28)=((Res*)node)->f(s_tex_size);
- xy.bits=((Res*)node)->vec(s_origin_key);
- { float y=xy.f[1]; float x=xy.f[0];
- *(float*)(p+32)=x;
- *(float*)(p+32)=x-*(float*)(p+28)*lbl_80560420;
- *(float*)(p+36)=y-*(float*)(p+28)*lbl_80560420;
- }
- *(float*)(p+44)=((Res*)node)->def(s_min_speed,s_speed_min_default);
- *(float*)(p+48)=((Res*)node)->def(s_max_speed,s_speed_max_default);
- *(float*)(p+52)=((Res*)node)->def(s_min_wid_key,*(float*)(p+40)/s_min_wid_div);
- *(float*)(p+56)=((Res*)node)->def(s_max_wid_key,*(float*)(p+40)/s_max_wid_div);
- *(float*)(p+60)=((Res*)node)->def(s_line_wid,s_line_wid_default);
- *(float*)(p+64)=((Res*)node)->def(s_icon_scale,lbl_80560424);
- }
- releaseValueFile(resource);
- *(int*)(p+4)=createRenderTargetTexture((int)*(float*)(p+28),(int)*(float*)(p+28),0,0x21);
- *(int*)(p+12)=(int)RegisterTextureByName(s_mapline_tex,0);
- *(int*)(p+8)=(int)RegisterTextureByName(s_mapline2_tex,0);
- DrawList_beginFrame(); bakeTrackMarkerTexture(p); DrawList_shutdown();
- alloc=(char*)operatorNew(0x4c,s_truckdraw);
- if(alloc) {
- *(int*)alloc=(int)ArtSetGet(s_mapgems_art);
- memset(alloc+4,0,0x40);
- *(int*)(alloc+68)=0; *(int*)(alloc+72)=-1;
- }
- *(char**)(p+16)=alloc;
- *(int*)(p+20)=(int)RegisterTextureByName(s_mapback_tex,0);
- *(int*)(p+24)=(int)RegisterTextureByName(s_mapfront_tex,0);
- *(int*)(p+68)=arg0;
- return p;
- }
- return 0;
+/* Builds one 0x48-byte truck-draw record: creates the shared TrackMarker on first use, fills the record from trackmap.val, registers its map textures, bakes the marker texture, then allocates the record's TruckDraw. */
+extern "C" void *TruckDraw_createRecord(int recordIndex) {
+	/* Trackmap value-file node: fetch a child by name, read a float, read a float with a default, read a 2-float vector. */
+	struct ValueNode {
+		virtual void *getChild(void *);
+		virtual void v1();
+		virtual void v2();
+		virtual void v3();
+		virtual void v4();
+		virtual void v5();
+		virtual void v6();
+		virtual float getFloat(void *);
+		virtual float getFloatOrDefault(void *, float);
+		virtual void v9();
+		virtual void v10();
+		virtual void v11();
+		virtual void v12();
+		virtual unsigned long long getVec2(void *);
+	};
+	char *block;  /* the TrackMarker (first use) or the TruckDraw being allocated */
+	char *record; /* this record inside sTruckDrawRecords */
+	void *valueFile, *trackMapNode;
+	union { unsigned long long bits; float f[2]; } origin;
+	float crossing[2];
+
+	initDirectionRing();
+	if (sTrackMarkerRefs == 0) {
+		block = (char *)operatorNew(0x18, s_sfmarker);
+		if (block) {
+			*(int *)block = (int)ArtSetGet(s_mapsf_art);
+			findDecalTrackCrossing(block + 8, crossing);
+			{ float x = crossing[0]; crossing[0] = crossing[1]; crossing[1] = -x; }
+			*(int *)(block + 4) = 0;
+			*(float *)(block + 16) = 0.0f;
+			{ float a = crossing[0]; *(float *)(block + 20) = (float)atan2Thunk(crossing[1], a); }
+		}
+		sTrackMarker = block;
+		++sTrackMarkerRefs;
+	} else {
+		++sTrackMarkerRefs;
+	}
+	block = s_trackmap_val;
+	if (isResourceRegistered(block)) {
+		record = sTruckDrawRecords + recordIndex * 0x48;
+		/* Every texture id starts at -2 ("none"); the ones registered below get real ids. */
+		*(int *)record = -2; *(int *)(record + 4) = -2; *(int *)(record + 8) = -2; *(int *)(record + 12) = -2; *(int *)(record + 20) = -2; *(int *)(record + 24) = -2;
+		valueFile = getValueFile(block);
+		trackMapNode = ((ValueNode *)valueFile)->getChild(s_TrackMap);
+		if (trackMapNode) {
+			*(float *)(record + 40) = ((ValueNode *)trackMapNode)->getFloat(s_width_key);
+			*(float *)(record + 28) = ((ValueNode *)trackMapNode)->getFloat(s_tex_size);
+			origin.bits = ((ValueNode *)trackMapNode)->getVec2(s_origin_key);
+			{ float y = origin.f[1]; float x = origin.f[0];
+				/* Pull the origin in by half a texel on each axis (0.5f = lbl_80560420). */
+				*(float *)(record + 32) = x;
+				*(float *)(record + 32) = x - *(float *)(record + 28) * lbl_80560420;
+				*(float *)(record + 36) = y - *(float *)(record + 28) * lbl_80560420;
+			}
+			*(float *)(record + 44) = ((ValueNode *)trackMapNode)->getFloatOrDefault(s_min_speed, s_speed_min_default);
+			*(float *)(record + 48) = ((ValueNode *)trackMapNode)->getFloatOrDefault(s_max_speed, s_speed_max_default);
+			*(float *)(record + 52) = ((ValueNode *)trackMapNode)->getFloatOrDefault(s_min_wid_key, *(float *)(record + 40) / s_min_wid_div);
+			*(float *)(record + 56) = ((ValueNode *)trackMapNode)->getFloatOrDefault(s_max_wid_key, *(float *)(record + 40) / s_max_wid_div);
+			*(float *)(record + 60) = ((ValueNode *)trackMapNode)->getFloatOrDefault(s_line_wid, s_line_wid_default);
+			*(float *)(record + 64) = ((ValueNode *)trackMapNode)->getFloatOrDefault(s_icon_scale, lbl_80560424);
+		}
+		releaseValueFile(valueFile);
+		*(int *)(record + 4) = createRenderTargetTexture((int)*(float *)(record + 28), (int)*(float *)(record + 28), 0, 0x21);
+		*(int *)(record + 12) = (int)RegisterTextureByName(s_mapline_tex, 0);
+		*(int *)(record + 8) = (int)RegisterTextureByName(s_mapline2_tex, 0);
+		DrawList_beginFrame(); bakeTrackMarkerTexture(record); DrawList_shutdown();
+		block = (char *)operatorNew(0x4c, s_truckdraw);
+		if (block) {
+			*(int *)block = (int)ArtSetGet(s_mapgems_art);
+			memset(block + 4, 0, 0x40);
+			*(int *)(block + 68) = 0; *(int *)(block + 72) = -1;
+		}
+		*(char **)(record + 16) = block;
+		*(int *)(record + 20) = (int)RegisterTextureByName(s_mapback_tex, 0);
+		*(int *)(record + 24) = (int)RegisterTextureByName(s_mapfront_tex, 0);
+		*(int *)(record + 68) = recordIndex;
+		return record;
+	}
+	return 0;
 }
 extern "C" float queryFloatOrDefault(void *obj, int index, float fallback) {
     /* Query a virtual object for a float value by index, or return the fallback if it reports not ready. */
