@@ -111,130 +111,85 @@ extern float lbl_80564EA0;
 extern float lbl_80564EA8;
 extern float lbl_80564EA4;
 extern float lbl_80564EAC;
-#pragma scheduling 603
-#pragma use_lmw_stmw off
+#pragma push
+#pragma cplusplus on
 #pragma processor 750
-void fn_802C2488(void)
-{
-  struct Scratch
-  {
-    float args[3];
-    float rotation[3];
-    int key;
-    unsigned int values[3];
-    float angle;
-    float rotationMatrix[9];
-    float matrix[12];
-  };
-  volatile struct Scratch scratch;
-  register int offset;
-  register int index = 0;
-  register float c31;
-  register float c30;
-  register float c29;
-  register float c28;
-  register float c27;
-  register float c26;
-  register float c25;
-  register float sine;
-  float angle;
-  float theta;
-  float angleSine;
-  float y;
-  float z;
-  float w;
-  float sum9;
-  float sum10;
-  float sum11;
-  float lift;
-  float result1;
-  float result2;
-  float result3;
-  float tmpAngle;
-  int keyArg;
-  register char tmpV1;
-  register unsigned int tmpV0;
-  register int tmpKey;
-  unsigned int tmpV2;
-  register unsigned char *record;
-  if ((*((int *) (((char *) boatModelList) + 4))) <= 0)
-  {
-    return;
-  }
-  c26 = lbl_80564E98;
-  offset = 0;
-  c27 = lbl_80564E90;
-  c28 = lbl_80564E9C;
-  c29 = lbl_80564EA0;
-  c30 = lbl_80564EA8;
-  c31 = lbl_80564EA4;
-  c25 = lbl_80564EAC;
-  goto check_count;
-  loop:
-  record = ((unsigned char *) boatModelList[0]) + offset;
+extern "C" void fn_802C2488(void) {
+    struct Vec3 {
+        float x, y, z;
+        void add(const Vec3 &o) {
+            x += o.x;
+            y += o.y;
+            z += o.z;
+        }
+    };
+    struct BoatModel {
+        int modelId;
+        Vec3 pos;
+        float angle;
+        BoatModel(const BoatModel &o) {
+            modelId = o.modelId;
+            pos = o.pos;
+            angle = o.angle;
+        }
+    };
+    struct BoatModelList {
+        BoatModel *models;
+        int count;
+        int capacity;
+    };
+    struct Mat34 {
+        float m[9];
+        Vec3 pos;
+    };
 
-  tmpAngle = *((float *) (record + 0x10));
-  tmpV0 = *((unsigned int *) (record + 4));
-  tmpV1 = *((unsigned int *) (record + 8));
-  tmpV2 = *((unsigned int *) (record + 0xC));
-  scratch.key = (tmpKey = *((int *) (offset + ((int) boatModelList[0]))));
-  angle = tmpAngle;
-  scratch.values[0] = tmpV0;
-  scratch.values[1] = tmpV1;
-  scratch.values[2] = tmpV2;
-  scratch.angle = angle;
-  scratch.matrix[0] = c26;
-  scratch.matrix[1] = c27;
-  scratch.matrix[2] = c27;
-  scratch.matrix[3] = c27;
-  scratch.matrix[4] = c26;
-  scratch.matrix[5] = c27;
-  scratch.matrix[6] = c27;
-  scratch.matrix[7] = c27;
-  scratch.matrix[8] = c26;
-  scratch.matrix[9] = c27;
-  scratch.matrix[10] = c27;
-  scratch.matrix[11] = c27;
-  sine = (float) sin(c28 * (angle + sCurrentGameTime));
-  theta = sCurrentGameTime + scratch.angle;
-  theta = c28 * theta;
-  theta = c29 * theta;
-  angleSine = (float) sin(theta);
-  angleSine = c30 * angleSine;
-  angleSine = c31 * angleSine;
-  scratch.rotation[1] = c27;
-  scratch.rotation[0] = angleSine;
-  scratch.rotation[2] = angleSine;
-  buildEulerRotationMatrix((void *) scratch.rotationMatrix, (float *) scratch.rotation);
-  mat33Mul((void *) scratch.matrix, (void *) scratch.rotationMatrix, (void *) scratch.matrix);
-  sum9 = scratch.matrix[9];
-  y = *((float *) (&scratch.values[0]));
-  keyArg = scratch.key & 0xFF;
-  sum9 = sum9 + y;
-  lift = c29 + (c25 * sine);
-  sum10 = scratch.matrix[10];
-  z = *((float *) (&scratch.values[1]));
-  sum10 = z + sum10;
-  sum11 = scratch.matrix[11];
-  w = *((float *) (&scratch.values[2]));
-  sum11 = sum11 + w;
-  result1 = sum10 + lift;
-  result2 = sum9 + c27;
-  ;
-  scratch.args[0] = c27;
-  scratch.args[1] = lift;
-  scratch.args[2] = c27;
-  scratch.matrix[9] = result2;
-  scratch.matrix[10] = result1;
-  scratch.matrix[11] = sum11 + c27;
-  MRModel_SetInstanceTransform(keyArg, (float *) scratch.matrix, result1, result2, lift, sum10, sum9);
-  offset += 0x14;
-  index++;
-  check_count:
-  if (index < (*((int *) (((char *) boatModelList) + 4))))
-  {
-    goto loop;
-  }
+    #define boatModels ((BoatModelList *)boatModelList)
+    int i = 0;
+    if (boatModels->count <= 0) {
+        return;
+    }
+    while (i < boatModels->count) {
+        BoatModel boat = boatModels->models[i];
+        Mat34 mat;
+        float rotMat[9];
+        Vec3 rot;
+        Vec3 lift;
+        float bobSin;
+        float t;
+        float roll;
 
+        mat.m[0] = 1.0f;
+        mat.m[1] = 0.0f;
+        mat.m[2] = 0.0f;
+        mat.m[3] = 0.0f;
+        mat.m[4] = 1.0f;
+        mat.m[5] = 0.0f;
+        mat.m[6] = 0.0f;
+        mat.m[7] = 0.0f;
+        mat.m[8] = 1.0f;
+        mat.pos.x = 0.0f;
+        mat.pos.y = 0.0f;
+        mat.pos.z = 0.0f;
+
+        bobSin = (float)sin(3.1415927f * (boat.angle + sCurrentGameTime));
+        t = sCurrentGameTime;
+        roll = 0.017453292f * (6.0f * (float)sin(0.5f * (3.1415927f * (boat.angle + t))));
+        rot.y = 0.0f;
+        rot.x = roll;
+        rot.z = roll;
+
+        buildEulerRotationMatrix(rotMat, &rot.x);
+        mat33Mul(mat.m, rotMat, mat.m);
+
+        mat.pos.add(boat.pos);
+        lift.x = 0.0f;
+        lift.y = 0.5f + 0.6f * bobSin;
+        lift.z = 0.0f;
+        mat.pos.add(lift);
+
+        ((void (*)(int, float *))MRModel_SetInstanceTransform)(boat.modelId, mat.m);
+        i++;
+    }
+    #undef boatModels
 }
-#pragma scheduling on
+#pragma pop
