@@ -12,6 +12,13 @@ public:
  /* Readable alias: the car manager's virtual slot table; f6(slot) says the slot is
     an active opponent car. */
  typedef Dummy_80174794 CarManagerSlots;
+ struct ParamEntry_8017353C {
+     int kind;
+     const char *name;
+     void *ptr;
+     inline ParamEntry_8017353C() {}
+     inline ParamEntry_8017353C(int k, const char *n, void *p) : kind(k), name(n), ptr(p) {}
+ };
  #pragma cplusplus reset
 /* A colour as the CPU keeps it: 0xAARRGGBB.  The FIFO writer (drawFifoTriangles)
    rotates it left 8 to put GX's R,G,B,A byte order on the bus. */
@@ -1012,6 +1019,8 @@ extern unsigned char lbl_8055A2D8;
 extern float lbl_80561AB4;
 void fn_8017353C(void *arg0)
 {
+int __repair_literal;
+
   struct Obj
   {
     unsigned char pad0[0xC];
@@ -1064,31 +1073,31 @@ void fn_8017353C(void *arg0)
   e1.kind = 3;
   u.table[0] = e0; e1.name = base + 0x32C; e1.ptr = &obj->fFC;
   u.table[1] = e1;
-  e2.kind = 3; e2.name = (const char *)&lbl_8055A2C8; e2.ptr = &obj->f100;
-  u.table[2] = e2;
-  e3.name = base + 0x338; e3.kind = 3; e3.ptr = &obj->f104;
+  e2.kind = 3; e2.name = (const char *)&lbl_8055A2C8; e3.name = base + 0x338;
+  e2.ptr = &obj->f100;
+  u.table[2] = e2; e3.kind = 3; e3.ptr = &obj->f104;
   u.table[3] = e3;
-  e4.kind = 1; e4.name = base + 0x344; e4.ptr = obj->f30;
-  e5.kind = 1;
+  e4.kind = 1; e4.name = base + 0x344; e5.kind = 1;
+  e4.ptr = obj->f30;
   u.table[4] = e4; e5.name = base + 0x32C; e5.ptr = obj->f44;
   u.table[5] = e5;
-  e6.kind = 1; e6.name = base + 0x350; e6.ptr = obj->f58;
-  u.table[6] = e6;
-  e7.kind = 1; e7.name = base + 0x338; e7.ptr = obj->f6C;
+  e6.name = base + 0x350; e6.kind = 1; e6.ptr = obj->f58;
+  e7.kind = 1;
+  u.table[6] = e6; e7.name = base + 0x338; e7.ptr = obj->f6C;
   u.table[7] = e7;
   e8.kind = 1; e8.name = (const char *)&lbl_8055A2C8; e8.ptr = obj->f80;
   u.table[8] = e8;
-  e9.kind = 1; e9.name = base + 0x368; e9.ptr = obj->f8A;
+  e9.name = base + 0x368; e9.kind = 1; e9.ptr = obj->f8A;
   u.table[9] = e9;
   e10.kind = 1; e10.name = base + 0x320; e10.ptr = obj->f9E;
   u.table[10] = e10;
-  e11.kind = 1; e11.name = base + 0x384; e11.ptr = obj->fB2;
+  e11.kind = 1; e11.ptr = obj->fB2; e11.name = base + 0x384;
   u.table[11] = e11;
-  e12.kind = 1; e12.name = base + 0x39C; e12.ptr = obj->fC6;
+  e12.name = base + 0x39C; e12.kind = 1; e12.ptr = obj->fC6;
   u.table[12] = e12;
-  e13.kind = 1; e13.name = base + 0x3B4; e13.ptr = obj->fDA;
+  e13.kind = 1; e13.ptr = obj->fDA; e13.name = base + 0x3B4;
   u.table[13] = e13;
-  e14.kind = 2; e14.name = base + 0x3C8; e14.ptr = &obj->fF0;
+  e14.ptr = &obj->fF0; e14.kind = 2; e14.name = base + 0x3C8;
   u.table[14] = e14;
   u.table[15] = *(const struct ParamEntry *)lbl_802FAA40;
 
@@ -1097,7 +1106,9 @@ void fn_8017353C(void *arg0)
   dst = obj->f8A;
   while ((*dst++ = *src++) != 0)
   {
-    if (--n <= 0)
+__repair_literal = 0;
+
+    if (--n <= __repair_literal)
     {
       dst[-1] = 0;
       break;
@@ -1248,8 +1259,8 @@ extern "C" void fn_80173ACC(void *arg0) {
         }
     }
     if (((Dummy *)p)->f7() == 0) {
-        n = 0;
         e = p;
+        n = 0;
         for (i = 0; i < *(int *)(p + 0x170); i++, e += 0x1C) {
             if (*(unsigned char *)(e + 0x91) == 0 && *(unsigned char *)(e + 0x90) != 0) n++;
         }
@@ -1593,9 +1604,9 @@ void fn_8017431C(int arg0, int arg1)
         cam.m.a[3] = 0.0f; cam.m.a[4] = 1.0f; cam.m.a[5] = 0.0f;
         cam.m.a[6] = dir[0]; cam.m.a[7] = 0.0f; cam.m.a[8] = dir[2];
         PSVECNormalize(&cam.m.a[6], &cam.m.a[6]);
+        cam.m.a[2] = -cam.m.a[6];
         cam.m.a[0] = cam.m.a[8];
         cam.m.a[1] = 0.0f;
-        cam.m.a[2] = -cam.m.a[6];
         cam.v.a[0] = dir[0];
         cam.v.a[1] = dir[1];
         cam.v.a[2] = dir[2];
@@ -2513,162 +2524,170 @@ extern "C" void fn_80175D40(void *arg0) {
     return 0;
 }
 
-void fn_80176040(char *self, int a, int b)
+#pragma cplusplus on
+extern "C" void *getDeitySlot(int);
+extern "C" void applyForceAtPoint(void *, float *, float *);
+extern "C" void buildSceneLights(void *);
+extern "C" float PSVECMag(float *);
+extern "C" float lbl_80561AC0;
+extern "C" float fltAheadScale;
+extern "C" float fltMinDist;
+extern "C" float lbl_80561B10;
+extern "C" void fn_80176040(char *self, int a, int b)
 {
-int __repair_literal;
-
-  extern float getGameElapsedSeconds();
-  extern void *getDeitySlot();
-  extern void applyForceAtPoint(void *, float *, float *);
-  extern void buildSceneLights(void *);
-  extern float PSVECMag(float *);
-  extern float lbl_80561AC0;
-  extern float lbl_80561A44;
-  extern float lbl_80561A54;
-  extern float fltAheadScale;
-  extern float fltMinDist;
-  extern float fltOne;
-  extern float lbl_80561B10;
-  Vec3f sp20;
-  float sp14[3];
-  float sp8[3];
-  int n;
-  char *o;
-  char *ent;
-  char *ent2;
-  char *p;
-  int k;
-  int cnt;
-  char *q;
-  float f31;
-  float f;
-  float g;
-  float zero;
-  int i;
-  if ((*((Fn80176040Obj **) (self + (0x128 & 0xFFFFFFFF))))->vt->m20(*((void **) (self + 0x128)), a) == 0)
+  class ObjView {
+  public:
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual void f4();
+    virtual void f5();
+    virtual int m20(int);
+    virtual void f7();
+    virtual void f8();
+    virtual void f9();
+    virtual void m30(int);
+  };
+  struct Entry {
+    unsigned char f0;
+    unsigned char f1;
+    unsigned char pad[2];
+    int f4;
+    int f8;
+    int fC;
+    bool f10[8];
+    float f18;
+  };
+  struct CrushObj {
+    unsigned char pad0[0x90];
+    Entry entries[8];
+    int count;
+    unsigned char pad1[0x8];
+    float f17C;
+    float f180;
+    float f184;
+    float f188;
+    float f18C;
+    float f190;
+    unsigned char pad2[0x8];
+    float f19C;
+  };
+  CrushObj *o;
+  if ((*(ObjView **)(self + 0x128))->m20(a) == 0)
   {
     return;
   }
-  if ((*((Fn80176040Obj **) (self + 0x128)))->vt->m20(*((void **) (self + 0x128)), b) == 0)
+  if ((*(ObjView **)(self + 0x128))->m20(b) == 0)
   {
     return;
   }
+  int c = -1;
+  if (isPlayerTruck(a) != 0)
   {
-    int c = -1;
-    if (isPlayerTruck(a) != 0)
+    c = b;
+  }
+  else if (isPlayerTruck(b) != 0)
+  {
+    c = a;
+  }
+  if (c == -1)
+  {
+    return;
+  }
+  if (a == c)
+  {
+    a = b;
+  }
+  int n = rateTruckDirectionMatch((void *)a, c);
+  o = *(CrushObj **)(self + 0x128);
+  float zero = lbl_80561AC0;
+  o->f180 = zero;
+  o->f190 = zero;
+  if (n >= 1)
+  {
+    o->f188 = zero;
+    ((ObjView *)getDeitySlot(c))->m30(a);
+    updateTruckEffectSlots(c);
+    float f31 = sCurrentGameTime;
+    o->entries[c].f0 = 0;
+    o->entries[c].f18 = f31;
+    o->f180 = getGameElapsedSeconds(&o->f17C);
+    o->entries[a].f10[o->entries[a].f8++] = (n == 2);
+    if (n == 2)
     {
-      c = b;
+      o->entries[a].fC++;
     }
-    else
-      if (isPlayerTruck(b) != 0)
+    int cnt = 0;
+    char *q = (char *)o;
+    for (int i = 0; i < o->count; i++, q += 0x1C)
     {
-      c = a;
-    }
-    if (c == (-1))
-    {
-      return;
-    }
-    if (a == c)
-    {
-      a = b;
-    }
-    n = rateTruckDirectionMatch((void *) a, c);
-    o = *((char **) (self + 0x128));
-    zero = lbl_80561AC0;
-    *((float *) (o + 0x180)) = zero;
-    *((float *) (o + 0x190)) = zero;
-__repair_literal = 1;
-
-    if (n >= __repair_literal)
-    {
-      *((float *) (o + 0x188)) = zero;
-      p = (char *) getDeitySlot(c);
-      ((Fn80176040Obj *) p)->vt->m30(p, a);
-      updateTruckEffectSlots(c);
-      f31 = sCurrentGameTime;
-      ent = o + (c * 0x1C);
-      *((unsigned char *) (ent + 0x90)) = 0;
-      *((float *) (ent + 0xA8)) = f31;
-      *((float *) (o + 0x180)) = getGameElapsedSeconds(o + 0x17C, ent);
-      ent2 = o + (a * 0x1C);
-      k = *((int *) (ent2 + 0x98));
-      *((unsigned char *) ((ent2 + k) + 0xA0)) = n == 2;
-      *((int *) (ent2 + 0x98)) = k + 1;
-      if (n == 2)
+      if ((*(unsigned char *)(q + 0x91) == 0) && (*(unsigned char *)(q + 0x90) != 0))
       {
-        *((int *) (ent2 + 0x9C)) = (*((int *) (ent2 + 0x9C))) + 1;
-      }
-      cnt = 0;
-      q = o;
-      for (i = 0; i < (*((int *) (o + 0x170))); i++)
-      {
-        if (((*((unsigned char *) (q + 0x91))) == 0) && ((*((unsigned char *) (q + 0x90))) != 0))
-        {
-          cnt++;
-        }
-        q += 0x1C;
-      }
-
-      if (cnt == 0)
-      {
-        f = lbl_80561A44;
-        g = (*((float *) (o + 0x19C))) - f31;
-        f = (f > g) ? (f) : (g);
-        f = lbl_80561A54 + f;
-        if (f < lbl_80561A44)
-        {
-          g = f - lbl_80561A54;
-        }
-        else
-        {
-          g = lbl_80561A54 + f;
-        }
-        *((int *) ((o + 0x94) + (a * 0x1C))) = (int) g;
-      }
-      if (n == 2)
-      {
-        *((float *) (o + 0x190)) = getGameElapsedSeconds(o + 0x18C);
-        p = (char *) getRegisteredObject(a);
-        sp8[0] = (*((float *) (p + 0x60))) + ((*((float *) (p + 0x54))) * fltAheadScale);
-        sp8[1] = (*((float *) (p + 0x64))) + ((*((float *) (p + 0x58))) * fltAheadScale);
-        sp8[2] = (*((float *) (p + 0x68))) + ((*((float *) (p + 0x5C))) * fltAheadScale);
-        q = (char *) getRegisteredObject(c);
-        sp14[0] = sp8[0] - (*((float *) (q + 0x60)));
-        sp14[1] = sp8[1] - (*((float *) (q + 0x64)));
-        sp14[2] = sp8[2] - (*((float *) (q + 0x68)));
-        f = PSVECMag(sp14);
-        f = (fltMinDist > f) ? fltMinDist : f;
-        f = fltOne / f;
-        sp14[0] = sp14[0] * f;
-        sp14[1] = sp14[1] * f;
-        sp14[2] = sp14[2] * f;
-        f = (lbl_80561A78 * (*((float *) (q + 0xD4)))) / lbl_80561B10;
-        sp14[0] = sp14[0] * f;
-        sp14[1] = sp14[1] * f;
-        sp14[2] = sp14[2] * f;
-        sp14[1] = (lbl_80561B0C * (*((float *) (q + 0xD4)))) / lbl_80561B10;
-        sp20 = *((Vec3f *) (q + 0x60));
-        sp20.a[1] = sp20.a[1] + lbl_80561A54;
-        applyForceAtPoint(q, sp14, sp20.a);
-        buildSceneLights(q);
+        cnt++;
       }
     }
-    else
+    if (cnt == 0)
     {
-      f = getGameElapsedSeconds(o + 0x184) - (*((float *) (o + 0x188)));
-      i = 0;
-      if ((f >= lbl_80561A44) && (f < (*((float *) (o + 0x184)))))
+      float f = lbl_80561A44;
+      float g = o->f19C - f31;
+      f = (f > g) ? f : g;
+      f = lbl_80561A54 + f;
+      if (f < lbl_80561A44)
       {
-        i = 1;
+        g = f - lbl_80561A54;
       }
-      if (i == 0)
+      else
       {
-        *((float *) (o + 0x188)) = getGameElapsedSeconds(o + 0x184);
+        g = lbl_80561A54 + f;
       }
+      o->entries[a].f4 = (int)g;
+    }
+    if (n == 2)
+    {
+      Vec3f sp20;
+      float sp14[3];
+      float sp8[3];
+      o->f190 = getGameElapsedSeconds(&o->f18C);
+      char *p = (char *)getRegisteredObject(a);
+      sp8[0] = (*(float *)(p + 0x60)) + ((*(float *)(p + 0x54)) * fltAheadScale);
+      sp8[1] = (*(float *)(p + 0x64)) + ((*(float *)(p + 0x58)) * fltAheadScale);
+      sp8[2] = (*(float *)(p + 0x68)) + ((*(float *)(p + 0x5C)) * fltAheadScale);
+      char *q = (char *)getRegisteredObject(c);
+      sp14[0] = sp8[0] - (*(float *)(q + 0x60));
+      sp14[1] = sp8[1] - (*(float *)(q + 0x64));
+      sp14[2] = sp8[2] - (*(float *)(q + 0x68));
+      float mag = PSVECMag(sp14);
+      float inv = fltOne / ((fltMinDist > mag) ? fltMinDist : mag);
+      sp14[0] *= inv;
+      sp14[1] *= inv;
+      sp14[2] *= inv;
+      float scale = (lbl_80561A78 * (*(float *)(q + 0xD4))) / lbl_80561B10;
+      sp14[0] *= scale;
+      sp14[1] *= scale;
+      sp14[2] *= scale;
+      sp14[1] = (lbl_80561B0C * (*(float *)(q + 0xD4))) / lbl_80561B10;
+      sp20 = *(Vec3f *)(q + 0x60);
+      sp20.a[1] += lbl_80561A54;
+      applyForceAtPoint(q, sp14, sp20.a);
+      buildSceneLights(q);
+    }
+  }
+  else
+  {
+    float f = getGameElapsedSeconds(&o->f184) - o->f188;
+    int i = 0;
+    if ((f >= lbl_80561A44) && (f < o->f184))
+    {
+      i = 1;
+    }
+    if (i == 0)
+    {
+      o->f188 = getGameElapsedSeconds(&o->f184);
     }
   }
 }
-#pragma scheduling on
+#pragma cplusplus reset
 /* No-op placeholder. */
 /* Empty reserved slot (a bare blr) placed immediately ahead of fn_80176404, the .ctors initializer that resets the global config struct lbl_80430378 and its companion words in lbl_8055E398..; no decompiled code calls it, so this build leaves it without a body. */ void noopReservedInitStub(void) {
 }
