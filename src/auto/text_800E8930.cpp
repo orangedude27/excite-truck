@@ -4630,7 +4630,7 @@ extern "C" void FadeIn__Q44nw4r3snd6detail10BasicSoundFi(void* self, int frames)
             volume = sound->fadeEnd;
         else
             volume = sound->fadeStart + (float)elapsed * (sound->fadeEnd - sound->fadeStart) / (float)length;
-        int newFrames = (int)((float)frames * (lbl_80560FB4 - volume));
+        int newFrames = (int)((float)frames * (kFullVolume - volume));
         float fullVolume;
         float currentVolume;
         if (elapsed >= length)
