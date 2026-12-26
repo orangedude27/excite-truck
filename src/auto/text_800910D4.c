@@ -2455,7 +2455,7 @@ static void btm_esco_conn_rsp(UINT16 sco_inx, UINT8 hci_status, BD_ADDR bda, tBT
     btsnd_hcic_accept_conn(p_buf, bda, 0); /* accept it as a SCO link */
 }
 
-extern char lbl_803165FC[];
+extern char btmLinkScoBwStr[];
 extern char lbl_8031664C[];
 extern void btm_chg_all_acl_pkt_types(BOOLEAN);
 void btm_sco_chk_pend_unpark(UINT8 hci_status, UINT16 hci_handle, UINT8 mode);
