@@ -142,6 +142,7 @@ s32 fn_80246938(void) {
         s32 b;
     };
     s32 index;
+    struct MenuEntry *temp;
 
     index = getInputNibble();
     if (index >= 0 && index < 4) {
@@ -150,7 +151,7 @@ s32 fn_80246938(void) {
             struct TextObj textObj;
             struct MenuEntry items[4];
             struct MenuHeader menu;
-            void *pText = &textObj;
+            struct MenuEntry *temp2;
 
             textObj.f14 = 0;
             textObj.vt = lbl_80343720;
@@ -174,7 +175,9 @@ s32 fn_80246938(void) {
             items[2].flags = 0;
             items[2].id = 0;
 
-            items[3] = *(struct MenuEntry *)gMenuFooter;
+            temp2 = (struct MenuEntry *)gMenuFooter;
+            temp = temp2;
+            items[3] = *temp;
 
             menu = *(struct MenuHeader *)lbl_802FA378;
             menu.entries = items;
@@ -624,11 +627,9 @@ s32 fn_80246AE8(void) {
     void *textPtr;
 
     lbl_8055F25C = KERNEL_GetTimeMs();
-    do {
     frame.text.unk14 = 0;
     frame.text.vtable = (s32)lbl_80343780;
     textPtr = &frame.text;
-    } while (0);
     frame.text.artSet = ArtSetGet(lbl_80343970);
     lbl_80498908[0] = 0;
     frame.menu.entries[0].type = 5;
@@ -636,8 +637,8 @@ s32 fn_80246AE8(void) {
     frame.menu.entries[0].value = textPtr;
     frame.menu.entries[0].flags = 0;
     frame.menu.entries[0].id = 0;
-    frame.menu.entries[1].label = &lbl_8055BE90;
     frame.menu.entries[1].flags = 0x40;
+    frame.menu.entries[1].label = &lbl_8055BE90;
     frame.menu.entries[1].type = 3;
     frame.menu.entries[1].value = lbl_80498908;
     frame.menu.entries[1].id = 0;
@@ -821,8 +822,11 @@ s32 getActiveWindowMenuIndex(void);
 extern void *lbl_8055BEB0;
 extern s32 lbl_8055BEB8;
 extern s32 currentMenuIndex;
-#pragma scheduling on
+#pragma push
+#pragma processor gekko
 void fn_8024778C(void) {
+#pragma push
+#pragma scheduling 603
     s32 var_r31;
     s32 current;
     if (lbl_8055BEB8 != (current = currentMenuIndex)) {
@@ -847,17 +851,19 @@ void fn_8024778C(void) {
         break;
     case 2:
         if (validatePlayerGroupSlot(1) != 0) {
-            do { disableActiveWindowGroup(3); } while (0);
+            disableActiveWindowGroup(3);
         } else {
             hideActiveWindowGroup(3);
         }
         break;
     }
-    for (var_r31 = 0; var_r31 < 3; var_r31++) {
+    var_r31 = 0;
+    do {
         if (isCurrentPlayerGroupListValid(var_r31) == 0) {
             hideActiveWindowGroup(var_r31 + 0xB);
         }
-    }
+        var_r31 += 1;
+    } while (var_r31 < 3);
 }
 extern void* lbl_8055BEB0;
 extern s32 cachedWindowMenuIndex;
@@ -908,19 +914,16 @@ void fn_802478A4(void) {
     menu.entries[1].id = 0;
 
     menu.entries[2].type = 0;
-    menu.entries[2].label = 0x2A0 + lbl_80343270;
     menu.entries[2].value = 0;
     menu.entries[2].flags = 3;
     menu.entries[2].id = 0;
 
     menu.entries[3].type = 0;
-    menu.entries[3].label = lbl_80343270 + 0x2AC;
     menu.entries[3].value = 0;
     menu.entries[3].flags = 4;
     menu.entries[3].id = 0;
 
     menu.entries[4].type = 0;
-    menu.entries[4].label = lbl_80343270 + 0x2B8;
     menu.entries[4].value = 0;
     menu.entries[4].flags = 5;
     menu.entries[4].id = 0;
@@ -931,6 +934,9 @@ void fn_802478A4(void) {
     menu.entries[5].flags = -1;
     menu.entries[5].id = 0x1B;
 
+    menu.entries[2].label = lbl_80343270 + 0x2A0;
+    menu.entries[3].label = lbl_80343270 + 0x2AC;
+    menu.entries[4].label = lbl_80343270 + 0x2B8;
     menu.footer.v[0] = f0;
     menu.footer.v[1] = f1;
     menu.footer.v[2] = f2;
@@ -982,7 +988,7 @@ void fn_80247A0C(void) {
     var_r31 = 0;
     do {
         if (isCurrentPlayerSecondaryListValid(var_r31) == 0) {
-            hideActiveWindowGroup(var_r31 + 0xB);
+            do { hideActiveWindowGroup(var_r31 + 0xB); } while (0);
         }
         var_r31 += 1;
     } while (var_r31 < 2);
@@ -1061,7 +1067,7 @@ void fn_80247AD0(void) {
     menu.entries[3].label = lbl_80343550;
     menu.entries[2].label = lbl_80343544;
     header.v[1] = (s32)&menu;
-    do { runDescriptorUiFlow(header.v, -999, -999, 1); } while (0);
+    runDescriptorUiFlow(header.v, -999, -999, 1);
 }
 extern s32 countMandatoryChallengeGoals(void), getTutorialLevel(void), getResetRequestedFlag(void);
 extern s32 checkPlayerGroupListValid(s32);
@@ -1070,7 +1076,6 @@ extern unsigned char lbl_8055F270, lbl_8055F271;
 extern char lbl_803435A0[], lbl_802FA418[], lbl_8055BEC4, lbl_8055BEA0, lbl_8055BED0, lbl_8055BED8, lbl_8055BEE0, lbl_8055BEE8;
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling invalid_target
 int fn_80247C18() {
  struct Entry { s32 id; unsigned char enabled; char pad[3]; };
  struct Frame { s32 args[5]; s32 title; s32 pad[4]; s32 zero; struct Entry *entries; s32 count; s32 capacity; struct Entry data[10]; s32 items[75]; } frame;
@@ -1119,7 +1124,6 @@ int fn_80247C18() {
  frame.items[66] = 0; frame.items[65] = (s32)&lbl_8055BEE8; frame.items[67] = 0; frame.items[68] = 16; frame.items[69] = 0;
  frame.items[70] = gMenuFooter[0]; frame.items[71] = gMenuFooter[1]; frame.items[72] = gMenuFooter[2]; frame.items[73] = gMenuFooter[3]; frame.items[74] = gMenuFooter[4];
  for (;;) {
-   s32 result;
    if (lbl_8055F270) result = 3;
    else if (lbl_8055F271) result = 6;
    else {
@@ -1127,18 +1131,18 @@ int fn_80247C18() {
      frame.args[0] = table[1]; frame.args[1] = (s32)frame.items;
      result = ((s32 (*)(void *, s32, s32, s32))runDescriptorUiFlow)(frame.args, -999, -999, 1);
    }
-   if ((int)result == 3) {
+   if (result == 3) {
       result = ((s32 (*)(void))fn_802478A4)();
       if (result != -1) { lbl_8055F270 = 1; frame.entries = 0; frame.count = 0; frame.capacity = 0; return result; }
       lbl_8055F270 = 0;
-   } else if ((unsigned)result == 6) {
+   } else if (result == 6) {
       result = ((s32 (*)(void))fn_80247AD0)();
       if (result != -1) { lbl_8055F271 = 1; frame.entries = 0; frame.count = 0; frame.capacity = 0; return result; }
       lbl_8055F271 = 0;
    } else break;
  }
  frame.entries = 0; frame.count = 0; frame.capacity = 0;
- return 0;
+ return result;
 }
 #pragma pop
 
