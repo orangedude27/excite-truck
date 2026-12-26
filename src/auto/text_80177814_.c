@@ -1471,18 +1471,10 @@ extern "C" void fn_80179320(void)
     virtual void f2();
   };
   extern float animLerpFraction;
-  float initial = 1.0f;
-  register int offset;
-  register char *base = (char *) sRacerObjectTable;
-  register int i_1;
-  register int i_2;
-  register int i_3;
-  Element *object;
+  int i;
   int old;
-  int *field;
-  char *bytes;
   gRotationSweepIndex = 0;
-  animLerpFraction = initial;
+  animLerpFraction = 1.0f;
   gPendingTuningReset = 0;
   lbl_8055E458 = 0;
   resetTerrainWeights();
@@ -1507,54 +1499,35 @@ extern "C" void fn_80179320(void)
   fn_801B265C();
   resetRaceResultTables();
   enableAllCollisionGroups();
-  i_1 = 0;
-  offset = 0;
-  while (offset < registeredElementCount)
+  for (i = 0; i < registeredElementCount; i++)
   {
-    object = (Element *) *((void **) (((char *) registeredElements) + i_1));
-    object->f2();
-    offset += 1;
-    i_1 += 4;
+    ((Element *) registeredElements[i])->f2();
   }
-
   fn_801B2910();
   Camera_ResetSlots();
   if (isReplayPlayback() == 0)
   {
-    i_2 = (int) base;
-    offset = 0;
-    while (offset < ((int) sRecordPlayerCount))
+    for (i = 0; i < (int) sRecordPlayerCount; i++)
     {
-      old = *((int *) i_2);
-      cameraSetWantedSubject(old, offset);
-      offset += 1;
-      i_2 += 4;
+      cameraSetWantedSubject(((int *) &s_sub384Init)[i], i);
     }
-
   }
-  i_3 = (int) (base + 0x10);
-  offset = 0;
-  do
+  for (i = 0; i < 4; i++)
   {
-    memset((void *) i_3, 0, 8);
-    offset += 1;
-    i_3 += 8;
+    memset(s_carEventInit[i], 0, 8);
   }
-  while (offset < 4);
-  bytes = base + 0x32F0;
-  for (offset = 0; offset < 8; offset++)
+  for (i = 0; i < 8; i++)
   {
-    bytes[offset * 0x108] = 0;
+    s_stateBuf32F0[i * 0x108] = 0;
   }
-  mpClientEmptySessionResetStub(base + 0x32F0);
+  mpClientEmptySessionResetStub(s_stateBuf32F0);
   resetDamageCarInfoTable();
   if (gameLoopWantsRestart() == 0)
   {
-    field = (int *) (base + 0x2C0);
-    field[4] = 0;
-    *(((char *) field) + 0x14) = 1;
-    field[7] = 0;
-    field[6] = 0;
+    s_weatherInit[4] = 0;
+    ((char *) s_weatherInit)[0x14] = 1;
+    s_weatherInit[7] = 0;
+    s_weatherInit[6] = 0;
   }
   old = raceStepCount;
   raceStepCount = old + 1;
