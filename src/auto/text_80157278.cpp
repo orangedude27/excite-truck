@@ -3009,7 +3009,7 @@ struct BonusTracker {
     virtual void v13(s32);   // 0x3C what the group forwards (broadcastEventToTrackers); the air tracker flushes its progress here
     virtual void v14();
     virtual void v15();
-    virtual void drawToDisplay(void* display);  // 0x48 write this tracker's line into the bonus popup (fn_8015DD9C)
+    virtual void drawToDisplay(void* display);  // 0x48 write this tracker's line into the bonus popup (drawBonusTrackerLine)
     virtual s32 getRecordCount();  // 0x4C records this tracker holds
     virtual void v18();
     virtual void v19();
@@ -4152,7 +4152,7 @@ static inline s32 fn8015DD9CSumInt(Unk801577F0* arg0) {
  for(;i<arg0->mCount;i++) sum+=*(s32*)(arg0->mData+i*0x38+4);
  return sum;
 }
-extern "C" void fn_8015DD9C(const Unk801577F0* arg0, void* arg1) {
+extern "C" void drawBonusTrackerLine(const Unk801577F0* arg0, void* arg1) {
  struct Obj {
  virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3(); virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7(); virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11(); virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15(); virtual s32 v16(); virtual s32 v17(); virtual s32 v18(); virtual s32 v19(); virtual s32 v20(); virtual s32 v21(); virtual s32 v22(); virtual s32 v23(); virtual s32 v24(); virtual s32 v25(); virtual s32 v26(); virtual s32 v27(); virtual s32 v28(); virtual s32 v29();
  };
