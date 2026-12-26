@@ -4,7 +4,6 @@
 extern float lbl_80562708;
 extern float sUnitScale;
 extern float sMinDirLength;
-void fn_801B7760(int, int, float, float);
 #pragma dont_inline applyPathSample
 void applyPathSample(int, int, int, float, float, float);
 double mslSqrt(float);
