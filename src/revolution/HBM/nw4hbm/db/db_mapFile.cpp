@@ -43,6 +43,8 @@ MapFileHandle MapFile_Regist(void* buffer, void* mapDataBuf, OSModuleInfo* modul
     return pMapFile;
 }
 
+/* Hooks a map file into the lookup list: main-executable maps go first, module
+   maps right after them, so the executable's symbols win over module symbols. */
 static void MapFile_Append_(MapFile* pMapFile) {
     NW4HBMAssertPointerNonnull(pMapFile);
 
