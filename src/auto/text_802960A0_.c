@@ -202,7 +202,7 @@ __declspec(section ".sdata") extern char v2PropName[];
 __declspec(section ".sdata") extern char alphaPropName[];
 __declspec(section ".sdata") extern char redPropName[];
 __declspec(section ".sdata") extern char greenPropName[];
-__declspec(section ".sdata") extern char lbl_8055CA14[];
+__declspec(section ".sdata") extern char bluePropName[];
 __declspec(section ".sdata") extern char lbl_8055CA1C[];
 __declspec(section ".sdata") extern char lbl_8055CA24[];
 extern float lbl_80564550;
@@ -250,9 +250,9 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
         *word &= 0xFFFF00FF;
         *word |= ((Node *)node)->getInt(greenPropName) << 8;
     }
-    if (((Node *)node)->has(lbl_8055CA14)) {
+    if (((Node *)node)->has(bluePropName)) {
         *word &= 0xFFFFFF00;
-        *word |= ((Node *)node)->getInt(lbl_8055CA14);
+        *word |= ((Node *)node)->getInt(bluePropName);
     }
     if (((Node *)node)->has(texPropName))
         *(int *)((char *)arg0 + 0x18) = RegisterTextureByName(((Node *)node)->getObject(texPropName), 0);
