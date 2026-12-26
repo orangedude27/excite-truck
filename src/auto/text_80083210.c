@@ -8641,11 +8641,11 @@ tBTM_STATUS BTM_ReadRSSI(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
     /* Read the RSSI of the ACL link to remote_bda: log the request, reject if a
        read is already pending or the device is unknown, then issue the HCI read
        and report success/failure through the RSSI completion slot. */
-    extern char lbl_80315F4C[];
+    extern char btmReadRssiLogStr[];
     u8 *aclRecord;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        bteLogMsg6(0xD0002, lbl_80315F4C,
+        bteLogMsg6(0xD0002, btmReadRssiLogStr,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
