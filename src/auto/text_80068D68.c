@@ -1,6 +1,6 @@
-unsigned char s_wudCB_bss[0x6F8];
-unsigned char s_wudScArray_bss[0x570];
-unsigned char s_wudWork_bss[0x60];
+static unsigned char s_wudCB_bss[0xC68];
+static unsigned char s_wudWork_bss[0x60];
+static unsigned char s_wudScArray_bss[0x570];
 extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char gWudDevInfo[];
 extern unsigned char gHiddControlBlock[];
@@ -29785,7 +29785,7 @@ void fn_8006BAD8(u32 event, u8 *data)
         }
         if (pInfo == 0 || (intr = OSDisableInterrupts(), linked = s_wudCB_bss[0x665], OSRestoreInterrupts(intr), linked == 4)) {
             btm_remove_acl(data);
-            debugPrint((char *)strings + 0x86c, (pInfo == 0) ? (char *)strings + 0x894 : (char *)strings + 0x8a0, data[0], data[1], data[2], data[3], data[4], data[5]);
+            debugPrint((char *)strings + 0x86c, (pInfo != 0) ? (char *)strings + 0x8a0 : (char *)strings + 0x894, data[0], data[1], data[2], data[3], data[4], data[5]);
             break;
         }
         st = 3;
