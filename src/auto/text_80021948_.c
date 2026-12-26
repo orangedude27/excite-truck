@@ -24,11 +24,11 @@ void tipsCameraDefaultCtor(void) {
 }
 
 static inline void SubBlock_split(SubBlock *ths, unsigned int sz) {
+    Block *bp = (Block *)(((unsigned int)ths->block & ~1) | 1);
     unsigned int origsize = ths->size & ~7;
     int isfree = !(ths->size & 2);
     int isprevalloc = ths->size & 4;
     SubBlock *np = (SubBlock *)((unsigned char *)ths + sz);
-    Block *bp = (Block *)(((unsigned int)ths->block & ~1) | 1);
     int this_alloc;
 
     ths->block = bp;
@@ -75,81 +75,42 @@ static inline void Block_unlink(Block *ths, SubBlock *sb) {
 }
 
 void *Block_subBlock(void *arg0, unsigned int size, unsigned int *outMax) {
-    unsigned int *heap = (unsigned int *)arg0;
-    unsigned int *head;
-    unsigned int *blk;
-    unsigned int *newb;
-    unsigned int cur, maxSize;
-    unsigned int w0, rem, t;
-    int hasNext, nextBit;
-    unsigned char *end;
+    Block *ths = (Block *)arg0;
+    SubBlock *st;
+    SubBlock *sb;
+    unsigned int sb_size;
+    unsigned int max_found;
 
-    head = *(unsigned int **)((unsigned char *)heap + (heap[3] & ~7) - 4);
-    if (head == 0) {
-        heap[2] = 0;
+    st = *(SubBlock **)((unsigned char *)ths + (ths->size & ~7) - 4);
+    if (st == 0) {
+        ths->max_size = 0;
         return 0;
     }
-    blk = head;
-    cur = blk[0] & ~7;
-    maxSize = cur;
-    while (cur < size) {
-        blk = (unsigned int *)blk[3];
-        cur = blk[0] & ~7;
-        if (maxSize < cur) maxSize = cur;
-        if (head == blk) {
-            heap[2] = maxSize;
-            if (outMax != 0) *outMax = maxSize - 8;
+    sb = st;
+    sb_size = sb->size & ~7;
+    max_found = sb_size;
+    while (sb_size < size) {
+        sb = sb->next;
+        sb_size = sb->size & ~7;
+        if (max_found < sb_size)
+            max_found = sb_size;
+        if (sb == st) {
+            ths->max_size = max_found;
+            if (outMax != 0)
+                *outMax = max_found - 8;
             return 0;
         }
     }
-    if (cur - size >= 0x50) {
-      unsigned int *newb;
-        newb = (unsigned int *)((unsigned char *)blk + size);
-        w0 = blk[0];
-        t = (blk[1] & ~1) | 1;
-        rem = w0 & ~7;
-        blk[1] = t;
-        hasNext = !(w0 & 2);
-        blk[0] = size;
-        if (w0 & 4) blk[0] |= 4;
-        nextBit = !hasNext;
-        if (nextBit) {
-            blk[0] |= 2;
-            newb[0] |= 4;
-        } else {
-            newb[-1] = size;
-        }
-        newb[1] = t;
-        rem = rem - size;
-        newb[0] = rem;
-        if (nextBit) newb[0] |= 4;
-        if (nextBit) {
-            newb[0] |= 2;
-            *(unsigned int *)((unsigned char *)newb + rem) |= 4;
-        } else {
-            *(unsigned int *)((unsigned char *)newb + rem - 4) = rem;
-        }
-        if (hasNext) {
-            unsigned int *n = (unsigned int *)blk[3];
-            newb[3] = (unsigned int)n;
-            n[2] = (unsigned int)newb;
-            newb[2] = (unsigned int)blk;
-            blk[3] = (unsigned int)newb;
-        }
+    if (sb_size - size >= 0x50)
+        SubBlock_split(sb, size);
+    *(SubBlock **)((unsigned char *)ths + (ths->size & ~7) - 4) = sb->next;
+    {
+        unsigned int w0 = sb->size;
+        sb->size = w0 | 2;
+        *(unsigned int *)((unsigned char *)sb + (w0 & ~7)) |= 4;
     }
-    *(unsigned int **)((unsigned char *)heap + (heap[3] & ~7) - 4) = (unsigned int *)blk[3];
-    w0 = blk[0];
-    blk[0] = w0 | 2;
-    *(unsigned int *)((unsigned char *)blk + (w0 & ~7)) |= 4;
-    end = (unsigned char *)heap + (heap[3] & ~7);
-    if (*(unsigned int **)(end - 4) == blk) *(unsigned int **)(end - 4) = (unsigned int *)blk[3];
-    if (*(unsigned int **)(end - 4) == blk) {
-        *(unsigned int *)(end - 4) = 0;
-        heap[2] = 0;
-    } else {
-        ((unsigned int *)blk[3])[2] = blk[2];
-        ((unsigned int *)blk[2])[3] = blk[3];
-    }
-    if (outMax != 0) *outMax = (blk[0] & ~7) - 8;
-    return blk;
+    Block_unlink(ths, sb);
+    if (outMax != 0)
+        *outMax = (sb->size & ~7) - 8;
+    return sb;
 }
