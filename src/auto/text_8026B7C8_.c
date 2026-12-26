@@ -9,14 +9,17 @@ extern unsigned char jumpCamCircles[];
 extern unsigned char lbl_8055F4B8;
 extern unsigned int lbl_8055F4C0;
 extern int lbl_8055F4C4;
+#pragma push
+#pragma scheduling 603
 void fn_8026B7C8(void) {
     fn_8000D838(&lbl_8055F4B8);
     lbl_8055F4C0 = 0xFFFF0000;
-    *(int *)(lbl_8049A010 + 0) = 0;
     *(int *)(lbl_8049A010 + 4) = 0x7B;
+    *(int *)(lbl_8049A010 + 0) = 0;
     *(int *)(lbl_8049A010 + 8) = 0;
     *(int *)(lbl_8049A010 + 0xC) = 0;
     *(int *)(lbl_8049A010 + 0x10) = 0;
     lbl_8055F4C4 = 0x7F000000;
-    fn_8002F53C(&jumpCamCircles, jumpCamCircleSlotCtor, 0, 0xC, 0x10, &lbl_8049A010);
+    fn_8002F53C(jumpCamCircles, jumpCamCircleSlotCtor, 0, 0xC, 0x10);
 }
+#pragma pop
