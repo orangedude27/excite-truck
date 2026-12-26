@@ -23,3 +23,7 @@ void fn_8026B7C8(void) {
     fn_8002F53C(jumpCamCircles, jumpCamCircleSlotCtor, 0, 0xC, 0x10);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8026B7C8_0)(void) = fn_8026B7C8;
+#pragma force_active reset
