@@ -30,7 +30,7 @@ extern "C" {
     double atof(const char *);
     char *strchr(const char *, int);
     float getDifficultySettingFloat(const char *);
-    extern char strConfigKey, lbl_8055A178, lbl_8055A180, lbl_8055A188;
+    extern char strConfigKey, strRjPlonKey, lbl_8055A180, lbl_8055A188;
     extern float lbl_805618A4, lbl_805618A8, lbl_805618AC, lbl_805618B0, lbl_805618B4;
     extern float lbl_805618B8, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
 }
@@ -310,7 +310,7 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0x48) = value;
     value = obj->getFloatDefault("speedboost_plon", lbl_805618B0);
     *(float *)((char *)&gTuningParams + 0x64) = value;
-    value = obj->getFloatDefault(&lbl_8055A178, lbl_805618B0);
+    value = obj->getFloatDefault(&strRjPlonKey, lbl_805618B0);
     *(float *)((char *)&gTuningParams + 0x68) = value;
     value = obj->getFloatDefault("turbo_enabled_throttle", lbl_805618B4);
     *(float *)((char *)&gTuningParams + 0x50) = value;
