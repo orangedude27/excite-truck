@@ -269,19 +269,16 @@ extern "C" void buildAchievementCounterValues(void) {
         ValueNode_8001EFF0 *obj;
         s32 i;
         SrcCoef *p;
-        s32 n;
+        u32 n;
         ValueNode_8001EFF0 *child;
     } l;
 
     l.base = lbl_802FDE68;
     l.p = (SrcCoef*)(l.base + 0xC8);
-    l.n = 0;
-    __repair_rows: {
+    for (l.n = 0; l.n < 8; l.n++) {
         l.p->unk8 = getLocalizedText(l.p->unk4);
-        l.n++;
         l.p++;
     }
-if ((u32)l.n < 8) goto __repair_rows;
     sAchvValueFile = getQuietValueFile(l.base + 0x148);
     if (sAchvValueFile != 0) {
         l.p = (SrcCoef*)(l.base + 0xC8);
@@ -651,9 +648,9 @@ extern void *resolveRecordName(const char *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 int getAchievementStatTotal(int arg0, const char *arg1) {
-    char *name;
-    register int total;
     int offset;
+    char *name;
+    int total;
     char *region;
     char *nameTable;
     char *valueTable;
@@ -686,11 +683,14 @@ int getAchievementStatTotal(int arg0, const char *arg1) {
     region = sPendingAchievementsBlock;
     nameTable = region + 0x50;
     valueTable = region + offset;
-    for (i = 0; (unsigned int)i < 0x32; i++) {
+    {
+    int j;
+    for (j = 0; (unsigned int)j < 0x32; j++) {
         if (stricmp(nameTable, name) == 0)
             total += *(int *)(valueTable + 0x70);
         nameTable += 0x28;
         valueTable += 0x28;
+    }
     }
     return total;
 }
