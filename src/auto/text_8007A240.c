@@ -2305,14 +2305,14 @@ tBTM_STATUS BTM_SetDeviceClass(DEV_CLASS dev_class) {
 
 tBTM_STATUS BTM_VendorSpecificCommand(UINT16 opcode, UINT8 param_len, UINT8 *p_param_buf, tBTM_VSC_CMPL_CB *p_cb)
 {
-    extern char lbl_8031615C[];
+    extern char btmVendorSpecCmdLogStr[];
     extern char lbl_8031619C[];
     void *buffer;
     UINT8 *btmCb;
 
     /* Sends a vendor-specific HCI command, logging and rejecting if a previous command is still pending. */
     if (btmControlBlock[0x27C0] >= 4) {
-        bteLogMsg2(0xD0003, lbl_8031615C, opcode, param_len);
+        bteLogMsg2(0xD0003, btmVendorSpecCmdLogStr, opcode, param_len);
     }
     btmCb = btmControlBlock;
     if (btmCb[0x650] != 0) {
