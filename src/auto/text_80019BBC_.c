@@ -43,7 +43,7 @@ extern char lbl_802FD618[];
 extern char s_mapsf_art[];
 extern char lbl_802FD6C0[];
 extern char sTruckDrawRecords[];
-extern char lbl_80558C70[8];
+extern char s_width_key[8];
 extern char lbl_80558C78[8];
 extern char lbl_80558C80[8];
 extern char lbl_80558C88[8];
@@ -170,7 +170,7 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  resource=getValueFile(alloc);
  node=((Res*)resource)->get(s_TrackMap);
  if(node) {
- *(float*)(p+40)=((Res*)node)->f(lbl_80558C70);
+ *(float*)(p+40)=((Res*)node)->f(s_width_key);
  *(float*)(p+28)=((Res*)node)->f(s_tex_size);
  xy.bits=((Res*)node)->vec(lbl_80558C78);
  { float y=xy.f[1]; float x=xy.f[0];
@@ -843,7 +843,7 @@ __repair_addr = (char *)((char *)shape + 8);
 extern char lbl_802FD618[];
 extern char s_mapsf_art[];
 extern char lbl_802FD6C0[];
-extern char lbl_80558C70[8];
+extern char s_width_key[8];
 extern char lbl_80558C78[8];
 extern char lbl_80558C80[8];
 extern char lbl_80558C88[8];
