@@ -3524,8 +3524,7 @@ extern "C" void scoreBonusValue(Unk801577F0* arg0, f32* scoreVal) {
 extern "C" u32 alwaysTrueCallbackStub(void) { return 1; }
 
 #pragma push
-#pragma processor 750
-#pragma scheduling off
+#pragma scheduling on
 extern "C" s32 fn_8015CC30(void *arg0) {
     f32 value = *(f32*)((u8*)arg0 + 0x250);
     f32 roundedValue;
@@ -3791,29 +3790,28 @@ extern "C" s32 getPendingScoreCount(void* object) {
 // Trivial callback stub in this vtable group; always returns 1 (true), like alwaysTrueStubB.
 extern "C" u32 alwaysTrueStubC(void) { return 1; }
 
-extern "C" volatile unsigned long long fn_8015D384(Unk801577F0 *arg0)
-{
-  s32 count = arg0->m260;
-  s32 zero = 0;
-  arg0->m264 = zero;
-  if (count > 0)
-  {
-    void *resource = *((void **) (((u8 *) arg0) + 0x258));
-    if (resource != 0)
-    {
-      pushAwardStatEvent(resource, *((s32 *) (((u8 *) arg0) + 4)));
+#pragma push
+#pragma scheduling 603
+#pragma processor 750
+extern "C" void fn_8015D384(Unk801577F0* arg0) {
+    f32 f;
+    s32 count = arg0->m260;
+    arg0->m264 = 0;
+    if (count > 0) {
+        void* r3 = *(void**)((u8*)arg0 + 0x258);
+        if (r3 != 0) {
+            ((void (*)(void*, s32, s32))pushAwardStatEvent)(r3, arg0->m4, count);
+        }
+        arg0->m260 = 0;
+        Unk801577F0* self = arg0;
+        f32 a = F32_ZERO;
+        f = F32_ONE;
+        self->m254 = a;
+        self->m25c = f;
+        self->v31();
     }
-    arg0->m260 = 0;
-    f32 z5c;
-    f32 z54;
-    z54 = F32_ZERO;
-    z5c = F32_ONE;
-    arg0->m254 = z54;
-    arg0->m25c = z5c;
-    arg0->v31();
-  }
 }
-
+#pragma pop
 /* Void twin of finalizeBonusAccumulator: finalize the bonus accumulator
  * (m25c * v18(v21())) via the subclass hooks v33/v31, clear the pending count
  * (m264) and reset the multiplier m25c to 1.0f, without returning the applied value. */
@@ -3870,8 +3868,11 @@ extern "C" s32 fn_8015D504(Unk801577F0* arg0, s32 arg1) {
     for (; i < count; i++) {
         s32 value = *(s32*)((u8*)arg0->mData + offset + 0x14);
         if (arg1 < value) goto out;
-        if (value < 0) goto out;
-        offset += 0x38;
+        if (value >= 0) {
+            offset += 0x38;
+        } else {
+            goto out;
+        }
     }
     i = 0;
 out:
