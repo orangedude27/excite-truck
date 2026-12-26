@@ -5,7 +5,7 @@ struct RenderWords5 { unsigned int words[5]; };
 struct RenderWords3 { unsigned int words[3]; };
 extern int sAchievementCounterIds[];
 extern char lbl_80344FE0[];
-extern char lbl_80345098[];
+extern char sAchievementRowWidget[];
 extern float lbl_80498EAC[3];
 extern float lbl_8055F398;
 extern float lbl_80563AEC;
@@ -914,7 +914,7 @@ extern "C" void fn_8025A204(void) {
         if (*entry == 0) f = lbl_80563AF4;
         else f = lbl_80563AF8;
         state.state = zero;
-        text = lbl_80345098;
+        text = sAchievementRowWidget;
         state.index = index;
         state.object = *entry;
         state.fade = f;
@@ -1024,7 +1024,7 @@ void runAchievementBannerMenu(void) {
     while (running != 0) {
         state.state = zero;
         objectValue = sAchievementCounterIds[index * 2];
-        text = lbl_80345098;
+        text = sAchievementRowWidget;
         state.index = index;
         state.object = objectValue;
         state.fade = base;
