@@ -447,7 +447,7 @@ extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
 #pragma unroll reset
 #pragma optimize_for_size reset
 #pragma push
-extern "C" void copyTexCoordAry(nw4hbm::lyt::detail::TexCoordAry *self, const void *pResTexCoord, u8 texCoordNum) {
+/* Copy texCoordNum 4-vertex-per-entry texture coords from a resource block into the array, asserting the count fits mCap and raising mTop. */ extern "C" void copyTexCoordAry(nw4hbm::lyt::detail::TexCoordAry *self, const void *pResTexCoord, u8 texCoordNum) {
     if (texCoordNum > self->mSize) {
         Panic__Q26nw4hbm2dbFPCciPCce(sLytCommonCppFile, 0xA1, sTexCoordCapAssertMsg);
     }
