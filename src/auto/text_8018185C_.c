@@ -111,10 +111,10 @@ extern char lbl_803325E8[];
 void resetHookNoop(void);
 void __AXDSPInitCallback_801AFC38(void);
 void destroyVehiclePools(void);
-extern float sDirtyTruckParams[];
-extern float normalTruckParams[];
-extern float alternateTruckParams[];
-extern float gCarTable[];
+float gCarTable[8];
+float normalTruckParams[10];
+float sDirtyTruckParams[8];
+float alternateTruckParams[16];
 extern unsigned char gLfoModeFlag;
 extern const float lbl_80561CC4;
 extern const float lbl_80561CC8;
@@ -3456,8 +3456,8 @@ extern float lbl_80561E60, lbl_80561EE4;
 
 extern "C" int fn_8018BA54(void *arg0, void *arg1)
 {
-  float temp_f0;
   float second_offset;
+  float temp_f0;
   float temp_f0_2;
   float temp_f0_3;
   float temp_f0_4;
@@ -3523,8 +3523,8 @@ extern "C" int fn_8018BA54(void *arg0, void *arg1)
   value3 = lbl_80561CDC + (lbl_80561CAC + (lbl_80561F60 * lbl_80561CD0));
   *((signed char *) (((char *) arg1) + 0x24)) = (signed char) color;
   *((signed char *) (((char *) arg1) + 0x3C)) = (0, (signed char) value3);
-  ret = *((void **) (((char *) arg0) + ((0, 0x270)))); obj=(void *)ret;
-  ret = ((void *(*)(void *))(*(void ***)obj)[6])(obj);
+  obj = *((void **) (((char *) arg0) + ((0, 0x270))));
+  ret = ((BA54CallObj *) obj)->method4();
   *((int *) (((char *) arg1) + 0x40)) = ((int (*)(void *, void *)) samplePathNodeValue)(ret, ((char *) ret) + 4);
   if ((*((unsigned char *) (((char *) arg1) + 0x3C))) == 0)
   {
