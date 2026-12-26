@@ -459,7 +459,7 @@ extern float sBeamWidth;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801CFF18(void *arg0, float *arg1)
+void drawMeshWireframeBeams(void *arg0, float *arg1)
 {
   unsigned int m[12];
   float scratch[12];

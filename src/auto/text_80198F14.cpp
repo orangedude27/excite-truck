@@ -171,7 +171,7 @@ extern "C" void dispatchNotifyInterface(void*);
 extern "C" void notifySolid(s32);
 extern "C" void appendObjectEventRecord(s32, s32*, s32);
 extern "C" s32 releaseResourceEntry(void*, void*, s32);
-extern "C" s32 fn_801CFF18(s32, s32);
+extern "C" s32 drawMeshWireframeBeams(s32, s32);
 extern "C" void notifyListeners(void);
 extern "C" void releaseResourceHandle(void);
 extern "C" s32 MeshRayCast_801CF828(s32, s32, s32, s32, s32);
@@ -1288,8 +1288,17 @@ static inline f32 fn_8019AC44_max(f32 a, f32 b) {
 }
 
 extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
+    struct VtblObj {
+        virtual void unused0() {}
+        virtual void unused1() {}
+        virtual void unused2() {}
+        virtual void unused3() {}
+        virtual void unused4() {}
+        virtual void slot7(Vec*, Vec*, s32, s32) {}
+        virtual void slot8(s32, Vec*, Vec*, s32, s32, s32, f32) {}
+    };
     Vec work[64]; s32 count, sp8; Vec p70,p64,delta,p4c,p40,p34,p28,p1c,p10;
-    f32 dot,mag,limit,scale,varf1,f31,dx,dy,dz,tx,ty,tz,ux,uy,uz,vx,vy,vz,pz,py,px; void* body=*(void**)((u8*)arg0+4);
+    f32 dot,mag,limit,scale,varf1,f31,dx,dy,dz,tx,ty,tz,ux,uy,uz,vx,vy,vz,px,py,pz; void* body=*(void**)((u8*)arg0+4);
     if (trackMesh!=0) { count=0x40; fn_801CF080((s32)trackMesh,arg1,work,&count,0,farg0); Vec *wp = work; for(s32 i=0;i<count;wp++,++i) fn_8019A820(arg0,arg1,(s32)wp,0x6e,0,farg0); }
     if (probeContactTwice((u8*)body+0x6c,arg1,&p70,(s32)&p64,(s32)&sp8,farg0)!=0) {
         dx=((Vec*)arg1)->x-p70.x; dy=((Vec*)arg1)->y-p70.y; dz=((Vec*)arg1)->z-p70.z; delta.x=dx; delta.y=dy; delta.z=dz;
@@ -1297,9 +1306,9 @@ extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
         farg0=f31* *(f32*)((u8*)arg0+0x10); dot=-PSVECDotProduct(&p4c,&p64);
         px=p64.x; pz=p64.z; py=p64.y;
         tx = px * farg0;
-        uz = p4c.z + pz * dot;
-        uy = p4c.y + py * dot;
         ux = p4c.x + px * dot;
+        uy = p4c.y + py * dot;
+        uz = p4c.z + pz * dot;
         ty = py * farg0;
         p40.x = tx;
         tz = pz * farg0;
@@ -1309,24 +1318,23 @@ extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
         vy = uy * lbl_8056231C;
         p40.z = tz;
         vz = uz * lbl_8056231C;
-        ((Vec*)arg2)->x+=vx; ((Vec*)arg2)->y+=vy; ((Vec*)arg2)->z+=vz;
         p34.y = uy; p34.z = uz;
+        ((Vec*)arg2)->x+=vx; ((Vec*)arg2)->y+=vy; ((Vec*)arg2)->z+=vz;
         mag=PSVECMag((Vec*)arg2); if(mag>lbl_80562320){scale=lbl_80562320/mag;((Vec*)arg2)->x*=scale;((Vec*)arg2)->y*=scale;((Vec*)arg2)->z*=scale;}
-        p28.y=p34.y*lbl_80562324; p28.x=p34.x*lbl_80562324; p28.z=p34.z*lbl_80562324;
-        limit=lbl_80562328* *(f32*)((u8*)body+0xd4); p28.x+=((Vec*)arg2)->x*limit;p28.z+=((Vec*)arg2)->z*limit;p28.y+=((Vec*)arg2)->y*limit;
+        p28.x=p34.x*lbl_80562324; p28.y=p34.y*lbl_80562324; p28.z=p34.z*lbl_80562324;
+        limit=lbl_80562328* *(f32*)((u8*)body+0xd4); p28.x+=((Vec*)arg2)->x*limit; p28.y+=((Vec*)arg2)->y*limit; p28.z+=((Vec*)arg2)->z*limit;
         mag=PSVECMag(&p28); scale=farg0* *(f32*)((u8*)arg0+0x14); scale = (scale > lbl_80562320) ? scale : lbl_80562320;
         if(mag>scale){limit=scale/mag;p28.x*=limit;p28.y*=limit;p28.z*=limit;}
         p40.x+=p28.x;p40.y+=p28.y;p40.z+=p28.z;
-        dot=-PSVECDotProduct((Vec*)((u8*)body+0x124),&p64)*farg0*lbl_8056232C;
+        dot=farg0*-PSVECDotProduct((Vec*)((u8*)body+0x124),&p64)*lbl_8056232C;
         p1c.x=p64.x*dot;p1c.y=p64.y*dot;p1c.z=p64.z*dot;
         applySpinImpulse(body,&p1c);
-        { typedef void(*Call)(void*,Vec*,Vec*,s32,s32); Call call=(Call)(*(u32*)(*(u32*)arg0+0x1c)); call(arg0,&p40,&p70,sp8,0); }
+        ((VtblObj*)arg0)->slot7(&p40,&p70,sp8,0);
         scale=lbl_80562330*fn_8019DF88((u8*)body+0x60,(f32*)&p4c,(void*)((u8*)body+0x148),(f32*)&p70,(f32*)&p64,*(f32*)((u8*)body+0xd4),s_floatZero);
         if(scale>s_floatZero){
             p10.x=p64.x*scale;p10.y=p64.y*scale;p10.z=p64.z*scale;
             varf1=lbl_805622D4; varf1 = (varf1 > f31) ? varf1 : f31;
-            typedef void(*Call2)(void*,s32,Vec*,Vec*,s32,s32,s32,f32);
-            Call2 c=(Call2)(*(u32*)(*(u32*)arg0+0x20));c(arg0,0,&p10,&p70,sp8,0,0,varf1);
+            ((VtblObj*)arg0)->slot8(0,&p10,&p70,sp8,0,0,varf1);
             fn_801B34DC(arg0,0,&p70,&p10,&p64,sp8);
         }
     } else {f32 s=s_floatZero;((Vec*)arg2)->x=s;((Vec*)arg2)->y=s;((Vec*)arg2)->z=s;}
@@ -1533,37 +1541,66 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
         Abend_Log(dbg, local.x, local.y, local.z, *(f32 *)((u8 *)arg1 + 0x24), *(f32 *)((u8 *)arg1 + 0x28), *(f32 *)((u8 *)arg1 + 0x2c));
     }
     {
-        f32 lim = *(f32 *)((u8 *)arg1 + 0x24);
-        f32 v = (lim < local.x) ? lim : local.x;
-        local.x = (v > -lim) ? v : -lim;
-        lim = *(f32 *)((u8 *)arg1 + 0x28);
-        v = (lim < local.y) ? lim : local.y;
-        local.y = (v > -lim) ? v : -lim;
-        lim = *(f32 *)((u8 *)arg1 + 0x2c);
-        v = (lim < local.z) ? lim : local.z;
-        local.z = (v > -lim) ? v : -lim;
+        f32 hi = *(f32 *)((u8 *)arg1 + 0x24);
+        f32 lo = -hi;
+        f32 v = (hi < local.x) ? hi : local.x;
+        local.x = (v > lo) ? v : lo;
+        hi = *(f32 *)((u8 *)arg1 + 0x28);
+        lo = -hi;
+        v = (hi < local.y) ? hi : local.y;
+        local.y = (v > lo) ? v : lo;
+        hi = *(f32 *)((u8 *)arg1 + 0x2c);
+        lo = -hi;
+        v = (hi < local.z) ? hi : local.z;
+        local.z = (v > lo) ? v : lo;
     }
     {
         f32 *src = &local.x;
         f32 *dst = &point.x;
         if (dst == src) {
-            f32 x = src[0], y = src[1], z = src[2];
-            dst[0] = (z * m[6]) + ((x * m[0]) + (y * m[3]));
-            dst[1] = (z * m[7]) + ((x * m[1]) + (y * m[4]));
-            dst[2] = (z * m[8]) + ((x * m[2]) + (y * m[5]));
+            f32 p0 = src[1] * m[3];
+            f32 p1 = src[1] * m[4];
+            f32 p5 = src[1] * m[5];
+            f32 p6 = src[2] * m[6];
+            f32 p2 = src[0] * m[0];
+            f32 p3 = src[0] * m[1];
+            f32 p4 = src[0] * m[2];
+            f32 p7 = src[2] * m[7];
+            f32 p8 = src[2] * m[8];
+            f32 rx = p6 + (p2 + p0);
+            f32 ry = p7 + (p3 + p1);
+            f32 rz = p8 + (p4 + p5);
+            dst[0] = rx; dst[1] = ry; dst[2] = rz;
         } else {
-            f32 x = src[0], y = src[1], z = src[2];
-            dst[0] = (z * m[6]) + ((x * m[0]) + (y * m[3]));
-            dst[1] = (z * m[7]) + ((x * m[1]) + (y * m[4]));
-            dst[2] = (z * m[8]) + ((x * m[2]) + (y * m[5]));
+            f32 p0 = src[1] * m[3];
+            f32 p1 = src[1] * m[4];
+            f32 p5 = src[1] * m[5];
+            f32 p6 = src[2] * m[6];
+            f32 p2 = src[0] * m[0];
+            f32 p3 = src[0] * m[1];
+            f32 p4 = src[0] * m[2];
+            f32 p7 = src[2] * m[7];
+            f32 p8 = src[2] * m[8];
+            f32 rx = p6 + (p2 + p0);
+            f32 ry = p7 + (p3 + p1);
+            f32 rz = p8 + (p4 + p5);
+            dst[0] = rx; dst[1] = ry; dst[2] = rz;
         }
-        point.x += m[9];
-        point.y += m[10];
-        point.z += m[11];
+        {
+            f32 px = point.x + m[9];
+            f32 py = point.y + m[10];
+            f32 pz = point.z + m[11];
+            f32 dx = px - *(f32 *)arg2;
+            f32 dy = py - *(f32 *)((u8 *)arg2 + 4);
+            f32 dz = pz - *(f32 *)((u8 *)arg2 + 8);
+            point.x = px;
+            point.y = py;
+            point.z = pz;
+            d.x = dx;
+            d.y = dy;
+            d.z = dz;
+        }
     }
-    d.x = point.x - *(f32 *)arg2;
-    d.y = point.y - *(f32 *)((u8 *)arg2 + 4);
-    d.z = point.z - *(f32 *)((u8 *)arg2 + 8);
     f32 f30 = (f32)mslSqrt(PSVECDotProduct(&d, &d));
     f32 f31 = lbl_80562300 + (-f30 + farg0);
     if (f30 < lbl_805622D8) {
@@ -1584,13 +1621,16 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
         } else if (r26 != 0) {
             Abend_Panic(dbg + 0x78);
             velocityAtPoint((s32)r26, &vel, (s32)arg2);
-            point.x = *(f32 *)arg2 + vel.x * lbl_8056233C;
-            point.y = *(f32 *)((u8 *)arg2 + 4) + vel.y * lbl_8056233C;
-            point.z = *(f32 *)((u8 *)arg2 + 8) + vel.z * lbl_8056233C;
             {
-                f32 ex = point.x - m[9];
-                f32 ey = point.y - m[10];
-                f32 ez = point.z - m[11];
+                f32 px = *(f32 *)arg2 + vel.x * lbl_8056233C;
+                f32 py = *(f32 *)((u8 *)arg2 + 4) + vel.y * lbl_8056233C;
+                f32 pz = *(f32 *)((u8 *)arg2 + 8) + vel.z * lbl_8056233C;
+                f32 ex = px - m[9];
+                f32 ey = py - m[10];
+                f32 ez = pz - m[11];
+                point.x = px;
+                point.y = py;
+                point.z = pz;
                 local.x = (ez * m[2]) + ((ex * m[0]) + (ey * m[1]));
                 local.y = (ez * m[5]) + ((ex * m[3]) + (ey * m[4]));
                 local.z = (ez * m[8]) + ((ex * m[6]) + (ey * m[7]));
@@ -1599,38 +1639,64 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
                 Abend_Log(dbg, local.x, local.y, local.z, *(f32 *)((u8 *)arg1 + 0x24), *(f32 *)((u8 *)arg1 + 0x28), *(f32 *)((u8 *)arg1 + 0x2c));
             }
             {
-                f32 lim = *(f32 *)((u8 *)arg1 + 0x24);
-                f32 v = (lim < local.x) ? lim : local.x;
-                local.x = (v > -lim) ? v : -lim;
-                lim = *(f32 *)((u8 *)arg1 + 0x28);
-                v = (lim < local.y) ? lim : local.y;
-                local.y = (v > -lim) ? v : -lim;
-                lim = *(f32 *)((u8 *)arg1 + 0x2c);
-                v = (lim < local.z) ? lim : local.z;
-                local.z = (v > -lim) ? v : -lim;
+                f32 hi = *(f32 *)((u8 *)arg1 + 0x24);
+                f32 lo = -hi;
+                f32 v = (hi < local.x) ? hi : local.x;
+                local.x = (v > lo) ? v : lo;
+                hi = *(f32 *)((u8 *)arg1 + 0x28);
+                lo = -hi;
+                v = (hi < local.y) ? hi : local.y;
+                local.y = (v > lo) ? v : lo;
+                hi = *(f32 *)((u8 *)arg1 + 0x2c);
+                lo = -hi;
+                v = (hi < local.z) ? hi : local.z;
+                local.z = (v > lo) ? v : lo;
             }
             {
                 f32 *src = &local.x;
                 f32 *dst = &q.x;
                 if (dst == src) {
-                    f32 x = src[0], y = src[1], z = src[2];
-                    dst[0] = (z * m[6]) + ((x * m[0]) + (y * m[3]));
-                    dst[1] = (z * m[7]) + ((x * m[1]) + (y * m[4]));
-                    dst[2] = (z * m[8]) + ((x * m[2]) + (y * m[5]));
+                    f32 p0 = src[1] * m[3];
+                    f32 p1 = src[1] * m[4];
+                    f32 p5 = src[1] * m[5];
+                    f32 p6 = src[2] * m[6];
+                    f32 p2 = src[0] * m[0];
+                    f32 p3 = src[0] * m[1];
+                    f32 p4 = src[0] * m[2];
+                    f32 p7 = src[2] * m[7];
+                    f32 p8 = src[2] * m[8];
+                    f32 rx = p6 + (p2 + p0);
+                    f32 ry = p7 + (p3 + p1);
+                    f32 rz = p8 + (p4 + p5);
+                    dst[0] = rx; dst[1] = ry; dst[2] = rz;
                 } else {
-                    f32 x = src[0], y = src[1], z = src[2];
-                    dst[0] = (z * m[6]) + ((x * m[0]) + (y * m[3]));
-                    dst[1] = (z * m[7]) + ((x * m[1]) + (y * m[4]));
-                    dst[2] = (z * m[8]) + ((x * m[2]) + (y * m[5]));
+                    f32 p0 = src[1] * m[3];
+                    f32 p1 = src[1] * m[4];
+                    f32 p5 = src[1] * m[5];
+                    f32 p6 = src[2] * m[6];
+                    f32 p2 = src[0] * m[0];
+                    f32 p3 = src[0] * m[1];
+                    f32 p4 = src[0] * m[2];
+                    f32 p7 = src[2] * m[7];
+                    f32 p8 = src[2] * m[8];
+                    f32 rx = p6 + (p2 + p0);
+                    f32 ry = p7 + (p3 + p1);
+                    f32 rz = p8 + (p4 + p5);
+                    dst[0] = rx; dst[1] = ry; dst[2] = rz;
                 }
                 q.x += m[9];
                 q.y += m[10];
                 q.z += m[11];
             }
             if (arg3 != 0) Abend_Log(dbg + 0xB8, q.x, q.y, q.z);
-            d.x = q.x - *(f32 *)arg2;
-            d.y = q.y - *(f32 *)((u8 *)arg2 + 4);
-            d.z = q.z - *(f32 *)((u8 *)arg2 + 8);
+            {
+                f32 dx = q.x - *(f32 *)arg2;
+                f32 dy = q.y - *(f32 *)((u8 *)arg2 + 4);
+                f32 dz = q.z - *(f32 *)((u8 *)arg2 + 8);
+                d.x = dx;
+                d.y = dy;
+                d.z = dz;
+            }
             f30 = PSVECMag(&d);
             if (f30 < lbl_805622D8) {
                 if (arg3 != 0) Abend_Log(dbg + 0xD4, f30);
@@ -2235,12 +2301,14 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
     f32 m[3][3];
     Vec aPos, bPos, p, q, aAxis, bAxis, diff, cross, mid, d, delta, center, normal;
     f32 den, t0, t1, h0, h1;
+    f32 temp;
 
     {
         f32* m0 = *(f32**)((u8*)arg0 + 0xC);
-        aPos.x = m0[9];
-        aPos.y = m0[10];
         f32* m1 = *(f32**)((u8*)arg1 + 0xC);
+        temp = m0[9];
+        aPos.x = temp;
+        aPos.y = m0[10];
         aPos.z = m0[11];
         bPos.x = m1[9];
         bPos.y = m1[10];
@@ -2690,7 +2758,9 @@ public:
 extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
     u32 copied[12];
     f32* matrix = (f32*)((VTab1A1E7C*)arg1)->Call();
-    copied[0]=((u32*)matrix)[0]; copied[1]=((u32*)matrix)[1];
+    u32 temp;
+    temp = ((u32*)matrix)[0];
+    copied[0]=temp; copied[1]=((u32*)matrix)[1];
     copied[2]=((u32*)matrix)[2]; copied[3]=((u32*)matrix)[3];
     copied[4]=((u32*)matrix)[4]; copied[5]=((u32*)matrix)[5];
     copied[6]=((u32*)matrix)[6]; copied[7]=((u32*)matrix)[7];
@@ -4536,55 +4606,49 @@ extern "C" void fn_801A18D4(const void *arg0, f32 *arg1, f32 *arg2)
   Vec b = *((Vec *) (((u8 *) m) + 0x24));
   Vec a = *((Vec *) (((u8 *) m) + 0x18));
   Vec p2;
-  f32 temp;
-  f32 temp2;
-  f32 temp3;
-  p2.z = b.z + (a.z * r);
   Vec p1;
-  temp2 = -r;
-  p1.z = b.z + (a.z * temp2);
-  temp2 = b.x;
-  temp3 = a.x * r;
-  p2.x = temp2 + temp3;
+  p2.x = b.x + (a.x * r);
   p2.y = b.y + (a.y * r);
+  p2.z = b.z + (a.z * r);
   p1.x = b.x + (a.x * (-r));
   p1.y = b.y + (a.y * (-r));
+  p1.z = b.z + (a.z * (-r));
   Vec minV;
   Vec lo2;
-  lo2.z = p2.z - r;
   Vec lo1;
   lo1.x = p1.x - r;
   lo1.y = p1.y - r;
-  lo2.x = p2.x - r;
   lo1.z = p1.z - r;
+  lo2.x = p2.x - r;
   lo2.y = p2.y - r;
-  f64 mz = (lo2.z < lo1.z) ? (lo2.z) : (lo1.z);
-  f64 my = (lo2.y < lo1.y) ? (lo2.y) : (lo1.y);
-  f64 mx = (lo2.x < lo1.x) ? (lo2.x) : (lo1.x);
+  lo2.z = p2.z - r;
+  f32 mz = (lo2.z < lo1.z) ? (lo2.z) : (lo1.z);
+  f32 my = (lo2.y < lo1.y) ? (lo2.y) : (lo1.y);
+  f32 mx = (lo2.x < lo1.x) ? (lo2.x) : (lo1.x);
   minV.x = mx;
   minV.y = my;
   minV.z = mz;
-  arg1[0] = (f32) mx;
-  arg1[1] = (f32) my;
-  arg1[2] = (f32) mz;
+  arg1[0] = (f32)(f64)minV.x;
+  arg1[1] = (f32)(f64)minV.y;
+  arg1[2] = (f32)(f64)minV.z;
   Vec maxV;
   Vec hi2;
   Vec hi1;
-  hi2.x = p2.x + r;
-  hi2.y = p2.y + r;
-  hi2.z = p2.z + r;
-  hi1.x = p1.x + r;
-  hi1.y = p1.y + r;
   hi1.z = p1.z + r;
-  f64 Mz = (hi2.z > hi1.z) ? (hi2.z) : (hi1.z);
-  f64 Mx = (hi2.x > hi1.x) ? (hi2.x) : (hi1.x);
-  f64 My = (hi2.y > hi1.y) ? (hi2.y) : (hi1.y);
+  hi1.y = p1.y + r;
+  hi1.x = p1.x + r;
+  hi2.z = p2.z + r;
+  hi2.y = p2.y + r;
+  hi2.x = p2.x + r;
+  f32 Mz = (hi2.z > hi1.z) ? (hi2.z) : (hi1.z);
+  f32 My = (hi2.y > hi1.y) ? (hi2.y) : (hi1.y);
+  f32 Mx = (hi2.x > hi1.x) ? (hi2.x) : (hi1.x);
   maxV.x = Mx;
   maxV.y = My;
   maxV.z = Mz;
-  arg2[0] = (f32) Mx;
-  arg2[1] = (f32) My;
-  arg2[2] = (f32) Mz;
+  arg2[0] = (f32)(f64)maxV.x;
+  arg2[1] = (f32)(f64)maxV.y;
+  arg2[2] = (f32)(f64)maxV.z;
 }
 extern "C" void aimShapeRadiusAtObject(void*, void*);
 extern "C" s32 fn_8019DC04(void*, void*);
@@ -5172,11 +5236,8 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
             Fn801A26FCObj* obj = *(Fn801A26FCObj**)((u8*)arg1 + 0x17C);
             u8* owner;
             {
-                u32 px = ((u32*)((u8*)obj + 0x38))[0];
-                u32 py = ((u32*)((u8*)obj + 0x38))[1];
-                ((u32*)&pos)[1] = py;
-                ((u32*)&pos)[0] = px;
-                ((u32*)&pos)[2] = ((u32*)((u8*)obj + 0x38))[2];
+                struct VecArr { f32 v[3]; };
+                *(VecArr*)&pos = *(VecArr*)((u8*)obj + 0x38);
             }
             vecA[0] = s_floatZero; vecA[1] = s_floatZero; vecA[2] = s_floatZero;
             vecB[0] = s_floatZero; vecB[1] = s_floatZero; vecB[2] = s_floatZero;
@@ -5233,7 +5294,8 @@ extern "C" void fn_801A26FC(void* arg0, void* arg1) {
         delta2.y = p[10] - o[10];
         delta2.z = p[11] - o[11];
         f32 dd = PSVECDotProduct(&delta2, &delta2);
-        f32 r = *(f32*)((u8*)arg1 + 0x30) + *(f32*)((u8*)arg0 + 0x24);
+        f32 r0 = *(f32*)((u8*)arg1 + 0x30);
+        f32 r = *(f32*)((u8*)arg0 + 0x24) + r0;
         if (dd < r * r) {
             u8* owner;
             vecA2[0] = s_floatZero; vecA2[1] = s_floatZero; vecA2[2] = s_floatZero;
@@ -5721,10 +5783,12 @@ extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
     f32 sp14[3];
     f32 sp8[3];
     f32 *mat = box->matrix;
+    f32 temp;
     if (&sp8[0] == &box->min.x) {
         f32 x, y, z;
         f32 m0, m3, m6, m1, m4, m7, m2, m5, m8;
-        m3 = mat[3]; m4 = mat[4]; m5 = mat[5];
+        temp = mat[3];
+        m3 = temp; m4 = mat[4]; m5 = mat[5];
         m0 = mat[0]; m1 = mat[1]; m2 = mat[2];
         m6 = mat[6]; m7 = mat[7]; m8 = mat[8];
         x = box->min.x; y = box->min.y; z = box->min.z;
@@ -5798,45 +5862,43 @@ extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
         }
     }
     sp14[0] += mat2[9]; sp14[1] += mat2[10]; sp14[2] += mat2[11];
-    f32 var_f4 = sp8[0];
-    arg2->x = var_f4;
+    arg2->x = sp8[0];
     arg2->y = sp8[1];
     arg2->z = sp8[2];
-    arg1->x = var_f4;
+    arg1->x = arg2->x;
     arg1->y = arg2->y;
     arg1->z = arg2->z;
     {
-        f64 wide = var_f4;
-        f32 p = (f32)wide; f32 m = sp14[0];
-        p = (p < m) ? m : p;
+        f32 p = arg1->x; f32 m = sp14[0];
+        p = (p < m) ? p : m;
         arg1->x = p;
     }
     {
         f32 m = sp14[1]; f32 p = arg1->y;
-        p = (p < m) ? m : p;
+        p = (p < m) ? p : m;
         arg1->y = p;
     }
     {
         f32 m = sp14[2]; f32 p = arg1->z;
-        p = (p < m) ? m : p;
+        p = (p < m) ? p : m;
         arg1->z = p;
     }
     {
         f32 m = sp14[0]; f32 p = arg2->x;
-        p = (p > m) ? m : p;
+        p = (p > m) ? p : m;
         arg2->x = p;
     }
     {
         f32 m = sp14[1]; f32 p = arg2->y;
-        p = (p > m) ? m : p;
+        p = (p > m) ? p : m;
         arg2->y = p;
     }
     {
         f32 m = sp14[2]; f32 p = arg2->z;
-        p = (p > m) ? m : p;
+        p = (p > m) ? p : m;
         arg2->z = p;
     }
-    f32 pad = lbl_80562380;
+    f32 pad = 1.5f;
     arg2->x = arg2->x + pad;
     arg2->z = arg2->z + pad;
     arg1->x = arg1->x - pad;
@@ -6174,20 +6236,20 @@ extern "C" s32 fn_801A40F8(void *arg0, f32 * __restrict arg1, f32 *arg2, s32 arg
     stack[8] = (dz * m8) + ((dy * m7) + (dx * m6));
     f32 *m2p = (f32 *)*(void **)((u8 *)arg0 + 0xC);
     if (&stack[3] == arg2) {
-        f32 a1 = m2p[1];
-        f32 y = arg2[1];
-        f32 x = arg2[0];
-        f32 a0 = m2p[0];
-        f32 a4 = m2p[4];
-        f32 a3 = m2p[3];
-        f32 a7 = m2p[7];
-        f32 z = arg2[2];
-        f32 a6 = m2p[6];
-        f32 a2, a5;
+        f32 a1, x, a0, y, a4, a3, z, a2, a5, a6, a7, a8;
+        a1 = m2p[1];
+        y = arg2[1];
+        a4 = m2p[4];
+        a7 = m2p[7];
+        a0 = m2p[0];
+        x = arg2[0];
+        a3 = m2p[3];
+        a6 = m2p[6];
         a2 = m2p[2];
+        z = arg2[2];
         a5 = m2p[5];
-        f32 a8 = m2p[8];
-        stack[3] = (a2 * z) + ((x * a0) + (y * a1));
+        a8 = m2p[8];
+        stack[3] = (z * a2) + ((x * a0) + (y * a1));
         stack[4] = (z * a5) + ((x * a3) + (y * a4));
         stack[5] = (z * a8) + ((x * a6) + (y * a7));
     } else {
@@ -6217,18 +6279,19 @@ extern "C" s32 fn_801A40F8(void *arg0, f32 * __restrict arg1, f32 *arg2, s32 arg
     if (((Call)MeshRayCast_801CF828)(*(s32 *)((u8 *)arg0 + 0x24), &stack[6], &stack[3], arg3, &stack[0]) != 0) {
         f32 *m3 = (f32 *)*(void **)((u8 *)arg0 + 0xC);
         if (arg4 == &stack[0]) {
-            f32 b3 = m3[3];
-            f32 y = stack[1];
-            f32 b4 = m3[4];
-            f32 b5 = m3[5];
-            f32 x = stack[0];
-            f32 b0 = m3[0];
-            f32 b1 = m3[1];
-            f32 b6 = m3[6];
-            f32 z = stack[2];
-            f32 b2 = m3[2];
-            f32 b7 = m3[7];
-            f32 b8 = m3[8];
+            f32 b3, x, b0, y, b4, b1, z, b6, b7, b2, b5, b8;
+            b3 = m3[3];
+            y = stack[1];
+            b4 = m3[4];
+            b5 = m3[5];
+            b0 = m3[0];
+            x = stack[0];
+            b1 = m3[1];
+            b2 = m3[2];
+            b6 = m3[6];
+            z = stack[2];
+            b7 = m3[7];
+            b8 = m3[8];
             arg4[0] = (z * b6) + ((x * b0) + (y * b3));
             arg4[1] = (z * b7) + ((x * b1) + (y * b4));
             arg4[2] = (z * b8) + ((x * b2) + (y * b5));
@@ -6287,9 +6350,9 @@ extern "C" s32 fn_801A40F8(void *arg0, f32 * __restrict arg1, f32 *arg2, s32 arg
 }
 #pragma scheduling on
 /* Debug-draw callback: forwards the holder's drawable/mesh pointer (+0x24) and
- * its transform matrix (+0xC, or null for identity) to fn_801CFF18. */
+ * its transform matrix (+0xC, or null for identity) to drawMeshWireframeBeams. */
 /* Debug-draw callback: wireframes the holder's triangle mesh (+0x24) using its transform matrix (+0xC, null = identity). */ extern "C" void debugDrawMeshWireframe(void* object) {
-    fn_801CFF18(*(s32*)((u8*)object + 0x24), *(s32*)((u8*)object + 0xC));
+    drawMeshWireframeBeams(*(s32*)((u8*)object + 0x24), *(s32*)((u8*)object + 0xC));
 }
 
 /* List-notify callback: run notifySolid for every solid in the [count, arrayPtr] list (SOLB release path, releaseSolbResource). */ extern "C" void notifySolidsInList(void* resourceList) {
