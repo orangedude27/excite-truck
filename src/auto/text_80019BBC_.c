@@ -41,7 +41,7 @@ extern double atan2Thunk(float, float);
 extern void *memset(void*, int, unsigned long);
 extern char lbl_802FD618[];
 extern char s_mapsf_art[];
-extern char lbl_802FD6C0[];
+extern char s_mapgems_art[];
 extern char sTruckDrawRecords[];
 extern char s_width_key[8];
 extern char lbl_80558C78[8];
@@ -120,7 +120,7 @@ struct TruckDraw {
     int unk44;
     int unk48;
     TruckDraw() {
-        type = (int)ArtSetGet(lbl_802FD6C0);
+        type = (int)ArtSetGet(s_mapgems_art);
         memset(data, 0, 0x40);
         unk44 = 0;
         unk48 = -1;
@@ -192,7 +192,7 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  DrawList_beginFrame(); bakeTrackMarkerTexture(p); DrawList_shutdown();
  alloc=(char*)operatorNew(0x4c,s_truckdraw);
  if(alloc) {
- *(int*)alloc=(int)ArtSetGet(lbl_802FD6C0);
+ *(int*)alloc=(int)ArtSetGet(s_mapgems_art);
  memset(alloc+4,0,0x40);
  *(int*)(alloc+68)=0; *(int*)(alloc+72)=-1;
  }
@@ -842,7 +842,7 @@ __repair_addr = (char *)((char *)shape + 8);
 }
 extern char lbl_802FD618[];
 extern char s_mapsf_art[];
-extern char lbl_802FD6C0[];
+extern char s_mapgems_art[];
 extern char s_width_key[8];
 extern char lbl_80558C78[8];
 extern char lbl_80558C80[8];
