@@ -19,7 +19,7 @@ extern int waitForMp3ThreadExit(void);
 extern long gMp3Stream[];
 extern char mp3MemoryStreamVtable[];
 __declspec(section ".rodata") extern long lbl_8034E9B0;
-__declspec(section ".data") extern char lbl_805584A0;
+__declspec(section ".data") extern char gSongTableMutex;
 extern long vfCloseFile(long);
 /* The game's MP3 stream source, the one object at gMp3Stream.  It plays
  * either from a VF file (openMp3StreamFile installs vtable lbl_8034E9B0) or from a
@@ -298,7 +298,7 @@ void fn_802E9EB8(void) {
     extern char lbl_805600C9;
     extern char lbl_805600D2;
     extern char gSoundStartPending;
-    extern char lbl_805584A0;
+    extern char gSongTableMutex;
     extern char lbl_80508818[];
     extern int gMusicSampleRate;
     extern int gAppliedSampleRate;
@@ -317,7 +317,7 @@ void fn_802E9EB8(void) {
         lbl_805600D2 = 0;
     }
 
-    if (OSTryLockMutex(&lbl_805584A0) != 0) {
+    if (OSTryLockMutex(&gSongTableMutex) != 0) {
         int *changeCounter = (int *)&lbl_80560070;
         int changed;
         if (changeCounter[0] != changeCounter[1]) {
@@ -343,7 +343,7 @@ void fn_802E9EB8(void) {
             for (i = 0, entry = (SongEntry *)gScannedSongTable; i < *(int *)&gMusicDashSongCount; entry++, i++)
                 ((long (*)(char *, ...))Abend_Log)(strings + 0x1DC, i, entry->safeName.bytes);
         }
-        OSUnlockMutex(&lbl_805584A0);
+        OSUnlockMutex(&gSongTableMutex);
     }
 
     if ((unsigned char)gSoundStartPending != 0 || gMusicSampleRate != gAppliedSampleRate) {
@@ -631,7 +631,7 @@ void fn_802EAB28(void) {
     extern void *memset(void *, int, int);
     extern char lbl_80507640[];
     extern char lbl_805587E0[];
-    extern char lbl_805584A0;
+    extern char gSongTableMutex;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
     extern int gCardSampleRate, gAppliedSampleRate, gMusicSampleRate, lbl_8055D268, pcmChannelCount;
     extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, pcmReadPos, lbl_805600BC, pcmUnderrunCount, lbl_805600CC;
@@ -663,7 +663,7 @@ void fn_802EAB28(void) {
         } else {
             ((void (*)(int, int))OSSleepTicks)(0, (*tb >> 2) / 1000 * 50);
         }
-        OSLockMutex(&lbl_805584A0);
+        OSLockMutex(&gSongTableMutex);
         if (gSdInsertCount != *(int *)((char *)&gSdInsertCount + 4)) {
             *(int *)((char *)&gSdInsertCount + 4) = gSdInsertCount;
             taken = 1;
@@ -939,7 +939,7 @@ void fn_802EAB28(void) {
                 lbl_805600C8 = zero;
             }
         }
-        OSUnlockMutex(&lbl_805584A0);
+        OSUnlockMutex(&gSongTableMutex);
         if ((unsigned char)gMp3ThreadRunning == 0) break;
     }
     if (curNode != 0) deleteObjectIfPresent(curNode);
@@ -1093,7 +1093,7 @@ void initMp3Music(void)
   extern char gPcmBufName;
   extern char gMp3BufName;
   extern char gMp3SlotName;
-  extern char lbl_805584A0;
+  extern char gSongTableMutex;
   extern char lbl_805584B8[0x400];
   extern char lbl_805544A0[0x4000];
   extern float lbl_805651C0;
@@ -1152,7 +1152,7 @@ void initMp3Music(void)
     }
   }
   gSoundEnabled = 0;
-  OSInitMutex(&lbl_805584A0);
+  OSInitMutex(&gSongTableMutex);
   fn_802E9CF0();
   InitSDFileSystemHandle();
   *(volatile char *)&gMp3ThreadRunning = 1;
