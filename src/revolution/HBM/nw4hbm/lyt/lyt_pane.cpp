@@ -285,7 +285,7 @@ void Pane::CalculateMtxChild(const DrawInfo& drawInfo) {
 }
 
 void Pane::Draw(const DrawInfo& drawInfo) {
-    if (detail::TestBit(mFlag, 0)) {
+    if (detail::TestBit(mFlag, BIT_VISIBLE)) {
         DrawSelf(drawInfo);
 
         for (PaneList::Iterator it = mChildList.GetBeginIter(); it != mChildList.GetEndIter(); it++) {
