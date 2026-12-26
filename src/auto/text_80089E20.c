@@ -2640,7 +2640,7 @@ extern u16 lbl_80560D12;
 extern u16 btaServiceIdUuidLkupTbl[];
 extern void postSdpResultToDmTask(s16);
 
-extern u8 lbl_80316834[];
+extern u8 btmEscoProcConnChgStr[];
 
 
 extern unsigned char btmControlBlock[];

@@ -3057,7 +3057,7 @@ extern void btaDmRmtNameNotifyCback(u8 *bdAddr, u8 *devClass, u8 *bdName);
 extern void bta_dm_disc_remname_cback(u8 *p_remote_name);
 
 
-extern u8 lbl_80316834[];
+extern u8 btmEscoProcConnChgStr[];
 
 extern unsigned char btmControlBlock[];
 extern int memcmp(const void *, const void *, unsigned long);

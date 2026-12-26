@@ -2942,7 +2942,7 @@ extern void postSdpResultToDmTask(s16);
 #pragma opt_common_subexpr_elimination off
 #pragma opt_strength_reduction off
 #pragma pop
-extern u8 lbl_80316834[];
+extern u8 btmEscoProcConnChgStr[];
 
 
 extern unsigned char btmControlBlock[];

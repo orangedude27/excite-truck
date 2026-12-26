@@ -2656,13 +2656,13 @@ extern void postSdpResultToDmTask(s16);
 #pragma opt_common_subexpr_elimination off
 #pragma opt_strength_reduction off
 #pragma pop
-extern u8 lbl_80316834[];
+extern u8 btmEscoProcConnChgStr[];
 // Handle eSCO connection change for the matching SCO/eSCO link entry.
 void btm_esco_proc_conn_chg(UINT8 status, UINT16 handle, UINT8 tx_interval, UINT8 retrans_window, UINT16 rx_pkt_len, UINT16 tx_pkt_len) {
     u8 *p = btmControlBlock + 0x1854;
     u8 data[16];
     UINT16 i;
-    if (btmControlBlock[0x27C0] >= 4) bteLogMsg2(0xD0003, lbl_80316834, handle, status);
+    if (btmControlBlock[0x27C0] >= 4) bteLogMsg2(0xD0003, btmEscoProcConnChgStr, handle, status);
     for (i = 0; i < 3; i++, p += 0x34) {
         if (*(UINT16 *)(p + 8) == 4 && handle == *(UINT16 *)(p + 0xA)) {
             if (*(u32 *)(p + 0x10) != 0) {
