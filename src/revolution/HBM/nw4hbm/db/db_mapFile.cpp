@@ -11,24 +11,9 @@ namespace nw4hbm {
 namespace db {
 static void MapFile_Append_(MapFile* pMapFile);
 
-static u8 GetCharOnMem_(const u8* buf);
-static u8 GetCharOnDvd_(u8 const* buf);
-
-static u8* SearchNextLine_(u8* buf, s32 lines);
-static u8* SearchNextSection_(u8* buf);
-static u8* SearchParam_(u8* lineTop, u32 argNum, u8 splitter);
-
-static u32 XStrToU32_(u8 const* str);
-static u32 CopySymbol_(u8 const* buf, u8* str, u32 strLenMax, u8 splitter);
-
-static bool QuerySymbolToMapFile_(u8* buf, OSModuleInfo const* moduleInfo, u32 address, u8* strBuf, u32 strBufSize);
 /* Looks an address up in one map file: in-memory buffer when the map is loaded, else opens the map file from DVD. */
 static bool QuerySymbolToSingleMapFile_(MapFile* pMapFile, u32 address, u8* strBuf, u32 strBufSize) NO_INLINE;
-} // namespace db
-} // namespace nw4hbm
 
-namespace nw4hbm {
-namespace db {
 static u8 sMapBuf[0x200];
 static s32 sMapBufOffset = -1;
 static DVDFileInfo sFileInfo;
