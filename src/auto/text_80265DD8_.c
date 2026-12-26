@@ -27,6 +27,64 @@ typedef struct {
     int w1f8, w1fc, w200, w204, w208, w20c, w210, w214, w218, w21c, w220, w224;
 } Rec2_80269BB0;
 #define COPYF(f) r.f = p->f
+#pragma push
+#pragma cplusplus on
+#pragma inline_depth(8)
+#pragma always_inline on
+#pragma inline_max_size 10000
+#pragma inline_max_total_size 10000
+struct V3C_80269BB0 { float x, y, z; };
+struct M9C_80269BB0 { float m[9]; };
+struct M12C_80269BB0 { float m[12]; };
+struct NoiseWalkC_80269BB0 {
+    int a, b, c;
+    float d, e, f;
+    inline NoiseWalkC_80269BB0(const NoiseWalkC_80269BB0 &o)
+        : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f) {}
+};
+struct SplineCursorC_80269BB0 {
+    int a, b;
+    float c, d;
+    inline SplineCursorC_80269BB0(const SplineCursorC_80269BB0 &o)
+        : a(o.a), b(o.b), c(o.c), d(o.d) {}
+};
+struct EmptyC_80269BB0 {
+    inline EmptyC_80269BB0(const EmptyC_80269BB0 &) {}
+};
+struct CamC_80269BB0 {
+    int w0, w4;
+    float f8, fc;
+    int w10, w14, w18, w1c, w20, w24;
+    V3C_80269BB0 v28, v34, v40;
+    int w4c[3];
+    M9C_80269BB0 m58_rot;
+    V3C_80269BB0 m58_pos;
+    M9C_80269BB0 m88_rot;
+    V3C_80269BB0 m88_pos;
+    int wb8;
+    float fbc;
+    M9C_80269BB0 mc0_rot;
+    V3C_80269BB0 mc0_pos;
+    M9C_80269BB0 mf0_rot;
+    V3C_80269BB0 mf0_pos;
+    V3C_80269BB0 v120[2];
+    unsigned char b138, b139;
+    float f13c;
+    int w140, w144, w148, w14c, w150;
+    float f154, f158, f15c;
+    NoiseWalkC_80269BB0 nw;
+    SplineCursorC_80269BB0 sc;
+    EmptyC_80269BB0 pad188;
+    float f18c, f190, f194, f198, f19c, f1a0;
+    M12C_80269BB0 m1a4;
+    float f1d4;
+    int w1d8, w1dc, w1e0, w1e4, w1e8;
+    short h1ec;
+    float f1f0, f1f4;
+    M12C_80269BB0 m1f8;
+};
+#pragma cplusplus reset
+#pragma pop
 extern void placeCameraMode2Thunk(void *);
 extern void fn_80273BD0(void *);
 extern void setupCameraForMode(int, void *);
@@ -1219,9 +1277,10 @@ void fn_802678E8(void *arg0, int arg1)
   *((float *) (p + 0xbc)) = 1.7017f;
   *((void **) (p + 0x140)) = getRegisteredObject(*((int *) (p + 0x20)));
   {
-    float z = *((float *) (p + 0x84));
-    float y = *((float *) (p + 0x80));
-    float x = *((float *) (p + 0x7c));
+    float z, y, x;
+    x = *((float *) (p + 0x7c));
+    y = *((float *) (p + 0x80));
+    z = *((float *) (p + 0x84));
     frame.x = x; frame.flag = 0; entity = *((char **) (p + 0x140)); frame.y = y; frame.z = z;
   }
   if (entity)
@@ -1246,12 +1305,10 @@ void fn_802678E8(void *arg0, int arg1)
     float *cur = (float *) (p + 0x58);
     float *prev = (float *) (p + 0x88);
     float *out = (float *) (&frame.transform);
-    for (i = 0; i < 2; i++)
+    for (i = 0; i < 12; i++)
     {
-      out[0] = prev[0] + (scale * (cur[0] - prev[0])); out[1] = prev[1] + (scale * (cur[1] - prev[1]));
-      out[2] = prev[2] + (scale * (cur[2] - prev[2])); out[3] = prev[3] + (scale * (cur[3] - prev[3]));
-      out[4] = prev[4] + (scale * (cur[4] - prev[4])); out[5] = prev[5] + (scale * (cur[5] - prev[5]));
-      out += 6; cur += 6; prev += 6;
+      *out++ = *prev + (scale * (*cur++ - *prev));
+      prev++;
     }
 
     *((R9_80267EF8 *) arg0) = *((R9_80267EF8 *) (&frame.transform));
@@ -1285,7 +1342,7 @@ void fn_802678E8(void *arg0, int arg1)
         t = (((float) __fabs(PSVECDotProduct(p + 0x70, p + 0xd8))) - 0.97f) / lbl_80563C74;
         t = (1.0f < t) ? (1.0f) : (t);
         t = (t > 0.0f) ? (t) : (0.0f);
-        height = frame.height * (1.0f + ((-0.5f) * t));
+        height = frame.height * (lbl_80563C2C + (t * lbl_80563C78));
         goto set_height;
       }
     }
@@ -1314,13 +1371,10 @@ void fn_802678E8(void *arg0, int arg1)
   }
   if (!isPhysicsReady())
   {
-    float *q = lbl_80499980;
     float dec = lbl_80563C7C;
-    float zero = lbl_80563C20;
     for (i = 0; i < 8; i++)
     {
-      t = q[i] - dec;
-      q[i] = (t > zero) ? t : zero;
+      lbl_80499980[i] = (lbl_80563C20 > (lbl_80499980[i] - dec)) ? lbl_80563C20 : (lbl_80499980[i] - dec);
     }
   }
   Camera_updatePitchScales(arg0);
