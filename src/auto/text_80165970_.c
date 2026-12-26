@@ -99,10 +99,10 @@ extern float randFloatInRange(int, float, float, float);
 extern unsigned char gAutomationEnabled;
 extern unsigned char gFinishWarningShown;
 struct OrbitTuningParams {
-    float minLon;
-    float maxLon;
-    float unk08;
-    float unk0C;
+    float minLon;      /* +0x00: "min_lon" */
+    float maxLon;      /* +0x04: "max_lon" */
+    float minSf;       /* +0x08: speedfactor "min_sf" */
+    float maxSf;       /* +0x0C: speedfactor "max_sf" */
     float setFreq;
     float setSpeed;
     float minCloseLon;
