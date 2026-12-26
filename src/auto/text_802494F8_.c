@@ -668,7 +668,7 @@ static inline s32 find_table_index(void *table, void *record) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
+extern "C" void collectContestEntriesByName(void *arg0, void **arg1, int arg2, int arg3) {
     class EventObj {
     public:
         virtual void v0();
