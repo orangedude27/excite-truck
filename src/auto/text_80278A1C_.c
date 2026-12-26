@@ -38,7 +38,7 @@ extern void* operatorNewArray(s32, const char*);
 extern const f32 lbl_805640CC;
 extern const f32 lbl_805640D0;
 extern const char* lbl_802FA838[4];
-__declspec(section ".sdata") extern const char lbl_8055C678[];
+__declspec(section ".sdata") extern const char s_bone_name_fmt[];
 __declspec(section ".sdata") extern const char lbl_8055C680[];
 __declspec(section ".sdata") extern const char lbl_8055C688[];
 __declspec(section ".sdata") extern const char lbl_8055C68C[];
@@ -210,7 +210,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *file, File_8027
       for (i = 1; i < 0xA2; i++, elem++)
       {
         elem->id = i;
-        sprintf(boneName, lbl_8055C678, i);
+        sprintf(boneName, s_bone_name_fmt, i);
         if (!file->hasRes(boneName))
         {
           break;
