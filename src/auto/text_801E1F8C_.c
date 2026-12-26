@@ -267,13 +267,18 @@ static inline void QueryTree(void *g, void *p, f32 scale) {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma cplusplus on
-extern "C" void collideActiveObjectGroups(void **arg0, s32 arg1) {
-    class V1 {
+/* Per-frame collision broadphase over the active object groups: wake every solid of
+ * every group (vtable slot 1), then for each non-empty group gather the phob lists
+ * near its position (+0x60), pair the group with each nearby phob object via
+ * collideSolidGroups, and descend the primary and secondary collision quad trees
+ * with the group position scaled by kQuadTreeScale. */
+extern "C" void collideActiveObjectGroups(void **groups, s32 groupCount) {
+    class Solid {
       public:
         virtual s32 v0();
         virtual s32 v1();
     };
-    class V15 {
+    class PhobObject {
       public:
         virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
         virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
@@ -327,51 +332,51 @@ extern "C" void collideActiveObjectGroups(void **arg0, s32 arg1) {
             }
         }
     };
-    void **slot;
-    s32 i;
-    void *grp;
-    s32 j;
-    void *it;
-    void *item;
-    void **node;
-    void **cellp;
+    void **solidSlot;
+    s32 groupIndex;
+    void *group;
+    s32 solidIndex;
+    void *solid;
+    void *phob;
+    void **link;
+    void **cell;
     void *hits[5];
-    s32 cnt;
+    s32 hitCount;
     f32 scale;
-    s32 i2, j2;
-    void *p;
-    for (i = 0; i < arg1; i++) {
-        grp = arg0[i];
-        slot = (void **)grp;
-        for (j = 0; j < *(s32 *)((char *)grp + 0x24); j++) {
-            if (j >= 0 && j < *(s32 *)((char *)grp + 0x24))
-                it = slot[5];
+    s32 groupIndex2, hitIndex;
+    void *activeGroup;
+    for (groupIndex = 0; groupIndex < groupCount; groupIndex++) {
+        group = groups[groupIndex];
+        solidSlot = (void **)group;
+        for (solidIndex = 0; solidIndex < ((struct SolidGroup *)group)->solidCount; solidIndex++) {
+            if (solidIndex >= 0 && solidIndex < ((struct SolidGroup *)group)->solidCount)
+                solid = solidSlot[5];
             else
-                it = 0;
-            ((V1 *)it)->v1();
-            slot++;
+                solid = 0;
+            ((Solid *)solid)->v1();
+            solidSlot++;
         }
     }
     scale = kQuadTreeScale;
-    for (i2 = 0; i2 < arg1; i2++) {
-        p = arg0[i2];
-        if (*(s32 *)((char *)p + 0x24) > 0) {
-            cnt = 5;
-            gatherPhobLists(hits, &cnt, (f32 *)((char *)p + 0x60));
-            cellp = (void **)hits;
-            for (j2 = 0; j2 < cnt; cellp++, j2++) {
-                node = *(void ***) *cellp;
-                while (node != 0) {
-                    item = *node;
-                    if ((p < item) || (((V15 *)item)->v15() == 0))
-                        collideSolidGroups(p, item);
-                    node = *(void ***)((char *)node + 4);
+    for (groupIndex2 = 0; groupIndex2 < groupCount; groupIndex2++) {
+        activeGroup = groups[groupIndex2];
+        if (((struct SolidGroup *)activeGroup)->solidCount > 0) {
+            hitCount = 5;
+            gatherPhobLists(hits, &hitCount, (f32 *)((char *)activeGroup + 0x60));
+            cell = (void **)hits;
+            for (hitIndex = 0; hitIndex < hitCount; cell++, hitIndex++) {
+                link = *(void ***) *cell;
+                while (link != 0) {
+                    phob = *link;
+                    if ((activeGroup < phob) || (((PhobObject *)phob)->v15() == 0))
+                        collideSolidGroups(activeGroup, phob);
+                    link = *(void ***)((char *)link + 4);
                 }
             }
             if (primaryCollisionGroup != 0)
-                ((QuadTree *)primaryCollisionGroup)->query(p, scale);
+                ((QuadTree *)primaryCollisionGroup)->query(activeGroup, scale);
             if (secondaryCollisionGroup != 0)
-                ((QuadTree *)secondaryCollisionGroup)->query(p, scale);
+                ((QuadTree *)secondaryCollisionGroup)->query(activeGroup, scale);
         }
     }
 }
