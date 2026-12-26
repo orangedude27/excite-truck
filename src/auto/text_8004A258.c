@@ -12,7 +12,9 @@ void __DBVECTOR(void);
 void __OSEVSetNumber(void);
 void __OSEVEnd(void);
 
-extern char DriveInfo[];
+unsigned int __OSRebootParams[8];
+char DriveInfo[0x20];
+static u8 DriveBlock[0x30];
 
 extern BOOL __OSInIPL;
 extern const char lbl_80558F0C[4];
@@ -326,7 +328,7 @@ void ReportOSInfo_8004AA40(void) {
     extern char lbl_80303E08[];
     u32 type;
     u32 tdev;
-    u32 version;
+    
     u32 builddate;
     char *base;
 
@@ -386,9 +388,9 @@ void ReportOSInfo_8004AA40(void) {
         break;
     }
 
-    version = *(u32 *)0xC0003140;
+    type = *(u32 *)0xC0003140;
     builddate = *(u32 *)0xC0003144;
-    OSReport(base + 0x180, (version >> 16) & 0xFF, (version >> 8) & 0xFF, version & 0xFF);
+    OSReport(base + 0x180, (type >> 16) & 0xFF, (type >> 8) & 0xFF, type & 0xFF);
     {
         u32 day_hi = (builddate >> 12) & 0xF;
         u32 year_lo = builddate & 0xFF;
@@ -401,15 +403,8 @@ void ReportOSInfo_8004AA40(void) {
     }
 
     OSReport(base + 0x1A8, (OSGetConsoleSimulatedMem1Size() + OSGetConsoleSimulatedMem2Size()) >> 20);
-    {
-        void *lo, *hi;
-        hi = OSGetMEM1ArenaHi();
-        lo = OSGetMEM1ArenaLo();
-        OSReport(base + 0x1B8, lo, hi);
-        hi = OSGetMEM2ArenaHi();
-        lo = OSGetMEM2ArenaLo();
-        OSReport(base + 0x1D4, lo, hi);
-    }
+    OSReport(base + 0x1B8, OSGetMEM1ArenaLo(), OSGetMEM1ArenaHi());
+    OSReport(base + 0x1D4, OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
 }
 #pragma pool_strings on
 extern BOOL AreWeInitialized_8055D9CC;
