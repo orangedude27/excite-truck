@@ -878,34 +878,12 @@ typedef struct ChunkRotAxis {
 } ChunkRotAxis;
 
 #pragma cplusplus off
+/* Advance every live car chunk of a chunk-system effect by this frame: give it
+ * gravity and drag, move it (flying chunks probe the ground of their predicted
+ * position and bounce, falling ones just fall, resting ones fade down), drop the
+ * expired ones, compact the survivors forward and publish the new count. */
 void updateCarChunks(void *effect)
 {
-    struct Vec3
-    {
-        float x;
-        float y;
-        float z;
-    };
-    struct RotMat
-    {
-        struct Vec3 a;
-        struct Vec3 b;
-        struct Vec3 c;
-    };
-    struct Chunk
-    {
-        struct RotMat rot;
-        struct Vec3 pos;
-        struct Vec3 vel;
-        float age;
-        short idx;
-        unsigned char pad0[2];
-        int mode;
-        unsigned char modelSlot;
-        unsigned char type;
-        unsigned char b4a;
-        unsigned char pad1;
-    };
     extern void noopTerrainChunkScaleHook(void *, void *, float, float);
     extern void noopTerrainChunkHook(void);
     extern int bounceOffPlane(float *, float *, float *, float *);
@@ -914,19 +892,19 @@ void updateCarChunks(void *effect)
     extern unsigned char rotationAxisTable[];
 
     float dt;
-    float scale;
+    float velScale;
     float ageDt;
-    float scale2;
-    struct Chunk *cur;
-    struct Chunk *out;
+    float drag;
+    ChunkRecord *cur;
+    ChunkRecord *out;
     int kept;
     int iter;
 
     dt = readFrameTime(effect);
-    scale2 = 0.2f * dt;
-    scale = 1.0f - scale2;
-    noopTerrainChunkScaleHook(lbl_8055C958, lbl_8055C964, scale2, 0.2f);
-    cur = (struct Chunk *) (((unsigned char *) effect) + 0x2C);
+    drag = 0.2f * dt;
+    velScale = 1.0f - drag;
+    noopTerrainChunkScaleHook(lbl_8055C958, lbl_8055C964, drag, 0.2f);
+    cur = (ChunkRecord *) (((unsigned char *) effect) + 0x2C);
     kept = 0;
     iter = 0;
     out = cur;
@@ -935,14 +913,14 @@ void updateCarChunks(void *effect)
         float age = cur->age;
         unsigned char type;
         int mode;
-        struct Vec3 vel;
-        struct Vec3 pos;
-        struct Vec3 nextPos;
-        float par[3];
-        int zeroI;
+        ChunkVec vel;
+        ChunkVec pos;
+        ChunkVec probePos;
+        float planeNormal[3];
+        int groundObj;
         short entry;
-        int r0;
-        struct RotMat *src;
+        int useAxisRow;
+        ChunkRot *rotSrc;
 
         if (age < 0.0f || age >= 5.0f)
         {
@@ -952,10 +930,10 @@ void updateCarChunks(void *effect)
         ageDt = age + dt;
         mode = cur->mode;
         type = cur->type;
-        vel.x = cur->vel.x * scale;
-        vel.y = cur->vel.y * scale;
-        vel.z = cur->vel.z * scale;
-        vel.y -= (9.81f * dt) * (*((float *) (((unsigned char *) effect) + 4)));
+        vel.x = cur->vel.x * velScale;
+        vel.y = cur->vel.y * velScale;
+        vel.z = cur->vel.z * velScale;
+        vel.y -= (9.81f * dt) * (((ChunkSys *) effect)->gravity_f);
         pos = cur->pos;
         entry = cur->idx;
 
@@ -964,14 +942,14 @@ void updateCarChunks(void *effect)
             pos.x += vel.x * dt;
             pos.y += vel.y * dt;
             pos.z += vel.z * dt;
-            nextPos = pos;
-            par[0] = 0.0f;
-            par[1] = 1.0f;
-            par[2] = 0.0f;
-            zeroI = 0;
-            if (queryGroundFromPoint(&entry, &nextPos, par, &zeroI) != 0)
+            probePos = pos;
+            planeNormal[0] = 0.0f;
+            planeNormal[1] = 1.0f;
+            planeNormal[2] = 0.0f;
+            groundObj = 0;
+            if (queryGroundFromPoint(&entry, &probePos, planeNormal, &groundObj) != 0)
             {
-                if (bounceOffPlane((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
+                if (bounceOffPlane((float *) &pos, (float *) &vel, (float *) &probePos, planeNormal) != 0)
                 {
                     type = (unsigned char) ((int (*)(int)) randomIntBelow)(6);
                     if (vel.y < 0.2f)
@@ -1013,28 +991,28 @@ void updateCarChunks(void *effect)
         out->pos.x = pos.x;
         out->pos.y = pos.y;
         out->pos.z = pos.z;
-        r0 = 0;
+        useAxisRow = 0;
         if (mode == 2)
         {
-            goto set_r0;
+            goto set_useAxisRow;
         }
         if (mode == 3)
         {
-            set_r0:
-            r0 = 1;
+            set_useAxisRow:
+            useAxisRow = 1;
         }
-        if (r0)
+        if (useAxisRow)
         {
-            src = (struct RotMat *) ((((unsigned char *) rotationAxisTable) + (type * 0x34)) + 0x10);
+            rotSrc = &((ChunkRotAxis *) rotationAxisTable)[type].rot;
         }
         else
         {
-            src = &cur->rot;
+            rotSrc = &cur->rot;
         }
         kept++;
-        out->rot.a = src->a;
-        out->rot.b = src->b;
-        out->rot.c = src->c;
+        out->rot.axis0 = rotSrc->axis0;
+        out->rot.axis1 = rotSrc->axis1;
+        out->rot.axis2 = rotSrc->axis2;
         out->vel.x = vel.x;
         out->vel.y = vel.y;
         out->vel.z = vel.z;
