@@ -1520,51 +1520,51 @@ extern "C" void UpdateAllVoices__Q46nw4hbm3snd6detail9AxManagerFv(void *manager)
 #pragma use_lmw_stmw reset
 extern "C" void AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv(void)
 {
-  { s32 one = 1;
-  if (((signed char) lbl_8055DE18) == 0)
-  {
-    __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-    __register_global_object(&lbl_80407F6C, (void *) deleteEmissionManager, &lbl_80407F60);
-    lbl_8055DE18 = one;
-  }
-  void *node = *((void **) (lbl_80407F6C + 0xC));
-  char *base = lbl_80407F6C;
-  do
-  {
-    void *current = node;
-    node = *((void **) current);
-    if (current == 0)
+      { s32 one = 1;
+    if (((signed char) emissionManagerConstructed) == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010);
+      __ct__Q46nw4hbm3snd6detail9AxManagerFv(&emissionManager);
+      __register_global_object(&emissionManager, (void *) deleteEmissionManager, &emissionManagerDtorRecord);
+      emissionManagerConstructed = one;
     }
-    (*((void (**)()) (((char *) current) + 8)))();
-    if (((signed char) lbl_8055DE18) == 0)
+    void *node = *((void **) (emissionManager + 0xC));
+    char *base = emissionManager;
+    do
     {
-      __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-      __register_global_object(&lbl_80407F6C, (void *) deleteEmissionManager, &lbl_80407F60);
-      lbl_8055DE18 = one;
+      void *current = node;
+      node = *((void **) current);
+      if (current == 0)
+      {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322034, 0x23D, lbl_80322010);
+      }
+      (*((void (**)()) (((char *) current) + 8)))();
+      if (((signed char) emissionManagerConstructed) == 0)
+      {
+        __ct__Q46nw4hbm3snd6detail9AxManagerFv(&emissionManager);
+        __register_global_object(&emissionManager, (void *) deleteEmissionManager, &emissionManagerDtorRecord);
+        emissionManagerConstructed = one;
+      }
     }
-  }
-  while (((void *) (base + 0xC)) != node);
-  if (((signed char) lbl_8055DE18) == 0)
-  {
-    __ct__Q46nw4hbm3snd6detail9AxManagerFv(base);
-    __register_global_object(base, (void *) deleteEmissionManager, &lbl_80407F60);
-    lbl_8055DE18 = one;
-  }
-  if ((*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C))) != 0)
-  {
-    if (((signed char) lbl_8055DE18) == 0)
+    while (((void *) (base + 0xC)) != node);
+    if (((signed char) emissionManagerConstructed) == 0)
     {
-      __ct__Q46nw4hbm3snd6detail9AxManagerFv(&lbl_80407F6C);
-      __register_global_object(&lbl_80407F6C, (void *) deleteEmissionManager, &lbl_80407F60);
-      lbl_8055DE18 = one;
+      __ct__Q46nw4hbm3snd6detail9AxManagerFv(base);
+      __register_global_object(base, (void *) deleteEmissionManager, &emissionManagerDtorRecord);
+      emissionManagerConstructed = one;
     }
-    void (*cb)(void *) = (void (*)(void *)) (*((void **) (((char *) (&lbl_80407F6C)) + 0x6C2C)));
-    cb(&lbl_80407F6C);
+    if ((*((void **) (((char *) (&emissionManager)) + 0x6C2C))) != 0)
+    {
+      if (((signed char) emissionManagerConstructed) == 0)
+      {
+        __ct__Q46nw4hbm3snd6detail9AxManagerFv(&emissionManager);
+        __register_global_object(&emissionManager, (void *) deleteEmissionManager, &emissionManagerDtorRecord);
+        emissionManagerConstructed = one;
+      }
+      void (*cb)(void *) = (void (*)(void *)) (*((void **) (((char *) (&emissionManager)) + 0x6C2C)));
+      cb(&emissionManager);
+    }
+    }
   }
-  }
-}
 #pragma pop
 
 #pragma use_lmw_stmw reset
