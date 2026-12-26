@@ -657,8 +657,6 @@ group_check:
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma push
-#pragma opt_common_subs off
-#pragma scheduling invalid_target
 void fn_80168104(void)
 {
   extern void *DrawList_getCurrentMatrix();
@@ -782,8 +780,6 @@ void updatePickupGroups(void)
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801683F4(void *arg0, s32 arg1) {
-char *__repair_addr;
-
     extern s32 gObjectPrevPositions[];
     extern s32 gPickupManager;
     extern f64 mslSqrt(f32);
@@ -826,9 +822,7 @@ char *__repair_addr;
     object = getRegisteredObject(arg1);
     tableIndex = arg1 * 4;
     if (gObjectPrevPositions[tableIndex] == gFrameCount - 1) {
-__repair_addr = (char *)((u8 *)object + 0x60);
-
-        pos.x = *(f32 *)(__repair_addr);
+        pos.x = *(f32 *)((u8 *)object + 0x60);
         num = 0;
         pos.z = *(f32 *)((u8 *)object + 0x68);
         min.x = 0.0f;
@@ -862,9 +856,8 @@ __repair_addr = (char *)((u8 *)object + 0x60);
               + *(f32 *)((u8 *)resource + 0x2C) * *(f32 *)((u8 *)resource + 0x2C));
         }
         i = 0;
-        offset = 0;
         while (i < *(s32 *)((u8 *)gPickupManager + 0x1D4D0)) {
-            entry = *(u8 **)((u8 *)gPickupManager + 0x1D4CC) + offset;
+            entry = *(u8 **)((u8 *)gPickupManager + 0x1D4CC) + i * 0x20;
             if (entry[0x1D] != 0) {
                 num++;
             } else if (entry[4] != 0 &&
@@ -874,7 +867,7 @@ __repair_addr = (char *)((u8 *)object + 0x60);
                   (f32)mslSqrt(d.x * d.x + d.z * d.z) < radius + *(f32 *)(entry + 0x10)))) {
                 count = *(s32 *)(entry + 0x18);
                 for (j = 0; j < count; j++) {
-                    record = *(u8 **)gPickupManager + (*(s32 *)(*(u8 **)((u8 *)gPickupManager + 0x1D4CC) + offset + 0x14) + j) * 0x18;
+                    record = *(u8 **)gPickupManager + (*(s32 *)(*(u8 **)((u8 *)gPickupManager + 0x1D4CC) + i * 0x20 + 0x14) + j) * 0x18;
                     recordObject = *(void **)record;
                     canCollect = (recordObject != 0 && record[0x14] == 0);
                     if (canCollect) {
