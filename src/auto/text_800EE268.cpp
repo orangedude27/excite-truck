@@ -1,4 +1,8 @@
 #include <types.h>
+static char sRemoteSpeakerPoolFile[0x18] = "snd_RemoteSpeaker.cpp";
+static char sRemoteSpeakerPoolBusy[0x20] = "RemoteSpeaker::Setup is busy.";
+static char sRemoteSpeakerPoolAvail[0x28] = "NW4HBM:Failed assertion IsAvailable()";
+static char sRemoteSpeakerPoolFail[0x20] = "WPADSendStreamData failed. %d";
 extern "C" void OSSetPeriodicAlarm(void*, u32, u32, u32, u32, u32, void*);
 extern "C" void fn_800EEBA8(void*, u64, u64);
 extern "C" void Close__Q46nw4hbm3snd6detail8SeqTrackFv(void *);
@@ -2632,10 +2636,11 @@ extern "C" void OSSetAlarm(void*, u32, u32, u32, void (*)(void));
 extern "C" void remoteSpeakerPlayTimeAlarmHandler(void*);
 extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext(void*, void*);
 #pragma push
-#pragma use_lmw_stmw off
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
 {
-  u8 *file = sRemoteSpeakerFile;
   u32 level;
   s32 startAlarm;
   s32 active;
@@ -2650,7 +2655,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
   u8 encodedBuffer[0x18];
   if (first == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce((const char *) file, 0x101, ((const char *) file) + 0x38);
+    Panic__Q26nw4hbm2dbFPCciPCce("snd_RemoteSpeaker.cpp", 0x101, "NW4HBM:Failed assertion IsAvailable()");
   }
   if (state[1] != 0)
   {
@@ -2668,7 +2673,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
         {
           u32 *words = (u32 *) pcm;
           allZero = 1;
-          for (i = 0; (i & 0xFFu) < 10; i += 9)
+          for (i = 0; (i & 0xFFu) < 10; words += 10, i += 9)
           {
             if (words[0] != 0)
             {
@@ -2720,9 +2725,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
               allZero = 0;
               goto scanDone;
             }
-            words += 10;
           }
-
         }
         else
         {
@@ -2733,7 +2736,6 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
         {
           active = 0;
         }
-
       }
       startAlarm = 0;
       repeatAlarm = 0;
@@ -2749,8 +2751,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
           repeatAlarm = 1;
         }
       }
-      else
-        if (active != 0)
+      else if (active != 0)
       {
         startAlarm = 1;
         mode = (state[5] == 0) ? (1) : (0);
@@ -2765,7 +2766,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
         WENCGetEncodeData(state + 9, (u32) mode, pcm, (mode == 2) ? (0x20) : (0x28), encodedBuffer);
         if ((encoded = WPADiSendSpeakerStreamData(*((s32 *) (state + 0x2C)), encodedBuffer, 0x14)) != 0)
         {
-          Warning__Q26nw4hbm2dbFPCciPCce((const char *) sRemoteSpeakerFile, 0x154, ((const char *) sRemoteSpeakerFile) + 0x60);
+          Warning__Q26nw4hbm2dbFPCciPCce("snd_RemoteSpeaker.cpp", 0x154, "WPADSendStreamData failed. %d", encoded);
         }
       }
       if (startAlarm != 0)
@@ -2773,9 +2774,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
         level = OSDisableInterrupts();
         if (state[7] == 0)
         {
-          u64 ticks = (*((volatile u32 *) 0x800000F8)) >> 2;
-          u64 scaled = ticks * 0x1E0;
-          ((void (*)(void *, u32, u64, void (*)(void))) OSSetAlarm)(state + 0x38, (u32) 0, scaled, (void (*)(void)) remoteSpeakerPlayTimeAlarmHandler);
+          ((void (*)(void *, s64, void (*)(void))) OSSetAlarm)(state + 0x38, (s64)480 * (s64)((*((volatile u32 *) 0x800000F8)) >> 2), (void (*)(void)) remoteSpeakerPlayTimeAlarmHandler);
           {
             u64 time = OSGetTime();
             *((u32 *) (state + 0x9C)) = (u32) time;
@@ -2792,7 +2791,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
         level = OSDisableInterrupts();
         state[8] = 1;
         OSCancelAlarm(state + 0x68);
-        ((void (*)(void *, u32, u64, void (*)(void))) OSSetAlarm)(state + 0x68, (u32) 0, (0, (u64) ((*((volatile u32 *) 0x800000F8)) >> 2)), (void (*)(void)) IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext);
+        ((void (*)(void *, u64, void (*)(void))) OSSetAlarm)(state + 0x68, (u64) ((*((volatile u32 *) 0x800000F8)) >> 2), (void (*)(void)) IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext);
         OSRestoreInterrupts(level);
       }
       state[2] = (u8) active;
