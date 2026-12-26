@@ -715,12 +715,11 @@ outer_body:
                      *(int *)((char *)object + 0x14) * 0xC + 0x24) =
                 archiveIndex;
             {
-                void *table = soundEntryTable;
-                int tableIndex = find_table_index(table, record);
+                int tableIndex = find_sound_entry_inline((int *)record);
                 if (gControllersReadyCheck != 0 && tableIndex >= 0) {
                     *(int *)((char *)object +
                              *(int *)((char *)object + 0x14) * (unsigned short)0xC + 0x28) =
-                        *(int *)(*(char **)table + tableIndex * 0x18 + 4);
+                        *(int *)(*(char **)soundEntryTable + tableIndex * 0x18 + 4);
                 } else {
                     int key = getCurrentEventName(*(int *)record);
                     *(int *)((char *)object +
