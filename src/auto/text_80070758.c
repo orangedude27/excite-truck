@@ -3557,7 +3557,6 @@ void GKI_enqueue(BUFFER_Q *p_q, void *p_buf) {
 }
 
 void GKI_enqueue_head(BUFFER_Q *p_q, void *p_buf) {
-    extern u32 gkiControlBlock[];
     extern char gkiEnqueueBufCorruptedStr[];
     extern char gkiEnqueueHeadBufAlreadyLinkedStr[];
     extern void gkiExceptionHandler(void);
