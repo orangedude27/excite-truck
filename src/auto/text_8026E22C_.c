@@ -3,9 +3,9 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern f32 sdata2Zero;
-extern f32 sdata2One;
-extern f32 floatEpsilonConst;
+extern const f32 sdata2Zero;
+extern const f32 sdata2One;
+extern const f32 floatEpsilonConst;
 extern f32 lbl_80563E28;
 extern double mslSqrt(double);
 extern void fn_8012F57C(float *, float *, float *, float);
