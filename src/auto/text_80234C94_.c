@@ -170,7 +170,6 @@ extern int getStabRowCount(void);
 extern char *stabGetCellString(void *, int, int);
 extern char lbl_8055B9E0[5];
 extern unsigned char lbl_803406B0[];
-extern void startFadeIn(void);
 #pragma scheduling invalid_target
 /* Load the STAB table named by resourceName into artSet's linked list of ArtPicture rectangles at +0x88 (texture rect columns 0-3, width from column 4, height from column 5); panic with lbl_803406B0 if the resource is not registered. */ void ArtSet_loadPictures(void *artSet, const char *resourceName) {
     if (isResourceRegistered(resourceName)) {
