@@ -6015,13 +6015,13 @@ void fftBitReverse(s32 n, s32 ip_arg, void *a_arg) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void bitReverseConjugateFFT(s32 n, s32 *map, f32 *data) {
-    s32 *ip = map;
-    f32 *a = data;
+/* In-place bit-reversal permutation of the complex samples in `samples` (re/im float pairs), conjugating the imaginary parts as it swaps; builds the scratch table `bitReverseTable` first. */ void bitReverseConjugateFFT(s32 count, s32 *bitReverseTable, f32 *samples) {
+    s32 *ip = bitReverseTable;
+    f32 *a = samples;
     int j, j1, j2, k, k1, l, m, m2;
     float xr, xi, yr, yi;
     ip[0] = 0;
-    l = n;
+    l = count;
     m = 1;
     while ((m << 3) < l) {
         l >>= 1;
