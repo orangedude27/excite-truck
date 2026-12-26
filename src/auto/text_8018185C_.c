@@ -2289,18 +2289,56 @@ void clearTrailerCarPendingFlag(void *car) {
 }
 #pragma dont_inline reset
 
-#pragma opt_propagation off
-#pragma dont_inline on
-void fn_80189CB4(void *arg0, const void *arg1)
+#pragma push
+#pragma opt_propagation on
+#pragma dont_inline off
+#pragma cplusplus on
+extern "C" void fn_80189CB4(void *arg0, const void *arg1)
 {
-    typedef struct { int w[12]; } Mtx48_89CB4;
-    float scale[3];
-    float out[3];
-    Mtx48_89CB4 matrix;
-    float f1, f6, f7;
+    struct Vec3_89CB4 {
+        float x, y, z;
+    };
+    struct Mtx33_89CB4 {
+        float m[9];
+    };
+    struct Transform48_89CB4 {
+        Mtx33_89CB4 rot;
+        Vec3_89CB4 pos;
+    };
+    struct Item89CB4 {
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual void v4();
+        virtual void v5();
+        virtual void v6();
+        virtual void v7();
+        virtual void v8();
+        virtual void v9();
+        virtual void v10();
+        virtual void v11();
+        virtual void v12();
+        virtual void v13();
+        virtual void v14();
+        virtual void v15();
+        virtual void v16();
+    };
+    struct Car89CB4 {
+        char pad0[0x14];
+        Item89CB4 *items[4];
+        int itemCount;
+        char pad28[0x08];
+        Vec3_89CB4 offset;
+        Transform48_89CB4 xform;
+    };
+    Car89CB4 *car = (Car89CB4 *)arg0;
+    Vec3_89CB4 scale;
+    Vec3_89CB4 out;
+    Transform48_89CB4 matrix;
+    float f1;
     int index;
     int i;
-    char *cursor;
 
     *((float *)((char *)arg0 + 0x130)) = 0.0f;
     *((float *)((char *)arg0 + 0x134)) = 0.0f;
@@ -2312,44 +2350,47 @@ void fn_80189CB4(void *arg0, const void *arg1)
     clearPhobImpulseState(arg0);
     clearTrailerCarPendingFlag(arg0);
 
-    matrix = *(const Mtx48_89CB4 *)arg1;
+    matrix = *(const Transform48_89CB4 *)arg1;
 
-    f1 = *((float *)((char *)arg0 + 0x30)) * lbl_80561DE4;
-    scale[0] = f1;
-    f6 = *((float *)((char *)arg0 + 0x34)) * lbl_80561DE4;
-    scale[1] = f6;
-    f7 = *((float *)((char *)arg0 + 0x38)) * lbl_80561DE4;
-    scale[2] = f7;
+    scale.x = car->offset.x * lbl_80561DE4;
+    scale.y = car->offset.y * lbl_80561DE4;
+    scale.z = car->offset.z * lbl_80561DE4;
 
     {
-        const float *m = (const float *)&matrix;
-        if (out == scale) {
-            float x = (f7 * m[6]) + ((f1 * m[0]) + (f6 * m[3]));
-            float y = (f7 * m[7]) + ((f1 * m[1]) + (f6 * m[4]));
-            float z = (f7 * m[8]) + ((f1 * m[2]) + (f6 * m[5]));
-            out[0] = x;
-            out[1] = y;
-            out[2] = z;
+        const float *m = matrix.rot.m;
+        if (&out == &scale) {
+            float tx = scale.y * m[3] + scale.x * m[0];
+            float ty = scale.y * m[4] + scale.x * m[1];
+            float tz = scale.y * m[5] + scale.x * m[2];
+            float x = scale.z * m[6] + tx;
+            float y = scale.z * m[7] + ty;
+            float z = scale.z * m[8] + tz;
+            out.x = x;
+            out.y = y;
+            out.z = z;
         } else {
-            out[0] = (f7 * m[6]) + ((f1 * m[0]) + (f6 * m[3]));
-            out[1] = (f7 * m[7]) + ((f1 * m[1]) + (f6 * m[4]));
-            out[2] = (f7 * m[8]) + ((f1 * m[2]) + (f6 * m[5]));
+            float tx = scale.y * m[3] + scale.x * m[0];
+            float ty = scale.y * m[4] + scale.x * m[1];
+            float tz = scale.y * m[5] + scale.x * m[2];
+            out.x = scale.z * m[6] + tx;
+            out.y = scale.z * m[7] + ty;
+            out.z = scale.z * m[8] + tz;
         }
     }
 
-    ((float *)&matrix)[9] += out[0];
-    ((float *)&matrix)[10] += out[1];
-    ((float *)&matrix)[11] += out[2];
+    matrix.pos.x += out.x;
+    matrix.pos.y += out.y;
+    matrix.pos.z += out.z;
 
-    *(Mtx48_89CB4 *)((char *)arg0 + 0x3C) = matrix;
+    car->xform = matrix;
     ((void (*)(void *))updateNodeTransform)(arg0);
 
-    *((float *)((char *)arg0 + 0x2A4)) = *((float *)((char *)arg1 + 0x30));
-    *((float *)((char *)arg0 + 0x2A8)) = *((float *)((char *)arg1 + 0x34));
-    *((float *)((char *)arg0 + 0x2AC)) = *((float *)((char *)arg1 + 0x38));
-    *((float *)((char *)arg0 + 0x118)) = *((float *)((char *)arg1 + 0x30));
-    *((float *)((char *)arg0 + 0x11C)) = *((float *)((char *)arg1 + 0x34));
-    *((float *)((char *)arg0 + 0x120)) = *((float *)((char *)arg1 + 0x38));
+    *((float *)((char *)arg0 + 0x2A4)) = *((const float *)((const char *)arg1 + 0x30));
+    *((float *)((char *)arg0 + 0x2A8)) = *((const float *)((const char *)arg1 + 0x34));
+    *((float *)((char *)arg0 + 0x2AC)) = *((const float *)((const char *)arg1 + 0x38));
+    *((float *)((char *)arg0 + 0x118)) = *((const float *)((const char *)arg1 + 0x30));
+    *((float *)((char *)arg0 + 0x11C)) = *((const float *)((const char *)arg1 + 0x34));
+    *((float *)((char *)arg0 + 0x120)) = *((const float *)((const char *)arg1 + 0x38));
     *((float *)((char *)arg0 + 0x124)) = 0.0f;
     *((float *)((char *)arg0 + 0x128)) = 0.0f;
     *((float *)((char *)arg0 + 0x12C)) = 0.0f;
@@ -2368,21 +2409,22 @@ void fn_80189CB4(void *arg0, const void *arg1)
     *((float *)((char *)arg0 + 0x26B8)) = 0.0f;
     *((float *)((char *)arg0 + 0x26BC)) = 0.0f;
 
-    *((short *)((char *)arg0 + 0x6C)) = *((short *)((char *)arg1 + 0x40));
-    getGroundHeightAtAlias((char *)arg0 + 0x6C, ((float *)&matrix)[9], ((float *)&matrix)[11]);
+    *((short *)((char *)arg0 + 0x6C)) = *((const short *)((const char *)arg1 + 0x40));
+    getGroundHeightAtAlias((char *)arg0 + 0x6C, matrix.pos.x, matrix.pos.z);
     index = *((int *)((char *)arg0 + 0x1EC));
     resetCarEngineSoundState(gCarStateRecords + (index * 0x9C), index);
-    fn_801BE400(*((int *)((char *)arg0 + 0x1EC)), (float *)&matrix, *((float *)((char *)arg0 + 0x25CC)));
-    Deity_launchPathFollowByIndex(*((int *)((char *)arg0 + 0x1EC)), 0, *((int *)((char *)arg1 + 0x3C)));
+    f1 = *((float *)((char *)arg0 + 0x25CC));
+    fn_801BE400(*((int *)((char *)arg0 + 0x1EC)), matrix.rot.m, f1);
+    Deity_launchPathFollowByIndex(*((int *)((char *)arg0 + 0x1EC)), 0, *((const int *)((const char *)arg1 + 0x3C)));
 
-    for (i = 0; i < *((int *)((char *)arg0 + 0x24)); i++) {
-        void *item;
-        if (i >= 0 && i < *((int *)((char *)arg0 + 0x24))) {
-            item = ((void **)((char *)arg0 + 0x14))[i];
+    for (i = 0; i < car->itemCount; i++) {
+        Item89CB4 *item;
+        if (i >= 0 && i < car->itemCount) {
+            item = car->items[i];
         } else {
             item = 0;
         }
-        ((void (*)(void *))(*((void **)((char *)(*((void **)item)) + 0x48))))(item);
+        item->v16();
     }
 
     *((float *)((char *)arg0 + 0x23AC)) = 0.0f;
@@ -2395,16 +2437,13 @@ void fn_80189CB4(void *arg0, const void *arg1)
     *((float *)((char *)arg0 + 0x2570)) = 0.0f;
 
     ((void (*)(void *))fn_8018A750)(arg0);
-    index = *((int *)((char *)arg0 + 0x26D4));
     *((int *)((char *)arg0 + 0x2638)) = 0;
     *((float *)((char *)arg0 + 0x2628)) = 0.0f;
     *((float *)((char *)arg0 + 0x262C)) = 0.0f;
     *((signed char *)((char *)arg0 + 0x2640)) = 0;
-    *((int *)((char *)arg0 + 0x26D4)) = index + 1;
-    resetCameraFollowState(arg0, index, 0);
+    resetCameraFollowState(arg0, (*((int *)((char *)arg0 + 0x26D4)))++, 0);
 }
-#pragma dont_inline reset
-#pragma opt_propagation reset
+#pragma pop
 /* Empty stub (no operation). */
 /* Empty no-op hook in the car build sequence; called with (car object, car settings) from fn_80182074. */ void noopStub8018A088(void) {
 
@@ -2904,16 +2943,16 @@ void fn_8018A9F0(void *arg0, void *arg1)
         {
           float c70 = *((float *) (((char *) arg0) + 0x70));
           float c74 = *((volatile float *) (((char *) arg0) + 0x74));
+          float p0 = temp_f7_2 * c74;
           float c7C = *((volatile float *) (((char *) arg0) + 0x7C));
           float c80 = *((float *) (((char *) arg0) + 0x80));
-          float p0 = temp_f7_2 * c74;
           float p1 = temp_f8_2 * c70;
           float p2 = temp_f8_2 * c7C;
           float p3 = temp_f7_2 * c80;
           float c78 = *((volatile float *) (((char *) arg0) + 0x78));
-          float c8C = *((volatile float *) (((char *) arg0) + 0x8C));
           float p4 = temp_f6_2 * c78;
           float c88 = *((float *) (((char *) arg0) + 0x88));
+          float c8C = *((volatile float *) (((char *) arg0) + 0x8C));
           float p5 = p1 + p0;
           float c84 = *((float *) (((char *) arg0) + 0x84));
           float p6 = temp_f8_2 * c88;
@@ -3414,13 +3453,6 @@ extern float lbl_80561F64, lbl_80561F68, lbl_80561F6C;
 extern float lbl_80561CD0, lbl_80561CDC, lbl_80561D28, lbl_80561D34;
 extern float lbl_80561E60, lbl_80561EE4;
 #pragma cplusplus on
-#pragma scheduling invalid_target
-static inline float BA54_Clamp(float lo, float x) {
-    float v = lo;
-    v = (v < x) ? v : x;
-    v = (v > lbl_80561CAC) ? lbl_80561CAC : v;
-    return v;
-}
 
 extern "C" int fn_8018BA54(void *arg0, void *arg1)
 {
