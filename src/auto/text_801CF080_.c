@@ -459,10 +459,14 @@ extern float sBeamWidth;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void drawMeshWireframeBeams(void *arg0, float *arg1)
+/* Debug wireframe: transform the mesh's triangle vertices by the given matrix
+ * (identity when null) and, for each triangle whose normal faces away from the
+ * current view position (dot(normal, eye) <= 0), draw its three edges as cyan
+ * solid beams of width sBeamWidth. */
+void drawMeshWireframeBeams(void *mesh, float *matrixIn)
 {
-  unsigned int m[12];
-  float scratch[12];
+  unsigned int xform[12];
+  float viewMatrix[12];
   float points[3][3];
   float tz;
   float ty;
@@ -472,55 +476,55 @@ void drawMeshWireframeBeams(void *arg0, float *arg1)
   unsigned int pad;
   int offset;
   int i;
-  if (arg1 != 0)
+  if (matrixIn != 0)
   {
-    unsigned int *src = (unsigned int *) arg1;
-    m[0] = src[0];
-    m[1] = src[1];
-    m[2] = src[2];
-    m[3] = src[3];
-    m[4] = src[4];
-    m[5] = src[5];
-    m[6] = src[6];
-    m[7] = src[7];
-    m[8] = src[8];
-    m[9] = src[9];
-    m[10] = src[10];
-    m[11] = src[11];
+    unsigned int *src = (unsigned int *) matrixIn;
+    xform[0] = src[0];
+    xform[1] = src[1];
+    xform[2] = src[2];
+    xform[3] = src[3];
+    xform[4] = src[4];
+    xform[5] = src[5];
+    xform[6] = src[6];
+    xform[7] = src[7];
+    xform[8] = src[8];
+    xform[9] = src[9];
+    xform[10] = src[10];
+    xform[11] = src[11];
   }
   else
   {
     float zero = zeroShared;
     float one = oneShared;
-    ((float *) m)[1] = zero;
-    ((float *) m)[0] = oneShared;
-    ((float *) m)[2] = zero;
-    ((float *) m)[3] = zero;
-    ((float *) m)[4] = one;
-    ((float *) m)[5] = zero;
-    ((float *) m)[6] = zero;
-    ((float *) m)[7] = zero;
-    ((float *) m)[8] = oneShared;
-    ((float *) m)[9] = zero;
-    ((float *) m)[10] = zero;
-    ((float *) m)[11] = zero;
+    ((float *) xform)[1] = zero;
+    ((float *) xform)[0] = oneShared;
+    ((float *) xform)[2] = zero;
+    ((float *) xform)[3] = zero;
+    ((float *) xform)[4] = one;
+    ((float *) xform)[5] = zero;
+    ((float *) xform)[6] = zero;
+    ((float *) xform)[7] = zero;
+    ((float *) xform)[8] = oneShared;
+    ((float *) xform)[9] = zero;
+    ((float *) xform)[10] = zero;
+    ((float *) xform)[11] = zero;
   }
-  DrawList_copyCurrentMatrix(scratch);
-  tx = ((float *) m)[9];
-  ty = ((float *) m)[10];
-  tz = ((float *) m)[11];
+  DrawList_copyCurrentMatrix(viewMatrix);
+  tx = ((float *) xform)[9];
+  ty = ((float *) xform)[10];
+  tz = ((float *) xform)[11];
   threshold = zeroShared;
-  for (i = 0, offset = 0; i < (*((int *) (((char *) arg0) + 0x14))); offset += 0x3C, i++)
+  for (i = 0, offset = 0; i < (*((int *) (((char *) mesh) + 0x14))); offset += 0x3C, i++)
   {
-    char *index = ((char *) (*((void **) (((char *) arg0) + 0x10)))) + offset;
+    char *index = ((char *) (*((void **) (((char *) mesh) + 0x10)))) + offset;
     float *dst = &points[0][0];
     int j;
     for (j = 0; j < 3; j++)
     {
       int indexValue = *((short *) (index - (-2)));
-      char *vertices = *((char **) (((char *) arg0) + 8));
+      char *vertices = *((char **) (((char *) mesh) + 8));
       float *src = (float *) (vertices + (indexValue * 0xC));
-      float *matrix = (float *) m;
+      float *matrix = (float *) xform;
       if (dst == src)
       {
         float m10;
@@ -606,9 +610,9 @@ void drawMeshWireframeBeams(void *arg0, float *arg1)
       v2[1] = points[2][1] - points[0][1];
       v2[2] = points[2][2] - points[0][2];
       PSVECCrossProduct(v1, v2, normal);
-      eye[0] = points[0][0] - scratch[9];
-      eye[1] = points[0][1] - scratch[10];
-      eye[2] = points[0][2] - scratch[11];
+      eye[0] = points[0][0] - viewMatrix[9];
+      eye[1] = points[0][1] - viewMatrix[10];
+      eye[2] = points[0][2] - viewMatrix[11];
       if (!(PSVECDotProduct(normal, eye) > threshold))
       {
         drawSolidBeam(points[0], points[1], 0x80FFFF00, sBeamWidth);
