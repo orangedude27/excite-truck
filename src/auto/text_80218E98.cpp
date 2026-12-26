@@ -53,7 +53,7 @@ extern "C" void drawCanvasText(s32, s32, const char *, s32);
 
 extern "C" s32 RegisterTextureByName(void *, s32);
 extern "C" char lbl_8033DC20[];
-extern f32 lbl_805634C8;
+extern f32 pulsePixels;
 
 extern "C" s32 UIStyle_getPadding(s32, s32, s32);
 extern "C" f32 UIStyle_getTextWidth(void *, char *);
@@ -1498,7 +1498,7 @@ extern "C" void drawArtWidget(void *widget)
         {
           /* Even selection: pulse the picture's size on a 1 Hz sine
              (amplitude 0..10.0f) about the point (x, y). */
-          f32 size = lbl_805634C8;  /* 10.0f pulse amplitude */
+          f32 size = pulsePixels;  /* 10.0f pulse amplitude */
           f32 t = (f32) fmodThunk(getActiveTimeSeconds(), lbl_805634D0);  /* fmod(time, 1.0) */
           f32 s = (f32) sin(lbl_805634D8 * t);  /* sin(2 * pi * t) */
           f32 amp = (size * (floatHalf + (floatHalf * s))) - (size * floatHalf);
@@ -3781,13 +3781,13 @@ extern "C" void paintValueRows(u8 *self) {
     f32 slideT0 = ((highlightFadeSeconds + *(f32 *)(self + 0x260)) - nowSlide0 - zeroScalar) / highlightFadeSeconds;
     slideFade0 = (slideFade0 < slideT0) ? slideFade0 : slideT0;
     slideFade0 = (slideFade0 > zeroScalar) ? slideFade0 : zeroScalar;
-    slide0 = zeroScalar + slideFade0 * lbl_805634C8;
+    slide0 = zeroScalar + slideFade0 * pulsePixels;
     f32 nowSlide1 = getActiveTimeSeconds();
     f32 slideFade1 = oneScalar;
     f32 slideT1 = ((highlightFadeSeconds + *(f32 *)(self + 0x264)) - nowSlide1 - zeroScalar) / highlightFadeSeconds;
     slideFade1 = (slideFade1 < slideT1) ? slideFade1 : slideT1;
     slideFade1 = (slideFade1 > zeroScalar) ? slideFade1 : zeroScalar;
-    slide1 = zeroScalar + slideFade1 * lbl_805634C8;
+    slide1 = zeroScalar + slideFade1 * pulsePixels;
     s32 textPad = UIStyle_getPadding(*(s32 *)(self + 0x268), 0, 3);
     f32 textPadF = (f32)textPad;
     arrow1X = originX + textPadF;
@@ -5135,13 +5135,13 @@ extern "C" void drawValueSlider(void *arg0) {
     f32 tA = ((highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x260)) - timeA - zeroScalar) / highlightFadeSeconds;
     cA = (cA < tA) ? cA : tA;
     cA = (cA > zeroScalar) ? cA : zeroScalar;
-    height = zeroScalar + cA * lbl_805634C8;
+    height = zeroScalar + cA * pulsePixels;
     f32 timeB = getActiveTimeSeconds();
     f32 cB = oneScalar;
     f32 tB = ((highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x264)) - timeB - zeroScalar) / highlightFadeSeconds;
     cB = (cB < tB) ? cB : tB;
     cB = (cB > zeroScalar) ? cB : zeroScalar;
-    temp = cB * lbl_805634C8;
+    temp = cB * pulsePixels;
     temp2 = zeroScalar + temp;
     progress = temp2;
     temp = (sp14 - getPictureWidth(a, enabled)) - height;
@@ -8820,7 +8820,7 @@ extern "C" void drawPictureWidget(void *arg0) {
 #define LoadTexture              RegisterTextureByName
 #define ReportError              Abend_Log
 #define NoTextureMsg             lbl_8033DC20 /* "Widget: ColorBackground can't find texture" */
-#define FadeTime_divisor         lbl_805634C8 /* 10.0f: descriptor count -> seconds */
+#define FadeTime_divisor         pulsePixels /* 10.0f: descriptor count -> seconds */
 #define Time_inSeconds           getActiveTimeSeconds
 #define UiMatrix_identity        pushIdentityUIContext
     u8 *self = (u8 *)widgetMem;
