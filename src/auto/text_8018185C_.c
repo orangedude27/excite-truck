@@ -367,8 +367,6 @@ static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
 }
 
 #pragma push
-#pragma processor 750
-#pragma opt_propagation off
 void fn_80181AFC(void)
 {
   register char *base = (char *) gCarTable;
