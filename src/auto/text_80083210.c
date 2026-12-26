@@ -2086,7 +2086,7 @@ void wudInitFiber(void)
 extern u8 gBtDeviceInfoArray[];
 extern void wudInitFiber(void);
 extern void wudBootFiber(void);
-extern u8 fn_8006A1DC(void);
+extern u8 wudPopulateDevInfo(void);
 extern void wudBtEnableCallback(u32, u8 *);
 extern s32 SCCheckStatus(void);
 extern s32 BTA_EnableBluetooth(void *);
@@ -2100,7 +2100,7 @@ void wudInitAlarm(u32 pAlarm, u32 pContext)
 }
 
 #pragma use_lmw_stmw off
-u8 fn_8006A1DC(void) {
+u8 wudPopulateDevInfo(void) {
     char *strings = (char *)gWudStringTable;
     u8 *entry;
     u8 *addr;
@@ -2149,7 +2149,7 @@ void wudBootFiber(void)
         wudCB[0x10] = (SCCheckStatus() == 0) ? 2 : 1;
         break;
     case 2:
-        wudCB[0x10] = fn_8006A1DC();
+        wudCB[0x10] = wudPopulateDevInfo();
         break;
     case 3:
         OSCancelAlarm((OSAlarm *)(wudCB + 0x690));

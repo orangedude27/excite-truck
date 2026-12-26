@@ -1343,7 +1343,7 @@ extern void wudInitFiber(void);
 extern u8 wudCB[];
 extern u8 gBtDeviceInfoArray[];
 extern void wudInitFiber(void);
-extern u8 fn_8006A1DC(void);
+extern u8 wudPopulateDevInfo(void);
 extern void wudBtEnableCallback(u32, u8 *);
 extern s32 SCCheckStatus(void);
 extern s32 BTA_EnableBluetooth(void *);
@@ -1351,7 +1351,7 @@ extern s32 SCSetBtDeviceInfoArray(void *);
 extern void SCFlushAsync(void *);
 
 #pragma use_lmw_stmw off
-extern u8 fn_8006A1DC(void);
+extern u8 wudPopulateDevInfo(void);
 
 
 extern void wudSaveBtInfo(void);
