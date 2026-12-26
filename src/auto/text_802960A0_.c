@@ -199,7 +199,7 @@ __declspec(section ".sdata") extern char u1PropName[];
 __declspec(section ".sdata") extern char u2PropName[];
 __declspec(section ".sdata") extern char v1PropName[];
 __declspec(section ".sdata") extern char v2PropName[];
-__declspec(section ".sdata") extern char lbl_8055CA00[];
+__declspec(section ".sdata") extern char alphaPropName[];
 __declspec(section ".sdata") extern char lbl_8055CA08[];
 __declspec(section ".sdata") extern char lbl_8055CA0C[];
 __declspec(section ".sdata") extern char lbl_8055CA14[];
@@ -238,9 +238,9 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     dst[4] = ((Node *)node)->getFloatDefault(v2PropName, src[4]);
     *word = parseColorProperty(node, colorPropName, *(int *)((char *)arg2 + 0x14));
 
-    if (((Node *)node)->has(lbl_8055CA00)) {
+    if (((Node *)node)->has(alphaPropName)) {
         *word &= 0x00FFFFFF;
-        *word |= ((Node *)node)->getInt(lbl_8055CA00) << 24;
+        *word |= ((Node *)node)->getInt(alphaPropName) << 24;
     }
     if (((Node *)node)->has(lbl_8055CA08)) {
         *word &= 0xFF00FFFF;
