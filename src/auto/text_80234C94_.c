@@ -357,7 +357,7 @@ extern unsigned short lbl_802FA008[6];
 extern Idx_80235CBC lbl_802FA020;
 __declspec(section ".data") extern float s_floatEpsilon;
 extern float sArtOneFloat;
-extern float lbl_805636B4;
+extern float sArtHalfFloat;
 extern void *getCurrentUIContext(void);
 static inline int is_close(float a, float b) {
     if ((float)__fabs(a - b) <= s_floatEpsilon)
@@ -449,8 +449,8 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
     float scale = *((float *) (((char *) drawObj) + 0x38));
     spanX = width * scale;
     spanY = height * scale;
-    x += lbl_805636B4 * (width * (sArtOneFloat - scale));
-    y -= lbl_805636B4 * (height * (sArtOneFloat - scale));
+    x += sArtHalfFloat * (width * (sArtOneFloat - scale));
+    y -= sArtHalfFloat * (height * (sArtOneFloat - scale));
   }
   v0 = packVertexXYZColorST(color, x, y, z, s0, t0);
   frame.v[0].a = v0.a; frame.v[0].b = v0.b; frame.v[0].c = v0.c; frame.v[0].d = v0.d; frame.v[0].e = v0.e;
@@ -527,8 +527,8 @@ void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx,
         float s = *(float *)((char *)obj + 0x38);
         sx = dx * s;
         sy = dy * s;
-        x += lbl_805636B4 * (dx * (sArtOneFloat - s));
-        y -= lbl_805636B4 * (dy * (sArtOneFloat - s));
+        x += sArtHalfFloat * (dx * (sArtOneFloat - s));
+        y -= sArtHalfFloat * (dy * (sArtOneFloat - s));
     }
 
     t0 = packVertexXYZColorST(index, x, y, sArtZeroFloat, n0, n1);
@@ -554,7 +554,7 @@ extern double sin(float);
 extern void fillVertex(void *, int, float, float, float, float, float);
 extern void DrawList_beginMode2Draw(int, int);
 extern float sArtOneFloat;
-extern float lbl_805636B4;
+extern float sArtHalfFloat;
 extern unsigned short lbl_802FA014[];
 #pragma paired_single off
 /* Draw one art-set picture as a rotated, scaled textured quad using a 3D transform matrix. */ void drawArtPictureRotated(void *arg0, int texNodeIndex, int vertexFlags,
@@ -595,8 +595,8 @@ extern unsigned short lbl_802FA014[];
     matrix[8] = sArtOneFloat;
 
     node = ((void *(*)(void *, int))getArtPicture)(arg0, texNodeIndex);
-    halfWidth = width * lbl_805636B4;
-    halfHeight = height * lbl_805636B4;
+    halfWidth = width * sArtHalfFloat;
+    halfHeight = height * sArtHalfFloat;
     fillVertex(frame.vertices[0], vertexFlags, -halfWidth, halfHeight, zero,
                 *(float *)node, *((float *)node + 1));
     fillVertex(frame.vertices[1], vertexFlags, halfWidth, halfHeight, zero,
@@ -874,8 +874,8 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
     if (scaleMatches == 0) {
         float one = sArtOneFloat;
         float s = *(float *)((char *)drawObj + 0x38);
-        left += lbl_805636B4 * (spanX * (one - s));
-        top -= lbl_805636B4 * (spanY * (one - s));
+        left += sArtHalfFloat * (spanX * (one - s));
+        top -= sArtHalfFloat * (spanY * (one - s));
         spanX *= s;
         spanY *= s;
     }
