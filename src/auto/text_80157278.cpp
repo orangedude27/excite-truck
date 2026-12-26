@@ -4162,14 +4162,15 @@ extern "C" void fn_8015DD9C(const Unk801577F0* arg0, void* arg1) {
  virtual void v6(s32); virtual void v7(); virtual void v8(s32);
  };
  struct Provider { virtual void v0(); virtual Adaptor* v1(); };
- s32 sum = fn8015DD9CSumInt((Unk801577F0*)arg0);
+ Unk801577F0* self = (Unk801577F0*)arg0;
+ s32 sum = fn8015DD9CSumInt(self);
  Obj* obj = (Obj*)arg0;
  Adaptor* a = ((Provider*)arg1)->v1();
  if (a) {
  a->v1((s32)lbl_8055A058, obj->v25());
  a->v2((s32)lbl_8055A06C, sum);
  a->v6(obj->v29());
- s32 value = (s32)fn8015DD9CSumFloat((Unk801577F0*)arg0);
+ s32 value = (s32)fn8015DD9CSumFloat(self);
  char buf[16];
  a->v3((s32)lbl_8055A058, formatScoreWithCommas(buf, 16, value));
  a->v5(value);
