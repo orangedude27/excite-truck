@@ -206,7 +206,7 @@ __declspec(section ".sdata") extern char bluePropName[];
 __declspec(section ".sdata") extern char sizePropName[];
 __declspec(section ".sdata") extern char offsetPropName[];
 extern float s_size_half;
-extern float lbl_80564554;
+extern float s_size_sqrt2;
 #pragma scheduling 603
 extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     struct Vec3 { float x, y, z; };
@@ -262,7 +262,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     if (((Node *)node)->has(sizePropName)) {
         float scaled = ((Node *)node)->getFloat(sizePropName);
         scaled *= s_size_half;
-        dst[7] = scaled / lbl_80564554;
+        dst[7] = scaled / s_size_sqrt2;
     } else
         dst[7] = src[7];
 
