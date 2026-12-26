@@ -35,7 +35,7 @@ extern u8 lbl_8055B500, lbl_8055B508, lbl_8055B510, lbl_8055B514;
 extern u8 lbl_8055B518, lbl_8055B51C, lbl_8055B520, lbl_8055B528;
 extern u8 lbl_8055B52C, lbl_8055B534, lbl_8055B53C;
 extern f32 sEngineSoundLevel;
-extern f32 sZeroFloatConst, lbl_8056323C, lbl_80563240, lbl_80563244;
+extern f32 sZeroFloatConst, lbl_80563240, lbl_80563244;
 extern f32 lbl_80563248, lbl_8056324C, lbl_80563250, lbl_80563254;
 #pragma cplusplus on
 #pragma push
