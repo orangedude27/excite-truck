@@ -8354,12 +8354,12 @@ void btmSetDefaultLinkSuperTout(s16 linkPolicy) {
 }
 
 BOOLEAN BTM_IsAclConnectionUp(BD_ADDR remote_bda) {
-    extern char lbl_80315E80[];
+    extern char btmReadClockOffsetLogStr[];
     u32 i;
     u8 *entry;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        bteLogMsg6(0xD0002, lbl_80315E80,
+        bteLogMsg6(0xD0002, btmReadClockOffsetLogStr,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
