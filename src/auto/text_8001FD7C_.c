@@ -526,9 +526,9 @@ int buildTipsViewMatrix(void* arg0, float* arg1) {
             } else if (var_f31 > lbl_805604B8) {
                 var_f1 = lbl_805604B8;
             } else if (var_f31 > lbl_805604B4) {
-                var_f1 = var_f31 * (var_f31 * (lbl_805604DC * var_f31)) + var_f31 * (lbl_805604E0 * var_f31);
+                var_f1 = var_f31 * ((lbl_805604DC * var_f31) * var_f31) + (lbl_805604E0 * var_f31) * var_f31;
             } else {
-                var_f1 = var_f31 * (var_f31 * (lbl_805604DC * var_f31)) - var_f31 * (lbl_805604E0 * var_f31);
+                var_f1 = var_f31 * ((lbl_805604DC * var_f31) * var_f31) - (lbl_805604E0 * var_f31) * var_f31;
             }
             var_f31 = var_f1;
         }
@@ -545,7 +545,6 @@ int buildTipsViewMatrix(void* arg0, float* arg1) {
     *arg1 = var_f1;
 }
 #pragma pop
-extern int buildTipsViewMatrix(void*, float*);
 extern int Camera_SetViewMatrix(void*, int, float);
 extern int queuePlayerGameOverride(int, int);
 /* Update timed overlay state: while it is shown but paused, clear the pause once the
