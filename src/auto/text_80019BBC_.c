@@ -46,7 +46,7 @@ extern char sTruckDrawRecords[];
 extern char s_width_key[8];
 extern char s_origin_key[8];
 extern char s_min_wid_key[8];
-extern char lbl_80558C88[8];
+extern char s_max_wid_key[8];
 extern float lbl_80560420, lbl_80560424;
 extern float lbl_80560428, lbl_8056042C, lbl_80560430, lbl_80560434, lbl_80560438;
 extern void *operatorNew(int, void*);
@@ -181,7 +181,7 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  *(float*)(p+44)=((Res*)node)->def(s_min_speed,lbl_80560428);
  *(float*)(p+48)=((Res*)node)->def(s_max_speed,lbl_8056042C);
  *(float*)(p+52)=((Res*)node)->def(s_min_wid_key,*(float*)(p+40)/lbl_80560430);
- *(float*)(p+56)=((Res*)node)->def(lbl_80558C88,*(float*)(p+40)/lbl_80560434);
+ *(float*)(p+56)=((Res*)node)->def(s_max_wid_key,*(float*)(p+40)/lbl_80560434);
  *(float*)(p+60)=((Res*)node)->def(s_line_wid,lbl_80560438);
  *(float*)(p+64)=((Res*)node)->def(s_icon_scale,lbl_80560424);
  }
@@ -846,7 +846,7 @@ extern char s_mapgems_art[];
 extern char s_width_key[8];
 extern char s_origin_key[8];
 extern char s_min_wid_key[8];
-extern char lbl_80558C88[8];
+extern char s_max_wid_key[8];
 extern float lbl_80560428;
 extern float lbl_8056042C;
 extern float lbl_80560430;
