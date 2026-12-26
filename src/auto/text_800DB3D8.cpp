@@ -355,7 +355,7 @@ extern "C" void freeTexCoordAry(void *self) {
 extern "C" s32 MEMAllocFromAllocator(s32, s32);
 extern "C" const char lbl_8031F5A8[];
 extern "C" const char lbl_8031F5B8[];
-extern "C" const char lbl_8031F5E8[];
+extern "C" const char sTexCoordCapAssertMsg[];
 extern "C" void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detail::TexCoordAry *self, u8 count) {
     /* Ensure capacity for at least count texture-coordinate entries (max 8, 0x20 bytes each).
      * If current capacity is insufficient, frees any existing buffer and allocates a new one. */
@@ -444,7 +444,7 @@ extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
 extern "C" void copyTexCoordAry(void* self, const void* src, u8 count) {
     u8* p = (u8*)self;
     if (count > p[0])
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, sTexCoordCapAssertMsg);
     u8 top = p[1];
     p[1] = (top < count) ? count : top;
     s32 offset = 0;

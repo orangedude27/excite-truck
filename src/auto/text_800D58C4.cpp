@@ -361,7 +361,7 @@ extern "C" void freeTexCoordAry(nw4hbm::lyt::detail::TexCoordAry *texCoords) {
 extern "C" s32 MEMAllocFromAllocator(s32, s32);
 extern "C" const char lbl_8031F5A8[];
 extern "C" const char lbl_8031F5B8[];
-extern "C" const char lbl_8031F5E8[];
+extern "C" const char sTexCoordCapAssertMsg[];
 extern "C" void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detail::TexCoordAry *self, u8 count) {
     /* Ensure capacity for at least count texture-coordinate entries (max 8, 0x20 bytes each).
      * If current capacity is insufficient, frees any existing buffer and allocates a new one. */
@@ -449,7 +449,7 @@ extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
 #pragma push
 extern "C" void copyTexCoordAry(nw4hbm::lyt::detail::TexCoordAry *self, const void *pResTexCoord, u8 texCoordNum) {
     if (texCoordNum > self->mSize) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, sTexCoordCapAssertMsg);
     }
     self->mTop = (self->mTop < texCoordNum) ? texCoordNum : self->mTop;
     const nw4hbm::math::VEC2 (*src)[4] = static_cast<const nw4hbm::math::VEC2 (*)[4]>(pResTexCoord);
