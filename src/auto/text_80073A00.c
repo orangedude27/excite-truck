@@ -2154,7 +2154,7 @@ BOOLEAN bta_dm_search_sm_execute(BT_HDR *p_msg) {
     return TRUE;
 }
 
-void btaDmInitPowerManagement(void) {
+/* Clear the BTA DM power-management state and, if PM is configured, register the PM callbacks. */ void btaDmInitPowerManagement(void) {
     /* Clear the BTA DM power-management state and, if PM is configured, register the PM callbacks. */
     memset(btaDmBondedDevList, 0, 0x2E);
     if (pBtaPmCfg[1] != 0) {
