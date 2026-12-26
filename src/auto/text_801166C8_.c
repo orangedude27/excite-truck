@@ -5834,7 +5834,7 @@ extern void fftSplitRecursiveMirror(s32, void *, s32, void *);
 extern void fftSplitFlatLoops(s32, void *, s32, void *);
 extern void fftSplitCore(s32, void *, s32, void *);
 extern void fftBitReverse(s32, s32, void *);
-extern void fn_80123E98(void *, void *);
+extern void fft32Butterfly(void *, void *);
 extern void bitReverseFFTBuffer(void *);
 extern void fftSplitDirectKernel(void *, void *);
 extern void reorderFFT16ResultFwd(void *);
@@ -5862,7 +5862,7 @@ extern void fftRadix2Butterfly(void *);
         fftBitReverse(length, ip, samples);
     } else if (length > 8) {
         if (length == 0x20) {
-            fn_80123E98(samples, (u8 *)w + (nw - 8) * 4);
+            fft32Butterfly(samples, (u8 *)w + (nw - 8) * 4);
             bitReverseFFTBuffer(samples);
         } else {
             fftSplitDirectKernel(samples, w);
@@ -5900,7 +5900,7 @@ extern void fn_80122518(s32, u8 *, void *);
      * that -- and last the bit-reversal permutation with conjugation
      * (fn_80121400, bitrv2conj), which puts the decimation-in-frequency result
      * back in natural order.
-     * n == 32 and n == 16: their fixed butterfly (fn_80123E98, fftSplitDirectKernel)
+     * n == 32 and n == 16: their fixed butterfly (fft32Butterfly, fftSplitDirectKernel)
      * followed by the fixed permutation that orders it.
      * n == 8 and n == 4: a single stage of four (fftInverseFixed8) or two
      * (fftRadix2Butterfly) samples. */
@@ -5921,7 +5921,7 @@ extern void fn_80122518(s32, u8 *, void *);
         fn_80121400(count, (s32 *)bitReverseTable, (f32 *)data);
     } else if (count > 8) {
         if (count == 0x20) {
-            fn_80123E98(data, (u8 *)twiddles + (twiddleLen - 8) * 4);
+            fft32Butterfly(data, (u8 *)twiddles + (twiddleLen - 8) * 4);
             reorderFFT32Result(data);
         } else {
             fftSplitDirectKernel(data, twiddles);
@@ -6114,7 +6114,7 @@ void bitReverseFFTBuffer(void *buffer) {
 }
 
 // Fixed output-ordering permutation for the n == 32 inverse-FFT butterfly
-// (fn_80123E98).  `a` holds 16 complex samples as re/im float pairs; the
+// (fft32Butterfly).  `a` holds 16 complex samples as re/im float pairs; the
 // butterfly leaves them in an internal order, so this shuffles the 15 samples
 // after sample 0 (offsets 0x08..0x7C) into natural order.  Sample 0 (offsets
 // 0x00/0x04) is already correct and is left alone.  Each aXX temporary holds
@@ -7780,11 +7780,11 @@ void fftSplitCore(s32 count, void *out, s32 twiddleBaseIndex, void *twiddleBase)
     void *twiddlesB;
     if (count == 0x80) {
         twiddlesA = (u8 *)twiddleTable + ((twiddleBaseIndex - 8) * 4);
-        fn_80123E98(out, twiddlesA);
+        fft32Butterfly(out, twiddlesA);
         twiddlesB = (u8 *)twiddleTable + ((twiddleBaseIndex - 0x20) * 4);
         fn_8012440C((u8 *)out + 0x80, twiddlesB);
-        fn_80123E98((u8 *)out + 0x100, twiddlesA);
-        fn_80123E98((u8 *)out + 0x180, twiddlesA);
+        fft32Butterfly((u8 *)out + 0x100, twiddlesA);
+        fft32Butterfly((u8 *)out + 0x180, twiddlesA);
         return;
     } else {
         void *twiddles = (u8 *)twiddleTable + ((twiddleBaseIndex - 0x10) * 4);
@@ -7803,10 +7803,10 @@ extern void fftSplitSwapKernel(void *, void *);
     void *twiddlesB;
     if (count == 0x80) {
         twiddlesA = (u8 *)twiddleTable + ((srcIndex - 8) * 4);
-        fn_80123E98(dst, twiddlesA);
+        fft32Butterfly(dst, twiddlesA);
         twiddlesB = (u8 *)twiddleTable + ((srcIndex - 0x20) * 4);
         fn_8012440C((u8 *)dst + 0x80, twiddlesB);
-        fn_80123E98((u8 *)dst + 0x100, twiddlesA);
+        fft32Butterfly((u8 *)dst + 0x100, twiddlesA);
         fn_8012440C((u8 *)dst + 0x180, twiddlesB);
         return;
     } else {
@@ -7822,7 +7822,7 @@ extern void fftSplitSwapKernel(void *, void *);
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
 #pragma opt_common_subs on
-void fn_80123E98(void *arg0, void *arg1) {
+void fft32Butterfly(void *arg0, void *arg1) {
     f32 *a = (f32 *)arg0;
     f32 *w = (f32 *)arg1;
     f32 wn4r, wk1r, wk1i, x0r, x0i, x1r, x1i, x2r, x2i, x3r, x3i;
