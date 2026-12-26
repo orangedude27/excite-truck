@@ -480,8 +480,6 @@ extern const char lbl_803220C4[];
 extern const char lbl_803220A0[];
 #pragma pop
 typedef float f32;
-extern float panMax;
-extern float volumeMin;
 #pragma push
 #pragma small_data off
 extern float lbl_80560FB0;
