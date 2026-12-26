@@ -844,7 +844,10 @@ check:
 }
 #pragma scheduling on
 extern float lbl_80562930;
-extern "C" void updateFenceRopeSim(void *arg0, float *arg1, int *arg2, const Vec3 *arg3, const Vec3 *arg4, const Vec3 *arg5) {
+extern "C" void updateFenceRopeSim(void *sim, float *outPoints, int *outCount, const Vec3 *anchorA, const Vec3 *anchorB, const Vec3 *push) {
+    // sim: +0x14 point count, +0x24 positions, +0x2C per-point accumulators.
+    // Stores the two anchors at +0x58/+0x64, adds push*0.0110011 to every
+    // accumulator, steps the particle sim, then copies the point cloud out.
     float scaled[3];
     int n;
     int i;
@@ -855,33 +858,33 @@ extern "C" void updateFenceRopeSim(void *arg0, float *arg1, int *arg2, const Vec
     int i2;
     float temp;
 
-    *(Vec3 *)((char *)arg0 + 0x58) = *arg3;
-    *(Vec3 *)((char *)arg0 + 0x64) = *arg4;
-    float x = arg5->x;
+    *(Vec3 *)((char *)sim + 0x58) = *anchorA;
+    *(Vec3 *)((char *)sim + 0x64) = *anchorB;
+    float x = push->x;
     temp = 0.0110011f;
     scaled[0] = x * temp;
-    scaled[1] = arg5->y * temp;
-    scaled[2] = arg5->z * temp;
+    scaled[1] = push->y * temp;
+    scaled[2] = push->z * temp;
 
-    for (i = 0, off = 0; i < *(int *)((char *)arg0 + 0x14); i++, off += 0xC) {
-        p = (float *)(*(char **)((char *)arg0 + 0x2C) + off);
+    for (i = 0, off = 0; i < *(int *)((char *)sim + 0x14); i++, off += 0xC) {
+        p = (float *)(*(char **)((char *)sim + 0x2C) + off);
         p[0] += scaled[0];
         p[1] += scaled[1];
         p[2] += scaled[2];
     }
 
-    stepParticleSim((int)arg0);
+    stepParticleSim((int)sim);
 
-    n = *(int *)((char *)arg0 + 0x14);
-    for (i2 = 0, off2 = 0; i2 < *(int *)((char *)arg0 + 0x14); i2++, off2 += 0xC) {
-        q = (float *)(*(char **)((char *)arg0 + 0x24) + off2);
-        arg1[0] = q[0];
-        arg1[1] = q[1];
-        arg1[2] = q[2];
-        arg1 += 3;
+    n = *(int *)((char *)sim + 0x14);
+    for (i2 = 0, off2 = 0; i2 < *(int *)((char *)sim + 0x14); i2++, off2 += 0xC) {
+        q = (float *)(*(char **)((char *)sim + 0x24) + off2);
+        outPoints[0] = q[0];
+        outPoints[1] = q[1];
+        outPoints[2] = q[2];
+        outPoints += 3;
     }
 
-    *arg2 = n;
+    *outCount = n;
 }
 extern float lbl_80562930;
 extern float lbl_80562928;
