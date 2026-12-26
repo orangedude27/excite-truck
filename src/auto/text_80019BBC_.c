@@ -18,7 +18,7 @@ static char s_mapfront_tex[] = "mapfront.tex";
 #pragma small_data off
 extern char lbl_803583C8[];
 #pragma small_data on
-extern int lbl_8055D5B8;
+extern int sTrackMarkerRefs;
 extern void *sTrackMarker;
 extern void releaseArtSet(int);
 extern void fn_80128668(void *);
@@ -150,7 +150,7 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  union { unsigned long long bits; float f[2]; } xy;
  float v[2];
  initDirectionRing();
- if(lbl_8055D5B8==0) {
+ if(sTrackMarkerRefs==0) {
  alloc=(char*)operatorNew(0x18,s_sfmarker);
  if(alloc) {
  *(int*)alloc=(int)ArtSetGet(lbl_802FD6CC);
@@ -161,8 +161,8 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  { float a=v[0]; *(float*)(alloc+20)=(float)atan2Thunk(v[1],a); }
  }
  sTrackMarker=alloc;
- ++lbl_8055D5B8;
- } else ++lbl_8055D5B8;
+ ++sTrackMarkerRefs;
+ } else ++sTrackMarkerRefs;
  alloc=s_trackmap_val;
  if(isResourceRegistered(alloc)) {
  p=lbl_80358508+arg0*0x48;
@@ -229,7 +229,7 @@ extern "C" float queryFloatOrDefault(void *obj, int index, float fallback) {
  * id is left at -2 so a second call cannot release it again. */
 extern "C" void TruckDraw_destroyRecord(int *record) {
 #define gTrackMarker      sTrackMarker /* the TrackMarker every truck-draw record shares */
-#define gTrackMarkerRefs  lbl_8055D5B8 /* how many records are alive and using it */
+#define gTrackMarkerRefs  sTrackMarkerRefs /* how many records are alive and using it */
 #define gMapMarkerRecords lbl_803583C8 /* the 16 ring-challenge map markers, 0x14 bytes each */
 #define releaseTexture    releaseTextureRef  /* drop one reference to a texture-table entry */
 #define releaseTarget     freeTextureSlot  /* free a render-target texture slot */
