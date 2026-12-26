@@ -1216,7 +1216,7 @@ extern void *getContestSlotEntry(s32);
 extern int strlen(const char *);
 extern int strncmp(const char *, const char *, unsigned int);
 extern s32 lbl_8055BFC0;
-extern s32 lbl_8055BFC8;
+extern s32 sCareerPrefix;
 extern s32 lbl_8055BFD0;
 extern char lbl_804989AC[];
 #pragma scheduling invalid_target
@@ -1243,7 +1243,7 @@ s32 getContestSlotTexturePath(s32 arg0) {
     manager = ((void *(*)(s32))getContestSlotEntry)(arg0);
     object = *(void **)((char *)manager + 0x20);
     result = ((Obj *)object)->get((const char *)&lbl_8055BFC0);
-    prefix = (char *)&lbl_8055BFC8;
+    prefix = (char *)&sCareerPrefix;
     if (strncmp(result, prefix, strlen(prefix)) == 0) {
         result += strlen(prefix);
     }
