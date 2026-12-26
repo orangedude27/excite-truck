@@ -243,7 +243,7 @@ void checkArtListNotStarted(void) {
 }
 
 extern char sArtSetName[4];
-extern char lbl_8055B9F0[4];
+extern char strTabExtension[4];
 extern char *gameStrrchr(char *, int);
 /* gArtGet: return the loaded art set for a resource name, bumping its
  * reference count, or create it (texture handle + the ".tab" picture table). */
@@ -278,7 +278,7 @@ void *ArtSetGet(const char *resourceName) {
         *dot = 0;
     else
         Abend_Panic(tbl + 0x168, tableName);
-    CatStrC_8023512C(lbl_8055B9F0, 0x80, tableName);
+    CatStrC_8023512C(strTabExtension, 0x80, tableName);
     ArtSet_loadPictures(artSet, tableName);
     trackArt((int)artSet);
     return artSet;
