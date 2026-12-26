@@ -12492,7 +12492,7 @@ void bta_dm_disc_result(void *p_data) {
     }
 }
 
-extern void fn_80072524(void);
+extern void btaDmSearchTimerCback(void);
 void bta_dm_discover_next_device(void);
 /* Handles a service discovery result during device search: reports any discovered
  * services to the search callback, then advances to the next device or starts a
@@ -12505,14 +12505,14 @@ void bta_dm_search_result(void *p_data) {
         bta_dm_discover_next_device();
     } else {
         sBtaDmSearch[0x79] = 1;
-        *(void (**)(void))(sBtaDmSearch + 0x48) = fn_80072524;
+        *(void (**)(void))(sBtaDmSearch + 0x48) = btaDmSearchTimerCback;
         btaStartTimer((s32)(sBtaDmSearch + 0x40), 0, 0xBB8);
     }
 }
 
 /* Timeout callback during discovery: if verbose, log; clear in-progress flag and
  * continue discovering the next device. */
-void fn_80072524(void) {
+void btaDmSearchTimerCback(void) {
     if (sBtaTraceLevel >= 4)
         bteLogMsg0(0x503, btaDmDisableTimerCbackStr);
     sBtaDmSearch[0x78] = 0;

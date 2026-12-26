@@ -2939,10 +2939,10 @@ typedef union {
 
 typedef void (*DmSearchCallback)(u32 event, u32 data);
 
-extern void fn_80072524(void);
+extern void btaDmSearchTimerCback(void);
 void bta_dm_discover_next_device(void);
 
-extern void fn_80072524(void);
+extern void btaDmSearchTimerCback(void);
 
 
 extern u8 sBtaDmSearch[];
