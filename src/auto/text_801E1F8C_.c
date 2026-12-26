@@ -28,7 +28,7 @@ struct Dummy_801E2100 {
 extern void *secondaryCollisionGroup;
 extern void *primaryCollisionGroup;
 extern char collisionGroupsReady;
-extern f32 lbl_80562CD8;
+extern f32 kQuadTreeScale;
 extern f32 lbl_80562CDC;
 extern f32 lbl_80562CE0;
 extern f32 lbl_80562CE4;
@@ -352,7 +352,7 @@ extern "C" void collideActiveObjectGroups(void **arg0, s32 arg1) {
             slot++;
         }
     }
-    scale = lbl_80562CD8;
+    scale = kQuadTreeScale;
     for (i2 = 0; i2 < arg1; i2++) {
         p = arg0[i2];
         if (*(s32 *)((char *)p + 0x24) > 0) {
@@ -479,7 +479,7 @@ extern "C" s32 raycastCollisionWorld(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, 
         dirZ = normal[2];
         meshLists[0] = primaryCollisionGroup;
         meshLists[1] = secondaryCollisionGroup;
-        rangeScale = lbl_80562CD8;
+        rangeScale = kQuadTreeScale;
         queryStorage.position.x = posX;
         queryStorage.position.y = posY;
         queryStorage.position.z = posZ;
