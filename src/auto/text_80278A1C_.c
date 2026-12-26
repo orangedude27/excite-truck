@@ -37,7 +37,7 @@ extern void Abend_Panic(const char*, ...);
 extern void* operatorNewArray(s32, const char*);
 extern const f32 lbl_805640CC;
 extern const f32 lbl_805640D0;
-extern const char* lbl_802FA838[4];
+extern const char* s_wheel_positions[4];
 __declspec(section ".sdata") extern const char s_bone_name_fmt[];
 __declspec(section ".sdata") extern const char s_link_tag[];
 __declspec(section ".sdata") extern const char s_link_bone_i[];
@@ -302,7 +302,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *file, File_8027
 
     for (s32 i = 0; i < 4; i++)
     {
-      keys = *((const struct Keys *) lbl_802FA838);
+      keys = *((const struct Keys *) s_wheel_positions);
       sprintf(wheelName, s_wheel, keys.k[i]);
       Res_80279004 *wres = (file->hasRes(wheelName)) ? (file->getRes(wheelName)) : (NULL);
       Entry20F4 *entry20F4 = &car->wheels[i];
