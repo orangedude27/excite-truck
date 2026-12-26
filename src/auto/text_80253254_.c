@@ -470,8 +470,7 @@ void fn_80253890(void *arg0, void *arg1) {
         *(int *)((char *)arg0 + 0x30) = res->getInt(labels + 0x84);
         *(int *)((char *)arg0 + 0x34) = res->getInt(labels + 0x90);
         if (res->has(labels + 0x9C)) {
-            res->getString(labels + 0x9C);
-            *(int *)((char *)arg0 + 0x38) = parseHexString();
+            *(int *)((char *)arg0 + 0x38) = ((int (*)(const char *))parseHexString)(res->getString(labels + 0x9C));
         } else {
             *(int *)((char *)arg0 + 0x38) = -1;
         }
@@ -560,12 +559,12 @@ void fn_80253CA4(void *arg0, void *arg1, float *arg2, void *arg3)
   float pin1[3];
   float t1[3];
   float res[3];
+  int r30;
   struct CarObj *obj = (struct CarObj *)arg0;
   float *p3 = (float *)arg3;
   float pi;
   float zero;
   int i;
-  int r30;
 
   {
     int *srcp = (int *)arg1;
@@ -820,6 +819,26 @@ struct Info545C4 {
     char pad444[0x148];
     float f58C;
 };
+#pragma push
+#pragma cplusplus on
+struct UiVec3 {
+    float x, y, z;
+    inline UiVec3() {}
+    inline UiVec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    inline UiVec3 operator+(const UiVec3 &o) const {
+        return UiVec3(x + o.x, y + o.y, z + o.z);
+    }
+    inline UiVec3 operator-(const UiVec3 &o) const {
+        return UiVec3(x - o.x, y - o.y, z - o.z);
+    }
+    inline UiVec3 operator*(float s) const {
+        return UiVec3(x * s, y * s, z * s);
+    }
+};
+inline UiVec3 operator*(float s, const UiVec3 &v) {
+    return UiVec3(s * v.x, s * v.y, s * v.z);
+}
+#pragma pop
 void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
 {
     f32 __repair_pin_0 = 0.2032f;
