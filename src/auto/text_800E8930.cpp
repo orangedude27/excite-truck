@@ -1567,9 +1567,6 @@ extern "C" void AxCallbackFunc__Q46nw4hbm3snd6detail9AxManagerFv(void)
 
 #pragma use_lmw_stmw reset
 extern "C" void Clear__Q46nw4hbm2ut6detail12LinkListImplFv(void *);
-extern "C" void AXRegisterAuxACallback(int, int);
-extern "C" void AXRegisterAuxBCallback(int, int);
-extern "C" void AXRegisterAuxCCallback(int, int);
 #pragma push
 #pragma optimization_level 3
 extern "C" void axManagerShutdownEffect(void *manager, int bus) {
