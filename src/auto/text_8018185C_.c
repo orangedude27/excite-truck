@@ -216,7 +216,7 @@ struct BA54CallObj {
     virtual void unused1();
     virtual void unused2();
     virtual void unused3();
-    virtual void *method4(float, float);
+    virtual void *method4();
 };
 #pragma cplusplus reset
 #pragma scheduling invalid_target
