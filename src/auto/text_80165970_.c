@@ -32,7 +32,7 @@ extern "C" {
     float getDifficultySettingFloat(const char *);
     extern char strConfigKey, strRjPlonKey, strMinSfKey, strMaxSfKey;
     extern float kCrazylineWidDefault, kLonMinus100Default, kLonMinus1000Default, kPlonMinus250Default, kTurboThrottleDefault;
-    extern float kMaxCloseLonDefault, kMinCloseSfDefault, kMaxCloseSfDefault, kTurtleEnableTimeDefault, kTurtleSpeedMphDefault, lbl_805618CC;
+    extern float kMaxCloseLonDefault, kMinCloseSfDefault, kMaxCloseSfDefault, kTurtleEnableTimeDefault, kTurtleSpeedMphDefault, kTurtleSpeedScale;
 }
 class Dummy80165B78 {
 public:
@@ -272,7 +272,7 @@ extern float kMinCloseSfDefault;
 extern float kMaxCloseSfDefault;
 extern float kTurtleEnableTimeDefault;
 extern float kTurtleSpeedMphDefault;
-extern float lbl_805618CC;
+extern float kTurtleSpeedScale;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -347,7 +347,7 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0x58) = getDifficultySettingFloat("orbit_player_dist_adjust");
     *(float *)((char *)&gTuningParams + 0x5c) = obj->getFloatDefault("turtle_enable_time", kTurtleEnableTimeDefault);
     value = (float)((Dummy80165B78D *)obj)->getFloatDefaultDouble("turtle_player_speed_mph", kTurtleSpeedMphDefault);
-    *(float *)((char *)&gTuningParams + 0x60) = value * lbl_805618CC;
+    *(float *)((char *)&gTuningParams + 0x60) = value * kTurtleSpeedScale;
 }
 
 #pragma push
