@@ -227,6 +227,7 @@ static inline void LoadWidget8013D2C4(s32 *dst, const char *base, s32 off) {
 }
 extern "C" s32 lbl_8055E1C0;
 extern "C" void *fn_80145E70(const char *);
+extern "C" void *createSaveObject(const char *);
 extern "C" void **getRaceStateBlock(void);
 extern "C" u8 *getContestSlotEntry(void *);
 extern "C" s32 fn_80171698(void);
@@ -658,7 +659,7 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
     f32 ext0 = closerTo0 ? (lbl_80561498 * *(f32 *)((u8 *)arg0 + 0x128)) : kZeroScalar;
     f32 ext1 = !closerTo0 ? (lbl_80561498 * *(f32 *)((u8 *)arg0 + 0x128)) : kZeroScalar;
 
-    f32 len = (f32)((f64 (*)(f64))mslSqrt)(dir.x * dir.x + dir.y * dir.y);
+    f32 len = (f32)((f64 (*)(f64))mslSqrt)(dir.y * dir.y + dir.x * dir.x);
     f32 minLen = (lbl_805614A8 > len) ? lbl_805614A8 : len;
 
     f32 invLen = lbl_805614AC / minLen;
@@ -685,8 +686,8 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
     v1.x = pt1.x - end0.x;
     v1.y = pt1.y - end0.y;
 
-    f32 dot0 = perp.x * v0.x + perp.y * v0.y;
     f32 dot1 = perp.x * v1.x + perp.y * v1.y;
+    f32 dot0 = perp.x * v0.x + perp.y * v0.y;
 
     if (dot0 * dot1 <= kZeroScalar) {
         f32 nx = py;
@@ -706,11 +707,19 @@ extern "C" s32 fn_8013CBC0(void *arg0, s32 arg1) {
     }
 
     if (res == 2 && *(u8 *)(obj + 0x1e) != 0) {
-        center.z = *(f32 *)(obj + 0x8) + 0.5f * (*(f32 *)(obj + 0x14) - *(f32 *)(obj + 0x8));
-        center.y = *(f32 *)(obj + 0x4) + 0.5f * (*(f32 *)(obj + 0x10) - *(f32 *)(obj + 0x4));
-        center.x = *(f32 *)(obj + 0x0) + 0.5f * (*(f32 *)(obj + 0xc) - *(f32 *)(obj + 0x0));
+        f32 p1, p0;
+        p1 = *(f32 *)(obj + 0x14);
+        p0 = *(f32 *)(obj + 0x8);
+        center.z = p0 + lbl_80561498 * (p1 - p0);
+        p1 = *(f32 *)(obj + 0x10);
+        p0 = *(f32 *)(obj + 0x4);
+        center.y = p0 + lbl_80561498 * (p1 - p0);
+        p1 = *(f32 *)(obj + 0xc);
+        p0 = *(f32 *)(obj + 0x0);
+        center.x = p0 + lbl_80561498 * (p1 - p0);
 
-        f32 halfDist = PSQUATMultiply(obj, obj + 0xc) / 2.0f;
+        f32 dist = PSQUATMultiply(obj, obj + 0xc);
+        f32 halfDist = dist * lbl_80561498;
 
         mid.y = *(f32 *)(obj + 0x20);
         mid.x = center.x;
@@ -3501,8 +3510,9 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
     }
     row = getCurrentZoneEntry(a);
     {
+        f32 scale = gTimeBonus.bonusX;
         f32 first = (f32)*(s32 *)(row + 0x10);
-        f32 prod = *(f32 *)(lbl_8042FB3C + 0x1C) * first;
+        f32 prod = scale * first;
         f32 scaled = prod * (f32)*(s32 *)(row + 0xC);
         f32 adj;
         if (scaled < kZeroScalar) {
@@ -3564,9 +3574,12 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
         if (x < (f32)r) {
             *(f32 *)(b + 0xEC) = (f32)r - x;
         } else {
-            long close = (f32)__fabs(r) <= *(f32*)&s_floatEpsilon;
+            f32 eps = *(f32 *)&s_floatEpsilon;
+            f32 av = (f32)__fabs((f64)(f32)r);
+            long close = av <= eps;
             if (close != 0) {
-                if (!((f32)__fabs((f64)x) <= *(f32*)&s_floatEpsilon)) {
+                f32 ax = (f32)__fabs((f64)x);
+                if (!(ax <= eps)) {
                     if (*(s32 *)(b + 0xE4) > 0) {
                         *(s32 *)(b + 0xF4) = *(s32 *)(b + 0xE4);
                         *(f32 *)(b + 0xF0) = getCurrentGameTime();
@@ -3574,8 +3587,8 @@ extern "C" void fn_801421D8(void *arg0, void *arg1) {
                     }
                     if (*(s32 *)(b + 0x100) > 0) {
                         *(f32 *)(b + 0xD4) = getGameElapsedSeconds(b + 0xD0);
-                        *(s32 *)(b + 0x100) = 0;
                     }
+                    *(s32 *)(b + 0x100) = 0;
                     *(f32 *)(b + 0xAC) = getGameElapsedSeconds(b + 0xA8);
                     if (!lbl_8055E1BC) b[0xF8] = 1;
                 }
@@ -3935,7 +3948,6 @@ extern "C" void fn_80142D4C(void *arg0)
   volatile f32 padding;
   {
     s32 groupIndex;
-    register f32 spread = 0.5f;
     lbl_8055E1BC = 0;
     temp = (u8 *) (self + 0x294);
     *temp = 0;
@@ -3955,8 +3967,8 @@ extern "C" void fn_80142D4C(void *arg0)
           point = item;
           do
           {
-            probeGroundSurface(point + 0x1C, (f32 *) point);
-            *((f32 *) (point + 4)) += spread;
+            probeGroundSurface(item + 0x1C, (f32 *) point);
+            *((f32 *) (point + 4)) += 0.5f;
             point += 0xC;
             vertex++;
           }
@@ -3969,9 +3981,9 @@ extern "C" void fn_80142D4C(void *arg0)
           y0 = *((f32 *) (item + 4));
           x1 = *((f32 *) (item + 0xC));
           x0 = *((f32 *) (item + 0));
-          f32 z = z0 + (spread * (z1 - z0));
-          f32 y = y0 + (spread * (y1 - y0));
-          f32 x = x0 + (spread * (x1 - x0));
+          f32 z = z0 + (0.5f * (z1 - z0));
+          f32 y = y0 + (0.5f * (y1 - y0));
+          f32 x = x0 + (0.5f * (x1 - x0));
           f32 coords[4];
           struct Out
           {
@@ -3995,34 +4007,29 @@ extern "C" void fn_80142D4C(void *arg0)
 
   }
   {
-    register f32 missing = -999.0f;
     *((s32 *) (self + 0x68)) = 0;
-    *((f32 *) (self + 0x70)) = missing;
-    *((f32 *) (self + 0x78)) = missing;
-    *((f32 *) (self + 0x80)) = missing;
-    *((f32 *) (self + 0x88)) = missing;
-    *((f32 *) (self + 0x90)) = missing;
+    *((f32 *) (self + 0x70)) = -999.0f;
+    *((f32 *) (self + 0x78)) = -999.0f;
+    *((f32 *) (self + 0x80)) = -999.0f;
+    *((f32 *) (self + 0x88)) = -999.0f;
+    *((f32 *) (self + 0x90)) = -999.0f;
   }
   *((s32 *) (self + 0x288)) = getZoneEffectColor(0);
   {
-    register f32 negative = 1.0f;
-    register f32 defaultValue = -999.9f;
-    register f32 one = 0.0f;
-    register f32 zero = -999.0f;
     s32 index = 0;
     s32 offset = 0;
     for (; index < (*((s32 *) (self + 0xBC))); offset += 0x12C, index++)
     {
       u8 *p = (*((u8 **) (self + 0xB8))) + offset;
       memset(p + 0xC, 0, 0x10);
-      *((f32 *) (p + 0xC4)) = zero;
+      *((f32 *) (p + 0xC4)) = -999.0f;
       *((s32 *) (p + 0x0)) = 1;
       *((s32 *) (p + 0x4)) = 1;
-      *((f32 *) (p + 0x8)) = one;
+      *((f32 *) (p + 0x8)) = 0.0f;
       *((s32 *) (p + 0x1C)) = 0;
       *((u8 *) (p + 0xF8)) = 0;
       *((s32 *) (p + 0x80)) = 0;
-      *((f32 *) (p + 0x84)) = defaultValue;
+      *((f32 *) (p + 0x84)) = -999.9f;
       *((s32 *) (p + 0x20)) = 4;
       *((s32 *) (p + 0x24)) = 4;
       *((s32 *) (p + 0x28)) = 4;
@@ -4033,22 +4040,22 @@ extern "C" void fn_80142D4C(void *arg0)
       *((s32 *) (p + 0x3C)) = 4;
       *((s32 *) (p + 0x40)) = 4;
       *((s32 *) (p + 0x44)) = 4;
-      *((f32 *) (p + 0xA4)) = zero;
-      *((f32 *) (p + 0xAC)) = zero;
-      *((f32 *) (p + 0xB4)) = zero;
-      *((f32 *) (p + 0xBC)) = zero;
-      *((f32 *) (p + 0x9C)) = zero;
-      *((f32 *) (p + 0xCC)) = zero;
-      *((f32 *) (p + 0xDC)) = zero;
-      *((f32 *) (p + 0xEC)) = one;
+      *((f32 *) (p + 0xA4)) = -999.0f;
+      *((f32 *) (p + 0xAC)) = -999.0f;
+      *((f32 *) (p + 0xB4)) = -999.0f;
+      *((f32 *) (p + 0xBC)) = -999.0f;
+      *((f32 *) (p + 0x9C)) = -999.0f;
+      *((f32 *) (p + 0xCC)) = -999.0f;
+      *((f32 *) (p + 0xDC)) = -999.0f;
+      *((f32 *) (p + 0xEC)) = 0.0f;
       *((s32 *) (p + 0x88)) = -1;
       *((s32 *) (p + 0x8C)) = -1;
-      *((f32 *) (p + 0x94)) = negative;
+      *((f32 *) (p + 0x94)) = 1.0f;
       *((s32 *) (p + 0xE4)) = 0;
       *((s32 *) (p + 0xE0)) = 0;
       *((s32 *) (p + 0xE8)) = 0;
       *((s32 *) (p + 0x104)) = 0;
-      *((f32 *) (p + 0xF0)) = defaultValue;
+      *((f32 *) (p + 0xF0)) = -999.9f;
       *((s32 *) (p + 0x100)) = 0;
       *((s32 *) (p + 0xFC)) = 0;
       *((f32 *) (p + 0x108)) = *((f32 *) (lbl_8042FB3C + 0x18));
@@ -4060,7 +4067,7 @@ extern "C" void fn_80142D4C(void *arg0)
       *((s32 *) (p + 0x110)) = 0;
       *((s32 *) (p + 0x114)) = 0;
       *((s32 *) (p + 0x124)) = 3;
-      *((f32 *) (p + 0x120)) = defaultValue;
+      *((f32 *) (p + 0x120)) = -999.9f;
     }
 
   }
@@ -4525,7 +4532,7 @@ void fn_80143DC8(void *arg0) {
     char *dst_2;
     char *dst_3;
     const char *src;
-    register s32 n;
+    s32 n;
 
     e0.kind = 3; e0.name = base + 0x834; e0.ptr = &obj->f10C;
     table[0] = e0;
