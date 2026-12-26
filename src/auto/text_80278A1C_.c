@@ -49,6 +49,18 @@ __declspec(section ".sdata") extern const char lbl_8055C6A8[];
 __declspec(section ".sdata") extern const char lbl_8055C6B0[];
 __declspec(section ".sdata") extern const char lbl_8055C6B8[];
 __declspec(section ".sdata") extern const char lbl_8055C6C0[];
+static char s_travel_min[] = "travel_min";
+static char s_travel_max[] = "travel_max";
+static char s_link_center[] = "link_center";
+static char s_is_welded[] = "is_welded";
+static char s_weakness[] = "weakness";
+static char s_dmg_dist[] = "dmg_dist";
+static char s_warn_bad_bone[] = "layout: WARNING: Car \"%s\" using bad bone info for bone %d";
+static char s_bone_conn[] = "layout: bone conn";
+static char s_link_out_of_range[] = "layout: link: \"i\" out of range (%d)";
+static char s_wheel[] = "wheel_%s";
+static char s_warn_no_bone[] = "layout: WARNING: No bone info for car \"%s\"";
+
 extern char lbl_80347690[];
 extern const char carLayoutAllocLabel[4];
 extern const char boundsResourceName[4];
@@ -176,11 +188,6 @@ extern "C" void initDefaultBoneFields(void* elem) {
 extern "C" void fn_80278A64(CarObject *car, File_80279004 *file, File_80279004 *file2, s32 name)
 {
   LayoutStrings *base = (LayoutStrings *) lbl_80347690;
-  Res_80279004 *res2;
-  Res_80279004 *res;
-  Element_80278A64 *elem;
-  unsigned long i;
-  unsigned long i_1;
   char boneName[0x20];
   char wheelName[0x20];
   struct Keys
@@ -194,108 +201,112 @@ extern "C" void fn_80278A64(CarObject *car, File_80279004 *file, File_80279004 *
   {
     car->count = 0;
     f32 scale = 0.0254f;
-    elem = car->elems;
-    car->unk4 = 0;
-    i = 1;
-    elem->id = 1;
-    for (; ((short) i) < 0xA2; i++, elem++)
     {
-      sprintf(boneName, lbl_8055C678);
-      if (!file->hasRes(boneName))
+      Element_80278A64 *elem;
+      Res_80279004 *res;
+      Res_80279004 *res2;
+      s32 i;
+      elem = car->elems;
+      car->unk4 = 0;
+      for (i = 1; i < 0xA2; i++, elem++)
       {
-        break;
-      }
-      res = file->getRes(boneName);
-      car->count = i + 1;
-      res2 = res;
-      if (file2 != NULL)
-      {
-        if (file2->hasRes(boneName))
+        elem->id = i;
+        sprintf(boneName, lbl_8055C678, i);
+        if (!file->hasRes(boneName))
         {
-          res2 = file2->getRes(boneName);
+          break;
         }
-      }
-      if (res != NULL)
-      {
-        v1 = res2->getVec(base->travel_min);
-        elem->v1.x = v1.x;
-        elem->v1.y = v1.y;
-        elem->v1.z = v1.z;
-        elem->v1.x *= scale;
-        elem->v1.y *= scale;
-        elem->v1.z *= scale;
-        v2 = res2->getVec(base->travel_max);
-        elem->v2.x = v2.x;
-        elem->v2.y = v2.y;
-        elem->v2.z = v2.z;
-        elem->v2.x *= scale;
-        elem->v2.y *= scale;
-        elem->v2.z *= scale;
-        v3 = res2->getVec(base->link_center);
-        elem->v3.x = v3.x;
-        elem->v3.y = v3.y;
-        elem->v3.z = v3.z;
-        elem->v3.x *= scale;
-        elem->v3.y *= scale;
-        elem->v3.z *= scale;
-        elem->b30 = res->getByte(base->is_welded, 0);
-        elem->f2C = res->getFloat(base->weakness);
-        f32 def = lbl_805640D0;
-        elem->f28 = res->getFloatDefault(base->dmg_dist, def);
-      }
-      else
-      {
-        Abend_Log(base->warn_bad_bone, name, i);
-        initDefaultBoneFields(elem);
+        res = file->getRes(boneName);
+        car->count = i + 1;
+        res2 = res;
+        if (file2 != NULL)
+        {
+          if (file2->hasRes(boneName))
+          {
+            res2 = file2->getRes(boneName);
+          }
+        }
+        if (res != NULL)
+        {
+          v1 = res2->getVec(base->travel_min);
+          elem->v1.x = v1.x;
+          elem->v1.y = v1.y;
+          elem->v1.z = v1.z;
+          elem->v1.x *= scale;
+          elem->v1.y *= scale;
+          elem->v1.z *= scale;
+          v2 = res2->getVec(base->travel_max);
+          elem->v2.x = v2.x;
+          elem->v2.y = v2.y;
+          elem->v2.z = v2.z;
+          elem->v2.x *= scale;
+          elem->v2.y *= scale;
+          elem->v2.z *= scale;
+          v3 = res2->getVec(base->link_center);
+          elem->v3.x = v3.x;
+          elem->v3.y = v3.y;
+          elem->v3.z = v3.z;
+          elem->v3.x *= scale;
+          elem->v3.y *= scale;
+          elem->v3.z *= scale;
+          elem->b30 = res->getByte(base->is_welded, 0);
+          elem->f2C = res->getFloat(base->weakness);
+          elem->f28 = res->getFloatDefault(base->dmg_dist, 0.2032f);
+        }
+        else
+        {
+          Abend_Log(base->warn_bad_bone, name, i);
+          initDefaultBoneFields(elem);
+        }
       }
     }
 
     car->count20F0 = 0;
-    i_1 = 0;
-    while ((res = file->getChild(i_1++)) != NULL)
     {
-      if (stricmp(res->getName(), lbl_8055C680) == 0)
+      s32 i = 0;
+      Res_80279004 *res;
+      while ((res = file->getChild(i++)) != NULL)
       {
-        car->count20F0 += 1;
+        if (stricmp(res->getName(), lbl_8055C680) == 0)
+        {
+          car->count20F0 += 1;
+        }
       }
     }
 
     car->items20EC = operatorNewArray(car->count20F0 * 0x14, base->bone_conn);
-    i = 0;
-    car->count20F0 = 0;
-    Entry20EC *entry;
-    Res_80279004 *child;
-    while ((child = file->getChild(i++)) != NULL)
     {
-      if (stricmp(child->getName(), lbl_8055C680) == 0)
+      s32 i = 0;
+      car->count20F0 = 0;
+      Res_80279004 *child;
+      while ((child = file->getChild(i++)) != NULL)
       {
-        s32 idx = car->count20F0;
-        car->count20F0 = idx + 1;
-        entry = (Entry20EC *) (((u8 *) car->items20EC) + (idx * 0x14));
-        entry->id1 = child->getInt(lbl_8055C688);
-        entry->id2 = child->getInt(lbl_8055C68C);
-        entry->f8 = child->getFloat(lbl_8055C690);
-        entry->fC = child->getFloat(lbl_8055C698);
-        entry->f10 = child->getFloatDefault(lbl_8055C6A0, 0.0f);
-        if ((entry->id1 < 1) || (entry->id1 >= 0xA2))
+        if (stricmp(child->getName(), lbl_8055C680) == 0)
         {
-          Abend_Panic(base->link_out_of_range, entry->id1);
-        }
-        if ((entry->id2 < 1) || ((entry->id2 >= 0xA2) ^ 0))
-        {
-          Abend_Panic(base->link_out_of_range, entry->id2);
+          Entry20EC *entry = &((Entry20EC *) car->items20EC)[car->count20F0++];
+          entry->id1 = child->getInt(lbl_8055C688);
+          entry->id2 = child->getInt(lbl_8055C68C);
+          entry->f8 = child->getFloat(lbl_8055C690);
+          entry->fC = child->getFloat(lbl_8055C698);
+          entry->f10 = child->getFloatDefault(lbl_8055C6A0, 0.0f);
+          if ((entry->id1 < 1) || (entry->id1 >= 0xA2))
+          {
+            Abend_Panic(base->link_out_of_range, entry->id1);
+          }
+          if ((entry->id2 < 1) || (entry->id2 >= 0xA2))
+          {
+            Abend_Panic(base->link_out_of_range, entry->id2);
+          }
         }
       }
     }
 
-    const char * const * volatile tbl = lbl_802FA838;
-    keys = *((struct Keys *) tbl);
-    const char **key_ptr = keys.k;
-    Entry20F4 *entry20F4 = car->wheels;
-    for (i = 0; i < 4; i++, key_ptr++, entry20F4++)
+    for (s32 i = 0; i < 4; i++)
     {
-      sprintf(wheelName, base->wheel, *key_ptr);
+      keys = *((const struct Keys *) lbl_802FA838);
+      sprintf(wheelName, base->wheel, keys.k[i]);
       Res_80279004 *wres = (file->hasRes(wheelName)) ? (file->getRes(wheelName)) : (NULL);
+      Entry20F4 *entry20F4 = &car->wheels[i];
       memset(entry20F4, 0, sizeof(Entry20F4));
       if (wres != NULL)
       {
