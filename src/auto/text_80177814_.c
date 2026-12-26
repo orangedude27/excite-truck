@@ -333,7 +333,7 @@ void refreshNextObjectBasis(void);
 void applyPendingTuningReset(void);
 void physDriverUpdate(float);
 void rebuildActiveObjectList(void);
-void fn_801E22D0(void *, int);
+void collideActiveObjectGroups(void *, int);
 void updateSoundAndEffects(void);
 void advanceWeatherSounds(void);
 void applyPendingDeityUpdates(void);
@@ -447,7 +447,7 @@ void fn_80177F40(void)
     rebuildActiveObjectList();
     if (!other)
     {
-      fn_801E22D0(base + 0x3B30, activeObjectCount);
+      collideActiveObjectGroups(base + 0x3B30, activeObjectCount);
     }
     updateSoundAndEffects();
     __repair_phase_i = 0;

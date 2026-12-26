@@ -267,7 +267,7 @@ static inline void QueryTree(void *g, void *p, f32 scale) {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma cplusplus on
-extern "C" void fn_801E22D0(void **arg0, s32 arg1) {
+extern "C" void collideActiveObjectGroups(void **arg0, s32 arg1) {
     class V1 {
       public:
         virtual s32 v0();
