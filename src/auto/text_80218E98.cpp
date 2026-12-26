@@ -376,7 +376,7 @@ extern "C" void *lbl_8033E878[];
 extern "C" void *modelViewVtable[];
 extern "C" void updateWidgetBindings(void *);
 extern "C" f32 getFrameDeltaTime(void);
-extern "C" f32 lbl_80563504;
+extern "C" f32 sArrowFadeSeconds;
 extern "C" f32 lbl_80563510;
 extern "C" void initArtWidget(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void refreshChoiceListWidget(void *);
@@ -3814,7 +3814,7 @@ extern "C" void paintValueRows(u8 *self) {
     if (source0 == 0 || source0->isRow0Hidden() == 0) {
         f32 nowColor = getActiveTimeSeconds();
         f32 alphaFade = oneScalar;
-        f32 alphaT = ((nowColor - *(f32 *)(self + 0x260)) - zeroScalar) / lbl_80563504;
+        f32 alphaT = ((nowColor - *(f32 *)(self + 0x260)) - zeroScalar) / sArrowFadeSeconds;
         alphaFade = (alphaFade < alphaT) ? alphaFade : alphaT;
         alphaFade = (alphaFade > zeroScalar) ? alphaFade : zeroScalar;
         color0 = ((s32)(lbl_80563508 + alphaFade * lbl_8056350C) << 24) | 0xFFFFFF;
@@ -3823,7 +3823,7 @@ extern "C" void paintValueRows(u8 *self) {
     if (source1 == 0 || source1->isRow1Hidden() == 0) {
         f32 nowColor = getActiveTimeSeconds();
         f32 alphaFade = oneScalar;
-        f32 alphaT = ((nowColor - *(f32 *)(self + 0x264)) - zeroScalar) / lbl_80563504;
+        f32 alphaT = ((nowColor - *(f32 *)(self + 0x264)) - zeroScalar) / sArrowFadeSeconds;
         alphaFade = (alphaFade < alphaT) ? alphaFade : alphaT;
         alphaFade = (alphaFade > zeroScalar) ? alphaFade : zeroScalar;
         color1 = ((s32)(lbl_80563508 + alphaFade * lbl_8056350C) << 24) | 0xFFFFFF;
@@ -3942,11 +3942,11 @@ extern "C" void updateTimedScrollStep(void *widget) {
     time = previousTime + delta;
     *(f32 *)((u8 *)widget + 0x264) = time;
     if (time < zero) goto adjust;
-    if (time >= lbl_80563504) goto adjust;
+    if (time >= sArrowFadeSeconds) goto adjust;
     goto done;
 adjust:
     currentTime = *(f32 *)((u8 *)widget + 0x264);
-    upperBound = lbl_80563504;
+    upperBound = sArrowFadeSeconds;
     clampedTime = lbl_80563510;
     overflow = currentTime - upperBound;
     clampedTime = (clampedTime > overflow) ? clampedTime : overflow;
@@ -5151,7 +5151,7 @@ extern "C" void drawValueSlider(void *arg0) {
     if (scale <= *(f32 *)&s_floatEpsilon) {
         f32 timeC = getActiveTimeSeconds();
         f32 c = oneScalar;
-        f32 t2 = ((timeC - *(f32 *)((u8 *)arg0 + 0x260)) - zeroScalar) / lbl_80563504;
+        f32 t2 = ((timeC - *(f32 *)((u8 *)arg0 + 0x260)) - zeroScalar) / sArrowFadeSeconds;
         c = (c < t2) ? c : t2;
         c = (c > zeroScalar) ? c : zeroScalar;
         colorA = ((s32)(lbl_80563508 + c * lbl_8056350C) << 24) | 0xFFFFFF;
@@ -5159,7 +5159,7 @@ extern "C" void drawValueSlider(void *arg0) {
     if (scale >= oneScalar - *(f32 *)&s_floatEpsilon) {
         f32 timeD = getActiveTimeSeconds();
         f32 c = oneScalar;
-        f32 t2 = ((timeD - *(f32 *)((u8 *)arg0 + 0x264)) - zeroScalar) / lbl_80563504;
+        f32 t2 = ((timeD - *(f32 *)((u8 *)arg0 + 0x264)) - zeroScalar) / sArrowFadeSeconds;
         c = (c < t2) ? c : t2;
         c = (c > zeroScalar) ? c : zeroScalar;
         colorB = ((s32)(lbl_80563508 + c * lbl_8056350C) << 24) | 0xFFFFFF;
@@ -8200,14 +8200,14 @@ extern "C" void fn_80225B6C(void *arg0)
         f32 t = ((f32)list->drawRows - lbl_80563514) / v;
         v = (v < t) ? v : t;
         v = (v > zeroScalar) ? v : zeroScalar;
-        alphaTab[0] = zeroScalar + v * lbl_80563504;
+        alphaTab[0] = zeroScalar + v * sArrowFadeSeconds;
     }
     {
         f32 v = oneScalar;
         f32 t = ((f32)list->drawRows - twoScalar) / v;
         v = (v < t) ? v : t;
         v = (v > zeroScalar) ? v : zeroScalar;
-        alphaTab[1] = zeroScalar + v * lbl_80563504;
+        alphaTab[1] = zeroScalar + v * sArrowFadeSeconds;
     }
     {
         f32 v = oneScalar;
@@ -8242,14 +8242,14 @@ extern "C" void fn_80225B6C(void *arg0)
         f32 t = ((f32)list->drawRows - twoScalar) / v;
         v = (v < t) ? v : t;
         v = (v > zeroScalar) ? v : zeroScalar;
-        alphaTab[7] = zeroScalar + v * lbl_80563504;
+        alphaTab[7] = zeroScalar + v * sArrowFadeSeconds;
     }
     {
         f32 v = oneScalar;
         f32 t = ((f32)list->drawRows - lbl_80563514) / v;
         v = (v < t) ? v : t;
         v = (v > zeroScalar) ? v : zeroScalar;
-        alphaTab[8] = zeroScalar + v * lbl_80563504;
+        alphaTab[8] = zeroScalar + v * sArrowFadeSeconds;
     }
 
     colorA[0] = ((u8 *)tab)[0x38];
