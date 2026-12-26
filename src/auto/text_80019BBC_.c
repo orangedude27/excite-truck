@@ -44,7 +44,7 @@ extern char s_mapsf_art[];
 extern char s_mapgems_art[];
 extern char sTruckDrawRecords[];
 extern char s_width_key[8];
-extern char lbl_80558C78[8];
+extern char s_origin_key[8];
 extern char lbl_80558C80[8];
 extern char lbl_80558C88[8];
 extern float lbl_80560420, lbl_80560424;
@@ -172,7 +172,7 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  if(node) {
  *(float*)(p+40)=((Res*)node)->f(s_width_key);
  *(float*)(p+28)=((Res*)node)->f(s_tex_size);
- xy.bits=((Res*)node)->vec(lbl_80558C78);
+ xy.bits=((Res*)node)->vec(s_origin_key);
  { float y=xy.f[1]; float x=xy.f[0];
  *(float*)(p+32)=x;
  *(float*)(p+32)=x-*(float*)(p+28)*lbl_80560420;
@@ -844,7 +844,7 @@ extern char lbl_802FD618[];
 extern char s_mapsf_art[];
 extern char s_mapgems_art[];
 extern char s_width_key[8];
-extern char lbl_80558C78[8];
+extern char s_origin_key[8];
 extern char lbl_80558C80[8];
 extern char lbl_80558C88[8];
 extern float lbl_80560428;
