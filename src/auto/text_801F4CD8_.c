@@ -480,12 +480,11 @@ struct F52Obj {
 #pragma use_lmw_stmw off
 void fn_801F5508(void *arg0)
 {
-  int temp_r5 = *((int *) (((char *) arg0) + 0x2C));
-  int temp_r6 = *((int *) (((char *) arg0) + 0x30));
+  void *self = arg0;
+  int temp_r5 = *((int *) (((char *) self) + 0x2C));
+  int temp_r6 = *((int *) (((char *) self) + 0x30));
   int temp_r30 = ((temp_r6 - 1) * temp_r5) + (temp_r6 * (temp_r5 - 1));
   char *temp_r31 = (char *) ((void *(*)(int, void *)) operatorNewArray)(temp_r30 * 8, lbl_8033AD94);
-  int var_r29 = 0;
-  int var_r24 = 0;
   int temp_r28;
   int temp_r5_2;
   int var_r25;
@@ -496,10 +495,13 @@ void fn_801F5508(void *arg0)
   int temp_r5_4;
   char *temp_r27;
   char *temp_r24;
+  int var_r29;
   void *temp_r4;
   int var_r27;
+  int var_r24;
   int temp;
   int temp2;
+  var_r29 = 0; var_r24 = 0;
   goto loop_5;
   loop_3:
   temp = *((int *) (((char *) arg0) + 0x2C));
@@ -547,14 +549,14 @@ void fn_801F5508(void *arg0)
   temp_r5_3 = *((int *) (((char *) arg0) + 0x2C));
 
   temp_r4_2 = *((void **) (((char *) arg0) + 4));
-  temp_r27 = temp_r31 + var_r25;
+  temp_r24 = temp_r31 + var_r25;
   temp_r5_4 = temp_r28 + (var_r27 * temp_r5_3);
   temp_r0_2 = temp_r28 + ((var_r27 - 1) * temp_r5_3);
   *((short *) (temp_r31 + var_r25)) = (short) temp_r0_2;
-  *((short *) (temp_r27 + 2)) = (short) temp_r5_4;
+  *((short *) (temp_r24 + 2)) = (short) temp_r5_4;
   var_r29 += 1;
   var_r25 += 8;
-  *((float *) (temp_r27 + 4)) = PSVECSquareDistance((float *) (((char *) temp_r4_2) + ((temp_r0_2 * 2) * 6)), (float *) (((char *) temp_r4_2) + (temp_r5_4 * 0xC)));
+  *((float *) (temp_r24 + 4)) = PSVECSquareDistance((float *) (((char *) temp_r4_2) + ((temp_r0_2 * 2) * 6)), (float *) (((char *) temp_r4_2) + (temp_r5_4 * 0xC)));
   var_r27 += 1;
   goto loop_8;
   loop_8:
@@ -843,11 +845,10 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
         var_r0_3 = 8;
         if (8 > var_r3_3) var_r0_3 = var_r3_3;
         var_r3_4 = 2;
-        temp_f0_4 = *(float *)(arg1 + 0x64);
-        temp_f1_2 = lbl_80562FD0;
-        temp_f1 = var_f30 * temp_f0_4;
+        temp_f1 = var_f30 * *(float *)(arg1 + 0x64);
+        temp_f0_4 = lbl_80562FD0;
         *(int *)((char *)arg0 + 0x2C) = var_r0_3;
-        temp_r0_4 = (int)(temp_f1_2 * temp_f1);
+        temp_r0_4 = (int)(temp_f0_4 * temp_f1);
         if (temp_r0_4 > 2) var_r3_4 = temp_r0_4;
         var_r0_4 = 4;
         if (var_r3_4 < 4) var_r0_4 = var_r3_4;
@@ -870,10 +871,14 @@ void fn_801F602C(void *arg0, int arg1, int arg2, int arg3, int arg4) {
     var_f0_4 = *(float *)(arg1 + 0x2C); var_f0_4 = (var_f0_4 > var_f1_4) ? var_f0_4 : var_f1_4;
     var_f26 = *(float *)(arg1 + 0x14); var_f26 = (var_f26 > var_f0_4) ? var_f26 : var_f0_4;
     *(int *)((char *)arg0 + 0x24) = RegisterTextureByName(arg2, 0);
-    var_f1_5 = (float)__fabs((double)(var_f26 - var_f27));
-    temp_f0_5 = (float)__fabs((double)(var_f28 - var_f29));
-    var_f1_5 = (var_f1_5 > temp_f0_5) ? var_f1_5 : temp_f0_5;
-    temp_f0_5 = var_f1_5;
+    {
+        double dv = __fabs((double)(var_f26 - var_f27));
+        double du = __fabs((double)(var_f28 - var_f29));
+        temp_f0_5 = (float)dv;
+        var_f1_5 = (float)du;
+        var_f1_5 = (var_f1_5 > temp_f0_5) ? var_f1_5 : temp_f0_5;
+        temp_f0_5 = var_f1_5;
+    }
     var_f31 = (var_f31 > var_f30) ? var_f31 : var_f30;
     *(float *)((char *)arg0 + 0x28) = (float)mslLog2(temp_f0_5 / var_f31);
     fn_801F5970(arg0, (void *)arg1); fn_801F5508(arg0); fn_801F5664(arg0, arg3);
@@ -1528,7 +1533,6 @@ extern int getPropertyFlags(void *);
 }
 
 extern void releaseClothEntry(void *);
-extern void drawClothMesh(void *);
 /* fn_80128668 is the game's C++ operator delete for ring-heap objects: it calls
  * MemFreeRing(object, 3). Renaming the symbol would rebuild 265 units, so alias it here. */
 #define freeHeapRingObject fn_80128668
