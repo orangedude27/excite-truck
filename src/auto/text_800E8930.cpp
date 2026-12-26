@@ -2296,7 +2296,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail7AxVoiceFRCQ46nw4hbm3snd6detail8WaveD
         unsigned char *base;
         unsigned char *slot;
         /* how far the wave is played above its 32 kHz reference picks the mix rate class */
-        f32 rate = voice->playbackRate * (f32)voice->sampleRate / lbl_80560F40;
+        f32 rate = voice->playbackRate * (f32)voice->sampleRate / kRefSampleRate;
         if (rate > lbl_80560F44) mixMode = 2;      /* more than 4/3 of the reference */
         else if (rate > panMax) mixMode = 3; /* up to twice */
         else mixMode = 4;
