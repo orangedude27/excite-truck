@@ -25,7 +25,7 @@ void *createSound3D(s32, s32, void *, void *);
 }
 extern "C" void EventUnInstallHandler(void *);
 extern "C" {
-extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
+extern u8 lbl_8033B418[], lbl_8033B53C[], sRingvolShapeName[], lbl_8033B51C[];
 extern u8 sBaseShapeVtable[], sRingShapeVtable[], sTubeShapeVtable[];
 extern const f32 lbl_80563010;
 extern f32 lbl_80562FFC;
@@ -3123,7 +3123,7 @@ extern "C" void fn_801FBEA8(void *__restrict arg0) {
 }
 #pragma pop
 extern "C" void createRingShape(void *__restrict arg0) {
-    void *__restrict obj = operatorNew(0x2C, lbl_8033B52C);
+    void *__restrict obj = operatorNew(0x2C, sRingvolShapeName);
     if (obj != 0) {
         f32 x = *(f32 *)((char *)arg0 + 0x58);
         f32 y = *(f32 *)((char *)arg0 + 0x5C);
@@ -3545,7 +3545,7 @@ extern "C" void mrModelDrawIfVisible(s32, void *, s32);
 }
 #pragma pop
 extern "C" {
-extern u8 lbl_8033B418[], lbl_8033B53C[], lbl_8033B52C[], lbl_8033B51C[];
+extern u8 lbl_8033B418[], lbl_8033B53C[], sRingvolShapeName[], lbl_8033B51C[];
 extern u8 sBaseShapeVtable[], sRingShapeVtable[], sTubeShapeVtable[];
 extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
