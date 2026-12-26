@@ -1,3 +1,8 @@
+/* Address-to-symbol lookup for assertions and the debug print helpers: map files
+   (.map text produced by the linker) are registered either from a memory buffer or
+   from DVD, and an address is resolved by scanning the symbol lines of whichever
+   registered file covers it. */
+
 #include "revolution/hbm/nw4hbm/db/mapFile.h"
 
 #include "revolution/dvd.h"
