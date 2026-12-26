@@ -85,7 +85,7 @@ MapFileHandle MapFile_RegistOnDvd(void* buffer, char const* filePath, OSModuleIn
     return pMapFile;
 }
 
-// True once at least one map file has been opened for this debug session.
+/* True once at least one map file has been registered. */
 bool MapFile_Exists(void) { return sMapFileList ? true : false; }
 
 // Reads one character from a memory buffer.
