@@ -1392,7 +1392,7 @@ void fn_801E8F10(long arg0) {
 void drawCourseModel(void) {
     extern double fmodThunk(double, double);
     extern float getWorldScaleFactor(void);
-    extern void fn_802C7D54(long, float *, long, float, float, float);
+    extern void MRModel_SubmitInstanceWithBoneCull(long, float *, long, float, float, float);
     extern double lbl_80562E10;
     extern float lbl_80562E18;
 #define sCarEntries gCarEffectIdTable        /* 8 car-manager slots */
@@ -1436,7 +1436,7 @@ void drawCourseModel(void) {
         sceneFlags = *(long *)((char *)getSceneState() + 0x10);
         drawType = 2;
         if (sceneFlags & 2) drawType = 1;
-        fn_802C7D54(sCourseModelHandle, transformMtx, drawType, offsetX, offsetY, sDrawMargin);
+        MRModel_SubmitInstanceWithBoneCull(sCourseModelHandle, transformMtx, drawType, offsetX, offsetY, sDrawMargin);
     }
 #undef sCarEntries
 #undef sCurrentPlayer
@@ -1538,6 +1538,20 @@ extern "C" void fn_801E96D8(long arg0)
         virtual void v13();
         virtual void setType(long);
     };
+    struct PosHelper {
+        static inline void initFrom2DVal(WallVec3 &dst, WallVec2 src) {
+            dst.y = 0.0f;
+            dst.x = src.x;
+            dst.z = src.y;
+            dst.y = getGroundHeightAndNormal(0, src.x, src.y);
+        }
+        static inline void initFrom2DRef(WallVec3 &dst, const WallVec2 &src) {
+            dst.x = src.x;
+            dst.y = 0.0f;
+            dst.z = src.y;
+            dst.y = getGroundHeightAndNormal(0, src.x, src.y);
+        }
+    };
 
     void *contestSlot;
     char *sbase;
@@ -1549,7 +1563,7 @@ extern "C" void fn_801E96D8(long arg0)
     long pointIdx;
     long count;
     long hasPoint;
-    long tailres;
+    long isReverse;
     float halfLen;
     void *vol;
     WallMtx mtx;
@@ -1567,7 +1581,7 @@ extern "C" void fn_801E96D8(long arg0)
         node = valueFile->getNode(0);
         while (node != 0)
         {
-            tailres = strcollThunk(node->getName(), lbl_8055AF2C, 5) == 0;
+            isReverse = strcollThunk(node->getName(), lbl_8055AF2C, 5) == 0;
             strcollThunk(node->getName(), lbl_8055AF34, 4);
             hasLine = strstr(node->getName(), lbl_8055AF3C) != 0;
             if (strcmp(node->getName(), lbl_8055AF44) != 0 &&
@@ -1576,11 +1590,7 @@ extern "C" void fn_801E96D8(long arg0)
                 done = 0;
                 pointIdx = 1;
                 count = 0;
-                WallVec2 start2d = node->getVec2(lbl_8055AF4C);
-                prevPos.y = 0.0f;
-                prevPos.x = start2d.x;
-                prevPos.z = start2d.y;
-                prevPos.y = getGroundHeightAndNormal(0, start2d.x, start2d.y);
+                PosHelper::initFrom2DVal(prevPos, node->getVec2(lbl_8055AF4C));
                 do
                 {
                     WallVec2 next2d;
@@ -1604,18 +1614,15 @@ extern "C" void fn_801E96D8(long arg0)
                     }
                     if (hasPoint)
                     {
-                        curPos.x = next2d.x;
-                        curPos.y = 0.0f;
-                        curPos.z = next2d.y;
-                        curPos.y = getGroundHeightAndNormal(0, next2d.x, next2d.y);
+                        PosHelper::initFrom2DRef(curPos, next2d);
 
-                        mid.x = curPos.x + 0.5f * (prevPos.x - curPos.x);
-                        mid.y = curPos.y + 0.5f * (prevPos.y - curPos.y);
                         mid.z = curPos.z + 0.5f * (prevPos.z - curPos.z);
+                        mid.y = curPos.y + 0.5f * (prevPos.y - curPos.y);
+                        mid.x = curPos.x + 0.5f * (prevPos.x - curPos.x);
                         mtx.pos = mid;
-                        mtx.dir.x = curPos.x - prevPos.x;
-                        mtx.dir.y = 0.0f;
                         mtx.dir.z = curPos.z - prevPos.z;
+                        mtx.dir.y = 0.0f;
+                        mtx.dir.x = curPos.x - prevPos.x;
                         halfLen = PSVECMag((float *)&mtx.dir) / 2.0f;
                         PSVECNormalize((float *)&mtx.dir, (float *)&mtx.dir);
                         mtx.up.x = 0.0f;
@@ -1623,7 +1630,7 @@ extern "C" void fn_801E96D8(long arg0)
                         mtx.up.z = 0.0f;
                         PSVECCrossProduct((float *)&mtx.up, (float *)&mtx.dir, (float *)&mtx.right);
                         mtx.pos.y += 125.0f;
-                        if (tailres)
+                        if (isReverse)
                         {
                             mtx.right.x *= -1.0f;
                             mtx.right.y *= -1.0f;
@@ -1665,10 +1672,12 @@ extern "C" void fn_801E96D8(long arg0)
         }
         releaseValueFile(valueFile);
     }
-    tailres = (*(SlotObj **)((char *)contestSlot + 0x20))->getString(sbase + 0x204, 0);
-    if (tailres != 0)
     {
-        sCourseModelHandle = mrModelCreateFromPath((void *)tailres, 0, 0);
+        long modelPath = (*(SlotObj **)((char *)contestSlot + 0x20))->getString(sbase + 0x204, 0);
+        if (modelPath != 0)
+        {
+            sCourseModelHandle = mrModelCreateFromPath((void *)modelPath, 0, 0);
+        }
     }
 }
 #pragma pop

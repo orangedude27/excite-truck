@@ -2106,7 +2106,7 @@ extern float PSQUATMultiply(void *, void *);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline MRModel_LinkDisplayEntry
-void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, float fc) {
+void MRModel_SubmitInstanceWithBoneCull(int arg0, const float *arg1, int arg2, float fa, float fb, float fc) {
     register void *instance2;
     void *node;
     int j;
