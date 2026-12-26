@@ -819,26 +819,6 @@ struct Info545C4 {
     char pad444[0x148];
     float f58C;
 };
-#pragma push
-#pragma cplusplus on
-struct UiVec3 {
-    float x, y, z;
-    inline UiVec3() {}
-    inline UiVec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    inline UiVec3 operator+(const UiVec3 &o) const {
-        return UiVec3(x + o.x, y + o.y, z + o.z);
-    }
-    inline UiVec3 operator-(const UiVec3 &o) const {
-        return UiVec3(x - o.x, y - o.y, z - o.z);
-    }
-    inline UiVec3 operator*(float s) const {
-        return UiVec3(x * s, y * s, z * s);
-    }
-};
-inline UiVec3 operator*(float s, const UiVec3 &v) {
-    return UiVec3(s * v.x, s * v.y, s * v.z);
-}
-#pragma pop
 void buildUiViewFromVehicle(void *arg0, s32 arg1, s32 arg2)
 {
     f32 __repair_pin_0 = 0.2032f;
