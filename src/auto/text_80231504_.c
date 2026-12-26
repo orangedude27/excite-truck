@@ -199,16 +199,19 @@ static inline void transform_vec_values(const f32 *matrix, const f32 *src, f32 *
 #define transform_vec(matrix, src, dst) transform_vec_values(matrix, src, dst, (src)[0], (src)[1], (src)[2])
 static inline void transform_vec_real(const f32 *m, const f32 *src, f32 *dst) {
     if (src == dst) {
-        f32 nx = src[2] * m[6] + (src[1] * m[3] + src[0] * m[0]);
-        f32 ny = src[2] * m[7] + (src[1] * m[4] + src[0] * m[1]);
-        f32 nz = src[2] * m[8] + (src[1] * m[5] + src[0] * m[2]);
+        f32 t0 = src[0] * m[0] + src[1] * m[3];
+        f32 t1 = src[0] * m[1] + src[1] * m[4];
+        f32 t2 = src[0] * m[2] + src[1] * m[5];
+        f32 nx = src[2] * m[6] + t0;
+        f32 ny = src[2] * m[7] + t1;
+        f32 nz = src[2] * m[8] + t2;
         dst[0] = nx;
         dst[1] = ny;
         dst[2] = nz;
     } else {
-        dst[0] = src[2] * m[6] + (src[1] * m[3] + src[0] * m[0]);
-        dst[1] = src[2] * m[7] + (src[1] * m[4] + src[0] * m[1]);
-        dst[2] = src[2] * m[8] + (src[1] * m[5] + src[0] * m[2]);
+        dst[0] = src[2] * m[6] + (src[0] * m[0] + src[1] * m[3]);
+        dst[1] = src[2] * m[7] + (src[0] * m[1] + src[1] * m[4]);
+        dst[2] = src[2] * m[8] + (src[0] * m[2] + src[1] * m[5]);
     }
     dst[0] += m[9];
     dst[1] += m[10];
