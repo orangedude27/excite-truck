@@ -678,7 +678,7 @@ void __a1_20_status_report(u8 chan, u8* data)
     OSRestoreInterrupts(enable);
 }
 
-void __a1_21_user_data(u8 chan, u8* data)
+void wpadProcessDataReport(u8 chan, u8* data)
 {
     WPADControlBlock* p_wpd;
     BOOL enable;
