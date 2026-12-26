@@ -672,308 +672,221 @@ void fn_8005E09C(s32 port)
   ;
 }
 
-void wpadManageHandler(void)
-{
-  WPADManageFrame frame;
-  register WPADCB **var_r28 asm("r28");
-  register u8 *var_r27 asm("r27");
-  register s32 var_r26 asm("r26");
-  register s32 var_r25 asm("r25");
-  register s8 var_r29 asm("r29");
-  register s8 var_r22 asm("r22");
-  register s32 zero asm("r31") = 0;
-  register s32 sixteen asm("r23") = 0x10;
-  register s32 one asm("r24") = 1;
-  s32 temp_r25_2;
-  s32 temp_r25;
-  s32 temp_r30_2;
-  s32 temp_r30_3;
-  s32 temp_r4;
-  s32 temp_r4_2;
-  s32 temp_r4_3;
-  s32 temp_r4_4;
-  s32 temp_r5;
-  s32 temp_r5_2;
-  s32 temp_state2;
-  s32 var_r0;
-  s32 var_r0_2;
-  s32 var_r0_3;
-  register WPADCB *temp_r30 asm("r30");
-  s32 var_r0_4;
-  s8 var_r22_2;
-  s8 var_r22_3;
-  s8 var_r29_2;
-  u8 temp_r0;
-  u8 temp_r0_2;
-  u8 temp_r3;
-  u8 temp_r3_2;
-  u8 var_r0_5;
-  u8 var_r3;
-  WPADCB *temp_r29;
-  WPADCB *temp_r29_2;
-  WPADCB *temp_r5_3;
-  if (fn_8006A940() == 3)
-  {
-    var_r26 = 0;
-    var_r28 = _wpdcb;
-    var_r27 = lbl_8055DC00;
-    do
-    {
-      var_r25 = 0;
-      if (((u8) lbl_8055DBFD) == 5)
-      {
-        temp_r30 = *var_r28;
-        if (((*((s32 *) (((u8 *) temp_r30) + 0x818))) != 0) && ((*((s32 *) (((u8 *) temp_r30) + 0x780))) != 0))
-        {
-          temp_r25 = OSDisableInterrupts();
-          temp_state2 = OSDisableInterrupts();
-          var_r29 = (*((u8 *) (((u8 *) temp_r30) + 0x5ED))) - (*((u8 *) (((u8 *) temp_r30) + 0x5EC)));
-          if (var_r29 < 0)
-          {
-            var_r29 += *((s32 *) (((u8 *) temp_r30) + 0x5F4));
-          }
-          OSRestoreInterrupts(temp_state2);
-          if (var_r29 == 0)
-          {
-            OSRestoreInterrupts(temp_r25);
-            var_r0 = 0;
-          }
-          else
-          {
-            memcpy(&frame.ext, (void *) ((*((s32 *) (((u8 *) temp_r30) + 0x5F0))) + (((s8) (*((u8 *) (((u8 *) temp_r30) + 0x5EC)))) * 0x30)), 0x30);
-            OSRestoreInterrupts(temp_r25);
-            var_r0 = 1;
-          }
-          if (var_r0 != 0)
-          {
-            frame.extCopy.d[0] = frame.ext.d[0];
-            frame.extCopy.d[1] = frame.ext.d[1];
-            frame.extCopy.d[2] = frame.ext.d[2];
-            frame.extCopy.d[3] = frame.ext.d[3];
-            frame.extCopy.d[4] = frame.ext.d[4];
-            frame.extCopy.d[5] = frame.ext.d[5];
-            if (fn_8005D234(var_r26, (WPADGameInfo *) (&frame.extCopy)) == 0)
-            {
-              temp_r25_2 = OSDisableInterrupts();
-              temp_state2 = OSDisableInterrupts();
-              var_r29_2 = (*((u8 *) (((u8 *) temp_r30) + 0x5ED))) - (*((u8 *) (((u8 *) temp_r30) + 0x5EC)));
-              if (var_r29_2 < 0)
-              {
-                var_r29_2 += *((s32 *) (((u8 *) temp_r30) + 0x5F4));
-              }
-              OSRestoreInterrupts(temp_state2);
-              if (var_r29_2 == 0)
-              {
-                OSRestoreInterrupts(temp_r25_2);
-              }
-              else
-              {
-                memset((void *) ((*((s32 *) (((u8 *) temp_r30) + 0x5F0))) + (((s8) (*((u8 *) (((u8 *) temp_r30) + 0x5EC)))) * 0x30)), 0, 0x30);
-                temp_r0 = *((u8 *) (((u8 *) temp_r30) + 0x5EC));
-                temp_r4 = (*((s32 *) (((u8 *) temp_r30) + 0x5F4))) - 1;
-                temp_r5 = ((s8) temp_r0) - temp_r4;
-                temp_r4_2 = ((s32) (~(temp_r5 | (temp_r4 - ((s8) temp_r0))))) >> 0x1F;
-                *((u8 *) (((u8 *) temp_r30) + 0x5EC)) = (u8) ((((s8) temp_r0) + 1) & (~temp_r4_2));
-                OSRestoreInterrupts(temp_r25_2);
-              }
-              var_r25 = 1;
-            }
-            else
-            {
-              goto block_18;
-            }
-          }
-          else
-          {
-            goto block_18;
-          }
-        }
-        else
-        {
-          block_18:
-          var_r25 = 0;
+void wpadManageHandler(void) {
+    extern u8 gBtDeviceInfoArray[0x468];
+    struct {
+        union {
+            WPADCommand cmd;
+            Cmd64 raw;
+        } rmb;
+        Cmd64 rmbCopy;
+        Cmd64 std;
+        Cmd64 stdCopy;
+        Cmd64 ext;
+        Cmd64 extCopy;
+    } frame;
+    s32 chan;
+    BOOL success;
 
-        }
-      }
-      temp_r29 = *var_r28;
-      if ((*((s32 *) (((u8 *) temp_r29) + 0x818))) != 0)
-      {
-        temp_r30_2 = OSDisableInterrupts();
-        temp_state2 = OSDisableInterrupts();
-        var_r22 = (*((u8 *) (((u8 *) temp_r29) + 0x161))) - (*((u8 *) (((u8 *) temp_r29) + 0x160)));
-        if (var_r22 < 0)
-        {
-          var_r22 += *((s32 *) (((u8 *) temp_r29) + 0x168));
-        }
-        OSRestoreInterrupts(temp_state2);
-        if (var_r22 == 0)
-        {
-          OSRestoreInterrupts(temp_r30_2);
-          var_r0_2 = 0;
-        }
-        else
-        {
-          memcpy(&frame.std, (void *) ((*((s32 *) (((u8 *) temp_r29) + 0x164))) + (((s8) (*((u8 *) (((u8 *) temp_r29) + 0x160)))) * 0x30)), 0x30);
-          OSRestoreInterrupts(temp_r30_2);
-          var_r0_2 = 1;
-        }
-        if (var_r0_2 != 0)
-        {
-          frame.stdCopy.d[0] = frame.std.d[0];
-          frame.stdCopy.d[1] = frame.std.d[1];
-          frame.stdCopy.d[2] = frame.std.d[2];
-          frame.stdCopy.d[3] = frame.std.d[3];
-          frame.stdCopy.d[4] = frame.std.d[4];
-          frame.stdCopy.d[5] = frame.std.d[5];
-          if (fn_8005D234(var_r26, (WPADGameInfo *) (&frame.stdCopy)) == 0)
-          {
-            temp_r30_3 = OSDisableInterrupts();
-            temp_state2 = OSDisableInterrupts();
-            var_r22_2 = (*((u8 *) (((u8 *) temp_r29) + 0x161))) - (*((u8 *) (((u8 *) temp_r29) + 0x160)));
-            if (var_r22_2 < 0)
-            {
-              var_r22_2 += *((s32 *) (((u8 *) temp_r29) + 0x168));
-            }
-            OSRestoreInterrupts(temp_state2);
-            if (var_r22_2 == 0)
-            {
-              OSRestoreInterrupts(temp_r30_3);
-            }
-            else
-            {
-              memset((void *) ((*((s32 *) (((u8 *) temp_r29) + 0x164))) + (((s8) (*((u8 *) (((u8 *) temp_r29) + 0x160)))) * 0x30)), 0, 0x30);
-              temp_r0_2 = *((u8 *) (((u8 *) temp_r29) + 0x160));
-              temp_r4_3 = (*((s32 *) (((u8 *) temp_r29) + 0x168))) - 1;
-              temp_r5_2 = ((s8) temp_r0_2) - temp_r4_3;
-              temp_r4_4 = ((s32) (~(temp_r5_2 | (temp_r4_3 - ((s8) temp_r0_2))))) >> 0x1F;
-              *((u8 *) (((u8 *) temp_r29) + 0x160)) = (u8) ((((s8) temp_r0_2) + 1) & (~temp_r4_4));
-              OSRestoreInterrupts(temp_r30_3);
-            }
-            var_r0_3 = 1;
-          }
-          else
-          {
-            goto block_33;
-          }
-        }
-        else
-        {
-          goto block_33;
-        }
-      }
-      else
-      {
-        block_33:
-        var_r0_3 = 0;
-
-      }
-      var_r25 |= var_r0_3;
-      temp_r29_2 = *var_r28;
-      if ((*((s32 *) (((u8 *) temp_r29_2) + 0x7FC))) != (-1))
-      {
-        if (var_r25 != 1)
-        {
-          temp_state2 = OSDisableInterrupts();
-          var_r22_3 = (*((u8 *) (((u8 *) temp_r29_2) + 0x161))) - (*((u8 *) (((u8 *) temp_r29_2) + 0x160)));
-          if (var_r22_3 < 0)
-          {
-            var_r22_3 += *((s32 *) (((u8 *) temp_r29_2) + 0x168));
-          }
-          OSRestoreInterrupts(temp_state2);
-          if (var_r22_3 > 0)
-          {
-            *((s32 *) (((u8 *) (*var_r28)) + 0x810)) = zero;
-            goto block_done;
-          }
-        }
-        if ((*var_r27) == 5)
-        {
-          *((u16 *) (((u8 *) (&frame.rmb)) + 0x1A)) = one;
-          temp_r5_3 = *var_r28;
-          *((void **) (((u8 *) (&frame.rmb)) + 0x2C)) = (void *) zero;
-          *((s32 *) (((u8 *) temp_r5_3) + 0x810)) = zero;
-          *((u32 *) (&frame.rmb)) = sixteen;
-          *((u8 *) (((u8 *) (&frame.rmb)) + 4)) = zero;
-          frame.rmbCopy.d[0] = frame.rmb.d[0];
-          frame.rmbCopy.d[1] = frame.rmb.d[1];
-          frame.rmbCopy.d[2] = frame.rmb.d[2];
-          frame.rmbCopy.d[3] = frame.rmb.d[3];
-          frame.rmbCopy.d[4] = frame.rmb.d[4];
-          frame.rmbCopy.d[5] = frame.rmb.d[5];
-          fn_80063324(var_r26, (WPADGameInfo *) (&frame.rmbCopy));
-        }
-        block_done:
-        if ((*((s32 *) (((u8 *) (*var_r28)) + 0x810))) != 0)
-        {
-          var_r0_4 = (*var_r27) + 1;
-        }
-        else
-        {
-          var_r0_4 = 0;
-        }
-
-        *var_r27 = var_r0_4;
-      }
-      if (((u8) lbl_8055DBFC) == 5)
-      {
-        fn_8005E09C(var_r26);
-      }
-      if (((u16) lbl_8055DBFA) == 0xA)
-      {
-        WPADiRadioSensitivity(var_r26);
-      }
-      var_r26 += 1;
-      var_r28 += 1;
-      var_r27 += 1;
+    if (wudGetStatus() != 3) {
+        return;
     }
-    while (var_r26 < 4);
-    if (lbl_8055DBFE == 60000)
-    {
-      DCInvalidateRange((void *) 0x800031A2, 1);
-      WPADDbgPrint(lbl_80312140, *((u8 *) 0x800031A2));
-      if (((s8) lbl_8055DC04) != ((s32) (*((u8 *) 0x800031A2))))
-      {
-        temp_state2 = OSDisableInterrupts();
-        lbl_8055DC04 = *((u8 *) 0x800031A2);
-        OSRestoreInterrupts(temp_state2);
-        WUDSetDisableChannel((s8) lbl_8055DC04);
-      }
+
+    for (chan = 0; chan < WPAD_MAX_CONTROLLERS; chan++) {
+        success = FALSE;
+
+        if (lbl_8055DBFD == 5) {
+            WPADCB* p = gWPADCBs[chan];
+            if (p->connected && p->info.attach) {
+                BOOL got;
+                BOOL enabled = OSDisableInterrupts();
+                BOOL enabled2 = OSDisableInterrupts();
+                s8 remain = p->extCmdQueue.back - p->extCmdQueue.front;
+                if (remain < 0) {
+                    remain += p->extCmdQueue.capacity;
+                }
+                OSRestoreInterrupts(enabled2);
+                if (remain == 0) {
+                    OSRestoreInterrupts(enabled);
+                    got = FALSE;
+                } else {
+                    memcpy(&frame.ext, &p->extCmdQueue.buffer[p->extCmdQueue.front], sizeof(WPADCommand));
+                    OSRestoreInterrupts(enabled);
+                    got = TRUE;
+                }
+                if (got) {
+                    frame.extCopy.d[0] = frame.ext.d[0];
+                    frame.extCopy.d[1] = frame.ext.d[1];
+                    frame.extCopy.d[2] = frame.ext.d[2];
+                    frame.extCopy.d[3] = frame.ext.d[3];
+                    frame.extCopy.d[4] = frame.ext.d[4];
+                    frame.extCopy.d[5] = frame.ext.d[5];
+                    if (WPADiSendGameInfoReport(chan, (WPADGameInfo*)&frame.extCopy) == 0) {
+                        BOOL en3 = OSDisableInterrupts();
+                        BOOL en4 = OSDisableInterrupts();
+                        s8 rem2 = p->extCmdQueue.back - p->extCmdQueue.front;
+                        if (rem2 < 0) {
+                            rem2 += p->extCmdQueue.capacity;
+                        }
+                        OSRestoreInterrupts(en4);
+                        if (rem2 == 0) {
+                            OSRestoreInterrupts(en3);
+                        } else {
+                            memset(&p->extCmdQueue.buffer[p->extCmdQueue.front], 0, sizeof(WPADCommand));
+                            p->extCmdQueue.front =
+                                p->extCmdQueue.front == p->extCmdQueue.capacity - 1 ? 0 : p->extCmdQueue.front + 1;
+                            OSRestoreInterrupts(en3);
+                        }
+                        success = TRUE;
+                        goto ext_done;
+                    }
+                }
+            }
+            success = FALSE;
+        ext_done:;
+        }
+
+        {
+            WPADCB* p = gWPADCBs[chan];
+            BOOL stdSuccess;
+            if (p->connected) {
+                BOOL got;
+                BOOL enabled = OSDisableInterrupts();
+                BOOL enabled2 = OSDisableInterrupts();
+                s8 remain = p->stdCmdQueue.back - p->stdCmdQueue.front;
+                if (remain < 0) {
+                    remain += p->stdCmdQueue.capacity;
+                }
+                OSRestoreInterrupts(enabled2);
+                if (remain == 0) {
+                    OSRestoreInterrupts(enabled);
+                    got = FALSE;
+                } else {
+                    memcpy(&frame.std, &p->stdCmdQueue.buffer[p->stdCmdQueue.front], sizeof(WPADCommand));
+                    OSRestoreInterrupts(enabled);
+                    got = TRUE;
+                }
+                if (got) {
+                    frame.stdCopy.d[0] = frame.std.d[0];
+                    frame.stdCopy.d[1] = frame.std.d[1];
+                    frame.stdCopy.d[2] = frame.std.d[2];
+                    frame.stdCopy.d[3] = frame.std.d[3];
+                    frame.stdCopy.d[4] = frame.std.d[4];
+                    frame.stdCopy.d[5] = frame.std.d[5];
+                    if (WPADiSendGameInfoReport(chan, (WPADGameInfo*)&frame.stdCopy) == 0) {
+                        BOOL en3 = OSDisableInterrupts();
+                        BOOL en4 = OSDisableInterrupts();
+                        s8 rem2 = p->stdCmdQueue.back - p->stdCmdQueue.front;
+                        if (rem2 < 0) {
+                            rem2 += p->stdCmdQueue.capacity;
+                        }
+                        OSRestoreInterrupts(en4);
+                        if (rem2 == 0) {
+                            OSRestoreInterrupts(en3);
+                        } else {
+                            memset(&p->stdCmdQueue.buffer[p->stdCmdQueue.front], 0, sizeof(WPADCommand));
+                            p->stdCmdQueue.front =
+                                p->stdCmdQueue.front == p->stdCmdQueue.capacity - 1 ? 0 : p->stdCmdQueue.front + 1;
+                            OSRestoreInterrupts(en3);
+                        }
+                        stdSuccess = TRUE;
+                        goto std_done;
+                    }
+                }
+            }
+            stdSuccess = FALSE;
+        std_done:
+            success |= stdSuccess;
+        }
+
+        {
+            WPADCB* p = gWPADCBs[chan];
+            if (p->readStatus != -1) {
+                if (success == TRUE) {
+                    goto clear_motor;
+                } else {
+                    BOOL en = OSDisableInterrupts();
+                    s8 rem = p->stdCmdQueue.back - p->stdCmdQueue.front;
+                    if (rem < 0) {
+                        rem += p->stdCmdQueue.capacity;
+                    }
+                    OSRestoreInterrupts(en);
+                    if (rem > 0) {
+                    clear_motor:
+                        *(s32*)((u8*)gWPADCBs[chan] + 0x810) = 0;
+                    } else if (lbl_8055DC00[chan] == 5) {
+                        frame.rmb.cmd.dataLength = RPT10_SIZE;
+                        frame.rmb.cmd.cmdCB = NULL;
+                        *(s32*)((u8*)gWPADCBs[chan] + 0x810) = 0;
+                        frame.rmb.cmd.reportID = RPTID_SET_RUMBLE;
+                        frame.rmb.cmd.dataBuf[RPT10_RUMBLE] = FALSE;
+                        frame.rmbCopy.d[0] = frame.rmb.raw.d[0];
+                        frame.rmbCopy.d[1] = frame.rmb.raw.d[1];
+                        frame.rmbCopy.d[2] = frame.rmb.raw.d[2];
+                        frame.rmbCopy.d[3] = frame.rmb.raw.d[3];
+                        frame.rmbCopy.d[4] = frame.rmb.raw.d[4];
+                        frame.rmbCopy.d[5] = frame.rmb.raw.d[5];
+                        WPADiSendOutputReport(chan, (WPADGameInfo*)&frame.rmbCopy);
+                    }
+                }
+                lbl_8055DC00[chan] = *(s32*)((u8*)gWPADCBs[chan] + 0x810) ? lbl_8055DC00[chan] + 1 : 0;
+            }
+        }
+
+        if (lbl_8055DBFC == 5) {
+            fn_8005E09C(chan);
+        }
+
+        if (lbl_8055DBFA == 10) {
+            WPADiRadioSensitivity(chan);
+        }
     }
-    lbl_8055DBFA = (lbl_8055DBFA == 0xA) ? 0 : (lbl_8055DBFA + 1);
+
+    if (lbl_8055DBFE == 60000) {
+        u8* pWifiChannel = (u8*)0x800031A2;
+        DCInvalidateRange(pWifiChannel, sizeof(*pWifiChannel));
+        WPADDbgPrint(lbl_80312140, *pWifiChannel);
+        if (lbl_8055DC04 != *pWifiChannel) {
+            BOOL enabled = OSDisableInterrupts();
+            lbl_8055DC04 = *pWifiChannel;
+            OSRestoreInterrupts(enabled);
+            WUDSetDisableChannel(lbl_8055DC04);
+        }
+    }
+
+    lbl_8055DBFA = (lbl_8055DBFA == 10) ? 0 : (lbl_8055DBFA + 1);
     lbl_8055DBFC = (lbl_8055DBFC == 5) ? 0 : (lbl_8055DBFC + 1);
     lbl_8055DBFD = (lbl_8055DBFD == 5) ? 0 : (lbl_8055DBFD + 1);
-    lbl_8055DBFE = (lbl_8055DBFE == (u16)0xEA60) ? 0 : (lbl_8055DBFE + 1);
-    if (((((s32) gBtDeviceInfoDirty) != 0) && (SCCheckStatus() == 0)) && (SCSetBtDeviceInfoArray(&_scArray) == 1))
-    {
-      SCFlushAsync(0);
-      gBtDeviceInfoDirty = 0;
+    lbl_8055DBFE = (lbl_8055DBFE == 60000) ? 0 : (lbl_8055DBFE + 1);
+
+    if (gBtDeviceInfoDirty && SCCheckStatus() == SC_STATUS_OK &&
+        SCSetBtDeviceInfoArray((SCBtDeviceInfoArray*)gBtDeviceInfoArray) == TRUE) {
+        SCFlushAsync(NULL);
+        gBtDeviceInfoDirty = FALSE;
     }
-    if ((((s32) lbl_8055DC06) != 0) && (SCCheckStatus() == 0))
-    {
-      var_r0_5 = SCGetBtDpdSensibility();
-      if (var_r0_5 < 1U)
-      {
-        var_r0_5 = 1;
-      }
-      if (var_r0_5 > 5U)
-      {
-        var_r0_5 = 5;
-      }
-      lbl_8055DC19 = var_r0_5;
-      temp_r3 = SCGetWpadSensorBarPosition();
-      lbl_8055DC18 = (temp_r3 - 1) == 0;
-      temp_r3_2 = SCGetWpadMotorMode();
-      gWpadMotorEnabled = (void *) ((temp_r3_2 - 1) == 0);
-      var_r3 = SCGetWpadSpeakerVolume();
-      if (var_r3 > 0x7FU)
-      {
-        var_r3 = 0x7F;
-      }
-      gWpadSpeakerVolume = var_r3;
-      lbl_8055DC06 = 0;
+
+    if (lbl_8055DC06 && SCCheckStatus() == SC_STATUS_OK) {
+        u8 sens = SCGetBtDpdSensibility();
+        if (sens < 1) {
+            sens = 1;
+        }
+        if (sens > 5) {
+            sens = 5;
+        }
+        lbl_8055DC19 = sens;
+        lbl_8055DC18 = !!(SCGetWpadSensorBarPosition() == 1);
+        gWpadMotorEnabled = (void*)!!(SCGetWpadMotorMode() == 1);
+        {
+            u8 vol = SCGetWpadSpeakerVolume();
+            if (vol > 0x7F) {
+                vol = 0x7F;
+            }
+            gWpadSpeakerVolume = vol;
+        }
+        lbl_8055DC06 = FALSE;
     }
+
     BTA_HhGetAclQueueInfo();
-  }
 }
 
 static void CheckButtonCombination(s32 chan) {
@@ -6224,8 +6137,8 @@ void fn_80064B1C(s32 chan, void* data) {
     OSRestoreInterrupts(enabled);
 }
 
-// fn_80064F64: WPAD data processing
-void fn_80064F64(s32 chan, void *data)
+// wpadProcessDataReport: WPAD data processing
+void wpadProcessDataReport(s32 chan, void *data)
 {
   const char *strBase = (const char *) sWPADReportHandlers;
   register WPADCB *pCB asm("r29");

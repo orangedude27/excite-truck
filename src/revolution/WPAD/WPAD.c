@@ -6211,8 +6211,8 @@ void fn_80064B1C(s32 chan, void* data) {
     OSRestoreInterrupts(enabled);
 }
 
-// fn_80064F64: WPAD data processing
-void fn_80064F64(s32 chan, void *data)
+// wpadProcessDataReport: WPAD data processing
+void wpadProcessDataReport(s32 chan, void *data)
 {
   const char *strBase = (const char *) sWPADReportHandlers;
   register WPADCB *pCB asm("r29");

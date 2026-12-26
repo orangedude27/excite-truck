@@ -1,5 +1,5 @@
 /* Excite Truck symbol-name alias */
-#define __a1_21_user_data fn_80064F64
+#define __a1_21_user_data wpadProcessDataReport
 
 #include <revolution/wpad.h>
 #include <string.h>

@@ -6211,8 +6211,8 @@ void fn_80064B1C(s32 chan, void* data) {
     OSRestoreInterrupts(enabled);
 }
 
-// fn_80064F64: WPAD data processing
-void fn_80064F64(s32 chan, void *data)
+// wpadProcessDataReport: WPAD data processing
+void wpadProcessDataReport(s32 chan, void *data)
 {
   const char *strBase = (const char *) sWPADReportHandlers;
   register WPADCB *pCB asm("r29");
@@ -7228,7 +7228,7 @@ void fn_800678DC(s32 chan, u8 *data)
         u8 _head[0xA0];
         u8 rxBufs[2][RX_BUFFER_SIZE];
         u8 _gap160[0x788 - 0x160];
-        u32 extDisconnected;
+        s32 extDisconnected;
         u8 _gap78C[0x7B4 - 0x78C];
         s16 accX0g;
         s16 accY0g;
@@ -7248,7 +7248,6 @@ void fn_800678DC(s32 chan, u8 *data)
     WPADStatusEx *pStatus;
     u32 i;
     BOOL irqState;
-    s16 x2;
     u8 *report = data;
 
     pCB = gWPADCBs[(u8)chan];
@@ -7276,6 +7275,7 @@ void fn_800678DC(s32 chan, u8 *data)
     pStatus->exp[0].pixel = (u16)((((s16)((report[11] << 8) & 0xFF00)) | report[12]) << 6) & 0xFFC0;
     pStatus->exp[0].radius = report[6] & 0xF;
     {
+        s16 x2;
         pStatus->exp[0].range_x1 = ((s8)report[7] == -1) ? 0 : report[7];
         pStatus->exp[0].range_y1 = ((s8)report[8] == -1) ? 0 : report[8];
         x2 = ((s8)report[9] == -1) ? 0 : report[9];
