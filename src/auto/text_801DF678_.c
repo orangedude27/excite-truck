@@ -180,7 +180,7 @@ extern "C" float clampFloat(float, float, float);
 extern "C" float getGlobalTimeScale(void);
 extern "C" float getGameTimeSeconds(void);
 extern "C" float floatMax(float, float);
-extern "C" int packRGBAColor(unsigned int, unsigned int, unsigned int, unsigned int);
+extern "C" int packRGBAColor(unsigned char, unsigned char, unsigned char, unsigned char);
 extern "C" void lerpPackedColor(int, int, float);
 extern "C" void drawArtPanelThroughObject(void *, int, int, int);
 extern "C" void drawArtPanelDefaultColor(void *, int, int);
@@ -198,6 +198,8 @@ extern "C" void *getLocalizedText(void *);
 extern "C" void *getRaceStateBlock(void);
 extern "C" int fn_801DF93C(int arg0)
 {
+int __repair_literal;
+
   struct Pane
   {
     virtual void v0();
@@ -218,10 +220,10 @@ extern "C" int fn_801DF93C(int arg0)
   long long pair;
   struct DrawMat m2;
   struct DrawMat m;
-  int subject;
-  char *entry;
-  char *base;
-  char *mgr;
+  register char *entry;
+  register int subject;
+  register char *base;
+  register char *mgr;
   float f31;
   float f27;
   float f30;
@@ -237,12 +239,12 @@ extern "C" int fn_801DF93C(int arg0)
   void *obj5;
   void *obj6;
   float w;
-  float rem;
+  float v;
   float ratio;
   float r1;
   float r2;
   float ease;
-  float v;
+  float rem;
   float t;
   float interp;
   mgr = (char *) gEffectManager;
@@ -252,7 +254,9 @@ extern "C" int fn_801DF93C(int arg0)
   {
     return 0;
   }
-  if (((int) GetRacerCount()) > 1)
+__repair_literal = 1;
+
+  if (((int) GetRacerCount()) > __repair_literal)
   {
     showPaneText(*((void **) (mgr + 0xE4)), lbl_8055AE58);
     return 1;
