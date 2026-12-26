@@ -2780,7 +2780,7 @@ typedef struct {
 
 extern u8 btm_sec_execute_procedure(void *);
 extern u8 secMgrAuthUnauthStr[];
-extern u8 lbl_80316A70[];
+extern u8 secMgrAuthStatusStr[];
 
  extern u8 lbl_80316DC8[];
 
