@@ -331,9 +331,9 @@ extern "C" void fn_801FCB40(void *arg0, float farg0)
     item = base + (count << 5);
     q0 = q1;
     q1 = (float *) (item + 0x30);
-    dir.z = q1[2] - q0[2];
+    dir.x = q1[0] - q0[0];
     dir.y = ((float *) ((base + (count << 5)) + 0x30))[1] - q0[1];
-    dir.x = ((float *) ((base + (count << 5)) + 0x30))[0] - q0[0];
+    dir.z = ((float *) ((base + (count << 5)) + 0x30))[2] - q0[2];
     mag = PSVECMag(&dir);
     inv = lbl_80563030 / mag;
     float k = inv * PSVECMag(&d);
@@ -456,56 +456,59 @@ extern "C" void fn_801FCB40(void *arg0, float farg0)
     }
 }
 extern float lbl_80563030;
-extern "C" void initPathProp(void* arg0, void* arg1) {
-    char* dst = (char*)arg0;
-    float initial = lbl_80563034;
-    *(void**)(dst + 4) = arg1;
-    char* src = *(char**)arg1;
-    *(int*)(dst + 0x3C) = 0;
-    float one = lbl_80563030;
-    *(float*)(dst + 0x40) = initial;
-    *(float*)(dst + 0x44) = *(float*)(src + 0x1C);
-    *(float*)(dst + 0x48) = *(float*)(src + 0x20);
-    *(float*)(dst + 0x4C) = *(float*)(src + 0x24);
-    *(float*)(dst + 0x50) = *(float*)(src + 0x28);
-    *(float*)(dst + 0x54) = *(float*)(src + 0x40);
-    *(float*)(dst + 0x58) = *(float*)(src + 0x44);
-    *(float*)(dst + 0x5C) = *(float*)(src + 0x48);
-    *(float*)(dst + 0x60) = *(float*)(src + 0x4C);
-    float w0 = *(float*)(src + 0x2C);
-    *(float*)(dst + 0x64) = w0;
-    *(float*)(dst + 0x68) = *(float*)(src + 0x50);
-    *(float*)(dst + 0x6C) = w0;
-    *(float*)(dst + 0x30) = *(float*)(src + 0x10);
-    *(float*)(dst + 0x34) = *(float*)(src + 0x14);
-    *(float*)(dst + 0x38) = *(float*)(src + 0x18);
-    volatile float* q = (volatile float*)(src + 0x1C);
-    float x = q[0];
-    float y = q[1];
-    float z = q[2];
-    float xs = x + x;
-    float ys = y + y;
-    float w = q[3];
-    float zs = z + z;
-    float xx = x * xs;
-    float yy = y * ys;
-    float zz = z * zs;
-    float wx = w * xs;
-    float yz = y * zs;
-    float* m = (float*)(dst + 0xC);
-    m[0] = one - (yy + zz);
-    m[4] = one - (xx + zz);
-    m[8] = one - (xx + yy);
-    m[7] = yz - wx;
-    m[5] = yz + wx;
-    float wy = w * ys;
-    float xz = x * zs;
-    float wz = w * zs;
-    float xy = x * ys;
-    m[6] = xz + wy;
-    m[2] = xz - wy;
-    m[3] = xy - wz;
-    m[1] = xy + wz;
+extern "C" void initPathProp(void *arg0, void *arg1)
+{
+  float new_var;
+  char *dst = (char *) arg0;
+  float initial = lbl_80563034;
+  *((void **) (dst + 4)) = arg1;
+  char *src = *((char **) arg1);
+  *((int *) (dst + 0x3C)) = 0;
+  float one = lbl_80563030;
+  *((float *) (dst + 0x40)) = initial;
+  *((float *) (dst + 0x44)) = *((float *) (src + 0x1C));
+  *((float *) (dst + 0x48)) = *((0, (float *) (src + 0x20)));
+  *((float *) (dst + 0x4C)) = *((float *) (src + 0x24));
+  *((float *) (dst + 0x50)) = *((float *) (src + 0x28));
+  *((float *) (dst + 0x54)) = *((float *) (src + 0x40));
+  *((float *) (dst + 0x58)) = *((float *) (src + 0x44));
+  *((float *) (dst + 0x5C)) = *((float *) (src + 0x48));
+  *((float *) (dst + 0x60)) = *((float *) (src + 0x4C));
+  float w0 = *((float *) (src + 0x2C));
+  *((float *) (dst + 0x64)) = w0;
+  *((float *) (dst + 0x68)) = *((float *) (src + 0x50));
+  *((float *) (dst + 0x6C)) = w0;
+  *((float *) (dst + 0x30)) = *((float *) (src + 0x10));
+  *((float *) (dst + 0x34)) = *((float *) (src + 0x14));
+  *((float *) (dst + 0x38)) = *((float *) (src + 0x18));
+  volatile float *q = (volatile float *) (src + 0x1C);
+  float x = q[0];
+  float y = q[1];
+  float z = q[2];
+  float xs = x + x;
+  float ys = y + y;
+  float zs = z + z;
+  new_var = z * zs;
+  float xx = x * xs;
+  float w = q[3];
+  float yy = y * ys;
+  float zz = new_var;
+  float wx = w * xs;
+  float yz = y * zs;
+  float wy = ys * w;
+  float xz = x * zs;
+  float wz = w * zs;
+  float xy = ys * x;
+  float *m = (float *) (dst + 0xC);
+  m[0] = one - (yy + zz);
+  m[4] = one - (xx + zz);
+  m[8] = one - (xx + yy);
+  m[7] = yz - wx;
+  m[5] = (0, yz + wx);
+  m[6] = xz + wy;
+  m[2] = xz - wy;
+  m[3] = xy - wz;
+  m[1] = xy + wz;
 }
 
 #pragma scheduling invalid_target
@@ -631,7 +634,8 @@ static inline void MatrixMul801FD5E8(float* dst, const float* left, const float*
 
 extern "C" void fn_8012F57C(float*, void*, void*, float);
 extern "C" float lbl_80563030;
-#pragma scheduling invalid_target
+#pragma push
+#pragma scheduling on
 extern "C" void fn_801FD320(void *arg0, float t)
 {
   float q[4];
@@ -655,9 +659,9 @@ extern "C" void fn_801FD320(void *arg0, float t)
   z = pq[2];
   x2 = x + x;
   y2 = y + y;
-  w = pq[3];
   z2 = z + z;
   xx = x * x2;
+  w = pq[3];
   yy = y * y2;
   float zz = z * z2;
   xw = w * x2;
