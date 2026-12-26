@@ -851,6 +851,10 @@ static void BssOrder_802CF850(void) {
     sBssGap_4124_802CF850[0] = 0;
 }
 
+/* Reset all GX render state to defaults: viewport/scissor from the current render mode, copy
+   clear and pixel format, dither, TEV stages and blend mode, identity view and transform
+   matrices, lighting direction and projection parameters, then re-apply the env/lightmap
+   texture records and mark all state dirty. */
 void gxInitDefaultRenderState(void) {
     extern void gxSetPendingTevColor0(unsigned char, unsigned char, unsigned char);
     extern void gxSetPendingTevColor1(unsigned char, unsigned char, unsigned char);
@@ -864,8 +868,8 @@ void gxInitDefaultRenderState(void) {
     extern int VIFlush(void);
     extern int VIWaitForRetrace(void);
     extern unsigned char lbl_8055FD84;
-    float spC[3];
-    float sp18[12];
+    float lightDir[3];
+    float xformRecord[12];
     unsigned char clear[4];
     unsigned int clearWord;
     unsigned short width, height;
@@ -901,14 +905,14 @@ void gxInitDefaultRenderState(void) {
     GXSetZCompLoc(0);
 
     {
-        float *p0 = sViewTo_802D18E8;
-        float *p1 = sViewFrom_802D18E8;
-        *p0++ = lbl_80564F8C; *p0++ = lbl_80564F88; *p0++ = lbl_80564F88; *p0++ = lbl_80564F88;
-        *p0++ = lbl_80564F8C; *p0++ = lbl_80564F88; *p0++ = lbl_80564F88; *p0++ = lbl_80564F88;
-        *p0++ = lbl_80564F8C; *p0++ = lbl_80564F88; *p0++ = lbl_80564F88; *p0++ = lbl_80564F88;
-        *p1++ = lbl_80564F8C; *p1++ = lbl_80564F88; *p1++ = lbl_80564F88; *p1++ = lbl_80564F88;
-        *p1++ = lbl_80564F8C; *p1++ = lbl_80564F88; *p1++ = lbl_80564F88; *p1++ = lbl_80564F88;
-        *p1++ = lbl_80564F8C; *p1++ = lbl_80564F88; *p1++ = lbl_80564F88; *p1++ = lbl_80564F88;
+        float *viewTo = sViewTo_802D18E8;
+        float *viewFrom = sViewFrom_802D18E8;
+        *viewTo++ = lbl_80564F8C; *viewTo++ = lbl_80564F88; *viewTo++ = lbl_80564F88; *viewTo++ = lbl_80564F88;
+        *viewTo++ = lbl_80564F8C; *viewTo++ = lbl_80564F88; *viewTo++ = lbl_80564F88; *viewTo++ = lbl_80564F88;
+        *viewTo++ = lbl_80564F8C; *viewTo++ = lbl_80564F88; *viewTo++ = lbl_80564F88; *viewTo++ = lbl_80564F88;
+        *viewFrom++ = lbl_80564F8C; *viewFrom++ = lbl_80564F88; *viewFrom++ = lbl_80564F88; *viewFrom++ = lbl_80564F88;
+        *viewFrom++ = lbl_80564F8C; *viewFrom++ = lbl_80564F88; *viewFrom++ = lbl_80564F88; *viewFrom++ = lbl_80564F88;
+        *viewFrom++ = lbl_80564F8C; *viewFrom++ = lbl_80564F88; *viewFrom++ = lbl_80564F88; *viewFrom++ = lbl_80564F88;
     }
     sBssA0_802CF850[0] = lbl_80564F8C; sBssA0_802CF850[1] = lbl_80564F88; sBssA0_802CF850[2] = lbl_80564F88;
     gXformDirty = 1;
@@ -918,17 +922,17 @@ void gxInitDefaultRenderState(void) {
 
     gxSetPendingTevColor1(0x20, 0x20, 0x20);
     gxSetGlobalAlpha(lbl_80564F8C);
-    spC[0] = lbl_80564F88;
-    spC[1] = lbl_80564F90;
-    spC[2] = lbl_80564F88;
-    gxSetDefaultLightDirection(spC, lbl_80564F8C);
+    lightDir[0] = lbl_80564F88;
+    lightDir[1] = lbl_80564F90;
+    lightDir[2] = lbl_80564F88;
+    gxSetDefaultLightDirection(lightDir, lbl_80564F8C);
     gxSetViewportRect(0, 0, sScreenWidth, sScreenHeight);
     gxSetProjectionParams(lbl_80564F94, lbl_80564F98, lbl_80564F9C, lbl_80564F8C);
 
-    sp18[0] = lbl_80564F8C; sp18[1] = lbl_80564F88; sp18[2] = lbl_80564F88; sp18[3] = lbl_80564F88;
-    sp18[4] = lbl_80564F8C; sp18[5] = lbl_80564F88; sp18[6] = lbl_80564F88; sp18[7] = lbl_80564F88;
-    sp18[8] = lbl_80564F8C; sp18[9] = lbl_80564F88; sp18[10] = lbl_80564F88; sp18[11] = lbl_80564F88;
-    fn_802D03F4(sp18, lbl_80564F8C);
+    xformRecord[0] = lbl_80564F8C; xformRecord[1] = lbl_80564F88; xformRecord[2] = lbl_80564F88; xformRecord[3] = lbl_80564F88;
+    xformRecord[4] = lbl_80564F8C; xformRecord[5] = lbl_80564F88; xformRecord[6] = lbl_80564F88; xformRecord[7] = lbl_80564F88;
+    xformRecord[8] = lbl_80564F8C; xformRecord[9] = lbl_80564F88; xformRecord[10] = lbl_80564F88; xformRecord[11] = lbl_80564F88;
+    fn_802D03F4(xformRecord, lbl_80564F8C);
     gxApplyTransformRecord(0);
     lbl_8055FD85 = 1;
     gLightingEnabled = 0;
