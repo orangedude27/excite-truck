@@ -2771,37 +2771,42 @@ typedef struct DvdStream {
 
 #pragma push
 #pragma opt_dead_code off
-u32 dvdStreamReadAt(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
+/* Read `count` bytes of the stream into `dst` starting at file offset `offset`
+   (plus the stream's file base), repositioning the stream first when a new
+   offset is given.  A short read flags the stream's error and cancels it, then
+   the read/consumer offsets and the bytes available to a reader are updated and
+   the freshly read data is byte-swapped in place.  Returns the bytes read. */
+u32 dvdStreamReadAt(void *stream, s32 offset, s32 dst, u32 count) {
     extern u32 dvdReadSync(void *, u32, s32, u32);
     extern void dvdStreamCancel(void *);
-    volatile u32 *offset = (volatile u32 *)((u8 *)arg0 + 0x90);
-    volatile u32 *base = (volatile u32 *)((u8 *)arg0 + 0xB4);
-    volatile u32 *capacityPtr = (volatile u32 *)((u8 *)arg0 + 0x40);
-    u32 result;
-    u32 current;
-    u32 end;
-    u32 newPosition;
-    u32 remaining;
-    if (arg1 != -1 && *offset != (u32)arg1) {
-        *offset = (u32)arg1;
+    volatile u32 *readOffset = (volatile u32 *)((u8 *)stream + 0x90);
+    volatile u32 *fileBase = (volatile u32 *)((u8 *)stream + 0xB4);
+    volatile u32 *capacity = (volatile u32 *)((u8 *)stream + 0x40);
+    u32 bytesRead;
+    u32 position;
+    u32 streamEnd;
+    u32 nextPosition;
+    u32 available;
+    if (offset != -1 && *readOffset != (u32)offset) {
+        *readOffset = (u32)offset;
     }
-    current = *offset;
-    result = dvdReadSync((u8 *)arg0 + 0x54, current + *base, arg2, arg3);
-    if (result != arg3) {
-        *(s32 *)((u8 *)arg0 + 0x20) = 1;
-        dvdStreamCancel(arg0);
+    position = *readOffset;
+    bytesRead = dvdReadSync((u8 *)stream + 0x54, position + *fileBase, dst, count);
+    if (bytesRead != count) {
+        *(s32 *)((u8 *)stream + 0x20) = 1;
+        dvdStreamCancel(stream);
     }
-    current = *offset;
-    newPosition = current + result;
-    *offset = newPosition;
-    end = *(u32 *)((u8 *)arg0 + 0xB8);
-    current = *offset;
-    remaining = end - current;
-    *(u32 *)((u8 *)arg0 + 0x98) = current;
-    remaining = remaining < *capacityPtr ? remaining : *capacityPtr;
-    *(u32 *)((u8 *)arg0 + 0x48) = remaining;
-    byteSwapWords((u32 *)arg2, result);
-    return result;
+    position = *readOffset;
+    nextPosition = position + bytesRead;
+    *readOffset = nextPosition;
+    streamEnd = *(u32 *)((u8 *)stream + 0xB8);
+    position = *readOffset;
+    available = streamEnd - position;
+    *(u32 *)((u8 *)stream + 0x98) = position;
+    available = available < *capacity ? available : *capacity;
+    *(u32 *)((u8 *)stream + 0x48) = available;
+    byteSwapWords((u32 *)dst, bytesRead);
+    return bytesRead;
 }
 /* Paces a stream read: converts byteCount at the stream's rate into milliseconds, adds the debt left over since startTick, then busy-waits until that pacing debt is slept off. */ void dvdStreamPaceRead(void *stream, s32 byteCount, s32 startTick) {
     /* Accumulate pacing debt from the requested work and sleep until the elapsed time catches up. */
