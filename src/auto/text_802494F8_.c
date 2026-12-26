@@ -660,16 +660,23 @@ static inline s32 find_table_index(void *table, void *record) {
     s32 i;
     s32 count = *(s32 *)((char *)table + 4);
     for (i = 0; i < count; i++) {
-        if (*(s32 *)(*(char **)table + i * 0x18) == *(s32 *)record)
+        if (*(s32 *)record == *(s32 *)(*(char **)table + i * 0x18))
             return i;
     }
     return -1;
 }
+#pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
-    extern unsigned char gControllersReadyCheck;
-    extern const char *getEventEnvironName(s32);
+#pragma cplusplus on
+extern "C" void fn_8024A304(void *arg0, void **arg1, int arg2, int arg3) {
+    class EventObj {
+    public:
+        virtual void v0();
+        virtual void v1();
+        virtual void v2();
+        virtual void v3();
+        virtual int v4(char *, int);
+    };
     int zero = 0;
     register void *object;
     register int index;
@@ -701,7 +708,7 @@ outer_body:
                 char *item = (char *)object + itemCount * 0xC;
                 *(int *)(item + 0x20) = *(int *)((char *)record + 4);
             }
-            archiveCount = *(int *)((char *)getEveRecord(
+            archiveCount = *(int *)((char *)((int (*)(int))getEveRecord)(
                              *(int *)((char *)record + 4)) + 0x70);
             archiveIndex = find_archive_index(record, archiveCount);
             *(int *)((char *)object +
@@ -715,12 +722,11 @@ outer_body:
                              *(int *)((char *)object + 0x14) * (unsigned short)0xC + 0x28) =
                         *(int *)(*(char **)table + tableIndex * 0x18 + 4);
                 } else {
-                    register int key = getCurrentEventName(*(int *)record);
+                    int key = getCurrentEventName(*(int *)record);
                     *(int *)((char *)object +
                              *(int *)((char *)object + 0x14) * 0xC + 0x28) =
-                        ((int (*)(void *, char *, int))
-                         (*(void ***)(*(void **)((char *)record + 0x20)))[6])(
-                            *(void **)((char *)record + 0x20), lbl_80343E7C, key);
+                        ((EventObj *)(*(void **)((char *)record + 0x20)))->v4(
+                            lbl_80343E7C, key);
                 }
             }
             *(int *)((char *)object + 0x14) =
@@ -733,8 +739,7 @@ outer_check:
             goto outer_body;
     }
 }
-#pragma scheduling reset
-#pragma use_lmw_stmw on
+#pragma pop
 int stricmp(const char*, const char*);
 // qsort comparison callback: case-insensitively compare the strings held in the two elements.
 /* Case-insensitive comparator for qsort over 8-byte entries holding char* pointers. */ void compareElementStringsIgnoreCase(const char** lhs, const char** rhs) {
