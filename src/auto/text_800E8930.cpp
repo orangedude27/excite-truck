@@ -2505,11 +2505,11 @@ extern "C" void setVoiceSurroundPan(void *voice, float value) {
     }
 }
 
-/* Clamps the input to [0.0, 2.0] and stores it at voice+0x134, setting dirty flag 0x20 at +0x123 if changed. */
-extern "C" void setVoiceSurroundPan2(void *voice, float value) {
+    /* Clamps the input to [0.0, 2.0] and stores it at voice+0x134, setting dirty flag 0x20 at +0x123 if changed. */
+    extern "C" void setVoiceSurroundPan2(void *voice, float value) {
     float clamped;
-    if (value > lbl_80560F54) {
-        clamped = lbl_80560F54;
+    if (value > kFieldDepth) {
+        clamped = kFieldDepth;
     } else if (value < volumeMin) {
         clamped = volumeMin;
     } else {
