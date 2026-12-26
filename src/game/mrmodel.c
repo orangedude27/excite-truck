@@ -443,7 +443,7 @@ done:
 }
 
 #pragma scheduling invalid_target
-void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
+/* Find a live display entry matching (k0,k1,k2) or allocate a free/new slot for it, bumping its refcount. */ void *MRModel_GetTextureNode(int k0, int k1, u16 k2) {
     struct Entry {
         s32 key0;
         u16 refs;
@@ -452,7 +452,7 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
         s32 key1;
     };
     struct Entry *entry;
-    register s32 savedArg0 = arg0;
+    register s32 savedArg0 = k0;
     s32 count = gModelDisplayEntryPool[0];
     struct Entry *match = 0;
     struct Entry *freeEntry = 0;
@@ -465,7 +465,7 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
     entry = (struct Entry *)(unsigned long)gModelDisplayEntryPool[2];
     for (i = count; i > 0; i--, entry++) {
         if (entry->refs != 0) {
-            if (entry->key1 == arg1 && entry->key2 == arg2 && entry->key0 == arg0) {
+            if (entry->key1 == k1 && entry->key2 == k2 && entry->key0 == k0) {
                 match = entry;
                 break;
             }
@@ -488,9 +488,9 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
         freeEntry->key0 = savedArg0;
         freeEntry->refs = zero;
         match = freeEntry;
-        freeEntry->key2 = arg2;
+        freeEntry->key2 = k2;
         freeEntry->reserved = zero;
-        freeEntry->key1 = arg1;
+        freeEntry->key1 = k1;
         gModelDisplayDirty = one;
     }
 
