@@ -39,7 +39,9 @@ static inline void MultVecT_inl(const float *m, const float *src, float *dst) {
 extern void getCCRecordBase();
 // split_file divides it into the game's real files (file_status shows its range).
 extern signed char sSharedVectorInitFlag;
-extern unsigned char lbl_8055A3B5;
+#pragma cplusplus on
+extern "C" bool lbl_8055A3B5;
+#pragma cplusplus reset
 extern int lbl_8055A3A4, lbl_8055A3A8, lbl_8055E4F0;
 extern float lbl_8055E4D8, lbl_8055E4E8;
 extern float lbl_80561CAC, lbl_80561CD0, lbl_80561CD4, lbl_80561CD8, lbl_80561CDC;
