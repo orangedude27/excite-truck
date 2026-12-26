@@ -468,81 +468,84 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
 #pragma push
 #pragma processor 750
 #pragma opt_propagation off
-void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx, float dy, float u0, float v0, float u1, float v1) {
-    Idx_80235CBC ids;
+/* Draw one picture of an art set as a screen-aligned textured quad: clamp the UVs to the
+   picture's texture rectangle, correct for the UI canvas scale, pack four brightness-tinted
+   vertices and submit them as two triangles. */
+void gxDrawPictureQuad(int artSet, int pictureIndex, int colorBase, float x, float y, float dx, float dy, float u0, float v0, float u1, float v1) {
+    Idx_80235CBC quadIdx;
     Vtx_80235CBC t3, t2, t1, t0;
     struct Frame {
         Vtx_80235CBC v[4];
     } __attribute__((aligned(16))) frame;
-    void *node;
+    void *picture;
     float sx, sy, n3, n2, n1, n0;
-    int handle;
-    void *obj;
-    int index;
-    char skip;
+    int drawHandle;
+    void *uiCtx;
+    int colorIdx;
+    char skipDraw;
 
-    if (arg1 < 0)
+    if (pictureIndex < 0)
         return;
 
-    node = getArtPicture((void *)arg0, arg1);
-    if (node == 0) {
-        Abend_Log(sArtPictureNotFoundMsg, arg1, arg0);
+    picture = getArtPicture((void *)artSet, pictureIndex);
+    if (picture == 0) {
+        Abend_Log(sArtPictureNotFoundMsg, pictureIndex, artSet);
         return;
     }
 
     {
         float hi, lo, a3, a2, a1, a0;
-        hi = *((float *)node + 3); lo = *((float *)node + 1);
+        hi = *((float *)picture + 3); lo = *((float *)picture + 1);
         if (sArtOneFloat < v1) a3 = sArtOneFloat; else a3 = v1;
         a3 = (a3 > sArtZeroFloat) ? a3 : sArtZeroFloat;
         n3 = lo + a3 * (hi - lo);
-        hi = *((float *)node + 2); lo = *(float *)node;
+        hi = *((float *)picture + 2); lo = *(float *)picture;
         if (sArtOneFloat < u1) a2 = sArtOneFloat; else a2 = u1;
         a2 = (a2 > sArtZeroFloat) ? a2 : sArtZeroFloat;
         n2 = lo + a2 * (hi - lo);
-        hi = *((float *)node + 3); lo = *((float *)node + 1);
+        hi = *((float *)picture + 3); lo = *((float *)picture + 1);
         if (sArtOneFloat < v0) a1 = sArtOneFloat; else a1 = v0;
         a1 = (a1 > sArtZeroFloat) ? a1 : sArtZeroFloat;
         n1 = lo + a1 * (hi - lo);
-        lo = *((float *)node + 2); hi = *(float *)node;
+        lo = *((float *)picture + 2); hi = *(float *)picture;
         if (sArtOneFloat < u0) a0 = sArtOneFloat; else a0 = u0;
         a0 = (a0 > sArtZeroFloat) ? a0 : sArtZeroFloat;
         n0 = hi + a0 * (lo - hi);
     }
     sy = dy; sx = dx;
 
-    handle = *(int *)((char *)arg0 + 0x84);
-    obj = getCurrentUIContext();
-    DrawList_beginMode2Draw(handle, (int)obj);
-    index = applyGlobalBrightness(arg2);
+    drawHandle = *(int *)((char *)artSet + 0x84);
+    uiCtx = getCurrentUIContext();
+    DrawList_beginMode2Draw(drawHandle, (int)uiCtx);
+    colorIdx = applyGlobalBrightness(colorBase);
 
-    if ((float)__fabs(*(float *)((char *)obj + 0x38) - sArtOneFloat) <= s_floatEpsilon) {
-        skip = 1;
+    if ((float)__fabs(*(float *)((char *)uiCtx + 0x38) - sArtOneFloat) <= s_floatEpsilon) {
+        skipDraw = 1;
     } else if (x) {
-        skip = 0;
+        skipDraw = 0;
     } else {
-        skip = 0;
+        skipDraw = 0;
     }
-    if (skip == 0) {
-        float s = *(float *)((char *)obj + 0x38);
+    if (skipDraw == 0) {
+        float s = *(float *)((char *)uiCtx + 0x38);
         sx = dx * s;
         sy = dy * s;
         x += sArtHalfFloat * (dx * (sArtOneFloat - s));
         y -= sArtHalfFloat * (dy * (sArtOneFloat - s));
     }
 
-    t0 = packVertexXYZColorST(index, x, y, sArtZeroFloat, n0, n1);
+    t0 = packVertexXYZColorST(colorIdx, x, y, sArtZeroFloat, n0, n1);
     frame.v[0].a = t0.a; frame.v[0].b = t0.b; frame.v[0].c = t0.c; frame.v[0].d = t0.d; frame.v[0].e = t0.e;
-    t1 = packVertexXYZColorST(index, x + sx, y, sArtZeroFloat, n2, n1);
+    t1 = packVertexXYZColorST(colorIdx, x + sx, y, sArtZeroFloat, n2, n1);
     frame.v[1].a = t1.a; frame.v[1].b = t1.b; frame.v[1].c = t1.c; frame.v[1].d = t1.d; frame.v[1].e = t1.e;
-    t2 = packVertexXYZColorST(index, x, y - sy, sArtZeroFloat, n0, n3);
+    t2 = packVertexXYZColorST(colorIdx, x, y - sy, sArtZeroFloat, n0, n3);
     frame.v[2].a = t2.a; frame.v[2].b = t2.b; frame.v[2].c = t2.c; frame.v[2].d = t2.d; frame.v[2].e = t2.e;
-    t3 = packVertexXYZColorST(index, x + sx, y - sy, sArtZeroFloat, n2, n3);
+    t3 = packVertexXYZColorST(colorIdx, x + sx, y - sy, sArtZeroFloat, n2, n3);
     frame.v[3].a = t3.a; frame.v[3].b = t3.b; frame.v[3].c = t3.c; frame.v[3].d = t3.d; frame.v[3].e = t3.e;
 
-    ids = *(Idx_80235CBC *)lbl_802FA008;
+    quadIdx = *(Idx_80235CBC *)lbl_802FA008;
 
-    DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
+    DrawList_SubmitTriangles(frame.v, 4, quadIdx.i, 6);
     DrawList_RestoreNormalMode();
 }
 #pragma pop
