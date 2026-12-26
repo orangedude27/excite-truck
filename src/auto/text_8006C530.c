@@ -29394,71 +29394,94 @@ s32 WriteUARTN(char *msg, u32 n) {
 extern u16 gWudQueuedSize[];
 extern u16 gWudQueuedTxSize[];
 extern u32 wudDevAddrTable[];
-void wudHhEventCallback(u32 event, u8 *data) {
-    u8 *base = wudCB;
-    u8 *pInfo;
+/* BTA HID-host event callback (registered by BTA_HhEnable): logs each BTA_HH_*
+ * event the HID host reports and, for link events, keeps the WUD device table up
+ * to date.  On open it points the device's address slot at its WUD record, clears
+ * the per-device queue counters and reports the device up; on close it drops the
+ * slot, the counters and reports it down; a link-num event copies the reported
+ * counters out of the event and clamps the number of linked devices to the
+ * reported one. */
+void wudHhEventCallback(u32 event, u8 *evtData) {
+    /* The WUD control block (wudCB) fields this callback touches; the HID-host
+       extension (0x670 and up) is not part of this build's WUDCBView. */
+    typedef struct {
+        u8 pad0[0xC];
+        u8 syncState;                    /* 0xC: WUD sync state, forced while a HID device pairs */
+        u8 padD[0x664 - 0xD];
+        u8 connectedNum;                 /* 0x664: devices HID is talking to */
+        u8 linkedNum;                    /* 0x665: devices with a link up */
+        u8 pad666[0x670 - 0x666];
+        void (*devUpCallback)(u32, s32); /* 0x670: per-device link up/down notification */
+        u8 pad674[0x6C0 - 0x674];
+        u32 hhEnabled;                   /* 0x6C0: bit 0 set once BTA_HH is enabled */
+        u16 hhMaxLinks;                  /* 0x6C4 */
+        u16 hhLinkNum;                   /* 0x6C6 */
+    } WudHhView;
+    WudHhView *wud = (WudHhView *)wudCB;
+    WUDDevInfoSlot *devInfo;
     switch (event) {
     case 0:
         debugPrint(sWudHhStr0);
-        *(u32 *)(base + 0x6C0) |= 1;
+        wud->hhEnabled |= 1;
         break;
     case 1:
         debugPrint(sWudHhStr1);
         break;
     case 2: {
         debugPrint(sWudHhStr2);
-        debugPrint(sWudHhStr3, data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
-        if (data[6] == 0) {
-            pInfo = gWudDevInfo;
-            if (memcmp(gWudDevInfo + 0x40, data, 6) != 0) {
-                pInfo = WUDiGetDevInfo(data);
+        debugPrint(sWudHhStr3, evtData[7], evtData[0], evtData[1], evtData[2], evtData[3], evtData[4], evtData[5]);
+        if (evtData[6] == 0) {
+            devInfo = (WUDDevInfoSlot *)gWudDevInfo;
+            if (memcmp(((WUDDevInfoSlot *)gWudDevInfo)->devAddr, evtData, 6) != 0) {
+                devInfo = (WUDDevInfoSlot *)WUDiGetDevInfo(evtData);
             }
-            switch (pInfo[0x59]) {
+            switch (devInfo->status) {
             case 12:
-                base[0xC] = 0x12;
+                wud->syncState = 0x12;
                 break;
             case 2:
-                base[0xC] = 0x17;
+                wud->syncState = 0x17;
                 break;
             }
-            pInfo[0x59] = 8;
-            pInfo[0x56] = data[7];
-            base[0x664]++;
-            pInfo = WUDiGetDevInfo(data);
-            if (pInfo == 0) {
-                pInfo = gWudDevInfo;
+            devInfo->status = 8;
+            devInfo->devHandle = evtData[7];
+            wud->connectedNum++;
+            devInfo = (WUDDevInfoSlot *)WUDiGetDevInfo(evtData);
+            if (devInfo == 0) {
+                devInfo = (WUDDevInfoSlot *)gWudDevInfo;
             }
-            ((u32 *)wudDevAddrTable)[data[7]] = (u32)(pInfo + 0x40);
-            gWudQueuedSize[data[7]] = 0;
-            gWudQueuedTxSize[data[7]] = 0;
-            if (pInfo[0x5B] == 3 || pInfo[0x5B] == 1) {
-                ((void (*)(u8 *))WUDiMoveTopSmpDevInfoPtr)(pInfo);
+            ((u32 *)wudDevAddrTable)[evtData[7]] = (u32)devInfo->devAddr;
+            gWudQueuedSize[evtData[7]] = 0;
+            gWudQueuedTxSize[evtData[7]] = 0;
+            if (devInfo->flags[1] == 3 || devInfo->flags[1] == 1) {
+                ((void (*)(u8 *))WUDiMoveTopSmpDevInfoPtr)((u8 *)devInfo);
             }
-            ((void (*)(void *, s32))WUDSetSniffMode)(pInfo + 0x40, 8);
-            if (*(void (**)(u32, s32))(base + 0x670) != 0) {
-                (*(void (**)(u32, s32))(base + 0x670))(data[7], 1);
+            ((void (*)(void *, s32))WUDSetSniffMode)(devInfo->devAddr, 8);
+            if (wud->devUpCallback != 0) {
+                wud->devUpCallback(evtData[7], 1);
             }
         } else {
-            debugPrint(sWudHhStr4, data[6]);
-            if (memcmp(data, gWudDevInfo + 0x40, 6) == 0 && base[0xC] != 0 && gWudDevInfo[0x59] == 2) {
-                if (WUDiGetDevInfo(data) != 0 && data[6] == 12) {
-                    wudRemoveDevice(data);
-                    base[0x665]--;
+            debugPrint(sWudHhStr4, evtData[6]);
+            if (memcmp(evtData, ((WUDDevInfoSlot *)gWudDevInfo)->devAddr, 6) == 0 && wud->syncState != 0 &&
+                ((WUDDevInfoSlot *)gWudDevInfo)->status == 2) {
+                if (WUDiGetDevInfo(evtData) != 0 && evtData[6] == 12) {
+                    wudRemoveDevice(evtData);
+                    wud->linkedNum--;
                 }
-                base[0xC] = 0xFF;
+                wud->syncState = 0xFF;
             }
         }
         break;
     }
     case 3: {
         debugPrint(sWudHhStr5);
-        base[0x664]--;
-        debugPrint(sWudHhStr6, data[1], data[0]);
-        ((u32 *)wudDevAddrTable)[data[1]] = 0;
-        gWudQueuedSize[data[1]] = 0;
-        gWudQueuedTxSize[data[1]] = 0;
-        if (*(void (**)(u32, s32))(base + 0x670) != 0) {
-            (*(void (**)(u32, s32))(base + 0x670))(data[1], 0);
+        wud->connectedNum--;
+        debugPrint(sWudHhStr6, evtData[1], evtData[0]);
+        ((u32 *)wudDevAddrTable)[evtData[1]] = 0;
+        gWudQueuedSize[evtData[1]] = 0;
+        gWudQueuedTxSize[evtData[1]] = 0;
+        if (wud->devUpCallback != 0) {
+            wud->devUpCallback(evtData[1], 0);
         }
         break;
     }
@@ -29485,35 +29508,35 @@ void wudHhEventCallback(u32 event, u8 *data) {
         break;
     case 11: {
         debugPrint(sWudHhStr14);
-        debugPrint(sWudHhStr15, data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
-        pInfo = WUDiGetDevInfo(data);
-        pInfo[0x56] = data[7];
+        debugPrint(sWudHhStr15, evtData[6], evtData[7], evtData[0], evtData[1], evtData[2], evtData[3], evtData[4], evtData[5]);
+        devInfo = (WUDDevInfoSlot *)WUDiGetDevInfo(evtData);
+        devInfo->devHandle = evtData[7];
         break;
     }
     case 12: {
         debugPrint(sWudHhStr16);
-        debugPrint(sWudHhStr15, data[6], data[7], data[0], data[1], data[2], data[3], data[4], data[5]);
+        debugPrint(sWudHhStr15, evtData[6], evtData[7], evtData[0], evtData[1], evtData[2], evtData[3], evtData[4], evtData[5]);
         break;
     }
     case 13:
         debugPrint(sWudHhStr17);
         break;
     case 15: {
-        *(u16 *)(base + 0x6C4) = *(u16 *)(data + 0);
-        *(u16 *)(base + 0x6C6) = *(u16 *)(data + 2);
-        if (base[0x665] < *(u16 *)(data + 4)) {
+        wud->hhMaxLinks = *(u16 *)(evtData + 0);
+        wud->hhLinkNum = *(u16 *)(evtData + 2);
+        if (wud->linkedNum < *(u16 *)(evtData + 4)) {
             OSReport(sWudHhStr18);
-            base[0x665] = *(u16 *)(data + 4);
+            wud->linkedNum = *(u16 *)(evtData + 4);
         }
         {
-            u8 *dev = data;
+            u8 *linkRecord = evtData;
             s32 i = 0;
-            for (i = 0; i < *(u16 *)(data + 4); i++) {
-                if (dev[6] < 0x10) {
-                    gWudQueuedSize[dev[6]] = *(u16 *)(dev + 8);
-                    gWudQueuedTxSize[dev[6]] = *(u16 *)(dev + 0xA);
+            for (i = 0; i < *(u16 *)(evtData + 4); i++) {
+                if (linkRecord[6] < 0x10) {
+                    gWudQueuedSize[linkRecord[6]] = *(u16 *)(linkRecord + 8);
+                    gWudQueuedTxSize[linkRecord[6]] = *(u16 *)(linkRecord + 0xA);
                 }
-                dev += 6;
+                linkRecord += 6;
             }
         }
         break;
