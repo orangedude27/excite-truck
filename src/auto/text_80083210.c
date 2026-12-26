@@ -1335,7 +1335,7 @@ static inline u8 *WUDGetDevRecord(s32 index) {
 }
 
 #pragma use_lmw_stmw off
-u8 fn_80068F94(void) {
+u8 wudSyncTick(void) {
     BOOL interrupts;
     register u8 state2;
     register u8 state;
@@ -1520,7 +1520,7 @@ void wudSyncDeviceFiber(void) {
     u8 sp30[0x14];
     switch (state->b[0xC]) {
     case 1:
-        state->b[0xC] = fn_80068F94();
+        state->b[0xC] = wudSyncTick();
         return;
     case 2: {
         BOOL interrupts;
