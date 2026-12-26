@@ -92,6 +92,7 @@ void SoundMgr_noopConstructionHook(void) {
 #pragma dont_inline reset
 
 #pragma push
+#pragma scheduling 603
 #pragma cplusplus on
 extern "C" void *fn_80207990(void *arg0, void *arg1) {
     struct Slot {
