@@ -208,71 +208,73 @@ __declspec(section ".sdata") extern char offsetPropName[];
 extern float s_size_half;
 extern float s_size_sqrt2;
 #pragma scheduling 603
-extern "C" int applyFlipBookFrameProps(void *arg0, void *arg1, void *__restrict arg2) {
-    struct Vec3 { float x, y, z; };
-    class Node {
-    public:
-        virtual void v0();
-        virtual int has(const char *);
-        virtual void v2();
-        virtual void *getObject(const char *);
-        virtual void v4();
-        virtual int getInt(const char *);
-        virtual void v6();
-        virtual float getFloat(const char *);
-        virtual float getFloatDefault(const char *, float);
-        virtual void v9();
-        virtual void v10();
-        virtual void v11();
-        virtual Vec3 getVector(const char *, const Vec3 &);
-    };
-    void *node = arg1;
-    float *src = (float *)arg2;
-    float *dst = (float *)arg0;
-    int *word = (int *)((char *)arg0 + 0x14);
+/* Overwrites one 0x30-byte flipbook frame record with a node's properties (t/u1/u2/v1/v2 floats, "color" hex with optional per-channel alpha/red/green/blue int overrides, "tex" object, "size", "offset" vector, blend flags); absent properties keep the defaults frame's values. Always returns 1. */
+extern "C" int applyFlipBookFrameProps(void *frameArg, void *nodeArg, void *__restrict defaultsArg) {
+	struct Vec3 { float x, y, z; };
+	class Node {
+	public:
+		virtual void v0();
+		virtual int has(const char *);
+		virtual void v2();
+		virtual void *getObject(const char *);
+		virtual void v4();
+		virtual int getInt(const char *);
+		virtual void v6();
+		virtual float getFloat(const char *);
+		virtual float getFloatDefault(const char *, float);
+		virtual void v9();
+		virtual void v10();
+		virtual void v11();
+		virtual Vec3 getVector(const char *, const Vec3 &);
+	};
+	void *node = nodeArg;
+	float *src = (float *)defaultsArg;  /* the defaults frame the record starts from */
+	float *dst = (float *)frameArg;     /* the record being filled */
+	int *colorWord = (int *)((char *)frameArg + 0x14); /* ABGR color word at +0x14 */
 
-    dst[0] = ((Node *)node)->getFloatDefault(tPropName, src[0]);
-    dst[1] = ((Node *)node)->getFloatDefault(u1PropName, src[1]);
-    dst[2] = ((Node *)node)->getFloatDefault(u2PropName, src[2]);
-    dst[3] = ((Node *)node)->getFloatDefault(v1PropName, src[3]);
-    dst[4] = ((Node *)node)->getFloatDefault(v2PropName, src[4]);
-    *word = parseColorProperty(node, colorPropName, *(int *)((char *)arg2 + 0x14));
+	dst[0] = ((Node *)node)->getFloatDefault(tPropName, src[0]);
+	dst[1] = ((Node *)node)->getFloatDefault(u1PropName, src[1]);
+	dst[2] = ((Node *)node)->getFloatDefault(u2PropName, src[2]);
+	dst[3] = ((Node *)node)->getFloatDefault(v1PropName, src[3]);
+	dst[4] = ((Node *)node)->getFloatDefault(v2PropName, src[4]);
+	*colorWord = parseColorProperty(node, colorPropName, *(int *)((char *)defaultsArg + 0x14));
 
-    if (((Node *)node)->has(alphaPropName)) {
-        *word &= 0x00FFFFFF;
-        *word |= ((Node *)node)->getInt(alphaPropName) << 24;
-    }
-    if (((Node *)node)->has(redPropName)) {
-        *word &= 0xFF00FFFF;
-        *word |= ((Node *)node)->getInt(redPropName) << 16;
-    }
-    if (((Node *)node)->has(greenPropName)) {
-        *word &= 0xFFFF00FF;
-        *word |= ((Node *)node)->getInt(greenPropName) << 8;
-    }
-    if (((Node *)node)->has(bluePropName)) {
-        *word &= 0xFFFFFF00;
-        *word |= ((Node *)node)->getInt(bluePropName);
-    }
-    if (((Node *)node)->has(texPropName))
-        *(int *)((char *)arg0 + 0x18) = RegisterTextureByName(((Node *)node)->getObject(texPropName), 0);
-    else
-        *(int *)((char *)arg0 + 0x18) = *(int *)((char *)arg2 + 0x18);
+	/* Per-channel ints override one byte of the color word each (alpha top, then red, green, blue). */
+	if (((Node *)node)->has(alphaPropName)) {
+		*colorWord &= 0x00FFFFFF;
+		*colorWord |= ((Node *)node)->getInt(alphaPropName) << 24;
+	}
+	if (((Node *)node)->has(redPropName)) {
+		*colorWord &= 0xFF00FFFF;
+		*colorWord |= ((Node *)node)->getInt(redPropName) << 16;
+	}
+	if (((Node *)node)->has(greenPropName)) {
+		*colorWord &= 0xFFFF00FF;
+		*colorWord |= ((Node *)node)->getInt(greenPropName) << 8;
+	}
+	if (((Node *)node)->has(bluePropName)) {
+		*colorWord &= 0xFFFFFF00;
+		*colorWord |= ((Node *)node)->getInt(bluePropName);
+	}
+	if (((Node *)node)->has(texPropName))
+		*(int *)((char *)frameArg + 0x18) = RegisterTextureByName(((Node *)node)->getObject(texPropName), 0);
+	else
+		*(int *)((char *)frameArg + 0x18) = *(int *)((char *)defaultsArg + 0x18);
 
-    if (((Node *)node)->has(sizePropName)) {
-        float scaled = ((Node *)node)->getFloat(sizePropName);
-        scaled *= s_size_half;
-        dst[7] = scaled / s_size_sqrt2;
-    } else
-        dst[7] = src[7];
+	if (((Node *)node)->has(sizePropName)) {
+		float scaled = ((Node *)node)->getFloat(sizePropName);
+		scaled *= s_size_half;
+		dst[7] = scaled / s_size_sqrt2;
+	} else
+		dst[7] = src[7];
 
-    const Vec3 &result = ((Node *)node)->getVector(
-        offsetPropName, Vec3(*(Vec3 *)((char *)arg2 + 0x20)));
-    dst[8] = result.x;
-    dst[9] = result.y;
-    dst[10] = result.z;
-    *(int *)((char *)arg0 + 0x2C) = getBlendChannelFlags(node, *(int *)((char *)arg2 + 0x2C));
-    return 1;
+	const Vec3 &result = ((Node *)node)->getVector(
+		offsetPropName, Vec3(*(Vec3 *)((char *)defaultsArg + 0x20)));
+	dst[8] = result.x;
+	dst[9] = result.y;
+	dst[10] = result.z;
+	*(int *)((char *)frameArg + 0x2C) = getBlendChannelFlags(node, *(int *)((char *)defaultsArg + 0x2C));
+	return 1;
 }
 
  #pragma cplusplus reset
