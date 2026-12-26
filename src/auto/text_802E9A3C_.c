@@ -1091,7 +1091,7 @@ void initMp3Music(void)
   extern int lbl_805600AC;
   extern int pcmReadPos;
   extern char gPcmBufName;
-  extern char lbl_8055D2E0;
+  extern char gMp3BufName;
   extern char lbl_8055D2E8;
   extern char lbl_805584A0;
   extern char lbl_805584B8[0x400];
@@ -1125,7 +1125,7 @@ void initMp3Music(void)
   ((long (*)(char *, ...)) Abend_Log)(strBase + 0x6C8, (*(volatile int *)&pcmBufferSize) / 1024);
   pcmSampleBuffer = (int) operatorNewArray(((pcmBufferSize + 0x1200) * 2) - (pcmBufferSize + 0x1200), &gPcmBufName);
   lbl_805600AC = 0x1E000;
-  mp3ChunkBuffer = (int) operatorNewArray(((*(volatile int *)&lbl_805600AC) * 2) - (*(volatile int *)&lbl_805600AC), &lbl_8055D2E0);
+  mp3ChunkBuffer = (int) operatorNewArray(((*(volatile int *)&lbl_805600AC) * 2) - (*(volatile int *)&lbl_805600AC), &gMp3BufName);
   pcmWritePos = 0x2400;
   for (i = 0; i < 2; i++)
   {
