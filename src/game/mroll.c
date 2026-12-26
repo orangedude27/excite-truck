@@ -1089,8 +1089,18 @@ extern int playUiSound(int);
 extern float getActiveTimeSeconds();
 extern float lbl_80563764, lbl_80563768, lbl_8056376C, lbl_80563770;
 extern float lbl_80563774, lbl_80563778, lbl_8056377C;
+#pragma push
 #pragma scheduling on
-s32 fn_80241354(void *arg0, s32 arg1)
+#pragma cplusplus on
+struct MRollSelectorBase {
+    u8 pad00[0xC];
+};
+struct MRollSelector : MRollSelectorBase {
+    virtual void v0();
+    virtual s32 v1();
+    virtual s32 v2();
+};
+extern "C" s32 fn_80241354(void *arg0, s32 arg1)
 {
   char *base = (char *) arg0;
   s32 direction = arg1;
@@ -1104,7 +1114,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
   int index;
   int frame;
   int boundary;
-  int *animation;
+  float k5;
   float temp;
   float start;
   float end;
@@ -1169,18 +1179,17 @@ s32 fn_80241354(void *arg0, s32 arg1)
         copy_done_forward:
         ;
       }
-        index = *((int *) (base + 0x2C));
-        animation = *((int **) (base + 0x30));
-        *animation = index;
-        frame = (int) (getActiveTimeSeconds(animation) * 1000.0f);
+        **((int **) (base + 0x30)) = *((int *) (base + 0x2C));
+        frame = (int) (getActiveTimeSeconds() * 1000.0f);
         temp = ((float) (frame - (*((int *) (base + 0x48))))) / 250.0f;
         t = (1.0f < temp) ? (1.0f) : (temp);
         t = (t > 0.0f) ? (t) : (0.0f);
         curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
+        k5 = 5.0f;
+        *((int *) (base + 0x48)) = frame;
+        *((float *) (base + 0x58)) = k5;
         end = *((float *) (base + 0x50));
         start = *((float *) (base + 0x4C));
-        *((int *) (base + 0x48)) = frame;
-        *((float *) (base + 0x58)) = 5.0f;
         *((float *) (base + 0x4C)) = start + (curve * (end - start));
         *((float *) (base + 0x50)) = (float) (*((int *) (base + 0x2C)));
         break;
@@ -1236,18 +1245,17 @@ s32 fn_80241354(void *arg0, s32 arg1)
         copy_done_backward:
         ;
       }
-        index = *((int *) (base + 0x2C));
-        animation = *((int **) (base + 0x30));
-        *animation = index;
-        frame = (int) (getActiveTimeSeconds(animation) * 1000.0f);
+        **((int **) (base + 0x30)) = *((int *) (base + 0x2C));
+        frame = (int) (getActiveTimeSeconds() * 1000.0f);
         temp = ((float) (frame - (*((int *) (base + 0x48))))) / 250.0f;
         t = (1.0f < temp) ? (1.0f) : (temp);
         t = (t > 0.0f) ? (t) : (0.0f);
         curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
+        k5 = 5.0f;
+        *((int *) (base + 0x48)) = frame;
+        *((float *) (base + 0x54)) = k5;
         end = *((float *) (base + 0x50));
         start = *((float *) (base + 0x4C));
-        *((int *) (base + 0x48)) = frame;
-        *((float *) (base + 0x54)) = 5.0f;
         *((float *) (base + 0x4C)) = start + (curve * (end - start));
         *((float *) (base + 0x50)) = (float) (*((int *) (base + 0x2C)));
         break;
@@ -1264,6 +1272,7 @@ s32 fn_80241354(void *arg0, s32 arg1)
   done:
   return active;
 }
+#pragma pop
 extern float lbl_80563780, lbl_80563784, lbl_80563788, lbl_8056378C, lbl_80563790, lbl_80563794;
 extern float getActiveTimeSeconds();
 extern void drawPictureScaled(int, int, unsigned, float, float, float, float, float);
