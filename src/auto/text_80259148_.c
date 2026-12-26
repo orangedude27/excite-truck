@@ -4,7 +4,7 @@
 struct RenderWords5 { unsigned int words[5]; };
 struct RenderWords3 { unsigned int words[3]; };
 extern int sAchievementCounterIds[];
-extern char lbl_80344FE0[];
+extern char sAchievementsBadReturnMsg[];
 extern char sAchievementRowWidget[];
 extern float lbl_80498EAC[3];
 extern float lbl_8055F398;
@@ -1080,7 +1080,7 @@ void runAchievementBannerMenu(void) {
             do { result = fn_80259224((void **)&text); } while (result != -1);
             break;
         case -1: running = 0; break;
-        default: ((void (*)(const char *, ...))Abend_Panic)(lbl_80344FE0, result); break;
+        default: ((void (*)(const char *, ...))Abend_Panic)(sAchievementsBadReturnMsg, result); break;
         }
     }
     ((void (*)(void))destroyAchievementBannerSingleton)();
