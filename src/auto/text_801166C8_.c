@@ -5877,10 +5877,10 @@ extern void fftRadix2Butterfly(void *);
     }
 }
 
-/* fn_80121400(n, s32 *map, f32 *data) reads its 3rd argument from r4 only:
+/* bitReverseConjugateFFT(n, s32 *map, f32 *data) reads its 3rd argument from r4 only:
  * the slot above it (sp+0x10) is never loaded, so callers may pass any type
  * there -- fftInverseRadix4Core hands it the int `mode` and still matches. */
-extern void fn_80121400(s32, s32 *, f32 *);
+extern void bitReverseConjugateFFT(s32, s32 *, f32 *);
 extern void reorderFFT32Result(void *);
 extern void reorderFFT16Result(void *);
 extern void fftInverseFixed8(void *);
@@ -5898,7 +5898,7 @@ extern void fn_80122518(s32, u8 *, void *);
      * floats transformed -- recursively through fftSplitRecursive/fftSplitRecursiveMirror while
      * n > 512, by the flat loops fftSplitFlatLoops once n/4 > 32 and fftSplitCore below
      * that -- and last the bit-reversal permutation with conjugation
-     * (fn_80121400, bitrv2conj), which puts the decimation-in-frequency result
+     * (bitReverseConjugateFFT, bitrv2conj), which puts the decimation-in-frequency result
      * back in natural order.
      * n == 32 and n == 16: their fixed butterfly (fft32Butterfly, fftSplitDirectKernel)
      * followed by the fixed permutation that orders it.
@@ -5918,7 +5918,7 @@ extern void fn_80122518(s32, u8 *, void *);
         } else {
             fftSplitCore(count, data, twiddleLen, twiddles);
         }
-        fn_80121400(count, (s32 *)bitReverseTable, (f32 *)data);
+        bitReverseConjugateFFT(count, (s32 *)bitReverseTable, (f32 *)data);
     } else if (count > 8) {
         if (count == 0x20) {
             fft32Butterfly(data, (u8 *)twiddles + (twiddleLen - 8) * 4);
@@ -6015,7 +6015,7 @@ void fftBitReverse(s32 n, s32 ip_arg, void *a_arg) {
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_80121400(s32 n, s32 *map, f32 *data) {
+void bitReverseConjugateFFT(s32 n, s32 *map, f32 *data) {
     s32 *ip = map;
     f32 *a = data;
     int j, j1, j2, k, k1, l, m, m2;
