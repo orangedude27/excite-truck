@@ -702,6 +702,7 @@ void setupBoxCollisionVolume(void *volume, void *descriptor) {
 extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
 #pragma optimization_level 4
+#pragma opt_pointer_aliasing on
 void fn_8017AE94(void *arg0, float *arg1, float *arg2, float farg0)
 {
   float *base = (float *) arg0;
