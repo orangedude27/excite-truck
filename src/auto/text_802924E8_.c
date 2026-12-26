@@ -373,7 +373,7 @@ extern double __fabs(double);
 #pragma scheduling 603
 #pragma processor 750
 #pragma opt_lifetimes off
-int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
+int bounceOffPlane(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
     float delta[3];
     float y = arg2[1];
     float x = arg2[0];
@@ -871,7 +871,7 @@ void updateCarChunks(void *effect)
     };
     extern void noopTerrainChunkScaleHook(void *, void *, float, float);
     extern void noopTerrainChunkHook(void);
-    extern int fn_80292BA8(float *, float *, float *, float *);
+    extern int bounceOffPlane(float *, float *, float *, float *);
     extern void *lbl_8055C958;
     extern void *lbl_8055C964;
     extern unsigned char rotationAxisTable[];
@@ -934,7 +934,7 @@ void updateCarChunks(void *effect)
             zeroI = 0;
             if (queryGroundFromPoint(&entry, &nextPos, par, &zeroI) != 0)
             {
-                if (fn_80292BA8((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
+                if (bounceOffPlane((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
                 {
                     type = (unsigned char) ((int (*)(int)) randomIntBelow)(6);
                     if (vel.y < 0.2f)
@@ -1212,7 +1212,7 @@ padding:
  * 1 - 0.2*dt and the effect's grav_f (+0x04) pulls vy down.  Chunks aged in
  * [0,5) are integrated and compacted to the front of the record list; the new
  * count lands at +0x4C2C.  Mode-2 chunks fly and probe the ground
- * (queryGroundFromPoint), get pushed back by the hit plane (fn_80292BA8), pick a new
+ * (queryGroundFromPoint), get pushed back by the hit plane (bounceOffPlane), pick a new
  * template at random, and land (mode 1, age reset) when barely moving; mode-3
  * chunks fly straight; anything else (landed) sinks slowly for two seconds and
  * then expires. */
@@ -1249,7 +1249,7 @@ void updateTerrainChunks(void *effect)
     };
     extern void noopTerrainChunkScaleHook(void *, void *, float, float); /* empty stub in the ROM */
     extern void noopTerrainChunkHook(void);                         /* empty stub in the ROM */
-    extern int fn_80292BA8(float *, float *, float *, float *); /* pushes pos/vel off the plane (arg2 point, arg3 normal) */
+    extern int bounceOffPlane(float *, float *, float *, float *); /* pushes pos/vel off the plane (arg2 point, arg3 normal) */
     extern void *lbl_8055C958;
     extern void *lbl_8055C964;
     extern unsigned char rotationAxisTable[]; /* template table: 6 entries, stride 0x34, rotation matrix at +0x10 */
@@ -1312,7 +1312,7 @@ void updateTerrainChunks(void *effect)
             zeroI = 0;
             if (queryGroundFromPoint(&entry, &nextPos, par, &zeroI) != 0)
             {
-                if (fn_80292BA8((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
+                if (bounceOffPlane((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
                 {
                     type = (unsigned char) ((int (*)(int)) randomIntBelow)(6); /* new template, drawn at random */
                     if (vel.y < 0.2f)
