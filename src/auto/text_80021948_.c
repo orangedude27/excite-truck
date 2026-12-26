@@ -61,7 +61,7 @@ static inline void SubBlock_split(SubBlock *ths, unsigned int sz) {
     }
 }
 
-static void Block_unlink(Block *ths, SubBlock *sb) {
+static inline void Block_unlink(Block *ths, SubBlock *sb) {
     SubBlock **st = (SubBlock **)((unsigned char *)ths + (ths->size & ~7) - 4);
     if (*st == sb)
         *st = sb->next;
