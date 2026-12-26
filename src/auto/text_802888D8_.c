@@ -220,9 +220,7 @@ int fn_80128668(void *);
 }
 
 #pragma push
-#pragma processor 750
-#pragma scheduling on
-#pragma use_lmw_stmw off
+#pragma scheduling reset
 int fn_80288BF0(int arg0, int arg1, int arg2) {
     extern void *GetCarSnapshot(int);
     extern int emitEffectEntryFullSpread(int, int, int);
