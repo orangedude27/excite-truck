@@ -1226,7 +1226,7 @@ extern s32 getContestSlotTexturePath(s32);
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-s32 getContestSlotTexturePath(s32 arg0) {
+/* Build the texture path "/<name>.tex" for a contest slot entry's name (stripping the career_ prefix) into a static buffer. */ s32 getContestSlotTexturePath(s32 slotIndex) {
     class Obj {
     public:
         virtual void v0();
@@ -1240,7 +1240,7 @@ s32 getContestSlotTexturePath(s32 arg0) {
     char *prefix;
     char *buffer;
 
-    manager = ((void *(*)(s32))getContestSlotEntry)(arg0);
+    manager = ((void *(*)(s32))getContestSlotEntry)(slotIndex);
     object = *(void **)((char *)manager + 0x20);
     result = ((Obj *)object)->get((const char *)&sNameKey);
     prefix = (char *)&sCareerPrefix;
