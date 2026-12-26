@@ -217,7 +217,6 @@ void fn_80202D50(f32 *arg0) {
 
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
 void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
     union { f32 f; u32 u; } work[28];
     f32 var_f1, var_f2;
@@ -266,16 +265,15 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         fn_80202D50((void *)&work[10].f);
         PSVECCrossProduct((f32 *)&work[19].f, (f32 *)&work[22].f, (f32 *)&work[16].f);
         DrawList_beginMode2Draw(sEnvMapSlot, (s32)&work[16].f);
-        scale = lbl_805630F4;
         {
             typedef struct { u32 w[9]; } Mtx33W;
             typedef struct { u32 w[3]; } Vec3W;
             *(Mtx33W *)arg2 = *(Mtx33W *)&work[16].f;
             *(Vec3W *)((u8 *)arg2 + 0x24) = *(Vec3W *)&work[25].f;
         }
-        (*(f32 *)((u8 *)arg2 + 0)) = (f32)((*(f32 *)((u8 *)arg2 + 0)) * scale);
-        (*(f32 *)((u8 *)arg2 + 4)) = (f32)((*(f32 *)((u8 *)arg2 + 4)) * scale);
-        (*(f32 *)((u8 *)arg2 + 8)) = (f32)((*(f32 *)((u8 *)arg2 + 8)) * scale);
+        (*(f32 *)((u8 *)arg2 + 0)) *= -1.0f;
+        (*(f32 *)((u8 *)arg2 + 4)) *= -1.0f;
+        (*(f32 *)((u8 *)arg2 + 8)) *= -1.0f;
     } else {
         work[4].f = lbl_805630CC;
         work[5].f = lbl_805630CC;
@@ -322,7 +320,8 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[1].f = lbl_80563100;
         temp_f30 = (f32)cos(temp_f29);
         temp_f3_4 = (f32)sin(temp_f29);
-        temp_f1_5 = (temp_f2_3 * temp_f30) - (work[1].f * temp_f3_4);
+        temp_f1_5 = ((f32)temp_f2_3 * temp_f30);
+        temp_f1_5 -= (work[1].f * temp_f3_4);
         work[0].f = temp_f1_5;
         temp_f3_5 = (work[1].f * temp_f30) + (temp_f3_4 * temp_f2_3);
         work[1].f = temp_f3_5;
@@ -409,27 +408,32 @@ void fn_80203380(void *argp) {
         for (count = 0, angle = 0; count < 0x14; count++, angle += 2) {
             f32 c, theta, s, x, z, y, mag, scale;
             f32 r0, r1, r2;
+            float temp;
 
-            theta = (3.1415927f * (f32)angle) / 20.0f;
+            temp = (3.1415927f * (f32)angle) / 20.0f;
+            theta = temp;
             p[0] = 0.0f;
             p[1] = h;
             c = (f32)cos((double)theta);
             s = (f32)sin((double)theta);
-            x = ((p[0] * c) - (p[1] * s)) + arg0[9];
             z = ((p[0] * s) + (p[1] * c)) + arg0[11];
-            p[0] = x;
+            x = ((p[0] * c) - (p[1] * s)) + arg0[9];
             p[1] = z;
-            y = (f32)getGroundHeightAndNormal(0, p[0], p[1]);
+            p[0] = x;
+            pos[1] = getGroundHeightAndNormal(0, p[0], z);
             pos[0] = p[0];
-            pos[1] = y;
-            pos[2] = p[1];
+            pos[2] = z;
 
             vec1[0] = pos[0] - arg0[9];
             vec1[1] = pos[1] - arg0[10];
             vec1[2] = pos[2] - arg0[11];
-            r0 = vec1[1] * arg0[1] + vec1[0] * arg0[0] + vec1[2] * arg0[2];
-            r1 = vec1[0] * arg0[3] + vec1[1] * arg0[4] + vec1[2] * arg0[5];
-            r2 = vec1[0] * arg0[6] + vec1[1] * arg0[7] + vec1[2] * arg0[8];
+            {
+                f32 m10 = arg0[1], m00 = arg0[0], m11 = arg0[4], m01 = arg0[3];
+                f32 m12 = arg0[7], m02 = arg0[6], m20 = arg0[2], m21 = arg0[5], m22 = arg0[8];
+                r0 = (vec1[2] * m20) + ((vec1[0] * m00) + (vec1[1] * m10));
+                r1 = (vec1[2] * m21) + ((vec1[0] * m01) + (vec1[1] * m11));
+                r2 = (vec1[2] * m22) + ((vec1[0] * m02) + (vec1[1] * m12));
+            }
             vec1[0] = r0;
             vec1[1] = r1;
             vec1[2] = r2;
@@ -449,9 +453,13 @@ void fn_80203380(void *argp) {
             vec2[0] = pos[0] - arg0[9];
             vec2[1] = pos[1] - arg0[10];
             vec2[2] = pos[2] - arg0[11];
-            r0 = vec2[0] * arg0[0] + vec2[1] * arg0[1] + vec2[2] * arg0[2];
-            r1 = vec2[0] * arg0[3] + vec2[1] * arg0[4] + vec2[2] * arg0[5];
-            r2 = vec2[0] * arg0[6] + vec2[1] * arg0[7] + vec2[2] * arg0[8];
+            {
+                f32 m10 = arg0[1], m00 = arg0[0], m11 = arg0[4], m01 = arg0[3];
+                f32 m12 = arg0[7], m02 = arg0[6], m20 = arg0[2], m21 = arg0[5], m22 = arg0[8];
+                r0 = (vec2[2] * m20) + ((vec2[0] * m00) + (vec2[1] * m10));
+                r1 = (vec2[2] * m21) + ((vec2[0] * m01) + (vec2[1] * m11));
+                r2 = (vec2[2] * m22) + ((vec2[0] * m02) + (vec2[1] * m12));
+            }
             vec2[0] = r0;
             vec2[1] = r1;
             vec2[2] = r2;
@@ -618,16 +626,13 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
     f32 var_f1;
     f32 var_f2;
     f32 var_f3;
-    f32 temp;
 
     if (isNotShadowMapMode() == 0) {
         gxSetAlphaUpdateEnable(1);
         gxEnableDstAlpha(0x5A);
-        temp = ((f32*)arg0)[1];
-        var_f2 = temp;
-        var_f0 = lbl_80563130;
+        var_f2 = ((f32*)arg0)[1];
+        var_f0 = var_f2 + lbl_80563130;
         var_f3 = ((f32*)arg0)[0];
-        var_f0 = var_f2 + var_f0;
         var_f1 = ((f32*)arg0)[2];
         arg2->x = var_f3;
         arg2->z = var_f1;
@@ -644,7 +649,8 @@ void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 {
   u8 stack[0x60];
   Texture_BindRenderTarget(sShadowMapTexture);
-  if (sShadowMapReady != 0)
+  if (sShadowMapReady == 0)
+    return;
   {
     selectViewTexture(sShadowMapTexture, 0);
     ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
