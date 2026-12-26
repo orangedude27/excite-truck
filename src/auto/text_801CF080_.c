@@ -455,7 +455,7 @@ extern void PSVECCrossProduct(const float *, const float *, float *);
 extern void drawSolidBeam(void *, void *, int, float);
 extern float lbl_80562A38;
 extern float lbl_80562A40;
-extern float lbl_80562A44;
+extern float sBeamWidth;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -611,9 +611,9 @@ void fn_801CFF18(void *arg0, float *arg1)
       eye[2] = points[0][2] - scratch[11];
       if (!(PSVECDotProduct(normal, eye) > threshold))
       {
-        drawSolidBeam(points[0], points[1], 0x80FFFF00, lbl_80562A44);
-        drawSolidBeam(points[1], points[2], 0x80FFFF00, lbl_80562A44);
-        drawSolidBeam(points[2], points[0], 0x80FFFF00, lbl_80562A44);
+        drawSolidBeam(points[0], points[1], 0x80FFFF00, sBeamWidth);
+        drawSolidBeam(points[1], points[2], 0x80FFFF00, sBeamWidth);
+        drawSolidBeam(points[2], points[0], 0x80FFFF00, sBeamWidth);
       }
     }
   }
