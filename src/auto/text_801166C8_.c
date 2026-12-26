@@ -3577,126 +3577,126 @@ extern f64 lbl_805611E8;
 extern f64 lbl_805611F0;
 extern f32 lbl_805611F8;
 extern f64 lbl_80561200;
-void *createVoiceDelayEffect(u32 arg0, s32 arg1, s32 arg2) {
-    u32 *sp18;
-    u32 *sp14;
-    u32 *sp10;
-    u32 *spC;
-    u32 *sp8;
-    f32 var_f0;
-    f32 var_f1;
+/* Build one voice's delay effect: pick the delay-buffer size from the sample rate, register five AXFX sub-buffers, allocate the 0x34-byte effect block and fill in its delay-line lengths from the fixed threshold table (lbl_80329B60) scaled to the sample rate, plus the 2/sqrt(buffer size) volume scale. */ void *createVoiceDelayEffect(u32 sampleRate, s32 tapCount, s32 modeFlag) {
+    u32 *delayLines;
+    u32 *sqrtLengths;
+    u32 *scratch;
+    u32 *delayBufferHalf;
+    u32 *delayBuffer;
+    f32 sqrtHalfBuf;
+    f32 sqrtBuf;
     f64 g;
-    u32 var_r31;
-    u32 var_r30;
-    u32 temp_r29;
-    u32 temp_r28;
-    u32 temp_r27;
-    s32 temp_r26;
-    u32 *var_r5;
-    s32 var_r6;
-    s32 var_r7;
-    u32 *var_r4;
-    s32 var_r24;
-    u32 var_r3;
-    u32 *temp_r4;
-    void *temp_r3;
-    s32 var_ctr;
-    u32 var_ctr_2;
+    u32 numDelayLines;
+    u32 bufSize;
+    u32 halfBufSize;
+    u32 totalSize;
+    u32 halfSamples;
+    s32 stereo;
+    u32 *tableStart;
+    s32 byteOffset;
+    s32 lineIndex;
+    u32 *tableCursor;
+    s32 unusedSlot;
+    u32 rate;
+    u32 *delayLengthArray;
+    void *effect;
+    s32 tableGroupIndex;
+    u32 delayLineIndex;
 
-    var_r3 = arg0;
-    if (var_r3 >= 0xAC44U) {
-        var_r30 = 0x800;
+    rate = sampleRate;
+    if (rate >= 0xAC44U) {
+        bufSize = 0x800;
     } else {
-        var_r30 = 0x200;
-        if (var_r3 >= 0x5622U) {
-            var_r30 = 0x400;
+        bufSize = 0x200;
+        if (rate >= 0x5622U) {
+            bufSize = 0x400;
         }
     }
-    temp_r26 = arg2 & 1;
-    temp_r28 = var_r30 * arg1 * 2;
-    if (temp_r26 == 0) {
-        var_r3 *= arg1;
-        var_r30 *= arg1;
-        arg1 = 1;
+    stereo = modeFlag & 1;
+    totalSize = bufSize * tapCount * 2;
+    if (stereo == 0) {
+        rate *= tapCount;
+        bufSize *= tapCount;
+        tapCount = 1;
     }
-    temp_r29 = var_r30 >> 1U;
-    temp_r27 = (u32) (var_r3 + 1) >> 1U;
-    var_r4 = lbl_80329B60;
-    var_r31 = 0U;
-    for (var_ctr = 0; var_ctr < 5; var_ctr++) {
-        if (var_r4[0] >= temp_r27) break;
-        var_r31++;
-        if (var_r4[1] >= temp_r27) break;
-        var_r31++;
-        if (var_r4[2] >= temp_r27) break;
-        var_r31++;
-        if (var_r4[3] >= temp_r27) break;
-        var_r31++;
-        if (var_r4[4] >= temp_r27) break;
-        var_r4 += 5;
-        var_r31++;
+    halfBufSize = bufSize >> 1U;
+    halfSamples = (u32) (rate + 1) >> 1U;
+    tableCursor = lbl_80329B60;
+    numDelayLines = 0U;
+    for (tableGroupIndex = 0; tableGroupIndex < 5; tableGroupIndex++) {
+        if (tableCursor[0] >= halfSamples) break;
+        numDelayLines++;
+        if (tableCursor[1] >= halfSamples) break;
+        numDelayLines++;
+        if (tableCursor[2] >= halfSamples) break;
+        numDelayLines++;
+        if (tableCursor[3] >= halfSamples) break;
+        numDelayLines++;
+        if (tableCursor[4] >= halfSamples) break;
+        tableCursor += 5;
+        numDelayLines++;
     }
-    fn_8011FE20(&sp18, (var_r31 + 1) * 4);
-    if ((f32) temp_r29 > 0.0f) {
-        g = __frsqrte((f32) temp_r29);
-        g = (0.5 * g) * (3.0 - (f64)(f32)temp_r29 * (g * g));
-        g = (0.5 * g) * (3.0 - (f64)(f32)temp_r29 * (g * g));
-        g = (0.5 * g) * (3.0 - (f64)(f32)temp_r29 * (g * g));
-        var_f0 = (f32) (g * (f64) (f32) temp_r29);
+    fn_8011FE20(&delayLines, (numDelayLines + 1) * 4);
+    if ((f32) halfBufSize > 0.0f) {
+        g = __frsqrte((f32) halfBufSize);
+        g = (0.5 * g) * (3.0 - (f64)(f32)halfBufSize * (g * g));
+        g = (0.5 * g) * (3.0 - (f64)(f32)halfBufSize * (g * g));
+        g = (0.5 * g) * (3.0 - (f64)(f32)halfBufSize * (g * g));
+        sqrtHalfBuf = (f32) (g * (f64) (f32) halfBufSize);
     } else {
-        var_f0 = (f32) temp_r29;
+        sqrtHalfBuf = (f32) halfBufSize;
     }
-    fn_8011FE20(&sp14, ((s32) var_f0 + 2) * 4);
-    if (temp_r26 != 0) {
-        fn_8011FE20(&sp10, (u32) (var_r30 * 0x14) >> 2U);
+    fn_8011FE20(&sqrtLengths, ((s32) sqrtHalfBuf + 2) * 4);
+    if (stereo != 0) {
+        fn_8011FE20(&scratch, (u32) (bufSize * 0x14) >> 2U);
     } else {
-        fn_8011FE20(&sp10, (temp_r29 * 4) - 1);
+        fn_8011FE20(&scratch, (halfBufSize * 4) - 1);
     }
-    fn_8011FE20(&spC, temp_r28 >> 1U);
-    fn_8011FE20(&sp8, temp_r28);
-    temp_r3 = axfxAllocBufferBlock(0x34);
-    if (temp_r3 == NULL) {
+    fn_8011FE20(&delayBufferHalf, totalSize >> 1U);
+    fn_8011FE20(&delayBuffer, totalSize);
+    effect = axfxAllocBufferBlock(0x34);
+    if (effect == NULL) {
         return NULL;
     }
-    memset(temp_r3, 0, 0x34);
-    M2C_FIELD(temp_r3, u32 **, 0x20) = sp18;
-    M2C_FIELD(temp_r3, u32 **, 0x24) = sp14;
-    M2C_FIELD(temp_r3, u32 **, 0x28) = sp10;
-    M2C_FIELD(temp_r3, u32 **, 0x2C) = spC;
-    M2C_FIELD(temp_r3, u32 **, 0x14) = sp8;
-    M2C_FIELD(temp_r3, s32 *, 0x30) = arg2;
-    M2C_FIELD(temp_r3, s32 *, 0x10) = arg1;
-    M2C_FIELD(temp_r3, u32 *, 0x1C) = var_r31;
-    M2C_FIELD(temp_r3, u32 *, 0) = var_r30;
-    M2C_FIELD(temp_r3, u32 *, 8) = temp_r28;
-    M2C_FIELD(temp_r3, u32 *, 0xC) = (u32) (temp_r28 >> 4U);
-    if ((f32) var_r30 > 0.0f) {
-        g = __frsqrte((f32) var_r30);
-        g = (0.5 * g) * (3.0 - (f64)(f32)var_r30 * (g * g));
-        g = (0.5 * g) * (3.0 - (f64)(f32)var_r30 * (g * g));
-        g = (0.5 * g) * (3.0 - (f64)(f32)var_r30 * (g * g));
-        var_f1 = (f32) (g * (f64) (f32) var_r30);
+    memset(effect, 0, 0x34);
+    M2C_FIELD(effect, u32 **, 0x20) = delayLines;
+    M2C_FIELD(effect, u32 **, 0x24) = sqrtLengths;
+    M2C_FIELD(effect, u32 **, 0x28) = scratch;
+    M2C_FIELD(effect, u32 **, 0x2C) = delayBufferHalf;
+    M2C_FIELD(effect, u32 **, 0x14) = delayBuffer;
+    M2C_FIELD(effect, s32 *, 0x30) = modeFlag;
+    M2C_FIELD(effect, s32 *, 0x10) = tapCount;
+    M2C_FIELD(effect, u32 *, 0x1C) = numDelayLines;
+    M2C_FIELD(effect, u32 *, 0) = bufSize;
+    M2C_FIELD(effect, u32 *, 8) = totalSize;
+    M2C_FIELD(effect, u32 *, 0xC) = (u32) (totalSize >> 4U);
+    if ((f32) bufSize > 0.0f) {
+        g = __frsqrte((f32) bufSize);
+        g = (0.5 * g) * (3.0 - (f64)(f32)bufSize * (g * g));
+        g = (0.5 * g) * (3.0 - (f64)(f32)bufSize * (g * g));
+        g = (0.5 * g) * (3.0 - (f64)(f32)bufSize * (g * g));
+        sqrtBuf = (f32) (g * (f64) (f32) bufSize);
     } else {
-        var_f1 = (f32) var_r30;
+        sqrtBuf = (f32) bufSize;
     }
-    var_r5 = lbl_80329B60;
-    var_r7 = 0;
-    var_r6 = 0;
-    M2C_FIELD(temp_r3, f32 *, 4) = (f32) (2.0f / var_f1);
-    for (var_ctr_2 = 0; var_ctr_2 < var_r31; var_ctr_2++) {
-        *(u32 *)((u8 *)M2C_FIELD(temp_r3, u32 **, 0x20) + var_r6) = (u32) (temp_r29 * *var_r5) / temp_r27;
-        temp_r4 = M2C_FIELD(temp_r3, u32 **, 0x20);
-        if (*(u32 *)((u8 *)temp_r4 + var_r6) == 0) {
-            *(u32 *)((u8 *)temp_r4 + var_r6) = 1;
+    tableStart = lbl_80329B60;
+    lineIndex = 0;
+    byteOffset = 0;
+    M2C_FIELD(effect, f32 *, 4) = (f32) (2.0f / sqrtBuf);
+    for (delayLineIndex = 0; delayLineIndex < numDelayLines; delayLineIndex++) {
+        *(u32 *)((u8 *)M2C_FIELD(effect, u32 **, 0x20) + byteOffset) = (u32) (halfBufSize * *tableStart) / halfSamples;
+        delayLengthArray = M2C_FIELD(effect, u32 **, 0x20);
+        if (*(u32 *)((u8 *)delayLengthArray + byteOffset) == 0) {
+            *(u32 *)((u8 *)delayLengthArray + byteOffset) = 1;
         }
-        var_r5++;
-        var_r6 += 4;
-        var_r7++;
+        tableStart++;
+        byteOffset += 4;
+        lineIndex++;
     }
-    M2C_FIELD(temp_r3, u32 **, 0x20)[var_r7] = temp_r29;
-    *M2C_FIELD(temp_r3, u32 **, 0x24) = 0;
-    M2C_FIELD(temp_r3, s32 *, 0x18) = 1;
-    return temp_r3;
+    M2C_FIELD(effect, u32 **, 0x20)[lineIndex] = halfBufSize;
+    *M2C_FIELD(effect, u32 **, 0x24) = 0;
+    M2C_FIELD(effect, s32 *, 0x18) = 1;
+    return effect;
 }
 
 #pragma push
