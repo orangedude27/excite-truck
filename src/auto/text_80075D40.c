@@ -2902,7 +2902,7 @@ extern u8 btmEscoProcConnChgStr[];
 extern unsigned char btmControlBlock[];
 extern int memcmp(const void *, const void *, unsigned long);
 
-extern char lbl_80316908[];
+extern char btmSetPinTypeLogStr[];
 
 /*
  * tBTM_SEC_SERV_REC as this stack lays it out: 0x3C bytes, and

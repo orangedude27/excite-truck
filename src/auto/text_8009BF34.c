@@ -12973,12 +12973,12 @@ BOOLEAN BTM_SecDeleteRmtNameNotifyCallback(tBTM_RMT_NAME_CALLBACK *p_callback) {
     return FALSE;
 }
 
-extern char lbl_80316908[];
+extern char btmSetPinTypeLogStr[];
 /* Sets the host's PIN type/code in BTM state and programs the controller when ready. */
 void BTM_SetPinType(UINT8 pin_type, PIN_CODE pin_code, UINT8 pin_code_len) {
     if (btmControlBlock[0x27C0] >= 3) {
         ((void (*)(u32, void *, UINT8, PIN_CODE_PTR, UINT8))bteLogMsg3)(
-            0xD0002, lbl_80316908, pin_type, pin_code, pin_code_len);
+            0xD0002, btmSetPinTypeLogStr, pin_type, pin_code, pin_code_len);
     }
     if (btmControlBlock[0x64E] > 1) {
         btsnd_hcic_write_pin_type(pin_type);

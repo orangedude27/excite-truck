@@ -2763,7 +2763,7 @@ BOOLEAN btm_is_sco_active_by_bdaddr(BD_ADDR remoteBda) {
     return FALSE;
 }
 
-extern char lbl_80316908[];
+extern char btmSetPinTypeLogStr[];
 
 /*
  * tBTM_SEC_SERV_REC as this stack lays it out: 0x3C bytes, and
