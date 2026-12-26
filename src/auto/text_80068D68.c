@@ -1,6 +1,6 @@
-static unsigned char s_wudCB_bss[0x6F8];
-static unsigned char s_wudScArray_bss[0x570];
-static unsigned char s_wudWork_bss[0x60];
+unsigned char s_wudCB_bss[0x6F8];
+unsigned char s_wudScArray_bss[0x570];
+unsigned char s_wudWork_bss[0x60];
 extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char gWudDevInfo[];
 extern unsigned char gHiddControlBlock[];
@@ -29697,11 +29697,10 @@ void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
 u8 WUDGetLinkNumber(void);
 void fn_8006BAD8(u32 event, u8 *data)
 {
-    typedef struct { u8 b[0x1000]; } WUDBlock;
+    typedef struct { u8 b[0x6F8]; } WUDBlock;
     typedef struct { u8 b[0x60]; } WUDWork;
-    u8 *base = wudCB;
     const u8 *strings = gWudStringTable;
-    WUDBlock *wcb = (WUDBlock *)wudCB;
+    WUDBlock *wcb = (WUDBlock *)s_wudCB_bss;
     u8 *scbase;
     WUDWork *work;
     u8 *work_5;
@@ -29741,7 +29740,7 @@ void fn_8006BAD8(u32 event, u8 *data)
             pinSrc = wcb->b + 0x682;
         else
             pinSrc = data;
-        work = (WUDWork *)(base + 0xC68);
+        work = (WUDWork *)s_wudWork_bss;
         work->b[0x5A] = 1;
         intr = OSDisableInterrupts();
         pin[0] = pinSrc[5];
@@ -29762,7 +29761,7 @@ void fn_8006BAD8(u32 event, u8 *data)
         if (data[0x10F] == 0)
             break;
         pInfo = WUDiGetDevInfo(data);
-        work_3 = base + 0xC68;
+        work_3 = s_wudWork_bss;
         if (memcmp(work_3 + 0x40, data, 6) == 0) {
             work_3[0x59] = 12;
             if (pInfo == 0)
@@ -29780,19 +29779,13 @@ void fn_8006BAD8(u32 event, u8 *data)
         debugPrint((char *)strings + 0x840, data[0], data[1], data[2], data[3], data[4], data[5]);
         pInfo = WUDiGetDevInfo(data);
         if (pInfo == 0) {
-            work_5 = base + 0xC68;
+            work_5 = s_wudWork_bss;
             if (memcmp(data, work_5 + 0x40, 6) == 0)
                 pInfo = work_5;
         }
-        if (pInfo == 0 || (intr = OSDisableInterrupts(), linked = ((WUDBlock *)base)->b[0x665], OSRestoreInterrupts(intr), linked == 4)) {
-            char *fmt;
-            char *msg;
+        if (pInfo == 0 || (intr = OSDisableInterrupts(), linked = s_wudCB_bss[0x665], OSRestoreInterrupts(intr), linked == 4)) {
             btm_remove_acl(data);
-            fmt = (char *)strings + 0x86c;
-            msg = (char *)strings + 0x8a0;
-            if (pInfo == 0)
-                msg = (char *)strings + 0x894;
-            debugPrint(fmt, msg, data[0], data[1], data[2], data[3], data[4], data[5]);
+            debugPrint((char *)strings + 0x86c, (pInfo == 0) ? (char *)strings + 0x894 : (char *)strings + 0x8a0, data[0], data[1], data[2], data[3], data[4], data[5]);
             break;
         }
         st = 3;
@@ -29810,11 +29803,11 @@ void fn_8006BAD8(u32 event, u8 *data)
         if (pInfo != 0) {
             pInfo[0x59] = 1;
             wcb->b[0x665]--;
-            if (memcmp(((WUDWork *)(base + 0xC68))->b + 0x40, data, 6) == 0) {
+            if (memcmp(((WUDWork *)s_wudWork_bss)->b + 0x40, data, 6) == 0) {
                 wcb->b[0xC] = 0xFF;
             }
             if (data[6] == 0x15) {
-                scbase = base + 0x6F8;
+                scbase = s_wudScArray_bss;
                 for (i = 0; i < 4; i++) {
                     u8 *entry = (scbase + 1) + (i + 10) * 0x46;
                     if (memcmp(entry, data, 6) == 0) {
@@ -29824,7 +29817,7 @@ void fn_8006BAD8(u32 event, u8 *data)
                 }
             }
         } else {
-            if (memcmp(((WUDWork *)(base + 0xC68))->b + 0x40, data, 6) == 0) {
+            if (memcmp(((WUDWork *)s_wudWork_bss)->b + 0x40, data, 6) == 0) {
                 wcb->b[0xC] = 0xFF;
                 wcb->b[0x665]--;
             } else {
