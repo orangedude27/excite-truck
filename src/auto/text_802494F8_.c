@@ -668,7 +668,7 @@ static inline s32 find_table_index(void *table, void *record) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void collectContestEntriesByName(void *arg0, void **arg1, int arg2, int arg3) {
+/* Append menu entries for every contest-list record whose environ name matches `name`. */ extern "C" void collectContestEntriesByName(void *menu, void **entryList, int name, int unused) {
     class EventObj {
     public:
         virtual void v0();
@@ -679,14 +679,14 @@ extern "C" void collectContestEntriesByName(void *arg0, void **arg1, int arg2, i
     };
     int zero = 0;
     register void *object;
-    register int index;
-    void **list;
-    (void)arg3;
-    *(int *)((char *)arg0 + 0x1C) = arg2;
-    object = arg0;
+    register int i;
+    void **listHeader;
+    (void)unused;
+    *(int *)((char *)menu + 0x1C) = name;
+    object = menu;
     *(int *)((char *)object + 0x10) = zero;
-    list = arg1;
-    index = zero;
+    listHeader = entryList;
+    i = zero;
     *(int *)((char *)object + 0x14) = zero;
     {
         register int archiveIndex;
@@ -697,9 +697,9 @@ extern "C" void collectContestEntriesByName(void *arg0, void **arg1, int arg2, i
         goto outer_check;
 outer_body:
         if (stricmp((char *)getEventEnvironName(
-                        (s32)*(void **)((char *)*(void **)*list + offset)),
+                        (s32)*(void **)((char *)*(void **)*listHeader + offset)),
                     *(char **)((char *)object + 0x1C)) == 0) {
-            void *header = *list;
+            void *header = *listHeader;
             int itemCount = *(int *)((char *)object + 0x14);
             char *array = *(char **)header;
             char *entry = array + offset;
@@ -732,9 +732,9 @@ outer_body:
                 *(int *)((char *)object + 0x14) + 1;
         }
         offset += 8;
-        ++index;
+        ++i;
 outer_check:
-        if (index < *(int *)((char *)*list + 4))
+        if (i < *(int *)((char *)*listHeader + 4))
             goto outer_body;
     }
 }
