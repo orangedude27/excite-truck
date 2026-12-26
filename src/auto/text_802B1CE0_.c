@@ -162,18 +162,20 @@ extern "C" void fn_802B1E28(void)
         int cap = pool->capacity;
         pool->used = 0;
         pool->storage = nodes;
+
         int total = cap * 0x40;
-        int bytes = total * 0x14 + 0x10;
-        void *dataMem = operatorNewArray(bytes, lbl_8034A3F8);
+        void *dataMem = operatorNewArray(total * 0x14 + 0x10, lbl_8034A3F8);
         pool->data = (Data *)((AllocArray)constructNewArray)(dataMem, (void (*)(void *))releaseMaterialDataBlock, 0, 0x14, total);
 
-        for (int i = 0; i < pool->capacity; i++) {
+        int i = 0;
+        while (i < pool->capacity) {
             Data *block = &pool->data[i * 0x40];
             Node *n = pool->nodes;
             int idx = pool->used++;
             n[idx].data = block;
             n[idx].capacity = 0x40;
             n[idx].count = 0;
+            i++;
         }
         pool->used = 0;
     }
@@ -461,7 +463,7 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
         virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
         virtual void v19(); virtual void v20(); virtual void v21(); virtual void *v22(int);
     };
-    int j;
+    unsigned int j;
     void *item;
     void *alloc;
     void *sp8;
@@ -473,9 +475,10 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
     *(char *)((char *)arg0 + 4) = 0;
     *(char *)((char *)arg0 + 5) = 0;
     int val = 0;
-    int *q = (int *)((char *)arg0 + 8);
+    int *q = (int *)arg0;
     while (val < 0x80) {
-        *q++ = val++;
+        q[2] = val++;
+        q++;
     }
     shuffleIntArray((int *)((char *)arg0 + 8), 0x80);
     *(char *)((char *)arg0 + 5) = ((Obj *)arg1)->v10(&lbl_8055CDD8, 1);
@@ -664,78 +667,100 @@ extern void Abend_Panic(const char *, ...);
 #pragma processor 750
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
-#pragma dont_inline on
-extern "C" void *fn_802B2958(void *arg0, void *arg1) {
-    char *base = lbl_8034A288;
-    char *p = (char *)operatorNew(12, base + 0x70);
-    void *item, *child;
-    const char *name;
-    int key, value, valid;
-    char *obj = (char *)arg0;
-    float *entry;
-    float radius, angle;
-    double one, zero, cosine, sine, negSine;
-    unsigned int i;
-    if (p != 0) {
-        name = ((ParticleConfig *)arg1)->getText(lbl_8055CDE0);
-        *(int *)(p + 8) = -2;
-        if (stricmp(name, lbl_8055CDE8) == 0) {
-            *(void **)p = 0;
-        } else {
-            item = ((void *(*)(void *, void *))callCallback)((void *)MRModel_LoadModel, (void *)name);
-            *(void **)p = item;
-            if (item != 0) {
-                child = *(void **)((char *)item + 4);
-                key = ResourceEntry_GetName(child);
-                value = *(int *)((char *)child + 12);
-                valid = 0;
-                if (value != 0) {
-                    *(int *)(p + 8) = ((int (*)(void *, int))callWithCallback)((void *)registerTextureSlotByName, key);
-                    if (*(int *)(p + 8) == -2)
-                        Abend_Panic(base + 0x80, key);
-                    *(int *)(p + 4) = value;
-                    valid = 1;
-                }
-                if (!valid) Abend_Panic(base + 0xA0, name);
-            } else {
-                Abend_Panic(base + 0xE4, name);
-            }
+extern "C" void *fn_802B2958(void *arg0, void *arg1)
+{
+  char *base = lbl_8034A288;
+  char *p = (char *) operatorNew(12, base + 0x70);
+  void *item;
+  void *child;
+  const char *name;
+  int key;
+  int value;
+  int valid;
+  char *obj = (char *) arg0;
+  float *entry;
+  float angle;
+  double one;
+  double zero;
+  double cosine;
+  double sine;
+  double negSine;
+  unsigned int i;
+  float radius;
+  if (p != 0)
+  {
+    name = ((ParticleConfig *) arg1)->getText(lbl_8055CDE0);
+    *((int *) (p + 8)) = -2;
+    if (stricmp(name, lbl_8055CDE8) == 0)
+    {
+      *((void **) p) = 0;
+    }
+    else
+    {
+      item = ((void *(*)(void *, void *)) callCallback)((void *) MRModel_LoadModel, (void *) name);
+      *((void **) p) = item;
+      if (item != 0)
+      {
+        child = *((void **) (((char *) item) + 4));
+        key = ResourceEntry_GetName(child);
+        value = *((int *) (((char *) child) + 12));
+        valid = 0;
+        if (value != 0)
+        {
+          *((int *) (p + 8)) = ((int (*)(void *, int)) callWithCallback)((void *) registerTextureSlotByName, key);
+          if ((*((int *) (p + 8))) == (-2))
+          {
+            Abend_Panic(base + 0x80, key);
+          }
+          *((int *) (p + 4)) = value;
+          valid = 1;
         }
+        if (!valid)
+        {
+          Abend_Panic(base + 0xA0, name);
+        }
+      }
+      else
+      {
+        Abend_Panic(base + 0xE4, name);
+      }
     }
-    *(void **)(obj + 12) = p;
-    *(int *)(obj + 0x14) = 0;
-    *(int *)(obj + 0x10) = 0;
-    *(int *)obj = ((ParticleConfig *)arg1)->getInt(lbl_8055CDEC, 1);
-    *(const char **)(obj + 0x2A4) = ((ParticleConfig *)arg1)->getText(lbl_8055CDE0);
-    *(float *)(obj + 8) = ((ParticleConfig *)arg1)->getFloat(base + 0x104, lbl_80564C00);
-    *(float *)(obj + 0x298) = ((ParticleConfig *)arg1)->getFloat(base + 0x110, lbl_80564C04);
-    *(float *)(obj + 0x29C) = ((ParticleConfig *)arg1)->getFloat(base + 0x11C, lbl_80564C04);
-    *(char *)(obj + 4) = ((ParticleConfig *)arg1)->getBool(base + 0x128, 0);
-    entry = (float *)(obj + 0x18);
-    zero = 0.0;
-    one = 1.0;
-    for (i = 0; i < 16; i++, entry += 10) {
-        entry[9] = ((float (*)(int, float, float))randFloatInRange)(0, *(float *)(obj + 0x298), *(float *)(obj + 0x29C));
-        angle = ((float (*)(int, float, float))randFloatInRange)(0, lbl_80564C00, lbl_80564C08);
-        cosine = (float)cos(angle);
-        sine = (float)sin(angle);
-        negSine = -sine;
-        radius = entry[9];
-        entry[0] = (float)cosine * radius;
-        entry[1] = (float)zero * radius;
-        entry[2] = (float)negSine * radius;
-        radius = entry[9];
-        entry[3] = (float)zero * radius;
-        entry[4] = (float)one * radius;
-        entry[5] = (float)zero * radius;
-        radius = entry[9];
-        entry[6] = (float)sine * radius;
-        entry[7] = (float)zero * radius;
-        entry[8] = (float)cosine * radius;
-    }
-    *(char *)(obj + 0x2A0) = 0;
-    return obj;
+  }
+  *((void **) (obj + 12)) = p;
+  *((int *) (obj + 0x14)) = 0;
+  *((int *) (obj + 0x10)) = 0;
+  *((int *) obj) = ((ParticleConfig *) arg1)->getInt(lbl_8055CDEC, 1);
+  *((const char **) (obj + 0x2A4)) = ((ParticleConfig *) arg1)->getText(lbl_8055CDE0);
+  *((float *) (obj + 8)) = ((ParticleConfig *) arg1)->getFloat(base + 0x104, 0.0f);
+  *((float *) (obj + 0x298)) = ((ParticleConfig *) arg1)->getFloat(base + 0x110, 1.0f);
+  *((float *) (obj + 0x29C)) = ((ParticleConfig *) arg1)->getFloat(base + 0x11C, 1.0f);
+  *((char *) (obj + 4)) = ((ParticleConfig *) arg1)->getBool(base + 0x128, 0);
+  entry = (float *) (obj + 0x18);
+  zero = 0.0;
+  one = 1.0;
+  for (i = 0; i < 16; i++, entry += 10)
+  {
+    entry[9] = ((float (*)(int, float, float)) randFloatInRange)(0, *((float *) (obj + 0x298)), *((float *) (obj + 0x29C)));
+    angle = ((float (*)(int, float, float)) randFloatInRange)(0, lbl_80564C00, lbl_80564C08);
+    cosine = (float) cos(angle);
+    sine = (float) sin(angle);
+    negSine = -sine;
+    radius = entry[9];
+    entry[0] = ((float) cosine) * ((double) radius);
+    entry[2] = ((float) negSine) * radius;
+    entry[1] = ((float) zero) * radius;
+    radius = entry[9];
+    entry[3] = ((float) zero) * radius;
+    entry[5] = ((float) zero) * radius;
+    entry[4] = ((float) one) * radius;
+    radius = entry[9];
+    entry[6] = radius * ((float) sine);
+    entry[7] = ((float) zero) * radius;
+    entry[8] = ((float) cosine) * radius;
+  }
+
+  *((char *) (obj + 0x2A0)) = 0;
+  return obj;
 }
 #pragma pop
 
@@ -788,8 +813,8 @@ extern double lbl_80564C18, lbl_80564C28;
 #pragma processor 750
 int drawMaterialGroup(int arg0)
 {
-  char *base;
   char *obj;
+  char *base;
   char *transform;
   register float *entry;
   char *head;
@@ -839,9 +864,8 @@ int drawMaterialGroup(int arg0)
   zero = 0;
   eight = 8;
   goto outer_check;
-  outer_body:
+outer_body:
   obj = *((char **) ((*((char **) (base + 0x408))) + arrayOffset));
-
   head = *((char **) (obj + 0x10));
   if (head != 0)
   {
@@ -921,22 +945,19 @@ int drawMaterialGroup(int arg0)
           entry += 20;
           vEntry = (volatile float *) entry;
         }
-
       }
     }
-    else
-      if ((*((float *) (obj + 8))) > normal)
+    else if ((*((float *) (obj + 8))) > normal)
     {
       normal = getGameTimeSeconds();
-      
       entry = (float *) (obj + 0x18);
       j = 0;
       do
       {
-        angle = (float) fmodThunk(((scaleX * ((float) j)) / scaleY) + normal, lbl_80564C18);
+        angle = (float) fmodThunk(((scaleX * ((float) j)) / scaleY) + normal, 6.2831854820251465);
         sine = (float) sin(angle);
         entry[3] = (*((float *) (obj + 8))) * ((float) sine);
-        angle = (float) fmodThunk(((scaleX * ((float) j)) / scaleY) + (scaleZ * normal), lbl_80564C18);
+        angle = (float) fmodThunk(((scaleX * ((float) j)) / scaleY) + (scaleZ * normal), 6.2831854820251465);
         cosine = (float) cos(angle);
         j++;
         entry[5] = (*((float *) (obj + 8))) * ((float) cosine);
@@ -954,40 +975,20 @@ int drawMaterialGroup(int arg0)
       byteOffset = 0;
       while (row < n)
       {
-        if (sine)
-        {
-          data = *((unsigned char **) head);
-          record = data + byteOffset;
-          stack[21] = *((float *) (record + 4));
-          stack[22] = *((float *) (record + 8));
-          stack[23] = *((float *) (record + 0xC));
-          selector = *((unsigned short *) record);
-          transform = obj + ((selector & 0xF) * 0x28);
-          ((ParticleVec3 *) (stack + 12))[0] = ((ParticleVec3 *) (transform + 0x18))[0];
-          ((ParticleVec3 *) (stack + 12))[1] = ((ParticleVec3 *) (transform + 0x18))[1];
-          ((ParticleVec3 *) (stack + 12))[2] = ((ParticleVec3 *) (transform + 0x18))[2];
-          fn_802DCAE4(*((int *) ((*((char **) (obj + 0xC))) + 4)), stack + 12, transform, record, *((float *) (record + 0x10)));
-          byteOffset += 0x14;
-          row++;
-        }
-        else
-        {
-          data = *((unsigned char **) head);
-          record = data + byteOffset;
-          stack[21] = *((float *) (record + 4));
-          stack[22] = *((float *) (record + 8));
-          stack[23] = *((float *) (record + 0xC));
-          selector = *((unsigned short *) record);
-          transform = obj + ((selector & 0xF) * 0x28);
-          ((ParticleVec3 *) (stack + 12))[0] = ((ParticleVec3 *) (transform + 0x18))[0];
-          ((ParticleVec3 *) (stack + 12))[1] = ((ParticleVec3 *) (transform + 0x18))[1];
-          ((ParticleVec3 *) (stack + 12))[2] = ((ParticleVec3 *) (transform + 0x18))[2];
-          fn_802DCAE4(*((int *) ((*((char **) (obj + 0xC))) + 4)), stack + 12, transform, record, *((float *) (record + 0x10)));
-          byteOffset += 0x14;
-          row++;
-        }
+        data = *((unsigned char **) head);
+        record = data + byteOffset;
+        stack[21] = *((float *) (record + 4));
+        stack[22] = *((float *) (record + 8));
+        stack[23] = *((float *) (record + 0xC));
+        selector = *((unsigned short *) record);
+        transform = obj + ((selector & 0xF) * 0x28);
+        ((ParticleVec3 *) (stack + 12))[0] = ((ParticleVec3 *) (transform + 0x18))[0];
+        ((ParticleVec3 *) (stack + 12))[1] = ((ParticleVec3 *) (transform + 0x18))[1];
+        ((ParticleVec3 *) (stack + 12))[2] = ((ParticleVec3 *) (transform + 0x18))[2];
+        fn_802DCAE4(*((int *) ((*((char **) (obj + 0xC))) + 4)), stack + 12, transform, record, *((float *) (record + 0x10)));
+        byteOffset += 0x14;
+        row++;
       }
-
       head = *((char **) (head + 0xC));
     }
     while (head != 0);
@@ -996,12 +997,11 @@ int drawMaterialGroup(int arg0)
   }
   arrayOffset += 4;
   index++;
-  outer_check:
+outer_check:
   if (index < (*((int *) (base + 0x40C))))
   {
     goto outer_body;
   }
-
 }
 #pragma pop
 #pragma push
