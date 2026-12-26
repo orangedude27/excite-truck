@@ -72,10 +72,9 @@ extern void Abend_Panic(const char *, ...);
 extern char strArtTracker[];
 extern unsigned char strArtForgetPanicMsg[];
 extern void *sArtList;
-/* Scalar-deleting style destructor/cleanup for a small 3-word object: clears
- * its three 32-bit fields to 0 and, if deleteFlags > 0, frees the storage.
- * Returns this. (The redundant inner null check is intentional.) */
-/* Clear the object's three header words, then free it when deleteFlag > 0 (deleting-destructor helper); returns the object pointer. */ void *destroyStaticObject(void *obj, int deleteFlag) {
+/* Clear the object's three header words to 0, then free it when deleteFlag > 0
+ * (deleting-destructor helper); returns the object pointer. The redundant inner
+ * null check is intentional. */ void *destroyStaticObject(void *obj, int deleteFlag) {
     if (obj != 0) {
         if (obj != 0) {
             *(int *)obj = 0;
