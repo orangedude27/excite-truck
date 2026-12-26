@@ -19,7 +19,7 @@ extern s32 setMenuIconSelectionValue(void *, void *);
 extern char lbl_8034287C[];
 extern double lbl_80563750;
 extern u8 sSelectionResultReady;
-extern s32 lbl_8055F200;
+extern s32 sSelectionResult;
 extern float gZeroF32;
 extern char sCarIconArtName[];
 extern char kStatLabelFontName[];
@@ -976,9 +976,9 @@ void *MRollCarIcon_init(void *icon, s32 id, s32 *valuePtr, s32 owner) {
 }
 
 /* If a pending result flag is set, copy its value to outResult and return 1; otherwise return 0. */
-/* MRoll getter: if a pending selection result is queued (flag sSelectionResultReady), copy its code from lbl_8055F200 into outResult and return 1; otherwise return 0. */ s32 MRoll_getPendingResult(s32 *outResult) {
+/* MRoll getter: if a pending selection result is queued (flag sSelectionResultReady), copy its code from sSelectionResult into outResult and return 1; otherwise return 0. */ s32 MRoll_getPendingResult(s32 *outResult) {
     if (sSelectionResultReady != 0) {
-        *outResult = lbl_8055F200;
+        *outResult = sSelectionResult;
         return 1;
     }
     return 0;
@@ -1018,7 +1018,7 @@ s32 MRollBothControllersReady(void) {
 }
 
 extern u8 sSelectionResultReady;
-extern s32 lbl_8055F200;
+extern s32 sSelectionResult;
 extern float gZeroF32;
 extern char sCarIconArtName[];
 extern char kStatLabelFontName[];
@@ -2136,7 +2136,7 @@ off_child_check:
     *(u8 *)((u8 *)arg0 + 0x58) = (u8)mode;
     if (MRollBothControllersReady() == 0) {
         sSelectionResultReady = 1;
-        lbl_8055F200 = 0;
+        sSelectionResult = 0;
     }
 }
 #pragma cplusplus reset
@@ -2172,7 +2172,7 @@ s32 fn_80242F68(void *arg0, s32 arg1) {
             if (*(s32 *)(slot + 0x34) == 1) {
                 if (active == 0) {
                     sSelectionResultReady = 1;
-                    lbl_8055F200 = 0;
+                    sSelectionResult = 0;
                 } else {
                     suppressUiKeySound();
                     playUiSound(1);
@@ -2202,7 +2202,7 @@ upd_check0:
             }
         } else {
             sSelectionResultReady = 1;
-            lbl_8055F200 = 0;
+            sSelectionResult = 0;
         }
         break;
     case 0xD:
@@ -2229,7 +2229,7 @@ mode_done:;
             if (mode != 0) {
                 if (channel == 0) {
                     sSelectionResultReady = 1;
-                    lbl_8055F200 = 2;
+                    sSelectionResult = 2;
                 } else {
                     suppressUiKeySound();
                     playUiSound(1);
