@@ -5709,7 +5709,7 @@ void btmCancelRemoteDeviceNameVoid(void) {
     BTM_CancelRemoteDeviceName();
 }
 
-extern char lbl_80315088[];
+extern char btaDmPinCbackFailStr[];
 extern int strncpy(char *, const char *, unsigned int);
 extern u32 btaServiceIdBtmSrvIdLkupTbl[];
 u8 bta_dm_authorize_cback(const void *bd_addr, const void *dev_class, const char *bd_name,
@@ -5819,7 +5819,7 @@ u8 bta_dm_pin_cback(u8 *bd_addr, u8 *pin_info, u8 *pin_name) {
             return 1;
 
         if (sBtaTraceLevel >= 2)
-            bteLogMsg0(0x501, lbl_80315088);
+            bteLogMsg0(0x501, btaDmPinCbackFailStr);
     }
 
     bdAddrCopy(sec_event, bd_addr);
@@ -20751,7 +20751,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
     }
 }
 
-extern char lbl_80315088[];
+extern char btaDmPinCbackFailStr[];
 extern char lbl_8031912C[];
 extern char lbl_80319140[];
 extern void l2c_process_held_packets(u8 timed_out);

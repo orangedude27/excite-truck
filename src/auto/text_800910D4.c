@@ -1691,7 +1691,7 @@ void btaSysStopTimer(s32 p_tle);
 void btaStartTimer(s32 p_tle, u16 type, s32 timeout);
 
 
-extern char lbl_80315088[];
+extern char btaDmPinCbackFailStr[];
 extern int strncpy(char *, const char *, unsigned int);
 extern u32 btaServiceIdBtmSrvIdLkupTbl[];
 
@@ -3488,7 +3488,7 @@ void btu_stop_timer(void *);
 void l2cu_send_peer_info_req(void *arg0, u16 arg1);
 void l2cu_process_fixed_chnl_resp(void *arg0);
 
-extern char lbl_80315088[];
+extern char btaDmPinCbackFailStr[];
 extern char lbl_8031912C[];
 extern char lbl_80319140[];
 extern void l2c_process_held_packets(u8 timed_out);
