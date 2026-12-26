@@ -447,37 +447,17 @@ extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
 #pragma unroll reset
 #pragma optimize_for_size reset
 #pragma push
-extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void *self, const void *src, u8 count)
-{
-  u8 *p = (u8 *) self;
-  if (count > p[0])
-  {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
-  }
-  u8 top = p[1];
-  p[1] = (top < count) ? (count) : (top);
-  s32 offset = 0;
-  short n = count;
-  loop_goto_1:
-  if ((--n) >= 0)
-  {
-    void *coord0 = *((void **) (p + 4));
-    *((f32 *) (((u8 *) coord0) + offset)) = ((const f32 *) src)[0];
-    ((f32 *) (((u8 *) coord0) + offset))[1] = ((const f32 *) src)[1];
-    void *coord1 = *((void **) (p + 4));
-    ((f32 *) (((u8 *) coord1) + offset))[2] = ((const f32 *) src)[2];
-    ((f32 *) (((u8 *) coord1) + offset))[3] = ((const f32 *) src)[3];
-    src = ((const u8 *) src) + 0x20;
-    void *coord2 = *((void **) (p + 4));
-    ((f32 *) (((u8 *) coord2) + offset))[4] = ((const f32 *) src)[-4];
-    ((f32 *) (((u8 *) coord2) + offset))[5] = ((const f32 *) src)[-3];
-    void *coord3 = *((void **) (p + 4));
-    ((f32 *) (((u8 *) coord3) + offset))[6] = ((const f32 *) src)[-2];
-    ((f32 *) (((u8 *) coord3) + offset))[7] = ((const f32 *) src)[-1];
-    offset += 0x20;
-    goto loop_goto_1;
-  }
-
+extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(nw4hbm::lyt::detail::TexCoordAry *self, const void *pResTexCoord, u8 texCoordNum) {
+    if (texCoordNum > self->mSize) {
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
+    }
+    self->mTop = (self->mTop < texCoordNum) ? texCoordNum : self->mTop;
+    const nw4hbm::math::VEC2 (*src)[4] = static_cast<const nw4hbm::math::VEC2 (*)[4]>(pResTexCoord);
+    for (int j = 0; j < texCoordNum; ++j) {
+        for (int i = 0; i < 4; ++i) {
+            reinterpret_cast<nw4hbm::math::VEC2 (*)[4]>(self->mpTexCoord)[j][i] = src[j][i];
+        }
+    }
 }
 #pragma pop
 
@@ -1008,33 +988,43 @@ static inline void SetTagProcessorImpl_800D6CA0(u8 *pane, s32 arg1) {
 extern "C" void fn_800D6CA0(s32 arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (u8 *cast = DynCast_800D77DC(self)) *(s32 *)(cast + 0xF4) = arg1;
-    for (ChildIter_800D77DC it = ChildBegin_800D77DC(self); ChildNotEqual_800D77DC(it, ChildEnd_800D77DC(self)); ChildNext_800D77DC(it)) {
-        SetTagProcessorChild_800D6CA0(ChildPane_800D77DC(it), arg1);
+    for (ChildIter_800D77DC it1 = ChildBegin_800D77DC(self); ChildNotEqual_800D77DC(it1, ChildEnd_800D77DC(self)); ChildNext_800D77DC(it1)) {
+        u8 *p1 = ChildPane_800D77DC(it1);
+        if (u8 *cast = DynCast_800D77DC(p1)) *(s32 *)(cast + 0xF4) = arg1;
+        for (ChildIter_800D77DC it2 = ChildBegin_800D77DC(p1); ChildNotEqual_800D77DC(it2, ChildEnd_800D77DC(p1)); ChildNext_800D77DC(it2)) {
+            u8 *p2 = ChildPane_800D77DC(it2);
+            if (u8 *cast = DynCast_800D77DC(p2)) *(s32 *)(cast + 0xF4) = arg1;
+            ChildIter_800D77DC it3 = ChildBegin_800D77DC(p2);
+            ChildIter_800D77DC end3 = ChildEnd_800D77DC(p2);
+            for (; ChildNotEqual_800D77DC(it3, end3); ChildNext_800D77DC(it3)) {
+                fn_800D6CA0((s32)ChildPane_800D77DC(it3), arg1);
+            }
+        }
     }
 }
 #pragma pop
 
 #pragma push
 #pragma scheduling invalid_target
-extern "C" void fn_800D6EEC(void *arg0)
+extern "C" volatile long long fn_800D6EEC(void *arg0)
 {
   extern char lbl_8031F868[];
   volatile u8 *p = (volatile u8 *) arg0;
-  register u32 zero = 0;
   f32 f = 0.0f;
+  register u32 zero = 0;
   register void *list = (void *) (p + 8);
-  void *vtable = lbl_8031F868;
-  *((volatile u32 *) (p + 8)) = 0;
-  *((volatile u32 *) (p + 0xC)) = 0;
+  register void *vtable = lbl_8031F868;
+  *((volatile u32 *) (p + 8)) = zero;
+  *((u32 *) (p + 0xC)) = zero;
   *((void * volatile *) p) = vtable;
-  *((volatile u32 *) (p + 4)) = 0;
+  *((volatile u32 *) (p + 4)) = zero;
+  *((volatile u32 *) (p + 0x10)) = zero;
   *((void * volatile *) (p + 8)) = list;
   *((void * volatile *) (p + 0xC)) = list;
-  *((volatile u32 *) (p + 0x10)) = 0;
-  *((volatile u32 *) (p + 0x14)) = 0;
-  *((volatile f32 *) (p + 0x18)) = f;
+  *((u32 *) (p + 0x14)) = zero;
+  *((volatile f32 *) (p + 0x18)) = 0.0f;
   *((volatile f32 *) (p + 0x1C)) = f;
-  *((volatile u8 *) (p + 0x20)) = 0;
+  *((volatile u8 *) (p + 0x20)) = zero;
 }
 #pragma scheduling on
 #pragma pop
