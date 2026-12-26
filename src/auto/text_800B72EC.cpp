@@ -9401,7 +9401,7 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fft32Transform(s32 arg0, void *arg1) {
+/* 32-point fixed-point FFT: permute the 32 samples into the scratch block, run the stride-16/8/4/2/1 butterfly stages with the sFft32Twiddles table, then unscramble the result into out (the DC/mirrored bins and the two spectrum halves). */ extern "C" s32 fft32Transform(s32 arg0, void *arg1) {
     s32 sp[0x20];
     s32 temp_r0;
     s32 temp_r0_3;
