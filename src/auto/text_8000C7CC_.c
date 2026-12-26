@@ -11,7 +11,7 @@ extern s32 isChallengeTaskActive(void);
 extern s32 handleMenuInputAlternate(s32);
 
 extern void fn_8000C964(void);
-extern void fn_8000CD24(void);
+extern void drawPauseMenuAudioPanel(void);
 extern u32 isMenuSlotSelectable(s32);
 extern s32 isMenuSlotEnabled(void);
 extern char lbl_80558A7C[];
@@ -273,7 +273,7 @@ extern "C" void fn_8000D1DC(void) {
     setCameraProjection(lbl_80560218, lbl_8056021C, lbl_80560220);
     drawSolidQuad(0x7F000000, lbl_80560224, lbl_80560228, lbl_8056022C, lbl_80560230);
     if (audioFlagD != 0) {
-        fn_8000CD24();
+        drawPauseMenuAudioPanel();
         return;
     }
     if (menuSaveObject != 0) {
@@ -591,7 +591,7 @@ struct ConfigService {
 };
 #pragma push
 #pragma scheduling 603
-extern "C" void fn_8000CD24(void) {
+extern "C" void drawPauseMenuAudioPanel(void) {
     struct ConfigService {
         virtual void slot0();
         virtual void *lookup(const char *);
