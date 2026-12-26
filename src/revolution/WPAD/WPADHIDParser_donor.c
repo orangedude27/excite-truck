@@ -678,6 +678,11 @@ void __a1_20_status_report(u8 chan, u8* data)
     OSRestoreInterrupts(enable);
 }
 
+/* Handle a 0x21 (user-data / register-read) HID report: latch the button bits,
+ * keep the read's error/address/length bytes, store the returned bytes at
+ * (addr - base) of the pending read, and once the whole read has arrived fetch
+ * the device config, extension config/type or game info and fire the command
+ * callback with the transfer result. */
 void wpadProcessDataReport(u8 chan, u8* data)
 {
     WPADControlBlock* p_wpd;
@@ -691,7 +696,7 @@ void wpadProcessDataReport(u8 chan, u8* data)
     u8 len;
     s16 offset;
     int i;
-    s32 status;
+    s32 result;
 
     enable = OSDisableInterrupts();
     p_wpd = _wpdcb[chan];
@@ -739,32 +744,32 @@ void wpadProcessDataReport(u8 chan, u8* data)
         {
             DEBUGPrint("base addr: %08x\n", p_wpd->wmReadAddr);
             DEBUGPrint("length   : %d\n", p_wpd->wmReadLength);
-            status = p_wpd->wmReadErr < 0 ? WPAD_CETRANSFER : WPAD_CESUCCESS;
+            result = p_wpd->wmReadErr < 0 ? WPAD_CETRANSFER : WPAD_CESUCCESS;
 
             if ((p_wpd->wmReadAddr == 0 && p_wpd->oldFw == FALSE) || (p_wpd->wmReadAddr == WM_ADDR_MEM_176C && p_wpd->oldFw == TRUE))
             {
-                getDevConfig(chan, status, p_status, data);
+                getDevConfig(chan, result, p_status, data);
             }
             if (p_wpd->wmReadAddr == WM_REG_EXTENSION_CONFIG)
             {
-                getExtConfig(chan, status);
+                getExtConfig(chan, result);
             }
             if (p_wpd->wmReadAddr == WM_REG_EXTENSION_DEV_MODE)
             {
-                getExtType(chan, status);
+                getExtType(chan, result);
             }
             if (p_wpd->wmReadAddr == 0x2A)
             {
-                getGameInfo(chan, status, 0);
+                getGameInfo(chan, result, 0);
             }
             if (p_wpd->wmReadAddr == 0x2A + sizeof(WPADMEMGameInfo))
             {
-                getGameInfo(chan, status, 1);
+                getGameInfo(chan, result, 1);
             }
 
             if (p_wpd->cmdBlkCallback)
             {
-                p_wpd->cmdBlkCallback(chan, status);
+                p_wpd->cmdBlkCallback(chan, result);
                 p_wpd->cmdBlkCallback = NULL;
             }
             p_wpd->status = WPAD_ERR_OK;
