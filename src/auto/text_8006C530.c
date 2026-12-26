@@ -117,8 +117,7 @@ typedef struct {
 extern u8 gkiTaskIdStub(void);
   extern char gkiErrStrBufSizeTooBig[];
   extern char l2capLogW4L2caConRspEvtStr[];
-  void rfc_send_buf_uih();
-void rfc_process_mx_message();
+  void rfc_process_mx_message();
 
 /* logical struct used for decoding RFCOMM MX frames (see rfc_int.h) */
 typedef struct {
