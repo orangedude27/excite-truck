@@ -1929,6 +1929,10 @@ extern "C" void Abend_Panic(char *, ...);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
+/* Per-frame update of the controller-selection screen: every 10th tick re-check
+ * both pads and reset a panel whose controller has been disconnected, recompute
+ * the "both pads selected" mode, then run each panel's show/hide state machine
+ * and queue the "no controllers" selection result. */
 extern "C" void MRoll_updateControllerScreen(void *screen) {
     register unsigned panelIndex;
     s32 bothSelected;
