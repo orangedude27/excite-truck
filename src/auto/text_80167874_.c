@@ -306,6 +306,7 @@ extern void initPickupRecord(s32 *);
 extern int *destroyPickupRecord(int *, int);
 #pragma push
 #pragma processor 750
+#pragma scheduling 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void initPickupManager(void) {
