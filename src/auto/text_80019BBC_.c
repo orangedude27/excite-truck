@@ -127,7 +127,7 @@ struct TruckDraw {
     }
 };
 
-extern "C" void* fn_80019C68(int arg0) {
+extern "C" void* TruckDraw_createRecord(int arg0) {
  struct Res {
   virtual void *get(void*);
   virtual void v1();
@@ -224,7 +224,7 @@ extern "C" float queryFloatOrDefault(void *obj, int index, float fallback) {
 
 #pragma opt_unroll_loops off
 /* Tears down one truck-draw record (one of the 0x48-byte entries built by
- * fn_80019C68): drops the shared TrackMarker, resets every ring-challenge map
+ * TruckDraw_createRecord): drops the shared TrackMarker, resets every ring-challenge map
  * marker, then releases the record's own textures and TruckDraw.  Each texture
  * id is left at -2 so a second call cannot release it again. */
 extern "C" void TruckDraw_destroyRecord(int *record) {

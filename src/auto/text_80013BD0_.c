@@ -358,7 +358,7 @@ extern u8 lbl_80558B80;
 extern void *ArtSetGet(void *);
 extern void *RegisterTextureByName(void *, s32);
 extern void LoadBoolOptionValue(s32, void *, void *);
-extern void *fn_80019C68(s32);
+extern void *TruckDraw_createRecord(s32);
 extern s32 getRecordEntryCount(void);
 extern void *createSaveObject(void *);
 #pragma push
@@ -381,7 +381,7 @@ extern void *createSaveObject(void *);
     *(s32 *)(self + 4) = index;
     self[0x4C] = 0;
     LoadBoolOptionValue(5, &lbl_80558B80, self + 0x4C);
-    *(void **)(self + 0x48) = fn_80019C68(index);
+    *(void **)(self + 0x48) = TruckDraw_createRecord(index);
     if (getRecordEntryCount() == 1)
         *(void **)(self + 0x50) = createSaveObject(nameTable + 0x178);
     else
@@ -649,13 +649,12 @@ s32 isLapDisplayReversed(void) { return 0; }
 s32 fn_80014AE4(void)
 {
   char var_r7;
-  s32 var_r6;
+  s32 var_r6 = 0;
   s32 result;
   s32 var_r9;
-  char var_r8;
+  s32 var_r8;
   s32 *new_var;
   void *temp_r11;
-  var_r6 = 0;
   if (((*((s32 *) (((u8 *) sRaceState) + 4))) == 1) && ((*((s32 *) (((u8 *) (*((void **) (((u8 *) sRaceState) + 0x30)))) + 0x10))) > 0))
   {
     var_r6 = 1;
