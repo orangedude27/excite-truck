@@ -378,7 +378,7 @@ static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
 
 #pragma push
 #pragma processor 750
-#pragma scheduling on
+#pragma scheduling 603
 #pragma pool_strings off
 #pragma readonly_strings off
 #pragma cplusplus on
@@ -462,7 +462,7 @@ extern "C" void fn_80181AFC(void)
         alternateTruckParams[3] = turboBurn;
     }
 
-    lbl_8055A3B5 = 0;
+    lbl_8055A3B5 = false;
 }
 #pragma opt_propagation reset
 #pragma pop
