@@ -138,11 +138,11 @@ extern "C" void fn_80292698(void) {
     float angle;
 
     angle = getGameTimeSeconds();
-    i = 0;
     p = rotationAxisTable;
+    i = 0;
     for (; i < 6; ++i, p += 0x34) {
         float axis[3];
-        float z, y, x, s, c, t, tx, ty, xx, yy, zz, magnitude;
+        float y, magnitude, z, x, s, c, t, tx, ty, xx, yy, zz;
         float scale = angle * *(float *)(p + 0xC);
         axis[0] = *(float *)(p + 0x0) * scale;
         axis[1] = *(float *)(p + 0x4) * scale;
@@ -150,9 +150,9 @@ extern "C" void fn_80292698(void) {
         magnitude = PSVECMag(axis);
         if (magnitude > 0.0001f) {
             float inverse = 1.0f / magnitude;
-            z = inverse * axis[2];
-            y = inverse * axis[1];
             x = inverse * axis[0];
+            y = inverse * axis[1];
+            z = inverse * axis[2];
             s = (float)sin(magnitude);
             c = (float)cos(magnitude);
             xx = x * x;
@@ -161,7 +161,7 @@ extern "C" void fn_80292698(void) {
             ty = t * y;
             yy = y * y;
             *(float *)(p + 0x10) = c + t * xx;
-            *(float *)(p + 0x14) = ((s * z)) + ((y * tx));
+            *(float *)(p + 0x14) = (y * tx) + (s * z);
             *(float *)(p + 0x18) = (z * tx) - (s * y);
             *(float *)(p + 0x1C) = (y * tx) - (s * z);
             *(float *)(p + 0x20) = c + t * yy;
@@ -375,13 +375,13 @@ extern double __fabs(double);
 #pragma opt_lifetimes off
 int fn_80292BA8(float *arg0, float *arg1, float *__restrict arg2, float *arg3) {
     float delta[3];
-    float x = arg2[0];
     float y = arg2[1];
-    float z = arg2[2];
+    float x = arg2[0];
     float a0 = arg0[0];
     float t0 = a0 - x;
-    float t1;
+    float z = arg2[2];
     float t2;
+    float t1;
     double absd;
     register float firstDot, secondDot;
     register float ay, az, nx, s1, k, abs2, s2;
@@ -841,224 +841,177 @@ void *initEffectCarColors(void *effect) {
     return dst;
 }
 #pragma cplusplus off
-void updateCarChunks(void *arg0)
+void updateCarChunks(void *effect)
 {
-  struct Rec
-  {
-    unsigned int copy[9];
-    float x;
-    float y;
-    float z;
-    float vx;
-    float vy;
-    float vz;
-    float age;
-    short idx;
-    unsigned char pad0[2];
-    s32 mode;
-    unsigned char b48;
-    unsigned char type;
-    unsigned char b4a;
-    unsigned char pad1;
-  };
-  struct Tpl
-  {
-    unsigned int copy[9];
-  };
-  extern void noopTerrainChunkScaleHook(void *, void *, float, float);
-  extern void noopTerrainChunkHook();
-  extern int fn_80292BA8(float *, float *, float *, float *);
-  extern float lbl_805644D4;
-  extern float lbl_805644D8;
-  extern float lbl_805644F8;
-  extern float lbl_80564500;
-  extern float lbl_805644FC;
-  unsigned char type;
-  extern float lbl_80564504;
-  extern float lbl_80564508;
-  extern void *lbl_8055C958;
-  extern unsigned char rotationAxisTable[];
-  extern void *lbl_8055C964;
-  register float smallF;
-  float two;
-  register float dt2;
-  float oneF;
-  float outer;
-  float gravF;
-  float scale2;
-  register float ageDt;
-  register float zeroF;
-  float scale;
-  struct Rec *out;
-  float gravTerm;
-  struct Rec *cur;
-  float dt;
-  long iter;
-  struct Tpl *src;
-  int mode;
-  unsigned kept;
-  float tmp[9];
-  float par[3];
-  short entry;
-  int zeroI;
-  unsigned r0;
-  s32 temp;
-  dt = readFrameTime(arg0);
-  scale = lbl_805644F8 * dt;
-  scale2 = lbl_805644D4 - scale;
-  noopTerrainChunkScaleHook(lbl_8055C958, lbl_8055C964, scale, lbl_805644F8);
-  scale = scale2;
-  zeroF = lbl_805644D8;
-  oneF = lbl_805644D4;
-  gravF = lbl_80564500;
-  dt2 = lbl_805644F8;
-  two = lbl_80564504;
-  smallF = lbl_80564508;
-  outer = lbl_805644FC;
-  cur = (struct Rec *) (((unsigned char *) arg0) + 0x2C);
-  out = cur;
-  kept = 0;
-  iter = 0;
-  goto check_loop;
-  body:
-  {
-    register float age;
-    age = cur->age;
-    if (age < zeroF)
+    struct Vec3
     {
-      goto next;
-    }
-    if (age >= outer)
+        float x;
+        float y;
+        float z;
+    };
+    struct RotMat
     {
-      goto next;
-    }
-    do_work:
-    ageDt = age + dt;
+        struct Vec3 a;
+        struct Vec3 b;
+        struct Vec3 c;
+    };
+    struct Chunk
+    {
+        struct RotMat rot;
+        struct Vec3 pos;
+        struct Vec3 vel;
+        float age;
+        short idx;
+        unsigned char pad0[2];
+        int mode;
+        unsigned char modelSlot;
+        unsigned char type;
+        unsigned char b4a;
+        unsigned char pad1;
+    };
+    extern void noopTerrainChunkScaleHook(void *, void *, float, float);
+    extern void noopTerrainChunkHook(void);
+    extern int fn_80292BA8(float *, float *, float *, float *);
+    extern void *lbl_8055C958;
+    extern void *lbl_8055C964;
+    extern unsigned char rotationAxisTable[];
 
-    temp = cur->mode;
-    mode = temp;
-    type = cur->type;
-    tmp[6] = cur->vx * scale;
-    tmp[7] = cur->vy * scale;
-    tmp[8] = cur->vz * scale;
-    gravTerm = (dt * gravF) * (*((float *) (((unsigned char *) arg0) + 4)));
-    tmp[7] = tmp[7] - gravTerm;
-    ((unsigned int *) tmp)[3] = ((((((((unsigned int *) cur)[9] & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-    ((unsigned int *) tmp)[4] = ((unsigned int *) cur)[10];
-    ((unsigned int *) tmp)[5] = ((unsigned int *) cur)[11];
-    entry = cur->idx;
-    if (mode == 2)
+    float dt;
+    float scale;
+    float ageDt;
+    float scale2;
+    struct Chunk *cur;
+    struct Chunk *out;
+    int kept;
+    int iter;
+
+    dt = readFrameTime(effect);
+    scale2 = 0.2f * dt;
+    scale = 1.0f - scale2;
+    noopTerrainChunkScaleHook(lbl_8055C958, lbl_8055C964, scale2, 0.2f);
+    cur = (struct Chunk *) (((unsigned char *) effect) + 0x2C);
+    kept = 0;
+    iter = 0;
+    out = cur;
+    for (; iter < *((int *) (((unsigned char *) effect) + 0x2FAC)); iter++, cur++)
     {
-      tmp[3] = tmp[3] + (tmp[6] * dt);
-      tmp[4] = tmp[4] + (tmp[7] * dt);
-      tmp[5] = tmp[5] + (tmp[8] * dt);
-      ((unsigned int *) tmp)[0] = ((unsigned int *) tmp)[3];
-      ((unsigned int *) tmp)[1] = ((unsigned int *) tmp)[4];
-      ((unsigned int *) tmp)[2] = ((unsigned int *) tmp)[5];
-      par[0] = zeroF;
-      par[1] = oneF;
-      par[2] = zeroF;
-      zeroI = 0;
-      if (queryGroundFromPoint(&entry, tmp, (unsigned) par, &zeroI) != 0)
-      {
-        if (fn_80292BA8(tmp + 3, tmp + 6, tmp, par) != 0)
+        float age = cur->age;
+        unsigned char type;
+        int mode;
+        struct Vec3 vel;
+        struct Vec3 pos;
+        struct Vec3 nextPos;
+        float par[3];
+        int zeroI;
+        short entry;
+        int r0;
+        struct RotMat *src;
+
+        if (age < 0.0f || age >= 5.0f)
         {
-          type = (unsigned char) ((int (*)(int)) randomIntBelow)(6);
-          if (tmp[7] < dt2)
-          {
-            ageDt = lbl_805644D8;
-            mode = 1;
-          }
+            continue;
         }
-      }
-      else
-      {
-        mode = 3;
-      }
-      goto write_out;
-    }
-    if (mode == 3)
-    {
-      tmp[3] = tmp[3] + (tmp[6] * dt);
-      tmp[4] = tmp[4] + (tmp[7] * dt);
-      tmp[5] = tmp[5] + (tmp[8] * dt);
-      goto write_out;
-    }
-    if (ageDt < two)
-    {
-      if (ageDt > zeroF)
-      {
-        tmp[4] = tmp[4] - (dt * smallF);
-      }
-      tmp[6] = zeroF;
-      tmp[7] = zeroF;
-      tmp[8] = zeroF;
-    }
-    write_out:
-    out->x = tmp[3];
 
-    out->y = tmp[4];
-    out->z = tmp[5];
-    r0 = 0;
-    if ((((s32) mode) == 2) || (mode == 3))
-    {
-      r0 = 1;
-    }
-    if (r0)
-    {
-      src = (struct Tpl *) ((((unsigned char *) rotationAxisTable) + (type * 0x34)) + 0x10);
-    }
-    else
-    {
-      src = (struct Tpl *) cur;
-    }
-    kept += 1;
-    {
-      unsigned int a;
-      unsigned int b;
-      b = src->copy[1];
-      a = src->copy[0];
-      out->copy[1] = b;
-      out->copy[0] = (unsigned) a;
-      a = src->copy[2];
-      out->copy[2] = a;
-      a = src->copy[3];
-      b = src->copy[4];
-      out->copy[3] = a;
-      out->copy[4] = b;
-      a = src->copy[5];
-      out->copy[5] = a;
-      a = src->copy[6];
-      b = src->copy[7];
-      out->copy[6] = a;
-      out->copy[7] = b;
-      a = src->copy[8];
-      out->copy[8] = a;
-    }
-    out->vx = tmp[6];
-    out->vy = tmp[7];
-    out->vz = tmp[8];
-    out->age = ageDt;
-    out->idx = entry;
-    out->mode = mode;
-    out->b48 = cur->b48;
-    out->type = type;
-    out->b4a = cur->b4a;
-    out += 1;
-  }
+        ageDt = age + dt;
+        mode = cur->mode;
+        type = cur->type;
+        vel.x = cur->vel.x * scale;
+        vel.y = cur->vel.y * scale;
+        vel.z = cur->vel.z * scale;
+        vel.y -= (9.81f * dt) * (*((float *) (((unsigned char *) effect) + 4)));
+        pos = cur->pos;
+        entry = cur->idx;
 
-  next:
-  iter += 1;
+        if (mode == 2)
+        {
+            pos.x += vel.x * dt;
+            pos.y += vel.y * dt;
+            pos.z += vel.z * dt;
+            nextPos = pos;
+            par[0] = 0.0f;
+            par[1] = 1.0f;
+            par[2] = 0.0f;
+            zeroI = 0;
+            if (queryGroundFromPoint(&entry, &nextPos, par, &zeroI) != 0)
+            {
+                if (fn_80292BA8((float *) &pos, (float *) &vel, (float *) &nextPos, par) != 0)
+                {
+                    type = (unsigned char) ((int (*)(int)) randomIntBelow)(6);
+                    if (vel.y < 0.2f)
+                    {
+                        ageDt = 0.0f;
+                        mode = 1;
+                    }
+                }
+            }
+            else
+            {
+                mode = 3;
+            }
+        }
+        else if (mode == 3)
+        {
+            pos.x += vel.x * dt;
+            pos.y += vel.y * dt;
+            pos.z += vel.z * dt;
+        }
+        else
+        {
+            if (ageDt < 2.0f)
+            {
+                if (ageDt > 0.0f)
+                {
+                    pos.y -= dt * 0.0762f;
+                }
+                vel.x = 0.0f;
+                vel.y = 0.0f;
+                vel.z = 0.0f;
+            }
+            else
+            {
+                continue;
+            }
+        }
 
-  cur += 1;
-  check_loop:
-  if (iter < (*((int *) (((unsigned char *) arg0) + 0x2FAC))))
-  {
-    goto body;
-  }
+        out->pos.x = pos.x;
+        out->pos.y = pos.y;
+        out->pos.z = pos.z;
+        r0 = 0;
+        if (mode == 2)
+        {
+            goto set_r0;
+        }
+        if (mode == 3)
+        {
+            set_r0:
+            r0 = 1;
+        }
+        if (r0)
+        {
+            src = (struct RotMat *) ((((unsigned char *) rotationAxisTable) + (type * 0x34)) + 0x10);
+        }
+        else
+        {
+            src = &cur->rot;
+        }
+        kept++;
+        out->rot.a = src->a;
+        out->rot.b = src->b;
+        out->rot.c = src->c;
+        out->vel.x = vel.x;
+        out->vel.y = vel.y;
+        out->vel.z = vel.z;
+        out->age = ageDt;
+        out->idx = entry;
+        out->mode = mode;
+        out->modelSlot = cur->modelSlot;
+        out->type = type;
+        out->b4a = cur->b4a;
+        out++;
+    }
 
-  *((int *) (((unsigned char *) arg0) + 0x2FAC)) = kept;
-  noopTerrainChunkHook();
+    *((int *) (((unsigned char *) effect) + 0x2FAC)) = kept;
+    noopTerrainChunkHook();
 }
 #pragma pop
 
