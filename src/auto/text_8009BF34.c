@@ -5958,7 +5958,7 @@ void bta_dm_acl_change_cback(u8 *bd_addr, s32 unused1, s32 unused2, s32 unused3,
     }
 }
 
-extern u8 lbl_803150C8[];
+extern u8 timerStoppedStr[];
 extern u8 getBtmAclDiscReason(void);
 extern void bta_dm_discover_next_device(void);
 extern void signalBtaDmDisableEvent(void);
@@ -6012,7 +6012,7 @@ s2done:
         sBtaDmSearch[0x78] = 0;
         if (sBtaDmSearch[0x79] != 0) {
             if (sBtaTraceLevel >= 4)
-                bteLogMsg0(0x503, lbl_803150C8);
+                bteLogMsg0(0x503, timerStoppedStr);
             btaSysStopTimer((s32)(sBtaDmSearch + 0x40));
             bta_dm_discover_next_device();
         }

@@ -1680,7 +1680,7 @@ extern void bta_dm_rssi_cback(unsigned char *);
 extern void bta_dm_link_quality_cback(unsigned char *);
 
 
-extern u8 lbl_803150C8[];
+extern u8 timerStoppedStr[];
 extern u8 getBtmAclDiscReason(void);
 extern void bta_dm_discover_next_device(void);
 extern void signalBtaDmDisableEvent(void);
