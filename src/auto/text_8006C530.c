@@ -2,6 +2,13 @@
  * 0 enable, 1 disable, 2 open, 3 close, 4 set-report, 5 get-report,
  * 6 set-protocol, 7 get-protocol, 8 set-idle, 9 get-idle, 10 get-dcsp,
  * 11 add-device, 12 remove-device, 13 unplug; 3/15/6/18 are their formats. */
+/* Report lines of the BTA HID-host event callback (wudHhEventCallback), one per
+ * BTA_HH_* event it logs: Str0..Str18 are, in order, BTA_HH_ENABLE_EVT,
+ * DISABLE_EVT, OPEN_EVT, "handle/addr" format, "error code" format, CLOSE_EVT,
+ * "device handle / status" format, SET_RPT_EVT, GET_RPT_EVT, SET_PROTO_EVT,
+ * GET_PROTO_EVT, SET_IDLE_EVT, GET_IDLE_EVT, GET_DCSP_EVT, ADD_DEV_EVT,
+ * "result/handle/addr" format, RMV_DEV_EVT, VS_UNPLUG_EVT and the link-num
+ * warning. */
 static char sWudHhStr0[] = "BTA_HH_ENABLE_EVT\n";
 static char sWudHhStr1[] = "BTA_HH_DISABLE_EVT\n";
 static char sWudHhStr2[] = "BTA_HH_OPEN_EVT\n";
