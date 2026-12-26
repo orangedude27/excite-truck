@@ -9753,7 +9753,7 @@ tBTM_STATUS BTM_WritePageTimeout(UINT16 timeout) {
 
 /* Reads stored link key(s) for bdAddr (or all if NULL) via HCI and invokes completionCb when done. */
 tBTM_STATUS BTM_ReadStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb) {
-    extern char lbl_80316290[];
+    extern char btmReadStoredLinkKeyStr[];
     extern u8 lbl_80559064;
     extern u8 lbl_8055906C;
     BD_ADDR tempBdAddr;
@@ -9769,7 +9769,7 @@ tBTM_STATUS BTM_ReadStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb) {
     if (btmControlBlock[0x27C0] >= 4) {
         bteLogMsg1(
             0xD0003,
-            lbl_80316290,
+            btmReadStoredLinkKeyStr,
             readAll ? (u16)&lbl_80559064 : (u16)&lbl_8055906C
         );
     }
