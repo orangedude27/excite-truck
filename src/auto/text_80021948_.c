@@ -23,13 +23,64 @@ struct SubBlock {
 void tipsCameraDefaultCtor(void) {
 }
 
+static void SubBlock_split(SubBlock *ths, unsigned int sz) {
+    unsigned int origsize = ths->size & ~7;
+    int isfree = !(ths->size & 2);
+    int isprevalloc = ths->size & 4;
+    SubBlock *np = (SubBlock *)((unsigned char *)ths + sz);
+    Block *bp = (Block *)(((unsigned int)ths->block & ~1) | 1);
+    int this_alloc;
+
+    ths->block = bp;
+    ths->size = sz;
+    if (isprevalloc)
+        ths->size |= 4;
+    this_alloc = !isfree;
+    if (this_alloc) {
+        ths->size |= 2;
+        np->size |= 4;
+    } else {
+        ((unsigned int *)np)[-1] = sz;
+    }
+    np->block = bp;
+    origsize -= sz;
+    np->size = origsize;
+    if (this_alloc)
+        np->size |= 4;
+    if (this_alloc) {
+        np->size |= 2;
+        *(unsigned int *)((unsigned char *)np + origsize) |= 4;
+    } else {
+        *(unsigned int *)((unsigned char *)np + origsize - 4) = origsize;
+    }
+    if (isfree) {
+        np->next = ths->next;
+        np->next->prev = np;
+        np->prev = ths;
+        ths->next = np;
+    }
+}
+
+static void Block_unlink(Block *ths, SubBlock *sb) {
+    SubBlock **st = (SubBlock **)((unsigned char *)ths + (ths->size & ~7) - 4);
+    if (*st == sb)
+        *st = sb->next;
+    if (*st == sb) {
+        *st = 0;
+        ths->max_size = 0;
+    } else {
+        sb->next->prev = sb->prev;
+        sb->prev->next = sb->next;
+    }
+}
+
 void *Block_subBlock(void *arg0, unsigned int size, unsigned int *outMax) {
     unsigned int *heap = (unsigned int *)arg0;
+    unsigned int *head;
     unsigned int *blk;
     unsigned int *newb;
-    unsigned int *head;
     unsigned int cur, maxSize;
-    unsigned int w0, t, rem;
+    unsigned int w0, rem, t;
     int hasNext, nextBit;
     unsigned char *end;
 
@@ -52,6 +103,7 @@ void *Block_subBlock(void *arg0, unsigned int size, unsigned int *outMax) {
         }
     }
     if (cur - size >= 0x50) {
+      unsigned int *newb;
         newb = (unsigned int *)((unsigned char *)blk + size);
         w0 = blk[0];
         t = (blk[1] & ~1) | 1;
