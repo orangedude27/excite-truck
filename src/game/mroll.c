@@ -18,7 +18,7 @@ extern void *findCarStatsRecord(void *, s32, s32 *, s32);
 extern s32 setMenuIconSelectionValue(void *, void *);
 extern char lbl_8034287C[];
 extern double lbl_80563750;
-extern u8 lbl_8055F1FC;
+extern u8 sSelectionResultReady;
 extern s32 lbl_8055F200;
 extern float gZeroF32;
 extern char sCarIconArtName[];
@@ -976,8 +976,8 @@ void *MRollCarIcon_init(void *icon, s32 id, s32 *valuePtr, s32 owner) {
 }
 
 /* If a pending result flag is set, copy its value to outResult and return 1; otherwise return 0. */
-/* MRoll getter: if a pending selection result is queued (flag lbl_8055F1FC), copy its code from lbl_8055F200 into outResult and return 1; otherwise return 0. */ s32 MRoll_getPendingResult(s32 *outResult) {
-    if (lbl_8055F1FC != 0) {
+/* MRoll getter: if a pending selection result is queued (flag sSelectionResultReady), copy its code from lbl_8055F200 into outResult and return 1; otherwise return 0. */ s32 MRoll_getPendingResult(s32 *outResult) {
+    if (sSelectionResultReady != 0) {
         *outResult = lbl_8055F200;
         return 1;
     }
@@ -1017,7 +1017,7 @@ s32 MRollBothControllersReady(void) {
     return ready;
 }
 
-extern u8 lbl_8055F1FC;
+extern u8 sSelectionResultReady;
 extern s32 lbl_8055F200;
 extern float gZeroF32;
 extern char sCarIconArtName[];
@@ -1759,7 +1759,7 @@ void MRoll_initControllerScreen(void *arg0, s32 arg1)
     unsigned refreshIndex;
     struct MRollSlot *slot;
 
-    *((volatile u8 *)(&lbl_8055F1FC)) = 0;
+    *((volatile u8 *)(&sSelectionResultReady)) = 0;
     base = (u8 *)arg0;
     outer = 0;
     do {
@@ -2135,7 +2135,7 @@ off_child_check:
     }
     *(u8 *)((u8 *)arg0 + 0x58) = (u8)mode;
     if (MRollBothControllersReady() == 0) {
-        lbl_8055F1FC = 1;
+        sSelectionResultReady = 1;
         lbl_8055F200 = 0;
     }
 }
@@ -2171,7 +2171,7 @@ s32 fn_80242F68(void *arg0, s32 arg1) {
             *(s32 *)(slot + 0x34) -= 1;
             if (*(s32 *)(slot + 0x34) == 1) {
                 if (active == 0) {
-                    lbl_8055F1FC = 1;
+                    sSelectionResultReady = 1;
                     lbl_8055F200 = 0;
                 } else {
                     suppressUiKeySound();
@@ -2201,7 +2201,7 @@ upd_check0:
                 if (i < *(s32 *)(obj + 0x2C)) goto upd_body0;
             }
         } else {
-            lbl_8055F1FC = 1;
+            sSelectionResultReady = 1;
             lbl_8055F200 = 0;
         }
         break;
@@ -2228,7 +2228,7 @@ mode_b_ok:
 mode_done:;
             if (mode != 0) {
                 if (channel == 0) {
-                    lbl_8055F1FC = 1;
+                    sSelectionResultReady = 1;
                     lbl_8055F200 = 2;
                 } else {
                     suppressUiKeySound();
