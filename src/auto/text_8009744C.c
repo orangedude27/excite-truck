@@ -11326,7 +11326,7 @@ static inline void btm_pm_cont_rswitch_inl(u8 *link, u8 *conn, u16 handle, u8 st
    mode/interval state and any pending request modes, notify registered mode-change callbacks,
    then finish a pending encryption or role-switch on the link and invoke the deferred callback. */
 void btm_pm_proc_mode_change(u8 status, u16 handle, u8 mode, u16 interval) {
-    extern char lbl_80316530[];
+    extern char btmModeChangeUnsniffStr[];
     extern tBTM_STATUS btm_pm_snd_md_req(UINT8, int, tBTM_PM_PWR_MD *);
     union AddrConv { u32 u; u8 *p; };
     u8 *acl, *pmState, *regEntry, *dev, *addr, *link;
@@ -11339,7 +11339,7 @@ void btm_pm_proc_mode_change(u8 status, u16 handle, u8 mode, u16 interval) {
     if (mode == 0 && *(u16 *)(acl + 0x38) != 0 && (u8)btm_num_sco_links_active() == 0) {
         *(u16 *)(acl + 0x38) = 0;
         if (btmControlBlock[0x27c0] >= 5)
-            bteLogMsg2(0xD0004, lbl_80316530, handle, *(u16 *)(acl + 0x36));
+            bteLogMsg2(0xD0004, btmModeChangeUnsniffStr, handle, *(u16 *)(acl + 0x36));
         btsnd_hcic_change_conn_type(*(u16 *)(acl + 0x34), *(u16 *)(acl + 0x36));
     }
     pmState = btmControlBlock + aclIndex * 0x22;
