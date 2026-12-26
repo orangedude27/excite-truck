@@ -82,6 +82,26 @@ struct CamC_80269BB0 {
     short h1ec;
     float f1f0, f1f4;
     M12C_80269BB0 m1f8;
+    inline CamC_80269BB0(const CamC_80269BB0 &o)
+        : nw(o.nw), sc(o.sc), pad188(o.pad188) {
+        w0 = o.w0; w4 = o.w4; f8 = o.f8; fc = o.fc;
+        w10 = o.w10; w14 = o.w14; w18 = o.w18; w1c = o.w1c; w20 = o.w20; w24 = o.w24;
+        v28 = o.v28; v34 = o.v34; v40 = o.v40;
+        w4c[0] = o.w4c[0]; w4c[1] = o.w4c[1]; w4c[2] = o.w4c[2];
+        m58_rot = o.m58_rot; m58_pos = o.m58_pos;
+        m88_rot = o.m88_rot; m88_pos = o.m88_pos;
+        wb8 = o.wb8; fbc = o.fbc;
+        mc0_rot = o.mc0_rot; mc0_pos = o.mc0_pos;
+        mf0_rot = o.mf0_rot; mf0_pos = o.mf0_pos;
+        v120[0] = o.v120[0]; v120[1] = o.v120[1];
+        b138 = o.b138; b139 = o.b139; f13c = o.f13c;
+        w140 = o.w140; w144 = o.w144; w148 = o.w148; w14c = o.w14c; w150 = o.w150;
+        f154 = o.f154; f158 = o.f158; f15c = o.f15c;
+        f18c = o.f18c; f190 = o.f190; f194 = o.f194; f198 = o.f198; f19c = o.f19c; f1a0 = o.f1a0;
+        m1a4 = o.m1a4; f1d4 = o.f1d4;
+        w1d8 = o.w1d8; w1dc = o.w1dc; w1e0 = o.w1e0; w1e4 = o.w1e4; w1e8 = o.w1e8;
+        h1ec = o.h1ec; f1f0 = o.f1f0; f1f4 = o.f1f4; m1f8 = o.m1f8;
+    }
 };
 #pragma cplusplus reset
 #pragma pop
