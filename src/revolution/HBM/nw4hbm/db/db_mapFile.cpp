@@ -393,6 +393,8 @@ static bool QuerySymbolToSingleMapFile_(MapFile* pMapFile, u32 address, u8* strB
         if (DVDFastOpen(pMapFile->fileEntry, &sFileInfo)) {
             sFileLength = sFileInfo.size;
             GetCharPtr_ = &GetCharOnDvd_;
+            /* The map text on disc is addressed through the 0x80000000-based address
+               space (the reader masks that bit off), so start the scan at that base. */
             ret = QuerySymbolToMapFile_(reinterpret_cast<u8*>(OS_BOOT_INFO.diskID.game), pMapFile->moduleInfo, address,
                                         strBuf, strBufSize);
 
