@@ -2245,7 +2245,7 @@ typedef struct {
     u16 shorts2[16];
 } WUDInitClearView;
 
-s32 fn_8006A460(s32 arg0) {
+s32 wudInit(s32 arg0) {
     register u8 *var_r6;
     u32 temp_r10;
     s32 temp_r26;
