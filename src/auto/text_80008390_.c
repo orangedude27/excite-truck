@@ -79,7 +79,7 @@ extern s32 readLatestKey(void);
 extern void getInputNibble(void);
 extern s32 findContextLeagueIndex(void);
 extern s32 Abend_Log(void *, ...);
-extern void fn_80008F98(void);
+extern void updateDebugReplay(void);
 extern void updateUiAnimationClock(s32);
 extern void startDspIfIdle(void);
 extern s32 getOverlayFadeValue(void);
@@ -530,7 +530,7 @@ void updateReplayOverlay(s32 inputAction) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80008F98(void)
+void updateDebugReplay(void)
 {
   char buf[0x50];
   char tmp[0x30];
@@ -869,7 +869,7 @@ skip16:
             var15 = 0;
         check54:
             if ((s32)(unsigned short)var15 == 0x54)
-                fn_80008F98();
+                updateDebugReplay();
             if (var22 == 0 && lbl_8055D37A != 0) {
                 if ((unsigned short)var15 != 0) {
                     s32 cur = p27[1];
