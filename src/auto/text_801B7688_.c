@@ -143,7 +143,7 @@ void applyPathSample(int placement, int pathFollower, int startType, float heigh
         samples[2].fraction = samples[0].fraction;
         samples[2].tag = samples[0].tag;
     }
-    fn_801B7760(placement, (int)&samples[2], heightOffset, angle);
+    ((void (*)(int, const void *, float, float))fn_801B7760)(placement, &samples[2], heightOffset, angle);
 }
 #pragma pop
 
