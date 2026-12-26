@@ -2450,10 +2450,7 @@ extern "C" void setVoicePlaybackRate(AxVoice *voice, float rate) {
     }
 }
 
-extern float panMax;
-extern float panMin;
 extern float lbl_80560F54;
-extern float volumeMin;
 extern "C" void setVoicePan(void *arg0, float arg1) {
     /* Clamp pan to [-1,1] and store at +0x128, marking dirty flag 0x20 at +0x123. */
     #define kPanMax    panMax
