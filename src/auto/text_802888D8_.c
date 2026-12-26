@@ -238,22 +238,24 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
         temp = (float *)((char *)arg0 + (arg1 * 0xC));
         vector = temp;
         if (&frame[6] == vector) {
-            float y = vector[1];
-            float m3 = matrix[3];
-            float m0 = matrix[0];
-            float x = vector[0];
-            float m4 = matrix[4];
-            float z = vector[2];
-            float m1 = matrix[1];
-            float m6 = matrix[6];
-            float m7 = matrix[7];
+            const float *m = matrix;
+            const float *v = vector;
+            float y = v[1];
+            float m3 = m[3];
+            float m0 = m[0];
+            float x = v[0];
+            float m4 = m[4];
+            float z = v[2];
+            float m1 = m[1];
+            float m6 = m[6];
+            float m7 = m[7];
             {
                 float m2, m5;
-                m5 = matrix[5];
-                temp2 = matrix[2];
+                m5 = m[5];
+                temp2 = m[2];
                 m2 = temp2;
                 {
-                    float m8 = matrix[8];
+                    float m8 = m[8];
                     frame[6] = (z * m6) + ((x * m0) + (m3 * y));
                     frame[7] = (z * m7) + ((x * m1) + (y * m4));
                     frame[8] = (z * m8) + ((x * m2) + (y * m5));
@@ -408,6 +410,12 @@ int fn_80288BF0(int arg0, int arg1, int arg2) {
         return ((int (*)(int, float *, void *, float, float))emitEffectEntryFullSpread)(*(int *)((char *)arg0 + 0x68), &frame[0], (char *)matrix + 0x34, t1, t2);
     }
 }
+#pragma pop
+
+#pragma push
+#pragma processor 750
+#pragma scheduling on
+#pragma use_lmw_stmw off
 
 extern int sceneObjectMatchesName();
 extern void getModelEffectVector(float *, void *, int, int);
