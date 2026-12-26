@@ -1874,7 +1874,7 @@ void bta_hh_get_acl_q_info(void);
 #pragma pop
 void bta_hh_write_dev_act(void *p_dev, void *p_msg);
 
-extern char lbl_803156D0[];
+extern char noResourceHidHostConnStr[];
 
 
 /* BTA-HID device maintenance request, this BTE revision's tBTA_HH_MAINT_DEV

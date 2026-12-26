@@ -7574,7 +7574,7 @@ void BTA_HhClose(s16 devHandle) {
     }
 }
 
-extern char lbl_803156D0[];
+extern char noResourceHidHostConnStr[];
 /* Open HID host connection to a device: build and send BTA_HH_API_OPEN_EVT, or log if no buffer. */
 void BTA_HhOpen(const u8 *dev_bda, s8 proto_mode, s8 sec_mask) {
     u8 *p_buf = GKI_getbuf(0x10);
@@ -7587,7 +7587,7 @@ void BTA_HhOpen(const u8 *dev_bda, s8 proto_mode, s8 sec_mask) {
         bdAddrCopy(p_buf + 8, dev_bda);
         btaPostTaskMsg(p_buf);
     } else if (sBtaTraceLevel >= 1) {
-        bteLogMsg0(0x500, lbl_803156D0);
+        bteLogMsg0(0x500, noResourceHidHostConnStr);
     }
 }
 

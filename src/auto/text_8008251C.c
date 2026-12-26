@@ -1985,7 +1985,7 @@ extern void bta_hh_get_acl_q_info(void);
 extern void bta_hh_cback(u8 arg0, u8 arg1, u32 arg2, BT_HDR *arg3);
 
 
-extern char lbl_803156D0[];
+extern char noResourceHidHostConnStr[];
 extern void BTA_HhOpen(const u8 *dev_bda, s8 proto_mode, s8 sec_mask);
 
 
