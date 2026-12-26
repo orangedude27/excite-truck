@@ -716,7 +716,7 @@ extern "C" f32 lbl_80564730, lbl_80564748, lbl_8056474C, lbl_80564750;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling off
+#pragma scheduling on
 extern "C" void fn_802A1F88(void *arg0) {
     register f32 step;
     register f32 bound;
@@ -825,7 +825,8 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
     p = *(unsigned char**)arg1 + arg2 * 0x3c;
     if (*(f32*)((char*)arg1 + 8) > lbl_80564754) return;
     if (!(*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758)) {
-        if (*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758) {
+        if (!(*(f32*)(p + 0x94) * *(f32*)(p + 0x94) < lbl_80564758)) {
+        } else {
             return;
         }
         flag = 1;
@@ -887,8 +888,6 @@ extern "C" f32 lbl_80564788;
 #pragma push
 #pragma cplusplus off
 void fn_802A2434(void *arg0, void *arg1) {
-    f32 __repair_pin_0;
-    f32 __repair_pin_1;
     struct Vec3 { f32 x, y, z; };
     f32 now;
     s32 count;
@@ -911,6 +910,7 @@ void fn_802A2434(void *arg0, void *arg1) {
         f32 spread;
         f32 m3, m4, m5, z, o;
         f32 cs, sn;
+        f32 *pRot;
         s32 i;
 
         GetCarSnapshot(idx);
@@ -930,36 +930,40 @@ void fn_802A2434(void *arg0, void *arg1) {
         PSVECCrossProduct(&mat[3], up, &mat[0]);
         PSVECCrossProduct(&mat[0], &mat[3], &mat[6]);
 
+        pRot = rot;
         cs = (f32)cos(3.1415927f / (f32)count);
         sn = (f32)sin(3.1415927f / (f32)count);
-        rot[0] = cs; rot[1] = 0.0f; rot[2] = -sn;
-        rot[3] = 0.0f; rot[4] = 1.0f; rot[5] = 0.0f;
-        rot[6] = sn; rot[7] = 0.0f; rot[8] = cs;
-
-        vel[0] = 0.5f * *(f32 *)((char *)arg1 + 0xC);
-        vel[1] = 0.0f;
-        vel[2] = 0.5f * *(f32 *)((char *)arg1 + 0x14);
-
-        pos = *(struct Vec3 *)arg1;
-        pos.y += 0.35f;
+        {
+            f32 vz = 0.5f * *(f32 *)((char *)arg1 + 0x14);
+            f32 vx = 0.5f * *(f32 *)((char *)arg1 + 0xC);
+            f32 z0 = 0.0f;
+            f32 o1 = 1.0f;
+            f32 nsn = -sn;
+            pos = *(struct Vec3 *)arg1;
+            rot[0] = cs; rot[1] = z0; rot[2] = nsn;
+            rot[3] = z0; rot[4] = o1; rot[5] = z0;
+            rot[6] = sn; rot[7] = z0; rot[8] = cs;
+            vel[0] = vx; vel[1] = z0; vel[2] = vz;
+            pos.y += 0.35f;
+        }
 
         i = 0;
-if (i < count) {
-do {
+        if (i < count)
+        for (; i < count; i++) {
             v1[0] = vel[0] + mat[0] * spread;
             v1[1] = vel[1] + mat[1] * spread;
             v1[2] = vel[2] + mat[2] * spread;
             v2[0] = vel[0] + mat[0] * (-spread);
             v2[1] = vel[1] + mat[1] * (-spread);
             v2[2] = vel[2] + mat[2] * (-spread);
-            p[0] = pos.x + mat[0] * (__repair_pin_0 = 0.15f);
-            p[1] = pos.y + mat[1] * (__repair_pin_0 = 0.15f);
-            p[2] = pos.z + mat[2] * (__repair_pin_0 = 0.15f);
+            p[0] = pos.x + mat[0] * 0.15f;
+            p[1] = pos.y + mat[1] * 0.15f;
+            p[2] = pos.z + mat[2] * 0.15f;
             ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v1);
 
-            p[0] = pos.x + mat[0] / (__repair_pin_1 = 2.0f);
-            p[1] = pos.y + mat[1] / (__repair_pin_1 = 2.0f);
-            p[2] = pos.z + mat[2] / (__repair_pin_1 = 2.0f);
+            p[0] = pos.x + mat[0] * 0.5f;
+            p[1] = pos.y + mat[1] * 0.5f;
+            p[2] = pos.z + mat[2] * 0.5f;
             ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v1);
 
             p[0] = pos.x + mat[0] * (-0.15f);
@@ -972,10 +976,8 @@ do {
             p[2] = pos.z + mat[2] * (-0.5f);
             ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v2);
 
-            mulMat33_802A2434(mat, mat, rot);
-i++;
-} while (i < count);
-}
+            mulMat33_802A2434(mat, mat, pRot);
+        }
         *(f32 *)((char *)arg0 + (*(s32 *)((char *)arg1 + 0x28) << 4) + 0x1C) = now;
     }
 }
@@ -1538,10 +1540,12 @@ extern "C" void fn_802A36D0(void *effectGroup, const void *terrain, s32 entryInd
         return;
     }
     if (*(f32 *)(wheel + 0x98) < 5.0f) {
-        if (*(f32 *)(wheel + 0x94) < 10.0f) {
-            return;
+        if (!(*(f32 *)(wheel + 0x94) < 10.0f)) {
+            goto emit;
         }
+        return;
     }
+emit:
     f32 sign = (*(f32 *)(wheel + 0x70) > 0.0f) ? 1.0f : -1.0f;
     f32 vel[3];
     f32 vx = *(f32 *)(car + 0x34);
@@ -1640,20 +1644,20 @@ extern "C" void fn_802A3990(const void *arg0, const void *arg1, int arg2)
     return;
   }
   {
-    f32 sx = (*((f32 *) (p + 0x70)) > 0.0f) ? 1.0f : -1.0f;
-    f32 sz = (*((f32 *) (p + 0x94)) > 0.0f) ? 1.0f : -1.0f;
-    f32 z = (*((f32 *) (p + 0x78))) - (sz * 0.4f);
+    f32 sx = ((*((f32 *) (p + 0x70))) > 0.0f) ? 1.0f : -1.0f;
+    f32 sz = ((*((f32 *) (p + 0x94))) > 0.0f) ? 1.0f : -1.0f;
+    f32 z = (*((f32 *) (p + 0x78))) - (0.4f * sz);
     f32 y = 0.25f + (*((f32 *) (p + 0x74)));
     f32 x = *((f32 *) (p + 0x70));
     v[0] = x;
     v[1] = y;
     v[2] = z;
     {
-      const unsigned char *m = *((unsigned char **) arg1);
-      MtxMultVecLocal(m, v, v);
-      v[0] += *((f32 *) (m + 0x24));
-      v[1] += *((f32 *) (m + 0x28));
-      v[2] += *((f32 *) (m + 0x2C));
+      p = *((unsigned char **) arg1);
+      MtxMultVecLocal(p, v, v);
+      v[0] += *((f32 *) (p + 0x24));
+      v[1] += *((f32 *) (p + 0x28));
+      v[2] += *((f32 *) (p + 0x2C));
     }
     obj = *((unsigned char **) arg1);
     k = 2.5f;
@@ -1894,7 +1898,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
         f32 midTime;
     };
     struct Params {
-        u32 count;
+        s32 count;
         f32 lifetime;
         f32 f08;
         f32 f0c;
@@ -1938,19 +1942,19 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
         f32 f64;
     };
 
-    register f32 r2Slope2;
-    register f32 r2Slope1;
-    register f32 r2MidTime;
-    register f32 r2Mid;
-    register f32 r2Start;
-    register f32 r1Slope2;
-    register f32 r1Slope1;
-    register f32 r1MidTime;
-    register f32 r1Start;
-    register f32 p28;
-    register f32 gravity;
-    register f32 p24;
-    register f32 p20;
+    f32 r2Slope2;
+    f32 r2Slope1;
+    f32 r2MidTime;
+    f32 r2Mid;
+    f32 r2Start;
+    f32 r1Slope2;
+    f32 r1Slope1;
+    f32 r1MidTime;
+    f32 r1Start;
+    f32 p28;
+    f32 gravity;
+    f32 p24;
+    f32 p20;
     register f32 p1c;
     register f32 p18;
     register f32 p14;
@@ -1965,7 +1969,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     void *entries = operatorNewArray((count << 5) + 0x10, lbl_80349A98);
     entries = constructNewArray(entries, noopParticleEntryInit, 0, 0x20, count);
 
-    one = 1.0f;
+    one = lbl_80564730;
     p04 = ((const Params *)arg1)->lifetime;
     invLifetime = one / p04;
     p08 = ((const Params *)arg1)->f08;
@@ -1976,7 +1980,7 @@ extern "C" void *fn_802A42C8(void *arg0, void *arg1, s32 arg2)
     p1c = ((const Params *)arg1)->f1c;
     p20 = ((const Params *)arg1)->f20;
     p24 = ((const Params *)arg1)->f24;
-    gravity = 9.81f;
+    gravity = lbl_80564838;
     gravity *= ((const Params *)arg1)->f2c;
     p28 = ((const Params *)arg1)->f28;
     r1Start = ((const Params *)arg1)->ramp1.start;
