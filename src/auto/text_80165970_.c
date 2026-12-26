@@ -30,7 +30,7 @@ extern "C" {
     double atof(const char *);
     char *strchr(const char *, int);
     float getDifficultySettingFloat(const char *);
-    extern char lbl_8055A170, lbl_8055A178, lbl_8055A180, lbl_8055A188;
+    extern char strConfigKey, lbl_8055A178, lbl_8055A180, lbl_8055A188;
     extern float lbl_805618A4, lbl_805618A8, lbl_805618AC, lbl_805618B0, lbl_805618B4;
     extern float lbl_805618B8, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
 }
@@ -289,7 +289,7 @@ extern "C" void loadTuningParams(void **arg0) {
     float scale;
     float value;
 
-    obj = ((Dummy80165B78 *)arg0)->getObject(&lbl_8055A170);
+    obj = ((Dummy80165B78 *)arg0)->getObject(&strConfigKey);
     value = obj->getFloat("switchline_lon");
     *(float *)((char *)&gTuningParams + 0x28) = value;
     value = obj->getFloat("crazyline_lon");
@@ -571,49 +571,52 @@ void fn_801662FC(void)
 
 #pragma push
 extern void *initAutomationEntry(void *);
+#pragma push
 #pragma processor gekko
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-void fn_801663C8(int count, const void *records, const void *config)
+#pragma cplusplus on
+extern "C" void fn_801663C8(int count, const void *records, const void *config)
 {
-  typedef struct Entry
+  struct Entry
   {
     int id;
-    signed char flag;
+    bool flag;
     char pad[0x83];
-  } Entry;
-  typedef struct Holder
+  };
+  struct Holder
   {
     Entry *entries;
     int used;
     int count;
     Entry *base;
-  } Holder;
-  typedef struct Record
+  };
+  struct Record
   {
     int type;
     char pad[0x74];
-  } Record;
+  };
   char *strings = lbl_8032FCC0;
-  void *obj;
+  Dummy80165B78 *obj;
   Holder *holder;
   void *array;
   int i;
   float value;
   int notDefault;
-  int type;
   Entry *p;
   lbl_8055E324 = computeContestTotalTime((int) config);
   loadOrbitTuning();
-  obj = *((void **) (((char *) getContestSlotEntry(*getRaceStateBlock())) + 0x20));
-  value = (*((float (***)(void *, char *, float)) obj))[10](obj, strings + 0x270, *((float *) (((char *) (&gTuningParams)) + 0xC)));
+  obj = *((Dummy80165B78 **) (((char *) getContestSlotEntry(*getRaceStateBlock())) + 0x20));
+  value = obj->getFloatDefault(strings + 0x270, *((float *) (((char *) (&gTuningParams)) + 0xC)));
   *((float *) (((char *) (&gTuningParams)) + 0xC)) = value;
   Abend_Log(strings + 0x280, *((float *) (((char *) (&gTuningParams)) + 8)), (float) ((double) value), *((float *) (((char *) (&gTuningParams)) + 4)), *((float *) (&gTuningParams)));
-  holder = (0, operatorNew(16, 0x2A0 + strings));
+  holder = (Holder *)(0, operatorNew(16, 0x2A0 + strings));
   if (holder)
   {
+    void **temp;
     array = constructNewArray(operatorNewArray((count * 0x88) + 16, &lbl_8055A190), (void (*)(void *)) initAutomationEntry, 0, 0x88, count);
-    *((void **) holder) = array;
+    temp = (void **) holder;
+    *temp = array;
     *((int *) (((char *) holder) + 8)) = count;
     *((int *) (((char *) holder) + 4)) = 0;
     *((void **) (((char *) holder) + 12)) = array;
@@ -622,17 +625,17 @@ void fn_801663C8(int count, const void *records, const void *config)
   *((int *) (((char *) holder) + 4)) = 0;
   for (i = 0; i < count; i++)
   {
-    notDefault = ((Record *) records)[i].type == 0x50;
+    bool isSpecial = ((const Record *) records)[i].type == 0x50;
     p = &((Holder *)((0, *((Holder **) (&gAutomationList)))))->entries[((Holder *)((0, *((Holder **) (&gAutomationList)))))->used++];
     p->id = i;
-    p->flag = (signed char) notDefault;
+    p->flag = isSpecial;
   }
 
-  gAutomationEnabled = (notDefault = (*((int *) (((char *) config) + 4))) != 0x180304);
+  gAutomationEnabled = (notDefault = (*((const int *) (((const char *) config) + 4))) != 0x180304);
   gFinishWarningShown = 0;
   *((int *) (&gRegionContainer)) = 0;
 }
-#pragma processor 750
+#pragma cplusplus off
 /* Clear one 0x88-byte automation (LFO) entry, copy the tuning parameter's
  * initial value and randomise its half period from RNG slot 3, then set the
  * LFO range from the tuning amplitude.  The unused max value and pad locals are
