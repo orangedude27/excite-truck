@@ -225,11 +225,11 @@ void fn_802E9CF0(void) {
     char *state;
     *(void *volatile *)(base + 0xC4) = base + 0xD8;
     *(void *volatile *)(config + 4) = base + 0x218;
-    state = base + 0xB8;
     *(volatile short *)(config + 8) = 4;
     *(volatile short *)(config + 10) = 4;
     *(volatile long *)(config + 12) = 1;
     *(void *volatile *)(state + 4) = config;
+    state = base + 0xB8;
     if (initVfSystem(0x20000, state, config) != 0)
         Abend_Panic(strings + 0x14C);
     if (registerStatusCallbacks(0, mp3SdInsertedCallback, Mp3SdCardRemovedCallback) != 0)
@@ -542,9 +542,9 @@ extern "C" long *fn_802EA834(long arg0, long *arg1) {
             destination[0x1F] = 0;
         }
     } else {
-        arg0 *= 0x610;
+        long off = arg0 * 0x610;
         base = globalBase + 0x1218;
-        base += arg0;
+        base += off;
         copy = base + 0x200;
         boundedSprintf(buffer, 0x40A, &lbl_8055D294, base, copy);
         ((long (*)(char *, ...))Abend_Log)(messageBase + 0x280, buffer);
@@ -1113,12 +1113,11 @@ void initMp3Music(void)
   extern void fn_802EAB28(void);
   extern void fn_802E9EB8(void);
   int i;
-  int j;
   float f;
   char *strBase = (char *)&lbl_8034E260;
 
-  lbl_8055D260 = -1;
-  lbl_8055D264 = 0xAC44;
+  *(volatile int *)&lbl_8055D260 = -1;
+  *(volatile int *)&lbl_8055D264 = 0xAC44;
   lbl_8055D25C = *(volatile int *)&lbl_8055D264;
   gPendingTrackMusicSong = (void *) (-1);
   mp3DecodeBuffer = (int) operatorNewArray(0xED80, strBase + 0x6BC);
@@ -1143,18 +1142,21 @@ void initMp3Music(void)
     }
     spuSetVoicePan(((volatile int *)&spuChannelSlots)[i], f);
   }
-  for (i = 0; i < 2; i++)
   {
-    spuSetVoiceVolume((&spuChannelSlots)[i], lbl_805651C4);
-    spuSetVoiceRate((&spuChannelSlots)[i], lbl_805651C4);
-    spuChannelStartLoop((&spuChannelSlots)[i]);
+    int j;
+    for (j = 0; j < 2; j++)
+    {
+      spuSetVoiceVolume((&spuChannelSlots)[j], lbl_805651C4);
+      spuSetVoiceRate((&spuChannelSlots)[j], lbl_805651C4);
+      spuChannelStartLoop((&spuChannelSlots)[j]);
+    }
   }
   gSoundEnabled = 0;
   OSInitMutex(&lbl_805584A0);
   fn_802E9CF0();
   InitSDFileSystemHandle();
-  gMp3ThreadRunning = 1;
-  gMp3ThreadExited = 0;
+  *(volatile char *)&gMp3ThreadRunning = 1;
+  *(volatile char *)&gMp3ThreadExited = 0;
   if (OSCreateThread(lbl_805584B8, fn_802EAB28, 0, lbl_805544A0 + 0x3FE0, 0x3FE0, 14, 1) == 0)
   {
     Abend_Panic(strBase + 0x6E0);
