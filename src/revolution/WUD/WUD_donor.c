@@ -2877,10 +2877,11 @@ void WUDSearchCallback(tBTA_DM_SEARCH_EVT event, tBTA_DM_SEARCH* pData) {
     }
 }
 
-void WUDVendorSpecificCallback(UINT8 len, UINT8* pData) {
-#pragma unused(len)
+/* Handle WUD vendor-specific events: pairing, link-key deletion, SI port status and watchdog resets. */
+void WUDVendorSpecificCallback(UINT8 eventLen, UINT8* eventData) {
+#pragma unused(eventLen)
 
-    u8 event = pData[0];
+    u8 event = eventData[0];
     WUDCB* p = &_wcb;
 
     switch (event) {
@@ -2897,13 +2898,13 @@ void WUDVendorSpecificCallback(UINT8 len, UINT8* pData) {
     }
 
     case WUD_VSE_SI_PORT_STATUS: {
-        DEBUGPrint("VSE:- SI_PORT_STATUS  status = %d\n", pData[1]);
-        p->serialPortStatus = pData[1];
+        DEBUGPrint("VSE:- SI_PORT_STATUS  status = %d\n", eventData[1]);
+        p->serialPortStatus = eventData[1];
         break;
     }
 
     case WUD_VSE_WATCH_DOG_RESET_HW: {
-        DEBUGPrint("VSE:- WATCH_DOG_RESET  HW error = %d\n", pData[1]);
+        DEBUGPrint("VSE:- WATCH_DOG_RESET  HW error = %d\n", eventData[1]);
         OSPanic("WUD.c", 0xD9C, "MODULE FATAL ERROR\n");
         break;
     }
