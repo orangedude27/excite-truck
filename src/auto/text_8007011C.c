@@ -2112,7 +2112,7 @@ extern u8 getBtmAclDiscReason(void);
 
 #pragma optimization_level 4
 
-extern char lbl_80315F24[];
+extern char btmDelayVariationLogStr[];
 #pragma opt_lifetimes reset
 
 static __inline u8 *btm_find_dev_by_addr_rssi_80068D68(BD_ADDR bd_addr) {

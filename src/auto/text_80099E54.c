@@ -8591,7 +8591,7 @@ s32 setAclChangeCallback(s32 callback)
     return 0;
 }
 
-extern char lbl_80315F24[];
+extern char btmDelayVariationLogStr[];
 #pragma opt_lifetimes reset
 void btm_qos_setup_complete(UINT8 status, UINT16 handle, FLOW_SPEC *p_flow) {
     tBTM_CMPL_CB *p_cb = *(tBTM_CMPL_CB **)(btmControlBlock + 0x618);
@@ -8609,7 +8609,7 @@ void btm_qos_setup_complete(UINT8 status, UINT16 handle, FLOW_SPEC *p_flow) {
             qossu.flow.latency = p_flow->latency;
             qossu.flow.delay_variation = p_flow->delay_variation;
             if (*(volatile u8 *)(btmControlBlock + 0x27C0) >= 5) {
-                ((void (*)(u32, void *, u32))bteLogMsg1)(0xD0004, lbl_80315F24, p_flow->delay_variation);
+                ((void (*)(u32, void *, u32))bteLogMsg1)(0xD0004, btmDelayVariationLogStr, p_flow->delay_variation);
             }
         }
         (*p_cb)((void *)&qossu);

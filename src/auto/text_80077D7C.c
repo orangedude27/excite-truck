@@ -1977,7 +1977,7 @@ u16 BTM_GetNumAclLinks(void)
 #pragma optimization_level 3
 #pragma optimization_level 4
 
-extern char lbl_80315F24[];
+extern char btmDelayVariationLogStr[];
 #pragma opt_lifetimes reset
 static __inline u8 *btm_find_dev_by_addr_rssi_80068D68(BD_ADDR bd_addr) {
     u8 *p_dev_rec = btmControlBlock + 0x34;
