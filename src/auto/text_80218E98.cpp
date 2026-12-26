@@ -5703,14 +5703,14 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
         u8 pad0[4]; s32 x; s32 y; u8 padC[4]; s32 end;
         u8 pad14[0x230]; Child *child; s32 texture; s32 overlay; s32 state; s32 flag;
     };
-    Object *self = (Object *)arg0;
-    Child *child;
-    s32 childBase;
     s32 left;
     s32 right;
     s32 top;
     s32 bottom;
     s32 color;
+    Child *child;
+    s32 childBase;
+    Object *self = (Object *)arg0;
     gxCanvasSwitch(arg1);
     if (self->flag == 0) {
         clipImageHalvesVertical(arg1, self->texture, self->x, self->y,
@@ -5750,10 +5750,10 @@ extern "C" void fn_80221544(void *arg0, s32 arg1) {
         } else {
             s32 scroll = ((Vf78 *)arg0)->get();
             f32 scale = (f32)scroll / (f32)childBase;
-            left = self->x + (s32)(scale * (f32)self->child->offset) + 5;
-            right = self->x + (s32)(scale * (f32)(self->child->offset + self->child->length)) - 5;
             bottom = self->end - 1;
             top = self->y + 1;
+            left = self->x + (s32)(scale * (f32)self->child->offset) + 5;
+            right = self->x + (s32)(scale * (f32)(self->child->offset + self->child->length)) - 5;
             if (right - 1 > left + 1 && bottom - 1 > top + 1) {
                 if (self->overlay != 0) {
                     s32 diff = gxGetImageHeight(self->texture) - gxGetImageHeight(self->overlay);
@@ -6669,7 +6669,11 @@ extern "C" void notifySelectionChanged(void);
 extern "C" void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
 extern "C" f32 lbl_805634F4;
 extern "C" f32 lbl_80563534;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void fn_80223280_screen_touch(f32, f32) {}
+#pragma pop
 #pragma push
 #pragma processor 750
 extern "C" void fn_80223280(void *arg0, s32 arg1)
@@ -6714,8 +6718,8 @@ extern "C" void fn_80223280(void *arg0, s32 arg1)
     }
 
     i = *self->selPtr;
-    (f32)(*(volatile s32 *)&screenWidthPx);
-    (f32)(*(volatile s32 *)&screenHeightPx);
+    (void)((f64)(*(volatile s32 *)&screenWidthPx) + 0.0);
+    (void)((f64)(*(volatile s32 *)&screenHeightPx) + 0.0);
     f32 left = selX - self->widths[i] / 2.0f - self->padX / 2.0f + 4.0f;
     f32 boxH = self->scale * (f32)fontGlyphHeight((void *)self->font) + 2.0f;
     f32 boxW = self->padX + self->widths[i];
@@ -8964,12 +8968,10 @@ extern "C" void fn_802272D4(void *arg0) {
             }
         }
         f32 *m = *(f32 **)(p + 0x260);
-        f32 zero = 0.0f;
-        f32 one = 1.0f;
-        m[0] = one; m[1] = zero; m[2] = zero; m[3] = zero; m[4] = one; m[5] = zero; m[6] = zero; m[7] = zero; m[8] = one; m[9] = zero; m[10] = zero; m[11] = zero;
-        v.x = (f32)-screenWidthPx / 2.0f;
-        v.y = (f32)-screenHeightPx / 2.0f;
+        m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f; m[4] = 1.0f; m[5] = 0.0f; m[6] = 0.0f; m[7] = 0.0f; m[8] = 1.0f; m[9] = 0.0f; m[10] = 0.0f; m[11] = 0.0f;
         v.z = 0.0f;
+        v.x = (f32)-screenWidthPx * 0.5f;
+        v.y = (f32)-screenHeightPx * 0.5f;
         m = *(f32 **)(p + 0x260);
         LocalRot::mul(m, (RotV3 *)(u32)&v, (RotV3 *)(u32)&r);
         m[9] += r.x; m[10] += r.y; m[11] += r.z;
