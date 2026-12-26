@@ -591,6 +591,9 @@ struct ConfigService {
 };
 #pragma push
 #pragma scheduling 603
+/* Audio sub-panel of the pause menu: open the panel's audio node and draw its
+ * art set, then place the localized name of the currently selected audio player
+ * slot at that entry's screen position, and flush everything queued. */
 extern "C" void drawPauseMenuAudioPanel(void) {
     struct ConfigService {
         virtual void slot0();
@@ -599,39 +602,40 @@ extern "C" void drawPauseMenuAudioPanel(void) {
         virtual void *open(const char *);
         virtual void *find(const char *);
     };
-    ConfigService *service;
+    ConfigService *panel;
     u8 *base = lbl_802FC058;
-    void *object;
+    void *node;
+    void *entry;
     void *temp;
     f32 out0;
     f32 out1;
     s32 names[2];
 
-    service = (ConfigService *)menuSaveObject;
-    if (service == 0) return;
-    object = service->open((const char *)base + 0xFC);
-    if (object != 0) {
+    panel = (ConfigService *)menuSaveObject;
+    if (panel == 0) return;
+    node = panel->open((const char *)base + 0xFC);
+    if (node != 0) {
         temp = ((ConfigService *)*(volatile void ***)&menuSaveObject)->find((const char *)base + 0x108);
-        drawUiFrameArtSet(object, 0x96FFFFFF, (s32)temp);
+        drawUiFrameArtSet(node, 0x96FFFFFF, (s32)temp);
     }
     ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x118);
     drawEntryText();
-    temp = ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x12C);
-    if (temp == 0) return;
+    entry = ((ConfigService *)*(volatile void ***)&menuSaveObject)->lookup((const char *)base + 0x12C);
+    if (entry == 0) return;
     names[0] = sAudioSlotNameKey0;
     names[1] = sAudioSlotNameKey1;
-    ((void (*)(f32 *, f32 *, f32, f32, s32))gameToScreenPosition)(&out0, &out1, *(f32 *)((u8 *)temp + 4), *(f32 *)((u8 *)temp + 8), *(s32 *)((u8 *)temp + 0xC));
-    s32 name = getLocalizedText(names[menuAudioSlot]);
-    f32 t10 = *(f32 *)((u8 *)temp + 0x10);
+    ((void (*)(f32 *, f32 *, f32, f32, s32))gameToScreenPosition)(&out0, &out1, *(f32 *)((u8 *)entry + 4), *(f32 *)((u8 *)entry + 8), *(s32 *)((u8 *)entry + 0xC));
+    s32 slotName = getLocalizedText(names[menuAudioSlot]);
+    f32 entryScale = *(f32 *)((u8 *)entry + 0x10);
     ((void (*)(s32, s32, f32, f32, f32, f32, const char *, ...))drawWordWrappedText)(
-        *(s32 *)((u8 *)temp + 0x18),
-        *(s32 *)((u8 *)temp + 0x14),
-        t10,
+        *(s32 *)((u8 *)entry + 0x18),
+        *(s32 *)((u8 *)entry + 0x14),
+        entryScale,
         out0,
         out1,
-        *(f32 *)((u8 *)object + 0x10) - lbl_80560248,
+        *(f32 *)((u8 *)node + 0x10) - lbl_80560248,
         lbl_80558A70,
-        name);
+        slotName);
     flushQueuedDrawing();
 }
 #pragma pop
