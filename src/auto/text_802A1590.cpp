@@ -729,13 +729,13 @@ extern "C" void fn_802A1F88(void *arg0) {
     f32 stepScale;
 
     rawStep = readFrameTime();
-    stepScale = 0.075f;
+    stepScale = lbl_80564748;
     p = arg0;
-    scale = 0.0005f;
+    scale = lbl_8056474C;
     i = 0;
     step = stepScale * rawStep;
-    max = 0.1f;
-    bound = 1.0f;
+    max = lbl_80564750;
+    bound = lbl_80564730;
 
     goto loop_test;
 loop_body:
@@ -744,16 +744,13 @@ loop_body:
         if (isSplashSystemActive() != 0) {
             register s32 active;
             register s32 j;
-            f32 threshold;
             wheel = (char *)obj + 0x70;
             active = 4;
             j = 0;
-            threshold = getWaterSurfaceY();
             do {
-                if (*(f32 *)(wheel + 0x10) < threshold) goto wheel_next;
-                if (*(u8 *)(wheel + 0x30) != 0) goto wheel_next;
-                --active;
-wheel_next:
+                if (*(f32 *)(wheel + 0x10) < getWaterSurfaceY() || *(u8 *)(wheel + 0x30) == 0) {
+                    --active;
+                }
                 j++;
                 wheel += 0x3C;
             } while (4 > j);
@@ -762,18 +759,24 @@ wheel_next:
         {
             f32 b = *(f32 *)((char *)obj + 0x14C);
             f32 a = *(f32 *)((char *)obj + 0x110);
-            b = (a < b) ? a : b;
-            f32 speed = *(f32 *)((char *)obj + 0x50);
-            f32 amount = scale * b;
-            speed = speed * step;
-            speed = (amount < speed) ? amount : speed;
+            f32 amount = scale * ((a > b) ? a : b);
+            f32 speed = *(f32 *)((char *)obj + 0x50) * step;
+            speed = (speed > amount) ? speed : amount;
             if (max < speed) speed = max;
-            if (*(f32 *)((char *)p + 0x14) > bound - s_floatEpsilon)
-                *(f32 *)((char *)p + 0x14) -= bound;
-            *(f32 *)((char *)p + 0x14) += speed;
-            if (*(f32 *)((char *)p + 0x18) > bound - s_floatEpsilon)
-                *(f32 *)((char *)p + 0x18) -= bound;
-            *(f32 *)((char *)p + (unsigned)0x18) += speed;
+            {
+                f32 limit = bound - s_floatEpsilon;
+                f32 val = *(f32 *)((char *)p + 0x14);
+                if (val > limit)
+                    *(f32 *)((char *)p + 0x14) = val - bound;
+                *(f32 *)((char *)p + 0x14) += speed;
+            }
+            {
+                f32 limit = bound - s_floatEpsilon;
+                f32 val = *(f32 *)((char *)p + 0x18);
+                if (val > limit)
+                    *(f32 *)((char *)p + 0x18) = val - bound;
+                *(f32 *)((char *)p + (unsigned)0x18) += speed;
+            }
         }
 skip:
         p = (char *)p + 0x10;
@@ -783,12 +786,11 @@ loop_test:
     }
 
     {
-        f64 rawRate = readFrameTime();
-        f64 finalRate = __fabs(rawRate);
-        f32 finalLimit = s_floatEpsilon;
-        if (finalLimit >= (f32)finalRate) return;
+        f32 frameDelta = __fabs(readFrameTime());
+        if (!(frameDelta <= s_floatEpsilon)) {
+            advanceParticleSystem(*(s32 *)((char *)arg0 + 0x10));
+        }
     }
-    advanceParticleSystem(*(s32 *)((char *)arg0 + 0x10));
 }
 #pragma pop
 /* Terrain-trail handler draw virtual: render the handler's particle system (pointer at +0x10) via drawParticleSystem. */ extern "C" void drawTrailHandlerParticles(void *owner) {
