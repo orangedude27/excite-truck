@@ -142,9 +142,8 @@ s32 getRealCarRecordCount(void) {
     return carMgrInfo + (carIndex * sizeof(struct CarMgrEntry));
 }
 
-/* Return the CarMgrEntry address the CarMgr slot table maps `slot` to: slots[slot] is a record index; records are 0xBC bytes. */ s32 getCarMgrEntryForSlot(s32 slot) {
-    /* Return the address of the CarMgrEntry that the CarMgrTail slot table maps
-       this slot to: slots[slot] is a record index, records are 0xBC bytes. */
+/* Return the CarMgrEntry address the CarMgrTail slot table maps this slot to:
+   slots[slot] is a record index, records are 0xBC bytes. */ s32 getCarMgrEntryForSlot(s32 slot) {
     return carMgrInfo + (*(s32 *)((u8 *)carMgrInfo + (slot << 2) + 0x5E8) * 0xBC);
 }
 
