@@ -192,7 +192,7 @@ extern "C" int parseColorProperty(void *, void *, int);
 extern "C" int getBlendChannelFlags(void *, int);
 extern "C" int fn_802CAC28(void *, int);
 extern "C" int RegisterTextureByName(void *, int);
-__declspec(section ".sdata") extern char lbl_8055C9D4[];
+__declspec(section ".sdata") extern char colorPropName[];
 __declspec(section ".sdata") extern char lbl_8055C9DC[];
 __declspec(section ".sdata") extern char lbl_8055C9EC[];
 __declspec(section ".sdata") extern char lbl_8055C9F0[];
@@ -236,7 +236,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     dst[2] = ((Node *)node)->getFloatDefault(lbl_8055C9F4, src[2]);
     dst[3] = ((Node *)node)->getFloatDefault(lbl_8055C9F8, src[3]);
     dst[4] = ((Node *)node)->getFloatDefault(lbl_8055C9FC, src[4]);
-    *word = parseColorProperty(node, lbl_8055C9D4, *(int *)((char *)arg2 + 0x14));
+    *word = parseColorProperty(node, colorPropName, *(int *)((char *)arg2 + 0x14));
 
     if (((Node *)node)->has(lbl_8055CA00)) {
         *word &= 0x00FFFFFF;
