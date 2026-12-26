@@ -356,7 +356,7 @@ extern void DrawList_beginOrthoProjection(int);
 extern unsigned short lbl_802FA008[6];
 extern Idx_80235CBC lbl_802FA020;
 __declspec(section ".data") extern float s_floatEpsilon;
-extern float lbl_805636B0;
+extern float sArtOneFloat;
 extern float lbl_805636B4;
 extern void *getCurrentUIContext(void);
 static inline int is_close(float a, float b) {
@@ -429,7 +429,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   DrawList_beginMode2Draw(drawHandle, (int) drawObj);
   color = applyGlobalBrightness(colorIndex);
   objScale = *((float *) (((char *) drawObj) + 0x38));
-  unitScale = lbl_805636B0;
+  unitScale = sArtOneFloat;
   scaleDiff = objScale - unitScale;
   if (((float) __fabs(scaleDiff)) <= s_floatEpsilon)
   {
@@ -449,8 +449,8 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
     float scale = *((float *) (((char *) drawObj) + 0x38));
     spanX = width * scale;
     spanY = height * scale;
-    x += lbl_805636B4 * (width * (lbl_805636B0 - scale));
-    y -= lbl_805636B4 * (height * (lbl_805636B0 - scale));
+    x += lbl_805636B4 * (width * (sArtOneFloat - scale));
+    y -= lbl_805636B4 * (height * (sArtOneFloat - scale));
   }
   v0 = packVertexXYZColorST(color, x, y, z, s0, t0);
   frame.v[0].a = v0.a; frame.v[0].b = v0.b; frame.v[0].c = v0.c; frame.v[0].d = v0.d; frame.v[0].e = v0.e;
@@ -493,19 +493,19 @@ void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx,
     {
         float hi, lo, a3, a2, a1, a0;
         hi = *((float *)node + 3); lo = *((float *)node + 1);
-        if (lbl_805636B0 < v1) a3 = lbl_805636B0; else a3 = v1;
+        if (sArtOneFloat < v1) a3 = sArtOneFloat; else a3 = v1;
         a3 = (a3 > sArtZeroFloat) ? a3 : sArtZeroFloat;
         n3 = lo + a3 * (hi - lo);
         hi = *((float *)node + 2); lo = *(float *)node;
-        if (lbl_805636B0 < u1) a2 = lbl_805636B0; else a2 = u1;
+        if (sArtOneFloat < u1) a2 = sArtOneFloat; else a2 = u1;
         a2 = (a2 > sArtZeroFloat) ? a2 : sArtZeroFloat;
         n2 = lo + a2 * (hi - lo);
         hi = *((float *)node + 3); lo = *((float *)node + 1);
-        if (lbl_805636B0 < v0) a1 = lbl_805636B0; else a1 = v0;
+        if (sArtOneFloat < v0) a1 = sArtOneFloat; else a1 = v0;
         a1 = (a1 > sArtZeroFloat) ? a1 : sArtZeroFloat;
         n1 = lo + a1 * (hi - lo);
         lo = *((float *)node + 2); hi = *(float *)node;
-        if (lbl_805636B0 < u0) a0 = lbl_805636B0; else a0 = u0;
+        if (sArtOneFloat < u0) a0 = sArtOneFloat; else a0 = u0;
         a0 = (a0 > sArtZeroFloat) ? a0 : sArtZeroFloat;
         n0 = hi + a0 * (lo - hi);
     }
@@ -516,7 +516,7 @@ void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx,
     DrawList_beginMode2Draw(handle, (int)obj);
     index = applyGlobalBrightness(arg2);
 
-    if ((float)__fabs(*(float *)((char *)obj + 0x38) - lbl_805636B0) <= s_floatEpsilon) {
+    if ((float)__fabs(*(float *)((char *)obj + 0x38) - sArtOneFloat) <= s_floatEpsilon) {
         skip = 1;
     } else if (x) {
         skip = 0;
@@ -527,8 +527,8 @@ void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx,
         float s = *(float *)((char *)obj + 0x38);
         sx = dx * s;
         sy = dy * s;
-        x += lbl_805636B4 * (dx * (lbl_805636B0 - s));
-        y -= lbl_805636B4 * (dy * (lbl_805636B0 - s));
+        x += lbl_805636B4 * (dx * (sArtOneFloat - s));
+        y -= lbl_805636B4 * (dy * (sArtOneFloat - s));
     }
 
     t0 = packVertexXYZColorST(index, x, y, sArtZeroFloat, n0, n1);
@@ -553,7 +553,7 @@ extern double cos(float);
 extern double sin(float);
 extern void fillVertex(void *, int, float, float, float, float, float);
 extern void DrawList_beginMode2Draw(int, int);
-extern float lbl_805636B0;
+extern float sArtOneFloat;
 extern float lbl_805636B4;
 extern unsigned short lbl_802FA014[];
 #pragma paired_single off
@@ -592,7 +592,7 @@ extern unsigned short lbl_802FA014[];
     matrix[5] = zero;
     matrix[6] = zero;
     matrix[7] = zero;
-    matrix[8] = lbl_805636B0;
+    matrix[8] = sArtOneFloat;
 
     node = ((void *(*)(void *, int))getArtPicture)(arg0, texNodeIndex);
     halfWidth = width * lbl_805636B4;
@@ -855,8 +855,8 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
     }
     if (drawHandle == -2) return;
     scale = setFloatStateStub(lbl_805636C8);
-    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uRight = sArtZeroFloat; else uRight = lbl_805636B0;
-    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uLeft = lbl_805636B0; else uLeft = sArtZeroFloat;
+    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uRight = sArtZeroFloat; else uRight = sArtOneFloat;
+    if (*(volatile unsigned char *)((char *)obj + 0x14) != 0) uLeft = sArtOneFloat; else uLeft = sArtZeroFloat;
     spanY = (float)height;
     spanX = (float)width;
     top = (float)y;
@@ -864,7 +864,7 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
     drawObj = getCurrentUIContext();
     DrawList_beginMode2Draw(drawHandle, (int)drawObj);
     color = applyGlobalBrightness(-1);
-    if ((float)__fabs(*(float *)((char *)drawObj + 0x38) - lbl_805636B0) <= s_floatEpsilon) {
+    if ((float)__fabs(*(float *)((char *)drawObj + 0x38) - sArtOneFloat) <= s_floatEpsilon) {
         scaleMatches = 1;
     } else if (left) {
         scaleMatches = 0;
@@ -872,7 +872,7 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
         scaleMatches = 0;
     }
     if (scaleMatches == 0) {
-        float one = lbl_805636B0;
+        float one = sArtOneFloat;
         float s = *(float *)((char *)drawObj + 0x38);
         left += lbl_805636B4 * (spanX * (one - s));
         top -= lbl_805636B4 * (spanY * (one - s));
@@ -883,9 +883,9 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
     frame.v[0].a = v0.a; frame.v[0].b = v0.b; frame.v[0].c = v0.c; frame.v[0].d = v0.d; frame.v[0].e = v0.e;
     v1 = packVertexXYZColorST(color, left + spanX, top, sArtZeroFloat, uRight, sArtZeroFloat);
     frame.v[1].a = v1.a; frame.v[1].b = v1.b; frame.v[1].c = v1.c; frame.v[1].d = v1.d; frame.v[1].e = v1.e;
-    v2 = packVertexXYZColorST(color, left, top - spanY, sArtZeroFloat, uLeft, lbl_805636B0);
+    v2 = packVertexXYZColorST(color, left, top - spanY, sArtZeroFloat, uLeft, sArtOneFloat);
     frame.v[2].a = v2.a; frame.v[2].b = v2.b; frame.v[2].c = v2.c; frame.v[2].d = v2.d; frame.v[2].e = v2.e;
-    v3 = packVertexXYZColorST(color, left + spanX, top - spanY, sArtZeroFloat, uRight, lbl_805636B0);
+    v3 = packVertexXYZColorST(color, left + spanX, top - spanY, sArtZeroFloat, uRight, sArtOneFloat);
     frame.v[3].a = v3.a; frame.v[3].b = v3.b; frame.v[3].c = v3.c; frame.v[3].d = v3.d; frame.v[3].e = v3.e;
     ids = *(Idx_80235CBC *)lbl_802FA008;
     DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
