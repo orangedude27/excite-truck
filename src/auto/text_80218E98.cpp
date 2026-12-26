@@ -60,7 +60,7 @@ extern "C" f32 UIStyle_getTextWidth(void *, char *);
 extern "C" s32 getUIStyleAlign(s32);
 extern "C" s32 getMenuArrowArtSet(s32);
 extern "C" f32 sArrowAlphaBase;
-extern "C" f32 lbl_8056350C;
+extern "C" f32 sArrowAlphaStep;
 extern "C" void *gLocaleInfo;
 
 extern "C" void notifySelectionChanged(void);
@@ -3817,7 +3817,7 @@ extern "C" void paintValueRows(u8 *self) {
         f32 alphaT = ((nowColor - *(f32 *)(self + 0x260)) - zeroScalar) / sArrowFadeSeconds;
         alphaFade = (alphaFade < alphaT) ? alphaFade : alphaT;
         alphaFade = (alphaFade > zeroScalar) ? alphaFade : zeroScalar;
-        color0 = ((s32)(sArrowAlphaBase + alphaFade * lbl_8056350C) << 24) | 0xFFFFFF;
+        color0 = ((s32)(sArrowAlphaBase + alphaFade * sArrowAlphaStep) << 24) | 0xFFFFFF;
     }
     ValueSource *source1 = *(ValueSource **)(self + 0x254);
     if (source1 == 0 || source1->isRow1Hidden() == 0) {
@@ -3826,7 +3826,7 @@ extern "C" void paintValueRows(u8 *self) {
         f32 alphaT = ((nowColor - *(f32 *)(self + 0x264)) - zeroScalar) / sArrowFadeSeconds;
         alphaFade = (alphaFade < alphaT) ? alphaFade : alphaT;
         alphaFade = (alphaFade > zeroScalar) ? alphaFade : zeroScalar;
-        color1 = ((s32)(sArrowAlphaBase + alphaFade * lbl_8056350C) << 24) | 0xFFFFFF;
+        color1 = ((s32)(sArrowAlphaBase + alphaFade * sArrowAlphaStep) << 24) | 0xFFFFFF;
     }
     if ((*(ValueSource **)(self + 0x254) == 0 || (*(ValueSource **)(self + 0x254))->isRow0Hidden() != 0 || (f32)__fabs((double)slide0) > *(f32 *)&s_floatEpsilon) && row0Art != 0) {
         f32 arrowWidth = getPictureWidth(row0Art, row0Style);
@@ -5069,7 +5069,7 @@ extern "C" void* __dt__Q34Game10MemoryCard8ResourceFv_8022003C(void* self, s32 s
 
 extern "C" s32 getMenuArrowArtSet(s32);
 extern "C" f32 sArrowAlphaBase;
-extern "C" f32 lbl_8056350C;
+extern "C" f32 sArrowAlphaStep;
 #pragma push
 #pragma processor 750
 extern "C" void drawValueSlider(void *arg0) {
@@ -5154,7 +5154,7 @@ extern "C" void drawValueSlider(void *arg0) {
         f32 t2 = ((timeC - *(f32 *)((u8 *)arg0 + 0x260)) - zeroScalar) / sArrowFadeSeconds;
         c = (c < t2) ? c : t2;
         c = (c > zeroScalar) ? c : zeroScalar;
-        colorA = ((s32)(sArrowAlphaBase + c * lbl_8056350C) << 24) | 0xFFFFFF;
+        colorA = ((s32)(sArrowAlphaBase + c * sArrowAlphaStep) << 24) | 0xFFFFFF;
     }
     if (scale >= oneScalar - *(f32 *)&s_floatEpsilon) {
         f32 timeD = getActiveTimeSeconds();
@@ -5162,7 +5162,7 @@ extern "C" void drawValueSlider(void *arg0) {
         f32 t2 = ((timeD - *(f32 *)((u8 *)arg0 + 0x264)) - zeroScalar) / sArrowFadeSeconds;
         c = (c < t2) ? c : t2;
         c = (c > zeroScalar) ? c : zeroScalar;
-        colorB = ((s32)(sArrowAlphaBase + c * lbl_8056350C) << 24) | 0xFFFFFF;
+        colorB = ((s32)(sArrowAlphaBase + c * sArrowAlphaStep) << 24) | 0xFFFFFF;
     }
     if (a != 0) {
         f32 e = getPictureWidth(a, enabled);
