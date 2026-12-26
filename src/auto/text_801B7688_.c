@@ -113,6 +113,8 @@ void fn_801B7760(int arg0, int arg1, float farg0, float farg1)
   setupGroundCameraFrame(arg0, &value[2], value);
   *((int *) (((char *) arg0) + 0x3C)) = 0;
 }
+#pragma pop
+#pragma scheduling on
 extern void samplePathAhead(void *, float);
 extern void samplePathAtDistance(void *, float);
 #pragma push
