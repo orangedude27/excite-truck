@@ -119,7 +119,6 @@ typedef struct UnlockableTable {
 }
 #pragma cplusplus reset
 #pragma push
-#pragma scheduling invalid_target
 #pragma cplusplus on
 extern "C" void fn_80018CCC(void) {
     struct Manager { virtual void unused(); virtual void *get(int); };
@@ -136,8 +135,8 @@ extern "C" void fn_80018CCC(void) {
     extern void *sUnlockableLimits __attribute__((section(".data")));
     extern const char lbl_80558C48[] __attribute__((section(".sdata")));
     extern s32 stricmp(const char *, const char *);
-    register char *strings = (char *)&sUnlockableItemNames;
     char *name;
+    char *strings = (char *)&sUnlockableItemNames;
     register int row;
     register int offset;
     register Item *object;
@@ -425,9 +424,15 @@ static inline char *fn_80019144_entry_inl(const char *name) {
 extern "C" s32 isUnlockableWithinLimits(s32 arg0) {
     char *entry = fn_80019144_entry_inl((const char *)arg0);
     if (entry) {
+        s32 v0;
+        s32 v1;
+        bool lower;
+        bool upper;
         if ((u8)gResetRequested != 0) return 1;
-        bool lower = *(s32 *)entry <= getAchievementStatTotalThunk(0, arg0);
-        bool upper = *(s32 *)(entry + 4) <= getAchievementStatTotalThunk(1, arg0);
+        v0 = getAchievementStatTotalThunk(0, arg0);
+        lower = *(s32 *)entry <= v0;
+        v1 = getAchievementStatTotalThunk(1, arg0);
+        upper = *(s32 *)(entry + 4) <= v1;
         return (lower || upper);
     }
     return 0;
