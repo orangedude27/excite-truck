@@ -774,20 +774,24 @@ extern int __cntlzw(unsigned int);
 extern "C" void fn_802DC71C(int arg0, int arg1) {
     extern void GXLoadTexObj(void *, int);
     int useAlt;
+    void **base;
     void *tex1;
+    int texFlag;
     void *info;
-    int wrapS;
+    
     cpulightResetGxCache();
     lbl_8055FEB4 = 0;
     bindTextureSlotToUnit(arg1, 1);
     buildViewXform();
-    tex1 = gCpuLightTextures[1];
+    base = gCpuLightTextures;
+    tex1 = base[1];
     useAlt = *((unsigned char *)tex1 + 0xCC);
     info = ((void *(*)(int))cpuLightLookupIdentityStub)(arg0);
-    *(bool *)&lbl_8055FEBB = (*((unsigned char *)info + 8) == 0x1D);
-    wrapS = GXGetTexObjWrapS((unsigned char *)gCpuLightTextures[0] + 0x24);
-    *(bool *)&lbl_8055FEB9 = (wrapS == 0x200);
-    GXLoadTexObj((unsigned char *)gCpuLightTextures[0] + 0x24, 0);
+    texFlag = *((unsigned char *)info + 8);
+    *(bool *)&lbl_8055FEBB = (texFlag == 0x1D);
+    texFlag = GXGetTexObjWrapS((unsigned char *)base[0] + 0x24);
+    *(bool *)&lbl_8055FEB9 = (texFlag == 0x200);
+    GXLoadTexObj((unsigned char *)base[0] + 0x24, 0);
     GXLoadTexObj((unsigned char *)tex1 + 0x24, 1);
     if (useAlt != 0) GXLoadTexObj((unsigned char *)tex1 + 0x78, 2);
     if (lbl_8055FEBB != 0) {
@@ -816,6 +820,8 @@ extern "C" void fn_802DC71C(int arg0, int arg1) {
 #pragma processor 750
 void fn_802DC8B4(void)
 {
+int __repair_literal;
+
   float *coordOut;
   int byteOffset;
   unsigned int *colorOut;
@@ -830,7 +836,9 @@ void fn_802DC8B4(void)
   float temp_f30;
   float temp_f29;
   g = gCpuLightBillboardBatch;
-  if ((*((int *) (g + 4))) > 0)
+__repair_literal = 0;
+
+  if ((*((int *) (g + 4))) > __repair_literal)
   {
     colors = (unsigned int *) gxAllocDisplayListBuffer(0x28);
     coords = (float *) gxAllocDisplayListBuffer(0x50);
@@ -908,7 +916,6 @@ extern float lbl_80565040, lbl_80565044, lbl_80565048, lbl_8056504C;
 #pragma push
 #pragma small_data off
 extern unsigned char gCpuLightBillboardBatch[];
-#pragma optimization_level 3
 void fn_802DCAE4(void *arg0, void *arg1, float farg0) {
     unsigned char *g;
     void *data;
