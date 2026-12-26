@@ -32,7 +32,7 @@ extern "C" {
     float getDifficultySettingFloat(const char *);
     extern char strConfigKey, strRjPlonKey, strMinSfKey, strMaxSfKey;
     extern float kCrazylineWidDefault, kLonMinus100Default, kLonMinus1000Default, kPlonMinus250Default, kTurboThrottleDefault;
-    extern float lbl_805618B8, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
+    extern float kMaxCloseLonDefault, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
 }
 class Dummy80165B78 {
 public:
@@ -267,7 +267,7 @@ extern float kLonMinus100Default;
 extern float kLonMinus1000Default;
 extern float kPlonMinus250Default;
 extern float kTurboThrottleDefault;
-extern float lbl_805618B8;
+extern float kMaxCloseLonDefault;
 extern float lbl_805618BC;
 extern float lbl_805618C0;
 extern float lbl_805618C4;
@@ -340,7 +340,7 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0x10) = obj2->getFloat("set_freq");
     *(float *)((char *)&gTuningParams + 0x14) = obj2->getFloat("set_speed");
     *(float *)((char *)&gTuningParams + 0x18) = obj2->getFloatDefault("min_close_lon", kLonMinus100Default);
-    *(float *)((char *)&gTuningParams + 0x1c) = obj2->getFloatDefault("max_close_lon", lbl_805618B8);
+    *(float *)((char *)&gTuningParams + 0x1c) = obj2->getFloatDefault("max_close_lon", kMaxCloseLonDefault);
     *(float *)((char *)&gTuningParams + 0x20) = obj2->getFloatDefault("min_close_sf", lbl_805618BC);
     *(float *)((char *)&gTuningParams + 0x24) = obj2->getFloatDefault("max_close_sf", lbl_805618C0);
     *(float *)((char *)&gTuningParams + 0x54) = getDifficultySettingFloat("orbit_speed_adjust");
