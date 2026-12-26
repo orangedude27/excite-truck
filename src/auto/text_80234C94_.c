@@ -318,7 +318,7 @@ extern Vtx_80235CBC packVertexXYZColorST(int, float, float, float, float, float)
 extern int applyGlobalBrightness(int);
 extern void DrawList_beginOrthoProjection(int);
 extern unsigned short sQuadTriIndices[6];
-extern Idx_80235CBC lbl_802FA020;
+extern Idx_80235CBC sQuadTriIndicesPadded;
 __declspec(section ".data") extern float s_floatEpsilon;
 extern float sArtOneFloat;
 extern float sArtHalfFloat;
@@ -613,7 +613,7 @@ extern unsigned short sQuadIndicesRotated[];
     frame.v[2].a = t1.a; frame.v[2].b = t1.b; frame.v[2].c = t1.c; frame.v[2].d = t1.d; frame.v[2].e = t1.e;
     t0 = packVertexXYZColorST(packedColor, x + width, y - height, z, u1, v1);
     frame.v[3].a = t0.a; frame.v[3].b = t0.b; frame.v[3].c = t0.c; frame.v[3].d = t0.d; frame.v[3].e = t0.e;
-    ids = lbl_802FA020;
+    ids = sQuadTriIndicesPadded;
     DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
     DrawList_RestoreNormalMode();
 }
