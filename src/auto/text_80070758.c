@@ -7861,7 +7861,6 @@ void bta_hh_clean_up_kdev(void *dev_cb) {
     *((u8 *)dev_cb + 0x16) = 0xFF;
 }
 
-extern u8 btmControlBlock[];
 extern u8 btmSecPinCodeReqTimeoutStr[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
