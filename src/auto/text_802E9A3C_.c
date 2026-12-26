@@ -1092,7 +1092,7 @@ void initMp3Music(void)
   extern int pcmReadPos;
   extern char gPcmBufName;
   extern char gMp3BufName;
-  extern char lbl_8055D2E8;
+  extern char gMp3SlotName;
   extern char lbl_805584A0;
   extern char lbl_805584B8[0x400];
   extern char lbl_805544A0[0x4000];
@@ -1130,7 +1130,7 @@ void initMp3Music(void)
   for (i = 0; i < 2; i++)
   {
     (&pcmReadPos)[i] = 0;
-    (&spuStreamSlots)[i] = Spu_createStreamSample(&lbl_8055D2E8, 0x7FF8, 0, readPcmStreamSamples, i);
+    (&spuStreamSlots)[i] = Spu_createStreamSample(&gMp3SlotName, 0x7FF8, 0, readPcmStreamSamples, i);
     ((volatile int *)&spuChannelSlots)[i] = spuChannelAllocate();
     if (i == 0)
     {
@@ -1161,9 +1161,9 @@ void initMp3Music(void)
   {
     Abend_Panic(strBase + 0x6E0);
   }
-  KERNEL_AddResetCallback(notifyMp3KernelReset, &lbl_8055D2E8);
+  KERNEL_AddResetCallback(notifyMp3KernelReset, &gMp3SlotName);
   OSResumeThread(lbl_805584B8);
-  addBgCallback(fn_802E9EB8, &lbl_8055D2E8);
+  addBgCallback(fn_802E9EB8, &gMp3SlotName);
 }
 #pragma pop
 extern int spuStreamSlots, mp3DecodeBuffer, mp3ChunkBuffer;
