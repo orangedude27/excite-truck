@@ -185,7 +185,7 @@ extern "C" void initDefaultBoneFields(void* elem) {
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
-extern "C" void fn_80278A64(CarObject *car, File_80279004 *file, File_80279004 *file2, s32 name)
+extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *file, File_80279004 *file2, s32 name)
 {
   char boneName[0x20];
   char wheelName[0x20];
@@ -363,7 +363,7 @@ extern "C" void* loadCarResource(s32 name, s32 arg1) {
     } else {
         boneModFile = NULL;
     }
-    fn_80278A64((CarObject*)resource, (File_80279004*)boneFile, (File_80279004*)boneModFile, (s32)resourceName);
+    loadCarBoneLayout((CarObject*)resource, (File_80279004*)boneFile, (File_80279004*)boneModFile, (s32)resourceName);
     memset(resource + 0x2138, 0, 0x300);
     if (((File_Vtable_80279004*)boneFile)->hasRes(boundsResourceName) != 0) {
         boundsRes = ((File_Vtable_80279004*)boneFile)->getRes(boundsResourceName);
