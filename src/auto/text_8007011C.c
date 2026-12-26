@@ -2279,7 +2279,7 @@ extern void btsndHcicWritePageTimeout(void *, u16);
 extern tBTM_STATUS BTM_ReadStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb);
 
 
-extern char lbl_803162BC[];
+extern char btmWriteStoredLinkKeyStr[];
 extern tBTM_STATUS BTM_WriteStoredLinkKey(UINT8 num_keys, BD_ADDR *bd_addr, LINK_KEY *link_key, tBTM_CMPL_CB *p_cb);
 
 

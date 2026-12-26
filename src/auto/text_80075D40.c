@@ -2397,7 +2397,7 @@ extern char btmWritePageTimeoutStr[]; /* "BTM: BTM_WritePageTimeout: Timeout: %d
 extern void btsndHcicWritePageTimeout(void *, u16);
 
 
-extern char lbl_803162BC[];
+extern char btmWriteStoredLinkKeyStr[];
 
 /* btm_cb's service-discovery session, the 0x1020 bytes at btm_cb + 0x658: a
  * GKI timer entry first (the search timeout, taken off the BTU timer list when

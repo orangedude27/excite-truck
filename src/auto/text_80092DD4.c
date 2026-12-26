@@ -9780,7 +9780,7 @@ tBTM_STATUS BTM_ReadStoredLinkKey(BD_ADDR bdAddr, tBTM_CMPL_CB *completionCb) {
     return BTM_NO_RESOURCES;
 }
 
-extern char lbl_803162BC[];
+extern char btmWriteStoredLinkKeyStr[];
 tBTM_STATUS BTM_WriteStoredLinkKey(UINT8 num_keys, BD_ADDR *bd_addr, LINK_KEY *link_key, tBTM_CMPL_CB *p_cb) {
     /* Write up to 11 stored link keys to the controller (HCI Write_Stored_Link_Key). */
     void *cmdBuf;
@@ -9789,7 +9789,7 @@ tBTM_STATUS BTM_WriteStoredLinkKey(UINT8 num_keys, BD_ADDR *bd_addr, LINK_KEY *l
         return BTM_BUSY;
 
     if (*(u8 *)(btmControlBlock + 0x27C0) >= 4)
-        bteLogMsg1(0xD0003, lbl_803162BC, num_keys);
+        bteLogMsg1(0xD0003, btmWriteStoredLinkKeyStr, num_keys);
 
     if (num_keys > 0xB)
         num_keys = 0xB;
