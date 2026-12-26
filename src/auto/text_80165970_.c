@@ -74,7 +74,7 @@ extern void recordTutorialProgress(int);
 extern void *operatorNew(int, void *);
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void (*)(void *), void *, int, int);
-extern float lbl_8055E324;
+extern float gContestTotalTime;
 extern unsigned char gRegionContainer;
 extern char lbl_8055A190;
 extern char lbl_8032FCC0[];
@@ -323,7 +323,7 @@ extern "C" void loadTuningParams(void **arg0) {
     } else {
         value = (float)atof(text);
     }
-    *(volatile float *)((volatile char *)&gTuningParams + 0x48) = lbl_8055E324 - value;
+    *(volatile float *)((volatile char *)&gTuningParams + 0x48) = gContestTotalTime - value;
 
     *((volatile unsigned char *)&gTuningParams + 0x4C) =
         obj->getFlag("hold_cycle_when_deviant", 1);
@@ -604,7 +604,7 @@ extern "C" void fn_801663C8(int count, const void *records, const void *config)
   float value;
   int notDefault;
   Entry *p;
-  lbl_8055E324 = computeContestTotalTime((int) config);
+  gContestTotalTime = computeContestTotalTime((int) config);
   loadOrbitTuning();
   obj = *((Dummy80165B78 **) (((char *) getContestSlotEntry(*getRaceStateBlock())) + 0x20));
   value = obj->getFloatDefault(strings + 0x270, *((float *) (((char *) (&gTuningParams)) + 0xC)));
@@ -1363,7 +1363,7 @@ unsigned char getAutomationEntryByte60(int index) {
     return *((unsigned char *)((char *)*(void **)state + index * 0x88 + 0x60));
 }
 
-extern float lbl_8055E324;
+extern float gContestTotalTime;
 
 extern char lbl_8032FF8C[];
 extern char lbl_8032FFC4[];
@@ -1374,7 +1374,7 @@ extern char lbl_8032FFC4[];
      * (based on orbit/turtle timing thresholds in gTuningParams and current progress). */
     float projectedFinishTime;
     if (!gFinishWarningShown && remainingTime < *(float *)((char *)&gTuningParams + 0x5C)) {
-        projectedFinishTime = (lbl_8055E324 - GetPlayerProgressTimer()) / *(float *)((char *)&gTuningParams + 0x60);
+        projectedFinishTime = (gContestTotalTime - GetPlayerProgressTimer()) / *(float *)((char *)&gTuningParams + 0x60);
         if (projectedFinishTime > remainingTime) {
             Abend_Log(lbl_8032FF8C);
             Abend_Log(lbl_8032FFC4, remainingTime, projectedFinishTime);
