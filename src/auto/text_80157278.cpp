@@ -4141,12 +4141,14 @@ extern "C" s32 lbl_8055A06C[1];
 #pragma auto_inline on
 #pragma dont_inline off
 #pragma always_inline on
-static inline f32 fn8015DD9CSumFloat(Unk801577F0* arg0) {
+/* Sum of every record's total (+0x0C), the value drawBonusTrackerLine prints. */
+static inline f32 sumRecordTotals(Unk801577F0* arg0) {
  f32 total=F32_ZERO;
  for(s32 i=0;i<arg0->mCount;i++) total+=*(f32*)(arg0->mData+i*0x38+12);
  return total;
 }
-static inline s32 fn8015DD9CSumInt(Unk801577F0* arg0) {
+/* Sum of every record's scoredCount (+0x04), the count drawBonusTrackerLine prints. */
+static inline s32 sumScoredCounts(Unk801577F0* arg0) {
  s32 i=0;
  s32 sum=0;
  for(;i<arg0->mCount;i++) sum+=*(s32*)(arg0->mData+i*0x38+4);
@@ -4163,14 +4165,14 @@ extern "C" void drawBonusTrackerLine(const Unk801577F0* arg0, void* arg1) {
  };
  struct Provider { virtual void v0(); virtual Adaptor* v1(); };
  Unk801577F0* self = (Unk801577F0*)arg0;
- s32 sum = fn8015DD9CSumInt(self);
+ s32 sum = sumScoredCounts(self);
  Obj* obj = (Obj*)arg0;
  Adaptor* a = ((Provider*)arg1)->v1();
  if (a) {
  a->v1((s32)lbl_8055A058, obj->v25());
  a->v2((s32)lbl_8055A06C, sum);
  a->v6(obj->v29());
- s32 value = (s32)fn8015DD9CSumFloat(self);
+ s32 value = (s32)sumRecordTotals(self);
  char buf[16];
  a->v3((s32)lbl_8055A058, formatScoreWithCommas(buf, 16, value));
  a->v5(value);
