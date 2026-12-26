@@ -224,9 +224,10 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
         virtual void v9();
         virtual void v10();
         virtual void v11();
-        virtual Vec3 getVector(const char *, Vec3);
+        virtual Vec3 getVector(const char *, const Vec3 &);
     };
-    void *node = arg1; float *src = (float *)arg2;
+    void *node = arg1;
+    float *src = (float *)arg2;
     float *dst = (float *)arg0;
     int *word = (int *)((char *)arg0 + 0x14);
 
@@ -266,7 +267,7 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
         dst[7] = src[7];
 
     const Vec3 &result = ((Node *)node)->getVector(
-        lbl_8055CA24, *(Vec3 *)((char *)arg2 + 0x20));
+        lbl_8055CA24, Vec3(*(Vec3 *)((char *)arg2 + 0x20)));
     dst[8] = result.x;
     dst[9] = result.y;
     dst[10] = result.z;
@@ -537,8 +538,10 @@ int evalFlipBookAtTime(const void *arg0, const float *arg1, float farg0) {
     float sp[3];
     struct KFVec3 vec;
     const struct KFVec3 *vp;
+    struct KF *temp;
     kp[0] = 0; kp[1] = 0;
-    base = *(struct KF **)((char *)arg0 + 0x24);
+    temp = *(struct KF **)((char *)arg0 + 0x24);
+    base = temp;
     count = *(int *)((char *)arg0 + 0x2C);
     total = lbl_8056456C;
     off = 0;
@@ -565,12 +568,13 @@ int evalFlipBookAtTime(const void *arg0, const float *arg1, float farg0) {
     if (flags & 2) packed = lerpColorRGBA(kp[0]->col, kp[1]->col, ease); else packed = kp[0]->col;
     if (flags & 8) h = kp[0]->h + ease * (kp[1]->h - kp[0]->h); else h = kp[0]->h;
     if (flags & 8) {
-        float k1z = kp[1]->v[2];
-        float k0z = kp[0]->v[2];
-        float k1y = kp[1]->v[1];
-        float k0y = kp[0]->v[1];
-        float k1x = kp[1]->v[0];
-        float k0x = kp[0]->v[0];
+        float k0x, k1x, k0y, k1y, k0z, k1z;
+        k1z = kp[1]->v[2];
+        k0z = kp[0]->v[2];
+        k1y = kp[1]->v[1];
+        k0y = kp[0]->v[1];
+        k1x = kp[1]->v[0];
+        k0x = kp[0]->v[0];
         vec.z = k0z + ease * (k1z - k0z);
         vec.y = k0y + ease * (k1y - k0y);
         vec.x = k0x + ease * (k1x - k0x);
@@ -583,10 +587,12 @@ int evalFlipBookAtTime(const void *arg0, const float *arg1, float farg0) {
     sp[1] = v.y + arg1[1];
     sp[2] = v.z + arg1[2];
     if (flags & 4) {
-        unsigned int a = packed >> 24;
-        unsigned int a2 = lerpScalar(a, 0, ease) & 0xFF;
-        fn_802960A0(sp, (a2 << 24) | (packed & 0xFFFFFF), kp[0]->p18, h, x, y, z, w);
-        fn_802960A0(sp, (packed & 0xFFFFFF) | ((a - a2) << 24), kp[1]->p18, h, x, y, z, w);
+        unsigned int rgb;
+        int a = packed >> 24;
+        long a2 = lerpScalar(a, 0, ease) & 0xFF;
+        rgb = packed & 0xFFFFFF;
+        fn_802960A0(sp, (a2 << 24) | rgb, kp[0]->p18, h, x, y, z, w);
+        fn_802960A0(sp, rgb | ((a - a2) << 24), kp[1]->p18, h, x, y, z, w);
     } else {
         fn_802960A0(sp, packed, kp[0]->p18, h, x, y, z, w);
     }
