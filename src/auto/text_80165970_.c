@@ -31,7 +31,7 @@ extern "C" {
     char *strchr(const char *, int);
     float getDifficultySettingFloat(const char *);
     extern char strConfigKey, strRjPlonKey, strMinSfKey, strMaxSfKey;
-    extern float lbl_805618A4, lbl_805618A8, lbl_805618AC, lbl_805618B0, lbl_805618B4;
+    extern float kCrazylineWidDefault, lbl_805618A8, lbl_805618AC, lbl_805618B0, lbl_805618B4;
     extern float lbl_805618B8, lbl_805618BC, lbl_805618C0, lbl_805618C4, lbl_805618C8, lbl_805618CC;
 }
 class Dummy80165B78 {
@@ -262,7 +262,7 @@ extern "C" void initRoleEntries(void *roleList, int unused) {
 extern double atof(const char *);
 extern char *strchr(const char *, int);
 extern float getDifficultySettingFloat(const char *);
-extern float lbl_805618A4;
+extern float kCrazylineWidDefault;
 extern float lbl_805618A8;
 extern float lbl_805618AC;
 extern float lbl_805618B0;
@@ -294,7 +294,7 @@ extern "C" void loadTuningParams(void **arg0) {
     *(float *)((char *)&gTuningParams + 0x28) = value;
     value = obj->getFloat("crazyline_lon");
     *(float *)((char *)&gTuningParams + 0x2c) = value;
-    value = obj->getFloatDefault("crazyline_wid", lbl_805618A4);
+    value = obj->getFloatDefault("crazyline_wid", kCrazylineWidDefault);
     *(float *)((char *)&gTuningParams + 0x3c) = value;
     value = obj->getFloat("park_lon");
     *(float *)((char *)&gTuningParams + 0x34) = value;
