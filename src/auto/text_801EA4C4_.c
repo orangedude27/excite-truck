@@ -60,7 +60,7 @@ struct CarMgrTail {
 
 extern s32 carMgrInfo;
 extern s32 gCarInfoActive;
-extern char lbl_80339E08[];
+extern char sCarMgrInfoTag[];
 extern s32 isRCarInPlay(void);
 extern void fn_80128668(s32);
 extern void *operatorNew(s32, void *);
@@ -70,7 +70,7 @@ extern unsigned int memset(void *, int, unsigned int);
 void initCarInfo(void) {
     void *infoBlock;
     gCarInfoActive = 1;
-    infoBlock = operatorNew(0x608, lbl_80339E08);
+    infoBlock = operatorNew(0x608, sCarMgrInfoTag);
     carMgrInfo = (s32)infoBlock;
     memset(infoBlock, 0, 0x608);
     *(s32 *)(carMgrInfo + 0x5E8) = 0;
