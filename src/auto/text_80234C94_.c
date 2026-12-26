@@ -515,9 +515,6 @@ void gxDrawPictureQuad(int artSet, int pictureIndex, int colorBase, float x, flo
 extern double cos(float);
 extern double sin(float);
 extern void fillVertex(void *, int, float, float, float, float, float);
-extern void DrawList_beginMode2Draw(int, int);
-extern float sArtOneFloat;
-extern float sArtHalfFloat;
 extern unsigned short lbl_802FA014[];
 #pragma paired_single off
 /* Draw one art-set picture as a rotated, scaled textured quad using a 3D transform matrix. */ void drawArtPictureRotated(void *arg0, int texNodeIndex, int vertexFlags,
