@@ -2482,8 +2482,8 @@ extern "C" void setVoicePan(void *arg0, float arg1) {
 extern "C" void setVoicePanY(void *obj, float value) {
     /* Clamp value to [0.0, 2.0], store at +0x12C if changed, and set the 0x20 flag. */
     float clamped;
-    if (value > lbl_80560F54) {
-        clamped = lbl_80560F54;
+    if (value > kFieldDepth) {
+        clamped = kFieldDepth;
     } else if (value < volumeMin) {
         clamped = volumeMin;
     } else {
