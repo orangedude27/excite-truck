@@ -281,73 +281,73 @@ extern float kTurtleSpeedScale;
 #pragma pool_strings off
 #pragma readonly_strings off
 #pragma cplusplus on
-extern "C" void loadTuningParams(void **arg0) {
-    char *text;
-    char *match;
-    Dummy80165B78 *obj2;
-    Dummy80165B78 *obj;
-    float scale;
+/* Load the orbit tuning parameters from the orbit.val subtable into gTuningParams. */ extern "C" void loadTuningParams(void **params) {
+    char *orbitText;
+    char *lMark;
+    Dummy80165B78 *speedFactor;
+    Dummy80165B78 *config;
+    float progressScale;
     float value;
 
-    obj = ((Dummy80165B78 *)arg0)->getObject(&strConfigKey);
-    value = obj->getFloat("switchline_lon");
-    *(float *)((char *)&gTuningParams + 0x28) = value;
-    value = obj->getFloat("crazyline_lon");
-    *(float *)((char *)&gTuningParams + 0x2c) = value;
-    value = obj->getFloatDefault("crazyline_wid", kCrazylineWidDefault);
-    *(float *)((char *)&gTuningParams + 0x3c) = value;
-    value = obj->getFloat("park_lon");
-    *(float *)((char *)&gTuningParams + 0x34) = value;
-    value = obj->getFloatDefault("infinite_turbo_lon", kLonMinus100Default);
-    *(float *)((char *)&gTuningParams + 0x38) = value;
-    value = obj->getFloatDefault("suicide_lon", *(float *)((char *)&gTuningParams + 0x2c));
-    *(float *)((char *)&gTuningParams + 0x30) = value;
-    value = obj->getFloatDefault("low_gravity_lon", kLonMinus1000Default);
-    *(float *)((char *)&gTuningParams + 0x44) = value;
-    value = obj->getFloatDefault("tree_destroy_lon", kLonMinus1000Default);
-    *(float *)((char *)&gTuningParams + 0x40) = value;
-    value = obj->getFloat("freeze_orbit_lon");
-    *(float *)((char *)&gTuningParams + 0x48) = value;
-    value = obj->getFloatDefault("speedboost_plon", kPlonMinus250Default);
-    *(float *)((char *)&gTuningParams + 0x64) = value;
-    value = obj->getFloatDefault(&strRjPlonKey, kPlonMinus250Default);
-    *(float *)((char *)&gTuningParams + 0x68) = value;
-    value = obj->getFloatDefault("turbo_enabled_throttle", kTurboThrottleDefault);
-    *(float *)((char *)&gTuningParams + 0x50) = value;
+    config = ((Dummy80165B78 *)params)->getObject(&strConfigKey);
+    value = config->getFloat("switchline_lon");
+    gTuningParams.switchlineLon = value;
+    value = config->getFloat("crazyline_lon");
+    gTuningParams.crazylineLon = value;
+    value = config->getFloatDefault("crazyline_wid", kCrazylineWidDefault);
+    gTuningParams.crazylineWid = value;
+    value = config->getFloat("park_lon");
+    gTuningParams.parkLon = value;
+    value = config->getFloatDefault("infinite_turbo_lon", kLonMinus100Default);
+    gTuningParams.infiniteTurboLon = value;
+    value = config->getFloatDefault("suicide_lon", gTuningParams.crazylineLon);
+    gTuningParams.suicideLon = value;
+    value = config->getFloatDefault("low_gravity_lon", kLonMinus1000Default);
+    gTuningParams.lowGravityLon = value;
+    value = config->getFloatDefault("tree_destroy_lon", kLonMinus1000Default);
+    gTuningParams.treeDestroyLon = value;
+    value = config->getFloat("freeze_orbit_lon");
+    gTuningParams.freezeOrbitLon = value;
+    value = config->getFloatDefault("speedboost_plon", kPlonMinus250Default);
+    gTuningParams.speedboostPlon = value;
+    value = config->getFloatDefault(&strRjPlonKey, kPlonMinus250Default);
+    gTuningParams.rjPlon = value;
+    value = config->getFloatDefault("turbo_enabled_throttle", kTurboThrottleDefault);
+    gTuningParams.turboEnabledThrottle = value;
 
-    text = obj->getString("freeze_orbit_lon");
-    match = strchr(text, 0x4C);
-    if (match != 0) {
-        scale = getPathProgress((int)match);
-        { float parsed = (float)atof(text); value = parsed * scale; }
+    orbitText = config->getString("freeze_orbit_lon");
+    lMark = strchr(orbitText, 0x4C);
+    if (lMark != 0) {
+        progressScale = getPathProgress((int)lMark);
+        { float parsed = (float)atof(orbitText); value = parsed * progressScale; }
     } else {
-        value = (float)atof(text);
+        value = (float)atof(orbitText);
     }
     *(volatile float *)((volatile char *)&gTuningParams + 0x48) = gContestTotalTime - value;
 
     *((volatile unsigned char *)&gTuningParams + 0x4C) =
-        obj->getFlag("hold_cycle_when_deviant", 1);
+        config->getFlag("hold_cycle_when_deviant", 1);
     *((volatile unsigned char *)&gTuningParams + 0x4D) =
-        obj->getFlag("track_player_speed", 1);
+        config->getFlag("track_player_speed", 1);
     *((volatile unsigned char *)&gTuningParams + 0x4E) =
-        obj->getFlag("turbo_tap_enabled", 0);
+        config->getFlag("turbo_tap_enabled", 0);
 
-    obj2 = obj->getObject("speedfactor");
-    *(float *)((char *)&gTuningParams + 0x0) = obj2->getFloat(strMinLonKey);
-    *(float *)((char *)&gTuningParams + 0x8) = obj2->getFloat(&strMinSfKey);
-    *(float *)((char *)&gTuningParams + 0x4) = obj2->getFloat(strMaxLonKey);
-    *(float *)((char *)&gTuningParams + 0xc) = obj2->getFloat(&strMaxSfKey);
-    *(float *)((char *)&gTuningParams + 0x10) = obj2->getFloat("set_freq");
-    *(float *)((char *)&gTuningParams + 0x14) = obj2->getFloat("set_speed");
-    *(float *)((char *)&gTuningParams + 0x18) = obj2->getFloatDefault("min_close_lon", kLonMinus100Default);
-    *(float *)((char *)&gTuningParams + 0x1c) = obj2->getFloatDefault("max_close_lon", kMaxCloseLonDefault);
-    *(float *)((char *)&gTuningParams + 0x20) = obj2->getFloatDefault("min_close_sf", kMinCloseSfDefault);
-    *(float *)((char *)&gTuningParams + 0x24) = obj2->getFloatDefault("max_close_sf", kMaxCloseSfDefault);
-    *(float *)((char *)&gTuningParams + 0x54) = getDifficultySettingFloat("orbit_speed_adjust");
-    *(float *)((char *)&gTuningParams + 0x58) = getDifficultySettingFloat("orbit_player_dist_adjust");
-    *(float *)((char *)&gTuningParams + 0x5c) = obj->getFloatDefault("turtle_enable_time", kTurtleEnableTimeDefault);
-    value = (float)((Dummy80165B78D *)obj)->getFloatDefaultDouble("turtle_player_speed_mph", kTurtleSpeedMphDefault);
-    *(float *)((char *)&gTuningParams + 0x60) = value * kTurtleSpeedScale;
+    speedFactor = config->getObject("speedfactor");
+    gTuningParams.minLon = speedFactor->getFloat(strMinLonKey);
+    gTuningParams.minSf = speedFactor->getFloat(&strMinSfKey);
+    gTuningParams.maxLon = speedFactor->getFloat(strMaxLonKey);
+    gTuningParams.maxSf = speedFactor->getFloat(&strMaxSfKey);
+    gTuningParams.setFreq = speedFactor->getFloat("set_freq");
+    gTuningParams.setSpeed = speedFactor->getFloat("set_speed");
+    gTuningParams.minCloseLon = speedFactor->getFloatDefault("min_close_lon", kLonMinus100Default);
+    gTuningParams.maxCloseLon = speedFactor->getFloatDefault("max_close_lon", kMaxCloseLonDefault);
+    gTuningParams.minCloseSf = speedFactor->getFloatDefault("min_close_sf", kMinCloseSfDefault);
+    gTuningParams.maxCloseSf = speedFactor->getFloatDefault("max_close_sf", kMaxCloseSfDefault);
+    gTuningParams.orbitSpeedAdjust = getDifficultySettingFloat("orbit_speed_adjust");
+    gTuningParams.orbitPlayerDistAdjust = getDifficultySettingFloat("orbit_player_dist_adjust");
+    gTuningParams.turtleEnableTime = config->getFloatDefault("turtle_enable_time", kTurtleEnableTimeDefault);
+    value = (float)((Dummy80165B78D *)config)->getFloatDefaultDouble("turtle_player_speed_mph", kTurtleSpeedMphDefault);
+    gTuningParams.turtlePlayerSpeedMph = value * kTurtleSpeedScale;
 }
 
 #pragma push
