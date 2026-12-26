@@ -94,7 +94,7 @@ extern void WaitForNamedResource(void*);
 extern void PumpSystemTasks(void);
 extern void clearModeExitRequest(void);
 
-extern void fn_801303A8(void);
+extern void initializeLocaleFormat(void);
 extern void shutdownLocaleData(void);
 extern void optionsInit(void);
 extern void shutdownOptionsTable(void);
@@ -312,7 +312,7 @@ extern int fn_80028F94(char*, const char*, int);
     PumpSystemTasks();
     initSoundSystem();
     initUIRenderer();
-    fn_801303A8();
+    initializeLocaleFormat();
     installNandSaveInterface();
     memCardPreReadHook();
     ResetProgressMessageBlock();
@@ -492,21 +492,17 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
 }
 #pragma cplusplus reset
 void fn_80005364(void) {
-    u32 var1, var2, var3, var4, var5;
     fn_8000D838(&lbl_8055D320);
-    var1 = localeEntryId;
-    var2 = 0xFFFF0000;
-    var3 = 0;
-    var4 = 0x7B;
-    var5 = 0x7F000000;
-    lbl_802FAFA0[1] = var1;
-    *(u32 *)&lbl_8055D328 = var2;
-    lbl_8034EC40[0] = var3;
-    lbl_8034EC40[1] = var4;
-    lbl_8034EC40[2] = var3;
-    lbl_8034EC40[3] = var3;
-    lbl_8034EC40[4] = var3;
-    *(u32 *)&lbl_8055D32C = var5;
+    do {
+    lbl_802FAFA0[1] = localeEntryId;
+    lbl_8034EC40[0] = 0;
+    lbl_8034EC40[1] = 0x7B;
+    lbl_8034EC40[2] = 0;
+    lbl_8034EC40[3] = 0;
+    lbl_8034EC40[4] = 0;
+    *(u32 *)&lbl_8055D328 = 0xFFFF0000;
+    *(u32 *)&lbl_8055D32C = 0x7F000000;
+    } while (0);
 }
 
 #pragma push

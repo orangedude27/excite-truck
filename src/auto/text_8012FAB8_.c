@@ -354,7 +354,7 @@ extern char sLocaleInitialized;
 extern void loadLanguageResource();
 #pragma scheduling on
 #pragma use_lmw_stmw off
-void fn_801303A8(void)
+void initializeLocaleFormat(void)
 {
   typedef struct {
     Rec10 records[7];
