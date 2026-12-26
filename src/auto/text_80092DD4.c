@@ -6420,7 +6420,7 @@ BOOLEAN bta_dm_search_sm_execute(BT_HDR *p_msg) {
     return TRUE;
 }
 
-void fn_8007403C(void) {
+void btaDmInitPowerManagement(void) {
     /* Clear the BTA DM power-management state and, if PM is configured, register the PM callbacks. */
     memset(btaDmBondedDevList, 0, 0x2E);
     if (pBtaPmCfg[1] != 0) {
@@ -11885,7 +11885,7 @@ void bta_dm_enable(void *arg0) {
     btmReadLocalDeviceAddr((void (*)(void *, void *))btaDmLocalAddrCallback);
     setBtaSystemCallback((s32)bta_dm_rm_cback);
     btaDmRegisterCompressCallback((s32)bta_dm_compress_cback);
-    fn_8007403C();
+    btaDmInitPowerManagement();
     memset(lbl_803C0B68, 0, 0x2D);
     btaDmRegisterCompressCallback((s32)bta_dm_compress_cback);
     ((void (*)(void *, u32))registerL2capCompressCallback)(bta_dm_l2cap_server_compress_cback, 0);
