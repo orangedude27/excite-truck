@@ -13,23 +13,6 @@ extern void fn_80128668(void *);
    The global rename to freeNewBlock is blocked by the stale function index (phantom
    build target text_800D86F0.o, see the note in text_801AE600_.c), so use this alias. */
 #define freeNewBlock fn_80128668
-static inline void CopyStr_8023512C(char *dst, const char *src, int n) {
-    unsigned char c;
-    goto body;
-dec:
-    if (--n > 0) goto body;
-    dst[-1] = 0;
-    goto end;
-body:
-    c = *src++;
-    *dst++ = c;
-    if ((signed char)c != 0) goto dec;
-end:;
-}
-static inline void CatStr_8023512C(char *dst, const char *src, int n) {
-    while (*dst != 0) { n--; dst++; }
-    if (n > 0) CopyStr_8023512C(dst, src, n);
-}
 static inline void CopyStrB_8023512C(const char *src, int n, char *dst) {
     unsigned char c;
     (void)*src;
