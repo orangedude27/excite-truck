@@ -10187,7 +10187,7 @@ u8 getBtmInqActive(void) {
     #undef btm_cb_inq_active
 }
 
-extern u8 lbl_803163D0[];
+extern u8 btmCancelInquiryStr[];
 tBTM_STATUS BTM_CancelInquiry(void) {
     u8 *btmCb2;
     u8 *btmCb = btmControlBlock;
@@ -10195,7 +10195,7 @@ tBTM_STATUS BTM_CancelInquiry(void) {
     /* Cancel an active inquiry: log if busy, refuse when not ready, clear inquiry
        state (or complete pending cancel via HCI), bump the cancel count, and free
        any queued inquiry result buffer. */
-    if (btmCb[0x27C0] >= 3) bteLogMsg0(0xD0002, lbl_803163D0);
+    if (btmCb[0x27C0] >= 3) bteLogMsg0(0xD0002, btmCancelInquiryStr);
     if (btmIsDeviceUp() == 0) return 6;
     if (btmCb[0x1848] != 0 && !(btmCb[0x1848] & 4)) {
         btmCb[0x1848] = 0;

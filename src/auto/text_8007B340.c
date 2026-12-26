@@ -2316,7 +2316,7 @@ extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
     #undef btm_cb_inq_active
 }
 
-extern u8 lbl_803163D0[];
+extern u8 btmCancelInquiryStr[];
 
 #pragma push
 #pragma use_lmw_stmw off

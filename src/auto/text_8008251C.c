@@ -2315,7 +2315,7 @@ extern u8 btmSetConnectabilityLogStr[];
 extern void btsndHcicWriteScanEnable(u8 *, u8);
 extern void btsndHcicWritePageScanActivity(u8 *, u16, u16);
 
-extern u8 lbl_803163D0[];
+extern u8 btmCancelInquiryStr[];
 
 #pragma push
 #pragma use_lmw_stmw off
