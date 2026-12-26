@@ -1306,7 +1306,7 @@ void DeleteFlushCallback(s32 status) {
 /* WUD shutdown SC flush callback (SDK WUD.c: ShutFlushCallback): log the status
  * and the shutdown state (_wcb.shutdownState), cancel the pending shutdown alarm,
  * mark shutdown done (state 3) and post the BTA-disable work message. */
-void wudFlushCallback(s32 status) {
+/* Shutdown SC flush callback: log status, cancel the shutdown alarm, mark shutdown done and post the BTA-disable event. */ void wudFlushCallback(s32 status) {
     extern void debugPrint(const char *, ...);
     extern char shutFlushCallbackLogStr[];
     extern u8 wudCB[];
