@@ -23,7 +23,7 @@ struct SubBlock {
 void tipsCameraDefaultCtor(void) {
 }
 
-static void SubBlock_split(SubBlock *ths, unsigned int sz) {
+static inline void SubBlock_split(SubBlock *ths, unsigned int sz) {
     unsigned int origsize = ths->size & ~7;
     int isfree = !(ths->size & 2);
     int isprevalloc = ths->size & 4;
