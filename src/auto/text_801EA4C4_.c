@@ -133,9 +133,7 @@ extern "C" void installCarRecord(s32 index, s32 recordValue, const void *carDef)
 #pragma pop
 /* Number of real car records: CarMgrTail.realCount at block offset +0x5E4, one past the highest car record whose type is real. */
 s32 getRealCarRecordCount(void) {
-#define gCarInfoBlock carMgrInfo
-    return *(s32 *)((u8 *)(*(s32 *)&gCarInfoBlock) + 0x5E4);
-#undef gCarInfoBlock
+    return *(s32 *)((u8 *)carMgrInfo + 0x5E4);
 }
 
 /* Return the address of the index'th 0xBC-byte CarMgrEntry in the carMgrInfo table. */ s32 getCarRecord(s32 carIndex) {
