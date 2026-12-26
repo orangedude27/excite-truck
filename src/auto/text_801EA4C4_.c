@@ -38,7 +38,7 @@ struct CarFrameState {
     s32 field34; /* 0x34 */
 };               /* 0x38 */
 
-/* One car of the table.  fn_801EA59C installs a car from its definition (the
+/* One car of the table.  installCarRecord installs a car from its definition (the
    word at +0x00 of it is the CarType, the 0x74 bytes after it are copied in
    whole), updateCarRecordLiveState refreshes 0x0C-0x40 from the live object every frame. */
 struct CarMgrEntry {
@@ -95,7 +95,7 @@ void destroyCarInfo(void) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" s32 carTypeIsReal(s32, s32);
-extern "C" void fn_801EA59C(s32 arg0, s32 arg1, const void *arg2) {
+extern "C" void installCarRecord(s32 arg0, s32 arg1, const void *arg2) {
     struct CarDef {
         s32 carType;
         char name1[0x40];
@@ -186,7 +186,7 @@ s32 getRealCarRecordCount(void) {
    type puts the car in play at all.  A 'P' car is always in play; an 'R' car
    only while isRCarInPlay agrees (it is a stub that always says no in this
    build, and takes the record's index); any other type leaves the record
-   inactive.  fn_801EA59C does the same for a whole car definition. */
+   inactive.  installCarRecord does the same for a whole car definition. */
 /* Give CarMgr record `index` the car type `carType` and mark it active ('P' always; 'R' only if isRCarInPlay agrees; otherwise inactive). */ void setCarRecordType(s32 index, s32 carType) {
     u8 active;
     s32 allowed;
