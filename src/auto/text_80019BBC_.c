@@ -40,7 +40,7 @@ extern void bakeTrackMarkerTexture(void*);
 extern double atan2Thunk(float, float);
 extern void *memset(void*, int, unsigned long);
 extern char lbl_802FD618[];
-extern char lbl_802FD6CC[];
+extern char s_mapsf_art[];
 extern char lbl_802FD6C0[];
 extern char sTruckDrawRecords[];
 extern char lbl_80558C70[8];
@@ -105,7 +105,7 @@ struct TrackMarker {
     float angle;
     TrackMarker() {
         float v[2];
-        type = (int)ArtSetGet(lbl_802FD6CC);
+        type = (int)ArtSetGet(s_mapsf_art);
         findDecalTrackCrossing(dir, v);
         { float x = v[0]; v[0] = v[1]; v[1] = -x; }
         unk4 = 0;
@@ -153,7 +153,7 @@ extern "C" void* TruckDraw_createRecord(int arg0) {
  if(sTrackMarkerRefs==0) {
  alloc=(char*)operatorNew(0x18,s_sfmarker);
  if(alloc) {
- *(int*)alloc=(int)ArtSetGet(lbl_802FD6CC);
+ *(int*)alloc=(int)ArtSetGet(s_mapsf_art);
  findDecalTrackCrossing(alloc+8,v);
  { float x=v[0]; v[0]=v[1]; v[1]=-x; }
  *(int*)(alloc+4)=0;
@@ -841,7 +841,7 @@ __repair_addr = (char *)((char *)shape + 8);
     gxSetAlphaUpdateEnable(enable);
 }
 extern char lbl_802FD618[];
-extern char lbl_802FD6CC[];
+extern char s_mapsf_art[];
 extern char lbl_802FD6C0[];
 extern char lbl_80558C70[8];
 extern char lbl_80558C78[8];
