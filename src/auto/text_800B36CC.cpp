@@ -13473,7 +13473,7 @@ extern "C" s32 nandCloseFile(s32 fileId) {
 }
 
 extern "C" u8 sDeviceSlotTable[];
-extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
+extern "C" s32 getSlotDiskInfo(s32 arg0, void *arg1) {
     u16 index;
     u8 *entry;
     u8 *found = 0;
