@@ -667,7 +667,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma processor 750
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-#pragma scheduling off
+#pragma scheduling on
 extern "C" void *fn_802B2958(void *arg0, void *arg1)
 {
   char *base = lbl_8034A288;
