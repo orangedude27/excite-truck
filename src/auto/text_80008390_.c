@@ -85,7 +85,7 @@ extern void startDspIfIdle(void);
 extern s32 getOverlayFadeValue(void);
 extern s32 SoundTest_keyToCommand(s32);
 extern s32 isSoundTestModeCommand(s32);
-extern void fn_8026DDD8(s32);
+extern void setCameraMode(s32);
 extern void selectNextFreeCarSlot(s32);
 extern void setGameInitialized(void);
 extern s32 Abend_Panic(void *, s32, ...);
@@ -483,10 +483,10 @@ void updateReplayOverlay(s32 inputAction) {
  * builds, which isSoundTestCommand looks the result up in. */
 /* Maps a Shot dev-box keyboard code to a sound-test command id (0 = no command): printable keys arrive as ASCII, special keys as 0x100+n, and 0x170-0x176 are muted. */ s32 SoundTest_keyToCommand(s32 keyCode) {
     switch (keyCode) {
-    case 0x125: return 2;      /* audio mode 0 (fn_8026DDD8(0)) */
-    case 0x126: return 4;      /* audio mode 1 (fn_8026DDD8(1)) */
+    case 0x125: return 2;      /* audio mode 0 (setCameraMode(0)) */
+    case 0x126: return 4;      /* audio mode 1 (setCameraMode(1)) */
     case 0x128: return 5;      /* toggle sound flag bit 1 (toggleCameraFlags(1)) */
-    case 0x127: return 3;      /* audio mode 2 (fn_8026DDD8(2)) */
+    case 0x127: return 3;      /* audio mode 2 (setCameraMode(2)) */
     case 0xD: return 0x13;     /* Enter */
     case 0x20: return 0xF;     /* space */
     case 0x6F: return 0xE;     /* 'o' */
@@ -725,27 +725,27 @@ void updateDebugReplay(void)
 
         case 0x171:
           requestCameraMode(0x11, 0, 0);
-          fn_8026DDD8(0);
+          setCameraMode(0);
           break;
 
         case 0x172:
           requestCameraMode(0x11, 0, 0);
-          fn_8026DDD8(1);
+          setCameraMode(1);
           break;
 
         case 0x173:
           requestCameraMode(0x11, 0, 0);
-          fn_8026DDD8(2);
+          setCameraMode(2);
           break;
 
         case 0x174:
           requestCameraMode(0x11, 0, 0);
-          fn_8026DDD8(3);
+          setCameraMode(3);
           break;
 
         case 0x175:
           requestCameraMode(0x11, 0, 0);
-          fn_8026DDD8(4);
+          setCameraMode(4);
           break;
 
         default:
@@ -951,17 +951,17 @@ skip16:
                 case 2:
                     var20 = 1;
                     var17 = 1;
-                    fn_8026DDD8(0);
+                    setCameraMode(0);
                     break;
                 case 3:
                     var20 = 1;
                     var17 = 1;
-                    fn_8026DDD8(2);
+                    setCameraMode(2);
                     break;
                 case 4:
                     var20 = 1;
                     var17 = 1;
-                    fn_8026DDD8(1);
+                    setCameraMode(1);
                     break;
                 case 5:
                     toggleCameraFlags(1);
@@ -1070,7 +1070,7 @@ skip16:
     pauseSoundManager();
     stopReplayPlayback();
     setCameraWantedSubjectForPlayer(p14, 0);
-    fn_8026DDD8(var18);
+    setCameraMode(var18);
     if (gReplayOverlay != 0) {
         void (**vt)(void *, int) = (void (**)(void *, int))*(void ***)gReplayOverlay;
         vt[2](gReplayOverlay, 1);
