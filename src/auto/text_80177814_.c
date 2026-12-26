@@ -1073,7 +1073,7 @@ extern char sMessagePool[];
 extern int physicsDebugStreamOffset;
 extern int sRngSeedScratch0;
 extern int sRngSeedScratch1;
-extern int lbl_8055E428;
+extern int sRngSeedScratch2;
 extern int raceCarCount;
 extern unsigned char gGlobalModeFlag;
 extern void __AXDSPInitCallback_801D0CF0(void);
@@ -1161,7 +1161,7 @@ void fn_80178DD4(int arg0)
   enterReplayMode();
   fn_80177814(&sRngSeedScratch0);
   fn_80177814(&sRngSeedScratch1);
-  fn_80177814(&lbl_8055E428);
+  fn_80177814(&sRngSeedScratch2);
   value = operatorNew(0x68, s_str220);
   if (value != 0)
   {
@@ -1173,8 +1173,8 @@ void fn_80178DD4(int arg0)
   seedRngSlot(4, sRngSeedScratch0, field[1]);
   field = (int *) (&sRngSeedScratch1);
   seedRngSlot(3, sRngSeedScratch1, field[1]);
-  field = (int *) (&lbl_8055E428);
-  seedRngSlot(5, lbl_8055E428, field[1]);
+  field = (int *) (&sRngSeedScratch2);
+  seedRngSlot(5, sRngSeedScratch2, field[1]);
   for (i = 0; i < 4; i++)
   {
     ((int *)&s_sub384Init)[i] = -1;
@@ -1275,7 +1275,7 @@ void fn_80178DD4(int arg0)
   seedRngSlot(4, sRngSeedScratch0, field[1]);
   field = (int *) (&sRngSeedScratch1);
   seedRngSlot(3, sRngSeedScratch1, field[1]);
-  seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
+  seedRngSlot(5, sRngSeedScratch2, *((int *) (((char *) (&sRngSeedScratch2)) + 4)));
   PumpSystemTasks();
   resetRaceScene();
 }
@@ -1486,11 +1486,11 @@ extern "C" void resetRaceScene(void)
   {
     fn_80177814(&sRngSeedScratch0);
     fn_80177814(&sRngSeedScratch1);
-    fn_80177814(&lbl_8055E428);
+    fn_80177814(&sRngSeedScratch2);
   }
   seedRngSlot(4, sRngSeedScratch0, *((int *) (((char *) (&sRngSeedScratch0)) + 4)));
   seedRngSlot(3, sRngSeedScratch1, *((int *) (((char *) (&sRngSeedScratch1)) + 4)));
-  seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
+  seedRngSlot(5, sRngSeedScratch2, *((int *) (((char *) (&sRngSeedScratch2)) + 4)));
   setGameFrameCount(0);
   resetMorphGroups();
   __AXDSPInitCallback_801B8BE8();
