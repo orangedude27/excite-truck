@@ -12720,13 +12720,13 @@ void bta_dm_inq_results_cb(u8 *p_inq) {
 }
 
 /* BTM inquiry-complete callback: allocates and posts a BTA_DM_INQUIRY_CMPL_EVT to the DM search task. */
-void btaDmInquiryCmpltCback(void *arg0) {
+/* BTM inquiry-complete callback: allocates and posts a BTA_DM_INQUIRY_CMPL_EVT carrying the number of responses to the DM search task. */ void btaDmInquiryCmpltCback(void *p_inq_results) {
     /* arg0: tBTM_INQ_RESULTS* from BTM; num_resp is the byte at +1. */
-    void *p_msg = GKI_getbuf(0x110);
-    if (p_msg != 0) {
-        *(u16 *)p_msg = BTA_DM_INQUIRY_CMPL_EVT;
-        *((u8 *)p_msg + 8) = *((u8 *)arg0 + 1);
-        btaPostTaskMsg(p_msg);
+    void *p_evt = GKI_getbuf(0x110);
+    if (p_evt != 0) {
+        *(u16 *)p_evt = BTA_DM_INQUIRY_CMPL_EVT;
+        *((u8 *)p_evt + 8) = *((u8 *)p_inq_results + 1);
+        btaPostTaskMsg(p_evt);
     }
 }
 
