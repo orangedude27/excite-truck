@@ -6,7 +6,7 @@ __declspec(section ".sdata") extern unsigned char lbl_8055FC18;
 extern char gDisplayEntryPool[];
 #pragma push
 #pragma scheduling 603
-void fn_802C8238(void) {
+void initModelDisplayStatics(void) {
     static int gDisplayEntryPool_local[4];
     static char pad[0x48];
     static int gModelPool58_local[3];
