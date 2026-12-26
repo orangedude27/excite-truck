@@ -260,7 +260,7 @@ void Pane::CalculateMtx(const DrawInfo& drawInfo) {
     bool modulateChildren = detail::TestBit(mFlag, BIT_INFLUENCED_ALPHA) && mAlpha != 0xff;
 
     if (modulateChildren) {
-        // mt = mutable, probably
+        // Modulate the children's global alpha for this pane's own alpha.
         DrawInfo& mtDrawInfo = const_cast<DrawInfo&>(drawInfo);
 
         mtDrawInfo.SetGlobalAlpha(savedGlobalAlpha * mAlpha * invAlpha);
