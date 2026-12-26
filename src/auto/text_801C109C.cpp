@@ -113,7 +113,9 @@ extern "C" int __dt__Q216J2DAnmTexPattern27J2DAnmTexPatternTIMGPointerFv(int sel
 }
 #pragma dont_inline reset
 extern float lbl_80562910, lbl_80562914;
-#pragma opt_common_subs off
+#pragma push
+#pragma scheduling 603
+#pragma opt_common_subs on
 void integrateParticlePositions(void *arg0) {
     struct ParticleSim {
         char pad00[0x14];
@@ -133,20 +135,20 @@ void integrateParticlePositions(void *arg0) {
         Vec3 tmp = *p0;
         float a = 1.995f;
         float b = -0.995f;
-        p0->x = p0->x * a;
-        p0->y = p0->y * a;
-        p0->z = p0->z * a;
-        p0->x = p0->x + p1->x * b;
-        p0->y = p0->y + p1->y * b;
-        p0->z = p0->z + p1->z * b;
+        p0->x *= a;
+        p0->y *= a;
+        p0->z *= a;
+        p0->x += p1->x * b;
+        p0->y += p1->y * b;
+        p0->z += p1->z * b;
         float dt2 = sim->dt * sim->dt;
-        p0->x = p0->x + p2->x * dt2;
-        p0->y = p0->y + p2->y * dt2;
-        p0->z = p0->z + p2->z * dt2;
+        p0->x += p2->x * dt2;
+        p0->y += p2->y * dt2;
+        p0->z += p2->z * dt2;
         *p1 = tmp;
     }
 }
-#pragma opt_common_subs reset
+#pragma pop
 /* Fill all particle-sim output vectors (+0x2C array, count +0x14, stride 12) with the sim's fill vec3 (+0x3C). */
 void fillParticleSimOutputs(void *sim) {
     #define outCount (*(int *)((char *)sim + 0x14))
@@ -1009,7 +1011,7 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
 }
 
 extern "C" const int gWireframeColor;
-extern "C" float lbl_80562948;
+extern "C" float sSolidBeamWidth;
 extern "C" void drawSolidBeam(float *, float *, int, float);
 struct Vec3f { float x, y, z; };
 static inline void Mtx43MultVec(const float *m, const Vec3f *src, Vec3f *dst) {
@@ -1097,6 +1099,6 @@ extern "C" void drawMeshWireframe(void *arg0, const float *arg1) {
             }
             { float x = dst->x + m[9]; float y = dst->y + m[10]; float z = dst->z + m[11]; dst->x = x; dst->y = y; dst->z = z; }
         }
-        drawSolidBeam(&outA.x, &outB.x, gWireframeColor, lbl_80562948);
+        drawSolidBeam(&outA.x, &outB.x, gWireframeColor, sSolidBeamWidth);
     }
 }
