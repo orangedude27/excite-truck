@@ -479,7 +479,7 @@ void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx,
     int handle;
     void *obj;
     int index;
-    int skip;
+    char skip;
 
     if (arg1 < 0)
         return;
@@ -504,10 +504,10 @@ void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx,
         if (lbl_805636B0 < v0) a1 = lbl_805636B0; else a1 = v0;
         a1 = (a1 > sArtZeroFloat) ? a1 : sArtZeroFloat;
         n1 = lo + a1 * (hi - lo);
-        lo = *(float *)node; hi = *((float *)node + 2);
+        lo = *((float *)node + 2); hi = *(float *)node;
         if (lbl_805636B0 < u0) a0 = lbl_805636B0; else a0 = u0;
         a0 = (a0 > sArtZeroFloat) ? a0 : sArtZeroFloat;
-        n0 = lo + a0 * (hi - lo);
+        n0 = hi + a0 * (lo - hi);
     }
     sy = dy; sx = dx;
 
@@ -516,11 +516,14 @@ void gxDrawPictureQuad(int arg0, int arg1, int arg2, float x, float y, float dx,
     DrawList_beginMode2Draw(handle, (int)obj);
     index = applyGlobalBrightness(arg2);
 
-    skip = 0;
     if ((float)__fabs(*(float *)((char *)obj + 0x38) - lbl_805636B0) <= s_floatEpsilon) {
         skip = 1;
+    } else if (x) {
+        skip = 0;
+    } else {
+        skip = 0;
     }
-    if (!skip) {
+    if (skip == 0) {
         float s = *(float *)((char *)obj + 0x38);
         sx = dx * s;
         sy = dy * s;
