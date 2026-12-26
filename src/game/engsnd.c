@@ -16,7 +16,7 @@ typedef f32 (*M2CF32_1)(void *, const char *);
 typedef f32 (*M2CF32_0)(void *);
 typedef void *(*M2CPtr2)(void *, const char *, s32);
 
-extern f32 lbl_8056323C;
+extern const f32 lbl_8056323C;
 extern int strcmp(const char *, const char *);
 extern void *memset(void *, int, unsigned int);
 extern void addBgCallback(void *, const char *);
