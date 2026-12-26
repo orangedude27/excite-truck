@@ -86,13 +86,10 @@ __declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char sEmptyItemLabel[];
 #pragma push
 #pragma scheduling 603
-void fn_8025E034(void)
-{
 #pragma use_lmw_stmw off
-#pragma scheduling on
-    extern void *operatorNew(int, const char *);
-    extern void *gCarIconManager;
-    extern int gCarIconManagerRefCount;
+#pragma cplusplus on
+extern "C" void fn_8025E034(void)
+{
     struct DbgMenu { int w0; DbgMenuItem *items; int w2; int w3; int w4; };
     struct DbgCtx {
         void *list;
@@ -103,6 +100,7 @@ void fn_8025E034(void)
         struct { char a[0x20]; char b[0x20]; char c[0x18]; } sub[6];
         void *objs[6];
     };
+    struct HeapRec { char *recs; int count; };
     struct DbgCtx ctx;
     DbgMenuItem items[35];
     struct DbgMenu menu;
@@ -186,7 +184,7 @@ void fn_8025E034(void)
         }
     }
     if (--gCarIconManagerRefCount == 0) {
-        struct { char *recs; int count; } *heap = gCarIconManager;
+        struct HeapRec *heap = (struct HeapRec *)gCarIconManager;
         if (heap != 0) {
             int i, off;
             for (i = 0, off = 0; i < heap->count; off += 0x38, i++) {
@@ -200,6 +198,7 @@ void fn_8025E034(void)
         gCarIconManager = 0;
     }
 }
+#pragma cplusplus reset
 #pragma pop
 void* __dt__Q28PSSystem7SeqHeapFv_8025E614(void* arg0, int arg1) {
     /* Destroy a PSSystem::SeqHeap: reset its vtable, tear down the owned
