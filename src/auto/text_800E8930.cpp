@@ -949,9 +949,9 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
     float upper;
     unsigned char *entry;
     int i;
-    upper = kOneScalar;
-    entry = (unsigned char *) arg0;
-          lower = kGainFloor;
+          upper = kOneScalar;
+      entry = (unsigned char *) arg0;
+      lower = kGainFloor;
       i = 0;
       scale = kGainScale;
     for (; i < 3; i++, entry += 0x10)
