@@ -1287,7 +1287,7 @@ void DeleteFlushCallback(s32 status) {
 /* Shutdown flush callback: logs the callback with the shutdown state, cancels
  * the pending shutdown alarm, sets the shutdown state to 3, and posts the
  * shutdown work message. */
-void fn_80068F28(s32 result) {
+void wudFlushCallback(s32 result) {
     extern void debugPrint(const char *, ...);
     extern char shutFlushCallbackLogStr[];
     extern void OSCancelAlarm(OSAlarm *);
@@ -2174,7 +2174,7 @@ void wudSaveBtInfo(void)
     switch (substate) {
     case 1:
         if (SCCheckStatus() == 0 && SCSetBtDeviceInfoArray(gBtDeviceInfoArray) != 0) {
-            SCFlushAsync(fn_80068F28);
+            SCFlushAsync(wudFlushCallback);
             substate = 2;
         } else {
             substate = 1;

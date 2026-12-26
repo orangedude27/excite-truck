@@ -1306,7 +1306,7 @@ void DeleteFlushCallback(s32 status) {
 /* WUD shutdown SC flush callback (SDK WUD.c: ShutFlushCallback): log the status
  * and the shutdown state (_wcb.shutdownState), cancel the pending shutdown alarm,
  * mark shutdown done (state 3) and post the BTA-disable work message. */
-void fn_80068F28(s32 status) {
+void wudFlushCallback(s32 status) {
     extern void debugPrint(const char *, ...);
     extern char shutFlushCallbackLogStr[];
     extern u8 wudCB[];
@@ -2228,7 +2228,7 @@ u8 fn_8006A1DC(void) {
     switch (substate) {
     case 1:
         if (SCCheckStatus() == 0 && SCSetBtDeviceInfoArray(gBtDeviceInfoArray) != 0) {
-            SCFlushAsync(fn_80068F28);
+            SCFlushAsync(wudFlushCallback);
             substate = 2;
         } else {
             substate = 1;
