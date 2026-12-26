@@ -5072,107 +5072,110 @@ extern "C" f32 sArrowAlphaBase;
 extern "C" f32 sArrowAlphaStep;
 #pragma push
 #pragma processor 750
-extern "C" void drawValueSlider(void *arg0) {
-    f32 *value = *(f32 **)((u8 *)arg0 + 0x244);
-    f32 scale;
-    f32 temp;
-    f32 temp2;
+/* Draw the value-slider widget: the track picture with a fill UV from the normalized value,
+   plus left/right arrow art sets whose highlight pulses and tints white while the value sits
+   at the matching end. */
+extern "C" void drawValueSlider(void *widget) {
+    f32 *value = *(f32 **)((u8 *)widget + 0x244);
+    f32 fill;
+    f32 leftX;
+    f32 rightX;
     if (value != 0) {
-        scale = (*value - *(f32 *)((u8 *)arg0 + 0x248)) / (*(f32 *)((u8 *)arg0 + 0x24C) - *(f32 *)((u8 *)arg0 + 0x248));
+        fill = (*value - *(f32 *)((u8 *)widget + 0x248)) / (*(f32 *)((u8 *)widget + 0x24C) - *(f32 *)((u8 *)widget + 0x248));
     } else {
-        scale = oneScalar;
+        fill = oneScalar;
     }
-    f32 sp14 = zeroScalar;
-    f32 sp10 = zeroScalar;
+    f32 centerX = zeroScalar;
+    f32 centerY = zeroScalar;
     f32 sp8 = oneScalar;
-    screenToCentered(&sp14, &sp10, *(s32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 8));
-    f32 step = (f32)((VfObj *)arg0)->vf28();
-    f32 range = (f32)(*(s32 *)((u8 *)arg0 + 0x10) - *(s32 *)((u8 *)arg0 + 8));
-    f32 progress = scale * (f32)gxGetImageWidth(*(s32 *)((u8 *)arg0 + 0x254));
-    f32 height = (f32)gxGetImageHeight(*(s32 *)((u8 *)arg0 + 0x254));
-    s32 enabled = 0;
-    s32 *mode = *(s32 **)((u8 *)arg0 + 0x258);
-    if (mode != 0 && *mode == *(s32 *)((u8 *)arg0 + 0x25C))
-        enabled = 1;
+    screenToCentered(&centerX, &centerY, *(s32 *)((u8 *)widget + 4), *(s32 *)((u8 *)widget + 8));
+    f32 step = (f32)((VfObj *)widget)->vf28();
+    f32 range = (f32)(*(s32 *)((u8 *)widget + 0x10) - *(s32 *)((u8 *)widget + 8));
+    f32 fillPos = fill * (f32)gxGetImageWidth(*(s32 *)((u8 *)widget + 0x254));
+    f32 height = (f32)gxGetImageHeight(*(s32 *)((u8 *)widget + 0x254));
+    s32 state = 0;
+    s32 *modePtr = *(s32 **)((u8 *)widget + 0x258);
+    if (modePtr != 0 && *modePtr == *(s32 *)((u8 *)widget + 0x25C))
+        state = 1;
     s32 stateB;
-    s32 a;
-    s32 b;
+    s32 leftArt;
+    s32 rightArt;
     s32 colorA;
     s32 colorB;
     ((s32 (*)(s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32))gxDrawPictureUV)(
-        *(s32 *)((u8 *)arg0 + 0x254), enabled,
-        sp14 + 0.5f * (step - (f32)gxGetImageWidth(*(s32 *)((u8 *)arg0 + 0x254))),
-        sp10 + (height - range) / 2.0f,
-        0.0f, progress, height, 0.0f, 0.0f, scale, 1.0f);
-    a = getMenuArrowArtSet(0);
-    b = getMenuArrowArtSet(1);
-    s32 check = 0;
-    s32 *mode2 = *(s32 **)((u8 *)arg0 + 0x258);
-    if (mode2 != 0 && *mode2 == *(s32 *)((u8 *)arg0 + 0x25C))
-        check = 1;
-    if (check != 0) {
-        if (highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x260) > getActiveTimeSeconds())
-            enabled = 2;
+        *(s32 *)((u8 *)widget + 0x254), state,
+        centerX + 0.5f * (step - (f32)gxGetImageWidth(*(s32 *)((u8 *)widget + 0x254))),
+        centerY + (height - range) / 2.0f,
+        0.0f, fillPos, height, 0.0f, 0.0f, fill, 1.0f);
+    leftArt = getMenuArrowArtSet(0);
+    rightArt = getMenuArrowArtSet(1);
+    s32 activeA = 0;
+    s32 *modePtr2 = *(s32 **)((u8 *)widget + 0x258);
+    if (modePtr2 != 0 && *modePtr2 == *(s32 *)((u8 *)widget + 0x25C))
+        activeA = 1;
+    if (activeA != 0) {
+        if (highlightFadeSeconds + *(f32 *)((u8 *)widget + 0x260) > getActiveTimeSeconds())
+            state = 2;
         else
-            enabled = 1;
+            state = 1;
     } else {
-        enabled = 0;
+        state = 0;
     }
-    s32 check2 = 0;
-    s32 *mode3 = *(s32 **)((u8 *)arg0 + 0x258);
-    if (mode3 != 0 && *mode3 == *(s32 *)((u8 *)arg0 + 0x25C))
-        check2 = 1;
-    if (check2 != 0) {
-        if (highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x264) > getActiveTimeSeconds())
+    s32 activeB = 0;
+    s32 *modePtr3 = *(s32 **)((u8 *)widget + 0x258);
+    if (modePtr3 != 0 && *modePtr3 == *(s32 *)((u8 *)widget + 0x25C))
+        activeB = 1;
+    if (activeB != 0) {
+        if (highlightFadeSeconds + *(f32 *)((u8 *)widget + 0x264) > getActiveTimeSeconds())
             stateB = 2;
         else
             stateB = 1;
     } else {
         stateB = 0;
     }
-    f32 timeA = getActiveTimeSeconds();
-    f32 cA = oneScalar;
-    f32 tA = ((highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x260)) - timeA - zeroScalar) / highlightFadeSeconds;
-    cA = (cA < tA) ? cA : tA;
-    cA = (cA > zeroScalar) ? cA : zeroScalar;
-    height = zeroScalar + cA * pulsePixels;
-    f32 timeB = getActiveTimeSeconds();
-    f32 cB = oneScalar;
-    f32 tB = ((highlightFadeSeconds + *(f32 *)((u8 *)arg0 + 0x264)) - timeB - zeroScalar) / highlightFadeSeconds;
-    cB = (cB < tB) ? cB : tB;
-    cB = (cB > zeroScalar) ? cB : zeroScalar;
-    temp = cB * pulsePixels;
-    temp2 = zeroScalar + temp;
-    progress = temp2;
-    temp = (sp14 - getPictureWidth(a, enabled)) - height;
-    temp2 = progress + (sp14 + step);
+    f32 timeNowA = getActiveTimeSeconds();
+    f32 fadeA = oneScalar;
+    f32 fadeTA = ((highlightFadeSeconds + *(f32 *)((u8 *)widget + 0x260)) - timeNowA - zeroScalar) / highlightFadeSeconds;
+    fadeA = (fadeA < fadeTA) ? fadeA : fadeTA;
+    fadeA = (fadeA > zeroScalar) ? fadeA : zeroScalar;
+    height = zeroScalar + fadeA * pulsePixels;
+    f32 timeNowB = getActiveTimeSeconds();
+    f32 fadeB = oneScalar;
+    f32 fadeTB = ((highlightFadeSeconds + *(f32 *)((u8 *)widget + 0x264)) - timeNowB - zeroScalar) / highlightFadeSeconds;
+    fadeB = (fadeB < fadeTB) ? fadeB : fadeTB;
+    fadeB = (fadeB > zeroScalar) ? fadeB : zeroScalar;
+    leftX = fadeB * pulsePixels;
+    rightX = zeroScalar + leftX;
+    fillPos = rightX;
+    leftX = (centerX - getPictureWidth(leftArt, state)) - height;
+    rightX = fillPos + (centerX + step);
     colorA = -1;
     colorB = -1;
-    if (scale <= *(f32 *)&s_floatEpsilon) {
-        f32 timeC = getActiveTimeSeconds();
-        f32 c = oneScalar;
-        f32 t2 = ((timeC - *(f32 *)((u8 *)arg0 + 0x260)) - zeroScalar) / sArrowFadeSeconds;
-        c = (c < t2) ? c : t2;
-        c = (c > zeroScalar) ? c : zeroScalar;
-        colorA = ((s32)(sArrowAlphaBase + c * sArrowAlphaStep) << 24) | 0xFFFFFF;
+    if (fill <= *(f32 *)&s_floatEpsilon) {
+        f32 timeNowC = getActiveTimeSeconds();
+        f32 fadeC = oneScalar;
+        f32 fadeTC = ((timeNowC - *(f32 *)((u8 *)widget + 0x260)) - zeroScalar) / sArrowFadeSeconds;
+        fadeC = (fadeC < fadeTC) ? fadeC : fadeTC;
+        fadeC = (fadeC > zeroScalar) ? fadeC : zeroScalar;
+        colorA = ((s32)(sArrowAlphaBase + fadeC * sArrowAlphaStep) << 24) | 0xFFFFFF;
     }
-    if (scale >= oneScalar - *(f32 *)&s_floatEpsilon) {
-        f32 timeD = getActiveTimeSeconds();
-        f32 c = oneScalar;
-        f32 t2 = ((timeD - *(f32 *)((u8 *)arg0 + 0x264)) - zeroScalar) / sArrowFadeSeconds;
-        c = (c < t2) ? c : t2;
-        c = (c > zeroScalar) ? c : zeroScalar;
-        colorB = ((s32)(sArrowAlphaBase + c * sArrowAlphaStep) << 24) | 0xFFFFFF;
+    if (fill >= oneScalar - *(f32 *)&s_floatEpsilon) {
+        f32 timeNowD = getActiveTimeSeconds();
+        f32 fadeD = oneScalar;
+        f32 fadeTD = ((timeNowD - *(f32 *)((u8 *)widget + 0x264)) - zeroScalar) / sArrowFadeSeconds;
+        fadeD = (fadeD < fadeTD) ? fadeD : fadeTD;
+        fadeD = (fadeD > zeroScalar) ? fadeD : zeroScalar;
+        colorB = ((s32)(sArrowAlphaBase + fadeD * sArrowAlphaStep) << 24) | 0xFFFFFF;
     }
-    if (a != 0) {
-        f32 e = getPictureWidth(a, enabled);
-        f32 h = getPictureHeight(a, enabled);
-        drawPictureScaled(a, enabled, colorA, temp, sp10 + (h - range) / 2.0f, zeroScalar, e, h);
+    if (leftArt != 0) {
+        f32 artW = getPictureWidth(leftArt, state);
+        f32 artH = getPictureHeight(leftArt, state);
+        drawPictureScaled(leftArt, state, colorA, leftX, centerY + (artH - range) / 2.0f, zeroScalar, artW, artH);
     }
-    if (b != 0) {
-        f32 e = getPictureWidth(b, stateB);
-        f32 h = getPictureHeight(b, stateB);
-        drawPictureScaled(b, stateB, colorB, temp2, sp10 + (h - range) / 2.0f, zeroScalar, e, h);
+    if (rightArt != 0) {
+        f32 artW = getPictureWidth(rightArt, stateB);
+        f32 artH = getPictureHeight(rightArt, stateB);
+        drawPictureScaled(rightArt, stateB, colorB, rightX, centerY + (artH - range) / 2.0f, zeroScalar, artW, artH);
     }
 }
 #pragma pop
