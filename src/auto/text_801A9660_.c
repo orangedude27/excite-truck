@@ -1364,186 +1364,200 @@ extern void setShapeInfluenceParams(void *, int, int, float);
 extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
 extern float lbl_805624AC, lbl_805624F0, lbl_805624F4, lbl_805624F8;
 #pragma push
-#pragma opt_lifetimes off
-void fn_801AC544(void *arg0)
-{
-    int record_index;
-    int unused_choice;
-  struct Point
-  {
-    float x;
-    float y;
-    float z;
-    float a;
-    float b;
-  };
-  struct Link
-  {
-    int a;
-    int b;
-    float distance;
-    float value;
-  };
-  struct Anchor
-  {
-    int index;
-    void *matrix;
-    int unused;
-  };
-  struct Point points[320];
-  struct Link links[320];
-  struct Anchor anchors[64];
-  Vec a;
-  Vec b;
-  int npoints;
-  int nlinks;
-  int nanchors;
-  int i;
-  int j;
-  int temp;
-  float temp2;
-  float temp3;
-  reinitFencePost(arg0);
-  temp = *((int *) (((char *) arg0) + 0x250));
-  if ((temp == (sFencePostCount - 1)) && (sFenceRope != 0))
-  {
-    float divisor = lbl_805624F4;
-    float one = lbl_805624AC;
-    float base = lbl_80562478;
-    float factor = lbl_805624F0;
-    float val = lbl_805624F8;
-    float zero = sZeroF32;
-    npoints = (nlinks = (nanchors = 0));
-    {
-      void **iter = sFencePostTable;
-      for (i = 0; i < sFencePostCount; iter++, i++)
-      {
-        char *obj = *iter;
-        float *m = (float *) (obj + 0x1ec);
-        float *v = (float *) (obj + 0x244);
-        char *parent;
-        if ((&a) == ((Vec *) v))
-        {
-          float x = v[0];
-          float y = v[1];
-          float z = v[2];
-          float r2 = z * m[8];
-          float p0 = x * m[0];
-          float p1 = y * m[3];
-          float p2 = z * m[6];
-          float xx = p2 + (p0 + p1);
-          float q0 = x * m[1];
-          float q1 = y * ((0, m[4]));
-          float q2 = z * m[7];
-          float yy = q2 + (q0 + q1);
-          float r0 = x * m[2];
-          float r1 = y * m[5];
-          float zz = r2 + (r0 + r1);
-          a.z = zz;
-          a.y = yy;
-          a.x = xx;
-        }
-        else
-        {
-          temp2 = m[6];
-          temp3 = m[0];
-          record_index = 2;
-          unused_choice = arg0 ? 1 : 2;
-          a.x = (v[record_index] * temp2) + ((v[1] * m[3]) + (v[0] * temp3));
-          a.y = (m[7] * v[record_index]) + ((m[1] * v[0]) + (((0, v[1])) * m[4]));
-          a.z = (m[8] * v[record_index]) + ((v[0] * m[record_index]) + (v[1] * m[5]));
-        }
-        a.x += m[9];
-        a.y += m[10];
-        a.z += m[11];
-        parent = (0, *((char **) (obj + 0x23c)));
-        if (parent)
-        {
-          float d = base + (factor * PSQUATMultiply(obj + 0x210, parent + 0x210));
-          if (*((void **) (obj + 0x240)))
-          {
-            setShapeInfluenceParams(*((void **) (obj + 0x240)), npoints, npoints + 5, d);
-          }
-          parent = *((char **) (obj + 0x23c));
-          m = (float *) (parent + 0x1ec);
-          v = (float *) (parent + 0x244);
-          if ((&b) == ((Vec *) v))
-          {
-            float x = v[0];
-            float y = v[1];
-            float z = v[2];
-            float p0 = x * m[0];
-            float p1 = y * m[3];
-            float p2 = z * m[6];
-            float xx = p2 + (p0 + p1);
-            float q0 = x * m[1];
-            float q1 = m[4] * y;
-            float q2 = z * m[7];
-            float yy = q2 + (q0 + q1);
-            float r0 = x * m[2];
-            float r1 = y * m[5];
-            float r2 = z * m[8];
-            float zz = r2 + (r1 + r0);
-            b.x = xx;
-            b.y = yy;
-            b.z = zz;
-          }
-          else
-          {
-            b.x = (v[record_index] * ((0, m[6]))) + ((v[0] * ((float) m[0])) + (v[1] * m[3]));
-            b.y = (v[record_index] * m[7]) + ((v[0, 0] * m[1]) + (v[1] * m[4]));
-            b.z = (v[record_index] * m[8]) + ((v[0] * m[record_index]) + (v[1] * ((0, m[5]))));
-          }
-          b.x += m[9];
-          b.y += m[10];
-          b.z += m[11];
-          for (j = 0; j < 5; j++)
-          {
-            if (j > 0)
-            {
-              float t = ((float) j) / divisor;
-              float s = one - t;
-              points[npoints].y = (b.y * s) + (a.y * t);
-              points[npoints].x = (((0, b.x)) * s) + (a.x * t);
-              points[npoints].z = (b.z * s) + (a.z * t);
-              points[npoints].a = one;
-              points[npoints].b = one;
-              npoints++;
+#pragma opt_strength_reduction off
+void fn_801AC544(void *arg0) {
+    struct Point {
+        float x;
+        float y;
+        float z;
+        float a;
+        float b;
+    };
+    struct Link {
+        int a;
+        int b;
+        float distance;
+        float value;
+    };
+    struct Anchor {
+        int index;
+        void *matrix;
+        int unused;
+    };
+    struct Point points[320];
+    struct Link links[320];
+    struct Anchor anchors[64];
+    Vec a;
+    Vec b;
+    void **post;
+    int npoints;
+    int nlinks;
+    int nanchors;
+    struct Link *link;
+    int i;
+    int j;
+
+    reinitFencePost(arg0);
+    if (*(int *)((char *)arg0 + 0x250) == sFencePostCount - 1 && sFenceRope != 0) {
+        post = sFencePostTable;
+        npoints = 0;
+        nlinks = 0;
+        nanchors = 0;
+        for (i = 0; i < sFencePostCount; i++, post++) {
+            char *obj = (char *)*post;
+            float *m = (float *)(obj + 0x1EC);
+            float *objF = (float *)obj;
+            char *parent;
+
+            if (&a == (Vec *)(obj + 0x244)) {
+                float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
+                m3 = m[3];
+                y = objF[0x248 / 4];
+                m4 = m[4];
+                m5 = m[5];
+                m0 = m[0];
+                x = objF[0x244 / 4];
+                m1 = m[1];
+                m2 = m[2];
+                m6 = m[6];
+                z = objF[0x24C / 4];
+                m7 = m[7];
+                m8 = m[8];
+                a.x = (z * m6) + ((x * m0) + (y * m3));
+                a.y = (z * m7) + ((x * m1) + (y * m4));
+                a.z = (z * m8) + ((x * m2) + (y * m5));
+            } else {
+                {
+                    float m6, m0, m3;
+                    m3 = m[3];
+                    m0 = m[0];
+                    m6 = m[6];
+                    a.x = (objF[0x24C / 4] * m6) + ((objF[0x244 / 4] * m0) + (objF[0x248 / 4] * m3));
+                }
+                {
+                    float m7, m1, m4;
+                    m4 = m[4];
+                    m1 = m[1];
+                    m7 = m[7];
+                    a.y = (objF[0x24C / 4] * m7) + ((objF[0x244 / 4] * m1) + (objF[0x248 / 4] * m4));
+                }
+                {
+                    float m8, m2, m5;
+                    m5 = m[5];
+                    m2 = m[2];
+                    m8 = m[8];
+                    a.z = (objF[0x24C / 4] * m8) + ((objF[0x244 / 4] * m2) + (objF[0x248 / 4] * m5));
+                }
             }
-            links[nlinks].b = npoints - 1;
-            links[nlinks].distance = zero;
-            links[nlinks].a = npoints;
-            links[nlinks].value = val;
-            nlinks++;
-          }
+            a.x += m[9];
+            a.y += m[10];
+            a.z += m[11];
 
+            parent = *(char **)(obj + 0x23C);
+            if (parent != 0) {
+                float d = 0.5f + 1.1f * PSQUATMultiply(obj + 0x210, parent + 0x210);
+                if (*(void **)(obj + 0x240) != 0) {
+                    setShapeInfluenceParams(*(void **)(obj + 0x240), npoints, npoints + 5, d);
+                }
+                parent = *(char **)(obj + 0x23C);
+                m = (float *)(parent + 0x1EC);
+                {
+                    float *v = (float *)(parent + 0x244);
+                    if (&b == (Vec *)v) {
+                        float m3, x, m0, y, m4, m1, z, m6, m7, m2, m5, m8;
+                        m3 = m[3];
+                        y = v[1];
+                        m4 = m[4];
+                        m5 = m[5];
+                        m0 = m[0];
+                        x = v[0];
+                        m1 = m[1];
+                        m2 = m[2];
+                        m6 = m[6];
+                        z = v[2];
+                        m7 = m[7];
+                        m8 = m[8];
+                        b.x = (z * m6) + ((x * m0) + (y * m3));
+                        b.y = (z * m7) + ((x * m1) + (y * m4));
+                        b.z = (z * m8) + ((x * m2) + (y * m5));
+                    } else {
+                        {
+                            float m6, m0, m3;
+                            m3 = m[3];
+                            m0 = m[0];
+                            m6 = m[6];
+                            b.x = (v[2] * m6) + ((v[0] * m0) + (v[1] * m3));
+                        }
+                        {
+                            float m7, m1, m4;
+                            m4 = m[4];
+                            m1 = m[1];
+                            m7 = m[7];
+                            b.y = (v[2] * m7) + ((v[0] * m1) + (v[1] * m4));
+                        }
+                        {
+                            float m8, m2, m5;
+                            m5 = m[5];
+                            m2 = m[2];
+                            m8 = m[8];
+                            b.z = (v[2] * m8) + ((v[0] * m2) + (v[1] * m5));
+                        }
+                    }
+                }
+                b.x += m[9];
+                b.y += m[10];
+                b.z += m[11];
+
+                for (j = 0; j < 5; j++, nlinks++) {
+                    if (j > 0) {
+                        float s, t;
+                        float bx, by, bz, ax, ay, az;
+                        t = (float)j / 5.0f;
+                        s = 1.0f - t;
+                        bx = b.x * s;
+                        by = b.y * s;
+                        bz = b.z * s;
+                        ax = a.x * t;
+                        ay = a.y * t;
+                        az = a.z * t;
+                        points[npoints].x = bx + ax;
+                        points[npoints].y = by + ay;
+                        points[npoints].z = bz + az;
+                        points[npoints].a = 1.0f;
+                        points[npoints].b = 1.0f;
+                        npoints++;
+                    }
+                    links[nlinks].a = npoints;
+                    links[nlinks].b = npoints - 1;
+                    links[nlinks].distance = 0.0f;
+                    links[nlinks].value = -0.5f;
+                }
+            }
+
+            anchors[nanchors].index = npoints;
+            anchors[nanchors].matrix = obj + 0x3C;
+            anchors[nanchors].unused = 0;
+            nanchors++;
+
+            *(int *)(obj + 0x254) = npoints;
+            points[npoints].x = a.x;
+            points[npoints].y = a.y;
+            points[npoints].z = a.z;
+            points[npoints].a = 1.0f;
+            points[npoints].b = 1.0f;
+            npoints++;
         }
-        anchors[nanchors].matrix = obj + 0x3c;
-        anchors[nanchors].unused = 0;
-        anchors[nanchors].index = npoints;
-        nanchors++;
-        *((int *) (obj + 0x254)) = npoints;
-        points[npoints].x = a.x;
-        points[npoints].y = a.y;
-        points[npoints].z = a.z;
-        points[npoints].a = one;
-        points[npoints].b = one;
-        npoints++;
-      }
 
-    }
-    for (i = 0; i < nlinks; i++)
-    {
-      PSQUATMultiply(&points[links[i].a], &points[links[i].b]);
-      links[i].distance = zero;
-    }
+        link = links;
+        for (i = 0; i < nlinks; link++, i++) {
+            PSQUATMultiply(&points[link->a], &points[link->b]);
+            link->distance = 0.0f;
+        }
 
-    fn_801C1CBC(sFenceRope, npoints, points, nlinks, links, nanchors, anchors);
-  }
+        fn_801C1CBC(sFenceRope, npoints, points, nlinks, links, nanchors, anchors);
+    }
 }
 #pragma pop
-
-#pragma dont_inline reset
 
 #pragma push
 #pragma scheduling 603
@@ -1682,7 +1696,7 @@ typedef struct { u8 pad[0x23C]; void *unk_0x23C; u8 pad2[0x14]; s32 unk_0x254; }
 typedef struct { u8 pad[0x254]; s32 unk_0x254; } Mesh_801ACF94;
 extern int sFencePostCount, sFenceRope;
 extern float sZeroF32, lbl_805624AC, lbl_80562510;
-extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
+extern void updateFenceRopeSim(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void appendEventRecord(int, void *, int);
 #pragma scheduling invalid_target
 /* Each frame: transform the shared fence rope's point cloud, then emit every post's slice of it (prevPost->pointIndex..pointIndex) as EFX event type 6. */ void emitFenceRopeMeshEvents(void)
@@ -1728,7 +1742,7 @@ extern void appendEventRecord(int, void *, int);
     ((float *) paramTemplate)[10] = fillValue;
     ((float *) paramTemplate)[11] = tailValue;
     ((float *) paramTemplate)[12] = fillValue;
-    fn_801C2694(rope, (int *) points, (float *) paramTemplate, (float *) (paramTemplate + 0x28), (float *) (paramTemplate - (-0x1C)), (float *) (paramTemplate + 0x10), (float *) (paramTemplate + 4), markerValue, fillValue);
+    updateFenceRopeSim(rope, (int *) points, (float *) paramTemplate, (float *) (paramTemplate + 0x28), (float *) (paramTemplate - (-0x1C)), (float *) (paramTemplate + 0x10), (float *) (paramTemplate + 4), markerValue, fillValue);
     postPtr = (void **) sFencePostTable;
     postIndex = 0;
     zero = 0;

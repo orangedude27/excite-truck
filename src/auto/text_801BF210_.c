@@ -63,7 +63,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void noopMatrixElementInit(void *);
   extern int field3CAddr(int);
   char *new_var;
-  extern void setIdentityTransform(void *, int, int);
+  extern void setIdentityTransform(void *);
   extern int getTriggerParamField118(int);
   extern int getTriggerParamField70(int);
   extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
@@ -168,6 +168,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   }
   if (found)
   {
+    int idx;
     *((float *) (((char *) found) + 0x218)) = getGameClockSeconds();
     *((int *) (((char *) found) + 0x1EC)) = arg0;
     *((int *) (((char *) found) + 0x1F0)) = getField59C((void *) arg0);
@@ -191,10 +192,10 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     GXInitLightAttnA_801BFEBC(((char *) found) + 0x124, lbl_805628B8, lbl_805628B8, lbl_805628B8);
     field6CAddr((long) found);
     invalidateIndex();
-    ((void (*)(void *)) noopQuadCornerElementInit)(frame.spE0);
-    ((void (*)(void *)) noopQuadCornerElementInit)(&frame.spE0[5]);
-    ((void (*)(void *)) noopQuadCornerElementInit)(&frame.spE0[10]);
-    ((void (*)(void *)) noopQuadCornerElementInit)(&frame.spE0[15]);
+    noopQuadCornerElementInit(frame.spE0);
+    noopQuadCornerElementInit(&frame.spE0[5]);
+    noopQuadCornerElementInit(&frame.spE0[10]);
+    noopQuadCornerElementInit(&frame.spE0[15]);
     {
       struct Big
       {
@@ -210,9 +211,10 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     *((int *) (((char *) found) + 0x21C)) = 0;
     *((int *) (((char *) found) + 0x220)) = 0;
     *((int *) (((char *) found) + 0x224)) = 1;
+    *((int *) (((char *) found) + 0x228)) = 0;
     *((int *) (((char *) found) + 0x22C)) = 2;
     new_var = (char *) found;
-    setIdentityTransform(new_var + 0x230, 1, 0);
+    setIdentityTransform(new_var + 0x230);
     {
       unsigned c;
       int b;
@@ -231,10 +233,12 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
         a = 4;
       }
       {
-        float f31v = lbl_805628C8;
-        float f30v = lbl_805628C4;
+        float f31v;
+        float f30v;
         int idx = 0;
         float *p = frame.spE0;
+        f30v = lbl_805628C4;
+        f31v = lbl_805628C8;
         do
         {
           float var_f3;
@@ -279,9 +283,9 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
     noopVec3ElementInit(frame.sp98);
     noopVec3ElementInit(frame.spA4);
     {
-      float *srcp = frame.spE0;
-      float *dstp = frame.sp80;
       int idx = 0;
+      float *dstp = frame.sp80;
+      float *srcp = frame.spE0;
       do
       {
         vec3Copy(dstp, srcp);
@@ -310,11 +314,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
 
     }
     fn_801C1CBC(*((int *) (((char *) found) + 0x214)), 4, frame.spE0, 6, frame.sp130, arg5, frame.sp38);
-    {
-      int r26v = field124Addr(arg0);
-      int r25v = field3CAddr(arg0);
-      fn_801C256C(*((int *) (((char *) found) + 0x214)), getTriggerParamField118(arg0), r25v + 0x24, r26v);
-    }
+    fn_801C256C(*((int *) (((char *) found) + 0x214)), getTriggerParamField118(arg0), field3CAddr(arg0) + 0x24, field124Addr(arg0));
     return 1;
   }
   return 0;
@@ -863,7 +863,7 @@ void fn_801C0454(void *arg0) {
     extern void noopMatrixElementInit(void *);
     extern void fn_8017C7C8(void *, void *, void *);
     extern int queryGroundFromPoint(void *, float *, float *, void *);
-    extern void fn_801C2694(int, void *, int *, float *, float *, void *, void *);
+    extern void updateFenceRopeSim(int, void *, int *, float *, float *, void *, void *);
     extern float squareFloat(float);
     extern void concatTransform34(void *, void *, void *, int);
     extern void setIdentityMat3(void *);
@@ -889,9 +889,7 @@ void fn_801C0454(void *arg0) {
     float sp8;
     int i;
     float f31;
-    int temp;
-    temp = *(int *)((char *)arg0 + 0x1EC);
-    if (temp != 0) {
+    if (*(int *)((char *)arg0 + 0x1EC) != 0) {
         if (*(int *)((char *)arg0 + 0x214) != 0) {
             fn_8017C7C8(arg0, spF4, spE8);
             spC = 8;
@@ -913,12 +911,14 @@ void fn_801C0454(void *arg0) {
                 *(float *)((char *)arg0 + 0x26C) = spD0[0];
                 *(float *)((char *)arg0 + 0x270) = spD0[1];
                 *(float *)((char *)arg0 + 0x274) = spD0[2];
-                fn_801C2694(*(int *)((char *)arg0 + 0x214), pts, &spC, spDC, spD0, spF4, spE8);
-                for (i = 0; i < spC; i++) {
+                updateFenceRopeSim(*(int *)((char *)arg0 + 0x214), pts, &spC, spDC, spD0, spF4, spE8);
+                i = 0;
+                while (i < spC) {
                     FV3 a = *(FV3 *)&pts[i];
                     FV3 b = a;
                     b.y += lbl_805628F8;
                     noopPtVal(a, b);
+                    i++;
                 }
                 noopMatrixElementInit(&sp100[0]);
                 vec3Copy(&sp100[9], &pts[*(int *)((char *)arg0 + 0x21C)].x);

@@ -844,7 +844,7 @@ check:
 }
 #pragma scheduling on
 extern float lbl_80562930;
-extern "C" void fn_801C2694(void *arg0, float *arg1, int *arg2, const Vec3 *arg3, const Vec3 *arg4, const Vec3 *arg5) {
+extern "C" void updateFenceRopeSim(void *arg0, float *arg1, int *arg2, const Vec3 *arg3, const Vec3 *arg4, const Vec3 *arg5) {
     float scaled[3];
     int n;
     int i;

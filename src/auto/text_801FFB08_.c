@@ -507,7 +507,7 @@ extern double sin(double), cos(double);
 extern float dotProduct3(float, float, float, float, float, float);
 extern float lbl_80563070, lbl_80563074, lbl_80563078, lbl_80563080, lbl_80563084;
 extern void computeWorldTransform(void *, void *, int);
-extern void fn_801C2694(void *, int *, float *, float *, float *, float *, float *, float, float);
+extern void updateFenceRopeSim(void *, int *, float *, float *, float *, float *, float *, float, float);
 extern void fn_801E5998(void *, void *, void *);
 #pragma scheduling invalid_target
 extern double __fabs(double);
@@ -753,7 +753,7 @@ void fn_80201018(void *object, const float *input, int enabled)
     base[3] = lbl_8056305C; base[4] = lbl_8056305C; base[5] = lbl_8056305C;
     base[6] = lbl_8056305C; base[7] = lbl_80563058; base[8] = lbl_8056305C;
     base[9] = lbl_8056305C; base[10] = lbl_80563084; base[11] = lbl_8056305C;
-    fn_801C2694(*((void **) object), (int *) (scratch + 0x2B8), (float *) (scratch + 4), base + 9, base + 6, base + 3, base, lbl_80563058, lbl_8056305C);
+    updateFenceRopeSim(*((void **) object), (int *) (scratch + 0x2B8), (float *) (scratch + 4), base + 9, base + 6, base + 3, base, lbl_80563058, lbl_8056305C);
   }
   *((int *) scratch) = 0x20;
   fn_801E5998(*((void **) (((unsigned char *) object) + 0x0C)), (void *) (scratch + 0x438), (void *) scratch);
