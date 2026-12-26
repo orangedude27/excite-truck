@@ -3225,7 +3225,7 @@ extern "C" void resetTimedBonusTracker(Unk801577F0* tracker) {
     *(f32*)((u8*)tracker + 0x27C) = 0.0f;
 }
 #pragma push
-#pragma scheduling invalid_target
+#pragma scheduling on
 extern "C" void fn_8015C1B0(Unk801577F0* arg0) {
     f32 f;
     s32 count = arg0->m260;
@@ -3524,6 +3524,8 @@ extern "C" void scoreBonusValue(Unk801577F0* arg0, f32* scoreVal) {
 extern "C" u32 alwaysTrueCallbackStub(void) { return 1; }
 
 #pragma push
+#pragma opt_peephole on
+#pragma opt_propagation on
 #pragma scheduling on
 extern "C" s32 fn_8015CC30(void *arg0) {
     f32 value = *(f32*)((u8*)arg0 + 0x250);
@@ -3791,8 +3793,9 @@ extern "C" s32 getPendingScoreCount(void* object) {
 extern "C" u32 alwaysTrueStubC(void) { return 1; }
 
 #pragma push
-#pragma scheduling 603
-#pragma processor 750
+#pragma opt_peephole on
+#pragma opt_propagation on
+#pragma scheduling on
 extern "C" void fn_8015D384(Unk801577F0* arg0) {
     f32 f;
     s32 count = arg0->m260;
