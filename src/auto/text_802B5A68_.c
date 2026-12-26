@@ -946,7 +946,6 @@ void fn_802B6AC0(void) {
     struct Scratch { char path[0x20]; char formatBuffer[0x40]; char imageBuffer[0x40]; } scratch;
     float seconds;
     s32 val;
-s32 __repair_result_val;
     s32 below;
     s32 result;
     s32 folder;
@@ -965,21 +964,21 @@ s32 __repair_result_val;
     char c;
     char c2;
 
-    __repair_result_val = KERNEL_GetTimeMs();
-    seconds = (float)__repair_result_val / 1000.0f;
+    val = KERNEL_GetTimeMs();
+    seconds = (float)val / 1000.0f;
     below = seconds - *(float *)((u8 *)&gDebugTextureRefreshTimer + 4) < gDebugTextureRefreshTimer;
     if (below)
         return;
 
-    __repair_result_val = KERNEL_GetTimeMs();
-    seconds = (float)__repair_result_val / 1000.0f;
+    val = KERNEL_GetTimeMs();
+    seconds = (float)val / 1000.0f;
     ((s32 *)&lbl_804BE7D8)[1] = 0;
     *(float *)((u8 *)&gDebugTextureRefreshTimer) = seconds;
     folder = getDebugTextureFolder(gDebugViewMode);
     ((s32 (*)(char *, s32, const char *, ...))boundedSprintf)(scratch.imageBuffer, 0x40, lbl_8055CE88, folder);
     result = FileFindFirst(scratch.imageBuffer, scratch.path, 0x20);
     if ((u32)result + 0x10000U != 0xFFFFU) {
-        register const char *suffix = lbl_8055CE98;
+        const char *suffix = lbl_8055CE98;
         do {
             index = ((s32 *)&lbl_804BE7D8)[1];
             entry = (struct Entry *)(*(u32 *)&lbl_804BE7D8 + index * 0x128);
@@ -1762,7 +1761,7 @@ void setupBrushColumn(void);
 }
 
 #pragma cplusplus on
-extern "C" void fn_802B7D4C(void) {
+extern "C" void setupTweakerDebugPanel(void) {
     class Dummy {
     public:
         virtual void v0();
@@ -2016,7 +2015,7 @@ void fn_802B83CC(void)
     callbackState = (Struct804BFF80 *) (&gDebugInputState);
     if (actionEntry->action(difference, ((Struct804BFF80 *) (&gDebugInputState))->str1) != 0)
     {
-      *((Struct804BFF80_Entry *) (&callbackState->unk54)) = *((Struct804BFF80_Entry *) (&callbackState->unk0));
+      *((Struct804BFF80_Entry *) (&callbackState->unk54)) = *((Struct804BFF80_Entry *) (&gDebugInputState));
     }
     return;
   }
@@ -2209,7 +2208,7 @@ extern float lbl_80564CA0, lbl_80564CA4;
 extern char strModeButton[];
 extern void fn_802B773C(void), DrawModelInstance(s32), initDefaultViewMatrix(void *), DrawList_loadMatrix(void *);
 extern void setCameraProjection(float,float,float), resetDebugHoverState(void), updateCurrentMaterialLabel(void), fn_802B6804(void);
-extern void fn_802B7D4C(void), setupAdvancedDebugView(void), setupMaterialMapDebugPanel(void), setupSaveRoadOpacityDebugPanel(void);
+extern void setupTweakerDebugPanel(void), setupAdvancedDebugView(void), setupMaterialMapDebugPanel(void), setupSaveRoadOpacityDebugPanel(void);
 extern void drawAllHudLists(s32), flushQueuedDrawing(void);
 #pragma cplusplus on
 extern "C" void updateDebugViewer(void) {
@@ -2235,7 +2234,7 @@ extern "C" void updateDebugViewer(void) {
         setCameraProjection(lbl_80564CA0, gMsPerSecond, lbl_80564CA4);
         resetDebugHoverState(); updateCurrentMaterialLabel();
         if (viewMode != 2 && viewMode != 3) fn_802B6804();
-        switch (viewMode) { case 0: fn_802B7D4C(); break; case 1: setupAdvancedDebugView(); break; case 2: setupMaterialMapDebugPanel(); break; case 3: setupSaveRoadOpacityDebugPanel(); break; }
+        switch (viewMode) { case 0: setupTweakerDebugPanel(); break; case 1: setupAdvancedDebugView(); break; case 2: setupMaterialMapDebugPanel(); break; case 3: setupSaveRoadOpacityDebugPanel(); break; }
         modeName = getDebugViewModeName(viewMode % 4);
         formatDebugTextEntry(((UiFrame *)uiFrame)->getControl(strModeButton), (const char *)modeName);
         ((UiFrame *)uiFrame)->finishFrame();
