@@ -3945,8 +3945,8 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
     u16 index;
     u8 *entry;
     u8 *found = 0;
-    u32 groups;
     u32 sectors;
+    u32 groups;
     u8 *out = (u8 *)arg1;
 
     pfkGetSemaphore(sNandSlotLock);
@@ -3965,15 +3965,24 @@ extern "C" s32 fn_800B9394(s32 arg0, void *arg1) {
         pfkReleaseSemaphore(sNandSlotLock);
         return -0x14;
     }
+    struct DiskInfo {
+        u32 total_sectors;
+        u16 cylinders;
+        u8 heads;
+        u8 sectors_per_track;
+        u16 bytes_per_sector;
+        u32 media_attr;
+        void *format_param;
+    };
+    struct DiskInfo *info = (struct DiskInfo *)arg1;
     sectors = *(u32 *)(found + 0x54) >> 9;
-    groups = sectors / 255;
-    *(u8 *)(out + 7) = 0x3F;
-    *(u32 *)(out + 0xC) = 0;
-    *(u8 *)(out + 6) = 0xFF;
-    *(u32 *)(out + 0x10) = 0;
-    *(u32 *)out = sectors;
-    *(u16 *)(out + 8) = 0x200;
-    *(u16 *)(out + 4) = (groups / 63) >> 9;
+    info->total_sectors = sectors;
+    info->cylinders = ((sectors / 255) / 63) >> 9;
+    info->heads = 0xFF;
+    info->sectors_per_track = 0x3F;
+    info->bytes_per_sector = 0x200;
+    info->media_attr = 0;
+    info->format_param = 0;
     pfkReleaseSemaphore(sNandSlotLock);
     return 0;
 }
@@ -5860,6 +5869,7 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
     s8 row, i;
     s32 i2, n = arg0 * 0x12;
     if (arg3 & 7) {
+        s8 row;
         for (row = 0; row < arg2; arg4 += 0x900, ++row) {
             for (i = 1; i < arg0; ++i) {
                 s16 k = (s16)(0x10 * i + 2 * i);
@@ -5893,6 +5903,7 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
             }
         }
     } else {
+        s8 row;
         for (row = 0; row < arg2; arg4 += 0x900, ++row) {
             s32 *a = (s32 *)((u8 *)arg4 + 0x1b48);
             s32 *b = (s32 *)((u8 *)arg4 + 0x1b44);
@@ -8160,11 +8171,10 @@ extern "C" void applyNineTapFIRFilter(void *arg0, s32 *out) {
 }
 
 #pragma push
-#pragma use_lmw_stmw on
-#pragma scheduling 750
+#pragma scheduling on
 extern "C" void fn_800C1E88(const s32 *a, const s32 *b, s32 *out) {
     s32 b5, b4;
-    s64 p = 0;
+    s64 p;
     s32 i;
     s32 a0 = a[0];
     s32 a1 = a[1];
