@@ -995,7 +995,7 @@ extern void Abend_Panic(const char *, int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void runAchievementBannerMenu(void) {
+/* Achievement banner viewer loop: for the selected counter, show its level name and next-level requirement, then handle row input (page, step, dialog, quit) until cancelled. */ void runAchievementBannerMenu(void) {
     extern unsigned char *getAchievementLevelName(int, int);
     struct State {
         char pad0[0x0C]; volatile int state; volatile int object; volatile int selected; volatile int next;
