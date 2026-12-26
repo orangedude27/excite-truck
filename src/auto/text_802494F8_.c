@@ -1221,12 +1221,12 @@ extern s32 lbl_8055BFD0;
 extern char lbl_804989AC[];
 #pragma scheduling invalid_target
 #pragma dont_inline on
-#pragma dont_inline fn_8024B178
-extern s32 fn_8024B178(s32);
+#pragma dont_inline getContestSlotTexturePath
+extern s32 getContestSlotTexturePath(s32);
 #pragma push
 #pragma scheduling invalid_target
 #pragma cplusplus on
-s32 fn_8024B178(s32 arg0) {
+s32 getContestSlotTexturePath(s32 arg0) {
     class Obj {
     public:
         virtual void v0();
@@ -1532,7 +1532,7 @@ done:
     extern char lbl_80343B70[];
     void constructDynoTexPool(void *, s32, s32);
     void addDynoTexEntry(void *, s32, s32);
-    s32 fn_8024B178(s32);
+    s32 getContestSlotTexturePath(s32);
     char *entry;
     s32 byteOffset, index;
     /* Build a sound-archive search result: set up its vtable, match array (capacity
@@ -1555,7 +1555,7 @@ done:
             matches = *(void ***)((char *)result + 0x18);
             *(s32 *)((char *)result + 0x1C) = matchCount + 1;
             matches[matchCount] = entry;
-            addDynoTexEntry((char *)result + 0x4C, *(s32 *)entry, fn_8024B178(*(s32 *)entry));
+            addDynoTexEntry((char *)result + 0x4C, *(s32 *)entry, getContestSlotTexturePath(*(s32 *)entry));
         }
         byteOffset += 0x18;
         index++;
