@@ -582,7 +582,6 @@ extern char lbl_8033ADA4[];
 extern char lbl_8033ADC4[];
 extern void noopClothStub(void);
 #pragma push
-#pragma scheduling invalid_target
 void fn_801F5664(void *arg0, int arg1) {
     int var_r31;
     void *temp_r3;
@@ -1185,7 +1184,7 @@ extern float s_zeroWindMagnitude;
 }
 #pragma push
 #pragma processor 750
-void drawClothMesh(void *rawArg) {
+void drawClothMesh(const void *rawArg) {
     typedef struct {
         float x, y, z;
     } ClothVec_801F6880;
@@ -1211,7 +1210,7 @@ void drawClothMesh(void *rawArg) {
     extern void DrawList_endMeshPass(void);
     extern void DrawList_RestoreNormalMode(void);
 
-    ClothObj_801F6880 *arg0 = (ClothObj_801F6880 *)rawArg;
+    const ClothObj_801F6880 *arg0 = (const ClothObj_801F6880 *)rawArg;
     float scale = arg0->scale;
     float saved;
     int i, j;
@@ -1238,17 +1237,18 @@ void drawClothMesh(void *rawArg) {
                     tu1,
                     tv1
                 );
-                idx2 = j + i * arg0->cols;
                 {
-                    float tv2 = arg0->texcoords[idx2].v;
-                    float tu2 = arg0->texcoords[idx2].u;
+                    ClothTex_801F6880 *tc2 = &arg0->texcoords[j + i * arg0->cols];
+                    ClothVec_801F6880 *v2 = &arg0->vertices[j + i * arg0->cols];
+                    float tv2 = tc2->v;
+                    float tu2 = tc2->u;
                     updateDrawListActiveFlag(
-                        arg0->texcoords[idx2].color,
+                        tc2->color,
                         j > 0,
-                        &arg0->vertices[idx2],
-                        arg0->vertices[idx2].x,
-                        arg0->vertices[idx2].y,
-                        arg0->vertices[idx2].z,
+                        v2,
+                        v2->x,
+                        v2->y,
+                        v2->z,
                         tu2,
                         tv2
                     );
