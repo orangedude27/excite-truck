@@ -13920,7 +13920,7 @@ s32 btm_sec_role_switch_in_progress(u16 handle) {
 }
 
 extern UINT8 btm_sec_execute_procedure(void *);
-extern UINT8 lbl_80316F14[];
+extern UINT8 secMgrBtmSecConnectedStr[];
 /*
  * btm_sec_connected - the security manager heard that the ACL link to bda came
  * up or failed (HCI Connection Complete, and a connection the host rejected).
@@ -13946,7 +13946,7 @@ void btm_sec_connected(UINT8 *bda, UINT16 handle, UINT8 status, UINT8 enc_mode) 
     p_dev_rec = (tBTM_SEC_DEV_REC_FULL_VIEW *)btm_find_dev(bda);
     if (btmControlBlock[0x27C0] >= BT_TRACE_LEVEL_EVENT) /* "Security Manager: btm_sec_connected handle:%d status:%d enc_mode:%d" */
         ((void (*)(UINT32, void *, UINT16, UINT8, UINT8))bteLogMsg3)(
-            TRACE_LAYER_BTM | TRACE_TYPE_EVENT, lbl_80316F14, handle, status, enc_mode);
+            TRACE_LAYER_BTM | TRACE_TYPE_EVENT, secMgrBtmSecConnectedStr, handle, status, enc_mode);
     if (p_dev_rec == NULL) {
         /* Unknown device: take a record for it, but a failure of a device we
            never heard of is nothing to report. */

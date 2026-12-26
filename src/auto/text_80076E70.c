@@ -2998,7 +2998,7 @@ tBTM_STATUS btm_sec_mx_access_request(BD_ADDR bd_addr, UINT16 psm, BOOLEAN is_or
 extern char secMgrRmtNameCompleteStr[];
 
 extern UINT8 btm_sec_execute_procedure(void *);
-extern UINT8 lbl_80316F14[];
+extern UINT8 secMgrBtmSecConnectedStr[];
 
 extern char lbl_80316FC8[];
 

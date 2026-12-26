@@ -2592,7 +2592,7 @@ void btm_sec_abort_access_req(BD_ADDR bd_addr);
 extern char secMgrRmtNameCompleteStr[];
 
 extern UINT8 btm_sec_execute_procedure(void *);
-extern UINT8 lbl_80316F14[];
+extern UINT8 secMgrBtmSecConnectedStr[];
 
 extern char lbl_80316FC8[];
 

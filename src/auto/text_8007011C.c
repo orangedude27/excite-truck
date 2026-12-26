@@ -2774,7 +2774,7 @@ extern void btmSecDevReset(void);
 extern char secMgrRmtNameCompleteStr[];
 
 extern UINT8 btm_sec_execute_procedure(void *);
-extern UINT8 lbl_80316F14[];
+extern UINT8 secMgrBtmSecConnectedStr[];
 
 extern char lbl_80316FC8[];
 
