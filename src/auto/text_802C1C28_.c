@@ -2,7 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int lbl_8055CFA0, gTreeCount, gTreeList;
-extern float gRecentTreeHits[16];
+struct RecentTreeHit { int index; float time; };
+extern struct RecentTreeHit gRecentTreeHits[8];
 extern float lbl_8055FB38;
 extern float lbl_80564E50, lbl_80564E54, lbl_80564E60, treeCutGroundY, lbl_80564E78, lbl_80564E7C, lbl_80564E80, lbl_80564E84, lbl_80564E88;
 extern void *findTreeClass(int);
@@ -57,7 +58,7 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
     struct Recent { int index; float time; };
     Mat34 mat;
     float vel[3], scale[3];
-    int index, i;
+    int index;
     int *info, *data, *entry;
     int **list;
     Effect *effect;
@@ -70,55 +71,55 @@ extern "C" void fn_802C1C34(void *arg0, void *obj, int slot) {
     data = (list = (int **)gTreeList)[index];
     if (data == 0) return;
     if (o->v6() == 0x3eb) {
-        if (((float *)data)[10] < treeCutGroundY)
+        if (((float *)data)[10] < -2000.0f)
             o->v4(0);
         return;
     }
-    if (((float *)data)[10] < treeCutGroundY) return;
-    Recent *recent = (Recent *)gRecentTreeHits;
-    if (index != recent[slot].index || lbl_8055FB38 - recent[slot].time > lbl_80564E78) {
+    if (((float *)data)[10] < -2000.0f) return;
+    float cooldown = 8.0f;
+    Recent *rec = (Recent *)gRecentTreeHits;
+    if (index != rec[slot].index || lbl_8055FB38 - rec[slot].time > cooldown) {
         if (*((unsigned char *)info + 0x28)) {
             Vec3 tmp;
             entry = (int *)allocTreeHitRecord();
             entry[1] = (int)data;
             list[index] = 0;
             entry[0] = index;
-            tmp.y = lbl_80564E50;
-            tmp.x = lbl_80564E54;
-            tmp.z = lbl_80564E50;
+            tmp.y = 0.0f;
+            tmp.x = 1.0f;
+            tmp.z = 0.0f;
             *(Block9 *)(entry + 2) = *(Block9 *)data;
             *(Block3 *)(entry + 11) = *(Block3 *)(data + 9);
             ((float *)entry)[17] = lbl_8055FB38;
             *(Vec3 *)(entry + 14) = tmp;
         }
         if (info[15] > 0) {
-            unsigned j = 0;
+            int j = 0;
             if (j < info[15]) {
-                float bias = lbl_80564E80, zero = lbl_80564E50, one = lbl_80564E54;
                 for (; j < info[15]; j++) {
                     effect = ((Effect **)info[13])[j];
                     mat.pos[0] = ((float *)data)[9]; mat.pos[1] = ((float *)data)[10]; mat.pos[2] = ((float *)data)[11];
-                    mat.pos[0] += randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
-                    mat.pos[2] += randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
+                    mat.pos[0] += randFloatInRange(4, -2.0f, 2.0f);
+                    mat.pos[2] += randFloatInRange(4, -2.0f, 2.0f);
                     mat.pos[1] += ((float *)info)[11];
-                    mat.m[0] = one; mat.m[1] = zero; mat.m[2] = zero;
-                    mat.m[3] = zero; mat.m[4] = one; mat.m[5] = zero;
-                    mat.m[6] = zero; mat.m[7] = zero; mat.m[8] = one;
-                    x = randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
-                    y = bias + randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
-                    vel[0] = randFloatInRange(4, lbl_80564E7C, lbl_80564E60);
+                    mat.m[0] = 1.0f; mat.m[1] = 0.0f; mat.m[2] = 0.0f;
+                    mat.m[3] = 0.0f; mat.m[4] = 1.0f; mat.m[5] = 0.0f;
+                    mat.m[6] = 0.0f; mat.m[7] = 0.0f; mat.m[8] = 1.0f;
+                    x = randFloatInRange(4, -2.0f, 2.0f);
+                    y = -3.0f + randFloatInRange(4, -2.0f, 2.0f);
+                    vel[0] = randFloatInRange(4, -2.0f, 2.0f);
                     vel[1] = y; vel[2] = x;
-                    x = randFloatInRange(4, lbl_80564E84, lbl_80564E88);
-                    y = randFloatInRange(4, lbl_80564E84, lbl_80564E88);
-                    scale[0] = randFloatInRange(4, lbl_80564E84, lbl_80564E88);
+                    x = randFloatInRange(4, -7.0f, 7.0f);
+                    y = randFloatInRange(4, -7.0f, 7.0f);
+                    scale[0] = randFloatInRange(4, -7.0f, 7.0f);
                     scale[1] = y; scale[2] = x;
                     effect->v8(mat.m, vel, scale);
                 }
             }
         }
     }
-    recent[slot].index = index;
-    recent[slot].time = lbl_8055FB38;
+    rec[slot].index = index;
+    rec[slot].time = lbl_8055FB38;
 }
 #pragma cplusplus off
 #pragma pop
