@@ -317,7 +317,7 @@ typedef struct Idx_80235CBC { unsigned short i[6]; } Idx_80235CBC;
 extern Vtx_80235CBC packVertexXYZColorST(int, float, float, float, float, float);
 extern int applyGlobalBrightness(int);
 extern void DrawList_beginOrthoProjection(int);
-extern unsigned short lbl_802FA008[6];
+extern unsigned short sQuadTriIndices[6];
 extern Idx_80235CBC lbl_802FA020;
 __declspec(section ".data") extern float s_floatEpsilon;
 extern float sArtOneFloat;
@@ -419,7 +419,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
   frame.v[2].a = v2.a; frame.v[2].b = v2.b; frame.v[2].c = v2.c; frame.v[2].d = v2.d; frame.v[2].e = v2.e;
   v3 = packVertexXYZColorST(color, x + spanX, y - spanY, z, s1, t1);
   frame.v[3].a = v3.a; frame.v[3].b = v3.b; frame.v[3].c = v3.c; frame.v[3].d = v3.d; frame.v[3].e = v3.e;
-  ids = *((Idx_80235CBC *) lbl_802FA008);
+  ids = *((Idx_80235CBC *) sQuadTriIndices);
   DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
   DrawList_RestoreNormalMode();
 }
@@ -502,7 +502,7 @@ void gxDrawPictureQuad(int artSet, int pictureIndex, int colorBase, float x, flo
     t3 = packVertexXYZColorST(colorIdx, x + sx, y - sy, sArtZeroFloat, n2, n3);
     frame.v[3].a = t3.a; frame.v[3].b = t3.b; frame.v[3].c = t3.c; frame.v[3].d = t3.d; frame.v[3].e = t3.e;
 
-    quadIdx = *(Idx_80235CBC *)lbl_802FA008;
+    quadIdx = *(Idx_80235CBC *)sQuadTriIndices;
 
     DrawList_SubmitTriangles(frame.v, 4, quadIdx.i, 6);
     DrawList_RestoreNormalMode();
@@ -840,7 +840,7 @@ void drawPictureByKey(void *obj, int key, int x, int y, int width, int height) {
     frame.v[2].a = v2.a; frame.v[2].b = v2.b; frame.v[2].c = v2.c; frame.v[2].d = v2.d; frame.v[2].e = v2.e;
     v3 = packVertexXYZColorST(color, left + spanX, top - spanY, sArtZeroFloat, uRight, sArtOneFloat);
     frame.v[3].a = v3.a; frame.v[3].b = v3.b; frame.v[3].c = v3.c; frame.v[3].d = v3.d; frame.v[3].e = v3.e;
-    ids = *(Idx_80235CBC *)lbl_802FA008;
+    ids = *(Idx_80235CBC *)sQuadTriIndices;
     DrawList_SubmitTriangles(frame.v, 4, ids.i, 6);
     DrawList_RestoreNormalMode();
     setFloatStateStub(scale);
