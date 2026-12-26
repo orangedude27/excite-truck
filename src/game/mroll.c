@@ -1916,10 +1916,10 @@ mode_done:
     screen->allReady = (u8)mode;
 }
 #pragma pop
-extern s32 lbl_8055F1F8;
+extern s32 sControllerScreenTick;
 extern s32 RjoyIsPadConnected(s32);
 #pragma cplusplus on
-extern "C" s32 lbl_8055F1F8;
+extern "C" s32 sControllerScreenTick;
 extern "C" s32 RjoyIsPadConnected(s32);
 extern "C" u8 *getControllerSocketName(s32);
 extern "C" void hideActiveWindowGroup(s32);
@@ -1942,8 +1942,8 @@ extern "C" void MRoll_updateControllerScreen(void *arg0) {
     s32 n;
     u8 *dst;
 
-    tick = lbl_8055F1F8 + 1;
-    lbl_8055F1F8 = tick;
+    tick = sControllerScreenTick + 1;
+    sControllerScreenTick = tick;
     if (tick - (tick / 10) * 10 == 0) {
         base = (u8 *)arg0;
         slot = base + 0x18;
