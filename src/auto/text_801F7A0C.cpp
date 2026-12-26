@@ -2397,16 +2397,16 @@ extern "C" void drawBatchedStaticGobs(void) {
 extern "C" void *findOrCreateDynoObject(void *);
 extern "C" void fn_801F973C(void *, void *, u32);
 #pragma use_lmw_stmw off
-extern "C" void fn_801FA7F4(void *arg0, u32 *arg1, s32 arg2)
+extern "C" void fn_801FA7F4(void *arg0, const u32 *arg1, s32 arg2)
 {
     volatile u32 *src = (volatile u32 *)arg1;
-    s32 zero = 0;
     s32 t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
+    s32 zero = 0;
     f32 data[14];
-    ((u32 *)data)[13] = zero;
     t0 = src[0];
-    t1 = src[1];
+    ((u32 *)data)[13] = zero;
     t2 = src[2];
+    t1 = src[1];
     t3 = src[3];
     t4 = src[4];
     t5 = src[5];
@@ -3104,40 +3104,34 @@ extern "C" s32 getFacingDrawMask(void *matrix) {
 }
 #pragma push
 #pragma processor 750
-extern "C" void fn_801FBEA8(void *arg0) {
-    void *obj = operatorNew(0x2C, lbl_8033B51C);
-    f32 temp;
+extern "C" void fn_801FBEA8(void *__restrict arg0) {
+    void *__restrict obj = operatorNew(0x2C, lbl_8033B51C);
     if (obj != 0) {
-        f32 x, y;
-        temp = *(f32 *)((char *)arg0 + 0x58);
-        x = temp;
         *(void **)obj = sBaseShapeVtable;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
         *(s32 *)((char *)obj + 8) = 0;
         *(s32 *)((char *)obj + 0x18) = 0x54554245;
-        y = *(f32 *)((char *)arg0 + 0x5C);
         *(f32 *)((char *)obj + 0x10) = 50000.0f;
         *(f32 *)((char *)obj + 0x14) = 1.0f;
         *(s32 *)((char *)obj + 0x20) = 100;
         *(s32 *)((char *)obj + 0x1C) = 0;
-        *(f32 *)((char *)obj + 0x24) = x;
-        *(f32 *)((char *)obj + 0x28) = y;
+        *(f32 *)((char *)obj + 0x24) = *(f32 *)((char *)arg0 + 0x58);
+        *(f32 *)((char *)obj + 0x28) = *(f32 *)((char *)arg0 + 0x5C);
         *(void **)obj = sTubeShapeVtable;
     }
 }
 #pragma pop
-extern "C" void fn_801FBF48(void *arg0) {
-    void *obj = operatorNew(0x2C, lbl_8033B52C);
+extern "C" void fn_801FBF48(void *__restrict arg0) {
+    void *__restrict obj = operatorNew(0x2C, lbl_8033B52C);
     if (obj != 0) {
-        f32 x, y;
-        x = *(f32 *)((char *)arg0 + 0x58);
+        f32 x = *(f32 *)((char *)arg0 + 0x58);
+        f32 y = *(f32 *)((char *)arg0 + 0x5C);
         *(void **)obj = sBaseShapeVtable;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
         *(s32 *)((char *)obj + 8) = 0;
         *(s32 *)((char *)obj + 0x18) = 0x52494E47;
-        y = *(f32 *)((char *)arg0 + 0x5C);
         *(f32 *)((char *)obj + 0x10) = 50000.0f;
         *(f32 *)((char *)obj + 0x14) = 1.0f;
         *(s32 *)((char *)obj + 0x20) = 100;
@@ -3203,9 +3197,9 @@ extern "C" void fn_801FC048(void *__restrict arg0) {
         spC = zero;
         sp10 = zero;
         *(f32 *)((u8 *)obj + 0x30) = zero;
-        return;
+    } else {
+        addOffsetVector();
     }
-    addOffsetVector();
 }
 #pragma optimization_level reset
 extern f32 lbl_80563014, lbl_80563018;
@@ -3221,7 +3215,9 @@ extern "C" void *fn_801FC12C(void *arg0) {
         f32 val14 = lbl_80563014;
         f32 x, y, z;
         register f32 sum;
-        *(void **)obj = sBaseShapeVtable;
+        void **temp;
+        temp = (void **)obj;
+        *temp = sBaseShapeVtable;
         *(u32 *)(obj + 0xC) = 0;
         *(u32 *)(obj + 0x4) = 0;
         x = *(f32 *)((u8 *)arg0 + 0x58) * half;
