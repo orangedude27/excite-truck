@@ -25,6 +25,8 @@ static GetCharFunc* GetCharPtr_;
 
 namespace nw4hbm {
 namespace db {
+/* Registers a map file whose contents the caller already loaded into mapDataBuf
+   (NULL for the module means it describes the main executable). */
 MapFileHandle MapFile_Regist(void* buffer, void* mapDataBuf, OSModuleInfo* moduleInfo) {
     MapFile* pMapFile = static_cast<MapFile*>(buffer);
 
