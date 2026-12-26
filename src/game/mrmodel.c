@@ -477,20 +477,17 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
     if (match == 0) {
         if (freeEntry == 0) {
             if (count < gModelDisplayEntryPool[1]) {
-                next = *(volatile int *)&gModelDisplayEntryPool[0];
-                base = *(struct Entry * volatile *)&gModelDisplayEntryPool[2];
-                gModelDisplayEntryPool[0] = next + 1;
-                freeEntry = base + next;
+                freeEntry = *(struct Entry * volatile *)&gModelDisplayEntryPool[2] + (*(volatile int *)&gModelDisplayEntryPool[0])++;
             } else {
                 freeEntry = 0;
             }
             if (freeEntry == 0) {
                 Abend_Panic(lbl_8034B1D8);
             }
-            freeEntry->key0 = savedArg0;
         }
-        match = freeEntry;
+        freeEntry->key0 = savedArg0;
         freeEntry->refs = zero;
+        match = freeEntry;
         freeEntry->key2 = arg2;
         freeEntry->reserved = zero;
         freeEntry->key1 = arg1;
