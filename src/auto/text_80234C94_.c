@@ -43,10 +43,6 @@ body:
     if ((signed char)c != 0) goto dec;
 end:;
 }
-static inline void CatStrB_8023512C(const char *src, int n, char *dst) {
-    while (*dst != 0) { n--; dst++; }
-    if (n > 0) CopyStrB_8023512C(src, n, dst);
-}
 static inline void CatStrC_8023512C(const char *src, int n, char *dst) {
     const char *s = src;
     while (*dst != 0) { n--; dst++; }
