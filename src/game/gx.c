@@ -697,7 +697,7 @@ void initGraphicsSubsystem(void) {
     extern unsigned long gGxRecordIndex;
     extern void gxBufferManagerNoopCallback(void), fn_802CF10C(void), monitorDvdDriveAndPower(void), gxDrawDoneCallback(void);
     extern void serviceBackgroundTasks(void), initializeVI(void), setHeapPendingSize(int), selectHeapRing(void);
-    extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), fn_802CF850(void), gxSetViewportFromRenderTarget(void);
+    extern void drTexRecordPoolInit(void), drVertexFormatCacheInit(void), gxInitDefaultRenderState(void), gxSetViewportFromRenderTarget(void);
     extern void HomeMenu_endFrame(void), initDebugFont(void), registerAIDmaAndPowerCallbacks(void), BoneHandleAlloc_init(void);
     extern void setGxRenderStateFlags(void *), setRequestedBlendMode(unsigned short), clearZQueryPool(void), createBlurTexture(void), drawLoadingScreen(void);
     extern void *constructNewArray(void *, void (*)(void), void *, int, int);
@@ -744,7 +744,7 @@ void initGraphicsSubsystem(void) {
     gGxWorkMemory = buffer;
     gGxInitResult = GXInit((int)buffer, 0x300000);
     drVertexFormatCacheInit();
-    fn_802CF850();
+    gxInitDefaultRenderState();
     serviceBackgroundTasks();
     Abend_Log(msgBase + 0x2C8);
     gxSetViewportFromRenderTarget();
@@ -851,7 +851,7 @@ static void BssOrder_802CF850(void) {
     sBssGap_4124_802CF850[0] = 0;
 }
 
-void fn_802CF850(void) {
+void gxInitDefaultRenderState(void) {
     extern void gxSetPendingTevColor0(unsigned char, unsigned char, unsigned char);
     extern void gxSetPendingTevColor1(unsigned char, unsigned char, unsigned char);
     extern void gxSetGlobalAlpha(float);
@@ -1071,7 +1071,7 @@ extern int GXGetFifoSize(void *);
 extern void GXGetVtxAttrFmtv(void);
 extern int GXInit(int, int);
 extern int VIConfigure(void *);
-extern void fn_802CF850(void);
+extern void gxInitDefaultRenderState(void);
 #pragma push
 #pragma dont_inline on
 void GXReinit(void) {
@@ -1088,7 +1088,7 @@ void GXReinit(void) {
     fifoSize = GXGetFifoSize(fifoInfo);
     GXGetVtxAttrFmtv();
     gGxInitResult = GXInit(fifoBase, fifoSize);
-    fn_802CF850();
+    gxInitDefaultRenderState();
     VIConfigure(gCurrentRenderMode);
 }
 
