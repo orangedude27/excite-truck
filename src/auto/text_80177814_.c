@@ -788,7 +788,7 @@ int loadStreamObjectOfType(void *stream, void **outObject, int expectedType) {
 
 #pragma push
 #pragma processor 750
-int fn_801787B4(void *arg0)
+int getFrameStepCount(void *arg0)
 {
     extern int isProfileOptionSet(void);
     extern int checkScriptedMovieGate(void);
@@ -1288,7 +1288,7 @@ extern void activateReplayStateMachine(void);
 #undef gStepCount
 }
 extern int setVmemTrackingEnabled(int);
-extern int fn_801787B4(void *);
+extern int getFrameStepCount(void *);
 extern void fn_80177F40(void);
 extern long sFrameStepTimer[];
 #pragma cplusplus on
@@ -1541,13 +1541,13 @@ extern "C" void fn_80179320(void)
   invokeAllPhysicsListenersSlot2();
 }
 #pragma cplusplus off
-/* Enable a flag via setVmemTrackingEnabled, query iteration count for sFrameStepTimer via fn_801787B4, then run fn_80177F40 that many times. */
+/* Enable a flag via setVmemTrackingEnabled, query iteration count for sFrameStepTimer via getFrameStepCount, then run fn_80177F40 that many times. */
 /* Enable the vmem hook, ask the frame-step timer for the number of simulation updates that are due, and run the main per-frame update (fn_80177F40) that many times. */ void runCatchUpFrameUpdates(void) {
     long stepCount;
     long step;
 
     setVmemTrackingEnabled(1);
-    stepCount = fn_801787B4(&sFrameStepTimer);
+    stepCount = getFrameStepCount(&sFrameStepTimer);
     step = 0;
     while (step < stepCount) {
         fn_80177F40();
