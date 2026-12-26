@@ -161,7 +161,7 @@ extern void fn_80128668(void*);
 #pragma dont_inline on
 #pragma push
 #pragma processor 750
-#pragma scheduling invalid_target
+#pragma scheduling 750
 void fn_801D9120(float *out, float *values, int count, float weight)
 {
   volatile short pad;
