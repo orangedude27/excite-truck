@@ -518,7 +518,6 @@ extern "C" int initParticleSim(int, int, int, int, int);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-#pragma scheduling invalid_target
 extern "C" void fn_801C1CBC(void *arg0, int arg1, void *arg2, int arg3, void *arg4, int arg5, void *arg6) {
     register float zero = 0.0f;
     register int one = 1;
@@ -664,11 +663,12 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
     char *a = (char *)arg0;
     Arg1 *b = (Arg1 *)arg1;
     char *q;
-    register float bound;
+    float bound;
     float out[3], x, y, z, d, e, zero;
     const float *v;
     float *dst, *base;
-    int i, index, first, second;
+    register int i;
+    int index, first, second;
     int k;
     int count = b->count0;
     *(int *)(a + 0x14) = 0;
@@ -713,7 +713,6 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
             (*(int **)(a + 0x38))[index] = 1;
         }
     }
-    bound = lbl_80562928;
     for (i = 0; i < b->count1; i++) {
         char *qbase = *(char **)(a + 0x48);
         B1 *p = &b->arr4[i];
@@ -728,7 +727,7 @@ extern "C" void fn_801C2170(void *arg0, void *arg1, const float *m) {
         y = (float)__fabs(e);
         *(float *)(qbase + index * 0x14 + 8) = d + x;
         *(float *)(qbase + index * 0x14 + 0x10) = y;
-        *(unsigned char *)(qbase + index * 0x14 + 0xc) = e < bound;
+        *(unsigned char *)(qbase + index * 0x14 + 0xc) = e < -0.001f;
     }
     for (i = 0; i < b->count2; i++) {
         index = *(int *)(a + 0x1c);
