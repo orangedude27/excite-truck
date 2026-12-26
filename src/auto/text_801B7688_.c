@@ -420,7 +420,7 @@ extern float lbl_80562734;
 /* Place an object from an interpolated path sample through the core position path, with no final rotation (angle 0.0f). */ void applyPathSampleNoRotation(int placement, int sample, float offset) {
     /* Position `obj` from `source` (a value/t descriptor) via the core
      * interpolation/normalization path, with no final rotation (angle 0.0f). */
-    fn_801B7760(placement, sample, offset, lbl_80562708);
+    ((void (*)(int, const void *, float, float))fn_801B7760)(placement, (const void *)sample, offset, lbl_80562708);
 }
 
 #pragma dont_inline applyPathSample
