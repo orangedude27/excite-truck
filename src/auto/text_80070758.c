@@ -3685,7 +3685,6 @@ s32 GetFirstGkiBuffer(s32 *queue) {
 extern void GKIDisable(void);
 extern void GKI_enableRVL(void);
 extern u8 gkiTaskIdStub(void);
-extern u32 gkiControlBlock[];
 extern u8 wudCB[0x1000];
 extern u16 gWudQueuedSize[];
 extern u32 wudDevAddrTable[];
