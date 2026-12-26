@@ -10277,14 +10277,14 @@ tBTM_STATUS BTM_StartInquiry(tBTM_INQ_PARMS *params, tBTM_INQ_RESULTS_CB *result
 #pragma use_lmw_stmw off
 /* Reads a remote device's name, using cached inquiry info when available. */
 tBTM_STATUS BTM_ReadRemoteDeviceName(BD_ADDR remote_bda, tBTM_CMPL_CB *p_cb) {
-    extern char lbl_80316424[];
+    extern char btmReadRemoteNameLogStr[];
     u8 *entry;
     u8 *p_i;
     u32 i;
     tBTM_INQ_INFO *p_cur = NULL;
 
     if (btmControlBlock[0x27C0] >= 3) {
-        bteLogMsg6(0xD0002, lbl_80316424,
+        bteLogMsg6(0xD0002, btmReadRemoteNameLogStr,
                     remote_bda[0], remote_bda[1], remote_bda[2],
                     remote_bda[3], remote_bda[4], remote_bda[5]);
     }
