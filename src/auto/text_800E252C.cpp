@@ -883,18 +883,21 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
     temp = *(((unsigned char *) arg0) + 0x6C33);
     if (temp != 0)
     {
-      unsigned char *node;
+      struct { unsigned int irq; } irqState;
+      unsigned int &interruptState = irqState.irq;
       unsigned char *current;
-      unsigned char *sentinel;
-      unsigned int interruptState;
+      struct { unsigned char *sentinel; } sentinelHolder;
+      unsigned char *&sentinel = sentinelHolder.sentinel;
+      unsigned char *node;
       temp2 = (unsigned char *) arg0;
       *(temp2 + 0x6C33) = 0;
-      interruptState = (((((((((((OSDisableInterrupts() & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
+      interruptState = OSDisableInterrupts();
       current = *((unsigned char **) (temp2 + 0x18));
-      while (current != (sentinel = ((unsigned char *) arg0) + 0x18))
+      sentinel = ((unsigned char *) arg0) + 0x18;
+      while (current != sentinel)
       {
         node = current;
-        current = *((unsigned char **) node);
+        current = *((unsigned char **) current);
         if (node == 0)
         {
           Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
@@ -915,18 +918,20 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
   else
     if ((status != 1) && ((*(((unsigned char *) arg0) + 0x6C33)) == 0))
   {
-    unsigned char *node;
+    struct { unsigned int irq; } irqState;
+    unsigned int &interruptState = irqState.irq;
     unsigned char *current;
-    unsigned char *sentinel;
-    unsigned int interruptState;
+    struct { unsigned char *sentinel; } sentinelHolder;
+    unsigned char *&sentinel = sentinelHolder.sentinel;
+    unsigned char *node;
     *(((unsigned char *) arg0) + 0x6C33) = 1;
     interruptState = OSDisableInterrupts();
     current = *((unsigned char **) (((unsigned char *) arg0) + 0x18));
-    sentinel = ((unsigned char *) arg0) + (((((0x18 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu);
+    sentinel = ((unsigned char *) arg0) + 0x18;
     while (current != sentinel)
     {
       node = current;
-      current = *((unsigned char **) node);
+      current = *((unsigned char **) current);
       if (node == 0)
       {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
@@ -944,30 +949,22 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
     OSRestoreInterrupts(interruptState);
   }
   {
-    float scale;
-    float lower;
-    float upper;
     unsigned char *entry;
     int i;
-    upper = kOneScalar;
     entry = (unsigned char *) arg0;
-    lower = lbl_80560F20;
     i = 0;
-    scale = lbl_80560F30;
     for (; i < 3; i++, entry += 0x10)
     {
       int changed;
-      int limit;
       int value;
+      volatile int *v;
       changed = 0;
-      volatile int *v = (volatile int *) (entry + 0x6CA8);
+      v = (volatile int *) (entry + 0x6CA8);
       value = *v;
-      limit = *((volatile int *) (entry + 0x6CA4));
-      if (value < limit)
+      if (value < *((volatile int *) (entry + 0x6CA4)))
       {
         value = *v;
-        limit = *((volatile int *) (entry + 0x6CA4));
-        if (value < limit)
+        if (value < *((volatile int *) (entry + 0x6CA4)))
         {
           *v = value + 1;
         }
@@ -975,18 +972,14 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
       }
       v = (volatile int *) (entry + 0x6C78);
       value = *v;
-      limit = *((volatile int *) (entry + 0x6C74));
-      if (limit > value)
+      if (value < *((volatile int *) (entry + 0x6C74)))
       {
         value = *v;
-        limit = *((volatile int *) (entry + 0x6C74));
-        if (value < limit)
+        if (value < *((volatile int *) (entry + 0x6C74)))
         {
           *v = value + 1;
         }
-        value = *v;
-        limit = *((volatile int *) (entry + 0x6C74));
-        if (limit <= value)
+        if (*v >= *((volatile int *) (entry + 0x6C74)))
         {
           axManagerShutdownEffect(arg0, i);
         }
@@ -999,9 +992,9 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
         float product;
         int count;
         int total;
-        count = *((volatile int *) (entry + 0x6CA8));
         total = *((volatile int *) (entry + 0x6CA4));
-        product = kOneScalar;
+        count = *((volatile int *) (entry + 0x6CA8));
+        product = 1.0f;
         if (count >= total)
         {
           first = *((float *) (entry + 0x6CA0));
@@ -1010,37 +1003,41 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
         {
           first = (*((float *) (entry + 0x6C9C))) + ((((float) count) * ((*((float *) (entry + 0x6CA0))) - (*((float *) (entry + 0x6C9C))))) / ((float) total));
         }
-        if (first > upper)
+        if (first > 1.0f)
         {
-          first = upper;
+          first = 1.0f;
         }
         else
-          if (first < lower)
+          if (first < 0.0f)
         {
-          first = lower;
+          first = 0.0f;
         }
         product *= first;
-        count = *((volatile int *) (entry + 0x6C78));
-        total = *((volatile int *) (entry + 0x6C74));
-        if (count >= total)
         {
-          do { do { second = *((float *) (entry + 0x6C70)); } while (0); } while (0);
+          int count2;
+          int total2;
+          total2 = *((volatile int *) (entry + 0x6C74));
+          count2 = *((volatile int *) (entry + 0x6C78));
+          if (count2 >= total2)
+          {
+            second = *((float *) (entry + 0x6C70));
+          }
+          else
+          {
+            second = (*((float *) (entry + 0x6C6C))) + ((((float) count2) * ((*((float *) (entry + 0x6C70))) - (*((float *) (entry + 0x6C6C))))) / ((float) total2));
+          }
+        }
+        if (second > 1.0f)
+        {
+          second = 1.0f;
         }
         else
+          if (second < 0.0f)
         {
-          do { do { second = (*((float *) (entry + 0x6C6C))) + ((((float) count) * ((*((float *) (entry + 0x6C70))) - (*((float *) (entry + 0x6C6C))))) / ((float) total)); } while (0); } while (0);
-        }
-        if (second > upper)
-        {
-          do { second = upper; } while (0);
-        }
-        else
-          if (second < lower)
-        {
-          do { do { second = lower; } while (0); } while (0);
+          second = 0.0f;
         }
         product *= second;
-        value = (int) (scale * product);
+        value = (int) (32768.0f * product);
         switch (i)
         {
           case 0:
@@ -1063,7 +1060,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
   }
   {
     int changed;
-    changed = (status != 1) * 0;
+    changed = 0;
     volatile int *v;
     int value;
     v = (volatile int *) (((unsigned char *) arg0) + 0x6C50);
@@ -1101,15 +1098,16 @@ extern "C" void Update__Q46nw4hbm3snd6detail9AxManagerFv(void *arg0)
     }
     if (changed != 0)
     {
+      struct { unsigned int irq; } irqState;
+      unsigned int &interruptState = irqState.irq;
       unsigned char *node;
       unsigned char *current;
-      unsigned int interruptState;
       interruptState = OSDisableInterrupts();
       node = *((unsigned char **) ((unsigned char *) arg0 += 0x18));
       while (node != arg0)
       {
         current = node;
-        node = *((unsigned char **) current);
+        node = *((unsigned char **) node);
         if (current == 0)
         {
           Panic__Q26nw4hbm2dbFPCciPCce(lbl_803220C4, 0x23D, lbl_803220A0);
@@ -1246,7 +1244,16 @@ extern const char lbl_80321FC8[];
 extern const char lbl_80322154[];
 extern const char lbl_80322130[];
 #pragma push
+#pragma dont_inline off
+struct AxAutoInterruptLock {
+    unsigned int mOldState;
+    AxAutoInterruptLock() { mOldState = OSDisableInterrupts(); }
+    ~AxAutoInterruptLock() { OSRestoreInterrupts(mOldState); }
+};
+#pragma pop
+#pragma push
 #pragma scheduling on
+#pragma dont_inline off
 extern "C" void *AllocVoice__Q46nw4hbm3snd6detail9AxManagerFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(char *self, int count, int columns, int priority, void (*callback)(void *, int, void *), void *callbackArg) {
 
     int stolen;
