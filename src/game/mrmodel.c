@@ -187,14 +187,15 @@ void mrModelSortDisplayEntries(void) {
     extern int gModelDisplayEntryPool[];
     extern s8 gModelDisplayDirty;
     extern void qsort(void *, unsigned int, unsigned int, int (*)(void *, void *));
-    int sourceOffset;
     int level;
+    int sourceOffset;
     int sourceIndex;
     int itemIndex;
     int count;
     int itemOffset;
     void *table;
     void **list;
+    void *entry;
 
     if (*(volatile unsigned char *)&gModelDisplayDirty == 0)
         return;
@@ -488,8 +489,8 @@ void *MRModel_GetTextureNode(int arg0, int arg1, u16 arg2) {
             }
             freeEntry->key0 = savedArg0;
         }
-        freeEntry->refs = zero;
         match = freeEntry;
+        freeEntry->refs = zero;
         freeEntry->key2 = arg2;
         freeEntry->reserved = zero;
         freeEntry->key1 = arg1;
@@ -680,7 +681,7 @@ void MRModel_initEntryPools(void) {
     gModelInstances[0] = 0;
 
     gDisplayEntryPool[1] = 0x800;
-    gDisplayEntryPool[2] = (int)operatorNewArray(0xA000, jumpTable + 0x58);
+    gDisplayEntryPool[2] = (int)operatorNewArray(0xA000u, jumpTable + 0x58);
     gDisplayEntryPool[0] = 0;
 
     gModelDisplayEntryPool[1] = 0x400;
@@ -1510,7 +1511,7 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
         out[1] = z * m7 + (x * m1 + y * m4);
         out[2] = z * m8 + (x * m2 + y * m5);
     } else {
-        float m10, m20, m00, m11, m01, m21, m12, m02, m22;
+        float m00, m10, m20, m01, m11, m21, m02, m12, m22;
         float y;
         m10 = input[3];
         m00 = input[0];
@@ -1518,8 +1519,8 @@ void MRModel_SubmitInstanceAt(int arg0, void *arg1, int arg2, int arg3) {
         m11 = input[4];
         m01 = input[1];
         m21 = input[7];
-        m02 = input[2];
         m12 = input[5];
+        m02 = input[2];
         m22 = input[8];
         out[0] = rot[2] * m20 + (rot[0] * m00 + rot[1] * m10);
         y = rot[1];
@@ -2190,7 +2191,7 @@ void fn_802C7D54(int arg0, const float *arg1, int arg2, float fa, float fb, floa
         out[1] = ty;
         out[2] = tz;
     }
-    if (isPointInViewVolume(out, &local.status, &local.scalar, rot[-1]) != 0) {
+    if (((int (*)(float, void *, unsigned char *, float *))isPointInViewVolume)(*(float *)((char *)*(void **)((char *)instance2 + 4) + 0x1C), local.vec1, &local.status, &local.scalar) != 0) {
         r20 = fn_802D0514((void *)arg1);
         groups = instance->groups;
         if ((unsigned char)gModelBatchActive == 0) {
