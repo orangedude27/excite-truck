@@ -1080,6 +1080,7 @@ int notifyMp3KernelReset(int resetType) {
 
 #pragma push
 #pragma opt_strength_reduction off
+/* Initialize the MP3 music subsystem: allocate the decode/PCM/chunk buffers, create two silent SPU stream channels panned hard left/right, and start the MP3 worker thread with its reset and bg callbacks. */
 void initMp3Music(void)
 {
   extern int gCardSampleRate;
@@ -1096,8 +1097,8 @@ void initMp3Music(void)
   extern char gSongTableMutex;
   extern char gMp3Thread[0x400];
   extern char gMp3ThreadStack[0x4000];
-  extern float lbl_805651C0;
-  extern float lbl_805651CC;
+  extern float lbl_805651C0; /* 1.0f: right pan (and the fade ceiling elsewhere) */
+  extern float lbl_805651CC; /* -1.0f: left pan */
   extern void *operatorNewArray(int, void *);
   extern int Spu_createStreamSample();
   extern int spuChannelAllocate();
@@ -1112,35 +1113,35 @@ void initMp3Music(void)
   extern int readPcmStreamSamples();
   extern void mp3WorkerThread(void);
   extern void mp3BgCallback(void);
-  int i;
-  float f;
-  char *strBase = (char *)&lbl_8034E260;
+  int slot;
+  float pan;
+  char *strings = (char *)&lbl_8034E260;
 
   *(volatile int *)&gAppliedSampleRate = -1;
-  *(volatile int *)&gMusicSampleRate = 0xAC44;
+  *(volatile int *)&gMusicSampleRate = 44100;
   gCardSampleRate = *(volatile int *)&gMusicSampleRate;
   gPendingTrackMusicSong = (void *) (-1);
-  mp3DecodeBuffer = (int) operatorNewArray(0xED80, strBase + 0x6BC);
+  mp3DecodeBuffer = (int) operatorNewArray(0xED80, strings + 0x6BC);
   pcmBufferSize = 0x47FC0;
-  ((long (*)(char *, ...)) Abend_Log)(strBase + 0x6C8, (*(volatile int *)&pcmBufferSize) / 1024);
+  ((long (*)(char *, ...)) Abend_Log)(strings + 0x6C8, (*(volatile int *)&pcmBufferSize) / 1024);
   pcmSampleBuffer = (int) operatorNewArray(((pcmBufferSize + 0x1200) * 2) - (pcmBufferSize + 0x1200), &gPcmBufName);
   mp3ChunkSize = 0x1E000;
   mp3ChunkBuffer = (int) operatorNewArray(((*(volatile int *)&mp3ChunkSize) * 2) - (*(volatile int *)&mp3ChunkSize), &gMp3BufName);
   pcmWritePos = 0x2400;
-  for (i = 0; i < 2; i++)
+  for (slot = 0; slot < 2; slot++)
   {
-    (&pcmReadPos)[i] = 0;
-    (&spuStreamSlots)[i] = Spu_createStreamSample(&gMp3SlotName, 0x7FF8, 0, readPcmStreamSamples, i);
-    ((volatile int *)&spuChannelSlots)[i] = spuChannelAllocate();
-    if (i == 0)
+    (&pcmReadPos)[slot] = 0;
+    (&spuStreamSlots)[slot] = Spu_createStreamSample(&gMp3SlotName, 0x7FF8, 0, readPcmStreamSamples, slot);
+    ((volatile int *)&spuChannelSlots)[slot] = spuChannelAllocate();
+    if (slot == 0)
     {
-      f = lbl_805651CC;
+      pan = lbl_805651CC;
     }
     else
     {
-      f = lbl_805651C0;
+      pan = lbl_805651C0;
     }
-    spuSetVoicePan(((volatile int *)&spuChannelSlots)[i], f);
+    spuSetVoicePan(((volatile int *)&spuChannelSlots)[slot], pan);
   }
   {
     int j;
@@ -1159,7 +1160,7 @@ void initMp3Music(void)
   *(volatile char *)&gMp3ThreadExited = 0;
   if (OSCreateThread(gMp3Thread, mp3WorkerThread, 0, gMp3ThreadStack + 0x3FE0, 0x3FE0, 14, 1) == 0)
   {
-    Abend_Panic(strBase + 0x6E0);
+    Abend_Panic(strings + 0x6E0);
   }
   KERNEL_AddResetCallback(notifyMp3KernelReset, &gMp3SlotName);
   OSResumeThread(gMp3Thread);
