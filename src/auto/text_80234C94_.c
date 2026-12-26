@@ -87,9 +87,8 @@ extern void *sArtList;
     return obj;
 }
 
-/* Reset the object's three 32-bit fields to 0, then free it when
- * shouldDelete > 0 (deleting-destructor style helper). */
-/* Clears the object's three header words, then frees it when deleteFlag > 0 (deleting-destructor helper); returns the object pointer. */ void *clearAndFreeStaticObject(void *obj, int deleteFlag) {
+/* Clear the object's three header words to 0, then free it when deleteFlag > 0
+ * (deleting-destructor helper); returns the object pointer. */ void *clearAndFreeStaticObject(void *obj, int deleteFlag) {
     if (obj != 0) {
         if (obj != 0) {
             *(int *)obj = 0;
