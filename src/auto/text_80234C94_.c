@@ -764,7 +764,6 @@ void addDynoTexEntry(DynoTexPool *namePool, int userValue, const char *name) {
 
 #pragma push
 #pragma processor 750
-extern float lbl_805636C0;
 extern float lbl_805636C8;
 extern void* markTextureSlotUsed(int);
 extern float setFloatStateStub(float);
