@@ -717,78 +717,83 @@ extern "C" f32 lbl_80564730, lbl_80564748, lbl_8056474C, lbl_80564750;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void updateCarTrailScroll(void *arg0) {
+/* Per frame, advance every car's two trail scroll phases (at handler +0x14 /
+   +0x18, 0x10 per car) by the speed the car moved at, clamped to lbl_80564750 and
+   wrapped around at a full turn; a car whose four wheel trails (0x3C apart at
+   car +0x70) are all submerged or disabled keeps its phases. Steps the handler's
+   particle system (pointer at +0x10) once for the frame. */
+extern "C" void updateCarTrailScroll(void *trailHandler) {
     register f32 step;
     register f32 bound;
     register f32 max;
     register f32 scale;
-    register void *p;
+    register void *carPhase;
     register char *wheel;
-    f32 rawStep;
-    register s32 i;
-    f32 stepScale;
+    f32 frameTime;
+    register s32 carIndex;
+    f32 stepPerSecond;
 
-    rawStep = readFrameTime();
-    stepScale = lbl_80564748;
-    p = arg0;
+    frameTime = readFrameTime();
+    stepPerSecond = lbl_80564748;
+    carPhase = trailHandler;
     scale = lbl_8056474C;
-    i = 0;
-    step = stepScale * rawStep;
+    carIndex = 0;
+    step = stepPerSecond * frameTime;
     max = lbl_80564750;
     bound = lbl_80564730;
 
     goto loop_test;
 loop_body:
     {
-        void *obj = GetCarSnapshot(i);
+        void *car = GetCarSnapshot(carIndex);
         if (isSplashSystemActive() != 0) {
-            register s32 active;
-            register s32 j;
-            wheel = (char *)obj + 0x70;
-            active = 4;
-            j = 0;
+            register s32 dryWheels;
+            register s32 wheelIndex;
+            wheel = (char *)car + 0x70;
+            dryWheels = 4;
+            wheelIndex = 0;
             do {
                 if (*(f32 *)(wheel + 0x10) < getWaterSurfaceY() || *(u8 *)(wheel + 0x30) == 0) {
-                    --active;
+                    --dryWheels;
                 }
-                j++;
+                wheelIndex++;
                 wheel += 0x3C;
-            } while (4 > j);
-            if (active == 0) goto skip;
+            } while (4 > wheelIndex);
+            if (dryWheels == 0) goto skip;
         }
         {
-            f32 b = *(f32 *)((char *)obj + 0x14C);
-            f32 a = *(f32 *)((char *)obj + 0x110);
-            f32 amount = scale * ((a > b) ? a : b);
-            f32 speed = *(f32 *)((char *)obj + 0x50) * step;
-            speed = (speed > amount) ? speed : amount;
+            f32 slipB = *(f32 *)((char *)car + 0x14C);
+            f32 slipA = *(f32 *)((char *)car + 0x110);
+            f32 minSpeed = scale * ((slipA > slipB) ? slipA : slipB);
+            f32 speed = *(f32 *)((char *)car + 0x50) * step;
+            speed = (speed > minSpeed) ? speed : minSpeed;
             if (max < speed) speed = max;
             {
                 f32 limit = bound - s_floatEpsilon;
-                f32 val = *(f32 *)((char *)p + 0x14);
+                f32 val = *(f32 *)((char *)carPhase + 0x14);
                 if (val > limit)
-                    *(f32 *)((char *)p + 0x14) = val - bound;
-                *(f32 *)((char *)p + 0x14) += speed;
+                    *(f32 *)((char *)carPhase + 0x14) = val - bound;
+                *(f32 *)((char *)carPhase + 0x14) += speed;
             }
             {
                 f32 limit = bound - s_floatEpsilon;
-                f32 val = *(f32 *)((char *)p + 0x18);
+                f32 val = *(f32 *)((char *)carPhase + 0x18);
                 if (val > limit)
-                    *(f32 *)((char *)p + 0x18) = val - bound;
-                *(f32 *)((char *)p + (unsigned)0x18) += speed;
+                    *(f32 *)((char *)carPhase + 0x18) = val - bound;
+                *(f32 *)((char *)carPhase + (unsigned)0x18) += speed;
             }
         }
 skip:
-        p = (char *)p + 0x10;
-        i++;
+        carPhase = (char *)carPhase + 0x10;
+        carIndex++;
 loop_test:
-        if (i < ((s32 (*)(void))getTrackCount)()) goto loop_body;
+        if (carIndex < ((s32 (*)(void))getTrackCount)()) goto loop_body;
     }
 
     {
         f32 frameDelta = __fabs(readFrameTime());
         if (!(frameDelta <= s_floatEpsilon)) {
-            advanceParticleSystem(*(s32 *)((char *)arg0 + 0x10));
+            advanceParticleSystem(*(s32 *)((char *)trailHandler + 0x10));
         }
     }
 }
