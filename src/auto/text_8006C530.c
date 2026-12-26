@@ -1,3 +1,7 @@
+/* BTA HID-host event traces, in the order the BTA_HH_* events use them:
+ * 0 enable, 1 disable, 2 open, 3 close, 4 set-report, 5 get-report,
+ * 6 set-protocol, 7 get-protocol, 8 set-idle, 9 get-idle, 10 get-dcsp,
+ * 11 add-device, 12 remove-device, 13 unplug; 3/15/6/18 are their formats. */
 static char sWudHhStr0[] = "BTA_HH_ENABLE_EVT\n";
 static char sWudHhStr1[] = "BTA_HH_DISABLE_EVT\n";
 static char sWudHhStr2[] = "BTA_HH_OPEN_EVT\n";
