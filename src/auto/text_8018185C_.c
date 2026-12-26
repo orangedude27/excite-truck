@@ -111,10 +111,14 @@ extern char lbl_803325E8[];
 void resetHookNoop(void);
 void __AXDSPInitCallback_801AFC38(void);
 void destroyVehiclePools(void);
+#pragma cplusplus on
+extern "C" {
 float gCarTable[8];
 float normalTruckParams[10];
 float sDirtyTruckParams[8];
 float alternateTruckParams[16];
+}
+#pragma cplusplus reset
 extern unsigned char gLfoModeFlag;
 extern const float lbl_80561CC4;
 extern const float lbl_80561CC8;
