@@ -161,7 +161,7 @@ extern void fn_80128668(void*);
 #pragma dont_inline on
 #pragma push
 #pragma processor 750
-#pragma scheduling 603
+#pragma scheduling gekko
 void fn_801D9120(float *out, float *values, int count, float weight)
 {
   volatile short pad;
