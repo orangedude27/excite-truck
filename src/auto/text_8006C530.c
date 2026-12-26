@@ -6122,7 +6122,6 @@ s32 bta_dm_l2cap_server_compress_cback(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s
 
 void bta_dm_compress_cback(s32 event, u8 service, u8 id, s32 addr) {
     extern u8 *lbl_80559014;
-    extern u8 lbl_803C0B68[];
     extern char btaDmCompressCbackOpenLogStr[], btaDmCompressCbackCloseLogStr[];
     int found;
     u8 k, j, i;
