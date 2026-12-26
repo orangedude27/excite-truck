@@ -604,7 +604,7 @@ static inline s32 CacheEntFind(s32 key) {
     if (CacheEntMatch(e + 2, key)) return 1;
     return 0;
 }
-extern "C" s32 lbl_8031D7C0[];
+extern "C" s32 sFft32Twiddles[];
 extern "C" void fftButterflyStride16(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride8(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride4(s32 *, s32 *, s32 *);
@@ -19093,11 +19093,11 @@ extern "C" s32 fft32Transform(s32 arg0, void *arg1) {
     s32 *out = (s32 *)arg1;
 
     permuteFftInput(sp, (void *)arg0, 0);
-    fftButterflyStride16(sp, sp + 16, (s32 *)lbl_8031D7C0);
-    fftButterflyStride8(sp, sp + 8, (s32 *)((u8 *)lbl_8031D7C0 + 0x40));
-    fftButterflyStride4(sp, sp + 4, (s32 *)((u8 *)lbl_8031D7C0 + 0x60));
-    fftButterflyStride2(sp, sp + 2, (void *)((u8 *)lbl_8031D7C0 + 0x70));
-    fftButterflyStride1(sp, sp + 1, (s32 *)((u8 *)lbl_8031D7C0 + 0x78));
+    fftButterflyStride16(sp, sp + 16, (s32 *)sFft32Twiddles);
+    fftButterflyStride8(sp, sp + 8, (s32 *)((u8 *)sFft32Twiddles + 0x40));
+    fftButterflyStride4(sp, sp + 4, (s32 *)((u8 *)sFft32Twiddles + 0x60));
+    fftButterflyStride2(sp, sp + 2, (void *)((u8 *)sFft32Twiddles + 0x70));
+    fftButterflyStride1(sp, sp + 1, (s32 *)((u8 *)sFft32Twiddles + 0x78));
 
     out[0xC0 / 4] = -sp[0];
     temp_r0 = sp[31] + sp[30] + (sp[24] + sp[28]);

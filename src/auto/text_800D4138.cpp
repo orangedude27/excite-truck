@@ -580,7 +580,7 @@ static inline s32 CacheEntFind(s32 key) {
     if (CacheEntMatch(e + 2, key)) return 1;
     return 0;
 }
-extern "C" s32 lbl_8031D7C0[];
+extern "C" s32 sFft32Twiddles[];
 extern "C" void fftButterflyStride16(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride8(s32 *, s32 *, s32 *);
 extern "C" void fftButterflyStride4(s32 *, s32 *, s32 *);
