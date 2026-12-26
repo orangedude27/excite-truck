@@ -634,7 +634,7 @@ void fn_802EAB28(void) {
     extern char gSongTableMutex;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
     extern int gCardSampleRate, gAppliedSampleRate, gMusicSampleRate, lbl_8055D268, pcmChannelCount;
-    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, lbl_805600AC, pcmReadPos, lbl_805600BC, pcmUnderrunCount, lbl_805600CC;
+    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, mp3ChunkSize, pcmReadPos, lbl_805600BC, pcmUnderrunCount, lbl_805600CC;
     extern char lbl_805600C9;
     long zero = 0;
     char *base;
@@ -715,7 +715,7 @@ void fn_802EAB28(void) {
             unsigned char *buf = (unsigned char *)mp3ChunkBuffer;
             long chunk = consumed - off;
             if (chunk < 0x780) ((long (*)(char *, ...))Abend_Log)(base + 0x360);
-            r28 = lbl_805600AC;
+            r28 = mp3ChunkSize;
             if (r28 > chunk) { } else r28 = chunk;
             r27 = 1;
             if (off >= consumed) {
@@ -1088,7 +1088,7 @@ void initMp3Music(void)
   extern int spuStreamSlots;
   extern int mp3DecodeBuffer;
   extern int mp3ChunkBuffer;
-  extern int lbl_805600AC;
+  extern int mp3ChunkSize;
   extern int pcmReadPos;
   extern char gPcmBufName;
   extern char gMp3BufName;
@@ -1124,8 +1124,8 @@ void initMp3Music(void)
   pcmBufferSize = 0x47FC0;
   ((long (*)(char *, ...)) Abend_Log)(strBase + 0x6C8, (*(volatile int *)&pcmBufferSize) / 1024);
   pcmSampleBuffer = (int) operatorNewArray(((pcmBufferSize + 0x1200) * 2) - (pcmBufferSize + 0x1200), &gPcmBufName);
-  lbl_805600AC = 0x1E000;
-  mp3ChunkBuffer = (int) operatorNewArray(((*(volatile int *)&lbl_805600AC) * 2) - (*(volatile int *)&lbl_805600AC), &gMp3BufName);
+  mp3ChunkSize = 0x1E000;
+  mp3ChunkBuffer = (int) operatorNewArray(((*(volatile int *)&mp3ChunkSize) * 2) - (*(volatile int *)&mp3ChunkSize), &gMp3BufName);
   pcmWritePos = 0x2400;
   for (i = 0; i < 2; i++)
   {
