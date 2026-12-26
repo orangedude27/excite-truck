@@ -289,7 +289,7 @@ extern "C" const f32 lbl_80561738;
 extern "C" const f32 lbl_8056173C;
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void installSceneCallbackSingleton(void) {
+/* Build the PSSystem scene-callback singleton: load the contest param table's racing-line list into a config object (panicking when empty), read its two float params, then install a wrapper holding the line helper and the config into sSceneCallbackSingleton. */ extern "C" void installSceneCallbackSingleton(void) {
     struct Entry { s32 id; s32 kind; };
     struct Config {
         void *vtable; Entry *entries; volatile s32 count; s32 capacity;
