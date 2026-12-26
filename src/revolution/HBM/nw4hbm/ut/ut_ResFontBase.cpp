@@ -220,7 +220,6 @@ u16 ResFontBase::FindGlyphIndex(const FontCodeMap* pMap, u16 c) const {
 }
 
 const CharWidths& ResFontBase::GetCharWidthsFromIndex(u16 index) const {
-
     const FontWidth* pWidth;
 
     NW4HBMAssertPointerValid_Line(this, 615);
