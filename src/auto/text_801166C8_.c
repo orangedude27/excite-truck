@@ -2709,7 +2709,7 @@ poll_drive:
    its data lands padSize bytes past the write pointer and the read callback (
    dvdStreamReadCallback) slides it into place. */
 typedef struct DvdStream {
-    void *readAt;          /* 0x00 fn_8011A388: read at an absolute file offset */
+    void *readAt;          /* 0x00 dvdStreamReadAt: read at an absolute file offset */
     void *read;            /* 0x04 fn_8011A8FC: read the next bytes of the stream */
     void *roundSize;       /* 0x08 dvdStreamRoundSize: round a read size up to a 32 KiB block */
     void *setBuffer;       /* 0x0C dvdStreamSetBuffer: give the stream its ring buffer */
@@ -2771,7 +2771,7 @@ typedef struct DvdStream {
 
 #pragma push
 #pragma opt_dead_code off
-u32 fn_8011A388(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
+u32 dvdStreamReadAt(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     extern u32 dvdReadSync(void *, u32, s32, u32);
     extern void dvdStreamCancel(void *);
     volatile u32 *offset = (volatile u32 *)((u8 *)arg0 + 0x90);
@@ -3171,7 +3171,7 @@ extern void dvdStreamCancel(void *);
     }
 }
 
-extern u32 fn_8011A388(void*, s32, s32, u32);
+extern u32 dvdStreamReadAt(void*, s32, s32, u32);
 extern u32 fn_8011A8FC(void *, s32, s32, void *, u32);
 extern s32 dvdStreamRoundSize(s32, s32);
 extern void dvdStreamSetBuffer(void*, s32, s32, s32, s32);
@@ -3219,7 +3219,7 @@ s32 fn_8011ACC4(void* arg0, void* arg1, s32 arg2) {
         if (entry == -1) return 0;
         if (DVDFastOpen(entry, (u8*)arg0 + 0x54) == 0) return 0;
     }
-    ((void**)arg0)[0] = fn_8011A388;
+    ((void**)arg0)[0] = dvdStreamReadAt;
     ((void**)arg0)[1] = fn_8011A8FC;
     ((void**)arg0)[2] = dvdStreamRoundSize;
     ((void**)arg0)[3] = dvdStreamSetBuffer;
