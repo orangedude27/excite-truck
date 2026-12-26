@@ -371,132 +371,90 @@ static inline void init_tuning_blocks_80181AFC(float *p, float *q, float *r) {
 }
 
 #pragma push
-#pragma processor 750
+#pragma paired_single off
 #pragma pool_strings off
 #pragma readonly_strings off
 void fn_80181AFC(void)
 {
-  register char *base = (char *) gCarTable;
-  register char *names = lbl_803322B0;
-  char *temp_r31;
-  register float temp_f31;
-  float var_f1;
-  float var_f1_2;
-  float var_f1_3;
-  unsigned long long temp_r3;
-  char *temp_r31_2;
-  char *temp_r3_2;
-  register float *temp_r4;
-  register float *temp_r5;
-  register int initialize = lbl_8055A3B5;
-  if (initialize != 0)
-  {
-    temp_r5 = (float *) (((char *) base) + 0x20);
-    temp_r4 = (float *) (((char *) base) + 0x48);
-    *((float *) (((char *) base) + 0x20)) = (float) lbl_80561CD4;
-    temp_r5[1] = (float) lbl_80561CD8;
-    temp_r5[2] = (float) lbl_80561CDC;
-    temp_r5[3] = (float) lbl_80561CD0;
-    temp_r5[6] = (float) lbl_80561CD8;
-    temp_r5[7] = (float) lbl_80561CE0;
-    temp_r5[8] = (float) lbl_80561CE4;
-    temp_r5[4] = (float) lbl_80561CE8;
-    temp_r5[5] = (float) lbl_80561CE8;
-    *((float *) (((char *) base) + 0x48)) = (float) lbl_80561CEC;
-    temp_r4[1] = (float) lbl_80561CD0;
-    temp_r4[2] = (float) lbl_80561CD8;
-    temp_r4[3] = (float) lbl_80561CD0;
-    temp_r4[6] = (float) lbl_80561CF0;
-    temp_r4[7] = (float) lbl_80561CE0;
-    temp_r4[4] = (float) lbl_80561CE8;
-    *((float *) (((char *) (&lbl_8055E4E8)) + 0)) = (float) lbl_80561CF4;
-    *((float *) (((char *) (&lbl_8055E4E8)) + 4)) = (float) lbl_80561CD8;
-  }
-  addFloatSliderRow((int) ((void *) names), (int) ((void *) (&lbl_8055E4F0)), lbl_80561CAC, lbl_80561CF8, lbl_80561CFC);
-  addFloatSliderRow((int) ((void *) (names + 0x18)), (int) ((void *) (&lbl_8055A3A4)), lbl_80561D00, lbl_80561CD0, lbl_80561D00);
-  addFloatSliderRow((int) ((void *) (names + 0x30)), (int) ((void *) (&lbl_8055A3A8)), lbl_80561D00, lbl_80561CD0, lbl_80561D00);
-  temp_r3 = isE3DemoOptionSet();
-  if (temp_r3 != 0)
-  {
-    var_f1 = lbl_80561D04;
-  }
-  else
-  {
-    var_f1 = lbl_80561CD0;
-  }
-  temp_f31 = lbl_80561D08 * var_f1;
-  if (((int) lbl_8055A3B5) != 0)
-  {
-    if (temp_r3 != 0)
-    {
-      var_f1_2 = lbl_80561CF0;
+    int isE3;
+    float turboBurn;
+
+    if (lbl_8055A3B5) {
+        normalTruckParams[0] = lbl_80561CD4;
+        normalTruckParams[1] = lbl_80561CD8;
+        normalTruckParams[2] = lbl_80561CDC;
+        normalTruckParams[3] = lbl_80561CD0;
+        normalTruckParams[6] = lbl_80561CD8;
+        normalTruckParams[7] = lbl_80561CE0;
+        normalTruckParams[8] = lbl_80561CE4;
+        normalTruckParams[4] = lbl_80561CE8;
+        normalTruckParams[5] = lbl_80561CE8;
+        sDirtyTruckParams[0] = lbl_80561CEC;
+        sDirtyTruckParams[1] = lbl_80561CD0;
+        sDirtyTruckParams[2] = lbl_80561CD8;
+        sDirtyTruckParams[3] = lbl_80561CD0;
+        sDirtyTruckParams[6] = lbl_80561CF0;
+        sDirtyTruckParams[7] = lbl_80561CE0;
+        sDirtyTruckParams[4] = lbl_80561CE8;
+        (&lbl_8055E4E8)[0] = lbl_80561CF4;
+        (&lbl_8055E4E8)[1] = lbl_80561CD8;
     }
-    else
-    {
-      var_f1_2 = lbl_80561CD0;
+
+    addFloatSliderRow((int)"Bad landing bounce time", (int)&lbl_8055E4F0, lbl_80561CAC, lbl_80561CF8, lbl_80561CFC);
+    addFloatSliderRow((int)"Offroad speed factor", (int)&lbl_8055A3A4, lbl_80561D00, lbl_80561CD0, lbl_80561D00);
+    addFloatSliderRow((int)"Water speed factor", (int)&lbl_8055A3A8, lbl_80561D00, lbl_80561CD0, lbl_80561D00);
+
+    isE3 = isE3DemoOptionSet();
+    turboBurn = lbl_80561D08 * (isE3 ? lbl_80561D04 : lbl_80561CD0);
+
+    if (lbl_8055A3B5) {
+        alternateTruckParams[0] = lbl_80561D0C * (isE3 ? lbl_80561CF0 : lbl_80561CD0);
+        alternateTruckParams[1] = lbl_80561D00 * (isE3 ? lbl_80561CF0 : lbl_80561CD0);
+        alternateTruckParams[2] = lbl_80561CD8;
+        alternateTruckParams[3] = turboBurn;
+        alternateTruckParams[4] = lbl_80561CD0;
+        alternateTruckParams[5] = lbl_80561D10;
+        alternateTruckParams[6] = lbl_80561D04;
+        alternateTruckParams[7] = lbl_80561CAC;
+        alternateTruckParams[8] = lbl_80561D14;
+        alternateTruckParams[10] = lbl_80561CDC;
+        alternateTruckParams[9] = lbl_80561CD0;
+        alternateTruckParams[11] = lbl_80561D18;
+        alternateTruckParams[12] = lbl_80561CD0;
+        alternateTruckParams[14] = lbl_80561CD0;
+        alternateTruckParams[15] = lbl_80561CDC;
+        alternateTruckParams[13] = lbl_80561D1C;
+        lbl_8055E4D8 = lbl_80561D20;
     }
-    *((float *) (((char *) base) + 0x68)) = (float) (lbl_80561D0C * var_f1_2);
-    if (temp_r3 != 0)
-    {
-      var_f1_3 = lbl_80561CF0;
+
+    if (*((int *)((char *)getRaceStateBlock() + 4)) & 0x100000) {
+        addFloatSliderRow((int)"OK-Landing Min Air-time Required", (int)&normalTruckParams[1], lbl_80561CAC, lbl_80561CF0, lbl_80561D00);
+        addFloatSliderRow((int)"OK-Landing Max Speed", (int)&normalTruckParams[7], lbl_80561D24, lbl_80561D28, lbl_80561CF8);
+        addFloatSliderRow((int)"OK-Landing Boost Strength", (int)&normalTruckParams[6], lbl_80561CFC, lbl_80561CEC, lbl_80561CFC);
+        addFloatSliderRow((int)"OK-Landing Boost Time =", (int)&normalTruckParams[3], lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
+        addFloatSliderRow((int)"OK-Landing Boost Time += (Air-time X", (int)&normalTruckParams[2], lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
+        addFloatSliderRow((int)"OK Landing Max Boost Time", (int)&normalTruckParams[0], lbl_80561CD0, lbl_80561D30, lbl_80561CD0);
     }
-    else
-    {
-      var_f1_3 = lbl_80561CD0;
+
+    if (*((int *)((char *)getRaceStateBlock() + 4)) & 0x80000) {
+        addFloatSliderRow((int)"TEMP fade rate (ground)", (int)&alternateTruckParams[0], lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
+        addFloatSliderRow((int)"TEMP fade rate (air)", (int)&alternateTruckParams[1], lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
+        addFloatSliderRow((int)"TEMP burn rate", (int)&alternateTruckParams[3], lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
+        addFloatSliderRow((int)"Boost strength", (int)&alternateTruckParams[5], lbl_80561CFC, lbl_80561CEC, lbl_80561CFC);
+        addFloatSliderRow((int)"Overheat time", (int)&alternateTruckParams[8], lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
+        addFloatSliderRow((int)"Overheat braking", (int)&alternateTruckParams[10], lbl_80561CAC, lbl_80561CD0, lbl_80561D00);
+        addFloatSliderRow((int)"Overheat throttle", (int)&alternateTruckParams[9], lbl_80561CAC, lbl_80561CD0, lbl_80561D00);
+        addFloatSliderRow((int)"Overheat target speed", (int)&alternateTruckParams[11], lbl_80561CAC, lbl_80561CE0, lbl_80561CF8);
+        addFloatSliderRow((int)"Nonboost slowdown", (int)&alternateTruckParams[12], lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
     }
-    temp_r3_2 = ((char *) base) + 0x68;
-    *((float *) (((char *) temp_r3_2) + 4)) = (float) (lbl_80561D00 * var_f1_3);
-    *((float *) (((char *) temp_r3_2) + 8)) = (float) lbl_80561CD8;
-    *((float *) (((char *) temp_r3_2) + 0xC)) = temp_f31;
-    *((float *) (((char *) temp_r3_2) + 0x10)) = (float) lbl_80561CD0;
-    *((float *) (((char *) temp_r3_2) + 0x14)) = (float) lbl_80561D10;
-    *((float *) (((char *) temp_r3_2) + 0x18)) = (float) lbl_80561D04;
-    *((float *) (((char *) temp_r3_2) + 0x1C)) = (float) lbl_80561CAC;
-    *((float *) (((char *) temp_r3_2) + 0x20)) = (float) lbl_80561D14;
-    *((float *) (((char *) temp_r3_2) + 0x28)) = (float) lbl_80561CDC;
-    *((float *) (((char *) temp_r3_2) + 0x24)) = (float) lbl_80561CD0;
-    *((float *) (((char *) temp_r3_2) + 0x2C)) = (float) lbl_80561D18;
-    *((float *) (((char *) temp_r3_2) + 0x30)) = (float) lbl_80561CD0;
-    *((float *) (((char *) temp_r3_2) + 0x38)) = (float) lbl_80561CD0;
-    *((float *) (((char *) temp_r3_2) + 0x3C)) = (float) lbl_80561CDC;
-    *((float *) (((char *) temp_r3_2) + 0x34)) = (float) lbl_80561D1C;
-    lbl_8055E4D8 = lbl_80561D20;
-  }
-  if ((*((int *) (((char *) getRaceStateBlock()) + 4))) & 0x100000)
-  {
-    temp_r31 = ((char *) base) + 0x20;
-    addFloatSliderRow((int) ((void *) (names + 0x44)), (int) ((void *) (temp_r31 + 4)), lbl_80561CAC, lbl_80561CF0, lbl_80561D00);
-    addFloatSliderRow((int) ((void *) (names + 0x68)), (int) ((void *) (temp_r31 + 0x1C)), lbl_80561D24, lbl_80561D28, lbl_80561CF8);
-    addFloatSliderRow((int) ((void *) (names + 0x80)), (int) ((void *) (temp_r31 + 0x18)), lbl_80561CFC, lbl_80561CEC, lbl_80561CFC);
-    addFloatSliderRow((int) ((void *) (names + 0xA0)), (int) ((void *) (temp_r31 + 0xC)), lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
-    addFloatSliderRow((int) ((void *) (names + 0xB8)), (int) ((void *) (temp_r31 + 8)), lbl_80561CAC, lbl_80561D2C, lbl_80561CFC);
-    addFloatSliderRow((int) ((void *) (names + 0xE0)), (int) ((void *) temp_r31), lbl_80561CD0, lbl_80561D30, lbl_80561CD0);
-  }
-  if ((*((int *) (((char *) getRaceStateBlock()) + 4))) & 0x80000)
-  {
-    addFloatSliderRow((int) ((void *) (names + 0x100)), (int) ((void *) (((char *) base) + 0x68)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
-    temp_r31_2 = ((char *) base) + 0x68;
-    if (1)
-    {
-      addFloatSliderRow((int) ((void *) (names + 0x118)), (int) ((void *) (temp_r31_2 + 4)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
-      addFloatSliderRow((int) ((void *) (names + 0x130)), (int) ((void *) (temp_r31_2 + 0xC)), lbl_80561CAC, lbl_80561CD8, lbl_80561D0C);
-      addFloatSliderRow((int) ((void *) (names + 0x140)), (int) ((void *) (temp_r31_2 + 0x14)), lbl_80561CFC, lbl_80561CEC, lbl_80561CFC);
-      addFloatSliderRow((int) ((void *) (names + 0x150)), (int) ((void *) (temp_r31_2 + 0x20)), lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
+
+    if (isDifficultySettingOn("unlimited_turbo")) {
+        alternateTruckParams[3] = lbl_80561CAC;
+    } else {
+        alternateTruckParams[3] = turboBurn;
     }
-    addFloatSliderRow((int) ((void *) (names + 0x160)), (int) ((void *) (temp_r31_2 + 0x28)), lbl_80561CAC, lbl_80561CD0, lbl_80561D00);
-    addFloatSliderRow((int) ((void *) (names + 0x174)), (int) ((void *) (temp_r31_2 + 0x24)), lbl_80561CAC, lbl_80561CD0, lbl_80561D00);
-    addFloatSliderRow((int) ((void *) (names + 0x188)), (int) ((void *) (temp_r31_2 + 0x2C)), lbl_80561CAC, lbl_80561CE0, lbl_80561CF8);
-    addFloatSliderRow((int) ((void *) (names + 0x1A0)), (int) ((void *) (temp_r31_2 + 0x30)), lbl_80561CAC, lbl_80561D34, lbl_80561CFC);
-  }
-  if (isDifficultySettingOn(names + 0x1B8) != 0)
-  {
-    *((float *) (((char *) (((char *) base) + 0x68)) + 0xC)) = (float) lbl_80561CAC;
-  }
-  else
-  {
-    *((float *) (((char *) (((char *) base) + 0x68)) + 0xC)) = temp_f31;
-  }
-  lbl_8055A3B5 = 0;
+
+    lbl_8055A3B5 = 0;
 }
 #pragma opt_propagation reset
 #pragma pop
