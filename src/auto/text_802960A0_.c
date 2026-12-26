@@ -203,7 +203,7 @@ __declspec(section ".sdata") extern char alphaPropName[];
 __declspec(section ".sdata") extern char redPropName[];
 __declspec(section ".sdata") extern char greenPropName[];
 __declspec(section ".sdata") extern char bluePropName[];
-__declspec(section ".sdata") extern char lbl_8055CA1C[];
+__declspec(section ".sdata") extern char sizePropName[];
 __declspec(section ".sdata") extern char lbl_8055CA24[];
 extern float lbl_80564550;
 extern float lbl_80564554;
@@ -259,8 +259,8 @@ extern "C" int fn_802964EC(void *arg0, void *arg1, void *__restrict arg2) {
     else
         *(int *)((char *)arg0 + 0x18) = *(int *)((char *)arg2 + 0x18);
 
-    if (((Node *)node)->has(lbl_8055CA1C)) {
-        float scaled = ((Node *)node)->getFloat(lbl_8055CA1C);
+    if (((Node *)node)->has(sizePropName)) {
+        float scaled = ((Node *)node)->getFloat(sizePropName);
         scaled *= lbl_80564550;
         dst[7] = scaled / lbl_80564554;
     } else
