@@ -28,10 +28,7 @@ static char sWudHhStr15[] = "result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%
 static char sWudHhStr16[] = "BTA_HH_RMV_DEV_EVT\n";
 static char sWudHhStr17[] = "BTA_HH_VS_UNPLUG_EVT\n";
 static char sWudHhStr18[] = "WARNING: link num count is modified.\n";
-extern unsigned char btaHhEnableEvtLogStr[];
 extern unsigned char gWudDevInfo[];
-extern unsigned char gHiddControlBlock[];
-extern unsigned char gHcisuH2ChunkCfg[];
 void l2cu_send_peer_disc_rsp(void *p_lcb, int remote_id, int local_cid, int remote_cid);
 extern unsigned char l2cu_lcb_disconnecting(void);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
