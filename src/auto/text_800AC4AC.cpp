@@ -1697,24 +1697,36 @@ process:
     *arg3 = 1;
     return 0;
 advance:
-    status = *(u32 *)iter;
-    *(u32 *)iter = status + 1;
-    result = VFiPFENT_ITER_seek((void *)iter, 0);
-    if (result != 0) {
-        *(u32 *)iter = status;
-        VFiPFENT_ITER_seek((void *)iter, 0);
-    } else {
-        if (*(u32 *)(iter + 0x44) + 0x10000 == 0xFFFF) {
-            code = 0x10;
-        } else {
-            result = readVolumeData(*(void **)(iter + 4), iter + 0x4C, *(u32 *)(iter + 0x44),
-                                 *(u16 *)(iter + 0x48), 0x20, &sp8, 0);
-            if (sp8 != 0x20) code = 0x11;
-            else code = result;
-        }
-        result = code & (s32)(-(u32)code | (u32)code) >> 31;
+    {
+        struct {
+            static inline s32 advance(u8 *iter, u32 *pSp8) {
+                s32 result;
+                u32 old;
+                s32 code;
+                old = *(u32 *)iter;
+                *(u32 *)iter = old + 1;
+                result = VFiPFENT_ITER_seek((void *)iter, 0);
+                if (result != 0) {
+                    *(u32 *)iter = old;
+                    VFiPFENT_ITER_seek((void *)iter, 0);
+                } else {
+                    if (*(u32 *)(iter + 0x44) + 0x10000 == 0xFFFF) {
+                        code = 0x10;
+                    } else {
+                        result = readVolumeData(*(void **)(iter + 4), iter + 0x4C, *(u32 *)(iter + 0x44),
+                                             *(u16 *)(iter + 0x48), 0x20, pSp8, 0);
+                        if (*pSp8 != 0x20) code = 0x11;
+                        else code = result;
+                    }
+                    if (code != 0) result = code;
+                    else result = 0;
+                }
+                if (result != 0) return result;
+                return 0;
+            }
+        } op;
+        status = op.advance(iter, &sp8);
     }
-    status = result & (s32)(-(u32)result | (u32)result) >> 31;
 check_end:
     if (VFiPFENT_ITER_IsAtLogicalEnd((void *)iter) == 0) goto status_check;
     return 0;
@@ -2004,8 +2016,9 @@ extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1) {
     base = *(s32 *)((u8 *)arg0 + 0x30) + ((arg1 - 2) << *((u8 *)arg0 + 0x21));
     for (i = 0; (u32)i < *((u8 *)arg0 + 6); i++) {
         if (readVolumeData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
-                        0, *(u16 *)arg0, &sp8, 1) != 0 ||
-            *(u16 *)arg0 != sp8)
+                        0, *(u16 *)arg0, &sp8, 1) != 0)
+            break;
+        if (*(u16 *)arg0 != sp8)
             break;
         vfMemset(*(s32 *)((u8 *)sp10 + 8), 0);
         if (VFiPFCACHE_WriteData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
@@ -3975,13 +3988,13 @@ retryCheck:
 #pragma scheduling invalid_target
 extern "C" s32 fn_800AFF28(void *arg0, s32 arg1, u16 arg2) {
     extern s32 VFiPFFAT_WriteSectorToCache(void *, void *, u16, u16, s32);
-    u8 sp8[2];
+    u16 sp8;
     u16 bits = *(u16 *)arg0;
     u32 offset = arg1 << 1;
     u8 shift = *((u8 *)arg0 + 0x20);
     u32 indexValue = *(u32 *)((u8 *)arg0 + 0x28) + (offset >> shift);
     u32 sectorValue = offset & (bits - 1);
-    __sthbrx(arg2, sp8, 0);
+    __sthbrx(arg2, &sp8, 0);
     u16 index = indexValue;
     u16 sector = sectorValue;
     u32 i;
@@ -6928,7 +6941,7 @@ extern "C" void fillMemory(s32 *p, s32 value, u32 size);
 #pragma unroll reset
 #pragma optimize_for_size reset
 extern "C" void applySynthStages(s32, s32, s32, s32);
-extern "C" s32 fn_800C4E5C(s32, void *);
+extern "C" s32 fft32Transform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline applySynthStages
@@ -6938,7 +6951,7 @@ extern void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 a
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1);
+extern "C" s32 fft32Transform(s32 arg0, void *arg1);
 
 #pragma pop
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2);

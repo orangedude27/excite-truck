@@ -2277,33 +2277,7 @@ struct VFResolveEntry {
     u32 cluster;
 };
 
-extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    struct LocalIter {
-        s32 position;
-        void *volume;
-        u8 dir[4];
-        u32 dirCluster;
-        s32 *unk10;
-        u8 pad14[0x28];
-        void *unk3C;
-        s32 index;
-        u32 sector;
-        u16 sectorOff;
-        s16 entriesPerSectorMask;
-        u8 buf[0x20];
-        u8 shift;
-    };
-    struct LocalEntry {
-        u8 pad0[0xC];
-        u32 unkC;
-        u8 pad10[0x1FE];
-        u8 shortname[2];
-        u8 pad210[0xC];
-        u8 attr;
-        u8 pad21D[0x13];
-        s32 unk230;
-        u32 cluster;
-    };
+extern "C" s32 resolvePathToEntry(VFResolveIter *p0, VFResolveEntry *p1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     u8 sp30buf[0x240];
     s32 sp20[4];
     int sp14[3];
@@ -2333,8 +2307,6 @@ extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     void *temp_r5;
     void *temp_r5_3;
     void *p3 = (void *)arg3;
-    LocalEntry *p1 = (LocalEntry *)arg1;
-    LocalIter *p0 = (LocalIter *)arg0;
     s32 temp_r21;
     if (VFiPFSTR_StrNCmp(arg3, &lbl_805591F8, 1, 1, 1) == 0) {
         ((void (*)(void *, s32))VFiPFSTR_MoveStrPos)(p3, 2);
@@ -2377,10 +2349,10 @@ extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
         temp_r27 = p0->position;
         p0->volume = temp_r5;
         temp_r6 = M2C_FIELD(temp_r5, u8 *, 0x20) - 5;
-        p0->position = 0;
+        p0->index = -1;
         p0->shift = temp_r6;
         p0->entriesPerSectorMask = (s16)((1 << p0->shift) - 1);
-        p0->index = -1;
+        p0->position = 0;
         temp_r3_6 = VFiPFENT_ITER_seek(p0, 0);
         var_r22 = temp_r3_6;
         if (temp_r3_6 != 0) {
@@ -4413,7 +4385,7 @@ extern "C" void fillMemory(s32 *p, s32 value, u32 size);
 #pragma unroll reset
 #pragma optimize_for_size reset
 extern "C" void applySynthStages(s32, s32, s32, s32);
-extern "C" s32 fn_800C4E5C(s32, void *);
+extern "C" s32 fft32Transform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline applySynthStages
@@ -4423,7 +4395,7 @@ extern void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 a
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1);
+extern "C" s32 fft32Transform(s32 arg0, void *arg1);
 
 #pragma pop
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2);

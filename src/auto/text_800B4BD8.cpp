@@ -19026,7 +19026,7 @@ extern "C" void fillMemory(s32 *p, s32 value, u32 size) {
 #pragma unroll reset
 #pragma optimize_for_size reset
 extern "C" void applySynthStages(s32, s32, s32, s32);
-extern "C" s32 fn_800C4E5C(s32, void *);
+extern "C" s32 fft32Transform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline applySynthStages
@@ -19067,7 +19067,7 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
     var_r24 = var_r28;
     for (inner = 0; inner < arg4; inner++)
     {
-      fn_800C4E5C(var_r24, (void *) (var_r25 + ((*((s16 *) (((u8 *) new_var) + 0x27C))) * 4)));
+      fft32Transform(var_r24, (void *) (var_r25 + ((*((s16 *) (((u8 *) new_var) + 0x27C))) * 4)));
       var_r25 += 0x1000;
       var_r24 += 0x80;
     }
@@ -19103,7 +19103,7 @@ void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 arg5) {
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
+extern "C" s32 fft32Transform(s32 arg0, void *arg1) {
     s32 sp[0x20];
     s32 temp_r0;
     s32 temp_r0_2;

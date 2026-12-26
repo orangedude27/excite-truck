@@ -1662,85 +1662,70 @@ extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2) {
 extern "C" s32 VFipdm_disk_transferSectors(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
 extern "C" s32 fn_800A68F0(void *arg0, u32 arg1, s32 *arg2);
 extern "C" s32 fn_800A6B74(void *arg0) {
-char *__repair_addr;
-
     s32 flag;
     s32 outLen;
-    u32 B[4];
     u32 A[4];
+    u32 B[4];
     u8 buf[0x200] __attribute__((aligned(32)));
     u32 mode;
     s32 result;
-    u16 i;
+    u32 count;
+    u32 a;
+    u32 extBase;
     u16 j;
-    s32 count;    u32 a;
+    u16 i;
     u32 b;
-    u8 *p;
-    count = 0;
-__repair_addr = (char *)((u8 *)arg0 + 0xC);
 
-    *(u32 *)(__repair_addr) = 0;
-    mode = *(u32 *)((u8 *)arg0 + 8);
+    count = 0;
+    *(u32 *)((u8 *)arg0 + 0xC) = 0;
     *(u32 *)((u8 *)arg0 + 0x10) = *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x18);
+    mode = *(u32 *)((u8 *)arg0 + 8);
     result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), (s32)buf, 0, 1, 0x200, &outLen);
     if (result != 0) {
         return result;
     }
     fn_800A68F0(buf, *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x18), &flag);
     if (flag != 0) {
-        p = buf;
-        A[0] = (p[0x1C8] << 16) + p[0x1C6] + (p[0x1C9] << 24) + (p[0x1C7] << 8);
-        B[0] = (p[0x1CC] << 16) + p[0x1CA] + (p[0x1CD] << 24) + (p[0x1CB] << 8);
-        A[1] = (p[0x1D8] << 16) + p[0x1D6] + (p[0x1D9] << 24) + (p[0x1D7] << 8);
-        B[1] = (p[0x1DC] << 16) + p[0x1DA] + (p[0x1DD] << 24) + (p[0x1DB] << 8);
-        A[2] = (p[0x1E8] << 16) + p[0x1E6] + (p[0x1E9] << 24) + (p[0x1E7] << 8);
-        B[2] = (p[0x1EC] << 16) + p[0x1EA] + (p[0x1ED] << 24) + (p[0x1EB] << 8);
-        A[3] = (p[0x1F8] << 16) + p[0x1F6] + (p[0x1F9] << 24) + (p[0x1F7] << 8);
-        B[3] = (p[0x1FC] << 16) + p[0x1FA] + (p[0x1FD] << 24) + (p[0x1FB] << 8);
-        i = 0;
-        do {
+        A[0] = buf[0x1C6] + (buf[0x1C7] << 8) + (buf[0x1C8] << 16) + (buf[0x1C9] << 24);
+        A[1] = buf[0x1D6] + (buf[0x1D7] << 8) + (buf[0x1D8] << 16) + (buf[0x1D9] << 24);
+        A[2] = buf[0x1E6] + (buf[0x1E7] << 8) + (buf[0x1E8] << 16) + (buf[0x1E9] << 24);
+        A[3] = buf[0x1F6] + (buf[0x1F7] << 8) + (buf[0x1F8] << 16) + (buf[0x1F9] << 24);
+        B[0] = buf[0x1CA] + (buf[0x1CB] << 8) + (buf[0x1CC] << 16) + (buf[0x1CD] << 24);
+        B[1] = buf[0x1DA] + (buf[0x1DB] << 8) + (buf[0x1DC] << 16) + (buf[0x1DD] << 24);
+        B[2] = buf[0x1EA] + (buf[0x1EB] << 8) + (buf[0x1EC] << 16) + (buf[0x1ED] << 24);
+        B[3] = buf[0x1FA] + (buf[0x1FB] << 8) + (buf[0x1FC] << 16) + (buf[0x1FD] << 24);
+        count = 0;
+        for (i = 0; i < 4; i++) {
             a = A[i];
             b = B[i];
-            if (a != 0) {
-                if (b == 0) {
-                    return 7;
-                }
+            if (a == 0 || b == 0) {
+                return 7;
             }
             result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
             if (result != 0) {
                 return result;
             }
             fn_800A68F0(buf, *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x18), &flag);
-            if (flag == 0) {
-                if (mode == (u32)count) {
-                    *(u32 *)((u8 *)arg0 + 0xC) = a;
-                    *(u32 *)((u8 *)arg0 + 0x10) = b;
-                    return 0;
-                }
-                count++;
-            } else {
-                a = A[i];
-                j = 0;
-                while (j < 2) {
+            if (flag != 0) {
+                extBase = A[i];
+                a = extBase;
+                for (j = 0; j < 2; j++) {
                     if (j == 0) {
-                        a = A[i] + (p[0x1C8] << 16) + p[0x1C6] + ((p[0x1C9] << 24) + (p[0x1C7] << 8));
-                        b = (p[0x1CC] << 16) + p[0x1CA] + ((p[0x1CD] << 24) + (p[0x1CB] << 8));
+                        a += buf[0x1C6] + (buf[0x1C7] << 8) + (buf[0x1C8] << 16) + (buf[0x1C9] << 24);
+                        b = buf[0x1CA] + (buf[0x1CB] << 8) + (buf[0x1CC] << 16) + (buf[0x1CD] << 24);
                         result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), (s32)buf, a, 1, 0x200, &outLen);
                         if (result != 0) {
                             return result;
                         }
-                        fn_800A68F0(buf, *(u32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x18), &flag);
-                        if (flag == 0) {
-                            if (mode == (u32)count) {
-                                *(u32 *)((u8 *)arg0 + 0xC) = a;
-                                *(u32 *)((u8 *)arg0 + 0x10) = b;
-                                return 0;
-                            }
-                            count++;
+                        if (mode == count) {
+                            *(u32 *)((u8 *)arg0 + 0xC) = a;
+                            *(u32 *)((u8 *)arg0 + 0x10) = b;
+                            return 0;
                         }
+                        count++;
                     } else {
-                        a = A[i] + (p[0x1D8] << 16) + p[0x1D6] + ((p[0x1D9] << 24) + (p[0x1D7] << 8));
-                        b = (p[0x1DC] << 16) + p[0x1DA] + ((p[0x1DD] << 24) + (p[0x1DB] << 8));
+                        a = extBase + (buf[0x1D6] + (buf[0x1D7] << 8) + (buf[0x1D8] << 16) + (buf[0x1D9] << 24));
+                        b = buf[0x1DA] + (buf[0x1DB] << 8) + (buf[0x1DC] << 16) + (buf[0x1DD] << 24);
                         if (a == 0 || b == 0) {
                             break;
                         }
@@ -1752,12 +1737,18 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
                         if (flag == 0) {
                             break;
                         }
+                        j = 0;
                     }
-                    j++;
                 }
+            } else {
+                if (mode == count) {
+                    *(u32 *)((u8 *)arg0 + 0xC) = a;
+                    *(u32 *)((u8 *)arg0 + 0x10) = b;
+                    break;
+                }
+                count++;
             }
-            i++;
-        } while (i < 4);
+        }
     } else {
         if (mode >= 2) {
             return 7;
@@ -2873,7 +2864,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
 {
   void *var_r30;
   s32 var_r29;
-  u32 request_length;
+  struct { u32 count; u32 end; } writeInfo;
   s32 temp_r0_2;
   s32 temp_r3;
   s32 temp_r3_2;
@@ -2892,15 +2883,14 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   s32 temp_r6;
   u32 temp_r0;
   u32 temp_r0_3;
-  u32 temp_r31;
   u32 temp_r3_5_u;
   u32 temp_r3_6_u;
   u32 temp_r4_u;
   u8 temp_r6_2;
   u32 temp_r7;
   var_r29 = arg4;
-  request_length = arg4;
-  temp_r31 = arg3 + var_r29;
+  writeInfo.count = arg4;
+  writeInfo.end = arg3 + arg4;
   *((volatile s32 *) arg5) = (s32) (var_r30 = 0);
   loop_1:
   if (var_r30 == 0)
@@ -2938,12 +2928,12 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   if (var_r30 != 0)
   {
     temp_r7 = *((u32 *) (((u8 *) var_r30) + 0x18));
-    if (((u32) ((temp_r7 + 0x10000) & 0xFFu)) != 0xFFFF)
+    if (temp_r7 != 0xFFFFFFFF)
     {
-      if ((temp_r7 <= arg3) && (((u32) (temp_r7 + (*((u32 *) (((u8 *) var_r30) + 0x14))))) >= temp_r31))
+      if ((temp_r7 <= arg3) && (((u32) (temp_r7 + (*((u32 *) (((u8 *) var_r30) + 0x14))))) >= writeInfo.end))
       {
         temp_r5 = *((u8 *) (((u8 *) arg0) + 0x20));
-        VFipf_memcpy(((u8 *) (*((void **) (((u8 *) var_r30) + 4)))) + ((arg3 - temp_r7) << temp_r5), arg2, request_length << temp_r5);
+        VFipf_memcpy(((u8 *) (*((void **) (((u8 *) var_r30) + 4)))) + ((arg3 - temp_r7) << temp_r5), arg2, writeInfo.count << temp_r5);
         temp_r3_2 = (*arg5) + var_r29;
         var_r29 = 0;
         *arg5 = temp_r3_2;
@@ -2951,7 +2941,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
         temp_r5_2 = *((u8 *) (((u8 *) arg0) + 0x20));
         temp_r6 = *((s32 *) (((u8 *) var_r30) + 0xC));
         temp_r3_3 = (s32) (((u8 *) (*((void **) (((u8 *) var_r30) + 4)))) + ((arg3 - (*((u32 *) (((u8 *) var_r30) + 0x18)))) << temp_r5_2));
-        temp_r4_u = ((u32) temp_r3_3) + ((request_length - 1) << temp_r5_2);
+        temp_r4_u = ((u32) temp_r3_3) + ((writeInfo.count - 1) << temp_r5_2);
         if (temp_r6 == 0)
         {
           *((s32 *) (((u8 *) var_r30) + 0xC)) = temp_r3_3;
@@ -2969,7 +2959,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
         }
       }
       else
-        if ((temp_r7 >= arg3) && ((temp_r4_2 = *((s32 *) (((u8 *) var_r30) + 0x14)), ((u32) (temp_r7 + temp_r4_2)) <= temp_r31)))
+        if ((temp_r7 >= arg3) && ((temp_r4_2 = *((s32 *) (((u8 *) var_r30) + 0x14)), ((u32) (temp_r7 + temp_r4_2)) <= writeInfo.end)))
       {
         temp_r5_3 = *((u8 *) (((u8 *) arg0) + 0x20));
         VFipf_memcpy(*((void **) (((u8 *) var_r30) + 4)), ((u8 *) arg2) + ((temp_r7 - arg3) << temp_r5_3), temp_r4_2 << temp_r5_3);
@@ -2981,14 +2971,17 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
         *((u32 *) (((u8 *) var_r30) + 0x10)) = (*((u32 *) (((u8 *) var_r30) + 4))) + (((*((u32 *) (((u8 *) var_r30) + 0x14))) - 1) << (*((u8 *) (((u8 *) arg0) + 0x20))));
       }
       else
-        if (((temp_r7 > arg3) && (temp_r7 < temp_r31)) && (((u32) (temp_r7 + (*((u32 *) (((u8 *) var_r30) + 0x14))))) >= temp_r31))
+        if (((temp_r7 > arg3) && (temp_r7 < writeInfo.end)) && (((u32) (temp_r7 + (*((u32 *) (((u8 *) var_r30) + 0x14))))) >= writeInfo.end))
       {
-        u32 temp_r4_3 = arg4 + arg3;
+        union { u32 u; s32 s; } countPun;
+        u32 temp_r4_3;
         temp_r5_4 = *((u8 *) (((u8 *) arg0) + 0x20));
-        VFipf_memcpy(*((void **) (((u8 *) var_r30) + 4)), ((u8 *) arg2) + ((temp_r7 - arg3) << temp_r5_4), (temp_r31 - temp_r7) << temp_r5_4);
+        VFipf_memcpy(*((void **) (((u8 *) var_r30) + 4)), ((u8 *) arg2) + ((temp_r7 - arg3) << temp_r5_4), (writeInfo.end - temp_r7) << temp_r5_4);
+        countPun.s = (s32)writeInfo.count;
+        temp_r4_3 = countPun.u + arg3;
         temp_r4_4 = temp_r4_3 - (*((u32 *) (((u8 *) var_r30) + 0x18)));
-        *arg5 += temp_r4_4;
         var_r29 -= temp_r4_4;
+        *arg5 += temp_r4_4;
         *((u16 *) var_r30) |= 2;
         temp_r5_5 = *((s32 *) (((u8 *) var_r30) + 4));
         temp_r3_5_u = temp_r5_5 + (((temp_r4_3 - 1) - (*((u32 *) (((u8 *) var_r30) + 0x18)))) << (*((u8 *) (((u8 *) arg0) + 0x20))));
@@ -3004,7 +2997,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
       {
         temp_r0_2 = *((s32 *) (((u8 *) var_r30) + 0x14));
         temp_r3_6_u = temp_r7 + temp_r0_2;
-        if ((temp_r3_6_u > arg3) && (temp_r3_6_u <= temp_r31))
+        if ((temp_r3_6_u > arg3) && (temp_r3_6_u <= writeInfo.end))
         {
           temp_r6_2 = *((u8 *) (((u8 *) arg0) + 0x20));
           temp_r3_7 = arg3 - temp_r7;
@@ -3031,7 +3024,7 @@ extern "C" s32 fn_800A8730(void *arg0, u32 *arg1, void *arg2, u32 arg3, s32 arg4
   }
   if (var_r29 != 0)
   {
-    temp_r3 = volWriteSectors(arg0, (s32) arg2, arg3, request_length, (s32) arg5);
+    temp_r3 = volWriteSectors(arg0, (s32) arg2, arg3, writeInfo.count, (s32) arg5);
     if (temp_r3 != 0)
     {
       return temp_r3;
@@ -5869,7 +5862,7 @@ extern "C" void fillMemory(s32 *p, s32 value, u32 size);
 #pragma unroll reset
 #pragma optimize_for_size reset
 extern "C" void applySynthStages(s32, s32, s32, s32);
-extern "C" s32 fn_800C4E5C(s32, void *);
+extern "C" s32 fft32Transform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline applySynthStages
@@ -5879,7 +5872,7 @@ extern void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 a
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1);
+extern "C" s32 fft32Transform(s32 arg0, void *arg1);
 
 #pragma pop
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2);

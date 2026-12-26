@@ -3332,7 +3332,7 @@ extern "C" void fillMemory(s32 *p, s32 value, u32 size);
 #pragma unroll reset
 #pragma optimize_for_size reset
 extern "C" void applySynthStages(s32, s32, s32, s32);
-extern "C" s32 fn_800C4E5C(s32, void *);
+extern "C" s32 fft32Transform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline applySynthStages
@@ -3342,7 +3342,7 @@ extern void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 a
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1);
+extern "C" s32 fft32Transform(s32 arg0, void *arg1);
 
 #pragma pop
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2);
@@ -4562,7 +4562,7 @@ extern "C" void soundOnCallback__Q210homebutton10ControllerFP7OSAlarmP9OSContext
 extern "C" void *fn_800D0E68(void *arg0, s32 arg1, s32 arg2)
 {
   u8 *base = lbl_80407600;
-  s32 temp_r30;
+  u32 temp_r30;
   s32 zero = 0;
   *((s32 *) (((u8 *) arg0) + 0x20)) = zero;
   *((s32 *) arg0) = arg1;

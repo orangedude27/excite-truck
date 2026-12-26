@@ -3330,7 +3330,7 @@ extern "C" void fillMemory(s32 *p, s32 value, u32 size);
 #pragma unroll reset
 #pragma optimize_for_size reset
 extern "C" void applySynthStages(s32, s32, s32, s32);
-extern "C" s32 fn_800C4E5C(s32, void *);
+extern "C" s32 fft32Transform(s32, void *);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline applySynthStages
@@ -3340,7 +3340,7 @@ extern void fn_800C4CF4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s8 arg4, s32 a
 
 #pragma push
 #pragma opt_common_subs off
-extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1);
+extern "C" s32 fft32Transform(s32 arg0, void *arg1);
 
 #pragma pop
 extern "C" void fn_800C51BC(s32 *arg0, s32 *arg1, s32 *arg2);
@@ -5027,7 +5027,7 @@ extern "C" s32 fn_800D53FC(void *arg0, void *arg1, const char *arg2) {
     const char *name = arg2;
     void *self = arg0;
     if (*(s32 *)((u8 *)self + 0x20) != 0)
-        Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDC, "NW4HBM:Already attached");
+        Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDC, "NW4HBM:Failed assertion ! IsAttached()");
     if (handle == 0)
         Panic__Q26nw4hbm2dbFPCciPCce("lyt_arcResourceAccessor.cpp", 0xDD, "NW4HBM:Pointer must not be NULL (archiveStart)");
     if (name == 0)
