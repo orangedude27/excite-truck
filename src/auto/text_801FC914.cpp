@@ -701,6 +701,7 @@ extern "C" void fn_801FD320(void *arg0, float t)
   *((float *) (((char *) arg0) + 0x20)) = m21;
   *((float *) (((char *) arg0) + 0x2C)) = m22;
 }
+#pragma pop
 
 #pragma push
 #pragma processor 750
