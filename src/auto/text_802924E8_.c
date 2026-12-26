@@ -840,6 +840,43 @@ void *initEffectCarColors(void *effect) {
     }
     return dst;
 }
+/* One chunk record of a car chunk system: the records start at +0x2C of the
+ * effect, stride 0x4C, at most 0xA0 of them, and the count follows at +0x2FAC. */
+typedef struct ChunkVec {
+    float x;
+    float y;
+    float z;
+} ChunkVec;
+
+/* A chunk's orientation: the three rows of its 3x3 rotation matrix. */
+typedef struct ChunkRot {
+    ChunkVec axis0;
+    ChunkVec axis1;
+    ChunkVec axis2;
+} ChunkRot;
+
+/* A single chunk record. */
+typedef struct ChunkRecord {
+    ChunkRot rot;            /* +0x00 orientation */
+    ChunkVec pos;            /* +0x24 position */
+    ChunkVec vel;            /* +0x30 velocity */
+    float age;               /* +0x3C seconds since spawn; 5.0 or more drops it */
+    short idx;               /* +0x40 ground entry handed to queryGroundFromPoint */
+    unsigned char pad0[2];
+    int mode;                /* +0x44 0/1 fade down in place, 2 flying (probes the ground), 3 falling */
+    unsigned char modelSlot; /* +0x48 which of the eight chunk models draws it */
+    unsigned char type;      /* +0x49 rotation-axis row picked on the last bounce */
+    unsigned char b4a;       /* +0x4A */
+    unsigned char pad1;
+} ChunkRecord;
+
+/* One row of the car-chunk rotation-axis table (stride 0x34): the 3x3 basis a
+ * chunk that just bounced copies, at +0x10. */
+typedef struct ChunkRotAxis {
+    unsigned char pad[0x10];
+    ChunkRot rot;
+} ChunkRotAxis;
+
 #pragma cplusplus off
 void updateCarChunks(void *effect)
 {
