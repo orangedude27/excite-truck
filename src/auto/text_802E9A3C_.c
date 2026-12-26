@@ -286,7 +286,7 @@ extern char gSdCardPresent, lbl_8055D2A4;
     *dest = 0;
 }
 
-void fn_802E9EB8(void) {
+void mp3BgCallback(void) {
     extern int OSTryLockMutex(void *);
     extern void OSUnlockMutex(void *);
     extern int lbl_80560070;
@@ -1111,7 +1111,7 @@ void initMp3Music(void)
   extern void addBgCallback();
   extern int readPcmStreamSamples();
   extern void mp3WorkerThread(void);
-  extern void fn_802E9EB8(void);
+  extern void mp3BgCallback(void);
   int i;
   float f;
   char *strBase = (char *)&lbl_8034E260;
@@ -1163,14 +1163,14 @@ void initMp3Music(void)
   }
   KERNEL_AddResetCallback(notifyMp3KernelReset, &gMp3SlotName);
   OSResumeThread(gMp3Thread);
-  addBgCallback(fn_802E9EB8, &gMp3SlotName);
+  addBgCallback(mp3BgCallback, &gMp3SlotName);
 }
 #pragma pop
 extern int spuStreamSlots, mp3DecodeBuffer, mp3ChunkBuffer;
 extern void spuChannelStop(int);
 extern void spuChannelRelease(int);
 extern void Spu_freeStreamBuffer(int);
-extern void fn_802E9EB8(void);
+extern void mp3BgCallback(void);
 extern void removeBgCallback(void (*)(void));
 extern void reportCardCheckFailures(void);
 extern void freeNewArrayBlock(int);
@@ -1197,7 +1197,7 @@ void shutdownMp3Music(void) {
         slotHandle++;
         slotState++;
     } while (i < 2);
-    removeBgCallback(fn_802E9EB8);
+    removeBgCallback(mp3BgCallback);
     waitForMp3ThreadExit();
     reportCardCheckFailures();
     freeNewArrayBlock(mp3DecodeBuffer);
