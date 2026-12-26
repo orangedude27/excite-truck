@@ -1803,7 +1803,7 @@ extern u8 lbl_80317008[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
 extern u8 btaHhCb[];
-extern u8 lbl_80315A64[];
+extern u8 hidSubclassStr[];
 extern void *GKI_getbuf(u16);
 extern void bta_hh_free_buf(void *);
 

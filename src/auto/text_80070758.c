@@ -7870,13 +7870,13 @@ extern u8 lbl_80317008[];
 extern u8 *pBtaHhCfg;
 extern u8 sBtaTraceLevel;
 extern u8 btaHhCb[];
-extern u8 lbl_80315A64[];
+extern u8 hidSubclassStr[];
 extern void *GKI_getbuf(u16);
 extern void bta_hh_free_buf(void *);
 /* Adds/updates a device in the BTA HH device list, optionally copying descriptor data. */
 void bta_hh_add_device_to_list(void *devCb, s8 handle, s16 attrMask, void *desc, s32 subClass, s32 appId) {
     if (sBtaTraceLevel >= 5) {
-        ((void (*)(u32, void *, s32))bteLogMsg1)(0x504, lbl_80315A64, subClass);
+        ((void (*)(u32, void *, s32))bteLogMsg1)(0x504, hidSubclassStr, subClass);
     }
     *((u8 *)devCb + 0x16) = handle;
     *((u8 *)devCb + 0x18) = 1;
@@ -7941,7 +7941,7 @@ void bta_hh_trace_dev_db(void) {
 }
 
 extern u8 *pBtaHhCfg;
-extern u8 lbl_80315A64[];
+extern u8 hidSubclassStr[];
 extern void bta_hh_free_buf(void *);
 void btmSetInitDefaults(void) {
     /* BTM init defaults: set control-block field +0x4C6 to 0x7D00 and byte +0x27BF to 0xFF. */
