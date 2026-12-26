@@ -75,7 +75,6 @@ typedef struct {
     f32 crosstalk;
 } AutoReverbHi;
 
-
 /* Forward declare tL2C_CONN_INFO for l2c_csm_w4_l2ca_connect_rsp */
 typedef struct {
     u8 bd_addr[6];
