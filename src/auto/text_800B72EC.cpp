@@ -5860,42 +5860,61 @@ extern "C" void fn_800BD970(s32 arg0, s32 arg1, s8 arg2, s32 arg3, s32 *arg4) {
     s8 row, i;
     s32 i2, n = arg0 * 0x12;
     if (arg3 & 7) {
-        s8 i;
-        for (row = 0; row < arg2; ++row, arg4 = (s32 *)((u8 *)arg4 + 0x2400)) {
+        for (row = 0; row < arg2; arg4 += 0x900, ++row) {
             for (i = 1; i < arg0; ++i) {
                 s16 k = (s16)(0x10 * i + 2 * i);
-                s32 *a = (s32 *)((u8 *)arg4 + 0x1b00 + k * 4);
-                s32 *b = (s32 *)((u8 *)arg4 + 0x1b00 + (k - 1) * 4);
-                const s32 *d = lbl_802F33E8;
+                s32 *a = (s32 *)((u8 *)&arg4[k] + 0x1b00);
+                s32 *b = (s32 *)((u8 *)&arg4[k - 1] + 0x1b00);
                 const s32 *c = lbl_802F33C8;
+                const s32 *d = lbl_802F33E8;
                 s32 j;
                 for (j = 0; j < 4; ++j) {
                     s32 si = d[0], x = a[0], co = c[0], y = b[0];
-                    b[0] = (s32)(((s64)y * co) >> 24) - (s32)(((s64)x * si) >> 24);
-                    a[0] = (s32)(((s64)y * si) >> 24) + (s32)(((s64)x * co) >> 24);
-                    si = d[1]; x = a[1]; co = c[1]; y = b[-1];
-                    b[-1] = (s32)(((s64)y * co) >> 24) - (s32)(((s64)x * si) >> 24);
-                    a[1] = ((s32)(((s64)x * co) >> 24)) + ((s32)(((s64)y * si) >> 24));
+                    s64 p0 = (s64)x * si;
+                    s64 p1 = (s64)y * co;
+                    b[0] = (s32)(p1 >> 24) - (s32)(p0 >> 24);
+                    s64 p2 = (s64)x * co;
+                    co = c[1];
+                    s64 p3 = (s64)y * si;
+                    si = d[1];
+                    a[0] = (s32)(p2 >> 24) + (s32)(p3 >> 24);
+                    x = a[1]; y = b[-1];
+                    p0 = (s64)x * si;
+                    p1 = (s64)y * co;
+                    b[-1] = (s32)(p1 >> 24) - (s32)(p0 >> 24);
+                    p2 = (s64)x * co;
+                    p3 = (s64)y * si;
+                    a[1] = (s32)(p2 >> 24) + (s32)(p3 >> 24);
                     a += 2; b -= 2; c += 2; d += 2;
                 }
             }
-            if (arg1 < n)
-                for (i2 = arg1; i2 < n; ++i2)
-                    arg4[i2 + 0x6C0] = 0;
+            for (i2 = arg1; i2 < n; ++i2) {
+                arg4[i2 + 0x6C0] = 0;
+            }
         }
     } else {
-        for (row = 0; row < arg2; ++row, arg4 = (s32 *)((u8 *)arg4 + 0x2400)) {
+        for (row = 0; row < arg2; arg4 += 0x900, ++row) {
             s32 *a = (s32 *)((u8 *)arg4 + 0x1b48);
             s32 *b = (s32 *)((u8 *)arg4 + 0x1b44);
             const s32 *c = lbl_802F33C8, *d = lbl_802F33E8;
             s32 j;
             for (j = 0; j < 4; ++j) {
                 s32 si = d[0], x = a[0], co = c[0], y = b[0];
-                b[0] = (s32)(((s64)y * co) >> 24) - (s32)(((s64)x * si) >> 24);
-                a[0] = ((s32)(((s64)y * si) >> 24)) + (s32)(((s64)x * co) >> 24);
-                si = d[1]; x = a[1]; co = c[1]; y = b[-1];
-                b[-1] = (s32)(((s64)y * co) >> 24) - (s32)(((s64)x * si) >> 24);
-                a[1] = ((s32)(((s64)y * si) >> 24)) + (s32)(((s64)x * co) >> 24);
+                s64 p0 = (s64)x * si;
+                s64 p1 = (s64)y * co;
+                b[0] = (s32)(p1 >> 24) - (s32)(p0 >> 24);
+                s64 p2 = (s64)x * co;
+                co = c[1];
+                s64 p3 = (s64)y * si;
+                si = d[1];
+                a[0] = (s32)(p2 >> 24) + (s32)(p3 >> 24);
+                x = a[1]; y = b[-1];
+                p0 = (s64)x * si;
+                p1 = (s64)y * co;
+                b[-1] = (s32)(p1 >> 24) - (s32)(p0 >> 24);
+                p2 = (s64)x * co;
+                p3 = (s64)y * si;
+                a[1] = (s32)(p2 >> 24) + (s32)(p3 >> 24);
                 a += 2; b -= 2; c += 2; d += 2;
             }
         }
@@ -8809,8 +8828,9 @@ extern "C" void synthSampleBlock(void *arg0, void *arg1, s32 arg2, s32 arg3, s32
     }
     if (arg4 == 0)
     {
-      out[2 * arg2] = r1;
-      out[0x3C - (2 * arg2)] = r2;
+      s32 j = arg2 * 2;
+      out[j] = r1;
+      out[0x3C - j] = r2;
     }
     else
     {
@@ -8823,107 +8843,39 @@ extern "C" void synthSampleBlock(void *arg0, void *arg1, s32 arg2, s32 arg3, s32
 
 }
 #pragma use_lmw_stmw on
-extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s32 flag)
-{
-  s32 *tbl2 = tbl + 0x10;
-  u32 i = idx;
-  s32 c0 = coef[0];
-  short c1 = coef[1];
-  s32 d0 = coef[0x11];
-  s32 c2 = coef[2];
-  s32 c3 = coef[3];
-  s32 d1 = coef[0x13];
-  s32 c4 = coef[4];
-  s32 a0 = tbl[i & mask];
-  s32 a1 = tbl[(i + 0x060) & mask];
-  s32 b0 = tbl2[(i + 0x060) & mask];
-  s32 a2 = tbl[(i + 0x080) & mask];
-  s32 b1 = tbl2[(i + 0x0e0) & mask];
-  s32 a4 = tbl[(i + 0x100) & mask];
-  s32 a3 = tbl[(i + 0x0e0) & mask];
-  s32 c5 = coef[5];
-  s32 a5 = tbl[(i + 0x160) & mask];
-  s32 b2 = tbl2[(i + 0x160) & mask];
-  s32 d2 = coef[0x15];
-  s32 a6 = tbl[(i + 0x180) & mask];
-  s32 c6 = coef[6];
-  s32 a7 = tbl[(i + 0x1e0) & mask];
-  s32 b3 = tbl2[(i + 0x1e0) & mask];
-  s32 c7 = coef[7];
-  s32 c8 = coef[8];
-  s32 d3 = coef[0x17];
-  s32 a8 = tbl[(i + 0x200) & mask];
-  s32 a9 = tbl[(i + 0x260) & mask];
-  s32 b4 = tbl2[(i + 0x260) & mask];
-  s32 a12 = tbl[(i + 0x300) & mask];
-  s32 c9 = coef[9];
-  s32 c10 = coef[10];
-  s32 a10 = tbl[(i + 0x280) & mask];
-  s32 d4 = coef[0x19];
-  s32 a11 = tbl[(i + 0x2e0) & mask];
-  s32 b5 = tbl2[(i + 0x2e0) & mask];
-  s32 c11 = coef[11];
-  s32 d5 = coef[0x1B];
-  s32 c12 = coef[12];
-  s32 a13 = tbl[(i + 0x360) & mask];
-  s32 c13 = coef[13];
-  s32 b6 = tbl2[(i + 0x360) & mask];
-  s32 d6 = coef[0x1D];
-  s32 a14 = tbl[(i + 0x380) & mask];
-  s32 a15 = tbl[(i + 0x3e0) & mask];
-  s32 b7 = tbl2[(i + 0x3e0) & mask];
-  tbl2 = 0;
-  s32 c14 = coef[14];
-  s32 c15 = coef[15];
-  s32 d7 = coef[0x1F];
-  s64 sumA = 0;
-  s64 sumB = 0;
-  s32 a;
-  s32 b;
-  sumA += ((s64) a0) * c0;
-  sumB += ((s64) b0) * d0;
-  sumB += ((s64) b1) * d1;
-  sumA += ((s64) a1) * c1;
-  sumA += ((s64) a2) * c2;
-  sumA += ((s64) a3) * c3;
-  sumA += ((s64) a4) * c4;
-  b = ((s64) a5) * c5; sumA += b;
-  sumA += ((s64) a6) * c6;
-  sumA += ((s64) a7) * c7;
-  sumB += ((s64) b2) * d2;
-  sumB += ((s64) b3) * d3;
-  sumA += ((s64) a8) * c8;
-  sumA += ((s64) a9) * c9;
-  sumB += ((s64) b4) * d4;
-  sumA += ((s64) a10) * c10;
-  sumA += ((s64) a11) * c11;
-  sumB += ((s64) b5) * d5;
-  sumB += ((s64) b6) * d6;
-  sumA += ((s64) a12) * c12;
-  sumA += ((s64) a13) * c13;
-  sumA += ((s64) a14) * c14;
-  sumA += ((s64) a15) * c15;
-  sumB += ((s64) b7) * d7;
-  a = (s32) (sumA >> 25);
-  b = (s32) (sumB >> 25);
-  if ((a >> (((31 & 0xFFu) & 0xFFu) & 0xFFu)) != (a >> 15))
-  {
-    a = (a >> 31) ^ 0x7FFF;
-  }
-  if ((b >> 31) != (b >> 15))
-  {
-    b = (b >> 31) ^ 0x7FFF;
-  }
-  if (flag == 0)
-  {
-    out[0] = a;
-    out[0x20] = b;
-  }
-  else
-  {
-    out[0] = a;
-    out[0x10] = b;
-  }
+extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s32 flag) {
+    s64 sumA = 0;
+    s64 sumB = 0;
+    s32 *tbl2 = tbl + 16;
+    s32 i;
+    s32 a, b;
+
+    for (i = 0; i < 16; i += 2) {
+        s32 v0 = tbl[idx & mask];
+        u32 j = (idx + 0x60) & mask;
+        s32 v1 = tbl[j];
+        s32 v2 = tbl2[j];
+        sumA += (s64)v0 * coef[i];
+        sumA += (s64)v1 * coef[i + 1];
+        sumB += (s64)v2 * coef[i + 17];
+        idx += 0x80;
+    }
+
+    a = (s32)(sumA >> 25);
+    b = (s32)(sumB >> 25);
+    if ((a >> 31) != (a >> 15)) {
+        a = (a >> 31) ^ 0x7FFF;
+    }
+    if ((b >> 31) != (b >> 15)) {
+        b = (b >> 31) ^ 0x7FFF;
+    }
+    if (flag == 0) {
+        out[0] = a;
+        out[32] = b;
+    } else {
+        out[0] = a;
+        out[16] = b;
+    }
 }
 #pragma use_lmw_stmw off
 
@@ -9498,7 +9450,7 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
     out[0] = temp_r6;
     temp_r6 *= -1;
     temp_r0 = temp_r0 - sp[30];
-    out[1] = temp_r0 + sp[17];
+    out[1] = sp[17] + temp_r0;
     out[2] = temp_r4 - sp[14];
     temp_r5 = temp_r5 - sp[22];
     out[3] = temp_r5 + temp_r0;
@@ -9516,8 +9468,8 @@ extern "C" s32 fn_800C4E5C(s32 arg0, void *arg1) {
     out[13] = sp[23] + sp[31];
     out[14] = sp[15];
     out[15] = sp[31];
-    out[0x80 / 4] = temp_r6;
     out[16] = 0;
+    out[0x80 / 4] = temp_r6;
     return 0;
 }
 #pragma pop
