@@ -447,7 +447,7 @@ extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
 #pragma unroll reset
 #pragma optimize_for_size reset
 #pragma push
-extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(nw4hbm::lyt::detail::TexCoordAry *self, const void *pResTexCoord, u8 texCoordNum) {
+extern "C" void copyTexCoordAry(nw4hbm::lyt::detail::TexCoordAry *self, const void *pResTexCoord, u8 texCoordNum) {
     if (texCoordNum > self->mSize) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
     }

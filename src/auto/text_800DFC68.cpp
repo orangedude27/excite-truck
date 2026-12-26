@@ -93,7 +93,7 @@ extern "C" void fn_8002F53C(void *, void *, void *, int, int);
 extern "C" void initTexCoordAry(void *);
 extern "C" void fn_800D7F6C(void);
 extern "C" void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void *, u8);
-extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void *, void *, u8);
+extern "C" void copyTexCoordAry(void *, void *, u8);
 extern "C" void *MEMAllocFromAllocator(int, int);
 extern "C" void *__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(void *, void *, void *);
 extern "C" const char lbl_80320C24[];
@@ -154,7 +154,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hb
     Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(self + 0xF4, cnt);
     if ((*((u8 *) (self + 0xF4))) != 0)
     {
-      Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(self + 0xF4, data + 0x14, cnt);
+      copyTexCoordAry(self + 0xF4, data + 0x14, cnt);
     }
   }
   m = (u8 *) MEMAllocFromAllocator(lbl_8055DDF0, 0x5C);

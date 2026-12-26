@@ -441,7 +441,7 @@ extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
 #pragma unroll reset
 #pragma optimize_for_size reset
 #pragma push
-extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void* self, const void* src, u8 count) {
+extern "C" void copyTexCoordAry(void* self, const void* src, u8 count) {
     u8* p = (u8*)self;
     if (count > p[0])
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
@@ -4216,37 +4216,33 @@ void nw4r::lyt::Pane::LoadMtx(const nw4r::lyt::DrawInfo& info) {
 extern "C" f32 lbl_80560EC0;
 #pragma peephole off
 extern "C" GetVtxPosResult GetVtxPos__Q34nw4r3lyt4PaneCFv(void* self) {
-    GetVtxPosResult result;
-    result.x = 0.0f;
-    result.y = 0.0f;
-
-    u8 basePosition = *(u8*)((u8*)self + 0xCC);
-    switch (basePosition % 3) {
-    default:
+    GetVtxPosResult result = { lbl_80560EA8, lbl_80560EA8 };
+    u8 n = *(u8*)((u8*)self + 0xCC);
+    switch (n % 3) {
     case 0:
+    default:
         result.x = 0.0f;
         break;
     case 1:
-        result.x = -*(f32*)((u8*)self + 0x4C) / 2.0f;
+        result.x = -*(f32*)((u8*)self + 0x4C) * lbl_80560EC0;
         break;
     case 2:
         result.x = -*(f32*)((u8*)self + 0x4C);
         break;
     }
-
-    switch (*(u8*)((u8*)self + 0xCC) / 3) {
-    default:
+    s32 q = n / 3;
+    switch (q) {
     case 0:
+    default:
         result.y = 0.0f;
         break;
     case 1:
-        result.y = -*(f32*)((u8*)self + 0x50) / 2.0f;
+        result.y = -*(f32*)((u8*)self + 0x50) * lbl_80560EC0;
         break;
     case 2:
         result.y = -*(f32*)((u8*)self + 0x50);
         break;
     }
-
     return result;
 }
 /* Returns the pane's material pointer (Pane::mpMaterial, offset 0x28). */

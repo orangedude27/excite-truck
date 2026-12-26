@@ -72,7 +72,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4
     extern void* fn_8002F53C(void*, void*, void*, s32, s32);
     extern void initTexCoordAry(void*);
     extern void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void*, u8);
-    extern void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void*, const void*, u8);
+    extern void copyTexCoordAry(void*, const void*, u8);
     extern void* MEMAllocFromAllocator(void*, u32);
     extern void* __ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(void*, const void*, const void*);
     extern u8 __ct__Q36nw4hbm2ut5ColorFv[];
@@ -101,7 +101,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4
     *(u32*)(self + 0xDC) = *(const u32*)(picture + 0x54);
     *(u32*)(self + 0xE0) = *(const u32*)(picture + 0x58);
     if (count != 0 && self[0xE4] != 0) {
-        Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(self + 0xE4, picture + 0x60, count);
+        copyTexCoordAry(self + 0xE4, picture + 0x60, count);
     }
     material = MEMAllocFromAllocator((void*)sLayoutAllocator, 0x5C);
     if (material != 0) {

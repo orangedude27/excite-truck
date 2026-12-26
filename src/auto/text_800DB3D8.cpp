@@ -441,7 +441,7 @@ extern "C" void SetSize__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
 #pragma unroll reset
 #pragma optimize_for_size reset
 #pragma push
-extern "C" void Copy__Q46nw4hbm3lyt6detail11TexCoordAryFPCvUc(void* self, const void* src, u8 count) {
+extern "C" void copyTexCoordAry(void* self, const void* src, u8 count) {
     u8* p = (u8*)self;
     if (count > p[0])
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F5A8, 0xA1, lbl_8031F5E8);
@@ -3631,8 +3631,8 @@ extern "C" void AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane(void* arg0, 
 #pragma pop
 extern "C" void fn_800DB76C(f32 *out, void *self, f32 *arg2) {
     struct VR2 {
-        f32 y;
         f32 x;
+        f32 y;
     };
     f32 c = 0.0f;
     out[0] = c;
@@ -3641,16 +3641,14 @@ extern "C" void fn_800DB76C(f32 *out, void *self, f32 *arg2) {
     out[3] = c;
     VR2 pos;
     VR2 returned = ((VR2 (*)(void *))GetVtxPos__Q34nw4r3lyt4PaneCFv)(self);
-    *(f64 *)&pos = *(f64 *)&returned;
-    f32 h = arg2[0xE];
-    f32 w = arg2[0x10];
+    *(volatile f64 *)&pos = *(volatile f64 *)&returned;
+    f32 diff = arg2[0x10] - arg2[0xE];
     f32 sw = *(f32 *)((u8 *)self + 0x4C);
     f32 sh = *(f32 *)((u8 *)self + 0x50);
     f32 x = pos.x;
     f32 y = pos.y;
-    f32 diff = w - h;
-    f32 nx = sw + x;
     f32 ny = y + sh;
+    f32 nx = x + sw;
     out[0] = x;
     out[1] = y;
     out[2] = nx;
