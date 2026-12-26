@@ -3122,16 +3122,18 @@ extern "C" void fn_801FBEA8(void *__restrict arg0) {
     }
 }
 #pragma pop
-extern "C" void createRingShape(void *__restrict arg0) {
+extern "C" void createRingShape(void *__restrict spawn) {
+    /* Allocate a 0x2C-byte shape tagged "RING" (radius 50000, factor 1, 100 segments),
+     * install the ring vtable, and store the spawn's +0x58/+0x5C floats as its center. */
     void *__restrict obj = operatorNew(0x2C, sRingvolShapeName);
     if (obj != 0) {
-        f32 x = *(f32 *)((char *)arg0 + 0x58);
-        f32 y = *(f32 *)((char *)arg0 + 0x5C);
+        f32 x = *(f32 *)((char *)spawn + 0x58);
+        f32 y = *(f32 *)((char *)spawn + 0x5C);
         *(void **)obj = sBaseShapeVtable;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
         *(s32 *)((char *)obj + 8) = 0;
-        *(s32 *)((char *)obj + 0x18) = 0x52494E47;
+        *(s32 *)((char *)obj + 0x18) = 0x52494E47; /* "RING" */
         *(f32 *)((char *)obj + 0x10) = 50000.0f;
         *(f32 *)((char *)obj + 0x14) = 1.0f;
         *(s32 *)((char *)obj + 0x20) = 100;
