@@ -4776,7 +4776,7 @@ void nw4hbm::snd::detail::BasicSound::Shutdown() {
     SoundPlayerVt *player = sound->GetPlayer();
     if (player->IsValid() != 0) {
         if (stopWhenFaded != 0) {
-            player->SetVolume(lbl_80560FB0);
+            player->SetVolume(kZeroVolume);
         }
         player->Stop();
     }
