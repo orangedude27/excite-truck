@@ -437,7 +437,6 @@ __declspec(section ".data") extern int lbl_8034AB38;
 __declspec(section ".data") extern int sTreeVolumeList;
 extern void *getTreeModelForDrawCost(void *);
 #pragma push
-#pragma scheduling invalid_target
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_802BCBDC(void) {
