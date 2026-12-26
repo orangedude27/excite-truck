@@ -732,12 +732,6 @@ void *destroyDynoTexPool(DynoTexPool *pool, int freeObject) {
 }
 
 #pragma dont_inline reset
-extern void drawPictureScaled(int, int, int, float, float, float, float, float);
-extern const char sArtPictureNotFoundMsg[];
-extern const char STR_ART_WIDTH_MISSING[];
-extern float sArtZeroFloat;
-extern int isResourceRegistered(const char *);
-extern int RegisterTextureByName(const char *, int);
 #pragma scheduling invalid_target
 /* If the name is valid, append a new 0x2C-byte entry to the pool: copy up to 0x21
  * bytes of the name (null-terminating on truncation), then store the resolved
