@@ -64,6 +64,8 @@ static void MapFile_Append_(MapFile* pMapFile) {
     }
 }
 
+/* Registers a map file that stays on disc, identified by its path; it is opened
+   on the first symbol lookup. */
 MapFileHandle MapFile_RegistOnDvd(void* buffer, char const* filePath, OSModuleInfo* moduleInfo) {
     MapFile* pMapFile = static_cast<MapFile*>(buffer);
 
