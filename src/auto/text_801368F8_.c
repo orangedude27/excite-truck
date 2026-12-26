@@ -409,7 +409,7 @@ void fn_801371E0(void *arg0) {
     register float distance, velocity, sign;
     float dy;
     float t;
-float __repair_phase_t;
+    float __repair_phase_t;
     float ya;
     float yb;
     register void *a, *b;
@@ -418,7 +418,7 @@ float __repair_phase_t;
     int stride;
     void *pair_1;
     void *pair_2;
-void *__repair_phase_pair;
+    void *__repair_phase_pair;
     void *base;
     radius = F(getLeagueData(-1), 4);
     getLeagueData(-1);
@@ -486,10 +486,8 @@ void *__repair_phase_pair;
                         } else B(__repair_phase_pair, 0x10) = 0;
                     }
                 } else if (!valuesShareSign(F(__repair_phase_pair, 0x28), F(__repair_phase_pair, 0x20))) {
-                    distance = F(__repair_phase_pair, 0x20);
-                    velocity = F(__repair_phase_pair, 0x28);
-                    distance = (float)__fabs(distance);
-                    velocity = (float)__fabs(velocity);
+                    velocity = (float)__fabs(F(__repair_phase_pair, 0x28));
+                    distance = (float)__fabs(F(__repair_phase_pair, 0x20));
                     F(__repair_phase_pair, 4) = (distance - radius) / velocity;
                     B(__repair_phase_pair, 0x10) = 1;
                     B(__repair_phase_pair, 8) = 1;
@@ -567,7 +565,7 @@ null_arg:
 s32 arrayVirtualDispatchThunk(void *, s32, s32);
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling 603
+#pragma scheduling reset
 #pragma cplusplus on
 extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) {
     struct CompareObject { s32 compare(s32, s32); };
