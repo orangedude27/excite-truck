@@ -58,7 +58,7 @@ extern void fn_80128668(void *);
 /* Stub getter, always 0: third memory figure of the debug info blocks, next to the two getHeapRingAllocBytes counters. */ int getHeapRingThirdFigureStub(void) { return 0; }
 
 /* No-op MP-client session-reset stub: called from the game init/reset pass
- * (fn_80179320) with a pointer to the session block at gGameState+0x32F0.
+ * (resetRaceScene) with a pointer to the session block at gGameState+0x32F0.
  * Other builds clear per-player session state here; this build has no MP client. */
 /* No-op MP-client session-reset stub: called from the game init/reset pass with a pointer to the session block at gGameState+0x32F0; this build has no MP client. */ void mpClientEmptySessionResetStub(int *sessionState) {
 }

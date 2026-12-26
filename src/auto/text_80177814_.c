@@ -1090,7 +1090,7 @@ extern void MemStreamPtr_destroy(void *);
 extern int initLineSampler(int, int, int);
 extern int getPlayerEntryCount(void);
 extern int loadStreamObjectOfType(void *, void **, int);
-extern void fn_80179320(void);
+extern void resetRaceScene(void);
 extern void initExtImpTabPool(int);
 extern void createCarelemgrPair(void);
 extern void initVehicleAndAudioState(void);
@@ -1277,7 +1277,7 @@ void fn_80178DD4(int arg0)
   seedRngSlot(3, lbl_8055E420, field[1]);
   seedRngSlot(5, lbl_8055E428, *((int *) (((char *) (&lbl_8055E428)) + 4)));
   PumpSystemTasks();
-  fn_80179320();
+  resetRaceScene();
 }
 #pragma pop
 extern void noopRaceStepHook(void);
@@ -1464,7 +1464,7 @@ extern "C" void seedRngSlot(int, int, int);
 extern "C" void setGameFrameCount(int);
 extern "C" int gameLoopWantsRestart(void);
 extern "C" int isReplayModeActive(void);
-extern "C" void fn_80179320(void)
+extern "C" void resetRaceScene(void)
 {
   /* Dispatch virtual slot 0x10 (3rd declared method; MWCC keeps 2 hidden vtable
      entries) for every registered element, then reinitialize the race scene. */

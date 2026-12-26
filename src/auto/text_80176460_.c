@@ -819,7 +819,7 @@ s32 *copyLengthPrefixedVector(register s32 *dst, const s32 *src) {
 #pragma dont_inline on
 /* Promote the pending PhysicsCommand (sPendingCommand) into the active command slot
  * (sActivePhysicsCommand), reset the pending command to PHYS_MODE_NONE, run the
- * physics world reset (fn_80179320) and advance sPhysicsState to 3. */
+ * physics world reset (resetRaceScene) and advance sPhysicsState to 3. */
 void applyPendingPhysicsCommand(void) {
     if (*(volatile s32 *)sPendingCommand != PHYS_MODE_NONE) {
         ((s32 *)sActivePhysicsCommand)[0] = *(s32 *)sPendingCommand;
@@ -829,7 +829,7 @@ void applyPendingPhysicsCommand(void) {
         ((s32 *)sPendingCommand)[1] = 0;
         memset(sPendingCommand + 2, 0, 1);
     }
-    fn_80179320();
+    resetRaceScene();
     sPhysicsState = 3;
 }
 /* Updates the physics/system state each tick: consumes a pending command (if set), dispatches the current state (sPhysicsState) to its handler(s), logs unknown states, and applies deferred flags. */
