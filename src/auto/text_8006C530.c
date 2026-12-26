@@ -13148,7 +13148,7 @@ void BTM_PINCodeReply(BD_ADDR bd_addr, UINT8 res, UINT8 pin_len, UINT8 *p_pin, U
 }
 
 extern u8 btm_sec_execute_procedure(void *);
-extern u8 lbl_80316A10[];
+extern u8 secMgrAuthUnauthStr[];
 extern u8 lbl_80316A70[];
 /* Records the application's authorization verdict for bd_addr: on success marks the device authorized and saves its trusted services, then if the record was waiting in AUTHORIZING state clears it to IDLE and either reports a denial or runs the pending security procedure and reports its result through the stored callback. */
 void BTM_DeviceAuthorized(BD_ADDR bd_addr, UINT8 res, UINT32 trusted_mask[]) {
@@ -13156,7 +13156,7 @@ void BTM_DeviceAuthorized(BD_ADDR bd_addr, UINT8 res, UINT32 trusted_mask[]) {
     tBTM_SEC_DEV_REC_FULL_VIEW *dev = p_dev_rec;
     if (p_dev_rec == 0) {
         if (btm_cb_trace_level >= BTM_TRACE_LEVEL_WARNING) {
-            bteLogMsg6(0xD0001 /* TRACE_LAYER_BTM | TRACE_TYPE_WARNING */, lbl_80316A10, bd_addr[0], bd_addr[1], bd_addr[2],
+            bteLogMsg6(0xD0001 /* TRACE_LAYER_BTM | TRACE_TYPE_WARNING */, secMgrAuthUnauthStr, bd_addr[0], bd_addr[1], bd_addr[2],
                         bd_addr[3], bd_addr[4], bd_addr[5]);
         }
     } else {
