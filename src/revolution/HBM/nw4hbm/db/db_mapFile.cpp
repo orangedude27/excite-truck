@@ -280,9 +280,9 @@ static u32 CopySymbol_(u8 const* buf, u8* str, u32 strLenMax, u8 splitter) {
     return 0;
 }
 
-// Scans the map file text in buf for the symbol covering address, using moduleInfo's
-// sections to rebase each section's symbol lines. Found symbol name goes to strBuf
-// (empty when the matching line has no name column); returns whether a match was found.
+/* Scans the map file text in buf for the symbol covering address, using moduleInfo's
+   sections to rebase each section's symbol lines. The found symbol name goes to strBuf
+   (empty when the matching line has no name column); returns whether a match was found. */
 static bool QuerySymbolToMapFile_(u8* buf, OSModuleInfo const* moduleInfo, u32 address, u8* strBuf, u32 strBufSize) {
     OSSectionInfo* sectionInfo = NULL;
     u32 sectionCnt;
