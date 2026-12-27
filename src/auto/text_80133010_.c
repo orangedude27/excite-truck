@@ -447,11 +447,11 @@ check_invalid:
 
 #pragma push
 #pragma dont_inline off
-int optionStringToInt(const char *arg0) {
-    char *p = skipLeadingWhitespace((char *)arg0);
-    if (opt_isdigit(*p) || *p == '-')
-        return atoi(p);
-    return optionStringToBool(p);
+/* Convert an option string to int: skip leading whitespace; a digit or '-' means atoi, otherwise the 0/1 bool reading. */ int optionStringToInt(const char *str) {
+    char *trimmed = skipLeadingWhitespace((char *)str);
+    if (opt_isdigit(*trimmed) || *trimmed == '-')
+        return atoi(trimmed);
+    return optionStringToBool(trimmed);
 }
 #pragma pop
 extern int Abend_Log(const char *, ...);
