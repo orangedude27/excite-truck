@@ -2589,9 +2589,9 @@ s32 fn_80158D04(void *);
    (mProgress25C). Once the accrued time passes 0.8 s the pending count is awarded as stat
    0x50204. The frame ends by decaying m254 by one frame and scoring the accrued multiplier
    (returned, else 0) when the window runs out or the tracker has reached its last record. */
-extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
-    u8 *trackerBytes = (u8 *)trackerArg;
-    Fn8015889C *self = (Fn8015889C *)trackerArg;
+extern "C" f32 JumpComboTracker_update(void *tracker, const void *car) {
+    u8 *trackerBytes = (u8 *)tracker;
+    Fn8015889C *self = (Fn8015889C *)tracker;
     f32 scoredValue;
     s32 lastRecord;
     s32 atLastRecord;
@@ -2600,7 +2600,7 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     s32 clear = 0;
     s32 step;
     f32 timer;
-    s32 carState = *(const s32 *)((const u8 *)player + 0x2620);
+    s32 carState = *(const s32 *)((const u8 *)car + 0x2620);
     if (carState > 0) {
         self->mAccruedTime270 = self->mAccruedTime270 + FRAME_TIME;
     } else {
@@ -2638,19 +2638,19 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     timer = self->m254 - 0.0166834f;
     self->mJumpFlag26C = 0;
     self->m254 = floatMax(0.0f, timer);
-    if (getCarStateCounter((void *)player) == 0 && self->v37() == 0) {
+    if (getCarStateCounter((void *)car) == 0 && self->v37() == 0) {
         self->m254 = floatMax(self->m254, BONUS_MIN_TIME);
     }
     scoredValue = F32_ZERO;
     atLastRecord = 0;
     if (self->v39()) {
-        lastRecord = getBonusTrackerRecordCount(trackerArg) - 1;
+        lastRecord = getBonusTrackerRecordCount(tracker) - 1;
         currentRecord = self->v23();
         if (currentRecord == lastRecord) atLastRecord = 1;
     }
     if (isNearlyZero(self->m254) || atLastRecord) {
-        if (*(s32 *)(trackerBytes + 0x264) > 0) scoredValue = ((f32 (*)(void *, void *))finalizeBonusAccumulator)(trackerArg, (void *)player);
-        if (!atLastRecord) flushPendingBonusEvent((Unk8015A368C *)trackerArg);
+        if (*(s32 *)(trackerBytes + 0x264) > 0) scoredValue = ((f32 (*)(void *, void *))finalizeBonusAccumulator)(tracker, (void *)car);
+        if (!atLastRecord) flushPendingBonusEvent((Unk8015A368C *)tracker);
     } else if (*(s32 *)(trackerBytes + 0x264) > 0) {
         self->v34();
     }
