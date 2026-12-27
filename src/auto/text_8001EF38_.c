@@ -560,8 +560,8 @@ extern char gAchievementGlobalCounters[];
 /* Fill in out->profileValue and out->totalValue for the lifetime counter in
  * out->counter: its value in the current profile's block and its overall total
  * (current profile + in-play global block + this session's pending block). */
-void fillAchievementCounterValues(void *arg0) {
-    AchCounterValues *out = (AchCounterValues *)arg0;
+void fillAchievementCounterValues(void *counterOut) {
+    AchCounterValues *out = (AchCounterValues *)counterOut;
     s32 profile = getCurrentIdentSlot();
     if (profile >= 0 && (u32)profile < 4) {
         out->profileValue = *(s32 *)(gAchievementProfileCounters + profile * ACH_BLOCK_SIZE + out->counter * 4);
