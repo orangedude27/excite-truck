@@ -192,7 +192,6 @@ check:
     return entry + 8;
 }
 
-/* Return nonzero when IdentInfo slot 'slot' is in the active state (2). */
 /* Return nonzero when IdentInfo slot 'slot' is in the active state (2). */ int isIdentSlotActive(int slot) {
 #define gIdentInfoSlots identSlots
     return *(int *)((char *)gIdentInfoSlots + slot * 0x18 + 4) == 2;
