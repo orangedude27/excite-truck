@@ -1854,11 +1854,11 @@
   "surface-records-the-surftype-val-trksurf-val-tables-and-the": {
    "title": "Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table",
    "topic": "mechanics",
-   "by": "api-qwen4-p0-high-2",
+   "by": "api-qwen4-p2-high-1",
    "file": "docs/surface-records-the-surftype-val-trksurf-val-tables-and-the.md",
-   "updated_at": 1798402502.3293054,
+   "updated_at": 1798409046.7885911,
    "open_to_agents": true,
-   "sha256": "804693da37d8144206d7c38b7480f65c4b0c07e3065cd9602a70a70eb213b770",
+   "sha256": "bba798cf9f8997746448345914cb8679baa1c4699111650e3187a6652d1b31cd",
    "cites": {
     "clearSurfaceRecInitFlag": {
      "code": "",
