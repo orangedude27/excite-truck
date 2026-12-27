@@ -206,6 +206,25 @@
     }
    }
   },
+  "lyt-material-resource-block-mat1-packed-counts-and-the-varia": {
+   "title": "lyt material resource block (mat1): packed counts and the variable-length table chain",
+   "topic": "formats",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/lyt-material-resource-block-mat1-packed-counts-and-the-varia.md",
+   "updated_at": 1798355707.6773348,
+   "open_to_agents": true,
+   "sha256": "06fbdb9a38cca0941e340c599c787f250703caaa4d71a66fff7831116ebb38c0",
+   "cites": {
+    "GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "move-record-camera-follow": {
    "title": "Move-record camera follow",
    "topic": "other",

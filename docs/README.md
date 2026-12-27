@@ -12,6 +12,10 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 
+## Assets and file formats
+
+- [lyt material resource block (mat1): packed counts and the variable-length table chain](lyt-material-resource-block-mat1-packed-counts-and-the-varia.md)
+
 ## Everything else
 
 - [Move-record camera follow](move-record-camera-follow.md)
