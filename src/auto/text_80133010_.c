@@ -181,12 +181,12 @@ extern void *memmove(void *, const void *, unsigned int);
 }
 
 /* Get a float option value by section/key; on miss, write the provided default via setFloatOption. */
-void LoadFloatOption(int arg0,int arg1,float *arg2) {
- void *sp8;
- int ok;
- ok=findOrAddOption(&sp8,arg0,arg1);
- if(ok) *arg2=*(float *)((char *)sp8+0x10);
- else setFloatOption(arg0,arg1,*arg2);
+/* Read a float option (section, key) into *value; on a miss, write the caller's default back through setFloatOption. */ void LoadFloatOption(int section,int key,float *value) {
+  void *sp8;
+  int ok;
+  ok=findOrAddOption(&sp8,section,key);
+  if(ok) *value=*(float *)((char *)sp8+0x10);
+  else setFloatOption(section,key,*value);
 }
 
 __declspec(section ".sdata") extern const char sFloatFormat[];
