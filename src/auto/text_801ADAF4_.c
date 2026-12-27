@@ -17,7 +17,7 @@ extern f32 PSVECDotProduct(const f32 *, const f32 *);
 extern f32 PSVECMag(const f32 *);
 extern void PSVECNormalize(const f32 *, f32 *);
 extern void velocityAtPoint(void *, f32 *, f32 *);
-extern f32 fn_8019DF88(void *, f32 *, void *, f32 *, f32 *, f32, f32);
+extern f32 computeContactImpulse(void *, f32 *, void *, f32 *, f32 *, f32, f32);
 extern void applyExternalImpulse(void *, s32, s32, f32 *, f32 *, s32, s32, s32, f32);
 extern void Abend_Log(void *, s32, ...);
 extern char s_hitCornerFmt[];
@@ -276,7 +276,7 @@ extern "C" void updateVehicleNodeForces(VehicleNode *node, VehicleBody *veh) {
         force.y += dragForce.y;
         force.z += dragForce.z;
         ((ObjVtbl *)veh)->applyForceAtPoint(&force.x, &worldPos.x, hitFlag, 0);
-        scale = fn_8019DF88(veh->org, &pointVel.x, veh->inertiaMtx, &worldPos.x, &normal.x, veh->mass, floatZeroPointZero);
+        scale = computeContactImpulse(veh->org, &pointVel.x, veh->inertiaMtx, &worldPos.x, &normal.x, veh->mass, floatZeroPointZero);
         if (scale > floatZeroPointZero) {
             impulseVec.x = normal.x * scale;
             impulseVec.y = normal.y * scale;

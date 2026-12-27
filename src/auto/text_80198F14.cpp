@@ -100,7 +100,7 @@ extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
 extern "C" s32 pushOutPointPair(void*, void*, s32, s32, s32, f32);
 extern "C" s32 probeContactTwice(void*, void*, void*, s32, s32, f32);
 extern "C" void applySpinImpulse(void*, Vec*);
-extern "C" f32 fn_8019DF88(void*, f32*, void*, f32*, f32*, f32, f32);
+extern "C" f32 computeContactImpulse(void*, f32*, void*, f32*, f32*, f32, f32);
 // 3x3 matrix times vector; the original inlines it with a src == dst check, so both branches are emitted.
 #pragma always_inline on
 static inline void Fn8019DF88MultVec(const f32 *m, const f32 *src, f32 *dst) {
@@ -1210,7 +1210,7 @@ extern "C" s32 pushOutPointPair(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 
         delta.y = dir.y * k;
         delta.z = dir.z * k;
         ((VtblObj *)arg0)->slot7(&delta, arg2, arg3, 0);
-        ret = fn_8019DF88((void*)(obj + 0x60), (f32*)&v20, (void*)(obj + 0x148), (f32*)arg2, (f32*)&dir, *(f32*)(obj + 0xD4), lbl_80562314);
+        ret = computeContactImpulse((void*)(obj + 0x60), (f32*)&v20, (void*)(obj + 0x148), (f32*)arg2, (f32*)&dir, *(f32*)(obj + 0xD4), lbl_80562314);
         if (ret > s_floatZero) {
             v8.x = dir.x * ret; v8.y = dir.y * ret; v8.z = dir.z * ret;
             var4 = lbl_805622D4;
@@ -1330,7 +1330,7 @@ extern "C" void probeShapeContact(void* arg0, void* arg1, void* arg2, f32 farg0)
         p1c.x=p64.x*dot;p1c.y=p64.y*dot;p1c.z=p64.z*dot;
         applySpinImpulse(body,&p1c);
         ((VtblObj*)arg0)->slot7(&p40,&p70,sp8,0);
-        scale=lbl_80562330*fn_8019DF88((u8*)body+0x60,(f32*)&p4c,(void*)((u8*)body+0x148),(f32*)&p70,(f32*)&p64,*(f32*)((u8*)body+0xd4),s_floatZero);
+        scale=lbl_80562330*computeContactImpulse((u8*)body+0x60,(f32*)&p4c,(void*)((u8*)body+0x148),(f32*)&p70,(f32*)&p64,*(f32*)((u8*)body+0xd4),s_floatZero);
         if(scale>s_floatZero){
             p10.x=p64.x*scale;p10.y=p64.y*scale;p10.z=p64.z*scale;
             varf1=lbl_805622D4; varf1 = (varf1 > f31) ? varf1 : f31;
@@ -2579,7 +2579,7 @@ extern f32 fltMinMag;
 #pragma processor 750
 #pragma dont_inline off
 #pragma scheduling invalid_target
-extern "C" f32 fn_8019DF88(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *arg4, f32 farg0, f32 farg1)
+extern "C" f32 computeContactImpulse(void *arg0, f32 *arg1, void *arg2, f32 *arg3, f32 *arg4, f32 farg0, f32 farg1)
 {
   Vec velocity;
   Vec delta;
@@ -3581,7 +3581,7 @@ extern "C" void fn_8019F780(void *arg0) {
                     v48.y += v3c.y;
                     v48.z += v3c.z;
                     ((void (*)(void *, Vec *, Vec *, s32, s32))(*(void ***)arg0)[7])(arg0, &v48, &w, sp8, 0);
-                    mag = fn_8019DF88(body + 0x60, (f32 *)&sp60, body + 0x148, (f32 *)&w, (f32 *)&nrm, *(f32 *)(body + 0xd4), s_floatZero);
+                    mag = computeContactImpulse(body + 0x60, (f32 *)&sp60, body + 0x148, (f32 *)&w, (f32 *)&nrm, *(f32 *)(body + 0xd4), s_floatZero);
                     if (mag > k29) {
                         v30.x = nrm.x * mag;
                         v30.y = nrm.y * mag;
