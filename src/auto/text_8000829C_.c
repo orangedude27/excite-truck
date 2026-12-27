@@ -21,7 +21,10 @@ struct Hdr {
 #pragma scheduling 603
 #pragma pool_data on
 #pragma opt_propagation off
-void initRaceEventMessages(void) {
+/* Unit .ctors initializer for the localized race-event message cache:
+   registers the table's static-destructor record (sRaceMsgDtorRecord), clears
+   the sRaceMsgTable header (entry count 0x7B) and seeds each message slot
+   from the "excite_beta_race" string blob with initLocalizedMessage. */ void initRaceEventMessages(void) {
     register int *src = (int *)sExciteBetaRaceStrings;
     register int *dst = (int *)sRaceMsgTable;
     fn_8000D838(&sRaceMsgDtorRecord);
