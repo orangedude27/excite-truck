@@ -226,7 +226,7 @@ extern unsigned char creditsItemList[];
  * property and dispatches to the string, firetext, extra_delay or allow_keys constructor,
  * registering constructed items in the global credits item list. */
 extern "C" void Credits_BuildItem(void *item, void *entry) {
-    extern char propKey_type[4], propKey_string[4], propKey_name[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
+    extern char propKey_type[4], propKey_string[4], propKey_name[4], propKey_text[4], lbl_8055C47C[4], lbl_8055C484[4];
     extern void *operatorNew(unsigned int, void *);
     extern void initCreditsFiretextItem(void *), initCreditsExtraDelayItem(void *), constructCreditsObject(void *);
     extern void fillFiretextCreditsItem(void *, int, char *, float), setCreditsExtraDelay(void *, float), setCreditsCountdownStartValue(void *, float);
@@ -243,13 +243,13 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     if (stricmp(type,propKey_string)==0) {
         *(char **)item=props->getString(propKey_name);
         assignCreditsItemType(item,3);
-        *(char **)((char *)item+8)=props->getString(lbl_8055C474);
+        *(char **)((char *)item+8)=props->getString(propKey_text);
         *(int *)((char *)item+12)=0;
     } else if (stricmp(type,strings+0xf0)==0) {
         textItem=operatorNew(0xbc,strings+0xfc);
         if (textItem) textItem=((void *(*)(void *))initCreditsFiretextItem)(textItem);
         timer=props->getFloat(lbl_8055C484,sCreditsZero);
-        line=props->getString(lbl_8055C474);
+        line=props->getString(propKey_text);
         fontId=props->getInt(lbl_8055C47C);
         fillFiretextCreditsItem(textItem,fontId,line,timer);
         ADD_CREDITS_ITEM(textItem);
