@@ -78,7 +78,7 @@ struct PropertyReader802640C4 {
 
 /* creditsStringTable is the credits module's string/descriptor table (.data):
  *   +0x000 "credits.bik"  - the credits movie; creditsMovieName is a char* pointing at it
- *   +0x02C a 15-word float descriptor (the symbol lbl_80346364, copied by buildCreditsPage)
+ *   +0x02C a 15-word float descriptor (the symbol creditsBlockDesc1, copied by buildCreditsPage)
  *   +0x068 "credits.val"   - the value table holding the credits page
  *   +0x074 "credits: failed to push my movie (%s) onto the stack!"
  *   +0x0AC "credits_page"  - the .val entry startCredits looks for
@@ -460,7 +460,7 @@ void updateCreditsTimer(void *obj) {
 #pragma dont_inline off
 #pragma cplusplus on
 extern "C" int creditsBlockDesc0[];
-extern "C" int lbl_80346364[];
+extern "C" int creditsBlockDesc1[];
 extern "C" int creditsPageVtable[];
 extern "C" char dsaBufTag[4];
 extern "C" void *ArtSetGet(const char *);
@@ -469,7 +469,7 @@ extern "C" void *operatorNewArray(int, void *);
 void *buildCreditsPage(void *arg0)
 {
   extern int creditsBlockDesc0[];
-  extern int lbl_80346364[];
+  extern int creditsBlockDesc1[];
   extern int creditsPageVtable[];
   extern char dsaBufTag[4];
   extern void *ArtSetGet(const char *);
@@ -565,7 +565,7 @@ void *buildCreditsPage(void *arg0)
   *((int *) (p + 0x5c)) = 0;
   *((float *) (p + 0x74)) = 0.0f;
   {
-    const struct Desc *src2 = (const struct Desc *) lbl_80346364;
+    const struct Desc *src2 = (const struct Desc *) creditsBlockDesc1;
     *((struct Desc *) (p + 0x78)) = *src2;
     *((void **) (p + 0xb4)) = ArtSetGet(*((const char **) (p + 0x78)));
     n_1 = src2->a[9];
