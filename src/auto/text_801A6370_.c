@@ -58,8 +58,10 @@ extern void slerpQuat(int, void *, void *, float);
    the conversion as union { unsigned int w[2]; double d; } with w[0]=0x43300000,
    w[1]=(nowTick-startTick)^0x80000000, then (float)(cvt.d - intToDoubleMagic). */
 float ticksToSeconds(int nowTick, int startTick) {
-    int delta = nowTick - startTick;
-    return secondsPerTick * (float)delta;
+    union { unsigned int w[2]; double d; } cvt;
+    cvt.w[0] = 0x43300000;
+    cvt.w[1] = (nowTick - startTick) ^ 0x80000000;
+    return secondsPerTick * (float)(cvt.d - intToDoubleMagic);
 }
 #pragma pop
 
