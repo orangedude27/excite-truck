@@ -1069,7 +1069,7 @@ extern s32 getRealCarRecordCount(void); /* number of real car records in the Car
 extern void *getCarMgrEntryForSlot(s32 slot); /* CarMgr slot table -> car record, rank order */
 extern f32 rowBarWidth, listTopDrop, rowBarLift, rowBarHeight;
 extern f32 listTextScale, centisFactor;
-extern const f32 rowSpacing, countColumnStep, lbl_8056018C;
+extern const f32 rowSpacing, countColumnStep, timeColumnStep;
 extern const char lbl_80558930[4], lbl_80558934[6], lbl_80558940[8];
 
 /* Awards-list layout constants (.sdata2): the row bar is 200.0 x 27.0
@@ -1078,7 +1078,7 @@ extern const char lbl_80558930[4], lbl_80558934[6], lbl_80558940[8];
  * row line (rowBarLift) and the text 27.0 above it (rowBarHeight again),
  * list text scales by 1.5 (listTextScale), 100.0 turns seconds into
  * centiseconds (centisFactor), and the name column starts 85.0 or 135.0
- * right of the left column (countColumnStep, lbl_8056018C). */
+ * right of the left column (countColumnStep, timeColumnStep). */
 
 /* The fields of a CarMgr car record (the 0xBC-byte CarMgrEntry described in
  * src/auto/text_801EA4C4_.c) that the awards list reads. */
@@ -1133,7 +1133,7 @@ void drawAwardsList(void *screen) {
         rowY = (f32)carSlot;
         rowStep = rowSpacing;
         nameAdvance = countColumnStep;
-        timeAdvance = lbl_8056018C;
+        timeAdvance = timeColumnStep;
         rowY = listTop - rowStep * rowY;
         drawPictureAt(*(s32 *)((u8 *)screen + 0x14), 0, rowX,
                     rowY - rowGap, rowBarWidth, rowBarHeight);
