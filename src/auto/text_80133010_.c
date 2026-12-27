@@ -283,11 +283,14 @@ int setBoolOption(int section, int key, unsigned char value) {
     return (int)result;
 }
 #pragma scheduling on
-/* Copy a value's string (offset 0x14) for (groupId, valueId) into outBuf, or initialize it via setStringOption. */
-/* Read an option (section, key) as a string into the caller's buffer; on a miss, seed the option with the buffer's default via setStringOption (same Load*Option pattern as the int/float/bool loaders). */ void LoadStringOption(int section, int key, char *value, int valueSize) {
-    void *entry;
-    if (findOrAddOption(&entry, section, key) != 0) {
-        strncpy(value, (char *)entry + 0x14, valueSize);
+/* Read the string option (section, key) into the caller's buffer, NUL-terminating
+ * it at value[valueSize-1]; when the option is not in the table yet it takes the
+ * buffer's contents as its default, written back through setStringOption (same
+ * Load*Option pattern as the int/float/bool loaders). */
+void LoadStringOption(int section, int key, char *value, int valueSize) {
+    OptionEntry *entry;
+    if (findOrAddOption((void **)&entry, section, key) != 0) {
+        strncpy(value, entry->text, valueSize);
         value[valueSize - 1] = 0;
     } else {
         setStringOption(section, key, value);
