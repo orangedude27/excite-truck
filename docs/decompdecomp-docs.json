@@ -100,6 +100,65 @@
     }
    }
   },
+  "bonus-trackers-the-record-list-per-type-frame-updates-and-aw": {
+   "title": "Bonus trackers: the record list, per-type frame updates and award stats",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/bonus-trackers-the-record-list-per-type-frame-updates-and-aw.md",
+   "updated_at": 1798394354.1463518,
+   "open_to_agents": true,
+   "sha256": "a60dfd4d865fadd4fa779328a91191ecf8a4d332015eb0cad6c369ab14b181ba",
+   "cites": {
+    "BonusGroup_create": {
+     "code": "",
+     "matched": true
+    },
+    "BonusTracker_reset": {
+     "code": "",
+     "matched": true
+    },
+    "BonusTracker_updateCountdown": {
+     "code": "",
+     "matched": true
+    },
+    "BonusTracker_updateFromPlayer": {
+     "code": "",
+     "matched": true
+    },
+    "BonusTracker_updateStandalone": {
+     "code": "",
+     "matched": true
+    },
+    "JumpComboTracker_create": {
+     "code": "",
+     "matched": true
+    },
+    "JumpComboTracker_update": {
+     "code": "",
+     "matched": true
+    },
+    "RingTracker_reset": {
+     "code": "",
+     "matched": true
+    },
+    "finalizeBonusAccumulator": {
+     "code": "",
+     "matched": true
+    },
+    "flushPendingBonusEvent": {
+     "code": "",
+     "matched": true
+    },
+    "loadBonusStuntTable": {
+     "code": "",
+     "matched": true
+    },
+    "pushAwardStatEvent": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "collision-shape-creation-ring-tube-sphr-box-polyvol": {
    "title": "Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)",
    "topic": "mechanics",
