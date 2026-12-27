@@ -2694,7 +2694,10 @@ f32 getCenterItemScale(s32 itemKind) {
 #pragma unroll on
 #pragma scheduling on
 #pragma use_lmw_stmw off
-void drawCenterHudList(register s32 arg0) {
+/* Draw the centered gHudList2 DCIT items for player region `playerRegion`
+   (negative: whole screen): sum the item scales for the list top, then draw
+   each row centered with getCenterItemColor/Scale, stacking downward. */
+void drawCenterHudList(register s32 playerRegion) {
     extern f32 getCenterItemScale(s32);
     extern s32 getCenterItemColor(s32);
     extern f32 getHudListTop(s32, f32);
@@ -2713,8 +2716,8 @@ void drawCenterHudList(register s32 arg0) {
     f32 temp_f26;
     f32 temp_f25;
     if (*(s32 *)((u8 *)&gHudList2 + 0x288) != 0) {
-        if (arg0 < 0) temp_f29 = getHudScreenCenterX();
-        else temp_f29 = getLayoutRegionBaseX(arg0);
+        if (playerRegion < 0) temp_f29 = getHudScreenCenterX();
+        else temp_f29 = getLayoutRegionBaseX(playerRegion);
         entry1 = root = (u8 *)&gHudList2;
         temp_f30 = gFloatZero;
         i1 = 0;
@@ -2724,7 +2727,7 @@ void drawCenterHudList(register s32 arg0) {
             i1++;
         }
         temp_f30 *= (f32)gUiTextScaleDivisor;
-        temp_f28 = getHudListTop(arg0, temp_f30);
+        temp_f28 = getHudListTop(playerRegion, temp_f30);
         root2 = (u8 *)&gHudList2;
         entry2 = root + 8;
         i1 = 0;
