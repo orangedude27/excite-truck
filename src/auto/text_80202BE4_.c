@@ -623,35 +623,40 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
 #pragma push
 #pragma scheduling 750
 #pragma processor 750
+/* Render the shadow/SWL map for the current scene: bind its render target, install the
+ * 256x256 ortho viewport and projection, draw the map scenery into it (fn_80202F58) and,
+ * when arg2 is set and the shadow-map mode is current, the nearby-map-mesh overlay
+ * (fn_80203A88) on top, then drop the view texture and toggle sShadowMapReady. Does
+ * nothing until loadShadowMapTextures has created the render target. */
 void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
 {
-  u8 stack[0x60];
+  u8 scratch[0x60];
   Texture_BindRenderTarget(sShadowMapTexture);
   if (sShadowMapReady == 0)
     return;
   {
     selectViewTexture(sShadowMapTexture, 0);
-    ((f32 *) (stack + 0x30))[9] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[10] = lbl_80563134;
-    ((f32 *) (stack + 0x30))[11] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[0] = lbl_805630D4;
-    ((f32 *) (stack + 0x30))[1] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[2] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[3] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[4] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[5] = lbl_805630D4;
-    ((f32 *) (stack + 0x30))[6] = lbl_805630CC;
-    ((f32 *) (stack + 0x30))[7] = lbl_805630F4;
-    ((f32 *) (stack + 0x30))[8] = lbl_805630CC;
-    DrawList_loadMatrix((f32 *) (stack + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
+    ((f32 *) (scratch + 0x30))[9] = lbl_805630CC;
+    ((f32 *) (scratch + 0x30))[10] = lbl_80563134;
+    ((f32 *) (scratch + 0x30))[11] = lbl_805630CC;
+    ((f32 *) (scratch + 0x30))[0] = lbl_805630D4;
+    ((f32 *) (scratch + 0x30))[1] = lbl_805630CC;
+    ((f32 *) (scratch + 0x30))[2] = lbl_805630CC;
+    ((f32 *) (scratch + 0x30))[3] = lbl_805630CC;
+    ((f32 *) (scratch + 0x30))[4] = lbl_805630CC;
+    ((f32 *) (scratch + 0x30))[5] = lbl_805630D4;
+    ((f32 *) (scratch + 0x30))[6] = lbl_805630CC;
+    ((f32 *) (scratch + 0x30))[7] = lbl_805630F4;
+    ((f32 *) (scratch + 0x30))[8] = lbl_805630CC;
+    DrawList_loadMatrix((f32 *) (scratch + 0x30), lbl_805630D4, lbl_80563134, lbl_805630CC);
     DrawList_setViewport(0, 0, 0x100, 0x100);
     setCameraProjection(lbl_805630D4, lbl_80563138, lbl_8056313C);
     setSavedFadeColor(0xFF00FF00);
     HomeMenu_applySavedFade(-1);
-    fn_80202F58((void *) arg1, (void *) arg0, (s32 *) stack);
+    fn_80202F58((void *) arg1, (void *) arg0, (s32 *) scratch);
     if ((isNotShadowMapMode() == 0) && (arg2 != 0))
     {
-      fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) stack);
+      fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) scratch);
     }
     selectViewTexture(-1, 0);
     sShadowMapReady = (short) (sShadowMapReady == 0);
