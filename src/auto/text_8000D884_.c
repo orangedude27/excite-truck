@@ -39,23 +39,29 @@ copy:
 #pragma push
 #pragma scheduling 603
 void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    int *entry;
-    int count;
-    int offset;
-    int *temp;
+int __repair_literal;
 
-    count = identRecordCount;
-    temp = (int *)(identRecordTable + count * 0x18);
-    entry = temp;
-    entry[0] = arg0;
-    entry[2] = arg2;
-    entry[3] = arg3;
-    entry[4] = arg4;
+    int count = identRecordCount;
+    struct {
+        int f0;
+        int f4;
+        int f8;
+        int fc;
+        int f10;
+        int f14;
+    } *entry = (void *)identRecordTable;
+
+    entry += count;
+    entry->f0 = arg0;
+    entry->f4 = arg1;
+    entry->f8 = arg2;
+    entry->fc = arg3;
+    entry->f10 = arg4;
     identRecordCount = count + 1;
-    entry[1] = arg1;
-    entry[5] = lbl_80558A88;
-    offset = arg3 * 4;
-    lbl_80558A88 += offset;
+    entry->f14 = lbl_80558A88;
+__repair_literal = 4;
+
+    lbl_80558A88 += arg3 * __repair_literal;
 }
 #pragma pop
 
@@ -145,6 +151,8 @@ copy:
     #undef gIdentInfoSlots
 }
 #pragma pop
+#pragma push
+#pragma scheduling 603
 void clearIdentSlots(void) {
     int *entry;
     int i;
@@ -164,6 +172,7 @@ loop:
 check:
     if (i < identRecordCount) goto loop;
 }
+#pragma pop
 
 /* Mark the currently selected IdentInfo slot as active (state 2). */
 /* Mark the currently selected IdentInfo slot as active (state 2 at offset 4 of its 0x18-byte entry). */ void activateSelectedIdentSlot(void) {
