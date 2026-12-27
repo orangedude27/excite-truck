@@ -207,9 +207,9 @@ void initCreditsPageItem(void *itemRaw) {
         int b;        /* +0x10 */
     };
     struct CreditsMenuItem *item = (struct CreditsMenuItem *)itemRaw;
-    item->name = &creditsEmptyName;
-    item->type = CREDITS_ITEM_EMPTY;
     item->data = 0;
+    item->type = CREDITS_ITEM_EMPTY;
+    item->name = &creditsEmptyName;
     item->a = 0;
     item->b = 0;
 }
