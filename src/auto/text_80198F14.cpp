@@ -4692,9 +4692,6 @@ extern "C" const char lbl_80333650[];
    points center +/- axis*extent (+0x28) are each handed to the point-contact probe
    fn_8019AC44 with the probe range at +0x24 and a zero direction vector. */
 extern "C" void testCapsuleShapeContact(void* shape) {
-    struct V3 {
-        f32 x, y, z;
-    };
     Vec frontPoint;
     Vec backPoint;
     Vec zeroDir;
