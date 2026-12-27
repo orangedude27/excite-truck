@@ -639,9 +639,13 @@ extern "C" Vec3i getModelEffectVector(void **__restrict modelOwner, s32 featureI
 }
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" Vec3i_80287F90 getModelFeatureVector(void **__restrict arg1, s32 arg2, s32 arg3, const Vec3i_80287F90 &src) {
-    struct Ifc {
-        virtual void *f0(s32);
+extern "C" Vec3i getModelFeatureVector(void **__restrict modelOwner, s32 featureName, s32 vectorName, const Vec3i &base) {
+    /* RealName: GetModelFeatureVector.  Query the model's effect feature by name
+       (panic "efx: this model doesn't support '%s'" when the model or the feature
+       is missing), then ask that feature for the vector keyed by `vectorName`,
+       offset by `base`, and return it.  Sibling of getModelEffectVector. */
+    struct ModelFeatureInterface {
+        virtual void *getFeature(s32);
         virtual void f1();
         virtual void f2();
         virtual void f3();
@@ -653,14 +657,14 @@ extern "C" Vec3i_80287F90 getModelFeatureVector(void **__restrict arg1, s32 arg2
         virtual void f9();
         virtual void f10();
         virtual void f11();
-        virtual Vec3i_80287F90 f12(s32, Vec3i_80287F90);
+        virtual Vec3i getVector(s32, Vec3i);
     };
-    Ifc *obj = *(Ifc **)arg1;
-    if (obj == 0 || obj->f0(arg2) == 0) {
-        Abend_Panic(sModelNoFeatureMsg, arg2);
+    ModelFeatureInterface *model = *(ModelFeatureInterface **)modelOwner;
+    if (model == 0 || model->getFeature(featureName) == 0) {
+        Abend_Panic(sModelNoFeatureMsg, featureName);
     }
-    obj = *(Ifc **)arg1;
-    return ((Ifc *)obj->f0(arg2))->f12(arg3, src);
+    model = *(ModelFeatureInterface **)modelOwner;
+    return ((ModelFeatureInterface *)model->getFeature(featureName))->getVector(vectorName, base);
 }
 #pragma cplusplus off
 #pragma use_lmw_stmw reset
