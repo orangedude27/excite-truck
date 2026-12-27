@@ -938,13 +938,13 @@ extern "C" void drawCreditsParticles(void *arg0)
 #pragma pop
 
 #pragma cplusplus off
-/* Initialize a credits item as a firetext line: set vtable (lbl_80346618), clear anchor/font/text/
+/* Initialize a credits item as a firetext line: set vtable (firetextClassVtable), clear anchor/font/text/
  * length, default start time (sCreditsZero = 0). */
 void initCreditsFiretextItem(void *item) {
-    extern char lbl_80346618[];
+    extern char firetextClassVtable[];
     extern float sCreditsZero;
     float startTime = sCreditsZero;
-    *(void **)item = lbl_80346618;
+    *(void **)item = firetextClassVtable;
     *(int *)((char *)item + 0x14) = 0;
     *(int *)((char *)item + 0x18) = 0;
     *(unsigned char *)((char *)item + 0x1C) = 0;
@@ -978,7 +978,7 @@ done:
 }
 
 /* A "firetext" credits item.  Credits_BuildItem builds it under the name "TextWoot" (0xbc bytes)
-   and fillFiretextCreditsItem hands it the line to show; its class vtable is lbl_80346618 and
+   and fillFiretextCreditsItem hands it the line to show; its class vtable is firetextClassVtable and
    FireTextDraw is that vtable's slot 0x28 (draw the line). */
 typedef struct FireText {
     /* 0x00 */ void *vt;
@@ -994,7 +994,7 @@ typedef struct FireText {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Draws one credits line (vtable slot 0x28 of lbl_80346618).
+/* Draws one credits line (vtable slot 0x28 of firetextClassVtable).
  *
  * The line types itself out at firetextCharsPerSecond (30) characters a second from startTime, so the
  * text is cut at the character reached and only that part is measured and drawn.  The anchor
