@@ -2582,13 +2582,13 @@ s32 fn_80158D04(void *);
 #pragma scheduling 603
 #pragma processor 750
 /* One frame of the jump-combo bonus tracker (JumpComboTracker_create). While the car's
-   +0x2620 state counter is positive the tracker accrues time at +0x270; when a jump has
-   been registered (flag byte +0x26C) it bumps the combo level (+0x274) and the pending
-   count (+0x278) and replays the record once per combo step, restarting the combo window
-   (+0x254, reloaded from +0x250) and the progress value (+0x25C). Once the accrued time
-   passes 0.8 s the pending count is awarded as stat 0x50204. The frame ends by decaying
-   the window and scoring the accrued multiplier (returned, else 0) when the window runs
-   out or the tracker has reached its last record. */
+   +0x2620 state counter is positive the tracker accrues one frame into mAccruedTime270;
+   when a jump has been registered (mJumpFlag26C) it bumps the combo level (mComboLevel274)
+   and the pending jump count (mPendingJumps278) and replays the record once per combo step,
+   restarting the combo window (m254, reloaded from mGain250) and the progress value
+   (mProgress25C). Once the accrued time passes 0.8 s the pending count is awarded as stat
+   0x50204. The frame ends by decaying m254 by one frame and scoring the accrued multiplier
+   (returned, else 0) when the window runs out or the tracker has reached its last record. */
 extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     u8 *trackerBytes = (u8 *)trackerArg;
     Fn8015889C *self = (Fn8015889C *)trackerArg;
