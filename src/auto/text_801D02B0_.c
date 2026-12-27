@@ -9,8 +9,7 @@
 #define sInvalidSurfaceTypeMsg lbl_8033819C /* "surftype: invalid surface type '%s'" */
       extern int stricmp(const char *, const char *);
     extern int Abend_Panic(const char *, ...);
-        typedef struct { char bytes[0x14]; } Record;
-typedef struct SurfObj SurfObj;
+    typedef struct SurfObj SurfObj;
 typedef struct {
     int pad0, pad1;
     SurfObj *(*get)(SurfObj *, char *);
