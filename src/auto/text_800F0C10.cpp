@@ -6,7 +6,7 @@
 extern "C" void __dt__Q46nw4hbm3snd6detail9SeqPlayerFv(void);
 extern "C" void fn_80128668(void *);
 extern "C" void clearSoundBackref(s32);
-extern "C" u32 lbl_8055DE48;
+extern "C" u32 gpSndLibraryPointer;
 
 /* Destroys a shdStateMachine: destructs the embedded nw4hbm::snd::detail::SeqPlayer
  * subobject at offset 0xD8, then optionally deletes the object. */
@@ -117,7 +117,7 @@ extern "C" s32 getSeqSoundSubobject0xD8(s32 object) {
 }
 
 extern "C" u32* getSndPointerAddr(void) {
-#define gpSndPointer lbl_8055DE48
+#define gpSndPointer gpSndLibraryPointer
     /* Address of the global nw4r sound-library pointer (gpSndPointer), which
        initSndLibraryPointer aims at the shared sndDummyValue. */
     return &gpSndPointer;

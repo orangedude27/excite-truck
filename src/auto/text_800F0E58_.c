@@ -4,12 +4,12 @@
 #include <types.h>
 
 extern u32 sndDummyValue; /* nw4r sound library's shared dummy value (getter getSndDummyAddress) */
-extern u32 lbl_8055DE48; /* global nw4r sound-library pointer (getter getSndPointerAddr) */
+extern u32 gpSndLibraryPointer; /* global nw4r sound-library pointer (getter getSndPointerAddr) */
 
-/* Static constructor: point the global nw4r sound-library pointer (lbl_8055DE48,
+/* Static constructor: point the global nw4r sound-library pointer (gpSndLibraryPointer,
    getter getSndPointerAddr) at the shared sound dummy value sndDummyValue (getter getSndDummyAddress). */
 void initSndLibraryPointer(void) {
-    lbl_8055DE48 = (unsigned int)&sndDummyValue;
+    gpSndLibraryPointer = (unsigned int)&sndDummyValue;
 }
 
 #pragma force_active on
