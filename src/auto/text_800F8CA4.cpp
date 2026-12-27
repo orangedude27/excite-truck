@@ -288,7 +288,7 @@ struct StrmPlayerMsgPool {
     char msg298[0x40];
 };
 extern "C" const char lbl_803269A0[];
-extern "C" const char lbl_8032677C[];
+extern "C" const char sBufferPoolNotNullMsg[];
 extern "C" const char lbl_80326C1C[];
 extern "C" const char lbl_80326BF8[];
 extern "C" const char lbl_80326BBC[];

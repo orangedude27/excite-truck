@@ -288,7 +288,7 @@ struct StrmPlayerMsgPool {
     char msg298[0x40];
 };
 extern "C" const char lbl_803269A0[];
-extern "C" const char lbl_8032677C[];
+extern "C" const char sBufferPoolNotNullMsg[];
 extern "C" const char lbl_80326C1C[];
 extern "C" const char lbl_80326BF8[];
 extern "C" const char lbl_80326BBC[];
@@ -2969,7 +2969,7 @@ extern "C" s32 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14
         virtual s32 Start(void *, void *, void *, u32) { return 0; }
     };
     if (pool == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x5A, lbl_8032677C);
+        Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x5A, sBufferPoolNotNullMsg);
     if (*((u8 *)self + 0x48))
         ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(self);
     InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(self, priority);
