@@ -24,7 +24,7 @@ extern void getTextureSlotTexObj(s32);
 extern void gxSetDrawState(s32);
 extern void gxSetBumpMapGfxState(s32);
 extern void setEnvMapTexture(void);
-extern void fn_80203B20();
+extern void renderShadowMapFrame();
 extern void fn_802D050C_var(void);
 #define gxSetDrawState(...) fn_802D050C_var()
 extern u32 isNotShadowMapMode(void);
@@ -645,7 +645,7 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
  * when arg2 is set and the shadow-map mode is current, the nearby-map-mesh overlay
  * (fn_80203A88) on top, then drop the view texture and toggle sShadowMapReady. Does
  * nothing until loadShadowMapTextures has created the render target. */
-void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
+void renderShadowMapFrame(s32 arg0, s32 arg1, s32 arg2)
 {
   u8 scratch[0x60];
   Texture_BindRenderTarget(sShadowMapTexture);
@@ -782,7 +782,7 @@ extern void gxSetDrawState(void*);
     /* Set up the screen before drawing a UI car preview: draw the shadow/SWL map
      * for this view, bind its environment texture into GX, then restore the
      * normal draw mode. Arguments the callers pass are intentionally ignored. */
-    #define DrawShadowMap   fn_80203B20   /* renders the shadow/SWL-map overlay; uses the caller's live registers */
+    #define DrawShadowMap   renderShadowMapFrame   /* renders the shadow/SWL-map overlay; uses the caller's live registers */
     #define GetTexSlotField getTextureSlotTexObj   /* reads field +0x28 of the texture-slot record at the given index */
     #define LoadEnvTexture  setEnvMapTexture   /* loads the environment texture object into GX */
     #define SetDrawMode     gxSetDrawState   /* stores the current draw mode (0 = normal) */
