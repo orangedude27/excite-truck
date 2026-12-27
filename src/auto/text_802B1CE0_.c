@@ -673,7 +673,7 @@ void buildObjectSpawnList(void *placer)
  #pragma pop
 
 extern void callCallback(void (*)(void *), void *);
-extern char modelNameKeyStr[8], lbl_8055CDE8[4], lbl_8055CDEC[4];
+extern char modelNameKeyStr[8], nulNameStr[4], lbl_8055CDEC[4];
 extern void MRModel_LoadModel(void *);
 extern int callWithCallback(void *, int);
 extern int ResourceEntry_GetName(void *);
@@ -718,7 +718,7 @@ extern "C" void *constructObjectPlacer(void *self, void *config)
   {
     name = ((ParticleConfig *) config)->getText(modelNameKeyStr);
     *((int *) (p + 8)) = -2;
-    if (stricmp(name, lbl_8055CDE8) == 0)
+    if (stricmp(name, nulNameStr) == 0)
     {
       *((void **) p) = 0;
     }
