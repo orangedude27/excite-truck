@@ -572,10 +572,6 @@ extern unsigned short sQuadIndicesRotated[];
 }
 #pragma push
 #pragma paired_single off
-/* Draws one picture of an art set as a textured quad width x height at
- * (x, y, z): the picture gives the texture rectangle, rgba gives the colour
- * with its alpha scaled by the current fade.  Logs and draws nothing when the
- * index is not in the set. */
 /* Draw one art-set picture as a textured quad at (x,y,z) with the given size and fade-scaled alpha; log and skip when the picture index is absent. */ void drawArtPicture(ArtSet *artSet, int pictureIndex, int rgba, float x, float y, float z, float width, float height) {
     ArtPicture *picture;
     int packedColor;
