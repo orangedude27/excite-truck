@@ -1055,14 +1055,14 @@ typedef struct ExtraDelayItem {
     float field1C;
 } ExtraDelayItem;
 
-/* Construct a credits extra_delay item: install its method table lbl_803465B8, clear field
+/* Construct a credits extra_delay item: install its method table extraDelayVtable, clear field
  * +0x14, and zero-init the delay (+0x18) and timer (+0x1C) floats. */
 void initCreditsExtraDelayItem(void *obj) {
-    extern char lbl_803465B8[];
+    extern char extraDelayVtable[];
     extern float sCreditsZero;
     ExtraDelayItem *item = (ExtraDelayItem *)obj;
     float value = sCreditsZero;
-    *(void **)obj = lbl_803465B8;
+    *(void **)obj = extraDelayVtable;
     item->field14 = 0;
     item->delay = value;
     item->field1C = value;
@@ -1420,7 +1420,7 @@ int freeObjectWhenDeleting5(int object, int deleteFlag) {
     return object;
 }
 
-/* Deleting destructor of the credits extra_delay item (vtable lbl_803465B8 slot 0x8): the item
+/* Deleting destructor of the credits extra_delay item (vtable extraDelayVtable slot 0x8): the item
  * holds only its delay (+0x18) and timer (+0x1C) floats, so it just frees itself through the
  * ring heap when shouldFree is set and returns the pointer. */
 int destroyCreditsExtraDelayItem(int item, int shouldFree) {
