@@ -78,7 +78,7 @@ struct PropertyReader802640C4 {
 
 /* lbl_80346338 is the credits module's string/descriptor table (.data):
  *   +0x000 "credits.bik"  - the credits movie; lbl_8055C450 is a char* pointing at it
- *   +0x02C a 15-word float descriptor (the symbol lbl_80346364, copied by fn_802646D0)
+ *   +0x02C a 15-word float descriptor (the symbol lbl_80346364, copied by buildCreditsPage)
  *   +0x068 "credits.val"   - the value table holding the credits page
  *   +0x074 "credits: failed to push my movie (%s) onto the stack!"
  *   +0x0AC "credits_page"  - the .val entry startCredits looks for
@@ -108,7 +108,7 @@ extern int queueSingleMovieByName(int);
 extern int popCreditsSingleMovie(void);
 extern void Abend_Panic(const char *, ...);
 extern void startFadeIn(void);
-extern void *fn_802646D0(void *);
+extern void *buildCreditsPage(void *);
 extern void initCreditsObject(void *);
 extern int stricmp(const char *, const char *);
 extern int showCreditsPage(void *);
@@ -152,7 +152,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
             Abend_Panic(base + CREDITS_PUSH_FAIL_MSG, lbl_8055C450);
         }
         startFadeIn();
-        fn_802646D0(pageObj);
+        buildCreditsPage(pageObj);
         initCreditsObject(timerObj);
         keepGoing = 1;
         fadeOutOrIndex = 0;
@@ -465,7 +465,7 @@ extern "C" char lbl_8055C490[4];
 extern "C" void *ArtSetGet(const char *);
 extern "C" void *operatorNewArray(int, void *);
 #pragma opt_propagation off
-void *fn_802646D0(void *arg0)
+void *buildCreditsPage(void *arg0)
 {
   extern int lbl_802FA700[];
   extern int lbl_80346364[];
@@ -597,7 +597,7 @@ void *fn_802646D0(void *arg0)
 #pragma opt_propagation on
 
 #pragma dont_inline off
-/* Destructor-like cleanup for the credits page object built by fn_802646D0: clears the current-page
+/* Destructor-like cleanup for the credits page object built by buildCreditsPage: clears the current-page
  * global, releases the two owned art sets/buffer arrays, and optionally frees the object itself. */
 void *Credits_DestroyPage(void *page, int freeIt) {
     struct ObjectView {
@@ -651,7 +651,7 @@ void *Credits_DestroyPage(void *page, int freeIt) {
 }
 
 extern void *gCurrentCreditsPage;
-/* Return the current credits page object created by fn_802646D0 (0 if none). */
+/* Return the current credits page object created by buildCreditsPage (0 if none). */
 void* getActiveCreditsEffect(void) {
 #define currentCreditsObject gCurrentCreditsPage
     return currentCreditsObject;
