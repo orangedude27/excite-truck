@@ -11541,19 +11541,6 @@ block_25:
     return 0;
 }
 
-struct CacheKey { u32 flag; s32 key; };
-struct Tail63FC { char pad[0x80]; s32 flag1; s32 key1; s32 flag2; s32 key2; };
-static inline s32 CacheKeyMatch(CacheKey *e, s32 key) {
-    e->flag &= 1;
-    return e->flag != 0 && key == e->key;
-}
-static inline s32 CacheKeyFind(s32 key) {
-    CacheKey *e = (CacheKey *)((u8 *)vfManagerBlock + 0x88);
-    if (CacheKeyMatch(e, key)) return 1;
-    if (CacheKeyMatch(e + 1, key)) return 1;
-    if (CacheKeyMatch(e + 2, key)) return 1;
-    return 0;
-}
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
