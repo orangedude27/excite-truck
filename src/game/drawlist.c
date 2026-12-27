@@ -655,6 +655,10 @@ extern void endMeshPass(void);
 }
 
 #pragma scheduling on
+/* Project a world-space point to screen space: subtract the camera position from the
+ * camera matrix at lbl_804C1410, multiply by its rotation rows, perspective-divide by
+ * gRightSlope * max(view depth, near clip), and map through the viewport origin/size.
+ * arg1 receives screen x, y and the view depth (needed by isScreenPosVisible). */
 void projectWorldToScreen(const float *arg0, float *arg1)
 {
     float *m = (float *)lbl_804C1410;
