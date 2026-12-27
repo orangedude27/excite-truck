@@ -2564,19 +2564,27 @@ s32 fn_80158D04(void *);
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
-extern "C" f32 JumpComboTracker_update(void *a, const void *arg1) {
-    u8 *p = (u8 *)a;
-    Fn8015889C *self = (Fn8015889C *)a;
-    f32 result;
-    s32 nlast;
-    s32 end;
-    s32 cnt;
-    s32 cur;
+/* One frame of the jump-combo bonus tracker (JumpComboTracker_create). While the car's
+   +0x2620 state counter is positive the tracker accrues time at +0x270; when a jump has
+   been registered (flag byte +0x26C) it bumps the combo level (+0x274) and the pending
+   count (+0x278) and replays the record once per combo step, restarting the combo window
+   (+0x254, reloaded from +0x250) and the progress value (+0x25C). Once the accrued time
+   passes 0.8 s the pending count is awarded as stat 0x50204. The frame ends by decaying
+   the window and scoring the accrued multiplier (returned, else 0) when the window runs
+   out or the tracker has reached its last record. */
+extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
+    u8 *p = (u8 *)trackerArg;
+    Fn8015889C *self = (Fn8015889C *)trackerArg;
+    f32 scoredValue;
+    s32 lastRecord;
+    s32 atLastRecord;
+    s32 recordCount;
+    s32 currentRecord;
     s32 zero = 0;
-    s32 i;
-    f32 t;
-    s32 reward = *(const s32 *)((const u8 *)arg1 + 0x2620);
-    if (reward > 0) {
+    s32 step;
+    f32 timer;
+    s32 carState = *(const s32 *)((const u8 *)player + 0x2620);
+    if (carState > 0) {
         *(f32 *)(p + 0x270) = *(f32 *)(p + 0x270) + lbl_8056177C;
     } else {
         *(f32 *)(p + 0x270) = F32_ZERO;
@@ -2586,7 +2594,7 @@ extern "C" f32 JumpComboTracker_update(void *a, const void *arg1) {
         *(s32 *)(p + 0x278) = *(s32 *)(p + 0x278) + 1;
         register f32 f = 1.0f;
         *(u8 *)(p + 0x26c) = zero;
-        for (i = 0; i < *(s32 *)(p + 0x274); i++) {
+        for (step = 0; step < *(s32 *)(p + 0x274); step++) {
             *(s32 *)(p + 0x264) = *(s32 *)(p + 0x264) + 1;
             *(s32 *)(p + 0x260) = *(s32 *)(p + 0x260) + 1;
             *(f32 *)(p + 0x254) = *(f32 *)(p + 0x250);
@@ -2597,9 +2605,9 @@ extern "C" f32 JumpComboTracker_update(void *a, const void *arg1) {
             }
         }
     }
-    cnt = *(s32 *)(p + 0xc);
-    cur = self->v23();
-    if (cur == cnt - 1) {
+    recordCount = *(s32 *)(p + 0xc);
+    currentRecord = self->v23();
+    if (currentRecord == recordCount - 1) {
         *(s32 *)(p + 0x274) = 1;
     }
     if (*(f32 *)(p + 0x270) > lbl_805617A8) {
@@ -2610,26 +2618,26 @@ extern "C" f32 JumpComboTracker_update(void *a, const void *arg1) {
             *(s32 *)(p + 0x278) = zero;
         }
     }
-    t = *(f32 *)(p + 0x254) - 0.0166834f;
+    timer = *(f32 *)(p + 0x254) - 0.0166834f;
     *(u8 *)(p + 0x26c) = 0;
-    *(f32 *)(p + 0x254) = floatMax(0.0f, t);
-    if (getCarStateCounter((void *)arg1) == 0 && self->v37() == 0) {
+    *(f32 *)(p + 0x254) = floatMax(0.0f, timer);
+    if (getCarStateCounter((void *)player) == 0 && self->v37() == 0) {
         *(f32 *)(p + 0x254) = floatMax(*(f32 *)(p + 0x254), lbl_8056179C);
     }
-    result = F32_ZERO;
-    end = 0;
+    scoredValue = F32_ZERO;
+    atLastRecord = 0;
     if (self->v39()) {
-        nlast = getBonusTrackerRecordCount(a) - 1;
-        cur = self->v23();
-        if (cur == nlast) end = 1;
+        lastRecord = getBonusTrackerRecordCount(trackerArg) - 1;
+        currentRecord = self->v23();
+        if (currentRecord == lastRecord) atLastRecord = 1;
     }
-    if (isNearlyZero(*(f32 *)(p + 0x254)) || end) {
-        if (*(s32 *)(p + 0x264) > 0) result = ((f32 (*)(void *, void *))finalizeBonusAccumulator)(a, (void *)arg1);
-        if (!end) flushPendingBonusEvent((Unk8015A368C *)a);
+    if (isNearlyZero(*(f32 *)(p + 0x254)) || atLastRecord) {
+        if (*(s32 *)(p + 0x264) > 0) scoredValue = ((f32 (*)(void *, void *))finalizeBonusAccumulator)(trackerArg, (void *)player);
+        if (!atLastRecord) flushPendingBonusEvent((Unk8015A368C *)trackerArg);
     } else if (*(s32 *)(p + 0x264) > 0) {
         self->v34();
     }
-    return result;
+    return scoredValue;
 }
 extern "C" void fn_8015B0A4(Unk801577F0* arg0) {
     f32 f;
