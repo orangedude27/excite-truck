@@ -1084,10 +1084,10 @@ extern float sCreditsTimer;
 #undef s_sharedTimer
 }
 
-/* Construct the current credits object: install its vtable (creditsObjectVtable),
- * clear the field at 0x14, publish it as the global current object, and zero
- * the float at 0x1C. */
-/* Construct the current credits object: install its vtable, clear the field at 0x14, publish it as the global current object, and zero the float at 0x1C. */ void constructCreditsObject(void *creditsObject) {
+/* Construct the current credits object: install its vtable (creditsObjectVtable), clear the
+ * field at +0x14, publish it as the global current object (gCreditsObject) and zero the float
+ * at +0x1C. */
+void constructCreditsObject(void *creditsObject) {
     extern void *gCreditsObject;
     extern char creditsObjectVtable[];
     extern float lbl_80563BF0;
