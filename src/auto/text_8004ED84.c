@@ -55,7 +55,7 @@ typedef struct OSFatalParam {
 #define FATAL_MARGIN 48     // wrap before this far from the right edge
 #define TEXEL_NIBBLE 0x0F   // one 4-bit texel
 #define YUV_MIN_LUMA 16     // black in the video-range Y channel
-extern unsigned short lbl_80558F58; // OSGetFontEncode()'s cached encoding; 0xFFFF until the font code is read
+extern unsigned short fontEncode; // OSGetFontEncode()'s cached encoding; 0xFFFF until the font code is read
 extern void *FontParseString;          // the string parser the font functions call: ParseStringS or ParseStringW
 extern int *fontDataSjis;           // FontDataSjis: the SJIS font OSInitFont() loaded
 extern int *fontDataAnsi;           // FontDataAnsi: the ANSI font OSInitFont() loaded
@@ -492,7 +492,7 @@ void Decode(u8 *src, u8 *dst) {
  * ANSI font.  Either way the single-byte walker ParseStringS becomes the string
  * parser the font functions call through __FontParseString. */
 unsigned short OSGetFontEncode(void) {
-    #define __FontEncode lbl_80558F58        /* the cached encoding */
+    #define __FontEncode fontEncode        /* the cached encoding */
     #define __FontParseString FontParseString   /* ParseStringS or ParseStringW */
     #define OS_TV_FORMAT (*(int *)0x800000CC)                 /* boot ROM's VITVFormat */
     #define VI_VISEL (*(volatile unsigned short *)0xCC00206E) /* region strap; bit 1 = SJIS */
@@ -532,13 +532,13 @@ unsigned short OSGetFontEncode(void) {
     #undef VISEL_SJIS_BIT
 }
 #pragma opt_propagation reset
-/* Set the OS font encoding (0-5). Updates lbl_80558F58 when valid and, for
+/* Set the OS font encoding (0-5). Updates fontEncode when valid and, for
  * encodings 3-5, selects ParseStringW as the string parser. Returns previous. */
 unsigned short OSSetFontEncode(unsigned short encode) {
     u16 old = OSGetFontEncode();
 
     if (encode <= 5) {
-        lbl_80558F58 = encode;
+        fontEncode = encode;
         if (encode >= 3 && encode <= 5) {
             FontParseString = (void *)ParseStringW;
         }
