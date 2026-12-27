@@ -622,6 +622,9 @@ void drDrawSurfLayout25(struct SurfDraw *surface) {
     GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma pop
+/* Layout-27 drawer: displace each 0x18-byte vertex along lbl_804C56F0 by the float
+ * scale at +0xC, queue the transform in lbl_804D6C44 (or inline it when full), plus
+ * two y-only angle-table displacements from the s16 halves at +0x10/+0x12. */
 void drDrawSurfLayout27(void *arg0) {
     register u8 *src = *(u8 **)((u8 *)arg0 + 0x20);
     register s32 count = *(s32 *)((u8 *)arg0 + 0x1C);
