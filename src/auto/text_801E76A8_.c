@@ -14,7 +14,7 @@ void addDrawListVertex(void *, int, int, float, float, float, float, float);
 #pragma dont_inline on
 extern void *operatorNewArray(int, void *);
 extern char sDrawListVertsTag[]; /* "DrawList verts" */
-extern char lbl_80339B80[]; /* "DrawList idxs" */
+extern char sDrawListIdxsTag[]; /* "DrawList idxs" */
 void *initGenericDrawList(void *drawList, int vertexCapacity) {
     #pragma scheduling invalid_target
     /* Initialize a GenericDrawList: allocate the vertex buffer (0x18-byte
@@ -28,7 +28,7 @@ void *initGenericDrawList(void *drawList, int vertexCapacity) {
     *(int *)((char *)drawList + 8) = vertexCapacity;
     indexCount = (triangleCount * 4) - triangleCount;
     *(int *)((char *)drawList + 4) = 0;
-    *(void **)((char *)drawList + 0xC) = operatorNewArray(indexCount * 2, lbl_80339B80);
+    *(void **)((char *)drawList + 0xC) = operatorNewArray(indexCount * 2, sDrawListIdxsTag);
     *(int *)((char *)drawList + 0x10) = 0;
     *(int *)((char *)drawList + 0x14) = indexCount;
     return drawList;
