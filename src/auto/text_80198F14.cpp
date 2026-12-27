@@ -559,7 +559,7 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
     #define kZero      s_floatZero /* 0.0f */
     #define kSlipScale lbl_805622E4 /* -1000.0f */
     #define kHalf      fltHalf /* 0.5f */
-    /* The two shapes of a contact, as fn_80199894 hands them over. */
+    /* The two shapes of a contact, as resolveContactCore hands them over. */
     struct Collider {
         u8  pad00[0x04];
         s32 body;      /* +0x04: rigid body moving the shape, 0 when it cannot move */
@@ -616,7 +616,7 @@ extern "C" f32 __fabsf(f32);
 extern "C" void **getArenaMaster();
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void fn_80199894(void *arg0, void *arg1, void *arg2_raw, void *arg3_raw, s32 arg4_raw, s32 arg5_raw, f32 farg0, f32 farg1, f32 farg2)
+extern "C" void resolveContactCore(void *arg0, void *arg1, void *arg2_raw, void *arg3_raw, s32 arg4_raw, s32 arg5_raw, f32 farg0, f32 farg1, f32 farg2)
 {
   f32 stackStorage[80];
   f32 *sp = stackStorage;
@@ -1142,9 +1142,9 @@ extern "C" s32 getShapeId(void *shape) {
     return *(s32 *)((u8 *)shape + 8);
 }
 
-extern "C" void fn_80199894(void*, void*, void*, void*, s32, s32, f32, f32, f32);
+extern "C" void resolveContactCore(void*, void*, void*, void*, s32, s32, f32, f32, f32);
 #pragma scheduling invalid_target
-/* Contact-response wrapper for the core resolver fn_80199894: forwards the shape
+/* Contact-response wrapper for the core resolver resolveContactCore: forwards the shape
  * pair as-is when shapeA has a rigid body at +4 or flagA is set; otherwise swaps
  * the two shapes, flips the contact normal (x -1 into a stack temp) and swaps
  * flagA/flagB and floatA/floatB before resolving. */
@@ -1154,7 +1154,7 @@ extern "C" void resolveShapeContact(void *shapeA, void *shapeB, void *contactPoi
     f32 savedFloatA = floatA;
 
     if (*(s32 *)((u8 *)shapeA + 4) != 0 || flagA != 0) {
-        fn_80199894(shapeA, shapeB, contactPoint, normal, flagA, flagB,
+        resolveContactCore(shapeA, shapeB, contactPoint, normal, flagA, flagB,
                     depth, savedFloatA, floatB);
     } else {
         register f32 x = normal->x;
@@ -1166,7 +1166,7 @@ extern "C" void resolveShapeContact(void *shapeA, void *shapeB, void *contactPoi
         scaledNormal.x = sx;
         scaledNormal.y = sy;
         scaledNormal.z = sz;
-        fn_80199894(shapeB, shapeA, contactPoint, &scaledNormal, flagB, flagA,
+        resolveContactCore(shapeB, shapeA, contactPoint, &scaledNormal, flagB, flagA,
                     depth, floatB, savedFloatA);
     }
 }
