@@ -667,7 +667,7 @@ void* getActiveCreditsEffect(void) {
  * page (RNG slot 6) when their rate accumulators pass 1. */
 extern "C" void emitCreditsSparks(float screenX, float screenY) {
     extern float s_floatEpsilon[];
-    extern float lbl_80563C0C;
+    extern float creditsSparkYOffset;
     extern float getFrameDeltaTime(void);
     extern void screenToCentered(float *, float *, int, int);
     extern float randFloatInRange(int, float, float);
@@ -750,7 +750,7 @@ extern "C" void emitCreditsSparks(float screenX, float screenY) {
         }
         b = (SparkB *)gCurrentCreditsPage;
         x = spC;
-        y = lbl_80563C0C + sp8;
+        y = creditsSparkYOffset + sp8;
         sp10 = x;
         sp14 = y;
         b->accum += b->rate;
