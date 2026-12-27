@@ -11418,7 +11418,6 @@ void btm_sco_init_defaults(void) {
         u32 w[4];
     };
     extern const struct S16 lbl_btm_esco_defaults;
-    extern u8 btmControlBlock[];
 
     /* Initialize fields in the global state block with a default template. */
     *(u16 *)(btmControlBlock + 0x18F6) = 0xFFFF;
