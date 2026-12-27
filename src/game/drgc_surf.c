@@ -1300,7 +1300,7 @@ void drSwapSurfaceExt1A(void *arg0) {
 extern const char lbl_8034C3B4[];
 extern f32 lbl_80565010;
 extern f32 lbl_80565014;
-void fn_802D65F8(s32 arg0, s32 arg1) {
+void drConvertSurfData(s32 arg0, s32 arg1) {
     f32 __repair_pin_0;
     f32 __repair_pin_1;
     struct {
@@ -1429,7 +1429,7 @@ extern s32 gxRenderStateFlags;
     drDrawSurfCpuLit(surface);
 }
 
-extern void fn_802D65F8(s32, s32);
+extern void drConvertSurfData(s32, s32);
 extern void Abend_Panic(const char *, ...);
 extern const char lbl_8034C440[];
 #pragma scheduling invalid_target
@@ -1438,11 +1438,11 @@ extern const char lbl_8034C440[];
    as a string. */
 void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
     extern s32 drIsKnownSurfFormat(void *);
-    extern void fn_802D65F8(s32, s32);
+    extern void drConvertSurfData(s32, s32);
     extern void Abend_Panic(const char *, ...);
     extern const char lbl_8034C440[];
 #define IsKnownSurfFormat drIsKnownSurfFormat
-#define ConvertSurfData   fn_802D65F8
+#define ConvertSurfData   drConvertSurfData
 #define Panic             Abend_Panic
 #define kBadSurfTypeMsg   lbl_8034C440 /* "gx: %s has bad surf type %s" */
     /* typeCodeBuf holds the surface's 4-byte type code plus a NUL, ready to
