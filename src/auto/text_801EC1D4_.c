@@ -608,7 +608,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             void *vehicle = otherVehicles[k];
             vehicleGroup = getVehicleEffectPassGroup((long)vehicle);
             if (vehicleGroup != (unsigned)pass) {
-                if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
+                if (vehicleGroup != 0) beginCarWaveDraw(*(int *)((char *)vehicle + 0x40));
                 updateVehicleModel(vehicle);
                 if (vehicleGroup != 0) endWaveDraw();
             }
@@ -621,7 +621,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             void *vehicle = otherVehicles[k];
             vehicleGroup = getVehicleEffectPassGroup((long)vehicle);
             if (vehicleGroup != (unsigned)pass) {
-                if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
+                if (vehicleGroup != 0) beginCarWaveDraw(*(int *)((char *)vehicle + 0x40));
                 drawVehicleParts(vehicle);
                 if (vehicleGroup != 0) endWaveDraw();
             }
@@ -634,7 +634,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
             void *vehicle = otherVehicles[k];
             vehicleGroup = getVehicleEffectPassGroup((long)vehicle);
             if (vehicleGroup != (unsigned)pass) {
-                if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)vehicle + 0x40));
+                if (vehicleGroup != 0) beginCarWaveDraw(*(int *)((char *)vehicle + 0x40));
                 drawVehicleWheels(vehicle);
                 if (vehicleGroup != 0) endWaveDraw();
             }
@@ -643,7 +643,7 @@ void drawVehiclesForPass(long renderObj, long pass) {
     /* The player's vehicle: parts and wheels together. */
     vehicleGroup = getVehicleEffectPassGroup((long)playerVehicle);
     if (vehicleGroup != (unsigned)pass) {
-        if (vehicleGroup != 0) fn_802AB770(*(int *)((char *)playerVehicle + 0x40));
+        if (vehicleGroup != 0) beginCarWaveDraw(*(int *)((char *)playerVehicle + 0x40));
         drawPlayerVehicle(playerVehicle);
         if (vehicleGroup != 0) endWaveDraw();
     }

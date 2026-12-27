@@ -1022,7 +1022,7 @@ check:
 }
 
 #pragma opt_lifetimes off
-void fn_802AB770(int arg0) {
+void beginCarWaveDraw(int arg0) {
     extern int gCarEffectEntries;
     extern unsigned char gUseFixedWaveAngle, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, sUnity;
@@ -1086,9 +1086,9 @@ void fn_802AB770(int arg0) {
     setViewScaleRange(result, lbl_80564AAC + result, sUnity);
 }
 #pragma opt_lifetimes reset
-// Restore the draw state saved by fn_802AB770: model colour,
+// Restore the draw state saved by beginCarWaveDraw: model colour,
 // global scale parameters, and the global-scale-on flag.
-/* Restore the wave-draw state saved by fn_802AB770: model colour, global scale range (start/end/rate), and the scale-on flag. */ void endWaveDraw(void) {
+/* Restore the wave-draw state saved by beginCarWaveDraw: model colour, global scale range (start/end/rate), and the scale-on flag. */ void endWaveDraw(void) {
     setModelColor(gSavedTintDrawState[0]);
     ((void (*)(void *, float, float, float))setViewScaleRange)((void *)gSavedTintDrawState, *(float *)&gSavedTintDrawState[1], *(float *)&gSavedTintDrawState[2], *(float *)&gSavedTintDrawState[3]);
     setViewRangeEnabled(gSavedScaleOnFlag);
@@ -1338,7 +1338,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
  * on, ramping it from `scale` up to `scale` + 1000.0 at rate 1.0.
  *   savedDrawState[0]    model colour that was in effect
  *   savedDrawState[1..3] global scale (start, end, rate) in effect
- * The same slot is used by fn_802AB770 (the wave draw) and restored by
+ * The same slot is used by beginCarWaveDraw (the wave draw) and restored by
  * endCarTintDraw, so only one tinted draw may be open at a time. */
 /* Begin a tinted draw of the vehicle: stash the state endCarTintDraw restores, tint the model with `tint` (0xRRGGBB), and ramp the global scale from `scale` to `scale` + 1000.0 at rate 1.0. */ void beginCarTintDraw(int tint, float scale) {
 #define savedDrawState gSavedTintDrawState   /* the single restore slot, see endCarTintDraw */
@@ -1365,7 +1365,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
 #undef TINT_SCALE_RATE
 }
 
-/* Restore the draw state saved by beginCarTintDraw/fn_802AB770: model colour,
+/* Restore the draw state saved by beginCarTintDraw/beginCarWaveDraw: model colour,
  * global scale parameters, and the global-scale-on flag. */
 /* Undo beginCarTintDraw: restore the saved model color, global view scale range and the scale-enabled flag. */ void endCarTintDraw(void) {
     setModelColor(gSavedTintDrawState[0]);
