@@ -610,7 +610,7 @@ extern "C" void *getSceneObjectByName(void **slot, s32 name) {
 #pragma pop
 
 #pragma cplusplus on
-extern "C" Vec3i_80287F90 getModelEffectVector(void **__restrict modelOwner, s32 featureId, const char *name) {
+extern "C" Vec3i getModelEffectVector(void **__restrict modelOwner, s32 featureId, const char *name) {
     struct ModelInterface {
         virtual void *getFeature(s32);
         virtual void f1();
