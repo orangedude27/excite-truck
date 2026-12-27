@@ -298,6 +298,37 @@
     }
    }
   },
+  "gx-scene-lighting": {
+   "title": "GX scene lighting",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/gx-scene-lighting.md",
+   "updated_at": 1798358749.105802,
+   "open_to_agents": true,
+   "sha256": "a6530197ede27789cab8a544bc62f743715915dbba174ba03081163f0429bb30",
+   "cites": {
+    "GXResetSceneLightsPipeline": {
+     "code": "",
+     "matched": true
+    },
+    "fn_802D0EEC": {
+     "code": "",
+     "matched": false
+    },
+    "gxApplyViewXform": {
+     "code": "",
+     "matched": true
+    },
+    "gxInitPointLight": {
+     "code": "",
+     "matched": false
+    },
+    "gxSetupSceneLights": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
    "topic": "mechanics",

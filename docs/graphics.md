@@ -149,7 +149,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x800D8720` | [GetTexMapNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D872C` | [GetTexSRTNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D8738` | [GetTexCoordGenNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
-| `0x800D8780` | `GetIndTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv` |  | Its name | Matched C |
+| `0x800D8780` | [getIndTexSrtNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getIndTexSrtNum]]") |  | Its name | Matched C |
 | `0x800D878C` | [GetIndTexStageNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetIndTexStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D87A4` | [\_\_as\_\_Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[__as__Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen]]") |  | Its name | Matched C |
 | `0x800D8840` | [\_\_as\_\_Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[__as__Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT]]") |  | Its name | Matched C |
@@ -392,8 +392,12 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8020268C` | [drawCachedModels](../src/auto/text_80202218_.c "[[drawCachedModels]]") |  | Its name | Matched C |
 | `0x802029FC` | [drawModPoolWaveModels](../src/auto/text_80202218_.c "[[drawModPoolWaveModels]]") |  | Its name | Matched C |
 | `0x80202BFC` | [drawShadowMapPasses](../src/auto/text_80202BE4_.c "[[drawShadowMapPasses]]") |  | Its name | Matched C |
+| `0x80202D50` | [selectMapTextureByPitch](../src/auto/text_80202BE4_.c "[[selectMapTextureByPitch]]") |  | Its name | Not matched yet |
+| `0x80202F58` | [drawShadowMapEnvViewAndArrows](../src/auto/text_80202BE4_.c "[[drawShadowMapEnvViewAndArrows]]") |  | Its name | Not matched yet |
 | `0x802036E4` | [drawMapMeshQuads](../src/auto/text_80202BE4_.c "[[drawMapMeshQuads]]") |  | Its name | Not matched yet |
 | `0x802039CC` | [drawNearbyMapMeshQuads](../src/auto/text_80202BE4_.c "[[drawNearbyMapMeshQuads]]") |  | Its name | Matched C |
+| `0x80203A88` | [drawShadowMapOverlayMeshes](../src/auto/text_80202BE4_.c "[[drawShadowMapOverlayMeshes]]") |  | Its name | Not matched yet |
+| `0x80203B20` | [renderShadowMapFrame](../src/auto/text_80202BE4_.c "[[renderShadowMapFrame]]") |  | Its name | Not matched yet |
 | `0x80203C50` | [loadShadowMapTextures](../src/auto/text_80202BE4_.c "[[loadShadowMapTextures]]") |  | Its name | Matched C |
 | `0x80203D84` | [releaseTextureHandle](../src/auto/text_80202BE4_.c "[[releaseTextureHandle]]") |  | Its name | Matched C |
 | `0x80203EC0` | [noopSceneDrawHook](../src/auto/text_80202BE4_.c "[[noopSceneDrawHook]]") |  | Its name | Matched C |
@@ -518,12 +522,8 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80236134` | [addDynoTexEntry](../src/auto/text_80234C94_.c "[[addDynoTexEntry]]") |  | Its name | Matched C |
 | `0x802361E8` | [drawPictureByKey](../src/auto/text_80234C94_.c "[[drawPictureByKey]]") |  | Its name | Matched C |
 | `0x8023875C` | [drawTextCentered](../src/auto/text_8023875C_.c "[[drawTextCentered]]") |  | Its name | Matched C |
-| `0x80238A74` | [drawOverlayTextUp3](../src/auto/text_8023875C_.c "[[drawOverlayTextUp3]]") |  | Its name | Matched C |
-| `0x80238A80` | [drawOverlayText](../src/auto/text_8023875C_.c "[[drawOverlayText]]") |  | Its name | Matched C |
-| `0x80238B44` | [drawScreenRect](../src/auto/text_8023875C_.c "[[drawScreenRect]]") |  | Its name | Matched C |
-| `0x8023976C` | [drawSw2Animation](../src/auto/text_80238BF4_.c "[[drawSw2Animation]]") |  | Its name | Matched C |
 
-434 more are in decompdecomp.
+439 more are in decompdecomp.
 
 ## Library functions
 
