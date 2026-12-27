@@ -402,6 +402,8 @@ extern int strcollThunk(void *, void *, int);
 extern int atoi(const char *);
 extern int stricmp(const char *, const char *);
 #pragma peephole on
+#pragma push
+#pragma dont_inline on
 char *skipLeadingWhitespace(char *str) {
     /* Skip leading whitespace: advance past each character that the active
      * locale's ctype map flags as space (mask 0x100), stopping at NUL or the
@@ -414,6 +416,7 @@ char *skipLeadingWhitespace(char *str) {
         p++;
     return p;
 }
+#pragma pop
 #pragma dont_inline on
 int optionStringToBool(const char *str) {
     /* Return nonzero if the whitespace-trimmed string is a nonzero integer or "yes". */
