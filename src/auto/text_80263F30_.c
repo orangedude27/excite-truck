@@ -45,7 +45,7 @@ static inline void fn_80264D5C_update(SparkList *l, float dt) {
     }
 }
 extern float lbl_80563C00;
-extern float lbl_80563BF0;
+extern float sCreditsZero;
 extern float creditsGateInitial, lbl_80563C18, lbl_80563C1C;
 extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
 extern int getUIStyleAlign(int);
@@ -248,7 +248,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     } else if (stricmp(type,strings+0xf0)==0) {
         textItem=operatorNew(0xbc,strings+0xfc);
         if (textItem) textItem=((void *(*)(void *))initCreditsFiretextItem)(textItem);
-        timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
+        timer=props->getFloat(lbl_8055C484,sCreditsZero);
         line=props->getString(lbl_8055C474);
         fontId=props->getInt(lbl_8055C47C);
         fillFiretextCreditsItem(textItem,fontId,line,timer);
@@ -259,7 +259,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     } else if (stricmp(type,strings+0x108)==0) {
         delayItem=operatorNew(0x20,strings+0x114);
         if(delayItem) delayItem=((void *(*)(void *))initCreditsExtraDelayItem)(delayItem);
-        timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
+        timer=props->getFloat(lbl_8055C484,sCreditsZero);
         setCreditsExtraDelay(delayItem,timer);
         ADD_CREDITS_ITEM(delayItem);
         *(int *)item=0;
@@ -268,7 +268,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     } else if (stricmp(type,strings+0x120)==0) {
         keyItem=operatorNew(0x24,strings+0x12c);
         if(keyItem) keyItem=((void *(*)(void *))constructCreditsObject)(keyItem);
-        timer=props->getFloat(lbl_8055C484,lbl_80563BF0);
+        timer=props->getFloat(lbl_8055C484,sCreditsZero);
         setCreditsCountdownStartValue(keyItem,timer);
         ADD_CREDITS_ITEM(keyItem);
         *(int *)item=0;
@@ -403,12 +403,12 @@ void syncCreditsObjectTimer(void) {
 void initCreditsGateObject(void *obj) {
     extern float creditsGateInitial;
     extern float sCreditsTimer;
-    extern float lbl_80563BF0;
+    extern float sCreditsZero;
     float riseValue;
     float gateValue;
     float timerValue;
     gateValue = creditsGateInitial;
-    riseValue = lbl_80563BF0;
+    riseValue = sCreditsZero;
     *(float *)((char *)obj + 0x18) = gateValue;
     timerValue = sCreditsTimer;
     *(float *)((char *)obj + 0x1C) = timerValue;
@@ -417,12 +417,12 @@ void initCreditsGateObject(void *obj) {
 #pragma dont_inline on
 void updateCreditsTimer(void *obj) {
     extern float s_floatEpsilon[];
-    extern float lbl_80563BF0;
+    extern float sCreditsZero;
     extern float getFrameDeltaTime(void);
     extern int creditsGateIsOpen(void);
     extern void requestFadeResult(void *, int);
     extern void requestSpeakerRefreshSkip(void);
-#define sZeroFloor lbl_80563BF0 /* 0.0f, the shared float constant */
+#define sZeroFloor sCreditsZero /* 0.0f, the shared float constant */
     float absTimer;
     float dt;
     float field;
@@ -872,7 +872,7 @@ extern "C" void drawCreditsParticles(void *arg0)
   int alpha;
   int a;
   limit_1 = lbl_80563C00;
-  zero = lbl_80563BF0;
+  zero = sCreditsZero;
   offset = 0;
   i = 0;
   while (i < (*((int *) (p + 0xBC))))
@@ -901,13 +901,13 @@ extern "C" void drawCreditsParticles(void *arg0)
     id = *((int *) (item + 0x1C));
     base = (*((float *) (p + 0xAC))) + ((*((float *) (p + 0xB0))) * (limit_1 - ((*((float *) (item + 0x18))) * (*((float *) (p + 0xC8))))));
     intensity = base * getPictureHeight(*((void **) (p + 0xB4)), id);
-    drawArtPictureRotated(*((void **) (p + 0xB4)), id, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), lbl_80563BF0, base * getPictureWidth(*((void **) (p + 0xB4)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
+    drawArtPictureRotated(*((void **) (p + 0xB4)), id, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), sCreditsZero, base * getPictureWidth(*((void **) (p + 0xB4)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
     offset += 0x20;
     i++;
   }
 
   limit_2 = lbl_80563C00;
-  zero = (0, lbl_80563BF0);
+  zero = (0, sCreditsZero);
   i = 0;
   offset = 0;
   while (i < (*((int *) (p + 0x5C))))
@@ -929,7 +929,7 @@ extern "C" void drawCreditsParticles(void *arg0)
     id = *((int *) (item + 0x1C));
     base = (*((float *) (p + 0x4C))) + ((*((float *) (p + 0x50))) * (limit_2 - ((*((float *) (item + 0x18))) * (*((float *) (p + 0x68))))));
     intensity = base * getPictureHeight(*((void **) (p + 0x54)), id);
-    drawArtPictureRotated(*((void **) (p + 0x54)), id, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), lbl_80563BF0, base * getPictureWidth(*((void **) (p + 0x54)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
+    drawArtPictureRotated(*((void **) (p + 0x54)), id, (((unsigned int) alpha) << 24) | 0xFFFFFF, *((float *) item), *((float *) (item + 4)), sCreditsZero, base * getPictureWidth(*((void **) (p + 0x54)), *((int *) (item + 0x1C))), intensity, *((float *) (item + 0x10)));
     offset += 0x20;
     i++;
   }
@@ -939,11 +939,11 @@ extern "C" void drawCreditsParticles(void *arg0)
 
 #pragma cplusplus off
 /* Initialize a credits item as a firetext line: set vtable (lbl_80346618), clear anchor/font/text/
- * length, default start time (lbl_80563BF0 = 0). */
+ * length, default start time (sCreditsZero = 0). */
 void initCreditsFiretextItem(void *item) {
     extern char lbl_80346618[];
-    extern float lbl_80563BF0;
-    float startTime = lbl_80563BF0;
+    extern float sCreditsZero;
+    float startTime = sCreditsZero;
     *(void **)item = lbl_80346618;
     *(int *)((char *)item + 0x14) = 0;
     *(int *)((char *)item + 0x18) = 0;
@@ -1039,7 +1039,7 @@ void FireTextDraw(void *arg0) {
             x = x - creditsGateInitial * hidden;
         }
     }
-    fn_8022BD40(item->fontId, item->text, 0, 0, x, (float)item->y, lbl_80563BF0, box[6] - box[4], box[7] - box[5], lbl_80563C00);
+    fn_8022BD40(item->fontId, item->text, 0, 0, x, (float)item->y, sCreditsZero, box[6] - box[4], box[7] - box[5], lbl_80563C00);
     cut[0x1C] = saved; /* put the rest of the line back */
     if (!done) {
         float rest = typed - (float)index;    /* how far into the current character we are */
@@ -1059,9 +1059,9 @@ typedef struct ExtraDelayItem {
  * +0x14, and zero-init the delay (+0x18) and timer (+0x1C) floats. */
 void initCreditsExtraDelayItem(void *obj) {
     extern char lbl_803465B8[];
-    extern float lbl_80563BF0;
+    extern float sCreditsZero;
     ExtraDelayItem *item = (ExtraDelayItem *)obj;
-    float value = lbl_80563BF0;
+    float value = sCreditsZero;
     *(void **)obj = lbl_803465B8;
     item->field14 = 0;
     item->delay = value;
@@ -1082,7 +1082,7 @@ void armExtraDelayTimer(void *item) {
 }
 
 extern char creditsObjectVtable[];
-extern float lbl_80563BF0;
+extern float sCreditsZero;
 extern float sCreditsTimer;
 /* Inverse of armExtraDelayTimer: publish this item's saved timer field (+0x1C) as the shared
  * credits timer again. */
@@ -1099,9 +1099,9 @@ void restoreExtraDelayTimer(void *obj) {
 void constructCreditsObject(void *creditsObject) {
     extern void *gCreditsObject;
     extern char creditsObjectVtable[];
-    extern float lbl_80563BF0;
+    extern float sCreditsZero;
     void *vtable = creditsObjectVtable;
-    float initialValue = lbl_80563BF0;
+    float initialValue = sCreditsZero;
     *(void **)creditsObject = vtable;
     *(int *)((char *)creditsObject + 0x14) = 0;
     gCreditsObject = creditsObject;
