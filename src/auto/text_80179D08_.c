@@ -703,9 +703,14 @@ extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
 #pragma optimization_level 4
 #pragma opt_pointer_aliasing on
-void lerpRotationMatrix(void *__restrict arg0, float *__restrict arg1, float *__restrict arg2, float farg0)
+/* Interpolate the 12 floats of matrixA into matrixB by factor t into dst, then
+ * re-orthonormalize the three basis rows of the rotation part (normalize each row,
+ * rebuild via cross products, renormalize) so dst stays a valid rotation matrix;
+ * the lerped translation rows are kept as-is. Used when animating a scene node's
+ * local matrix. See docs: scene-node-transforms-and-rotation-interpolation. */
+void lerpRotationMatrix(void *__restrict dst, float *__restrict matrixA, float *__restrict matrixB, float t)
 {
-    float *__restrict base = (float *)arg0;
+    float *__restrict base = (float *)dst;
     float forward[3];
     float up[3];
     float side[3];
@@ -713,7 +718,7 @@ void lerpRotationMatrix(void *__restrict arg0, float *__restrict arg1, float *__
     int i;
 
     for (i = 0; i < 12; i++) {
-        base[i] = arg1[i] + farg0 * (arg2[i] - arg1[i]);
+        base[i] = matrixA[i] + t * (matrixB[i] - matrixA[i]);
     }
 
     PSVECNormalize(base, base);
