@@ -409,7 +409,6 @@ void initCreditsGateObject(void *obj) {
     float riseValue;
     float gateValue;
     float timerValue;
-    /* Initialize a credits/gate object: gate (+0x18) = 0.5, timer (+0x1C) = 1.5, rise (+0x20) = 0.0. */
     gateValue = lbl_80563BF8;
     riseValue = lbl_80563BF0;
     *(float *)((char *)obj + 0x18) = gateValue;
