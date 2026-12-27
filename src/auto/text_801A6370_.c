@@ -896,7 +896,6 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
     rot[2] = scale * (m[0][1] - m[1][0]);
   }
   else
-    if (1)
   {
     rotp = rot;
     i = 0;
