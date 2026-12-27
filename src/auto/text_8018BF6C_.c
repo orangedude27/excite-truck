@@ -6,7 +6,7 @@ extern int lbl_8055E4C0;
 extern int lbl_8055E4C8;
 extern int lbl_8055E4CC;
 #pragma scheduling on
-void fn_8018BF6C(void) {
+void initColorDefaults55E4C0(void) {
     fn_8000D838(&lbl_8055E4C0);
     ((int *)&lbl_8055E4C8)[1] = 0xFFFF0000;
     lbl_8055E4C8 = 0x7F000000;
