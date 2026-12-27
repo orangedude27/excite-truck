@@ -1,8 +1,8 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern void fn_8000D838(void *);
-extern void fn_8002F53C(void *, void *, void *, int, int);
+extern void fn_8000D838(void *); /* tag a record 0x31 and push it on the global static-destructor chain */
+#define registerArray fn_8002F53C /* runtime/array: register a fixed-size object array (base, ctor, dtor, elemSize, count) */
 extern void jumpCamCircleSlotCtor(void);
 extern unsigned char lbl_8049A010[];
 extern unsigned char jumpCamCircles[];
