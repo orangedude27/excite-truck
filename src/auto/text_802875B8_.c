@@ -637,7 +637,7 @@ extern "C" Vec3i_80287F90 getModelEffectVector(void **__restrict modelOwner, s32
 }
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" Vec3i_80287F90 fn_80287F90(void **__restrict arg1, s32 arg2, s32 arg3, const Vec3i_80287F90 &src) {
+extern "C" Vec3i_80287F90 getModelFeatureVector(void **__restrict arg1, s32 arg2, s32 arg3, const Vec3i_80287F90 &src) {
     struct Ifc {
         virtual void *f0(s32);
         virtual void f1();

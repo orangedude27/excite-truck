@@ -79,7 +79,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" int boostFireStartEventHandler(int*);
     extern "C" int sceneObjectMatchesName(void *, const char *);
     extern "C" void* getModelEffectVector(float*, s32, const char*, const char*);
-    extern "C" void fn_80287F90(float*, s32, const char*, const char*, float*, float, float, void*);
+    extern "C" void getModelFeatureVector(float*, s32, const char*, const char*, float*, float, float, void*);
     extern "C" void* constructNewArray(void*, void(*)(), s32, s32, s32);
     extern "C" void* operatorNewArray(u32, void*);
   extern "C" int boostFireActivateEventHandler(int*);
@@ -2903,7 +2903,7 @@ extern "C" void *fn_802988A4(void *arg0)
         frame.sp18 = tSpC;
         frame.sp1C = tSp10;
       }
-      ((void (*)(void *, void *, int, int, void *)) fn_80287F90)((void *) (&frame.sp20), info, (int) (&attrEngine), (int) (&lbl_8055CA9C), srcPtr);
+      ((void (*)(void *, void *, int, int, void *)) getModelFeatureVector)((void *) (&frame.sp20), info, (int) (&attrEngine), (int) (&lbl_8055CA9C), srcPtr);
       {
         char *d = ((char *) (*((void **) arg0))) + off;
         *((float *) ((((char *) (*((void **) arg0))) + off) + 0xC)) = frame.sp20;
