@@ -933,8 +933,8 @@ extern "C" void callFrontPlaneV4(void* blackPlane) {
     ((ebi::title::TBlackPlane*)blackPlane)->m_a->v4();
 }
 
-/* Forwards the virtual v5() call to the m_a (front-plane) child of the TBlackPlane. */ extern "C" void blackPlaneV5(void* plane) {
-    // Forwards the virtual v5() call to the TPlaneSub member (m_a) of the given TBlackPlane.
+/* Forwards the virtual v5() call to the m_a (front-plane) child of the TBlackPlane. */
+extern "C" void blackPlaneV5(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v5();
 }
 
