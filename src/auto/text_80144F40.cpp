@@ -1888,11 +1888,10 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
 }
 
 #pragma scheduling on
-/* Draw one art-panel quad: reset the mode-2 draw list on texture slot `texSlot`, and if pass 4
-   begins, submit the panel's four screen-space corners (X/Y at +4/+8, width/height at
-   +0x10/+0x14, art flags at +0xC aspect-correcting the width, UVs at +0x18..+0x24) as two bottom
-   and two top vertices with color `colorId` at depth sZeroDepth, then end the mesh pass and
-   restore normal mode. */
+/* Draw one 2D icon (art panel): reset the mode-2 draw list on texture slot `texSlot`, and if
+   pass 4 begins, submit the panel's four screen-space corners with colour `colorId` at depth
+   sZeroDepth - the width is aspect-corrected through the panel's placement mode and the far edge
+   is the bottom edge plus the panel height - then end the mesh pass and restore normal mode. */
 void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
     struct ArtPanel {   /* the 0x28-byte 2D icon style drawArtPanel paints (see DrawStyle80147BD0) */
         u32 kind;       /* 0x00 */
