@@ -66,7 +66,7 @@ void* destroyRegisteredGlobalObject(void* globalObject, s32 shouldDelete) {
 #pragma use_lmw_stmw off
 #pragma opt_lifetimes on
 #pragma scheduling 603
-/* Build the race entry list at raceState+0x20: fill each entry's name/driver/vehicle fields from the car and vehicle tables, mark second-half entries as spectators when flag 0x1000 is set, and append per-vehicle "Trailer" entries when flag 0x400 is set. */ extern "C" void buildRaceEntryList(void *arg0) {
+/* Build the race entry list at raceState+0x20: fill each entry's name/driver/vehicle fields from the car and vehicle tables, mark second-half entries as spectators when flag 0x1000 is set, and append per-vehicle "Trailer" entries when flag 0x400 is set. */ extern "C" void buildRaceEntryList(void *raceState) {
     struct Bits {
         u8 raw;
         Bits &operator=(const Bits &o) {
@@ -134,7 +134,7 @@ void* destroyRegisteredGlobalObject(void* globalObject, s32 shouldDelete) {
         s32 count;
     };
 
-    ListContainer_Cpp *list = (ListContainer_Cpp *)((u8 *)arg0 + 0x20);
+    ListContainer_Cpp *list = (ListContainer_Cpp *)((u8 *)raceState + 0x20);
     f32 zero = kF32Zero;
     s32 count = list->count;
     ListEntry_Cpp *p = list->items;
@@ -157,13 +157,13 @@ void* destroyRegisteredGlobalObject(void* globalObject, s32 shouldDelete) {
         COPY_STR(p->name, a + 8, 0x40);
     }
 
-    if ((*(u32 *)((u8 *)arg0 + 0x3E8)) & 0x1000) {
+    if ((*(u32 *)((u8 *)raceState + 0x3E8)) & 0x1000) {
         for (s32 k = list->count / 2; k < list->count; k++) {
             list->items[k].kind = 0x54;
         }
     }
 
-    if ((*(u32 *)((u8 *)arg0 + 0x3E8)) & 0x400) {
+    if ((*(u32 *)((u8 *)raceState + 0x3E8)) & 0x400) {
         ListEntry_Cpp tmp;
         s32 j;
         tmp.kind = 0x54;
