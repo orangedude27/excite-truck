@@ -105,12 +105,6 @@ extern void buildEulerRotationMatrix(void *, float *);
 extern void mat33Mul(void *, void *, void *);
 extern void MRModel_SetInstanceTransform(int, float *, float, float, float, float, float);
 extern float sCurrentGameTime;
-extern float lbl_80564E98;
-extern float lbl_80564E9C;
-extern float lbl_80564EA0;
-extern float lbl_80564EA8;
-extern float lbl_80564EA4;
-extern float lbl_80564EAC;
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
