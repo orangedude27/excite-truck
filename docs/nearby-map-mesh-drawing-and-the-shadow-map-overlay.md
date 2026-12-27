@@ -47,16 +47,41 @@ where `halfExtent` is the mesh width times `halfExtentScale`, `depth` the mesh d
 selected, then white into the map's texture slot. Each pass sets up an orthographic draw list
 and restores the normal draw mode afterwards.
 
-## Not yet matched
+## Loading the shadow-map textures
 
-The consumers in this unit are still reconstructed rather than verified: `drawMapMeshQuads`
-projects the four corners of every instance (offset by the half-extent perpendicular to the
-camera-to-mesh ground direction, raised by the depth) into the view rotation, **skips meshes
-whose ground distance from the camera is 0.1 or less**, and submits each quad dark grey
-(`0xFF404040`) inside `beginDrawListPass(count * 8)` / `DrawList_endMeshPass`.
-`fn_80203B20` is the shadow-map frame: it builds the 12-float projection on the stack
-(`DrawList_loadMatrix`, `setCameraProjection`), sets the fade colour, then calls
-`fn_80202F58` (builds the env-map view matrix and draws the direction-arrow quads) and
-`fn_80203A88`, which — when not in shadow-map mode — enables destination alpha (0x5A) and
-calls [drawNearbyMapMeshQuads](../src/auto/text_80202BE4_.c "[[drawNearbyMapMeshQuads]]") with that matrix. Treat that last paragraph as a reading of
-the current C, not as a verified match.
+[loadShadowMapTextures](../src/auto/text_80202BE4_.c "[[loadShadowMapTextures]]") is the one-time setup for the whole overlay, and runs before any of
+the frame passes can do anything:
+
+* the mode is stored in `sShadowMapModeState` and `sTexturesLoaded` is set;
+* the environment map is `cenvmap.tex` in mode 0 and `shwenv.tex` in mode 1; `ambmap.tex`
+  and `imap.tex` are always registered. Their slots are kept in `sEnvMapSlot`,
+  `sEnvMapTexture` and `sImapSlot`;
+* every `imap%d.tex` that exists for `i` in `0..0x59` is registered too and appended to
+  `gNumberedTextureList` as a `(texture id, i)` pair — the list of extra numbered textures the
+  map's material can ask for by index;
+* a `0x100 x 0x100` render target is created for the map itself and its slot stored in
+  `sShadowMapTexture`; the environment slot gets the placeholder name `bad*name.tex` and the
+  map slot texture modes `(6, 0x50)`;
+* finally `sShadowMapReady` is set, which is the flag the frame passes check.
+
+## The overlay's frame work
+
+`fn_80203B20` is the shadow-map frame. It binds `sShadowMapTexture` as the render target and
+returns immediately while `sShadowMapReady` is clear; otherwise it selects the map as the view
+texture, builds the 12-float projection on the stack (`DrawList_loadMatrix`,
+`DrawList_setViewport(0, 0, 0x100, 0x100)`, `setCameraProjection`), sets the fade colour,
+draws the map scenery with `fn_80202F58` and then, when its third argument asks for it and the
+scene is in the shadow-map mode, the nearby-mesh overlay `fn_80203A88` on top. It drops the
+view texture at the end and toggles `sShadowMapReady`.
+
+`fn_80203A88` is the piece that feeds [drawNearbyMapMeshQuads](../src/auto/text_80202BE4_.c "[[drawNearbyMapMeshQuads]]"): it turns on destination
+alpha (`gxEnableDstAlpha(0x5A)`), copies the effect position out of the source triple into the
+12-float matrix's position words, lifting y by the constant in `lbl_80563130`, draws the
+nearby meshes through that matrix, runs `fn_80203380` on it and clears the alpha setting.
+
+`drawMapMeshQuads` (the mesh callback the pass installs) projects the four corners of every
+instance — offset by the half-extent perpendicular to the camera-to-mesh ground direction,
+raised by the depth — into the view rotation, **skips meshes whose ground distance from the
+camera is 0.1 or less**, and submits each quad dark grey (`0xFF404040`) inside
+`beginDrawListPass(count * 8)` / `DrawList_endMeshPass`. Treat the last two paragraphs as a
+reading of the current C rather than as verified matches.

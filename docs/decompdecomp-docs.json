@@ -231,9 +231,9 @@
    "topic": "other",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/nearby-map-mesh-drawing-and-the-shadow-map-overlay.md",
-   "updated_at": 1798352724.4720936,
+   "updated_at": 1798352935.487184,
    "open_to_agents": true,
-   "sha256": "0343e233426c8c16d7596a336540beaa30f808a1826c11fb86e615aab891cb1c",
+   "sha256": "6942a29609f69a5cf4861fa2b404093e22f7c16096608d26e7c5062b182a2c87",
    "cites": {
     "drawNearbyMapMeshQuads": {
      "code": "",
@@ -244,6 +244,10 @@
      "matched": true
     },
     "initDefaultViewMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "loadShadowMapTextures": {
      "code": "",
      "matched": true
     },
