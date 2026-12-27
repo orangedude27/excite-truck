@@ -43,7 +43,7 @@ extern f32 lbl_80563248, lbl_8056324C, lbl_80563250, lbl_80563254;
 #pragma use_lmw_stmw off
 #pragma opt_loop_invariants off
 #pragma scheduling invalid_target
-extern "C" void *fn_80209448(void *arg0) {
+extern "C" void *createEngineSoundCollection(void *arg0) {
     extern void *createSound3D(void *, s32, void *, void *);
     extern void *createSoundObject(void *, s32);
     struct Block { void *entry; f32 f04,f08,f0c,f10,f14,f18,f1c,f20,f24,f28,f2c,f30; };

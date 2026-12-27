@@ -565,7 +565,7 @@ extern void amasterForwardAndScaleTuning(int, void *);
 extern void getDriverVehicleTuning(void *, int);
 extern void *getVehicleByNumber(int);
 extern void beginListenerContexts(int);
-extern int fn_80209448(void *, int);
+extern int createEngineSoundCollection(void *, int);
 extern int SquealSound_create(void *);
 extern int CarSound_create(void *);
 extern void fn_8018C5A0(void *, void *);
@@ -751,7 +751,7 @@ void fn_80182074(void *arg0, void *arg1) {
     ((void (*)(void *, void *))fn_80182DF4)(a, b);
     fn_8018A654(a, b);
     isPcar = *(int *)(b) == 0x50434152;
-    *(int *)(a + 0x257C) = fn_80209448(a, *(int *)(b));
+    *(int *)(a + 0x257C) = createEngineSoundCollection(a, *(int *)(b));
     if ((unsigned)isPcar) *(int *)(a + 0x2580) = SquealSound_create(a); else *(int *)(a + 0x2580) = 0;
     *(int *)(a + 0x2584) = CarSound_create(a);
     beginListenerContexts(*(int *)(a + 0x1EC));
