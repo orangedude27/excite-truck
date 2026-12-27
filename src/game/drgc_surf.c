@@ -105,7 +105,7 @@ struct SurfDraw {
 
 /* One deferred vertex transform: `count` source vertices at `src`, rebuilt into the
    position array at `dst`.  The last word is left 0; the pass that walks the queue
-   (fn_802D6C78) never reads it. */
+   (drRunDeferredSurfTransforms) never reads it. */
 struct SurfXform {
     s32 count;
     void *src;
@@ -115,7 +115,7 @@ struct SurfXform {
 
 /* A drawer's deferred-transform queue: 0x400 entries, with the number queued in the
    word after them (+0x4000).  While there is room a draw only queues its transform,
-   which fn_802D6C78 then runs in chunks out of the L2 cache at the start of the next
+   which drRunDeferredSurfTransforms then runs in chunks out of the L2 cache at the start of the next
    frame; once the queue is full the drawer transforms its vertices itself.
    lbl_804CEC3C is the queue of the format-16 drawer drDrawSurfLayout16. */
 struct SurfXformQueue {
@@ -351,7 +351,7 @@ void drDrawSurfLayout19(void *arg0) {
         register struct SurfXformQueue *queue = (struct SurfXformQueue *)lbl_804CEC3C;
         queueIndex = queue->queued;
         if (queueIndex < 0x400) {
-            /* Room in the queue: fn_802D6C78 rebuilds the array from L2 cache
+            /* Room in the queue: drRunDeferredSurfTransforms rebuilds the array from L2 cache
                before the list is drawn, so nothing is transformed here. */
             struct SurfXform *xform;
             queue->queued = queueIndex + 1;
@@ -1514,7 +1514,7 @@ void drSetSurfAngleTableEntry(int index, float value) {
 #pragma dont_inline off
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802D6C78(void) {
+void drRunDeferredSurfTransforms(void) {
     extern f32 gSurfAngleTable[];
     extern f32 cpuLightParams[];
     extern f32 lbl_804C56F0[];

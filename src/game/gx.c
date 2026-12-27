@@ -29,7 +29,7 @@ extern void OSReport(const char *, ...);
 extern int DCFlushRange(void *, unsigned long);
 extern void GXDisableBreakPt(void);
 extern void gxReportGPStatus(void);
-extern void fn_802D6C78(void);
+extern void drRunDeferredSurfTransforms(void);
 extern unsigned char gScreenCaptureBuf[];
 extern unsigned char sXfbMemTag;
 extern void *gCurrentRenderMode;
@@ -1126,7 +1126,7 @@ int HomeMenu_drawUIAndFlush(void) {
     highWaterCandidate = (int)GX_DYNAMIC_OFFSET + (int)sGxPendingBytes;
     highWater = (int)GX_DYNAMIC_HIGH_WATER;
     GX_DYNAMIC_HIGH_WATER = highWaterCandidate > highWater ? (unsigned int)highWaterCandidate : (unsigned int)highWater;
-    fn_802D6C78();
+    drRunDeferredSurfTransforms();
     GXGetVtxDesc();
     GXMiscInit(2);
     flushEnd = (int)GX_DYNAMIC_OFFSET;
@@ -1430,7 +1430,7 @@ void fn_802D03F4(register float *arg0, float arg1)
   float mag;
   float scale;
   unsigned long t11;
-  do { fn_802D6C78(); } while (0);
+  do { drRunDeferredSurfTransforms(); } while (0);
   t0 = src[0];
   if (1)
   {
