@@ -422,12 +422,14 @@ char *skipLeadingWhitespace(char *str) {
 }
 #pragma pop
 #pragma dont_inline on
+/* Return nonzero when the whitespace-trimmed string reads as true: a nonzero
+ * integer (digits, via atoi) or the word "yes".  The two labels only implement the
+ * out-of-range guard of opt_isdigit - a character outside 0..0xFF is never a digit. */
 int optionStringToBool(const char *str) {
-    /* Return nonzero if the whitespace-trimmed string is a nonzero integer or "yes". */
     char *trimmed = skipLeadingWhitespace((char *)str);
     int badChar = 0;
     int ch = (signed char)*trimmed;
-    int ctypeRow;
+    int ctypeTable;
     int digitFlag;
 
     if (ch < 0)
@@ -440,8 +442,8 @@ check_invalid:
     if (badChar != 0)
         digitFlag = 0;
     else {
-        ctypeRow = *(int *)((char *)&__current_locale + 0x38);
-        digitFlag = (*(unsigned short *)(*(int *)(ctypeRow + 8) + (ch * 2)) & 8);
+        ctypeTable = *(int *)((char *)&__current_locale + 0x38);
+        digitFlag = (*(unsigned short *)(*(int *)(ctypeTable + 8) + (ch * 2)) & 8);
     }
     if (digitFlag != 0)
         return atoi(trimmed) != 0;
