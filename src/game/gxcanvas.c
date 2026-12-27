@@ -102,15 +102,18 @@ s32 gxCanvasConvert565ToRGBA(s32 rgb565) {
 #pragma processor gekko
 #pragma scheduling on
 #pragma opt_common_subs on
-void gxCanvasInit(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    s32 prod = arg1 * arg2;
-    ((u8 *)arg0)[1] = 0x82;
-    *(s8 *)arg0 = arg3;
-    *(void **)((u8 *)arg0 + 4) = taggedMemAlloc(&lbl_8055D000, prod * ((arg3 == 5) ? 4 : 2));
-    *(s32 *)((u8 *)arg0 + 8) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xC) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x10) = arg1 * ((arg3 == 5) ? 4 : 2);
-    gxCanvasResetClipRect(arg0);
+/* Initialize a GxCanvas block at canvas with size width x height and pixel format
+   fmt: store the header, allocate the pixel buffer (4 bytes/texel for fmt 5, else 2),
+   set the stride, and reset the clip rect. */
+void gxCanvasInit(void *canvas, s32 width, s32 height, s8 fmt) {
+    s32 prod = width * height;
+    ((u8 *)canvas)[1] = 0x82;
+    *(s8 *)canvas = fmt;
+    *(void **)((u8 *)canvas + 4) = taggedMemAlloc(&lbl_8055D000, prod * ((fmt == 5) ? 4 : 2));
+    *(s32 *)((u8 *)canvas + 8) = width;
+    *(s32 *)((u8 *)canvas + 0xC) = height;
+    *(s32 *)((u8 *)canvas + 0x10) = width * ((fmt == 5) ? 4 : 2);
+    gxCanvasResetClipRect(canvas);
 }
 #pragma pop
 /* Free a GxCanvas: release its pixel buffer, then zero the whole canvas block. */ /* Free a GxCanvas: release its pixel buffer, then zero the whole canvas block. */ void freeGxCanvas(void *canvas) {
