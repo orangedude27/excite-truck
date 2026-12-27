@@ -1316,8 +1316,8 @@ extern unsigned char creditsSkipFlag;
 int fn_80128668(void); /* C++ "new" deallocator: MemFreeRing(object, 3); cast the pointer at call sites */
 #pragma push
 #pragma small_data off
-/* Registers the "fade_out" trail with the trail manager (marks it as reached). */
-/* Registers the "fade_out" trail with the trail manager by name (marks it as reached). */ void registerFadeOutTrail(void) {
+/* Registers the "fade_out" trail with the trail manager by name (marks it as reached). */
+void registerFadeOutTrail(void) {
     activateTrailByName(sFadeOutTrailName);
 }
 #pragma pop
