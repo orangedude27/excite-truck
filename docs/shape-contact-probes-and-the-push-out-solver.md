@@ -24,8 +24,8 @@ a layout used across the contact code:
 
 [dispatchCollisionByShapeType](../src/auto/text_80198F14.cpp "[[dispatchCollisionByShapeType]]") dispatches on the tag at `+0x18`: `RAGD`/`POLY`/`RING`
 are no-ops, `FLSR` aims a radius then tests, `SPHR` runs [testShapeNodeContact](../src/auto/text_80198F14.cpp "[[testShapeNodeContact]]"),
-`BOX `/`GRUP` resolve box contacts, `TUBE` runs `fn_8019DC04`, anything else logs
-"Unsupported collision type".
+`BOX `/`GRUP` resolve box contacts, `TUBE` runs [testTubeShapeContact](../src/auto/text_80198F14.cpp "[[testTubeShapeContact]]"), anything else
+logs "Unsupported collision type".
 
 ## Capsule probes
 
@@ -38,32 +38,34 @@ zero direction vector.
 
 [probeShapeContact](../src/auto/text_80198F14.cpp "[[probeShapeContact]]") does two things:
 
-1. If the global `trackMesh` is loaded, it queries the track mesh (`fn_801CF080`) for
-   up to 64 nearby points and feeds each to the solver `fn_8019A820` (type `0x6e`).
-2. It calls `probeContactTwice` against the physics body (`+0x6C`); on a hit it builds
+1. If the global `trackMesh` is loaded, it queries the track mesh
+   ([queryMeshPointsNear](../src/auto/text_801CF080_.c "[[queryMeshPointsNear]]")) for up to 64 nearby points and feeds each to the solver
+   [pushOutPointPair](../src/auto/text_80198F14.cpp "[[pushOutPointPair]]") (type `0x6e`).
+2. It calls [probeContactTwice](../src/auto/text_801E9C80_.c "[[probeContactTwice]]") against the physics body (`+0x6C`); on a hit it builds
    a separation vector from the contact normal (`p64`) and depth (`range − dot`),
-   corrects for surface velocity via `velocityAtPoint`, adds a spin impulse through
+   corrects for surface velocity via [velocityAtPoint](../src/auto/text_8017B0B0_.c "[[velocityAtPoint]]"), adds a spin impulse through
    [applySpinImpulse](../src/auto/text_8017B0B0_.c "[[applySpinImpulse]]"), clamps the result vector, and applies it through the object's
    vtable slots 7/8 and `fn_801B34DC`. With no hit it zeroes the result vector.
 
-## The solver: fn_8019A820
+## The solver: pushOutPointPair
 
-`fn_8019A820` is the shared push-out step for one point pair `(a, b)`: if
+[pushOutPointPair](../src/auto/text_80198F14.cpp "[[pushOutPointPair]]") is the shared push-out step for one point pair `(a, b)`: if
 `minDist < |a−b| < range`, it normalizes the direction, scales a push delta by the
 remaining depth times a stiffness float at `+0x10` of the shape, calls the shape's
-vtable slot 7, runs the surface query `fn_8019DF88`, and on a positive result applies
-slot 8 plus `fn_801B34DC` and returns 1. [dispatchContactPoint](../src/auto/text_80198F14.cpp "[[dispatchContactPoint]]") is a thin forwarder
-that supplies the source's `+0x34` vector and `+0x24` range.
+vtable slot 7, runs the surface impulse query [computeContactImpulse](../src/auto/text_80198F14.cpp "[[computeContactImpulse]]"), and on a
+positive result applies slot 8 plus `fn_801B34DC` and returns 1.
+[dispatchContactPoint](../src/auto/text_80198F14.cpp "[[dispatchContactPoint]]") is a thin forwarder that supplies the source's `+0x34` vector
+and `+0x24` range.
 
 ## Sphere–sphere contacts
 
-[resolveSphereContact](../src/auto/text_80198F14.cpp "[[resolveSphereContact]]") runs [resolveSphereOverlap](../src/auto/text_80198F14.cpp "[[resolveSphereOverlap]]") on two shapes' world positions (`+0x34`)
-and radii (`+0x24`). On overlap it normalizes the separation (with the y component
-scaled by `lbl_80562300`, a gravity-flattening factor), picks a contact point offset by
-`lbl_80562318 * (rA + len − rB)`, and hands point/normal/depth to
+[resolveSphereContact](../src/auto/text_80198F14.cpp "[[resolveSphereContact]]") runs [resolveSphereOverlap](../src/auto/text_80198F14.cpp "[[resolveSphereOverlap]]") on two shapes' world positions
+(`+0x34`) and radii (`+0x24`). On overlap it normalizes the separation (with the y
+component scaled by `lbl_80562300`, a gravity-flattening factor), picks a contact point
+offset by `lbl_80562318 * (rA + len − rB)`, and hands point/normal/depth to
 [resolveShapeContact](../src/auto/text_80198F14.cpp "[[resolveShapeContact]]"), which picks which shape's physics body (`+0x04`) gets moved:
-the body-owning shape goes to `fn_80199894` directly, otherwise the arguments swap and
-the normal is scaled by `lbl_805622DC`.
+the body-owning shape goes to [resolveContactCore](../src/auto/text_80198F14.cpp "[[resolveContactCore]]") directly, otherwise the arguments
+swap and the normal is scaled by `lbl_805622DC`.
 
 ## Influence passes
 

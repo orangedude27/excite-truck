@@ -27,7 +27,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
 - [RNG: seven subtract-with-borrow state blocks](rng-seven-subtract-with-borrow-state-blocks.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
-- [Shape contact probes and the push-out solver](shape-contact-probes-and-the-push-out-solver.md)
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
 - [Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table](surface-records-the-surftype-val-trksurf-val-tables-and-the.md)
 - [Truck hop: charge frames, launch impulse and the pitch-aware force kick](truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f.md)
@@ -58,6 +57,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Options settings: the BOPT file format, the option table and typed readers](options-settings-the-bopt-file-format-the-option-table-and-t.md)
 - [OS font text rendering](os-font-text-rendering.md)
 - [PPCArch: Revolution SDK processor and FP register accessors](ppcarch-revolution-sdk-processor-and-fp-register-accessors.md)
+- [Shape contact probes and the push-out solver](shape-contact-probes-and-the-push-out-solver.md)
 - [Spotter phrase table](spotter-phrase-table.md)
 - [Tagged debug heap: ring block layout, allocation sources, free thunks and the MemStream cursor](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
 
