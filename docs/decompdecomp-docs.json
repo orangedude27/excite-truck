@@ -72,6 +72,33 @@
     }
    }
   },
+  "scene-node-transforms-and-rotation-interpolation": {
+   "title": "Scene node transforms and rotation interpolation",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/scene-node-transforms-and-rotation-interpolation.md",
+   "updated_at": 1798348401.3111677,
+   "open_to_agents": true,
+   "sha256": "b2ba809d63b1e9fe8b88b0f4b717c1cbb81ef179e4a2e1ca972fbb46d8e52c4a",
+   "cites": {
+    "fn_8017A028": {
+     "code": "",
+     "matched": false
+    },
+    "lerpRotationMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "refreshNodeWorldTransform": {
+     "code": "",
+     "matched": true
+    },
+    "updateNodeTransform": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "spotter-phrase-table": {
    "title": "Spotter phrase table",
    "topic": "other",
