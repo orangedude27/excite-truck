@@ -464,9 +464,12 @@ void freePhysBlock(s32 block) {
     MemFreeRing(block, 2);
 }
 
-/* Frees an object using allocator mode 3. */
+/* The game's C++ operator delete: releases an object that was allocated with plain
+   `new` (allocation source id 3, see getAllocSourceName) by handing it to MemFreeRing,
+   which picks the ring heap that owns the address before freeing. Callers pass the
+   object pointer here cast to an integer. Kept as fn_80128668 globally because most
+   of the game's units alias it locally as `freeCppObject`. */
 void fn_80128668(s32 object) {
-    /* Free a C++ "new" object (allocation source id 3) through the ring-buffer free routine. */
     MemFreeRing(object, 3);
 }
 
@@ -643,8 +646,8 @@ extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     peak = *(s32 *)((u8 *)arg0 + 0x14);
     cur = *(s32 *)((u8 *)arg0 + 4);
     *(s32 *)((u8 *)arg0 + 0x14) = (peak < cur) ? cur : peak;
-    end = (u8 *)record + 0x40 + arg1;
     beg = (u8 *)record + 0x40;
+    end = (u8 *)record + arg1 + 0x40;
     if (end >= *(u8 **)((u8 *)arg0 + 0x1C))
         *(u8 **)((u8 *)arg0 + 0x1C) = end;
     if (beg < *(u8 **)((u8 *)arg0 + 0x18))
@@ -721,11 +724,11 @@ extern char lbl_80559970, lbl_80559974;
 #pragma opt_lifetimes off
 void fn_80128C5C(void *arg0, int arg1, int arg2) {
     register char *text = gMemDebugStrings;
-    int used;
-    int count;
+    register int used;
+    register int count;
+    int offset;
     int equal;
     int useAlt;
-    int offset;
     void *message;
     if ((arg1 & 1) != 0) {
         ((void (*)(void *, ...))Abend_Log)(text + 0x348);
