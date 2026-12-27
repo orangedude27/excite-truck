@@ -232,7 +232,7 @@ extern "C" void pushNodeOntoListAtomic(void *, void *);
 extern "C" const char lbl_80324378[];
 extern "C" const char lbl_80324350[];
 extern "C" const char roLinkListFile[]; /* "LinkList.h" - panic file in list inserts */
-extern "C" const char lbl_80324320[]; /* "NW4HBM:Pointer must not be NULL (p)" */
+extern "C" const char roNullPtrMsg[]; /* "NW4HBM:Pointer must not be NULL (p)" */
 void nw4hbm::snd::detail::SeqSound::Shutdown() {
     int interrupts;
     struct SoundInstanceManager *manager;
@@ -257,7 +257,7 @@ void nw4hbm::snd::detail::SeqSound::Shutdown() {
         return;
     }
     if (this == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile, 0x233, lbl_80324320);
+        Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile, 0x233, roNullPtrMsg);
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(&manager->activeList, &link);
     ((struct SoundInterface *)this)->DetachFromPlayer(-1);
     pushNodeOntoListAtomic(manager, this);
@@ -334,7 +334,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void* seqSoun
         ourPriority = rawPriority < 0 ? 0 : rawPriority;
     }
     priorityList = *(void**)((unsigned char*)seqSound + 0x1e4);
-    if (seqSound == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile, 0x233, lbl_80324320);
+    if (seqSound == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile, 0x233, roNullPtrMsg);
     linkNode = (unsigned char*)seqSound + 0xb8;
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((unsigned char*)priorityList + 4, linkNode);
     struct { u32 v; } cursorHolder;
@@ -355,7 +355,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void* seqSoun
         if (ourPriority < otherPriority) break;
         cursor = *(u32 *)cursor;
     }
-    if (seqSound == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile, 0x233, lbl_80324320);
+    if (seqSound == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile, 0x233, roNullPtrMsg);
     void* insertPoint = (void*)cursor;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((unsigned char*)priorityList + 4, &insertPoint, linkNode);
 }

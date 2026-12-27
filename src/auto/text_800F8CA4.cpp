@@ -1513,7 +1513,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
     extern const char lbl_803259B4[];
     extern const char lbl_80325990[];
     extern const char roLinkListFile[];
-    extern const char lbl_80324320[];
+    extern const char roNullPtrMsg[];
 #define PANIC Panic__Q26nw4hbm2dbFPCciPCce
 #define LIST_INSERT Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode
 #define LIST_ERASE Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator
@@ -1625,7 +1625,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
         pos = *(void **)pos;
     }
     if (sound == 0) {
-        PANIC(roLinkListFile, 0x233, lbl_80324320);
+        PANIC(roLinkListFile, 0x233, roNullPtrMsg);
     }
     it = pos;
     LIST_INSERT((u8 *)manager + 4, &it, (u8 *)sound + 0xB8);
