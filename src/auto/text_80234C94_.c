@@ -248,11 +248,11 @@ void *ArtSetGet(const char *resourceName) {
     char tableName[0x80];
     ArtSet *artSet;
     char *dot;
-    CopyStrB_8023512C(resourceName, 0x80, fullName);
+    CopyStrB(resourceName, 0x80, fullName);
     if (isResourceRegistered(resourceName) == 0) {
         /* Resource missing: log it and fall back to the placeholder art. */
         Abend_Log(tbl + 0x120, resourceName);
-        CopyStrI_8023512C(tbl + 0x140, 0x80, fullName);
+        CopyStrI(tbl + 0x140, 0x80, fullName);
     }
     artSet = ((void *(*)(char *))findArtSetByName)(fullName);
     if (artSet != 0) {
@@ -265,15 +265,15 @@ void *ArtSetGet(const char *resourceName) {
         Abend_Panic(tbl + 0x14C, fullName);
     artSet->refCount = 1;
     artSet->pictures = 0;
-    CopyStrB_8023512C(fullName, 0x80, (char *)artSet);
-    CopyStrI_8023512C(fullName, 0x80, tableName);
+    CopyStrB(fullName, 0x80, (char *)artSet);
+    CopyStrI(fullName, 0x80, tableName);
     /* Strip the extension and load the matching .tab table next to it. */
     dot = gameStrrchr(tableName, 0x2E);
     if (dot != 0)
         *dot = 0;
     else
         Abend_Panic(tbl + 0x168, tableName);
-    CatStrC_8023512C(strTabExtension, 0x80, tableName);
+    CatStrC(strTabExtension, 0x80, tableName);
     ArtSet_loadPictures(artSet, tableName);
     trackArt((int)artSet);
     return artSet;
