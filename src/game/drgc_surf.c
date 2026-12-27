@@ -390,6 +390,8 @@ void drDrawSurfLayout19(void *arg0) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
+/* Layout-21 drawer: displace each 0x1C-byte vertex along two gSurfAngleTable
+ * directions (indices +0x18/+0x19) with the s16 weights at +0xC..+0x17. */
 void drDrawSurfLayout21(void *arg0)
 {
     f32 __repair_pin_0 = .0039215686f;
