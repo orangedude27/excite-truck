@@ -1878,6 +1878,36 @@
      "matched": true
     }
    }
+  },
+  "c3a7aa53cbec47e3b05d5934d3eb8c60": {
+   "basis": "matched",
+   "page": "",
+   "status": "proposed",
+   "created_at": 1798396058.3367314,
+   "updated_at": 1798396058.3367314,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p1-high-2",
+   "text": "auto/text_8001B9D4_.c ([[ensureStatRecord]], [[getStatCounterValue]], [[statLockHookMiddle]], [[insertContestRankingEntry]]) matches 75/75 but cannot link from C: `statLockHookMiddle` ends with `__builtin_unreachable()`, an undefined external reference under MWCC GC/3.0a5.2 that is load-bearing for four matched functions. The unit is NonMatching in configure.py, so the build uses original DOL bytes.",
+   "evidence": "file_status(src/auto/text_8001B9D4_.c): 75/75 match, last link failed: \"undefined: '__builtin_unreachable'\" from getStatCounterValue/ensureStatRecord. The only occurrence ends [[statLockHookMiddle]] (line 688); removing it breaks four matched functions. configure.py lists the unit NonMatching, so the game links original DOL bytes and is not blocked.",
+   "cites": {
+    "ensureStatRecord": {
+     "code": "",
+     "matched": true
+    },
+    "getStatCounterValue": {
+     "code": "",
+     "matched": true
+    },
+    "insertContestRankingEntry": {
+     "code": "",
+     "matched": true
+    },
+    "statLockHookMiddle": {
+     "code": "",
+     "matched": true
+    }
+   }
   }
  }
 }
