@@ -316,10 +316,17 @@ extern "C" void fn_801A55BC(void *arg0) {
         virtual void f8(int);
     };
     register Obj *obj;
+    int *temp;
     resetCarToSavedPose();
-    for (int i = 0; i < 8; i++) {
-        *(int *)((char *)arg0 + 0x2744 + i * 0x24) = 0;
-    }
+    temp = (int *)((char *)arg0 + 0x2744);
+    *temp = 0;
+    *(int *)((char *)arg0 + 0x2768) = 0;
+    *(int *)((char *)arg0 + 0x278C) = 0;
+    *(int *)((char *)arg0 + 0x27B0) = 0;
+    *(int *)((char *)arg0 + 0x27D4) = 0;
+    *(int *)((char *)arg0 + 0x27F8) = 0;
+    *(int *)((char *)arg0 + 0x281C) = 0;
+    *(int *)((char *)arg0 + 0x2840) = 0;
     obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
     *(float *)((char *)arg0 + 0x271C) = lbl_805623C8;
     *(int *)((char *)arg0 + 0x2714) = 1;
@@ -602,10 +609,10 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
     float values[3];
     int count;
     unsigned short i;
-    void *record = arg0;
-    void *other = 0;
     void *slot = (char *)arg0 + 0x2724;
     void *candidate = 0;
+    void *other = 0;
+    void *record = arg0;
 
     for (i = 0; i < 4; i++) {
         if ((*(int *)((char *)record + 0x2744)) != 0 && (unsigned int)(*(int *)((char *)record + 0x2744)) != key)
@@ -623,8 +630,8 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
                 candidate = slot;
         }
 
-        record = (char *)record + 0x48;
         slot = (char *)slot + 0x24;
+        record = (char *)record + 0x48;
     }
 
     if (candidate != 0) {
@@ -897,9 +904,9 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
   int active;
   int counter;
   float limit;
-  float value;
-  float ratio;
   float bound;
+  float ratio;
+  float value;
   float tmp;
   float scale;
   float zero;
@@ -920,9 +927,8 @@ extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
           if (counter > 4)
           {
             bound = 1.0f;
-            value = bound - ratio;
             *((float *) (((char *) arg0) + 8)) = sCurrentGameTime;
-            bound = (bound < value) ? (bound) : (value);
+            bound = (bound < (bound - ratio)) ? (bound) : (bound - ratio);
             bound = (bound > 0.0f) ? (bound) : (0.0f);
             tmp = *((float *) (((char *) arg1) + 0xD4));
             tmp = bound * tmp;
