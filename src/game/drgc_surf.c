@@ -327,7 +327,7 @@ void drDrawSurfLayout19(void *arg0) {
 }
 #pragma opt_propagation reset
 #pragma opt_unroll_loops off
-/* Format-16 surface drawer (drDrawSurfByLayout case 16): build a fresh position array by
+/* Layout-26 (0x1A) surface drawer (drDrawSurfByLayout case 16): build a fresh position array by
  * displacing each weighted source vertex along the shared offset direction, queue
  * that transform for the next frame's streaming pass when there is room (or do it
  * inline when the queue is full), then bind the arrays and submit the prebuilt list. */
