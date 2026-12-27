@@ -398,9 +398,8 @@ void* acquireCarResource(s32 name, s32 loadArg) {
     return resource;
 }
 
-void releaseValueFile(void*);
 void freeNewArrayBlock(s32);
-void fn_80128668(void*);
+void fn_80128668(void*); /* C++ operator delete: frees a new-allocated block (MemFreeRing source 3) */
 #pragma dont_inline on
 /* Wrapper over acquireCarResource for callers that only have a layout name: look
  * the named car layout up in gCarResourceList (bumping its refcount) and load it
