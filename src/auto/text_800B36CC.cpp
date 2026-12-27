@@ -9987,7 +9987,7 @@ extern "C" void vfPathSplitDriveAndName(s32 path, s32 outDrive, s32 outDir) {
  * the '*' / '?' wildcards (the vfPathSplitDriveAndName twin passes 0 to forbid them).
  * Callers use it as a three-argument function; the fourth parameter is ignored
  * and the wildcard flag is hardcoded to 1. */
-/* Split a VFiPF path into drive and directory outputs, allowing '*'/'?' wildcards (the vfPathSplitDriveAndName twin forbids them). */ extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32 path, s32 outDrive, s32 outDir, s32 reserved) {
+extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32 path, s32 outDrive, s32 outDir, s32 reserved) {
     VFiPFPATH_SplitDriveAndName(path, outDrive, outDir, 1);
 }
 
