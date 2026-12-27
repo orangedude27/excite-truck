@@ -25,21 +25,20 @@ typedef struct RngState {
 } RngState;
 #define RNG_LAST_INDEX 96       /* last table slot; cursors wrap back to it */
 
+/* Fill all seven RNG state slots with their default seed pair. */
 void initAllRngSlots(void) {
     int slotIndex = 0;
-    /* Initialize all seven RNG state slots with their default seed pair. */
     do {
         initRngSlot(slotIndex);
         slotIndex++;
     } while (slotIndex < 7);
 }
 
-/* End-of-frame hook of the RNG module.  The main loop (AppMain) calls it
- * once per iteration through shutdownRandomAndResources, right after the resource-subsystem
- * clean-up shutdownResourceSystem, as the counterpart of the start-of-frame hook
- * initRandomAndResources (which re-seeds the seven RNG states).  Nothing has to be done
- * here in this build, so it is just a return. */
-/* Empty RNG end-of-run hook: shutdownRandomAndResources (called from AppMain) invokes it after shutdownResourceSystem, mirroring initRandomAndResources which seeds the seven RNG state blocks; nothing to do in this build. */ void rngFrameEndHook(void) {
+/* End-of-frame hook of the RNG module: the main loop (AppMain) calls it once per
+ * iteration through shutdownRandomAndResources, right after shutdownResourceSystem,
+ * mirroring the start-of-frame hook initRandomAndResources, which re-seeds the seven RNG
+ * states.  Nothing has to be done in this build, so it just returns. */
+void rngFrameEndHook(void) {
 
 }
 
