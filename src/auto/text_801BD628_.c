@@ -348,7 +348,7 @@ extern float lbl_80562838, lbl_8056283C, lbl_80562854;
 extern double mslSqrt(float);
 extern signed char vehiclePoolsReady;
 #pragma scheduling invalid_target
-void fn_801BE168(int index, float (*m)[3], const float *a, const float *b) {
+void setRecordNodePose(int index, float (*m)[3], const float *a, const float *b) {
     extern int massRecords;
     struct V4 { float x, y, z, w; };
     float t, out[4], q, inv;

@@ -147,7 +147,7 @@ extern void *constructNewArray(void *, int, int, int);
 extern float sOneConst;
 extern float sZeroConst;
 extern void noopTaskInitializer(void);
-extern void fn_801BE168(void *, void *, void *, void *);
+extern void setRecordNodePose(void *, void *, void *, void *);
 extern void updateCameraImmediately(void *);
 #pragma cplusplus on
 struct Fn801A67C4Vt {
@@ -296,7 +296,7 @@ extern int defaultProxer;
  * time left (cameraMoveHasTimeLeft) the update only gives the move up, and only if the
  * attached object went away; once the time is up the move stops, the saved
  * pose is copied into the node, its up and side vectors are cleared and the
- * pose is pushed into the scene's record for the slot (fn_801BE168).  A move
+ * pose is pushed into the scene's record for the slot (setRecordNodePose).  A move
  * that has just ended (mode 3, no longer running) also hands the record's own
  * settings - the floats at 0xD, 0x9 and 0x11 and the id at 0x15 unless it is
  * -1 - to the camera and its slot record, notes the slot with the array
@@ -344,7 +344,7 @@ extern int defaultProxer;
         setTruckSteeringField25E0(self, sZeroConst);
         setTruckFloat25E8(self, sZeroConst);
         (*(Fn801A67C4Vt **)(camera + 0x2774))->d7();
-        fn_801BE168(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
+        setRecordNodePose(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
     }
     if (*(unsigned char *)(camera + 0x2740) == 0 && *(int *)(camera + 0x2704) == 3) {
         setTruckFloat25DC(self, *(float *)(*(char **)(camera + 0x2700) + 0xD));
@@ -870,7 +870,7 @@ extern void evaluateMovePathPosition(void *, float *);
 extern void startNextCameraMove(void *);
 extern void slerpCameraMoveRotation(void *, float *);
 extern void computeCameraBlendParams(void *, void *);
-extern void fn_801BE168(void *, void *, void *, void *);
+extern void setRecordNodePose(void *, void *, void *, void *);
 extern float PSVECDotProduct(void *, void *);
 /* Updates object/camera state: computes blend via computeCameraBlendParams/evaluateMovePathPosition/
    slerpCameraMoveRotation, scales vector at +0x124 by (1-blend), resets direction at +0x118
@@ -892,7 +892,7 @@ extern float PSVECDotProduct(void *, void *);
         *(float *)(camera + 0x11C) = up;
         *(float *)(camera + 0x120) = side;
     }
-    fn_801BE168(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
+    setRecordNodePose(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
     if (*(unsigned char *)(*(char **)(camera + 0x2700) + 0x48)) {
         startNextCameraMove(camera);
         *(unsigned char *)(*(char **)(camera + 0x2700) + 0x48) = 0;
