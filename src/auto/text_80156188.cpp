@@ -501,8 +501,8 @@ void fillRandomEventSchedule(void *scheduler) {
     } while ((u32)slot < 8);
 }
 #pragma pop
-/* Destroys the global scene-callback singleton (sSceneCallbackSingleton) via its deleting-destructor vtable slot and clears the pointer. */ void deleteSceneCallbackSingleton(void) {
-    /* Destroy the global singleton instance via vtable slot f8 (deleting) and clear its pointer. */
+/* Destroy the global scene-callback singleton instance via its deleting-destructor vtable slot f8 and clear the pointer. */
+void deleteSceneCallbackSingleton(void) {
     struct Callback {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
