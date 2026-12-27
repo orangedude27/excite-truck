@@ -1070,7 +1070,7 @@ extern void *getCarMgrEntryForSlot(s32 slot); /* CarMgr slot table -> car record
 extern f32 rowBarWidth, listTopDrop, rowBarLift, rowBarHeight;
 extern f32 listTextScale, centisFactor;
 extern const f32 rowSpacing, countColumnStep, timeColumnStep;
-extern const char lbl_80558930[4], lbl_80558934[6], lbl_80558940[8];
+extern const char awardCountFormat[4], lbl_80558934[6], lbl_80558940[8];
 
 /* Awards-list layout constants (.sdata2): the row bar is 200.0 x 27.0
  * (rowBarWidth, rowBarHeight), the list starts 24.0 below the screen top
@@ -1140,7 +1140,7 @@ void drawAwardsList(void *screen) {
         flags = awardCar->displayFlags;
         textX = rowX + rowStep;
         if (flags & 1) {
-            drawScaledText(-0x100, 0x41, (void *)lbl_80558930,
+            drawScaledText(-0x100, 0x41, (void *)awardCountFormat,
                         listTextScale, textX, (rowY - rowGap) - textLift,
                         (void *)awardCar->displayValue);
             textX += nameAdvance;
