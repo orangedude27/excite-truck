@@ -124,7 +124,6 @@ s32 activateTrailEventHandler(s32 *args) {
     return 8;
 }
 #pragma opt_propagation reset
-/* Clears the per-entry state block (0x00..0xD8) to the default float zero value. */
 /* Clears one per-object effect state record: zeroes the floats at 0x00..0xD8 and the active byte at 0xC4 of the 0x108-byte entry. */ void clearEffectEntryState(void *stateEntry) {
     float zeroValue = sFloatZero;
     int byteOffset;
