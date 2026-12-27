@@ -43,7 +43,7 @@ extern void slerpQuat(int, void *, void *, float);
 
 #pragma push
 #pragma dont_inline on
-
+#pragma scheduling 603
 /* Converts a tick gap into seconds on the spline's time base: (nowTick - startTick)
    scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
    compares it against two seconds to decide whether a move still has time left.
