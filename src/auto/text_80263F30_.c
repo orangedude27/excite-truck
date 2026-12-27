@@ -46,7 +46,7 @@ static inline void fn_80264D5C_update(SparkList *l, float dt) {
 }
 extern float lbl_80563C00;
 extern float lbl_80563BF0;
-extern float lbl_80563BF8, lbl_80563C18, lbl_80563C1C;
+extern float creditsGateInitial, lbl_80563C18, lbl_80563C1C;
 extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
 extern int getUIStyleAlign(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
@@ -401,13 +401,13 @@ void syncCreditsObjectTimer(void) {
 /* Initialize a credits/gate object: gate (+0x18) = 0.5, timer (+0x1C) = 1.5 (the shared
  * sCreditsTimer), rise (+0x20) = 0.0. */
 void initCreditsGateObject(void *obj) {
-    extern float lbl_80563BF8;
+    extern float creditsGateInitial;
     extern float sCreditsTimer;
     extern float lbl_80563BF0;
     float riseValue;
     float gateValue;
     float timerValue;
-    gateValue = lbl_80563BF8;
+    gateValue = creditsGateInitial;
     riseValue = lbl_80563BF0;
     *(float *)((char *)obj + 0x18) = gateValue;
     timerValue = sCreditsTimer;
@@ -1036,7 +1036,7 @@ void FireTextDraw(void *arg0) {
         if (align & 2) {                       /* right aligned */
             x = x - hidden;
         } else if (align & 4) {                /* centred */
-            x = x - lbl_80563BF8 * hidden;
+            x = x - creditsGateInitial * hidden;
         }
     }
     fn_8022BD40(item->fontId, item->text, 0, 0, x, (float)item->y, lbl_80563BF0, box[6] - box[4], box[7] - box[5], lbl_80563C00);
