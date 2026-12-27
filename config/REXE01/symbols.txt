@@ -4331,7 +4331,7 @@ Setup__Q46nw4hbm3snd6detail10StrmPlayerFPCQ56nw4hbm3snd6detail10StrmPlayer10Strm
 SetupPlayer__Q46nw4hbm3snd6detail10StrmPlayerFPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeader = .text:0x800FCCD4; // type:function size:0x4F0
 AllocChannels__Q46nw4hbm3snd6detail10StrmPlayerFii = .text:0x800FD1C4; // type:function size:0x12C
 FreeChannels__Q46nw4hbm3snd6detail10StrmPlayerFv = .text:0x800FD2F0; // type:function size:0x9C
-ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv = .text:0x800FD38C; // type:function size:0x1B8
+forceStopStrmPlayer = .text:0x800FD38C; // type:function size:0x1B8
 NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv = .text:0x800FD544; // type:function size:0x84
 VoiceCallbackFunc__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv = .text:0x800FD5C8; // type:function size:0xEC
 NotifyAsyncEnd__Q56nw4hbm3snd6detail10StrmPlayer11LoadCommandFb = .text:0x800FD6B4; // type:function size:0x104

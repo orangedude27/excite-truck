@@ -317,7 +317,7 @@ extern "C" void OSInitMessageQueue(void*, void*, s32);
 extern "C" void RegisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNodePFv_v(void*, void*, void (*)(void));
 extern "C" void UnregisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNode(void*, void*);
 extern "C" void memset(void*, s32, u32);
-    extern "C" void ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
+    extern "C" void forceStopStrmPlayer(void *);
 extern "C" void detail_UpdateBufferAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void);
       extern "C" void UpdateBufferAllPlayers__Q46nw4hbm3snd6detail10StrmPlayerFv(void);
 extern "C" s32 DVDGetDriveStatus(void);
@@ -2979,7 +2979,7 @@ extern "C" s32 prepareStrmPlayer(void *player, void *bufferPool, s32 offsetType,
     if (bufferPool == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x5A, sBufferPoolNotNullMsg);
     if (*((u8 *)player + 0x48))
-        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(player);
+        forceStopStrmPlayer(player);
     InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(player, priority);
     *(s32 *)((char *)player + 0x8C) = offsetType;
     *(s32 *)((char *)player + 0x90) = (s32)length;
@@ -2990,7 +2990,7 @@ extern "C" s32 prepareStrmPlayer(void *player, void *bufferPool, s32 offsetType,
     enum Result { RESULT_SUCCESS = 0, RESULT_FAILED = 1, RESULT_CANCELED = 2, RESULT_ASYNC = 3, RESULT_RETRY = 4 };
     switch ((Result)result) {
     case RESULT_FAILED:
-        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(player);
+        forceStopStrmPlayer(player);
         break;
     case RESULT_SUCCESS:
     case RESULT_ASYNC:
@@ -3072,11 +3072,11 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
     #undef NULL_POINTER_MSG
 }
 #pragma pop
-extern "C" void ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
+extern "C" void forceStopStrmPlayer(void *);
 // Force-stops the StrmPlayer when its active flag (+0x48) is still set.
 /* Force-stop this stream player (StrmPlayer::ForceStop) only while its active flag (byte +0x48, mActiveFlag) is set. */ extern "C" void forceStopStrmPlayerIfActive(void *strmPlayer) {
     if (*(u8 *)((u8 *)strmPlayer + 0x48) != 0) {
-        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(strmPlayer);
+        forceStopStrmPlayer(strmPlayer);
     }
 }
 
@@ -3217,7 +3217,7 @@ extern "C" const char lbl_80326838[];
 extern "C" u8 lbl_80415080[];
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs off
-extern "C" void ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(void* self);
+extern "C" void forceStopStrmPlayer(void* self);
 
 #pragma opt_common_subs reset
 extern "C" void NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv(bool success, const void* header, void* player);
