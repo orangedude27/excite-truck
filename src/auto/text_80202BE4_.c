@@ -66,7 +66,6 @@ extern ViewMatrix sCurrentViewMatrix;
 extern void drawShadowMapPasses(s32);
 extern void fn_80203380(void*);
 extern void drawMapMeshQuads(s32, u8*, s32, s32, f32, f32);
-
 extern u16 sRequestedBlendMode;
 extern f32 lbl_80563124, lbl_8056312C;
 extern void setRequestedBlendMode802D3ECC(u16);
