@@ -232,7 +232,6 @@ void checkArtListNotStarted(void) {
 }
 #pragma scheduling on
 /* Flush the remaining art-resource list, logging each removal and freeing the entries. */ void releaseAllArt(void) {
-    /* Flush the remaining art-resource list, logging each removal and freeing the entries. */
     if (sArtList != 0)
         Abend_Log(artCleanupLogMsg);
     while (sArtList != 0) {
