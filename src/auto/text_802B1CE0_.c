@@ -441,7 +441,7 @@ void **appendMaterialListEntry(void *list, void **__restrict value) {
 #pragma pop
 
 extern char lbl_8034A2E8[];
-extern char lbl_8055CDD8;
+extern char clumpyKeyStr;
 extern void *operatorNew(int, const char *);
 extern void shuffleIntArray(int *, int);
 extern void *constructObjectPlacer(void *, void *);
@@ -481,7 +481,7 @@ extern "C" void *constructObjectSetPlacer(void *arg0, void *arg1, void *arg2) {
         q++;
     }
     shuffleIntArray((int *)((char *)arg0 + 8), 0x80);
-    *(char *)((char *)arg0 + 5) = ((Obj *)arg1)->v10(&lbl_8055CDD8, 1);
+    *(char *)((char *)arg0 + 5) = ((Obj *)arg1)->v10(&clumpyKeyStr, 1);
     *(char *)((char *)arg0 + 4) = *(char *)((char *)arg0 + 5);
     for (j = 0; (item = ((Obj *)arg1)->v22(j)) != 0; j++) {
         if (isMaterialItemObject(item) != 0) {
