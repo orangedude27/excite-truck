@@ -863,7 +863,7 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
   *((float *) (p + 0x50)) = yz + wx;
   *((float *) (p + 0x5c)) = d2;
 }
-extern float sOneConst, sZeroConst, lbl_80562448;
+extern float sOneConst, sZeroConst, upDotBlowupLimit;
 extern void evaluateMovePathPosition(void *, float *);
 extern void startNextCameraMove(void *);
 extern void slerpCameraMoveRotation(void *, float *);
@@ -883,7 +883,7 @@ extern float PSVECDotProduct(void *, void *);
     *(float *)(camera + 0x124) *= one - blend;
     *(float *)(camera + 0x128) *= one - blend;
     *(float *)(camera + 0x12C) *= one - blend;
-    if (PSVECDotProduct(camera + 0x118, camera + 0x118) > lbl_80562448) {
+    if (PSVECDotProduct(camera + 0x118, camera + 0x118) > upDotBlowupLimit) {
         side = sZeroConst;
         up = sOneConst;
         *(float *)(camera + 0x118) = side;
