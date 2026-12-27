@@ -692,6 +692,9 @@ void drDrawSurfLayout27(void *arg0) {
 }
 #pragma push
 #pragma processor 750
+/* Layout-15 drawer: skinned positions — each 0x10-byte source carries two bone-matrix
+ * indices (+0xC/+0xD, >>2 selects a 0x30-byte matrix in gBoneMatrixTable) and u8
+ * weights; blend the two matrix transforms into a fresh position array. */
 void drDrawSurfLayout15(struct SurfDraw *surface) {
     extern f32 gBoneMatrixTable[];
     register u8 *src;
