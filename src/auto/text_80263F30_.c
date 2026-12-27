@@ -1237,9 +1237,9 @@ void startFadeInTrail(void) {
     activateTrailByName(sFadeInTrailName);
 }
 
-/* Fade-in trail callback: run the uiAnime script value pass, then when the "fade_in" trail has finished (status 2) request the fade result 0 and skip the next speaker-volume refresh. */ void updateFadeInTrail(void) {
-    /* Fade-in callback: after updating the trail manager, if the "fade_in" trail exists
-       but is no longer active (status 2), set the completion flags. */
+/* Fade-in trail callback: after the uiAnime value pass, if the "fade_in" trail has finished
+ * (status 2) request the fade result 0 and skip the next speaker-volume refresh. */
+void updateFadeInTrail(void) {
     uiAnimeScriptGetSetValue();
     if (getTrailStatusByName(sFadeInTrailName) == 2) {
         requestSpeakerRefreshSkip();
