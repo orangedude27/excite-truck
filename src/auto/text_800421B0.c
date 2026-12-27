@@ -235,15 +235,21 @@ typedef struct {
   }
 
 typedef struct _GXLightObjImpl {
-      char UNK_0x0[0xC];
-      char UNK_0xC[0x4];
-      f32 aa;
-      f32 ab;
-      f32 ac;
-      f32 ka;
-      f32 kb;
-      f32 kc;
-  } GXLightObjImpl;
+    char UNK_0x0[0xC];
+    GXColor color; // at 0xC
+    f32 aa;        // at 0x10
+    f32 ab;
+    f32 ac;
+    f32 ka;
+    f32 kb;
+    f32 kc;
+    f32 posX;      // at 0x28
+    f32 posY;
+    f32 posZ;
+    f32 dirX;      // at 0x34
+    f32 dirY;
+    f32 dirZ;
+} GXLightObjImpl;
 
   typedef enum _GXDistAttnFn {
       GX_DA_OFF,
@@ -906,6 +912,7 @@ void GXLoadLightObjImm(void *arg0, s32 arg1) {
     volatile double *fifo64 = (volatile double *)0xCC008000;
     const double *src = (const double *)((char *)arg0 + 0x10);
     unsigned int count = 31 - __cntlzw(arg1);
+
     *fifo8 = 0x10;
     fifo32[0] = (((count & 7) << 4) + 0x600) | 0xF0000;
     fifo32[0] = *(unsigned int *)((char *)arg0 + 0xC);
