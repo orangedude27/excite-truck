@@ -166,57 +166,66 @@ void drawShadowMapPasses(s32 shadowMapTexSlot) {
 }
 
 #pragma scheduling invalid_target
-void fn_80202D50(f32 *arg0) {
-    f32 y, mag, inv, ny, lo, t, th;
+/* Choose the numbered map texture ("imap%d.tex") that matches the camera's pitch, blending
+ * it with its neighbour: normalize the view direction in place, take its elevation angle in
+ * degrees (180 * asin(clamped y) / pi), walk gNumberedTextureList — which holds a
+ * (texture, angle) pair per registered imap — to the first entry whose angle is above that,
+ * and blend that texture with the previous one by where the angle falls between the two. The
+ * blended texture becomes the bump/environment map; past the last entry the last texture is
+ * used alone. */
+#pragma scheduling invalid_target
+void fn_80202D50(f32 *direction) {
+    f32 y, mag, inv, ny, lo, blend, pitchDegrees;
     register lbl_8048897C_entry *e;
-    s32 i, n, r;
-    lbl_8048897C_entry *a;
-    lbl_8048897C_entry *b;
-    s32 ha, hb;
+    s32 i, n, texSlot;
+    lbl_8048897C_entry *above;
+    lbl_8048897C_entry *below;
+    s32 aboveTexSlot;
+    s32 belowTexSlot;
     f32 temp;
     f32 temp2;
 
-    mag = PSVECMag(arg0);
+    mag = PSVECMag(direction);
     mag = (mag > lbl_805630D8) ? mag : lbl_805630D8;
     inv = lbl_805630D4 / mag;
-    temp = arg0[0] * inv;
+    temp = direction[0] * inv;
     lo = lbl_805630CC;
-    y = arg0[1] * inv;
-    arg0[0] = temp;
+    y = direction[1] * inv;
+    direction[0] = temp;
     temp2 = -y;
     ny = temp2;
-    arg0[1] = y;
-    arg0[2] = arg0[2] * inv;
+    direction[1] = y;
+    direction[2] = direction[2] * inv;
     ny = (lo > ny) ? lo : ny;
-    th = (lbl_805630DC * (f32)asinThunk(ny)) / lbl_805630E0;
-    r = 0;
+    pitchDegrees = (lbl_805630DC * (f32)asinThunk(ny)) / lbl_805630E0;
+    texSlot = 0;
     for (i = 1, e = gNumberedTextureList.ptr + 1; i < gNumberedTextureList.count; e++, i++) {
   f32 temp3;
         temp3 = (f32)e->w1;
-        if (temp3 > th) {
+        if (temp3 > pitchDegrees) {
             register f32 u = lbl_805630D4;
             f32 fa, fb;
-            a = gNumberedTextureList.ptr + i;
-            b = gNumberedTextureList.ptr + (i - 1);
-            fa = (f32)a->w1;
-            fb = (f32)b->w1;
-            t = (th - fb) / (fa - fb);
-            u = (u < t) ? u : t;
+            above = gNumberedTextureList.ptr + i;
+            below = gNumberedTextureList.ptr + (i - 1);
+            fa = (f32)above->w1;
+            fb = (f32)below->w1;
+            blend = (pitchDegrees - fb) / (fa - fb);
+            u = (u < blend) ? u : blend;
             u = (u > lbl_805630CC) ? u : lbl_805630CC;
-            t = lbl_805630CC + u * lbl_805630D4;
-            ha = ((s32 (*)(s32))getTextureSlotTexObj)(a->w0);
-            hb = ((s32 (*)(s32))getTextureSlotTexObj)(b->w0);
+            blend = lbl_805630CC + u * lbl_805630D4;
+            aboveTexSlot = ((s32 (*)(s32))getTextureSlotTexObj)(above->w0);
+            belowTexSlot = ((s32 (*)(s32))getTextureSlotTexObj)(below->w0);
             ((void (*)(s32, s32, s32, f32))drBlendTextures)(
-                ((s32 (*)(s32))getTextureSlotTexObj)(sImapSlot), hb, ha, t);
-            r = ((s32 (*)(s32))getTextureSlotTexObj)(sImapSlot);
+                ((s32 (*)(s32))getTextureSlotTexObj)(sImapSlot), belowTexSlot, aboveTexSlot, blend);
+            texSlot = ((s32 (*)(s32))getTextureSlotTexObj)(sImapSlot);
             break;
         }
     }
-    if (r == 0) {
+    if (texSlot == 0) {
         s32 idx = gNumberedTextureList.count - 1;
-        r = ((s32 (*)(s32))getTextureSlotTexObj)(gNumberedTextureList.ptr[idx].w0);
+        texSlot = ((s32 (*)(s32))getTextureSlotTexObj)(gNumberedTextureList.ptr[idx].w0);
     }
-    gxSetBumpMapGfxState(r);
+    gxSetBumpMapGfxState(texSlot);
 }
 
 #pragma push
