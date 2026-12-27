@@ -459,9 +459,8 @@ extern "C" const f32 lbl_8056173C;
 #pragma scheduling on
 #pragma dont_inline reset
 #define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
-/* Free the object through the C++ deallocator when deleteFlag is positive, then return it. */ s32 deleteTrivialObjectIfDeleting6(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object through the
-     * deallocator when deleteFlag is positive, then return the object pointer. */
+/* CodeWarrior deleting-destructor helper: free the object through the deallocator when deleteFlag is positive, then return the object pointer. */
+s32 deleteTrivialObjectIfDeleting6(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         freeCppObject();
     }
