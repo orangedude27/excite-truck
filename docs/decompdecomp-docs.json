@@ -1,0 +1,44 @@
+{
+ "format": 2,
+ "game": null,
+ "pages": {
+  "os-font-text-rendering": {
+   "title": "OS font text rendering",
+   "topic": "other",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/os-font-text-rendering.md",
+   "updated_at": 1798347548.038233,
+   "open_to_agents": true,
+   "sha256": "8c7b4e6b0b6765a53833ca0aea3b89bfac2adf549fb449992d16fcd041f5e754",
+   "cites": {
+    "GetFontCode": {
+     "code": "",
+     "matched": true
+    },
+    "OSFatal": {
+     "code": "",
+     "matched": true
+    },
+    "OSGetFontEncode": {
+     "code": "",
+     "matched": true
+    },
+    "OSGetFontTexel": {
+     "code": "",
+     "matched": true
+    },
+    "ParseStringS": {
+     "code": "",
+     "matched": true
+    },
+    "ScreenReport": {
+     "code": "",
+     "matched": true
+    }
+   }
+  }
+ },
+ "generated": [
+  "docs/README.md"
+ ]
+}
