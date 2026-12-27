@@ -1204,7 +1204,9 @@ extern float texBlendScale;
 #pragma pop
 
 #pragma opt_common_subs off
-void writeTexelNibble(register void *arg0, register int arg1, register int arg2, register int arg3)
+/* Writes one 4-bit palette index (nibble) at texel (x, y) of a mip-0 C4 GX texture,
+   merging it into the existing byte without disturbing the other nibble. */
+void writeTexelNibble(register void *tex, register int x, register int y, register int nibble)
 {
   register int mip;
   register int wrap;
@@ -1213,18 +1215,18 @@ void writeTexelNibble(register void *arg0, register int arg1, register int arg2,
   unsigned int value;
   int base;
   unsigned char temp;
-  mip = GXGetTexObjMipMap(((char *) arg0) + 0x24);
-  wrap = GXGetTexObjWrapS(((char *) arg0) + 0x24) & (0xFFFF & 0xFFu);
-  GXGetTexObjWrapT(((char *) arg0) + 0x24);
-  base = ((int) GXGetTexObjFmt(((char *) arg0) + 0x24)) - 0x40000000;
+  mip = GXGetTexObjMipMap(((char *) tex) + 0x24);
+  wrap = GXGetTexObjWrapS(((char *) tex) + 0x24) & (0xFFFF & 0xFFu);
+  GXGetTexObjWrapT(((char *) tex) + 0x24);
+  base = ((int) GXGetTexObjFmt(((char *) tex) + 0x24)) - 0x40000000;
   if (mip == 0)
   {
-    tile = (arg1 / 8) + ((arg2 / 8) * (wrap / 8));
+    tile = (x / 8) + ((y / 8) * (wrap / 8));
     base += tile << 5;
-    pixel = (((arg1 % 8) + ((arg2 % 8) * 8)) * 4) / 8;
-    temp = (unsigned char) arg3;
+    pixel = (((x % 8) + ((y % 8) * 8)) * 4) / 8;
+    temp = (unsigned char) nibble;
     value = temp;
-    if ((arg1 & 1) == 0)
+    if ((x & 1) == 0)
     {
       unsigned char old = *((unsigned char *) (pixel + base));
       *((unsigned char *) (pixel + base)) = (unsigned char) ((value & 0xF0) | (old & 0x0F));
