@@ -12,6 +12,7 @@
 #define OPTIONS_FILE_VERSION 2  // the "version 2" line a file starts with
 #define OPTIONS_MAX_ENTRIES 500 // options the table holds (0x1F4)
 #define OPTIONS_LINE_SIZE 0x100 // line buffer readOptionsFile reads into
+#define OPTIONS_RECORD_TAG 0x4F505473 // 'OPTs': the memcard record the options table is saved in
 
 // The "[SECTION]" an option was written under.  optionSectionFromName turns a section
 // name into one of these (the 17 names are in sOptionSectionNames) and answers
