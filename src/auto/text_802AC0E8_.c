@@ -649,9 +649,9 @@ void fn_802AD414(void *arg0, float farg0)
     for (; inner < (count - 1); inner++)
     {
       float a = *((volatile float *) (((char *) (*((struct Entry **) (group + 8)))) + byteOffset));
-      float b = (*((struct Entry **) (group + 8)))[inner + 1].lower;
+      struct Entry *next = &(*((struct Entry **) (group + 8)))[inner + 1];
       char *entry = ((char *) (*((struct Entry **) (group + 8)))) + byteOffset;
-      if ((farg0 >= a) && (farg0 <= (base + b)))
+      if ((farg0 >= a) && (farg0 <= (base + next->lower)))
       {
         int idx = *((int *) group);
         char *records = *((char **) (((char *) arg0) + 0x20));
@@ -677,7 +677,7 @@ void fn_802AD414(void *arg0, float farg0)
 extern float lbl_80564AB4, lbl_80564ACC, lbl_80564AD0, lbl_80564AD4, lbl_80564AD8, lbl_80564AC0;
 extern char lbl_8055CD68;
 extern int setViewRangeEnabled(int);
-extern void fn_8012F57C(float *, void *, void *, float);
+extern void slerpQuat(float *, void *, void *, float);
 extern void DrawList_setAlpha(void);
 extern void DrawList_resetAlpha(void);
 extern void MRModel_SetInstanceTransform(int, float *);
@@ -775,7 +775,7 @@ void evaluateAnimAtTime(void *arg0, int arg1, float t)
         {
           f23 = one - ((one - f23) * (one - f23));
         }
-        fn_8012F57C(sp30, a + 0x20, b + 0x20, f23);
+        slerpQuat(sp30, a + 0x20, b + 0x20, f23);
         sp20[2] = (*((float *) (a + 0x1C))) + (f23 * ((*((float *) (b + 0x1C))) - (*((float *) (a + 0x1C)))));
         sp20[1] = (*((float *) (a + 0x18))) + (f23 * ((*((float *) (b + 0x18))) - (*((float *) (a + 0x18)))));
         sp20[0] = (*((float *) (a + 0x14))) + (f23 * ((*((float *) (b + 0x14))) - (*((float *) (a + 0x14)))));

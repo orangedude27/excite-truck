@@ -30,7 +30,7 @@ extern float secondsPerTick;
 extern double intToDoubleMagic;
 extern float splineTimeScale;
 extern float *getMoveBlendParams(void);
-extern void fn_8012F57C(int, void *, void *, float);
+extern void slerpQuat(int, void *, void *, float);
 #pragma dont_inline on
 /* Integrate one axis of constant-acceleration motion over dt: pos + vel*dt + 0.5*accel*dt^2 (halfConst is 0.5f). */ float integrateAccelerationAxis(float pos, float vel, float accel, float dt) {
     float half = halfConst * accel;
@@ -723,14 +723,14 @@ extern "C" void startNextCameraMove(void *arg0)
  * fromKey/toKey are animation keyframe records: +4 is the tick stamp and +0x2A
  * the four-float quaternion. tickGapToTime converts tick gaps to time, so the
  * ratio here is (elapsed from the earlier key) / (span between the two keys);
- * that 0..1 factor feeds fn_8012F57C's quaternion slerp into outQuat. */
+ * that 0..1 factor feeds slerpQuat's quaternion slerp into outQuat. */
 float slerpMoveRotation(int outQuat, const void *fromKey, void *toKey, int nowTick) {
     float blend;
     float span;
     span = tickGapToTime(*(int *)((char *)toKey + 4), *(const int *)((const char *)fromKey + 4));
     blend = tickGapToTime(nowTick, *(const int *)((const char *)fromKey + 4));
     blend /= span;
-    fn_8012F57C(outQuat, (char *)fromKey + 0x2A, (char *)toKey + 0x2A, blend);
+    slerpQuat(outQuat, (char *)fromKey + 0x2A, (char *)toKey + 0x2A, blend);
     return blend;
 }
 #pragma pop
@@ -799,7 +799,7 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
   slerpMoveRotation((int) a, data + 0x4d, data, time);
   data = *((char **) (p + 0x2700));
   slerpMoveRotation((int) b, data + 0x9a, data + 0x4d, time);
-  fn_8012F57C((int) q, b, a, *((float *) (p + 0x2738)));
+  slerpQuat((int) q, b, a, *((float *) (p + 0x2738)));
   m = (float (*)[3]) (p + 0x3c);
   thr = sZeroConst;
   m00 = *((volatile float *) (&m[1 * 0][0]));
@@ -842,7 +842,7 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
     rotp[j] = (mi[j] + mj[i]) * scale;
     rotp[k] = scale * (mi[k] + mk[i]);
   }
-  fn_8012F57C((int) q, rot, q, blend);
+  slerpQuat((int) q, rot, q, blend);
   x = q[0]; y = q[1]; z = q[2]; w = (0, q[3]);
   x2 = x + x; y2 = y + y; z2 = z + z;
   xx = x * x2; yy = y * y2; zz = z * z2;

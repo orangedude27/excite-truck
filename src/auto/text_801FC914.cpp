@@ -632,14 +632,14 @@ static inline void MatrixMul801FD5E8(float* dst, const float* left, const float*
     }
 }
 
-extern "C" void fn_8012F57C(float*, void*, void*, float);
+extern "C" void slerpQuat(float*, void*, void*, float);
 extern "C" float lbl_80563030;
 #pragma push
 #pragma scheduling on
 extern "C" void fn_801FD320(void *arg0, float t)
 {
   float q[4];
-  fn_8012F57C(q, ((char *) arg0) + 0x44, ((char *) arg0) + 0x54, t);
+  slerpQuat(q, ((char *) arg0) + 0x44, ((char *) arg0) + 0x54, t);
   volatile float *pq = q;
   register float z;
   register float y;

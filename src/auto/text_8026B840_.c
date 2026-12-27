@@ -3,7 +3,7 @@
 extern s32 getCameraSubject(s32);
 extern void *getRegisteredObject(s32);
 extern void transformPoint(void *, void *, void *);
-extern void fn_8012F57C(f32 *, f32 *, f32 *, f32);
+extern void slerpQuat(f32 *, f32 *, f32 *, f32);
 extern f32 getGroundHeightAt(f32 *, f32, f32);
 extern f64 mslSqrt(f64);
 extern void Abend_Panic(const char *, ...);
@@ -1142,7 +1142,7 @@ void fn_8026C014(s32 arg0, void *arg1) {
                                 (&(*(f32 *)(localFrame + (0x100 - 0x10))))[temp_r5_3] = temp_f2_7 * ((*(f32 *)((u8 *)temp_r28_3 + temp_r23)) + (*(f32 *)((u8 *)temp_r26 + temp_r24)));
                             }
                             if (temp_r27 == (s32) (*(s32 *)((u8 *)(globalBase) + (0x50)))) {
-                                fn_8012F57C(&(*(f32 *)(localFrame + (0xf0 - 0x10))), (f32 *)(globalBase + 0x30), &(*(f32 *)(localFrame + (0x100 - 0x10))), lbl_80563E0C);
+                                slerpQuat(&(*(f32 *)(localFrame + (0xf0 - 0x10))), (f32 *)(globalBase + 0x30), &(*(f32 *)(localFrame + (0x100 - 0x10))), lbl_80563E0C);
                                 if (!((s32)cameraFlags & 2)) {
                                     temp_f2_8 = 2.0f * (*(f32 *)(localFrame + (0xf0 - 0x10)));
                                     temp_f11 = 2.0f * (*(f32 *)(localFrame + (0xf4 - 0x10)));

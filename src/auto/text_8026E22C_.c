@@ -8,7 +8,7 @@ extern const f32 sdata2One;
 extern const f32 floatEpsilonConst;
 extern f32 lbl_80563E28;
 extern double mslSqrt(double);
-extern void fn_8012F57C(float *, float *, float *, float);
+extern void slerpQuat(float *, float *, float *, float);
 
 static inline void mtx_to_quat(float m[3][3], float *q) {
     float sum = m[0][0] + m[1][1] + m[2][2];
@@ -45,7 +45,7 @@ void fn_8026E22C(float *out, const float *a, const float *b, float t) {
     float q[4], av[4], bv[4];
     mtx_to_quat((float (*)[3])a, av);
     mtx_to_quat((float (*)[3])b, bv);
-    fn_8012F57C(q, av, bv, t);
+    slerpQuat(q, av, bv, t);
     {
         float x = q[0], y = q[1], z = q[2], w = q[3];
         float xx = x * (2 * x), yy = y * (2 * y), zz = z * (2 * z);

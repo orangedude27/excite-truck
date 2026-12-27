@@ -164,7 +164,7 @@ extern f32 lbl_805629C8;
 extern s32 sPendingBannerState[3];
 extern f32 s_floatEpsilon[];
 extern double mslSqrt(float);
-extern void fn_8012F57C(float *, float *, float *, float);
+extern void slerpQuat(float *, float *, float *, float);
 extern f32 sOneFloat, lbl_80562974;
 static inline void mtx_to_quat(float m[3][3], float *q) {
     register float *dst asm("r31");
@@ -220,7 +220,7 @@ void fn_801C2FF4(float *out, float *a, float *b, float weight)
   float tv[3];
   mtx_to_quat((float (*)[3]) a, av);
   mtx_to_quat((float (*)[3]) b, bv);
-  fn_8012F57C(q, av, bv, weight);
+  slerpQuat(q, av, bv, weight);
   {
     float x = q[0];
     float y = q[1];
@@ -1035,6 +1035,13 @@ extern char lbl_80437E30[];
 #pragma cplusplus on
 extern "C" void fn_801C56AC(void)
 {
+  struct DeitySlot {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void *getPath(void);
+  };
   char *cfg;
   s32 i;
   void *obj;
@@ -1060,10 +1067,7 @@ extern "C" void fn_801C56AC(void)
     setTruckFloat25E8(obj, 1.0f);
     resetCarGearDir(obj);
     setTruckSteerValue(obj, 0.0f);
-    {
-      void *slot = getDeitySlotThunk(i);
-      vobj = ((void *(*)(void *)) (*((void ***) slot))[6])(slot);
-    }
+    vobj = ((DeitySlot *) getDeitySlotThunk(i))->getPath();
     buf[6] = *((float *) (((u8 *) obj) + 0x60));
     buf[7] = *((float *) (((u8 *) obj) + 0x68));
     pathFollowerStepThunk(vobj, &buf[6]);
@@ -1172,7 +1176,8 @@ extern "C" void fn_801C56AC(void)
           v1 = (1.0f < v1) ? (1.0f) : (v1);
           v1 = (v1 > 0.0f) ? (v1) : (0.0f);
           setTruckBrakeValue(obj, v1);
-          base = (*((float *) (((u8 *) obj2) + 0x25D4))) + (0.5f * ((*((float *) (cfg + 8))) - (*((float *) (((u8 *) obj2) + 0x25D4)))));
+          base = *((float *) (((u8 *) obj2) + 0x25D4));
+          base += 0.5f * ((*((float *) (cfg + 8))) - base);
           if (var_f23 > 0.0f)
           {
             var_f23 = base + (0.5f * (var_f23 * (*((float *) (cfg + 8)))));

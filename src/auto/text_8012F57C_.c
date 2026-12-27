@@ -18,12 +18,12 @@ extern float s_floatEpsilon[];
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
-void fn_8012F57C(float *out, float *a, const float *b, float t)
+void slerpQuat(float *out, float *a, const float *b, float t)
 {
   float qa[4];
   float qb[4];
-  float d;
   float s;
+  float d;
   float ang;
   float w;
   float u;
@@ -37,13 +37,16 @@ void fn_8012F57C(float *out, float *a, const float *b, float t)
     a[2] = a[2] * lbl_805612BC;
     a[3] = a[3] * lbl_805612BC;
   }
-  s = mslSqrt(__fabs(lbl_805612C0 - d * d));
+  {
+    float tmp = (float)__fabs(lbl_805612C0 - d * d);
+    s = mslSqrt(tmp);
+  }
   if ((float)__fabs(s) < s_floatEpsilon)
   {
-    float a0 = a[0];
-    float a1 = a[1];
-    float a2 = a[2];
     float a3 = a[3];
+    float a2 = a[2];
+    float a1 = a[1];
+    float a0 = a[0];
     out[0] = a0;
     out[1] = a1;
     out[2] = a2;
@@ -51,11 +54,11 @@ void fn_8012F57C(float *out, float *a, const float *b, float t)
     return;
   }
   ang = atan2Thunk(s, d);
-  d = lbl_805612C0 / s;
+  s = lbl_805612C0 / s;
   w = (float)sin((lbl_805612C0 - t) * ang);
-  w = d * w;
+  w = s * w;
   u = (float)sin(t * ang);
-  u = d * u;
+  u = s * u;
   qa[0] = a[0] * w;
   qa[1] = a[1] * w;
   qa[2] = a[2] * w;
