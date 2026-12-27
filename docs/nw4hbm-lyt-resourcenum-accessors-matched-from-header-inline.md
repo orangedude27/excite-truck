@@ -29,7 +29,7 @@ back to back at `0x800D8720`-`0x800D87A3`, immediately before `__as__Q36nw4hbm3l
 
 | address | recorded symbol | header method |
 | --- | --- | --- |
-| `0x800D8720` | [getTexMapNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexMapNum]]") | `GetTexMapNum` |
+| `0x800D8720` | [MaterialResourceNumGetTexMapNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[MaterialResourceNumGetTexMapNum]]") | `GetTexMapNum` |
 | `0x800D872C` | [getTexSrtNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexSrtNum]]") | `GetTexSRTNum` |
 | `0x800D8738` | [getTexCoordGenNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexCoordGenNum]]") | `GetTexCoordGenNum` |
 | `0x800D8744` | [getChanCtrlNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getChanCtrlNum]]") | `GetChanCtrlNum` |

@@ -10,6 +10,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Contest high-score records: the stat-record table, lookup and ranking](contest-high-score-records-the-stat-record-table-lookup-and.md)
 - [GX scene lighting](gx-scene-lighting.md)
 - [JumpCam feedback SFX system](jumpcam-feedback-sfx-system.md)
+- [Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)](material-sets-and-object-spawners-objectsetplacer-objectplac.md)
 - [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)

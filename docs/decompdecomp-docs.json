@@ -588,13 +588,56 @@
    "file": "docs/lyt-material-resource-block-mat1-packed-counts-and-the-varia.md",
    "updated_at": 1798355707.6773348,
    "open_to_agents": true,
-   "sha256": "58ded1e03858a830168c91a58a5b3a66f04a75f83c2c40232d7f674db90910bf",
+   "sha256": "063898b6e91090671791ba0aa93bf79cdd7e7e62244a58dfe68a6bc30e1ef118",
    "cites": {
-    "getTexMapNum": {
+    "MaterialResourceNumGetTexMapNum": {
      "code": "",
      "matched": true
     },
     "__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
+  "material-sets-and-object-spawners-objectsetplacer-objectplac": {
+   "title": "Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/material-sets-and-object-spawners-objectsetplacer-objectplac.md",
+   "updated_at": 1798361858.2366185,
+   "open_to_agents": true,
+   "sha256": "92f79a253cf656ced5453934daad79560ccfb5edaed7451a95b307034f7509c5",
+   "cites": {
+    "appendMaterialItemEntry": {
+     "code": "",
+     "matched": true
+    },
+    "buildMatListFromModel": {
+     "code": "",
+     "matched": true
+    },
+    "buildObjectSpawnList": {
+     "code": "",
+     "matched": false
+    },
+    "constructObjectPlacer": {
+     "code": "",
+     "matched": false
+    },
+    "constructObjectSetPlacer": {
+     "code": "",
+     "matched": true
+    },
+    "isMaterialItemObject": {
+     "code": "",
+     "matched": true
+    },
+    "shuffleIntArray": {
+     "code": "",
+     "matched": true
+    },
+    "shuffleSpawnList": {
      "code": "",
      "matched": true
     }
@@ -733,7 +776,7 @@
    "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
    "updated_at": 1798359842.7493083,
    "open_to_agents": true,
-   "sha256": "26e09613999e27ace55014d988ed3d5e4223c33a9f555ed1c7ce6311164d8028",
+   "sha256": "52bfdd41fe3dcb40e7c18de484fb2cd9087ec63cbb29b7f72620159de7c49a01",
    "cites": {
     "getChanCtrlNum": {
      "code": "",
@@ -759,7 +802,7 @@
      "code": "",
      "matched": true
     },
-    "getTexMapNum": {
+    "MaterialResourceNumGetTexMapNum": {
      "code": "",
      "matched": true
     },
