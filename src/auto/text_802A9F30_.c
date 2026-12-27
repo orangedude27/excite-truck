@@ -1038,7 +1038,6 @@ void fn_802AB770(int arg0) {
     extern int setModelColor(int);
     extern void getViewScaleRange(int *, int *, int *);
     extern void setViewScaleRange(float, float, float);
-    char *state;
     int obj;
     unsigned char green;
     unsigned char red;
@@ -1051,18 +1050,17 @@ void fn_802AB770(int arg0) {
     int angleBelowLimit;
     int angleWithinLimit;
     int active;
-    state = (char *)(arg0 * 0x108 + gCarEffectEntries);
-    {
-        int snap = GetCarSnapshot(arg0);
-        delta = readFrameTime();
-        if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon)) {
-            red = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0x8C, 0xFF);
-            green = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xFA, 0xFF);
-            blue = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xF0, 0xFF);
-            *(int *)(state + 0xE8) = (int)(0xFF000000u | ((unsigned int)blue << 16) | ((unsigned int)green << 8) | (unsigned int)red);
-        }
-        angle = *(float *)((char *)snap + 0x4C);
+    char *state;
+    state = (char *)(gCarEffectEntries + arg0 * 0x108);
+    obj = GetCarSnapshot(arg0);
+    delta = readFrameTime();
+    if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon)) {
+        red = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0x8C, 0xFF);
+        green = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xFA, 0xFF);
+        blue = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xF0, 0xFF);
+        *(int *)(state + 0xE8) = (int)(0xFF000000u | ((unsigned int)blue << 16) | ((unsigned int)green << 8) | (unsigned int)red);
     }
+    angle = *(float *)((char *)obj + 0x4C);
     if (gUseFixedWaveAngle != 0) angle = sFixedWaveAngle;
     if (*(float *)(state + 0xE4) > sEffectHalf)
         *(float *)(state + 0xE4) = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
