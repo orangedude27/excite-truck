@@ -947,7 +947,7 @@ extern void hudDrawWidgetPair(void *, void *, s32);
 extern f32 sin(f32);
 extern f64 lbl_80560128;
 extern f32 constFloatZero, constFloatOne, constFloatHalf;
-extern f32 dimQuadLeft, dimQuadTop, lbl_80560148, lbl_8056014C;
+extern f32 dimQuadLeft, dimQuadTop, dimQuadWidth, lbl_8056014C;
 extern f32 lbl_80560150, lbl_80560154, lbl_80560158, lbl_8056015C;
 extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
 extern u32 lbl_802ED6A8[];
@@ -991,7 +991,7 @@ extern "C" void fn_800066B4(void *arg0) {
     }
     getHudScreenCenterX();
     getScreenLayoutVerticalCentre();
-    drawSolidQuad(0x7F000000, dimQuadLeft, dimQuadTop, lbl_80560148, lbl_8056014C + (f32)(two - 2));
+    drawSolidQuad(0x7F000000, dimQuadLeft, dimQuadTop, dimQuadWidth, lbl_8056014C + (f32)(two - 2));
     obj = *(void **)((u8 *)arg0 + 0x1C);
     if (obj) ((void (*)(void *, void *, void *, s32))hudDrawWidgetPair)(obj, base + 0x1B4, base + 0x1C0, 0);
     f = (f32)KERNEL_GetTimeMs();
