@@ -108,27 +108,25 @@ extern f32 lbl_80560C20;
 
 void select_1obj_continue_head(void *arg0, void *arg1)
 {
-  typedef struct { s16 x; s16 y; u16 size; u16 pad; } DpdIn;
-  typedef struct { f32 x; f32 y; s8 state; u8 flag; u16 pad; } DpdOut;
-  DpdIn *input = (DpdIn *)(((u8 *) arg1) + 0x20);
-  DpdOut *output = (DpdOut *)(((u8 *) arg0) + 0xEC);
+  u8 *input = ((u8 *) arg1) + 0x20;
+  u8 *output = ((u8 *) arg0) + 0xEC;
   do
   {
-    if (input->size != 0)
+    if ((*((u16 *) (input + 4))) != 0)
     {
-      output->x = (0.001953125f * (f32)input->x) - 0.9990234375f;
-      output->y = (0.001953125f * (f32)input->y) - 0.7490234375f;
-      output->state = 0;
-      output->flag = 0;
+      *((f32 *) (output + 0)) = (0.001953125f * ((f32) (*((s16 *) (input + 0))))) - 0.9990234375f;
+      *((f32 *) (output + 4)) = (0.001953125f * ((f32) (*((s16 *) (input + 2))))) - 0.7490234375f;
+      output[8] = 0;
+      output[9] = 0;
     }
     else
     {
-      output->state = -1;
+      ((s8 *)output)[8] = -1;
     }
-    output--;
-    input--;
+    output -= 0xC;
+    input -= 8;
   }
-  while (output >= (DpdOut *)(((u8 *) arg0) + 0xC8));
+  while (((u8 *)arg0 + 0xC8) <= output);
 }
 
 extern f32 lbl_80558EB8;
@@ -437,28 +435,33 @@ s32 select_1obj_first(void *arg0)
 
 extern f32 lbl_8055D988, lbl_8055D98C, lbl_80560BDC;
 void calc_dpd_variable(void *arg0, s8 arg1) {
-    struct Pair { f32 x, y; }; u8 *p=(u8*)arg0; struct Pair pos, delta; f32 mag,scale,t,k,value;
+    struct Pair { f32 x, y; }; u8 *p=(u8*)arg0; struct Pair pos, delta; f32 mag,scale,t,k;
     if(arg1==0){VFIELD(p,0x84)=0;return;}
     pos.x=FIELD(p,0xB4)*FIELD(p,0x3A4)+FIELD(p,0xB8)*FIELD(p,0x3A8);
     pos.y=FIELD(p,0xB8)*FIELD(p,0x3A4)-FIELD(p,0xB4)*FIELD(p,0x3A8);
-    if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;
-  struct Pair *temp;temp = (struct Pair *)(p+0x34); *temp=pos;*(struct Pair *)(p+0x3C)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x44)=zero;}
+    if((s8)VFIELD(p,0x84)==0){f32 zero=0.0f;*(struct Pair *)(p+0x34)=pos;*(struct Pair *)(p+0x3C)=*(struct Pair *)&lbl_8055D988;FIELD(p,0x44)=zero;}
     else {delta.x=pos.x-FIELD(p,0x34);delta.y=pos.y-FIELD(p,0x38);mag=(f32)mslSqrt((f64)(delta.x*delta.x+delta.y*delta.y));if(mag>=FIELD(p,0x90)){scale=1.0f;}else {scale=mag/FIELD(p,0x90);scale*=scale;scale*=scale;}scale*=FIELD(p,0x94);delta.x=FIELD(p,0x34)+scale*delta.x;delta.y=FIELD(p,0x38)+scale*delta.y;mag=(f32)mslSqrt((f64)(delta.x*delta.x+delta.y*delta.y));delta.x/=mag;delta.y/=mag;FIELD(p,0x3C)=delta.x-FIELD(p,0x34);FIELD(p,0x40)=delta.y-FIELD(p,0x38);FIELD(p,0x44)=(f32)mslSqrt((f64)(FIELD(p,0x3C)*FIELD(p,0x3C)+FIELD(p,0x40)*FIELD(p,0x40)));*(struct Pair *)(p+0x34)=delta;}
     {
-        value = lbl_8055D990/FIELD(p,0x3A0);
-        if ((s8)VFIELD(p,0x84)==0) {
-            f32 zero = 0.0f;
-            FIELD(p,0x48)=value; FIELD(p,0x4C)=zero; FIELD(p,0x50)=zero;
+        f32 value = lbl_8055D990 / FIELD(p, 0x3A0);
+        if ((s8)VFIELD(p, 0x84) == 0) {
+            FIELD(p, 0x48) = value;
+            FIELD(p, 0x4C) = 0.0f;
+            FIELD(p, 0x50) = 0.0f;
         } else {
-            f32 zero = 0.0f; f32 diff, absdiff, factor;
-            diff = value-FIELD(p,0x48);
-            absdiff = diff < zero ? -diff : diff;
-            if (absdiff >= FIELD(p,0x98)) factor = 1.0f;
-            else { factor=absdiff/FIELD(p,0x98); factor*=factor; factor*=factor; }
-            value=factor*FIELD(p,0x9C)*diff;
-            FIELD(p,0x4C)=value;
-            if (value < (0.0f)) FIELD(p,0x50)=-value; else FIELD(p,0x50)=value;
-            FIELD(p,0x48)+=FIELD(p,0x4C);
+            f32 diff = value - FIELD(p, 0x48);
+            if (diff < 0.0f) scale = -diff; else scale = diff;
+            if (scale >= FIELD(p, 0x98)) {
+                scale = 1.0f;
+            } else {
+                scale /= FIELD(p, 0x98);
+                scale *= scale;
+                scale *= scale;
+            }
+            scale *= FIELD(p, 0x9C);
+            t = scale * diff;
+            FIELD(p, 0x4C) = t;
+            if (t < 0.0f) FIELD(p, 0x50) = -t; else FIELD(p, 0x50) = t;
+            FIELD(p, 0x48) += FIELD(p, 0x4C);
         }
     }
     {
@@ -620,10 +623,10 @@ extern s32 lbl_80558EE4, lbl_80558EE8;
 extern f64 lbl_80560C10;
 extern f32 lbl_80560BD8, lbl_80560BE4;
 static void clamp_stick_circle(Vec2*, s32, s32, s32, s32);
-void clamp_stick_cross(void *arg0, void *arg1) {
+void clamp_stick_cross(void *kpadState, void *inputData) {
     /* Update KPAD stick/trigger values for classic or nunchuk-style WPAD input, resetting on disconnect. */
-    u8 *kpad = (u8 *)arg0;
-    u8 *input = (u8 *)arg1;
+    u8 *kpad = (u8 *)kpadState;
+    u8 *input = (u8 *)inputData;
     register s16 chan = *(s16 *)(kpad + 0x114);
     s32 devType;
     s32 ret;
@@ -893,16 +896,16 @@ void KPADInit(void) {
         *(s32 *)(p + 0x3FC) = 0;
         *(s32 *)(p + 0x3F0) = 0;
         *(s32 *)(p + 0x3F4) = 0;
-        *(s32 *)(p + 0x3F8) = 0;
         *(s32 *)(p + 0x5C) = 0xFD;
+        *(s32 *)(p + 0x3F8) = 0;
         *(s16 *)(p + 0x114) = i - 4;
         read_kpad_stick(i, (KPADInsideStatus *)p);
         *(f32 *)(p + 0xA8) = lbl_80558E8C;
+        *(s32 *)(p + 0xBC) = lbl_8055D980;
         *(u32 *)(p + 0xAC) = lbl_80558E90;
-        *(u32 *)(p + 0xB0) = lbl_80558E94;
         *(u32 *)(p + 0xB4) = lbl_80558E98;
         *(u32 *)(p + 0xB8) = lbl_80558E9C;
-        *(s32 *)(p + 0xBC) = lbl_8055D980;
+        *(u32 *)(p + 0xB0) = lbl_80558E94;
         *(s32 *)(p + 0xC0) = lbl_8055D984;
         KPADSetSensorHeight(p, lbl_8055D980);
         *(f32 *)(p + 0xA0) = f29;
@@ -921,14 +924,14 @@ void KPADInit(void) {
         lbl_80558EB8 = f30 + (f32)rawValue;
     }
     lbl_8055D99C = f30 / lbl_80558EBC;
+    lbl_8055D9A8[0] = lbl_80560BEC + lbl_80558EB4;
     lbl_8055D9B0 = lbl_80558EA0 / lbl_80560BE0;
     lbl_8055D990 = lbl_80558EA0 / lbl_80560BE0;
-    lbl_8055D9A8[0] = lbl_80560BEC + lbl_80558EB4;
     lbl_8055D9A0[0] = f30 - lbl_80558EB4;
-    lbl_8055D9A8[1] = lbl_80560C30 + lbl_80558EB4;
     lbl_8055D9A0[1] = lbl_80560BE8 - lbl_80558EB4;
-    lbl_8055D994 = lbl_80558EA8 * lbl_80558EA8;
+    lbl_8055D9A8[1] = lbl_80560C30 + lbl_80558EB4;
     lbl_8055D998 = lbl_80560BEC / lbl_80558EBC;
+    lbl_8055D994 = lbl_80558EA8 * lbl_80558EA8;
     p = lbl_8037C808 + 0xC00;
     do {
         reset_kpad(p);
