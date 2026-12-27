@@ -345,6 +345,49 @@
     }
    }
   },
+  "disc-relaunch-boot-path-esrelaunchtitle-fn-8004e538-and-the": {
+   "title": "Disc relaunch boot path: __ESRelaunchTitle, fn_8004E538 and the hand-off to the next image",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/disc-relaunch-boot-path-esrelaunchtitle-fn-8004e538-and-the.md",
+   "updated_at": 1798362942.8836396,
+   "open_to_agents": true,
+   "sha256": "ca7012c1274539016f88ba66d8736a7b62f755a7b2d8fc1486a9ea85b8ad8e67",
+   "cites": {
+    "PackArgs": {
+     "code": "",
+     "matched": true
+    },
+    "__AXDSPInitCallback_8004DDC4": {
+     "code": "",
+     "matched": true
+    },
+    "__ESRelaunchTitle": {
+     "code": "",
+     "matched": true
+    },
+    "__OSGetExecParams": {
+     "code": "",
+     "matched": true
+    },
+    "asyncLaunchResultCallback": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8004DD88": {
+     "code": "",
+     "matched": false
+    },
+    "fn_8004DDFC": {
+     "code": "",
+     "matched": false
+    },
+    "fn_8004E538": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu": {
    "title": "drgc texture cache: format-id dispatch, slot pool and GX texture creation",
    "topic": "formats",
@@ -588,9 +631,9 @@
    "file": "docs/lyt-material-resource-block-mat1-packed-counts-and-the-varia.md",
    "updated_at": 1798355707.6773348,
    "open_to_agents": true,
-   "sha256": "063898b6e91090671791ba0aa93bf79cdd7e7e62244a58dfe68a6bc30e1ef118",
+   "sha256": "f0e45fe9b16ea629a16be89a4ccbbcc04507072decd17357e0fa1be6b06fccf1",
    "cites": {
-    "MaterialResourceNumGetTexMapNum": {
+    "getMaterialResourceNumTexMapNum": {
      "code": "",
      "matched": true
     },
@@ -776,7 +819,7 @@
    "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
    "updated_at": 1798359842.7493083,
    "open_to_agents": true,
-   "sha256": "52bfdd41fe3dcb40e7c18de484fb2cd9087ec63cbb29b7f72620159de7c49a01",
+   "sha256": "952fda045d8c94646099b4f64787b6446608d93e1e67855985230f6d4f600f57",
    "cites": {
     "getChanCtrlNum": {
      "code": "",
@@ -802,7 +845,7 @@
      "code": "",
      "matched": true
     },
-    "MaterialResourceNumGetTexMapNum": {
+    "getMaterialResourceNumTexMapNum": {
      "code": "",
      "matched": true
     },
