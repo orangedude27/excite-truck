@@ -1855,7 +1855,7 @@ extern f32 getScreenLayoutBoxRight(void);
 extern f32 getScreenLayoutBottom(void);
 extern void drawContinuePromptBacking(f32, f32, f32);
 
-extern f32 lbl_805601A0, lbl_805601A4, lbl_805601A8, lbl_805601AC;
+extern f32 continuePromptRightInset, lbl_805601A4, lbl_805601A8, lbl_805601AC;
 extern u8 lbl_802FB6B4[];
 #pragma cplusplus on
 #pragma processor 750
@@ -1881,7 +1881,7 @@ extern "C" void drawContinuePrompt(void *object) {
     if (((ArenaEventMasterUi *)getArenaMaster())->slot64() == 0) return;
     if (((ArenaEventMasterUi *)getArenaMaster())->slot68() == 0) return;
     if (((ArenaEventMasterUi *)object)->f12() != 0) return;
-    xPos = getScreenLayoutBoxRight() - lbl_805601A0;
+    xPos = getScreenLayoutBoxRight() - continuePromptRightInset;
     yPos = lbl_805601A4 + getScreenLayoutBottom();
     drawContinuePromptBacking(xPos - lbl_805601A8, yPos, constFloatOne);
     drawScaledText(-1, 0x11, lbl_802FB6B4, lbl_805601AC, xPos, yPos);
