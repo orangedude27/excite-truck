@@ -583,5 +583,25 @@
  "generated": [
   "docs/README.md",
   "docs/graphics.md"
- ]
+ ],
+ "facts": {
+  "5d216ac1992f40b59268e73a126944ea": {
+   "basis": "matched",
+   "page": "",
+   "status": "proposed",
+   "created_at": 1798355321.5411534,
+   "updated_at": 1798355321.5411534,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p1-high-2",
+   "text": "nw4hbm::lyt::BlendMode is a 4-byte packed blend state (type, srcFactor, dstFactor, op as u8); its copy-assignment operator is emitted out-of-line at 0x800D8978 ([[__as__Q36nw4hbm3lyt9BlendModeFRCQ36nw4hbm3lyt9BlendMode]]) and copies the four fields then returns *this.",
+   "evidence": "[[__as__Q36nw4hbm3lyt9BlendModeFRCQ36nw4hbm3lyt9BlendMode]] matches byte-for-byte at 0x800D8978; include/rvl_sdk/RVL_SDK/revolution/hbm/nw4hbm/lyt/types.h:441-451 shows the inline class definition with four u8 fields and operator= copying them.",
+   "cites": {
+    "__as__Q36nw4hbm3lyt9BlendModeFRCQ36nw4hbm3lyt9BlendMode": {
+     "code": "",
+     "matched": true
+    }
+   }
+  }
+ }
 }
