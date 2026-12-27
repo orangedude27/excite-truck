@@ -509,7 +509,7 @@ void MemRingInit(void *ring, s32 baseAddr, s32 sizeBytes) {
 
 #pragma push
 #pragma cplusplus on
-/* Dump one debug heap ring's usage stats; if it recorded an allocation error, flush it and panic. */ extern "C" void MemDumpRing(void *arg0) {
+/* Dump one debug heap ring's usage stats; if it recorded an allocation error, flush it and panic. */ extern "C" void MemDumpRing(void *ringObject) {
     struct Obj {
         virtual void v0();
         virtual void v1();
@@ -535,14 +535,14 @@ void MemRingInit(void *ring, s32 baseAddr, s32 sizeBytes) {
         u32 highWaterMark;
         u32 capacity;
     };
-    struct S *ring = (struct S *)arg0;
+    struct S *ring = (struct S *)ringObject;
 
     /* Print ring-buffer usage stats and abort if an allocation error was recorded. */
     Abend_Log(gMemDebugStrings + 0x140, (void *)(ring->startOffset / 1024), (void *)ring->capacity, (void *)(ring->capacity >> 10));
     Abend_Log(gMemDebugStrings + 0x178, (void *)ring->highWaterMark, (void *)(ring->highWaterMark >> 10), (void *)((ring->capacity - ring->highWaterMark) >> 10));
     ((void (*)(void *, ...))Abend_Log)(gMemDebugStrings + 0x1AC, (void *)((ring->endOffset - ring->startOffset) / 1024));
     if (ring->errorCode != 0) {
-        ((Obj *)arg0)->m14(1);
+        ((Obj *)ringObject)->m14(1);
         ((s32 (*)(void *, ...))Abend_Panic)(gMemDebugStrings + 0x1C8, (void *)ring->errorCode);
     }
     ring->currentUsed = 0;
