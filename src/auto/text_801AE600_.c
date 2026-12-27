@@ -365,15 +365,14 @@ void fn_801AEBD0(void)
   int remainder;
   for (i = 0; i < ((CompetitorTable *)lbl_80435780)->count; i++)
   {
-    RaceResult *item = ((RaceResult *)(*gRaceResultTable)) + i;
-    value -= item->score;
+    value -= ((RaceResult *)(*gRaceResultTable))[i].score;
   }
 
   share = value / 3;
   remainder = value % 3;
   {
     int offset;
-    for (i = 0, offset = 0; i < (*((volatile int *) (((char *) lbl_80435780) + 0x3C0))); i++, offset += 0x1C)
+    for (offset = 0, i = 0; i < (*((volatile int *) (((char *) lbl_80435780) + 0x3C0))); i++, offset += 0x1C)
     {
       char *entry = ((char *) (*((volatile int *) gRaceResultTable))) + offset;
       short type = *((short *) (entry + 0xC));
@@ -721,7 +720,7 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
 extern void logDeityStuffQualifyInfo(int, int, float);
 #pragma small_data off
 #pragma dont_inline on
-void fn_801AF6FC(void)
+void runEndOfRaceProcessing(void)
 {
   CompetitorTable *tbl = (CompetitorTable *) lbl_80435780;
   register int mode;
@@ -898,7 +897,7 @@ void initRecordMgr(int *recordMgr) {
     return obj;
 }
 
-/* No-op RecordMgr callback.  The end-of-race pass (fn_801AF6FC) fires it as
+/* No-op RecordMgr callback.  The end-of-race pass (runEndOfRaceProcessing) fires it as
  * (record manager, result records, record count) once the RaceResult records
  * are ready, but this build ignores all three arguments. */
 /* No-op RecordMgr callback fired once the RaceResult records are ready; args ignored. */ void noopRaceResultsCallback(void) {
@@ -912,7 +911,7 @@ void initRecordMgr(int *recordMgr) {
 
 }
 
-/* Stubbed RecordMgr callback.  The end-of-race pass (fn_801AF6FC) fires it as
+/* Stubbed RecordMgr callback.  The end-of-race pass (runEndOfRaceProcessing) fires it as
  * (record manager, result records, record count) once the RaceResult records
  * have been ranked and reported (fn_801AEBD0 / assignRaceResultPoints), when
  * mode == 2; this build ignores all three arguments. */

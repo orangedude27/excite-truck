@@ -329,7 +329,7 @@ extern char lbl_802FBEC8[];
 }
 
 extern void restartPhysicsPostRace(int);
-extern void fn_801AF6FC(void);
+extern void runEndOfRaceProcessing(void);
 extern void buildCompetitorSummary(void *);
 extern void *getCarRecord();
 extern int Abend_Log();
@@ -342,7 +342,7 @@ void prepareFrameResult(void *arg0) {
     int value;
 
     restartPhysicsPostRace(1);
-    fn_801AF6FC();
+    runEndOfRaceProcessing();
     if (arg0 == 0)
         return;
     buildCompetitorSummary(arg0);
