@@ -887,6 +887,109 @@
     }
    }
   },
+  "locale-and-on-screen-text-formatting-languages-message-table": {
+   "title": "Locale and on-screen text formatting: languages, message table, number/time/ordinal formatting",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/locale-and-on-screen-text-formatting-languages-message-table.md",
+   "updated_at": 1798405260.4927382,
+   "open_to_agents": true,
+   "sha256": "d4664fec21f0abf3372f813aceb1986a7c310d755d6894cab96f06239be4e487",
+   "cites": {
+    "bumpCacheGeneration": {
+     "code": "",
+     "matched": true
+    },
+    "findLocaleMessageText": {
+     "code": "",
+     "matched": false
+    },
+    "formatGroupedInt": {
+     "code": "",
+     "matched": true
+    },
+    "formatIntWithCommas": {
+     "code": "",
+     "matched": true
+    },
+    "formatLocaleNumber": {
+     "code": "",
+     "matched": true
+    },
+    "formatOrdinalText": {
+     "code": "",
+     "matched": true
+    },
+    "formatScoreText": {
+     "code": "",
+     "matched": true
+    },
+    "formatTenthsTime": {
+     "code": "",
+     "matched": true
+    },
+    "formatTime": {
+     "code": "",
+     "matched": true
+    },
+    "getLocalizedText": {
+     "code": "",
+     "matched": true
+    },
+    "getOrdinalText": {
+     "code": "",
+     "matched": true
+    },
+    "initLocalizedMessage": {
+     "code": "",
+     "matched": true
+    },
+    "initializeLocaleFormat": {
+     "code": "",
+     "matched": true
+    },
+    "loadLanguageResource": {
+     "code": "",
+     "matched": true
+    },
+    "localeUnXlator": {
+     "code": "",
+     "matched": true
+    },
+    "localizeDecimalSeparator": {
+     "code": "",
+     "matched": true
+    },
+    "lookupMessageId": {
+     "code": "",
+     "matched": true
+    },
+    "refreshMessageCache": {
+     "code": "",
+     "matched": false
+    },
+    "releaseCurrentLocale": {
+     "code": "",
+     "matched": true
+    },
+    "resolveLocalizedMessage": {
+     "code": "",
+     "matched": true
+    },
+    "setLanguage": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownLocaleData": {
+     "code": "",
+     "matched": true
+    },
+    "writeTextNumber": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "lyt-material-gx-memory-capacity-block-and-resource-loading": {
    "title": "lyt Material: GX memory capacity block and resource loading",
    "topic": "mechanics",
