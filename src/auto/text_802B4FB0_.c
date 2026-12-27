@@ -63,7 +63,7 @@ int checkTgaFile(void *path, int *width, int *height) {
 }
 #pragma dont_inline reset
 /* Allocation tag "SimpleTGA" used for the image buffers this module allocates. */
-extern char lbl_8034A4E0[];
+extern char sSimpleTga[];
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
@@ -117,7 +117,7 @@ out:
 /* Allocate a simple 2D buffer (e.g. TGA/image grid) with header: width, height, and pointer to data after header. */
 /* Allocate a 32-bit TGA image buffer: a 12-byte header (width, height, data pointer) followed by width*height RGBA pixels. */ void *allocSimpleTgaBuffer(int width, int height) {
     int pixelBytes = width * height * 4;
-    char *image = taggedMemAlloc(lbl_8034A4E0, pixelBytes + 0xC);
+    char *image = taggedMemAlloc(sSimpleTga, pixelBytes + 0xC);
 
     *(int *)image = width;
     *(int *)(image + 4) = height;
