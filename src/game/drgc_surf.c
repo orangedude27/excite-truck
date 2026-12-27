@@ -440,7 +440,7 @@ void drDrawSurfLayout21(void *arg0)
 
 #pragma push
 #pragma processor 750
-void fn_802D4988(void *arg0) {
+void drDrawSurfLayout24(void *arg0) {
     extern s32 gTotalYmorphVerts;
     extern u8 lbl_804D2C40[];
     extern void PSQUATMultiply(void *, void *);
@@ -1078,7 +1078,7 @@ void fn_802D5F88(const void *arg0) {
     case 7: drDrawSurfLightExtrude(surface); break;
     case 10: drDrawSurfLayout20(surface); break;
     case 11: drDrawSurfLayout21(surface); break;
-    case 14: fn_802D4988(surface); break;
+    case 14: drDrawSurfLayout24(surface); break;
     case 12: fn_802D4C44(surface); break;
     case 15: fn_802D4ECC(surface); break;
     case 13: fn_802D5B8C(surface); break;
