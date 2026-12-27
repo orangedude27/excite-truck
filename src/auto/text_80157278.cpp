@@ -2089,7 +2089,7 @@ extern "C" f32 finalizeBonusAccumulator(void*);
 extern "C" s32 getCarStateCounter(void*);
 extern "C" f32 lbl_805617A0, lbl_805617A4, lbl_805617A8;
 #pragma scheduling invalid_target
-extern "C" f32 fn_80159F2C(void* a, void* arg1, void* arg2) {
+extern "C" f32 updateTreeRunBonusTracker(void* a, void* arg1, void* arg2) {
     u8* player = (u8*)arg1;
     u8* p = (u8*)a;
     s32 end, last;
@@ -3034,7 +3034,7 @@ struct BonusTracker {
     virtual void v28();
     virtual s32 GetType();         // 0x7C bonus category
     // Past the category getters, the trackers that run on a timer (updateDashBonusTracker,
-    // updateTimedBonusTracker and fn_80159F2C) use these:
+    // updateTimedBonusTracker and updateTreeRunBonusTracker) use these:
     virtual void scoreEvent();      // 0x80 score one queued event
     virtual void v30();             // 0x84
     virtual void refreshDisplay();  // 0x88 redraw the popup with what has been scored
