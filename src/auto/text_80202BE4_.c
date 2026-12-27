@@ -576,10 +576,10 @@ void drawMapMeshQuads(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 far
 #pragma scheduling reset
 #pragma processor reset
 /* Draw the map meshes around the camera as a draw-list pass of their own: force the
- * default material (-1), reset the draw list to mode 2, make viewMatrix the matrix
- * drawMapMeshQuads projects through (sCurrentViewMatrix), walk the 3x3 grid of map
- * cells around the world position the camera keeps at +0x24 (handing each mesh to
- * drawMapMeshQuads), then restore the normal draw mode. */
+ * default material (-1) and reset the draw list to mode 2, install viewMatrix as the
+ * matrix drawMapMeshQuads projects through (sCurrentViewMatrix), walk the 3x3 grid of
+ * map cells around the camera's world position (stored at camera + 0x24) handing each
+ * mesh to drawMapMeshQuads, then restore the normal draw mode. */
 void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix *viewMatrix) {
     sDrawListMaterial = -1;
     DrawList_ResetAndBeginMode2(-1);
