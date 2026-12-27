@@ -44,12 +44,12 @@ extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12L
 extern "C" const char roLinkListFile[]; /* "LinkList.h" copy used by the 0x233 checks */
 extern "C" const char roNullPtrMsg[]; /* "NW4HBM:Pointer must not be NULL" copy, 0x233 */
 extern "C" const char roLinkListFile23D[]; /* second "LinkList.h" copy, 0x23d check */
-extern "C" const char lbl_803242F0[]; /* second NULL-message copy, 0x23d */
+extern "C" const char roNullPtrMsg23D[]; /* second NULL-message copy, 0x23d */
 #pragma pop
 #define sLinkListFile roLinkListFile
 #define sNullPtrMsg roNullPtrMsg
 #define sLinkListFile23D roLinkListFile23D
-#define sNullPtrMsg23D lbl_803242F0
+#define sNullPtrMsg23D roNullPtrMsg23D
 #pragma push
 #pragma use_lmw_stmw off
 

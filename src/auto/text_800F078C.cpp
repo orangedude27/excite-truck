@@ -294,7 +294,7 @@ extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void *seqSou
 extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail10BasicSoundFi(void *, int);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *, void **, void *);
 extern "C" const char roLinkListFile23D[];
-extern "C" const char lbl_803242F0[];
+extern "C" const char roNullPtrMsg23D[];
 #pragma push
 #pragma use_lmw_stmw off
 struct SeqSoundPrio {
@@ -345,7 +345,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void* seqSoun
     u32 &end = endHolder.v;
     while (cursor != end) {
         int otherPriority;
-        if (cursor == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile23D, 0x23d, lbl_803242F0);
+        if (cursor == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile23D, 0x23d, roNullPtrMsg23D);
         int rawNodePriority = *(unsigned char*)(cursor - 0x44) + *(int*)(cursor - 0x78);
         if (rawNodePriority > 0x7F) {
             otherPriority = 0x7F;

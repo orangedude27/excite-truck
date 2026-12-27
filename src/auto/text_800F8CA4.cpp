@@ -1509,7 +1509,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
     extern const char lbl_803259E4[];
     extern const char lbl_803259C0[];
     extern const char roLinkListFile23D[];
-    extern const char lbl_803242F0[];
+    extern const char roNullPtrMsg23D[];
     extern const char lbl_803259B4[];
     extern const char lbl_80325990[];
     extern const char roLinkListFile[];
@@ -1580,7 +1580,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
         }
         node = *(u8 **)((u8 *)manager + 8);
         if (node == 0) {
-            PANIC(roLinkListFile23D, 0x23D, lbl_803242F0);
+            PANIC(roLinkListFile23D, 0x23D, roNullPtrMsg23D);
         }
         lowest = node - 0xB8; /* the sound its manager node (+0xB8) belongs to */
         if (lowest == 0) {
@@ -1617,7 +1617,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
     scratch.end = (u32)manager + 8;
     while ((u32)pos != scratch.end) {
         if (pos == 0) {
-            PANIC(roLinkListFile23D, 0x23D, lbl_803242F0);
+            PANIC(roLinkListFile23D, 0x23D, roNullPtrMsg23D);
         }
         if (listPriority < ClampS32_E(*(u8 *)((u8 *)pos - 0x44) + *(s32 *)((u8 *)pos - 0x78), 0, 0x7F)) {
             break;
