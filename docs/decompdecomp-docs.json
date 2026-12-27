@@ -731,9 +731,9 @@
    "topic": "mechanics",
    "by": "api-qwen4-p3-high-1",
    "file": "docs/lyt-material-gx-memory-capacity-block-and-resource-loading.md",
-   "updated_at": 1798367896.6481667,
+   "updated_at": 1798367930.0145793,
    "open_to_agents": true,
-   "sha256": "cda6abf3e10ed246de98927b0cd36030c7086253e6364426e7bd5c1750c12a3c",
+   "sha256": "51dc5842aa566f169cbcc9d18ecca9552e5206c42dea73d26c72cacc952ba4d2",
    "cites": {
     "lyt_Material_IsAlphaCompareCap": {
      "code": "",

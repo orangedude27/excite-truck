@@ -9,8 +9,8 @@ array a layout material needs in **one** allocator block `mpGXMem`, handed out b
 `UnbindAllAnimation`). The arrays — `GXTexObj` tex maps, `TexSRT` texture and indirect
 matrices, `TexCoordGen`, `TevStage`, `ChanCtrl`, `ut::Color` mat colors, `TevSwapMode`,
 `AlphaCompare`, `BlendMode`, `IndirectStage` — are not separate members: each getter
-(`GetTexMapAry`, `GetTexSRTAry`, …) converts `mpGXMem` plus a fixed element offset with
-`detail::ConvertOffsToPtr`.
+(`GetTexMapAry`, `GetTexSRTAry`, …) converts `mpGXMem` through a `CalcOffset*Ary(mGXMemCap)`
+helper, so where an array sits inside the block depends on what was reserved before it.
 
 ## Capacity vs. usage: `detail::BitGXNums`
 
@@ -23,7 +23,7 @@ Two bitfield structs of the same shape track the block:
 
 The one-bit capacity flags are exposed as standalone getters; the ROM emits each as its
 own 3-instruction symbol, e.g. [lyt\_Material\_IsAlphaCompareCap](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[lyt_Material_IsAlphaCompareCap]]") returns
-`mGXMemCap.alpComp` (`lyt_Material_HasAlphaCompare`, `lyt_Material_IsBlendModeCap`, …).
+`mGXMemCap.alpComp` (likewise `HasAlphaCompare`, `IsBlendModeCap`, …).
 `InitBitGXNums` zeroes one struct; `Init` also resets the default TEV colors (black in
 reg 0, white in regs 1–2), `mbUserAllocated = false` and `mpGXMem = NULL`.
 
