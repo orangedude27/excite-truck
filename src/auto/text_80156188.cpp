@@ -898,9 +898,8 @@ extern "C" void* deleteBlackPlane(ebi::title::TBlackPlane* self, s32 deleteFlag)
     return self;
 }
 
-/* Forwards the v1() virtual call to the m_b (back-plane) child of the TBlackPlane, viewed as a TPlaneSubShort. */ extern "C" void callBackPlaneV1(void* blackPlane) {
-    /* Forward the v1() virtual call to the m_b (back-plane) child of the
-     * TBlackPlane, viewed as a TPlaneSubShort. */
+/* Forwards the v1() virtual call to the m_b (back-plane) child of the TBlackPlane, viewed as a TPlaneSubShort. */
+extern "C" void callBackPlaneV1(void* blackPlane) {
     ((ebi::title::TPlaneSubShort*)((ebi::title::TBlackPlane*)blackPlane)->m_b)->v1();
 }
 
