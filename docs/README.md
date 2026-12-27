@@ -8,6 +8,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
 - [Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)](collision-shape-creation-ring-tube-sphr-box-polyvol.md)
 - [Contest high-score records: the stat-record table, lookup and ranking](contest-high-score-records-the-stat-record-table-lookup-and.md)
+- [Game USB device library (IUSB)](game-usb-device-library-iusb.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
 - [GX scene lighting](gx-scene-lighting.md)
 - [HUD list drawing: left, right and center row lists](hud-list-drawing-left-right-and-center-row-lists.md)

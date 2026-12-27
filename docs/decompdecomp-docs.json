@@ -530,6 +530,45 @@
     }
    }
   },
+  "game-usb-device-library-iusb": {
+   "title": "Game USB device library (IUSB)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/game-usb-device-library-iusb.md",
+   "updated_at": 1798371282.773974,
+   "open_to_agents": true,
+   "sha256": "ecfc8589c93f810d7c0d4c20ea262d297f057c4e246c5f364d86f55012a74231",
+   "cites": {
+    "IUSB_CloseDeviceAsync": {
+     "code": "",
+     "matched": true
+    },
+    "IUSB_OpenDeviceIds": {
+     "code": "",
+     "matched": true
+    },
+    "IUSB_OpenLib": {
+     "code": "",
+     "matched": true
+    },
+    "IUSB_ReadBlkMsgAsync": {
+     "code": "",
+     "matched": true
+    },
+    "IUSB_ReadIntrMsgAsync": {
+     "code": "",
+     "matched": true
+    },
+    "IUSB_WriteBlkMsgAsync": {
+     "code": "",
+     "matched": true
+    },
+    "IUSB_WriteCtrlMsgAsync": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier": {
    "title": "GX FIFOs: CPU and GP geometry pipelines and the sc barrier",
    "topic": "mechanics",
