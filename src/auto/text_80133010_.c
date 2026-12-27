@@ -447,7 +447,10 @@ check_invalid:
 
 #pragma push
 #pragma dont_inline off
-/* Convert an option string to int: skip leading whitespace; a digit or '-' means atoi, otherwise the 0/1 bool reading. */ int optionStringToInt(const char *str) {
+/* Read an option value as an integer: skip leading whitespace, and when the text
+ * starts with a digit or '-' parse it with atoi; any other text ("yes", "no", a
+ * word) is read as a boolean and its 0/1 result is returned. */
+int optionStringToInt(const char *str) {
     char *trimmed = skipLeadingWhitespace((char *)str);
     if (opt_isdigit(*trimmed) || *trimmed == '-')
         return atoi(trimmed);
