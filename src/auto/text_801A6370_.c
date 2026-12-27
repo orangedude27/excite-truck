@@ -369,7 +369,6 @@ extern int defaultProxer;
     *(int *)(camera + 0x2778) = gameState;
 }
 #pragma cplusplus reset
-extern int gFrameCount;
 extern double zeroDoubleConst;
 #pragma push
 #pragma processor 750
