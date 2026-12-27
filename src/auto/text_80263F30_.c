@@ -371,8 +371,8 @@ int Credits_DestroyTimer(int self, int shouldFree) {
 #undef sCurrentObject
 }
 
-/* Returns the current credits/timer object published by the constructor (sCreditsObject). */
-/* Return the credits/timer object published by the constructor (sCreditsObject). */ void* getCreditsObject(void) {
+/* Return the credits/timer object published by the constructor (sCreditsObject). */
+void *getCreditsObject(void) {
 #define sCurrentObject sCreditsObject
     return sCurrentObject;
 #undef sCurrentObject
