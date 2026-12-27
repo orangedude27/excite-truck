@@ -1108,10 +1108,11 @@ void constructCreditsObject(void *creditsObject) {
     *(float *)((char *)creditsObject + 0x1C) = initialValue;
 }
 
-/* Clear the global credits-object pointer and free the object when requested; return it. */ int destroyCreditsObject(int arg0, int arg1) {
+/* Deleting destructor of the "current credits object" (the one constructCreditsObject
+ * published): clear the global pointer and free the object when requested; return it. */
+int destroyCreditsObject(int arg0, int arg1) {
     extern void *gCreditsObject;
 #define currentObject gCreditsObject
-    /* Destructor-like cleanup: clear current object pointer and free if requested. */
     if (arg0 != 0) {
         currentObject = 0;
         if (arg1 > 0) fn_80128668();
