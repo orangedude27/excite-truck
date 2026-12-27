@@ -74,6 +74,7 @@ extern s32 DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void gxSetAlphaUpdateEnable(s32);
 extern void gxEnableDstAlpha(s32);
+/* Same 48-byte layout as ViewMatrix; fn_80203A88 fills only the position words x/y/z (+0x24). */
 typedef struct { u8 pad[0x24]; f32 x; f32 y; f32 z; } unk_80203A88_dest;
 void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix* viewMatrix);
 extern s32 beginDrawListPass(s32, ...);
