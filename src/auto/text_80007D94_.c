@@ -237,13 +237,13 @@ s32 getEventEnvironName(void) {
     return *(s32 *)((u8 *)&gRaceEvents + findRaceEventIndex() * 0xC + 8);
 }
 
-s32 getContestLapCount(void *arg0) {
+s32 getContestLapCount(void *ref) {
     /* Return the lap count of the contest this reference record points at; a set first flag yields 200. */
     typedef struct { s32 contestIndex; u8 pad04[0x0C]; u32 flags; } ContestRef;
     typedef struct { s32 pad00[3]; s32 laps; } ContestLaps;
     s32 laps;
-    if (((ContestRef *)arg0)->flags & 1) goto done;
-    laps = ((ContestLaps *)getContestSlotEntry(((ContestRef *)arg0)->contestIndex))->laps;
+    if (((ContestRef *)ref)->flags & 1) goto done;
+    laps = ((ContestLaps *)getContestSlotEntry(((ContestRef *)ref)->contestIndex))->laps;
     return laps;
 done:
     return 0xC8;
