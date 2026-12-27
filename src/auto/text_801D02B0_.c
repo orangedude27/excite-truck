@@ -57,39 +57,44 @@ extern "C" void initSurfaceRecTable(void) {
         virtual void f9();
         virtual float getFloat(const char *, float);
     };
-    char buf[0x40];
+    char entryName[0x40];
     SurfRec *rec;
-    SurfObjV *a;
-    SurfObjV *b;
+    SurfObjV *surftypeFile;
+    SurfObjV *trksurfFile;
     int i;
-    SurfObjV *item;
+    SurfObjV *surfaceObj;
+    /* Build the 8-entry surface record table s_surfaceRecs: for each name
+       surface_0..surface_7, prefer the track override in trksurf.val (loaded
+       quietly) and fall back to surftype.val; when found, read the grip/slip/
+       drag floats, sound/effect bytes and sound_surftype int into the record.
+       Sets sSurfaceRecInitFlag so lazy re-init (clearSurfaceRecInitFlag) works. */
     sSurfaceRecInitFlag = 1;
-    a = (SurfObjV *)getValueFile(s_surftype_val);
-    b = (SurfObjV *)getQuietValueFile(s_trksurf_val);
+    surftypeFile = (SurfObjV *)getValueFile(s_surftype_val);
+    trksurfFile = (SurfObjV *)getQuietValueFile(s_trksurf_val);
     rec = s_surfaceRecs;
     i = 0;
     do {
-        sprintf(buf, s_surface_fmt, i);
-        item = 0;
-        if (b != 0 && b->has(buf)) {
-            item = b->get(buf);
-        } else if (a->has(buf)) {
-            item = a->get(buf);
+        sprintf(entryName, s_surface_fmt, i);
+        surfaceObj = 0;
+        if (trksurfFile != 0 && trksurfFile->has(entryName)) {
+            surfaceObj = trksurfFile->get(entryName);
+        } else if (surftypeFile->has(entryName)) {
+            surfaceObj = surftypeFile->get(entryName);
         }
-        if (item != 0) {
-            rec->f[0] = item->getFloat(&s_key_grip, rec->f[0]);
-            rec->f[1] = item->getFloat(&s_key_slip, rec->f[1]);
-            rec->f[2] = item->getFloat(&s_key_drag, rec->f[2]);
-            rec->b0 = item->getInt(&s_key_sound, rec->b0);
-            rec->b1 = item->getInt(&s_key_effect, rec->b1);
-            rec->i = item->getInt(s_sound_surftype, i);
+        if (surfaceObj != 0) {
+            rec->f[0] = surfaceObj->getFloat(&s_key_grip, rec->f[0]);
+            rec->f[1] = surfaceObj->getFloat(&s_key_slip, rec->f[1]);
+            rec->f[2] = surfaceObj->getFloat(&s_key_drag, rec->f[2]);
+            rec->b0 = surfaceObj->getInt(&s_key_sound, rec->b0);
+            rec->b1 = surfaceObj->getInt(&s_key_effect, rec->b1);
+            rec->i = surfaceObj->getInt(s_sound_surftype, i);
         }
         i++;
         rec++;
     } while (i < 8);
-    releaseValueFile((SurfObj *)a);
-    if (b != 0)
-        releaseValueFile((SurfObj *)b);
+    releaseValueFile((SurfObj *)surftypeFile);
+    if (trksurfFile != 0)
+        releaseValueFile((SurfObj *)trksurfFile);
 }
 #pragma scheduling on
 #pragma opt_propagation reset
