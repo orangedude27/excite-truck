@@ -270,16 +270,16 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
      * ring whose address range owns the block (primary first) and free it there.
      * With the heap subsystem switched off nothing is freed, and the call is only
      * logged when the verbose flag is set. */
-    #define heapDisabled       gHeapEnabled
+    #define heapEnabled        gHeapEnabled
     #define heapVerbose        heapVerboseFlag
     #define memFreeDisabledMsg lbl_8032A0A0 /* "MemFree: Subsystem is disabled." */
     s32 inPrimaryBuffer;
     u32 bufferStart;
     u32 bufferEnd;
 
-    if (((s32)heapDisabled == 0) || (ptr != 0)) {
+    if (((s32)heapEnabled == 0) || (ptr != 0)) {
         heapNoopHook();
-        if (((s32)heapDisabled == 0) && ((u8)heapVerbose != 0))
+        if (((s32)heapEnabled == 0) && ((u8)heapVerbose != 0))
             ((s32 (*)(const char *, ...))Abend_Panic)(memFreeDisabledMsg);
 
         inPrimaryBuffer = 0;
