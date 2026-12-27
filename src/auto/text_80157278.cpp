@@ -105,8 +105,13 @@ public:
   f32 mProgress25C;  // main progress counter
   f32 mProgress260;  // progress of the instance held at 0x268
      f32 mProgress264;  // second progress counter
-   s32 mInstance268;  // 0x268: the instance whose progress 0x260 counts, 0 for none
-};
+      s32 mInstance268;  // 0x268: the instance whose progress 0x260 counts, 0 for none
+   u8 mJumpFlag26C;   // 0x26C: a jump was registered; cleared after the combo loop
+   u8 mPad26D[3];
+   f32 mAccruedTime270; // 0x270: combo time accrued since the last award (seconds)
+   s32 mComboLevel274;  // 0x274: current jump-combo level
+   s32 mPendingJumps278;// 0x278: jumps waiting to be awarded
+ };
 
 
 typedef void (*vfn0_t)(void*);
