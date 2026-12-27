@@ -1,3 +1,7 @@
+/* Donor reconstruction of the Revolution SDK's usb.c: the game's USB library
+   functions, spelled out SDK-style. The game's own units carry their own
+   (spelled-out) copies of the types below, so this file is reference code,
+   not linked into the game image. */
 #include <revolution/fs.h>
 #include <revolution/os.h>
 #include <revolution/usb.h>
