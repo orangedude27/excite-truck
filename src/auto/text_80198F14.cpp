@@ -139,7 +139,7 @@ extern "C" void fn_801B34DC(void*, s32, Vec*, Vec*, Vec*, s32);
 extern "C" f32 PSVECMag(const Vec*);
 extern "C" f32 PSVECDotProduct(const Vec*, const Vec*);
 extern "C" void velocityAtPoint(s32, Vec*, s32);
-extern "C" void fn_8019AC44(void*, void*, void*, f32);
+extern "C" void probeShapeContact(void*, void*, void*, f32);
 inline void fn_8019AC44_compat(f32* a, f32* b, f32 c) {}
 static inline void fn_8019AC44_3(f32* a, f32* b, f32 c) {}
 extern char sCollisionGroupVtable[];
@@ -1287,7 +1287,7 @@ static inline f32 fn_8019AC44_max(f32 a, f32 b) {
     return a;
 }
 
-extern "C" void fn_8019AC44(void* arg0, void* arg1, void* arg2, f32 farg0) {
+extern "C" void probeShapeContact(void* arg0, void* arg1, void* arg2, f32 farg0) {
     struct VtblObj {
         virtual void unused0() {}
         virtual void unused1() {}
@@ -3179,10 +3179,10 @@ extern "C" void transformInputToWorld(void* effect) {
     }
 }
 
-/* Forward to the collision-response helper fn_8019AC44, supplying obj's embedded
+/* Forward to the collision-response helper probeShapeContact, supplying obj's embedded
  * position vector (obj+0x34), its result vector (obj+0x40) and the scale at obj+0x24. */
-/* Forward to the collision-response helper fn_8019AC44 with the shape's position (+0x34), result vector (+0x40) and scale (+0x24). */ extern "C" void applyShapeCollisionResponse(void* obj) {
-    fn_8019AC44(obj, (u8*)obj + 0x34, (u8*)obj + 0x40, *(f32*)((u8*)obj + 0x24));
+/* Forward to the collision-response helper probeShapeContact with the shape's position (+0x34), result vector (+0x40) and scale (+0x24). */ extern "C" void applyShapeCollisionResponse(void* obj) {
+    probeShapeContact(obj, (u8*)obj + 0x34, (u8*)obj + 0x40, *(f32*)((u8*)obj + 0x24));
 }
 
 /* Forward to the collision-response helper intersectRaySphere, supplying obj's embedded
@@ -3368,7 +3368,7 @@ extern "C" void fn_8019F414(void *arg0) {
     fn8019F4D4Store(scratch, x, y, z);
 }
 #pragma pop
-/* Tail-call thunk: forwards unchanged to applyShapeCollisionResponse, which dispatches to the fn_8019AC44 physics routine. */
+/* Tail-call thunk: forwards unchanged to applyShapeCollisionResponse, which dispatches to the probeShapeContact physics routine. */
 /* Tail-call alias of applyShapeCollisionResponse (shape-contact physics dispatch); no direct callers found in source. */ extern "C" void shapeCollisionResponseAlias(void) {
     applyShapeCollisionResponse();
 }
@@ -4690,7 +4690,7 @@ extern "C" const char lbl_80333650[];
 /* Probes contact at the two endpoints of a capsule shape's center axis: the shape's
    transform (+0xC) gives the axis direction (mat+0x18) and center (mat+0x24), and the
    points center +/- axis*extent (+0x28) are each handed to the point-contact probe
-   fn_8019AC44 with the probe range at +0x24 and a zero direction vector. */
+   probeShapeContact with the probe range at +0x24 and a zero direction vector. */
 extern "C" void testCapsuleShapeContact(void* shape) {
     Vec frontPoint;
     Vec backPoint;
@@ -4709,8 +4709,8 @@ extern "C" void testCapsuleShapeContact(void* shape) {
     zeroDir.x = 0.0f;
     zeroDir.y = 0.0f;
     zeroDir.z = 0.0f;
-    fn_8019AC44(shape, &frontPoint, &zeroDir, probeRange);
-    fn_8019AC44(shape, &backPoint, &zeroDir, probeRange);
+    probeShapeContact(shape, &frontPoint, &zeroDir, probeRange);
+    probeShapeContact(shape, &backPoint, &zeroDir, probeRange);
 }
 
 extern "C" void debugDrawScaledTransformAxes(void*, u32, f32, f32, f32);
