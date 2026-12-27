@@ -84,8 +84,8 @@ void *createGenericDrawList(int capacity) {
 }
 
 /* Deleting-destructor thunk: destroy this draw list and free it (shouldDelete = 1). */
-void *deleteGenericDrawListThunk(void *world) {
-    return dtGenericDrawList(world, 1);
+void *deleteGenericDrawListThunk(void *drawList) {
+    return dtGenericDrawList(drawList, 1);
 }
 
 /* Tail-call thunk forwarding to addDrawListVertex. */ void addDrawListVertexThunk(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
