@@ -25,7 +25,7 @@ extern void **appendMaterialListEntry(void *, void **__restrict);
 extern void *constructObjectSetPlacer(void *, void *, void *);
 extern int hasMaterial(void *);
 extern char lbl_8034A2C4[];
-extern char lbl_8034A2D8[];
+extern char objectSetPlacerSrcLabel[];
 extern char matNameFmtStr;
 extern char nameKeyStr;
 
@@ -404,7 +404,7 @@ int randomIntInRange(int, int, int);
             boundedSprintf(matName, 0x10, (const char *)&matNameFmtStr, matIndex);
             if (((int (*)(void *, void *))hasMaterial)(modelObj, matName) == 0)
                 break;
-            material = operatorNew(0x454, lbl_8034A2D8);
+            material = operatorNew(0x454, objectSetPlacerSrcLabel);
             if (material != 0) {
                 material = constructObjectSetPlacer(material, (void *)modelObj->findMaterial(matName), (void *)(matIndex - 1));
             }
