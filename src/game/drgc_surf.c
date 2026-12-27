@@ -285,7 +285,7 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 #pragma pop
 
 #pragma opt_propagation off
-void fn_802D4458(void *arg0) {
+void drDrawSurfLayout19(void *arg0) {
     extern f32 cpuLightParams[];
     extern s32 gxAllocDisplayListBuffer(s32);
     register void *object = arg0;
@@ -395,7 +395,7 @@ void fn_802D479C(void *arg0)
   u8 *src = *((u8 **) (((u8 *) arg0) + 0x20));
   f32 b[3];
   f32 *base = (f32 *) gxAllocDisplayListBuffer(count * 12);
-  s32 i;
+  u32 i;
   u8 *vertex;
   f32 *out;
   float temp;
@@ -486,13 +486,13 @@ void fn_802D4988(void *arg0) {
                 y = src->y;
                 z = src->z;
                 x = src->x;
-                a = (1.0f / 255.0f) * (f32)h0;
-                b = (1.0f / 255.0f) * (f32)h1;
+                a = (f32)h0 * (1.0f / 255.0f);
+                b = (f32)h1 * (1.0f / 255.0f);
+                vertex = (struct SourceVertex *)((u8 *)vertex + 0x14);
+                src = (struct SourceVertex *)((u8 *)src + 0x14);
                 out[0] = x;
                 out[1] = y + a * t0 + b * t1;
                 out[2] = z;
-                vertex = (struct SourceVertex *)((u8 *)vertex + 0x14);
-                src = (struct SourceVertex *)((u8 *)src + 0x14);
                 out += 3;
             }
         }
@@ -525,24 +525,23 @@ void fn_802D4C44(void *arg0) {
     f32 t0, t1;
     f32 d0[3], d1[3], r[3];
 
-    /*__repair_loop_weight*/do {do {do { i = 0; } while (0);} while (0);} while (0);
     if (base != 0) {
         factor = lbl_80564FF0;
         out = base;
-        
-        loop_goto_1:
-        if (i < count)
-        {
+        for (i = 0; i < count; i++) {
             f32 wA = factor * (f32)src[0xE];
             f32 wB = factor * (f32)src[0xF];
             f32 *first = (f32 *)((u8 *)cpuLightParams + src[0xC] * 12);
             f32 *second = (f32 *)((u8 *)cpuLightParams + src[0xD] * 12);
-            r[1] = *(f32 *)(src + 4) + first[1] * wA + second[1] * wB;
-            r[0] = *(f32 *)(src + 0) + first[0] * wA + second[0] * wB;
-            r[2] = *(f32 *)(src + 8) + first[2] * wA + second[2] * wB;
+            r[0] = *(f32 *)(src + 0) + first[0] * wA;
+            r[1] = *(f32 *)(src + 4) + first[1] * wA;
+            r[2] = *(f32 *)(src + 8) + first[2] * wA;
+            r[0] += second[0] * wB;
+            r[1] += second[1] * wB;
+            r[2] += second[2] * wB;
+            d0[2] = factor * (f32)*(s16 *)(src + 0x14);
             d0[1] = factor * (f32)*(s16 *)(src + 0x12);
             d0[0] = factor * (f32)*(s16 *)(src + 0x10);
-            d0[2] = factor * (f32)*(s16 *)(src + 0x14);
             t0 = gSurfAngleTable[src[0x1C]];
             t1 = gSurfAngleTable[src[0x1D]];
             r[0] += d0[0] * t0;
@@ -556,8 +555,6 @@ void fn_802D4C44(void *arg0) {
             out[2] = r[2] + d1[2] * t1;
             src += 0x20;
             out += 3;
-            i++;
-            goto loop_goto_1;
         }
         GXSetArray(9, base, 0xC);
         GXSetArray(0xB, *(void **)((u8 *)object + 0x24), 2);
@@ -567,60 +564,51 @@ void fn_802D4C44(void *arg0) {
 }
 #pragma push
 #pragma processor 750
-void fn_802D4ECC(void *arg0)
-{
-  f32 temp;
-  f32 temp2;
-  extern s32 gxAllocDisplayListBuffer(s32);
-  extern f32 cpuLightParams[];
-  extern f32 gSurfAngleTable[];
-  extern f32 lbl_80564FF0;
-  register void *object = arg0;
-  register u8 *src = *((u8 **) (((u8 *) object) + 0x20));
-  register s32 count = *((s32 *) (((u8 *) object) + 0x1C));
-  f32 *base = (f32 *) ((u32) gxAllocDisplayListBuffer(count * 12));
-  s32 i;
-  volatile f32 spc;
-  volatile f32 sp10;
-  volatile f32 sp8;
-  if (base != 0)
-  {
-    f32 factor = lbl_80564FF0;
-    register f32 *out = base;
-    for (i = 0; i < count; i++)
-    {
-      f32 wa = (f32) src[0xE];
-      f32 wb = (f32) src[0xF];
-      f32 *first = (f32 *) (((u8 *) cpuLightParams) + (src[0xC] * 12));
-      f32 weightA = factor * wa;
-      f32 y = (*((f32 *) (src + 4))) + (first[1] * weightA);
-      f32 *second = (f32 *) (((u8 *) cpuLightParams) + (src[0xD] * 12));
-      f32 weightB = factor * wb;
-      f32 x = (*((f32 *) (src + 0))) + (first[0] * weightA);
-      f32 z = (*((f32 *) (src + 8))) + (first[2] * weightA);
-      f32 y2 = y + (second[1] * weightB);
-      f32 halfA = (f32) (*((s16 *) (src + 0x10)));
-      f32 halfB = (f32) (*((s16 *) (src + 0x12)));
-      u8 tableA = src[0x14];
-      u8 tableB = src[0x15];
-      f32 resultY = (y2 + ((factor * halfA) * gSurfAngleTable[tableA])) + ((factor * halfB) * gSurfAngleTable[tableB]);
-      spc = y2;
-      sp8 = x;
-      sp10 = z;
-      temp2 = second[0];
-      temp = x + (temp2 * weightB);
-      out[0] = temp;
-      out[1] = resultY;
-      out[2] = z + (second[2] * weightB);
-      src += 0x18;
-      out += 3;
+void fn_802D4ECC(struct SurfDraw *surface) {
+    extern f32 cpuLightParams[];
+    register void *surfaceRaw = surface;
+    register u8 *src = (u8 *)surface->positions;
+    register s32 count = surface->vertexCount;
+    f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
+    s32 vertex;
+    if (base == 0) {
+        return;
     }
-
-    GXSetArray(9, base, 0xC);
-    GXSetArray(0xB, *((void **) (((u8 *) object) + 0x24)), 2);
-    GXSetArray(0xD, *((void **) (((u8 *) object) + 0x28)), 4);
-    GXCallDisplayList(*((void **) (((u8 *) object) + 0x30)), *((u32 *) (((u8 *) object) + 0x2C)));
-  }
+    {
+        register f32 *out = base;
+        for (vertex = 0; vertex < count; vertex++) {
+            FifoVec3 pos;
+            u8 dirAIndex, dirBIndex, weightA, weightB;
+            f32 weight1, weight2;
+            f32 *dirA, *dirB;
+            f32 dispA, dispB;
+            weightA = src[0xE];
+            weightB = src[0xF];
+            dirAIndex = src[0xC];
+            dirBIndex = src[0xD];
+            dirA = (f32 *)((u8 *)cpuLightParams + dirAIndex * 12);
+            dirB = (f32 *)((u8 *)cpuLightParams + dirBIndex * 12);
+            weight1 = (1.0f / 255.0f) * (f32)weightA;
+            weight2 = (1.0f / 255.0f) * (f32)weightB;
+            pos.y = *(f32 *)(src + 0x4) + dirA[1] * weight1;
+            pos.x = *(f32 *)(src + 0x0) + dirA[0] * weight1;
+            pos.z = *(f32 *)(src + 0x8) + dirA[2] * weight1;
+            pos.y += dirB[1] * weight2;
+            pos.x += dirB[0] * weight2;
+            pos.z += dirB[2] * weight2;
+            dispA = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x10) * gSurfAngleTable[src[0x14]];
+            dispB = (1.0f / 255.0f) * (f32)*(s16 *)(src + 0x12) * gSurfAngleTable[src[0x15]];
+            out[0] = pos.x;
+            out[1] = pos.y + dispA + dispB;
+            out[2] = pos.z;
+            src += 0x18;
+            out += 3;
+        }
+    }
+    GXSetArray(GX_VA_POS, base, 12);
+    GXSetArray(0xB, surface->normals, 2);
+    GXSetArray(0xD, surface->colors, 4);
+    GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma pop
 void fn_802D50B4(void *arg0) {
@@ -688,107 +676,107 @@ void fn_802D50B4(void *arg0) {
         GXCallDisplayList(*(void **)((u8 *)object + 0x30), *(u32 *)((u8 *)object + 0x2C));
     }
 }
-#pragma pop
-void fn_802D5270(void *arg0)
-{
-  extern s32 gxAllocDisplayListBuffer(s32);
-  extern f32 gBoneMatrixTable[];
-  extern f32 lbl_80564FF0;
-  u8 *src = *((u8 **) (((u8 *) arg0) + 0x20));
-  s32 count = *((s32 *) (((u8 *) arg0) + 0x1C));
-  f32 *dst = (f32 *) gxAllocDisplayListBuffer((2 * count) * 6);
-  if (dst != 0)
-  {
-  s32 temp4;
-    temp4 = count - 1;
-    if (temp4 >= 0)
-    {
-      f32 *out;
-      do
-      {
-        out = dst;
-      }
-      while (0);
-      do
-      {
-        volatile f32 sp14[3];
-        volatile f32 sp8[3];
-        f32 f = ((f32) src[0xE]) * lbl_80564FF0;
-        f32 *m1 = (f32 *) (((u8 *) gBoneMatrixTable) + ((((s32) src[0xC]) >> 2) * 0x30));
-        f32 g = lbl_80564FF0 * ((f32) src[0xF]);
-        f32 *m2 = (f32 *) (((u8 *) gBoneMatrixTable) + ((((s32) src[0xD]) >> 2) * 0x30));
-        f32 sx;
-        f32 sy;
-        f32 sz;
-        f32 ox;
-        f32 oy;
-        f32 oz;
-        if (((u8 *) sp8) == src)
-        {
-          f32 temp;
-          f32 temp2;
-          f32 temp3;
-          temp2 = m1[6];
-          sx = *((f32 *) (src + 0));
-          temp3 = sx * m1[0];
-          temp = temp3;
-          sy = *((f32 *) (src + 4));
-          sz = *((f32 *) (src + 8));
-          sp8[0] = (sz * temp2) + (temp + (sy * m1[3]));
-          sp8[1] = (sz * m1[7]) + ((sx * m1[1]) + (sy * m1[4]));
-          sp8[2] = (sz * m1[8]) + ((sx * m1[2]) + (sy * m1[5]));
-        }
-        else
-        {
-          sp8[0] = (m1[6] * (*((f32 *) (src + 8)))) + ((m1[3] * (*((f32 *) (src + 4)))) + ((*((f32 *) (src + 0))) * m1[0]));
-          sp8[2] = ((*((f32 *) (src + 8))) * m1[8]) + (((*((f32 *) (src + 0))) * m1[2]) + ((*((f32 *) (src + 4))) * m1[5]));
-          sp8[1] = ((*((f32 *) (src + 8))) * m1[7]) + ((0, ((*((f32 *) (src + 0))) * m1[1]) + ((*((f32 *) (src + 4))) * m1[4])));
-        }
-        sp8[0] += m1[9];
-        sp8[1] += m1[10];
-        sp8[2] += m1[11];
-        if (((u8 *) sp14) == src)
-        {
-          sx = *((f32 *) (src + 0));
-          sy = *((f32 *) (src + 4));
-          sz = *((f32 *) (src + 8));
-          sp14[0] = (sz * m2[6]) + ((sx * m2[0]) + (sy * m2[3]));
-          sp14[1] = (sz * m2[7]) + ((sx * m2[1]) + (sy * m2[4]));
-          sp14[2] = (sz * m2[8]) + ((sx * m2[2]) + (sy * m2[5]));
-        }
-        else
-        {
-          sp14[0] = ((*((f32 *) (src + 8))) * ((float) m2[6])) + ((m2[0] * (*((f32 *) (src + 0)))) + ((*((f32 *) (src + 4))) * m2[3]));
-          sp14[1] = ((*((f32 *) (src + 8))) * m2[7]) + (((*((f32 *) (src + 0))) * m2[1]) + ((*((f32 *) (src + 4))) * m2[4]));
-          sp14[2] = ((*((f32 *) (src + 8))) * m2[8]) + (((*((f32 *) (src + 0))) * m2[2]) + ((*((f32 *) (src + 4))) * m2[5]));
-        }
-        sp14[0] += m2[9];
-        ox = sp8[0] * f;
-        sp14[1] += m2[10];
-        sp14[2] += m2[11];
-        out[0] = ox;
-        oy = f * sp8[1];
-        out[1] = oy;
-        oz = f * sp8[2];
-        out[2] = oz;
-        out[0] = ox + (sp14[0] * g);
-        out[2] = oz + (sp14[2] * g);
-        out[1] = oy + (sp14[1] * g);
-        src += 0x10;
-        out += 3;
-      }
-      while ((--count) != 0);
-    }
-    GXSetArray(9, dst, 12);
-    GXSetArray(10, *((void **) (((u8 *) arg0) + 0x24)), 3);
-    GXSetArray(13, *((void **) (((u8 *) arg0) + 0x28)), 4);
-    GXCallDisplayList(*((void **) (((u8 *) arg0) + 0x30)), *((u32 *) (((u8 *) arg0) + 0x2C)));
-  }
-}
-
 #pragma push
-#pragma scheduling invalid_target
-#pragma scheduling on
+#pragma processor 750
+void fn_802D5270(struct SurfDraw *surface) {
+    extern f32 gBoneMatrixTable[];
+    register u8 *src;
+    s32 count = surface->vertexCount;
+    f32 *dst;
+    src = (u8 *)surface->positions;
+    dst = (f32 *)gxAllocDisplayListBuffer(count * 12);
+    if (dst != 0) {
+        u8 *posPtr = src;
+        f32 *out = dst;
+        s32 i;
+        for (i = 0; i < count; i++) {
+            FifoVec3 v2;
+            FifoVec3 v1;
+            f32 w2, w1;
+            f32 *m1;
+            f32 *m2;
+            FifoVec3 *pos = (FifoVec3 *)src;
+            w1 = (1.0f / 255.0f) * (f32)src[0xE];
+            w2 = (1.0f / 255.0f) * (f32)src[0xF];
+            m1 = (f32 *)((u8 *)gBoneMatrixTable + (((s32)src[0xC] >> 2) * 0x30));
+            m2 = (f32 *)((u8 *)gBoneMatrixTable + (((s32)src[0xD] >> 2) * 0x30));
+
+            if ((u8 *)&v1 == posPtr) {
+                f32 m3, x, m0, y, m4, m1v, z, m6, m7, m2v, m5, m8;
+                m3 = m1[3];
+                y = pos->y;
+                m4 = m1[4];
+                m5 = m1[5];
+                m0 = m1[0];
+                x = pos->x;
+                m1v = m1[1];
+                m2v = m1[2];
+                m6 = m1[6];
+                z = pos->z;
+                m7 = m1[7];
+                m8 = m1[8];
+                v1.x = (z * m6) + ((x * m0) + (y * m3));
+                v1.y = (z * m7) + ((x * m1v) + (y * m4));
+                v1.z = (z * m8) + ((x * m2v) + (y * m5));
+            } else {
+                f32 m0, m3, m6, m1v, m4, m7, m2v, m5, m8;
+                m3 = m1[3]; m0 = m1[0]; m6 = m1[6];
+                m4 = m1[4]; m1v = m1[1]; m7 = m1[7];
+                m5 = m1[5]; m2v = m1[2]; m8 = m1[8];
+                v1.x = (pos->z * m6) + ((pos->x * m0) + (pos->y * m3));
+                { f32 y = pos->y, x = pos->x, z = pos->z; v1.y = (z * m7) + ((x * m1v) + (y * m4)); }
+                { f32 y = pos->y, x = pos->x, z = pos->z; v1.z = (z * m8) + ((x * m2v) + (y * m5)); }
+            }
+            v1.x += m1[9];
+            v1.y += m1[10];
+            v1.z += m1[11];
+
+            if ((u8 *)&v2 == posPtr) {
+                f32 m3, x, m0, y, m4, m1v, z, m6, m7, m2v, m5, m8;
+                m3 = m2[3];
+                y = pos->y;
+                m4 = m2[4];
+                m5 = m2[5];
+                m0 = m2[0];
+                x = pos->x;
+                m1v = m2[1];
+                m2v = m2[2];
+                m6 = m2[6];
+                z = pos->z;
+                m7 = m2[7];
+                m8 = m2[8];
+                v2.x = (z * m6) + ((x * m0) + (y * m3));
+                v2.y = (z * m7) + ((x * m1v) + (y * m4));
+                v2.z = (z * m8) + ((x * m2v) + (y * m5));
+            } else {
+                f32 m0, m3, m6, m1v, m4, m7, m2v, m5, m8;
+                m3 = m2[3]; m0 = m2[0]; m6 = m2[6];
+                m4 = m2[4]; m1v = m2[1]; m7 = m2[7];
+                m5 = m2[5]; m2v = m2[2]; m8 = m2[8];
+                v2.x = (pos->z * m6) + ((pos->x * m0) + (pos->y * m3));
+                { f32 y = pos->y, x = pos->x, z = pos->z; v2.y = (z * m7) + ((x * m1v) + (y * m4)); }
+                { f32 y = pos->y, x = pos->x, z = pos->z; v2.z = (z * m8) + ((x * m2v) + (y * m5)); }
+            }
+            v2.x += m2[9];
+            v2.y += m2[10];
+            v2.z += m2[11];
+
+            src += 0x10;
+            posPtr += 0x10;
+            out[0] = v1.x * w1;
+            out[1] = v1.y * w1;
+            out[2] = v1.z * w1;
+            out[0] += v2.x * w2;
+            out[1] += v2.y * w2;
+            out[2] += v2.z * w2;
+            out += 3;
+        }
+        GXSetArray(9, dst, 12);
+        GXSetArray(10, surface->normals, 3);
+        GXSetArray(13, surface->colors, 4);
+        GXCallDisplayList(surface->displayList, surface->listSize);
+    }
+}
 /* Static draw of a surface with 16-byte position records and 3-byte s8 normals but no color array: bind both arrays and run the surface's prebuilt display list. Unlike drDrawSurfPosNormalsMorph, which y-morphs positions into a scratch buffer when getBoneHandleAllocStatus() reports the bone-handle status byte clear, this draws the raw stored positions. */ void drDrawSurfPosNormals(struct SurfDraw *surface) {
     /* Static draw of a surface laid out as 16-byte position records (three
      * floats plus four y-morph bytes GX ignores) followed by 3-byte s8 normals,
@@ -979,7 +967,7 @@ void fn_802D5B8C(void *arg0)
     f32 offU = (f32) uRaw;
     f32 offV = (f32) vRaw;
     f32 *outUv = uvs;
-    f32 one = lbl_8056500C;
+    f32 one = 1.0f;
     s32 i;
     temp = (f32) uRaw;
     vec[0] = temp;
@@ -1011,7 +999,7 @@ void fn_802D5B8C(void *arg0)
         a = 0;
       }
       a = (a < 0xFF) ? a : 0xFF;
-      *outC = (c & ~0xFF) | (a & 0xFFu);
+      *outC = (c & ~0xFF) | (a & 0xFF);
       srcColor++;
       outC++;
       pos += 3;
@@ -1055,7 +1043,7 @@ void fn_802D5B8C(void *arg0)
 
 #pragma dont_inline on
 void fn_802D5F88(const void *arg0) {
-    register u32 normalized = *(const u32 *)((const u8 *)arg0 + 0xC) & 0xFFCFFFFF;
+    u32 normalized = *(const u32 *)((const u8 *)arg0 + 0xC) & 0xFFCFFFFF;
     if (normalized != gCachedVertexFormat) {
         GXCallDisplayList(*(void * const *)((const u8 *)arg0 + 0x10), (u32)*(const u8 *)((const u8 *)arg0 + 0xB) << 5);
         gCachedVertexFormat = normalized;
@@ -1077,7 +1065,7 @@ void fn_802D5F88(const void *arg0) {
     switch (layout - 10) {
     case 0: drDrawSurfLayout10(surface); break;
     case 4: if (getBoneHandleAllocStatus()) drDrawSurfLayout14(surface); else drDrawSurfLayout14Skinned(surface); break;
-    case 9: fn_802D4458(surface); break;
+    case 9: drDrawSurfLayout19(surface); break;
     case 16: drDrawSurfLayout16(surface); break;
     case 17: fn_802D50B4(surface); break;
     case 5: fn_802D5270(surface); break;
@@ -1230,116 +1218,47 @@ void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 
 #pragma use_lmw_stmw off
 void fn_802D63FC(void *arg0, s32 arg1)
 {
-  extern void drGetVertexFormatDisplayList(void *, s32 *, s32 *);
-  extern void drRelocateSurfacePtr(s32 *, s32);
-  u8 *p = (u8 *) arg0;
-  register u8 *p20;
-  char sp1C;
-  s32 sp18;
-  s32 sp14;
-  s32 sp10;
-  s32 spC;
-  u32 sp8;
-  u8 temp_r0;
-  u8 temp_r0_2;
-  u8 temp_r0_3;
-  u8 temp_r0_4;
-  u8 temp_r0_5;
-  u8 b2B;
-  u8 b26;
-  u8 b27;
-  u8 b22;
-  u8 b23;
-  u8 b1E;
-  u8 b1F;
-  u8 b1B;
-  u8 b11;
-  u8 b0D;
-  u8 b19;
-  u8 b29;
-  u8 b25;
-  u8 b21;
-  u8 b1D;
-  u8 b10;
-  u8 b0C;
-  u8 b18;
-  u8 b28;
-  u8 b24;
-  u8 b20;
-  u8 b1C;
-  u8 temp;
-  u8 temp2;
-  u8 temp3;
-  temp_r0 = p[0x1A];
-  p20 = p + 0x20;
-  temp = p[0x19];
-  b19 = temp;
-  sp1C = temp_r0;
-  temp_r0_2 = p[0x0F];
-  temp2 = p[0x0C];
-  b0C = temp2;
-  spC = temp_r0_2;
-  temp_r0_3 = p[0x0E];
-  b11 = p[0x11];
-  b0D = p[0x0D];
-  sp10 = temp_r0_3;
-  temp_r0_4 = p[0x13];
-  b10 = p[0x10];
-  sp14 = temp_r0_4;
-  temp_r0_5 = p[0x12];
-  sp18 = temp_r0_5;
-  temp3 = p[0x1C];
-  b1C = temp3;
-  b1F = p[0x1F];
-  b1D = p[0x1D];
-  b1E = p[0x1E];
-  b20 = p20[0];
-  b23 = p20[3];
-  b21 = p20[1];
-  b22 = p20[2];
-  b24 = p[0x24];
-  b27 = p[0x27];
-  b25 = p[0x25];
-  b26 = p[0x26];
-  b28 = p[0x28];
-  b2B = p[0x2B];
-  b29 = p[0x29];
-  b18 = p[0x18];
-  b1B = p[0x1B];
-  p[0x19] = (u8) sp1C;
-  p[0x0C] = (u8) spC;
-  p[0x10] = (u8) sp14;
-  p[0x0D] = (u8) sp10;
-  p[0x1D] = b1E;
-  p[0x1C] = b1F;
-  p[0x1E] = b1D;
-  p[0x20] = b23;
-  p[0x1F] = b1C;
-  p[0x21] = b22;
-  p[0x23] = b20;
-  p[0x24] = b27;
-  p[0x27] = b24;
-  p[0x22] = b21;
-  p[0x26] = b25;
-  p[0x25] = b26;
-  p[0x2B] = b28;
-  p[0x28] = b2B;
-  p[0x29] = p[0x2A];
-  p[0x2A] = b29;
-  p[0x18] = b1B;
-  p[0x1B] = b18;
-  p[0x1A] = b19;
-  p[0x0E] = b0D;
-  p[0x0F] = b0C;
-  p[0x13] = b10;
-  p[0x11] = (u8) sp18;
-  p[0x12] = b11;
-  drRelocateSurfacePtr((s32 *) (p + 0x20), arg1);
-  drRelocateSurfacePtr((s32 *) ((p + 0x20) + 4), arg1);
-  drRelocateSurfacePtr((s32 *) (p20 + 8), arg1);
-  drGetVertexFormatDisplayList(arg0, (s32 *) (p + 0x10), (s32 *) (&sp8));
-  sp8 = sp8 >> 5U;
-  p[0x0B] = (u8) sp8;
+    extern void drGetVertexFormatDisplayList(void *, s32 *, s32 *);
+    extern void drRelocateSurfacePtr(s32 *, s32);
+    u8 *p = (u8 *)arg0;
+    u8 *p20 = p + 0x20;
+    u32 sp8;
+    u8 t_1;
+    u8 t_3;
+    u8 t_5;
+    u8 t_7;
+    u8 t_9;
+    u8 t_11;
+    u8 t_13;
+    u8 t_2;
+    u8 t_4;
+    u8 t_6;
+    u8 t_8;
+    u8 t_10;
+    u8 t_12;
+    u8 t_14;
+
+    t_1 = p[0x1C]; p[0x1C] = p[0x1F]; p[0x1F] = t_1;
+    t_2 = p[0x1D]; p[0x1D] = p[0x1E]; p[0x1E] = t_2;
+    t_3 = p20[0]; p20[0] = p20[3]; p20[3] = t_3;
+    t_4 = p20[1]; p20[1] = p20[2]; p20[2] = t_4;
+    t_5 = p[0x24]; p[0x24] = p[0x27]; p[0x27] = t_5;
+    t_6 = p[0x25]; p[0x25] = p[0x26]; p[0x26] = t_6;
+    t_7 = p[0x28]; p[0x28] = p[0x2B]; p[0x2B] = t_7;
+    t_8 = p[0x29]; p[0x29] = p[0x2A]; p[0x2A] = t_8;
+    t_9 = p[0x18]; p[0x18] = p[0x1B]; p[0x1B] = t_9;
+    t_10 = p[0x19]; p[0x19] = p[0x1A]; p[0x1A] = t_10;
+    t_11 = p[0x0C]; p[0x0C] = p[0x0F]; p[0x0F] = t_11;
+    t_12 = p[0x0D]; p[0x0D] = p[0x0E]; p[0x0E] = t_12;
+    t_13 = p[0x10]; p[0x10] = p[0x13]; p[0x13] = t_13;
+    t_14 = p[0x11]; p[0x11] = p[0x12]; p[0x12] = t_14;
+
+    drRelocateSurfacePtr((s32 *)p20, arg1);
+    drRelocateSurfacePtr((s32 *)(p + 0x24), arg1);
+    drRelocateSurfacePtr((s32 *)(p + 0x28), arg1);
+    drGetVertexFormatDisplayList(arg0, (s32 *)(p + 0x10), (s32 *)(&sp8));
+    sp8 = sp8 >> 5;
+    p[0x0B] = (u8)(volatile u32)sp8;
 }
 #pragma pop
 /* Relocate a stored surface-table pointer by adding delta, leaving a zero (null) field untouched. */ void drRelocateSurfacePtr(s32 *value, s32 delta) {
