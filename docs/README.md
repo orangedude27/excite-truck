@@ -5,3 +5,4 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Everything else
 
 - [OS font text rendering](os-font-text-rendering.md)
+- [Spotter phrase table](spotter-phrase-table.md)

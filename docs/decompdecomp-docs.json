@@ -36,6 +36,25 @@
      "matched": true
     }
    }
+  },
+  "spotter-phrase-table": {
+   "title": "Spotter phrase table",
+   "topic": "other",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/spotter-phrase-table.md",
+   "updated_at": 1798347905.5660486,
+   "open_to_agents": true,
+   "sha256": "c8234ec80d5b073f3b2a253d438b6ea09f27e075292cca2594dd0c0605bb4b4d",
+   "cites": {
+    "fn_8000D838": {
+     "code": "",
+     "matched": true
+    },
+    "fn_801B6670": {
+     "code": "",
+     "matched": false
+    }
+   }
   }
  },
  "generated": [
