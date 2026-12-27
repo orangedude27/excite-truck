@@ -4,6 +4,7 @@
 #include <types.h>
 #include <stddef.h>
 #include <math.h>
+#include <string.h>
 
 typedef struct { f32 v[12]; } Blend12;
 extern f32 animLerpFraction, s_floatEpsilon[];
