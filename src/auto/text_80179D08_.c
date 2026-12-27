@@ -27,7 +27,7 @@ extern void updateNodeTransform(void *);
 extern f32 PSVECMag(f32 *);
 extern f64 sin(f64);
 extern f64 cos(f64);
-extern void fn_8017AE94(void *, f32 *, f32 *, f32);
+extern void lerpRotationMatrix(void *, f32 *, f32 *, f32);
 extern f64 lbl_80561B90;
 extern f32 lbl_80561B80, lbl_80561B84, lbl_80561B88, lbl_80561B8C;
 
@@ -282,7 +282,7 @@ extern f64 lbl_80561B90;
 extern f32 PSVECMag(f32 *);
 extern f64 sin(f64);
 extern f64 cos(f64);
-extern void fn_8017AE94(void *, f32 *, f32 *, f32);
+extern void lerpRotationMatrix(void *, f32 *, f32 *, f32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -409,7 +409,7 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
         }
     }
 
-    fn_8017AE94((u8 *)o + 0x3c, mtxA.rot, mtxB.rot, angle);
+    lerpRotationMatrix((u8 *)o + 0x3c, mtxA.rot, mtxB.rot, angle);
     updateNodeTransform(o);
     *s = 20;
     *r = 20;
@@ -703,7 +703,7 @@ extern void PSVECCrossProduct(float *, float *, float *);
 extern void PSVECNormalize(float *, float *);
 #pragma optimization_level 4
 #pragma opt_pointer_aliasing on
-void fn_8017AE94(void *__restrict arg0, float *__restrict arg1, float *__restrict arg2, float farg0)
+void lerpRotationMatrix(void *__restrict arg0, float *__restrict arg1, float *__restrict arg2, float farg0)
 {
     float *__restrict base = (float *)arg0;
     float forward[3];
