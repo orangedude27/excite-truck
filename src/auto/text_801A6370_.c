@@ -58,11 +58,12 @@ extern void slerpQuat(int, void *, void *, float);
     lfd(stack) + lfd(bias@sda21) + fsub + lfs + fmuls + blr.  The multiply/cast order
     question is resolved by the recorded scores: the double form
     `(float)(secondsPerTick * (cvt.d - intToDoubleMagic))` (adds an frsp) was judged at
-    895, while this float form scored 89 (best, revision bcf5962e27109ce6244d) — keep
-         the float form.  The remaining 89-point diff was not identifiable this session:
-     get_assembly/last_diff/compile_all failed with the harness's
-     "bad arguments: missing target_function" bug, so the next worker should start by
-     diffing the best revision and reading the leftover rows before touching the C.
+    895, while       this float form scored 89 (best, revision bcf5962e27109ce6244d) — keep
+          the float form.  The remaining 89-point diff is still unidentified: every
+      compile/diff tool (get_candidate, get_assembly, compile_and_diff, last_diff,
+      try_local_repairs) answers "bad arguments: missing target_function" in this
+      harness, so the worker could not score alternatives.  Once a diff tool works,
+      diff the best revision and read the leftover rows before touching the C.
 
      RECOVERED ROM LISTING (13 insns, 52 bytes) from the saved screen diff in
      .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json (column 3 is the
