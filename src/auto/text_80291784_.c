@@ -222,7 +222,7 @@ finish:
 {
   int ignored;
   signed char isOnScreen;
-  fn_802C8E70((int *) worldPos, (int *) gSunFlareEffect);
+  projectWorldToScreen((int *) worldPos, (int *) gSunFlareEffect);
   *((float *) (gSunFlareEffect + 8)) = depth;
   ;
   isOnScreen = 0;
@@ -246,7 +246,7 @@ void fn_80291B9C(void *arg0, float * __restrict arg1, float arg2) {
     *((float *)((char *)arg0 + 0x130)) = a;
     *((float *)((char *)arg0 + 0x134)) = b;
     *((float *)((char *)arg0 + 0x138)) = c;
-    fn_802C8E70(arg1, (char *)arg0 + 0x13C);
+    projectWorldToScreen(arg1, (char *)arg0 + 0x13C);
     *((float *)((char *)arg0 + 0x144)) = arg2;
     if (fn_802C8FF4((char *)arg0 + 0x13C, *((float *)((char *)arg0 + 0x12C)))) {
         *((unsigned char *)arg0 + 0x148) = *((int *)((char *)arg0 + 0x120)) > 0;
@@ -288,7 +288,7 @@ void drawFlareQuad(void *arg0, int arg1) {
         float y;
         float z;
     };
-    struct Vec3 pos;
+    struct Vec3 pos = *(struct Vec3 *)arg0;
     float a[3];
     float b[3];
     float minX;
@@ -300,9 +300,7 @@ void drawFlareQuad(void *arg0, int arg1) {
     unsigned int color;
     int amount;
 
-    pos = *(struct Vec3 *)arg0;
-
-    minX = 0.2f * (float)sScreenWidth;
+    minX = (float)sScreenWidth * 0.2f;
     target = ((float)__fabs(pos.x - 0.5f * (float)sScreenWidth) - minX) /
              (0.5f * (float)sScreenWidth - minX);
     pos.z = 0.0f;
@@ -395,7 +393,7 @@ void drawFlareTable(void *arg0) {
         v[2] = vz;
         v[0] = vx;
         v[1] = vy;
-        fn_802C8E70(v, ent);
+        projectWorldToScreen(v, ent);
         if (*(unsigned char *)(ent + 0x14) != 0 && fn_802C8FF4(ent, lbl_80564484) != 0) {
             DrawList_beginOrthoProjection(*(int *)(ent + 0xC));
             drawFlareQuad(ent, 0);

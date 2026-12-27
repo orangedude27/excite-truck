@@ -214,112 +214,77 @@ extern void gxClearTexCoordMtxFlag(void);
 extern void DrawList_reapplyProjection(void);
 #pragma scheduling invalid_target
 #pragma processor 750
-void fn_802BF160(void)
-{
-  unsigned int scratch[17];
-  register unsigned int *table;
-  register volatile float *point;
-  register unsigned int *src;
-  register unsigned int i;
-  register float f27;
-  register float f28;
-  register float f29;
-  register float f30;
-  register float f31;
-  register float f2;
-  register float f0;
-  register float f1;
-  register float f5;
-  register float f4;
-  register unsigned int m7;
-  register unsigned int m3;
-  register unsigned int m5;
-  register unsigned int m0;
-  register unsigned int m1;
-  register unsigned int m2;
-  register unsigned int m4;
-  register unsigned int m6;
-  float elapsed;
-  float rate;
-  if (sGenSurfModel == (-1))
-  {
-    return;
-  }
-  elapsed = getWaterWaveRate();
-  rate = readFrameTime();
-  lbl_8055FAF8 += elapsed * rate;
-  src = lbl_802FABD8;
-  scratch[8] = *(src++); scratch[9] = *(src++); scratch[10] = *(src++);
-  scratch[11] = *(src++); scratch[12] = *(src++); scratch[13] = *(src++);
-  scratch[14] = *(src++); scratch[15] = *(src++); scratch[16] = *src;
-  scaleClipPlanes(lbl_80564D98);
-  gxSetTexCoordMtxFlag();
-  f31 = sOnePointZero;
-  f30 = lbl_80564DA8;
-  point = (volatile float *) (scratch + 8);
-  table = lbl_802FAC00;
-  f29 = lbl_80564DAC;
-  f28 = lbl_80564D90;
-  i = 0;
-  do
-  {
-    register float f3;
-    f1 = (f1 = lbl_8055FAF8) + (f0 = point[2]);
-    f27 = (float) fmodThunk((double) f1, lbl_80564DA0);
-    f1 = f27;
-    f2 = (float) cos((double) f1);
-    f0 = point[0];
-    f1 = f31 - f0;
-    f0 = f2 - f30;
-    f2 = f0 * f29;
-    if (f31 < f2)
-    {
-      f2 = f31;
+void fn_802BF160(void) {
+    struct WaveLayer {
+        float width;
+        float uOffset;
+        float phase;
+    };
+    struct WaveLayers {
+        struct WaveLayer a[3];
+    };
+    struct TexMtx {
+        float m[2][4];
+    };
+    struct WaveLayers layers;
+    struct TexMtx mtx;
+    unsigned int i;
+    float zero;
+    float half;
+    float negOne;
+    float one;
+    float elapsed;
+    float rate;
+    float temp;
+
+    if (sGenSurfModel == -1) {
+        return;
     }
-    f2 = (f2 > f28) ? (f2) : (f28);
-    f3 = point[0];
-    f0 = f1 - f28;
-    f5 = f31 / f3;
-    f2 = f2 * f0;
-    f0 = -f5;
-    m3 = table[3];
-    f1 = f27;
-    m5 = table[5];
-    m7 = table[7];
-    m0 = table[0];
-    m1 = table[1];
-    m2 = table[2];
-    m4 = table[4];
-    m6 = table[6];
-    f4 = f28 + f2;
-    scratch[3] = m3;
-    f2 = point[1];
-    scratch[5] = m5;
-    f3 = f4 + f3;
-    f4 = f0 * f4;
-    scratch[7] = m7;
-    f0 = f31 - f3;
-    scratch[0] = m0;
-    scratch[1] = m1;
-    f0 = f5 * f0;
-    scratch[2] = m2;
-    f0 = f31 + f0;
-    scratch[4] = m4;
-    f0 = f0 - f4;
-    scratch[6] = m6;
-    ((volatile float *) scratch)[3] = f2;
-    ((volatile float *) scratch)[5] = f0;
-    ((volatile float *) scratch)[7] = f4;
-    DrawList_setAlpha(sampleAlphaCurve(f27, (int) m6));
-    gxLoadTexMtx(0, (int) scratch);
-    DrawModelInstance(sGenSurfModel);
-    ++i;
-    point += 3;
-  }
-  while (i < 3);
-  DrawList_resetAlpha();
-  gxClearTexCoordMtxFlag();
-  DrawList_reapplyProjection();
+
+    elapsed = getWaterWaveRate();
+    rate = readFrameTime();
+    temp = elapsed * rate;
+    lbl_8055FAF8 += temp;
+    layers = *(const struct WaveLayers *)lbl_802FABD8;
+    scaleClipPlanes(lbl_80564D98);
+    gxSetTexCoordMtxFlag();
+
+    one = sOnePointZero;
+    negOne = lbl_80564DA8;
+    half = lbl_80564DAC;
+    zero = lbl_80564D90;
+
+    for (i = 0; i < 3; i++) {
+        float angle = (float)fmodThunk((double)(lbl_8055FAF8 + layers.a[i].phase), lbl_80564DA0);
+        float c = (float)cos((double)angle);
+        float w = layers.a[i].width;
+        float span = one - w;
+        float t = (c - negOne) * half;
+        float v0, v1, invW, transY, scaleY;
+        if (one < t) {
+            t = one;
+        }
+        t = (t > zero) ? t : zero;
+
+        v0 = zero + t * (span - zero);
+        invW = one / layers.a[i].width;
+        v1 = v0 + layers.a[i].width;
+        transY = -invW * v0;
+        scaleY = one + invW * (one - v1) - transY;
+
+        mtx = *(const struct TexMtx *)lbl_802FAC00;
+        mtx.m[0][3] = layers.a[i].uOffset;
+        mtx.m[1][1] = scaleY;
+        mtx.m[1][3] = transY;
+
+        DrawList_setAlpha(((float (*)(float))sampleAlphaCurve)(angle));
+        gxLoadTexMtx(0, (int)&mtx);
+        DrawModelInstance(sGenSurfModel);
+    }
+
+    DrawList_resetAlpha();
+    gxClearTexCoordMtxFlag();
+    DrawList_reapplyProjection();
 }
 /* Fallback water init: loads water env config, allocates one water_quad per scene entry, logs "water: system is active", and caches the gen_surf.mod model handle (-1 if unavailable). */ void initWaterSystem(void) {
     // Initializes the water system: resets state, populates per-instance handles, logs activation, and caches an asset handle.
@@ -426,45 +391,35 @@ extern float lbl_80564DB0;
 #pragma scheduling invalid_target
 extern "C" void fn_802BF600(void *arg0, char *dst, const char *src)
 {
+    int __rise;
     extern float sWaterSurfaceHeight;
-    do {
-    int t4 = *(const int *)(src + 0x04);
-    int t10 = *(const int *)(src + 0x10);
-    int t1c = *(const int *)(src + 0x1C);
-    int t28 = *(const int *)(src + 0x28);
-    *(int *)(dst + 0x04) = t4;
-    *(int *)(dst + 0x10) = t10;
-    *(int *)(dst + 0x1C) = t1c;
-    *(int *)(dst + 0x28) = t28;
-    float f4 = *(float *)(dst + 0x04);
+    int *temp;
+    __rise = (*(const int *)(src + 0x04));
+    temp = (int *)(dst + 0x10);
+    *temp = (*(const int *)(src + 0x10));
+    *(int *)(dst + 0x04) = __rise;
+    *(int *)(dst + 0x1C) = (*(const int *)(src + 0x1C));
+    *(int *)(dst + 0x28) = (*(const int *)(src + 0x28));
     float f10 = *(float *)(dst + 0x10);
+    float f4 = *(float *)(dst + 0x04);
     float f1c = *(float *)(dst + 0x1C);
     float f28 = *(float *)(dst + 0x28);
     float s4 = f4 * -1.0f;
     float s10 = f10 * -1.0f;
     float s1c = f1c * -1.0f;
     float s28 = f28 * -1.0f;
-    int i2c = *(const int *)(src + 0x2C);
-    int i24 = *(const int *)(src + 0x24);
-    int i20 = *(const int *)(src + 0x20);
-    int i18 = *(const int *)(src + 0x18);
-    int i14 = *(const int *)(src + 0x14);
-    int ic = *(const int *)(src + 0x0C);
-    int i8 = *(const int *)(src + 0x08);
-    int i0 = *(const int *)(src + 0x00);
-    *(int *)(dst + 0x00) = i0;
-    *(int *)(dst + 0x08) = i8;
-    *(int *)(dst + 0x0C) = ic;
-    *(int *)(dst + 0x14) = i14;
-    *(int *)(dst + 0x18) = i18;
-    *(int *)(dst + 0x20) = i20;
-    *(int *)(dst + 0x24) = i24;
-    *(int *)(dst + 0x2C) = i2c;
+    *(int *)(dst + 0x00) = (*(const int *)(src + 0x00));
+    *(int *)(dst + 0x08) = (*(const int *)(src + 0x08));
+    *(int *)(dst + 0x0C) = (*(const int *)(src + 0x0C));
+    *(int *)(dst + 0x14) = (*(const int *)(src + 0x14));
+    *(int *)(dst + 0x18) = (*(const int *)(src + 0x18));
+    *(int *)(dst + 0x20) = (*(const int *)(src + 0x20));
+    *(int *)(dst + 0x24) = (*(const int *)(src + 0x24));
+    *(int *)(dst + 0x2C) = (*(const int *)(src + 0x2C));
     *(float *)(dst + 0x04) = s4;
     *(float *)(dst + 0x10) = s10;
     *(float *)(dst + 0x1C) = s1c;
     *(float *)(dst + 0x28) = s28;
-    } while (0);
     *(float *)(dst + 0x28) += 2.0f * sWaterSurfaceHeight;
 }
 #pragma scheduling reset
@@ -857,7 +812,10 @@ extern void DrawList_RestoreNormalMode(void);
 #pragma push
 #pragma scheduling 603
 void fn_802BFE48(void *arg0, void *arg1, float arg2) {
-    if (*(int *)((char *)arg0 + 0x18) != -2) {
+    if (*(int *)((char *)arg0 + 0x18) == -2) {
+        return;
+    }
+    {
         struct V { float x, y, z; int color; float u, v; } v[4];
         float matbuf[12];
         float rot[9];
@@ -1089,7 +1047,7 @@ extern unsigned int getViewportHeight(void);
 extern unsigned int getViewportWidth(void);
 extern void normalizeVector(float *);
 extern int lerpPackedColor(int, int, float);
-extern void fn_802C8E70(void *, float *, float, float, float, float);
+extern void projectWorldToScreen(void *, float *, float, float, float, float);
 extern void PSVECCrossProduct(float *, float *, float *);
 extern float lbl_80564E0C, lbl_80564E10, lbl_80564E14, lbl_80564E18;
 extern void enableCpuLighting(float, float, float);
@@ -1263,7 +1221,7 @@ extern void fn_802C03F0(void *arg0)
       *((float *) (r25 + 8)) = t0;
       s[45] = t2_3; s[46] = t1_5; s[47] = t0;
       *((int *) (r25 + 0xC)) = r29;
-      fn_802C8E70(r25, &s[42], t1_5, t2_3, t3_3, t4_3);
+      projectWorldToScreen(r25, &s[42], t1_5, t2_3, t3_3, t4_3);
       r26++;
       t0_2 = ((s[42] - f29) + f23) / f21;
       *((float *) (r25 + 0x10)) = t0_2;

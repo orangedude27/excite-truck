@@ -319,8 +319,7 @@ void DrawList_loadMatrix(unsigned int *arg0) {
     register unsigned int v3 = arg0[3];
     register unsigned int v2 = arg0[2];
     register unsigned int v1 = arg0[1];
-    register unsigned int v0 = arg0[0];
-    register unsigned int v11 = arg0[11];
+    unsigned int v11 = arg0[11];
     unsigned int v4 = arg0[4];
     unsigned int v5 = arg0[5];
     unsigned int v6 = arg0[6];
@@ -328,6 +327,7 @@ void DrawList_loadMatrix(unsigned int *arg0) {
     unsigned int v8 = arg0[8];
     unsigned int v9 = arg0[9];
     unsigned int v10 = arg0[10];
+    register unsigned int v0 = arg0[0];
     volatile unsigned int *dst = (volatile unsigned int *)lbl_804C1410;
     dst[0] = v0; dst[1] = v1; dst[2] = v2; dst[3] = v3;
     dst[4] = v4; dst[5] = v5; dst[6] = v6; dst[7] = v7;
@@ -655,12 +655,12 @@ extern void endMeshPass(void);
 }
 
 #pragma scheduling on
-void fn_802C8E70(const float *arg0, float *arg1)
+void projectWorldToScreen(const float *arg0, float *arg1)
 {
     float *m = (float *)lbl_804C1410;
     float dx = arg0[0] - m[9];
-    float dz;
     float dy;
+    float dz;
     float rx;
     float ry;
     float rz;
@@ -668,16 +668,18 @@ void fn_802C8E70(const float *arg0, float *arg1)
     float scale;
     float sx;
     float sy;
+    float temp;
 
     arg1[0] = dx;
-    dy = arg0[1] - m[10];
+    temp = arg0[1] - m[10];
+    dy = temp;
     arg1[1] = dy;
     dz = arg0[2] - m[11];
     arg1[2] = dz;
 
-    rx = dx * m[0] + dy * m[1] + m[2] * dz;
-    ry = dx * m[3] + dy * m[4] + m[5] * dz;
-    rz = dx * m[6] + dy * m[7] + m[8] * dz;
+    rx = m[2] * dz + (dy * m[1] + dx * m[0]);
+    ry = m[5] * dz + (dy * m[4] + dx * m[3]);
+    rz = m[8] * dz + (dy * m[7] + dx * m[6]);
 
     arg1[0] = rx;
     arg1[1] = ry;
@@ -685,10 +687,10 @@ void fn_802C8E70(const float *arg0, float *arg1)
 
     limit = (gCameraNearClip > rz) ? gCameraNearClip : rz;
     scale = 1.0f / (lbl_8055FC44 * limit);
-    sx = 1.0f + scale * arg1[0];
-    sy = 1.0f + lbl_8055FC6C * (scale * -arg1[1]);
-    arg1[0] = (float)(int)lbl_8055FC5C + (0.5f * (float)(int)sViewportWidth) * sx;
-    arg1[1] = (float)(int)lbl_8055FC60 + (0.5f * (float)(int)lbl_8055FC68) * sy;
+    sx = scale * arg1[0];
+    sy = lbl_8055FC6C * (scale * -arg1[1]);
+    arg1[0] = (float)(int)lbl_8055FC5C + (0.5f * (float)(int)sViewportWidth) * (1.0f + sx);
+    arg1[1] = (float)(int)lbl_8055FC60 + (0.5f * (float)(int)lbl_8055FC68) * (1.0f + sy);
 }
 /* Returns the current viewport aspect ratio (width / height), cached in lbl_8055FC6C
    by viewport setup and used to scale projected vertical coordinates. */

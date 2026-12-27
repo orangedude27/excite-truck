@@ -8,7 +8,7 @@ extern int drawSphereAt(void *, int, float);
 extern int drawGradientBeam(void *, void *, int, int, float);
 extern int fn_801E41E0(void *, int, float);
 extern int drawFrameAxes(void *, float, float);
-extern void fn_802C8E70(void *, float *);
+extern void projectWorldToScreen(void *, float *);
 extern int fn_802C8FF4(float *, float);
 extern void drawEventMessage(int, int, void *);
 extern void Abend_Panic(char *, ...);
@@ -37,7 +37,7 @@ int handleWorldEventDraw(const void *p) {
         return 0x18;
     }
     case 3:
-        fn_802C8E70((void *)((const unsigned char *)p + 4), converted);
+        projectWorldToScreen((void *)((const unsigned char *)p + 4), converted);
         if (fn_802C8FF4(converted, lbl_805626C0) != 0) {
             drawEventMessage((int)converted[0], (int)converted[1], (void *)((const unsigned char *)p + 0x10));
         }

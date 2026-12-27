@@ -64,7 +64,7 @@ void CarMarkers_DrawIfAllowed(void) {
 }
 
 extern void *getCarRecord(void);
-extern void fn_802C8E70(float *, float *);
+extern void projectWorldToScreen(float *, float *);
 extern int fn_802C8FF4(float *, float);
 extern void drawArtPicture(void *, int, float, float, float, float, float);
 extern float lbl_805648F0;
@@ -98,7 +98,7 @@ extern float lbl_8056490C;
   temp = (*(tempPtr = &temp)) + lbl_805648F0;
   worldPos[2] = *((unsigned int *) (((char *) carObj) + 0x2C));
   *((float *) (&worldPos[1])) = *tempPtr;
-  fn_802C8E70((float *) worldPos, screenPos);
+  projectWorldToScreen((float *) worldPos, screenPos);
   temp = (distance - lbl_805648F4) / lbl_805648F8;
   fade = lbl_805648F4;
   fade = (fade < (*tempPtr)) ? (fade) : (temp);
@@ -154,7 +154,7 @@ struct CarRecord {
     s32 team;                   /* 0xAC the team entry this car belongs to */
 };
 
-/* The live car object behind CarRecord.object: fn_802C8E70 projects the
+/* The live car object behind CarRecord.object: projectWorldToScreen projects the
    position at 0x24 and bit 0x40 of the flags at 0x6E hides its marker. */
 struct CarObject {
     u8 field00[0x24];
@@ -305,7 +305,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
         norm = norm + lift;
         worldPos[2] = carObject->zBits;
         *(float *)&worldPos[1] = norm;
-        fn_802C8E70((float *)worldPos, screen);
+        projectWorldToScreen((float *)worldPos, screen);
 
         getCurrentPlayerIndex();
         sqDist = PSVECSquareDistance((Vec *)worldPos, (Vec *)((u8 *)getPrimaryCameraTransform() + 0x24));
