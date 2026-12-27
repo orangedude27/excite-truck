@@ -545,8 +545,8 @@ s32 getSeqHeapCachedRefC(void *seqHeap) {
     return ((s32 *)seqHeap)[1];
 }
 
-/* Return the offset-4 field of a PSSystem object. */
-/* PSSystem::SeqHeap virtual (vtable lbl_8032E46C slot 0xC): return the cached-object reference stored at +4 of the heap object. */ s32 getSeqHeapCachedRef(void *object) {
+/* PSSystem::SeqHeap virtual (vtable lbl_8032E46C slot 0xC): return the cached-object reference stored at +4 of the heap object. */
+s32 getSeqHeapCachedRef(void *object) {
     return ((s32 *)object)[1];
 }
 
