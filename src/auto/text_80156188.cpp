@@ -183,10 +183,8 @@ extern "C" char sIliPathFmt;
 #pragma push
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* Format a ghostcar resource path string: copy up to 0x20 bytes from the current
- * name source into a local buffer, normalize it, then append either .il0 (with an
- * optional '_' infix when a name is provided) or .ili depending on the flag. */
-/* Format a ghostcar/racing-line resource path: copy the ghost name from state into a buffer, strip its extension, then append .il0 (with optional '_' infix) or .ili. */ s32 formatGhostcarResPath(void *out, s32 outSize, s32 nameArg, s32 useIl0Path) {
+/* Format a ghostcar/racing-line resource path: copy the ghost name from state into a buffer, strip its extension, then append .il0 (with optional '_' infix) or .ili. */
+s32 formatGhostcarResPath(void *out, s32 outSize, s32 nameArg, s32 useIl0Path) {
     u8 buffer[0x20];
     u8 *src = getGhostState();
     s32 count = 0x20;
