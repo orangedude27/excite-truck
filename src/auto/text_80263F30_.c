@@ -46,7 +46,7 @@ static inline void fn_80264D5C_update(SparkList *l, float dt) {
 }
 extern float sCreditsOne;
 extern float sCreditsZero;
-extern float creditsGateInitial, lbl_80563C18, lbl_80563C1C;
+extern float creditsGateInitial, firetextCharsPerSecond, lbl_80563C1C;
 extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
 extern int getUIStyleAlign(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
@@ -996,7 +996,7 @@ typedef struct FireText {
 #pragma use_lmw_stmw off
 /* Draws one credits line (vtable slot 0x28 of lbl_80346618).
  *
- * The line types itself out at lbl_80563C18 (30) characters a second from startTime, so the
+ * The line types itself out at firetextCharsPerSecond (30) characters a second from startTime, so the
  * text is cut at the character reached and only that part is measured and drawn.  The anchor
  * is shifted back by the width still hidden (all of it when the text object is right aligned,
  * half when centred) so the line keeps its place while it grows.  Until the whole line is up,
@@ -1015,7 +1015,7 @@ void FireTextDraw(void *arg0) {
 
     now = getCreditsClock(); /* the credits clock */
     if (now < item->startTime) return;
-    typed = lbl_80563C18 * (now - item->startTime); /* how many characters are up by now */
+    typed = firetextCharsPerSecond * (now - item->startTime); /* how many characters are up by now */
     UIStyle_getTextBounds(item->fontId, item->text, &box[4], &box[5], &box[6], &box[7], (float)item->x, (float)item->y);
     index = (int)typed;
     length = item->length;
