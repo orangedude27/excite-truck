@@ -279,7 +279,7 @@ int setBoolOption(int section, int key, unsigned char value) {
     entry->floatValue = (float)value;
     strcpy(entry->text, value ? sOptionYes : sOptionNo);
     result = (char *)entry;
-    *(int *)result = 1;
+    *(int *)result = OPTIONS_VALUE_BOOL;
     return (int)result;
 }
 #pragma scheduling on
