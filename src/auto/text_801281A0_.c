@@ -22,7 +22,6 @@ extern u8 gHeapEnabled;
 extern s32 gNewAllocLabel;
 extern s32 kNewAllocFallback;
 extern char gHeapRingPrimary[];
-extern s32 lbl_8041E140_s32[];
 extern char gMemDebugStrings[];
 extern char stkaUnknownName[];
 extern char kNewNoNameMsg[];
