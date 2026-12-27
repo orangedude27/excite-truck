@@ -1145,7 +1145,6 @@ double score;
 s32 insertContestRankingEntry(s32 slot, s32 contestIdx, s32 recordId, const char *playerName, s32 entryKey, s32 entryValue1, f32 score) {
     struct StatEntry entry;
     struct StatRecord *record;
-    struct StatEntry *dest;
     s32 contestName;
     s32 insertIndex;
     s32 shiftCount;
