@@ -673,7 +673,7 @@ void buildObjectSpawnList(void *placer)
  #pragma pop
 
 extern void callCallback(void (*)(void *), void *);
-extern char modelNameKeyStr[8], nulNameStr[4], lbl_8055CDEC[4];
+extern char modelNameKeyStr[8], nulNameStr[4], weightKeyStr[4];
 extern void MRModel_LoadModel(void *);
 extern int callWithCallback(void *, int);
 extern int ResourceEntry_GetName(void *);
@@ -756,7 +756,7 @@ extern "C" void *constructObjectPlacer(void *self, void *config)
   *((void **) (obj + 12)) = p;
   *((int *) (obj + 0x14)) = 0;
   *((int *) (obj + 0x10)) = 0;
-  *((int *) obj) = ((ParticleConfig *) config)->getInt(lbl_8055CDEC, 1);
+  *((int *) obj) = ((ParticleConfig *) config)->getInt(weightKeyStr, 1);
   *((const char **) (obj + 0x2A4)) = ((ParticleConfig *) config)->getText(modelNameKeyStr);
   *((float *) (obj + 8)) = ((ParticleConfig *) config)->getFloat(base + 0x104, 0.0f);
   *((float *) (obj + 0x298)) = ((ParticleConfig *) config)->getFloat(base + 0x110, 1.0f);
