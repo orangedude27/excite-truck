@@ -17,7 +17,7 @@ extern "C" u32 gpStrmSoundObject;
 
 extern "C" u32 gpStrmSoundObject;
 extern "C" char lbl_80326C88[];
-extern "C" s32 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56nw4hbm3snd6detail10StrmPlayer15StartOffsetTypeliPQ56nw4hbm3snd6detail10StrmPlayer12StrmCallbackUl(void*, void*, s32, s32, s32, s32, s32);
+extern "C" s32 prepareStrmPlayer(void*, void*, s32, s32, s32, s32, s32);
 extern "C" void detachSoundHandle(void* arg0);
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void* this_, u32 a);
 extern "C" void __array_delete(void* arg0, void* arg1, s32 arg2, s32 arg3);
@@ -55,7 +55,7 @@ extern "C" s32 Prepare__Q46nw4hbm3snd6detail9StrmSoundFPQ46nw4hbm3snd6detail14St
     }
     if (pool == 0) return 0;
     ((V*)self)->u();
-    return Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56nw4hbm3snd6detail10StrmPlayer15StartOffsetTypeliPQ56nw4hbm3snd6detail10StrmPlayer12StrmCallbackUl((u8*)self + 0xD8, pool, start, arg3, arg4, arg5, arg6);
+    return prepareStrmPlayer((u8*)self + 0xD8, pool, start, arg3, arg4, arg5, arg6);
 }
 
 extern "C" void Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv(void *self) {

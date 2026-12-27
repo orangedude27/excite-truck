@@ -2962,7 +2962,7 @@ extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete) {
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56nw4hbm3snd6detail10StrmPlayer15StartOffsetTypeliPQ56nw4hbm3snd6detail10StrmPlayer12StrmCallbackUl(void *self, void *pool, s32 offset, long length, s32 priority, void *callback, u32 arg6) {
+extern "C" s32 prepareStrmPlayer(void *self, void *pool, s32 offset, long length, s32 priority, void *callback, u32 arg6) {
     class Callback {
     public:
         virtual void f0() {}
