@@ -245,7 +245,7 @@ __declspec(section ".sdata") extern char lbl_80558A7C[];
 #pragma opt_propagation on
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-extern "C" void fn_8000D1DC(void) {
+extern "C" void drawPauseMenuMain(void) {
     class Dummy { public: virtual void *f2(); virtual s32 *get3(const char *); virtual void *f4(); virtual s32 *get5(const char *); };
     struct Vec2 { f32 x, y; };
     struct Info { u32 a; struct Vec2 pos; u32 d; f32 e; u32 f, g, h; };
