@@ -56,7 +56,7 @@ extern void *sCreditsObject;
 extern void *gCurrentCreditsPage;
 extern void releaseArtSet(void *);
 extern void freeNewArrayBlock(void *);
-extern void *lbl_8055C458;
+extern void *creditsEmptyName;
 extern void uiAnimeScriptGetSetValue(void);
 extern void assignCreditsItemType(void *, int);
 extern void *getActiveCreditsEffect(void);
@@ -200,7 +200,7 @@ void initCreditsPageItem(void *arg0) {
         int b;
     };
     struct CreditsMenuItem *item = (struct CreditsMenuItem *)arg0;
-    item->name = &lbl_8055C458;
+    item->name = &creditsEmptyName;
     item->type = 0x7b;
     item->data = 0;
     item->a = 0;
@@ -286,7 +286,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
 /* Initializes a type-8 credits page item (callback entry): default name at +0, type 8, the
  * uiAnime script get/set callback at +8 and flags 2 at +0xC (update phase). */
 void initCreditsCallbackItem(void *object) {
-    *(void **)object = &lbl_8055C458;
+    *(void **)object = &creditsEmptyName;
     assignCreditsItemType(object, 8);
     *(void (**)(void))((char *)object + 8) = uiAnimeScriptGetSetValue;
     *(int *)((char *)object + 0xc) = 2;
