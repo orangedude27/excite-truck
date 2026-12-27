@@ -10,7 +10,7 @@ extern void activateDashSoundSlot(void);
 extern s32 isChallengeTaskActive(void);
 extern s32 handleMenuInputAlternate(s32);
 
-extern void fn_8000C964(void);
+extern void drawPauseMenuAlternate(void);
 extern void drawPauseMenuAudioPanel(void);
 extern u32 isMenuSlotSelectable(s32);
 extern s32 isMenuSlotEnabled(void);
@@ -262,7 +262,7 @@ extern "C" void drawPauseMenuMain(void) {
     s32 *obj;
     bool selected;
     if (audioFlagB != 0) {
-        fn_8000C964();
+        drawPauseMenuAlternate();
         return;
     }
     if (menuFrameCallback != 0) {
@@ -481,7 +481,7 @@ extern f32 lbl_8056022C, lbl_80560230, lbl_80560234, lbl_80560238;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_8000C964(void) {
+extern "C" void drawPauseMenuAlternate(void) {
 class Dummy { public: virtual void *f2(); virtual s32 *get3(const char *); virtual void *f4(); virtual s32 *get5(const char *); };
 struct Vec2 { f32 x, y; };
 struct Info { u32 a; struct Vec2 pos; u32 d; f32 e; u32 f, g, h; };
