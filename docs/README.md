@@ -40,7 +40,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [OS font text rendering](os-font-text-rendering.md)
 - [PPCArch: Revolution SDK processor and FP register accessors](ppcarch-revolution-sdk-processor-and-fp-register-accessors.md)
 - [Spotter phrase table](spotter-phrase-table.md)
-- [Tagged debug heap: free thunks, rings and the MemStream cursor wrappers](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
+- [Tagged debug heap: allocation sources, ring free and the MemStream cursor wrappers](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
 
 ## From the project's records
 
