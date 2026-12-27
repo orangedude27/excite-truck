@@ -820,74 +820,62 @@ void *ParseStringW(int encode, void *str, int *fontOut, int *codeOut, int unused
     return str;
 }
 #pragma processor 750
-const char *OSGetFontTexel(const char *arg0, void *arg1, s32 arg2, s32 arg3, u32 *arg4)
+const char *OSGetFontTexel(const char *str, void *dst, s32 xOfs, s32 arg3, u32 *widthOut)
 {
-  unsigned char *spC;
-  int sp8;
-  unsigned short mode;
-  int perSheet;
-  int key;
-int __repair_phase_perSheet;
-  int tileRowBytes;
-  int sheetNo;
-  int cell;
-  
-  
-  int i;
-int j;
-int __repair_phase_i;
-  int col;
-  int xOff;
-  int yOff;
-  unsigned char *table;
-  unsigned char *data;
-  mode = OSGetFontEncode();
-  ((char *(*)(int, const char *, int **, int *)) lbl_8055DA48)(mode, arg0, (int **) (&spC), &sp8);
-  data = (void *) ((*((int *) (spC + 0x24))) + ((s32) spC));
-  perSheet = (0, (*((unsigned short *) (spC + 0x1A))) * (*((unsigned short *) (spC + 0x1C))));
-  tileRowBytes = 32 * ((arg3 * 4) / 8);
-  table = (void *) (0x2C + ((s32) spC));
-  __repair_phase_i = sp8 / perSheet;
-  cell = sp8 - (__repair_phase_i * perSheet);
-  __repair_phase_perSheet = cell / (*((unsigned short *) (spC + 0x1A)));
-  perSheet = __repair_phase_perSheet * (*((unsigned short *) (spC + 0x12)));
-  data += (s32) ((unsigned int) (__repair_phase_i * (*((int *) (spC + 0x14))))) >> 1;
-  key = perSheet;
-  col = (cell - (__repair_phase_perSheet * (*((unsigned short *) (spC + 0x1A))))) * (*((unsigned short *) (spC + 0x10)));
-  for (perSheet = 0; perSheet < (*((unsigned short *) (spC + 0x12))); perSheet++)
-  {
-    int srcY = key + perSheet;
-    for (j = 0; j < (*((unsigned short *) (spC + 0x10))); j++)
-    {
-      int srcX = col + j;
-      unsigned int dx = (arg2 + j) & 0xFFFF;
-      unsigned char byte;
-      s32 val;
-      unsigned char old;
-      unsigned char *p;
-      unsigned char *src;
-      int mask = 0xF0;
-      src = data + ((((*((unsigned short *) (spC + 0x1E))) / 8) * 32) / 2) * (srcY / 8);
-      src += (srcX / 8) * 16;
-      src += (srcY % 8) * 2;
-      byte = src[(srcX % 8) / 4];
-      val = table[(byte >> (6 - ((srcX % 4) * 2))) & 3];
-      p = (((unsigned char *)arg1 + ((perSheet / 8) * tileRowBytes)) - (-((dx / 8) * 32))) + ((perSheet % 8) * 4);
-      old = p[(dx % 8) / 2];
-      if ((dx % 2) != 0)
-      {
-        mask = 0xF;
-      }
-      p[(dx % 8) / 2] = old | ((unsigned char) (val & mask));
+    OSFontHeader *font;
+    s32 numRestTex;
+    u8 *local_24;
+    s32 row;
+    u8 *local_20;
+    s32 col;
+    s32 local_48;
+    u32 code;
+    int j;
+    int i;
+    u32 sheet;
+    u8 *local_4C;
+    u8 *font_u8;
+    u8 *tex;
+    s32 local_44;
+
+    str = ((const char *(*)(u16, const char *, OSFontHeader **, u32 *))lbl_8055DA48)(OSGetFontEncode(), str, &font, &code);
+    local_4C = &font->c0;
+
+    sheet = (s32)code / (font->sheetNumCol * font->sheetNumRow);
+    numRestTex = code - (sheet * (font->sheetNumCol * font->sheetNumRow));
+    row = numRestTex / font->sheetNumCol;
+    col = numRestTex - row * font->sheetNumCol;
+    row *= font->cellHeight;
+    col *= font->cellWidth;
+    tex = (u8 *)font + font->sheetImageOfs;
+    tex += sheet * font->sheetSize / 2;
+
+    for (i = 0; i < font->cellHeight; i++) {
+        for (j = 0; j < font->cellWidth; j++) {
+            local_20 = tex + (((font->sheetWidth / 8) * 32) / 2) * ((row + i) / 8);
+            local_20 += ((col + j) / 8) * 16;
+            local_20 += ((row + i) % 8) * 2;
+            local_20 += ((col + j) % 8) / 4;
+
+            local_44 = (col + j) % 4;
+
+            local_24 = (u8 *)dst + ((i / 8) * (((arg3 * 4) / 8) * 32));
+            local_24 += (((xOfs + j) / 8) * 32);
+            local_24 += ((i % 8) * 4);
+            local_24 += ((xOfs + j) % 8) / 2;
+
+            local_48 = (xOfs + j) % 2;
+
+            *local_24 |= (u8)(local_4C[(*local_20 >> (6 - (local_44 * 2))) & 3] & (local_48 != 0 ? 0x0F : 0xF0));
+        }
     }
 
-  }
+    if (widthOut != 0) {
+        font_u8 = (u8 *)font;
+        *widthOut = (font_u8 + font->widthTableOfs)[code];
+    }
 
-  if (arg4 != 0)
-  {
-    *arg4 = *((unsigned char *) ((spC + (*((unsigned short *) (spC + 0x22)))) + sp8));
-  }
-  return arg0;
+    return str;
 }
 extern void DCStoreRange(void *, unsigned int);
 int ExpandFontSheet(void *font0, void *src0, void *dst0) {
