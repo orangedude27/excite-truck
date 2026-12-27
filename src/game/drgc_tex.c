@@ -1340,9 +1340,9 @@ void *drCreateCmprI4Texture(void *source, void *name)
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-/* Allocate the drgc texture cache's "texture_list" pool of DRTEX_SLOT_COUNT
- * DrTexRecord slots, zero every slot, and clear the bound-texture globals. */
-/* Allocate the drgc texture cache's "texture_list" pool of DrTexRecord slots from the game heap, zero every slot, and clear the bound-texture state globals. */ void drTexRecordPoolInit(void) {
+/* Allocate the drgc texture cache's "texture_list" pool of DrTexRecord slots from the
+   game heap, zero every slot, and clear the bound-texture state globals. */
+void drTexRecordPoolInit(void) {
     int slotOffset;
     int slotIndex;
 
