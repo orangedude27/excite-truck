@@ -111,7 +111,7 @@ typedef struct OverlayManager {
     void *arena;     /* 0x50: "ArenaOverlay", shared by all players */
     void *replay;    /* 0x54: "ReplayOverlay" */
     void *closure;   /* 0x58: "ClosureOverlay", the race's end sequence */
-    void *results;   /* 0x5C: lbl_8055D344, else a "ResultsOverlay" */
+    void *results;   /* 0x5C: resultsOverlayVtable, else a "ResultsOverlay" */
     s32 field60;     /* 0x60 */
 } OverlayManager;
 
@@ -440,7 +440,7 @@ extern s32 shouldShowPreRaceOverlay(void);
 extern s32 queryArenaMasterPostRaceOverlay(void);
 extern void *createSaveObject(void *);
 extern void *ArtSetGet(void *);
-extern void *lbl_8055D344;
+extern void *resultsOverlayVtable;
 extern void *lbl_802FB4E8[];
 extern void *lbl_802FB4B0[];
 extern void *lbl_802FB358[];
@@ -550,10 +550,10 @@ extern "C" void fn_80005C88(void) {
     } else {
         *(void **)((u8 *)gOverlayManager + 8) = 0;
     }
-    object_7 = lbl_8055D344;
+    object_7 = resultsOverlayVtable;
     if (object_7 != 0) {
         ((Dummy *)object_7)->v1();
-        *(void **)((u8 *)gOverlayManager + 0x5C) = lbl_8055D344;
+        *(void **)((u8 *)gOverlayManager + 0x5C) = resultsOverlayVtable;
     } else {
         object_8 = operatorNew(0x20, (const char *)(strings + 0x148));
         if (object_8 != 0) {
@@ -1279,7 +1279,7 @@ extern void *memset(void *, int, unsigned int);
  * (((s32 *)sRaceState)[5] of them - the count setupSplitScreenLayouts was handed at
  * startup) plus the singletons at +0x0, +0x4, +0x8, +0xC and +0x50 .. +0x60.
  * Each is dropped through the shared base class's release(1), and the table is
- * zeroed afterwards.  A manager installed over the +0x5C entry (lbl_8055D344,
+ * zeroed afterwards.  A manager installed over the +0x5C entry (resultsOverlayVtable,
  * set before fn_80005C88 runs) gets its own slot-0x10 hook instead of being
  * released.  The calls at the end shut down the subsystems startupGameManagers
  * started up, the last of them the mode master's own teardown.
@@ -1290,7 +1290,7 @@ extern void *memset(void *, int, unsigned int);
     struct Releasable {
         virtual void release(s32) = 0;
     };
-    /* the manager lbl_8055D344 can install over the table's +0x5C entry;
+    /* the manager resultsOverlayVtable can install over the table's +0x5C entry;
      * fn_80005C88 calls its slot 0xC when it takes it over */
     struct InstalledManager {
         virtual void v0() = 0;
@@ -1407,7 +1407,7 @@ loop_test:
         gOverlayManager[1] = 0;
     }
 
-    manager = lbl_8055D344;               /* manager installed over table+0x5C */
+    manager = resultsOverlayVtable;               /* manager installed over table+0x5C */
     if (manager != 0) {
         ((InstalledManager *)manager)->v2();
     } else {
