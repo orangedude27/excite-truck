@@ -542,7 +542,7 @@ extern "C" void* JumpComboTracker_create(void*, s32, s32);
 extern "C" void* ThrowTracker_create(void*, s32, s32);
 extern "C" void* SpinTracker_create(void*, s32, s32);
 extern "C" void* CloseCallTracker_create(void*, s32, s32, void*);
-extern "C" void* fn_8015812C(void*, s32, s32, void*);
+extern "C" void* DriftTracker_create(void*, s32, s32, void*);
 extern "C" void* fn_801582A4(void*, s32, s32, void*);
 extern "C" void* TrackerArray_push(void*, s32*);
 extern "C" void* createCounterSoundHolder(void*, s32, s32, s32);
@@ -581,7 +581,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         TrackerArray_push(group + 4, (s32*)&airTracker);
         tracker = operatorNew(0x27C, (void*)(allocLabels + 0x57C));
         if (tracker != 0) {
-            tracker = fn_8015812C(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
+            tracker = DriftTracker_create(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
         }
         driftTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&driftTracker);
@@ -1113,7 +1113,7 @@ extern "C" char lbl_8032EC98[];
 extern "C" f32 lbl_8056176C;
 #pragma push
 #pragma scheduling 603
-extern "C" void* fn_8015812C(void* arg0, s32 arg1, s32 arg2, void* arg3) {
+extern "C" void* DriftTracker_create(void* arg0, s32 arg1, s32 arg2, void* arg3) {
     struct Tail {
         u8 pad244[0x244];
         u32 field244;
