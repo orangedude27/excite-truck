@@ -821,9 +821,9 @@ typedef struct {
 } GXTexCopyData;
 #define GXRegs (*(GXTexCopyData *)__GXData)
 
-void GXInitLightAttn(void *arg0, float aa, float ab, float ac, float ka, float kb, float kc) {
+void GXInitLightAttn(void *lightObj, float aa, float ab, float ac, float ka, float kb, float kc) {
     /* Set a light object's angle (aa,ab,ac) and distance (ka,kb,kc) attenuation. */
-    float *p = (float *)((char *)arg0 + 0x10);
+    float *p = (float *)((char *)lightObj + 0x10);
     p[0] = aa;
     p[1] = ab;
     p[2] = ac;
