@@ -143,6 +143,69 @@
     }
    }
   },
+  "jumpcam-feedback-sfx-system": {
+   "title": "JumpCam feedback SFX system",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/jumpcam-feedback-sfx-system.md",
+   "updated_at": 1798353413.5549502,
+   "open_to_agents": true,
+   "sha256": "fd9fe66eccbf5f44fa3e583245c0a0f25d6ebd55e14b8d31ca7e94675a292a71",
+   "cites": {
+    "addJumpCamCircle": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8000D838": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8002F53C": {
+     "code": "",
+     "matched": false
+    },
+    "getJumpCamSlotValue": {
+     "code": "",
+     "matched": true
+    },
+    "initJumpCamCircles": {
+     "code": "",
+     "matched": true
+    },
+    "isJumpCamSlotActive": {
+     "code": "",
+     "matched": true
+    },
+    "loadFeedbackSfx": {
+     "code": "",
+     "matched": true
+    },
+    "loadJumpCamCircles": {
+     "code": "",
+     "matched": true
+    },
+    "requestJumpCamCameraMode": {
+     "code": "",
+     "matched": true
+    },
+    "resetAllJumpCamSlots": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownFeedbackSfx": {
+     "code": "",
+     "matched": true
+    },
+    "updateAllJumpCamSlots": {
+     "code": "",
+     "matched": true
+    },
+    "updateJumpCamSlot": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "move-record-camera-follow": {
    "title": "Move-record camera follow",
    "topic": "other",

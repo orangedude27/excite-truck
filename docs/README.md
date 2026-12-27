@@ -7,6 +7,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [AI driver control](ai-driver-control.md)
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
 - [Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)](collision-shape-creation-ring-tube-sphr-box-polyvol.md)
+- [JumpCam feedback SFX system](jumpcam-feedback-sfx-system.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
