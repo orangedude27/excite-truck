@@ -705,22 +705,22 @@ extern float gCameraNearClip, gCameraFarClip;
 #pragma scheduling on
 /* Return 1 when a projected screen position is on screen: view depth z strictly between
  * the near/far clips (with float epsilon slack) and x/y inside the viewport rect grown
- * by the margin in arg1 (callers pass a per-effect margin, e.g. for sun flares/markers). */
-int isScreenPosVisible(float *arg0, float arg1) {
+ * by the margin in margin (callers pass a per-effect margin, e.g. for sun flares/markers). */
+int isScreenPosVisible(float *pos, float margin) {
     float x;
     float y;
     float z;
     int result = 0;
 
-    z = arg0[2];
+    z = pos[2];
     if (z > gCameraNearClip + (*(float *)&s_floatEpsilon) &&
         z < gCameraFarClip - (*(float *)&s_floatEpsilon)) {
-        x = arg0[0];
-        if (x >= (float)(int)lbl_8055FC5C - arg1 &&
-            x < arg1 + (float)((int)lbl_8055FC5C + (int)sViewportWidth)) {
-            y = arg0[1];
-            if (y >= (float)(int)lbl_8055FC60 - arg1 &&
-                y < arg1 + (float)((int)lbl_8055FC60 + (int)lbl_8055FC68)) {
+        x = pos[0];
+        if (x >= (float)(int)lbl_8055FC5C - margin &&
+            x < margin + (float)((int)lbl_8055FC5C + (int)sViewportWidth)) {
+            y = pos[1];
+            if (y >= (float)(int)lbl_8055FC60 - margin &&
+                y < margin + (float)((int)lbl_8055FC60 + (int)lbl_8055FC68)) {
                 result = 1;
             }
         }
