@@ -4,7 +4,8 @@
 #include <types.h>
 
 extern "C" void __dt__Q46nw4hbm3snd6detail9SeqPlayerFv(void);
-extern "C" void fn_80128668(void *);
+extern "C" void fn_80128668(void *); /* C++ operator delete: MemFreeRing(object, 3) */
+#define freeCppObject fn_80128668
 extern "C" void clearSoundBackref(s32);
 extern "C" u32 gpSndLibraryPointer;
 
