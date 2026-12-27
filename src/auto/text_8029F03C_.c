@@ -876,7 +876,7 @@ extern "C" float randFloatBetween(float, float);
 extern void computeEffectEmitParams(void *, void *, EffectEventParams *);
 extern int emitEffectEntryFullSpread(int, float *, float *);
 extern int emitEffectEntryJittered(int, float *, float *, float);
-extern float lbl_805646C4;
+extern float effectJitterSpread;
 #pragma push
 #pragma cplusplus off
 extern float randFloatBetween(float, float);
@@ -913,7 +913,7 @@ void emitEffectParticles(void *arg0, EffectEventParams *params) {
         b[2] = b2;
 
         if (flag != 0) {
-            emitEffectEntryJittered(*(int *)((char *)arg0 + 0x64), a, b, lbl_805646C4);
+            emitEffectEntryJittered(*(int *)((char *)arg0 + 0x64), a, b, effectJitterSpread);
         } else {
             emitEffectEntryFullSpread(*(int *)((char *)arg0 + 0x64), a, b);
         }
