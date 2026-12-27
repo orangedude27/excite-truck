@@ -238,7 +238,7 @@ void selectMapTextureByPitch(f32 *direction) {
  * updateDrawListActiveFlag and restores the normal draw mode. */
 #pragma push
 #pragma processor 750
-void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
+void drawShadowMapEnvViewAndArrows(const void *arg0, const void *arg1, void *arg2) {
     struct { f32 qx, qy, dx, dy; } pt;
     union { f32 f; u32 u; } work[24];
     f32 var_f1, var_f2;
@@ -641,7 +641,7 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
 #pragma scheduling 750
 #pragma processor 750
 /* Render the shadow/SWL map for the current scene: bind its render target, install the
- * 256x256 ortho viewport and projection, draw the map scenery into it (fn_80202F58) and,
+ * 256x256 ortho viewport and projection, draw the map scenery into it (drawShadowMapEnvViewAndArrows) and,
  * when arg2 is set and the shadow-map mode is current, the nearby-map-mesh overlay
  * (fn_80203A88) on top, then drop the view texture and toggle sShadowMapReady. Does
  * nothing until loadShadowMapTextures has created the render target. */
@@ -670,7 +670,7 @@ void fn_80203B20(s32 arg0, s32 arg1, s32 arg2)
     setCameraProjection(lbl_805630D4, lbl_80563138, lbl_8056313C);
     setSavedFadeColor(0xFF00FF00);
     HomeMenu_applySavedFade(-1);
-    fn_80202F58((void *) arg1, (void *) arg0, (s32 *) scratch);
+    drawShadowMapEnvViewAndArrows((void *) arg1, (void *) arg0, (s32 *) scratch);
     if ((isNotShadowMapMode() == 0) && (arg2 != 0))
     {
       fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) scratch);
