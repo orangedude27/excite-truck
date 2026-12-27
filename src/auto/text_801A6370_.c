@@ -440,7 +440,7 @@ extern "C" void evaluateMovePathPosition(void *arg0, float *arg1)
 extern void invalidateIndex(void *);
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void fn_801A6C14(void *arg0)
+extern "C" void startNextCameraMove(void *arg0)
 {
   float __repair_temp_f8_temp_f3;
   struct 
@@ -865,7 +865,7 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
 }
 extern float sOneConst, sZeroConst, lbl_80562448;
 extern void evaluateMovePathPosition(void *, float *);
-extern void fn_801A6C14(void *);
+extern void startNextCameraMove(void *);
 extern void slerpCameraMoveRotation(void *, float *);
 extern void computeCameraBlendParams(void *, void *);
 extern void fn_801BE168(void *, void *, void *, void *);
@@ -892,7 +892,7 @@ extern float PSVECDotProduct(void *, void *);
     }
     fn_801BE168(*(void **)(camera + 0x1EC), camera + 0x3C, camera + 0x118, camera + 0x124);
     if (*(unsigned char *)(*(char **)(camera + 0x2700) + 0x48)) {
-        fn_801A6C14(camera);
+        startNextCameraMove(camera);
         *(unsigned char *)(*(char **)(camera + 0x2700) + 0x48) = 0;
     }
 }
