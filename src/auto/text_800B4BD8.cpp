@@ -11557,47 +11557,51 @@ static inline s32 CacheKeyFind(s32 key) {
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
-extern "C" s32 getTaskCachedEntry(void *arg0, void *arg1) {
-    s32 key;
-    u32 i;
-    s32 found;
-    VFiPFVolume *vol = (VFiPFVolume *)arg0;
+/* Copies the current task's cached 0x240 entry block for the volume into outEntry
+ * under the manager lock: uses the task's own cache slot, claims a free slot for
+ * a known task, else copies slot 0; error 9 when the volume's entry-cache flag
+ * (bit 3 of its flags word) is clear. */
+extern "C" s32 getTaskCachedEntry(void *volume, void *outEntry) {
+    s32 taskKey;
+    u32 slot;
+    s32 taskKnown;
+    VFiPFVolume *vol = (VFiPFVolume *)volume;
     if ((vol->flags & 8) == 0) return 9;
     vfLockAcquire((u8 *)vfManagerBlock + 0x64);
-    ((void (*)(s32 *))getCurrentTaskIdThunk)(&key);
-    for (i = 1; i < 4; i++) {
-        if ((vol->cache[i].flag & 1) && key == vol->cache[i].key) {
-            *(VFiPFEntryCopy240 *)arg1 = *(VFiPFEntryCopy240 *)&vol->cache[i].data;
+    ((void (*)(s32 *))getCurrentTaskIdThunk)(&taskKey);
+    for (slot = 1; slot < 4; slot++) {
+        if ((vol->cache[slot].flag & 1) && taskKey == vol->cache[slot].key) {
+            *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[slot].data;
             break;
         }
     }
-    if (i == 4) {
+    if (slot == 4) {
         {
             struct VfMgr { u8 pad[0x80]; CacheEnt ent[4]; };
             VfMgr *m = (VfMgr *)vfManagerBlock;
-            s32 k = key;
-            s32 j;
-            for (j = 1; j < 4; j++) {
-                m->ent[j].flag &= 1;
-                if (m->ent[j].flag && k == m->ent[j].key) {
-                    found = 1;
+            s32 k = taskKey;
+            s32 entIndex;
+            for (entIndex = 1; entIndex < 4; entIndex++) {
+                m->ent[entIndex].flag &= 1;
+                if (m->ent[entIndex].flag && k == m->ent[entIndex].key) {
+                    taskKnown = 1;
                     goto found_done;
                 }
             }
-            found = 0;
+            taskKnown = 0;
         found_done:;
         }
-        if (found) {
-            for (i = 1; i < 4; i++) {
-                if ((vol->cache[i].flag & 1) == 0) {
-                    vol->cache[i].flag |= 1;
-                    vol->cache[i].key = key;
-                    *(VFiPFEntryCopy240 *)arg1 = *(VFiPFEntryCopy240 *)&vol->cache[i].data;
+        if (taskKnown) {
+            for (slot = 1; slot < 4; slot++) {
+                if ((vol->cache[slot].flag & 1) == 0) {
+                    vol->cache[slot].flag |= 1;
+                    vol->cache[slot].key = taskKey;
+                    *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[slot].data;
                     break;
                 }
             }
         } else {
-            *(VFiPFEntryCopy240 *)arg1 = *(VFiPFEntryCopy240 *)&vol->cache[0].data;
+            *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[0].data;
         }
     }
     vfLockRelease(&vfManagerBlock[25]);
