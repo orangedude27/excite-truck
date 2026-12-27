@@ -304,10 +304,6 @@ void LoadStringOption(int section, int key, char *value, int valueSize) {
  * int/float/bool readings, mark its type as OPTIONS_VALUE_STRING (3), and warn
  * via sOptionTextTruncatedMsg if the input was truncated (longer than 15 chars). */
 int setStringOption(int section, int key, char *valueStr) {
-    /* Set an options entry (section, key) to a string value: copy up to 0x10 bytes
-     * into the entry's text buffer (null-terminated), refresh its int/float/bool
-     * readings, mark its type as OPTIONS_VALUE_STRING, and warn if the input was
-     * truncated (longer than 15 chars). */
     OptionEntry *entry;
     int savedSection = section;
     int savedKey = key;
