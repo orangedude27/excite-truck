@@ -1087,8 +1087,6 @@ void beginCarWaveDraw(int carIndex) {
    time in gParticleFrameTime and set the particle-add flag gAllowParticleAdds. */
 void setParticleFrameTimeAndAllowAddsThunk(float time) { setParticleFrameTimeAndAllowAdds(time); }
 
-/* End a particle/effect update pass: advance every effect in the primary list
- * by the frame time and disallow further adds (delegates to endParticleUpdatePass). */
 /* Tail-call alias of endParticleUpdatePass: ends the particle update pass, advancing every effect in the primary emitter list by the frame time and clearing gAllowParticleAdds. */ void endParticleUpdatePassAlias(void) { endParticleUpdatePass(); }
 
 extern void initEffectsSystem(void);
