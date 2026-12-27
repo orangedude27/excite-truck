@@ -879,7 +879,6 @@ extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *t
 }
 #pragma opt_lifetimes reset
 extern "C" float randFloatBetween(float, float);
-extern void computeEffectEmitParams(void *, void *, EffectEventParams *);
 extern int emitEffectEntryFullSpread(int, float *, float *);
 extern int emitEffectEntryJittered(int, float *, float *, float);
 extern float effectJitterSpread;
@@ -889,39 +888,40 @@ extern float randFloatBetween(float, float);
 #pragma push
 #pragma processor 750
 #pragma cplusplus off
-void emitEffectParticles(void *arg0, EffectEventParams *params) {
-    struct Result {
-        int count;
-        float data[10];
-    } out;
-    float a[3];
-    float b[3];
-    float a0, a1, a2;
-    float b0, b1, b2;
+/* Emit one track effect's particles: compute the emission parameters, then for each
+   particle pick jittered start and end positions around them (jittered or full spread
+   depending on the entry's flag at +0x68) and hand them to the effect object's emit
+   method found at +0x70 (spawned object handle at +0x64). */
+void emitEffectParticles(void *tableEntry, EffectEventParams *params) {
+    EffectEmitParams out;
+    float start[3];
+    float end[3];
+    float startX, startY, startZ;
+    float endX, endY, endZ;
     int i;
-    unsigned char flag;
+    unsigned char jittered;
 
-    computeEffectEmitParams(&out, arg0, params);
+    computeEffectEmitParams(&out, (const float *)tableEntry, params);
     for (i = 0; i < out.count; i++) {
-        a2 = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
-        a1 = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
-        a0 = out.data[0] + randFloatBetween(-out.data[6], out.data[6]);
-        a[0] = a0;
-        a[1] = a1;
-        a[2] = a2;
+        startZ = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
+        startY = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
+        startX = out.data[0] + randFloatBetween(-out.data[6], out.data[6]);
+        start[0] = startX;
+        start[1] = startY;
+        start[2] = startZ;
 
-        b2 = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
-        b1 = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
-        b0 = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
-        b[1] = b1;
-        flag = *(unsigned char *)((char *)arg0 + 0x68);
-        b[0] = b0;
-        b[2] = b2;
+        endZ = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
+        endY = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
+        endX = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
+        end[1] = endY;
+        jittered = *(unsigned char *)((char *)tableEntry + 0x68);
+        end[0] = endX;
+        end[2] = endZ;
 
-        if (flag != 0) {
-            emitEffectEntryJittered(*(int *)((char *)arg0 + 0x64), a, b, effectJitterSpread);
+        if (jittered != 0) {
+            emitEffectEntryJittered(*(int *)((char *)tableEntry + 0x64), start, end, effectJitterSpread);
         } else {
-            emitEffectEntryFullSpread(*(int *)((char *)arg0 + 0x64), a, b);
+            emitEffectEntryFullSpread(*(int *)((char *)tableEntry + 0x64), start, end);
         }
     }
 }
