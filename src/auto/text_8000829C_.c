@@ -4,7 +4,7 @@
 void fn_8000D838(void *);
 void initLocalizedMessage();
 extern unsigned char sExciteBetaRaceStrings[];
-extern unsigned char lbl_8034EF20[];
+extern unsigned char sRaceMsgTable[];
 extern unsigned int lbl_8055D358;
 struct Init {
     int f0;
@@ -23,7 +23,7 @@ struct Hdr {
 #pragma opt_propagation off
 void initRaceEventMessages(void) {
     register int *src = (int *)sExciteBetaRaceStrings;
-    register int *dst = (int *)lbl_8034EF20;
+    register int *dst = (int *)sRaceMsgTable;
     fn_8000D838(&lbl_8055D358);
     dst[1] = 0x7b;
     dst[0] = 0;
