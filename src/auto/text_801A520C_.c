@@ -917,7 +917,6 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
   float speedRatio;
   float bodySpeed;
   float hopImpulse;
-  float scale;
   float zeroFloat;
   if (*((int *) hop))
   {
