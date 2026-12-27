@@ -65,7 +65,7 @@ extern f32 lbl_80563130;
  * w[9..11] is the camera position in world space. */
 struct lbl_80488B88_t { s32 w[12]; };
 typedef struct lbl_80488B88_t ViewMatrix;
-extern struct lbl_80488B88_t sCurrentViewMatrix;
+extern ViewMatrix sCurrentViewMatrix;
 extern void drawShadowMapPasses(s32);
 extern void fn_80203380(void*);
 extern void drawMapMeshQuads(s32, u8*, s32, s32, f32, f32);
