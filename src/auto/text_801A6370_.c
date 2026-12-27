@@ -25,7 +25,7 @@ struct Fn801A6C14Dispatch {
 };
 #pragma cplusplus reset
 
-extern float lbl_80562418;
+extern float halfConst;
 extern float secondsPerTick;
 extern double lbl_80562420;
 extern float splineTimeScale;
@@ -33,9 +33,9 @@ extern float *getMoveBlendParams(void);
 extern void fn_8012F57C(int, void *, void *, float);
 #pragma dont_inline on
 /* Integrate one axis of constant-acceleration motion over dt:
-   pos + vel*dt + 0.5*accel*dt^2 (lbl_80562418 is 0.5f). */
-/* Integrate one axis of constant-acceleration motion over dt: pos + vel*dt + 0.5*accel*dt^2 (lbl_80562418 is 0.5f). */ float integrateAccelerationAxis(float pos, float vel, float accel, float dt) {
-    float half = lbl_80562418 * accel;
+   pos + vel*dt + 0.5*accel*dt^2 (halfConst is 0.5f). */
+/* Integrate one axis of constant-acceleration motion over dt: pos + vel*dt + 0.5*accel*dt^2 (halfConst is 0.5f). */ float integrateAccelerationAxis(float pos, float vel, float accel, float dt) {
+    float half = halfConst * accel;
     vel *= dt;
     pos += vel;
     half *= dt;
@@ -812,8 +812,8 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
   if (trace > thr)
   {
     t = (float) mslSqrt(sOneConst + trace);
-    scale = lbl_80562418 / t;
-    rot[3] = lbl_80562418 * t;
+    scale = halfConst / t;
+    rot[3] = halfConst * t;
     rot[0] = scale * (m[1][2] - m[2][1]);
     rot[1] = scale * (m[2][0] - m[0][2]);
     rot[2] = scale * (m[0][1] - m[1][0]);
@@ -834,8 +834,8 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
     j = (i + 1) % 3;
     k = (1 + j) % 3;
     mk = (0, m[k]); mj = m[j]; t = (float) mslSqrt(sOneConst + ((mi = m[i])[i] - (mj[j] + mk[k])));
-    scale = lbl_80562418 / t;
-    rotp[i] = lbl_80562418 * t;
+    scale = halfConst / t;
+    rotp[i] = halfConst * t;
     rotp[3] = scale * (mj[k] - mk[j]);
     rotp[j] = (mi[j] + mj[i]) * scale;
     rotp[k] = scale * (mi[k] + mk[i]);
