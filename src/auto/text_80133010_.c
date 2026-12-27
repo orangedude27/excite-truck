@@ -148,7 +148,7 @@ extern void *memmove(void *, const void *, unsigned int);
     reloadCallbackSlots[11] = 0;
     reloadCallbackSlots[13] = 0;
     reloadCallbackSlots[15] = 0;
-    if (readOptionsFile(defaultOptionsPath, 0, 0x12) == 0)
+    if (readOptionsFile(defaultOptionsPath, 0, OPTIONS_SECTION_NONE) == 0)
         Abend_Panic(strCantLoad, defaultOptionsPath);
     MemcardRegisterChunk(0x4F505473, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
     registerIdentCallback(identClearedCallback);
