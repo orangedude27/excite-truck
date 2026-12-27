@@ -273,7 +273,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
       {
         if (stricmp(childRes->getName(), s_link_tag) == 0)
         {
-          car->count20F0 += 1;
+                      car->linkCount += 1;
         }
       }
     }
