@@ -884,9 +884,6 @@ extern void slerpCameraMoveRotation(void *, float *);
 extern void computeCameraBlendParams(void *, void *);
 extern void setRecordNodePose(void *, void *, void *, void *);
 extern float PSVECDotProduct(void *, void *);
-/* Updates object/camera state: computes blend via computeCameraBlendParams/evaluateMovePathPosition/
-   slerpCameraMoveRotation, scales vector at +0x124 by (1-blend), resets direction at +0x118
-   if its dot product exceeds threshold, applies transform, and clears a flag. */
 /* Updates the camera at once from the move's blend params: samples the move spline, fades the side vector at 0x124 by (1-blend), resets the up vector at 0x118 to (0,1,0) if it blew up, pushes the pose to the scene record and starts the pending next move. */ void updateCameraImmediately(void *self) {
     float blend, one, up, side;
     char *camera = (char *)self;
