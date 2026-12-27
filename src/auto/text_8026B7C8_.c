@@ -11,7 +11,7 @@ extern unsigned int lbl_8055F4C0;
 extern int lbl_8055F4C4;
 #pragma push
 #pragma scheduling 603
-void fn_8026B7C8(void) {
+void initJumpCamCircles(void) {
     fn_8000D838(&lbl_8055F4B8);
     lbl_8055F4C0 = 0xFFFF0000;
     *(int *)(lbl_8049A010 + 4) = 0x7B;
@@ -25,5 +25,5 @@ void fn_8026B7C8(void) {
 #pragma pop
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8026B7C8_0)(void) = fn_8026B7C8;
+__declspec(section ".ctors") void (* const _ctor_fn_8026B7C8_0)(void) = initJumpCamCircles;
 #pragma force_active reset
