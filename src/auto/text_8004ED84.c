@@ -567,8 +567,8 @@ typedef struct OSFontHeader {
     u16 widthTableOfs;
     u32 sheetImageOfs;
     u32 sheetFullSize;
-    u8 c0;
-    u8 c1;
+    u8 c0; // 0x2C: 4-byte glyph palette (c0..c3); OSGetFontTexel looks texel
+    u8 c1; // values up through &font->c0
     u8 c2;
     u8 c3;
 } OSFontHeader;
