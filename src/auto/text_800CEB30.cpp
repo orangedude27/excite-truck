@@ -4884,7 +4884,6 @@ extern "C" s32 getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(void* control
     }
 }
 
-#pragma unroll off
 extern "C" void fn_800D16C4() {
     if (*(volatile u32*)&lbl_8055DDB0 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E960, 0x3F, lbl_8031E974);
