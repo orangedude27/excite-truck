@@ -2047,22 +2047,7 @@ void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
 }
 
 /* --- a 2D icon style of the on-screen drawing code ------------------------ */
-/* 0x28 bytes.  interpolateDrawStyle interpolates one of these toward another (every
-   field but the word at 0x00), and drawArtPanel draws one: it maps the
-   position through the screen-edge placement modes gameXToScreenX knows about
-   and hands the four corners of the box to the draw list. */
-struct DrawStyle80147BD0 {
-    u32 kind;      /* 0x00 copied as-is, never interpolated */
-    f32 x;         /* 0x04 */
-    f32 y;         /* 0x08 */
-    u32 mode;      /* 0x0C placement flags, read by gameXToScreenX/aspectCorrectWidth */
-    f32 width;     /* 0x10 divided by the aspect ratio when mode & 0x20 */
-    f32 height;    /* 0x14 added to y for the far edge */
-    f32 corner_x0; /* 0x18 */
-    f32 corner_y0; /* 0x1C */
-    f32 corner_x1; /* 0x20 */
-    f32 corner_y1; /* 0x24 */
-};
+typedef DrawStylePanel DrawStyle80147BD0; /* the 0x28-byte style, declared above for drawArtPanel */
 
 /* Draw one 2D icon whose 0x28-byte style is interpolated between style and target by t, with its packed colour lerped from color toward targetColor by t. */ extern "C" void drawLerpedIcon(DrawStyle80147BD0 *style, DrawStyle80147BD0 *target,
                             u32 color, u32 targetColor, s32 drawList, f32 t) {
