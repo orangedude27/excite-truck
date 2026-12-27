@@ -88,7 +88,7 @@ float ticksToSeconds(int arg0, int arg1) {
 }
 
 /* One control point of the spline this object evaluates: constructNetCar default-
-   constructs an array of four of them at +0x2708, and fn_801A69F4 reads the
+   constructs an array of four of them at +0x2708, and evaluateMovePathPosition reads the
    first (+0x2708) and last (+0x272C) as the ends of the segment in play. */
 typedef struct {
     /* 0x00 */ float x;
@@ -367,7 +367,7 @@ extern double lbl_80562440;
 #pragma ppc_psq_save off
 #pragma cplusplus on
 extern "C" void updateNodeTransform(void *);
-extern "C" void fn_801A69F4(void *arg0, float *arg1)
+extern "C" void evaluateMovePathPosition(void *arg0, float *arg1)
 {
   char *p = (0, (char *) arg0);
   int k = gFrameCount;
@@ -864,20 +864,20 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
   *((float *) (p + 0x5c)) = d2;
 }
 extern float sOneConst, sZeroConst, lbl_80562448;
-extern void fn_801A69F4(void *, float *);
+extern void evaluateMovePathPosition(void *, float *);
 extern void fn_801A6C14(void *);
 extern void slerpCameraMoveRotation(void *, float *);
 extern void computeCameraBlendParams(void *, void *);
 extern void fn_801BE168(void *, void *, void *, void *);
 extern float PSVECDotProduct(void *, void *);
-/* Updates object/camera state: computes blend via computeCameraBlendParams/fn_801A69F4/
+/* Updates object/camera state: computes blend via computeCameraBlendParams/evaluateMovePathPosition/
    slerpCameraMoveRotation, scales vector at +0x124 by (1-blend), resets direction at +0x118
    if its dot product exceeds threshold, applies transform, and clears a flag. */
 /* Updates the camera at once from the move's blend params: samples the move spline, fades the side vector at 0x124 by (1-blend), resets the up vector at 0x118 to (0,1,0) if it blew up, pushes the pose to the scene record and starts the pending next move. */ void updateCameraImmediately(void *self) {
     float blend, one, up, side;
     char *camera = (char *)self;
     computeCameraBlendParams(camera, &blend);
-    fn_801A69F4(camera, &blend);
+    evaluateMovePathPosition(camera, &blend);
     slerpCameraMoveRotation(camera, &blend);
     one = sOneConst;
     *(float *)(camera + 0x124) *= one - blend;
