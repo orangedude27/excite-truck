@@ -575,11 +575,16 @@ void drawMapMeshQuads(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 far
 #pragma push
 #pragma scheduling reset
 #pragma processor reset
-void drawNearbyMapMeshQuads(s32 arg0, const struct lbl_80488B88_t *arg1) {
+/* Draw the map meshes around the camera as a draw-list pass of their own: force the
+ * default material (-1), reset the draw list to mode 2, make viewMatrix the matrix
+ * drawMapMeshQuads projects through (sCurrentViewMatrix), walk the 3x3 grid of map
+ * cells around the world position the camera keeps at +0x24 (handing each mesh to
+ * drawMapMeshQuads), then restore the normal draw mode. */
+void drawNearbyMapMeshQuads(s32 camera, const struct lbl_80488B88_t *viewMatrix) {
     sDrawListMaterial = -1;
     DrawList_ResetAndBeginMode2(-1);
-    sCurrentViewMatrix = *arg1;
-    queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))drawMapMeshQuads);
+    sCurrentViewMatrix = *viewMatrix;
+    queryNearbyMapMeshes((void *)(camera + 0x24), (float (*)(int, int, int, short, float, float, float))drawMapMeshQuads);
     DrawList_RestoreNormalMode();
 }
 #pragma pop
