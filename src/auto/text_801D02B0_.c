@@ -26,16 +26,18 @@ extern SurfObj *getQuietValueFile(char *);
 extern void releaseValueFile(SurfObj *);
 extern int sprintf(char *, const char *, ...);
 extern char s_key_grip, s_key_slip, s_key_drag, s_key_sound, s_key_effect;
-typedef struct { float f[3]; signed char b0; unsigned char b1; short pad; int i; } SurfRec;
+/* One surface record: grip/slip/drag friction floats, sound/effect bytes,
+   padding, and the sound_surftype value (read at +0x10 by roadsnd.c). */
+typedef struct { float grip, slip, drag; signed char sound; unsigned char effect; short pad; int soundSurftype; } SurfRec;
 static SurfRec s_surfaceRecs[8] = {
-    { { 1.0f, 1.0f, 0.0f }, 1, 0, 0, 0 },
-    { { 1.0f, 1.0f, 0.0f }, 0, 0, 0, 0 },
-    { { 1.0f, 1.0f, 0.0f }, 1, 0, 0, 0 },
-    { { 1.0f, 1.0f, 0.0f }, 1, 0, 0, 0 },
-    { { 1.0f, 1.0f, 0.0f }, 1, 0, 0, 0 },
-    { { 0.5f, 0.5f, 0.0f }, 1, 0, 0, 0 },
-    { { 1.0f, 1.0f, 1.0f }, 1, 0, 0, 0 },
-    { { 1.0f, 1.0f, 1.0f }, 1, 0, 0, 0 },
+    { 1.0f, 1.0f, 0.0f, 1, 0, 0, 0 },
+    { 1.0f, 1.0f, 0.0f, 0, 0, 0, 0 },
+    { 1.0f, 1.0f, 0.0f, 1, 0, 0, 0 },
+    { 1.0f, 1.0f, 0.0f, 1, 0, 0, 0 },
+    { 1.0f, 1.0f, 0.0f, 1, 0, 0, 0 },
+    { 0.5f, 0.5f, 0.0f, 1, 0, 0, 0 },
+    { 1.0f, 1.0f, 1.0f, 1, 0, 0, 0 },
+    { 1.0f, 1.0f, 1.0f, 1, 0, 0, 0 },
 };
 static char s_surftype_val[] = "surftype.val";
 static char s_trksurf_val[] = "trksurf.val";
@@ -64,15 +66,15 @@ extern "C" void initSurfaceRecTable(void) {
     SurfRec *rec;
     SurfObjV *surftypeFile;
     SurfObjV *trksurfFile;
-    int i;
+    int slotIndex;
     SurfObjV *surfaceObj;
     sSurfaceRecInitFlag = 1;
     surftypeFile = (SurfObjV *)getValueFile((char *)s_surftype_val);
     trksurfFile = (SurfObjV *)getQuietValueFile((char *)s_trksurf_val);
     rec = s_surfaceRecs;
-    i = 0;
+    slotIndex = 0;
     do {
-        sprintf(entryName, s_surface_fmt, i);
+        sprintf(entryName, s_surface_fmt, slotIndex);
         surfaceObj = 0;
         if (trksurfFile != 0 && trksurfFile->has(entryName)) {
             surfaceObj = trksurfFile->get(entryName);
@@ -80,16 +82,16 @@ extern "C" void initSurfaceRecTable(void) {
             surfaceObj = surftypeFile->get(entryName);
         }
         if (surfaceObj != 0) {
-            rec->f[0] = surfaceObj->getFloat(&s_key_grip, rec->f[0]);
-            rec->f[1] = surfaceObj->getFloat(&s_key_slip, rec->f[1]);
-            rec->f[2] = surfaceObj->getFloat(&s_key_drag, rec->f[2]);
-            rec->b0 = surfaceObj->getInt(&s_key_sound, rec->b0);
-            rec->b1 = surfaceObj->getInt(&s_key_effect, rec->b1);
-            rec->i = surfaceObj->getInt(s_sound_surftype, i);
+            rec->grip = surfaceObj->getFloat(&s_key_grip, rec->grip);
+            rec->slip = surfaceObj->getFloat(&s_key_slip, rec->slip);
+            rec->drag = surfaceObj->getFloat(&s_key_drag, rec->drag);
+            rec->sound = surfaceObj->getInt(&s_key_sound, rec->sound);
+            rec->effect = surfaceObj->getInt(&s_key_effect, rec->effect);
+            rec->soundSurftype = surfaceObj->getInt(s_sound_surftype, slotIndex);
         }
-        i++;
+        slotIndex++;
         rec++;
-    } while (i < 8);
+    } while (slotIndex < 8);
     releaseValueFile((SurfObj *)surftypeFile);
     if (trksurfFile != 0)
         releaseValueFile((SurfObj *)trksurfFile);
