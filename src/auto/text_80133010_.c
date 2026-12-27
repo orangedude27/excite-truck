@@ -101,7 +101,7 @@ extern int optionStringToInt(const char *);
 extern float optionStringToFloat(const char *);
 extern int optionStringToBool(const char *);
 extern unsigned long strlen(const char *);
-extern const char lbl_8032B8F8[];
+extern const char sOptionTextTruncatedMsg[];
 extern const char lbl_8032BA90[];
 
 extern int optionsTable;
@@ -298,7 +298,7 @@ int setBoolOption(int section, int key, unsigned char value) {
 /* Set an options entry (section, key) to a string value: copy up to 0x10 bytes
  * into the entry's text buffer (+0x14, null-terminated at +0x23), refresh its
  * int/float/bool readings, mark its type as OPTIONS_VALUE_STRING (3), and warn
- * via lbl_8032B8F8 if the input was truncated (longer than 15 chars). */
+ * via sOptionTextTruncatedMsg if the input was truncated (longer than 15 chars). */
 int setStringOption(int section, int key, char *valueStr) {
     /* Set an options entry (section, key) to a string value: copy up to 0x10 bytes
      * into the entry's text buffer (null-terminated), refresh its int/float/bool
@@ -315,7 +315,7 @@ int setStringOption(int section, int key, char *valueStr) {
     entry->boolValue = optionStringToBool(entry->text);
     entry->valueType = OPTIONS_VALUE_STRING;
     if (strlen(valueStr) > 15) {
-        Abend_Log(lbl_8032B8F8, valueStr, entry->text);
+        Abend_Log(sOptionTextTruncatedMsg, valueStr, entry->text);
     }
 }
 
