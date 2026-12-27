@@ -117,7 +117,7 @@ struct SurfXform {
    word after them (+0x4000).  While there is room a draw only queues its transform,
    which drRunDeferredSurfTransforms then runs in chunks out of the L2 cache at the start of the next
    frame; once the queue is full the drawer transforms its vertices itself.
-   lbl_804CEC3C is the queue of the format-16 drawer drDrawSurfLayout26. */
+   lbl_804CEC3C is the queue of the layout-26 drawer drDrawSurfLayout26. */
 struct SurfXformQueue {
     struct SurfXform entry[0x400];
     s32 queued;
