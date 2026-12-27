@@ -1326,6 +1326,10 @@ void drSwapSurfaceExt1A(void *arg0) {
 extern const char lbl_8034C3B4[];
 extern f32 lbl_80565010;
 extern f32 lbl_80565014;
+/* Convert a loaded surface record to the runtime layout: drPrepareSurfRecord byte-swaps
+ * the header, then the +0x2C..+0x33 words are swapped and the +0x30 pointer relocated;
+ * type-0x13/0x19 records with 0x4C/0x4D weight entries are upgraded to type-0x1A/0x1B
+ * with the weight byte scaled to a signed float (10.0/255 per gSurfAngleTable unit). */
 void drConvertSurfData(s32 arg0, s32 arg1) {
     f32 __repair_pin_0;
     f32 __repair_pin_1;
