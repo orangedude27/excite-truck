@@ -528,7 +528,7 @@ extern char lbl_802FBF80[];
 #pragma pop
 /* AXFX back-key hook: enter game state 0x12 and install the volume-menu callbacks (state handler only while gAudioHooksEnabled); returns whether the back key (0x58) was pressed. */ int applyAudioHookState(int backPressed) {
     /* Set audio state to 0x12 and install/update AXFX hooks based on gAudioHooksEnabled;
-       returns 1 if arg0 is 1, else 0. */
+               returns 1 if backPressed is 1, else 0. */
     ((void (*)(int))setActiveGameState)(0x12);
     AXFXSetHooks_8020DE10((void (*)(void))handleVolumeMenuEvent, gAudioHooksEnabled ? (int)callGameStateHandler : 0, gAudioHooksEnabled);
     if (backPressed == 1) return 1;
