@@ -1345,7 +1345,10 @@ extern void registerFadeOutTrail(void);
 extern void checkFadeOutTrailDone(void);
 #pragma push
 #pragma use_lmw_stmw off
-/* Posts the credits fade-out UI flow: builds a two-item menu (registerFadeOutTrail, then checkFadeOutTrailDone) over the credits_fade.lyt descriptor and runs it modally via runDescriptorUiFlow. */ void requestCreditsFadeOut(void)
+/* Posts the credits fade-out UI flow: builds a two-item menu (registerFadeOutTrail, then
+ * checkFadeOutTrailDone) over the credits_fade descriptor and runs it modally via
+ * runDescriptorUiFlow. */
+void requestCreditsFadeOut(void)
 {
   struct Header
   {
