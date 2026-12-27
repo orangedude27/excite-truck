@@ -921,12 +921,14 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
   if (*((int *) hop))
   {
     keepCharging = 1;
+    /* ground gate: both "in air" flags (+0x23CC, +0x2440) clear and both "on wheels" flags (+0x24B4, +0x2528) set */
     if ((((!(*((unsigned char *) (((char *) body) + 0x23CC)))) && (!(*((unsigned char *) (((char *) body) + 0x2440))))) && (*((unsigned char *) (((char *) body) + 0x24B4)))) && (*((unsigned char *) (((char *) body) + 0x2528))))
     {
       bodySpeed = *((float *) (((char *) body) + 0x25D4));
       speedRatio = bodySpeed / referenceSpeed;
       if (speedRatio > sHopMinSpeedRatio)
       {
+        /* only charge while the truck is barely moving vertically (not already hopping or landing) */
         verticalSpeed = *((float *) (((char *) body) + 0x11C));
         if ((verticalSpeed > sZeroValue) && (verticalSpeed < (sHalfValue * bodySpeed)))
         {
