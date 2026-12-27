@@ -3107,6 +3107,8 @@ extern "C" s32 getFacingDrawMask(void *matrix) {
 extern "C" void fn_801FBEA8(void *__restrict arg0) {
     void *__restrict obj = operatorNew(0x2C, lbl_8033B51C);
     if (obj != 0) {
+        f32 x = *(f32 *)((char *)arg0 + 0x58);
+        f32 y = *(f32 *)((char *)arg0 + 0x5C);
         *(void **)obj = sBaseShapeVtable;
         *(s32 *)((char *)obj + 0xC) = 0;
         *(s32 *)((char *)obj + 4) = 0;
@@ -3116,8 +3118,8 @@ extern "C" void fn_801FBEA8(void *__restrict arg0) {
         *(f32 *)((char *)obj + 0x14) = 1.0f;
         *(s32 *)((char *)obj + 0x20) = 100;
         *(s32 *)((char *)obj + 0x1C) = 0;
-        *(f32 *)((char *)obj + 0x24) = *(f32 *)((char *)arg0 + 0x58);
-        *(f32 *)((char *)obj + 0x28) = *(f32 *)((char *)arg0 + 0x5C);
+        *(f32 *)((char *)obj + 0x24) = x;
+        *(f32 *)((char *)obj + 0x28) = y;
         *(void **)obj = sTubeShapeVtable;
     }
 }
