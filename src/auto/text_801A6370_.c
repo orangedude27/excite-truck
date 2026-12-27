@@ -805,6 +805,17 @@ float slerpMoveRotation(int outQuat, const void *fromKey, void *toKey, int nowTi
 #pragma dont_inline on
 extern double mslSqrt(double);
 #pragma scheduling invalid_target
+/* Advance the animation clock and blend the camera's pose rotation for this frame.
+ *
+ * The move record (+0x2700) keeps the keys of the camera animation: the current
+ * key at +0 (quaternion at +0x2A), the previous key at +0x4D and the next key at
+ * +0x9A. slerpMoveRotation blends consecutive keys into the segment quaternions
+ * a and b, and q becomes the segment's quaternion at the animation time stored at
+ * +0x2738. The camera's own 3x3 rotation at +0x3C is then converted to a
+ * quaternion (the trace-positive fast path, else the largest-diagonal branch),
+ * the animation time is advanced by the step at +0x273C, and the pose quaternion
+ * is slerped from q with the blend factor at *arg1. The result q is finally
+ * expanded back into the 3x3 rotation matrix at +0x3C. */
 void slerpCameraMoveRotation(void *arg0, float *arg1)
 {
   float a[4];
