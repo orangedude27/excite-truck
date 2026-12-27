@@ -33,7 +33,7 @@ extern void *getCarRecord(void);
 extern s32 queryArenaPlayerFlags(s32, s32);
 extern s32 isArenaSlotAvailable(s32);
 extern u8 lbl_8034EEB8_arr[]; /* arena overlay object table, indexed by player */
-extern u8 lbl_802FB69C[]; /* "Your car is impaired." */
+extern u8 carImpairedMessage[]; /* "Your car is impaired." */
 extern s32 setupSplitScreenLayouts(s32);
 extern s32 notifyArenaMasterOfPlayer(s32);
 extern s32 uiFrameNoopHook(void);
@@ -660,7 +660,7 @@ extern "C" void updateCarImpairedStatus(void *playerState) {
         virtual s32 v23();
     };
     extern void registerImpairedText(void *, s32);
-    extern u8 lbl_802FB69C[];
+    extern u8 carImpairedMessage[];
     f32 zero;
     bool inWindow;
     s32 *session;
@@ -696,7 +696,7 @@ extern "C" void updateCarImpairedStatus(void *playerState) {
         s32 index2 = session2[7];
         u8 *message = 0;
         if (*(u8 *)((u8 *)carData + 0x28) != 0)
-            message = lbl_802FB69C;
+            message = carImpairedMessage;
         if (message != 0)
             registerImpairedText(message, index2);
     }
