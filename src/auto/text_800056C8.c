@@ -446,7 +446,7 @@ extern void *introOverlayVtable[];
 extern void *interludeOverlayVtable[];
 extern void *preRaceOverlayVtable[];
 extern void *arenaOverlayVtable[];
-extern void *lbl_802FB440[];
+extern void *replayOverlayVtable[];
 extern void *lbl_802FB520[];
 extern void *lbl_802FB2DC[];
 extern u8 lbl_802FB640[], lbl_802FB650[], lbl_802FB65C[];
@@ -514,7 +514,7 @@ extern "C" void fn_80005C88(void) {
     }
     *(void **)((u8 *)gOverlayManager + 0x50) = object_3;
     object_4 = operatorNew(4, (const char *)(strings + 0x108));
-    if (object_4 != 0) *(void **)object_4 = lbl_802FB440;
+    if (object_4 != 0) *(void **)object_4 = replayOverlayVtable;
     state = (u8 *)gOverlayManager;
     *(void **)(state + 0x54) = object_4;
     manager = (u32 *)sRaceState;
