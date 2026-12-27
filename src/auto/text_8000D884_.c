@@ -36,6 +36,8 @@ copy:
     if ((*d++ = *src++) != 0) goto check;
 }
 
+#pragma push
+#pragma optimization_level 2
 void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
     int *entry;
     int count;
@@ -55,6 +57,7 @@ void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
     offset = arg3 * 4;
     lbl_80558A88 += offset;
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling invalid_target
