@@ -1700,7 +1700,7 @@ extern float lbl_8056460C; /* 2.0f */
 }
 
 extern float s_floatEpsilon;
-extern float lbl_80564610;
+extern float sBoostTrailDistanceLimit;
 extern float lbl_80564614;
 #pragma push
 #pragma scheduling invalid_target
@@ -1724,7 +1724,7 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
         *(float*)(((unsigned char*)arg0 + arg1 * 0x2C) + 0x24) = 0.0f;
     }
     if (entry[0x28] != 0 || *(float*)(entry + 0x24) > zeroConstantFloat) {
-        if (farg1 < lbl_80564610) {
+        if (farg1 < sBoostTrailDistanceLimit) {
             transformTwoPoints((int)arg0, arg1, arg2);
             velocity = (float*)((char*)arg2 + 0x34);
             int count = 1;
