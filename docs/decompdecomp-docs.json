@@ -102,13 +102,17 @@
   },
   "move-record-camera-follow": {
    "title": "Move-record camera follow",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-qwen4-p1-high-2",
    "file": "docs/move-record-camera-follow.md",
-   "updated_at": 1798351473.2053063,
+   "updated_at": 1798352255.2690864,
    "open_to_agents": true,
-   "sha256": "620694a5d53adadfa006ed266e504e7c24ed2d25dbc48eebaf37424f08253a40",
+   "sha256": "d670d7dceaa3479b0492eb3887d0fa1273af71416137964d070334df64d54117",
    "cites": {
+    "cameraMoveHasTimeLeft": {
+     "code": "",
+     "matched": false
+    },
     "computeCameraBlendParams": {
      "code": "",
      "matched": true
@@ -121,19 +125,7 @@
      "code": "",
      "matched": true
     },
-    "fn_801A6724": {
-     "code": "",
-     "matched": false
-    },
-    "fn_801A69F4": {
-     "code": "",
-     "matched": false
-    },
-    "fn_801A6C14": {
-     "code": "",
-     "matched": false
-    },
-    "fn_801A7178": {
+    "evaluateMovePathPosition": {
      "code": "",
      "matched": false
     },
@@ -161,9 +153,17 @@
      "code": "",
      "matched": true
     },
+    "slerpCameraMoveRotation": {
+     "code": "",
+     "matched": false
+    },
     "slerpMoveRotation": {
      "code": "",
      "matched": true
+    },
+    "startNextCameraMove": {
+     "code": "",
+     "matched": false
     },
     "tickGapToTime": {
      "code": "",

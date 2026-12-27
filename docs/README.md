@@ -6,11 +6,11 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 - [AI driver control](ai-driver-control.md)
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
-- [Move-record camera follow](move-record-camera-follow.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 
 ## Everything else
 
+- [Move-record camera follow](move-record-camera-follow.md)
 - [OS font text rendering](os-font-text-rendering.md)
 - [Spotter phrase table](spotter-phrase-table.md)
