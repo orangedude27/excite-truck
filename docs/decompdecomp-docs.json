@@ -1488,6 +1488,37 @@
     }
    }
   },
+  "vf-path-splitting-drive-prefix-tokens-and-wildcards": {
+   "title": "VF path splitting: drive prefix, tokens and wildcards",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/vf-path-splitting-drive-prefix-tokens-and-wildcards.md",
+   "updated_at": 1798368801.6525848,
+   "open_to_agents": true,
+   "sha256": "2fdab47818971b273aab0c6461349a806d81a9750201540ff603b7ba26f9ade4",
+   "cites": {
+    "VFiPFPATH_GetNextTokenOfPath": {
+     "code": "",
+     "matched": true
+    },
+    "VFiPFPATH_SplitDriveAndName": {
+     "code": "",
+     "matched": true
+    },
+    "pathTokenStrLen": {
+     "code": "",
+     "matched": true
+    },
+    "vfPathSplitDriveAndName": {
+     "code": "",
+     "matched": true
+    },
+    "vfPathSplitDriveAndNameAllowWildcards": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "volume-sector-cache-vfipfcache": {
    "title": "Volume sector cache (VFiPFCACHE)",
    "topic": "mechanics",
