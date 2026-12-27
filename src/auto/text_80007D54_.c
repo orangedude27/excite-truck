@@ -9,7 +9,7 @@ extern void *sRaceState;
 extern char sSessionModeBlock[];
 #pragma push
 #pragma scheduling off
-void fn_80007D54(void) {
+void initRaceStateDefaults(void) {
     fn_8000D838(&lbl_8055D330);
     sRaceState = sSessionModeBlock;
     lbl_8055D33C = 0x7F000000;
