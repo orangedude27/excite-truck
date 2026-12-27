@@ -116,7 +116,7 @@ extern s32 sNoAttrDefault;
 extern int isDebugModeEnabled(void);
 extern void tryShowPopup(int, int);
 extern int getDeitySlotCount(void);
-extern void fn_80276DC8(int);
+extern void copyCameraSourceState(int);
 extern void restartPhysicsFade(void);
 extern s32 isChallengeTaskActive(void);
 
@@ -1617,7 +1617,7 @@ extern "C" void GateChallenge_update(void *challengeMgr) {
         }
     } else {
         if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=s_floatEpsilon[0]) {
-            fn_80276DC8(0);
+            copyCameraSourceState(0);
             for (resetCarIndex=0,resetCarTable=gCarTable;resetCarIndex<getDeitySlotCount();resetCarTable++,resetCarIndex++) {
                 Dummy_801638A0 *manager=(Dummy_801638A0 *)getArenaMaster();
                 manager->f35((void *)*resetCarTable,resetCarIndex);
@@ -2039,7 +2039,7 @@ done:
         }
     } else {
         if ((f32)__fabs(*(f32 *)(mgr + 0x8C)) <= *(f32 *)&s_floatEpsilon) {
-            fn_80276DC8(0);
+            copyCameraSourceState(0);
             for (index = 0, introCarTable = gCarTable; index < getDeitySlotCount(); introCarTable++, index++) {
                 void *manager = getArenaMaster();
                 ((State_80162BA8 *)manager)->f37(*introCarTable, index);
@@ -2495,7 +2495,7 @@ extern "C" void GateChallenge_updateWithTimeout(void *challengeMgr) {
         }
     } else {
         if ((f32)__fabs(*(f32 *)(mgr+0x8C))<=s_floatEpsilon[0]) {
-            fn_80276DC8(0);
+            copyCameraSourceState(0);
             for (carIndex=0,resetCarTable=gCarTable;carIndex<getDeitySlotCount();resetCarTable++,carIndex++) {
                 Dummy_801638A0 *manager=(Dummy_801638A0 *)getArenaMaster();
                 manager->f35((void *)*resetCarTable,carIndex);

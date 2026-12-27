@@ -19,7 +19,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 #pragma dont_inline getCameraBlendFactor
 #pragma dont_inline setupCameraBlendRecord
 #pragma scheduling invalid_target
-/* Returns 1 when the camera mode is one of the chase/replay modes fn_80276DC8
+/* Returns 1 when the camera mode is one of the chase/replay modes copyCameraSourceState
  * keeps as-is (4, 5, 6, 9 and 23); 0 for a mode that needs the default fallback. */
 /* Return 1 when cameraMode is one of the camera modes {4, 5, 6, 9, 23} whose camera state is kept from the source record, else 0. */ int isCameraModeWithSourceState(int cameraMode) {
     unsigned int bitIndex = cameraMode - 4;
@@ -582,7 +582,7 @@ void setCurrentCameraByName(char *name, int blend) {
 }
 
 #pragma opt_propagation off
-void fn_80276DC8(int arg0)
+void copyCameraSourceState(int arg0)
 {
   struct TruckState *dst;
   struct TruckState *src;

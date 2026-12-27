@@ -1816,7 +1816,7 @@ extern s32 handleGlobalKeyInput(void);
 }
 
 extern s32 allPlayersPassGate(void *, void *);
-extern void fn_80276DC8(s32);
+extern void copyCameraSourceState(s32);
 extern void *getSceneState(void);
 extern s32 canAccessStatsThunk(void);
 #pragma scheduling on
@@ -1826,7 +1826,7 @@ void fn_800077E4(void *arg0) {
     *(f32 *)((u8 *)p + 4) = ((f32 *)base)[4];
     if (allPlayersPassGate(p, base)) {
         *(f32 *)((u8 *)arg0 + 0x18) = ((f32 *)sRaceState)[4];
-        fn_80276DC8(((s32 *)sRaceState)[7]);
+        copyCameraSourceState(((s32 *)sRaceState)[7]);
     }
 }
 /* If the input object's 0x20 flag is clear, queue a value-0x20 one-shot override
