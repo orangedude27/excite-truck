@@ -108,7 +108,6 @@ extern void *sArtList;
 
 #pragma scheduling invalid_target
 /* Track an art set: append it to the gArt tracker list (sArtList), allocating an 8-byte node {artSet, next} when the list head or a tail link is empty; ignores 0. */ void trackArt(int artSet) {
-    /* Append a value to the singly linked gArt-tracker list, allocating an 8-byte node if needed. */
     int *entry;
     if (artSet != 0) {
         entry = (int *)sArtList;
