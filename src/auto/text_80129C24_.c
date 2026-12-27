@@ -103,7 +103,7 @@ extern float s_ninetyNineThousand;
 #pragma dont_inline off
 #pragma pop
 extern double fmodThunk(double, double);
-extern float lbl_8056125C, rngOne, sSeedDivisorA, sSeedDivisorB, lbl_80561288, lbl_8056129C, lbl_805612A8, lbl_805612AC, lbl_805612B0, lbl_805612B4;
+extern float rngOne, sSeedDivisorA, sSeedDivisorB;
 extern double sSeedModulusA, sSeedModulusB, sSeedModulusD, sSeedModulusM, sSeedModulusTest;
 #pragma push
 #pragma processor 750
