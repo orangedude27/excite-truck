@@ -63,7 +63,7 @@ extern void drawShadowMapPasses(s32);
 extern void fn_80203380(void*);
 extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
 
-extern u16 lbl_8055ECF0;
+extern u16 sRequestedBlendMode;
 extern f32 lbl_80563124, lbl_8056312C;
 extern void setRequestedBlendMode802D3ECC(u16);
 extern void queryNearbyMapMeshes(void *, float (*)(int, int, int, short, float, float, float));
@@ -491,7 +491,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
         sDrawListMaterial = arg0;
         DrawList_RestoreNormalMode();
         DrawList_ResetAndBeginMode2(sDrawListMaterial);
-        setRequestedBlendMode802D3ECC(lbl_8055ECF0);
+        setRequestedBlendMode802D3ECC(sRequestedBlendMode);
     }
     if (((s32 (*)(s32))beginDrawListPass)(arg3 * 8) != 0) {
         g = (f32*)&sCurrentViewMatrix;

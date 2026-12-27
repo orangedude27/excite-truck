@@ -10,7 +10,7 @@ extern void destroyTextureResourceList(void);
   extern int gNumberedTextureListAtexitSlot[];
     extern int gNumberedTextureList[];
   extern int gTextureModuleStaticDtor;
-extern short lbl_8055ECF0;
+extern short sRequestedBlendMode;
 extern short lbl_8055ECF2;
 extern short lbl_8055ECF4;
 extern int lbl_8055ECF8;
@@ -23,7 +23,7 @@ extern int lbl_8055ECF8;
  * its 64-entry inline buffer, registering destroyTextureResourceList for module exit. */
 void initTextureResourceDefaults(void) {
     fn_8000D838(&gTextureModuleStaticDtor);  /* register static destructor record */
-    lbl_8055ECF0 = 0x100;
+    sRequestedBlendMode = 0x100;
     lbl_8055ECF2 = 0x405;
     lbl_8055ECF4 = 0x401;
     lbl_8055ECF8 = (int)0xFFFF0000;
