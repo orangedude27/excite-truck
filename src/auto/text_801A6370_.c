@@ -54,7 +54,6 @@ float ticksToSeconds(int arg0, int arg1) {
 #pragma scheduling on
 #pragma dont_inline off
 
-/* Linearly interpolates three components from a to b by per-component factors in t (out = a + t*(b-a)). */
 /* Linearly interpolates three components: out = a + t*(b-a) per component. */ void lerpVec3(void *outVec, void *aVec, void *bVec, void *tVec) {
     float *out = (float *)outVec;
     float *a = (float *)aVec;
