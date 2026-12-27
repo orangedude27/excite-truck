@@ -918,7 +918,7 @@ int ExpandFontSheet(void *font0, void *src0, void *dst0) {
 }
 
 extern int ExpandFontSheet(void *, void *, void *);
-int OSInitFont(void *arg0) {
+int OSInitFont(void *fontData) {
 #define FontDataAnsi fontDataAnsi
 #define FontDataSjis fontDataSjis
 
@@ -928,8 +928,8 @@ int OSInitFont(void *arg0) {
 
     switch (OSGetFontEncode()) {
     case 0:
-        FontDataAnsi = arg0;
-        result = ReadFont((int)((char *)arg0 + 0x1D120), 0, (int)arg0);
+        FontDataAnsi = fontData;
+        result = ReadFont((int)((char *)fontData + 0x1D120), 0, (int)fontData);
         if (result == 0) return 0;
         base = FontDataAnsi;
         result = *(int *)((char *)base + 0x24);
@@ -937,8 +937,8 @@ int OSInitFont(void *arg0) {
         ExpandFontSheet(FontDataAnsi, (char *)base + result, (char *)FontDataAnsi + *(int *)((char *)FontDataAnsi + 0x24));
         break;
     case 1:
-        FontDataSjis = arg0;
-        result = ReadFont((int)((char *)arg0 + 0xD3F00), 1, (int)arg0);
+        FontDataSjis = fontData;
+        result = ReadFont((int)((char *)fontData + 0xD3F00), 1, (int)fontData);
         if (result == 0) return 0;
         base = FontDataSjis;
         result = *(int *)((char *)base + 0x24);
@@ -948,9 +948,9 @@ int OSInitFont(void *arg0) {
     case 3:
     case 4:
     case 5:
-        font = (char *)arg0 + 0xF4020;
-        FontDataAnsi = arg0;
-        result = ReadFont((int)font, 0, (int)arg0);
+        font = (char *)fontData + 0xF4020;
+        FontDataAnsi = fontData;
+        result = ReadFont((int)font, 0, (int)fontData);
         if (result == 0) return 0;
         base = FontDataAnsi;
         result = *(int *)((char *)base + 0x24);
