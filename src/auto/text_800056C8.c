@@ -441,7 +441,7 @@ extern s32 queryArenaMasterPostRaceOverlay(void);
 extern void *createSaveObject(void *);
 extern void *ArtSetGet(void *);
 extern void *existingResultsOverlay;
-extern void *lbl_802FB4E8[];
+extern void *arenaIntroOverlayVtable[];
 extern void *lbl_802FB4B0[];
 extern void *lbl_802FB358[];
 extern void *lbl_802FB318[];
@@ -482,7 +482,7 @@ extern "C" void fn_80005C88(void) {
     if (flag != 0) {
         object_1 = operatorNew(4, (const char *)(strings + 0xB0));
         if (object_1 != 0) {
-            *(void **)object_1 = lbl_802FB4E8;
+            *(void **)object_1 = arenaIntroOverlayVtable;
             ((Dummy *)object_1)->v5();
         }
         *(void **)((u8 *)gOverlayManager + 0xC) = object_1;
