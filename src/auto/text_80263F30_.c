@@ -301,9 +301,9 @@ enum {
     CREDITS_ITEM_REF = 5  /* item holds a reference to another credits object */
 };
 
-/* Initializes a credits page item that references the active particle effect. */
+/* Initializes a credits page item that references the active credits effect object
+ * (interface pointer cleared, type 5 = reference item). */
 void initCreditsEffectItem(void *arg0) {
-    /* Initialize a credits page item that references the active credits effect object. */
     CreditsItem *item = (CreditsItem *)arg0;
     item->vtable = 0;
     assignCreditsItemType(item, CREDITS_ITEM_REF);
