@@ -1855,7 +1855,7 @@ extern f32 getScreenLayoutBoxRight(void);
 extern f32 getScreenLayoutBottom(void);
 extern void drawContinuePromptBacking(f32, f32, f32);
 
-extern f32 continuePromptRightInset, continuePromptBottomOffset, continuePromptBackingWidth, lbl_805601AC;
+extern f32 continuePromptRightInset, continuePromptBottomOffset, continuePromptBackingWidth, continuePromptTextScale;
 extern u8 lbl_802FB6B4[];
 #pragma cplusplus on
 #pragma processor 750
@@ -1884,7 +1884,7 @@ extern "C" void drawContinuePrompt(void *object) {
     xPos = getScreenLayoutBoxRight() - continuePromptRightInset;
     yPos = continuePromptBottomOffset + getScreenLayoutBottom();
     drawContinuePromptBacking(xPos - continuePromptBackingWidth, yPos, constFloatOne);
-    drawScaledText(-1, 0x11, lbl_802FB6B4, lbl_805601AC, xPos, yPos);
+    drawScaledText(-1, 0x11, lbl_802FB6B4, continuePromptTextScale, xPos, yPos);
 }
 #pragma cplusplus reset
 /* Virtual method of the ClosureOverlay UI class (alongside getClosureOverlayFlag/getOverlayClassName/deletePointerIfFlagged): reports a constant enabled value (1). */
