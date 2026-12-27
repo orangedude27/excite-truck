@@ -361,7 +361,7 @@ extern int defaultProxer;
 }
 #pragma cplusplus reset
 extern int gFrameCount;
-extern double lbl_80562440;
+extern double zeroDoubleConst;
 #pragma push
 #pragma processor 750
 #pragma ppc_psq_save off
@@ -403,19 +403,19 @@ extern "C" void evaluateMovePathPosition(void *arg0, float *arg1)
   c = tickGapToTime(k, *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
   d = c + c;
   ab = a - b;
-  ak = a - lbl_80562440;
-  dk = d - lbl_80562440;
+  ak = a - zeroDoubleConst;
+  dk = d - zeroDoubleConst;
   da = d - a;
   xden = ak * ab;
   xnum = dk - b;
-  ka = lbl_80562440 - a;
-  kb = lbl_80562440 - b;
+  ka = zeroDoubleConst - a;
+  kb = zeroDoubleConst - b;
   ynum = da - b;
   znum = dk - a;
   yden = ka * kb;
   x = xnum / xden;
   y = ynum / yden;
-  z = znum / ((b - lbl_80562440) * (b - a));
+  z = znum / ((b - zeroDoubleConst) * (b - a));
   {
     char *data = *((char **) (p + 0x2700));
     out0[0] = (((*((float *) (data + 0x6b))) * x) + ((*((float *) (data + 0xb8))) * y)) + ((*((float *) (data + 0x1e))) * z);
