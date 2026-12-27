@@ -674,15 +674,18 @@ void *drCreateLinearTexture(void *source, void *name)
 #pragma pop
 
 #pragma use_lmw_stmw off
-void prepareC4TextureForGx(void *arg0, int arg1) {
-  unsigned char *s2 = *((unsigned char **) (((char *) arg0) + 0x2C));
-  unsigned char *p = *((unsigned char **) ((*((unsigned char **) (((char *) arg0) + 0x2C))) + 4));
-  int height = *((int *) (((char *) arg0) + 0x28));
+/* Prepares a 4-bit paletted (C4) drgc source texture for GX in place: nibble-swaps the
+   packed image, byte-swaps its 16-entry RGBA8888 palette, then rewrites the linear image
+   into GX 2x4 tiled order through a temporary copy. formatTag is unused (shared dispatch). */
+void prepareC4TextureForGx(void *textureSource, int formatTag) {
+  unsigned char *s2 = *((unsigned char **) (((char *) textureSource) + 0x2C));
+  unsigned char *p = *((unsigned char **) ((*((unsigned char **) (((char *) textureSource) + 0x2C))) + 4));
+  int height = *((int *) (((char *) textureSource) + 0x28));
   unsigned char *q;
-  int width = *((int *) (((char *) arg0) + 0x24));
+  int width = *((int *) (((char *) textureSource) + 0x24));
   unsigned char *line;
   unsigned char *tmp;
-  int n = ((*((int *) (((char *) arg0) + 0x28))) * width) / 2;
+  int n = ((*((int *) (((char *) textureSource) + 0x28))) * width) / 2;
   int y;
   short halfw;
   int size;
