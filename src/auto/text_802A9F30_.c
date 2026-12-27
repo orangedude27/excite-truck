@@ -73,7 +73,7 @@ void setViewScaleRange(float, float, float);
 extern int gSavedTintDrawState[4];
 extern unsigned char gSavedScaleOnFlag;
 extern float sUnity;
-extern float lbl_80564AAC;
+extern float sTintScaleRange;
 void destroyEffect(int);
 void fn_80128668(void *);
 extern void *gUiStunParts;
@@ -1027,7 +1027,7 @@ void beginCarWaveDraw(int arg0) {
     extern unsigned char gUseFixedWaveAngle, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, sUnity;
     extern float sWaveAngleMax, sWavePhaseStep, sWaveScaleMax, sWaveScaleMin, sFixedWaveAngle, sWaveAmplitude;
-    extern float sWaveScaleFactor, lbl_80564AAC;
+    extern float sWaveScaleFactor, sTintScaleRange;
     extern double sWaveAnglePeriod;
     extern int gSavedTintDrawState[4];
     extern double __fabs(double);
@@ -1083,7 +1083,7 @@ void beginCarWaveDraw(int arg0) {
     gSavedScaleOnFlag = setViewRangeEnabled(1);
     gSavedTintDrawState[0] = setModelColor(obj);
     getViewScaleRange(&gSavedTintDrawState[1], &gSavedTintDrawState[2], &gSavedTintDrawState[3]);
-    setViewScaleRange(result, lbl_80564AAC + result, sUnity);
+    setViewScaleRange(result, sTintScaleRange + result, sUnity);
 }
 #pragma opt_lifetimes reset
 // Restore the draw state saved by beginCarWaveDraw: model colour,
@@ -1347,7 +1347,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
 #define Color_Set setModelColor         /* model colour, old colour */
 #define Scale_Get getViewScaleRange         /* reads back (start, end, rate) */
 #define Scale_Set setViewScaleRange         /* sets (start, end, rate) */
-#define TINT_SCALE_RANGE lbl_80564AAC /* 1000.0f: how far above scale it ramps */
+#define TINT_SCALE_RANGE sTintScaleRange /* 1000.0f: how far above scale it ramps */
 #define TINT_SCALE_RATE sUnity  /* 1.0f */
 
     savedScaleOn = Scale_SetOn(1);
