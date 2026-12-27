@@ -544,15 +544,19 @@ done:
     v2 = obj->getVec(&table[0x68], vecArg2);
     v2copy = v2;
     {
-        float r = lbl_805646C0 * v2copy.x;
-        float g = lbl_805646C0 * v2copy.y;
-        float b = v2copy.z * lbl_805646C0;
-        rPart = (int)r;
-        gPart = (int)g;
+        float r = v2copy.x;
+        float g = v2copy.y;
+        float b = v2copy.z;
+        float s = lbl_805646C0;
+        r = s * r;
+        g = s * g;
+        b = s * b;
         bPart = (int)b;
+        gPart = (int)g;
+        rPart = (int)r;
     }
     hi = 0xFF000000 | ((rPart & 0xFF) << 16);
-    lo = ((gPart & 0xFF) << 8) | (unsigned char)bPart;
+    lo = (bPart & 0xFF) | ((gPart & 0xFF) << 8);
     packed = lo | hi;
     *(int *)(record + 0x4C) = packed;
     *(int *)(record + 0x50) = obj->getProp(lbl_8055CB38, 1);
@@ -842,16 +846,21 @@ extern float lbl_805646BC;
 #pragma opt_lifetimes off
 extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const EffectEventParams *arg1)
 {
+  struct Vec3Helper {
+    static inline void set(float *dst, float a, float b, float c) {
+      dst[0] = a;
+      dst[1] = b;
+      dst[2] = c;
+    }
+  };
   float span = arg0[1] * PSVECMag(&arg1->values[3]);
   float width = lbl_805646BC;
   width = (width < span) ? (width) : (span);
   out->count = (int) (arg0[2] + (arg0[3] * width));
   out->data[0] = arg1->values[0] + arg0[12];
-  out->data[(((1 & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF) & 0xFFFFFFFFFFFFFFFF] = arg1->values[1] + arg0[13];
-  out->data[2] = (0, arg1->values[2] + arg0[14]);
-  out->data[3] = arg1->values[3] * arg0[15];
-  out->data[4] = ((0, arg1->values[4])) * arg0[16];
-  out->data[5] = arg1->values[5] * arg0[15];
+  out->data[1] = arg1->values[1] + arg0[13];
+  out->data[2] = arg1->values[2] + arg0[14];
+  Vec3Helper::set(&out->data[3], arg1->values[3] * arg0[15], arg1->values[4] * arg0[16], arg1->values[5] * arg0[15]);
   out->data[6] = arg0[4] + (arg0[6] * width);
   out->data[7] = arg0[5] + (arg0[7] * width);
   out->data[8] = arg0[8] + (arg0[10] * width);
@@ -886,17 +895,17 @@ void emitEffectParticles(void *arg0, EffectEventParams *params) {
         a2 = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
         a1 = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
         a0 = out.data[0] + randFloatBetween(-out.data[6], out.data[6]);
+        a[0] = a0;
         a[1] = a1;
         a[2] = a2;
-        a[0] = a0;
 
         b2 = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
         b1 = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
         b0 = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
         b[1] = b1;
         flag = *(unsigned char *)((char *)arg0 + 0x68);
-        b[2] = b2;
         b[0] = b0;
+        b[2] = b2;
 
         if (flag != 0) {
             emitEffectEntryJittered(*(int *)((char *)arg0 + 0x64), a, b, lbl_805646C4);
@@ -942,9 +951,10 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
         b0 = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
         b[1] = b1;
         b[2] = b2;
+        TargetObj *obj = *(TargetObj **)((char *)arg0 + 0x70);
+        int p = params->unk_0x18;
         b[0] = b0;
-
-        (*(TargetObj **)((char *)arg0 + 0x70))->call(a, b, params->unk_0x18, -1);
+        obj->call(a, b, p, -1);
     }
 }
 #pragma pop
