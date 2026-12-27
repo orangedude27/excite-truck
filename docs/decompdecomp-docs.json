@@ -292,6 +292,129 @@
     }
    }
   },
+  "race-effect-subsystems-engine-fire-backfire-torch-fire-boost": {
+   "title": "Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md",
+   "updated_at": 1798353351.1573057,
+   "open_to_agents": true,
+   "sha256": "c41a8307cb3b58c35890d18d7f150da139cbcdca9db05ed5e8b4bd7405dd7a60",
+   "cites": {
+    "addGlobalRingFire": {
+     "code": "",
+     "matched": true
+    },
+    "allocateShadowSlot": {
+     "code": "",
+     "matched": true
+    },
+    "backfireEventHandler": {
+     "code": "",
+     "matched": true
+    },
+    "boostFireActivateEventHandler": {
+     "code": "",
+     "matched": true
+    },
+    "boostFireStartEventHandler": {
+     "code": "",
+     "matched": true
+    },
+    "buildShadowQuad": {
+     "code": "",
+     "matched": false
+    },
+    "createEngineFireEffect": {
+     "code": "",
+     "matched": true
+    },
+    "createRaceEffects": {
+     "code": "",
+     "matched": true
+    },
+    "destroyRaceEffects": {
+     "code": "",
+     "matched": true
+    },
+    "fn_802988A4": {
+     "code": "",
+     "matched": false
+    },
+    "probeGroundSurface": {
+     "code": "",
+     "matched": true
+    },
+    "resetBoostFireSlots": {
+     "code": "",
+     "matched": true
+    },
+    "setRaceEffectEntryEnabled": {
+     "code": "",
+     "matched": true
+    },
+    "setupBoostFireEffects": {
+     "code": "",
+     "matched": true
+    },
+    "spawnTorchFireEffect": {
+     "code": "",
+     "matched": true
+    },
+    "tickEmitterSlotPool": {
+     "code": "",
+     "matched": true
+    },
+    "tickRaceEffects": {
+     "code": "",
+     "matched": true
+    },
+    "torchFireManEventHandler": {
+     "code": "",
+     "matched": true
+    },
+    "transformEffectEntryPosition": {
+     "code": "",
+     "matched": true
+    },
+    "transformTwoPoints": {
+     "code": "",
+     "matched": true
+    },
+    "updateBackfireRecord": {
+     "code": "",
+     "matched": false
+    },
+    "updateBoostFireTrail": {
+     "code": "",
+     "matched": false
+    },
+    "updateEffectSubsystems": {
+     "code": "",
+     "matched": true
+    },
+    "updateEffectSystem": {
+     "code": "",
+     "matched": true
+    },
+    "updateEmitterSlot": {
+     "code": "",
+     "matched": true
+    },
+    "updateRaceEffectEntries": {
+     "code": "",
+     "matched": true
+    },
+    "updateRaceEffectSubsystems": {
+     "code": "",
+     "matched": true
+    },
+    "updateTorchFireRecord": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "scene-node-transforms-and-rotation-interpolation": {
    "title": "Scene node transforms and rotation interpolation",
    "topic": "mechanics",
