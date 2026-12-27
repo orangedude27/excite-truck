@@ -918,34 +918,36 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
   float bodySpeed;
   float hopImpulse;
   float zeroFloat;
-  if (*((int *) hop))
+  char *h = (char *)hop;    /* hop state: +0 request, +4 impulse, +8 last launch, +0xC charge frames */
+  char *b = (char *)body;
+  if (*((int *) h))
   {
     keepCharging = 1;
     /* ground gate: both "in air" flags (+0x23CC, +0x2440) clear and both "on wheels" flags (+0x24B4, +0x2528) set */
-    if ((((!(*((unsigned char *) (((char *) body) + 0x23CC)))) && (!(*((unsigned char *) (((char *) body) + 0x2440))))) && (*((unsigned char *) (((char *) body) + 0x24B4)))) && (*((unsigned char *) (((char *) body) + 0x2528))))
+    if ((((!(*((unsigned char *) (b + 0x23CC)))) && (!(*((unsigned char *) (b + 0x2440))))) && (*((unsigned char *) (b + 0x24B4)))) && (*((unsigned char *) (b + 0x2528))))
     {
-      bodySpeed = *((float *) (((char *) body) + 0x25D4));
+      bodySpeed = *((float *) (b + 0x25D4));
       speedRatio = bodySpeed / referenceSpeed;
       if (speedRatio > sHopMinSpeedRatio)
       {
         /* only charge while the truck is barely moving vertically (not already hopping or landing) */
-        verticalSpeed = *((float *) (((char *) body) + 0x11C));
+        verticalSpeed = *((float *) (b + 0x11C));
         if ((verticalSpeed > sZeroValue) && (verticalSpeed < (sHalfValue * bodySpeed)))
         {
-          chargeFrames = (*((int *) (((char *) hop) + 0xC))) + 1;
-          *((int *) (((char *) hop) + 0xC)) = chargeFrames;
+          chargeFrames = (*((int *) (h + 0xC))) + 1;
+          *((int *) (h + 0xC)) = chargeFrames;
           if (chargeFrames > 4)
           {
             chargeScale = 1.0f;
-            *((float *) (((char *) hop) + 8)) = sCurrentGameTime;     /* hop+8: time of this launch */
+            *((float *) (h + 8)) = sCurrentGameTime;     /* hop+8: time of this launch */
             /* charge ramp: clamp(1 - speedRatio, 0, 1) - a slow truck gets a full kick */
             chargeScale = (chargeScale < (chargeScale - speedRatio)) ? (chargeScale) : (chargeScale - speedRatio);
             chargeScale = (chargeScale > 0.0f) ? (chargeScale) : (0.0f);
-            hopImpulse = *((float *) (((char *) body) + 0xD4));        /* body+0xD4: mass-derived scale */
+            hopImpulse = *((float *) (b + 0xD4));        /* body+0xD4: mass-derived scale */
             hopImpulse = chargeScale * hopImpulse;
-            *((int *) hop) = 0;                                        /* hop+0: request satisfied */
-            *((float *) (((char *) hop) + 4)) = 9.81f * hopImpulse;    /* hop+4: upward launch impulse */
-            while ((--(*((int *) (((char *) hop) + 0xC)))) != 0)       /* burn the remaining charge frames */
+            *((int *) h) = 0;                            /* hop+0: request satisfied */
+            *((float *) (h + 4)) = 9.81f * hopImpulse;  /* hop+4: upward launch impulse */
+            while ((--(*((int *) (h + 0xC)))) != 0)     /* burn the remaining charge frames */
             {
               applyHopForce(hop, body);
             }
@@ -960,20 +962,20 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
     }
     if (keepCharging)
     {
-      *((int *) (((char *) hop) + 0xC)) = 0;
+      *((int *) (h + 0xC)) = 0;
     }
   }
   else
   {
     applyHopForce(hop, body);
     /* re-arm one second after the last launch, but only while the drive state (body+0x2620) runs */
-    if (((*((int *) (((char *) body) + 0x2620))) > 0) && ((sCurrentGameTime - (*((float *) (((char *) hop) + 8)))) > sOneValue))
+    if (((*((int *) (b + 0x2620))) > 0) && ((sCurrentGameTime - (*((float *) (h + 8)))) > sOneValue))
     {
       zeroFloat = sZeroValue;
-      *((int *) hop) = 1;
-      *((int *) (((char *) hop) + 0xC)) = 0;
-      *((float *) (((char *) hop) + 8)) = zeroFloat;
-      *((float *) (((char *) hop) + 4)) = zeroFloat;
+      *((int *) h) = 1;
+      *((int *) (h + 0xC)) = 0;
+      *((float *) (h + 8)) = zeroFloat;
+      *((float *) (h + 4)) = zeroFloat;
     }
   }
 }
