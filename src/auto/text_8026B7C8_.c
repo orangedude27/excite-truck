@@ -11,6 +11,12 @@ extern unsigned int lbl_8055F4C0;
 extern int lbl_8055F4C4;
 #pragma push
 #pragma scheduling 603
+/* Static constructor for the JumpCam feedback unit: tags and links this unit's
+ * static-destructor record (jumpCamStaticDtorRecord) on the runtime's dtor chain,
+ * initializes the unit's sbss/bss globals, and registers the jumpCamCircles pool
+ * (12 entries of 0x10 bytes, no per-element ctor/dtor) with the runtime array
+ * registry. The globals lbl_8055F4C0/C4 and lbl_8049A010 are only written here
+ * (0x7B = 123 at lbl_8049A010+4); their readers were not identified in this pass. */
 void initJumpCamCircles(void) {
     fn_8000D838(&jumpCamStaticDtorRecord);
     lbl_8055F4C0 = 0xFFFF0000;
