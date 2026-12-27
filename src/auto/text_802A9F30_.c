@@ -114,9 +114,6 @@ s32 activateTrailEventHandler(s32 *args) {
 }
 
 #pragma opt_propagation off
-/* Trail-state callback (registered with id 0x11): args[0] selects a 0x108-byte
- * per-entry record in gCarEffectEntries; set that record's flag byte at 0xEC and copy
- * the low byte of args[1] into its byte at 0xF4. Returns 8 bytes of args consumed. */
 /* Event handler (id 0x11) for the stunt-car effect state: for the entry named by payload[0], set the stun-spark trigger flag (+0xEC) and store payload[1]'s low byte (+0xF4); reports 8 payload bytes consumed. */ s32 stunSparkEventHandler(void *payload) {
     extern int gCarEffectEntries;
     unsigned char partValue = *((unsigned char *)payload + 4);
