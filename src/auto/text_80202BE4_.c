@@ -478,93 +478,100 @@ void fn_80203380(void *argp) {
 }
 #pragma push
 #pragma opt_strength_reduction off
-void drawMapMeshQuads(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
-    struct { f32 n[2]; f32 d[3]; f32 v[3]; f32 p[3]; } s;
-    f32* g;
+/* Draw one billboarded, textured quad per nearby map mesh: for each of the meshCount
+ * entries in meshList (stride bytes apart) it builds a quad halfWidth wide and height
+ * tall that faces the camera, turns each of the 4 corners into view space through the
+ * camera matrix in sCurrentViewMatrix, projects it into S/T texture coordinates and hands
+ * the finished vertex to updateDrawListActiveFlag. Meshes with no horizontal offset from
+ * the camera (mag <= 0.1, i.e. straight above/below) are skipped. The first call also
+ * sets the material and resets the draw list to mode 2. */
+void drawMapMeshQuads(s32 material, u8* meshList, s32 stride, s32 meshCount, f32 halfWidth, f32 height) {
+    struct { f32 n[2]; f32 d[3]; f32 v[3]; f32 p[3]; } quad;
+    f32* view;
     s32 j;
-    s32 bit1, bit0;
+    s32 topEdge, rightEdge;
     s32 i;
-    register u8* e;
+    register u8* mesh;
     f32 mag;
     f32 dx, dz, dy;
     f32 inv;
     f32 den;
     f32 a, b, c;
 
-    if (arg0 != sDrawListMaterial) {
-        sDrawListMaterial = arg0;
+    if (material != sDrawListMaterial) {
+        sDrawListMaterial = material;
         DrawList_RestoreNormalMode();
         DrawList_ResetAndBeginMode2(sDrawListMaterial);
         setRequestedBlendMode802D3ECC(sRequestedBlendMode);
     }
-    if (((s32 (*)(s32))beginDrawListPass)(arg3 * 8) != 0) {
-        g = (f32*)&sCurrentViewMatrix;
-        for (i = 0; i < arg3; i++) {
-            e = arg1 + i * arg2;
-            dx = ((f32*)e)[0] - g[9];
-            dz = ((f32*)e)[2] - g[11];
-            dy = ((f32*)e)[1] - g[10];
-            s.v[0] = dx;
-            s.v[1] = dy;
-            s.v[2] = dz;
-            s.n[0] = dz;
-            s.n[1] = -dx;
-            mag = (f32)((double (*)(f32))mslSqrt)(s.n[0] * s.n[0] + s.n[1] * s.n[1]);
+    if (((s32 (*)(s32))beginDrawListPass)(meshCount * 8) != 0) {
+        view = (f32*)&sCurrentViewMatrix;
+        for (i = 0; i < meshCount; i++) {
+            mesh = meshList + i * stride;
+            dx = ((f32*)mesh)[0] - view[9];
+            dz = ((f32*)mesh)[2] - view[11];
+            dy = ((f32*)mesh)[1] - view[10];
+            quad.v[0] = dx;
+            quad.v[1] = dy;
+            quad.v[2] = dz;
+            quad.n[0] = dz;
+            quad.n[1] = -dx;
+            mag = (f32)((double (*)(f32))mslSqrt)(quad.n[0] * quad.n[0] + quad.n[1] * quad.n[1]);
             if (mag > 0.1f) {
                 inv = 1.0f / mag;
-                s.n[0] *= inv;
-                s.n[1] *= inv;
+                quad.n[0] *= inv;
+                quad.n[1] *= inv;
                 for (j = 0; j < 4; j++) {
                     {
-                        f32 p0 = ((f32*)e)[0];
-                        f32 p1 = ((f32*)e)[1];
-                        f32 p2 = ((f32*)e)[2];
-                        s.p[0] = p0;
-                        s.p[1] = p1;
-                        s.p[2] = p2;
+                        f32 p0 = ((f32*)mesh)[0];
+                        f32 p1 = ((f32*)mesh)[1];
+                        f32 p2 = ((f32*)mesh)[2];
+                        quad.p[0] = p0;
+                        quad.p[1] = p1;
+                        quad.p[2] = p2;
                     }
-                    bit0 = j & 1;
-                    if (bit0) {
-                        s.p[0] = s.p[0] + s.n[0] * farg0;
-                        s.p[2] = s.p[2] + s.n[1] * farg0;
+                    rightEdge = j & 1;
+                    if (rightEdge) {
+                        quad.p[0] = quad.p[0] + quad.n[0] * halfWidth;
+                        quad.p[2] = quad.p[2] + quad.n[1] * halfWidth;
                     } else {
-                        s.p[0] = s.p[0] - s.n[0] * farg0;
-                        s.p[2] = s.p[2] - s.n[1] * farg0;
+                        quad.p[0] = quad.p[0] - quad.n[0] * halfWidth;
+                        quad.p[2] = quad.p[2] - quad.n[1] * halfWidth;
                     }
-                    bit1 = j & 2;
-                    if (bit1) {
-                        s.p[1] += farg1;
+                    topEdge = j & 2;
+                    if (topEdge) {
+                        quad.p[1] += height;
                     }
                     {
                         f32 t0, t1, t2;
-                        a = s.p[0] - g[9];
-                        b = s.p[1] - g[10];
-                        t0 = a * g[0] + b * g[1];
-                        t1 = a * g[3] + b * g[4];
-                        t2 = a * g[6] + b * g[7];
-                        s.d[1] = t1 + (s.p[2] - g[11]) * g[5];
-                        s.d[0] = t0 + (s.p[2] - g[11]) * g[2];
-                        s.d[2] = t2 + (s.p[2] - g[11]) * g[8];
+                        a = quad.p[0] - view[9];
+                        b = quad.p[1] - view[10];
+                        t0 = a * view[0] + b * view[1];
+                        t1 = a * view[3] + b * view[4];
+                        t2 = a * view[6] + b * view[7];
+                        quad.d[1] = t1 + (quad.p[2] - view[11]) * view[5];
+                        quad.d[0] = t0 + (quad.p[2] - view[11]) * view[2];
+                        quad.d[2] = t2 + (quad.p[2] - view[11]) * view[8];
                     }
-                    mag = PSVECMag(s.d);
+                    mag = PSVECMag(quad.d);
                     if (0.01f > mag) {
                         mag = 0.01f;
                     }
                     inv = 1.0f / mag;
                     {
-                        f32 d0 = s.d[0] * inv;
-                        f32 d1 = s.d[1] * inv;
-                        f32 d2 = s.d[2] * inv;
+                        f32 d0 = quad.d[0] * inv;
+                        f32 d1 = quad.d[1] * inv;
+                        f32 d2 = quad.d[2] * inv;
                         f32 u0, u2, v4;
-                        s.d[0] = d0;
+                        quad.d[0] = d0;
                         den = 1.0f + d1;
-                        s.d[2] = d2;
+                        quad.d[2] = d2;
                         u0 = (73.98844f * d0) / den;
-                        s.d[1] = d1;
+                        quad.d[1] = d1;
                         u2 = (73.98844f * d2) / den;
-                        v4 = bit1 != 0 ? 1.0f : 0.0f;
+                        v4 = topEdge != 0 ? 1.0f : 0.0f;
                         updateDrawListActiveFlag(0xFF404040, j >= 2, u0, 0.0f, u2,
-                                    v4, bit0 != 0 ? 1.0f : 0.0f);
+                                    v4, rightEdge != 0 ? 1.0f : 0.0f);
                     }
                 }
             }
