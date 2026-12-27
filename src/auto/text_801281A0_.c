@@ -795,7 +795,6 @@ check:
 }
 #undef STKA_SIGNATURE
 
-/* Initialize a stack allocator's bookkeeping words: base pointer, zeroed cursor, size counter, and zeroed peak counter. */
 /* Initialize a stack arena: record its base (+4), zero the cursor (+8), record the size (+0xC) and zero the peak-usage counter (+0x10). */ void initStackArena(void *allocator, s32 base, s32 size) {
     s32 *words = (s32 *)allocator;
     words[1] = base;
