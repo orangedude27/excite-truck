@@ -22,6 +22,8 @@ extern "C" f32 F32_ONE, F32_ZERO, lbl_8056177C, lbl_80561788, lbl_8056178C, lbl_
 #define BONUS_NONE  F32_ZERO // .sdata2: 0.0f
 #define BONUS_DOUBLE lbl_80561758 // .sdata2: 2.0f, the doubled-record multiplier
  #define FRAME_TIME  lbl_8056177C // .sdata2: 0.0166834f, one 60 Hz frame
+ #define BONUS_MIN_TIME  lbl_8056179C // .sdata2: 0.0333667f, two frames, the least combo window left at rest
+ #define BONUS_AWARD_TIME lbl_805617A8 // .sdata2: 0.8f, accrued combo time that awards the pending jump count
  // Constants of the drift test, shared with updateDriftSound.
  #define DRIFT_EPSILON     s_floatEpsilon[0] // .sdata: 2^-23, the "is zero" tolerance
  #define DRIFT_MIN_SPEED   lbl_80561788    // .sdata2: 5.0f, least speed a drift counts at
