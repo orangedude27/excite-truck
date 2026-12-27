@@ -2966,7 +2966,7 @@ extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete) {
  *  Asserts the buffer pool is non-NULL, force-stops anything already playing,
  *  reinitialises the player parameters, records the start offset/length,
  *  callback object/parameter and buffer pool, then starts the stream through
-    *  the callback's virtual Start (with notifyStrmHeaderAsyncEndCallback as the
+     *  the callback's virtual Start (with notifyStrmHeaderAsyncEndCallback as the
  *  end-of-header callback).  On a FAILED start result it force-stops; the
  *  player is then marked prepared (offset 0x48) and 1 is returned. */
 extern "C" s32 prepareStrmPlayer(void *player, void *bufferPool, s32 offsetType, long length, s32 priority, void *startCallback, u32 callbackParam) {
