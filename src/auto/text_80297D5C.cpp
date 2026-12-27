@@ -1701,7 +1701,7 @@ extern float lbl_8056460C; /* 2.0f */
 
 extern float s_floatEpsilon;
 extern float sBoostTrailDistanceLimit;
-extern float lbl_80564614;
+extern float sBoostTrailGravity;
 #pragma push
 #pragma scheduling invalid_target
 #pragma processor 750
@@ -1733,7 +1733,7 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
             limit = 4;
             if (count < 4) limit = count;
             dt = farg0 / (float)limit;
-            gravity = lbl_80564614;
+            gravity = sBoostTrailGravity;
             for (i = 0; i < limit; i++) {
                 float square;
                 float time = (float)-i * dt;
