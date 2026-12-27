@@ -45,6 +45,11 @@ static char s_sound_surftype[] = "sound_surftype";
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma scheduling invalid_target
+/* Build the 8-entry surface record table s_surfaceRecs: for each name
+   surface_0..surface_7, prefer the track override in trksurf.val (loaded
+   quietly) and fall back to surftype.val; when found, read the grip/slip/
+   drag floats, sound/effect bytes and sound_surftype int into the record.
+   Sets sSurfaceRecInitFlag so lazy re-init (clearSurfaceRecInitFlag) works. */
 extern "C" void initSurfaceRecTable(void) {
     class SurfObjV {
     public:
