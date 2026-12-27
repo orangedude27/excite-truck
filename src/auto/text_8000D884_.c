@@ -153,24 +153,26 @@ copy:
 #pragma pop
 #pragma push
 #pragma scheduling 603
-void clearIdentSlots(void) {
-    int *entry;
-    int i;
+/* Clear the current IdentInfo slot (state back to 0) and notify callbacks of
+   the clear, then zero every record's per-slot data buffer and run the
+   record's optional clear callback (record[4]). */ void clearIdentSlots(void) {
+    int *rec;
+    int recordIndex;
 
-    entry = (int *)((char *)identSlots + *identSlots * 0x18);
-    entry[1] = 0;
+    rec = (int *)((char *)identSlots + *identSlots * 0x18);
+    rec[1] = 0;
     notifyIdentCallbacks(0);
-    entry = (int *)identRecordTable;
-    i = 0;
+    rec = (int *)identRecordTable;
+    recordIndex = 0;
     goto check;
 loop:
-    memset(**(void ***)(&entry[2]), 0, entry[3]);
-    if (entry[4] != 0)
-        ((void (*)(void))entry[4])();
-    entry += 6;
-    i++;
+    memset(**(void ***)(&rec[2]), 0, rec[3]);
+    if (rec[4] != 0)
+        ((void (*)(void))rec[4])();
+    rec += 6;
+    recordIndex++;
 check:
-    if (i < identRecordCount) goto loop;
+    if (recordIndex < identRecordCount) goto loop;
 }
 #pragma pop
 
