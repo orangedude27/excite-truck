@@ -84,7 +84,7 @@ void *createGenericDrawList(int capacity) {
 }
 
 /* Deleting-destructor thunk: destroy this draw list and free it (shouldDelete = 1). */
-void *deletePhysicsWorldThunk(void *world) {
+void *deleteGenericDrawListThunk(void *world) {
     return dtGenericDrawList(world, 1);
 }
 
