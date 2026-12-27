@@ -4,6 +4,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 ## Game mechanics
 
+- [2D icon panels (art panels): the 0x28-byte style record, screen mapping, mode-2 draw list](2d-icon-panels-art-panels-the-0x28-byte-style-record-screen.md)
 - [AI driver control](ai-driver-control.md)
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
 - [Bonus trackers: the record list, per-type frame updates and award stats](bonus-trackers-the-record-list-per-type-frame-updates-and-aw.md)
