@@ -451,7 +451,7 @@ void freePhysBlock(s32 block) {
    `new` (allocation source id 3, see getAllocSourceName) by handing it to MemFreeRing,
    which picks the ring heap that owns the address before freeing. Callers pass the
    object pointer here cast to an integer. Kept as fn_80128668 globally because most
-   of the game's units alias it locally as `freeCppObject`. */
+        of the game's units alias it locally under its operator-delete name. */
 void fn_80128668(s32 object) {
     MemFreeRing(object, 3);
 }
