@@ -61,7 +61,7 @@ struct lbl_80488B88_t { s32 w[12]; };
 extern struct lbl_80488B88_t sCurrentViewMatrix;
 extern void drawShadowMapPasses(s32);
 extern void fn_80203380(void*);
-extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
+extern void drawMapMeshQuads(s32, u8*, s32, s32, f32, f32);
 
 extern u16 sRequestedBlendMode;
 extern f32 lbl_80563124, lbl_8056312C;
@@ -474,7 +474,7 @@ void fn_80203380(void *argp) {
 }
 #pragma push
 #pragma opt_strength_reduction off
-void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
+void drawMapMeshQuads(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
     struct { f32 n[2]; f32 d[3]; f32 v[3]; f32 p[3]; } s;
     f32* g;
     s32 j;
@@ -575,7 +575,7 @@ void drawNearbyMapMeshQuads(s32 arg0, const struct lbl_80488B88_t *arg1) {
     sDrawListMaterial = -1;
     DrawList_ResetAndBeginMode2(-1);
     sCurrentViewMatrix = *arg1;
-    queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
+    queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))drawMapMeshQuads);
     DrawList_RestoreNormalMode();
 }
 #pragma pop
