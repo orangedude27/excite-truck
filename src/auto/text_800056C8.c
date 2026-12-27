@@ -51,7 +51,7 @@ extern void updateHudFrameDelta(void);
 extern void initDefaultViewMatrix(void *);
 extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
-extern f32 lbl_80560130;
+extern f32 constFloatOne;
 extern f32 constFloat1000;
 extern f32 lbl_8056019C;
 extern void getGameTimeSeconds(void *, void *);
@@ -466,8 +466,8 @@ extern "C" void fn_80005C88(void) {
     u8 *strings = lbl_802FB0C8;
     u32 *config = (u32 *)manager[2];
     s32 flag = (config[1] >> 9) & 1;
-    s32 zero = 0;
     u8 *state;
+    s32 zero = 0;
     void *object_1;
     void *object_2;
     void *object_3;
@@ -504,7 +504,7 @@ extern "C" void fn_80005C88(void) {
         }
         *(void **)((u8 *)gOverlayManager + 4) = object_3;
     } else {
-        *(void **)((u8 *)gOverlayManager + 4) = 0;
+        *(void **)((u8 *)gOverlayManager + 4) = (void *)0;
     }
     if (flag != 0) {
         object_3 = operatorNew(4, (const char *)(strings + 0xF8));
@@ -946,7 +946,7 @@ extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void hudDrawWidgetPair(void *, void *, s32);
 extern f32 sin(f32);
 extern f64 lbl_80560128;
-extern f32 constFloatZero, lbl_80560130, lbl_8056013C;
+extern f32 constFloatZero, constFloatOne, lbl_8056013C;
 extern f32 lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C;
 extern f32 lbl_80560150, lbl_80560154, lbl_80560158, lbl_8056015C;
 extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
@@ -966,11 +966,12 @@ extern "C" void fn_800066B4(void *arg0) {
         virtual void d0();
         virtual void *get(int);
         virtual void d2();
-        virtual void *get2(int, int);
+        virtual void *get2(int);
     };
     struct Table { u32 words[12]; };
-    struct Item { u32 first[4]; f32 four; u32 rest[3]; };
-    struct Out { u32 first[4]; f32 four, five; u32 color; };
+    struct Pos { u32 x, y; };
+    struct Item { u32 a; struct Pos pos; u32 d; f32 e; u32 f, g, h; };
+    struct Out { u32 a; struct Pos pos; u32 d; f32 e, f; u32 color; };
     u8 *base = lbl_802FB0C8;
     void *obj;
     f32 f;
@@ -978,18 +979,19 @@ extern "C" void fn_800066B4(void *arg0) {
     f32 t0, t1, t2;
     s32 now;
     u32 i;
-    register u8 alpha;
-    s32 two;
-    void *(*get)(void *, s32);
+    u8 alpha;
     f32 temp;
     f32 temp2;
     f32 temp3;
-    isAlternateModeEnabled();
-    void *(*get2)(void *, s32, s32);
+    s32 two;
+    if (((s32 (*)(void))isAlternateModeEnabled)()) {
+        two = 2;
+    } else {
+        two = 2;
+    }
     getHudScreenCenterX();
-    two = 2;
     getScreenLayoutVerticalCentre();
-    ((void (*)(u32, f32, f32, f32, f32, f64))drawSolidQuad)(0x7F000000, lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C, (f64)two);
+    drawSolidQuad(0x7F000000, lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C + (f32)(two - 2));
     obj = *(void **)((u8 *)arg0 + 0x1C);
     if (obj) ((void (*)(void *, void *, void *, s32))hudDrawWidgetPair)(obj, base + 0x1B4, base + 0x1C0, 0);
     f = (f32)KERNEL_GetTimeMs();
@@ -1002,58 +1004,56 @@ extern "C" void fn_800066B4(void *arg0) {
     if (f < lbl_8056015C) updateUiAnimationClock(1);
     t0 = (f - constFloatZero) / lbl_80560158;
     *(struct Table *)table = *(struct Table *)lbl_802ED6A8;
-    t0 = lbl_80560130 < t0 ? lbl_80560130 : t0;
+    t0 = constFloatOne < t0 ? constFloatOne : t0;
     t0 = t0 > constFloatZero ? t0 : constFloatZero;
     temp2 = lbl_80560160 + t0 * lbl_80560164;
     *(f32 *)&table[1] = temp2;
     t1 = (f - lbl_80560168) / lbl_80560158;
-    t1 = lbl_80560130 < t1 ? lbl_80560130 : t1;
+    t1 = constFloatOne < t1 ? constFloatOne : t1;
     t1 = t1 > constFloatZero ? t1 : constFloatZero;
     temp3 = lbl_80560160 + t1 * lbl_80560164;
     *(f32 *)&table[5] = temp3;
     t2 = (f - lbl_8056016C) / lbl_80560158;
-    t2 = lbl_80560130 < t2 ? lbl_80560130 : t2;
+    t2 = constFloatOne < t2 ? constFloatOne : t2;
     t2 = t2 > constFloatZero ? t2 : constFloatZero;
     *(f32 *)&table[9] = lbl_80560160 + t2 * lbl_80560164;
-    { f32 zero = constFloatZero, one = lbl_80560130, half = lbl_8056013C;
+    { f32 zero = constFloatZero, half = lbl_8056013C, one = constFloatOne;
     for (i = 0; i < 3; i++) {
         s32 *entry = (s32 *)(table + i * 4);
-        u32 item[8];
+        struct Item item;
         if (entry[0] == 2) isAlternateModeEnabled();
         obj = *(void **)((u8 *)arg0 + 0x1C);
         obj = ((Menu *)obj)->get(entry[2]);
-        *(struct Item *)item = *(struct Item *)obj;
-        *(f32 *)&item[1] += *(f32 *)&entry[1];
+        item = *(struct Item *)obj;
+        *(f32 *)&item.pos.x += *(f32 *)&entry[1];
         {
-            register s32 selected = *(s32 *)((u8 *)arg0 + 0x10) == entry[0];
+            s32 selected = *(s32 *)((u8 *)arg0 + 0x10) == entry[0];
             alpha = 0xFF;
             f32 val = zero;
-            if (selected) computeHighlightPulse(&alpha, &val, &item[6], 1);
+            if (selected) computeHighlightPulse(&alpha, &val, &item.g, 1);
             obj = *(void **)((u8 *)arg0 + 0x1C);
-            register unsigned int mode = selected ? 1 : 2;
-            obj = ((Menu *)obj)->get2(entry[3], mode);
+            s32 mode = selected ? 1 : 2;
+            obj = ((Menu *)obj)->get2(entry[3]);
             {
-                u32 out[7];
-                register f32 a = ((f32 *)obj)[1];
-                register f32 b = ((f32 *)obj)[5];
-                *(struct Out *)out = *(struct Out *)obj;
-                *(f32 *)&out[1] += *(f32 *)&entry[1];
-                ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, mode);
+                struct Out out;
+                out = *(struct Out *)obj;
+                *(f32 *)&out.pos.x += *(f32 *)&entry[1];
+                ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), &out, base + 0x1CC, mode);
                 if (selected) {
-                    register f32 h = *(f32 *)&out[4];
-                    register f32 w = *(f32 *)&out[5];
-                    register f32 q = *(f32 *)&out[1] - half * h * val;
-                    register f32 r = *(f32 *)&out[2] - half * w * val;
-                    *(f32 *)&out[5] = w * (one + val);
-                    *(f32 *)&out[2] = r;
-                    *(f32 *)&out[1] = q;
-                    *(f32 *)&out[4] = h * (one + val);
-                    out[6] = (alpha << 24) | (out[6] & 0x00FFFF00);
-                    ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), out, base + 0x1CC, 1);
+                    f32 h = out.e;
+                    f32 w = out.f;
+                    f32 scale = one + val;
+                    u32 c = out.color;
+                    *(f32 *)&out.pos.x -= half * h * val;
+                    *(f32 *)&out.pos.y -= half * w * val;
+                    out.e = h * scale;
+                    out.f = w * scale;
+                    out.color = (c & 0x00FF0000) | ((u32)alpha << 24) | (c & 0xFFFF);
+                    ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), &out, base + 0x1CC, 1);
                 }
             }
         }
-        drawEntryText(item);
+        drawEntryText(&item);
     }
     }
     showContinueMenu();
@@ -1163,7 +1163,7 @@ void drawAwardsList(void *screen) {
             textX += nameAdvance;
         }
         drawScaledText(-0x100, 0x21, (void *)&percentSStr,
-                    lbl_80560130, textX, (rowY - rowGap) - textLift,
+                    constFloatOne, textX, (rowY - rowGap) - textLift,
                     awardCar->name);
     }
 }
@@ -1567,7 +1567,7 @@ void runSceneUpdate(void) {
     fov = lbl_80560194;
     fovManyRacers = lbl_80560198;
     fov = (racerCount > 2) ? fovManyRacers : fov;
-    setCameraProjection(lbl_80560130, constFloat1000, fov);
+    setCameraProjection(constFloatOne, constFloat1000, fov);
 
     selectPlayerHudOverlays();
     updateContestSubTaskTipsCamera();
@@ -1612,7 +1612,7 @@ extern "C" void updateSessionCarInfo(void) {
     updateHudFrameDelta();
     initDefaultViewMatrix(viewMatrix);
     DrawList_loadMatrix(viewMatrix);
-    setCameraProjection(lbl_80560130, constFloat1000, lbl_8056019C);
+    setCameraProjection(constFloatOne, constFloat1000, lbl_8056019C);
     session = (u32 *)gSessionState;
     session[SESSION_CUR_PLAYER_WORD] = 0;
     session[SESSION_CAR_SLOT_WORD] = ((s32 (*)(s32))GetPlayerCarIndex)(0);
@@ -1883,7 +1883,7 @@ extern "C" void drawContinuePrompt(void *object) {
     if (((ArenaEventMasterUi *)object)->f12() != 0) return;
     xPos = getScreenLayoutBoxRight() - lbl_805601A0;
     yPos = lbl_805601A4 + getScreenLayoutBottom();
-    drawContinuePromptBacking(xPos - lbl_805601A8, yPos, lbl_80560130);
+    drawContinuePromptBacking(xPos - lbl_805601A8, yPos, constFloatOne);
     drawScaledText(-1, 0x11, lbl_802FB6B4, lbl_805601AC, xPos, yPos);
 }
 #pragma cplusplus reset
