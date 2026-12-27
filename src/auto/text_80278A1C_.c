@@ -232,30 +232,30 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
         }
         if (boneRes != NULL)
         {
-          travelMin = layoutRes->getVec(s_travel_min);
-          bone->v1.x = travelMin.x;
-          bone->v1.y = travelMin.y;
-          bone->v1.z = travelMin.z;
-          bone->v1.x *= scale;
-          bone->v1.y *= scale;
-          bone->v1.z *= scale;
-          travelMax = layoutRes->getVec(s_travel_max);
-          bone->v2.x = travelMax.x;
-          bone->v2.y = travelMax.y;
-          bone->v2.z = travelMax.z;
-          bone->v2.x *= scale;
-          bone->v2.y *= scale;
-          bone->v2.z *= scale;
-          linkCenter = layoutRes->getVec(s_link_center);
-          bone->v3.x = linkCenter.x;
-          bone->v3.y = linkCenter.y;
-          bone->v3.z = linkCenter.z;
-          bone->v3.x *= scale;
-          bone->v3.y *= scale;
-          bone->v3.z *= scale;
-          bone->b30 = boneRes->getByte(s_is_welded, 0);
-          bone->f2C = boneRes->getFloat(s_weakness);
-          bone->f28 = boneRes->getFloatDefault(s_dmg_dist, 0.2032f);
+                      travelMin = layoutRes->getVec(s_travel_min);
+            bone->travelMin.x = travelMin.x;
+            bone->travelMin.y = travelMin.y;
+            bone->travelMin.z = travelMin.z;
+            bone->travelMin.x *= scale;
+            bone->travelMin.y *= scale;
+            bone->travelMin.z *= scale;
+            travelMax = layoutRes->getVec(s_travel_max);
+            bone->travelMax.x = travelMax.x;
+            bone->travelMax.y = travelMax.y;
+            bone->travelMax.z = travelMax.z;
+            bone->travelMax.x *= scale;
+            bone->travelMax.y *= scale;
+            bone->travelMax.z *= scale;
+            linkCenter = layoutRes->getVec(s_link_center);
+            bone->linkCenter.x = linkCenter.x;
+            bone->linkCenter.y = linkCenter.y;
+            bone->linkCenter.z = linkCenter.z;
+            bone->linkCenter.x *= scale;
+            bone->linkCenter.y *= scale;
+            bone->linkCenter.z *= scale;
+            bone->welded = boneRes->getByte(s_is_welded, 0);
+            bone->weakness = boneRes->getFloat(s_weakness);
+            bone->dmgDist = boneRes->getFloatDefault(s_dmg_dist, 0.2032f);
         }
         else
         {
