@@ -295,7 +295,7 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
         }
         ((void (*)(void *, u8 *, s32))freeRingHeapBlock)(heapRingSecondary, (u8 *)ptr, allocSource);
     }
-    #undef heapDisabled
+    #undef heapEnabled
     #undef heapVerbose
     #undef memFreeDisabledMsg
 }
