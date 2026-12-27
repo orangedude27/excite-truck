@@ -1067,13 +1067,13 @@ extern void *formatOrdinalString(s32 number, void *buffer); /* write number as d
 extern void boundedSprintf(void *buffer, s32 size, const char *fmt, ...); /* snprintf-style formatting */
 extern s32 getRealCarRecordCount(void); /* number of real car records in the CarMgr table */
 extern void *getCarMgrEntryForSlot(s32 slot); /* CarMgr slot table -> car record, rank order */
-extern f32 lbl_80560118, listTopDrop, lbl_80560178, lbl_8056017C;
+extern f32 rowBarWidth, listTopDrop, lbl_80560178, lbl_8056017C;
 extern f32 lbl_80560180, lbl_80560188;
 extern const f32 lbl_80560174, lbl_80560184, lbl_8056018C;
 extern const char lbl_80558930[4], lbl_80558934[6], lbl_80558940[8];
 
 /* Awards-list layout constants (.sdata2): the row bar is 200.0 x 27.0
- * (lbl_80560118, lbl_8056017C), the list starts 24.0 below the screen top
+ * (rowBarWidth, lbl_8056017C), the list starts 24.0 below the screen top
  * (listTopDrop), rows step 54.0 (lbl_80560174), the bar sits 21.6 above the
  * row line (lbl_80560178) and the text 27.0 above it (lbl_8056017C again),
  * list text scales by 1.5 (lbl_80560180), 100.0 turns seconds into
@@ -1136,7 +1136,7 @@ void drawAwardsList(void *screen) {
         timeAdvance = lbl_8056018C;
         rowY = listTop - rowStep * rowY;
         drawPictureAt(*(s32 *)((u8 *)screen + 0x14), 0, rowX,
-                    rowY - rowGap, lbl_80560118, lbl_8056017C);
+                    rowY - rowGap, rowBarWidth, lbl_8056017C);
         flags = awardCar->displayFlags;
         textX = rowX + rowStep;
         if (flags & 1) {
