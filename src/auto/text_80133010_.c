@@ -527,9 +527,9 @@ int optionSectionFromName(char *sectionName) {
             return sectionIndex;
         }
         sectionIndex++;
-    } while (sectionIndex < 0x11);
+    } while (sectionIndex < OPTIONS_SECTION_COUNT);
     Abend_Log(sUnknownOptionSectionMsg, sectionName);
-    return 0x12;
+    return OPTIONS_SECTION_NONE;
 }
 #pragma dont_inline reset
 #pragma scheduling on
