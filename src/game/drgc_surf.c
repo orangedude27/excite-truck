@@ -392,54 +392,54 @@ void drDrawSurfLayout19(void *arg0) {
 #pragma scheduling invalid_target
 /* Layout-21 drawer: displace each 0x1C-byte vertex along two gSurfAngleTable
  * directions (indices +0x18/+0x19) with the s16 weights at +0xC..+0x17. */
-void drDrawSurfLayout21(void *arg0)
+void drDrawSurfLayout21(void *surf)
 {
     f32 __repair_pin_0 = .0039215686f;
-  s32 count = *((s32 *) (((u8 *) arg0) + 0x1C));
-  u8 *src = *((u8 **) (((u8 *) arg0) + 0x20));
-  f32 b[3];
-  f32 *base = (f32 *) gxAllocDisplayListBuffer(count * 12);
-  u32 i;
-  u8 *vertex;
-  f32 *out;
-  float temp;
-  f32 temp3;
-  if (base != 0)
-  {
-    f32 *table = gSurfAngleTable;
-    vertex = src;
-    out = base;
-    for (i = 0; i < count; i++)
+  s32 count = *((s32 *) (((u8 *) surf) + 0x1C));
+  u8 *src = *((u8 **) (((u8 *) surf) + 0x20));
+    f32 b[3];
+    f32 *base = (f32 *) gxAllocDisplayListBuffer(count * 12);
+    u32 i;
+    u8 *vertex;
+    f32 *out;
+    float temp;
+    f32 temp3;
+    if (base != 0)
     {
-      f32 a[3];
-      f32 t0 = table[vertex[0x18]];
-      f32 t1 = table[vertex[0x19]];
-      float temp2;
-      temp3 = (f32) (*((s16 *) (vertex + 0xE)));
-      temp = 0.0039215686f * temp3;
-      a[1] = temp;
-      temp2 = (__repair_pin_0 = .0039215686f) * ((f32) (*((s16 *) (vertex + 0x10))));
-      a[2] = temp2;
-      a[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0xC))));
-      b[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x12))));
-      b[1] = 0.0039215686f * ((0, (f32) (*((s16 *) (vertex + 0x14)))));
-      b[2] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x16))));
-      out[0] = (*((f32 *) (src + 0))) + (a[0] * t0);
-      out[1] = (*((f32 *) (src + 4))) + (a[1] * t0);
-      out[2] = (*((f32 *) (src + 8))) + (a[2] * t0);
-      out[0] += b[0] * t1;
-      out[1] += ((double) b[1]) * t1;
-      out[2] += b[2] * t1;
-      vertex += 0x1C;
-      src += 0x1C;
-      out += 3;
-    }
+      f32 *table = gSurfAngleTable;
+      vertex = src;
+      out = base;
+      for (i = 0; i < count; i++)
+      {
+        f32 a[3];
+        f32 t0 = table[vertex[0x18]];
+        f32 t1 = table[vertex[0x19]];
+        float temp2;
+        temp3 = (f32) (*((s16 *) (vertex + 0xE)));
+        temp = 0.0039215686f * temp3;
+        a[1] = temp;
+        temp2 = (__repair_pin_0 = .0039215686f) * ((f32) (*((s16 *) (vertex + 0x10))));
+        a[2] = temp2;
+        a[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0xC))));
+        b[0] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x12))));
+        b[1] = 0.0039215686f * ((0, (f32) (*((s16 *) (vertex + 0x14)))));
+        b[2] = 0.0039215686f * ((f32) (*((s16 *) (vertex + 0x16))));
+        out[0] = (*((f32 *) (src + 0))) + (a[0] * t0);
+        out[1] = (*((f32 *) (src + 4))) + (a[1] * t0);
+        out[2] = (*((f32 *) (src + 8))) + (a[2] * t0);
+        out[0] += b[0] * t1;
+        out[1] += ((double) b[1]) * t1;
+        out[2] += b[2] * t1;
+        vertex += 0x1C;
+        src += 0x1C;
+        out += 3;
+      }
 
-    GXSetArray(9, base, 0xC);
-    GXSetArray(0xB, *((void **) (((u8 *) arg0) + 0x24)), 2);
-    GXSetArray(0xD, *((void **) (((u8 *) arg0) + 0x28)), 4);
-    GXCallDisplayList(*((void **) (((u8 *) arg0) + 0x30)), *((u32 *) (((u8 *) arg0) + 0x2C)));
-  }
+      GXSetArray(9, base, 0xC);
+      GXSetArray(0xB, *((void **) (((u8 *) surf) + 0x24)), 2);
+      GXSetArray(0xD, *((void **) (((u8 *) surf) + 0x28)), 4);
+      GXCallDisplayList(*((void **) (((u8 *) surf) + 0x30)), *((u32 *) (((u8 *) surf) + 0x2C)));
+    }
 }
 
 #pragma push
