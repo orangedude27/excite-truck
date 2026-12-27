@@ -22,4 +22,4 @@ The tables are stored back to back in exactly the order above, starting at `size
 
 The `mat1` header also carries 4 `GXColorS10` TEV color registers (0x14) and 4 `GXColor` TEV constant-color registers (0x2C) inline, before `resNum`, so those are not part of the variable-length chain.
 
-See [\_\_ct\_\_Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet]]") for the walk itself and [getMaterialResourceNumTexMapNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getMaterialResourceNumTexMapNum]]") for a typical accessor.
+See [\_\_ct\_\_Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet]]") for the walk itself and [getTexMapNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexMapNum]]") for a typical accessor.

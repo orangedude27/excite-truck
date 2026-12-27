@@ -631,13 +631,68 @@
    "file": "docs/lyt-material-resource-block-mat1-packed-counts-and-the-varia.md",
    "updated_at": 1798355707.6773348,
    "open_to_agents": true,
-   "sha256": "f0e45fe9b16ea629a16be89a4ccbbcc04507072decd17357e0fa1be6b06fccf1",
+   "sha256": "58ded1e03858a830168c91a58a5b3a66f04a75f83c2c40232d7f674db90910bf",
    "cites": {
-    "getMaterialResourceNumTexMapNum": {
+    "getTexMapNum": {
      "code": "",
      "matched": true
     },
     "__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
+  "material-node-pool-and-per-object-particle-queues": {
+   "title": "Material node pool and per-object particle queues",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/material-node-pool-and-per-object-particle-queues.md",
+   "updated_at": 1798363234.9609382,
+   "open_to_agents": true,
+   "sha256": "d159651c652fa071a1a59543691c2da16546e8a87103776a2113b50a2c474d80",
+   "cites": {
+    "clearMaterialPoolElement": {
+     "code": "",
+     "matched": true
+    },
+    "constructNewArray": {
+     "code": "",
+     "matched": false
+    },
+    "destroyMaterialPool": {
+     "code": "",
+     "matched": true
+    },
+    "destroyMaterialPoolElement": {
+     "code": "",
+     "matched": true
+    },
+    "destroyMaterialRegistry": {
+     "code": "",
+     "matched": true
+    },
+    "drawMaterialGroup": {
+     "code": "",
+     "matched": false
+    },
+    "initMaterialNodePool": {
+     "code": "",
+     "matched": false
+    },
+    "queueParticleRecord": {
+     "code": "",
+     "matched": true
+    },
+    "releaseItemResource": {
+     "code": "",
+     "matched": true
+    },
+    "releaseMaterialDataBlock": {
+     "code": "",
+     "matched": true
+    },
+    "releaseMaterialPoolBuffer": {
      "code": "",
      "matched": true
     }
@@ -819,7 +874,7 @@
    "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
    "updated_at": 1798359842.7493083,
    "open_to_agents": true,
-   "sha256": "952fda045d8c94646099b4f64787b6446608d93e1e67855985230f6d4f600f57",
+   "sha256": "26e09613999e27ace55014d988ed3d5e4223c33a9f555ed1c7ce6311164d8028",
    "cites": {
     "getChanCtrlNum": {
      "code": "",
@@ -845,7 +900,7 @@
      "code": "",
      "matched": true
     },
-    "getMaterialResourceNumTexMapNum": {
+    "getTexMapNum": {
      "code": "",
      "matched": true
     },
