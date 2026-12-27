@@ -12863,7 +12863,6 @@ BOOLEAN btm_is_sco_active(UINT16 handle) {
     return FALSE;
 }
 
-extern unsigned char btmControlBlock[];
 extern int memcmp(const void *, const void *, unsigned long);
 /* Return the number of active SCO links (states 2..6) across the three SCO connection slots. */
 int btm_num_sco_links_active(void) {
