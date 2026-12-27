@@ -41,10 +41,14 @@ extern void fn_8012F57C(int, void *, void *, float);
 }
 #pragma dont_inline reset
 
+#pragma push
+#pragma dont_inline on
+#pragma scheduling 603
 float ticksToSeconds(int arg0, int arg1) {
     int delta = arg0 - arg1;
     return secondsPerTick * (float)delta;
 }
+#pragma pop
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
