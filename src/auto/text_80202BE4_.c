@@ -602,13 +602,13 @@ void drawMapMeshQuads(s32 material, u8* meshList, s32 stride, s32 meshCount, f32
 /* Draw the map meshes around the camera as a draw-list pass of their own: force the
  * default material (-1) and reset the draw list to mode 2, install viewMatrix as the
  * matrix drawMapMeshQuads projects through (sCurrentViewMatrix), walk the 3x3 grid of
- * map cells around the camera's world position (stored at camera + 0x24) handing each
+ * map cells around the camera's world position (stored at cameraObj + 0x24) handing each
  * mesh to drawMapMeshQuads, then restore the normal draw mode. */
-void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix *viewMatrix) {
+void drawNearbyMapMeshQuads(s32 cameraObj, const ViewMatrix *viewMatrix) {
     sDrawListMaterial = -1;
     DrawList_ResetAndBeginMode2(-1);
     sCurrentViewMatrix = *viewMatrix;
-    queryNearbyMapMeshes((void *)(camera + 0x24), (float (*)(int, int, int, short, float, float, float))drawMapMeshQuads);
+    queryNearbyMapMeshes((void *)(cameraObj + 0x24), (float (*)(int, int, int, short, float, float, float))drawMapMeshQuads);
     DrawList_RestoreNormalMode();
 }
 #pragma pop
