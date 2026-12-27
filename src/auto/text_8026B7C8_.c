@@ -6,13 +6,13 @@ extern void fn_8002F53C(void *, void *, void *, int, int);
 extern void jumpCamCircleSlotCtor(void);
 extern unsigned char lbl_8049A010[];
 extern unsigned char jumpCamCircles[];
-extern unsigned char lbl_8055F4B8;
+extern unsigned char jumpCamStaticDtorRecord;
 extern unsigned int lbl_8055F4C0;
 extern int lbl_8055F4C4;
 #pragma push
 #pragma scheduling 603
 void initJumpCamCircles(void) {
-    fn_8000D838(&lbl_8055F4B8);
+    fn_8000D838(&jumpCamStaticDtorRecord);
     lbl_8055F4C0 = 0xFFFF0000;
     *(int *)(lbl_8049A010 + 4) = 0x7B;
     *(int *)(lbl_8049A010 + 0) = 0;
