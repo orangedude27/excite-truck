@@ -206,6 +206,14 @@ void TRKGetNextEvent(void *unused, void *restoreContext) {
 }
 
 extern s32 lbl_8055D6D8;
+/* Best attempt (score 1433) for the 25-insn function at 0x8003027C. Target asm per
+ * three prior agents: CodeWarrior asm with fralloc - prologue stwu/mflr/stw r31,
+ * mr r31,r1 then mr r31,r3 (callback); stores r1 into lbl_8055D6D8, loads
+ * r1 = *lbl_8055D6DC - 8, calls the callback on that new stack via mtlr r31/blrl,
+ * then reloads r1 from lbl_8055D6D8 and unwinds. Writing r1 and branching through
+ * LR (blrl) cannot be produced from plain C; needs_inline_asm is the path, and the
+ * symbol name is likely wrong (a stack-switch call stub, not TRKInitializeEventQueue).
+ * The C below is the closest plain-C shape tried so far, not a verified match. */
 void TRKInitializeEventQueue(void) {
     u32 saved;
     void (*callback)(void);
@@ -1642,11 +1650,13 @@ s32 AXRmtGetSamples(s32 arg0, s16 *arg1, s32 arg2) {
     count = count - AXRmtCpuPtr;
     if (count < 0) count += AXRmtBuffLen;
     if (arg2 > count) {
-        count = arg2;
+        goto done_clamp;
     }
+    count = arg2;
+done_clamp:
     index = *(volatile s32 *)&AXRmtCpuPtr;
     for (i = count; i > 0; i--) {
-        *arg1++ = *(s16 *)((index << 1) + (lbl_8035EE60 + arg0 * 0x168));
+        *arg1++ = *(s16 *)((index << 1) + (u32)(lbl_8035EE60 + arg0 * 0x168));
         index++;
         if (index >= AXRmtBuffLen) index = 0;
     }
