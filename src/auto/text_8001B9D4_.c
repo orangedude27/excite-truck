@@ -614,7 +614,7 @@ bottom:
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
-extern const char lbl_802FD750[];
+extern const char s_couldntAddStatMsg[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -656,7 +656,7 @@ static __inline char *internStatString(s32 *descriptor, char *input) {
     slot = gStatSlots[slotIndex];
     recordCount = *(s32 *)((u8 *)slot + 4);
     if (recordCount + 1 > *(s32 *)((u8 *)slot + 8)) {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD750, slotIndex, 0x280);
+        ((s32 (*)(const char *, ...))Abend_Panic)(s_couldntAddStatMsg, slotIndex, 0x280);
     }
     slotAfterCheck = gStatSlots[slotIndex];
     slot = slotAfterCheck;
