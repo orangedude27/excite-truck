@@ -804,15 +804,3 @@ void identClearedCallback(int value, int eventType) {
         break;
     }
 }
-
-extern int optionsTable;
-extern int defaultOptionsPath;
-extern int readOptionsFile(int, int, int);
-extern int optionSectionName(int);
-extern int Abend_Panic(const char *, ...);
-extern const char sOptionsDefaultCantLoadFmt[];
-extern int reloadCallbackSlots[];
-extern const char optCallbackNeverRemovedMsg[];
-extern int fn_80128668(int);
-extern int findOrAddOption(void **, int, int);
-extern int setFloatOption(int, int, float);
