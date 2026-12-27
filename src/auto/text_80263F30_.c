@@ -651,9 +651,9 @@ void *Credits_DestroyPage(void *page, int freeIt) {
 }
 
 extern void *gCurrentCreditsPage;
-/* Return the current credits-page object pointer (created during startCredits); 0 if none is active. */ void* getActiveCreditsEffect(void) {
+/* Return the current credits page object created by fn_802646D0 (0 if none). */
+void* getActiveCreditsEffect(void) {
 #define currentCreditsObject gCurrentCreditsPage
-    /* Return the current credits page object created by fn_802646D0 (0 if none). */
     return currentCreditsObject;
 #undef currentCreditsObject
 }
