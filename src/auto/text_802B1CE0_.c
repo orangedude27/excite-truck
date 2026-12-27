@@ -37,7 +37,7 @@ int drawMaterialGroup(int);
 int buildLayerSpawnList(int);
 extern int gDebugObjectCount;
 extern int gDebugTriangleCount;
-extern float lbl_80564C00, lbl_80564C04, lbl_80564C08;
+extern float lbl_80564C00, lbl_80564C04, sTwoPiFloat;
 typedef struct { float x, y, z; } ParticleVec3;
 extern float randFloatInRange(float, float);
 extern double cos(float);
@@ -778,7 +778,7 @@ extern "C" void *constructObjectPlacer(void *self, void *config)
   for (i = 0; i < 16; i++, entry += 10)
   {
     entry[9] = ((float (*)(int, float, float)) randFloatInRange)(0, *((float *) (obj + 0x298)), *((float *) (obj + 0x29C)));
-    angle = ((float (*)(int, float, float)) randFloatInRange)(0, lbl_80564C00, lbl_80564C08);
+    angle = ((float (*)(int, float, float)) randFloatInRange)(0, lbl_80564C00, sTwoPiFloat);
     cosine = (float) cos(angle);
     sine = (float) sin(angle);
     negSine = -sine;
@@ -843,7 +843,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void fn_802DC71C(int, int);
 extern void fn_802DC8B4(void);
 extern void fn_802DCAE4(int, float *, void *, void *, float);
-extern float lbl_80564C00, lbl_80564C04, lbl_80564C08;
+extern float lbl_80564C00, lbl_80564C04, sTwoPiFloat;
 extern float lbl_80564C0C, lbl_80564C10, lbl_80564C20;
 extern double lbl_80564C18, lbl_80564C28;
 #pragma push
@@ -922,7 +922,7 @@ outer_body:
       {
         radius = ((float (*)(int, float, float)) randFloatInRange)(0, *((float *) (obj + 0x298)), *((float *) (obj + 0x29C)));
         entry[9] = radius;
-        angle = ((float (*)(int, float, float)) randFloatInRange)(0, lbl_80564C00, lbl_80564C08);
+        angle = ((float (*)(int, float, float)) randFloatInRange)(0, lbl_80564C00, sTwoPiFloat);
         cosine = cos(angle);
         sine = (float) sin(angle);
         temp = entry[9];
