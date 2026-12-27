@@ -1039,7 +1039,7 @@ outer_check:
 }
 #pragma pop
 
-extern char lbl_8034A3BC[];
+extern char tweakersOutOfRangeMsg[];
 extern void Abend_Log(const char *, ...);
 #pragma scheduling invalid_target
 /* GetTweakers: fill the output work list with the requested layer's tweaker records and return the layer payload pointer; log and bail if the layer index is out of range. */ void getTweakers(int *outList, int *outLayer, int *layers, int layerIndex)
@@ -1074,7 +1074,7 @@ extern void Abend_Log(const char *, ...);
             *outLayer = layer + 4;
         return;
     }
-    Abend_Log(lbl_8034A3BC, layerIndex, 0, layers[1]);
+    Abend_Log(tweakersOutOfRangeMsg, layerIndex, 0, layers[1]);
 }
 int getMaterialGroupCount(void *);
 int *getMaterialGroupAt(int *, int);
