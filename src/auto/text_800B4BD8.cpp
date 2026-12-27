@@ -11557,44 +11557,49 @@ static inline s32 CacheKeyFind(s32 key) {
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
-/* Copies the calling task's cached 0x240 entry block for the volume into outEntry
- * under the manager lock; error 9 if the volume's entry-cache flag is clear. */
+/* Copy the calling task's cached 0x240-byte entry block for this volume into outEntry,
+ * under the manager lock: an existing volume cache slot holding this task's key wins;
+ * otherwise, if the manager's per-task key table knows the task, a free volume slot is
+ * claimed and labelled with the key; otherwise slot 0's block is copied.
+ * Returns 9 when the volume's entry-cache flag is clear, 0 otherwise. */
 extern "C" s32 getTaskCachedEntry(void *volume, void *outEntry) {
-    s32 taskKey;
-    u32 cacheSlot;
-    s32 taskKnown;
+    s32 taskId;
+    u32 slot;
+    s32 taskInTable;
     VFiPFVolume *vol = (VFiPFVolume *)volume;
     if ((vol->flags & 8) == 0) return 9;
     vfLockAcquire((u8 *)vfManagerBlock + 0x64);
-    ((void (*)(s32 *))getCurrentTaskIdThunk)(&taskKey);
-    for (cacheSlot = 1; cacheSlot < 4; cacheSlot++) {
-        if ((vol->cache[cacheSlot].flag & 1) && taskKey == vol->cache[cacheSlot].key) {
-            *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[cacheSlot].data;
+    ((void (*)(s32 *))getCurrentTaskIdThunk)(&taskId);
+    for (slot = 1; slot < 4; slot++) {
+        if ((vol->cache[slot].flag & 1) && taskId == vol->cache[slot].key) {
+            *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[slot].data;
             break;
         }
     }
-    if (cacheSlot == 4) {
+    if (slot == 4) {
         {
-            struct TaskTable { u8 pad[0x80]; CacheEnt taskCache[4]; };
-            TaskTable *table = (TaskTable *)vfManagerBlock;
-            s32 key = taskKey;
-            s32 entSlot;
-            for (entSlot = 1; entSlot < 4; entSlot++) {
-                table->taskCache[entSlot].flag &= 1;
-                if (table->taskCache[entSlot].flag && key == table->taskCache[entSlot].key) {
-                    taskKnown = 1;
+            /* the manager's 4-entry key table sits at 0x80 (entry 0 is never used);
+             * matching an entry also clears its top flag bits (flag &= 1) */
+            struct TaskKeyTable { u8 pad[0x80]; CacheEnt taskCache[4]; };
+            TaskKeyTable *taskTable = (TaskKeyTable *)vfManagerBlock;
+            s32 wantedKey = taskId;
+            s32 keySlot;
+            for (keySlot = 1; keySlot < 4; keySlot++) {
+                taskTable->taskCache[keySlot].flag &= 1;
+                if (taskTable->taskCache[keySlot].flag && wantedKey == taskTable->taskCache[keySlot].key) {
+                    taskInTable = 1;
                     goto found_done;
                 }
             }
-            taskKnown = 0;
+            taskInTable = 0;
         found_done:;
         }
-        if (taskKnown) {
-            for (cacheSlot = 1; cacheSlot < 4; cacheSlot++) {
-                if ((vol->cache[cacheSlot].flag & 1) == 0) {
-                    vol->cache[cacheSlot].flag |= 1;
-                    vol->cache[cacheSlot].key = taskKey;
-                    *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[cacheSlot].data;
+        if (taskInTable) {
+            for (slot = 1; slot < 4; slot++) {
+                if ((vol->cache[slot].flag & 1) == 0) {
+                    vol->cache[slot].flag |= 1;
+                    vol->cache[slot].key = taskId;
+                    *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[slot].data;
                     break;
                 }
             }
