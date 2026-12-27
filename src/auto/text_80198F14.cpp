@@ -4687,29 +4687,33 @@ extern "C" const char lbl_80333650[];
         break;
     }
 }
-extern "C" void testCapsuleShapeContact(void* arg0) {
+/* Probes contact at the two endpoints of a capsule shape's center axis: the shape's
+   transform (+0xC) gives the axis direction (mat+0x18) and center (mat+0x24), and the
+   points center +/- axis*extent (+0x28) are each handed to the point-contact probe
+   fn_8019AC44 with the probe range at +0x24 and a zero direction vector. */
+extern "C" void testCapsuleShapeContact(void* shape) {
     struct V3 {
         f32 x, y, z;
     };
-    V3 p1;
-    V3 p2;
-    V3 zero;
-    u8* mat = *(u8**)((u8*)arg0 + 0xC);
-    f32 w = *(f32*)((u8*)arg0 + 0x28);
-    V3 dir = *(V3*)(mat + 0x18);
-    V3 pos = *(V3*)(mat + 0x24);
-    p1.x = pos.x + dir.x * w;
-    p1.y = pos.y + dir.y * w;
-    p1.z = pos.z + dir.z * w;
-    p2.x = pos.x + dir.x * -w;
-    p2.y = pos.y + dir.y * -w;
-    p2.z = pos.z + dir.z * -w;
-    f32 f = *(f32*)((u8*)arg0 + 0x24);
-    zero.x = 0.0f;
-    zero.y = 0.0f;
-    zero.z = 0.0f;
-    fn_8019AC44(arg0, &p1, &zero, f);
-    fn_8019AC44(arg0, &p2, &zero, f);
+    V3 frontPoint;
+    V3 backPoint;
+    V3 zeroDir;
+    u8* transform = *(u8**)((u8*)shape + 0xC);
+    f32 extent = *(f32*)((u8*)shape + 0x28);
+    V3 axis = *(V3*)(transform + 0x18);
+    V3 center = *(V3*)(transform + 0x24);
+    frontPoint.x = center.x + axis.x * extent;
+    frontPoint.y = center.y + axis.y * extent;
+    frontPoint.z = center.z + axis.z * extent;
+    backPoint.x = center.x + axis.x * -extent;
+    backPoint.y = center.y + axis.y * -extent;
+    backPoint.z = center.z + axis.z * -extent;
+    f32 probeRange = *(f32*)((u8*)shape + 0x24);
+    zeroDir.x = 0.0f;
+    zeroDir.y = 0.0f;
+    zeroDir.z = 0.0f;
+    fn_8019AC44(shape, &frontPoint, &zeroDir, probeRange);
+    fn_8019AC44(shape, &backPoint, &zeroDir, probeRange);
 }
 
 extern "C" void debugDrawScaledTransformAxes(void*, u32, f32, f32, f32);
