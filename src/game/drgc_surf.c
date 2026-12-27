@@ -512,7 +512,7 @@ void drDrawSurfLayout24(void *arg0) {
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
-void fn_802D4C44(void *arg0) {
+void drDrawSurfLayout22(void *arg0) {
     extern s32 gxAllocDisplayListBuffer(s32);
     extern f32 cpuLightParams[];
     register void *object = arg0;
@@ -1079,7 +1079,7 @@ void fn_802D5F88(const void *arg0) {
     case 10: drDrawSurfLayout20(surface); break;
     case 11: drDrawSurfLayout21(surface); break;
     case 14: drDrawSurfLayout24(surface); break;
-    case 12: fn_802D4C44(surface); break;
+    case 12: drDrawSurfLayout22(surface); break;
     case 15: fn_802D4ECC(surface); break;
     case 13: fn_802D5B8C(surface); break;
     case 19: Abend_Panic(lbl_8034C2F8); break;
