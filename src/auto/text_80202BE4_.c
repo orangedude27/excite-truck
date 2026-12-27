@@ -72,7 +72,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void gxSetAlphaUpdateEnable(s32);
 extern void gxEnableDstAlpha(s32);
 typedef struct { u8 pad[0x24]; f32 x; f32 y; f32 z; } unk_80203A88_dest;
-void fn_802039CC();
+void fn_802039CC(s32 arg0, const struct lbl_80488B88_t* arg1);
 extern s32 beginDrawListPass(s32, ...);
 extern void fn_80202D50();
 extern void DrawList_beginMode2Draw(s32, s32);
