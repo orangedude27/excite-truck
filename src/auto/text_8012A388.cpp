@@ -2083,10 +2083,10 @@ extern "C" void teardownResourceSet(s32 arg0) {
 }
 #pragma push
 #pragma cplusplus off
-#pragma scheduling 603
+#pragma scheduling reset
 void fn_8012D33C(u32 * __restrict arg0, u32 * __restrict arg1) {
     struct Copy48 { s32 m[12]; };
-    *(struct Copy48 *)arg0 = *(struct Copy48 *)arg1;
+    *(struct Copy48 *)arg0 = *(const struct Copy48 *)arg1;
     arg0[12] = arg1[12];
 }
 #pragma pop
