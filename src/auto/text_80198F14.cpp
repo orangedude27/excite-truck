@@ -4700,8 +4700,8 @@ extern "C" void testCapsuleShapeContact(void* shape) {
     V3 zeroDir;
     u8* transform = *(u8**)((u8*)shape + 0xC);
     f32 extent = *(f32*)((u8*)shape + 0x28);
-    V3 axis = *(V3*)(transform + 0x18);
-    V3 center = *(V3*)(transform + 0x24);
+    Vec axis = *(Vec*)(transform + 0x18);
+    Vec center = *(Vec*)(transform + 0x24);
     frontPoint.x = center.x + axis.x * extent;
     frontPoint.y = center.y + axis.y * extent;
     frontPoint.z = center.z + axis.z * extent;
