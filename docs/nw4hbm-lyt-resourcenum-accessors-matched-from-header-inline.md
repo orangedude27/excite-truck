@@ -1,29 +1,33 @@
 # nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own
 
+# nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own
+
 ## What they are
 
 `nw4hbm::lyt::MaterialResourceNum` is a 4-byte wrapper around one packed `u32 bits` field. Every
 "count"/"has" query on it is defined **inline in the SDK header**, as a bit-field extraction
-(`include/rvl_sdk/RVL_SDK/revolution/hbm/nw4hbm/lyt/resources.h:29-45`; the NW4R donor copy at
+(`include/rvl_sdk/RVL_SDK/revolution/hbm/nw4hbm/lyt/resources.h:29-49`; the NW4R donor copy at
 `include/wii_ipl_donor/libs/NW4R/include/nw4r/lyt/resources.h` is the same class):
 
 | method | header line | body |
 | --- | --- | --- |
-| `GetTexMapNum` | 31 | `return detail::GetBits<>(bits, 0, 4);` |
-| `GetTexSRTNum` | 32 | `return detail::GetBits<>(bits, 4, 4);` |
-| `GetTexCoordGenNum` | 33 | `return detail::GetBits<>(bits, 8, 4);` |
-| `GetMatColNum` | 41 | `return detail::GetBits<>(bits, 27, 1);` |
+| `GetTexMapNum` | 35 | `return detail::GetBits<>(bits, 0, 4);` |
+| `GetTexSRTNum` | 36 | `return detail::GetBits<>(bits, 4, 4);` |
+| `GetTexCoordGenNum` | 37 | `return detail::GetBits<>(bits, 8, 4);` |
+| `HasAlphaCompare` | 42 | `return detail::TestBit<>(bits, 23);` |
+| `GetMatColNum` | 45 | `return detail::GetBits<>(bits, 27, 1);` |
 
 Because the extraction is a single `rlwinm` (plus cleanup) and a `blr`, each one is **12 bytes of target
 code the compiler emitted out of line**, even though no `.cpp` writes a definition for it. The bodies are
-odr-used from `src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp` (lines 388, 394, 397, 401), and the unit
-carries three of them as functions:
+odr-used from `src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp` (the material constructor reads the flag
+word at `res+0x3C`), and the unit carries them as functions, including:
 
 - [GetTexMapNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8720`
 - [GetTexCoordGenNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8738`
 - [GetMatColNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8750`
+- [HasAlphaCompare\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8768`
 
-`resolve_addresses` reports all three as function entries with **no symbol-table name** (`symbols: []`)
+`resolve_addresses` reports these as function entries with **no symbol-table name** (`symbols: []`)
 and only the app-discovered candidate entry, and their stored "matching C" is the empty string.
 
 ## Consequence for decompilation

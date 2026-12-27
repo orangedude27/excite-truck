@@ -346,11 +346,11 @@
   "nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline": {
    "title": "nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own",
    "topic": "other",
-   "by": "api-deepseek-v4.1-flash-1017-6",
+   "by": "api-qwen4-p3-high-1",
    "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
-   "updated_at": 1798355811.0090528,
+   "updated_at": 1798357051.29478,
    "open_to_agents": true,
-   "sha256": "cb7bfd3f4cbad5ce2c49be59c0ee7f98ec25af8defafbae22021e6469685afb0",
+   "sha256": "3ece510780c22c7e9beb21771a958dcca34724a11b6189188664cbe9b784c8ec",
    "cites": {
     "GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
@@ -361,6 +361,10 @@
      "matched": true
     },
     "GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
      "matched": true
     }
