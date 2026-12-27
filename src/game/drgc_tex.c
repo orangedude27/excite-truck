@@ -310,18 +310,18 @@ void drApplyTexDescState(void *recordRaw, const void *descSrc)
 
 #pragma push
 #pragma dont_inline on
-void convertPaletteToCluts(void *arg0, void *arg1, unsigned int arg2, unsigned int arg3)
+void convertPaletteToCluts(void *rgbIn, void *alphaIn, unsigned int srcIn, unsigned int countIn)
 {
     unsigned short __repair_narrow_0;
-  union Pixel
-  {
-    unsigned int word;
-    unsigned char c[4];
-  };
-  unsigned short *rgb = (unsigned short *) arg0;
-  unsigned short *alpha = (unsigned short *) arg1;
-  unsigned int *src = (unsigned int *) arg2;
-  int n = (unsigned short) ((int) arg3);
+    union Pixel
+    {
+      unsigned int word;
+      unsigned char c[4];
+    };
+    unsigned short *rgb = (unsigned short *) rgbIn;
+    unsigned short *alpha = (unsigned short *) alphaIn;
+    unsigned int *src = (unsigned int *) srcIn;
+    int n = (unsigned short) ((int) countIn);
   int i;
   for (i = 0; i < n; i++)
   {
