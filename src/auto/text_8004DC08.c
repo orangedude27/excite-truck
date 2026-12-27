@@ -12,7 +12,7 @@ extern void * volatile lbl_8055DA2C;
 #pragma small_data on
 extern const char lbl_80558F40;
 #pragma small_data off
-extern int lbl_8055DA44;
+extern int AXDspInitDone;
 extern unsigned int lbl_800030F0;
 extern void *memcpy(void *, const void *, unsigned int);
 extern void ICFlashInvalidate(void);
@@ -75,7 +75,7 @@ void fn_8004DD88(void (*target)(void)) {
 
 /* AX DSP init callback: flag DSP initialization as complete so the boot code waiting on it can continue. */
 void __AXDSPInitCallback_8004DDC4(void) {
-#define s_dspInitDone lbl_8055DA44 /* set to 1 once the DSP finishes initializing */
+#define s_dspInitDone AXDspInitDone /* set to 1 once the DSP finishes initializing */
     s_dspInitDone = 1;
 #undef s_dspInitDone
 }
@@ -556,12 +556,12 @@ void fn_8004E538(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     DVDInit();
     DVDSetAutoInvalidation(1);
     DVDResume();
-    lbl_8055DA44 = 0;
+    AXDspInitDone = 0;
     __DVDPrepareResetAsync((void *)__AXDSPInitCallback_8004DDC4);
     __OSMaskInterrupts(-0x10);
     __OSUnmaskInterrupts(0x10);
     OSEnableInterrupts();
-    while (lbl_8055DA44 != 1) {
+    while (AXDspInitDone != 1) {
     }
     fn_8004DDFC();
     hdr = OSAllocFromMEM1ArenaLo(0x20, 0x20);

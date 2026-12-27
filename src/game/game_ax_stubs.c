@@ -23,7 +23,7 @@ extern u16 lbl_80363C60[];
 
 extern u32 s_pendingDspRequest;
 extern u32 AXOutDspInitDone;
-extern u32 lbl_8055DA44;
+extern u32 AXDspInitDone;
 
 void* AXGetStudio(void) {
     return &sAXStudioState;
@@ -50,7 +50,7 @@ void __AXDSPInitCallback_80031F90(void) {
 }
 
 void __AXDSPInitCallback_8004DDC4(void) {
-    lbl_8055DA44 = 1;
+    AXDspInitDone = 1;
 }
 /* __AXDSPInitCallback_800B7860 (auto_03_800A485C_text): zeroes a flag. */
 extern u32 lbl_8055DD10;
