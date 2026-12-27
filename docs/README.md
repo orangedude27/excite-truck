@@ -19,6 +19,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)](material-sets-and-object-spawners-objectsetplacer-objectplac.md)
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
+- [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
 - [Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws](vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md)
