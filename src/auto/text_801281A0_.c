@@ -11,9 +11,9 @@ public:
 #pragma cplusplus off
 
 extern char heapVerboseFlag;
-/* lbl_802F8E40: the four allocation-source names, indexed by the source id stored at
+/* sAllocSourceNameTable: the four allocation-source names, indexed by the source id stored at
    heap block header +0x30 -- 0 "new[]", 1 "MemAlloc", 2 "MemAllocPhys", 3 "new". */
-__declspec(section ".data") extern u32 lbl_802F8E40;
+__declspec(section ".data") extern u32 sAllocSourceNameTable;
 /* sUnknownSourceName: the string "unknown", the name for an out-of-range source id. */
 extern u32 sUnknownSourceName;
 extern char sMemVerifyAllFails[];
@@ -51,7 +51,7 @@ extern void *memset(void *, int, unsigned long);
      * 2 "MemAllocPhys", 3 "new"); "unknown" when the id is out of range.
      * The four pointers are copied off the table first, then indexed. */
     const char *names[4];
-    const char **cursor = (const char **)&lbl_802F8E40;
+    const char **cursor = (const char **)&sAllocSourceNameTable;
     names[0] = *cursor++;
     names[1] = *cursor++;
     names[2] = *cursor++;
@@ -71,7 +71,7 @@ extern void *memset(void *, int, unsigned long);
 }
 
 extern char sMemBeginTag[];
-extern u32 lbl_802F8E40;
+extern u32 sAllocSourceNameTable;
 extern u32 sUnknownSourceName;
 extern char sMemVerifyAllFails[];
 #pragma scheduling invalid_target
