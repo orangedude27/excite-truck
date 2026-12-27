@@ -43,7 +43,7 @@ typedef struct ProxRow {
 
 typedef struct Proxer {
     s32 carCount;               /* +0x00 how many cars the table covers */
-    s32 sortIndex;              /* +0x04 car the last sort (fn_801376A8) was for */
+    s32 sortIndex;              /* +0x04 car the last sort (proxerSortIndexArray) was for */
     ProxPair *pairs;            /* +0x08 carCount * (carCount - 1) / 2 records */
     s32 rowStride;              /* +0x0C bytes per row: 0x18 + 12 * carCount */
     ProxRow *rows;              /* +0x10 one row per car */
@@ -64,7 +64,7 @@ extern f32 sNegativeOne;
 extern f32 lbl_80561370;
 extern f32 lbl_80561374;
 extern s32 lbl_8032BEB4[];
-extern void fn_801376A8(s32, s32 *, s32, s32, s32 *);
+extern void proxerSortIndexArray(s32, s32 *, s32, s32, s32 *);
 extern void updateProxerCarEntry(void *, s32);
 extern s32 getRegisteredObject(s32);
 extern s32 mrModelGetInstanceGroupList(s32);
@@ -284,7 +284,7 @@ void sortProxerRowIndices(void *arg0, s32 arg1) {
     destination = base + arg1 * stride;
     destination += (index *= 8);
     destination += 0x18;
-    fn_801376A8((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
+    proxerSortIndexArray((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
 }
 #pragma pop
 extern void *getDeitySlotThunk(int);
@@ -567,7 +567,7 @@ s32 arrayVirtualDispatchThunk(void *, s32, s32);
 #pragma use_lmw_stmw off
 #pragma scheduling 603
 #pragma cplusplus on
-extern "C" void fn_801376A8(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) {
+extern "C" void proxerSortIndexArray(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 *arg4) {
     struct CompareObject { s32 compare(s32, s32); };
     typedef s32 (CompareObject::*CompareMethod)(s32, s32);
     s32 *item;
