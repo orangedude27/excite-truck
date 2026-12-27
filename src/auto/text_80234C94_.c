@@ -194,7 +194,6 @@ extern unsigned char strArtLoadFailPanicMsg[];
 }
 #pragma scheduling on
 #pragma dont_inline on
-/* Returns the picture at the given index in an art set's linked list (or null past the end). */
 /* Returns the picture at the given index in an art set's linked list (or null past the end). */ void *getArtPicture(ArtSet *artSet, int index) {
     ArtPicture *picture;
     int i;
