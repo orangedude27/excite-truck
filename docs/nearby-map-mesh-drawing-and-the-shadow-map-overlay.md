@@ -64,24 +64,43 @@ the frame passes can do anything:
   map slot texture modes `(6, 0x50)`;
 * finally `sShadowMapReady` is set, which is the flag the frame passes check.
 
+## Choosing the numbered map texture by pitch
+
+[selectMapTextureByPitch](../src/auto/text_80202BE4_.c "[[selectMapTextureByPitch]]") is how an `imap%d.tex` gets picked. It normalizes the view
+direction it is given and takes its elevation angle in degrees
+(`180 * asin(clamp(-y, 0, 1)) / pi`); then it walks `gNumberedTextureList`, whose second word
+is the angle assigned to each numbered texture, to the first entry whose angle is above that
+value. It blends that texture with the previous entry in proportion to where the angle falls
+between the two (`drBlendTextures` over the `imap.tex` slot), and hands the blended texture to
+`gxSetBumpMapGfxState`. Past the last entry the last numbered texture is used unblended.
+
 ## The overlay's frame work
 
-`fn_80203B20` is the shadow-map frame. It binds `sShadowMapTexture` as the render target and
-returns immediately while `sShadowMapReady` is clear; otherwise it selects the map as the view
-texture, builds the 12-float projection on the stack (`DrawList_loadMatrix`,
+`renderShadowMapFrame` is the shadow-map frame. It binds `sShadowMapTexture` as the render
+target and returns immediately while `sShadowMapReady` is clear; otherwise it selects the map
+as the view texture, builds the 12-float projection on the stack (`DrawList_loadMatrix`,
 `DrawList_setViewport(0, 0, 0x100, 0x100)`, `setCameraProjection`), sets the fade colour,
-draws the map scenery with `fn_80202F58` and then, when its third argument asks for it and the
-scene is in the shadow-map mode, the nearby-mesh overlay `fn_80203A88` on top. It drops the
-view texture at the end and toggles `sShadowMapReady`.
+draws the map scenery with `drawShadowMapEnvViewAndArrows` and then, when its third argument
+asks for it and the scene is in the shadow-map mode, the nearby-mesh overlay
+`drawShadowMapOverlayMeshes` on top. It drops the view texture at the end and toggles
+`sShadowMapReady`.
 
-`fn_80203A88` is the piece that feeds [drawNearbyMapMeshQuads](../src/auto/text_80202BE4_.c "[[drawNearbyMapMeshQuads]]"): it turns on destination
-alpha (`gxEnableDstAlpha(0x5A)`), copies the effect position out of the source triple into the
-12-float matrix's position words, lifting y by the constant in `lbl_80563130`, draws the
+`drawShadowMapEnvViewAndArrows` builds the environment view that goes with the map: when the
+camera's forward component (at `+0x1C`) is within 0.999 of level it derives the 3x4 from the
+camera-to-effect direction (effect position minus the camera position at `+0x24..+0x2C`),
+feeds that direction to `selectMapTextureByPitch`, opens the mode-2 draw with the environment
+map and writes the matrix out; otherwise it selects the texture for straight up and writes the
+identity. It then draws the four direction-arrow quads from the camera's global draw
+direction, rotated by fixed angles, and restores the normal draw mode.
+
+`drawShadowMapOverlayMeshes` is the piece that feeds [drawNearbyMapMeshQuads](../src/auto/text_80202BE4_.c "[[drawNearbyMapMeshQuads]]"): it turns on
+destination alpha (`gxEnableDstAlpha(0x5A)`), copies the effect position out of the source
+triple into the 12-float matrix's position words, lifting y by 0.5 (`lbl_80563130`), draws the
 nearby meshes through that matrix, runs `fn_80203380` on it and clears the alpha setting.
 
 `drawMapMeshQuads` (the mesh callback the pass installs) projects the four corners of every
 instance — offset by the half-extent perpendicular to the camera-to-mesh ground direction,
 raised by the depth — into the view rotation, **skips meshes whose ground distance from the
 camera is 0.1 or less**, and submits each quad dark grey (`0xFF404040`) inside
-`beginDrawListPass(count * 8)` / `DrawList_endMeshPass`. Treat the last two paragraphs as a
+`beginDrawListPass(count * 8)` / `DrawList_endMeshPass`. Treat the last three paragraphs as a
 reading of the current C rather than as verified matches.
