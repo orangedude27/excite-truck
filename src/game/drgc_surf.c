@@ -1239,6 +1239,9 @@ void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 
 }
 #pragma push
 #pragma use_lmw_stmw off
+/* Byte-swap the surface record's 16-bit header fields in place (+0x0C..+0x13,
+ * +0x18..+0x1B, +0x1C..+0x1F and the three array pointers), relocate those pointers
+ * by modelBase, and (re)build the record's vertex-format display list (+0x0B = size/0x20). */
 void drPrepareSurfRecord(void *arg0, s32 arg1)
 {
     extern void drGetVertexFormatDisplayList(void *, s32 *, s32 *);
