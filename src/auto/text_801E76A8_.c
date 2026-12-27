@@ -95,7 +95,8 @@ void addDrawListVertexThunk(void *buf, int id, int emit, float x, float y, float
     addDrawListVertex(buf, id, emit, x, y, z, u, v);
 }
 
-/* Tail-call thunk for drawGenericDrawList. */ void drawGenericDrawListThunk(void) {
+/* Tail-call thunk for drawGenericDrawList. */
+void drawGenericDrawListThunk(void) {
     drawGenericDrawList();
 }
 
