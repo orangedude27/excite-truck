@@ -27,7 +27,7 @@ struct Fn801A6C14Dispatch {
 
 extern float halfConst;
 extern float secondsPerTick;
-extern double lbl_80562420;
+extern double intToDoubleMagic;
 extern float splineTimeScale;
 extern float *getMoveBlendParams(void);
 extern void fn_8012F57C(int, void *, void *, float);
