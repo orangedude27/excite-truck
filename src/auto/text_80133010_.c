@@ -137,7 +137,7 @@ extern void *memmove(void *, const void *, unsigned int);
     /* Initialize the options table, load default options, and register save/load callbacks. */
     void *table;
     optionsInited = 1;
-    table = operatorNew(0x6D68, strOptionsFile);
+    table = operatorNew(sizeof(OptionTable), strOptionsFile);
     optionsTable = (int)table;
     *(int *)((char *)table + 4) = 0;
     stagedEntryCount = 0;
