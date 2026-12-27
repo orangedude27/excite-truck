@@ -725,21 +725,21 @@ extern const char s_noEmptyStatSlotMsg[];
     missing and createFlag is clear. */
 void *findOrCreateContestRecord(s32 slot, s32 contestName, s32 recordId, s32 createFlag) {
     s32 i;
-    char *freeEntry;
+    char *freeRecord;
     char *name = (char *)contestName;
     s32 val = recordId;
     char *record;
 
     if (slot < 0) {
-        record = (char *)(gStatBuffer + 0x36B10);
+        record = (char *)(gStatBuffer + STAT_GLOBAL_RECORD_TABLE);
     } else {
-        record = (char *)(gStatBuffer + slot * 0xDAC4 + 0x6E04);
+        record = (char *)(gStatBuffer + slot * STAT_SLOT_SIZE + STAT_RECORD_TABLE_OFFSET);
     }
-    freeEntry = 0;
+    freeRecord = 0;
     i = 0;
     do {
         if (*(u8 *)(record + 0x70) == 0) {
-            freeEntry = record;
+            freeRecord = record;
         } else if (*(s32 *)(record + 4) == val &&
                    *(s32 *)record != 0 &&
                    stricmp(((char *)contestName), *(const char **)record) == 0) {
@@ -747,21 +747,21 @@ void *findOrCreateContestRecord(s32 slot, s32 contestName, s32 recordId, s32 cre
         }
         i++;
         record += 0x74;
-    } while (i < 0xF0);
+    } while (i < STAT_RECORD_TABLE_COUNT);
 
     if (createFlag == 0) {
         return 0;
     }
     Abend_Log(s_creatingHighScoreListMsg, name);
-    if (freeEntry == 0) {
+    if (freeRecord == 0) {
         ((s32 (*)(const char *, ...))Abend_Panic)(s_noEmptyStatSlotMsg, name);
     }
-    memset(freeEntry, 0, 0x74);
+    memset(freeRecord, 0, 0x74);
 
-    *(char **)freeEntry = internStatString(gStatArchiveDesc, name);
-    *(s32 *)(freeEntry + 4) = val;
-    *(u8 *)(freeEntry + 0x70) = 1;
-    return freeEntry;
+    *(char **)freeRecord = internStatString(gStatArchiveDesc, name);
+    *(s32 *)(freeRecord + 4) = val;
+    *(u8 *)(freeRecord + 0x70) = 1;
+    return freeRecord;
 }
 typedef s32 *(*StatTypeGetter)(void);
 /* Pass the message-pointer field (+8) of the stat-type entry returned by
