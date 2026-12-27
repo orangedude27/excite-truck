@@ -1825,7 +1825,7 @@ void resetMessageState(void) {
 
 extern void computeLayoutRegionInsets(s32 *, s32 *, s32 *, s32 *);
 extern s32 sLayoutPlayerCount;
-extern s8 lbl_8055D4A4;
+extern s8 sSplitLayoutReady;
 extern f32 gFloatZero, lbl_80560290, lbl_805602F4, lbl_805602FC;
 extern f32 lbl_80560320, lbl_80560324, lbl_80560328, lbl_8056032C;
 extern f32 lbl_80560330, lbl_80560334, lbl_80560338, lbl_8056033C;
@@ -1923,7 +1923,7 @@ void setupSplitScreenLayouts(s32 numPlayers)
         reg[4] = (reg[1] + reg[2]) / 2.0f;
         reg[5] = (reg[0] + reg[3]) / 2.0f;
     }
-    lbl_8055D4A4 = 1;
+    sSplitLayoutReady = 1;
 }
 
 /* Returns the stored top Y of the first column of HUD layout region regionId from gLayoutRegionTops. */ f32 getLayoutRegionTop(s32 regionId) {
