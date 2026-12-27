@@ -5,7 +5,7 @@ struct Fn8029Pair { float x, y; } __attribute__((aligned(8)));
 struct Fn8029Vec { float x, y, z; };
 extern float lbl_805646B8;
 extern float oneConstantFloat;
-extern float lbl_805646C0;
+extern float colorComponentScale;
 extern int strlen(const char *);
 __declspec(section ".sdata") extern char lbl_8055CAF0[];
 __declspec(section ".sdata") extern char lbl_8055CAF4[];
@@ -547,7 +547,7 @@ done:
         float r = v2copy.x;
         float g = v2copy.y;
         float b = v2copy.z;
-        float s = lbl_805646C0;
+        float s = colorComponentScale;
         r = s * r;
         g = s * g;
         b = s * b;
@@ -970,7 +970,7 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-extern float oneConstantFloat, lbl_805646C0, lbl_805646C8;
+extern float oneConstantFloat, colorComponentScale, lbl_805646C8;
 extern "C" void *getPlayerDrawListSlot(int);
 extern "C" float PSVECDotProduct(const float *, const float *);
 extern "C" int GetRacerCount(void);
@@ -1007,7 +1007,7 @@ void addEffectGlowToScreenFlash(void *arg0, EffectEventParams *arg1) {
     effect = (struct TrackEffect *)arg0;
     minAmount = lbl_805646B4;
     params = arg1;
-    alphaScale = lbl_805646C0;
+    alphaScale = colorComponentScale;
     roundBias = lbl_805646C8;
     racerIndex = 0;
 
