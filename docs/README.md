@@ -27,6 +27,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
 - [RNG: seven subtract-with-borrow state blocks](rng-seven-subtract-with-borrow-state-blocks.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
+- [Split-screen overlay drawing](split-screen-overlay-drawing.md)
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
 - [Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table](surface-records-the-surftype-val-trksurf-val-tables-and-the.md)
 - [Truck hop: charge frames, launch impulse and the pitch-aware force kick](truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f.md)
