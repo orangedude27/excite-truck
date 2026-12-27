@@ -555,7 +555,7 @@ void *stubFindBlockNull(void *ring, s32 size) {
     return 0;
 }
 
-extern char lbl_8032A1F8[];
+extern char kAllocRecordNameFmt[];
 extern char lbl_8032A204[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
@@ -597,7 +597,7 @@ extern "C" void *MemRingAlloc(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     arg1 = ((s32 (*)(s32, s32))alignUp)(arg1, 0x40);
     found = ((void *(*)(void *, s32))stubFindBlockNull)(arg0, arg1);
     if (found != NULL) {
-        sprintf((char *)found + 4, lbl_8032A1F8, arg2, arg1);
+        sprintf((char *)found + 4, kAllocRecordNameFmt, arg2, arg1);
         *((u8 *)found + 0x24) = 1;
         return (u8 *)found + 0x40;
     }
