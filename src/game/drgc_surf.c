@@ -1544,6 +1544,10 @@ void drSetSurfAngleTableEntry(int index, float value) {
 #pragma dont_inline off
 #pragma processor 750
 #pragma use_lmw_stmw off
+/* Start-of-frame deferred-transform pass (called from gx.c): run each queued
+ * SurfXformQueue entry's light-direction displacement, then stream any pending
+ * position rebuilds through the L2 cache in 0x100-vertex chunks (double-buffered
+ * LCLoadData/LCStoreData) so the GPU never waits on a full rebuild. */
 void drRunDeferredSurfTransforms(void) {
     extern f32 gSurfAngleTable[];
     extern f32 cpuLightParams[];
