@@ -64,7 +64,6 @@ int checkTgaFile(void *path, int *width, int *height) {
 #pragma dont_inline reset
 /* Allocation tag "SimpleTGA" used for the image buffers this module allocates. */
 extern char lbl_8034A4E0[];
-#define sSimpleTga lbl_8034A4E0
 
 #pragma dont_inline on
 #pragma scheduling invalid_target
