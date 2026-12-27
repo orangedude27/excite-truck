@@ -735,18 +735,17 @@ void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     freeEntry = 0;
     i = 0;
-    __repair_rows: {
+    do {
         if (*(u8 *)(record + 0x70) == 0) {
             freeEntry = record;
         } else if (*(s32 *)(record + 4) == val &&
                    *(s32 *)record != 0 &&
-                   stricmp(name, *(const char **)record) == 0) {
+                   stricmp(((char *)arg1), *(const char **)record) == 0) {
             return record;
         }
         i++;
         record += 0x74;
-    }
-if (i < 0xF0) goto __repair_rows;
+    } while (i < 0xF0);
 
     if (arg3 == 0) {
         return 0;
@@ -757,28 +756,7 @@ if (i < 0xF0) goto __repair_rows;
     }
     memset(freeEntry, 0, 0x74);
 
-    descriptor = gStatArchiveDesc;
-    *((u8 *)descriptor + 8) = 0;
-    p = *(char **)descriptor;
-    while (*p != 0 && (p - *(char **)descriptor) < descriptor[1]) {
-        if (stricmp(p, name) == 0) {
-            goto found;
-        }
-        while (*p != 0) {
-            p++;
-        }
-        p++;
-    }
-    out = p;
-    room = descriptor[1] - (p - *(char **)descriptor) - 1;
-    while ((*out++ = *name++) != 0) {
-        if (--room <= 0) {
-            out[-1] = 0;
-            break;
-        }
-    }
-found:
-    *(char **)freeEntry = p;
+    *(char **)freeEntry = internStatString(gStatArchiveDesc, name);
     *(s32 *)(freeEntry + 4) = val;
     *(u8 *)(freeEntry + 0x70) = 1;
     return freeEntry;
@@ -1163,86 +1141,40 @@ double score;
 
 #pragma scheduling on
 #pragma processor 750
-s32 insertContestRankingEntry(s32 arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, s32 arg5, f32 arg6) {
-    struct SavedValues {
-        char *name;
-        s32 value0;
-        s32 value1;
-        f32 scale;
-        unsigned encoded;
-    };
-    char *cursor;
-    void *record;
+s32 insertContestRankingEntry(s32 slot, s32 contestIdx, s32 recordKey, const char *playerName, s32 key, s32 value1, f32 score) {
+    struct StatEntry entry;
+    struct StatRecord *record;
+    struct StatEntry *dest;
+    s32 name;
+    s32 index;
     s32 count;
-    s32 temp;
-    s32 maxCount;
-    s32 offset;
-    s32 sourceByte;
-    s32 remaining;
-    s32 oldCount;
-    s32 *pool;
-    char *base;
-    char *dest;
-    void *entry;
-    void *layout;
-    volatile struct SavedValues saved;
-    temp = getContestName(arg1);
-    if (temp != 0) {
-        record = findOrCreateContestRecord(arg0, temp, arg2, 1);
-        count = findContestRankInsertIndex(record, arg1, arg4, arg6);
-        if (5 > count) {
-            pool = gStatArchiveDesc;
-            *(u8 *)((u8 *)pool + 8) = 0;
-            cursor = *(char **)pool;
-            while (*(s8 *)cursor != 0 &&
-                   cursor - *(char **)pool < *(s32 *)((u8 *)pool + 4)) {
-                if (stricmp(cursor, arg3) != 0) {
-                    while (*(s8 *)cursor != 0) cursor += 1;
-                    cursor++;
-                    continue;
-                }
-                goto name_ready;
-            }
-            dest = cursor;
-            remaining = *(s32 *)((u8 *)pool + 4) -
-                        (cursor - *(char **)pool) - 1;
-            goto copy_name;
-        decrement:
-            remaining--;
-            if (remaining <= 0) {
-                dest[-1] = 0;
-                goto name_ready;
-            }
-        copy_name:
-            sourceByte = (u8)*arg3;
-            arg3++;
-            *dest = (u8)sourceByte;
-            dest++;
-            if ((s8)sourceByte != 0) goto decrement;
-        name_ready:
-            saved.name = cursor;
-            saved.value0 = arg4;
-            saved.value1 = arg5;
-            saved.scale = arg6;
-            entry = getDriverVehicle(0);
-            layout = getVehicleSlotRecord(entry, 0);
-            saved.encoded = packEntryRef(*(u32 *)entry,
-                                        *(u32 *)((u8 *)layout + 4),
-                                        *(u8 *)((u8 *)layout + 8));
-            oldCount = *(s32 *)((u8 *)record + 0x6C);
-            maxCount = oldCount <= 4 ? oldCount : 4;
-            *(s32 *)((u8 *)record + 0x6C) = maxCount;
-            offset = count * 0x14;
-            base = (char *)record + offset;
-            dest = base + 8;
-            memmove(dest + 0x14, dest, (maxCount - count) * 0x14);
-            *(char **)dest = saved.name;
-            *(s32 *)(base + 0xC) = saved.value0;
-            *(s32 *)((short)base + 0x10) = saved.value1;
-            *(f32 *)(base + 0x14) = saved.scale;
-            *(s32 *)(base + 0x18) = saved.encoded;
-            oldCount = *(s32 *)((u8 *)record + 0x6C);
-            *(s32 *)((u8 *)record + 0x6C) = oldCount + 1;
+    void *vehicle;
+    void *slotRecord;
+
+    name = getContestName(contestIdx);
+    if (name != 0) {
+        record = (struct StatRecord *)findOrCreateContestRecord(slot, name, recordKey, 1);
+        index = findContestRankInsertIndex(record, contestIdx, key, score);
+        if (index < 5) {
+            entry.name = internStatString(gStatArchiveDesc, (char *)playerName);
+            entry.key = key;
+            entry.value1 = value1;
+            entry.score = score;
+            vehicle = getDriverVehicle(0);
+            slotRecord = getVehicleSlotRecord(vehicle, 0);
+            entry.encoded = packEntryRef(*(u32 *)vehicle, *(u32 *)((u8 *)slotRecord + 4), *(u8 *)((u8 *)slotRecord + 8));
+
+            count = record->entryCount;
+            count = count <= 4 ? count : 4;
+            record->entryCount = count;
+            memmove((u8 *)&record->entries[index] + sizeof(struct StatEntry), &record->entries[index], (count - index) * sizeof(struct StatEntry));
+            dest = &record->entries[index];
+            dest->name = entry.name;
+            record->entries[index].key = entry.key;
+            record->entries[index].value1 = entry.value1;
+            record->entries[index].score = entry.score;
+            record->entries[index].encoded = entry.encoded;
+            record->entryCount++;
             return 1;
         }
         return 0;
