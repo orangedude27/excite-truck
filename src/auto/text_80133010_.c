@@ -459,11 +459,12 @@ extern double atof(const char *);
 #pragma push
 #pragma dont_inline off
 #pragma opt_lifetimes on
-float optionStringToFloat(const char *arg0) {
-    char *p = skipLeadingWhitespace((char *)arg0);
-    if (opt_isdigit(*p) || *p == '-' || *p == '.')
-        return (float)atof(p);
-    return (float)((unsigned int)optionStringToBool(p));
+/* Convert an option string to a float: skip leading whitespace, and if it starts with a digit, '-' or '.', return atof; otherwise return the 0/1 result of optionStringToBool (nonzero integer or "yes"). */
+float optionStringToFloat(const char *str) {
+    char *trimmed = skipLeadingWhitespace((char *)str);
+    if (opt_isdigit(*trimmed) || *trimmed == '-' || *trimmed == '.')
+        return (float)atof(trimmed);
+    return (float)((unsigned int)optionStringToBool(trimmed));
 }
 #pragma pop
 /* Read one line from the text at *srcPtr into dst for readOptionsFile's BOPT parser: skip leading whitespace (ctype table bit 0x100), copy up to dstCapacity-1 bytes until CR/LF, NUL-terminate, advance the source cursor, and return whether any bytes were copied. */
