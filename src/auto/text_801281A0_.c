@@ -65,9 +65,8 @@ extern void *memset(void *, int, unsigned long);
     return ((value + alignment) - 1) & ~(alignment - 1);
 }
 #pragma scheduling on
-/* No-op heap-manager begin hook: the caller passes a memory-region tag string,
-   but this stub ignores it and does nothing. */
-/* No-op heap-manager begin hook: initHeapManager passes the "MemBegin" region tag, which this profiling stub ignores. */ void heapBeginHook(char *heapTag) {
+/* No-op heap-manager begin hook: initHeapManager passes the "MemBegin" region tag,
+   which this profiling stub ignores. */ void heapBeginHook(char *heapTag) {
 
 }
 
