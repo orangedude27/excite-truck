@@ -1840,7 +1840,7 @@ extern "C" s32 drawContinueText(void *hud) {
         *((void **)screen + 0x56C / 4) = base2Vtable;
         base2 = (char *)screen;
         if (screen != 0) base2 += 0x56C;
-        fn_8015857C(base2);
+        BonusListenerList_RemoveObject(base2);
         if ((u32)screen + 0x570 != 0) {
             if ((u32)screen + 0x570 != 0) {
                 *(s32 *)((char *)screen + 0x570) = 0;
@@ -2646,155 +2646,152 @@ extern s32 mrModelCreateFromPath(const char *, s32, s32);
 #pragma cplusplus on
 extern "C" void fn_80163F7C(void *arg0)
 {
-  u8 *self = (u8 *) arg0;
-  register const char *name = (const char *) (sUiNamePool + 0x588);
-  register u8 *base = sUiNamePool;
-  s32 result = mrModelCreateFromPath(name, 0, 0);
-  s32 keyResult;
-  u8 *obj;
-  u8 *out;
-  f32 *table;
-  f32 *points;
-  struct 
-  {
-    u8 pad0[0x18];
-    f32 vectors[9];
-    u8 pad1[4];
-    f32 bounds[6];
-  } work;
-  *((s32 *) (self + 0xA0)) = result;
-  if (result == (-1))
-  {
-    ((void (*)(const char *, ...)) Abend_Log)((const char *) (base + 0x598), name);
-  }
-  else
-  {
-    f32 first;
-    f32 second;
-    ((void (*)(s32, f32 *)) MRModel_GetBoundingBoxArray)(result, work.bounds);
-    first = work.bounds[5] - work.bounds[4];
-    second = work.bounds[3] - work.bounds[2];
-    first = (second > first) ? (second) : (first);
-    second = work.bounds[1] - work.bounds[0];
-    first = (second > first) ? (second) : (first);
-    *((f32 *) (self + 0xCC)) = first * 0.5f;
-  }
-  *((void **) (self + 0xD0)) = RegisterTextureByName(base + 0x5C0, 0);
-  *((s32 *) (self + 0xDC)) = createSoundObject(base + 0x5D0, 1);
-  obj = *((u8 **) (self + 4));
-  *((u8 *) (self + 0xD8)) = (u8) ((Dummy_80163F7C_VT1 *) obj)->f10((const char *) (base + 0x5DC), 0);
-  obj = *((u8 **) (self + 4));
-  {
-    const char *value = ((Dummy_80163F7C_VT1 *) obj)->f4((const char *) (base + 0x5EC), (const char *) (base + 0x5FC));
-    if (sscanf(value, (const char *) lbl_8055A108, (s32 *) (self + 0xD4)) != 1)
-    {
-      *((s32 *) (self + 0xD4)) = -1;
+    struct Vec2 {
+        f32 x, y;
+    };
+    struct Vec3 {
+        f32 x, y, z;
+    };
+    struct PointList {
+        s32 count;
+        s32 pad;
+        Vec2 points[1];
+    };
+    u8 *self = (u8 *)arg0;
+    u8 *base = sUiNamePool;
+    const char *name = (const char *)(base + 0x588);
+    s32 result = mrModelCreateFromPath(name, 0, 0);
+    *(s32 *)(self + 0xA0) = result;
+    if (result == -1) {
+        ((void (*)(const char *, ...))Abend_Log)((const char *)(base + 0x598), name);
+    } else {
+        f32 bounds[6];
+        f32 first, second;
+        MRModel_GetBoundingBoxArray(result, bounds);
+        first = bounds[5] - bounds[4];
+        second = bounds[3] - bounds[2];
+        first = (second > first) ? second : first;
+        second = bounds[1] - bounds[0];
+        first = (second > first) ? second : first;
+        *(f32 *)(self + 0xCC) = first * sFadeHalf;
     }
-  }
-  obj = *((u8 **) (self + 4));
-  *((s32 *) (self + 0xE4)) = 0;
-  if (obj != 0)
-  {
-    keyResult = ((Dummy_80163F7C_VT1 *) obj)->f21((const char *) lbl_8055A10C);
-    if ((((u32) ((-keyResult) | keyResult)) >> 8) >> 23)
+    *(void **)(self + 0xD0) = RegisterTextureByName(base + 0x5C0, 0);
+    *(s32 *)(self + 0xDC) = createSoundObject(base + 0x5D0, 1);
+    *(u8 *)(self + 0xD8) = (u8)((Dummy_80163F7C_VT1 *)*(u8 **)(self + 4))->f10((const char *)(base + 0x5DC), 0);
     {
-      s32 entryIndex = *((s32 *) (self + 0xE4));
-      out = (u8 *) ((*((u8 **) (self + 0xE0))) + (entryIndex * 0x48));
-      *((s32 *) (self + 0xE4)) = entryIndex + 1;
-      ((Dummy_80163F7C_VT3 *) obj)->f21((const char *) lbl_8055A10C, entryIndex, *((void **) (self + 0xE0)));
-      table = (f32 *) readNumberedIntPairs();
-      *((f32 **) (out + 0x34)) = table;
-      register volatile f32 *points;
-      register s32 bestIndex;
-      register s32 i;
-      register s32 count;
-      points = (f32 *) (((u8 *) table) + 8);
-      count = *((s32 *) table);
-      {
-        f32 best = -999.0f;
-        f32 dx;
-        f32 dy;
-        f32 score;
-        bestIndex = -1;
-        for (i = 1; i <= count; i++)
-        {
-          register s32 n = *((volatile s32 *) table);
-          s32 next = i % n;
-          s32 prev = (i - 1) % n;
-          dx = (*((f32 *) ((((u8 *) points) + (4 * (2 * next))) + 4))) - (*((f32 *) ((((u8 *) points) + (prev * 8)) + 4)));
-          dy = (*((f32 *) (((u8 *) points) + (next * 8)))) - (*((f32 *) (((u8 *) points) + (prev * 8))));
-          score = (dx * dx) + (dy * dy);
-          if (score > best)
-          {
-            best = score;
-            bestIndex = i;
-          }
+        const char *value = ((Dummy_80163F7C_VT1 *)*(u8 **)(self + 4))->f4((const char *)(base + 0x5EC), (const char *)(base + 0x5FC));
+        if (sscanf(value, lbl_8055A108, (s32 *)(self + 0xD4)) != 1) {
+            *(s32 *)(self + 0xD4) = -1;
         }
+    }
+    u8 *obj = *(u8 **)(self + 4);
+    *(s32 *)(self + 0xE4) = 0;
+    if (obj != 0) {
+        s32 keyResult = ((Dummy_80163F7C_VT1 *)obj)->f21(lbl_8055A10C);
+        if (((u32)(-keyResult | keyResult)) >> 31) {
+            s32 entryIndex = *(s32 *)(self + 0xE4);
+            u8 *out = *(u8 **)(self + 0xE0) + entryIndex * 0x48;
+            *(s32 *)(self + 0xE4) = entryIndex + 1;
+            ((Dummy_80163F7C_VT3 *)obj)->f21(lbl_8055A10C, entryIndex, *(void **)(self + 0xE0));
+            PointList *table = (PointList *)readNumberedIntPairs();
+            *(PointList **)(out + 0x34) = table;
 
-      }
-      volatile f32 x1;
-      register char count2 = *((volatile s32 *) table);
-      {
-        volatile f32 x0;
-        volatile f32 y0;
-        volatile f32 y1;
-        i = (bestIndex - 1) % count2;
-        x0 = points[i * 2];
-        y0 = points[(i * 2) + 1];
-        *((f32 *) (out + 0x0C)) = x0;
-        *((f32 *) (out + 0x10)) = 0.0f;
-        *((f32 *) (out + 0x14)) = y0;
-        i = bestIndex % count2;
-        x1 = points[i * 2];
-        y1 = points[(i * 2) + 1];
-        *((f32 *) (out + 0x18)) = x1;
-        *((f32 *) (out + 0x1C)) = 0.0f;
-        *((f32 *) (out + 0x20)) = y1;
-        *((f32 *) (out + 0x24)) = (x0 + x1) * 0.5f;
-        *((f32 *) (out + 0x28)) = (y0 + y1) * 0.5f;
-        i = (bestIndex + 1) % count2;
-        work.vectors[0] = points[i * 2] - x1;
-        work.vectors[1] = 0.0f;
-        work.vectors[2] = points[(i * 2) + 1] - y1;
-        work.vectors[3] = x0 - x1;
-        work.vectors[4] = 0.0f;
-        work.vectors[5] = y0 - y1;
-        PSVECNormalize(&work.vectors[0], &work.vectors[0]);
-        PSVECNormalize(&work.vectors[3], &work.vectors[3]);
-        PSVECCrossProduct(&work.vectors[0], &work.vectors[3], &work.vectors[6]);
-        if (work.vectors[7] > 0.0f)
-        {
-          *((f32 *) (out + 0x2C)) = x0 - (*((f32 *) (out + 0x24)));
-          *((f32 *) (out + 0x30)) = y0 - (*((f32 *) (out + 0x28)));
+            Vec3 cross;
+            Vec3 vecB;
+            Vec3 vecA;
+            Vec2 v0;
+            Vec2 v2;
+            Vec2 p1;
+            Vec2 p0;
+            Vec2 diff;
+
+            s32 bestIndex = -1;
+            f32 best = -999.0f;
+            Vec2 *points = table->points;
+            for (s32 i = 1; i <= table->count; i++) {
+                s32 n = *(volatile s32 *)&table->count;
+                s32 next = i % n;
+                s32 prev = (i - 1) % n;
+                diff.y = points[prev].y - points[next].y;
+                diff.x = points[prev].x - points[next].x;
+                f32 lenSq = diff.x * diff.x + diff.y * diff.y;
+                if (lenSq > best) {
+                    best = lenSq;
+                    bestIndex = i;
+                }
+            }
+
+            {
+                s32 idx0 = (bestIndex - 1) % *(volatile s32 *)&table->count;
+                *(f32 *)(out + 0x0C) = table->points[idx0].x;
+                *(f32 *)(out + 0x10) = 0.0f;
+                *(f32 *)(out + 0x14) = table->points[idx0].y;
+                p0.x = *(f32 *)(out + 0x0C);
+                p0.y = *(f32 *)(out + 0x14);
+            }
+            {
+                PointList *t1 = *(PointList **)(out + 0x34);
+                s32 idx1 = bestIndex % t1->count;
+                *(f32 *)(out + 0x18) = t1->points[idx1].x;
+                *(f32 *)(out + 0x1C) = 0.0f;
+                *(f32 *)(out + 0x20) = t1->points[idx1].y;
+                p1.x = *(f32 *)(out + 0x18);
+                p1.y = *(f32 *)(out + 0x20);
+            }
+
+            *(f32 *)(out + 0x24) = (p0.x + p1.x) * 0.5f;
+            *(f32 *)(out + 0x28) = (p0.y + p1.y) * 0.5f;
+
+            v0.x = p0.x - p1.x;
+            v0.y = p0.y - p1.y;
+            {
+                PointList *t2 = *(PointList **)(out + 0x34);
+                s32 idx2 = (bestIndex + 1) % t2->count;
+                v2.x = t2->points[idx2].x - p1.x;
+                v2.y = t2->points[idx2].y - p1.y;
+            }
+
+            vecA.x = v2.x;
+            vecA.y = 0.0f;
+            vecA.z = v2.y;
+            vecB.x = v0.x;
+            vecB.y = 0.0f;
+            vecB.z = v0.y;
+            PSVECNormalize(&vecA.x, &vecA.x);
+            PSVECNormalize(&vecB.x, &vecB.x);
+            PSVECCrossProduct(&vecA.x, &vecB.x, &cross.x);
+
+            if (cross.y > 0.0f) {
+                *(f32 *)(out + 0x2C) = p0.x - *(f32 *)(out + 0x24);
+                *(f32 *)(out + 0x30) = p0.y - *(f32 *)(out + 0x28);
+            } else {
+                *(f32 *)(out + 0x2C) = p1.x - *(f32 *)(out + 0x24);
+                *(f32 *)(out + 0x30) = p1.y - *(f32 *)(out + 0x28);
+            }
+
+            {
+                f32 tmp = *(f32 *)(out + 0x2C);
+                *(f32 *)(out + 0x2C) = -*(f32 *)(out + 0x30);
+                *(f32 *)(out + 0x30) = tmp;
+                f32 nx = *(f32 *)(out + 0x2C);
+                f32 ny = *(f32 *)(out + 0x30);
+                f32 invLen = 1.0f / (f32)mslSqrt(nx * nx + ny * ny);
+                *(f32 *)(out + 0x2C) *= invLen;
+                *(f32 *)(out + 0x30) *= invLen;
+            }
+
+            *(u8 *)(out + 0x3D) = 0;
+            *(u8 *)(out + 0x3E) = 0;
+            *(u8 *)(out + 0x3F) = 0;
+            *(u8 *)(out + 0x40) = 0;
+            *(u8 *)(out + 0x41) = 0;
+            *(u8 *)(out + 0x42) = 0;
+            *(u8 *)(out + 0x43) = 0;
+            *(u8 *)(out + 0x44) = 0;
+            *(u8 *)(out + 0x3C) = 1;
+            *(s32 *)(self + 0x80) += 1;
         }
-        else
-        {
-          *((f32 *) (out + 0x2C)) = x1 - (*((f32 *) (out + 0x24)));
-          *((f32 *) (out + 0x30)) = y1 - (*((f32 *) (out + 0x28)));
-        }
-      }
-      {
-        f32 dx = *((f32 *) (out + 0x2C));
-        f32 dy = -(*((f32 *) (out + 0x30)));
-        f32 scale;
-        *((f32 *) (out + 0x2C)) = dy;
-        *((f32 *) (out + 0x30)) = dx;
-        scale = lbl_80561840 / ((f32) mslSqrt((dy * dy) + (dx * dx)));
-        *((f32 *) (out + 0x2C)) *= scale;
-        *((f32 *) (out + 0x30)) *= scale;
-      }
-      *((u8 *) (out + 0x3D)) = 0;
-      *((u8 *) (out + 0x3E)) = 0;
-      *((u8 *) (out + 0x3F)) = 0;
-      *((u8 *) (out + 0x40)) = 0;
-      *((u8 *) (out + 0x41)) = 0;
-      *((u8 *) (out + 0x42)) = 0;
-      *((u8 *) (out + 0x43)) = 0;
-      *((u8 *) (out + 0x44)) = 0;
-      *((u8 *) (out + 0x3C)) = 1;
-      *((s32 *) (self + 0x80)) += 1;
     }
-  }
 }
 #pragma cplusplus off
 /* Release the beam object's resources: free each entry's point table, destroy its sound sub-object, release its texture and model handles. */
