@@ -178,13 +178,16 @@ void shutdownOptionsTable(void) {
     optionsTable = 0;
 }
 
-/* Get a float option value by section/key; on miss, write the provided default via setFloatOption. */
-/* Read a float option (section, key) into *value; on a miss, write the caller's default back through setFloatOption. */ void LoadFloatOption(int section,int key,float *value) {
-  void *sp8;
-  int ok;
-  ok=findOrAddOption(&sp8,section,key);
-  if(ok) *value=*(float *)((char *)sp8+0x10);
-  else setFloatOption(section,key,*value);
+/* Read the float option (section, key) into *value; when the option is not in the
+ * table yet it takes the caller's *value as its default, written back through
+ * setFloatOption (the same Load*Option pattern as LoadIntOptionValue). */
+void LoadFloatOption(int section, int key, float *value) {
+    OptionEntry *entry;
+    if (findOrAddOption((void **)&entry, section, key) != 0) {
+        *value = entry->floatValue;
+    } else {
+        setFloatOption(section, key, *value);
+    }
 }
 
 __declspec(section ".sdata") extern const char sFloatFormat[];
