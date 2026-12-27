@@ -9,8 +9,8 @@ extern s32 lbl_8055E7DC;
 
 #pragma push
 #pragma scheduling 603
-void fn_801CB2A4(void) {
+void initColorDefaults55E7D0(void) {
     fn_8000D838(&lbl_8055E7D0);
-    *(u64 *)&lbl_8055E7D8 = 0xFFFF00007F000000ULL;
+    *(s64 *)&lbl_8055E7D8 = -0x0000FFFF81000000LL;
 }
 #pragma pop
