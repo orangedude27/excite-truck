@@ -1,7 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-void fn_8000C774(void) {
+/* Unit .ctors initializer, same shape as initRaceStateDefaults: chains this
+   unit's destructor record (lbl_8055D3C0) onto the global dtor list, clears the
+   lbl_8034F5A0 table (word 1 = 0x7B header) and writes the 0xFFFF0000 /
+   0x7F000000 defaults into lbl_8055D3C8 / lbl_8055D3CC. */ void fn_8000C774(void) {
     extern void fn_8000D838(void *);
     extern unsigned char lbl_8055D3C0;
     extern unsigned int lbl_8034F5A0[];
