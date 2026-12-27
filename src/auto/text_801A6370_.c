@@ -494,6 +494,18 @@ extern "C" void evaluateMovePathPosition(void *self, float *blendOut)
 extern void invalidateIndex(void *);
 #pragma scheduling on
 #pragma cplusplus on
+/* Start the camera's next move segment (called from updateCameraImmediately when
+ * the move record asks for it, flag at +0x48).
+ *
+ * Rebuilds the 3x3 rotation matrix in `data.matrix` from the record's quaternion
+ * (the four floats at +0x2A..+0x36 are x, y, z, w) and dispatches it together
+ * with the record's position vector (+0x1E..+0x26) as a pose payload (d21).
+ * Then rolls the record's key snapshot forward: the key block at +0x00..+0x49 is
+ * copied to +0x9A..+0xE3 and that copy on to +0x4D..+0x96, so the current key
+ * becomes the previous one and the following key becomes the current one.
+ * Finally it steps the record's segment indices back (+0x51 -= 1, +0x9E -= 2)
+ * and clears the camera's three spline control points at +0x2708..+0x2728 so the
+ * path restarts from the new key. */
 extern "C" void startNextCameraMove(void *arg0)
 {
   float __repair_temp_f8_temp_f3;
