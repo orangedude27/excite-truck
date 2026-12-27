@@ -143,6 +143,153 @@
     }
    }
   },
+  "credits-sequence-credits-val-pages-items-and-the-firetext-ty": {
+   "title": "Credits sequence: credits.val pages, items and the firetext typewriter",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/credits-sequence-credits-val-pages-items-and-the-firetext-ty.md",
+   "updated_at": 1798358184.2450533,
+   "open_to_agents": true,
+   "sha256": "ced17046a4f9f8b3f60f5310857e0149057f5fb5ce8212d0e7e9b63a572a8e3e",
+   "cites": {
+    "Credits_BuildItem": {
+     "code": "",
+     "matched": true
+    },
+    "FireTextDraw": {
+     "code": "",
+     "matched": true
+    },
+    "armExtraDelayTimer": {
+     "code": "",
+     "matched": true
+    },
+    "checkFadeOutTrailDone": {
+     "code": "",
+     "matched": true
+    },
+    "creditsAdvanceRequested": {
+     "code": "",
+     "matched": true
+    },
+    "creditsGateIsOpen": {
+     "code": "",
+     "matched": true
+    },
+    "emitCreditsSparks": {
+     "code": "",
+     "matched": true
+    },
+    "fillFiretextCreditsItem": {
+     "code": "",
+     "matched": true
+    },
+    "fn_802640A0": {
+     "code": "",
+     "matched": false
+    },
+    "fn_802646D0": {
+     "code": "",
+     "matched": false
+    },
+    "getActiveCreditsEffect": {
+     "code": "",
+     "matched": true
+    },
+    "getCreditsClock": {
+     "code": "",
+     "matched": true
+    },
+    "handleCreditsSkip": {
+     "code": "",
+     "matched": true
+    },
+    "initCreditsCallbackItem": {
+     "code": "",
+     "matched": true
+    },
+    "initCreditsEffectItem": {
+     "code": "",
+     "matched": true
+    },
+    "initCreditsExtraDelayItem": {
+     "code": "",
+     "matched": true
+    },
+    "initCreditsFiretextItem": {
+     "code": "",
+     "matched": true
+    },
+    "initCreditsObject": {
+     "code": "",
+     "matched": true
+    },
+    "initCreditsRefItem": {
+     "code": "",
+     "matched": true
+    },
+    "initQuitHotkeyCreditsItem": {
+     "code": "",
+     "matched": true
+    },
+    "registerFadeOutTrail": {
+     "code": "",
+     "matched": true
+    },
+    "requestCreditsFadeOut": {
+     "code": "",
+     "matched": true
+    },
+    "resetCreditsCountdownItem": {
+     "code": "",
+     "matched": true
+    },
+    "restoreExtraDelayTimer": {
+     "code": "",
+     "matched": true
+    },
+    "setCreditsCountdownStartValue": {
+     "code": "",
+     "matched": true
+    },
+    "setCreditsExtraDelay": {
+     "code": "",
+     "matched": true
+    },
+    "showCreditsPage": {
+     "code": "",
+     "matched": true
+    },
+    "startCredits": {
+     "code": "",
+     "matched": true
+    },
+    "startFadeIn": {
+     "code": "",
+     "matched": true
+    },
+    "startFadeInTrail": {
+     "code": "",
+     "matched": true
+    },
+    "syncCreditsObjectTimer": {
+     "code": "",
+     "matched": true
+    },
+    "updateCreditsCountdownItem": {
+     "code": "",
+     "matched": true
+    },
+    "updateCreditsTimer": {
+     "code": "",
+     "matched": true
+    },
+    "updateFadeInTrail": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
    "topic": "mechanics",
