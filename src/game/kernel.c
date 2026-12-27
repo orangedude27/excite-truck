@@ -91,7 +91,7 @@ void buildIA8LookupRows(void *dest, unsigned int size, int rowStride) {
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
+int interleave4Rows(void *dst, void *src, int count, int outerBytes, int stride)
 {
   register unsigned int row;
   register unsigned int outer;
@@ -117,14 +117,16 @@ int fn_802E1804(void *dst, void *src, int count, int outerBytes, int stride)
     {
       unsigned int *s = (unsigned int *)((char *)src + srcOffset);
       unsigned int *d = (unsigned int *)((char *)dst + dstOffset);
-      *(unsigned int *)((char *)d + 0) = *(unsigned int *)((char *)s + 0);
-      *(unsigned int *)((char *)d + 4) = *(unsigned int *)((char *)s + 4);
-      *(unsigned int *)((char *)d + 8) = *(unsigned int *)((char *)s + total);
-      *(unsigned int *)((char *)d + 12) = *(unsigned int *)((char *)s + total + 4);
-      *(unsigned int *)((char *)d + 16) = *(unsigned int *)((char *)s + total2);
-      *(unsigned int *)((char *)d + 20) = *(unsigned int *)((char *)s + total2 + 4);
-      *(unsigned int *)((char *)d + 24) = *(unsigned int *)((char *)s + total3);
-      *(unsigned int *)((char *)d + 28) = *(unsigned int *)((char *)s + total3 + 4);
+      unsigned int temp;
+      temp = s[0];
+      d[0] = temp;
+      d[1] = s[1];
+      d[2] = *(unsigned int *)((char *)s + total);
+      d[3] = *(unsigned int *)((char *)s + total + 4);
+      d[4] = *(unsigned int *)((char *)s + total2);
+      d[5] = *(unsigned int *)((char *)s + total2 + 4);
+      d[6] = *(unsigned int *)((char *)s + total3);
+      d[7] = *(unsigned int *)((char *)s + total3 + 4);
       srcOffset += 8;
       dstOffset += 0x20;
     }
@@ -170,7 +172,7 @@ int buildIA8LookupTexture(int imagePtr, void *texObj, void *outWidth, void *outH
     *(int *)outHeight = 4;
     alignedBytes = align128(width << 3);
     buildIA8LookupRows(linearBuf, size, width);
-    fn_802E1804((void *)imagePtr, linearBuf, width, 4, 2);
+    interleave4Rows((void *)imagePtr, linearBuf, width, 4, 2);
     DCFlushRange((void *)imagePtr, alignedBytes);
     initGXTexObj(width, 4, 3, 1, texObj, imagePtr);
     return alignedBytes;
@@ -915,7 +917,7 @@ void KERNEL_PlatExitProcess(int exitCode) {
 #pragma scheduling on
 extern unsigned int roundUpPow2(unsigned int);
 extern void buildIA8LookupRows(void *, unsigned int, int);
-extern int fn_802E1804(void *, void *, int, int, int);
+extern int interleave4Rows(void *, void *, int, int, int);
 extern int initGXTexObj(int, int, int, int, void *, int);
 extern void DCFlushRange(void *, int);
 
