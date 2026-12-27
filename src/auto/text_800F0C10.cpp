@@ -23,10 +23,10 @@ extern "C" s32 __dt__15shdStateMachineFv(s32 object, s32 shouldDelete) {
 #pragma push
 #pragma small_data off
 extern "C" u8 roSeqSoundCppFile[]; /* "snd_SeqSound.cpp" */
-extern "C" u8 lbl_80324154[]; /* "priority is out of bounds(%d)\n%d" */
+extern "C" u8 roPriorityOutOfBoundsMsg[]; /* "priority is out of bounds(%d)\n%d" */
 #pragma pop
 #define sSeqSoundFile roSeqSoundCppFile
-#define sPriorityOutOfBoundsMsg lbl_80324154
+#define sPriorityOutOfBoundsMsg roPriorityOutOfBoundsMsg
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi(void *, int);
 extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void *seqSound, int priority) {

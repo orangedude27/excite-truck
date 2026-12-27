@@ -278,7 +278,7 @@ extern "C" s32 __dt__15shdStateMachineFv(s32 object, s32 shouldDelete) {
 
 #pragma push
 #pragma small_data off
-extern "C" u8 lbl_80324154[];
+extern "C" u8 roPriorityOutOfBoundsMsg[];
 #pragma pop
 extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi(void *, int);
 #pragma push
@@ -288,7 +288,7 @@ extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void *seqSou
     /* Set the sequence sound's channel priority (0-127), panicking if out of range, then forward to its SeqPlayer. */
     int isValid = 0;
     if (priority >= 0 && priority <= 0x7F) isValid = 1;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)roSeqSoundCppFile, 0xE9, (const char *)lbl_80324154, priority, 0, 0x7F);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)roSeqSoundCppFile, 0xE9, (const char *)roPriorityOutOfBoundsMsg, priority, 0, 0x7F);
     SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi((u8 *)seqSound + 0xD8, priority);
 }
 extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail10BasicSoundFi(void *, int);
