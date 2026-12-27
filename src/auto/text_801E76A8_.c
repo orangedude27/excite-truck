@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void *operatorNew(int, void *);
-extern void *initGenericDrawList(void *, int);
+
 extern void drawFifoTriangles(int, int, int, int);
 extern void freeNewArrayBlock(void *);
 extern void fn_80128668(void *);
