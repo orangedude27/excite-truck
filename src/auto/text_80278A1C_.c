@@ -311,7 +311,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void* loadCarResource(s32 name, s32 arg1) {
+extern "C" void* loadCarResource(s32 name, s32 loadArg) {
     #pragma scheduling invalid_target
     char physicsPath[0x80];
     char boneModPath[0x80];
