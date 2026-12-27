@@ -494,7 +494,7 @@ extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matI
     p->itemCap = 16;
     p->itemCount = 0;
     p->clumpy = 0;
-    p->pad[0] = 0;
+    p->pad[0] = 0; /* zeroed here, then overwritten with the getBool result below */
     int n = 0;
     int *orderSlot = (int *)self;
     while (n < 0x80) {
