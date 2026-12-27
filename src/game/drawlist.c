@@ -703,6 +703,9 @@ void projectWorldToScreen(const float *arg0, float *arg1)
 extern float s_floatEpsilon[];
 extern float gCameraNearClip, gCameraFarClip;
 #pragma scheduling on
+/* Return 1 when a projected screen position is on screen: view depth z strictly between
+ * the near/far clips (with float epsilon slack) and x/y inside the viewport rect grown
+ * by the margin in arg1 (callers pass a per-effect margin, e.g. for sun flares/markers). */
 int isScreenPosVisible(float *arg0, float arg1) {
     float x;
     float y;
