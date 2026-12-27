@@ -245,7 +245,8 @@ float clampRemainingFraction(float numerator, float denominator) {
     return minWeight;
 }
 
-#pragma processor 750
+#pragma push
+#pragma scheduling 603
 void fn_8019321C(void *arg0, void *arg1, const void *arg2)
 {
   float stack[8];
