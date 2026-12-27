@@ -1461,6 +1461,117 @@
     }
    }
   },
+  "options-settings-the-bopt-file-format-the-option-table-and-t": {
+   "title": "Options settings: the BOPT file format, the option table and typed readers",
+   "topic": "other",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/options-settings-the-bopt-file-format-the-option-table-and-t.md",
+   "updated_at": 1798411668.3447702,
+   "open_to_agents": true,
+   "sha256": "2be7e805873f44868b423e74518373d1d717c0e68a6678c68a5c494f72f2328c",
+   "cites": {
+    "LoadBoolOptionValue": {
+     "code": "",
+     "matched": true
+    },
+    "LoadFloatOption": {
+     "code": "",
+     "matched": true
+    },
+    "LoadIntOptionValue": {
+     "code": "",
+     "matched": true
+    },
+    "LoadStringOption": {
+     "code": "",
+     "matched": true
+    },
+    "compareOptionEntries": {
+     "code": "",
+     "matched": true
+    },
+    "findOrAddOption": {
+     "code": "",
+     "matched": true
+    },
+    "identClearedCallback": {
+     "code": "",
+     "matched": true
+    },
+    "optionSectionFromName": {
+     "code": "",
+     "matched": true
+    },
+    "optionStringToBool": {
+     "code": "",
+     "matched": true
+    },
+    "optionStringToFloat": {
+     "code": "",
+     "matched": true
+    },
+    "optionStringToInt": {
+     "code": "",
+     "matched": true
+    },
+    "optionsInit": {
+     "code": "",
+     "matched": true
+    },
+    "optionsRecordCallback": {
+     "code": "",
+     "matched": true
+    },
+    "readOptionLine": {
+     "code": "",
+     "matched": true
+    },
+    "readOptionsFile": {
+     "code": "",
+     "matched": true
+    },
+    "registerReloadCallback": {
+     "code": "",
+     "matched": true
+    },
+    "releaseCallbackSlot": {
+     "code": "",
+     "matched": true
+    },
+    "removeOptionEntry": {
+     "code": "",
+     "matched": false
+    },
+    "setBoolOption": {
+     "code": "",
+     "matched": true
+    },
+    "setFloatOption": {
+     "code": "",
+     "matched": true
+    },
+    "setIntOption": {
+     "code": "",
+     "matched": true
+    },
+    "setStringOption": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownOptionsTable": {
+     "code": "",
+     "matched": true
+    },
+    "skipLeadingWhitespace": {
+     "code": "",
+     "matched": true
+    },
+    "sortOptionTable": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "os-font-text-rendering": {
    "title": "OS font text rendering",
    "topic": "other",
