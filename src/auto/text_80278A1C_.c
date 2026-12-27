@@ -198,9 +198,9 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
   {
     const char *k[4];
   } keys;
-  Vec3_80279004 travelMin;
-  Vec3_80279004 travelMax;
-  Vec3_80279004 linkCenter;
+      Vec3 travelMin;
+    Vec3 travelMax;
+    Vec3 linkCenter;
   if (boneFile != NULL)
   {
     car->count = 0;
