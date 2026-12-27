@@ -14,6 +14,7 @@
 | `GetTexMapNum` | 35 | `return detail::GetBits<>(bits, 0, 4);` |
 | `GetTexSRTNum` | 36 | `return detail::GetBits<>(bits, 4, 4);` |
 | `GetTexCoordGenNum` | 37 | `return detail::GetBits<>(bits, 8, 4);` |
+| `GetTevStageNum` | 41 | `return detail::GetBits<>(bits, 18, 5);` |
 | `HasAlphaCompare` | 42 | `return detail::TestBit<>(bits, 23);` |
 | `GetMatColNum` | 45 | `return detail::GetBits<>(bits, 27, 1);` |
 
@@ -26,9 +27,16 @@ word at `res+0x3C`), and the unit carries them as functions, including:
 - [GetTexCoordGenNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8738`
 - [GetMatColNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8750`
 - [HasAlphaCompare\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8768`
+- [GetTevStageNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTevStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8798`
 
 `resolve_addresses` reports these as function entries with **no symbol-table name** (`symbols: []`)
 and only the app-discovered candidate entry, and their stored "matching C" is the empty string.
+
+`GetTevStageNum` is the one the material constructors lean on hardest: both copies of the constructor
+(`src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp`, `lyt_material_2.cpp`) clamp its result with
+`ut::Min<u8>(pRes->resNum.GetTevStageNum(), GX_MAX_TEVSTAGE)` and then advance a resource cursor by
+`sizeof(TevStage) * pRes->resNum.GetTevStageNum()`, so the 5-bit field at bit 18 is what decides how many
+TEV-stage records are read out of the `mat1` chain.
 
 ## Consequence for decompilation
 
