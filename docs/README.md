@@ -31,6 +31,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
 - [Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table](surface-records-the-surftype-val-trksurf-val-tables-and-the.md)
 - [Track effect records, emitters and particle emission](track-effect-records-emitters-and-particle-emission.md)
+- [Track music: song list, shuffle order, context slots and the TrkMusDash menu](track-music-song-list-shuffle-order-context-slots-and-the-tr.md)
 - [Truck hop: charge frames, launch impulse and the pitch-aware force kick](truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f.md)
 - [Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws](vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md)
 - [VF CP932 character-encoding codec](vf-cp932-character-encoding-codec.md)

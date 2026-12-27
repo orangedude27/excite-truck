@@ -2397,6 +2397,137 @@
     }
    }
   },
+  "track-music-song-list-shuffle-order-context-slots-and-the-tr": {
+   "title": "Track music: song list, shuffle order, context slots and the TrkMusDash menu",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/track-music-song-list-shuffle-order-context-slots-and-the-tr.md",
+   "updated_at": 1798412703.031152,
+   "open_to_agents": true,
+   "sha256": "0f771100a4b1b5174ab5bcc6cad0dc59abb47bb89224df3ba1743eaaf328816f",
+   "cites": {
+    "TrackMusic_clearContext": {
+     "code": "",
+     "matched": true
+    },
+    "TrackMusic_initBuffer": {
+     "code": "",
+     "matched": true
+    },
+    "TrackMusic_initEntry": {
+     "code": "",
+     "matched": true
+    },
+    "TrackMusic_initSelection": {
+     "code": "",
+     "matched": true
+    },
+    "TrackMusic_loadSongs": {
+     "code": "",
+     "matched": true
+    },
+    "TrackMusic_onIdentityEvent": {
+     "code": "",
+     "matched": true
+    },
+    "TrackMusic_restoreFullVolume": {
+     "code": "",
+     "matched": true
+    },
+    "applyTrackMusicRequest": {
+     "code": "",
+     "matched": true
+    },
+    "buildSngSongPath": {
+     "code": "",
+     "matched": true
+    },
+    "destroyTrackMusicResource": {
+     "code": "",
+     "matched": true
+    },
+    "findFreeTrackMusicSlot": {
+     "code": "",
+     "matched": true
+    },
+    "findTrackMusicEntry": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8021095C": {
+     "code": "",
+     "matched": false
+    },
+    "formatMp3Path": {
+     "code": "",
+     "matched": true
+    },
+    "getNextTrackMusicIndex": {
+     "code": "",
+     "matched": true
+    },
+    "getTrackMusicBuffer": {
+     "code": "",
+     "matched": true
+    },
+    "handleTrackMusicDashCommand": {
+     "code": "",
+     "matched": true
+    },
+    "initTrackMusic": {
+     "code": "",
+     "matched": true
+    },
+    "initTrackMusicResources": {
+     "code": "",
+     "matched": true
+    },
+    "layoutThreePictureRow": {
+     "code": "",
+     "matched": true
+    },
+    "moveTrackMusicSelection": {
+     "code": "",
+     "matched": true
+    },
+    "resolveTrackMusicSelection": {
+     "code": "",
+     "matched": true
+    },
+    "resyncTrackMusicMenuSelection": {
+     "code": "",
+     "matched": true
+    },
+    "stepTrackMusicPage": {
+     "code": "",
+     "matched": true
+    },
+    "trackMusicNoneSong": {
+     "code": "",
+     "matched": true
+    },
+    "trackMusicRebuildSongList": {
+     "code": "",
+     "matched": true
+    },
+    "trackMusicSelectSongForEvent": {
+     "code": "",
+     "matched": true
+    },
+    "trackMusicShufflePlayOrder": {
+     "code": "",
+     "matched": false
+    },
+    "trackMusicShutdown": {
+     "code": "",
+     "matched": true
+    },
+    "trackMusicUpdate": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f": {
    "title": "Truck hop: charge frames, launch impulse and the pitch-aware force kick",
    "topic": "mechanics",
