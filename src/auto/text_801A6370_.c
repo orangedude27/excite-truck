@@ -314,8 +314,7 @@ extern int defaultProxer;
  * settings - the floats at 0xD, 0x9 and 0x11 and the id at 0x15 unless it is
  * -1 - to the camera and its slot record, notes the slot with the array
  * manager (sortProxerRowIndices) and updates the camera at once (updateCameraImmediately), unless
- * the camera has only just been started. */
-/* Per-frame update of a camera that follows a move record: restarts the state timer on state change, hands off the move when it still has time left, or finishes the move — copies the saved pose into the node, clears the up/side vectors, pushes the pose to the scene record — and, when the move just ended, hands the record's settings to the camera and its slot record and updates the camera. */ extern "C" void updateCameraMoveFollow(void *self) {
+ * the camera has only just been started. */ extern "C" void updateCameraMoveFollow(void *self) {
     char *camera = (char *)self;
     int gameState = *(int *)(camera + 0x2610);
     *(char *)(camera + 0x1e9) = 0;
