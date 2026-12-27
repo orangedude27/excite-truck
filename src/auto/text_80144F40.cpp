@@ -1914,7 +1914,9 @@ void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
     if (panel != 0) {
         DrawList_ResetAndBeginMode2(texSlot);
         if (beginDrawListPass(4) != 0) {
-            /* gameXToScreenX / aspectCorrectWidth are reached through mismatched
+            /* The four corners of the box, in order: top-left, top-right, bottom-left,
+               bottom-right (side 0 is the anchor edge, side 1 the opposite one).
+               gameXToScreenX / aspectCorrectWidth are reached through mismatched
                function-pointer casts so the int argument lands in r3 and the float in
                f1 (the callee's real parameter order) and neither call is inlined. */
             updateDrawListActiveFlag(
