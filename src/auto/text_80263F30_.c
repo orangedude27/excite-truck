@@ -226,7 +226,7 @@ extern unsigned char creditsItemList[];
  * property and dispatches to the string, firetext, extra_delay or allow_keys constructor,
  * registering constructed items in the global credits item list. */
 extern "C" void Credits_BuildItem(void *item, void *entry) {
-    extern char propKey_type[4], propKey_string[4], propKey_name[4], propKey_text[4], propKey_style[4], lbl_8055C484[4];
+    extern char propKey_type[4], propKey_string[4], propKey_name[4], propKey_text[4], propKey_style[4], propKey_timer[4];
     extern void *operatorNew(unsigned int, void *);
     extern void initCreditsFiretextItem(void *), initCreditsExtraDelayItem(void *), constructCreditsObject(void *);
     extern void fillFiretextCreditsItem(void *, int, char *, float), setCreditsExtraDelay(void *, float), setCreditsCountdownStartValue(void *, float);
@@ -248,7 +248,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     } else if (stricmp(type,strings+0xf0)==0) {
         textItem=operatorNew(0xbc,strings+0xfc);
         if (textItem) textItem=((void *(*)(void *))initCreditsFiretextItem)(textItem);
-        timer=props->getFloat(lbl_8055C484,sCreditsZero);
+        timer=props->getFloat(propKey_timer,sCreditsZero);
         line=props->getString(propKey_text);
         fontId=props->getInt(propKey_style);
         fillFiretextCreditsItem(textItem,fontId,line,timer);
@@ -259,7 +259,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     } else if (stricmp(type,strings+0x108)==0) {
         delayItem=operatorNew(0x20,strings+0x114);
         if(delayItem) delayItem=((void *(*)(void *))initCreditsExtraDelayItem)(delayItem);
-        timer=props->getFloat(lbl_8055C484,sCreditsZero);
+        timer=props->getFloat(propKey_timer,sCreditsZero);
         setCreditsExtraDelay(delayItem,timer);
         ADD_CREDITS_ITEM(delayItem);
         *(int *)item=0;
@@ -268,7 +268,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     } else if (stricmp(type,strings+0x120)==0) {
         keyItem=operatorNew(0x24,strings+0x12c);
         if(keyItem) keyItem=((void *(*)(void *))constructCreditsObject)(keyItem);
-        timer=props->getFloat(lbl_8055C484,sCreditsZero);
+        timer=props->getFloat(propKey_timer,sCreditsZero);
         setCreditsCountdownStartValue(keyItem,timer);
         ADD_CREDITS_ITEM(keyItem);
         *(int *)item=0;
