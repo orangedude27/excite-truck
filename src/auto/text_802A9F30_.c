@@ -1008,6 +1008,10 @@ check:
 }
 
 #pragma opt_lifetimes off
+/* Begin one car's wave draw: give the effect entry (+0xE8) a fresh random tint when a real
+   frame has elapsed, advance the entry's wave level (+0xE4), turn the car's angle into a wave
+   scale, then save the model color, view scale range and scale-on flag (gSavedTintDrawState,
+   gSavedScaleOnFlag) and start the wave's own view scale range. endWaveDraw undoes it. */
 void beginCarWaveDraw(int carIndex) {
     extern int gCarEffectEntries;
     extern unsigned char gUseFixedWaveAngle, gSavedScaleOnFlag;
