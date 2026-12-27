@@ -519,6 +519,8 @@ void drDrawSurfLayout24(void *arg0) {
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
+/* Layout-22 drawer: cpuLightParams direction displacement (u8 weights, lbl_80564FF0
+ * scale) plus two gSurfAngleTable displacements from the s16 vectors at +0x10..+0x1B. */
 void drDrawSurfLayout22(void *arg0) {
     extern s32 gxAllocDisplayListBuffer(s32);
     extern f32 cpuLightParams[];
