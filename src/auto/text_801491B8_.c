@@ -4837,8 +4837,9 @@ void noOpHandlerC(void) {
 
 }
 
-/* Fourth and last of the empty default handlers at 0x80154744-0x80154750; no-op. */
-/* Fourth of the empty default handler stubs after noOpHandler/noOpHandlerB; reached only through the this-adjusting thunk adjustThisMinus4CallNoOp, so it has no direct callers. */ void noOpHandlerD(void) {
+/* Fourth and last of the empty default handlers at 0x80154744-0x80154750; no-op,
+ * reached only through the this-adjusting thunk adjustThisMinus4CallNoOp. */
+void noOpHandlerD(void) {
 
 }
 
