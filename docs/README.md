@@ -6,6 +6,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
+- [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 
 ## Everything else
 
