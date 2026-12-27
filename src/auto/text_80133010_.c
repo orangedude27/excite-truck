@@ -375,7 +375,6 @@ extern void qsort(void *, int, int, int (*)(const void *, const void *));
 int compareOptionEntries(const void *, const void *);
 #pragma scheduling invalid_target
 /* Sort the options table's entries in place by section, then by key. */ void sortOptionTable(void) {
-    /* Sort the options table's entries in place by section, then by key. */
     OptionTable *table = (OptionTable *)optionsTable;
     qsort(table->entries, table->count, sizeof(OptionEntry), compareOptionEntries);
 }
