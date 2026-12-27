@@ -248,19 +248,12 @@ void fn_8000AF1C(void *arg0)
     memset(entry, 0, 8);
     val = *((int *) (&lbl_8034F5D8));
     LoadIntOptionValue(i + 0xC, config + 0x238, &val);
-    if ((*((int *) (&lbl_8034F5D8))) >= limit)
+    if (val >= limit || val < 0)
     {
-      goto invalid;
-    }
-    if ((*((int *) (&lbl_8034F5D8))) < 0)
-    {
-      invalid:
       ((int (*)(const char *, ...)) Abend_Log)(config + 0x248, i);
-
       val = *((int *) (&lbl_8034F5D8));
     }
-    else
-      if (isAllowedSettingValue(val) == 0)
+    else if (isAllowedSettingValue(val) == 0)
     {
       val = *((int *) (&lbl_8034F5D8));
     }
@@ -355,9 +348,8 @@ void fn_8000B150(void *arg0) {
     buildCompetitorSummary(arg0);
     *(unsigned char *)((char *)arg0 + 0xE) = lbl_8055D3D5;
     if (lbl_8055D3D5 == 0) {
-        lbl_8055D3E8++;
-        *(int *)((char *)arg0 + 8) = lbl_8055D3E8;
-        Abend_Log(lbl_802FBF38, lbl_8055D3E8);
+        *(int *)((char *)arg0 + 8) = ++(*(volatile int *)&lbl_8055D3E8);
+        Abend_Log(lbl_802FBF38, *(volatile int *)&lbl_8055D3E8);
     }
     i = 0;
     entry = (char *)arg0;
@@ -964,7 +956,7 @@ extern void commitPendingAchievementsThunk(void);
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" void runGameLoop(void *arg0, int arg1) {
+extern "C" void runGameLoop(void *context, int callback) {
     struct Interface {
         virtual void begin(void);
         virtual void submit(void *);
@@ -979,12 +971,12 @@ extern "C" void runGameLoop(void *arg0, int arg1) {
     /* Runs the main game-loop sequence: initializes state, polls/updates frames
      * until the running flag clears (or a frame limit expires), submits the
      * frame result through the optional callback interface, handles post-frame
-     * transitions, and may restart; finally tears down via arg0. */
+     * transitions, and may restart; finally tears down via context. */
     isActive = isGameActive();
-    fn_8000AF1C(arg0);
+    fn_8000AF1C(context);
     requestPhysicsMode(0x1200, 0);
-    if (arg1 != 0) {
-        ((Interface *)arg1)->begin();
+    if (callback != 0) {
+        ((Interface *)callback)->begin();
     }
 
 restart:
@@ -1019,8 +1011,8 @@ state_check:
     ((void (*)(int))noopFramePollEndHook)(frameCount);
     ((void (*)(char *, ...))Abend_Log)(lbl_802FC02C, lbl_8055D0B4);
     fn_8000B150(frameResult);
-    if (arg1 != 0) {
-        ((Interface *)arg1)->submit(frameResult);
+    if (callback != 0) {
+        ((Interface *)callback)->submit(frameResult);
     }
 
     if (frameResult[0xD] != 0 && frameResult[0xE] == 0) {
@@ -1045,10 +1037,10 @@ state_check:
         goto restart;
     }
 
-    if (arg1 != 0) {
-        ((Interface *)arg1)->finish();
+    if (callback != 0) {
+        ((Interface *)callback)->finish();
     }
-    shutdownGameSession((int)arg0);
+    shutdownGameSession((int)context);
 }
 #pragma cplusplus reset
 #pragma pop
