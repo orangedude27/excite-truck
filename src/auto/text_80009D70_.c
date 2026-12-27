@@ -33,15 +33,15 @@ extern u8 sOverlaysResName[];
 extern void loadTrackResources();
 extern void musicPreRaceSetup(void*);
 extern void trackMusicMarkAllLoadedThunk(void*);
-void copyRaceEntryKeys(void* arg0, void* arg1) DECOMP_DONT_INLINE;
-void queueTrackEffectResources(void* arg0) DECOMP_DONT_INLINE;
-void leaveTrack(void* arg0) DECOMP_DONT_INLINE;
-void teardownTrackResources(void* arg0) DECOMP_DONT_INLINE;
-void loadCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
-void releaseCarEffectSet(void* arg0) DECOMP_DONT_INLINE;
-void releaseTrackCarEffectSets(void* arg0) DECOMP_DONT_INLINE;
-void setupRaceEntryState(void* arg0, s32 arg1);
-void unloadTrackResources(void* arg0);
+void copyRaceEntryKeys(void* raceState, void* entryData) DECOMP_DONT_INLINE;
+void queueTrackEffectResources(void* unusedArg) DECOMP_DONT_INLINE;
+void leaveTrack(void* unusedArg) DECOMP_DONT_INLINE;
+void teardownTrackResources(void* unusedArg) DECOMP_DONT_INLINE;
+void loadCarEffectSet(void* carName) DECOMP_DONT_INLINE;
+void releaseCarEffectSet(void* carName) DECOMP_DONT_INLINE;
+void releaseTrackCarEffectSets(void* track) DECOMP_DONT_INLINE;
+void setupRaceEntryState(void* track, s32 entryData);
+void unloadTrackResources(void* track);
 u32 getTrackRootObject(void);
 
 #pragma push
