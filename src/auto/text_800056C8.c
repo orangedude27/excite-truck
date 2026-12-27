@@ -443,7 +443,7 @@ extern void *ArtSetGet(void *);
 extern void *existingResultsOverlay;
 extern void *arenaIntroOverlayVtable[];
 extern void *introOverlayVtable[];
-extern void *lbl_802FB358[];
+extern void *interludeOverlayVtable[];
 extern void *lbl_802FB318[];
 extern void *lbl_802FB408[];
 extern void *lbl_802FB440[];
@@ -492,7 +492,7 @@ extern "C" void fn_80005C88(void) {
         *(void **)((u8 *)gOverlayManager + 0xC) = object_2;
     }
     object_3 = operatorNew(4, (const char *)(strings + 0xD4));
-    if (object_3 != 0) *(void **)object_3 = lbl_802FB358;
+    if (object_3 != 0) *(void **)object_3 = interludeOverlayVtable;
     *(void **)gOverlayManager = object_3;
     if (shouldShowPreRaceOverlay() != 0) {
         object_3 = operatorNew(8, (const char *)(strings + 0xE8));
