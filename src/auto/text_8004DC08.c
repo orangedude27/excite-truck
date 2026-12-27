@@ -62,6 +62,9 @@ int PackArgs(void* buf, int argCount, char** argList, int unused) {
 }
 #pragma pop
 #pragma dont_inline on
+/* Last step of the relaunch boot path: invalidate the instruction cache, synchronise the CPU, then
+ * branch into the freshly loaded code (a new DOL's entry point or the relocated title) without
+ * returning. */
 void fn_8004DD88(void (*target)(void)) {
     ICFlashInvalidate();
     __sync();
@@ -119,11 +122,15 @@ extern void __OSLaunchMenu(void);
 #pragma use_lmw_stmw off
 void fn_8004DDFC(void)
 {
-  unsigned char *base;
+int __repair_literal;
+
+  static unsigned char s_tikViews[0xBD00];
+  static unsigned char s_partInfo[0x20];
+  static unsigned char s_partEntries[0x20];
+  static unsigned char s_tmd[0x4A00];
+  static unsigned char s_diskId[0x20];
   unsigned char *mem;
-  register unsigned int *selected;
-  register unsigned int *entry;
-  unsigned char *partition;
+  unsigned int *entry;
   struct local_state
   {
     unsigned char b0;
@@ -134,103 +141,80 @@ void fn_8004DDFC(void)
     unsigned int count;
   } state;
   int error;
-  unsigned int i;
+  unsigned char i;
   unsigned long long title;
   int result;
+  void *zero;
   state.count = 1;
   state.fd = -1;
+  zero = 0;
   state.b0 = lbl_80560C70;
   state.b1 = lbl_80560C71;
   state.b2 = lbl_80560C72;
   state.b3 = lbl_80560C73;
-  lbl_8055DA2C = 0;
-  base = lbl_8037D900 + 0x10000;
-  mem = lbl_8037D900;
-  ((int (*)(void *, int, int, int, int, int, int, void *)) DVDLowClosePartition)((void *) asyncLaunchResultCallback, state.b2, state.b1, state.b0, 0, -1, 1, mem);
-  if (lbl_8055DA2C != 0)
+  mem = s_tikViews;
+  lbl_8055DA2C = zero;
+  DVDLowClosePartition((void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    if (lbl_8055DA2C != ((void *) 1))
-    {
-      const char *format = lbl_803049C0;
-      unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-      OSReport(format, status);
-      __OSLaunchMenu();
-    }
+    OSReport(lbl_803049C0, lbl_8055DA2C);
+    __OSLaunchMenu();
   }
-  entry = (unsigned int *) (base - 0x4300);
-  lbl_8055DA40 = (unsigned int *) entry;
+  lbl_8055DA40 = (unsigned int *) s_partInfo;
   lbl_8055DA2C = 0;
-  DVDLowUnencryptedRead((unsigned int *) (base - 0x4300), 0x20, 0x10000, (void *) asyncLaunchResultCallback);
-  if (lbl_8055DA2C != 0)
+  DVDLowUnencryptedRead(s_partInfo, 0x20, 0x10000, (void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    if (lbl_8055DA2C != ((void *) 1))
-    {
-      const char *format = lbl_803049C0;
-      unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-      OSReport(format, status);
-      __OSLaunchMenu();
-    }
+    OSReport(lbl_803049C0, lbl_8055DA2C);
+    __OSLaunchMenu();
   }
-  entry = (unsigned int *) (base - 0x42E0);
-  lbl_8055DA3C = (unsigned int *) entry;
+  lbl_8055DA3C = (unsigned int *) s_partEntries;
   lbl_8055DA2C = 0;
-  DVDLowUnencryptedRead((unsigned int *) (base - 0x42E0), 0x20, *((int *) (((unsigned char *) lbl_8055DA40) + 4)), (void *) asyncLaunchResultCallback);
-  if (lbl_8055DA2C != 0)
+  DVDLowUnencryptedRead(s_partEntries, 0x20, *((int *) (((unsigned char *) lbl_8055DA40) + 4)), (void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    if (lbl_8055DA2C != ((void *) 1))
-    {
-      const char *format = lbl_803049C0;
-      unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-      OSReport(format, status);
-      __OSLaunchMenu();
-    }
+    OSReport(lbl_803049C0, lbl_8055DA2C);
+    __OSLaunchMenu();
   }
-  selected = 0;
-  entry = (unsigned int *) lbl_8055DA3C;
   lbl_8055DA38 = 0;
-  for (i = 0; ((unsigned char) i) < (*((unsigned int *) lbl_8055DA40)); i++)
+  entry = lbl_8055DA3C;
+  for (i = 0; i < (*((unsigned int *) lbl_8055DA40)); i++)
   {
     if (entry[1] == 0)
     {
-      selected = entry;
-      lbl_8055DA38 = (unsigned int *) entry;
+      lbl_8055DA38 = entry;
     }
     entry += 2;
-    lbl_8055DA3C = (unsigned int *) entry;
+    lbl_8055DA3C = entry;
   }
 
   lbl_8055DA2C = 0;
-  partition = base - 0x42C0;
-  DVDLowOpenPartition(*((unsigned int *) selected), 0, 0, 0, partition, (void *) asyncLaunchResultCallback);
-  if (lbl_8055DA2C != 0)
+  DVDLowOpenPartition(*lbl_8055DA38, 0, 0, 0, s_tmd, (void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    if (lbl_8055DA2C != ((void *) 1))
-    {
-      const char *format = lbl_803049C0;
-      unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-      OSReport(format, status);
-      __OSLaunchMenu();
-    }
+    OSReport(lbl_803049C0, lbl_8055DA2C);
+    __OSLaunchMenu();
   }
   lbl_8055DA2C = 0;
-  ((int (*)(void *)) DVDLowClosePartition)((void *) asyncLaunchResultCallback);
-  if (lbl_8055DA2C != 0)
+  DVDLowClosePartition((void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    if (lbl_8055DA2C != ((void *) 1))
-    {
-      const char *format = lbl_803049C0;
-      unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-      OSReport(format, status);
-      __OSLaunchMenu();
-    }
+    OSReport(lbl_803049C0, lbl_8055DA2C);
+    __OSLaunchMenu();
   }
-  partition = base - 0x42C0;
-  lbl_8055DA34 = partition;
+  lbl_8055DA34 = s_tmd;
   error = 0;
-  title = *((unsigned long long *) (partition + 0x184));
+  title = *((unsigned long long *) (((unsigned char *) lbl_8055DA34) + 0x184));
   result = IOS_Open(&lbl_80558F40, 0);
   state.fd = result;
-  if (result < 0)
+__repair_literal = 0;
+
+  if (result < __repair_literal)
   {
     error = result;
   }
@@ -257,72 +241,55 @@ void fn_8004DDFC(void)
     OSReport(lbl_803049C0, result);
     __OSLaunchMenu();
   }
-  if ((state.fd >= 0) && (IOS_Close() == 0))
+  if ((state.fd >= 0) && (IOS_Close(state.fd) == 0))
   {
     state.fd = -1;
   }
   DVDLowInit();
   lbl_8055DA2C = 0;
-  DVDLowReadDiskID(base + 0x740, (void *) asyncLaunchResultCallback);
-  if (lbl_8055DA2C != 0)
+  DVDLowReadDiskID(s_diskId, (void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    if (lbl_8055DA2C != ((void *) 1))
-    {
-      const char *format = lbl_803049C0;
-      unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-      OSReport(format, status);
-      __OSLaunchMenu();
-    }
+    OSReport(lbl_803049C0, lbl_8055DA2C);
+    __OSLaunchMenu();
   }
-  entry = (unsigned int *) (base - 0x4300);
-  lbl_8055DA40 = (unsigned int *) entry;
+  lbl_8055DA40 = (unsigned int *) s_partInfo;
   lbl_8055DA2C = 0;
-  DVDLowUnencryptedRead(entry, 0x20, 0x10000, (void *) asyncLaunchResultCallback);
-  if (lbl_8055DA2C != 0)
+  DVDLowUnencryptedRead(s_partInfo, 0x20, 0x10000, (void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    if (lbl_8055DA2C != ((void *) 1))
-    {
-      const char *format = lbl_803049C0;
-      unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-      OSReport(format, status);
-      __OSLaunchMenu();
-    }
+    OSReport(lbl_803049C0, lbl_8055DA2C);
+    __OSLaunchMenu();
   }
-  entry = (unsigned int *) (base - 0x42E0);
-  lbl_8055DA3C = (unsigned int *) entry;
+  lbl_8055DA3C = (unsigned int *) s_partEntries;
   lbl_8055DA2C = 0;
-  DVDLowUnencryptedRead(entry, 0x20, *((int *) (((unsigned char *) lbl_8055DA40) + 4)), (void *) asyncLaunchResultCallback);
-  if (lbl_8055DA2C != 0)
+  DVDLowUnencryptedRead(s_partEntries, 0x20, *((int *) (((unsigned char *) lbl_8055DA40) + 4)), (void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    if (lbl_8055DA2C != ((void *) 1))
-    {
-      const char *format = lbl_803049C0;
-      unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-      OSReport(format, status);
-      __OSLaunchMenu();
-    }
+    OSReport(lbl_803049C0, lbl_8055DA2C);
+    __OSLaunchMenu();
   }
-  selected = 0;
-  entry = (unsigned int *) lbl_8055DA3C;
   lbl_8055DA38 = 0;
-  for (i = 0; ((unsigned char) i) < (*((unsigned int *) lbl_8055DA40)); i++)
+  entry = lbl_8055DA3C;
+  for (i = 0; i < (*((unsigned int *) lbl_8055DA40)); i++)
   {
     if (entry[1] == 0)
     {
-      selected = entry;
-      lbl_8055DA38 = (unsigned int *) entry;
+      lbl_8055DA38 = entry;
     }
     entry += 2;
-    lbl_8055DA3C = (unsigned int *) entry;
+    lbl_8055DA3C = entry;
   }
 
   lbl_8055DA2C = 0;
-  DVDLowOpenPartition(*((unsigned int *) selected), 0, 0, 0, base - 0x42C0, (void *) asyncLaunchResultCallback);
-  if ((lbl_8055DA2C != 0) && (lbl_8055DA2C != ((void *) 1)))
+  DVDLowOpenPartition(*lbl_8055DA38, 0, 0, 0, s_tmd, (void *) asyncLaunchResultCallback);
+  while (lbl_8055DA2C == 0) {}
+  if (lbl_8055DA2C != ((void *) 1))
   {
-    const char *format = lbl_803049C0;
-    unsigned int status = *((volatile unsigned int *) (&lbl_8055DA2C));
-    OSReport(format, status);
+    OSReport(lbl_803049C0, lbl_8055DA2C);
     __OSLaunchMenu();
   }
 }
