@@ -104,7 +104,7 @@ extern float s_ninetyNineThousand;
 #pragma pop
 extern double fmodThunk(double, double);
 extern float lbl_8056125C, rngOne, sSeedDivisorA, sSeedDivisorB, lbl_80561288, lbl_8056129C, lbl_805612A8, lbl_805612AC, lbl_805612B0, lbl_805612B4;
-extern double sSeedModulusA, sSeedModulusB, sSeedModulusD, lbl_80561290, lbl_805612A0;
+extern double sSeedModulusA, sSeedModulusB, sSeedModulusD, sSeedModulusM, lbl_805612A0;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -127,7 +127,7 @@ void initRngStateBlock(void *arg0, int arg1, int arg2)
     {
     do
     {
-      int m = (int)(float)fmodThunk((float)c * (float)fmodThunk((float)(a * b), lbl_80561290), lbl_80561290);
+      int m = (int)(float)fmodThunk((float)c * (float)fmodThunk((float)(a * b), sSeedModulusM), sSeedModulusM);
       do { a = b;
       b = c;
       c = m;
