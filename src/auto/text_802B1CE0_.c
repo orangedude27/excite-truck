@@ -453,49 +453,60 @@ extern void buildObjectSpawnList(void *);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-extern "C" void *constructObjectSetPlacer(void *arg0, void *arg1, void *arg2) {
+/**
+ * ObjectSetPlacer constructor -- buildMatListFromModel calls this once per model
+ * material ("mat1", "mat2", ...) right after allocating the 0x454-byte object
+ * (operator new label "ObjectSetPlacer"). It seeds a 128-entry tie-break order
+ * array with 0..127 and shuffles it, reads the material's "clumpy" config flag
+ * (default 1) into the bytes at +0x04/+0x05, converts every sub-item named
+ * "object" into an ObjectPlacer (0x2A8 bytes, label "ObjectPlacer") appended to
+ * the item vector at +0x408, builds the 0x80-entry spawn list from those
+ * weighted items (buildObjectSpawnList), and stores the material's index within
+ * the model at +0x00. Returns the object.
+ */
+extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matIndex) {
     class Obj {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-        virtual void v8(); virtual void v9(); virtual int v10(const char *, int);
+        virtual void v8(); virtual void v9(); virtual int getBool(const char *, int);
         virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
         virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-        virtual void v19(); virtual void v20(); virtual void v21(); virtual void *v22(int);
+        virtual void v19(); virtual void v20(); virtual void v21(); virtual void *getSubItem(int);
     };
-    int j;
-    void *item;
-    void *alloc;
-    void *sp8;
+    int itemIndex;
+    void *subItem;
+    void *placer;
+    void *slot;
     unsigned int i;
-    char *p = (char *)arg0;
-    *(void **)((char *)arg0 + 0x408) = (char *)arg0 + 0x414;
-    *(int *)((char *)arg0 + 0x410) = 16;
-    *(int *)((char *)arg0 + 0x40C) = 0;
-    *(char *)((char *)arg0 + 4) = 0;
-    *(char *)((char *)arg0 + 5) = 0;
-    int val = 0;
-    int *q = (int *)arg0;
-    while (val < 0x80) {
-        q[2] = val++;
-        q++;
+    char *base = (char *)self;
+    *(void **)((char *)self + 0x408) = (char *)self + 0x414;
+    *(int *)((char *)self + 0x410) = 16;
+    *(int *)((char *)self + 0x40C) = 0;
+    *(char *)((char *)self + 4) = 0;
+    *(char *)((char *)self + 5) = 0;
+    int n = 0;
+    int *orderSlot = (int *)self;
+    while (n < 0x80) {
+        orderSlot[2] = n++;
+        orderSlot++;
     }
-    shuffleIntArray((int *)((char *)arg0 + 8), 0x80);
-    *(char *)((char *)arg0 + 5) = ((Obj *)arg1)->v10(&clumpyKeyStr, 1);
-    *(char *)((char *)arg0 + 4) = *(char *)((char *)arg0 + 5);
-    for (j = 0; (item = ((Obj *)arg1)->v22(j)) != 0; j++) {
-        if (isMaterialItemObject(item) != 0) {
-            alloc = operatorNew(0x2A8, objectPlacerSrcLabel);
-            if (alloc != 0) {
-                alloc = constructObjectPlacer(alloc, item);
+    shuffleIntArray((int *)((char *)self + 8), 0x80);
+    *(char *)((char *)self + 5) = ((Obj *)material)->getBool(&clumpyKeyStr, 1);
+    *(char *)((char *)self + 4) = *(char *)((char *)self + 5);
+    for (itemIndex = 0; (subItem = ((Obj *)material)->getSubItem(itemIndex)) != 0; itemIndex++) {
+        if (isMaterialItemObject(subItem) != 0) {
+            placer = operatorNew(0x2A8, objectPlacerSrcLabel);
+            if (placer != 0) {
+                placer = constructObjectPlacer(placer, subItem);
             }
-            sp8 = alloc;
-            appendMaterialItemEntry((char *)arg0 + 0x408, &sp8);
+            slot = placer;
+            appendMaterialItemEntry((char *)self + 0x408, &slot);
         }
     }
-    buildObjectSpawnList(arg0);
-    *(void **)arg0 = arg2;
-    return arg0;
+    buildObjectSpawnList(self);
+    *(void **)self = matIndex;
+    return self;
 }
 #pragma cplusplus reset
 #pragma pop
