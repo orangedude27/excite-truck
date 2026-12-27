@@ -4884,67 +4884,30 @@ extern "C" s32 getInfoAsync__Q210homebutton10ControllerFP8WPADInfo(void* control
     }
 }
 
+#pragma push
+#pragma opt_unroll_instr_count 24
 extern "C" void fn_800D16C4() {
+    u32 enc[5];
+    u16 buf[0x28];
     if (*(volatile u32*)&lbl_8055DDB0 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E960, 0x3F, lbl_8031E974);
     }
-    register u8* p = (u8*)lbl_8055DDB0;
-    register s32 i = 0;
-    register s32 zero = 0;
-    register s32 neg1 = -1;
-    do {
+    u8* p = (u8*)lbl_8055DDB0;
+    for (s32 i = 0; i < 4; i++, p += 0x68) {
         if (*(u32*)(p + 0x50) != 0 && WPADiIsSpeakerEnabled((void*)i) != 0) {
             s32 lr = OSDisableInterrupts();
             if (WPADCanSendStreamData(i) != 0) {
-                u16 buf[0x28];
-                u32 enc[5];
-                u32 count = 0x28;
-                u32 avail = *(u32*)(p + 0x54) >> 1;
                 const s16* src = (const s16*)*(u32*)(p + 0x50);
-                s8 scale = (s8)p[0x5d];
                 u16* dst = buf;
-                if (avail <= (u32)0x28) {
-                    count = avail;
+                s32 vol = (s8)p[0x5d];
+                u32 avail = *(u32*)(p + 0x54) >> 1;
+                u32 n = avail > 0x28 ? 0x28 : avail;
+                for (u32 j = 0; j < n; j++) {
+                    *dst++ = (u16)((*src++ * vol) / 10);
                 }
-                if (count > 0) {
-                    s32 q = (s32)(count >> 2);
-                    if (q != 0) {
-                        do {
-                            dst[0] = (u16)((src[0] * scale) / 10);
-                            dst[1] = (u16)((src[1] * scale) / 10);
-                            dst[2] = (u16)((src[2] * scale) / 10);
-                            dst[3] = (u16)((src[3] * scale) / 10);
-                            src += 4;
-                            dst += 4;
-                        } while (--q != 0);
-                        s32 rem = count & 3;
-                        if (rem != 0) {
-                            do {
-                                *dst = (u16)((*src * scale) / 10);
-                                src += 1;
-                                dst += 1;
-                            } while (--rem != 0);
-                        }
-                    }
-                }
-                if (avail <= (u32)0x28) {
-                    s32 pad = 0x28 - (s32)avail;
-                    if (pad > 0) {
-                        s32 q = (s32)((u32)pad >> 3);
-                        if (q != 0) {
-                            do {
-                                dst[0] = 0; dst[1] = 0; dst[2] = 0; dst[3] = 0;
-                                dst[4] = 0; dst[5] = 0; dst[6] = 0; dst[7] = 0;
-                                dst += 8;
-                            } while (--q != 0);
-                            s32 rem = pad & 7;
-                            if (rem != 0) {
-                                do {
-                                    *dst = 0;
-                                    dst += 1;
-                                } while (--rem != 0);
-                            }
-                        }
+                if (avail <= 0x28) {
+                    for (u32 j = 0; j < 0x28 - avail; j++) {
+                        *dst++ = 0;
                     }
                 }
                 WENCGetEncodeData(p + 0x30, p[0x5c] == 0, (const s16*)buf, 0x28, enc);
@@ -4955,22 +4918,20 @@ extern "C" void fn_800D16C4() {
                 s32 v = (s32)*(u32*)(p + 0x54) - 0x50;
                 *(u32*)(p + 0x54) = v;
                 if (v <= 0) {
-                    *(s32*)(p + 0x58) = neg1;
-                    *(u32*)(p + 0x50) = zero;
+                    *(s32*)(p + 0x58) = -1;
+                    *(u32*)(p + 0x50) = 0;
                 }
             } else {
-                s32 c = (s32)p[0x5e] + 1;
-                p[0x5e] = (u8)c;
-                if ((s8)(c & 0xff) > 0x12c) {
-                    *(u32*)(p + 0x50) = zero;
+                p[0x5e]++;
+                if ((s8)p[0x5e] > 0x12c) {
+                    *(u32*)(p + 0x50) = 0;
                 }
             }
             OSRestoreInterrupts(lr);
         }
-        i += 1;
-        p += 0x68;
-    } while (i < 4);
+    }
 }
+#pragma pop
 /* Initialize a remote-speaker object: install vtable lbl_8031E9C0, publish it in
  * lbl_8055DDB0, optionally open an ARC handle, and initialize 4 alarm slots. */
 /* Initialize the RemoteSpk object: install vtable, publish it as the singleton, optionally open an ARC handle, and initialize 4 alarm slots. */ extern "C" void *createRemoteSpk(void *self, s32 arcFile) {
