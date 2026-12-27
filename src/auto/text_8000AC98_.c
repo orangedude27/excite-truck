@@ -109,7 +109,7 @@ int modeIgnoresRepeatedInput(void) {
     }
 }
 
-/* sPlayerRecords: one record per player (4).  fn_8000AF1C fills `value` from the
+/* sPlayerRecords: one record per player (4).  startupGameSession fills `value` from the
  * race config and sets `override` to NO_OVERRIDE; queuePlayerGameOverride queues a one-shot
  * `override` for a player (-1 = all of them) and runGameLoopPass hands the record's
  * value to that player's object (requestCameraMode) every frame. */
@@ -209,7 +209,7 @@ extern int Abend_Log();
 #pragma small_data off
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-void fn_8000AF1C(void *arg0)
+void startupGameSession(void *arg0)
 {
   int zero = 0;
   char *config = gGameModeTable;
@@ -301,7 +301,7 @@ extern void endRaceEntry(int);
 extern char lbl_802FBEC8[];
 #pragma scheduling invalid_target
 /* Initialize subsystems and register per-slot callbacks/handlers during startup. */
-/* Shutdown counterpart of fn_8000AF1C: saves each player's last_race_cam setting back to its option slot, tears down audio/UI/manager subsystems, unregisters the HUD-reset hook and ends the race. */ void shutdownGameSession(int sceneData) {
+/* Shutdown counterpart of startupGameSession: saves each player's last_race_cam setting back to its option slot, tears down audio/UI/manager subsystems, unregisters the HUD-reset hook and ends the race. */ void shutdownGameSession(int sceneData) {
     int *record;
     int slot;
 
@@ -973,7 +973,7 @@ extern "C" void runGameLoop(void *context, int callback) {
      * frame result through the optional callback interface, handles post-frame
      * transitions, and may restart; finally tears down via context. */
     isActive = isGameActive();
-    fn_8000AF1C(context);
+    startupGameSession(context);
     requestPhysicsMode(0x1200, 0);
     if (callback != 0) {
         ((Interface *)callback)->begin();

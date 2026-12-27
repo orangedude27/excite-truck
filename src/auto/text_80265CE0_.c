@@ -71,7 +71,7 @@ extern void fn_80128668(void *);
 /* MP-client query stub: always answers 0 (false / nothing to report). */
 /* MP-client stub query: always reports the mp client as not running (0), so callers take their offline branch. */ int mpClientIsRunning(void) { return 0; }
 
-/* No-op stub: invoked in the state-0xD setup sequence of fn_8000AF1C, alongside
+/* No-op stub: invoked in the state-0xD setup sequence of startupGameSession, alongside
    the other subsystem hooks; this build leaves it empty. */
 /* No-op setup-sequence hook called during game init (after setActiveGameState, alongside setHeapVerboseFlag/resumeSoundManager/resetSoundSystem); part of the MP-client/subsystem hook cluster, empty in this build. */ void mpClientSetupStub(void) {}
 
