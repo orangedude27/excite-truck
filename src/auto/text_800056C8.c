@@ -948,7 +948,7 @@ extern f32 sin(f32);
 extern f64 lbl_80560128;
 extern f32 constFloatZero, constFloatOne, constFloatHalf;
 extern f32 dimQuadLeft, dimQuadTop, dimQuadWidth, dimQuadHeight;
-extern f32 lbl_80560150, lbl_80560154, lbl_80560158, lbl_8056015C;
+extern f32 pulseFrequency, lbl_80560154, lbl_80560158, lbl_8056015C;
 extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
 extern u32 lbl_802ED6A8[];
 extern void updateUiAnimationClock(s32);
@@ -995,7 +995,7 @@ extern "C" void fn_800066B4(void *arg0) {
     obj = *(void **)((u8 *)arg0 + 0x1C);
     if (obj) ((void (*)(void *, void *, void *, s32))hudDrawWidgetPair)(obj, base + 0x1B4, base + 0x1C0, 0);
     f = (f32)KERNEL_GetTimeMs();
-    sin(lbl_80560150 * (lbl_80560154 * f));
+    sin(pulseFrequency * (lbl_80560154 * f));
     if (*(void **)((u8 *)arg0 + 0x1C) == 0) return;
     if (isSceneActive()) now = hudFrameTickMs;
     else now = KERNEL_GetTimeMs();
