@@ -62,7 +62,7 @@ extern struct lbl_80488B88_t lbl_80488B88;
 extern void drawShadowMapPasses(s32);
 extern void fn_80203380(void*);
 extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
-#define LBL_80488B88_F ((f32*)&lbl_80488B88)
+
 extern u16 lbl_8055ECF0;
 extern f32 lbl_80563124, lbl_8056312C;
 extern void setRequestedBlendMode802D3ECC(u16);
