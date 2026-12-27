@@ -1048,8 +1048,9 @@ typedef struct ExtraDelayItem {
     float field1C;
 } ExtraDelayItem;
 
+/* Construct a credits extra_delay item: install its method table lbl_803465B8, clear field
+ * +0x14, and zero-init the delay (+0x18) and timer (+0x1C) floats. */
 void initCreditsExtraDelayItem(void *obj) {
-    /* Construct a credits extra_delay item: install its method table lbl_803465B8, clear field14, and zero-init the delay/timer floats. */
     extern char lbl_803465B8[];
     extern float lbl_80563BF0;
     ExtraDelayItem *item = (ExtraDelayItem *)obj;
@@ -1060,8 +1061,8 @@ void initCreditsExtraDelayItem(void *obj) {
     item->field1C = value;
 }
 
-/* ExtraDelay credits item: store the delay time into the float field at +0x18. */ void setCreditsExtraDelay(void *item, float extraDelay) {
-    /* ExtraDelay credits item: store the delay time into the float field at +0x18. */
+/* ExtraDelay credits item: store the delay time into the float field at +0x18. */
+void setCreditsExtraDelay(void *item, float extraDelay) {
     ((ExtraDelayItem *)item)->delay = extraDelay;
 }
 
