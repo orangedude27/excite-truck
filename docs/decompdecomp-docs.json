@@ -183,6 +183,45 @@
     }
    }
   },
+  "car-layout-resources-loading-bone-links-wheels-and-the-resou": {
+   "title": "Car layout resources: loading, bone links, wheels and the resource list",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/car-layout-resources-loading-bone-links-wheels-and-the-resou.md",
+   "updated_at": 1798410145.920034,
+   "open_to_agents": true,
+   "sha256": "dcbc3cd4836daeae8898d2709bee25b04572d90a4945c1fb38bd0184e4295740",
+   "cites": {
+    "acquireCarResource": {
+     "code": "",
+     "matched": true
+    },
+    "getCarResource": {
+     "code": "",
+     "matched": true
+    },
+    "initDefaultBoneFields": {
+     "code": "",
+     "matched": true
+    },
+    "loadCarBoneLayout": {
+     "code": "",
+     "matched": true
+    },
+    "loadCarResource": {
+     "code": "",
+     "matched": true
+    },
+    "releaseCarResource": {
+     "code": "",
+     "matched": true
+    },
+    "resourceExists": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "collision-shape-creation-ring-tube-sphr-box-polyvol": {
    "title": "Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)",
    "topic": "mechanics",
