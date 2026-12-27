@@ -4833,9 +4833,7 @@ void noOpHandlerB(void) {
 
 /* Third of the four empty default handlers at 0x80154744-0x80154750; called only
  * through the this-adjusting thunk adjustThisMinus4CallEmptyHandler (text_80156188.cpp). */
-void noOpHandlerC(void) {
-
-}
+void noOpHandlerC(void) {}
 
 /* Fourth and last of the empty default handlers at 0x80154744-0x80154750; no-op,
  * reached only through the this-adjusting thunk adjustThisMinus4CallNoOp. */
