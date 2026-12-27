@@ -897,7 +897,7 @@ extern "C" void applyHopForce(void *hopState, void *body) {
 }
 #pragma scheduling on
 extern void applyHopForce(void *, void *);
-extern float sCurrentGameTime, lbl_805623C8, lbl_805623CC, lbl_805623D4, lbl_80562410, lbl_80562414;
+extern float sCurrentGameTime, lbl_805623C8, lbl_805623CC, lbl_805623D4, sHopMinSpeedRatio, lbl_80562414;
 #pragma cplusplus on
 /* One frame of the truck's hop (jump) charge, driven by the hop state (hop: +0 request flag,
    +4 launch impulse, +8 last launch time, +0xC charge frames) and called once per frame from
@@ -926,7 +926,7 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
     {
       bodySpeed = *((float *) (((char *) body) + 0x25D4));
       speedRatio = bodySpeed / referenceSpeed;
-      if (speedRatio > lbl_80562410)
+      if (speedRatio > sHopMinSpeedRatio)
       {
         verticalSpeed = *((float *) (((char *) body) + 0x11C));
         if ((verticalSpeed > lbl_805623C8) && (verticalSpeed < (lbl_805623D4 * bodySpeed)))
