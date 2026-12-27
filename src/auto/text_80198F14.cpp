@@ -2457,7 +2457,7 @@ extern "C" s32 fn_8019DAB0(void *arg0, void *arg1)
   }
 }
 #pragma pop
-extern "C" s32 fn_8019DC04(void *arg0, void *arg1) {
+extern "C" s32 testTubeShapeContact(void *arg0, void *arg1) {
 char *__repair_addr;
 
     struct Interface {
@@ -4651,7 +4651,7 @@ extern "C" void fn_801A18D4(const void *arg0, f32 *arg1, f32 *arg2)
   arg2[2] = (f32)(f64)maxV.z;
 }
 extern "C" void aimShapeRadiusAtObject(void*, void*);
-extern "C" s32 fn_8019DC04(void*, void*);
+extern "C" s32 testTubeShapeContact(void*, void*);
 extern "C" void testShapeNodeContact(void*, s32);
 extern "C" void Abend_Log(const char*, ...);
 extern "C" const char lbl_80333650[];
@@ -4677,7 +4677,7 @@ extern "C" const char lbl_80333650[];
         resolveBoxShapeContact(object, shapeNode);
         break;
     case 'TUBE':
-        fn_8019DC04(object, shapeNode);
+        testTubeShapeContact(object, shapeNode);
         break;
     case 'GRUP':
         resolveBoxShapeContact(object, *(void**)((u8*)shapeNode + 0x17C));
