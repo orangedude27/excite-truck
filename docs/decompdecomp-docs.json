@@ -530,6 +530,45 @@
     }
    }
   },
+  "gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier": {
+   "title": "GX FIFOs: CPU and GP geometry pipelines and the sc barrier",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md",
+   "updated_at": 1798369897.2505534,
+   "open_to_agents": true,
+   "sha256": "0ccc110c3d36d46a1f42191f364ad9f24a25796133c6d758a736dbd010b8ad90",
+   "cites": {
+    "GXGetFifoPtrs": {
+     "code": "",
+     "matched": true
+    },
+    "GXSetCPUFifo": {
+     "code": "",
+     "matched": true
+    },
+    "GXSetDrawSync": {
+     "code": "",
+     "matched": true
+    },
+    "GXSetGPFifo": {
+     "code": "",
+     "matched": true
+    },
+    "PPCSync": {
+     "code": "",
+     "matched": true
+    },
+    "__GXCleanGPFifo": {
+     "code": "",
+     "matched": true
+    },
+    "__GXFifoInit": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "gx-scene-lighting": {
    "title": "GX scene lighting",
    "topic": "mechanics",
