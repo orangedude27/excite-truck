@@ -7,10 +7,11 @@ that get per-slot storage carved out of the same block.
 ## Storage and lifecycle
 
 - [initIdentInfoSystem](../src/auto/text_8000D884_.c "[[initIdentInfoSystem]]") allocates the block with `taggedMemAlloc` (tag
-  `lbl_802FC240`, size in `lbl_80558A88`), registers it with the memcard
+  `lbl_802FC240`, size `identBlockSize`), registers it with the memcard
   manager as chunk `'Idnt'` (`MemcardRegisterChunk(0x49646E74, 2, block, size,
   handleIdentInfoEvent)`), points the global `identSlots` at the block and
-  resets it ([resetIdentInfoTable](../src/auto/text_8000D884_.c "[[resetIdentInfoTable]]")), then selects and clears slots 3..0.
+  resets it ([resetIdentInfoTable](../src/auto/text_8000D884_.c "[[resetIdentInfoTable]]")), then selects and clears slots 3..0. It
+  also sets the `identInfoInitialized` flag.
 - [shutdownIdentInfoSystem](../src/auto/text_8000D884_.c "[[shutdownIdentInfoSystem]]") frees the block back to the ring allocator and
   clears `identSlots`/`identInfoBlock`.
 - `identSlots` layout (from [resetIdentInfoTable](../src/auto/text_8000D884_.c "[[resetIdentInfoTable]]")): word 0 is the active
@@ -35,7 +36,7 @@ entry+8; [getIdentSlotName](../src/auto/text_8000D884_.c "[[getIdentSlotName]]")
 - [fn\_8000D884](../src/auto/text_8000D884_.c "[[fn_8000D884]]") registers a record: it appends a 0x18-byte entry
   (tag, count, data-pointer address, per-slot size, clear callback, block
   offset) to `identRecordTable`, bumps `identRecordCount`, and grows the
-  block-size bumper `lbl_80558A88` by `count * 4`. The one known caller
+  block-size bumper `identBlockSize` by `count * 4`. The one known caller
   registers the driver record `'Drvr'` with `sVehicleSlotTable`
   (size 0x960, callback `refreshVehicleSlotColors`) in
   text_80016354_.c.
