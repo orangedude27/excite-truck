@@ -728,7 +728,10 @@ void prepareC4TextureForGx(void *arg0, int arg1) {
 }
 #pragma unroll reset
 extern char lbl_8034C5AC[];
-/* Prepares a C8 (8bpp paletted) drgc source texture for GX in place: byte-swaps its 256-entry RGBA8888 palette, then reorders the linear image into GX 4x8 tiles through a temporary buffer. */ /* Prepares an 8-bit paletted (C8) drgc source texture for GX in place: byte-swaps the 256-entry RGBA8888 palette, then rewrites the linear image into GX 4x8 tiled order through a temporary copy. arg1 is unused (shared C4/C8 dispatch signature). */ void prepareC8TextureForGx(void *textureSource, int formatTag)
+/* Prepares an 8-bit paletted (C8) drgc source texture for GX in place: byte-swaps the
+   256-entry RGBA8888 palette, then rewrites the linear image into GX 4x8 tiled order
+   through a temporary copy. formatTag is unused (shared C4/C8 dispatch signature). */
+void prepareC8TextureForGx(void *textureSource, int formatTag)
 {
   void **textureData = *((void ***) (((char *) textureSource) + 0x2c));
   int width = *((int *) (((char *) textureSource) + 0x24));
