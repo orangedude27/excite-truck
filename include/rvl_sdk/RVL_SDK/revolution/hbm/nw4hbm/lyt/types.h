@@ -435,6 +435,9 @@ private:
     /* 0x03 */ u8 ref1;
 };
 
+/* Layout blend state: a GX blend mode plus source/destination factors and a
+ * logic op, set as a unit by Set() and copied by operator= (emitted out-of-line
+ * as __as__Q36nw4hbm3lyt9BlendModeFRCQ36nw4hbm3lyt9BlendMode). */
 class BlendMode {
 public:
     BlendMode() { Set(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET); }
