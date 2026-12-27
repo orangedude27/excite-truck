@@ -117,12 +117,12 @@ SurfRec *surfaceRecAt(int recIndex) {
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Look up a surface type name in the 13-entry table sSurfaceTypeTable
-   ({name,value}: default->100, concrete->101, metal->105, plastic->106,
-   rubber->107, wood->108, hay->110, water->111, powerup/glass?->1000,
-   magic_concrete/dirt?->114, tree/grass?->115, tree_fragile/mud?->116,
-   spring/sand?->1002). Copies the table to the stack, returns the matching
-   value on a case-insensitive match, or panics with sInvalidSurfaceTypeMsg
-   "surftype: invalid surface type '%s'" and returns 100. */
+     ({name,value}: default->100, concrete->101, metal->105, plastic->106,
+     rubber->107, wood->108, wall->110, hay->111, powerup->1000,
+     magic_concrete->114, tree->115, tree_fragile->116, spring->1002).
+     Copies the table to the stack, returns the matching value on a
+     case-insensitive match, or panics with sInvalidSurfaceTypeMsg
+     "surftype: invalid surface type '%s'" and returns 100. */
 int surfaceTypeFromName(const char *surfaceName) {
     struct SurfaceTypeEntry {
         const char *name;
