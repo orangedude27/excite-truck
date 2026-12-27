@@ -9,7 +9,7 @@ extern double fabs(double);
 extern double __fabs(double);
 extern double mslSqrt(float);
 extern double atan2Thunk(float, float);
-extern const float lbl_805612B8;
+extern const float slerpZeroConst;
 extern const float lbl_805612BC;
 extern const float lbl_805612C0;
 extern float s_floatEpsilon[];
@@ -29,7 +29,7 @@ void slerpQuat(float *out, float *a, const float *b, float t)
   float u;
 
   d = a[3] * b[3] + a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  if (d < lbl_805612B8)
+  if (d < slerpZeroConst)
   {
     d = -d;
     a[0] = a[0] * lbl_805612BC;
