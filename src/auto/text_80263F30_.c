@@ -281,8 +281,9 @@ extern unsigned char creditsItemList[];
 #pragma pop
 
 #pragma scheduling invalid_target
-/* Initialize an object: set its vtable-like base pointer, store an initial field value, then install a callback and mode. */
-/* Initializes a type-8 credits page item (callback entry): default name, the uiAnime script get/set callback at +8, flags 2 (update phase). */ void initCreditsCallbackItem(void *object) {
+/* Initializes a type-8 credits page item (callback entry): default name at +0, type 8, the
+ * uiAnime script get/set callback at +8 and flags 2 at +0xC (update phase). */
+void initCreditsCallbackItem(void *object) {
     *(void **)object = &lbl_8055C458;
     assignCreditsItemType(object, 8);
     *(void (**)(void))((char *)object + 8) = uiAnimeScriptGetSetValue;
@@ -456,10 +457,15 @@ void updateCreditsTimer(void *obj) {
 #undef sZeroFloor
 }
 
-#pragma push
-#pragma processor gekko
-#pragma scheduling on
-#pragma use_lmw_stmw off
+#pragma dont_inline off
+#pragma cplusplus on
+extern "C" int lbl_802FA700[];
+extern "C" int lbl_80346364[];
+extern "C" int lbl_80346678[];
+extern "C" char lbl_8055C490[4];
+extern "C" void *ArtSetGet(const char *);
+extern "C" void *operatorNewArray(int, void *);
+#pragma opt_propagation off
 void *fn_802646D0(void *arg0)
 {
   extern int lbl_802FA700[];
@@ -475,7 +481,7 @@ void *fn_802646D0(void *arg0)
   struct SparkArray
   {
     void *items;
-    unsigned int count;
+    int count;
     int capacity;
     void *items2;
   };
@@ -589,7 +595,7 @@ void *fn_802646D0(void *arg0)
   gCurrentCreditsPage = arg0;
   return arg0;
 }
-#pragma pop
+#pragma opt_propagation on
 
 #pragma dont_inline off
 /* Destructor-like cleanup for the credits page object built by fn_802646D0: clears the current-page
@@ -809,8 +815,8 @@ extern "C" void fn_80264D5C(void *arg0) {
                     i++;
                     p->vel.x += gravity.x * dt;
                     p->vel.y += gravity.y * dt;
-                    p->pos.x += p->vel.x * dt;
-                    p->pos.y += p->vel.y * dt;
+                    p->pos.x = p->pos.x + (float)((double)p->vel.x * (double)dt);
+                    p->pos.y = p->pos.y + (float)((double)p->vel.y * (double)dt);
                     p->a10 += p->a14 * dt;
                 }
             }
