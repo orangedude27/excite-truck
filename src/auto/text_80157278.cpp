@@ -2602,44 +2602,44 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     f32 timer;
     s32 carState = *(const s32 *)((const u8 *)player + 0x2620);
     if (carState > 0) {
-        *(f32 *)(trackerBytes + 0x270) = *(f32 *)(trackerBytes + 0x270) + FRAME_TIME;
+        self->mAccruedTime270 = self->mAccruedTime270 + FRAME_TIME;
     } else {
-        *(f32 *)(trackerBytes + 0x270) = F32_ZERO;
+        self->mAccruedTime270 = F32_ZERO;
     }
-    if (*(u8 *)(trackerBytes + 0x26c) != 0) {
-        *(s32 *)(trackerBytes + 0x274) = *(s32 *)(trackerBytes + 0x274) + 1;
-        *(s32 *)(trackerBytes + 0x278) = *(s32 *)(trackerBytes + 0x278) + 1;
+    if (self->mJumpFlag26C != 0) {
+        self->mComboLevel274 = self->mComboLevel274 + 1;
+        self->mPendingJumps278 = self->mPendingJumps278 + 1;
         register f32 resetMultiplier = 1.0f;
-        *(u8 *)(trackerBytes + 0x26c) = clear;
-        for (step = 0; step < *(s32 *)(trackerBytes + 0x274); step++) {
+        self->mJumpFlag26C = clear;
+        for (step = 0; step < self->mComboLevel274; step++) {
             *(s32 *)(trackerBytes + 0x264) = *(s32 *)(trackerBytes + 0x264) + 1;
             *(s32 *)(trackerBytes + 0x260) = *(s32 *)(trackerBytes + 0x260) + 1;
-            *(f32 *)(trackerBytes + 0x254) = *(f32 *)(trackerBytes + 0x250);
-            *(f32 *)(trackerBytes + 0x25c) = resetMultiplier;
+            self->m254 = self->mGain250;
+            self->mProgress25C = resetMultiplier;
             self->v32();
-            if (*(s32 *)(trackerBytes + 0x248) != 0 && *(void **)(trackerBytes + 0x268) != 0) {
-                *(s32 *)(*(u8 **)(trackerBytes + 0x268) + 8) = clear;
+            if (self->mStepFlag248 != 0 && self->mInstance268 != 0) {
+                *(s32 *)((u8 *)self->mInstance268 + 8) = clear;
             }
         }
     }
-    recordCount = *(s32 *)(trackerBytes + 0xc);
+    recordCount = self->mCount;
     currentRecord = self->v23();
     if (currentRecord == recordCount - 1) {
-        *(s32 *)(trackerBytes + 0x274) = 1;
+        self->mComboLevel274 = 1;
     }
-    if (*(f32 *)(trackerBytes + 0x270) > BONUS_AWARD_TIME) {
-        register s32 pendingCount = *(s32 *)(trackerBytes + 0x278);
-        *(s32 *)(trackerBytes + 0x274) = clear;
+    if (self->mAccruedTime270 > BONUS_AWARD_TIME) {
+        register s32 pendingCount = self->mPendingJumps278;
+        self->mComboLevel274 = clear;
         if (pendingCount > 0) {
-            ((void (*)(void *, s32, s32))pushAwardStatEvent)((void *)0x50204, *(s32 *)(trackerBytes + 4), pendingCount);
-            *(s32 *)(trackerBytes + 0x278) = clear;
+            ((void (*)(void *, s32, s32))pushAwardStatEvent)((void *)0x50204, self->m4, pendingCount);
+            self->mPendingJumps278 = clear;
         }
     }
-    timer = *(f32 *)(trackerBytes + 0x254) - 0.0166834f;
-    *(u8 *)(trackerBytes + 0x26c) = 0;
-    *(f32 *)(trackerBytes + 0x254) = floatMax(0.0f, timer);
+    timer = self->m254 - 0.0166834f;
+    self->mJumpFlag26C = 0;
+    self->m254 = floatMax(0.0f, timer);
     if (getCarStateCounter((void *)player) == 0 && self->v37() == 0) {
-        *(f32 *)(trackerBytes + 0x254) = floatMax(*(f32 *)(trackerBytes + 0x254), BONUS_MIN_TIME);
+        self->m254 = floatMax(self->m254, BONUS_MIN_TIME);
     }
     scoredValue = F32_ZERO;
     atLastRecord = 0;
@@ -2648,7 +2648,7 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
         currentRecord = self->v23();
         if (currentRecord == lastRecord) atLastRecord = 1;
     }
-    if (isNearlyZero(*(f32 *)(trackerBytes + 0x254)) || atLastRecord) {
+    if (isNearlyZero(self->m254) || atLastRecord) {
         if (*(s32 *)(trackerBytes + 0x264) > 0) scoredValue = ((f32 (*)(void *, void *))finalizeBonusAccumulator)(trackerArg, (void *)player);
         if (!atLastRecord) flushPendingBonusEvent((Unk8015A368C *)trackerArg);
     } else if (*(s32 *)(trackerBytes + 0x264) > 0) {
