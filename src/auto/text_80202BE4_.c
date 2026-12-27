@@ -798,31 +798,25 @@ extern void gxSetDrawState(void*);
     #undef EnvMapSlot
 }
 
-/* No-op stub in the rendering group: called during the scene draw sequence but does nothing. */
 /* Empty no-op hook called during the scene draw sequence in drawPlayerScene. */ void noopSceneDrawHook(void) {
 
 }
 
-/* When scene state (sShadowMapModeState) equals 2 -- isNotShadowMapMode is false for that value
- * -- resolve the shadow/SWL map's texture-slot record via Texture_BindShadowMap.
- * sShadowMapTexture is that map's texture-slot index. */
-/* In the shadow-map scene state, bind the shadow/SWL map's render-target texture slot. */ void bindShadowMapTexture(void) {
+/* In the shadow-map scene state (sShadowMapModeState == 2, i.e. isNotShadowMapMode() false),
+ * bind the shadow/SWL map's render-target texture slot, sShadowMapTexture. */ void bindShadowMapTexture(void) {
     if (isNotShadowMapMode() == 0) {
         Texture_BindShadowMap(sShadowMapTexture);
     }
 }
 
-/* Draw the shadow/SWL map passes when sShadowMapEnabled is set; nothing happens otherwise. */ void drawShadowMapIfEnabled(void) {
-    /* If the shadow-map enable flag is set, run the shadow/SWL map work for the current map slot. */
+/* Draw the shadow/SWL map passes for the current map slot when sShadowMapEnabled is set; nothing happens otherwise. */ void drawShadowMapIfEnabled(void) {
     if (sShadowMapEnabled == 0) {
         return;
     }
     drawShadowMapPasses(sShadowMapTexture);
 }
 
-/* Empty hook closing the scene draw group, right after the shadow/SWL-map pass
- * drawShadowMapIfEnabled: the shipped game leaves it a bare `blr`. */
-/* Empty hook closing the scene draw group after drawShadowMapIfEnabled. */ void endSceneDrawGroupHook(void) {
+/* Empty hook closing the scene draw group right after drawShadowMapIfEnabled: the shipped game leaves it a bare `blr`. */ void endSceneDrawGroupHook(void) {
 
 }
 
