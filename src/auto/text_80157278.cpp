@@ -96,7 +96,8 @@ public:
   s32 m4;
   u8* mRecords;      // 0x08: mCount records, 0x38 bytes each
   s32 mCount;        // 0x0C: number of records
-  u8 mPad10[0x23C];
+  u8 mPad10[0x238];
+  s32 mStepFlag248;  // 0x248: nonzero enables the per-step instance clear
   f32 mLevel24C;     // progress the counters have to pass
   f32 mGain250;      // scales the value read for the current record
   f32 m254;
