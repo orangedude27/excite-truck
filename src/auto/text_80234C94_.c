@@ -48,11 +48,6 @@ static inline void CatStrC(const char *src, int n, char *dst) {
     while (*dst != 0) { n--; dst++; }
     if (n > 0) CopyStrB(s, n, dst);
 }
-/* Temporary compat aliases for the old address-suffixed helper names; removed
- * once ArtSetGet's call sites use the new names. */
-#define CopyStrB_8023512C CopyStrB
-#define CopyStrI_8023512C CopyStrI
-#define CatStrC_8023512C CatStrC
 extern void *operatorNew(int, const char *);
 /* One picture of an art set, 0x1C bytes: the six floats of its row in the
  * "gArt" resource table (ArtSet_loadPictures) -- the texture rectangle
