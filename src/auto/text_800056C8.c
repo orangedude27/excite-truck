@@ -948,7 +948,7 @@ extern f32 sin(f32);
 extern f64 lbl_80560128;
 extern f32 constFloatZero, constFloatOne, constFloatHalf;
 extern f32 dimQuadLeft, dimQuadTop, dimQuadWidth, dimQuadHeight;
-extern f32 pulseFrequency, msToSeconds, menuAnimFadeSeconds, lbl_8056015C;
+extern f32 pulseFrequency, msToSeconds, menuAnimFadeSeconds, menuAnimClockWindow;
 extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
 extern u32 lbl_802ED6A8[];
 extern void updateUiAnimationClock(s32);
@@ -1001,7 +1001,7 @@ extern "C" void fn_800066B4(void *arg0) {
     else now = KERNEL_GetTimeMs();
     temp = msToSeconds * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
     f = temp;
-    if (f < lbl_8056015C) updateUiAnimationClock(1);
+    if (f < menuAnimClockWindow) updateUiAnimationClock(1);
     t0 = (f - constFloatZero) / menuAnimFadeSeconds;
     *(struct Table *)table = *(struct Table *)lbl_802ED6A8;
     t0 = constFloatOne < t0 ? constFloatOne : t0;
