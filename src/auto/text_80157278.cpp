@@ -2089,6 +2089,15 @@ extern "C" f32 finalizeBonusAccumulator(void*);
 extern "C" s32 getCarStateCounter(void*);
 extern "C" f32 lbl_805617A0, lbl_805617A4, lbl_805617A8;
 #pragma scheduling invalid_target
+/* One frame of the tree-run bonus tracker. It clears the started latch (+0x2D1, set by
+   startTreeRunBonusTracker) once the player has stopped for more than 10 s, then scores at
+   most one recorded tree-run event per frame: of the eight {id, time, flag} entries at
+   +0x26C, the oldest entry whose flag is clear and which was recorded more than 0.1 s ago
+   is marked handled, the tracker's display object (+0x2D8) is told to show 0.8 and one
+   bonus is scored through the usual counters/window/v32() hooks. The +0x2CC status bits are
+   maintained from the player's speed and car state counter, and the frame ends by decaying
+   the hold timer and finalizing or parking the accumulator like the other trackers.
+   Returns the value scored this frame. */
 extern "C" f32 updateTreeRunBonusTracker(void* a, void* arg1, void* arg2) {
     u8* player = (u8*)arg1;
     u8* p = (u8*)a;
