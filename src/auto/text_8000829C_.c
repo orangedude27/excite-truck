@@ -17,7 +17,11 @@ struct Hdr {
     struct Init init;
     char pad[0x1F0];
 };
-void fn_8000829C(void) {
+#pragma push
+#pragma scheduling 603
+#pragma pool_data on
+#pragma opt_propagation off
+void initRaceEventMessages(void) {
     register int *src = (int *)lbl_802FB6E0;
     register int *dst = (int *)lbl_8034EF20;
     fn_8000D838(&lbl_8055D358);
@@ -39,3 +43,4 @@ void fn_8000829C(void) {
     initLocalizedMessage(dst + 0x9E, src + 0x7A);
     initLocalizedMessage(dst + 0xA1, src + 0x7F);
 }
+#pragma pop
