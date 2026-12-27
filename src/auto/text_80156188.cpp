@@ -147,10 +147,8 @@ extern "C" s32 boundedSprintf(s32, s32, const char *, ...);
 extern "C" s32* getSceneState();
 extern "C" void* getContestSlotEntry(s32);
 #pragma dont_inline getContestParamTable
-/* Return the manager object (offset 0x20) of the current contest entry record, indexed by *getSceneState() through getContestSlotEntry. */ s32 getContestParamTable(void) {
-    // Returns the current manager object (used as a text manager, config reader, etc.): reads a slot index
-    // from the global pointed to by getSceneState, indexes the table of 0x28-byte records at contestEntryTable
-    // through getContestSlotEntry, and returns the object pointer stored at offset 0x20 of that record.
+/* Return the manager object (offset 0x20) of the current contest entry record: read a slot index from the global pointed to by getSceneState, index the table of 0x28-byte records through getContestSlotEntry, return the object pointer at offset 0x20 of that record. */
+s32 getContestParamTable(void) {
     return *(s32*)((char*)getContestSlotEntry(*getSceneState()) + 0x20);
 }
 
