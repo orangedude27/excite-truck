@@ -835,7 +835,9 @@ extern "C" void updateCreditsParticles(void *arg0) {
 }
 #pragma cplusplus off
 #pragma pop
-/* C-linkage virtual-dispatch thunk: invoke the object's virtual method at vtable +0x1c (the sixth entry after the vtable header). */ extern "C" void callObjectVirtualSlot1C(void *object) {
+/* C-linkage virtual-dispatch thunk: invoke the object's virtual method at vtable +0x1C (the sixth
+ * entry after the vtable header). */
+extern "C" void callObjectVirtualSlot1C(void *object) {
     struct Dummy {
         virtual void f0();
         virtual void f1();
