@@ -4687,7 +4687,7 @@ extern "C" const char lbl_80333650[];
         break;
     }
 }
-extern "C" void fn_801A1B9C(void* arg0) {
+extern "C" void testCapsuleShapeContact(void* arg0) {
     struct V3 {
         f32 x, y, z;
     };
