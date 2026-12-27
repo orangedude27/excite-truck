@@ -285,6 +285,8 @@ void drDrawSurfLayout14(struct SurfDraw *surface) {
 #pragma pop
 
 #pragma opt_propagation off
+/* Layout-19 drawer: rebuild positions by displacing each vertex along the two
+ * cpuLightParams directions indexed at +0xC/+0xD with the u8 weights at +0xE/+0xF. */
 void drDrawSurfLayout19(void *arg0) {
     extern f32 cpuLightParams[];
     extern s32 gxAllocDisplayListBuffer(s32);
