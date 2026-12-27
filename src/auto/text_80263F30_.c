@@ -1258,7 +1258,7 @@ void updateFadeInTrail(void) {
 
 extern int runDescriptorUiFlow();
 extern int uiFlowFooter[5];
-extern int lbl_802FA73C[5];
+extern int fadeInDescriptor[5];
 __declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
 extern void startFadeInTrail(void);
@@ -1270,7 +1270,7 @@ void startFadeIn(void)
     /* Runs the "fade_in" UI flow: builds a two-entry menu on the stack — entry 0 fires
      * startFadeInTrail (activates the "fade_in" trail), entry 1 fires updateFadeInTrail
      * (ticks the trail and sets the fade-completion flags when it is done) — copies the
-     * rodata descriptor template at lbl_802FA73C, stamps the menu pointer into slot 1,
+     * rodata descriptor template at fadeInDescriptor, stamps the menu pointer into slot 1,
      * and hands it to runDescriptorUiFlow. */
     struct Header
     {
@@ -1309,7 +1309,7 @@ void startFadeIn(void)
     fadeInMenu.footer.v[2] = uiFlowFooter[2];
     fadeInMenu.footer.v[3] = uiFlowFooter[3];
     fadeInMenu.footer.v[4] = uiFlowFooter[4];
-    descriptor = *(struct Header *)lbl_802FA73C;
+    descriptor = *(struct Header *)fadeInDescriptor;
     descriptor.v[1] = (int)&fadeInMenu;
     runDescriptorUiFlow(descriptor.v, -999, -999, 1);
 }
