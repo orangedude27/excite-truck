@@ -1161,7 +1161,7 @@ extern void Credits_BuildItem(void *, void *);
 extern void setCreditsValFileName(void *);
 extern int runDescriptorUiFlow();
 extern char creditsPageItemsTag[], aCreditsValName[];
-__declspec(section ".sdata") extern char lbl_8055C498[];
+__declspec(section ".sdata") extern char creditsItemEntryName[];
 __declspec(section ".sdata") extern char lbl_8055C4A0[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -1196,7 +1196,7 @@ extern "C" int showCreditsPage(void *valueList) {
     int capacity;
 
     while ((entry = ((ValList *)valueList)->getItem(countIdx)) != 0) {
-        if (stricmp(((ValEntry *)entry)->getName(), lbl_8055C498) == 0) {
+        if (stricmp(((ValEntry *)entry)->getName(), creditsItemEntryName) == 0) {
             itemCount++;
         }
         countIdx++;
@@ -1208,7 +1208,7 @@ extern "C" int showCreditsPage(void *valueList) {
     itemCount = 0;
     fillIdx = 0;
     while ((entry = ((ValList *)valueList)->getItem(fillIdx)) != 0) {
-        if (stricmp(((ValEntry *)entry)->getName(), lbl_8055C498) == 0) {
+        if (stricmp(((ValEntry *)entry)->getName(), creditsItemEntryName) == 0) {
             Credits_BuildItem((char *)pageItems + itemCount++ * 0x14, entry);
         }
         fillIdx++;
