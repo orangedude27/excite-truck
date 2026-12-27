@@ -1407,6 +1407,33 @@
     }
    }
   },
+  "tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor": {
+   "title": "Tagged debug heap: free thunks, rings and the MemStream cursor wrappers",
+   "topic": "other",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md",
+   "updated_at": 1798366350.2051878,
+   "open_to_agents": true,
+   "sha256": "6c40772ff28ae31405a9acc0571c3d2c883c9ce038d7477ca3e08bec2bf1ea0c",
+   "cites": {
+    "MemStreamPtr_destroy": {
+     "code": "",
+     "matched": true
+    },
+    "MemStreamPtr_write": {
+     "code": "",
+     "matched": true
+    },
+    "MemStream_create": {
+     "code": "",
+     "matched": true
+    },
+    "fn_80128668": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "unit-ctors-initializers-and-the-static-destructor-chain": {
    "title": "Unit .ctors initializers and the static-destructor chain",
    "topic": "build",
