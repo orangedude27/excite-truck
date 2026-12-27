@@ -2323,7 +2323,7 @@ extern float __fabsf(float);
   extern int defaultProxer;
   extern void setTruckSteerValue(void *, float);
   extern void setTruckStateFlag260D(int, int);
-  extern void fn_80136EA4(int, int);
+  extern void sortProxerRowIndices(int, int);
   extern void setProxerRowActive(int, int, int);
 #pragma scheduling invalid_target
 /* Clear truck control fields and deactivate its proximity-table row for an inactive racer controller. */
@@ -2332,7 +2332,7 @@ extern float __fabsf(float);
     setTruckSteeringField25E0(*(int *)((char *)controller + 0x294), 0.0f);
     setTruckSteerValue(*(void **)((char *)controller + 0x294), 0.0f);
     setTruckStateFlag260D(*(int *)((char *)controller + 0x294), 0);
-    fn_80136EA4(defaultProxer, *(int *)((char *)controller + 0x290));
+    sortProxerRowIndices(defaultProxer, *(int *)((char *)controller + 0x290));
     setProxerRowActive(defaultProxer, *(int *)((char *)controller + 0x290), 0);
 }
       extern int getDeitySlotCount(void);
@@ -2917,7 +2917,7 @@ void fn_80196DC4(void *arg0)
   *((float *) (obj + 0xD4)) = x;
   *((u8 *) (obj + 0x11C)) = 0;
   *((float *) (obj + 0x120)) = w;
-  ((void (*)(int, int, float, float, float, float)) fn_80136EA4)(defaultProxer, *((int *) (obj + 0x290)), v, -1000.0f, x, negx);
+  ((void (*)(int, int, float, float, float, float)) sortProxerRowIndices)(defaultProxer, *((int *) (obj + 0x290)), v, -1000.0f, x, negx);
   src = (int *) lbl_802F9578;
   c0 = src[0]; c1 = src[1]; c2 = src[2];
   zero = 0.0f;
@@ -3240,109 +3240,149 @@ extern void handleSlotCountOverflow(void *);
 #pragma use_lmw_stmw off
 void fn_8019743C(AIDriver *o, void *arg1) {
     float *out = (float *)arg1;
-    float diff=gLevelMin, scale, limit, f, t, v;
+    float diff = gLevelMin, scale, limit, f, t, v;
     AISideData *side;
-    int decay=1, active=0, fw, sw, md;
-    if(o->secondarySide.active || o->primarySide.active) active=1;
-    if(active) {
+    int decay = 1, active = 0, fw, sw, md;
+    if (o->secondarySide.active || o->primarySide.active) active = 1;
+    if (active) {
         handleSlotCountOverflow(o);
-        if(o->primarySide.active) {
-            { float a=o->primarySide.data.vel; float m=lbl_8056215C*a; float pos=m+o->primarySide.data.pos; float margin=lbl_805621DC+lbl_8055A488; float pp=o->baseHeight+pos; limit=margin+pp; }
-            f=o->leftBound;
-            f = f>limit ? f : limit;
-            o->leftBound=f;
+        if (o->primarySide.active) {
+            {
+                float a = o->primarySide.data.vel;
+                float m = 0.5f * a;
+                float pos = o->primarySide.data.pos + m;
+                float margin = 0.61f + lbl_8055A488;
+                float pp = o->baseHeight + pos;
+                limit = margin + pp;
+            }
+            f = o->leftBound;
+            f = f > limit ? f : limit;
+            o->leftBound = f;
         }
-        if(o->secondarySide.active) {
-            { float a=o->secondarySide.data.vel; float m=lbl_8056215C*a; float pos=m+o->secondarySide.data.pos; float pp=o->baseHeight+pos; float margin=lbl_805621DC+lbl_8055A488; limit=pp-margin; }
-            f=o->rightBound;
-            f = f<limit ? f : limit;
-            o->rightBound=f;
+        if (o->secondarySide.active) {
+            {
+                float a = o->secondarySide.data.vel;
+                float m = 0.5f * a;
+                float pos = o->secondarySide.data.pos + m;
+                float pp = o->baseHeight + pos;
+                float margin = 0.61f + lbl_8055A488;
+                limit = pp - margin;
+            }
+            f = o->rightBound;
+            f = f < limit ? f : limit;
+            o->rightBound = f;
         }
-        t=o->avoidDelta;
-        if(t>gLevelMin) {
-            limit=o->baseHeight+t; f=o->leftBound;
-            f = f>limit ? f : limit;
-            o->leftBound=f;
-        } else if(t<gLevelMin) {
-            limit=o->baseHeight+t; f=o->rightBound;
-            f = f<limit ? f : limit;
-            o->rightBound=f;
+        t = o->avoidDelta;
+        if (t > gLevelMin) {
+            limit = o->baseHeight + t;
+            f = o->leftBound;
+            f = f > limit ? f : limit;
+            o->leftBound = f;
+        } else if (t < gLevelMin) {
+            limit = o->baseHeight + t;
+            f = o->rightBound;
+            f = f < limit ? f : limit;
+            o->rightBound = f;
         }
-        side=0; fw=0;
-        scale=lbl_80562174;
-        if(o->rightBound<o->leftBound) {
-            if(o->primarySide.active && o->secondarySide.active) {
-                fw=o->primarySide.data.carId;
-                sw=(unsigned char)releaseCarFromDriverSlot(o,o->secondarySide.data.carId);
-                sw|=((unsigned char)releaseCarFromDriverSlot(o,fw))<<1;
-                if(sw && sw!=3) {
-                    sw=(sw>>1)&1;
-                    if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
-                    fw=side->carId;
-                    md=((int (*)(void *, int))getSlotDriverMode)(o,fw);
-                    fw=((int (*)(void *, int, int))assignCarToDriverSlot)(o,fw,md)==0;
+        fw = 0;
+        side = 0;
+        scale = 2.0f;
+        if (o->rightBound < o->leftBound) {
+            if (o->primarySide.active && o->secondarySide.active) {
+                int a, b;
+                fw = o->primarySide.data.carId;
+                a = (unsigned char)releaseCarFromDriverSlot(o, o->secondarySide.data.carId);
+                b = (unsigned char)releaseCarFromDriverSlot(o, fw);
+                sw = (b << 1) | a;
+                if (sw && sw != 3) {
+                    sw = (sw >> 1) & 1;
+                    if (sw) side = &o->secondarySide.data;
+                    else side = &o->primarySide.data;
+                    fw = side->carId;
+                    md = ((int (*)(void *, int))getSlotDriverMode)(o, fw);
+                    fw = ((int (*)(void *, int, int))assignCarToDriverSlot)(o, fw, md) == 0;
                 } else {
-                    if((sw&2) && ((int (*)(void *, int))getSlotDriverMode)(o,o->primarySide.data.carId)) { sw=1; md=1; }
-                    else if((sw&1) && ((int (*)(void *, int))getSlotDriverMode)(o,o->secondarySide.data.carId)) {sw=0; md=1;}
-                    else {sw=1;md=0;}
-                    if(sw) side=&o->secondarySide.data; else side=&o->primarySide.data;
-                    fw=((int (*)(void *, int, int))assignCarToDriverSlot)(o,side->carId,md)==0;
+                    if ((sw & 2) && ((int (*)(void *, int))getSlotDriverMode)(o, o->primarySide.data.carId)) {
+                        sw = 1;
+                        md = 1;
+                    } else if ((sw & 1) && ((int (*)(void *, int))getSlotDriverMode)(o, o->secondarySide.data.carId)) {
+                        sw = 0;
+                        md = 1;
+                    } else {
+                        sw = 1;
+                        md = 0;
+                    }
+                    if (sw) side = &o->secondarySide.data;
+                    else side = &o->primarySide.data;
+                    fw = ((int (*)(void *, int, int))assignCarToDriverSlot)(o, side->carId, md) == 0;
                 }
             } else {
-                sw=!o->primarySide.active;
-                if(o->primarySide.active) side=&o->primarySide.data; else side=&o->secondarySide.data;
-                fw=((int (*)(void *, int, int))assignCarToDriverSlot)(o,side->carId,1)==0;
+                sw = !o->primarySide.active;
+                if (o->primarySide.active) side = &o->primarySide.data;
+                else side = &o->secondarySide.data;
+                fw = ((int (*)(void *, int, int))assignCarToDriverSlot)(o, side->carId, 1) == 0;
             }
-            if(sw) o->rightBound=o->leftBound;
-            else o->leftBound=o->rightBound;
+            if (sw) o->rightBound = o->leftBound;
+            else o->leftBound = o->rightBound;
         } else {
-            if(o->primarySide.active && (unsigned char)releaseCarFromDriverSlot(o,o->primarySide.data.carId)) scale*=lbl_80562174;
-            if(o->secondarySide.active && (unsigned char)releaseCarFromDriverSlot(o,o->secondarySide.data.carId)) scale*=lbl_80562174;
+            if (o->primarySide.active && (unsigned char)releaseCarFromDriverSlot(o, o->primarySide.data.carId)) scale *= 2.0f;
+            if (o->secondarySide.active && (unsigned char)releaseCarFromDriverSlot(o, o->secondarySide.data.carId)) scale *= 2.0f;
         }
-        if(fw) { t=side->dist; if(o->unk2FD || t<lbl_805621DC) o->flags|=0x40; }
-        t=o->baseHeight+lbl_8056215C*o->heightRate;
-        f=o->leftBound;
-        if(t<f) diff=f-t;
-        else { f=o->rightBound; if(t>f) diff=f-t; }
-        if((float)__fabs(diff)>lbl_80562148) {
-            if(isRacerSlotInactive(o->sideCarId)) {
-                o->flags|=0x40;
-                out[2]-=lbl_80562170;
+        if (fw) {
+            t = side->dist;
+            if (o->unk2FD || t < 0.61f) o->flags |= 0x40;
+        }
+        t = o->baseHeight + 0.5f * o->heightRate;
+        f = o->leftBound;
+        if (t < f) diff = f - t;
+        else {
+            f = o->rightBound;
+            if (t > f) diff = f - t;
+        }
+        if ((float)__fabs(diff) > lbl_80562148) {
+            if (isRacerSlotInactive(o->sideCarId)) {
+                o->flags |= 0x40;
+                out[2] -= lbl_80562170;
             }
-            o->avoidOffset=o->baseHeight+diff;
-            o->avoidDelta=gLevelMin;
-            t=(float)__fabs(diff)/lbl_805621DC;
-            f=gLevelMax; f=f<t?f:t;
-            f=f>gLevelMin?f:gLevelMin;
-            v=o->avoidBlend;
-            if(v<f) {t=gLevelMax-lbl_80562148*scale; o->avoidBlend=f+t*t*(v-f);}
-            else o->avoidBlend=f+lbl_80562270*(v-f);
-            decay=0;
-        } else o->avoidDelta=gLevelMin;
-    } else o->avoidDelta=gLevelMin;
-    if(o->avoidBlend>lbl_80562274) {
-        volatile int blending = (o->currentTime - o->crossStartTime) < lbl_805621C0;
+            o->avoidOffset = o->baseHeight + diff;
+            o->avoidDelta = gLevelMin;
+            t = (float)__fabs(diff) / 0.61f;
+            f = gLevelMax;
+            f = f < t ? f : t;
+            f = f > gLevelMin ? f : gLevelMin;
+            v = o->avoidBlend;
+            if (v < f) {
+                t = gLevelMax - lbl_80562148 * scale;
+                o->avoidBlend = f + t * t * (v - f);
+            } else {
+                o->avoidBlend = f + lbl_80562270 * (v - f);
+            }
+            decay = 0;
+        } else o->avoidDelta = gLevelMin;
+    } else o->avoidDelta = gLevelMin;
+    if (o->avoidBlend > 0.05f) {
+        volatile int blending = (o->currentTime - o->crossStartTime) < 1.5f;
         float ef = o->avoidOffset;
-        float xx = o->originX+o->rightDirX*ef;
-        o->steeringOverride=1;
+        float xx = o->originX + o->rightDirX * ef;
+        o->steeringOverride = 1;
         {
-            float yy = o->originY+o->rightDirY*ef;
+            float yy = o->originY + o->rightDirY * ef;
             float ee = o->avoidBlend;
             float o0 = out[0];
             float o1 = out[1];
-            float n1 = o1 + ee*(yy-o1);
-            float n0 = o0 + ee*(xx-o0);
+            float n1 = o1 + ee * (yy - o1);
+            float n0 = o0 + ee * (xx - o0);
             float buf[2];
             double dd;
             volatile float va0, va1, vb0, vb1;
             va0 = xx; va1 = yy; vb0 = xx; vb1 = yy;
-            buf[0]=n0; buf[1]=n1;
-            dd=*(double *)buf;
-            out[0]=((float *)&dd)[0];
-            out[1]=((float *)&dd)[1];
+            buf[0] = n0; buf[1] = n1;
+            dd = *(double *)buf;
+            out[0] = ((float *)&dd)[0];
+            out[1] = ((float *)&dd)[1];
         }
     }
-    if(decay) o->avoidBlend*=lbl_80562278;
+    if (decay) o->avoidBlend *= 0.972196f;
 }
 #pragma pop
 
@@ -4203,7 +4243,7 @@ void fn_80198530(AIDriver *o)
   extern void setTruckBrakeValue(int, float);
   extern void setTruckSteeringField25E0(int, float);
   extern void setTruckStateFlag260D(int, int);
-  extern void fn_80136EA4(int, int);
+  extern void sortProxerRowIndices(int, int);
   extern void setProxerRowActive(int, int, int);
 /* Interface stub for a callback that has no value to report: always returns 0. */
 int alwaysZeroIntStub(void) { return 0; }

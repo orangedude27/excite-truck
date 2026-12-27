@@ -266,7 +266,7 @@ void setProxerRowActive(void *proxerObj, s32 carIndex, signed char active) {
 }
 
 #pragma push
-void fn_80136EA4(void *arg0, s32 arg1) {
+void sortProxerRowIndices(void *arg0, s32 arg1) {
     s32 values[3];
     s32 *source;
     s32 stride;

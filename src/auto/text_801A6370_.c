@@ -275,7 +275,7 @@ extern void setTruckBrakeValue(void *, float);
 extern void setTruckFloat25E8(void *, float);
 extern void setTruckFloat25EC(void *, float);
 extern void setCarGearDir(void *, int);
-extern void fn_80136EA4(int, int);
+extern void sortProxerRowIndices(int, int);
 extern int defaultProxer;
 #pragma cplusplus on
 /* Per-frame update of a camera that follows a move record.
@@ -300,7 +300,7 @@ extern int defaultProxer;
  * that has just ended (mode 3, no longer running) also hands the record's own
  * settings - the floats at 0xD, 0x9 and 0x11 and the id at 0x15 unless it is
  * -1 - to the camera and its slot record, notes the slot with the array
- * manager (fn_80136EA4) and updates the camera at once (updateCameraImmediately), unless
+ * manager (sortProxerRowIndices) and updates the camera at once (updateCameraImmediately), unless
  * the camera has only just been started. */
 /* Per-frame update of a camera that follows a move record: restarts the state timer on state change, hands off the move when it still has time left, or finishes the move — copies the saved pose into the node, clears the up/side vectors, pushes the pose to the scene record — and, when the move just ended, hands the record's settings to the camera and its slot record and updates the camera. */ extern "C" void updateCameraMoveFollow(void *self) {
     char *camera = (char *)self;
@@ -354,7 +354,7 @@ extern int defaultProxer;
         setTruckFloat25E8(self, sZeroConst);
         setTruckBrakeValue(self, *(float *)(*(char **)(camera + 0x2700) + 0x9));
         setTruckSteeringField25E0(self, *(float *)(*(char **)(camera + 0x2700) + 0x11));
-        fn_80136EA4(defaultProxer, *(int *)(camera + 0x1EC));
+        sortProxerRowIndices(defaultProxer, *(int *)(camera + 0x1EC));
         if ((gameState != 2 || *(int *)(camera + 0x2778) != 0) && gameState != 0)
             updateCameraImmediately(self);
         *(char *)(camera + 0x2741) = 0;

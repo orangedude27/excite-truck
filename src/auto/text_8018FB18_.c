@@ -2020,7 +2020,7 @@ extern f32 PSVECMag(const void *);
 extern f32 PSVECDotProduct(const void *, const void *);
 extern void *getRaceStateBlock(void);
 extern int getCarEngineSoundMax(void *);
-extern void fn_80136EA4(int, int);
+extern void sortProxerRowIndices(int, int);
 extern void setTruckFloat25DC(void *, f32);
 extern void setTruckSteeringField25E0(void *, f32);
 extern void setTruckBrakeValue(void *, f32);
@@ -2236,7 +2236,7 @@ void fn_80191AB4(void *arg0) {
     }
     temp_r3_2 = (*(void ***)((char *)(arg0) + 0x38));
     (*(s32 (**)(void **, s32))((char *)(*temp_r3_2) + 8))(temp_r3_2, getCarEngineSoundMax((*(void **)((char *)(arg0) + 0x34))));
-    fn_80136EA4(defaultProxer, (*(s32 *)((char *)(arg0) + 0x3C)));
+    sortProxerRowIndices(defaultProxer, (*(s32 *)((char *)(arg0) + 0x3C)));
     temp_r4_2 = (*(void **)((char *)(arg0) + 0x34));
     temp_r3_3 = (*(void ***)((char *)(arg0) + 0x38));
     setTruckFloat25DC((*(void **)((char *)(arg0) + 0x34)), var_f29 * ((temp_f24 = gConstFloatZero) + (*(f32 (**)(void **, f32))((char *)(*(*(void ***)((char *)(arg0) + 0x38))) + 0xC))((*(void ***)((char *)(arg0) + 0x38)), (f32) __fabsf(PSVECDotProduct(((u8 *)temp_r4_2 + 0x118), ((u8 *)temp_r4_2 + 0x54))))));
