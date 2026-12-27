@@ -481,8 +481,8 @@ extern f32 sCurrentGameTime;
 
 #pragma push
 #pragma processor 750
-/* Fill the object's 8-entry schedule at +0xE4 ({float time, int value} pairs) with random times between its min/max interval (+0xDC/+0xE0) and the values of its keyed table (+0x04, count at +0x08) taken round-robin. */ void fillRandomEventSchedule(void *scheduler) {
-    /* Sample 8 values into the output buffer using modulo-indexed data and a base plus interpolated offset. */
+/* Fill the object's 8-entry schedule at +0xE4 ({float time, int value} pairs) with random times between its min/max interval (+0xDC/+0xE0) and the values of its keyed table (+0x04, count at +0x08) taken round-robin. */
+void fillRandomEventSchedule(void *scheduler) {
     s32 sampleValue;
     void *out = scheduler;
     s32 slot = 0;
