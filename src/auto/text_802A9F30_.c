@@ -891,7 +891,6 @@ void fn_802AAF04(int arg0, int arg1, int arg2)
  * per-object effect-state entries (0x108 bytes each). */
 void noopCarEffectEntryCtor(void) {}
 
-/* Shutdown: unregister callbacks, destroy owned objects/buffers, and reset handles. */
 /* Tear down the stunt-car effects: clear the active flag, unregister the three trail event handlers, destroy the two particle-effect objects and the per-object state array, and release the airstrm/entrypuff textures. */ void shutdownStuntCarEffects(void) {
     extern void EventUnInstallHandler(void (*)(void));
     extern void freeNewArrayBlock(void *);
