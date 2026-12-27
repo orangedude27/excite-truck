@@ -18,7 +18,7 @@ __declspec(section ".data") extern u32 lbl_802F8E40;
 extern u32 lbl_80559968;
 extern char sMemVerifyAllFails[];
 extern char sMemBeginTag[];
-extern u8 gHeapDisabled;
+extern u8 gHeapEnabled;
 extern s32 gNewAllocLabel;
 extern s32 kNewAllocFallback;
 extern char gHeapRingPrimary[];
@@ -149,7 +149,7 @@ void *MemRingAlloc(void *, s32, char *, s32);
      * and the request is consumed.  The block itself comes from the secondary
      * ring when selectHeapRing selected it and from the primary ring otherwise;
      * that selection goes back to the primary ring afterwards. */
-    #define heapDisabled    gHeapDisabled
+    #define heapDisabled    gHeapEnabled
     #define heapVerbose     heapVerboseFlag
     #define heapPendingSize gHeapPendingSize
     #define heapUseSecondary gUseSecondaryHeapRing
@@ -242,7 +242,7 @@ void operatorNewArray(s32 size, void *name) {
    the pending allocation label (gNewAllocLabel, "<unknown>" when unset) and source
    id 3; with the heap subsystem disabled, log the request and return the fallback. */
 s32 defaultOperatorNew(s32 size) {
-    if (gHeapDisabled == 0)
+    if (gHeapEnabled == 0)
         goto do_log;
     {
         void *tag;
@@ -270,7 +270,7 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
      * ring whose address range owns the block (primary first) and free it there.
      * With the heap subsystem switched off nothing is freed, and the call is only
      * logged when the verbose flag is set. */
-    #define heapDisabled       gHeapDisabled
+    #define heapDisabled       gHeapEnabled
     #define heapVerbose        heapVerboseFlag
     #define memFreeDisabledMsg lbl_8032A0A0 /* "MemFree: Subsystem is disabled." */
     s32 inPrimaryBuffer;
