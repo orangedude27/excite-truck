@@ -83,7 +83,7 @@ extern s32 dispatchPlayerOverlayHandler(s32, s32, s32);
  * 0x38 of its vtable with a "this overlay is finished" byte, which is what
  * selectPlayerHudOverlays asks the scene overlays before letting go of them.
  * sRaceState points at the per-session state block at sSessionModeBlock.
- * The overlays' own vtables (lbl_802FB2DC .. closureOverlayVtable, one per class) answer
+ * The overlays' own vtables (postRaceOverlayVtable .. closureOverlayVtable, one per class) answer
  * slot 0x14 with "take the screen", 0x18 with "give it back", 0x1C with the init
  * fn_80005C88 runs right after storing the vtable (and resetHudOverlays runs again to
  * reset them), 0x20/0x24/0x2C with their per-frame update calls (0x2C also gets
@@ -448,7 +448,7 @@ extern void *preRaceOverlayVtable[];
 extern void *arenaOverlayVtable[];
 extern void *replayOverlayVtable[];
 extern void *closureOverlayVtable[];
-extern void *lbl_802FB2DC[];
+extern void *postRaceOverlayVtable[];
 extern u8 lbl_802FB640[], lbl_802FB650[], lbl_802FB65C[];
 #pragma cplusplus on
 #pragma push
@@ -543,7 +543,7 @@ extern "C" void fn_80005C88(void) {
     if (queryArenaMasterPostRaceOverlay() != 0) {
         object_6 = operatorNew(8, (const char *)(strings + 0x138));
         if (object_6 != 0) {
-            *(void **)object_6 = lbl_802FB2DC;
+            *(void **)object_6 = postRaceOverlayVtable;
             ((u8 *)object_6)[4] = 0;
         }
         *(void **)((u8 *)gOverlayManager + 8) = object_6;
