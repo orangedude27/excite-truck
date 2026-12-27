@@ -504,7 +504,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 /* Return the section-name string at sectionIndex from the 17-entry options name
  * table sOptionSectionNames, copied into a local buffer before indexing. */
 int optionSectionName(int sectionIndex) {
-    int sectionNames[17];
+    int sectionNames[OPTIONS_SECTION_COUNT];
     int *src;
     int *dst;
     int i;
