@@ -46,7 +46,7 @@ static inline void fn_80264D5C_update(SparkList *l, float dt) {
 }
 extern float sCreditsOne;
 extern float sCreditsZero;
-extern float creditsGateInitial, firetextCharsPerSecond, lbl_80563C1C;
+extern float creditsGateInitial, firetextCharsPerSecond, firetextSparkStep;
 extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
 extern int getUIStyleAlign(int);
 extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
@@ -1000,7 +1000,7 @@ typedef struct FireText {
  * text is cut at the character reached and only that part is measured and drawn.  The anchor
  * is shifted back by the width still hidden (all of it when the text object is right aligned,
  * half when centred) so the line keeps its place while it grows.  Until the whole line is up,
- * emitCreditsSparks throws sparks at the character being typed, part way into it (lbl_80563C1C = 10
+ * emitCreditsSparks throws sparks at the character being typed, part way into it (firetextSparkStep = 10
  * pixels for a whole character) and at the vertical middle of the text.
  * Nothing happens at all until startTime comes up.
  */
@@ -1043,7 +1043,7 @@ void FireTextDraw(void *arg0) {
     cut[0x1C] = saved; /* put the rest of the line back */
     if (!done) {
         float rest = typed - (float)index;    /* how far into the current character we are */
-        float spark = lbl_80563C1C * rest;
+        float spark = firetextSparkStep * rest;
         emitCreditsSparks((float)(int)spark + ((box[4] + box[2]) - box[0]), (box[7] + box[5]) / 2.0f);
     }
 }
