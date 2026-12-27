@@ -908,8 +908,8 @@ extern "C" void blackPlaneV1(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_a->v1();
 }
 
-/* Forwards the v2() virtual call (vtable slot 0x10) to the m_b back-plane child of the TBlackPlane. */ extern "C" void forwardV2ToBackPlane(void* plane) {
-    /* Forward the virtual v2() call to the m_b (back-plane) child of the TBlackPlane. */
+/* Forwards the v2() virtual call (vtable slot 0x10) to the m_b back-plane child of the TBlackPlane. */
+extern "C" void forwardV2ToBackPlane(void* plane) {
     ((ebi::title::TBlackPlane*)plane)->m_b->v2();
 }
 
