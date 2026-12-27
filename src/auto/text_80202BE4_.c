@@ -58,7 +58,7 @@ extern s8 sTexturesLoaded;
 extern s32 lbl_8055ED1C;
 extern f32 lbl_80563130;
 struct lbl_80488B88_t { s32 w[12]; };
-extern struct lbl_80488B88_t lbl_80488B88;
+extern struct lbl_80488B88_t sCurrentViewMatrix;
 extern void drawShadowMapPasses(s32);
 extern void fn_80203380(void*);
 extern void fn_802036E4(s32, u8*, s32, s32, f32, f32);
@@ -494,7 +494,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
         setRequestedBlendMode802D3ECC(lbl_8055ECF0);
     }
     if (((s32 (*)(s32))beginDrawListPass)(arg3 * 8) != 0) {
-        g = (f32*)&lbl_80488B88;
+        g = (f32*)&sCurrentViewMatrix;
         for (i = 0; i < arg3; i++) {
             e = arg1 + i * arg2;
             dx = ((f32*)e)[0] - g[9];
@@ -574,7 +574,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
 void fn_802039CC(s32 arg0, const struct lbl_80488B88_t *arg1) {
     lbl_8055ED1C = -1;
     DrawList_ResetAndBeginMode2(-1);
-    lbl_80488B88 = *arg1;
+    sCurrentViewMatrix = *arg1;
     queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
     DrawList_RestoreNormalMode();
 }
