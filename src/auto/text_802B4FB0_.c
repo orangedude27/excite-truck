@@ -29,9 +29,8 @@ extern void *taggedMemAlloc(void *, int);
 #define TGA_DEPTH 0x10     /* TGA_DEPTH_24 or TGA_DEPTH_32 */
 #define TGA_DEPTH_24 0x18
 #define TGA_DEPTH_32 0x20
-/* Return 1 if a TGA header's bits-per-pixel field is a supported depth
- * (32-bit or 24-bit), otherwise 0. */
-/* Return 1 if a TGA header's bits-per-pixel field is a supported depth (32- or 24-bit), otherwise 0. */ int isSupportedTgaDepth(unsigned char bitsPerPixel) {
+/* Return 1 if a TGA header's bits-per-pixel field is a supported depth (32- or 24-bit), otherwise 0. */
+int isSupportedTgaDepth(unsigned char bitsPerPixel) {
     int supported = 0;
     if (bitsPerPixel == TGA_DEPTH_32 || bitsPerPixel == TGA_DEPTH_24) {
         supported = 1;
