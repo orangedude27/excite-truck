@@ -1445,13 +1445,13 @@
    "file": "docs/nw4hbm-strmplayer-streamed-audio-playback.md",
    "updated_at": 1798410639.7095425,
    "open_to_agents": true,
-   "sha256": "00e2ef611b139f1af8e479a77c4f923dc2634b59aa7c68ac49e902b892bea5b4",
+   "sha256": "28b4e146abd1400f468097df0603f825d7422e180b6e9167f3f8ad0a5d7d7faf",
    "cites": {
-    "ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv": {
+    "forceStopStrmPlayer": {
      "code": "",
      "matched": true
     },
-    "InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi": {
+    "initStrmPlayerParams": {
      "code": "",
      "matched": true
     },
@@ -1857,6 +1857,65 @@
      "matched": true
     },
     "updateNodeTransform": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
+  "shape-contact-probes-and-the-push-out-solver": {
+   "title": "Shape contact probes and the push-out solver",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/shape-contact-probes-and-the-push-out-solver.md",
+   "updated_at": 1798411486.5671048,
+   "open_to_agents": true,
+   "sha256": "7bb9f72b654e6ae36b0883a5f7c504c48ba27665400a41c1c50a932193d317c2",
+   "cites": {
+    "aimShapeRadiusAtObject": {
+     "code": "",
+     "matched": true
+    },
+    "applySphereInfluence": {
+     "code": "",
+     "matched": true
+    },
+    "applySpinImpulse": {
+     "code": "",
+     "matched": true
+    },
+    "dispatchCollisionByShapeType": {
+     "code": "",
+     "matched": true
+    },
+    "dispatchContactPoint": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8019AA34": {
+     "code": "",
+     "matched": false
+    },
+    "probeShapeContact": {
+     "code": "",
+     "matched": false
+    },
+    "resetShapeContactCache": {
+     "code": "",
+     "matched": true
+    },
+    "resolveShapeContact": {
+     "code": "",
+     "matched": true
+    },
+    "resolveSphereContact": {
+     "code": "",
+     "matched": true
+    },
+    "testCapsuleShapeContact": {
+     "code": "",
+     "matched": true
+    },
+    "testShapeNodeContact": {
      "code": "",
      "matched": true
     }
@@ -2280,6 +2339,7 @@
  "generated": [
   "docs/README.md",
   "docs/assembly.md",
+  "docs/collision.md",
   "docs/graphics.md"
  ],
  "facts": {

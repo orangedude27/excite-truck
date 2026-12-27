@@ -1,0 +1,73 @@
+# Shape contact probes and the push-out solver
+
+# Shape contact probes and the push-out solver
+
+The narrow phase of the collision system: how a collision shape node tests a point
+against the world and pushes objects apart. Everything here lives in the auto unit
+`text_80198F14.cpp`.
+
+## The collision shape node
+
+Shape nodes (the `SPHR`, `BOX `, `TUBE`, `FLSR`, `GRUP` objects built by the shape
+creation code, see [Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)](collision-shape-creation-ring-tube-sphr-box-polyvol.md "[[page:collision-shape-creation-ring-tube-sphr-box-polyvol]]")) share
+a layout used across the contact code:
+
+- `+0x04` — pointer to the attached physics body (checked for non-null to decide who
+  gets pushed)
+- `+0x0C` — the shape's transform matrix (axis rows at `+0x18`, translation at `+0x24`)
+- `+0x18` — the 4-char shape type tag
+- `+0x24` — collision radius / probe range (influence passes rewrite it)
+- `+0x28` — capsule half-extent along the axis
+- `+0x34` — cached world position; `+0x40` — a result vector
+- `+0x54`/`+0x58` — min/max influence radius
+- `+0x4C` — active-contact flag cleared by [resetShapeContactCache](../src/auto/text_80198F14.cpp "[[resetShapeContactCache]]")
+
+[dispatchCollisionByShapeType](../src/auto/text_80198F14.cpp "[[dispatchCollisionByShapeType]]") dispatches on the tag at `+0x18`: `RAGD`/`POLY`/`RING`
+are no-ops, `FLSR` aims a radius then tests, `SPHR` runs [testShapeNodeContact](../src/auto/text_80198F14.cpp "[[testShapeNodeContact]]"),
+`BOX `/`GRUP` resolve box contacts, `TUBE` runs `fn_8019DC04`, anything else logs
+"Unsupported collision type".
+
+## Capsule probes
+
+[testCapsuleShapeContact](../src/auto/text_80198F14.cpp "[[testCapsuleShapeContact]]") turns a capsule into two point probes: the axis (matrix row
+`+0x18`) and center (`+0x24`) give the endpoints `center ± axis*extent` (`+0x28`), and
+each endpoint is handed to [probeShapeContact](../src/auto/text_80198F14.cpp "[[probeShapeContact]]") with the probe range at `+0x24` and a
+zero direction vector.
+
+## The point probe: probeShapeContact
+
+[probeShapeContact](../src/auto/text_80198F14.cpp "[[probeShapeContact]]") does two things:
+
+1. If the global `trackMesh` is loaded, it queries the track mesh (`fn_801CF080`) for
+   up to 64 nearby points and feeds each to the solver `fn_8019A820` (type `0x6e`).
+2. It calls `probeContactTwice` against the physics body (`+0x6C`); on a hit it builds
+   a separation vector from the contact normal (`p64`) and depth (`range − dot`),
+   corrects for surface velocity via `velocityAtPoint`, adds a spin impulse through
+   [applySpinImpulse](../src/auto/text_8017B0B0_.c "[[applySpinImpulse]]"), clamps the result vector, and applies it through the object's
+   vtable slots 7/8 and `fn_801B34DC`. With no hit it zeroes the result vector.
+
+## The solver: fn_8019A820
+
+`fn_8019A820` is the shared push-out step for one point pair `(a, b)`: if
+`minDist < |a−b| < range`, it normalizes the direction, scales a push delta by the
+remaining depth times a stiffness float at `+0x10` of the shape, calls the shape's
+vtable slot 7, runs the surface query `fn_8019DF88`, and on a positive result applies
+slot 8 plus `fn_801B34DC` and returns 1. [dispatchContactPoint](../src/auto/text_80198F14.cpp "[[dispatchContactPoint]]") is a thin forwarder
+that supplies the source's `+0x34` vector and `+0x24` range.
+
+## Sphere–sphere contacts
+
+[resolveSphereContact](../src/auto/text_80198F14.cpp "[[resolveSphereContact]]") runs [fn\_8019AA34](../src/auto/text_80198F14.cpp "[[fn_8019AA34]]") on two shapes' world positions (`+0x34`)
+and radii (`+0x24`). On overlap it normalizes the separation (with the y component
+scaled by `lbl_80562300`, a gravity-flattening factor), picks a contact point offset by
+`lbl_80562318 * (rA + len − rB)`, and hands point/normal/depth to
+[resolveShapeContact](../src/auto/text_80198F14.cpp "[[resolveShapeContact]]"), which picks which shape's physics body (`+0x04`) gets moved:
+the body-owning shape goes to `fn_80199894` directly, otherwise the arguments swap and
+the normal is scaled by `lbl_805622DC`.
+
+## Influence passes
+
+[applySphereInfluence](../src/auto/text_80198F14.cpp "[[applySphereInfluence]]") and [aimShapeRadiusAtObject](../src/auto/text_80198F14.cpp "[[aimShapeRadiusAtObject]]") rewrite a shape's radius at
+`+0x24` from how well the direction to a target lines up with the shape's influence
+axis (|dot| between 0 and 1 maps min `+0x54` → max `+0x58`; closer than 0.1² takes the
+larger), then run the matching contact test with the new radius.
