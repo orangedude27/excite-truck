@@ -59,10 +59,33 @@ extern void slerpQuat(int, void *, void *, float);
     question is resolved by the recorded scores: the double form
     `(float)(secondsPerTick * (cvt.d - intToDoubleMagic))` (adds an frsp) was judged at
     895, while this float form scored 89 (best, revision bcf5962e27109ce6244d) — keep
-    the float form.  The remaining 89-point diff was not identifiable this session:
-    get_assembly/last_diff/compile_all failed with the harness's
-    "bad arguments: missing target_function" bug, so the next worker should start by
-    diffing the best revision and reading the leftover rows before touching the C. */
+         the float form.  The remaining 89-point diff was not identifiable this session:
+     get_assembly/last_diff/compile_all failed with the harness's
+     "bad arguments: missing target_function" bug, so the next worker should start by
+     diffing the best revision and reading the leftover rows before touching the C.
+
+     RECOVERED ROM LISTING (13 insns, 52 bytes) from the saved screen diff in
+     .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json (column 3 is the
+     ROM, column 2 the m2c draft; proved by that draft having no lbl_80562420 extern yet
+     showing @8@sda21):
+        stwu r1, -0x10(r1)          ; the address-taken union forces a frame
+        subf r0, r4, r3             ; delta lives in r0, not r3
+        xoris r3, r0, 0x8000
+        lfd f2, lbl_80562420@sda21  ; the bias loads BEFORE the 0x4330 constant is built
+        lis r0, 0x4330
+        stw r3, 0xc(r1)
+        lfs f0, secondsPerTick@sda21 ; scheduled between the two stores
+        stw r0, 0x8(r1)
+        lfd f1, 0x8(r1)
+        fsubs f1, f1, f2            ; single-precision subtract, no separate frsp
+        fmuls f1, f0, f1
+        addi r1, r1, 0x10
+        blr
+     So the residual is scheduling (bias lfd hoisted above lis/stw, secondsPerTick lfs
+     between the stores) plus that fsubs, with the delta in r0.  Untested next step: keep
+     the union but make the conversion bias a `double` load before the 0x4330 word is
+     stored (hoist `double bias = intToDoubleMagic;` above the union writes) and see
+     whether 603 scheduling reproduces the listing; do not change the extern. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     cvt.w[0] = 0x43300000;
