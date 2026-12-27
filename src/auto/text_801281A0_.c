@@ -208,7 +208,7 @@ void *MemRingAlloc(void *, s32, char *, s32);
             heapRingPrimary, size, label, allocSource);
     }
     heapUseSecondary = 0;
-    #undef heapDisabled
+    #undef heapEnabled
     #undef heapVerbose
     #undef heapPendingSize
     #undef heapUseSecondary
