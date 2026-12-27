@@ -1888,6 +1888,23 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
 }
 
 #pragma scheduling on
+/* 0x28-byte 2D icon ("art panel") style.  interpolateDrawStyle interpolates one of these
+   toward another (every field but the word at 0x00), and drawArtPanel paints one: it maps
+   the position through the screen-edge placement modes gameXToScreenX knows about and hands
+   the four corners of the box to the draw list. */
+struct DrawStylePanel {
+    u32 kind;    /* 0x00 copied as-is, never interpolated */
+    f32 x;       /* 0x04 left edge, game space */
+    f32 y;       /* 0x08 anchor edge, game space */
+    s32 mode;    /* 0x0C placement flags, read by gameXToScreenX / aspectCorrectWidth */
+    f32 width;   /* 0x10 divided by the aspect ratio when mode & 0x20 */
+    f32 height;  /* 0x14 added to y for the far edge */
+    f32 u0;      /* 0x18 u of the x/y corner */
+    f32 v0;      /* 0x1C v of the x/y corner */
+    f32 u1;      /* 0x20 u of the x+width corner */
+    f32 v1;      /* 0x24 v of the y+height corner */
+};
+
 /* Draw one 2D icon (art panel): reset the mode-2 draw list on texture slot `texSlot`, and if
    pass 4 begins, submit the panel's four screen-space corners with colour `colorId` at depth
    sZeroDepth - the width is aspect-corrected through the panel's placement mode and the far edge
