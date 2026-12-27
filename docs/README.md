@@ -16,6 +16,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [lyt Material: GX memory capacity block and resource loading](lyt-material-gx-memory-capacity-block-and-resource-loading.md)
 - [Material node pool and per-object particle queues](material-node-pool-and-per-object-particle-queues.md)
 - [Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)](material-sets-and-object-spawners-objectsetplacer-objectplac.md)
+- [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
