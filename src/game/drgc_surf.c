@@ -611,7 +611,7 @@ void fn_802D4ECC(struct SurfDraw *surface) {
     GXCallDisplayList(surface->displayList, surface->listSize);
 }
 #pragma pop
-void fn_802D50B4(void *arg0) {
+void drDrawSurfLayout27(void *arg0) {
     register u8 *src = *(u8 **)((u8 *)arg0 + 0x20);
     register s32 count = *(s32 *)((u8 *)arg0 + 0x1C);
     register void *object = arg0;
@@ -1067,7 +1067,7 @@ void fn_802D5F88(const void *arg0) {
     case 4: if (getBoneHandleAllocStatus()) drDrawSurfLayout14(surface); else drDrawSurfLayout14Skinned(surface); break;
     case 9: drDrawSurfLayout19(surface); break;
     case 16: drDrawSurfLayout16(surface); break;
-    case 17: fn_802D50B4(surface); break;
+    case 17: drDrawSurfLayout27(surface); break;
     case 5: fn_802D5270(surface); break;
     case 1: drDrawSurfLayout11(surface); break;
     case 18: drDrawSurfLayout28(surface); break;
