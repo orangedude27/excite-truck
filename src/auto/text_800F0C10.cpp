@@ -68,7 +68,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void* seqSoun
         ourPriority = rawPriority < 0 ? 0 : rawPriority;
     }
     priorityList = *(void**)((unsigned char*)seqSound + 0x1e4);
-    if (seqSound == 0) Panic__Q26nw4hbm2dbFPCciPCce(sLinkListFile, 0x233, sNullPtrMsg);
+    if (seqSound == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile, 0x233, roNullPtrMsg);
     linkNode = (unsigned char*)seqSound + 0xb8;
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((unsigned char*)priorityList + 4, linkNode);
     struct { u32 v; } cursorHolder;
