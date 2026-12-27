@@ -309,9 +309,9 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
     {
       keys = *((const struct Keys *) s_wheel_positions); // wheel key names (FL/FR/RL/RR)
       sprintf(wheelName, s_wheel, keys.k[i]);
-      Res_80279004 *wheelRes = (boneFile->hasRes(wheelName)) ? (boneFile->getRes(wheelName)) : (NULL);
-      Entry20F4 *wheel = &car->wheels[i];
-      memset(wheel, 0, sizeof(Entry20F4));
+              LayoutRes *wheelRes = (boneFile->hasRes(wheelName)) ? (boneFile->getRes(wheelName)) : (NULL);
+        WheelInfo *wheel = &car->wheels[i];
+        memset(wheel, 0, sizeof(WheelInfo));
       if (wheelRes != NULL)
       {
         wheel->id = wheelRes->getInt(s_wheel_bone_id);
