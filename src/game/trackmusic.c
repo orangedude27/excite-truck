@@ -1040,7 +1040,7 @@ extern "C" void hudDrawWidgetPair(void *, void *, void *, long);
 extern "C" void DrawList_resetAlpha(void);
 extern "C" unsigned long strlen(const char *);
 extern char lbl_8033C940[];
-extern float trackMenuZero, lbl_80563404, lbl_80563408, lbl_8056340C;
+extern float trackMenuZero, trackMenuNearClip, lbl_80563408, lbl_8056340C;
 extern float lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C;
 extern float lbl_80563420;
 extern const float lbl_80563424;
@@ -1106,7 +1106,7 @@ extern "C" void fn_8021095C(void) {
     }
     initDefaultViewMatrix(matrix);
     DrawList_loadMatrix(matrix);
-    setCameraProjection(lbl_80563404, lbl_80563408, lbl_8056340C);
+    setCameraProjection(trackMenuNearClip, lbl_80563408, lbl_8056340C);
     drawSolidQuad(0x7F000000, lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C);
     flushQueuedDrawing();
     if (gTrackMusicResource != 0) {
@@ -1402,7 +1402,7 @@ void TrackMusic_initSelection(void) {
 #undef sTrackMusicHandle
 }
 
-extern float lbl_80563404;
+extern float trackMenuNearClip;
 extern void resumeSoundManager(void);
 extern void Sound_start(void);
 #pragma scheduling on
