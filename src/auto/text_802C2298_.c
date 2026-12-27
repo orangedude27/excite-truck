@@ -120,9 +120,9 @@ extern "C" void animateBoatModels(void) {
         }
     };
     struct BoatModel {
-        int modelId;
-        Vec3 pos;
-        float angle;
+        int modelId;  /* handle of the boat's MRModel instance */
+        Vec3 pos;     /* where the boat sits on the stage */
+        float angle;  /* heading, a random 0..10 set by loadBoatModels */
         BoatModel(const BoatModel &o) {
             modelId = o.modelId;
             pos = o.pos;
@@ -130,62 +130,67 @@ extern "C" void animateBoatModels(void) {
         }
     };
     struct BoatModelList {
-        BoatModel *models;
+        BoatModel *models;  /* 32 records, inline behind this header */
         int count;
         int capacity;
     };
+    /* 3x4 instance transform: rotation then translation, as MRModel expects it */
     struct Mat34 {
         float m[9];
         Vec3 pos;
     };
 
     #define boatModels ((BoatModelList *)boatModelList)
-    int index = 0;
+    int boatIndex = 0;
     if (boatModels->count <= 0) {
         return;
     }
-    while (index < boatModels->count) {
-        BoatModel boat = boatModels->models[index];
-        Mat34 mat;
-        float rotMat[9];
-        Vec3 rot;
-        Vec3 lift;
-        float bobSin;
-        float t;
-        float roll;
+    while (boatIndex < boatModels->count) {
+        BoatModel boat = boatModels->models[boatIndex];
+        Mat34 transform;
+        float rotationMatrix[9];
+        Vec3 eulerAngles;
+        Vec3 bobOffset;
+        float bobWave;
+        float gameTime;
+        float rollAngle;
 
-        mat.m[0] = 1.0f;
-        mat.m[1] = 0.0f;
-        mat.m[2] = 0.0f;
-        mat.m[3] = 0.0f;
-        mat.m[4] = 1.0f;
-        mat.m[5] = 0.0f;
-        mat.m[6] = 0.0f;
-        mat.m[7] = 0.0f;
-        mat.m[8] = 1.0f;
-        mat.pos.x = 0.0f;
-        mat.pos.y = 0.0f;
-        mat.pos.z = 0.0f;
+        /* start from the identity rotation and the origin */
+        transform.m[0] = 1.0f;
+        transform.m[1] = 0.0f;
+        transform.m[2] = 0.0f;
+        transform.m[3] = 0.0f;
+        transform.m[4] = 1.0f;
+        transform.m[5] = 0.0f;
+        transform.m[6] = 0.0f;
+        transform.m[7] = 0.0f;
+        transform.m[8] = 1.0f;
+        transform.pos.x = 0.0f;
+        transform.pos.y = 0.0f;
+        transform.pos.z = 0.0f;
 
-        /* the boat's heading plus game time drives both the bob and the roll */
-        bobSin = (float)sin(3.1415927f * (boat.angle + sCurrentGameTime));
-        t = sCurrentGameTime;
-        roll = 0.017453292f * (6.0f * (float)sin(0.5f * (3.1415927f * (boat.angle + t))));
-        rot.y = 0.0f;
-        rot.x = roll;
-        rot.z = roll;
+        /* the heading plus game time drives both the vertical bob and the roll */
+        bobWave = (float)sin(3.1415927f * (boat.angle + sCurrentGameTime));
+        gameTime = sCurrentGameTime;
+        /* 6 degrees of roll per half sine cycle, converted to radians */
+        rollAngle = 0.017453292f * (6.0f * (float)sin(0.5f * (3.1415927f * (boat.angle + gameTime))));
+        eulerAngles.y = 0.0f;
+        eulerAngles.x = rollAngle;
+        eulerAngles.z = rollAngle;
 
-        buildEulerRotationMatrix(rotMat, &rot.x);
-        mat33Mul(mat.m, rotMat, mat.m);
+        buildEulerRotationMatrix(rotationMatrix, &eulerAngles.x);
+        mat33Mul(transform.m, rotationMatrix, transform.m);
 
-        mat.pos.add(boat.pos);
-        lift.x = 0.0f;
-        lift.y = 0.5f + 0.6f * bobSin;
-        lift.z = 0.0f;
-        mat.pos.add(lift);
+        transform.pos.add(boat.pos);
+        bobOffset.x = 0.0f;
+        bobOffset.y = 0.5f + 0.6f * bobWave;
+        bobOffset.z = 0.0f;
+        transform.pos.add(bobOffset);
 
-        ((void (*)(int, float *))MRModel_SetInstanceTransform)(boat.modelId, mat.m);
-        index++;
+        /* the extern prototype carries unused model-space arguments, so call through a
+         * two-argument pointer */
+        ((void (*)(int, float *))MRModel_SetInstanceTransform)(boat.modelId, transform.m);
+        boatIndex++;
     }
     #undef boatModels
 }
