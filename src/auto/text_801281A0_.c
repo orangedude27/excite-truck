@@ -556,7 +556,7 @@ void *stubFindBlockNull(void *ring, s32 size) {
 }
 
 extern char kAllocRecordNameFmt[];
-extern char lbl_8032A204[];
+extern char kMemAllocExceededStackMsg[];
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma cplusplus on
@@ -604,7 +604,7 @@ extern "C" void *MemRingAlloc(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     limit = arg1 + *(s32 *)((u8 *)arg0 + 4) + 0x40;
     if (limit >= *(s32 *)((u8 *)arg0 + 8)) {
         ((Ring *)arg0)->flush(1);
-        ((s32 (*)(void *, ...))Abend_Panic)(lbl_8032A204, arg2, arg1);
+        ((s32 (*)(void *, ...))Abend_Panic)(kMemAllocExceededStackMsg, arg2, arg1);
     }
     record = (void *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + *(s32 *)((u8 *)arg0 + 4));
     memset(record, 0, 0x40);
