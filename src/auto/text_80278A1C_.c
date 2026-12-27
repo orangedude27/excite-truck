@@ -81,9 +81,9 @@ extern const char carLayoutAllocLabel[4];
 extern const char boundsResourceName[4];
 extern const char minBoundKeyFormat[4];
 extern const char maxBoundKeyFormat[4];
-typedef struct Vec3_80279004 { f32 x, y, z; } Vec3_80279004;
+typedef struct Vec3 { f32 x, y, z; } Vec3;
 #pragma cplusplus on
-struct Res_80279004 {
+struct LayoutRes {
     virtual const char* getName();
     virtual void slot1();
     virtual void slot2();
@@ -95,31 +95,31 @@ struct Res_80279004 {
     virtual f32 getFloatDefault(const char*, f32);
     virtual void slot9();
     virtual u8 getByte(const char*, s32);
-    virtual Vec3_80279004 getVec(const char*);
+    virtual Vec3 getVec(const char*);
 };
-struct File_80279004 {
-    virtual Res_80279004* getRes(const char*);
-    virtual Res_80279004* getChild(s32);
+struct LayoutFile {
+    virtual LayoutRes* getRes(const char*);
+    virtual LayoutRes* getChild(s32);
     virtual int hasRes(const char*);
 };
-struct Element_80278A64 {
+struct BoneElement {
     s32 id;
-    Vec3_80279004 v1;
-    Vec3_80279004 v2;
-    Vec3_80279004 v3;
-    f32 f28;
-    f32 f2C;
-    u8 b30;
+    Vec3 travelMin;
+    Vec3 travelMax;
+    Vec3 linkCenter;
+    f32 dmgDist;
+    f32 weakness;
+    u8 welded;
     u8 pad[3];
 };
-struct Entry20EC {
-    s32 id1;
-    s32 id2;
+struct BoneLink {
+    s32 boneI;
+    s32 boneJ;
     f32 f8;
     f32 fC;
     f32 f10;
 };
-struct Entry20F4 {
+struct WheelInfo {
     s32 id;
     f32 f4;
     f32 f8;
@@ -129,19 +129,19 @@ struct CarObject {
     s32 count;
     s32 unk4;
     u8 pad8[0x30];
-    Element_80278A64 elems[0xA1];
-    void* items20EC;
-    s32 count20F0;
-    Entry20F4 wheels[4];
+    BoneElement elems[0xA1];
+    void* boneLinks;
+    s32 linkCount;
+    WheelInfo wheels[4];
 };
- struct Res_Vtable_80279004 {
+ struct LayoutResVtable {
      virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
      virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
      virtual void s8(); virtual void s9(); virtual void s10();
-     virtual Vec3_80279004 getVec(const char*);
+     virtual Vec3 getVec(const char*);
  };
- struct File_Vtable_80279004 {
-     virtual Res_Vtable_80279004* getRes(const char*);
+ struct LayoutFileVtable {
+     virtual LayoutResVtable* getRes(const char*);
      virtual void slot1();
      virtual int hasRes(const char*);
  };
