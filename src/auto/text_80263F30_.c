@@ -131,7 +131,7 @@ extern void *Credits_DestroyPage(void *, int);
 extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     struct ValEntry { virtual const char *getName(); };             /* .val item, vtable+0x8 = getName */
     struct ValList { virtual void f0(); virtual void *get(int); };  /* .val list, vtable+0xC = get(index) */
-    char timerObj[0x28];  /* sp8:  fade/timer object, vtable lbl_803466D8 */
+    char timerObj[0x28];  /* sp8:  fade/timer object, vtable creditsTimerVtable */
     char pageObj[0xE0];   /* sp30: credits page object, vtable creditsPageVtable */
     register const char *base asm("r31") = creditsStringTable;
     register int prevSong asm("r30");
@@ -346,8 +346,8 @@ void initQuitHotkeyCreditsItem(void *itemRaw) {
 /* Construct the credits/timer object: install its vtable at +0, clear the state word at +0x14,
  * and publish it as the current object sCreditsObject. */
 void initCreditsObject(void *obj) {
-    extern char lbl_803466D8[];
-    *(void **)obj = lbl_803466D8;
+    extern char creditsTimerVtable[];
+    *(void **)obj = creditsTimerVtable;
     *(int *)((char *)obj + 0x14) = 0;
     sCreditsObject = obj;
 }
