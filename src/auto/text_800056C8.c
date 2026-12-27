@@ -1184,7 +1184,7 @@ extern void Tips_LoadCameraSequence(void);
 extern void reenableKeyboardInput(void);
 extern void resetFrameTimeStats(void);
 extern void initUiFontHandles(void *);
-extern void fn_8000F884(void);
+extern void initUiModule(void);
 extern void InitDashSoundPlayer(void);
 extern s32 getPlayerEntryCount(void);
 extern s32 allocMixerVolumeHandle(void *);
@@ -1199,7 +1199,7 @@ extern f32 effectsVolumeSetting; /* the "effects_volume" setting; startup reads 
  *
  * It opens the subsystems shutdownGameManagers closes again at its end - Tips_LoadCameraSequence
  * (shut by tipsHideOverlay), the HUD font read from "uifnt_o.gtx" (freed by
- * shutdownUiFontHandles), fn_8000F884 (shutdownUiModule) and InitDashSoundPlayer (shutdownDashSoundPlayer) -
+ * shutdownUiFontHandles), initUiModule (shutdownUiModule) and InitDashSoundPlayer (shutdownDashSoundPlayer) -
  * fills the session's state block with the object getSceneState hands out and the
  * number of players this session has, registers the "dashboard" sound group by
  * name (its handle is dashboardVolumeHandle, which resetHudOverlays brings back to full
@@ -1243,7 +1243,7 @@ extern f32 effectsVolumeSetting; /* the "effects_volume" setting; startup reads 
     reenableKeyboardInput();
     resetFrameTimeStats();
     initUiFontHandles((u8 *)names + 0x1EC);   /* "uifnt_o.gtx": the HUD's font texture */
-    fn_8000F884();
+    initUiModule();
     InitDashSoundPlayer();
     session = sSessionModeBlock;
     ((SessionState *)session)->field08 = getSceneState();

@@ -226,7 +226,7 @@ void initCountdown(void) {
 /* Load the resources the two bottom-of-screen banners are drawn from: the
  * "interlude.art" sprite sheet (drawValueBanner / drawInterludeBanner draw it),
  * the value banner's font, and the interlude banner's font. The caller
- * fn_8000F884 passes the same "uifnt.gtx" name twice (second arg as pointer,
+ * initUiModule passes the same "uifnt.gtx" name twice (second arg as pointer,
  * third as s32). */
 void loadInterludeBannerResources(const char *artName, const char *valueFontName, s32 interludeFontName) {
 #define INTERLUDE_ART gInterludeArtFile /* the "interlude.art" file handle */
@@ -480,7 +480,7 @@ extern "C" void fn_8000F4F0(void)
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw off
-void fn_8000F884(void) {
+void initUiModule(void) {
     extern s32 getRecordEntryCount();
     extern s32 createSaveObject(s32);
     extern s32 countArtSetEntries(s32);
