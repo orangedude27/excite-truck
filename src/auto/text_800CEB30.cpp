@@ -4971,7 +4971,6 @@ extern "C" void fn_800D16C4() {
         p += 0x68;
     } while (i < 4);
 }
-#pragma unroll reset
 /* Initialize a remote-speaker object: install vtable lbl_8031E9C0, publish it in
  * lbl_8055DDB0, optionally open an ARC handle, and initialize 4 alarm slots. */
 /* Initialize the RemoteSpk object: install vtable, publish it as the singleton, optionally open an ARC handle, and initialize 4 alarm slots. */ extern "C" void *createRemoteSpk(void *self, s32 arcFile) {
