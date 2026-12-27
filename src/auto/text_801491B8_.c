@@ -4831,8 +4831,9 @@ void noOpHandlerB(void) {
 
 }
 
-/* Third of the four empty default handlers at 0x80154744-0x80154750; a no-op reached
- * only by handler/vtable pointer, so it has no callers in the sources. */ void noOpHandlerC(void) {
+/* Third of the four empty default handlers at 0x80154744-0x80154750; called only
+ * through the this-adjusting thunk adjustThisMinus4CallEmptyHandler (text_80156188.cpp). */
+void noOpHandlerC(void) {
 
 }
 
