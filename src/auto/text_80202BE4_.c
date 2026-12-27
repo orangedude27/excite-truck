@@ -734,7 +734,6 @@ extern u8 sShadowMapReady;
   sShadowMapReady = 1;
 }
 #pragma pop
-/* Release a resource handle slot if it is valid and mark it as unused (-2). */
 /* If the texture ref slot *textureRefSlot holds a loaded texture, release it via releaseTextureRef and reset it to unused (-2). */ void releaseTextureHandle(s32* textureRefSlot) {
     s32 textureRefId;
 
