@@ -22,7 +22,7 @@ extern void *operatorNew(int, const char *);
 extern void boundedSprintf(char *, int, const char *, ...);
 extern void initMaterialList(void *);
 extern void **appendMaterialListEntry(void *, void **__restrict);
-extern void *fn_802B23A8(void *, void *, void *);
+extern void *constructObjectSetPlacer(void *, void *, void *);
 extern int hasMaterial(void *);
 extern char lbl_8034A2C4[];
 extern char lbl_8034A2D8[];
@@ -406,7 +406,7 @@ int randomIntInRange(int, int, int);
                 break;
             material = operatorNew(0x454, lbl_8034A2D8);
             if (material != 0) {
-                material = fn_802B23A8(material, (void *)modelObj->findMaterial(matName), (void *)(matIndex - 1));
+                material = constructObjectSetPlacer(material, (void *)modelObj->findMaterial(matName), (void *)(matIndex - 1));
             }
             materialSlot = material;
             appendMaterialListEntry(materials, &materialSlot);
@@ -453,7 +453,7 @@ extern void fn_802B257C(void *);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
+extern "C" void *constructObjectSetPlacer(void *arg0, void *arg1, void *arg2) {
     class Obj {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
