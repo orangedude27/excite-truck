@@ -730,11 +730,8 @@ extern s32 randomIntInRange(s32, s32, s32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Pick a new random label id for one element of a sound sequence: draw an index
- * from the sequence's entry table, advance to the next entry when it would repeat
- * the element's current id, schedule the element at game time plus seeded jitter,
- * and store the chosen id back. */
-/* Pick a new random label id for one sequence element from the entry table (skipping the element's current id), reschedule it, and store the id back. */ extern "C" void pickRandomSequenceLabel(void *seq, s32 elementIndex) {
+/* Pick a new random label id for one sequence element from the entry table (skipping the element's current id), reschedule it at game time plus seeded jitter, and store the id back. */
+extern "C" void pickRandomSequenceLabel(void *seq, s32 elementIndex) {
     struct Pick { u8 *element; u32 oldId; u32 newId; s32 offset; } p;
     p.offset = elementIndex * 8;
     p.element = (u8 *)seq + p.offset;
