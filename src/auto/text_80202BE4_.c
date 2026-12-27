@@ -76,7 +76,7 @@ extern void gxSetAlphaUpdateEnable(s32);
 extern void gxEnableDstAlpha(s32);
 /* Same 48-byte layout as ViewMatrix; drawShadowMapOverlayMeshes fills only the position words x/y/z (+0x24). */
 typedef struct { u8 pad[0x24]; f32 x; f32 y; f32 z; } unk_80203A88_dest;
-void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix* viewMatrix);
+void drawNearbyMapMeshQuads(s32 cameraObj, const ViewMatrix* viewMatrix);
 extern s32 beginDrawListPass(s32, ...);
 extern void selectMapTextureByPitch();
 extern void DrawList_beginMode2Draw(s32, s32);
