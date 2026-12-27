@@ -190,7 +190,7 @@ extern "C" void initDefaultBoneFields(void* elem) {
 /* Load a car's bone layout from its resource files: per-bone travel min/max extents and link
  * center (scaled by 0.0254 m/inch), weld/weakness/damage-distance fields, the bone-connection
  * link list, and the four wheel scales; falls back to defaults for missing bones. */
-extern "C" void loadCarBoneLayout(CarObject *car, File_80279004 *boneFile, File_80279004 *boneModFile, s32 carName)
+extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFile *boneModFile, s32 carName)
 {
   char boneName[0x20];
   char wheelName[0x20];
