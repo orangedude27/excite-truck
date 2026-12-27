@@ -9,7 +9,11 @@ extern void *sRaceState;
 extern char sSessionModeBlock[];
 #pragma push
 #pragma scheduling off
-void initRaceStateDefaults(void) {
+/* Unit .ctors initializer for the race-state block: chains this unit's
+   static-destructor record (sRaceStateDtorRecord) onto the global dtor list,
+   points sRaceState at the session-mode block, and writes the two 32-bit
+   defaults the race state reads (lbl_8055D33C = 0x7F000000, lbl_8055D338 =
+   0xFFFF0000; no other C code references them). */ void initRaceStateDefaults(void) {
     fn_8000D838(&sRaceStateDtorRecord);
     sRaceState = sSessionModeBlock;
     lbl_8055D33C = 0x7F000000;
