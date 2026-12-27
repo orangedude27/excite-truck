@@ -2639,32 +2639,36 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     }
     return scoredValue;
 }
-extern "C" void JumpComboTracker_settle(Unk801577F0* arg0) {
+/* Settle the jump-combo bonus tracker: push the pending award event (event id +0x258, count
+   +0x260) and the pending jump-combo count (+0x278) as stat 0x50204, then zero the combo
+   state -- flag +0x26C, accrued time +0x270 and combo level +0x274 -- and put the hold
+   timer (+0x254) and the multiplier (+0x25C) back to 0 / 1.0. */
+extern "C" void JumpComboTracker_settle(Unk801577F0* tracker) {
     f32 f;
-    s32 count = arg0->m260;
-    arg0->m264 = 0;
+    s32 count = tracker->m260;
+    tracker->m264 = 0;
     if (count > 0) {
-        void* r3 = *(void**)((u8*)arg0 + 0x258);
-        if (r3 != 0) {
-            ((void (*)(void*, s32, s32))pushAwardStatEvent)(r3, arg0->m4, count);
+        void* eventId = *(void**)((u8*)tracker + 0x258);
+        if (eventId != 0) {
+            ((void (*)(void*, s32, s32))pushAwardStatEvent)(eventId, tracker->m4, count);
         }
-        arg0->m260 = 0;
-        Unk801577F0* self = arg0;
-        f32 a = F32_ZERO;
+        tracker->m260 = 0;
+        Unk801577F0* self = tracker;
+        f32 none = F32_ZERO;
         f = F32_ONE;
-        self->m254 = a;
+        self->m254 = none;
         self->m25c = f;
         self->v31();
     }
     s32 zero = 0;
-    count = *(s32*)((u8*)arg0 + 0x278);
+    count = *(s32*)((u8*)tracker + 0x278);
     f = F32_ZERO;
-    *(u8*)((u8*)arg0 + 0x26C) = zero;
-    *(f32*)((u8*)arg0 + 0x270) = f;
-    *(s32*)((u8*)arg0 + 0x274) = zero;
+    *(u8*)((u8*)tracker + 0x26C) = zero;
+    *(f32*)((u8*)tracker + 0x270) = f;
+    *(s32*)((u8*)tracker + 0x274) = zero;
     if (count > 0) {
-        ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x50204, arg0->m4, count);
-        *(s32*)((u8*)arg0 + 0x278) = zero;
+        ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x50204, tracker->m4, count);
+        *(s32*)((u8*)tracker + 0x278) = zero;
     }
 }
 #pragma pop
