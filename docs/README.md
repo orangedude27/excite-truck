@@ -20,9 +20,11 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 - [Move-record camera follow](move-record-camera-follow.md)
 - [Nearby map-mesh drawing and the shadow-map overlay](nearby-map-mesh-drawing-and-the-shadow-map-overlay.md)
+- [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
 - [OS font text rendering](os-font-text-rendering.md)
 - [Spotter phrase table](spotter-phrase-table.md)
 
 ## From the project's records
 
 - [Graphics](graphics.md)
+- [Assembly](assembly.md)

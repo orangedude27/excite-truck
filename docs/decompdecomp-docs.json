@@ -343,6 +343,29 @@
     }
    }
   },
+  "nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline": {
+   "title": "nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
+   "updated_at": 1798355811.0090528,
+   "open_to_agents": true,
+   "sha256": "cb7bfd3f4cbad5ce2c49be59c0ee7f98ec25af8defafbae22021e6469685afb0",
+   "cites": {
+    "GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "os-font-text-rendering": {
    "title": "OS font text rendering",
    "topic": "other",
@@ -601,6 +624,7 @@
  },
  "generated": [
   "docs/README.md",
+  "docs/assembly.md",
   "docs/graphics.md"
  ],
  "facts": {
