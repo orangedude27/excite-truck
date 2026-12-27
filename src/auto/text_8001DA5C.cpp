@@ -16,7 +16,7 @@ extern f32 gOverheatNotStartedTime;
 extern "C" s32 freeCppObject(void);
 extern void* hudOverlays[];
 
-/* Indices into the HUD overlay table hudOverlays (allocated in fn_8001DB54). */
+/* Indices into the HUD overlay table hudOverlays (allocated in createHudOverlayWidgets). */
 enum {
     OVERLAY_SCORE = 0,
     OVERLAY_OVERHEAT = 1,
@@ -140,35 +140,39 @@ extern "C" f32 getGameElapsedSeconds(void) {
     return result;
 }
 
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 #pragma scheduling invalid_target
-extern "C" void fn_8001DB54(void) {
-    char* base = lbl_802FDB68;
-    register void* object;
+extern "C" void createHudOverlayWidgets(void) {
+    void* object;
 
-    betalytLayout = (void**)createSaveObject(base + 0);
-    betalyt2Layout = (void**)createSaveObject(base + 0xC);
-    betaresLayout = (void**)createSaveObject(base + 0x1C);
-    betares2Layout = (void**)createSaveObject(base + 0x28);
-    laptitleLayout = (void**)createSaveObject(base + 0x38);
+    betalytLayout = (void**)createSaveObject((char*)"betalyt.val");
+    betalyt2Layout = (void**)createSaveObject((char*)"betalyt_2.val");
+    betaresLayout = (void**)createSaveObject((char*)"betares.val");
+    betares2Layout = (void**)createSaveObject((char*)"betares_2.val");
+    laptitleLayout = (void**)createSaveObject((char*)"laptitle.val");
 
-    object = operatorNew(0xC, base + 0x48);
+    object = operatorNew(0xC, (char*)"ScoreOverlay");
     if (object != 0) {
-        *(void**)object = lbl_802FDC98;
-        *(void**)((u8*)object + 4) = RegisterTextureByName(base + 0x58, 0);
+        void* p = object;
+        *(void**)p = lbl_802FDC98;
+        *(void**)((u8*)p + 4) = RegisterTextureByName((char*)"betatex2.tex", 0);
     }
     hudOverlays[0] = object;
 
-    object = operatorNew(0x64, base + 0x68);
+    object = operatorNew(0x64, (char*)"OverheatOverlay");
     if (object != 0) *(void**)object = lbl_802FDC84;
     hudOverlays[1] = object;
 
-    object = operatorNew(0x38, base + 0x78);
+    object = operatorNew(0x38, (char*)"GradeOverlay");
     if (object != 0) {
         f32 initial_value = lbl_80560478;
         *(void**)object = overheatOverlayVTable;
         setFloatField((f32*)((u8*)object + 0x28), initial_value);
         setFloatField((f32*)((u8*)object + 0x30), sFloatHalf);
-        *(void**)((u8*)object + 0x24) = createSoundObject(base + 0x88, 1);
+        *(void**)((u8*)object + 0x24) = createSoundObject((char*)"gradeup.sfx", 1);
         *(s32*)((u8*)object + 4) = -1;
         *(s32*)((u8*)object + 8) = -1;
         *(s32*)((u8*)object + 0xC) = -1;
@@ -180,19 +184,20 @@ extern "C" void fn_8001DB54(void) {
     }
     hudOverlays[2] = object;
 
-    object = operatorNew(0x44, base + 0x98);
+    object = operatorNew(0x44, (char*)"LapTitleOverlay");
     if (object != 0) *(void**)object = lbl_802FDC5C;
     hudOverlays[3] = object;
 
-    object = operatorNew(4, base + 0xA8);
+    object = operatorNew(4, (char*)"ContinueOverlay");
     if (object != 0) *(void**)object = lbl_802FDC48;
     hudOverlays[4] = object;
 
-    object = operatorNew(4, base + 0xB8);
+    object = operatorNew(4, (char*)"OutOfTimeOverlay");
     if (object != 0) *(void**)object = lbl_802FDC34;
     hudOverlays[5] = object;
 }
-#pragma scheduling on
+#pragma pop
+#pragma scheduling invalid_target
 
 /* Frees the object via the C++ deallocator (fn_80128668, MemFreeRing mode 3) when non-null and deleteFlag is positive, then returns it */ extern "C" s32 deleteCppObjectIfFlaggedReturnObject(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object when deleting, then return it. */
@@ -204,11 +209,11 @@ extern "C" void fn_8001DB54(void) {
 
 #pragma scheduling on
 /* The five layout pane containers and the six HUD overlay widgets below are the
- * globals fn_8001DB54 builds, named after the layout resources they hold
+ * globals createHudOverlayWidgets builds, named after the layout resources they hold
  * ("betalyt.val", "betares.val", etc.). */
 
 /* HUD/race-overlay teardown: destroy the five layout pane containers and the six
- * HUD overlay widgets that fn_8001DB54 built, then clear their global slots. */
+ * HUD overlay widgets that createHudOverlayWidgets built, then clear their global slots. */
 extern "C" void cleanupRaceOverlays(void) {
     if (laptitleLayout != 0) ((CleanupEntry*)laptitleLayout)->cleanup(1);
     laptitleLayout = 0;
@@ -312,7 +317,7 @@ extern "C" u32 lbl_80558D00;
 #pragma scheduling invalid_target
 /*
  * ScoreOverlay's score update - virtual slot +0xC of the vtable lbl_802FDC98
- * that fn_8001DB54 builds the "ScoreOverlay" HUD widget with.  It picks the
+ * that createHudOverlayWidgets builds the "ScoreOverlay" HUD widget with.  It picks the
  * betalyt layout variant GetRacerCount() asks for, selects the score art of the
  * current difficulty from the "excite_artset" set, points the star art at the
  * row the "star_color_1" pane carries, and writes value into the "score"
@@ -721,136 +726,119 @@ static inline void copyBoundedString(char* dst, const char* src, s32 size) {
 }
 static inline f32 minFloat(f32 a, f32 b) { return a < b ? a : b; }
 static inline f32 maxFloat(f32 a, f32 b) { return a > b ? a : b; }
-#pragma pop
-#pragma scheduling on
+#pragma push
+#pragma dont_inline off
 extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
+    struct LapRecord {
+        s32 pad0;
+        struct Entry {
+            s32 lap;
+            f32 time;
+        } entries[8];
+    };
+    struct LapWidget {
+        virtual void v0();
+        virtual s32 findPane(const char*);
+    };
     char* base = lbl_802FDB68;
-    register s32* record;
-    register void* object = getCarRecord(arg1);
+    void* object = getCarRecord(arg1);
     f32 now = getGameTimeSeconds();
-    s32 offset = arg1 << 3;
-    record = (s32*)((u8*)arg0 + offset);
+    LapRecord* rec = (LapRecord*)arg0;
+    if (*(s32*)((u8*)object + 0x1C) > rec->entries[arg1].lap) {
+        rec->entries[arg1].time = now;
+        rec->entries[arg1].lap = *(s32*)((u8*)object + 0x1C);
+    }
+    f32 delta = now - rec->entries[arg1].time;
     struct Locals {
         s32 idsA[4];
         s32 idsB[4];
-        u32 thresholds[4];
+        LapTitleThresholds thresholds;
         char temp[30];
         u16 pad;
         char nameB[32];
         char nameA[32];
         char text[32];
     } work;
-    volatile u32* src = (volatile u32*)lbl_802ED840;
-    void* widget;
-    f32 delta;
-    if (*(s32*)((u8*)object + 0x1C) > record[1]) {
-        *(f32*)((u8*)record + 8) = now;
-        record[1] = *(s32*)((u8*)object + 0x1C);
-    }
-    work.thresholds[0] = *src++;
-    delta = now - *(volatile f32*)((u8*)arg0 + offset + 8);
-    work.thresholds[1] = *src++;
-    work.thresholds[2] = *src++;
-    work.thresholds[3] = *src++;
-    widget = *((void* volatile*)&laptitleLayout);
-    if (widget != 0 && delta < *(f32*)&work.thresholds[3]) {
-        register s32 row = 0;
-        do {
-            s32* out = work.idsA;
-            if ((u32)row == 0) out = work.idsB;
-            s32 col = 0;
-            do {
-                const char* suffix = lbl_80558D24;
-                boundedSprintf(work.text, 0x20, lbl_80558D14, suffix, col);
-                if (row == 0) suffix = lbl_80558D1C;
-                *out = ((s32 (**)(void*, char*))(*(void***)widget))[3](widget, work.text);
-                col++;
-                out++;
-            } while (col < 4);
-            row++;
-        } while (row < 2);
+    LapWidget* widget = (LapWidget*)laptitleLayout;
+    work.thresholds = *(LapTitleThresholds*)lbl_802ED840;
+    if (widget != 0 && delta < work.thresholds.time[3]) {
+        for (s32 row = 0; row < 2; row++) {
+            s32* out = (row == 0) ? work.idsB : work.idsA;
+            for (s32 col = 0; col < 4; col++) {
+                boundedSprintf(work.text, 0x20, lbl_80558D14, (row == 0) ? lbl_80558D1C : lbl_80558D24, col);
+                out[col] = widget->findPane(work.text);
+            }
+        }
         void* menu = getGameStateSub();
-        register s32 current = record[1];
+        s32 current = rec->entries[arg1].lap;
         if (current != 1 && current <= 3) {
             s32 count = *(s32*)((u8*)menu + 8);
-            if (count > current) {
+            if (current < count) {
                 const char* text = getLocalizedText(base + 0x278);
-                register char* dst = work.nameA;
-                s32 left = 0x20;
-                goto copy_a;
-            count_a:
-                left--;
-                if (left > 0) goto copy_a;
-                *(dst - 1) = 0;
-                goto end_a;
-            copy_a:
-                { char c = *text++; *dst++ = c;
-                  if ((s8)c != 0) goto count_a; }
-            end_a: ;
-                boundedSprintf(work.temp, 0x1E, base + 0x28C, record[1]);
-                text = getLocalizedText(work.temp);
-                dst = work.nameB;
-                left = 0x20;
-                goto copy_b;
-            count_b:
-                left--;
-                if (left > 0) goto copy_b;
-                *(dst - 1) = 0;
-                goto end_b;
-            copy_b:
-                { char c = *text++; *dst++ = c;
-                  if ((s8)c != 0) goto count_b; }
-            end_b: ;
-            } else {
-                if (current == count) {
-                const char* text = getLocalizedText(base + 0x2A4);
-                char* dst = work.nameA;
-                s32 left = 0x20;
-                goto copy_c;
-            count_c:
-                left--;
-                if (left > 0) goto copy_c;
-                *(dst - 1) = 0;
-                goto end_c;
-            copy_c:
-                { char c = *text++; *dst++ = c;
-                  if ((s8)c != 0) goto count_c; }
-            end_c: ;
-                text = getLocalizedText(base + 0x2B8);
-                dst = work.nameB;
-                left = 0x20;
-                goto copy_d;
-            count_d:
-                left--;
-                if (left > 0) goto copy_d;
-                *(dst - 1) = 0;
-                goto end_d;
-            copy_d:
-                { char c = *text++; *dst++ = c;
-                  if ((s8)c != 0) goto count_d; }
-            end_d: ;
-                } else if ((count + 1) != current) {
-                    return;
+                {
+                    s32 size = 0x20;
+                    char* dst = work.nameA;
+                    while ((*dst++ = *text++) != 0) {
+                        if (--size <= 0) {
+                            dst[-1] = 0;
+                            break;
+                        }
+                    }
                 }
+                boundedSprintf(work.temp, 0x1E, base + 0x28C, rec->entries[arg1].lap);
+                text = getLocalizedText(work.temp);
+                {
+                    s32 size = 0x20;
+                    char* dst = work.nameB;
+                    while ((*dst++ = *text++) != 0) {
+                        if (--size <= 0) {
+                            dst[-1] = 0;
+                            break;
+                        }
+                    }
+                }
+            } else if (count == current) {
+                const char* text = getLocalizedText(base + 0x2A4);
+                {
+                    s32 size = 0x20;
+                    char* dst = work.nameA;
+                    while ((*dst++ = *text++) != 0) {
+                        if (--size <= 0) {
+                            dst[-1] = 0;
+                            break;
+                        }
+                    }
+                }
+                text = getLocalizedText(base + 0x2B8);
+                {
+                    s32 size = 0x20;
+                    char* dst = work.nameB;
+                    while ((*dst++ = *text++) != 0) {
+                        if (--size <= 0) {
+                            dst[-1] = 0;
+                            break;
+                        }
+                    }
+                }
+            } else if (count + 1 == current) {
+                return;
+            } else {
+                return;
             }
             s32 index = 0;
-            if (delta < *(f32*)&work.thresholds[1]) {
+            if (delta < work.thresholds.time[1]) {
                 index = 0;
-            } else if (delta < *(f32*)&work.thresholds[2]) {
+            } else if (delta < work.thresholds.time[2]) {
                 index = 1;
-            } else if (delta < *(f32*)&work.thresholds[3]) {
+            } else if (delta < work.thresholds.time[3]) {
                 index = 2;
             }
             s32 nextIndex = index + 1;
-            f32 low = *(f32*)&work.thresholds[index];
-            f32 numerator = delta - low;
-            f32 high = *(f32*)&work.thresholds[nextIndex];
-            f32 denominator = high - low;
-            f32 lower = lbl_80560470;
-            f32 t = numerator / denominator;
-            lower = (lower < t) ? t : lower;
-            lower = (lower > lbl_80560474) ? lbl_80560474 : lower;
-            f32 value = lbl_80560474 + lower * lbl_80560470;
+            f32 high = work.thresholds.time[nextIndex];
+            f32 t = (delta - work.thresholds.time[index]) / (high - work.thresholds.time[index]);
+            f32 clamped = (lbl_80560470 < t) ? lbl_80560470 : t;
+            clamped = (clamped > lbl_80560474) ? clamped : lbl_80560474;
+            f32 value = lbl_80560474 + clamped * lbl_80560470;
             setFontTemplateWord(-1);
             hudDrawFormatted(work.idsB[index], work.idsB[nextIndex], lbl_80558D08, value, work.nameA);
             hudDrawFormatted(work.idsA[index], work.idsA[nextIndex], lbl_80558D08, value, work.nameB);
@@ -858,7 +846,7 @@ extern "C" void fn_8001E9B4(s32 arg0, s32 arg1) {
         }
     }
 }
-#pragma scheduling invalid_target
+#pragma pop
 /* Resets eight per-player overheat records (offsets 0x04..0x40) to (0, -999.0f not-started). */ extern "C" void resetOverheatRecords(void* records) {
 #define INVALID_VALUE gOverheatNotStartedTime /* -999.0f */
     /* Initialize eight (int, float) pairs at offsets 0x04..0x40 to (0, -999.0f). */

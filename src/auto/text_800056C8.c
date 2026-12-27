@@ -1190,7 +1190,7 @@ extern s32 getPlayerEntryCount(void);
 extern s32 allocMixerVolumeHandle(void *);
 extern void LoadFloatOption(s32 kind, void *name, f32 *value); /* the saved float setting `name`, or *value as its default */
 extern void resetSessionModeFlags(void);
-extern void fn_8001DB54(void);
+extern void createHudOverlayWidgets(void);
 extern f32 effectsVolumeSetting; /* the "effects_volume" setting; startup reads it with 1.0 as the default */
 #pragma push
 #pragma cplusplus on
@@ -1253,7 +1253,7 @@ extern f32 effectsVolumeSetting; /* the "effects_volume" setting; startup reads 
     resetSessionModeFlags();                        /* the session's mode flags off */
     fn_80005C88();                        /* build the HUD overlay managers */
     setupSplitScreenLayouts(SESSION->playerCount);    /* the count shutdownGameManagers walks later */
-    fn_8001DB54();
+    createHudOverlayWidgets();
     ((ModeMaster *)getArenaMaster())->hook();
     resetHudOverlays();                        /* the overlays to their starting state */
 }
