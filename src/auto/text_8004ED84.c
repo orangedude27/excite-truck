@@ -56,7 +56,7 @@ typedef struct OSFatalParam {
 #define TEXEL_NIBBLE 0x0F   // one 4-bit texel
 #define YUV_MIN_LUMA 16     // black in the video-range Y channel
 extern unsigned short lbl_80558F58; // OSGetFontEncode()'s cached encoding; 0xFFFF until the font code is read
-extern void *lbl_8055DA48;          // the string parser the font functions call: ParseStringS or ParseStringW
+extern void *FontParseString;          // the string parser the font functions call: ParseStringS or ParseStringW
 extern int *lbl_8055DA50;           // FontDataSjis: the SJIS font OSInitFont() loaded
 extern int *lbl_8055DA54;           // FontDataAnsi: the ANSI font OSInitFont() loaded
 extern unsigned short lbl_803049F0[];
@@ -493,7 +493,7 @@ void Decode(u8 *src, u8 *dst) {
  * parser the font functions call through __FontParseString. */
 unsigned short OSGetFontEncode(void) {
     #define __FontEncode lbl_80558F58        /* the cached encoding */
-    #define __FontParseString lbl_8055DA48   /* ParseStringS or ParseStringW */
+    #define __FontParseString FontParseString   /* ParseStringS or ParseStringW */
     #define OS_TV_FORMAT (*(int *)0x800000CC)                 /* boot ROM's VITVFormat */
     #define VI_VISEL (*(volatile unsigned short *)0xCC00206E) /* region strap; bit 1 = SJIS */
     #define FONT_ENCODE_UNKNOWN 0xFFFF       /* nothing worked out yet */
@@ -540,7 +540,7 @@ unsigned short OSSetFontEncode(unsigned short encode) {
     if (encode <= 5) {
         lbl_80558F58 = encode;
         if (encode >= 3 && encode <= 5) {
-            lbl_8055DA48 = (void *)ParseStringW;
+            FontParseString = (void *)ParseStringW;
         }
     }
 
@@ -843,7 +843,7 @@ const char *OSGetFontTexel(const char *str, void *dst, s32 xOfs, s32 imageWidth,
     s32 srcPixel;
 
     // Advance past the character and get its glyph code plus the font holding it.
-    str = ((const char *(*)(u16, const char *, OSFontHeader **, u32 *))lbl_8055DA48)(OSGetFontEncode(), str, &font, &glyphCode);
+    str = ((const char *(*)(u16, const char *, OSFontHeader **, u32 *))FontParseString)(OSGetFontEncode(), str, &font, &glyphCode);
     palette = &font->c0;
 
     // Which sheet holds the glyph, and where the glyph sits on that sheet.
@@ -990,7 +990,7 @@ char *OSGetFontTexture(char *str, void **texOut, int *xOut, int *yOut, int *widt
     /* The parser (ParseStringS/ParseStringW for the current encoding) hands
      * back the font the character belongs to and its glyph index. */
     encode = OSGetFontEncode();
-    parseString = (char *(*)(int, char *, int **, int *))lbl_8055DA48;
+    parseString = (char *(*)(int, char *, int **, int *))FontParseString;
     next = parseString(encode, str, (int **)&font, &code);
     /* Glyphs lie sheetNumCol by sheetNumRow deep on one sheet image. */
     sheet = code / (font->sheetNumCol * font->sheetNumRow);
@@ -1010,7 +1010,7 @@ char *OSGetFontTexture(char *str, void **texOut, int *xOut, int *yOut, int *widt
 /* Returns the rest of `str` after one encoded character and, in *widthOut when
  * given, that character's glyph advance from the loaded font's width table. */
 char *OSGetFontWidth(char *str, int *widthOut) {
-    #define __FontParseString lbl_8055DA48
+    #define __FontParseString FontParseString
     OSFontHeader *font;
     int code;
     unsigned short encoding = OSGetFontEncode();
