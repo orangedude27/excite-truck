@@ -1774,11 +1774,11 @@
   "vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle": {
    "title": "Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws",
    "topic": "mechanics",
-   "by": "api-qwen4-p0-high-2",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md",
-   "updated_at": 1798394497.8628445,
+   "updated_at": 1798398286.9095984,
    "open_to_agents": true,
-   "sha256": "82b58eaa922b80d7ea736aef9531a5f958eb1ac811347a3236ab5610efb3b03f",
+   "sha256": "caad1c6f0f410e3858e122cded19ab4ef535b5d5c16e3a5ac0c041ef11b42d98",
    "cites": {
     "beginCarTintDraw": {
      "code": "",
@@ -1805,6 +1805,10 @@
      "matched": true
     },
     "getVehicleEffectPassGroup": {
+     "code": "",
+     "matched": true
+    },
+    "updateCarPreviewWave": {
      "code": "",
      "matched": true
     },
