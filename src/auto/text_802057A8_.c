@@ -22,7 +22,7 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
-extern const float lbl_80563190, sideLeft, lbl_80563198, lbl_8056319C, lbl_805631A0, lbl_805631A4, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
+extern const float lbl_80563190, sideLeft, lbl_80563198, lbl_8056319C, lbl_805631A0, overlayYScale, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
 #pragma dont_inline on
 extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
 extern int sScreenWidth;
@@ -42,7 +42,7 @@ void drawSplitScreenVertex(int color, int flags, float x, float y, float u, floa
     fx *= 0.5f;
     fx *= (0.51f - 0.49f);
     fx = 0.49f + fx;
-    fy = 0.93f + (y * lbl_805631A4);
+    fy = 0.93f + (y * overlayYScale);
 
     coords[0] = (float)sScreenWidth * fx;
     coords[1] = (float)sScreenHeight * fy;
