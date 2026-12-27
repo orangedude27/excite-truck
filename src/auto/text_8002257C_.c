@@ -6,7 +6,6 @@ extern unsigned char lbl_8055D678;
 
 /* 0x34-byte static pool backing the allocator's small-block lists. */
 extern unsigned char lbl_8035BB58[];
-#define sHeapPool lbl_8035BB58
 
 extern void *memset(void *, int, unsigned int);
 
