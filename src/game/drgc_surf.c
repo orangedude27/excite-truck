@@ -1065,12 +1065,12 @@ void drDrawSurfLayout23(void *surf)
 /* Replay a surface's vertex-format display list when its normalized format word
  * (+0xC with bit 18 cleared) differs from the cached gCachedVertexFormat; record the
  * new format/mode. Called before every layout dispatch and from drUpdateDisplayList. */
-void drDrawSurfVertexFormat(const void *arg0) {
-    u32 normalized = *(const u32 *)((const u8 *)arg0 + 0xC) & 0xFFCFFFFF;
+void drDrawSurfVertexFormat(const void *surf) {
+    u32 normalized = *(const u32 *)((const u8 *)surf + 0xC) & 0xFFCFFFFF;
     if (normalized != gCachedVertexFormat) {
-        GXCallDisplayList(*(void * const *)((const u8 *)arg0 + 0x10), (u32)*(const u8 *)((const u8 *)arg0 + 0xB) << 5);
+        GXCallDisplayList(*(void * const *)((const u8 *)surf + 0x10), (u32)*(const u8 *)((const u8 *)surf + 0xB) << 5);
         gCachedVertexFormat = normalized;
-        gCachedVertexMode = *(const u8 *)((const u8 *)arg0 + 9);
+        gCachedVertexMode = *(const u8 *)((const u8 *)surf + 9);
     }
 }
 
