@@ -1534,7 +1534,7 @@ void resetHudState(void) {
 extern s32 getGameStateSub(void);
 extern s32 GetRacerCount(void);
 extern f32 cameraFovBase;
-extern f32 lbl_80560198;
+extern f32 cameraFovManyRacers;
 extern s32 updateContestSubTaskTipsCamera(void);
 extern s32 updateResultsOverlay(void);
 extern s32 drawPopup(void);
@@ -1565,7 +1565,7 @@ void runSceneUpdate(void) {
 
     racerCount = ((s32 *)gSessionState)[SESSION_RACER_COUNT_WORD];
     fov = cameraFovBase;
-    fovManyRacers = lbl_80560198;
+    fovManyRacers = cameraFovManyRacers;
     fov = (racerCount > 2) ? fovManyRacers : fov;
     setCameraProjection(constFloatOne, constFloat1000, fov);
 
