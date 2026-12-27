@@ -81,11 +81,14 @@ extern void slerpQuat(int, void *, void *, float);
         fmuls f1, f0, f1
         addi r1, r1, 0x10
         blr
-     So the residual is scheduling (bias lfd hoisted above lis/stw, secondsPerTick lfs
-     between the stores) plus that fsubs, with the delta in r0.  Untested next step: keep
-     the union but make the conversion bias a `double` load before the 0x4330 word is
-     stored (hoist `double bias = intToDoubleMagic;` above the union writes) and see
-     whether 603 scheduling reproduces the listing; do not change the extern. */
+        So the residual is scheduling (bias lfd hoisted above lis/stw, secondsPerTick lfs
+   between the stores) plus that fsubs, with the delta in r0.  Tested 2026-06-27: the
+   hoisted-bias form (`double bias = intToDoubleMagic;` above the union writes, then
+   `(float)(cvt.d - bias)`) builds clean under the guarded edit check, but no diff tool
+   was available (get_assembly/last_diff/compile_and_diff all fail with the harness
+   "missing target_function" bug), so it could not be scored and was reverted to the
+   recorded best form above.  Retry it only once a diff tool works; do not change the
+   extern. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     cvt.w[0] = 0x43300000;
