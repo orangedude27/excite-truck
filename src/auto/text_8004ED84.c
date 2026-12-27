@@ -820,59 +820,67 @@ void *ParseStringW(int encode, void *str, int *fontOut, int *codeOut, int unused
     return str;
 }
 #pragma processor 750
-const char *OSGetFontTexel(const char *str, void *dst, s32 xOfs, s32 arg3, u32 *widthOut)
+/* Draws the glyph of the character at str into a 4-bit texel image at xOfs: the
+   game's font sheets hold packed 2-bit codes, which are looked up in the font
+   header's 4-byte palette for the texel value written into the destination.
+   Also reports the character's advance width. */
+const char *OSGetFontTexel(const char *str, void *dst, s32 xOfs, s32 imageWidth, u32 *widthOut)
 {
     OSFontHeader *font;
-    s32 numRestTex;
-    u8 *local_24;
-    s32 row;
-    u8 *local_20;
-    s32 col;
-    s32 local_48;
-    u32 code;
-    int j;
-    int i;
-    u32 sheet;
-    u8 *local_4C;
-    u8 *font_u8;
-    u8 *tex;
-    s32 local_44;
+    s32 indexInSheet;
+    u8 *dstPtr;
+    s32 sheetY;
+    u8 *srcPtr;
+    s32 sheetX;
+    s32 dstPixel;
+    u32 glyphCode;
+    int x;
+    int y;
+    u32 sheetIndex;
+    u8 *palette;
+    u8 *fontBytes;
+    u8 *sheetImage;
+    s32 srcPixel;
 
-    str = ((const char *(*)(u16, const char *, OSFontHeader **, u32 *))lbl_8055DA48)(OSGetFontEncode(), str, &font, &code);
-    local_4C = &font->c0;
+    // Advance past the character and get its glyph code plus the font holding it.
+    str = ((const char *(*)(u16, const char *, OSFontHeader **, u32 *))lbl_8055DA48)(OSGetFontEncode(), str, &font, &glyphCode);
+    palette = &font->c0;
 
-    sheet = (s32)code / (font->sheetNumCol * font->sheetNumRow);
-    numRestTex = code - (sheet * (font->sheetNumCol * font->sheetNumRow));
-    row = numRestTex / font->sheetNumCol;
-    col = numRestTex - row * font->sheetNumCol;
-    row *= font->cellHeight;
-    col *= font->cellWidth;
-    tex = (u8 *)font + font->sheetImageOfs;
-    tex += sheet * font->sheetSize / 2;
+    // Which sheet holds the glyph, and where the glyph sits on that sheet.
+    sheetIndex = (s32)glyphCode / (font->sheetNumCol * font->sheetNumRow);
+    indexInSheet = glyphCode - (sheetIndex * (font->sheetNumCol * font->sheetNumRow));
+    sheetY = indexInSheet / font->sheetNumCol;
+    sheetX = indexInSheet - sheetY * font->sheetNumCol;
+    sheetY *= font->cellHeight;
+    sheetX *= font->cellWidth;
+    sheetImage = (u8 *)font + font->sheetImageOfs;
+    sheetImage += sheetIndex * font->sheetSize / 2;
 
-    for (i = 0; i < font->cellHeight; i++) {
-        for (j = 0; j < font->cellWidth; j++) {
-            local_20 = tex + (((font->sheetWidth / 8) * 32) / 2) * ((row + i) / 8);
-            local_20 += ((col + j) / 8) * 16;
-            local_20 += ((row + i) % 8) * 2;
-            local_20 += ((col + j) % 8) / 4;
+    for (y = 0; y < font->cellHeight; y++) {
+        for (x = 0; x < font->cellWidth; x++) {
+            // Source byte of the packed sheet holding this code (8x8 tiles, 2 bits per texel).
+            srcPtr = sheetImage + (((font->sheetWidth / 8) * 32) / 2) * ((sheetY + y) / 8);
+            srcPtr += ((sheetX + x) / 8) * 16;
+            srcPtr += ((sheetY + y) % 8) * 2;
+            srcPtr += ((sheetX + x) % 8) / 4;
 
-            local_44 = (col + j) % 4;
+            srcPixel = (sheetX + x) % 4;
 
-            local_24 = (u8 *)dst + ((i / 8) * (((arg3 * 4) / 8) * 32));
-            local_24 += (((xOfs + j) / 8) * 32);
-            local_24 += ((i % 8) * 4);
-            local_24 += ((xOfs + j) % 8) / 2;
+            // Destination byte of the 4-bit image, and which nibble of it this texel is.
+            dstPtr = (u8 *)dst + ((y / 8) * (((imageWidth * 4) / 8) * 32));
+            dstPtr += (((xOfs + x) / 8) * 32);
+            dstPtr += ((y % 8) * 4);
+            dstPtr += ((xOfs + x) % 8) / 2;
 
-            local_48 = (xOfs + j) % 2;
+            dstPixel = (xOfs + x) % 2;
 
-            *local_24 |= (u8)(local_4C[(*local_20 >> (6 - (local_44 * 2))) & 3] & (local_48 != 0 ? 0x0F : 0xF0));
+            *dstPtr |= (u8)(palette[(*srcPtr >> (6 - (srcPixel * 2))) & 3] & (dstPixel != 0 ? 0x0F : 0xF0));
         }
     }
 
     if (widthOut != 0) {
-        font_u8 = (u8 *)font;
-        *widthOut = (font_u8 + font->widthTableOfs)[code];
+        fontBytes = (u8 *)font;
+        *widthOut = (fontBytes + font->widthTableOfs)[glyphCode];
     }
 
     return str;
