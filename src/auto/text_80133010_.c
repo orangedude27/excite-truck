@@ -95,7 +95,7 @@ extern int optionSectionFromName(char *);
 extern char *strchr(const char *, int);
 extern char *strcpy(char *, const char *);
 extern int sscanf(const char *, const char *, ...);
-extern char lbl_8032B868[];
+extern char sOptionStrings[];
 extern int Abend_Log(const char *, ...);
 extern int optionStringToInt(const char *);
 extern float optionStringToFloat(const char *);
@@ -555,7 +555,7 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
     char *pos;
     void *entry;
     union { char c[OPTIONS_LINE_SIZE]; double align; } bufu;
-    char *strings = lbl_8032B868;
+    char *strings = sOptionStrings;
     void *data;
     int ok;
     int section;
