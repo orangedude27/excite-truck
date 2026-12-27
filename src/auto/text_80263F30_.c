@@ -175,7 +175,7 @@ void initCreditsPageItem(void *itemRaw) {
         int b;        /* +0x10 */
     };
     struct CreditsMenuItem *item = (struct CreditsMenuItem *)itemRaw;
-    item->data = 0;
+    item->data = 0;   /* +0x08 first: the compiler schedules the two li's before it */
     item->type = CREDITS_ITEM_EMPTY;
     item->name = &creditsEmptyName;
     item->a = 0;
