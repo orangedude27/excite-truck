@@ -14,7 +14,7 @@ __declspec(section ".sdata") extern u8 lbl_805591FC[];
 __declspec(section ".sdata") extern u8 lbl_80559200[];
 __declspec(section ".sdata") extern u8 lbl_80559204[];
 }
-extern "C" s32 fn_800B6200(void *, void *);
+extern "C" s32 getTaskCachedEntry(void *, void *);
 extern "C" void VFiPFPATH_InitStrPos(void *, s32, s32);
 extern "C" s32 fn_800AC708(void *, u8 *, u32, s32 *);
 extern "C" s32 VFiPFENT_ITER_Reset(void *, s32);
@@ -4983,7 +4983,7 @@ extern "C" s32 resolvePathToEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
             return 0;
         }
     } else {
-        temp_r3_4 = fn_800B6200((void *)arg2, p1);
+        temp_r3_4 = getTaskCachedEntry((void *)arg2, p1);
         if (temp_r3_4 != 0) {
             return temp_r3_4;
         }
@@ -11557,7 +11557,7 @@ static inline s32 CacheKeyFind(s32 key) {
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
-extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
+extern "C" s32 getTaskCachedEntry(void *arg0, void *arg1) {
     s32 key;
     u32 i;
     s32 found;
