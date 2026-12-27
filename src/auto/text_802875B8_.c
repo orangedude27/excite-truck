@@ -638,13 +638,13 @@ extern "C" Vec3i getModelEffectVector(void **__restrict modelOwner, s32 featureI
 }
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" Vec3i getModelFeatureVector(void **__restrict modelOwner, s32 featureName, s32 vectorName, const Vec3i &base) {
+extern "C" Vec3i getModelFeatureVector(void **__restrict modelOwner, const char *featureName, const char *vectorName, const Vec3i &base) {
     /* RealName: GetModelFeatureVector.  Query the model's effect feature by name
        (panic "efx: this model doesn't support '%s'" when the model or the feature
        is missing), then ask that feature for the vector keyed by `vectorName`,
        offset by `base`, and return it.  Sibling of getModelEffectVector. */
     struct ModelFeatureInterface {
-        virtual void *getFeature(s32);
+        virtual void *getFeature(const char *);
         virtual void f1();
         virtual void f2();
         virtual void f3();
@@ -656,7 +656,7 @@ extern "C" Vec3i getModelFeatureVector(void **__restrict modelOwner, s32 feature
         virtual void f9();
         virtual void f10();
         virtual void f11();
-        virtual Vec3i getVector(s32, Vec3i);
+        virtual Vec3i getVector(const char *, Vec3i);
     };
     ModelFeatureInterface *model = *(ModelFeatureInterface **)modelOwner;
     if (model == 0 || model->getFeature(featureName) == 0) {
