@@ -123,9 +123,8 @@ void *allocSimpleTgaBuffer(int width, int height) {
     *(void **)(image + 8) = image + 0xC;
     return image;
 }
-/* Load the TGA at `path` into a simple image buffer (width/height header + pixel data), or NULL on failure. */ void *loadSimpleTga(void *path) {
-    /* Open a 2D image (TGA-like) at path, allocate a width/height/pixels buffer,
-       read its pixel data into it, and return the buffer (or NULL on failure). */
+/* Load the TGA at `path` into a simple image buffer (width/height header + pixel data), or NULL on failure. */
+void *loadSimpleTga(void *path) {
     int width;
     int height;
     void *image = 0;
