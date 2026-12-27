@@ -8756,7 +8756,6 @@ void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
         out += stride;
     }
 }
-#pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
