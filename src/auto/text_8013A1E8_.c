@@ -40,7 +40,7 @@ void proxEntryNotifyHook(s32 entryValue) {
 
 /* Empty hook that Sound_start tail-calls right after it requests the sound/steering
  * reset (state 2 in gSoundInitState); the shipped game leaves it doing nothing. */
-/* Empty hook that Sound_start tail-calls right after it requests the sound/steering reset (state 2 in gSoundInitState); the shipped game leaves it doing nothing. */ void soundStartResetNoopHook(void) {
+void soundStartResetNoopHook(void) {
 
 }
 
