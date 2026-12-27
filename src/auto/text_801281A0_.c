@@ -399,7 +399,7 @@ s32 regionCapacity(void *region) {
 
 }
 
-/* No-op placeholder hook; one of a run of adjacent empty stubs that intentionally do nothing. */
+/* Empty no-op stub, second of the pair noopStub80129214 / noopStub80129218; does nothing. */
 void noopStub80129218(void) {
 
 }
