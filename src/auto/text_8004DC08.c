@@ -75,9 +75,7 @@ void fn_8004DD88(void (*target)(void)) {
 
 /* AX DSP init callback: flag DSP initialization as complete so the boot code waiting on it can continue. */
 void __AXDSPInitCallback_8004DDC4(void) {
-#define s_dspInitDone AXDspInitDone /* set to 1 once the DSP finishes initializing */
-    s_dspInitDone = 1;
-#undef s_dspInitDone
+    AXDspInitDone = 1;
 }
 
 // Copies the exec parameters saved at the DOL exec-params address into out,
