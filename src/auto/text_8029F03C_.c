@@ -852,8 +852,9 @@ extern float oneConstantFloat;
 
    Track-effect table entry (gTrackEffectTable row, floats):
      [1] width scale   [2] base particle count   [3] extra count at full width
-     [4..5] position offset   [6..7] start-jitter range   [8..9] end-jitter range
-     [10..11] end-jitter range   [12..14] spawn offset   [15..16] direction scale */
+     [4..5] spawn jitter base   [6..7] spawn jitter per width
+     [8..9] end jitter base   [10..11] end jitter per width
+     [12..14] spawn offset   [15..16] direction scale */
 extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *tableEntry, const EffectEventParams *event)
 {
   struct Vec3Helper {
