@@ -79,7 +79,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern "C" int boostFireStartEventHandler(int*);
     extern "C" int sceneObjectMatchesName(void *, const char *);
     extern "C" void* getModelEffectVector(float*, s32, const char*, const char*);
-    extern "C" void getModelFeatureVector(float*, s32, const char*, const char*, float*, float, float, void*);
+    extern "C" void getModelFeatureVector(void *, s32, s32, void *); // hidden sret buffer first; real signature: Vec3i getModelFeatureVector(void **, s32, s32, const Vec3i &) in text_802875B8_.c
     extern "C" void* constructNewArray(void*, void(*)(), s32, s32, s32);
     extern "C" void* operatorNewArray(u32, void*);
   extern "C" int boostFireActivateEventHandler(int*);
