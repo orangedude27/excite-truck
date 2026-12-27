@@ -404,14 +404,13 @@ void fn_802AA25C(void *arg0, void *arg1, float farg0) {
 
 #pragma push
 #pragma processor 750
-/* Per-frame update for the stun spark emitter: ramp the emission amount toward 0 or 1, then place the emitter in the object's local space and dispatch a particle emission when the amount clears a random threshold. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
+/* Per-frame emitter update for the stun spark: ramp the emission amount toward 0 or 1 at
+   8.0/sec (clamped), then, while the amount clears a random threshold, place the emitter in
+   the object's local space (forward*halfWidth, side*halfDepth, up*randomHeight) and dispatch
+   an emission at that point. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
     extern float sEffectHalf, lbl_80564A08, lbl_80564A04, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
-    /* Per-frame emitter update: ramp the emission amount toward 0 or 1 at
-     * 8.0/sec (clamped), then, while the amount is above a random threshold,
-     * place the emitter in the object's local space (forward*halfWidth,
-     * side*halfDepth, up*randomHeight) and dispatch an emission at that point. */
     Vec pos, dir, callpos, calldir, side, forward;
     float width = sEffectHalf * arg0->width;
     float depth = sEffectHalf * arg0->depth;
