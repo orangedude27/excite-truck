@@ -107,8 +107,8 @@ extern "C" void adjustThisMinus8CallNoOpB(s32 subobjectThis) {
 }
 
 extern "C" s32 doNothingStubD(s32);
-/* This-adjusting thunk: subtracts the 0xC multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty no-op stub doNothingStubD. */ extern "C" void adjustThisMinus12CallNoOp(s32 thisAtOffsetC) {
-    /* This-adjusting thunk: subtract the 0xC multiple-inheritance offset to recover the base subobject's `this`, then forward to the no-op virtual method doNothingStubD. */
+/* This-adjusting thunk: subtracts the 0xC multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty no-op stub doNothingStubD. */
+extern "C" void adjustThisMinus12CallNoOp(s32 thisAtOffsetC) {
     doNothingStubD(thisAtOffsetC - 0xC);
 }
 
