@@ -696,7 +696,7 @@ check:
 #pragma opt_propagation on
 #pragma scheduling on
 #pragma use_lmw_stmw off
-int removeOptionEntry(int value) {
+/* Remove every option of section `section` from the options table, closing the gaps with memmove (used by identClearedCallback). */ int removeOptionEntry(int value) {
     int i = 0;
     while (i < ((OptionTable *)optionsTable)->count) {
         int offset = i * sizeof(OptionEntry);
