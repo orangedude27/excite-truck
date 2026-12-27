@@ -79,7 +79,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void* seqSoun
     u32 &end = endHolder.v;
     while (cursor != end) {
         int otherPriority;
-        if (cursor == 0) Panic__Q26nw4hbm2dbFPCciPCce(sLinkListFile23D, 0x23d, sNullPtrMsg23D);
+        if (cursor == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile23D, 0x23d, roNullPtrMsg23D);
         int rawNodePriority = *(unsigned char*)(cursor - 0x44) + *(int*)(cursor - 0x78);
         if (rawNodePriority > 0x7F) {
             otherPriority = 0x7F;
