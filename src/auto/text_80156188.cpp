@@ -657,9 +657,8 @@ extern "C" void* deleteConfigContainer(void* config, s32 deleteFlag) {
     return config;
 }
 
-/* Return the first word (name pointer) of the indexed 8-byte entry in the config's entry array, or 0 if index is out of range. */ extern "C" s32 getConfigEntryName(void *config, s32 index) {
-    /* Return the first word (name pointer) of the indexed 8-byte entry in the
-     * config's entry array, or 0 if index is out of range. */
+/* Return the first word (name pointer) of the indexed 8-byte entry in the config's entry array, or 0 if index is out of range. */
+extern "C" s32 getConfigEntryName(void *config, s32 index) {
     struct ConfigObj { void *vtable; s32 *entries; s32 entryCount; };
     ConfigObj *self = (ConfigObj *)config;
     if (index < self->entryCount)
