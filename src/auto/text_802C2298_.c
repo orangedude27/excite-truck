@@ -81,7 +81,7 @@ extern "C" void loadBoatModels(void) {
     struct BoatModel {
         int modelId;        /* handle mrModelUnload releases */
         float position[3];  /* where the boat sits on the stage */
-        float angle;        /* its heading, spun by fn_802C2488 */
+        float angle;        /* its heading, spun by animateBoatModels */
     };
     struct BoatModelList {
         struct BoatModel *models; /* 32 records, inline behind this header */
@@ -114,7 +114,7 @@ extern float lbl_80564EAC;
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
-extern "C" void fn_802C2488(void) {
+extern "C" void animateBoatModels(void) {
     struct Vec3 {
         float x, y, z;
         void add(const Vec3 &o) {

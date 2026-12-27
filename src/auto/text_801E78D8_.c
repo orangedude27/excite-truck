@@ -658,7 +658,7 @@ extern "C" void drawPlayerScene(void) {
     extern void mrModelFlushDisplayEntries(void);
     extern void drawBatchedGobs(void);
     extern void updateWaterEffect(void);
-    extern void fn_802C2488(void);
+    extern void animateBoatModels(void);
     extern void drawEffectDebugOverlay(void);
     extern void drawDebugOverlayPass(void);
     extern void drawShadowMapIfEnabled(void);
@@ -724,7 +724,7 @@ extern "C" void drawPlayerScene(void) {
         } while (i < 8);
     }
     updateWaterEffect();
-    fn_802C2488();
+    animateBoatModels();
     drawEffectDebugOverlay();
     drawDebugOverlayPass();
     drawShadowMapIfEnabled();
