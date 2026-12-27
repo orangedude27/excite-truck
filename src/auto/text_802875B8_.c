@@ -82,10 +82,12 @@ extern void *destroyCarEffectEntry(void *, s32);
 extern void Abend_Panic(const char *, ...);
 extern const char sModelNoFeatureMsg[];
 #pragma cplusplus on
-struct Vec3i_80287F90 {
+/* Integer 3D vector handed back by a model's effect features. */
+struct Vec3i {
     s32 x, y, z;
-    Vec3i_80287F90() {}
+    Vec3i() {}
 };
+typedef struct Vec3i Vec3i_80287F90;
 #pragma cplusplus reset
 extern s32 getPlayerSlotState(s32);
 extern void emptyGameInitStub(void);
