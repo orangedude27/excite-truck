@@ -1330,7 +1330,7 @@ extern f32 lbl_80565014;
  * the header, then the +0x2C..+0x33 words are swapped and the +0x30 pointer relocated;
  * type-0x13/0x19 records with 0x4C/0x4D weight entries are upgraded to type-0x1A/0x1B
  * with the weight byte scaled to a signed float (10.0/255 per gSurfAngleTable unit). */
-void drConvertSurfData(s32 arg0, s32 arg1) {
+void drConvertSurfData(s32 surfRaw, s32 modelBase) {
     f32 __repair_pin_0;
     f32 __repair_pin_1;
     struct {
@@ -1342,18 +1342,18 @@ void drConvertSurfData(s32 arg0, s32 arg1) {
         u8 pad24[8];
         u8 b2c[4];
         u8 b30[4];
-    } *surf = (void *)arg0;
-    volatile u8 *bytes = (volatile u8 *)arg0;
+    } *surf = (void *)surfRaw;
+    volatile u8 *bytes = (volatile u8 *)surfRaw;
     u8 a, b, c, d, e, f, g, h;
     s32 i;
     u8 *entries;
     extern void drPrepareSurfRecord(void *, s32);
-    drPrepareSurfRecord((void *)arg0, arg1);
+    drPrepareSurfRecord((void *)surfRaw, modelBase);
     a = bytes[0x2C]; b = bytes[0x2F]; c = bytes[0x2D]; d = bytes[0x2E];
     e = bytes[0x30]; f = bytes[0x33]; g = bytes[0x31]; h = bytes[0x32];
     bytes[0x2C] = b; bytes[0x2F] = a; bytes[0x2D] = d; bytes[0x2E] = c;
     bytes[0x30] = f; bytes[0x33] = e; bytes[0x31] = h; bytes[0x32] = g;
-    ((void (*)(s32 *, s32, u8, u8, u8, u8, u8, u8))drRelocateSurfacePtr)((s32 *)(arg0 + 0x30), arg1, f, d, b, a, e, c);
+    ((void (*)(s32 *, s32, u8, u8, u8, u8, u8, u8))drRelocateSurfacePtr)((s32 *)(surfRaw + 0x30), modelBase, f, d, b, a, e, c);
     if ((s8)surf->type == 0x1A) drSwapSurfaceExt1A((void *)surf);
     if (surf->type == 0x13) {
         entries = surf->entries;
