@@ -1,5 +1,6 @@
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+// GenericDrawList helpers: a dynamically filled triangle-strip draw list
+// (0x18-byte vertices with position/id/texcoords, u16 strip indices) used to
+// submit geometry to the FIFO renderer via drawFifoTriangles.
 
 extern void *operatorNew(int, void *);
 
