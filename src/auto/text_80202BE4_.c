@@ -595,22 +595,26 @@ void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix *viewMatrix) {
     DrawList_RestoreNormalMode();
 }
 #pragma pop
+/* Shadow-map overlay pass: when the shadow/SWL map scene is the current mode, turn on
+ * destination alpha and draw the nearby map meshes from a view matrix whose position is
+ * the effect position (*srcPos, passed also as the camera object) lifted by the constant
+ * in lbl_80563130, then hand that view matrix to fn_80203380 and clear the alpha setting. */
 void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
-    f32 var_f0;
-    f32 var_f1;
-    f32 var_f2;
-    f32 var_f3;
+    f32 viewY;
+    f32 srcZ;
+    f32 srcY;
+    f32 srcX;
 
     if (isNotShadowMapMode() == 0) {
         gxSetAlphaUpdateEnable(1);
         gxEnableDstAlpha(0x5A);
-        var_f2 = ((f32*)arg0)[1];
-        var_f0 = var_f2 + lbl_80563130;
-        var_f3 = ((f32*)arg0)[0];
-        var_f1 = ((f32*)arg0)[2];
-        arg2->x = var_f3;
-        arg2->z = var_f1;
-        arg2->y = var_f0;
+        srcY = ((f32*)arg0)[1];
+        viewY = srcY + lbl_80563130;
+        srcX = ((f32*)arg0)[0];
+        srcZ = ((f32*)arg0)[2];
+        arg2->x = srcX;
+        arg2->z = srcZ;
+        arg2->y = viewY;
         drawNearbyMapMeshQuads(arg1, (ViewMatrix*)arg2);
         fn_80203380(arg2);
         gxEnableDstAlpha(0);
