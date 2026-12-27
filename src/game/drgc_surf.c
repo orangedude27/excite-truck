@@ -447,13 +447,13 @@ void drDrawSurfLayout21(void *surf)
 /* Layout-24 y-morph drawer: multiply the surface quaternion into lbl_804C56C0, count
  * gTotalYmorphVerts, then queue (or inline) a y-only displacement from two angle-table
  * terms weighted by the s16 halves at +0x0C/+0x0E. */
-void drDrawSurfLayout24(void *arg0) {
+void drDrawSurfLayout24(void *surf) {
     extern s32 gTotalYmorphVerts;
     extern u8 lbl_804D2C40[];
     extern void PSQUATMultiply(void *, void *);
     struct SourceVertex { f32 x; f32 y; f32 z; s16 half0; s16 half1; u8 index0; u8 index1; u16 pad; };
     struct CacheEntry { s32 count; void *src; void *dst; s32 flag; };
-    register void *object = arg0;
+    register void *object = surf;
     register struct SourceVertex *src = *(struct SourceVertex **)((u8 *)object + 0x20);
     register s32 count;
     f32 *base;
