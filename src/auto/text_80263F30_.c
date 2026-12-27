@@ -459,7 +459,7 @@ void updateCreditsTimer(void *obj) {
 
 #pragma dont_inline off
 #pragma cplusplus on
-extern "C" int lbl_802FA700[];
+extern "C" int creditsBlockDesc0[];
 extern "C" int lbl_80346364[];
 extern "C" int creditsPageVtable[];
 extern "C" char dsaBufTag[4];
@@ -468,7 +468,7 @@ extern "C" void *operatorNewArray(int, void *);
 #pragma opt_propagation off
 void *buildCreditsPage(void *arg0)
 {
-  extern int lbl_802FA700[];
+  extern int creditsBlockDesc0[];
   extern int lbl_80346364[];
   extern int creditsPageVtable[];
   extern char dsaBufTag[4];
@@ -485,7 +485,7 @@ void *buildCreditsPage(void *arg0)
     int capacity;
     void *items2;
   };
-  const struct Desc *src = (const struct Desc *) lbl_802FA700;
+  const struct Desc *src = (const struct Desc *) creditsBlockDesc0;
   char *p = (char *) arg0;
   int n_1;
   float min_val;
