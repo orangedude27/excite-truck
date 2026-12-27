@@ -2639,7 +2639,7 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     }
     return scoredValue;
 }
-extern "C" void fn_8015B0A4(Unk801577F0* arg0) {
+extern "C" void JumpComboTracker_settle(Unk801577F0* arg0) {
     f32 f;
     s32 count = arg0->m260;
     arg0->m264 = 0;
