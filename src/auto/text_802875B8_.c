@@ -1075,3 +1075,4 @@ extern "C" s32 sceneObjectMatchesName(void ***slotPtr, s32 name) {
 }
 #pragma cplusplus reset
 #pragma pop
+typedef struct Vec3i Vec3i_80287F90;
