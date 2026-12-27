@@ -137,7 +137,7 @@ void setHeapPendingSize(s32 size) {
 
 extern char lbl_8032A034[];
 s32 heapNoopHook(void);
-void *fn_801288AC(void *, s32, char *, s32);
+void *MemRingAlloc(void *, s32, char *, s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
 /* MemAllocRing: allocate `size` bytes from a debug heap ring, tagged with `label` and the allocation source id. */ extern "C" void MemAllocRing(void *label, void *size, s32 allocSource) {
@@ -205,10 +205,10 @@ void *fn_801288AC(void *, s32, char *, s32);
     }
 
     if ((u8)heapUseSecondary != 0) {
-        ((void *(*)(void *, void *, void *, s32))fn_801288AC)(
+        ((void *(*)(void *, void *, void *, s32))MemRingAlloc)(
             heapRingSecondary, size, label, allocSource);
     } else {
-        ((void *(*)(void *, void *, void *, s32))fn_801288AC)(
+        ((void *(*)(void *, void *, void *, s32))MemRingAlloc)(
             heapRingPrimary, size, label, allocSource);
     }
     heapUseSecondary = 0;
@@ -565,7 +565,7 @@ void MemRingInit(void *ring, s32 baseAddr, s32 sizeBytes) {
 }
 #pragma pop
 /* Block-lookup stub that always reports "not found" (returns NULL); the allocation
-   routine fn_801288AC calls it before creating a record, and always falls through. */
+   routine MemRingAlloc calls it before creating a record, and always falls through. */
 void *stubFindBlockNull(void *ring, s32 size) {
     return 0;
 }
@@ -582,7 +582,7 @@ extern "C" char *strcpy(char *, const char *);
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void *fn_801288AC(void *arg0, s32 arg1, char *arg2, s32 arg3) {
+extern "C" void *MemRingAlloc(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     struct Ring {
         virtual void d0();
         virtual void d1();
