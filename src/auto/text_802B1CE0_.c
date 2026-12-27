@@ -844,7 +844,7 @@ extern void fn_802DC71C(int, int);
 extern void fn_802DC8B4(void);
 extern void fn_802DCAE4(int, float *, void *, void *, float);
 extern float lbl_80564C00, lbl_80564C04, sTwoPiFloat;
-extern float sPiFloat, lbl_80564C10, lbl_80564C20;
+extern float sPiFloat, sFiveFloat, lbl_80564C20;
 extern double lbl_80564C18, lbl_80564C28;
 #pragma push
 #pragma processor 750
@@ -891,7 +891,7 @@ int drawMaterialGroup(int arg0)
   float temp3;
   base = (char *) arg0;
   conversion = lbl_80564C28;
-  scaleY = lbl_80564C10;
+  scaleY = sFiveFloat;
   index = 0;
   scaleX = sPiFloat;
   scaleZ = lbl_80564C20;
