@@ -191,7 +191,7 @@ void assignCreditsItemType(void *item, int itemType) {
 #pragma cplusplus on
 extern void *operator new(unsigned long, void *);
 #pragma push
-void fn_802640A0(void *arg0) {
+void initCreditsPageItem(void *arg0) {
     struct CreditsMenuItem {
         void *name;
         int type;
@@ -1195,7 +1195,7 @@ extern "C" int showCreditsPage(void *valueList) {
     conv.u = (unsigned int)(itemCount + 5);
     capacity = conv.i;
     pageItems = ((void *(*)(void *, void *, int, int, int))constructNewArray)(
-        operatorNewArray(capacity * 0x14 + 0x10, lbl_803464B4), fn_802640A0, 0, 0x14, capacity);
+        operatorNewArray(capacity * 0x14 + 0x10, lbl_803464B4), initCreditsPageItem, 0, 0x14, capacity);
     itemCount = 0;
     fillIdx = 0;
     while ((entry = ((ValList *)valueList)->getItem(fillIdx)) != 0) {
