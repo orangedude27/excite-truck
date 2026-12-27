@@ -113,8 +113,8 @@ int readTgaPixelData(int path, int pixels, int pixelCount) {
 }
 
 #pragma dont_inline on
-/* Allocate a simple 2D buffer (e.g. TGA/image grid) with header: width, height, and pointer to data after header. */
-/* Allocate a 32-bit TGA image buffer: a 12-byte header (width, height, data pointer) followed by width*height RGBA pixels. */ void *allocSimpleTgaBuffer(int width, int height) {
+/* Allocate a 32-bit TGA image buffer: a 12-byte header (width, height, data pointer) followed by width*height RGBA pixels. */
+void *allocSimpleTgaBuffer(int width, int height) {
     int pixelBytes = width * height * 4;
     char *image = taggedMemAlloc(sSimpleTga, pixelBytes + 0xC);
 
