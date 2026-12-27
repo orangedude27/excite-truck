@@ -3104,23 +3104,25 @@ extern "C" s32 getFacingDrawMask(void *matrix) {
 }
 #pragma push
 #pragma processor 750
-extern "C" void createTubeShape(void *__restrict arg0) {
-    void *__restrict obj = operatorNew(0x2C, sTubevolShapeName);
-    if (obj != 0) {
-        f32 x = *(f32 *)((char *)arg0 + 0x58);
-        f32 y = *(f32 *)((char *)arg0 + 0x5C);
-        *(void **)obj = sBaseShapeVtable;
-        *(s32 *)((char *)obj + 0xC) = 0;
-        *(s32 *)((char *)obj + 4) = 0;
-        *(s32 *)((char *)obj + 8) = 0;
-        *(s32 *)((char *)obj + 0x18) = 0x54554245;
-        *(f32 *)((char *)obj + 0x10) = 50000.0f;
-        *(f32 *)((char *)obj + 0x14) = 1.0f;
-        *(s32 *)((char *)obj + 0x20) = 100;
-        *(s32 *)((char *)obj + 0x1C) = 0;
-        *(f32 *)((char *)obj + 0x24) = x;
-        *(f32 *)((char *)obj + 0x28) = y;
-        *(void **)obj = sTubeShapeVtable;
+/* Allocates a 0x2C-byte shape tagged "TUBE" (radius 50000, factor 1, 100 segments),
+ * installs the tube vtable, and stores the spawn's +0x58/+0x5C floats as its center. */
+extern "C" void createTubeShape(void *__restrict spawn) {
+    void *__restrict shape = operatorNew(0x2C, sTubevolShapeName);
+    if (shape != 0) {
+        f32 x = *(f32 *)((char *)spawn + 0x58);
+        f32 y = *(f32 *)((char *)spawn + 0x5C);
+        *(void **)shape = sBaseShapeVtable;
+        *(s32 *)((char *)shape + 0xC) = 0;
+        *(s32 *)((char *)shape + 4) = 0;
+        *(s32 *)((char *)shape + 8) = 0;
+        *(s32 *)((char *)shape + 0x18) = 0x54554245; /* "TUBE" */
+        *(f32 *)((char *)shape + 0x10) = 50000.0f;
+        *(f32 *)((char *)shape + 0x14) = 1.0f;
+        *(s32 *)((char *)shape + 0x20) = 100;
+        *(s32 *)((char *)shape + 0x1C) = 0;
+        *(f32 *)((char *)shape + 0x24) = x;
+        *(f32 *)((char *)shape + 0x28) = y;
+        *(void **)shape = sTubeShapeVtable;
     }
 }
 #pragma pop
