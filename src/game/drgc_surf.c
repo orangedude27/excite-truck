@@ -1042,7 +1042,7 @@ void drDrawSurfLayout23(void *arg0)
 }
 
 #pragma dont_inline on
-void fn_802D5F88(const void *arg0) {
+void drDrawSurfVertexFormat(const void *arg0) {
     u32 normalized = *(const u32 *)((const u8 *)arg0 + 0xC) & 0xFFCFFFFF;
     if (normalized != gCachedVertexFormat) {
         GXCallDisplayList(*(void * const *)((const u8 *)arg0 + 0x10), (u32)*(const u8 *)((const u8 *)arg0 + 0xB) << 5);
@@ -1060,7 +1060,7 @@ void fn_802D5F88(const void *arg0) {
        (byte at +8, numbered from 10); some formats fall back to conventional handling. */
     register void *surface = arg0;
     register int layout;
-    ((void (*)(const void *))fn_802D5F88)(surface);
+    ((void (*)(const void *))drDrawSurfVertexFormat)(surface);
     layout = (int)((u8 *)surface)[8];
     switch (layout - 10) {
     case 0: drDrawSurfLayout10(surface); break;
@@ -1412,7 +1412,7 @@ extern s32 drIsKnownSurfFormat(void *);
 /* Periodic callback: filter the alarm, then apply the resulting display-list update. */
 void drUpdateDisplayList(void *displayList) {
     /* Validate the display-list object (NDL2 magic) and replay its GX display list when its normalized state flags changed. */
-    ((void (*)(const void *))fn_802D5F88)(((const void *(*)(void *))drIsKnownSurfFormat)(displayList));
+    ((void (*)(const void *))drDrawSurfVertexFormat)(((const void *(*)(void *))drIsKnownSurfFormat)(displayList));
 }
 
 
