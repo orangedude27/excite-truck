@@ -261,10 +261,10 @@ int drTexFormatHasAlpha(int texFormat) {
 /* Copy a source texture descriptor's sampler/render state into a fresh DrTexRecord:
  * wrap and filter both GX texture objects, then the blend mode, alpha reference
  * and the render-state flags word applied when the record is bound. */
-void drApplyTexDescState(void *arg0, const void *arg1)
+void drApplyTexDescState(void *recordRaw, const void *descSrc)
 {
-  DrTexRecord *record = (DrTexRecord *) arg0;
-  const DrTexDesc *desc = (const DrTexDesc *) arg1;
+    DrTexRecord *record = (DrTexRecord *) recordRaw;
+    const DrTexDesc *desc = (const DrTexDesc *) descSrc;
   u32 wrap = desc->wrapMode;
   u32 t = (wrap >> 1) & 1;
   int wrapS = wrap & 1;
@@ -463,13 +463,13 @@ void *drCreateColorTexture(void *arg0, void *arg1)
   texture = *((void **) (((char *) obj) + 0x30));
   switch ((int) texture)
   {
-    case 0:
-      goto alloc_texture;
-
     default:
       goto got_texture;
 
-  }
+  case 0:
+      goto alloc_texture;
+
+    }
 
   alloc_texture:
   texture = drAllocTexSlot(name);
@@ -764,9 +764,7 @@ extern char lbl_8034C5AC[];
   freeNewArrayBlock(linearImage);
 }
 
-#pragma push
-#pragma processor 750
-#pragma scheduling on
+#pragma processor gekko
 void *drCreateCmprTexture(void *arg0, void *arg1) {
     struct TexHeader { char pad[0x24]; char obj[32]; };
     void *texture;
@@ -822,7 +820,7 @@ copied_name:
         GXInitTexObjLOD((char *)texture + 0x24, 5, 1, lbl_80565018,
                         (float)(*(int *)((char *)arg0 + 0x20) - 1), lbl_8056501C, 1, 1, 0);
     }
-    do { GXInvalidateTexAll(); } while (0);
+    GXInvalidateTexAll();
     drApplyTexDescState(texture, arg0);
     return texture;
 }
@@ -1214,13 +1212,13 @@ void writeTexelNibble(register void *arg0, register int arg1, register int arg2,
     value = temp;
     if ((arg1 & 1) == 0)
     {
-      unsigned char old = *((unsigned char *) (base + pixel));
-      *((unsigned char *) (base + pixel)) = (unsigned char) ((value & 0xF0) | (old & 0x0F));
+      unsigned char old = *((unsigned char *) (pixel + base));
+      *((unsigned char *) (pixel + base)) = (unsigned char) ((value & 0xF0) | (old & 0x0F));
     }
     else
     {
-      unsigned char old = *((unsigned char *) (base + pixel));
-      *((unsigned char *) (base + pixel)) = (unsigned char) (((value >> 4) & 0x0F) | (old & 0xF0));
+      unsigned char old = *((unsigned char *) (pixel + base));
+      *((unsigned char *) (pixel + base)) = (unsigned char) (((value >> 4) & 0x0F) | (old & 0xF0));
     }
   }
 }
