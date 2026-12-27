@@ -929,7 +929,6 @@ void noopCarEffectEntryCtor(void) {}
 }
 
 #pragma dont_inline on
-/* Initialize all 8 entries in the per-object effect state table (0x108 bytes each). */
 /* Initialize all 8 entries of the gCarEffectEntries state table (0x108 bytes each): record the index, clear the state, and reset the trail and stun blocks. */ void initCarEffectEntries(void) {
     extern int gCarEffectEntries;
     int offset = 0;
