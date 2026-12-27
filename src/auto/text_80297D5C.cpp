@@ -2789,7 +2789,7 @@ extern "C" int boostFireActivateEventHandler(int *__restrict payload) {
   extern "C" void setRaceEffectEntryEnabled(void*, void*, int);
     extern "C" void updateRaceEffectRecord(void*, void*, int);
   extern "C" void updateVehicleShadow(void*, int, int);
-extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float farg0, float farg1);
+extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* racerRecord, float frameTime, float nearRacerDist);
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
