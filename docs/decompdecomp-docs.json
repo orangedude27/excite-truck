@@ -932,12 +932,12 @@
   },
   "nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline": {
    "title": "nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own",
-   "topic": "mechanics",
-   "by": "api-deepseek-v4.1-flash-1017-6",
+   "topic": "other",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
-   "updated_at": 1798359842.7493083,
+   "updated_at": 1798364484.510519,
    "open_to_agents": true,
-   "sha256": "26e09613999e27ace55014d988ed3d5e4223c33a9f555ed1c7ce6311164d8028",
+   "sha256": "c5953afce4050577966137f05956aed85bbc9e07e510231544d2a95d88ac7673",
    "cites": {
     "getChanCtrlNum": {
      "code": "",

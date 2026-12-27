@@ -55,24 +55,27 @@ TEV-stage records are read out of the `mat1` chain.
 
 ## Consequence for decompilation
 
-These entries are already **matched**, but there is no function body in any `.cpp` to rename a local or
-comment: the readable definition is the header line above, which is exactly where a reader will look.
-Adding an out-of-class definition in `lyt_material.cpp` is a C++ redefinition (MWCC 10333, the class body
-is already visible), and making the header body conditional per translation unit would rebuild the ~60
-units that include `resources.h` and de-inline the already-matched callers. So do not try to give these
-functions their own C.
+These entries match with an **empty C** (the body exists only in the header and is inlined into callers),
+so there is no function body in any `.cpp` to rename a local or comment: the readable definition is the
+header line above, which is exactly where a reader will look. They are now recorded as **open**, not
+matched; the intended resolution is to set them aside as SDK/header code (`set_aside_sdk`), which is
+pending a harness fix (`propose_change` currently fails with `bad arguments: missing target_function`).
+Do not try to give them their own C: adding an out-of-class definition in `lyt_material.cpp` is a C++
+redefinition (MWCC 10333, the class body is already visible), and making the header body conditional per
+translation unit would rebuild the ~60 units that include `resources.h` and de-inline the already-matched
+callers.
 
 The only source-side change that is both safe and useful is renaming the *symbol* to the project's
 camelCase style; all eleven now follow it (`getTexMapNum`, `getTexSrtNum`, `getTexCoordGenNum`,
 `getChanCtrlNum`, `getMatColNum`, `hasTevSwapTable`, `hasAlphaCompare`, `hasBlendMode`, `getIndTexSrtNum`,
 `getIndTexStageNum`, `getTevStageNum`), and `rename_symbol` re-verified that every match still matches
-after each rename. Their bodies and every call site are unchanged by the rename. They are best filed as
-SDK/header code (`set_aside_sdk`), not as functions waiting for C.
+after each rename. Their bodies and every call site are unchanged by the rename.
 
 The same class of entry (a header body a caller instantiates, hence matched with empty C) occurs for the
 out-of-line `operator=` block copies in the same unit, e.g. `__as__11_GXColorS10FRC11_GXColorS10` at
-`0x800D86F0` and `__as__Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen` at `0x800D87A4`;
-`lyt_material.cpp` already carries notes about those around lines 454-458, 498-500, 512-516 and 527-531.
+`0x800D86F0` and `__as__Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen` at
+`0x800D87A4`; `lyt_material.cpp` already carries notes about those around lines 454-458, 498-500,
+512-516 and 527-531.
 
 The meaning of the packed `bits` word these accessors read — and how the counts drive the
 variable-length table chain in the `mat1` block — is on
