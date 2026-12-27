@@ -81,7 +81,7 @@ typedef struct OptionTable {
 } OptionTable;
 
 // What the save/load call-back optionsRecordCallback keeps beside the table:
-//   lbl_8042F558 - up to 8 OptionEntry values held back from the save file and
+//   gStagedOptionEntries - up to 8 OptionEntry values held back from the save file and
 //                  copied back over the table after the card's data is loaded
 //   stagedEntryCount - how many of those entries there are (optionsInit zeroes it)
 //   reloadCallbackSlots - 8 {name, call-back} slots (registerReloadCallback adds one,
@@ -711,7 +711,7 @@ check:
     }
 }
 #pragma pop
-extern char lbl_8042F558[], sOptionLoadErrorMsg[];
+extern char gStagedOptionEntries[], sOptionLoadErrorMsg[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma dont_inline on
@@ -720,21 +720,21 @@ void optionsRecordCallback(long stage, long unused) {
      * optionsInit registers with the save system.  src/game/memcard.c calls it
      * with a SaveRecordStage around the memcpy of the record's bytes: after a
      * load the card's block has just replaced the whole option table, so the
-     * entries held back in lbl_8042F558 are copied over the table entries of the
+     * entries held back in gStagedOptionEntries are copied over the table entries of the
      * same section and key and every module that registered a call-back in
      * reloadCallbackSlots is told to read its options again; a load that failed only
      * gets a message; before a save the table is sorted so the record is written
      * out in a fixed order. */
     typedef struct { long a, b; } Pair;
     char *slot;    /* a table slot; the OptionEntry it holds starts 8 later */
-    char *staged;  /* an entry of lbl_8042F558, then a slot of reloadCallbackSlots */
+    char *staged;  /* an entry of gStagedOptionEntries, then a slot of reloadCallbackSlots */
     long slotOffset;
     long i, j;
     unsigned char key0, key1, key2, key3, key4, key5, key6, key7;
     unsigned char key8, key9, key10, key11, key12, key13, key14, key15;
     void (*callback)(void);
     if (stage == SAVE_RECORD_AFTER_LOAD) {
-        staged = lbl_8042F558;
+        staged = gStagedOptionEntries;
         for (i = 0; i < stagedEntryCount; staged += sizeof(OptionEntry), i++) {
             for (j = 0, slotOffset = 0; j < *(long *)((char *)optionsTable + 4); /* the table's entry count */
                  slotOffset += sizeof(OptionEntry), j++) {
