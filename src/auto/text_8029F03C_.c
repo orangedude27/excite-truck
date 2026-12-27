@@ -837,14 +837,19 @@ check:
 #undef trackEffectCount
 }
 #pragma cplusplus reset
-typedef struct Result_802A0098 {
+typedef struct EffectEmitParams {
     int count;
     float data[10];
-} Result_802A0098;
+} EffectEmitParams;
 extern "C" float PSVECMag(const void *);
 extern float oneConstantFloat;
 #pragma opt_lifetimes off
-extern "C" void computeEffectEmitParams(Result_802A0098 *out, const float *arg0, const EffectEventParams *arg1)
+/* Build the particle-emission parameters for one effect: the count is the entry's
+   base plus a per-width amount, the spawn point is the event's emitter position
+   plus an entry offset, the direction is scaled by the entry's direction factors,
+   and data[6..9] hold four jitter ranges; width = min(1.0, entry[1] * |direction|)
+   scales the count and jitter.  Consumed by emitEffectParticles/spawnEffectObject. */
+extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *entry, const EffectEventParams *event)
 {
   struct Vec3Helper {
     static inline void set(float *dst, float a, float b, float c) {
@@ -853,18 +858,18 @@ extern "C" void computeEffectEmitParams(Result_802A0098 *out, const float *arg0,
       dst[2] = c;
     }
   };
-  float span = arg0[1] * PSVECMag(&arg1->values[3]);
+  float span = entry[1] * PSVECMag(&event->values[3]);
   float width = oneConstantFloat;
   width = (width < span) ? (width) : (span);
-  out->count = (int) (arg0[2] + (arg0[3] * width));
-  out->data[0] = arg1->values[0] + arg0[12];
-  out->data[1] = arg1->values[1] + arg0[13];
-  out->data[2] = arg1->values[2] + arg0[14];
-  Vec3Helper::set(&out->data[3], arg1->values[3] * arg0[15], arg1->values[4] * arg0[16], arg1->values[5] * arg0[15]);
-  out->data[6] = arg0[4] + (arg0[6] * width);
-  out->data[7] = arg0[5] + (arg0[7] * width);
-  out->data[8] = arg0[8] + (arg0[10] * width);
-  out->data[9] = arg0[9] + (arg0[11] * width);
+  result->count = (int) (entry[2] + (entry[3] * width));
+  result->data[0] = event->values[0] + entry[12];
+  result->data[1] = event->values[1] + entry[13];
+  result->data[2] = event->values[2] + entry[14];
+  Vec3Helper::set(&result->data[3], event->values[3] * entry[15], event->values[4] * entry[16], event->values[5] * entry[15]);
+  result->data[6] = entry[4] + (entry[6] * width);
+  result->data[7] = entry[5] + (entry[7] * width);
+  result->data[8] = entry[8] + (entry[10] * width);
+  result->data[9] = entry[9] + (entry[11] * width);
 }
 #pragma opt_lifetimes reset
 extern "C" float randFloatBetween(float, float);
@@ -928,7 +933,7 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
         virtual void v3() = 0;
         virtual void call(float *, float *, short, int) = 0;
     };
-    Result_802A0098 out;
+    EffectEmitParams out;
     float a[3];
     float b[3];
     float a0, a1, a2;
