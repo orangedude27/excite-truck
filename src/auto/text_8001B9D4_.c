@@ -2,7 +2,7 @@
 
 extern void *getContestSlotEntry();
 extern s32 sContestNameKey;
-extern s32 insertContestRankingEntry(s32, s32, s32, const char *, s32, s32, f32);
+extern s32 insertContestRankingEntry(s32 slot, s32 contestIdx, s32 recordId, const char *playerName, s32 entryKey, s32 entryValue1, f32 score);
 
 extern char sRealStatInvalidCompareFmt[];
 extern const char s_statsMCCookie;
