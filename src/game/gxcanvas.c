@@ -117,8 +117,8 @@ void gxCanvasInit(void *canvas, s32 width, s32 height, s8 fmt) {
     gxCanvasResetClipRect(canvas);
 }
 #pragma pop
-/* Free a GxCanvas: release its pixel buffer, then zero the whole canvas block. */ /* Free a GxCanvas: release its pixel buffer, then zero the whole canvas block. */ void freeGxCanvas(void *canvas) {
-    /* Free a canvas: release its pixel buffer (+0x4) then zero the whole GxCanvas block. */
+/* Free a GxCanvas: release its pixel buffer (+0x4), then zero the whole canvas block. */
+void freeGxCanvas(void *canvas) {
     freeRingAllocBlock((s32)((GxCanvas *)canvas)->pixels);
     memset(canvas, 0, sizeof(GxCanvas));
 }
