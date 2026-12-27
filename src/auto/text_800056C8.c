@@ -1191,7 +1191,7 @@ extern s32 allocMixerVolumeHandle(void *);
 extern void LoadFloatOption(s32 kind, void *name, f32 *value); /* the saved float setting `name`, or *value as its default */
 extern void resetSessionModeFlags(void);
 extern void fn_8001DB54(void);
-extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 1.0 as the default */
+extern f32 effectsVolumeSetting; /* the "effects_volume" setting; startup reads it with 1.0 as the default */
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1249,7 +1249,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
     ((SessionState *)session)->field08 = getSceneState();
     ((SessionState *)session)->playerCount = getPlayerEntryCount();
     dashboardVolumeHandle = allocMixerVolumeHandle((u8 *)names + 0x1F8);     /* the "dashboard" sound group */
-    LoadFloatOption(4, (u8 *)names + 0x204, &lbl_8055892C);  /* saved "effects_volume", else 1.0 */
+    LoadFloatOption(4, (u8 *)names + 0x204, &effectsVolumeSetting);  /* saved "effects_volume", else 1.0 */
     resetSessionModeFlags();                        /* the session's mode flags off */
     fn_80005C88();                        /* build the HUD overlay managers */
     setupSplitScreenLayouts(SESSION->playerCount);    /* the count shutdownGameManagers walks later */
