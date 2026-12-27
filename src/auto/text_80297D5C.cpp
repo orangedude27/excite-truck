@@ -1738,11 +1738,11 @@ extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float far
                 float square;
                 float time = (float)-i * dt;
                 z = velocity[2] * time;
+                y = velocity[1] * time;
                 x = velocity[0] * time;
-                y = velocity[1] * time + -0.5f * (square = time * time);
                 delta[2] = z;
                 delta[0] = x;
-                delta[1] = y;
+                delta[1] = y + -0.5f * (square = time * time);
                 point = (float*)entry;
                 for (j = 0; j < 2; j++, point += 3) {
                     pos[0] = point[0] + delta[0];
@@ -2159,14 +2159,16 @@ extern "C" void fn_8029B274(void *arg0, float *c, unsigned char arg2, void *arg3
   h2 = lbl_805645D8;
   h2 *= f;
   pz = temp + (a->z * neg);
-  q.x += (((V3 *) arg4)->x * f);
-  q.y += (((V3 *) arg4)->y * f);
+  q.x = px + (((V3 *) arg4)->x * f);
+  q.y = py + (((V3 *) arg4)->y * f);
   q.z = pz + (b->z * f);
   r.x = q.x + (a->x * h1);
   r.y = (0, q.y + (a->y * h1));
   if (1)
   {
-    r.z = q.z + (h1 * a->z);
+    float temp4;
+    temp4 = q.z + (h1 * a->z);
+    r.z = temp4;
     s.x = q.x + (b->x * h2);
     s.y = q.y + ((&h2)[0] * b->y);
     s.z = q.z + (b->z * h2);
@@ -2481,13 +2483,16 @@ extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg
         int unused;
         int value;
     };
+    struct FlagBits {
+        u32 hi : 28;
+        u32 lo : 4;
+    };
     int count;
     int index;
     char *record;
     int size;
     void *info;
     int value;
-    u32 flag;
 
     if (((const Args *)arg1)->index < 0)
         return;
@@ -2496,8 +2501,7 @@ extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg
     if (index >= count)
         return;
     record = (char *)arg0 + index * 0x14;
-    flag = *(u32 *)(record + 4) & 0xF;
-    switch (flag) {
+    switch (((const FlagBits *)(record + 4))->lo) {
     case 1:
         info = getNoteTrack(index);
         index = ((const Args *)arg1)->index;
@@ -2520,10 +2524,9 @@ extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg
             value = ((const Args *)arg1)->value % size;
             *(int *)(record + 0x14) = (int)getTrackNote(info, value);
         }
-        break;
-    default:
-        break;
     }
+L_done:
+    return;
 }
 /* Advance one 0x14-byte behaviour record in 'mgr' (record 'recordIndex'). 'update' == 0
    resets the record's state and clears its item pointer; otherwise a state-3 record becomes 1
@@ -2650,7 +2653,9 @@ struct TorchFireMan {
     int count;
 };
 extern "C" void updateTorchFireRecord(void*, void*);
-#pragma scheduling invalid_target
+#pragma push
+#pragma processor 750
+#pragma scheduling on
 void updateTorchFireRecord(void *arg0, void *arg1)
 {
   register char *scan = (char *) arg0;
@@ -2697,6 +2702,7 @@ void updateTorchFireRecord(void *arg0, void *arg1)
   *((unsigned char *) (dst + 0x14)) = d;
   *((int *) (((char *) arg0) + 0xA4)) = (*((int *) (((char *) arg0) + 0xA4))) + 1;
 }
+#pragma pop
 /* Build and create the "torch fire" effect (sTorchFireEffectName), storing the result in out. */
 extern "C" void createTorchFireEffect(void *effectOut) {
     unsigned char argsBuffer[0xA8];
@@ -2830,80 +2836,88 @@ extern "C" void* getSceneState(void);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void* fn_802988A4(void* arg0) {
-    struct Local {
-        volatile float sp8;
-        volatile float spC;
-        volatile float sp10;
-        volatile int sp14;
-        volatile int sp18;
-        volatile int sp1C;
-        volatile float sp20;
-        volatile float sp24;
-        volatile float sp28;
-        volatile float sp2C;
-        volatile float sp30;
-        volatile float sp34;
-    } frame;
-    int* srcPtr;
-    int off;
-    int count;
-    int i;
-    float f31v;
-    float f30v;
-    void* tmp;
-    void* info;
-    count = getTrackCount();
-    tmp = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
-    *(void**)arg0 = constructNewArray(tmp, (void(*)())&noopNoteTrackEntryCtor, 0, 0x20, count);
-    f30v = zeroConstantFloat;
-    f31v = minusOneConstant;
-    srcPtr = (int*)(void*)&frame.sp14;
-    for (off = 0, i = 0; i < count; i++, off += 0x20) {
-        int tSp10;
-        int tSpC;
-        int tSp8;
-        info = getNoteTrack(i);
-        if (sceneObjectMatchesName(info, (const char*)&attrEngine) != 0) {
-            float t2C;
-            float t30;
-            float t34;
-            ((void(*)(void*, void*, int, int))getModelEffectVector)((void*)&frame.sp2C, info, (int)&attrEngine, (int)&lbl_8055CA98);
-            {
-                char* dest = (char*)*(void**)arg0 + off;
-                t2C = frame.sp2C;
-                frame.sp8 = f30v;
-                *(float*)dest = t2C;
-                tSp8 = *(volatile int*)(volatile void*)&frame.sp8;
-                t30 = frame.sp30;
-                frame.spC = f30v;
-                *(float*)(dest + 4) = t30;
-                tSpC = *(volatile int*)(volatile void*)&frame.spC;
-                t34 = frame.sp34;
-                frame.sp10 = f30v;
-                *(float*)(dest + 8) = t34;
-                tSp10 = *(volatile int*)(volatile void*)&frame.sp10;
-                frame.sp14 = tSp8;
-                frame.sp18 = tSpC;
-                frame.sp1C = tSp10;
-            }
-            ((void(*)(void*, void*, int, int, void*))fn_80287F90)((void*)&frame.sp20, info, (int)&attrEngine, (int)&lbl_8055CA9C, srcPtr);
-            {
-                char* d = (char*)*(void**)arg0 + off;
-                *(float*)(((char*)*(void**)arg0 + off) + 0xC) = frame.sp20;
-                *(float*)(d + 0x10) = frame.sp24;
-                *(float*)(d + 0x14) = frame.sp28;
-            }
-            *(char*)((char*)*(void**)arg0 + off + 0x18) = 1;
-        } else {
-            *(char*)((char*)*(void**)arg0 + off + 0x18) = 0;
-        }
-        *(char*)((char*)*(void**)arg0 + off + 0x19) = 0;
-        *(float*)((char*)*(void**)arg0 + off + 0x1C) = f31v;
+extern "C" void *fn_802988A4(void *arg0)
+{
+  struct Local
+  {
+    volatile float sp8;
+    volatile float spC;
+    volatile float sp10;
+    volatile int sp14;
+    volatile int sp18;
+    volatile int sp1C;
+    volatile float sp20;
+    volatile float sp24;
+    volatile float sp28;
+    volatile float sp2C;
+    volatile float sp30;
+    volatile float sp34;
+  } frame;
+  int *srcPtr;
+  int off;
+  int count;
+  int i;
+  float f31v;
+  float f30v;
+  void *info;
+  count = getTrackCount();
+  {
+    void *mem = operatorNewArray((count << 5) + 0x10, &lbl_803494A4);
+    *((void **) arg0) = constructNewArray(mem, (void (*)()) (&noopNoteTrackEntryCtor), 0, 0x20, count);
+  }
+  f30v = 0.0f;
+  f31v = -1.0f;
+  srcPtr = (int *) ((void *) (&frame.sp14));
+  for (i = 0, off = 0; i < count; i++, off += 0x20)
+  {
+    int tSp10;
+    int tSpC;
+    int tSp8;
+    info = getNoteTrack(i);
+    if (sceneObjectMatchesName(info, (const char *) (&attrEngine)) != 0)
+    {
+      float t2C;
+      float t30;
+      float t34;
+      ((void (*)(void *, void *, int, int)) getModelEffectVector)((void *) (&frame.sp2C), info, (int) (&attrEngine), (int) (&lbl_8055CA98));
+      {
+        char *dest = ((char *) (*((void **) arg0))) + off;
+        t2C = frame.sp2C;
+        frame.sp8 = f30v;
+        *((float *) dest) = t2C;
+        tSp8 = *((volatile int *) ((volatile void *) (&frame.sp8)));
+        t30 = frame.sp30;
+        frame.spC = f30v;
+        *((float *) (dest + 4)) = t30;
+        tSpC = *((volatile int *) ((volatile void *) (&frame.spC)));
+        t34 = frame.sp34;
+        frame.sp10 = f30v;
+        *((float *) (dest + 8)) = t34;
+        tSp10 = *((volatile int *) ((volatile void *) (&frame.sp10)));
+        frame.sp14 = tSp8;
+        frame.sp18 = tSpC;
+        frame.sp1C = tSp10;
+      }
+      ((void (*)(void *, void *, int, int, void *)) fn_80287F90)((void *) (&frame.sp20), info, (int) (&attrEngine), (int) (&lbl_8055CA9C), srcPtr);
+      {
+        char *d = ((char *) (*((void **) arg0))) + off;
+        *((float *) ((((char *) (*((void **) arg0))) + off) + 0xC)) = frame.sp20;
+        *((float *) (d + 0x10)) = frame.sp24;
+        *((float *) (d + 0x14)) = frame.sp28;
+      }
+      *((char *) ((((char *) (*((void **) arg0))) + off) + 0x18)) = 1;
     }
-    createEngineFireEffect(arg0);
-    *(void**)((char*)arg0 + 8) = createFXSequence((char*)&lbl_803494B8);
-    return arg0;
+    else
+    {
+      *((char *) ((((char *) (*((void **) arg0))) + off) + 0x18)) = 0;
+    }
+    *((char *) ((((char *) (*((void **) arg0))) + off) + 0x19)) = 0;
+    *((float *) ((((char *) (*((void **) arg0))) + off) + 0x1C)) = f31v;
+  }
+
+  createEngineFireEffect(arg0);
+  *((void **) (((char *) arg0) + 8)) = createFXSequence((char *) (&lbl_803494B8));
+  return arg0;
 }
 #pragma pop
 extern "C" void registerCarCallback(void*);
