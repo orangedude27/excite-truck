@@ -61,7 +61,10 @@ extern f32 lbl_80563130;
  * camera's 3x3 rotation as w[0..8] (each w[i] is a float) and its world position
  * in w[9..11].  initDefaultViewMatrix fills in the identity and -365.0, and
  * drawMapMeshQuads projects each mesh quad through the copy in sCurrentViewMatrix. */
+/* Camera view transform: w[0..8] is the 3x3 view rotation (row-major),
+ * w[9..11] is the camera position in world space. */
 struct lbl_80488B88_t { s32 w[12]; };
+typedef struct lbl_80488B88_t ViewMatrix;
 extern struct lbl_80488B88_t sCurrentViewMatrix;
 extern void drawShadowMapPasses(s32);
 extern void fn_80203380(void*);
