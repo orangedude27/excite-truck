@@ -389,7 +389,6 @@ s32 regionCapacity(void *region) {
 }
 
 /* Bytes currently used in this heap region: high-water mark (+0x08) minus base (+0x04). */ s32 arenaUsedBytes(void *region) {
-    /* Bytes currently used in this heap region: high-water mark (+0x08) minus base (+0x04). */
     return ((s32 *)region)[2] - ((s32 *)region)[1];
 }
 
