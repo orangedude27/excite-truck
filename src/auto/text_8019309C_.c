@@ -657,16 +657,17 @@ extern char lbl_80333284[], lbl_80333294[];
 extern "C" int getActivePhysicsCommandFlags(void);
 extern "C" void fn_80193D30(void *arg0)
 {
-int __repair_literal;
-
-  char *p = (char *) arg0;
-  int temp2;
+  int eq;
+  char *p;
+  
   int temp;
   float limit;
+  p = (char *) arg0;
   sAccumulatedDriverSpeed = 0.0f;
   limit = sCurrentGameTime;
   {
-    int eq = (getActivePhysicsMode() == 2);
+    
+    eq = (getActivePhysicsMode() == 2);
     lbl_8055E574 = eq;
   }
   memset(p + 8, 0, 0x10);
@@ -703,17 +704,20 @@ int __repair_literal;
   *((float *) (p + 0x20C)) = 0.0f;
   if (getActivePhysicsCommandFlags() & 0x800)
   {
-    void *vehicle = *((void **) (p + 0x294));
+    void *vehicle;
+    vehicle = *((void **) (p + 0x294));
     if ((*((int *) (((char *) vehicle) + 0x1F0))) != 0x50)
     {
-      *((unsigned char *) (p + 0x2A5)) = 1;
-      temp2 = 0;
-      *((unsigned char *) (p + 0x208)) = temp2;
+      temp = 1;
+      *((unsigned char *) (p + 0x2A5)) = temp;
+      eq = 0;
+      *((unsigned char *) (p + 0x208)) = eq;
       memset(p + 0x26C, 0, 0x20);
     }
   }
   {
-    void *sub = *((void **) (p + 0x28C));
+    void *sub;
+    sub = *((void **) (p + 0x28C));
     *((int *) (p + 0x288)) = ((DummyVt_80193D30_A *) sub)->d2();
   }
   *((float *) (p + 0x25C)) = 0.0f;
@@ -721,12 +725,14 @@ int __repair_literal;
   *((float *) (p + 0x148)) = 0.0f;
   *((float *) (p + 0x14C)) = 1.0f;
   *((float *) (p + 0x150)) = 0.0f;
-  *((int *) (p + 0x140)) = temp2;
+  *((int *) (p + 0x140)) = eq;
   *((float *) (p + 0x1C)) = 4.44444465637207f;
   *((float *) (p + 0x2BC)) = 6.0f;
   {
-    void *vehicle = *((void **) (p + 0x294));
-    void *callback = *((void **) (((char *) vehicle) + 0x2C0));
+    void *vehicle;
+    void *callback;
+    vehicle = *((void **) (p + 0x294));
+    callback = *((void **) (((char *) vehicle) + 0x2C0));
     if (callback != 0)
     {
       ((DummyVt_80193D30_B *) callback)->d8(lbl_80333284);
@@ -782,7 +788,8 @@ int __repair_literal;
     temp = 0;
     if (isArenaSlotAvailable(*((int *) (p + 0x290))) == 0)
     {
-      float threshold = sCurrentGameTime;
+      float threshold;
+      threshold = sCurrentGameTime;
       if (getGreenFlagTimeRemaining() < threshold)
       {
         temp = 1;
@@ -799,10 +806,11 @@ int __repair_literal;
   ((DummyVt_80193D30_C *) (p + 0x168))->d1(0);
   fn_80195D80(arg0, limit);
   *((int *) (p + 0x268)) = 6;
+  *((unsigned char *) (p + 0x2A6)) = 0;
+  *((float *) (p + 0x21C)) = 1.0f;
   {
-    float *src = (float *) (*((void **) (p + 0x2C8)));
-    *((unsigned char *) (p + 0x2A6)) = 0;
-    *((float *) (p + 0x21C)) = 1.0f;
+    float *src;
+    src = (float *) (*((void **) (p + 0x2C8)));
     *((float *) (p + 0x2E0)) = src[0x44 / 4];
     *((float *) (p + 0x2E4)) = src[0x48 / 4];
     *((float *) (p + 0x2E8)) = src[0x4C / 4];
@@ -813,9 +821,7 @@ int __repair_literal;
     *((void **) (p + 0x2D4)) = p + 0x2E0;
     *((void **) (p + 0x2D8)) = p + 0x2E0;
     *((float *) (p + 0x2DC)) = limit;
-__repair_literal = 4;
-
-    *((int *) (p + 4)) = (*((int *) (p + 0x290))) * __repair_literal;
+    *((int *) (p + 4)) = (*((int *) (p + 0x290))) * 4;
   }
 }
 #pragma pop
@@ -2965,7 +2971,6 @@ void fn_80196DC4(void *arg0)
       }
     }
   }
-
 }
 /* Returns 1 when the racer registered at slotIndex is missing or inactive
  * (+0x2A4 clear) -- i.e. the slot has no live racer; 0 when one is active. */
@@ -3233,7 +3238,21 @@ extern void handleSlotCountOverflow(void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_8019743C(AIDriver *o, void *arg1) {
+#pragma cplusplus on
+struct Vec2_743C {
+    float x;
+    float y;
+};
+static inline Vec2_743C lerpVec2_743C(const Vec2_743C &a, const Vec2_743C &b, float t) {
+    Vec2_743C r;
+    r.y = a.y + t * (b.y - a.y);
+    r.x = a.x + t * (b.x - a.x);
+    return r;
+}
+static inline bool isCrossFading_743C(AIDriver *o) {
+    return (o->currentTime - o->crossStartTime) < lbl_805621C0;
+}
+extern "C" void fn_8019743C(AIDriver *o, void *arg1) {
     float *out = (float *)arg1;
     float diff=gLevelMin, scale, limit, f, t, v;
     AISideData *side;
