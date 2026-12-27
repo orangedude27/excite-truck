@@ -715,7 +715,7 @@ extern s32 Abend_Panic(const char *);
 }
 
 extern const char s_creatingHighScoreListMsg[];
-extern const char lbl_802FD8C4[];
+extern const char s_noEmptyStatSlotMsg[];
 #pragma use_lmw_stmw off
 void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *descriptor;
@@ -752,7 +752,7 @@ void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     Abend_Log(s_creatingHighScoreListMsg, name);
     if (freeEntry == 0) {
-        ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD8C4, name);
+        ((s32 (*)(const char *, ...))Abend_Panic)(s_noEmptyStatSlotMsg, name);
     }
     memset(freeEntry, 0, 0x74);
 
