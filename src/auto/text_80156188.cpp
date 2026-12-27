@@ -884,10 +884,8 @@ extern "C" void fn_80156F6C(void *arg0) {
     }
 }
 #pragma pop
-/* Deleting destructor of TBlackPlane: restore vtable, destroy child planes m_b then m_a, then free the object via operator delete when deleteFlag > 0. */ extern "C" void* deleteBlackPlane(ebi::title::TBlackPlane* self, s32 deleteFlag) {
-    /* Deleting destructor of ebi::title::TBlackPlane: restore this class's vtable,
-     * destroy the two child planes (m_b at 0x8, then m_a at 0x4) through their
-     * virtual destructors, then free the object itself when deleteFlag > 0. */
+/* Deleting destructor of ebi::title::TBlackPlane: restore this class's vtable, destroy the two child planes (m_b at 0x8, then m_a at 0x4) through their virtual destructors, then free the object itself when deleteFlag > 0. */
+extern "C" void* deleteBlackPlane(ebi::title::TBlackPlane* self, s32 deleteFlag) {
     struct Dtor { virtual void destroy(s32); };  // virtual destructor (vtable slot 0x8)
     if (self != 0) {
         Dtor* child = *(Dtor**)&self->m_b;
