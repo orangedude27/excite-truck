@@ -105,19 +105,6 @@ struct Entry20F4 {
     f32 f8;
     f32 fC;
 };
-struct LayoutStrings {
-    char travel_min[0xC];
-    char travel_max[0xC];
-    char link_center[0xC];
-    char is_welded[0xC];
-    char weakness[0xC];
-    char dmg_dist[0xC];
-    char warn_bad_bone[0x3C];
-    char bone_conn[0x14];
-    char link_out_of_range[0x24];
-    char wheel[0xC];
-    char warn_no_bone[0x2C];
-};
 struct CarObject {
     s32 count;
     s32 unk4;
