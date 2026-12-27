@@ -949,7 +949,7 @@ extern f64 lbl_80560128;
 extern f32 constFloatZero, constFloatOne, constFloatHalf;
 extern f32 dimQuadLeft, dimQuadTop, dimQuadWidth, dimQuadHeight;
 extern f32 pulseFrequency, msToSeconds, menuAnimFadeSeconds, menuAnimClockWindow;
-extern f32 menuSlideStartY, menuSlideDeltaY, lbl_80560168, lbl_8056016C;
+extern f32 menuSlideStartY, menuSlideDeltaY, menuSlideDelay2, lbl_8056016C;
 extern u32 lbl_802ED6A8[];
 extern void updateUiAnimationClock(s32);
 extern void computeHighlightPulse(u8 *, f32 *, u32 *, s32);
@@ -1008,7 +1008,7 @@ extern "C" void fn_800066B4(void *arg0) {
     t0 = t0 > constFloatZero ? t0 : constFloatZero;
     temp2 = menuSlideStartY + t0 * menuSlideDeltaY;
     *(f32 *)&table[1] = temp2;
-    t1 = (f - lbl_80560168) / menuAnimFadeSeconds;
+    t1 = (f - menuSlideDelay2) / menuAnimFadeSeconds;
     t1 = constFloatOne < t1 ? constFloatOne : t1;
     t1 = t1 > constFloatZero ? t1 : constFloatZero;
     temp3 = menuSlideStartY + t1 * menuSlideDeltaY;
