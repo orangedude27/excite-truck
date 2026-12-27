@@ -22,7 +22,7 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
-extern const float lbl_80563190, sideLeft, lbl_80563198, lbl_8056319C, overlayYBase, overlayYScale, lbl_805631A8, lbl_805631B8, dividerYLow, lbl_805631C0, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
+extern const float lbl_80563190, sideLeft, lbl_80563198, lbl_8056319C, overlayYBase, overlayYScale, lbl_805631A8, lbl_805631B8, dividerYLow, dividerYHigh, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
 #pragma dont_inline on
 extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
 extern int sScreenWidth;
@@ -58,8 +58,8 @@ void drawSplitScreenVertex(int color, int flags, float x, float y, float u, floa
     drawSplitScreenVertex(-1, 0, lbl_805631B8, lbl_805631A8, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 1, sideLeft, dividerYLow, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 1, lbl_805631B8, dividerYLow, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 0, sideLeft, lbl_805631C0, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 0, lbl_805631B8, lbl_805631C0, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, sideLeft, dividerYHigh, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, lbl_805631B8, dividerYHigh, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 1, sideLeft, lbl_805631B8, lbl_805631A8, lbl_805631A8);
     drawSplitScreenVertex(-1, 1, lbl_805631B8, lbl_805631B8, lbl_805631A8, lbl_805631A8);
     DrawList_endMeshPass();
