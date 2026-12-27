@@ -178,7 +178,6 @@ extern float lbl_80562B6C;
 #pragma scheduling 603
 float fn_801DB398(float grid[4][4], float t, float u) {
     float t3;
-float __repair_t3_1;
     float values[4];
     float *src = (float *)grid;
     int qq;
@@ -193,9 +192,7 @@ float __repair_t3_1;
         float a = (m0 + m1) - 2.0f * dp;
         float b = (3.0f * dp - 2.0f * m0) - m1;
         float t2 = t * t;
-        float temp;
-        temp = t2 * t;
-        t3 = temp;
+        float t3 = t2 * t;
         values[qq] = p1 + (m0 * t + (a * t3 + b * t2));
         src++;
     }
@@ -210,8 +207,8 @@ float __repair_t3_1;
         float a = (m0 + m1) - 2.0f * dp;
         float b = (3.0f * dp - 2.0f * m0) - m1;
         float u2 = u * u;
-        __repair_t3_1 = u2 * u;
-        return p1 + (m0 * u + (a * __repair_t3_1 + b * u2));
+        t3 = u2 * u;
+        return p1 + (m0 * u + (a * t3 + b * u2));
     }
 }
 static inline float eval_spline(const float *p, int stride, float t, float *out_deriv) {
@@ -254,9 +251,29 @@ float fn_801DB514(float grid[4][4], void *out, float t, float u)
   int i;
   float height;
   float temp;
+  float temp2;
   for (i = 0; i < 4; i++)
   {
-    b[i] = eval_spline(&grid[0][i], 4, t, &a[i]);
+    const float *p = &grid[0][i];
+    float *out_deriv = &a[i];
+    float t2 = t * t;
+    float t3 = t2 * t;
+    float p2 = p[4 * 2];
+    float p0 = p[0];
+    float p1 = p[4];
+    float dp20 = p2 - p0;
+    float p3 = p[4 * 3];
+    float dp21 = p2 - p1;
+    float dp31 = p3 - p1;
+    float half20 = lbl_80562B64 * dp20;
+    float half31 = lbl_80562B64 * dp31;
+    float coeff2 = (half20 + half31) - lbl_80562B68 * dp21;
+    float coeff3 = (lbl_80562B6C * dp21 - lbl_80562B68 * half20) - half31;
+    if (out_deriv != 0) {
+      temp2 = (lbl_80562B6C * coeff2 * t2 + lbl_80562B68 * coeff3 * t) + half20;
+      *out_deriv = temp2;
+    }
+    b[i] = (coeff2 * t3 + coeff3 * t2) + half20 * t + p1;
   }
 
   height = eval_spline(b, 1, u, &deriv_u);
@@ -492,107 +509,67 @@ extern double mslSqrt(double);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-#pragma opt_propagation off
+#pragma opt_propagation on
 int buildProceduralGround(void)
 {
-  float *object;
-  float pi;
-  float amplitude;
-  float zero;
-  float range;
-  float offset;
-  float one;
-  float peak;
-  float maxR;
-  float minR;
-  float falloff;
-  float scale;
-  float val;
-  float size;
-  float power;
-  float radius;
-  float factor;
-  float sum;
-  float amp;
-  float base;
-  int col;
-  int row2;
-  int row;
-  int col2;
-  int offsetRow;
-  int dx;
-  int dz;
-  int octave;
-  gFlatHeightmap[1] = 256;
-  gFlatHeightmap[0] = 256;
-  object = (float *) operatorNew(0x34, lbl_80339444);
-  memset(object, 0, 0x34);
-  scale = lbl_80562B80 * lbl_80562B60;
-  size = scale * lbl_80562B64;
-  object[0] = size;
-  object[1] = size;
-  size = ((float) ((0, gFlatHeightmap))[0]) / scale;
-  object[3] = size;
-  object[2] = size;
-  do
-  {
-    gFlatHeightmap[2] = (int) operatorNewArray((gFlatHeightmap[0] * gFlatHeightmap[1]) * 4, lbl_80339458);  falloff = lbl_80562BA8; range = lbl_80562B98; peak = lbl_80562B90; offset = lbl_80562B94; one = unityOne; zero = lbl_80562B84; amplitude = lbl_80562B9C; maxR = lbl_80562B8C; minR = lbl_80562B88; row = 0;
-  }
-  while (0);
-  row2 = 0; offsetRow = 0;
-  while (row < gFlatHeightmap[0])
-  { pi = lbl_80562BA4;
-    dz = row - 128;
-    col2 = 0; col = 0;
-    while (col < gFlatHeightmap[1])
-    {
-      dx = col - 128;
-      val = lbl_80562B84;
-      factor = unityOne;
-      radius = (((float) dx) * ((float) dx)) + (((float) dz) * ((float) dz));
-      if ((radius > minR) && (radius < maxR))
-      {
-        radius = (float) mslSqrt(radius);
-        if (radius > peak)
-        {
-          if (1)
-          {
-          }
-          radius = peak - (radius - peak);
-        }
-        radius = (radius - offset) / range;
-        if (one < radius)
-        {
-          radius = one;
-        }
-        radius = (radius > zero) ? (radius) : (zero);
-        factor = one + (radius * amplitude);
-      }
-      dx = gFlatHeightmap[0];
-      amp = lbl_80562BA0;
-      octave = dx / 2;
-      power = falloff * factor;
-      while (octave > 16)
-      {
-        base = val;
-        sum = amp * (one + ((float) sin(pi * (((float) row2) / ((float) octave)))));
-        val = sum + base;
-        val += amp * (one + ((float) cos(((double) pi) * (((float) col2) / ((float) octave)))));
-        amp *= power;
-        octave /= 2;
-      }
+    float *object;
+    float scale;
+    float halfScale;
+    float invScale;
+    int row;
+    int col;
 
-      col2 += 2;
-      ((float *) gFlatHeightmap[2])[(col * dx) + row] = (double) val;
-      col++;
+    gFlatHeightmap[1] = 256;
+    gFlatHeightmap[0] = 256;
+    object = (float *)operatorNew(0x34, lbl_80339444);
+    memset(object, 0, 0x34);
+    scale = lbl_80562B80 * 2.0f;
+    halfScale = scale * lbl_80562B64;
+    object[0] = halfScale;
+    object[1] = halfScale;
+    invScale = (float)gFlatHeightmap[0] / scale;
+    object[3] = invScale;
+    object[2] = invScale;
+    gFlatHeightmap[2] = (int)operatorNewArray(gFlatHeightmap[0] * gFlatHeightmap[1] * 4, lbl_80339458);
+
+    for (row = 0; row < gFlatHeightmap[0]; row++) {
+        int dz = row - 128;
+        for (col = 0; col < gFlatHeightmap[1]; col++) {
+            int dx = col - 128;
+            double val = lbl_80562B84;
+            float factor = 1.0f;
+            float dx2 = (float)dx * (float)dx;
+            float radius = (float)dz * (float)dz + dx2;
+            if (radius > 1314.0625f && radius < 2025.0f) {
+                radius = (float)mslSqrt(radius);
+                if (radius > 40.625f) {
+                    radius = 40.625f - (radius - 40.625f);
+                }
+                radius = (radius - 36.25f) / 1.875f;
+                if (1.0f < radius) {
+                    radius = 1.0f;
+                }
+                radius = (radius > 0.0f) ? radius : 0.0f;
+                radius *= (0.8f - 1.0f);
+                factor = 1.0f + radius;
+            }
+            {
+                int width = gFlatHeightmap[0];
+                float amp = 15.0f;
+                float power = 0.6f * factor;
+                int octave = width / 2;
+                while (octave > 16) {
+                    val = (float)val + amp * (1.0f + (float)sin(6.2831855f * ((float)(row * 2) / (float)octave)));
+                    val = (float)val + amp * (1.0f + (float)cos(6.2831855f * ((float)(col * 2) / (float)octave)));
+                    amp *= power;
+                    octave /= 2;
+                }
+                ((float *)gFlatHeightmap[2])[width * col + row] = (float)val;
+            }
+        }
     }
 
-    row2 += 2;
-    row++;
-    offsetRow += (0, 4);
-  }
-
-  return (int) object;
+    return (int)object;
 }
 #pragma opt_propagation reset
 
@@ -750,8 +727,8 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
   extern float lbl_80562B84;
   extern float lbl_80562BBC;
   char *state = (char *) gGroundDesc;
-  char *layer;
   char *node;
+  
   float sp8;
   float var_f31;
   float var_f7;
@@ -768,27 +745,23 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
   int iz;
   int tileZ;
   int remX;
-  int remZ;
-  int otherZ;
+  
+  
   int otherX;
   int deltaZ;
   int deltaX;
   unsigned short tile;
   if ((*((int *) (state + 0x10))) == 0)
   {
-    sp8 = lbl_80562B84;
+    sp8 = 0.0f;
     if (((int (*)(float *, int, int, void *)) sampleGroundHeight)(&sp8, 0, 0, arg0) == 0)
     {
-      sp8 = lbl_80562B84;
+      sp8 = 0.0f;
       if (arg0 != 0)
       {
-        float zero;
-        float one;
-        zero = lbl_80562B84;
-        one = unityOne;
-        ((float *) arg0)[0] = zero;
-        ((float *) arg0)[1] = one;
-        ((float *) arg0)[2] = zero;
+        ((float *) arg0)[0] = 0.0f;
+        ((float *) arg0)[1] = 1.0f;
+        ((float *) arg0)[2] = 0.0f;
       }
     }
     var_f31 = sp8;
@@ -796,27 +769,27 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
   }
   x = (*((float *) (state + 8))) * (farg0 + (*((float *) (state + 0))));
   z = (*((float *) (state + 0xC))) * (farg1 + (*((float *) (state + 4))));
-  if (x < lbl_80562B84)
+  if (x < 0.0f)
   {
-    do { do { roundedX = x - lbl_80562B64; } while (0); } while (0);
+    roundedX = x - 0.5f;
   }
   else
   {
-    do { roundedX = lbl_80562B64 + x; } while (0);
+    roundedX = 0.5f + x;
   }
   ix = (int) roundedX;
-  if (z < lbl_80562B84)
+  if (z < 0.0f)
   {
-    roundedZ = z - lbl_80562B64;
+    roundedZ = z - 0.5f;
   }
   else
   {
-    roundedZ = lbl_80562B64 + z;
+    roundedZ = 0.5f + z;
   }
   iz = (int) roundedZ;
   tileX = (ix / 32) - gGroundMinX;
   remX = ix - ((ix / 32) * 32);
-  remZ = iz - ((iz / 32) * 32);
+  ix = iz - ((iz / 32) * 32);
   tileZ = (iz / 32) - gGroundMinZ;
   if ((tileX < 0) || (tileZ < 0))
   {
@@ -856,21 +829,28 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
   }
   if (arg0 != 0)
   {
-    deltaX = remX << 6;
-    otherZ = (remZ ^ 1) << 1;
-    otherX = (remX ^ 1) << 6;
-    deltaZ = remZ << 1;
-    var_f31 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaX) + deltaZ) + 8)))));
-    var_f8 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaX) + otherZ) + 8)))));
-    var_f7 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + otherX) + deltaZ) + 8)))));
+    int deltaX_arm;
+    int deltaZ_arm;
+    deltaX_arm = remX;
+    deltaX_arm <<= 6;
+    iz = ((ix ^ 1)) << 1;
+    otherX = (remX ^ 1);
+    otherX <<= 6;
+    deltaZ_arm = ix;
+    deltaZ_arm <<= 1;
+    var_f31 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaX_arm) + deltaZ_arm) + 8)))));
+    var_f8 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaX_arm) + iz) + 8)))));
+    var_f7 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + otherX) + deltaZ_arm) + 8)))));
     if ((*((int *) (node + 0x890))) >= 0)
     {
+char *layer;
+
       layer = ((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
       while (layer != 0)
       {
-        var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8))))));
-        var_f7 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((otherX + deltaZ) + layer) + 8))))));
-        var_f8 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + otherZ) + layer) + 8))))));
+        var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX_arm + deltaZ_arm) + layer) + 8))))));
+        var_f7 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((otherX + deltaZ_arm) + layer) + 8))))));
+        var_f8 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX_arm + iz) + layer) + 8))))));
         layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
       }
     }
@@ -878,7 +858,7 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
     var_f8 -= var_f31;
     factorX = (remX & 1) ? (lbl_80562BBC) : (unityOne);
     factorX /= *((float *) (state + 8));
-    if (remZ & 1)
+    if (ix & 1)
     {
       factorZ = lbl_80562BBC;
     }
@@ -895,16 +875,23 @@ float getGroundHeightAndNormal(void *arg0, float farg0, float farg1)
   }
   else
   {
-    deltaZ = remZ << 1;
-    deltaX = remX << 6;
+    deltaZ = ix;
+    deltaZ <<= 1;
+    deltaX = remX;
+    deltaX <<= 6;
     var_f31 = (*((float *) (node + 0))) + ((*((float *) (node + 4))) * ((float) (*((unsigned short *) (((node + deltaZ) + deltaX) + 8)))));
     if ((*((int *) (node + 0x890))) >= 0)
     {
+char *layer;
+
       layer = ((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + ((*((int *) (node + 0x890))) * 0x810);
       while (layer != 0)
       {
-        var_f31 += terrainWeights[*((int *) (layer + 0x808))] * ((*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8))))));
-        layer = ((*((int *) (layer + 0x80C))) >= 0) ? (((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + ((*((int *) (layer + 0x80C))) * 0x810)) : (0);
+        int wIdx = *((int *) (layer + 0x808));
+        float h = (*((float *) (layer + 0))) + ((*((float *) (layer + 4))) * ((float) (*((unsigned short *) (((deltaX + deltaZ) + layer) + 8)))));
+        int next = *((int *) (layer + 0x80C));
+        var_f31 += terrainWeights[wIdx] * h;
+        layer = (next >= 0) ? (((char *) (*((void **) ((char *)gGroundDesc + 0x20)))) + (next * 0x810)) : (0);
       }
     }
   }
