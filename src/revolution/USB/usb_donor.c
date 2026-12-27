@@ -62,7 +62,7 @@ typedef struct USBCommandBlock {
     }; // at 0x40
 } USBCommandBlock;
 
-static s32 hId = -1;
+static s32 heapId = -1;
 
 static void* lo = NULL;
 static void* hi = NULL;
@@ -101,10 +101,10 @@ static void USB_ERR(const char* fmt, ...) {
 static void* IOSAlloc(size_t size) {
     void* mem;
 
-    mem = iosAllocAligned(hId, size, 32);
+    mem = iosAllocAligned(heapId, size, 32);
 
     if (mem == NULL) {
-        USB_ERR("iosAllocAligned(%d, %u) failed: %d\n", hId, size, mem);
+        USB_ERR("iosAllocAligned(%d, %u) failed: %d\n", heapId, size, mem);
     }
 
     return mem;
@@ -114,10 +114,10 @@ static void IOSFree(void* mem) {
     s32 result;
 
     if (mem != NULL) {
-        result = iosFree(hId, mem);
+        result = iosFree(heapId, mem);
 
         if (result < 0) {
-            USB_ERR("iosFree(%d, 0x%x) failed: %d\n", hId, mem, result);
+            USB_ERR("iosFree(%d, 0x%x) failed: %d\n", heapId, mem, result);
         }
     }
 }
@@ -129,8 +129,8 @@ IPCResult IUSB_OpenLib(void) {
     result = IPC_RESULT_OK;
     enabled = OSDisableInterrupts();
 
-    if (hId != -1) {
-        USB_LOG("Library is already initialized. Heap Id = %d\n", hId);
+    if (heapId != -1) {
+        USB_LOG("Library is already initialized. Heap Id = %d\n", heapId);
         goto end;
     }
 
@@ -150,8 +150,8 @@ IPCResult IUSB_OpenLib(void) {
         IPCSetBufferLo((u8*)lo + USB_HEAP_SIZE);
     }
 
-    hId = iosCreateHeap(lo, USB_HEAP_SIZE);
-    if (hId < 0) {
+    heapId = iosCreateHeap(lo, USB_HEAP_SIZE);
+    if (heapId < 0) {
         USB_ERR("Not enough heaps\n");
         result = IPC_RESULT_ALLOC_FAILED;
     }
