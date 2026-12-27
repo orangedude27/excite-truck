@@ -432,6 +432,7 @@ void fn_801494EC(void *arg0, float *arg1, float *arg2)
   }
   while (0);
   f4 = f2 + f1;
+  f1b = f0 - f1;
   do
   {
     do
@@ -445,7 +446,6 @@ void fn_801494EC(void *arg0, float *arg1, float *arg2)
     while (0);
   }
   while (0);
-  f1b = f0 - f1;
   f3 = arg1[1];
   do
   {
@@ -1878,13 +1878,13 @@ extern "C" void fn_8014D840(void *__restrict arg0, void *arg1) {
     u8 *manager;
     s32 i;
     s32 best;
-    u32 entry;
     s32 count;
+    u8 *entry;
     manager = *(u8 **)((u8 *)arg0 + 0x68);
     best = -1;
-    entry = (u32)(manager + 0x9E4);
-    count = *(s32 *)(manager + 0xFE4);
     i = 0;
+    entry = manager + 0x9E4;
+    count = *(s32 *)(manager + 0xFE4);
     while (count > 0) {
         if (best < 0) {
             best = i;
@@ -1927,7 +1927,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     Rec *b, *a;
     void *obj;
     char storage[0x64];
-    f32 t, time, rate;
+    f32 t, time, rate, x;
     Rec v;
     char *strs = (char *)hiScoreTargetStrings;
     obj = *(void **)((u8 *)arg0 + 0x68);
@@ -1945,7 +1945,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     if (a != 0 && b != 0) {
         time = (f32)fmodThunk(rate, lbl_805616A0);
         if (time < lbl_8056163C) {
-            register f32 x = (time - lbl_80561648) / lbl_805616C8;
+            f32 x = (time - lbl_80561648) / lbl_805616C8;
             v = *a;
             x = (sOneScale < x) ? sOneScale : x;
             x = (x > lbl_80561648) ? x : lbl_80561648;
@@ -2118,13 +2118,12 @@ extern "C" void *createBetamaster(void) {
         *(s32 *)(obj + 0x228) = 0x40;
         *(s32 *)(obj + 0x224) = 0;
         *(u8 * *)(obj + 0x32C) = obj + 0x338;
-        s32 vectorSize = 0x20;
-        *(s32 *)(obj + 0x334) = vectorSize;
+        *(s32 *)(obj + 0x334) = 0x20;
         *(s32 *)(obj + 0x330) = 0;
         *(u8 * *)(obj + 0x3B8) = obj + 0x3C4;
-        *(s32 *)(obj + 0x3C0) = vectorSize;
+        *(s32 *)(obj + 0x3C0) = 0x20;
         *(s32 *)(obj + 0x3BC) = 0;
-        ((void (*)(void *, void *, void *, s32, s32, s32, void *))fn_8002F53C)(obj + 0x454, initFn, cleanupFn, 0x240, 2, vectorSize, obj + 0x338);
+        ((void (*)(void *, void *, void *, s32, s32, s32, void *))fn_8002F53C)(obj + 0x454, initFn, cleanupFn, 0x240, 2, 0x20, obj + 0x338);
         LfoObj *lfo = *(LfoObj **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
         f64 value = lfo->eval((void *)(strings + 0x344), lbl_805616CC);
         *(f32 *)(obj + 0x8DC) = value;
@@ -2152,15 +2151,18 @@ extern "C" void *createBetamaster(void) {
         betamasterInstance = obj;
         raceLayout1P = createSaveObject(strings + 0x424);
         raceLayout2P = createSaveObject(strings + 0x430);
-        u8 *wideName = isWidescreenMode() == 0 ? strings + 0x458 : strings + 0x440;
-        lbl_8055E240 = createSaveObject(wideName);
+        if (isWidescreenMode()) {
+            lbl_8055E240 = createSaveObject(strings + 0x440);
+        } else {
+            lbl_8055E240 = createSaveObject(strings + 0x458);
+        }
         lbl_8055E244 = createSaveObject(strings + 0x46C);
         lbl_8055E248 = createSaveObject(strings + 0x478);
         obj[0x9E0] = 0;
         *(s32 *)(obj + 0xFE4) = 0;
-        if (obj != 0) registerPhysicsStateListenerThunk(obj + 4);
-        if (obj) addToDispatchList(obj + 8);
-        if (obj != 0) addToSecondDispatchList(obj + 0xC);
+        { u8 *p = obj; if (p != 0) p += 4; registerPhysicsStateListenerThunk(p); }
+        { u8 *p = obj; if (p != 0) p += 8; addToDispatchList(p); }
+        { u8 *p = obj; if (p != 0) p += 0xC; addToSecondDispatchList(p); }
         *(void * *)(obj + 0x444) = createSoundObject(strings + 0x488, 1);
         *(void * *)(obj + 0x448) = createSoundObject(strings + 0x498, 1);
         *(void * *)(obj + 0x44C) = createSoundObject(strings + 0x4A8, 1);
@@ -4214,9 +4216,11 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     f32 bounds[6], center[3], out[3];
     u32 w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11;
     f32 t8, t9, t10, t17, t16, t15, t14, t13, t12, t11, t7, t6, t5, t4, t3, t2, t1, t0;
+    u32 temp;
     DrawList_getCurrentMatrix();
     ((u32 *)values.m)[0] = ((u32 *)arg1)[0];
-    w1 = ((u32 *)arg1)[1];
+    temp = ((u32 *)arg1)[1];
+    w1 = temp;
     w2 = ((u32 *)arg1)[2];
     w3 = ((u32 *)arg1)[3];
     w8 = ((u32 *)arg1)[8];
@@ -4254,18 +4258,18 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     out[0] = lbl_805616B8 * center[0];
     Transform801533E8(out, out, mat.m);
     mat.m[9] = (mat.m[9] + out[0]) + center[0];
-    mat.m[10] = ((mat.m[10] + out[1]) + center[1]) + lbl_80561648;
     mat.m[11] = (mat.m[11] + out[2]) + center[2];
+    mat.m[10] = ((mat.m[10] + out[1]) + center[1]) + lbl_80561648;
     values.m[10] += lbl_80561648;
-    mat.m[0] = mat.m[0] * (f32)sOneScale;
-    mat.m[1] = mat.m[1] * (f32)sOneScale;
-    mat.m[2] = mat.m[2] * (f32)sOneScale;
-    mat.m[3] = mat.m[3] * (f32)sOneScale;
-    mat.m[4] = mat.m[4] * (f32)sOneScale;
-    mat.m[5] = mat.m[5] * (f32)sOneScale;
-    mat.m[6] = mat.m[6] * (f32)sOneScale;
-    mat.m[7] = mat.m[7] * (f32)sOneScale;
-    mat.m[8] = mat.m[8] * (f32)sOneScale;
+    t0 = mat.m[0] * (f32)sOneScale;
+    t1 = mat.m[1] * (f32)sOneScale;
+    t2 = mat.m[2] * (f32)sOneScale;
+    t3 = mat.m[3] * (f32)sOneScale;
+    t4 = mat.m[4] * (f32)sOneScale;
+    t5 = mat.m[5] * (f32)sOneScale;
+    t6 = mat.m[6] * (f32)sOneScale;
+    t7 = mat.m[7] * (f32)sOneScale;
+    t8 = mat.m[8] * (f32)sOneScale;
     t9 = values.m[0] * (f32)sOneScale;
     t10 = values.m[1] * (f32)sOneScale;
     t11 = values.m[2] * (f32)sOneScale;
@@ -4274,6 +4278,16 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     t14 = values.m[5] * (f32)sOneScale;
     t15 = values.m[6] * (f32)sOneScale;
     t16 = values.m[7] * (f32)sOneScale;
+    t17 = values.m[8] * (f32)sOneScale;
+    mat.m[0] = t0;
+    mat.m[1] = t1;
+    mat.m[2] = t2;
+    mat.m[3] = t3;
+    mat.m[4] = t4;
+    mat.m[5] = t5;
+    mat.m[6] = t6;
+    mat.m[7] = t7;
+    mat.m[8] = t8;
     values.m[0] = t9;
     values.m[1] = t10;
     values.m[2] = t11;
@@ -4282,7 +4296,7 @@ void fn_801533E8(void *arg0, f32 *arg1) {
     values.m[5] = t14;
     values.m[6] = t15;
     values.m[7] = t16;
-    values.m[8] = values.m[8] * (f32)sOneScale;
+    values.m[8] = t17;
     if ((*(u32 *)((u8 *)getSceneState() + 0x10) & 2) != 0) {
         values.m[0] = -values.m[0]; values.m[1] = -values.m[1]; values.m[2] = -values.m[2];
         mat.m[0] = -mat.m[0]; mat.m[1] = -mat.m[1]; mat.m[2] = -mat.m[2];
@@ -4300,30 +4314,39 @@ void fn_801533E8(void *arg0, f32 *arg1) {
 }
 
 #pragma scheduling on
-s32 fn_801537CC(s32 arg0, s32 arg1, f32 t) {
-    u8 *a = (u8 *)&arg0;
-    u8 *b = (u8 *)&arg1;
-    f32 a0, a1, a2, a3;
-    f32 b0, b1, b2, b3;
-    f32 delta0, delta1, delta2, delta3;
-    u8 out[4];
-    b0 = (f32)b[0];
-    a0 = (f32)a[0];
-    b1 = (f32)b[1];
-    a1 = (f32)a[1];
-    b2 = (f32)b[2];
-    a2 = (f32)a[2];
-    b3 = (f32)b[3];
-    a3 = (f32)a[3];
-    delta0 = b0 - a0;
-    delta1 = b1 - a1;
-    delta2 = b2 - a2;
-    delta3 = b3 - a3;
-    out[0] = (u8)((s32)(a0 + t * delta0));
-    out[1] = (u8)((s32)(a1 + t * delta1));
-    out[2] = (u8)((s32)(a2 + t * delta2));
-    out[3] = (u8)((s32)(a3 + t * delta3));
-    return *(s32 *)out;
+s32 fn_801537CC(s32 arg0, s32 arg1, f32 t)
+{
+  u8 *a = (u8 *) (&arg0);
+  u8 *b = (u8 *) (&arg1);
+  f32 a0;
+  f32 a1;
+  f32 a2;
+  f32 a3;
+  f32 b0;
+  f32 b1;
+  f32 b2;
+  f32 b3;
+  f32 delta0;
+  f32 delta1;
+  f32 delta2;
+  f32 delta3;
+  u8 out[4];
+  b0 = (f32) b[0];
+  a0 = (f32) a[0];
+  b1 = (f32) b[1];
+  a1 = (f32) a[1];
+  b2 = (f32) b[2];
+  a2 = (f32) a[2];
+  a3 = (f32) a[3];
+  delta0 = b0 - a0;
+  ;
+  delta2 = b2 - a2;
+  delta3 = ((f32) b[3]) - a3;
+  out[0] = (u8) ((s32) (a0 + (t * delta0)));
+  out[1] = (u8) ((s32) (a1 + (t * (b1 - a1))));
+  out[2] = (u8) ((s32) (a2 + (t * delta2)));
+  out[3] = (u8) ((s32) (a3 + (t * delta3)));
+  return *((s32 *) out);
 }
 /* Address the 0x14-byte colour record at index (sum of the fields at +0x38 and +0x14) in the record array at entry+0x3C. */ void *getEntryColorRecord(void *entry) {
     s32 index = *(s32 *)((u8 *)entry + 0x38) + *(s32 *)((u8 *)entry + 0x14);
@@ -4808,9 +4831,8 @@ s32 alwaysZeroStatusStub(void) { return 0; }
 
 }
 
-/* Third of the four empty default handlers at 0x80154744-0x80154750 (no-op: nothing
- * to do for this slot).  No source references it, so it is taken by pointer. */
-void noOpHandlerC(void) {
+/* Third of the four empty default handlers at 0x80154744-0x80154750; a no-op reached
+ * only by handler/vtable pointer, so it has no callers in the sources. */ void noOpHandlerC(void) {
 
 }
 
@@ -4871,80 +4893,58 @@ extern "C" f32 lbl_80561720;
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" void fn_80154754(u8 *self) {
-    struct Ctl {
-        s32 **table;
-        u8 *slot;
-        s32 i;
-        u8 *base;
-        s32 zero;
-        s32 one;
-        void **lfo2;
-        void **lfo1;
-        s32 minusOne;
-        s32 minusTwo;
-    } c;
+    struct Entry { u8 pad[0xC0]; };
     f32 mat1[12], mat2[12], rot1[3], pos1[3], rot2[3], pos2[3];
-    c.base = self;
-    c.table = (s32 **)gCarTable;
-    c.i = 0;
-    c.slot = self;
-    c.zero = 0;
-    c.one = 1;
-    c.minusOne = -1;
-    c.minusTwo = -2;
-    for (; c.i < *(s32 *)(c.base + 0xFE4); c.slot += 0xC0, c.i++) {
-        void *res;
-        u8 *owner, *node, *next, *prev, *single;
-        s32 tmp, kind;
-        *(f32 *)(c.slot + 0xA48) = -1.0f;
-        *(s32 *)(c.slot + 0xA50) = c.zero;
-        *(s32 *)(c.slot + 0xA54) = c.zero;
-        *(s32 *)(c.slot + 0xA60) = c.minusTwo;
-        *(s32 *)(c.slot + 0xA70) = c.zero;
-        *(s32 *)(c.slot + 0xA6C) = c.zero;
-        *(s32 *)(c.slot + 0xA74) = c.zero;
-        *(s32 *)(c.slot + 0xA80) = c.minusOne;
-        c.slot[0xA84] = c.zero;
-        *(f32 *)(c.slot + 0xA7C) = -1.0f;
-        *(s32 *)(c.slot + 0xA88) = c.zero;
-        *(f32 *)(c.slot + 0x9FC) = 0.0f;
-        *(f32 *)(c.slot + 0x9F8) = 0.0f;
-        c.slot[0xA0C] = c.zero;
-        *(f32 *)(c.slot + 0xA10) = 0.0f;
-        *(f32 *)(c.slot + 0xA20) = 0.0f;
-        *(f32 *)(c.slot + 0xA24) = 0.0f;
-        *(f32 *)(c.slot + 0xA28) = 0.0f;
-        *(f32 *)(c.slot + 0xA2C) = 0.0f;
-        *(f32 *)(c.slot + 0xA30) = 0.0f;
-        *(f32 *)(c.slot + 0xA34) = 0.0f;
-        *(f32 *)(c.slot + 0xA38) = 0.0f;
-        *(f32 *)(c.slot + 0xA40) = 0.0f;
-        *(f32 *)(c.slot + 0xA44) = 0.0f;
-        c.lfo1 = getRaceStateBlock();
-        c.lfo2 = getRaceStateBlock();
-        res = getContestRecordEntry(getCurrentIdentSlot(), c.lfo2[0], c.lfo1[2], 0);
+    s32 i = 0;
+    for (; i < *(s32 *)(self + 0xFE4); i++) {
+        u8 *slot = ((Entry *)self)[i].pad;
+        *(f32 *)(slot + 0xA48) = -1.0f;
+        *(s32 *)(slot + 0xA50) = 0;
+        *(s32 *)(slot + 0xA54) = 0;
+        *(s32 *)(slot + 0xA60) = -2;
+        *(s32 *)(slot + 0xA70) = 0;
+        *(s32 *)(slot + 0xA6C) = 0;
+        *(s32 *)(slot + 0xA74) = 0;
+        *(s32 *)(slot + 0xA80) = -1;
+        slot[0xA84] = 0;
+        *(f32 *)(slot + 0xA7C) = -1.0f;
+        *(s32 *)(slot + 0xA88) = 0;
+        *(f32 *)(slot + 0x9FC) = 0.0f;
+        *(f32 *)(slot + 0x9F8) = 0.0f;
+        slot[0xA0C] = 0;
+        *(f32 *)(slot + 0xA10) = 0.0f;
+        *(f32 *)(slot + 0xA20) = 0.0f;
+        *(f32 *)(slot + 0xA24) = 0.0f;
+        *(f32 *)(slot + 0xA28) = 0.0f;
+        *(f32 *)(slot + 0xA2C) = 0.0f;
+        *(f32 *)(slot + 0xA30) = 0.0f;
+        *(f32 *)(slot + 0xA34) = 0.0f;
+        *(f32 *)(slot + 0xA38) = 0.0f;
+        *(f32 *)(slot + 0xA40) = 0.0f;
+        *(f32 *)(slot + 0xA44) = 0.0f;
+        void *res = getContestRecordEntry(getCurrentIdentSlot(), getRaceStateBlock()[0], getRaceStateBlock()[2], 0);
         if (res != 0) {
-            *(s32 *)(c.slot + 0xA08) = *(s32 *)((u8 *)res + 4);
+            *(s32 *)(slot + 0xA08) = *(s32 *)((u8 *)res + 4);
         } else {
-            *(s32 *)(c.slot + 0xA08) = c.zero;
+            *(s32 *)(slot + 0xA08) = 0;
         }
-        *(f32 *)(c.slot + 0xA04) = 0.0f;
-        *(f32 *)(c.slot + 0xA00) = 0.0f;
-        if (*(s32 *)((u8 *)c.table[*(s32 *)(c.slot + 0x9E4)] + 0x10) == 0x41434152) {
-            *(f32 *)(c.slot + 0xA00) = lbl_80559EBC;
+        *(f32 *)(slot + 0xA04) = 0.0f;
+        *(f32 *)(slot + 0xA00) = 0.0f;
+        if (*(s32 *)((u8 *)((s32 **)gCarTable)[*(s32 *)(slot + 0x9E4)] + 0x10) == 0x41434152) {
+            *(f32 *)(slot + 0xA00) = lbl_80559EBC;
         }
-        *(f32 *)(c.slot + 0xA14) = 0.0f;
-        *(s32 *)(c.slot + 0xA18) = c.one;
-        *(f32 *)(c.slot + 0xA3C) = 0.0f;
-        *(s32 *)(c.slot + 0xA1C) = c.one;
-        (*(VObj3_80154754 **)(c.slot + 0x9F4))->call();
-        owner = *(u8 **)(c.slot + 0x9EC);
-        node = *(u8 **)(owner + 0x124C);
-        next = node ? *(u8 **)(node + 0x11C) : 0;
+        *(f32 *)(slot + 0xA14) = 0.0f;
+        *(s32 *)(slot + 0xA18) = 1;
+        *(f32 *)(slot + 0xA3C) = 0.0f;
+        *(s32 *)(slot + 0xA1C) = 1;
+        (*(VObj3_80154754 **)(slot + 0x9F4))->call();
+        register u8 *owner = *(u8 **)(slot + 0x9EC);
+        u8 *node = *(u8 **)(owner + 0x124C);
+        u8 *next = node ? *(u8 **)(node + 0x11C) : 0;
         while (node) {
             *(f32 *)(node + 8) = 99999.0f;
             *(f32 *)(node + 0xC) = 0.0f;
-            prev = *(u8 **)(node + 0x120);
+            u8 *prev = *(u8 **)(node + 0x120);
             if (prev) *(u8 **)(prev + 0x11C) = *(u8 **)(node + 0x11C);
             else *(u8 **)(owner + 0x124C) = *(u8 **)(node + 0x11C);
             prev = *(u8 **)(node + 0x11C);
@@ -4960,54 +4960,54 @@ extern "C" void fn_80154754(u8 *self) {
             node = next;
             next = next ? *(u8 **)(next + 0x11C) : 0;
         }
-        single = *(u8 **)(owner + 0x1254);
+        u8 *single = *(u8 **)(owner + 0x1254);
         if (single) {
             *(u8 **)(single + 0x11C) = 0;
             *(u8 **)(single + 0x120) = *(u8 **)(owner + 0x1248);
-            prev = *(u8 **)(owner + 0x1248);
+            u8 *prev = *(u8 **)(owner + 0x1248);
             if (prev) *(u8 **)(prev + 0x11C) = single;
             *(u8 **)(owner + 0x1248) = single;
             if (!*(u8 **)(owner + 0x1244)) *(u8 **)(owner + 0x1244) = single;
             *(u8 **)(owner + 0x1254) = 0;
         }
-        tmp = isSceneActive();
-        kind = 2;
+        s32 tmp = isSceneActive();
+        s32 kind = 2;
         if (tmp) kind = 0;
         if (*(void **)(owner + 0x125C)) {
             Sound3D_setAuxGroup(*(void **)(owner + 0x125C), *(s32 *)(owner + 0x1268), kind);
         }
-        c.slot[0xA8C] = c.zero;
-        c.slot[0xA8D] = c.one;
-        c.slot[0xA8E] = c.zero;
+        slot[0xA8C] = 0;
+        slot[0xA8D] = 1;
+        slot[0xA8E] = 0;
         tmp = isSceneActive();
         kind = 2;
         if (tmp) kind = 0;
-        if (*(void **)(c.slot + 0xA90)) {
-            Sound3D_setAuxGroup(*(void **)(c.slot + 0xA90), *(s32 *)(c.slot + 0x9E4), kind);
+        if (*(void **)(slot + 0xA90)) {
+            Sound3D_setAuxGroup(*(void **)(slot + 0xA90), *(s32 *)(slot + 0x9E4), kind);
         }
     }
-    c.i = c.zero;
-    for (; c.i < *(s32 *)(c.base + 0x18); c.i++) {
-        u8 *elem = (*(u8 ***)(c.base + 0x14))[c.i];
+    i = 0;
+    for (; i < *(s32 *)(self + 0x18); i++) {
+        u8 *elem = (*(u8 ***)(self + 0x14))[i];
         *(f32 *)(elem + 0x34) = 0.0f;
-        elem[0xC4] = c.zero;
-        elem[0xC5] = c.zero;
-        elem[0xC6] = c.zero;
-        elem[0xC7] = c.zero;
-        elem[0xC8] = c.zero;
-        elem[0xC9] = c.zero;
-        elem[0xCA] = c.zero;
-        elem[0xCB] = c.zero;
-        *(s32 *)(elem + 0x14) = c.zero;
+        elem[0xC4] = 0;
+        elem[0xC5] = 0;
+        elem[0xC6] = 0;
+        elem[0xC7] = 0;
+        elem[0xC8] = 0;
+        elem[0xC9] = 0;
+        elem[0xCA] = 0;
+        elem[0xCB] = 0;
+        *(s32 *)(elem + 0x14) = 0;
         if (*(s32 *)(elem + 0x38) == 4) {
             *(f32 *)(elem + 0x18) = *(f32 *)(elem + 0x1C);
         }
     }
-    c.i = c.zero;
-    if (*(s32 *)(c.base + 0x330) > c.zero) {
-        for (; c.i < *(s32 *)(c.base + 0x330); c.i++) {
-            u8 *entry = (*(u8 ***)(c.base + 0x32C))[c.i];
-            entry[4] = c.one;
+    i = 0;
+    if (*(s32 *)(self + 0x330) > 0) {
+        for (; i < *(s32 *)(self + 0x330); i++) {
+            u8 *entry = (*(u8 ***)(self + 0x32C))[i];
+            entry[4] = 1;
             *(f32 *)(entry + 0x14) = -99999.0f;
             mat1[0] = 1.0f; mat1[1] = 0.0f; mat1[2] = 0.0f;
             mat1[3] = 0.0f; mat1[4] = 1.0f; mat1[5] = 0.0f;
@@ -5021,11 +5021,11 @@ extern "C" void fn_80154754(u8 *self) {
             (*(VObj10_80154754 **)entry)->call(mat1, pos1, rot1);
         }
     }
-    c.i = c.zero;
-    if (*(s32 *)(c.base + 0x3BC) > c.zero) {
-        for (; c.i < *(s32 *)(c.base + 0x3BC); c.i++) {
-            u8 *entry = (*(u8 ***)(c.base + 0x3B8))[c.i];
-            entry[4] = c.one;
+    i = 0;
+    if (*(s32 *)(self + 0x3BC) > 0) {
+        for (; i < *(s32 *)(self + 0x3BC); i++) {
+            u8 *entry = (*(u8 ***)(self + 0x3B8))[i];
+            entry[4] = 1;
             *(f32 *)(entry + 0x14) = -99999.0f;
             mat2[0] = 1.0f; mat2[1] = 0.0f; mat2[2] = 0.0f;
             mat2[3] = 0.0f; mat2[4] = 1.0f; mat2[5] = 0.0f;
@@ -5039,56 +5039,56 @@ extern "C" void fn_80154754(u8 *self) {
             (*(VObj10_80154754 **)entry)->call(mat2, pos2, rot2);
         }
     }
-    *(f32 *)(c.base + 0x8D4) = 0.0f;
-    c.base[0x8E4] = c.zero;
+    *(f32 *)(self + 0x8D4) = 0.0f;
+    self[0x8E4] = 0;
     {
-        u8 *p = *(u8 **)(c.base + 0x8E8);
+        u8 *p = *(u8 **)(self + 0x8E8);
         if (p) {
-            p[0x4A] = c.one;
-            p[0x4C] = c.zero;
+            p[0x4A] = 1;
+            p[0x4C] = 0;
         }
-        p = *(u8 **)(c.base + 0x8EC);
+        p = *(u8 **)(self + 0x8EC);
         if (p) {
-            p[0x4A] = c.one;
-            p[0x4C] = c.zero;
+            p[0x4A] = 1;
+            p[0x4C] = 0;
         }
     }
-    c.base[0x8F0] = c.zero;
-    *(f32 *)(c.base + 0x8DC) = *(f32 *)(c.base + 0x8E0);
+    self[0x8F0] = 0;
+    *(f32 *)(self + 0x8DC) = *(f32 *)(self + 0x8E0);
     {
         VLfo10_80154754 *lfo = *(VLfo10_80154754 **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
-        *(f32 *)(c.base + 0x10) = lfo->eval(lbl_8032E05C, -1.0f);
+        *(f32 *)(self + 0x10) = lfo->eval(lbl_8032E05C, -1.0f);
     }
     {
-        u32 j = c.zero;
+        u32 j = 0;
         do {
-            if (*(void **)(c.base + 0x45C)) {
+            if (*(void **)(self + 0x45C)) {
                 u8 *sub;
-                *(s32 *)(c.base + 0x454) = c.zero;
-                *(f32 *)(c.base + 0x458) = -1.0f;
-                *(s32 *)(c.base + 0x474) = c.zero;
-                *(s32 *)(c.base + 0x478) = c.zero;
-                *(s32 *)(c.base + 0x47C) = c.zero;
-                c.base[0x460] = c.zero;
-                resetAnimPlayer(*(void **)(c.base + 0x45C));
-                sub = *(u8 **)(c.base + 0x464);
+                *(s32 *)(self + 0x454) = 0;
+                *(f32 *)(self + 0x458) = -1.0f;
+                *(s32 *)(self + 0x474) = 0;
+                *(s32 *)(self + 0x478) = 0;
+                *(s32 *)(self + 0x47C) = 0;
+                self[0x460] = 0;
+                resetAnimPlayer(*(void **)(self + 0x45C));
+                sub = *(u8 **)(self + 0x464);
                 if (sub) {
-                    sub[0x4A] = c.one;
-                    sub[0x4C] = c.zero;
+                    sub[0x4A] = 1;
+                    sub[0x4C] = 0;
                 }
-                sub = *(u8 **)(c.base + 0x468);
+                sub = *(u8 **)(self + 0x468);
                 if (sub) {
-                    sub[0x4A] = c.one;
-                    sub[0x4C] = c.zero;
+                    sub[0x4A] = 1;
+                    sub[0x4C] = 0;
                 }
-                sub = *(u8 **)(c.base + 0x46C);
+                sub = *(u8 **)(self + 0x46C);
                 if (sub) {
-                    sub[0x4A] = c.one;
-                    sub[0x4C] = c.zero;
+                    sub[0x4A] = 1;
+                    sub[0x4C] = 0;
                 }
             }
             j++;
-            c.base += 0x240;
+            self += 0x240;
         } while (j < 2U);
     }
 }
@@ -5115,10 +5115,12 @@ extern char *strncpy(char *,const char *,unsigned long);
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_80154D30(char *p) {
-    s32 iscar,found,off,j,i;
-    char *obj,*entry,*node,*prev,*sound,*name,*other;
-    char shortname[8], path2[64], path[64];
+    s32 iscar,found,j;
     void **table;
+    char *entry;
+    s32 i;
+    char *obj,*node,*prev,*sound,*name,*other;
+    char shortname[8], path2[64], path[64];
     f64 value;
     f32 zero;
     u8 *strings = hiScoreTargetStrings;
@@ -5126,9 +5128,10 @@ void fn_80154D30(char *p) {
     *(s32 *)(p+0xfe4)=gCarCount;
     i=0;
     if (*(s32 *)(p+0xfe4) > 0) {
-    fallback=strings+0xd14; sound1=strings+0xd30; sound2=strings+0xd3c;
+    fallback=strings+0xd14;
     entry=p;
     table=(void **)gCarTable;
+    sound1=strings+0xd30; sound2=strings+0xd3c;
     zero=sOneScale;
     for(;i<*(s32 *)(p+0xfe4);table++,entry+=0xc0,i++) {
         iscar=(*(s32 *)((char *)*table+0x10)==0x41434152);
@@ -5139,7 +5142,7 @@ void fn_80154D30(char *p) {
             *(void **)(obj+0x1248)=0; *(void **)(obj+0x1244)=0;
             *(s32 *)(obj+0x1250)=0; *(s32 *)(obj+0x124c)=0;
             node=obj+4;
-            for(j=0;j<16;j++,node+=0x124) {
+            for(j=0;j<16;node+=0x124,j++) {
                 *(void **)(node+0x118)=obj;
                 *(s32 *)(node+0x110)=i;
                 *(void **)(node+0x120)=0;
@@ -5172,14 +5175,14 @@ void fn_80154D30(char *p) {
         *(s32 *)(entry+0xa9c)=RegisterTextureByName(strings+0xd68,0);
         name=getEveRecord(*(s32 *)((char *)getContestSlotEntry(*getRaceStateBlock())+4))+8;
         found=0;
-        ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path,0x40,(char *)strings+0xd78);
+        boundedSprintf(path,0x40,strings+0xd78);
         LoadIntOptionValue((char *)getCurrentIdentSlot()+12,path,&found);
         if(!found) *(s32 *)(entry+0xaa0)=RegisterTextureByName(fallback,0);
         else {
             memset(shortname,0,8); strncpy(shortname,name,3);
-            ((s32 (*)(char *,s32,char *,...))boundedSprintf)(path2,0x40,(char *)strings+0xd84,shortname,found);
+            boundedSprintf(path2,0x40,strings+0xd84,shortname,found);
             if(isResourceRegistered(path2)) *(s32 *)(entry+0xaa0)=RegisterTextureByName(path2,0);
-            else { ((void (*)(char *,...))Abend_Log)((char *)strings+0xd90,path2); *(s32 *)(entry+0xaa0)=RegisterTextureByName(fallback,0); }
+            else { Abend_Log(strings+0xd90,path2); *(s32 *)(entry+0xaa0)=RegisterTextureByName(fallback,0); }
         }
         *(s32 *)(entry+0x9f4)=BonusGroup_create(*(void **)(entry+0x9ec),*(s32 *)(entry+0x9e4),&sBonusScoreValue);
         *(void **)(entry+0xa94)=0; *(void **)(entry+0xa90)=0;
@@ -5191,18 +5194,18 @@ void fn_80154D30(char *p) {
         }
     }
     }
-    for(i=0,off=0;i<*(s32 *)(p+0x330);off+=4,i++) {
-        other=*(char **)(*(char **)(p+0x32c)+off);
+    for(i=0;i<*(s32 *)(p+0x330);i++) {
+        other=(*(char ***)(p+0x32c))[i];
         queueGroundInfluenceBool(other+12,1,*(f32 *)(other+8),*(f32 *)(other+0x10));
     }
-    for(i=0,off=0;i<*(s32 *)(p+0x3bc);off+=4,i++) {
-        other=*(char **)(*(char **)(p+0x3b8)+off);
+    for(i=0;i<*(s32 *)(p+0x3bc);i++) {
+        other=(*(char ***)(p+0x3b8))[i];
         queueGroundInfluenceBool(other+12,1,*(f32 *)(other+8),*(f32 *)(other+0x10));
     }
     table=getRaceStateBlock();
     value=getDifficultyValue((s32)*getRaceStateBlock(),*(s32 *)((char *)table+8));
     if(*(s32 *)((char *)getRaceStateBlock()+0x10)&1) value=lbl_80561724;
-    *(f32 *)(p+0x8dc)=value; *(f32 *)(p+0x8e0)=value;
+    *(f32 *)(p+0x8e0)=*(f32 *)(p+0x8dc)=value;
     if(getRecordPlayerCount()>1) *(f32 *)(p+0x8d8)=lbl_80561728;
 }
 #pragma pop
@@ -5269,90 +5272,149 @@ void initTextEntryNode(void *node) {
 
 extern s32 isSubTaskChallengeOver(void);
 extern s32 lbl_80559EC0;
-#pragma push
-#pragma use_lmw_stmw off
-void fn_8015536C(const void *arg0, void *arg1, s32 index) {
-    s32 offset=index*0xC0;
-    const u8 *p=(const u8*)arg0+0xa8c+offset;
-    s32 state=*(const s32 *)((const u8 *)(p)-0xa4);
-    s32 count,positive,id,i,j,flag;
-    u8 *entry,*flags,*owner,*node,*next,*prev,*obj;
-    if(state==0)flag=0;
-    else if(state==1)flag=1;
-    else flag=(f32)__fabs(*(const f32 *)((const u8 *)(p)-0x8c)-sOneScale)<=s_floatEpsilon[0];
-    if(flag){
-        i=0;
-        while(i<*(const s32 *)((const u8 *)(arg0)+0x18)){
-            entry=(*(u8***)((const u8*)arg0+0x14))[i];
-            id=*(s32 *)((u8 *)(entry)+0xC0);
-            if(id==((s32(*)(void*,void*))(*(void***)arg1)[9])(arg1,entry)){
-                entry=(*(u8***)((const u8*)arg0+0x14))[i];
-                if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(entry)+0x34))){
-                    if(s_floatEpsilon[0]>=(f32)__fabs(*(f32 *)((u8 *)(gCarTable[index])+0x2690)) && isSubTaskChallengeOver()==0)
-                        entry[index+0xC4]=1;
+#pragma cplusplus on
+extern "C" void fn_8015536C(void *arg0, void *arg1, s32 index) {
+    class VArg1 {
+    public:
+        virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+        virtual void v4(); virtual void v5();
+        virtual s32 v6();
+        virtual s32 v7(void *);
+    };
+    class VObj {
+    public:
+        virtual void v0(); virtual void v1();
+        virtual void v2();
+        virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+        virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+        virtual void v11(s32);
+        virtual void v12();
+        virtual void v13(s32);
+    };
+    struct Entry {
+        s32 carId;          /* 0x00 (0x9E4) */
+        s32 state;          /* 0x04 (0x9E8) */
+        u8 *owner;          /* 0x08 (0x9EC) */
+        u8 *pad0C;          /* 0x0C (0x9F0) */
+        VObj *obj;          /* 0x10 (0x9F4) */
+        f32 f14;            /* 0x14 (0x9F8) */
+        f32 pad18;          /* 0x18 (0x9FC) */
+        f32 f1C;            /* 0x1C (0xA00) */
+        u8 pad20[0x14];     /* 0x20..0x33 */
+        s32 count;          /* 0x34 (0xA18) */
+        f32 pad38;          /* 0x38 (0xA1C) */
+        f32 f3C;            /* 0x3C (0xA20) */
+        f32 f40;            /* 0x40 (0xA24) */
+        f32 f44;            /* 0x44 (0xA28) */
+        f32 f48;            /* 0x48 (0xA2C) */
+        f32 f4C;            /* 0x4C (0xA30) */
+        f32 f50;            /* 0x50 (0xA34) */
+        u8 pad54[0x50];     /* 0x54..0xA3 */
+        s32 fA4;            /* 0xA4 (0xA88) */
+        u8 flags[4];        /* 0xA8 (0xA8C) */
+        u8 padAC[0x14];     /* 0xAC..0xBF */
+    };
+    struct Self {
+        u8 pad0[0x14];
+        u8 **items;         /* 0x14 */
+        s32 itemCount;      /* 0x18 */
+        u8 pad1C[0x9C8];
+        Entry entries[8];   /* 0x9E4 */
+    };
+    Self *self = (Self *)arg0;
+    VArg1 *varg1 = (VArg1 *)arg1;
+    s32 state = self->entries[index].state;
+    s32 flag;
+    if (state == 0) {
+        flag = 0;
+    } else if (state == 1) {
+        flag = 1;
+    } else {
+        flag = (f32)__fabs(self->entries[index].f1C - sOneScale) <= s_floatEpsilon[0];
+    }
+    if (flag) {
+        for (s32 i = 0; i < self->itemCount; i++) {
+            u8 *item = self->items[i];
+            s32 id = *(s32 *)(item + 0xC0);
+            if (id == varg1->v7(item)) {
+                item = self->items[i];
+                if ((f32)__fabs(*(f32 *)(item + 0x34)) <= s_floatEpsilon[0]) {
+                    if ((f32)__fabs(*(f32 *)((u8 *)gCarTable[index] + 0x2690)) <= s_floatEpsilon[0] &&
+                        isSubTaskChallengeOver() == 0) {
+                        item[index + 0xC4] = 1;
+                    }
                 }
             }
-            i++;
         }
     }
-    if(((s32(*)(void*))(*(void***)arg1)[8])(arg1)==0x73){
-        positive=*(f32 *)((u8 *)(gCarTable[index])+0x25BC)>s_floatEpsilon[0];
-        p=(const u8*)arg0+0xa8c+offset;
-        flags=(u8*)(p+0x0);
-        if(*flags){
-            obj=*(u8* *)((const u8 *)(p)-0x98);
-            ((void(*)(void*,s32))(*(void***)obj)[15])(obj,gCarTable[*(const s32 *)((const u8 *)(p)-0xa8)]);
+    if (varg1->v6() == 0x73) {
+        s32 positive = *(f32 *)((u8 *)gCarTable[index] + 0x25BC) > s_floatEpsilon[0];
+        register u8 *flags = self->entries[index].flags;
+        if (self->entries[index].flags[0]) {
+            self->entries[index].obj->v13(gCarTable[self->entries[index].carId]);
         }
-        if(flags[1]){
-            p= (0xa8c+offset) + ((const u8*)arg0);
-            *(f32 *)((u8 *)(p)-0x6c)=lbl_80561648;
-            *(f32 *)((u8 *)(p)-0x8c)=lbl_8056163C**(const f32 *)((const u8 *)(p)-0x8c);
-            *(s32 *)((u8 *)(p)-0x4)=0;
-            owner=*(u8* *)((const u8 *)(p)-0xa0);
-            node=*(u8* *)((u8 *)(owner)+0x124C);
-            next=node?*(u8* *)((u8 *)(node)+0x11C):0;
-            while(node){
-                if(node[4]){
-                    prev=*(u8* *)((u8 *)(node)+0x120);
-                    if(prev)*(u8* *)((u8 *)(prev)+0x11C)=*(u8* *)((u8 *)(node)+0x11C);
-                    else *(u8* *)((u8 *)(owner)+0x124C)=*(u8* *)((u8 *)(node)+0x11C);
-                    prev=*(u8* *)((u8 *)(node)+0x11C);
-                    if(prev)*(u8* *)((u8 *)(prev)+0x120)=*(u8* *)((u8 *)(node)+0x120);
-                    else *(u8* *)((u8 *)(owner)+0x1250)=*(u8* *)((u8 *)(node)+0x120);
-                    *(u8* *)((u8 *)(node)+0x120)=0;
-                    *(u8* *)((u8 *)(node)+0x11C)=0;
-                    *(u8* *)((u8 *)(node)+0x120)=*(u8* *)((u8 *)(owner)+0x1248);
-                    prev=*(u8* *)((u8 *)(owner)+0x1248);
-                    if(prev)*(u8* *)((u8 *)(prev)+0x11C)=node;
-                    *(u8* *)((u8 *)(owner)+0x1248)=node;
-                    if(!*(u8* *)((u8 *)(owner)+0x1244))*(u8* *)((u8 *)(owner)+0x1244)=node;
+        if (flags[1]) {
+            f32 zero = lbl_80561648;
+            self->entries[index].f3C = zero;
+            self->entries[index].f1C = 0.5f * self->entries[index].f1C;
+            self->entries[index].fA4 = 0;
+            u8 *owner = self->entries[index].owner;
+            u8 *node = *(u8 **)(owner + 0x124C);
+            u8 *next = node ? *(u8 **)(node + 0x11C) : 0;
+            while (node) {
+                if (node[4]) {
+                    u8 *prev = *(u8 **)(node + 0x120);
+                    if (prev) {
+                        *(u8 **)(prev + 0x11C) = *(u8 **)(node + 0x11C);
+                    } else {
+                        *(u8 **)(owner + 0x124C) = *(u8 **)(node + 0x11C);
+                    }
+                    prev = *(u8 **)(node + 0x11C);
+                    if (prev) {
+                        *(u8 **)(prev + 0x120) = *(u8 **)(node + 0x120);
+                    } else {
+                        *(u8 **)(owner + 0x1250) = *(u8 **)(node + 0x120);
+                    }
+                    *(u8 **)(node + 0x120) = 0;
+                    *(u8 **)(node + 0x11C) = 0;
+                    *(u8 **)(node + 0x120) = *(u8 **)(owner + 0x1248);
+                    prev = *(u8 **)(owner + 0x1248);
+                    if (prev) {
+                        *(u8 **)(prev + 0x11C) = node;
+                    }
+                    *(u8 **)(owner + 0x1248) = node;
+                    if (!*(u8 **)(owner + 0x1244)) {
+                        *(u8 **)(owner + 0x1244) = node;
+                    }
                 }
-                node=next;
-                next=next?*(u8* *)((u8 *)(next)+0x11C):0;
+                node = next;
+                next = next ? *(u8 **)(next + 0x11C) : 0;
             }
-            p=(const u8*)arg0+0xa8c+offset;
-            *(f32 *)((u8 *)(p)-0x94)=*(f32 *)((const u8 *)(p)-0x94)+lbl_80561648;
-            obj=*(u8* *)((const u8 *)(p)-0x98);
-            ((void(*)(void*))(*(void***)obj)[4])(obj);
-            p=(const u8*)arg0+0xa8c+offset;
-            if(*(const s32 *)((const u8 *)(p)-0x74)>1)*(f32 *)((u8 *)(p)-0x68)=lbl_80561688;
-            count=*(const s32 *)((const u8 *)(p)-0x74)-1;
-            *(s32 *)((u8 *)(p)-0x74)=count>1?count:1;
-            p=(const u8*)arg0+0xa8c+offset;
-            *(f32 *)((u8 *)(p)-0x58)=lbl_80561648;
-            *(f32 *)((u8 *)(p)-0x5c)=lbl_80561648;
-            *(f32 *)((u8 *)(p)-0x60)=lbl_80561648;
-            *(f32 *)((u8 *)(p)-0x64)=lbl_80561648;
+            self->entries[index].f14 += zero;
+            self->entries[index].obj->v2();
+            if (self->entries[index].count > 1) {
+                self->entries[index].f40 = 1.5f;
+            }
+            s32 count = self->entries[index].count - 1;
+            self->entries[index].count = count > 1 ? count : 1;
+            self->entries[index].f50 = 0.0f;
+            self->entries[index].f4C = 0.0f;
+            self->entries[index].f48 = 0.0f;
+            self->entries[index].f44 = 0.0f;
         }
-        if(positive){
-            if(lbl_80559EC0==1)flags[2]=1;
-            if(lbl_80559EC0==3){flags[3]=1;flags[1]=1;}
+        if (positive) {
+            if (lbl_80559EC0 == 1) {
+                flags[2] = 1;
+            }
+            if (lbl_80559EC0 == 3) {
+                flags[3] = 1;
+                flags[1] = 1;
+            }
         }
-        obj=*(u8* *)((const u8 *)((const u8*)arg0+offset)+0x9F4);
-        ((void(*)(void*,s32))(*(void***)obj)[13])(obj,gCarTable[*(const s32 *)((const u8 *)(p)-0xa8)]);
+        self->entries[index].obj->v11(gCarTable[self->entries[index].carId]);
     }
 }
-#pragma pop
+#pragma cplusplus off
 
 /* Empty stub. */
 /* Empty no-op stub, first of the run before doNothingStubC; taken only via function pointer. */ void doNothingStubA(void) {
@@ -5416,8 +5478,8 @@ extern "C" void fn_80155700(void *arg0, void *arg1, s32 index) {
     f32 zero, height, duration, threshold, one, value;
     s32 i, active, kind, tmp;
     f32 *v;
-    k.arg1 = (u8 *)arg1;
     k.self = (u8 *)arg0;
+    k.arg1 = (u8 *)arg1;
     k.index = index;
     k.player = (u8 *)getRegisteredObject(k.index);
     if (k.player && (f32)__fabs(*(f32 *)(k.player+0x2690)) <= s_floatEpsilon[0] &&
@@ -6478,37 +6540,35 @@ extern "C" void fn_8014FB7C(void *arg0) {
         virtual void d0(s32);
     };
     VObj *p;
-    register u8 *obj = (u8 *)arg0;
-    register s32 i = 1;
+    u8 *obj = (u8 *)arg0;
+    s32 i;
     p = *(VObj **)(obj + 0x9D8);
     if (p != 0) {
         if (p != 0) p->d0(1);
         *(VObj **)(obj + 0x9D8) = 0;
     }
-    obj += 0x240;
-    do {
-        if (*(void **)(obj + 0x45C) != 0) {
-            destroyEntrySetHolder((void **)*(void **)(obj + 0x45C), 1);
-            *(s32 *)(obj + 0x45C) = 0;
+    for (i = 1; i >= 0; --i, obj -= 0x240) {
+        u8 *sub = obj + 0x240;
+        if (*(void **)(sub + 0x45C) != 0) {
+            destroyEntrySetHolder((void **)*(void **)(sub + 0x45C), 1);
+            *(s32 *)(sub + 0x45C) = 0;
         }
-        p = *(VObj **)(obj + 0x464);
+        p = *(VObj **)(sub + 0x464);
         if (p != 0) {
             if (p != 0) p->d0(1);
-            *(VObj **)(obj + 0x464) = 0;
+            *(VObj **)(sub + 0x464) = 0;
         }
-        p = *(VObj **)(obj + 0x468);
+        p = *(VObj **)(sub + 0x468);
         if (p != 0) {
             if (p != 0) p->d0(1);
-            *(VObj **)(obj + 0x468) = 0;
+            *(VObj **)(sub + 0x468) = 0;
         }
-        p = *(VObj **)(obj + 0x46C);
+        p = *(VObj **)(sub + 0x46C);
         if (p != 0) {
             if (p != 0) p->d0(1);
-            *(VObj **)(obj + 0x46C) = 0;
+            *(VObj **)(sub + 0x46C) = 0;
         }
-        --i;
-        obj -= 0x240;
-    } while (i >= 0);
+    }
 }
 extern "C" f32 sBonusScoreValue;
 extern "C" f32 kBonusScoreDefault, kBonusScoreScale, kBonusScoreEvalDefault;
