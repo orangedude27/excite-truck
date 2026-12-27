@@ -2,6 +2,10 @@
 
 Written in decompdecomp from the decompiled code. Written pages can be edited here: decompdecomp takes the change in. This list and the pages from the project's records are made again from the project.
 
+## Game mechanics
+
+- [Boat Models on the Stage](boat-models-on-the-stage.md)
+
 ## Everything else
 
 - [OS font text rendering](os-font-text-rendering.md)

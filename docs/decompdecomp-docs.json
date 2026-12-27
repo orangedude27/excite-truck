@@ -2,6 +2,41 @@
  "format": 2,
  "game": null,
  "pages": {
+  "boat-models-on-the-stage": {
+   "title": "Boat Models on the Stage",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/boat-models-on-the-stage.md",
+   "updated_at": 1798348254.848137,
+   "open_to_agents": true,
+   "sha256": "4c56933f6665e3cb992b67dfd4edb138def4336073a1972c219cacc7e539ef7a",
+   "cites": {
+    "animateBoatModels": {
+     "code": "",
+     "matched": true
+    },
+    "buildEulerRotationMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "destroyBoatModels": {
+     "code": "",
+     "matched": true
+    },
+    "loadBoatModels": {
+     "code": "",
+     "matched": true
+    },
+    "mat33Mul": {
+     "code": "",
+     "matched": false
+    },
+    "sin": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "os-font-text-rendering": {
    "title": "OS font text rendering",
    "topic": "other",
