@@ -566,7 +566,12 @@ extern "C" char *strcpy(char *, const char *);
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma cplusplus on
-extern "C" void *MemRingAlloc(void *arg0, s32 arg1, char *arg2, s32 arg3) {
+extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource) {
+    /* Allocate from one debug heap ring: round the request up to 0x40, reuse a free
+       record when the lookup finds one (today it never does), otherwise carve a new
+       STKA record at the ring's write pointer, fill the block with the 0xE3 debug
+       pattern and update the used/peak/low/high-water bookkeeping. Returns the user
+       pointer just past the 0x40-byte header. */
     struct Ring {
         virtual void d0();
         virtual void d1();
@@ -582,8 +587,8 @@ extern "C" void *MemRingAlloc(void *arg0, s32 arg1, char *arg2, s32 arg3) {
         virtual void m9();
         virtual void flush(s32);
     };
-    s32 request = arg1;
-    void *found;
+    s32 requestedSize = size;
+    void *reusedBlock;
     void *record;
     u8 *start;
     u8 *p;
@@ -593,49 +598,49 @@ extern "C" void *MemRingAlloc(void *arg0, s32 arg1, char *arg2, s32 arg3) {
     u8 *beg;
     s32 peak;
     s32 cur;
-    arg1 = ((s32 (*)(s32, s32))alignUp)(arg1, 0x40);
-    found = ((void *(*)(void *, s32))stubFindBlockNull)(arg0, arg1);
-    if (found != NULL) {
-        sprintf((char *)found + 4, kAllocRecordNameFmt, arg2, arg1);
-        *((u8 *)found + 0x24) = 1;
-        return (u8 *)found + 0x40;
+    size = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
+    reusedBlock = ((void *(*)(void *, s32))stubFindBlockNull)(ring, size);
+    if (reusedBlock != NULL) {
+        sprintf((char *)reusedBlock + 4, kAllocRecordNameFmt, name, size);
+        *((u8 *)reusedBlock + 0x24) = 1;
+        return (u8 *)reusedBlock + 0x40;
     }
-    limit = arg1 + *(s32 *)((u8 *)arg0 + 4) + 0x40;
-    if (limit >= *(s32 *)((u8 *)arg0 + 8)) {
-        ((Ring *)arg0)->flush(1);
-        ((s32 (*)(void *, ...))Abend_Panic)(kMemAllocExceededStackMsg, arg2, arg1);
+    limit = size + *(s32 *)((u8 *)ring + 4) + 0x40;
+    if (limit >= *(s32 *)((u8 *)ring + 8)) {
+        ((Ring *)ring)->flush(1);
+        ((s32 (*)(void *, ...))Abend_Panic)(kMemAllocExceededStackMsg, name, size);
     }
-    record = (void *)((u8 *)*(void **)((u8 *)arg0 + 0xC) + *(s32 *)((u8 *)arg0 + 4));
+    record = (void *)((u8 *)*(void **)((u8 *)ring + 0xC) + *(s32 *)((u8 *)ring + 4));
     memset(record, 0, 0x40);
-    strcpy((char *)record + 4, arg2);
+    strcpy((char *)record + 4, name);
     *((u8 *)record + 0x24) = 1;
-    *(s32 *)((u8 *)record + 0x30) = arg3;
-    *(s32 *)((u8 *)record + 0x28) = arg1;
-    *(s32 *)((u8 *)record + 0x2C) = request;
+    *(s32 *)((u8 *)record + 0x30) = allocSource;
+    *(s32 *)((u8 *)record + 0x28) = size;
+    *(s32 *)((u8 *)record + 0x2C) = requestedSize;
     *(u32 *)record = 0x53544B41;
-    *(void **)((u8 *)record + 0x34) = *(void **)((u8 *)arg0 + 0x10);
+    *(void **)((u8 *)record + 0x34) = *(void **)((u8 *)ring + 0x10);
     *(u32 *)((u8 *)record + 0x3C) = 0x53544B41;
-    *(void **)((u8 *)arg0 + 0x10) = record;
-    memset((u8 *)record + 0x40, 0xE3, arg1);
+    *(void **)((u8 *)ring + 0x10) = record;
+    memset((u8 *)record + 0x40, 0xE3, size);
     start = (u8 *)record + 0x40;
     p = start + *(s32 *)((u8 *)record + 0x2C);
     while (p < start + ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4))
         *p++ = 0xE3;
-    limit = arg1 + *(s32 *)((u8 *)arg0 + 4) + 0x40;
-    *(s32 *)((u8 *)arg0 + 4) = limit;
-    if (limit < *(s32 *)((u8 *)arg0 + 8)) {
+    limit = size + *(s32 *)((u8 *)ring + 4) + 0x40;
+    *(s32 *)((u8 *)ring + 4) = limit;
+    if (limit < *(s32 *)((u8 *)ring + 8)) {
         u8 *tail = (u8 *)record + ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4);
         *(u32 *)(tail + 0x40) = 0x53544B41;
     }
-    peak = *(s32 *)((u8 *)arg0 + 0x14);
-    cur = *(s32 *)((u8 *)arg0 + 4);
-    *(s32 *)((u8 *)arg0 + 0x14) = (peak < cur) ? cur : peak;
+    peak = *(s32 *)((u8 *)ring + 0x14);
+    cur = *(s32 *)((u8 *)ring + 4);
+    *(s32 *)((u8 *)ring + 0x14) = (peak < cur) ? cur : peak;
     beg = (u8 *)record + 0x40;
-    end = (u8 *)record + arg1 + 0x40;
-    if (end >= *(u8 **)((u8 *)arg0 + 0x1C))
-        *(u8 **)((u8 *)arg0 + 0x1C) = end;
-    if (beg < *(u8 **)((u8 *)arg0 + 0x18))
-        *(u8 **)((u8 *)arg0 + 0x18) = beg;
+    end = (u8 *)record + size + 0x40;
+    if (end >= *(u8 **)((u8 *)ring + 0x1C))
+        *(u8 **)((u8 *)ring + 0x1C) = end;
+    if (beg < *(u8 **)((u8 *)ring + 0x18))
+        *(u8 **)((u8 *)ring + 0x18) = beg;
     return (u8 *)record + 0x40;
 }
 #pragma opt_propagation reset
