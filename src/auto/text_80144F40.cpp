@@ -1911,12 +1911,6 @@ struct DrawStylePanel {
    is the anchor edge plus the panel height - then end the mesh pass and restore normal mode. */
 void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
     DrawStylePanel *panel = (DrawStylePanel *)panelPtr;
-    extern s32 beginDrawListPass(s32);
-    extern void DrawList_ResetAndBeginMode2(s32);
-    extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
-    extern void DrawList_endMeshPass(void);
-    extern void DrawList_RestoreNormalMode(void);
-    extern f32 aspectCorrectWidth(s32, f32);
     if (panel != 0) {
         DrawList_ResetAndBeginMode2(texSlot);
         if (beginDrawListPass(4) != 0) {
