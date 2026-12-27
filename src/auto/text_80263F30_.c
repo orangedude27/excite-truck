@@ -1084,9 +1084,10 @@ void armExtraDelayTimer(void *item) {
 extern char creditsObjectVtable[];
 extern float lbl_80563BF0;
 extern float sCreditsTimer;
-/* Inverse of armExtraDelayTimer: restore the shared credits timer from the item's saved timer field at +0x1C. */ void restoreExtraDelayTimer(void *obj) {
+/* Inverse of armExtraDelayTimer: publish this item's saved timer field (+0x1C) as the shared
+ * credits timer again. */
+void restoreExtraDelayTimer(void *obj) {
     extern float sCreditsTimer;
-    /* Publish this object's timer field (+0x1C) as the shared timer global. */
 #define s_sharedTimer sCreditsTimer
     s_sharedTimer = *(float *)((char *)obj + 0x1C);
 #undef s_sharedTimer
