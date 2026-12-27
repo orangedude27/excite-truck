@@ -155,13 +155,8 @@ extern void resetCarToSavedPose(void);
 extern void initCameraFields(void *);
 extern void setCameraMoveRunning(void *);
 extern void *KERNEL_GetTimeMs(void);
-extern void constructCarBase(void);
-extern void *constructSplinePoint(void *);
-extern void *operatorNewArray(int, void *);
-extern void *constructNewArray(void *, int, int, int);
 extern float sOneConst;
 extern float sZeroConst;
-extern void noopTaskInitializer(void);
 extern void setRecordNodePose(void *, void *, void *, void *);
 extern void updateCameraImmediately(void *);
 #pragma cplusplus on
