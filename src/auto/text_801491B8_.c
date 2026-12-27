@@ -4820,8 +4820,8 @@ extern void fn_80168104(void);
 s32 alwaysZeroStatusStub(void) { return 0; }
 
 /* Empty default handler: one of a run of do-nothing callbacks this unit hands out
- * where a handler pointer must not be NULL (see alwaysTrueStub / alwaysZeroStatusStub next to it). */
-/* Empty default handler stub where this unit requires a non-NULL handler pointer (sibling of alwaysTrueStub/alwaysZeroStatusStub). */ void noOpHandler(void) {
+ * where a handler pointer must not be NULL (sibling of alwaysTrueStub / alwaysZeroStatusStub). */
+void noOpHandler(void) {
 
 }
 
