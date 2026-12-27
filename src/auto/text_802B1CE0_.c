@@ -465,7 +465,8 @@ extern void buildObjectSpawnList(void *);
  * the model at +0x00. Returns the object.
  */
 extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matIndex) {
-    class Obj {
+    /* Material config object: virtual getBool("clumpy", 1) at slot 10, getSubItem(int) at slot 21. */
+    class MaterialConfig {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -478,8 +479,6 @@ extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matI
     void *subItem;
     void *placer;
     void *slot;
-    unsigned int i;
-    char *base = (char *)self;
     *(void **)((char *)self + 0x408) = (char *)self + 0x414;
     *(int *)((char *)self + 0x410) = 16;
     *(int *)((char *)self + 0x40C) = 0;
@@ -492,9 +491,9 @@ extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matI
         orderSlot++;
     }
     shuffleIntArray((int *)((char *)self + 8), 0x80);
-    *(char *)((char *)self + 5) = ((Obj *)material)->getBool(&clumpyKeyStr, 1);
+    *(char *)((char *)self + 5) = ((MaterialConfig *)material)->getBool(&clumpyKeyStr, 1);
     *(char *)((char *)self + 4) = *(char *)((char *)self + 5);
-    for (itemIndex = 0; (subItem = ((Obj *)material)->getSubItem(itemIndex)) != 0; itemIndex++) {
+    for (itemIndex = 0; (subItem = ((MaterialConfig *)material)->getSubItem(itemIndex)) != 0; itemIndex++) {
         if (isMaterialItemObject(subItem) != 0) {
             placer = operatorNew(0x2A8, objectPlacerSrcLabel);
             if (placer != 0) {
