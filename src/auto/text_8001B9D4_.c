@@ -694,10 +694,6 @@ void statLockHookMiddle(void) {
     statLockHookMiddle();
 }
 
-extern void *gStatSlots[];
-extern s32 gStatTypeTable[];
-extern const char s_invalidStatTypeMsg[];
-extern s32 Abend_Panic(const char *);
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* Returns the 3-word gStatTypeTable entry for a stat type id; panics with "invalid type" and returns NULL if absent. */ s32 *getStatTypeInfo(s32 statType) {
