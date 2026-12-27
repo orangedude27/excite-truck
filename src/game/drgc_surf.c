@@ -963,9 +963,9 @@ void drDrawSurfLayout20(struct SurfDraw *surface) {
 /* Layout-23 drawer: per-vertex alpha fade — scale each color's alpha by 1 minus the
  * squared distance to the light position (lbl_804C56C0 vs gViewMtx, cpuLightParams[5]
  * falloff), clamped to 0..0xFF, and offset the UVs by cpuLightParams[3]/[4]. */
-void drDrawSurfLayout23(void *arg0)
+void drDrawSurfLayout23(void *surf)
 {
-  s32 count = *((s32 *) (((char *) arg0) + 0x1C));
+  s32 count = *((s32 *) (((char *) surf) + 0x1C));
   u32 *colors = (u32 *) gxAllocDisplayListBuffer(count * 4);
   f32 *uvs = (0, (f32 *) gxAllocDisplayListBuffer(count * 8));
   volatile unsigned int pad;
@@ -973,13 +973,13 @@ void drDrawSurfLayout23(void *arg0)
   f32 temp3;
   if ((colors != 0) && (uvs != 0))
   {
-    f32 *pos = *((f32 **) (((char *) arg0) + 0x20));
-    u32 *srcColor = *((u32 **) (((char *) arg0) + 0x24));
+    f32 *pos = *((f32 **) (((char *) surf) + 0x20));
+    u32 *srcColor = *((u32 **) (((char *) surf) + 0x24));
     f32 scale = cpuLightParams[5];
     f32 d0 = lbl_804C56C0[9] - gViewMtx[9];
     f32 d1 = ((0, lbl_804C56C0[10])) - gViewMtx[10];
     u32 *outC = colors;
-    f32 *srcUv = *((f32 **) (((char *) arg0) + 0x28));
+    f32 *srcUv = *((f32 **) (((char *) surf) + 0x28));
     f32 d2 = lbl_804C56C0[11] - gViewMtx[11];
     f32 vec[5];
     f64 uRaw = cpuLightParams[3];
@@ -1029,10 +1029,10 @@ void drDrawSurfLayout23(void *arg0)
       outUv += 2;
     }
 
-    GXSetArray(9, *((void **) (((char *) arg0) + 0x20)), 0xC);
+    GXSetArray(9, *((void **) (((char *) surf) + 0x20)), 0xC);
     GXSetArray(0xB, colors, 4);
     GXSetArray(0xD, uvs, 8);
-    GXCallDisplayList(*((void **) (((char *) arg0) + 0x30)), *((u32 *) (((char *) arg0) + 0x2C)));
+    GXCallDisplayList(*((void **) (((char *) surf) + 0x30)), *((u32 *) (((char *) surf) + 0x2C)));
   }
 }
 #pragma pop
