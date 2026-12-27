@@ -3,7 +3,9 @@
 
 #include <types.h>
 
-/* Empty hook called during AI car setup (fn_8013477C), just before the neighbor no-op aiCarSetupNoopHookSecond and initGradeSchedule. */ void aiCarSetupNoopHook(void) {
+/* Empty hook called during AI car setup (fn_8013477C), just before the neighbor no-op
+ * aiCarSetupNoopHookSecond and initGradeSchedule. */
+void aiCarSetupNoopHook(void) {
 
 }
 
