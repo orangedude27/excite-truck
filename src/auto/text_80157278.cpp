@@ -2565,8 +2565,6 @@ s32 fn_80158D04(void *);
 #pragma scheduling 603
 #pragma processor 750
 extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
-int __repair_literal;
-
     u8 *p = (u8 *)a;
     Fn8015889C *self = (Fn8015889C *)a;
     f32 result;
@@ -2578,9 +2576,7 @@ int __repair_literal;
     s32 i;
     f32 t;
     s32 reward = *(const s32 *)((const u8 *)arg1 + 0x2620);
-__repair_literal = 0;
-
-    if (reward > __repair_literal) {
+    if (reward > 0) {
         *(f32 *)(p + 0x270) = *(f32 *)(p + 0x270) + lbl_8056177C;
     } else {
         *(f32 *)(p + 0x270) = F32_ZERO;
@@ -2610,7 +2606,7 @@ __repair_literal = 0;
         register s32 n = *(s32 *)(p + 0x278);
         *(s32 *)(p + 0x274) = zero;
         if (n > 0) {
-            pushAwardStatEvent((void *)0x50204, *(s32 *)(p + 4));
+            ((void (*)(void *, s32, s32))pushAwardStatEvent)((void *)0x50204, *(s32 *)(p + 4), n);
             *(s32 *)(p + 0x278) = zero;
         }
     }
@@ -3229,7 +3225,6 @@ extern "C" void resetTimedBonusTracker(Unk801577F0* tracker) {
 extern "C" void fn_8015C1B0(Unk801577F0* arg0) {
     f32 f;
     s32 count = arg0->m260;
-    s32 *temp;
     arg0->m264 = 0;
     if (count > 0) {
         void* r3 = *(void**)((u8*)arg0 + 0x258);
@@ -3246,8 +3241,7 @@ extern "C" void fn_8015C1B0(Unk801577F0* arg0) {
     s32 count2 = *(s32*)((u8*)arg0 + 0x26C);
     if (count2 > 0) {
         ((void (*)(void*, s32, s32))pushAwardStatEvent)((void*)0x48203, arg0->m4, count2);
-        temp = (s32*)((u8*)arg0 + 0x26C);
-        *temp = 0;
+        *(s32*)((u8*)arg0 + 0x26C) = 0;
     }
     f = F32_ZERO;
     *(s32*)((u8*)arg0 + 0x274) = 0;
