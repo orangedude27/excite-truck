@@ -1440,9 +1440,9 @@ extern "C" void fn_80146824(void *arg0) {
         proxy->b = 0;
         proxy->a = 0;
         proxy->data = parent;
-        owner->proxy = proxy;
     }
-    register Record *r1;
+    owner->proxy = proxy;
+    Record *r1;
     for (s32 i = 0; i < owner->block2C->count; i++) {
         r1 = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
@@ -1497,8 +1497,8 @@ extern "C" void fn_80146824(void *arg0) {
     first = 0.0f;
     Record *records;
     Data *queue = owner->proxy->data;
-    records = queue->records;
     second = 40.0f;
+    records = queue->records;
     s32 count = queue->count;
     s32 byteOffset = count * 0x18;
     third = 15.0f;
@@ -1592,8 +1592,9 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         void *end;
     };
     extern s32 parseColorProp(void *, const char *);
-    s32 i;
     s32 count;
+    s32 i;
+    void *item;
     Object *object = (Object *)operatorNew(0x18, (char *)lbl_8032CEC8 + 0x26C);
     if (object != 0) {
         char *base = lbl_8032CEC8;
@@ -1607,15 +1608,13 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 
         {
             count = 0;
-            i = 0;
-            while (1) {
-                void *item = ((Collection *)arg1)->get(i);
+            for (i = 0; ; i++) {
+                item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
                 if (stricmp(name, search0) == 0)
                     count++;
-                i++;
             }
 
             Result *result0 = (Result *)operatorNew(0x10, base + 0x28C);
@@ -1626,9 +1625,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                 result0->count = 0;
                 result0->end = data;
             }
-            i = 0;
-            while (1) {
-                void *item = ((Collection *)arg1)->get(i);
+            for (i = 0; ; i++) {
+                item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
@@ -1640,7 +1638,6 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     record[0] = ((Item *)item)->get(lbl_80559E50, index, data);
                     record[1] = ((ItemShort *)item)->get(sTextSectionName);
                 }
-                i++;
             }
             object->list0 = result0;
         }
@@ -1648,15 +1645,13 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         {
             char *name1 = base + 0x29C;
             count = 0;
-            i = 0;
-            while (1) {
-                void *item = ((Collection *)arg1)->get(i);
+            for (i = 0; ; i++) {
+                item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
                 if (stricmp(name, name1) == 0)
                     count++;
-                i++;
             }
 
             Result *result1 = (Result *)operatorNew(0x10, base + 0x28C);
@@ -1667,9 +1662,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                 result1->count = 0;
                 result1->end = data;
             }
-            i = 0;
-            while (1) {
-                void *item = ((Collection *)arg1)->get(i);
+            for (i = 0; ; i++) {
+                item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
@@ -1682,7 +1676,6 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     record[1] = ((ItemShort *)item)->get(sArtSectionName);
                     record[2] = ((Item *)item)->get2(lbl_80559E58);
                 }
-                i++;
             }
             object->list1 = result1;
         }
@@ -1690,15 +1683,13 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         {
             const char *name2 = lbl_80559E60;
             count = 0;
-            i = 0;
-            while (1) {
-                void *item = ((Collection *)arg1)->get(i);
+            for (i = 0; ; i++) {
+                item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
                 if (stricmp(name, name2) == 0)
                     count++;
-                i++;
             }
 
             Result *result2 = (Result *)operatorNew(0x10, base + 0x28C);
@@ -1709,9 +1700,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                 result2->count = 0;
                 result2->end = data;
             }
-            i = 0;
-            while (1) {
-                void *item = ((Collection *)arg1)->get(i);
+            for (i = 0; ; i++) {
+                item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
@@ -1724,7 +1714,6 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     record[1] = ((ItemShort *)item)->get(sArtSectionName);
                     record[2] = (void *)parseColorProp(item, keyColor);
                 }
-                i++;
             }
             object->list2 = result2;
         }
@@ -1910,37 +1899,31 @@ void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
     if (arg0 != 0) {
         DrawList_ResetAndBeginMode2(arg2);
         if (beginDrawListPass(4) != 0) {
-            f32 y;
-            f32 w;
-            y = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
             updateDrawListActiveFlag(
                 arg1, 0,
                 ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)),
-                y, sZeroDepth,
+                gameYToScreenY(*(f32 *)((u8 *)arg0 + 8)), sZeroDepth,
                 *(f32 *)((u8 *)arg0 + 0x18),
                 *(f32 *)((u8 *)arg0 + 0x1C));
 
-            y = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8));
             updateDrawListActiveFlag(
                 arg1, 0,
                 ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)arg0 + 0x10), *(s32 *)((u8 *)arg0 + 0xC)),
-                y, sZeroDepth,
+                gameYToScreenY(*(f32 *)((u8 *)arg0 + 8)), sZeroDepth,
                 *(f32 *)((u8 *)arg0 + 0x20),
                 *(f32 *)((u8 *)arg0 + 0x1C));
 
-            y = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) + *(f32 *)((u8 *)arg0 + 0x14));
             updateDrawListActiveFlag(
                 arg1, 1,
                 ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)),
-                y, sZeroDepth,
+                gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) + *(f32 *)((u8 *)arg0 + 0x14)), sZeroDepth,
                 *(f32 *)((u8 *)arg0 + 0x18),
                 *(f32 *)((u8 *)arg0 + 0x24));
 
-            y = gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) + *(f32 *)((u8 *)arg0 + 0x14));
             updateDrawListActiveFlag(
                 arg1, 1,
                 ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)arg0 + 0x10), *(s32 *)((u8 *)arg0 + 0xC)),
-                y, sZeroDepth,
+                gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) + *(f32 *)((u8 *)arg0 + 0x14)), sZeroDepth,
                 *(f32 *)((u8 *)arg0 + 0x20),
                 *(f32 *)((u8 *)arg0 + 0x24));
             DrawList_endMeshPass();
@@ -2124,7 +2107,7 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
 {
   struct State
   {
-    u32 m0;
+    s32 m0;
     f32 m4;
     f32 m8;
     u32 mC;
@@ -2151,17 +2134,15 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
   f32 end4;
   f32 src4;
   f32 end8;
-  f32 src8;
   f32 diff8;
+  f32 end20;
+  f32 src1C;
   f32 src18;
   f32 diff4;
   f32 src10;
   f32 prod8;
-  f32 src1C;
   f32 prod4;
-  f32 end20;
   f32 diff20;
-  f32 end18;
   f32 diff18;
   f32 end10;
   f32 src14;
@@ -2172,6 +2153,7 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
   f32 prod20;
   f32 prod1C;
   f32 prod10;
+  f32 src8;
   f32 out20;
   f32 end24;
   f32 end14;
@@ -2190,40 +2172,32 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
   u32 w4;
   u32 w8;
   f64 pair;
-  f32 temp;
   end8 = end->m8;
   src8 = src->m8;
   end4 = end->m4;
   src4 = src->m4;
-  temp = end8 - src8;
-  diff8 = temp;
+  diff8 = end8 - src8;
   src18 = src->m18;
   diff4 = end4 - src4;
-  src10 = src->m10;
   prod8 = t * diff8;
   src1C = src->m1C;
-  prod4 = t * diff4;
+  src10 = src->m10;
+  diff4 = t * diff4;
   out8 = src8 + prod8;
   src20 = src->m20;
   end20 = end->m20;
-  out4 = src4 + prod4;
-  {
-    Pair p;
-    p.f.x = out4;
-    p.f.y = out8;
-    pair = p.raw;
-  }
+  out4 = src4 + diff4;
   diff20 = end20 - src20;
-  end18 = end->m18;
-  diff18 = end18 - src18;
+  end20 = end->m18;
+  diff18 = end20 - src18;
   end10 = end->m10;
   diff1C = end->m1C - src1C;
   src14 = src->m14;
   diff10 = end10 - src10;
   diff18 = t * diff18;
-  w4 = *((u32 *) (((u8 *) srcArg) + 4));
   prod20 = t * diff20;
   w0 = *((u32 *) (((u8 *) srcArg) + 0));
+  w4 = *((u32 *) (((u8 *) srcArg) + 4));
   prod1C = t * diff1C;
   prod10 = t * diff10;
   wC = *((u32 *) (((u8 *) srcArg) + 0xC));
@@ -2249,6 +2223,12 @@ extern "C" void interpolateDrawStyle(void *dst, s32 srcArg, s32 endArg, f32 t)
   *((volatile u32 *) (((u8 *) dst) + 8)) = w8;
   *((volatile u32 *) (((u8 *) dst) + 0)) = w0;
   *((volatile u32 *) (((u8 *) dst) + 0xC)) = wC;
+  {
+    Pair p;
+    p.f.x = out4;
+    p.f.y = out8;
+    pair = p.raw;
+  }
   {
     Pair p;
     p.raw = pair;
