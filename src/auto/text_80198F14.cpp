@@ -96,7 +96,7 @@ extern f32 s_floatOne;
 extern f32 s_floatZero;
 extern f32 lbl_8056231C, lbl_80562320, lbl_80562324, lbl_80562328, lbl_80562330, lbl_805622D4, lbl_8056232C, lbl_805622D8;
 extern s32 trackMesh;
-extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
+extern "C" s32 queryMeshPointsNear(s32, void*, void*, s32*, s32, f32);
 extern "C" s32 pushOutPointPair(void*, void*, s32, s32, s32, f32);
 extern "C" s32 probeContactTwice(void*, void*, void*, s32, s32, f32);
 extern "C" void applySpinImpulse(void*, Vec*);
@@ -1299,7 +1299,7 @@ extern "C" void probeShapeContact(void* arg0, void* arg1, void* arg2, f32 farg0)
     };
     Vec work[64]; s32 count, sp8; Vec p70,p64,delta,p4c,p40,p34,p28,p1c,p10;
     f32 dot,mag,limit,scale,varf1,f31,dx,dy,dz,tx,ty,tz,ux,uy,uz,vx,vy,vz,px,py,pz; void* body=*(void**)((u8*)arg0+4);
-    if (trackMesh!=0) { count=0x40; fn_801CF080((s32)trackMesh,arg1,work,&count,0,farg0); Vec *wp = work; for(s32 i=0;i<count;wp++,++i) pushOutPointPair(arg0,arg1,(s32)wp,0x6e,0,farg0); }
+    if (trackMesh!=0) { count=0x40; queryMeshPointsNear((s32)trackMesh,arg1,work,&count,0,farg0); Vec *wp = work; for(s32 i=0;i<count;wp++,++i) pushOutPointPair(arg0,arg1,(s32)wp,0x6e,0,farg0); }
     if (probeContactTwice((u8*)body+0x6c,arg1,&p70,(s32)&p64,(s32)&sp8,farg0)!=0) {
         dx=((Vec*)arg1)->x-p70.x; dy=((Vec*)arg1)->y-p70.y; dz=((Vec*)arg1)->z-p70.z; delta.x=dx; delta.y=dy; delta.z=dz;
         dot=PSVECDotProduct(&p64,&delta); f31=farg0-dot; velocityAtPoint((s32)body,&p4c,(s32)&p70);
@@ -2526,7 +2526,7 @@ __repair_addr = (char *)((u8 *)shape0 + 0x24);
 
 extern f32 fltHalf;
 extern f32 fltTwo;
-extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
+extern "C" s32 queryMeshPointsNear(s32, void*, void*, s32*, s32, f32);
 extern f32 fltFour;
 extern f32 fltRayEpsilon;
 extern f32 fltMinMag;
@@ -4180,7 +4180,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                 v.y += *(f32 *)(obj + 0x4C) * push;
                 v.z += *(f32 *)(obj + 0x50) * push;
                 count = maxCount;
-                fn_801CF080(*(s32 *)(other + 0x24), &v, buffer, &count, *(s32 *)(other + 0xC), fltTwo);
+                queryMeshPointsNear(*(s32 *)(other + 0x24), &v, buffer, &count, *(s32 *)(other + 0xC), fltTwo);
                 Vec *cur = (Vec *)buffer;
                 for (j = 0; j < count; j++) {
                     meshDelta.x = v.x - cur->x;
@@ -4251,7 +4251,7 @@ extern "C" void fn_801A0464(void *arg0, void *arg1) {
                 v.y += *(f32*)(carObj + 0x4C) * one;
                 v.z += *(f32*)(carObj + 0x50) * one;
                 count = 0x40;
-                fn_801CF080(trackMesh, &v, points, &count, 0, fltTwo);  /* mesh points near it */
+                queryMeshPointsNear(trackMesh, &v, points, &count, 0, fltTwo);  /* mesh points near it */
                 for (s32 j = 0; j < count; j++) {
                     Vec d;                               /* corner minus that point */
                     d.x = v.x - points[j].x;
@@ -6162,7 +6162,7 @@ extern "C" void *__dt__Q28PSSystem7SeqHeapFv_801A3FB8(void *thisPtr, s32 deleteF
 extern "C" void dispatchTaggedShape(void *context, void *shape) {
     /* Dispatch by the tag at shape+0x18: "GRP " (0x47525550) calls the group's virtual
        Call(context); "SPHR" (0x53504852) queries up to 0x40 mesh contact points of
-       0xC bytes each around shape->data with fn_801CF080 (radius fltTwo * shape->scale,
+       0xC bytes each around shape->data with queryMeshPointsNear (radius fltTwo * shape->scale,
        mesh from context+0x24, matrix from context+0x0C) and forwards every point to
        dispatchContactPoint as contact type 0x6E. */
     extern f32 fltTwo;
@@ -6186,7 +6186,7 @@ extern "C" void dispatchTaggedShape(void *context, void *shape) {
         volatile s32 pointCount = 0x40;
         register f32 scaleFactor = fltTwo;
         register f32 sourceScale = source->scale;
-        fn_801CF080(*(s32 *)((u8 *)context + 0x24), source->data, pointBuffer,
+        queryMeshPointsNear(*(s32 *)((u8 *)context + 0x24), source->data, pointBuffer,
                     (s32 *)&pointCount, *(s32 *)((u8 *)context + 0x0C),
                     scaleFactor * sourceScale);
         currentPoint = pointBuffer;

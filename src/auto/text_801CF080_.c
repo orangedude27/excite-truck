@@ -28,7 +28,7 @@ typedef struct MeshTri {
     /* 0x14 */ f32 planeDist;     /* dot(normal, corner) */
     /* 0x18 */ Vec edgeNormal[3]; /* inward normal of the edge plane through
                                    * corner k, used to test a point against the
-                                   * triangle (fn_801CF080, MeshRayCast_801CF828) */
+                                   * triangle (queryMeshPointsNear, MeshRayCast_801CF828) */
 } MeshTri; /* 0x3C */
 
 typedef struct Mesh {
@@ -67,7 +67,7 @@ static inline void fn_801CF080_rot(f32 *v, f32 *m) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801CF080(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius) {
+void queryMeshPointsNear(u8 *mesh, f32 *pos, f32 *out, s32 *count, f32 *mtx, f32 radius) {
     int nodeOff;
     Vec801CF local;
     s32 n;
