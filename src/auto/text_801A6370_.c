@@ -923,10 +923,8 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
   xx = x * x2; yy = y * y2; zz = z * z2;
   one = sOneConst;
   wx = w * x2; yz = y * z2;
-  ;
   d2 = one - (xx + yy); a0 = yz - wx;
   d1 = one - (xx + zz);
-  ;
   wy = w * y2; xz = x * z2; wz = w * z2;
   xy = (double) (x * y2);
   a2 = xz + wy; a3 = xz - wy; a4 = xy - wz; a5 = xy + wz;
