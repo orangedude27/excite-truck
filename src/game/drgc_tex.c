@@ -1300,23 +1300,26 @@ extern double lbl_80565020;
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *drCreateCmprI4Texture(void *arg0, void *arg1)
+/* Build a GX texture from a 4-bit compressed (CMPR I4) drgc source record: create the
+   CMPR texture first, then re-init a second tex obj over the record's I4 image plane
+   (with LOD params when the format id says mipmapped) and return the slot. */
+void *drCreateCmprI4Texture(void *source, void *name)
 {
   void *obj;
   int w;
   short h;
   unsigned char *p;
-  obj = drCreateCmprTexture(arg0, arg1);
-  w = *((int *) (((char *) arg0) + 0x24));
-  h = *((int *) (((char *) arg0) + 0x28));
+  obj = drCreateCmprTexture(source, name);
+  w = *((int *) (((char *) source) + 0x24));
+  h = *((int *) (((char *) source) + 0x28));
   *((volatile unsigned char *) (((char *) obj) + 0xCC)) = 1;
   GXGetTexBufferSize((unsigned short) w, (unsigned short) h, 0xE, 0, 1);
-  p = *((unsigned char **) ((*((unsigned char **) (((char *) arg0) + 0x2C))) + 8));
+  p = *((unsigned char **) ((*((unsigned char **) (((char *) source) + 0x2C))) + 8));
   DCFlushRange(p, (w * h) / 2);
   {
     int b;
     int a;
-    int fmt = *((int *) (((char *) arg0) + 0x20));
+    int fmt = *((int *) (((char *) source) + 0x20));
     u32 lod;
     b = fmt ^ 2;
     a = b >> 1;
@@ -1325,11 +1328,11 @@ void *drCreateCmprI4Texture(void *arg0, void *arg1)
     GXInitTexObj(((char *) obj) + 0x78, p, (unsigned short) w, (unsigned short) h, 0, 1, 1, lod);
     if (lod != 0)
     {
-      float conv = (float) ((*((int *) (((char *) arg0) + 0x20))) - 1);
+      float conv = (float) ((*((int *) (((char *) source) + 0x20))) - 1);
       GXInitTexObjLOD((char *) (((u32) obj) + 0x78), 5, 1, lbl_80565018, conv, lbl_8056501C, 0, 1, 0);
     }
   }
-  drApplyTexDescState(obj, arg0);
+  drApplyTexDescState(obj, source);
   return obj;
 }
 #pragma pop
