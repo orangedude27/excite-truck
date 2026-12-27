@@ -637,7 +637,7 @@ extern "C" Vec3i_80287F90 getModelEffectVector(void **__restrict modelOwner, s32
 }
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" Vec3i_80287F90 fn_80287F90(void **arg1, s32 arg2, s32 arg3, s32 *src) {
+extern "C" Vec3i_80287F90 fn_80287F90(void **__restrict arg1, s32 arg2, s32 arg3, const Vec3i_80287F90 &src) {
     struct Ifc {
         virtual void *f0(s32);
         virtual void f1();
@@ -651,38 +651,14 @@ extern "C" Vec3i_80287F90 fn_80287F90(void **arg1, s32 arg2, s32 arg3, s32 *src)
         virtual void f9();
         virtual void f10();
         virtual void f11();
+        virtual Vec3i_80287F90 f12(s32, Vec3i_80287F90);
     };
-    struct Ifc2 {
-        virtual void d0();
-        virtual void d1();
-        virtual void d2();
-        virtual void d3();
-        virtual void d4();
-        virtual void d5();
-        virtual void d6();
-        virtual void d7();
-        virtual void d8();
-        virtual void d9();
-        virtual void d10();
-        virtual void d11();
-        virtual Vec3i_80287F90 f12(s32, s32 *);
-    };
-    s32 sp8[3];
-    s32 a;
-    s32 b;
-    s32 c;
     Ifc *obj = *(Ifc **)arg1;
     if (obj == 0 || obj->f0(arg2) == 0) {
         Abend_Panic(sModelNoFeatureMsg, arg2);
     }
-    c = src[2];
-    a = src[0];
-    b = src[1];
-    sp8[0] = a;
     obj = *(Ifc **)arg1;
-    sp8[1] = b;
-    sp8[2] = c;
-    return ((Ifc2 *)obj->f0(arg2))->f12(arg3, sp8);
+    return ((Ifc *)obj->f0(arg2))->f12(arg3, src);
 }
 #pragma cplusplus off
 #pragma use_lmw_stmw reset
