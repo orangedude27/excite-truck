@@ -13,7 +13,7 @@ extern void fn_80128668(void *);
    The global rename to freeNewBlock is blocked by the stale function index (phantom
    build target text_800D86F0.o, see the note in text_801AE600_.c), so use this alias. */
 #define freeNewBlock fn_80128668
-static inline void CopyStrB_8023512C(const char *src, int n, char *dst) {
+static inline void CopyStrB(const char *src, int n, char *dst) {
     unsigned char c;
     (void)*src;
     goto body;
@@ -29,7 +29,7 @@ end:;
 }
 /* Same copy with a local destination cursor: sets up the source before the
  * destination (ArtSetGet's second and fourth copies). */
-static inline void CopyStrI_8023512C(const char *src, int n, char *dst) {
+static inline void CopyStrI(const char *src, int n, char *dst) {
     char *d = dst;
     unsigned char c;
     goto body;
@@ -43,11 +43,16 @@ body:
     if ((signed char)c != 0) goto dec;
 end:;
 }
-static inline void CatStrC_8023512C(const char *src, int n, char *dst) {
+static inline void CatStrC(const char *src, int n, char *dst) {
     const char *s = src;
     while (*dst != 0) { n--; dst++; }
-    if (n > 0) CopyStrB_8023512C(s, n, dst);
+    if (n > 0) CopyStrB(s, n, dst);
 }
+/* Temporary compat aliases for the old address-suffixed helper names; removed
+ * once ArtSetGet's call sites use the new names. */
+#define CopyStrB_8023512C CopyStrB
+#define CopyStrI_8023512C CopyStrI
+#define CatStrC_8023512C CatStrC
 extern void *operatorNew(int, const char *);
 /* One picture of an art set, 0x1C bytes: the six floats of its row in the
  * "gArt" resource table (ArtSet_loadPictures) -- the texture rectangle
