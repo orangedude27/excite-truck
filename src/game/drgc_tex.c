@@ -846,12 +846,14 @@ void drTexCacheShutdown(void) {
 extern void prepareC4TextureForGx(void *, int);
 extern void prepareC8TextureForGx(void *, int);
 #pragma processor 603
-void drPrepareTexRequest(void *arg0, int arg1) {
- unsigned char *p = *(unsigned char **)((char *)arg0 + 0x2C);
- unsigned char t;
- unsigned int kind;
+/* Endian-fix the pointer/size pairs inside a drgc source record's data block, then
+   dispatch on the record's format id to the C4 or C8 in-place GX preparer. */
+void drPrepareTexRequest(void *source, int formatTag) {
+  unsigned char *p = *(unsigned char **)((char *)source + 0x2C);
+  unsigned char t;
+  unsigned int kind;
 t=p[0]; p[0]=p[3]; p[3]=t;
-t=p[1]; (*(unsigned char **)((char *)arg0 + 0x2C))[1]=p[2]; p[2]=t;
+t=p[1]; (*(unsigned char **)((char *)source + 0x2C))[1]=p[2]; p[2]=t;
 if (*(int *)(p+0) != 0) *(unsigned char **)(p+0) = p + *(int *)(p+0);
 t=p[4]; p[4]=p[7]; p[7]=t;
 t=p[5]; p[5]=p[6]; p[6]=t;
@@ -859,9 +861,9 @@ if (*(int *)(p+4) != 0) *(unsigned char **)(p+4) = p + *(int *)(p+4);
 t=p[8]; p[8]=p[11]; p[11]=t;
 t=p[9]; p[9]=p[10]; p[10]=t;
 if (*(int *)(p+8) != 0) *(unsigned char **)(p+8) = p + *(int *)(p+8);
-kind=*(unsigned int *)arg0;
-if (kind == 0x40 || kind == 0) prepareC4TextureForGx(arg0,arg1);
-else if (kind == 0x41 || kind == 1) prepareC8TextureForGx(arg0,arg1);
+kind=*(unsigned int *)source;
+if (kind == 0x40 || kind == 0) prepareC4TextureForGx(source,formatTag);
+else if (kind == 0x41 || kind == 1) prepareC8TextureForGx(source,formatTag);
 }
 extern void *drCreatePaletteTexture(void *, void *);
 extern void *drCreateLinearTexture(void *, void *);
