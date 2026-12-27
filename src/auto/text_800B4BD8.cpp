@@ -11557,33 +11557,31 @@ static inline s32 CacheKeyFind(s32 key) {
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
-/* Copies the current task's cached 0x240 entry block for the volume into outEntry
- * under the manager lock: uses the task's own cache slot, claims a free slot for
- * a known task, else copies slot 0; error 9 when the volume's entry-cache flag
- * (bit 3 of its flags word) is clear. */
+/* Copies the calling task's cached 0x240 entry block for the volume into outEntry
+ * under the manager lock; error 9 if the volume's entry-cache flag is clear. */
 extern "C" s32 getTaskCachedEntry(void *volume, void *outEntry) {
     s32 taskKey;
-    u32 slot;
+    u32 cacheSlot;
     s32 taskKnown;
     VFiPFVolume *vol = (VFiPFVolume *)volume;
     if ((vol->flags & 8) == 0) return 9;
     vfLockAcquire((u8 *)vfManagerBlock + 0x64);
     ((void (*)(s32 *))getCurrentTaskIdThunk)(&taskKey);
-    for (slot = 1; slot < 4; slot++) {
-        if ((vol->cache[slot].flag & 1) && taskKey == vol->cache[slot].key) {
-            *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[slot].data;
+    for (cacheSlot = 1; cacheSlot < 4; cacheSlot++) {
+        if ((vol->cache[cacheSlot].flag & 1) && taskKey == vol->cache[cacheSlot].key) {
+            *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[cacheSlot].data;
             break;
         }
     }
-    if (slot == 4) {
+    if (cacheSlot == 4) {
         {
             struct VfMgr { u8 pad[0x80]; CacheEnt ent[4]; };
-            VfMgr *m = (VfMgr *)vfManagerBlock;
-            s32 k = taskKey;
-            s32 entIndex;
-            for (entIndex = 1; entIndex < 4; entIndex++) {
-                m->ent[entIndex].flag &= 1;
-                if (m->ent[entIndex].flag && k == m->ent[entIndex].key) {
+            VfMgr *mgr = (VfMgr *)vfManagerBlock;
+            s32 key = taskKey;
+            s32 entSlot;
+            for (entSlot = 1; entSlot < 4; entSlot++) {
+                mgr->ent[entSlot].flag &= 1;
+                if (mgr->ent[entSlot].flag && key == mgr->ent[entSlot].key) {
                     taskKnown = 1;
                     goto found_done;
                 }
@@ -11592,11 +11590,11 @@ extern "C" s32 getTaskCachedEntry(void *volume, void *outEntry) {
         found_done:;
         }
         if (taskKnown) {
-            for (slot = 1; slot < 4; slot++) {
-                if ((vol->cache[slot].flag & 1) == 0) {
-                    vol->cache[slot].flag |= 1;
-                    vol->cache[slot].key = taskKey;
-                    *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[slot].data;
+            for (cacheSlot = 1; cacheSlot < 4; cacheSlot++) {
+                if ((vol->cache[cacheSlot].flag & 1) == 0) {
+                    vol->cache[cacheSlot].flag |= 1;
+                    vol->cache[cacheSlot].key = taskKey;
+                    *(VFiPFEntryCopy240 *)outEntry = *(VFiPFEntryCopy240 *)&vol->cache[cacheSlot].data;
                     break;
                 }
             }
