@@ -58,20 +58,18 @@ extern "C" void initSurfaceRecTable(void) {
         virtual float getFloat(const char *, float);
     };
     char buf[0x40];
-    char *base;
     SurfRec *rec;
     SurfObjV *a;
     SurfObjV *b;
     int i;
     SurfObjV *item;
-    base = sSurfaceRecTable;
     sSurfaceRecInitFlag = 1;
-    a = (SurfObjV *)getValueFile(base + 0xA0);
-    b = (SurfObjV *)getQuietValueFile(base + 0xB0);
-    rec = (SurfRec *)base;
+    a = (SurfObjV *)getValueFile(s_surftype_val);
+    b = (SurfObjV *)getQuietValueFile(s_trksurf_val);
+    rec = s_surfaceRecs;
     i = 0;
     do {
-        sprintf(buf, base + 0xBC, i);
+        sprintf(buf, s_surface_fmt, i);
         item = 0;
         if (b != 0 && b->has(buf)) {
             item = b->get(buf);
@@ -84,7 +82,7 @@ extern "C" void initSurfaceRecTable(void) {
             rec->f[2] = item->getFloat(&lbl_8055AB68, rec->f[2]);
             rec->b0 = item->getInt(&lbl_8055AB70, rec->b0);
             rec->b1 = item->getInt(&lbl_8055AB78, rec->b1);
-            rec->i = item->getInt(base + 0xC8, i);
+            rec->i = item->getInt(s_sound_surftype, i);
         }
         i++;
         rec++;
