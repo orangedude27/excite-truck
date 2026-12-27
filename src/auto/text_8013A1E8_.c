@@ -23,7 +23,7 @@ void resetProxerNoopHook(void) {
 
 /* Empty no-op stub among the adjacent empty hooks in this unit; no callers
  * identified in the matched code. */
-void noopStub8013A1F4(void) {
+void noopStubUncalled(void) {
 
 }
 
