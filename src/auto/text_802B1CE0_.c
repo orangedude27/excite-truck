@@ -446,7 +446,7 @@ extern void *operatorNew(int, const char *);
 extern void shuffleIntArray(int *, int);
 extern void *constructObjectPlacer(void *, void *);
 extern void **appendMaterialItemEntry(void *, void **__restrict);
-extern void fn_802B257C(void *);
+extern void buildObjectSpawnList(void *);
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
@@ -493,7 +493,7 @@ extern "C" void *constructObjectSetPlacer(void *arg0, void *arg1, void *arg2) {
             appendMaterialItemEntry((char *)arg0 + 0x408, &sp8);
         }
     }
-    fn_802B257C(arg0);
+    buildObjectSpawnList(arg0);
     *(void **)arg0 = arg2;
     return arg0;
 }
@@ -528,7 +528,7 @@ void shuffleSpawnList(int *, int);
 void *memset(void *, int, unsigned int);
 #pragma push
 #pragma scheduling 603
-void fn_802B257C(void *arg0)
+void buildObjectSpawnList(void *arg0)
 {
   struct ArgLayout
   {
@@ -610,7 +610,7 @@ void fn_802B257C(void *arg0)
 #pragma use_lmw_stmw off
 /* ShuffleSpawnList: Fisher-Yates shuffle of the emitter spawn list -- every
    entry but the last is swapped with one drawn at random from the entries after
-   it, so the weighted list built by fn_802B257C comes out in random order.
+   it, so the weighted list built by buildObjectSpawnList comes out in random order.
    `entries` holds `count` 4-byte pointers; `bytePos` walks them in bytes. */
 /* Shuffle the emitter spawn list in place (Fisher-Yates): swap each entry but the last with a random later entry. */ void shuffleSpawnList(int *list, int count) {
 #define RandomIntInRange randomIntInRange /* random int in [min, max) of RNG slot 0 */
