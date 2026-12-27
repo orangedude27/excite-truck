@@ -454,7 +454,7 @@ void tipsHideOverlay(void) {
 #pragma push
 #pragma processor 750
 #pragma scheduling on
-int buildTipsViewMatrix(void* arg0, float* arg1) {
+/* Build the tips/results overlay's camera view: a decal-track-crossing basis pulsed by the 50 s overlay timer, optionally blended toward the timed sTipsCameras entry, written to *viewMatrix (Mat33 at +0, Vec3 translation at +0x24); *outScale gets the overlay's scale factor. */ void buildTipsViewMatrix(void* viewMatrix, float* outScale) {
     float out1[2], out2[2];
     float mat[12];
     float var_f1;
@@ -526,9 +526,9 @@ int buildTipsViewMatrix(void* arg0, float* arg1) {
             } else if (var_f31 > lbl_805604B8) {
                 var_f1 = lbl_805604B8;
             } else if (var_f31 > lbl_805604B4) {
-                var_f1 = var_f31 * ((lbl_805604DC * var_f31) * var_f31) + (lbl_805604E0 * var_f31) * var_f31;
+                var_f1 = var_f31 * (var_f31 * (lbl_805604DC * var_f31)) + var_f31 * (lbl_805604E0 * var_f31);
             } else {
-                var_f1 = var_f31 * ((lbl_805604DC * var_f31) * var_f31) - (lbl_805604E0 * var_f31) * var_f31;
+                var_f1 = var_f31 * (var_f31 * (lbl_805604DC * var_f31)) - var_f31 * (lbl_805604E0 * var_f31);
             }
             var_f31 = var_f1;
         }
@@ -539,10 +539,10 @@ int buildTipsViewMatrix(void* arg0, float* arg1) {
     {
         typedef struct { float m[9]; } Mat33;
         typedef struct { float v[3]; } Vec3;
-        *(Mat33*)arg0 = *(Mat33*)mat;
-        *(Vec3*)((char*)arg0 + 0x24) = *(Vec3*)&mat[9];
+        *(Mat33*)viewMatrix = *(Mat33*)mat;
+        *(Vec3*)((char*)viewMatrix + 0x24) = *(Vec3*)&mat[9];
     }
-    *arg1 = var_f1;
+    *outScale = var_f1;
 }
 #pragma pop
 extern int Camera_SetViewMatrix(void*, int, float);
