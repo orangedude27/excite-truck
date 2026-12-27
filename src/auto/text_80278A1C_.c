@@ -32,8 +32,6 @@ extern void releaseValueFile(void*);
 extern void Abend_Log(const char*, ...);
 extern void Abend_Panic(const char*, ...);
 extern void* operatorNewArray(s32, const char*);
-extern const f32 lbl_805640CC;
-extern const f32 lbl_805640D0;
 extern const char* s_wheel_positions[4];
 __declspec(section ".sdata") extern const char s_bone_name_fmt[];
 __declspec(section ".sdata") extern const char s_link_tag[];
