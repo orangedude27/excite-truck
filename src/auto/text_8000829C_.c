@@ -3,7 +3,7 @@
 
 void fn_8000D838(void *);
 void initLocalizedMessage();
-extern unsigned char lbl_802FB6E0[];
+extern unsigned char sExciteBetaRaceStrings[];
 extern unsigned char lbl_8034EF20[];
 extern unsigned int lbl_8055D358;
 struct Init {
@@ -22,7 +22,7 @@ struct Hdr {
 #pragma pool_data on
 #pragma opt_propagation off
 void initRaceEventMessages(void) {
-    register int *src = (int *)lbl_802FB6E0;
+    register int *src = (int *)sExciteBetaRaceStrings;
     register int *dst = (int *)lbl_8034EF20;
     fn_8000D838(&lbl_8055D358);
     dst[1] = 0x7b;
@@ -30,7 +30,7 @@ void initRaceEventMessages(void) {
     dst[2] = 0;
     dst[3] = 0;
     dst[4] = 0;
-    initLocalizedMessage(dst + 0x80, ((int *)lbl_802FB6E0) + 0x44, dst);
+    initLocalizedMessage(dst + 0x80, ((int *)sExciteBetaRaceStrings) + 0x44, dst);
     initLocalizedMessage(dst + 0x83, src + 0x49);
     initLocalizedMessage(dst + 0x86, src + 0x4E);
     initLocalizedMessage(dst + 0x89, src + 0x53);

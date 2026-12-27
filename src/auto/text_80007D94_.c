@@ -48,7 +48,7 @@ extern const char sNoSuchEventIdentifierFmt[];
 }
 
 extern void *getValueFile(void *);
-extern char lbl_802FB6E0[];
+extern char sExciteBetaRaceStrings[];
 DECL_SECTION(".sdata") extern const char lbl_80558978[];
 DECL_SECTION(".sdata") extern const char lbl_80558980[];
 DECL_SECTION(".sdata") extern const char lbl_80558988[];
@@ -75,7 +75,7 @@ extern "C" void loadRaceEventTable(void) {
     /* Load "track" items from the "excite_beta_race" config into gRaceEvents.
      * Each 0xC-byte slot holds {name, display string, environ}; abort past 0x28
      * entries, then sort the table by name with compareRaceEventNames. */
-    base = lbl_802FB6E0;
+    base = sExciteBetaRaceStrings;
     initialConfig = getValueFile(base + 0x68);
     table = (volatile u32 *)&gRaceEvents;
     table[0x79] = (u32)initialConfig;
