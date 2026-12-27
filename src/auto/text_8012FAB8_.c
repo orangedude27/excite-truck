@@ -468,16 +468,21 @@ void fn_801305C4(char *arg0, int arg1, Rec10 *arg2, int arg3, float farg0)
 
 #pragma push
 #pragma opt_lifetimes on
-void formatIntWithCommas(char *arg0, int arg1, int arg2) {
-    int sign = arg2 >> 31;
-    int magnitude = (sign ^ arg2) - sign;
-    unsigned int negative = (unsigned int)arg2 >> 31;
+/* Writes `value` as comma-grouped decimal text into `dst` (capacity `size`): the digits are
+ * laid out backwards from one past the end of the field, with a comma every three digits and
+ * a leading '-' when negative; the field is marked with a NUL byte at offset 1 and a control
+ * byte 1 at its first position. Used for on-screen integers via formatGroupedInt and
+ * formatScoreText. */
+void formatIntWithCommas(char *dst, int size, int value) {
+    int sign = value >> 31;
+    int magnitude = (sign ^ value) - sign;
+    unsigned int negative = (unsigned int)value >> 31;
     register int digits;
     int groups;
     int high;
     int quotient;
     char *p;
-    int current;
+    int n;
 
     high = magnitude;
     quotient = magnitude / 1000;
@@ -496,28 +501,28 @@ void formatIntWithCommas(char *arg0, int arg1, int arg2) {
     high = groups * 4;
     high += digits;
     high += negative;
-    p = (char *)((int)high + (int)arg0);
+    p = (char *)((int)high + (int)dst);
     p[1] = 0;
-    if (arg2 == 0) {
+    if (value == 0) {
         p[0] = '0';
         p--;
     } else {
-        current = arg2 < 0 ? -arg2 : arg2;
-        while (current > 0) {
-            if (current >= 1000) {
-                p[0] = (char)(current % 10 + '0');
-                current /= 10;
-                p[-1] = (char)(current % 10 + '0');
-                current /= 10;
-                p[-2] = (char)(current % 10 + '0');
+        n = value < 0 ? -value : value;
+        while (n > 0) {
+            if (n >= 1000) {
+                p[0] = (char)(n % 10 + '0');
+                n /= 10;
+                p[-1] = (char)(n % 10 + '0');
+                n /= 10;
+                p[-2] = (char)(n % 10 + '0');
                 p[-3] = ',';
-                current /= 10;
+                n /= 10;
                 p -= 4;
             } else {
                 int q;
-                q = current / 10;
-                p[0] = (char)(current % 10 + '0');
-                current = q;
+                q = n / 10;
+                p[0] = (char)(n % 10 + '0');
+                n = q;
                 p--;
             }
         }
