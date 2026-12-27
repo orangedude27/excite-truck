@@ -41,7 +41,6 @@ static char s_surftype_val[] = "surftype.val";
 static char s_trksurf_val[] = "trksurf.val";
 static char s_surface_fmt[] = "surface_%d";
 static char s_sound_surftype[] = "sound_surftype";
-/* Clear the surface-record initialization flag at sSurfaceRecInitFlag (set by initSurfaceRecTable). */
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma scheduling invalid_target
