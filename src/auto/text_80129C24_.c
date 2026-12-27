@@ -1,5 +1,22 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+//
+// DATA NOTE (the reason this unit is still NonMatching while all nine functions match):
+// the original translation unit has an empty .sdata2 - every float/double it touches is a
+// shared constant in 0x80561250..0x805612B8.  From the reference disassembly
+// build/REXE01/asm/auto/text_80129C24_.s (@sda21 operands):
+//   0x80561250 2^52 int->double conversion bias (double, 0x4330000080000000)
+//   0x80561258 99999.0f (s_ninetyNineThousand)      0x8056125C 0.0f
+//   0x80561260/0x80561268 sSeedDivisorA / sSeedModulusA (double)
+//   0x80561270/0x80561278 sSeedDivisorB / sSeedModulusB (double)
+//   0x80561280 sSeedModulusD (double)              0x80561288 0.5f
+//   0x80561290 sSeedModulusM (double)              0x80561298 rngOne (1.0f)
+//   0x8056129C 53.0f                               0x805612A0 sSeedModulusTest (double)
+//   0x805612A8 32.0f   0x805612AC acc   0x805612B0 lag   0x805612B4 wrap
+// Because the C below spells those numbers as literals (and folds the acc/lag/wrap ratios),
+// MWCC pools its own copies (@44, @102..@109) and the unit's data no longer matches.  Those
+// addresses are not carved as data symbols in this project yet (resolve_addresses says
+// "unknown"), so the literals cannot be replaced by references until that block is carved.
 
 extern void initRngSlot(int);
 
