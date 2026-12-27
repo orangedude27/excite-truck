@@ -1830,6 +1830,11 @@ extern f32 gFloatZero, lbl_80560290, lbl_805602F4, lbl_805602FC;
 extern f32 lbl_80560320, lbl_80560324, lbl_80560328, lbl_8056032C;
 extern f32 lbl_80560330, lbl_80560334, lbl_80560338, lbl_8056033C;
 extern f32 lbl_80560340, lbl_80560344;
+/* Build the split-screen HUD layout for numPlayers (1, 2 or 4): store the count,
+ * apply the screen's layout-region insets, fill each player's region box
+ * {top, left, right, bottom, centreX} (regionAnchorRecords / gLayoutRegionTops),
+ * set the whole-screen box gScreenLayoutBox (half-size when split), and raise
+ * sSplitLayoutReady. Called during race setup before any HUD text is queued. */
 void setupSplitScreenLayouts(s32 numPlayers)
 {
     f32 sp[4][5];
