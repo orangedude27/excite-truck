@@ -1112,12 +1112,11 @@ void constructCreditsObject(void *creditsObject) {
 }
 
 typedef float f32;
-/* Set the countdown timer's starting value (offset 0x1C), copied into the countdown on reset. */
-/* Set the credits countdown timer's starting value (offset 0x1C), which reset copies into the running countdown. */ void setCreditsCountdownStartValue(void *timer, f32 startValue) { *(f32 *)((char *)timer + 0x1C) = startValue; }
+/* Set the credits countdown timer's starting value (offset 0x1C), which reset copies into the running countdown. */
+void setCreditsCountdownStartValue(void *timer, f32 startValue) { *(f32 *)((char *)timer + 0x1C) = startValue; }
 
-/* Reset a countdown timer: clear the completion flag at +0x20 and copy the
- * starting value at +0x1C into the countdown at +0x18. */
-/* Resets a credits countdown timer: clears the completion flag at +0x20 and reloads the countdown at +0x18 from its start value at +0x1C. */ void resetCreditsCountdownItem(void *timer) {
+/* Resets a credits countdown timer: clears the completion flag at +0x20 and reloads the countdown at +0x18 from its start value at +0x1C. */
+void resetCreditsCountdownItem(void *timer) {
     *(unsigned char *)((char *)timer + 0x20) = 0;
     *(float *)((char *)timer + 0x18) = *(float *)((char *)timer + 0x1C);
 }
