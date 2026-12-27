@@ -2979,20 +2979,15 @@ extern "C" s32 Prepare__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail14
     *(u32 *)((char *)self + 0x434) = arg6;
     *(void **)((char *)self + 0x42C) = pool;
     s32 result = ((Callback *)callback)->Start((void *)NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv, self, self, arg6);
-    if (result != 2) {
-        if (result < 2) {
-            switch (result) {
-            case 0:
-                break;
-            case 1:
-                ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(self);
-                break;
-            case 2:
-                break;
-            default:
-                break;
-            }
-        }
+    enum Result { RESULT_SUCCESS = 0, RESULT_FAILED = 1, RESULT_CANCELED = 2, RESULT_ASYNC = 3, RESULT_RETRY = 4 };
+    switch ((Result)result) {
+    case RESULT_FAILED:
+        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(self);
+        break;
+    case RESULT_SUCCESS:
+    case RESULT_ASYNC:
+    default:
+        break;
     }
     *((u8 *)self + 0x48) = 1;
     return 1;
