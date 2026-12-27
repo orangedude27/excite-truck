@@ -315,19 +315,20 @@ void buildLookAtFrame(float *frame, const float *target, const float *eye) {
 #pragma pop
 extern void fn_802D03F4(unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 #pragma scheduling invalid_target
-void DrawList_loadMatrix(unsigned int *arg0) {
-    register unsigned int v3 = arg0[3];
-    register unsigned int v2 = arg0[2];
-    register unsigned int v1 = arg0[1];
-    unsigned int v11 = arg0[11];
-    unsigned int v4 = arg0[4];
-    unsigned int v5 = arg0[5];
-    unsigned int v6 = arg0[6];
-    unsigned int v7 = arg0[7];
-    unsigned int v8 = arg0[8];
-    unsigned int v9 = arg0[9];
-    unsigned int v10 = arg0[10];
-    register unsigned int v0 = arg0[0];
+/* Copy the 12-word matrix at src into the current draw-list matrix buffer, then hand words 10..4 to fn_802D03F4. */
+void DrawList_loadMatrix(unsigned int *src) {
+    register unsigned int v3 = src[3];
+    register unsigned int v2 = src[2];
+    register unsigned int v1 = src[1];
+    unsigned int v11 = src[11];
+    unsigned int v4 = src[4];
+    unsigned int v5 = src[5];
+    unsigned int v6 = src[6];
+    unsigned int v7 = src[7];
+    unsigned int v8 = src[8];
+    unsigned int v9 = src[9];
+    unsigned int v10 = src[10];
+    register unsigned int v0 = src[0];
     volatile unsigned int *dst = (volatile unsigned int *)lbl_804C1410;
     dst[0] = v0; dst[1] = v1; dst[2] = v2; dst[3] = v3;
     dst[4] = v4; dst[5] = v5; dst[6] = v6; dst[7] = v7;
