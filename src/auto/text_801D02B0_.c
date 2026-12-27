@@ -55,11 +55,11 @@ extern "C" void initSurfaceRecTable(void) {
     class SurfObjV {
     public:
         virtual SurfObjV *get(char *);
-        virtual void f3();
+        virtual void unusedSlot1();
         virtual int has(char *);
-        virtual void f5(); virtual void f6(); virtual void f7();
+        virtual void unusedSlot2(); virtual void unusedSlot3(); virtual void unusedSlot4();
         virtual int getInt(const char *, int);
-        virtual void f9();
+        virtual void unusedSlot5();
         virtual float getFloat(const char *, float);
     };
     char entryName[0x40];
