@@ -1233,19 +1233,19 @@ extern "C" s32 getContestName(s32 contestIdx) {
 extern const char s_invalidCompareTypeMsg[];
 extern const char s_invalidStatDataMsg[];
 /* Compares two 0xC-byte stat entries by index; returns -1/0/1 for sorting. */
-/* Compares two ranking-stat entries by their data type and sort direction: -1/0/1 for ascending or descending float/int values, panicking on invalid types. */ s32 compareStats(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u8 *entryA = (u8 *)(arg0 + arg1 * 0xC);
+/* Compares two ranking-stat entries by their data type and sort direction: -1/0/1 for ascending or descending float/int values, panicking on invalid types. */ s32 compareStats(s32 tableA, s32 indexA, s32 tableB, s32 indexB) {
+    u8 *entryA = (u8 *)(tableA + indexA * 0xC);
     u8 *entryB;
     s32 dataType;
     s32 sortMode;
 
     if (*(u8 *)(entryA + 0x10) != 0) {
-        entryB = (u8 *)(arg2 + arg3 * 0xC);
+        entryB = (u8 *)(tableB + indexB * 0xC);
         if (*(u8 *)(entryB + 0x10) != 0) {
-            dataType = *(s32 *)arg0 & 0x300;
+            dataType = *(s32 *)tableA & 0x300;
             switch (dataType) {
             case 0x100:
-                sortMode = *(s32 *)arg0 & 0x60000;
+                sortMode = *(s32 *)tableA & 0x60000;
                 switch (sortMode) {
                 case 0x20000:
                     return *(f32 *)(entryA + 8) < *(f32 *)(entryB + 8) ? -1 : 1;
@@ -1256,7 +1256,7 @@ extern const char s_invalidStatDataMsg[];
                     return 0;
                 }
             case 0x200:
-                sortMode = *(s32 *)arg0 & 0x60000;
+                sortMode = *(s32 *)tableA & 0x60000;
                 switch (sortMode) {
                 case 0x20000:
                     return *(s32 *)(entryA + 8) < *(s32 *)(entryB + 8) ? -1 : 1;
@@ -1273,7 +1273,7 @@ extern const char s_invalidStatDataMsg[];
         }
         return -1;
     }
-    return *(u8 *)(arg2 + arg3 * 0xC + 0x10);
+    return *(u8 *)(tableB + indexB * 0xC + 0x10);
 }
 
 /* Relocate a saved record pointer: add the statistics string archive's base address
