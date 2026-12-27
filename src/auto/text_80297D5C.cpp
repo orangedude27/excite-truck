@@ -1702,6 +1702,10 @@ extern float lbl_8056460C; /* 2.0f */
 extern float s_floatEpsilon;
 extern float sBoostTrailDistanceLimit;
 extern float sBoostTrailGravity;
+/* One 0x2C-byte boost-fire trail slot: trail lifetime float at +0x24 and
+   active flag byte at +0x28 (the same fields setBoostFireSlotLifetime,
+   markBoostFireSlotActive and resetBoostFireSlots touch above). */
+typedef struct { char pad[0x24]; float lifetime; unsigned char active; } BoostFireSlot;
 #pragma push
 #pragma scheduling invalid_target
 #pragma processor 750
@@ -1710,7 +1714,7 @@ extern float sBoostTrailGravity;
 extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* racerRecord, float frameTime, float nearRacerDist) {
     int sampleLimit;
     float* point;
-    unsigned char* slot;
+    BoostFireSlot* slot;
     float* velocity;
     int i;
     unsigned j;
@@ -1719,12 +1723,12 @@ extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* 
     float delta[3];
     float pos[3];
     register float gravity;
-    slot = (unsigned char*)effectsManager + slotIndex * 0x2C;
+    slot = (BoostFireSlot*)((char*)effectsManager + slotIndex * 0x2C);
     if (!((float)fabs(*(float*)((char*)racerRecord + 0x58)) <= s_floatEpsilon)) {
-        slot[0x28] = 0;
+        slot->active = 0;
         *(float*)(((unsigned char*)effectsManager + slotIndex * 0x2C) + 0x24) = 0.0f;
     }
-    if (slot[0x28] != 0 || *(float*)(slot + 0x24) > zeroConstantFloat) {
+    if (slot->active != 0 || slot->lifetime > zeroConstantFloat) {
         if (nearRacerDist < sBoostTrailDistanceLimit) {
             transformTwoPoints((int)effectsManager, slotIndex, racerRecord);
             velocity = (float*)((char*)racerRecord + 0x34);
@@ -1753,8 +1757,8 @@ extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* 
                 }
             }
         }
-        slot[0x28] = 0;
-        *(float*)(slot + 0x24) -= frameTime;
+        slot->active = 0;
+        slot->lifetime -= frameTime;
     }
 }
  #pragma pop
