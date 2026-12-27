@@ -777,7 +777,7 @@ s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
     extern char s_fmtIntSpaceStr;
     extern char s_timeSingular;
     extern char s_timePlural;
-    extern char lbl_80558CC4;
+    extern char s_fmtIntStr;
     extern char lbl_80558CCC;
     extern int formatTenthsTime();
     extern int formatLocaleNumber();
@@ -821,7 +821,7 @@ s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
             break;
         case 0x8000: {
             s32 v = ((s32 (*)(void *))getLocalizedText)(msgBase + 0x260);
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CC4, value2 * 0x168, (void *)(v + 1));
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &s_fmtIntStr, value2 * 0x168, (void *)(v + 1));
             break;
         }
         case 0x10000: {
