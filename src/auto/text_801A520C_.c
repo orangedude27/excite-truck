@@ -15,7 +15,7 @@ void fn_80189CB4(void);
 void noopCarPreUpdateHook(void);
 void syncCarStateEntry(void);
 void resetCarToSavedPose(void);
-extern float lbl_805623C8, lbl_805623EC, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
+extern float sZeroValue, lbl_805623EC, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
 extern int gFrameCount;
 extern char lbl_80333C20[];
 extern int gControllerConfig[];
@@ -111,7 +111,7 @@ extern "C" void resetTruckFromSetup(void *self, void *initData) {
     subobj = (SubobjectVTable *)*(void **)((char *)self + 0x270C);
     subobj->notify();
 
-    zeroState = lbl_805623C8;
+    zeroState = sZeroValue;
     *(int *)((char *)self + 0x2714) = 1;
     *(int *)((char *)self + 0x2720) = 0;
     *(float *)((char *)self + 0x271C) = zeroState;
@@ -273,7 +273,7 @@ extern "C" void truckUpdate(void *carPtr) {
      * at +0x2714 (updateTruckHop) runs against a reference speed taken from the
      * returned record's +0x20 float.  Finally each of the truck's eight
      * WallContact slots (+0x2724, 0x24 apart, see claimWallContact) gets an
-     * impulse frame with a zero point velocity (lbl_805623C8 is 0.0f). */
+     * impulse frame with a zero point velocity (sZeroValue is 0.0f). */
     struct SubobjectVTable {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4();
         virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9();
@@ -294,9 +294,9 @@ extern "C" void truckUpdate(void *carPtr) {
         info = ((RecordSource *)*(void **)(car + 0x270))->getInfo();
         updateTruckHop(car + 0x2714, carPtr, *(float *)((char *)*(void **)((char *)info + 4) + 0x20));
     }
-    zeroVelocity[0] = lbl_805623C8;
-    zeroVelocity[1] = lbl_805623C8;
-    zeroVelocity[2] = lbl_805623C8;
+    zeroVelocity[0] = sZeroValue;
+    zeroVelocity[1] = sZeroValue;
+    zeroVelocity[2] = sZeroValue;
     i = 0;
     slot = car + 0x2724;
     do {
@@ -328,10 +328,10 @@ extern "C" void fn_801A55BC(void *arg0) {
     *(int *)((char *)arg0 + 0x281C) = 0;
     *(int *)((char *)arg0 + 0x2840) = 0;
     obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
-    *(float *)((char *)arg0 + 0x271C) = lbl_805623C8;
+    *(float *)((char *)arg0 + 0x271C) = sZeroValue;
     *(int *)((char *)arg0 + 0x2714) = 1;
     *(int *)((char *)arg0 + 0x2720) = 0;
-    *(float *)((char *)arg0 + 0x2718) = lbl_805623C8;
+    *(float *)((char *)arg0 + 0x2718) = sZeroValue;
     obj->f8(0);
     obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
     obj->f7();
@@ -537,7 +537,7 @@ extern "C" void claimWallContact(void *contactPtr, unsigned int wallKey, void *c
 #define wallRec     ((WallRecord *)wallKey)
 #define heldContact ((WallContact *)heldPtr)
 #define signedPlaneDistance contactPlaneDistance
-#define kZero       lbl_805623C8 /* 0.0f */
+#define kZero       sZeroValue /* 0.0f */
 #define kSpeedMax   lbl_805623EC /* 17.7778: most of a closing speed that counts */
 #define kSpeedMin   lbl_80562400 /* 0.888889: least of it that counts */
 #define kSpeedScale lbl_805623F4 /* 0.2: impulse speed per unit of closing speed, and the ease-in time */
@@ -640,9 +640,9 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
         Abend_Log(lbl_80333C20, gFrameCount);
     }
 
-    values[0] = lbl_805623C8;
-    values[1] = lbl_805623C8;
-    values[2] = lbl_805623C8;
+    values[0] = sZeroValue;
+    values[1] = sZeroValue;
+    values[2] = sZeroValue;
     {
         class Obj {
         public:
@@ -671,7 +671,7 @@ extern "C" void forwardSubobjectAction12(void *self, int param1, int param2, int
     subobj = (Obj *)*(void **)((char *)self + 0x270C);
     subobj->f12(param1, param2, mode, param4);
     if (mode == 0x6D) {
-        zero = lbl_805623C8;
+        zero = sZeroValue;
         *(int *)((char *)self + 0x2714) = 1;
         *(int *)((char *)self + 0x2720) = 0;
         *(float *)((char *)self + 0x271C) = zero;
@@ -696,7 +696,7 @@ extern "C" void forwardSubobjectAction13(void *vehicle, int param1, int param2, 
     subobj = (Subobject *)*(void **)((char *)vehicle + 0x270C);
     subobj->f13(param1, param2, mode, param4);
     if (mode == 0x6D) {
-        zero = lbl_805623C8;
+        zero = sZeroValue;
         *(int *)((char *)vehicle + 0x2714) = 1;
         *(int *)((char *)vehicle + 0x2720) = 0;
         *(float *)((char *)vehicle + 0x271C) = zero;
@@ -897,7 +897,7 @@ extern "C" void applyHopForce(void *hopState, void *body) {
 }
 #pragma scheduling on
 extern void applyHopForce(void *, void *);
-extern float sCurrentGameTime, lbl_805623C8, lbl_805623CC, lbl_805623D4, sHopMinSpeedRatio, lbl_80562414;
+extern float sCurrentGameTime, sZeroValue, lbl_805623CC, lbl_805623D4, sHopMinSpeedRatio, lbl_80562414;
 #pragma cplusplus on
 /* One frame of the truck's hop (jump) charge, driven by the hop state (hop: +0 request flag,
    +4 launch impulse, +8 last launch time, +0xC charge frames) and called once per frame from
@@ -929,7 +929,7 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
       if (speedRatio > sHopMinSpeedRatio)
       {
         verticalSpeed = *((float *) (((char *) body) + 0x11C));
-        if ((verticalSpeed > lbl_805623C8) && (verticalSpeed < (lbl_805623D4 * bodySpeed)))
+        if ((verticalSpeed > sZeroValue) && (verticalSpeed < (lbl_805623D4 * bodySpeed)))
         {
           chargeFrames = (*((int *) (((char *) hop) + 0xC))) + 1;
           *((int *) (((char *) hop) + 0xC)) = chargeFrames;
@@ -966,7 +966,7 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
     applyHopForce(hop, body);
     if (((*((int *) (((char *) body) + 0x2620))) > 0) && ((sCurrentGameTime - (*((float *) (((char *) hop) + 8)))) > lbl_805623CC))
     {
-      zeroFloat = lbl_805623C8;
+      zeroFloat = sZeroValue;
       *((int *) hop) = 1;
       *((int *) (((char *) hop) + 0xC)) = 0;
       *((float *) (((char *) hop) + 8)) = zeroFloat;
