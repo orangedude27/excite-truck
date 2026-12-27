@@ -74,7 +74,7 @@ extern s32 DrawList_ResetAndBeginMode2(s32);
 extern void DrawList_RestoreNormalMode(void);
 extern void gxSetAlphaUpdateEnable(s32);
 extern void gxEnableDstAlpha(s32);
-/* Same 48-byte layout as ViewMatrix; fn_80203A88 fills only the position words x/y/z (+0x24). */
+/* Same 48-byte layout as ViewMatrix; drawShadowMapOverlayMeshes fills only the position words x/y/z (+0x24). */
 typedef struct { u8 pad[0x24]; f32 x; f32 y; f32 z; } unk_80203A88_dest;
 void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix* viewMatrix);
 extern s32 beginDrawListPass(s32, ...);
@@ -616,7 +616,7 @@ void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix *viewMatrix) {
  * destination alpha and draw the nearby map meshes from a view matrix whose position is
  * the effect position (*srcPos, passed also as the camera object) lifted by the constant
  * in lbl_80563130, then hand that view matrix to fn_80203380 and clear the alpha setting. */
-void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
+void drawShadowMapOverlayMeshes(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
     f32 viewY;
     f32 srcZ;
     f32 srcY;
@@ -643,7 +643,7 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
 /* Render the shadow/SWL map for the current scene: bind its render target, install the
  * 256x256 ortho viewport and projection, draw the map scenery into it (drawShadowMapEnvViewAndArrows) and,
  * when arg2 is set and the shadow-map mode is current, the nearby-map-mesh overlay
- * (fn_80203A88) on top, then drop the view texture and toggle sShadowMapReady. Does
+ * (drawShadowMapOverlayMeshes) on top, then drop the view texture and toggle sShadowMapReady. Does
  * nothing until loadShadowMapTextures has created the render target. */
 void renderShadowMapFrame(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -673,7 +673,7 @@ void renderShadowMapFrame(s32 arg0, s32 arg1, s32 arg2)
     drawShadowMapEnvViewAndArrows((void *) arg1, (void *) arg0, (s32 *) scratch);
     if ((isNotShadowMapMode() == 0) && (arg2 != 0))
     {
-      fn_80203A88((void *) arg1, arg0, (unk_80203A88_dest *) scratch);
+      drawShadowMapOverlayMeshes((void *) arg1, arg0, (unk_80203A88_dest *) scratch);
     }
     selectViewTexture(-1, 0);
     sShadowMapReady = (short) (sShadowMapReady == 0);
