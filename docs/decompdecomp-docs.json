@@ -620,6 +620,237 @@
     }
    }
   },
+  "draw-list-renderer-view-matrix-viewport-projection-render-mo": {
+   "title": "Draw-list renderer: view matrix, viewport, projection, render modes, mrDrawList pool",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/draw-list-renderer-view-matrix-viewport-projection-render-mo.md",
+   "updated_at": 1798412900.5221777,
+   "open_to_agents": true,
+   "sha256": "72e29ae425e4df6ef6f1b16fc4294ae8e0f21c48d27bea24bc533ed119831ae5",
+   "cites": {
+    "DrawListWrapper_alloc": {
+     "code": "",
+     "matched": true
+    },
+    "DrawListWrapper_create": {
+     "code": "",
+     "matched": true
+    },
+    "DrawListWrapper_delete": {
+     "code": "",
+     "matched": true
+    },
+    "DrawListWrapper_free": {
+     "code": "",
+     "matched": true
+    },
+    "DrawListWrapper_init": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_BeginAlphaOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_EndAlphaOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_ResetAndBeginMode2": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_RestoreNormalMode": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_applyGlobalDirection": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_beginFrame": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_beginMode2Draw": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_beginOrthoProjection": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_beginProjection": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_copyCurrentMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_distanceToCamera": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_drawLetterboxBars": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_endOrtho": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_endOverlayPass": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_getCurrentMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_init": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_isOutsideScene": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_loadMatrix": {
+     "code": "",
+     "matched": false
+    },
+    "DrawList_reapplyProjection": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_resetAlpha": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_restoreProjection": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_restoreViewport": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_saveProjection": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_saveViewport": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_setAlpha": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_setGlobalDirection": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_setViewport": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_setupMode3": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_shutdown": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_squaredDistanceToCamera": {
+     "code": "",
+     "matched": true
+    },
+    "DrawList_warnFullscreenAddUnsupported": {
+     "code": "",
+     "matched": true
+    },
+    "blendVertexOrientation": {
+     "code": "",
+     "matched": true
+    },
+    "buildOrthoProjection": {
+     "code": "",
+     "matched": true
+    },
+    "buildOrthoProjectionMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "drawFullscreenQuad": {
+     "code": "",
+     "matched": true
+    },
+    "drawIfVisible": {
+     "code": "",
+     "matched": true
+    },
+    "drawSolidScreenQuad": {
+     "code": "",
+     "matched": true
+    },
+    "drawTexturedScreenQuad": {
+     "code": "",
+     "matched": true
+    },
+    "isPointInViewVolume": {
+     "code": "",
+     "matched": true
+    },
+    "isPointInViewVolumeNoDepth": {
+     "code": "",
+     "matched": true
+    },
+    "isPointInViewVolumeNoStatus": {
+     "code": "",
+     "matched": true
+    },
+    "projectWorldToScreen": {
+     "code": "",
+     "matched": false
+    },
+    "scaleClipPlanes": {
+     "code": "",
+     "matched": true
+    },
+    "setCachedCullMode": {
+     "code": "",
+     "matched": true
+    },
+    "setCameraProjection": {
+     "code": "",
+     "matched": true
+    },
+    "setDisplayMode": {
+     "code": "",
+     "matched": true
+    },
+    "setDrawListColor": {
+     "code": "",
+     "matched": true
+    },
+    "setGlobalDrawScalar": {
+     "code": "",
+     "matched": true
+    },
+    "setLightAmbientColor": {
+     "code": "",
+     "matched": true
+    },
+    "setModelColor": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu": {
    "title": "drgc texture cache: format-id dispatch, slot pool and GX texture creation",
    "topic": "formats",
