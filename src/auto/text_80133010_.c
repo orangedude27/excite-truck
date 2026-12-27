@@ -162,11 +162,11 @@ extern void *memmove(void *, const void *, unsigned int);
     }
 }
 
-/* Shut down the options table: panic on any of the 8 reload-callback slots that were never removed, then free and clear the options table. */ void shutdownOptionsTable(void) {
-    /* Shut down the options table: warn about any of the 8 reload-callback
-     * slots in reloadCallbackSlots ({name, callback}) that were never removed
-     * ("opt: callback %s (%x) was never removed", optCallbackNeverRemovedMsg), then free and
-     * clear the OptionTable at optionsTable. */
+/* Shut down the options table: warn about any of the 8 reload-callback
+ * slots in reloadCallbackSlots ({name, callback}) that were never removed
+ * ("opt: callback %s (%x) was never removed", optCallbackNeverRemovedMsg), then free and
+ * clear the OptionTable at optionsTable. */
+void shutdownOptionsTable(void) {
     int *slot = &reloadCallbackSlots[0];
     int index;
     for (index = 0; index < 8; index++) {
