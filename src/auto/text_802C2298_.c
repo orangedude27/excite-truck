@@ -108,6 +108,8 @@ extern float sCurrentGameTime;
 #pragma push
 #pragma cplusplus on
 #pragma processor 750
+/* Animate every boat: spin its heading with game time, bob it vertically, and push the
+ * resulting rotation matrix plus position to its MRModel instance. */
 extern "C" void animateBoatModels(void) {
     struct Vec3 {
         float x, y, z;
