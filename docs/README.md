@@ -17,6 +17,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 ## Assets and file formats
 
+- [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
 - [lyt material resource block (mat1): packed counts and the variable-length table chain](lyt-material-resource-block-mat1-packed-counts-and-the-varia.md)
 
 ## Everything else

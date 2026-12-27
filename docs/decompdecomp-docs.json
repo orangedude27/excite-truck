@@ -345,6 +345,65 @@
     }
    }
   },
+  "drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu": {
+   "title": "drgc texture cache: format-id dispatch, slot pool and GX texture creation",
+   "topic": "formats",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md",
+   "updated_at": 1798360253.8414907,
+   "open_to_agents": true,
+   "sha256": "1ce8db1a7fd643332dbfcec0070891b186b405689b42fc765e0b04e4c9a80313",
+   "cites": {
+    "drAllocTexSlot": {
+     "code": "",
+     "matched": true
+    },
+    "drCreateCmprI4Texture": {
+     "code": "",
+     "matched": false
+    },
+    "drCreateCmprTexture": {
+     "code": "",
+     "matched": false
+    },
+    "drCreateLinearTexture": {
+     "code": "",
+     "matched": false
+    },
+    "drCreateTexture": {
+     "code": "",
+     "matched": true
+    },
+    "drFlushTexture": {
+     "code": "",
+     "matched": true
+    },
+    "drFreeTexture": {
+     "code": "",
+     "matched": true
+    },
+    "drGetActiveTexRecord": {
+     "code": "",
+     "matched": true
+    },
+    "drPrepareTexRequest": {
+     "code": "",
+     "matched": false
+    },
+    "drTexRecordPoolInit": {
+     "code": "",
+     "matched": true
+    },
+    "prepareC4TextureForGx": {
+     "code": "",
+     "matched": false
+    },
+    "prepareC8TextureForGx": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi": {
    "title": "Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute",
    "topic": "other",
