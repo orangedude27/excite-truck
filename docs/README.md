@@ -17,6 +17,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Assets and file formats
 
 - [lyt material resource block (mat1): packed counts and the variable-length table chain](lyt-material-resource-block-mat1-packed-counts-and-the-varia.md)
+- [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
 
 ## Everything else
 
@@ -24,7 +25,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute](game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi.md)
 - [Move-record camera follow](move-record-camera-follow.md)
 - [Nearby map-mesh drawing and the shadow-map overlay](nearby-map-mesh-drawing-and-the-shadow-map-overlay.md)
-- [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
 - [OS font text rendering](os-font-text-rendering.md)
 - [PPCArch: Revolution SDK processor and FP register accessors](ppcarch-revolution-sdk-processor-and-fp-register-accessors.md)
 - [Spotter phrase table](spotter-phrase-table.md)

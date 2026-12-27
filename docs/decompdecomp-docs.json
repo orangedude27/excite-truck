@@ -669,18 +669,18 @@
   },
   "nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline": {
    "title": "nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own",
-   "topic": "other",
+   "topic": "formats",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
-   "updated_at": 1798359488.9416833,
+   "updated_at": 1798359550.5234663,
    "open_to_agents": true,
-   "sha256": "792e406a05fb4a5dfd1c6197d164e86b959fa6a360565efbce2c154161751ee4",
+   "sha256": "5e971a4315e2bccac3485a8a62fd06d0fcc7300d186ed33e0da41a47028b84a9",
    "cites": {
-    "GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+    "GetIndTexStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
      "matched": true
     },
-    "GetTevStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+    "GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
      "matched": true
     },
@@ -693,6 +693,26 @@
      "matched": true
     },
     "HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "HasBlendMode__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "HasTevSwapTable__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "getChanCtrlNum": {
+     "code": "",
+     "matched": true
+    },
+    "getIndTexSrtNum": {
+     "code": "",
+     "matched": true
+    },
+    "getTevStageNum": {
      "code": "",
      "matched": true
     }

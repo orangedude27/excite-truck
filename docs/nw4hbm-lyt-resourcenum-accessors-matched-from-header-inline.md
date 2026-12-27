@@ -14,23 +14,38 @@
 | `GetTexMapNum` | 35 | `return detail::GetBits<>(bits, 0, 4);` |
 | `GetTexSRTNum` | 36 | `return detail::GetBits<>(bits, 4, 4);` |
 | `GetTexCoordGenNum` | 37 | `return detail::GetBits<>(bits, 8, 4);` |
+| `HasTevSwapTable` | 38 | `return detail::TestBit<>(bits, 12);` |
+| `GetIndTexSRTNum` | 39 | `return detail::GetBits<>(bits, 13, 2);` |
+| `GetIndTexStageNum` | 40 | `return detail::GetBits<>(bits, 15, 3);` |
 | `GetTevStageNum` | 41 | `return detail::GetBits<>(bits, 18, 5);` |
 | `HasAlphaCompare` | 42 | `return detail::TestBit<>(bits, 23);` |
+| `HasBlendMode` | 43 | `return detail::TestBit<>(bits, 24);` |
+| `GetChanCtrlNum` | 44 | `return detail::GetBits<>(bits, 25, 1);` |
 | `GetMatColNum` | 45 | `return detail::GetBits<>(bits, 27, 1);` |
 
-Because the extraction is a single `rlwinm` (plus cleanup) and a `blr`, each one is **12 bytes of target
-code the compiler emitted out of line**, even though no `.cpp` writes a definition for it. The bodies are
-odr-used from `src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp` (the material constructor reads the flag
-word at `res+0x3C`), and the unit carries them as functions, including:
+Because the extraction is a single `rlwinm`/`extrwi` and a `blr`, each one is a **12-byte block of target
+code the compiler emitted out of line**, even though no `.cpp` writes a definition for it. All eleven sit
+back to back at `0x800D8720`-`0x800D87A3`, immediately before `__as__Q36nw4hbm3lyt11TexCoordGenF...`:
 
-- [GetTexMapNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8720`
-- [GetTexCoordGenNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8738`
-- [GetMatColNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8750`
-- [HasAlphaCompare\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8768`
-- [GetTevStageNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTevStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") at `0x800D8798`
+| address | entry as recorded in the project |
+| --- | --- |
+| `0x800D8720` | [GetTexMapNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |
+| `0x800D872C` | `GetTexSRTNum` |
+| `0x800D8738` | [GetTexCoordGenNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |
+| `0x800D8744` | [getChanCtrlNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getChanCtrlNum]]") |
+| `0x800D8750` | [GetMatColNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |
+| `0x800D875C` | [HasTevSwapTable\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasTevSwapTable__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |
+| `0x800D8768` | [HasAlphaCompare\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |
+| `0x800D8774` | [HasBlendMode\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasBlendMode__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |
+| `0x800D8780` | [getIndTexSrtNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getIndTexSrtNum]]") |
+| `0x800D878C` | [GetIndTexStageNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetIndTexStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |
+| `0x800D8798` | [getTevStageNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTevStageNum]]") |
 
-`resolve_addresses` reports these as function entries with **no symbol-table name** (`symbols: []`)
-and only the app-discovered candidate entry, and their stored "matching C" is the empty string.
+`resolve_addresses` reports each of them as a function entry with **no symbol-table name**
+(`symbols: []`) and only the app-discovered candidate entry; their stored "matching C" is the empty
+string. The bodies are odr-used from `src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp` (the material
+constructor reads the flag word at `res+0x3C`), so MWCC emits a copy per used inline, which is what the
+address really is.
 
 `GetTevStageNum` is the one the material constructors lean on hardest: both copies of the constructor
 (`src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp`, `lyt_material_2.cpp`) clamp its result with
@@ -40,15 +55,22 @@ TEV-stage records are read out of the `mat1` chain.
 
 ## Consequence for decompilation
 
-These entries are already **matched**, but they can never be made *readable* by editing C: there is no
-function body in any `.cpp` to rename or comment, and the readable definition is the header line above,
-which is exactly where a reader will look. The correct disposition is to set them aside as SDK/header
-code (`set_aside_sdk`), not to add an out-of-line definition — that risks a duplicate or conflicting
-symbol in a unit that already emits the body.
+These entries are already **matched**, but there is no function body in any `.cpp` to rename a local or
+comment: the readable definition is the header line above, which is exactly where a reader will look.
+Adding an out-of-class definition in `lyt_material.cpp` is a C++ redefinition (MWCC 10333, the class body
+is already visible), and making the header body conditional per translation unit would rebuild the ~60
+units that include `resources.h` and de-inline the already-matched callers. So do not try to give these
+functions their own C.
+
+The only source-side change that is both safe and useful is renaming the *symbol* to the project's
+camelCase style (`getIndTexSrtNum` at `0x800D8780`, `getChanCtrlNum` at `0x800D8744` and
+`getTevStageNum` at `0x800D8798` were done this way); `rename_symbol` re-verifies that every match still
+matches. Their bodies and every call site are unchanged by the rename.
 
 The same class of entry (a header body a caller instantiates, hence matched with empty C) occurs for the
-out-of-line `operator=` block copies in the same unit; `lyt_material.cpp` already carries notes about
-those around lines 454-458, 498-500, 512-516 and 527-531.
+out-of-line `operator=` block copies in the same unit, e.g. `__as__11_GXColorS10FRC11_GXColorS10` at
+`0x800D86F0` and `__as__Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen` at `0x800D87A4`;
+`lyt_material.cpp` already carries notes about those around lines 454-458, 498-500, 512-516 and 527-531.
 
 The meaning of the packed `bits` word these accessors read — and how the counts drive the
 variable-length table chain in the `mat1` block — is on
