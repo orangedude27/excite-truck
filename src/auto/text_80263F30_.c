@@ -773,7 +773,7 @@ void* getActiveCreditsEffect(void) {
 #pragma scheduling on
 #pragma fp_relaxed off
 #pragma cplusplus on
-extern "C" void fn_80264D5C(void *arg0) {
+extern "C" void updateCreditsParticles(void *arg0) {
     struct Vec2 {
         float x;
         float y;
