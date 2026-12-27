@@ -933,7 +933,6 @@ extern "C" void drawCreditsParticles(void *arg0)
 #pragma pop
 
 #pragma cplusplus off
-/* Constructor for a "firetext" credits line (class vtable lbl_80346618): set the vtable, clear the anchor/font/text/length fields, and give it a default start time. */
 /* Initialize a credits item as a firetext line: set vtable (lbl_80346618), clear anchor/font/text/
  * length, default start time (lbl_80563BF0 = 0). */
 void initCreditsFiretextItem(void *item) {
