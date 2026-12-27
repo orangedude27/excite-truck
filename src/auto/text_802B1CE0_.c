@@ -24,7 +24,7 @@ extern void initMaterialList(void *);
 extern void **appendMaterialListEntry(void *, void **__restrict);
 extern void *constructObjectSetPlacer(void *, void *, void *);
 extern int hasMaterial(void *);
-extern char lbl_8034A2C4[];
+extern char matListSrcLabel[];
 extern char objectSetPlacerSrcLabel[];
 extern char matNameFmtStr;
 extern char nameKeyStr;
@@ -396,7 +396,7 @@ int randomIntInRange(int, int, int);
     if (listCount + 1 > *(int *)((char *)&gMaterialSetRegistry + 8))
         return;
 
-    materials = operatorNew(0x28, lbl_8034A2C4);
+    materials = operatorNew(0x28, matListSrcLabel);
     if (materials != 0) {
         initMaterialList(materials);
         matIndex = 1;
