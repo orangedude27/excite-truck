@@ -22,7 +22,7 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
-extern const float lbl_80563190, sideLeft, lbl_80563198, lbl_8056319C, lbl_805631A0, overlayYScale, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
+extern const float lbl_80563190, sideLeft, lbl_80563198, lbl_8056319C, overlayYBase, overlayYScale, lbl_805631A8, lbl_805631B8, lbl_805631BC, lbl_805631C0, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
 #pragma dont_inline on
 extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
 extern int sScreenWidth;
@@ -294,7 +294,7 @@ void drawSplitScreenStartFinishText(void) {
         int msg = *(int *)(lbl_804891DC + 4);
         drawUITextf(-1, 0xC, msg, lbl_805631F0, lbl_80563198 * (float)sScreenWidth, iconScale3 + barShiftBase * (float)sScreenHeight);
     }
-    f31 = (float)sScreenHeight * lbl_805631A0 + lbl_805631F4;
+    f31 = (float)sScreenHeight * overlayYBase + lbl_805631F4;
     if (*(unsigned int *)(lbl_804891D0 + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_804891D0);
     drawUITextf(-1, 0x24, *(int *)(lbl_804891D0 + 4), lbl_805631F0, lbl_80563198 * (float)sScreenWidth, f31);
     DrawList_loadMatrix(&cam);
