@@ -151,7 +151,7 @@ extern void *memmove(void *, const void *, unsigned int);
     reloadCallbackSlots[15] = 0;
     if (readOptionsFile(defaultOptionsPath, 0, OPTIONS_SECTION_NONE) == 0)
         Abend_Panic(strCantLoad, defaultOptionsPath);
-    MemcardRegisterChunk(OPTIONS_RECORD_TAG, 6, optionsTable, 0x6D68, (void (*)(void))optionsRecordCallback);
+    MemcardRegisterChunk(OPTIONS_RECORD_TAG, 6, optionsTable, sizeof(OptionTable), (void (*)(void))optionsRecordCallback);
     registerIdentCallback(identClearedCallback);
 }
 #pragma scheduling on
