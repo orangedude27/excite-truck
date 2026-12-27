@@ -1164,9 +1164,8 @@ s32 insertContestRankingEntry(s32 slot, s32 contestIdx, s32 recordKey, const cha
             count = record->entryCount;
             count = count <= 4 ? count : 4;
             record->entryCount = count;
-            memmove((u8 *)&record->entries[index] + sizeof(struct StatEntry), &record->entries[index], (count - index) * sizeof(struct StatEntry));
-            dest = &record->entries[index];
-            dest->name = entry.name;
+            memmove(&record->entries[index] + 1, &record->entries[index], (count - index) * sizeof(struct StatEntry));
+            record->entries[index].name = entry.name;
             record->entries[index].key = entry.key;
             record->entries[index].value1 = entry.value1;
             record->entries[index].score = entry.score;
