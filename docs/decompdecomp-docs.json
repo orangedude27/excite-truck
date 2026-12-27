@@ -2,6 +2,69 @@
  "format": 2,
  "game": null,
  "pages": {
+  "ai-driver-control": {
+   "title": "AI driver control",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/ai-driver-control.md",
+   "updated_at": 1798351025.9121187,
+   "open_to_agents": true,
+   "sha256": "d0d35ed97dcfa405196de6f7f23136917c8e91f3da1a758cb10d77085687b535",
+   "cites": {
+    "anyPlayerCarFromRank": {
+     "code": "",
+     "matched": true
+    },
+    "applyAIDriverOrbitScaling": {
+     "code": "",
+     "matched": true
+    },
+    "computeAIDriverControls": {
+     "code": "",
+     "matched": true
+    },
+    "computeAiThrottleBrake": {
+     "code": "",
+     "matched": true
+    },
+    "computeVehicleFactor": {
+     "code": "",
+     "matched": true
+    },
+    "deactivateAIDriver": {
+     "code": "",
+     "matched": true
+    },
+    "decaySteerRate": {
+     "code": "",
+     "matched": true
+    },
+    "dotAxisWithPointOffset": {
+     "code": "",
+     "matched": true
+    },
+    "resetAndPlaceAIDriver": {
+     "code": "",
+     "matched": true
+    },
+    "restartAiDriverCallback": {
+     "code": "",
+     "matched": true
+    },
+    "updateAIDriverTarget": {
+     "code": "",
+     "matched": true
+    },
+    "updateActiveAIDriver": {
+     "code": "",
+     "matched": true
+    },
+    "updateDriverSteeringDirection": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "boat-models-on-the-stage": {
    "title": "Boat Models on the Stage",
    "topic": "mechanics",
