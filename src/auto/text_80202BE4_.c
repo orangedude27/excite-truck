@@ -777,9 +777,6 @@ extern u8 sShadowMapReady;
 }
 extern void gxSetDrawState(void*);
 /* Set up the screen for a UI car preview: draw the shadow/SWL-map overlay, bind the environment texture into GX, then restore the normal draw mode. Caller arguments are ignored. */ void setupCarPreviewScreen(void) {
-    /* Set up the screen before drawing a UI car preview: draw the shadow/SWL map
-     * for this view, bind its environment texture into GX, then restore the
-     * normal draw mode. Arguments the callers pass are intentionally ignored. */
     #define DrawShadowMap   renderShadowMapFrame   /* renders the shadow/SWL-map overlay; uses the caller's live registers */
     #define GetTexSlotField getTextureSlotTexObj   /* reads field +0x28 of the texture-slot record at the given index */
     #define LoadEnvTexture  setEnvMapTexture   /* loads the environment texture object into GX */
