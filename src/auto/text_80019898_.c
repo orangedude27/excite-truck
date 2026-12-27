@@ -123,7 +123,7 @@ extern char *fn_80019898(const char *, const char *);
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma unroll off
-void parseBootOptions(const char *arg0) {
+/* Scan the boot-option string against the {name, flagBit, callback} table at lbl_802FD528: set gBootOptionMask bits for names found, and for a name with a callback pass the text after "name:" (trimmed of trailing whitespace) to it. Bits 0x24 together also set bit 0 (direct-to-track). */ void parseBootOptions(const char *optionString) {
     register unsigned int *entry;
     register char *result;
     register const char *name;
@@ -134,17 +134,17 @@ void parseBootOptions(const char *arg0) {
     register unsigned int *clear;
     register char *src;
     register int count;
-    register int c;
-    unsigned int i;
-    register char *dst;
     int flag;
+    register char *dst;
+    unsigned int i;
+    register int c;
     void *tableRoot;
     const unsigned short *table;
     unsigned int *temp;
     gBootOptionMask = 0;
     temp = (unsigned int *)lbl_802FD528;
     entry = temp;
-    input = (unsigned char *)arg0;
+    input = (unsigned char *)optionString;
     localeBase = __current_locale;
     while (entry[0] != 0) {
         result = ((char *(*)(const char *))fn_80019898)((const char *)input);
