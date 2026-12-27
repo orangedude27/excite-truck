@@ -3,7 +3,7 @@
 
 extern int *identSlots; /* IdentInfo slot table: *it is the slot in use, entries of 0x18 */
 extern int identRecordCount;  /* IdentInfo: how many entries the resource table holds */
-extern int lbl_80558A88;
+extern int identBlockSize;
 extern unsigned char lbl_8055D470;
 extern char lbl_802FC240[];
 extern int taggedMemAlloc(const char *, int);
@@ -58,10 +58,10 @@ int __repair_literal;
     entry->fc = arg3;
     entry->f10 = arg4;
     identRecordCount = count + 1;
-    entry->f14 = lbl_80558A88;
+    entry->f14 = identBlockSize;
 __repair_literal = 4;
 
-    lbl_80558A88 += arg3 * __repair_literal;
+    identBlockSize += arg3 * __repair_literal;
 }
 #pragma pop
 
@@ -71,12 +71,12 @@ __repair_literal = 4;
     /* Initialize the IdentInfo subsystem: allocate its buffer, register it, then
        run setup for each of the four initial IDs. */
     int slotIndex;
-    int stackSize = *(volatile int *)&lbl_80558A88;
+    int stackSize = *(volatile int *)&identBlockSize;
 
     *(volatile unsigned char *)&lbl_8055D470 = 1;
     MemcardRegisterChunk(0x49646E74, 2,
         (*(volatile int *)&identInfoBlock = taggedMemAlloc(lbl_802FC240, stackSize)),
-        lbl_80558A88, handleIdentInfoEvent);
+        identBlockSize, handleIdentInfoEvent);
     identSlots = (int *)identInfoBlock;
     resetIdentInfoTable();
     for (slotIndex = 3; slotIndex >= 0; slotIndex--) {
