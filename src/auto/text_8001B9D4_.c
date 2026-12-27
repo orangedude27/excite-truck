@@ -775,7 +775,7 @@ s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
     extern char sRealStatInvalidCompareFmt[];
     extern char s_fmtFloat1;
     extern char s_fmtIntSpaceStr;
-    extern char lbl_80558CB4;
+    extern char s_timeSingular;
     extern char lbl_80558CBC;
     extern char lbl_80558CC4;
     extern char lbl_80558CCC;
@@ -812,7 +812,7 @@ s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
     case 0x200: {
         switch (optionId & 0x1FC00) {
         case 0x1000: {
-            char *sfx = (value2 == 1) ? &lbl_80558CB4 : &lbl_80558CBC;
+            char *sfx = (value2 == 1) ? &s_timeSingular : &lbl_80558CBC;
             ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &s_fmtIntSpaceStr, value2, sfx);
             break;
         }
