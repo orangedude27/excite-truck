@@ -87,7 +87,6 @@ struct Vec3i {
     s32 x, y, z;
     Vec3i() {}
 };
-typedef struct Vec3i Vec3i_80287F90;
 #pragma cplusplus reset
 extern s32 getPlayerSlotState(s32);
 extern void emptyGameInitStub(void);
