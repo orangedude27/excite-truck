@@ -1556,6 +1556,61 @@
     }
    }
   },
+  "rng-seven-subtract-with-borrow-state-blocks": {
+   "title": "RNG: seven subtract-with-borrow state blocks",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/rng-seven-subtract-with-borrow-state-blocks.md",
+   "updated_at": 1798401461.9930544,
+   "open_to_agents": true,
+   "sha256": "538c4e544fd6ce01d7b3203930c734ce99769b3ceffb4dd982ed3eba9805c992",
+   "cites": {
+    "initAllRngSlots": {
+     "code": "",
+     "matched": true
+    },
+    "initRandomAndResources": {
+     "code": "",
+     "matched": true
+    },
+    "initRngSlot": {
+     "code": "",
+     "matched": true
+    },
+    "initRngStateBlock": {
+     "code": "",
+     "matched": true
+    },
+    "isDirectToTrackOptionSet": {
+     "code": "",
+     "matched": true
+    },
+    "nextRngFloat": {
+     "code": "",
+     "matched": true
+    },
+    "randFloatInRange": {
+     "code": "",
+     "matched": true
+    },
+    "randomInt": {
+     "code": "",
+     "matched": true
+    },
+    "randomIntInRange": {
+     "code": "",
+     "matched": true
+    },
+    "rngFrameEndHook": {
+     "code": "",
+     "matched": true
+    },
+    "seedRngSlot": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "scene-node-transforms-and-rotation-interpolation": {
    "title": "Scene node transforms and rotation interpolation",
    "topic": "mechanics",
