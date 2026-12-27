@@ -15,8 +15,6 @@ void addDrawListVertex(void *, int, int, float, float, float, float, float);
 extern void *operatorNewArray(int, void *);
 extern char lbl_80339B70[]; /* "DrawList verts" */
 extern char lbl_80339B80[]; /* "DrawList idxs" */
-#define sDrawListVertsTag lbl_80339B70
-#define sDrawListIdxsTag lbl_80339B80
 void *initGenericDrawList(void *drawList, int vertexCapacity) {
     #pragma scheduling invalid_target
     /* Initialize a GenericDrawList: allocate the vertex buffer (0x18-byte
