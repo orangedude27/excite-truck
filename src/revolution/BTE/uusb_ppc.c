@@ -418,8 +418,8 @@ static void uusb_issue_intr_read(void)
 
 static void uusb_WriteCtrlDataCB(long result, void* p_data)
 {
-    HC_BT_HDR* p_buf = NULL;
     void* p_buffer = NULL;
+    HC_BT_HDR* p_buf = NULL;
     IPCResult ret = 0;
 
     UUSBDBG("HCISU_LOG: uusb_WriteCtrlDataCB called with err = %d\n", result);
@@ -445,9 +445,7 @@ static void uusb_WriteCtrlDataCB(long result, void* p_data)
         return;
 
     p_buf = GKI_dequeue(&usb.intr_buffer_q);
-    p_buffer = (UINT8*)(p_buf + 1) + (u16)p_buf->offset;
-
-    ret = IUSB_WriteCtrlMsgAsync(usb.fd, 0x20, 0, 0, 0, p_buf->len, p_buffer, uusb_WriteCtrlDataCB, p_buf);
+    ret = IUSB_WriteCtrlMsgAsync(usb.fd, 0x20, 0, 0, 0, p_buf->len, (void*)((UINT8*)(p_buf + 1) + p_buf->offset), uusb_WriteCtrlDataCB, p_buf);
 
     if (ret < 0)
     {
@@ -672,7 +670,7 @@ void UUSB_Open(tUUSB* uusb, tUUSB_CBACK* cback)
     (void)uusb;
 }
 
-UINT16 UUSB_Read(UINT8 param_1, void* param_2, UINT16 param_3)
+UINT16 UUSB_Read(UINT8 endpoint, void* p_data, UINT16 len)
 {
     return 0;
 }
