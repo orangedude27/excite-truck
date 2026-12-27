@@ -489,7 +489,7 @@ void loadTrackResources(void* track)
 
 extern void shutdownRoadSounds(void);
 
-/* Release and clear the sound/UI state block and its three string slots. */ void teardownTrackResources(void* arg0) {
+/* Release and clear the sound/UI state block and its three string slots. */ void teardownTrackResources(void* unusedArg) {
     char* base = (char*)&gTrackEffectNames;
     unloadStreamBank(speechBankId);
     speechBankId = 0;
