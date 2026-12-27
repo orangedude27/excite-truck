@@ -336,7 +336,7 @@ extern int Abend_Log();
 extern unsigned char lbl_8055D3D5;
 extern int lbl_8055D3E8;
 extern char lbl_802FBF38[];
-void fn_8000B150(void *arg0) {
+void prepareFrameResult(void *arg0) {
     char *entry;
     int i;
     int value;
@@ -1010,7 +1010,7 @@ state_check:
 
     ((void (*)(int))noopFramePollEndHook)(frameCount);
     ((void (*)(char *, ...))Abend_Log)(lbl_802FC02C, lbl_8055D0B4);
-    fn_8000B150(frameResult);
+    prepareFrameResult(frameResult);
     if (callback != 0) {
         ((Interface *)callback)->submit(frameResult);
     }
