@@ -462,7 +462,7 @@ void updateCreditsTimer(void *obj) {
 extern "C" int lbl_802FA700[];
 extern "C" int lbl_80346364[];
 extern "C" int lbl_80346678[];
-extern "C" char lbl_8055C490[4];
+extern "C" char dsaBufTag[4];
 extern "C" void *ArtSetGet(const char *);
 extern "C" void *operatorNewArray(int, void *);
 #pragma opt_propagation off
@@ -471,7 +471,7 @@ void *buildCreditsPage(void *arg0)
   extern int lbl_802FA700[];
   extern int lbl_80346364[];
   extern int lbl_80346678[];
-  extern char lbl_8055C490[4];
+  extern char dsaBufTag[4];
   extern void *ArtSetGet(const char *);
   extern void *operatorNewArray(int, void *);
   struct Desc
@@ -544,7 +544,7 @@ void *buildCreditsPage(void *arg0)
   n_1 = src->a[9];
   {
     struct SparkArray *arr = (struct SparkArray *) (p + 0x58);
-    void *mem = operatorNewArray(n_1 * 32, lbl_8055C490);
+    void *mem = operatorNewArray(n_1 * 32, dsaBufTag);
     arr->items = mem;
     arr->capacity = n_1;
     arr->count = 0;
@@ -572,7 +572,7 @@ void *buildCreditsPage(void *arg0)
   }
   {
     struct SparkArray *arr = (struct SparkArray *) (p + 0xb8);
-    void *mem = operatorNewArray(n_1 * 32, lbl_8055C490);
+    void *mem = operatorNewArray(n_1 * 32, dsaBufTag);
     arr->items = mem;
     arr->capacity = n_1;
     arr->count = 0;
