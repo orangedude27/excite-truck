@@ -12,7 +12,10 @@ void fn_8000D838(void *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-void initTrackEffectState(void)
+/* Unit .ctors initializer for the track-effect state block: chains the
+   sTrackEffectDtorRecord onto the global dtor list, clears the gTrackEffectNames
+   table (word 1 keeps the 0x7B header) and writes the 0xFFFF0000 / 0x7F000000
+   defaults into lbl_8055D3A8 / lbl_8055D3AC. */ void initTrackEffectState(void)
 {
   register char c asm("r0");
   s32 v;
