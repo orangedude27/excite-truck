@@ -158,10 +158,10 @@ void clearIdentSlots(void) {
     int i;
 
     entry = (int *)((char *)identSlots + *identSlots * 0x18);
-    *(volatile int *)&entry[1] = 0;
+    entry[1] = 0;
     notifyIdentCallbacks(0);
     entry = (int *)identRecordTable;
-    i = (int)(entry - (int *)identRecordTable);
+    i = 0;
     goto check;
 loop:
     memset(**(void ***)(&entry[2]), 0, entry[3]);
