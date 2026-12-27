@@ -44,8 +44,11 @@ extern void fn_8012F57C(int, void *, void *, float);
 #pragma push
 #pragma dont_inline on
 #pragma scheduling 603
-float ticksToSeconds(int arg0, int arg1) {
-    int delta = arg0 - arg1;
+/* Converts a tick gap into seconds on the spline's time base: (nowTick - startTick)
+   scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
+   compares it against two seconds to decide whether a move still has time left. */
+float ticksToSeconds(int nowTick, int startTick) {
+    int delta = nowTick - startTick;
     return secondsPerTick * (float)delta;
 }
 #pragma pop
