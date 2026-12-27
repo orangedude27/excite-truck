@@ -155,7 +155,8 @@ copy:
 #pragma scheduling 603
 /* Clear the current IdentInfo slot (state back to 0) and notify callbacks of
    the clear, then zero every record's per-slot data buffer and run the
-   record's optional clear callback (record[4]). */ void clearIdentSlots(void) {
+       record's optional clear callback (record[4]). */
+void clearIdentSlots(void) {
     int *rec;
     int recordIndex;
 
