@@ -131,7 +131,7 @@ int _ES_LaunchTitle(int *fd, int unused, int titleIdHigh, int titleIdLow, void *
     return IOS_IoctlvReboot(*fd, 8, 2, 0, ioVectors);
 }
 
-extern void OSGetFontTexel(char *, unsigned char *, int, int, int *);
+extern const char *OSGetFontTexel(const char *, void *, s32, s32, u32 *);
 extern float lbl_80560C78, lbl_80560C7C, lbl_80560C80, lbl_80560C84, lbl_80560C88, lbl_80560C8C, lbl_80560C90, lbl_80560C94, lbl_80560C98, lbl_80560C9C, lbl_80560CA0, lbl_80560CA4, lbl_80560CA8;
 static inline float ClampYUV_8004(float v, float hi) {
     return (v > hi) ? hi : ((v < lbl_80560C7C) ? lbl_80560C7C : v);
@@ -820,7 +820,7 @@ void *ParseStringW(int encode, void *str, int *fontOut, int *codeOut, int unused
     return str;
 }
 #pragma processor 750
-void OSGetFontTexel(char *arg0, unsigned char *arg1, int arg2, int arg3, int *arg4)
+const char *OSGetFontTexel(const char *arg0, void *arg1, s32 arg2, s32 arg3, u32 *arg4)
 {
   unsigned char *spC;
   int sp8;
@@ -839,10 +839,10 @@ int __repair_phase_i;
   int col;
   int xOff;
   int yOff;
-  unsigned char *data;
   unsigned char *table;
+  unsigned char *data;
   mode = OSGetFontEncode();
-  ((char *(*)(int, char *, int **, int *)) lbl_8055DA48)(mode, arg0, (int **) (&spC), &sp8);
+  ((char *(*)(int, const char *, int **, int *)) lbl_8055DA48)(mode, arg0, (int **) (&spC), &sp8);
   data = (void *) ((*((int *) (spC + 0x24))) + ((s32) spC));
   perSheet = (0, (*((unsigned short *) (spC + 0x1A))) * (*((unsigned short *) (spC + 0x1C))));
   tileRowBytes = 32 * ((arg3 * 4) / 8);
@@ -872,7 +872,7 @@ int __repair_phase_i;
       src += (srcY % 8) * 2;
       byte = src[(srcX % 8) / 4];
       val = table[(byte >> (6 - ((srcX % 4) * 2))) & 3];
-      p = ((arg1 + ((perSheet / 8) * tileRowBytes)) - (-((dx / 8) * 32))) + ((perSheet % 8) * 4);
+      p = (((unsigned char *)arg1 + ((perSheet / 8) * tileRowBytes)) - (-((dx / 8) * 32))) + ((perSheet % 8) * 4);
       old = p[(dx % 8) / 2];
       if ((dx % 2) != 0)
       {
@@ -887,6 +887,7 @@ int __repair_phase_i;
   {
     *arg4 = *((unsigned char *) ((spC + (*((unsigned short *) (spC + 0x22)))) + sp8));
   }
+  return arg0;
 }
 extern void DCStoreRange(void *, unsigned int);
 int ExpandFontSheet(void *font0, void *src0, void *dst0) {
