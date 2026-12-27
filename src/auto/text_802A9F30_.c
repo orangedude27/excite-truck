@@ -998,10 +998,9 @@ check:
 
 #pragma push
 #pragma use_lmw_stmw off
-/* Draw pass for the stunt-car effect system: per active object, render air-stream trail, reserved step, and entry-puff quads. */ void drawCarEffects(void) {
-    /* Draw pass for the stunt-car effect system: for each active object, render its
-       air-stream trail and entry-puff quads into the current draw list. Each object's
-       per-frame effect state lives in the entry at gCarEffectEntries + i*0x108. */
+/* Draw pass for the stunt-car effect system: for each active object, render its
+   air-stream trail and entry-puff quads into the current draw list. Each object's
+   per-frame effect state lives in the entry at gCarEffectEntries + i*0x108. */ void drawCarEffects(void) {
     extern int getTrackCount(void);              /* number of active objects */
     extern int GetCarSnapshot(int);               /* object pointer by index (stride 0x160) */
     extern int DrawList_getCurrentMatrix(void);              /* current draw list */
