@@ -429,114 +429,114 @@ copied_name:
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling reset
-void *drCreateColorTexture(void *arg0, void *arg1)
+void *drCreateColorTexture(void *objSrc, void *nameSrc)
 {
-  void *texture;
-  void *obj = arg0;
-  int format;
-  int width;
-  s32 height;
-  int count;
-  char *dst;
-  unsigned char ch;
-  int mult;
-  u32 type;
-  unsigned int size;
-  unsigned int lod;
-  char *buf;
-  char *name = (char *) arg1;
-  format = -1;
-  type = *((u32 *) obj);
-  if ((type == 0x47) || (type == 3))
-  {
-    format = 6;
-  }
-  else
-    if ((type == 0x45) || (type == 2))
-  {
-    format = 4;
-  }
-  else
-  {
-    Abend_Panic(lbl_8034C4F8);
-  }
-  texture = *((void **) (((char *) obj) + 0x30));
-  switch ((int) texture)
-  {
-    default:
-      goto got_texture;
-
-  case 0:
-      goto alloc_texture;
-
+    void *texture;
+    void *obj = objSrc;
+    int format;
+    int width;
+    s32 height;
+    int count;
+    char *dst;
+    unsigned char ch;
+    int mult;
+    u32 type;
+    unsigned int size;
+    unsigned int lod;
+    char *buf;
+    char *name = (char *) nameSrc;
+    format = -1;
+    type = *((u32 *) obj);
+    if ((type == 0x47) || (type == 3))
+    {
+      format = 6;
     }
-
-  alloc_texture:
-  texture = drAllocTexSlot(name);
-
-  got_texture:
-  dst = (char *) texture;
-
-  count = 0x20;
-  goto copy_char;
-  count_down:
-  count--;
-
-  if (count > 0)
-  {
+    else
+      if ((type == 0x45) || (type == 2))
+    {
+      format = 4;
+    }
+    else
+    {
+      Abend_Panic(lbl_8034C4F8);
+    }
+    texture = *((void **) (((char *) obj) + 0x30));
+    switch ((int) texture)
+    {
+      default:
+        goto got_texture;
+  
+    case 0:
+        goto alloc_texture;
+  
+      }
+  
+    alloc_texture:
+    texture = drAllocTexSlot(name);
+  
+    got_texture:
+    dst = (char *) texture;
+  
+    count = 0x20;
     goto copy_char;
+    count_down:
+    count--;
+  
+    if (count > 0)
+    {
+      goto copy_char;
+    }
+    dst[-1] = 0;
+    goto copied_name;
+    copy_char:
+    ch = (unsigned char) (*name);
+  
+    name++;
+    *dst = (char) ch;
+    dst++;
+    if (((signed char) ch) != 0)
+    {
+      goto count_down;
+    }
+    copied_name:
+    *((int *) (((char *) texture) + 0x70)) = 0;
+  
+    width = *((int *) (((char *) obj) + 0x24));
+    *((int *) (((char *) texture) + 0xC4)) = 0;
+    *((char *) (((char *) texture) + 0xCC)) = 0;
+    height = *((int *) (((char *) obj) + 0x28));
+    size = GXGetTexBufferSize((unsigned short) width, (unsigned short) height, format, 0, 1);
+    if ((*((unsigned int *) (((char *) obj) + 4))) == 3)
+    {
+      selectHeapRing();
+      setHeapPendingSize(0x80);
+      buf = (char *) taggedMemAlloc(lbl_8034C528, (int) size);
+      *((char **) (((char *) texture) + 0xE8)) = buf;
+    }
+    else
+    {
+      buf = *((char **) ((*((char **) (((char *) obj) + 0x2C))) + 4));
+    }
+    *((char **) (((char *) texture) + 0xD0)) = buf;
+    mult = 2;
+    if (format == 6)
+    {
+      mult = 4;
+    }
+    mult = (mult & 0xFFFF) * (width * height);
+    *((int *) (((char *) texture) + 0xD4)) = mult;
+    DCFlushRange(*((void **) (((char *) texture) + 0xD0)), mult);
+    mult = *((int *) (((char *) obj) + 0x20));
+    lod = (mult > 2);
+    GXInitTexObj(((char *) texture) + 0x24, buf, (unsigned short) width, (unsigned short) height, format, 1, 1, lod);
+    if (lod != 0)
+    {
+      GXInitTexObjLOD((char *) (((unsigned int) texture) + 0x24), 5, 1, lbl_80565018, (float) ((*((int *) (((char *) obj) + 0x20))) - 1), lbl_8056501C, 1, 1, 0);
+    }
+    GXInvalidateTexAll();
+    drApplyTexDescState(texture, obj);
+    return texture;
   }
-  dst[-1] = 0;
-  goto copied_name;
-  copy_char:
-  ch = (unsigned char) (*name);
-
-  name++;
-  *dst = (char) ch;
-  dst++;
-  if (((signed char) ch) != 0)
-  {
-    goto count_down;
-  }
-  copied_name:
-  *((int *) (((char *) texture) + 0x70)) = 0;
-
-  width = *((int *) (((char *) obj) + 0x24));
-  *((int *) (((char *) texture) + 0xC4)) = 0;
-  *((char *) (((char *) texture) + 0xCC)) = 0;
-  height = *((int *) (((char *) obj) + 0x28));
-  size = GXGetTexBufferSize((unsigned short) width, (unsigned short) height, format, 0, 1);
-  if ((*((unsigned int *) (((char *) obj) + 4))) == 3)
-  {
-    selectHeapRing();
-    setHeapPendingSize(0x80);
-    buf = (char *) taggedMemAlloc(lbl_8034C528, (int) size);
-    *((char **) (((char *) texture) + 0xE8)) = buf;
-  }
-  else
-  {
-    buf = *((char **) ((*((char **) (((char *) obj) + 0x2C))) + 4));
-  }
-  *((char **) (((char *) texture) + 0xD0)) = buf;
-  mult = 2;
-  if (format == 6)
-  {
-    mult = 4;
-  }
-  mult = (mult & 0xFFFF) * (width * height);
-  *((int *) (((char *) texture) + 0xD4)) = mult;
-  DCFlushRange(*((void **) (((char *) texture) + 0xD0)), mult);
-  mult = *((int *) (((char *) obj) + 0x20));
-  lod = (mult > 2);
-  GXInitTexObj(((char *) texture) + 0x24, buf, (unsigned short) width, (unsigned short) height, format, 1, 1, lod);
-  if (lod != 0)
-  {
-    GXInitTexObjLOD((char *) (((unsigned int) texture) + 0x24), 5, 1, lbl_80565018, (float) ((*((int *) (((char *) obj) + 0x20))) - 1), lbl_8056501C, 1, 1, 0);
-  }
-  GXInvalidateTexAll();
-  drApplyTexDescState(texture, obj);
-  return texture;
-}
 extern int stricmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off
