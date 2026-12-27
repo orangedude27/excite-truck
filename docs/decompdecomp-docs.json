@@ -1341,6 +1341,41 @@
     }
    }
   },
+  "unit-ctors-initializers-and-the-static-destructor-chain": {
+   "title": "Unit .ctors initializers and the static-destructor chain",
+   "topic": "build",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/unit-ctors-initializers-and-the-static-destructor-chain.md",
+   "updated_at": 1798364959.4332478,
+   "open_to_agents": true,
+   "sha256": "800d8723dfbd618353687d59c2d2afed578b716a0578ee558ee0670dfb295874",
+   "cites": {
+    "fn_8000D838": {
+     "code": "",
+     "matched": true
+    },
+    "initGlobalBufferStatic": {
+     "code": "",
+     "matched": true
+    },
+    "initRaceEventMessages": {
+     "code": "",
+     "matched": false
+    },
+    "initRaceStateDefaults": {
+     "code": "",
+     "matched": false
+    },
+    "initTrackEffectState": {
+     "code": "",
+     "matched": false
+    },
+    "loadRaceEventTable": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "volume-sector-cache-vfipfcache": {
    "title": "Volume sector cache (VFiPFCACHE)",
    "topic": "mechanics",

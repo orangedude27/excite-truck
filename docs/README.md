@@ -22,6 +22,10 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
 - [lyt material resource block (mat1): packed counts and the variable-length table chain](lyt-material-resource-block-mat1-packed-counts-and-the-varia.md)
 
+## How it was built
+
+- [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md)
+
 ## Everything else
 
 - [Credits sequence: credits.val pages, items and the firetext typewriter](credits-sequence-credits-val-pages-items-and-the-firetext-ty.md)
