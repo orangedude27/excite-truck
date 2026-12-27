@@ -585,6 +585,24 @@
   "docs/graphics.md"
  ],
  "facts": {
+  "50dface3c83144ed939a83e6fdbd5af4": {
+   "basis": "assembly",
+   "page": "nearby-map-mesh-drawing-and-the-shadow-map-overlay",
+   "status": "proposed",
+   "created_at": 1798355486.4129076,
+   "updated_at": 1798355486.4129076,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "The shadow-map frame renders with a straight-down view: [[renderShadowMapFrame]]'s 3x4 matrix is rows (1,0,0), (0,0,1), (0,-1,0) \u2014 world +y runs down the view axis \u2014 with eye position (0, 128, 0), a 0x100 x 0x100 viewport, and setCameraProjection(near = 1.0, far = 512.0, fov = 1.5708 rad = 90 degrees).",
+   "evidence": "[[renderShadowMapFrame]] in text_80202BE4_.c fills w[0]=w[4]=w[5]=1.0, w[7]=-1.0, rest 0.0, then setCameraProjection(1.0, 512.0, 1.5708); read_data: lbl_80563134=128.0, lbl_80563138=512.0, lbl_8056313C=1.5708;",
+   "cites": {
+    "renderShadowMapFrame": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "5d216ac1992f40b59268e73a126944ea": {
    "basis": "matched",
    "page": "",
