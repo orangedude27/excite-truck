@@ -76,7 +76,7 @@ struct PropertyReader802640C4 {
 };
 #pragma pop
 
-/* lbl_80346338 is the credits module's string/descriptor table (.data):
+/* creditsStringTable is the credits module's string/descriptor table (.data):
  *   +0x000 "credits.bik"  - the credits movie; creditsMovieName is a char* pointing at it
  *   +0x02C a 15-word float descriptor (the symbol lbl_80346364, copied by buildCreditsPage)
  *   +0x068 "credits.val"   - the value table holding the credits page
@@ -95,7 +95,7 @@ enum {
     CREDITS_POP_FAIL_MSG = 0xC0   /* "credits: failed to pop my movie from the stack!" */
 };
 
-extern char lbl_80346338[];      /* credits string table, see above */
+extern char creditsStringTable[];      /* credits string table, see above */
 extern int creditsMovieName;         /* char* -> "credits.bik" in the string table */
 extern unsigned char creditsSkipFlag; /* set while the credits may be skipped (read by creditsAdvanceRequested) */
 
@@ -133,7 +133,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     struct ValList { virtual void f0(); virtual void *get(int); };  /* .val list, vtable+0xC = get(index) */
     char timerObj[0x28];  /* sp8:  fade/timer object, vtable lbl_803466D8 */
     char pageObj[0xE0];   /* sp30: credits page object, vtable lbl_80346678 */
-    register const char *base asm("r31") = lbl_80346338;
+    register const char *base asm("r31") = creditsStringTable;
     register int prevSong asm("r30");
     register void *valList asm("r29");
     register void *entry asm("r28");
@@ -230,7 +230,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     extern void *operatorNew(unsigned int, void *);
     extern void initCreditsFiretextItem(void *), initCreditsExtraDelayItem(void *), constructCreditsObject(void *);
     extern void fillFiretextCreditsItem(void *, int, char *, float), setCreditsExtraDelay(void *, float), setCreditsCountdownStartValue(void *, float);
-    char *strings=lbl_80346338;
+    char *strings=creditsStringTable;
     char *type;
     PropertyReader802640C4 *props = (PropertyReader802640C4 *)entry;
     void *textItem;
