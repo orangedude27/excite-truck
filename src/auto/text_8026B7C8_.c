@@ -34,5 +34,5 @@ void initJumpCamCircles(void) {
 #pragma pop
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8026B7C8_0)(void) = initJumpCamCircles;
+DECL_SECTION(".ctors") funcptr_t D_802ED48C = initJumpCamCircles;
 #pragma force_active reset
