@@ -199,7 +199,7 @@ extern "C" s32 getCameraSubject(s32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_80209A64(void *obj, s32 muted) {
+extern "C" void updateEngineSoundCollection(void *obj, s32 muted) {
 #pragma scheduling 603
     void *cfg = M2C_FIELD(obj, void **, 0x140);
     f32 old = M2C_FIELD(obj, f32 *, 0x154);
