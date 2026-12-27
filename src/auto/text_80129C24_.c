@@ -148,6 +148,7 @@ void initRngStateBlock(void *rngState, int seedA, int seedB)
     }
     state->table[slot] = slotValue;
   }
+  /* Second-stage constants: 0.021602869f, 0.45623308f and 0.99999982f (k/2^24 steps). */
   state->acc = 362436.0f / 16777216.0f;
   state->lag = 7654321.0f / 16777216.0f;
   state->wrap = 16777213.0f / 16777216.0f;
