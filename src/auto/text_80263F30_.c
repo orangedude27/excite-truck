@@ -167,14 +167,14 @@ enum {
  * type 0x7B = "nothing yet", no data and no flags), so a page slot that no .val entry filled in
  * still has a valid item type.  The real constructors (initCreditsEffectItem, ...) overwrite it. */
 void initCreditsPageItem(void *itemRaw) {
-    struct CreditsMenuItem {
+    struct CreditsPageItem {
         void *name;   /* +0x00 */
         int type;     /* +0x04 */
         void *data;   /* +0x08 */
         int a;        /* +0x0C */
         int b;        /* +0x10 */
     };
-    struct CreditsMenuItem *item = (struct CreditsMenuItem *)itemRaw;
+    struct CreditsPageItem *item = (struct CreditsPageItem *)itemRaw;
     item->data = 0;   /* +0x08 first: the compiler schedules the two li's before it */
     item->type = CREDITS_ITEM_EMPTY;
     item->name = &creditsEmptyName;
