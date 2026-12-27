@@ -2054,6 +2054,29 @@
     }
    }
   },
+  "truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f": {
+   "title": "Truck hop: charge frames, launch impulse and the pitch-aware force kick",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f.md",
+   "updated_at": 1798410765.997267,
+   "open_to_agents": true,
+   "sha256": "b0cf1041c15b5682cff7a414d1a01edc44fafd01d33d18ddb6bb9c4bbaf66388",
+   "cites": {
+    "applyHopForce": {
+     "code": "",
+     "matched": true
+    },
+    "truckUpdate": {
+     "code": "",
+     "matched": true
+    },
+    "updateTruckHop": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "unit-ctors-initializers-and-the-static-destructor-chain": {
    "title": "Unit .ctors initializers and the static-destructor chain",
    "topic": "build",

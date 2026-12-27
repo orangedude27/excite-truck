@@ -28,6 +28,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
 - [Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table](surface-records-the-surftype-val-trksurf-val-tables-and-the.md)
+- [Truck hop: charge frames, launch impulse and the pitch-aware force kick](truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f.md)
 - [Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws](vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md)
 - [VF CP932 character-encoding codec](vf-cp932-character-encoding-codec.md)
 - [VF path splitting: drive prefix, tokens and wildcards](vf-path-splitting-drive-prefix-tokens-and-wildcards.md)
