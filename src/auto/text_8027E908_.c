@@ -2770,13 +2770,13 @@ extern "C" int fn_80283B58(void) {
                 }
                 lbl_8055C7E0 = obj->sub->f8();
             } else {
-                base[0x120] = 0;
-                base[0x100] = 0;
+                *(volatile char *)(base + 0x120) = 0;
+                *(volatile char *)(base + 0x100) = 0;
                 lbl_8055C7E0 = -1;
             }
         } else {
-            base[0x120] = 0;
-            base[0x100] = 0;
+            *(volatile char *)(base + 0x120) = 0;
+            *(volatile char *)(base + 0x100) = 0;
             lbl_8055C7E0 = -1;
         }
     } else {
@@ -4381,7 +4381,7 @@ struct Obj8732C {
     virtual void *get();
 };
 #pragma cplusplus on
-extern "C" void *fn_8028732C(void *arg0, int arg1) {
+extern "C" void *fetchCachedByKey(void *arg0, int arg1) {
     class Obj {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
