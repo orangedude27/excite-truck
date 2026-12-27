@@ -1,6 +1,8 @@
 Excite Truck
 ============
 
+[![decompdecomp](https://decompdecomp.xyz/api/badge/excite-truck)](https://decompdecomp.xyz/projects)
+
 A work-in-progress matching decompilation of **Excite Truck** (REXE01) for Nintendo Wii.
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
