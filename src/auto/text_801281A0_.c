@@ -125,8 +125,7 @@ void setHeapPendingSize(s32 size) {
 
 #define heapRingPrimary   gHeapRingPrimary
 #define heapRingSecondary gHeapRingSecondary
-/* Bytes currently allocated from the primary (0) or secondary (1) heap ring, else 0. */
-/* Return bytes allocated in the primary (0) or secondary (1) heap ring, else 0. */ s32 getHeapRingAllocBytes(s32 ring) {
+/* Bytes currently allocated from the primary (0) or secondary (1) heap ring, else 0. */ s32 getHeapRingAllocBytes(s32 ring) {
     if (ring == 0) return ((s32 *)gHeapRingPrimary)[1];
     if (ring == 1) return ((s32 *)gHeapRingSecondary)[1];
     return 0;
