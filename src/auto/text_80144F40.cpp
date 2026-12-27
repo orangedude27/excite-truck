@@ -1889,43 +1889,48 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
 }
 
 #pragma scheduling on
-void drawArtPanel(void *arg0, s32 arg1, s32 arg2) {
+/* Draw one art-panel quad: reset the mode-2 draw list on texture slot `texSlot`, and if pass 4
+   begins, submit the panel's four screen-space corners (X/Y at +4/+8, width/height at
+   +0x10/+0x14, art flags at +0xC aspect-correcting the width, UVs at +0x18..+0x24) as two bottom
+   and two top vertices with color `colorId` at depth sZeroDepth, then end the mesh pass and
+   restore normal mode. */
+void drawArtPanel(void *panel, s32 colorId, s32 texSlot) {
     extern s32 beginDrawListPass(s32);
     extern void DrawList_ResetAndBeginMode2(s32);
     extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
     extern void DrawList_endMeshPass(void);
     extern void DrawList_RestoreNormalMode(void);
     extern f32 aspectCorrectWidth(s32, f32);
-    if (arg0 != 0) {
-        DrawList_ResetAndBeginMode2(arg2);
+    if (panel != 0) {
+        DrawList_ResetAndBeginMode2(texSlot);
         if (beginDrawListPass(4) != 0) {
             updateDrawListActiveFlag(
-                arg1, 0,
-                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)),
-                gameYToScreenY(*(f32 *)((u8 *)arg0 + 8)), sZeroDepth,
-                *(f32 *)((u8 *)arg0 + 0x18),
-                *(f32 *)((u8 *)arg0 + 0x1C));
+                colorId, 0,
+                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)panel + 4), *(s32 *)((u8 *)panel + 0xC)),
+                gameYToScreenY(*(f32 *)((u8 *)panel + 8)), sZeroDepth,
+                *(f32 *)((u8 *)panel + 0x18),
+                *(f32 *)((u8 *)panel + 0x1C));
 
             updateDrawListActiveFlag(
-                arg1, 0,
-                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)arg0 + 0x10), *(s32 *)((u8 *)arg0 + 0xC)),
-                gameYToScreenY(*(f32 *)((u8 *)arg0 + 8)), sZeroDepth,
-                *(f32 *)((u8 *)arg0 + 0x20),
-                *(f32 *)((u8 *)arg0 + 0x1C));
+                colorId, 0,
+                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)panel + 4), *(s32 *)((u8 *)panel + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)panel + 0x10), *(s32 *)((u8 *)panel + 0xC)),
+                gameYToScreenY(*(f32 *)((u8 *)panel + 8)), sZeroDepth,
+                *(f32 *)((u8 *)panel + 0x20),
+                *(f32 *)((u8 *)panel + 0x1C));
 
             updateDrawListActiveFlag(
-                arg1, 1,
-                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)),
-                gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) + *(f32 *)((u8 *)arg0 + 0x14)), sZeroDepth,
-                *(f32 *)((u8 *)arg0 + 0x18),
-                *(f32 *)((u8 *)arg0 + 0x24));
+                colorId, 1,
+                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)panel + 4), *(s32 *)((u8 *)panel + 0xC)),
+                gameYToScreenY(*(f32 *)((u8 *)panel + 8) + *(f32 *)((u8 *)panel + 0x14)), sZeroDepth,
+                *(f32 *)((u8 *)panel + 0x18),
+                *(f32 *)((u8 *)panel + 0x24));
 
             updateDrawListActiveFlag(
-                arg1, 1,
-                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)arg0 + 4), *(s32 *)((u8 *)arg0 + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)arg0 + 0x10), *(s32 *)((u8 *)arg0 + 0xC)),
-                gameYToScreenY(*(f32 *)((u8 *)arg0 + 8) + *(f32 *)((u8 *)arg0 + 0x14)), sZeroDepth,
-                *(f32 *)((u8 *)arg0 + 0x20),
-                *(f32 *)((u8 *)arg0 + 0x24));
+                colorId, 1,
+                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)panel + 4), *(s32 *)((u8 *)panel + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)panel + 0x10), *(s32 *)((u8 *)panel + 0xC)),
+                gameYToScreenY(*(f32 *)((u8 *)panel + 8) + *(f32 *)((u8 *)panel + 0x14)), sZeroDepth,
+                *(f32 *)((u8 *)panel + 0x20),
+                *(f32 *)((u8 *)panel + 0x24));
             DrawList_endMeshPass();
         }
         DrawList_RestoreNormalMode();
