@@ -475,24 +475,35 @@ extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matI
         virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
         virtual void v19(); virtual void v20(); virtual void v21(); virtual void *getSubItem(int);
     };
+    struct Placer {
+        void *matIndex;           /* +0x000: this material's index within the model */
+        char clumpy;              /* +0x004: 0 = shuffle the spawn list afterwards */
+        char pad[2];              /* +0x005: copy of the clumpy flag */
+        int tieBreakOrder[0x80];  /* +0x008: shuffled 0..127 */
+        char spawnList[0x200];    /* +0x208: filled by buildObjectSpawnList */
+        void **itemVec;           /* +0x408: ObjectPlacer items; inline storage at +0x414 */
+        int itemCount;            /* +0x40C */
+        int itemCap;              /* +0x410 */
+    };
+    struct Placer *p = (struct Placer *)self;
     int itemIndex;
     void *subItem;
     void *placer;
     void *slot;
-    *(void **)((char *)self + 0x408) = (char *)self + 0x414;
-    *(int *)((char *)self + 0x410) = 16;
-    *(int *)((char *)self + 0x40C) = 0;
-    *(char *)((char *)self + 4) = 0;
-    *(char *)((char *)self + 5) = 0;
+    p->itemVec = (void **)((char *)p + 0x414);
+    p->itemCap = 16;
+    p->itemCount = 0;
+    p->clumpy = 0;
+    p->pad[0] = 0;
     int n = 0;
     int *orderSlot = (int *)self;
     while (n < 0x80) {
         orderSlot[2] = n++;
         orderSlot++;
     }
-    shuffleIntArray((int *)((char *)self + 8), 0x80);
-    *(char *)((char *)self + 5) = ((MaterialConfig *)material)->getBool(&clumpyKeyStr, 1);
-    *(char *)((char *)self + 4) = *(char *)((char *)self + 5);
+    shuffleIntArray(p->tieBreakOrder, 0x80);
+    p->pad[0] = ((MaterialConfig *)material)->getBool(&clumpyKeyStr, 1);
+    p->clumpy = p->pad[0];
     for (itemIndex = 0; (subItem = ((MaterialConfig *)material)->getSubItem(itemIndex)) != 0; itemIndex++) {
         if (isMaterialItemObject(subItem) != 0) {
             placer = operatorNew(0x2A8, objectPlacerSrcLabel);
@@ -500,11 +511,11 @@ extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matI
                 placer = constructObjectPlacer(placer, subItem);
             }
             slot = placer;
-            appendMaterialItemEntry((char *)self + 0x408, &slot);
+            appendMaterialItemEntry(&p->itemVec, &slot);
         }
     }
     buildObjectSpawnList(self);
-    *(void **)self = matIndex;
+    p->matIndex = matIndex;
     return self;
 }
 #pragma cplusplus reset
