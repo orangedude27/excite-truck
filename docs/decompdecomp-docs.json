@@ -385,9 +385,9 @@
    "topic": "other",
    "by": "api-qwen4-p1-high-2",
    "file": "docs/move-record-camera-follow.md",
-   "updated_at": 1798358213.1622355,
+   "updated_at": 1798358455.593044,
    "open_to_agents": true,
-   "sha256": "77f47420ab833e035329c80f74e9cce40d2f4d00405d47f0d0ff442d57f18f4a",
+   "sha256": "1e7f3ef63147d90aef85816b734042e39e7152df4d116418a5215c52b77863ac",
    "cites": {
     "cameraMoveHasTimeLeft": {
      "code": "",
@@ -442,6 +442,10 @@
      "matched": true
     },
     "slerpQuat": {
+     "code": "",
+     "matched": false
+    },
+    "sortProxerRowIndices": {
      "code": "",
      "matched": false
     },

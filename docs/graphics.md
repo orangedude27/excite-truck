@@ -149,7 +149,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x800D8720` | [GetTexMapNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D872C` | [GetTexSRTNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D8738` | [GetTexCoordGenNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
-| `0x800D8780` | [GetIndTexSRTNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetIndTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
+| `0x800D8780` | `GetIndTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv` |  | Its name | Matched C |
 | `0x800D878C` | [GetIndTexStageNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetIndTexStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D87A4` | [\_\_as\_\_Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[__as__Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen]]") |  | Its name | Matched C |
 | `0x800D8840` | [\_\_as\_\_Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[__as__Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT]]") |  | Its name | Matched C |
