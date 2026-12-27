@@ -1573,7 +1573,11 @@ void drawAllHudLists(s32 playerIndex) {
 }
 
 extern f32 getPictureWidth(s32, s32);
-void drawUiFrameAt(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+/* Draws a 9-slice UI frame from the art-set `artSet` in `color`: the four
+   corner slices (0-3) go at their corners, the four edge slices (4-7) are
+   stretched between them and the middle slice (8) fills the interior.
+   frameX/frameY is the top-left corner; frameW/frameH the outer size. */
+void drawUiFrameAt(s32 color, s32 artSet, f32 frameX, f32 frameY, f32 frameW, f32 frameH) {
     struct {
         f32 x;
         f32 y;
@@ -1582,67 +1586,67 @@ void drawUiFrameAt(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg
     f32 h;
     f32 t;
 
-    w = getPictureWidth(arg1, 0);
-    h = getPictureHeight(arg1, 0);
-    pos.x = farg0;
-    pos.y = farg1;
-    drawPictureScaled(arg1, 0, arg0, pos.x, pos.y, gFloatZero, w, h);
+    w = getPictureWidth(artSet, 0);
+    h = getPictureHeight(artSet, 0);
+    pos.x = frameX;
+    pos.y = frameY;
+    drawPictureScaled(artSet, 0, color, pos.x, pos.y, gFloatZero, w, h);
 
-    w = getPictureWidth(arg1, 1);
-    pos.x = (farg0 + farg2) - w;
-    pos.y = farg1;
-    h = getPictureHeight(arg1, 1);
-    drawPictureScaled(arg1, 1, arg0, pos.x, pos.y, gFloatZero, w, h);
+    w = getPictureWidth(artSet, 1);
+    pos.x = (frameX + frameW) - w;
+    pos.y = frameY;
+    h = getPictureHeight(artSet, 1);
+    drawPictureScaled(artSet, 1, color, pos.x, pos.y, gFloatZero, w, h);
 
-    w = getPictureWidth(arg1, 2);
-    t = getPictureHeight(arg1, 2);
-    pos.x = farg0;
-    pos.y = t + (farg1 - farg3);
-    h = getPictureHeight(arg1, 2);
-    drawPictureScaled(arg1, 2, arg0, pos.x, pos.y, gFloatZero, w, h);
+    w = getPictureWidth(artSet, 2);
+    t = getPictureHeight(artSet, 2);
+    pos.x = frameX;
+    pos.y = t + (frameY - frameH);
+    h = getPictureHeight(artSet, 2);
+    drawPictureScaled(artSet, 2, color, pos.x, pos.y, gFloatZero, w, h);
 
-    w = getPictureWidth(arg1, 3);
-    pos.x = (farg0 + farg2) - w;
-    t = getPictureHeight(arg1, 3);
-    pos.y = t + (farg1 - farg3);
-    h = getPictureHeight(arg1, 3);
-    drawPictureScaled(arg1, 3, arg0, pos.x, pos.y, gFloatZero, w, h);
+    w = getPictureWidth(artSet, 3);
+    pos.x = (frameX + frameW) - w;
+    t = getPictureHeight(artSet, 3);
+    pos.y = t + (frameY - frameH);
+    h = getPictureHeight(artSet, 3);
+    do { drawPictureScaled(artSet, 3, color, pos.x, pos.y, gFloatZero, w, h); } while (0);
 
-    t = getPictureWidth(arg1, 0);
-    pos.x = farg0 + t;
-    pos.y = farg1;
-    w = farg2 - (t + getPictureWidth(arg1, 1));
-    h = getPictureHeight(arg1, 0);
-    drawPictureScaled(arg1, 4, arg0, pos.x, pos.y, gFloatZero, w, h);
+    t = getPictureWidth(artSet, 0);
+    pos.x = frameX + t;
+    pos.y = frameY;
+    w = frameW - (t + getPictureWidth(artSet, 1));
+    h = getPictureHeight(artSet, 0);
+    drawPictureScaled(artSet, 4, color, pos.x, pos.y, gFloatZero, w, h);
 
-    t = getPictureWidth(arg1, 2);
-    pos.x = farg0 + t;
-    w = farg2 - (t + getPictureWidth(arg1, 3));
-    h = getPictureHeight(arg1, 2);
-    pos.y = h + (farg1 - farg3);
-    drawPictureScaled(arg1, 5, arg0, pos.x, pos.y, gFloatZero, w, h);
+    t = getPictureWidth(artSet, 2);
+    pos.x = frameX + t;
+    w = frameW - (t + getPictureWidth(artSet, 3));
+    h = getPictureHeight(artSet, 2);
+    pos.y = h + (frameY - frameH);
+    drawPictureScaled(artSet, 5, color, pos.x, pos.y, gFloatZero, w, h);
 
-    w = getPictureWidth(arg1, 0);
-    t = getPictureHeight(arg1, 0);
-    pos.x = farg0;
-    pos.y = farg1 - t;
-    h = farg3 - (t + getPictureHeight(arg1, 2));
-    drawPictureScaled(arg1, 6, arg0, pos.x, pos.y, gFloatZero, w, h);
+    w = getPictureWidth(artSet, 0);
+    t = getPictureHeight(artSet, 0);
+    pos.x = frameX;
+    pos.y = frameY - t;
+    h = frameH - (t + getPictureHeight(artSet, 2));
+    drawPictureScaled(artSet, 6, color, pos.x, pos.y, gFloatZero, w, h);
 
-    w = getPictureWidth(arg1, 1);
-    pos.x = (farg0 + farg2) - w;
-    t = getPictureHeight(arg1, 1);
-    pos.y = farg1 - t;
-    h = farg3 - (t + getPictureHeight(arg1, 3));
-    drawPictureScaled(arg1, 7, arg0, pos.x, pos.y, gFloatZero, w, h);
+    w = getPictureWidth(artSet, 1);
+    pos.x = (frameX + frameW) - w;
+    t = getPictureHeight(artSet, 1);
+    pos.y = frameY - t;
+    h = frameH - (t + getPictureHeight(artSet, 3));
+    drawPictureScaled(artSet, 7, color, pos.x, pos.y, gFloatZero, w, h);
 
-    t = getPictureWidth(arg1, 0);
-    pos.x = farg0 + t;
-    w = (farg2 - t) - getPictureWidth(arg1, 1);
-    t = getPictureHeight(arg1, 0);
-    pos.y = farg1 - t;
-    h = (farg3 - t) - getPictureHeight(arg1, 2);
-    drawPictureScaled(arg1, 8, arg0, pos.x, pos.y, gFloatZero, w, h);
+    t = getPictureWidth(artSet, 0);
+    pos.x = frameX + t;
+    w = (frameW - t) - getPictureWidth(artSet, 1);
+    t = getPictureHeight(artSet, 0);
+    pos.y = frameY - t;
+    h = (frameH - t) - getPictureHeight(artSet, 2);
+    drawPictureScaled(artSet, 8, color, pos.x, pos.y, gFloatZero, w, h);
 }
 #pragma scheduling on
 extern f64 sin(f32);
@@ -1697,10 +1701,12 @@ void fn_80011630(s32 arg0, s32 arg1, s32 arg2, register f32 farg0, register f32 
   f32 w;
   f64 temp_f1;
   s32 var_r31;
+  s32 temp;
   if (arg1 > 0)
   {
     DrawList_beginMode2Draw(arg2, getCurrentUIContext());
-    beginMeshPass(arg1 * 4);
+    temp = arg1 * 4;
+    beginMeshPass(temp);
     w = farg4;
     temp_f25 = (f32) sin(w);
     temp_f1 = cos(w);
