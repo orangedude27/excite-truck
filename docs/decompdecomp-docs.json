@@ -1141,6 +1141,77 @@
     }
    }
   },
+  "identinfo-the-memory-card-profile-identity-slot-system": {
+   "title": "IdentInfo: the memory-card profile (identity slot) system",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/identinfo-the-memory-card-profile-identity-slot-system.md",
+   "updated_at": 1798413037.7712405,
+   "open_to_agents": true,
+   "sha256": "8c783f907c98657be5f7979e6d3039d2cf5d2e0191b7e44c65115404f061e95f",
+   "cites": {
+    "activateSelectedIdentSlot": {
+     "code": "",
+     "matched": true
+    },
+    "clearIdentSlots": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8000D884": {
+     "code": "",
+     "matched": false
+    },
+    "getIdentSlotName": {
+     "code": "",
+     "matched": true
+    },
+    "handleIdentInfoEvent": {
+     "code": "",
+     "matched": true
+    },
+    "initIdentInfoSystem": {
+     "code": "",
+     "matched": true
+    },
+    "isIdentSlotActive": {
+     "code": "",
+     "matched": true
+    },
+    "isIdentSlotEmpty": {
+     "code": "",
+     "matched": true
+    },
+    "nameCurrentIdentSlot": {
+     "code": "",
+     "matched": true
+    },
+    "notifyIdentCallbacks": {
+     "code": "",
+     "matched": true
+    },
+    "registerIdentCallback": {
+     "code": "",
+     "matched": true
+    },
+    "resetIdentInfoTable": {
+     "code": "",
+     "matched": true
+    },
+    "selectIdentSlot": {
+     "code": "",
+     "matched": true
+    },
+    "selectIdentSlotForUse": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownIdentInfoSystem": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
    "topic": "mechanics",

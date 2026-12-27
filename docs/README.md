@@ -17,6 +17,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
 - [GX scene lighting](gx-scene-lighting.md)
 - [HUD list drawing: left, right and center row lists](hud-list-drawing-left-right-and-center-row-lists.md)
+- [IdentInfo: the memory-card profile (identity slot) system](identinfo-the-memory-card-profile-identity-slot-system.md)
 - [JumpCam feedback SFX system](jumpcam-feedback-sfx-system.md)
 - [Locale and on-screen text formatting: languages, message table, number/time/ordinal formatting](locale-and-on-screen-text-formatting-languages-message-table.md)
 - [lyt Material: GX memory capacity block and resource loading](lyt-material-gx-memory-capacity-block-and-resource-loading.md)
