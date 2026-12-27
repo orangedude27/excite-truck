@@ -564,7 +564,7 @@ void drDrawSurfLayout22(void *arg0) {
 }
 #pragma push
 #pragma processor 750
-void fn_802D4ECC(struct SurfDraw *surface) {
+void drDrawSurfLayout25(struct SurfDraw *surface) {
     extern f32 cpuLightParams[];
     register void *surfaceRaw = surface;
     register u8 *src = (u8 *)surface->positions;
@@ -1080,7 +1080,7 @@ void fn_802D5F88(const void *arg0) {
     case 11: drDrawSurfLayout21(surface); break;
     case 14: drDrawSurfLayout24(surface); break;
     case 12: drDrawSurfLayout22(surface); break;
-    case 15: fn_802D4ECC(surface); break;
+    case 15: drDrawSurfLayout25(surface); break;
     case 13: fn_802D5B8C(surface); break;
     case 19: Abend_Panic(lbl_8034C2F8); break;
     case 20: drDrawSurfLayout30(surface); break;
