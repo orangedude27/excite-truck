@@ -11,14 +11,14 @@ extern "C" u32 gpSndLibraryPointer;
 
 /* Destroys a shdStateMachine: destructs the embedded nw4hbm::snd::detail::SeqPlayer
  * subobject at offset 0xD8, then optionally deletes the object. */
-extern "C" s32 __dt__15shdStateMachineFv(s32 object, s32 shouldDelete) {
-    if (object != 0) {
-        ((void (*)(s32, s32))__dt__Q46nw4hbm3snd6detail9SeqPlayerFv)(object + 0xD8, -1);
+extern "C" s32 __dt__15shdStateMachineFv(s32 self, s32 shouldDelete) {
+    if (self != 0) {
+        ((void (*)(s32, s32))__dt__Q46nw4hbm3snd6detail9SeqPlayerFv)(self + 0xD8, -1);
         if (shouldDelete > 0) {
-            fn_80128668((void *)object);
+            freeCppObject((void *)self);
         }
     }
-    return object;
+    return self;
 }
 
 #pragma push
