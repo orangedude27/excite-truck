@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *); /* tag a record 0x31 and push it on the global static-destructor chain */
 #define registerArray fn_8002F53C /* runtime/array: register a fixed-size object array (base, ctor, dtor, elemSize, count) */
 extern void jumpCamCircleSlotCtor(void);
-extern unsigned char lbl_8049A010[];
+extern unsigned char jumpCamUnitState[];
 extern unsigned char jumpCamCircles[];
 extern unsigned char jumpCamStaticDtorRecord;
 extern unsigned int lbl_8055F4C0;
@@ -15,16 +15,16 @@ extern int lbl_8055F4C4;
  * static-destructor record (jumpCamStaticDtorRecord) on the runtime's dtor chain,
  * initializes the unit's sbss/bss globals, and registers the jumpCamCircles pool
  * (12 entries of 0x10 bytes, no per-element ctor/dtor) with the runtime array
- * registry. The globals lbl_8055F4C0/C4 and lbl_8049A010 are only written here
- * (0x7B = 123 at lbl_8049A010+4); their readers were not identified in this pass. */
+ * registry. The globals lbl_8055F4C0/C4 and jumpCamUnitState are only written here
+ * (0x7B = 123 at jumpCamUnitState+4); their readers were not identified in this pass. */
 void initJumpCamCircles(void) {
     fn_8000D838(&jumpCamStaticDtorRecord);
     lbl_8055F4C0 = 0xFFFF0000;
-    *(int *)(lbl_8049A010 + 4) = 0x7B;
-    *(int *)(lbl_8049A010 + 0) = 0;
-    *(int *)(lbl_8049A010 + 8) = 0;
-    *(int *)(lbl_8049A010 + 0xC) = 0;
-    *(int *)(lbl_8049A010 + 0x10) = 0;
+    *(int *)(jumpCamUnitState + 4) = 0x7B;
+    *(int *)(jumpCamUnitState + 0) = 0;
+    *(int *)(jumpCamUnitState + 8) = 0;
+    *(int *)(jumpCamUnitState + 0xC) = 0;
+    *(int *)(jumpCamUnitState + 0x10) = 0;
     lbl_8055F4C4 = 0x7F000000;
     fn_8002F53C(jumpCamCircles, jumpCamCircleSlotCtor, 0, 0xC, 0x10);
 }
