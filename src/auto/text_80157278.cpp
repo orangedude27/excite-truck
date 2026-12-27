@@ -2596,7 +2596,7 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     f32 timer;
     s32 carState = *(const s32 *)((const u8 *)player + 0x2620);
     if (carState > 0) {
-        *(f32 *)(p + 0x270) = *(f32 *)(p + 0x270) + lbl_8056177C;
+        *(f32 *)(p + 0x270) = *(f32 *)(p + 0x270) + FRAME_TIME;
     } else {
         *(f32 *)(p + 0x270) = F32_ZERO;
     }
