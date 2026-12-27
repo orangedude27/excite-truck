@@ -354,8 +354,9 @@ void initCreditsObject(void *obj) {
     sCreditsObject = obj;
 }
 #pragma scheduling on
-/* Deleting-destructor for the credits timer object: clear the current-object pointer and free the object when shouldFree > 0; return self. */ int Credits_DestroyTimer(int self, int shouldFree) {
-    /* Destructor-like cleanup: clear global object pointer sCreditsObject and free if requested. */
+/* Deleting-destructor for the credits timer object: clear the current-object pointer and free the
+ * object when shouldFree > 0; return self. */
+int Credits_DestroyTimer(int self, int shouldFree) {
 #define sCurrentObject sCreditsObject
     if (self != 0) {
         sCurrentObject = 0;
