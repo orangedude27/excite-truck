@@ -496,7 +496,7 @@ void formatIntWithCommas(char *arg0, int arg1, int arg2) {
     high = groups * 4;
     high += digits;
     high += negative;
-    p = arg0 + high;
+    p = (char *)((int)high + (int)arg0);
     p[1] = 0;
     if (arg2 == 0) {
         p[0] = '0';
