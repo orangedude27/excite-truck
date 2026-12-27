@@ -3238,11 +3238,24 @@ extern void handleSlotCountOverflow(void *);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+#pragma dont_inline off
 #pragma cplusplus on
 struct Vec2_743C {
     float x;
     float y;
 };
+static inline Vec2_743C operator*(const Vec2_743C &v, float s) {
+    Vec2_743C r;
+    r.x = v.x * s;
+    r.y = v.y * s;
+    return r;
+}
+static inline Vec2_743C operator+(const Vec2_743C &a, const Vec2_743C &b) {
+    Vec2_743C r;
+    r.x = a.x + b.x;
+    r.y = a.y + b.y;
+    return r;
+}
 static inline Vec2_743C lerpVec2_743C(const Vec2_743C &a, const Vec2_743C &b, float t) {
     Vec2_743C r;
     r.y = a.y + t * (b.y - a.y);
