@@ -402,15 +402,34 @@ extern double zeroDoubleConst;
 #pragma ppc_psq_save off
 #pragma cplusplus on
 extern "C" void updateNodeTransform(void *);
-extern "C" void evaluateMovePathPosition(void *arg0, float *arg1)
+/* Evaluate the camera's move path for the current frame (per-frame update of a
+ * camera that follows the move record at +0x2700).
+ *
+ * One segment of the record's path is described by three control vectors per
+ * component plus the tick stamps of the key at +0x4 and the segment end at
+ * +0x9E:
+ *   1. predictedPos - the three components of the acceleration-integrated
+ *      position, i.e. where the curve segment ends (integrateAccelerationAxis
+ *      with the acceleration at +0x1E/+0x22/+0x26 and the segment ends at
+ *      +0x2708 and +0x272C of the camera).
+ *   2. The quadratic Lagrange basis weights weightX/weightY/weightZ for the
+ *      segment's time nodes (0, a, b) evaluated at the current time (the
+ *      double terms above each weight are the basis numerators/denominators).
+ *   3. basisPos - the record's three stored vector sets at +0x6B/+0x6F/+0x73,
+ *      +0xB8/+0xBC/+0xC0 and +0x1E/+0x22/+0x26 blended with those weights.
+ *
+ * The body position (+0x60) is lerped towards predictedPos and the up vector
+ * (+0x118) towards basisPos with the blend factor at blendOut[1], then the node
+ * transform is rebuilt. */
+extern "C" void evaluateMovePathPosition(void *self, float *blendOut)
 {
-  char *p = (0, (char *) arg0);
-  int k = gFrameCount;
-  float t[3];
-  float out0[3];
-  float outA[3];
-  float outB[3];
-  float a0;
+  char *cam = (0, (char *) self);
+  int nowTick = gFrameCount;
+  float predictedPos[3];
+  float basisPos[3];
+  float newBodyPos[3];
+  float newUpPos[3];
+  float segmentTime;
   double a;
   double b;
   double c;
@@ -423,51 +442,51 @@ extern "C" void evaluateMovePathPosition(void *arg0, float *arg1)
   double dk;
   double kb;
   double da;
-  double xden;
-  double xnum;
+  double xDenom;
+  double xNum;
   double ka;
-  double ynum;
-  double znum;
-  double yden;
-  a0 = tickGapToTime(k, *((int *) ((*((char **) (p + 0x2700))) + 4)));
-  t[0] = integrateAccelerationAxis(*((float *) ((*((char **) (p + 0x2700))) + 0x1e)), *((float *) (p + 0x2708)), *((float *) (p + 0x272c)), a0);
-  t[1] = integrateAccelerationAxis(*((float *) ((*((char **) (p + 0x2700))) + 0x22)), *((float *) (p + 0x270c)), *((float *) (p + 0x2730)), a0);
-  t[2] = integrateAccelerationAxis(*((float *) ((*((char **) (p + 0x2700))) + 0x26)), *((float *) (p + 0x2710)), *((float *) (p + 0x2734)), a0);
-  a = tickGapToTime(*((int *) ((*((char **) (p + 0x2700))) + 0x51)), *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
-  b = tickGapToTime(*((int *) ((*((char **) (p + 0x2700))) + 4)), *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
-  c = tickGapToTime(k, *((int *) ((*((char **) (p + 0x2700))) + 0x9e)));
+  double yNum;
+  double zNum;
+  double yDenom;
+  segmentTime = tickGapToTime(nowTick, *((int *) ((*((char **) (cam + 0x2700))) + 4)));
+  predictedPos[0] = integrateAccelerationAxis(*((float *) ((*((char **) (cam + 0x2700))) + 0x1e)), *((float *) (cam + 0x2708)), *((float *) (cam + 0x272c)), segmentTime);
+  predictedPos[1] = integrateAccelerationAxis(*((float *) ((*((char **) (cam + 0x2700))) + 0x22)), *((float *) (cam + 0x270c)), *((float *) (cam + 0x2730)), segmentTime);
+  predictedPos[2] = integrateAccelerationAxis(*((float *) ((*((char **) (cam + 0x2700))) + 0x26)), *((float *) (cam + 0x2710)), *((float *) (cam + 0x2734)), segmentTime);
+  a = tickGapToTime(*((int *) ((*((char **) (cam + 0x2700))) + 0x51)), *((int *) ((*((char **) (cam + 0x2700))) + 0x9e)));
+  b = tickGapToTime(*((int *) ((*((char **) (cam + 0x2700))) + 4)), *((int *) ((*((char **) (cam + 0x2700))) + 0x9e)));
+  c = tickGapToTime(nowTick, *((int *) ((*((char **) (cam + 0x2700))) + 0x9e)));
   d = c + c;
   ab = a - b;
   ak = a - zeroDoubleConst;
   dk = d - zeroDoubleConst;
   da = d - a;
-  xden = ak * ab;
-  xnum = dk - b;
+  xDenom = ak * ab;
+  xNum = dk - b;
   ka = zeroDoubleConst - a;
   kb = zeroDoubleConst - b;
-  ynum = da - b;
-  znum = dk - a;
-  yden = ka * kb;
-  x = xnum / xden;
-  y = ynum / yden;
-  z = znum / ((b - zeroDoubleConst) * (b - a));
+  yNum = da - b;
+  zNum = dk - a;
+  yDenom = ka * kb;
+  x = xNum / xDenom;
+  y = yNum / yDenom;
+  z = zNum / ((b - zeroDoubleConst) * (b - a));
   {
-    char *data = *((char **) (p + 0x2700));
-    out0[0] = (((*((float *) (data + 0x6b))) * x) + ((*((float *) (data + 0xb8))) * y)) + ((*((float *) (data + 0x1e))) * z);
-    data = *((char **) (p + 0x2700));
-    out0[1] = (((*((float *) (data + 0xbc))) * ((double) ((float) y))) + ((*((float *) (data + 0x6f))) * x)) + ((*((float *) (data + 0x22))) * z);
-    data = *((char **) (p + 0x2700));
-    out0[2] = (((*((float *) (data + 0xc0))) * y) + ((0, (*((float *) (data + 0x73))) * x))) + (z * (*((float *) (data + 0x26))));
+    char *moveRec = *((char **) (cam + 0x2700));
+    basisPos[0] = (((*((float *) (moveRec + 0x6b))) * x) + ((*((float *) (moveRec + 0xb8))) * y)) + ((*((float *) (moveRec + 0x1e))) * z);
+    moveRec = *((char **) (cam + 0x2700));
+    basisPos[1] = (((*((float *) (moveRec + 0xbc))) * ((double) ((float) y))) + ((*((float *) (moveRec + 0x6f))) * x)) + ((*((float *) (moveRec + 0x22))) * z);
+    moveRec = *((char **) (cam + 0x2700));
+    basisPos[2] = (((*((float *) (moveRec + 0xc0))) * y) + ((0, (*((float *) (moveRec + 0x73))) * x))) + (z * (*((float *) (moveRec + 0x26))));
   }
-  lerpVec3(outA, p + 0x60, t, arg1 + 1);
-  *((float *) (p + 0x60)) = outA[0];
-  *((float *) (p + 0x64)) = outA[1];
-  *((float *) (p + 0x68)) = outA[2];
-  updateNodeTransform(arg0);
-  lerpVec3(outB, p + 0x118, out0, arg1 + 1);
-  *((float *) (p + 0x118)) = outB[0];
-  *((float *) (p + 0x11c)) = outB[1];
-  *((float *) (p + 0x120)) = outB[2];
+  lerpVec3(newBodyPos, cam + 0x60, predictedPos, blendOut + 1);
+  *((float *) (cam + 0x60)) = newBodyPos[0];
+  *((float *) (cam + 0x64)) = newBodyPos[1];
+  *((float *) (cam + 0x68)) = newBodyPos[2];
+  updateNodeTransform(self);
+  lerpVec3(newUpPos, cam + 0x118, basisPos, blendOut + 1);
+  *((float *) (cam + 0x118)) = newUpPos[0];
+  *((float *) (cam + 0x11c)) = newUpPos[1];
+  *((float *) (cam + 0x120)) = newUpPos[2];
 }
 #pragma ppc_psq_save reset
 #pragma cplusplus reset
