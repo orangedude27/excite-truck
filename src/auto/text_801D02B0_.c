@@ -26,7 +26,7 @@ extern SurfObj *getValueFile(char *);
 extern SurfObj *getQuietValueFile(char *);
 extern void releaseValueFile(SurfObj *);
 extern int sprintf(char *, const char *, ...);
-extern char s_key_grip, lbl_8055AB60, lbl_8055AB68, lbl_8055AB70, lbl_8055AB78;
+extern char s_key_grip, s_key_slip, lbl_8055AB68, lbl_8055AB70, lbl_8055AB78;
 typedef struct { float f[3]; signed char b0; unsigned char b1; short pad; int i; } SurfRec;
 static SurfRec s_surfaceRecs[8] = {
     { { 1.0f, 1.0f, 0.0f }, 1, 0, 0, 0 },
@@ -78,7 +78,7 @@ extern "C" void initSurfaceRecTable(void) {
         }
         if (item != 0) {
             rec->f[0] = item->getFloat(&s_key_grip, rec->f[0]);
-            rec->f[1] = item->getFloat(&lbl_8055AB60, rec->f[1]);
+            rec->f[1] = item->getFloat(&s_key_slip, rec->f[1]);
             rec->f[2] = item->getFloat(&lbl_8055AB68, rec->f[2]);
             rec->b0 = item->getInt(&lbl_8055AB70, rec->b0);
             rec->b1 = item->getInt(&lbl_8055AB78, rec->b1);
