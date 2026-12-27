@@ -623,7 +623,7 @@ extern "C" Vec3i getModelEffectVector(void **__restrict modelOwner, s32 featureI
         virtual void f8();
         virtual void f9();
         virtual void f10();
-        virtual Vec3i_80287F90 getNamedVector(const char *);
+        virtual Vec3i getNamedVector(const char *);
     };
 #define kUnsupportedModel sModelNoFeatureMsg /* "efx: this model doesn't support '%s'" */
     /* RealName: GetModelEffectVector. Fetch the requested feature of the model
