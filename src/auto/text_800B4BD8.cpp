@@ -11575,13 +11575,13 @@ extern "C" s32 getTaskCachedEntry(void *volume, void *outEntry) {
     }
     if (cacheSlot == 4) {
         {
-            struct VfMgr { u8 pad[0x80]; CacheEnt ent[4]; };
-            VfMgr *mgr = (VfMgr *)vfManagerBlock;
+            struct TaskTable { u8 pad[0x80]; CacheEnt taskCache[4]; };
+            TaskTable *table = (TaskTable *)vfManagerBlock;
             s32 key = taskKey;
             s32 entSlot;
             for (entSlot = 1; entSlot < 4; entSlot++) {
-                mgr->ent[entSlot].flag &= 1;
-                if (mgr->ent[entSlot].flag && key == mgr->ent[entSlot].key) {
+                table->taskCache[entSlot].flag &= 1;
+                if (table->taskCache[entSlot].flag && key == table->taskCache[entSlot].key) {
                     taskKnown = 1;
                     goto found_done;
                 }
