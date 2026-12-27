@@ -434,8 +434,7 @@ s32 getStatBaseValueFieldAddr(s32 recordAddr);
     return *(f32 *)((s32 (*)(s32))statCurrentValueFieldAddr)(record);
 }
 
-extern void setResourceOverrideField();
-extern void setResourceOverrideField(void *arg0, s32 arg1);
+extern void setResourceOverrideField(void *record, s32 value);
 typedef void (*ResourceFieldSetter)(s32, s32);
 /* Store the bit pattern of `value` as an override value in the resource record. */
 void setResourceFloatOverride(s32 record, f32 value) {
