@@ -671,7 +671,7 @@ void *drCreateLinearTexture(void *arg0, void *arg1)
 #pragma pop
 
 #pragma use_lmw_stmw off
-void fn_802D81C4(void *arg0, int arg1) {
+void prepareC4TextureForGx(void *arg0, int arg1) {
   unsigned char *s2 = *((unsigned char **) (((char *) arg0) + 0x2C));
   unsigned char *p = *((unsigned char **) ((*((unsigned char **) (((char *) arg0) + 0x2C))) + 4));
   int height = *((int *) (((char *) arg0) + 0x28));
@@ -831,7 +831,7 @@ void drTexCacheShutdown(void) {
     sDrTexRecordPool = 0;
 }
 
-extern void fn_802D81C4(void *, int);
+extern void prepareC4TextureForGx(void *, int);
 extern void prepareC8TextureForGx(void *, int);
 #pragma processor 603
 void drPrepareTexRequest(void *arg0, int arg1) {
@@ -848,7 +848,7 @@ t=p[8]; p[8]=p[11]; p[11]=t;
 t=p[9]; p[9]=p[10]; p[10]=t;
 if (*(int *)(p+8) != 0) *(unsigned char **)(p+8) = p + *(int *)(p+8);
 kind=*(unsigned int *)arg0;
-if (kind == 0x40 || kind == 0) fn_802D81C4(arg0,arg1);
+if (kind == 0x40 || kind == 0) prepareC4TextureForGx(arg0,arg1);
 else if (kind == 0x41 || kind == 1) prepareC8TextureForGx(arg0,arg1);
 }
 extern void *drCreatePaletteTexture(void *, void *);
