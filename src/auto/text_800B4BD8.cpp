@@ -9977,8 +9977,8 @@ done:
     return 0;
 }
 #pragma pop
-/* Split a VFiPF path into its drive/directory outputs with wildcards disabled
- * (the vfPathSplitDriveAndNameAllowWildcards twin passes 1 to allow them). */
+/* Split a VFiPF path into its drive/directory outputs with wildcards disabled;
+   * the vfPathSplitDriveAndNameAllowWildcards twin passes 1 to allow '*'/'?'. */
 extern "C" void vfPathSplitDriveAndName(s32 path, s32 outDrive, s32 outDir) {
     VFiPFPATH_SplitDriveAndName(path, outDrive, outDir, 0);
 }
