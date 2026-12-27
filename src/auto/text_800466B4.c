@@ -222,8 +222,8 @@ extern f32 lbl_80560BF0;
    moving (kp->sec_nrm points from kobj_regular[0] to [1]) and 2 is returned;
    0 when no pair scored under F_TWO. The SDK's select_2obj_continue
    (src/review_KPAD.c), called from read_kpad_dpd. */
-s32 select_2obj_continue(void *arg0) {
-    KPADInsideStatus *kp = (KPADInsideStatus *)arg0;
+s32 select_2obj_continue(void *kpStatus) {
+    KPADInsideStatus *kp = (KPADInsideStatus *)kpStatus;
     KPADObject *op1End;
     KPADObject *op2End;
     KPADObject *op1;
