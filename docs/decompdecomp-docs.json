@@ -1748,6 +1748,45 @@
     }
    }
   },
+  "surface-records-the-surftype-val-trksurf-val-tables-and-the": {
+   "title": "Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/surface-records-the-surftype-val-trksurf-val-tables-and-the.md",
+   "updated_at": 1798402502.3293054,
+   "open_to_agents": true,
+   "sha256": "804693da37d8144206d7c38b7480f65c4b0c07e3065cd9602a70a70eb213b770",
+   "cites": {
+    "clearSurfaceRecInitFlag": {
+     "code": "",
+     "matched": true
+    },
+    "getQuietValueFile": {
+     "code": "",
+     "matched": true
+    },
+    "getValueFile": {
+     "code": "",
+     "matched": true
+    },
+    "initSurfaceRecTable": {
+     "code": "",
+     "matched": true
+    },
+    "releaseValueFile": {
+     "code": "",
+     "matched": true
+    },
+    "surfaceRecAt": {
+     "code": "",
+     "matched": true
+    },
+    "surfaceTypeFromName": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor": {
    "title": "Tagged debug heap: ring block layout, allocation sources, free thunks and the MemStream cursor",
    "topic": "other",
