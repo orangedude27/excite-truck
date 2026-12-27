@@ -3,7 +3,7 @@
 
 #include <types.h>
 
-extern void *lbl_8055D3A0;
+extern void *sTrackEffectDtorRecord;
 extern s32 lbl_8055D3A8;
 extern s32 lbl_8055D3AC;
 extern s32 gTrackEffectNames[];
@@ -17,7 +17,7 @@ void initTrackEffectState(void)
   register char c asm("r0");
   s32 v;
   s32 *p;
-  fn_8000D838(&lbl_8055D3A0);
+  fn_8000D838(&sTrackEffectDtorRecord);
   p = gTrackEffectNames + 1;
   gTrackEffectNames[0] = 0;
   v = 0x7B;
