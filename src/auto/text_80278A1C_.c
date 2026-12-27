@@ -206,9 +206,9 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
     car->count = 0;
     f32 scale = 0.0254f;
     {
-      Element_80278A64 *bone;
-      Res_80279004 *boneRes;
-      Res_80279004 *layoutRes;
+              BoneElement *bone;
+        LayoutRes *boneRes;
+        LayoutRes *layoutRes;
       s32 i;
       bone = car->elems;
       car->unk4 = 0;
