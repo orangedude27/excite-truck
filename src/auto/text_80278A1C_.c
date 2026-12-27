@@ -370,8 +370,8 @@ extern "C" void* loadCarResource(s32 name, s32 arg1) {
     }
     loadCarBoneLayout((CarObject*)resource, (LayoutFile*)boneFile, (LayoutFile*)boneModFile, (s32)resourceName);
     memset(resource + 0x2138, 0, 0x300);
-    if (((File_Vtable_80279004*)boneFile)->hasRes(boundsResourceName) != 0) {
-        boundsRes = ((File_Vtable_80279004*)boneFile)->getRes(boundsResourceName);
+    if (((LayoutFileVtable*)boneFile)->hasRes(boundsResourceName) != 0) {
+        boundsRes = ((LayoutFileVtable*)boneFile)->getRes(boundsResourceName);
         boundsDst = resource;
         for (boundIndex = 0; boundIndex < 0x20; boundIndex++) {
             sprintf(boundKey, minBoundKeyFormat, boundIndex);
