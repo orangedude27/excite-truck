@@ -114,15 +114,15 @@ extern double sSeedModulusA, sSeedModulusB, sSeedModulusD, sSeedModulusM, sSeedM
    the block initialized. */
 void initRngStateBlock(void *rngState, int seedA, int seedB)
 {
-  RngState *rng = (RngState *)rngState;
+  RngState *state = (RngState *)rngState;
   int a = (int)(float)fmodThunk((float)seedA / sSeedDivisorA, sSeedModulusA) + 2;
   int b = (int)(float)fmodThunk((float)seedA, sSeedModulusA) + 2;
   int c = (int)(float)fmodThunk((float)seedB / sSeedDivisorB, sSeedModulusB) + 1;
   int d = (int)(float)fmodThunk((float)seedB, sSeedModulusD);
   int i;
   int j;
-  float temp;
-  for (i = 0; i <= 96; i++)
+  float nextD;
+  for (i = 0; i <= RNG_LAST_INDEX; i++)
   {
     float total = 0.0f;
     float v = 0.5f;
@@ -135,8 +135,8 @@ void initRngStateBlock(void *rngState, int seedA, int seedB)
       do { a = b;
       b = c;
       c = m;
-      temp = 53.0f * (float)d + 1.0f;
-      d = (int)(float)fmodThunk(temp, sSeedModulusD);
+      nextD = 53.0f * (float)d + 1.0f;
+      d = (int)(float)fmodThunk(nextD, sSeedModulusD);
       if ((float)fmodThunk((float)(d * m), sSeedModulusTest) >= 32.0f)
       {
         total += v;
@@ -147,14 +147,14 @@ void initRngStateBlock(void *rngState, int seedA, int seedB)
     }
     while (j <= 23);
     }
-    rng->table[i] = total;
+    state->table[i] = total;
   }
-  rng->acc = 362436.0f / 16777216.0f;
-  rng->lag = 7654321.0f / 16777216.0f;
-  rng->wrap = 16777213.0f / 16777216.0f;
-  rng->index0 = 96;
-  rng->index1 = 32;
-  rng->initialized = 1;
+  state->acc = 362436.0f / 16777216.0f;
+  state->lag = 7654321.0f / 16777216.0f;
+  state->wrap = 16777213.0f / 16777216.0f;
+  state->index0 = RNG_LAST_INDEX;
+  state->index1 = 32;
+  state->initialized = 1;
 }
 #pragma pop
 /* Advance one RNG state block by a subtract-with-borrow step and return the next
