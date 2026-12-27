@@ -639,10 +639,11 @@ int readOptionsFile(int path, int ignoreVersion, int wantSection) {
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
+/* Find the option with this section and key in the options table: on a hit return 1
+ * with its OptionEntry in *outEntry; otherwise append a zero-initialized entry (key
+ * copied in, truncated at 0x13 chars) and return 0. When the table is full, *outEntry
+ * gets the first entry so callers still have somewhere to write. */
 int findOrAddOption(void **outEntry, int section, int key) {
-    /* Options_FindOrAdd: find the option with this section and key in the options
-     * table. Returns 1 with its OptionEntry in *outEntry, or appends a new
-     * zero-initialized entry and returns 0 when it is missing. */
     register int entryOffset;
     register int entryIndex;
     register OptionTable *options;
