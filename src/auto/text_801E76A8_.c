@@ -92,7 +92,6 @@ void *deleteGenericDrawListThunk(void *world) {
     addDrawListVertex(buf, id, emit, x, y, z, u, v);
 }
 
-/* Tail-call wrapper for GenericDrawList draw. */
 /* Tail-call thunk for drawGenericDrawList. */ void drawGenericDrawListThunk(void) {
     drawGenericDrawList();
 }
