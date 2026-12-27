@@ -1824,7 +1824,7 @@ void resetMessageState(void) {
 #undef s_quadCount
 
 extern void computeLayoutRegionInsets(s32 *, s32 *, s32 *, s32 *);
-extern s32 lbl_8055D4A0;
+extern s32 sLayoutPlayerCount;
 extern s8 lbl_8055D4A4;
 extern f32 gFloatZero, lbl_80560290, lbl_805602F4, lbl_805602FC;
 extern f32 lbl_80560320, lbl_80560324, lbl_80560328, lbl_8056032C;
@@ -1842,7 +1842,7 @@ void setupSplitScreenLayouts(s32 numPlayers)
     s32 count;
     s32 divY, divX;
 
-    lbl_8055D4A0 = numPlayers;
+    sLayoutPlayerCount = numPlayers;
     computeLayoutRegionInsets(&insetTop, &insetBottom, &insetLeft, &insetRight);
     fLeft = (f32)insetLeft;
     fRight = (f32)insetRight;
@@ -1906,7 +1906,7 @@ void setupSplitScreenLayouts(s32 numPlayers)
         gScreenLayoutBox[2] = 160.0f - fRight;
     }
 
-    count = lbl_8055D4A0;
+    count = sLayoutPlayerCount;
     divY = ((count > 1) + 1) * 2;
     divX = ((count > 2) + 1) * 2;
     for (i = 0; i < count; i++) {
