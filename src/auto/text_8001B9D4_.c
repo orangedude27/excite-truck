@@ -773,7 +773,7 @@ typedef s32 *(*StatTypeGetter)(void);
 #pragma scheduling invalid_target
 s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
     extern char sRealStatInvalidCompareFmt[];
-    extern char lbl_80558CA4;
+    extern char s_fmtFloat1;
     extern char lbl_80558CAC;
     extern char lbl_80558CB4;
     extern char lbl_80558CBC;
@@ -804,7 +804,7 @@ s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
         default:
             ((void (*)(const char *, ...))Abend_Panic)(msgBase + 0x218, optionId & 0x1FC00);
         case 0x4000:
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CA4, f);
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &s_fmtFloat1, f);
             break;
         }
         break;
