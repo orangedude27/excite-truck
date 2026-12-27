@@ -190,21 +190,25 @@ void assignCreditsItemType(void *item, int itemType) {
 
 #pragma cplusplus on
 extern void *operator new(unsigned long, void *);
+enum {
+    CREDITS_ITEM_EMPTY = 0x7B  /* placeholder item: only the "empty name" pointer, no data, no flags */
+};
+
 #pragma push
 /* Initializes one 0x14-byte credits page item as a blank placeholder ("empty name" pointer at +0,
  * type 0x7B = "nothing yet", no data and no flags), so a page slot that no .val entry filled in
  * still has a valid item type.  The real constructors (initCreditsEffectItem, ...) overwrite it. */
-void initCreditsPageItem(void *arg0) {
+void initCreditsPageItem(void *itemRaw) {
     struct CreditsMenuItem {
-        void *name;
-        int type;
-        void *data;
-        int a;
-        int b;
+        void *name;   /* +0x00 */
+        int type;     /* +0x04 */
+        void *data;   /* +0x08 */
+        int a;        /* +0x0C */
+        int b;        /* +0x10 */
     };
-    struct CreditsMenuItem *item = (struct CreditsMenuItem *)arg0;
+    struct CreditsMenuItem *item = (struct CreditsMenuItem *)itemRaw;
     item->name = &creditsEmptyName;
-    item->type = 0x7b;
+    item->type = CREDITS_ITEM_EMPTY;
     item->data = 0;
     item->a = 0;
     item->b = 0;
