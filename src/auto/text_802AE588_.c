@@ -84,7 +84,7 @@ extern void fn_802BE7F8(void);
 extern void fn_802B40F8(void);
 extern void initTrisDebugAndBlockPool(void);
 extern void setupSwlMapLightmap(void);
-extern void fn_802B1E28(void);
+extern void initMaterialNodePool(void);
 extern void initUMat(void);
 extern void loadMatMapLayers(void);
 extern void loadRoadOpacityTexture(void);
@@ -292,7 +292,7 @@ void initObjectGridPool(void);
     fn_802B40F8();
     initTrisDebugAndBlockPool();
     setupSwlMapLightmap();
-    fn_802B1E28();
+    initMaterialNodePool();
     initUMat();
     loadMatMapLayers();
     loadRoadOpacityTexture();
@@ -1582,8 +1582,7 @@ extern "C" s32 fn_802B04D4(void *arg0) {
     if ((u8)sCrystalMode != 0) {
         return queryGroundHeight(*(f32 *)arg0, *(f32 *)((char *)arg0 + 8)) < lbl_80564BB0;
     }
-    mode = (s32)gWaterLayerMode;
-    if (mode >= 0) {
+    if ((s32)gWaterLayerMode >= 0) {
         var_r0 = 0;
         temp_f2 = playAreaHalfExtent;
         temp_f0 = gridCellSize;

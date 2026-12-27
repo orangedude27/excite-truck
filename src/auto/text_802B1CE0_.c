@@ -130,7 +130,7 @@ int stricmp(const char *, const char *);
     return stricmp((char *)&kObjectName, ((UMatNamedItem *)matItem)->getName()) == 0;
 }
 
-extern "C" void fn_802B1E28(void)
+extern "C" void initMaterialNodePool(void)
 {
     struct Data {
         int pad[5];
@@ -185,7 +185,7 @@ extern "C" void fn_802B1E28(void)
 #pragma cplusplus reset
 #pragma pop
 /* No-op destructor passed to constructNewArray for the data-block array built by the
- * material pool init (fn_802B1E28): data blocks need no teardown. */
+ * material pool init (initMaterialNodePool): data blocks need no teardown. */
 void releaseMaterialDataBlock(void) {}
 
 /* Deleting destructor for a material node-pool element: zeroes the node's three
