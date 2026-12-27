@@ -568,52 +568,17 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
         DrawList_endMeshPass();
     }
 }
-#pragma pop
-void fn_802039CC(s32 arg0, struct lbl_80488B88_t *arg1)
-{
-  s32 *dest;
-  s32 w0;
-  s32 w1;
-  s32 w2;
-  s32 w3;
-  s32 w4;
-  s32 w5;
-  s32 w6;
-  s32 w7;
-  s32 w8;
-  s32 w9;
-  s32 w10;
-  unsigned short w11;
-  lbl_8055ED1C = -1;
-  DrawList_ResetAndBeginMode2(-1);
-  w0 = arg1->w[0];
-  w1 = arg1->w[1];
-  w2 = arg1->w[2];
-  w3 = arg1->w[3];
-  w4 = arg1->w[4];
-  w6 = arg1->w[6];
-  w7 = arg1->w[7];
-  w8 = arg1->w[8];
-  w9 = arg1->w[9];
-  w11 = arg1->w[11];
-  w5 = arg1->w[5];
-  w10 = arg1->w[10];
-  dest = &lbl_80488B88.w[0];
-  *(dest++) = w0;
-  *(dest++) = w1;
-  *(dest++) = w2;
-  *(dest++) = w3;
-  *(dest++) = w4;
-  *(dest++) = w5;
-  *(dest++) = w6;
-  *(dest++) = w7;
-  *(dest++) = w8;
-  *(dest++) = w9;
-  *(dest++) = w10;
-  *dest = w11;
-  queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
-  DrawList_RestoreNormalMode();
+#pragma push
+#pragma scheduling reset
+#pragma processor reset
+void fn_802039CC(s32 arg0, const struct lbl_80488B88_t *arg1) {
+    lbl_8055ED1C = -1;
+    DrawList_ResetAndBeginMode2(-1);
+    lbl_80488B88 = *arg1;
+    queryNearbyMapMeshes((void *)(arg0 + 0x24), (float (*)(int, int, int, short, float, float, float))fn_802036E4);
+    DrawList_RestoreNormalMode();
 }
+#pragma pop
 void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
     f32 var_f0;
     f32 var_f1;
