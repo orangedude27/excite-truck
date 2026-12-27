@@ -11,7 +11,7 @@ extern double mslSqrt(float);
 extern double atan2Thunk(float, float);
 extern const float slerpZeroConst;
 extern const float slerpMinusOneConst;
-extern const float lbl_805612C0;
+extern const float slerpOneConst;
 extern float s_floatEpsilon[];
 #define s_floatEpsilon s_floatEpsilon[0]
 
@@ -38,7 +38,7 @@ void slerpQuat(float *out, float *a, const float *b, float t)
     a[3] = a[3] * slerpMinusOneConst;
   }
   {
-    float tmp = (float)__fabs(lbl_805612C0 - d * d);
+    float tmp = (float)__fabs(slerpOneConst - d * d);
     s = mslSqrt(tmp);
   }
   if ((float)__fabs(s) < s_floatEpsilon)
@@ -54,8 +54,8 @@ void slerpQuat(float *out, float *a, const float *b, float t)
     return;
   }
   ang = atan2Thunk(s, d);
-  s = lbl_805612C0 / s;
-  w = (float)sin((lbl_805612C0 - t) * ang);
+  s = slerpOneConst / s;
+  w = (float)sin((slerpOneConst - t) * ang);
   w = s * w;
   u = (float)sin(t * ang);
   u = s * u;
@@ -74,7 +74,7 @@ void slerpQuat(float *out, float *a, const float *b, float t)
   s = out[3] * out[3] + out[2] * out[2] + out[1] * out[1] + out[0] * out[0];
   if (!((float)__fabs(s) <= s_floatEpsilon))
   {
-    s = lbl_805612C0 / (float)mslSqrt(s);
+    s = slerpOneConst / (float)mslSqrt(s);
     out[0] = out[0] * s;
     out[1] = out[1] * s;
     out[2] = out[2] * s;
