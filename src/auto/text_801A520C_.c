@@ -935,14 +935,15 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
           if (chargeFrames > 4)
           {
             chargeScale = 1.0f;
-            *((float *) (((char *) hop) + 8)) = sCurrentGameTime;
+            *((float *) (((char *) hop) + 8)) = sCurrentGameTime;     /* hop+8: time of this launch */
+            /* charge ramp: clamp(1 - speedRatio, 0, 1) - a slow truck gets a full kick */
             chargeScale = (chargeScale < (chargeScale - speedRatio)) ? (chargeScale) : (chargeScale - speedRatio);
             chargeScale = (chargeScale > 0.0f) ? (chargeScale) : (0.0f);
-            hopImpulse = *((float *) (((char *) body) + 0xD4));
+            hopImpulse = *((float *) (((char *) body) + 0xD4));        /* body+0xD4: mass-derived scale */
             hopImpulse = chargeScale * hopImpulse;
-            *((int *) hop) = 0;
-            *((float *) (((char *) hop) + 4)) = 9.81f * hopImpulse;
-            while ((--(*((int *) (((char *) hop) + 0xC)))) != 0)
+            *((int *) hop) = 0;                                        /* hop+0: request satisfied */
+            *((float *) (((char *) hop) + 4)) = 9.81f * hopImpulse;    /* hop+4: upward launch impulse */
+            while ((--(*((int *) (((char *) hop) + 0xC)))) != 0)       /* burn the remaining charge frames */
             {
               applyHopForce(hop, body);
             }
