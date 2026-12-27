@@ -447,7 +447,7 @@ extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32 *);
 extern "C" s32 VFiPFCODE_CP932_isOEMMBchar(s32, s32);
 extern "C" s16 cp932OemCharWidth(s32);
 extern "C" s16 cp932UnicodeCharWidth(s32);
-extern "C" s32 fn_800B72E4(void);
+extern "C" s32 cp932IsUnicodeMBchar(void);
 extern "C" void initVolumeLock(void *);
 extern "C" void __AXDSPInitCallback_800B7860(void);
 extern "C" void initVfFileSystemThunk(void);
@@ -11354,7 +11354,7 @@ done:
     vfManagerBlock[0x50 / 4] = (s32)cp932OemCharWidth;
     vfManagerBlock[0x54 / 4] = (s32)VFiPFCODE_CP932_isOEMMBchar;
     vfManagerBlock[0x58 / 4] = (s32)cp932UnicodeCharWidth;
-    vfManagerBlock[0x5C / 4] = (s32)fn_800B72E4;
+    vfManagerBlock[0x5C / 4] = (s32)cp932IsUnicodeMBchar;
 
     for (volumeIndex = 0; volumeIndex < 0x1A; volumeIndex++)
         vfMemset((const char *)((u8 *)&vfManagerBlock[0xA0 / 4] + volumeIndex * 0x1FC8), 0, 0x1FC8);
@@ -12179,7 +12179,7 @@ extern "C" s32 VFiPFCODE_CP932_Unicode2OEM(s32, u32*);
 extern "C" s32 divideWidth(s32, u16*, s16*);
 /* CP932 code-conversion callback installed in the codec table at
  * vfManagerBlock+0x5C; this implementation reports a default of 0. */
-extern "C" s32 fn_800B72E4(void) { return 0; }
+extern "C" s32 cp932IsUnicodeMBchar(void) { return 0; }
 
 extern "C" s32 VFiPFAPI_ParseOpenModeString(char *modeString) {
     s32 flags;

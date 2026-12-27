@@ -25,5 +25,5 @@
 
 #define VFiPFCODE_CP932_OEMCharWidth cp932OemCharWidth
 #define VFiPFCODE_CP932_UnicodeCharWidth cp932UnicodeCharWidth
-#define VFiPFCODE_CP932_isUnicodeMBchar fn_800B72E4
+#define VFiPFCODE_CP932_isUnicodeMBchar cp932IsUnicodeMBchar
 #endif
