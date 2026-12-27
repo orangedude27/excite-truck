@@ -1162,7 +1162,7 @@ extern void setCreditsValFileName(void *);
 extern int runDescriptorUiFlow();
 extern char creditsPageItemsTag[], aCreditsValName[];
 __declspec(section ".sdata") extern char creditsItemEntryName[];
-__declspec(section ".sdata") extern char lbl_8055C4A0[];
+__declspec(section ".sdata") extern char creditsLayoutEntryName[];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
@@ -1218,7 +1218,7 @@ extern "C" int showCreditsPage(void *valueList) {
     initCreditsRefItem((char *)pageItems + itemCount++ * 0x14);
     initQuitHotkeyCreditsItem((char *)pageItems + itemCount * 0x14);
     dialogParams[0] = 0; dialogParams[1] = 0; dialogParams[2] = 0; dialogParams[3] = 0; dialogParams[4] = 0;
-    dialogParams[0] = ((ValList *)valueList)->find(lbl_8055C4A0);
+    dialogParams[0] = ((ValList *)valueList)->find(creditsLayoutEntryName);
     dialogParams[1] = (int)pageItems;
     setCreditsValFileName(aCreditsValName);
     dialogResult = ((int (*)(int *, int, int, int))runDescriptorUiFlow)(dialogParams, -999, -999, 1);
