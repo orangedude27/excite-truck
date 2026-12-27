@@ -847,9 +847,14 @@ extern float oneConstantFloat;
 /* Build the particle-emission parameters for one effect: the count is the entry's
    base plus a per-width amount, the spawn point is the event's emitter position
    plus an entry offset, the direction is scaled by the entry's direction factors,
-   and data[6..9] hold four jitter ranges; width = min(1.0, entry[1] * |direction|)
-   scales the count and jitter.  Consumed by emitEffectParticles/spawnEffectObject. */
-extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *entry, const EffectEventParams *event)
+       and data[6..9] hold four jitter ranges; width = min(1.0, tableEntry[1] * |direction|)
+    scales the count and jitter.  Consumed by emitEffectParticles/spawnEffectObject.
+
+   Track-effect table entry (gTrackEffectTable row, floats):
+     [1] width scale   [2] base particle count   [3] extra count at full width
+     [4..5] position offset   [6..7] start-jitter range   [8..9] end-jitter range
+     [10..11] end-jitter range   [12..14] spawn offset   [15..16] direction scale */
+extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *tableEntry, const EffectEventParams *event)
 {
   struct Vec3Helper {
     static inline void set(float *dst, float a, float b, float c) {
@@ -858,18 +863,18 @@ extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *e
       dst[2] = c;
     }
   };
-  float span = entry[1] * PSVECMag(&event->values[3]);
+  float span = tableEntry[1] * PSVECMag(&event->values[3]);
   float width = oneConstantFloat;
   width = (width < span) ? (width) : (span);
-  result->count = (int) (entry[2] + (entry[3] * width));
-  result->data[0] = event->values[0] + entry[12];
-  result->data[1] = event->values[1] + entry[13];
-  result->data[2] = event->values[2] + entry[14];
-  Vec3Helper::set(&result->data[3], event->values[3] * entry[15], event->values[4] * entry[16], event->values[5] * entry[15]);
-  result->data[6] = entry[4] + (entry[6] * width);
-  result->data[7] = entry[5] + (entry[7] * width);
-  result->data[8] = entry[8] + (entry[10] * width);
-  result->data[9] = entry[9] + (entry[11] * width);
+  result->count = (int) (tableEntry[2] + (tableEntry[3] * width));
+  result->data[0] = event->values[0] + tableEntry[12];
+  result->data[1] = event->values[1] + tableEntry[13];
+  result->data[2] = event->values[2] + tableEntry[14];
+  Vec3Helper::set(&result->data[3], event->values[3] * tableEntry[15], event->values[4] * tableEntry[16], event->values[5] * tableEntry[15]);
+  result->data[6] = tableEntry[4] + (tableEntry[6] * width);
+  result->data[7] = tableEntry[5] + (tableEntry[7] * width);
+  result->data[8] = tableEntry[8] + (tableEntry[10] * width);
+  result->data[9] = tableEntry[9] + (tableEntry[11] * width);
 }
 #pragma opt_lifetimes reset
 extern "C" float randFloatBetween(float, float);
