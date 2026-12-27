@@ -1068,7 +1068,7 @@ extern void boundedSprintf(void *buffer, s32 size, const char *fmt, ...); /* snp
 extern s32 getRealCarRecordCount(void); /* number of real car records in the CarMgr table */
 extern void *getCarMgrEntryForSlot(s32 slot); /* CarMgr slot table -> car record, rank order */
 extern f32 rowBarWidth, listTopDrop, rowBarLift, rowBarHeight;
-extern f32 lbl_80560180, lbl_80560188;
+extern f32 listTextScale, lbl_80560188;
 extern const f32 rowSpacing, lbl_80560184, lbl_8056018C;
 extern const char lbl_80558930[4], lbl_80558934[6], lbl_80558940[8];
 
@@ -1076,7 +1076,7 @@ extern const char lbl_80558930[4], lbl_80558934[6], lbl_80558940[8];
  * (rowBarWidth, rowBarHeight), the list starts 24.0 below the screen top
  * (listTopDrop), rows step 54.0 (rowSpacing), the bar sits 21.6 above the
  * row line (rowBarLift) and the text 27.0 above it (rowBarHeight again),
- * list text scales by 1.5 (lbl_80560180), 100.0 turns seconds into
+ * list text scales by 1.5 (listTextScale), 100.0 turns seconds into
  * centiseconds (lbl_80560188), and the name column starts 85.0 or 135.0
  * right of the left column (lbl_80560184, lbl_8056018C). */
 
@@ -1141,7 +1141,7 @@ void drawAwardsList(void *screen) {
         textX = rowX + rowStep;
         if (flags & 1) {
             drawScaledText(-0x100, 0x41, (void *)lbl_80558930,
-                        lbl_80560180, textX, (rowY - rowGap) - textLift,
+                        listTextScale, textX, (rowY - rowGap) - textLift,
                         (void *)awardCar->displayValue);
             textX += nameAdvance;
         } else if (flags & 2) {
@@ -1154,11 +1154,11 @@ void drawAwardsList(void *screen) {
                 boundedSprintf(timeText, 8, lbl_80558940, seconds, centis);
             }
             drawScaledText(-0x100, 0x41, (void *)&percentSStr,
-                        lbl_80560180, textX, (rowY - rowGap) - textLift, timeText);
+                        listTextScale, textX, (rowY - rowGap) - textLift, timeText);
             textX += timeAdvance;
         } else {
             drawScaledText(-0x100, 0x41, (void *)&percentSStr,
-                        lbl_80560180, textX, (rowY - rowGap) - textLift,
+                        listTextScale, textX, (rowY - rowGap) - textLift,
                         formatOrdinalString(carSlot + 1, rankText));
             textX += nameAdvance;
         }
