@@ -68,7 +68,7 @@ extern char lbl_8033C980[];
 extern void *getContestSlotEntry(long);
 extern void Abend_Log(const char *, ...);
 extern void requestMp3Abort(void);
-extern float lbl_80563400;
+extern float trackMenuZero;
 extern void setMasterSoundVolume();
 extern void waitForMp3Abort();
 extern long clearTrackMusicRequest();
@@ -227,12 +227,10 @@ void trackMusicShufflePlayOrder(void)
     for (i = 0; i < gTrackMusicPlayOrder.m_count; i++)
     {
       long index = randomInt(6);
+      long temp = gTrackMusicPlayOrder.m_entries[i];
       long *e = gTrackMusicPlayOrder.m_entries;
-      long temp = e[i];
-      long *a = &e[i];
-      long *b = &e[index];
-      *a = *b;
-      *b = temp;
+      e[i] = e[index];
+      e[index] = temp;
     }
     gTrackMusicOrderCursor = 0;
   }
@@ -389,13 +387,15 @@ extern int findTrackMusicPathIndex(void *);
 #pragma scheduling invalid_target
 int getCurrentTrackMusicIndex(void) {
     void *p;
-    if (gTrackMusicPathList.m_count == 0) {
-        return ((int (*)(int))trackMusicNoneSong)(0);
-    } else if ((p = getCurrentTrackMusicPath()) != 0) {
-        return findTrackMusicPathIndex(p);
-    } else {
+    int count = ((int *)&gTrackMusicPathList)[1];
+    if (count == 0) {
         return ((int (*)(int))trackMusicNoneSong)(0);
     }
+    p = getCurrentTrackMusicPath();
+    if (p != 0) {
+        return findTrackMusicPathIndex(p);
+    }
+    return ((int (*)(int))trackMusicNoneSong)(0);
 }
 
 #pragma push
@@ -1040,7 +1040,7 @@ extern "C" void hudDrawWidgetPair(void *, void *, void *, long);
 extern "C" void DrawList_resetAlpha(void);
 extern "C" unsigned long strlen(const char *);
 extern char lbl_8033C940[];
-extern float lbl_80563400, lbl_80563404, lbl_80563408, lbl_8056340C;
+extern float trackMenuZero, lbl_80563404, lbl_80563408, lbl_8056340C;
 extern float lbl_80563410, lbl_80563414, lbl_80563418, lbl_8056341C;
 extern float lbl_80563420;
 extern const float lbl_80563424;
@@ -1112,12 +1112,12 @@ extern "C" void fn_8021095C(void) {
     if (gTrackMusicResource != 0) {
         layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), 0, layout->picture(base + 0xA0));
         color = ((unsigned long)(long)(lbl_80563420 * getUiAnimPhase(1)) << 24) | 0x00FF0000 | 0x0000FF00;
-        bx = lbl_80563400;
-        by = lbl_80563400;
-        dx = lbl_80563400;
-        dy = lbl_80563400;
-        ox = lbl_80563400;
-        oy = lbl_80563400;
+        bx = trackMenuZero;
+        by = trackMenuZero;
+        dx = trackMenuZero;
+        dy = trackMenuZero;
+        ox = trackMenuZero;
+        oy = trackMenuZero;
         a = layout->entry(lbl_8055B680);
         b = layout->entry(lbl_8055B688);
         c = layout->entry(lbl_8055B690);
@@ -1337,10 +1337,10 @@ extern long lbl_8055B65C;
 extern long lbl_8055B674;
 extern signed char lbl_8055EEEC;
 extern signed char lbl_8055EEED;
-extern float lbl_80563400;
+extern float trackMenuZero;
 void TrackMusic_initSelection(void) {
 #define sTrackMusicHandle     gTrackMusicDashHandle
-#define defaultVolume         lbl_80563400
+#define defaultVolume         trackMenuZero
 #define trackMusicSelection   gTrackMusicSelection /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
 #define trackMusicPage        gTrackMusicPage /* song-list page the menu is on */
 #define trackMusicPrevSong    lbl_8055B65C /* song id from the previous selection, kept for restart */
