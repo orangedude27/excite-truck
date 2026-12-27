@@ -117,7 +117,7 @@ struct SurfXform {
    word after them (+0x4000).  While there is room a draw only queues its transform,
    which drRunDeferredSurfTransforms then runs in chunks out of the L2 cache at the start of the next
    frame; once the queue is full the drawer transforms its vertices itself.
-   lbl_804CEC3C is the queue of the format-16 drawer drDrawSurfLayout16. */
+   lbl_804CEC3C is the queue of the format-16 drawer drDrawSurfLayout26. */
 struct SurfXformQueue {
     struct SurfXform entry[0x400];
     s32 queued;
@@ -331,7 +331,7 @@ void drDrawSurfLayout19(void *arg0) {
  * displacing each weighted source vertex along the shared offset direction, queue
  * that transform for the next frame's streaming pass when there is room (or do it
  * inline when the queue is full), then bind the arrays and submit the prebuilt list. */
-/* Rebuild displaced positions for a format-16 surface and queue or apply the transform before binding its arrays and drawing. */ void drDrawSurfLayout16(void *surface) {
+/* Rebuild displaced positions for a format-16 surface and queue or apply the transform before binding its arrays and drawing. */ void drDrawSurfLayout26(void *surface) {
     /* Source vertices of this layout: a position plus how far along lbl_804C56F0
        (the renderer's shared normalized offset direction) to push it. */
     struct WeightedPos { f32 x, y, z, weight; };
@@ -1089,7 +1089,7 @@ void drDrawSurfVertexFormat(const void *arg0) {
     case 0: drDrawSurfLayout10(surface); break;
     case 4: if (getBoneHandleAllocStatus()) drDrawSurfLayout14(surface); else drDrawSurfLayout14Skinned(surface); break;
     case 9: drDrawSurfLayout19(surface); break;
-    case 16: drDrawSurfLayout16(surface); break;
+    case 16: drDrawSurfLayout26(surface); break;
     case 17: drDrawSurfLayout27(surface); break;
     case 5: drDrawSurfLayout15(surface); break;
     case 1: drDrawSurfLayout11(surface); break;
