@@ -57,8 +57,8 @@ typedef struct OSFatalParam {
 #define YUV_MIN_LUMA 16     // black in the video-range Y channel
 extern unsigned short fontEncode; // OSGetFontEncode()'s cached encoding; 0xFFFF until the font code is read
 extern void *FontParseString;          // the string parser the font functions call: ParseStringS or ParseStringW
-extern int *fontDataSjis;           // FontDataSjis: the SJIS font OSInitFont() loaded
-extern int *fontDataAnsi;           // FontDataAnsi: the ANSI font OSInitFont() loaded
+extern int *fontDataSjis;           // the SJIS font OSInitFont() loaded
+extern int *fontDataAnsi;           // the ANSI font OSInitFont() loaded
 extern unsigned short ansiGlyphTable[];
 extern unsigned short sjisGlyphTable[];
 extern int ReadFont();
