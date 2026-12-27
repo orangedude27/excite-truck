@@ -625,10 +625,10 @@ void drDrawSurfLayout25(struct SurfDraw *surface) {
 /* Layout-27 drawer: displace each 0x18-byte vertex along lbl_804C56F0 by the float
  * scale at +0xC, queue the transform in lbl_804D6C44 (or inline it when full), plus
  * two y-only angle-table displacements from the s16 halves at +0x10/+0x12. */
-void drDrawSurfLayout27(void *arg0) {
-    register u8 *src = *(u8 **)((u8 *)arg0 + 0x20);
-    register s32 count = *(s32 *)((u8 *)arg0 + 0x1C);
-    register void *object = arg0;
+void drDrawSurfLayout27(void *surf) {
+    register u8 *src = *(u8 **)((u8 *)surf + 0x20);
+    register s32 count = *(s32 *)((u8 *)surf + 0x1C);
+    register void *object = surf;
     f32 *base = (f32 *)gxAllocDisplayListBuffer(count * 12);
     s32 index;
     s32 cached;
