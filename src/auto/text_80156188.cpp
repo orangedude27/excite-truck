@@ -119,8 +119,8 @@ extern "C" void adjustThisMinusCForward(s32 derivedThis) {
 }
 
 extern "C" s32 emptyVirtualHandlerStub(s32);
-/* Adjustor thunk: recover the owning object from a sub-object pointer (subtract 0xC) and call its emptyVirtualHandlerStub method. */
-/* Adjustor thunk: recovers the owning object from a sub-object pointer at +0xC and forwards to the empty handler emptyVirtualHandlerStub. */ extern "C" void adjustThisMinus12CallEmptyHandler(s32 subObject) {
+/* Adjustor thunk: recovers the owning object from a sub-object pointer at +0xC and forwards to the empty handler emptyVirtualHandlerStub. */
+extern "C" void adjustThisMinus12CallEmptyHandler(s32 subObject) {
     emptyVirtualHandlerStub(subObject - 0xC);
 }
 
