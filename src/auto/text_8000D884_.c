@@ -20,10 +20,10 @@ extern void isDemoRunning(void);
 extern void *getLocalizedText(const char *);
 extern char sEmptySlotProfileKey[];
 extern int freeRingAllocBlock(int);
-extern void isDemoRunning(void);
-extern void *getLocalizedText(const char *);
-extern char sEmptySlotProfileKey[];
-extern int freeRingAllocBlock(int);
+                                
+                                            
+                                   
+                                   
 static inline void copyName(char *dst, const char *src) {
     char *d = dst;
     int n = 0x12;
