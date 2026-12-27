@@ -662,7 +662,10 @@ void* getActiveCreditsEffect(void) {
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-/* Throw sparks at a screen position while a credits firetext line types itself out: convert to centered coords, then spawn one particle each from the two emitter blocks on the current credits page (RNG slot 6) when their rate accumulators pass 1. */ extern "C" void emitCreditsSparks(float screenX, float screenY) {
+/* Throw sparks at a screen position while a credits firetext line types itself out: convert to
+ * centered coords, then spawn one particle each from the two emitter blocks on the current credits
+ * page (RNG slot 6) when their rate accumulators pass 1. */
+extern "C" void emitCreditsSparks(float screenX, float screenY) {
     extern float s_floatEpsilon[];
     extern float lbl_80563C0C;
     extern float getFrameDeltaTime(void);
