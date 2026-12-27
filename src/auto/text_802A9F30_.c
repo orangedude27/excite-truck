@@ -1090,8 +1090,6 @@ void beginCarWaveDraw(int carIndex) {
     setViewScaleRange(waveScale, sTintScaleRange + waveScale, sUnity);
 }
 #pragma opt_lifetimes reset
-// Restore the draw state saved by beginCarWaveDraw: model colour,
-// global scale parameters, and the global-scale-on flag.
 /* Restore the wave-draw state saved by beginCarWaveDraw: model colour, global scale range (start/end/rate), and the scale-on flag. */ void endWaveDraw(void) {
     setModelColor(gSavedTintDrawState[0]);
     ((void (*)(void *, float, float, float))setViewScaleRange)((void *)gSavedTintDrawState, *(float *)&gSavedTintDrawState[1], *(float *)&gSavedTintDrawState[2], *(float *)&gSavedTintDrawState[3]);
