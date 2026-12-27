@@ -1905,10 +1905,11 @@ struct DrawStylePanel {
     f32 v1;      /* 0x24 v of the y+height corner */
 };
 
-/* Draw one 2D icon (art panel): reset the mode-2 draw list on texture slot `texSlot`, and if
-   pass 4 begins, submit the panel's four screen-space corners with colour `colorId` at depth
-   sZeroDepth - the width is aspect-corrected through the panel's placement mode and the far edge
-   is the anchor edge plus the panel height - then end the mesh pass and restore normal mode. */
+/* Draw one 2D icon ("art panel") into the current 2D draw list: select the icon texture slot
+   `texSlot` in draw mode 2, and once pass 4 begins submit the panel's four screen-space corners
+   with colour `colorId` at screen depth sZeroDepth - the width is aspect-corrected through the
+   panel's placement mode and the far edge is the anchor edge plus the panel height - then end
+   the mesh pass and restore normal mode. */
 void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
     DrawStylePanel *panel = (DrawStylePanel *)panelPtr;
     if (panel != 0) {
