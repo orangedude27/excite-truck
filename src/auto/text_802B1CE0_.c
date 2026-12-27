@@ -444,7 +444,7 @@ extern char lbl_8034A2E8[];
 extern char lbl_8055CDD8;
 extern void *operatorNew(int, const char *);
 extern void shuffleIntArray(int *, int);
-extern void *fn_802B2958(void *, void *);
+extern void *constructObjectPlacer(void *, void *);
 extern void **appendMaterialItemEntry(void *, void **__restrict);
 extern void fn_802B257C(void *);
 #pragma push
@@ -487,7 +487,7 @@ extern "C" void *constructObjectSetPlacer(void *arg0, void *arg1, void *arg2) {
         if (isMaterialItemObject(item) != 0) {
             alloc = operatorNew(0x2A8, lbl_8034A2E8);
             if (alloc != 0) {
-                alloc = fn_802B2958(alloc, item);
+                alloc = constructObjectPlacer(alloc, item);
             }
             sp8 = alloc;
             appendMaterialItemEntry((char *)arg0 + 0x408, &sp8);
@@ -663,7 +663,7 @@ extern void Abend_Panic(const char *, ...);
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void *fn_802B2958(void *arg0, void *arg1)
+extern "C" void *constructObjectPlacer(void *arg0, void *arg1)
 {
   char *base = lbl_8034A288;
   char *p = (char *) operatorNew(12, base + 0x70);
