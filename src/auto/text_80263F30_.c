@@ -375,11 +375,11 @@ int Credits_DestroyTimer(int self, int shouldFree) {
 /* Return the credits clock (sCreditsObject field +0x20) when the credits gate is open; else -1. */
 float getCreditsClock(void) {
     extern int creditsGateIsOpen(void);
-    extern float lbl_80563BF4; /* -1 sentinel */
+    extern float creditsClosedSentinel; /* -1 sentinel */
     if (creditsGateIsOpen() != 0) {
         return *(float *)((char *)sCreditsObject + 0x20);
     }
-    return lbl_80563BF4;
+    return creditsClosedSentinel;
 }
 
 /* True when the current credits object's gate field (+0x18) is within float epsilon of zero
