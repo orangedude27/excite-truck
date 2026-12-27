@@ -1230,7 +1230,7 @@ extern "C" s32 getContestName(s32 contestIdx) {
     selectIdentSlot(savedContextIndex);
 }
 
-extern const char lbl_802FDAAC[];
+extern const char s_invalidCompareTypeMsg[];
 extern const char lbl_802FDAD8[];
 /* Compares two 0xC-byte stat entries by index; returns -1/0/1 for sorting. */
 /* Compares two ranking-stat entries by their data type and sort direction: -1/0/1 for ascending or descending float/int values, panicking on invalid types. */ s32 compareStats(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1252,7 +1252,7 @@ extern const char lbl_802FDAD8[];
                 case 0x40000:
                     return *(f32 *)(entryA + 8) > *(f32 *)(entryB + 8) ? -1 : 1;
                 default:
-                    ((void (*)(const char *, ...))Abend_Panic)(lbl_802FDAAC, sortMode);
+                    ((void (*)(const char *, ...))Abend_Panic)(s_invalidCompareTypeMsg, sortMode);
                     return 0;
                 }
             case 0x200:
@@ -1263,7 +1263,7 @@ extern const char lbl_802FDAD8[];
                 case 0x40000:
                     return *(s32 *)(entryA + 8) > *(s32 *)(entryB + 8) ? -1 : 1;
                 default:
-                    ((void (*)(const char *, ...))Abend_Panic)(lbl_802FDAAC, sortMode);
+                    ((void (*)(const char *, ...))Abend_Panic)(s_invalidCompareTypeMsg, sortMode);
                     return 0;
                 }
             default:
