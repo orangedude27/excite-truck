@@ -476,7 +476,7 @@ void updateReplayOverlay(s32 inputAction) {
 
 #pragma dont_inline on
 /* Turns a key from the Shot dev-box keyboard (readLatestKey) into the sound-test
- * command fn_80009534 runs; 0 means the key does nothing here.  Printable keys
+ * command RunSceneLoop runs; 0 means the key does nothing here.  Printable keys
  * arrive as their ASCII code (Enter, Esc, space, '+', ',', '-', '0'..'2', 'o')
  * and the special keys as 0x100+n; 0x170-0x176 are muted on purpose.  Whether a
  * command is honoured at all is decided by the enabled-command list buildSoundTestCommandIds
@@ -766,7 +766,7 @@ void updateDebugReplay(void)
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80009534(void) {
+void RunSceneLoop(void) {
     register void *p14;
     register s32 var15;
     register s32 var16;
@@ -1087,7 +1087,7 @@ skip16:
 /* Main-loop entry thunk: tail-calls the scene loop, which initializes the subsystems, runs the per-frame update/dispatch cycle and tears down on exit. */ void enterSceneLoop(void) {
 /* Main-loop entry thunk: tail-call the scene loop, which initializes the
        subsystems, runs the per-frame update/dispatch cycle and tears down on exit. */
-    fn_80009534();
+    RunSceneLoop();
 }
 
 extern char gSceneActive;
