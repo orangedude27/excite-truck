@@ -282,7 +282,7 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
     {
       s32 i = 0;
       car->count20F0 = 0;
-      Res_80279004 *child;
+              LayoutRes *child;
       while ((child = boneFile->getChild(i++)) != NULL)
       {
         if (stricmp(child->getName(), s_link_tag) == 0)
