@@ -8649,6 +8649,7 @@ void fftRealPairFold(s32 arg0, f32 *arg1, s32 arg2, f32 *arg3)
 
   arg1[half] *= *arg3;
 }
+#pragma pop
 #pragma push
 #pragma opt_lifetimes on
 void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
