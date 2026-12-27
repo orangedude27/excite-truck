@@ -261,7 +261,7 @@ do_log:
     return kNewAllocFallback;
 }
 #pragma opt_propagation reset
-extern char lbl_8032A0A0[];
+extern char kMemFreeDisabledMsg[];
 void freeRingHeapBlock(void *, u8 *, s32, s32);
 #pragma dont_inline on
 #pragma scheduling invalid_target
@@ -272,7 +272,7 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
      * logged when the verbose flag is set. */
     #define heapEnabled        gHeapEnabled
     #define heapVerbose        heapVerboseFlag
-    #define memFreeDisabledMsg lbl_8032A0A0 /* "MemFree: Subsystem is disabled." */
+    #define memFreeDisabledMsg kMemFreeDisabledMsg /* "MemFree: Subsystem is disabled." */
     s32 inPrimaryBuffer;
     u32 bufferStart;
     u32 bufferEnd;
