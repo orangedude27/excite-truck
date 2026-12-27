@@ -24,11 +24,11 @@ void *malloc(unsigned int size) {
     void *heapPool;
     void *result;
     if (size != 0) {
-        if (sPoolInitialized == 0) {
-            memset(sHeapPool, 0, 0x34);
-            sPoolInitialized = 1;
+        if (lbl_8055D678 == 0) {
+            memset(lbl_8035BB58, 0, 0x34);
+            lbl_8055D678 = 1;
         }
-        heapPool = sHeapPool;
+        heapPool = lbl_8035BB58;
         if (size > (unsigned int)-0x31) {
             result = 0;
         } else if (size <= 0x44) {
