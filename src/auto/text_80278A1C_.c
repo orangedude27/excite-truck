@@ -131,8 +131,6 @@ s32 resourceExists(const char *name) {
     return 0;
 }
 
-/* No-op menu action handler: the UI-command dispatch in isSecondaryEventListValid calls this
- * for one of its commands, which does nothing in this build. */
 /* Empty UI-command handler dispatched for one command in isSecondaryEventListValid. */ void noopUiCommandHandler(void) {
 }
 
