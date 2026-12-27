@@ -1242,11 +1242,11 @@ void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 
 /* Byte-swap the surface record's 16-bit header fields in place (+0x0C..+0x13,
  * +0x18..+0x1B, +0x1C..+0x1F and the three array pointers), relocate those pointers
  * by modelBase, and (re)build the record's vertex-format display list (+0x0B = size/0x20). */
-void drPrepareSurfRecord(void *arg0, s32 arg1)
+void drPrepareSurfRecord(void *surf, s32 modelBase)
 {
     extern void drGetVertexFormatDisplayList(void *, s32 *, s32 *);
     extern void drRelocateSurfacePtr(s32 *, s32);
-    u8 *p = (u8 *)arg0;
+    u8 *p = (u8 *)surf;
     u8 *p20 = p + 0x20;
     u32 sp8;
     u8 t_1;
@@ -1279,10 +1279,10 @@ void drPrepareSurfRecord(void *arg0, s32 arg1)
     t_13 = p[0x10]; p[0x10] = p[0x13]; p[0x13] = t_13;
     t_14 = p[0x11]; p[0x11] = p[0x12]; p[0x12] = t_14;
 
-    drRelocateSurfacePtr((s32 *)p20, arg1);
-    drRelocateSurfacePtr((s32 *)(p + 0x24), arg1);
-    drRelocateSurfacePtr((s32 *)(p + 0x28), arg1);
-    drGetVertexFormatDisplayList(arg0, (s32 *)(p + 0x10), (s32 *)(&sp8));
+    drRelocateSurfacePtr((s32 *)p20, modelBase);
+    drRelocateSurfacePtr((s32 *)(p + 0x24), modelBase);
+    drRelocateSurfacePtr((s32 *)(p + 0x28), modelBase);
+    drGetVertexFormatDisplayList(surf, (s32 *)(p + 0x10), (s32 *)(&sp8));
     sp8 = sp8 >> 5;
     p[0x0B] = (u8)(volatile u32)sp8;
 }
