@@ -102,7 +102,7 @@ extern float optionStringToFloat(const char *);
 extern int optionStringToBool(const char *);
 extern unsigned long strlen(const char *);
 extern const char sOptionTextTruncatedMsg[];
-extern const char lbl_8032BA90[];
+extern const char sOptionNameTruncatedMsg[];
 
 extern int optionsTable;
 extern int defaultOptionsPath;
@@ -676,7 +676,7 @@ check:
         strncpy(newEntry + 0x24, (char *)key, 0x14);
         newEntry[0x37] = 0;
         if (strlen((char *)key) >= 0x14)
-            Abend_Log(lbl_8032BA90, (char *)key, newEntry + 0x24);
+            Abend_Log(sOptionNameTruncatedMsg, (char *)key, newEntry + 0x24);
         {
             register int zero = 0;
             register float initial = 0.0f;
