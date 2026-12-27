@@ -747,7 +747,6 @@ extern u8 sShadowMapReady;
 
 #pragma scheduling invalid_target
 /* Free all cached texture resources: the shadow-map render target, the three registered texture slots, the draw/bump-map state, and every entry in the numbered-texture list. */ void releaseCachedResources(void) {
-    /* Release global texture/resource handles, reset cached resources, and clear all entries in the global resource list. */
     struct lbl_8048897C_t *resourceListUnused;
     struct lbl_8048897C_t *numberedTextures;
     s32 byteOffset;
