@@ -91,6 +91,10 @@ void buildIA8LookupRows(void *dest, unsigned int size, int rowStride) {
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma dont_inline on
+/* Tile 4-row groups of a linear buffer into dst: each 32-byte dst block gathers 2 words per
+ * pixel-pair from each of 4 source rows spaced count*stride bytes apart (row stride = total).
+ * buildIA8LookupTexture calls it with stride=2 to expand the linear IA8 lookup buffer into the
+ * image bank's tiled layout. outerBytes>>2 gives the number of 4-row groups. */
 int interleave4Rows(void *dst, void *src, int count, int outerBytes, int stride)
 {
   register unsigned int row;
