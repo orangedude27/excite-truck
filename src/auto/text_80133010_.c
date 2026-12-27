@@ -711,7 +711,7 @@ check:
     }
 }
 #pragma pop
-extern char lbl_8042F558[], lbl_8032BAC8[];
+extern char lbl_8042F558[], sOptionLoadErrorMsg[];
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
 #pragma dont_inline on
@@ -776,7 +776,7 @@ void optionsRecordCallback(long stage, long unused) {
             if (callback) callback();
         }
     } else if (stage == SAVE_RECORD_LOAD_FAILED) {
-        Abend_Log(lbl_8032BAC8);  // "opt: loading error not handled!"
+        Abend_Log(sOptionLoadErrorMsg);  // "opt: loading error not handled!"
     }
     if (stage == SAVE_RECORD_BEFORE_SAVE) sortOptionTable();  // sort the table
 }
