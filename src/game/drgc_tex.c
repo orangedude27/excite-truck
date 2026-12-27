@@ -541,16 +541,19 @@ extern int stricmp(const char *, const char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *drCreateLinearTexture(void *arg0, void *arg1)
+/* Build a GX texture from a linear drgc source record: pick the GX pixel format and
+   bytes-per-texel divisor from the format id, copy the name into the texture slot,
+   flush the image, init the GX tex obj (with LOD params when mipmapped) and return it. */
+void *drCreateLinearTexture(void *source, void *name)
 {
   char *texture;
   int format = -1;
-  char *obj = (char *) arg0;
+  char *obj = (char *) source;
   int divisor = -1;
   char *base = sDumpingTexturesHeader;
   int width;
   int height;
-  char *work = (char *) arg1;
+  char *work = (char *) name;
   char *temp;
   char *data;
   int count;
