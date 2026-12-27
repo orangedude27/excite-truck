@@ -20,6 +20,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Everything else
 
 - [Credits sequence: credits.val pages, items and the firetext typewriter](credits-sequence-credits-val-pages-items-and-the-firetext-ty.md)
+- [Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute](game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi.md)
 - [Move-record camera follow](move-record-camera-follow.md)
 - [Nearby map-mesh drawing and the shadow-map overlay](nearby-map-mesh-drawing-and-the-shadow-map-overlay.md)
 - [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)

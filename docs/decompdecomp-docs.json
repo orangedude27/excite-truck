@@ -298,6 +298,89 @@
     }
    }
   },
+  "game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi": {
+   "title": "Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute",
+   "topic": "other",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi.md",
+   "updated_at": 1798359267.5668714,
+   "open_to_agents": true,
+   "sha256": "b743772b03759cdb0edb359b2683ae88d3a5c262f9c46c5de16324231cd9613e",
+   "cites": {
+    "applyAudioHookState": {
+     "code": "",
+     "matched": true
+    },
+    "applyGameLoopMenuState": {
+     "code": "",
+     "matched": true
+    },
+    "computeHighlightPulse": {
+     "code": "",
+     "matched": true
+    },
+    "drawPauseMenuAudioPanel": {
+     "code": "",
+     "matched": true
+    },
+    "enableAudioGameLoopMenu": {
+     "code": "",
+     "matched": true
+    },
+    "findOpenPlayerIndex": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8000C964": {
+     "code": "",
+     "matched": false
+    },
+    "fn_8000D1DC": {
+     "code": "",
+     "matched": false
+    },
+    "handleGameLoopMenuConfirm": {
+     "code": "",
+     "matched": true
+    },
+    "handleMenuInput": {
+     "code": "",
+     "matched": true
+    },
+    "handleMenuInputAlternate": {
+     "code": "",
+     "matched": true
+    },
+    "handleVolumeMenuEvent": {
+     "code": "",
+     "matched": true
+    },
+    "initPauseMenuUiResources": {
+     "code": "",
+     "matched": true
+    },
+    "isMenuSlotSelectable": {
+     "code": "",
+     "matched": true
+    },
+    "pauseMenuAudio": {
+     "code": "",
+     "matched": true
+    },
+    "refreshMenuAudioSlot": {
+     "code": "",
+     "matched": true
+    },
+    "releasePauseMenuUiResources": {
+     "code": "",
+     "matched": true
+    },
+    "resumeMenuAudio": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "gx-scene-lighting": {
    "title": "GX scene lighting",
    "topic": "mechanics",
