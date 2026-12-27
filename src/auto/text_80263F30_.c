@@ -226,7 +226,7 @@ extern unsigned char creditsItemList[];
  * property and dispatches to the string, firetext, extra_delay or allow_keys constructor,
  * registering constructed items in the global credits item list. */
 extern "C" void Credits_BuildItem(void *item, void *entry) {
-    extern char lbl_8055C45C[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
+    extern char propKey_type[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
     extern void *operatorNew(unsigned int, void *);
     extern void initCreditsFiretextItem(void *), initCreditsExtraDelayItem(void *), constructCreditsObject(void *);
     extern void fillFiretextCreditsItem(void *, int, char *, float), setCreditsExtraDelay(void *, float), setCreditsCountdownStartValue(void *, float);
@@ -239,7 +239,7 @@ extern "C" void Credits_BuildItem(void *item, void *entry) {
     float timer;
     void *delayItem;
     void *keyItem;
-    type = props->getString(lbl_8055C45C);
+    type = props->getString(propKey_type);
     if (stricmp(type,lbl_8055C464)==0) {
         *(char **)item=props->getString(lbl_8055C46C);
         assignCreditsItemType(item,3);
