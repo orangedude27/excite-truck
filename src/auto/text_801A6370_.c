@@ -48,15 +48,17 @@ extern void slerpQuat(int, void *, void *, float);
    scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
    compares it against two seconds to decide whether a move still has time left.
 
-   Still matching: the original does not pool its own 2^52 conversion bias.  It loads
-   the double at 0x80562420 (0x4330000080000000, a definition in another unit's .sdata2,
-   laid out right after secondsPerTick) as an sda21 operand, while every plain
-   `(float)delta` form makes MWCC pool its own @18 in this unit's .sdata2
-   (`file_status src/auto/text_801A6370_.c` shows that extra entry) and stalls near 482.
-   Next step, needs a compile to judge: give that double a definition-elsewhere
-   declaration (the existing `extern double intToDoubleMagic;` is unused) and write
-   the conversion as union { unsigned int w[2]; double d; } with w[0]=0x43300000,
-   w[1]=(nowTick-startTick)^0x80000000, then (float)(cvt.d - intToDoubleMagic). */
+   NOTE (matching not yet judged): the original does not pool its own 2^52 conversion
+   bias: it subtracts the shared double at 0x80562420 (0x4330000080000000, defined in
+   another unit's .sdata2 right after secondsPerTick), loaded with @sda21.  A plain
+   `secondsPerTick * (float)delta` makes MWCC pool @18 in this unit's .sdata2 instead;
+   `file_status src/auto/text_801A6370_.c` showed that extra entry and it disappears
+   with the union form below.  That also explains the function's 13-instruction size:
+   the address-taken union forces a frame (stwu/addi r1), then lis/stw + xoris/stw +
+   lfd(stack) + lfd(bias@sda21) + fsub + lfs + fmuls + blr.  Only the multiply/cast
+   order is still open: `secondsPerTick * (float)(cvt.d - intToDoubleMagic)` (kept,
+   13 insns) versus a double `(float)(secondsPerTick * (cvt.d - ...))`, which adds an
+   frsp.  Judge it before changing anything else here. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     cvt.w[0] = 0x43300000;
