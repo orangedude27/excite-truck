@@ -717,21 +717,23 @@ extern s32 Abend_Panic(const char *);
 extern const char s_creatingHighScoreListMsg[];
 extern const char s_noEmptyStatSlotMsg[];
 #pragma use_lmw_stmw off
-void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *descriptor;
-    s32 room;
+/** Find the named contest's StatRecord in the slot's stat buffer (matching its id
+    and name case-insensitively) and return it.  When the record is missing and
+    createFlag is set, log it, clear the first free record of the 0xF0-entry table
+    (panicking when the table is full) and initialise it with the interned name,
+    the id and the in-use flag; return that record.  Returns 0 when the record is
+    missing and createFlag is clear. */
+void *findOrCreateContestRecord(s32 slot, s32 contestName, s32 recordId, s32 createFlag) {
     s32 i;
-    char *out;
-    char *p;
     char *freeEntry;
-    char *name = (char *)arg1;
-    s32 val = arg2;
+    char *name = (char *)contestName;
+    s32 val = recordId;
     char *record;
 
-    if (arg0 < 0) {
+    if (slot < 0) {
         record = (char *)(gStatBuffer + 0x36B10);
     } else {
-        record = (char *)(gStatBuffer + arg0 * 0xDAC4 + 0x6E04);
+        record = (char *)(gStatBuffer + slot * 0xDAC4 + 0x6E04);
     }
     freeEntry = 0;
     i = 0;
@@ -740,14 +742,14 @@ void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             freeEntry = record;
         } else if (*(s32 *)(record + 4) == val &&
                    *(s32 *)record != 0 &&
-                   stricmp(((char *)arg1), *(const char **)record) == 0) {
+                   stricmp(((char *)contestName), *(const char **)record) == 0) {
             return record;
         }
         i++;
         record += 0x74;
     } while (i < 0xF0);
 
-    if (arg3 == 0) {
+    if (createFlag == 0) {
         return 0;
     }
     Abend_Log(s_creatingHighScoreListMsg, name);
