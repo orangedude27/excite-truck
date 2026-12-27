@@ -34,8 +34,8 @@ void *initGenericDrawList(void *drawList, int vertexCapacity) {
     return drawList;
 }
 
-/* Destroy a PhysicsWorld-like object by releasing owned buffers at offsets 0xC
- * and 0x0, then optionally freeing the object storage. */
+/* Destructor for a GenericDrawList: release its index (0xC) and vertex (0x0) buffers,
+ * then optionally free the object storage itself when shouldDelete is positive. */
 void *__dt__12PhysicsWorldFv_801E7730(void *object, int shouldDelete) {
     if (object != 0) {
         freeNewArrayBlock(*(void **)((char *)object + 0xC));
