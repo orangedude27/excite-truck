@@ -221,6 +221,8 @@ s32 VFiPFCODE_CP932_UnicodeCharWidth(const u16* buf) {
 }
 
 u32 VFiPFCODE_CP932_isUnicodeMBchar(u16 uc_src, u32 num) {
-    /* CP932 never needs a multi-byte Unicode check: always reports single-byte. */
+    /* CP932 never needs a multi-byte Unicode check: always reports single-byte.
+     * Codec-table slot 0x5C of the VF manager block; see docs page
+     * "VF CP932 character-encoding codec". */
     return 0;
 }
