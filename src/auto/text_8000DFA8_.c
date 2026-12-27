@@ -2396,7 +2396,10 @@ s32 hudTextColorForIndex(s32 colorIndex) {
     return barColor;
 }
 
-void drawLeftHudList(s32 arg0) {
+/* Draw the gHudList0 rows (kind at entry +0x38) down the left layout edge of
+   player region `playerIndex` (negative: whole screen): text kinds 1-5 with
+   shadow, bar kinds 6-9, walking rows by their +0x3C anchor fraction. */
+void drawLeftHudList(s32 playerIndex) {
     extern s32 sHudColorGray;
     extern s32 lbl_80558AA4;
     extern char lbl_80558AA8;
@@ -2425,15 +2428,15 @@ void drawLeftHudList(s32 arg0) {
     s32 color, i, a, b;
     f32 width, y, h, inset, aWidth, x0, x2, x, x1, y1, limit, v, half;
     if (*(s32 *)((char *)&gHudList0 + 0x288) < 1) return;
-    if (arg0 < 0) y = getScreenLayoutTop();
-    else y = getLayoutRegionTop(arg0);
+    if (playerIndex < 0) y = getScreenLayoutTop();
+    else y = getLayoutRegionTop(playerIndex);
     h = getPictureHeight(gHudList0, (a = getGlyphRecordWord1(0)));
-    limit = getRegionAnchorTop(arg0) - h;
+    limit = getRegionAnchorTop(playerIndex) - h;
     v = 0.0f;
     v = v < limit ? v : limit;
     y = v + y - 50.0f;
-    if (arg0 < 0) width = getScreenLayoutLeft();
-    else width = getLayoutRegionLeft(arg0);
+    if (playerIndex < 0) width = getScreenLayoutLeft();
+    else width = getLayoutRegionLeft(playerIndex);
     inset = *(u8 *)((char *)&gHudList0 + 4) ? 56.0f : 0.0f;
     base = (char *)&gHudList0;
     limit = 0.0f;
