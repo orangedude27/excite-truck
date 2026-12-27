@@ -22,7 +22,7 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
-extern const float centerBandLeft, sideLeft, lbl_80563198, lbl_8056319C, overlayYBase, overlayYScale, lbl_805631A8, lbl_805631B8, dividerYLow, dividerYHigh, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
+extern const float centerBandLeft, sideLeft, lbl_80563198, centerBandWidth, overlayYBase, overlayYScale, lbl_805631A8, lbl_805631B8, dividerYLow, dividerYHigh, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, lbl_805631F0, lbl_805631F4;
 #pragma dont_inline on
 extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
 extern int sScreenWidth;
