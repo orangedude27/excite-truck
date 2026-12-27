@@ -278,10 +278,10 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
       }
     }
 
-    car->items20EC = operatorNewArray(car->count20F0 * 0x14, s_bone_conn);
-    {
-      s32 i = 0;
-      car->count20F0 = 0;
+          car->boneLinks = operatorNewArray(car->linkCount * 0x14, s_bone_conn);
+      {
+        s32 i = 0;
+        car->linkCount = 0;
               LayoutRes *child;
       while ((child = boneFile->getChild(i++)) != NULL)
       {
