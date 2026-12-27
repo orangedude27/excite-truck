@@ -401,6 +401,57 @@
     }
    }
   },
+  "ppcarch-revolution-sdk-processor-and-fp-register-accessors": {
+   "title": "PPCArch: Revolution SDK processor and FP register accessors",
+   "topic": "other",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/ppcarch-revolution-sdk-processor-and-fp-register-accessors.md",
+   "updated_at": 1798356093.5815017,
+   "open_to_agents": true,
+   "sha256": "babd6262bdb6832ffdf82465eb6a4365194b1ec68d0cd6e48725072040d0174f",
+   "cites": {
+    "PPCDisableSpeculation": {
+     "code": "",
+     "matched": true
+    },
+    "PPCHalt": {
+     "code": "",
+     "matched": true
+    },
+    "PPCMffpscr": {
+     "code": "",
+     "matched": true
+    },
+    "PPCMfhid0": {
+     "code": "",
+     "matched": true
+    },
+    "PPCMfl2cr": {
+     "code": "",
+     "matched": true
+    },
+    "PPCMfmsr": {
+     "code": "",
+     "matched": true
+    },
+    "PPCMfwpar": {
+     "code": "",
+     "matched": true
+    },
+    "PPCMtdec": {
+     "code": "",
+     "matched": true
+    },
+    "PPCMthid4": {
+     "code": "",
+     "matched": true
+    },
+    "PPCSetFpNonIEEEMode": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "race-effect-subsystems-engine-fire-backfire-torch-fire-boost": {
    "title": "Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)",
    "topic": "mechanics",
