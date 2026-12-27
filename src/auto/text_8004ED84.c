@@ -58,7 +58,7 @@ typedef struct OSFatalParam {
 extern unsigned short lbl_80558F58; // OSGetFontEncode()'s cached encoding; 0xFFFF until the font code is read
 extern void *FontParseString;          // the string parser the font functions call: ParseStringS or ParseStringW
 extern int *fontDataSjis;           // FontDataSjis: the SJIS font OSInitFont() loaded
-extern int *lbl_8055DA54;           // FontDataAnsi: the ANSI font OSInitFont() loaded
+extern int *fontDataAnsi;           // FontDataAnsi: the ANSI font OSInitFont() loaded
 extern unsigned short lbl_803049F0[];
 extern unsigned short lbl_80304B70[];
 extern int ReadFont();
@@ -659,7 +659,7 @@ int OSLoadFont(int fontBuffer, int fontInfo) {
 
     switch (OSGetFontEncode()) {
     case 0:
-        lbl_8055DA54 = (int *)fontBuffer;
+        fontDataAnsi = (int *)fontBuffer;
         result = ReadFont(fontInfo, 0, fontBuffer);
         break;
     case 1:
@@ -669,10 +669,10 @@ int OSLoadFont(int fontBuffer, int fontInfo) {
     case 3:
     case 4:
     case 5:
-        lbl_8055DA54 = (int *)fontBuffer;
+        fontDataAnsi = (int *)fontBuffer;
         result = ReadFont(fontInfo, 0, fontBuffer);
         if (result != 0) {
-            fontDataSjis = (int *)((char *)lbl_8055DA54 + result);
+            fontDataSjis = (int *)((char *)fontDataAnsi + result);
             result += ReadFont(fontInfo, 1, (int)fontDataSjis);
         }
         break;
@@ -687,7 +687,7 @@ int OSLoadFont(int fontBuffer, int fontInfo) {
 extern unsigned short lbl_803049F0[];
 extern unsigned short lbl_80304B70[];
 extern int *fontDataSjis;
-extern int *lbl_8055DA54;
+extern int *fontDataAnsi;
 
 /* How a string is encoded: the SDK's OSFontEncode from revolution/OS/OSFont.h,
  * spelled out here because this file keeps its own OSFontHeader and
@@ -710,7 +710,7 @@ char *ParseStringS(int format, char *text, int **outWidths, int *outCode) {
     switch (format) {
     case 0:
         code = *(unsigned char *)text;
-        widths = lbl_8055DA54;
+        widths = fontDataAnsi;
         if (code != 0) text = text + 1;
         break;
     case 1:
@@ -764,7 +764,7 @@ void *ParseStringW(int encode, void *str, int *fontOut, int *codeOut, int unused
     switch (encode) {
     case OS_FONT_ENCODE_ANSI:
         code = *(unsigned char *)str;
-        font = (OSFontHeader *)lbl_8055DA54; // FontDataAnsi
+        font = (OSFontHeader *)fontDataAnsi; // FontDataAnsi
         if (code != 0)
             str = (char *)str + 1;
         break;
@@ -803,7 +803,7 @@ void *ParseStringW(int encode, void *str, int *fontOut, int *codeOut, int unused
     }
 
     if (utf32 != 0) {
-        font = (OSFontHeader *)lbl_8055DA54;
+        font = (OSFontHeader *)fontDataAnsi;
         encode = OS_FONT_ENCODE_ANSI;
         code = ((unsigned char (*)(int))OSUTF32toANSI)(utf32);
         if ((code == 0) || (lbl_8055DA4C != 0 &&
@@ -919,7 +919,7 @@ int ExpandFontSheet(void *font0, void *src0, void *dst0) {
 
 extern int ExpandFontSheet(void *, void *, void *);
 int OSInitFont(void *arg0) {
-#define FontDataAnsi lbl_8055DA54
+#define FontDataAnsi fontDataAnsi
 #define FontDataSjis fontDataSjis
 
     void *font;
