@@ -6,7 +6,7 @@
 extern f32 sDefaultBoneRange; /* 10.0f: fallback bone-field magnitude */
 extern f32 sDefaultBoneZero;  /* 0.0f */
 extern f32 sDefaultBoneOne;   /* 1.0f */
-extern void* lbl_8055F5F0;
+extern void* gCarResourceListHead;
 s32 stricmp(const char*, const char*);
 extern int sprintf(char*, const char*, ...);
 extern void* memset(void*, int, unsigned long);
@@ -22,7 +22,7 @@ typedef struct CarResourceNode {
     s32 count;                  /* 0x245C reference count */
     struct CarResourceNode* next; /* 0x2460 next node in gCarResourceList */
 } CarResourceNode;
-#define gCarResourceList     lbl_8055F5F0 /* head of loaded car resource list */
+#define gCarResourceList     gCarResourceListHead /* head of loaded car resource list */
 
 extern void* operatorNew(s32, const char*);
 extern s32 isResourceRegistered(char*);
@@ -417,7 +417,7 @@ void releaseCarResource(void* resource) {
     node->count = refCount;
     if (refCount == 0) {
         CarResourceNode* curr;
-        CarResourceNode** link = (CarResourceNode**)&lbl_8055F5F0;
+        CarResourceNode** link = (CarResourceNode**)&gCarResourceListHead;
         while ((curr = *link) != NULL) {
             if (curr == node) {
                 *link = curr->next;
