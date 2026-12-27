@@ -652,7 +652,7 @@ void UUSB_Open(tUUSB* uusb, tUUSB_CBACK* cback)
     (void)uusb;
 }
 
-UINT16 UUSB_Read(UINT8 param_1, void* param_2, UINT16 param_3)
+UINT16 UUSB_Read(UINT8 endpoint, void* p_data, UINT16 len)
 {
     return 0;
 }
