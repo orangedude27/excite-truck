@@ -193,11 +193,11 @@
   "credits-sequence-credits-val-pages-items-and-the-firetext-ty": {
    "title": "Credits sequence: credits.val pages, items and the firetext typewriter",
    "topic": "other",
-   "by": "api-deepseek-v4.1-flash-1017-6",
+   "by": "api-qwen4-p0-high-2",
    "file": "docs/credits-sequence-credits-val-pages-items-and-the-firetext-ty.md",
-   "updated_at": 1798358372.2181754,
+   "updated_at": 1798365612.4198902,
    "open_to_agents": true,
-   "sha256": "816fdbc82927307177945f3f1c61cde27c897b57f3964bac3df1708cfce13223",
+   "sha256": "8967f0bb272c2cd67c2cfe622b9d9f2d0b31ede024e11980473c878924158605",
    "cites": {
     "Credits_BuildItem": {
      "code": "",

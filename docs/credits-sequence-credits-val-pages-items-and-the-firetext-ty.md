@@ -9,17 +9,17 @@ over it.  All of it sits in `src/auto/text_80263F30_.c`.
 global skip byte `creditsSkipFlag` (declared in this file; set while the credits may be
 skipped), remembers the current song and switches to song 1, fades the screen out when asked
 ([requestCreditsFadeOut](../src/auto/text_80263F30_.c "[[requestCreditsFadeOut]]")), opens `"credits.val"` with `getQuietValueFile`, pushes the movie
-with `queueSingleMovieByName("credits.bik")` (any failure is fatal: `"credits: failed to push
-my movie (%s) onto the stack!"`), builds the page object ([buildCreditsPage](../src/auto/text_80263F30_.c "[[buildCreditsPage]]")) and the timer
-object ([initCreditsObject](../src/auto/text_80263F30_.c "[[initCreditsObject]]")), then walks the `.val` list: every entry whose `getName()` is
-`"credits_page"` is handed to [showCreditsPage](../src/auto/text_80263F30_.c "[[showCreditsPage]]"), and the walk goes on for as long as that
+with `queueSingleMovieByName(creditsMovieName)` (any failure is fatal: `"credits: failed to
+push my movie (%s) onto the stack!"`), builds the page object ([buildCreditsPage](../src/auto/text_80263F30_.c "[[buildCreditsPage]]")) and the
+timer object ([initCreditsObject](../src/auto/text_80263F30_.c "[[initCreditsObject]]")), then walks the `.val` list: every entry whose `getName()`
+is `"credits_page"` is handed to [showCreditsPage](../src/auto/text_80263F30_.c "[[showCreditsPage]]"), and the walk goes on for as long as that
 returns true.  Afterwards it stops the music, fades out again, pops the movie, releases the
 value file and destroys the page and timer objects, then restores the song and (optionally)
 fades back in.
 
-The strings this file uses are a flat table in `.data` at the symbol `lbl_80346338`
+The strings this file uses are a flat table in `.data` at the symbol `creditsStringTable`
 (`"credits.bik"`, `"cred_fire.art"`, …), followed at `+0x2C` by the 15-word float descriptor
-`lbl_80346364`.
+`creditsBlockDesc1`.
 
 ## A page item is 0x14 bytes
 
@@ -39,25 +39,27 @@ callback and whose `+0x0C` slot holds its update phase ([initCreditsCallbackItem
 ## Building the page
 
 [showCreditsPage](../src/auto/text_80263F30_.c "[[showCreditsPage]]") receives one `"credits_page"` entry.  It counts the entries named
-`"item"`, allocates an array of `count + 5` descriptors (array tag `"credits_page_items"`,
-stride 0x14, element constructor [initCreditsPageItem](../src/auto/text_80263F30_.c "[[initCreditsPageItem]]")), fills the first `count` of them with
-[Credits\_BuildItem](../src/auto/text_80263F30_.c "[[Credits_BuildItem]]"), then appends four fixed items: the callback item, an item referencing
-the particle effect ([initCreditsEffectItem](../src/auto/text_80263F30_.c "[[initCreditsEffectItem]]")), an item referencing the current credits object
-([initCreditsRefItem](../src/auto/text_80263F30_.c "[[initCreditsRefItem]]")) and the `"QuitHotkey"` handler ([initQuitHotkeyCreditsItem](../src/auto/text_80263F30_.c "[[initQuitHotkeyCreditsItem]]")).  It
-then runs the page dialog with `runDescriptorUiFlow`, passing the `"layout"` index of the value
-list and the item array, and with `"a_credits.val"` as the dialog's own file.  When the dialog
-returns it frees the array and walks the global registry `creditsItemList`
+`"item"` (`creditsItemEntryName`), allocates an array of `count + 5` descriptors (array tag
+`creditsPageItemsTag` = `"credits_page_items"`, stride 0x14, element constructor
+[initCreditsPageItem](../src/auto/text_80263F30_.c "[[initCreditsPageItem]]")), fills the first `count` of them with [Credits\_BuildItem](../src/auto/text_80263F30_.c "[[Credits_BuildItem]]"), then
+appends four fixed items: the callback item, an item referencing the particle effect
+([initCreditsEffectItem](../src/auto/text_80263F30_.c "[[initCreditsEffectItem]]")), an item referencing the current credits object ([initCreditsRefItem](../src/auto/text_80263F30_.c "[[initCreditsRefItem]]"))
+and the `"QuitHotkey"` handler ([initQuitHotkeyCreditsItem](../src/auto/text_80263F30_.c "[[initQuitHotkeyCreditsItem]]")).  It then runs the page dialog
+with `runDescriptorUiFlow`, passing the `"layout"` index (`creditsLayoutEntryName`) of the value
+list and the item array, and with `aCreditsValName` (`"a_credits.val"`) as the dialog's own file.
+When the dialog returns it frees the array and walks the global registry `creditsItemList`
 (`{ void **items; int count; }`) destroying every object registered there, then clears the
 count.  The return value is 1 for every dialog result except -1 (cancelled).
 
 ### Item constructors and .val properties
 
-[Credits\_BuildItem](../src/auto/text_80263F30_.c "[[Credits_BuildItem]]") reads the entry's `"type"` property and dispatches:
+[Credits\_BuildItem](../src/auto/text_80263F30_.c "[[Credits_BuildItem]]") reads the entry's `"type"` property (`propKey_type`) and dispatches:
 
-* `"string"` → type 3 item: `+0x00` = `"name"`, `+0x08` = `"text"`, `+0x0C` = 0.
+* `"string"` (`propKey_string`) → type 3 item: `+0x00` = `"name"` (`propKey_name`), `+0x08` =
+  `"text"` (`propKey_text`), `+0x0C` = 0.
 * `"firetext"` → allocates a 0xbc-byte line object ([initCreditsFiretextItem](../src/auto/text_80263F30_.c "[[initCreditsFiretextItem]]")), registers it,
-  then fills it from `"text"`, `"style"` (font id) and `"timer"` (start time) with
-  [fillFiretextCreditsItem](../src/auto/text_80263F30_.c "[[fillFiretextCreditsItem]]").
+  then fills it from `"text"`, `"style"` (font id, `propKey_style`) and `"timer"` (start time,
+  `propKey_timer`) with [fillFiretextCreditsItem](../src/auto/text_80263F30_.c "[[fillFiretextCreditsItem]]").
 * `"extra_delay"` → allocates a 0x20-byte delay object ([initCreditsExtraDelayItem](../src/auto/text_80263F30_.c "[[initCreditsExtraDelayItem]]")) and
   stores `"timer"` as its delay ([setCreditsExtraDelay](../src/auto/text_80263F30_.c "[[setCreditsExtraDelay]]")).
 * `"allow_keys"` → allocates a 0x24-byte key object (`"KeyEnabler"`), registered the same way.
@@ -70,29 +72,28 @@ before they are stored in the page item, which is what the cleanup walk above fr
 
 A firetext item is the `FireText` struct: font/style id at `+0x18`, the line copied into a
 0x96-character NUL-terminated buffer at `+0x1C`, `strlen` of it at `+0xB4`, and the credits
-clock value the line starts at `+0xB8`.  [FireTextDraw](../src/auto/text_80263F30_.c "[[FireTextDraw]]") is the line's draw method: it types
-the line out at 30 characters a second from its start time, temporarily NUL-terminating the
-string at the character reached so that `UIStyle_getTextBounds` measures only the visible part,
-shifts the anchor back by the width still hidden (the whole width for a right-aligned text
-object, half for a centred one) so the line keeps its place while it grows, and draws it with
-`fn_8022BD40`.  Until the whole line is up it also calls [emitCreditsSparks](../src/auto/text_80263F30_.c "[[emitCreditsSparks]]") at the character
-being typed.
+clock value the line starts at `+0xB8`.  [FireTextDraw](../src/auto/text_80263F30_.c "[[FireTextDraw]]") is the line's draw method: it types the
+line out at 30 characters a second from its start time, temporarily NUL-terminating the string at
+the character reached so that `UIStyle_getTextBounds` measures only the visible part, shifts the
+anchor back by the width still hidden (the whole width for a right-aligned text object, half for
+a centred one) so the line keeps its place while it grows, and draws it with `fn_8022BD40`.
+Until the whole line is up it also calls [emitCreditsSparks](../src/auto/text_80263F30_.c "[[emitCreditsSparks]]") at the character being typed.
 
-The characters-per-second and spark-step constants are the `.sdata2` floats `lbl_80563C18` (30)
-and `lbl_80563C1C` (10).
+The characters-per-second and spark-step constants are the `.sdata2` floats
+`firetextCharsPerSecond` (30) and `firetextSparkStep` (10).
 
 ## The credits clock
 
-[initCreditsObject](../src/auto/text_80263F30_.c "[[initCreditsObject]]") builds the timer object (vtable `lbl_803466D8`, state word cleared at
-`+0x14`) and publishes it as `sCreditsObject`.  On that object `+0x18` is a gate, `+0x1C` a
+[initCreditsObject](../src/auto/text_80263F30_.c "[[initCreditsObject]]") builds the timer object (vtable `creditsTimerVtable`, state word cleared
+at `+0x14`) and publishes it as `sCreditsObject`.  On that object `+0x18` is a gate, `+0x1C` a
 countdown and `+0x20` the credits clock:
 
 * [updateCreditsTimer](../src/auto/text_80263F30_.c "[[updateCreditsTimer]]") decays gate and countdown by the frame delta (clamped at 0); when the
   countdown reaches zero it requests fade result 0 and skips the next speaker refresh, and while
   the gate is open it accumulates the frame delta into the clock.
 * [creditsGateIsOpen](../src/auto/text_80263F30_.c "[[creditsGateIsOpen]]") is `|gate| <= epsilon`, and [getCreditsClock](../src/auto/text_80263F30_.c "[[getCreditsClock]]") returns the clock while
-  the gate is open and -1 (`lbl_80563BF4`) while it is not — the firetext lines therefore only
-  type out while the page is actually shown.
+  the gate is open and -1 (`creditsClosedSentinel`) while it is not — the firetext lines
+  therefore only type out while the page is actually shown.
 * [syncCreditsObjectTimer](../src/auto/text_80263F30_.c "[[syncCreditsObjectTimer]]") copies the shared float `sCreditsTimer` into the countdown.
 
 Two timer-like items use that shared float: the extra-delay item saves it at `+0x1C` and loads
@@ -104,34 +105,34 @@ byte at `+0x20` ([setCreditsCountdownStartValue](../src/auto/text_80263F30_.c "[
 ## The page object and its particles
 
 [buildCreditsPage](../src/auto/text_80263F30_.c "[[buildCreditsPage]]") builds the page object from two 15-word descriptors: it installs the vtable
-`lbl_80346678`, copies the descriptor at `lbl_802FA700` into `+0x18`, looks its art set up with
-`ArtSetGet`, allocates a particle pool (`operatorNewArray`, 0x20 bytes per particle, tag
-`"dsa_buf"`), and repeats that for the second descriptor at `lbl_80346364` at `+0x78`.  Each
-block also gets reciprocal rate/alpha scales.  The object is published as
+`creditsPageVtable`, copies the descriptor `creditsBlockDesc0` into `+0x18`, looks its art set
+up with `ArtSetGet`, allocates a particle pool (`operatorNewArray`, 0x20 bytes per particle, tag
+`dsaBufTag` = `"dsa_buf"`), and repeats that for the second descriptor `creditsBlockDesc1` at
+`+0x78`.  Each block also gets reciprocal rate/alpha scales.  The object is published as
 `gCurrentCreditsPage`, which is what [getActiveCreditsEffect](../src/auto/text_80263F30_.c "[[getActiveCreditsEffect]]") returns and what the spark
 emitters read.
 
 [updateCreditsParticles](../src/auto/text_80263F30_.c "[[updateCreditsParticles]]") advances both emitters: particles lose life, dead ones are replaced
 by the last live one, and the rest integrate velocity with the block's gravity.
 [emitCreditsSparks](../src/auto/text_80263F30_.c "[[emitCreditsSparks]]") spawns them: it converts a screen position to centred coordinates and,
-whenever a block's rate accumulator passes 1.0, pushes a particle with random angle, speed,
-scale and art-set texture (all from RNG slot 6) about 10 pixels into the character being typed;
-the second block is offset by `lbl_80563C0C`.  [drawCreditsParticles](../src/auto/text_80263F30_.c "[[drawCreditsParticles]]") draws both pools with
-`drawArtPictureRotated`, fading alpha with each particle's remaining life.
+whenever a block's rate accumulator passes 1.0 (`sCreditsOne`), pushes a particle with random
+angle, speed, scale and art-set texture (all from RNG slot 6) about 10 pixels into the character
+being typed; the second block is offset by `creditsSparkYOffset`.  [drawCreditsParticles](../src/auto/text_80263F30_.c "[[drawCreditsParticles]]") draws
+both pools with `drawArtPictureRotated`, fading alpha with each particle's remaining life.
 
 ## Fades and skipping
 
 Both fades are ordinary two-entry descriptor UI flows built on the stack and run modally with
-`runDescriptorUiFlow` over a 5-word `lbl_80498F58` footer:
+`runDescriptorUiFlow` over the 5-word `uiFlowFooter` footer:
 
 * [requestCreditsFadeOut](../src/auto/text_80263F30_.c "[[requestCreditsFadeOut]]") activates the `"fade_out"` trail ([registerFadeOutTrail](../src/auto/text_80263F30_.c "[[registerFadeOutTrail]]")) over the
   `credits_fade` descriptor `sCreditsFadeOutDescriptor`, and its second entry
   [checkFadeOutTrailDone](../src/auto/text_80263F30_.c "[[checkFadeOutTrailDone]]") reports the fade as finished once the trail manager says the trail
   has status 2.
-* [startFadeIn](../src/auto/text_80263F30_.c "[[startFadeIn]]") does the same with the `"fade_in"` trail over the descriptor `lbl_802FA73C`
+* [startFadeIn](../src/auto/text_80263F30_.c "[[startFadeIn]]") does the same with the `"fade_in"` trail over the descriptor `fadeInDescriptor`
   ([startFadeInTrail](../src/auto/text_80263F30_.c "[[startFadeInTrail]]"), [updateFadeInTrail](../src/auto/text_80263F30_.c "[[updateFadeInTrail]]")).
 
-Skipping is two predicates: [creditsAdvanceRequested](../src/auto/text_80263F30_.c "[[creditsAdvanceRequested]]") is true when the current credits
-object's `+0x20` byte is set or `creditsSkipFlag` is non-zero, and [handleCreditsSkip](../src/auto/text_80263F30_.c "[[handleCreditsSkip]]") turns
-that into `requestFade(-1)` plus "handled" or, if the credits may not be skipped, suppresses the
-UI key sound and reports 0.
+Skipping is two predicates: [creditsAdvanceRequested](../src/auto/text_80263F30_.c "[[creditsAdvanceRequested]]") is true when the current credits object's
+`+0x20` byte is set or `creditsSkipFlag` is non-zero, and [handleCreditsSkip](../src/auto/text_80263F30_.c "[[handleCreditsSkip]]") turns that into
+`requestFade(-1)` plus "handled" or, if the credits may not be skipped, suppresses the UI key
+sound and reports 0.
