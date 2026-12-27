@@ -344,11 +344,11 @@ extern "C" void* loadCarResource(s32 name, s32 arg1) {
     char* resource;
     void* boneModFile;
     void* boneFile;
-    Res_Vtable_80279004* boundsRes;
-    s32 boundIndex;
-    char* resourceName = (char*)name;
-    Vec3_80279004 minVec;
-    Vec3_80279004 maxVec;
+          LayoutResVtable* boundsRes;
+      s32 boundIndex;
+      char* resourceName = (char*)name;
+      Vec3 minVec;
+      Vec3 maxVec;
 
     /* Allocate a car layout resource, attach its physics file and build the bone
      * layout from the bone .mvl/.val files (plus an optional bonemod .bvl), copy
