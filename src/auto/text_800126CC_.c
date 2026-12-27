@@ -277,13 +277,13 @@ extern "C" char *strstr(const char *, const char *);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
-extern void clearStringList(void *arg0, int arg1);
-extern void appendSuffixToStringList(void *arg0, int arg1, int arg2);
-extern int getLeagueData(int arg0);
+extern void clearStringList(void *list, int capacity);
+extern void appendSuffixToStringList(void *buffer, int capacity, int suffix);
+extern int getLeagueData(int league);
 extern int findRaceEventIndex(void *arg0);
 extern int getCarClassTypeByName(void);
-extern int findChassisClassType(int arg0);
-extern void assertEveFieldAbsent(char *arg0, void *arg1, char *arg2);
+extern int findChassisClassType(int chassisName);
+extern void assertEveFieldAbsent(char *fieldName, void *fieldChecker, char *ownerName);
 extern int findEventIdByName(void);
 extern float lbl_8056035C;
 extern char lbl_80558B04[];
@@ -682,9 +682,9 @@ void fn_80013724(void)
     {
       found = 0;
       {
-        int y;
         char *p = base + 0x98;
-        for (y = 0; y < n1; y++, p += 0x84)
+        int y;
+        for (y = 0; y < n1; p += 0x84, y++)
         {
           if ((*((int *) p)) == (*((int *) (entry + 4))))
           {
@@ -715,7 +715,7 @@ void fn_80013724(void)
     int n = (int) eveCount;
     for (i = 0; i < n; i++)
     {
-      *((int *) ((base + 0x98) + (i * 0x84))) = i;
+      *((int *) (base + 0x98 + (i * 0x84))) = i;
     }
 
   }
@@ -723,7 +723,7 @@ void fn_80013724(void)
     int n = myoEveCount;
     for (i = 0; i < n; i++)
     {
-      *((int *) ((base + 0x39b8) + (i * 0x88))) = (-1) - i;
+      *((int *) (base + 0x39b8 + (i * 0x88))) = (-1) - i;
     }
 
   }
