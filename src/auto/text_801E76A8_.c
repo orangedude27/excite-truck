@@ -73,23 +73,15 @@ void addDrawListVertex(void *drawList, int id, int emit, float x, float y, float
 
 #pragma dont_inline off
 
-/* RealName: GenericDrawList_Create
- * Allocates a 0x18-byte object tagged "GenericDrawList" and initializes it
- * with initGenericDrawList when allocation succeeds.
- */
-/* Allocate a 0x18-byte GenericDrawList and initialize it with initGenericDrawList for vertexCapacity vertices. */ void createGenericDrawList(void *vertexCapacity) {
-#define sGenericDrawListTag lbl_80339B90
-#define GenericDrawList_Alloc operatorNew
-#define GenericDrawList_Init initGenericDrawList
+/* Allocate a 0x18-byte GenericDrawList tagged "GenericDrawList" and initialize it
+ * for `capacity` vertices with initGenericDrawList; returns 0 if allocation fails. */
+void *createGenericDrawList(int capacity) {
     void *drawList;
 
-    drawList = GenericDrawList_Alloc(0x18, sGenericDrawListTag);
+    drawList = operatorNew(0x18, lbl_80339B90);
     if (drawList != 0) {
-        GenericDrawList_Init(drawList, (int)vertexCapacity);
+        initGenericDrawList(drawList, capacity);
     }
-#undef sGenericDrawListTag
-#undef GenericDrawList_Alloc
-#undef GenericDrawList_Init
 }
 
 /* Deleting-destructor thunk: destroy this draw list and free it (shouldDelete = 1). */
