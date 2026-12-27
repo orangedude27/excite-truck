@@ -388,7 +388,7 @@ void drDrawSurfLayout19(void *arg0) {
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
-void fn_802D479C(void *arg0)
+void drDrawSurfLayout21(void *arg0)
 {
     f32 __repair_pin_0 = .0039215686f;
   s32 count = *((s32 *) (((u8 *) arg0) + 0x1C));
@@ -1077,7 +1077,7 @@ void fn_802D5F88(const void *arg0) {
     case 8: if (getBoneHandleAllocStatus()) drDrawSurfPosNormals(surface); else drDrawSurfPosNormalsMorph(surface); break;
     case 7: drDrawSurfLightExtrude(surface); break;
     case 10: drDrawSurfLayout20(surface); break;
-    case 11: fn_802D479C(surface); break;
+    case 11: drDrawSurfLayout21(surface); break;
     case 14: fn_802D4988(surface); break;
     case 12: fn_802D4C44(surface); break;
     case 15: fn_802D4ECC(surface); break;
