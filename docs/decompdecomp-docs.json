@@ -1036,6 +1036,97 @@
     }
    }
   },
+  "stat-memory-card-section-buffer-layout-keyed-records-and-poi": {
+   "title": "Stat memory-card section: buffer layout, keyed records and pointer relocation",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/stat-memory-card-section-buffer-layout-keyed-records-and-poi.md",
+   "updated_at": 1798360741.1524258,
+   "open_to_agents": true,
+   "sha256": "baf807a9744f9652d0b31a9eab6cc9b4009f5cc40f14db5bbf5474b1dd85b61f",
+   "cites": {
+    "applyTransformToStatRecords": {
+     "code": "",
+     "matched": true
+    },
+    "createStatRecord": {
+     "code": "",
+     "matched": true
+    },
+    "ensureStatRecord": {
+     "code": "",
+     "matched": true
+    },
+    "findOrCreateContestRecord": {
+     "code": "",
+     "matched": true
+    },
+    "findStatRecord": {
+     "code": "",
+     "matched": true
+    },
+    "getStatCounterValue": {
+     "code": "",
+     "matched": true
+    },
+    "initStatSaveSystem": {
+     "code": "",
+     "matched": true
+    },
+    "insertContestRankingEntry": {
+     "code": "",
+     "matched": false
+    },
+    "noopStatFirstLoadInit": {
+     "code": "",
+     "matched": true
+    },
+    "relocateLoadedStatPointers": {
+     "code": "",
+     "matched": true
+    },
+    "relocateStatRecordPointers": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownStatSaveSystem": {
+     "code": "",
+     "matched": true
+    },
+    "statIdentityCallback": {
+     "code": "",
+     "matched": true
+    },
+    "statLockHook": {
+     "code": "",
+     "matched": true
+    },
+    "statLockHookBase": {
+     "code": "",
+     "matched": true
+    },
+    "statOffsetToArchivePointer": {
+     "code": "",
+     "matched": true
+    },
+    "statPointerToArchiveOffset": {
+     "code": "",
+     "matched": true
+    },
+    "statSectionCallback": {
+     "code": "",
+     "matched": true
+    },
+    "statsNameMatches": {
+     "code": "",
+     "matched": true
+    },
+    "unrelocateStatRecordsForSave": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "volume-sector-cache-vfipfcache": {
    "title": "Volume sector cache (VFiPFCACHE)",
    "topic": "mechanics",

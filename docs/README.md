@@ -13,6 +13,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
+- [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
 
 ## Assets and file formats
