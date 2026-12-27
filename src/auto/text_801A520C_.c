@@ -347,7 +347,7 @@ extern "C" void syncCarStateAndUpdateDriver(void *car) {
     ((Dummy_801A5660 *)*(void **)((char *)car + 0x270C))->d11();
 }
 
-extern float sOneValue, lbl_805623D0, lbl_805623D4, lbl_805623D8, lbl_805623DC, lbl_805623E0, lbl_805623E4, lbl_805623E8, lbl_805623F0;
+extern float sOneValue, lbl_805623D0, sHalfValue, lbl_805623D8, lbl_805623DC, lbl_805623E0, lbl_805623E4, lbl_805623E8, lbl_805623F0;
 extern int s_floatEpsilon[]; /* MSL __float_epsilon: FLT_EPSILON */
 extern double __fabs(double);
 #pragma push
@@ -897,7 +897,7 @@ extern "C" void applyHopForce(void *hopState, void *body) {
 }
 #pragma scheduling on
 extern void applyHopForce(void *, void *);
-extern float sCurrentGameTime, sZeroValue, sOneValue, lbl_805623D4, sHopMinSpeedRatio, lbl_80562414;
+extern float sCurrentGameTime, sZeroValue, sOneValue, sHalfValue, sHopMinSpeedRatio, lbl_80562414;
 #pragma cplusplus on
 /* One frame of the truck's hop (jump) charge, driven by the hop state (hop: +0 request flag,
    +4 launch impulse, +8 last launch time, +0xC charge frames) and called once per frame from
@@ -929,7 +929,7 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
       if (speedRatio > sHopMinSpeedRatio)
       {
         verticalSpeed = *((float *) (((char *) body) + 0x11C));
-        if ((verticalSpeed > sZeroValue) && (verticalSpeed < (lbl_805623D4 * bodySpeed)))
+        if ((verticalSpeed > sZeroValue) && (verticalSpeed < (sHalfValue * bodySpeed)))
         {
           chargeFrames = (*((int *) (((char *) hop) + 0xC))) + 1;
           *((int *) (((char *) hop) + 0xC)) = chargeFrames;
