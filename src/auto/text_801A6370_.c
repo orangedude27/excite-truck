@@ -32,8 +32,6 @@ extern float splineTimeScale;
 extern float *getMoveBlendParams(void);
 extern void fn_8012F57C(int, void *, void *, float);
 #pragma dont_inline on
-/* Integrate one axis of constant-acceleration motion over dt:
-   pos + vel*dt + 0.5*accel*dt^2 (halfConst is 0.5f). */
 /* Integrate one axis of constant-acceleration motion over dt: pos + vel*dt + 0.5*accel*dt^2 (halfConst is 0.5f). */ float integrateAccelerationAxis(float pos, float vel, float accel, float dt) {
     float half = halfConst * accel;
     vel *= dt;
