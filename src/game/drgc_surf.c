@@ -1298,8 +1298,8 @@ void drPrepareSurfRecord(void *surf, s32 modelBase)
 /* For layout-0x1A surface records: byte-swap the 32-bit count at +0x34 in place
  * (so it reads correctly as the loop bound), then reverse the bytes of every
  * 32-bit element in the array at +0x38. */
-void drSwapSurfaceExt1A(void *arg0) {
-    unsigned char *bytes = (unsigned char *)arg0;
+void drSwapSurfaceExt1A(void *surf) {
+    unsigned char *bytes = (unsigned char *)surf;
     unsigned char firstByte = bytes[0x34];
     unsigned char *entry = bytes + 0x38;
     unsigned char secondByte = bytes[0x35];
