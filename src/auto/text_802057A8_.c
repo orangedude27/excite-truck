@@ -30,25 +30,25 @@ extern int sScreenHeight;
 #pragma scheduling invalid_target
 /* Emit one split-screen overlay vertex: map the normalized x in [-1, 1] onto the
    narrow center band of the screen (0.49..0.51 of sScreenWidth) and y onto the
-   lower band (0.93 + y * scale of sScreenHeight), then hand the pixel position,
-   color, flags and texture coordinates to the draw-list vertex emitter. */
+   lower band (0.93 + y * overlayYScale of sScreenHeight), then hand the pixel
+   position, color, flags and texture coordinates to the draw-list vertex emitter. */
 void drawSplitScreenVertex(int color, int flags, float x, float y, float u, float v) {
-    float coords[3];
+    float position[3];
     float fx;
     float fy;
-    float temp;
-    temp = x - (-1.0f);
-    fx = temp;
+    float shifted;
+    shifted = x - (-1.0f);
+    fx = shifted;
     fx *= 0.5f;
     fx *= (0.51f - 0.49f);
     fx = 0.49f + fx;
     fy = 0.93f + (y * overlayYScale);
 
-    coords[0] = (float)sScreenWidth * fx;
-    coords[1] = (float)sScreenHeight * fy;
-    coords[2] = 0.0f;
+    position[0] = (float)sScreenWidth * fx;
+    position[1] = (float)sScreenHeight * fy;
+    position[2] = 0.0f;
     ((void (*)(int, int, float, float, float, float, float))updateDrawListActiveFlag)(
-        color, flags, coords[0], coords[1], coords[2], u, v);
+        color, flags, position[0], position[1], position[2], u, v);
 }
 /* Initializes/configures a set of 8 parameter entries via drawSplitScreenVertex using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to DrawList_beginProjection/DBC/E48/D74. */
 /* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */ void drawSplitScreenDivider(void) {
