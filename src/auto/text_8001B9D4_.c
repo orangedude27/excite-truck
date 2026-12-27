@@ -5,7 +5,7 @@ extern s32 sContestNameKey;
 extern s32 insertContestRankingEntry(s32, s32, s32, const char *, s32, s32, f32);
 
 extern char sRealStatInvalidCompareFmt[];
-extern const char lbl_80558CD0;
+extern const char s_statsMCCookie;
 extern u8 lbl_8055D5D8;
 extern void Abend_Log(const char *, ...);
 extern void *operatorNew(s32, const char *);
@@ -884,7 +884,7 @@ void initStatSaveSystem(void) {
     void *descriptor;
 
     Abend_Log(strings + 0x344, STAT_BUFFER_SIZE);
-    STAT_BUFFER = operatorNew(STAT_BUFFER_SIZE, (const char *)&lbl_80558CD0);
+    STAT_BUFFER = operatorNew(STAT_BUFFER_SIZE, (const char *)&s_statsMCCookie);
     memset(STAT_BUFFER, 0, STAT_BUFFER_SIZE);
     slotPtr = gStatSlots;
     slotIndex = 0;
