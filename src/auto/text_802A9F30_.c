@@ -1316,13 +1316,6 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
         result = sWaveScaleFactor * *level - wave;
     *waveScale = result;
 }
-/* Begin a tinted draw of the vehicle: stash the state endCarTintDraw has to put
- * back, then tint the model with `tint` (0xRRGGBB) and switch the global scale
- * on, ramping it from `scale` up to `scale` + 1000.0 at rate 1.0.
- *   savedDrawState[0]    model colour that was in effect
- *   savedDrawState[1..3] global scale (start, end, rate) in effect
- * The same slot is used by beginCarWaveDraw (the wave draw) and restored by
- * endCarTintDraw, so only one tinted draw may be open at a time. */
 /* Begin a tinted draw of the vehicle: stash the state endCarTintDraw restores, tint the model with `tint` (0xRRGGBB), and ramp the global scale from `scale` to `scale` + 1000.0 at rate 1.0. */ void beginCarTintDraw(int tint, float scale) {
 #define savedDrawState gSavedTintDrawState   /* the single restore slot, see endCarTintDraw */
 #define savedScaleOn gSavedScaleOnFlag     /* global-scale on/off flag that was set */
