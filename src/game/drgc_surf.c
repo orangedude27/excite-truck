@@ -960,6 +960,9 @@ void drDrawSurfLayout20(struct SurfDraw *surface) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+/* Layout-23 drawer: per-vertex alpha fade — scale each color's alpha by 1 minus the
+ * squared distance to the light position (lbl_804C56C0 vs gViewMtx, cpuLightParams[5]
+ * falloff), clamped to 0..0xFF, and offset the UVs by cpuLightParams[3]/[4]. */
 void drDrawSurfLayout23(void *arg0)
 {
   s32 count = *((s32 *) (((char *) arg0) + 0x1C));
