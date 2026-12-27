@@ -1706,54 +1706,55 @@ extern float sBoostTrailGravity;
 #pragma scheduling invalid_target
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void updateBoostFireTrail(void* arg0, int arg1, void* arg2, float farg0, float farg1) {
-    int limit;
+/* Per-car boost-fire trail update for one 0x2C-byte slot: deactivates the slot (lifetime to 0) when the racer record's +0x58 field is ~0, otherwise, while the slot is active or its lifetime is positive and the near-racer distance metric is under sBoostTrailDistanceLimit, transforms the racer's two anchor points into the slot and emits boost-fire particles back-extrapolated along its velocity (+0x34) over up to 4 time samples at both points, then clears the active flag and subtracts the frame time from the lifetime. */
+extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* racerRecord, float frameTime, float nearRacerDist) {
+    int sampleLimit;
     float* point;
-    unsigned char* entry;
+    unsigned char* slot;
     float* velocity;
     int i;
     unsigned j;
-    float dt;
+    float stepTime;
     register float x, y, z;
     float delta[3];
     float pos[3];
     register float gravity;
-    entry = (unsigned char*)arg0 + arg1 * 0x2C;
-    if (!((float)fabs(*(float*)((char*)arg2 + 0x58)) <= s_floatEpsilon)) {
-        entry[0x28] = 0;
-        *(float*)(((unsigned char*)arg0 + arg1 * 0x2C) + 0x24) = 0.0f;
+    slot = (unsigned char*)effectsManager + slotIndex * 0x2C;
+    if (!((float)fabs(*(float*)((char*)racerRecord + 0x58)) <= s_floatEpsilon)) {
+        slot[0x28] = 0;
+        *(float*)(((unsigned char*)effectsManager + slotIndex * 0x2C) + 0x24) = 0.0f;
     }
-    if (entry[0x28] != 0 || *(float*)(entry + 0x24) > zeroConstantFloat) {
-        if (farg1 < sBoostTrailDistanceLimit) {
-            transformTwoPoints((int)arg0, arg1, arg2);
-            velocity = (float*)((char*)arg2 + 0x34);
+    if (slot[0x28] != 0 || *(float*)(slot + 0x24) > zeroConstantFloat) {
+        if (nearRacerDist < sBoostTrailDistanceLimit) {
+            transformTwoPoints((int)effectsManager, slotIndex, racerRecord);
+            velocity = (float*)((char*)racerRecord + 0x34);
             int count = 1;
-            int samples = (int)(farg0 * *(float*)((char*)arg2 + 0x50));
+            int samples = (int)(frameTime * *(float*)((char*)racerRecord + 0x50));
             if (samples > 1) count = samples;
-            limit = 4;
-            if (count < 4) limit = count;
-            dt = farg0 / (float)limit;
+            sampleLimit = 4;
+            if (count < 4) sampleLimit = count;
+            stepTime = frameTime / (float)sampleLimit;
             gravity = sBoostTrailGravity;
-            for (i = 0; i < limit; i++) {
+            for (i = 0; i < sampleLimit; i++) {
                 float square;
-                float time = (float)-i * dt;
+                float time = (float)-i * stepTime;
                 z = velocity[2] * time;
                 y = velocity[1] * time;
                 x = velocity[0] * time;
                 delta[2] = z;
                 delta[0] = x;
                 delta[1] = y + -0.5f * (square = time * time);
-                point = (float*)entry;
+                point = (float*)slot;
                 for (j = 0; j < 2; j++, point += 3) {
                     pos[0] = point[0] + delta[0];
                     pos[1] = point[1] + delta[1];
                     pos[2] = point[2] + delta[2];
-                    ((void (*)(void*, float*, float*))emitEffectEntryFullSpread)(*(void**)((char*)arg0 + 0x160), pos, velocity);
+                    ((void (*)(void*, float*, float*))emitEffectEntryFullSpread)(*(void**)((char*)effectsManager + 0x160), pos, velocity);
                 }
             }
         }
-        entry[0x28] = 0;
-        *(float*)(entry + 0x24) -= farg0;
+        slot[0x28] = 0;
+        *(float*)(slot + 0x24) -= frameTime;
     }
 }
  #pragma pop
