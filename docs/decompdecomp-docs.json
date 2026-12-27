@@ -1438,6 +1438,29 @@
     }
    }
   },
+  "nw4hbm-strmplayer-streamed-audio-playback": {
+   "title": "nw4hbm StrmPlayer: streamed audio playback",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/nw4hbm-strmplayer-streamed-audio-playback.md",
+   "updated_at": 1798410639.7095425,
+   "open_to_agents": true,
+   "sha256": "00e2ef611b139f1af8e479a77c4f923dc2634b59aa7c68ac49e902b892bea5b4",
+   "cites": {
+    "ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv": {
+     "code": "",
+     "matched": true
+    },
+    "InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi": {
+     "code": "",
+     "matched": true
+    },
+    "prepareStrmPlayer": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "os-font-text-rendering": {
    "title": "OS font text rendering",
    "topic": "other",

@@ -20,6 +20,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [lyt Material: GX memory capacity block and resource loading](lyt-material-gx-memory-capacity-block-and-resource-loading.md)
 - [Material node pool and per-object particle queues](material-node-pool-and-per-object-particle-queues.md)
 - [Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)](material-sets-and-object-spawners-objectsetplacer-objectplac.md)
+- [nw4hbm StrmPlayer: streamed audio playback](nw4hbm-strmplayer-streamed-audio-playback.md)
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
 - [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
