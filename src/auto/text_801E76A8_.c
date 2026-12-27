@@ -13,7 +13,7 @@ void drawGenericDrawList();
 void addDrawListVertex(void *, int, int, float, float, float, float, float);
 #pragma dont_inline on
 extern void *operatorNewArray(int, void *);
-extern char lbl_80339B70[]; /* "DrawList verts" */
+extern char sDrawListVertsTag[]; /* "DrawList verts" */
 extern char lbl_80339B80[]; /* "DrawList idxs" */
 void *initGenericDrawList(void *drawList, int vertexCapacity) {
     #pragma scheduling invalid_target
@@ -23,7 +23,7 @@ void *initGenericDrawList(void *drawList, int vertexCapacity) {
      * The invalid_target pragma is required to reproduce the original scheduling. */
     int triangleCount;
     int indexCount;
-    *(void **)drawList = operatorNewArray(vertexCapacity * 0x18, lbl_80339B70);
+    *(void **)drawList = operatorNewArray(vertexCapacity * 0x18, sDrawListVertsTag);
     triangleCount = vertexCapacity - 2;
     *(int *)((char *)drawList + 8) = vertexCapacity;
     indexCount = (triangleCount * 4) - triangleCount;
