@@ -1435,7 +1435,7 @@ extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
 extern void drawUiFrameAt(s32, s32, f32, f32, f32, f32);
 extern void drawLeftHudList(s32);
 extern void drawRightHudList(s32);
-extern void fn_8000EF74(s32);
+extern void drawCenterHudList(s32);
 #pragma push
 #pragma scheduling 750
 void fn_80010F38(char *name, s32 a2, s32 a3, s32 a4, f32 f1) {
@@ -1554,15 +1554,15 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
 }
 #pragma pop
 /* Draw all three HUD lists for one player: list 0 (drawLeftHudList), list 1 (drawRightHudList)
-   and the shared layout list gHudList2 (fn_8000EF74); a negative playerIndex
+   and the shared layout list gHudList2 (drawCenterHudList); a negative playerIndex
    selects the shared default layout. */
 void drawAllHudLists(s32 playerIndex) {
     extern void drawLeftHudList(s32);
     extern void drawRightHudList(s32);
-    extern void fn_8000EF74(s32);
+    extern void drawCenterHudList(s32);
     drawLeftHudList(playerIndex);
     drawRightHudList(playerIndex);
-    fn_8000EF74(playerIndex);
+    drawCenterHudList(playerIndex);
 }
 
 /* Alternate entry to the 9-slice frame drawer: tail-call drawUiFrameAt with the cached frame art-set handle, forwarding color and the four float coords/scales still live in the float registers. */ void drawUiFrameAlt(s32 color) {
@@ -2688,7 +2688,7 @@ f32 getCenterItemScale(s32 itemKind) {
 #pragma unroll on
 #pragma scheduling on
 #pragma use_lmw_stmw off
-void fn_8000EF74(register s32 arg0) {
+void drawCenterHudList(register s32 arg0) {
     extern f32 getCenterItemScale(s32);
     extern s32 getCenterItemColor(s32);
     extern f32 getHudListTop(s32, f32);
