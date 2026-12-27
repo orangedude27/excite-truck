@@ -131,7 +131,7 @@ void setHeapPendingSize(s32 size) {
     return 0;
 }
 
-extern char lbl_8032A034[];
+extern char kMemAllocDisabledMsg[];
 s32 heapNoopHook(void);
 void *MemRingAlloc(void *, s32, char *, s32);
 #pragma cplusplus on
@@ -153,7 +153,7 @@ void *MemRingAlloc(void *, s32, char *, s32);
     #define heapVerbose     heapVerboseFlag
     #define heapPendingSize gHeapPendingSize
     #define heapUseSecondary gUseSecondaryHeapRing
-    #define memAllocDisabledMsg lbl_8032A034 /* "MemAlloc(%s): Subsystem is disabled." */
+    #define memAllocDisabledMsg kMemAllocDisabledMsg /* "MemAlloc(%s): Subsystem is disabled." */
 
     /* The heap rings are C++ objects; their vtable's third slot allocates from
      * them (label and source id go along with the size). */
