@@ -80,8 +80,8 @@ int checkTgaHeader(const void *header, int pixelCount) {
 out:
     return ok;
 }
-/* Reads a count of values from an open file into output, using 32-bit or 24-bit entries based on the header. */
-/* Read a TGA file's pixel data into a buffer, using one 32-bit read for 32-bit images or 24-bit entries expanded to 32 bits otherwise. */ int readTgaPixelData(int unused, int pixels, int pixelCount) {
+/* Read a TGA file's pixel data into a buffer, using one 32-bit read for 32-bit images or 24-bit entries expanded to 32 bits otherwise. */
+int readTgaPixelData(int path, int pixels, int pixelCount) {
     int ok = 0;
     int file;
     char header[0x12];
