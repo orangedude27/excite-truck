@@ -946,7 +946,7 @@ extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern void hudDrawWidgetPair(void *, void *, s32);
 extern f32 sin(f32);
 extern f64 lbl_80560128;
-extern f32 constFloatZero, constFloatOne, lbl_8056013C;
+extern f32 constFloatZero, constFloatOne, constFloatHalf;
 extern f32 lbl_80560140, lbl_80560144, lbl_80560148, lbl_8056014C;
 extern f32 lbl_80560150, lbl_80560154, lbl_80560158, lbl_8056015C;
 extern f32 lbl_80560160, lbl_80560164, lbl_80560168, lbl_8056016C;
@@ -1017,7 +1017,7 @@ extern "C" void fn_800066B4(void *arg0) {
     t2 = constFloatOne < t2 ? constFloatOne : t2;
     t2 = t2 > constFloatZero ? t2 : constFloatZero;
     *(f32 *)&table[9] = lbl_80560160 + t2 * lbl_80560164;
-    { f32 zero = constFloatZero, half = lbl_8056013C, one = constFloatOne;
+    { f32 zero = constFloatZero, half = constFloatHalf, one = constFloatOne;
     for (i = 0; i < 3; i++) {
         s32 *entry = (s32 *)(table + i * 4);
         struct Item item;
