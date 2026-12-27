@@ -711,7 +711,12 @@ extern int strcmp(const char *, const char *);
 extern char lbl_80559970, lbl_80559974;
 #pragma scheduling on
 #pragma opt_lifetimes off
-void MemDumpRingBlocks(void *arg0, int arg1, int arg2) {
+void MemDumpRingBlocks(void *ring, int flags, int unused) {
+    /* Walk one debug heap ring from offset 0 to its used limit, checking each block's
+       STKA signature and logging its state (allocated or free), name, aligned size and
+       address; then log the ring's used/capacity totals and the free/allocated counts.
+       When flags bit 0 is set, log the block-table header first; every 32 blocks the
+       loop yields to the kernel once (KERNEL_WaitMilliseconds). */
     register char *text = gMemDebugStrings;
     register int used;
     register int count;
@@ -719,7 +724,7 @@ void MemDumpRingBlocks(void *arg0, int arg1, int arg2) {
     int equal;
     int useAlt;
     void *message;
-    if ((arg1 & 1) != 0) {
+    if ((flags & 1) != 0) {
         ((void (*)(void *, ...))Abend_Log)(text + 0x348);
         offset = 0;
         used = 0;
@@ -727,7 +732,7 @@ void MemDumpRingBlocks(void *arg0, int arg1, int arg2) {
         goto check;
     loop:
         {
-            char *record = *(char **)((char *)arg0 + 0xC) + offset;
+            char *record = *(char **)((char *)ring + 0xC) + offset;
             if (*(unsigned int *)record != 0x53544B41)
                 ((void (*)(void *, ...))Abend_Panic)(text + 0x380, record);
             equal = !strcmp(record + 4, text + 0x5C);
@@ -747,12 +752,12 @@ void MemDumpRingBlocks(void *arg0, int arg1, int arg2) {
                 KERNEL_WaitMilliseconds(1);
         }
     check:
-        if (offset < *(int *)((char *)arg0 + 4))
+        if (offset < *(int *)((char *)ring + 4))
             goto loop;
         Abend_Log(text + 0x3B4,
-                    (void *)(*(int *)((char *)arg0 + 4) / 1024),
-                    (void *)(*(int *)((char *)arg0 + 8) / 1024),
-                    (void *)((*(int *)((char *)arg0 + 8) - *(int *)((char *)arg0 + 4)) / 1024),
+                    (void *)(*(int *)((char *)ring + 4) / 1024),
+                    (void *)(*(int *)((char *)ring + 8) / 1024),
+                    (void *)((*(int *)((char *)ring + 8) - *(int *)((char *)ring + 4)) / 1024),
                     (void *)(used / 1024));
         ((void (*)(void *, ...))Abend_Log)(text + 0x3E8, (void *)count);
         ((void (*)(void *, ...))Abend_Log)(text + 0x3F8);
