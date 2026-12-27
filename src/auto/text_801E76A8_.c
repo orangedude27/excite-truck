@@ -25,7 +25,7 @@ void *initGenericDrawList(void *drawList, int vertexCapacity) {
      * The invalid_target pragma is required to reproduce the original scheduling. */
     int triangleCount;
     int indexCount;
-    *(void **)drawList = operatorNewArray(vertexCapacity * 0x18, sDrawListVertsTag);
+    *(void **)drawList = operatorNewArray(vertexCapacity * 0x18, lbl_80339B70);
     triangleCount = vertexCapacity - 2;
     *(int *)((char *)drawList + 8) = vertexCapacity;
     indexCount = (triangleCount * 4) - triangleCount;
