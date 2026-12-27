@@ -18,6 +18,11 @@ extern float s_floatEpsilon[];
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
+/** Spherical linear interpolation between two quaternions: out = slerp(a, b, t).
+    Takes the shortest path (negates a when the dot product is negative), interpolates
+    with atan2/sin (falling back to a when the quaternions are nearly parallel), and
+    renormalizes the result.  Used for the camera's move rotation blending
+    (slerpMoveRotation, slerpCameraMoveRotation) and other rotation mixes. */
 void slerpQuat(float *out, float *a, const float *b, float t)
 {
   float qa[4];
