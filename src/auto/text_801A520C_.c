@@ -964,6 +964,7 @@ extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
   else
   {
     applyHopForce(hop, body);
+    /* re-arm one second after the last launch, but only while the drive state (body+0x2620) runs */
     if (((*((int *) (((char *) body) + 0x2620))) > 0) && ((sCurrentGameTime - (*((float *) (((char *) hop) + 8)))) > sOneValue))
     {
       zeroFloat = sZeroValue;
