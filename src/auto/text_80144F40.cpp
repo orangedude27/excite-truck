@@ -1937,7 +1937,6 @@ void drawArtPanel(void *panel, s32 colorId, s32 texSlot) {
 }
 
 /* Draw one HUD widget pair: resolve the art entry and art set through the owner's vtable (entry(), then artSet(artSetIndex)) and hand both plus the picture index to drawArtEntry when both are non-null. */ extern "C" void hudDrawWidgetPair(void *owner, s32 unusedId, s32 artSetIndex, s32 pictureIndex) {
-    /* Resolve two virtual slots from arg0 (first() and second(arg2)); if both are non-null, forward them to drawArtEntry with arg3. */
     class V {
     public:
         virtual void f0();
