@@ -5,7 +5,9 @@ extern int lbl_8055FB08;
 extern float minSunElevationRadians;
 extern float lbl_80564E4C;
 int fn_8000D838(int *);
-void fn_802C10E0(void) {
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
+void initSunElevation55FB08(void) {
     fn_8000D838(&lbl_8055FB08);
     minSunElevationRadians = lbl_80564E4C;
 }
