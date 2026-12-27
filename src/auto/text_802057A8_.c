@@ -38,7 +38,7 @@ void drawSplitScreenVertex(int arg0, int arg1, float arg2, float arg3, float arg
     fx *= 0.5f;
     fx *= (0.51f - 0.49f);
     fx = 0.49f + fx;
-    fy = 0.93f + (0.07f - 0.93f) * ((arg3 - 0.0f) * 1.0f);
+    fy = 0.93f + (arg3 * lbl_805631A4);
 
     coords[0] = (float)sScreenWidth * fx;
     coords[1] = (float)sScreenHeight * fy;
