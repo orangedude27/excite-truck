@@ -4688,41 +4688,28 @@ extern "C" const char lbl_80333650[];
     }
 }
 extern "C" void fn_801A1B9C(void* arg0) {
-    volatile u32 local[15];
-    void* mat = *(void**)((u8*)arg0 + 0xC);
+    struct V3 {
+        f32 x, y, z;
+    };
+    V3 p1;
+    V3 p2;
+    V3 zero;
+    u8* mat = *(u8**)((u8*)arg0 + 0xC);
     f32 w = *(f32*)((u8*)arg0 + 0x28);
-    f32 neg_w = -w;
-    volatile u32* words = (volatile u32*)mat;
-    u32 v14 = words[6];
-    u32 v18 = words[7];
-    local[3] = v14;
-    u32 v8 = words[9];
-    local[4] = v18;
-    u32 v1C = words[8];
-    f32 f14 = *(volatile f32*)&local[3];
-    local[5] = v1C;
-    u32 vC = words[10];
-    f32 f18 = *(volatile f32*)&local[4];
-    local[0] = v8;
-    u32 v10 = words[11];
-    f32 f8 = *(volatile f32*)&local[0];
-    local[1] = vC;
-    f32 fC = *(volatile f32*)&local[1];
-    local[2] = v10;
-    f32 f10 = *(volatile f32*)&local[2];
-    f32 z = s_floatZero;
-    *(volatile f32*)&local[12] = f8 + f14 * w;
-    *(volatile f32*)&local[13] = fC + f18 * w;
-    *(volatile f32*)&local[9] = f8 + f14 * neg_w;
-    *(volatile f32*)&local[11] = f10 + f14 * neg_w;
-    *(volatile f32*)&local[10] = fC + f18 * neg_w;
-    *(volatile f32*)&local[14] = f10 + f14 * w;
+    V3 dir = *(V3*)(mat + 0x18);
+    V3 pos = *(V3*)(mat + 0x24);
+    p1.x = pos.x + dir.x * w;
+    p1.y = pos.y + dir.y * w;
+    p1.z = pos.z + dir.z * w;
+    p2.x = pos.x + dir.x * -w;
+    p2.y = pos.y + dir.y * -w;
+    p2.z = pos.z + dir.z * -w;
     f32 f = *(f32*)((u8*)arg0 + 0x24);
-    *(volatile f32*)&local[6] = z;
-    *(volatile f32*)&local[7] = z;
-    *(volatile f32*)&local[8] = z;
-    fn_8019AC44(arg0, (void*)&local[12], (void*)&local[6], f);
-    fn_8019AC44(arg0, (void*)&local[9], (void*)&local[6], f);
+    zero.x = 0.0f;
+    zero.y = 0.0f;
+    zero.z = 0.0f;
+    fn_8019AC44(arg0, &p1, &zero, f);
+    fn_8019AC44(arg0, &p2, &zero, f);
 }
 
 extern "C" void debugDrawScaledTransformAxes(void*, u32, f32, f32, f32);
@@ -6091,8 +6078,8 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     };
     struct MeshShape {
         void *vtable;
-        s32 unk04;
         s32 unk08;
+        s32 unk04;
         s32 unk0C;
         f32 unk10;
         f32 unk14;
@@ -6100,39 +6087,45 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         s32 unk1C;
         s32 unk20;
         TrackMesh *mesh;
-        MeshVec maxBound;
         MeshVec minBound;
-        static inline MeshVec vecMax(const MeshVec &a, const MeshVec &b) {
-            return MeshVec(
-                b.x < a.x ? a.x : b.x,
-                b.y < a.y ? a.y : b.y,
-                b.z < a.z ? a.z : b.z
-            );
+        MeshVec maxBound;
+        static inline f32 minF(f32 a, f32 b) {
+            return a < b ? a : b;
+        }
+        static inline f32 maxF(f32 a, f32 b) {
+            return a > b ? a : b;
         }
         static inline MeshVec vecMin(const MeshVec &a, const MeshVec &b) {
             return MeshVec(
-                b.x > a.x ? a.x : b.x,
-                b.y > a.y ? a.y : b.y,
-                b.z > a.z ? a.z : b.z
+                minF(a.x, b.x),
+                minF(a.y, b.y),
+                minF(a.z, b.z)
+            );
+        }
+        static inline MeshVec vecMax(const MeshVec &a, const MeshVec &b) {
+            return MeshVec(
+                maxF(a.x, b.x),
+                maxF(a.y, b.y),
+                maxF(a.z, b.z)
             );
         }
     };
     MeshShape *self = (MeshShape *)arg0;
     self->unk0C = arg1;
+    self->tag = 0x504D5348;
     self->unk04 = arg3;
     self->unk08 = 0;
-    self->tag = 0x504D5348;
     self->unk10 = 1.0f;
     self->unk14 = 1.0f;
     self->unk20 = 100;
     self->unk1C = 0;
     self->vtable = &sMeshShapeVtable;
     self->mesh = (TrackMesh *)loadTrackMesh((void *)arg2);
-    self->minBound = self->mesh->verts[0];
-    self->maxBound = self->minBound;
+    self->maxBound = self->mesh->verts[0];
+    self->minBound = self->maxBound;
     for (s32 i = 1; i < self->mesh->numVerts; i++) {
-        self->maxBound = MeshShape::vecMax(self->maxBound, self->mesh->verts[i]);
         self->minBound = MeshShape::vecMin(self->minBound, self->mesh->verts[i]);
+        self->maxBound = MeshShape::vecMax(self->maxBound, self->mesh->verts[i]);
     }
     return self;
 }
