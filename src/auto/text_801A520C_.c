@@ -899,69 +899,78 @@ extern "C" void applyHopForce(void *hopState, void *body) {
 extern void applyHopForce(void *, void *);
 extern float sCurrentGameTime, lbl_805623C8, lbl_805623CC, lbl_805623D4, lbl_80562410, lbl_80562414;
 #pragma cplusplus on
-extern "C" void updateTruckHop(void *arg0, void *arg1, float arg2)
+/* One frame of the truck's hop (jump) charge, driven by the hop state (hop: +0 request flag,
+   +4 launch impulse, +8 last launch time, +0xC charge frames) and called once per frame from
+   truckUpdate.  While a hop is requested it only charges when the truck is grounded
+   (+0x23CC/+0x2440 clear, +0x24B4/+0x2528 set), its speed is above 0.6 of referenceSpeed
+   and its vertical speed (+0x11C) is small and positive; on the fifth frame it stamps the
+   launch time, sets the upward impulse to 9.81f * charge * body->0xD4, clears the request and
+   fires applyHopForce for the remaining frames.  With no request it fires the hop force
+   directly and re-arms the request one second after the last launch while the drive state
+   (body+0x2620) is set. */
+extern "C" void updateTruckHop(void *hop, void *body, float referenceSpeed)
 {
-  int active;
-  int counter;
-  float limit;
-  float bound;
-  float ratio;
-  float value;
-  float tmp;
+  int keepCharging;
+  int chargeFrames;
+  float verticalSpeed;
+  float chargeScale;
+  float speedRatio;
+  float bodySpeed;
+  float hopImpulse;
   float scale;
-  float zero;
-  if (*((int *) arg0))
+  float zeroFloat;
+  if (*((int *) hop))
   {
-    active = 1;
-    if ((((!(*((unsigned char *) (((char *) arg1) + 0x23CC)))) && (!(*((unsigned char *) (((char *) arg1) + 0x2440))))) && (*((unsigned char *) (((char *) arg1) + 0x24B4)))) && (*((unsigned char *) (((char *) arg1) + 0x2528))))
+    keepCharging = 1;
+    if ((((!(*((unsigned char *) (((char *) body) + 0x23CC)))) && (!(*((unsigned char *) (((char *) body) + 0x2440))))) && (*((unsigned char *) (((char *) body) + 0x24B4)))) && (*((unsigned char *) (((char *) body) + 0x2528))))
     {
-      value = *((float *) (((char *) arg1) + 0x25D4));
-      ratio = value / arg2;
-      if (ratio > lbl_80562410)
+      bodySpeed = *((float *) (((char *) body) + 0x25D4));
+      speedRatio = bodySpeed / referenceSpeed;
+      if (speedRatio > lbl_80562410)
       {
-        limit = *((float *) (((char *) arg1) + 0x11C));
-        if ((limit > lbl_805623C8) && (limit < (lbl_805623D4 * value)))
+        verticalSpeed = *((float *) (((char *) body) + 0x11C));
+        if ((verticalSpeed > lbl_805623C8) && (verticalSpeed < (lbl_805623D4 * bodySpeed)))
         {
-          counter = (*((int *) (((char *) arg0) + 0xC))) + 1;
-          *((int *) (((char *) arg0) + 0xC)) = counter;
-          if (counter > 4)
+          chargeFrames = (*((int *) (((char *) hop) + 0xC))) + 1;
+          *((int *) (((char *) hop) + 0xC)) = chargeFrames;
+          if (chargeFrames > 4)
           {
-            bound = 1.0f;
-            *((float *) (((char *) arg0) + 8)) = sCurrentGameTime;
-            bound = (bound < (bound - ratio)) ? (bound) : (bound - ratio);
-            bound = (bound > 0.0f) ? (bound) : (0.0f);
-            tmp = *((float *) (((char *) arg1) + 0xD4));
-            tmp = bound * tmp;
-            *((int *) arg0) = 0;
-            *((float *) (((char *) arg0) + 4)) = 9.81f * tmp;
-            while ((--(*((int *) (((char *) arg0) + 0xC)))) != 0)
+            chargeScale = 1.0f;
+            *((float *) (((char *) hop) + 8)) = sCurrentGameTime;
+            chargeScale = (chargeScale < (chargeScale - speedRatio)) ? (chargeScale) : (chargeScale - speedRatio);
+            chargeScale = (chargeScale > 0.0f) ? (chargeScale) : (0.0f);
+            hopImpulse = *((float *) (((char *) body) + 0xD4));
+            hopImpulse = chargeScale * hopImpulse;
+            *((int *) hop) = 0;
+            *((float *) (((char *) hop) + 4)) = 9.81f * hopImpulse;
+            while ((--(*((int *) (((char *) hop) + 0xC)))) != 0)
             {
-              applyHopForce(arg0, arg1);
+              applyHopForce(hop, body);
             }
 
           }
           else
           {
-            active = 0;
+            keepCharging = 0;
           }
         }
       }
     }
-    if (active)
+    if (keepCharging)
     {
-      *((int *) (((char *) arg0) + 0xC)) = 0;
+      *((int *) (((char *) hop) + 0xC)) = 0;
     }
   }
   else
   {
-    applyHopForce(arg0, arg1);
-    if (((*((int *) (((char *) arg1) + 0x2620))) > 0) && ((sCurrentGameTime - (*((float *) (((char *) arg0) + 8)))) > lbl_805623CC))
+    applyHopForce(hop, body);
+    if (((*((int *) (((char *) body) + 0x2620))) > 0) && ((sCurrentGameTime - (*((float *) (((char *) hop) + 8)))) > lbl_805623CC))
     {
-      zero = lbl_805623C8;
-      *((int *) arg0) = 1;
-      *((int *) (((char *) arg0) + 0xC)) = 0;
-      *((float *) (((char *) arg0) + 8)) = zero;
-      *((float *) (((char *) arg0) + 4)) = zero;
+      zeroFloat = lbl_805623C8;
+      *((int *) hop) = 1;
+      *((int *) (((char *) hop) + 0xC)) = 0;
+      *((float *) (((char *) hop) + 8)) = zeroFloat;
+      *((float *) (((char *) hop) + 4)) = zeroFloat;
     }
   }
 }
