@@ -62,11 +62,6 @@ extern "C" void initSurfaceRecTable(void) {
     SurfObjV *trksurfFile;
     int i;
     SurfObjV *surfaceObj;
-    /* Build the 8-entry surface record table s_surfaceRecs: for each name
-       surface_0..surface_7, prefer the track override in trksurf.val (loaded
-       quietly) and fall back to surftype.val; when found, read the grip/slip/
-       drag floats, sound/effect bytes and sound_surftype int into the record.
-       Sets sSurfaceRecInitFlag so lazy re-init (clearSurfaceRecInitFlag) works. */
     sSurfaceRecInitFlag = 1;
     surftypeFile = (SurfObjV *)getValueFile((char *)s_surftype_val);
     trksurfFile = (SurfObjV *)getQuietValueFile((char *)s_trksurf_val);
