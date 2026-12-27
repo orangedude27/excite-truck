@@ -71,10 +71,8 @@ public:
 
 extern "C" {
 extern "C" void noOpHandlerC(s32);
-/* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty no-op handler noOpHandlerC. */ void adjustThisMinus4CallEmptyHandler(s32 subobjectThis) {
-    /* This-adjusting thunk: subtract the 4-byte multiple-inheritance offset to
-     * recover the base subobject's `this`, then forward to the no-op method
-     * noOpHandlerC. */
+/* This-adjusting thunk: subtracts the 4-byte multiple-inheritance offset to recover the base subobject's `this`, then forwards to the empty no-op handler noOpHandlerC. */
+void adjustThisMinus4CallEmptyHandler(s32 subobjectThis) {
     noOpHandlerC(subobjectThis - 4);
 }
 
