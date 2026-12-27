@@ -1160,7 +1160,7 @@ extern void *constructNewArray(void *, int, int, int);
 extern void Credits_BuildItem(void *, void *);
 extern void setCreditsValFileName(void *);
 extern int runDescriptorUiFlow();
-extern char lbl_803464B4[], lbl_803464C8[];
+extern char creditsPageItemsTag[], lbl_803464C8[];
 __declspec(section ".sdata") extern char lbl_8055C498[];
 __declspec(section ".sdata") extern char lbl_8055C4A0[];
 #pragma push
@@ -1204,7 +1204,7 @@ extern "C" int showCreditsPage(void *valueList) {
     conv.u = (unsigned int)(itemCount + 5);
     capacity = conv.i;
     pageItems = ((void *(*)(void *, void *, int, int, int))constructNewArray)(
-        operatorNewArray(capacity * 0x14 + 0x10, lbl_803464B4), initCreditsPageItem, 0, 0x14, capacity);
+        operatorNewArray(capacity * 0x14 + 0x10, creditsPageItemsTag), initCreditsPageItem, 0, 0x14, capacity);
     itemCount = 0;
     fillIdx = 0;
     while ((entry = ((ValList *)valueList)->getItem(fillIdx)) != 0) {
