@@ -573,6 +573,8 @@ void drDrawSurfLayout22(void *arg0) {
 }
 #pragma push
 #pragma processor 750
+/* Layout-25 drawer: displace each 0x18-byte vertex along two cpuLightParams
+ * directions, then add two y-only gSurfAngleTable displacements (s16 weights). */
 void drDrawSurfLayout25(struct SurfDraw *surface) {
     extern f32 cpuLightParams[];
     register void *surfaceRaw = surface;
