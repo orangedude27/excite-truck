@@ -8,7 +8,7 @@ struct InlineBufferObject_80265C5C {
     unsigned char inlineBuffer[200];
 };
 
-int lbl_80498F58[5] = {0};
+int uiFlowFooter[5] = {0};
 static int sDtorLink_80498F6C[3] = {0};
 static struct InlineBufferObject_80265C5C sGlobalObj_80498F78 = {0};
 extern int lbl_8055F438;
@@ -21,16 +21,20 @@ extern void __register_global_object(void *, void *, void *);
 #pragma scheduling 603
 #pragma opt_propagation off
 void fn_80265C5C(void) {
+    unsigned char *tmp;
     fn_8000D838(&lbl_8055F438);
-    lbl_80498F58[0] = 0;
-    lbl_80498F58[2] = 0;
+    do {
+    uiFlowFooter[0] = 0;
+    uiFlowFooter[2] = 0;
     lbl_8055F440 = 0x7F000000;
-    lbl_80498F58[1] = 0x7B;
-    lbl_80498F58[3] = 0;
-    lbl_80498F58[4] = 0;
-    sGlobalObj_80498F78.data = sGlobalObj_80498F78.inlineBuffer;
+    uiFlowFooter[1] = 0x7B;
+    uiFlowFooter[3] = 0;
+    uiFlowFooter[4] = 0;
+    tmp = sGlobalObj_80498F78.inlineBuffer;
+    sGlobalObj_80498F78.data = tmp;
     sGlobalObj_80498F78.capacity = 0x32;
     sGlobalObj_80498F78.length = 0;
+    } while (0);
     __register_global_object(&sGlobalObj_80498F78, cleanupGlobalObject, sDtorLink_80498F6C);
 }
 #pragma pop

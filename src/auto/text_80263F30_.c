@@ -1257,7 +1257,7 @@ void updateFadeInTrail(void) {
 }
 
 extern int runDescriptorUiFlow();
-extern int lbl_80498F58[5];
+extern int uiFlowFooter[5];
 extern int lbl_802FA73C[5];
 __declspec(section ".sdata") extern char sEmptyLabel[];
 __declspec(section ".sdata") extern char dbgEmptyLabel[];
@@ -1304,11 +1304,11 @@ void startFadeIn(void)
     fadeInMenu.entries[1].flags = 2;
     fadeInMenu.entries[1].id = 0;
 
-    fadeInMenu.footer.v[0] = lbl_80498F58[0];
-    fadeInMenu.footer.v[1] = lbl_80498F58[1];
-    fadeInMenu.footer.v[2] = lbl_80498F58[2];
-    fadeInMenu.footer.v[3] = lbl_80498F58[3];
-    fadeInMenu.footer.v[4] = lbl_80498F58[4];
+    fadeInMenu.footer.v[0] = uiFlowFooter[0];
+    fadeInMenu.footer.v[1] = uiFlowFooter[1];
+    fadeInMenu.footer.v[2] = uiFlowFooter[2];
+    fadeInMenu.footer.v[3] = uiFlowFooter[3];
+    fadeInMenu.footer.v[4] = uiFlowFooter[4];
     descriptor = *(struct Header *)lbl_802FA73C;
     descriptor.v[1] = (int)&fadeInMenu;
     runDescriptorUiFlow(descriptor.v, -999, -999, 1);
@@ -1382,11 +1382,11 @@ void requestCreditsFadeOut(void)
   fadeOutMenu.entries[1].flags = 2;
   fadeOutMenu.entries[1].id = 0;
 
-  fadeOutMenu.footer.v[0] = lbl_80498F58[0];
-  fadeOutMenu.footer.v[1] = lbl_80498F58[1];
-  fadeOutMenu.footer.v[2] = lbl_80498F58[2];
-  fadeOutMenu.footer.v[3] = lbl_80498F58[3];
-  fadeOutMenu.footer.v[4] = lbl_80498F58[4];
+  fadeOutMenu.footer.v[0] = uiFlowFooter[0];
+  fadeOutMenu.footer.v[1] = uiFlowFooter[1];
+  fadeOutMenu.footer.v[2] = uiFlowFooter[2];
+  fadeOutMenu.footer.v[3] = uiFlowFooter[3];
+  fadeOutMenu.footer.v[4] = uiFlowFooter[4];
   uiDescriptor = *(struct Header *)sCreditsFadeOutDescriptor;
   uiDescriptor.v[1] = (int)&fadeOutMenu;
   runDescriptorUiFlow(uiDescriptor.v, -999, -999, 1);
