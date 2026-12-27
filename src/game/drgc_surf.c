@@ -943,7 +943,7 @@ void drDrawSurfLayout20(struct SurfDraw *surface) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_802D5B8C(void *arg0)
+void drDrawSurfLayout23(void *arg0)
 {
   s32 count = *((s32 *) (((char *) arg0) + 0x1C));
   u32 *colors = (u32 *) gxAllocDisplayListBuffer(count * 4);
@@ -1081,7 +1081,7 @@ void fn_802D5F88(const void *arg0) {
     case 14: drDrawSurfLayout24(surface); break;
     case 12: drDrawSurfLayout22(surface); break;
     case 15: drDrawSurfLayout25(surface); break;
-    case 13: fn_802D5B8C(surface); break;
+    case 13: drDrawSurfLayout23(surface); break;
     case 19: Abend_Panic(lbl_8034C2F8); break;
     case 20: drDrawSurfLayout30(surface); break;
     default: Abend_Panic(lbl_8034C334, layout); break;
