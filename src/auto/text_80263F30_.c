@@ -384,10 +384,9 @@ float getCreditsClock(void) {
     return lbl_80563BF4;
 }
 
-/* True when the credits object's gate timer (+0x18) is within float epsilon of zero. */ int creditsGateIsOpen(void) {
-    extern float s_floatEpsilon[];
-    /* True when the current credits object's gate field (+0x18) is within float
-     * epsilon of zero (s_floatEpsilon[0] = 2^-23), i.e. the gate is open. */
+/* True when the current credits object's gate field (+0x18) is within float epsilon of zero
+ * (s_floatEpsilon[0] = 2^-23), i.e. the gate is open. */
+int creditsGateIsOpen(void) {
     float gate = *(float *)((char *)sCreditsObject + 0x18);
     double absGate = __fabs((double)gate);
     return (float)absGate <= s_floatEpsilon[0];
