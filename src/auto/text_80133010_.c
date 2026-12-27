@@ -341,9 +341,14 @@ int setStringOption(int section, int key, char *valueStr) {
 }
 
 #pragma scheduling invalid_target
-/* Release callback-table slot slotIndex: panic if the slot is empty or its callback differs from the given one, then clear it. */ void releaseCallbackSlot(int slotIndex, int callback)
+/* Release callback-table slot slotIndex.  Each reloadCallbackSlots slot is a pair
+ * of ints, {name, callback}; panic when the slot is already empty or its callback
+ * is not the one being removed, otherwise clear the callback field. */
+void releaseCallbackSlot(int slotIndex, int callback)
 {
   int offset = slotIndex * 8;
+  /* entry[0] is the slot's name, entry[1] its callback; the (0, …) keeps the
+   * address materialization the match needs. */
   int *entry = (0, &reloadCallbackSlots[slotIndex * 2]);
   if (entry[1] == 0)
   {
