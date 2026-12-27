@@ -70,14 +70,14 @@ extern s32 resetButtonName;
 extern s32 percentSStr;
 extern f32 resetTextSize;
 extern f32 resetTextY;
-extern u8 lbl_802FB0C8[];
+extern u8 overlayNameTable[];
 extern s32 dashboardVolumeHandle;
 extern s32 dispatchPlayerOverlayHandler(s32, s32, s32);
 
 /* --- HUD overlay manager -------------------------------------------------
  * gOverlayManager is the game's one static HUD overlay manager.  fn_80005C88
  * fills it with the overlay objects it builds by name (the names are the
- * strings in the table at lbl_802FB0C8: "IntroOverlay", "RacingOverlay",
+ * strings in the table at overlayNameTable: "IntroOverlay", "RacingOverlay",
  * ...), selectPlayerHudOverlays picks each frame which overlay every player's HUD shows
  * and drawAllPlayerHuds updates the ones it picked.  Every overlay answers slot
  * 0x38 of its vtable with a "this overlay is finished" byte, which is what
@@ -401,7 +401,7 @@ extern "C" void drawPaTimingHint(void) {
     char message[0x20];
     f32 deadlineTime, sessionTime;
     void *sampleObject;
-    u8 *strings = lbl_802FB0C8;
+    u8 *strings = overlayNameTable;
     if (isPaHintOptionSet() != 0) {
         sampleObject = *(void **)((u8 *)getContestSlotEntry(*getRaceStateBlock()) + 0x20);
         deadlineTime = ((PaSampleValue *)sampleObject)->getValue((char *)strings + 0x24);
@@ -463,7 +463,7 @@ extern "C" void fn_80005C88(void) {
         virtual void v6() = 0; virtual void v7() = 0;
     };
     u32 *manager = (u32 *)sRaceState;
-    u8 *strings = lbl_802FB0C8;
+    u8 *strings = overlayNameTable;
     u32 *config = (u32 *)manager[2];
     s32 flag = (config[1] >> 9) & 1;
     u8 *state;
@@ -972,7 +972,7 @@ extern "C" void fn_800066B4(void *arg0) {
     struct Pos { u32 x, y; };
     struct Item { u32 a; struct Pos pos; u32 d; f32 e; u32 f, g, h; };
     struct Out { u32 a; struct Pos pos; u32 d; f32 e, f; u32 color; };
-    u8 *base = lbl_802FB0C8;
+    u8 *base = overlayNameTable;
     void *obj;
     f32 f;
     u32 table[12];
@@ -1213,7 +1213,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
     /* The game's own strings, the block the overlay names live in.  The
      * volatile is what makes the compiler materialise the base in r30 before
      * the first calls, as the original does - do not drop it. */
-    volatile u8 *names = (volatile u8 *)lbl_802FB0C8;
+    volatile u8 *names = (volatile u8 *)overlayNameTable;
     /* the session's state block (SessionState); declaring this pointer as a
      * SessionState * instead moves it to r30 and the strings to r31, which is
      * not what the original does. */
@@ -1473,7 +1473,7 @@ extern "C" void resetSessionModeFlags(void);
  * It then does the same for every player's own RacingOverlay and, as it goes, forgets which
  * overlay that player was showing (its OverlayEntry::active), so selectPlayerHudOverlays picks a fresh
  * one next frame.  The "dashboard" sound group (dashboardVolumeHandle, registered by name from
- * lbl_802FB0C8 + 0x1F8) is brought back to full volume first; resetHudPaneStates resets the six
+ * overlayNameTable + 0x1F8) is brought back to full volume first; resetHudPaneStates resets the six
  * screen managers, resetMessageState the message/text state and resetSessionModeFlags the session's mode
  * flags.  Called once startup finishes (startupGameManagers), on a mode change (callResetHudOverlaysHook) and
  * from resetHudState.
