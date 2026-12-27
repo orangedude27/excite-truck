@@ -34,7 +34,7 @@ extern s32 queryArenaPlayerFlags(s32, s32);
 extern s32 isArenaSlotAvailable(s32);
 extern u8 lbl_8034EEB8_arr[]; /* arena overlay object table, indexed by player */
 extern u8 lbl_802FB69C[]; /* "Your car is impaired." */
-extern s32 fn_80011A5C(s32);
+extern s32 setupSplitScreenLayouts(s32);
 extern s32 notifyArenaMasterOfPlayer(s32);
 extern s32 uiFrameNoopHook(void);
 extern void releaseArtSet(s32);
@@ -776,7 +776,7 @@ void noopHudTimerCallback(void) { return; }
     ((Dummy *)((gOverlayManager + (session[7] << 2))[7]))->v7();
 }
 #pragma cplusplus off
-extern s32 fn_80011A5C(s32);
+extern s32 setupSplitScreenLayouts(s32);
 extern s32 notifyArenaMasterOfPlayer(s32);
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -827,7 +827,7 @@ extern "C" void updateHudForCurrentPlayer(void) {
     s32 *overlayEntry;
     void *overlayObject;
 
-    fn_80011A5C(session[5]); /* SessionState.playerCount: queue the HUD quads */
+    setupSplitScreenLayouts(session[5]); /* SessionState.playerCount: queue the HUD quads */
     overlayEntry = (s32 *)&gOverlayManager;
     overlayEntry += playerIndex * 4; /* this player's entry in the overlay manager */
     overlayObject = (void *)overlayEntry[6]; /* the entry's racing overlay */
@@ -1252,7 +1252,7 @@ extern f32 lbl_8055892C; /* the "effects_volume" setting; startup reads it with 
     LoadFloatOption(4, (u8 *)names + 0x204, &lbl_8055892C);  /* saved "effects_volume", else 1.0 */
     resetSessionModeFlags();                        /* the session's mode flags off */
     fn_80005C88();                        /* build the HUD overlay managers */
-    fn_80011A5C(SESSION->playerCount);    /* the count shutdownGameManagers walks later */
+    setupSplitScreenLayouts(SESSION->playerCount);    /* the count shutdownGameManagers walks later */
     fn_8001DB54();
     ((ModeMaster *)getArenaMaster())->hook();
     resetHudOverlays();                        /* the overlays to their starting state */
@@ -1276,7 +1276,7 @@ extern void *memset(void *, int, unsigned int);
  *
  * The managers sit in the table at gOverlayManager that fn_80005C88 builds and
  * resetHudOverlays walks every frame: one object per entry at +0x18, +0x28 ...
- * (((s32 *)sRaceState)[5] of them - the count fn_80011A5C was handed at
+ * (((s32 *)sRaceState)[5] of them - the count setupSplitScreenLayouts was handed at
  * startup) plus the singletons at +0x0, +0x4, +0x8, +0xC and +0x50 .. +0x60.
  * Each is dropped through the shared base class's release(1), and the table is
  * zeroed afterwards.  A manager installed over the +0x5C entry (lbl_8055D344,
