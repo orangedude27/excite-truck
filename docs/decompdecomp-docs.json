@@ -561,6 +561,45 @@
     }
    }
   },
+  "hud-list-drawing-left-right-and-center-row-lists": {
+   "title": "HUD list drawing: left, right and center row lists",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/hud-list-drawing-left-right-and-center-row-lists.md",
+   "updated_at": 1798364976.0947433,
+   "open_to_agents": true,
+   "sha256": "795da4988f81bee03c66dbc615eb03110ff5d655744e51cfa7cd2ffb23e1fbf8",
+   "cites": {
+    "drawAllHudLists": {
+     "code": "",
+     "matched": true
+    },
+    "drawCenterHudList": {
+     "code": "",
+     "matched": false
+    },
+    "drawLeftHudList": {
+     "code": "",
+     "matched": false
+    },
+    "drawRightHudList": {
+     "code": "",
+     "matched": false
+    },
+    "drawUiFrameAlt": {
+     "code": "",
+     "matched": true
+    },
+    "drawUiFrameAt": {
+     "code": "",
+     "matched": false
+    },
+    "getHudListTop": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
    "topic": "mechanics",
