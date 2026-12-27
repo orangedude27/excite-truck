@@ -43,7 +43,7 @@ extern float randFloatInRange(float, float);
 extern double cos(float);
 extern double sin(float);
 extern char lbl_8034A288[];
-extern char lbl_8034A3F8[];
+extern char bufferListSrcLabel[];
 extern int lbl_8055CDC0;
 extern void registerDebugCounter(void *, void *);
 extern void *operatorNew(int, const char *);
@@ -164,7 +164,7 @@ extern "C" void initMaterialNodePool(void)
         pool->storage = nodes;
 
         int total = cap * 0x40;
-        void *dataMem = operatorNewArray(total * 0x14 + 0x10, lbl_8034A3F8);
+        void *dataMem = operatorNewArray(total * 0x14 + 0x10, bufferListSrcLabel);
         pool->data = (Data *)((AllocArray)constructNewArray)(dataMem, (void (*)(void *))releaseMaterialDataBlock, 0, 0x14, total);
 
         int i = 0;
