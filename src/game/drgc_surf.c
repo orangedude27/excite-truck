@@ -1062,6 +1062,9 @@ void drDrawSurfLayout23(void *arg0)
 }
 
 #pragma dont_inline on
+/* Replay a surface's vertex-format display list when its normalized format word
+ * (+0xC with bit 18 cleared) differs from the cached gCachedVertexFormat; record the
+ * new format/mode. Called before every layout dispatch and from drUpdateDisplayList. */
 void drDrawSurfVertexFormat(const void *arg0) {
     u32 normalized = *(const u32 *)((const u8 *)arg0 + 0xC) & 0xFFCFFFFF;
     if (normalized != gCachedVertexFormat) {
