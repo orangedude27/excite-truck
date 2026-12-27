@@ -988,7 +988,7 @@ extern "C" int GetRacerCount(void);
 /* Add a track effect's glow to the per-view screen-flash colour: for every racer,
    measure how close it is to the effect point (params position + record position) and,
    inside the effect radius, blend the effect's alpha scale into the racer's flash colour. */
-void addEffectGlowToScreenFlash(void *arg0, EffectEventParams *arg1) {
+void addEffectGlowToScreenFlash(void *effectRecord, EffectEventParams *eventParams) {
     /* First 0x30 bytes of a player's 0x38-byte draw-list slot; world position at +0x24. */
     struct PlayerSlot {
         unsigned int words[9];
@@ -1013,9 +1013,9 @@ void addEffectGlowToScreenFlash(void *arg0, EffectEventParams *arg1) {
     EffectEventParams *params;
 
     maxAmount = oneConstantFloat;
-    effect = (struct TrackEffect *)arg0;
+    effect = (struct TrackEffect *)effectRecord;
     minAmount = lbl_805646B4;
-    params = arg1;
+    params = eventParams;
     alphaScale = colorComponentScale;
     roundBias = roundBiasFloat;
     racerIndex = 0;
