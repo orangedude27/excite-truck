@@ -678,7 +678,7 @@ void drDrawSurfLayout27(void *arg0) {
 }
 #pragma push
 #pragma processor 750
-void fn_802D5270(struct SurfDraw *surface) {
+void drDrawSurfLayout15(struct SurfDraw *surface) {
     extern f32 gBoneMatrixTable[];
     register u8 *src;
     s32 count = surface->vertexCount;
@@ -1068,7 +1068,7 @@ void fn_802D5F88(const void *arg0) {
     case 9: drDrawSurfLayout19(surface); break;
     case 16: drDrawSurfLayout16(surface); break;
     case 17: drDrawSurfLayout27(surface); break;
-    case 5: fn_802D5270(surface); break;
+    case 5: drDrawSurfLayout15(surface); break;
     case 1: drDrawSurfLayout11(surface); break;
     case 18: drDrawSurfLayout28(surface); break;
     case 2: drDrawSurfLayout12(surface); break;
