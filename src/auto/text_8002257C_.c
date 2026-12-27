@@ -3,7 +3,6 @@
 
 /* Set on first use, after the static pool below has been cleared. */
 extern unsigned char lbl_8055D678;
-#define sPoolInitialized lbl_8055D678
 
 /* 0x34-byte static pool backing the allocator's small-block lists. */
 extern unsigned char lbl_8035BB58[];
