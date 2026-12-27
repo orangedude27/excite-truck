@@ -53,7 +53,7 @@ extern void DrawList_loadMatrix(void *);
 extern void setCameraProjection(f32, f32, f32);
 extern f32 constFloatOne;
 extern f32 constFloat1000;
-extern f32 lbl_8056019C;
+extern f32 sessionUiFov;
 extern void getGameTimeSeconds(void *, void *);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
@@ -1612,7 +1612,7 @@ extern "C" void updateSessionCarInfo(void) {
     updateHudFrameDelta();
     initDefaultViewMatrix(viewMatrix);
     DrawList_loadMatrix(viewMatrix);
-    setCameraProjection(constFloatOne, constFloat1000, lbl_8056019C);
+    setCameraProjection(constFloatOne, constFloat1000, sessionUiFov);
     session = (u32 *)gSessionState;
     session[SESSION_CUR_PLAYER_WORD] = 0;
     session[SESSION_CAR_SLOT_WORD] = ((s32 (*)(s32))GetPlayerCarIndex)(0);
