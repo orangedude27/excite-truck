@@ -2621,7 +2621,7 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     if (currentRecord == recordCount - 1) {
         *(s32 *)(p + 0x274) = 1;
     }
-    if (*(f32 *)(p + 0x270) > lbl_805617A8) {
+    if (*(f32 *)(p + 0x270) > BONUS_AWARD_TIME) {
         register s32 n = *(s32 *)(p + 0x278);
         *(s32 *)(p + 0x274) = zero;
         if (n > 0) {
