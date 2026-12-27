@@ -307,7 +307,7 @@ extern "C" void truckUpdate(void *carPtr) {
 }
 #pragma push
 #pragma scheduling on
-extern "C" void fn_801A55BC(void *arg0) {
+extern "C" void resetCarContactsAndHop(void *arg0) {
     class Obj {
     public:
         virtual void f4(); virtual void f5(); virtual void f6();
