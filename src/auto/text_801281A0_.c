@@ -314,7 +314,6 @@ void clearHeapVerboseFlag(void) {
     heapVerboseFlag = 0;
 }
 
-/* Return nonzero while the save-state flag at heapVerboseFlag is clear. */
 /* Return nonzero while the save-state flag (heapVerboseFlag) is clear. */ s32 isSaveStateClear(void) {
     u8 flag = heapVerboseFlag;
     return flag == 0;
