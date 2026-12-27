@@ -847,8 +847,9 @@ extern float oneConstantFloat;
 /* Build the particle-emission parameters for one effect: the count is the entry's
    base plus a per-width amount, the spawn point is the event's emitter position
    plus an entry offset, the direction is scaled by the entry's direction factors,
-       and data[6..9] hold four jitter ranges; width = min(1.0, tableEntry[1] * |direction|)
-    scales the count and jitter.  Consumed by emitEffectParticles/spawnEffectObject.
+   and data[6..9] hold four jitter ranges.  width = min(1.0, tableEntry[1] *
+   |direction|) scales the count and jitter.  Consumed by emitEffectParticles
+   and spawnEffectObject.
 
    Track-effect table entry (gTrackEffectTable row, floats):
      [1] width scale   [2] base particle count   [3] extra count at full width
