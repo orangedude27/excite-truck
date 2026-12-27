@@ -42,7 +42,7 @@ typedef struct { float x, y, z; } ParticleVec3;
 extern float randFloatInRange(float, float);
 extern double cos(float);
 extern double sin(float);
-extern char lbl_8034A288[];
+extern char gmatSetStrBase[];
 extern char bufferListSrcLabel[];
 extern int dsaBufSrcLabel;
 extern void registerDebugCounter(void *, void *);
@@ -150,10 +150,10 @@ extern "C" void initMaterialNodePool(void)
     };
     typedef void *(*AllocArray)(void *, void (*)(void *), void *(*)(void *, int), int, int);
 
-    registerDebugCounter(lbl_8034A288 + 0xC, &gDebugObjectCount);
-    registerDebugCounter(lbl_8034A288 + 0x18, &gDebugTriangleCount);
+    registerDebugCounter(gmatSetStrBase + 0xC, &gDebugObjectCount);
+    registerDebugCounter(gmatSetStrBase + 0x18, &gDebugTriangleCount);
 
-    Pool *pool = (Pool *)operatorNew(0x14, lbl_8034A288 + 0x28);
+    Pool *pool = (Pool *)operatorNew(0x14, gmatSetStrBase + 0x28);
     if (pool != 0) {
         void *mem = operatorNewArray(0x610, (const char *)&dsaBufSrcLabel);
         Node *nodes = (Node *)((AllocArray)constructNewArray)(mem, clearMaterialPoolElement, destroyMaterialPoolElement, 0x10, 0x60);
@@ -696,7 +696,7 @@ extern void Abend_Panic(const char *, ...);
  */
 extern "C" void *constructObjectPlacer(void *self, void *config)
 {
-  char *base = lbl_8034A288;
+  char *base = gmatSetStrBase;
   char *p = (char *) operatorNew(12, base + 0x70);
   void *item;
   void *child;
