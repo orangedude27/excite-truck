@@ -721,7 +721,7 @@ extern int strcmp(const char *, const char *);
 extern char lbl_80559970, lbl_80559974;
 #pragma scheduling on
 #pragma opt_lifetimes off
-void fn_80128C5C(void *arg0, int arg1, int arg2) {
+void MemDumpRingBlocks(void *arg0, int arg1, int arg2) {
     register char *text = gMemDebugStrings;
     register int used;
     register int count;
