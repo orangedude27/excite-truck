@@ -1085,11 +1085,9 @@ skip16:
     ((u8 *)&gRestartRequestFlags)[1] = var16 == 2;
 }
 /* Main-loop entry thunk: tail-calls the scene loop, which initializes the subsystems, runs the per-frame update/dispatch cycle and tears down on exit. */ void enterSceneLoop(void) {
-#define RunSceneLoop fn_80009534
-    /* Main-loop entry thunk: tail-call the scene loop, which initializes the
+/* Main-loop entry thunk: tail-call the scene loop, which initializes the
        subsystems, runs the per-frame update/dispatch cycle and tears down on exit. */
-    RunSceneLoop();
-#undef RunSceneLoop
+    fn_80009534();
 }
 
 extern char gSceneActive;
