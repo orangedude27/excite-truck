@@ -307,6 +307,10 @@ extern "C" void truckUpdate(void *carPtr) {
 }
 #pragma push
 #pragma scheduling on
+/* Reset one car's dynamic state: resetCarToSavedPose, clear field +0x20 of each of the car's
+   eight WallContact slots (+0x2744..+0x2840, 0x24 apart), re-arm the hop (+0x2714 request = 1,
+   +0x2718/+0x271C floats and +0x2720 int cleared), tell the +0x270C subobject (slot 8 with 0,
+   then slot 7), and clear the +0x2700 record flag and +0x2704 byte. */
 extern "C" void resetCarContactsAndHop(void *arg0) {
     class Obj {
     public:
