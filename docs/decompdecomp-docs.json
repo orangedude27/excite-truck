@@ -1974,6 +1974,32 @@
     }
    }
   },
+  "6fa8acca56d243f59b5112726887923b": {
+   "basis": "matched",
+   "page": "stat-memory-card-section-buffer-layout-keyed-records-and-poi",
+   "status": "proposed",
+   "created_at": 1798397883.280341,
+   "updated_at": 1798397883.280341,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p2-high-1",
+   "text": "The statistics subsystem's lock-hook chain is compiled out in this build: [[statLockHook]] forwards to [[statLockHookMiddle]], which forwards to [[statLockHookBase]], an empty function; no locking is performed.",
+   "evidence": "src/auto/text_8001B9D4_.c: statLockHook calls statLockHookMiddle, which calls statLockHookBase, which is empty; all 75 functions in the file match, so the chain is as compiled. The statLockHookMiddle body also contains a __builtin_unreachable() that keeps the unit NonMatching at link time (undefined symbol).",
+   "cites": {
+    "statLockHook": {
+     "code": "",
+     "matched": true
+    },
+    "statLockHookBase": {
+     "code": "",
+     "matched": true
+    },
+    "statLockHookMiddle": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "c3a7aa53cbec47e3b05d5934d3eb8c60": {
    "basis": "matched",
    "page": "",
