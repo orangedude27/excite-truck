@@ -136,54 +136,41 @@ extern "C" void fn_80018CCC(void) {
     extern void *sUnlockableLimits __attribute__((section(".data")));
     extern const char lbl_80558C48[] __attribute__((section(".sdata")));
     extern s32 stricmp(const char *, const char *);
-    char *name;
     char *strings = (char *)&sUnlockableItemNames;
+    char *name;
+    char *entry;
     register int row;
     register int offset;
     register Item *object;
     register int outer = 0;
 
-    goto get_next;
-check_object:
-    if (stricmp(object->name(), strings + 0x10) == 0) {
-        name = (char *)object->value(strings + 0x20);
-        row = 0;
-        offset = 0;
-        goto check_count;
-search:
-        if (stricmp(*(const char **)((char *)*(void **)&sUnlockableLimits + offset), name) != 0)
-            goto search_advance;
-        goto found;
-search_advance:
-        offset += 0x10;
-        row++;
-check_count:
-        if (row < *(volatile int *)((char *)&sUnlockableLimits + 4))
-            goto search;
-        row = -1;
-found:
-        if (row < 0) {
-            {
-                s8 *__run_lbl_803580A4 = (s8 *) &sUnlockableLimits;
-                int count = *(volatile int *)((char *)__run_lbl_803580A4 + 4);
-                row = *(volatile int *)((char *)__run_lbl_803580A4 + 4);
-                *(volatile int *)((char *)__run_lbl_803580A4 + 4) = count + 1;
-                *(const char **)((char *)*(void **)__run_lbl_803580A4 + count * 0x10) = name;
+    while ((object = (Item *)((Manager *)gUnlockableProperties)->get(outer)) != 0) {
+        if (stricmp(object->name(), strings + 0x10) == 0) {
+            name = (char *)object->value(strings + 0x20);
+            for (row = 0, offset = 0; row < *(volatile int *)((char *)&sUnlockableLimits + 4); offset += 0x10, row++) {
+                if (stricmp(*(const char **)((char *)*(void **)&sUnlockableLimits + offset), name) == 0)
+                    goto found;
             }
+            row = -1;
+found:
+            if (row < 0) {
+                struct LimitEntry { const char *name; void *f4; void *f8; void *fC; };
+                struct LimitTable { LimitEntry *items; int count; };
+                int count = ((LimitTable *)&sUnlockableLimits)->count;
+                row = ((volatile LimitTable *)&sUnlockableLimits)->count;
+                ((LimitTable *)&sUnlockableLimits)->count = count + 1;
+                ((LimitTable *)&sUnlockableLimits)->items[count].name = name;
+            }
+            entry = (char *)*(void **)&sUnlockableLimits + row * 0x10;
+            *(void **)(entry + 4) =
+                (void *)object->property(strings + 0x30);
+            *(void **)(entry + 8) =
+                (void *)object->property(lbl_80558C48);
+            *(void **)(entry + 0xC) =
+                (void *)object->value(strings + 0x10);
         }
-        name = (char *)*(void **)&sUnlockableLimits + row * 0x10;
-        *(void **)(name + 4) =
-            (void *)object->property(strings + 0x30);
-        *(void **)(name + 8) =
-            (void *)object->property(lbl_80558C48);
-        *(void **)(name + 0xC) =
-            (void *)object->value(strings + 0x10);
+        outer++;
     }
-    outer++;
-get_next:
-    object = (Item *)((Manager *)gUnlockableProperties)->get(outer);
-    if (object != 0)
-        goto check_object;
 }
 #pragma cplusplus reset
 #pragma pop
@@ -422,17 +409,17 @@ static inline char *fn_80019144_entry_inl(const char *name) {
     return entry;
 }
 #pragma cplusplus on
-extern "C" s32 isUnlockableWithinLimits(s32 arg0) {
-    char *entry = fn_80019144_entry_inl((const char *)arg0);
+/* True when the unlockable `itemKey` (an sUnlockableLimits entry) has its stat total at or past either of the entry's two limits, or a reset was requested; 0 when the key is unknown. */ extern "C" s32 isUnlockableWithinLimits(s32 itemKey) {
+    char *entry = fn_80019144_entry_inl((const char *)itemKey);
     if (entry) {
         s32 v0;
         s32 v1;
         bool lower;
         bool upper;
         if ((u8)gResetRequested != 0) return 1;
-        v0 = getAchievementStatTotalThunk(0, arg0);
+        v0 = getAchievementStatTotalThunk(0, itemKey);
         lower = *(s32 *)entry <= v0;
-        v1 = getAchievementStatTotalThunk(1, arg0);
+        v1 = getAchievementStatTotalThunk(1, itemKey);
         upper = *(s32 *)(entry + 4) <= v1;
         return (lower || upper);
     }
