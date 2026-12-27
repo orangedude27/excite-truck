@@ -26,6 +26,10 @@ typedef struct WindowFrameSize {
     /* 0x0C */ f32 b;
 } WindowFrameSize;
 
+/* Per-material resource counts packed in one u32; each getter extracts one field:
+ * [0:4) texture maps, [4:8) texture SRTs, [8:12) texture coords, 12 TEV swap table,
+ * [13:15) indirect-texture SRTs, [15:18) indirect-texture stages, [18:23) TEV stages,
+ * 23 alpha compare, 24 blend mode, [25:26) channel controls, 27 material color. */
 class MaterialResourceNum {
 public:
     u8 GetTexMapNum() const { return detail::GetBits<>(bits, 0, 4); }
