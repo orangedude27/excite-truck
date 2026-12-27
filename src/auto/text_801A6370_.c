@@ -242,11 +242,14 @@ extern void netCarEmptyTeardownHook(void);
 #pragma dont_inline on
 int fn_801A6724(void *arg0) {
     int ret;
-    if (*(int *)((char *)arg0 + 0x2704) > 0) {
-        ret = ticksToSeconds(gFrameCount, (*(int **)((char *)arg0 + 0x2700))[1]) > lbl_80562434;
+    char *self;
+    int state = *(int *)((char *)arg0 + 0x2704);
+    self = (char *)arg0;
+    if (state > 0) {
+        ret = ticksToSeconds(gFrameCount, (*(int **)(self + 0x2700))[1]) > lbl_80562434;
     } else {
         ret = 0;
-        if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)((char *)arg0 + 0x277C) > 0x7D0)) {
+        if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)(self + 0x277C) > 0x7D0)) {
             ret = 1;
         }
     }
@@ -736,7 +739,7 @@ float slerpMoveRotation(int outQuat, const void *fromKey, void *toKey, int nowTi
 #pragma dont_inline on
 extern double mslSqrt(double);
 #pragma scheduling invalid_target
-void fn_801A7178(void *arg0, float *arg1)
+void slerpCameraMoveRotation(void *arg0, float *arg1)
 {
   float a[4];
   float b[4];
@@ -863,19 +866,19 @@ void fn_801A7178(void *arg0, float *arg1)
 extern float sOneConst, sZeroConst, lbl_80562448;
 extern void fn_801A69F4(void *, float *);
 extern void fn_801A6C14(void *);
-extern void fn_801A7178(void *, float *);
+extern void slerpCameraMoveRotation(void *, float *);
 extern void computeCameraBlendParams(void *, void *);
 extern void fn_801BE168(void *, void *, void *, void *);
 extern float PSVECDotProduct(void *, void *);
 /* Updates object/camera state: computes blend via computeCameraBlendParams/fn_801A69F4/
-   fn_801A7178, scales vector at +0x124 by (1-blend), resets direction at +0x118
+   slerpCameraMoveRotation, scales vector at +0x124 by (1-blend), resets direction at +0x118
    if its dot product exceeds threshold, applies transform, and clears a flag. */
 /* Updates the camera at once from the move's blend params: samples the move spline, fades the side vector at 0x124 by (1-blend), resets the up vector at 0x118 to (0,1,0) if it blew up, pushes the pose to the scene record and starts the pending next move. */ void updateCameraImmediately(void *self) {
     float blend, one, up, side;
     char *camera = (char *)self;
     computeCameraBlendParams(camera, &blend);
     fn_801A69F4(camera, &blend);
-    fn_801A7178(camera, &blend);
+    slerpCameraMoveRotation(camera, &blend);
     one = sOneConst;
     *(float *)(camera + 0x124) *= one - blend;
     *(float *)(camera + 0x128) *= one - blend;
