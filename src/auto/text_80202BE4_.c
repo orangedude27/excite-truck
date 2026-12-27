@@ -228,6 +228,14 @@ void selectMapTextureByPitch(f32 *direction) {
     gxSetBumpMapGfxState(texSlot);
 }
 
+/* Prepare the shadow/SWL map's environment view and draw its direction arrows. If the
+ * camera's forward component (+0x1C) is within 0.999 of level it builds the env-map 3x4 from
+ * the camera-to-effect direction (effect position minus the camera position at +0x24..+0x2C),
+ * picks the numbered map texture by pitch (selectMapTextureByPitch), opens the mode-2 draw
+ * with the env map and copies that matrix into *arg2; otherwise it selects the texture for a
+ * straight-up direction and writes the identity matrix. It then draws four arrow quads from
+ * the camera's global draw direction (rotated by the fixed angles in .sdata2) through
+ * updateDrawListActiveFlag and restores the normal draw mode. */
 #pragma push
 #pragma processor 750
 void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
