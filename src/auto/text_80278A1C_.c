@@ -55,7 +55,7 @@ static char s_link_out_of_range[] = "layout: link: \"i\" out of range (%d)";
 static char s_wheel[] = "wheel_%s";
 static char s_warn_no_bone[] = "layout: WARNING: No bone info for car \"%s\"";
 
-extern char lbl_80347690[];
+extern char sCarLayoutStrings[];
 extern const char carLayoutAllocLabel[4];
 extern const char boundsResourceName[4];
 extern const char minBoundKeyFormat[4];
@@ -318,7 +318,7 @@ extern "C" void* loadCarResource(s32 name, s32 arg1) {
     char physicsPath[0x80];
     char boneModPath[0x80];
     char boundKey[0x20];
-    char* layoutStrings = lbl_80347690;
+    char* layoutStrings = sCarLayoutStrings;
     char* boundsDst;
     char* resource;
     void* boneModFile;
