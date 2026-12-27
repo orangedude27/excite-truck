@@ -441,7 +441,13 @@ extern "C" char dsaBufTag[4];
 extern "C" void *ArtSetGet(const char *);
 extern "C" void *operatorNewArray(int, void *);
 #pragma opt_propagation off
-void *buildCreditsPage(void *arg0)
+/* Builds the credits page object: installs the page vtable at +0, copies the 15-word descriptor
+ * creditsBlockDesc0 to +0x18 and creditsBlockDesc1 to +0x78 (resolving each block's art-set name
+ * word 0 via ArtSetGet, stored at +0x54/+0xB4), allocates the two emitter particle arrays at
+ * +0x58/+0xB8 (32 bytes per element, capacity = descriptor word 9), zeroes their counts and
+ * accumulator floats, and precomputes layout scale factors 1/x and 255/x (x = descriptor words
+ * 11/12, clamped to >= 0.001).  Publishes the page as gCurrentCreditsPage and returns it. */
+void *buildCreditsPage(void *pageObj)
 {
   extern int creditsBlockDesc0[];
   extern int creditsBlockDesc1[];
@@ -453,122 +459,122 @@ void *buildCreditsPage(void *arg0)
   {
     int a[15];
   };
-  struct SparkArray
+  struct EmitterBlock
   {
     void *items;
     int count;
     int capacity;
-    void *items2;
+    void *storage;
   };
-  const struct Desc *src = (const struct Desc *) creditsBlockDesc0;
-  char *p = (char *) arg0;
-  int n_1;
-  float min_val;
-  float f_2;
-  float f_4;
-  float f_6;
-  int d14;
-  int d13;
-  int d12;
-  int d11;
-  int d10;
-  int d9;
-  int d8;
-  int d7;
-  int d6;
-  int d5;
-  int d4;
-  int d3;
-  int d2;
-  int d1;
-  int d0;
+  const struct Desc *block0 = (const struct Desc *) creditsBlockDesc0;
+  char *page = (char *) pageObj;
+  int elemCount;
+  float floorVal;
+  float denom;
+  float denom2;
+  float denom3;
+  int w14;
+  int w13;
+  int w12;
+  int w11;
+  int w10;
+  int w9;
+  int w8;
+  int w7;
+  int w6;
+  int w5;
+  int w4;
+  int w3;
+  int w2;
+  int w1;
+  int w0;
 
-  d0 = src->a[0];
-  d1 = src->a[1];
-  d2 = src->a[2];
-  d3 = src->a[3];
-  d4 = src->a[4];
-  d5 = src->a[5];
-  d6 = src->a[6];
-  d7 = src->a[7];
-  d8 = src->a[8];
-  d9 = src->a[9];
-  d10 = src->a[10];
-  d11 = src->a[11];
-  d12 = src->a[12];
-  d13 = src->a[13];
-  d14 = src->a[14];
-  *((int *) (p + 0x14)) = 0;
-  *((int **) (p + 0)) = creditsPageVtable;
-  *((int *) (p + 0x18)) = d0;
-  *((int *) (p + 0x1c)) = d1;
-  *((int *) (p + 0x20)) = d2;
-  *((int *) (p + 0x24)) = d3;
-  *((int *) (p + 0x28)) = d4;
-  *((int *) (p + 0x2c)) = d5;
-  *((int *) (p + 0x30)) = d6;
-  *((int *) (p + 0x34)) = d7;
-  *((int *) (p + 0x38)) = d8;
-  *((int *) (p + 0x3c)) = d9;
-  *((int *) (p + 0x40)) = d10;
-  *((int *) (p + 0x44)) = d11;
-  *((int *) (p + 0x48)) = d12;
-  *((int *) (p + 0x4c)) = d13;
-  *((int *) (p + 0x50)) = d14;
-  *((void **) (p + 0x54)) = ArtSetGet((const char *) d0);
-  n_1 = src->a[9];
+  w0 = block0->a[0];
+  w1 = block0->a[1];
+  w2 = block0->a[2];
+  w3 = block0->a[3];
+  w4 = block0->a[4];
+  w5 = block0->a[5];
+  w6 = block0->a[6];
+  w7 = block0->a[7];
+  w8 = block0->a[8];
+  w9 = block0->a[9];
+  w10 = block0->a[10];
+  w11 = block0->a[11];
+  w12 = block0->a[12];
+  w13 = block0->a[13];
+  w14 = block0->a[14];
+  *((int *) (page + 0x14)) = 0;
+  *((int **) (page + 0)) = creditsPageVtable;
+  *((int *) (page + 0x18)) = w0;
+  *((int *) (page + 0x1c)) = w1;
+  *((int *) (page + 0x20)) = w2;
+  *((int *) (page + 0x24)) = w3;
+  *((int *) (page + 0x28)) = w4;
+  *((int *) (page + 0x2c)) = w5;
+  *((int *) (page + 0x30)) = w6;
+  *((int *) (page + 0x34)) = w7;
+  *((int *) (page + 0x38)) = w8;
+  *((int *) (page + 0x3c)) = w9;
+  *((int *) (page + 0x40)) = w10;
+  *((int *) (page + 0x44)) = w11;
+  *((int *) (page + 0x48)) = w12;
+  *((int *) (page + 0x4c)) = w13;
+  *((int *) (page + 0x50)) = w14;
+  *((void **) (page + 0x54)) = ArtSetGet((const char *) w0);
+  elemCount = block0->a[9];
   {
-    struct SparkArray *arr = (struct SparkArray *) (p + 0x58);
-    void *mem = operatorNewArray(n_1 * 32, dsaBufTag);
+    struct EmitterBlock *arr = (struct EmitterBlock *) (page + 0x58);
+    void *mem = operatorNewArray(elemCount * 32, dsaBufTag);
     arr->items = mem;
-    arr->capacity = n_1;
+    arr->capacity = elemCount;
     arr->count = 0;
-    arr->items2 = mem;
+    arr->storage = mem;
   }
-  f_2 = *((float *) (p + 0x44));
-  min_val = 0.001f;
-  f_2 = (min_val > f_2) ? min_val : f_2;
-  *((float *) (p + 0x68)) = 1.0f / f_2;
-  f_2 = *((float *) (p + 0x44));
-  min_val = 0.001f;
-  f_4 = (min_val > f_2) ? min_val : f_2;
-  *((float *) (p + 0x6c)) = 255.0f / f_4;
-  f_2 = *((float *) (p + 0x48));
-  min_val = 0.001f;
-  f_6 = (min_val > f_2) ? min_val : f_2;
-  *((float *) (p + 0x70)) = 1.0f / f_6;
-  *((int *) (p + 0x5c)) = 0;
-  *((float *) (p + 0x74)) = 0.0f;
+  denom = *((float *) (page + 0x44));
+  floorVal = 0.001f;
+  denom = (floorVal > denom) ? floorVal : denom;
+  *((float *) (page + 0x68)) = 1.0f / denom;
+  denom = *((float *) (page + 0x44));
+  floorVal = 0.001f;
+  denom2 = (floorVal > denom) ? floorVal : denom;
+  *((float *) (page + 0x6c)) = 255.0f / denom2;
+  denom = *((float *) (page + 0x48));
+  floorVal = 0.001f;
+  denom3 = (floorVal > denom) ? floorVal : denom;
+  *((float *) (page + 0x70)) = 1.0f / denom3;
+  *((int *) (page + 0x5c)) = 0;
+  *((float *) (page + 0x74)) = 0.0f;
   {
-    const struct Desc *src2 = (const struct Desc *) creditsBlockDesc1;
-    *((struct Desc *) (p + 0x78)) = *src2;
-    *((void **) (p + 0xb4)) = ArtSetGet(*((const char **) (p + 0x78)));
-    n_1 = src2->a[9];
+    const struct Desc *block1 = (const struct Desc *) creditsBlockDesc1;
+    *((struct Desc *) (page + 0x78)) = *block1;
+    *((void **) (page + 0xb4)) = ArtSetGet(*((const char **) (page + 0x78)));
+    elemCount = block1->a[9];
   }
   {
-    struct SparkArray *arr = (struct SparkArray *) (p + 0xb8);
-    void *mem = operatorNewArray(n_1 * 32, dsaBufTag);
+    struct EmitterBlock *arr = (struct EmitterBlock *) (page + 0xb8);
+    void *mem = operatorNewArray(elemCount * 32, dsaBufTag);
     arr->items = mem;
-    arr->capacity = n_1;
+    arr->capacity = elemCount;
     arr->count = 0;
-    arr->items2 = mem;
+    arr->storage = mem;
   }
-  f_2 = *((float *) (p + 0xa4));
-  min_val = 0.001f;
-  f_2 = (min_val > f_2) ? min_val : f_2;
-  *((float *) (p + 0xc8)) = 1.0f / f_2;
-  f_2 = *((float *) (p + 0xa4));
-  min_val = 0.001f;
-  f_4 = (min_val > f_2) ? min_val : f_2;
-  *((float *) (p + 0xcc)) = 255.0f / f_4;
-  f_2 = *((float *) (p + 0xa8));
-  min_val = 0.001f;
-  f_6 = (min_val > f_2) ? min_val : f_2;
-  *((float *) (p + 0xd0)) = 1.0f / f_6;
-  *((int *) (p + 0xbc)) = 0;
-  *((float *) (p + 0xd4)) = 0.0f;
-  gCurrentCreditsPage = arg0;
-  return arg0;
+  denom = *((float *) (page + 0xa4));
+  floorVal = 0.001f;
+  denom = (floorVal > denom) ? floorVal : denom;
+  *((float *) (page + 0xc8)) = 1.0f / denom;
+  denom = *((float *) (page + 0xa4));
+  floorVal = 0.001f;
+  denom2 = (floorVal > denom) ? floorVal : denom;
+  *((float *) (page + 0xcc)) = 255.0f / denom2;
+  denom = *((float *) (page + 0xa8));
+  floorVal = 0.001f;
+  denom3 = (floorVal > denom) ? floorVal : denom;
+  *((float *) (page + 0xd0)) = 1.0f / denom3;
+  *((int *) (page + 0xbc)) = 0;
+  *((float *) (page + 0xd4)) = 0.0f;
+  gCurrentCreditsPage = pageObj;
+  return pageObj;
 }
 #pragma opt_propagation on
 
