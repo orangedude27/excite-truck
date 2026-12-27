@@ -119,35 +119,35 @@ void initRngStateBlock(void *rngState, int seedA, int seedB)
   int b = (int)(float)fmodThunk((float)seedA, sSeedModulusA) + 2;
   int c = (int)(float)fmodThunk((float)seedB / sSeedDivisorB, sSeedModulusB) + 1;
   int d = (int)(float)fmodThunk((float)seedB, sSeedModulusD);
-  int i;
-  int j;
-  float nextD;
-  for (i = 0; i <= RNG_LAST_INDEX; i++)
+  int slot;
+  int bit;
+  float dScaled;
+  for (slot = 0; slot <= RNG_LAST_INDEX; slot++)
   {
-    float total = 0.0f;
-    float v = 0.5f;
-    j = 0;
-    if (j <= 23)
+    float slotValue = 0.0f;
+    float bitWeight = 0.5f;
+    bit = 0;
+    if (bit <= 23)
     {
     do
     {
-      int m = (int)(float)fmodThunk((float)c * (float)fmodThunk((float)(a * b), sSeedModulusM), sSeedModulusM);
+      int hashStep = (int)(float)fmodThunk((float)c * (float)fmodThunk((float)(a * b), sSeedModulusM), sSeedModulusM);
       do { a = b;
       b = c;
-      c = m;
-      nextD = 53.0f * (float)d + 1.0f;
-      d = (int)(float)fmodThunk(nextD, sSeedModulusD);
-      if ((float)fmodThunk((float)(d * m), sSeedModulusTest) >= 32.0f)
+      c = hashStep;
+      dScaled = 53.0f * (float)d + 1.0f;
+      d = (int)(float)fmodThunk(dScaled, sSeedModulusD);
+      if ((float)fmodThunk((float)(d * hashStep), sSeedModulusTest) >= 32.0f)
       {
-        total += v;
+        slotValue += bitWeight;
       } } while (0);
-      v = v * (0.5f);
+      bitWeight = bitWeight * (0.5f);
     next_j:
-      j++;
+      bit++;
     }
-    while (j <= 23);
+    while (bit <= 23);
     }
-    state->table[i] = total;
+    state->table[slot] = slotValue;
   }
   state->acc = 362436.0f / 16777216.0f;
   state->lag = 7654321.0f / 16777216.0f;
