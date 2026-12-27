@@ -1067,7 +1067,7 @@ extern void *formatOrdinalString(s32 number, void *buffer); /* write number as d
 extern void boundedSprintf(void *buffer, s32 size, const char *fmt, ...); /* snprintf-style formatting */
 extern s32 getRealCarRecordCount(void); /* number of real car records in the CarMgr table */
 extern void *getCarMgrEntryForSlot(s32 slot); /* CarMgr slot table -> car record, rank order */
-extern f32 rowBarWidth, listTopDrop, lbl_80560178, lbl_8056017C;
+extern f32 rowBarWidth, listTopDrop, rowBarLift, lbl_8056017C;
 extern f32 lbl_80560180, lbl_80560188;
 extern const f32 rowSpacing, lbl_80560184, lbl_8056018C;
 extern const char lbl_80558930[4], lbl_80558934[6], lbl_80558940[8];
@@ -1075,7 +1075,7 @@ extern const char lbl_80558930[4], lbl_80558934[6], lbl_80558940[8];
 /* Awards-list layout constants (.sdata2): the row bar is 200.0 x 27.0
  * (rowBarWidth, lbl_8056017C), the list starts 24.0 below the screen top
  * (listTopDrop), rows step 54.0 (rowSpacing), the bar sits 21.6 above the
- * row line (lbl_80560178) and the text 27.0 above it (lbl_8056017C again),
+ * row line (rowBarLift) and the text 27.0 above it (lbl_8056017C again),
  * list text scales by 1.5 (lbl_80560180), 100.0 turns seconds into
  * centiseconds (lbl_80560188), and the name column starts 85.0 or 135.0
  * right of the left column (lbl_80560184, lbl_8056018C). */
@@ -1124,7 +1124,7 @@ void drawAwardsList(void *screen) {
     rowX = getScreenLayoutLeft();
     listTop = getScreenLayoutTop() - listTopDrop;
     carSlot = 0;
-    rowGap = lbl_80560178;
+    rowGap = rowBarLift;
     textLift = lbl_8056017C;
     zero = constFloatZero;
     hundred = lbl_80560188;
