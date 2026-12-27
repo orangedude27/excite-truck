@@ -673,7 +673,7 @@ void buildObjectSpawnList(void *placer)
  #pragma pop
 
 extern void callCallback(void (*)(void *), void *);
-extern char lbl_8055CDE0[8], lbl_8055CDE8[4], lbl_8055CDEC[4];
+extern char modelNameKeyStr[8], lbl_8055CDE8[4], lbl_8055CDEC[4];
 extern void MRModel_LoadModel(void *);
 extern int callWithCallback(void *, int);
 extern int ResourceEntry_GetName(void *);
@@ -716,7 +716,7 @@ extern "C" void *constructObjectPlacer(void *self, void *config)
   float radius;
   if (p != 0)
   {
-    name = ((ParticleConfig *) config)->getText(lbl_8055CDE0);
+    name = ((ParticleConfig *) config)->getText(modelNameKeyStr);
     *((int *) (p + 8)) = -2;
     if (stricmp(name, lbl_8055CDE8) == 0)
     {
@@ -757,7 +757,7 @@ extern "C" void *constructObjectPlacer(void *self, void *config)
   *((int *) (obj + 0x14)) = 0;
   *((int *) (obj + 0x10)) = 0;
   *((int *) obj) = ((ParticleConfig *) config)->getInt(lbl_8055CDEC, 1);
-  *((const char **) (obj + 0x2A4)) = ((ParticleConfig *) config)->getText(lbl_8055CDE0);
+  *((const char **) (obj + 0x2A4)) = ((ParticleConfig *) config)->getText(modelNameKeyStr);
   *((float *) (obj + 8)) = ((ParticleConfig *) config)->getFloat(base + 0x104, 0.0f);
   *((float *) (obj + 0x298)) = ((ParticleConfig *) config)->getFloat(base + 0x110, 1.0f);
   *((float *) (obj + 0x29C)) = ((ParticleConfig *) config)->getFloat(base + 0x11C, 1.0f);
