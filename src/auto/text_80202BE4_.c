@@ -583,7 +583,7 @@ void drawMapMeshQuads(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 far
  * drawMapMeshQuads projects through (sCurrentViewMatrix), walk the 3x3 grid of map
  * cells around the world position the camera keeps at +0x24 (handing each mesh to
  * drawMapMeshQuads), then restore the normal draw mode. */
-void drawNearbyMapMeshQuads(s32 camera, const struct lbl_80488B88_t *viewMatrix) {
+void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix *viewMatrix) {
     sDrawListMaterial = -1;
     DrawList_ResetAndBeginMode2(-1);
     sCurrentViewMatrix = *viewMatrix;
