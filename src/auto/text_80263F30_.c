@@ -96,7 +96,7 @@ enum {
 };
 
 extern char lbl_80346338[];      /* credits string table, see above */
-extern int lbl_8055C450;         /* char *creditsMovieName -> "credits.bik" */
+extern int lbl_8055C450;         /* char* -> "credits.bik" (renamed creditsMovieName below) */
 extern unsigned char creditsSkipFlag; /* set while the credits may be skipped (read by creditsAdvanceRequested) */
 
 extern int getActiveSongId(void);
