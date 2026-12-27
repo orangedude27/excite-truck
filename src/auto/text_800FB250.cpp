@@ -297,7 +297,7 @@ extern "C" const char lbl_80326BEC[];
 extern "C" const char lbl_80326BC8[];
 extern "C" const char lbl_80326838[];
 extern "C" unsigned char lbl_80415080[];
-extern "C" void InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(void *, s32);
+extern "C" void initStrmPlayerParams(void *, s32);
 extern "C" void NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv(bool, const void *, void *);
 extern "C" const char lbl_80324B24[];
 extern "C" const char lbl_80324B50[];
@@ -2980,7 +2980,7 @@ extern "C" s32 prepareStrmPlayer(void *player, void *bufferPool, s32 offsetType,
         Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x5A, sBufferPoolNotNullMsg);
     if (*((u8 *)player + 0x48))
         forceStopStrmPlayer(player);
-    InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(player, priority);
+    initStrmPlayerParams(player, priority);
     *(s32 *)((char *)player + 0x8C) = offsetType;
     *(s32 *)((char *)player + 0x90) = (s32)length;
     *(void **)((char *)player + 0x430) = startCallback;
@@ -3163,7 +3163,7 @@ extern "C" const char kBusOutOfRangeMsg[];
 
 extern "C" const char kRemoteIndexOutOfRangeMsg[];
 
-extern "C" void InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(void* player, s32 priority);
+extern "C" void initStrmPlayerParams(void* player, s32 priority);
 
 
 /* nw4hbm::snd::detail::StrmPlayer fields Setup() uses.  The player holds one
