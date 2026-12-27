@@ -157,8 +157,6 @@ void initRngStateBlock(void *rngState, int seedA, int seedB)
   rng->initialized = 1;
 }
 #pragma pop
-extern float lbl_8056125C;
-extern float rngOne;
 /* Advance one RNG state block by a subtract-with-borrow step and return the next
  * float in [0,1): difference the two table cursors (wrapping negatives back into
  * range), decrement both cursors, update the second-stage accumulator, then return
