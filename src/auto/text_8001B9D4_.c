@@ -714,7 +714,7 @@ extern s32 Abend_Panic(const char *);
     return 0;
 }
 
-extern const char lbl_802FD894[];
+extern const char s_creatingHighScoreListMsg[];
 extern const char lbl_802FD8C4[];
 #pragma use_lmw_stmw off
 void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -750,7 +750,7 @@ void *findOrCreateContestRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 == 0) {
         return 0;
     }
-    Abend_Log(lbl_802FD894, name);
+    Abend_Log(s_creatingHighScoreListMsg, name);
     if (freeEntry == 0) {
         ((s32 (*)(const char *, ...))Abend_Panic)(lbl_802FD8C4, name);
     }
