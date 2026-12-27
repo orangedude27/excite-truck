@@ -13,7 +13,8 @@ extern void initAnimState();
 /* Free a C++ "new" block (MemFreeRing allocation source 3); the global rename to
    freeNewBlock is blocked by the stale function index (phantom build target),
    so this file uses a local alias like text_80234C94_.c. */
-extern void freeNewBlock(s32 object);
+extern void fn_80128668(s32 object);
+#define freeNewBlock fn_80128668
 extern s32 KERNEL_GetTimeMs(void);
 extern void fn_80238FCC(u32, u32);
 extern void *getCurrentUIContext(void);
@@ -92,7 +93,7 @@ void fn_80238BF4(const void *arg0, const u8 *arg1) {
     record = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x1C) + (*(u16 *)arg1 * 0x28);
     color = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x14) + 0x20) + (*(u16 *)(arg1 + 2) * 8);
     for (count = 0; count < record[2]; count++) {
-        f32 x = *(f32 *)(record + count * 8 + 8);
+        f32 x = *(f32 *)((record + 8) + (count * 8));
         f32 y = *(f32 *)(record + count * 8 + 0xC);
         points[count][0] = *(f32 *)(arg1 + 0x14) + (x * *(f32 *)(arg1 + 4) + y * *(f32 *)(arg1 + 0xC));
         points[count][1] = *(f32 *)(arg1 + 0x18) + (x * *(f32 *)(arg1 + 8) + y * *(f32 *)(arg1 + 0x10));
@@ -135,15 +136,15 @@ void fn_80238BF4(const void *arg0, const u8 *arg1) {
 }
 #pragma scheduling invalid_target
 void fn_80238FCC(u32 arg0, u32 arg1) {
-    typedef struct { u16 count; u16 pad; u32 unk4; u8 *items; } Entry;
-    typedef struct { u32 unk0; u32 count; u8 pad[0x1C]; Entry *entries; } Data;
-    typedef struct { u8 pad[0x14]; Data *data; } Obj;
-    Data *data = ((Obj *)arg0)->data;
+    u8 *data = *(u8 **)((u8 *)arg0 + 0x14);
+    s32 stride = *(s32 *)(data + 4);
     s32 offset = 0;
-    u8 *entry = (u8 *)&data->entries[arg1 % data->count];
+    u8 *entry = (u8 *)(*(s32 *)(data + 0x24) + (s32)((arg1 % (u32)stride) * 0xC));
     s32 i = 0;
     while (i < *(u16 *)entry) {
-        fn_80238BF4((void *)arg0, *(u8 **)(entry + 8) + offset);
+        void *temp;
+        temp = (void *)arg0;
+        fn_80238BF4(temp, *(u8 **)(entry + 8) + offset);
         offset += 0x1C;
         i++;
     }
@@ -165,6 +166,50 @@ void fn_80238FCC(u32 arg0, u32 arg1) {
 #pragma peephole on
 void loadSwfData(void *arg0, s32 arg1)
 {
+  typedef struct SwfTexture {
+    u32 id;
+    u8 pad[0x10];
+  } SwfTexture;
+  typedef struct SwfVert {
+    f32 x;
+    f32 y;
+  } SwfVert;
+  typedef struct SwfShape {
+    u16 texIndex;
+    u8 numVerts;
+    u8 pad;
+    u32 color;
+    SwfVert verts[4];
+  } SwfShape;
+  typedef struct SwfPlacement {
+    u16 shapeIndex;
+    u16 colorIndex;
+    f32 m[6];
+  } SwfPlacement;
+  typedef struct SwfFrame {
+    u16 numPlacements;
+    u16 pad;
+    void *unk04;
+    SwfPlacement *placements;
+  } SwfFrame;
+  typedef struct SwfHeader {
+    u32 frameRate;
+    u32 numFrames;
+    u32 numTextures;
+    u32 numShapes;
+    u32 numColors;
+    u32 unk14;
+    SwfTexture *textures;
+    SwfShape *shapes;
+    void *colors;
+    SwfFrame *frames;
+  } SwfHeader;
+  typedef struct SwfObj {
+    u8 pad[0x14];
+    SwfHeader *header;
+  } SwfObj;
+
+  SwfObj *obj = (SwfObj *) arg0;
   s32 unused;
   u32 version;
   u8 valid;
@@ -175,7 +220,7 @@ void loadSwfData(void *arg0, s32 arg1)
   swap = 0;
   version = 1;
   loaded = getResourceData(arg1, 0x53574632, &version, &unused, &valid, &swap);
-  *((void **) (((u8 *) arg0) + 0x14)) = loaded;
+  obj->header = (SwfHeader *) loaded;
   if (loaded == 0)
   {
     Abend_Log(lbl_80340AD0, arg1);
@@ -187,91 +232,70 @@ void loadSwfData(void *arg0, s32 arg1)
   }
   if (swap != 0)
   {
-    u8 *data = *((u8 **) (((u8 *) arg0) + 0x14));
-    u8 *ptr;
-    u8 temp2;
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x00);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x04);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x08);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x0C);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x10);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x14);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x18);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x1C);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x20);
-    SWAP32_FIELD(*((u8 **) (((u8 *) arg0) + 0x14)), 0x24);
+    u8 *data = (u8 *) obj->header;
+    s32 j;
+    u32 i;
+    SWAP32_AT(&obj->header->frameRate, 0);
+    SWAP32_AT(&obj->header->numFrames, 0);
+    SWAP32_AT(&obj->header->numTextures, 0);
+    SWAP32_AT(&obj->header->numShapes, 0);
+    SWAP32_AT(&obj->header->numColors, 0);
+    SWAP32_AT(&obj->header->unk14, 0);
+    SWAP32_AT(&obj->header->textures, 0);
+    SWAP32_AT(&obj->header->shapes, 0);
+    SWAP32_AT(&obj->header->colors, 0);
+    SWAP32_AT(&obj->header->frames, 0);
+
+    obj->header->textures = (SwfTexture *) (data + (u32) obj->header->textures);
+    obj->header->shapes = (SwfShape *) (data + (u32) obj->header->shapes);
+    obj->header->colors = (void *) (data + (u32) obj->header->colors);
+    obj->header->frames = (SwfFrame *) (data + (u32) obj->header->frames);
+
+    for (i = 0; i < obj->header->numFrames; i++)
     {
-      u32 offset;
-      u32 i;
-      s32 j;
-      ptr = *((u8 **) (((u8 *) arg0) + 0x14));
-      *((u32 *) (ptr + 0x18)) = (u32) (data + (*((u32 *) (ptr + 0x18))));
-      *((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C)) = (u32) (data + (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C))));
-      *((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x20)) = (u32) (data + (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x20))));
-      *((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24)) = (u32) (data + (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))));
-      for (offset = 0, i = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 4))); offset += 0xC, i++)
+      obj->header->frames[i].placements = (SwfPlacement *) (data + (u32) obj->header->frames[i].placements);
+      if (obj->header->frames[i].unk04 != 0)
       {
-        u8 *entry = (*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset;
-        *((u32 *) (entry + 8)) = (u32) (data + (*((u32 *) (entry + 8))));
-        if ((*((u32 *) (((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset) + 4))) != 0)
+        obj->header->frames[i].unk04 = (void *) (data + (u32) obj->header->frames[i].unk04);
+      }
+    }
+
+    for (i = 0; i < obj->header->numTextures; i++)
+    {
+      SWAP32_AT(&obj->header->textures[i].id, 0);
+    }
+
+    i = 0;
+    if (obj->header->numShapes != 0)
+    {
+      for (; i < obj->header->numShapes; i++)
+      {
+        SWAP16_AT(&obj->header->shapes[i].texIndex, 0);
+        SWAP32_AT(&obj->header->shapes[i].color, 0);
+        for (j = 0; j < 4; j++)
         {
-          *((u32 *) (((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset) + 4)) = (u32) (data + (*((u32 *) (((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset) + 4))));
+          SWAP32_AT(&obj->header->shapes[i].verts[j].x, 0);
+          SWAP32_AT(&obj->header->shapes[i].verts[j].y, 0);
         }
       }
+    }
 
-      for (i = 0, offset = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 8))); offset += 0x14, i++)
+    for (i = 0; i < obj->header->numFrames; i++)
+    {
+      SwfFrame *frame = &obj->header->frames[i];
+      SWAP16_AT(&frame->numPlacements, 0);
+      for (j = 0; j < frame->numPlacements; j++)
       {
-        u8 *entry = (*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x18))) + offset;
-        temp2 = *((u8 *) ((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x18))) + offset));
-        entry[0] = entry[3];
-        entry[3] = temp2;
-        temp2 = entry[1];
-        entry[1] = entry[2];
-        entry[2] = temp2;
+        SwfPlacement *p = &frame->placements[j];
+        SWAP16_AT(&p->shapeIndex, 0);
+        SWAP16_AT(&p->colorIndex, 0);
+        SWAP32_AT(&p->m[0], 0);
+        SWAP32_AT(&p->m[1], 0);
+        SWAP32_AT(&p->m[2], 0);
+        SWAP32_AT(&p->m[3], 0);
+        SWAP32_AT(&p->m[4], 0);
+        SWAP32_AT(&p->m[5], 0);
       }
-
-      i = 0;
-      if ((*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0xC))) != 0)
-      {
-        s32 j_a1;
-        unsigned short offset_a1;
-        for (offset_a1 = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0xC))); offset_a1 += 0x28, i++)
-        {
-          u8 *table = *((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C));
-          u8 *entry = table + offset_a1;
-          u8 t = table[offset_a1];
-          entry[0] = entry[1];
-          entry[1] = t;
-          SWAP32_AT((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C))) + offset_a1, 4);
-          for (j_a1 = 0; j_a1 < 0x20; j_a1 += 8)
-          {
-            SWAP32_AT(((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C))) + offset_a1) + j_a1, 8);
-            SWAP32_AT(((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x1C))) + offset_a1) + j_a1, 12);
-          }
-
-        }
-
-      }
-      for (offset = 0, i = 0; i < (*((u32 *) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 4))); i++, offset += 0xC)
-      {
-        u8 *entry = (*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x14))) + 0x24))) + offset;
-        s32 subOffset;
-        SWAP16_AT(entry, 0);
-        for (j = 0, subOffset = 0; j < (*((u16 *) entry)); j++, subOffset += 0x1C)
-        {
-          u8 *sub = (*((u8 **) (entry + 8))) + subOffset;
-          SWAP16_AT(sub, 0);
-          SWAP16_AT(sub, 2);
-          SWAP32_AT(sub, 4);
-          SWAP32_AT(sub, 8);
-          SWAP32_AT(sub, 0xC);
-          SWAP32_AT(sub, 0x10);
-          SWAP32_AT(sub, 0x14);
-          SWAP32_AT(sub, 0x18);
-        }
-
-      }
-
     }
   }
 }
