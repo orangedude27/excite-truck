@@ -69,8 +69,8 @@ extern "C" void initSurfaceRecTable(void) {
        drag floats, sound/effect bytes and sound_surftype int into the record.
        Sets sSurfaceRecInitFlag so lazy re-init (clearSurfaceRecInitFlag) works. */
     sSurfaceRecInitFlag = 1;
-    surftypeFile = (SurfObjV *)getValueFile(s_surftype_val);
-    trksurfFile = (SurfObjV *)getQuietValueFile(s_trksurf_val);
+    surftypeFile = (SurfObjV *)getValueFile((char *)s_surftype_val);
+    trksurfFile = (SurfObjV *)getQuietValueFile((char *)s_trksurf_val);
     rec = s_surfaceRecs;
     i = 0;
     do {
