@@ -1099,9 +1099,6 @@ extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_8
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
-/* Build the two "partman" particle emitters for the UI stun-part effect (the invincible-car
- * spark and the entry puff) from their tuning constants, register each with createParticleEffect,
- * and store the resulting handle pair in gUiStunParts. */
 /* Builds the invincible-car spark and entry-puff particle emitters for the UI stun effect and stores their handles. */ void initUiStunParts(void) {
     struct {
         Vec v[4];
