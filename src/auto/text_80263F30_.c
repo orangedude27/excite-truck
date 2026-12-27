@@ -1160,7 +1160,7 @@ extern void *constructNewArray(void *, int, int, int);
 extern void Credits_BuildItem(void *, void *);
 extern void setCreditsValFileName(void *);
 extern int runDescriptorUiFlow();
-extern char creditsPageItemsTag[], lbl_803464C8[];
+extern char creditsPageItemsTag[], aCreditsValName[];
 __declspec(section ".sdata") extern char lbl_8055C498[];
 __declspec(section ".sdata") extern char lbl_8055C4A0[];
 #pragma push
@@ -1220,7 +1220,7 @@ extern "C" int showCreditsPage(void *valueList) {
     dialogParams[0] = 0; dialogParams[1] = 0; dialogParams[2] = 0; dialogParams[3] = 0; dialogParams[4] = 0;
     dialogParams[0] = ((ValList *)valueList)->find(lbl_8055C4A0);
     dialogParams[1] = (int)pageItems;
-    setCreditsValFileName(lbl_803464C8);
+    setCreditsValFileName(aCreditsValName);
     dialogResult = ((int (*)(int *, int, int, int))runDescriptorUiFlow)(dialogParams, -999, -999, 1);
     if (pageItems != 0) {
         freeNewArrayBlock((char *)pageItems - 0x10);
