@@ -138,12 +138,12 @@ extern "C" void animateBoatModels(void) {
     };
 
     #define boatModels ((BoatModelList *)boatModelList)
-    int i = 0;
+    int index = 0;
     if (boatModels->count <= 0) {
         return;
     }
-    while (i < boatModels->count) {
-        BoatModel boat = boatModels->models[i];
+    while (index < boatModels->count) {
+        BoatModel boat = boatModels->models[index];
         Mat34 mat;
         float rotMat[9];
         Vec3 rot;
@@ -165,6 +165,7 @@ extern "C" void animateBoatModels(void) {
         mat.pos.y = 0.0f;
         mat.pos.z = 0.0f;
 
+        /* the boat's heading plus game time drives both the bob and the roll */
         bobSin = (float)sin(3.1415927f * (boat.angle + sCurrentGameTime));
         t = sCurrentGameTime;
         roll = 0.017453292f * (6.0f * (float)sin(0.5f * (3.1415927f * (boat.angle + t))));
@@ -182,7 +183,7 @@ extern "C" void animateBoatModels(void) {
         mat.pos.add(lift);
 
         ((void (*)(int, float *))MRModel_SetInstanceTransform)(boat.modelId, mat.m);
-        i++;
+        index++;
     }
     #undef boatModels
 }
