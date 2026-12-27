@@ -133,7 +133,7 @@ extern "C" void transformTwoPoints(int, int, void*);
     extern float lbl_805645BC;
     extern float zeroConstantFloat;
     extern float lbl_80564594;
-    extern float lbl_80564598;
+    extern float halfConstantFloat;
     extern float lbl_805645A0;
     extern float lbl_805645A4;
     extern float lbl_805645A8;
@@ -840,7 +840,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     clearEffectArgs(&effectDesc.type);
     effectDesc.maxEntries = 0x80;
     effectDesc.life = lbl_805645C8;
-    effectDesc.phaseStep = lbl_80564598;
+    effectDesc.phaseStep = halfConstantFloat;
     effectDesc.type = 1;
     effectDesc.priority = 2;
     effectDesc.f0C = lbl_805645C8;
@@ -859,7 +859,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     effectDesc.gravity = lbl_805645D0;
     effectDesc.drag = zeroConstantFloat;
     effectDesc.sizeSpeed = lbl_80564594;
-    effectDesc.size = lbl_80564598;
+    effectDesc.size = halfConstantFloat;
     effectDesc.alphaFade = minusOneConstant;
     effectDesc.alpha = onePointZero;
     effectDesc.redFade = lbl_805645B0;
@@ -868,7 +868,7 @@ extern "C" void createEngineFireEffect(void *effectGroup) {
     effectDesc.red = lbl_805645D4;
     effectDesc.green = lbl_805645D4;
     effectDesc.blue = lbl_805645D4;
-    effectDesc.f80 = lbl_80564598;
+    effectDesc.f80 = halfConstantFloat;
     effectDesc.frameCount = 0x40;
     effectDesc.randomFrame = 1;
     effectDesc.flagA1 = 1;
@@ -1614,7 +1614,7 @@ extern float lbl_8056460C; /* 2.0f */
 
     *(int *)args.desc = 1;
     *(int *)(args.desc + 0x04) = 0x1F4;
-    *(float *)(args.desc + 0x08) = lbl_80564598;
+    *(float *)(args.desc + 0x08) = halfConstantFloat;
     *(float *)(args.desc + 0x0C) = onePointZero;
     args.scratch[3] = zeroConstantFloat;
     args.scratch[4] = zeroConstantFloat;
@@ -1823,7 +1823,7 @@ extern "C" void transformTwoPoints(int outBase, int slotIndex, void *xform)
     float k, y1, s2, s1, s0, t2, t1, t0, o2, o1, o0;
     o0 = out[0];
     t0 = d->t[0];
-    k = lbl_80564598;
+    k = halfConstantFloat;
     s0 = o0 + t0;
     out[0] = s0;
     o1 = out[1];
@@ -1888,7 +1888,7 @@ extern "C" void transformTwoPoints(int outBase, int slotIndex, void *xform)
     float k, y1, s2, s1, s0, t2, t1, t0, o2, o1, o0;
     o0 = out[0];
     t0 = d->t[0];
-    k = lbl_80564598;
+    k = halfConstantFloat;
     s0 = o0 + t0;
     out[0] = s0;
     o1 = out[1];
@@ -2512,7 +2512,7 @@ extern "C" void updateBackfireRecord(void *__restrict arg0, void *__restrict arg
         if (value < 0) {
             *(int *)(record + 4) = 2;
             *(float *)(record + 8) = ((const Args *)arg1)->rate;
-            *(float *)(record + 0xC) = randFloatBetween(lbl_80564598, onePointZero);
+            *(float *)(record + 0xC) = randFloatBetween(halfConstantFloat, onePointZero);
             value = randomIntBelow(size);
             *(int *)(record + 0x10) = value;
             value = ((int *)lbl_802FA9F0)[value] % size;
@@ -2717,7 +2717,7 @@ extern "C" void createTorchFireEffect(void *effectOut) {
     b0 = lbl_805645B0;
     b4 = lbl_805645B4;
     size2 = 0x40;
-    c = lbl_80564598;
+    c = halfConstantFloat;
     count = 2;
     d = zeroConstantFloat;
     e = lbl_805645A0;
@@ -2828,7 +2828,7 @@ extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* 
     return 0x14;
 }
 #include "types.h"
-extern "C" float lbl_80564598;
+extern "C" float halfConstantFloat;
 extern "C" float lbl_805645C8;
 extern "C" float lbl_805645E8;
 extern "C" void* setupBoostFireEffects(void*);
