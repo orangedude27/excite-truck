@@ -774,7 +774,10 @@ void prepareC8TextureForGx(void *textureSource, int formatTag)
 }
 
 #pragma processor gekko
-void *drCreateCmprTexture(void *arg0, void *arg1) {
+/* Build a GX texture from a compressed (CMPR, 0xE) drgc source record: reuse or allocate
+    the texture slot, copy the name in, flush the half-size image, init the GX tex obj
+    (with LOD params when mipmapped) and return the slot. */
+void *drCreateCmprTexture(void *source, void *name) {
     struct TexHeader { char pad[0x24]; char obj[32]; };
     void *texture;
     int width;
@@ -785,10 +788,10 @@ void *drCreateCmprTexture(void *arg0, void *arg1) {
     int count;
     char *dst;
     unsigned char ch;
-    char *work = (char *)arg1;
+    char *work = (char *)name;
     char *image;
 
-    texture = *(void **)((char *)arg0 + 0x30);
+    texture = *(void **)((char *)source + 0x30);
     texture = texture != 0 ? texture : drAllocTexSlot(work);
 
     dst = (char *)texture;
@@ -810,27 +813,27 @@ copy_char:
         goto count_down;
     }
 copied_name:
-    width = *(int *)((char *)arg0 + 0x24);
-    height = *(int *)((char *)arg0 + 0x28);
+    width = *(int *)((char *)source + 0x24);
+    height = *(int *)((char *)source + 0x28);
     *(int *)((char *)texture + 0x70) = 0;
     *(int *)((char *)texture + 0xC4) = 0;
     GXGetTexBufferSize((unsigned short)width, (unsigned short)height, 0xE, 0, 1);
-    image = *(char **)(*(char **)((char *)arg0 + 0x2C) + 4);
+    image = *(char **)(*(char **)((char *)source + 0x2C) + 4);
     *(char **)((char *)texture + 0xD0) = image;
     bytes = (width * height) / 2;
     *(int *)((char *)texture + 0xD4) = bytes;
     DCFlushRange(image, bytes);
 
-    format = *(int *)((char *)arg0 + 0x20);
+    format = *(int *)((char *)source + 0x20);
     lod = (format > 2);
     GXInitTexObj(((struct TexHeader *)texture)->obj, image, (unsigned short)width,
                  (unsigned short)height, 0xE, 1, 1, lod);
     if (lod != 0) {
         GXInitTexObjLOD((char *)texture + 0x24, 5, 1, lbl_80565018,
-                        (float)(*(int *)((char *)arg0 + 0x20) - 1), lbl_8056501C, 1, 1, 0);
+                        (float)(*(int *)((char *)source + 0x20) - 1), lbl_8056501C, 1, 1, 0);
     }
     GXInvalidateTexAll();
-    drApplyTexDescState(texture, arg0);
+    drApplyTexDescState(texture, source);
     return texture;
 }
 /* Free the drgc texture-cache pool (an array of 0x1C2 DrTexRecord slots of
