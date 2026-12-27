@@ -247,7 +247,7 @@ void operatorNewArray(s32 size, void *name) {
 /* operator new(size): allocate `size` bytes from the debug heap ring, tagged with
    the pending allocation label (gNewAllocLabel, "<unknown>" when unset) and source
    id 3; with the heap subsystem disabled, log the request and return the fallback. */
-s32 fn_80128520(s32 size) {
+s32 defaultOperatorNew(s32 size) {
     if (gHeapDisabled == 0)
         goto do_log;
     {
