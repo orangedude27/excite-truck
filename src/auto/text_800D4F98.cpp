@@ -1940,7 +1940,7 @@ struct VFiPFDirEntry {
 #pragma push
 #pragma use_lmw_stmw off
 
-extern "C" void fn_800B36C4(s32, s32, s32);
+extern "C" void vfPathSplitDriveAndName(s32, s32, s32);
 
 #pragma pop
 
@@ -2227,7 +2227,7 @@ struct VFiPFStrPos {
 extern "C" s32 VFiPFPATH_GetNextTokenOfPath(void *pPath, s32 allowWildcards);
 
 #pragma pop
-extern "C" void fn_800B36C4(s32 path, s32 outDrive, s32 outDir);
+extern "C" void vfPathSplitDriveAndName(s32 path, s32 outDrive, s32 outDir);
 
 
 extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32 path, s32 outDrive, s32 outDir, s32 reserved);

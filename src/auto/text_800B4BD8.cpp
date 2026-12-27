@@ -8582,7 +8582,7 @@ struct VFiPFDirEntry {
     return fn_800AB0C0((u8 *)entry, 1);
 }
 
-extern "C" void fn_800B36C4(s32, s32, s32);
+extern "C" void vfPathSplitDriveAndName(s32, s32, s32);
 /* Open or create a file on a VFiPF volume: resolve and validate the path, find or initialize its directory entry, then allocate and initialize a file-handle slot returned through fileHandleOut. */ extern "C" s32 VFiPFOpenFile(void *volume, s32 path, s32 mode, void **fileHandleOut) {
     struct LocalFrame {
         u32 value8;
@@ -8617,7 +8617,7 @@ extern "C" void fn_800B36C4(s32, s32, s32);
 
     /* Open or create a file on a VFiPF volume and return an allocated file handle slot. */
     *fileHandleOut = 0;
-    status = ((s32 (*)(s32, s32, s32))fn_800B36C4)(path, (s32)frame.pathDrive, (s32)frame.pathDir);
+    status = ((s32 (*)(s32, s32, s32))vfPathSplitDriveAndName)(path, (s32)frame.pathDrive, (s32)frame.pathDir);
     if (status != 0)
         return 1;
     status = ((s32 (*)(s32, s32, s32, s32, s32))resolvePathToEntryNoWildcards)(
@@ -9979,12 +9979,12 @@ done:
 #pragma pop
 /* Split a VFiPF path into its drive/directory outputs with wildcards disabled
  * (the vfPathSplitDriveAndNameAllowWildcards twin passes 1 to allow them). */
-extern "C" void fn_800B36C4(s32 path, s32 outDrive, s32 outDir) {
+extern "C" void vfPathSplitDriveAndName(s32 path, s32 outDrive, s32 outDir) {
     VFiPFPATH_SplitDriveAndName(path, outDrive, outDir, 0);
 }
 
 /* Split a VFiPF path into its drive and directory outputs, this time allowing
- * the '*' / '?' wildcards (the fn_800B36C4 twin passes 0 to forbid them).
+ * the '*' / '?' wildcards (the vfPathSplitDriveAndName twin passes 0 to forbid them).
  * Callers use it as a three-argument function; the fourth parameter is ignored
  * and the wildcard flag is hardcoded to 1. */
 extern "C" void vfPathSplitDriveAndNameAllowWildcards(s32 path, s32 outDrive, s32 outDir, s32 reserved) {
