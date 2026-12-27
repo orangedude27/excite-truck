@@ -185,7 +185,7 @@ extern void findDecalTrackCrossing(void *, void *);
 extern void fn_802A9090();
 extern s32 mrModelCreateFromPath(s32, s32, s32);
 extern s32 RegisterTextureByName(void *, s32);
-extern void fn_802A9574(void);
+extern void resetZoneLiteDisplay(void);
 #pragma scheduling invalid_target
 #pragma dont_inline on
 void initZoneLiteDisplay(void) {
@@ -219,7 +219,7 @@ void initZoneLiteDisplay(void) {
         fn_802A9090(&gZoneLiteCrossPos, &gZoneLitePlaneNormal);
         gZoneLiteForceSlot = 0;
         gZoneLiteTextureId = RegisterTextureByName(sZoneLiteTextureName, 0);
-        fn_802A9574();
+        resetZoneLiteDisplay();
     }
 }
 #pragma scheduling on
@@ -275,6 +275,7 @@ void fn_802A9428(void)
   s32 *current;
   f32 elapsed;
   Unk804BD6F8 *base = (Unk804BD6F8 *) lbl_804BD6F8;
+  s32 *slots = (s32 *) ((u8 *) base + 0x48);
   if (gZoneLiteActive == 0)
   {
     return;
@@ -331,7 +332,7 @@ void fn_802A9428(void)
   }
 }
 #pragma pop
-void fn_802A9574(void)
+void resetZoneLiteDisplay(void)
 {
   unsigned short base = (u32) lbl_804BD790;
   f32 f = lbl_80564978;
