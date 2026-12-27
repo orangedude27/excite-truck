@@ -1915,7 +1915,7 @@ extern "C" s32 fn_8019C854(void* arg0, void* arg1) {
     }
     return 0;
 }
-extern "C" s32 fn_8019CCCC(void *arg0, Vec *arg1, void *arg2, f32 farg0)
+extern "C" s32 testPointContact(void *arg0, Vec *arg1, void *arg2, f32 farg0)
 {
   f32 temp;
   if (fn_8019B08C(arg0, arg1, arg2, farg0) != 0)
@@ -1969,13 +1969,13 @@ struct CollisionObject {
 };
 
 #pragma scheduling on
-extern void fn_8019CCCC(void*, f32, s32);
-extern void fn_8019CCCC(void*, void*, s32, f32);
+extern void testPointContact(void*, f32, s32);
+extern void testPointContact(void*, void*, s32, f32);
 /* Narrow-phase contact test: run the shape/object contact helper with this shape node's cached world position (+0x34) and current collision radius (+0x24). */ void testShapeNodeContact(void *shapeNode, s32 object) {
-    /* Narrow-phase collision test: run the contact helper fn_8019CCCC with the shape
+    /* Narrow-phase collision test: run the contact helper testPointContact with the shape
        node's cached world position (+0x34) and collision radius (+0x24) against an object. */
     CollisionObject *shape = (CollisionObject *)shapeNode;
-    fn_8019CCCC(shapeNode, &shape->position, object, shape->radius);
+    testPointContact(shapeNode, &shape->position, object, shape->radius);
 }
 
 /* Sphere ('SPHR') influence pass: set this sphere's collision radius from how well the sphere-to-object direction lines up with its influence axis, then run the sphere/sphere contact test. */ extern "C" void applySphereInfluence(void *object, void *shape) {
@@ -2508,11 +2508,11 @@ __repair_addr = (char *)((u8 *)shape0 + 0x24);
         minus.x = center.x + (axis.x * negRadius);
         minus.y = center.y + (axis.y * negRadius);
         minus.z = center.z + (axis.z * negRadius);
-        found = (found | fn_8019CCCC(arg0, &plus, arg1, width)) != 0;
+        found = (found | testPointContact(arg0, &plus, arg1, width)) != 0;
         if (found) {
             return 1;
         }
-        return fn_8019CCCC(arg0, &minus, arg1, width) != 0;
+        return testPointContact(arg0, &minus, arg1, width) != 0;
     }
     return 0;
 }
