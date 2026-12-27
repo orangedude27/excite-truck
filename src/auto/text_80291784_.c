@@ -226,7 +226,7 @@ finish:
   *((float *) (gSunFlareEffect + 8)) = depth;
   ;
   isOnScreen = 0;
-  if ((fn_802C8FF4((int *) gSunFlareEffect, *((float *) (gSunFlareEffect + 0x1C))) != 0) && (updateSunFlareProjection(*((int *) (gSunFlareEffect + 0x10)), (int *) gSunFlareEffect) != 0))
+  if ((isScreenPosVisible((int *) gSunFlareEffect, *((float *) (gSunFlareEffect + 0x1C))) != 0) && (updateSunFlareProjection(*((int *) (gSunFlareEffect + 0x10)), (int *) gSunFlareEffect) != 0))
   {
     isOnScreen = 1;
   }
@@ -248,7 +248,7 @@ void fn_80291B9C(void *arg0, float * __restrict arg1, float arg2) {
     *((float *)((char *)arg0 + 0x138)) = c;
     projectWorldToScreen(arg1, (char *)arg0 + 0x13C);
     *((float *)((char *)arg0 + 0x144)) = arg2;
-    if (fn_802C8FF4((char *)arg0 + 0x13C, *((float *)((char *)arg0 + 0x12C)))) {
+    if (isScreenPosVisible((char *)arg0 + 0x13C, *((float *)((char *)arg0 + 0x12C)))) {
         *((unsigned char *)arg0 + 0x148) = *((int *)((char *)arg0 + 0x120)) > 0;
         entry = (char *)arg0;
         i = 0;
@@ -394,7 +394,7 @@ void drawFlareTable(void *arg0) {
         v[0] = vx;
         v[1] = vy;
         projectWorldToScreen(v, ent);
-        if (*(unsigned char *)(ent + 0x14) != 0 && fn_802C8FF4(ent, lbl_80564484) != 0) {
+        if (*(unsigned char *)(ent + 0x14) != 0 && isScreenPosVisible(ent, lbl_80564484) != 0) {
             DrawList_beginOrthoProjection(*(int *)(ent + 0xC));
             drawFlareQuad(ent, 0);
             DrawList_RestoreNormalMode();

@@ -699,7 +699,7 @@ void projectWorldToScreen(const float *arg0, float *arg1)
 extern float s_floatEpsilon[];
 extern float gCameraNearClip, gCameraFarClip;
 #pragma scheduling on
-int fn_802C8FF4(float *arg0, float arg1) {
+int isScreenPosVisible(float *arg0, float arg1) {
     float x;
     float y;
     float z;

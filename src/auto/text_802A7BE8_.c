@@ -65,7 +65,7 @@ void CarMarkers_DrawIfAllowed(void) {
 
 extern void *getCarRecord(void);
 extern void projectWorldToScreen(float *, float *);
-extern int fn_802C8FF4(float *, float);
+extern int isScreenPosVisible(float *, float);
 extern void drawArtPicture(void *, int, float, float, float, float, float);
 extern float lbl_805648F0;
 extern float lbl_805648F4;
@@ -113,7 +113,7 @@ extern float lbl_8056490C;
   }
   scaleFactor = (scaleFactor > lbl_805648FC) ? (scaleFactor) : (lbl_805648FC);
   markerSize = lbl_80564904 + (scaleFactor * lbl_80564908);
-  if (fn_802C8FF4(screenPos, lbl_805648FC))
+  if (isScreenPosVisible(screenPos, lbl_805648FC))
   {
     ((void (*)(void *, int, unsigned int, float, float, float, float, float)) drawArtPicture)((void *) carMarkerArtSet, pictureIndex, color, screenPos[0] - (lbl_8056490C * markerSize), screenPos[1] - (lbl_8056490C * markerSize), lbl_805648FC, markerSize, markerSize);
   }
@@ -310,7 +310,7 @@ s32 CarMarkers_CompareByDistance(s32 *indexA, s32 *indexB) {
         getCurrentPlayerIndex();
         sqDist = PSVECSquareDistance((Vec *)worldPos, (Vec *)((u8 *)getPrimaryCameraTransform() + 0x24));
 
-        if (fn_802C8FF4(screen, MARKER_MARGIN) != 0) {
+        if (isScreenPosVisible(screen, MARKER_MARGIN) != 0) {
             norm = (sqDist - nearSq) / (farSq - nearSq);
             alpha = one;
             alpha = (alpha < norm) ? alpha : norm;
