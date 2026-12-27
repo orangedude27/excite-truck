@@ -930,7 +930,10 @@ void emitEffectParticles(void *arg0, EffectEventParams *params) {
 #pragma cplusplus on
 #pragma processor 750
 #pragma scheduling 603
-extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
+/* Spawn one track effect's objects: like emitEffectParticles, but each particle's
+   jittered start/end pair is handed to the effect object's spawn method (vcall 4)
+   instead of a particle emitter; the end point also gets the entry's +0x74 offset. */
+extern "C" void spawnEffectObject(void *tableEntry, EffectEventParams *params) {
     class TargetObj {
     public:
         virtual void v0() = 0;
@@ -940,32 +943,32 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
         virtual void call(float *, float *, short, int) = 0;
     };
     EffectEmitParams out;
-    float a[3];
-    float b[3];
-    float a0, a1, a2;
-    float b0, b1, b2;
+    float start[3];
+    float end[3];
+    float startX, startY, startZ;
+    float endX, endY, endZ;
     int i;
 
-    computeEffectEmitParams(&out, arg0, params);
-    out.data[4] += *(float *)((char *)arg0 + 0x74);
+    computeEffectEmitParams(&out, (const float *)tableEntry, params);
+    out.data[4] += *(float *)((char *)tableEntry + 0x74);
 
     for (i = 0; i < out.count; i++) {
-        a2 = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
-        a1 = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
-        a0 = out.data[0] + randFloatBetween(-out.data[6], out.data[6]);
-        a[1] = a1;
-        a[2] = a2;
-        a[0] = a0;
+        startZ = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
+        startY = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
+        startX = out.data[0] + randFloatBetween(-out.data[6], out.data[6]);
+        start[1] = startY;
+        start[2] = startZ;
+        start[0] = startX;
 
-        b2 = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
-        b1 = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
-        b0 = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
-        b[1] = b1;
-        b[2] = b2;
-        TargetObj *obj = *(TargetObj **)((char *)arg0 + 0x70);
-        int p = params->unk_0x18;
-        b[0] = b0;
-        obj->call(a, b, p, -1);
+        endZ = out.data[5] + randFloatBetween(-out.data[8], out.data[8]);
+        endY = out.data[4] + randFloatBetween(-out.data[9], out.data[9]);
+        endX = out.data[3] + randFloatBetween(-out.data[8], out.data[8]);
+        end[1] = endY;
+        end[2] = endZ;
+        TargetObj *obj = *(TargetObj **)((char *)tableEntry + 0x70);
+        int spreadKind = params->unk_0x18;
+        end[0] = endX;
+        obj->call(start, end, spreadKind, -1);
     }
 }
 #pragma pop
