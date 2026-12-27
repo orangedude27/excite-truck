@@ -830,7 +830,7 @@ extern "C" void padStackArenaToAlignment(void *allocator, s32 alignment) {
 
 extern s32 alignUp(s32, s32);
 extern s32 Abend_Panic(void *, void *);
-extern char lbl_8032A470[];
+extern char kLightStackNoRoomMsg[];
 /* Allocate `requestSize` bytes from the light stack arena: 16-byte align the size, reserve a 0x20-byte header/trailer, panic with the allocation name and its size in KiB when the arena would overflow, write the 0xAAAA5555 header tag and 0xFEEDFACE trailer canary, fill the user area with 0xE3 and update the peak-usage word. Returns the user pointer. */ void *stackArenaAlloc(void *allocator, s32 requestSize, void *allocName, s32 allocTag) {
     register u32 *arena = (u32 *)allocator;
     register void *name = allocName;
@@ -847,7 +847,7 @@ extern char lbl_8032A470[];
     alignedSize = ((s32 (*)(s32, s32))alignUp)(requestSize, 0x10);
     totalSize = alignedSize + 0x20;
     if (totalSize + arena[2] > arena[3]) {
-        ((void (*)(void *, ...))Abend_Panic)(lbl_8032A470, name, alignedSize / 1024);
+        ((void (*)(void *, ...))Abend_Panic)(kLightStackNoRoomMsg, name, alignedSize / 1024);
     }
     usedOffset = arena[2];
     bufferStart = (u8 *)arena[1];
