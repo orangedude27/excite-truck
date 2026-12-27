@@ -72,7 +72,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern void gxSetAlphaUpdateEnable(s32);
 extern void gxEnableDstAlpha(s32);
 typedef struct { u8 pad[0x24]; f32 x; f32 y; f32 z; } unk_80203A88_dest;
-void fn_802039CC(s32 arg0, const struct lbl_80488B88_t* arg1);
+void drawNearbyMapMeshQuads(s32 arg0, const struct lbl_80488B88_t* arg1);
 extern s32 beginDrawListPass(s32, ...);
 extern void fn_80202D50();
 extern void DrawList_beginMode2Draw(s32, s32);
@@ -571,7 +571,7 @@ void fn_802036E4(s32 arg0, u8* arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
 #pragma push
 #pragma scheduling reset
 #pragma processor reset
-void fn_802039CC(s32 arg0, const struct lbl_80488B88_t *arg1) {
+void drawNearbyMapMeshQuads(s32 arg0, const struct lbl_80488B88_t *arg1) {
     sDrawListMaterial = -1;
     DrawList_ResetAndBeginMode2(-1);
     sCurrentViewMatrix = *arg1;
@@ -595,7 +595,7 @@ void fn_80203A88(const void* arg0, s32 arg1, unk_80203A88_dest* arg2) {
         arg2->x = var_f3;
         arg2->z = var_f1;
         arg2->y = var_f0;
-        fn_802039CC(arg1, (struct lbl_80488B88_t*)arg2);
+        drawNearbyMapMeshQuads(arg1, (struct lbl_80488B88_t*)arg2);
         fn_80203380(arg2);
         gxEnableDstAlpha(0);
     }
