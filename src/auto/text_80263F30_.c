@@ -222,10 +222,12 @@ extern unsigned char creditsItemList[];
         items_[count_] = (obj); \
     } while (0)
 #pragma dont_inline on
-/* Build a credits-page item descriptor, dispatching on the entry's type to the string, firetext, delay or key constructor. */ extern "C" void Credits_BuildItem(void *item, void *entry) {
-    /* Builds one 0x14-byte credits-page item descriptor from a .val entry: reads the "type"
-       property and dispatches to the string, firetext, extra_delay or allow_keys constructor,
-       registering constructed items in the global credits item list. */
+/* Build a credits-page item descriptor, dispatching on the entry's type to the string, firetext, delay or key constructor.
+ *
+ * Builds one 0x14-byte credits-page item descriptor from a .val entry: reads the "type"
+ * property and dispatches to the string, firetext, extra_delay or allow_keys constructor,
+ * registering constructed items in the global credits item list. */
+extern "C" void Credits_BuildItem(void *item, void *entry) {
     extern char lbl_8055C45C[4], lbl_8055C464[4], lbl_8055C46C[4], lbl_8055C474[4], lbl_8055C47C[4], lbl_8055C484[4];
     extern void *operatorNew(unsigned int, void *);
     extern void initCreditsFiretextItem(void *), initCreditsExtraDelayItem(void *), constructCreditsObject(void *);
