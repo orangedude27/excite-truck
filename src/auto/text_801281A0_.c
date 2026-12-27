@@ -149,7 +149,7 @@ void *MemRingAlloc(void *, s32, char *, s32);
      * and the request is consumed.  The block itself comes from the secondary
      * ring when selectHeapRing selected it and from the primary ring otherwise;
      * that selection goes back to the primary ring afterwards. */
-    #define heapDisabled    gHeapEnabled
+    #define heapEnabled     gHeapEnabled
     #define heapVerbose     heapVerboseFlag
     #define heapPendingSize gHeapPendingSize
     #define heapUseSecondary gUseSecondaryHeapRing
@@ -167,7 +167,7 @@ void *MemRingAlloc(void *, s32, char *, s32);
     s32 ringPos;
 
     heapNoopHook();
-    if (heapDisabled == 0 && (u8)heapVerbose != 0) {
+    if (heapEnabled == 0 && (u8)heapVerbose != 0) {
         ((s32 (*)(const char *, ...))Abend_Panic)(memAllocDisabledMsg, label);
     }
 
