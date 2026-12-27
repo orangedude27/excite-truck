@@ -44,7 +44,7 @@ extern double cos(float);
 extern double sin(float);
 extern char lbl_8034A288[];
 extern char bufferListSrcLabel[];
-extern int lbl_8055CDC0;
+extern int dsaBufSrcLabel;
 extern void registerDebugCounter(void *, void *);
 extern void *operatorNew(int, const char *);
 extern void *operatorNewArray(int, const char *);
@@ -155,7 +155,7 @@ extern "C" void initMaterialNodePool(void)
 
     Pool *pool = (Pool *)operatorNew(0x14, lbl_8034A288 + 0x28);
     if (pool != 0) {
-        void *mem = operatorNewArray(0x610, (const char *)&lbl_8055CDC0);
+        void *mem = operatorNewArray(0x610, (const char *)&dsaBufSrcLabel);
         Node *nodes = (Node *)((AllocArray)constructNewArray)(mem, clearMaterialPoolElement, destroyMaterialPoolElement, 0x10, 0x60);
         pool->nodes = nodes;
         pool->capacity = 0x60;
