@@ -150,7 +150,6 @@ void fn_80129E34(void *arg0, int arg1, int arg2)
   rng->wrap = 16777213.0f / 16777216.0f;
   rng->index0 = 96;
   rng->index1 = 32;
-rng->index0 = 96;
   rng->initialized = 1;
 }
 #pragma pop
