@@ -658,11 +658,11 @@ extern void endMeshPass(void);
 /* Project a world-space point to screen space: subtract the camera position from the
  * camera matrix at lbl_804C1410, multiply by its rotation rows, perspective-divide by
  * gRightSlope * max(view depth, near clip), and map through the viewport origin/size.
- * arg1 receives screen x, y and the view depth (needed by isScreenPosVisible). */
-void projectWorldToScreen(const float *arg0, float *arg1)
+ * screenPos receives screen x, y and the view depth (needed by isScreenPosVisible). */
+void projectWorldToScreen(const float *worldPos, float *screenPos)
 {
     float *m = (float *)lbl_804C1410;
-    float dx = arg0[0] - m[9];
+    float dx = worldPos[0] - m[9];
     float dy;
     float dz;
     float rx;
@@ -674,27 +674,27 @@ void projectWorldToScreen(const float *arg0, float *arg1)
     float sy;
     float temp;
 
-    arg1[0] = dx;
-    temp = arg0[1] - m[10];
+    screenPos[0] = dx;
+    temp = worldPos[1] - m[10];
     dy = temp;
-    arg1[1] = dy;
-    dz = arg0[2] - m[11];
-    arg1[2] = dz;
+    screenPos[1] = dy;
+    dz = worldPos[2] - m[11];
+    screenPos[2] = dz;
 
     rx = m[2] * dz + (dy * m[1] + dx * m[0]);
     ry = m[5] * dz + (dy * m[4] + dx * m[3]);
     rz = m[8] * dz + (dy * m[7] + dx * m[6]);
 
-    arg1[0] = rx;
-    arg1[1] = ry;
-    arg1[2] = rz;
+    screenPos[0] = rx;
+    screenPos[1] = ry;
+    screenPos[2] = rz;
 
     limit = (gCameraNearClip > rz) ? gCameraNearClip : rz;
     scale = 1.0f / (lbl_8055FC44 * limit);
-    sx = scale * arg1[0];
-    sy = lbl_8055FC6C * (scale * -arg1[1]);
-    arg1[0] = (float)(int)lbl_8055FC5C + (0.5f * (float)(int)sViewportWidth) * (1.0f + sx);
-    arg1[1] = (float)(int)lbl_8055FC60 + (0.5f * (float)(int)lbl_8055FC68) * (1.0f + sy);
+    sx = scale * screenPos[0];
+    sy = lbl_8055FC6C * (scale * -screenPos[1]);
+    screenPos[0] = (float)(int)lbl_8055FC5C + (0.5f * (float)(int)sViewportWidth) * (1.0f + sx);
+    screenPos[1] = (float)(int)lbl_8055FC60 + (0.5f * (float)(int)lbl_8055FC68) * (1.0f + sy);
 }
 /* Returns the current viewport aspect ratio (width / height), cached in lbl_8055FC6C
    by viewport setup and used to scale projected vertical coordinates. */
