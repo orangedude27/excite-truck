@@ -108,13 +108,17 @@ extern double sSeedModulusA, sSeedModulusB, sSeedModulusD, sSeedModulusM, sSeedM
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void initRngStateBlock(void *arg0, int arg1, int arg2)
+/* Derive four hash registers (a, b, c, d) from the two integer seeds, fill the
+   97-slot table with halved-weight sums of the hash-bit test, then set the
+   subtract-with-borrow cursor state (acc/lag/wrap, indices 96 and 32) and mark
+   the block initialized. */
+void initRngStateBlock(void *rngState, int seedA, int seedB)
 {
-  RngState *rng = (RngState *)arg0;
-  int a = (int)(float)fmodThunk((float)arg1 / sSeedDivisorA, sSeedModulusA) + 2;
-  int b = (int)(float)fmodThunk((float)arg1, sSeedModulusA) + 2;
-  int c = (int)(float)fmodThunk((float)arg2 / sSeedDivisorB, sSeedModulusB) + 1;
-  int d = (int)(float)fmodThunk((float)arg2, sSeedModulusD);
+  RngState *rng = (RngState *)rngState;
+  int a = (int)(float)fmodThunk((float)seedA / sSeedDivisorA, sSeedModulusA) + 2;
+  int b = (int)(float)fmodThunk((float)seedA, sSeedModulusA) + 2;
+  int c = (int)(float)fmodThunk((float)seedB / sSeedDivisorB, sSeedModulusB) + 1;
+  int d = (int)(float)fmodThunk((float)seedB, sSeedModulusD);
   int i;
   int j;
   float temp;
