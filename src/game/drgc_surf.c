@@ -1216,7 +1216,7 @@ void drGetVertexFormatDisplayList(void *__restrict surface, s32 *outOffset, s32 
 }
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802D63FC(void *arg0, s32 arg1)
+void drPrepareSurfRecord(void *arg0, s32 arg1)
 {
     extern void drGetVertexFormatDisplayList(void *, s32 *, s32 *);
     extern void drRelocateSurfacePtr(s32 *, s32);
@@ -1317,8 +1317,8 @@ void fn_802D65F8(s32 arg0, s32 arg1) {
     u8 a, b, c, d, e, f, g, h;
     s32 i;
     u8 *entries;
-    extern void fn_802D63FC(void *, s32);
-    fn_802D63FC((void *)arg0, arg1);
+    extern void drPrepareSurfRecord(void *, s32);
+    drPrepareSurfRecord((void *)arg0, arg1);
     a = bytes[0x2C]; b = bytes[0x2F]; c = bytes[0x2D]; d = bytes[0x2E];
     e = bytes[0x30]; f = bytes[0x33]; g = bytes[0x31]; h = bytes[0x32];
     bytes[0x2C] = b; bytes[0x2F] = a; bytes[0x2D] = d; bytes[0x2E] = c;
