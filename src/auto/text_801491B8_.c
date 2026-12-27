@@ -4826,8 +4826,8 @@ void noOpHandler(void) {
 }
 
 /* Second of the four empty default handlers at 0x80154744-0x80154750; reached only
- * through a handler/vtable pointer, so it has no callers in the sources. */
-/* Empty default-handler stub (second of four at 0x80154744-0x80154750); reached only via a handler/vtable pointer. */ void noOpHandlerB(void) {
+ * through a handler/vtable pointer. */
+void noOpHandlerB(void) {
 
 }
 
