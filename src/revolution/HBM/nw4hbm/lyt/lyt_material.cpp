@@ -8,6 +8,9 @@
 
 #include <string.h>
 
+/* Note: MaterialResourceNum::GetTexCoordGenNum() (resources.h, detail::GetBits<>(bits, 8, 4))
+   is a header inline; the 12-byte out-of-line copy at 0x800D8738 (saved C empty) is emitted
+   from this unit's uses and has no standalone definition here. */
 static const GXColorS10 DefaultBlackColor = {0, 0, 0, 0};
 
 #if defined(VERSION_R4QK01)
