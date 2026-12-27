@@ -2962,34 +2962,42 @@ extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete) {
 
 #pragma push
 #pragma use_lmw_stmw off
-extern "C" s32 prepareStrmPlayer(void *self, void *pool, s32 offset, long length, s32 priority, void *callback, u32 arg6) {
-    class Callback {
+/** nw4hbm::snd::detail::StrmPlayer::Prepare: prepare this player for playback.
+ *  Asserts the buffer pool is non-NULL, force-stops anything already playing,
+ *  reinitialises the player parameters, records the start offset/length,
+ *  callback object/parameter and buffer pool, then starts the stream through
+ *  the callback's virtual Start (with NotifyStrmHeaderAsyncEndCallback as the
+ *  end-of-header callback).  On a FAILED start result it force-stops; the
+ *  player is then marked prepared (offset 0x48) and 1 is returned. */
+extern "C" s32 prepareStrmPlayer(void *player, void *bufferPool, s32 offsetType, long length, s32 priority, void *startCallback, u32 callbackParam) {
+    /* Virtual-call shim: only the Start slot of the StrmCallback vtable matters. */
+    class StrmCallbackVtable {
     public:
         virtual void f0() {}
         virtual s32 Start(void *, void *, void *, u32) { return 0; }
     };
-    if (pool == 0)
+    if (bufferPool == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(kStrmPlayerCppFile, 0x5A, sBufferPoolNotNullMsg);
-    if (*((u8 *)self + 0x48))
-        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(self);
-    InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(self, priority);
-    *(s32 *)((char *)self + 0x8C) = offset;
-    *(s32 *)((char *)self + 0x90) = (s32)length;
-    *(void **)((char *)self + 0x430) = callback;
-    *(u32 *)((char *)self + 0x434) = arg6;
-    *(void **)((char *)self + 0x42C) = pool;
-    s32 result = ((Callback *)callback)->Start((void *)NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv, self, self, arg6);
+    if (*((u8 *)player + 0x48))
+        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(player);
+    InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(player, priority);
+    *(s32 *)((char *)player + 0x8C) = offsetType;
+    *(s32 *)((char *)player + 0x90) = (s32)length;
+    *(void **)((char *)player + 0x430) = startCallback;
+    *(u32 *)((char *)player + 0x434) = callbackParam;
+    *(void **)((char *)player + 0x42C) = bufferPool;
+    s32 result = ((StrmCallbackVtable *)startCallback)->Start((void *)NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv, player, player, callbackParam);
     enum Result { RESULT_SUCCESS = 0, RESULT_FAILED = 1, RESULT_CANCELED = 2, RESULT_ASYNC = 3, RESULT_RETRY = 4 };
     switch ((Result)result) {
     case RESULT_FAILED:
-        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(self);
+        ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(player);
         break;
     case RESULT_SUCCESS:
     case RESULT_ASYNC:
     default:
         break;
     }
-    *((u8 *)self + 0x48) = 1;
+    *((u8 *)player + 0x48) = 1;
     return 1;
 }
 #pragma pop
