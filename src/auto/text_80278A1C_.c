@@ -13,6 +13,26 @@ extern void* memset(void*, int, unsigned long);
 extern char* strncpy(char*, const char*, unsigned long);
 void* loadCarResource(s32, s32);
 
+/* temporary rename scaffolding (removed below) */
+#define Vec3_80279004 Vec3
+#define Res_80279004 LayoutRes
+#define File_80279004 LayoutFile
+#define Element_80278A64 BoneElement
+#define Entry20EC BoneLink
+#define Entry20F4 WheelInfo
+#define Res_Vtable_80279004 LayoutResVtable
+#define File_Vtable_80279004 LayoutFileVtable
+#define v1 travelMin
+#define v2 travelMax
+#define v3 linkCenter
+#define f28 dmgDist
+#define f2C weakness
+#define b30 welded
+#define id1 boneI
+#define id2 boneJ
+#define items20EC boneLinks
+#define count20F0 linkCount
+
 typedef struct Node_80279254 {
     u8 pad0[0x20EC];
     s32 boneConnections;        /* 0x20EC allocated bone-connection array */
