@@ -103,7 +103,8 @@ extern "C" void initSurfaceRecTable(void) {
     sSurfaceRecInitFlag = 0;
 }
   
-/* Return surface record `recIndex` from the 8-entry table, clamping out-of-range indices to 0. */ SurfRec *surfaceRecAt(int recIndex) {
+/* Return surface record `recIndex` from the 8-entry table, clamping out-of-range indices to 0. */
+SurfRec *surfaceRecAt(int recIndex) {
     if (recIndex < 0 || recIndex >= 8)
         recIndex = 0;
     return &((SurfRec *)sSurfaceRecTable)[recIndex];
