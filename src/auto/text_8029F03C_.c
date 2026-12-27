@@ -970,7 +970,7 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-extern float oneConstantFloat, colorComponentScale, lbl_805646C8;
+extern float oneConstantFloat, colorComponentScale, roundBiasFloat;
 extern "C" void *getPlayerDrawListSlot(int);
 extern "C" float PSVECDotProduct(const float *, const float *);
 extern "C" int GetRacerCount(void);
@@ -1008,7 +1008,7 @@ void addEffectGlowToScreenFlash(void *arg0, EffectEventParams *arg1) {
     minAmount = lbl_805646B4;
     params = arg1;
     alphaScale = colorComponentScale;
-    roundBias = lbl_805646C8;
+    roundBias = roundBiasFloat;
     racerIndex = 0;
 
     goto test;
