@@ -844,7 +844,7 @@ typedef struct Result_802A0098 {
 extern "C" float PSVECMag(const void *);
 extern float lbl_805646BC;
 #pragma opt_lifetimes off
-extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const EffectEventParams *arg1)
+extern "C" void computeEffectEmitParams(Result_802A0098 *out, const float *arg0, const EffectEventParams *arg1)
 {
   struct Vec3Helper {
     static inline void set(float *dst, float a, float b, float c) {
@@ -868,7 +868,7 @@ extern "C" void fn_802A0098(Result_802A0098 *out, const float *arg0, const Effec
 }
 #pragma opt_lifetimes reset
 extern "C" float randFloatBetween(float, float);
-extern void fn_802A0098(void *, void *, EffectEventParams *);
+extern void computeEffectEmitParams(void *, void *, EffectEventParams *);
 extern int emitEffectEntryFullSpread(int, float *, float *);
 extern int emitEffectEntryJittered(int, float *, float *, float);
 extern float lbl_805646C4;
@@ -890,7 +890,7 @@ void emitEffectParticles(void *arg0, EffectEventParams *params) {
     int i;
     unsigned char flag;
 
-    fn_802A0098(&out, arg0, params);
+    computeEffectEmitParams(&out, arg0, params);
     for (i = 0; i < out.count; i++) {
         a2 = out.data[2] + randFloatBetween(-out.data[6], out.data[6]);
         a1 = out.data[1] + randFloatBetween(-out.data[7], out.data[7]);
@@ -935,7 +935,7 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
     float b0, b1, b2;
     int i;
 
-    fn_802A0098(&out, arg0, params);
+    computeEffectEmitParams(&out, arg0, params);
     out.data[4] += *(float *)((char *)arg0 + 0x74);
 
     for (i = 0; i < out.count; i++) {
