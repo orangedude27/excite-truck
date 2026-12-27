@@ -132,7 +132,7 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     struct ValEntry { virtual const char *getName(); };             /* .val item, vtable+0x8 = getName */
     struct ValList { virtual void f0(); virtual void *get(int); };  /* .val list, vtable+0xC = get(index) */
     char timerObj[0x28];  /* sp8:  fade/timer object, vtable lbl_803466D8 */
-    char pageObj[0xE0];   /* sp30: credits page object, vtable lbl_80346678 */
+    char pageObj[0xE0];   /* sp30: credits page object, vtable creditsPageVtable */
     register const char *base asm("r31") = creditsStringTable;
     register int prevSong asm("r30");
     register void *valList asm("r29");
@@ -461,7 +461,7 @@ void updateCreditsTimer(void *obj) {
 #pragma cplusplus on
 extern "C" int lbl_802FA700[];
 extern "C" int lbl_80346364[];
-extern "C" int lbl_80346678[];
+extern "C" int creditsPageVtable[];
 extern "C" char dsaBufTag[4];
 extern "C" void *ArtSetGet(const char *);
 extern "C" void *operatorNewArray(int, void *);
@@ -470,7 +470,7 @@ void *buildCreditsPage(void *arg0)
 {
   extern int lbl_802FA700[];
   extern int lbl_80346364[];
-  extern int lbl_80346678[];
+  extern int creditsPageVtable[];
   extern char dsaBufTag[4];
   extern void *ArtSetGet(const char *);
   extern void *operatorNewArray(int, void *);
@@ -524,7 +524,7 @@ void *buildCreditsPage(void *arg0)
   d13 = src->a[13];
   d14 = src->a[14];
   *((int *) (p + 0x14)) = 0;
-  *((int **) (p + 0)) = lbl_80346678;
+  *((int **) (p + 0)) = creditsPageVtable;
   *((int *) (p + 0x18)) = d0;
   *((int *) (p + 0x1c)) = d1;
   *((int *) (p + 0x20)) = d2;
