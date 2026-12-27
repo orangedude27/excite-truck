@@ -44,7 +44,7 @@ static inline void fn_80264D5C_update(SparkList *l, float dt) {
         }
     }
 }
-extern float lbl_80563C00;
+extern float sCreditsOne;
 extern float sCreditsZero;
 extern float creditsGateInitial, lbl_80563C18, lbl_80563C1C;
 extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
@@ -871,7 +871,7 @@ extern "C" void drawCreditsParticles(void *arg0)
   int i;
   int alpha;
   int a;
-  limit_1 = lbl_80563C00;
+  limit_1 = sCreditsOne;
   zero = sCreditsZero;
   offset = 0;
   i = 0;
@@ -906,7 +906,7 @@ extern "C" void drawCreditsParticles(void *arg0)
     i++;
   }
 
-  limit_2 = lbl_80563C00;
+  limit_2 = sCreditsOne;
   zero = (0, sCreditsZero);
   i = 0;
   offset = 0;
@@ -1039,7 +1039,7 @@ void FireTextDraw(void *arg0) {
             x = x - creditsGateInitial * hidden;
         }
     }
-    fn_8022BD40(item->fontId, item->text, 0, 0, x, (float)item->y, sCreditsZero, box[6] - box[4], box[7] - box[5], lbl_80563C00);
+    fn_8022BD40(item->fontId, item->text, 0, 0, x, (float)item->y, sCreditsZero, box[6] - box[4], box[7] - box[5], sCreditsOne);
     cut[0x1C] = saved; /* put the rest of the line back */
     if (!done) {
         float rest = typed - (float)index;    /* how far into the current character we are */
