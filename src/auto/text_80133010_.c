@@ -457,27 +457,11 @@ int optionStringToInt(const char *arg0) {
 extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
 #pragma push
-#pragma opt_lifetimes off
+#pragma dont_inline off
+#pragma opt_lifetimes on
 float optionStringToFloat(const char *arg0) {
     char *p = skipLeadingWhitespace((char *)arg0);
-    int badChar = 0;
-    int ch = (signed char)*p;
-    unsigned int digitFlag;
-    int ctypeRow;
-
-    if (ch < 0)
-        goto set_invalid;
-    if (ch < 0x100)
-        goto check_invalid;
-set_invalid:
-    badChar = 1;
-check_invalid:
-    if (badChar != 0)
-        digitFlag = 0;
-    else {
-        digitFlag = *(unsigned short *)(*(int *)((ctypeRow = *(int *)((char *)&__current_locale + 0x38)) + 8) + (ch << 1)) & 8;
-    }
-    if (digitFlag != 0 || *p == '-' || *p == '.')
+    if (opt_isdigit(*p) || *p == '-' || *p == '.')
         return (float)atof(p);
     return (float)((unsigned int)optionStringToBool(p));
 }
