@@ -24,9 +24,6 @@ typedef struct Node_80279254 {
 } Node_80279254;
 typedef Node_80279254 CarResourceNode;
 #define gCarResourceList     lbl_8055F5F0 /* head of loaded car resource list */
-#define ResourceFile_release releaseValueFile
-#define Mem_freeArray        freeNewArrayBlock
-#define Mem_freeObject       fn_80128668
 
 extern void* operatorNew(s32, const char*);
 extern s32 isResourceRegistered(char*);
