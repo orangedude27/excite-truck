@@ -850,7 +850,7 @@ extern "C" void updateCreditsParticles(void *arg0) {
 extern "C" float fn_80235F64(void *a, int b);
 extern "C" float fn_80235EF0(void *a, int b);
 extern "C" void fn_80235AFC(void *a, int b, int c, float d, float e, float f, float g, float h, float i);
-extern "C" void fn_80264FE4(void *arg0)
+extern "C" void drawCreditsParticles(void *arg0)
 {
   char *p = (char *) arg0;
   float base;
