@@ -50,11 +50,11 @@ two-entry variant that toggles the sub-selection flag `lbl_8055D406` with
 
 ## Drawing
 
-- [fn\_8000D1DC](../src/auto/text_8000C7CC_.c "[[fn_8000D1DC]]") — frame draw for the main menu: sets up the default view matrix
+- [drawPauseMenuMain](../src/auto/text_8000C7CC_.c "[[drawPauseMenuMain]]") — frame draw for the main menu: sets up the default view matrix
   and a dark full-screen quad (`0x7F000000`), then for each of the four slots
   draws the widget art from the menu's layout/save object, with a
   [computeHighlightPulse](../src/auto/text_80230090_.c "[[computeHighlightPulse]]")-driven scale/alpha pulse on the selected slot. With
-  `audioFlagB` set it calls [fn\_8000C964](../src/auto/text_8000C7CC_.c "[[fn_8000C964]]"), the two-entry alternate renderer
+  `audioFlagB` set it calls [drawPauseMenuAlternate](../src/auto/text_8000C7CC_.c "[[drawPauseMenuAlternate]]"), the two-entry alternate renderer
   (labels from `lbl_80560210`/`lbl_80560214`, selection from `lbl_8055D406`).
 - With `audioFlagD` set (audio sub-panel opened via [enableAudioGameLoopMenu](../src/auto/text_8000C7CC_.c "[[enableAudioGameLoopMenu]]")),
   the frame instead draws [drawPauseMenuAudioPanel](../src/auto/text_8000C7CC_.c "[[drawPauseMenuAudioPanel]]"): it opens the panel's layout

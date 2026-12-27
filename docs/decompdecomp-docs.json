@@ -917,7 +917,7 @@
    "file": "docs/game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi.md",
    "updated_at": 1798359267.5668714,
    "open_to_agents": true,
-   "sha256": "b743772b03759cdb0edb359b2683ae88d3a5c262f9c46c5de16324231cd9613e",
+   "sha256": "5cebcd253f9de395219d4c1e1f4c617e0820dfea5c18baeedfde69b8c5fd5b15",
    "cites": {
     "applyAudioHookState": {
      "code": "",
@@ -943,11 +943,11 @@
      "code": "",
      "matched": true
     },
-    "fn_8000C964": {
+    "drawPauseMenuAlternate": {
      "code": "",
      "matched": false
     },
-    "fn_8000D1DC": {
+    "drawPauseMenuMain": {
      "code": "",
      "matched": false
     },
@@ -1809,6 +1809,29 @@
      "matched": true
     },
     "prepareStrmPlayer": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
+  "option-value-string-parsing": {
+   "title": "Option value string parsing",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/option-value-string-parsing.md",
+   "updated_at": 1798415716.1443124,
+   "open_to_agents": true,
+   "sha256": "f0433e7e99b0108ddcf6123490d44df4fc4305d9ba2c271a8218f97462aef505",
+   "cites": {
+    "optionStringToBool": {
+     "code": "",
+     "matched": true
+    },
+    "optionStringToInt": {
+     "code": "",
+     "matched": true
+    },
+    "skipLeadingWhitespace": {
      "code": "",
      "matched": true
     }
