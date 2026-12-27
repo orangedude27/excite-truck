@@ -35,11 +35,11 @@ void free(void *arg0) {
     unsigned int flags;
     unsigned char *subBlock;
     unsigned char *nextBlock;
-    if (sPoolInitialized == 0) {
-        memset(sHeapPool, 0, 0x34);
-        *(unsigned char *)&sPoolInitialized = 1;
+    if (lbl_8055D678 == 0) {
+        memset(lbl_8035BB58, 0, 0x34);
+        *(unsigned char *)&lbl_8055D678 = 1;
     }
-    pool = (void ***)sHeapPool;
+    pool = (void ***)lbl_8035BB58;
     if (arg0 != 0) {
         header = *(unsigned int *)((unsigned char *)arg0 - 4);
         if ((header & 1) == 0) {
