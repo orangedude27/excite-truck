@@ -444,6 +444,9 @@ void drDrawSurfLayout21(void *arg0)
 
 #pragma push
 #pragma processor 750
+/* Layout-24 y-morph drawer: multiply the surface quaternion into lbl_804C56C0, count
+ * gTotalYmorphVerts, then queue (or inline) a y-only displacement from two angle-table
+ * terms weighted by the s16 halves at +0x0C/+0x0E. */
 void drDrawSurfLayout24(void *arg0) {
     extern s32 gTotalYmorphVerts;
     extern u8 lbl_804D2C40[];
