@@ -539,55 +539,64 @@ void shuffleSpawnList(int *, int);
 void *memset(void *, int, unsigned int);
 #pragma push
 #pragma scheduling 603
-void buildObjectSpawnList(void *arg0)
+/**
+ * Fills the ObjectSetPlacer's 0x80-entry spawn list (+0x208) from its weighted
+ * ObjectPlacer item vector (+0x408): sums the items' weights, randomly decrements
+ * weights until the total fits in 128 slots, then gives each item a share of the
+ * slots proportional to its weight (interleaved by the shuffled tie-break order,
+ * with 0 filler entries between shares), writing item pointers into the list.
+ * When the placer's clumpy flag (+0x004) is 0 the finished list is Fisher-Yates
+ * shuffled; otherwise the grouped order is kept.
+ */
+void buildObjectSpawnList(void *placer)
 {
   struct ArgLayout
   {
-    int unk0;
-    unsigned char flag4;
-    int shuffle[0x80];
-    int *output[0x80];
-    int **items;
-    int count;
+    int matIndex;             /* +0x000 */
+    unsigned char clumpy;     /* +0x004: 0 = shuffle the spawn list afterwards */
+    int tieBreakOrder[0x80];  /* +0x008: shuffled 0..127 */
+    int *spawnList[0x80];     /* +0x208: output entries */
+    int **itemVec;            /* +0x408: ObjectPlacer items */
+    int itemCount;            /* +0x40C */
   };
-  struct ArgLayout *self = (struct ArgLayout *)arg0;
+  struct ArgLayout *self = (struct ArgLayout *)placer;
   int total = 0;
   int i;
   int rem;
   int idx;
 
-  for (i = 0; i < self->count; i++)
+  for (i = 0; i < self->itemCount; i++)
   {
-    total += *self->items[i];
+    total += *self->itemVec[i];
   }
 
   if (total > 0x80)
   {
-    idx = randomIntInRange(0, 0, self->count);
+    idx = randomIntInRange(0, 0, self->itemCount);
     do
     {
-      int *p = self->items[idx];
+      int *p = self->itemVec[idx];
       if (*p > 0)
       {
         *p = *p - 1;
         total--;
       }
-      idx = (idx + 1) % self->count;
+      idx = (idx + 1) % self->itemCount;
     }
     while (total > 0x80);
   }
 
-  memset(self->output, 0, 0x200);
+  memset(self->spawnList, 0, 0x200);
   {
     int pos = 0;
     int dbl;
     int count;
     rem = 0x80 - total;
     dbl = rem * 2;
-    for (i = 0; i < (count = self->count); i++)
+    for (i = 0; i < (count = self->itemCount); i++)
     {
       int avg = dbl / count;
-      int *obj = self->items[i];
+      int *obj = self->itemVec[i];
       int lim = rem;
       int j;
       if (avg < lim)
@@ -596,23 +605,23 @@ void buildObjectSpawnList(void *arg0)
       }
       if (lim > 0)
       {
-        int n = self->shuffle[i & 0x7F] % lim;
+        int n = self->tieBreakOrder[i & 0x7F] % lim;
         for (j = 0; j < n; j++)
         {
-          self->output[pos++] = 0;
+          self->spawnList[pos++] = 0;
         }
         rem -= n;
       }
       for (j = 0; j < *obj; j++)
       {
-        self->output[pos++] = obj;
+        self->spawnList[pos++] = obj;
       }
     }
   }
 
-  if (self->flag4 == 0)
+  if (self->clumpy == 0)
   {
-    shuffleSpawnList((int *)self->output, 0x80);
+    shuffleSpawnList((int *)self->spawnList, 0x80);
   }
 }
 #pragma pop
