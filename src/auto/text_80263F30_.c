@@ -1408,7 +1408,7 @@ int freeObjectWhenDeleting5(int object, int deleteFlag) {
     return object;
 }
 
-/* CodeWarrior deleting destructor of the credits extra_delay item (vtable lbl_803465B8 slot 0x8): the item holds only its delay (+0x18) and timer (+0x1C) floats, so it just frees itself through the ring heap when shouldFree is set and returns the pointer. */ /* Deleting destructor of the credits extra_delay item (vtable lbl_803465B8 slot 0x8): the item
+/* Deleting destructor of the credits extra_delay item (vtable lbl_803465B8 slot 0x8): the item
  * holds only its delay (+0x18) and timer (+0x1C) floats, so it just frees itself through the
  * ring heap when shouldFree is set and returns the pointer. */
 int destroyCreditsExtraDelayItem(int item, int shouldFree) {
