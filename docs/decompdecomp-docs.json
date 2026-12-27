@@ -726,6 +726,21 @@
     }
    }
   },
+  "lyt-material-gx-memory-capacity-block-and-resource-loading": {
+   "title": "lyt Material: GX memory capacity block and resource loading",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/lyt-material-gx-memory-capacity-block-and-resource-loading.md",
+   "updated_at": 1798367896.6481667,
+   "open_to_agents": true,
+   "sha256": "cda6abf3e10ed246de98927b0cd36030c7086253e6364426e7bd5c1750c12a3c",
+   "cites": {
+    "lyt_Material_IsAlphaCompareCap": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "lyt-material-resource-block-mat1-packed-counts-and-the-varia": {
    "title": "lyt material resource block (mat1): packed counts and the variable-length table chain",
    "topic": "formats",
