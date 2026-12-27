@@ -298,7 +298,7 @@ extern "C" const char lbl_80326BC8[];
 extern "C" const char lbl_80326838[];
 extern "C" unsigned char lbl_80415080[];
 extern "C" void initStrmPlayerParams(void *, s32);
-extern "C" void NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv(bool, const void *, void *);
+extern "C" void notifyStrmHeaderAsyncEndCallback(bool, const void *, void *);
 extern "C" const char lbl_80324B24[];
 extern "C" const char lbl_80324B50[];
 extern "C" char lbl_80559858;
@@ -2823,7 +2823,7 @@ extern "C" u8 lbl_80415080[];
 extern "C" void forceStopStrmPlayer(void* self);
 
 #pragma opt_common_subs reset
-extern "C" void NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv(bool success, const void* header, void* player);
+extern "C" void notifyStrmHeaderAsyncEndCallback(bool success, const void* header, void* player);
 
 
 extern "C" void VoiceCallbackFunc__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv(void *voice, s32 status, void *player);
