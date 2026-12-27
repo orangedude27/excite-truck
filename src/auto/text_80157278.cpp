@@ -535,7 +535,7 @@ extern "C" s32 getTrackerArrayCount(void*);
 extern "C" s32 trackerArrayElementAddr(s32*, s32);
 extern "C" void* RingTracker_create(void*, s32, s32);
 extern "C" void* CrashTracker_create(void*, s32, s32);
-extern "C" void* fn_80157B00(void*, s32, s32);
+extern "C" void* CarHitTracker_create(void*, s32, s32);
 extern "C" void* JumpComboTracker_create(void*, s32, s32);
 extern "C" void* fn_80157DA0(void*, s32, s32);
 extern "C" void* SpinTracker_create(void*, s32, s32);
@@ -609,7 +609,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         TrackerArray_push(group + 4, (s32*)&jumpComboTracker);
         tracker = operatorNew(0x29C, (void*)(allocLabels + 0x5C8));
         if (tracker != 0) {
-            tracker = fn_80157B00(tracker, configPtr, courseIndex);
+            tracker = CarHitTracker_create(tracker, configPtr, courseIndex);
         }
         carHitTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&carHitTracker);
@@ -938,7 +938,7 @@ extern "C" void* CrashTracker_create(void* self, s32 config, s32 courseIndex) {
 
 #pragma push
 #pragma small_data off
-extern "C" void* fn_80157B00(void* arg0, s32 arg1, s32 arg2) {
+extern "C" void* CarHitTracker_create(void* arg0, s32 arg1, s32 arg2) {
     extern char lbl_8032EDD4[];
     u8* ptr = (u8*)arg0 + 0x14;
     u8 *temp;
