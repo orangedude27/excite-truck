@@ -2415,12 +2415,12 @@
   },
   "split-screen-overlay-drawing": {
    "title": "Split-screen overlay drawing",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-qwen4-p2-high-1",
    "file": "docs/split-screen-overlay-drawing.md",
-   "updated_at": 1798412165.754332,
+   "updated_at": 1798413328.475363,
    "open_to_agents": true,
-   "sha256": "91a6fc682ce8b23767aa24866af095c0db299dabc447eb8cc6df3549ca129525",
+   "sha256": "33de7fd54ddfc36f53d509fafb4ef5e424c025c8076e9d86f728f78ea6bbb799",
    "cites": {
     "anyRacerRacing": {
      "code": "",

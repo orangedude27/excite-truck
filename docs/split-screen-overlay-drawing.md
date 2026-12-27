@@ -16,8 +16,10 @@ flags value, a normalized x in [-1, 1] and y, a u and v, and maps them to pixels
 
 - x is mapped onto the narrow center band of the screen: `0.49 + (x+1)/2 * (0.51-0.49)`,
   times `sScreenWidth` — so x = -1 lands on the left half's inner edge and x = +1 on the
-  right half's (`sideLeft` / `lbl_805631B8` are the ±1 edges);
-- y maps to `0.93 + y * lbl_805631A4`, times `sScreenHeight` — a band near the bottom;
+  right half's (`sideLeft` / `lbl_805631B8` are the ±1 edges; the band edges are
+  `centerBandLeft` = 0.49 and `centerBandLeft + centerBandWidth` = 0.51);
+- y maps to `overlayYBase + y * overlayYScale` (0.93 - 0.86·y), times `sScreenHeight` —
+  a band near the bottom;
 - z is always 0.
 
 The pixel position, color, flags and texture coordinates go to the draw-list emitter
@@ -26,8 +28,8 @@ The pixel position, color, flags and texture coordinates go to the draw-list emi
 ## Divider, bands and text
 
 [drawSplitScreenDivider](../src/auto/text_802057A8_.c "[[drawSplitScreenDivider]]") emits the eight vertices (pass `0x20`) along the left and
-right viewport edges at y = 0, 0.005, 0.995, 1.0 that frame the divider between the two
-screen halves.
+right viewport edges at y = 0, `dividerYLow` (0.005), `dividerYHigh` (0.995), 1.0 that
+frame the divider between the two screen halves.
 
 [drawSplitScreenCenterBands](../src/auto/text_802057A8_.c "[[drawSplitScreenCenterBands]]") (pass `0x10`) shades vertical bands around the screen
 center: `f3 = 0.01 * sScreenWidth / 2` sets the band width, and the four y offsets from
@@ -38,7 +40,8 @@ loops.
 [drawSplitScreenStartFinishText](../src/auto/text_802057A8_.c "[[drawSplitScreenStartFinishText]]") installs an orthographic projection
 ([buildOrthoProjectionMatrix](../src/game/drawlist.c "[[buildOrthoProjectionMatrix]]") with the x scale flipped by `sideLeft`), lazily
 initializes two localized messages (`lbl_804891D0` "start", `lbl_804891DC` "finish") and
-draws them with [drawUITextf](../src/auto/text_8000DFA8_.c "[[drawUITextf]]") at scaled screen positions, then restores the camera
+draws them with [drawUITextf](../src/auto/text_8000DFA8_.c "[[drawUITextf]]") at `splitTextScale` and screen-scaled positions (the
+second at `overlayYBase * sScreenHeight + splitTextYOffset`), then restores the camera
 matrix.
 
 ## Per-racer progress
