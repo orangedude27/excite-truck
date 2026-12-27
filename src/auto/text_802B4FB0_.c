@@ -71,7 +71,7 @@ extern char sSimpleTga[];
  * as `pixelCount` pixels?  Its image type must be true-color, its bits-per-
  * pixel one of the supported depths, and its width * height must be exactly
  * `pixelCount`. */
-/* Return 1 if header is an uncompressed true-color TGA whose width*height equals pixelCount. */ int checkTgaHeader(const void *header, int pixelCount) {
+int checkTgaHeader(const void *header, int pixelCount) {
     int ok = 0;
     if (*(const unsigned char *)((const char *)header + TGA_IMAGE_TYPE) != TGA_TYPE_TRUECOLOR) goto out;
     if (isSupportedTgaDepth(*(const unsigned char *)((const char *)header + TGA_DEPTH)) == 0) goto out;
