@@ -9319,7 +9319,6 @@ extern void l2cu_device_reset(void);
  * timer is armed and a vendor command is queued.  The pending reset event is then
  * re-queued, the local device name is re-sent, and the pin type re-applied. */
 void btm_reset_complete(void) {
-    extern u8 btmControlBlock[];
     extern char btmResetCompleteStr[];
     extern void bteLogMsg0(u32, void *);
     extern void btsndHcicReadBufferSize();
