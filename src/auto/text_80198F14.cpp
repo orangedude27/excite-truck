@@ -1233,7 +1233,7 @@ extern "C" s32 pushOutPointPair(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" s32 fn_8019AA34(void *obj, void *pos, void *other, void *otherPos, s32 a, s32 b, f32 radius, f32 otherRadius) {
+extern "C" s32 resolveSphereOverlap(void *obj, void *pos, void *other, void *otherPos, s32 a, s32 b, f32 radius, f32 otherRadius) {
     Vec delta, normal, point;
     Vec *p = (Vec *)pos;
     Vec *q = (Vec *)otherPos;
@@ -1341,13 +1341,13 @@ extern "C" void probeShapeContact(void* arg0, void* arg1, void* arg2, f32 farg0)
 }
 #pragma pop
 
-extern "C" s32 fn_8019AA34(void*, void*, void*, void*, s32, s32, f32, f32);
+extern "C" s32 resolveSphereOverlap(void*, void*, void*, void*, s32, s32, f32, f32);
 void resolveSphereContact(void* shapeA, void* shapeB, s32 flagA, s32 flagB) {
-    /* Sphere/sphere collision wrapper: run fn_8019AA34 on the two collision shapes'
+    /* Sphere/sphere collision wrapper: run resolveSphereOverlap on the two collision shapes'
        world positions (+0x34) and collision radii (+0x24). */
     f32 radiusB = *(f32*)((u8*)shapeB + 0x24);
     typedef s32 (*ResolveSpheresFn)(void*, void*, void*, void*, s32, s32, void*, f32, f32);
-    ((ResolveSpheresFn)fn_8019AA34)(shapeA, (u8*)shapeA + 0x34, shapeB, (u8*)shapeB + 0x34, flagA, flagB, shapeB, *(f32*)((u8*)shapeA + 0x24), radiusB);
+    ((ResolveSpheresFn)resolveSphereOverlap)(shapeA, (u8*)shapeA + 0x34, shapeB, (u8*)shapeB + 0x34, flagA, flagB, shapeB, *(f32*)((u8*)shapeA + 0x24), radiusB);
 }
 
 #pragma push
@@ -1946,8 +1946,8 @@ extern "C" s32 fn_8019CCCC(void *arg0, Vec *arg1, void *arg2, f32 farg0)
   pos.z = ((f32 *) transBits)[2] + (axis[2] * dim);
   neg.z = ((f32 *) transBits)[2] + (axis[2] * negDim);
   s32 result = 0;
-  result = (result | fn_8019AA34(arg0, arg1, arg2, &pos, 0, 0, farg0, radius)) != 0;
-  result = (result | fn_8019AA34(arg0, arg1, arg2, &neg, 0, 0, farg0, radius)) != 0;
+  result = (result | resolveSphereOverlap(arg0, arg1, arg2, &pos, 0, 0, farg0, radius)) != 0;
+  result = (result | resolveSphereOverlap(arg0, arg1, arg2, &neg, 0, 0, farg0, radius)) != 0;
   return result;
 }
 #pragma pop
@@ -1956,11 +1956,11 @@ extern "C" s32 fn_8019CCCC(void *arg0, Vec *arg1, void *arg2, f32 farg0)
    dispatchShapeCollision and dispatchShapeInfluence choose a handler from the four-character shape tag
    at +0x18 ('SPHR' sphere, 'TUBE', 'BOX ', 'FLSR' floor, 'RING', 'POLY', 'GRUP'). */
 struct CollisionObject {
-    u32 flags;             /* 0x00: which side fn_8019AA34 reports the hit against */
+    u32 flags;             /* 0x00: which side resolveSphereOverlap reports the hit against */
     u8 pad04[0x8];
     void *axisSource;      /* 0x0C: object whose +0x0C holds the influence axis */
     u8 pad10[0x14];
-    f32 radius;            /* 0x24: collision radius the handlers below write and fn_8019AA34 reads */
+    f32 radius;            /* 0x24: collision radius the handlers below write and resolveSphereOverlap reads */
     u8 pad28[0xC];
     Vec position;          /* 0x34: world position */
     u8 pad40[0x14];
@@ -2881,7 +2881,7 @@ main:
 }
 #pragma pop
 extern "C" s32 fn_8019E874(void*, void**, void*, f32, f32, f32, f32);
-extern void fn_8019AA34(void*, void*, void*, s32, s32, void*, f32, f32);
+extern void resolveSphereOverlap(void*, void*, void*, s32, s32, void*, f32, f32);
 extern void pushOutPointPair(void*, s32, s32, s32, f32);
 #pragma use_lmw_stmw off
 /* 'BOX ' shape handler: take the offset from the box node's transform to the object's own shape transform (+0x24/+0x28/+0x2C, kept in the volatile stack slots the match needs) and resolve the contact through fn_8019E874, reporting whether it reacted. */ extern "C" s32 resolveBoxShapeContact(void* object, void* shapeNode) {
