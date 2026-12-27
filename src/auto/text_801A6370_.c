@@ -88,8 +88,8 @@ extern void slerpQuat(int, void *, void *, float);
      whether 603 scheduling reproduces the listing; do not change the extern. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
-    cvt.w[1] = (nowTick - startTick) ^ 0x80000000;
     cvt.w[0] = 0x43300000;
+    cvt.w[1] = (nowTick - startTick) ^ 0x80000000;
     return secondsPerTick * (float)(cvt.d - intToDoubleMagic);
 }
 #pragma pop
