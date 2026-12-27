@@ -287,20 +287,20 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
       {
         if (stricmp(child->getName(), s_link_tag) == 0)
         {
-          Entry20EC *link = &((Entry20EC *) car->items20EC)[car->count20F0++];
-          link->id1 = child->getInt(s_link_bone_i);
-          link->id2 = child->getInt(s_link_bone_j);
-          link->f8 = child->getFloat(s_link_linear);
-          link->fC = child->getFloat(s_link_planar);
-          link->f10 = child->getFloatDefault(s_link_break_force, 0.0f);
-          if ((link->id1 < 1) || (link->id1 >= 0xA2))
-          {
-            Abend_Panic(s_link_out_of_range, link->id1);
-          }
-          if ((link->id2 < 1) || (link->id2 >= 0xA2))
-          {
-            Abend_Panic(s_link_out_of_range, link->id2);
-          }
+                      BoneLink *link = &((BoneLink *) car->boneLinks)[car->linkCount++];
+            link->boneI = child->getInt(s_link_bone_i);
+            link->boneJ = child->getInt(s_link_bone_j);
+            link->f8 = child->getFloat(s_link_linear);
+            link->fC = child->getFloat(s_link_planar);
+            link->f10 = child->getFloatDefault(s_link_break_force, 0.0f);
+            if ((link->boneI < 1) || (link->boneI >= 0xA2))
+            {
+              Abend_Panic(s_link_out_of_range, link->boneI);
+            }
+            if ((link->boneJ < 1) || (link->boneJ >= 0xA2))
+            {
+              Abend_Panic(s_link_out_of_range, link->boneJ);
+            }
         }
       }
     }
