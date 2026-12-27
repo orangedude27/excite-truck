@@ -135,9 +135,9 @@ extern f32 lbl_8055D990;
 extern f32 lbl_8055D9B0;
 extern f32 lbl_80560BD8;
 extern f32 lbl_80560BE4;
-s32 select_2obj_first(void *arg0) {
+s32 select_2obj_first(void *kpStatus) {
     struct Pair { u32 x, y; };
-    u8 *obj = (u8 *)arg0;
+    u8 *obj = (u8 *)kpStatus;
     u8 *aEnd;
     u8 *bEnd;
     u8 *a;
