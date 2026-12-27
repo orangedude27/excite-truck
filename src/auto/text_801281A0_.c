@@ -708,6 +708,11 @@ done:
     #undef HEAP_FILL_PATTERN
 }
 extern int strcmp(const char *, const char *);
+/* Two adjacent 4-byte .sdata words (values 0x00000000 and 0x00000021), passed as the
+   first argument of the per-block dump format at gMemDebugStrings+0x394: the "internal"
+   -and-allocated marker (&lbl_80559970) versus the normal one (&lbl_80559974). The
+   format string itself has no symbol and raw-address reads are rejected, so the names
+   stay generated until that string can be inspected. */
 extern char lbl_80559970, lbl_80559974;
 #pragma scheduling on
 #pragma opt_lifetimes off
