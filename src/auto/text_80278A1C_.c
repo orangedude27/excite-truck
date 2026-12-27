@@ -324,8 +324,8 @@ extern "C" void loadCarBoneLayout(CarObject *car, LayoutFile *boneFile, LayoutFi
     return;
   }
   Abend_Log(s_warn_no_bone, carName);
-  memset(((u8 *) car) + 4, 0, 0x20E8);
-  car->count20F0 = 0;
+      memset(((u8 *) car) + 4, 0, 0x20E8);
+    car->linkCount = 0;
   memset(car->wheels, 0, 0x40);
 }
 #pragma cplusplus reset
