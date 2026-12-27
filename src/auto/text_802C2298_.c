@@ -170,7 +170,7 @@ extern "C" void animateBoatModels(void) {
         /* the boat's heading plus game time drives both the bob and the roll */
         bobSin = (float)sin(3.1415927f * (boat.angle + sCurrentGameTime));
         t = sCurrentGameTime;
-        roll = 0.02f * (6.0f * (float)sin(0.5f * (3.1415927f * (boat.angle + t))));
+        roll = 0.017453292f * (6.0f * (float)sin(0.5f * (3.1415927f * (boat.angle + t))));
         rot.y = 0.0f;
         rot.x = roll;
         rot.z = roll;
