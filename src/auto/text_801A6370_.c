@@ -238,12 +238,12 @@ extern void netCarEmptyTeardownHook(void);
     return object;
 }
 
+#pragma push
 #pragma dont_inline on
-#pragma scheduling reset
 int fn_801A6724(void *arg0) {
-    unsigned int ret;
+    int ret;
     if (*(int *)((char *)arg0 + 0x2704) > 0) {
-        ret = ticksToSeconds(gFrameCount, *(int *)(*(char **)((char *)arg0 + 0x2700) + 4)) > lbl_80562434;
+        ret = ticksToSeconds(gFrameCount, (*(int **)((char *)arg0 + 0x2700))[1]) > lbl_80562434;
     } else {
         ret = 0;
         if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)((char *)arg0 + 0x277C) > 0x7D0)) {
@@ -252,6 +252,7 @@ int fn_801A6724(void *arg0) {
     }
     return ret;
 }
+#pragma pop
 extern float sCameraSeedMinusOne;
 /* Mark the attached move running (flag at +0x2704 = 1) and seed the camera up/side vector at +0x11C with -1.0f. */ void setCameraMoveRunning(void *camera) {
     /* When a move starts attached, mark the followed move as running (0x2704 = 1)
@@ -453,15 +454,17 @@ extern "C" void fn_801A6C14(void *arg0)
   unsigned char temp_b1;
   float temp_f7;
   float temp_f6;
+  float temp_f8;
   float temp_f10;
   float temp_f10_2;
+  float temp_f9;
   float temp_f11;
   float temp_f1;
   float temp_f1_2;
   float temp_f1_3;
+  float temp_f2;
   float temp_f2_2;
   float temp_f3;
-  float temp_f2;
   float temp_f3_2;
   float temp_f4;
   float temp_f4_2;
@@ -469,8 +472,6 @@ extern "C" void fn_801A6C14(void *arg0)
   float temp_f5_2;
   float temp_f6_2;
   float temp_f7_2;
-  float temp_f8;
-  float temp_f9;
   float temp_f9_2;
   void *temp_r3;
   void *temp_r4;
@@ -482,35 +483,32 @@ extern "C" void fn_801A6C14(void *arg0)
   matrix = data.matrix;
   data.tag = -1;
   temp_r4 = *((void **) (((char *) arg0) + 0x2700));
-  temp_f2 = *((const float *) (((char *) temp_r4) + 0x2E));
   temp_f8 = *((const float *) (((char *) temp_r4) + 0x2A));
+  temp_f2 = *((const float *) (((char *) temp_r4) + 0x2E));
   temp_f1 = *((const float *) (((char *) temp_r4) + 0x32));
   temp_f3 = temp_f8 + temp_f8;
   temp_f12 = temp_f2 + temp_f2;
   temp_f7 = *((const float *) (((char *) temp_r4) + 0x36));
   temp_f11 = temp_f1 + temp_f1;
+  temp_f5 = temp_f8 * temp_f3;
   temp_f4 = temp_f2 * temp_f12;
   temp_f1_2 = temp_f1 * temp_f11;
-  temp_f10 = temp_f3 * temp_f7;
+  temp_f10 = temp_f7 * temp_f3;
   temp_f9 = temp_f2 * temp_f11;
   matrix[0] = 1.0f - (temp_f4 + temp_f1_2);
   temp_f10_2 = temp_f7 * temp_f12;
   temp_f6 = temp_f8 * temp_f11;
   temp_f9_2 = temp_f7 * temp_f11;
-  ;
-  matrix[4] = 1.0f - ((temp_f8 * temp_f3) + temp_f1_2);
+  matrix[4] = 1.0f - (temp_f5 + temp_f1_2);
   temp_f7_2 = temp_f8 * temp_f12;
-  ;
-  ;
   temp_f6_2 = temp_f7_2 - temp_f9_2;
   matrix[7] = temp_f9 - temp_f10;
-  ;
   matrix[6] = temp_f6 + temp_f10_2;
   matrix[3] = temp_f6_2;
   matrix[1] = temp_f7_2 + temp_f9_2;
   matrix[2] = temp_f6 - temp_f10_2;
-  matrix[5] = (temp_f2 * temp_f11) + temp_f10;
-  matrix[8] = 1.0f - ((temp_f8 * temp_f3) + temp_f4);
+  matrix[5] = temp_f9 + temp_f10;
+  matrix[8] = 1.0f - (temp_f5 + temp_f4);
   temp_r4_2 = *((void **) (((char *) arg0) + 0x2700));
   data.vec[0] = *((const float *) (((char *) temp_r4_2) + 0x1E));
   data.vec[1] = *((const float *) (((char *) temp_r4_2) + 0x22));
@@ -678,14 +676,14 @@ extern "C" void fn_801A6C14(void *arg0)
   temp_b2 = *((const unsigned char *) (((char *) temp_r4_3) + 0xD7));
   *((unsigned char *) (((char *) temp_r3) + 0x89)) = temp_b1;
   *((unsigned char *) (((char *) temp_r3) + 0x8A)) = temp_b2;
-  temp_b1 = *((const unsigned char *) (((char *) temp_r4_3) + 0xD8));
-  temp_b2 = *((const unsigned char *) (((char *) temp_r4_3) + 0xD9));
-  *((unsigned char *) (((char *) temp_r3) + 0x8B)) = temp_b1;
-  *((unsigned char *) (((char *) temp_r3) + 0x8C)) = temp_b2;
-  temp_b1 = *((const unsigned char *) (((char *) temp_r4_3) + 0xDA));
-  temp_b2 = *((const unsigned char *) (((char *) temp_r4_3) + 0xDB));
-  *((unsigned char *) (((char *) temp_r3) + 0x8D)) = temp_b1;
-  *((unsigned char *) (((char *) temp_r3) + 0x8E)) = temp_b2;
+  temp_b2 = *((const unsigned char *) (((char *) temp_r4_3) + 0xD8));
+  temp_b1 = *((const unsigned char *) (((char *) temp_r4_3) + 0xD9));
+  *((unsigned char *) (((char *) temp_r3) + 0x8B)) = temp_b2;
+  *((unsigned char *) (((char *) temp_r3) + 0x8C)) = temp_b1;
+  temp_b2 = *((const unsigned char *) (((char *) temp_r4_3) + 0xDA));
+  temp_b1 = *((const unsigned char *) (((char *) temp_r4_3) + 0xDB));
+  *((unsigned char *) (((char *) temp_r3) + 0x8D)) = temp_b2;
+  *((unsigned char *) (((char *) temp_r3) + 0x8E)) = temp_b1;
   *((unsigned char *) (((char *) temp_r3) + 0x8F)) = (unsigned char) (*((const unsigned char *) (((char *) temp_r4_3) + 0xDC)));
   *((unsigned char *) (((char *) temp_r3) + 0x90)) = (unsigned char) (*((const unsigned char *) (((char *) temp_r4_3) + 0xDD)));
   *((unsigned char *) (((char *) temp_r3) + 0x91)) = (unsigned char) (*((const unsigned char *) (((char *) temp_r4_3) + 0xDE)));
@@ -792,9 +790,7 @@ void fn_801A7178(void *arg0, float *arg1)
   float a4;
   float a5;
   float *mj;
-  char *temp;
-  temp = p + 0x2700;
-  data = *((char **) temp);
+  data = *((char **) (p + 0x2700));
   slerpMoveRotation((int) a, data + 0x4d, data, time);
   data = *((char **) (p + 0x2700));
   slerpMoveRotation((int) b, data + 0x9a, data + 0x4d, time);
