@@ -63,7 +63,6 @@ void addDrawListVertex(void *drawList, int id, int emit, float x, float y, float
     ((short *)list->idxs)[list->idxCount++] = (short)(list->vertCount - 2);
     ((short *)list->idxs)[list->idxCount++] = (short)(list->vertCount - 1);
 }
-/* GenericDrawList draw: unpacks the descriptor (vertices, vertexCount, cap, indices, indexCount) and forwards it to the immediate-mode triangle renderer. */
 /* GenericDrawList draw: unpack vertices/vertexCount/indices/indexCount and forward to drawFifoTriangles */ void drawGenericDrawList(drawList)
     void *drawList;
 {
