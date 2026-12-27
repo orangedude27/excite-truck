@@ -774,7 +774,7 @@ typedef s32 *(*StatTypeGetter)(void);
 s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
     extern char sRealStatInvalidCompareFmt[];
     extern char s_fmtFloat1;
-    extern char lbl_80558CAC;
+    extern char s_fmtIntSpaceStr;
     extern char lbl_80558CB4;
     extern char lbl_80558CBC;
     extern char lbl_80558CC4;
@@ -813,7 +813,7 @@ s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
         switch (optionId & 0x1FC00) {
         case 0x1000: {
             char *sfx = (value2 == 1) ? &lbl_80558CB4 : &lbl_80558CBC;
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CAC, value2, sfx);
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &s_fmtIntSpaceStr, value2, sfx);
             break;
         }
         case 0x2000:
@@ -826,7 +826,7 @@ s32 formatOptionValue(s32 optionId, s32 value, s32 buffer, s32 bufSize) {
         }
         case 0x10000: {
             s32 v = ((s32 (*)(void *))getLocalizedText)(msgBase + 0x278);
-            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &lbl_80558CAC, value2, (void *)(v + 1));
+            ((void (*)(void *, s32, void *, ...))boundedSprintf)((void *)buffer2, bufSize2, &s_fmtIntSpaceStr, value2, (void *)(v + 1));
             break;
         }
         default:
