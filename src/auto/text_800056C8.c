@@ -445,7 +445,7 @@ extern void *arenaIntroOverlayVtable[];
 extern void *introOverlayVtable[];
 extern void *interludeOverlayVtable[];
 extern void *preRaceOverlayVtable[];
-extern void *lbl_802FB408[];
+extern void *arenaOverlayVtable[];
 extern void *lbl_802FB440[];
 extern void *lbl_802FB520[];
 extern void *lbl_802FB2DC[];
@@ -508,7 +508,7 @@ extern "C" void fn_80005C88(void) {
     }
     if (flag != 0) {
         object_3 = operatorNew(4, (const char *)(strings + 0xF8));
-        if (object_3 != 0) *(void **)object_3 = lbl_802FB408;
+        if (object_3 != 0) *(void **)object_3 = arenaOverlayVtable;
     } else {
         object_3 = 0;
     }
