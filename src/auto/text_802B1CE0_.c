@@ -463,15 +463,15 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
         virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
         virtual void v19(); virtual void v20(); virtual void v21(); virtual void *v22(int);
     };
-    unsigned int j;
+    int j;
     void *item;
     void *alloc;
     void *sp8;
     unsigned int i;
     char *p = (char *)arg0;
-    *(int *)((char *)arg0 + 0x40C) = 0;
-    *(int *)((char *)arg0 + 0x410) = 16;
     *(void **)((char *)arg0 + 0x408) = (char *)arg0 + 0x414;
+    *(int *)((char *)arg0 + 0x410) = 16;
+    *(int *)((char *)arg0 + 0x40C) = 0;
     *(char *)((char *)arg0 + 4) = 0;
     *(char *)((char *)arg0 + 5) = 0;
     int val = 0;
@@ -487,9 +487,10 @@ extern "C" void *fn_802B23A8(void *arg0, void *arg1, void *arg2) {
         if (isMaterialItemObject(item) != 0) {
             alloc = operatorNew(0x2A8, lbl_8034A2E8);
             if (alloc != 0) {
-                sp8 = fn_802B2958(alloc, item);
-                appendMaterialItemEntry((char *)arg0 + 0x408, &sp8);
+                alloc = fn_802B2958(alloc, item);
             }
+            sp8 = alloc;
+            appendMaterialItemEntry((char *)arg0 + 0x408, &sp8);
         }
     }
     fn_802B257C(arg0);
@@ -531,82 +532,76 @@ void fn_802B257C(void *arg0)
 {
   struct ArgLayout
   {
-    char pad[8];
+    int unk0;
+    unsigned char flag4;
     int shuffle[0x80];
-    int output[0x80];
+    int *output[0x80];
+    int **items;
+    int count;
   };
-  int j;
+  struct ArgLayout *self = (struct ArgLayout *)arg0;
   int total = 0;
   int i;
-  int i_2;
+  int rem;
   int idx;
-  for (i = 0; i < (*((int *) (((char *) arg0) + 0x40C))); i++)
+
+  for (i = 0; i < self->count; i++)
   {
-    total += *(*((int ***) (((char *) arg0) + 0x408)))[i];
+    total += *self->items[i];
   }
 
   if (total > 0x80)
   {
-    idx = randomIntInRange(0, 0, *((int *) (((char *) arg0) + 0x40C)));
+    idx = randomIntInRange(0, 0, self->count);
     do
     {
-      int *p = (*((int ***) (((char *) arg0) + 0x408)))[idx];
-      if ((*p) > 0)
+      int *p = self->items[idx];
+      if (*p > 0)
       {
-        *p = (*p) - 1;
+        *p = *p - 1;
         total--;
       }
-      idx = (idx + 1) % (*((int *) (((char *) arg0) + 0x40C)));
+      idx = (idx + 1) % self->count;
     }
     while (total > 0x80);
-
   }
-  memset(((struct ArgLayout *) arg0)->output, 0, 0x200);
+
+  memset(self->output, 0, 0x200);
   {
-    int bytePos = 0;
-    int dbl;
-    int lim0;
     int pos = 0;
-    int k;
-    i_2 = 0x80 - total;
-    dbl = i_2 * 2;
-    for (k = 0; k < (*((int *) (((char *) arg0) + 0x40C))); k++)
+    int dbl;
+    int count;
+    rem = 0x80 - total;
+    dbl = rem * 2;
+    for (i = 0; i < (count = self->count); i++)
     {
-      int *obj = (*((int ***) (((char *) arg0) + 0x408)))[k];
-      int lim = i_2;
-      dbl = dbl / (*((int *) (((char *) arg0) + 0x40C)));
-      if (dbl < lim)
+      int avg = dbl / count;
+      int *obj = self->items[i];
+      int lim = rem;
+      int j;
+      if (avg < lim)
       {
-        lim = dbl;
+        lim = avg;
       }
       if (lim > 0)
       {
-        int n = ((struct ArgLayout *) arg0)->shuffle[k & 0x7F] % lim;
+        int n = self->shuffle[i & 0x7F] % lim;
         for (j = 0; j < n; j++)
         {
-          bytePos += 4;
-          *((int *) ((((char *) arg0) + bytePos) + 0x208)) = 0;
-          pos++;
+          self->output[pos++] = 0;
         }
-
-        i_2 -= n;
+        rem -= n;
       }
+      for (j = 0; j < *obj; j++)
       {
-        int j;
-        for (j = 0; j < (*obj); j++)
-        {
-          bytePos += 4;
-          *((int **) ((((char *) arg0) + bytePos) + 0x208)) = obj;
-          pos++;
-        }
-
+        self->output[pos++] = obj;
       }
     }
-
   }
-  if ((*((unsigned char *) (((char *) arg0) + 4))) == 0)
+
+  if (self->flag4 == 0)
   {
-    shuffleSpawnList((int *) (((char *) arg0) + 0x208), 0x80 & 0xFFFFFFFF);
+    shuffleSpawnList((int *)self->output, 0x80);
   }
 }
 #pragma pop
