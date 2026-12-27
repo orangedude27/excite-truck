@@ -4,7 +4,7 @@
 struct Fn8029Pair { float x, y; } __attribute__((aligned(8)));
 struct Fn8029Vec { float x, y, z; };
 extern float lbl_805646B8;
-extern float lbl_805646BC;
+extern float oneConstantFloat;
 extern float lbl_805646C0;
 extern int strlen(const char *);
 __declspec(section ".sdata") extern char lbl_8055CAF0[];
@@ -537,9 +537,9 @@ done:
     *(float *)(record + 0x40) = out5.y;
     *(float *)(record + 0x44) = obj->getFloat(lbl_805646B8, lbl_8055CB30);
     *(float *)(record + 0x48) = obj->getFloat(lbl_805646B4, &table[0x5C]);
-    defaultVec2.x = lbl_805646BC;
-    defaultVec2.y = lbl_805646BC;
-    defaultVec2.z = lbl_805646BC;
+    defaultVec2.x = oneConstantFloat;
+    defaultVec2.y = oneConstantFloat;
+    defaultVec2.z = oneConstantFloat;
     vecArg2 = defaultVec2;
     v2 = obj->getVec(&table[0x68], vecArg2);
     v2copy = v2;
@@ -842,7 +842,7 @@ typedef struct Result_802A0098 {
     float data[10];
 } Result_802A0098;
 extern "C" float PSVECMag(const void *);
-extern float lbl_805646BC;
+extern float oneConstantFloat;
 #pragma opt_lifetimes off
 extern "C" void computeEffectEmitParams(Result_802A0098 *out, const float *arg0, const EffectEventParams *arg1)
 {
@@ -854,7 +854,7 @@ extern "C" void computeEffectEmitParams(Result_802A0098 *out, const float *arg0,
     }
   };
   float span = arg0[1] * PSVECMag(&arg1->values[3]);
-  float width = lbl_805646BC;
+  float width = oneConstantFloat;
   width = (width < span) ? (width) : (span);
   out->count = (int) (arg0[2] + (arg0[3] * width));
   out->data[0] = arg1->values[0] + arg0[12];
@@ -965,7 +965,7 @@ extern "C" void spawnEffectObject(void *arg0, EffectEventParams *params) {
 #pragma processor 750
 #pragma scheduling invalid_target
 #pragma use_lmw_stmw off
-extern float lbl_805646BC, lbl_805646C0, lbl_805646C8;
+extern float oneConstantFloat, lbl_805646C0, lbl_805646C8;
 extern "C" void *getPlayerDrawListSlot(int);
 extern "C" float PSVECDotProduct(const float *, const float *);
 extern "C" int GetRacerCount(void);
@@ -998,7 +998,7 @@ void addEffectGlowToScreenFlash(void *arg0, EffectEventParams *arg1) {
     float radiusSq;
     EffectEventParams *params;
 
-    maxAmount = lbl_805646BC;
+    maxAmount = oneConstantFloat;
     effect = (struct TrackEffect *)arg0;
     minAmount = lbl_805646B4;
     params = arg1;
