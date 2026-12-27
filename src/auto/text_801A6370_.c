@@ -240,7 +240,7 @@ extern void netCarEmptyTeardownHook(void);
 
 #pragma push
 #pragma dont_inline on
-int fn_801A6724(void *arg0) {
+int cameraMoveHasTimeLeft(void *arg0) {
     int ret;
     char *self;
     int state = *(int *)((char *)arg0 + 0x2704);
@@ -266,7 +266,7 @@ extern float sCameraSeedMinusOne;
 }
 
 extern void updateNodeTransform(void *);
-extern int fn_801A6724(void *);
+extern int cameraMoveHasTimeLeft(void *);
 extern void setTruckFloat25DC(void *, float);
 extern void setTruckSteeringField25E0(void *, float);
 extern void setTruckBrakeValue(void *, float);
@@ -291,7 +291,7 @@ extern int defaultProxer;
  *   0x2774  the object the camera is attached to; 0x1EC its slot index
  *
  * Restarts the state timer when the state changed.  While the move still has
- * time left (fn_801A6724) the update only gives the move up, and only if the
+ * time left (cameraMoveHasTimeLeft) the update only gives the move up, and only if the
  * attached object went away; once the time is up the move stops, the saved
  * pose is copied into the node, its up and side vectors are cleared and the
  * pose is pushed into the scene's record for the slot (fn_801BE168).  A move
@@ -306,7 +306,7 @@ extern int defaultProxer;
     *(char *)(camera + 0x1e9) = 0;
     if (gameState != *(int *)(camera + 0x2778))
         *(void **)(camera + 0x277C) = KERNEL_GetTimeMs();
-    if (fn_801A6724(self) == 0) {
+    if (cameraMoveHasTimeLeft(self) == 0) {
         if (*(unsigned char *)(camera + 0x2740) != 0) {
             char *attachedObj = (*(Fn801A67C4Vt **)(camera + 0x2774))->d2();
             if (*(int *)(attachedObj + 0x24) == 0) {
