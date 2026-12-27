@@ -1908,7 +1908,7 @@ struct DrawStylePanel {
 /* Draw one 2D icon (art panel): reset the mode-2 draw list on texture slot `texSlot`, and if
    pass 4 begins, submit the panel's four screen-space corners with colour `colorId` at depth
    sZeroDepth - the width is aspect-corrected through the panel's placement mode and the far edge
-   is the bottom edge plus the panel height - then end the mesh pass and restore normal mode. */
+   is the anchor edge plus the panel height - then end the mesh pass and restore normal mode. */
 void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
     DrawStylePanel *panel = (DrawStylePanel *)panelPtr;
     extern s32 beginDrawListPass(s32);
