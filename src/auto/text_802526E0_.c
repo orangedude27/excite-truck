@@ -7,8 +7,8 @@ extern f32 PSVECDotProduct(void *, void *);
 typedef struct { f32 x, y, z, w; } Vec4_80252;
 extern f32 lbl_805639C8, lbl_805639D0, lbl_805639D4, lbl_805639D8;
 extern f32 randFloatInRange(s32, f32, f32);
-extern f64 cos(void);
-extern f64 sin(f32);
+extern f64 cos();
+extern f64 sin(f64);
 extern void PSVECCrossProduct(void *, void *, void *);
 extern f32 getGroundHeightAndNormal(void *, f32, f32);
 extern s8 gUiCamerasDirty;
@@ -82,64 +82,125 @@ void fn_802526E0(void *arg0) {
 
 #pragma push
 #pragma processor 750
-void fn_8025280C(void *arg0,f32 amount) {
-    Vec normal, forward, right, velocity;
-    Quaternion position, lateral, result, temp, lateralTemp;
-    Vec2 direction, unit, perpendicular;
-    f32 length, scale, height, a, b, a3;
+void fn_8025280C(void *arg0, f32 amount) {
+    Vec position, lateral, velocity, forward, up, right, normal;
+    Quaternion temp, lateralTemp, result;
+    Vec dummy1, dummy2;
+    Vec2 direction, unit, perpendicular, forward2d;
+    f32 scale, height, a, b, a3, b3;
     f32 len;
-    f32 *self=arg0;
+    f32 *self = arg0;
     f32 temp2;
     f32 temp3;
     temp2 = self[2];
-    position.y=self[1]; position.x=self[0]; position.z=temp2;
-    direction.x=position.x; direction.y=position.z;
-    if(direction.x*direction.x+direction.y*direction.y<1.0f) {
-        direction.x=1.0f; direction.y=0.0f;
+    position.y = self[1];
+    position.x = self[0];
+    position.z = temp2;
+    direction.x = position.x;
+    direction.y = position.z;
+    if (direction.x * direction.x + direction.y * direction.y < 1.0f) {
+        direction.x = 1.0f;
+        direction.y = 0.0f;
     }
-    len=(f32)((f64 (*)(f64))mslSqrt)(direction.x*direction.x+direction.y*direction.y);
-    if (!((f32)__fabs(len)<=s_floatEpsilon[0])) {
-        scale=325.0f/len;
-        direction.x*=scale; direction.y*=scale;
+    {
+        f32 dy = direction.y;
+        f32 dx = direction.x;
+        len = (f32)((f64 (*)(f64))mslSqrt)(dx * dx + dy * dy);
     }
-    position.x=direction.x; position.z=direction.y;
-    temp.x=position.x; temp.y=position.y; temp.z=position.z;
-    self[0]=temp.x; self[1]=temp.y; self[2]=temp.z; self[3]=temp.w;
-    unit.x=direction.x; unit.y=direction.y;
-    len=(f32)((f64 (*)(f64))mslSqrt)(unit.x*unit.x+unit.y*unit.y);
+    if (!((f32)__fabs(len) <= s_floatEpsilon[0])) {
+        scale = 325.0f / len;
+        direction.x *= scale;
+        direction.y *= scale;
+    }
+    position.x = direction.x;
+    position.z = direction.y;
+    temp.x = position.x;
+    temp.y = position.y;
+    temp.z = position.z;
+    self[0] = temp.x;
+    self[1] = temp.y;
+    self[2] = temp.z;
+    self[3] = temp.w;
+    unit.x = direction.x;
+    unit.y = direction.y;
+    len = (f32)((f64 (*)(f64))mslSqrt)(unit.x * unit.x + unit.y * unit.y);
     temp3 = len;
-    scale=1.0f/temp3;
-    unit.y*=scale; unit.x*=scale;
-    *(f64 *)&perpendicular=*(f64 *)&unit;
+    scale = 1.0f / temp3;
+    unit.x *= scale;
+    unit.y *= scale;
+    *(f64 *)&perpendicular = *(f64 *)&unit;
     {
         f32 tmp = perpendicular.x;
-        perpendicular.x=-perpendicular.y;
-        perpendicular.y=tmp;
+        perpendicular.x = -perpendicular.y;
+        perpendicular.y = tmp;
     }
-    len=(f32)((f64 (*)(f64))mslSqrt)(perpendicular.x*perpendicular.x+perpendicular.y*perpendicular.y);
-    if (!((f32)__fabs(len)<=s_floatEpsilon[0])) {
-        scale=amount/len;
-        perpendicular.x*=scale; perpendicular.y*=scale;
+    len = (f32)((f64 (*)(f64))mslSqrt)(perpendicular.x * perpendicular.x + perpendicular.y * perpendicular.y);
+    if (!((f32)__fabs(len) <= s_floatEpsilon[0])) {
+        scale = amount / len;
+        perpendicular.x *= scale;
+        perpendicular.y *= scale;
     }
-    lateral.z=perpendicular.y; lateral.x=perpendicular.x; lateral.y=self[0x54/4];
-    lateralTemp.x=lateral.x; lateralTemp.y=lateral.y; lateralTemp.z=lateral.z; lateralTemp.w=self[23];
-    self[20]=lateralTemp.x; self[21]=lateralTemp.y; self[22]=lateralTemp.z; self[23]=lateralTemp.w;
-    forward.x=self[12]; forward.y=self[13]; forward.z=self[14];
-    velocity.z=self[26]; velocity.x=self[24]; velocity.y=self[25];
-    right.x=self[4]; right.y=self[5]; right.z=self[6];
-    velocity.y=-2.5f*(forward.x*unit.x+forward.z*unit.y);
-    height=position.y-((f32 (*)(void *, f32, f32))getGroundHeightAndNormal)(&normal,position.x,position.z);
-    height=0.0f>height?0.0f:height;
-    if(height>1.5f) {
-        a=PSVECDotProduct(&normal,&forward);
-        b=-PSVECDotProduct(&normal,&right);
-        height=b*b*b; a3=a*a*a;
-        velocity.x=(velocity.x+right.x*a3+forward.x*height)*0.98f;
-        velocity.y=(velocity.y+right.y*a3+forward.y*height)*0.98f;
-        velocity.z=(velocity.z+right.z*a3+forward.z*height)*0.98f;
+    lateral.y = self[21];
+    lateral.x = perpendicular.x;
+    lateral.z = perpendicular.y;
+    lateralTemp.x = lateral.x;
+    lateralTemp.y = lateral.y;
+    lateralTemp.z = lateral.z;
+    self[20] = lateralTemp.x;
+    self[21] = lateralTemp.y;
+    self[22] = lateralTemp.z;
+    self[23] = lateralTemp.w;
+    {
+        f32 fz = self[14], fy = self[13], fx = self[12];
+        forward.x = fx;
+        forward.y = fy;
+        forward.z = fz;
     }
-    result.x=velocity.x; result.y=velocity.y; result.z=velocity.z;
-    self[24]=result.x; self[25]=result.y; self[26]=result.z; self[27]=result.w;
+    {
+        f32 vz = self[26], vy = self[25], vx = self[24];
+        velocity.x = vx;
+        velocity.y = vy;
+        velocity.z = vz;
+    }
+    {
+        f32 uz = self[10], uy = self[9], ux = self[8];
+        up.x = ux;
+        dummy2.y = uy;
+        dummy1.z = uz;
+    }
+    {
+        f32 rx = self[4], ry = self[5], rz = self[6];
+        right.x = rx;
+        right.y = ry;
+        right.z = rz;
+    }
+    forward2d.x = forward.x;
+    forward2d.y = forward.z;
+    velocity.y = -2.5f * (forward2d.x * unit.x + forward2d.y * unit.y);
+    height = position.y - getGroundHeightAndNormal(&normal, position.x, position.z);
+    height = 0.0f > height ? 0.0f : height;
+    if (height > 1.5f) {
+        a = PSVECDotProduct(&normal, &forward);
+        b = -PSVECDotProduct(&normal, &right);
+        a3 = a * a * a;
+        velocity.x += right.x * a3;
+        velocity.y += right.y * a3;
+        velocity.z += right.z * a3;
+        b3 = b * b * b;
+        velocity.x += forward.x * b3;
+        velocity.y += forward.y * b3;
+        velocity.z += forward.z * b3;
+        velocity.x *= 0.98f;
+        velocity.y *= 0.98f;
+        velocity.z *= 0.98f;
+    }
+    result.x = velocity.x;
+    result.y = velocity.y;
+    result.z = velocity.z;
+    self[24] = result.x;
+    self[25] = result.y;
+    self[26] = result.z;
+    self[27] = result.w;
 }
 #pragma pop
 
@@ -216,30 +277,28 @@ void runVehicleSimStep(void)
   float tmp[4];
   float p3[3];
   float c3[3];
-  u8 *dst;
   int i;
-  int i_b;
-  int j;
   float phase;
 
   getVehicleRecordArrays(&a, &b, &c, &d, &count);
-  for (i_b = 0; i_b < count; i_b++)
+  for (i = 0; i < count; i++)
   {
-    fn_8025280C((void *) (a + (i_b * 0xb0)), *((float *) ((&lbl_8055F300) + 4)));
+    fn_8025280C((void *) (a + (i * 0xb0)), *((float *) ((&lbl_8055F300) + 4)));
   }
 
   carPostUpdate();
   phase = lbl_805639D0;
-  dst = gUiCameraTable;
-  for (i = 0; i < count; i++, dst += 0x78)
+  for (i = 0; i < count; i++)
   {
+    struct Cam78 { float f[30]; };
+    float *out = ((struct Cam78 *) gUiCameraTable)[i].f;
     float *src = (float *) (a + (i * 0xb0));
     float *angles = (float *) (b + (i * 0x1f0));
-    float *wheel = (float *) (c + (i * 0x190));
-    float *out = (float *) dst;
+    Vec4_80252 *wheel = (Vec4_80252 *) (c + (i * 0x190));
+    int j;
     {
       float x, y, z;
-      y = src[1]; z = src[2]; x = src[0];
+      z = src[2]; y = src[1]; x = src[0];
       out[9] = x; out[10] = y; out[11] = z;
     }
     {
@@ -277,11 +336,11 @@ void runVehicleSimStep(void)
     prev[0] = p3[0]; prev[1] = p3[1]; prev[2] = p3[2]; prev[3] = pw2.v;
     c3[0] = current.x; c3[1] = current.y; c3[2] = current.z;
     out[20] = c3[0]; out[21] = c3[1]; out[22] = c3[2]; out[23] = cw2.v;
-    for (j = 0; j < 4; j++, wheel += 4)
+    for (j = 0; j < 4; j++)
     {
       float wx, wy, wz;
       out[20 + j] = (float) fmodThunk(phase + out[20 + j], lbl_805639F0);
-      wz = wheel[2]; wy = wheel[1]; wx = wheel[0];
+      wz = wheel[j].z; wy = wheel[j].y; wx = wheel[j].x;
       w[0] = wx; w[1] = wy; w[2] = wz;
       out[16 + j] = w[1] + prev[j];
     }
@@ -292,7 +351,7 @@ void runVehicleSimStep(void)
       tmp[0] = tx; tmp[1] = ty; tmp[2] = tz; tmp[3] = tw;
       angles[4] = tmp[0]; angles[5] = tmp[1]; angles[6] = tmp[2]; angles[7] = tmp[3];
     }
-    dst[0x30] = 1;
+    ((u8 *) out)[0x30] = 1;
   }
 
   noopVehicleSimStepHook();
