@@ -5,7 +5,7 @@
 #include <stdarg.h>
 extern void Text_drawWordWrapped();
 extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHundred, gFloatOne;
-extern s32 lbl_80558AA4;
+extern s32 sPercentSFormatString;
 extern s32 gGlyphIndexTable[];
 static inline void setRange(s32 *p, s32 a, s32 b) {
     p[1] = a;
@@ -108,7 +108,7 @@ extern s32 loadFontTexture(s32);
 extern s32 sArtSetHolderObject[0x54];
 extern s32 dashFont;
 extern char lbl_802FC518[];
-extern s32 lbl_80558AA4;
+extern s32 sPercentSFormatString;
 extern f32 gFloatZero;
 extern f32 gFloatOne;
 extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
@@ -472,7 +472,7 @@ extern "C" void fn_8000F4F0(void)
       (&a)->unk_0x18 = (alpha << 24) | (a.unk_0x18 & 0xFFFFFF);
       b.unk_0x18 = a.unk_0x18;
       setFontTemplateWord(-1);
-      hudDrawFormatted(&a, &b, (const char *) (&lbl_80558AA4), text, scale);
+      hudDrawFormatted(&a, &b, (const char *) (&sPercentSFormatString), text, scale);
       resetFontTemplateWord();
     }
   }
@@ -689,10 +689,10 @@ void drawValueBanner(s32 value, s32 arg1) {
     }
     drawFormattedTextLine(lbl_805602B0 + baseX, gValueBannerFont, baseY - lbl_805602B0,
                 0xFF000000, gFloatZero, textScale, 0xC, gFloatOne,
-                (const char *)&lbl_80558AA4, value);
+                (const char *)&sPercentSFormatString, value);
     drawFormattedTextLine(baseX, gValueBannerFont, baseY, -1,
                 gFloatZero, textScale, 0xC, gFloatOne,
-                (const char *)&lbl_80558AA4, value);
+                (const char *)&sPercentSFormatString, value);
 }
 
 extern void drawSolidQuad(s32, f32, f32, f32, f32);
@@ -771,10 +771,10 @@ extern f32 lbl_805602B0, lbl_805602E8;
         drawFormattedTextLine(ONE_PIXEL + centerX, INTERLUDE_FONT,
                     textY - ONE_PIXEL, COLOR_TEXT_SHADOW,
                     DEFAULT_SCALE, textScale, TEXT_ALIGN_CENTER, ONE_PIXEL,
-                    (const char *)&lbl_80558AA4, text);
+                    (const char *)&sPercentSFormatString, text);
         drawFormattedTextLine(centerX, INTERLUDE_FONT, textY, COLOR_TEXT,
                     DEFAULT_SCALE, textScale, TEXT_ALIGN_CENTER, ONE_PIXEL,
-                    (const char *)&lbl_80558AA4, text);
+                    (const char *)&sPercentSFormatString, text);
     }
 }
 #pragma pop
@@ -851,7 +851,7 @@ void drawDashHelperText(s32 color, s32 fontId, const char *fmt, f32 y, f32 x, f3
             Abend_Panic((void *)lbl_802FC518, strlen(buffer), fmt);
         drawFormattedTextLine(x, dashFont, scale, color,
                     gFloatZero, y, fontId, gFloatOne,
-                    (const char *)&lbl_80558AA4, buffer);
+                    (const char *)&sPercentSFormatString, buffer);
     }
 }
 #pragma scheduling on
@@ -974,7 +974,7 @@ extern s32 gUiTextScaleDivisor;
 extern s32 dashFont;
   extern UnkF22C *saveDataObject;
   extern char lbl_802FC518[];
-  extern s32 lbl_80558AA4;
+  extern s32 sPercentSFormatString;
   extern void drawFormattedTextLine(f32, s32, f32, s32, f32, f32, s32, f32, const char *, ...);
 typedef void (*RegisterTextEntry)(s32 name, s32 id);
 /* Register an impaired-driver text line under HUD list id 0xD. */ void registerImpairedText(s32 text) {
@@ -992,7 +992,7 @@ void drawEventMessage(s32 x, s32 y, s32 textId) {
 #define screenBottomEdge  lbl_805602F4  /* 240.0f */
 #define centerScale       gFloatHalf  /* 0.5f */
 #define uiTextScaleMetric gUiTextScaleDivisor
-#define percentSFormat    lbl_80558AA4  /* "%s" */
+#define percentSFormat    sPercentSFormatString  /* "%s" */
     extern s32 scaledTextWidthFixed();
     extern s32 scaleByFontMetric(s32);
     extern f32 metricToScale(s32);
@@ -2335,7 +2335,7 @@ void drawHudBarRow(const void *entry, s32 barColor, f32 x, f32 y) {
         ((f32)row->valuePct * HUD_BAR_WIDTH) / HUD_BAR_FULL,
         HUD_BAR_HEIGHT);
     ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
-        -1, 0x14, (const char *)&lbl_80558AA4, entry,
+        -1, 0x14, (const char *)&sPercentSFormatString, entry,
         gFloatOne, x + HUD_BAR_WIDTH * HUD_BAR_HALF, y);
 }
 extern f32 gHudBarWidth, gHudBarHeight, gHudBarAlphaScale, gFloatHalf, gFloatHundred, gFloatOne, gUiTextInset;
@@ -2365,7 +2365,7 @@ void drawHudList1Bar(const void *entry, s32 barColor, f32 x, f32 y) {
         ((f32)p[11] * gHudBarWidth) / gFloatHundred,
         gHudBarHeight);
     ((void (*)(s32, s32, const char *, const void *, f32, ...))drawShadowedText)(
-        -1, 0x11, (const char *)&lbl_80558AA4, entry,
+        -1, 0x11, (const char *)&sPercentSFormatString, entry,
         gFloatOne, gUiTextInset + x, y);
 }
 #pragma pop
@@ -2406,7 +2406,7 @@ s32 hudTextColorForIndex(s32 colorIndex) {
    shadow, bar kinds 6-9, walking rows by their +0x3C anchor fraction. */
 void drawLeftHudList(s32 playerIndex) {
     extern s32 sHudColorGray;
-    extern s32 lbl_80558AA4;
+    extern s32 sPercentSFormatString;
     extern char lbl_80558AA8;
     extern char lbl_80558AAC;
     extern char lbl_80558AB0;
@@ -2463,12 +2463,12 @@ void drawLeftHudList(s32 playerIndex) {
         x1 = 5.0f + x0;
         switch (*(s32 *)(entry + 0x38)) {
         case 1:
-            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x11, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
             break;
         case 2:
             drawShadowedText(-1, 0x12, (const char *)&lbl_80558AAC, 1.0f,
                         ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AA8, 1.0f) + x1, y1, *(s32 *)(entry + 0x2c));
-            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, 1.0f,
+            drawShadowedText(-1, 0x11, (const char *)&sPercentSFormatString, 1.0f,
                         ((f32 (*)(const char *, f32))scaledTextWidth)(&lbl_80558AB0, 1.0f) + x1, y1, entry);
             break;
         case 3:
@@ -2477,15 +2477,15 @@ void drawLeftHudList(s32 playerIndex) {
             case 5: formatOrdinalString(*(s32 *)(entry + 0x2c), (s32)buf); break;
             case 6: sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry + 0x2c)); break;
             }
-            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x2 - 4.0f, y1, buf);
+            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x11, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
+            drawShadowedText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x12, (const char *)&sPercentSFormatString, 1.0f, x2 - 4.0f, y1, buf);
             break;
         case 4:
-            drawShadowedText(-1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawShadowedText(-1, 0x11, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
             drawShadowedText(-1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x2 - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 5:
-            drawShadowedText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawShadowedText(-0x2fc1, 0x11, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
             if ((f32)((f64 (*)(f32, f64))fmodThunk)(((f32 (*)(void))getGameTimeSeconds)(), 0.5) > 0.1f)
                 drawShadowedText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x2 - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
@@ -2572,7 +2572,7 @@ void drawRightHudList(s32 playerIndex) {
         y1 = 1.0f + (y - h * half);
         switch (*(s32 *)(entry + 0x38)) {
         case 1:
-            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.1f, x1, y1, entry);
+            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x12, (const char *)&sPercentSFormatString, 1.1f, x1, y1, entry);
             break;
         case 2:
             drawScaledText(-1, 0x12, (const char *)&lbl_80558AC4, 1.4f, x1, y1, *(s32 *)(entry + 0x2c), entry);
@@ -2587,15 +2587,15 @@ void drawRightHudList(s32 playerIndex) {
                 sprintf(buf, (const char *)&lbl_80558AB8, *(s32 *)(entry + 0x2c));
                 break;
             }
-            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
-            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x - 4.0f, y1, buf);
+            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x11, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
+            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x30)), 0x12, (const char *)&sPercentSFormatString, 1.0f, x - 4.0f, y1, buf);
             break;
         case 4:
-            drawScaledText(-1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawScaledText(-1, 0x11, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
             drawScaledText(-1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
         case 5:
-            drawScaledText(-0x2fc1, 0x11, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawScaledText(-0x2fc1, 0x11, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
             if ((f32)((f64 (*)(f32, f64))fmodThunk)(((f32 (*)(void))getGameTimeSeconds)(), lbl_80560298) > 0.1f)
                 drawScaledText(-0x2fc1, 0x12, (const char *)&lbl_80558ABC, 1.0f, x - 4.0f, y1, *(s32 *)(entry + 0x2c), *(s32 *)(entry + 0x30));
             break;
@@ -2617,7 +2617,7 @@ void drawRightHudList(s32 playerIndex) {
             break;
         case 10:
             aWidth = y1 + half * twenty;
-            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x12, (const char *)&lbl_80558AA4, 1.0f, x1, y1, entry);
+            drawScaledText(hudTextColorForIndex(*(s32 *)(entry + 0x2c)), 0x12, (const char *)&sPercentSFormatString, 1.0f, x1, y1, entry);
             if (*(s32 *)(entry + 0x30) >= 0)
                 ((void (*)(s32, s32, f32, f32, f32, f32))drawPictureAt)(gHudIconArtSet, *(s32 *)(entry + 0x30), x1, aWidth, twenty, twenty);
             break;
