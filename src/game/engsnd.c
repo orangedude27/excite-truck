@@ -203,6 +203,10 @@ extern "C" s32 getCameraSubject(s32);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
+/* Per-frame engine-sound mix for one collection: ramp the level toward 1.0, compute the
+ * car's speed and rpm, pick the focus factor (camera-subject vs others), then for each
+ * entry smoothstep the speed/rpm window weights, clamp-ramp the entry volume and push
+ * playback rate and volume to the sound object (muted zeroes the factor). */
 extern "C" void updateEngineSoundCollection(void *obj, s32 muted) {
 #pragma scheduling 603
     void *cfg = M2C_FIELD(obj, void **, 0x140);
