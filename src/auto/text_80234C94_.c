@@ -337,7 +337,7 @@ void drawPicture(int artSet, int pictureIndex, float x, float y, float z) {
 
 #pragma push
 #pragma processor 750
-/* Draw one picture from an art set as a screen-aligned textured quad: look up the picture, apply the current render context's draw list, scale and centre the quad when the context scale differs from one, build the four textured vertices, then queue them and restore the render mode. */ /* Draw one picture from an art set as a screen-aligned textured quad: look up the picture, apply the object's draw list and scale the quad when the object scale differs from one, build the four textured vertices, then queue them and restore the render mode. */ void drawPictureScaled(int artSet, int pictureIndex, int colorIndex, float x, float y, float z, float width, float height)
+/* Draw one picture from an art set as a screen-aligned textured quad: look up the picture, apply the object's draw list and scale the quad when the object scale differs from one, build the four textured vertices, then queue them and restore the render mode. */ void drawPictureScaled(int artSet, int pictureIndex, int colorIndex, float x, float y, float z, float width, float height)
 {
   Idx_80235CBC ids;
   Vtx_80235CBC v3;
