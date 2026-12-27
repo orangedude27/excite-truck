@@ -227,9 +227,8 @@ s32 taggedMemAlloc(void *label, void *size) {
     MemAllocRing(tag, size, 2);
 }
 
-/* Named heap allocation through C++ operator new (source id 3): allocates
-   `size` bytes and records `label` as the allocation's source name. */
-/* C++ operator new (source id 3): allocate `size` bytes from the debug heap ring, tagged with `label`. */ void operatorNew(void *size, void *label) {
+/* Named heap allocation through C++ operator new (source id 3): allocate `size` bytes
+   from the debug heap ring, tagged with `label` as the allocation's source name. */ void operatorNew(void *size, void *label) {
     MemAllocRing(label, size, 3);
 }
 
