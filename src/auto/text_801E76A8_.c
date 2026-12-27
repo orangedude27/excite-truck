@@ -36,7 +36,7 @@ void *initGenericDrawList(void *drawList, int vertexCapacity) {
 
 /* Destructor for a GenericDrawList: release its index (0xC) and vertex (0x0) buffers,
  * then optionally free the object storage itself when shouldDelete is positive. */
-void *__dt__12PhysicsWorldFv_801E7730(void *object, int shouldDelete) {
+void *dtGenericDrawList(void *object, int shouldDelete) {
     if (object != 0) {
         freeNewArrayBlock(*(void **)((char *)object + 0xC));
         freeNewArrayBlock(*(void **)((char *)object + 0));
@@ -85,7 +85,7 @@ void *createGenericDrawList(int capacity) {
 
 /* Deleting-destructor thunk: destroy this draw list and free it (shouldDelete = 1). */
 void *deletePhysicsWorldThunk(void *world) {
-    return __dt__12PhysicsWorldFv_801E7730(world, 1);
+    return dtGenericDrawList(world, 1);
 }
 
 /* Tail-call thunk forwarding to addDrawListVertex. */ void addDrawListVertexThunk(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
