@@ -529,9 +529,9 @@
    "file": "docs/lyt-material-resource-block-mat1-packed-counts-and-the-varia.md",
    "updated_at": 1798355707.6773348,
    "open_to_agents": true,
-   "sha256": "06fbdb9a38cca0941e340c599c787f250703caaa4d71a66fff7831116ebb38c0",
+   "sha256": "58ded1e03858a830168c91a58a5b3a66f04a75f83c2c40232d7f674db90910bf",
    "cites": {
-    "GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+    "getTexMapNum": {
      "code": "",
      "matched": true
     },
@@ -669,41 +669,13 @@
   },
   "nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline": {
    "title": "nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own",
-   "topic": "formats",
+   "topic": "mechanics",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
-   "updated_at": 1798359550.5234663,
+   "updated_at": 1798359842.7493083,
    "open_to_agents": true,
-   "sha256": "5e971a4315e2bccac3485a8a62fd06d0fcc7300d186ed33e0da41a47028b84a9",
+   "sha256": "26e09613999e27ace55014d988ed3d5e4223c33a9f555ed1c7ce6311164d8028",
    "cites": {
-    "GetIndTexStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
-     "code": "",
-     "matched": true
-    },
-    "GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
-     "code": "",
-     "matched": true
-    },
-    "GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
-     "code": "",
-     "matched": true
-    },
-    "GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
-     "code": "",
-     "matched": true
-    },
-    "HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
-     "code": "",
-     "matched": true
-    },
-    "HasBlendMode__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
-     "code": "",
-     "matched": true
-    },
-    "HasTevSwapTable__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
-     "code": "",
-     "matched": true
-    },
     "getChanCtrlNum": {
      "code": "",
      "matched": true
@@ -712,7 +684,39 @@
      "code": "",
      "matched": true
     },
+    "getIndTexStageNum": {
+     "code": "",
+     "matched": true
+    },
+    "getMatColNum": {
+     "code": "",
+     "matched": true
+    },
     "getTevStageNum": {
+     "code": "",
+     "matched": true
+    },
+    "getTexCoordGenNum": {
+     "code": "",
+     "matched": true
+    },
+    "getTexMapNum": {
+     "code": "",
+     "matched": true
+    },
+    "getTexSrtNum": {
+     "code": "",
+     "matched": true
+    },
+    "hasAlphaCompare": {
+     "code": "",
+     "matched": true
+    },
+    "hasBlendMode": {
+     "code": "",
+     "matched": true
+    },
+    "hasTevSwapTable": {
      "code": "",
      "matched": true
     }
