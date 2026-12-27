@@ -13,16 +13,15 @@ extern void* memset(void*, int, unsigned long);
 extern char* strncpy(char*, const char*, unsigned long);
 void* loadCarResource(s32, s32);
 
-typedef struct Node_80279254 {
+typedef struct CarResourceNode {
     u8 pad0[0x20EC];
     s32 boneConnections;        /* 0x20EC allocated bone-connection array */
     u8 pad20F0[0x348];
     void* modelFile;            /* 0x2438 loaded car resource file handle */
     char name[0x20];            /* 0x243C resource name */
     s32 count;                  /* 0x245C reference count */
-    struct Node_80279254* next; /* 0x2460 next node in gCarResourceList */
-} Node_80279254;
-typedef Node_80279254 CarResourceNode;
+    struct CarResourceNode* next; /* 0x2460 next node in gCarResourceList */
+} CarResourceNode;
 #define gCarResourceList     lbl_8055F5F0 /* head of loaded car resource list */
 
 extern void* operatorNew(s32, const char*);
