@@ -3700,7 +3700,7 @@ extern "C" void resetBonusTracker(Unk801577F0* tracker) {
                                        // (BONUS_FULL and BONUS_NONE are defined
                                        //  with the externs at the top of the file)
 #define BONUS_FRAME      lbl_8056177C  // .sdata2: 1/59.94 s, taken off the timer per frame
-/* BONUS_MIN_TIME is defined at the file top now. */
+//  (BONUS_MIN_TIME is defined with the externs at the top of the file)
 
 #pragma push
 #pragma processor 750
