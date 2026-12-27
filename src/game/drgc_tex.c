@@ -1244,7 +1244,9 @@ void writeTexelNibble(register void *tex, register int x, register int y, regist
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma opt_common_subs off
-int drSampleTexture(register void *arg0, register int arg1, register int arg2)
+/* Reads one 4-bit palette index at texel (x, y) of a C4 GX texture and expands it to
+   a full RGBA8888 word; mip level 6 reads the 16-bit I4 format instead. */
+int drSampleTexture(register void *tex, register int x, register int y)
 {
   register int wrap;
   register int mip;
@@ -1253,16 +1255,16 @@ int drSampleTexture(register void *arg0, register int arg1, register int arg2)
   int pixel;
   unsigned int value;
   int doubled;
-  mip = GXGetTexObjMipMap(((char *) arg0) + 0x24);
-  wrap = (0, GXGetTexObjWrapS(((char *) arg0) + 0x24) & 0xFFFF);
-  GXGetTexObjWrapT(((char *) arg0) + 0x24);
-  base = ((int) GXGetTexObjFmt(((char *) arg0) + 0x24)) - 0x40000000;
+  mip = GXGetTexObjMipMap(((char *) tex) + 0x24);
+  wrap = (0, GXGetTexObjWrapS(((char *) tex) + 0x24) & 0xFFFF);
+  GXGetTexObjWrapT(((char *) tex) + 0x24);
+  base = ((int) GXGetTexObjFmt(((char *) tex) + 0x24)) - 0x40000000;
   if (!mip)
   {
-    int off = (arg1 / 8) + ((arg2 / 8) * (wrap / 8));
+    int off = (x / 8) + ((y / 8) * (wrap / 8));
     int addr = base + (off << 5);
-    pixel = ((((arg1 % 8) + ((arg2 % 8) * 8)) * 4) / 8) & 0xFFu;
-    if ((arg1 & 1) == 0)
+    pixel = ((((x % 8) + ((y % 8) * 8)) * 4) / 8) & 0xFFu;
+    if ((x & 1) == 0)
     {
       value = ((*((unsigned char *) (pixel + addr))) >> 4) & 0xF;
     }
@@ -1276,14 +1278,14 @@ int drSampleTexture(register void *arg0, register int arg1, register int arg2)
   if (mip == 6)
   {
     char *p;
-    tile = (arg1 / 4) + ((arg2 / 4) * (wrap / 4));
+    tile = (x / 4) + ((y / 4) * (wrap / 4));
     base += tile << 6;
-    p = (char *) ((((arg1 % 4) + ((arg2 % 4) * 4)) * 0x10) / 8);
+    p = (char *) ((((x % 4) + ((y % 4) * 4)) * 0x10) / 8);
     p += base;
     value = *((unsigned short *) p);
     return ((*((unsigned short *) (p + 0x20))) & (~0xFFFF0000)) | (value << 16);
   }
-  return arg1 * 0;
+  return x * 0;
 }
 #pragma pop
 extern void DCFlushRange(void *, unsigned int);
