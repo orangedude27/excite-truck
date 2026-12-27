@@ -78,7 +78,7 @@ extern void gxEnableDstAlpha(s32);
 typedef struct { u8 pad[0x24]; f32 x; f32 y; f32 z; } unk_80203A88_dest;
 void drawNearbyMapMeshQuads(s32 camera, const ViewMatrix* viewMatrix);
 extern s32 beginDrawListPass(s32, ...);
-extern void fn_80202D50();
+extern void selectMapTextureByPitch();
 extern void DrawList_beginMode2Draw(s32, s32);
 extern f32 PSVECMag(const void *);
 extern float __fabsf(float);
@@ -174,7 +174,7 @@ void drawShadowMapPasses(s32 shadowMapTexSlot) {
  * blended texture becomes the bump/environment map; past the last entry the last texture is
  * used alone. */
 #pragma scheduling invalid_target
-void fn_80202D50(f32 *direction) {
+void selectMapTextureByPitch(f32 *direction) {
     f32 y, mag, inv, ny, lo, blend, pitchDegrees;
     register lbl_8048897C_entry *e;
     s32 i, n, texSlot;
@@ -278,7 +278,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[6].u = work[9].u;
         work[7].u = work[10].u;
         work[8].u = work[11].u;
-        fn_80202D50((void *)&work[6].f);
+        selectMapTextureByPitch((void *)&work[6].f);
         PSVECCrossProduct((f32 *)&work[15].f, (f32 *)&work[18].f, (f32 *)&work[12].f);
         DrawList_beginMode2Draw(sEnvMapSlot, (s32)&work[12].f);
         {
@@ -297,7 +297,7 @@ void fn_80202F58(const void *arg0, const void *arg1, void *arg2) {
         work[3].u = work[0].u;
         work[4].u = work[1].u;
         work[5].u = work[2].u;
-        fn_80202D50((void *)&work[3].f);
+        selectMapTextureByPitch((void *)&work[3].f);
         DrawList_ResetAndBeginMode2(sEnvMapSlot);
         zero = lbl_805630CC;
         one = lbl_805630D4;
