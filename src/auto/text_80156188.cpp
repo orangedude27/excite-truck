@@ -468,8 +468,8 @@ s32 deleteTrivialObjectIfDeleting6(s32 object, s32 deleteFlag) {
 }
 #undef freeCppObject
 
-/* Free the object through the C++ deallocator when deleteFlag is positive, then return it. */ s32 deleteTrivialObjectIfDeleting7(s32 object, s32 deleteFlag) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+/* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+s32 deleteTrivialObjectIfDeleting7(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
