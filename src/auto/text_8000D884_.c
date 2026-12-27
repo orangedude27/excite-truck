@@ -184,7 +184,6 @@ check:
 }
 
 /* Returns ident slot `index`'s name string (entry+8), or the localized "UIProfile:EMPTY_SLOT" text when the slot is unused; also polls the demo flag. */ void *getIdentSlotName(int index) {
-    /* Return a 0x18-byte table entry's data, loading the fallback resource if not ready. */
     char *entry;
     isDemoRunning();
     entry = (char *)identSlots + index * 0x18;
