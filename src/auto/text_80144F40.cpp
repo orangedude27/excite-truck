@@ -1893,7 +1893,20 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
    +0x10/+0x14, art flags at +0xC aspect-correcting the width, UVs at +0x18..+0x24) as two bottom
    and two top vertices with color `colorId` at depth sZeroDepth, then end the mesh pass and
    restore normal mode. */
-void drawArtPanel(void *panel, s32 colorId, s32 texSlot) {
+void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
+    struct ArtPanel {   /* the 0x28-byte 2D icon style drawArtPanel paints (see DrawStyle80147BD0) */
+        u32 kind;       /* 0x00 */
+        f32 x;          /* 0x04 left edge, game space */
+        f32 y;          /* 0x08 bottom edge, game space */
+        s32 mode;       /* 0x0C placement flags, read by gameXToScreenX / aspectCorrectWidth */
+        f32 width;      /* 0x10 divided by the aspect ratio when mode & 0x20 */
+        f32 height;     /* 0x14 added to y for the far edge */
+        f32 uLeft;      /* 0x18 */
+        f32 vBottom;    /* 0x1C */
+        f32 uRight;     /* 0x20 */
+        f32 vTop;       /* 0x24 */
+    };
+    ArtPanel *panel = (ArtPanel *)panelPtr;
     extern s32 beginDrawListPass(s32);
     extern void DrawList_ResetAndBeginMode2(s32);
     extern void updateDrawListActiveFlag(s32, s32, f32, f32, f32, f32, f32);
@@ -1903,33 +1916,36 @@ void drawArtPanel(void *panel, s32 colorId, s32 texSlot) {
     if (panel != 0) {
         DrawList_ResetAndBeginMode2(texSlot);
         if (beginDrawListPass(4) != 0) {
+            /* gameXToScreenX / aspectCorrectWidth are reached through mismatched
+               function-pointer casts so the int argument lands in r3 and the float in
+               f1 (the callee's real parameter order) and neither call is inlined. */
             updateDrawListActiveFlag(
                 colorId, 0,
-                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)panel + 4), *(s32 *)((u8 *)panel + 0xC)),
-                gameYToScreenY(*(f32 *)((u8 *)panel + 8)), sZeroDepth,
-                *(f32 *)((u8 *)panel + 0x18),
-                *(f32 *)((u8 *)panel + 0x1C));
+                ((f32 (*)(f32, s32))gameXToScreenX)(panel->x, panel->mode),
+                gameYToScreenY(panel->y), sZeroDepth,
+                panel->uLeft,
+                panel->vBottom);
 
             updateDrawListActiveFlag(
                 colorId, 0,
-                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)panel + 4), *(s32 *)((u8 *)panel + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)panel + 0x10), *(s32 *)((u8 *)panel + 0xC)),
-                gameYToScreenY(*(f32 *)((u8 *)panel + 8)), sZeroDepth,
-                *(f32 *)((u8 *)panel + 0x20),
-                *(f32 *)((u8 *)panel + 0x1C));
+                ((f32 (*)(f32, s32))gameXToScreenX)(panel->x, panel->mode) + ((f32 (*)(f32, s32))aspectCorrectWidth)(panel->width, panel->mode),
+                gameYToScreenY(panel->y), sZeroDepth,
+                panel->uRight,
+                panel->vBottom);
 
             updateDrawListActiveFlag(
                 colorId, 1,
-                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)panel + 4), *(s32 *)((u8 *)panel + 0xC)),
-                gameYToScreenY(*(f32 *)((u8 *)panel + 8) + *(f32 *)((u8 *)panel + 0x14)), sZeroDepth,
-                *(f32 *)((u8 *)panel + 0x18),
-                *(f32 *)((u8 *)panel + 0x24));
+                ((f32 (*)(f32, s32))gameXToScreenX)(panel->x, panel->mode),
+                gameYToScreenY(panel->y + panel->height), sZeroDepth,
+                panel->uLeft,
+                panel->vTop);
 
             updateDrawListActiveFlag(
                 colorId, 1,
-                ((f32 (*)(f32, s32))gameXToScreenX)(*(f32 *)((u8 *)panel + 4), *(s32 *)((u8 *)panel + 0xC)) + ((f32 (*)(f32, s32))aspectCorrectWidth)(*(f32 *)((u8 *)panel + 0x10), *(s32 *)((u8 *)panel + 0xC)),
-                gameYToScreenY(*(f32 *)((u8 *)panel + 8) + *(f32 *)((u8 *)panel + 0x14)), sZeroDepth,
-                *(f32 *)((u8 *)panel + 0x20),
-                *(f32 *)((u8 *)panel + 0x24));
+                ((f32 (*)(f32, s32))gameXToScreenX)(panel->x, panel->mode) + ((f32 (*)(f32, s32))aspectCorrectWidth)(panel->width, panel->mode),
+                gameYToScreenY(panel->y + panel->height), sZeroDepth,
+                panel->uRight,
+                panel->vTop);
             DrawList_endMeshPass();
         }
         DrawList_RestoreNormalMode();
