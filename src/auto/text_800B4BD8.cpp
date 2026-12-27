@@ -11567,15 +11567,7 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
     ((void (*)(s32 *))getCurrentTaskIdThunk)(&key);
     for (i = 1; i < 4; i++) {
         if ((vol->cache[i].flag & 1) && key == vol->cache[i].key) {
-            u32 *d = (u32 *)arg1 - 1;
-            u32 *s = (u32 *)&vol->cache[i].data - 1;
-            u32 j = 0x48;
-            do {
-                u32 a = s[1];
-                u32 b = *(s += 2);
-                d[1] = a;
-                *(d += 2) = b;
-            } while (--j);
+            *(VFiPFEntryCopy240 *)arg1 = *(VFiPFEntryCopy240 *)&vol->cache[i].data;
             break;
         }
     }
@@ -11598,33 +11590,14 @@ extern "C" s32 fn_800B6200(void *arg0, void *arg1) {
         if (found) {
             for (i = 1; i < 4; i++) {
                 if ((vol->cache[i].flag & 1) == 0) {
-                    u32 *d;
-                    u32 *s;
-                    u32 j;
                     vol->cache[i].flag |= 1;
                     vol->cache[i].key = key;
-                    d = (u32 *)arg1 - 1;
-                    s = (u32 *)&vol->cache[i].data - 1;
-                    j = 0x48;
-                    do {
-                        u32 a = s[1];
-                        u32 b = *(s += 2);
-                        d[1] = a;
-                        *(d += 2) = b;
-                    } while (--j);
+                    *(VFiPFEntryCopy240 *)arg1 = *(VFiPFEntryCopy240 *)&vol->cache[i].data;
                     break;
                 }
             }
         } else {
-            u32 *d = (u32 *)arg1 - 1;
-            u32 *s = (u32 *)&vol->cache[0].data - 1;
-            u32 j = 0x48;
-            do {
-                u32 a = s[1];
-                u32 b = *(s += 2);
-                d[1] = a;
-                *(d += 2) = b;
-            } while (--j);
+            *(VFiPFEntryCopy240 *)arg1 = *(VFiPFEntryCopy240 *)&vol->cache[0].data;
         }
     }
     vfLockRelease(&vfManagerBlock[25]);
