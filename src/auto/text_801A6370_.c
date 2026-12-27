@@ -46,7 +46,17 @@ extern void slerpQuat(int, void *, void *, float);
 #pragma scheduling 603
 /* Converts a tick gap into seconds on the spline's time base: (nowTick - startTick)
    scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
-   compares it against two seconds to decide whether a move still has time left. */
+   compares it against two seconds to decide whether a move still has time left.
+
+   Still matching: the original does not pool its own 2^52 conversion bias.  It loads
+   the double at 0x80562420 (0x4330000080000000, a definition in another unit's .sdata2,
+   laid out right after secondsPerTick) as an sda21 operand, while every plain
+   `(float)delta` form makes MWCC pool its own @18 in this unit's .sdata2
+   (`file_status src/auto/text_801A6370_.c` shows that extra entry) and stalls near 482.
+   Next step, needs a compile to judge: give that double a definition-elsewhere
+   declaration (the existing `extern double intToDoubleMagic;` is unused) and write
+   the conversion as union { unsigned int w[2]; double d; } with w[0]=0x43300000,
+   w[1]=(nowTick-startTick)^0x80000000, then (float)(cvt.d - intToDoubleMagic). */
 float ticksToSeconds(int nowTick, int startTick) {
     int delta = nowTick - startTick;
     return secondsPerTick * (float)delta;
