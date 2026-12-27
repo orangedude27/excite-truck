@@ -54,11 +54,15 @@ extern void slerpQuat(int, void *, void *, float);
    `secondsPerTick * (float)delta` makes MWCC pool @18 in this unit's .sdata2 instead;
    `file_status src/auto/text_801A6370_.c` showed that extra entry and it disappears
    with the union form below.  That also explains the function's 13-instruction size:
-   the address-taken union forces a frame (stwu/addi r1), then lis/stw + xoris/stw +
-   lfd(stack) + lfd(bias@sda21) + fsub + lfs + fmuls + blr.  Only the multiply/cast
-   order is still open: `secondsPerTick * (float)(cvt.d - intToDoubleMagic)` (kept,
-   13 insns) versus a double `(float)(secondsPerTick * (cvt.d - ...))`, which adds an
-   frsp.  Judge it before changing anything else here. */
+       the address-taken union forces a frame (stwu/addi r1), then lis/stw + xoris/stw +
+    lfd(stack) + lfd(bias@sda21) + fsub + lfs + fmuls + blr.  The multiply/cast order
+    question is resolved by the recorded scores: the double form
+    `(float)(secondsPerTick * (cvt.d - intToDoubleMagic))` (adds an frsp) was judged at
+    895, while this float form scored 89 (best, revision bcf5962e27109ce6244d) — keep
+    the float form.  The remaining 89-point diff was not identifiable this session:
+    get_assembly/last_diff/compile_all failed with the harness's
+    "bad arguments: missing target_function" bug, so the next worker should start by
+    diffing the best revision and reading the leftover rows before touching the C. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     cvt.w[0] = 0x43300000;
