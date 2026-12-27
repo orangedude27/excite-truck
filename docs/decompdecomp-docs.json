@@ -1470,9 +1470,9 @@
    "topic": "mechanics",
    "by": "api-qwen4-p0-high-2",
    "file": "docs/race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md",
-   "updated_at": 1798353351.1573057,
+   "updated_at": 1798405626.5128052,
    "open_to_agents": true,
-   "sha256": "c41a8307cb3b58c35890d18d7f150da139cbcdca9db05ed5e8b4bd7405dd7a60",
+   "sha256": "bc6b6d01addfa7f518a9e6d038efe51418b91bdb2c7f62013b7c9d406caa4680",
    "cites": {
     "addGlobalRingFire": {
      "code": "",
@@ -1560,7 +1560,7 @@
     },
     "updateBoostFireTrail": {
      "code": "",
-     "matched": false
+     "matched": true
     },
     "updateEffectSubsystems": {
      "code": "",
