@@ -1434,7 +1434,7 @@ extern void drawPictureAt(f32, f32, f32, f32, s32, s32);
 #pragma scheduling on
 extern void drawUiFrameAt(s32, s32, f32, f32, f32, f32);
 extern void drawLeftHudList(s32);
-extern void fn_8000E874(s32);
+extern void drawRightHudList(s32);
 extern void fn_8000EF74(s32);
 #pragma push
 #pragma scheduling 750
@@ -1553,15 +1553,15 @@ void fn_800111A4(char *name, s32 a1, s32 a2, s32 a3, s32 a4, f32 f) {
     entry->unk_0x34 = a3;
 }
 #pragma pop
-/* Draw all three HUD lists for one player: list 0 (drawLeftHudList), list 1 (fn_8000E874)
+/* Draw all three HUD lists for one player: list 0 (drawLeftHudList), list 1 (drawRightHudList)
    and the shared layout list gHudList2 (fn_8000EF74); a negative playerIndex
    selects the shared default layout. */
 void drawAllHudLists(s32 playerIndex) {
     extern void drawLeftHudList(s32);
-    extern void fn_8000E874(s32);
+    extern void drawRightHudList(s32);
     extern void fn_8000EF74(s32);
     drawLeftHudList(playerIndex);
-    fn_8000E874(playerIndex);
+    drawRightHudList(playerIndex);
     fn_8000EF74(playerIndex);
 }
 
@@ -2522,7 +2522,7 @@ extern f64 lbl_80560298;
 extern char lbl_80558AAC, lbl_80558AB8, lbl_80558ABC, lbl_80558AC4;
 #pragma push
 #pragma opt_common_subs on
-void fn_8000E874(s32 arg0) {
+void drawRightHudList(s32 arg0) {
     char buf[16];
     char *entry, *end;
     s32 i, a, b, color;
