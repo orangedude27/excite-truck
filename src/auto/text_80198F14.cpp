@@ -97,7 +97,7 @@ extern f32 s_floatZero;
 extern f32 lbl_8056231C, lbl_80562320, lbl_80562324, lbl_80562328, lbl_80562330, lbl_805622D4, lbl_8056232C, lbl_805622D8;
 extern s32 trackMesh;
 extern "C" s32 fn_801CF080(s32, void*, void*, s32*, s32, f32);
-extern "C" s32 fn_8019A820(void*, void*, s32, s32, s32, f32);
+extern "C" s32 pushOutPointPair(void*, void*, s32, s32, s32, f32);
 extern "C" s32 probeContactTwice(void*, void*, void*, s32, s32, f32);
 extern "C" void applySpinImpulse(void*, Vec*);
 extern "C" f32 fn_8019DF88(void*, f32*, void*, f32*, f32*, f32, f32);
@@ -1174,7 +1174,7 @@ extern "C" void resolveShapeContact(void *shapeA, void *shapeB, void *contactPoi
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" s32 fn_8019A820(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
+extern "C" s32 pushOutPointPair(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
     struct VtblObj {
         virtual void unused0() {}
         virtual void unused1() {}
@@ -1223,10 +1223,10 @@ extern "C" s32 fn_8019A820(void* arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4,
     return 0;
 }
 #pragma pop
-/* Forward a generated contact point into the contact solver fn_8019A820, supplying the source's +0x34 vector and +0x24 range float alongside the forwarded args. */ extern "C" void dispatchContactPoint(void* source, s32 point, s32 type, s32 vehicle) {
-    /* Forward a generated SPHR collision point to fn_8019A820, supplying the
+/* Forward a generated contact point into the contact solver pushOutPointPair, supplying the source's +0x34 vector and +0x24 range float alongside the forwarded args. */ extern "C" void dispatchContactPoint(void* source, s32 point, s32 type, s32 vehicle) {
+    /* Forward a generated SPHR collision point to pushOutPointPair, supplying the
      * source's +0x34 vector and +0x24 float alongside the three forwarded args. */
-    fn_8019A820(source, (u8*)source + 0x34, point, type, vehicle, *(f32*)((u8*)source + 0x24));
+    pushOutPointPair(source, (u8*)source + 0x34, point, type, vehicle, *(f32*)((u8*)source + 0x24));
 }
 
 #pragma push
@@ -1299,7 +1299,7 @@ extern "C" void probeShapeContact(void* arg0, void* arg1, void* arg2, f32 farg0)
     };
     Vec work[64]; s32 count, sp8; Vec p70,p64,delta,p4c,p40,p34,p28,p1c,p10;
     f32 dot,mag,limit,scale,varf1,f31,dx,dy,dz,tx,ty,tz,ux,uy,uz,vx,vy,vz,px,py,pz; void* body=*(void**)((u8*)arg0+4);
-    if (trackMesh!=0) { count=0x40; fn_801CF080((s32)trackMesh,arg1,work,&count,0,farg0); Vec *wp = work; for(s32 i=0;i<count;wp++,++i) fn_8019A820(arg0,arg1,(s32)wp,0x6e,0,farg0); }
+    if (trackMesh!=0) { count=0x40; fn_801CF080((s32)trackMesh,arg1,work,&count,0,farg0); Vec *wp = work; for(s32 i=0;i<count;wp++,++i) pushOutPointPair(arg0,arg1,(s32)wp,0x6e,0,farg0); }
     if (probeContactTwice((u8*)body+0x6c,arg1,&p70,(s32)&p64,(s32)&sp8,farg0)!=0) {
         dx=((Vec*)arg1)->x-p70.x; dy=((Vec*)arg1)->y-p70.y; dz=((Vec*)arg1)->z-p70.z; delta.x=dx; delta.y=dy; delta.z=dz;
         dot=PSVECDotProduct(&p64,&delta); f31=farg0-dot; velocityAtPoint((s32)body,&p4c,(s32)&p70);
@@ -2882,7 +2882,7 @@ main:
 #pragma pop
 extern "C" s32 fn_8019E874(void*, void**, void*, f32, f32, f32, f32);
 extern void fn_8019AA34(void*, void*, void*, s32, s32, void*, f32, f32);
-extern void fn_8019A820(void*, s32, s32, s32, f32);
+extern void pushOutPointPair(void*, s32, s32, s32, f32);
 #pragma use_lmw_stmw off
 /* 'BOX ' shape handler: take the offset from the box node's transform to the object's own shape transform (+0x24/+0x28/+0x2C, kept in the volatile stack slots the match needs) and resolve the contact through fn_8019E874, reporting whether it reacted. */ extern "C" s32 resolveBoxShapeContact(void* object, void* shapeNode) {
     void* boxXf;
