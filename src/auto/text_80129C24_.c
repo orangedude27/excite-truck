@@ -124,10 +124,10 @@ extern double sSeedModulusA, sSeedModulusB, sSeedModulusD, sSeedModulusM, sSeedM
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-/* Derive four hash registers (a, b, c, d) from the two integer seeds, fill the
-   97-slot table with halved-weight sums of the hash-bit test, then set the
-   subtract-with-borrow cursor state (acc/lag/wrap, indices 96 and 32) and mark
-   the block initialized. */
+  /* Derive four hash registers (hashRegA..hashRegD) from the two integer seeds, fill the
+     97-slot table with halved-weight sums of the hash-bit test, then set the
+     subtract-with-borrow cursor state (acc/lag/wrap, indices 96 and 32) and mark
+     the block initialized. */
 void initRngStateBlock(void *rngState, int seedA, int seedB)
 {
   RngState *state = (RngState *)rngState;
