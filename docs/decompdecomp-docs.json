@@ -624,6 +624,69 @@
     }
    }
   },
+  "kpad-wii-remote-pointer-and-accelerometer-input": {
+   "title": "KPAD: Wii Remote pointer and accelerometer input",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/kpad-wii-remote-pointer-and-accelerometer-input.md",
+   "updated_at": 1798363388.750778,
+   "open_to_agents": true,
+   "sha256": "c91a9b38065893ac6f03a01d77cfb8a5593a21fb725752e972ca8927ddec5228",
+   "cites": {
+    "KPADInit": {
+     "code": "",
+     "matched": false
+    },
+    "KPADRead": {
+     "code": "",
+     "matched": true
+    },
+    "KPADSetSensorHeight": {
+     "code": "",
+     "matched": true
+    },
+    "KPADiSamplingCallback": {
+     "code": "",
+     "matched": true
+    },
+    "calc_dpd_variable": {
+     "code": "",
+     "matched": false
+    },
+    "clamp_stick_cross": {
+     "code": "",
+     "matched": true
+    },
+    "read_kpad_acc": {
+     "code": "",
+     "matched": true
+    },
+    "read_kpad_dpd": {
+     "code": "",
+     "matched": true
+    },
+    "read_kpad_stick": {
+     "code": "",
+     "matched": true
+    },
+    "reset_kpad": {
+     "code": "",
+     "matched": true
+    },
+    "select_1obj_continue_head": {
+     "code": "",
+     "matched": false
+    },
+    "select_2obj_continue": {
+     "code": "",
+     "matched": true
+    },
+    "select_2obj_first": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "lyt-material-resource-block-mat1-packed-counts-and-the-varia": {
    "title": "lyt material resource block (mat1): packed counts and the variable-length table chain",
    "topic": "formats",
