@@ -2564,7 +2564,7 @@ s32 fn_80158D04(void *);
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
-extern "C" f32 fn_8015AE18(void *a, const void *arg1) {
+extern "C" f32 JumpComboTracker_update(void *a, const void *arg1) {
     u8 *p = (u8 *)a;
     Fn8015889C *self = (Fn8015889C *)a;
     f32 result;
@@ -2802,21 +2802,23 @@ extern "C" f32 fn_8015B404(void* arg0) {
                 *(f32*)(p + 0x24C) = t - one;
             }
             u8* o = (u8*)getRegisteredObject(i);
-            s32 flag;
-            s32 more;
+            bool flag;
             if (o != 0) {
                 flag = !((f32)__fabs(*(f32*)(o + 0x2690)) <= s_floatEpsilon[0]);
             } else {
-                flag = 0;
+                flag = false;
             }
-            if (flag || (*(f32*)(p + 0x24C) > s_floatEpsilon[0]) == 0) {
-                *(f32*)(p + 0x24C) = zero;
-                *(u8*)(base + 0x294) = flag;
-                f32 d = *(f32*)(p + 0x250);
-                f32 c = *(f32*)(base + 0x290);
-                c = (c > d) ? c : d;
-                *(f32*)(base + 0x290) = c;
+            if (!flag) {
+                if (isSlotActive_8015B404(p)) {
+                    continue;
+                }
             }
+            *(f32*)(p + 0x24C) = zero;
+            *(u8*)(base + 0x294) = flag;
+            f32 d = *(f32*)(p + 0x250);
+            f32 c = *(f32*)(base + 0x290);
+            c = (c > d) ? c : d;
+            *(f32*)(base + 0x290) = c;
         }
     }
     f32 result = 0.0f;
