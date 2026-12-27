@@ -1676,6 +1676,49 @@
     }
    }
   },
+  "vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle": {
+   "title": "Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md",
+   "updated_at": 1798394497.8628445,
+   "open_to_agents": true,
+   "sha256": "82b58eaa922b80d7ea736aef9531a5f958eb1ac811347a3236ab5610efb3b03f",
+   "cites": {
+    "beginCarTintDraw": {
+     "code": "",
+     "matched": true
+    },
+    "beginCarWaveDraw": {
+     "code": "",
+     "matched": true
+    },
+    "drawCarEffects": {
+     "code": "",
+     "matched": true
+    },
+    "drawVehiclesForPass": {
+     "code": "",
+     "matched": true
+    },
+    "endCarTintDraw": {
+     "code": "",
+     "matched": true
+    },
+    "endWaveDraw": {
+     "code": "",
+     "matched": true
+    },
+    "getVehicleEffectPassGroup": {
+     "code": "",
+     "matched": true
+    },
+    "updateStuntCarEffects": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "vf-cp932-character-encoding-codec": {
    "title": "VF CP932 character-encoding codec",
    "topic": "mechanics",
