@@ -157,7 +157,7 @@ static inline void IdList_Add(s32 *src) {
     data[n] = *src;
 }
 #define ID_PUSH(v) { s32 n_ = ID_LIST->count; ID_LIST->count = n_ + 1; ID_LIST->data[n_] = (v); }
-void fn_80008390(void) {
+void buildSoundTestCommandIds(void) {
     s32 *base = lbl_802ED6D8;
     s32 i;
     s32 *p;
@@ -178,13 +178,13 @@ void fn_80008390(void) {
         }
     }
 }
-/* IdList_Contains: true if an ID is in the enabled-command list fn_80008390 builds. */
+/* IdList_Contains: true if an ID is in the enabled-command list buildSoundTestCommandIds builds. */
 #define IdList_Contains isSoundTestCommand
 #pragma dont_inline on
 #pragma scheduling invalid_target
 /* Returns nonzero if the given ID is one of the enabled sound-test commands
-   collected in the IdList (fn_80008390). */
-/* Returns nonzero when commandId is one of the sound-test commands enabled by the ID list built in fn_80008390. */ s32 isSoundTestCommand(s32 commandId) {
+   collected in the IdList (buildSoundTestCommandIds). */
+/* Returns nonzero when commandId is one of the sound-test commands enabled by the ID list built in buildSoundTestCommandIds. */ s32 isSoundTestCommand(s32 commandId) {
     s32 i;
     s32 *ids = gSoundTestCommandIds.data;
     s32 count = gSoundTestCommandIds.count;
@@ -479,7 +479,7 @@ void updateReplayOverlay(s32 inputAction) {
  * command fn_80009534 runs; 0 means the key does nothing here.  Printable keys
  * arrive as their ASCII code (Enter, Esc, space, '+', ',', '-', '0'..'2', 'o')
  * and the special keys as 0x100+n; 0x170-0x176 are muted on purpose.  Whether a
- * command is honoured at all is decided by the enabled-command list fn_80008390
+ * command is honoured at all is decided by the enabled-command list buildSoundTestCommandIds
  * builds, which isSoundTestCommand looks the result up in. */
 /* Maps a Shot dev-box keyboard code to a sound-test command id (0 = no command): printable keys arrive as ASCII, special keys as 0x100+n, and 0x170-0x176 are muted. */ s32 SoundTest_keyToCommand(s32 keyCode) {
     switch (keyCode) {
@@ -830,7 +830,7 @@ skip16:
     var26 = 0;
     p27 = gReplayClock;
     while (var22 == 0 || var21 < 0x3C) {
-        fn_80008390();
+        buildSoundTestCommandIds();
         if (var22 != 0)
             var21++;
         else if (isFrameLimitReached() != 0 && KERNEL_GetTimeMs() > var19 + 0x7D0) {
