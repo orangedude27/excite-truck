@@ -602,10 +602,8 @@ extern "C" void seqHeapNoopSlot0x20(void) {
 
 extern "C" void freeRingAllocBlock(void*);
 extern u8 lbl_8032E424[];
-/* Deleting destructor for the config container: releases entries and objects, clears the arrays, and frees the container when deleteFlag is positive. */ extern "C" void* deleteConfigContainer(void* config, s32 deleteFlag) {
-    /* Deleting destructor for the config container: install the final vtable,
-       free every entry and owned object, clear both arrays, then free the
-       container itself when the delete flag is positive. */
+/* Deleting destructor for the config container: install the final vtable, free every entry and owned object, clear both arrays, then free the container itself when the delete flag is positive. */
+extern "C" void* deleteConfigContainer(void* config, s32 deleteFlag) {
     struct ConfigObj {
         void *vtable;
         void * volatile entries;
