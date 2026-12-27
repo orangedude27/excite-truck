@@ -683,7 +683,18 @@ extern void Abend_Panic(const char *, ...);
 #pragma cplusplus on
 #pragma use_lmw_stmw off
 #pragma scheduling on
-extern "C" void *constructObjectPlacer(void *arg0, void *arg1)
+/**
+ * ObjectPlacer constructor -- constructObjectSetPlacer calls this for every
+ * model sub-item named "object" after allocating the 0x2A8-byte object
+ * (operator new label "ObjectPlacer"). It builds a 12-byte model holder
+ * (source label at base+0x70): loads the item's named model, registers its
+ * texture slot (panics if the model or slot is missing), then fills the
+ * placer: weight at +0x00 (getInt, default 1), texture handle at +0x04/+0x08,
+ * model holder at +0x0C, radius min/max floats at +0x298/+0x29C, name text at
+ * +0x2A4, and 16 ten-float spawn transforms at +0x18 (random radius in
+ * [min, max), random angle, cosine/sine rows). Returns the object.
+ */
+extern "C" void *constructObjectPlacer(void *self, void *config)
 {
   char *base = lbl_8034A288;
   char *p = (char *) operatorNew(12, base + 0x70);
@@ -693,7 +704,7 @@ extern "C" void *constructObjectPlacer(void *arg0, void *arg1)
   int key;
   int value;
   int valid;
-  char *obj = (char *) arg0;
+  char *obj = (char *) self;
   float *entry;
   float angle;
   double one;
@@ -705,7 +716,7 @@ extern "C" void *constructObjectPlacer(void *arg0, void *arg1)
   float radius;
   if (p != 0)
   {
-    name = ((ParticleConfig *) arg1)->getText(lbl_8055CDE0);
+    name = ((ParticleConfig *) config)->getText(lbl_8055CDE0);
     *((int *) (p + 8)) = -2;
     if (stricmp(name, lbl_8055CDE8) == 0)
     {
@@ -745,12 +756,12 @@ extern "C" void *constructObjectPlacer(void *arg0, void *arg1)
   *((void **) (obj + 12)) = p;
   *((int *) (obj + 0x14)) = 0;
   *((int *) (obj + 0x10)) = 0;
-  *((int *) obj) = ((ParticleConfig *) arg1)->getInt(lbl_8055CDEC, 1);
-  *((const char **) (obj + 0x2A4)) = ((ParticleConfig *) arg1)->getText(lbl_8055CDE0);
-  *((float *) (obj + 8)) = ((ParticleConfig *) arg1)->getFloat(base + 0x104, 0.0f);
-  *((float *) (obj + 0x298)) = ((ParticleConfig *) arg1)->getFloat(base + 0x110, 1.0f);
-  *((float *) (obj + 0x29C)) = ((ParticleConfig *) arg1)->getFloat(base + 0x11C, 1.0f);
-  *((char *) (obj + 4)) = ((ParticleConfig *) arg1)->getBool(base + 0x128, 0);
+  *((int *) obj) = ((ParticleConfig *) config)->getInt(lbl_8055CDEC, 1);
+  *((const char **) (obj + 0x2A4)) = ((ParticleConfig *) config)->getText(lbl_8055CDE0);
+  *((float *) (obj + 8)) = ((ParticleConfig *) config)->getFloat(base + 0x104, 0.0f);
+  *((float *) (obj + 0x298)) = ((ParticleConfig *) config)->getFloat(base + 0x110, 1.0f);
+  *((float *) (obj + 0x29C)) = ((ParticleConfig *) config)->getFloat(base + 0x11C, 1.0f);
+  *((char *) (obj + 4)) = ((ParticleConfig *) config)->getBool(base + 0x128, 0);
   entry = (float *) (obj + 0x18);
   zero = 0.0;
   one = 1.0;
