@@ -10,12 +10,12 @@ global skip byte `creditsSkipFlag` (declared in this file; set while the credits
 skipped), remembers the current song and switches to song 1, fades the screen out when asked
 ([requestCreditsFadeOut](../src/auto/text_80263F30_.c "[[requestCreditsFadeOut]]")), opens `"credits.val"` with `getQuietValueFile`, pushes the movie
 with `queueSingleMovieByName("credits.bik")` (any failure is fatal: `"credits: failed to push
-my movie (%s) onto the stack!"`), builds the page object ([fn\_802646D0](../src/auto/text_80263F30_.c "[[fn_802646D0]]"), still a generated
-name) and the timer object ([initCreditsObject](../src/auto/text_80263F30_.c "[[initCreditsObject]]")), then walks the `.val` list: every entry
-whose `getName()` is `"credits_page"` is handed to [showCreditsPage](../src/auto/text_80263F30_.c "[[showCreditsPage]]"), and the walk goes on for
-as long as that returns true.  Afterwards it stops the music, fades out again, pops the movie,
-releases the value file and destroys the page and timer objects, then restores the song and
-(optionally) fades back in.
+my movie (%s) onto the stack!"`), builds the page object ([buildCreditsPage](../src/auto/text_80263F30_.c "[[buildCreditsPage]]")) and the timer
+object ([initCreditsObject](../src/auto/text_80263F30_.c "[[initCreditsObject]]")), then walks the `.val` list: every entry whose `getName()` is
+`"credits_page"` is handed to [showCreditsPage](../src/auto/text_80263F30_.c "[[showCreditsPage]]"), and the walk goes on for as long as that
+returns true.  Afterwards it stops the music, fades out again, pops the movie, releases the
+value file and destroys the page and timer objects, then restores the song and (optionally)
+fades back in.
 
 The strings this file uses are a flat table in `.data` at the symbol `lbl_80346338`
 (`"credits.bik"`, `"cred_fire.art"`, …), followed at `+0x2C` by the 15-word float descriptor
@@ -40,7 +40,7 @@ callback and whose `+0x0C` slot holds its update phase ([initCreditsCallbackItem
 
 [showCreditsPage](../src/auto/text_80263F30_.c "[[showCreditsPage]]") receives one `"credits_page"` entry.  It counts the entries named
 `"item"`, allocates an array of `count + 5` descriptors (array tag `"credits_page_items"`,
-stride 0x14, element constructor [fn\_802640A0](../src/auto/text_80263F30_.c "[[fn_802640A0]]")), fills the first `count` of them with
+stride 0x14, element constructor [initCreditsPageItem](../src/auto/text_80263F30_.c "[[initCreditsPageItem]]")), fills the first `count` of them with
 [Credits\_BuildItem](../src/auto/text_80263F30_.c "[[Credits_BuildItem]]"), then appends four fixed items: the callback item, an item referencing
 the particle effect ([initCreditsEffectItem](../src/auto/text_80263F30_.c "[[initCreditsEffectItem]]")), an item referencing the current credits object
 ([initCreditsRefItem](../src/auto/text_80263F30_.c "[[initCreditsRefItem]]")) and the `"QuitHotkey"` handler ([initQuitHotkeyCreditsItem](../src/auto/text_80263F30_.c "[[initQuitHotkeyCreditsItem]]")).  It
@@ -103,21 +103,21 @@ byte at `+0x20` ([setCreditsCountdownStartValue](../src/auto/text_80263F30_.c "[
 
 ## The page object and its particles
 
-[fn\_802646D0](../src/auto/text_80263F30_.c "[[fn_802646D0]]") (generated name) builds the page object from the two 15-word descriptors: it
-installs the vtable `lbl_80346678`, copies the descriptor at `lbl_802FA700` into `+0x18`, looks
-its art set up with `ArtSetGet`, allocates a particle pool (`operatorNewArray`, 0x20 bytes per
-particle, tag `"dsa_buf"`), and repeats that for the second descriptor at `lbl_80346364` at
-`+0x78`.  Each block also gets reciprocal rate/alpha scales.  The object is published as
+[buildCreditsPage](../src/auto/text_80263F30_.c "[[buildCreditsPage]]") builds the page object from two 15-word descriptors: it installs the vtable
+`lbl_80346678`, copies the descriptor at `lbl_802FA700` into `+0x18`, looks its art set up with
+`ArtSetGet`, allocates a particle pool (`operatorNewArray`, 0x20 bytes per particle, tag
+`"dsa_buf"`), and repeats that for the second descriptor at `lbl_80346364` at `+0x78`.  Each
+block also gets reciprocal rate/alpha scales.  The object is published as
 `gCurrentCreditsPage`, which is what [getActiveCreditsEffect](../src/auto/text_80263F30_.c "[[getActiveCreditsEffect]]") returns and what the spark
 emitters read.
 
-`fn_80264D5C` (generated name) advances both emitters: particles lose life, dead ones are
-replaced by the last live one, and the rest integrate velocity with the block's gravity.
+[updateCreditsParticles](../src/auto/text_80263F30_.c "[[updateCreditsParticles]]") advances both emitters: particles lose life, dead ones are replaced
+by the last live one, and the rest integrate velocity with the block's gravity.
 [emitCreditsSparks](../src/auto/text_80263F30_.c "[[emitCreditsSparks]]") spawns them: it converts a screen position to centred coordinates and,
 whenever a block's rate accumulator passes 1.0, pushes a particle with random angle, speed,
 scale and art-set texture (all from RNG slot 6) about 10 pixels into the character being typed;
-the second block is offset by `lbl_80563C0C`.  `fn_80264FE4` (generated name) draws both pools
-with `drawArtPictureRotated`, fading alpha with each particle's remaining life.
+the second block is offset by `lbl_80563C0C`.  [drawCreditsParticles](../src/auto/text_80263F30_.c "[[drawCreditsParticles]]") draws both pools with
+`drawArtPictureRotated`, fading alpha with each particle's remaining life.
 
 ## Fades and skipping
 

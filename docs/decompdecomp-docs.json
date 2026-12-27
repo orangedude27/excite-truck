@@ -148,9 +148,9 @@
    "topic": "other",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/credits-sequence-credits-val-pages-items-and-the-firetext-ty.md",
-   "updated_at": 1798358184.2450533,
+   "updated_at": 1798358372.2181754,
    "open_to_agents": true,
-   "sha256": "ced17046a4f9f8b3f60f5310857e0149057f5fb5ce8212d0e7e9b63a572a8e3e",
+   "sha256": "816fdbc82927307177945f3f1c61cde27c897b57f3964bac3df1708cfce13223",
    "cites": {
     "Credits_BuildItem": {
      "code": "",
@@ -164,6 +164,10 @@
      "code": "",
      "matched": true
     },
+    "buildCreditsPage": {
+     "code": "",
+     "matched": false
+    },
     "checkFadeOutTrailDone": {
      "code": "",
      "matched": true
@@ -176,6 +180,10 @@
      "code": "",
      "matched": true
     },
+    "drawCreditsParticles": {
+     "code": "",
+     "matched": false
+    },
     "emitCreditsSparks": {
      "code": "",
      "matched": true
@@ -183,14 +191,6 @@
     "fillFiretextCreditsItem": {
      "code": "",
      "matched": true
-    },
-    "fn_802640A0": {
-     "code": "",
-     "matched": false
-    },
-    "fn_802646D0": {
-     "code": "",
-     "matched": false
     },
     "getActiveCreditsEffect": {
      "code": "",
@@ -223,6 +223,10 @@
     "initCreditsObject": {
      "code": "",
      "matched": true
+    },
+    "initCreditsPageItem": {
+     "code": "",
+     "matched": false
     },
     "initCreditsRefItem": {
      "code": "",
@@ -279,6 +283,10 @@
     "updateCreditsCountdownItem": {
      "code": "",
      "matched": true
+    },
+    "updateCreditsParticles": {
+     "code": "",
+     "matched": false
     },
     "updateCreditsTimer": {
      "code": "",
