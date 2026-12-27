@@ -845,7 +845,7 @@ extern void fn_802DC8B4(void);
 extern void fn_802DCAE4(int, float *, void *, void *, float);
 extern float lbl_80564C00, lbl_80564C04, sTwoPiFloat;
 extern float sPiFloat, sFiveFloat, sTwoFloat;
-extern double lbl_80564C18, lbl_80564C28;
+extern double sTwoPiDouble, lbl_80564C28;
 #pragma push
 #pragma processor 750
 int drawMaterialGroup(int arg0)
