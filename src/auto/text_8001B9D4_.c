@@ -1138,38 +1138,42 @@ double score;
 
 #pragma scheduling on
 #pragma processor 750
-s32 insertContestRankingEntry(s32 slot, s32 contestIdx, s32 recordKey, const char *playerName, s32 key, s32 value1, f32 score) {
+/* Insert a player's stat entry into a contest's ranking list: find (or create) the
+ * contest's StatRecord by name, work out where the new entry belongs, and when it
+ * lands in the top five shift the tail of the list down one and store the entry;
+ * returns 1 on insert, 0 when the contest is unknown or the list is full. */
+s32 insertContestRankingEntry(s32 slot, s32 contestIdx, s32 recordId, const char *playerName, s32 entryKey, s32 entryValue1, f32 score) {
     struct StatEntry entry;
     struct StatRecord *record;
     struct StatEntry *dest;
-    s32 name;
-    s32 index;
-    s32 count;
+    s32 contestName;
+    s32 insertIndex;
+    s32 shiftCount;
     void *vehicle;
     void *slotRecord;
 
-    name = getContestName(contestIdx);
-    if (name != 0) {
-        record = (struct StatRecord *)findOrCreateContestRecord(slot, name, recordKey, 1);
-        index = findContestRankInsertIndex(record, contestIdx, key, score);
-        if (index < 5) {
+    contestName = getContestName(contestIdx);
+    if (contestName != 0) {
+        record = (struct StatRecord *)findOrCreateContestRecord(slot, contestName, recordId, 1);
+        insertIndex = findContestRankInsertIndex(record, contestIdx, entryKey, score);
+        if (insertIndex < 5) {
             entry.name = internStatString(gStatArchiveDesc, (char *)playerName);
-            entry.key = key;
-            entry.value1 = value1;
+            entry.key = entryKey;
+            entry.value1 = entryValue1;
             entry.score = score;
             vehicle = getDriverVehicle(0);
             slotRecord = getVehicleSlotRecord(vehicle, 0);
             entry.encoded = packEntryRef(*(u32 *)vehicle, *(u32 *)((u8 *)slotRecord + 4), *(u8 *)((u8 *)slotRecord + 8));
 
-            count = record->entryCount;
-            count = count <= 4 ? count : 4;
-            record->entryCount = count;
-            memmove(&record->entries[index] + 1, &record->entries[index], (count - index) * sizeof(struct StatEntry));
-            record->entries[index].name = entry.name;
-            record->entries[index].key = entry.key;
-            record->entries[index].value1 = entry.value1;
-            record->entries[index].score = entry.score;
-            record->entries[index].encoded = entry.encoded;
+            shiftCount = record->entryCount;
+            shiftCount = shiftCount <= 4 ? shiftCount : 4;
+            record->entryCount = shiftCount;
+            memmove(&record->entries[insertIndex] + 1, &record->entries[insertIndex], (shiftCount - insertIndex) * sizeof(struct StatEntry));
+            record->entries[insertIndex].name = entry.name;
+            record->entries[insertIndex].key = entry.key;
+            record->entries[insertIndex].value1 = entry.value1;
+            record->entries[insertIndex].score = entry.score;
+            record->entries[insertIndex].encoded = entry.encoded;
             record->entryCount++;
             return 1;
         }
