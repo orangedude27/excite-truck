@@ -29615,7 +29615,6 @@ void WUDStoredLinkKeyCallback(void *msg) {
 }
 
 extern u8 gWudStringTable[];
-extern u8 gWudDevInfo[];
 /* BTM power-manager callback: logs the transition, locates the device record for the address, updates its power/state byte (0x59) for success/timeout results, and logs the device. */
 void WUDPowerManagerCallback(u8 *addr, s32 result, s32 unused, s32 arg) {
     u8 *strings = gWudStringTable;
