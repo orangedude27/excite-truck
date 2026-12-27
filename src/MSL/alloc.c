@@ -65,7 +65,7 @@ void SubBlock_merge_next(SubBlock *pBlock, SubBlock **pStart) {
 }
 
 /* ---------- malloc / free (game-region clones) ---------- */
-extern unsigned char lbl_8055D678;   /* s_initialized */
+extern unsigned char sPoolInitialized;   /* s_initialized */
 extern unsigned char lbl_8035BB58[]; /* static pool (0x34 bytes) */
 
 void* malloc(unsigned long size) {
@@ -76,9 +76,9 @@ void* malloc(unsigned long size) {
 
     if (size == 0) return NULL;
 
-    if (lbl_8055D678 == 0) {
+    if (sPoolInitialized == 0) {
         memset(lbl_8035BB58, 0, 0x34);
-        lbl_8055D678 = 1;
+        sPoolInitialized = 1;
     }
 
     if (size > (unsigned long)0xFFFFFFCF) return NULL;

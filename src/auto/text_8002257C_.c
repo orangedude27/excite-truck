@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* Set on first use, after the static pool below has been cleared. */
-extern unsigned char lbl_8055D678;
+extern unsigned char sPoolInitialized;
 
 /* 0x34-byte static pool backing the allocator's small-block lists. */
 extern unsigned char lbl_8035BB58[];
@@ -22,9 +22,9 @@ void *malloc(unsigned int size) {
     void *heapPool;
     void *result;
     if (size != 0) {
-        if (lbl_8055D678 == 0) {
+        if (sPoolInitialized == 0) {
             memset(lbl_8035BB58, 0, 0x34);
-            lbl_8055D678 = 1;
+            sPoolInitialized = 1;
         }
         heapPool = lbl_8035BB58;
         if (size > (unsigned int)-0x31) {
