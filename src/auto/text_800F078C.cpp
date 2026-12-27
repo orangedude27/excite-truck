@@ -120,7 +120,7 @@ extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void*, unsigned int);
 extern "C" void fn_80128668(void*);
 #pragma push
 #pragma small_data off
-extern "C" u8 lbl_80324060[];
+extern "C" u8 roSeqSoundCppFile[];
 extern "C" u8 lbl_803240D4[];
 #pragma pop
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
@@ -159,7 +159,7 @@ extern "C" void Setup__Q46nw4hbm3snd6detail8SeqSoundFPQ46nw4hbm3snd6detail17SeqT
         virtual void slot19() = 0;
         virtual void method() = 0;
     };
-    char (*panicBase)[0x40] = (char (*)[0x40])lbl_80324060;
+    char (*panicBase)[0x40] = (char (*)[0x40])roSeqSoundCppFile;
     if (arg4 == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)&(*panicBase)[0], 0x57, (const char *)&(*panicBase)[0x14]);
     if (*(s32 *)((u8 *)arg0 + 0x10) == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)&(*panicBase)[0], 0x58, (const char *)&(*panicBase)[0x40]);
     ((VtableProxy *)arg0)->method();
@@ -172,7 +172,7 @@ extern "C" u8 lbl_803240D4[];
 extern "C" void SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl(void*, const void*, s32);
 extern "C" void Prepare__Q46nw4hbm3snd6detail8SeqSoundFPCvl(void* this_, const void* seqBase, s32 seqSize) {
     /* nw4hbm::snd::detail::SeqSound::Prepare: validate sequence base pointer, then set sequence data on the embedded SeqPlayer at +0xD8. */
-    if (seqBase == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80324060, 0x70, (const char*)lbl_803240D4);
+    if (seqBase == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)roSeqSoundCppFile, 0x70, (const char*)lbl_803240D4);
     SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl((u8*)this_ + 0xD8, seqBase, seqSize);
 }
 
@@ -192,7 +192,7 @@ extern "C" void Prepare__Q46nw4hbm3snd6detail8SeqSoundFPCQ56nw4hbm3snd6detail8Se
         virtual void v0();
         virtual void Invoke(void (*)(int, const void *, unsigned long, void *), void *, unsigned long) const;
     };
-    if (callback == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80324060, 0x80, (const char *)lbl_80324074);
+    if (callback == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)roSeqSoundCppFile, 0x80, (const char *)lbl_80324074);
     if (callback != 0) {
         ((const SeqLoadCallback *)callback)->Invoke(
             NotifyLoadAsyncEndSeqData__Q46nw4hbm3snd6detail8SeqSoundFbPCvlPv, seqSound, id);
@@ -212,7 +212,7 @@ extern "C" void NotifyLoadAsyncEndSeqData__Q46nw4hbm3snd6detail8SeqSoundFbPCvlPv
         virtual void s3();
         virtual void s4(int);
     };
-    const char *f = (const char *)lbl_80324060;
+    const char *f = (const char *)roSeqSoundCppFile;
     if (arg3 == 0) Panic__Q26nw4hbm2dbFPCciPCce(f + 0, 0x9A, f + 0xA0);
     *(u8 *)((u8 *)arg3 + 0x1E8) = 0;
     if (arg0 == 0) {
@@ -288,7 +288,7 @@ extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void *seqSou
     /* Set the sequence sound's channel priority (0-127), panicking if out of range, then forward to its SeqPlayer. */
     int isValid = 0;
     if (priority >= 0 && priority <= 0x7F) isValid = 1;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80324060, 0xE9, (const char *)lbl_80324154, priority, 0, 0x7F);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)roSeqSoundCppFile, 0xE9, (const char *)lbl_80324154, priority, 0, 0x7F);
     SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi((u8 *)seqSound + 0xD8, priority);
 }
 extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail10BasicSoundFi(void *, int);
