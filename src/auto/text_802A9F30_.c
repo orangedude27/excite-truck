@@ -1341,8 +1341,6 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
 #undef TINT_SCALE_RATE
 }
 
-/* Restore the draw state saved by beginCarTintDraw/beginCarWaveDraw: model colour,
- * global scale parameters, and the global-scale-on flag. */
 /* Undo beginCarTintDraw: restore the saved model color, global view scale range and the scale-enabled flag. */ void endCarTintDraw(void) {
     setModelColor(gSavedTintDrawState[0]);
     ((void (*)(void *, float, float, float))setViewScaleRange)((void *)gSavedTintDrawState, *(float *)&gSavedTintDrawState[1], *(float *)&gSavedTintDrawState[2], *(float *)&gSavedTintDrawState[3]);
