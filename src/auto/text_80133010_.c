@@ -445,29 +445,15 @@ check_invalid:
 }
 #pragma dont_inline reset
 
-#pragma dont_inline on
+#pragma push
+#pragma dont_inline off
 int optionStringToInt(const char *arg0) {
     char *p = skipLeadingWhitespace((char *)arg0);
-    int isnum = 0;
-    int isDigit;
-    int c = (signed char)*p;
-    int ctypeTable;
-
-    if (c < 0) goto set_invalid;
-    if (c < 0x100) goto check_invalid;
-set_invalid:
-    isnum = 1;
-check_invalid:
-    if (isnum != 0)
-        isDigit = 0;
-    else {
-        isDigit = *(unsigned short *)(*(int *)((ctypeTable = *(int *)((char *)&__current_locale + 0x38)) + 8) + (c << 1)) & 8;
-    }
-    if (isDigit != 0 || *p == '-')
+    if (opt_isdigit(*p) || *p == '-')
         return atoi(p);
     return optionStringToBool(p);
 }
-
+#pragma pop
 extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
 #pragma push
