@@ -260,7 +260,7 @@ extern "C" void checkTruckGroundContact(void *truck) {
 extern "C" void applyWaveAnimationOffsetsAlias(void);
 extern "C" void checkTruckGroundContact(void *);
 extern "C" void applyWallContactImpulse(void *, void *, float *);
-extern "C" void fn_801A61B0(void *, void *, float);
+extern "C" void updateTruckHop(void *, void *, float);
 extern unsigned char lbl_8055A518;
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -270,7 +270,7 @@ extern "C" void truckUpdate(void *carPtr) {
      * subobject at +0x270C is notified (vtable slot 0x2C).  When the truck's
      * +0x2710 flag and the global lbl_8055A518 are both set, the +0x270 record
      * object is asked for its info (vtable slot 0x1C) and the hop state machine
-     * at +0x2714 (fn_801A61B0) runs against a reference speed taken from the
+     * at +0x2714 (updateTruckHop) runs against a reference speed taken from the
      * returned record's +0x20 float.  Finally each of the truck's eight
      * WallContact slots (+0x2724, 0x24 apart, see claimWallContact) gets an
      * impulse frame with a zero point velocity (lbl_805623C8 is 0.0f). */
@@ -292,7 +292,7 @@ extern "C" void truckUpdate(void *carPtr) {
     ((SubobjectVTable *)*(void **)(car + 0x270C))->f9();
     if (*(unsigned char *)(car + 0x2710) != 0 && lbl_8055A518 != 0) {
         info = ((RecordSource *)*(void **)(car + 0x270))->getInfo();
-        fn_801A61B0(car + 0x2714, carPtr, *(float *)((char *)*(void **)((char *)info + 4) + 0x20));
+        updateTruckHop(car + 0x2714, carPtr, *(float *)((char *)*(void **)((char *)info + 4) + 0x20));
     }
     zeroVelocity[0] = lbl_805623C8;
     zeroVelocity[1] = lbl_805623C8;
@@ -899,7 +899,7 @@ extern "C" void applyHopForce(void *hopState, void *body) {
 extern void applyHopForce(void *, void *);
 extern float sCurrentGameTime, lbl_805623C8, lbl_805623CC, lbl_805623D4, lbl_80562410, lbl_80562414;
 #pragma cplusplus on
-extern "C" void fn_801A61B0(void *arg0, void *arg1, float arg2)
+extern "C" void updateTruckHop(void *arg0, void *arg1, float arg2)
 {
   int active;
   int counter;
