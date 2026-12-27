@@ -26,7 +26,7 @@ void initJumpCamCircles(void) {
     *(int *)(jumpCamUnitState + 0xC) = 0;
     *(int *)(jumpCamUnitState + 0x10) = 0;
     lbl_8055F4C4 = 0x7F000000;
-    fn_8002F53C(jumpCamCircles, jumpCamCircleSlotCtor, 0, 0xC, 0x10);
+    registerArray(jumpCamCircles, jumpCamCircleSlotCtor, 0, 0xC, 0x10);
 }
 #pragma pop
 
