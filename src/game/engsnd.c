@@ -43,6 +43,10 @@ extern f32 lbl_80563248, lbl_8056324C, lbl_80563250, lbl_80563254;
 #pragma use_lmw_stmw off
 #pragma opt_loop_invariants off
 #pragma scheduling invalid_target
+/* Build an engine-sound collection for car object arg0: allocate 0x158 bytes, install the
+ * collection vtable (lbl_8033C1E0), register updateEngineSoundLevel once (refcount
+ * lbl_8055EDBC), then walk the "engine" value-file section creating one sound entry per
+ * matching item with its speed/rpm window and volume-fade config. Returns 0 on OOM. */
 extern "C" void *createEngineSoundCollection(void *arg0) {
     extern void *createSound3D(void *, s32, void *, void *);
     extern void *createSoundObject(void *, s32);
