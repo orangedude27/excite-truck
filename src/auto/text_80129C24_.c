@@ -131,10 +131,10 @@ extern double sSeedModulusA, sSeedModulusB, sSeedModulusD, sSeedModulusM, sSeedM
 void initRngStateBlock(void *rngState, int seedA, int seedB)
 {
   RngState *state = (RngState *)rngState;
-  int a = (int)(float)fmodThunk((float)seedA / sSeedDivisorA, sSeedModulusA) + 2;
-  int b = (int)(float)fmodThunk((float)seedA, sSeedModulusA) + 2;
-  int c = (int)(float)fmodThunk((float)seedB / sSeedDivisorB, sSeedModulusB) + 1;
-  int d = (int)(float)fmodThunk((float)seedB, sSeedModulusD);
+  int hashRegA = (int)(float)fmodThunk((float)seedA / sSeedDivisorA, sSeedModulusA) + 2;
+  int hashRegB = (int)(float)fmodThunk((float)seedA, sSeedModulusA) + 2;
+  int hashRegC = (int)(float)fmodThunk((float)seedB / sSeedDivisorB, sSeedModulusB) + 1;
+  int hashRegD = (int)(float)fmodThunk((float)seedB, sSeedModulusD);
   int slot;
   int bit;
   float dScaled;
@@ -147,13 +147,13 @@ void initRngStateBlock(void *rngState, int seedA, int seedB)
     {
     do
     {
-      int hashStep = (int)(float)fmodThunk((float)c * (float)fmodThunk((float)(a * b), sSeedModulusM), sSeedModulusM);
-      do { a = b;
-      b = c;
-      c = hashStep;
-      dScaled = 53.0f * (float)d + 1.0f;
-      d = (int)(float)fmodThunk(dScaled, sSeedModulusD);
-      if ((float)fmodThunk((float)(d * hashStep), sSeedModulusTest) >= 32.0f)
+      int hashStep = (int)(float)fmodThunk((float)hashRegC * (float)fmodThunk((float)(hashRegA * hashRegB), sSeedModulusM), sSeedModulusM);
+      do { hashRegA = hashRegB;
+      hashRegB = hashRegC;
+      hashRegC = hashStep;
+      dScaled = 53.0f * (float)hashRegD + 1.0f;
+      hashRegD = (int)(float)fmodThunk(dScaled, sSeedModulusD);
+      if ((float)fmodThunk((float)(hashRegD * hashStep), sSeedModulusTest) >= 32.0f)
       {
         slotValue += bitWeight;
       } } while (0);
