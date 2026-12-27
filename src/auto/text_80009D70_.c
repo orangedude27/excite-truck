@@ -275,7 +275,7 @@ extern "C" void checkWeatherMatch(void) {
 #pragma pop
 #pragma cplusplus reset
 
-/* No-op hook: this build's effect queueing is handled elsewhere, so the function returns immediately. */ void queueTrackEffectResources(void* arg0) {
+/* No-op hook: this build's effect queueing is handled elsewhere, so the function returns immediately. */ void queueTrackEffectResources(void* unusedArg) {
     /* Tail-call thunk: queue this session's track effect resource sets for loading via queueTrackEffectSetLoads. */
     queueTrackEffectSetLoads();
 }
