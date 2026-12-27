@@ -1488,9 +1488,8 @@ extern "C" u8 lbl_805599D8;
 #pragma scheduling on
 extern "C" void fn_8012BF28(void) {
     s32 paths[3], header[5], inner, size;
-    s32 *pathPtr, *table;
+    s32 *table;
     u32 i;
-    s32 handle;
     char filename[128], name[128];
     char *src_a1;
     s32 rem_s1;
@@ -1507,11 +1506,9 @@ extern "C" void fn_8012BF28(void) {
     if (gTocLibObject == 0) return;
     table = lbl_802F8E50;
     paths[0] = *table++; paths[1] = *table++; paths[2] = *table;
-    pathPtr = paths; i = 0;
-    do {
-        s32 opened = FileFindFirst(*pathPtr, filename, 0x80);
-        if ((u32)(opened + 0x10000) != 0xFFFF) {
-            handle = opened;
+    for (i = 0; i < 3; ++i) {
+        u32 handle = FileFindFirst(paths[i], filename, 0x80);
+        if (handle != 0xFFFFFFFFU) {
             do {
                 *gameStrrchr(filename, '.') = 0;
                 dst_s1 = filename; rem_s1 = 0x80; goto scan_test_1;
@@ -1565,25 +1562,23 @@ suffix_done_2:
                         }
                         if (data != 0) {
                             if ((u32)header[2] != *(u32 *)(data+8)) {
-                                if ((u32)header[3] == *(u32 *)(data+0xC)) {
+                                if (*(u32 *)(data+0xC) == (u32)header[3]) {
                                     Abend_Log(lbl_8032AF4C, filename);
                                     *(u32 *)(data+8)=header[2]; *(u32 *)(data+0x10)=header[4];
                                     readFileOrPanic(inner, data+0x14, header[3]*0x44);
-                                } else Abend_Log(lbl_8032AF0C, filename);
+                                } else Abend_Log(lbl_8032AF0C, filename, header[3], *(u32 *)(data+0xC));
                             }
                             releaseResource(data);
                         } else Abend_Log(lbl_8032AEF4, filename);
                     } else {
-                        Abend_Log(lbl_8032AED4, filename); closeFileHandle(&inner); goto read_rest;
+                        Abend_Log(lbl_8032AED4, filename);
                     }
+                    closeFileHandle(&inner);
                 } else Abend_Log(lbl_8032AEB4, filename);
-read_rest:
-                ;
             } while (fileFindNext(handle, filename, 0x80) != 0);
             FileFind_Close(handle);
         }
-        ++pathPtr; ++i;
-    } while (i < 3);
+    }
 }
 #pragma pop
 /* Return nonzero if the given resource path resolves to a registered entry;
@@ -1657,15 +1652,18 @@ extern "C" void advanceResourceSetLoadThunk(void) {
 
 #pragma dont_inline on
 extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
+char *__repair_addr;
+
     u8 *self = (u8 *)arg0;
     s32 sum, count, value, result, temp, handle, size, done;
     s32 *record;
-    u8 *destination, *source, byte;
     void *parser;
     u8 parseBuffer[0x40];
     s32 *temp2;
+__repair_addr = (char *)(self + 0xB8);
 
-    if (*(s32 *)(self + 0xB8) == 2 && streamCloseThunk(*(s32 *)(self + 0xB4)) != 0 &&
+
+    if (*(s32 *)(__repair_addr) == 2 && streamCloseThunk(*(s32 *)(self + 0xB4)) != 0 &&
         ((u32 (*)(void *))isResourceSetLoadReady)(arg0) != 0) {
         temp2 = (s32 *)(self + 0xB4);
         closeStreamHandle(*temp2);
@@ -1714,7 +1712,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
     record_body_two:
         record = (s32 *)(*(s32 *)(self + 0x64) + index);
         if (record[0x34 / 4] & 4)
-            Abend_Panic(sExtractedResNotFreedMsg);
+            Abend_Panic(sExtractedResNotFreedMsg, record);
         count++;
         record = (s32 *)(*(s32 *)(self + 0x64) + index);
         index += 0x44;
@@ -1741,7 +1739,7 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
     record_body_three:
         record = (s32 *)(*(s32 *)(self + 0x64) + index);
         if (record[0x34 / 4] & 4)
-            Abend_Panic(sExtractedResNotFreedMsg);
+            Abend_Panic(sExtractedResNotFreedMsg, record);
         count++;
         record = (s32 *)(*(s32 *)(self + 0x64) + index);
         index += 0x44;
@@ -1778,10 +1776,11 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
             *(s32 *)(self + 0xB4) = handle;
             if (handle != -1) {
                 *(s32 *)(self + 0xB8) = 2;
-                source = (u8 *)arg1;
-                destination = self + 4;
                 {
+                    u8 byte;
+                    u8 *source = (u8 *)arg1;
                     s32 limit = 32;
+                    u8 *destination = self + 4;
                     goto copy_name_body;
                 copy_name_limit:
                     limit--;
@@ -1796,21 +1795,22 @@ extern "C" s32 advanceResourceSetLoad(void *arg0, void *arg1) {
                         goto copy_name_limit;
                 }
             copy_name_done:
-                source = (u8 *)parser;
-                destination = self + 0x24;
                 {
-                    s32 limit = 64;
+                    u8 byte2;
+                    u8 *source2 = (u8 *)parser;
+                    s32 limit2 = 64;
+                    u8 *destination2 = self + 0x24;
                     goto copy_path_body;
                 copy_path_limit:
-                    limit--;
-                    if (limit > 0)
+                    limit2--;
+                    if (limit2 > 0)
                         goto copy_path_body;
-                    destination[-1] = 0;
+                    destination2[-1] = 0;
                     goto copy_path_done;
                 copy_path_body:
-                    byte = *source++;
-                    *destination++ = byte;
-                    if ((s8)byte != 0)
+                    byte2 = *source2++;
+                    *destination2++ = byte2;
+                    if ((s8)byte2 != 0)
                         goto copy_path_limit;
                 }
             copy_path_done:
@@ -2083,6 +2083,7 @@ extern "C" void teardownResourceSet(s32 arg0) {
 }
 #pragma push
 #pragma cplusplus off
+#pragma scheduling 603
 void fn_8012D33C(u32 * __restrict arg0, u32 * __restrict arg1) {
     struct Copy48 { s32 m[12]; };
     *(struct Copy48 *)arg0 = *(struct Copy48 *)arg1;
@@ -2103,7 +2104,8 @@ extern "C" void teardownResourceSet(s32 arg0);
     teardownResourceSet(resourceSet);
 }
 
-#pragma scheduling on
+#pragma push
+#pragma scheduling reset
 extern "C" void pumpResourceSetLoad(s32 arg0) {
     u8 *self = (u8 *)arg0;
     s32 *object = (s32 *)self;
@@ -2173,7 +2175,7 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
     record_body_two:
         record = (s32 *)(object[0x64 / 4] + index);
         if (record[0x34 / 4] & 4)
-            Abend_Panic(sExtractedResNotFreedMsg);
+            Abend_Panic(sExtractedResNotFreedMsg, record);
         count++;
         record = (s32 *)(object[0x64 / 4] + index);
         value = record[0x34 / 4];
@@ -2197,7 +2199,7 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
     record_body_three:
         record = (s32 *)(object[0x64 / 4] + index);
         if (record[0x34 / 4] & 4)
-            Abend_Panic(sExtractedResNotFreedMsg);
+            Abend_Panic(sExtractedResNotFreedMsg, record);
         count++;
         record = (s32 *)(object[0x64 / 4] + index);
         value = record[0x34 / 4];
@@ -2227,7 +2229,7 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
             object[0xC0 / 4] = value;
             if (value > object[0xC0 / 4])
                 goto parse_next;
-            handle = ((s32 (*)(s32, void *))StreamRead)(temp, *(void **)(self + 0xC8));
+            handle = ((s32 (*)(s32, void *, s32))StreamRead)(temp, *(void **)(self + 0xC8), value);
             object[0xB4 / 4] = handle;
             if (handle != -1) {
                 source = self + 4;
@@ -2273,13 +2275,14 @@ extern "C" void pumpResourceSetLoad(s32 arg0) {
                 *(u8 *)(self + 0xB0) = 1;
                 object[0x68 / 4] = 0;
                 *(u8 *)(self + 0xB1) = 0;
-                object[0] = KERNEL_GetTimeMs() + object[0xC0 / 4] / 3000 + 0x1F4;
+                object[0] = KERNEL_GetTimeMs() + 0x1F4 + object[0xC0 / 4] / 3000;
             }
         }
     parse_next:
         object[0xBC / 4]++;
     } while (!done);
 }
+#pragma pop
 /* Pump the resource-set load request, then map its state word (+0xB8) to a status code: 1=idle/failed->0, 2=open->1, 3=loaded->2. */ extern "C" s32 getLoadState(s32 request) {
     /* Refresh state if needed, then map the object's state (+0xB8) to a simple status code. */
     s32 state;
