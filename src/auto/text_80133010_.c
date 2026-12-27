@@ -308,8 +308,8 @@ int setStringOption(int section, int key, char *valueStr) {
     int savedSection = section;
     int savedKey = key;
     findOrAddOption((void **)&entry, savedSection, savedKey);
-    strncpy(entry->text, valueStr, 0x10);
-    entry->text[0xF] = 0;
+    strncpy(entry->text, valueStr, sizeof(entry->text));
+    entry->text[sizeof(entry->text) - 1] = 0;
     entry->intValue = optionStringToInt(entry->text);
     entry->floatValue = optionStringToFloat(entry->text);
     entry->boolValue = optionStringToBool(entry->text);
