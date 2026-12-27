@@ -183,6 +183,33 @@
     }
    }
   },
+  "nearby-map-mesh-drawing-and-the-shadow-map-overlay": {
+   "title": "Nearby map-mesh drawing and the shadow-map overlay",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/nearby-map-mesh-drawing-and-the-shadow-map-overlay.md",
+   "updated_at": 1798352724.4720936,
+   "open_to_agents": true,
+   "sha256": "0343e233426c8c16d7596a336540beaa30f808a1826c11fb86e615aab891cb1c",
+   "cites": {
+    "drawNearbyMapMeshQuads": {
+     "code": "",
+     "matched": true
+    },
+    "drawShadowMapPasses": {
+     "code": "",
+     "matched": true
+    },
+    "initDefaultViewMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "queryNearbyMapMeshes": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "os-font-text-rendering": {
    "title": "OS font text rendering",
    "topic": "other",
@@ -317,6 +344,7 @@
   }
  },
  "generated": [
-  "docs/README.md"
+  "docs/README.md",
+  "docs/graphics.md"
  ]
 }

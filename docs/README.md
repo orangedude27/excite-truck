@@ -12,5 +12,10 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Everything else
 
 - [Move-record camera follow](move-record-camera-follow.md)
+- [Nearby map-mesh drawing and the shadow-map overlay](nearby-map-mesh-drawing-and-the-shadow-map-overlay.md)
 - [OS font text rendering](os-font-text-rendering.md)
 - [Spotter phrase table](spotter-phrase-table.md)
+
+## From the project's records
+
+- [Graphics](graphics.md)
