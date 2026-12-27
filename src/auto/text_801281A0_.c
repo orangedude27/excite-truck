@@ -372,8 +372,6 @@ s32 regionCapacity(void *region) {
 
 }
 
-/* 1 when value points into this heap's ring buffer, held as the half-open range
- * [buffer[3], buffer[3] + buffer[2]); 0 otherwise. */
 /* Report 1 when value points into this heap's ring buffer, [buffer[3], buffer[3] + buffer[2]), else 0. */ s32 isValueInHeapRingBuffer(void *buffer, u32 value) {
     u32 bufferStart = ((u32 *)buffer)[3];
     s32 result = 0;
