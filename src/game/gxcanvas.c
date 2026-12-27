@@ -13,7 +13,7 @@ extern void gxCanvasCopy32to16(s32,s32,s32,s32,s32,s32,s32,s32);
 extern u8 gDefaultPixelFormat;
 extern u8 lbl_8055D000;
 extern void *taggedMemAlloc(void *, s32);
-void fn_802C2CE8(void *, s32, s32, s8);
+void gxCanvasInit(void *, s32, s32, s8);
 void gxCanvasResetClipRect(void *);
 
 void drawCanvasChar(s32, s32, s32, s32);
@@ -27,7 +27,7 @@ extern void releaseResource(void);
 
 /* One drawing canvas, the object every gxCanvas* routine in this file works
    on.  The one being drawn on is the pointer kept in gxCurrentCanvas
-   (gxCanvasSwitch swaps it); fn_802C2CE8 builds one from scratch. */
+   (gxCanvasSwitch swaps it); gxCanvasInit builds one from scratch. */
 typedef struct GxCanvas {
     /* 0x00 pixel format: 5 keeps 4-byte pixels (rowBytes = width * 4),
      * 6 is no format this build draws, every other value 2-byte RGB565
@@ -35,7 +35,7 @@ typedef struct GxCanvas {
      * alpha nibble when filled.  The drawing code sign-extends it before
      * comparing. */
     u8 format;
-    /* 0x01 flags; fn_802C2CE8 starts a fresh canvas at 0x82.  Bit 0x4 marks
+    /* 0x01 flags; gxCanvasInit starts a fresh canvas at 0x82.  Bit 0x4 marks
      * a canvas that must not be drawn on: the plotters return without
             * writing, and gxCanvasBlitWhole only calls the empty no-draw hook. */
     u8 flags;
@@ -95,24 +95,21 @@ s32 gxCanvasConvert565ToRGBA(s32 rgb565) {
 #define Convert555ToRGBA gxCanvasConvert1555ToRGBA /* one RGB1555 (format 3) pixel -> 0x00RRGGBB word */
 /* Build a canvas of the given size using the default pixel format held in gDefaultPixelFormat (3 in this build). */
 /* Build a GxCanvas at the given address with the given size, using the default pixel format cached from the video mode. */ /* Build a GxCanvas at the given address with the given size, using the default pixel format cached from the video mode. */ void gxCanvasCreateDefault(void *canvas, s32 width, s32 height) {
-    fn_802C2CE8(canvas, width, height, (s8)gDefaultPixelFormat);
+    gxCanvasInit(canvas, width, height, (s8)gDefaultPixelFormat);
 }
 
 #pragma push
 #pragma processor gekko
 #pragma scheduling on
 #pragma opt_common_subs on
-void fn_802C2CE8(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    GxCanvas *c = (GxCanvas *)arg0;
-    s32 bpp;
-    u32 prod = arg1 * arg2;
-    c->format = arg3;
-    c->flags = 0x82;
-    bpp = (arg3 == 5) ? 4 : 2;
-    c->pixels = taggedMemAlloc(&lbl_8055D000, prod * bpp);
-    c->width = arg1;
-    c->height = arg2;
-    c->rowBytes = arg1 * ((arg3 == 5) ? 4 : 2);
+void gxCanvasInit(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
+    s32 prod = arg1 * arg2;
+    ((u8 *)arg0)[1] = 0x82;
+    *(s8 *)arg0 = arg3;
+    *(void **)((u8 *)arg0 + 4) = taggedMemAlloc(&lbl_8055D000, prod * ((arg3 == 5) ? 4 : 2));
+    *(s32 *)((u8 *)arg0 + 8) = arg1;
+    *(s32 *)((u8 *)arg0 + 0xC) = arg2;
+    *(s32 *)((u8 *)arg0 + 0x10) = arg1 * ((arg3 == 5) ? 4 : 2);
     gxCanvasResetClipRect(arg0);
 }
 #pragma pop
@@ -464,14 +461,15 @@ void gxCanvasFillRectRGBA(s32 x0, s32 y0, s32 x1, s32 y1, u32 packedColor) {
 #pragma optimize_for_size off
 void gxCanvasFillRectRGBA4444(s32 x0, s32 y0, s32 x1, s32 y1, u32 color) {
     u32 pixel;
-    u32 packed;
+    s32 packed;
     s32 low;
     s32 width, height, n;
     s32 skip;
     u16 *p;
     if (x1 == x0 || y1 == y0) return;
     if (!gxCanvasClipRect((void *)gxCurrentCanvas, &x0, &y0, &x1, &y1)) return;
-    low = (s32)((color * 8) & 0xF8) >> 4;
+    low = (s32)((color << 3) & 0xF8);
+    low >>= 4;
     width = x1 - x0;
     packed = __rlwinm(color, 29, 20, 23);
     packed = __rlwimi(packed, color, 30, 24, 27);
@@ -1069,12 +1067,8 @@ void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
   }
   sp = (u32 *) gxCanvasGetPixelAddr32((void *) src, sx, sy);
   dp = (u16 *) gxCanvasGetPixelAddr((void *) dst, tx, ty);
-  {
-    s32 st0 = *((s32 *) (((u8 *) src) + 0x10));
-    s32 st1 = *((s32 *) (((u8 *) dst) + 0x10));
-    srcskip = (st0 - (w * 4)) / 4;
-    dstskip = (st1 - (w * 2)) / 2;
-  }
+  srcskip = ((*((s32 *) (((u8 *) src) + 0x10))) - (w * 4)) / 4;
+  dstskip = ((*((s32 *) (((u8 *) dst) + 0x10))) - (w * 2)) / 2;
   if ((*((s8 *) dst)) == 3)
   {
     do
@@ -1100,6 +1094,8 @@ void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
   else
     if ((*((s8 *) dst)) == 4)
   {
+    s32 srcAdd = srcskip * 4;
+    s32 dstAdd = dstskip * 2;
     do
     {
       n = w;
@@ -1115,8 +1111,8 @@ void fn_802C4388(int src, s32 x, s32 y, s32 x2, s32 y2, s32 dst, s32 dx, s32 dy)
         *(dp++) = (((r >> 16) & 0xf800) | ((g >> 21) & 0x7e0)) | (b >> 27);
       }
       while ((--n) > 0);
-      sp += srcskip;
-      dp += dstskip;
+      sp = (u32 *)((u8 *)sp + srcAdd);
+      dp = (u16 *)((u8 *)dp + dstAdd);
     }
     while ((--h) > 0);
   }
