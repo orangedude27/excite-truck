@@ -386,6 +386,15 @@ static inline int is_line_space(int c) {
     return (c < 0 || c >= 256) ? 0 :
         (*(unsigned short *)(*(int *)(table + 8) + c * 2) & 0x100);
 }
+typedef struct OptionCtypeCmpt {
+    char CmptName[8];
+    const unsigned short *ctype_map_ptr;
+} OptionCtypeCmpt;
+static inline int opt_isdigit(int c) {
+    return (c < 0 || c >= 256)
+        ? 0
+        : ((OptionCtypeCmpt *)(*(int *)((char *)&__current_locale + 0x38)))->ctype_map_ptr[c] & 8;
+}
 extern int sOptionSectionNames[];
 extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
@@ -435,17 +444,13 @@ check_invalid:
 
 #pragma dont_inline on
 int optionStringToInt(const char *arg0) {
-int __repair_literal;
-
-    const char *p = skipLeadingWhitespace((char *)arg0);
+    char *p = skipLeadingWhitespace((char *)arg0);
     int isnum = 0;
     int isDigit;
     int c = (signed char)*p;
     int ctypeTable;
-__repair_literal = 0;
 
-
-    if (c < __repair_literal) goto set_invalid;
+    if (c < 0) goto set_invalid;
     if (c < 0x100) goto check_invalid;
 set_invalid:
     isnum = 1;
@@ -453,7 +458,7 @@ check_invalid:
     if (isnum != 0)
         isDigit = 0;
     else {
-        isDigit = *(unsigned short *)((c << 1) + *(int *)((ctypeTable = *(int *)((char *)&__current_locale + 0x38)) + 8)) & 8;
+        isDigit = *(unsigned short *)(*(int *)((ctypeTable = *(int *)((char *)&__current_locale + 0x38)) + 8) + (c << 1)) & 8;
     }
     if (isDigit != 0 || *p == '-')
         return atoi(p);
@@ -464,48 +469,28 @@ extern int Abend_Log(const char *, ...);
 extern double atof(const char *);
 #pragma push
 #pragma opt_lifetimes off
-float optionStringToFloat(const char *arg0)
-{
-  char *p = skipLeadingWhitespace((char *) arg0);
-  unsigned int c = *p;
-  register int ch = (signed char) c;
-  register int value = 0;
-  if (ch < 0)
-  {
-    goto set_invalid;
-  }
-  if (ch < 0x100)
-  {
-    goto check_invalid;
-  }
-  set_invalid:
-  value = 1;
+float optionStringToFloat(const char *arg0) {
+    char *p = skipLeadingWhitespace((char *)arg0);
+    int badChar = 0;
+    int ch = (signed char)*p;
+    unsigned int digitFlag;
+    int ctypeRow;
 
-  check_invalid:
-  switch (value)
-  {
-    case 0:
-      goto lookup;
-
-    default:
-      value = 0;
-      goto test_char;
-
-  }
-
-  lookup:
-  {
-    int table = *((int *) (((char *) (&__current_locale)) + 0x38));
-    value = (*((unsigned short *) ((*((int *) (table + 8))) + (ch * 2)))) & 8;
-  }
-
-  test_char:
-  if (value || (((unsigned char) (c - 0x2d)) <= 1))
-  {
-    return (float) atof(p);
-  }
-
-  return (float) ((unsigned int) optionStringToBool(p));
+    if (ch < 0)
+        goto set_invalid;
+    if (ch < 0x100)
+        goto check_invalid;
+set_invalid:
+    badChar = 1;
+check_invalid:
+    if (badChar != 0)
+        digitFlag = 0;
+    else {
+        digitFlag = *(unsigned short *)(*(int *)((ctypeRow = *(int *)((char *)&__current_locale + 0x38)) + 8) + (ch << 1)) & 8;
+    }
+    if (digitFlag != 0 || *p == '-' || *p == '.')
+        return (float)atof(p);
+    return (float)((unsigned int)optionStringToBool(p));
 }
 #pragma pop
 /* Read one line from the text at *srcPtr into dst for readOptionsFile's BOPT parser: skip leading whitespace (ctype table bit 0x100), copy up to dstCapacity-1 bytes until CR/LF, NUL-terminate, advance the source cursor, and return whether any bytes were copied. */
@@ -738,24 +723,18 @@ check:
 #pragma scheduling on
 #pragma use_lmw_stmw off
 int removeOptionEntry(int value) {
-    int idx = 0;
-    int *p;
-    int entryOffset;
-    goto check;
-loop:
-    entryOffset = idx * 0x38;
-    if (value == *(int *)((char *)p + entryOffset + 0xC)) {
-        p[1] = p[1] - 1;
-        p = (int *)optionsTable;
-        memmove((char *)p + entryOffset + 8,
-                (char *)p + entryOffset + 0x40,
-                (unsigned int)((p[1] - idx) * 0x38));
-        idx--;
+    int i = 0;
+    while (i < ((OptionTable *)optionsTable)->count) {
+        int offset = i * sizeof(OptionEntry);
+        if (value == ((OptionTable *)optionsTable)->entries[i].section) {
+            ((OptionTable *)optionsTable)->count--;
+            memmove((char *)optionsTable + offset + 8,
+                    (char *)optionsTable + offset + 8 + sizeof(OptionEntry),
+                    (((OptionTable *)optionsTable)->count - i) * sizeof(OptionEntry));
+            i--;
+        }
+        i++;
     }
-    idx++;
-check:
-    p = (int *)optionsTable;
-    if (idx < p[1]) goto loop;
 }
 #pragma pop
 extern char lbl_8042F558[], lbl_8032BAC8[];
