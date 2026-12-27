@@ -343,9 +343,9 @@ void initQuitHotkeyCreditsItem(void *itemRaw) {
 }
 
 #pragma scheduling invalid_target
-/* Construct the credits object: install its vtable, clear the state word, publish it as sCreditsObject. */ void initCreditsObject(void *obj) {
-    /* Construct the credits/timer object: install its vtable at +0, clear the
-     * state word at +0x14, and publish it as the current object sCreditsObject. */
+/* Construct the credits/timer object: install its vtable at +0, clear the state word at +0x14,
+ * and publish it as the current object sCreditsObject. */
+void initCreditsObject(void *obj) {
     extern char lbl_803466D8[];
     *(void **)obj = lbl_803466D8;
     *(int *)((char *)obj + 0x14) = 0;
