@@ -543,7 +543,7 @@ extern "C" void* ThrowTracker_create(void*, s32, s32);
 extern "C" void* SpinTracker_create(void*, s32, s32);
 extern "C" void* CloseCallTracker_create(void*, s32, s32, void*);
 extern "C" void* DriftTracker_create(void*, s32, s32, void*);
-extern "C" void* fn_801582A4(void*, s32, s32, void*);
+extern "C" void* AirTracker_create(void*, s32, s32, void*);
 extern "C" void* TrackerArray_push(void*, s32*);
 extern "C" void* createCounterSoundHolder(void*, s32, s32, s32);
 extern "C" void bonusGroupNoopResetHook(void*);
@@ -575,7 +575,7 @@ extern "C" void* BonusGroup_create(s32 configPtr, s32 courseIndex, s32 initValue
         void* tracker;
         tracker = operatorNew(0x27C, (void*)(allocLabels + 0x570));
         if (tracker != 0) {
-            tracker = fn_801582A4(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
+            tracker = AirTracker_create(tracker, configPtr, courseIndex, *(void**)(group + 0x50));
         }
         airTracker = tracker;
         TrackerArray_push(group + 4, (s32*)&airTracker);
@@ -1198,7 +1198,7 @@ extern "C" void* DriftTracker_create(void* arg0, s32 arg1, s32 arg2, void* arg3)
 extern "C" char lbl_8032F184[];
 extern "C" f32 lbl_80561774;
 extern "C" f32 lbl_80561770;
-extern "C" void* fn_801582A4(void* self, s32 arg1, s32 arg2, void* arg3) {
+extern "C" void* AirTracker_create(void* self, s32 arg1, s32 arg2, void* arg3) {
     struct Tail {
         u8 pad244[0x244];
         s32 field244;
