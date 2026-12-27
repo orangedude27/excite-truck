@@ -1503,11 +1503,11 @@
   "tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor": {
    "title": "Tagged debug heap: allocation sources, ring free and the MemStream cursor wrappers",
    "topic": "other",
-   "by": "api-qwen4-p1-high-2",
+   "by": "api-qwen4-p2-high-1",
    "file": "docs/tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md",
-   "updated_at": 1798367446.2763133,
+   "updated_at": 1798371618.2470062,
    "open_to_agents": true,
-   "sha256": "3127c60a710bfca1639ed4d8469ca7b414e0e47893dfa3c8b953f2308d9fba76",
+   "sha256": "95c560ae7840b38b41f45fb2938b40132dc684d0e9cc0423f37bdc7eccac49fc",
    "cites": {
     "MemFreeRing": {
      "code": "",
