@@ -1022,7 +1022,7 @@ check:
 }
 
 #pragma opt_lifetimes off
-void beginCarWaveDraw(int arg0) {
+void beginCarWaveDraw(int carIndex) {
     extern int gCarEffectEntries;
     extern unsigned char gUseFixedWaveAngle, gSavedScaleOnFlag;
     extern float sFloatZero, sEffectHalf, sUnity;
@@ -1038,52 +1038,56 @@ void beginCarWaveDraw(int arg0) {
     extern int setModelColor(int);
     extern void getViewScaleRange(int *, int *, int *);
     extern void setViewScaleRange(float, float, float);
-    int obj;
+    int carOrTint;
     unsigned char green;
     unsigned char red;
     unsigned char blue;
-    float delta;
-    float angle;
-    float wave;
-    float angleValue;
-    float result;
-    int angleBelowLimit;
-    int angleWithinLimit;
-    int active;
-    char *state;
-    state = (char *)(gCarEffectEntries + arg0 * 0x108);
-    obj = GetCarSnapshot(arg0);
-    delta = readFrameTime();
-    if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon)) {
+    float frameDelta;
+    float waveAngle;
+    float waveOffset;
+    float wrappedAngle;
+    float waveScale;
+    int angleUnderMax;
+    int anglePastPhase;
+    int waveActive;
+    char *entry;
+    /* Begin one car's wave draw: randomize the effect entry's tint color when the frame
+       delta is meaningful, advance the wave phase, compute the wave scale from the car's
+       angle, then save the model color, view scale range and scale-on flag (gSavedTintDrawState,
+       gSavedScaleOnFlag) and apply the wave's view scale range. endWaveDraw restores the saved state. */
+    entry = (char *)(gCarEffectEntries + carIndex * 0x108);
+    carOrTint = GetCarSnapshot(carIndex);
+    frameDelta = readFrameTime();
+    if (!((float)__fabs(frameDelta) <= *(float *)(void *)&s_floatEpsilon)) {
         red = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0x8C, 0xFF);
         green = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xFA, 0xFF);
         blue = (unsigned char)((int (*)(int, int, int))randomIntInRange)(0, 0xF0, 0xFF);
-        *(int *)(state + 0xE8) = (int)(0xFF000000u | ((unsigned int)blue << 16) | ((unsigned int)green << 8) | (unsigned int)red);
+        *(int *)(entry + 0xE8) = (int)(0xFF000000u | ((unsigned int)blue << 16) | ((unsigned int)green << 8) | (unsigned int)red);
     }
-    angle = *(float *)((char *)obj + 0x4C);
-    if (gUseFixedWaveAngle != 0) angle = sFixedWaveAngle;
-    if (*(float *)(state + 0xE4) > sEffectHalf)
-        *(float *)(state + 0xE4) = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
+    waveAngle = *(float *)((char *)carOrTint + 0x4C);
+    if (gUseFixedWaveAngle != 0) waveAngle = sFixedWaveAngle;
+    if (*(float *)(entry + 0xE4) > sEffectHalf)
+        *(float *)(entry + 0xE4) = randFloatBetween(sWaveScaleMin, sWaveScaleMax);
     else
-        *(float *)(state + 0xE4) += sWavePhaseStep * delta;
-    wave = sFloatZero;
-    if (!((float)__fabs(delta) <= *(float *)(void *)&s_floatEpsilon))
-        wave = sWaveAmplitude * (float)(int)randFloatBetween(wave, sUnity);
-    angleBelowLimit = angle < sWaveAngleMax;
-    active = 1;
-    if (angleBelowLimit != 0) {
-        angleValue = (float)fmodThunk(angle, sWaveAnglePeriod);
-        angleWithinLimit = angleValue > sWavePhaseStep;
-        if (angleWithinLimit == 0)
-            active = 0;
+        *(float *)(entry + 0xE4) += sWavePhaseStep * frameDelta;
+    waveOffset = sFloatZero;
+    if (!((float)__fabs(frameDelta) <= *(float *)(void *)&s_floatEpsilon))
+        waveOffset = sWaveAmplitude * (float)(int)randFloatBetween(waveOffset, sUnity);
+    angleUnderMax = waveAngle < sWaveAngleMax;
+    waveActive = 1;
+    if (angleUnderMax != 0) {
+        wrappedAngle = (float)fmodThunk(waveAngle, sWaveAnglePeriod);
+        anglePastPhase = wrappedAngle > sWavePhaseStep;
+        if (anglePastPhase == 0)
+            waveActive = 0;
     }
-    result = sFloatZero;
-    if (active != 0) result = sWaveScaleFactor * *(float *)(state + 0xE4) - wave;
-    obj = *(int *)(state + 0xE8);
+    waveScale = sFloatZero;
+    if (waveActive != 0) waveScale = sWaveScaleFactor * *(float *)(entry + 0xE4) - waveOffset;
+    carOrTint = *(int *)(entry + 0xE8);
     gSavedScaleOnFlag = setViewRangeEnabled(1);
-    gSavedTintDrawState[0] = setModelColor(obj);
+    gSavedTintDrawState[0] = setModelColor(carOrTint);
     getViewScaleRange(&gSavedTintDrawState[1], &gSavedTintDrawState[2], &gSavedTintDrawState[3]);
-    setViewScaleRange(result, sTintScaleRange + result, sUnity);
+    setViewScaleRange(waveScale, sTintScaleRange + waveScale, sUnity);
 }
 #pragma opt_lifetimes reset
 // Restore the draw state saved by beginCarWaveDraw: model colour,
