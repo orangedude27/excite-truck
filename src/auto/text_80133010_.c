@@ -134,14 +134,13 @@ extern void registerIdentCallback(void (*)(int, int));
 extern void *memmove(void *, const void *, unsigned int);
 #pragma scheduling invalid_target
 /* Allocate the OptionTable, reset its count / staged entries / reload-callback slots, load "default.opt", register the 'OPTs' memcard record and the identity-cleared callback. */ void optionsInit(void) {
-    /* Initialize the options table, load default options, and register save/load callbacks. */
     void *table;
     optionsInited = 1;
     table = operatorNew(sizeof(OptionTable), strOptionsFile);
     optionsTable = (int)table;
-    *(int *)((char *)table + 4) = 0;
+    ((OptionTable *)table)->count = 0;
     stagedEntryCount = 0;
-    reloadCallbackSlots[1] = 0;
+    reloadCallbackSlots[1] = 0;  /* clear the call-back field of each of the 8 {name, callback} slots */
     reloadCallbackSlots[3] = 0;
     reloadCallbackSlots[5] = 0;
     reloadCallbackSlots[7] = 0;
