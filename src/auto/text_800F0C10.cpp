@@ -89,7 +89,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail8SeqSoundFi(void* seqSoun
         if (ourPriority < otherPriority) break;
         cursor = *(u32 *)cursor;
     }
-    if (seqSound == 0) Panic__Q26nw4hbm2dbFPCciPCce(sLinkListFile, 0x233, sNullPtrMsg);
+    if (seqSound == 0) Panic__Q26nw4hbm2dbFPCciPCce(roLinkListFile, 0x233, roNullPtrMsg);
     void* insertPoint = (void*)cursor;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((unsigned char*)priorityList + 4, &insertPoint, linkNode);
 }
