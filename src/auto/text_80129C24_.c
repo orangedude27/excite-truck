@@ -47,7 +47,7 @@ void initAllRngSlots(void) {
 #pragma small_data off
 extern char lbl_804223F8[];
 #pragma pop
-extern int fn_80129E34(void *, int, int);
+extern void fn_80129E34(void *, int, int);
 extern int isDirectToTrackOptionSet(void);
 extern int Abend_Log(const char *, int, int, int);
 extern char lbl_8032A5C0[];
@@ -108,7 +108,7 @@ extern double lbl_80561268, lbl_80561278, lbl_80561280, lbl_80561290, lbl_805612
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-int fn_80129E34(void *arg0, int arg1, int arg2)
+void fn_80129E34(void *arg0, int arg1, int arg2)
 {
   RngState *rng = (RngState *)arg0;
   int a = (int)(float)fmodThunk((float)arg1 / lbl_80561260, lbl_80561268) + 2;
