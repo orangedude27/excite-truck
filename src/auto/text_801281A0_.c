@@ -14,8 +14,8 @@ extern char heapVerboseFlag;
 /* lbl_802F8E40: the four allocation-source names, indexed by the source id stored at
    heap block header +0x30 -- 0 "new[]", 1 "MemAlloc", 2 "MemAllocPhys", 3 "new". */
 __declspec(section ".data") extern u32 lbl_802F8E40;
-/* lbl_80559968: the string "unknown", the name for an out-of-range source id. */
-extern u32 lbl_80559968;
+/* sUnknownSourceName: the string "unknown", the name for an out-of-range source id. */
+extern u32 sUnknownSourceName;
 extern char sMemVerifyAllFails[];
 extern char sMemBeginTag[];
 extern u8 gHeapEnabled;
@@ -57,7 +57,7 @@ extern void *memset(void *, int, unsigned long);
     names[2] = *cursor++;
     names[3] = *cursor;
     if (sourceId >= 0 && (u32)sourceId < 4) return (u32)names[sourceId];
-    return (u32)&lbl_80559968; /* "unknown" */
+    return (u32)&sUnknownSourceName; /* "unknown" */
 }
 #pragma scheduling off
 /* Round value up to the next multiple of alignment (alignment is a power of two). */ s32 alignUp(s32 value, s32 alignment) {
@@ -72,7 +72,7 @@ extern void *memset(void *, int, unsigned long);
 
 extern char sMemBeginTag[];
 extern u32 lbl_802F8E40;
-extern u32 lbl_80559968;
+extern u32 sUnknownSourceName;
 extern char sMemVerifyAllFails[];
 #pragma scheduling invalid_target
 int initHeapManager(void) {
