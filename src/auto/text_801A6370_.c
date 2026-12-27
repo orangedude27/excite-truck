@@ -9,7 +9,7 @@ extern void noopTaskInitializer(void);
 extern char sNetCarPtabTag[];
 extern char sNetCarVTable[];
 extern int gFrameCount;
-extern float lbl_80562434;
+extern float twoSecondsConst;
 extern int getRacePhase(void);
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
@@ -246,7 +246,7 @@ int cameraMoveHasTimeLeft(void *arg0) {
     int state = *(int *)((char *)arg0 + 0x2704);
     self = (char *)arg0;
     if (state > 0) {
-        ret = ticksToSeconds(gFrameCount, (*(int **)(self + 0x2700))[1]) > lbl_80562434;
+        ret = ticksToSeconds(gFrameCount, (*(int **)(self + 0x2700))[1]) > twoSecondsConst;
     } else {
         ret = 0;
         if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)(self + 0x277C) > 0x7D0)) {
