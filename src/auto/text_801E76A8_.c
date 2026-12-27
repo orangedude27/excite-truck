@@ -7,7 +7,7 @@ extern void drawFifoTriangles(int, int, int, int);
 extern void freeNewArrayBlock(void *);
 extern void fn_80128668(void *);
 #pragma small_data off
-extern char lbl_80339B90[];
+extern char sGenericDrawListTag[];
 typedef struct { void *verts; int vertCount; int vertCapacity; void *idxs; int idxCount; int idxCapacity; } DrawList;
 void drawGenericDrawList();
 void addDrawListVertex(void *, int, int, float, float, float, float, float);
@@ -77,7 +77,7 @@ void addDrawListVertex(void *drawList, int id, int emit, float x, float y, float
 void *createGenericDrawList(int capacity) {
     void *drawList;
 
-    drawList = operatorNew(0x18, lbl_80339B90);
+    drawList = operatorNew(0x18, sGenericDrawListTag);
     if (drawList != 0) {
         initGenericDrawList(drawList, capacity);
     }
