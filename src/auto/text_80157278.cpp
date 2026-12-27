@@ -2633,7 +2633,7 @@ extern "C" f32 JumpComboTracker_update(void *trackerArg, const void *player) {
     *(u8 *)(p + 0x26c) = 0;
     *(f32 *)(p + 0x254) = floatMax(0.0f, timer);
     if (getCarStateCounter((void *)player) == 0 && self->v37() == 0) {
-        *(f32 *)(p + 0x254) = floatMax(*(f32 *)(p + 0x254), lbl_8056179C);
+        *(f32 *)(p + 0x254) = floatMax(*(f32 *)(p + 0x254), BONUS_MIN_TIME);
     }
     scoredValue = F32_ZERO;
     atLastRecord = 0;
