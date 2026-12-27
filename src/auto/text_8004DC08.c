@@ -16,10 +16,10 @@ extern int lbl_8055DA44;
 extern unsigned int lbl_800030F0;
 extern void *memcpy(void *, const void *, unsigned int);
 extern void ICFlashInvalidate(void);
-extern int lbl_8055DA44;
-extern unsigned int lbl_800030F0;
-extern void *memcpy(void *, const void *, unsigned int);
-extern void ICFlashInvalidate(void);
+                        
+                                 
+                                                        
+                                    
 extern void* memset(void*, int, unsigned int);
 extern unsigned int strlen(const char*);
 extern char* strcpy(char*, const char*);
