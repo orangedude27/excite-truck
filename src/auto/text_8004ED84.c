@@ -59,7 +59,7 @@ extern unsigned short fontEncode; // OSGetFontEncode()'s cached encoding; 0xFFFF
 extern void *FontParseString;          // the string parser the font functions call: ParseStringS or ParseStringW
 extern int *fontDataSjis;           // FontDataSjis: the SJIS font OSInitFont() loaded
 extern int *fontDataAnsi;           // FontDataAnsi: the ANSI font OSInitFont() loaded
-extern unsigned short lbl_803049F0[];
+extern unsigned short ansiGlyphTable[];
 extern unsigned short lbl_80304B70[];
 extern int ReadFont();
 extern char *ParseStringS(int, char *, int **, int *);
@@ -377,7 +377,7 @@ u32 GetFontCode(u16 encode, u16 code) {
 
     if (encode == 1) {
         if (code >= 0x20 && code <= 0xDF) {
-            return lbl_803049F0[code - 0x20];
+            return ansiGlyphTable[code - 0x20];
         } else if (code > 0x889E && code <= 0x9872) {
             tmp = ((code >> 8) - 0x88) * 0xBC;
             trail = code & 0xFF;
@@ -684,7 +684,7 @@ int OSLoadFont(int fontBuffer, int fontInfo) {
     return result;
 }
 
-extern unsigned short lbl_803049F0[];
+extern unsigned short ansiGlyphTable[];
 extern unsigned short lbl_80304B70[];
 extern int *fontDataSjis;
 extern int *fontDataAnsi;
