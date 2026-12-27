@@ -289,6 +289,7 @@ void fn_8019321C(void *arg0, void *arg1, const void *arg2)
   stack[0] = ox;
   stack[1] = oy;
 }
+#pragma pop
 #pragma processor reset
 extern float gLevelMax, lbl_80562148;
 #pragma push
