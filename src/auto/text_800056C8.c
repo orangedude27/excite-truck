@@ -75,7 +75,7 @@ extern s32 dashboardVolumeHandle;
 extern s32 dispatchPlayerOverlayHandler(s32, s32, s32);
 
 /* --- HUD overlay manager -------------------------------------------------
- * gOverlayManager is the game's one static HUD overlay manager.  fn_80005C88
+ * gOverlayManager is the game's one static HUD overlay manager.  buildHudOverlays
  * fills it with the overlay objects it builds by name (the names are the
  * strings in the table at overlayNameTable: "IntroOverlay", "RacingOverlay",
  * ...), selectPlayerHudOverlays picks each frame which overlay every player's HUD shows
@@ -85,7 +85,7 @@ extern s32 dispatchPlayerOverlayHandler(s32, s32, s32);
  * sRaceState points at the per-session state block at sSessionModeBlock.
  * The overlays' own vtables (postRaceOverlayVtable .. closureOverlayVtable, one per class) answer
  * slot 0x14 with "take the screen", 0x18 with "give it back", 0x1C with the init
- * fn_80005C88 runs right after storing the vtable (and resetHudOverlays runs again to
+ * buildHudOverlays runs right after storing the vtable (and resetHudOverlays runs again to
  * reset them), 0x20/0x24/0x2C with their per-frame update calls (0x2C also gets
  * the player index), 0x28 with a state byte and 0x38 with a "finished" byte. */
 typedef struct OverlayEntry { /* manager + 0x10, one per player */
@@ -455,7 +455,7 @@ extern u8 lbl_802FB640[], lbl_802FB650[], lbl_802FB65C[];
 #pragma optimize_for_size on
 #pragma use_lmw_stmw off
 #pragma scheduling 603
-extern "C" void fn_80005C88(void) {
+extern "C" void buildHudOverlays(void) {
     struct Dummy {
         virtual void v0() = 0; virtual void v1() = 0;
         virtual void v2() = 0; virtual void v3() = 0;
@@ -1204,7 +1204,7 @@ extern f32 effectsVolumeSetting; /* the "effects_volume" setting; startup reads 
  * number of players this session has, registers the "dashboard" sound group by
  * name (its handle is dashboardVolumeHandle, which resetHudOverlays brings back to full
  * volume), reads the saved "effects_volume" with 1.0 as its default, clears the
- * mode flags (resetSessionModeFlags) and builds the HUD overlay managers (fn_80005C88)
+ * mode flags (resetSessionModeFlags) and builds the HUD overlay managers (buildHudOverlays)
  * that resetHudOverlays then resets to their starting state.  The current mode's
  * master object gets its slot-0xF8 hook, the same one shutdownGameManagers calls on the
  * way out.
@@ -1251,7 +1251,7 @@ extern f32 effectsVolumeSetting; /* the "effects_volume" setting; startup reads 
     dashboardVolumeHandle = allocMixerVolumeHandle((u8 *)names + 0x1F8);     /* the "dashboard" sound group */
     LoadFloatOption(4, (u8 *)names + 0x204, &effectsVolumeSetting);  /* saved "effects_volume", else 1.0 */
     resetSessionModeFlags();                        /* the session's mode flags off */
-    fn_80005C88();                        /* build the HUD overlay managers */
+    buildHudOverlays();                        /* build the HUD overlay managers */
     setupSplitScreenLayouts(SESSION->playerCount);    /* the count shutdownGameManagers walks later */
     createHudOverlayWidgets();
     ((ModeMaster *)getArenaMaster())->hook();
@@ -1274,13 +1274,13 @@ extern void *memset(void *, int, unsigned int);
 #pragma cplusplus on
 /* shutdownGameManagers - tear the game's managers down (the reverse of startupGameManagers).
  *
- * The managers sit in the table at gOverlayManager that fn_80005C88 builds and
+ * The managers sit in the table at gOverlayManager that buildHudOverlays builds and
  * resetHudOverlays walks every frame: one object per entry at +0x18, +0x28 ...
  * (((s32 *)sRaceState)[5] of them - the count setupSplitScreenLayouts was handed at
  * startup) plus the singletons at +0x0, +0x4, +0x8, +0xC and +0x50 .. +0x60.
  * Each is dropped through the shared base class's release(1), and the table is
  * zeroed afterwards.  A manager installed over the +0x5C entry (existingResultsOverlay,
- * set before fn_80005C88 runs) gets its own slot-0x10 hook instead of being
+ * set before buildHudOverlays runs) gets its own slot-0x10 hook instead of being
  * released.  The calls at the end shut down the subsystems startupGameManagers
  * started up, the last of them the mode master's own teardown.
  */
@@ -1291,7 +1291,7 @@ extern void *memset(void *, int, unsigned int);
         virtual void release(s32) = 0;
     };
     /* the manager existingResultsOverlay can install over the table's +0x5C entry;
-     * fn_80005C88 calls its slot 0xC when it takes it over */
+     * buildHudOverlays calls its slot 0xC when it takes it over */
     struct InstalledManager {
         virtual void v0() = 0;
         virtual void v1() = 0;
@@ -1465,9 +1465,9 @@ extern "C" void setSoundGroupVolume(s32, f32);
 extern "C" void resetHudPaneStates(void);
 extern "C" void resetMessageState(void);
 extern "C" void resetSessionModeFlags(void);
-/* Puts the HUD overlays back the way fn_80005C88 built them.
+/* Puts the HUD overlays back the way buildHudOverlays built them.
  *
- * Runs every overlay's init - vtable slot 0x1C, the one fn_80005C88 calls right after it
+ * Runs every overlay's init - vtable slot 0x1C, the one buildHudOverlays calls right after it
  * hands a freshly built overlay its vtable - on the intro overlay, the race's Results- and
  * ClosureOverlay, and on the Arena-, PreRace- and PostRaceOverlay when this mode has them.
  * It then does the same for every player's own RacingOverlay and, as it goes, forgets which
@@ -1486,7 +1486,7 @@ extern "C" void resetHudOverlays(void) {
         virtual void v2();
         virtual void show();  /* +0x14: take the screen */
         virtual void hide();  /* +0x18: give the screen back */
-        virtual void init();  /* +0x1C: the ctor fn_80005C88 runs on a built overlay */
+        virtual void init();  /* +0x1C: the ctor buildHudOverlays runs on a built overlay */
     };
     OverlayManager *overlayMgr;
     Overlay *hudOverlay;
