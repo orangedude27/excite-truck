@@ -77,7 +77,7 @@ struct PropertyReader802640C4 {
 #pragma pop
 
 /* lbl_80346338 is the credits module's string/descriptor table (.data):
- *   +0x000 "credits.bik"  - the credits movie; lbl_8055C450 is a char* pointing at it
+ *   +0x000 "credits.bik"  - the credits movie; creditsMovieName is a char* pointing at it
  *   +0x02C a 15-word float descriptor (the symbol lbl_80346364, copied by buildCreditsPage)
  *   +0x068 "credits.val"   - the value table holding the credits page
  *   +0x074 "credits: failed to push my movie (%s) onto the stack!"
@@ -96,7 +96,7 @@ enum {
 };
 
 extern char lbl_80346338[];      /* credits string table, see above */
-extern int lbl_8055C450;         /* char* -> "credits.bik" in the string table */
+extern int creditsMovieName;         /* char* -> "credits.bik" in the string table */
 extern unsigned char creditsSkipFlag; /* set while the credits may be skipped (read by creditsAdvanceRequested) */
 
 extern int getActiveSongId(void);
@@ -120,7 +120,7 @@ extern void *Credits_DestroyPage(void *, int);
 #pragma cplusplus on
 /* Starts the credits sequence.
  *
- * Pushes the credits movie (lbl_8055C450 -> "credits.bik") onto the movie stack, opens the
+ * Pushes the credits movie (creditsMovieName -> "credits.bik") onto the movie stack, opens the
  * "credits.val" table and hands the entry named "credits_page" to showCreditsPage, which builds
  * the credits_page_items list and posts the request that shows them, then pops the movie
  * again.  The music song is switched to 1 for the walk and restored at the end; fadeOut and
@@ -148,8 +148,8 @@ extern "C" void startCredits(int fadeOut, unsigned char skip, int fadeIn) {
     }
     valList = getQuietValueFile((void *)(base + CREDITS_VAL_NAME));
     if (valList != 0) {
-        if (queueSingleMovieByName(lbl_8055C450) == 0) {
-            Abend_Panic(base + CREDITS_PUSH_FAIL_MSG, lbl_8055C450);
+        if (queueSingleMovieByName(creditsMovieName) == 0) {
+            Abend_Panic(base + CREDITS_PUSH_FAIL_MSG, creditsMovieName);
         }
         startFadeIn();
         buildCreditsPage(pageObj);
