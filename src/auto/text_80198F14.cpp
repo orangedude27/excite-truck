@@ -4695,9 +4695,9 @@ extern "C" void testCapsuleShapeContact(void* shape) {
     struct V3 {
         f32 x, y, z;
     };
-    V3 frontPoint;
-    V3 backPoint;
-    V3 zeroDir;
+    Vec frontPoint;
+    Vec backPoint;
+    Vec zeroDir;
     u8* transform = *(u8**)((u8*)shape + 0xC);
     f32 extent = *(f32*)((u8*)shape + 0x28);
     Vec axis = *(Vec*)(transform + 0x18);
