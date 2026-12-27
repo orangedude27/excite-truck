@@ -1,3 +1,4 @@
+// Spotter phrase-table initializer: fills the 129-entry UnkEntry table at lbl_80435EE8.
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 typedef struct {
