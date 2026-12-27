@@ -57,7 +57,7 @@ that supplies the source's `+0x34` vector and `+0x24` range.
 
 ## Sphere–sphere contacts
 
-[resolveSphereContact](../src/auto/text_80198F14.cpp "[[resolveSphereContact]]") runs [fn\_8019AA34](../src/auto/text_80198F14.cpp "[[fn_8019AA34]]") on two shapes' world positions (`+0x34`)
+[resolveSphereContact](../src/auto/text_80198F14.cpp "[[resolveSphereContact]]") runs [resolveSphereOverlap](../src/auto/text_80198F14.cpp "[[resolveSphereOverlap]]") on two shapes' world positions (`+0x34`)
 and radii (`+0x24`). On overlap it normalizes the separation (with the y component
 scaled by `lbl_80562300`, a gravity-flattening factor), picks a contact point offset by
 `lbl_80562318 * (rA + len − rB)`, and hands point/normal/depth to

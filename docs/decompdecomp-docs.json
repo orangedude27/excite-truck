@@ -242,6 +242,57 @@
     }
    }
   },
+  "car-effect-table-per-car-effect-slots-exhaust-value-files-an": {
+   "title": "Car effect table: per-car effect slots, exhaust value files and model effect feature queries",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/car-effect-table-per-car-effect-slots-exhaust-value-files-an.md",
+   "updated_at": 1798411913.076652,
+   "open_to_agents": true,
+   "sha256": "8a094bccfdb01d2cf6d163c489387fe9430e561b917a42aad45f7047013fb50d",
+   "cites": {
+    "buildEngineSmokeTracks": {
+     "code": "",
+     "matched": true
+    },
+    "constructCarEffectEntry": {
+     "code": "",
+     "matched": true
+    },
+    "destroyCarEffectEntry": {
+     "code": "",
+     "matched": true
+    },
+    "getModelEffectVector": {
+     "code": "",
+     "matched": true
+    },
+    "getModelFeatureVector": {
+     "code": "",
+     "matched": true
+    },
+    "getSceneObjectByName": {
+     "code": "",
+     "matched": true
+    },
+    "initCarEffectTable": {
+     "code": "",
+     "matched": true
+    },
+    "loadCarEffectEntry": {
+     "code": "",
+     "matched": true
+    },
+    "loadCarEffectItems": {
+     "code": "",
+     "matched": true
+    },
+    "queryCarEffectItemValue": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "car-layout-resources-loading-bone-links-wheels-and-the-resou": {
    "title": "Car layout resources: loading, bone links, wheels and the resource list",
    "topic": "mechanics",
@@ -1980,7 +2031,7 @@
    "file": "docs/shape-contact-probes-and-the-push-out-solver.md",
    "updated_at": 1798411486.5671048,
    "open_to_agents": true,
-   "sha256": "7bb9f72b654e6ae36b0883a5f7c504c48ba27665400a41c1c50a932193d317c2",
+   "sha256": "b8d709adf2b33e174eec3ce6fb2b1c42e91bb53ae665859cd0655c86f86c9514",
    "cites": {
     "aimShapeRadiusAtObject": {
      "code": "",
@@ -2002,7 +2053,7 @@
      "code": "",
      "matched": true
     },
-    "fn_8019AA34": {
+    "resolveSphereOverlap": {
      "code": "",
      "matched": false
     },
