@@ -19,7 +19,7 @@ extern int lbl_8055F4C4;
  * registry. The globals lbl_8055F4C0/C4 and jumpCamUnitState are only written here
  * (0x7B = 123 at jumpCamUnitState+4); their readers were not identified in this pass. */
 void initJumpCamCircles(void) {
-    fn_8000D838(&jumpCamStaticDtorRecord);
+    registerStaticDtor(&jumpCamStaticDtorRecord);
     lbl_8055F4C0 = 0xFFFF0000;
     *(int *)(jumpCamUnitState + 4) = 0x7B;
     *(int *)(jumpCamUnitState + 0) = 0;
