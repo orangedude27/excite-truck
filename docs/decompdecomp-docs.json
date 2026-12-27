@@ -848,6 +848,33 @@
     }
    }
   },
+  "metrotrk-debug-nub-exi-window-handshake-and-event-delivery": {
+   "title": "MetroTRK debug nub: EXI-window handshake and event delivery",
+   "topic": "other",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/metrotrk-debug-nub-exi-window-handshake-and-event-delivery.md",
+   "updated_at": 1798366250.8602805,
+   "open_to_agents": true,
+   "sha256": "f26d66ec6d221fd48c5ceb51a41482c756133bd8d8a3d07214450315787eaf53",
+   "cites": {
+    "TRKConstructEvent": {
+     "code": "",
+     "matched": true
+    },
+    "TRKGetNextEvent": {
+     "code": "",
+     "matched": true
+    },
+    "TRKInitializeNub": {
+     "code": "",
+     "matched": false
+    },
+    "TRKPostEvent": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "move-record-camera-follow": {
    "title": "Move-record camera follow",
    "topic": "other",

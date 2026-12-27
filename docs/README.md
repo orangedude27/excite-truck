@@ -33,6 +33,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Disc relaunch boot path: \_\_ESRelaunchTitle, fn\_8004E538 and the hand-off to the next image](disc-relaunch-boot-path-esrelaunchtitle-fn-8004e538-and-the.md)
 - [Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute](game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi.md)
 - [KPAD: Wii Remote pointer and accelerometer input](kpad-wii-remote-pointer-and-accelerometer-input.md)
+- [MetroTRK debug nub: EXI-window handshake and event delivery](metrotrk-debug-nub-exi-window-handshake-and-event-delivery.md)
 - [Move-record camera follow](move-record-camera-follow.md)
 - [Nearby map-mesh drawing and the shadow-map overlay](nearby-map-mesh-drawing-and-the-shadow-map-overlay.md)
 - [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
