@@ -414,7 +414,7 @@ extern "C" void initTrackEffectEmitter(void *out, unsigned char *config) {
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma scheduling invalid_target
-extern "C" void registerTrackEffect(void *arg0) {
+extern "C" void registerTrackEffect(void *scriptObject) {
     class Obj {
     public:
         virtual const char *name();
@@ -481,7 +481,7 @@ extern "C" void registerTrackEffect(void *arg0) {
 
     table = kFsRectTabName;
     record = gTrackEffectTable + gTrackEffectCount * 0x78;
-    obj = (Obj *)arg0;
+    obj = (Obj *)scriptObject;
     defaultVec.x = 0.0f;
     defaultVec.y = 0.0f;
     defaultVec.z = 0.0f;
