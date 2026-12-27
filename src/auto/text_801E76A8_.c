@@ -90,7 +90,8 @@ void *deleteGenericDrawListThunk(void *drawList) {
     return dtGenericDrawList(drawList, 1);
 }
 
-/* Tail-call thunk forwarding to addDrawListVertex. */ void addDrawListVertexThunk(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
+/* Tail-call thunk forwarding to addDrawListVertex. */
+void addDrawListVertexThunk(void *buf, int id, int emit, float x, float y, float z, float u, float v) {
     addDrawListVertex(buf, id, emit, x, y, z, u, v);
 }
 
