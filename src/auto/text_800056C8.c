@@ -444,7 +444,7 @@ extern void *existingResultsOverlay;
 extern void *arenaIntroOverlayVtable[];
 extern void *introOverlayVtable[];
 extern void *interludeOverlayVtable[];
-extern void *lbl_802FB318[];
+extern void *preRaceOverlayVtable[];
 extern void *lbl_802FB408[];
 extern void *lbl_802FB440[];
 extern void *lbl_802FB520[];
@@ -497,7 +497,7 @@ extern "C" void fn_80005C88(void) {
     if (shouldShowPreRaceOverlay() != 0) {
         object_3 = operatorNew(8, (const char *)(strings + 0xE8));
         if (object_3 != 0) {
-            *(void **)object_3 = lbl_802FB318;
+            *(void **)object_3 = preRaceOverlayVtable;
             ((u8 *)object_3)[4] = 0;
             ((u8 *)object_3)[5] = 0;
             requestPhysicsMode(0x1000, 0);
