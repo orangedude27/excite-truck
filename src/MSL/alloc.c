@@ -66,7 +66,7 @@ void SubBlock_merge_next(SubBlock *pBlock, SubBlock **pStart) {
 
 /* ---------- malloc / free (game-region clones) ---------- */
 extern unsigned char sPoolInitialized;   /* s_initialized */
-extern unsigned char lbl_8035BB58[]; /* static pool (0x34 bytes) */
+extern unsigned char sHeapPool[]; /* static pool (0x34 bytes) */
 
 void* malloc(unsigned long size) {
     /* Petari's malloc_pool_obj + get_malloc_pool() + my_pool_alloc.
@@ -77,17 +77,17 @@ void* malloc(unsigned long size) {
     if (size == 0) return NULL;
 
     if (sPoolInitialized == 0) {
-        memset(lbl_8035BB58, 0, 0x34);
+        memset(sHeapPool, 0, 0x34);
         sPoolInitialized = 1;
     }
 
     if (size > (unsigned long)0xFFFFFFCF) return NULL;
     /* The rest is the inline my_pool_alloc body; we author it as a call to
      * an external my_pool_alloc helper to keep this file readable. */
-    return my_pool_alloc(lbl_8035BB58, size);
+    return my_pool_alloc(sHeapPool, size);
 }
 
 void free(void* ptr) {
-    my_pool_free(lbl_8035BB58, ptr);
+    my_pool_free(sHeapPool, ptr);
 }
 

@@ -4,7 +4,7 @@
 #include <types.h>
 #include <macros.h>
 
-extern unsigned char lbl_8035BB58[];
+extern unsigned char sHeapPool[];
 extern const unsigned char sPoolInitialized;
 extern void *memset(void *, int, unsigned int);
 extern void deallocate_from_fixed_pools(void ***, unsigned char *, unsigned int);
@@ -34,10 +34,10 @@ void free(void *arg0) {
     unsigned char *subBlock;
     unsigned char *nextBlock;
     if (sPoolInitialized == 0) {
-        memset(lbl_8035BB58, 0, 0x34);
+        memset(sHeapPool, 0, 0x34);
         *(unsigned char *)&sPoolInitialized = 1;
     }
-    pool = (void ***)lbl_8035BB58;
+    pool = (void ***)sHeapPool;
     if (arg0 != 0) {
         header = *(unsigned int *)((unsigned char *)arg0 - 4);
         if ((header & 1) == 0) {

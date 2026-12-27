@@ -5,7 +5,7 @@
 extern unsigned char sPoolInitialized;
 
 /* 0x34-byte static pool backing the allocator's small-block lists. */
-extern unsigned char lbl_8035BB58[];
+extern unsigned char sHeapPool[];
 
 extern void *memset(void *, int, unsigned int);
 
@@ -23,10 +23,10 @@ void *malloc(unsigned int size) {
     void *result;
     if (size != 0) {
         if (sPoolInitialized == 0) {
-            memset(lbl_8035BB58, 0, 0x34);
+            memset(sHeapPool, 0, 0x34);
             sPoolInitialized = 1;
         }
-        heapPool = lbl_8035BB58;
+        heapPool = sHeapPool;
         if (size > (unsigned int)-0x31) {
             result = 0;
         } else if (size <= 0x44) {
