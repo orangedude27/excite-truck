@@ -2084,6 +2084,8 @@ extern "C" void teardownResourceSet(s32 arg0) {
 #pragma push
 #pragma cplusplus off
 #pragma scheduling reset
+#pragma use_lmw_stmw reset
+#pragma optimization_level reset
 void fn_8012D33C(u32 * __restrict arg0, u32 * __restrict arg1) {
     struct Copy48 { s32 m[12]; };
     *(struct Copy48 *)arg0 = *(const struct Copy48 *)arg1;
