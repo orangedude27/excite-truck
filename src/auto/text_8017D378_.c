@@ -132,13 +132,16 @@ extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, 
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Radial blast: every physics object in the phob grid cells around `origin`
-   inside `blastRadius` is pushed away from that point, at a distance-scaled
-   part of `blastStrength`; the phob whose address matches `sourceObject`
-   (compared as a pointer) always takes the full push. Contact points are jittered randomly on the
-   object's footprint so the impulse spins it, and each push is submitted as
-   external impulse 1001 on `impulseTarget` (the registered owner, or NULL).
-   Called by handleBallBodyImpact with a 5-unit, 17500-strength blast. */
+/**
+ * Radial blast: pushes every physics object in the phob grid cells around
+ * `origin`, within `blastRadius`, away from that point at a distance-scaled
+ * part of `blastStrength`; the phob whose address matches `sourceObject`
+ * (compared as a pointer) always takes the full push. Contact points are
+ * jittered randomly on the object's footprint so the impulse spins it, and each
+ * push is submitted as external impulse 1001 on `impulseTarget` (the registered
+ * owner, or NULL). Called by handleBallBodyImpact with a 5-unit, 17500-strength
+ * blast.
+ */
 extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float blastRadius, float blastStrength, int ownerIndex) {
     struct PhysObject { virtual int a0(); virtual int a1(); virtual int a2(); virtual int a3(); virtual int a4(); virtual int a5(); virtual int a6(); virtual int a7(); virtual int a8(); virtual int a9(); virtual int a10(); virtual int a11(); virtual int a12(); virtual int a13(); virtual int isBlastable(); };
     void **phobLists[5];
