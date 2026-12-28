@@ -2939,31 +2939,37 @@ extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
     extern void Abend_Log(char *);
     struct Manager { virtual void v0(); virtual int has(char *); virtual void v2(); virtual const char *name(char *); virtual void v4(); virtual int number(char *); virtual void v6(); virtual void v7(); virtual float value(char *, float); };
     struct ManagerAlt { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual float value(char *); };
-    struct Output { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void finish(); };
-    Manager *obj = (Manager *)arg1;
+    struct OutputBase { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void finish(); };
+    struct Output : OutputBase {
+        void *morphGroup;
+        int index;
+        int length;
+        int delay;
+        float startVal;
+        float endVal;
+        int pad[3];
+        int active;
+    };
     char *base = &lbl_80338460;
     const char *name;
-    int index, initial = 0;
+    int index;
     float value;
-    int *temp;
-    int *temp_b1;
-    temp = (int *)((char *)arg0 + 4);
-    *temp_b1 = initial;
-    *(int *)((char *)arg0 + 8) = -1;
-    if (obj->has(base + 0x994)) {
-        name = obj->name(base + 0x994);
-        *(void **)((char *)arg0 + 4) = findMorphGroupByName(name);
-        if (*(void **)((char *)arg0 + 4) == 0) {
+    ((Output *)arg0)->morphGroup = 0;
+    ((Output *)arg0)->index = -1;
+    if (((Manager *)arg1)->has(base + 0x994)) {
+        name = ((Manager *)arg1)->name(base + 0x994);
+        ((Output *)arg0)->morphGroup = findMorphGroupByName(name);
+        if (((Output *)arg0)->morphGroup == 0) {
             ((void (*)(const char *, ...))Abend_Log)(base + 0x9A0, name);
             return 0;
         }
     } else {
-        if (!obj->has(base + 0x9E0)) {
+        if (!((Manager *)arg1)->has(base + 0x9E0)) {
             ((void (*)(const char *, ...))Abend_Log)(base + 0x9EC);
             return 0;
         }
-        index = obj->number(base + 0x9E0);
-        *(int *)((char *)arg0 + 8) = index;
+        index = ((Manager *)arg1)->number(base + 0x9E0);
+        ((Output *)arg0)->index = index;
         if (index < 0) {
             ((void (*)(const char *, ...))Abend_Log)(base + 0xA40, index);
             return 0;
@@ -2973,16 +2979,16 @@ extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
             return 0;
         }
     }
-    value = obj->value(&sLengthKey, lbl_80562AEC);
+    value = ((Manager *)arg1)->value(&sLengthKey, lbl_80562AEC);
     if (value < 0.0f) return 0;
-    *(int *)((char *)arg0 + 0xC) = (int)(lbl_80562B0C * value);
-    value = obj->value(&sDelayKey, 0.0f);
-    *(int *)((char *)arg0 + 0x10) = (int)(lbl_80562B0C * value);
-    obj->value(base + 0xAD8, 0.0f);
-    *(float *)((char *)arg0 + 0x14) = ((ManagerAlt *)arg1)->value(&lbl_8055AD10);
-    obj->value(base + 0xAE4, 1.0f);
-    *(float *)((char *)arg0 + 0x18) = ((ManagerAlt *)arg1)->value(&lbl_8055AD18);
-    *(int *)((char *)arg0 + 0x28) = 1;
+    ((Output *)arg0)->length = (int)(lbl_80562B0C * value);
+    value = ((Manager *)arg1)->value(&sDelayKey, 0.0f);
+    ((Output *)arg0)->delay = (int)(lbl_80562B0C * value);
+    ((Manager *)arg1)->value(base + 0xAD8, 0.0f);
+    ((Output *)arg0)->startVal = ((ManagerAlt *)arg1)->value(&lbl_8055AD10);
+    ((Manager *)arg1)->value(base + 0xAE4, 1.0f);
+    ((Output *)arg0)->endVal = ((ManagerAlt *)arg1)->value(&lbl_8055AD18);
+    ((Output *)arg0)->active = 1;
     ((Output *)arg0)->finish();
     return 1;
 }
@@ -3749,11 +3755,11 @@ extern "C" int fn_801D8634(void *out, void *obj) {
     thing->v3(lbl_80339050);
     *(int *)((char *)out + 0x1C) = surfaceTypeFromName();
     result = (int)out;
-    if (result != 0) {
+    if (out != 0) {
         addToDispatchList((char *)out + 4);
+        *(float *)((char *)out + 0x10) = 0.0f;
         *(int *)((char *)out + 0x18) = 1;
         result = 1;
-        *(float *)((char *)out + 0x10) = 0.0f;
     }
     return result;
 }
