@@ -42,7 +42,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Assets and file formats
 
 - [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
-- [lyt material resource block (mat1): packed counts and the variable-length table chain](lyt-material-resource-block-mat1-packed-counts-and-the-varia.md)
 
 ## How it was built
 
@@ -55,6 +54,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute](game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi.md)
 - [IdentInfo: the memory-card profile (identity slot) system](identinfo-the-memory-card-profile-identity-slot-system.md)
 - [KPAD: Wii Remote pointer and accelerometer input](kpad-wii-remote-pointer-and-accelerometer-input.md)
+- [lyt material resource block (mat1): packed counts and the variable-length table chain](lyt-material-resource-block-mat1-packed-counts-and-the-varia.md)
 - [lyt Material: GX memory capacity block and resource loading](lyt-material-gx-memory-capacity-block-and-resource-loading.md)
 - [MetroTRK debug nub: EXI-window handshake and event delivery](metrotrk-debug-nub-exi-window-handshake-and-event-delivery.md)
 - [Move-record camera follow](move-record-camera-follow.md)
