@@ -1069,8 +1069,7 @@ typedef struct {
 } Unk_8013672C_vt;
 
 #pragma cplusplus on
-    /* Return the current course-progress value held by the active course path tracker (entry 0, field +8). */ extern "C" float getPathProgress(void) {
-    /* Class used above: the PSSystem singleton exposes getEntry. */
+/* Return the current course-progress value held by the active course path tracker (entry 0, field +8). */ extern "C" float getPathProgress(void) {
     class CourseTracker {
     public:
         virtual void *getEntry(s32 index);
