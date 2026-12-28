@@ -20,6 +20,11 @@ unsigned int sUnsetValueArray[4 * 0x12] = { 0 };
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
+/** Boot-time .ctors static initializer for the map-marker/stat-data unit: chains the unit's
+ * destructor record, writes its default word, then constructs the global Vec3 (21), map-marker
+ * (16 x 0x14) and unset-value (4 x 0x48) arrays with their element constructors (map markers also
+ * get an element destructor) and registers the array's global destructor. The records are consumed
+ * by the stats subsystem in the adjacent unit (text_8001B9D4_). */
 void initMapMarkerAndStatStatics(void) {
     #pragma scheduling invalid_target
     fn_8000D838(lbl_8055D5A8);
