@@ -960,7 +960,12 @@ extern void showContinueMenu(void);
 #pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void drawSelectionMenu(void *arg0) {
+/* Draw the selection-menu overlay: dim the screen with a quad, slide the three menu
+   entries in with staggered fade/slide animation driven by the menu's start time
+   (+0xC) and selection index (+0x10), pulse-highlight the selected entry, then
+   show the continue prompt. menu is the overlay object (entries via its
+   virtual get/get2). */
+extern "C" void drawSelectionMenu(void *menu) {
     class Menu {
     public:
         virtual void d0();
@@ -992,14 +997,14 @@ extern "C" void drawSelectionMenu(void *arg0) {
     getHudScreenCenterX();
     getScreenLayoutVerticalCentre();
     drawSolidQuad(0x7F000000, dimQuadLeft, dimQuadTop, dimQuadWidth, dimQuadHeight + (f32)(two - 2));
-    obj = *(void **)((u8 *)arg0 + 0x1C);
+    obj = *(void **)((u8 *)menu + 0x1C);
     if (obj) ((void (*)(void *, void *, void *, s32))hudDrawWidgetPair)(obj, base + 0x1B4, base + 0x1C0, 0);
     f = (f32)KERNEL_GetTimeMs();
     sin(pulseFrequency * (msToSeconds * f));
-    if (*(void **)((u8 *)arg0 + 0x1C) == 0) return;
+    if (*(void **)((u8 *)menu + 0x1C) == 0) return;
     if (isSceneActive()) now = hudFrameTickMs;
     else now = KERNEL_GetTimeMs();
-    temp = msToSeconds * (f32)(now - *(s32 *)((u8 *)arg0 + 0xC));
+    temp = msToSeconds * (f32)(now - *(s32 *)((u8 *)menu + 0xC));
     f = temp;
     if (f < menuAnimClockWindow) updateUiAnimationClock(1);
     t0 = (f - constFloatZero) / menuAnimFadeSeconds;
@@ -1022,23 +1027,23 @@ extern "C" void drawSelectionMenu(void *arg0) {
         s32 *entry = (s32 *)(table + i * 4);
         struct Item item;
         if (entry[0] == 2) isAlternateModeEnabled();
-        obj = *(void **)((u8 *)arg0 + 0x1C);
+        obj = *(void **)((u8 *)menu + 0x1C);
         obj = ((Menu *)obj)->get(entry[2]);
         item = *(struct Item *)obj;
         *(f32 *)&item.pos.x += *(f32 *)&entry[1];
         {
-            s32 selected = *(s32 *)((u8 *)arg0 + 0x10) == entry[0];
+            s32 selected = *(s32 *)((u8 *)menu + 0x10) == entry[0];
             alpha = 0xFF;
             f32 val = zero;
             if (selected) computeHighlightPulse(&alpha, &val, &item.g, 1);
-            obj = *(void **)((u8 *)arg0 + 0x1C);
+            obj = *(void **)((u8 *)menu + 0x1C);
             s32 mode = selected ? 1 : 2;
             obj = ((Menu *)obj)->get2(entry[3]);
             {
                 struct Out out;
                 out = *(struct Out *)obj;
                 *(f32 *)&out.pos.x += *(f32 *)&entry[1];
-                ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), &out, base + 0x1CC, mode);
+                ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)menu + 0x1C), &out, base + 0x1CC, mode);
                 if (selected) {
                     f32 h = out.e;
                     f32 w = out.f;
@@ -1049,7 +1054,7 @@ extern "C" void drawSelectionMenu(void *arg0) {
                     out.e = h * scale;
                     out.f = w * scale;
                     out.color = (c & 0x00FF0000) | ((u32)alpha << 24) | (c & 0xFFFF);
-                    ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)arg0 + 0x1C), &out, base + 0x1CC, 1);
+                    ((void (*)(void *, void *, void *, s32))hudDrawWidgetArt)(*(void **)((u8 *)menu + 0x1C), &out, base + 0x1CC, 1);
                 }
             }
         }
