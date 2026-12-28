@@ -653,7 +653,11 @@ void drawContinuePromptBacking(f32 xPos, f32 yPos, f32 scale) {
 #pragma push
 #pragma processor 750
 #pragma paired_single off
-void drawValueBanner(s32 value, s32 arg1) {
+/* Draw the centered "%d"-style value banner near the top of the screen: the value
+   string twice (black shadow offset by TEXT_SHADOW_OFFSET, then the main copy),
+   scaled to the banner font's glyph height, flanked by the two interlude-art
+   frames when that sheet is loaded. arg1 is unused. */
+void drawValueBanner(s32 value, s32 unused) {
     extern s32 fontGlyphHeight(s32);
     extern f32 getScreenLayoutTop(void);
     extern f32 getHudScreenCenterX(void);
