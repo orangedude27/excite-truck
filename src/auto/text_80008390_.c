@@ -29,7 +29,7 @@ extern u8 s_playTitleMsgInited;
 extern u8 s_promptLabelsResolved;
 extern u32 cacheGeneration;
 extern s32 sLabelFormat;
-extern s32 lbl_805589E0;
+extern s32 sStringFormat;
 extern s32 sTitleKey;
 extern f32 sSixHundredFloatConst;
 extern f32 sFourHundredFloatConst;
@@ -425,8 +425,8 @@ void updateReplayOverlay(s32 inputAction) {
                     boundedSprintf(promptKey, 0x40, s_promptFormat, promptIndex);
                     boundedSprintf(labelKey, 0x40, &sLabelFormat, promptIndex);
                     if (gReplayOverlay != 0) {
-                        setUiText(gReplayOverlay, promptKey, &lbl_805589E0, entry->btn);
-                        setUiText(gReplayOverlay, labelKey, &lbl_805589E0, entry->lbl);
+                        setUiText(gReplayOverlay, promptKey, &sStringFormat, entry->btn);
+                        setUiText(gReplayOverlay, labelKey, &sStringFormat, entry->lbl);
                     }
                     promptIndex++;
                 }
@@ -438,11 +438,11 @@ void updateReplayOverlay(s32 inputAction) {
         if (isPhysicsReady() != 0) {
             if (gReplayClock[1] % 1000 < 500) {
                 check_entry(&s_pauseTitleMsg);
-                setUiText(gReplayOverlay, &sTitleKey, &lbl_805589E0, s_pauseTitleMsg.text);
+                setUiText(gReplayOverlay, &sTitleKey, &sStringFormat, s_pauseTitleMsg.text);
             }
         } else {
             check_entry(&s_playTitleMsg);
-            setUiText(gReplayOverlay, &sTitleKey, &lbl_805589E0, s_playTitleMsg.text);
+            setUiText(gReplayOverlay, &sTitleKey, &sStringFormat, s_playTitleMsg.text);
         }
 
         /* Show the camera action the pad is currently mapped to (left/right swap in a
@@ -455,19 +455,19 @@ void updateReplayOverlay(s32 inputAction) {
             }
             switch (action) {
             case 13:
-                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraRightKey));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &sStringFormat, getLocalizedText(s_cameraRightKey));
                 break;
             case 12:
-                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraLeftKey));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &sStringFormat, getLocalizedText(s_cameraLeftKey));
                 break;
             case 14:
-                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraUpKey));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &sStringFormat, getLocalizedText(s_cameraUpKey));
                 break;
             case 7:
-                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraDownKey));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &sStringFormat, getLocalizedText(s_cameraDownKey));
                 break;
             default:
-                setUiText(gReplayOverlay, s_cameraTypeKey, &lbl_805589E0, getLocalizedText(s_cameraDefaultKey));
+                setUiText(gReplayOverlay, s_cameraTypeKey, &sStringFormat, getLocalizedText(s_cameraDefaultKey));
                 break;
             }
         }
