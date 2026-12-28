@@ -27,7 +27,7 @@ __declspec(section ".data") extern int sunVtable;
 __declspec(section ".data") extern int sunIntensityNameStr, sunIntensityVtable, skyVtable;
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern int lbl_8033AA90;
+__declspec(section ".data") extern int spinListVtable;
 #pragma pop
 extern int sunAllocTag, skyAllocTag;
 extern float lbl_80562F40, lbl_80562F44;
@@ -1488,7 +1488,7 @@ void updateSpinningInstances(void *param, void *list) {
     }
 }
 #pragma pop
-extern int lbl_8033AA90, lbl_8033AA18, lbl_8033AA24;
+extern int spinListVtable, lbl_8033AA18, lbl_8033AA24;
 extern void noopArrayElementConstructor(void);
 #pragma pop
 extern int lbl_8055B158;
@@ -1496,7 +1496,7 @@ extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void *, int, int, int);
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern int lbl_8033AA90, lbl_8033AA18, lbl_8033AA24;
+__declspec(section ".data") extern int spinListVtable, lbl_8033AA18, lbl_8033AA24;
 #pragma processor 750
 void fn_801F3D34(void *arg0, int arg1, void *arg2) {
 char *__repair_addr;
@@ -1511,7 +1511,7 @@ char *__repair_addr;
     if (*(void **)((char *)arg0 + 4) == 0) {
         temp_r31 = operatorNew(0xC, &lbl_8055B158);
         if (temp_r31 != 0) {
-            *(void **)temp_r31 = &lbl_8033AA90;
+            *(void **)temp_r31 = &spinListVtable;
             temp_r3 = operatorNewArray(0x190, &lbl_8033AA18);
             *(void **)((char *)temp_r31 + 4) =
                 constructNewArray(temp_r3, noopArrayElementConstructor, 0, 0x18, 0x10);
@@ -1929,7 +1929,7 @@ void addFacingDrawEntry(void *unused, int target, int baseValue, int param) {
 /* Deleting destructor of the spin list: restore the base vtable, free the owned entries buffer if present, and optionally delete the object. */ void *destroySpinList(void *object, int shouldDelete) {
     /* Destructor-like cleanup: restore the base vtable, free the owned buffer if present, and optionally delete the object. */
     extern int freeNewArrayBlock(int);
-#define vtable lbl_8033AA90
+#define vtable spinListVtable
 #define FreeArray freeNewArrayBlock
 #define DeleteObject fn_80128668
     int entriesBuffer;
@@ -1977,7 +1977,7 @@ static inline void CombineMtx_801F4684(float *dst, const float *left, const floa
     }
 }
 extern void MlistSetObjectDraw(int, int, float *);
-/* Virtual method (slot +0xC of the vtable lbl_8033AA90 this class is constructed
+/* Virtual method (slot +0xC of the vtable spinListVtable this class is constructed
  * with; its deleting destructor is destroySpinList).  For every entry of the spin
  * list -- {vtable, entries, count} with 0x18-byte entries -- build a rotation
  * about Y by spinRate * game-time, combine it with the entry's own 3x3 matrix,
