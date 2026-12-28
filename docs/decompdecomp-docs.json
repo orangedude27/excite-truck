@@ -910,6 +910,65 @@
     }
    }
   },
+  "dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat": {
+   "title": "DVD drive error handling: the __ErrorInfo ring, DI status dispatch and the retry/motor/cover paths",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat.md",
+   "updated_at": 1798428564.3106425,
+   "open_to_agents": true,
+   "sha256": "b678d256827bfe0d625531af7dbb930fcb653f3868da7ceacba363e70e695094",
+   "cites": {
+    "DVDCancel": {
+     "code": "",
+     "matched": true
+    },
+    "DVDInit": {
+     "code": "",
+     "matched": true
+    },
+    "__DVDGetCoverStatus": {
+     "code": "",
+     "matched": true
+    },
+    "__DVDHandleFatalCommandResult": {
+     "code": "",
+     "matched": true
+    },
+    "__DVDPopWaitingQueue": {
+     "code": "",
+     "matched": true
+    },
+    "__DVDPrepareReset": {
+     "code": "",
+     "matched": true
+    },
+    "__DVDStoreErrorCode": {
+     "code": "",
+     "matched": true
+    },
+    "__DVDTestAlarm": {
+     "code": "",
+     "matched": true
+    },
+    "cbForStoreErrorCode1": {
+     "code": "",
+     "matched": true
+    },
+    "cbForStoreErrorCode2": {
+     "code": "",
+     "matched": true
+    },
+    "logErrorInfo": {
+     "code": "",
+     "matched": true
+    },
+    "onDiscHeaderReadComplete": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi": {
    "title": "Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute",
    "topic": "other",
