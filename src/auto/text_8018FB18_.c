@@ -258,7 +258,7 @@ extern f32 lbl_8055A468, lbl_8055A46C;
 extern s32 hybridCount;
 extern u8 hybridWarnIssued, hybridWarnEnabled;
 extern f64 lbl_80562070;
-extern f32 sMsToSecFactor, lbl_8056207C, gConstFloatHalf;
+extern f32 sMsToSecFactor, sFiveSeconds, gConstFloatHalf;
 #pragma dont_inline allocReplayBuffers
 #pragma scheduling invalid_target
 /* Initialize an object instance (vtable/registry/state), ensure related subsystems are ready, and seed timing/limit globals from a random value. */
@@ -281,7 +281,7 @@ extern f32 sMsToSecFactor, lbl_8056207C, gConstFloatHalf;
     *(s32*)((u8*)hybrid + 0x28) = 0x10000;
     if (isHybridFeatureEnabled() == 0) noopHybridDisabledHook();
     randScaled = sMsToSecFactor * (f32)getHybridTimingBaseMs();
-    adjusted = randScaled - lbl_8056207C;
+    adjusted = randScaled - sFiveSeconds;
     minLimit = gConstFloatHalf;
     lbl_8055A46C = randScaled;
     minLimit = (minLimit > adjusted) ? minLimit : adjusted;
@@ -881,7 +881,7 @@ extern "C" void fn_80190388(void *arg0)
         c2 = (*(int *)((RaceSub *)*(void **)((char *)*(void **)(self + 0x20) + 0x270))->s10() >> 2); bit29 = c2 & 1;
         c2 = ((f32)__fabs((double)*(f32 *)((char *)*(void **)(self + 0x20) + 0x2690)) <= s_floatEpsilon);
         if (c2 != 0) {
-            c2 = ((limit - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8)) >= lbl_8056207C);
+            c2 = ((limit - *(f32 *)((char *)*(void **)(self + 0x20) + 0x26D8)) >= sFiveSeconds);
         }
         if (bit29 != 0 && c2 != 0) {
             self[0x34] = 0;
