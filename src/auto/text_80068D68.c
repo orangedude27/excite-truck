@@ -2395,8 +2395,8 @@ s32 wudInit(s32 arg0) {
    wudCB+0x678), with interrupts disabled so the pair is swapped atomically. */
 void wudRegisterAllocator(s32 allocFunc, s32 freeFunc) {
     s32 oldState = OSDisableInterrupts();
-    *(s32 *)(wudCB + 0x674) = allocFunc;
-    *(s32 *)(wudCB + 0x678) = freeFunc;
+    ((WUDCBView *)wudCB)->allocFunc = allocFunc;
+    ((WUDCBView *)wudCB)->freeFunc = freeFunc;
     OSRestoreInterrupts(oldState);
 }
 
