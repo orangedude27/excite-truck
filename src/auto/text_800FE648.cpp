@@ -33,7 +33,7 @@ extern u8 utLinkListHeaderGetNode[];
 extern u8 lbl_803274C0[];
 extern u8 lbl_8032749C[];
 extern u8 utLinkListHeaderNode[];
-extern u8 lbl_8032743C[];
+extern u8 utPointerNullAssertMsg[];
 extern u8 lbl_8041D4AC[];
 #pragma pop
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void *, void *);
@@ -852,7 +852,7 @@ extern "C" void Stop__Q36nw4hbm3snd10WavePlayerFv(void *arg0) {
             void *userData = (u8 *)entry - 0x18;
             if (userData == 0)
                 Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderNode, 0x193,
-                                             (const char *)lbl_8032743C);
+                                             (const char *)utPointerNullAssertMsg);
             ((WavePlayer *)arg0)->callback(1, arg0, userData,
                                            ((WavePlayer *)arg0)->callbackArg);
         }
@@ -900,7 +900,7 @@ extern "C" void fn_800FF090(void *arg0) {
     wave -= 0x18;
     if (wave == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderNode, 0x193,
-                                    (const char *)lbl_8032743C);
+                                    (const char *)utPointerNullAssertMsg);
     }
     struct WaveData waveData[2];
     u32 format;
@@ -1050,7 +1050,7 @@ void nw4hbm::snd::WavePlayer::UpdateWavePacket() {
     packet = (WavePacket *)((u8 *)packet - 0x18);
     if (packet == 0)
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderNode, 0x193,
-                                     (const char *)lbl_8032743C);
+                                     (const char *)utPointerNullAssertMsg);
     packet->valid = 0;
     iterator = packets.head;
     Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator((u8 *)this + 4, &iterator);
@@ -1072,7 +1072,7 @@ void nw4hbm::snd::WavePlayer::UpdateWavePacket() {
         packet = (WavePacket *)((u8 *)packet - 0x18);
         if (packet == 0)
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderNode, 0x193,
-                                         (const char *)lbl_8032743C);
+                                         (const char *)utPointerNullAssertMsg);
         stopSample = GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hbm3snd6detail7AxVoice6Format(
             packet->sampleBytes, *(u32 *)((u8 *)voice + 0x118));
         /* the queued packets' channel data pointers follow one another */
