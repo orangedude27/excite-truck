@@ -84,7 +84,7 @@ struct CharWriterFixedWidth {
 extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
-extern "C" unsigned char lbl_8055DE94, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
+extern "C" unsigned char sFogColorR, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
 extern "C" float sConstFloatZero;
 extern "C" unsigned char lbl_8041D4D0[];
 extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned int, unsigned int);
@@ -798,10 +798,10 @@ extern "C" void *GetFont__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
     return *(void **)((char *)arg0 + 0x48);
 }
 
-/* ut::Color -> GXColor conversion of the static fog colour (lbl_8055DE94..97). */
+/* ut::Color -> GXColor conversion of the static fog colour (sFogColorR..97). */
 static inline Color4 GetFogColor_80101474() {
     Color4 c;
-    c.r = lbl_8055DE94;
+    c.r = sFogColorR;
     c.g = lbl_8055DE95;
     c.b = lbl_8055DE96;
     c.a = lbl_8055DE97;
@@ -890,11 +890,11 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
         case 0:
         case 1:
             if ((signed char) lbl_8055DE90 == 0) {
-                *(int *)&lbl_8055DE94 = 0;
-                __register_global_object(&lbl_8055DE94, &deleteCppObjectElement, &lbl_8041D4D0);
+                *(int *)&sFogColorR = 0;
+                __register_global_object(&sFogColorR, &deleteCppObjectElement, &lbl_8041D4D0);
                 lbl_8055DE90 = 1;
             }
-            sp18[0] = (unsigned char) lbl_8055DE94;
+            sp18[0] = (unsigned char) sFogColorR;
             sp18[1] = lbl_8055DE95;
             sp18[2] = lbl_8055DE96;
             sp18[3] = lbl_8055DE97;
@@ -928,11 +928,11 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
         case 2:
         case 3:
             if ((signed char) lbl_8055DE90 == 0) {
-                *(int *)&lbl_8055DE94 = 0;
-                __register_global_object(&lbl_8055DE94, &deleteCppObjectElement, &lbl_8041D4D0);
+                *(int *)&sFogColorR = 0;
+                __register_global_object(&sFogColorR, &deleteCppObjectElement, &lbl_8041D4D0);
                 lbl_8055DE90 = 1;
             }
-            sp14[0] = (unsigned char) lbl_8055DE94;
+            sp14[0] = (unsigned char) sFogColorR;
             sp14[1] = lbl_8055DE95;
             sp14[2] = lbl_8055DE96;
             sp14[3] = lbl_8055DE97;
@@ -963,11 +963,11 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
         case 5:
         case 6:
             if ((signed char) lbl_8055DE90 == 0) {
-                *(int *)&lbl_8055DE94 = 0;
-                __register_global_object(&lbl_8055DE94, &deleteCppObjectElement, &lbl_8041D4D0);
+                *(int *)&sFogColorR = 0;
+                __register_global_object(&sFogColorR, &deleteCppObjectElement, &lbl_8041D4D0);
                 lbl_8055DE90 = 1;
             }
-            sp10[0] = (unsigned char) lbl_8055DE94;
+            sp10[0] = (unsigned char) sFogColorR;
             sp10[1] = lbl_8055DE95;
             sp10[2] = lbl_8055DE96;
             sp10[3] = lbl_8055DE97;
@@ -997,11 +997,11 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
         default:
             Warning__Q26nw4hbm2dbFPCciPCce(base, 0xCF, base + 0x84, type);
             if ((signed char) lbl_8055DE90 == 0) {
-                *(int *)&lbl_8055DE94 = 0;
-                __register_global_object(&lbl_8055DE94, &deleteCppObjectElement, &lbl_8041D4D0);
+                *(int *)&sFogColorR = 0;
+                __register_global_object(&sFogColorR, &deleteCppObjectElement, &lbl_8041D4D0);
                 lbl_8055DE90 = 1;
             }
-            spC[0] = (unsigned char) lbl_8055DE94;
+            spC[0] = (unsigned char) sFogColorR;
             spC[1] = lbl_8055DE95;
             spC[2] = lbl_8055DE96;
             spC[3] = lbl_8055DE97;
@@ -1031,11 +1031,11 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
         }
     }
     if ((signed char) lbl_8055DE90 == 0) {
-        *(int *)&lbl_8055DE94 = 0;
-        __register_global_object(&lbl_8055DE94, &deleteCppObjectElement, &lbl_8041D4D0);
+        *(int *)&sFogColorR = 0;
+        __register_global_object(&sFogColorR, &deleteCppObjectElement, &lbl_8041D4D0);
         lbl_8055DE90 = 1;
     }
-    sp8[0] = (unsigned char) lbl_8055DE94;
+    sp8[0] = (unsigned char) sFogColorR;
     sp8[1] = lbl_8055DE95;
     sp8[2] = lbl_8055DE96;
     sp8[3] = lbl_8055DE97;
@@ -1698,7 +1698,7 @@ extern "C" void GXSetVtxDesc(int, int);
 extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
-extern "C" unsigned char lbl_8055DE94, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
+extern "C" unsigned char sFogColorR, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
 extern "C" float sConstFloatZero;
 extern "C" unsigned char lbl_8041D4D0[];
 #pragma opt_propagation reset
@@ -1710,11 +1710,11 @@ extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5C
     unsigned char *p1 = (unsigned char *)arg1;
     int fogType;
     if ((signed char)lbl_8055DE90 == 0) {
-        *(int *)&lbl_8055DE94 = 0;
-        __register_global_object(&lbl_8055DE94, &deleteCppObjectElement, &lbl_8041D4D0);
+        *(int *)&sFogColorR = 0;
+        __register_global_object(&sFogColorR, &deleteCppObjectElement, &lbl_8041D4D0);
         lbl_8055DE90 = 1;
     }
-    fogType = lbl_8055DE94;
+    fogType = sFogColorR;
     f3=lbl_8055DE97; f2=lbl_8055DE96; f1=lbl_8055DE95;
     sp8[0]=fogType; sp8[1]=f1; sp8[2]=f2; sp8[3]=f3;
     fogType = 0;
