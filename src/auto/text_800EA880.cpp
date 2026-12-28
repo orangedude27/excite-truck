@@ -9,7 +9,7 @@ typedef float f32;
 extern "C" char lbl_803228E8[];
 extern "C" char lbl_803228F8[];
 extern float sSilenceVolumeMax;
-extern float lbl_80560FCC;
+extern float sVolumeMaxDb;
 extern float lbl_80560FD0;
 
 // nw4hbm::ut::LinkListNode: a link's next/prev, the first two words of anything put
@@ -123,7 +123,7 @@ extern "C" f32 envGeneratorGetVolume(void *);
 extern f32 lbl_80560FC0;
 extern f32 lbl_80560FC4;
 extern f32 sSilenceVolumeMax;
-extern f32 lbl_80560FCC;
+extern f32 sVolumeMaxDb;
 extern f32 lbl_80560FD0;
 #pragma use_lmw_stmw on
 #pragma push

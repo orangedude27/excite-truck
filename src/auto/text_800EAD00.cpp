@@ -9,7 +9,7 @@ typedef float f32;
 extern "C" char lbl_803228E8[];
 extern "C" char lbl_803228F8[];
 extern float sSilenceVolumeMax;
-extern float lbl_80560FCC;
+extern float sVolumeMaxDb;
 extern float lbl_80560FD0;
 
 // nw4hbm::ut::LinkListNode: a link's next/prev, the first two words of anything put
@@ -274,7 +274,7 @@ extern "C" f32 envGeneratorGetVolume(void *);
 extern f32 lbl_80560FC0;
 extern f32 lbl_80560FC4;
 extern f32 sSilenceVolumeMax;
-extern f32 lbl_80560FCC;
+extern f32 sVolumeMaxDb;
 extern f32 lbl_80560FD0;
 #pragma use_lmw_stmw on
 #pragma push
@@ -314,7 +314,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
         var_f30 = lbl_80560FC4;
         var_f30 *= envGeneratorGetVolume(((char *)arg0 + 8));
         if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 1)
-            var_f30 *= CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560FCC * temp_f22);
+            var_f30 *= CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(sVolumeMaxDb * temp_f22);
         if (((s32) *(s32 *)((char *)((char *)arg0 + 8)) == 3) && (lbl_80560FC0 == (temp_f31 * var_f30))) {
             Stop__Q46nw4hbm3snd6detail7ChannelFv(arg0);
             return;
@@ -386,7 +386,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
         var_f19 = lbl_80560FC4;
         var_f19 = var_f19 * envGeneratorGetVolume(((char *)arg0 + 8));
         if ((unsigned char) *(unsigned char *)((char *)arg0 + 0x38) == 1)
-            var_f19 *= CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(lbl_80560FCC * temp_f21);
+            var_f19 *= CalcVolumeRatio__Q46nw4hbm3snd6detail4UtilFf(sVolumeMaxDb * temp_f21);
         temp_r31 = OSDisableInterrupts();
         temp_r0_3 = *(s32 *)((char *)arg0 + 0xE0);
         if (temp_r0_3 != 0) {
