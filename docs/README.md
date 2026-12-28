@@ -13,6 +13,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Camera shake and easing: the NoiseWalk ring and the SplineCursor](camera-shake-and-easing-the-noisewalk-ring-and-the-splinecur.md)
 - [Car effect table: per-car effect slots, exhaust value files and model effect feature queries](car-effect-table-per-car-effect-slots-exhaust-value-files-an.md)
 - [Car layout resources: loading, bone links, wheels and the resource list](car-layout-resources-loading-bone-links-wheels-and-the-resou.md)
+- [Catch-up assist (AI rubber-banding)](catch-up-assist-ai-rubber-banding.md)
 - [Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)](collision-shape-creation-ring-tube-sphr-box-polyvol.md)
 - [Contest high-score records: the stat-record table, lookup and ranking](contest-high-score-records-the-stat-record-table-lookup-and.md)
 - [Detached wheel mods: the wheel class .val, the record pool and the LOD tables](detached-wheel-mods-the-wheel-class-val-the-record-pool-and.md)

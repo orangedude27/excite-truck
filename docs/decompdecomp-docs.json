@@ -612,6 +612,45 @@
     }
    }
   },
+  "catch-up-assist-ai-rubber-banding": {
+   "title": "Catch-up assist (AI rubber-banding)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/catch-up-assist-ai-rubber-banding.md",
+   "updated_at": 1798474559.1890128,
+   "open_to_agents": true,
+   "sha256": "47e8d956011d33b4f4a1f7e9902516a32944036aef294fce653b28379d48ab09",
+   "cites": {
+    "getDeitySlotRankGap": {
+     "code": "",
+     "matched": false
+    },
+    "readCatchupParams": {
+     "code": "",
+     "matched": true
+    },
+    "readCatchupScore": {
+     "code": "",
+     "matched": true
+    },
+    "resetCatchupStatus": {
+     "code": "",
+     "matched": true
+    },
+    "setupCatchupParams": {
+     "code": "",
+     "matched": false
+    },
+    "updateCatchupStatus": {
+     "code": "",
+     "matched": true
+    },
+    "updatePeriodicTick": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "collision-shape-creation-ring-tube-sphr-box-polyvol": {
    "title": "Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)",
    "topic": "mechanics",
