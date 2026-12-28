@@ -1,11 +1,11 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055E168[4];
+extern char sDtorRecord8055E168[4];
 extern void fn_8000D838(void *queue);
-/* Static ctor wrapper: register the cleanup record lbl_8055E168 on the global static-destructor chain. */
+/* Static ctor wrapper: register the cleanup record sDtorRecord8055E168 on the global static-destructor chain. */
 void registerStaticCleanupRecord(void) {
-    fn_8000D838(lbl_8055E168);
+    fn_8000D838(sDtorRecord8055E168);
 }
 
 #pragma force_active on
