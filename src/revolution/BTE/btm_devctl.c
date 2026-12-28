@@ -52,10 +52,6 @@
 
 #define BTM_SCO_HOST_BUF_SIZE		30
 
-#ifndef BTM_SCO_HOST_BUF_SIZE
-# define BTM_SCO_HOST_BUF_SIZE		255
-#endif
-
 static void btm_db_reset(void);
 
 static void btm_dev_reset(void);
