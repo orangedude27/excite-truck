@@ -1394,7 +1394,7 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
 
 extern float lbl_802FA628[5];
 extern char lbl_80345218[];
-extern float lbl_80563B18, lbl_80563B1C, lbl_80563B20, lbl_80563B24, lbl_80563B28, lbl_80563B2C, lbl_80563B30, lbl_8055F39C;
+extern float sRowValueScale, lbl_80563B1C, lbl_80563B20, lbl_80563B24, lbl_80563B28, lbl_80563B2C, lbl_80563B30, lbl_8055F39C;
 extern void *getCurrentUIContext(void);
 extern void identityPointerSource(void);
 extern void copyNineWords(void *, const void *);
@@ -1446,7 +1446,7 @@ void fn_8025AE18(void *arg0) {
         Abend_Log(lbl_80345218);
     } else {
         float temp;
-        t = lbl_80563B18 * values.v[index - 1];
+        t = sRowValueScale * values.v[index - 1];
         size = t * lbl_80563B1C;
         ratio = size / sinSingle(lbl_80563B1C * lbl_8055F39C);
         temp = lbl_80563B20 + size;
