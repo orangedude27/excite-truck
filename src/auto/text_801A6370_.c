@@ -98,7 +98,17 @@
 //   source re-verified against comparison.json: bias-read-before-union-writes
 //   matches the target's hoisted lfd f2; still UNSCORED. Next: poll
 //   claim_readable until it succeeds, then score rev bcf5962e27109ce6244d
-//   vs the 89 baseline and release with notes.
+  //   vs the 89 baseline and release with notes.
+//   SESSION 1798478xxx (latest): get_candidate, release_function,
+//   compile_and_diff still strip target_function ("missing target_function");
+//   claim_function works and echoes the claim (rev bcf5962e27109ce6244d).
+//   Three claim_readable refusals did NOT renew the lease (expires_at
+//   1798476616.8415465 identical before/after via get_claims) — polling is
+//   safe this session. Docs channels empty (facts_to_write: all on pages;
+//   pages_to_check: empty). Next: poll claim_readable (harmless) until it
+//   succeeds; note that even a fresh claim cannot be scored or released while
+//   the arg-stripping bug persists — the user must fix the harness or clear
+//   claim 44f6d7a90356b90350a3afcb manually.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
