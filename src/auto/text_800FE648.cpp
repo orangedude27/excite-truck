@@ -45,7 +45,7 @@ extern "C" void OSUnlockMutex(void *);
 extern "C" void *MEMAdjustFrmHeap(void *, void *);
 #pragma push
 #pragma small_data off
-extern u8 lbl_80326F98[], lbl_80326F74[], lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], lbl_80326E08[], lbl_80326E70[];
+extern u8 lbl_80326F98[], lbl_80326F74[], lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], sndTaskManagerCppFile[], lbl_80326E70[];
 #pragma pop
 extern double __ieee754_pow(double, double);
 extern "C" double powThunk(double, double);
@@ -115,7 +115,7 @@ extern u8 lbl_804190A0[];
 extern u8 lbl_8055DE78;
 #pragma dont_inline on
 extern "C" void *TaskManager_GetInstance(void) {
-    extern u8 lbl_80326E08[];
+    extern u8 sndTaskManagerCppFile[];
     extern u8 lbl_80326E20[];
     struct Manager {
         u8 pad[0x1C];
@@ -131,7 +131,7 @@ extern "C" void *TaskManager_GetInstance(void) {
         *(void **)((u8 *)manager + 0x18) =
             MEMRecordStateForFrmHeap((void *)(&lbl_804190A0[0] + 0), 0x2044, 0x40, 4, 0);
         if (MEMResizeForMBlockFrmHeap() < 0x80)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326E08, 0x37,
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndTaskManagerCppFile, 0x37,
                                         (const char *)lbl_80326E20);
         __register_global_object(base + 0x2050,
                                  (void *)__dt__Q46nw4hbm3snd6detail11TaskManagerFv,
@@ -183,7 +183,7 @@ extern "C" void initTaskManagerTaskList(void *list) {
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_80326E08[];
+extern u8 sndTaskManagerCppFile[];
 #pragma pop
 extern "C" s32 MEMFreeByStateToFrmHeap(s32);
 #pragma push
@@ -197,7 +197,7 @@ extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
         char msg2[1];
     };
     u32 temp_r31;
-    const struct PanicStrings *base = (const struct PanicStrings *)lbl_80326E08;
+    const struct PanicStrings *base = (const struct PanicStrings *)sndTaskManagerCppFile;
     s32 var_r29;
 
     if (*(s32 *)((u8 *)arg0 + 0x18) == 0) {
@@ -291,7 +291,7 @@ void nw4hbm::snd::detail::TaskManager::AppendTask(
     isValidPriority = 0;
     if (priority >= 0 && priority < 3) isValidPriority = 1;
     if (isValidPriority == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326E08, 0x7D, (const char *)lbl_80326ED0, priority, 0, 3);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndTaskManagerCppFile, 0x7D, (const char *)lbl_80326ED0, priority, 0, 3);
     }
     savedInterrupts = OSDisableInterrupts();
     taskQueue = &((TaskList *)((u8 *)this + 0x20))[priority];
@@ -393,7 +393,7 @@ extern "C" s32 ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0) {
         running->Execute();
     }
     task = mgr->task;
-    if (mgr->heap == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326E08, 0x5D, (const char *)lbl_80326E70);
+    if (mgr->heap == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndTaskManagerCppFile, 0x5D, (const char *)lbl_80326E70);
     level = OSDisableInterrupts();
     MEMAdjustFrmHeap(mgr->heap, task);  /* free what the task allocated */
     OSRestoreInterrupts(level);
@@ -407,7 +407,7 @@ extern "C" s32 ExecuteSingle__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0) {
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void *);
 extern "C" void *MEMAdjustFrmHeap(void *, void *);
 extern "C" void OSRestoreInterrupts(u32);
-extern u8 lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], lbl_80326E08[], lbl_80326E70[];
+extern u8 lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], sndTaskManagerCppFile[], lbl_80326E70[];
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
 extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0, u32 taskId) {
@@ -443,7 +443,7 @@ extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0,
                 if (!current) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326F38, 0x23d, (char *)lbl_80326F14);
                 adjusted = (u8 *)current - 4;
                 if (!adjusted) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326F68, 0x193, (char *)lbl_80326F44);
-                if (!mgr->heap) Panic__Q26nw4hbm2dbFPCciPCce((char *)lbl_80326E08, 0x5d, (char *)lbl_80326E70);
+                if (!mgr->heap) Panic__Q26nw4hbm2dbFPCciPCce((char *)sndTaskManagerCppFile, 0x5d, (char *)lbl_80326E70);
                 current = (void *)OSDisableInterrupts();
                 MEMAdjustFrmHeap(mgr->heap, adjusted);
                 OSRestoreInterrupts((u32)current);

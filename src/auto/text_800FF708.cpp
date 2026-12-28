@@ -45,7 +45,7 @@ extern "C" void OSUnlockMutex(void *);
 extern "C" void *MEMAdjustFrmHeap(void *, void *);
 #pragma push
 #pragma small_data off
-extern u8 lbl_80326F98[], lbl_80326F74[], lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], lbl_80326E08[], lbl_80326E70[];
+extern u8 lbl_80326F98[], lbl_80326F74[], lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], sndTaskManagerCppFile[], lbl_80326E70[];
 #pragma pop
 extern double __ieee754_pow(double, double);
 extern "C" double powThunk(double, double);
@@ -106,7 +106,7 @@ extern u8 lbl_8055DE78;
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_80326E08[];
+extern u8 sndTaskManagerCppFile[];
 #pragma pop
 extern "C" s32 MEMFreeByStateToFrmHeap(s32);
 #pragma push
@@ -184,7 +184,7 @@ void nw4hbm::snd::detail::TaskManager::AppendTask(
     isValidPriority = 0;
     if (priority >= 0 && priority < 3) isValidPriority = 1;
     if (isValidPriority == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326E08, 0x7D, (const char *)lbl_80326ED0, priority, 0, 3);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndTaskManagerCppFile, 0x7D, (const char *)lbl_80326ED0, priority, 0, 3);
     }
     savedInterrupts = OSDisableInterrupts();
     taskQueue = &((TaskList *)((u8 *)this + 0x20))[priority];
@@ -204,7 +204,7 @@ void nw4hbm::snd::detail::TaskManager::AppendTask(
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void *);
 extern "C" void *MEMAdjustFrmHeap(void *, void *);
 extern "C" void OSRestoreInterrupts(u32);
-extern u8 lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], lbl_80326E08[], lbl_80326E70[];
+extern u8 lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], sndTaskManagerCppFile[], lbl_80326E70[];
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
 
