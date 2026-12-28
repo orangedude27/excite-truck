@@ -18,7 +18,7 @@ extern float DrawList_squaredDistanceToCamera(void *);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern char truckLightQueue[];
-extern float uvWholeStep, uvHalfStep, lbl_80564538, lbl_8056453C, lbl_80564540;
+extern float uvWholeStep, uvHalfStep, lightCullBudget, lbl_8056453C, lbl_80564540;
 extern char propLightTypeName[];
 extern char propColorName[8], propRadName[4], propWidthName[8], propHeightName[4];
 extern float minLightExtent, floatNegOne, float255;
@@ -400,7 +400,7 @@ void drawTruckLights(void)
   void *temp_r3_3;
   void *temp_r3_6;
   void *temp_r3_7;
-  temp_f27 = lbl_80564538;
+  temp_f27 = lightCullBudget;
   temp_r3 = DrawList_getCurrentMatrix();
   spD4 = *((Vec80295 *) temp_r3);
   spC8 = *((Vec80295 *) (((unsigned char *) temp_r3) + 0xC));
