@@ -1298,6 +1298,8 @@ extern double lbl_80565020;
 
 #pragma opt_propagation off
 #pragma push
+#pragma processor gekko
+#pragma opt_propagation on
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 /* Build a GX texture from a 4-bit compressed (CMPR I4) drgc source record: create the
