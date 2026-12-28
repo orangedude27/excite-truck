@@ -706,7 +706,7 @@ struct FloatPair80145A24 { f32 first; f32 second; };
 extern "C" f32 sScreenWidth640; /* 640.0f, screen width */
 extern "C" f32 lbl_805615F8; /* 0.75f */
 extern "C" f32 sScreenHeight480; /* 480.0f, screen height */
-extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
+extern "C" f64 sIntToFloatBias; /* int-to-float conversion bias */
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
