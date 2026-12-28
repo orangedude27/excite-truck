@@ -1866,7 +1866,6 @@ void setDriverInterfaceBaseVtable(void **vtableSlot) {
 
 /* Return the driver interface's sound id (soundId at +0x34C, derived from its AX stack head). */ int getDriverSoundId(void *driver) { return DRIVER(driver)->soundId; }
 
-/* Return the driver's mode (mode348 at +0x348): 0x10, or the driver index + 0xC. */
 /* Return the driver's mode (mode348 at +0x348): 0x10, or the driver index + 0xC. */ int getDriverMode(void *driver) { return DRIVER(driver)->mode348; }
 
 void GXInitLightAttnA_80181454(void *light, float a, float b, float c) {
