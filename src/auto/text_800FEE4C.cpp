@@ -110,7 +110,7 @@ extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void *__dt__Q46nw4hbm3snd6detail11TaskManagerFv(void *, s32);
 #pragma push
 #pragma small_data off
-extern u8 lbl_804190A0[];
+extern u8 sTaskManagerStorage[];
 #pragma pop
 extern u8 sTaskManagerCreated;
 #pragma dont_inline on
@@ -121,7 +121,7 @@ extern "C" void *TaskManager_GetInstance(void) {
         u8 pad[0x1C];
         volatile s32 unk_0x1C;
     };
-    u8 *base = lbl_804190A0;
+    u8 *base = sTaskManagerStorage;
     if ((s8)sTaskManagerCreated == 0) {
         volatile Manager *manager = (volatile Manager *)(base + 0x2050);
         manager->unk_0x1C = 0;

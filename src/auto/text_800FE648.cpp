@@ -110,7 +110,7 @@ extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void *__dt__Q46nw4hbm3snd6detail11TaskManagerFv(void *, s32);
 #pragma push
 #pragma small_data off
-extern u8 lbl_804190A0[];
+extern u8 sTaskManagerStorage[];
 #pragma pop
 extern u8 sTaskManagerCreated;
 #pragma dont_inline on
@@ -121,15 +121,15 @@ extern "C" void *TaskManager_GetInstance(void) {
         u8 pad[0x1C];
         volatile s32 unk_0x1C;
     };
-    u8 *base = lbl_804190A0;
+    u8 *base = sTaskManagerStorage;
     if ((s8)sTaskManagerCreated == 0) {
-        volatile Manager *manager = (volatile Manager *)(lbl_804190A0 + 0x2050);
+        volatile Manager *manager = (volatile Manager *)(sTaskManagerStorage + 0x2050);
         manager->unk_0x1C = 0;
         fn_8002F53C((u8 *)manager + 0x20, (void *)initTaskManagerTaskList,
                     (void *)__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0, 0xC, 3);
         OSInitMutex((void *)manager);
         *(void **)((u8 *)manager + 0x18) =
-            MEMRecordStateForFrmHeap((void *)(&lbl_804190A0[0] + 0), 0x2044, 0x40, 4, 0);
+            MEMRecordStateForFrmHeap((void *)(&sTaskManagerStorage[0] + 0), 0x2044, 0x40, 4, 0);
         if (MEMResizeForMBlockFrmHeap() < 0x80)
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndTaskManagerCppFile, 0x37,
                                         (const char *)lbl_80326E20);
