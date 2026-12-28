@@ -17,7 +17,7 @@ extern char lbl_8034F3B0[];
 #pragma small_data on
 extern void *gReplayOverlay;
 extern s32 gReplayClock[2];
-extern u8 lbl_8055D388;
+extern u8 s_camerasMsgInited;
 extern u8 lbl_8055D389;
 extern u8 lbl_8055D38A;
 extern u8 lbl_8055D38B;
@@ -357,9 +357,9 @@ void updateReplayOverlay(s32 inputAction) {
         slideX = sFourHundredFloatConst * fade;
 
         /* Lazily register the localized Replay:* labels; one flag byte each. */
-        if ((s8)lbl_8055D388 == 0) {
+        if ((s8)s_camerasMsgInited == 0) {
             initLocalizedMessage(&s_camerasMsg, s_camerasKey);
-            lbl_8055D388 = 1;
+            s_camerasMsgInited = 1;
         }
         if ((s8)lbl_8055D389 == 0) {
             initLocalizedMessage(&s_changeCarMsg, s_changeCarKey);
