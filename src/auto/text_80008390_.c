@@ -212,7 +212,7 @@ extern s32 copyPadStateRecord(void *, s32);
 extern s32 HomeMenu_isActive(void);
 extern s32 g_uiMode;
 extern u8 lbl_8055D37A;
-extern f32 lbl_8055D394;
+extern f32 g_uiIdleTimer;
 extern f32 sOneFloatConst;
 extern f32 lbl_805601BC;
 extern f32 lbl_805601D0;
@@ -255,21 +255,21 @@ s32 updateUiModeFromPad(void) {
         bit = *(volatile u32 *)(sp + 0x40) - 1;
         if (bit <= 7 && ((1 << bit) & 0x8B))
             allowed = 1;
-        if (allowed == 0 && lbl_8055D394 > sOneFloatConst && g_uiMode != 4)
+        if (allowed == 0 && g_uiIdleTimer > sOneFloatConst && g_uiMode != 4)
             g_uiMode = 4;
         if (g_uiMode != old) {
-            if (lbl_8055D394 > sOneFloatConst)
+            if (g_uiIdleTimer > sOneFloatConst)
                 goto set_timer;
             if (old != 4)
                 goto restore_old;
         set_timer:
-            lbl_8055D394 = lbl_805601BC;
+            g_uiIdleTimer = lbl_805601BC;
             goto state_done;
         }
     restore_old:
         g_uiMode = old;
     state_done:
-        lbl_8055D394 += lbl_805601D0;
+        g_uiIdleTimer += lbl_805601D0;
     }
     return g_uiMode;
 }
