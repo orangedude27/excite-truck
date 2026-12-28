@@ -1043,7 +1043,7 @@ extern "C" void *allocStreamSound(s32, s32, s32, s32, s32, s32, void *);
 extern "C" void *allocWaveSound(s32, s32, s32, s32, s32, s32, void *);
 extern "C" const char sStrmNotNullPMsg[];
 extern "C" const char sStrmLinkListFile[];
-extern "C" const char lbl_803258A0[];
+extern "C" const char sStrmNotNullPMsg2[];
 extern "C" const char lbl_803258C4[];
 extern "C" const char lbl_803258D0[];
 extern "C" const char lbl_803258F4[];
@@ -1538,7 +1538,7 @@ static inline void SoundInstanceManager_InsertPriorityList(void *pool, void *sou
     pos = *(void **)((u8 *)pool + 8);
     while (pos != (void *)((u8 *)pool + 8)) {
         if (pos == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803258C4, 0x23D, lbl_803258A0);
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803258C4, 0x23D, sStrmNotNullPMsg2);
         }
         {
             s32 c = *(u8 *)((u8 *)pos - 0x44) + *(s32 *)((u8 *)pos - 0x78);
@@ -1605,7 +1605,7 @@ static inline void *SoundInstanceManager_Alloc(void *pool, s32 priority) {
         }
         node = *(u8 **)((u8 *)pool + 8);
         if (node == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803258C4, 0x23D, lbl_803258A0);
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803258C4, 0x23D, sStrmNotNullPMsg2);
         }
         front = node - 0xB8;
         if (front == 0) {
@@ -1637,7 +1637,7 @@ static inline void *SoundInstanceManager_Alloc(void *pool, s32 priority) {
     end_iter = SoundInstanceManager_GetPriorityListEnd(pool);
     while (pos != end_iter.node) {
         if (pos == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803258C4, 0x23D, lbl_803258A0);
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803258C4, 0x23D, sStrmNotNullPMsg2);
         }
         if (priority < ClampS32(*(u8 *)((u8 *)pos - 0x44) + *(s32 *)((u8 *)pos - 0x78), 0, 0x7F)) {
             break;

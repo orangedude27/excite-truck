@@ -131,7 +131,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkList
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void*, void**, void*);
 extern "C" char sStrmNotNullPMsg[];
 extern "C" char sStrmLinkListFile[];
-extern "C" char lbl_803258A0[];
+extern "C" char sStrmNotNullPMsg2[];
 extern "C" char lbl_803258C4[];
 #pragma push
 #pragma use_lmw_stmw off
@@ -165,7 +165,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8(voi
     u32 &listEnd = sentinelHolder.v;
     while (cursor != listEnd) {
         int nodePriority;
-        if (cursor == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803258C4, 0x23d, lbl_803258A0);
+        if (cursor == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803258C4, 0x23d, sStrmNotNullPMsg2);
         int rawNodePriority = *(unsigned char*)(cursor - 0x44) + *(int*)(cursor - 0x78);
         if (rawNodePriority > 0x7F) {
             nodePriority = 0x7F;
