@@ -151,6 +151,10 @@ void BTM_DeviceReset(tBTM_CMPL_CB *p_cb)
 	}
 }
 
+/* The SDK's BTM_SendHciReset (private/bte/btm_api.h): reset the controller and report
+ * completion through the reset-only call-back p_reset_only_cmpl_cb.  This flattened
+ * unit has to call it _dup because another translation unit already defines the
+ * plain BTM_SendHciReset symbol. */
 void BTM_SendHciReset_dup(tBTM_CMPL_CB *p_cb)
 {
 	if (!btm_cb.devcb.p_reset_cmpl_cb || btm_cb.devcb.p_reset_cmpl_cb == p_cb
