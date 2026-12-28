@@ -6,6 +6,7 @@ extern float s_piQuarter;
 extern const float piQuarterConst;
 extern void fn_8000D838(void *record);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on gStaticDtorListHead */
+/* test */
 #pragma push
 #pragma scheduling on
 #pragma opt_propagation off
