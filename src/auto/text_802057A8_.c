@@ -250,7 +250,7 @@ extern char finishTextKey[];
 extern char startTextKey[];
 extern int sScreenWidth, sScreenHeight;
 extern unsigned int cacheGeneration;
-extern unsigned char finishTextMsgReady, lbl_8055ED71;
+extern unsigned char finishTextMsgReady, startTextMsgReady;
 extern void *DrawList_getCurrentMatrix(void);
 extern void buildOrthoProjectionMatrix();
 extern void DrawList_loadMatrix(void *);
@@ -284,9 +284,9 @@ void drawSplitScreenStartFinishText(void) {
         initLocalizedMessage(finishTextMsg, finishTextKey);
         finishTextMsgReady = 1;
     }
-    if ((signed char)lbl_8055ED71 == 0) {
+    if ((signed char)startTextMsgReady == 0) {
         initLocalizedMessage(startTextMsg, startTextKey);
-        lbl_8055ED71 = 1;
+        startTextMsgReady = 1;
     }
     if (*(unsigned int *)(startTextMsg + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(startTextMsg);
     {
