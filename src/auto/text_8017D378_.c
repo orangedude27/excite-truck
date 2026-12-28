@@ -197,9 +197,11 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
                     contactPoint[1] = ((Phob *)phob)->position.y + toObject[1];
                     contactPoint[2] = ((Phob *)phob)->position.z + toObject[2];
                     jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
-                    contactPoint[0] += *(float *)(phob+0x3c)*jitter;
-                    contactPoint[1] += *(float *)(phob+0x40)*jitter;
-                    contactPoint[2] += *(float *)(phob+0x44)*jitter;
+                    /* spin the push by shoving the contact point along the body's
+                       right axis, then along its up axis */
+                    contactPoint[0] += ((Phob *)phob)->rotation[0]*jitter;
+                    contactPoint[1] += ((Phob *)phob)->rotation[1]*jitter;
+                    contactPoint[2] += ((Phob *)phob)->rotation[2]*jitter;
                     jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
                     contactPoint[0] += *(float *)(phob+0x54)*jitter;
                     contactPoint[1] += *(float *)(phob+0x58)*jitter;
