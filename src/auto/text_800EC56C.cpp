@@ -177,7 +177,7 @@ public:
 
 extern u8 lbl_80323E98[]; /* nw4hbm::snd::detail::SeqPlayer vtable (secondary at +0x98) */
 #define sSeqPlayerVtable lbl_80323E98
-extern u8 lbl_803239C0[];
+extern u8 sSeqFileFile[];
 extern u8 lbl_80323AF8[];
 
 extern u8 lbl_803231D8[];
@@ -1649,7 +1649,7 @@ extern "C" void fn_800EEBA8(void* arg0, u64 unused1, u64 unused2);
 void *nw4hbm::snd::detail::SeqFileReader::GetBaseAddress() const {
     const u8 *reader = (const u8 *)this;
     if (*(u32 *)reader == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803239C0, 0x5E,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSeqFileFile, 0x5E,
                                      (const char *)lbl_80323AF8);
     }
     u8 *header = *(u8 **)(reader + 4);
