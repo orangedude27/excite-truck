@@ -2621,7 +2621,7 @@ extern "C" f32 lbl_8056161C;
 extern "C" f32 lbl_80561618;
 extern "C" f32 lbl_80561620;
 extern "C" f32 lbl_80561624;
-extern "C" char lbl_8032D2B0[];
+extern "C" char sCoordPairFormat[];
 extern "C" void fn_8014862C(void *arg0)
 {
   u8 *e;
@@ -2810,7 +2810,7 @@ extern "C" void fn_8014862C(void *arg0)
       {
         f32 y2 = gameYToScreenY((*((f32 *) (e + 8))) - z);
         f32 x2 = gameXToScreenX(4, *((f32 *) (e + 4)));
-        ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+        ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&sCoordPairFormat), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       }
     }
 
@@ -2838,7 +2838,7 @@ extern "C" void fn_8014862C(void *arg0)
       {
         f32 y2 = gameYToScreenY((*((f32 *) (e + 8))) - z);
         f32 x2 = gameXToScreenX(4, *((f32 *) (e + 4)));
-        ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&lbl_8032D2B0), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
+        ((void (*)(s32, s32, s32, ...)) drawScaledText)(-1, 9, (s32) (&sCoordPairFormat), lbl_80561614, y2, x2, *((f32 *) (e + 4)), *((f32 *) (e + 8)), *((f32 *) (e + 0x10)), *((f32 *) (e + 0x14)));
       }
     }
 
