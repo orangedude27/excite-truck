@@ -706,7 +706,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 extern void noopVec3ElementInit(void *);
 extern void fn_801BA088(void *, int, int, int);
 extern void Abend_Log(const char *, ...);
-extern void GXInitLightAttnA_80144B44(void *, float, float, float);
+extern void setLightAttenuation(void *, float, float, float);
 void copyFloatVector4(float *arg0, float *arg1);
 void setFloatVector4(void *arg0, float farg0, float farg1, float farg2, float farg3);
 void copyVector4(float *arg0, float *arg1);
@@ -765,7 +765,7 @@ void carPostUpdate(void) {
                 noopVec3ElementInit(wheelPos);
                 copyFloatVector3(wheelPos, wheelSrc);
                 groundInfo = 0xFF;
-                GXInitLightAttnA_80144B44(normal, zeroF, oneF, zeroF);
+                setLightAttenuation(normal, zeroF, oneF, zeroF);
                 ((void (*)(void *, void *, void *, void *))queryWheelGroundContact)(wheelPos, normal, cx, &groundInfo);
                 ((int *)infoDst)[1] = groundInfo;
                 ((void *(*)(void *, void *))copyFloatVector4)(normalDst, ((void *(*)(void *, float, float, float, float))setFloatVector4)(normal4, normal[0], normal[1], normal[2], wheelPos[1]));

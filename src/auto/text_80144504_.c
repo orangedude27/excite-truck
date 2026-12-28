@@ -66,27 +66,23 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
 {
   f32 b[9];
   f32 new_var;
-  f32 *bp = b;
+  f32 *bp;
   f32 c;
-  int new_var2;
   f32 s;
-  f32 temp;
   c = cos(ax);
   s = sin(ax);
   {
-    f32 z = sSmoothZero;
-    f32 o = sSmoothOne;
     m[0] = c;
-    new_var2 = 3;
-    m[1] = z;
-    temp = -s;
-    m[new_var2] = z;
-    m[2] = temp;
-    m[5] = (m[7] = z);
-    m[4] = o;
+    m[1] = 0.0f;
+    m[2] = -s;
+    m[3] = 0.0f;
+    m[4] = 1.0f;
+    m[5] = 0.0f;
     m[6] = s;
+    m[7] = 0.0f;
     m[8] = c;
   }
+  bp = b;
   c = cos(ay);
   s = sin(ay);
   {
@@ -104,6 +100,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
     bp[8] = c;
   }
   M33Cat(m, bp, m);
+  bp = b;
   c = cos(az);
   s = sin(az);
   {
@@ -124,7 +121,7 @@ void fn_8014452C(f32 *m, f32 ax, f32 ay, f32 az)
 #pragma opt_propagation reset
 #pragma pop
 
-void GXInitLightAttnA_80144B44(void *attn, f32 aa, f32 ab, f32 ac) {
+void setLightAttenuation(void *attn, f32 aa, f32 ab, f32 ac) {
     /* Store the three light distance-attenuation coefficients into a 12-byte
      * attenuation triple. */
     struct Attn {

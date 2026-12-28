@@ -7,7 +7,7 @@ extern "C" float PSQUATMultiply(void *, void *, void *);
 extern "C" float s_floatEpsilon[];
 extern float lbl_80562928;
 extern "C" {
-void GXInitLightAttnA_80144B44(void *, float, float, float);
+void setLightAttenuation(void *, float, float, float);
 void noopVec3ElementInit(float *);
 float floatMax(float, float);
 void fn_80144CD0(float *, float *, int);
@@ -801,7 +801,7 @@ extern "C" void PSVECCrossProduct(const float *, const float *, float *);
 #pragma use_lmw_stmw off
 extern "C" void fn_801C256C(void *arg0, float *arg1, float *arg2, float *arg3) {
 #pragma opt_common_subs off
-#pragma scheduling 603
+#pragma scheduling invalid_target
     char *base = (char *)arg0;
     volatile float cross[3];
     float delta[3];
@@ -816,7 +816,8 @@ loop:
         float cx = arg2[0];
         float cz = arg2[2];
         float temp;
-        delta[0] = (temp = *(float *)(sourceData + offset)) - cx;
+        temp = *(float *)(sourceData + offset);
+        delta[0] = temp - cx;
         delta[1] = *(float *)(sourceData + offset + 4) - cy;
         delta[2] = *(float *)(sourceData + offset + 8) - cz;
         PSVECCrossProduct(arg3, delta, (float *)cross);
@@ -923,8 +924,8 @@ extern "C" void ImpactEffect_calcHitAndNormal(void *effect, int mtx, float *orig
     end = count;
     if (count < 0)
         end = *(int *)((char *)effect + 0x14);
-    GXInitLightAttnA_80144B44(hitSum, lbl_80562904, lbl_80562904, lbl_80562904);
-    GXInitLightAttnA_80144B44(normalSum, lbl_80562904, lbl_80562904, lbl_80562904);
+    setLightAttenuation(hitSum, lbl_80562904, lbl_80562904, lbl_80562904);
+    setLightAttenuation(normalSum, lbl_80562904, lbl_80562904, lbl_80562904);
     f30 = lbl_80562904;
     vecOff = first * 0xC;
     f31 = lbl_80562934;

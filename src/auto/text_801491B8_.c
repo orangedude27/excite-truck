@@ -3881,7 +3881,7 @@ done:
 }
 
 #pragma cplusplus off
-extern f32 *GXInitLightAttnA_80144B44(void *, f32, f32, f32);
+extern f32 *setLightAttenuation(void *, f32, f32, f32);
 extern s32 setDrawListColor(s32);
 extern s32 setLightAmbientColor(s32);
 extern void orientTargetModelInstances(void *, f32 *);
@@ -3913,7 +3913,7 @@ void drawHiScoreTargetEntry(void *entry, s32 color) {
     if (mode == 3) {
         lightInitSlot = color;
         noopGXLightInit(&lightInitSlot);
-        orientTargetModelInstances(GXInitLightAttnA_80144B44(&lightPos,
+        orientTargetModelInstances(setLightAttenuation(&lightPos,
             *(f32 *)base, *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)),
             *(f32 **)((u8 *)base + 0xB8));
         return;
@@ -3957,7 +3957,7 @@ void drawHiScoreTargetEntry(void *entry, s32 color) {
         s32 savedState, savedContext;
         savedContext = setDrawListColor(color);
         savedState = setLightAmbientColor(0);
-        drawTargetModelInstances(GXInitLightAttnA_80144B44(&instancePos, *(f32 *)base,
+        drawTargetModelInstances(setLightAttenuation(&instancePos, *(f32 *)base,
             sOnePointTwoFive + *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)), 0, 0);
         setLightAmbientColor(savedState);
         setDrawListColor(savedContext);

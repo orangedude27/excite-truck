@@ -905,7 +905,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
     extern void copyBillboardVertex(unsigned int *,unsigned int *);
     extern float lbl_80562F48, lbl_80562F50, lbl_80562F54, lbl_80562F58, lbl_80562F5C, lbl_80562F60, lbl_80562F64;
     extern unsigned short lbl_802F9B20[6];
-    extern float *GXInitLightAttnA_80144B44(void *, float, float, float);
+    extern float *setLightAttenuation(void *, float, float, float);
     extern unsigned int packRGBAColor(int,int,int,int);
     extern void noopVec3ElementInit(void *);
     extern void vec3_sub(void *,void *,void *);
@@ -938,7 +938,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
         v = 0.25f * (float)(spriteFrame / 8);
         u1 = 0.125f + u;
         v1 = 0.25f + v;
-        vec3Assign((float *)base,GXInitLightAttnA_80144B44(t0,lbl_80562F40,lbl_80562F40,lbl_80562F40));
+        vec3Assign((float *)base,setLightAttenuation(t0,lbl_80562F40,lbl_80562F40,lbl_80562F40));
         ((float *)base)[4]=u;
         ((float *)base)[5]=v;
         base[3]=packRGBAColor(255,255,255,255);
@@ -953,10 +953,10 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
         ((float *)vertices[2])[5]=v1;
         mat3x4Copy(matrix,camera);
         vec3Copy(matrix+9,position);
-        transformPoint(vertices[0],GXInitLightAttnA_80144B44(t1,lbl_80562F60,lbl_80562F44,lbl_80562F40),matrix);
-        transformPoint(vertices[1],GXInitLightAttnA_80144B44(t2,lbl_80562F64,lbl_80562F44,lbl_80562F40),matrix);
-        transformPoint(vertices[2],GXInitLightAttnA_80144B44(t3,lbl_80562F60,lbl_80562F48,lbl_80562F40),matrix);
-        transformPoint(vertices[3],GXInitLightAttnA_80144B44(t4,lbl_80562F64,lbl_80562F48,lbl_80562F40),matrix);
+        transformPoint(vertices[0],setLightAttenuation(t1,lbl_80562F60,lbl_80562F44,lbl_80562F40),matrix);
+        transformPoint(vertices[1],setLightAttenuation(t2,lbl_80562F64,lbl_80562F44,lbl_80562F40),matrix);
+        transformPoint(vertices[2],setLightAttenuation(t3,lbl_80562F60,lbl_80562F48,lbl_80562F40),matrix);
+        transformPoint(vertices[3],setLightAttenuation(t4,lbl_80562F64,lbl_80562F48,lbl_80562F40),matrix);
         DrawList_ResetAndBeginMode2(*(int *)((char *)drawState+4));
         DrawList_SubmitTriangles(vertices,4,indices,6);
         DrawList_RestoreNormalMode();

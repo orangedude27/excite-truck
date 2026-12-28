@@ -69,7 +69,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
   extern void fn_801C1CBC(int, int, void *, int, void *, int, void *);
   extern void invalidateIndex(void);
   extern void fn_801C256C(int, int, int, int);
-  extern void GXInitLightAttnA_80144B44(void *, float, float, float);
+  extern void setLightAttenuation(void *, float, float, float);
   extern float getGameClockSeconds(void);
   extern int getField59C(void *);
   extern int getField5A4(void *);
@@ -268,7 +268,7 @@ int fn_801BF2A4(int arg0, int arg1, float *arg2, float *arg3, float *arg4, int a
           {
             var_f1 = frame.sp20[0];
           }
-          GXInitLightAttnA_80144B44(frame.sp2C, var_f1, var_f2, var_f3);
+          setLightAttenuation(frame.sp2C, var_f1, var_f2, var_f3);
           transformPoint(p, frame.sp2C, frame.sp50);
           p[3] = f30v;
           idx++;

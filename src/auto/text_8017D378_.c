@@ -539,7 +539,7 @@ done:
     extern void expandVec2ToVec3(void *, void *);        /* (x, const, z) from an (x, z) pair */
     extern float getBodyFloatHeight();                     /* the height the body floats at */
     extern void *field3CAddr(void);                 /* object+0x3C; r3 comes from getRegisteredObject */
-    extern void GXInitLightAttnA_80144B44(float *, float, float, float); /* writes three floats */
+    extern void setLightAttenuation(float *, float, float, float); /* writes three floats */
     extern void fn_8017DEE0(void *, fn_8017DEE0_ptr, fn_8017DEE0_ptr, short, float); /* move the body to a transform */
     extern int probeGroundSurface(void *, void *);         /* the ground under a point */
     extern void fn_8017B81C(void *);                /* the rigid-body step */
@@ -594,7 +594,7 @@ done:
                 getRegisteredObject(body->targetId);
                 targetY = *(float *)((char *)field3CAddr() + 0x28); /* the target's height */
                 xf.translation[1] = targetY + lift;
-                GXInitLightAttnA_80144B44(attn, lbl_80561BE0, lbl_80561BE0, lbl_80561BE0);
+                setLightAttenuation(attn, lbl_80561BE0, lbl_80561BE0, lbl_80561BE0);
                 fn_8017DEE0(arg0, (fn_8017DEE0_ptr)xf.rotation, (fn_8017DEE0_ptr)attn, groundId, lbl_80561BE0);
             }
         }
@@ -614,6 +614,7 @@ done:
 void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short arg3, float farg0)
 {
     extern int s_optionFlags;
+    float *temp;
     typedef struct Mtx12 {
         float m[12];
     } Mtx12;
@@ -627,7 +628,8 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
     void *sub;
 
     getCurrentGameTimeSeconds();
-    *(float *)((char *)arg0 + 0x124) = 0.0f;
+    temp = (float *)((char *)arg0 + 0x124);
+    *temp = 0.0f;
     *(float *)((char *)arg0 + 0x128) = 0.0f;
     *(float *)((char *)arg0 + 0x12C) = 0.0f;
     ((BallBody *)arg0)->groundId = arg3;

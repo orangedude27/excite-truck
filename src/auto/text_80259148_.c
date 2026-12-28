@@ -1244,7 +1244,7 @@ extern float floatSqrt(float);
 extern void GXInitLightAttnA_801BFEBC(void *, float, float, float);
 extern float absFloat(float);
 extern void normalizeVectorInPlace(void *);
-extern void GXInitLightAttnA_80144B44(void *, float, float, float);
+extern void setLightAttenuation(void *, float, float, float);
 extern void crossProduct(void *, void *, void *);
 extern float remapRange(float, float, float, float, float);
 extern void lerpVector3(float *, float *, float *, float);
@@ -1304,8 +1304,8 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
         GXInitLightAttnA_801BFEBC((char *)banner + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
         normalizeVectorInPlace((char *)banner + 0x90);
     }
-    GXInitLightAttnA_80144B44(xAxis, sUnitFloat, sNullFloat, sNullFloat);
-    GXInitLightAttnA_80144B44(zAxis, sNullFloat, sNullFloat, sUnitFloat);
+    setLightAttenuation(xAxis, sUnitFloat, sNullFloat, sNullFloat);
+    setLightAttenuation(zAxis, sNullFloat, sNullFloat, sUnitFloat);
     alignment = absFloat(((float (*)(void *, void *))vec3DotProduct)(xAxis, (char *)banner + 0x90));
     absFloat(((float (*)(void *, void *))vec3DotProduct)((char *)banner + 0x90, zAxis));
     if (alignment > lbl_80563B0C) {
