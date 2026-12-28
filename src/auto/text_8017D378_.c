@@ -133,6 +133,14 @@ extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, 
    query, which is vtable slot 15, is called. */
 struct PhysObject { virtual int a0(); virtual int a1(); virtual int a2(); virtual int a3(); virtual int a4(); virtual int a5(); virtual int a6(); virtual int a7(); virtual int a8(); virtual int a9(); virtual int a10(); virtual int a11(); virtual int a12(); virtual int a13(); virtual int isBlastable(); };
 #pragma cplusplus reset
+/* The prefix of a physics object (phob) that a blast reads: the body-to-world
+   rotation matrix rows used to spin the push, and the body position. */
+typedef struct Phob {
+    /* 0x00 */ void *vt;
+    /* 0x04 */ u8 pad04[0x38];
+    /* 0x3C */ f32 rotation[9]; /* body space -> world; row 0 = right, row 2 = up */
+    /* 0x60 */ Vec position;
+} Phob; 
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
