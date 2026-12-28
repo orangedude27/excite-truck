@@ -1486,7 +1486,7 @@ extern "C" s32 stricmp(const char *, const char *);
         offset += 0x38;
     }
     f32 reset = F32_ZERO; // reloaded: the four counters below are floats
-    Fn8015889C* self = (Fn8015889C*)player;
+    BonusTrackerObj* self = (BonusTrackerObj*)player;
     self->mProgress25C = reset; // main progress counter
     self->mProgress260 = reset; // progress of the instance at 0x268
     self->mTime258 = reset;     // seconds since the last reset
