@@ -99,12 +99,6 @@ struct DeitySlot {
  * lerping from sDefaultCatchupValue toward sCatchupParams[2] with the score's
  * progress ratio clamped to [0, 1]; otherwise it resets the value to the default. */
 void updateCatchupStatus(void) {
-    /* Deity (AI truck) slot wrapper: vtable slot 2 returns the truck object. */
-    struct DeitySlot {
-        virtual void v0() = 0;
-        virtual void v1() = 0;
-        virtual void *get() = 0;
-    };
     float storedScore;   /* catch-up score read back out of the status record */
     int playerSlot;      /* deity slot of player 0's vehicle, negative when absent */
     void *bestItem;      /* truck object of the last AI car compared */
