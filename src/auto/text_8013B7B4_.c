@@ -87,7 +87,7 @@ extern "C" void *getDeitySlotThunk(int);
 extern "C" float getDeitySlotRankGap(int, int);
 extern "C" u8 readCatchupScore(float *);
 extern "C" void updateCatchupStatus(void);
-extern float lbl_80561470;
+extern float sCatchupScoreThreshold;
 #pragma scheduling 603
 void updateCatchupStatus(void) {
     struct Dummy {
@@ -123,7 +123,7 @@ void updateCatchupStatus(void) {
                 *(int *)((char *)bestItem + 4)) {
                 sCatchupStatus[0] = getDeitySlotRankGap(selected, bestIndex);
                 *(int *)((char *)sCatchupStatus + 0xc) = bestIndex;
-                *((u8 *)sCatchupStatus + 4) = (sCatchupStatus[0] < lbl_80561470);
+                *((u8 *)sCatchupStatus + 4) = (sCatchupStatus[0] < sCatchupScoreThreshold);
             }
         }
     }
