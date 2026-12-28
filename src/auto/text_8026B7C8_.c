@@ -10,7 +10,7 @@ extern void jumpCamCircleSlotCtor(void);
 extern unsigned char jumpCamUnitState[];
 extern unsigned char jumpCamCircles[];
 extern unsigned char jumpCamStaticDtorRecord;
-extern unsigned int lbl_8055F4C0;
+extern unsigned int jumpCamDtorListEnd;
 extern int lbl_8055F4C4;
 #pragma push
 #pragma scheduling 603
@@ -18,11 +18,11 @@ extern int lbl_8055F4C4;
  * static-destructor record (jumpCamStaticDtorRecord) on the runtime's dtor chain,
  * initializes the unit's sbss/bss globals, and registers the jumpCamCircles pool
  * (12 entries of 0x10 bytes, no per-element ctor/dtor) with the runtime array
- * registry. The globals lbl_8055F4C0/C4 and jumpCamUnitState are only written here
+ * registry. The globals jumpCamDtorListEnd/C4 and jumpCamUnitState are only written here
  * (0x7B = 123 at jumpCamUnitState+4); their readers were not identified in this pass. */
 void initJumpCamCircles(void) {
     registerStaticDtor(&jumpCamStaticDtorRecord);
-    lbl_8055F4C0 = 0xFFFF0000;
+    jumpCamDtorListEnd = 0xFFFF0000;
     *(int *)(jumpCamUnitState + 4) = 0x7B;
     *(int *)(jumpCamUnitState + 0) = 0;
     *(int *)(jumpCamUnitState + 8) = 0;
