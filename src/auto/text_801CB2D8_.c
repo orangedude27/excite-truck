@@ -564,7 +564,7 @@ extern f32 sTwentyFloat;
  * the (type, index) pair selecting which stat to show.
  */
 void fillResultPanelText(void *panel, void *statKey) {
-    extern char lbl_8055AB30[4];
+    extern char sBlankString[4];
     extern f32 sTimeInvalidSentinel[];
     extern char lbl_8055AB34[4];
     extern void *getContestRecordEntry(s32, s32, s32);
@@ -595,11 +595,11 @@ void fillResultPanelText(void *panel, void *statKey) {
     }
     if (*((u8 *)sStatHandler + 0x2BC) != 0 &&
         ((s32 (*)(void *, f32))evaluateFloatStat)(sp8, *(f32 *)((u8 *)sStatHandler + 0x2B8)) != 0) {
-        STRNCPY_801CBD48(obj + 0x19C, lbl_8055AB30, 100);
+        STRNCPY_801CBD48(obj + 0x19C, sBlankString, 100);
         STRNCPY_801CBD48(obj + 0x200, s1, 100);
         formatTenthsTime(obj + 0x188, 0x14, *(f32 *)((u8 *)sStatHandler + 0x2B8));
     } else {
-        STRNCPY_801CBD48(obj + 0x200, lbl_8055AB30, 100);
+        STRNCPY_801CBD48(obj + 0x200, sBlankString, 100);
         STRNCPY_801CBD48(obj + 0x19C, s2, 100);
         if (statValueIsSet(sp8)) {
             formatTenthsTime(obj + 0x188, 0x14, getStatCurrentValue(sp8));
@@ -610,7 +610,7 @@ void fillResultPanelText(void *panel, void *statKey) {
     formatGroupedInt(obj + 0x14C, 0x14, *(s32 *)((u8 *)sStatHandler + 0x2AC));
     {
         s32 v = *(s32 *)((u8 *)sStatHandler + 0x2B0);
-        STRNCPY_801CBD48(obj + 0x160, v != -1 ? __AXGetStackHead(v) : lbl_8055AB30, 0x14);
+        STRNCPY_801CBD48(obj + 0x160, v != -1 ? __AXGetStackHead(v) : sBlankString, 0x14);
     }
     if (*((u8 *)sStatHandler + 0x2BC) != 0) {
         formatTenthsTime(obj + 0x174, 0x14, *(f32 *)((u8 *)sStatHandler + 0x2B8));
@@ -623,7 +623,7 @@ void fillResultPanelText(void *panel, void *statKey) {
         s32 *e = (s32 *)((void *(*)(int, s32, s32, s32))getContestRecordEntry)(getCurrentIdentSlot(), key[0], key[1], i);
         if (e != 0) {
             formatGroupedInt(slot, 0x14, e[1]);
-            STRNCPY_801CBD48(slot + 0x14, e[2] != -1 ? __AXGetStackHead(e[2]) : lbl_8055AB30, 0x14);
+            STRNCPY_801CBD48(slot + 0x14, e[2] != -1 ? __AXGetStackHead(e[2]) : sBlankString, 0x14);
             formatTenthsTime(slot + 0x28, 0x14, *(f32 *)&e[3]);
         } else {
             STRNCPY_801CBD48(slot, lbl_8055AB34, 0x14);
@@ -1843,7 +1843,7 @@ void initStatManagerBlock(void) {
 #pragma dont_inline on
 void initStatBlockFields(s32 arg0) {
     extern char sStatHandlerStrings[];
-    extern char lbl_8055AB30[4];
+    extern char sBlankString[4];
     extern char lbl_8055AB3C[4];
     extern char lbl_8055AB40[4];
     extern char lbl_8055AB44[4];
@@ -1906,11 +1906,11 @@ void initStatBlockFields(s32 arg0) {
     dest[51] = s18.field0; dest[52] = s18.field4; dest[53] = s18.field8;
     makeDescriptorKind1(&s19, (s32)(base + 0x468), (s32)((void *(*)(void*,s32,s32))noopStatValueCallback)((char *)arg0 + 0x174, s18.field4, s18.field0));
     dest[54] = s19.field0; dest[55] = s19.field4; dest[56] = s19.field8;
-    makeDescriptorKind1(&s20, (s32)(base + 0x474), s31 == 0 ? (s32)((void *(*)(void*))noopStatValueCallback)((char *)arg0 + 0x188) : (s32)lbl_8055AB30);
+    makeDescriptorKind1(&s20, (s32)(base + 0x474), s31 == 0 ? (s32)((void *(*)(void*))noopStatValueCallback)((char *)arg0 + 0x188) : (s32)sBlankString);
     dest[57] = s20.field0; dest[58] = s20.field4; dest[59] = s20.field8;
-    makeDescriptorKind1(&s21, (s32)(base + 0x488), s31 == 1 ? (s32)((void *(*)(void*))noopStatValueCallback)((char *)arg0 + 0x188) : (s32)lbl_8055AB30);
+    makeDescriptorKind1(&s21, (s32)(base + 0x488), s31 == 1 ? (s32)((void *(*)(void*))noopStatValueCallback)((char *)arg0 + 0x188) : (s32)sBlankString);
     dest[60] = s21.field0; dest[61] = s21.field4; dest[62] = s21.field8;
-    makeDescriptorKind1(&s22, (s32)(base + 0x49c), s31 == 2 ? (s32)((void *(*)(void*))noopStatValueCallback)((char *)arg0 + 0x188) : (s32)lbl_8055AB30);
+    makeDescriptorKind1(&s22, (s32)(base + 0x49c), s31 == 2 ? (s32)((void *(*)(void*))noopStatValueCallback)((char *)arg0 + 0x188) : (s32)sBlankString);
     dest[63] = s22.field0; dest[64] = s22.field4; dest[65] = s22.field8;
     makeDescriptorKind1(&s23, (s32)(base + 0x4b0), (s32)((void *(*)(void*,s32,s32))noopStub801CE6A0)((char *)arg0 + 0x19c, s22.field4, s22.field0));
     dest[66] = s23.field0; dest[67] = s23.field4; dest[68] = s23.field8;
