@@ -22339,7 +22339,7 @@ void Port_TimeOutCloseMux(void *p_mcb) {
 
 extern void port_flow_control_peer(void *, s32, u16);
 extern void RFCOMM_LineStatusReq(void *, u8, u8);
-extern char lbl_80319490[];
+extern char portDataIndLenStr[];
 extern char lbl_803194B4[];
 // Handles an inbound RFCOMM data indication for a port: dispatches to a data callback if
 // present, otherwise queues the buffer (checking overflow and scanning for the event char),
@@ -22350,7 +22350,7 @@ void PORT_DataInd(void *p_mcb, u8 dlci, BT_HDR *p_buf) {
     u32 events = 0;
     u8 *p;
     int i;
-    if (lbl_803C4828[0x414] >= 4) bteLogMsg1(0x90003, lbl_80319490, p_buf->len);
+    if (lbl_803C4828[0x414] >= 4) bteLogMsg1(0x90003, portDataIndLenStr, p_buf->len);
     if (!p_port) {
         GKI_freebuf(p_buf);
         return;
