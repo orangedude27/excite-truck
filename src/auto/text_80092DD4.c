@@ -22358,7 +22358,7 @@ void PORT_DataInd(void *p_mcb, u8 dlci, BT_HDR *p_buf) {
         (*(void (**)(u32, u8))(p_port + 0x8C))(events, p_port[0]);
 }
 
-extern char lbl_803194E8[];
+extern char portFlowIndStr[];
 /* Handle RFCOMM flow control indication for a DLCI: update MUX/port flow state,
  * recompute events for affected port(s), and notify the port callback. */
 void PORT_FlowInd(void *p_mcb, s32 dlci, s32 enable_data) {
@@ -22369,7 +22369,7 @@ void PORT_FlowInd(void *p_mcb, s32 dlci, s32 enable_data) {
     s32 i;
 
     if (lbl_803C4828[0x414] >= 4)
-        ((void (*)(u32, void *, s32))bteLogMsg1)(0x90003, lbl_803194E8, enable_data);
+        ((void (*)(u32, void *, s32))bteLogMsg1)(0x90003, portFlowIndStr, enable_data);
 
     if (dlci == 0) {
         *(u8 *)((u8 *)p_mcb + 0x71) = enable_data;

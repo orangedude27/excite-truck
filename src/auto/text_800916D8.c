@@ -3516,7 +3516,7 @@ extern char portDataIndLenStr[];
 extern char portDataIndBufferOverrunStr[];
 void PORT_DataInd(void *p_mcb, u8 dlci, BT_HDR *p_buf);
 
-extern char lbl_803194E8[];
+extern char portFlowIndStr[];
 
 extern char lbl_803194FC[];
 extern void rfcomm_data_req(void *, u8, void *);

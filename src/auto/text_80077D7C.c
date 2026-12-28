@@ -3620,7 +3620,7 @@ extern void RFCOMM_LineStatusReq(void *, u8, u8);
 extern char portDataIndLenStr[];
 extern char portDataIndBufferOverrunStr[];
 
-extern char lbl_803194E8[];
+extern char portFlowIndStr[];
 
 extern char lbl_803194FC[];
 extern void rfcomm_data_req(void *, u8, void *);
