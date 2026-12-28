@@ -5105,6 +5105,24 @@
     }
    }
   },
+  "bbcfaaaea9b4490db5f01a1d955b7c1f": {
+   "basis": "matched",
+   "page": "untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th",
+   "status": "proposed",
+   "created_at": 1798493629.577267,
+   "updated_at": 1798493629.577267,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "rename_symbol refuses any rename that would rebuild more than 50 units, so the runtime static-destructor registrar [[fn_8000D838]] (tags a record 0x31 and pushes it onto the global dtor chain, called from ~100 .ctors thunks) cannot get a descriptive global name; its collision check also counts the per-file #define aliases (registerStaticDtorRecord, pushStaticDtorRecord, chainStaticDtorRecord), so those names are taken too.",
+   "evidence": "rename_symbol(fn_8000D838 \u2192 registerStaticDestructor) answered \"not renamed, nothing changed: renaming fn_8000D838 would rebuild 354 units (limit 50)\". src/auto/text_8000D838.c is the body; ~100 .ctors units call it through local aliases, e.g. src/auto/text_8000D800_.c:18 registerStaticDtorRecord, src/auto/text_8024C320_.c:10 pushStaticDtorRecord, src/auto/text_8012F148_.c:7 chainStaticDtorRecord.",
+   "cites": {
+    "fn_8000D838": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "c3a7aa53cbec47e3b05d5934d3eb8c60": {
    "basis": "matched",
    "page": "",
