@@ -4235,7 +4235,7 @@ u8 arg2;
     return crc == 0xCF;
 }
 #pragma pop
-extern char lbl_80319EB0[];
+extern char sRfcTimerStopStr[];
 
 extern char lbl_80319EE0[];
 

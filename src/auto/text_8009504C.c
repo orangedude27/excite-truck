@@ -25289,7 +25289,7 @@ u8 receivedFcs;
     return crc == 0xCF;
 }
 #pragma pop
-extern char lbl_80319EB0[];
+extern char sRfcTimerStopStr[];
 /* Allocate or reuse an RFCOMM multiplexer channel for a peer BD address. */
 void *rfc_alloc_multiplexer_channel(u8 *addr, s8 is_initiator) {
     u8 *existing;
@@ -25302,7 +25302,7 @@ void *rfc_alloc_multiplexer_channel(u8 *addr, s8 is_initiator) {
         peer_addr = lbl_803C4828 + i * 0x78 + 0x3FE;
         if (lbl_803C4828[i * 0x78 + 0x408] != 0 &&
             memcmp(peer_addr, addr, 6) == 0) {
-            if (lbl_803C4828[0x414] >= 4) bteLogMsg0(0x90003, lbl_80319EB0);
+            if (lbl_803C4828[0x414] >= 4) bteLogMsg0(0x90003, sRfcTimerStopStr);
             existing = (lbl_803C4828 + 0x39C) + i * 0x78;
             removeTimerFromBtuQueue(existing);
             return existing;
@@ -25334,7 +25334,7 @@ void rfc_release_multiplexer_channel(void *p_mcb) {
     void *p_buf;
 
     if (lbl_803C4828[0x414] >= 4)
-        bteLogMsg0(0x90003, lbl_80319EB0);
+        bteLogMsg0(0x90003, sRfcTimerStopStr);
 
     removeTimerFromBtuQueue(mcb);
 
@@ -25357,7 +25357,7 @@ void rfc_timer_start(void *p_mcb, u16 timeout) {
 void rfc_timer_stop(void *p_mcb) {
     /* Stop the RFCOMM multiplexer control block timer, logging when trace level >= 4. */
     if (lbl_803C4828[0x414] >= 4) {
-        bteLogMsg0(0x90003, lbl_80319EB0);
+        bteLogMsg0(0x90003, sRfcTimerStopStr);
     }
     removeTimerFromBtuQueue(p_mcb);
 }
@@ -25442,8 +25442,8 @@ void rfc_port_closed(void *arg0) {
        its MCB (and tears down the MCB if no DLCIs remain), then notifies the upper layer that
        the RFC port closed (reason 0x13). */
     extern unsigned char lbl_803C4828[];
-    extern char lbl_80319EB0[];
-    register char *messages = lbl_80319EB0;
+    extern char sRfcTimerStopStr[];
+    register char *messages = sRfcTimerStopStr;
     register unsigned char *mcb;
     register unsigned char *port = arg0;
 

@@ -4045,7 +4045,7 @@ extern u8 rfcCalcFcs(u16 length, u8 *buffer);
 extern u8 rfc_validate_fcs();
 
 #pragma pop
-extern char lbl_80319EB0[];
+extern char sRfcTimerStopStr[];
 extern void *rfc_alloc_multiplexer_channel(u8 *addr, s8 is_initiator);
 
 
