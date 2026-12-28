@@ -501,14 +501,7 @@ void samplePathAhead(PathSample *sample, void *follower, float distance) {
 }
 #pragma scheduling on
 /* Advance a path follower by `amount` world units, carrying leftover distance across stretch boundaries, and sample the resulting position, unit direction, interpolated node value and new place into whichever outputs are non-null; with no start node, outputs fall back to (0,0)/(0,1). */ void advancePathFollower(PathCursor *cursor, PathVec *posOut, PathVec *dirOut, float *valueOut, PathSample *sampleOut, float amount) {
-    /* Move the follower's place along its path by `amount` world units and read
-     * the path there.  Every output is optional: posOut gets the position,
-     * dirOut the path direction scaled to unit length, valueOut the node value
-     * interpolated across the stretch and sampleOut the new place (stretch,
-     * fraction and tag).  Distance left over at the end of one stretch carries
-     * into the next nodes; with no node to work from the outputs fall back to
-     * position (0, 0) and direction (0, 1). */
-    extern double mslSqrt(float);  // sqrt
+        extern double mslSqrt(float);  // sqrt
     float stretchLength;
     register float fraction;
     float remaining;
