@@ -206,7 +206,7 @@ extern void emitEffectEntryFullSpread(long, void *, void *, float, float, long, 
 extern float lbl_805649F8;
 extern float sRampUpRate;
 extern float sStepRate;
-extern double lbl_80564A10;
+extern double sTrailPhaseWrap;
 extern float lbl_80564A18;
 extern float lbl_80564A1C;
 extern float lbl_80564A20;
@@ -250,7 +250,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     float *temp;
 
     temp = (float *)((char *)arg0 + 0xC0);
-    *temp = (float)fmodThunk(*temp + sStepRate * farg0, lbl_80564A10);
+    *temp = (float)fmodThunk(*temp + sStepRate * farg0, sTrailPhaseWrap);
     if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == 0.0f && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
         float var_f4;
         float var_f3;
