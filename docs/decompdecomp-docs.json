@@ -3631,6 +3631,33 @@
     }
    }
   },
+  "role-entry-table-the-race-role-slots-their-lon-windows-and-s": {
+   "title": "Role entry table: the race role slots, their lon windows and start times",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/role-entry-table-the-race-role-slots-their-lon-windows-and-s.md",
+   "updated_at": 1798494045.3802617,
+   "open_to_agents": true,
+   "sha256": "f78f243f769df4e55087a0222382aeace8a3bfa363f750a6c0f957b229b901ad",
+   "cites": {
+    "claimFreeRoleEntry": {
+     "code": "",
+     "matched": true
+    },
+    "destroyRoleEntryTable": {
+     "code": "",
+     "matched": true
+    },
+    "initRoleEntries": {
+     "code": "",
+     "matched": true
+    },
+    "initRoleEntryTable": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "scene-node-transforms-and-rotation-interpolation": {
    "title": "Scene node transforms and rotation interpolation",
    "topic": "mechanics",

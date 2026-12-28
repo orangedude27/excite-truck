@@ -42,6 +42,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Replay overlay and debug replay: the replay clock, Replay:\* HUD and the cscript movie loop](replay-overlay-and-debug-replay-the-replay-clock-replay-hud.md)
 - [Replay overlay HUD and sound-test command list](replay-overlay-hud-and-sound-test-command-list.md)
 - [RNG: seven subtract-with-borrow state blocks](rng-seven-subtract-with-borrow-state-blocks.md)
+- [Role entry table: the race role slots, their lon windows and start times](role-entry-table-the-race-role-slots-their-lon-windows-and-s.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
 - [Shape contact probes and the push-out solver](shape-contact-probes-and-the-push-out-solver.md)
 - [Spring-wall contacts (truck wall-bounce impulses)](spring-wall-contacts-truck-wall-bounce-impulses.md)
