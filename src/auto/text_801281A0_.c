@@ -787,12 +787,12 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
                 KERNEL_WaitMilliseconds(1);
         }
     check:
-        if (offset < *(int *)((char *)ring + 4))
+        if (offset < heapRing->usedOffset)
             goto loop;
         Abend_Log(text + 0x3B4,
-                    (void *)(*(int *)((char *)ring + 4) / 1024),
-                    (void *)(*(int *)((char *)ring + 8) / 1024),
-                    (void *)((*(int *)((char *)ring + 8) - *(int *)((char *)ring + 4)) / 1024),
+                    (void *)(heapRing->usedOffset / 1024),
+                    (void *)(heapRing->capacity / 1024),
+                    (void *)((heapRing->capacity - heapRing->usedOffset) / 1024),
                     (void *)(used / 1024));
         ((void (*)(void *, ...))Abend_Log)(text + 0x3E8, (void *)count);
         ((void (*)(void *, ...))Abend_Log)(text + 0x3F8);
