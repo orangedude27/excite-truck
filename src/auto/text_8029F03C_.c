@@ -880,11 +880,13 @@ extern float oneConstantFloat;
      [12..14] spawn offset   [15..16] direction scale */
 extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *tableEntry, const EffectEventParams *event)
 {
+  /* Three-float store helper: writes one Vec3 (position/direction triple) in
+     the order the match requires. */
   struct Vec3Helper {
-    static inline void set(float *dst, float a, float b, float c) {
-      dst[0] = a;
-      dst[1] = b;
-      dst[2] = c;
+    static inline void set(float *dst, float x, float y, float z) {
+      dst[0] = x;
+      dst[1] = y;
+      dst[2] = z;
     }
   };
   float widthSpan = tableEntry[1] * PSVECMag(&event->values[3]);
