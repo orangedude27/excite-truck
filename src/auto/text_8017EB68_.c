@@ -2042,7 +2042,6 @@ unsigned char getHelpFlag(void *object) { return ((struct Di718 *)object)->flag5
 /* Return the driver's slew-limited camera look axis (pad30C[8] at +0x32C). */
 float getDriverCameraLookAxis(void *driver) { return DRIVER(driver)->pad30C[8]; }
 
-/* Return the driver's float value at +0x330, just past the pad30C history block. */
 /* Return the driver's camera look pitch at +0x330 (written from the pitch-down binding in updateDriverControls). */ float getDriverLookPitch(void *driver) { return *(float *)((char *)driver + 0x330); }
 
 /* Return the driver's roll axis (pad330[4] at +0x334, set from the roll-right binding). */
