@@ -47,9 +47,13 @@ extern float sZeroFloatValue;
 }
 
 #pragma scheduling invalid_target
-/* Recompute one car's engine-sound parameters from its live speed factor: evaluate
- * the car's quadratic speed curve (an accelerating branch adds a clamped excess-speed
- * term and a floor), then store the resulting pitch offset into entry[0]. */
+/* Evaluate one car's engine-sound curve for its live speed factor and store the result
+ * in entry[0].  entry is the 0x34-byte per-car curve table filled by fillCarEntry and
+ * read by initCarEngineSound: above the entry[11] threshold the value is
+ * entry[3] + entry[2]*f + entry[1]*f^2, with entry[8] the start of the excess-speed
+ * range, entry[9] its gain and entry[10] the floor; below it the value is
+ * entry[6] + entry[5]*f + entry[4]*f^2.  entry[7]*f is subtracted from either and the
+ * car's gain (gCarTable[carIndex]+0x25f4) scales the result. */
 void updateCarEngineSoundEntry(float *entry, int carIndex) {
     char *car = (char *)gCarTable[carIndex];
     float speedFactor = *(float *)(car + 0x25d0);
