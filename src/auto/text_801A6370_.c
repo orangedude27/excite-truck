@@ -71,6 +71,10 @@
 //   (text_800375A8.c / text_80039424.c, see the untrimmed-auto-units doc page),
 //   so edit_file is rejected on every linked unit; only unlinked units accept
 //   edits and rename_symbol still works.
+// - Latest session: bug unchanged (get_candidate/get_function/get_assembly/
+//   release_function all "missing target function"); lease 44f6d7a90356b90350a3afcb
+//   still live (expires_at 1798474002 after poll); claim_readable/claim_mod empty;
+//   docs queues empty. User must clear the lease or fix the stripping.
 // - startNextCameraMove: its sOneConst/sZeroConst extern form (removing this
 //   unit's pooled 1.0f/0.0f) is untested for score; .sdata2 still shows
 //   "> @86 = 1.0f, @87 = 0x0" though no such literal remains here except
