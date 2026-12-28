@@ -22,7 +22,7 @@ extern void DrawList_endMeshPass(void);
 extern void DrawList_RestoreNormalMode(void);
 extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
-extern const float centerBandLeft, sideLeft, lbl_80563198, centerBandWidth, overlayYBase, overlayYScale, lbl_805631A8, lbl_805631B8, dividerYLow, dividerYHigh, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, splitTextScale, splitTextYOffset;
+extern const float centerBandLeft, sideLeft, lbl_80563198, centerBandWidth, overlayYBase, overlayYScale, scalarZero, lbl_805631B8, dividerYLow, dividerYHigh, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, splitTextScale, splitTextYOffset;
 #pragma dont_inline on
 extern void updateDrawListActiveFlag(int, int, float, float, float, float, float);
 extern int sScreenWidth;
@@ -53,14 +53,14 @@ void drawSplitScreenVertex(int color, int flags, float x, float y, float u, floa
 /* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */ void drawSplitScreenDivider(void) {
     DrawList_beginProjection(-1);
     beginDrawListPass(0x20);
-    drawSplitScreenVertex(-1, 0, sideLeft, lbl_805631A8, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 0, lbl_805631B8, lbl_805631A8, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 1, sideLeft, dividerYLow, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 1, lbl_805631B8, dividerYLow, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 0, sideLeft, dividerYHigh, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 0, lbl_805631B8, dividerYHigh, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 1, sideLeft, lbl_805631B8, lbl_805631A8, lbl_805631A8);
-    drawSplitScreenVertex(-1, 1, lbl_805631B8, lbl_805631B8, lbl_805631A8, lbl_805631A8);
+    drawSplitScreenVertex(-1, 0, sideLeft, scalarZero, scalarZero, scalarZero);
+    drawSplitScreenVertex(-1, 0, lbl_805631B8, scalarZero, scalarZero, scalarZero);
+    drawSplitScreenVertex(-1, 1, sideLeft, dividerYLow, scalarZero, scalarZero);
+    drawSplitScreenVertex(-1, 1, lbl_805631B8, dividerYLow, scalarZero, scalarZero);
+    drawSplitScreenVertex(-1, 0, sideLeft, dividerYHigh, scalarZero, scalarZero);
+    drawSplitScreenVertex(-1, 0, lbl_805631B8, dividerYHigh, scalarZero, scalarZero);
+    drawSplitScreenVertex(-1, 1, sideLeft, lbl_805631B8, scalarZero, scalarZero);
+    drawSplitScreenVertex(-1, 1, lbl_805631B8, lbl_805631B8, scalarZero, scalarZero);
     DrawList_endMeshPass();
     DrawList_RestoreNormalMode();
 }
@@ -110,53 +110,53 @@ extern double lbl_805631B0;
 
             if (lap == 0) {
                 lap = 1;
-                dist = lbl_805631A8;
+                dist = scalarZero;
             }
             prog = (dist + (float)(lap - 1) * pathLen) / totalLen;
             if (lbl_805631B8 < prog) {
                 prog = lbl_805631B8;
             }
-            t = (prog - lbl_805631A8) / fadeRampWidth;
+            t = (prog - scalarZero) / fadeRampWidth;
             if (lbl_805631B8 < t) {
                 t = lbl_805631B8;
             }
-            t = (t > lbl_805631A8) ? t : lbl_805631A8;
-            alpha = (int)(lbl_805631A8 + t * alphaScale255);
+            t = (t > scalarZero) ? t : scalarZero;
+            alpha = (int)(scalarZero + t * alphaScale255);
             color1 = ((unsigned int)alpha << 24) | (((i == 0) ? 0xFFFF0000U : 0xFF0000FFU) & 0x00FFFFFFU);
             color2 = color1 & 0xFF7F7F7FU;
             side = (i == 0) ? sideLeft : lbl_805631B8;
             scale = iconScale3;
             iconW = side * scale;
             iconH = iconHeightBase * (iconWidthScale * scale);
-            t = (prog - lbl_805631A8) / lbl_805631B8;
+            t = (prog - scalarZero) / lbl_805631B8;
             if (lbl_805631B8 < t) {
                 t = lbl_805631B8;
             }
-            t = (t > lbl_805631A8) ? t : lbl_805631A8;
+            t = (t > scalarZero) ? t : scalarZero;
             y = iconH + t * (lbl_805631B8 - iconH);
 
             if ((unsigned char)alpha != 0) {
                 DrawList_beginProjection(-1);
                 beginDrawListPass(6);
-                drawSplitScreenVertex(color1 & 0x00FFFFFFU, 0, side, y, lbl_805631A8, lbl_805631A8);
-                drawSplitScreenVertex(color2 & 0x00FFFFFFU, 0, lbl_805631A8, y, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color1 & 0x00FFFFFFU, 0, side, y, scalarZero, scalarZero);
+                drawSplitScreenVertex(color2 & 0x00FFFFFFU, 0, scalarZero, y, scalarZero, scalarZero);
                 barTop = y - barTopInset;
-                if (lbl_805631A8 > barTop) {
-                    barTop = lbl_805631A8;
+                if (scalarZero > barTop) {
+                    barTop = scalarZero;
                 }
-                drawSplitScreenVertex(color1, 1, side, barTop, lbl_805631A8, lbl_805631A8);
-                drawSplitScreenVertex(color2, 1, lbl_805631A8, barTop, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color1, 1, side, barTop, scalarZero, scalarZero);
+                drawSplitScreenVertex(color2, 1, scalarZero, barTop, scalarZero, scalarZero);
                 t = (barTop - barFadeBase) / barFadeRange;
                 if (lbl_805631B8 < t) {
                     t = lbl_805631B8;
                 }
-                t = (t > lbl_805631A8) ? t : lbl_805631A8;
+                t = (t > scalarZero) ? t : scalarZero;
                 barTop -= (barShiftBase + t * barShiftRange);
-                if (lbl_805631A8 > barTop) {
-                    barTop = lbl_805631A8;
+                if (scalarZero > barTop) {
+                    barTop = scalarZero;
                 }
-                drawSplitScreenVertex(color1 & 0x00FFFFFFU, 1, side, barTop, lbl_805631A8, lbl_805631A8);
-                drawSplitScreenVertex(color2 & 0x00FFFFFFU, 1, lbl_805631A8, barTop, lbl_805631A8, lbl_805631A8);
+                drawSplitScreenVertex(color1 & 0x00FFFFFFU, 1, side, barTop, scalarZero, scalarZero);
+                drawSplitScreenVertex(color2 & 0x00FFFFFFU, 1, scalarZero, barTop, scalarZero, scalarZero);
                 DrawList_endMeshPass();
                 DrawList_RestoreNormalMode();
             }
@@ -164,11 +164,11 @@ extern double lbl_805631B0;
             if (gMpovCarTexture != -2) {
                 DrawList_beginProjection(gMpovCarTexture);
                 beginDrawListPass(4);
-                drawSplitScreenVertex(-1, 0, iconW, y, lbl_805631B8, lbl_805631A8);
-                drawSplitScreenVertex(-1, 0, lbl_805631A8, y, lbl_805631B8, lbl_805631B8);
+                drawSplitScreenVertex(-1, 0, iconW, y, lbl_805631B8, scalarZero);
+                drawSplitScreenVertex(-1, 0, scalarZero, y, lbl_805631B8, lbl_805631B8);
                 y -= iconH;
-                drawSplitScreenVertex(-1, 1, iconW, y, lbl_805631A8, lbl_805631A8);
-                drawSplitScreenVertex(-1, 1, lbl_805631A8, y, lbl_805631A8, lbl_805631B8);
+                drawSplitScreenVertex(-1, 1, iconW, y, scalarZero, scalarZero);
+                drawSplitScreenVertex(-1, 1, scalarZero, y, scalarZero, lbl_805631B8);
                 DrawList_endMeshPass();
                 DrawList_RestoreNormalMode();
             }
