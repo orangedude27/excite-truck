@@ -1135,7 +1135,7 @@ extern "C" void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3sn
 #pragma push
 #pragma small_data off
   extern u8 kLinkListHFile23D[];
-  extern u8 lbl_803262C4[];
+  extern u8 kNullPtrMsg23D[];
   extern u8 kLinkListHFile_3[];
   extern u8 kNullPointerMsg_3[];
   extern u8 kLinkListHFile_2[];
