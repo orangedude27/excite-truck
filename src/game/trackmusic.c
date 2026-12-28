@@ -839,6 +839,9 @@ void trackMusicSetSlotStates(int slotState) {
     }
 }
 
+/* Return the current player's race-music mode from the 64 track-music slots of his
+ * buffer: the mode word (0 off, 1 random, 2 custom track) when all 64 slot types
+ * agree, 2 when they mix (several custom picks), 0 for any other uniform value. */
 long getTrackMusicMode(void) {
     long val = 3;
     char *ptr = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
