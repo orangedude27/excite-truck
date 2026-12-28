@@ -893,11 +893,11 @@ static BOOLEAN btm_inq_find_bdaddr(BD_ADDR p_bda)
 
 static tINQ_DB_ENT *btm_inq_db_find(BD_ADDR p_bda)
 {
-	UINT16 xx;
+	UINT16 inx;
 	tINQ_DB_ENT *p_ent = btm_cb.btm_inq_vars.inq_db;
 
 	/* explicitly post-increment */
-	for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+	for (inx = 0; inx < BTM_INQ_DB_SIZE; inx++, p_ent++)
 	{
 		if (p_ent->in_use
 		    && memcmp(p_ent->inq_info.results.remote_bd_addr, p_bda,
