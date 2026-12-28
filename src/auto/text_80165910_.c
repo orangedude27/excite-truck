@@ -9,7 +9,7 @@ extern int sItemRegistrySentinel;
    followed by its inline entry storage. */
 typedef struct { void *entries; int count; int capacity; } ItemListHeader;
 extern ItemListHeader sItemRegistry;
-extern int gItemRegistryDtorLink[];
+extern int sItemRegistryDtorLink[];
 extern void destroyItemRegistryObject(void);
 #pragma push
 #pragma scheduling invalid_target
@@ -22,7 +22,7 @@ void initItemRegistry(void) {
     sItemRegistry.entries = (char *)&sItemRegistry + 12;
     sItemRegistry.capacity = 0x10;
     sItemRegistry.count = 0;
-    __register_global_object(&sItemRegistry, &destroyItemRegistryObject, &gItemRegistryDtorLink);
+    __register_global_object(&sItemRegistry, &destroyItemRegistryObject, &sItemRegistryDtorLink);
 }
 #pragma pop
 
