@@ -6,7 +6,7 @@ typedef signed int s32;
 typedef float f32;
 
 
-extern "C" char lbl_803228E8[];
+extern "C" char sndChannelCppFile[];
 extern "C" char lbl_803228F8[];
 extern float sSilenceVolumeMax;
 extern float sVolumeMaxDb;
@@ -134,7 +134,7 @@ extern f32 sMicrotoneMax;
 
 #pragma pop
 
-extern "C" char lbl_803228E8[];
+extern "C" char sndChannelCppFile[];
 extern "C" char lbl_80322924[];
 extern "C" char lbl_80322A3C[];
 extern "C" char lbl_80322A64[];
@@ -188,7 +188,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *, int);
 extern void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern void *fn_80128668(void *);
 extern "C" {
-extern char lbl_803228E8[];
+extern char sndChannelCppFile[];
 extern char lbl_803229AC[];
 extern char lbl_803229D0[];
 extern char lbl_803229DC[];

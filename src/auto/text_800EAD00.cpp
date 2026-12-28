@@ -6,7 +6,7 @@ typedef signed int s32;
 typedef float f32;
 
 
-extern "C" char lbl_803228E8[];
+extern "C" char sndChannelCppFile[];
 extern "C" char lbl_803228F8[];
 extern float sSilenceVolumeMax;
 extern float sVolumeMaxDb;
@@ -329,7 +329,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
             if (temp_r0 >= temp_r3_3) {
             } else {
                 var_f19 = *(f32 *)((char *)arg0 + 0xA8) * (f32)(temp_r3_3 - temp_r0);
-                if (temp_r3_3 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803228E8, 0x1B3, lbl_803228F8);
+                if (temp_r3_3 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndChannelCppFile, 0x1B3, lbl_803228F8);
                 var_f19 /= (f32) *(s32 *)((char *)arg0 + 0xB0);
             }
         }
@@ -453,7 +453,7 @@ extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *channel) {
     ch->active = 0;
 }
 
-extern "C" char lbl_803228E8[];
+extern "C" char sndChannelCppFile[];
 extern "C" char lbl_80322924[];
 extern "C" char lbl_80322A3C[];
 extern "C" char lbl_80322A64[];
@@ -598,7 +598,7 @@ extern "C" void VoiceCallback__Q46nw4hbm3snd6detail7ChannelFPQ46nw4hbm3snd6detai
   void (*callback)(void *, int, unsigned long);
   if (channel == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_803228E8, 0x1C4, lbl_80322924);
+    Panic__Q26nw4hbm2dbFPCciPCce(sndChannelCppFile, 0x1C4, lbl_80322924);
   }
   switch (arg1)
   {
@@ -684,7 +684,7 @@ extern "C" char lbl_803229D0[];
 extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6detail7ChannelQ56nw4hbm3snd6detail7Channel21ChannelCallbackStatusUl_vUl(int arg0, int arg1, int arg2, void (*arg3)(void *, int, unsigned long), unsigned long arg4)
 {
 #pragma use_lmw_stmw off
-  char *const file = lbl_803228E8;
+  char *const file = sndChannelCppFile;
   int valid = 0;
   if ((arg2 >= 0) && (arg2 <= 0xFF))
   {
@@ -840,7 +840,7 @@ loop_cond:
 extern void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, int);
 extern void *fn_80128668(void *);
 extern "C" {
-extern char lbl_803228E8[];
+extern char sndChannelCppFile[];
 extern char lbl_803229AC[];
 extern char lbl_803229D0[];
 extern char lbl_803229DC[];
