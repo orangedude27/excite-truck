@@ -11,19 +11,6 @@ extern s32 gTextCoordTransformHook;
 extern void *gTextRenderFunc;
 extern void drawTextWithTransform(char *, void *, f32, f32, f32, f32, f32, f32, f32);
 typedef struct {
-    const char *name;
-    f32 scale;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    f32 unk18;
-} Fn80231AF0_Entry;
-typedef struct {
-    Fn80231AF0_Entry *entries;
-    s32 count;
-} Fn80231AF0_Table;
-typedef struct {
     s32 unk0, unk4, unk8, unkC;
     f32 *glyphs;
 } Fn80231AF0_Ctx;
