@@ -157,7 +157,7 @@ typedef struct Phob {
  */
 extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float blastRadius, float blastStrength, int ownerIndex) {
     void **phobLists[5];
-    float toObject[3], contactPoint[3], impulseVec[3];
+    float pushDir[3], contactPoint[3], impulseVec[3];
     int listCount;
     register char *phob;
     register void **listNode;
@@ -181,25 +181,28 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
     for (listIndex=0; listIndex<listCount; ) {
         listNode = (void **)**listIter;
         while (listNode) {
+            /* listNode[0] is re-read after the virtual query, as the original does */
             phob = (char *)listNode[0];
             if (((PhysObject *)phob)->isBlastable()) phob = (char *)listNode[0];
             else phob = 0;
             if (phob) {
                 originX = origin[0]; originY = origin[1]; originZ = origin[2];
-                toObject[0] = originX - ((Phob *)phob)->position.x;
-                toObject[1] = originY - ((Phob *)phob)->position.y;
-                toObject[2] = originZ - ((Phob *)phob)->position.z;
-                distSq = PSVECDotProduct(toObject, toObject);
+                pushDir[0] = originX - ((Phob *)phob)->position.x;
+                pushDir[1] = originY - ((Phob *)phob)->position.y;
+                pushDir[2] = originZ - ((Phob *)phob)->position.z;
+                distSq = PSVECDotProduct(pushDir, pushDir);
                 if (distSq < blastRadius*blastRadius && distSq > minDistSq) {
+                    /* the body that caused the blast takes the full push, every
+                       other one a strength that falls off linearly with distance */
                     if ((unsigned int)phob == (unsigned int)sourceObject) falloff = floatOnePointZero;
                     else {
                         falloff = fullFactor;
                         falloff -= (float)mslSqrt(distSq)/blastRadius;
                     }
-                    PSVECNormalize(toObject, toObject);
-                    contactPoint[0] = ((Phob *)phob)->position.x + toObject[0];
-                    contactPoint[1] = ((Phob *)phob)->position.y + toObject[1];
-                    contactPoint[2] = ((Phob *)phob)->position.z + toObject[2];
+                    PSVECNormalize(pushDir, pushDir);
+                    contactPoint[0] = ((Phob *)phob)->position.x + pushDir[0];
+                    contactPoint[1] = ((Phob *)phob)->position.y + pushDir[1];
+                    contactPoint[2] = ((Phob *)phob)->position.z + pushDir[2];
                     jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
                     /* spin the push by shoving the contact point along the body's
                        right axis, then along its up axis */
@@ -210,10 +213,11 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
                     contactPoint[0] += ((Phob *)phob)->rotation[6]*jitter;
                     contactPoint[1] += ((Phob *)phob)->rotation[7]*jitter;
                     contactPoint[2] += ((Phob *)phob)->rotation[8]*jitter;
-                    toObject[1] -= downBias;
-                    impulseVec[0] = toObject[0]*(-falloff * blastStrength);
-                    impulseVec[1] = toObject[1]*(-falloff * blastStrength);
-                    impulseVec[2] = toObject[2]*(-falloff * blastStrength);
+                    pushDir[1] -= downBias;
+                    impulseVec[0] = pushDir[0]*(-falloff * blastStrength);
+                    impulseVec[1] = pushDir[1]*(-falloff * blastStrength);
+                    impulseVec[2] = pushDir[2]*(-falloff * blastStrength);
+                    /* 1001 is the "external impulse" that pushes a body around */
                     applyExternalImpulse(phob, 0, 0, impulseVec, contactPoint, 1001, 0, impulseTarget, floatOnePointZero);
                 }
             }
