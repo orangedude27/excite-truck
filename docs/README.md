@@ -47,6 +47,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Track music: song list, shuffle order, context slots and the TrkMusDash menu](track-music-song-list-shuffle-order-context-slots-and-the-tr.md)
 - [Truck hop: charge frames, launch impulse and the pitch-aware force kick](truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f.md)
 - [Truck lights and wet-weather light effects](truck-lights-and-wet-weather-light-effects.md)
+- [Truck spring-wall contacts: the eight-slot wall push system](truck-spring-wall-contacts-the-eight-slot-wall-push-system.md)
 - [Unlocks: the unlock.val manager, the schedule/limits tables, gating and car-unlock status](unlocks-the-unlock-val-manager-the-schedule-limits-tables-ga.md)
 - [Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws](vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md)
 - [VF CP932 character-encoding codec](vf-cp932-character-encoding-codec.md)

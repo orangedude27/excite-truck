@@ -4121,6 +4121,41 @@
     }
    }
   },
+  "truck-spring-wall-contacts-the-eight-slot-wall-push-system": {
+   "title": "Truck spring-wall contacts: the eight-slot wall push system",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/truck-spring-wall-contacts-the-eight-slot-wall-push-system.md",
+   "updated_at": 1798477486.234603,
+   "open_to_agents": true,
+   "sha256": "6aa6bbac9bb5dbb61a4ff8e8797220142dec1a19aebab4f8e2c9922d34a6dc17",
+   "cites": {
+    "applyWallContactImpulse": {
+     "code": "",
+     "matched": true
+    },
+    "checkTruckWallContact": {
+     "code": "",
+     "matched": true
+    },
+    "claimWallContact": {
+     "code": "",
+     "matched": true
+    },
+    "contactPlaneDistance": {
+     "code": "",
+     "matched": true
+    },
+    "resetCarContactsAndHop": {
+     "code": "",
+     "matched": false
+    },
+    "truckUpdate": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "unit-ctors-initializers-and-the-static-destructor-chain": {
    "title": "Unit .ctors initializers and the static-destructor chain",
    "topic": "other",
