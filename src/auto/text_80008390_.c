@@ -31,7 +31,7 @@ extern u32 cacheGeneration;
 extern s32 lbl_805589D8;
 extern s32 lbl_805589E0;
 extern s32 lbl_805589E4;
-extern f32 lbl_805601B4;
+extern f32 sSixHundredFloatConst;
 extern f32 lbl_805601C0;
 extern double lbl_805601C8;
 extern void flushQueuedDrawing(void);
@@ -344,7 +344,7 @@ void updateReplayOverlay(s32 inputAction) {
         fadeElapsedMs = gReplayClock[1] - s_fadeTimer.fadeInStartMs;
         if (fadeElapsedMs < 0x258) {
             fade = sOneFloatConst;
-            fadeRatio = (f32)fadeElapsedMs / lbl_805601B4;
+            fadeRatio = (f32)fadeElapsedMs / sSixHundredFloatConst;
             fade = (fade < fadeRatio) ? fade : fadeRatio;
             fade = (fade > lbl_805601BC) ? fade : lbl_805601BC;
         } else {
