@@ -7,7 +7,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ..
 extern "C" void* gObjectChainLeaf;
 extern "C" char sUtFontReaderTable[];
 extern "C" char sUtIOStreamFile[];
-extern "C" char lbl_803285C8[];
+extern "C" char sUtMsgNoRead[];
 extern "C" char lbl_803285EC[];
 extern "C" char lbl_80328614[];
 struct InitRow { u32 a, b, c; };
@@ -141,7 +141,7 @@ extern "C" u32 Read__Q36nw4hbm2ut8IOStreamFPvUl(nw4hbm::ut::IOStreamAsync* strea
                                                  void* buf,
                                                  u32 size) {
 #define sFileUtIOStream sUtIOStreamFile /* __FILE__: "ut_IOStream.cpp" */
-#define sMsgNoReadSupport lbl_803285C8 /* "Stream don't support READ function\n" */
+#define sMsgNoReadSupport sUtMsgNoRead /* "Stream don't support READ function\n" */
     if (stream->Read(buf, size) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFileUtIOStream, 0x29, sMsgNoReadSupport);
     }
