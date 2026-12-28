@@ -133,9 +133,9 @@ void updateEngineSoundEntries(void) {
         index++;
     }
 }
-/* Iterates over the array at carEntryArray (0x34 bytes per element, count activeCarCount)
- * and calls zeroCarEntryValue to reset each element's first float. */
-/* Zero the first float of every per-car entry in carEntryArray (activeCarCount entries). */ void resetCarEntries(void) {
+/* Zero the first float of every per-car entry in carEntryArray (activeCarCount
+ * entries). */
+void resetCarEntries(void) {
     int entryOffset = 0;
     int index = 0;
     while (index < activeCarCount) {
