@@ -2301,13 +2301,11 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
     f32 m[3][3];
     Vec aPos, bPos, p, q, aAxis, bAxis, diff, cross, mid, d, delta, center, normal;
     f32 den, t0, t1, h0, h1;
-    f32 temp;
 
     {
         f32* m0 = *(f32**)((u8*)arg0 + 0xC);
         f32* m1 = *(f32**)((u8*)arg1 + 0xC);
-        temp = m0[9];
-        aPos.x = temp;
+        aPos.x = m0[9];
         aPos.y = m0[10];
         aPos.z = m0[11];
         bPos.x = m1[9];
@@ -2409,10 +2407,10 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
         center.x *= fltHalf;
         center.y *= fltHalf;
         center.z *= fltHalf;
-        scale = lbl_805622DC / dist;
-        normal.x = delta.x * scale;
-        normal.y = delta.y * scale;
-        normal.z = delta.z * scale;
+        
+        normal.x = delta.x * (lbl_805622DC / dist);
+        normal.y = delta.y * (lbl_805622DC / dist);
+        normal.z = delta.z * (lbl_805622DC / dist);
         resolveShapeContact(arg3 ? arg3 : arg0, arg1, &center, &normal, 0, 0, depth, s_floatZero, s_floatZero);
     }
     return 1;
@@ -5722,20 +5720,17 @@ struct Obj324C {
     u8 pad[0xBC - 0x3C];
     int bc;
 };
-#pragma use_lmw_stmw off
+#pragma push
+#pragma opt_lifetimes off
 extern "C" void *fn_801A324C(void *arg0, int arg1, void *arg2, f32 farg0, f32 farg1) {
-char *__repair_addr;
-
-    u8 *self = (u8 *)arg0;
-    TagList *list;
+    register TagList *list;
     unsigned int i;
     TagNode *child;
     TagNode *node;
-__repair_addr = (char *)(self + 0xC);
-
-    *(int *)(__repair_addr) = arg1;
-    *(int *)(self + 4) = 0;
-    *(int *)(self + 8) = 0;
+    *(int *)((u8 *)arg0 + 0xC) = arg1;
+    *(int *)((u8 *)arg0 + 4) = 0;
+    *(int *)((u8 *)arg0 + 8) = 0;
+    u8 *self = (u8 *)arg0;
     *(f32 *)(self + 0x10) = farg0;
     *(int *)(self + 0x18) = 0x504F4C59;
     *(f32 *)(self + 0x14) = farg1;
@@ -5794,7 +5789,6 @@ __repair_addr = (char *)(self + 0xC);
     releaseValueFile(list);
     return arg0;
 }
-#pragma use_lmw_stmw reset
 extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
     extern f32 lbl_80562380;
     struct Bounds { u8 pad0[0xC]; f32 *matrix; u8 pad1[0x14]; Vec min; Vec max; };
