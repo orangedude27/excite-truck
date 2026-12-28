@@ -1488,6 +1488,7 @@ extern "C" u8 lbl_805599D8;
 #pragma scheduling on
 extern "C" void fn_8012BF28(void) {
     s32 paths[3], header[5], inner, size;
+    s32 handle;
     s32 *table;
     u32 i;
     char filename[128], name[128];
@@ -1503,12 +1504,14 @@ extern "C" void fn_8012BF28(void) {
     u8 ch1, ch2;
     u8 ok;
     u8 *data;
+    s32 *pathPtr;
     if (gTocLibObject == 0) return;
     table = lbl_802F8E50;
     paths[0] = *table++; paths[1] = *table++; paths[2] = *table;
-    for (i = 0; i < 3; ++i) {
-        u32 handle = FileFindFirst(paths[i], filename, 0x80);
-        if (handle != 0xFFFFFFFFU) {
+    pathPtr = paths; i = 0;
+    do {
+        handle = FileFindFirst(*pathPtr, filename, 0x80);
+        if ((u32)(handle + 0x10000) != 0xFFFF) {
             do {
                 *gameStrrchr(filename, '.') = 0;
                 dst_s1 = filename; rem_s1 = 0x80; goto scan_test_1;
@@ -1578,7 +1581,8 @@ suffix_done_2:
             } while (fileFindNext(handle, filename, 0x80) != 0);
             FileFind_Close(handle);
         }
-    }
+        ++pathPtr; ++i;
+    } while (i < 3);
 }
 #pragma pop
 /* Return nonzero if the given resource path resolves to a registered entry;
