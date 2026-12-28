@@ -865,9 +865,9 @@ extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *t
       dst[2] = c;
     }
   };
-  float span = tableEntry[1] * PSVECMag(&event->values[3]);
+  float widthSpan = tableEntry[1] * PSVECMag(&event->values[3]);
   float width = oneConstantFloat;
-  width = (width < span) ? (width) : (span);
+  width = (width < widthSpan) ? (width) : (widthSpan);
   result->count = (int) (tableEntry[2] + (tableEntry[3] * width));
   result->data[0] = event->values[0] + tableEntry[12];
   result->data[1] = event->values[1] + tableEntry[13];
