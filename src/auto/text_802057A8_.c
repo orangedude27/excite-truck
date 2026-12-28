@@ -244,7 +244,7 @@ void drawSplitScreenCenterBands(void)
 }
 #pragma pop
 extern double lbl_805631B0;
-extern char lbl_804891D0[];
+extern char finishTextMsg[];
 extern char lbl_804891DC[];
 extern char finishTextKey[];
 extern char startTextKey[];
@@ -281,7 +281,7 @@ void drawSplitScreenStartFinishText(void) {
     buf.m[5] *= sideLeft;
     DrawList_loadMatrix(&buf);
     if ((signed char)lbl_8055ED70 == 0) {
-        initLocalizedMessage(lbl_804891D0, finishTextKey);
+        initLocalizedMessage(finishTextMsg, finishTextKey);
         lbl_8055ED70 = 1;
     }
     if ((signed char)lbl_8055ED71 == 0) {
@@ -294,8 +294,8 @@ void drawSplitScreenStartFinishText(void) {
         drawUITextf(-1, 0xC, msg, splitTextScale, scalarHalf * (float)sScreenWidth, iconScale3 + barShiftBase * (float)sScreenHeight);
     }
     f31 = (float)sScreenHeight * overlayYBase + splitTextYOffset;
-    if (*(unsigned int *)(lbl_804891D0 + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_804891D0);
-    drawUITextf(-1, 0x24, *(int *)(lbl_804891D0 + 4), splitTextScale, scalarHalf * (float)sScreenWidth, f31);
+    if (*(unsigned int *)(finishTextMsg + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(finishTextMsg);
+    drawUITextf(-1, 0x24, *(int *)(finishTextMsg + 4), splitTextScale, scalarHalf * (float)sScreenWidth, f31);
     DrawList_loadMatrix(&cam);
 }
 #pragma pop
