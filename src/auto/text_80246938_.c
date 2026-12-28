@@ -365,15 +365,15 @@ s32 runCupTileSelectScreen(void) {
         ((float *)label)[4] = scale;
         label[0] = loadFontTexture(uiFontTextureName);
     }
-    obj.field30 = label;
+    obj.labelObject = label;
     ((float *)label)[3] = 0.7f;
 
-    obj.field30[2] = (obj.field30[2] & ~7) | 4;
-    obj.field30[2] = (obj.field30[2] & ~0x58) | 0x10;
+    obj.labelObject[2] = (obj.labelObject[2] & ~7) | 4;
+    obj.labelObject[2] = (obj.labelObject[2] & ~0x58) | 0x10;
 
-    obj.field24 = 2;
-    obj.field28 = selectedIndex;
-    obj.field2C = (float)selectedIndex;
+    obj.tileCount = 2;
+    obj.chosenIndex = selectedIndex;
+    obj.tileScroll = (float)selectedIndex;
 
     listItem[1] = 5;
     listItem[0] = selectedIndex;
