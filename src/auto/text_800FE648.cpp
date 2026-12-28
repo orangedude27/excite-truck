@@ -491,7 +491,7 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail10TaskThreadFl(OSThread *arg0, s32 ar
 #pragma push
 #pragma small_data off
 extern u8 sndTaskThreadCppFile[];
-extern u8 lbl_80326FEC[];
+extern u8 utResultNotNullAssertMsg[];
 #pragma pop
 extern "C" s32 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv(void *arg0) {
     /* Stop the NW4HBM sound task thread and wait for it to exit. */
@@ -502,7 +502,7 @@ extern "C" s32 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv(void *arg0) {
     }
     if (OSSendMessage((OSMessageQueue *)(sTaskThread + 0x2320), (OSMessage)2, 0) == 0) return 0;
     if (OSJoinThread((OSThread *)arg0, 0) == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndTaskThreadCppFile, 0x62, (const char *)lbl_80326FEC);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndTaskThreadCppFile, 0x62, (const char *)utResultNotNullAssertMsg);
     *(u8 *)((u8 *)arg0 + 0x2360) = 0;
     return 1;
 }
