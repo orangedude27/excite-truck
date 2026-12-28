@@ -777,9 +777,8 @@ extern "C" void dispatchPlayerHudOverlay(s32 unused, s32 playerIndex) {
     return 0;
 }
 
-/* Dispatch hook: runs pending timer-name actions queued in sPendingBannerState via runPendingBannerMessages. */ void dispatchPendingBannerMessages(void) {
-    /* Dispatch hook: run any pending timer-name actions queued in sPendingBannerState,
-     * via runPendingBannerMessages (reset the timer or invoke its two stored name callbacks). */
+/* Dispatch hook: run any pending timer-name actions queued in sPendingBannerState,
+ * via runPendingBannerMessages (reset the timer or invoke its two stored name callbacks). */ void dispatchPendingBannerMessages(void) {
     runPendingBannerMessages();
 }
 
