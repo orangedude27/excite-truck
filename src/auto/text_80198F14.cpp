@@ -5651,23 +5651,26 @@ public:
 extern "C" TagList *getValueFile(void *, void *);
 extern "C" void releaseValueFile(TagList *);
 #pragma scheduling invalid_target
-extern "C" void fn_801A3190(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, void *arg5, f32 farg0, f32 farg1) {
+/* POLY shape constructor: installs the polygon vtable and the 'POLY' tag (+0x18), copies
+   polyCount 16-byte polygon entries from polyData to +0x3C, and stores the two bounding
+   vectors (minCorner/maxCorner) at +0x24..+0x38 plus two scalars at +0x10/+0x14. */
+extern "C" void fn_801A3190(void *polyShape, s32 owner, void *polyData, s32 polyCount, void *minCorner, void *maxCorner, f32 scalar10, f32 scalar14) {
     u32 magic = 0x504F4C59;
     void *vt = lbl_80333778;
-    *(s32*)((u8*)arg0 + 4) = 0;
-    *(void**)arg0 = vt;
-    *(s32*)((u8*)arg0 + 8) = 0;
-    *(s32*)((u8*)arg0 + 0xC) = arg1;
-    *(f32*)((u8*)arg0 + 0x10) = farg0;
-    *(f32*)((u8*)arg0 + 0x14) = farg1;
-    *(s32*)((u8*)arg0 + 0x18) = magic;
-    *(s32*)((u8*)arg0 + 0x1C) = 0;
-    *(s32*)((u8*)arg0 + 0x20) = 100;
-    *(s32*)((u8*)arg0 + 0xDC) = 0;
-    *(s32*)((u8*)arg0 + 0xBC) = arg3;
-    u8 *dst = (u8*)arg0;
-    u8 *src = (u8*)arg2;
-    for (s32 i = 0; i < *(s32*)((u8*)arg0 + 0xBC); i++) {
+    *(s32*)((u8*)polyShape + 4) = 0;
+    *(void**)polyShape = vt;
+    *(s32*)((u8*)polyShape + 8) = 0;
+    *(s32*)((u8*)polyShape + 0xC) = owner;
+    *(f32*)((u8*)polyShape + 0x10) = scalar10;
+    *(f32*)((u8*)polyShape + 0x14) = scalar14;
+    *(s32*)((u8*)polyShape + 0x18) = magic;
+    *(s32*)((u8*)polyShape + 0x1C) = 0;
+    *(s32*)((u8*)polyShape + 0x20) = 100;
+    *(s32*)((u8*)polyShape + 0xDC) = 0;
+    *(s32*)((u8*)polyShape + 0xBC) = polyCount;
+    u8 *dst = (u8*)polyShape;
+    u8 *src = (u8*)polyData;
+    for (s32 i = 0; i < *(s32*)((u8*)polyShape + 0xBC); i++) {
         s32 t0 = *(volatile s32*)src;
         u32 t1 = *(volatile s32*)(src + 4);
         *(s32*)(dst + 0x3C) = t0;
@@ -5685,18 +5688,18 @@ extern "C" void fn_801A3190(void *arg0, s32 arg1, void *arg2, s32 arg3, void *ar
     register f32 a2;
     f32 a1;
     register f32 a0;
-    a0 = ((f32*)arg4)[0];
-    a1 = ((f32*)arg4)[1];
-    a2 = ((f32*)arg4)[2];
-    b0 = ((f32*)arg5)[0];
-    b1 = ((f32*)arg5)[1];
-    b2 = ((f32*)arg5)[2];
-    *(f32*)((u8*)arg0 + 0x24) = a0;
-    *(f32*)((u8*)arg0 + 0x28) = a1;
-    *(f32*)((u8*)arg0 + 0x2C) = a2;
-    *(f32*)((u8*)arg0 + 0x30) = b0;
-    *(f32*)((u8*)arg0 + 0x34) = b1;
-    *(f32*)((u8*)arg0 + 0x38) = b2;
+    a0 = ((f32*)minCorner)[0];
+    a1 = ((f32*)minCorner)[1];
+    a2 = ((f32*)minCorner)[2];
+    b0 = ((f32*)maxCorner)[0];
+    b1 = ((f32*)maxCorner)[1];
+    b2 = ((f32*)maxCorner)[2];
+    *(f32*)((u8*)polyShape + 0x24) = a0;
+    *(f32*)((u8*)polyShape + 0x28) = a1;
+    *(f32*)((u8*)polyShape + 0x2C) = a2;
+    *(f32*)((u8*)polyShape + 0x30) = b0;
+    *(f32*)((u8*)polyShape + 0x34) = b1;
+    *(f32*)((u8*)polyShape + 0x38) = b2;
 }
 
 struct Obj324C {
