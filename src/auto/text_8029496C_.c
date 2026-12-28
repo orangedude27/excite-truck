@@ -20,7 +20,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern char truckLightQueue[];
 extern float lbl_80564518, lbl_8056452C, lbl_80564538, lbl_8056453C, lbl_80564540;
 extern char lbl_80349338[];
-extern char propColorName[8], propRadName[4], propWidthName[8], lbl_8055C9AC[4];
+extern char propColorName[8], propRadName[4], propWidthName[8], propHeightName[4];
 extern float lbl_8056451C, lbl_80564520, lbl_80564544;
 extern int queryCarEffectItemValue(int, int, int *);
 extern int sceneObjectMatchesName(int, int);
@@ -778,7 +778,7 @@ extern "C" void addTruckLightByName(void *self, int a, int b, const Vec80295 *in
             packed=bl | ((g << 8) | (0xFF000000U | (r << 16)));
             base = obj->getFloat(propRadName,size);
             sx = obj->getFloat(propWidthName,lbl_80564520);
-            sy = obj->getFloat(lbl_8055C9AC,lbl_80564520);
+            sy = obj->getFloat(propHeightName,lbl_80564520);
             if (sx <= lbl_8056451C || sy <= lbl_8056451C) { sy=base; sx=base; }
             extra = obj->getInt(lbl_80349338,0);
         } else {
