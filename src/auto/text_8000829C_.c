@@ -7,6 +7,20 @@ extern unsigned char sExciteBetaRaceStrings[];
 extern unsigned char sRaceMsgTable[];
 extern unsigned int sRaceMsgDtorRecord;
 
+static char sStrPad[0x110] = { 1 };
+static char sStr0[0x14] = { 1 };
+static char sStr1[0x14] = { 1 };
+static char sStr2[0x14] = { 1 };
+static char sStr3[0x14] = { 1 };
+static char sStr4[0x18] = { 1 };
+static char sStr5[0x14] = { 1 };
+static char sStr6[0x18] = { 1 };
+static char sStr7[0x18] = { 1 };
+static char sStr8[0x18] = { 1 };
+static char sStr9[0x14] = { 1 };
+static char sStr10[0x14] = { 1 };
+static char sStr11[0x14] = { 1 };
+
 static int sRaceMsgState[5] = { 0 };
 static unsigned char sRaceMsgPad[0x200 - 0x14] = { 0 };
 static int sRaceMsg0[3] = { 0 };
