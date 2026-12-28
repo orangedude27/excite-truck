@@ -5,11 +5,11 @@ extern int gDamageCarInfo;
 int freeNewArrayBlock(int);
 int operatorNewArray(int, const void *);
 void resetDamageCarInfoTable(void);
-extern const char lbl_80338050[];
+extern const char sDamageCarTableName[];
 #pragma scheduling invalid_target
 /* Allocate the dmg_car_info table (eight 0x30-byte records) and reset it to inactive. */ void initDamageCarInfoTable(void) {
     /* Allocate the "dmg_car_info" table (eight 0x30-byte records) and reset it to the inactive state. */
-    gDamageCarInfo = operatorNewArray(0x180, lbl_80338050);
+    gDamageCarInfo = operatorNewArray(0x180, sDamageCarTableName);
     resetDamageCarInfoTable();
 }
 #pragma scheduling on
