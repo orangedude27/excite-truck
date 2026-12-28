@@ -228,10 +228,12 @@ s32 updateUiModeFromPad(void) {
      * the home-button flag is clear, read controller 0's pad state into sp and
      * map its button word at +0x40 to a new mode: 8/2 toggle 0xC/0xD by the
      * scene's mirror flag (getSceneMirrorFlag), 4 -> 7, 1 -> 0xE. Only bits in the
-     * 0x8B mask count as activity; with none and an idle timer past its
-     * threshold, fall back to mode 4 (attract). A mode change resets the timer
-     * to lbl_805601BC unless it reverts from 4; otherwise the old mode is kept.
-     * The timer always advances by lbl_805601D0. Returns the current mode. */
+            * 0x8B mask count as activity; with none and an idle timer past its
+       * threshold, fall back to mode 4 (attract). A mode change resets the timer
+       * to 0 (lbl_805601BC) unless it reverts from 4; otherwise the old mode is
+       * kept. The timer always advances by one frame of seconds
+       * (lbl_805601D0 = 0.0166834, the same value as sFrameSeconds).
+       * Returns the current mode. */
     if (*(volatile u8 *)&lbl_8055D37A == 0 && HomeMenu_isActive() == 0 && copyPadStateRecord(sp, 0) != 0) {
         input = *(u32 *)(sp + 0x40);
         if (input == 8) {
