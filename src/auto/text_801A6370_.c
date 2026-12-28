@@ -1,4 +1,16 @@
 //   Session log (condensed; latest first):
+//   - This session: harness bug STILL present (get_candidate, get_function,
+//     release_function with live token ce7e599a0c9b3a618a2a717b all fail
+//     'missing target_function'). claim_readable refused (lease expires
+//     1798489518; refusal does not renew — left to expire, never called
+//     claim_function). claim_mod and docs queues both EMPTY (facts_to_write:
+//     every fact on a page; pages_to_check: none). Trim recipe re-verified
+//     current: text_800375A8.c keep 2237-2284 (+externs 2285-2289), surplus
+//     fn_800393D4 at 3206-3219 of text_80039424.c still present, keep 3227+.
+//     No source/config/doc changes. Rev bcf5962e27109ce6244d still UNSCORED;
+//     OPEN ITEMS unchanged. USER ACTION: (1) fix the target_function
+//     parameter-stripping bug; (2) apply the two-file dump trim per doc page
+//     rev 4 outside the judged-edit guard.
 //   - This session: harness bug re-confirmed (get_candidate, release_function with
 //     live token ce7e599a0c9b3a618a2a717b both fail 'missing target_function').
 //     Probe comment-edit on LINKED src/game/homebutton2.c REJECTED with the same
