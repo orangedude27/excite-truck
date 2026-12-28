@@ -411,10 +411,10 @@ s32 runCupTileSelectScreen(void) {
 
     retireSingleMovie();
     obj.vtable = &cupTileVtable;
-    releaseArtSet(obj.field18);
-    releaseArtSet(obj.field1C);
-    releaseImageArt(obj.field20);
-    label = obj.field30;
+    releaseArtSet(obj.highlightedCupArt);
+    releaseArtSet(obj.cupArt);
+    releaseImageArt(obj.trackImageArt);
+    label = obj.labelObject;
     if (label != 0) {
         releaseFontBlock(label[0]);
         label[0] = 0;
