@@ -7,7 +7,7 @@ extern "C" int mrModelCreateFromPath(char *, int, int);
 extern int sLodIndexFmt;
 extern int sWheelPoolTag;
 extern int wheelmod_key_model;
-extern int lbl_8055B0F8;
+extern int sDistKey;
 extern float lbl_80562F28;
 extern float lbl_80562F1C;
 extern float lbl_80562F18;
@@ -500,7 +500,7 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
         table->lods[0].model = model;
         table->lods[0].distSq = distSq;
         table->count = count;
-        key = (const char *)&lbl_8055B0F8;
+        key = (const char *)&sDistKey;
         table->dist = ((WheelLodResource *)arg1)->getValue(key);
     }
 }
