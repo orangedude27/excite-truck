@@ -515,24 +515,24 @@ void freeNewArrayBlock(s32 block) {
  * is given (setting the +0x18 ring flag to 0x02000000). A ring requested with a
  * size but without a base address is a bug: panic with the size in KB. */
 void MemRingInit(void *ring, s32 baseAddr, s32 sizeBytes) {
-    s32 *words = (s32 *)ring;
+    HeapRingControl *heapRing = (HeapRingControl *)ring;
     char *messages = gMemDebugStrings; /* MemAlloc string table */
     s32 zero = 0;
-    words[2] = sizeBytes;
-    words[1] = zero;
-    words[4] = zero;
-    words[3] = baseAddr;
+    heapRing->capacity = sizeBytes;
+    heapRing->usedOffset = zero;
+    heapRing->newest = NULL;
+    heapRing->base = (u8 *)baseAddr;
     if (baseAddr != 0) {
         Abend_Log(messages + 0xE8, (void *)baseAddr, (void *)sizeBytes);
-        Abend_Log(messages + 0x10C, (void *)words[3], (void *)(words[3] + words[2]));
-        words[7] = zero;
-        words[5] = zero;
-        words[6] = 0x02000000;
+        Abend_Log(messages + 0x10C, (void *)heapRing->base, (void *)((u8 *)heapRing->base + heapRing->capacity));
+        heapRing->highWater = NULL;
+        heapRing->peakUsed = zero;
+        heapRing->lowWater = (u8 *)0x02000000;
         return;
     }
     if (sizeBytes == 0) {
-        words[7] = zero;
-        words[5] = zero;
+        heapRing->highWater = NULL;
+        heapRing->peakUsed = zero;
         return;
     }
     ((s32 (*)(const char *, ...))Abend_Panic)(messages + 0x130, (void *)(sizeBytes / 1024));
