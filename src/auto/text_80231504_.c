@@ -71,6 +71,11 @@ extern f32 getPictureHeight(s32, s32);
 #define gTexMessages lbl_80340440    /* gText's block of message strings */
 #define gTexFontNameTag lbl_80340440 /* its first string, "font name": tag the name copies are allocated under */
 #define gTexExtension lbl_8055B9D4   /* ".tex" */
+/* Offsets into the same string block, used by the inline-art table loader
+ * (loadArtSetRecords): the value file it reads and the two per-entry keys. */
+#define GTEX_ART_SET_FILE 0x94          /* the value file of inline-art escape sequences */
+#define GTEX_ART_SET_KEY_WIDTH 0xA0     /* float: width added to the picture when advancing */
+#define GTEX_ART_SET_KEY_UNSHADED 0xB0  /* byte: 1 = keep the draw colour, 0 = brighten it */
 #define GETX_FOURCC 0x47544558       /* 'GETX': the fourcc of a font texture block */
 #define GTEX_NAME_LEN 0x40           /* room a cache slot reserves for a font name copy */
 #define freeRingAllocObject fn_80128668 /* frees a ring-allocated C++ object: MemFreeRing(obj, source 3) */
