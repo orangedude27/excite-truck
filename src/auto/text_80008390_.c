@@ -25,7 +25,7 @@ extern u8 s_exitMsgInited;
 extern u8 s_basicOverlayMsgInited;
 extern u8 s_advancedOverlayMsgInited;
 extern u8 s_pauseTitleMsgInited;
-extern u8 lbl_8055D390;
+extern u8 s_playTitleMsgInited;
 extern u8 lbl_8055D391;
 extern u32 cacheGeneration;
 extern s32 sLabelFormat;
@@ -389,9 +389,9 @@ void updateReplayOverlay(s32 inputAction) {
             initLocalizedMessage(&s_pauseTitleMsg, s_pauseTitleKey);
             s_pauseTitleMsgInited = 1;
         }
-        if ((s8)lbl_8055D390 == 0) {
+        if ((s8)s_playTitleMsgInited == 0) {
             initLocalizedMessage(&s_playTitleMsg, s_playTitleKey);
-            lbl_8055D390 = 1;
+            s_playTitleMsgInited = 1;
         }
         /* The prompt table's labels are the resolved texts; refresh them whenever the
            message table has been reloaded. */
