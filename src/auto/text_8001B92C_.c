@@ -20,7 +20,7 @@ unsigned int sUnsetValueArray[4 * 0x12] = { 0 };
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_8001B92C(void) {
+void initMapMarkerAndStatStatics(void) {
     #pragma scheduling invalid_target
     fn_8000D838(lbl_8055D5A8);
     lbl_8055D5B0 = 0x7f000000;
