@@ -659,9 +659,9 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
     p = start + ((HeapBlockHeader *)record)->requestedSize;
     while (p < start + ((s32 (*)(s32, s32))alignUp)(((HeapBlockHeader *)record)->requestedSize, 4))
         *p++ = 0xE3;
-    limit = size + *(s32 *)((u8 *)ring + 4) + 0x40;
-    *(s32 *)((u8 *)ring + 4) = limit;
-    if (limit < *(s32 *)((u8 *)ring + 8)) {
+    limit = size + heapRing->usedOffset + 0x40;
+    heapRing->usedOffset = limit;
+    if (limit < heapRing->capacity) {
         u8 *tail = (u8 *)record + ((s32 (*)(s32, s32))alignUp)(((HeapBlockHeader *)record)->requestedSize, 4);
         *(u32 *)(tail + 0x40) = 0x53544B41;
     }
