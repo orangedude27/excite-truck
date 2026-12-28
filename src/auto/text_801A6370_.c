@@ -1,4 +1,14 @@
-//   Latest session log: getDriverSteeringValue -1.0f literal replaced with the
+//   Latest session log: getDriverSteeringValue lease still stuck (every
+//   function-scoped tool fails "missing target_function"; claim_readable keeps
+//   re-serving it with a fresh token; make_readable/compile_and_diff/release
+//   confirmed broken again this session). Guarded file work on
+//   text_8017EB68_.c: renamed GXInitLightAttnA_80181454 ->
+//   setLightDiffuseAttenuation, GXInitLightAttnK_80181464 ->
+//   setLightSpecularAttenuation, noopStub80181438 ->
+//   driverInterfaceBaseNoopVirtual74, noopStub80181440 ->
+//   driverInterfaceBaseNoopVirtual7C (every match kept), and moved their inline
+//   comments above the functions (file style). OPEN ITEMS below unchanged.
+//   Previous session log: getDriverSteeringValue -1.0f literal replaced with the
 //   existing gConstMinusOne extern (guarded edit, match kept): removes the
 //   duplicate `@893 = -1.0f` from the unit's .sdata2 diff. The 1.0f literal in
 //   the same function is REQUIRED (extern swap guard-rejected: changes the
