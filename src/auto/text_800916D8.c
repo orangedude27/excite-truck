@@ -3513,7 +3513,7 @@ void Port_TimeOutCloseMux(void *p_mcb);
 extern void port_flow_control_peer(void *, s32, u16);
 extern void RFCOMM_LineStatusReq(void *, u8, u8);
 extern char portDataIndLenStr[];
-extern char lbl_803194B4[];
+extern char portDataIndBufferOverrunStr[];
 void PORT_DataInd(void *p_mcb, u8 dlci, BT_HDR *p_buf);
 
 extern char lbl_803194E8[];
