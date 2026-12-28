@@ -324,8 +324,8 @@ void createWater(void) {
 
 #pragma scheduling invalid_target
 /* Allocate a FacingTest instance (4 bytes, heap tag "FacingTest") and install its vtable; null when out of memory. */ void *createFacingTest(void) {
-    extern const char lbl_8033A694[], lbl_8033A6B0[];
-    void **object = (void **)operatorNew(4, (void *)lbl_8033A694);
+    extern const char facingTestAllocTag[], lbl_8033A6B0[];
+    void **object = (void **)operatorNew(4, (void *)facingTestAllocTag);
     /* Allocate a FacingTest instance and point it at its vtable. */
     if (object != 0) {
         *object = (void *)lbl_8033A6B0;
