@@ -14547,7 +14547,7 @@ s32 btmSecReadTrustedMask(void *bdAddr) {
     return 0;
 }
 
-extern char lbl_80317280[];
+extern char ctrlHwErrorEventStr[];
 extern void l2c_link_role_changed(u8 *, u8);
 extern void hidd_pm_proc_mode_change(s32, u8, s32);
 extern void l2cPinCodeRequest(u8 *);
@@ -14664,7 +14664,7 @@ extern "C" void btu_hcif_process_event(BT_HDR *p_msg) {
         ((void (*)(UINT8 *))btu_hcif_command_status_evt)(p + 2);
         break;
     case 0x10:
-        bteLogMsg0(0x70000, lbl_80317280);
+        bteLogMsg0(0x70000, ctrlHwErrorEventStr);
         if (btmIsDeviceUp())
             BTM_DeviceReset(0);
         break;

@@ -3038,7 +3038,7 @@ extern void btm_sec_collision_timeout(void);
 extern s32 btmSecReadTrustedMask(void *bdAddr);
 
 
-extern char lbl_80317280[];
+extern char ctrlHwErrorEventStr[];
 extern void l2c_link_role_changed(u8 *, u8);
 extern void hidd_pm_proc_mode_change(s32, u8, s32);
 extern void l2cPinCodeRequest(u8 *);
