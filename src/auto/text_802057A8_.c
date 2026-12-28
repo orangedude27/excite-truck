@@ -24,7 +24,7 @@ extern void drawSplitScreenVertex(int, int, float, float, float, float);
 #pragma dont_inline drawSplitScreenVertex
 extern const float centerBandLeft, sideLeft, lbl_80563198, centerBandWidth, overlayYBase, overlayYScale, lbl_805631A8, lbl_805631B8, dividerYLow, dividerYHigh, fadeRampWidth, alphaScale255, iconScale3, iconHeightBase, iconWidthScale, barTopInset, barFadeBase, barFadeRange, barShiftBase, barShiftRange, lbl_805631EC, splitTextScale, splitTextYOffset;
 #pragma dont_inline on
-extern void updateDrawListActiveFlag(float, float, float, float, float, float, float);
+extern void updateDrawListActiveFlag(int, int, float, float, float, float, float);
 extern int sScreenWidth;
 extern int sScreenHeight;
 #pragma scheduling invalid_target
