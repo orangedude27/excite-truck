@@ -100,7 +100,7 @@ extern void shutdownDrawAndTextureState(void);
     extern unsigned char sDvdDeferredReset;
     extern unsigned char sGxFrameActive;
     extern unsigned char sFramebufferLossFlag;
-    extern s32 lbl_8055FE4C;
+    extern s32 sReadyPassCount;
     extern char sNoErrorMsg[];
 
     register char *msgBase;
@@ -124,7 +124,7 @@ extern void shutdownDrawAndTextureState(void);
     if ((u8)powerButtonPressedFlag != 0)
         KERNEL_Reset(2);
     if (*(volatile s32 *)&gDvdDriveState != 1)
-        lbl_8055FE4C = 0;
+        sReadyPassCount = 0;
 
     stateMessages = (void **)(msgBase + 0x18C);
     flagOn = 1;
@@ -136,7 +136,7 @@ extern void shutdownDrawAndTextureState(void);
             KERNEL_Reset(2);
         if (driveState == 1) {
             register subsystemClear = (u32)__cntlzw((u32)sGxFrameActive) >> 5;
-            lbl_8055FE4C++;
+            sReadyPassCount++;
             if ((unsigned)subsystemClear != 0) {
                 Abend_Log(msgBase + 0x1FC);
                 KERNEL_Reset(0);
