@@ -5130,7 +5130,7 @@ extern "C" void setShapeInfluenceParams(void*, s32, s32, f32);
    its body pointer (+4), the extra owner field (+0x30), the 'RAGD' tag (+0x18), default
    influence floats 1.0 at +0x10/+0x14 and segment count 100 at +0x20, then applies the
    default influence parameters (first index 0, count -1).  Returns the shape. */
-extern "C" void *fn_801A25F8(void *shape, s32 transform, s32 ownerField30, s32 body)
+extern "C" void *initRagdShape(void *shape, s32 transform, s32 ownerField30, s32 body)
 {
   f32 init = 1.0f;
   void **temp;
@@ -5149,7 +5149,7 @@ extern "C" void *fn_801A25F8(void *shape, s32 transform, s32 ownerField30, s32 b
   ((void (*)(void *, s32, s32)) setShapeInfluenceParams)(shape, 0, -1);
   return shape;
 }
-/* Set the tail fields of the object built by fn_801A25F8: an extent/scale float
+/* Set the tail fields of the object built by initRagdShape: an extent/scale float
  * at +0x24 and two integer parameters at +0x28 and +0x2C. */
 /* Set the tail fields of a 'RAGD'-tagged shape-influence object: radius at +0x24 and the first/count parameter pair at +0x28/+0x2C (read back by fn_801A26FC). */ extern "C" void setShapeInfluenceParams(void* obj, s32 firstIndex, s32 count, f32 radius) {
     *(f32*)((u8*)obj + 0x24) = radius;

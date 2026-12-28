@@ -709,7 +709,7 @@ extern char sPanelVtable[];
 }
 
 /* Initializes an object (arg0) with setup params from arg1, sets default transform/volume fields, creates a "panelvol" subobject, attaches it, and clears a flag at 0x1E8. */
-/* Constructor: base-constructs self from config, sets default transform/volume floats, allocates a "panelvol" node, initializes it as a RAGD-tagged volume via fn_801A25F8, appends it to self's child list and clears the flag at +0x1E8. */ void initPanelVolume(void *obj, int *param) {
+/* Constructor: base-constructs self from config, sets default transform/volume floats, allocates a "panelvol" node, initializes it as a RAGD-tagged volume via initRagdShape, appends it to self's child list and clears the flag at +0x1E8. */ void initPanelVolume(void *obj, int *param) {
     struct Setup {
         int value;
         int size;
@@ -734,7 +734,7 @@ extern char sPanelVtable[];
     extern void *memset(void *, int, unsigned int);
     extern void initPhobBody(void *, void *);
     extern void *operatorNew(int, void *);
-    extern void *fn_801A25F8(void *, void *, int, void *, float);
+    extern void *initRagdShape(void *, void *, int, void *, float);
     extern void appendMeasuredChild(void *, void *);
     extern float lbl_805628B8, lbl_805628D0, lbl_805628D4, lbl_805628D8;
     extern float lbl_805628DC, lbl_805628E0, lbl_805628E4;
@@ -777,7 +777,7 @@ extern char sPanelVtable[];
     if (result != 0) {
         float value = lbl_805628E4;
         int field = *(int *)((char *)obj + 0x214);
-        result = fn_801A25F8(result, (char *)obj + 0x3C, field, obj, value);
+        result = initRagdShape(result, (char *)obj + 0x3C, field, obj, value);
     }
     appendMeasuredChild(obj, result);
     *(unsigned char *)((char *)obj + 0x1E8) = 0;
