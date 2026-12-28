@@ -170,7 +170,7 @@ struct Fn80232230_List {
 };
 extern f32 lbl_80563680;
 extern f32 f32OneAlt;
-extern f32 lbl_80563688;
+extern f32 f32HalfAlt;
 extern f32 f32ZeroAlt;
 extern const f64 lbl_80563698;
 extern f32 fn_8023400C(s32);
@@ -442,7 +442,7 @@ void fn_80231780(void *arg0) {
 
     f31 = lbl_80563680;
     f30 = f32OneAlt;
-    f29 = lbl_80563688;
+    f29 = f32HalfAlt;
     i = 0;
     offset = 0;
     goto loop_test;
@@ -597,7 +597,7 @@ void drawTextPlain(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f32 sx, f3
     f32 adv;
     f32 half;
     strlen(text);
-    half = lbl_80563688;
+    half = f32HalfAlt;
     while (*text != 0) {
         s32 skip;
         u32 code;
@@ -1513,7 +1513,7 @@ extern IndexList_802F9FF0 gQuadIndexList; /* shared quad index list for glyph bi
 }
 #pragma pop
 
-extern f32 lbl_80563688;
+extern f32 f32HalfAlt;
 /* How applyTextAlignmentOffset moves the pen point back before a string is drawn; the text
    drawing entry points pass these down as their layout flags (the UI's
    TEXT_ALIGN_CENTER is 0x4|0x10, centring the string on the point). */
@@ -1548,7 +1548,7 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
         *x -= scale * getTextWidth((s32)font, (char *)text, extra);
     } else if (flags & TEXT_ALIGN_CENTER_X) {
         f32 scaledWidth = scale * getTextWidth((s32)font, (char *)text, extra);
-        *x -= scaledWidth * lbl_80563688;
+        *x -= scaledWidth * f32HalfAlt;
     }
     renderRate = *(f32 *)((u8 *)getCurrentUIContext() + 0x38);
     if (flags & TEXT_ALIGN_TOP) {
@@ -1557,7 +1557,7 @@ void applyTextAlignmentOffset(u8 *text, u8 *font, f32 *x, f32 *y, s32 flags, f32
         *y -= renderRate * ((f32)font[6] * scale);
     } else if (flags & TEXT_ALIGN_CENTER_Y) {
         f32 scaledHeight = renderRate * ((f32)font[4] * scale);
-        *y -= scaledHeight * lbl_80563688;
+        *y -= scaledHeight * f32HalfAlt;
     }
 }
 /* Set the current draw color and submit the object to the draw list. */
@@ -1723,7 +1723,7 @@ char_test:
  * 0x58-byte text entries that queueTextDraw fills. */
 #define gActiveFont lbl_8055F058
 #define gTextQueue textQueueBase
-#define gHalf lbl_80563688 /* 0.5f */
+#define gHalf f32HalfAlt /* 0.5f */
 
 /* Offsets inside one text queue entry. */
 enum {
@@ -1921,7 +1921,7 @@ void flushTextQueue(void)
     f32 scale;
     f32 kerning;
   } TextEntry;
-  f32 f30 = lbl_80563688;
+  f32 f30 = f32HalfAlt;
   f32 f31 = f32ZeroAlt;
   f32 f28;
   f32 f27;
