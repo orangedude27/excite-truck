@@ -42,7 +42,7 @@ extern float lbl_80560FC0;
 extern "C" unsigned char lbl_8055DE28;
 extern "C" char lbl_80412778[];
 extern "C" char lbl_8040EC78[];
-extern "C" char lbl_80322B0C[];
+extern "C" char utInstanceManagerHeader3[];
 extern "C" char sndNullObjAssertMsg3[];
 extern "C" char utLinkListHeader4[];
 extern "C" char sndChannelNullPtrAssertMsg3[];
@@ -63,7 +63,7 @@ extern "C" void *fn_80128668(void *);
 #define sChannelManagerInitialized lbl_8055DE28
 #define sChannelManager lbl_80412778
 #define sChannelManagerDtorRecord lbl_8040EC78
-#define sInstanceManagerFile lbl_80322B0C
+#define sInstanceManagerFile utInstanceManagerHeader3
 #define sNullObjMsg sndNullObjAssertMsg3
 #define sLinkListFile utLinkListHeader4
 #define sNullPtrMsg sndChannelNullPtrAssertMsg3
