@@ -1538,7 +1538,6 @@ extern "C" void drawTextEntry(void *, u32);
 }
 
 extern void sOverlayLayoutBaseVtable(void);
-/* Install the base-class vtable sOverlayLayoutBaseVtable at the start of the object (base-class constructor step). */
 /* Install the base-class vtable at the start of an OverlayLayout object (base constructor step). */ extern "C" void constructOverlayLayoutBase(void **object) {
     *object = (void *)&sOverlayLayoutBaseVtable;
 }
