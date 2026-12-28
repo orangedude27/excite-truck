@@ -1025,7 +1025,7 @@ extern "C" unsigned long strlen(const char *);
 extern char gPostRaceSongBase[];
 extern float trackMenuZero, trackMenuNearClip, trackMenuFarClip, trackMenuFov;
 extern float trackDimQuadLeft, trackDimQuadTop, trackDimQuadWidth, trackDimQuadHeight;
-extern float lbl_80563420;
+extern float gColorComponentMax;
 extern const float lbl_80563424;
 extern double lbl_80563428;
 extern char gItem0Name[6], gNum0Name[5], gItem1Name[6];
@@ -1094,7 +1094,7 @@ extern "C" void fn_8021095C(void) {
     flushQueuedDrawing();
     if (gTrackMusicResource != 0) {
         layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), 0, layout->picture(base + 0xA0));
-        color = ((unsigned long)(long)(lbl_80563420 * getUiAnimPhase(1)) << 24) | 0x00FF0000 | 0x0000FF00;
+        color = ((unsigned long)(long)(gColorComponentMax * getUiAnimPhase(1)) << 24) | 0x00FF0000 | 0x0000FF00;
         bx = trackMenuZero;
         by = trackMenuZero;
         dx = trackMenuZero;
