@@ -25,6 +25,12 @@
 //   and try_local_repairs also fail with "missing target_function" — every
 //   function-scoped tool is broken; only get_claims/claim_readable/file_status/
 //   read_file/edit_file/rename_symbol/docs tools work.
+//   SESSION 1798474xxx: get_candidate, get_function, release_function and
+//   compile_and_diff all still fail identically. claim_function WORKS (returns
+//   the held claim + revision bcf5962e27109ce6244d, no C source). Lease
+//   expires_at moved 1798474002 -> 1798474995 (+993s) between sessions, so
+//   something renews it (likely a refused claim attempt); do not poll claims.
+//   Scoring rev bcf5962e27109ce6244d remains impossible until the bug is fixed.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
