@@ -335,7 +335,7 @@ extern void *getCarRecord();
 extern int Abend_Log();
 extern unsigned char lbl_8055D3D5;
 extern int lbl_8055D3E8;
-extern char lbl_802FBF38[];
+extern char sPlayerRanLogFormat[];
 /* Post-race frame result prep: restart post-race physics, run end-of-race processing, build the competitor summary into resultBuf (count at +0, 0x14-byte entries from +0x10) and copy each car record's +0xAC field into its entry; logs the finish count when lbl_8055D3D5 is 0. */ void prepareFrameResult(void *resultBuf) {
     char *entry;
     int i;
@@ -349,7 +349,7 @@ extern char lbl_802FBF38[];
     *(unsigned char *)((char *)resultBuf + 0xE) = lbl_8055D3D5;
     if (lbl_8055D3D5 == 0) {
         *(int *)((char *)resultBuf + 8) = ++(*(volatile int *)&lbl_8055D3E8);
-        Abend_Log(lbl_802FBF38, *(volatile int *)&lbl_8055D3E8);
+        Abend_Log(sPlayerRanLogFormat, *(volatile int *)&lbl_8055D3E8);
     }
     i = 0;
     entry = (char *)resultBuf;
