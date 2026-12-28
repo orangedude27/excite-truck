@@ -548,7 +548,7 @@ extern "C" void startNextCameraMove(void *camera)
   wy2 = qw * twoQy;
   xz2 = qx * twoQz;
   wz2 = qw * twoQz;
-  matrix[4] = 1.0f - (qx2 + qz2);
+      matrix[4] = sOneConst - (qx2 + qz2);
   xy2 = qx * twoQy;
   xy2MinusWz2 = xy2 - wz2;
   matrix[7] = yz2 - wx2;
