@@ -4704,11 +4704,10 @@ struct CapsuleShapeNode {
     f32 radius;                 /* +0x24: contact radius, used as the probe range */
     f32 halfLength;             /* +0x28: half-length of the capsule's centre-axis segment */
 };
-/* Probes contact at both endpoints of a capsule collider's centre axis: the owner transform
-   supplies the axis direction (its local Z at +0x18) and the capsule centre (+0x24), the
-   half-length scales the axis, and both endpoints centre +/- axis*halfLength are handed to
-   the point-contact probe probeShapeContact with the contact radius as probe range and a
-   zero probe direction. */
+/** Probes both ends of a capsule collider's centre axis for the push-out solver: the owner
+    transform's local Z axis (zAxis, +0x18) and position (translation, +0x24) give the segment
+    ends position +/- axis*halfLength, and each end is handed to probeShapeContact with the
+    capsule radius as probe range and a zero probe direction. */
 extern "C" void testCapsuleShapeContact(void *shapeNode) {
     CapsuleShapeNode *capsule = (CapsuleShapeNode *)shapeNode;
     Vec axisEndPoint;
