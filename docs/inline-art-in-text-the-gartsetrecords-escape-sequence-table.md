@@ -1,7 +1,5 @@
 # Inline art in text: the gArtSetRecords escape-sequence table
 
-# Inline art in text: the gArtSetRecords escape-sequence table
-
 The gText UI font system can draw a picture in the middle of a text line: a
 backslash in the string starts a *token*, and if the characters after the
 backslash match one of the table entries the picture is queued at the current
@@ -30,7 +28,7 @@ file):
 - `+0x18` extra width added to the picture when advancing the pen.
 
 [loadArtSetRecords](../src/auto/text_80231504_.c "[[loadArtSetRecords]]") fills it from a value file whose name lives in the gText
-message/string block (`lbl_80340440 + 0x94`). It clears the count and appends
+message/string block (`gTextMessages + 0x94`). It clears the count and appends
 one record per value-file entry of type `"esc_seq"`, reading the keys `seq`,
 `art` (art set name), `art_` (picture index), `tex` (texture name, for entries
 with no art) and `scale`, plus two keys inside the same string block: a float at
@@ -51,20 +49,20 @@ immediately by the sequence name, with no terminator.
   set picture, `scale * (r * width + extraWidth * r)` with
   `r = w / getPictureHeight(artSet, artIndex)`.
 - `fn_80231AF0_escape` does the same measurement for the plain renderer.
-- `fn_80231D84_addEscape` (used by [drawTextPlain](../src/auto/text_80231504_.c "[[drawTextPlain]]")) also appends a 0x1C-byte
-  record to `gPictureDrawQueue` holding the table index, the two sizes
-  (`w`, `w2 = r * scale * width`), the pen position, the z value and the current
-  draw colour.
+- `fn_80231D84_addEscape` (used by [drawTextPlain](../src/auto/text_80231504_.c "[[drawTextPlain]]")) also appends a
+  0x1C-byte record to `gPictureDrawQueue` holding the table index, the two
+  sizes (`w`, `w2 = r * scale * width`), the pen position, the z value and the
+  current draw colour.
 
 ## Drawing the queued pictures
 
 [fn\_80231780](../src/auto/text_80231504_.c "[[fn_80231780]]") drains `gPictureDrawQueue` and looks each queued table index up
 in gArtSetRecords. With an art set it computes the current UI screen rate
 (`getCurrentUIContext() + 0x38`, clamped to a minimum) and calls
-`drawPictureScaled(artSet, artIndex, colour, ...)` with the ratio applied to the
-size; without one it opens a DrawList mode-2 pass with the record's draw handle
-and emits a single quad. A record's unshaded flag decides whether the colour is
-passed through or first run through `applyGlobalBrightness`.
+`drawPictureScaled(artSet, artIndex, colour, ...)` with the ratio applied to
+the size; without one it opens a DrawList mode-2 pass with the record's draw
+handle and emits a single quad. A record's unshaded flag decides whether the
+colour is passed through or first run through `applyGlobalBrightness`.
 
 The loader runs once from menu init, so the tokens work in every gText-drawn
 screen, including the HUD and menu pages.
