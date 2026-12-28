@@ -28,6 +28,28 @@ __declspec(section ".sdata") extern char lbl_8055CB58[];
 __declspec(section ".sdata") extern char lbl_8055CB5C[];
 extern int strcmp(const char *, const char *);
 extern int findTrackEffectIdByName(const char *);
+/* Script property names read by registerTrackEffect/registerNamedObject; the lbl_ symbols
+   are the real .sdata/.data strings, the defines give them readable local names. */
+#define kPropIdName           lbl_8055CAF0    /* "id" */
+#define kPropSpewKName        lbl_8055CAF4    /* "spew_k" */
+#define kPropSpewMName        lbl_8055CAFC    /* "spew_m" */
+#define kPropPtKName          lbl_8055CB04    /* "pt_k" */
+#define kPropPtMName          lbl_8055CB0C    /* "pt_m" */
+#define kPropVKName           lbl_8055CB14    /* "v_k" */
+#define kPropVMName           lbl_8055CB18    /* "v_m" */
+#define kPropOffsetName       lbl_8055CB1C    /* "offset" */
+#define kPropVScaleName       lbl_8055CB28    /* "v_scale" */
+#define kPropRadiusName       lbl_8055CB30    /* "radius" */
+#define kPropRepeatName       lbl_8055CB38    /* "repeat" */
+#define kPropDposName         lbl_8055CB40    /* "dpos" */
+#define kPropChunkName        lbl_8055CB48    /* "chunk" */
+#define kPropScriptName       lbl_8055CB50    /* "name" */
+#define kPropPtName           lbl_8055CB58    /* "pt" */
+#define kPropVName            lbl_8055CB5C    /* "v" */
+#define kAlwaysOnPropName     lbl_80349890    /* "always_on" */
+#define kUnknownEffectWarning lbl_803498AC    /* "Hey DUDE!  I can't find an effect..." */
+#define kZeroFloat            lbl_805646B4    /* 0.0f */
+#define kTinyPositiveFloat    lbl_805646B8    /* 0.001f */
 /* Params an effect event carries: emitter position (values[0..2]) and
  * direction (values[3..5]), the kind of object to spawn at spawnKind (+0x18)
  * and the id of the track effect record to emit at effectId (+0x1C)
