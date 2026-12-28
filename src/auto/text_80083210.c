@@ -26112,7 +26112,7 @@ BOOLEAN SDP_AddServiceClassIdList(UINT32 handle, UINT16 num_services, UINT16 *se
     return SDP_AddAttribute(handle, 1, 6, (UINT32)(cursor - uuid_buffer), uuid_buffer);
 }
 
-extern char lbl_8031A000[];
+extern char sdpDeletingAttrLogStr[];
 /* Delete one attribute from a record of the SDP server database (stack/sdp/sdp_db.c):
    the record's attribute list shifts up over the entry, the values stored after the
    deleted one move down by its length, and the record's value pool gives back the
@@ -26134,7 +26134,7 @@ BOOLEAN SDP_DeleteAttribute(UINT32 handle, UINT16 attr_id) {
             if (sdp_cb_trace_level >= BT_TRACE_LEVEL_API) {
                 /* SDP_TRACE_API2("Deleting attr_id 0x%04x for handle 0x%x", attr_id, handle) */
                 ((void (*)(u32, void *, u32, u32))bteLogMsg2)(
-                    TRACE_LAYER_SDP | TRACE_TYPE_API, lbl_8031A000, attr_id, handle);
+                    TRACE_LAYER_SDP | TRACE_TYPE_API, sdpDeletingAttrLogStr, attr_id, handle);
             }
             for (entry_index = 0; entry_index < p_rec->num_attributes;
                  entry_index++, p_attr++) {

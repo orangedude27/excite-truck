@@ -3987,7 +3987,7 @@ extern char sSdpAddAttributeStr[];
 extern char sSdpAddUuidSequenceStr[];
 
 
-extern char lbl_8031A000[];
+extern char sdpDeletingAttrLogStr[];
 
 #pragma opt_propagation off
 u8 *sdpu_build_uuid_seq(u8 *out, u32 count, u8 *uuid);

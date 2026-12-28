@@ -4167,7 +4167,7 @@ extern char sSdpAddUuidSequenceStr[];
 extern BOOLEAN SDP_AddUuidSequence(UINT32 handle, UINT16 attr_id, UINT16 num_uuids, UINT16 *p_uuids);
 
 
-extern char lbl_8031A000[];
+extern char sdpDeletingAttrLogStr[];
 
 #pragma opt_propagation off
 

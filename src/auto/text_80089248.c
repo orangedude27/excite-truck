@@ -4097,7 +4097,7 @@ extern char sSdpAddAttributeStr[];
 
 extern char sSdpAddUuidSequenceStr[];
 
-extern char lbl_8031A000[];
+extern char sdpDeletingAttrLogStr[];
 
 #pragma opt_propagation off
 
