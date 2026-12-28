@@ -1,4 +1,12 @@
 //   Session log (condensed; latest first):
+//   - This session: harness bug unchanged (get_candidate, get_function, get_assembly,
+//     release_function with live token ce7e599a0c9b3a618a2a717b all fail 'missing
+//     target_function'). claim_readable refused; claim_mod/facts/docs queues all
+//     EMPTY. Trim recipe re-verified current (375A8 keep 2237-2284 + externs
+//     2285-2289; 39424 surplus fn_800393D4 at 3206-3219, keep 3227+). Rev
+//     bcf5962e27109ce6244d still UNSCORED; OPEN ITEMS below unchanged. Ending so
+//     the lease expires; USER ACTION unchanged: fix the param-stripping bug and
+//     apply the two-file dump trim outside the guard.
 //   - This session: harness bug again (get_candidate, release_function with live
 //     token ce7e599a0c9b3a618a2a717b, add_note all fail 'missing target_function').
 //     claim_readable refused ~19x; lease expires_at unchanged 1798489518.
