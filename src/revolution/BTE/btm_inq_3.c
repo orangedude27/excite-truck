@@ -823,10 +823,10 @@ void btm_clr_inq_db(BD_ADDR p_bda)
 {
 	tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
 	tINQ_DB_ENT *p_ent = p_inq->inq_db;
-	UINT16 xx;
+	UINT16 inx;
 
 	/* explicitly post-increment */
-	for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+	for (inx = 0; inx < BTM_INQ_DB_SIZE; inx++, p_ent++)
 	{
 		if (p_ent->in_use)
 		{
