@@ -84,15 +84,15 @@ out:
 int readTgaPixelData(int path, int pixels, int pixelCount) {
     int ok = 0;
     int file;
-    char header[0x12];
+    char header[TGA_HEADER_SIZE];
     int pixel;
     int i;
 
     file = FileLookupSecondary();
     if (file != -1) {
-        if (readFileExact(file, header, 0x12) != 0 &&
+        if (readFileExact(file, header, TGA_HEADER_SIZE) != 0 &&
             checkTgaHeader(header, pixelCount) != 0) {
-            if ((unsigned char)header[0x10] == 0x20) {
+            if ((unsigned char)header[TGA_DEPTH] == TGA_DEPTH_32) {
                 ok = readFileExact(file, (void *)pixels, pixelCount * 4);
             } else {
                 ok = 1;
