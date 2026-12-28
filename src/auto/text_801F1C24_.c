@@ -1788,8 +1788,17 @@ __declspec(section ".data") extern int gWaveCollectionAllocLabel, gWaveEntryColl
 #pragma small_data off
 #pragma pop
 #pragma cplusplus on
-extern "C" void addWaveDrawEntry(void *arg0, int arg1, void *arg2, int arg3, int arg4) {
-    struct Dummy {
+/* Appends one wave-animation draw entry to the owner's wave-entry collection: the
+ * 0x108-byte object at owner+4 (vtable gWaveEntryCollectionVTable, entry count at
+ * +0x104), created on first use and registered with the material list. Each 16-byte
+ * entry holds the model instance id (modelSpec+4), the draw object id (objectID),
+ * and two wave floats -- 0 by default, or the low/high wave parameters of the
+ * effect-parameter object named at modelSpec+0x2C, found via findParamObject.
+ * drawFlaggedWaveModels later draws the flagged entries with those wave values. */
+extern "C" void addWaveDrawEntry(void *owner, int materialList, void *modelSpec, int objectID, int unusedFifth) {
+    /* The effect-parameter object findParamObject hands out: its named-float
+     * getter sits at vtable+0x4C. */
+    struct EffectParamObject {
         virtual void v0() = 0;
         virtual void v1() = 0;
         virtual void v2() = 0;
@@ -1807,43 +1816,42 @@ extern "C" void addWaveDrawEntry(void *arg0, int arg1, void *arg2, int arg3, int
         virtual void v14() = 0;
         virtual void v15() = 0;
         virtual void v16() = 0;
-        virtual float get(int) = 0;
+        virtual float get(int) = 0;   /* vtable+0x4C: read a named float parameter */
     };
     register void *entry;
-    unsigned value;
+    unsigned instanceID;
     int count;
-    void *obj;
-    register void *newobj;
-    void *item;
-    void *path;
-    float f;
+    void *collection;
+    register void *fresh;
+    void *paramObject;
+    void *paramName;
 
-    obj = *(void **)((char *)arg0 + 4);
-    path = (char *)arg2 + 0x2C;
-    if (!obj) {
-        newobj = operatorNew(0x108, (void *)&gWaveCollectionAllocLabel);
-        if (newobj) {
-            *(void **)newobj = (void *)&gWaveEntryCollectionVTable;
-            *(int *)((char *)newobj + 0x104) = 0;
+    collection = *(void **)((char *)owner + 4);
+    paramName = (char *)modelSpec + 0x2C;
+    if (!collection) {
+        fresh = operatorNew(0x108, (void *)&gWaveCollectionAllocLabel);
+        if (fresh) {
+            *(void **)fresh = (void *)&gWaveEntryCollectionVTable;
+            *(int *)((char *)fresh + 0x104) = 0;
         }
-        *(void **)((char *)arg0 + 4) = newobj;
-        MlistAddDrawEntry(arg1, newobj);
+        *(void **)((char *)owner + 4) = fresh;
+        MlistAddDrawEntry(materialList, fresh);
     }
-    obj = *(void **)((char *)arg0 + 4);
-    value = *(int *)((char *)arg2 + 4);
-    count = *(int *)((char *)obj + 0x104);
-    entry = (char *)obj + (count << 4);
-    *(int *)((char *)entry + 4) = value;
-    *(int *)((char *)entry + 8) = arg3;
-    *(float *)((char *)entry + 0xC) = 0.0f;
-    *(float *)((char *)entry + 0x10) = 0.0f;
-    item = findParamObject(path);
-    if (item) {
-        *(float *)((char *)entry + 0xC) = ((Dummy *)item)->get((int)&gWaveParamKeyLow);
-        *(float *)((char *)entry + 0x10) = ((Dummy *)item)->get((int)&gWaveParamKeyHigh);
+    collection = *(void **)((char *)owner + 4);
+    instanceID = *(int *)((char *)modelSpec + 4);
+    count = *(int *)((char *)collection + 0x104);
+    entry = (char *)collection + (count << 4);
+    *(int *)((char *)entry + 4) = instanceID;      /* model instance id */
+    *(int *)((char *)entry + 8) = objectID;        /* draw object id */
+    *(float *)((char *)entry + 0xC) = 0.0f;        /* wave low */
+    *(float *)((char *)entry + 0x10) = 0.0f;       /* wave high */
+    paramObject = findParamObject(paramName);
+    if (paramObject) {
+        *(float *)((char *)entry + 0xC) = ((EffectParamObject *)paramObject)->get((int)&gWaveParamKeyLow);
+        *(float *)((char *)entry + 0x10) = ((EffectParamObject *)paramObject)->get((int)&gWaveParamKeyHigh);
     }
-    count = *(int *)((char *)obj + 0x104);
-    *(int *)((char *)obj + 0x104) = count + 1;
+    count = *(int *)((char *)collection + 0x104);
+    *(int *)((char *)collection + 0x104) = count + 1;
 }
 #pragma cplusplus reset
 /* No-op stub. */
