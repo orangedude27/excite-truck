@@ -2963,12 +2963,13 @@ extern "C" s32 deleteStrmElementIfDeleting(s32 object, s32 shouldDelete) {
 #pragma push
 #pragma use_lmw_stmw off
 /** nw4hbm::snd::detail::StrmPlayer::Prepare: prepare this player for playback.
- *  Asserts the buffer pool is non-NULL, force-stops anything already playing,
-    *  reinitialises the player parameters, records the start offset/length,
+ *  Asserts the buffer pool is non-NULL, force-stops anything already prepared,
+ *  reinitialises the player parameters, records the start offset/length,
  *  callback object/parameter and buffer pool, then starts the stream through
- *  the callback's virtual Start (with NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv as the
- *  end-of-header callback).  On a FAILED start result it force-stops; the
- *  player is then marked prepared (offset 0x48) and 1 is returned. */
+ *  the callback's virtual Start, registering the player's own
+ *  NotifyStrmHeaderAsyncEndCallback as the header-end notification.  On a
+ *  FAILED start result it force-stops; the player is then marked prepared
+ *  (offset 0x48) and 1 is returned. */
 extern "C" s32 prepareStrmPlayer(void *player, void *bufferPool, s32 offsetType, long length, s32 priority, void *startCallback, u32 callbackParam) {
     /* Virtual-call shim: only the Start slot of the StrmCallback vtable matters. */
     class StrmCallbackVtable {
