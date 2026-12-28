@@ -20,8 +20,8 @@ void createCarelmgr(void) {
         *(void **)object = &carelmgrVtable[0];
     }
 }
-/* Tail-call trampoline into fillCarEntry. */
-/* Tail-call trampoline into fillCarEntry. */ void fillCarEntryThunk(void) {
+/* Tail-call trampoline into fillCarEntry (the iterator callback in this module). */
+void fillCarEntryThunk(void) {
     fillCarEntry();
 }
 
