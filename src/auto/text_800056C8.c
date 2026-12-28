@@ -1825,7 +1825,7 @@ extern void copyCameraSourceState(s32);
 extern void *getSceneState(void);
 extern s32 canAccessStatsThunk(void);
 #pragma scheduling on
-void fn_800077E4(void *arg0) {
+void recordRaceTimeForPlayer(void *arg0) {
     void *base = sRaceState;
     void *p = (u8 *)arg0 + ((s32 *)base)[7] * 4;
     *(f32 *)((u8 *)p + 4) = ((f32 *)base)[4];
