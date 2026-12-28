@@ -36,3 +36,8 @@ void initMapMarkerAndStatStatics(void) {
     fn_8002F53C(sUnsetValueArray, initUnsetValues, 0, 0x48, 4);
 }
 #pragma pop
+
+#pragma force_active on
+/* .ctors entry: run this unit's static initializer at boot. */
+__declspec(section ".ctors") void (* const _ctor_fn_8001B92C_0)(void) = initMapMarkerAndStatStatics;
+#pragma force_active reset
