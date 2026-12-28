@@ -49,13 +49,12 @@ void fn_80294970(void)
   extern char truckLightQueue[];
   extern int truckGlowTextureRef;
   extern int truckLightsTextureRef;
-  extern int getTrackCount(void);
+  extern int getTrackCount();
   extern int getNoteTrack(int);
   extern int RegisterTextureByName(void *, int);
-  extern void *getWeatherState(void);
+  extern void *getWeatherState();
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void fn_80295CC4(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
-  extern float lbl_80564524;
   char *obj = truckLightQueue;
   int i;
 
@@ -71,6 +70,7 @@ void fn_80294970(void)
   {
     int i_a1;
     int truck_id;
+  int key;
     char *truck = truckLightQueue;
     const char *accFmt;
     for (i_a1 = 0; i_a1 < getTrackCount(); i_a1++)
@@ -104,15 +104,16 @@ void fn_80294970(void)
       p_acc.z = 1.0f;
 
       truck_id = getNoteTrack(i_a1);
-      fn_80295CC4(truck, truck_id, "left headlight", c_head, 0, p_head, 0.35f);
-      fn_80295CC4(truck, truck_id, "right headlight", c_head, 0, p_head, 0.35f);
-      fn_80295CC4(truck, truck_id, "left taillight", c_tail, 0, p_tail, 0.15f);
-      fn_80295CC4(truck, truck_id, "right taillight", c_tail, 0, p_tail, 0.15f);
+      key = truck_id;
+      do { fn_80295CC4(truck, key, "left headlight", c_head, 0, p_head, 0.35f); } while (0);
+      fn_80295CC4(truck, key, "right headlight", c_head, 0, p_head, 0.35f);
+      fn_80295CC4(truck, key, "left taillight", c_tail, 0, p_tail, 0.15f);
+      fn_80295CC4(truck, key, "right taillight", c_tail, 0, p_tail, 0.15f);
       accFmt = "acc light %d";
       for (j = 0; j < 8; j++)
       {
         boundedSprintf(name, 0x40, accFmt, j + 1);
-        fn_80295CC4(truck, truck_id, name, c_acc, 0, p_acc, 0.15f);
+        fn_80295CC4(truck, key, name, c_acc, 0, p_acc, 0.15f);
       }
 
       truck += 0x184;
@@ -219,9 +220,9 @@ void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg
     t11_2 = t4_2 + (t11 * farg0);
   }
   t29 = t7 * farg1;
+  f0 = -farg1;
   t8 = t5 * farg1;
   t2 = t6 * farg1;
-  f0 = -farg1;
   t7_2 = t7 * f0;
   t5_2 = t5 * f0;
   s00 = t27 + t29;
