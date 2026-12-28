@@ -2840,7 +2840,7 @@ extern char gapFindAddrNameRemNameCmplEvtStr[];
 extern char gapFindAddrNameRemNameCmplEvtStr2[];
 void gap_find_addr_name_cb(void *param);
 
-extern char lbl_80317620[];
+extern char gapFindAddrNameInqCmplEvtStr[];
 extern void gap_find_addr_name_cb(void *);
 
 BOOLEAN btsnd_hcic_set_conn_encrypt(UINT16 handle, BOOLEAN enable);

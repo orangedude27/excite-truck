@@ -15672,7 +15672,7 @@ void gap_find_addr_name_cb(void *param) {
     *(void **)(cb + 0x2C) = 0;
 }
 
-extern char lbl_80317620[];
+extern char gapFindAddrNameInqCmplEvtStr[];
 extern void gap_find_addr_name_cb(void *);
 /* GAP_FindAddr_byname's inquiry-complete callback.  The inquiry the request
  * started is over, so ask the first device in the inquiry database for its
@@ -15688,7 +15688,7 @@ void gap_find_addr_inq_cb(u8 *param) {
 
     if (gap_find_addr_busy(cb) == 0) return;
     if (cb[0x28] >= BT_TRACE_LEVEL_EVENT) /* "GAP: FindAddrByName Inq Cmpl Evt (Status 0x%04x, Result(s) %d" */
-        bteLogMsg2(0xE0003, &lbl_80317620, param[0], param[1]);
+        bteLogMsg2(0xE0003, &gapFindAddrNameInqCmplEvtStr, param[0], param[1]);
     if (param[0] == BTM_SUCCESS) {
         *result = GAP_NO_DATA_AVAIL;
         inqRec = BTM_InqDbFirst();

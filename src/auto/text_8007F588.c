@@ -3949,7 +3949,7 @@ extern char gapFindAddrNameRemNameCmplEvtStr2[];
 extern void gap_find_addr_name_cb(void *param);
 
 
-extern char lbl_80317620[];
+extern char gapFindAddrNameInqCmplEvtStr[];
 extern void gap_find_addr_name_cb(void *);
 
 extern BOOLEAN btsnd_hcic_disconnect(UINT16 handle, UINT8 reason);

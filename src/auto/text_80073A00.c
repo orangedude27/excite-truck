@@ -3188,7 +3188,7 @@ extern char gapFindAddrNameRemNameCmplEvtStr2[];
 extern void gap_find_addr_name_cb(void *param);
 
 
-extern char lbl_80317620[];
+extern char gapFindAddrNameInqCmplEvtStr[];
 extern void gap_find_addr_name_cb(void *);
 
 extern int btsnd_hcic_accept_conn(void *cmdBuf, u8 *bdAddr, u8 role);
