@@ -2125,13 +2125,11 @@ extern "C" f32 updateTreeRunBonusTracker(void* a, void* arg1, void* arg2) {
     }
 skip_reset:
     if (*(s32*)(p+0x264) == 0) {
-        f32 threshold, speed;
-        speed = *(f32*)(player+0x258c);
-        threshold = lbl_8056175C;
-        s32 flag = 1;
+        f32 speed = *(f32*)(player+0x258c);
         *(s32*)(p+0x2cc) = 0;
         p[0x2d0] = 1;
-        bool running = speed > threshold;
+        s32 flag = 1;
+        bool running = speed > 0.001f;
         if (!running) { if (!player[0x259c]) flag = 0; }
         if (flag || *(s32*)(player+0x2620) == 0) *(s32*)(p+0x2cc) |= 2;
         else *(s32*)(p+0x2cc) &= ~2;
@@ -2179,7 +2177,7 @@ skip_reset:
     }
     if (count > 0) {
         s32 flag = 1;
-        bool running = *(f32*)(player+0x258c) > lbl_8056175C;
+        bool running = *(f32*)(player+0x258c) > 0.001f;
         if (!running) { if (!player[0x259c]) flag = 0; }
         if (!flag && *(s32*)(player+0x2620) > 0) *(s32*)(p+0x2cc) &= ~2;
     }
