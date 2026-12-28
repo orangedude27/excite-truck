@@ -24,7 +24,7 @@ extern u32 sndRandomSeed;
 #pragma push
 #pragma small_data off
 extern u8 lbl_803271B8[];
-extern u8 lbl_80327040[];
+extern u8 sndWavePlayerCppFile[];
 extern u8 lbl_8032733C[];
 extern u8 lbl_80327430[];
 extern u8 lbl_8032740C[];
@@ -189,12 +189,17 @@ extern u8 lbl_80326E08[];
 #pragma pop
 extern "C" s32 MEMFreeByStateToFrmHeap(s32);
 #pragma push
-#pragma small_data off
-#pragma pop
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
 extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
 {
     u32 temp_r31;
-    const char *base = (const char *)lbl_80326E08;
+    static const char sFile[] = "snd_TaskManager.cpp";
+    static const char sPad[0x68 - 20] = "";
+    static const char sMsg1[] = "NW4HBM:Failed assertion mHeapHandle != MEM_HEAP_INVALID_HANDLE";
+    static const char sMsg2[] = "NW4HBM:Failed assertion result";
+    const char *base = sFile;
     s32 var_r29;
 
     if (*(s32 *)((u8 *)arg0 + 0x18) == 0) {
@@ -211,6 +216,7 @@ extern "C" s32 Alloc__Q46nw4hbm3snd6detail11TaskManagerFv(void *arg0)
     OSRestoreInterrupts(temp_r31);
     return var_r29;
 }
+#pragma pop
 // Read a count field from the task manager's frame heap (manager+0x18, heap+0x40); callers compare it against a minimum before allocating a task.
 /* Reads the size word at +0x40 of the snd TaskManager's task heap (manager+0x18); callers compare it against the byte size of the task they are about to append (0x28/0x30/0x40). */ extern "C" s32 getTaskHeapSizeWord(void *taskManager) {
     void *heapHead = *(void **)((u8 *)taskManager + 0x18);
@@ -855,7 +861,7 @@ extern "C" void Stop__Q36nw4hbm3snd10WavePlayerFv(void *arg0) {
         }
     }
     if (*(volatile u32 *)((volatile u8 *)arg0 + 4) != 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327040, 0x162,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndWavePlayerCppFile, 0x162,
                                      (const char *)lbl_803271B8);
     *((u8 *)arg0 + 0x1F) = 0;
 }
@@ -877,7 +883,7 @@ extern "C" void fn_800FF090(void *arg0) {
         AutoInterruptLock() : mLevel(OSDisableInterrupts()) {}
         ~AutoInterruptLock() { OSRestoreInterrupts(mLevel); }
     };
-    const char *base = (const char *)lbl_80327040;
+    const char *base = (const char *)sndWavePlayerCppFile;
     if (*(u32 *)((u8 *)arg0 + 4) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(base, 0x1F7, base + 0x240);
     }
@@ -1198,7 +1204,7 @@ extern "C" void applyVoiceParams(void *voiceParams) {
 #pragma small_data off
 extern u8 lbl_8032734C[];
 extern u8 lbl_80327370[];
-extern u8 lbl_80327040[];
+extern u8 sndWavePlayerCppFile[];
 extern u8 lbl_80327304[];
 extern u8 lbl_8041D4AC[];
 #pragma pop
@@ -1239,7 +1245,7 @@ extern "C" void detail_StopAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void) {
     #define wavePlayerList lbl_8041D4AC   /* nw4hbm::snd::detail::WavePlayer list */
     #define linkListH lbl_80327370        /* "LinkList.h" */
     #define nullPointerMsg lbl_8032734C   /* "NW4HBM:Pointer must not be NULL (p)" */
-    #define wavePlayerCpp lbl_80327040    /* "snd_WavePlayer.cpp" */
+    #define wavePlayerCpp sndWavePlayerCppFile    /* "snd_WavePlayer.cpp" */
     #define listNotEmptyMsg lbl_80327304  /* "NW4HBM:Failed assertion sPlayerList.IsEmpty()" */
     struct Iter { void* node; };
     Iter begin;
