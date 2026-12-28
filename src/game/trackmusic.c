@@ -43,7 +43,7 @@ extern signed char gTrackMusicSongLoaded1;
 extern signed char gTrackMusicSongLoaded2;
 extern char lbl_804904D0[];
 extern char lbl_8033C95C[];
-extern long *lbl_8055B650;
+extern long *gTrackMusicPostRaceSongName;
 extern long *lbl_8055B654;
 extern int isResourceSetRegistered(int);
 extern void WaitForNamedResource(void);
@@ -96,7 +96,7 @@ extern long gSngPathFormat;
 #define gSongLoaded1 gTrackMusicSongLoaded1
 #define gSongLoaded2 gTrackMusicSongLoaded2
 #define gSongName0   lbl_804904D0
-#define gSongName1   lbl_8055B650
+#define gSongName1   gTrackMusicPostRaceSongName
 #define gSongName2   lbl_8055B654
 #define gTriedToLoad lbl_8033C95C
     /* Load and register the three track-music song paths once each, then log the path used. */
