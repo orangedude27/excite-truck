@@ -7581,7 +7581,7 @@ extern u8 gDebugConsoleAlarmInited;
 extern OSAlarm gDebugConsoleHideAlarm;
 extern const char lbl_8031E9D0[];
 extern "C" const char lbl_805597DC[2];
-extern u32 lbl_8055DDB8;
+extern u32 gDebugConsoleHideDelay;
 extern "C" void hideDebugConsole(void);
 namespace nw4hbm {
 namespace db {
@@ -7633,10 +7633,10 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
         OSReport(lbl_805597DC);
     }
 
-    if (lbl_8055DDB8 != 0) {
+    if (gDebugConsoleHideDelay != 0) {
         OSAlarm* alarm = &gDebugConsoleHideAlarm;
         OSCancelAlarm(alarm);
-        OSSetAlarm(alarm, (u64)lbl_8055DDB8, (OSAlarmHandler)hideDebugConsole);
+        OSSetAlarm(alarm, (u64)gDebugConsoleHideDelay, (OSAlarmHandler)hideDebugConsole);
     }
 }
 
