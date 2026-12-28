@@ -725,7 +725,8 @@ void lerpRotationMatrix(void *__restrict dst, float *__restrict matrixA, float *
         base[i] = matrixA[i] + t * (matrixB[i] - matrixA[i]);
     }
 
-    /* Row 0 is the side (right) axis, row 1 the up axis, row 2 the forward axis. */
+    /* Re-orthonormalize the rotation part: row 0 is the side (right) axis,
+       row 1 the up axis, row 2 the forward axis. */
     PSVECNormalize(base, base);
     PSVECNormalize(base + 3, base + 3);
     PSVECNormalize(base + 6, base + 6);
