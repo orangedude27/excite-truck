@@ -40,6 +40,12 @@
 //   call, after which claim_readable should succeed. Backed proposal
 //   #4294968022 with this evidence. Docs channels re-checked: all facts on
 //   pages, no pages marked, no mod specs.
+//   SESSION 1798477xxx: get_candidate and release_function still fail with
+//   "missing target_function"; get_claims alone was called (expires_at
+//   1798475238 unchanged, confirms it does not renew) and no claim_readable
+//   attempt was made, per procedure. Docs channels still empty. Next session:
+//   try claim_readable exactly once ~30 min after 1798475238; if it succeeds,
+//   score rev bcf5962e27109ce6244d vs the 89 baseline and release with notes.
 //   SESSION 1798476xxx: get_candidate, release_function still fail identically;
 //   one claim_readable refusal renewed the lease again (~+26min from refusal
 //   time). Next session: wait ~30 min from the LAST claim attempt before
