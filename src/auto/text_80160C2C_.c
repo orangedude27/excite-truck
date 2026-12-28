@@ -3,7 +3,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055E2C0;
+extern int sGlobalBufferDtorRecord;
 extern int lbl_8055E2C8;
 extern int gGlobalBufferDtorLink[];
 extern int gGlobalBufferObject[];
@@ -17,7 +17,7 @@ void initGlobalBufferObject(void) {
      * sentinel (0xFFFF0000), initialize the global inline-buffer object
      * (data -> its +12 inline storage, count = 0, capacity = 0x14), and link it
      * into the global destructor chain with destroyGlobalBufferObject. */
-    fn_8000D838(&lbl_8055E2C0);
+    fn_8000D838(&sGlobalBufferDtorRecord);
     lbl_8055E2C8 = 0xFFFF0000;
     *(void **)&gGlobalBufferObject = (char *)&gGlobalBufferObject + 12;
     *(int *)((char *)&gGlobalBufferObject + 8) = 0x14;
