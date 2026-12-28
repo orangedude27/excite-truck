@@ -591,10 +591,11 @@ extern float lbl_80562F2C;
 #pragma scheduling on
 int initWheelModPool(void) {
     int i, j, k;
+    WheelModRecord *rec;
     wheelModTable = operatorNewArray(8 * sizeof(WheelModRecord), lbl_8033A4D4);
     wheelModCount = 0;
     for (i = 0; i < 8; i++) {
-        WheelModRecord *rec = &((WheelModRecord *)wheelModTable)[i];
+        rec = &((WheelModRecord *)wheelModTable)[i];
         rec->mod.name[0] = '\0';
         rec->mod.slowRemapGroup = i * 2;
         rec->mod.fastRemapGroup = i * 2 + 1;
@@ -609,7 +610,7 @@ int initWheelModPool(void) {
         rec->mod.lodCount = 0;
         rec->shadowLods.count = 0;
     }
-    return j;
+    return (int)rec;
 }
 int freeNewArrayBlock(int);
 void MRModel_ReleaseModel(int);
