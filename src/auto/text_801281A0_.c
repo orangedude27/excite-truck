@@ -702,7 +702,7 @@ void freeRingHeapBlock(void *heap, u8 *blockData, s32 allocSource, s32 unused) {
         u32 oldname = ((u32 (*)(s32))getAllocSourceName)(*(s32 *)(header + 0x30));
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x31C, header + 4, oldname, newname);
     }
-    header[0x24] = 0;
+    ((HeapBlockHeader *)header)->allocated = 0;
     goto check;
 loop:
     if (*(u8 *)((u8 *)freeEntry + 0x24) != 0)
