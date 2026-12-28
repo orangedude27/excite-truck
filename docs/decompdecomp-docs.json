@@ -3659,6 +3659,24 @@
      "matched": true
     }
    }
+  },
+  "d41b97befb7946f58968fe43ff3a89e5": {
+   "basis": "matched",
+   "page": "",
+   "status": "proposed",
+   "created_at": 1798440277.3791342,
+   "updated_at": 1798440277.3791342,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p3-high-1",
+   "text": "The ovedit dump writers (e.g. [[dumpArtTable]]) serialise loaded layout tables as text blocks \u2014 baseline, tabular art, gart, gart set \u2014 taking their format strings and name tables from fixed offsets in the shared string blob sOveditStringBlob, and each block ends with an \"end\\r\\n\" marker line.",
+   "evidence": "src/auto/text_80144F40.cpp dumpTextTable/dumpArtTable (lines ~540-692): format strings come from the sOveditStringBlob base at fixed offsets (+0x10 style-flag names), each block ends File_writef(output, sEndMarker) = \"end\\r\\n\".",
+   "cites": {
+    "dumpArtTable": {
+     "code": "",
+     "matched": true
+    }
+   }
   }
  }
 }
