@@ -34,7 +34,7 @@ extern const char lbl_80320560[];
 
 extern "C" u64 GetVtxPos__Q34nw4r3lyt4PaneCFv(void *);
 extern "C" void __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(void *, s32);
-extern f32 lbl_80560EE0;
+extern f32 sFltHalf;
 extern f32 lbl_80560EE4;
 extern f32 sFltZero;
 extern "C" void SetCursor__Q36nw4hbm2ut10CharWriterFff(void *, f32, f32);
