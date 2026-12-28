@@ -446,7 +446,7 @@ void noopStub80129218(void) {
     if (((ringPos + 0x40) & mask) != 0) {
         offset = mask & (size - ((ringPos + 0x80) & mask));
         padBlock = ((Ring *)ring2)->alloc(offset, internalAllocLabel, 3);
-        *(u8 *)((u8 *)padBlock - 0x1C) = 0;
+        ((HeapBlockHeader *)((u8 *)padBlock - 0x40))->allocated = 0;
     }
 }
 #pragma scheduling on
