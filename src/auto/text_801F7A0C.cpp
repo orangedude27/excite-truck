@@ -2505,12 +2505,12 @@ void mrModelFlushDisplayEntries(void);
 extern "C" void *loadSolbResource(void *);
 extern "C" void queueGroundInfluenceBool(void *, s32, f32, f32);
 extern "C" void noopTrackSolBuiltHook(void);
-extern "C" u8 lbl_8033B384[];
+extern "C" u8 sTrackSolPath[];
 /* Apply the stage's track.sol resource: link each solid entry to the static object with
  * the matching id, release the resource, run the terrain hook, then initialize unbound
  * nodes in the two static-object lists. */
 /* Applies the stage's "track.sol" resource: links each solid entry to the static object with the matching id, releases the resource, runs the terrain hook, then initializes unbound nodes in the two static-object lists. */ extern "C" void applyTrackSol(void) {
-    void *solData = loadSolbResource(lbl_8033B384);
+    void *solData = loadSolbResource(sTrackSolPath);
     s32 objIndex, entryIndex;
     if (solData != 0) {
         for (objIndex = 0; objIndex < staticGobCount; objIndex++) {
