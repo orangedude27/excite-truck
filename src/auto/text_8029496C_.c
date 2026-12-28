@@ -59,9 +59,9 @@ void initTruckLights(void)
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void addTruckLightByName(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
   char *queue = truckLightQueue;
-  int trackIndex;
+  int resetIndex;
 
-  for (trackIndex = 0; trackIndex < getTrackCount(); trackIndex++)
+  for (resetIndex = 0; resetIndex < getTrackCount(); resetIndex++)
   {
     *((int *)(queue + 0x180)) = 0;
     queue += 0x184;
