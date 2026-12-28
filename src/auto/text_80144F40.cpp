@@ -1442,8 +1442,9 @@ extern "C" void fn_80146824(void *arg0) {
         proxy->data = parent;
     }
     owner->proxy = proxy;
+    s32 i;
     Record *r1;
-    for (s32 i = 0; i < owner->block2C->count; i++) {
+    for (i = 0; i < owner->block2C->count; i++) {
         r1 = (Record *)((Data *)owner->proxy->data)->records +
             ((Data *)owner->proxy->data)->count++;
         initFieldRecord(r1, 0);
@@ -1497,8 +1498,8 @@ extern "C" void fn_80146824(void *arg0) {
     first = 0.0f;
     Record *records;
     Data *queue = owner->proxy->data;
-    second = 40.0f;
     records = queue->records;
+    second = 40.0f;
     s32 count = queue->count;
     s32 byteOffset = count * 0x18;
     third = 15.0f;
@@ -1550,8 +1551,38 @@ extern "C" __declspec(section ".sdata") char sIdxPropName[];
 extern "C" __declspec(section ".sdata") char sBoxCmdPropName[];
 extern "C" __declspec(section ".data") void *lbl_8032D1D8;
 extern "C" __declspec(section ".sdata") char keyColor[];
-#pragma opt_deadstores off
-#pragma opt_common_subs off
+class BaselineCollection {
+public:
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
+    virtual void c8(); virtual void c9(); virtual void c10(); virtual void c11();
+    virtual void c12(); virtual void c13(); virtual void c14(); virtual void c15();
+    virtual void c16(); virtual void c17(); virtual void c18(); virtual void c19();
+    virtual void c20(); virtual void c21();
+    virtual void *get(s32);
+};
+class BaselineItem {
+public:
+    virtual const char *name();
+    virtual void i3(); virtual void i4(); virtual void *get(const char *, s32, void *);
+    virtual void i6(); virtual void *get2(const char *);
+};
+static inline s32 countBaselineItems(void *col, const char *wanted) {
+    s32 count = 0;
+    s32 i = 0;
+    while (1) {
+        void *item = ((BaselineCollection *)col)->get(i);
+        if (item == 0)
+            break;
+        const char *name = ((BaselineItem *)item)->name();
+        if (stricmp(name, wanted) == 0)
+            count++;
+        i++;
+    }
+    return count;
+}
+#pragma opt_deadstores on
+#pragma opt_common_subs on
 extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
     class Collection {
     public:
@@ -1607,13 +1638,15 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
 
         {
             count = 0;
-            for (i = 0; ; i++) {
+            i = 0;
+            while (1) {
                 item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
                 if (stricmp(name, search0) == 0)
                     count++;
+                i++;
             }
 
             Result *result0 = (Result *)operatorNew(0x10, base + 0x28C);
@@ -1624,7 +1657,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                 result0->count = 0;
                 result0->end = data;
             }
-            for (i = 0; ; i++) {
+            i = 0;
+            while (1) {
                 item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
@@ -1637,6 +1671,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     record[0] = ((Item *)item)->get(sElemPropName, index, data);
                     record[1] = ((ItemShort *)item)->get(sTextSectionName);
                 }
+                i++;
             }
             object->list0 = result0;
         }
@@ -1644,13 +1679,15 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         {
             char *name1 = base + 0x29C;
             count = 0;
-            for (i = 0; ; i++) {
+            i = 0;
+            while (1) {
                 item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
                 if (stricmp(name, name1) == 0)
                     count++;
+                i++;
             }
 
             Result *result1 = (Result *)operatorNew(0x10, base + 0x28C);
@@ -1661,7 +1698,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                 result1->count = 0;
                 result1->end = data;
             }
-            for (i = 0; ; i++) {
+            i = 0;
+            while (1) {
                 item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
@@ -1675,6 +1713,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     record[1] = ((ItemShort *)item)->get(sArtSectionName);
                     record[2] = ((Item *)item)->get2(sIdxPropName);
                 }
+                i++;
             }
             object->list1 = result1;
         }
@@ -1682,13 +1721,15 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         {
             const char *name2 = sBoxCmdPropName;
             count = 0;
-            for (i = 0; ; i++) {
+            i = 0;
+            while (1) {
                 item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
                 const char *name = ((Item *)item)->name();
                 if (stricmp(name, name2) == 0)
                     count++;
+                i++;
             }
 
             Result *result2 = (Result *)operatorNew(0x10, base + 0x28C);
@@ -1699,7 +1740,8 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                 result2->count = 0;
                 result2->end = data;
             }
-            for (i = 0; ; i++) {
+            i = 0;
+            while (1) {
                 item = ((Collection *)arg1)->get(i);
                 if (item == 0)
                     break;
@@ -1713,14 +1755,13 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     record[1] = ((ItemShort *)item)->get(sArtSectionName);
                     record[2] = (void *)parseColorProp(item, keyColor);
                 }
+                i++;
             }
             object->list2 = result2;
         }
     }
     return object;
 }
-#pragma opt_deadstores reset
-#pragma opt_common_subs reset
 extern "C" void freeArrayWithCallback(s32, void *);
 extern "C" void *__dt__24J3DUMtxAnmCacheTableBaseFv_8014641C(void *, s32);
 #define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3) */
