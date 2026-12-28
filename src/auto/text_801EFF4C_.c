@@ -586,13 +586,13 @@ void initWheelMod(int, const char *);
 }
 #pragma scheduling on
 extern int operatorNewArray(int, void *);
-extern char lbl_8033A4D4[];
+extern char sWheelModPtabTag[];
 extern float lbl_80562F2C;
 #pragma scheduling on
 int initWheelModPool(void) {
     int i, j, k;
     WheelModRecord *rec;
-    wheelModTable = operatorNewArray(8 * sizeof(WheelModRecord), lbl_8033A4D4);
+    wheelModTable = operatorNewArray(8 * sizeof(WheelModRecord), sWheelModPtabTag);
     wheelModCount = 0;
     for (i = 0; i < 8; i++) {
         rec = &((WheelModRecord *)wheelModTable)[i];
