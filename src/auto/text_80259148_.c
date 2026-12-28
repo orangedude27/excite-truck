@@ -1394,7 +1394,7 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
 
 extern float lbl_802FA628[5];
 extern char lbl_80345218[];
-extern float sRowValueScale, sHalfScale, sProjNear, sDrawDirX, lbl_80563B28, lbl_80563B2C, sProjFar, lbl_8055F39C;
+extern float sRowValueScale, sHalfScale, sProjNear, sDrawDirX, sDrawDirY, lbl_80563B2C, sProjFar, lbl_8055F39C;
 extern void *getCurrentUIContext(void);
 extern void identityPointerSource(void);
 extern void copyNineWords(void *, const void *);
@@ -1463,7 +1463,7 @@ void fn_8025AE18(void *arg0) {
         vec3_sub(obj + 0x78, obj + 0x78, vec);
         addVec3(obj + 0x78, obj + 0x78, other + 0x24);
     }
-    color[0] = sDrawDirX; color[1] = lbl_80563B28; color[2] = lbl_80563B2C;
+    color[0] = sDrawDirX; color[1] = sDrawDirY; color[2] = lbl_80563B2C;
     a = setDrawListColor(0xFF646464);
     b = setLightAmbientColor(0xFFB4B4B4);
     old = setGlobalDrawScalar(sUnitFloat);
