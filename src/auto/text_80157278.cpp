@@ -3324,7 +3324,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
                     tracker->m254 = gain;                  // restart the hold timer
                     tracker->m25c = one;
                 }
-                ((Fn8015889C*)tracker)->v32();                 // score the queued events
+                ((BonusTrackerObj*)tracker)->v32();                 // score the queued events
                 if (*(s32*)((char*)tracker + 0x248) != 0) {
                     void *displayState = *(void**)((char*)tracker + 0x268);
                     if (displayState != 0) {
