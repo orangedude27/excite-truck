@@ -563,7 +563,7 @@ void buildObjectSpawnList(void *placer)
 {
   struct ArgLayout
   {
-    int matIndex;             /* +0x000 */
+            int materialIndex;      /* +0x000 */
     unsigned char clumpy;     /* +0x004: 0 = shuffle the spawn list afterwards */
     int tieBreakOrder[0x80];  /* +0x008: shuffled 0..127 */
     int *spawnList[0x80];     /* +0x208: output entries */
