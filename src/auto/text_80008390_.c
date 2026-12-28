@@ -130,7 +130,7 @@ extern char sRecordingString[4];
 extern char sMovieNameFormat[8];
 extern int sMoviePlayCount;
 extern float sOneFloatConst;
-extern float lbl_805601BC;
+extern float sUiZeroFloat;
 extern float lbl_805601DC;
 extern float lbl_805601E0;
 extern float lbl_805601E4;
@@ -214,7 +214,7 @@ extern s32 g_uiMode;
 extern u8 g_soundTestInputMode;
 extern f32 g_uiIdleTimer;
 extern f32 sOneFloatConst;
-extern f32 lbl_805601BC;
+extern f32 sUiZeroFloat;
 extern f32 lbl_805601D0;
 #pragma dont_inline on
 #pragma optimization_level 2
@@ -230,7 +230,7 @@ s32 updateUiModeFromPad(void) {
      * scene's mirror flag (getSceneMirrorFlag), 4 -> 7, 1 -> 0xE. Only bits in the
             * 0x8B mask count as activity; with none and an idle timer past its
        * threshold, fall back to mode 4 (attract). A mode change resets the timer
-       * to 0 (lbl_805601BC) unless it reverts from 4; otherwise the old mode is
+       * to 0 (sUiZeroFloat) unless it reverts from 4; otherwise the old mode is
        * kept. The timer always advances by one frame of seconds
        * (lbl_805601D0 = 0.0166834, the same value as sFrameSeconds).
        * Returns the current mode. */
@@ -265,7 +265,7 @@ s32 updateUiModeFromPad(void) {
             if (old != 4)
                 goto restore_old;
         set_timer:
-            g_uiIdleTimer = lbl_805601BC;
+            g_uiIdleTimer = sUiZeroFloat;
             goto state_done;
         }
     restore_old:
@@ -348,14 +348,14 @@ void updateReplayOverlay(s32 inputAction) {
             fade = sOneFloatConst;
             fadeRatio = (f32)fadeElapsedMs / sSixHundredFloatConst;
             fade = (fade < fadeRatio) ? fade : fadeRatio;
-            fade = (fade > lbl_805601BC) ? fade : lbl_805601BC;
+            fade = (fade > sUiZeroFloat) ? fade : sUiZeroFloat;
         } else {
             fade = sOneFloatConst;
         }
         if (gReplayClock[1] - s_fadeTimer.fadeOutStartMs < 0xBB8) {
             fade = sOneFloatConst - fade;
         }
-        slideY = lbl_805601BC;
+        slideY = sUiZeroFloat;
         slideX = sFourHundredFloatConst * fade;
 
         /* Lazily register the localized Replay:* labels; one flag byte each. */
