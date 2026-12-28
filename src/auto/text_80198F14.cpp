@@ -5654,7 +5654,7 @@ extern "C" void releaseValueFile(TagList *);
 /* POLY shape constructor: installs the polygon vtable and the 'POLY' tag (+0x18), copies
    polyCount 16-byte polygon entries from polyData to +0x3C, and stores the two bounding
    vectors (minCorner/maxCorner) at +0x24..+0x38 plus two scalars at +0x10/+0x14. */
-extern "C" void fn_801A3190(void *polyShape, s32 transform, void *polyData, s32 polyCount, void *minCorner, void *maxCorner, f32 scalar10, f32 scalar14) {
+extern "C" void initPolyShape(void *polyShape, s32 transform, void *polyData, s32 polyCount, void *minCorner, void *maxCorner, f32 scalar10, f32 scalar14) {
     u32 magic = 0x504F4C59;
     void *vt = lbl_80333778;
     *(s32*)((u8*)polyShape + 4) = 0;

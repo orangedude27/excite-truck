@@ -194,7 +194,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern void *releaseValueFile(void *);
     extern int strcmp(const char *, const char *);
     extern void appendMeasuredChild(void *, void *);
-    extern void *fn_801A3190(void *, void *, void *, int, void *, void *, float, float);
+    extern void *initPolyShape(void *, void *, void *, int, void *, void *, float, float);
     extern char STR_FENCEPOST[];
     extern char sSphrShapeVtable[], sBoxShapeVtable[], sBaseShapeVtable[], sTubeShapeVtable[], lbl_80333AF8[];
     extern char lbl_8055A888[];
@@ -638,7 +638,7 @@ void fn_801A9AB0(void *self, void *cfg) {
         }
         object = operatorNew(0xE0, names + 0x104);
         if (object != 0) {
-            object = fn_801A3190(object, p + 0x3C, (void *)stack.v14c,
+            object = initPolyShape(object, p + 0x3C, (void *)stack.v14c,
                                  scan != 0, (void *)stack.v14c,
                                  (void *)stack.v14c, f30, f28);
             *(unsigned char *)(p + 0x221) = 1;
