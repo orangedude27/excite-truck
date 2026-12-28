@@ -184,7 +184,7 @@ extern void *DrawList_getCurrentMatrix(void);
 extern int sAmbientColorClassName, vtbl_AmbientColor, sMultiFacingClassName, sTurnTextureName;
 __declspec(section ".data") extern int sMultiFacingClassName;
 __declspec(section ".data") extern int sTurnTextureName;
-extern char lbl_8033A808[];
+extern char rotatorVtable[];
 __declspec(section ".data") extern int gCollisionSpaceVtable;
 extern int lbl_8055B128;
 extern float lbl_80562F40;
@@ -247,7 +247,7 @@ void createFogColor(void) {
 /* Allocate the 8-byte Rotator object (class tag "Rotator") and install its vtable and cleared int field. */ void createRotator(void) {
     void *rotator = operatorNew(8, &lbl_8055B128);
     if (rotator != 0) {
-        *(void **)rotator = lbl_8033A808;
+        *(void **)rotator = rotatorVtable;
         *(int *)((char *)rotator + 4) = 0;
     }
 }
