@@ -216,6 +216,26 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
  * all-goals-met and unlock-grade flags and the status text.  Returns the record's valid flag;
  * loadValueFileIntoTable drops the record when it is 0.
  */
+/* Layout of a bracket value-file record (stride 0x1F4). */
+#define BRACKET_OFF_ITEM 8            /* value-file item the record was built from */
+#define BRACKET_OFF_VALID 4           /* nonzero while the record may be used */
+#define BRACKET_OFF_IDENTIFIER 0xC    /* "identifier" string id */
+#define BRACKET_OFF_NAME 0x10         /* "bracket_name" string id */
+#define BRACKET_OFF_CONTEXT 0x14      /* contest context value at load time */
+#define BRACKET_OFF_GOAL_LIST 0x18    /* array of 0x3C-byte "event_goal" entries */
+#define BRACKET_OFF_GOAL_COUNT 0x1C   /* live entries in that array */
+#define BRACKET_OFF_STATUS_TEXT 0x18C /* 0x64-byte formatted status text */
+#define BRACKET_OFF_CLEARED 0x1F0     /* bracket already cleared */
+#define BRACKET_OFF_REACHED 0x1F1     /* bracket reached */
+#define BRACKET_OFF_ALL_GOALS_MET 0x1F2
+#define BRACKET_OFF_UNLOCKED 0x1F3    /* player meets the bracket's difficulty */
+#define BRACKET_STATUS_TEXT_LEN 0x64
+
+/* Offsets of the attribute names inside gEventPathStringPool. */
+#define ATTR_OFF_DIFFICULTY 0xCC
+#define ATTR_OFF_BRACKET_NAME 0xE0
+#define ATTR_OFF_IDENTIFIER 0xF0
+
 extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
 #pragma scheduling 603
     extern char gEventPathStringPool[];
