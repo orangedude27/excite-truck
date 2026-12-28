@@ -237,23 +237,25 @@ void operatorNewArray(s32 size, void *name) {
 }
 
 #pragma opt_propagation off
-/* operator new(size): allocate `size` bytes from the debug heap ring, tagged with
-   the pending allocation label (gNewAllocLabel, "<unknown>" when unset) and source
-   id 3; with the heap subsystem disabled, log the request and return the fallback. */
+/* The scalar `new` operator: allocate `size` bytes through MemAllocRing under the
+   "new" source id (3), tagged with the debug allocation label parked in
+   gNewAllocLabel, or the literal "<unknown>" when no label was set.  With the heap
+   subsystem switched off the request is reported through Abend_Panic and the
+   no-allocation fallback is returned instead. */
 s32 defaultOperatorNew(s32 size) {
     if (gHeapEnabled == 0)
         goto do_log;
     {
-        void *tag;
+        void *label;
         switch ((s32)gNewAllocLabel) {
         case 0:
-            tag = stkaUnknownName; /* "<unknown>" */
+            label = stkaUnknownName; /* "<unknown>" */
             break;
         default:
-            tag = (void *)gNewAllocLabel;
+            label = (void *)gNewAllocLabel;
             break;
         }
-        return ((s32 (*)(void *, void *, s32))MemAllocRing)(tag, (void *)size, 3);
+        return ((s32 (*)(void *, void *, s32))MemAllocRing)(label, (void *)size, 3);
     }
 do_log:
     ((s32 (*)(const char *, ...))Abend_Panic)(kNewNoNameMsg, size);
@@ -714,17 +716,12 @@ extern int strcmp(const char *, const char *);
    format string itself has no symbol and raw-address reads are rejected, so the names
    stay generated until that string can be inspected. */
 extern char lbl_80559970, lbl_80559974;
-#pragma scheduling on
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_lifetimes on
 void MemDumpRingBlocks(void *ring, int flags, int unused) {
-    /* Walk one debug heap ring from offset 0 to its used limit, checking each block's
-       STKA signature and logging its state (allocated or free), name, aligned size and
-       address; then log the ring's used/capacity totals and the free/allocated counts.
-       When flags bit 0 is set, log the block-table header first; every 32 blocks the
-       loop yields to the kernel once (KERNEL_WaitMilliseconds). */
-    register char *text = gMemDebugStrings;
-    register int used;
-    register int count;
+    char *text = gMemDebugStrings;
+    int used;
+    int count;
     int offset;
     int equal;
     int useAlt;
@@ -768,6 +765,7 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
         ((void (*)(void *, ...))Abend_Log)(text + 0x3F8);
     }
 }
+#pragma pop
 /* Verify every block of a ring heap: from offset 0 step by (the block's size
  * word at +0x28) + a 0x40 header while offset stays below the ring's limit at
  * +4, panicking with 'MemVerifyAll fails %x' if any block's signature word is
