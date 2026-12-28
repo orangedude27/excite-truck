@@ -1,7 +1,5 @@
 # Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link
 
-# Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link
-
 # Two linked auto units carry a whole dump
 
 The 0x80034194-0x8003A45C region (DSP task code + DVD error handling) was split into four auto units, and three of them still carry the *entire* original dump in their source, not just their own functions:
@@ -37,10 +35,10 @@ This is a source/build configuration fix, not a decompilation fix — it cannot 
 
 # Exact trim recipe (to be done outside the judged-edit guard)
 
-Keep, in both files, the shared head (lines 1-299: includes, extern declarations, typedefs, the driver `#define` aliases) and only the unit's own functions; delete every other definition in the dump:
+Line numbers re-verified against the current files: keep the shared head (lines 1-299: includes, extern declarations, typedefs, the driver `#define` aliases) and only the unit's own functions; delete every other definition in the dump:
 
-* `src/auto/text_800375A8.c`: keep lines 2237-2284 (`#pragma push` / `#pragma use_lmw_stmw off` / comment / [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]") / `#pragma pop`); add `extern void logErrorInfo(s32, s32, s32);` and `extern void startBootDataReadAsync(void);` (their definitions live in the deleted dump; the real owners are elsewhere).
-* `src/auto/text_80039424.c`: keep lines 3201-3459 (externs `lbl_8055D858`/`lbl_8055D8B8`/`__DVDDequeueWaitingQueue`/`lbl_8055D86C`, then [DVDCancelAsyncCore](../src/auto/text_80039424.c "[[DVDCancelAsyncCore]]"), `DVDCancel`, `cancelSyncDoneCallback`, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]")); add `extern void *__DVDPopWaitingQueue(void);` (declared only inside the deleted dump).
+* `src/auto/text_800375A8.c` (3634 lines): keep lines 2237-2284 (`#pragma push` / `#pragma use_lmw_stmw off` / comment / [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]") / `#pragma pop`); add `extern void logErrorInfo(s32, s32, s32);` and `extern void startBootDataReadAsync(void);` (their definitions live in the deleted dump; the real owners are elsewhere).
+* `src/auto/text_80039424.c` (3633 lines): keep lines 3227-3459 — the extern block (`lbl_8055D858`/`lbl_8055D86C`, `lbl_8055D8B8`, `__DVDDequeueWaitingQueue` at 3227-3229, then DVDCancelAsyncCore, DVDCancel, cancelSyncDoneCallback, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]") ending 3452, `extern s32 lbl_8055D864;` at 3454, [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]") 3456-3459); add `extern void *__DVDPopWaitingQueue(void);` (declared only inside the deleted dump). Note: the surplus `fn_800393D4` (DVDResume, lines 3206-3219) sits between the head and this block and must be deleted with the rest of the dump; an earlier revision of this page said the keep range started at 3201, before `fn_800393D4` moved in.
 * `src/auto/text_80034194.c` is dead weight (not linked, all functions archived) and can be dropped or trimmed the same way.
 
 All other symbols the kept functions use (`executing_8055D8C8`, `DummyCommandBlock_80376AA0`, `__DVDThreadQueue`, `PausingFlag_8055D850`, `__DVDClearWaitingQueue`, the `ExecutingBlock`/`DummyBlock`/`isCancelDone` aliases) are already declared in the kept head block.
