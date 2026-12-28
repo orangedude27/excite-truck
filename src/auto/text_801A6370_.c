@@ -1,56 +1,34 @@
-//   Session log: function tools still stripped (get_candidate/get_function/
-//   get_assembly/release_function all fail "missing target_function"); the
-//   ticksToSeconds lease (token 71f68be47e512c1c445930be) is unreleasable and
-//   blocks claim_readable until it expires on its own — do NOT claim_function
-//   (it renews leases). One guarded edit applied and match-verified: dropped
-//   the redundant `extern int cameraMoveHasTimeLeft(void *);` duplicate (the
-//   function is defined above in this file and only called after the
-//   definition). The initCameraFields/setCameraMoveRunning/updateNodeTransform
-//   externs are NOT duplicates-safe: initCameraFields is called before its
-//   definition (line ~248), setCameraMoveRunning likewise, and updateNodeTransform
-//   has a second extern "C" inside the pragma cplusplus region — left in place.
-//   No compile/score work possible; OPEN ITEMS below unchanged.
-//   Previous session log: getDriverSteeringValue lease still stuck (every
-//   function-scoped tool fails "missing target_function"; claim_readable keeps
-//   re-serving it with a fresh token; make_readable/compile_and_diff/release
-//   confirmed broken again this session). Guarded file work on
-//   text_8017EB68_.c: renamed GXInitLightAttnA_80181454 ->
-//   setLightDiffuseAttenuation, GXInitLightAttnK_80181464 ->
-//   setLightSpecularAttenuation, noopStub80181438 ->
-//   driverInterfaceBaseNoopVirtual74, noopStub80181440 ->
-//   driverInterfaceBaseNoopVirtual7C (every match kept), and moved their inline
-//   comments above the functions (file style); also de-duplicated comments on
-//   setControlFlagAndCenterSteering/pollInputEvents/shapeAnalogAxis and moved
-//   in-body comments above initDriverSystem/shutdownDriverInterfaces/
-//   physDriverUpdate/applyDriverOptions (all comment-only, all matches kept).
-//   OPEN ITEMS below unchanged.
-//   Previous session log: getDriverSteeringValue -1.0f literal replaced with the
-//   existing gConstMinusOne extern (guarded edit, match kept): removes the
-//   duplicate `@893 = -1.0f` from the unit's .sdata2 diff. The 1.0f literal in
-//   the same function is REQUIRED (extern swap guard-rejected: changes the
-//   schedule), so `@892 = 1.0f` stays; `@729 = 0x00000000` source unknown
-//   (assembly tools stripped). Source of getDriverSteeringValue fully readable
-//   (DriverVTable layout class, shaped/lowerBound locals, block comment);
-//   readable flag/release still blocked by the tools bug, lease expires alone.
-//   Previous log: getDriverSteeringValue readability finished via guarded edits
-//   (local layout class Callback->DriverVTable, slot f21->isSteeringActive) and
-//   text_8017EB68_.c comment/extern tidy: removed ~15 stale duplicate block comments
-//   and the trailing duplicate extern block (all matches verified, file 2123->2084
-//   lines). Release/readable-flag still blocked by the tools bug; lease expires on
-//   its own. fn_80128668 identity unverifiable (assembly tools stripped) - left as-is.
-//   Previous log: fn_80181498 renamed getDriverSteeringValue (DriverInterface
-//   vtable slot f1) and made source-readable via guarded edits (all matches kept;
-//   docs page player-driver-interface-di718-control-values-and-steering); its
-//   readable flag could not be recorded (tools bug) — see OPEN ITEMS below.
-//   TOOL STATUS (harness bug, re-confirmed this session): every function-scoped
-//   tool — get_candidate, get_function, get_assembly, release_function,
-//   compile_and_diff, compile_patch, compile_variants, try_local_repairs,
-//   try_compiler, make_readable, polish_function, add_note, get_search_brief,
-//   find_similar — fails "missing target_function" (only that parameter is
-//   stripped). Working: get_claims, claim_readable (refusals do not renew the
-//   lease), read_file, edit_file, rename_symbol, file_status, docs tools,
-//   claim_mod. edit_file works only on unlinked units — the whole-game link is
-//   broken by the untrimmed dump units text_800375A8.c / text_80039424.c (see
+//   Session log (condensed; latest first):
+//   - This session: function tools still stripped (get_candidate/get_assembly
+//     fail "missing target_function"); the ticksToSeconds lease (token
+//     71f68be47e512c1c445930be) is unreleasable and blocks claim_readable until
+//     it expires on its own — do NOT claim_function (it renews leases). Probe
+//     comment edit on linked src/auto/text_800375A8.c re-confirmed the
+//     whole-game link is STILL broken by the two untrimmed dump units
+//     (multiply-defined symbols named from text_80039424.o; the untrimmed-
+//     auto-units doc page carries the exact trim recipe — both files must land
+//     together, outside the judged-edit guard). fn_80128668 (called by
+//     destroyNetCar) is an 8-byte matched function owned by
+//     main/auto/text_801281A0_ — identity unverifiable with the tools stripped;
+//     left as-is. No other source edits needed here; OPEN ITEMS below unchanged.
+//   - Earlier sessions (work landed, history kept brief): dropped the redundant
+//     `extern int cameraMoveHasTimeLeft(void *);` (defined above in this file);
+//     the initCameraFields/setCameraMoveRunning/updateNodeTransform externs are
+//     NOT duplicates-safe (called before definition / second extern "C" in the
+//     pragma cplusplus region). text_8017EB68_.c: renamed the GX light-attenuation
+//     stubs and noop vtable slots, tidied comments/externs. getDriverSteeringValue
+//     made source-readable (DriverVTable class, gConstMinusOne for -1.0f; its 1.0f
+//     literal is REQUIRED — extern swap guard-rejected) and renamed from
+//     fn_80181498; docs page player-driver-interface-di718-control-values-and-steering.
+//   - TOOL STATUS (harness bug, re-confirmed): every function-scoped tool —
+//     get_candidate, get_function, get_assembly, release_function,
+//     compile_and_diff, compile_patch, compile_variants, try_local_repairs,
+//     try_compiler, make_readable, polish_function, add_note, get_search_brief,
+//     find_similar — fails "missing target_function" (only that parameter is
+//     stripped). Working: get_claims, claim_readable (refusals do not renew the
+//     lease), read_file, edit_file, rename_symbol, file_status, docs tools,
+//     claim_mod. edit_file works only on unlinked units — the whole-game link is
+//     broken by the untrimmed dump units text_800375A8.c / text_80039424.c (see
 //   the untrimmed-auto-units doc page); this unit is unlinked. claim_function
 //   RENEWS a held lease (+152s..+993s observed) — never call it while any
 //   lease is held.
