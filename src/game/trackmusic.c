@@ -995,9 +995,9 @@ extern "C" void destroyTrackMusicResource(void) {
 #undef sTrackMusicResource
 }
 #pragma cplusplus off
-extern void *lbl_8055EED8;
+extern void *gAXFXAlloc;
 extern void *lbl_8055EEDC;
-#define s_AXFXAlloc lbl_8055EED8
+#define s_AXFXAlloc gAXFXAlloc
 #define s_AXFXFree  lbl_8055EEDC
 /* Register the module-local AXFX alloc/free hooks used by the track-music
  * effect: allocHook is called by the music-key handler, freeHook on shutdown. */
@@ -1215,7 +1215,7 @@ extern long applyTrackMusicRequest(void);
 extern long activateDashSoundSlot(void);
 #pragma scheduling invalid_target
 /* Handle one track-music dash command: 0x126/0x128 move the song selection, 0x125/0x127 step the page, 0x53 confirms/applies; handled keys refresh the active entry and return 1, all others return 0. */ long handleTrackMusicDashCommand(long keyCode) {
-    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (moveTrackMusicSelection), 0x125/0x127 step the page or toggle OFF/RANDOM (stepTrackMusicPage), 0x53 confirm/apply (call the hook at lbl_8055EED8 then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (activateDashSoundSlot) and return 1; all others return 0. */
+    /* Handle one track-music dash command: 0x126/0x128 move the song selection up/down a row (moveTrackMusicSelection), 0x125/0x127 step the page or toggle OFF/RANDOM (stepTrackMusicPage), 0x53 confirm/apply (call the hook at gAXFXAlloc then applyTrackMusicRequest); 0x113/0x1B are ignored. Handled keys refresh the active entry (activateDashSoundSlot) and return 1; all others return 0. */
     switch (keyCode) {
     case 0x126:
         moveTrackMusicSelection(-1);
@@ -1230,7 +1230,7 @@ extern long activateDashSoundSlot(void);
         stepTrackMusicPage(-1);
         break;
     case 0x53:
-        ((long (* volatile)(long))lbl_8055EED8)((keyCode - 0x58) == 0);
+        ((long (* volatile)(long))gAXFXAlloc)((keyCode - 0x58) == 0);
         applyTrackMusicRequest();
         break;
     case 0x113:
