@@ -22,6 +22,10 @@
 //   get_function, get_assembly, polish_function and release_function ALL fail
 //   with "bad arguments: missing target_function"; claim_readable,
 //   claim_function, project_info, file_status, read_file, edit_file work.)
+// - Next session re-confirmed the bug once more: get_candidate,
+//   release_function (with move_on + token) and claim_readable all fail;
+//   docs queues (facts_to_write, pages_to_check) are empty. No progress
+//   possible until the user fixes the arg-stripping bug or clears the lease.
 // - 2026-02 follow-up: the whole-game link is broken by the untrimmed dump units
 //   (text_800375A8.c / text_80039424.c, see the untrimmed-auto-units doc page),
 //   so edit_file is rejected on every linked unit; only unlinked units accept
