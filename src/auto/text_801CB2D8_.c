@@ -548,7 +548,7 @@ extern void pauseArtAnim(s32, s32);
 extern void advanceAnimPlayer(s32);
 extern f32 sRevealStep;
 extern f32 sRevealGain;
-extern f32 lbl_805629EC;
+extern f32 sNeg19Float;
 extern f32 lbl_805629F0;
 extern f32 lbl_805629F4;
 extern f32 lbl_805629F8;
@@ -698,7 +698,7 @@ void fillResultPanelText(void *panel, void *statKey) {
     }
     if (valid) {
         f32 a = sStatOneFloat + sRevealGain * *(f32 *)(obj + 4);
-        f32 b = lbl_805629EC * *(f32 *)(obj + 4);
+        f32 b = sNeg19Float * *(f32 *)(obj + 4);
         f32 c = lbl_805629F0 * *(f32 *)(obj + 4);
         f32 d = lbl_805629F4 * *(f32 *)(obj + 4);
         f32 g = lbl_805629F8;
