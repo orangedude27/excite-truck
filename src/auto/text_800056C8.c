@@ -57,7 +57,7 @@ extern f32 sessionUiFov;
 extern void getGameTimeSeconds(void *, void *);
 extern void flushQueuedDrawing(void);
 extern void DrawList_resetAlpha(void);
-extern void fn_800066B4(void *);
+extern void drawSelectionMenu(void *);
 extern s32 isSceneActive(void);
 extern u8 gDspModeConfig[4];
 extern s32 tickAwardsScreenWaiting(void);
@@ -877,7 +877,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
     }
     flushQueuedDrawing();
     switch (state[1]) {
-    case 3: fn_800066B4(screen); return;
+    case 3: drawSelectionMenu(screen); return;
     case 2: tickAwardsScreenWaiting(); return;
     case 1: if (drawAwardsStep() == 0) drawAwardsList(screen); return;
     }
@@ -960,7 +960,7 @@ extern void showContinueMenu(void);
 #pragma cplusplus on
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" void fn_800066B4(void *arg0) {
+extern "C" void drawSelectionMenu(void *arg0) {
     class Menu {
     public:
         virtual void d0();
@@ -1647,7 +1647,7 @@ extern "C" void updateSessionCarInfo(void) {
     case 1: overlay[4] = 1; break;
     case 2: overlay[4] = 2; break;
     }
-    fn_800066B4(overlay);
+    drawSelectionMenu(overlay);
     flushQueuedDrawing();
 }
 
