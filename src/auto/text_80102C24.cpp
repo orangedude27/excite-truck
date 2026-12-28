@@ -84,7 +84,7 @@ struct CharWriterFixedWidth {
 extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
-extern "C" unsigned char sFogColorR, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
+extern "C" unsigned char sFogColorR, sFogColorG, lbl_8055DE96, lbl_8055DE97;
 extern "C" float sConstFloatZero;
 extern "C" unsigned char lbl_8041D4D0[];
 extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned int, unsigned int);
@@ -802,7 +802,7 @@ extern "C" void *GetFont__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
 static inline Color4 GetFogColor_80101474() {
     Color4 c;
     c.r = sFogColorR;
-    c.g = lbl_8055DE95;
+    c.g = sFogColorG;
     c.b = lbl_8055DE96;
     c.a = lbl_8055DE97;
     return c;
@@ -895,7 +895,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
                 lbl_8055DE90 = 1;
             }
             sp18[0] = (unsigned char) sFogColorR;
-            sp18[1] = lbl_8055DE95;
+            sp18[1] = sFogColorG;
             sp18[2] = lbl_8055DE96;
             sp18[3] = lbl_8055DE97;
             fogType = 0;
@@ -933,7 +933,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
                 lbl_8055DE90 = 1;
             }
             sp14[0] = (unsigned char) sFogColorR;
-            sp14[1] = lbl_8055DE95;
+            sp14[1] = sFogColorG;
             sp14[2] = lbl_8055DE96;
             sp14[3] = lbl_8055DE97;
             ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp14[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
@@ -968,7 +968,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
                 lbl_8055DE90 = 1;
             }
             sp10[0] = (unsigned char) sFogColorR;
-            sp10[1] = lbl_8055DE95;
+            sp10[1] = sFogColorG;
             sp10[2] = lbl_8055DE96;
             sp10[3] = lbl_8055DE97;
             ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp10[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
@@ -1002,7 +1002,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
                 lbl_8055DE90 = 1;
             }
             spC[0] = (unsigned char) sFogColorR;
-            spC[1] = lbl_8055DE95;
+            spC[1] = sFogColorG;
             spC[2] = lbl_8055DE96;
             spC[3] = lbl_8055DE97;
             ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &spC[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
@@ -1036,7 +1036,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
         lbl_8055DE90 = 1;
     }
     sp8[0] = (unsigned char) sFogColorR;
-    sp8[1] = lbl_8055DE95;
+    sp8[1] = sFogColorG;
     sp8[2] = lbl_8055DE96;
     sp8[3] = lbl_8055DE97;
     ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp8[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
@@ -1698,7 +1698,7 @@ extern "C" void GXSetVtxDesc(int, int);
 extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
-extern "C" unsigned char sFogColorR, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
+extern "C" unsigned char sFogColorR, sFogColorG, lbl_8055DE96, lbl_8055DE97;
 extern "C" float sConstFloatZero;
 extern "C" unsigned char lbl_8041D4D0[];
 #pragma opt_propagation reset
@@ -1715,7 +1715,7 @@ extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5C
         lbl_8055DE90 = 1;
     }
     fogType = sFogColorR;
-    f3=lbl_8055DE97; f2=lbl_8055DE96; f1=lbl_8055DE95;
+    f3=lbl_8055DE97; f2=lbl_8055DE96; f1=sFogColorG;
     sp8[0]=fogType; sp8[1]=f1; sp8[2]=f2; sp8[3]=f3;
     fogType = 0;
     GXSetFog(fogType, sp8, f2, f1, sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
