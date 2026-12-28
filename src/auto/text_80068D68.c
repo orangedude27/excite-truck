@@ -18175,7 +18175,7 @@ static void hidh_l2cif_config_cfm(u32 l2cap_cid, tL2CAP_CFG_INFO *p_cfg) {
     }
 }
 
-extern char lbl_80317AD8[];
+extern char hidRcvdL2capDiscUnknownCidStr[];
 extern char lbl_80317B04[];
 /* getBtmAclDiscReason is btm_get_acl_disc_reason_code() of stack/btm/btm_acl.c; this unit
    defines it as u8, so the UINT16 the stack wants needs the cast. */
@@ -18209,7 +18209,7 @@ static void hidh_l2cif_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed)
 
     if (p_hcon == NULL) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_WARNING, lbl_80317AD8, l2cap_cid); /* "HID - Rcvd L2CAP disc, unknown CID: 0x%x" */
+            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_WARNING, hidRcvdL2capDiscUnknownCidStr, l2cap_cid); /* "HID - Rcvd L2CAP disc, unknown CID: 0x%x" */
     } else {
         if (ack_needed)
             L2CA_DisconnectRsp(l2cap_cid);

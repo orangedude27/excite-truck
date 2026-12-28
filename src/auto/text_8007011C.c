@@ -3228,7 +3228,7 @@ extern u8 hiddDisconnectStr[];
 
 extern char hidOriginateFailedStr2[];
 
-extern char lbl_80317AD8[];
+extern char hidRcvdL2capDiscUnknownCidStr[];
 extern char lbl_80317B04[];
 /* getBtmAclDiscReason is btm_get_acl_disc_reason_code() of stack/btm/btm_acl.c; this unit
    defines it as u8, so the UINT16 the stack wants needs the cast. */
