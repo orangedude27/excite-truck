@@ -203,9 +203,9 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
                     contactPoint[1] += ((Phob *)phob)->rotation[1]*jitter;
                     contactPoint[2] += ((Phob *)phob)->rotation[2]*jitter;
                     jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
-                    contactPoint[0] += *(float *)(phob+0x54)*jitter;
-                    contactPoint[1] += *(float *)(phob+0x58)*jitter;
-                    contactPoint[2] += *(float *)(phob+0x5c)*jitter;
+                    contactPoint[0] += ((Phob *)phob)->rotation[6]*jitter;
+                    contactPoint[1] += ((Phob *)phob)->rotation[7]*jitter;
+                    contactPoint[2] += ((Phob *)phob)->rotation[8]*jitter;
                     toObject[1] -= downBias;
                     impulseVec[0] = toObject[0]*(-falloff * blastStrength);
                     impulseVec[1] = toObject[1]*(-falloff * blastStrength);
