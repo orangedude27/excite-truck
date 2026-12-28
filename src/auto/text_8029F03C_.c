@@ -28,17 +28,14 @@ __declspec(section ".sdata") extern char lbl_8055CB58[];
 __declspec(section ".sdata") extern char lbl_8055CB5C[];
 extern int strcmp(const char *, const char *);
 extern int findTrackEffectIdByName(const char *);
-/* Temporary rename bridge for EffectEventParams fields; removed once uses are physical. */
-#define unk_0x18 spawnKind
-#define unk_0x1C effectId
 /* Params an effect event carries: emitter position (values[0..2]) and
- * direction (values[3..5]), the kind of object to spawn at +0x18 and the id
- * of the track effect record to emit at +0x1C (handleEffectEvent looks that
- * id up in gTrackEffectTable). */
+ * direction (values[3..5]), the kind of object to spawn at spawnKind (+0x18)
+ * and the id of the track effect record to emit at effectId (+0x1C)
+ * (handleEffectEvent looks that id up in gTrackEffectTable). */
 typedef struct EffectEventParams {
     float values[6];
-    short unk_0x18;
-    int unk_0x1C;
+    short spawnKind;
+    int effectId;
 } EffectEventParams;
 extern void dispatchEffectRecord(void *);
 extern void addEffectGlowToScreenFlash(void *, EffectEventParams *);
