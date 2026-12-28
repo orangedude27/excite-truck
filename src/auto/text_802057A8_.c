@@ -298,7 +298,7 @@ void drawSplitScreenStartFinishText(void) {
         drawUITextf(-1, 0xC, msg, splitTextScale, scalarHalf * (float)sScreenWidth, iconScale3 + barShiftBase * (float)sScreenHeight);
     }
     f31 = (float)sScreenHeight * overlayYBase + splitTextYOffset;
-    if (*(unsigned int *)(finishTextMsg + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(finishTextMsg);
+    if (*(unsigned int *)(finishTextMsg + 8) != cacheGeneration) resolveLocalizedMessage(finishTextMsg);
     drawUITextf(-1, 0x24, *(int *)(finishTextMsg + 4), splitTextScale, scalarHalf * (float)sScreenWidth, f31);
     DrawList_loadMatrix(&cam);
 }
