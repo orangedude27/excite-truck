@@ -96,7 +96,7 @@ extern char sOVEditLayoutsFullMsg[];
 void drawScaledText(s32, s32, s32, f32, f32, f32);
 extern char sPropResourceName[];
 extern __declspec(section ".sdata") char sPropName[];
-extern __declspec(section ".sdata") char lbl_80559DD8[];
+extern __declspec(section ".sdata") char sXPropName[];
 extern __declspec(section ".sdata") char lbl_80559DDC[];
 s32 ArtSetGet(void);
 void File_writef(s32, const char *, ...);
@@ -347,7 +347,7 @@ extern "C" f32 legacyTextScreenX(f32 x) {
     extern f32 legacyTextScreenY(f32);
     Obj *obj = (Obj *)propertySource;
     *(s32 *)outEntry = obj->f3(sPropName);
-    *(f32 *)((u8 *)outEntry + 4) = obj->f7(lbl_80559DD8);
+    *(f32 *)((u8 *)outEntry + 4) = obj->f7(sXPropName);
     *(f32 *)((u8 *)outEntry + 8) = obj->f7(lbl_80559DDC);
     if (legacyTextCoords) {
         *(f32 *)((u8 *)outEntry + 4) = legacyTextScreenX(*(f32 *)((u8 *)outEntry + 4));
