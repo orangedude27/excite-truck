@@ -96,7 +96,7 @@ extern "C" void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(void *, u8);
 extern "C" void copyTexCoordAry(void *, void *, u8);
 extern "C" void *MEMAllocFromAllocator(int, int);
 extern "C" void *__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet(void *, void *, void *);
-extern "C" const char lbl_80320C24[];
+extern "C" const char sAssertPMaterialListNotNull[];
 extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hbm3lyt11ResBlockSet(u8 *self, u8 *res, u8 *set)
 {
   u8 *arr;
@@ -131,7 +131,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hb
   *((f32 *) (self + 0xE0)) = f0;
   if (set8 == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320C14, 0xC1, lbl_80320C24);
+    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80320C14, 0xC1, sAssertPMaterialListNotNull);
   }
   table = (u8 *) ((*((int *) (set + 8))) + 0xC);
   data = res + (*((int *) (res + 0x60)));
