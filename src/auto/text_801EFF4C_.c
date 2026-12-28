@@ -4,7 +4,7 @@
 extern "C" void boundedSprintf(void *, int, const char *, ...);
 extern "C" int mrModelCreateFromPath(char *, int, int);
 #pragma pop
-extern int lbl_8055B0C8;
+extern int sLodIndexFmt;
 extern int sWheelPoolTag;
 extern int wheelmod_key_model;
 extern int lbl_8055B0F8;
@@ -200,7 +200,7 @@ extern "C" void readWheelModDimensions(void *wheel, void *dimensionsSource) {
  * picks the entry whose squared distance the camera has not reached yet.
  * Names and formats the game keeps in .sdata/.data:
  */
-#define wheelmod_lod_name_fmt lbl_8055B0C8  /* .sdata: "lod%d" */
+#define wheelmod_lod_name_fmt sLodIndexFmt  /* .sdata: "lod%d" */
 #define wheelmod_lod_value_fmt lbl_8055B0D0 /* .sdata: "%f %s" */
 #define wheelmod_bad_lod_msg lbl_8033A420   /* .data: "wheelmod: bad lod entry in %s: %s" */
 #define WHEELMOD_MAX_LODS 8                 /* lod0 .. lod7 */
@@ -481,7 +481,7 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
         char *valueName = ((WheelLodResource *)arg1)->find(strings + 0x90);
         for (table->count = 0; table->count < WHEELMOD_MAX_LODS; table->count++) {
             boundedSprintf(model, 0x40, strings + 0x60, valueName, table->count + 1);
-            boundedSprintf(lodValue, 0x20, (char *)&lbl_8055B0C8, table->count);
+            boundedSprintf(lodValue, 0x20, (char *)&sLodIndexFmt, table->count);
             if (!isResourceRegistered(model)) break;
             table->lods[table->count].model = mrModelCreateFromPath(model, 0, 0);
             value = ((WheelLodResource *)arg1)->getValue(lodValue);
