@@ -5,7 +5,7 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
 extern "C" int mrModelCreateFromPath(char *, int, int);
 #pragma pop
 extern int lbl_8055B0C8;
-extern int lbl_8055B0B8;
+extern int sWheelPoolTag;
 extern int wheelmod_key_model;
 extern int lbl_8055B0F8;
 extern float lbl_80562F28;
@@ -59,7 +59,7 @@ void shutdownWheelMods(void *caller) {
 #pragma scheduling invalid_target
 /* Allocate a 0x4C-byte WheelInstance from the "wheel" pool and construct it for a wheel class, its car and its wheel slot (0..3). */ void createWheelObject(int wheelClass, int carIndex, int wheelIndex) {
     /* Allocate a 0x4C-byte "wheel" object and initialize it if allocation succeeds. */
-    int result = operatorNew(0x4C, &lbl_8055B0B8);
+    int result = operatorNew(0x4C, &sWheelPoolTag);
     if (result != 0) {
         constructWheelInstance(result, wheelClass, carIndex, wheelIndex);
     }
@@ -76,7 +76,7 @@ int operatorNew(int, void *);
 int constructWheelInstance(int, int, int, int);
 float GetPlayerSpeed(int);
 float DrawList_squaredDistanceToCamera(int);
-extern int lbl_8055B0B8;
+extern int sWheelPoolTag;
 /* Unregister a WheelInstance (its (car, wheel) slot) through destroyWheelInstance while keeping the object allocated: doDelete = -1 is not above 0, so nothing is freed. */ void destroyWheelInstanceKeepAllocated(int wheelInstance) {
 #define KEEP_ALLOCATED -1
     /* Unregister a WheelInstance via its destructor while keeping the object allocated (doDelete = -1 is not > 0). */
