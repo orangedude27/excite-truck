@@ -21,7 +21,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char* file, int line,
 #pragma small_data off
 extern u8 lbl_8031FF90[];
 extern u8 lbl_803200C8[];
-extern u8 lbl_803204F8[];
+extern u8 sAssertFileCommon2[];
 extern u8 lbl_803204BC[];
 extern u8 lbl_803204B0[];
 extern u8 lbl_80320474[];
@@ -105,7 +105,7 @@ extern "C" void* FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTrans
 extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7PictureCFUl(void* this_,
                                                              u32 idx) {
     if (idx >= 0x10) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_803204F8, 0xC7,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sAssertFileCommon2, 0xC7,
                                      (const char*)lbl_803204BC);
     }
 
@@ -212,7 +212,7 @@ extern "C" void SetString__Q36nw4hbm3lyt7TextBoxFPCwUs(void* this_,
 extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7PictureCFUl_800E0350(
     void* this_, u32 idx) {
     if (idx >= 0x10) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_803204F8, 0xC7,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sAssertFileCommon2, 0xC7,
                                      (const char*)lbl_803204BC);
     }
 
