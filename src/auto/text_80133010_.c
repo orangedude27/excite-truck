@@ -175,7 +175,7 @@ void shutdownOptionsTable(void) {
             Abend_Panic(optCallbackNeverRemovedMsg, slot[0], slot[1]);
         slot += 2;
     }
-    fn_80128668(optionsTable);
+    freeCppObject(optionsTable);
     optionsTable = 0;
 }
 
