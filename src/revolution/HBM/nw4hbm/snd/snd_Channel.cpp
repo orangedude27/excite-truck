@@ -74,9 +74,9 @@ void Channel::InitParam(ChannelCallback callback, u32 callbackArg) {
     mLfoTarget = LFO_TARGET_PITCH;
 }
 
+// Combines envelope, LFO, sweep and user settings into the channel's
+// volume/pitch/pan/send parameters and pushes them to its voice.
 void Channel::Update(bool periodic) {
-    // Combines envelope, LFO, sweep and user settings into the channel's
-    // volume/pitch/pan/send parameters and pushes them to its voice.
     if (!mActiveFlag) {
         return;
     }
