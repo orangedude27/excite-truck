@@ -604,8 +604,6 @@ extern f32 constFloatMinusOne;
     *(float *)((u8 *)params + 0x18) = defaultValue;
 }
 
-/* No-op companion hook to setDspSoundMode (sound-mode DSP init); reserved callback
- * slot kept for ABI compatibility, with no work to do in this build. */
 /* No-op companion hook to setDspSoundMode: reserved callback slot with no work in this build. */ void noopDspSoundModeHook(void) {
 }
 
