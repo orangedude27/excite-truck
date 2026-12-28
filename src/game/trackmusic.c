@@ -1028,7 +1028,7 @@ extern float trackDimQuadLeft, trackDimQuadTop, trackDimQuadWidth, trackDimQuadH
 extern float lbl_80563420;
 extern const float lbl_80563424;
 extern double lbl_80563428;
-extern char lbl_8055B680[6], lbl_8055B688[5], lbl_8055B690[6];
+extern char gItem0Name[6], lbl_8055B688[5], lbl_8055B690[6];
 extern char lbl_8055B698[3], lbl_8055B69C[4], lbl_8055B6A0[8];
 extern "C" void fn_8021095C(void) {
     struct Entry {
@@ -1101,7 +1101,7 @@ extern "C" void fn_8021095C(void) {
         dy = trackMenuZero;
         ox = trackMenuZero;
         oy = trackMenuZero;
-        a = layout->entry(lbl_8055B680);
+        a = layout->entry(gItem0Name);
         b = layout->entry(lbl_8055B688);
         c = layout->entry(lbl_8055B690);
         if (a != 0 && b != 0 && c != 0) {
