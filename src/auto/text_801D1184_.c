@@ -113,12 +113,9 @@ void noopCarEntriesStub(void) {
 
 extern int activeCarCount;
 extern char carelemNameStr;
-void updateCarEngineSoundEntry(float*, int);
 void *operatorNewArray(int, void*);
 void* constructNewArray(void (*)(void*), int, int, int);
 void initCarEntry(void*);
-extern void *operatorNewArray();
-extern void *constructNewArray();
 #pragma inline_depth(0)
 /* Run updateCarEngineSoundEntry over every active car's 0x34-byte engine-sound
  * entry in carEntryArray (activeCarCount entries). */
