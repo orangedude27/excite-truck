@@ -97,7 +97,7 @@ extern f32 sAiKeyStrings[]; /* "pushpass_factor", "moveout_factor", "push_sensit
 #define AI_KEY_MOVEOUT          (&sKeyMoveout) /* "moveout" */
 #define AI_KEY_PASSOUT          (&sKeyPassout) /* "passout" */
 #define AI_PLURAL_S             (&sPluralS) /* "s" -- for the log message above */
-#define AI_PLURAL_NONE          (&lbl_80559C94) /* "" */
+#define AI_PLURAL_NONE          (&sPluralNone) /* "" */
 
 extern f32 sKeyChecks;    /* "checks" -- a key string */
 extern char sKeyOnLon;   /* "on_lon" */
@@ -106,7 +106,7 @@ extern char sKeyOnT;   /* "on_t" */
 extern char sKeyMoveout;   /* "moveout" */
 extern char sKeyPassout;   /* "passout" */
 extern char sPluralS;   /* "s" -- plural for the log message above */
-extern char lbl_80559C94;   /* "" */
+extern char sPluralNone;   /* "" */
 extern f32 lbl_80561418, lbl_8056141C, lbl_80561420; /* default parameter values */
 #define AI_DEFAULT_ONE          lbl_80561418 /* 1.0 -- default of every factor */
 #define AI_DEFAULT_CHECKS       lbl_8056141C /* 10.0 */
