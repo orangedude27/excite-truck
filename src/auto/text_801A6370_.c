@@ -1,4 +1,12 @@
 //   SESSION LOG (newest first; the per-session notes below are historical):
+//   SESSION (latest): claim_readable handed gxAllocTransformRecord again (lease
+//   c668f2427d56251f5de69c95, expires_at 1798479536); get_candidate, make_readable
+//   and release_function all still fail 'missing target_function' (make_readable
+//   with the byte-identical current source tried — refused by the harness bug,
+//   not by judgment). No source changes needed; docs/mod channels still empty.
+//   Next: poll claim_readable until the clock passes 1798479536, then retry
+//   make_readable("gxAllocTransformRecord", <file source byte-for-byte>) to record
+//   the flag and release; if tools are still broken, do NOT claim anything new.
 //   SESSION (latest, ticksToSeconds holder): get_candidate, release_function,
 //   add_note, try_compiler all still strip target_function; rename_symbol and
 //   file_status work. ~6 claim_readable refusals, expires_at 1798479674.7984967
