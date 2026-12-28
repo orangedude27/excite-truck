@@ -1567,6 +1567,7 @@ public:
     virtual void i3(); virtual void i4(); virtual void *get(const char *, s32, void *);
     virtual void i6(); virtual void *get2(const char *);
 };
+#pragma always_inline on
 static inline s32 countBaselineItems(void *col, const char *wanted) {
     s32 count = 0;
     s32 i = 0;
@@ -1581,6 +1582,7 @@ static inline s32 countBaselineItems(void *col, const char *wanted) {
     }
     return count;
 }
+#pragma always_inline reset
 #pragma opt_deadstores on
 #pragma opt_common_subs on
 extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
