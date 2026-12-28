@@ -20298,7 +20298,7 @@ void l2c_link_role_change_failed(void) {
         if (lcb[0] != 0 && *(s32 *)(lcb + 4) == 2) l2cu_create_conn_after_switch(lcb);
 }
 
-extern char lbl_80318E20[];
+extern char l2capSegCompleteUnknownHandleStr[];
 void l2c_link_segments_xmitted(BT_HDR *p_msg) {
     /* Handle completion of a transmitted ACL segment: requeue for connected LCB or free on unknown/non-connected. */
     u8 *p;
@@ -20310,7 +20310,7 @@ void l2c_link_segments_xmitted(BT_HDR *p_msg) {
     p_lcb = l2cu_find_lcb_by_handle(handle);
     if (p_lcb == NULL) {
         if (l2cbControlBlock[0] >= 2) {
-            bteLogMsg1(0x80001, lbl_80318E20, handle);
+            bteLogMsg1(0x80001, l2capSegCompleteUnknownHandleStr, handle);
         }
         GKI_freebuf(p_msg);
         return;

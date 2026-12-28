@@ -3472,7 +3472,7 @@ extern char l2capFailedToAllocateLcbStr[];
 extern char lcbPriorityXmitWindowStr[];
 void l2c_link_adjust_allocation(void);
 
-extern char lbl_80318E20[];
+extern char l2capSegCompleteUnknownHandleStr[];
 
 char check_offset[offsetof(tL2CAP_CFG_INFO, flags)];
 void bteLogMsg3(u32, void *);

@@ -3412,7 +3412,7 @@ extern void l2c_link_role_changed(u8 *bdAddr, u8 newRole);
 extern void l2c_link_role_change_failed(void);
 
 
-extern char lbl_80318E20[];
+extern char l2capSegCompleteUnknownHandleStr[];
 
 extern void l2cPinCodeRequest(u8 *bd_addr);
 
