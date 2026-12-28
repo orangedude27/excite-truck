@@ -19,7 +19,7 @@ extern int sAmbientColorClassName, vtbl_AmbientColor;
 __declspec(section ".data") extern int pointFacingAllocTag, pinkTriangleAllocTag;
 extern const char pointFacingVtable[];
 extern const char axisFacingAllocTag[], axisFacingVtable[];
-extern const char lbl_8033A6E0[];
+extern const char pinkTriangleVtable[];
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern int sunVtable;
@@ -314,10 +314,10 @@ void createWater(void) {
 #pragma dont_inline off
 
 /* Allocate a PinkTriangle instance (4 bytes, heap tag "PinkTriangle") and install its vtable; null when out of memory. */ void *createPinkTriangle(void) {
-    /* Allocate a PinkTriangle instance (tag "PinkTriangle", 4 bytes) and point it at its vtable, lbl_8033A6E0. */
+    /* Allocate a PinkTriangle instance (tag "PinkTriangle", 4 bytes) and point it at its vtable, pinkTriangleVtable. */
     void **object = (void **)operatorNew(4, (void *)&pinkTriangleAllocTag);
     if (object != 0) {
-        *object = (void *)lbl_8033A6E0;
+        *object = (void *)pinkTriangleVtable;
     }
     return (void *)object;
 }
