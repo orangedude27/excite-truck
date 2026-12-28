@@ -61,6 +61,45 @@
     }
    }
   },
+  "achievement-banner-display": {
+   "title": "Achievement banner display",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/achievement-banner-display.md",
+   "updated_at": 1798483287.5216246,
+   "open_to_agents": true,
+   "sha256": "d01141ee4070e98cfdaf6d94cdad5680e4319fa32485f5792bd437beb9df9c27",
+   "cites": {
+    "approachVector3": {
+     "code": "",
+     "matched": true
+    },
+    "fn_80259224": {
+     "code": "",
+     "matched": false
+    },
+    "fn_8025A204": {
+     "code": "",
+     "matched": false
+    },
+    "fn_8025AE18": {
+     "code": "",
+     "matched": false
+    },
+    "handleLevelButtonMessage": {
+     "code": "",
+     "matched": true
+    },
+    "registerAchievementSounds": {
+     "code": "",
+     "matched": true
+    },
+    "updateAchievementBannerOrientation": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "action-sequences-actseq-val-and-the-ase-elements": {
    "title": "Action sequences: actseq.val and the *_ASE elements",
    "topic": "mechanics",
