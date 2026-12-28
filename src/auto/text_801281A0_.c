@@ -510,10 +510,10 @@ void freeNewArrayBlock(s32 block) {
     *(u32 *)((u8 *)block + markerOffset) = marker;
 }
 #pragma scheduling on
-/* Initialize a MemAlloc heap ring descriptor: record the capacity (+0x08) and
- * base address (+0x0C), zero the counters, and log the ring's range when a base
- * is given (setting the +0x18 ring flag to 0x02000000). A ring requested with a
- * size but without a base address is a bug: panic with the size in KB. */
+/* Initialize a MemAlloc heap ring descriptor: record its capacity and base address,
+ * zero the cursor, live-record list and peak, and log the ring's range when a base is
+ * given (seeding lowWater with the 0x02000000 sentinel). A ring requested with a size
+ * but without a base address is a bug: panic with the size in KB. */
 void MemRingInit(void *ring, s32 baseAddr, s32 sizeBytes) {
     HeapRingControl *heapRing = (HeapRingControl *)ring;
     char *messages = gMemDebugStrings; /* MemAlloc string table */
