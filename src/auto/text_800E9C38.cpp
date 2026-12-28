@@ -54,7 +54,7 @@ extern "C" unsigned char lbl_8055DE28;
 extern "C" char lbl_80412778[];
 extern "C" char lbl_8040EC78[];
 extern "C" char lbl_80322B0C[];
-extern "C" char lbl_80322AE4[];
+extern "C" char sndNullObjAssertMsg3[];
 extern "C" char utLinkListHeader4[];
 extern "C" char sndChannelNullPtrAssertMsg3[];
 extern "C" void __register_global_object(void *, void *, void *, void *, void *, void *);
@@ -75,7 +75,7 @@ extern "C" void *fn_80128668(void *);
 #define sChannelManager lbl_80412778
 #define sChannelManagerDtorRecord lbl_8040EC78
 #define sInstanceManagerFile lbl_80322B0C
-#define sNullObjMsg lbl_80322AE4
+#define sNullObjMsg sndNullObjAssertMsg3
 #define sLinkListFile utLinkListHeader4
 #define sNullPtrMsg sndChannelNullPtrAssertMsg3
 
