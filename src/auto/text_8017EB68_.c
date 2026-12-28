@@ -8,7 +8,7 @@
 #define FC80 (*(const float *)&constDefaultBrakeDeadSpot)
 #define FC84 (*(const float *)&constDefaultThrottleSpeed)
 #define FC88 (*(const float *)&constDefaultBrakeSpeed)
-#define FC8C (*(const float *)&lbl_80561C8C)
+#define FC8C (*(const float *)&constDefaultOvershoot)
 #define FC90 (*(const float *)&lbl_80561C90)
 #define FC94 (*(const float *)&lbl_80561C94)
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
@@ -19,7 +19,7 @@ extern float constDefaultDeadSpot;
 extern float constDefaultBrakeDeadSpot;
 extern float constDefaultThrottleSpeed;
 extern float constDefaultBrakeSpeed;
-extern float lbl_80561C8C;
+extern float constDefaultOvershoot;
 extern float lbl_80561C90;
 extern float lbl_80561C94;
 extern float lbl_8055A330;
@@ -791,7 +791,7 @@ void resetDriverBindings(void *arg0) {
     {
         s32 axHead = __AXGetStackHead_80137CFC(v->index);
         f7C = constDefaultDeadSpot;
-        f8C = lbl_80561C8C;
+        f8C = constDefaultOvershoot;
         f80 = constDefaultBrakeDeadSpot;
         f48 = gConstOne;
         f84 = constDefaultThrottleSpeed;
@@ -1353,7 +1353,7 @@ extern float constDefaultDeadSpot;
 extern float constDefaultBrakeDeadSpot;
 extern float constDefaultThrottleSpeed;
 extern float constDefaultBrakeSpeed;
-extern float lbl_80561C8C;
+extern float constDefaultOvershoot;
 extern float lbl_80561C90;
 extern float lbl_80561C94;
 extern float lbl_8055A330;
@@ -1467,7 +1467,7 @@ extern int sprintf(char *, const char *, ...);
     f80 = constDefaultBrakeDeadSpot;
     f84 = constDefaultThrottleSpeed;
     f88 = constDefaultBrakeSpeed;
-    f8C = lbl_80561C8C;
+    f8C = constDefaultOvershoot;
     f90 = lbl_80561C90;
     f4C = gConstZero;
     table = driverInterfaces;
@@ -1679,7 +1679,7 @@ struct DriverInterface30C { u8 pad[0x30c]; f32 field; };
 /* The float literals this unit keeps in .sdata2. */
 #define F_ZERO gConstZero  /* 0.0f */
 #define F_ONE gConstOne   /* 1.0f */
-#define F_TENTH lbl_80561C8C /* 0.1f */
+#define F_TENTH constDefaultOvershoot /* 0.1f */
 
 #pragma dont_inline clearDriverBinding
 #pragma dont_inline setDriverInterfaceBaseVtable
@@ -1689,7 +1689,7 @@ extern void *operatorNew(s32, const char *);
 extern s32 isAlternateModeEnabled(void);
 extern u8 lbl_80331E68[];
 extern u8 lbl_80331E78[];
-extern f32 lbl_80561C8C;
+extern f32 constDefaultOvershoot;
 #pragma dont_inline clearDriverBinding
 #pragma dont_inline setDriverInterfaceBaseVtable
 #pragma scheduling invalid_target
