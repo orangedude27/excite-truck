@@ -823,16 +823,16 @@ void resetDriverBindings(void *arg0) {
     v->level2C[7] = f8C;
     v->flag340 = 0;
     v->flag341 = 0;
-    fn_801331C4(v->soundId, lbl_80332270, (char *)v + 0x2C);
-    fn_801331C4(v->soundId, lbl_80332258, (char *)v + 0x38);
-    fn_801331C4(v->soundId, lbl_80332248, (char *)v + 0x44);
-    fn_801331C4(v->soundId, lbl_80332238, (char *)v + 0x30);
-    fn_801331C4(v->soundId, lbl_80332220, (char *)v + 0x3C);
-    fn_801331C4(v->soundId, lbl_80332210, (char *)v + 0x48);
-    fn_801331C4(v->soundId, lbl_80332200, (char *)v + 0x34);
-    fn_801331C4(v->soundId, lbl_803321F0, (char *)v + 0x40);
-    fn_801331C4(v->soundId, lbl_803321E4, (char *)v + 0x4C);
-    fn_801331C4(v->soundId, lbl_803321D0, (char *)v + 0x60);
+    LoadFloatOption(v->soundId, lbl_80332270, (char *)v + 0x2C);
+    LoadFloatOption(v->soundId, lbl_80332258, (char *)v + 0x38);
+    LoadFloatOption(v->soundId, lbl_80332248, (char *)v + 0x44);
+    LoadFloatOption(v->soundId, lbl_80332238, (char *)v + 0x30);
+    LoadFloatOption(v->soundId, lbl_80332220, (char *)v + 0x3C);
+    LoadFloatOption(v->soundId, lbl_80332210, (char *)v + 0x48);
+    LoadFloatOption(v->soundId, lbl_80332200, (char *)v + 0x34);
+    LoadFloatOption(v->soundId, lbl_803321F0, (char *)v + 0x40);
+    LoadFloatOption(v->soundId, lbl_803321E4, (char *)v + 0x4C);
+    LoadFloatOption(v->soundId, lbl_803321D0, (char *)v + 0x60);
     v->flag5C = 1;
     LoadBoolOptionValue(v->soundId, lbl_803321C4, (char *)v + 0x340);
     LoadBoolOptionValue(v->soundId, lbl_803321B8, &v->flag341);
@@ -845,8 +845,8 @@ void resetDriverBindings(void *arg0) {
     value2 = value2 < v->pad60 ? value2 : v->pad60;
     value2 = value2 > gConstZero ? value2 : gConstZero;
     value = v->level2C[2];
-    v->pad60 = value2;
     value = value > lbl_80561C94 ? value : lbl_80561C94;
+    v->pad60 = value2;
     value2 = v->level2C[5];
     v->level2C[2] = value;
     value2 = value2 > lbl_80561C94 ? value2 : lbl_80561C94;
@@ -937,12 +937,12 @@ void resetDriverBindings(void *arg0) {
     loadControlBinding((char *)v + 0x29C, lbl_803320C8, v->soundId);
     loadControlBinding((char *)v + 0x2AC, lbl_803320BC, v->soundId);
     loadControlBinding((char *)v + 0x2BC, lbl_803320B0, v->soundId);
-    fn_801331C4(v->soundId, lbl_8033209C, &lbl_8055A330);
-    fn_801331C4(v->soundId, lbl_8033208C, &lbl_8055A334);
-    fn_801331C4(v->soundId, lbl_80332078, &lbl_8055A338);
-    fn_801331C4(v->soundId, lbl_80332064, &lbl_8055A33C);
-    fn_801331C4(v->soundId, lbl_80332050, &lbl_8055A340);
-    fn_801331C4(v->soundId, lbl_8033203C, &lbl_8055A344);
+    LoadFloatOption(v->soundId, lbl_8033209C, &lbl_8055A330);
+    LoadFloatOption(v->soundId, lbl_8033208C, &lbl_8055A334);
+    LoadFloatOption(v->soundId, lbl_80332078, &lbl_8055A338);
+    LoadFloatOption(v->soundId, lbl_80332064, &lbl_8055A33C);
+    LoadFloatOption(v->soundId, lbl_80332050, &lbl_8055A340);
+    LoadFloatOption(v->soundId, lbl_8033203C, &lbl_8055A344);
     v->flag341 = 0;
     LoadBoolOptionValue(v->soundId, lbl_80332030, (char *)v + 0x341);
     v->pad345[1] = 0;
@@ -1009,7 +1009,7 @@ void resetDriverBindings(void *arg0) {
         v->slot[41].value = head;
         {
             char buf[96];
-            if (fn_801298E8(buf, head) != 0 && ((*(int *)(buf + 0x50) & 0x10) != 0)) {
+            if (copyPadStateRecord(buf, head) != 0 && ((*(int *)(buf + 0x50) & 0x10) != 0)) {
                 *(volatile unsigned char *)((char *)v + 0x344) = 1;
                 *(volatile unsigned char *)((char *)v + 0x344) = 1u;
             }
@@ -1933,14 +1933,14 @@ extern "C" float fn_80181498(void *arg0) {
         virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
         virtual void f20(); virtual int f21();
     };
-    float b;
     float a;
+    float b;
     a = *(float *)((char *)arg0 + 0xC);
     a = (a > 1.0f) ? a : 1.0f;
     b = *(float *)((char *)arg0 + 0xC);
-    b = (b < -1.0f) ? -1.0f : b;
-    a = (a < (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10))) ? (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10)) : a;
-    a = (a > b) ? b : a;
+    b = (b < -1.0f) ? b : -1.0f;
+    a = (a < (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10))) ? a : (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10));
+    a = (a > b) ? a : b;
     if (((Callback *)arg0)->f21() != 0) {
         a = *(float *)((char *)arg0 + 0xC);
     }
