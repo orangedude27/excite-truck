@@ -764,15 +764,15 @@ extern "C" void startNextCameraMove(void *camera)
   *((int *) (((char *) moveRec5) + 0x51)) = (int) ((*((const int *) (((char *) moveRec5) + 0x51))) - 1);
   moveRec6 = *((void **) (((char *) camera) + 0x2700));
   *((int *) (((char *) moveRec6) + 0x9E)) = (int) ((*((const int *) (((char *) moveRec6) + 0x9E))) - 2);
-  *((float *) (((char *) camera) + 0x2720)) = 0.0f;
-  *((float *) (((char *) camera) + 0x2724)) = 0.0f;
-  *((float *) (((char *) camera) + 0x2728)) = 0.0f;
-  *((float *) (((char *) camera) + 0x2714)) = 0.0f;
-  *((float *) (((char *) camera) + 0x2718)) = 0.0f;
-  *((float *) (((char *) camera) + 0x271C)) = 0.0f;
-  *((float *) (((char *) camera) + 0x2708)) = 0.0f;
-  *((float *) (((char *) camera) + 0x270C)) = 0.0f;
-  *((float *) (((char *) camera) + 0x2710)) = 0.0f;
+      *((float *) (((char *) camera) + 0x2720)) = sZeroConst;
+    *((float *) (((char *) camera) + 0x2724)) = sZeroConst;
+    *((float *) (((char *) camera) + 0x2728)) = sZeroConst;
+    *((float *) (((char *) camera) + 0x2714)) = sZeroConst;
+    *((float *) (((char *) camera) + 0x2718)) = sZeroConst;
+    *((float *) (((char *) camera) + 0x271C)) = sZeroConst;
+    *((float *) (((char *) camera) + 0x2708)) = sZeroConst;
+    *((float *) (((char *) camera) + 0x270C)) = sZeroConst;
+    *((float *) (((char *) camera) + 0x2710)) = sZeroConst;
 }
 #pragma cplusplus reset
 #pragma scheduling reset
