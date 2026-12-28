@@ -711,7 +711,7 @@ s32 dotProductToSignedIndex(s32 range, void * __restrict vecA, void * __restrict
 }
 extern f32 sSpectrumBinScale;
 extern f32 lbl_805617DC;
-extern f32 lbl_80561808;
+extern f32 sSpectrumMaxSpread;
 s32 fn_8015F848(f32 *arg0, f32 farg0)
 {
   f32 *var_r5;

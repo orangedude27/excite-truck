@@ -8,7 +8,7 @@ extern float sSpectrumBinScale;
 extern int sSpectrumBinCount;
 extern float sSpectrumWidth;
 extern float sOneOverSpectrumBins;
-extern float lbl_80561808;
+extern float sSpectrumMaxSpread;
 extern float lbl_80561828;
 void initSpectrumEffectState(void) {
     /* .ctors constructor: register the module's static-destructor node, set the
@@ -17,7 +17,7 @@ void initSpectrumEffectState(void) {
     fn_8000D838(&sSpectrumStateNode);
     sSpectrumFixedMask = 0xFFFF0000;
     sSpectrumBinScale = sSpectrumWidth * sOneOverSpectrumBins;
-    sSpectrumBinCount = (int)(lbl_80561828 * (lbl_80561808 / sSpectrumWidth)) + 1;
+    sSpectrumBinCount = (int)(lbl_80561828 * (sSpectrumMaxSpread / sSpectrumWidth)) + 1;
 }
 
 #pragma force_active on
