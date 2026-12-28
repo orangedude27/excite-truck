@@ -127,7 +127,7 @@ extern void PSVECNormalize(float *, float *);
 extern double mslSqrt(float);
 extern float randFloatInRange(int, float, float);
 extern void applyExternalImpulse(void *, int, int, float *, float *, int, int, void *, float);
-extern float floatMinDistSq, floatOnePointZero, lbl_80561BF8, lbl_80561BFC, lbl_80561C00;
+extern float floatMinDistSq, floatOnePointZero, floatJitterMin, lbl_80561BFC, lbl_80561C00;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -174,11 +174,11 @@ extern "C" void applyRadialBlastAtPoint(float *pos, int target, float radius, fl
                     contact[0] = *(float *)(obj+0x60) + diff[0];
                     contact[1] = *(float *)(obj+0x64) + diff[1];
                     contact[2] = *(float *)(obj+0x68) + diff[2];
-                    rand = randFloatInRange(3, lbl_80561BF8, lbl_80561BFC);
+                    rand = randFloatInRange(3, floatJitterMin, lbl_80561BFC);
                     contact[0] += *(float *)(obj+0x3c)*rand;
                     contact[1] += *(float *)(obj+0x40)*rand;
                     contact[2] += *(float *)(obj+0x44)*rand;
-                    rand = randFloatInRange(3, lbl_80561BF8, lbl_80561BFC);
+                    rand = randFloatInRange(3, floatJitterMin, lbl_80561BFC);
                     contact[0] += *(float *)(obj+0x54)*rand;
                     contact[1] += *(float *)(obj+0x58)*rand;
                     contact[2] += *(float *)(obj+0x5c)*rand;
