@@ -15375,7 +15375,7 @@ void gap_init(void) {
  *(void **)(gapControlBlock+0xa8)=gap_congestion_ind;
 }
 
-extern u8 lbl_80559078[],gapConnIndUnexpectedWarningStr[],lbl_80317354[];
+extern u8 lbl_80559078[],gapConnIndUnexpectedWarningStr[],gapConnRcvdL2capConnIndStr[];
 /* L2CAP's connect-indication callback (the GAP control block's +0x84): the peer
  * is connecting to a PSM GAP registered for one of its clients.  Hand the new
  * channel to the connection block that was waiting for it -- same PSM, and
@@ -15411,7 +15411,7 @@ void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status) {
     ccb->cid = cid;
     L2CA_ConnectRsp(addr, status, cid, 0, 0); /* the client's handle, and a PSM of L2CAP's choosing */
     if (gap_cb[0x28] >= BT_TRACE_LEVEL_EVENT) /* "GAP_CONN - Rcvd L2CAP conn ind, CID: 0x%x" */
-        bteLogMsg1(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_EVENT, lbl_80317354, ccb->cid);
+        bteLogMsg1(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_EVENT, gapConnRcvdL2capConnIndStr, ccb->cid);
     L2CA_ConfigReq(cid, (tL2CAP_CFG_INFO *)&ccb->my_cfg);
 }
 
