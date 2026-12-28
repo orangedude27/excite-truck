@@ -1,4 +1,13 @@
 //   Session log (condensed; latest first):
+//   - This session: same harness bug (get_candidate/release_function with live
+//     token ce7e599a0c9b3a618a2a717b fail 'missing target_function'); claim
+//     polled ~25x, lease still held. claim_mod/docs/facts queues all EMPTY.
+//     Trim recipe re-verified current (375A8 keep 2237-2284 + externs
+//     2285-2289; 39424 surplus fn_800393D4 at 3206-3219, keep 3227+).
+//     text_80068D68.c unit still NonMatching (10 unmatched fns - matching
+//     work, not readability). No source changes beyond this log. Ending so
+//     the lease expires and the queue auto-advances; rev bcf5962e27109ce6244d
+//     still UNSCORED, OPEN ITEMS unchanged.
 //   - This session: harness bug STILL present (get_candidate, get_function,
 //     release_function with live token ce7e599a0c9b3a618a2a717b all fail
 //     'missing target_function'). claim_readable refused (lease expires
