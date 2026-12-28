@@ -80,12 +80,12 @@ void initTruckLights(void)
       for (trackIndex = 0; trackIndex < getTrackCount(); trackIndex++)
       {
         char name[64];
-        Vec80295 c_head;
-        Vec80295 c_tail;
-        Vec80295 c_acc;
-        Vec80295 p_head;
-        Vec80295 p_tail;
-        Vec80295 p_acc;
+        Vec3 c_head;
+        Vec3 c_tail;
+        Vec3 c_acc;
+        Vec3 p_head;
+        Vec3 p_tail;
+        Vec3 p_acc;
         int j;
 
         c_head.x = 1.0f;
