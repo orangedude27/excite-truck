@@ -563,8 +563,7 @@ extern "C" void buildHudOverlays(void) {
 #pragma pop
 #pragma scheduling on
 #pragma cplusplus reset
-/* Returns the object untouched; when it is non-null and shouldDestroy is positive it releases it through MemFreeRing(object, 3) (the free call takes the object implicitly in r3). */ s32 freeObjectWhenFlagged(s32 object, s32 shouldDestroy) {
-    /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
+/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeObjectWhenFlagged(s32 object, s32 shouldDestroy) {
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
