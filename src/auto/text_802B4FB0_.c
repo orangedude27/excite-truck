@@ -81,7 +81,7 @@ out:
     return ok;
 }
 /* Read a TGA file's pixel data into a buffer, using one 32-bit read for 32-bit images or 24-bit entries expanded to 32 bits otherwise. */
-int readTgaPixelData(int path, int pixels, int pixelCount) {
+int readTgaPixelData(int path, int pixelBuffer, int pixelCount) {
     int ok = 0;
     int file;
     char header[TGA_HEADER_SIZE];
@@ -93,13 +93,13 @@ int readTgaPixelData(int path, int pixels, int pixelCount) {
         if (readFileExact(file, header, TGA_HEADER_SIZE) != 0 &&
             checkTgaHeader(header, pixelCount) != 0) {
             if ((unsigned char)header[TGA_DEPTH] == TGA_DEPTH_32) {
-                ok = readFileExact(file, (void *)pixels, pixelCount * 4);
+                ok = readFileExact(file, (void *)pixelBuffer, pixelCount * 4);
             } else {
                 ok = 1;
                 i = 0;
                 while (ok != 0 && i < pixelCount) {
                     if (readFileExact(file, &pixel, 3) != 0) {
-                        *(int *)(pixels + i * 4) = pixel;
+                        *(int *)(pixelBuffer + i * 4) = pixel;
                     } else {
                         ok = 0;
                     }
