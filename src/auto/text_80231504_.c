@@ -138,12 +138,13 @@ typedef struct {
 
 /* gArtSetRecords: the table of escape-sequence records the text code looks up -
  * the fixed array of records and how many are in use (loadArtSetRecords fills it,
- * shutdownArtSetRecords empties it). */
+ * shutdownArtSetRecords empties it). Matching the original code needs the raw
+ * accesses in those two, so the layout is named here for readers only. */
 typedef struct {
     /* 0x00 */ ArtSetRecord *records;
     /* 0x04 */ s32 count;
 } ArtSetRecordTable;
-#define gArtSetTable ((ArtSetRecordTable *)gArtSetRecords)
+#define gArtSetTable ((ArtSetRecordTable *)gArtSetRecords) /* for reference */
 
 extern f32 f32Thousandth; /* 0.001f */
 extern f32 f32OneAlt;     /* 1.0f */
