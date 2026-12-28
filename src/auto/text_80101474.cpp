@@ -84,7 +84,7 @@ struct CharWriterFixedWidth {
 extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
-extern "C" unsigned char sFogColorR, sFogColorG, sFogColorB, lbl_8055DE97;
+extern "C" unsigned char sFogColorR, sFogColorG, sFogColorB, sFogColorA;
 extern "C" float sConstFloatZero;
 extern "C" unsigned char lbl_8041D4D0[];
 extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned int, unsigned int);
@@ -802,7 +802,7 @@ static inline Color4 GetFogColor_80101474() {
     c.r = sFogColorR;
     c.g = sFogColorG;
     c.b = sFogColorB;
-    c.a = lbl_8055DE97;
+    c.a = sFogColorA;
     return c;
 }
 
@@ -895,7 +895,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
             sp18[0] = (unsigned char) sFogColorR;
             sp18[1] = sFogColorG;
             sp18[2] = sFogColorB;
-            sp18[3] = lbl_8055DE97;
+            sp18[3] = sFogColorA;
             fogType = 0;
             ((void (*)(int, void*, float, float, float, float))GXSetFog)(fogType, &sp18[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
             GXSetTevSwapModeTable(0, 0, 1, 2, 3);
@@ -933,7 +933,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
             sp14[0] = (unsigned char) sFogColorR;
             sp14[1] = sFogColorG;
             sp14[2] = sFogColorB;
-            sp14[3] = lbl_8055DE97;
+            sp14[3] = sFogColorA;
             ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp14[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
             GXSetTevSwapModeTable(0, 0, 1, 2, 3);
             GXSetZTexture(0, 0x11, 0);
@@ -968,7 +968,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
             sp10[0] = (unsigned char) sFogColorR;
             sp10[1] = sFogColorG;
             sp10[2] = sFogColorB;
-            sp10[3] = lbl_8055DE97;
+            sp10[3] = sFogColorA;
             ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp10[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
             GXSetTevSwapModeTable(0, 0, 1, 2, 3);
             GXSetZTexture(0, 0x11, 0);
@@ -1002,7 +1002,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
             spC[0] = (unsigned char) sFogColorR;
             spC[1] = sFogColorG;
             spC[2] = sFogColorB;
-            spC[3] = lbl_8055DE97;
+            spC[3] = sFogColorA;
             ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &spC[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
             GXSetTevSwapModeTable(0, 0, 1, 2, 3);
             GXSetZTexture(0, 0x11, 0);
@@ -1036,7 +1036,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
     sp8[0] = (unsigned char) sFogColorR;
     sp8[1] = sFogColorG;
     sp8[2] = sFogColorB;
-    sp8[3] = lbl_8055DE97;
+    sp8[3] = sFogColorA;
     ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp8[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetZTexture(0, 0x11, 0);
@@ -1692,7 +1692,7 @@ extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5C
         lbl_8055DE90 = 1;
     }
     fogType = sFogColorR;
-    f3=lbl_8055DE97; f2=sFogColorB; f1=sFogColorG;
+    f3=sFogColorA; f2=sFogColorB; f1=sFogColorG;
     sp8[0]=fogType; sp8[1]=f1; sp8[2]=f2; sp8[3]=f3;
     fogType = 0;
     GXSetFog(fogType, sp8, f2, f1, sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
