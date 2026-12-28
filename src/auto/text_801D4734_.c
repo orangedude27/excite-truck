@@ -2954,32 +2954,32 @@ extern "C" int initWorldMorphAse(void *element, void *config) {
         int pad[3];
         int active;
     };
-    char *base = &sAseStringPool; /* ASE string pool: key names and log messages */
+    char *aseStrings = &sAseStringPool; /* ASE string pool: key names and log messages */
     const char *groupName;
     int morphIndex;
     float seconds;
     ((ElementInit *)element)->morphGroup = 0;
     ((ElementInit *)element)->index = -1;
-    if (((AseConfig *)config)->has(base + 0x994)) { /* "mgroup_name" */
-        groupName = ((AseConfig *)config)->name(base + 0x994);
+    if (((AseConfig *)config)->has(aseStrings + 0x994)) { /* "mgroup_name" */
+        groupName = ((AseConfig *)config)->name(aseStrings + 0x994);
         ((ElementInit *)element)->morphGroup = findMorphGroupByName(groupName);
         if (((ElementInit *)element)->morphGroup == 0) {
-            ((void (*)(const char *, ...))Abend_Log)(base + 0x9A0, groupName);
+            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0x9A0, groupName);
             return 0;
         }
     } else {
-        if (!((AseConfig *)config)->has(base + 0x9E0)) { /* "morph_index" */
-            ((void (*)(const char *, ...))Abend_Log)(base + 0x9EC);
+        if (!((AseConfig *)config)->has(aseStrings + 0x9E0)) { /* "morph_index" */
+            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0x9EC);
             return 0;
         }
-        morphIndex = ((AseConfig *)config)->number(base + 0x9E0);
+        morphIndex = ((AseConfig *)config)->number(aseStrings + 0x9E0);
         ((ElementInit *)element)->index = morphIndex;
         if (morphIndex < 0) {
-            ((void (*)(const char *, ...))Abend_Log)(base + 0xA40, morphIndex);
+            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0xA40, morphIndex);
             return 0;
         }
         if (morphIndex >= 0x4B) {
-            ((void (*)(const char *, ...))Abend_Log)(base + 0xA90, morphIndex, 0x4B);
+            ((void (*)(const char *, ...))Abend_Log)(aseStrings + 0xA90, morphIndex, 0x4B);
             return 0;
         }
     }
@@ -2988,9 +2988,9 @@ extern "C" int initWorldMorphAse(void *element, void *config) {
     ((ElementInit *)element)->length = (int)(sFramesPerSecond * seconds);
     seconds = ((AseConfig *)config)->value(&sDelayKey, 0.0f);
     ((ElementInit *)element)->delay = (int)(sFramesPerSecond * seconds);
-    ((AseConfig *)config)->value(base + 0xAD8, 0.0f); /* "position_1": read, unused */
+    ((AseConfig *)config)->value(aseStrings + 0xAD8, 0.0f); /* "position_1": read, unused */
     ((ElementInit *)element)->startVal = ((AseConfigAlt *)config)->value(&sStartTKey);
-    ((AseConfig *)config)->value(base + 0xAE4, 1.0f); /* "position_2": read, unused */
+    ((AseConfig *)config)->value(aseStrings + 0xAE4, 1.0f); /* "position_2": read, unused */
     ((ElementInit *)element)->endVal = ((AseConfigAlt *)config)->value(&sEndTKey);
     ((ElementInit *)element)->active = 1;
     ((ElementInit *)element)->finish();
