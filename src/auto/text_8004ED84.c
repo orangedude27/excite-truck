@@ -302,7 +302,7 @@ extern void VISetNextFrameBuffer(void *);
 extern void DCFlushRange(void *, unsigned long);
 extern void OSReport(const char *, ...);
 extern void PPCHalt(void);
-extern char lbl_80558F50;
+extern char sFmtStringNewline;
 // Fiber entry that OSFatal() switches to once the game has been torn down:
 // allocates a font and its own 640x480 framebuffer from the bottom of the MEM1
 // arena, clears the screen to the background colour, writes the fatal message
@@ -361,7 +361,7 @@ void Halt(void) {
     while (getVIRetraceCount() - retraceCount < 1) {
     }
     OSDisableInterrupts();
-    OSReport(&lbl_80558F50, params->msg); // "%s\n"
+    OSReport(&sFmtStringNewline, params->msg); // "%s\n"
     PPCHalt();
 }
 
