@@ -1843,8 +1843,8 @@ extern "C" void addWaveDrawEntry(void *owner, int materialList, void *modelSpec,
     entry = (char *)collection + (count << 4);
     *(int *)((char *)entry + 4) = instanceID;      /* model instance id */
     *(int *)((char *)entry + 8) = objectID;        /* draw object id */
-    *(float *)((char *)entry + 0xC) = 0.0f;        /* wave low */
-    *(float *)((char *)entry + 0x10) = 0.0f;       /* wave high */
+    *(float *)((char *)entry + 0xC) = 0.0f;        /* u_speed */
+    *(float *)((char *)entry + 0x10) = 0.0f;       /* v_speed */
     paramObject = findParamObject(paramName);
     if (paramObject) {
         *(float *)((char *)entry + 0xC) = ((EffectParamObject *)paramObject)->get((int)&gWaveSpeedKeyU);
