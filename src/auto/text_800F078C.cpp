@@ -121,7 +121,7 @@ extern "C" void fn_80128668(void*);
 #pragma push
 #pragma small_data off
 extern "C" u8 roSeqSoundCppFile[];
-extern "C" u8 lbl_803240D4[];
+extern "C" u8 roSeqBaseNullPtrMsg[];
 #pragma pop
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" void Setup__Q46nw4hbm3snd6detail9SeqPlayerFPQ46nw4hbm3snd6detail17SeqTrackAllocatorUliPQ46nw4hbm3snd6detail14NoteOnCallback(void*, unsigned long, int, int, void*);
@@ -168,11 +168,11 @@ extern "C" void Setup__Q46nw4hbm3snd6detail8SeqSoundFPQ46nw4hbm3snd6detail17SeqT
 #pragma pop
 extern "C" void SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl(void*, const void*, long);
 #pragma small_data off
-extern "C" u8 lbl_803240D4[];
+extern "C" u8 roSeqBaseNullPtrMsg[];
 extern "C" void SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl(void*, const void*, s32);
 extern "C" void Prepare__Q46nw4hbm3snd6detail8SeqSoundFPCvl(void* this_, const void* seqBase, s32 seqSize) {
     /* nw4hbm::snd::detail::SeqSound::Prepare: validate sequence base pointer, then set sequence data on the embedded SeqPlayer at +0xD8. */
-    if (seqBase == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)roSeqSoundCppFile, 0x70, (const char*)lbl_803240D4);
+    if (seqBase == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)roSeqSoundCppFile, 0x70, (const char*)roSeqBaseNullPtrMsg);
     SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl((u8*)this_ + 0xD8, seqBase, seqSize);
 }
 
