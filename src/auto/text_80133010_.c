@@ -113,6 +113,7 @@ extern int Abend_Panic(const char *, ...);
 extern const char sOptionsDefaultCantLoadFmt[];
 extern int reloadCallbackSlots[];
 extern const char optCallbackNeverRemovedMsg[];
+#define freeCppObject fn_80128668 /* C++ "new" deallocator: MemFreeRing(object, 3); project-wide name freeCppObject */
 extern int fn_80128668(int);
 extern int findOrAddOption(void **, int, int);
 extern int setFloatOption(int, int, float);
