@@ -6650,12 +6650,16 @@ extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* ar
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw off
-extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
-    u8* p = (u8*)arg0;
+/* Group-shape constructor: installs the group vtable, byte-swaps the two 6-word child
+   transforms when the data came from a file, then hands the child shape (arg2) to the
+   constructor selected by its FourCC tag at +0x18 (BOX / SPHR / TUBE / RING / PMSH);
+   unknown tags leave the child slot null.  Returns the group shape. */
+extern "C" void* fn_801A4B5C(void* groupShape, s32 byteSwap, void* childShape) {
+    u8* p = (u8*)groupShape;
     u8* q = p + 4;
     s32 magic;
-    *(void**)arg0 = lbl_803336F8;
-    if (arg1) {
+    *(void**)groupShape = lbl_803336F8;
+    if (byteSwap) {
         s32 i;
         Swap4(p + 0x34);
         Swap4(p + 0x38);
@@ -6666,35 +6670,35 @@ extern "C" void* fn_801A4B5C(void* arg0, s32 arg1, void* arg2) {
         }
     }
     *(s32*)(p + 0x48) = 0;
-    magic = *(s32*)((u8*)arg2 + 0x18);
-    if (arg1) Swap4((u8*)&magic);
+    magic = *(s32*)((u8*)childShape + 0x18);
+    if (byteSwap) Swap4((u8*)&magic);
     switch (magic) {
     case 0x424F5820:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))initBoxShape)(arg2, arg0, arg1);
-        *(void**)(p + 0x3C) = arg2;
+        if (childShape) childShape = ((void* (*)(void*, void*, s32))initBoxShape)(childShape, groupShape, byteSwap);
+        *(void**)(p + 0x3C) = childShape;
         break;
     case 0x53504852:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))initSphereShape)(arg2, arg0, arg1);
-        *(void**)(p + 0x3C) = arg2;
+        if (childShape) childShape = ((void* (*)(void*, void*, s32))initSphereShape)(childShape, groupShape, byteSwap);
+        *(void**)(p + 0x3C) = childShape;
         break;
     case 0x54554245:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))TubeShapeCtor)(arg2, arg0, arg1);
-        *(void**)(p + 0x3C) = arg2;
+        if (childShape) childShape = ((void* (*)(void*, void*, s32))TubeShapeCtor)(childShape, groupShape, byteSwap);
+        *(void**)(p + 0x3C) = childShape;
         break;
     case 0x52494E47:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))initRingShape)(arg2, arg0, arg1);
-        *(void**)(p + 0x3C) = arg2;
+        if (childShape) childShape = ((void* (*)(void*, void*, s32))initRingShape)(childShape, groupShape, byteSwap);
+        *(void**)(p + 0x3C) = childShape;
         break;
     case 0x504D5348:
-        if (arg2) arg2 = ((void* (*)(void*, void*, s32))initInlineMeshShape)(arg2, arg0, arg1);
-        *(void**)(p + 0x3C) = arg2;
+        if (childShape) childShape = ((void* (*)(void*, void*, s32))initInlineMeshShape)(childShape, groupShape, byteSwap);
+        *(void**)(p + 0x3C) = childShape;
         break;
     default:
         *(void**)(p + 0x3C) = 0;
         break;
     }
-    updateShapeTransform(arg0);
-    return arg0;
+    updateShapeTransform(groupShape);
+    return groupShape;
 }
 #pragma pop
 /* Static initializer: load the "track.msh" mesh resource and cache its handle in trackMesh. */
