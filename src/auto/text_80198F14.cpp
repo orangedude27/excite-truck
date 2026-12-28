@@ -4688,6 +4688,14 @@ extern "C" const char lbl_80333650[];
         break;
     }
 }
+/* 3x3 rotation basis (three rows; +0x18 is the local Z axis) plus translation at +0x24,
+   as stored by the collision shapes in this unit. */
+struct ShapeTransform {
+    Vec xAxis;        /* +0x00 */
+    Vec yAxis;        /* +0x0C */
+    Vec zAxis;        /* +0x18: the shape's local Z axis */
+    Vec translation;  /* +0x24: the shape's world position */
+};
 /* Capsule collider node header shared by the capsule queries in this unit. */
 struct CapsuleShapeNode {
     u8 pad00[0xC];
