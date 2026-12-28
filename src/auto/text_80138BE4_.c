@@ -50,7 +50,7 @@ void classifyMotionCrossingClamped();
 
 extern float lbl_805613C0;
 extern float lbl_805613C8;
-extern float lbl_805613D0;
+extern float kCrossingTimeFloor;
 extern float lbl_805613C4, lbl_805613CC;
 extern double mslSqrt(float);
 extern double fabs(double);
@@ -146,7 +146,7 @@ float classifyMotionCrossing(const void *arg0) {
                 float pos14 = m->target.acceleration;
                 var_f4 = crossingTime;
                 relVelAtCrossing = (m->target.velocity + (var_f4 * pos14)) - m->self.velocity;
-                var_f4 = (var_f4 > lbl_805613D0) ? var_f4 : lbl_805613D0;
+                var_f4 = (var_f4 > kCrossingTimeFloor) ? var_f4 : kCrossingTimeFloor;
                 var_f31 = relVelAtCrossing / var_f4;
                 motionStateCode = -5;
             } else {
