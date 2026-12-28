@@ -138,7 +138,7 @@ finished:
 extern int catalogContainsName(char **, const char *);
 extern void *operatorNewArray(int, void *);
 extern int strcmp(const char *, const char *);
-__declspec(section ".sdata") extern char lbl_8055ADB0[];
+__declspec(section ".sdata") extern char sPathWildcard[];
 extern char lbl_80339240[];
 extern char lbl_8033924C[];
 void *fn_801DA8C8(const char *arg0, const char *arg1) {
@@ -158,7 +158,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
     name = arg0;
     text = arg1;
     count = 0;
-    matchAll = strcmp(name, lbl_8055ADB0) == 0;
+    matchAll = strcmp(name, sPathWildcard) == 0;
     entry = (char *)space + 8;
     for (i = 0; i < *(int *)((char *)space + 0x5808); i++) {
         if (matchAll == 0) {
@@ -446,7 +446,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         int one;
         float value;
         char *entry;
-        matchAll = strcmp(key, lbl_8055ADB0) == 0;
+        matchAll = strcmp(key, sPathWildcard) == 0;
         value = lbl_80562B50;
         entry = (char *)arg0 + 8;
         found = 0;
@@ -475,7 +475,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
         int one;
         float value;
         char *entry;
-        matchAll = strcmp((empty = lbl_8055ADB0), lbl_8055ADB0) == 0;
+        matchAll = strcmp((empty = sPathWildcard), sPathWildcard) == 0;
         value = lbl_80562B50;
         entry = (char *)arg0 + 8;
         found = 0;
