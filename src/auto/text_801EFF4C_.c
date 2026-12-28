@@ -331,11 +331,11 @@ extern int sModOneFmt;
 extern int sLeftSideLabel;
 extern int sRightSideLabel;
 __declspec(section ".data") extern float s_floatEpsilon;
-extern char lbl_8033A3F0[];
+extern char sDetachedWheelStr[];
 /* Names loadWheelModels reads.  The pool behind `strings` is the "detached wheel." block in
  * .data; the formats and keys below are fixed offsets into it, so they expand to exactly
  * the address arithmetic the function does (rename_symbol cannot name game symbols). */
-#define wheelmod_string_pool lbl_8033A3F0
+#define wheelmod_string_pool sDetachedWheelStr
 #define wheelmod_fmt_lod_side (strings + 0x54) /* "%s%d%s.mod" -> "wheel0L.mod" */
 #define wheelmod_fmt_lod (strings + 0x60)      /* "%s%d.mod"   -> "wheel0.mod"  */
 #define wheelmod_fmt_one_side (strings + 0x6C) /* "%s1%s.mod"  -> "wheel1L.mod" */
@@ -471,7 +471,7 @@ extern "C" void boundedSprintf(void *, int, const char *, ...);
         virtual float getValueWithDefault(const char *name, float def);
     };
     WheelLodTable *table = (WheelLodTable *)arg0;
-    char *strings = lbl_8033A3F0;
+    char *strings = sDetachedWheelStr;
     char model[0x40];
     char lodValue[0x20];
     float value;
