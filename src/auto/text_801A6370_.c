@@ -1,4 +1,39 @@
 //   SESSION LOG (newest first; the per-session notes below are historical):
+//   === CONSOLIDATED CURRENT STATE (latest session; supersedes every entry below) ===
+//   Harness bug persists: get_candidate, get_assembly and release_function all
+//   fail "missing target_function" (only that parameter is stripped; re-probed
+//   3x this session). Working: get_claims, claim_readable (a refusal is
+//   neutral — expires_at unchanged), read_file, edit_file, rename_symbol,
+//   file_status, docs tools.
+//   Claim: ticksToSeconds lease 38e6847698c10bbb19209806 still live,
+//   expires_at 1798479674.7984967. NEVER call claim_function while any lease is
+//   held (it renews: +658s observed); claim_readable polling is neutral.
+//   In-file ticksToSeconds source = bias-above-union variant, rev
+//   bcf5962e27109ce6244d, UNSCORED. Baseline evidence:
+//   .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json
+//   (fn_801A6390, 62.9%, score-89/13-insn baseline): target does
+//   `subf r0, r4, r3` (not reusing r3), hoists `lfd f2, lbl_80562420@sda21`
+//   above `lis r0, 0x4330`, and puts `lfs f0, lbl_8056241C@sda21` between
+//   `stw r3, 0xc(r1)` and `stw r0, 0x8(r1)`. Do NOT blind-edit: file_status
+//   gives no diff feedback for open functions.
+//   Next session: poll claim_readable until it succeeds (clock past
+//   1798479674.80); first retry get_candidate — if it works the bug is fixed:
+//   score rev bcf5962e vs the 89 baseline and release with notes (if regressed,
+//   move `double bias` below the two union writes); if it still fails, do NOT
+//   claim anything new (an unscoreable claim becomes another stale lease).
+//   Docs/mod channels empty (facts_to_write: all kept facts on pages;
+//   pages_to_check: empty — re-verified this session).
+//   Other open items (verified earlier, unchanged): whole-game link is broken
+//   by untrimmed dump units (text_800375A8.c / text_80039424.c), so edit_file
+//   works only on unlinked units (this one is); startNextCameraMove's
+//   sOneConst/sZeroConst extern form is untested for score; updateCatchupStatus
+//   (0x8013B950) and checkTruckWallContact (0x801A5C4C) are source-readable but
+//   their readable flags were never recorded — when function tools work:
+//   make_readable(name, <file source byte-for-byte>), then release.
+//   Remaining unmatched in this unit: ticksToSeconds (13), cameraMoveHasTimeLeft
+//   (35), evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
+//   startNextCameraMove (310 insns).
+//   === END CONSOLIDATED STATE ===
 //   SESSION (latest): claim_readable handed gxAllocTransformRecord again (lease
 //   c668f2427d56251f5de69c95, expires_at 1798479536); get_candidate, make_readable
 //   and release_function all still fail 'missing target_function' (make_readable
