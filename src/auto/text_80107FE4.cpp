@@ -5191,7 +5191,7 @@ extern "C" void* fn_80111B64(void* writer) {
     extern f32 f32Zero4;
     /* nw4hbm::ut::detail::TagProcessorBase's single global instance (ut_TagProcessorBase.cpp):
        initGlobalTextObjects constructs it and registers its destructor with __register_global_object */
-    extern s32 lbl_8055DEB8;
+    extern s32 sTagProcessorWide;
 
     /* the print-layout block, laid out over the base CharWriter */
     struct PrintLayout {
@@ -5212,7 +5212,7 @@ extern "C" void* fn_80111B64(void* writer) {
     self->cursorX = value;
     self->charsPerTab = 4;
     self->flags = 0;
-    self->tagProcessor = &lbl_8055DEB8;
+    self->tagProcessor = &sTagProcessorWide;
     return writer;
 }
 extern "C" void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(void* this_, int flag) {

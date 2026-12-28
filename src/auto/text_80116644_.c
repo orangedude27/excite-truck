@@ -8,12 +8,12 @@
 __declspec(section ".sdata") extern u8 lbl_8055DEBC;
 __declspec(section ".sdata") extern u8 lbl_8055DEBD;
 __declspec(section ".sdata") extern char lbl_8055DEB4[];
-__declspec(section ".sdata") extern char lbl_8055DEB8[];
+__declspec(section ".sdata") extern char sTagProcessorWide[];
 
 #define gTagProcessorCharReady  lbl_8055DEBC
 #define gTagProcessorWideReady  lbl_8055DEBD
 #define gTagProcessorChar       lbl_8055DEB4
-#define gTagProcessorWide       lbl_8055DEB8
+#define gTagProcessorWide       sTagProcessorWide
 
 extern void fn_8010C7DC(void *);  /* TagProcessorBase<char> vtable-pointer constructor */
 extern void fn_8010D0E0(void *);  /* TagProcessorBase<wchar_t> vtable-pointer constructor */
