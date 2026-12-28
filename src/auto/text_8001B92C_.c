@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 __declspec(section ".sdata") extern char sMapMarkerUnitDtorRecord[];
-extern unsigned int lbl_8055D5B0;
+extern unsigned int sMapMarkerDtorRecordDefaultWord;
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, int, int);
 #define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on the global dtor chain */
@@ -29,7 +29,7 @@ unsigned int sUnsetValueArray[4 * 0x12] = { 0 };
 void initMapMarkerAndStatStatics(void) {
     #pragma scheduling invalid_target
     registerStaticDtorRecord(sMapMarkerUnitDtorRecord);
-    lbl_8055D5B0 = 0x7f000000;
+    sMapMarkerDtorRecordDefaultWord = 0x7f000000;
     constructGlobalObjectArray(sVec3Array, noopVec3ElementInit, 0, 0xc, 0x15);
     constructGlobalObjectArray(sMapMarkerArray, initMapMarkerRecord, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
     __register_global_object(0, freeMapMarkerRecordArray, sMapMarkerDtor);
