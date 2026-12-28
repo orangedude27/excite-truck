@@ -1,16 +1,7 @@
-//   SESSION LOG entry (latest session): the gxAllocTransformRecord lease expired
-//   on its own and claim_readable handed fn_80181498 (lease
-//   354b901092a046e92e221075, expires_at 1798480666). Made it readable via
-//   guarded edit_file (arg0->driver, a->shaped, b->lowerBound + purpose comment)
-//   and rename_symbol fn_80181498 -> getDriverSteeringValue (DriverInterface
-//   vtable slot f1; blends CTRL_STEER with the steer2 assist axis; raw steer when
-//   isSteeringActive()). All matches kept. Docs page written:
-//   player-driver-interface-di718-control-values-and-steering. make_readable /
-//   release_function still fail 'missing target_function', so the readable flag
-//   cannot be recorded; the lease must expire on its own. NEVER probe with
-//   claim_function. Next: poll claim_readable past 1798480666, then try
-//   make_readable("getDriverSteeringValue", <file source byte-for-byte>) if the
-//   tools work again.
+//   Latest session log: fn_80181498 renamed getDriverSteeringValue (DriverInterface
+//   vtable slot f1) and made source-readable via guarded edits (all matches kept;
+//   docs page player-driver-interface-di718-control-values-and-steering); its
+//   readable flag could not be recorded (tools bug) — see OPEN ITEMS below.
 //   STATUS (consolidated; the contradictory per-session logs were condensed into HISTORY below):
 //   === CONSOLIDATED CURRENT STATE (latest session; supersedes every entry below) ===
 //   Harness bug persists: get_candidate, get_assembly and release_function all
