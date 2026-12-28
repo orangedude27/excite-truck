@@ -140,7 +140,7 @@ extern void *operatorNewArray(int, void *);
 extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char sPathWildcard[];
 extern char sPathmanDebugStrings[];
-extern char lbl_8033924C[];
+extern char sPathClientTag[];
 void *fn_801DA8C8(const char *arg0, const char *arg1) {
 #pragma push
 #pragma scheduling 603
@@ -195,7 +195,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
             if ((signed char)c2 != 0) goto copy_check;
         copied:
             *(int *)((char *)result + 8) = 0;
-            *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, lbl_8033924C);
+            *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, sPathClientTag);
         }
         {
             struct { int j; } s;
