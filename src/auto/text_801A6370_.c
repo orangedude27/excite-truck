@@ -33,6 +33,10 @@
 //   Remaining unmatched in this unit: ticksToSeconds (13), cameraMoveHasTimeLeft
 //   (35), evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
 //   startNextCameraMove (310 insns).
+//   This session: bug re-confirmed (get_candidate/get_function/release_function
+//   all fail "missing target_function"); claim_readable refused once
+//   (expires_at unchanged — neutral); docs/mod channels re-verified empty;
+//   the ~290-line contradictory session log was condensed into HISTORY.
 //   === END CONSOLIDATED STATE ===
 //   HISTORY (condensed; the block above is authoritative): several sessions were
 //   blocked by the same harness bug — every function-scoped tool (get_candidate,
