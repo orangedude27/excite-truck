@@ -15,7 +15,7 @@ void fn_80189CB4(void);
 void noopCarPreUpdateHook(void);
 void syncCarStateEntry(void);
 void resetCarToSavedPose(void);
-extern float sZeroValue, lbl_805623EC, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
+extern float sZeroValue, sClosingSpeedMax, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
 extern int gFrameCount;
 extern char sSpringWallOutOfWallsMsg[];
 extern int gControllerConfig[];
@@ -542,7 +542,7 @@ extern "C" void claimWallContact(void *contactPtr, unsigned int wallKey, void *c
 #define heldContact ((WallContact *)heldPtr)
 #define signedPlaneDistance contactPlaneDistance
 #define kZero       sZeroValue /* 0.0f */
-#define kSpeedMax   lbl_805623EC /* 17.7778: most of a closing speed that counts */
+#define kSpeedMax   sClosingSpeedMax /* 17.7778: most of a closing speed that counts */
 #define kSpeedMin   lbl_80562400 /* 0.888889: least of it that counts */
 #define kSpeedScale lbl_805623F4 /* 0.2: impulse speed per unit of closing speed, and the ease-in time */
 #define kFrameLag   lbl_805623F8 /* -0.0166834: one frame back, to where the car was */
