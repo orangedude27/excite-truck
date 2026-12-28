@@ -230,6 +230,7 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #define BRACKET_OFF_ALL_GOALS_MET 0x1F2
 #define BRACKET_OFF_UNLOCKED 0x1F3    /* player meets the bracket's difficulty */
 #define BRACKET_STATUS_TEXT_LEN 0x64
+#define GOAL_ENTRY_SIZE 0x3C /* stride of one "event_goal" entry */
 
 /* Offsets of the attribute names inside gEventPathStringPool. */
 #define ATTR_OFF_DIFFICULTY 0xCC
