@@ -799,4 +799,4 @@ extern "C" void addTruckLightByName(void *truck, int effectEntry, int lightName,
 #pragma pop
 
 #pragma scheduling on
-/* probe: baseline compile check (comment appended) */
+
