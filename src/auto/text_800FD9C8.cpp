@@ -64,7 +64,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv(void *self) {
     extern void OSRestoreInterrupts(int);
     extern void pushNodeOntoListAtomic(void*, void*);
     extern char lbl_80326DF0[];
-    extern char lbl_80326DC8[];
+    extern char sNotNullSoundMsg[];
     extern char lbl_80325894[];
     extern char lbl_80325870[];
     extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void*, void*);
@@ -86,7 +86,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv(void *self) {
     Shutdown__Q46nw4hbm3snd6detail10BasicSoundFv(self);
     player = *(struct StrmSoundPlayer **)((char *)self + 0x5F8);
     if (self == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326DF0, 0x86, lbl_80326DC8);
+        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80326DF0, 0x86, sNotNullSoundMsg);
     interrupts = OSDisableInterrupts();
     if (player->activeList.head == 0) {
         OSRestoreInterrupts(interrupts);
@@ -211,7 +211,7 @@ extern "C" int OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(int);
 extern "C" void pushNodeOntoListAtomic(void *, void *);
 extern "C" char lbl_80326DF0[];
-extern "C" char lbl_80326DC8[];
+extern "C" char sNotNullSoundMsg[];
 extern "C" char lbl_80325870[];
 extern "C" char lbl_80325894[];
 
