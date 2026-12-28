@@ -839,6 +839,10 @@ extern "C" void callObjectVirtualSlot1C(void *object) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 
+/* Draws the two particle blocks of a credits page object (block at +0xB8 first, then +0x58):
+ * each 0x20-byte particle is an art-picture id at +0x1C drawn with drawArtPictureRotated at its
+ * +0/+4 position, with alpha clamped from value = scale * (pageDepth - particleDepth) and the
+ * page's 1/x, 255/x and depth-fade layout factors; a10-style base fades the picture in. */
 extern "C" void drawCreditsParticles(void *arg0)
 {
   char *p = (char *) arg0;
