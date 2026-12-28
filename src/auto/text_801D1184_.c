@@ -170,6 +170,3 @@ void initCarEntry(void* entry) {
     *(float*)((char*)entry+0x1c)=zero; *(float*)((char*)entry+0x20)=zero;
 }
 
-extern void *gCarTable[];
-extern float sZeroFloatValue;
-extern void fn_801819A0(void *, void *, void *, float, float, float);
