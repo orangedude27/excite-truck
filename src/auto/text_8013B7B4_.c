@@ -84,6 +84,12 @@ extern "C" float getDeitySlotRankGap(int, int);
 extern "C" u8 readCatchupScore(float *);
 extern "C" void updateCatchupStatus(void);
 extern float sCatchupScoreThreshold;
+/* Deity (AI truck) slot wrapper: vtable slot 2 returns the truck object. */
+struct DeitySlot {
+    virtual void v0() = 0;
+    virtual void v1() = 0;
+    virtual void *get() = 0;
+};
 #pragma scheduling 603
 /* Periodic catch-up update (every 8 ticks, from updatePeriodicTick). If player 0 is
  * ahead of the last AI car compared (up to sCatchupCarLimit of them, walked from the
