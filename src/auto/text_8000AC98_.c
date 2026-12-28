@@ -298,7 +298,7 @@ extern void releaseStatsIfIdle(void);
 extern void unloadUiFont(void);
 extern void clearShutdownHook(void (*)(void));
 extern void endRaceEntry(int);
-extern char lbl_802FBEC8[];
+extern char sLastRaceCamKey[];
 #pragma scheduling invalid_target
 /* Initialize subsystems and register per-slot callbacks/handlers during startup. */
 /* Shutdown counterpart of startupGameSession: saves each player's last_race_cam setting back to its option slot, tears down audio/UI/manager subsystems, unregisters the HUD-reset hook and ends the race. */ void shutdownGameSession(int sceneData) {
@@ -311,7 +311,7 @@ extern char lbl_802FBEC8[];
     record = sPlayerRecords;
     slot = 0;
     do {
-        setIntOption(slot + 0xC, (int)lbl_802FBEC8, *record);
+        setIntOption(slot + 0xC, (int)sLastRaceCamKey, *record);
         slot++;
         record += 2;
     } while (slot < 4);
