@@ -408,7 +408,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
    8.0/sec (clamped), then, while the amount clears a random threshold, place the emitter in
    the object's local space (forward*halfWidth, side*halfDepth, up*randomHeight) and dispatch
    an emission at that point. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
-    extern float sEffectHalf, sStepRate, sRampUpRate, sSparkAngleMin, sSparkAngleMax, lbl_80564A50;
+    extern float sEffectHalf, sStepRate, sRampUpRate, sSparkAngleMin, sSparkAngleMax, sSparkEmitThreshold;
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     Vec pos, dir, callpos, calldir, side, forward;
@@ -452,7 +452,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     pos.z += *(float *)((char *)arg1 + 0x14) * scale;
 
     dir = *(Vec *)((char *)arg1 + 0x34);
-    if (*(float *)((char *)arg1 + 0x4C) >= lbl_80564A50 - *(float *)s_floatEpsilon) {
+    if (*(float *)((char *)arg1 + 0x4C) >= sSparkEmitThreshold - *(float *)s_floatEpsilon) {
         calldir = dir;
         callpos = pos;
         emitEffectEntryJittered(*(int *)gUiStunParts, &callpos, &calldir, sUnity);
