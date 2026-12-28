@@ -1037,7 +1037,7 @@ void addEffectGlowToScreenFlash(void *effectRecord, EffectEventParams *eventPara
 
     maxAmount = oneConstantFloat;
     effect = (struct TrackEffect *)effectRecord;
-    minAmount = lbl_805646B4;
+    minAmount = kZeroFloat;
     params = eventParams;
     alphaScale = colorComponentScale;
     roundBias = roundBiasFloat;
