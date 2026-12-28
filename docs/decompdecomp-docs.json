@@ -604,6 +604,49 @@
     }
    }
   },
+  "car-engine-sound-the-per-car-curve-table-and-gear-selection": {
+   "title": "Car engine sound: the per-car curve table and gear selection",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/car-engine-sound-the-per-car-curve-table-and-gear-selection.md",
+   "updated_at": 1798478123.8070319,
+   "open_to_agents": true,
+   "sha256": "6575fc7389e436ccbe94169a2ebea36244899c865b74e1dad13ef8c79993ac64",
+   "cites": {
+    "allocateCarEntryArray": {
+     "code": "",
+     "matched": true
+    },
+    "fillCarEntry": {
+     "code": "",
+     "matched": true
+    },
+    "initCarEntry": {
+     "code": "",
+     "matched": true
+    },
+    "resetCarEntries": {
+     "code": "",
+     "matched": true
+    },
+    "updateCarEngineSoundEntry": {
+     "code": "",
+     "matched": true
+    },
+    "updateEngineSoundCollection": {
+     "code": "",
+     "matched": false
+    },
+    "updateEngineSoundEntries": {
+     "code": "",
+     "matched": true
+    },
+    "zeroCarEntryValue": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "car-layout-resources-loading-bone-links-wheels-and-the-resou": {
    "title": "Car layout resources: loading, bone links, wheels and the resource list",
    "topic": "mechanics",
