@@ -8,7 +8,7 @@ extern "C" void* gObjectChainLeaf;
 extern "C" char sUtFontReaderTable[];
 extern "C" char sUtIOStreamFile[];
 extern "C" char sUtMsgNoRead[];
-extern "C" char lbl_803285EC[];
+extern "C" char sUtMsgNoAsync[];
 extern "C" char lbl_80328614[];
 struct InitRow { u32 a, b, c; };
 static inline void InitReaderCopyRow(InitRow *dst, InitRow *row) {
@@ -200,7 +200,7 @@ extern "C" u32 Read__Q36nw4hbm2ut8IOStreamFPvUl_80107668(nw4hbm::ut::IOStream* s
                                                          void* buf,
                                                          u32 size) {
 #define sFileUtIOStream sUtIOStreamFile /* __FILE__: "ut_IOStream.cpp" */
-#define sMsgNoAsyncSupport lbl_803285EC /* "Stream don't support ASYNC function\n" */
+#define sMsgNoAsyncSupport sUtMsgNoAsync /* "Stream don't support ASYNC function\n" */
     if (stream->Read(buf, size) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFileUtIOStream, 0x8E, sMsgNoAsyncSupport);
     }
