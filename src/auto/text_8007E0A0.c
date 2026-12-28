@@ -3595,7 +3595,7 @@ extern char l2capSegCompleteUnknownHandleStr[];
 
 char check_offset[offsetof(tL2CAP_CFG_INFO, flags)];
 void bteLogMsg3(u32, void *);
-extern char lbl_80318E58[];
+extern char l2capExpectedPktStartStr[];
 void *l2cu_find_rcb_by_psm(u16 psm);
 void l2cu_send_peer_echo_rsp(void *arg0, s32 arg1, u8 *arg2, u32 arg3);
 void l2cu_send_peer_info_rsp(void *arg0, s32 arg1, u16 arg2);

@@ -20261,10 +20261,10 @@ void l2c_init(void) {
 }
 
 void l2c_rcv_acl_data(BT_HDR *p_msg) {
-    extern char lbl_80318E58[];
+    extern char l2capExpectedPktStartStr[];
     extern void process_l2cap_cmd(void *, UINT8 *, UINT16);
     UINT8 *p = (UINT8 *)(p_msg + 1) + p_msg->offset;
-    char *trace = lbl_80318E58;
+    char *trace = l2capExpectedPktStartStr;
     UINT16 handle, hci_len;
     UINT8 pkt_type;
     void *p_lcb;
@@ -20353,7 +20353,7 @@ void l2c_rcv_acl_data(BT_HDR *p_msg) {
 
 char check_offset[offsetof(tL2CAP_CFG_INFO, flags)];
 void bteLogMsg3(u32, void *);
-extern char lbl_80318E58[];
+extern char l2capExpectedPktStartStr[];
 void *l2cu_find_rcb_by_psm(u16 psm);
 void l2cu_send_peer_echo_rsp(void *arg0, s32 arg1, u8 *arg2, u32 arg3);
 void l2cu_send_peer_info_rsp(void *arg0, s32 arg1, u16 arg2);
@@ -20400,7 +20400,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
     UINT16 cfg_rej_len, cmd_len;
 
     p_pkt_end = p + pkt_len;
-    trace = lbl_80318E58;
+    trace = l2capExpectedPktStartStr;
     p_next_cmd = p;
 
     while (TRUE)
