@@ -6986,34 +6986,34 @@ void bta_hh_start_sdp(void *arg0, void *arg1) {
         bta_hh_sm_execute(arg0, 0x1707, &status);
 }
 
-void bta_hh_sdp_cmpl(void *arg0, u8 *status) {
+void bta_hh_sdp_cmpl(void *devCb, u8 *status) {
     /* Handles HID Host SDP completion: on success opens the device (or continues SM), on failure reports an open event and cleans up. */
     u8 eventData[8];
     u8 hciStatus;
     if (sBtaTraceLevel >= 5)
         bteLogMsg1(0x504, btaHhSdpCmplStatusStr, status[0]);
     memset(eventData, 0, 8);
-    eventData[7] = *((u8 *)arg0 + 0x16);
-    bdAddrCopy(eventData, (u8 *)arg0 + 8);
+    eventData[7] = *((u8 *)devCb + 0x16);
+    bdAddrCopy(eventData, (u8 *)devCb + 8);
     hciStatus = status[0];
     if (hciStatus == 0) {
-        if (*((u8 *)arg0 + 0x19) == 0) {
-            HID_HostSetSecurityLevel(&sHidSecurityLevel, *((u8 *)arg0 + 0x14));
-            hciStatus = HID_HostOpenDev(*((u8 *)arg0 + 0x16));
+        if (*((u8 *)devCb + 0x19) == 0) {
+            HID_HostSetSecurityLevel(&sHidSecurityLevel, *((u8 *)devCb + 0x14));
+            hciStatus = HID_HostOpenDev(*((u8 *)devCb + 0x16));
             if (hciStatus != 0) {
                 if (sBtaTraceLevel >= 5)
                     bteLogMsg1(0x504, btaHhSdpCmplHostOpenDevFailedStr, hciStatus);
-                HID_HostRemoveDev(*((u8 *)arg0 + 0x16));
+                HID_HostRemoveDev(*((u8 *)devCb + 0x16));
             }
-        } else bta_hh_sm_execute(arg0, 0x170B, 0);
+        } else bta_hh_sm_execute(devCb, 0x170B, 0);
     }
     if (hciStatus == 0) return;
     if (status[0] == 0xFF) eventData[6] = 0xA;
     else eventData[6] = 7;
     ((void (*)(u32, void *))(*(void **)(btaHhCb + 0x224)))(2, eventData);
-    bta_hh_sm_execute(arg0, 0x1701, 0);
-    if (*((u8 *)arg0 + 0x15) == 0 && *((u8 *)arg0 + 0x19) == 0)
-        bta_hh_clean_up_kdev(arg0);
+    bta_hh_sm_execute(devCb, 0x1701, 0);
+    if (*((u8 *)devCb + 0x15) == 0 && *((u8 *)devCb + 0x19) == 0)
+        bta_hh_clean_up_kdev(devCb);
     bta_hh_trace_dev_db();
 }
 
