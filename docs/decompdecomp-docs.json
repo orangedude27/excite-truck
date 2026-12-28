@@ -2395,6 +2395,41 @@
     }
    }
   },
+  "radial-blast-impulses-the-phob-grid-blast-falloff-and-extern": {
+   "title": "Radial blast impulses: the phob grid, blast falloff and external impulse entries",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/radial-blast-impulses-the-phob-grid-blast-falloff-and-extern.md",
+   "updated_at": 1798434659.9378548,
+   "open_to_agents": true,
+   "sha256": "78902c39308ec7b79dc8a37a7c1a0dfe7593a06b857f3d4e4798d960e86a5b3e",
+   "cites": {
+    "applyExternalImpulse": {
+     "code": "",
+     "matched": true
+    },
+    "applyRadialBlastAtPoint": {
+     "code": "",
+     "matched": true
+    },
+    "gatherPhobLists": {
+     "code": "",
+     "matched": true
+    },
+    "getRegisteredObject": {
+     "code": "",
+     "matched": true
+    },
+    "handleBallBodyImpact": {
+     "code": "",
+     "matched": true
+    },
+    "randFloatInRange": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "replay-overlay-and-debug-replay-the-replay-clock-replay-hud": {
    "title": "Replay overlay and debug replay: the replay clock, Replay:* HUD and the cscript movie loop",
    "topic": "mechanics",

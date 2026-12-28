@@ -28,6 +28,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
 - [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
+- [Radial blast impulses: the phob grid, blast falloff and external impulse entries](radial-blast-impulses-the-phob-grid-blast-falloff-and-extern.md)
 - [Replay overlay and debug replay: the replay clock, Replay:\* HUD and the cscript movie loop](replay-overlay-and-debug-replay-the-replay-clock-replay-hud.md)
 - [RNG: seven subtract-with-borrow state blocks](rng-seven-subtract-with-borrow-state-blocks.md)
 - [Scene node transforms and rotation interpolation](scene-node-transforms-and-rotation-interpolation.md)
