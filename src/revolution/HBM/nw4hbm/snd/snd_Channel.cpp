@@ -211,14 +211,14 @@ void Channel::Update(bool periodic) {
     }
 }
 
-void Channel::Start(const WaveData& rData, s32 length) {
+void Channel::Start(const WaveData& waveData, s32 length) {
     mLength = length;
 
     mLfo.Reset();
     mEnvelope.Reset();
     mSweepCounter = 0;
 
-    mVoice->Setup(rData);
+    mVoice->Setup(waveData);
     mVoice->Start();
     mActiveFlag = true;
 }
