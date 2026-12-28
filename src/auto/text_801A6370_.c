@@ -102,9 +102,10 @@
 //   SESSION 1798478xxx (latest): get_candidate, release_function,
 //   compile_and_diff still strip target_function ("missing target_function");
 //   claim_function works and echoes the claim (rev bcf5962e27109ce6244d).
-//   Three claim_readable refusals did NOT renew the lease (expires_at
+//   Seven claim_readable refusals did NOT renew the lease (expires_at
 //   1798476616.8415465 identical before/after via get_claims) — polling is
-//   safe this session. Docs channels empty (facts_to_write: all on pages;
+//   safe. But the one claim_function call DID renew it (-> 1798476768.618519,
+//   +152s): do NOT call claim_function while the stale claim is held. Docs channels empty (facts_to_write: all on pages;
 //   pages_to_check: empty). Next: poll claim_readable (harmless) until it
 //   succeeds; note that even a fresh claim cannot be scored or released while
 //   the arg-stripping bug persists — the user must fix the harness or clear
