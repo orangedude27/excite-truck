@@ -16,9 +16,6 @@ extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void Abend_Panic(const char *);
 extern int stricmp(const char *, const char *);
-extern char lbl_8032C390[];
-extern const char *lbl_802F9388[];
-extern char lbl_80559CD8;
 #pragma push
 #pragma cplusplus on
 #pragma scheduling invalid_target
