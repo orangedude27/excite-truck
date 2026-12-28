@@ -8,7 +8,7 @@ extern char sAchievementsBadReturnMsg[];
 extern char sAchievementRowWidget[];
 extern float sBannerStickDir[3];
 extern float sBannerSpinAngle;
-extern float lbl_80563AEC;
+extern float sNegOneValue;
 extern float lbl_80563AF0;
 __declspec(section ".sdata2") extern double lbl_80563B00;
 __declspec(section ".rodata") extern float s_floatEpsilon;
@@ -848,7 +848,7 @@ int fn_8025978C(void **arg0)
 __declspec(section ".sdata2") extern double lbl_80563B00;
 extern float lbl_80563AF4;
 extern float lbl_80563AF8;
-extern float lbl_80563AEC;
+extern float sNegOneValue;
 extern float lbl_80563AF0;
 extern int getAchievementLevel(int, int);
 extern int getAchievementLevelValue(int, int);
@@ -903,7 +903,7 @@ extern "C" void fn_8025A204(void) {
     ((void (*)(void))registerAchievementSounds)();
     base = sNullFloat;
     sBannerStickDir[0] = base;
-    sBannerStickDir[1] = lbl_80563AEC;
+    sBannerStickDir[1] = sNegOneValue;
     sBannerStickDir[2] = base;
     index = 0;
     sBannerSpinAngle = lbl_80563AF0;
@@ -1016,7 +1016,7 @@ extern void Abend_Panic(const char *, int);
     ((void (*)(void))registerAchievementSounds)();
     base = sNullFloat;
     sBannerStickDir[0] = base;
-    sBannerStickDir[1] = lbl_80563AEC;
+    sBannerStickDir[1] = sNegOneValue;
     sBannerStickDir[2] = base;
     sBannerSpinAngle = lbl_80563AF0;
     index = 0;
@@ -1252,7 +1252,7 @@ extern void mat33SetRotationY(void *, float);
 extern void mat33Mul(void *, void *, void *);
 extern void *DrawList_getCurrentMatrix(void);
 extern float sBannerSpinAngle;
-extern float lbl_80563AEC, lbl_80563B08, lbl_80563B0C, lbl_80563B10;
+extern float sNegOneValue, lbl_80563B08, lbl_80563B0C, lbl_80563B10;
 extern float sBannerStickDir[3];
 #pragma push
 #pragma processor 750
@@ -1286,7 +1286,7 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
     if (copyPadStateRecord(pad, 0) != 0) {
         buttons = *(int *)(pad + 0x40);
         spinRight = (buttons & 2) ? sUnitFloat : sNullFloat;
-        spinLeft = (buttons & 8) ? lbl_80563AEC : sNullFloat;
+        spinLeft = (buttons & 8) ? sNegOneValue : sNullFloat;
         spinRate = spinLeft + spinRight;
         sBannerSpinAngle += frameDt * (lbl_80563B08 * spinRate);
         noopVec3ElementInit(stickDir);
