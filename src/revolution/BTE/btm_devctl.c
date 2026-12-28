@@ -218,6 +218,9 @@ tBTM_STATUS BTM_SetAfhChannelAssessment(BOOLEAN enable_or_disable)
 	return BTM_SUCCESS;
 }
 
+/* Application hook that continues the reset after its own vendor-specific
+ * initialisation.  It calls btm_continue_reset() only when BTM_APP_DEV_INIT is
+ * defined, which this build does not do, so the body is genuinely empty. */
 void BTM_ContinueReset(void)
 {
 	/* ... */
