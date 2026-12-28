@@ -211,7 +211,7 @@ typedef struct WheelModLod {
     /* 0x00 */ int slowRemap[WHEELMOD_SIDES]; /* slow_remap models, "<base><lod>L/R.mod" */
     /* 0x08 */ int fastRemap[WHEELMOD_SIDES]; /* fast_remap models, same names, fast group */
     /* 0x10 */ float distSq;          /* distance^2 at which this LOD takes over */
-    /* 0x14 */ unsigned char yesFlag; /* the entry's flag word held a 'y' */
+    /* 0x14 */ unsigned char yesFlag; /* 'y' in the LOD value's flag word: roll this model (spin) */
     /* 0x15 */ unsigned char pad15[3];
 } WheelModLod;
 
