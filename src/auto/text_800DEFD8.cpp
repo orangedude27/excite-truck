@@ -22,7 +22,7 @@ struct DD70CVTab {
 extern "C" void ResourceAccessorVtable(void);
 extern const char sFileNameLytTextBox[];
 extern const char sAssertIdxLtVertexColorMax[];
-extern const char lbl_803206B8[];
+extern const char sAssertIdxLtAnimTargetVertexColorMax[];
 extern const char lbl_80320B5C[];
 extern const char lbl_80320B8C[];
 extern const char lbl_80320BC8[];
@@ -398,7 +398,7 @@ void SetTextColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(void *this_ptr, u3
 
 extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl(void *this_ptr, u32 index) {
     if (index >= 0x10) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1e6, lbl_803206B8);
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1e6, sAssertIdxLtAnimTargetVertexColorMax);
     }
     u32 wordOffset = (index >> 1) & 0x7FFFFFFC;
     u32 byteOffset = index & 3;
@@ -415,7 +415,7 @@ extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl(void *this_ptr, u32 
 extern "C" void SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc(void *self, u32 idx, u8 color) {
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
     #define sAssertFile_lyt_textBox sFileNameLytTextBox /* __FILE__ of these asserts: "lyt_textBox.cpp" */
-    #define sAssertIdxAnimTargetVtxColor lbl_803206B8 /* "NW4HBM:Failed assertion idx < ANIMTARGET_VERTEXCOLOR_MAX" */
+    #define sAssertIdxAnimTargetVtxColor sAssertIdxLtAnimTargetVertexColorMax /* "NW4HBM:Failed assertion idx < ANIMTARGET_VERTEXCOLOR_MAX" */
     /* the TextBox's text colors seen as the single bytes an animation target
      * indexes; the library asserts against 16 of them */
     enum { ANIMTARGET_VERTEXCOLOR_MAX = 16 };

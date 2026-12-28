@@ -144,9 +144,9 @@ extern "C" u32 GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl(void* this_, u32 idx,
 extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl(void* this_,
                                                              u32 idx) {
     if (idx >= 0x10) {
-        extern u8 lbl_803206B8[];
+        extern u8 sAssertIdxLtAnimTargetVertexColorMax[];
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sFileNameLytTextBox, 0x1E6,
-                                     (const char*)lbl_803206B8);
+                                     (const char*)sAssertIdxLtAnimTargetVertexColorMax);
     }
 
     return ((u8*)this_)[0xD8 + (idx >> 1) + (idx & 3)];
@@ -156,9 +156,9 @@ extern "C" void SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc(void* this_,
                                                                 u32 idx,
                                                                 u8 color) {
     if (idx >= 0x10) {
-        extern u8 lbl_803206B8[];
+        extern u8 sAssertIdxLtAnimTargetVertexColorMax[];
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sFileNameLytTextBox, 0x1EE,
-                                     (const char*)lbl_803206B8);
+                                     (const char*)sAssertIdxLtAnimTargetVertexColorMax);
     }
 
     ((u8*)this_)[0xD8 + (idx >> 1) + (idx & 3)] = color;
