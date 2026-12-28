@@ -1505,7 +1505,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
     extern const char roSoundInstanceManagerFile5C[];
     extern const char roPriorityOutOfBounds5CMsg[];
     extern const char roSoundInstanceManagerFile72[];
-    extern const char lbl_803261C8[];
+    extern const char roNullPtrMsg72[];
     extern const char lbl_803259E4[];
     extern const char lbl_803259C0[];
     extern const char roLinkListFile23D[];
@@ -1605,7 +1605,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
         freeSound = POOL_ALLOC(manager);
         sound = freeSound;
         if (freeSound == 0) {
-            PANIC(roSoundInstanceManagerFile72, 0x72, lbl_803261C8);
+            PANIC(roSoundInstanceManagerFile72, 0x72, roNullPtrMsg72);
         }
         if (sound != 0) {
             sound = NEW_STRM_SOUND(sound, manager);
