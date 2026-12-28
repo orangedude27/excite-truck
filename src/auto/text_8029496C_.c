@@ -161,7 +161,7 @@ void drawTruckLights(void);
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
-void drawTruckLightBillboard(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg2, unsigned int arg3, int arg4, float farg0, float farg1)
+void drawTruckLightBillboard(const Vec3 *arg0, const Vec3 *arg1, const Vec3 *arg2, unsigned int arg3, int arg4, float farg0, float farg1)
 {
   unsigned short sp8[6];
   float sp18[4][6];
