@@ -146,7 +146,6 @@ float nodeAlongDistance(float * __restrict dir, float * __restrict point, void *
 }
 #pragma scheduling on
 #pragma dont_inline on
-/* Destroy/teardown helper for an object: clear its field at +0x2C and optionally delete it when deleteFlag > 0. */
 /* Clear a subobject's link field at +0x2C and delete it when deleteFlag > 0; returns the pointer either way. */ void *destroySubobject(void *subobject, s32 deleteFlag) {
     if (subobject != (void*)0) {
         *(s32 *)((u8 *)subobject + 0x2C) = 0;
