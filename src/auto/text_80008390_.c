@@ -28,7 +28,7 @@ extern u8 lbl_8055D38F;
 extern u8 lbl_8055D390;
 extern u8 lbl_8055D391;
 extern u32 cacheGeneration;
-extern s32 lbl_805589D8;
+extern s32 sLabelFormat;
 extern s32 lbl_805589E0;
 extern s32 lbl_805589E4;
 extern f32 sSixHundredFloatConst;
@@ -421,7 +421,7 @@ void updateReplayOverlay(s32 inputAction) {
             for (idIndex = 0, idOffset = 0; idIndex < s_availableActionIds.count; idOffset += 4, idIndex++) {
                 if (entryId == *(s32 *)((char *)s_availableActionIds.data + idOffset)) {
                     boundedSprintf(promptKey, 0x40, s_promptFormat, promptIndex);
-                    boundedSprintf(labelKey, 0x40, &lbl_805589D8, promptIndex);
+                    boundedSprintf(labelKey, 0x40, &sLabelFormat, promptIndex);
                     if (gReplayOverlay != 0) {
                         setUiText(gReplayOverlay, promptKey, &lbl_805589E0, entry->btn);
                         setUiText(gReplayOverlay, labelKey, &lbl_805589E0, entry->lbl);
