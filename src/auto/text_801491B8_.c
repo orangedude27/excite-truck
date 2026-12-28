@@ -251,7 +251,7 @@ extern void *getValueFile(void *);
 extern void releaseValueFile(void *);
 extern void *operatorNewArray(s32, void *);
 extern f32 lbl_8056163C, sOneScale, lbl_80561670, lbl_805616C8;
-extern f64 lbl_805616A0;
+extern f64 sOneDouble;
 extern f64 fmodThunk(f64, f64);
 extern s32 hudDrawWidgetArt(void *, void *, void *, s32);
 extern s32 lerpPackedColor(s32, s32, f32, f32, f32, f32);
@@ -1947,7 +1947,7 @@ extern "C" void fn_8014D918(void *arg0, s32 arg1, s32 arg2) {
     b = (Rec *)((Acc *)arg1)->get(storage);
     rate = ((f32 (*)(void *, void *))getRemainingSoundExtent)((u8 *)arg0 + 0x6C, arg0);
     if (a != 0 && b != 0) {
-        time = (f32)fmodThunk(rate, lbl_805616A0);
+        time = (f32)fmodThunk(rate, sOneDouble);
         if (time < lbl_8056163C) {
             f32 x = (time - lbl_80561648) / lbl_805616C8;
             v = *a;
@@ -3350,7 +3350,7 @@ void fn_80150BDC(void *arg0) {
         r25 = *(void **)(*(char **)(b + 0x14) + r31);
         r23 = *(void **)((char *)r25 + 0xB8);
         if (r23 != 0) {
-            f2 = (f32)sin(f27 * (f32)fmodThunk(lbl_80559EC8 * sCurrentGameTime, lbl_805616A0));
+            f2 = (f32)sin(f27 * (f32)fmodThunk(lbl_80559EC8 * sCurrentGameTime, sOneDouble));
             f26 = f2 * f28 + *(f32 *)((char *)r25 + 0xBC);
             *(f32 *)((char *)r23 + 0x24) = *(f32 *)r25;
             *(f32 *)((char *)r23 + 0x28) = *(f32 *)((char *)r25 + 4);
@@ -3923,7 +3923,7 @@ void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
         pos.x = tmp.x;
         pos.y = tmp.y;
         pos.z = tmp.z;
-        angle = (f32)fmodThunk(lbl_8056163C * getGameTimeSeconds(), lbl_805616A0);
+        angle = (f32)fmodThunk(lbl_8056163C * getGameTimeSeconds(), sOneDouble);
         rotation = sTwoPi * angle;
         m = matBuf.m;
         m[9] = pos.x;
@@ -3962,7 +3962,7 @@ extern s32 KERNEL_GetTimeMs(void);
 extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
 extern s32 targetModelTexture, targetModelHandle;
 extern f32 sTwoPi,lbl_8056163C,sOneScale,lbl_805616FC,lbl_80561700;
-extern f64 lbl_805616A0,lbl_80561708;
+extern f64 sOneDouble,lbl_80561708;
 #pragma push
 #pragma dont_inline off
 /* Draw several textured instances of the target model at a position, each layer with its own spin angle and a progressively smaller uniform scale. */
@@ -3994,8 +3994,8 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
         time = getGameTimeSeconds();
     }
 
-    angleFast = sTwoPi * (f32)fmodThunk(lbl_80561688 * time, lbl_805616A0);
-    angleSlow = sTwoPi * (f32)fmodThunk(lbl_8056163C * time, lbl_805616A0);
+    angleFast = sTwoPi * (f32)fmodThunk(lbl_80561688 * time, sOneDouble);
+    angleSlow = sTwoPi * (f32)fmodThunk(lbl_8056163C * time, sOneDouble);
     scaleSize = lbl_805616FC;
 
     handlePtr = &targetModelHandle;
