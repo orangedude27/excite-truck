@@ -112,7 +112,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail11TaskManagerFv(void *, s32);
 #pragma small_data off
 extern u8 lbl_804190A0[];
 #pragma pop
-extern u8 lbl_8055DE78;
+extern u8 sTaskManagerCreated;
 #pragma dont_inline on
 /* Return the snd module's TaskManager singleton, creating it on first use: zero the current-task slot, build the three task queues' link lists, init the lock, allocate a 0x2044-byte frame heap for tasks (panicking if it is too small), and register the destructor. */ extern "C" void *TaskManager_GetInstance(void) {
     extern u8 sndTaskManagerCppFile[];
@@ -124,7 +124,7 @@ extern u8 lbl_8055DE78;
     static u8 buf[0x2044];
     static u8 dtorLink[0xC];
     static Manager instance;
-    if ((s8)lbl_8055DE78 == 0) {
+    if ((s8)sTaskManagerCreated == 0) {
         u8 *mgr = (u8 *)&instance;
         *(s32 *)(mgr + 0x1C) = 0;
         fn_8002F53C(mgr + 0x20, (void *)initTaskManagerTaskList,
@@ -138,7 +138,7 @@ extern u8 lbl_8055DE78;
         __register_global_object(&instance,
                                  (void *)__dt__Q46nw4hbm3snd6detail11TaskManagerFv,
                                  dtorLink);
-        lbl_8055DE78 = 1;
+        sTaskManagerCreated = 1;
     }
     return &instance;
 }

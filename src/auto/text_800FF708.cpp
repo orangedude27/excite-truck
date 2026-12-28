@@ -99,7 +99,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail11TaskManagerFv(void *, s32);
 #pragma small_data off
 extern u8 lbl_804190A0[];
 #pragma pop
-extern u8 lbl_8055DE78;
+extern u8 sTaskManagerCreated;
 #pragma dont_inline on
 
 #pragma dont_inline reset

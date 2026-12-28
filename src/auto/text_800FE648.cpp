@@ -112,7 +112,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail11TaskManagerFv(void *, s32);
 #pragma small_data off
 extern u8 lbl_804190A0[];
 #pragma pop
-extern u8 lbl_8055DE78;
+extern u8 sTaskManagerCreated;
 #pragma dont_inline on
 extern "C" void *TaskManager_GetInstance(void) {
     extern u8 sndTaskManagerCppFile[];
@@ -122,7 +122,7 @@ extern "C" void *TaskManager_GetInstance(void) {
         volatile s32 unk_0x1C;
     };
     u8 *base = lbl_804190A0;
-    if ((s8)lbl_8055DE78 == 0) {
+    if ((s8)sTaskManagerCreated == 0) {
         volatile Manager *manager = (volatile Manager *)(lbl_804190A0 + 0x2050);
         manager->unk_0x1C = 0;
         fn_8002F53C((u8 *)manager + 0x20, (void *)initTaskManagerTaskList,
@@ -136,7 +136,7 @@ extern "C" void *TaskManager_GetInstance(void) {
         __register_global_object(base + 0x2050,
                                  (void *)__dt__Q46nw4hbm3snd6detail11TaskManagerFv,
                                  base + 0x2044);
-        lbl_8055DE78 = 1;
+        sTaskManagerCreated = 1;
     }
     return base + 0x2050;
 }
