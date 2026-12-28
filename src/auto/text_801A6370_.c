@@ -2,68 +2,18 @@
 //   vtable slot f1) and made source-readable via guarded edits (all matches kept;
 //   docs page player-driver-interface-di718-control-values-and-steering); its
 //   readable flag could not be recorded (tools bug) — see OPEN ITEMS below.
-//   STATUS (consolidated; the contradictory per-session logs were condensed into HISTORY below):
-//   === CONSOLIDATED CURRENT STATE (latest session; supersedes every entry below) ===
-//   Harness bug persists: get_candidate, get_assembly and release_function all
-//   fail "missing target_function" (only that parameter is stripped; re-probed
-//   3x this session). Working: get_claims, claim_readable (a refusal is
-//   neutral — expires_at unchanged), read_file, edit_file, rename_symbol,
-//   file_status, docs tools.
-//   Claim: ticksToSeconds lease 38e6847698c10bbb19209806 still live,
-//   expires_at 1798479674.7984967. NEVER call claim_function while any lease is
-//   held (it renews: +658s observed); claim_readable polling is neutral.
-//   In-file ticksToSeconds source = bias-above-union variant, rev
-//   bcf5962e27109ce6244d, UNSCORED. Baseline evidence:
-//   .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json
-//   (fn_801A6390, 62.9%, score-89/13-insn baseline): target does
-//   `subf r0, r4, r3` (not reusing r3), hoists `lfd f2, lbl_80562420@sda21`
-//   above `lis r0, 0x4330`, and puts `lfs f0, lbl_8056241C@sda21` between
-//   `stw r3, 0xc(r1)` and `stw r0, 0x8(r1)`. Do NOT blind-edit: file_status
-//   gives no diff feedback for open functions.
-//   Next session: poll claim_readable until it succeeds (clock past
-//   1798479674.80); first retry get_candidate — if it works the bug is fixed:
-//   score rev bcf5962e vs the 89 baseline and release with notes (if regressed,
-//   move `double bias` below the two union writes); if it still fails, do NOT
-//   claim anything new (an unscoreable claim becomes another stale lease).
-//   Docs/mod channels empty (facts_to_write: all kept facts on pages;
-//   pages_to_check: empty — re-verified this session).
-//   Other open items (verified earlier, unchanged): whole-game link is broken
-//   by untrimmed dump units (text_800375A8.c / text_80039424.c), so edit_file
-//   works only on unlinked units (this one is); startNextCameraMove's
-//   sOneConst/sZeroConst extern form is untested for score; updateCatchupStatus
-//   (0x8013B950) and checkTruckWallContact (0x801A5C4C) are source-readable but
-//   their readable flags were never recorded — when function tools work:
-//   make_readable(name, <file source byte-for-byte>), then release.
-//   Remaining unmatched in this unit: ticksToSeconds (13), cameraMoveHasTimeLeft
-//   (35), evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
-//   startNextCameraMove (310 insns).
-//   This session: bug re-confirmed (get_candidate/get_function/release_function
-//   all fail "missing target_function"); claim_readable refused once
-//   (expires_at unchanged — neutral); docs/mod channels re-verified empty;
-//   the ~290-line contradictory session log was condensed into HISTORY.
-//   === END CONSOLIDATED STATE ===
-//   HISTORY (condensed; the block above is authoritative): several sessions were
-//   blocked by the same harness bug — every function-scoped tool (get_candidate,
-//   get_function, get_assembly, release_function, compile_and_diff, compile_patch,
-//   compile_variants, try_local_repairs, try_compiler, make_readable,
-//   polish_function, add_note, get_search_brief, find_similar) fails
-//   "missing target_function". Working: get_claims, claim_readable (refusals do
-//   not renew the lease), read_file, edit_file, rename_symbol, file_status,
-//   docs tools, claim_mod. claim_function RENEWS the lease (+152s..+993s
-//   observed) — never call it while a lease is held.
-//   Unique findings kept from the old logs:
-//   - The plain form `return secondsPerTick * (float)(nowTick - startTick);`
-//     (diagnostics candidate.c, same dir as comparison.json) compiles to the
-//     target's exact idiom (subf/xoris 0x8000/lis 0x4330/stw pair/lfd/fsubs/
-//     fmuls, NO frsp); only the bias pooling (@8@sda21 vs extern lbl_80562420)
-//     and scheduler order differ.
-//   - file_status "still to do X (N insns)" is the FUNCTION SIZE, not diff
-//     feedback — it cannot guide variant iteration; do not blind-edit.
-//   - gxAllocTransformRecord and updateCatchupStatus/checkTruckWallContact were
-//     made source-readable via guarded edit_file (renames/types/comments, all
-//     matches preserved); only their readable flags are unrecorded (see above).
-//   - Renames done project-wide earlier: lbl_804C97D0 -> gPendingTevState,
-//     lbl_8055FD8C -> gLastAppliedRecordHandle.
+//   TOOL STATUS (harness bug, re-confirmed this session): every function-scoped
+//   tool — get_candidate, get_function, get_assembly, release_function,
+//   compile_and_diff, compile_patch, compile_variants, try_local_repairs,
+//   try_compiler, make_readable, polish_function, add_note, get_search_brief,
+//   find_similar — fails "missing target_function" (only that parameter is
+//   stripped). Working: get_claims, claim_readable (refusals do not renew the
+//   lease), read_file, edit_file, rename_symbol, file_status, docs tools,
+//   claim_mod. edit_file works only on unlinked units — the whole-game link is
+//   broken by the untrimmed dump units text_800375A8.c / text_80039424.c (see
+//   the untrimmed-auto-units doc page); this unit is unlinked. claim_function
+//   RENEWS a held lease (+152s..+993s observed) — never call it while any
+//   lease is held.
 
 // split_file divides it into the game's real files (file_status shows its range).
 //
