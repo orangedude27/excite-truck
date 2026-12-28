@@ -733,6 +733,9 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
 }
 
 #pragma cplusplus on
+/* Rebuilds gArtSetRecords from the gText value file: clears the record count, then
+ * appends one 0x1C-byte record per "esc_seq" entry (sequence name, art set picture
+ * or registered texture, scale, unshaded flag, extra width). Called from menu init. */
 extern "C" void loadArtSetRecords(void) {
     struct EntryIface {
         virtual const char *getName();
