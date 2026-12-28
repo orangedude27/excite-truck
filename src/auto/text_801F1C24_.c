@@ -1788,7 +1788,7 @@ __declspec(section ".data") extern int lbl_8033AAA8, lbl_8033AA60;
 #pragma small_data off
 #pragma pop
 #pragma cplusplus on
-extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4) {
+extern "C" void addWaveDrawEntry(void *arg0, int arg1, void *arg2, int arg3, int arg4) {
     struct Dummy {
         virtual void v0() = 0;
         virtual void v1() = 0;
