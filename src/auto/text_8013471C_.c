@@ -108,7 +108,7 @@ extern void buildAiSkillSpeedTable(void*, void*);
 extern f32 getPathProgress(void);
 extern void createProxer(s32);
 extern void initAiCatchupHook(void);
-extern void fn_8013BAE4(s32);
+extern void setupCatchupParams(s32);
 extern void fn_801663C8(s32, void*, void*);
 extern void aiCarSetupNoopHook(void);
 extern void aiCarSetupNoopHookSecond(void);
@@ -162,13 +162,14 @@ void fn_8013477C(void *arg0) {
     createProxer(*(s32 *)&aiCarCount);
     getSceneState();
     initAiCatchupHook();
-    fn_8013BAE4(*(s32 *)&aiCarCount);
+    setupCatchupParams(*(s32 *)&aiCarCount);
     fn_801663C8(*(s32 *)&aiCarCount, obj, (unsigned char *)arg0 + 0x3E4);
 #pragma scheduling invalid_target
     entry = obj;
     out = aiCarInfoSlots;
     i = 0;
-    while (i < (count = *(s32 *)(obj + 0x3C0))) {
+    goto check_loop;
+loop_body:
         if (*(s32 *)entry != 0x53) {
             slot = operatorNew(8, "AI::AICarInfo");
             if (slot != 0) {
@@ -179,7 +180,8 @@ void fn_8013477C(void *arg0) {
         entry += 0x78;
         out++;
         i++;
-    }
+check_loop:
+    { register s32 n = *(s32 *)(obj + 0x3C0); if (i < n) goto loop_body; }
 #pragma scheduling on
     aiCarSetupNoopHook();
     aiCarSetupNoopHookSecond();
@@ -275,14 +277,12 @@ s32 fn_80134A44(s32 arg0) {
     switch (mode) {
     case 0:
         if (arg0 >= 0) {
-            if ((arg0 + gFrameCount) & 1)
-                return arg0;
+            return (arg0 + gFrameCount) & 1;
         }
         break;
     case 1:
     case 2:
     case 3:
-    case 4:
         break;
     case -1:
         return gFrameCount & 1;

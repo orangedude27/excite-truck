@@ -149,7 +149,7 @@ void updateCatchupStatus(void) {
 }
 #pragma cplusplus reset
 
-void fn_8013BAE4(int arg0) {
+void setupCatchupParams(int arg0) {
     float sp10[12];
     int spC;
     float sp8;
