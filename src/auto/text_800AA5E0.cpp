@@ -7599,7 +7599,7 @@ extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *arg0, long arg1, int a
 #pragma opt_tail_call on
 extern "C" void RemoteSpk_handleAction(s32, s32);
 extern u8 lbl_8055DDC0;
-extern OSAlarm lbl_80407790;
+extern OSAlarm gDebugConsoleHideAlarm;
 extern const char lbl_8031E9D0[];
 extern "C" const char lbl_805597DC[2];
 extern u32 lbl_8055DDB8;
@@ -7616,7 +7616,7 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
     const char* str = lbl_8031E9D0;
 
     if (lbl_8055DDC0 == 0) {
-        OSCreateAlarm(&lbl_80407790);
+        OSCreateAlarm(&gDebugConsoleHideAlarm);
         lbl_8055DDC0 = 1;
     }
 
@@ -7655,7 +7655,7 @@ void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
     }
 
     if (lbl_8055DDB8 != 0) {
-        OSAlarm* alarm = &lbl_80407790;
+        OSAlarm* alarm = &gDebugConsoleHideAlarm;
         OSCancelAlarm(alarm);
         OSSetAlarm(alarm, (u64)lbl_8055DDB8, (OSAlarmHandler)hideDebugConsole);
     }
