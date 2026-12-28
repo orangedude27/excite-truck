@@ -1,4 +1,12 @@
-//   Latest session log: getDriverSteeringValue readability finished via guarded edits
+//   Latest session log: getDriverSteeringValue -1.0f literal replaced with the
+//   existing gConstMinusOne extern (guarded edit, match kept): removes the
+//   duplicate `@893 = -1.0f` from the unit's .sdata2 diff. The 1.0f literal in
+//   the same function is REQUIRED (extern swap guard-rejected: changes the
+//   schedule), so `@892 = 1.0f` stays; `@729 = 0x00000000` source unknown
+//   (assembly tools stripped). Source of getDriverSteeringValue fully readable
+//   (DriverVTable layout class, shaped/lowerBound locals, block comment);
+//   readable flag/release still blocked by the tools bug, lease expires alone.
+//   Previous log: getDriverSteeringValue readability finished via guarded edits
 //   (local layout class Callback->DriverVTable, slot f21->isSteeringActive) and
 //   text_8017EB68_.c comment/extern tidy: removed ~15 stale duplicate block comments
 //   and the trailing duplicate extern block (all matches verified, file 2123->2084
