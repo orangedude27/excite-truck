@@ -1893,7 +1893,10 @@ typedef struct {
     WUDDevInfoSlot smpDevs[6];  /* WUD_MAX_DEV_ENTRY_FOR_SMP simple-pairing devices */
     u8 connectedNum;            /* 0x664: devices HID is talking to */
     u8 linkedNum;               /* 0x665: devices with a link up */
-    u8 pad1[0x22];              /* 0x666..0x687 */
+    u8 pad1[0xE];               /* 0x666..0x673 */
+    s32 allocFunc;              /* 0x674: SDK _wcb.allocFunc, buffer allocator callback */
+    s32 freeFunc;               /* 0x678: SDK _wcb.freeFunc, buffer deallocator callback */
+    u8 pad1b[0xC];              /* 0x67C..0x687 */
     s8 libStatus;               /* 0x688: WUD_LIB_STATUS_* (SDK 0x708) */
     u8 pad2[7];                 /* 0x689..0x68F */
     OSAlarm alarm;              /* 0x690: periodic WUD alarm (SDK 0x710) */
