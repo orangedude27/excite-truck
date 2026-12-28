@@ -41,10 +41,14 @@ extern long gMp3PathFormat;
 extern signed char gTrackMusicSongLoaded0;
 extern signed char gTrackMusicSongLoaded1;
 extern signed char gTrackMusicSongLoaded2;
+// Base names of the three built-in track-music songs: slot 0 copies into the
+// .bss buffer gTrackMusicSongNameBuf0, slots 1/2 are .sdata pointers to
+// "mus_postrace" and "mus_prerace". gTriedToLoadMsg is the "Tried to load %s!"
+// log string used when a song is first set up.
 extern char gTrackMusicSongNameBuf0[];
 extern char gTriedToLoadMsg[];
-extern long *gTrackMusicPostRaceSongName;
-extern long *gTrackMusicPreRaceSongName;
+extern char *gTrackMusicPostRaceSongName;
+extern char *gTrackMusicPreRaceSongName;
 extern int isResourceSetRegistered(int);
 extern void WaitForNamedResource(void);
 extern long openMp3Resource(long, long);
