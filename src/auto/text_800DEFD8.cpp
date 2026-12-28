@@ -1030,7 +1030,7 @@ block_241:
 }
 
 extern const char lbl_80320948[];
-extern u32 lbl_80559804;
+extern u32 sAssertFileFontH;
 #pragma small_data on
 namespace nw4hbm { namespace ut { struct CharStrmReader {
     /* ReadFunc: a 12-byte pointer-to-member-function (Font stores it at +4) */
@@ -1077,7 +1077,7 @@ nw4hbm::ut::CharStrmReader nw4hbm::ut::Font::GetCharStrmReader() const {
     }
     if (validStep5 == 0) {
         ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(
-            (const char *)&lbl_80559804, 0x75, lbl_80320948, font);
+            (const char *)&sAssertFileFontH, 0x75, lbl_80320948, font);
     }
 
     return nw4hbm::ut::CharStrmReader(*(nw4hbm::ut::CharStrmReader::ReadFunc *)((u8 *)font + 4));
