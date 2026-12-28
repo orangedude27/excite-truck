@@ -4007,7 +4007,7 @@ extern void *sdp_find_attribute(void *, u32, u32);
 extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 uuid_len, int nest_level);
 tSDP_RECORD *sdp_db_service_search(tSDP_RECORD *p_startRecord, tSDP_UUID_SEQ *p_uuidSeq);
 
-extern char lbl_80319F90[];
+extern char sSdpAddAttributeStr[];
 
 extern char lbl_80319FCC[];
 

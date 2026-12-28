@@ -4110,7 +4110,7 @@ extern BOOLEAN find_uuid_in_seq(UINT8 *p, UINT32 seq_len, UINT8 *p_uuid, UINT16 
 extern void *sdp_find_attribute(void *record, u32 firstId, u32 lastId);
 
 
-extern char lbl_80319F90[];
+extern char sSdpAddAttributeStr[];
 
 extern char lbl_80319FCC[];
 

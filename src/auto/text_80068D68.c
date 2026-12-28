@@ -26111,7 +26111,7 @@ BOOLEAN SDP_DeleteRecord(UINT32 handle) {
     return FALSE;
 }
 
-extern char lbl_80319F90[];
+extern char sSdpAddAttributeStr[];
 /* Add an attribute to a record of the SDP server database (stack/sdp/sdp_db.c):
    an attribute with this id is replaced, otherwise the new one is inserted where
    the record's sorted attribute list wants it and its big-endian value is copied
@@ -26168,7 +26168,7 @@ BOOLEAN SDP_AddAttribute(UINT32 handle, UINT16 attr_id, UINT8 attr_type,
             /* No room left in the pad: truncate the value to what fits. */
             if (sdp_cb_trace_level >= BT_TRACE_LEVEL_WARNING) {
                 ((void (*)(u32, void *, u32, u32))bteLogMsg2)(
-                    TRACE_LAYER_SDP | TRACE_TYPE_WARNING, lbl_80319F90, attr_len,
+                    TRACE_LAYER_SDP | TRACE_TYPE_WARNING, sSdpAddAttributeStr, attr_len,
                     SDP_BUILD_MAX_PAD_LEN - p_rec->free_pad_ptr); /* "SDP_AddAttribute: attr_len:%d too long. truncate to (%d)" */
             }
             attr_len = SDP_BUILD_MAX_PAD_LEN - p_rec->free_pad_ptr;
