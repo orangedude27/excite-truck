@@ -6,7 +6,7 @@
  *
  *   AXGetStudio      -> &sAXStudioState
  *   __AXGetStudio_8000D82C      -> &lbl_802FC200
- *   __AXGetStudio_800324C4      -> &lbl_80363BE0  (AXSTUDIOStorage)
+ *   __AXGetStudio_800324C4      -> &sAXStudioStorage  (AXSTUDIOStorage)
  *   __AXFXGetLfoSinTable_8003313C -> &lbl_80363C60
  *   __AXDSPInitCallback_800216B8 -> s_flag_2 = 2
  *   __AXDSPInitCallback_80031F90 -> s_flag_1 = 1
@@ -16,7 +16,7 @@
  * registered as DSP/init callbacks.  This TU stays unconfigured/review only.
  */
 
-extern u8 lbl_80363BE0[0x80];
+extern u8 sAXStudioStorage[0x80];
 extern u8 sAXStudioState[0x80];
 extern u8 lbl_802FC200[];
 extern u16 lbl_80363C60[];
@@ -34,7 +34,7 @@ void* __AXGetStudio_8000D82C(void) {
 }
 
 AXSTUDIO* __AXGetStudio_800324C4(void) {
-    return (AXSTUDIO*)&lbl_80363BE0;
+    return (AXSTUDIO*)&sAXStudioStorage;
 }
 
 s32* __AXFXGetLfoSinTable_8003313C(void) {

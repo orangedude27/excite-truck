@@ -14,8 +14,8 @@ typedef union {
     u8 reserve[0x80];
 } AXSTUDIOStorage;
 
-AXSTUDIOStorage lbl_80363BE0 ALIGN(32);
-#define __AXStudio (lbl_80363BE0.studio)
+AXSTUDIOStorage sAXStudioStorage ALIGN(32);
+#define __AXStudio (sAXStudioStorage.studio)
 
 /* Steps depop fade per frame, clamping the per-frame delta and writing the output delta. */
 void __AXDepopFadeMain(s32* all, s32* value, s16* depop) {
