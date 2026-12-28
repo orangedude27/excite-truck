@@ -39,11 +39,11 @@ extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, 
 extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(int, unsigned char);
 extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void *self, int release);
 extern "C" int clearChannelCallback(void *);
-extern "C" const char lbl_80328178[];
+extern "C" const char sUtCharWriterCpp[];
 extern "C" const char lbl_8032818C[];
 extern "C" unsigned char sCharWriterTexCache[];
 // Panic strings of the second nw4hbm "ut" library copy (built from ut_CharWriter.cpp).
-#define UT_CHARWRITER_CPP lbl_80328178 /* "ut_CharWriter.cpp" */
+#define UT_CHARWRITER_CPP sUtCharWriterCpp /* "ut_CharWriter.cpp" */
 #define UT_PTR_ERROR_MSG lbl_8032818C  /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
 // NW4HBM_ASSERT_VALID_PTR(this) as expanded in CharWriter.cpp: nw4hbm::db::Panic unless
 // the pointer lies in one of the Wii's mapped windows (MEM1, MEM2, IO, ...).
@@ -704,7 +704,7 @@ nw4hbm::ut::CharWriter::CharWriter() {
     if (validC000 == 0 && (addr & 0xFF800000U) != 0xC1000000U) validC100 = 0;
     if (validC100 == 0 && (addr & 0xF8000000U) != 0xD0000000U) validD000 = 0;
     if (validD000 == 0 && (addr & 0xFFFFC000U) != 0xE0000000U) validE000 = 0;
-    if (validE000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328178, 0x11C, lbl_8032818C, this);
+    if (validE000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x11C, lbl_8032818C, this);
     CW_ResetColorMapping(this);
     CW_CHECK_THIS(this, 0x163);
     *(int *)(self + 0x20) = 0;
@@ -744,7 +744,7 @@ extern "C" s32 freeRing3CppObjectIfDeleting(s32 object, s32 deleteFlag) {
 
 extern "C" void SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font(void *arg0, void *arg1) {
 #pragma opt_propagation off
-    const char *base = lbl_80328178;
+    const char *base = sUtCharWriterCpp;
     void *font = arg1;
     void *writer = arg0;
 
@@ -792,7 +792,7 @@ extern "C" void *GetFont__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328178, 0x97, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x97, lbl_8032818C, arg0);
     return *(void **)((char *)arg0 + 0x48);
 }
 
@@ -810,7 +810,7 @@ static inline Color4 GetFogColor_80101474() {
 #pragma opt_propagation off
 extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
     unsigned int arg0_int = (unsigned int)arg0;
-    char *base = (char *)lbl_80328178;
+    char *base = (char *)sUtCharWriterCpp;
     unsigned char sp20[4], sp1C[4], sp18[4], sp14[4], sp10[4], spC[4], sp8[4];
     unsigned int temp_r30;
     unsigned int temp_r3;
@@ -1083,7 +1083,7 @@ extern "C" void SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36n
     if (valid6 == 0 && (((unsigned int)charWriter & 0xFFFFC000U) != 0xE0000000U))
         valid5 = 0;
     if (valid5 == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328178, 0xEB, lbl_8032818C, charWriter);
+        Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0xEB, lbl_8032818C, charWriter);
     c0 = ((unsigned char *)color1)[0];
     c1 = ((unsigned char *)color1)[1];
     c2 = ((unsigned char *)color1)[2];
@@ -1105,7 +1105,7 @@ extern "C" void SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36n
 void nw4hbm::ut::CharWriter::SetGradationMode(GradationMode mode)
 {
   int new_var2;
-  const char *base = lbl_80328178;
+  const char *base = sUtCharWriterCpp;
   unsigned int top = ((unsigned int) this) & 0xFF000000U;
   unsigned char *self = (unsigned char *) this;
   int a = 1;
@@ -1316,7 +1316,7 @@ extern "C" float GetScaleH__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328178, 0x20A, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x20A, lbl_8032818C, arg0);
     return *(float *)((char *)arg0 + 0x24);
 }
 
@@ -1335,7 +1335,7 @@ extern "C" float GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328178, 0x21A, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x21A, lbl_8032818C, arg0);
     return *(float *)((char *)arg0 + 0x28);
 }
 
@@ -1350,7 +1350,7 @@ extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
         char msg1[0xE0];
         char msg2[0x100];
     };
-    const Strings *base = (const Strings *)lbl_80328178;
+    const Strings *base = (const Strings *)sUtCharWriterCpp;
     void *self = arg0;
 
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
@@ -1393,7 +1393,7 @@ extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801056A4(void *arg0) 
         virtual void f1();
         virtual int GetWidth() const;
     };
-    const char *base = lbl_80328178;
+    const char *base = sUtCharWriterCpp;
     void *self = arg0;
 
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
@@ -1435,7 +1435,7 @@ extern "C" float GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801058DC(void *arg0) 
         virtual void f2();
         virtual int GetWidth() const;
     };
-    const char (*base)[0x104] = (const char (*)[0x104])lbl_80328178;
+    const char (*base)[0x104] = (const char (*)[0x104])sUtCharWriterCpp;
     void *self = arg0;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     unsigned int top = (unsigned int)self & 0xFF000000U;
@@ -1485,7 +1485,7 @@ extern "C" unsigned char IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328178, 0x2E2, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x2E2, lbl_8032818C, arg0);
     return *(unsigned char *)((char *)arg0 + 0x43);
 }
 #pragma pop
@@ -1502,7 +1502,7 @@ extern "C" float GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(CharWriterFixed
 extern "C" double lbl_80561158;
 extern "C" float lbl_80561160;
 float nw4hbm::ut::CharWriter::Print(unsigned short character) {
-    const char *base = lbl_80328178;
+    const char *base = sUtCharWriterCpp;
     unsigned int thisVal = (unsigned int)this;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     unsigned int top = thisVal & 0xFF000000U;
@@ -1615,7 +1615,7 @@ extern "C" void GXLoadTexObj(void *, int);
 #pragma processor gekko
 void nw4hbm::ut::CharWriter::PrintGlyph(float x, float y, float z, const Glyph &glyph) {
     struct TexCache { int a; unsigned int b; int c, d; };
-    const char *base = lbl_80328178;
+    const char *base = sUtCharWriterCpp;
     unsigned int top0 = (unsigned int)this & 0xFF000000U;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     if (top0 != 0x80000000U && ((unsigned int)this & 0xFF800000U) != 0x81000000U) r10 = 0;

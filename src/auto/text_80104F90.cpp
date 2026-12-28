@@ -39,11 +39,11 @@ extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(int, unsigned char);
 extern int ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(int);
 extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void *, int);
 extern "C" int clearChannelCallback(void *);
-extern "C" const char lbl_80328178[];
+extern "C" const char sUtCharWriterCpp[];
 extern "C" const char lbl_8032818C[];
 extern "C" unsigned char sCharWriterTexCache[];
 // Panic strings of the second nw4hbm "ut" library copy (built from ut_CharWriter.cpp).
-#define UT_CHARWRITER_CPP lbl_80328178 /* "ut_CharWriter.cpp" */
+#define UT_CHARWRITER_CPP sUtCharWriterCpp /* "ut_CharWriter.cpp" */
 #define UT_PTR_ERROR_MSG lbl_8032818C  /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
 // NW4HBM_ASSERT_VALID_PTR(this) as expanded in CharWriter.cpp: nw4hbm::db::Panic unless
 // the pointer lies in one of the Wii's mapped windows (MEM1, MEM2, IO, ...).
@@ -319,7 +319,7 @@ nw4hbm::ut::CharWriter::CharWriter() {
     if (validC000 == 0 && (addr & 0xFF800000U) != 0xC1000000U) validC100 = 0;
     if (validC100 == 0 && (addr & 0xF8000000U) != 0xD0000000U) validD000 = 0;
     if (validD000 == 0 && (addr & 0xFFFFC000U) != 0xE0000000U) validE000 = 0;
-    if (validE000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328178, 0x11C, lbl_8032818C, this);
+    if (validE000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x11C, lbl_8032818C, this);
     CW_ResetColorMapping(this);
     CW_CHECK_THIS(this, 0x163);
     *(int *)(self + 0x20) = 0;
@@ -366,7 +366,7 @@ static inline Color4 GetFogColor_80101474() {
 void nw4hbm::ut::CharWriter::SetGradationMode(GradationMode mode)
 {
   int new_var2;
-  const char *base = lbl_80328178;
+  const char *base = sUtCharWriterCpp;
   unsigned int top = ((unsigned int) this) & 0xFF000000U;
   unsigned char *self = (unsigned char *) this;
   int a = 1;
@@ -577,11 +577,11 @@ extern "C" float GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328178, 0x21A, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x21A, lbl_8032818C, arg0);
     return *(float *)((char *)arg0 + 0x28);
 }
 
-extern const char lbl_80328178[0x400];
+extern const char sUtCharWriterCpp[0x400];
 #pragma opt_peephole off
 
 #pragma opt_peephole off
@@ -597,7 +597,7 @@ extern const char lbl_80328178[0x400];
 extern "C" double lbl_80561158;
 extern "C" float lbl_80561160;
 float nw4hbm::ut::CharWriter::Print(unsigned short character) {
-    const char *base = lbl_80328178;
+    const char *base = sUtCharWriterCpp;
     unsigned int thisVal = (unsigned int)this;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     unsigned int top = thisVal & 0xFF000000U;
@@ -651,7 +651,7 @@ extern "C" void GXLoadTexObj(void *, int);
 #pragma processor gekko
 void nw4hbm::ut::CharWriter::PrintGlyph(float x, float y, float z, const Glyph &glyph) {
     struct TexCache { int a; unsigned int b; int c, d; };
-    const char *base = lbl_80328178;
+    const char *base = sUtCharWriterCpp;
     unsigned int top0 = (unsigned int)this & 0xFF000000U;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     if (top0 != 0x80000000U && ((unsigned int)this & 0xFF800000U) != 0x81000000U) r10 = 0;
