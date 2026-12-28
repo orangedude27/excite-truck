@@ -25,7 +25,7 @@ typedef struct MotionPair {
 #define ZERO        kMotionZero /* 0.0f */
 #define HALF        kMotionHalf /* 0.5f */
 #define FOUR        kMotionFour /* 4.0f */
-#define TWO         lbl_805613C8 /* 2.0f */
+#define TWO         kMotionTwo /* 2.0f */
 #define NO_CROSSING lbl_805613CC /* -1.0f: no crossing time ahead */
 
 extern int motionStateCode;
@@ -49,7 +49,7 @@ void classifyMotionCrossingClamped();
 #pragma dont_inline reset
 
 extern float kMotionHalf;
-extern float lbl_805613C8;
+extern float kMotionTwo;
 extern float kCrossingTimeFloor;
 extern float kMotionFour, lbl_805613CC;
 extern double mslSqrt(float);
