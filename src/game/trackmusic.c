@@ -955,7 +955,7 @@ struct Dummy_80210904 {
   };
 #pragma cplusplus off
 extern long getCurrentIdentSlot(void);
-extern long lbl_8033C9BC[];
+extern long gTrackMusicLayoutName[];
 extern long lbl_8033C9C8[];
 extern long gTrackMusicResource;
 extern long gTrackMusicDashHandle;
@@ -966,7 +966,7 @@ extern long gTrackMusicCurrentSong;
 #define sTrackMusicHandle gTrackMusicDashHandle
 #define OverlayLayoutCreate createSaveObject
 #define sound_volume_open allocMixerVolumeHandle
-#define kTrackMusicLayoutName lbl_8033C9BC  /* "tmuslyt.val" */
+#define kTrackMusicLayoutName gTrackMusicLayoutName  /* "tmuslyt.val" */
 #define kTrackMusicSoundName lbl_8033C9C8   /* "TrkMusDash" */
     sTrackMusicResource = OverlayLayoutCreate(&kTrackMusicLayoutName[0]);
     sTrackMusicHandle = sound_volume_open(&kTrackMusicSoundName[0]);
