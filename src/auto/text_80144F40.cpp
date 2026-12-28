@@ -90,7 +90,7 @@ struct OverlayLayoutQueue {
 };
 extern OverlayLayoutQueue sOverlayLayoutQueue;
 extern char lbl_8032CEC8[];
-__declspec(section ".sdata") extern char lbl_80559E14[6];
+__declspec(section ".sdata") extern char sEndMarker[6];
 void Abend_Log(const char *);
 extern char sOVEditLayoutsFullMsg[];
 void drawScaledText(s32, s32, s32, f32, f32, f32);
@@ -577,7 +577,7 @@ extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
         offset += 0x20;
         i++;
     }
-    File_writef(output, lbl_80559E14); /* "end\r\n" */
+    File_writef(output, sEndMarker); /* "end\r\n" */
 }
 #pragma scheduling on
 /* Dump the "tabular art" table: write the section header and column names, then each
@@ -619,7 +619,7 @@ extern "C" void dumpArtTable(void *table, s32 outputHandle) {
         offset += 0x28;
         i++;
     }
-    File_writef(outputHandle, lbl_80559E14); /* "end\r\n" */
+    File_writef(outputHandle, sEndMarker); /* "end\r\n" */
 }
 #pragma scheduling on
 extern "C" void dumpTextSizeTable(void *table, s32 outputHandle) {
@@ -657,7 +657,7 @@ extern "C" void dumpTextSizeTable(void *table, s32 outputHandle) {
         offset += 0x1C;
         index++;
     }
-    File_writef(outputHandle, lbl_80559E14); /* "end\r\n" */
+    File_writef(outputHandle, sEndMarker); /* "end\r\n" */
 }
 #pragma use_lmw_stmw off
 /* Prints table/list debug info via formatted output (File_writef): header lines, each entry's (field+4, field+0) values, then "end". */
@@ -689,7 +689,7 @@ extern "C" void dumpGartSetTable(void *table, const char *outputHandle) {
         offset += 0xC;
         i++;
     }
-    File_writef((s32)outputHandle, lbl_80559E14); /* "end\r\n" */
+    File_writef((s32)outputHandle, sEndMarker); /* "end\r\n" */
 }
 #pragma dont_inline on
 /* Interpolate: value at x on the line through (x0,y0) and (x1,y1). */ extern "C" f32 lerpOnLineAtX(f32 x0, f32 x1, f32 y0, f32 y1, f32 x) {
@@ -2596,7 +2596,7 @@ extern char sTableInfoFmt[];
         dumpExtendedTextEntries(*(void **)((u8 *)object + 0x30), file);
         dumpTextSizeTable(*(void **)((u8 *)object + 0x34), file);
         dumpGartSetTable(*(void **)((u8 *)object + 0x3C), (const char *)file);
-        File_writef(file, lbl_80559E14);
+        File_writef(file, sEndMarker);
         closeFileHandle(&file);
     }
 }
