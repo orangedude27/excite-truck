@@ -1130,30 +1130,38 @@ void activateObstacleWithEvent(void *self, int **eventSink) {
 }
 
 #pragma push
+#pragma cplusplus on
 #pragma processor 750
-#pragma scheduling 750
+#pragma scheduling on
 #pragma use_lmw_stmw off
-void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int arg4)
+extern "C" void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int arg4)
 {
   extern float lbl_805624E8;
   extern int lbl_803357F0[];
   extern void applyForceAtPointWrapper(void *, void *, void *, int, int);
-  struct 
+  struct ImpactEvent
   {
     void *v;
     float a[3];
     float b[3];
     int c;
     int d;
-  } event;
+    ImpactEvent(const float *p1, const float *p2, int p3, int p4)
+    {
+      v = lbl_803357F0;
+      a[0] = p1[0];
+      a[1] = p1[1];
+      a[2] = p1[2];
+      b[0] = p2[0];
+      b[1] = p2[1];
+      b[2] = p2[2];
+      c = p3;
+      d = p4;
+    }
+  };
   float value;
   float scale;
   float squared;
-  float z2;
-  float y2;
-  register float x2;
-  float z;
-  float x;
   if ((arg3 >= 100) && ((*(((unsigned char *) arg0) + 0x220)) == 0))
   {
     value = *((float *) (((char *) arg0) + 0xD4));
@@ -1161,21 +1169,7 @@ void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int
     squared = scale * scale;
     if (PSVECDotProduct((Vec *) arg1, (Vec *) arg1) > squared)
     {
-      x = arg1[0];
-      z = arg1[1];
-      z = arg1[2];
-      x2 = arg2[0];
-      ;
-      z2 = arg2[2];
-      event.v = lbl_803357F0;
-      event.a[1] = z;
-      event.a[0] = x;
-      event.b[0] = x2;
-      event.b[2] = z2;
-      event.a[2] = z;
-      event.b[1] = arg2[1];
-      event.c = arg3;
-      event.d = arg4;
+      ImpactEvent event(arg1, arg2, arg3, arg4);
       ((void (*)(void *, void *)) activateObstacleWithEvent)(arg0, &event);
     }
   }
