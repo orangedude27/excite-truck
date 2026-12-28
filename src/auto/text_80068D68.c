@@ -19924,11 +19924,11 @@ s32 l2c_link_hci_qos_violation(u16 handle) {
     return 1;
 }
 
-void l2c_link_timeout(void *arg0) {
+void l2c_link_timeout(void *p_lcb) {
     /* Handle an L2CAP link timeout: flush queued packets and release the link in terminal states, or complete disconnect processing (callback/trace, security disconnect timer, or send pending packets). */
     extern char lbl_80318CB4[];
     extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
-    u8 *lcb = arg0;
+    u8 *lcb = p_lcb;
     void *p;
     int state = *(s32 *)(lcb + 4);
     if (state == 2 || state == 3 || state == 1 || state == 5) {
@@ -19938,7 +19938,7 @@ void l2c_link_timeout(void *arg0) {
             fn_80089E40(p, 3, 0);
             p = next;
         }
-        l2cu_release_lcb(arg0);
+        l2cu_release_lcb(p_lcb);
     }
     if (*(s32 *)(lcb + 4) == 4) {
         void (*cb)(int) = *(void (**)(int))(lcb + 0x54);
