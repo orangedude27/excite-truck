@@ -44,7 +44,7 @@ extern "C" void *findElementByName(const char *, void *);
 extern "C" char lbl_8032D0EC[];
 extern "C" char lbl_8032D0FC[];
 extern "C" {
-__declspec(section ".sdata") extern char lbl_80559E20[];
+__declspec(section ".sdata") extern char sInfoSectionName[];
 __declspec(section ".sdata") extern char lbl_80559E28[];
 __declspec(section ".sdata") extern char sArtSectionName[];
 __declspec(section ".sdata") extern char sTextSectionName[];
@@ -956,8 +956,8 @@ extern "C" void OVEditRemoveLayout(void *layoutPtr) {
         *(void **)(object + 0x28) = getQuietValueFile(valName);
         if (*(void **)(object + 0x28) != 0) {
             legacyTextCoords = 1;
-            if (((Config *)*(void **)(object + 0x28))->has(lbl_80559E20) != 0) {
-                void *properties = ((Config *)*(void **)(object + 0x28))->getObject(lbl_80559E20);
+            if (((Config *)*(void **)(object + 0x28))->has(sInfoSectionName) != 0) {
+                void *properties = ((Config *)*(void **)(object + 0x28))->getObject(sInfoSectionName);
                 legacyTextCoords = ((Properties *)properties)->set(lbl_80559E28, 1) < 1;
             }
             *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), sArtSectionName);
