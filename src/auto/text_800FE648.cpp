@@ -23,7 +23,7 @@ extern u8 sTaskThread[];
 extern u32 sndRandomSeed;
 #pragma push
 #pragma small_data off
-extern u8 lbl_803271B8[];
+extern u8 sndWavePacketListEmptyAssertMsg[];
 extern u8 sndWavePlayerCppFile[];
 extern u8 lbl_8032733C[];
 extern u8 utLinkListHeaderIsEmpty[];
@@ -859,7 +859,7 @@ extern "C" void Stop__Q36nw4hbm3snd10WavePlayerFv(void *arg0) {
     }
     if (*(volatile u32 *)((volatile u8 *)arg0 + 4) != 0)
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndWavePlayerCppFile, 0x162,
-                                     (const char *)lbl_803271B8);
+                                     (const char *)sndWavePacketListEmptyAssertMsg);
     *((u8 *)arg0 + 0x1F) = 0;
 }
 

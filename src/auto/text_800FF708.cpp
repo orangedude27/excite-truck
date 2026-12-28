@@ -23,7 +23,7 @@ extern u8 sTaskThread[];
 extern u32 sndRandomSeed;
 #pragma push
 #pragma small_data off
-extern u8 lbl_803271B8[];
+extern u8 sndWavePacketListEmptyAssertMsg[];
 extern u8 sndWavePlayerCppFile[];
 extern u8 lbl_8032733C[];
 extern u8 utLinkListHeaderIsEmpty[];
