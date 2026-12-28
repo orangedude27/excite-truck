@@ -513,7 +513,7 @@ extern void invalidateIndex(void *);
  * Finally it steps the record's segment indices back (+0x51 -= 1, +0x9E -= 2)
  * and clears the camera's three spline control points at +0x2708..+0x2728 so the
  * path restarts from the new key. */
-extern "C" void startNextCameraMove(void *arg0)
+extern "C" void startNextCameraMove(void *camera)
 {
   float __repair_temp_f8_temp_f3;
   struct 
@@ -558,7 +558,7 @@ extern "C" void startNextCameraMove(void *arg0)
   void *temp_r4_5;
   matrix = data.matrix;
   data.tag = -1;
-  temp_r4 = *((void **) (((char *) arg0) + 0x2700));
+  temp_r4 = *((void **) (((char *) camera) + 0x2700));
   temp_f8 = *((const float *) (((char *) temp_r4) + 0x2A));
   temp_f2 = *((const float *) (((char *) temp_r4) + 0x2E));
   temp_f1 = *((const float *) (((char *) temp_r4) + 0x32));
@@ -585,7 +585,7 @@ extern "C" void startNextCameraMove(void *arg0)
   matrix[2] = temp_f6 - temp_f10_2;
   matrix[5] = temp_f9 + temp_f10;
   matrix[8] = 1.0f - (temp_f5 + temp_f4);
-  temp_r4_2 = *((void **) (((char *) arg0) + 0x2700));
+  temp_r4_2 = *((void **) (((char *) camera) + 0x2700));
   data.vec[0] = *((const float *) (((char *) temp_r4_2) + 0x1E));
   data.vec[1] = *((const float *) (((char *) temp_r4_2) + 0x22));
   temp_f1_3 = *((const float *) (((char *) temp_r4_2) + 0x26));
@@ -595,8 +595,8 @@ extern "C" void startNextCameraMove(void *arg0)
   data.zero[2] = 0.0f;
   data.count = 0;
   invalidateIndex(&data.tag);
-  ((Fn801A6C14Dispatch *) arg0)->d21(matrix);
-  temp_r4_3 = *((void **) (((char *) arg0) + 0x2700));
+  ((Fn801A6C14Dispatch *) camera)->d21(matrix);
+  temp_r4_3 = *((void **) (((char *) camera) + 0x2700));
   *((int *) (((char *) temp_r4_3) + 0x9A)) = (int) (*((const int *) (((char *) temp_r4_3) + 0)));
   *((int *) (((char *) temp_r4_3) + 0x9E)) = (int) (*((const int *) (((char *) temp_r4_3) + 4)));
   *((unsigned char *) (((char *) temp_r4_3) + 0xA2)) = (unsigned char) (*((const unsigned char *) (((char *) temp_r4_3) + 8)));
@@ -682,7 +682,7 @@ extern "C" void startNextCameraMove(void *arg0)
   *((unsigned char *) (((char *) temp_r4_3) + 0xE1)) = (unsigned char) (*((const unsigned char *) (((char *) temp_r4_3) + 0x47)));
   *((unsigned char *) (((char *) temp_r4_3) + 0xE2)) = (unsigned char) (*((const unsigned char *) (((char *) temp_r4_3) + 0x48)));
   *((int *) (((char *) temp_r4_3) + 0xE3)) = (int) (*((const int *) (((char *) temp_r4_3) + 0x49)));
-  temp_r3 = *((void **) (((char *) arg0) + 0x2700));
+  temp_r3 = *((void **) (((char *) camera) + 0x2700));
   *((int *) (((char *) temp_r3) + 0x4D)) = (int) (*((const int *) (((char *) temp_r4_3) + 0x9A)));
   *((int *) (((char *) temp_r3) + 0x51)) = (int) (*((const int *) (((char *) temp_r4_3) + 0x9E)));
   *((unsigned char *) (((char *) temp_r3) + 0x55)) = (unsigned char) (*((const unsigned char *) (((char *) temp_r4_3) + 0xA2)));
@@ -770,20 +770,20 @@ extern "C" void startNextCameraMove(void *arg0)
   *((unsigned char *) (((char *) temp_r3) + 0x95)) = (unsigned char) (*((const unsigned char *) (((char *) temp_r4_3) + 0xE2)));
   data.prefix[1] = 0.0f;
   *((int *) (((char *) temp_r3) + 0x96)) = (int) (*((const int *) (((char *) temp_r4_3) + 0xE3)));
-  temp_r4_4 = *((void **) (((char *) arg0) + 0x2700));
+  temp_r4_4 = *((void **) (((char *) camera) + 0x2700));
   data.prefix[2] = 0.0f;
   *((int *) (((char *) temp_r4_4) + 0x51)) = (int) ((*((const int *) (((char *) temp_r4_4) + 0x51))) - 1);
-  temp_r4_5 = *((void **) (((char *) arg0) + 0x2700));
+  temp_r4_5 = *((void **) (((char *) camera) + 0x2700));
   *((int *) (((char *) temp_r4_5) + 0x9E)) = (int) ((*((const int *) (((char *) temp_r4_5) + 0x9E))) - 2);
-  *((float *) (((char *) arg0) + 0x2720)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x2724)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x2728)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x2714)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x2718)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x271C)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x2708)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x270C)) = 0.0f;
-  *((float *) (((char *) arg0) + 0x2710)) = 0.0f;
+  *((float *) (((char *) camera) + 0x2720)) = 0.0f;
+  *((float *) (((char *) camera) + 0x2724)) = 0.0f;
+  *((float *) (((char *) camera) + 0x2728)) = 0.0f;
+  *((float *) (((char *) camera) + 0x2714)) = 0.0f;
+  *((float *) (((char *) camera) + 0x2718)) = 0.0f;
+  *((float *) (((char *) camera) + 0x271C)) = 0.0f;
+  *((float *) (((char *) camera) + 0x2708)) = 0.0f;
+  *((float *) (((char *) camera) + 0x270C)) = 0.0f;
+  *((float *) (((char *) camera) + 0x2710)) = 0.0f;
 }
 #pragma cplusplus reset
 #pragma scheduling reset
