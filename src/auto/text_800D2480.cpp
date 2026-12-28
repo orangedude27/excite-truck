@@ -3995,7 +3995,7 @@ extern void* lbl_8055DDD4_ptr;
 extern void* debugConsoleHead;
 extern "C" s32 fn_800D3F94(void*, s32, s32, s32);
 extern u32 gDebugFramebufferInfo[];
-extern s32 lbl_8055DDC8;
+extern s32 gDebugFontInited;
 #pragma opt_tail_call on
 void DCStoreRange(const void *, u32);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
@@ -4036,7 +4036,7 @@ struct PanicStruct {
 /* Return whether the debug console's font system is initialized and has a framebuffer. */
 extern "C" s32 fn_800D2E14(void) {
     s32 ready = 0;
-    if (lbl_8055DDC8 != 0) {
+    if (gDebugFontInited != 0) {
         if (gDebugFramebufferInfo[0] != 0) {
             ready = 1;
         }
@@ -4287,7 +4287,7 @@ extern "C" s32 fn_800D3634(s32 arg0) {
 #define DST16(o) (*(u16 *)((u8 *)gDebugFramebufferInfo + (o)))
 #define COL8(o) (*(u8 *)((u8 *)lbl_80407BE8 + (o)))
 #define COL16(o) (*(u16 *)((u8 *)lbl_80407BE8 + (o)))
-    if (lbl_8055DDC8 == 0) {
+    if (gDebugFontInited == 0) {
         gDebugFramebufferInfo[0] = 0;
         DST16(8) = 0x280;
         DST16(10) = 0x1E0;
@@ -4304,7 +4304,7 @@ extern "C" s32 fn_800D3634(s32 arg0) {
         COL16(12) = 0x7F;
         COL16(14) = 0x3F;
         COL16(16) = 0x1F;
-        lbl_8055DDC8 = 1;
+        gDebugFontInited = 1;
     }
     fb = (u8 *)getCurrentFrameBuffer();
     if (fb == 0) {
