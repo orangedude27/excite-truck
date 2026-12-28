@@ -238,9 +238,9 @@ public:
       s32 mCount;
       u8 m54;
       u8 pad_55[0x23C];
-      f32 m250;
-      f32 m254;
-    s32 m258;
+              f32 m250;
+        f32 m254;      // hold timer: decays one frame per update
+      s32 m258;
     f32 m25c;
           s32 m260;
       s32 m264;
