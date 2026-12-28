@@ -1,5 +1,17 @@
 //   Session log (condensed; latest first):
-//   - This session: claim_readable handed out TIDY A FILE
+//   - This session: claim_readable handed out vfPathSplitDriveAndName
+//     (0x800B36C4, unit main/revolution/VF/pf_path_donor). Its real source is
+//     src/revolution/VF/pf_path_donor.c:486 VFiPFPATH_SplitPath (aliased by
+//     vf_et_aliases.h); already named with meaningful params, only missing a
+//     description comment. Adding the /** */ comment via edit_file was REJECTED
+//     by the same pre-existing whole-game link failure (multiply-defined in
+//     text_80039424.o) and undone. release_function/get_function/polish_function
+//     still fail 'missing target_function', so the claim cannot be released;
+//     let the lease expire to advance the queue. Trim recipe ranges re-verified
+//     current (375A8: 2237-2284 + 2 externs; 39424: 3227-3459 + 1 extern).
+//     USER ACTION still required: apply the two-file trim together outside
+//     the judged-edit guard (docs page rev 4), then readability edits can land.
+//   - Previous session: claim_readable handed out TIDY A FILE
 //     src/auto/text_801293B4_.c (linked, 6/6 matched, all functions already
 //     named + commented; only leftover fixes were a duplicated comment above
 //     writeAXDmaBuffer, a stale 'sAXDspInitFlag' comment inside
