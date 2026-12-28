@@ -232,7 +232,7 @@ static inline void transform_802AA25C(float *m, float *src, float *dst) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void fn_802AA25C(void *arg0, void *arg1, float farg0) {
+void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     Vec arr[2];
     Vec best[2];
     Vec v5C;
@@ -953,7 +953,7 @@ void updateStuntCarEffects(float deltaTime) {
     extern int getTrackCount(void);              /* object count */
     extern int GetCarSnapshot(int);               /* object pointer/data by index */
     extern void updateCarEffectExtents(unsigned int);     /* per-index setup using gCarEffectIdTable */
-    extern void fn_802AA25C(void *, void *, float);
+    extern void updateAirStreamTrail(void *, void *, float);
     extern void updateStunSparkEmitter(UnkAA9D4 *, void *, float);
     extern void updateEffectEntryFade(void *, void *, float);
     extern int gCarEffectEntries;                   /* base of per-object state entries (stride 0x108) */
@@ -970,7 +970,7 @@ loop:
     object = GetCarSnapshot(index);
     entryBase = gCarEffectEntries + entryOffset;
     updateCarEffectExtents(index);
-    fn_802AA25C((void *)entryBase, (void *)object, deltaTime);
+    updateAirStreamTrail((void *)entryBase, (void *)object, deltaTime);
     updateStunSparkEmitter((UnkAA9D4 *)entryBase, (void *)object, deltaTime);
     updateEffectEntryFade((void *)entryBase, (void *)object, deltaTime);
     entryOffset += 0x108;
