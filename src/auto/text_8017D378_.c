@@ -128,6 +128,11 @@ extern double mslSqrt(float);
 extern float randFloatInRange(int, float, float);
 extern void applyExternalImpulse(void *, int, int, float *, float *, int, int, void *, float);
 extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, floatBlastDownBias;
+#pragma cplusplus on
+/* A physics object (phob) as the blast sees it: only the "can this be pushed?"
+   query, which is vtable slot 15, is called. */
+struct PhysObject { virtual int a0(); virtual int a1(); virtual int a2(); virtual int a3(); virtual int a4(); virtual int a5(); virtual int a6(); virtual int a7(); virtual int a8(); virtual int a9(); virtual int a10(); virtual int a11(); virtual int a12(); virtual int a13(); virtual int isBlastable(); };
+#pragma cplusplus reset
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
