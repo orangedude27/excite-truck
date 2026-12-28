@@ -1377,7 +1377,7 @@ extern "C" void freeArrayWithCallback(s32, void *);
     }
 }
 
-extern "C" char lbl_8032D114[];
+extern "C" char sEditOprectsName[];
 extern "C" char lbl_8032D124[];
 extern "C" char sFieldMove[];
 extern "C" char sFieldResize[];
@@ -1386,7 +1386,7 @@ extern "C" char sFieldColorB[];
 extern "C" char sFieldColorA[];
 extern "C" f32 lbl_8056160C;
 extern "C" f32 lbl_80561610;
-extern "C" char lbl_8032D114[];
+extern "C" char sEditOprectsName[];
 extern "C" char lbl_8032D124[];
 extern "C" __declspec(section ".sdata") char dsaBufHeapName[];
 extern "C" __declspec(section ".sdata") char sFieldMove[];
@@ -1424,7 +1424,7 @@ extern "C" void fn_80146824(void *arg0) {
     register s32 size2C = n2C * 2;
     register unsigned size30 = n30 * 4 - n30;
     register s32 size34 = n34 * 4 - n34;
-    Data *data = (Data *)((AllocFn)operatorNew)(0x10, lbl_8032D114,
+    Data *data = (Data *)((AllocFn)operatorNew)(0x10, sEditOprectsName,
         n34, n30 * 4, n30, n2C);
     if (data != 0) {
         s32 total = size34 + size2C + size30 + 1;
