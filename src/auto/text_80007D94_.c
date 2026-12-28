@@ -27,7 +27,7 @@ typedef struct {
 extern RaceEventTable gRaceEvents;   /* global race-event table */
 extern EventNameEntry gEventNameTable[]; /* event-id/name table */
 extern const char s_cantFindEventTypeMsg[];
-extern const char lbl_80558998[1];
+extern const char sQuestionMark[1];
 extern const char s_unknownString[1];
 extern const char kInvalidEventName[1];
 void resetRaceEventBootstrap(void);
@@ -160,7 +160,7 @@ void releaseRaceEventConfig(void);
         entry++;
     }
     Abend_Panic(s_cantFindEventTypeMsg, eventId);
-    return lbl_80558998;
+    return sQuestionMark;
 }
 #pragma scheduling on
 /* Returns the display name for a race event type id from gEventNameTable; panics ("can't find event type") if the id is absent, falling back to "unknown". */ const char* getRaceEventDisplayName(u32 eventType) {
