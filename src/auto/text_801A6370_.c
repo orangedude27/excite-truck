@@ -95,6 +95,7 @@ extern void slerpQuat(int, void *, void *, float);
    "missing target_function" bug), so it could not be scored and was reverted to the
    recorded best form above.  Retry it only once a diff tool works; do not change the
    extern. */
+/* probe: guarded build check */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     cvt.w[0] = 0x43300000;
