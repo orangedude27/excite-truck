@@ -23000,8 +23000,8 @@ void RFCOMM_QoSViolationInd_800911DC(void) {
 
 void RFCOMM_DisconnectInd(u16 lcid, s32 result) {
     /* L2CAP disconnect indication for LCID: look up the port's multiplexer
-     * control block, answer the peer with L2CA_DisconnectRsp when the local
-     * side initiated (result), then dispatch the disconnect event (0xE) to
+     * control block, answer the peer with L2CA_DisconnectRsp when result is
+     * non-zero, then dispatch the disconnect event (0xE) to
      * the MX state machine, tracing misses by log level. */
     register char *messages = rfcLcidTraceStrs;
     s32 temp_r0 = lcid - 0x40;
