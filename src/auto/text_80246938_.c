@@ -1872,7 +1872,7 @@ extern int __cntlzw(unsigned int);
    the track image and the country label ("FIJI" for slot 0, otherwise "MEXICO"), tinting
    unselected art and text grey (0xC0202020); then eases the scroll offset field2C toward
    the selected index field28 by 5% per frame. */
-void fn_802491A8(const void *widget)
+void drawCupTiles(const void *widget)
 {
   cupTileWidget *tile = (cupTileWidget *)widget;
   int cupModel;
