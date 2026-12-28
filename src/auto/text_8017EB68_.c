@@ -1949,8 +1949,6 @@ extern "C" float getDriverSteeringValue(void *driver) {
 extern void centerControllerSteering(void);
 extern float lbl_80561C98;
 extern float lbl_80561C9C;
-/* Normalize the stat at +0x1C as (1.1 - 1.2 * value), then clamp to [0,1]
- * (gConstZero = 0.0f, gConstOne = 1.0f). */
 /* Convert the driver stat at +0x1C to a 0..1 factor as (1.1 - 1.2 * value), clamped (gConstZero = 0.0f, gConstOne = 1.0f). */ float driverStatToUnitFactor(void *driver) {
     float scaled = lbl_80561C98 - lbl_80561C9C * *(float *)((char *)driver + 0x1C);
     float clamped = gConstZero;
