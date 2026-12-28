@@ -970,7 +970,7 @@ extern "C" void spawnEffectObject(void *tableEntry, EffectEventParams *params) {
         end[1] = endY;
         end[2] = endZ;
         TargetObj *obj = *(TargetObj **)((char *)tableEntry + 0x70);
-        int spreadKind = params->unk_0x18;
+        int spreadKind = params->spawnKind;
         end[0] = endX;
         obj->call(start, end, spreadKind, -1);
     }
