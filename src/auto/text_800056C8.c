@@ -1875,7 +1875,6 @@ u32 arenaIntroOverlayOwnsScreen(void) { return 1; }
 
 extern u8 sArenaIntroOverlayName[];
 /* Return this overlay's class-name string, "ArenaIntroOverlay". */ void *getArenaIntroOverlayClassName(void) {
-    /* Return this overlay's class-name string, "ArenaIntroOverlay". */
     return sArenaIntroOverlayName;
 }
 
