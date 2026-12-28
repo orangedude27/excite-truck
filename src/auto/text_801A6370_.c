@@ -108,8 +108,22 @@
 //   +152s): do NOT call claim_function while the stale claim is held. Docs channels empty (facts_to_write: all on pages;
 //   pages_to_check: empty). Next: poll claim_readable (harmless) until it
 //   succeeds; note that even a fresh claim cannot be scored or released while
-//   the arg-stripping bug persists — the user must fix the harness or clear
-//   claim 44f6d7a90356b90350a3afcb manually.
+    //   the arg-stripping bug persists — the user must fix the harness or clear
+    //   claim 44f6d7a90356b90350a3afcb manually.
+    //   SESSION (latest): get_candidate/release_function/get_claims-as-tool still
+    //   strip target_function. claim_readable polled 6x, all refused, expires_at
+    //   1798476768.618519 unchanged (no renewal — polling safe); lease still live.
+    //   KEY FINDING: file_status "still to do X (N insns)" is the FUNCTION SIZE,
+    //   not a diff count — it gives NO feedback for iterating variants, so the
+    //   edit_file+file_status "oracle" of proposal #4294968025 does NOT work for
+    //   scoring; do not blind-edit ticksToSeconds. Also confirmed from
+    //   .decomp/diagnostics/m2c-screen/functions/2149213072/candidate.c: the
+    //   plain form `return secondsPerTick * (float)(nowTick - startTick);`
+    //   compiles to the target's exact idiom (subf/xoris 0x8000/lis 0x4330/
+    //   stw pair/lfd/fsubs/fmuls, NO frsp); the only diffs are the locally
+    //   pooled bias (@8@sda21 vs extern lbl_80562420) and scheduler order.
+    //   Next: poll claim_readable (harmless) until it succeeds, then score the
+    //   in-file union variant (rev bcf5962e) vs the 89 baseline and release.
 //   SESSION (latest): get_candidate, get_function, release_function,
 //   compile_patch, get_search_brief and find_similar ALL still fail with
 //   "missing target_function" (compile_patch/get_search_brief/find_similar
