@@ -1,4 +1,16 @@
 //   Session log (condensed; latest first):
+//   - This session: claim_readable again handed out vfPathSplitDriveAndName
+//     (0x800B36C4, unit main/revolution/VF/pf_path_donor); the function-scoped
+//     tools still fail 'missing target_function' (release_function retested and
+//     refused), so the claim cannot be released — lease will expire and the
+//     queue advance. The whole-game link is STILL broken by the untrimmed dump
+//     units src/auto/text_800375A8.c / src/auto/text_80039424.c, so no linked-
+//     unit edit can land; no linked-unit edit was attempted. Trim-recipe line
+//     ranges re-verified current (375A8: keep 2237-2284 + 2 externs; 39424:
+//     keep 3227-3459 + 1 extern; surplus fn_800393D4 at 3206-3219 deleted with
+//     the dump). USER ACTION still required: apply the two-file trim together
+//     outside the judged-edit guard (docs page rev 4); readability work on
+//     linked units resumes once the link is green.
 //   - This session: claim_readable handed out vfPathSplitDriveAndName
 //     (0x800B36C4, unit main/revolution/VF/pf_path_donor). Its real source is
 //     src/revolution/VF/pf_path_donor.c:486 VFiPFPATH_SplitPath (aliased by
