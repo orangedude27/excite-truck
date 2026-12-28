@@ -1352,6 +1352,9 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
 /* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */
 /* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */ void vec3DotProduct(void) { PSVECDotProduct(); }
 
+/* Rate-limited lerp of one 3D vector toward another: step = min(1, 4.1 * t),
+ * out = a + step * (b - a), per component. The first parameter is unused (an
+ * artifact of the original call site). */
 void approachVector3(void *unused, float *out, float *a, float *b, float t)
 {
   float bx;
@@ -1369,17 +1372,17 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   float pz;
   float ry;
   float rz;
-  float max;
-  float scale;
+  float step;
+  float rate;
   do {
-  max = sUnitFloat;
-  scale = sVectorApproachRate * t;
-  max = (max < scale) ? (max) : (scale);
+  step = sUnitFloat;
+  rate = sVectorApproachRate * t;
+  step = (step < rate) ? (step) : (rate);
   } while (0);
   bx = b[0]; ax = a[0]; by = b[1];
   dx = ((float) bx) - ax;
   ay = a[1]; bz = b[2]; dy = by - ay; az = a[2];
-  px = max * dx; dz = bz - az; py = max * dy; rx = (ax) + (px); pz = max * dz;
+  px = step * dx; dz = bz - az; py = step * dy; rx = (ax) + (px); pz = step * dz;
   ry = ay + py; out[0] = rx;
   ;
   out[1] = ry; out[2] = az + pz;
