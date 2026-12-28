@@ -5,6 +5,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Game mechanics
 
 - [2D icon panels (art panels): the 0x28-byte style record, screen mapping, mode-2 draw list](2d-icon-panels-art-panels-the-0x28-byte-style-record-screen.md)
+- [Action sequences: actseq.val and the \*\_ASE elements](action-sequences-actseq-val-and-the-ase-elements.md)
 - [AI driver control](ai-driver-control.md)
 - [AXFX exponential reverb (REVERBHI\_EXP)](axfx-exponential-reverb-reverbhi-exp.md)
 - [Ball bodies: allocation, spawn, follow modes, stepping and destruction](ball-bodies-allocation-spawn-follow-modes-stepping-and-destr.md)

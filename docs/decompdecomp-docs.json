@@ -61,6 +61,93 @@
     }
    }
   },
+  "action-sequences-actseq-val-and-the-ase-elements": {
+   "title": "Action sequences: actseq.val and the *_ASE elements",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/action-sequences-actseq-val-and-the-ase-elements.md",
+   "updated_at": 1798468086.4683762,
+   "open_to_agents": true,
+   "sha256": "55a1db2de6cd5b695396cb4c1e068bb772ccaed52d8930fb73bd8197079cc515",
+   "cites": {
+    "ActionSequence_load": {
+     "code": "",
+     "matched": true
+    },
+    "applyMorphGroupWeight": {
+     "code": "",
+     "matched": true
+    },
+    "getWorldMorphAseState": {
+     "code": "",
+     "matched": true
+    },
+    "initCameraShakeASE": {
+     "code": "",
+     "matched": true
+    },
+    "initSoundEffectASE": {
+     "code": "",
+     "matched": true
+    },
+    "initTrackEffectASE": {
+     "code": "",
+     "matched": true
+    },
+    "initWorldMorphAse": {
+     "code": "",
+     "matched": true
+    },
+    "raceStartResolveAseLinks": {
+     "code": "",
+     "matched": true
+    },
+    "resetActionSequence": {
+     "code": "",
+     "matched": true
+    },
+    "resetWorldMorphAse": {
+     "code": "",
+     "matched": true
+    },
+    "resolveAllAseElementLinks": {
+     "code": "",
+     "matched": true
+    },
+    "resolveAseElementLinks": {
+     "code": "",
+     "matched": true
+    },
+    "restoreWorldMorphAse": {
+     "code": "",
+     "matched": true
+    },
+    "setMorphAudioWeight": {
+     "code": "",
+     "matched": true
+    },
+    "startTrackEffectASE": {
+     "code": "",
+     "matched": true
+    },
+    "startWorldMorphAse": {
+     "code": "",
+     "matched": true
+    },
+    "stepWorldMorphAse": {
+     "code": "",
+     "matched": true
+    },
+    "updateActionSequence": {
+     "code": "",
+     "matched": true
+    },
+    "updateTrackEffectASE": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "ai-driver-control": {
    "title": "AI driver control",
    "topic": "mechanics",
