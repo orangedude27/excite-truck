@@ -4284,7 +4284,7 @@ extern char sRfcPortTimerStartStr[];
 extern void rfc_port_timer_start(void *port, u16 timeout);
 
 
-extern char lbl_80319F04[];
+extern char sRfcPortTimerStopStr[];
 extern void rfc_port_timer_stop(void *port);
 
 

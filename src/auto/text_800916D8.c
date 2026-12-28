@@ -4705,7 +4705,7 @@ extern char sRfcTimerStopStr[];
 
 extern char sRfcPortTimerStartStr[];
 
-extern char lbl_80319F04[];
+extern char sRfcPortTimerStopStr[];
 
 /* ---- tPORT / tRFC_MCB fields the credit handling reads ---------------------
  * port_int.h is not part of this unit, so the fields are named here at the

@@ -25373,11 +25373,11 @@ void rfc_port_timer_start(void *port, u16 timeout) {
     btu_start_timer(portTimer, 0xC, timeout);
 }
 
-extern char lbl_80319F04[];
+extern char sRfcPortTimerStopStr[];
 void rfc_port_timer_stop(void *port) {
     /* Stop the RFCOMM port's timer, logging the trace event when enabled. */
     if (lbl_803C4828[0x414] >= 4) {
-        bteLogMsg0(0x90003, lbl_80319F04);
+        bteLogMsg0(0x90003, sRfcPortTimerStopStr);
     }
     removeTimerFromBtuQueue((u8 *)port + 0x70);
 }
