@@ -5,7 +5,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...)
 extern "C" const char sWindowFrameLayoutTable[];
 extern "C" f32 sLytZeroFloat;
 extern "C" const f64 sIntToDoubleMagic;
-extern "C" const f64 lbl_80560EF8;
+extern "C" const f64 sIntToDoubleMagicR;
 extern "C" s32 IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(void *, u8);
 extern "C" void SetVertexFormat__Q34nw4r3lyt6detailFbUc(s32, u8);
 extern "C" void DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPA4_CQ34nw4r4math4VEC2PCQ34nw4r2ut5ColorUc(f32 *, f32 *, u8, f32 (*)[], s32, u8);
