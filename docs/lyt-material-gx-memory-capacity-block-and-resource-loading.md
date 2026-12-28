@@ -22,7 +22,7 @@ Two bitfield structs of the same shape track the block:
   `SetTevStageNum`, `SetIndStageNum` lower the corresponding count.
 
 The one-bit capacity flags are exposed as standalone getters; the ROM emits each as its
-own 3-instruction symbol, e.g. [lyt\_Material\_IsAlphaCompareCap](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[lyt_Material_IsAlphaCompareCap]]") returns
+own 3-instruction symbol, e.g. [IsAlphaCompareCap\_\_Q36nw4hbm3lyt8MaterialCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[IsAlphaCompareCap__Q36nw4hbm3lyt8MaterialCFv]]") returns
 `mGXMemCap.alpComp` (likewise `HasAlphaCompare`, `IsBlendModeCap`, …).
 `InitBitGXNums` zeroes one struct; `Init` also resets the default TEV colors (black in
 reg 0, white in regs 1–2), `mbUserAllocated = false` and `mpGXMem = NULL`.

@@ -29,17 +29,17 @@ back to back at `0x800D8720`-`0x800D87A3`, immediately before `__as__Q36nw4hbm3l
 
 | address | recorded symbol | header method |
 | --- | --- | --- |
-| `0x800D8720` | [getTexMapNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexMapNum]]") | `GetTexMapNum` |
+| `0x800D8720` | [[getTexMapNum]] | `GetTexMapNum` |
 | `0x800D872C` | [getTexSrtNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexSrtNum]]") | `GetTexSRTNum` |
 | `0x800D8738` | [getTexCoordGenNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexCoordGenNum]]") | `GetTexCoordGenNum` |
-| `0x800D8744` | [getChanCtrlNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getChanCtrlNum]]") | `GetChanCtrlNum` |
+| `0x800D8744` | [[getChanCtrlNum]] | `GetChanCtrlNum` |
 | `0x800D8750` | [getMatColNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getMatColNum]]") | `GetMatColNum` |
 | `0x800D875C` | [hasTevSwapTable](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[hasTevSwapTable]]") | `HasTevSwapTable` |
-| `0x800D8768` | [hasAlphaCompare](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[hasAlphaCompare]]") | `HasAlphaCompare` |
+| `0x800D8768` | [[hasAlphaCompare]] | `HasAlphaCompare` |
 | `0x800D8774` | [hasBlendMode](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[hasBlendMode]]") | `HasBlendMode` |
-| `0x800D8780` | [getIndTexSrtNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getIndTexSrtNum]]") | `GetIndTexSRTNum` |
+| `0x800D8780` | [[getIndTexSrtNum]] | `GetIndTexSRTNum` |
 | `0x800D878C` | [getIndTexStageNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getIndTexStageNum]]") | `GetIndTexStageNum` |
-| `0x800D8798` | [getTevStageNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTevStageNum]]") | `GetTevStageNum` |
+| `0x800D8798` | [[getTevStageNum]] | `GetTevStageNum` |
 
 `resolve_addresses` reports each of them as a function entry with **no symbol-table name**
 (`symbols: []`) and only the app-discovered candidate entry; their stored "matching C" is the empty
