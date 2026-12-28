@@ -7,7 +7,7 @@ extern unsigned int lbl_8055E0F0;
 extern unsigned int lbl_8055E0F4;
 #pragma scheduling 603
 /* .ctors initializer: registers the object at lbl_8055E0E8 with fn_8000D838,
-    then stores the two 32-bit fields (0x7F000000 at E0F4, 0xFFFF0000 at E0F0). */
+     then stores its two 32-bit fields (0x7F000000 at E0F4, 0xFFFF0000 at E0F0). */
 unsigned int initColorDefaults55E0E8(void) {
     unsigned int *p = &lbl_8055E0F0;
     fn_8000D838(&lbl_8055E0E8);
