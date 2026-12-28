@@ -534,7 +534,7 @@ extern s32 fn_8002F72C(void*,const void*);
 extern u16 fn_8002F768(s32*);
 extern f32 GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(s32);
 extern f32 sFltZero;
-extern const char sLytTextBoxMsgs[],sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],lbl_80320B48[];
+extern const char sLytTextBoxMsgs[],sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 struct Context { s32 writer,str; u32 x,y; s32 flags; } context;
@@ -825,7 +825,7 @@ f32 rect[4];
         var_r6_7 = 1;
     }
     if (var_r6_7 == 0) {
-        ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
+        ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileCharStrmReaderHCursor, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     var_r26 = fn_8002F768(&reader.cursor);
     temp_f27 = sFltZero;
@@ -1018,7 +1018,7 @@ block_241:
             var_r3_8 = 1;
         }
         if (var_r3_8 == 0) {
-            ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
+            ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileCharStrmReaderHCursor, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
         }
         var_r26 = fn_8002F768(&reader.cursor);
         saved.left = *(f32*)(((s32)arg0_ptr) + 0);
