@@ -22,14 +22,11 @@ __declspec(section ".sdata") extern int lbl_8055F810;
 #pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_802A086C(void) {
-    unsigned char *base = gTrackEffectTable;
-    unsigned int *p;
     fn_8000D838(&lbl_8055F810);
-    fn_8002F53C(base, &noopTrackEffectTableReset, 0, 0x78, 0x40);
-    p = (unsigned int *)(base + 0x4B0C);
-    *p = (unsigned int)(p + 3);
-    p[2] = 0x100;
-    p[1] = 0;
-    __register_global_object(p, &resetAndFreeGlobalObject, base + 0x4B00);
+    fn_8002F53C(gTrackEffectTable, &noopTrackEffectTableReset, 0, 0x78, 0x40);
+    sTrackEffectBuffer.data = sTrackEffectBuffer.inlineBuffer;
+    sTrackEffectBuffer.capacity = 0x100;
+    sTrackEffectBuffer.length = 0;
+    __register_global_object(&sTrackEffectBuffer, &resetAndFreeGlobalObject, sTrackEffectDtorLink);
 }
 #pragma pop
