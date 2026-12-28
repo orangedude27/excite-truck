@@ -12,8 +12,8 @@ extern unsigned int lbl_8055E0F4;
    and returns the latter. */
 unsigned int initColorDefaults55E0E8(void) {
     fn_8000D838(&lbl_8055E0E8);
-    lbl_8055E0F0 = 0xFFFF0000;
     lbl_8055E0F4 = 0x7F000000;
+    lbl_8055E0F0 = 0xFFFF0000;
     return 0xFFFF0000;
 }
 
