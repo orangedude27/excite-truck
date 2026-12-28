@@ -521,7 +521,7 @@ extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" int lbl_8055CC60, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
 extern "C" float lbl_8055CC6C;
-extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
+extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
     f32 __repair_pin_1 = 255.0f; f32 __repair_pin_0 = 0.125f;
     struct LocalHelper {
         static inline int roundInt(float x) {
@@ -571,7 +571,7 @@ extern "C" void fn_802AAD5C(int arg0, int arg1, int arg2) {
     DrawList_RestoreNormalMode();
 }
 #pragma pop
-/* Reserved per-object draw step in the stunt-car effect pass: drawCarEffects calls it between the air-stream trail (fn_802AAD5C) and the entry-puff quads (fn_802AAF04) for every object, but it draws nothing in this build. */ void reservedCarEffectDrawStep(int drawList, int entry, int object) {}
+/* Reserved per-object draw step in the stunt-car effect pass: drawCarEffects calls it between the air-stream trail (drawAirStreamTrail) and the entry-puff quads (fn_802AAF04) for every object, but it draws nothing in this build. */ void reservedCarEffectDrawStep(int drawList, int entry, int object) {}
 
 extern int lbl_8055CC64;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, sUnity;
@@ -991,7 +991,7 @@ check:
     extern int getTrackCount(void);              /* number of active objects */
     extern int GetCarSnapshot(int);               /* object pointer by index (stride 0x160) */
     extern int DrawList_getCurrentMatrix(void);              /* current draw list */
-    extern void fn_802AAD5C(int, int, int);    /* draw the air-stream trail (airstrm.tex) */
+    extern void drawAirStreamTrail(int, int, int);    /* draw the air-stream trail (airstrm.tex) */
     extern void reservedCarEffectDrawStep(int, int, int);    /* reserved draw step (empty) */
     extern void fn_802AAF04(int, int, int);    /* draw the entry-puff quads (entrypuff.tex) */
     extern int gCarEffectEntries;                   /* base of per-object effect entries (stride 0x108) */
@@ -1001,7 +1001,7 @@ check:
     for (i = 0; i < count; i++) {
         int object = GetCarSnapshot(i);
         int entry = gCarEffectEntries + i * 0x108;
-        fn_802AAD5C(drawList, entry, object);
+        drawAirStreamTrail(drawList, entry, object);
         reservedCarEffectDrawStep(drawList, entry, object);
         fn_802AAF04(drawList, entry, object);
     }
