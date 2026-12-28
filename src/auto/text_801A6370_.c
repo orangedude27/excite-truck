@@ -58,6 +58,11 @@
 //   session: poll claim_readable (harmless) until it succeeds, then score rev
 //   bcf5962e27109ce6244d vs the 89 baseline and release with notes. Docs
 //   channels still empty (facts_to_write, pages_to_check, file_status unchanged).
+//   SESSION 1798475xxx (latest): get_candidate, get_function, get_assembly,
+//   release_function and claim_readable all still fail; expires_at unchanged
+//   (1798475238.033643) across refusals — polling confirmed harmless. Docs
+//   channels empty. Lease still live at session end; keep polling claim_readable
+//   until it succeeds, then score rev bcf5962e27109ce6244d vs the 89 baseline.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
