@@ -3884,7 +3884,7 @@ done:
 extern f32 *GXInitLightAttnA_80144B44(void *, f32, f32, f32);
 extern s32 setDrawListColor(s32);
 extern s32 setLightAmbientColor(s32);
-extern void fn_801533E8(void *, f32 *);
+extern void orientTargetModelInstances(void *, f32 *);
 extern void drawTargetModelInstances(void *, s32, s32);
 extern double cos(double);
 extern double sin(double);
@@ -3894,7 +3894,7 @@ extern f32 sTwoPi;
 extern void noopGXLightInit(s32 *);
 /** Draws one hi-score target entry's visual. The entry's first three floats are its
  * position; the mode word at +0x38 selects the style. Mode 3 orients the shared target
- * model instances with the entry's +0xB8 matrix (fn_801533E8) after setting a GX light
+ * model instances with the entry's +0xB8 matrix (orientTargetModelInstances) after setting a GX light
  * attention at the position. Mode 4 draws the shared spinning model (sTargetSpinModel)
  * at the position raised by 1.25, spinning about Y once every two game seconds, with
  * the entry colour as draw-list colour and ambient light off. Any other mode draws
@@ -3913,7 +3913,7 @@ void drawHiScoreTargetEntry(void *entry, s32 color) {
     if (mode == 3) {
         lightInitSlot = color;
         noopGXLightInit(&lightInitSlot);
-        fn_801533E8(GXInitLightAttnA_80144B44(&lightPos,
+        orientTargetModelInstances(GXInitLightAttnA_80144B44(&lightPos,
             *(f32 *)base, *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)),
             *(f32 **)((u8 *)base + 0xB8));
         return;
@@ -4226,7 +4226,7 @@ extern f32 lbl_8056163C, lbl_80561648, sOneScale, lbl_805616B8;
 #pragma push
 #pragma inline_depth(8)
 #pragma dont_inline off
-void fn_801533E8(void *arg0, f32 *arg1) {
+void orientTargetModelInstances(void *arg0, f32 *arg1) {
     Matrix801533E8 values, mat;
     f32 bounds[6], center[3], out[3];
     u32 w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11;
