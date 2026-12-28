@@ -2939,12 +2939,12 @@ extern float sMinusOne, sFramesPerSecond;
  * morph-group name or the "morph_index" source-table index, read the "length"/"delay" keys
  * (seconds, scaled by the 59.94 fps constant) and the "start_t"/"end_t" blend values, mark it
  * active and finish it. Returns 1 on success, 0 (with an Abend_Log message) on bad config. */
-extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
+extern "C" int initWorldMorphAse(void *element, void *config) {
     extern void Abend_Log(char *);
-    struct Manager { virtual void v0(); virtual int has(char *); virtual void v2(); virtual const char *name(char *); virtual void v4(); virtual int number(char *); virtual void v6(); virtual void v7(); virtual float value(char *, float); };
-    struct ManagerAlt { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual float value(char *); };
-    struct OutputBase { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void finish(); };
-    struct Output : OutputBase {
+    struct AseConfig { virtual void v0(); virtual int has(char *); virtual void v2(); virtual const char *name(char *); virtual void v4(); virtual int number(char *); virtual void v6(); virtual void v7(); virtual float value(char *, float); };
+    struct AseConfigAlt { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual float value(char *); };
+    struct ElementBase { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void finish(); };
+    struct ElementInit : ElementBase {
         void *morphGroup;
         int index;
         int length;
@@ -2954,46 +2954,46 @@ extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
         int pad[3];
         int active;
     };
-    char *base = &lbl_80338460;
-    const char *name;
-    int index;
-    float value;
-    ((Output *)arg0)->morphGroup = 0;
-    ((Output *)arg0)->index = -1;
-    if (((Manager *)arg1)->has(base + 0x994)) {
-        name = ((Manager *)arg1)->name(base + 0x994);
-        ((Output *)arg0)->morphGroup = findMorphGroupByName(name);
-        if (((Output *)arg0)->morphGroup == 0) {
-            ((void (*)(const char *, ...))Abend_Log)(base + 0x9A0, name);
+    char *base = &lbl_80338460; /* ASE string pool: key names and log messages */
+    const char *groupName;
+    int morphIndex;
+    float seconds;
+    ((ElementInit *)element)->morphGroup = 0;
+    ((ElementInit *)element)->index = -1;
+    if (((AseConfig *)config)->has(base + 0x994)) { /* "mgroup_name" */
+        groupName = ((AseConfig *)config)->name(base + 0x994);
+        ((ElementInit *)element)->morphGroup = findMorphGroupByName(groupName);
+        if (((ElementInit *)element)->morphGroup == 0) {
+            ((void (*)(const char *, ...))Abend_Log)(base + 0x9A0, groupName);
             return 0;
         }
     } else {
-        if (!((Manager *)arg1)->has(base + 0x9E0)) {
+        if (!((AseConfig *)config)->has(base + 0x9E0)) { /* "morph_index" */
             ((void (*)(const char *, ...))Abend_Log)(base + 0x9EC);
             return 0;
         }
-        index = ((Manager *)arg1)->number(base + 0x9E0);
-        ((Output *)arg0)->index = index;
-        if (index < 0) {
-            ((void (*)(const char *, ...))Abend_Log)(base + 0xA40, index);
+        morphIndex = ((AseConfig *)config)->number(base + 0x9E0);
+        ((ElementInit *)element)->index = morphIndex;
+        if (morphIndex < 0) {
+            ((void (*)(const char *, ...))Abend_Log)(base + 0xA40, morphIndex);
             return 0;
         }
-        if (index >= 0x4B) {
-            ((void (*)(const char *, ...))Abend_Log)(base + 0xA90, index, 0x4B);
+        if (morphIndex >= 0x4B) {
+            ((void (*)(const char *, ...))Abend_Log)(base + 0xA90, morphIndex, 0x4B);
             return 0;
         }
     }
-    value = ((Manager *)arg1)->value(&sLengthKey, sMinusOne);
-    if (value < 0.0f) return 0;
-    ((Output *)arg0)->length = (int)(sFramesPerSecond * value);
-    value = ((Manager *)arg1)->value(&sDelayKey, 0.0f);
-    ((Output *)arg0)->delay = (int)(sFramesPerSecond * value);
-    ((Manager *)arg1)->value(base + 0xAD8, 0.0f);
-    ((Output *)arg0)->startVal = ((ManagerAlt *)arg1)->value(&sStartTKey);
-    ((Manager *)arg1)->value(base + 0xAE4, 1.0f);
-    ((Output *)arg0)->endVal = ((ManagerAlt *)arg1)->value(&sEndTKey);
-    ((Output *)arg0)->active = 1;
-    ((Output *)arg0)->finish();
+    seconds = ((AseConfig *)config)->value(&sLengthKey, sMinusOne);
+    if (seconds < 0.0f) return 0;
+    ((ElementInit *)element)->length = (int)(sFramesPerSecond * seconds);
+    seconds = ((AseConfig *)config)->value(&sDelayKey, 0.0f);
+    ((ElementInit *)element)->delay = (int)(sFramesPerSecond * seconds);
+    ((AseConfig *)config)->value(base + 0xAD8, 0.0f); /* "position_1": read, unused */
+    ((ElementInit *)element)->startVal = ((AseConfigAlt *)config)->value(&sStartTKey);
+    ((AseConfig *)config)->value(base + 0xAE4, 1.0f); /* "position_2": read, unused */
+    ((ElementInit *)element)->endVal = ((AseConfigAlt *)config)->value(&sEndTKey);
+    ((ElementInit *)element)->active = 1;
+    ((ElementInit *)element)->finish();
     return 1;
 }
 #pragma cplusplus reset
