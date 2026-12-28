@@ -1,4 +1,10 @@
 //   Session log (condensed; latest first):
+//   - This session: harness bug re-confirmed (get_candidate, release_function with
+//     live token ce7e599a0c9b3a618a2a717b both fail 'missing target_function').
+//     Probe comment-edit on LINKED src/game/homebutton2.c REJECTED with the same
+//     multiply-defined text_80039424.o errors — whole-game link still red (dump
+//     units untrimmed). ticksToSeconds lease still held, claim_readable refused.
+//     Rev bcf5962e27109ce6244d remains UNSCORED. No source/config/doc changes.
 //   - This session: same harness bug confirmed again (get_candidate, get_function,
 //     release_function with live token ce7e599a0c9b3a618a2a717b, compile_and_diff
 //     all fail 'missing target_function'). The held ticksToSeconds lease blocks
