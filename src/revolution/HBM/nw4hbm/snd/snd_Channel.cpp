@@ -274,6 +274,8 @@ void Channel::SetSweepParam(f32 pitch, int time, bool autoUpdate) {
     mSweepCounter = 0;
 }
 
+// The sweep's current pitch offset in cents: zero when there is no sweep or it has
+// finished, otherwise the part of mSweepPitch that is still left.
 f32 Channel::GetSweepValue() const {
     if (mSweepPitch == 0.0f) {
         return 0.0f;
