@@ -1,4 +1,14 @@
 //   SESSION LOG (newest first; the per-session notes below are historical):
+//   SESSION (latest): claim_readable SUCCEEDED and handed gxAllocTransformRecord
+//   (0x802D0514); source made readable via guarded edit_file (locals renamed
+//   matrix/slot/nextSlot/record/out/lightState + block comment; all matched
+//   functions still match). Docs page written: "GX transform records:
+//   per-draw view/state tokens". The readable flag itself still cannot be
+//   recorded: polish_function, make_readable, get_candidate, release_function
+//   and add_note all fail 'missing target_function'. Claim token
+//   c668f2427d56251f5de69c95 expires 1798479059; next session: poll
+//   claim_readable, then make_readable("gxAllocTransformRecord", <file source
+//   byte-for-byte>) once tools work.
 //   1798479xxx: ticksToSeconds lease 38e6847698c10bbb19209806 held, renewed by
 //   a claim_function call to expires_at 1798479674.80; claim_readable refusals
 //   neutral. All function-scoped tools still strip target_function. Next: poll
