@@ -208,14 +208,6 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/**
- * Fill one "bracket" value-file record (stride 0x1F4) from a value-file item: store the item,
- * its "identifier" and "bracket_name" values and the current contest context value, load every
- * "event_goal" child into the record's 0x3C-stride goal list (a goal loadEventGoalEntry rejects
- * is dropped by copying the last goal over it), then derive the bracket cleared/reached,
- * all-goals-met and unlock-grade flags and the status text.  Returns the record's valid flag;
- * loadValueFileIntoTable drops the record when it is 0.
- */
 /* Layout of a bracket value-file record (stride 0x1F4). */
 #define BRACKET_OFF_ITEM 8            /* value-file item the record was built from */
 #define BRACKET_OFF_VALID 4           /* nonzero while the record may be used */
@@ -237,6 +229,14 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #define ATTR_OFF_BRACKET_NAME 0xE0
 #define ATTR_OFF_IDENTIFIER 0xF0
 
+/**
+ * Fill one "bracket" value-file record (stride 0x1F4) from a value-file item: store the item,
+ * its "identifier" and "bracket_name" values and the current contest context value, load every
+ * "event_goal" child into the record's 0x3C-stride goal list (a goal loadEventGoalEntry rejects
+ * is dropped by copying the last goal over it), then derive the bracket cleared/reached,
+ * all-goals-met and unlock-grade flags and the status text.  Returns the record's valid flag;
+ * loadValueFileIntoTable drops the record when it is 0.
+ */
 extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
 #pragma scheduling 603
     extern char gEventPathStringPool[];
