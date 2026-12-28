@@ -1,5 +1,16 @@
 //   SESSION LOG (newest first; the per-session notes below are historical):
-//   SESSION (latest): claim_readable SUCCEEDED and handed gxAllocTransformRecord
+//   SESSION (latest): get_candidate, get_function, release_function all still
+//   strip target_function; claim_readable refused once (ticksToSeconds lease
+//   38e6847698c10bbb19209806 live, expires_at 1798479674.7984967 UNCHANGED
+//   across the refusal — polling safe). No claim_function call this session
+//   (it renews the lease). Docs/mod channels empty (facts_to_write: all on
+//   pages; pages_to_check: empty; claim_mod: nothing waiting). Source of
+//   ticksToSeconds unchanged (bias-above-union variant, rev bcf5962e27109ce6244d,
+//   UNSCORED). Next: poll claim_readable until the clock passes 1798479674.80;
+//   then score rev bcf5962e vs the 89/13-insn baseline (comparison.json evidence
+//   in .decomp/diagnostics/m2c-screen/functions/2149213072/) and release with
+//   notes — but only if function-scoped tools work by then.
+//   SESSION (older): claim_readable SUCCEEDED and handed gxAllocTransformRecord
 //   (0x802D0514); source made readable via guarded edit_file (locals renamed
 //   matrix/slot/nextSlot/record/out/lightState + block comment; all matched
 //   functions still match). Docs page written: "GX transform records:
