@@ -672,8 +672,8 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
     end = (u8 *)record + size + 0x40;
     if (end >= heapRing->highWater)
         heapRing->highWater = end;
-    if (beg < *(u8 **)((u8 *)ring + 0x18))
-        *(u8 **)((u8 *)ring + 0x18) = beg;
+    if (beg < heapRing->lowWater)
+        heapRing->lowWater = beg;
     return (u8 *)record + 0x40;
 }
 #pragma opt_propagation reset
