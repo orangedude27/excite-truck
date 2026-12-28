@@ -351,7 +351,4 @@ void notifyIdentCallbacks(int event) {
 #pragma scheduling on
 #pragma optimization_level 4
 #pragma use_lmw_stmw on
-extern int identCallbackCount;
-extern unsigned int identCallbackTable[];
-extern char duplicateCallbackWarning[];
 extern void Abend_Log();
