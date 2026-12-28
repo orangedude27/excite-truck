@@ -163,7 +163,6 @@ enum {
 };
 
 #pragma push
-#pragma scheduling invalid_target
 /* Initializes one 0x14-byte credits page item as a blank placeholder ("empty name" pointer at +0,
  * type 0x7B = "nothing yet", no data and no flags), so a page slot that no .val entry filled in
  * still has a valid item type.  The real constructors (initCreditsEffectItem, ...) overwrite it. */
@@ -176,10 +175,9 @@ void initCreditsPageItem(void *itemRaw) {
         int b;        /* +0x10 */
     };
     struct CreditsPageItem *item = (struct CreditsPageItem *)itemRaw;
-    item->b = (int)(12.25f * (float)(int)itemRaw);
-    item->name = &creditsEmptyName;
+    item->data = 0;   /* +0x08 first: the compiler schedules the two li's before it */
     item->type = CREDITS_ITEM_EMPTY;
-    item->data = 0;
+    item->name = &creditsEmptyName;
     item->a = 0;
     item->b = 0;
 }
