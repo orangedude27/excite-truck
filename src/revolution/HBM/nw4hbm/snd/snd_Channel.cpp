@@ -258,6 +258,7 @@ void Channel::Stop() {
     }
 }
 
+// Advance the pitch sweep by `count` audio frames, stopping at the sweep's length.
 void Channel::UpdateSweep(int count) {
     mSweepCounter += count;
 
