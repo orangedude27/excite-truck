@@ -133,8 +133,6 @@ float nodeAlongDistance(float * __restrict dir, float * __restrict point, void *
 }
 #pragma scheduling invalid_target
 /* Constructs a PathFollower: installs its vtable, zeroes the embedded sample fields, then PathFollower_Reset via resetPathFollower. */ void *constructPathFollower(Unk_80135278 *follower) {
-    /* Construct a path follower: install the PathFollower vtable, initialise its
-     * embedded sample (no node, zero fraction, "not found" tag), then reset state. */
     Unk_80135278 *obj;
     float zero = 0.0f;
 
