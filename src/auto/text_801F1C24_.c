@@ -22,7 +22,7 @@ extern const char axisFacingAllocTag[], axisFacingVtable[];
 extern const char lbl_8033A6E0[];
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern int lbl_8033A8F8;
+__declspec(section ".data") extern int sunVtable;
 #pragma pop
 __declspec(section ".data") extern int sunIntensityNameStr, sunIntensityVtable, skyVtable;
 #pragma push
@@ -165,9 +165,9 @@ void *createAxisFacing(void) {
 #pragma push
 #pragma small_data off
 /* Allocate the 0x14-byte Sun object (alloc tag sunAllocTag), install its vtable and clear the field at +0x10. */ void createSun(void) {
-    /* Allocate and initialize a Sun object (0x14 bytes, vtable lbl_8033A8F8). */
+    /* Allocate and initialize a Sun object (0x14 bytes, vtable sunVtable). */
     #define kSunAllocTag   sunAllocTag
-    #define vtbl_Sun       lbl_8033A8F8
+    #define vtbl_Sun       sunVtable
 
     void *p = operatorNew(0x14, &kSunAllocTag);
     if (p != 0) {
@@ -1143,13 +1143,13 @@ void sunByteSwap(void *self, int source) {
 }
 
 #pragma small_data off
-__declspec(section ".data") extern int lbl_8033A8F8;
+__declspec(section ".data") extern int sunVtable;
 /* Scalar-deleting destructor for PSSystem::SeqHeap: restores the vtable, tears down
  * associated state, and optionally frees the object storage. */
 void *__dt__Q28PSSystem7SeqHeapFv_801F3460(void *this_, int shouldDelete) {
     if (this_ != 0) {
-        *(void **)this_ = &lbl_8033A8F8;
-        setLightAmbientColor(-1, &lbl_8033A8F8);
+        *(void **)this_ = &sunVtable;
+        setLightAmbientColor(-1, &sunVtable);
         if (shouldDelete > 0) fn_80128668(this_);
     }
     return this_;
