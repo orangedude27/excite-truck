@@ -71,12 +71,12 @@ struct CWBuf {
     f32 n, o;
     u32 p, q, r;
 };
-extern "C" unsigned long lbl_80559800;
+extern "C" unsigned long sTextLineBreakCode;
 /* nw4hbm::ut::Rect, as the text helpers pass it around: left, top, right, bottom. */
 struct Rect { f32 left, top, right, bottom; };
 
 #define FLOAT_ZERO      sFltZero  /* the 0.0f these helpers share */
-#define LINE_BREAK_CODE lbl_80559800  /* wchar_t 0x0a00: TextBox's line break */
+#define LINE_BREAK_CODE sTextLineBreakCode  /* wchar_t 0x0a00: TextBox's line break */
 extern "C" s32 fn_800DDDF4(f32 *arg0_ptr, void *arg1_ptr, const u16 *arg2_ptr, s32 arg3, u8 *arg4, f32 farg0);
 struct SoundEntry60 {
     u8 b[32];
@@ -514,7 +514,7 @@ extern "C" void DrawSelf__Q36nw4hbm3lyt7TextBoxFRCQ36nw4hbm3lyt8DrawInfo(registe
         __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(&w2, -1);
         SetCursorX__Q36nw4hbm2ut10CharWriterFf(&w, bounds[0] + fa * ((bounds[2] - bounds[0]) - (line[2] - line[0])));
         textWriterPrint(&w, str, used);
-        if (flag) charWriterWriteString(&w, &lbl_80559800);
+        if (flag) charWriterWriteString(&w, &sTextLineBreakCode);
         n -= used;
         str += used;
     }
@@ -1295,7 +1295,7 @@ extern "C" void calcTextBoxRect(f32 *rect, u8 *pane, void *textWriter) {
 #pragma opt_propagation reset
 extern "C" void SetCursor__Q36nw4hbm2ut10CharWriterFff(void *, f32, f32);
 extern "C" s32 fn_800DDDF4(f32 *, void *, const u16 *, s32, u8 *, f32);
-extern "C" unsigned long lbl_80559800;
+extern "C" unsigned long sTextLineBreakCode;
 /* lyt_textBox.cpp:218 - measure a whole (multi-line) string.
  * Puts the text writer's cursor back at the origin, lays `length` characters of
  * `str` out a line at a time with fn_800DDDF4 - which stops at the first

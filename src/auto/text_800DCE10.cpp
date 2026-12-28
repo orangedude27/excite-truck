@@ -71,12 +71,12 @@ struct CWBuf {
     f32 n, o;
     u32 p, q, r;
 };
-extern "C" unsigned long lbl_80559800;
+extern "C" unsigned long sTextLineBreakCode;
 /* nw4hbm::ut::Rect, as the text helpers pass it around: left, top, right, bottom. */
 struct Rect { f32 left, top, right, bottom; };
 
 #define FLOAT_ZERO      sFltZero  /* the 0.0f these helpers share */
-#define LINE_BREAK_CODE lbl_80559800  /* wchar_t 0x0a00: TextBox's line break */
+#define LINE_BREAK_CODE sTextLineBreakCode  /* wchar_t 0x0a00: TextBox's line break */
 extern "C" s32 fn_800DDDF4(f32 *arg0_ptr, void *arg1_ptr, const u16 *arg2_ptr, s32 arg3, u8 *arg4, f32 farg0);
 struct SoundEntry60 {
     u8 b[32];
@@ -743,5 +743,5 @@ nw4hbm::ut::CharStrmReader nw4hbm::ut::Font::GetCharStrmReader() const {
 #pragma opt_propagation reset
 extern "C" void SetCursor__Q36nw4hbm2ut10CharWriterFff(void *, f32, f32);
 extern "C" s32 fn_800DDDF4(f32 *, void *, const u16 *, s32, u8 *, f32);
-extern "C" unsigned long lbl_80559800;
+extern "C" unsigned long sTextLineBreakCode;
 
