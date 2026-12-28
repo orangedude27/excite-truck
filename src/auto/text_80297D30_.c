@@ -3,7 +3,6 @@
 
 extern char lbl_8055F798[4];
 extern float s_piQuarter;
-extern float lbl_8056458C;
 void fn_8000D838(void *);
 #pragma push
 #pragma scheduling on
