@@ -71,56 +71,56 @@ void initTruckLights(void)
   truckGlowTextureRef = RegisterTextureByName("glowz.tex", 0);
   if ((*((unsigned char *)getWeatherState() + 4) != 0) || (*((int *)getWeatherState()) == 1))
   {
-    int i_a1;
-    int truck_id;
-  int key;
-    char *truck = truckLightQueue;
-    const char *accFmt;
-    for (i_a1 = 0; i_a1 < getTrackCount(); i_a1++)
-    {
-      char name[64];
-      Vec80295 c_head;
-      Vec80295 c_tail;
-      Vec80295 c_acc;
-      Vec80295 p_head;
-      Vec80295 p_tail;
-      Vec80295 p_acc;
-      int j;
-
-      c_head.x = 1.0f;
-      c_head.y = 1.0f;
-      c_head.z = 1.0f;
-      c_tail.x = 1.0f;
-      c_tail.y = 0.0f;
-      c_tail.z = 0.0f;
-      c_acc.x = 1.0f;
-      c_acc.y = 1.0f;
-      c_acc.z = 1.0f;
-      p_head.x = 0.0f;
-      p_head.y = 0.0f;
-      p_head.z = 1.0f;
-      p_tail.x = 0.0f;
-      p_tail.y = 0.0f;
-      p_tail.z = -1.0f;
-      p_acc.x = 0.0f;
-      p_acc.y = 0.0f;
-      p_acc.z = 1.0f;
-
-      truck_id = getNoteTrack(i_a1);
-      key = truck_id;
-      do { fn_80295CC4(truck, key, "left headlight", c_head, 0, p_head, 0.35f); } while (0);
-      fn_80295CC4(truck, key, "right headlight", c_head, 0, p_head, 0.35f);
-      fn_80295CC4(truck, key, "left taillight", c_tail, 0, p_tail, 0.15f);
-      fn_80295CC4(truck, key, "right taillight", c_tail, 0, p_tail, 0.15f);
-      accFmt = "acc light %d";
-      for (j = 0; j < 8; j++)
+          int trackIndex;
+      int effectEntry;
+      int effectKey;
+      char *truck = truckLightQueue;
+      const char *accFmt;
+      for (trackIndex = 0; trackIndex < getTrackCount(); trackIndex++)
       {
-        boundedSprintf(name, 0x40, accFmt, j + 1);
-        fn_80295CC4(truck, key, name, c_acc, 0, p_acc, 0.15f);
-      }
+        char name[64];
+        Vec80295 c_head;
+        Vec80295 c_tail;
+        Vec80295 c_acc;
+        Vec80295 p_head;
+        Vec80295 p_tail;
+        Vec80295 p_acc;
+        int j;
 
-      truck += 0x184;
-    }
+        c_head.x = 1.0f;
+        c_head.y = 1.0f;
+        c_head.z = 1.0f;
+        c_tail.x = 1.0f;
+        c_tail.y = 0.0f;
+        c_tail.z = 0.0f;
+        c_acc.x = 1.0f;
+        c_acc.y = 1.0f;
+        c_acc.z = 1.0f;
+        p_head.x = 0.0f;
+        p_head.y = 0.0f;
+        p_head.z = 1.0f;
+        p_tail.x = 0.0f;
+        p_tail.y = 0.0f;
+        p_tail.z = -1.0f;
+        p_acc.x = 0.0f;
+        p_acc.y = 0.0f;
+        p_acc.z = 1.0f;
+
+        effectEntry = getNoteTrack(trackIndex);
+        effectKey = effectEntry;
+        do { fn_80295CC4(truck, effectKey, "left headlight", c_head, 0, p_head, 0.35f); } while (0);
+        fn_80295CC4(truck, effectKey, "right headlight", c_head, 0, p_head, 0.35f);
+        fn_80295CC4(truck, effectKey, "left taillight", c_tail, 0, p_tail, 0.15f);
+        fn_80295CC4(truck, effectKey, "right taillight", c_tail, 0, p_tail, 0.15f);
+        accFmt = "acc light %d";
+        for (j = 0; j < 8; j++)
+        {
+          boundedSprintf(name, 0x40, accFmt, j + 1);
+          fn_80295CC4(truck, effectKey, name, c_acc, 0, p_acc, 0.15f);
+        }
+
+        truck += 0x184;
+      }
   }
 }
 #pragma pop
