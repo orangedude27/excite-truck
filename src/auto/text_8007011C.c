@@ -1940,7 +1940,7 @@ typedef struct { u8 f0, f1, f2; } PmCfgEntry;
 #pragma scheduling 750
 extern void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr);
 
-extern tBTM_PM_PWR_MD *lbl_80559020;
+extern tBTM_PM_PWR_MD *sBtaDmPmTargetModes;
 extern u8 btaDmActNoMorePmTimersLogStr[];
 extern void bta_dm_pm_timer_cback(void *);
 extern void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out);

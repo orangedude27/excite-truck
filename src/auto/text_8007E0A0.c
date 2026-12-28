@@ -1842,7 +1842,7 @@ extern tBTM_STATUS btmGetVersionInfo(u16 *);
 extern void bta_dm_pm_set_mode(u8 *, u8);
 typedef struct { u8 f0, f1, f2; } PmCfgEntry;
 #pragma scheduling 750
-extern tBTM_PM_PWR_MD *lbl_80559020;
+extern tBTM_PM_PWR_MD *sBtaDmPmTargetModes;
 extern u8 btaDmActNoMorePmTimersLogStr[];
 extern void bta_dm_pm_timer_cback(void *);
 

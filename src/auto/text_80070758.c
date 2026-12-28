@@ -6532,7 +6532,7 @@ void bta_dm_pm_cback(u8 status, u8 id, u8 app_id, u8 *peer_addr) {
     (btaDmBondedDevList + j * 9)[9] = status;
     bta_dm_pm_set_mode(peer_addr, 0);
 }
-extern tBTM_PM_PWR_MD *lbl_80559020;
+extern tBTM_PM_PWR_MD *sBtaDmPmTargetModes;
 extern u8 btaDmActNoMorePmTimersLogStr[];
 extern void bta_dm_pm_timer_cback(void *);
 void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
@@ -6634,12 +6634,12 @@ void bta_dm_pm_set_mode(u8 *peer_addr, u8 timed_out) {
         p_peer_device[9] = 1;
         BTM_ReadPowerMode(peer_addr, &read_mode);
         if (read_mode != 3)
-            BTM_SetPowerMode(btaDmControlBlock[0x95], peer_addr, lbl_80559020 + 1);
+            BTM_SetPowerMode(btaDmControlBlock[0x95], peer_addr, sBtaDmPmTargetModes + 1);
     } else if (pm_action == 2) {
         p_peer_device[9] = 2;
         BTM_ReadPowerMode(peer_addr, &read_mode);
         if (read_mode != 2)
-            BTM_SetPowerMode(btaDmControlBlock[0x95], peer_addr, lbl_80559020);
+            BTM_SetPowerMode(btaDmControlBlock[0x95], peer_addr, sBtaDmPmTargetModes);
     } else if (pm_action == 4) {
         pwr_md.mode = 0;
         BTM_SetPowerMode(btaDmControlBlock[0x95], peer_addr, &pwr_md);
