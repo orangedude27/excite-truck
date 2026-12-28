@@ -261,7 +261,7 @@ extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw off
-extern "C" const char lbl_80327D00[];
+extern "C" const char sReleaseBoundsMsg[];
 #pragma use_lmw_stmw off
 extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void *self, int release) {
     /* Release every active channel of a WsdTrack: with interrupts disabled, apply
@@ -280,7 +280,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void
                     valid = 1;
                 }
                 if (valid == 0) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0xA0, lbl_80327D00, release, 0, 0x7F);
+                    Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0xA0, sReleaseBoundsMsg, release, 0, 0x7F);
                 }
                 SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi((char *)channel + 8, (unsigned char)release);
             }

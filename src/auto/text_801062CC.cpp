@@ -195,7 +195,7 @@ extern "C" void SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *, int);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 #pragma use_lmw_stmw off
-extern "C" const char lbl_80327D00[];
+extern "C" const char sReleaseBoundsMsg[];
 #pragma use_lmw_stmw off
 
 #pragma processor gekko
