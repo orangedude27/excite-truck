@@ -3,7 +3,7 @@
 #include "revolution/BTE/gki/common/gki.h"
 #include <stdarg.h>
 extern "C" const char utTextWriterBaseCppFile[];
-extern "C" const char lbl_80329578[];
+extern "C" const char sMsgThisNotValidPointer[];
 
 extern "C" const char lbl_80329530[];
 extern f32 lbl_80561178, lbl_80561188;
@@ -1084,7 +1084,7 @@ extern "C" f32 GetLineHeight__Q36nw4hbm2ut10CharWriterCFv(s32 writer) {
     if (inC00000 == 0 && ((u32)(writer & 0xFF800000)) != 0xC1000000) inC100000 = 0;
     if (inC100000 == 0 && ((u32)(writer & 0xF8000000)) != 0xD0000000) inD00000 = 0;
     if (inD00000 == 0 && ((u32)(writer & 0xFFFFC000)) != 0xE0000000) inE00000 = 0;
-    if (inE00000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(utTextWriterBaseCppFile, 0xF1, lbl_80329578, writer);
+    if (inE00000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(utTextWriterBaseCppFile, 0xF1, sMsgThisNotValidPointer, writer);
     font = GetFont__Q36nw4hbm2ut10CharWriterCFv(writer);
     if (font) {
         struct FontHeightIface {
@@ -1100,7 +1100,7 @@ extern "C" f32 GetLineHeight__Q36nw4hbm2ut10CharWriterCFv(s32 writer) {
 }
 
 extern "C" const char utTextWriterBaseCppFile[];
-extern "C" const char lbl_80329578[];
+extern "C" const char sMsgThisNotValidPointer[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 /* nw4hbm::ut::CharWriter::GetFont() const: after asserting the writer pointer lies in
  * one of the Wii's mapped memory windows, returns the +0x54 tab-stop glyph count this
@@ -1114,7 +1114,7 @@ extern "C" s32 GetFont__Q36nw4hbm2ut10CharWriterCFv_8010DB5C(s32 writer) {
     if (inC0 == 0 && ((u32)writer & 0xFF800000U) != 0xC1000000U) inC1 = 0;
     if (inC1 == 0 && ((u32)writer & 0xF8000000U) != 0xD0000000U) inD0 = 0;
     if (inD0 == 0 && ((u32)writer & 0xFFFFC000U) != 0xE0000000U) inIO = 0;
-    if (inIO == 0) Panic__Q26nw4hbm2dbFPCciPCce(utTextWriterBaseCppFile, 0x15A, lbl_80329578, writer);
+    if (inIO == 0) Panic__Q26nw4hbm2dbFPCciPCce(utTextWriterBaseCppFile, 0x15A, sMsgThisNotValidPointer, writer);
     return *(s32 *)(writer + 0x54);
 }
 
@@ -5245,7 +5245,7 @@ extern "C" void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(void* this_,
     if (inC00000 == 0 && ((u32)(writer & 0xFF800000)) != 0xC1000000) inC100000 = 0;
     if (inC100000 == 0 && ((u32)(writer & 0xF8000000)) != 0xD0000000) inD00000 = 0;
     if (inD00000 == 0 && ((u32)(writer & 0xFFFFC000)) != 0xE0000000) inE00000 = 0;
-    if (inE00000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(utTextWriterBaseCppFile, 0xF1, lbl_80329578, writer);
+    if (inE00000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(utTextWriterBaseCppFile, 0xF1, sMsgThisNotValidPointer, writer);
     font = GetFont__Q36nw4hbm2ut10CharWriterCFv(writer);
     if (font) {
         struct FontWidthIface {
@@ -5262,7 +5262,7 @@ extern "C" void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(void* this_,
 
 // Panic strings of nw4hbm's ut_TextWriterBase.cpp (the TextWriter copy this unit holds).
 #define UT_TEXTWRITERBASE_CPP utTextWriterBaseCppFile /* "ut_TextWriterBase.cpp" */
-#define UT_TEXTWRITERBASE_PTR_ERROR lbl_80329578 /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
+#define UT_TEXTWRITERBASE_PTR_ERROR sMsgThisNotValidPointer /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
 // NW4HBM_ASSERT_VALID_PTR(this) as expanded in ut_TextWriterBase.cpp: nw4hbm::db::Panic
 // unless the pointer lies in one of the Wii's mapped windows (MEM1, MEM2, IO, ...).
 #define TWB_CHECK_THIS(self, line) \
@@ -5320,7 +5320,7 @@ extern "C" void SetCursorX__Q36nw4hbm2ut10CharWriterFf_80111D88(nw4hbm::ut::Char
     if (inC0 == 0 && (((unsigned int)writer & 0xFF800000U) != 0xC1000000U)) inC1 = 0;
     if (inC1 == 0 && (((unsigned int)writer & 0xF8000000U) != 0xD0000000U)) inD0 = 0;
     if (inD0 == 0 && (((unsigned int)writer & 0xFFFFC000U) != 0xE0000000U)) inIO = 0;
-    if (inIO == 0) Panic__Q26nw4hbm2dbFPCciPCce(utTextWriterBaseCppFile, 0x105, lbl_80329578, writer);
+    if (inIO == 0) Panic__Q26nw4hbm2dbFPCciPCce(utTextWriterBaseCppFile, 0x105, sMsgThisNotValidPointer, writer);
     writer->cursorX = x;
 }
 
