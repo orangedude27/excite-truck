@@ -215,7 +215,7 @@ extern float sDotThreshold;
 extern float sBestCosInit;
 extern float lbl_80564A30;
 extern float sWavePhaseStep;
-extern float lbl_80564A38;
+extern float sPuffJitterMax;
 extern float lbl_8055CC68;
 static inline void transform_802AA25C(float *m, float *src, float *dst) {
     if (src == dst) {
@@ -381,7 +381,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
                     dst[5] = dst[-1] + c.z / 8.0f;
                     if (absDelta > *(float *)s_floatEpsilon) {
                         if (randFloatBetween(0.0f, 1.0f) < *(float *)((char *)arg0 + 0xCC) * *(float *)((char *)arg0 + 0xD0) && randFloatBetween(0.0f, 1.0f) > t28) {
-                            float f18 = randFloatBetween(sWavePhaseStep, lbl_80564A38);
+                            float f18 = randFloatBetween(sWavePhaseStep, sPuffJitterMax);
                             mid.x = dst[0] + f18 * (dst[3] - dst[0]);
                             mid.y = dst[1] + f18 * (dst[4] - dst[1]);
                             mid.z = dst[2] + f18 * (dst[5] - dst[2]);
