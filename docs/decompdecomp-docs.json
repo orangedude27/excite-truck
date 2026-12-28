@@ -4511,6 +4511,45 @@
     }
    }
   },
+  "wave-animation-draw-entries-the-mlist-wave-collection-addwav": {
+   "title": "Wave animation draw entries: the mlist wave collection (addWaveDrawEntry / drawFlaggedWaveModels)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/wave-animation-draw-entries-the-mlist-wave-collection-addwav.md",
+   "updated_at": 1798478411.4687564,
+   "open_to_agents": true,
+   "sha256": "693402cde4c6593e517d76a52c46d64f1d337730ca18f1f018ea49da1f630471",
+   "cites": {
+    "MlistAddDrawEntry": {
+     "code": "",
+     "matched": true
+    },
+    "MlistIsObjectFlagged": {
+     "code": "",
+     "matched": true
+    },
+    "addWaveDrawEntry": {
+     "code": "",
+     "matched": true
+    },
+    "clearDrawFlagIfFacingCamera": {
+     "code": "",
+     "matched": true
+    },
+    "drawFlaggedWaveModels": {
+     "code": "",
+     "matched": true
+    },
+    "findParamObject": {
+     "code": "",
+     "matched": true
+    },
+    "isObjectFacingAwayFromCamera": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "weather-the-level-weather-state-rain-thunder-sound-machine-a": {
    "title": "Weather: the level weather state, rain/thunder sound machine and race-state floats",
    "topic": "mechanics",
