@@ -668,7 +668,7 @@ done:
         char *dst;
         unsigned char c;
         *(int *)(gEmitterNameTable + gEmitterNameCount * 0x24 + 0x20) = foundId;
-        src = obj->name(lbl_8055CB50);
+        src = obj->name(kPropScriptName);
         dst = (char *)gEmitterNameTable + gEmitterNameCount * 0x24;
         n = 0x20;
         goto copy;
