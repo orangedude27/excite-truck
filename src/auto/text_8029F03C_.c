@@ -533,7 +533,7 @@ done:
     *(float *)(record + 8) = obj->getFloat(kZeroFloat, kPropSpewKName);
     *(float *)(record + 0xC) = obj->getFloat(kZeroFloat, kPropSpewMName);
     pairArg1.bits = pairDefault.bits;
-    out1 = obj->getPair(lbl_8055CB04, pairArg1.pair);
+    out1 = obj->getPair(kPropPtKName, pairArg1.pair);
     *(float *)(record + 0x10) = out1.x;
     *(float *)(record + 0x14) = out1.y;
     pairArg2.bits = pairDefault.bits;
