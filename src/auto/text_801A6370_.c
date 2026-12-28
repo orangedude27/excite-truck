@@ -45,6 +45,14 @@
 //   `float spt = secondsPerTick; cvt.w[0]=...; cvt.w[1]=...; return spt*(float)(cvt.d-bias);`
 //   is the opposite; instead keep spt late and bias early). Score rev
 //   bcf5962e27109ce6244d first when compile tools work.
+// - 2026-02 later session: the arg-stripping bug is STILL present (get_candidate,
+//   release_function, get_function all fail). NEW finding: the ticksToSeconds
+//   lease's expires_at MOVES FORWARD each time get_claims/claim_readable is
+//   called (1798472769 -> 1798473611 -> 1798473699 within minutes), i.e. the
+//   polling renews the rolling lease. Do NOT poll claim tools in a loop: do
+//   other work (docs/edits) for a few minutes of wall time, then poll
+//   claim_readable ONCE. If still refused after a long idle gap, the lease
+//   needs manual clearing by the user.
 // - 2026-02 follow-up: the whole-game link is broken by the untrimmed dump units
 //   (text_800375A8.c / text_80039424.c, see the untrimmed-auto-units doc page),
 //   so edit_file is rejected on every linked unit; only unlinked units accept
