@@ -2732,16 +2732,16 @@ void updateStuckDriverState(void *driver)
   {
     float negZero;
     float steer;
-    float zeroBound;
+    float clampLow;
     float targetX;
     float targetY;
     float rawSteer;
-    zeroBound = gLevelMin;
+    clampLow = gLevelMin;
     steer = gLevelMax;
-    negZero = -zeroBound;
+    negZero = -clampLow;
     targetY = *((float *) (((char *) driver) + 0x44));
     targetX = *((float *) (((char *) driver) + 0x40));
-    clampSlots[0] = zeroBound;
+    clampSlots[0] = clampLow;
     clampSlots[1] = steer;
     rawSteer = -((steer * targetX) + (negZero * targetY));
     steer = (steer < rawSteer) ? (steer) : (rawSteer);
