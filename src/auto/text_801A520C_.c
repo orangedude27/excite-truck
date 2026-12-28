@@ -661,14 +661,7 @@ extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
     zeroVec[1] = sZeroValue;
     zeroVec[2] = sZeroValue;
     {
-        class Obj {
-        public:
-            virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
-            virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
-            virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
-            virtual void f12(float *, float *, int, int);
-        };
-        Obj *obj = (Obj *)car->subobj;
+        SubobjectVTable *obj = (SubobjectVTable *)car->subobj;
         obj->f12(zeroVec, zeroVec, 0x3EA, 0);
     }
 }
