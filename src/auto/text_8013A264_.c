@@ -111,10 +111,10 @@ extern f32 sAiDefaultOne, sAiDefaultChecks, sAiDefaultOnT; /* default parameter 
 #define AI_DEFAULT_ONE          sAiDefaultOne /* 1.0 -- default of every factor */
 #define AI_DEFAULT_CHECKS       sAiDefaultChecks /* 10.0 */
 #define AI_DEFAULT_ON_T         sAiDefaultOnT /* 3.0 */
-extern f32 sAiLonMax, sAiLonMin, lbl_8056142C; /* track max, track min and blend time for a section wrapping the end */
+extern f32 sAiLonMax, sAiLonMin, sAiWrapOnT; /* track max, track min and blend time for a section wrapping the end */
 #define AI_LON_MAX              sAiLonMax /* 10000.0 -- end of a wrapping entry's section */
 #define AI_LON_MIN              sAiLonMin /* 0.0 -- start of that section */
-#define AI_WRAP_ON_T            lbl_8056142C /* 0.1 -- blend time given to it */
+#define AI_WRAP_ON_T            sAiWrapOnT /* 0.1 -- blend time given to it */
 f32 getAiConfigFloat(f32 *, f32);                     /* value set for this key, or the default */
 
 #pragma scheduling on
