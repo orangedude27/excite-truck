@@ -278,9 +278,9 @@ void *createOptTerrain(void) {
 /* Construct an XFader object (12 bytes): allocate it with tag "XFader", set its vtable, and clear two fields. */
 /* Allocate the 12-byte XFader, install its vtable and clear its two int fields. */ void constructXFader(void) {
     extern int xFaderAllocTag;
-    extern int lbl_8033A7A0[];
+    extern int xFaderVtable[];
 #define XFader_name xFaderAllocTag
-#define XFader_vtable lbl_8033A7A0
+#define XFader_vtable xFaderVtable
     void *fader = operatorNew(0xC, &XFader_name);
     if (fader != 0) {
         *(void **)fader = &XFader_vtable;
@@ -1585,8 +1585,8 @@ __repair_addr = (char *)((char *)temp_r31 + 8);
 extern int mlistSetEntryFlag(int, int, int);
 extern int lbl_8033A7A0_arr[];
 void *destroyXFader(void *fader, int deleteFlag) {
-    extern int lbl_8033A7A0[];
-#define XFader_vtable lbl_8033A7A0
+    extern int xFaderVtable[];
+#define XFader_vtable xFaderVtable
 #define DeleteObject fn_80128668
     /* XFader virtual destructor: reinstall the XFader vtable, release the object
      * when the deleting flag is positive, and return the object either way. */
