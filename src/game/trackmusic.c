@@ -41,7 +41,7 @@ extern long gMp3PathFormat;
 extern signed char gTrackMusicSongLoaded0;
 extern signed char gTrackMusicSongLoaded1;
 extern signed char gTrackMusicSongLoaded2;
-extern char lbl_804904D0[];
+extern char gTrackMusicSongNameBuf0[];
 extern char gTriedToLoadMsg[];
 extern long *gTrackMusicPostRaceSongName;
 extern long *gTrackMusicPreRaceSongName;
@@ -95,7 +95,7 @@ extern long gSngPathFormat;
 #define gSongLoaded0 gTrackMusicSongLoaded0
 #define gSongLoaded1 gTrackMusicSongLoaded1
 #define gSongLoaded2 gTrackMusicSongLoaded2
-#define gSongName0   lbl_804904D0
+#define gSongName0   gTrackMusicSongNameBuf0
 #define gSongName1   gTrackMusicPostRaceSongName
 #define gSongName2   gTrackMusicPreRaceSongName
 #define gTriedToLoad gTriedToLoadMsg
