@@ -351,7 +351,7 @@ extern "C" void syncCarStateAndUpdateDriver(void *car) {
     ((Dummy_801A5660 *)*(void **)((char *)car + 0x270C))->d11();
 }
 
-extern float sOneValue, sOneFrameTime, sHalfValue, lbl_805623D8, lbl_805623DC, lbl_805623E0, lbl_805623E4, lbl_805623E8, lbl_805623F0;
+extern float sOneValue, sOneFrameTime, sHalfValue;
 extern int s_floatEpsilon[]; /* MSL __float_epsilon: FLT_EPSILON */
 extern double __fabs(double);
 #pragma push
