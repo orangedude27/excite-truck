@@ -11,7 +11,7 @@ extern char sVtblFieldScale[];
 extern char sVtblFieldResize[];
 extern char sVtblFieldMove[];
 /* Per-module state block: word 1 is seeded with 0x7B, the rest is cleared. */
-s32 lbl_8042FBA0[5] = {0};
+s32 sParamFieldState[5] = {0};
 /* Three-word link node that __register_global_object keeps for the string below. */
 static s32 sStringDtorLink_8042FBB4[3] = {0};
 /* This unit's inline-buffer string: {char *buf; s32 len; s32 cap} in front of a
@@ -42,12 +42,12 @@ extern s32 sFieldColorA[2];
     fn_8000D838(&sUnitDtorRecord);
     /* Seed the field-widget colours and clear the module state block. */
     sFieldColorRed = 0xFFFF0000;
-    lbl_8042FBA0[1] = 0x7B;
-    lbl_8042FBA0[0] = 0;
+    sParamFieldState[1] = 0x7B;
+    sParamFieldState[0] = 0;
     sFieldColorBlack50 = 0x7F000000;
-    lbl_8042FBA0[2] = 0;
-    lbl_8042FBA0[3] = 0;
-    lbl_8042FBA0[4] = 0;
+    sParamFieldState[2] = 0;
+    sParamFieldState[3] = 0;
+    sParamFieldState[4] = 0;
     /* Install the vtables of the five layout-field widgets: Move, Resize, Scale
      * and the two colour fields (whose second word starts at index 0). */
     sFieldMove = (s32)sVtblFieldMove;
