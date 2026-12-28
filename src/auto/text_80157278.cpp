@@ -3362,7 +3362,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
             flushPendingBonusEvent((Unk8015A368C*)tracker);
         }
     } else if (tracker->m264 > 0) {
-        ((Fn8015889C*)tracker)->v34();                     // refresh the popup while the bonus keeps scoring
+        ((BonusTrackerObj*)tracker)->v34();                     // refresh the popup while the bonus keeps scoring
     }
 
     if (*(s32*)((char*)tracker + 0x274) > 0) {
