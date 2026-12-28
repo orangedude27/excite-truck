@@ -9,9 +9,13 @@
 // - ticksToSeconds: the bias-above-union variant (rev bcf5962e27109ce6244d) is
 //   UNSCORED. When compile tools work: score it vs the 89/13-insn baseline
 //   (historical best score 200 on the pre-bcf5962 revision), then release.
-//   Its unreleasable lease (token 705137c3e8342832abc86b54, expires 1798470110)
+//   Its unreleasable lease (token 705137c3e8342832abc86b54, expires 1798470287)
 //   blocks claim_readable until it lapses. Do NOT edit the function blind:
 //   edit_file only guards matched functions and this one is open.
+// - 2026-02 follow-up: the whole-game link is broken by the untrimmed dump units
+//   (text_800375A8.c / text_80039424.c, see the untrimmed-auto-units doc page),
+//   so edit_file is rejected on every linked unit; only unlinked units accept
+//   edits and rename_symbol still works.
 // - startNextCameraMove: its sOneConst/sZeroConst extern form (removing this
 //   unit's pooled 1.0f/0.0f) is untested for score; .sdata2 still shows
 //   "> @86 = 1.0f, @87 = 0x0" though no such literal remains here except
