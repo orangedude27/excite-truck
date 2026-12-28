@@ -1501,7 +1501,7 @@ extern "C" s32 isNearlyZero(f32);
    is real, then zero the progress counters and advance the elapsed time by one
    60 Hz frame. */
 extern "C" void flushBonusTrackerIfProgress(void* player) {
-    Fn8015889C* self = (Fn8015889C*)player;
+    BonusTrackerObj* self = (BonusTrackerObj*)player;
     if (self->mProgress25C > 0.0f) {
         f32 emittedValue = 0.0f;
         if (self->mProgress25C > self->mLevel24C) {
