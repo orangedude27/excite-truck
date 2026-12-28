@@ -167,6 +167,8 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
     float distSq, jitter, originX, originY, originZ;
     register float fullFactor;
     register float minDistSq;
+    /* The original loads the down bias into a stack slot and reads it back for the
+       one subtract per phob; the volatile-free local copy reproduces that. */
     struct { float value; } downBiasStorage;
     float &downBias = downBiasStorage.value;
     register float falloff;
