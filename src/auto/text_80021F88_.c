@@ -3,7 +3,7 @@
 // a fresh one. See allocFromExistingBlocks below; Block_subBlock is defined in
 // text_80021948_.c.
 
-extern int Block_subBlock(void*, unsigned int, int*);
+extern void* Block_subBlock(void*, unsigned int, unsigned int*);
 int allocFromExistingBlocks(void** list, unsigned int size, int* outMax) {
     /* memAlloc's scan-only sibling: allocate `size` bytes (rounded up to a
      * multiple of 8, minimum 0x50) from the circular block list at *list
@@ -12,7 +12,7 @@ int allocFromExistingBlocks(void** list, unsigned int size, int* outMax) {
      * retry smaller.  Returns the data pointer (8 bytes past the subblock
      * header) on success, 0 when the list is empty or nothing fits. */
     void* block;
-    int sub;
+    char* sub;
     size = (size + 15) & ~7;
     if (size < 0x50) size = 0x50;
     *outMax = 0;
@@ -33,5 +33,5 @@ int allocFromExistingBlocks(void** list, unsigned int size, int* outMax) {
         block = *(void **)((char *)block + 4);
         if (block == *list) return 0;
     }
-    return sub + 8;
+    return (int)(sub + 8);
 }
