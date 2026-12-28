@@ -9,7 +9,7 @@ extern int sWheelPoolTag;
 extern int wheelmod_key_model;
 extern int sDistKey;
 extern float lbl_80562F28;
-extern float lbl_80562F1C;
+extern float sNullF;
 extern float sUnitF;
 extern int __cntlzw(unsigned int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
@@ -158,7 +158,7 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" char *strchr(const char *, int);
 extern int sLodValueFmt;
-extern float lbl_80562F1C;
+extern float sNullF;
 extern char lbl_8033A420[];
 
 #pragma scheduling invalid_target
@@ -294,7 +294,7 @@ typedef struct MatrixPair {
     WheelModLod *lod = mod->lods;
     int count;
     ModResource *res = (ModResource *)arg1;
-    float zero = lbl_80562F1C;
+    float zero = sNullF;
 
     for (count = 0; count < WHEELMOD_MAX_LODS; count++, lod++) {
         char lodName[32];
@@ -323,7 +323,7 @@ extern "C" int sprintf(char *, const char *, ...);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" char *strchr(const char *, int);
 extern int sLodValueFmt;
-extern float lbl_80562F1C;
+extern float sNullF;
 extern char lbl_8033A420[];
 
 extern int lbl_8055B0E0;
@@ -656,7 +656,7 @@ int constructWheelInstance(int arg0, int arg1, int arg2, int arg3) {
     *(int *)(arg0 + 8) = arg2;
     *(int *)(arg0 + 0xC) = arg3;
     if ((arg3 == 0) || (arg3 == 2)) {
-        float z = lbl_80562F1C;
+        float z = sNullF;
         float one = sUnitF;
         *(int *)(arg0 + 0x10) = (unsigned int)__cntlzw(1) >> 5;
         *(unsigned char *)(arg0 + 0x14) = 0;
@@ -676,7 +676,7 @@ int constructWheelInstance(int arg0, int arg1, int arg2, int arg3) {
     }
     return arg0;
 }
-extern float lbl_80562F1C;
+extern float sNullF;
 #pragma dont_inline on
 int initDetachedWheelInstance(int arg0, int arg1) {
     /* Fill in a wheel that belongs to no car slot (the front/rear wheel buffers):
@@ -684,7 +684,7 @@ int initDetachedWheelInstance(int arg0, int arg1) {
      * the (car, wheel) table, and give it an identity matrix. */
     WheelInstance *wheel = (WheelInstance *)arg0;
     int mod = getOrCreateWheelMod((const char *)arg1);
-    float zero = lbl_80562F1C;
+    float zero = sNullF;
     float one = sUnitF;
 
     wheel->mod = (WheelMod *)mod;
@@ -958,7 +958,7 @@ int selectWheelLodIndex(void **tablePtr, int point) {
 
 #define wheelmod_spin_forward sUnitF  /* .sdata2: 1.0f, the wheels that are not mirrored */
 #define wheelmod_spin_reversed lbl_80562F2C /* .sdata2: -1.0f, mirrored wheels roll the other way */
-#define wheelmod_angle_zero lbl_80562F1C    /* .sdata2: 0.0f, the Euler components left alone */
+#define wheelmod_angle_zero sNullF    /* .sdata2: 0.0f, the Euler components left alone */
 #define WHEELMOD_LOD_TABLE 0x28             /* offsetof(WheelMod, lods) */
 #define WHEELMOD_LOD_SPIN_FLAG 0x3C         /* WHEELMOD_LOD_TABLE + offsetof(WheelModLod, yesFlag) */
 
