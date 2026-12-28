@@ -141,7 +141,7 @@ extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char sPathWildcard[];
 extern char sPathmanDebugStrings[];
 extern char sPathClientTag[];
-void *fn_801DA8C8(const char *arg0, const char *arg1) {
+void *pathmanFindPaths(const char *arg0, const char *arg1) {
 #pragma push
 #pragma scheduling 603
     char *stack[512];

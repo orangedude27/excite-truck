@@ -3404,11 +3404,11 @@ extern "C" int startPhysPathCue(PhysPathAse *cue, int direction) {
 #pragma cplusplus reset
 #pragma pop
 
-void *fn_801DA8C8(const char *, const char *);
+void *pathmanFindPaths(const char *, const char *);
 /* PhysPathAse_resolveLink: the element's vtable+0x28 "resolve link" hook; when the "kill_bound"-style link flag (state 0x40) is set, resolve its object/path names into the target pointer at 0x2C. */
 void PhysPathAse_resolveLink(struct PhysPathAse *ase) {
     if (ase->state != 0) {
-        ase->target = fn_801DA8C8(ase->objectName, ase->pathName);
+        ase->target = pathmanFindPaths(ase->objectName, ase->pathName);
     }
 }
 
