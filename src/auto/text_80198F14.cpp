@@ -4725,7 +4725,6 @@ extern "C" void testCapsuleShapeContact(void *shapeNode) {
 }
 
 extern "C" void debugDrawScaledTransformAxes(void*, u32, f32, f32, f32);
-#pragma scheduling invalid_target
 extern "C" void debugDrawCapsuleAxes(void* shape) {
     /* Debug-draw the capsule's transform axes: yellow while the counter at +0x20 is below
      * 1000, green afterwards. The axes are scaled by the capsule's cross-section radius
