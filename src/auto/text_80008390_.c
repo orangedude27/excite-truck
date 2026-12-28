@@ -123,7 +123,7 @@ extern f32 sThousandFloatConst;
 extern f32 sFovConst;
 extern f32 lbl_805601E8;
 extern s32 sSoundTestCommandIdTable[];
-extern s32 lbl_8055D370;
+extern s32 g_soundTestVariant;
 extern s32 sSoundTestMultiRecordCommandId;
 extern char sTimeFormat[8];
 extern char sRecordingString[4];
@@ -163,7 +163,7 @@ void buildSoundTestCommandIds(void) {
     s32 *p;
     ID_LIST->count = 0;
     if (getRecordEntryCount() > 1) IdList_Add(&sSoundTestMultiRecordCommandId);
-    if (lbl_8055D370 == 0) {
+    if (g_soundTestVariant == 0) {
         p = base;
         IdList_Add(p); IdList_Add(p + 1); IdList_Add(p + 2); IdList_Add(p + 3);
     } else {
@@ -807,7 +807,7 @@ void RunSceneLoop(void) {
     *(s32 *)(gOverlayFadeTimer + 4) = -0x258;
     *(s32 *)(gOverlayFadeTimer + 8) = var16;
     gOverlayFadeTimer[0] = var15;
-    lbl_8055D370 = var16;
+    g_soundTestVariant = var16;
     setGameFlowState(1);
     startCutsceneReplayPlayback();
     restartPhysicsFade();
@@ -939,7 +939,7 @@ skip16:
             if (var15 == 0x12)
                 {
                     var15 = 0x10;
-                    if (lbl_8055D370 == 0)
+                    if (g_soundTestVariant == 0)
                         var15 = 0x11;
                 }
             if (isSoundTestCommand(var15) == 0)
@@ -1002,10 +1002,10 @@ skip16:
                     lbl_805589B0 = (u8)lbl_805589B0 == 0;
                     break;
                 case 13:
-                    lbl_8055D370 = var26;
+                    g_soundTestVariant = var26;
                     break;
                 case 14:
-                    lbl_8055D370 = var25;
+                    g_soundTestVariant = var25;
                     break;
                 case 15:
                 case 16:
