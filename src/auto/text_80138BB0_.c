@@ -1,4 +1,4 @@
-// Code of main that had no source file yet: decomp.wtf gave it this one.
+// Code of main that had no source file yet: decomp.wtf gave it this one. (probe: is the guarded build live?)
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8055E0E8[8];          /* this unit's 8-byte static-destructor record (.sbss) */
