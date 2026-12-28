@@ -56,7 +56,7 @@ __declspec(section ".sdata") extern char sArtSetEntryName[];
 __declspec(section ".sdata") extern char sArtSetKeySequence[];
 __declspec(section ".sdata") extern char sArtSetKeyArtName[];
 __declspec(section ".sdata") extern char sArtSetKeyArtIndex[];
-__declspec(section ".sdata") extern char lbl_8055B9C8[];
+__declspec(section ".sdata") extern char sArtSetKeyTexture[];
 __declspec(section ".sdata") extern char lbl_8055B9CC[];
 extern void *getQuietValueFile(const char *);
 extern void releaseValueFile(void *);
@@ -773,7 +773,7 @@ extern "C" void loadArtSetRecords(void) {
                     record->resource = 0;
                     record->artIdx = 0;
                     record->field18 = temp_f31;
-                    record->handle = (s32)RegisterTextureByName(entry->getString(lbl_8055B9C8), 0);
+                    record->handle = (s32)RegisterTextureByName(entry->getString(sArtSetKeyTexture), 0);
                 }
                 record->scale = entry->getFloat(lbl_8055B9CC, f32OneAlt);
                 record->flag = entry->getByte(stringBase + 0xB0, 0);
