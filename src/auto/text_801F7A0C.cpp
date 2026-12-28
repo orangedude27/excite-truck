@@ -3102,27 +3102,45 @@ extern "C" s32 getFacingDrawMask(void *matrix) {
     *listHead = object;
     return (u8 *)object + 4;
 }
+/* Layout of the 0x2C-byte collision volumes allocated by the *vol spawners in this
+   file. The base-class fields at +0x04..+0x0C are cleared first, the derived vtable
+   is installed last, and the four-character tag at +0x18 selects the derived type
+   ('TUBE', 'RING'). */
+struct VolumeShape {
+    void **vtable;   /* 0x00: vtable (base-class vtable during construction, derived after) */
+    s32 field04;     /* 0x04 */
+    s32 field08;     /* 0x08 */
+    s32 matrix;      /* 0x0C: matrix handle, attached after construction */
+    f32 radius;      /* 0x10: base collision radius, 50000.0f for the volume primitives */
+    f32 factor;      /* 0x14: radius factor applied to the curve parameters */
+    u32 tag;         /* 0x18: four-character shape tag */
+    s32 field1C;     /* 0x1C */
+    s32 segments;    /* 0x20: tessellation count (100) */
+    f32 curveA;      /* 0x24: first curve parameter */
+    f32 curveB;      /* 0x28: second curve parameter, used as the length scale of the volume */
+};
 #pragma push
 #pragma processor 750
-/* Allocates a 0x2C-byte shape tagged "TUBE" (radius 50000, factor 1, 100 segments),
- * installs the tube vtable, and stores the spawn's +0x58/+0x5C floats as its center. */
+/* Allocates a 0x2C-byte volume tagged "TUBE" (radius 50000, factor 1, 100 segments),
+ * installs the tube vtable, and stores the spawn's +0x58/+0x5C floats as its curve
+ * parameters. */
 extern "C" void createTubeShape(void *__restrict spawn) {
-    void *__restrict shape = operatorNew(0x2C, sTubevolShapeName);
+    VolumeShape *__restrict shape = (VolumeShape *)operatorNew(0x2C, sTubevolShapeName);
     if (shape != 0) {
-        f32 centerX = *(f32 *)((char *)spawn + 0x58);
-        f32 centerY = *(f32 *)((char *)spawn + 0x5C);
-        *(void **)shape = sBaseShapeVtable;
-        *(s32 *)((char *)shape + 0xC) = 0;
-        *(s32 *)((char *)shape + 4) = 0;
-        *(s32 *)((char *)shape + 8) = 0;
-        *(s32 *)((char *)shape + 0x18) = 0x54554245; /* "TUBE" */
-        *(f32 *)((char *)shape + 0x10) = 50000.0f;
-        *(f32 *)((char *)shape + 0x14) = 1.0f;
-        *(s32 *)((char *)shape + 0x20) = 100;
-        *(s32 *)((char *)shape + 0x1C) = 0;
-        *(f32 *)((char *)shape + 0x24) = centerX;
-        *(f32 *)((char *)shape + 0x28) = centerY;
-        *(void **)shape = sTubeShapeVtable;
+        f32 curveA = *(f32 *)((char *)spawn + 0x58);
+        f32 curveB = *(f32 *)((char *)spawn + 0x5C);
+        shape->vtable = (void **)sBaseShapeVtable;
+        shape->matrix = 0;
+        shape->field04 = 0;
+        shape->field08 = 0;
+        shape->tag = 0x54554245; /* "TUBE" */
+        shape->radius = 50000.0f;
+        shape->factor = 1.0f;
+        shape->segments = 100;
+        shape->field1C = 0;
+        shape->curveA = curveA;
+        shape->curveB = curveB;
+        shape->vtable = (void **)sTubeShapeVtable;
     }
 }
 #pragma pop
