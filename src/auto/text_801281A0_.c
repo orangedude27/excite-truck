@@ -637,12 +637,13 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
         ((HeapBlockHeader *)reusedBlock)->allocated = 1;
         return (u8 *)reusedBlock + 0x40;
     }
-    limit = size + *(s32 *)((u8 *)ring + 4) + 0x40;
-    if (limit >= *(s32 *)((u8 *)ring + 8)) {
+    heapRing = (HeapRingControl *)ring;
+    limit = size + heapRing->usedOffset + 0x40;
+    if (limit >= heapRing->capacity) {
         ((Ring *)ring)->flush(1);
         ((s32 (*)(void *, ...))Abend_Panic)(kMemAllocExceededStackMsg, name, size);
     }
-    record = (void *)((u8 *)*(void **)((u8 *)ring + 0xC) + *(s32 *)((u8 *)ring + 4));
+    record = (void *)(heapRing->base + heapRing->usedOffset);
     memset(record, 0, 0x40);
     strcpy(((HeapBlockHeader *)record)->name, name);
     ((HeapBlockHeader *)record)->allocated = 1;
