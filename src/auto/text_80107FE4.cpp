@@ -6,7 +6,7 @@ extern "C" const char utTextWriterBaseCppFile[];
 extern "C" const char sMsgThisNotValidPointer[];
 
 extern "C" const char lbl_80329530[];
-extern f32 f32Zero4, lbl_80561188;
+extern f32 f32Zero4, f32Half4;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 namespace nw4hbm { namespace ut { class ResFont { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual int GetEncoding(); bool SetResource(void*); }; struct List; void List_Remove(List*, void*); void List_Init(List*, unsigned short); void List_Append(List*, void*); void* List_GetNth(const List*, unsigned short); void* List_GetNext(const List*, const void*); struct Font; struct Glyph; struct CharWidths { s8 left; u8 glyphWidth; u8 charWidth; }; class CharWriter { public: void* pad[20]; f32 cursorX; void* pad2[2]; void* font; void* GetFont() const; void SetFont(const Font&); }; namespace detail { class ResFontBase { public: u16 GetTextureFormat() const; s32 GetLineFeed() const; s32 GetDescent() const; s8 GetBaselinePos() const; u8 GetWidth() const; u8 GetCellHeight() const; CharWidths GetDefaultCharWidths() const; void GetGlyph(nw4hbm::ut::Glyph*, unsigned short) const; void GetGlyphFromIndex(nw4hbm::ut::Glyph*, unsigned short) const; void SetLineFeed(int); void SetDefaultCharWidths(const CharWidths&); }; } } }
@@ -4040,7 +4040,7 @@ extern u16 arrayVirtualDispatchThunk(s32*);
 extern void freeRing3CppObjectIfDeleting(void*,unsigned int);
 extern void fn_8010E3BC(void*,f32*,s32,s32);
 extern f32 fn_80110D68(s32,f32*,f32*,s32,s32);
-extern f32 f32Zero4,lbl_80561188;
+extern f32 f32Zero4,f32Half4;
 extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],lbl_80329530[];
  extern const char lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[];
  class TagProcessor { public: virtual void dummy(); virtual s32 process(u16,s32*); };
@@ -4287,7 +4287,7 @@ extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sM
         Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHCursor, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     temp_f31 = f32Zero4;
-    temp_f25 = lbl_80561188;
+    temp_f25 = f32Half4;
     var_r19 = (reader.*reader.next)();
     temp_r28 = (s32) &reader.cursor & 0xFF800000;
     temp_r27 = (s32) &reader.cursor & 0xF8000000;
@@ -4902,13 +4902,13 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
     }
     temp_r0_2 = (*(s32 *)((u8*)(arg0) + (0x58))) & 0x30;
     if (temp_r0_2 == 0x10) {
-        *arg1 -= var_f31 * lbl_80561188;
+        *arg1 -= var_f31 * f32Half4;
     } else if (temp_r0_2 == 0x20) {
         *arg1 -= var_f31;
     }
     temp_r0_3 = (*(s32 *)((u8*)(arg0) + (0x58))) & 0x300;
     if (temp_r0_3 == 0x100) {
-        *arg2 -= var_f2 * lbl_80561188;
+        *arg2 -= var_f2 * f32Half4;
     } else if (temp_r0_3 == 0x200) {
         *arg2 -= var_f2;
     }
@@ -5039,7 +5039,7 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
         temp_f2 = rectB[2] - rectB[0];
         freeRing3CppObjectIfDeleting(&copyB[0x0], 0);
         temp_f2 = var_f31 - temp_f2;
-        SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, *arg1 + (temp_f2 * lbl_80561188));
+        SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, *arg1 + (temp_f2 * f32Half4));
     } else if (temp_r0_4 == 2) {
         temp_r10_5 = (s32) arg0 & 0xFF000000;
         var_r4_5 = 1;
@@ -6321,7 +6321,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                     extern void freeRing3CppObjectIfDeleting(void*,unsigned int);
                     extern void fn_80112EA0(void*,f32*,s32,s32);
                     extern f32 fn_80115848(s32,f32*,f32*,s32,s32);
-                    extern f32 f32Zero4,lbl_80561188;
+                    extern f32 f32Zero4,f32Half4;
                     extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],lbl_80329530[];
                      nw4hbm::ut::CharWriter copyRight;
                      nw4hbm::ut::CharWriter copyCenter;
@@ -6567,7 +6567,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                            Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHCursor, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
                        }
                        temp_f31 = f32Zero4;
-                       temp_f25 = lbl_80561188;
+                       temp_f25 = f32Half4;
                        var_r19 = (reader.*reader.next)();
                        temp_r28 = (s32) &reader.cursor & 0xFF800000;
                        temp_r27 = (s32) &reader.cursor & 0xF8000000;
@@ -7214,7 +7214,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
   temp_r0_2 = (*((s32 *) (((u8 *) arg0) + 0x58))) & 0x30;
   if (temp_r0_2 == 0x10)
   {
-    *arg1 -= var_f31 * lbl_80561188;
+    *arg1 -= var_f31 * f32Half4;
   }
   else
     if (temp_r0_2 == 0x20)
@@ -7224,7 +7224,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
   temp_r0_3 = (*((s32 *) (((u8 *) arg0) + 0x58))) & 0x300;
   if (temp_r0_3 == 0x100)
   {
-    *arg2 -= var_f2 * lbl_80561188;
+    *arg2 -= var_f2 * f32Half4;
   }
   else
     if (temp_r0_3 == 0x200)
@@ -7375,7 +7375,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
     temp_f2 = rectB[2] - rectB[0];
     freeRing3CppObjectIfDeleting(&copyB[0x0], 0);
     temp_f2 = var_f31 - temp_f2;
-    SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, (*arg1) + (temp_f2 * lbl_80561188));
+    SetCursorX__Q36nw4hbm2ut10CharWriterFf(arg0, (*arg1) + (temp_f2 * f32Half4));
   }
   else
     if (temp_r0_4 == 2)
