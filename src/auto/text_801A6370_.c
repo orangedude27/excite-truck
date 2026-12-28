@@ -53,6 +53,20 @@
 //   other work (docs/edits) for a few minutes of wall time, then poll
 //   claim_readable ONCE. If still refused after a long idle gap, the lease
 //   needs manual clearing by the user.
+// - 2026-02 latest session: the arg-stripping bug still blocks get_candidate/
+//   get_function/release_function/get_search_brief (all "missing target
+//   function"). The ticksToSeconds lease does NOT lapse on its own: wall clock
+//   is far past every observed expires_at (1798472769 -> 1798473611 ->
+//   1798473699, each renewed by a get_claims/claim_readable poll) and
+//   claim_readable still refuses after long idle gaps between polls.
+//   CONCLUSION: the user must clear claim 44f6d7a90356b90350a3afcb manually
+//   (or fix the target_function stripping). Until then no readable claims,
+//   compiles or releases are possible. Diff evidence re-read this session
+//   from .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json
+//   (unchanged, 62.9%): target `subf r0,r4,r3`+`xoris r3,r0,0x8000`, bias lfd
+//   hoisted above lis 0x4330, lfs secondsPerTick between the two stw. The
+//   in-file source (bias-above-union variant) is still UNSCORED; score rev
+//   bcf5962e27109ce6244d first once compile tools work.
 // - 2026-02 follow-up: the whole-game link is broken by the untrimmed dump units
 //   (text_800375A8.c / text_80039424.c, see the untrimmed-auto-units doc page),
 //   so edit_file is rejected on every linked unit; only unlinked units accept
