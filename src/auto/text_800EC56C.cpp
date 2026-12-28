@@ -100,7 +100,7 @@ extern u8 lbl_80323B94[];
 extern "C" u32 nextSndRandom(void);
 extern u8 sVolumeAssertMsg[];
 extern u8 sPitchAssertMsg[];
-extern u8 lbl_80323C3C[];
+extern u8 sBusOutOfBoundsMsg[];
 extern u8 sLinkListFileName[];
 extern u8 sPointerNullMsg[];
 #pragma push
@@ -1704,7 +1704,7 @@ void nw4hbm::snd::detail::SeqPlayer::SetVolume(float volume) {
 #pragma small_data off
 extern u8 sSeqPlayerFile[];
 extern u8 lbl_80323C74[];
-extern u8 lbl_80323C3C[];
+extern u8 sBusOutOfBoundsMsg[];
 extern u8 sSeqPlayerFile[];
 #pragma pop
 

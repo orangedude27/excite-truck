@@ -100,7 +100,7 @@ extern u8 lbl_80323B94[];
 extern "C" u32 nextSndRandom(void);
 extern u8 sVolumeAssertMsg[];
 extern u8 sPitchAssertMsg[];
-extern u8 lbl_80323C3C[];
+extern u8 sBusOutOfBoundsMsg[];
 extern u8 sLinkListFileName[];
 extern u8 sPointerNullMsg[];
 #pragma push
@@ -3362,7 +3362,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf(
     /* Set this sequence player's FX send level for the given aux bus (0-2), with range check, under interrupt-disabled section. */
     s32 isValidBus = 0;
     if (bus >= 0 && bus < 3) isValidBus = 1;
-    if (isValidBus == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1ad, (const char*)lbl_80323C3C, bus, 0, 3);
+    if (isValidBus == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1ad, (const char*)sBusOutOfBoundsMsg, bus, 0, 3);
     u32 interruptLevel = OSDisableInterrupts();
     *(f32*)((u8*)self + 0x48 + bus * 4) = send;
     OSRestoreInterrupts(interruptLevel);
@@ -3375,7 +3375,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus(v
         isValid = 1;
     }
     if (isValid == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1B4, (const char*)lbl_80323C3C, bus, 0, 3);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1B4, (const char*)sBusOutOfBoundsMsg, bus, 0, 3);
     }
     return *(f32*)((u8*)self + (bus * 4) + 0x48);
 }
@@ -3394,7 +3394,7 @@ extern "C" void setSeqPlayerParam0x3CAtomic(void* obj, s32 value) {
 #pragma small_data off
 extern u8 sSeqPlayerFile[];
 extern u8 lbl_80323C74[];
-extern u8 lbl_80323C3C[];
+extern u8 sBusOutOfBoundsMsg[];
 extern u8 sSeqPlayerFile[];
 #pragma pop
 extern "C" s32 getSeqPlayerField3C(void* seqPlayer) {
