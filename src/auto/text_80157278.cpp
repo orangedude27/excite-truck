@@ -2183,7 +2183,7 @@ skip_reset:
         if (!running) { if (!player[0x259c]) flag = 0; }
         if (!flag && *(s32*)(player+0x2620) > 0) *(s32*)(p+0x2cc) &= ~2;
     }
-    if (*(s32*)(p+0x264) > 0 && ((Fn8015889C*)a)->v23() > 0)
+    if (*(s32*)(p+0x264) > 0 && ((BonusTrackerObj*)a)->v23() > 0)
         *(s32*)(p+0x2cc) |= 1;
     *(f32*)(p+0x254) = floatMax(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
     if (!getCarStateCounter(arg1) && !((Fn8015889C*)a)->v37())
