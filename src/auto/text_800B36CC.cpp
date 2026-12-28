@@ -20692,7 +20692,7 @@ extern "C" void resetObjectIndexAndReleaseChild(void *manager, void *__restrict 
 }
 extern "C" u8 lbl_8031E878[];
 extern "C" u8 lbl_8031E780[];
-extern "C" const char lbl_8031E8FC[];
+extern "C" const char sAssertFileLinkList[];
 extern "C" const char lbl_8031E8D8[];
 extern "C" const char lbl_8031E92C[];
 extern "C" const char lbl_8031E908[];
@@ -20760,7 +20760,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
             }
             if (entry != 0) {
                 if (node == 0) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                    Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
                 }
                 member = node - 4;
                 if (member == 0) {
@@ -20786,7 +20786,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
             entry = defaultOperatorNew(0x10);
             if (entry != 0) {
                 if (node == 0) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                    Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
                 }
                 member = node - 4;
                 if (member == 0) {
@@ -20799,7 +20799,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
         List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv(self + 0x18, entry);
         sHomeButtonGuiObjectIndex += 1;
         if (node == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+            Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
         }
         member = node - 4;
         if (member == 0) {
@@ -20807,7 +20807,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
         }
         ((Dispatch *)object)->d22((s32)member);
         if (node == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+            Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
         }
         member = node - 4;
         if (member == 0) {
@@ -20829,7 +20829,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
             ((Dispatch *)object)->d18(1);
         }
         if (node == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+            Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
         }
         member = node - 4;
         if (member == 0) {
@@ -20852,7 +20852,7 @@ extern "C" void fn_800D01AC(void *arg0, void *arg1) {
         }
         ((Dispatch *)self)->d6(object);
         if (node == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+            Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
         }
         ((Dispatch *)self)->d18((s32)(node + 0xC));
         node = *(u8 **)node;

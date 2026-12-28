@@ -8046,19 +8046,18 @@ extern "C" void combineMirrorSamplePairs(s32 *arg0, s32 *arg1) {
     s32 *combinedOut = combined;
     s32 *scale = mirrorDeltaScales;
     s32 *filteredOut = filtered;
-    s32 i = 0;
-    while (i < 9) {
+    for (s32 i = 0; i < 9; i++) {
         s32 left = *input++;
         s32 k = *coeff++;
         s32 c = *scale++;
-        s32 forward = (s32)(((s64)left * k) >> 20);
-        s32 reverseIndex = 17 - i;
+        s32 reverseIndex = 0x11 - i;
         s32 right = arg0[reverseIndex];
         s32 reverseK = mirrorSampleWeights[reverseIndex];
-        s32 reverse = (s32)(((s64)right * reverseK) >> 20);
+        s32 forward = fixedMul20(left, k);
+        s32 reverse = fixedMul20(right, reverseK);
+        s32 delta = forward - reverse;
         *combinedOut++ = forward + reverse;
-        *filteredOut++ = (s32)(((s64)(forward - reverse) * c) >> 20);
-        i++;
+        *filteredOut++ = fixedMul20(c, delta);
     }
     decodeInterleavedSampleBlocks(combined, filtered, arg1);
 }
@@ -10675,7 +10674,7 @@ extern "C" u32 sHomeButtonGuiObjectIndex;
 
 extern "C" u8 lbl_8031E878[];
 extern "C" u8 lbl_8031E780[];
-extern "C" const char lbl_8031E8FC[];
+extern "C" const char sAssertFileLinkList[];
 extern "C" const char lbl_8031E8D8[];
 extern "C" const char lbl_8031E92C[];
 extern "C" const char lbl_8031E908[];

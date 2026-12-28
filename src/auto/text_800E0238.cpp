@@ -77,7 +77,7 @@ extern "C" const char lbl_80320474[];
  * target addresses a single channel of one */
 enum { ANIMTARGET_VERTEXCOLOR_MAX = VERTEXCOLOR_NUM * 4 };
 extern void* FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform(void*, void*);
-extern "C" const char lbl_8031E8FC[];
+extern "C" const char sAssertFileLinkList[];
 extern "C" const char lbl_8031E8D8[];
 extern "C" int materialNameEquals(const char*, const char*);
 extern "C" int sHbmTextAllocator;
@@ -282,7 +282,7 @@ void* nw4hbm::lyt::Window::FindMaterialByName(const char* name, bool searchChild
         void *&end = sentinel.end;
         while (node != end) {
             if (node == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
             void* result = ((Pane*)((u8*)node - 4))->FindMaterialByName(name, true);
             if (result != 0)
                 return result;

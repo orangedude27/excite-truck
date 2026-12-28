@@ -3718,7 +3718,7 @@ extern "C" u32 sHomeButtonGuiObjectIndex;
 
 extern "C" u8 lbl_8031E878[];
 extern "C" u8 lbl_8031E780[];
-extern "C" const char lbl_8031E8FC[];
+extern "C" const char sAssertFileLinkList[];
 extern "C" const char lbl_8031E8D8[];
 extern "C" const char lbl_8031E92C[];
 extern "C" const char lbl_8031E908[];

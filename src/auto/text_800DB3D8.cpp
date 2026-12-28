@@ -291,7 +291,7 @@ struct PaneAnimLink {
     u16 index;
     u8 disabled;
 };
-extern "C" const char lbl_8031E8FC[];
+extern "C" const char sAssertFileLinkList[];
 extern "C" const char lbl_8031E8D8[];
 
 extern "C" char lbl_8031F628[];
@@ -951,7 +951,7 @@ static inline ChildIter_800D77DC ChildEnd_800D77DC(u8 *self) {
     ChildIter_800D77DC it; it.node = (StateNode_800D6CA0 *)(self + 0x14); return it;
 }
 static inline u8 *ChildPane_800D77DC(const ChildIter_800D77DC &it) {
-    if (!it.node) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+    if (!it.node) Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
     u8 *p = (u8 *)it.node - 4;
     if (!p) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E92C, 0x193, lbl_8031E908);
     return p;
@@ -1400,7 +1400,7 @@ static inline ChildIterV2_800D77DC ChildEndV2_800D77DC(u8 *self) {
     ChildIterV2_800D77DC it; it.node = (StateNode_800D6CA0 *)(self + 0x14); return it;
 }
 static inline u8 *ChildPaneV2_800D77DC(const ChildIterV2_800D77DC &it) {
-    if (!it.node) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+    if (!it.node) Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
     u8 *p = (u8 *)it.node - 4;
     if (!p) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E92C, 0x193, lbl_8031E908);
     return p;
@@ -3582,11 +3582,11 @@ extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *self, s32 del) {
             node = node->next;
             slot = current;
             Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(&pane->childList, &slot);
-            if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+            if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
             if (*(u8*)((char*)current + 0xCC) == 0) {
-                if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
                 static_cast<PaneObject&>(*current).Destroy(-1);
-                if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
                 char* p = (char*)current - 4;
                 if (p == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E92C, 0x193, lbl_8031E908);
                 MEMFreeToAllocator(sHbmTextAllocator, p);
@@ -3730,7 +3730,7 @@ extern "C" void* FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const char*
     /* Find a child pane by name (self's own name at +0xB4 is checked first);
        when recursive, search all child panes depth-first through the child list. */
     extern s32 resNameEquals(void*);
-    extern const char lbl_8031E8FC[];
+    extern const char sAssertFileLinkList[];
     extern const char lbl_8031E8D8[];
     if (resNameEquals((u8*)self + 0xB4))
         return self;
@@ -3744,7 +3744,7 @@ extern "C" void* FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const char*
         void *&end = sentinel.end;
         while (node != end) {
             if (!node)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
             struct PaneVTable {
                 virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
                 virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -3760,7 +3760,7 @@ extern "C" void* FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const char*
     return 0;
 }
 extern "C" int materialNameEquals(const char*, const char*);
-extern "C" const char lbl_8031E8FC[];
+extern "C" const char sAssertFileLinkList[];
 extern "C" const char lbl_8031E8D8[];
 extern "C" const char lbl_8031F1D8[];
 extern "C" const char lbl_8031F1FC[];
@@ -3786,7 +3786,7 @@ extern "C" void* FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb(void* self, const c
         void *&end = sentinel.end;
         while (node != end) {
             if (!node)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
             PaneVTable* child = (PaneVTable*)((u8*)node - 4);
             void* result = child->find(name, true);
             if (result != 0)
@@ -3879,7 +3879,7 @@ void nw4hbm::lyt::Pane::CalculateMtx(const nw4hbm::lyt::DrawInfo &arg1) {
         node = *(u8 **)(pane + 0x14);
         while (node != pane + 0x14) {
             if (node == 0)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
             ((nw4hbm::lyt::PaneMtxDispatch *)(node - 4))->Apply(arg1);
             node = *(u8 **)node;
         }
@@ -3894,7 +3894,7 @@ void nw4hbm::lyt::Pane::CalculateMtx(const nw4hbm::lyt::DrawInfo &arg1) {
 #pragma use_lmw_stmw off
 extern "C" void Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo(void* self, void* drawInfo) {
     /* Draw this pane when visible, then draw every pane in its child list. */
-    extern const char lbl_8031E8FC[];
+    extern const char sAssertFileLinkList[];
     extern const char lbl_8031E8D8[];
     struct PaneLinkNode { PaneLinkNode* next; PaneLinkNode* prev; };
     struct PaneObj {
@@ -3917,7 +3917,7 @@ extern "C" void Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo(void* self, vo
         PaneLinkNode*& end = sentinel.end;
         while (node != end) {
             if (!node)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
             struct Child {
                 virtual void a0();
                 virtual void a1();
@@ -3974,10 +3974,10 @@ extern "C" void Animate__Q36nw4hbm3lyt4PaneFUl(void *self, u32 flags) {
     sentinel.end = &pane->mChildList;
     PaneLink *&end = sentinel.end;
     while (node != end) {
-        extern const char lbl_8031E8FC[];
+        extern const char sAssertFileLinkList[];
         extern const char lbl_8031E8D8[];
         if (node == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+            Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
         }
         ((PaneObj *)((u8 *)node - 4))->Animate(flags);
         node = node->next;
@@ -4076,7 +4076,7 @@ extern "C" void UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransfor
         PaneLinkNode*& end = sentinel.end;
         while (node != end) {
             if (!node) {
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
             }
             ((PaneObj*)((char*)node - 4))->UnbindAnimation(animTransform, recursive);
             node = node->next;
@@ -4226,7 +4226,7 @@ extern "C" void SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTrans
         PaneLinkNode*& end = sentinel.end;
         while (node != end) {
             if (!node)
-                Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
+                Panic__Q26nw4hbm2dbFPCciPCce(sAssertFileLinkList, 0x23D, lbl_8031E8D8);
             ((AnimEnableDispatch*)((char*)node - 4))->setRecursive(animTransform, enable, recursive);
             node = node->next;
         }
