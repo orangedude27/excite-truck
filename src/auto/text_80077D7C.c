@@ -3967,7 +3967,7 @@ extern char sRfcPortTimerStopStr[];
 #define RFC_MCB_FLOW            0x72    /* tRFC_MCB.flow: the mux's flow control */
 #define PORT_FC_CREDIT          2       /* port_int.h: credit based flow control */
 
-extern char lbl_80319F28[];             
+extern char sRfcIncCreditStr[];             
 #define rfc_dec_credit rfc_spend_tx_credit /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
 
 

@@ -25519,7 +25519,7 @@ done:
 #define RFC_MCB_FLOW            0x72    /* tRFC_MCB.flow: the mux's flow control */
 #define PORT_FC_CREDIT          2       /* port_int.h: credit based flow control */
 
-extern char lbl_80319F28[];             /* "rfc_inc_credit:%d" */
+extern char sRfcIncCreditStr[];             /* "rfc_inc_credit:%d" */
 /* rfc_utils.c: a UIH frame brought `credit` flow-control credits for this
  * port.  Add them to the port's TX credit count and, if sending had halted
  * for want of credit, tell the application it may run again.  Only a
@@ -25531,7 +25531,7 @@ void rfc_inc_credit(struct t_port_info *p_port, u8 credit) {
         return;
     newCredit = (*(u16 *)((u8 *)p_port + PORT_CREDIT_TX) += credit);
     if (rfc_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
-        bteLogMsg1(TRACE_LAYER_RFCOMM | TRACE_TYPE_EVENT, lbl_80319F28, newCredit);
+        bteLogMsg1(TRACE_LAYER_RFCOMM | TRACE_TYPE_EVENT, sRfcIncCreditStr, newCredit);
     if (*((u8 *)p_port + PORT_TX_PEER_FC) == 1)
         PORT_FlowInd(*(void **)((u8 *)p_port + PORT_MCB), *((u8 *)p_port + PORT_DLCI), 1);
 }

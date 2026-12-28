@@ -4121,7 +4121,7 @@ extern void rfc_check_mcb_active(void *p_mcb);
 #define RFC_MCB_FLOW            0x72    /* tRFC_MCB.flow: the mux's flow control */
 #define PORT_FC_CREDIT          2       /* port_int.h: credit based flow control */
 
-extern char lbl_80319F28[];             /* "rfc_inc_credit:%d" */
+extern char sRfcIncCreditStr[];             /* "rfc_inc_credit:%d" */
 extern void rfc_inc_credit(struct t_port_info *p_port, u8 credit);
 
 
