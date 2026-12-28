@@ -408,57 +408,34 @@ extern "C" void fixBasisHandedness(void *);
 extern s32 decodeEncodedRecord(void *, s32, void *, s32);
 extern void fixBasisHandedness(void *);
 __declspec(section ".sdata") extern const char lbl_8055B280[], lbl_8055B288[], lbl_8055B290[], lbl_8055B298[];
+#pragma push
 #pragma use_lmw_stmw off
+#pragma opt_lifetimes off
 extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
 {
   u8 *dst = (u8 *) arg0;
   s32 i;
   F7B10Obj *obj = (F7B10Obj *) arg1;
-  if (decodeEncodedRecord(arg1, (char) arg2, arg0, 0x30) != 0)
+  if (decodeEncodedRecord(obj, arg2, dst, 0x30) != 0)
   {
+    u8 t;
     u8 *p = dst;
     for (i = 0; i < 2; i++)
     {
-      u8 t;
-      t = p[0];
-      p[0] = p[3];
-      p[3] = t;
-      t = p[1];
-      p[1] = p[2];
-      p[2] = t;
-      t = p[4];
-      p[4] = p[7];
-      p[7] = t;
-      t = p[5];
-      p[5] = p[6];
-      p[6] = t;
-      t = p[8];
-      p[8] = p[0xB];
-      p[0xB] = t;
-      t = p[9];
-      p[9] = p[0xA];
-      p[0xA] = t;
-      t = p[0xC];
-      p[0xC] = p[0xF];
-      p[0xF] = t;
-      t = p[0xD];
-      p[0xD] = p[0xE];
-      p[0xE] = t;
-      t = p[0x10];
-      p[0x10] = p[0x13];
-      p[0x13] = t;
-      t = p[0x11];
-      p[0x11] = p[0x12];
-      p[0x12] = t;
-      t = p[0x14];
-      p[0x14] = p[0x17];
-      p[0x17] = t;
-      t = p[0x15];
-      p[0x15] = p[0x16];
-      p[0x16] = t;
+      t = p[0]; p[0] = p[3]; p[3] = t;
+      t = p[1]; p[1] = p[2]; p[2] = t;
+      t = p[4]; p[4] = p[7]; p[7] = t;
+      t = p[5]; p[5] = p[6]; p[6] = t;
+      t = p[8]; p[8] = p[0xB]; p[0xB] = t;
+      t = p[9]; p[9] = p[0xA]; p[0xA] = t;
+      t = p[0xC]; p[0xC] = p[0xF]; p[0xF] = t;
+      t = p[0xD]; p[0xD] = p[0xE]; p[0xE] = t;
+      t = p[0x10]; p[0x10] = p[0x13]; p[0x13] = t;
+      t = p[0x11]; p[0x11] = p[0x12]; p[0x12] = t;
+      t = p[0x14]; p[0x14] = p[0x17]; p[0x17] = t;
+      t = p[0x15]; p[0x15] = p[0x16]; p[0x16] = t;
       p += 0x18;
     }
-
   }
   else
   {
@@ -482,7 +459,7 @@ extern "C" s32 fn_801F7B10(void *arg0, void *arg1, s32 arg2)
   }
   fixBasisHandedness(arg0);
 }
-#pragma use_lmw_stmw on
+#pragma pop
 extern "C" s32 findDifficultyByName(void);
 extern "C" s32 getDifficultySceneType(void);
 extern "C" char lbl_8033AFB8[];
