@@ -6,7 +6,7 @@ extern "C" const char utTextWriterBaseCppFile[];
 extern "C" const char sMsgThisNotValidPointer[];
 
 extern "C" const char lbl_80329530[];
-extern f32 lbl_80561178, lbl_80561188;
+extern f32 f32Zero4, lbl_80561188;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 namespace nw4hbm { namespace ut { class ResFont { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual int GetEncoding(); bool SetResource(void*); }; struct List; void List_Remove(List*, void*); void List_Init(List*, unsigned short); void List_Append(List*, void*); void* List_GetNth(const List*, unsigned short); void* List_GetNext(const List*, const void*); struct Font; struct Glyph; struct CharWidths { s8 left; u8 glyphWidth; u8 charWidth; }; class CharWriter { public: void* pad[20]; f32 cursorX; void* pad2[2]; void* font; void* GetFont() const; void SetFont(const Font&); }; namespace detail { class ResFontBase { public: u16 GetTextureFormat() const; s32 GetLineFeed() const; s32 GetDescent() const; s8 GetBaselinePos() const; u8 GetWidth() const; u8 GetCellHeight() const; CharWidths GetDefaultCharWidths() const; void GetGlyph(nw4hbm::ut::Glyph*, unsigned short) const; void GetGlyphFromIndex(nw4hbm::ut::Glyph*, unsigned short) const; void SetLineFeed(int); void SetDefaultCharWidths(const CharWidths&); }; } } }
@@ -2206,7 +2206,7 @@ extern s32 IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(s32);
 extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
-extern f32 lbl_80561178;
+extern f32 f32Zero4;
 extern const char lbl_80329530[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
@@ -4457,7 +4457,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
     *(u32*)((u8*)&context + 12) = 0;
     temp_r3 = GetFont__Q36nw4hbm2ut10CharWriterCFv(arg0);
     temp_r11 = temp_r3 & 0xFF000000;
-    var_f31 = lbl_80561178;
+    var_f31 = f32Zero4;
     var_r19 = 0;
     var_r5_4 = 1;
     var_r6_4 = 1;
@@ -4488,8 +4488,8 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
     }
     GetCharStrmReader__Q36nw4hbm2ut4FontCFv(&reader.cursor, temp_r3);
     var_r5_5 = 0;
-    *(f32*)(arg1 + 0) = (f32) lbl_80561178;
-    *(f32*)(arg1 + 8) = (f32) lbl_80561178;
+    *(f32*)(arg1 + 0) = (f32) f32Zero4;
+    *(f32*)(arg1 + 8) = (f32) f32Zero4;
     if (((u32) (temp_r24) == 0x80000000U) || (temp_r4 = arg0 & 0xFF800000, (((u32) (temp_r4) == 0x81000000U) != 0)) || (temp_r3_2 = arg0 & 0xF8000000, (((u32) (temp_r3_2) == 0x90000000U) != 0)) || ((u32) (temp_r24) == 0xC0000000U) || ((u32) (temp_r4) == 0xC1000000U) || ((u32) (temp_r3_2) == 0xD0000000U) || ((u32) ((arg0 & 0xFFFFC000)) == 0xE0000000U)) {
         var_r5_5 = 1;
     }
@@ -4503,7 +4503,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
         var_r20 = 0;
     }
     var_f1 = *(f32*)(arg0 + 0x50) + ((f32) var_r20 * GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(arg0));
-    var_f1 = (lbl_80561178 > var_f1) ? var_f1 : lbl_80561178;
+    var_f1 = (f32Zero4 > var_f1) ? var_f1 : f32Zero4;
     *(f32*)(arg1 + 4) = var_f1;
     var_r5_6 = 0;
     if (((u32) (temp_r24) == 0x80000000U) || (temp_r4_2 = arg0 & 0xFF800000, (((u32) (temp_r4_2) == 0x81000000U) != 0)) || (temp_r3_4 = arg0 & 0xF8000000, (((u32) (temp_r3_4) == 0x90000000U) != 0)) || ((u32) (temp_r24) == 0xC0000000U) || ((u32) (temp_r4_2) == 0xC1000000U) || ((u32) (temp_r3_4) == 0xD0000000U) || ((u32) ((arg0 & 0xFFFFC000)) == 0xE0000000U)) {
@@ -4519,7 +4519,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
         var_r20_2 = 0;
     }
     var_f1_2 = *(f32*)(arg0 + 0x50) + ((f32) var_r20_2 * GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(arg0));
-    var_f1_2 = (lbl_80561178 < var_f1_2) ? var_f1_2 : lbl_80561178;
+    var_f1_2 = (f32Zero4 < var_f1_2) ? var_f1_2 : f32Zero4;
     *(f32*)(arg1 + 0xC) = var_f1_2;
     temp_r23 = (s32) &reader.cursor & 0xFF000000;
     var_r4_3 = 1;
@@ -4571,7 +4571,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
     if (var_r6_6 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHCursor, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
-    temp_f28 = lbl_80561178;
+    temp_f28 = f32Zero4;
     var_r27 = arrayVirtualDispatchThunk(&reader.cursor);
     temp_r22 = (s32) &reader.cursor & 0xFF800000;
     temp_r21 = (s32) &reader.cursor & 0xF8000000;
@@ -4765,7 +4765,7 @@ block_268:
 #pragma scheduling on
 extern "C" void fn_8010F430(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern const char lbl_80329530[];
-    extern f32 lbl_80561178;
+    extern f32 f32Zero4;
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
     f32 bounds[4];
     f32 temp_f0, temp_f0_2, temp_f0_3, temp_f0_4, temp_f31;
@@ -4826,7 +4826,7 @@ extern "C" void fn_8010F430(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (var_r30 < 0)
         Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x3F5, base + 0x168, var_r30, 0);
     {
-        f32 zero = lbl_80561178;
+        f32 zero = f32Zero4;
         f32 *temp;
         temp = (f32 *)arg1;
         *temp = zero;
@@ -4835,7 +4835,7 @@ extern "C" void fn_8010F430(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         *(f32 *)(arg1 + 0xC) = zero;
         SetCursor__Q36nw4hbm2ut10CharWriterFff(arg0, zero, zero);
     }
-    temp_f31 = lbl_80561178;
+    temp_f31 = f32Zero4;
     do {
         bounds[0] = temp_f31;
         bounds[1] = temp_f31;
@@ -4872,7 +4872,7 @@ extern u16 arrayVirtualDispatchThunk(s32*);
 extern void freeRing3CppObjectIfDeleting(void*,unsigned int);
 extern void fn_8010E3BC(void*,f32*,s32,s32);
 extern f32 fn_80110D68(s32,f32*,f32*,s32,s32);
-extern f32 lbl_80561178,lbl_80561188;
+extern f32 f32Zero4,lbl_80561188;
 extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],lbl_80329530[];
  extern const char lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[];
  class TagProcessor { public: virtual void dummy(); virtual s32 process(u16,s32*); };
@@ -5118,7 +5118,7 @@ extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sM
     if (var_r6_4 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHCursor, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
-    temp_f31 = lbl_80561178;
+    temp_f31 = f32Zero4;
     temp_f25 = lbl_80561188;
     var_r19 = (reader.*reader.next)();
     temp_r28 = (s32) &reader.cursor & 0xFF800000;
@@ -5573,7 +5573,7 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
     u32 temp_r0_3;
     u32 temp_r0_4;
 
-    var_f31 = lbl_80561178;
+    var_f31 = f32Zero4;
     temp_r0 = (*(s32 *)((u8*)(arg0) + (0x58))) & 0x333;
     var_f2 = var_f31;
     if ((temp_r0 != 0x300) && ((s32) temp_r0 != 0)) {
@@ -5805,10 +5805,10 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
         if (arg4 < 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x35F, base + 0x168, arg4, 0);
         }
-        rectB[0] = lbl_80561178;
-        rectB[1] = lbl_80561178;
-        rectB[2] = lbl_80561178;
-        rectB[3] = lbl_80561178;
+        rectB[0] = f32Zero4;
+        rectB[1] = f32Zero4;
+        rectB[2] = f32Zero4;
+        rectB[3] = f32Zero4;
         copyB[0x0] = (*(u8 *)((u8*)(arg0) + (0)));
         copyB[0x1] = (*(u8 *)((u8*)(arg0) + (1)));
         copyB[0x2] = (*(u8 *)((u8*)(arg0) + (2)));
@@ -5866,7 +5866,7 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
         (*(s32*)(copyB+0x54)) = (*(s32 *)((u8*)(arg0) + (0x54)));
         (*(s32*)(copyB+0x58)) = (*(s32 *)((u8*)(arg0) + (0x58)));
         (*(s32*)(copyB+0x5C)) = (*(s32 *)((u8*)(arg0) + (0x5C)));
-        SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyB[0x0], lbl_80561178, lbl_80561178);
+        SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyB[0x0], f32Zero4, f32Zero4);
         fn_8010E3BC((s32)&copyB[0x0], (s32)&rectB[0], arg3, arg4);
         temp_f2 = rectB[2] - rectB[0];
         freeRing3CppObjectIfDeleting(&copyB[0x0], 0);
@@ -5932,10 +5932,10 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
         if (arg4 < 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x35F, base + 0x168, arg4, 0);
         }
-        rectC[0] = lbl_80561178;
-        rectC[1] = lbl_80561178;
-        rectC[2] = lbl_80561178;
-        rectC[3] = lbl_80561178;
+        rectC[0] = f32Zero4;
+        rectC[1] = f32Zero4;
+        rectC[2] = f32Zero4;
+        rectC[3] = f32Zero4;
         copyC[0x0] = (*(u8 *)((u8*)(arg0) + (0)));
         copyC[0x1] = (*(u8 *)((u8*)(arg0) + (1)));
         copyC[0x2] = (*(u8 *)((u8*)(arg0) + (2)));
@@ -5993,7 +5993,7 @@ extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
         (*(s32*)(copyC+0x54)) = (*(s32 *)((u8*)(arg0) + (0x54)));
         (*(s32*)(copyC+0x58)) = (*(s32 *)((u8*)(arg0) + (0x58)));
         (*(s32*)(copyC+0x5C)) = (*(s32 *)((u8*)(arg0) + (0x5C)));
-        SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyC[0x0], lbl_80561178, lbl_80561178);
+        SetCursor__Q36nw4hbm2ut10CharWriterFff((s32)&copyC[0x0], f32Zero4, f32Zero4);
         fn_8010E3BC((s32)&copyC[0x0], (s32)&rectC[0], arg3, arg4);
         temp_f2 = rectC[2] - rectC[0];
         freeRing3CppObjectIfDeleting(&copyC[0x0], 0);
@@ -6020,7 +6020,7 @@ extern "C" void* fn_80111B64(void* writer) {
     /* nw4hbm::ut::CharWriter's own constructor, for the object below 0x4C */
     extern void __ct__Q36nw4hbm2ut10CharWriterFv(void*);
     /* 0.0f */
-    extern f32 lbl_80561178;
+    extern f32 f32Zero4;
     /* nw4hbm::ut::detail::TagProcessorBase's single global instance (ut_TagProcessorBase.cpp):
        initGlobalTextObjects constructs it and registers its destructor with __register_global_object */
     extern s32 lbl_8055DEB8;
@@ -6039,7 +6039,7 @@ extern "C" void* fn_80111B64(void* writer) {
     PrintLayout* self = (PrintLayout*)writer;
 
     __ct__Q36nw4hbm2ut10CharWriterFv(writer);
-    value = lbl_80561178;
+    value = f32Zero4;
     self->charSpace = value;
     self->cursorX = value;
     self->charsPerTab = 4;
@@ -6625,7 +6625,7 @@ extern s32 IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(s32);
 extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
-extern f32 lbl_80561178;
+extern f32 f32Zero4;
 extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],lbl_80329530[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
@@ -6750,7 +6750,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
     context.str = arg2;
     temp_r3_2 = GetFont__Q36nw4hbm2ut10CharWriterCFv(arg0);
     var_r9_4 = temp_r3_2 & 0xFF000000;
-    var_f31 = lbl_80561178;
+    var_f31 = f32Zero4;
     var_r19 = 0;
     temp_r11 = 1;
     var_r10_2 = 1;
@@ -6781,7 +6781,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
     }
     GetCharStrmReader__Q36nw4hbm2ut4FontCFv(&reader.cursor, temp_r3_2);
     var_r5_5 = 0;
-    temp_f0 = lbl_80561178;
+    temp_f0 = f32Zero4;
     *(f32*)(arg1 + 0) = temp_f0;
     *(f32*)(arg1 + 8) = temp_f0;
     if (((u32) (temp_r24) == 0x80000000U) || (temp_r4 = arg0 & 0xFF800000, (((u32) (temp_r4) == 0x81000000U) != 0)) || (temp_r3_3 = arg0 & 0xF8000000, (((u32) (temp_r3_3) == 0x90000000U) != 0)) || ((u32) (temp_r24) == 0xC0000000U) || ((u32) (temp_r4) == 0xC1000000U) || ((u32) (temp_r3_3) == 0xD0000000U) || ((u32) ((arg0 & 0xFFFFC000)) == 0xE0000000U)) {
@@ -6797,7 +6797,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
         var_r20 = 0;
     }
     var_f1 = *(f32*)(arg0 + 0x50) + ((f32) var_r20 * GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(arg0));
-    var_f1 = (lbl_80561178 > var_f1) ? var_f1 : lbl_80561178;
+    var_f1 = (f32Zero4 > var_f1) ? var_f1 : f32Zero4;
     *(f32*)(arg1 + 4) = var_f1;
     var_r5_6 = 0;
     if (((u32) (temp_r24) == 0x80000000U) || (temp_r4_2 = arg0 & 0xFF800000, (((u32) (temp_r4_2) == 0x81000000U) != 0)) || (temp_r3_5 = arg0 & 0xF8000000, (((u32) (temp_r3_5) == 0x90000000U) != 0)) || ((u32) (temp_r24) == 0xC0000000U) || ((u32) (temp_r4_2) == 0xC1000000U) || ((u32) (temp_r3_5) == 0xD0000000U) || ((u32) ((arg0 & 0xFFFFC000)) == 0xE0000000U)) {
@@ -6813,7 +6813,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
         var_r20_2 = 0;
     }
     var_f1_2 = *(f32*)(arg0 + 0x50) + ((f32) var_r20_2 * GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(arg0));
-    var_f1_2 = (lbl_80561178 < var_f1_2) ? var_f1_2 : lbl_80561178;
+    var_f1_2 = (f32Zero4 < var_f1_2) ? var_f1_2 : f32Zero4;
     *(f32*)(arg1 + 0xC) = var_f1_2;
     temp_r23 = (s32) &reader.cursor & 0xFF000000;
     var_r4_3 = 1;
@@ -6865,7 +6865,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
         Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHCursor, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     var_r28 = arrayVirtualDispatchThunk(&reader.cursor);
-    temp_f28 = lbl_80561178;
+    temp_f28 = f32Zero4;
     temp_r22 = (s32) &reader.cursor & 0xFF800000;
     temp_r21 = (s32) &reader.cursor & 0xF8000000;
     temp_r20 = (s32) &reader.cursor & 0xFFFFC000;
@@ -7048,7 +7048,7 @@ block_286:
 #pragma optimization_level 3
 extern "C" void fn_80113F08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern const char lbl_80329530[];
-    extern f32 lbl_80561178;
+    extern f32 f32Zero4;
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
     volatile f32 sp14, sp10, spC, sp8;
     f32 temp_f0, temp_f0_2, temp_f0_3, temp_f0_4, temp_f31;
@@ -7109,13 +7109,13 @@ extern "C" void fn_80113F08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (var_r5 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x3F4, base + 0x130, var_r29);
     if (var_r30 < 0)
         Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x3F5, base + 0x168, var_r30, 0);
-    register f32 zero = lbl_80561178;
+    register f32 zero = f32Zero4;
     rect[0] = zero;
-    rect[2] = lbl_80561178;
+    rect[2] = f32Zero4;
     rect[1] = zero;
     rect[3] = zero;
     SetCursor__Q36nw4hbm2ut10CharWriterFff(arg0, zero, zero);
-    temp_f31 = lbl_80561178;
+    temp_f31 = f32Zero4;
     do {
         sp8 = temp_f31;
         spC = temp_f31;
@@ -7153,7 +7153,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                     extern void freeRing3CppObjectIfDeleting(void*,unsigned int);
                     extern void fn_80112EA0(void*,f32*,s32,s32);
                     extern f32 fn_80115848(s32,f32*,f32*,s32,s32);
-                    extern f32 lbl_80561178,lbl_80561188;
+                    extern f32 f32Zero4,lbl_80561188;
                     extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],lbl_80329530[];
                      nw4hbm::ut::CharWriter copyRight;
                      nw4hbm::ut::CharWriter copyCenter;
@@ -7398,7 +7398,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                        if (var_r6_4 == 0) {
                            Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHCursor, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
                        }
-                       temp_f31 = lbl_80561178;
+                       temp_f31 = f32Zero4;
                        temp_f25 = lbl_80561188;
                        var_r19 = (reader.*reader.next)();
                        temp_r28 = (s32) &reader.cursor & 0xFF800000;
@@ -7856,7 +7856,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
   u32 temp_r0_2;
   u32 temp_r0_3;
   u32 temp_r0_4;
-  var_f31 = lbl_80561178;
+  var_f31 = f32Zero4;
   temp_r0 = (*((s32 *) (((u8 *) arg0) + 0x58))) & 0x333;
   var_f2 = var_f31;
   if ((temp_r0 != 0x300) && (((s32) temp_r0) != 0))
@@ -8141,10 +8141,10 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
     {
       Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x35F, base + 0x168, arg4, 0);
     }
-    rectB[0] = lbl_80561178;
-    rectB[1] = lbl_80561178;
-    rectB[2] = lbl_80561178;
-    rectB[3] = lbl_80561178;
+    rectB[0] = f32Zero4;
+    rectB[1] = f32Zero4;
+    rectB[2] = f32Zero4;
+    rectB[3] = f32Zero4;
     copyB[0x0] = *((u8 *) (((u8 *) arg0) + 0));
     copyB[0x1] = *((u8 *) (((u8 *) arg0) + 1));
     copyB[0x2] = *((u8 *) (((u8 *) arg0) + 2));
@@ -8202,7 +8202,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
     *((s32 *) (copyB + 0x54)) = *((s32 *) (((u8 *) arg0) + 0x54));
     *((s32 *) (copyB + 0x58)) = *((s32 *) (((u8 *) arg0) + 0x58));
     *((s32 *) (copyB + 0x5C)) = *((s32 *) (((u8 *) arg0) + 0x5C));
-    SetCursor__Q36nw4hbm2ut10CharWriterFff((s32) (&copyB[0x0]), lbl_80561178, lbl_80561178);
+    SetCursor__Q36nw4hbm2ut10CharWriterFff((s32) (&copyB[0x0]), f32Zero4, f32Zero4);
     fn_80112EA0((s32) (&copyB[0x0]), (s32) (&rectB[0]), arg3, arg4);
     temp_f2 = rectB[2] - rectB[0];
     freeRing3CppObjectIfDeleting(&copyB[0x0], 0);
@@ -8287,10 +8287,10 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
     {
       Panic__Q26nw4hbm2dbFPCciPCce(base + 0x30, 0x35F, base + 0x168, arg4, 0);
     }
-    rectC[0] = lbl_80561178;
-    rectC[1] = lbl_80561178;
-    rectC[2] = lbl_80561178;
-    rectC[3] = lbl_80561178;
+    rectC[0] = f32Zero4;
+    rectC[1] = f32Zero4;
+    rectC[2] = f32Zero4;
+    rectC[3] = f32Zero4;
     copyC[0x0] = *((u8 *) (((u8 *) arg0) + 0));
     copyC[0x1] = *((u8 *) (((u8 *) arg0) + 1));
     copyC[0x2] = *((u8 *) (((u8 *) arg0) + 2));
@@ -8348,7 +8348,7 @@ extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
     *((s32 *) (copyC + 0x54)) = *((s32 *) (((u8 *) arg0) + 0x54));
     *((s32 *) (copyC + 0x58)) = *((s32 *) (((u8 *) arg0) + 0x58));
     *((s32 *) (copyC + 0x5C)) = *((s32 *) (((u8 *) arg0) + 0x5C));
-    SetCursor__Q36nw4hbm2ut10CharWriterFff((s32) (&copyC[0x0]), lbl_80561178, lbl_80561178);
+    SetCursor__Q36nw4hbm2ut10CharWriterFff((s32) (&copyC[0x0]), f32Zero4, f32Zero4);
     fn_80112EA0((s32) (&copyC[0x0]), (s32) (&rectC[0]), arg3, arg4);
     temp_f2 = rectC[2] - rectC[0];
     freeRing3CppObjectIfDeleting(&copyC[0x0], 0);
