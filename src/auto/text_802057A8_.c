@@ -33,21 +33,21 @@ extern int sScreenHeight;
    lower band (0.93 + y * overlayYScale of sScreenHeight), then hand the pixel
    position, color, flags and texture coordinates to the draw-list vertex emitter. */
 void drawSplitScreenVertex(int color, int flags, float x, float y, float u, float v) {
-    float position[3];
-    float fx;
-    float fy;
-    float shifted;
-    shifted = x - (-1.0f);
-    fx = shifted;
-    fx *= 0.5f;
-    fx *= (0.51f - 0.49f);
-    fx = 0.49f + fx;
-    fy = 0.93f + (y * overlayYScale);
+    float vertex[3];
+    float bandFraction;
+    float heightFraction;
+    float unipolarX;
+    unipolarX = x - (-1.0f);
+    bandFraction = unipolarX;
+    bandFraction *= 0.5f;
+    bandFraction *= (0.51f - 0.49f);
+    bandFraction = 0.49f + bandFraction;
+    heightFraction = 0.93f + (y * overlayYScale);
 
-    position[0] = (float)sScreenWidth * fx;
-    position[1] = (float)sScreenHeight * fy;
-    position[2] = 0.0f;
-    updateDrawListActiveFlag(color, flags, position[0], position[1], position[2], u, v);
+    vertex[0] = (float)sScreenWidth * bandFraction;
+    vertex[1] = (float)sScreenHeight * heightFraction;
+    vertex[2] = 0.0f;
+    updateDrawListActiveFlag(color, flags, vertex[0], vertex[1], vertex[2], u, v);
 }
 /* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */
 void drawSplitScreenDivider(void) {
