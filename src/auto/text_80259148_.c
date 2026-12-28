@@ -1387,8 +1387,8 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   ;
   out[1] = resultY; out[2] = aZ + stepZ;
 }
-/* Single-precision square root: delegates to the double sqrt wrapper and rounds back to float. */ float floatSqrt(float x) {
-    // Single-precision square root: call the double sqrt wrapper and round the result back to float.
+/* Single-precision square root: delegates to the double sqrt wrapper and rounds back to float. */
+float floatSqrt(float x) {
     return (float)mslSqrt(x);
 }
 
