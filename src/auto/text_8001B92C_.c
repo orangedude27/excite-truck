@@ -21,6 +21,7 @@ unsigned int sUnsetValueArray[4 * 0x12] = { 0 };
 #pragma pool_strings off
 #pragma readonly_strings off
 void fn_8001B92C(void) {
+    #pragma scheduling invalid_target
     fn_8000D838(lbl_8055D5A8);
     lbl_8055D5B0 = 0x7f000000;
     fn_8002F53C(sVec3Array, noopVec3ElementInit, 0, 0xc, 0x15);
