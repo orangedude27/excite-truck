@@ -4068,7 +4068,7 @@ extern void rfc_spend_tx_credit(void *arg0);
 extern void rfc_check_send_cmd(void *p_mcb, void *p_cmd);
 
 
-extern char lbl_80319F40[];
+extern char sSdpInitDiscoveryDbStr[];
 
 extern void *sdpFindAttributeInRec(void **p_rec, u32 attr);
 

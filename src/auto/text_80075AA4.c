@@ -4015,7 +4015,7 @@ extern char sRfcIncCreditStr[];
 #define rfc_dec_credit rfc_spend_tx_credit /* BTE rfc_utils.c: spend one TX credit per sent UIH frame */
 
 
-extern char lbl_80319F40[];
+extern char sSdpInitDiscoveryDbStr[];
 
 extern void *sdp_find_attribute(void *, u32, u32);
 

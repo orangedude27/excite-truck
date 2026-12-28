@@ -25516,7 +25516,7 @@ void rfc_check_send_cmd(void *p_mcb, void *p_cmd) {
     }
 }
 
-extern char lbl_80319F40[];
+extern char sSdpInitDiscoveryDbStr[];
 /* SDP_InitDiscoveryDb - initialize a service-discovery database.
  *
  * Clears the caller-supplied buffer p_db (len bytes) and sets it up to collect
@@ -25528,7 +25528,7 @@ extern char lbl_80319F40[];
  *
  * In this build the tSDP_DISCOVERY_DB header is 0x6C bytes and its p_free_mem
  * field sits at 0x68; SDP_MAX_ATTR_FILTERS is 0xC and SDP_MAX_UUID_FILTERS is 3.
- * lbl_80319F40 is the "SDP_InitDiscoveryDb Illegal param: ..." format string. */
+ * sSdpInitDiscoveryDbStr is the "SDP_InitDiscoveryDb Illegal param: ..." format string. */
 BOOLEAN SDP_InitDiscoveryDb(tSDP_DISCOVERY_DB *p_db, UINT32 len, UINT16 num_uuid,
                              tSDP_UUID *p_uuid_list, UINT16 num_attr,
                              UINT16 *p_attr_list) {
@@ -25540,7 +25540,7 @@ BOOLEAN SDP_InitDiscoveryDb(tSDP_DISCOVERY_DB *p_db, UINT32 len, UINT16 num_uuid
          *                  p_db, len, num_uuid, num_attr) */
         if (sdp_cb_trace_level >= BT_TRACE_LEVEL_ERROR) {
             ((void (*)(u32, void *, void *, u32, u16, u16))bteLogMsg4)(
-                TRACE_LAYER_SDP | TRACE_TYPE_ERROR, lbl_80319F40, p_db, len, num_uuid, num_attr);
+                TRACE_LAYER_SDP | TRACE_TYPE_ERROR, sSdpInitDiscoveryDbStr, p_db, len, num_uuid, num_attr);
         }
         return FALSE;
     }
