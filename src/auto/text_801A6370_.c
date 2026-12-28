@@ -2,14 +2,16 @@
 // split_file divides it into the game's real files (file_status shows its range).
 //
 // OPEN ITEMS (harness "missing target_function" bug has blocked every compile,
-// scoring and claim tool for several sessions; guarded edit_file works. Latest
-// session re-confirmed: release_function, get_candidate, get_function and
-// compile_and_diff ALL fail with "missing target_function"; only get_claims,
-// list_functions, read_file, edit_file and the docs tools work):
+// scoring and claim tool for several sessions; guarded edit_file works. This
+// session re-confirmed: get_candidate, get_function, release_function and
+// claim_readable ALL fail; only get_claims, claim_function (optional args
+// only), list_functions, read_file, edit_file and the docs tools work):
 // - ticksToSeconds: the bias-above-union variant (rev bcf5962e27109ce6244d) is
-//   UNSCORED. When compile tools work: score it vs the 89/13-insn baseline, then
-//   release; claim_readable is blocked by its unreleasable lease (token
-//   705137c3e8342832abc86b54, expires 1798469361).
+//   UNSCORED. When compile tools work: score it vs the 89/13-insn baseline
+//   (historical best score 200 on the pre-bcf5962 revision), then release.
+//   Its unreleasable lease (token 705137c3e8342832abc86b54, expires 1798470110)
+//   blocks claim_readable until it lapses. Do NOT edit the function blind:
+//   edit_file only guards matched functions and this one is open.
 // - startNextCameraMove: its sOneConst/sZeroConst extern form (removing this
 //   unit's pooled 1.0f/0.0f) is untested for score; .sdata2 still shows
 //   "> @86 = 1.0f, @87 = 0x0" though no such literal remains here except
