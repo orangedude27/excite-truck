@@ -1,5 +1,7 @@
-// Code of main that had no source file yet: decomp.wtf gave it this one.
-// split_file divides it into the game's real files (file_status shows its range).
+// Scan-only sibling of memAlloc (0x80021D48) in the game's Block/SubBlock allocator:
+// tries to serve a request from the blocks already on the circular list, never linking
+// a fresh one. See allocFromExistingBlocks below; Block_subBlock is defined in
+// text_80021948_.c.
 
 extern int Block_subBlock(void*, unsigned int, int*);
 int allocFromExistingBlocks(void** list, unsigned int size, int* outMax) {
