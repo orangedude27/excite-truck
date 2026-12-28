@@ -211,7 +211,7 @@ extern s32 getSceneMirrorFlag(void);
 extern s32 copyPadStateRecord(void *, s32);
 extern s32 HomeMenu_isActive(void);
 extern s32 g_uiMode;
-extern u8 lbl_8055D37A;
+extern u8 g_soundTestInputMode;
 extern f32 g_uiIdleTimer;
 extern f32 sOneFloatConst;
 extern f32 lbl_805601BC;
@@ -224,7 +224,7 @@ s32 updateUiModeFromPad(void) {
     u32 input;
     u32 bit;
     s32 allowed;
-    /* Per-frame UI mode poller. When input is enabled (lbl_8055D37A clear) and
+    /* Per-frame UI mode poller. When input is enabled (g_soundTestInputMode clear) and
      * the home-button flag is clear, read controller 0's pad state into sp and
      * map its button word at +0x40 to a new mode: 8/2 toggle 0xC/0xD by the
      * scene's mirror flag (getSceneMirrorFlag), 4 -> 7, 1 -> 0xE. Only bits in the
@@ -234,7 +234,7 @@ s32 updateUiModeFromPad(void) {
        * kept. The timer always advances by one frame of seconds
        * (lbl_805601D0 = 0.0166834, the same value as sFrameSeconds).
        * Returns the current mode. */
-    if (*(volatile u8 *)&lbl_8055D37A == 0 && HomeMenu_isActive() == 0 && copyPadStateRecord(sp, 0) != 0) {
+    if (*(volatile u8 *)&g_soundTestInputMode == 0 && HomeMenu_isActive() == 0 && copyPadStateRecord(sp, 0) != 0) {
         input = *(u32 *)(sp + 0x40);
         if (input == 8) {
             s32 flag = getSceneMirrorFlag();
@@ -818,7 +818,7 @@ void RunSceneLoop(void) {
     var19 = KERNEL_GetTimeMs() - 0x7D0;
     var18 = getActiveCameraMode();
     var17 = 0;
-    lbl_8055D37A = var17;
+    g_soundTestInputMode = var17;
     var16 = 0;
     if (canAccessStatsThunk() != 0)
         goto skip16;
@@ -875,7 +875,7 @@ skip16:
         check54:
             if ((s32)(unsigned short)var15 == 0x54)
                 updateDebugReplay();
-            if (var22 == 0 && lbl_8055D37A != 0) {
+            if (var22 == 0 && g_soundTestInputMode != 0) {
                 if ((unsigned short)var15 != 0) {
                     s32 cur = p27[1];
                     if (cur - *(s32 *)(p28 + 8) >= 0xBB8) {
@@ -898,11 +898,11 @@ skip16:
                     updateUiAnimationClock(1);
                     break;
                 case 0x1B:
-                    lbl_8055D37A = var26;
+                    g_soundTestInputMode = var26;
                     break;
                 case 0xD:
                     if (var16 == 2)
-                        lbl_8055D37A = var26;
+                        g_soundTestInputMode = var26;
                     else {
                         startDspIfIdle();
                         var22 = 1;
@@ -982,7 +982,7 @@ skip16:
                         selectNextFreeCarSlot(0);
                     break;
                 case 9:
-                    lbl_8055D37A = var25;
+                    g_soundTestInputMode = var25;
                     break;
                 case 10:
                     lbl_8055D36C = var26;
@@ -1057,12 +1057,12 @@ skip16:
                 *(s32 *)(p28 + 4) = cur;
         }
         if (isCscriptMoviePlayingBack() == 0) {
-            if (lbl_8055D37A != 0)
+            if (g_soundTestInputMode != 0)
                 updateSelectionOverlay(var16);
             else
                 updateReplayOverlay(var15);
         }
-        if (lbl_8055D37A == 0)
+        if (g_soundTestInputMode == 0)
             updateSessionCarInfo(0);
         if (getOverlayFadeValue() != 0) {
             drawFullscreenQuad(getOverlayFadeValue() << 24);
