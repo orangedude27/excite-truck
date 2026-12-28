@@ -1740,14 +1740,14 @@ extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* 
               stepTime = frameTime / (float)sampleLimit;
             gravity = sBoostTrailGravity;
             for (i = 0; i < sampleLimit; i++) {
-                float square;
+                float timeSquared;
                 float time = (float)-i * stepTime;
                 z = velocity[2] * time;
                 y = velocity[1] * time;
                 x = velocity[0] * time;
                 delta[2] = z;
                 delta[0] = x;
-                delta[1] = y + -0.5f * (square = time * time);
+                delta[1] = y + -0.5f * (timeSquared = time * time);
                 point = (float*)slot;
                 for (j = 0; j < 2; j++, point += 3) {
                     pos[0] = point[0] + delta[0];
