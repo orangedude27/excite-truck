@@ -10,6 +10,6 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 void initPiQuarterDefault55F7A0(void) {
     fn_8000D838(&lbl_8055F798);
-    *(volatile float *)&lbl_8055F7A0 = 0.785398185253143310546875f;
+    lbl_8055F7A0 = lbl_8056458C;
 }
 #pragma pop
