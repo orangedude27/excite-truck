@@ -1252,7 +1252,7 @@ extern void mat33SetRotationY(void *, float);
 extern void mat33Mul(void *, void *, void *);
 extern void *DrawList_getCurrentMatrix(void);
 extern float sBannerSpinAngle;
-extern float sNegOneValue, sSpinToRadians, sAxisBlendCos, lbl_80563B10;
+extern float sNegOneValue, sSpinToRadians, sAxisBlendCos, sAxisBlendMax;
 extern float sBannerStickDir[3];
 #pragma push
 #pragma processor 750
@@ -1315,7 +1315,7 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
         crossProduct(xCrossRow1, xAxis, (char *)banner + 0x90);
         crossProduct(row1CrossX, (char *)banner + 0x90, xCrossRow1);
         crossProduct(row1CrossZ, (char *)banner + 0x90, zAxis);
-        alignment = remapRange(sAxisBlendCos, lbl_80563B10, sNullFloat, sUnitFloat, alignment);
+        alignment = remapRange(sAxisBlendCos, sAxisBlendMax, sNullFloat, sUnitFloat, alignment);
         lerpVector3(blended, row1CrossX, row1CrossZ, alignment);
         crossProduct((char *)banner + 0x9C, blended, (char *)banner + 0x90);
         normalizeVectorInPlace((char *)banner + 0x9C);
