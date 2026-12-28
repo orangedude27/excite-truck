@@ -247,7 +247,6 @@ void drawSplitScreenCenterBands(void)
   DrawList_RestoreNormalMode();
 }
 #pragma pop
-extern double lbl_805631B0;
 extern char finishTextMsg[];
 extern char startTextMsg[];
 extern char finishTextKey[];
