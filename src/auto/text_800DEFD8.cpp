@@ -1103,7 +1103,7 @@ extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void *this_ptr, u16 
         u16 oldCapacity = *(u16 *)mStringBufferSize;
         if (neededBytes > oldCapacity) {
             ((TextBox *)this_ptr)->FreeStringBuffer();
-            void *newBuffer = MEMAllocFromAllocator(sTextAllocator, neededBytes);
+            void *newBuffer = MEMAllocFromAllocator(lbl_8055DDF0, neededBytes);
             *(void **)mStringBuffer = newBuffer;
             if (newBuffer != NULL) *(u16 *)mStringBufferSize = neededBytes;
         }
