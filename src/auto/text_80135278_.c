@@ -1049,8 +1049,6 @@ s32 vecPointsBackwardsAlongPath(Unk_80135278 *follower, WorldVec *vec, float bac
     return (vec->x * follower->unk_10 + vec->z * follower->unk_14) < -backThreshold;
 }
 
-/* Compute the right-hand perpendicular of the 2D direction stored at +0x10/+0x14
- * and save it at +0x38/+0x3c: (x, y) becomes (y, -x). */
 /* Compute the right-hand perpendicular (y, -x) of the path direction at +0x10/+0x14 and store it at +0x38/+0x3c. */ void setPathRightPerpendicular(void *path) {
     float x = *(float *)((char *)path + 0x10);
     float y = *(float *)((char *)path + 0x14);
