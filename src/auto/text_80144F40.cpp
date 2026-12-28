@@ -705,7 +705,7 @@ extern "C" f32 lerpOnLineAtX(f32, f32, f32, f32, f32);
 struct FloatPair80145A24 { f32 first; f32 second; };
 extern "C" f32 sScreenWidth640; /* 640.0f, screen width */
 extern "C" f32 lbl_805615F8; /* 0.75f */
-extern "C" f32 lbl_805615FC; /* 480.0f, screen height */
+extern "C" f32 sScreenHeight480; /* 480.0f, screen height */
 extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
 #pragma push
 #pragma processor 750
@@ -728,7 +728,7 @@ extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     f32 rangeStart = (f32)mid - correction.v;
     f32 screenY = lerpOnLineAtX(rangeStart,
                               rangeStart + lbl_805615F8 * (f32)(s32)getViewportWidth(),
-                              sZeroDepth, lbl_805615FC,
+                              sZeroDepth, sScreenHeight480,
                               (f32)*(s32 *)((u8 *)sample + 8));
     FloatPair80145A24 coords;
     coords.first = screenX;
