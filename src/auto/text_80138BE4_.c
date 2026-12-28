@@ -22,7 +22,7 @@ typedef struct MotionPair {
 #define motion_is_zero motionIsZero /* |x| <= 10 * 2^-24 */
 #define motion_sqrt    mslSqrt /* MSL sqrt() */
 
-#define ZERO        lbl_805613B8 /* 0.0f */
+#define ZERO        kMotionZero /* 0.0f */
 #define HALF        lbl_805613C0 /* 0.5f */
 #define FOUR        lbl_805613C4 /* 4.0f */
 #define TWO         lbl_805613C8 /* 2.0f */
@@ -31,7 +31,7 @@ typedef struct MotionPair {
 extern int motionStateCode;
 extern float s_floatEpsilon[];
 extern float kMotionEpsilonScale;
-extern const float lbl_805613B8;
+extern const float kMotionZero;
 void classifyMotionCrossingClamped();
 #pragma dont_inline on
 /* Return nonzero when a*b is negative, i.e. the two values have opposite signs (opposite_signs in the motion-crossing solver). */
