@@ -284,7 +284,7 @@ int actionSequenceHasRumble(void *);
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern char gTextDisplayBuffer[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
-extern float sCurrentGameTime, lbl_80562AD8, f32Zero, f32One, sHalfFloat, lbl_80562AE8, lbl_80562AEC, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
+extern float sCurrentGameTime, lbl_80562AD8, f32Zero, f32One, sHalfFloat, lbl_80562AE8, sMinusOne, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
 #pragma push
 #pragma processor 750
@@ -316,7 +316,7 @@ extern char *strchr(char *, int);
                     t = (limit - edge) / (right - edge);
                     t = alpha < t ? alpha : t;
                     t = t > f32Zero ? t : f32Zero;
-                    alpha = f32One + t * lbl_80562AEC;
+                    alpha = f32One + t * sMinusOne;
                 }
             }
         }
@@ -1304,7 +1304,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
     extern char lbl_8055AC98;
     extern char lbl_8055ACA0;
     extern char lbl_8055ACA8;
-    extern float lbl_80562AEC;
+    extern float sMinusOne;
     extern float sFramesPerSecond;
     extern void boundedSprintf(char *, int, char *, ...);
     extern void addToSecondDispatchList(s32);
@@ -2373,7 +2373,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
     extern char sLengthKey;
     extern char sDelayKey;
     extern float f32Zero;
-    extern float lbl_80562AEC;
+    extern float sMinusOne;
     extern int createSoundObject(char *, int);
     extern void Abend_Log(char *);
     Dummy *obj;
@@ -2933,7 +2933,7 @@ extern "C" char lbl_803385D0[];
 
 extern void *findMorphGroupByName(const char *);
 extern char sLengthKey, sDelayKey, sStartTKey, sEndTKey;
-extern float lbl_80562AEC, sFramesPerSecond;
+extern float sMinusOne, sFramesPerSecond;
 #pragma cplusplus on
 extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
     extern void Abend_Log(char *);
@@ -2979,7 +2979,7 @@ extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
             return 0;
         }
     }
-    value = ((Manager *)arg1)->value(&sLengthKey, lbl_80562AEC);
+    value = ((Manager *)arg1)->value(&sLengthKey, sMinusOne);
     if (value < 0.0f) return 0;
     ((Output *)arg0)->length = (int)(sFramesPerSecond * value);
     value = ((Manager *)arg1)->value(&sDelayKey, 0.0f);
@@ -3423,7 +3423,7 @@ void PhysPathAse_resolveLink(struct PhysPathAse *ase) {
     };
     extern int gFrameCount;
     extern float f32One;
-    extern float lbl_80562AEC;
+    extern float sMinusOne;
     register void *effect = element;
     int state = *(int *)((char *)effect + 0x40);
     int baseTime = *(int *)((char *)effect + 0x34);
@@ -3437,7 +3437,7 @@ void PhysPathAse_resolveLink(struct PhysPathAse *ase) {
             if (*(int *)((char *)effect + 0x38) == 0) {
                 value = f32One;
             } else {
-                value = lbl_80562AEC;
+                value = sMinusOne;
             }
             target->v3(value);
         }
