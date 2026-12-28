@@ -479,50 +479,51 @@ void formatIntWithCommas(char *dst, int size, int value) {
     unsigned int negative = (unsigned int)value >> 31;
     register int digits;
     int groups;
-    int high;
+    int topGroup;
     int quotient;
     char *p;
-    int n;
+    int remaining;
 
-    high = magnitude;
+    topGroup = magnitude;
     quotient = magnitude / 1000;
     groups = 0;
     while (quotient > 0) {
-        high = quotient;
+        topGroup = quotient;
         quotient /= 1000;
         groups++;
     }
-    if (high < 10)
+    if (topGroup < 10)
         digits = 1;
-    else if (high < 100)
+    else if (topGroup < 100)
         digits = 2;
     else
         digits = 3;
-    high = groups * 4;
-    high += digits;
-    high += negative;
-    p = (char *)((int)high + (int)dst);
+    /* Text length: 4 bytes per comma group, the top group's digits, and a sign. */
+    topGroup = groups * 4;
+    topGroup += digits;
+    topGroup += negative;
+    p = (char *)((int)topGroup + (int)dst);
     p[1] = 0;
     if (value == 0) {
         p[0] = '0';
         p--;
     } else {
-        n = value < 0 ? -value : value;
-        while (n > 0) {
-            if (n >= 1000) {
-                p[0] = (char)(n % 10 + '0');
-                n /= 10;
-                p[-1] = (char)(n % 10 + '0');
-                n /= 10;
-                p[-2] = (char)(n % 10 + '0');
+        remaining = value < 0 ? -value : value;
+        while (remaining > 0) {
+            if (remaining >= 1000) {
+                p[0] = (char)(remaining % 10 + '0');
+                remaining /= 10;
+                p[-1] = (char)(remaining % 10 + '0');
+                remaining /= 10;
+                p[-2] = (char)(remaining % 10 + '0');
                 p[-3] = ',';
-                n /= 10;
+                remaining /= 10;
                 p -= 4;
             } else {
                 int q;
-                q = n / 10;
-                p[0] = (char)(n % 10 + '0');
-                n = q;
+                q = remaining / 10;
+                p[0] = (char)(remaining % 10 + '0');
+                remaining = q;
                 p--;
             }
         }
