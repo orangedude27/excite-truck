@@ -8,6 +8,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [AI driver control](ai-driver-control.md)
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
 - [Bonus trackers: the record list, per-type frame updates and award stats](bonus-trackers-the-record-list-per-type-frame-updates-and-aw.md)
+- [Camera shake and easing: the NoiseWalk ring and the SplineCursor](camera-shake-and-easing-the-noisewalk-ring-and-the-splinecur.md)
 - [Car effect table: per-car effect slots, exhaust value files and model effect feature queries](car-effect-table-per-car-effect-slots-exhaust-value-files-an.md)
 - [Car layout resources: loading, bone links, wheels and the resource list](car-layout-resources-loading-bone-links-wheels-and-the-resou.md)
 - [Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)](collision-shape-creation-ring-tube-sphr-box-polyvol.md)
@@ -71,7 +72,9 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 ## From the project's records
 
+- [Audio](audio.md)
 - [Graphics](graphics.md)
 - [Collision](collision.md)
+- [SDK and libraries](sdk.md)
 - [Layout](layout.md)
 - [Assembly](assembly.md)

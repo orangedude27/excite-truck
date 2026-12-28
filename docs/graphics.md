@@ -32,9 +32,14 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8000B288` | [dispatchAndDrawPopup](../src/auto/text_8000AC98_.c "[[dispatchAndDrawPopup]]") |  | Its name | Matched C |
 | `0x8000B2AC` | [renderGameFrame](../src/auto/text_8000AC98_.c "[[renderGameFrame]]") |  | Its name | Matched C |
 | `0x8000C5CC` | [drawDemoOverlayScreen](../src/auto/text_8000AC98_.c "[[drawDemoOverlayScreen]]") |  | Its name | Matched C |
+| `0x8000C964` | [drawPauseMenuAlternate](../src/auto/text_8000C7CC_.c "[[drawPauseMenuAlternate]]") |  | Its name | Not matched yet |
 | `0x8000CD24` | [drawPauseMenuAudioPanel](../src/auto/text_8000C7CC_.c "[[drawPauseMenuAudioPanel]]") |  | Its name | Matched C |
+| `0x8000D1DC` | [drawPauseMenuMain](../src/auto/text_8000C7CC_.c "[[drawPauseMenuMain]]") |  | Its name | Not matched yet |
 | `0x8000DFD8` | [drawHudBarRow](../src/auto/text_8000DFA8_.c "[[drawHudBarRow]]") |  | Its name | Matched C |
 | `0x8000E15C` | [drawHudList1Bar](../src/auto/text_8000DFA8_.c "[[drawHudList1Bar]]") |  | Its name | Matched C |
+| `0x8000E3B4` | [drawLeftHudList](../src/auto/text_8000DFA8_.c "[[drawLeftHudList]]") |  | Its name | Not matched yet |
+| `0x8000E874` | [drawRightHudList](../src/auto/text_8000DFA8_.c "[[drawRightHudList]]") |  | Its name | Not matched yet |
+| `0x8000EF74` | [drawCenterHudList](../src/auto/text_8000DFA8_.c "[[drawCenterHudList]]") |  | Its name | Not matched yet |
 | `0x8000FBE4` | [drawCountdownTimer](../src/auto/text_8000DFA8_.c "[[drawCountdownTimer]]") |  | Its name | Matched C |
 | `0x8000FBE8` | [drawContinuePromptBacking](../src/auto/text_8000DFA8_.c "[[drawContinuePromptBacking]]") |  | Its name | Matched C |
 | `0x8000FC8C` | [drawValueBanner](../src/auto/text_8000DFA8_.c "[[drawValueBanner]]") |  | Its name | Matched C |
@@ -149,7 +154,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x800D8720` | [GetTexMapNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D872C` | [GetTexSRTNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D8738` | [GetTexCoordGenNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
-| `0x800D8780` | `getIndTexSrtNum` |  | Its name | Matched C |
+| `0x800D8780` | [GetIndTexSRTNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetIndTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D878C` | [GetIndTexStageNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetIndTexStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") |  | Its name | Matched C |
 | `0x800D87A4` | [\_\_as\_\_Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[__as__Q36nw4hbm3lyt11TexCoordGenFRCQ36nw4hbm3lyt11TexCoordGen]]") |  | Its name | Matched C |
 | `0x800D8840` | [\_\_as\_\_Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[__as__Q36nw4hbm3lyt6TexSRTFRCQ36nw4hbm3lyt6TexSRT]]") |  | Its name | Matched C |
@@ -198,7 +203,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x801470B0` | [drawScreenQuad](../src/auto/text_80144F40.cpp "[[drawScreenQuad]]") |  | Its name | Matched C |
 | `0x80147314` | [hudDrawEntryText](../src/auto/text_80144F40.cpp "[[hudDrawEntryText]]") |  | Its name | Matched C |
 | `0x801476C4` | [drawEntryText](../src/auto/text_80144F40.cpp "[[drawEntryText]]") |  | Its name | Matched C |
-| `0x801476D8` | [drawArtPanel](../src/auto/text_80144F40.cpp "[[drawArtPanel]]") |  | Its name | Not matched yet |
+| `0x801476D8` | [drawArtPanel](../src/auto/text_80144F40.cpp "[[drawArtPanel]]") |  | Its name | Matched C |
 | `0x8014784C` | [hudDrawWidgetPair](../src/auto/text_80144F40.cpp "[[hudDrawWidgetPair]]") |  | Its name | Matched C |
 | `0x801478E0` | [hudDrawWidgetWithArtSet](../src/auto/text_80144F40.cpp "[[hudDrawWidgetWithArtSet]]") |  | Its name | Matched C |
 | `0x80147940` | [hudDrawWidgetArt](../src/auto/text_80144F40.cpp "[[hudDrawWidgetArt]]") |  | Its name | Matched C |
@@ -269,6 +274,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x801C9830` | [noopTextFieldDraw](../src/auto/text_801C2F58_.c "[[noopTextFieldDraw]]") |  | Its name | Matched C |
 | `0x801CA1C4` | [drawEntryDetails](../src/auto/text_801C2F58_.c "[[drawEntryDetails]]") |  | Its name | Matched C |
 | `0x801CA5A8` | [drawTimelineSelectionDetails](../src/auto/text_801C2F58_.c "[[drawTimelineSelectionDetails]]") |  | Its name | Matched C |
+| `0x801CF080` | [queryMeshPointsNear](../src/auto/text_801CF080_.c "[[queryMeshPointsNear]]") |  | Its name | Not matched yet |
 | `0x801CF828` | [MeshRayCast\_801CF828](../src/auto/text_801CF080_.c "[[MeshRayCast_801CF828]]") |  | Its name | Matched C |
 | `0x801CFA48` | [swapMeshBytes](../src/auto/text_801CF080_.c "[[swapMeshBytes]]") |  | Its name | Not matched yet |
 | `0x801CFEAC` | [loadTrackMesh](../src/auto/text_801CF080_.c "[[loadTrackMesh]]") |  | Its name | Matched C |
@@ -304,9 +310,11 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x801E58FC` | [endMeshPassMode3](../src/auto/text_801E4E44_.c "[[endMeshPassMode3]]") |  | Its name | Matched C |
 | `0x801E75C8` | [drawAnimNodeModel](../src/auto/text_801E68D4_.c "[[drawAnimNodeModel]]") |  | Its name | Matched C |
 | `0x801E76A8` | [initGenericDrawList](../src/auto/text_801E76A8_.c "[[initGenericDrawList]]") |  | Its name | Matched C |
+| `0x801E7730` | [dtGenericDrawList](../src/auto/text_801E76A8_.c "[[dtGenericDrawList]]") |  | Its name | Matched C |
 | `0x801E7790` | [addDrawListVertex](../src/auto/text_801E76A8_.c "[[addDrawListVertex]]") |  | Its name | Matched C |
 | `0x801E7828` | [drawGenericDrawList](../src/auto/text_801E76A8_.c "[[drawGenericDrawList]]") |  | Its name | Matched C |
 | `0x801E7840` | [createGenericDrawList](../src/auto/text_801E76A8_.c "[[createGenericDrawList]]") |  | Its name | Matched C |
+| `0x801E7888` | [deleteGenericDrawListThunk](../src/auto/text_801E76A8_.c "[[deleteGenericDrawListThunk]]") |  | Its name | Matched C |
 | `0x801E7890` | [addDrawListVertexThunk](../src/auto/text_801E76A8_.c "[[addDrawListVertexThunk]]") |  | Its name | Matched C |
 | `0x801E7894` | [drawGenericDrawListThunk](../src/auto/text_801E76A8_.c "[[drawGenericDrawListThunk]]") |  | Its name | Matched C |
 | `0x801E8148` | [drawSceneObjects](../src/auto/text_801E78D8_.c "[[drawSceneObjects]]") |  | Its name | Matched C |
@@ -409,7 +417,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8020403C` | [debugDrawEnabledFlag](../src/auto/text_80203F88_.c "[[debugDrawEnabledFlag]]") |  | Its name | Matched C |
 | `0x80204044` | [drawDebugWorldPoint](../src/auto/text_80203F88_.c "[[drawDebugWorldPoint]]") |  | Its name | Matched C |
 | `0x802044E8` | [drawTuneDashGui](../src/auto/text_80204330_.c "[[drawTuneDashGui]]") |  | Its name | Not matched yet |
-| `0x802057A8` | [drawSplitScreenVertex](../src/auto/text_802057A8_.c "[[drawSplitScreenVertex]]") |  | Its name | Not matched yet |
+| `0x802057A8` | [drawSplitScreenVertex](../src/auto/text_802057A8_.c "[[drawSplitScreenVertex]]") |  | Its name | Matched C |
 | `0x80205850` | [drawSplitScreenDivider](../src/auto/text_802057A8_.c "[[drawSplitScreenDivider]]") |  | Its name | Matched C |
 | `0x802059C0` | [drawSplitScreenRacerProgress](../src/auto/text_802057A8_.c "[[drawSplitScreenRacerProgress]]") |  | Its name | Matched C |
 | `0x80205D5C` | [drawSplitScreenCenterBands](../src/auto/text_802057A8_.c "[[drawSplitScreenCenterBands]]") |  | Its name | Not matched yet |
@@ -514,16 +522,8 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80234AFC` | [drawTextStyled](../src/auto/text_80231504_.c "[[drawTextStyled]]") |  | Its name | Matched C |
 | `0x802353F4` | [drawPicture](../src/auto/text_80234C94_.c "[[drawPicture]]") |  | Its name | Matched C |
 | `0x802354A0` | [drawPictureScaled](../src/auto/text_80234C94_.c "[[drawPictureScaled]]") |  | Its name | Matched C |
-| `0x80235758` | [gxDrawPictureQuad](../src/auto/text_80234C94_.c "[[gxDrawPictureQuad]]") |  | Its name | Matched C |
-| `0x80235AFC` | [drawArtPictureRotated](../src/auto/text_80234C94_.c "[[drawArtPictureRotated]]") |  | Its name | Matched C |
-| `0x80235CBC` | [drawArtPicture](../src/auto/text_80234C94_.c "[[drawArtPicture]]") |  | Its name | Matched C |
-| `0x80236008` | [constructDynoTexPool](../src/auto/text_80234C94_.c "[[constructDynoTexPool]]") |  | Its name | Matched C |
-| `0x80236074` | [destroyDynoTexPool](../src/auto/text_80234C94_.c "[[destroyDynoTexPool]]") |  | Its name | Matched C |
-| `0x80236134` | [addDynoTexEntry](../src/auto/text_80234C94_.c "[[addDynoTexEntry]]") |  | Its name | Matched C |
-| `0x802361E8` | [drawPictureByKey](../src/auto/text_80234C94_.c "[[drawPictureByKey]]") |  | Its name | Matched C |
-| `0x8023875C` | [drawTextCentered](../src/auto/text_8023875C_.c "[[drawTextCentered]]") |  | Its name | Matched C |
 
-439 more are in decompdecomp.
+448 more are in decompdecomp.
 
 ## Library functions
 

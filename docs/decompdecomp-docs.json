@@ -242,6 +242,57 @@
     }
    }
   },
+  "camera-shake-and-easing-the-noisewalk-ring-and-the-splinecur": {
+   "title": "Camera shake and easing: the NoiseWalk ring and the SplineCursor",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/camera-shake-and-easing-the-noisewalk-ring-and-the-splinecur.md",
+   "updated_at": 1798430521.6534607,
+   "open_to_agents": true,
+   "sha256": "58ef7b1c5cc090004d907faa8e808b59b314bf7484055e6201451f68bff097de",
+   "cites": {
+    "Camera_InitSplineCursor": {
+     "code": "",
+     "matched": true
+    },
+    "KERNEL_GetTimeMs": {
+     "code": "",
+     "matched": false
+    },
+    "NoisePoints_Randomize": {
+     "code": "",
+     "matched": true
+    },
+    "NoiseWalk_Advance": {
+     "code": "",
+     "matched": true
+    },
+    "NoiseWalk_Reset": {
+     "code": "",
+     "matched": true
+    },
+    "PSVECMag": {
+     "code": "",
+     "matched": true
+    },
+    "SplineCursor_Advance": {
+     "code": "",
+     "matched": true
+    },
+    "SplineCursor_Reset": {
+     "code": "",
+     "matched": true
+    },
+    "fn_80266070": {
+     "code": "",
+     "matched": false
+    },
+    "isPhysicsReady": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "car-effect-table-per-car-effect-slots-exhaust-value-files-an": {
    "title": "Car effect table: per-car effect slots, exhaust value files and model effect feature queries",
    "topic": "mechanics",
@@ -3179,9 +3230,11 @@
  "generated": [
   "docs/README.md",
   "docs/assembly.md",
+  "docs/audio.md",
   "docs/collision.md",
   "docs/graphics.md",
-  "docs/layout.md"
+  "docs/layout.md",
+  "docs/sdk.md"
  ],
  "facts": {
   "50dface3c83144ed939a83e6fdbd5af4": {
