@@ -865,13 +865,13 @@ static BOOLEAN btm_inq_find_bdaddr(BD_ADDR p_bda)
 {
 	tBTM_INQUIRY_VAR_ST *p_inq = &btm_cb.btm_inq_vars;
 	tINQ_BDADDR *p_db = p_inq->p_bd_db;
-	UINT16 xx;
+	UINT16 inx;
 
 	if (p_inq->inq_active & BTM_PERIODIC_INQUIRY_ACTIVE || !p_db)
 		return FALSE;
 
 	/* explicitly post-increment */
-	for (xx = 0; xx < p_inq->num_bd_entries; xx++, p_db++)
+	for (inx = 0; inx < p_inq->num_bd_entries; inx++, p_db++)
 	{
 		if (memcmp(p_db->bd_addr, p_bda, BD_ADDR_LEN) == 0
 		    && p_db->inq_count == p_inq->inq_counter)
@@ -880,7 +880,7 @@ static BOOLEAN btm_inq_find_bdaddr(BD_ADDR p_bda)
 		}
 	}
 
-	if (xx < p_inq->max_bd_entries)
+	if (inx < p_inq->max_bd_entries)
 	{
 		p_db->inq_count = p_inq->inq_counter;
 		memcpy(p_db->bd_addr, p_bda, BD_ADDR_LEN);
