@@ -251,7 +251,6 @@ extern char finishTextMsg[];
 extern char startTextMsg[];
 extern char finishTextKey[];
 extern char startTextKey[];
-extern int sScreenWidth, sScreenHeight;
 extern unsigned int cacheGeneration;
 extern unsigned char finishTextMsgReady, startTextMsgReady;
 extern void *DrawList_getCurrentMatrix(void);
