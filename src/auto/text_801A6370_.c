@@ -131,8 +131,14 @@
 //   expires_at 1798476768.618519 unchanged before/after via get_claims —
 //   polling safe, no renewal. Lease still live at session end; next session
 //   poll claim_readable once the clock passes 1798476768, then score rev
-//   bcf5962e27109ce6244d (current in-file bias-above-union variant) vs the
-//   89 baseline and release with notes.
+  //   bcf5962e27109ce6244d (current in-file bias-above-union variant) vs the
+  //   89 baseline and release with notes.
+  //   SESSION (latest): get_candidate, release_function, polish_function all
+  //   still strip target_function ("missing target_function"); claim_readable
+  //   refused 3x, expires_at 1798476768.618519 unchanged (no renewal — polling
+  //   safe). Lease still live; clock apparently still below expires_at or
+  //   expiry unenforced. Docs channels empty. No work possible until the user
+  //   fixes the harness or clears claim 44f6d7a90356b90350a3afcb manually.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
