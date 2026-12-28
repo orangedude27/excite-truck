@@ -3163,7 +3163,7 @@ extern void gap_config_ind(u16 cid, void *p_cfg);
 extern void gap_config_cfm(u32 cid, u16 *p_cfg);
 
 #pragma pop
-extern char lbl_80317380[];
+extern char gapConnRcvdL2capDiscStr[];
 extern void gap_disconnect_ind(u16 cid, BOOLEAN ack_needed);
 
 

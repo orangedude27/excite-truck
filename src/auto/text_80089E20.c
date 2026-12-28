@@ -2827,7 +2827,7 @@ extern u8 lbl_80559078[],gapConnIndUnexpectedWarningStr[],gapConnRcvdL2capConnIn
 #pragma push
 #pragma optimization_level 4
 #pragma pop
-extern char lbl_80317380[];
+extern char gapConnRcvdL2capDiscStr[];
 
 
 extern char lbl_803173A8[];

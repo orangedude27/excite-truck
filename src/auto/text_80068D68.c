@@ -15536,7 +15536,7 @@ found:
     L2CA_Deregister(psm);
 }
 #pragma pop
-extern char lbl_80317380[];
+extern char gapConnRcvdL2capDiscStr[];
 void gap_disconnect_ind(u16 cid, BOOLEAN ack_needed)
 {
     u8 *entry;
@@ -15547,7 +15547,7 @@ void gap_disconnect_ind(u16 cid, BOOLEAN ack_needed)
     u16 psm;
 
     if (gapControlBlock[0x28] >= 4) {
-        bteLogMsg1(0xE0003, lbl_80317380, cid);
+        bteLogMsg1(0xE0003, gapConnRcvdL2capDiscStr, cid);
     }
 
     entry = gapControlBlock + 0xAC;
