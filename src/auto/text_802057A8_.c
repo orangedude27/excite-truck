@@ -292,7 +292,7 @@ void drawSplitScreenStartFinishText(void) {
         initLocalizedMessage(startTextMsg, startTextKey);
         startTextMsgReady = 1;
     }
-    if (*(unsigned int *)(startTextMsg + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(startTextMsg);
+    if (*(unsigned int *)(startTextMsg + 8) != cacheGeneration) resolveLocalizedMessage(startTextMsg);
     {
         int msg = *(int *)(startTextMsg + 4);
         drawUITextf(-1, 0xC, msg, splitTextScale, scalarHalf * (float)sScreenWidth, iconScale3 + barShiftBase * (float)sScreenHeight);
