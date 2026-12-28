@@ -1151,7 +1151,6 @@ void drawAwardsList(void *screen) {
 #pragma pop
 
 #pragma scheduling invalid_target
-/* If the "reset" input flag is set, draw "Press <button> to RESET" on screen. */
 /* If the session's reset-request flag (input object word +0x2C0, bit 0x10) is set, format "Press <button> to RESET" with the button-name string and draw it shadowed at (0, 125), size 1.2. */ void drawResetPrompt(void) {
     char message[0x48];
     if (((s32 *)((u8 *)*(void **)((u8 *)sRaceState + 0x2C) + 0x2C0))[0] & 0x10) {
