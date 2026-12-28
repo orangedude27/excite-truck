@@ -6,13 +6,13 @@ void profilerListInit(void);
    capacity is the room in words, count is how many words are in use. */
 struct State { void *data; int capacity; int count; };
 
-extern int lbl_8055DF10;
+extern int sUnitDtorRecord8055DF10;
 extern struct State gProfilerIndexList;
 /* .ctors entry: register the unit's static-destructor record, then bring up the
    profiler's active-index list as an empty buffer with room for 16 32-bit words. */
 void profilerListInit(void) {
     #pragma scheduling invalid_target
-#define dtorRecord   lbl_8055DF10
+#define dtorRecord   sUnitDtorRecord8055DF10
 #define profilerList gProfilerIndexList
     fn_8000D838(&dtorRecord);
     profilerList.data = (char *)&profilerList + 0xC;
