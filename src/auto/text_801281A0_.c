@@ -748,22 +748,22 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
         goto check;
     loop:
         {
-            char *record = *(char **)((char *)ring + 0xC) + offset;
-            if (*(unsigned int *)record != 0x53544B41)
+            HeapBlockHeader *record = (HeapBlockHeader *)(*(char **)((char *)ring + 0xC) + offset);
+            if (record->signature != 0x53544B41)
                 ((void (*)(void *, ...))Abend_Panic)(text + 0x380, record);
-            equal = !strcmp(record + 4, text + 0x5C);
+            equal = !strcmp(record->name, text + 0x5C);
             useAlt = 0;
-            if (*(unsigned char *)(record + 0x24) != 0) {
+            if (record->allocated != 0) {
                 if (equal == 0)
                     useAlt = 1;
             }
             message = useAlt ? (void *)&sBlockMarkInternal : (void *)&sBlockMarkNormal;
             Abend_Log(text + 0x394, message,
-                        record + 4, (void *)*(int *)(record + 0x28), record);
-            if (*(unsigned char *)(record + 0x24) == 0)
-                used += *(int *)(record + 0x28) + 0x40;
+                        record->name, (void *)record->alignedSize, record);
+            if (record->allocated == 0)
+                used += record->alignedSize + 0x40;
             count++;
-            offset += *(int *)(record + 0x28) + 0x40;
+            offset += record->alignedSize + 0x40;
             if ((offset & 0x1F) == 0)
                 KERNEL_WaitMilliseconds(1);
         }
