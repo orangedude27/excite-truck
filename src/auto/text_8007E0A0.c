@@ -2935,7 +2935,7 @@ typedef struct {
 extern void gap_connect_cfm(), gap_config_ind(u16, void *), gap_config_cfm(u32, u16 *), gap_disconnect_ind(u16, BOOLEAN), gap_data_ind(u16, void *), gap_congestion_ind(u16, u16);
 void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status);
 
-extern u8 lbl_80559078[],lbl_80317310[],lbl_80317354[];
+extern u8 lbl_80559078[],gapConnIndUnexpectedWarningStr[],lbl_80317354[];
 
 #pragma optimization_level 4
 #pragma opt_propagation off

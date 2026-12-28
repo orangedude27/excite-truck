@@ -15309,7 +15309,7 @@ void gap_init(void) {
  *(void **)(gapControlBlock+0xa8)=gap_congestion_ind;
 }
 
-extern u8 lbl_80559078[],lbl_80317310[],lbl_80317354[];
+extern u8 lbl_80559078[],gapConnIndUnexpectedWarningStr[],lbl_80317354[];
 /* L2CAP's connect-indication callback (the GAP control block's +0x84): the peer
  * is connecting to a PSM GAP registered for one of its clients.  Hand the new
  * channel to the connection block that was waiting for it -- same PSM, and
@@ -15334,7 +15334,7 @@ void gap_connect_ind(BD_ADDR addr, UINT16 cid, UINT16 psm, UINT8 status) {
         if (gap_cb[0x28] >= BT_TRACE_LEVEL_WARNING) /* "*******" */
             bteLogMsg0(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80559078);
         if (gap_cb[0x28] >= BT_TRACE_LEVEL_WARNING) /* "WARNING: GAP Conn Indication for Unexpected Bd Addr...Disconnecting" */
-            bteLogMsg0(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80317310);
+            bteLogMsg0(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, gapConnIndUnexpectedWarningStr);
         if (gap_cb[0x28] >= BT_TRACE_LEVEL_WARNING) /* "*******" */
             bteLogMsg0(TRACE_CTRL_GENERAL | TRACE_LAYER_GAP | TRACE_ORG_STACK | TRACE_TYPE_WARNING, lbl_80559078);
         L2CA_DisconnectReq(cid);
