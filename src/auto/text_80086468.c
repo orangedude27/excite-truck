@@ -18490,7 +18490,7 @@ u8 hidh_conn_initiate(u32 dev_handle) {
     return 0;
 }
 
-extern char lbl_80317CC8[];
+extern char l2caDeregisterCalledLogStr[];
 extern char lbl_80317CFC[];
 extern char lbl_80318C8C[];
 void hidh_conn_deregister(void)
@@ -18538,7 +18538,7 @@ void L2CA_Deregister(UINT16 psm) {
     void *p_rcb;
 
     if (l2cbControlBlock[0] >= 3) {
-        bteLogMsg1(0x80002, lbl_80317CC8, psm);
+        bteLogMsg1(0x80002, l2caDeregisterCalledLogStr, psm);
     }
 
     p_rcb = l2cu_find_rcb_by_psm(psm);

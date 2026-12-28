@@ -3392,7 +3392,7 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
 extern UINT8 L2CA_DataWrite(UINT16, BT_HDR *);
 #pragma scheduling 750
 
-extern char lbl_80317CC8[];
+extern char l2caDeregisterCalledLogStr[];
 extern char lbl_80317CFC[];
 extern char lbl_80318C8C[];
 

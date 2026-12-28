@@ -3246,7 +3246,7 @@ extern UINT8 hidh_conn_snd_data(UINT8 dhandle, s32 trans_type, UINT8 param,
 extern u8 hidh_conn_initiate(u32 dev_handle);
 
 
-extern char lbl_80317CC8[];
+extern char l2caDeregisterCalledLogStr[];
 extern char lbl_80317CFC[];
 extern char lbl_80318C8C[];
 
