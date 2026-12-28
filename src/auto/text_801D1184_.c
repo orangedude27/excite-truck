@@ -41,8 +41,8 @@ extern void constructAudioListener(void);
 extern void *gCarTable[];
 extern void fn_801819A0(void *, void *, void *, float, float, float);
 extern float sZeroFloatValue;
-/* Sets the first float field of an entry to sZeroFloatValue (0.0f). */
-/* Reset a car entry's first float field to the shared zero constant (0.0f). */ void zeroCarEntryValue(float *entry) {
+/* Reset a car entry's first float field to the shared zero constant (0.0f). */
+void zeroCarEntryValue(float *entry) {
     *entry = sZeroFloatValue;
 }
 
