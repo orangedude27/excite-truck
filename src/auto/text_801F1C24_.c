@@ -277,9 +277,9 @@ void *createOptTerrain(void) {
 #pragma small_data off
 /* Construct an XFader object (12 bytes): allocate it with tag "XFader", set its vtable, and clear two fields. */
 /* Allocate the 12-byte XFader, install its vtable and clear its two int fields. */ void constructXFader(void) {
-    extern int lbl_8055B130;
+    extern int xFaderAllocTag;
     extern int lbl_8033A7A0[];
-#define XFader_name lbl_8055B130
+#define XFader_name xFaderAllocTag
 #define XFader_vtable lbl_8033A7A0
     void *fader = operatorNew(0xC, &XFader_name);
     if (fader != 0) {
