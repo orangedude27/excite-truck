@@ -2305,9 +2305,9 @@ extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1,
  * resolveShapeContact with the segment midpoint, the unit normal from B to A and the overlap
  * depth. Returns 1 when a contact was resolved, 0 otherwise. */
 s32 resolveCapsulePairContact(void* shapeA, void* shapeB, s32 clamp, void* contactOwner) {
-    f32 m[3][3];
+    f32 cofactor[3][3];
     Vec aPos, bPos, p, q, aAxis, bAxis, diff, cross, mid, d, delta, center, normal;
-    f32 den, t0, t1, h0, h1;
+    f32 den, t0, t1, halfA, halfB;
 
     {
         f32* m0 = *(f32**)((u8*)shapeA + 0xC);
@@ -2337,8 +2337,8 @@ s32 resolveCapsulePairContact(void* shapeA, void* shapeB, s32 clamp, void* conta
 
     PSVECCrossProduct(&aAxis, &bAxis, &cross);
     den = PSVECDotProduct(&cross, &cross);
-    h0 = *(f32*)((u8*)shapeA + 0x28);
-    h1 = *(f32*)((u8*)shapeB + 0x28);
+    halfA = *(f32*)((u8*)shapeA + 0x28);
+    halfB = *(f32*)((u8*)shapeB + 0x28);
     if (den < sParallelAxisEpsilon) {
         mid.x = aPos.x + bPos.x;
         mid.y = aPos.y + bPos.y;
@@ -2356,32 +2356,32 @@ s32 resolveCapsulePairContact(void* shapeA, void* shapeB, s32 clamp, void* conta
         t1 = PSVECDotProduct(&bAxis, &d);
     } else {
         if (!((f32)__fabs((f64)den) <= s_floatEpsilon)) {
-            m[0][0] = diff.x; m[0][1] = bAxis.x; m[0][2] = cross.x;
-            m[1][0] = diff.y; m[1][1] = bAxis.y; m[1][2] = cross.y;
-            m[2][0] = diff.z; m[2][1] = bAxis.z; m[2][2] = cross.z;
-            t0 = (m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
-                + m[0][1] * (m[1][2] * m[2][0] - m[1][0] * m[2][2])
-                + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])) / den;
-            m[0][1] = aAxis.x;
-            m[1][1] = aAxis.y;
-            m[2][1] = aAxis.z;
-            t1 = (m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
-                + m[0][1] * (m[1][2] * m[2][0] - m[1][0] * m[2][2])
-                + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])) / den;
+            cofactor[0][0] = diff.x; cofactor[0][1] = bAxis.x; cofactor[0][2] = cross.x;
+            cofactor[1][0] = diff.y; cofactor[1][1] = bAxis.y; cofactor[1][2] = cross.y;
+            cofactor[2][0] = diff.z; cofactor[2][1] = bAxis.z; cofactor[2][2] = cross.z;
+            t0 = (cofactor[0][0] * (cofactor[1][1] * cofactor[2][2] - cofactor[1][2] * cofactor[2][1])
+                + cofactor[0][1] * (cofactor[1][2] * cofactor[2][0] - cofactor[1][0] * cofactor[2][2])
+                + cofactor[0][2] * (cofactor[1][0] * cofactor[2][1] - cofactor[1][1] * cofactor[2][0])) / den;
+            cofactor[0][1] = aAxis.x;
+            cofactor[1][1] = aAxis.y;
+            cofactor[2][1] = aAxis.z;
+            t1 = (cofactor[0][0] * (cofactor[1][1] * cofactor[2][2] - cofactor[1][2] * cofactor[2][1])
+                + cofactor[0][1] * (cofactor[1][2] * cofactor[2][0] - cofactor[1][0] * cofactor[2][2])
+                + cofactor[0][2] * (cofactor[1][0] * cofactor[2][1] - cofactor[1][1] * cofactor[2][0])) / den;
         } else {
             return 0;
         }
     }
 
     if (!clamp) {
-        if (t0 < -h0 || t0 > h0 || t1 < -h1 || t1 > h1) {
+        if (t0 < -halfA || t0 > halfA || t1 < -halfB || t1 > halfB) {
             return 0;
         }
     } else {
-        if (t0 < -h0) t0 = -h0;
-        if (t0 > h0) t0 = h0;
-        if (t1 < -h1) t1 = -h1;
-        if (t1 > h1) t1 = h1;
+        if (t0 < -halfA) t0 = -halfA;
+        if (t0 > halfA) t0 = halfA;
+        if (t1 < -halfB) t1 = -halfB;
+        if (t1 > halfB) t1 = halfB;
     }
 
     p.x = aPos.x + aAxis.x * t0;
