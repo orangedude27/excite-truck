@@ -665,13 +665,13 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
         u8 *tail = (u8 *)record + ((s32 (*)(s32, s32))alignUp)(((HeapBlockHeader *)record)->requestedSize, 4);
         *(u32 *)(tail + 0x40) = 0x53544B41;
     }
-    peak = *(s32 *)((u8 *)ring + 0x14);
-    cur = *(s32 *)((u8 *)ring + 4);
-    *(s32 *)((u8 *)ring + 0x14) = (peak < cur) ? cur : peak;
+    peak = heapRing->peakUsed;
+    cur = heapRing->usedOffset;
+    heapRing->peakUsed = (peak < cur) ? cur : peak;
     beg = (u8 *)record + 0x40;
     end = (u8 *)record + size + 0x40;
-    if (end >= *(u8 **)((u8 *)ring + 0x1C))
-        *(u8 **)((u8 *)ring + 0x1C) = end;
+    if (end >= heapRing->highWater)
+        heapRing->highWater = end;
     if (beg < *(u8 **)((u8 *)ring + 0x18))
         *(u8 **)((u8 *)ring + 0x18) = beg;
     return (u8 *)record + 0x40;
