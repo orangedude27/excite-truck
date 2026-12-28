@@ -1776,16 +1776,15 @@ extern unsigned char gDrawEntryPoolTag[];
 }
 
 extern void *findParamObject(void *);
-extern int gWaveCollectionAllocLabel, gWaveEntryCollectionVTable, gWaveParamKeyLow, gWaveParamKeyHigh;
-#pragma small_data off
-extern int gWaveCollectionAllocLabel, gWaveEntryCollectionVTable;
-#pragma small_data on
-extern int gWaveParamKeyLow, gWaveParamKeyHigh;
+/* The wave-entry collection's class data and allocation-source label live in
+ * .data (absolute addressing); the two parameter keys are small data. */
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern int gWaveCollectionAllocLabel, gWaveEntryCollectionVTable;
+#pragma pop
 #pragma push
-#pragma small_data off
+#pragma small_data on
+extern int gWaveParamKeyLow, gWaveParamKeyHigh;
 #pragma pop
 #pragma cplusplus on
 /* Appends one wave-animation draw entry to the owner's wave-entry collection: the
