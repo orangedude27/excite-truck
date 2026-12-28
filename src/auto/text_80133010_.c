@@ -454,9 +454,9 @@ check_invalid:
 
 #pragma push
 #pragma dont_inline off
-/* Read an option value as an integer: skip leading whitespace, and when the text
- * starts with a digit or '-' parse it with atoi; any other text ("yes", "no", a
- * word) is read as a boolean and its 0/1 result is returned. */
+/** Read an option value as an integer: skip leading whitespace, and when the text
+ *  starts with a digit or '-' parse it with atoi; any other text ("yes", "no", a
+ *  word) is read as a boolean and its 0/1 result is returned. */
 int optionStringToInt(const char *optionText) {
     char *trimmed = skipLeadingWhitespace((char *)optionText);
     if (opt_isdigit(*trimmed) || *trimmed == '-')
