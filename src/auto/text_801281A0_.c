@@ -314,9 +314,9 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
             ((s32 (*)(const char *, ...))Abend_Panic)(memFreeDisabledMsg);
 
         inPrimaryBuffer = 0;
-        bufferStart = *(u32 *)(heapRingPrimary + 0xC);
+        bufferStart = (u32)((HeapRingControl *)heapRingPrimary)->base;
         if ((u32)ptr >= bufferStart) {
-            bufferEnd = bufferStart + *(u32 *)(heapRingPrimary + 8);
+            bufferEnd = bufferStart + ((HeapRingControl *)heapRingPrimary)->capacity;
             if ((u32)ptr < bufferEnd)
                 inPrimaryBuffer = 1;
         }
