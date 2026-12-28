@@ -1305,7 +1305,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
     extern char lbl_8055ACA0;
     extern char lbl_8055ACA8;
     extern float lbl_80562AEC;
-    extern float lbl_80562B0C;
+    extern float sFramesPerSecond;
     extern void boundedSprintf(char *, int, char *, ...);
     extern void addToSecondDispatchList(s32);
     extern void Abend_Log(const char *, const char *);
@@ -1708,7 +1708,7 @@ struct Dummy6320 {
 extern "C" int initTimedEffectFromConfig(void *effectRecord, void *object) {
     extern char lbl_80338460;
     extern char sLengthKey, sDelayKey, sAmountKey, sBoundKey;
-    extern float f32Zero, sHalfFloat, lbl_80562B0C;
+    extern float f32Zero, sHalfFloat, sFramesPerSecond;
     extern int readNumberedIntPairs(void);
     extern void Abend_Log(const char *, const char *);
     char *logMessages = &lbl_80338460;
@@ -1720,8 +1720,8 @@ extern "C" int initTimedEffectFromConfig(void *effectRecord, void *object) {
     if (lengthSeconds < f32Zero) { LOG(logMessages + 0x254, lengthSeconds); return 0; }
     {
         float delayDefault = f32Zero;
-        *(int *)((char *)effectRecord + 0xC) = (int)(lbl_80562B0C * lengthSeconds);
-        *(int *)((char *)effectRecord + 8) = (int)(lbl_80562B0C * config->getFloatArg(&sDelayKey, delayDefault));
+        *(int *)((char *)effectRecord + 0xC) = (int)(sFramesPerSecond * lengthSeconds);
+        *(int *)((char *)effectRecord + 8) = (int)(sFramesPerSecond * config->getFloatArg(&sDelayKey, delayDefault));
     }
     if (config->getBool(&sAmountKey) == 0) { LOG(logMessages + 0x2A4); return 0; }
     *(float *)((char *)effectRecord + 0x10) = config->getFloatArg(&sAmountKey, sHalfFloat);
@@ -1825,7 +1825,7 @@ extern "C" int initEffectRecordFromConfig(void *effectRecord, void *config) {
     extern char sDelayKey;    /* "delay" */
     extern char lbl_8055ACD0;    /* "loc" */
     extern char lbl_8055ACD4;    /* "v" */
-    extern float lbl_80562B0C;   /* 59.94 frames per second */
+    extern float sFramesPerSecond;   /* 59.94 frames per second */
     struct Vec3 {
         float x;
         float y;
@@ -1851,7 +1851,7 @@ extern "C" int initEffectRecordFromConfig(void *effectRecord, void *config) {
     float framesPerSecond;
     lengthSeconds = configObj->value(&sLengthKey, 0.0f);
     delaySeconds = configObj->value(&sDelayKey, 0.0f);
-    framesPerSecond = lbl_80562B0C;
+    framesPerSecond = sFramesPerSecond;
     *(int *)((char *)effectRecord + 8) = (int)(framesPerSecond * lengthSeconds);
     *(int *)((char *)effectRecord + 0xC) = (int)(framesPerSecond * delaySeconds);
     {
@@ -1971,7 +1971,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
     extern char lbl_8055ACD4;
     extern char lbl_8055ACD8;
     extern char lbl_8055ACE0;
-    extern float lbl_80562B0C;
+    extern float sFramesPerSecond;
     extern float lbl_80562B10;
     extern void *createSound3D(int, int, void *, void *);
     extern int createSoundObject(char *, int);
@@ -2007,7 +2007,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
 
     first = obj->value(&sLengthKey, f32Zero);
     second = obj->value(&sDelayKey, f32Zero);
-    scale = lbl_80562B0C;
+    scale = sFramesPerSecond;
     *(int *)((char *)out + 8) = (int)(scale * first);
     *(int *)((char *)out + 0xC) = (int)(scale * second);
     {
@@ -2933,7 +2933,7 @@ extern "C" char lbl_803385D0[];
 
 extern void *findMorphGroupByName(const char *);
 extern char sLengthKey, sDelayKey, sStartTKey, sEndTKey;
-extern float lbl_80562AEC, lbl_80562B0C;
+extern float lbl_80562AEC, sFramesPerSecond;
 #pragma cplusplus on
 extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
     extern void Abend_Log(char *);
@@ -2981,9 +2981,9 @@ extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
     }
     value = ((Manager *)arg1)->value(&sLengthKey, lbl_80562AEC);
     if (value < 0.0f) return 0;
-    ((Output *)arg0)->length = (int)(lbl_80562B0C * value);
+    ((Output *)arg0)->length = (int)(sFramesPerSecond * value);
     value = ((Manager *)arg1)->value(&sDelayKey, 0.0f);
-    ((Output *)arg0)->delay = (int)(lbl_80562B0C * value);
+    ((Output *)arg0)->delay = (int)(sFramesPerSecond * value);
     ((Manager *)arg1)->value(base + 0xAD8, 0.0f);
     ((Output *)arg0)->startVal = ((ManagerAlt *)arg1)->value(&sStartTKey);
     ((Manager *)arg1)->value(base + 0xAE4, 1.0f);
