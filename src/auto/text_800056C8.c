@@ -1189,7 +1189,7 @@ extern f32 effectsVolumeSetting; /* the "effects_volume" setting; startup reads 
  * master object gets its slot-0xF8 hook, the same one shutdownGameManagers calls on the
  * way out.
  */
-/* Starts every subsystem the game needs at boot (the mirror of shutdownGameManagers). */ extern "C" void startupGameManagers(void) {
+/* Starts every subsystem the game needs at boot (the mirror of shutdownGameManagers); see the block comment above for the full order. */ extern "C" void startupGameManagers(void) {
     /* The game's own strings, the block the overlay names live in.  The
      * volatile is what makes the compiler materialise the base in r30 before
      * the first calls, as the original does - do not drop it. */
