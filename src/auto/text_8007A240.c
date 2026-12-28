@@ -3888,7 +3888,7 @@ extern void l2cu_device_reset(void);
 
 extern char l2cuCreateConnScoActiveStr[];
 extern u8 sTrueStr;
-extern u8 lbl_80559088;
+extern u8 sFalseStr;
 extern BOOLEAN l2cu_create_conn(void *arg0);
 
 

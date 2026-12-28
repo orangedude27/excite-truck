@@ -21724,7 +21724,7 @@ void l2cu_device_reset(void) {
 
 extern char l2cuCreateConnScoActiveStr[];
 extern u8 sTrueStr;
-extern u8 lbl_80559088;
+extern u8 sFalseStr;
 BOOLEAN l2cu_create_conn(void *arg0) {
     register s32 i;
     register u8 *p_lcb_iter;
@@ -21743,7 +21743,7 @@ BOOLEAN l2cu_create_conn(void *arg0) {
                 if (sco_active == 1)
                     log_param = (u16)&sTrueStr;
                 else
-                    log_param = (u16)&lbl_80559088;
+                    log_param = (u16)&sFalseStr;
                 bteLogMsg1(0x80002, l2cuCreateConnScoActiveStr, log_param);
             }
 
