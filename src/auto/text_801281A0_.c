@@ -739,8 +739,8 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
     int count;
     int offset;
     int equal;
-    int useAlt;
-    void *message;
+    int markInternal;
+    void *mark;
     if ((flags & 1) != 0) {
         ((void (*)(void *, ...))Abend_Log)(text + 0x348);
         offset = 0;
@@ -753,13 +753,13 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
             if (record->signature != 0x53544B41)
                 ((void (*)(void *, ...))Abend_Panic)(text + 0x380, record);
             equal = !strcmp(record->name, text + 0x5C);
-            useAlt = 0;
+            markInternal = 0;
             if (record->allocated != 0) {
                 if (equal == 0)
-                    useAlt = 1;
+                    markInternal = 1;
             }
-            message = useAlt ? (void *)&sBlockMarkInternal : (void *)&sBlockMarkNormal;
-            Abend_Log(text + 0x394, message,
+            mark = markInternal ? (void *)&sBlockMarkInternal : (void *)&sBlockMarkNormal;
+            Abend_Log(text + 0x394, mark,
                         record->name, (void *)record->alignedSize, record);
             if (record->allocated == 0)
                 used += record->alignedSize + 0x40;
