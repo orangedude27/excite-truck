@@ -11906,14 +11906,11 @@ extern "C" void setPaneManagerDrawInfo(void *paneManager, void *drawInfo) {
 #pragma readonly_strings off
 extern "C" void fn_800C7774(u8 *self)
 {
-    static char s_file[0xCE0] = "HBMBase.cpp";
-    static char s_msg1[0x28] = "NW4HBM:Failed assertion mpLayoutName";
-    static char s_msg2[] = "NW4HBM:Failed assertion mpAnimeName";
     char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
     s32 len1 = 0;
-    u32 len2;
-    s32 count;
+    s32 len2;
     s32 i;
+    s32 count;
     void *buf;
 
     while (start[len1] != 0) {
@@ -11922,7 +11919,7 @@ extern "C" void fn_800C7774(u8 *self)
     }
     buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
     *(void **)(self + 0xA4) = buf;
-    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x318, s_msg1);
+    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x318, s_hbmbase_layout_msg);
     strncpy(*(char **)(self + 0xA4), start, len1);
     (*(char **)(self + 0xA4))[len1] = 0;
     start = start + (len1 + 1);
@@ -11934,13 +11931,14 @@ extern "C" void fn_800C7774(u8 *self)
     }
     buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len2 + 1);
     *(void **)(self + 0xA8) = buf;
-    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x322, s_msg2);
+    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_hbmbase_file, 0x322, s_hbmbase_anime_msg);
     strncpy(*(char **)(self + 0xA8), start, len2);
     (*(char **)(self + 0xA8))[len2] = 0;
     start += len2;
 
+    i = 0;
     count = 0;
-    for (i = 0; start[i] != 0; i++) {
+    for (; start[i] != 0; i++) {
         if (start[i] == ',') {
             if (start[i + 1] == '1') {
                 *(s32 *)(self + count * 4 + 0x94) = 1;
