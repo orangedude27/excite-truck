@@ -32,6 +32,7 @@ extern f32 lbl_80562FFC;
 void fn_801A324C(void*, s32, void*, f32, f32);
 }
 struct FAAVec { f32 x; f32 y; f32 z; };
+struct StageM33 { f32 m[3][3]; };
 struct F7B10Vec { f32 x; f32 y; f32 z; };
 struct F7B10Obj {
     virtual void s8(); virtual void sC(); virtual void s10(); virtual void s14(); virtual void s18();
@@ -3308,12 +3309,10 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
     u32 w11, w10, w9, w8;
     register u32 w7, w6, w5, w4;
     u32 w3, w2, w1, w0;
-    u32 *temp;
     w0 = input[0]; w1 = input[1]; w2 = input[2]; w3 = input[3];
     w4 = input[4]; w5 = input[5]; w6 = input[6]; w7 = input[7];
     w8 = input[8]; w9 = input[9]; w10 = input[10]; w11 = input[11];
-    temp = (u32 *)((u8 *)arg0 + 0x10c);
-    *temp = w0;
+    *(u32 *)((u8 *)arg0 + 0x10c) = w0;
     *(u32 *)((u8 *)arg0 + 0x110) = w1;
     *(u32 *)((u8 *)arg0 + 0x114) = w2;
     *(u32 *)((u8 *)arg0 + 0x118) = w3;
@@ -3330,7 +3329,7 @@ extern "C" void fn_801FC274(void *arg0, void *arg1) {
     if (object) {
         Obj5c *o5c = (Obj5c *)object;
         *(const char **)((u8 *)object + 0x64) = lbl_8055B3B0;
-        void *resource = *(void **)((u8 *)arg1 + 0x34);
+        ManagerAt28 *resource = *(ManagerAt28 **)((u8 *)arg1 + 0x34);
         *(void **)((u8 *)object + 0x30) =
             createAnimPlayer(*(s32 *)((u8 *)arg0 + 0x13c),
                         *(u8 *)((u8 *)arg0 + 0x165) != 0, 0);
