@@ -456,7 +456,7 @@ void noopStub80129218(void) {
     ring2 = ring;
     size = pendingSize;
     mask = size - 1;
-    ringPos = *(s32 *)((u8 *)ring2 + 0xC) + *(s32 *)((u8 *)ring2 + 4);
+    ringPos = (s32)((HeapRingControl *)ring2)->base + ((HeapRingControl *)ring2)->usedOffset;
     if (((ringPos + 0x40) & mask) != 0) {
         offset = mask & (size - ((ringPos + 0x80) & mask));
         padBlock = ((Ring *)ring2)->alloc(offset, internalAllocLabel, 3);
