@@ -96,7 +96,7 @@ extern void showDriveStatusMessage(void *);
 extern void shutdownDrawAndTextureState(void);
 #pragma opt_propagation off
 /* Monitors DVD drive and power-button state: handles reset requests, shows drive warnings, tears down graphics on framebuffer loss, and performs final cleanup once the drive is idle. */ void monitorDvdDriveAndPower(void) {
-    extern unsigned char lbl_8055FFB4;
+    extern unsigned char sSpuRefillBusy;
     extern unsigned char lbl_8055FE38;
     extern unsigned char lbl_8055FE39;
     extern unsigned char lbl_8055FE48;
@@ -114,7 +114,7 @@ extern void shutdownDrawAndTextureState(void);
        calling the kernel reset (KERNEL_Reset) or the state's message screen, then
        finalize once the drive returns to idle. */
     msgBase = sNoErrorMsg;
-    if (lbl_8055FFB4 != 0)
+    if (sSpuRefillBusy != 0)
         return;
 
     if (lbl_8055FE38 != 0) {

@@ -137,7 +137,7 @@ return_null:
     extern char lbl_8055FFA4;
     extern char lbl_8055FFA5;
     extern char lbl_8055FFA6;
-    extern char lbl_8055FFB4;
+    extern char sSpuRefillBusy;
     extern int OSEnableInterrupts(int);
     extern int isDvdDriveActive(void);
     extern void axSetVoiceAdpcmLoop(void *, void *);
@@ -156,7 +156,7 @@ return_null:
         (unsigned char)lbl_8055FFA6 == 0) {
         interruptState = ((int (*)(void))OSEnableInterrupts)();
         silence = isDvdDriveActive();
-        lbl_8055FFB4 = 1;
+        sSpuRefillBusy = 1;
         channelIndex = 0;
         channelOffset = 0;
         do {
@@ -204,7 +204,7 @@ return_null:
             channelOffset += 0x2C;
         } while (channelIndex < 0x20);
         *(volatile unsigned char *)&lbl_8055FFA4 = 1;
-        *(volatile unsigned char *)&lbl_8055FFB4 = 0;
+        *(volatile unsigned char *)&sSpuRefillBusy = 0;
         OSRestoreInterrupts(interruptState);
     }
 }
@@ -767,6 +767,8 @@ void Spu_shutdown(void) {
 #pragma opt_strength_reduction off
 void *fn_802E5AE8(char *arg0)
 {
+int __repair_literal;
+
   extern char lbl_8034D210[];
   extern float lbl_80565138;
   extern float lbl_8056513C;
@@ -829,8 +831,10 @@ void *fn_802E5AE8(char *arg0)
       freeIdx = i;
     }
   }
+__repair_literal = 0;
 
-  if (freeIdx < 0)
+
+  if (freeIdx < __repair_literal)
   {
     Abend_Panic(msg + 0x2A8, arg0);
   }
@@ -839,13 +843,10 @@ void *fn_802E5AE8(char *arg0)
   {
     return 0;
   }
+  res->unkC = 0xCFFE;
+  if (res->unkC != 0xCFFE)
   {
-    unsigned short *p = &res->unkC;
-    *p = 0xCFFE;
-    if (*p != 0xCFFE)
-    {
-      Abend_Panic(msg + 0x2C4, arg0);
-    }
+    Abend_Panic(msg + 0x2C4, arg0);
   }
   f31 = ((float) (res->size >> 1)) / lbl_80565138;
   aligned = (res->size + 0x3F) & (~0x3F);
