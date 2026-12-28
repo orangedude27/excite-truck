@@ -49,8 +49,8 @@ void drawSplitScreenVertex(int color, int flags, float x, float y, float u, floa
     position[2] = 0.0f;
     updateDrawListActiveFlag(color, flags, position[0], position[1], position[2], u, v);
 }
-/* Initializes/configures a set of 8 parameter entries via drawSplitScreenVertex using constant float globals (-1, 0, 1, 0.005, 0.995), bracketed by setup/teardown calls to DrawList_beginProjection/DBC/E48/D74. */
-/* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */ void drawSplitScreenDivider(void) {
+/* Split-screen divider: emit the eight vertices along the left (-1.0) and right (+1.0) viewport edges (y = 0.0, 0.005, 0.995, 1.0) that frame the divider between the two halves of the screen. */
+void drawSplitScreenDivider(void) {
     DrawList_beginProjection(-1);
     beginDrawListPass(0x20);
     drawSplitScreenVertex(-1, 0, sideLeft, scalarZero, scalarZero, scalarZero);
