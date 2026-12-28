@@ -18,6 +18,5 @@ void initPiQuarterDefault55F7A0(void) {
 }
 #pragma pop
 
-#pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_80297D30_0)(void) = initPiQuarterDefault55F7A0;
-#pragma force_active reset
+/* Test: original .ctors diff shows only our pointer ("> only yours"), so the
+   original may not carry a .ctors entry for this unit at all. */
