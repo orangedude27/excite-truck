@@ -1923,7 +1923,13 @@ void GXInitLightAttnK_80181464(void *light, float a, float b, float c) {
 #pragma processor 750
 #pragma paired_single off
 #pragma scheduling invalid_target
-extern "C" float fn_80181498(void *arg0) {
+/** Steering value for the physics driver (DriverInterface vtable slot f1, +0xC of
+ *  the live vtable lbl_80331E78): blends CTRL_STEER (driver+0xC) with the decaying
+ *  steer2 assist axis CTRL_STEER2 (driver+0x10) - the sum is capped at 1.0 and,
+ *  past steer = 1.0, may only pull the value down, with min(steer, -1.0) as the
+ *  floor - and returns the raw CTRL_STEER when isSteeringActive() (vtable slot f21,
+ *  +0x5C) reports a real steering binding or the game_pad ramp option in use. */
+extern "C" float fn_80181498(void *driver) {
     class Callback {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
@@ -1933,18 +1939,18 @@ extern "C" float fn_80181498(void *arg0) {
         virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
         virtual void f20(); virtual int f21();
     };
-    float a;
-    float b;
-    a = *(float *)((char *)arg0 + 0xC);
-    a = (a > 1.0f) ? a : 1.0f;
-    b = *(float *)((char *)arg0 + 0xC);
-    b = (b < -1.0f) ? b : -1.0f;
-    a = (a < (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10))) ? a : (*(float *)((char *)arg0 + 0xC) + *(float *)((char *)arg0 + 0x10));
-    a = (a > b) ? a : b;
-    if (((Callback *)arg0)->f21() != 0) {
-        a = *(float *)((char *)arg0 + 0xC);
+    float shaped;
+    float lowerBound;
+    shaped = *(float *)((char *)driver + 0xC);
+    shaped = (shaped > 1.0f) ? shaped : 1.0f;
+    lowerBound = *(float *)((char *)driver + 0xC);
+    lowerBound = (lowerBound < -1.0f) ? lowerBound : -1.0f;
+    shaped = (shaped < (*(float *)((char *)driver + 0xC) + *(float *)((char *)driver + 0x10))) ? shaped : (*(float *)((char *)driver + 0xC) + *(float *)((char *)driver + 0x10));
+    shaped = (shaped > lowerBound) ? shaped : lowerBound;
+    if (((Callback *)driver)->f21() != 0) {
+        shaped = *(float *)((char *)driver + 0xC);
     }
-    return a;
+    return shaped;
 }
 #pragma pop
 /* Return the sum of the two driver stats at +0x20 and +0x24, capped at 1.0. */
