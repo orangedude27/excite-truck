@@ -1186,8 +1186,8 @@ void fn_801F3514(void *arg0)
   extern double sin(double);
   extern double cos(double);
   float v[3];
+  register float f30;
   float f31;
-  float f30;
   char *p = (char *) arg0;
   if ((*((int *) (p + 0x10))) == 0)
   {
@@ -1210,7 +1210,11 @@ void fn_801F3514(void *arg0)
   v[1] = (*((float *) (p + 8))) * lbl_80562F48;
   v[2] = (*((float *) (p + 0xC))) * lbl_80562F48;
   PSVECNormalize(v, v);
-  f30 = (float) mslSqrt((v[2] * v[2]) + (v[0] * v[0]));
+  {
+    float z2 = v[2] * v[2];
+    float x2 = v[0] * v[0];
+    f30 = (float) mslSqrt(x2 + z2);
+  }
   f31 = -v[1];
   if (((float) atan(f31 / f30)) < lbl_8055EC04)
   {
@@ -1784,7 +1788,7 @@ __declspec(section ".data") extern int lbl_8033AAA8, lbl_8033AA60;
 #pragma small_data off
 #pragma pop
 #pragma cplusplus on
-extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, register int arg3, int arg4) {
+extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, int arg3, int arg4) {
     struct Dummy {
         virtual void v0() = 0;
         virtual void v1() = 0;
@@ -1808,10 +1812,10 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, register int arg3,
     register void *entry;
     unsigned value;
     int count;
-    void *path;
     void *obj;
     register void *newobj;
     void *item;
+    void *path;
     float f;
 
     obj = *(void **)((char *)arg0 + 4);
@@ -1821,8 +1825,8 @@ extern "C" void fn_801F4378(void *arg0, int arg1, void *arg2, register int arg3,
         if (newobj) {
             *(void **)newobj = (void *)&lbl_8033AA60;
             *(int *)((char *)newobj + 0x104) = 0;
-            *(void **)((char *)arg0 + 4) = newobj;
         }
+        *(void **)((char *)arg0 + 4) = newobj;
         MlistAddDrawEntry(arg1, newobj);
     }
     obj = *(void **)((char *)arg0 + 4);
