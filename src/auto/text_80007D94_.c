@@ -50,7 +50,7 @@ extern const char sNoSuchEventIdentifierFmt[];
 extern void *getValueFile(void *);
 extern char sExciteBetaRaceStrings[];
 DECL_SECTION(".sdata") extern const char sTrackItemName[];
-DECL_SECTION(".sdata") extern const char lbl_80558980[];
+DECL_SECTION(".sdata") extern const char sTrackNameKey[];
 DECL_SECTION(".sdata") extern const char lbl_80558988[];
 DECL_SECTION(".sdata") extern const char lbl_80558990[];
 #pragma cplusplus on
@@ -101,7 +101,7 @@ loop:
             goto loop;
         }
 
-        value = (void *)entry->getValue(lbl_80558980);
+        value = (void *)entry->getValue(sTrackNameKey);
         *(void **)((u8 *)table + table[0x78] * 0xC) = value;
 
         value = entry->getString(base + 0x74, lbl_80558988);
