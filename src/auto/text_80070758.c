@@ -16944,7 +16944,7 @@ void HID_DevInit(void) {
     gHiddControlBlock[0x141] = 0;
 }
 
-extern char lbl_803176D0[];
+extern char hidOriginateStartedStr[];
 extern char lbl_803176E8[];
 /* Initiate an outgoing HID device connection: trace start, reset connection IDs/state,
    request an L2CAP connection on the HID control PSM, and return success or failure. */
@@ -16953,7 +16953,7 @@ s32 hidd_conn_initiate(void) {
     u8 *devCb = gHiddControlBlock;
 
     if (devCb[0x141] >= 4) {
-        bteLogMsg0(0x1E0003, lbl_803176D0);
+        bteLogMsg0(0x1E0003, hidOriginateStartedStr);
     }
     *(u16 *)(devCb + 0x14) = 0;
     *(s16 *)(devCb + 0x16) = 0;

@@ -2928,7 +2928,7 @@ typedef struct { u8 channels[HCI_AFH_CHANNEL_MAP_LEN]; } tAFH_CHANNEL_MAP;
 
 extern void hidd_proc_repage_timeout(void);
 
-extern char lbl_803176D0[];
+extern char hidOriginateStartedStr[];
 extern char lbl_803176E8[];
 
 
