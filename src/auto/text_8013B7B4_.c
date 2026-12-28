@@ -8,7 +8,7 @@ extern double lbl_80561468;
 extern float sDefaultCatchupValue;
 void updateCatchupStatus(void);
 extern int sCatchupCarLimit;
-extern float lbl_80561478, lbl_8056147C;
+extern float sCatchupValueFloor, lbl_8056147C;
 extern float sCatchupParams[];
 extern int getSceneState(void);
 extern void readCatchupParams(float*, int);
@@ -141,7 +141,7 @@ void updateCatchupStatus(void) {
         endpoint = sCatchupParams[2];
         ratio = numerator / denominator;
         value = (value < ratio) ? value : ratio;
-        value = (value > lbl_80561478) ? value : lbl_80561478;
+        value = (value > sCatchupValueFloor) ? value : sCatchupValueFloor;
         sCatchupStatus[2] = sDefaultCatchupValue + value * (endpoint - sDefaultCatchupValue);
     } else {
         sCatchupStatus[2] = sDefaultCatchupValue;
@@ -181,7 +181,7 @@ void fn_8013BAE4(int arg0) {
     vf = (float)(t1 + sp8 * (t0 - t1));
     dst[3] = vf;
     vf = dst[3];
-    if (vf < lbl_80561478) v = vf - lbl_8056147C;
+    if (vf < sCatchupValueFloor) v = vf - lbl_8056147C;
     else v = lbl_8056147C + vf;
     i = (int)v;
     n = 1;
