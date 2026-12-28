@@ -1885,7 +1885,6 @@ void *getIntroOverlayName(void) {
 }
 
 #pragma cplusplus on
-/* Destructor: install vtable, destroy owned child object, release two ref-counted resources, and optionally free this object. */
 /* ResultsOverlay destructor (vtable resultsOverlayVTable, slot +0x08): restore the vtable, delete the owned child at +0x1C with deleting flag 1, release the art sets at +0x18 and +0x14, and free this object when deletingFlag > 0. */ extern "C" void *destroyResultsOverlay(void *self, s32 deletingFlag) {
     class Entry {
     public:
