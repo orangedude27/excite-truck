@@ -261,13 +261,13 @@ extern "C" void appendMeasuredChild(void *container, void *child) {
 }
 #pragma cplusplus reset
 #pragma pop
-/* Empty stub. */
-/* Unreferenced empty stub (single blr) between the container-child append helper and copyBytes. */ void noopStub8017A004(void) {
+/* Unreferenced empty stub (single blr) between the container-child append helper and copyBytes. */
+void noopStub8017A004(void) {
 
 }
 
-/* Byte-by-byte copy of count bytes from src to dst; the goto form keeps the original codegen. */
-/* Byte-by-byte copy of count bytes from src to dst; the goto form preserves the original codegen. */ void copyBytes(unsigned char *dst, unsigned char *src, int count) {
+/* Byte-by-byte copy of count bytes from src to dst; the goto form preserves the original codegen. */
+void copyBytes(unsigned char *dst, unsigned char *src, int count) {
     goto check;
 loop:
     *dst++ = *src++;
