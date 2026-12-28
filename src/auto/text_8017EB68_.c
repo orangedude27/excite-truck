@@ -326,10 +326,9 @@ void updateBallBodyTriggerThunk(void *child) {
     return 1;
 }
 #pragma scheduling on
-void shutdownDriverInterfaces(void) {
-    /* Release the four per-player driver interfaces (each object's virtual
-     * destructor at vtable +0x80), clear the driver table and drop the
-     * driver-system alive flag; the counterpart of initDriverSystem. */
+/* Release the four per-player driver interfaces (each object's virtual
+ * destructor at vtable +0x80), clear the driver table and drop the
+ * driver-system alive flag; the counterpart of initDriverSystem. */ void shutdownDriverInterfaces(void) {
     Unk8017Object **slotPtr = driverInterfaces;
     int driverIndex = 0;
     do {
