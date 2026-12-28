@@ -500,11 +500,11 @@
   "collision-shape-creation-ring-tube-sphr-box-polyvol": {
    "title": "Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)",
    "topic": "mechanics",
-   "by": "api-qwen4-p0-high-2",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/collision-shape-creation-ring-tube-sphr-box-polyvol.md",
-   "updated_at": 1798352809.5867527,
+   "updated_at": 1798447998.257093,
    "open_to_agents": true,
-   "sha256": "262c7f92bd77fb78a18a862847ff3aa7522af390b9acc40e1912bf5c5db25250",
+   "sha256": "147f527b014aab272915ef5a2fd275941dc76efd218645f63b13b6c1a1fadfc6",
    "cites": {
     "addOffsetVector": {
      "code": "",
@@ -515,6 +515,10 @@
      "matched": true
     },
     "createStaticObject": {
+     "code": "",
+     "matched": true
+    },
+    "createTreeVolumeTube": {
      "code": "",
      "matched": true
     },
@@ -535,6 +539,10 @@
      "matched": true
     },
     "spawnPolyvolEffect": {
+     "code": "",
+     "matched": true
+    },
+    "updateShapeTransform": {
      "code": "",
      "matched": true
     }

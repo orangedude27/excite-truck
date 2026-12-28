@@ -20,20 +20,29 @@ vtable slot 4 (`vt[0x10]`) is invoked with the spawn's `+0x154` pointer.
 
 ## Common shape layout
 
-All shapes are allocated with [operatorNew](../src/auto/text_801281A0_.c "[[operatorNew]]")(size, heapLabel) and share a header:
+All shapes are allocated with [operatorNew](../src/auto/text_801281A0_.c "[[operatorNew]]")(size, heapLabel) and share a header; the
+0x2C-byte ring/tube header is spelled out as `struct VolumeShape` in the source next to
+[createTubeShape](../src/auto/text_801F7A0C.cpp "[[createTubeShape]]"):
 
 - `+0x00` vtable — first set to `sBaseShapeVtable`, then overwritten with the
   subclass vtable (`sRingShapeVtable`, `sTubeShapeVtable`, `sSphrShapeVtable`,
   `sBoxShapeVtable`).
-- `+0x04`, `+0x08`, `+0x0C` — zeroed (id/list fields).
+- `+0x04`, `+0x08`, `+0x0C` — zeroed (id/list fields; `+0x0C` later holds the
+  instance's matrix handle).
 - `+0x10` radius: `50000.0f` for ring/tube, `lbl_80563010` (= 50000.0f) for the
   sphere, and for the box the sphere radius scaled by `lbl_80563018` (half).
-- `+0x14` factor: `1.0f` for ring/tube, `lbl_80563014` (= 0.2f) for sphere/box.
+- `+0x14` factor: `1.0f` for ring/tube, `lbl_80563014` (= 0.2f) for sphere/box,
+  and 0.2f for the tree-volume tube built by [createTreeVolumeTube](../src/auto/text_802BC334_.c "[[createTreeVolumeTube]]").
 - `+0x18` fourcc tag: `"TUBE"` (`0x54554245`), `"RING"` (`0x52494E47`),
   `"SPHR"` (`0x53504852`), `"BOX "` (`0x424F5820`).
 - `+0x1C` zero, `+0x20` segment count = 100.
-- `+0x24`.. center/extent floats read from the spawn point: `+0x58` (x),
-  `+0x5C` (y), and `+0x60` (z, box only).
+- `+0x24`, `+0x28` — the two curve parameters. The spawner copies them from the
+  spawn point's `+0x58` (x) and `+0x5C` (y), plus `+0x60` (z) for the box.
+
+The tube's `+0x28` is not just a centre value: [updateShapeTransform](../src/auto/text_80198F14.cpp "[[updateShapeTransform]]") reads it as the
+volume's length scale and offsets the instance position along the instance's own axis by
+`±(+0x28)`, which is why the curve parameters are also what [createTreeVolumeTube](../src/auto/text_802BC334_.c "[[createTreeVolumeTube]]")
+scales from its curve record.
 
 Shape-specific extras:
 
@@ -50,5 +59,5 @@ Shape-specific extras:
 - The fourcc at `+0x18` is little-endian stored, so it reads as the tag written
   backwards in a big-endian view (e.g. `0x54554245` = "TUBE").
 - [createTubeShape](../src/auto/text_801F7A0C.cpp "[[createTubeShape]]") and [createRingShape](../src/auto/text_801F7A0C.cpp "[[createRingShape]]") differ only in vtable, heap label and
-  fourcc; the ring writes its center floats after the subclass vtable store, the tube
+  fourcc; the ring writes its curve parameters after the subclass vtable store, the tube
   before (statement order forced by the matching).
