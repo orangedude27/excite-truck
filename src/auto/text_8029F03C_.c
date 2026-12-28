@@ -549,7 +549,7 @@ done:
     *(float *)(record + 0x28) = out4.x;
     *(float *)(record + 0x2C) = out4.y;
     vecArg1 = defaultVec;
-    v1 = obj->getVec(lbl_8055CB1C, vecArg1);
+    v1 = obj->getVec(kPropOffsetName, vecArg1);
     *(float *)(record + 0x30) = v1.x;
     *(float *)(record + 0x34) = v1.y;
     *(float *)(record + 0x38) = v1.z;
