@@ -1704,7 +1704,7 @@ extern "C" void stepBonusTrackerAward(void* tracker) {
 extern "C" f32 emitBonusTrackerValue(void* tracker, void*) {
     /* Emit the current record's scaled value for this frame player and reset its
      * progress/time counters, returning the emitted value (or 0 when nothing is emitted). */
-    Fn8015889C* self = (Fn8015889C*)tracker;
+    BonusTrackerObj* self = (BonusTrackerObj*)tracker;
     f32 value = 0.0f;
     if (self->mProgress25C > self->mLevel24C && self->v23() > 0) {
         value = self->mGain250 * self->v20(self->v23());
