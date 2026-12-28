@@ -3,9 +3,10 @@
 
 __declspec(section ".sdata") extern char sMapMarkerUnitDtorRecord[];
 extern unsigned int lbl_8055D5B0;
-extern char lbl_803582C0[];
 extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, void *, int, int);
+#define registerStaticDtorRecord fn_8000D838 /* tag the record 0x31 and push it on the global dtor chain */
+#define constructGlobalObjectArray fn_8002F53C /* run the element ctor over a global array and register its destructor */
 extern void __register_global_object(void *, void *, void *);
 extern void noopVec3ElementInit(void);
 extern void initMapMarkerRecord(void);
