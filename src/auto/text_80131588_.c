@@ -85,9 +85,10 @@ extern "C" Unk131588 *fn_80131588(void *arg0, s32 arg1) {
                 for (i = 0; i < r->count; i++) {
                     s = r->elems[i].str;
                     if (s != NULL && *s != 0) {
-                        bool found = false;
+                        int found = 0;
                         for (s32 j = 0; j < r->count; j++) {
-                            if (stricmp(s, r->elems[j].name) == 0) {
+                            char *nm = r->elems[j].name;
+                            if (stricmp(s, nm) == 0) {
                                 if (i == j) Abend_Panic(lbl_8032B714, s);
                                 if (found) {
                                     Abend_Panic(lbl_8032B6E4, ((ElemObj *)&r->elems[i])->getName(), s);
@@ -207,68 +208,40 @@ extern s32 getLocalizedText(char *);
 void *fn_80131960(void *arg0, void *arg1)
 {
   u8 *obj = (u8 *) arg0;
-  u32 new_var3;
   u8 *base = (u8 *) arg1;
-  u8 t8;
-  u8 t10;
-  long long new_var;
-  u8 t29;
-  u8 t25;
-  u8 t26;
-  u8 t31;
-  u8 t30;
-  u8 t24;
-  u8 t7;
-  u8 t;
-  u32 v4;
-  u32 v8;
+  s8 t;
   u32 off;
   s32 i;
-  u8 *new_var2;
+  u32 new_var3;
   u8 one = 1;
-  t8 = obj[0x10];
-  t10 = obj[0x11];
-  obj[0x10] = obj[0x13];
-  t29 = obj[4];
-  obj[0x13] = t8;
-  t25 = obj[5];
-  obj[0x11] = obj[0x12];
-  new_var = obj[9];
-  t26 = obj[0xC];
-  obj[0x12] = t10;
-  t31 = obj[0xD];
-  t7 = obj[7];
-  obj[4] = t7;
-  new_var2 = obj;
-  obj[7] = t29;
+
+  *((u32 *) (obj + 0x14)) = 0;
+  *((void **) obj) = lbl_8032B5E0;
+
+  { u8 a = obj[0x10]; obj[0x10] = obj[0x13]; obj[0x13] = a; }
+  { u8 a = obj[0x11]; obj[0x11] = obj[0x12]; obj[0x12] = a; }
   *((u32 *) (obj + 0x10)) += (u32) base;
-  t30 = new_var2[8];
-  obj[5] = new_var2[6];
-  t24 = new_var;
-  obj[6] = t25;
-  v4 = *((u32 *) (obj + 4));
-  *((void **) new_var2) = lbl_8032B5E0;
-  *((u32 *) (new_var2 + 0x14)) = 0;
-  obj[0xC] = new_var2[0xF];
-  obj[0xD] = new_var2[0xE];
-  obj[0xE] = t31;
-  obj[0xF] = t26;
-  obj[8] = new_var2[0xB];
-  obj[9] = new_var2[0xA];
-  obj[0xA] = t24;
-  obj[0xB] = t30;
-  if (v4 != 0)
+
+  { u8 a = obj[4]; obj[4] = obj[7]; obj[7] = a; }
+  { u8 a = obj[5]; obj[5] = obj[6]; obj[6] = a; }
+
+  { u8 a = obj[0xC]; obj[0xC] = obj[0xF]; obj[0xF] = a; }
+  { u8 a = obj[0xD]; obj[0xD] = obj[0xE]; obj[0xE] = a; }
+
+  { u8 a = obj[8]; obj[8] = obj[0xB]; obj[0xB] = a; }
+  { u8 a = obj[9]; obj[9] = obj[0xA]; obj[0xA] = a; }
+
+  if (*((u32 *) (obj + 4)) != 0)
   {
-    *((u32 *) (new_var2 + 4)) = v4 + ((u32) base);
+    *((u32 *) (obj + 4)) += (u32) base;
   }
-  v8 = *((u32 *) (new_var2 + 8));
-  if (v8 != 0)
+  if (*((u32 *) (obj + 8)) != 0)
   {
-    *((u32 *) (new_var2 + 8)) = v8 + ((u32) base);
+    *((u32 *) (obj + 8)) += (u32) base;
   }
-  for (i = 0, off = 0; i < (*((s32 *) (new_var2 + 0xC))); off += 8, i++)
+  for (i = 0, off = 0; i < (*((s32 *) (obj + 0xC))); off += 8, i++)
   {
-    u8 *entry = (u8 *) ((*((u32 *) (new_var2 + 0x10))) + off);
+    u8 *entry = (u8 *) ((*((u32 *) (obj + 0x10))) + off);
     t = entry[0];
     entry[0] = entry[3];
     entry[3] = t;
@@ -882,7 +855,6 @@ extern "C" s32 invokeSymbolByIndex(void *table, s32 symbolIndex) {
 #pragma small_data on
 #pragma cplusplus on
 /* Build the symbol name "@<symbolIndex>", and when the container has it, pass its value to the handler at +0x18; otherwise return 0. */ extern "C" s32 invokeSymbolByName(void *container, s32 symbolIndex) {
-    /* Look up "@<arg1>" in arg0: if present, fetch its value and resolve it through arg0->+0x18's virtual method; otherwise return 0. */
     class A {
     public:
         virtual void f0(); virtual s32 f1(char *); virtual void f2(); virtual s32 f3(char *);
