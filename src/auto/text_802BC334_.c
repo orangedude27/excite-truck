@@ -471,9 +471,9 @@ extern "C" void fn_802BCBDC(void) {
     register unsigned long i;
     void *list;
     char *rdata = (char *)&lbl_8034AB38;
-    float half;
-    Vec bounds[2];
+    register float half;
     Vec center;
+    Vec bounds[2];
     float dx, nx, dy, dz;
     float cx, cy, cz;
     void *value;
@@ -767,6 +767,7 @@ int strcmp(const char *, const char *);
 int fn_802BA580(int, float *, float);
 #pragma push
 #pragma cplusplus on
+#pragma scheduling 7400
 void *fn_802BD414(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
@@ -781,7 +782,6 @@ void *fn_802BD414(int arg0, volatile int *arg1)
   }
   return (void *) result;
 }
-#pragma pop
 void *fn_802BD478(int arg0, volatile int *arg1)
 {
   volatile int *result = (volatile int *) operatorNew(0xC, arg0);
@@ -838,8 +838,7 @@ void *fn_802BD478(int arg0, volatile int *arg1)
 /* Return the sum of two integers (used to advance a stored value by a delta). */
 /* Relocate a treelist.trl offset: add the block's load base so a stored relative offset becomes a real pointer. */ int relocateTreeOffset(int storedOffset, int loadBase) { return storedOffset + loadBase; }
 
-#pragma cplusplus on
-extern "C" void fn_802BD5B0(void *arg0, int arg1) {
+void fn_802BD5B0(void *arg0, int arg1) {
     extern int addInts(int, int);
     extern float lbl_80564D30;
     unsigned char *p = (unsigned char *)arg0;
@@ -867,7 +866,6 @@ extern "C" void fn_802BD5B0(void *arg0, int arg1) {
         offset += 0x10; i++;
     }
 }
-#pragma cplusplus reset
 
 /* Return the sum of two integers (used to advance a stored value by a delta). */
 /* Returns value + delta. */ int addInts(int value, int delta) { return value + delta; }
@@ -1561,6 +1559,7 @@ extern float lbl_80564D3C, lbl_80564D40, lbl_80564D44, lbl_80564D48;
 #pragma cplusplus on
 extern "C" void drawTreeVolumes(void)
 {
+  DrawGroupBD814 *group;
   float constant40;
   float constant3C;
   float constant30;
@@ -1573,6 +1572,7 @@ extern "C" void drawTreeVolumes(void)
   DrawEntriesBD814 *entries = (DrawEntriesBD814 *) (&sTreeVolumeList);
   float constant38;
   float constant34;
+    int index;
   float transform[12];
   float matrix[12];
   int entryIndex;
@@ -1607,7 +1607,7 @@ extern "C" void drawTreeVolumes(void)
     fn_802DC71C(entry->firstHandle, entry->firstState);
     for (groupIndex = 1 * 0; groupIndex < groups->count; ++groupIndex)
     {
-      DrawGroupBD814 *group = &groups->data[groupIndex];
+      group = &groups->data[groupIndex];
       float t = (group->time - constant34) / constant38;
       float alpha;
       int visible;
@@ -1621,7 +1621,6 @@ extern "C" void drawTreeVolumes(void)
       new_var3 = constant40;
       if (visible && (alpha > constant3C))
       {
-        int index;
         int handle = entry->firstHandle;
         int cost = entry->firstCost;
         if (1)
@@ -1655,7 +1654,7 @@ extern "C" void drawTreeVolumes(void)
       buildCameraBasis(matrix);
       for (groupIndex = 0; groupIndex < groups->count; ++groupIndex)
       {
-        DrawGroupBD814 *group = &groups->data[groupIndex];
+        group = &groups->data[groupIndex];
         int visible = group->time >= constant14;
         if (visible)
         {
@@ -1669,7 +1668,6 @@ extern "C" void drawTreeVolumes(void)
           alpha = constant18 + (t * constant30);
           if (alpha > constant3C)
           {
-            int index;
             int handle = entry->secondHandle;
             int cost = entry->secondCost;
             for (index = group->first; index < (group->first + group->count); ++index)
