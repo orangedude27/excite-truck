@@ -26,16 +26,18 @@ data `handler + 0x608`), and calls `showContinueMenu()` once the block state
 - `+0x020..`: the **top-5 ranking rows**, five `0x3C`-byte slots filled from
   `getContestRecordEntry(getCurrentIdentSlot(), key0, key1, i)`: score
   (`formatGroupedInt`, `0x14`), name (`0x14`, via `__AXGetStackHead` when the
-  entry's name index is not -1), time (`formatTenthsTime`, `0x14`). Empty rows
-  get the `--` placeholder (`lbl_8055AB34`) and the sentinel time.
+  entry's name index is not -1, else the empty `sBlankString`), time
+  (`formatTenthsTime`, `0x14`). Empty rows get the `-` placeholder
+  (`sDashPlaceholder`) in the score and name fields and the sentinel time.
 - `+0x14C`: new-record count (`formatGroupedInt` of handler `+0x2AC`);
   `+0x160`: record holder name; `+0x174`: record time; `+0x264`: identity
   slot name (`getIdentSlotName`); `+0x188..+0x276`: the headline label/name/
   time and title texts chosen from `sStatHandlerStrings` localized-text
   offsets.
-- `+0x348..+0x354` (`handler 0x608..0x614`): art-panel floats reset to
-  `{1, 0, 1, 1}` each call; with no valid rank the third becomes
-  `1 + lbl_80562A00 * progress`. This is the data region
+- `+0x348..+0x354` (`handler 0x608..0x614`): art-panel floats reset each call
+  to `+0x348 = 1` (`sStatOneFloat`), `+0x34C/+0x350/+0x354 = 0`
+  (`sStatZeroFloat`); with no valid rank, `+0x350` becomes
+  `sTwentyFloat * progress` (20.0). This is the data region
   `updateAwardsResultPanel` hands to `applyEffectTimeline`.
 
 ## Text selection
@@ -58,8 +60,9 @@ sentinel `-sTimeInvalidSentinel`.
   `pauseArtAnim`, set the first actor's flags (`+0x4A=0, +0x4B=1, +0x49=1`,
   then `+0x4A=1, +0x4C=0`) and the second/third actor's (`+0x49=1, +0x4B=0,
   +0x4A=0`, chosen by `valid`); state = 2.
-- **2**: `progress = min(progress + lbl_805629E0, lbl_805629E4)`; when
-  `|progress - lbl_805629E4| <= s_floatEpsilon`, state = 3 (then
+- **2**: `progress = min(progress + sRevealStep, sStatOneFloat)` where
+  `sRevealStep = 0.0834168f` (≈5/60, the per-frame step); when
+  `|progress - sStatOneFloat| <= s_floatEpsilon`, state = 3 (then
   `showContinueMenu`).
 - **3**: idle. Anything else panics with the `sStatHandlerStrings` message
   at `+0x16C`.
@@ -67,7 +70,10 @@ sentinel `-sTimeInvalidSentinel`.
 While a rank is valid (`0..4`), the eased reveal floats are also written into
 the handler's float area (`+0x2CC..+0x2EC` relative to the panel, i.e.
 `handler 0x580..0x590`) plus a per-rank pair at `panel + 0x2F8 + rank*16` —
-the values the art-panel timeline consumes.
+`1 + sRevealGain * progress` (gain 0.2) for the main value, and the
+coefficients `sNeg19Float`, `sThreeFloat`, `sTwentySevenFloat` and
+`sNeg36Float` scaled by progress for the others — the values the art-panel
+timeline consumes.
 
 *Note: `fillResultPanelText` is still an open (unmatched) claim; its
 behaviour above is read from its best saved C, the rest from matched code.*

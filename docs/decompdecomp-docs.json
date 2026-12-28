@@ -241,12 +241,12 @@
   },
   "awards-result-panel-the-stat-handler-s-results-screen-record": {
    "title": "Awards result panel: the stat handler's results screen, record rows and reveal animation",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-qwen4-p1-high-2",
    "file": "docs/awards-result-panel-the-stat-handler-s-results-screen-record.md",
-   "updated_at": 1798476047.6923046,
+   "updated_at": 1798476909.150368,
    "open_to_agents": true,
-   "sha256": "8ba8569172570cf45ac82aa4fde9ab679a1d363efb08fee2ab3bf97bf8f010cd",
+   "sha256": "37b53708f7b50be2246e23401db9a66e752d06403a53e0ae326cc460008025ef",
    "cites": {
     "createStatHandler": {
      "code": "",
