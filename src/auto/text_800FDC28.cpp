@@ -11,7 +11,7 @@ extern "C" void fn_80128668(void* arg0);
 extern "C" void deleteStrmElementIfDeleting(void);
 extern "C" void __ct__Q44nw4r3snd6detail10BasicSoundFv(void*);
 extern "C" void __ct__Q46nw4hbm3snd6detail10StrmPlayerFv(void*, void*);
-extern "C" u8 lbl_80326D00[16];
+extern "C" u8 sStrmSoundVTable[16];
 extern "C" void detachSoundHandle(void* arg0);
 extern "C" u32 gpStrmSoundObject;
 
@@ -35,8 +35,8 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FD9C8(void *self, 
 /* Initializes a stream sound instance: constructs its BasicSound base and embedded StrmPlayer, installs the stream-sound vtable, and stores the owning pool with the active flag cleared. */
 extern "C" void *constructStrmSound(void *sound, void *pool) {
     __ct__Q44nw4r3snd6detail10BasicSoundFv(sound);
-    *(void **)sound = lbl_80326D00;
-    __ct__Q46nw4hbm3snd6detail10StrmPlayerFv((u8 *)sound + 0xD8, lbl_80326D00);
+    *(void **)sound = sStrmSoundVTable;
+    __ct__Q46nw4hbm3snd6detail10StrmPlayerFv((u8 *)sound + 0xD8, sStrmSoundVTable);
     *(void **)((u8 *)sound + 0x5F8) = pool;
     *(u32 *)((u8 *)sound + 0x5F4) = 0;
     return sound;
