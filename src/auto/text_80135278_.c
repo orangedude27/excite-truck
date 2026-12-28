@@ -1087,7 +1087,6 @@ typedef struct {
     deleteSceneCallbackSingleton();
 }
 
-/* Destructor for a dlatlong CenterLine tracker: frees the per-segment times array at +0x50, runs the base CenterLine destructor, and frees the object when deleteFlag > 0. */
 /* Deleting destructor for the dlatlong CenterLine tracker: free the per-segment times array at +0x50, run the base CenterLine destructor, operator-delete self when deleteFlag > 0. */ void *destroyDlatLongCenterLineTracker(void *self, s32 deleteFlag) {
 #define Mem_Free freeNewArrayBlock
 #define CenterLine_Destroy destroySubobject
