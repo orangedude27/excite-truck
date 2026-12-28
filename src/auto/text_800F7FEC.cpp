@@ -1761,7 +1761,7 @@ extern "C" void StopAllSound__Q36nw4hbm3snd11SoundPlayerFi(void *, s32);
 extern "C" void detail_RemoveSoundList__Q36nw4hbm3snd11SoundPlayerFPQ46nw4hbm3snd6detail10BasicSound_800F8880(void *, void *);
 #pragma push
 #pragma small_data off
-  extern u8 lbl_803262E8[];
+  extern u8 kLinkListHFile23D[];
   extern u8 lbl_803262C4[];
   extern u8 kLinkListHFile_3[];
   extern u8 kNullPointerMsg_3[];
@@ -2268,7 +2268,7 @@ extern "C" void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800F8540(void* self, 
             node = head;
             head = *(void **)node;
             if (node == 0) {
-                Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803262E8, 0x23D, (const char *)lbl_803262C4);
+                Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile23D, 0x23D, (const char *)lbl_803262C4);
             }
             ((StoppableSound *)((u8 *)node - 0xC0))->stopAllSound(0);
         }
@@ -2304,7 +2304,7 @@ void Update__Q36nw4hbm3snd11SoundPlayerFv(void *player) {
         node = head;
         head = *(void **)node;
         if (node == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803262E8, 0x23D, (const char *)lbl_803262C4);
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile23D, 0x23D, (const char *)lbl_803262C4);
         }
         ((SoundNodeBase *)((u8 *)node - 0xC0))->update();
     }
@@ -2334,7 +2334,7 @@ void StopAllSound__Q36nw4hbm3snd11SoundPlayerFi(void *player, s32 fadeTime) {
         soundNode = head;
         head = *(void **)soundNode;
         if (soundNode == 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803262E8, 0x23D, (const char *)lbl_803262C4);
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)kLinkListHFile23D, 0x23D, (const char *)lbl_803262C4);
         }
         ((StoppableSound *)((u8 *)soundNode - 0xC0))->stopAllSound(fadeTime);
     }
