@@ -3892,67 +3892,75 @@ extern s32 sTargetSpinModel;
 extern f32 sOnePointTwoFive;
 extern f32 sTwoPi;
 extern void noopGXLightInit(s32 *);
-void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
+/** Draws one hi-score target entry's visual. The entry's first three floats are its
+ * position; the mode word at +0x38 selects the style. Mode 3 orients the shared target
+ * model instances with the entry's +0xB8 matrix (fn_801533E8) after setting a GX light
+ * attention at the position. Mode 4 draws the shared spinning model (sTargetSpinModel)
+ * at the position raised by 1.25, spinning about Y once every two game seconds, with
+ * the entry colour as draw-list colour and ambient light off. Any other mode draws
+ * untextured target model instances at the position. Called from updatePlayerLightColors
+ * with the entry's animated colour blend. */
+void drawHiScoreTargetEntry(void *entry, s32 color) {
     typedef struct { f32 x, y, z; } Vec3_local;
-    struct { s32 pad; f32 m[12]; } matBuf;
-    Vec3_local tmp;
+    struct { s32 pad; f32 m[12]; } spinMatrix;
+    Vec3_local scratchPos;
     Vec3_local pos;
-    Vec3_local v1;
-    Vec3_local v0;
-    s32 colorTmp;
-    void *base = arg0;
+    Vec3_local lightPos;
+    Vec3_local instancePos;
+    s32 lightInitSlot;
+    void *base = entry;
     s32 mode = *(s32 *)((u8 *)base + 0x38);
     if (mode == 3) {
-        colorTmp = arg1;
-        noopGXLightInit(&colorTmp);
-        fn_801533E8(GXInitLightAttnA_80144B44(&v1,
+        lightInitSlot = color;
+        noopGXLightInit(&lightInitSlot);
+        fn_801533E8(GXInitLightAttnA_80144B44(&lightPos,
             *(f32 *)base, *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)),
             *(f32 **)((u8 *)base + 0xB8));
         return;
     }
     if (mode == 4) {
-        s32 state, context;
+        s32 savedState, savedContext;
         f32 y, angle, rotation, c, s;
         f32 *m;
-        context = setDrawListColor(arg1);
-        state = setLightAmbientColor(0);
-        tmp.z = *(f32 *)((u8 *)base + 8);
+        savedContext = setDrawListColor(color);
+        savedState = setLightAmbientColor(0);
+        scratchPos.z = *(f32 *)((u8 *)base + 8);
         y = sOnePointTwoFive + *(f32 *)((u8 *)base + 4);
-        tmp.x = *(f32 *)base;
-        tmp.y = y;
-        pos.x = tmp.x;
-        pos.y = tmp.y;
-        pos.z = tmp.z;
-        angle = (f32)fmodThunk(lbl_8056163C * getGameTimeSeconds(), sOneDouble);
+        scratchPos.x = *(f32 *)base;
+        scratchPos.y = y;
+        pos.x = scratchPos.x;
+        pos.y = scratchPos.y;
+        pos.z = scratchPos.z;
+        angle = (f32)fmodThunk(sHalf * getGameTimeSeconds(), sOneDouble);
         rotation = sTwoPi * angle;
-        m = matBuf.m;
+        m = spinMatrix.m;
         m[9] = pos.x;
         m[10] = pos.y;
         m[11] = pos.z;
         c = (f32)cos(rotation);
         s = (f32)sin(rotation);
         m[0] = c;
-        m[1] = lbl_80561648;
+        m[1] = sZero;
         m[2] = -s;
-        m[3] = lbl_80561648;
+        m[3] = sZero;
         m[4] = sOneScale;
-        m[5] = lbl_80561648;
+        m[5] = sZero;
         m[6] = s;
-        m[7] = lbl_80561648;
+        m[7] = sZero;
         m[8] = c;
         MRModel_SetInstanceTransform(sTargetSpinModel, m);
-        setLightAmbientColor(state);
-        setDrawListColor(context);
+        setLightAmbientColor(savedState);
+        setDrawListColor(savedContext);
         return;
     }
     {
-        s32 state, context;
-        context = setDrawListColor(arg1);
-        state = setLightAmbientColor(0);
-        drawTargetModelInstances(GXInitLightAttnA_80144B44(&v0, *(f32 *)base,
+        s32 savedState, savedContext;
+        savedContext = setDrawListColor(color);
+        savedState = setLightAmbientColor(0);
+        drawTargetModelInstances(GXInitLightAttnA_80144B44(&instancePos, *(f32 *)base,
             sOnePointTwoFive + *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)), 0, 0);
-        setLightAmbientColor(state);
-        setDrawListColor(context);
+        setLightAmbientColor(savedState);
+        setDrawListColor(savedContext);
     }
 }
 #pragma cplusplus reset
