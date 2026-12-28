@@ -176,29 +176,33 @@ extern double lbl_805631B0;
     }
 }
 #pragma pop
-extern int bandYRatios[4];
+extern float bandYRatios[4];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
+/* Draw the gray shading bands that flank the center strip of the split screen: at each of the four
+   bandYRatios heights, a semi-transparent vertex (0x00404040) sits a small sideOffset from the
+   screen-center line and an opaque gray vertex (0xFF404040) sits on it, mirrored left and right
+   around centerX = sScreenWidth / 2. */
 void drawSplitScreenCenterBands(void)
 {
-  int rawr[4];
-  float off[4];
-  float a[3];
-  float b[3];
-  float c[3];
-  float d[3];
-  float f3;
-  float f0;
-  float f31;
+  int bandRatios[4];
+  float sideOffset[4];
+  float outerRight[3];
+  float onCenterTop[3];
+  float outerLeft[3];
+  float onCenterBottom[3];
+  float narrowOffset;
+  float wideOffset;
+  float centerX;
   int i;
   float temp;
   DrawList_beginProjection(-1);
   beginDrawListPass(0x10);
-  f3 = (0.01f * ((float) sScreenWidth)) / 2.0f;
+  narrowOffset = (0.01f * ((float) sScreenWidth)) / 2.0f;
   {
     float new_var = (float) sScreenWidth;
-    f31 = new_var / 2.0f;
+    centerX = new_var / 2.0f;
   }
   {
     typedef struct 
@@ -208,35 +212,35 @@ void drawSplitScreenCenterBands(void)
       int x2;
       int x3;
     } FourInts;
-    *((FourInts *) rawr) = *((FourInts *) bandYRatios);
+    *((FourInts *) bandRatios) = *((FourInts *) bandYRatios);
   }
-  f0 = 1.5f * f3;
-  off[0] = f0;
-  off[1] = f3;
-  off[2] = f3;
-  off[3] = f0;
+  wideOffset = 1.5f * narrowOffset;
+  sideOffset[0] = wideOffset;
+  sideOffset[1] = narrowOffset;
+  sideOffset[2] = narrowOffset;
+  sideOffset[3] = wideOffset;
   for (i = 0; i < 4; i++)
   {
-    a[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
-    a[0] = f31 + off[i];
-    a[2] = 0.0f;
-    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0x404040, i > 0, a[0], a[1], a[2], 0.0f, 0.0f);
-    b[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
-    b[0] = f31;
-    b[2] = 0.0f;
-    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0xFF404040, i > 0, f31, b[1], b[2], 0.0f, 0.0f);
+    outerRight[1] = ((float) sScreenHeight) * (*((float *) (&bandRatios[i])));
+    outerRight[0] = centerX + sideOffset[i];
+    outerRight[2] = 0.0f;
+    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0x404040, i > 0, outerRight[0], outerRight[1], outerRight[2], 0.0f, 0.0f);
+    onCenterTop[1] = ((float) sScreenHeight) * (*((float *) (&bandRatios[i])));
+    onCenterTop[0] = centerX;
+    onCenterTop[2] = 0.0f;
+    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0xFF404040, i > 0, centerX, onCenterTop[1], onCenterTop[2], 0.0f, 0.0f);
   }
 
   for (i = 0; i < 4; i++)
   {
-    c[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
-    c[0] = f31 - off[i];
-    c[2] = 0.0f;
-    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0x404040, i > 0, c[0], c[1], c[2], 0.0f, 0.0f);
-    d[1] = ((float) sScreenHeight) * (*((float *) (&rawr[i])));
-    d[0] = f31;
-    d[2] = 0.0f;
-    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0xFF404040, i > 0, f31, d[1], d[2], 0.0f, 0.0f);
+    outerLeft[1] = ((float) sScreenHeight) * (*((float *) (&bandRatios[i])));
+    outerLeft[0] = centerX - sideOffset[i];
+    outerLeft[2] = 0.0f;
+    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0x404040, i > 0, outerLeft[0], outerLeft[1], outerLeft[2], 0.0f, 0.0f);
+    onCenterBottom[1] = ((float) sScreenHeight) * (*((float *) (&bandRatios[i])));
+    onCenterBottom[0] = centerX;
+    onCenterBottom[2] = 0.0f;
+    ((void (*)(int, int, float, float, float, float, float)) updateDrawListActiveFlag)(0xFF404040, i > 0, centerX, onCenterBottom[1], onCenterBottom[2], 0.0f, 0.0f);
   }
 
   DrawList_endMeshPass();
