@@ -1730,8 +1730,8 @@ extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* 
     }
     if (slot->active != 0 || slot->lifetime > zeroConstantFloat) {
         if (nearRacerDist < sBoostTrailDistanceLimit) {
-            transformTwoPoints((int)effectsManager, slotIndex, racerRecord);
-                          velocity = (float*)((char*)racerRecord + 0x34);
+              transformTwoPoints((int)effectsManager, slotIndex, racerRecord);
+              velocity = (float*)((char*)racerRecord + 0x34);
               int clampedSamples = 1;
               int requestedSamples = (int)(frameTime * *(float*)((char*)racerRecord + 0x50));
               if (requestedSamples > 1) clampedSamples = requestedSamples;
