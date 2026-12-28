@@ -1,18 +1,23 @@
 //   Session log (condensed; latest first):
 //   - This session: function tools STILL stripped (get_candidate,
-//     release_function both fail "missing target_function"). The ticksToSeconds
-//     lease (token 71f68be47e512c1c445930be) blocks claim_readable until it
-//     expires on its own — do NOT claim_function (it renews leases). Comment
-//     probe on linked src/auto/text_800375A8.c (now 3634 lines, reports LINKED
-//     1/1) re-confirmed the whole-game link is STILL broken: multiply-defined
-//     '__DVDHandleFatalCommandResult'/'fn_80035C64'/... in text_80039424.o.
-//     The untrimmed-auto-units doc page (rev 4) carries the exact trim recipe;
-//     both dump files must land together, outside the judged-edit guard.
-//     Full file re-read: every matched function here already has names and a
-//     purpose comment; only the OPEN m2c functions (ticksToSeconds,
-//     cameraMoveHasTimeLeft, evaluateMovePathPosition, startNextCameraMove,
-//     slerpCameraMoveRotation) still carry machine-generated shape. OPEN ITEMS
-//     below unchanged.
+//     release_function, get_search_brief all fail "missing target_function").
+//     The ticksToSeconds lease (token 71f68be47e512c1c445930be, expires
+//     1798482709) blocks claim_readable until it expires on its own — do NOT
+//     claim_function (it renews leases). Whole-game link STILL broken by the
+//     untrimmed dump units text_800375A8.c / text_80039424.c (multiply-defined
+//     '__DVDHandleFatalCommandResult'/'fn_80035C64'/... in text_80039424.o);
+//     the untrimmed-auto-units doc page (rev 4) carries the trim recipe —
+//     user-side action, both files must land together. edit_file works ONLY on
+//     unlinked units: landed guarded readability edits in the unlinked uusb
+//     dump unit src/auto/text_80068D68.c (HID_HostOpenDev dev_handle;
+//     RFCOMM_ConfigInd/ConfigCnf_800910D4 lcid+pData; RFCOMM_ConnectCnf
+//     lcid_arg+result; RFCOMM_DisconnectInd lcid+result; rfc_port_closed and
+//     rfc_spend_tx_credit p_port; PORT_StartInd p_port; l2c_link_timeout
+//     p_lcb; bta_hh_sdp_cmpl devCb) — every edit re-verified, all still match.
+//     The same functions in the LINKED duplicate uusb units (text_8006C530.c,
+//     text_80070758.c, text_80083210.c, ...) could NOT be edited (link guard
+//     rejects). OPEN ITEMS below unchanged; this file re-verified: all 15
+//     matched functions here already carry names + purpose comments.
 //   - Earlier sessions (work landed, history kept brief): dropped the redundant
 //     `extern int cameraMoveHasTimeLeft(void *);` (defined above in this file);
 //     the initCameraFields/setCameraMoveRunning/updateNodeTransform externs are
