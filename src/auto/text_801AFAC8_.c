@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern int lbl_8055E640;
+extern int gTireListTable;
 extern int freeNewArrayBlock(int);
 extern int constructNewArray(int, int, int, int);
 extern int operatorNewArray(int, void *);
@@ -9,7 +9,7 @@ extern char lbl_803359E0[];
 
 /* The global "tire_list" table is heap-allocated; the allocator returns a pointer
  * 0x10 past the block base, and freeNewArrayBlock is the matching free routine. */
-#define gTireListBuffer  lbl_8055E640
+#define gTireListBuffer  gTireListTable
 #define memFree          freeNewArrayBlock
 #define ALLOC_HEADER_SIZE 0x10
 
