@@ -3851,7 +3851,7 @@ extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 
 void *l2cu_build_header(u16 arg0, u8 arg1, u8 arg2, s32 arg3);
 
-extern char lbl_80319158[];
+extern char l2capNoBufCmdRejStr[];
 
 extern char lbl_80319194[];
 

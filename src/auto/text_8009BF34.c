@@ -21008,7 +21008,7 @@ void *l2cu_build_header(u16 arg0, u8 arg1, u8 arg2, s32 arg3) {
     return buf;
 }
 
-extern char lbl_80319158[];
+extern char l2capNoBufCmdRejStr[];
 /* Send an L2CAP Command Reject to a peer with the given reason and optional data fields. */
 void l2cu_send_peer_cmd_reject(void *p_lcb, u16 reason, u8 ident, u16 data1, u16 data2) {
     u16 dataLen;
@@ -21027,7 +21027,7 @@ void l2cu_send_peer_cmd_reject(void *p_lcb, u16 reason, u8 ident, u16 data1, u16
         *(u16 *)((u8 *)p_lcb + 0x28), dataLen + 2, 1, ident);
     if (p_buf == 0) {
         if (l2cbControlBlock[0] >= 2) {
-            bteLogMsg0(0x80001, lbl_80319158);
+            bteLogMsg0(0x80001, l2capNoBufCmdRejStr);
         }
     } else {
         ((u8 *)p_buf)[0x14] = reason;

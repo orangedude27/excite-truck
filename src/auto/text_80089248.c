@@ -3482,7 +3482,7 @@ extern u8 l2cuGetDefaultLinkRole(void);
 extern void *l2cu_build_header(u16 arg0, u8 arg1, u8 arg2, s32 arg3);
 
 
-extern char lbl_80319158[];
+extern char l2capNoBufCmdRejStr[];
 extern void l2cu_send_peer_cmd_reject(void *p_lcb, u16 reason, u8 ident, u16 data1, u16 data2);
 
 
