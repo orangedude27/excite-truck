@@ -623,7 +623,7 @@ extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
         WallContact contacts[8];
     };
     LocalCar *car = (LocalCar *)truck;
-    float values[3];
+    float zeroVec[3];
     WallContact *candidate = 0;
     WallContact *other = 0;
     unsigned int wall;
@@ -647,9 +647,9 @@ extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
         Abend_Log(sSpringWallOutOfWallsMsg, gFrameCount);
     }
 
-    values[0] = sZeroValue;
-    values[1] = sZeroValue;
-    values[2] = sZeroValue;
+    zeroVec[0] = sZeroValue;
+    zeroVec[1] = sZeroValue;
+    zeroVec[2] = sZeroValue;
     {
         class Obj {
         public:
@@ -659,7 +659,7 @@ extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
             virtual void f12(float *, float *, int, int);
         };
         Obj *obj = (Obj *)car->subobj;
-        obj->f12(values, values, 0x3EA, 0);
+        obj->f12(zeroVec, zeroVec, 0x3EA, 0);
     }
 }
 #pragma opt_dead_assignments reset
