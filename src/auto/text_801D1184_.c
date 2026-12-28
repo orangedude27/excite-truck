@@ -38,8 +38,6 @@ int fillCarEntry(void *entry, int carIndex) {
 }
 extern void *operatorNew(int, const char *);
 extern void constructAudioListener(void);
-extern void *gCarTable[];
-extern void fn_801819A0(void *, void *, void *, float, float, float);
 extern float sZeroFloatValue;
 /* Reset a car entry's first float field to the shared zero constant (0.0f). */
 void zeroCarEntryValue(float *entry) {
