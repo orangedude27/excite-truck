@@ -3221,7 +3221,7 @@ extern u8 hidh_conn_reg(void);
 
 extern u8 hiddDisconnectStr[];
 
-extern char lbl_8031799C[];
+extern char hidOriginateFailedStr2[];
 
 extern char lbl_80317AD8[];
 extern char lbl_80317B04[];

@@ -3321,7 +3321,7 @@ extern u8 hidh_conn_initiate();
 extern u8 hiddDisconnectStr[];
 
 
-extern char lbl_8031799C[];
+extern char hidOriginateFailedStr2[];
 
 void hidh_sec_check_complete_orig(BD_ADDR bd_addr, void *p_ref_data, UINT8 res);
 

@@ -17826,7 +17826,7 @@ void hidh_l2cif_connect_ind(BD_ADDR bd_addr, UINT16 l2cap_cid, UINT16 psm, UINT8
     }
 }
 
-extern char lbl_8031799C[];
+extern char hidOriginateFailedStr2[];
 void hidh_proc_repage_timeout(TIMER_LIST_ENT *p_tle) {
     UINT32 handle = p_tle->param;
     UINT8 index = (UINT8)handle;
@@ -17847,7 +17847,7 @@ void hidh_proc_repage_timeout(TIMER_LIST_ENT *p_tle) {
         *(UINT16 *)(device + 0x14) = cid;
         if (cid == 0) {
             if (hidHostCb[0x401] >= 2)
-                bteLogMsg0(0x1E0001, lbl_8031799C);
+                bteLogMsg0(0x1E0001, hidOriginateFailedStr2);
             callbackBase = hidHostCb;
             deviceHandle = (device - callbackBase) / 0x34;
             deviceHandle = deviceHandle / 0x34;
@@ -18514,7 +18514,7 @@ u8 hidh_conn_initiate(u32 dev_handle) {
 
     if (cid == 0) {
         if (hidHostCb[0x401] >= 2)
-            bteLogMsg0(0x1e0001, lbl_8031799C);
+            bteLogMsg0(0x1e0001, hidOriginateFailedStr2);
         cbIndex = (u32)((device - hidHostCb) / 0x34) / 0x34U;
         ((void (*)(u8, u32, u8, void *))(*(void **)(hidHostCb + 0x340)))((u8)cbIndex, 1, 0xe, 0);
     } else {
