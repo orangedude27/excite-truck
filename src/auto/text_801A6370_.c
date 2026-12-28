@@ -823,7 +823,7 @@ extern double mslSqrt(double);
  * the animation time is advanced by the step at +0x273C, and the pose quaternion
  * is slerped from q with the blend factor at *arg1. The result q is finally
  * expanded back into the 3x3 rotation matrix at +0x3C. */
-void slerpCameraMoveRotation(void *arg0, float *arg1)
+void slerpCameraMoveRotation(void *camera, float *blendFactor)
 {
   float a[4];
   float b[4];
@@ -831,7 +831,7 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
   float rot[4];
   float *rotp;
   float (*m)[3];
-  char *p = arg0;
+  char *p = camera;
   char *data;
   int time = gFrameCount;
   float trace;
@@ -891,7 +891,7 @@ void slerpCameraMoveRotation(void *arg0, float *arg1)
   m22 = *((volatile float *) (&m[2][2]));
   step = *((volatile float *) (p + 0x273c));
   trace = tmp + m22;
-  blend = *arg1;
+  blend = *blendFactor;
   *((float *) (p + 0x2738)) = tick + step;
   if (trace > thr)
   {
