@@ -6094,7 +6094,7 @@ __declspec(section ".data") extern s32 sMeshShapeVtable;
    'PMSH' tag, the usual 1.0/1.0/100 defaults, installs sMeshShapeVtable, loads the
    track mesh named by meshPath and derives minBound/maxBound from its vertices.
    Returns the shape. */
-extern "C" void *fn_801A3DAC(void *shape, s32 transform, s32 meshPath, s32 owner) {
+extern "C" void *initMeshShape(void *shape, s32 transform, s32 meshPath, s32 owner) {
     struct MeshVec {
         f32 x, y, z;
         MeshVec() {}

@@ -186,7 +186,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     extern double __fabs(double);
     extern float lbl_80562488;
     extern void *initBoxShapeFromBounds(void *, void *, void *, void *, float, float, float, float, float);
-    extern void *fn_801A3DAC(void *, void *, void *, void *);
+    extern void *initMeshShape(void *, void *, void *, void *);
     extern void *initCollisionGroup(void *, void *, void *);
     extern void fn_801A0258(void *, void *, void *);
     extern void setGroupPrimaryShape(void *, void *);
@@ -739,7 +739,7 @@ void fn_801A9AB0(void *self, void *cfg) {
     case 20:
         object = operatorNew(0x40, lbl_8055A888);
         if (object != 0) {
-            fn_801A3DAC(object, p + 0x3C, c + 0x58, self);
+            initMeshShape(object, p + 0x3C, c + 0x58, self);
             *(unsigned char *)(p + 0x221) = 1;
         }
         break;
