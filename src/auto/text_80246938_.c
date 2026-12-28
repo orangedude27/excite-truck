@@ -151,7 +151,10 @@ s32 fn_80246938(void) {
             struct TextObj textObj;
             struct MenuEntry items[4];
             struct MenuHeader menu;
-            struct MenuEntry *temp2;
+            s32 f1;
+            s32 f2;
+            void *l1;
+            void *l2;
 
             textObj.f14 = 0;
             textObj.vt = lbl_80343720;
@@ -163,21 +166,27 @@ s32 fn_80246938(void) {
             items[0].flags = 0;
             items[0].id = 0;
 
+            f1 = 0;
             items[1].value = (void *)getLocalizedText((s32 *)lbl_80343280);
+            l1 = &lbl_8055BE80;
             items[1].type = 3;
-            items[1].label = &lbl_8055BE80;
-            items[1].flags = 0;
+            items[1].label = l1;
+            items[1].flags = f1;
             items[1].id = 0;
 
+            f2 = 0;
             items[2].value = (void *)getLocalizedText((s32 *)lbl_80343294);
+            l2 = &lbl_8055BE88;
             items[2].type = 3;
-            items[2].label = &lbl_8055BE88;
-            items[2].flags = 0;
+            items[2].label = l2;
+            items[2].flags = f2;
             items[2].id = 0;
 
-            temp2 = (struct MenuEntry *)gMenuFooter;
-            temp = temp2;
-            items[3] = *temp;
+            items[3].label = (void *)gMenuFooter[0];
+            items[3].type = gMenuFooter[1];
+            items[3].value = (void *)gMenuFooter[2];
+            items[3].flags = gMenuFooter[3];
+            items[3].id = gMenuFooter[4];
 
             menu = *(struct MenuHeader *)lbl_802FA378;
             menu.entries = items;
@@ -1860,38 +1869,42 @@ extern int __cntlzw(unsigned int);
 #pragma scheduling on
 void fn_802491A8(const void *arg0)
 {
-  char *base = (char *) arg0;
+  cupTileWidget *tile = (cupTileWidget *)arg0;
   int obj;
-  int i = 0;
+  int i;
   int selected;
-  float scale = lbl_805638E0;
-  float sub = lbl_805638E4;
-  float x;
-  float origin = lbl_805638E8;
-  float xOrigin = lbl_805638EC;
-  float yOrigin = lbl_805638F8;
-  for (; i < (*((int *) (base + 0x24))); i++)
+  float temp;
+
+  for (i = 0; i < tile->field24; i++)
   {
-    float fi = (float) i;
-    float offset;
-    selected = i == (*((int *) (base + 0x28)));
-    offset = (scale * (fi - (*((float *) (base + 0x2C))))) - sub;
+    float offset = 300.0f * ((float)i - tile->field2C) - 100.0f;
+    selected = (i == tile->field28);
     if (selected)
     {
-      obj = *((int *) (base + 0x18));
+      obj = tile->field18;
     }
     else
     {
-      obj = *((int *) (base + 0x1C));
+      obj = tile->field1C;
     }
-    drawPicture(obj, 0, (origin + offset) - getPictureWidth(obj, 0), lbl_805638E4, lbl_805638B0);
-    x = xOrigin + offset;
-    drawPictureScaled(*((int *) (base + 0x20)), i, (selected) ? (-0x100) : ((int) 0xC0202020), x, lbl_805638F0, lbl_805638B0, lbl_805638F4, lbl_805638F4);
-    *((int *) ((*((int *) (base + 0x30))) + 4)) = (selected) ? (-0x100) : ((int) 0xC0202020);
-    drawTextStyled(*((int *) (base + 0x30)), (i == 0) ? ((char *) (&lbl_8055BF08)) : ((char *) (&lbl_8055BF00)), (sub + offset) - yOrigin, lbl_805638FC);
+    drawPicture(obj, 0, (200.0f + offset) - getPictureWidth(obj, 0), 100.0f, 0.0f);
+    ((void (*)(s32, s32, float, float, float, float, float, s32))drawPictureScaled)(
+        tile->field20, i, 30.0f + offset, 70.0f, 0.0f, 140.0f, 140.0f,
+        selected ? -0x100 : (int)0xC0202020);
+    {
+      s32 *text = tile->field30;
+      text[1] = selected ? -0x100 : (int)0xC0202020;
+    }
+    ((void (*)(float, float, s32, char *, ...))drawTextStyled)(
+        (100.0f + offset) - 20.0f, -86.0f, (s32)tile->field30,
+        (i == 0) ? &lbl_8055BF08 : &lbl_8055BF00);
   }
 
-  *((float *) (base + 0x2C)) += lbl_80563900 * (((float) (*((int *) (base + 0x28)))) - (*((float *) (base + 0x2C))));
+  {
+    float target = (float)tile->field28;
+    temp = tile->field2C;
+    tile->field2C += (target - temp) * 0.05f;
+  }
 }
 #pragma pop
 /* Handle menu navigation input: adjust selected index at +0x28 within [0, count at +0x24), calling playUiSound(0) on move or (1) on boundary. */
