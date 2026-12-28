@@ -3765,7 +3765,7 @@ extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
 
 
 extern char l2capW4L2caDiscRspEvtStr[];
-extern char lbl_803183F0[];
+extern char l2capCallingDisconnectIndCbStr[];
 
 extern void *l2cu_find_lcb_by_handle(u16);
 extern void *l2cu_find_lcb_by_state(s32);

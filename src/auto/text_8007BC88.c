@@ -3336,7 +3336,7 @@ extern void l2c_csm_w4_l2cap_disconnect_rsp(void *p_ccb, u16 event, void *p_data
 
 
 extern char l2capW4L2caDiscRspEvtStr[];
-extern char lbl_803183F0[];
+extern char l2capCallingDisconnectIndCbStr[];
 extern void l2c_csm_w4_l2ca_disconnect_rsp(void *p_ccb, u16 event, void *p_data);
 
 

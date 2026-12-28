@@ -19234,7 +19234,7 @@ void l2c_csm_w4_l2cap_connect_rsp(tL2C_CCB_VIEW *p_ccb, u16 event, void *p_msg)
  * disconnect callback, and data that can only be freed here. */
 void l2c_csm_w4_l2ca_connect_rsp(void *p_ccb, u16 event, void *p_data)
 {
-    extern char lbl_803183F0[];   /* "L2CAP - Calling Disconnect_Ind_Cb(), CID: 0x%04x  No Conf Needed" */
+    extern char l2capCallingDisconnectIndCbStr[];   /* "L2CAP - Calling Disconnect_Ind_Cb(), CID: 0x%04x  No Conf Needed" */
     tL2C_CCB_VIEW *ccb = (tL2C_CCB_VIEW *)p_ccb;
     void (*disconnect_ind)(u16, u16) = ccb->p_rcb->pL2CA_DisconnectInd_Cb;
     u16 local_cid = ccb->local_cid;
@@ -19246,7 +19246,7 @@ void l2c_csm_w4_l2ca_connect_rsp(void *p_ccb, u16 event, void *p_data)
     {
     case L2CEVT_LP_DISCONNECT_IND:                  /* Link was disconnected */
         if (l2cb_trace_level >= 3)
-            bteLogMsg1(0x80002, lbl_803183F0, ccb->local_cid);
+            bteLogMsg1(0x80002, l2capCallingDisconnectIndCbStr, ccb->local_cid);
         l2cu_release_ccb(p_ccb);
         disconnect_ind(local_cid, FALSE);
         break;
@@ -19277,7 +19277,7 @@ void l2c_csm_w4_l2ca_connect_rsp(void *p_ccb, u16 event, void *p_data)
     case L2CEVT_TIMEOUT:                            /* Upper layer took too long to answer */
         l2cu_send_peer_connect_rsp(p_ccb, L2CAP_CONN_NO_PSM, 0);
         if (l2cb_trace_level >= 3)
-            bteLogMsg1(0x80002, lbl_803183F0, ccb->local_cid);
+            bteLogMsg1(0x80002, l2capCallingDisconnectIndCbStr, ccb->local_cid);
         l2cu_release_ccb(p_ccb);
         disconnect_ind(local_cid, FALSE);
         break;
@@ -19578,7 +19578,7 @@ void l2c_csm_w4_l2cap_disconnect_rsp(void *p_ccb, u16 event, void *p_data)
 }
 
 extern char l2capW4L2caDiscRspEvtStr[];
-extern char lbl_803183F0[];
+extern char l2capCallingDisconnectIndCbStr[];
 // L2CAP CSM handler for "waiting for local disconnect response": traces the event, sends peer
 // disconnect response/releases CCB and/or notifies disconnect indication as required, or frees
 // unexpected buffers (events 20/30), depending on event.
@@ -19594,7 +19594,7 @@ void l2c_csm_w4_l2ca_disconnect_rsp(void *p_ccb, u16 event, void *p_data)
     {
     case 3:
         if (l2cbControlBlock[0] >= 3)
-            bteLogMsg1(0x80002, lbl_803183F0, *(u16 *)((u8 *)p_ccb + 0x14));
+            bteLogMsg1(0x80002, l2capCallingDisconnectIndCbStr, *(u16 *)((u8 *)p_ccb + 0x14));
         l2cu_release_ccb(p_ccb);
         ((void (*)(u16, u8))disconnect_ind)(local_cid, 0);
         break;
@@ -19602,7 +19602,7 @@ void l2c_csm_w4_l2ca_disconnect_rsp(void *p_ccb, u16 event, void *p_data)
         l2cu_send_peer_disc_rsp(*(void **)((u8 *)p_ccb + 0x10),
             *((u8 *)p_ccb + 0x36), *(u16 *)((u8 *)p_ccb + 0x14), *(u16 *)((u8 *)p_ccb + 0x16));
         if (l2cbControlBlock[0] >= 3)
-            bteLogMsg1(0x80002, lbl_803183F0, *(u16 *)((u8 *)p_ccb + 0x14));
+            bteLogMsg1(0x80002, l2capCallingDisconnectIndCbStr, *(u16 *)((u8 *)p_ccb + 0x14));
         l2cu_release_ccb(p_ccb);
         ((void (*)(u16, u8))disconnect_ind)(local_cid, 0);
         break;
