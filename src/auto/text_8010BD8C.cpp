@@ -399,7 +399,7 @@ extern "C" void* __dt__Q36nw4hbm2ut7ResFontFv(void* self, int shouldDelete) {
     return self;
 }
 
-extern "C" const char lbl_80328888[];
+extern "C" const char sUtResFontCpp[];
 struct ResFontStringBlock { char text[1]; };
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs(const void*, u32, u16, u16);
@@ -409,7 +409,7 @@ extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(voi
 #pragma push
 #pragma use_lmw_stmw off
 bool nw4hbm::ut::ResFont::SetResource(void* resource) {
-    const char (*file)[] = (const char (*)[])lbl_80328888;
+    const char (*file)[] = (const char (*)[])sUtResFontCpp;
     u32 p = (u32)this;
     s32 v5 = 1, v6 = 1, v7 = 1, v8 = 1, v9 = 1, v10 = 1;
     u32 t11 = p & 0xFF000000;
@@ -466,7 +466,7 @@ bool nw4hbm::ut::ResFont::SetResource(void* resource) {
 }
 
 extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(void* header) {
-    const char* file = lbl_80328888;
+    const char* file = sUtResFontCpp;
     u32 p = (u32)header;
     s32 v5 = 1, v6 = 1, v7 = 1, v8 = 1, v9 = 1, v10 = 1;
     u32 t = p & 0xFF000000;
@@ -477,7 +477,7 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
     if ((v7 == 0) && ((p & 0xF8000000U) != 0xD0000000U)) v6 = 0;
     if ((v6 == 0) && ((p & 0xFFFFC000U) != 0xE0000000U)) v5 = 0;
     if (v5 == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0xDA, file + 0x174, header);
-    if (p & 0x1F) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0xDB, file + 0x1B0, header);
+    if (p & 0x1F) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0xDB, file + 0x1B0, header);
     u32* chunk = (u32*)((char*)header + *(u16*)((char*)header + 0xC));
     int index;
     u32* info = 0;
@@ -496,14 +496,14 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
         if ((d == 0) && ((cp & 0xFF800000U) != 0xC1000000U)) c = 0;
         if ((c == 0) && ((cp & 0xF8000000U) != 0xD0000000U)) b = 0;
         if ((b == 0) && ((cp & 0xFFFFC000U) != 0xE0000000U)) a = 0;
-        if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0xE6, file + 0xEC, chunk);
+        if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0xE6, file + 0xEC, chunk);
         switch (*chunk) {
         case 0x46494E46: {
-            if (info != 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0xED, file + 0x200);
+            if (info != 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0xED, file + 0x200);
             info = (u32*)((char*)chunk + 8);
-            if (*(u8*)((char*)chunk + 8) != 1) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0xF3, file + 0x228);
-            if (*(u16*)((char*)info + 2) == 0xFFFF) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0xF4, file + 0x268);
-            if (*(s32*)((char*)info + 8) == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0xF7, file + 0x2B0);
+            if (*(u8*)((char*)chunk + 8) != 1) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0xF3, file + 0x228);
+            if (*(u16*)((char*)info + 2) == 0xFFFF) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0xF4, file + 0x268);
+            if (*(s32*)((char*)info + 8) == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0xF7, file + 0x2B0);
             {
                 u32 q = p + *(u32*)((char*)info + 8);
                 s32 a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
@@ -515,7 +515,7 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
                 if ((d == 0) && ((q & 0xFF800000U) != 0xC1000000U)) c = 0;
                 if ((c == 0) && ((q & 0xF8000000U) != 0xD0000000U)) b = 0;
                 if ((b == 0) && ((q & 0xFFFFC000U) != 0xE0000000U)) a = 0;
-                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0xF9, file + 0x2E0);
+                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0xF9, file + 0x2E0);
             }
             if (*(s32*)((char*)info + 0xC) != 0) {
                 u32 q = p + *(u32*)((char*)info + 0xC);
@@ -528,7 +528,7 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
                 if ((d == 0) && ((q & 0xFF800000U) != 0xC1000000U)) c = 0;
                 if ((c == 0) && ((q & 0xF8000000U) != 0xD0000000U)) b = 0;
                 if ((b == 0) && ((q & 0xFFFFC000U) != 0xE0000000U)) a = 0;
-                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0xFF, file + 0x320);
+                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0xFF, file + 0x320);
             }
             if (*(s32*)((char*)info + 0x10) != 0) {
                 u32 q = p + *(u32*)((char*)info + 0x10);
@@ -541,12 +541,12 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
                 if ((d == 0) && ((q & 0xFF800000U) != 0xC1000000U)) c = 0;
                 if ((c == 0) && ((q & 0xF8000000U) != 0xD0000000U)) b = 0;
                 if ((b == 0) && ((q & 0xFFFFC000U) != 0xE0000000U)) a = 0;
-                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x104, file + 0x360);
+                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x104, file + 0x360);
             }
             break;
         }
         case 0x54474C50: {
-            if (*(s32*)((char*)chunk + 0x1C) == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x112, file + 0x39C);
+            if (*(s32*)((char*)chunk + 0x1C) == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x112, file + 0x39C);
             {
                 u32 q = p + *(u32*)((char*)chunk + 0x1C);
                 s32 a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
@@ -558,35 +558,35 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
                 if ((d == 0) && ((q & 0xFF800000U) != 0xC1000000U)) c = 0;
                 if ((c == 0) && ((q & 0xF8000000U) != 0xD0000000U)) b = 0;
                 if ((b == 0) && ((q & 0xFFFFC000U) != 0xE0000000U)) a = 0;
-                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x114, file + 0x3D0);
+                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x114, file + 0x3D0);
             }
-            if (*(u8*)((char*)chunk + 8) < 1) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x117, file + 0x414, 1);
-            if (*(u8*)((char*)chunk + 9) < 1) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x118, file + 0x460, 1);
+            if (*(u8*)((char*)chunk + 8) < 1) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x117, file + 0x414, 1);
+            if (*(u8*)((char*)chunk + 9) < 1) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x118, file + 0x460, 1);
             {
                 u32 w = *(u32*)((char*)chunk + 0xC);
                 s32 ok = 0;
                 if (w >= 0x200 && w <= 0x400000) ok = 1;
-                if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x119, file + 0x4B0, 0x200, 0x400000);
+                if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x119, file + 0x4B0, 0x200, 0x400000);
             }
-            if (*(u16*)((char*)chunk + 0x10) < 1) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x11A, file + 0x504, 1);
-            if (*(u16*)((char*)chunk + 0x14) < 1) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x11B, file + 0x550, 1);
-            if (*(u16*)((char*)chunk + 0x16) < 1) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x11C, file + 0x59C, 1);
+            if (*(u16*)((char*)chunk + 0x10) < 1) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x11A, file + 0x504, 1);
+            if (*(u16*)((char*)chunk + 0x14) < 1) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x11B, file + 0x550, 1);
+            if (*(u16*)((char*)chunk + 0x16) < 1) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x11C, file + 0x59C, 1);
             {
                 u16 a = *(u16*)((char*)chunk + 0x18);
                 s32 ok = 0;
                 if (a >= 0x20 && a <= 0x400) ok = 1;
-                if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x11D, file + 0x5E8, 0x20, 0x400);
+                if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x11D, file + 0x5E8, 0x20, 0x400);
             }
             {
                 u16 a = *(u16*)((char*)chunk + 0x1A);
                 s32 ok = 0;
                 if (a >= 0x20 && a <= 0x400) ok = 1;
-                if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x11E, file + 0x63C, 0x20, 0x400);
+                if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x11E, file + 0x63C, 0x20, 0x400);
             }
             break;
         }
         case 0x43574448: {
-            if (*(u16*)((char*)chunk + 8) > *(u16*)((char*)chunk + 0xA)) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x12A, file + 0x694);
+            if (*(u16*)((char*)chunk + 8) > *(u16*)((char*)chunk + 0xA)) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x12A, file + 0x694);
             if (*(s32*)((char*)chunk + 0xC) != 0) {
                 u32 q = p + *(u32*)((char*)chunk + 0xC);
                 s32 a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
@@ -598,13 +598,13 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
                 if ((d == 0) && ((q & 0xFF800000U) != 0xC1000000U)) c = 0;
                 if ((c == 0) && ((q & 0xF8000000U) != 0xD0000000U)) b = 0;
                 if ((b == 0) && ((q & 0xFFFFC000U) != 0xE0000000U)) a = 0;
-                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x12F, file + 0x6D4);
+                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x12F, file + 0x6D4);
             }
             break;
         }
         case 0x434D4150: {
-            if (*(u16*)((char*)chunk + 8) > *(u16*)((char*)chunk + 0xA)) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x13C, file + 0x714);
-            if (*(u16*)((char*)chunk + 0xC) > 2) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x13F, file + 0x750);
+            if (*(u16*)((char*)chunk + 8) > *(u16*)((char*)chunk + 0xA)) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x13C, file + 0x714);
+            if (*(u16*)((char*)chunk + 0xC) > 2) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x13F, file + 0x750);
             if (*(s32*)((char*)chunk + 0x10) != 0) {
                 u32 q = p + *(u32*)((char*)chunk + 0x10);
                 s32 a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
@@ -616,14 +616,14 @@ extern "C" void* Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader(v
                 if ((d == 0) && ((q & 0xFF800000U) != 0xC1000000U)) c = 0;
                 if ((c == 0) && ((q & 0xF8000000U) != 0xD0000000U)) b = 0;
                 if ((b == 0) && ((q & 0xFFFFC000U) != 0xE0000000U)) a = 0;
-                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x144, file + 0x7F8);
+                if (a == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x144, file + 0x7F8);
             }
             break;
         }
         case 0x474C4752:
             break;
         default:
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80328888, 0x159, file + 0x838, *chunk >> 24, (u8)(*chunk >> 16), (u8)(*chunk >> 8), (u8)*chunk);
+            Panic__Q26nw4hbm2dbFPCciPCce(sUtResFontCpp, 0x159, file + 0x838, *chunk >> 24, (u8)(*chunk >> 16), (u8)(*chunk >> 8), (u8)*chunk);
             return 0;
         }
         index++;

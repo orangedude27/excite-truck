@@ -234,7 +234,7 @@ get_next:
 #undef ResFont_vtable
 }
 
-extern "C" const char lbl_80328888[];
+extern "C" const char sUtResFontCpp[];
 struct ResFontStringBlock { char text[1]; };
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs(const void*, u32, u16, u16);
@@ -244,7 +244,7 @@ extern "C" void InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding(voi
 #pragma push
 #pragma use_lmw_stmw off
 bool nw4hbm::ut::ResFont::SetResource(void* resource) {
-    const char (*file)[] = (const char (*)[])lbl_80328888;
+    const char (*file)[] = (const char (*)[])sUtResFontCpp;
     u32 p = (u32)this;
     s32 v5 = 1, v6 = 1, v7 = 1, v8 = 1, v9 = 1, v10 = 1;
     u32 t11 = p & 0xFF000000;
