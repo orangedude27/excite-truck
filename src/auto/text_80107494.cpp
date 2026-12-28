@@ -5,7 +5,7 @@ typedef long s32;
 typedef unsigned long u32;
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" void* gObjectChainLeaf;
-extern "C" char lbl_80328540[];
+extern "C" char sUtFontReaderTable[];
 extern "C" char lbl_803285B8[];
 extern "C" char lbl_803285C8[];
 extern "C" char lbl_803285EC[];
@@ -87,7 +87,7 @@ public:
 #pragma opt_common_subs off
 void nw4hbm::ut::Font::InitReaderFunc(nw4hbm::ut::FontEncoding encoding) {
     struct Row { u32 a, b, c; };
-    char *format = lbl_80328540;
+    char *format = sUtFontReaderTable;
     u32 v = (u32)this;
     int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
     u32 t = v & 0xFF000000U;
