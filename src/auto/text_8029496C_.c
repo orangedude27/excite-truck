@@ -706,7 +706,7 @@ void fn_80294ED4(void)
 #pragma scheduling invalid_target
 /* AddTruckLight: appends one light to a truck's light queue -- the 0x184-byte
  * per-truck block of truckLightQueue, twelve entries followed by their count at
-    * +0x180.  queueTruckLight fills the fields in from the light's "color", "width",
+    * +0x180.  addTruckLightByName fills the fields in from the light's "color", "width",
  * "height" and "light_type" properties (the lights are looked up by name:
  * "left headlight", "right taillight", "acc light %d", ...), and fn_80294ED4
  * walks the queue to draw each one as a billboard in the lights.tex/glowz.tex
