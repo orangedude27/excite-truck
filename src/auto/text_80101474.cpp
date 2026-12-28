@@ -7,7 +7,7 @@ extern "C" void clampChannelFrameCounter(void *, int);
 extern "C" int Parse__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(void *, const void *, unsigned long, bool);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *);
-extern "C" const char lbl_803246E0[];
+extern "C" const char sRemoteIndexBoundsMsg[];
 extern "C" const char lbl_80324728[];
 extern "C" const char lbl_80324734[];
 extern "C" const char lbl_8032477C[];
@@ -386,7 +386,7 @@ extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *arg0) {
             float v = (*(WsdPlayerIface **)(self + 0x2C))->m8C(i);
             int ok = 0;
             if (i >= 0 && i < 4) ok = 1;
-            if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324728, 0xA5, lbl_803246E0, i, 0, 4);
+            if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324728, 0xA5, sRemoteIndexBoundsMsg, i, 0, 4);
             *(float *)(p + 0x74) = v;
             float w = *lq;
             ok = 0;

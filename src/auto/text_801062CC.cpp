@@ -5,7 +5,7 @@ extern "C" void clampChannelFrameCounter(void *, int);
 extern "C" int Parse__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(void *, const void *, unsigned long, bool);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *);
-extern "C" const char lbl_803246E0[];
+extern "C" const char sRemoteIndexBoundsMsg[];
 extern "C" const char lbl_80324728[];
 extern "C" const char lbl_80324734[];
 extern "C" const char lbl_8032477C[];
