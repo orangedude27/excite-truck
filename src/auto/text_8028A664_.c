@@ -946,7 +946,7 @@ extern s32 fxSpawnQueue[];
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
 extern s32 randomIntBetween(s32, s32, f32, f32, f32);
-/* extern void fn_8028CD80(s32, s32, void *, f32 *, f32); */
+extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
 s32 fn_8028BA9C(void *arg0) {
 char *__repair_addr;
 
@@ -966,7 +966,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
     values[1] = b;
     values[2] = c;
     temp = ((s32 (*)(s32, s32))randomIntBetween)(0x18, 0x30);
-    /* fn_8028CD80(glassShardSystem, temp, arg0, values, lbl_80564394); */
+    fn_8028CD80(glassShardSystem, temp, arg0, values, lbl_80564394);
     return 0x1C;
 }
 s32 evtHdlSplat(s32 payload) {
