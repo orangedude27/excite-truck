@@ -4842,21 +4842,16 @@ extern "C" s32 intersectRayBox(void *box, s32 rayOrigin, s32 rayDirection, s32 h
 }
 #pragma paired_single reset
 #pragma paired reset
-extern "C" void getObjectWorldPosition(void* arg0, void* arg1) {
-    struct V {
-        virtual void* a0() = 0; virtual void* a1() = 0; virtual void* a2() = 0; virtual void* a3() = 0;
-        virtual void* a4() = 0; virtual void* a5() = 0; virtual void* a6() = 0; virtual void* a7() = 0;
-        virtual void* a8() = 0; virtual void* a9() = 0; virtual void* a10() = 0; virtual void* a11() = 0;
-        virtual void* a12() = 0; virtual void* a13() = 0; virtual void* a14() = 0; virtual void* a15() = 0;
-        virtual void* a16() = 0; virtual void* a17() = 0; virtual void* f() = 0;
-    };
-    void* result = ((V*)arg1)->f();
+/* Copy an object's world position (the +0x24..+0x2C translation of the matrix returned by
+   its vtable slot 18) into out. */
+extern "C" void getObjectWorldPosition(void* out, void* object) {
+    void* result = ((VTab1A1E7C*)object)->Call();
     do {
     s32 y = *(s32*)((u8*)result + 0x28);
     s32 x = *(s32*)((u8*)result + 0x24);
-    *(s32*)arg0 = x;
-    *(s32*)((u8*)arg0 + 4) = y;
-    *(s32*)((u8*)arg0 + 8) = *(s32*)((u8*)result + 0x2C);
+    *(s32*)out = x;
+    *(s32*)((u8*)out + 4) = y;
+    *(s32*)((u8*)out + 8) = *(s32*)((u8*)result + 0x2C);
     } while (0);
 }
 
