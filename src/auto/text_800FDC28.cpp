@@ -16,7 +16,7 @@ extern "C" void detachSoundHandle(void* arg0);
 extern "C" u32 gpStrmSoundObject;
 
 extern "C" u32 gpStrmSoundObject;
-extern "C" char lbl_80326C88[];
+extern "C" char sStrmSoundSrcFile[];
 extern "C" s32 prepareStrmPlayer(void*, void*, s32, s32, s32, s32, s32);
 extern "C" void detachSoundHandle(void* arg0);
 extern "C" void __dt__Q46nw4hbm2ut6detail12LinkListImplFv(void* this_, u32 a);
@@ -46,7 +46,7 @@ extern "C" void *constructStrmSound(void *sound, void *pool) {
 #pragma use_lmw_stmw off
 extern "C" s32 Prepare__Q46nw4hbm3snd6detail9StrmSoundFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56nw4hbm3snd6detail10StrmPlayer15StartOffsetTypeliPQ56nw4hbm3snd6detail10StrmPlayer12StrmCallbackUl(void* self, void* pool, s32 start, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     struct V { virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void e(); virtual void f(); virtual void g(); virtual void h(); virtual void i(); virtual void j(); virtual void k(); virtual void l(); virtual void m(); virtual void n(); virtual void o(); virtual void p(); virtual void q(); virtual void r(); virtual void s(); virtual void t(); virtual void u(); };
-    char* file = lbl_80326C88;
+    char* file = sStrmSoundSrcFile;
     if (*(s32*)((u8*)self + 0x10) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0x42, file + 0x14);
     }
