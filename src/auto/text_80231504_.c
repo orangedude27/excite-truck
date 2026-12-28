@@ -513,19 +513,19 @@ void drawTextWithTransform(char *text, void *ctx, f32 x, f32 y, f32 z, f32 w, f3
             s32 i;
             i = 0;
             eo = 0;
-            while (i < ((Fn80231AF0_Table *)gArtSetRecords)->count) {
-                Fn80231AF0_Entry *e;
-                const char *name = *(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + eo);
+            while (i < ((ArtSetRecordTable *)gArtSetRecords)->count) {
+                ArtSetRecord *e;
+                const char *name = *(const char **)((u8 *)((ArtSetRecordTable *)gArtSetRecords)->records + eo);
                 if (strcollThunk(curText + 1, name, strlen(name)) == 0) {
-                    e = &((Fn80231AF0_Table *)gArtSetRecords)->entries[i];
-                    if (e->unkC != 0) {
-                        f32 r = w / getPictureHeight(e->unkC, e->unk10);
-                        f32 t = r * getPictureWidth(e->unkC, e->unk10);
-                        adv = e->scale * t + e->scale * (e->unk18 * r);
+                    e = &((ArtSetRecordTable *)gArtSetRecords)->records[i];
+                    if (e->artSet != NULL) {
+                        f32 r = w / getPictureHeight((s32)e->artSet, e->artIndex);
+                        f32 t = r * getPictureWidth((s32)e->artSet, e->artIndex);
+                        adv = e->scale * t + e->scale * (e->extraWidth * r);
                     } else {
                         adv = w * e->scale;
                     }
-                    skip = strlen(*(const char **)((u8 *)((Fn80231AF0_Table *)gArtSetRecords)->entries + (u32)i * 0x1C)) + 1;
+                    skip = strlen(*(const char **)((u8 *)((ArtSetRecordTable *)gArtSetRecords)->records + (u32)i * 0x1C)) + 1;
                     goto have;
                 }
                 eo += 0x1C;
