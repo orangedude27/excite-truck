@@ -44,6 +44,9 @@ extern int truckGlowTextureRef;
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
+/* Resets the light count of every truck in the truck light queue, registers the
+ * truck-effect textures (lights.tex and glowz.tex), and when the weather is wet
+ * queues headlights, taillights and eight accent lights onto each truck. */
 void initTruckLights(void)
 {
   extern char truckLightQueue[];
