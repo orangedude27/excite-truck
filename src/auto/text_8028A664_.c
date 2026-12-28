@@ -590,10 +590,10 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
     s32 i;
     u8 *m;
     register s32 j;
+    register s32 n;
     register u8 *ent;
     struct V3 *pv;
     u8 *t;
-    s32 n;
     f32 a1[3], b1[3], c1[3];
     struct V3 a2;
     f32 b2[3];
@@ -671,7 +671,7 @@ extern "C" void fn_8028ADF4(void *arg0, s32 arg1) {
                             f32 x = src->x, y = src->y, z = src->z;
                             f32 t0 = y * mf[3];
                             f32 o0 = x * mf[0] + t0;
-                            f32 o1 = x * mf[1] + y * mf[4];
+                            f32 o1 = (y * mf[4]) + (mf[1] * (&x)[0]);
                             f32 o2 = x * mf[2] + y * mf[5];
                             o0 = z * mf[6] + o0;
                             o1 = z * mf[7] + o1;
@@ -808,53 +808,51 @@ extern "C" s32 fn_8028B500(void *arg0) {
     register f32 *a = (f32 *)arg0;
     s32 kind;
     f32 magnitude = PSVECMag(a + 6);
-    f32 raw = lbl_80564374 * magnitude;
-    register s32 count;
-    s32 clipped;
-    s16 param;
-        f32 up, amount, spread, limit, dot, factor, scale, zero, x, y, z, p, q, r;
+    s32 clipped = ((s32)(0.002f * magnitude) > 0) ? (s32)(0.002f * magnitude) : 0;
+    register s32 count = clipped < 0x60 ? clipped : 0x60;
+    s16 param = *(s16 *)((u8 *)GetCarSnapshot(*(s32 *)((u8 *)arg0 + 0x30)) + 0x30);
+    f32 up, amount, spread, limit, dot, factor, scale, x, y, z, p, q, r;
     f32 v[3], dir[3], w[3];
     Emitter *emitter;
-    clipped = (s32)raw;
-    if (clipped < 0) clipped = 0;
-    count = clipped < 0x60 ? clipped : 0x60;
-    param = *(s16 *)((u8 *)GetCarSnapshot(*(s32 *)((u8 *)arg0 + 0x30)) + 0x30);
     if (count > 0) {
         s32 i, n;
-        amount = lbl_80564378 * magnitude;
-        up = lbl_8056437C;
+        amount = 0.0003f * magnitude;
+        up = 7.0f;
         up = up < amount ? up : amount;
-        up = up > lbl_80564348 ? up : lbl_80564348;
-        spread = kScalarFive;
+        up = up > 3.0f ? up : 3.0f;
+        spread = 5.0f;
         if (amount < spread) spread = amount;
         kind = *(s32 *)((u8 *)arg0 + 0x34);
-        limit = kScalarZero;
-        if (kind == 0x6e || kind < 8) limit = lbl_80564380;
-        zero = kScalarZero;
+        limit = 0.0f;
+        if (kind == 0x6e || kind < 8) limit = 100.0f;
         for (i = 0; i < count; i++) {
-            scale = randFloatBetween(lbl_80564384, kScalarOne);
+            scale = randFloatBetween(-0.25f, 1.0f);
             x = a[0] * scale; y = a[1] * scale; z = a[2] * scale;
             v[0] = x; v[1] = y; v[2] = z;
             v[0] += randFloatBetween(-spread, spread);
-            v[1] += up + randFloatBetween(lbl_80564388, kScalarTwoPointFive);
+            v[1] += up + randFloatBetween(-2.5f, 2.5f);
             v[2] += randFloatBetween(-spread, spread);
             dot = PSVECDotProduct(a + 9, v);
-            factor = -dot + randFloatBetween(kScalarNegOnePointFive, lbl_80564348);
+            factor = -dot + randFloatBetween(-1.5f, 3.0f);
             if (limit < factor) factor = limit;
-            factor = factor > zero ? factor : zero;
-            p = a[9] * factor; x = v[0]; q = a[10] * factor; r = a[11] * factor; y = v[1]; z = v[2];
+            factor = factor > 0.0f ? factor : 0.0f;
+            p = a[9] * factor; x = v[0]; q = a[10];
+            q *= factor; r = a[11] * factor; y = v[1]; z = v[2];
             x += p; y += q; z += r;
             v[0] = x; v[1] = y; v[2] = z;
-            ((Emitter *)effectEmitter)->emit(a + 3, v, param, *(s32 *)((u8 *)arg0 + 0x30));
+            {
+                s32 carId = *(s32 *)((u8 *)arg0 + 0x30);
+                ((Emitter *)effectEmitter)->emit(a + 3, v, param, carId);
+            }
         }
-        n = (s32)(kScalarOnePointFive * (f32)count);
-        amount = amount < lbl_8056438C ? amount : lbl_8056438C;
-        x = a[0] * lbl_80564390;
-        y = a[1] * lbl_80564390;
-        z = a[2] * lbl_80564390;
+        n = (s32)(1.5f * (f32)count);
+        amount = amount < 8.0f ? amount : 8.0f;
+        x = a[0] / 4.0f;
+        y = a[1] / 4.0f;
+        z = a[2] / 4.0f;
         dir[0] = x;
         dir[2] = z;
-        dir[1] = y + lbl_80564390 * amount;
+        dir[1] = y + 0.25f * amount;
         fn_8028BED4((void *)shortSparkSystem, n, a + 3, dir, amount);
         fn_8028BED4((void *)longSparkSystem, n, a + 3, dir, amount);
     }
@@ -863,21 +861,20 @@ extern "C" s32 fn_8028B500(void *arg0) {
         emitter = *(Emitter **)((u8 *)sEffectGroupTable + kind * 0x10);
         if (emitter) {
             s32 i, n;
-            register f32 zero2, spread2;
-            spread2 = lbl_80564378 * magnitude;
+            f32 spread2 = 0.0003f * magnitude;
             n = count / 3;
-            spread2 = spread2 < lbl_80564394 ? spread2 : lbl_80564394;
-            zero2 = kScalarZero;
+            spread2 = spread2 < 6.0f ? spread2 : 6.0f;
             for (i = 0; i < n; i++) {
-                scale = randFloatBetween(lbl_80564384, kScalarOne);
+                scale = randFloatBetween(-0.25f, 1.0f);
                 x = a[0] * scale; y = a[1] * scale; z = a[2] * scale;
                 w[0] = x; w[1] = y; w[2] = z;
                 w[0] += randFloatBetween(-spread2, spread2);
-                w[1] += randFloatBetween(lbl_80564388, kScalarTwoPointFive);
+                w[1] += randFloatBetween(-2.5f, 2.5f);
                 w[2] += randFloatBetween(-spread2, spread2);
                 factor = -PSVECDotProduct(a + 9, w);
-                if (zero2 > factor) factor = zero2;
-                p = a[9] * factor; x = w[0]; q = a[10] * factor; r = a[11] * factor; y = w[1]; z = w[2];
+                if (0.0f > factor) factor = 0.0f;
+                p = a[9] * factor; x = w[0]; q = a[10];
+                q *= factor; r = a[11] * factor; y = w[1]; z = w[2];
                 x += p; y += q; z += r;
                 w[0] = x; w[1] = y; w[2] = z;
                 emitter->emit(a + 3, w, param, *(s32 *)((u8 *)arg0 + 0x30));
@@ -907,8 +904,8 @@ s32 fn_8028B93C(const f32 *arg0)
   f32 x = fn_8028B93C_half((0, arg0[0]));
   f32 y = fn_8028B93C_half(arg0[1]);
   f32 z = fn_8028B93C_half((0, arg0[2]));
-  dir[1] = y;
   dir[0] = x;
+  dir[1] = y;
   dir[2] = z;
   radius = lbl_805643A0 * PSVECMag((f32 *) arg0);
   for (i = 0; i < 2; i++)
@@ -949,7 +946,7 @@ extern s32 fxSpawnQueue[];
 extern f32 lbl_805643A0;
 extern f32 lbl_80564394;
 extern s32 randomIntBetween(s32, s32, f32, f32, f32);
-extern s32 fn_8028CD80(s32, s32, void *, f32 *, f32);
+/* extern void fn_8028CD80(s32, s32, void *, f32 *, f32); */
 s32 fn_8028BA9C(void *arg0) {
 char *__repair_addr;
 
@@ -969,7 +966,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
     values[1] = b;
     values[2] = c;
     temp = ((s32 (*)(s32, s32))randomIntBetween)(0x18, 0x30);
-    fn_8028CD80(glassShardSystem, temp, arg0, values, lbl_80564394);
+    /* fn_8028CD80(glassShardSystem, temp, arg0, values, lbl_80564394); */
     return 0x1C;
 }
 s32 evtHdlSplat(s32 payload) {
