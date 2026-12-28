@@ -408,7 +408,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
    8.0/sec (clamped), then, while the amount clears a random threshold, place the emitter in
    the object's local space (forward*halfWidth, side*halfDepth, up*randomHeight) and dispatch
    an emission at that point. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
-    extern float sEffectHalf, sStepRate, sRampUpRate, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
+    extern float sEffectHalf, sStepRate, sRampUpRate, sSparkAngleMin, lbl_80564A4C, lbl_80564A50;
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     Vec pos, dir, callpos, calldir, side, forward;
@@ -431,7 +431,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     if ((float)fabs(delta) <= *(float *)s_floatEpsilon) return;
     if (!(randFloatBetween(sFloatZero, sUnity) < arg0->amount)) return;
 
-    angle = randFloatBetween(lbl_80564A48, lbl_80564A4C);
+    angle = randFloatBetween(sSparkAngleMin, lbl_80564A4C);
     forward = *(Vec *)arg1;
     side = *(Vec *)((char *)arg1 + 0x18);
     pos = *(Vec *)((char *)arg1 + 0x24);
@@ -1228,14 +1228,14 @@ void shutdownUiStunPartEffect(void) {
 void emitStunParticleInBox(const void *object, const void *direction, float halfWidth, float halfDepth, float halfHeight) {
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
-    extern float sRampUpRate, lbl_80564A48, lbl_80564A4C, sFloatZero, sUnity;
+    extern float sRampUpRate, sSparkAngleMin, lbl_80564A4C, sFloatZero, sUnity;
     extern void *gUiStunParts;
     extern double cos(double), sin(double);
     Vec pos, emitPos, dirVec, sideAxis, forwardAxis;
     float angle, scale;
     /* Emit one stun particle at a random point in the object's local box
      * (forward*halfWidth, side*halfDepth, up*halfHeight), in the given direction. */
-    angle = randFloatBetween(lbl_80564A48, lbl_80564A4C);
+    angle = randFloatBetween(sSparkAngleMin, lbl_80564A4C);
     forwardAxis = *(Vec *)object;
     sideAxis = *(Vec *)((char *)object + 0x18);
     pos = *(Vec *)((char *)object + 0x24);
