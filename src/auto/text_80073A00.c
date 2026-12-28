@@ -3500,7 +3500,7 @@ extern char l2caDeregisterCalledLogStr[];
 extern char l2capPsmNotFoundForDeregStr[];
 extern char l2capSecCompUnknownBdAddrStr[];
 
-extern u8 lbl_80317F78[];
+extern u8 l2caConfigReqLogStr[];
 extern u8 lbl_80317F98[];
 
 extern u8 l2capRegisterCalledLogStr[];

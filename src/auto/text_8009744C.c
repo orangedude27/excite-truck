@@ -18685,7 +18685,7 @@ BOOLEAN L2CA_ConnectRsp(BD_ADDR addr, UINT8 id, UINT16 lcid, UINT16 result, UINT
     return 1;
 }
 
-extern u8 lbl_80317F78[];
+extern u8 l2caConfigReqLogStr[];
 extern u8 lbl_80317F98[];
 /* Send an L2CAP configuration request for channel `cid`: trace the call, find
  * the channel control block, clear the unused option flag in `p_cfg` and dispatch
@@ -18694,7 +18694,7 @@ extern u8 lbl_80317F98[];
 BOOLEAN L2CA_ConfigReq(UINT16 cid, tL2CAP_CFG_INFO *p_cfg) {
     void *channelControlBlock;
     if (l2cbControlBlock[0] >= 3) {
-        bteLogMsg1(0x80002, lbl_80317F78, cid);
+        bteLogMsg1(0x80002, l2caConfigReqLogStr, cid);
     }
     channelControlBlock = l2cu_find_ccb_by_cid(NULL, cid);
     if (channelControlBlock == NULL) {

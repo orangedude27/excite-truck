@@ -3258,7 +3258,7 @@ void hidh_conn_deregister(void)
 extern void L2CA_Deregister(UINT16 psm);
 
 
-extern u8 lbl_80317F78[];
+extern u8 l2caConfigReqLogStr[];
 extern u8 lbl_80317F98[];
 
 extern u8 l2capRegisterCalledLogStr[];
