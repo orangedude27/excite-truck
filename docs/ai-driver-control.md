@@ -44,6 +44,25 @@ brake pedal) to throttle, brake and gear direction:
 
 Here `ratio = (accel - speedDot + 1.33333) / brakeIn`.
 
+## Stuck state
+
+When the truck is nearly stopped (speed at +0x270 below `lbl_805621BC`) while the impact
+timer at +0x2A0 has grown past `lbl_80562210`, [updateDriverImpactTimer](../src/auto/text_8019309C_.c "[[updateDriverImpactTimer]]") moves the driver
+into drive state 1 at +0x210 (saving the adjustment accumulator +0x26C into +0x218).
+[updateStuckDriverState](../src/auto/text_8019309C_.c "[[updateStuckDriverState]]") then ticks that state via [dispatchAIDriverState](../src/auto/text_8019309C_.c "[[dispatchAIDriverState]]"):
+
+- It buckets the gap between +0x26C and the saved +0x218 against the two-float table
+  `sStuckPhaseLimits` {0.1, 1.0}: phase 0, 1 or 2. If either context flag (truck+0x23AC at
+  +0x17C / +0x108) is clear, the tick does nothing.
+- Phase 0 pushes the truck along its +0x88 axis by `sStuckPushForce` (-44500) at the point
+  truck+0x94 (via [applyForceAtPoint](../src/auto/text_8017B0B0_.c "[[applyForceAtPoint]]")) and then falls through to the recovery controls.
+- The recovery controls ([setCarGearDir](../src/auto/text_8018185C_.c "[[setCarGearDir]]") reverse, [setTruckSteerValue](../src/auto/text_8018185C_.c "[[setTruckSteerValue]]") from the negated x
+  of vec40 clamped to -1..1, brake released, +0x25E8 = 1) run in phases 0 and 1; while the
+  speed is below 4.44444 they also set +0x25E0 = 1, drop +0x25E8 to 0 and push with
+  `sStalledPushForce` (-31150).
+- Phase 2 is the transition: the drive state at +0x210 takes the pending state at +0x214 and
+  +0x214 is re-armed to 2.
+
 ## Lifecycle
 
 - [resetAndPlaceAIDriver](../src/auto/text_8019309C_.c "[[resetAndPlaceAIDriver]]") (via the per-entry [restartAiDriverCallback](../src/auto/text_8019309C_.c "[[restartAiDriverCallback]]")): reset the state
@@ -62,3 +81,6 @@ Here `ratio = (accel - speedDot + 1.33333) / brakeIn`.
   rank); "proxer" rows are a proximity/nearby-object table. Both names come from surrounding
   code, not from the game.
 - Individual drive-flag bits (0x826, 0x10, 0x1150) are not decoded here.
+- The truck's +0x88 vector is used against contact normals in [handleTruckCollision](../src/auto/text_8019309C_.c "[[handleTruckCollision]]") and as
+  the push axis in [updateStuckDriverState](../src/auto/text_8019309C_.c "[[updateStuckDriverState]]"); it is likely an up-axis, and the exact meaning
+  of the two context flags at truck+0x23AC +0x17C/+0x108 is not decoded.

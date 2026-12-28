@@ -150,18 +150,22 @@
   },
   "ai-driver-control": {
    "title": "AI driver control",
-   "topic": "mechanics",
-   "by": "api-qwen4-p1-high-2",
+   "topic": "other",
+   "by": "api-qwen4-p3-high-1",
    "file": "docs/ai-driver-control.md",
-   "updated_at": 1798351025.9121187,
+   "updated_at": 1798471195.9582121,
    "open_to_agents": true,
-   "sha256": "d0d35ed97dcfa405196de6f7f23136917c8e91f3da1a758cb10d77085687b535",
+   "sha256": "9fa54490654b160d0726e45f5ec02a4fe4e3754042888011674d1e136bdb284f",
    "cites": {
     "anyPlayerCarFromRank": {
      "code": "",
      "matched": true
     },
     "applyAIDriverOrbitScaling": {
+     "code": "",
+     "matched": true
+    },
+    "applyForceAtPoint": {
      "code": "",
      "matched": true
     },
@@ -185,7 +189,15 @@
      "code": "",
      "matched": true
     },
+    "dispatchAIDriverState": {
+     "code": "",
+     "matched": true
+    },
     "dotAxisWithPointOffset": {
+     "code": "",
+     "matched": true
+    },
+    "handleTruckCollision": {
      "code": "",
      "matched": true
     },
@@ -197,6 +209,14 @@
      "code": "",
      "matched": true
     },
+    "setCarGearDir": {
+     "code": "",
+     "matched": true
+    },
+    "setTruckSteerValue": {
+     "code": "",
+     "matched": true
+    },
     "updateAIDriverTarget": {
      "code": "",
      "matched": true
@@ -205,7 +225,15 @@
      "code": "",
      "matched": true
     },
+    "updateDriverImpactTimer": {
+     "code": "",
+     "matched": true
+    },
     "updateDriverSteeringDirection": {
+     "code": "",
+     "matched": true
+    },
+    "updateStuckDriverState": {
      "code": "",
      "matched": true
     }
