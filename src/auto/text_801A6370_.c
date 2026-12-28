@@ -65,7 +65,12 @@ extern void slerpQuat(int, void *, void *, float);
       harness, so the worker could not score alternatives.  Once a diff tool works,
       diff the best revision and read the leftover rows before touching the C.
 
-     RECOVERED ROM LISTING (13 insns, 52 bytes) from the saved screen diff in
+     STALE RECEIPT WARNING: that comparison.json is the OLD m2c draft's diff (62.9%,
+   score 482, no lbl_80562420 extern, bias pooled locally @8@sda21) — do not re-derive
+   the current state from it; the extern-bias form below scores 89 (rev bcf5962e) and
+   `#pragma scheduling 603` (already above) is what got the 200/84.6% state.
+
+   RECOVERED ROM LISTING (13 insns, 52 bytes) from the saved screen diff in
      .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json (column 3 is the
      ROM, column 2 the m2c draft; proved by that draft having no lbl_80562420 extern yet
      showing @8@sda21):
