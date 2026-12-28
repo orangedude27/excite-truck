@@ -529,7 +529,7 @@ copy:
     *dst++ = c;
     if ((signed char)c != 0) goto dec;
 done:
-    *(float *)(record + 4) = obj->getFloat(lbl_805646B4, &table[0x50]);
+    *(float *)(record + 4) = obj->getFloat(kZeroFloat, &table[0x50]);
     *(float *)(record + 8) = obj->getFloat(lbl_805646B4, lbl_8055CAF4);
     *(float *)(record + 0xC) = obj->getFloat(lbl_805646B4, lbl_8055CAFC);
     pairArg1.bits = pairDefault.bits;
