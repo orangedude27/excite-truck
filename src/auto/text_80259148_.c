@@ -1357,21 +1357,21 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
  * artifact of the original call site). */
 void approachVector3(void *unused, float *out, float *a, float *b, float t)
 {
-  float bx;
-  float by;
-  float dx;
-  float dy;
-  float dz;
-  float px;
-  float ax;
-  float ay;
-  float az;
-  float bz;
-  float py;
-  float rx;
-  float pz;
-  float ry;
-  float rz;
+  float bX;
+  float bY;
+  float deltaX;
+  float deltaY;
+  float deltaZ;
+  float stepX;
+  float aX;
+  float aY;
+  float aZ;
+  float bZ;
+  float stepY;
+  float resultX;
+  float stepZ;
+  float resultY;
+  float resultZ;
   float step;
   float rate;
   do {
@@ -1379,13 +1379,13 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   rate = sVectorApproachRate * t;
   step = (step < rate) ? (step) : (rate);
   } while (0);
-  bx = b[0]; ax = a[0]; by = b[1];
-  dx = ((float) bx) - ax;
-  ay = a[1]; bz = b[2]; dy = by - ay; az = a[2];
-  px = step * dx; dz = bz - az; py = step * dy; rx = (ax) + (px); pz = step * dz;
-  ry = ay + py; out[0] = rx;
+  bX = b[0]; aX = a[0]; bY = b[1];
+  deltaX = ((float) bX) - aX;
+  aY = a[1]; bZ = b[2]; deltaY = bY - aY; aZ = a[2];
+  stepX = step * deltaX; deltaZ = bZ - aZ; stepY = step * deltaY; resultX = (aX) + (stepX); stepZ = step * deltaZ;
+  resultY = aY + stepY; out[0] = resultX;
   ;
-  out[1] = ry; out[2] = az + pz;
+  out[1] = resultY; out[2] = aZ + stepZ;
 }
 /* Single-precision square root: delegates to the double sqrt wrapper and rounds back to float. */ float floatSqrt(float x) {
     // Single-precision square root: call the double sqrt wrapper and round the result back to float.
