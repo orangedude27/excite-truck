@@ -3863,7 +3863,7 @@ extern char l2cuCreateConnScoActiveStr[];
 extern u8 lbl_80559080;
 extern u8 lbl_80559088;
 
-extern char lbl_80319218[];
+extern char l2capNoBufForCreateConnStr[];
 
 void PORT_ParNegInd(void *mcb, u8 dlci, u16 mtu, u8 mode, u8 param);
 

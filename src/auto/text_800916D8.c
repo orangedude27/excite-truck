@@ -3461,7 +3461,7 @@ extern char l2cuCreateConnScoActiveStr[];
 extern u8 lbl_80559080;
 extern u8 lbl_80559088;
 
-extern char lbl_80319218[];
+extern char l2capNoBufForCreateConnStr[];
 
 void PORT_StartCnf(void *mux_id, u16 status);
 

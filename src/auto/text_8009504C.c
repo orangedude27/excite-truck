@@ -21750,7 +21750,7 @@ BOOLEAN l2cu_create_conn(void *arg0) {
     return ((BOOLEAN (*)(void *))l2cu_create_conn_after_switch)(p_lcb);
 }
 
-extern char lbl_80319218[];
+extern char l2capNoBufForCreateConnStr[];
 l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb) {
     /* Initiate the ACL connection for a link whose role switch is done: take
        page-scan parameters from the inquiry database (or defaults), then start
@@ -21776,7 +21776,7 @@ l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb) {
     }
     if (!btsnd_hcic_create_conn((UINT8 *)p_lcb + 0x2A, 0x18, pageScanRepMode, pageScanMode, clockOffset, allow_switch)) {
         if (l2cbControlBlock[0] >= 1) {
-            bteLogMsg0(0x80000, lbl_80319218);
+            bteLogMsg0(0x80000, l2capNoBufForCreateConnStr);
         }
         l2cu_release_lcb(p_lcb);
         return FALSE;

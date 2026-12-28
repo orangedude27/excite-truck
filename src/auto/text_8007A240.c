@@ -3892,7 +3892,7 @@ extern u8 lbl_80559088;
 extern BOOLEAN l2cu_create_conn(void *arg0);
 
 
-extern char lbl_80319218[];
+extern char l2capNoBufForCreateConnStr[];
 extern l2c_conn_ret l2cu_create_conn_after_switch(void *p_lcb);
 
 
