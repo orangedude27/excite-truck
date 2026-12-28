@@ -114,7 +114,7 @@ void freeCarEntries(void) {
 }
 
 extern int activeCarCount;
-extern char lbl_8055ABD0;
+extern char carelemNameStr;
 void updateCarEngineSoundEntry(float*, int);
 void *operatorNewArray(int, void*);
 void* constructNewArray(void (*)(void*), int, int, int);
@@ -158,7 +158,7 @@ void resetCarEntries(void) {
  * and initialise each one via initCarEntry. */
 void allocateCarEntryArray(void) {
     int count = activeCarCount;
-    int buffer = (int)operatorNewArray(count * 0x34 + 0x10, &lbl_8055ABD0);
+    int buffer = (int)operatorNewArray(count * 0x34 + 0x10, &carelemNameStr);
     carEntryArray = ((int (*)(int, void *, int, int, int))constructNewArray)(buffer, initCarEntry, 0, 0x34, count);
 }
 
