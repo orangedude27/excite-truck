@@ -1,16 +1,18 @@
 //   Session log (condensed; latest first):
-//   - This session: function tools still stripped (get_candidate/get_assembly
-//     fail "missing target_function"); the ticksToSeconds lease (token
-//     71f68be47e512c1c445930be) is unreleasable and blocks claim_readable until
-//     it expires on its own — do NOT claim_function (it renews leases). Probe
-//     comment edit on linked src/auto/text_800375A8.c re-confirmed the
-//     whole-game link is STILL broken by the two untrimmed dump units
-//     (multiply-defined symbols named from text_80039424.o; the untrimmed-
-//     auto-units doc page carries the exact trim recipe — both files must land
-//     together, outside the judged-edit guard). fn_80128668 (called by
-//     destroyNetCar) is an 8-byte matched function owned by
-//     main/auto/text_801281A0_ — identity unverifiable with the tools stripped;
-//     left as-is. No other source edits needed here; OPEN ITEMS below unchanged.
+//   - This session: function tools STILL stripped (get_candidate,
+//     release_function both fail "missing target_function"). The ticksToSeconds
+//     lease (token 71f68be47e512c1c445930be) blocks claim_readable until it
+//     expires on its own — do NOT claim_function (it renews leases). Comment
+//     probe on linked src/auto/text_800375A8.c (now 3634 lines, reports LINKED
+//     1/1) re-confirmed the whole-game link is STILL broken: multiply-defined
+//     '__DVDHandleFatalCommandResult'/'fn_80035C64'/... in text_80039424.o.
+//     The untrimmed-auto-units doc page (rev 4) carries the exact trim recipe;
+//     both dump files must land together, outside the judged-edit guard.
+//     Full file re-read: every matched function here already has names and a
+//     purpose comment; only the OPEN m2c functions (ticksToSeconds,
+//     cameraMoveHasTimeLeft, evaluateMovePathPosition, startNextCameraMove,
+//     slerpCameraMoveRotation) still carry machine-generated shape. OPEN ITEMS
+//     below unchanged.
 //   - Earlier sessions (work landed, history kept brief): dropped the redundant
 //     `extern int cameraMoveHasTimeLeft(void *);` (defined above in this file);
 //     the initCameraFields/setCameraMoveRunning/updateNodeTransform externs are
