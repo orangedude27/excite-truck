@@ -141,48 +141,49 @@ extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char sPathWildcard[];
 extern char sPathmanDebugStrings[];
 extern char sPathClientTag[];
-void *pathmanFindPaths(const char *arg0, const char *arg1) {
+/** Find pathman entries by group name and item name: pathName selects a path group
+ * (the sPathWildcard "*" matches every group) and itemName must be present in the group's
+ * catalog. Allocates and returns a new PathManClientData group (0x20 bytes, vtable
+ * sPathManClientVTable, name = itemName, items[] = matching entries), or NULL when nothing
+ * matches or the allocation fails. */
+void *pathmanFindPaths(const char *pathName, const char *itemName) {
 #pragma push
 #pragma scheduling 603
-    char *stack[512];
+    char *matches[512];
     int i;
-    const char *name;
-    const char *text;
     int matchAll;
-    char *entry;
-    void *space;
-    int count;
-    char *result;
+    char *pathEntry;
+    void *pathMan;
+    int matchCount;
+    char *group;
 
-    space = gPathManInstance;
-    name = arg0;
-    text = arg1;
-    count = 0;
-    matchAll = strcmp(name, sPathWildcard) == 0;
-    entry = (char *)space + 8;
-    for (i = 0; i < *(int *)((char *)space + 0x5808); i++) {
+    pathMan = gPathManInstance;
+    matchCount = 0;
+    matchAll = strcmp(pathName, sPathWildcard) == 0;
+    pathEntry = (char *)pathMan + 8;
+    for (i = 0; i < *(int *)((char *)pathMan + 0x5808); i++) {
         if (matchAll == 0) {
-            if (strcmp(entry, name) != 0) goto next;
+            if (strcmp(pathEntry, pathName) != 0) goto next;
         }
-        if (catalogContainsName((char **)*(void **)((char *)entry + 0x28), text) != 0) {
-            stack[count++] = entry;
+        if (catalogContainsName((char **)*(void **)((char *)pathEntry + 0x28), itemName) != 0) {
+            matches[matchCount++] = pathEntry;
         }
     next:
-        entry += 0x2C;
+        pathEntry += 0x2C;
     }
-    result = 0;
-    if (count > 0) {
-        unsigned char c2;
+    group = 0;
+    if (matchCount > 0) {
+        unsigned char c;
         int len;
         unsigned char *dst;
         unsigned char *src;
-        result = operatorNew(0x20, sPathmanDebugStrings);
-        if (result != 0) {
-            *(void **)result = sPathManClientVTable;
-            dst = (unsigned char *)result + 0x10;
-            src = (unsigned char *)text;
+        group = operatorNew(0x20, sPathmanDebugStrings);
+        if (group != 0) {
+            *(void **)group = sPathManClientVTable;
+            dst = (unsigned char *)group + 0x10;
+            src = (unsigned char *)itemName;
             len = 0x10;
-            *(int *)((char *)result + 0xC) = count;
+            *(int *)((char *)group + 0xC) = matchCount;
             goto copy_body;
         copy_check:
             len--;
@@ -190,21 +191,21 @@ void *pathmanFindPaths(const char *arg0, const char *arg1) {
             dst[-1] = 0;
             goto copied;
         copy_body:
-            c2 = *src++;
-            *dst++ = c2;
-            if ((signed char)c2 != 0) goto copy_check;
+            c = *src++;
+            *dst++ = c;
+            if ((signed char)c != 0) goto copy_check;
         copied:
-            *(int *)((char *)result + 8) = 0;
-            *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, sPathClientTag);
+            *(int *)((char *)group + 8) = 0;
+            *(void **)((char *)group + 4) = (void *)operatorNewArray(*(int *)((char *)group + 0xC) * 4, sPathClientTag);
         }
         {
-            struct { int j; } s;
-            for (s.j = 0; s.j < count; s.j++) {
-                (*(void ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = stack[s.j];
+            struct { int k; } s;
+            for (s.k = 0; s.k < matchCount; s.k++) {
+                (*(void ***)((char *)group + 4))[(*(int *)((char *)group + 8))++] = matches[s.k];
             }
         }
     }
-    return result;
+    return group;
 }
 
 #pragma scheduling on
