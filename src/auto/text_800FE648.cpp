@@ -52,7 +52,7 @@ extern "C" double powThunk(double, double);
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_80327010[];
+extern u8 sndUtilCppFile[];
 extern u8 lbl_80327020[];
 extern f32 lbl_805610C8; // 1.0
 extern f32 lbl_805610CC; // 2.0
@@ -694,7 +694,7 @@ extern "C" void *GetDataRefAddressImpl__Q46nw4hbm3snd6detail4UtilFQ56nw4hbm3snd6
         return (void *)value;
     }
 
-    Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327010, 0x1F6,
+    Panic__Q26nw4hbm2dbFPCciPCce((const char *)sndUtilCppFile, 0x1F6,
                                  (const char *)lbl_80327020);
     return NULL;
 }
