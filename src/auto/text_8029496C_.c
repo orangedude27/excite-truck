@@ -403,8 +403,8 @@ void drawTruckLights(void)
   void *temp_r3_7;
   temp_f27 = lightCullBudget;
   temp_r3 = DrawList_getCurrentMatrix();
-  spD4 = *((Vec80295 *) temp_r3);
-  spC8 = *((Vec80295 *) (((unsigned char *) temp_r3) + 0xC));
+      spD4 = *((Vec3 *) temp_r3);
+    spC8 = *((Vec3 *) (((unsigned char *) temp_r3) + 0xC));
   DrawList_ResetAndBeginMode2(truckLightsTextureRef);
   temp_f29 = uvWholeStep;
   temp_f30 = minLightExtent;
