@@ -97,20 +97,20 @@ public:
   u8* mRecords;      // 0x08: mCount records, 0x38 bytes each
   s32 mCount;        // 0x0C: number of records
   u8 mPad10[0x238];
-  s32 mStepFlag248;  // 0x248: nonzero enables the per-step instance clear
-  f32 mLevel24C;     // progress the counters have to pass
-      f32 mGain250;      // scales the value read for the current record
-    f32 m254;          // hold/combo window timer: decays one frame per update, reloaded from mGain250 on a combo step
-  f32 mTime258;      // seconds since the last reset (one frame per update)
-  f32 mProgress25C;  // main progress counter
-  f32 mProgress260;  // progress of the instance held at 0x268
-     f32 mProgress264;  // second progress counter
-      s32 mInstance268;  // 0x268: the instance whose progress 0x260 counts, 0 for none
-   u8 mJumpFlag26C;   // 0x26C: a jump was registered; cleared after the combo loop
-   u8 mPad26D[3];
-   f32 mAccruedTime270; // 0x270: combo time accrued since the last award (seconds)
-   s32 mComboLevel274;  // 0x274: current jump-combo level
-   s32 mPendingJumps278;// 0x278: jumps waiting to be awarded
+      s32 mStepFlag248;  // 0x248: nonzero enables the per-step instance clear
+    f32 mLevel24C;     // 0x24C: progress the counters have to pass
+    f32 mGain250;      // 0x250: scales the value read for the current record
+    f32 m254;          // 0x254: hold/combo window timer: decays one frame per update, reloaded from mGain250 on a combo step
+    f32 mTime258;      // 0x258: seconds since the last reset (one frame per update)
+    f32 mProgress25C;  // 0x25C: main progress counter
+    f32 mProgress260;  // 0x260: progress of the instance held at 0x268
+    f32 mProgress264;  // 0x264: second progress counter
+    s32 mInstance268;  // 0x268: the instance whose progress 0x260 counts, 0 for none
+    u8 mJumpFlag26C;   // 0x26C: a jump was registered; cleared after the combo loop
+    u8 mPad26D[3];
+    f32 mAccruedTime270; // 0x270: combo time accrued since the last award (seconds)
+    s32 mComboLevel274;  // 0x274: current jump-combo level
+    s32 mPendingJumps278;// 0x278: jumps waiting to be awarded
  };
 
 
