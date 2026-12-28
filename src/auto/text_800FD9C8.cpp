@@ -65,7 +65,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv(void *self) {
     extern void pushNodeOntoListAtomic(void*, void*);
     extern char sSoundInstanceManagerFile[];
     extern char sNotNullSoundMsg[];
-    extern char lbl_80325894[];
+    extern char sStrmLinkListFile[];
     extern char sStrmNotNullPMsg[];
     extern void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void*, void*);
 
@@ -93,7 +93,7 @@ extern "C" void Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv(void *self) {
         return;
     }
     if (self == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80325894, 0x233, sStrmNotNullPMsg);
+        Panic__Q26nw4hbm2dbFPCciPCce(sStrmLinkListFile, 0x233, sStrmNotNullPMsg);
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(&player->activeList, &sound->link);
     ((struct StrmSoundVTable *)self)->DetachFromPlayer(-1);
     pushNodeOntoListAtomic(player, self);
@@ -130,7 +130,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail10BasicSoundFi(void*, int
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void*, void*);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void*, void**, void*);
 extern "C" char sStrmNotNullPMsg[];
-extern "C" char lbl_80325894[];
+extern "C" char sStrmLinkListFile[];
 extern "C" char lbl_803258A0[];
 extern "C" char lbl_803258C4[];
 #pragma push
@@ -154,7 +154,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8(voi
         soundPriority = rawPriority < 0 ? 0 : rawPriority;
     }
     priorityList = *(void**)((unsigned char*)sound + 0x5f8);
-    if (sound == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80325894, 0x233, sStrmNotNullPMsg);
+    if (sound == 0) Panic__Q26nw4hbm2dbFPCciPCce(sStrmLinkListFile, 0x233, sStrmNotNullPMsg);
     listNode = (unsigned char*)sound + 0xb8;
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode((unsigned char*)priorityList + 4, listNode);
     struct { u32 v; } nodeHolder;
@@ -175,7 +175,7 @@ extern "C" void SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8(voi
         if (soundPriority < nodePriority) break;
         cursor = *(u32 *)cursor;
     }
-    if (sound == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80325894, 0x233, sStrmNotNullPMsg);
+    if (sound == 0) Panic__Q26nw4hbm2dbFPCciPCce(sStrmLinkListFile, 0x233, sStrmNotNullPMsg);
     void* insertPos = (void*)cursor;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode((unsigned char*)priorityList + 4, &insertPos, listNode);
 }
@@ -213,5 +213,5 @@ extern "C" void pushNodeOntoListAtomic(void *, void *);
 extern "C" char sSoundInstanceManagerFile[];
 extern "C" char sNotNullSoundMsg[];
 extern "C" char sStrmNotNullPMsg[];
-extern "C" char lbl_80325894[];
+extern "C" char sStrmLinkListFile[];
 

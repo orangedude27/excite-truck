@@ -968,7 +968,7 @@ extern "C" void DetachSound__Q34nw4hbm3snd11SoundHandleFv(void **);
 extern "C" void detail_AttachSound__Q36nw4hbm3snd11SoundHandleFPQ46nw4hbm3snd6detail10BasicSound(void **, void *);
 extern "C" void setSoundId(void *, s32);
 extern "C" const char sStrmNotNullPMsg[];
-extern "C" const char lbl_80325894[];
+extern "C" const char sStrmLinkListFile[];
 extern "C" const char lbl_803258A0[];
 extern "C" const char lbl_803258C4[];
 extern "C" const char lbl_803258D0[];
@@ -1413,7 +1413,7 @@ static inline void SoundInstanceManager_InsertPriorityList(void *pool, void *sou
         pos = *(void **)pos;
     }
     if (sound == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80325894, 0x233, sStrmNotNullPMsg);
+        Panic__Q26nw4hbm2dbFPCciPCce(sStrmLinkListFile, 0x233, sStrmNotNullPMsg);
     }
     it = pos;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator((u8 *)pool + 4, &it, (u8 *)sound + 0xB8);
@@ -1508,7 +1508,7 @@ static inline void *SoundInstanceManager_Alloc(void *pool, s32 priority) {
         pos = *(void **)pos;
     }
     if (sound == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80325894, 0x233, sStrmNotNullPMsg);
+        Panic__Q26nw4hbm2dbFPCciPCce(sStrmLinkListFile, 0x233, sStrmNotNullPMsg);
     }
     it = pos;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator((u8 *)pool + 4, &it, (u8 *)sound + 0xB8);
