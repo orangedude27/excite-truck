@@ -2086,11 +2086,11 @@
   "nw4hbm-strmplayer-streamed-audio-playback": {
    "title": "nw4hbm StrmPlayer: streamed audio playback",
    "topic": "other",
-   "by": "api-qwen4-p3-high-1",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/nw4hbm-strmplayer-streamed-audio-playback.md",
-   "updated_at": 1798428599.3876574,
+   "updated_at": 1798442715.2108037,
    "open_to_agents": true,
-   "sha256": "7d69a3e831ffe76e0dd336785cf2c0c6109298a29fda79f2965410e0f6cc3f27",
+   "sha256": "4dc62de9fefa0c986af35b86c72ec9d67f4205e38b68845407d0626779ccebe2",
    "cites": {
     "ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv": {
      "code": "",
