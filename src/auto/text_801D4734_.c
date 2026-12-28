@@ -2935,6 +2935,10 @@ extern void *findMorphGroupByName(const char *);
 extern char sLengthKey, sDelayKey, sStartTKey, sEndTKey;
 extern float sMinusOne, sFramesPerSecond;
 #pragma cplusplus on
+/* Initialize a WorldMorph_ASE action-sequence element: resolve its target by the "mgroup_name"
+ * morph-group name or the "morph_index" source-table index, read the "length"/"delay" keys
+ * (seconds, scaled by the 59.94 fps constant) and the "start_t"/"end_t" blend values, mark it
+ * active and finish it. Returns 1 on success, 0 (with an Abend_Log message) on bad config. */
 extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
     extern void Abend_Log(char *);
     struct Manager { virtual void v0(); virtual int has(char *); virtual void v2(); virtual const char *name(char *); virtual void v4(); virtual int number(char *); virtual void v6(); virtual void v7(); virtual float value(char *, float); };
