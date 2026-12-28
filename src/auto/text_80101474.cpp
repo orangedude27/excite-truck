@@ -2,7 +2,7 @@
 // fixed-width text fields, SetupGX and Print) plus the nw4hbm::snd::detail
 // WsdTrack / MemorySoundArchive code that was linked into this unit.
 extern "C" const char sWsdTrackCpp[];
-extern "C" const char lbl_80327CCC[];
+extern "C" const char sPtrNotNullMsg[];
 extern "C" void clampChannelFrameCounter(void *, int);
 extern "C" int Parse__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(void *, const void *, unsigned long, bool);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
@@ -229,7 +229,7 @@ int nw4hbm::snd::detail::WsdTrack::ParseNextTick(const WsdCallback *callback, un
     int player = *(int *)((char *)this + 0x2C);
     void *channel;
     if (player == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0x6F, lbl_80327CCC);
+        Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0x6F, sPtrNotNullMsg);
     }
     channel = *(void **)((char *)this + 0x30);
     goto check;
@@ -427,7 +427,7 @@ int nw4hbm::snd::detail::WsdTrack::Parse(const nw4hbm::snd::detail::WsdTrack::Ws
     unsigned char sp8[0x10];
     unsigned char sp18[0x90];
     if (*(void **)((char *)this + 0x2C) == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0x189, lbl_80327CCC);
+        Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0x189, sPtrNotNullMsg);
     if (*(int *)((char *)this + 8) == 0) {
         int pitch = *((unsigned char *)this + 0x1D) + *(unsigned char *)(*(char **)((char *)this + 0x2C) + 0x90);
         if (!callback->GetWave((char *)this + 0x20, sp8, sp18,
