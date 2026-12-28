@@ -1652,7 +1652,6 @@ s32 isDspMode2Selected(void) {
     return enabled;
 }
 
-/* Return nonzero when the DSP is initialized (flag 1) and mode 1 (flag 2) is selected. */
 /* Return nonzero when the DSP is initialized (flag 1) and mode 1 (flag 2) is selected. */ s32 isDspMode1Selected(void) {
     s32 selected = 0;
     if (gDspInitFlags[1] != 0) {
