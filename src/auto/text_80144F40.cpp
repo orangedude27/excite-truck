@@ -1548,7 +1548,7 @@ extern "C" char sArtSectionName[];
 extern "C" char sTextSectionName[];
 extern "C" __declspec(section ".sdata") char sElemPropName[];
 extern "C" __declspec(section ".sdata") char sIdxPropName[];
-extern "C" __declspec(section ".sdata") char lbl_80559E60[];
+extern "C" __declspec(section ".sdata") char sBoxCmdPropName[];
 extern "C" __declspec(section ".data") void *lbl_8032D1D8;
 extern "C" __declspec(section ".sdata") char keyColor[];
 #pragma opt_deadstores off
@@ -1681,7 +1681,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
         }
 
         {
-            const char *name2 = lbl_80559E60;
+            const char *name2 = sBoxCmdPropName;
             count = 0;
             for (i = 0; ; i++) {
                 item = ((Collection *)arg1)->get(i);
