@@ -157,16 +157,16 @@ int saveSimpleTga(int filePath, const void *image) {
     int fileHandle;
     unsigned char header[0x12];
 
-        memset(header, 0, 0x12);
+        memset(header, 0, TGA_HEADER_SIZE);
     width = *(const int *)image;
-    header[2] = 2;
+    header[TGA_IMAGE_TYPE] = TGA_TYPE_TRUECOLOR;
     height = *(const int *)((const char *)image + 4);
-    *(short *)(header + 0xC) = (short)width;
-    *(short *)(header + 0xE) = (short)height;
-    header[0x10] = 0x20;
+    *(short *)(header + TGA_WIDTH) = (short)width;
+    *(short *)(header + TGA_HEIGHT) = (short)height;
+    header[TGA_DEPTH] = TGA_DEPTH_32;
     fileHandle = FileOpenSecondary(filePath, height, width);
     if (fileHandle != -1) {
-        File_writeExact(fileHandle, header, 0x12);
+        File_writeExact(fileHandle, header, TGA_HEADER_SIZE);
         File_writeExact(fileHandle, *(void * const *)((const char *)image + 8),
                     *(const int *)((const char *)image + 4) * (*(const int *)image * 4));
         closeFileHandle(&fileHandle);
