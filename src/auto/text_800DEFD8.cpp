@@ -36,7 +36,7 @@ extern "C" u64 GetVtxPos__Q34nw4r3lyt4PaneCFv(void *);
 extern "C" void __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(void *, s32);
 extern f32 lbl_80560EE0;
 extern f32 lbl_80560EE4;
-extern f32 lbl_80560ED0;
+extern f32 sFltZero;
 extern "C" void SetCursor__Q36nw4hbm2ut10CharWriterFff(void *, f32, f32);
 extern "C" void textBoxMeasureString(f32 *arg0, void *arg1, const u16 *arg2, s32 arg3, f32 arg4);
 #define PTRCHECK(p, line, off) { \
@@ -75,7 +75,7 @@ extern "C" unsigned long lbl_80559800;
 /* nw4hbm::ut::Rect, as the text helpers pass it around: left, top, right, bottom. */
 struct Rect { f32 left, top, right, bottom; };
 
-#define FLOAT_ZERO      lbl_80560ED0  /* the 0.0f these helpers share */
+#define FLOAT_ZERO      sFltZero  /* the 0.0f these helpers share */
 #define LINE_BREAK_CODE lbl_80559800  /* wchar_t 0x0a00: TextBox's line break */
 extern "C" s32 fn_800DDDF4(f32 *arg0_ptr, void *arg1_ptr, const u16 *arg2_ptr, s32 arg3, u8 *arg4, f32 farg0);
 struct SoundEntry60 {
@@ -141,7 +141,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
     extern char lbl_803208D4[];
     extern const char lbl_80320560[];
     extern void *lbl_8055DDF0;
-    extern f32 lbl_80560ED0;
+    extern f32 sFltZero;
     extern void deleteCppObjectElement(void);
     struct TextBoxVTable {
         virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
@@ -179,7 +179,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
     fn_8002F53C(self + 0xD8, (void *)fn_800D7F6C, (void *)deleteCppObjectElement, 4, 2);
 
     count = ((u32)*(const u16 *)(textBoxRes + 0x4C) >> 1) & 0xFFFF;
-    f32 zero = lbl_80560ED0;
+    f32 zero = sFltZero;
     *(f32 *)(self + 0xE4) = zero;
     *(f32 *)(self + 0xE8) = zero;
     if (count != 0) {
@@ -194,8 +194,8 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
         sp8 = zero;
         spc = zero;
         *(f32 *)(self + 0xE4) = zero;
-        *(f32 *)(self + 0xE8) = lbl_80560ED0;
-        *(f32 *)(self + 0xEC) = lbl_80560ED0;
+        *(f32 *)(self + 0xE8) = sFltZero;
+        *(f32 *)(self + 0xEC) = sFltZero;
         *(f32 *)(self + 0xF0) = zero;
         *(u32 *)(self + 0xF4) = 0;
         self[0xFC] = (u8)(rem + 3);
@@ -275,7 +275,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
 extern const char lbl_80320580[];
 extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *, s32);
 extern "C" void __array_delete(void *, void *, s32, s32);
-extern f32 lbl_80560ED0;
+extern f32 sFltZero;
 extern char lbl_803208D4[];
 extern void deleteCppObjectElement(void);
 #pragma push
@@ -317,7 +317,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt7TextBoxFv(void *arg0, s32 arg1) {
       set_default_font:
         {
             volatile f32 zeroStack[2];
-            f32 zero = lbl_80560ED0;
+            f32 zero = sFltZero;
             zeroStack[0] = zero;
             zeroStack[1] = zero;
             *(f32 *)(self + 0xE4) = zero;
@@ -533,7 +533,7 @@ extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 fn_8002F768(s32*);
 extern f32 GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(s32);
-extern f32 lbl_80560ED0;
+extern f32 sFltZero;
 extern const char lbl_80320560[],lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],nw4hbmPointerErrorMsg[],lbl_80320B48[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
@@ -727,7 +727,7 @@ f32 rect[4];
     context.str = ((s32)arg2_ptr);
     temp_r3_3 = GetFont__Q36nw4hbm2ut10CharWriterCFv(((s32)arg1_ptr));
     temp_r11_2 = temp_r3_3 & 0xFF000000;
-    var_f31 = lbl_80560ED0;
+    var_f31 = sFltZero;
     var_r21 = 0;
     var_r5_4 = 1;
     var_r6_4 = 1;
@@ -786,13 +786,13 @@ f32 rect[4];
         ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320AFC, 0x44, lbl_80320AC4, (s32) &reader.cursor);
     }
     temp_r20 = reader.cursor;
-    *(f32*)(((s32)arg0_ptr) + 0) = (f32) lbl_80560ED0;
-    *(f32*)(((s32)arg0_ptr) + 8) = (f32) lbl_80560ED0;
+    *(f32*)(((s32)arg0_ptr) + 0) = (f32) sFltZero;
+    *(f32*)(((s32)arg0_ptr) + 8) = (f32) sFltZero;
     var_f1 = GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(((s32)arg1_ptr));
-    var_f1 = (lbl_80560ED0 > var_f1) ? var_f1 : lbl_80560ED0;
+    var_f1 = (sFltZero > var_f1) ? var_f1 : sFltZero;
     *(f32*)(((s32)arg0_ptr) + 4) = var_f1;
     var_f1_2 = GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(((s32)arg1_ptr));
-    var_f1_2 = (lbl_80560ED0 < var_f1_2) ? var_f1_2 : lbl_80560ED0;
+    var_f1_2 = (sFltZero < var_f1_2) ? var_f1_2 : sFltZero;
     *(f32*)(((s32)arg0_ptr) + 0xC) = var_f1_2;
     var_r6_6 = 0;
     *arg4 = 0;
@@ -828,7 +828,7 @@ f32 rect[4];
         ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B48, 0x4A, nw4hbmPointerErrorMsg, (s32) &reader.cursor);
     }
     var_r26 = fn_8002F768(&reader.cursor);
-    temp_f27 = lbl_80560ED0;
+    temp_f27 = sFltZero;
     temp_r24 = (s32) &reader.cursor & 0xFF800000;
     temp_r23 = (s32) &reader.cursor & 0xF8000000;
     temp_r22 = (s32) &reader.cursor & 0xFFFFC000;
@@ -1222,7 +1222,7 @@ extern "C" void calcTextBoxRect(f32 *rect, u8 *pane, void *textWriter) {
     s32 textAlign;
     f32 newLeft;
     f32 newTop;
-    register f32 zero = lbl_80560ED0;
+    register f32 zero = sFltZero;
 
     rect[0] = zero;
     rect[1] = zero;
@@ -1270,12 +1270,12 @@ extern "C" void calcTextBoxRect(f32 *rect, u8 *pane, void *textWriter) {
     pos = *(f64 *)&vtxPos;
     textAlign = pane[0xFC];
     switch ((u8)(textAlign % 3)) {
-    case 0: default: alignXFactor = lbl_80560ED0; break;
+    case 0: default: alignXFactor = sFltZero; break;
     case 1: alignXFactor = lbl_80560EE0; break;
     case 2: alignXFactor = lbl_80560EE4; break;
     }
     switch ((u8)(textAlign / 3)) {
-    case 0: default: alignYFactor = lbl_80560ED0; break;
+    case 0: default: alignYFactor = sFltZero; break;
     case 1: alignYFactor = lbl_80560EE0; break;
     case 2: alignYFactor = lbl_80560EE4; break;
     }
