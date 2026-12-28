@@ -554,7 +554,7 @@ done:
     *(float *)(record + 0x34) = v1.y;
     *(float *)(record + 0x38) = v1.z;
     pairArg5.bits = pairDefault.bits;
-    out5 = obj->getPair(lbl_8055CB28, pairArg5.pair);
+    out5 = obj->getPair(kPropVScaleName, pairArg5.pair);
     *(float *)(record + 0x3C) = out5.x;
     *(float *)(record + 0x40) = out5.y;
     *(float *)(record + 0x44) = obj->getFloat(lbl_805646B8, lbl_8055CB30);
