@@ -116,7 +116,7 @@ extern char lbl_8055D36C;
 extern char lbl_805589B0;
 extern char gOverlayFadeTimer[];
 extern u8 sPrevHomeMenuActive;
-extern u8 lbl_8055D39D;
+extern u8 sSoundResumePending;
 extern s32 sScreenWidth;
 extern s32 sScreenHeight;
 extern f32 sThousandFloatConst;
@@ -853,12 +853,12 @@ skip16:
             sPrevHomeMenuActive = vv;
             if (vv != 0) {
                 if (isPhysicsReady() == 0) {
-                    lbl_8055D39D = var25;
+                    sSoundResumePending = var25;
                     __AXDSPInitCallback_801769E0();
                 } else {
-                    lbl_8055D39D = var26;
+                    sSoundResumePending = var26;
                 }
-            } else if (lbl_8055D39D != 0) {
+            } else if (sSoundResumePending != 0) {
                 Sound_start();
             }
         }
