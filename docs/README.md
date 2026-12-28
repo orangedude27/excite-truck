@@ -6,6 +6,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 - [2D icon panels (art panels): the 0x28-byte style record, screen mapping, mode-2 draw list](2d-icon-panels-art-panels-the-0x28-byte-style-record-screen.md)
 - [AI driver control](ai-driver-control.md)
+- [AXFX exponential reverb (REVERBHI\_EXP)](axfx-exponential-reverb-reverbhi-exp.md)
 - [Ball bodies: allocation, spawn, follow modes, stepping and destruction](ball-bodies-allocation-spawn-follow-modes-stepping-and-destr.md)
 - [Boat Models on the Stage](boat-models-on-the-stage.md)
 - [Bonus trackers: the record list, per-type frame updates and award stats](bonus-trackers-the-record-list-per-type-frame-updates-and-aw.md)

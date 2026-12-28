@@ -124,6 +124,53 @@
     }
    }
   },
+  "axfx-exponential-reverb-reverbhi-exp": {
+   "title": "AXFX exponential reverb (REVERBHI_EXP)",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/axfx-exponential-reverb-reverbhi-exp.md",
+   "updated_at": 1798437172.5369213,
+   "open_to_agents": true,
+   "sha256": "1b037d62464d24c9b31a6ff213198209bca2aab5514973fa2d45255d27f05e50",
+   "cites": {
+    "AXFXReverbHiAuxACallback": {
+     "code": "",
+     "matched": true
+    },
+    "AXFXReverbHiExpCallback": {
+     "code": "",
+     "matched": true
+    },
+    "AXFXReverbHiExpInit": {
+     "code": "",
+     "matched": true
+    },
+    "AXFXReverbHiInit": {
+     "code": "",
+     "matched": true
+    },
+    "AXFXSetHooks_8009CDB0": {
+     "code": "",
+     "matched": true
+    },
+    "__AllocDelayLine": {
+     "code": "",
+     "matched": true
+    },
+    "__BzeroDelayLines": {
+     "code": "",
+     "matched": true
+    },
+    "__FreeDelayLine": {
+     "code": "",
+     "matched": true
+    },
+    "__InitParams": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "ball-bodies-allocation-spawn-follow-modes-stepping-and-destr": {
    "title": "Ball bodies: allocation, spawn, follow modes, stepping and destruction",
    "topic": "mechanics",
@@ -1325,7 +1372,7 @@
    "file": "docs/identinfo-the-memory-card-profile-identity-slot-system.md",
    "updated_at": 1798413302.5515375,
    "open_to_agents": true,
-   "sha256": "65b56be7d051b55c67b542928b57f2aaab5b140d7bbd01d4b1c459744cd3d926",
+   "sha256": "c1524cae63dce46db791fa7eafae278e020e6d50d56db711f3edfd629734d349",
    "cites": {
     "activateSelectedIdentSlot": {
      "code": "",
@@ -1335,7 +1382,7 @@
      "code": "",
      "matched": true
     },
-    "fn_8000D884": {
+    "registerIdentRecord": {
      "code": "",
      "matched": false
     },

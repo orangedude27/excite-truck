@@ -33,7 +33,7 @@ entry+8; [getIdentSlotName](../src/auto/text_8000D884_.c "[[getIdentSlotName]]")
 - [selectIdentSlot](../src/auto/text_8000D884_.c "[[selectIdentSlot]]") sets the active slot (`*identSlots`) and recomputes
   every record's data pointer: `*rec[2] = block + rec[5] + rec[3] * slot`
   (per-slot base, stride, and pointer-to-pointer).
-- [fn\_8000D884](../src/auto/text_8000D884_.c "[[fn_8000D884]]") registers a record: it appends a 0x18-byte entry
+- [registerIdentRecord](../src/auto/text_8000D884_.c "[[registerIdentRecord]]") registers a record: it appends a 0x18-byte entry
   (tag, count, data-pointer address, per-slot size, clear callback, block
   offset) to `identRecordTable`, bumps `identRecordCount`, and grows the
   block-size bumper `identBlockSize` by `count * 4`. The one known caller
