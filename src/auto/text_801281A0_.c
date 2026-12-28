@@ -710,11 +710,10 @@ done:
     #undef HEAP_FILL_PATTERN
 }
 extern int strcmp(const char *, const char *);
-/* Two adjacent 4-byte .sdata words (values 0x00000000 and 0x00000021), passed as the
-   first argument of the per-block dump format at gMemDebugStrings+0x394: the "internal"
-   -and-allocated marker (&sBlockMarkInternal) versus the normal one (&sBlockMarkNormal). The
-   format string itself has no symbol and raw-address reads are rejected, so the names
-   stay generated until that string can be inspected. */
+/* Two adjacent 1-character .sdata strings, passed as the first argument of the
+   per-block dump format at gMemDebugStrings+0x394: sBlockMarkInternal ("") for an
+   allocated block still carrying the internal allocator label, sBlockMarkNormal
+   ("!") for every other block. */
 extern char sBlockMarkInternal, sBlockMarkNormal;
 #pragma push
 #pragma opt_lifetimes on
