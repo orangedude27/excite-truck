@@ -136,42 +136,10 @@ typedef struct {
     /* 0x18 */ f32 extraWidth;        /* width added to the picture when advancing */
 } ArtSetRecord;
 
-struct Fn80232230_Entry;
-
-struct Fn80232230_EntryVtable {
-    void *slot0;
-    void *slot1;
-    const char *(*getName)(void *);
-    s32 (*hasKey)(void *, const char *);
-    void *slot4;
-    const char *(*getString)(void *, const char *);
-    void *slot6;
-    s32 (*getInt)(void *, const char *);
-    void *slot8;
-    void *slot9;
-    f32 (*getFloat)(void *, const char *, f32);
-    void *slot11;
-    u8 (*getByte)(void *, const char *, s32);
-};
-
-struct Fn80232230_Entry {
-    struct Fn80232230_EntryVtable *vtable;
-};
-
-struct Fn80232230_ListVtable {
-    void *slot0;
-    void *slot1;
-    void *slot2;
-    struct Fn80232230_Entry *(*getEntry)(void *, s32);
-};
-
-struct Fn80232230_List {
-    struct Fn80232230_ListVtable *vtable;
-};
-extern f32 f32Thousandth;
-extern f32 f32OneAlt;
-extern f32 f32HalfAlt;
-extern f32 f32ZeroAlt;
+extern f32 f32Thousandth; /* 0.001f */
+extern f32 f32OneAlt;     /* 1.0f */
+extern f32 f32HalfAlt;    /* 0.5f */
+extern f32 f32ZeroAlt;    /* 0.0f: default pen advance / extra width */
 extern const f64 lbl_80563698;
 extern f32 fn_8023400C(s32);
 extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
