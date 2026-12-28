@@ -531,7 +531,7 @@ copy:
 done:
     *(float *)(record + 4) = obj->getFloat(kZeroFloat, &table[0x50]);
     *(float *)(record + 8) = obj->getFloat(kZeroFloat, kPropSpewKName);
-    *(float *)(record + 0xC) = obj->getFloat(lbl_805646B4, lbl_8055CAFC);
+    *(float *)(record + 0xC) = obj->getFloat(kZeroFloat, kPropSpewMName);
     pairArg1.bits = pairDefault.bits;
     out1 = obj->getPair(lbl_8055CB04, pairArg1.pair);
     *(float *)(record + 0x10) = out1.x;
