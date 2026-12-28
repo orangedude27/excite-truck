@@ -2932,7 +2932,7 @@ extern "C" char lbl_803385D0[];
 }
 
 extern void *findMorphGroupByName(const char *);
-extern char sLengthKey, sDelayKey, sStartTKey, lbl_8055AD18;
+extern char sLengthKey, sDelayKey, sStartTKey, sEndTKey;
 extern float lbl_80562AEC, lbl_80562B0C;
 #pragma cplusplus on
 extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
@@ -2987,7 +2987,7 @@ extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
     ((Manager *)arg1)->value(base + 0xAD8, 0.0f);
     ((Output *)arg0)->startVal = ((ManagerAlt *)arg1)->value(&sStartTKey);
     ((Manager *)arg1)->value(base + 0xAE4, 1.0f);
-    ((Output *)arg0)->endVal = ((ManagerAlt *)arg1)->value(&lbl_8055AD18);
+    ((Output *)arg0)->endVal = ((ManagerAlt *)arg1)->value(&sEndTKey);
     ((Output *)arg0)->active = 1;
     ((Output *)arg0)->finish();
     return 1;
