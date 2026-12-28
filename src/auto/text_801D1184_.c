@@ -59,11 +59,7 @@ void updateCarEngineSoundEntry(float *entry, int carIndex) {
         /* max(0, speedFactor - entry[8]): how far the car is into the excess-speed range. */
         float low = sZeroFloatValue;
         float speedOffset = speedFactor - entry[8];
-        if (low > speedOffset) {
-            low = low;
-        } else {
-            low = speedOffset;
-        }
+        low = low > speedOffset ? low : speedOffset;
         {
             float speedFactorSq = speedFactor * speedFactor;
             float curveValue = (entry[3] + ((entry[2] * speedFactor) + (entry[1] * speedFactorSq))) - (entry[9] * low);
