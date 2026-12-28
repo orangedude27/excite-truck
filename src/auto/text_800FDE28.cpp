@@ -227,7 +227,7 @@ extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12L
 #pragma push
 #pragma small_data off
 extern u8 sndTaskPriorityOutOfBoundsMsg[];
-extern u8 lbl_80326FA4[];
+extern u8 sndPointerNullAssertMsg[];
 extern u8 lbl_80326FC8[];
 #pragma push
 #pragma small_data off
@@ -300,7 +300,7 @@ void nw4hbm::snd::detail::TaskManager::AppendTask(
     taskQueue = &((TaskList *)((u8 *)this + 0x20))[priority];
     endIterator = taskQueue->end;
     if (task == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326FC8, 0x233, (const char *)lbl_80326FA4);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326FC8, 0x233, (const char *)sndPointerNullAssertMsg);
     }
     void *iterator = endIterator;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(taskQueue, &iterator, (u8 *)task + 4);
