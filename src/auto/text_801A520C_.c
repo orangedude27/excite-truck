@@ -351,7 +351,7 @@ extern "C" void syncCarStateAndUpdateDriver(void *car) {
     ((Dummy_801A5660 *)*(void **)((char *)car + 0x270C))->d11();
 }
 
-extern float sOneValue, lbl_805623D0, sHalfValue, lbl_805623D8, lbl_805623DC, lbl_805623E0, lbl_805623E4, lbl_805623E8, lbl_805623F0;
+extern float sOneValue, sOneFrameTime, sHalfValue, lbl_805623D8, lbl_805623DC, lbl_805623E0, lbl_805623E4, lbl_805623E8, lbl_805623F0;
 extern int s_floatEpsilon[]; /* MSL __float_epsilon: FLT_EPSILON */
 extern double __fabs(double);
 #pragma push
@@ -370,7 +370,7 @@ extern "C" void applyWallContactImpulse(void *contactPtr, void *carPtr, float *p
     typedef struct { float v[3]; } Vec3;
 #define kZero            0.0f
 #define kOne             1.0f
-#define kFrameTime       lbl_805623D0      /* one frame, shared constant */
+#define kFrameTime       sOneFrameTime      /* one frame, shared constant */
 #define kSecondsPerFrame 0.016683366f      /* the same constant as a literal */
 #define kHalf            0.5f
 #define kRestitution     6.6666665f
