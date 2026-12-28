@@ -246,7 +246,7 @@ void drawSplitScreenCenterBands(void)
 extern double lbl_805631B0;
 extern char lbl_804891D0[];
 extern char lbl_804891DC[];
-extern char lbl_8033BC18[];
+extern char finishTextKey[];
 extern char lbl_8033BC2C[];
 extern int sScreenWidth, sScreenHeight;
 extern unsigned int cacheGeneration;
@@ -281,7 +281,7 @@ void drawSplitScreenStartFinishText(void) {
     buf.m[5] *= sideLeft;
     DrawList_loadMatrix(&buf);
     if ((signed char)lbl_8055ED70 == 0) {
-        initLocalizedMessage(lbl_804891D0, lbl_8033BC18);
+        initLocalizedMessage(lbl_804891D0, finishTextKey);
         lbl_8055ED70 = 1;
     }
     if ((signed char)lbl_8055ED71 == 0) {
