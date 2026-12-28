@@ -1,4 +1,14 @@
 //   SESSION LOG (newest first; the per-session notes below are historical):
+//   SESSION (latest, ticksToSeconds holder): get_candidate, release_function,
+//   add_note, try_compiler all still strip target_function; rename_symbol and
+//   file_status work. ~6 claim_readable refusals, expires_at 1798479674.7984967
+//   UNCHANGED (polling neutral); lease still live at session end. Docs/mod
+//   channels empty. Next: poll claim_readable until it succeeds (clock past
+//   1798479674.80); first retry get_candidate — if it works the harness bug is
+//   fixed, so score rev bcf5962e vs the 89/13-insn baseline (comparison.json in
+//   .decomp/diagnostics/m2c-screen/functions/2149213072/) and release with
+//   notes; if still broken, do NOT claim anything new (an unscoreable claim
+//   becomes another stale lease).
 //   SESSION (latest): claim_readable SUCCEEDED and handed gxAllocTransformRecord
 //   (lease c668f2427d56251f5de69c95, expires_at 1798479536); get_candidate still
 //   fails 'missing target_function', so file-level work only. Renamed project-wide
