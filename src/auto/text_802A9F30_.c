@@ -52,7 +52,7 @@ typedef struct {
 extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
-extern int lbl_8055CC60, lbl_8055CC64;
+extern int gAirStreamTextureId, lbl_8055CC64;
 extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
@@ -519,7 +519,7 @@ extern "C" void beginDrawListPass(int);
 extern "C" void updateDrawListActiveFlag(unsigned int, int, float, float, float, float, float);
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
-extern "C" int lbl_8055CC60, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
+extern "C" int gAirStreamTextureId, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
 extern "C" float lbl_8055CC6C;
 extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
     f32 __repair_pin_1 = 255.0f; f32 __repair_pin_0 = 0.125f;
@@ -534,7 +534,7 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
     float *arg;
     volatile float sp10, spC, sp8;
     int i;
-    DrawList_ResetAndBeginMode2(lbl_8055CC60);
+    DrawList_ResetAndBeginMode2(gAirStreamTextureId);
     GetPlayerCarIndex(-1);
     if (*(float *)((char *)arg1 + 0xCC) > 0.01f) {
         float baseV;
@@ -875,7 +875,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
     }
     gUiStunParts = stunPartEntries;
     initCarEffectEntries();
-    lbl_8055CC60 = RegisterTextureByName("airstrm.tex", 0);
+    gAirStreamTextureId = RegisterTextureByName("airstrm.tex", 0);
     lbl_8055CC64 = RegisterTextureByName("entrypuff.tex", 0);
     Event_RegisterHandler(startAirStreamTrailEventHandler, 0xF);
     Event_RegisterHandler(activateTrailEventHandler, 0x10);
@@ -898,7 +898,7 @@ void noopCarEffectEntryCtor(void) {}
     extern s32 stunSparkEventHandler(void *);
     extern unsigned char gUseFixedWaveAngle;
     extern void *gUiStunParts;
-    extern int gCarEffectEntries, lbl_8055CC60, lbl_8055CC64;
+    extern int gCarEffectEntries, gAirStreamTextureId, lbl_8055CC64;
     int *object;
     int *buffer;
 
@@ -921,8 +921,8 @@ void noopCarEffectEntryCtor(void) {}
     }
     gCarEffectEntries = 0;
 
-    releaseTextureRef(lbl_8055CC60);
-    lbl_8055CC60 = -2;
+    releaseTextureRef(gAirStreamTextureId);
+    gAirStreamTextureId = -2;
     releaseTextureRef(lbl_8055CC64);
     lbl_8055CC64 = -2;
 }
