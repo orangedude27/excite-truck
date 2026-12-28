@@ -209,6 +209,7 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
+#pragma scheduling 603
     extern char lbl_80347A50[];
     class Entry {
     public:
@@ -221,7 +222,7 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
     class Source {
     public:
         virtual void v0();
-        virtual bool has(const char *);
+        virtual long has(const char *);
         virtual void v2();
         virtual long get(const char *);
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -241,8 +242,8 @@ extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
     *(void **)(a0 + 8) = arg1;
     *(unsigned char *)(a0 + 4) = 1;
     if (arg1) {
+        rate = 0;
         if (((Source *)arg1)->has(base + 0xCC) != 0) {
-            rate = 0;
             rate = findDifficultyByName((const char *)((Source *)arg1)->get(base + 0xCC));
             if (getContestContextValue() < rate) {
                 *(unsigned char *)(a0 + 4) = 0;
