@@ -483,17 +483,17 @@ void freeNewArrayBlock(s32 block) {
 /* Shrink a ring-heap block by `size` rounded down to 64: reduce the aligned size
    (header+0x28, i.e. data-0x18) and the requested size (header+0x2C, data-0x14) and the
    primary ring's used counter (+4), then re-stamp the STKA signature at the new end. */ void shrinkRingBlock(void *block, s32 size) {
-    s32 *data = (s32 *)block;
+    HeapBlockHeader *header = (HeapBlockHeader *)((u8 *)block - 0x40);
     s32 shrinkAmount = size & ~0x3F;
     s32 markerOffset;
-    u32 magic;
+    u32 marker;
 
-    data[-6] -= shrinkAmount;
-    data[-5] -= shrinkAmount;
+    header->alignedSize -= shrinkAmount;
+    header->requestedSize -= shrinkAmount;
     ((s32 *)gHeapRingPrimary)[1] -= shrinkAmount;
-    markerOffset = ((s32 (*)(s32, s32))alignUp)(data[-5], 4);
-    magic = 0x53544B41;
-    *(u32 *)((u8 *)data + markerOffset) = magic;
+    markerOffset = ((s32 (*)(s32, s32))alignUp)(header->requestedSize, 4);
+    marker = 0x53544B41;
+    *(u32 *)((u8 *)block + markerOffset) = marker;
 }
 #pragma scheduling on
 /* Initialize a MemAlloc heap ring descriptor: record the capacity (+0x08) and
