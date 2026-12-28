@@ -1853,7 +1853,7 @@ void setDriverInterfaceBaseVtable(void **vtableSlot) {
 }
 #undef s_baseDriverVTable
 
-/* No-op virtual method of the DriverInterface base vtable lbl_80331EFC (slot +0x74); never dispatched on a constructed DriverInterface. */ void noopStub80181438(void) {
+/* No-op virtual method of the DriverInterface base vtable lbl_80331EFC (slot +0x74); never dispatched on a constructed DriverInterface. */ void driverInterfaceBaseNoopVirtual74(void) {
 
 }
 
