@@ -2935,7 +2935,7 @@ extern void *findMorphGroupByName(const char *);
 extern char sLengthKey, sDelayKey, lbl_8055AD10, lbl_8055AD18;
 extern float lbl_80562AEC, lbl_80562B0C;
 #pragma cplusplus on
-extern "C" int fn_801D7A0C(void *arg0, void *arg1) {
+extern "C" int initWorldMorphAse(void *arg0, void *arg1) {
     extern void Abend_Log(char *);
     struct Manager { virtual void v0(); virtual int has(char *); virtual void v2(); virtual const char *name(char *); virtual void v4(); virtual int number(char *); virtual void v6(); virtual void v7(); virtual float value(char *, float); };
     struct ManagerAlt { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual float value(char *); };
