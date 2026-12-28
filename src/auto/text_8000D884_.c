@@ -38,7 +38,7 @@ copy:
 
 #pragma push
 #pragma scheduling 603
-void fn_8000D884(int arg0, int arg1, int arg2, int arg3, int arg4) {
+void registerIdentRecord(int arg0, int arg1, int arg2, int arg3, int arg4) {
 int __repair_literal;
 
     int count = identRecordCount;

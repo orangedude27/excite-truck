@@ -19,7 +19,7 @@ extern void *sDriverValueFile;
 extern int getValueFile(void *);
 extern int operatorNewArray(int, void *);
 extern void buildDriverVehicleTables(void);
-extern void fn_8000D884(int, int, void *, int, void *);
+extern void registerIdentRecord(int, int, void *, int, void *);
 extern void refreshVehicleSlotColors(void);
 extern void *getVehicleSlotRecord(void *, int);
 
@@ -48,7 +48,7 @@ void initDriverVehicleData(void) {
     } while (slotIndex < 4);
 
     /* Register refreshVehicleSlotColors against the 0x960-byte sVehicleSlotTable ("Drvr"). */
-    fn_8000D884(0x44727672, 1, &sVehicleSlotTable, 0x960, refreshVehicleSlotColors);
+    registerIdentRecord(0x44727672, 1, &sVehicleSlotTable, 0x960, refreshVehicleSlotColors);
     #undef sDriverList
     #undef sRecordCount
 }
@@ -643,7 +643,8 @@ extern "C" void registerVehicleFromNode(void *arg0) {
     char *base;
     char *entry;
     char *r26;
-    int off, eidx;
+    int off;
+    int eidx;
     int flag;
     int c;
     int count;
@@ -660,22 +661,15 @@ extern "C" void registerVehicleFromNode(void *arg0) {
             if (--n <= 0) { dst[-1] = 0; break; }
         }
     }
-    c = (signed char)*(unsigned char *)(entry + 0x2C);
-    flag = 0;
-    if (c < 0 || c >= 0x100) {
-        flag = 1;
-    }
-    switch (flag) {
+    c = *(signed char *)(entry + 0x2C);
+    switch (c < 0 || c >= 0x100) {
     case 0:
-        {
-            unsigned char *tbl = *(unsigned char **)((char *)__current_locale.cmap + 0xC);
-            c = tbl[c];
-            *(unsigned char *)(entry + 0x2C) = c;
-        }
+        c = (*(unsigned char **)((char *)__current_locale.cmap + 0xC))[c];
         break;
     default:
         break;
     }
+    *(unsigned char *)(entry + 0x2C) = c;
     v29 = ((Interface *)arg0)->m10(base + 0x74, 0);
     v30 = ((Interface *)arg0)->m10(base + 0x84, 0);
     v31 = ((Interface *)arg0)->m10(lbl_80558C10, 0);
