@@ -3894,8 +3894,8 @@ extern f32 sTwoPi;
 extern void noopGXLightInit(s32 *);
 /** Draws one hi-score target entry's visual. The entry's first three floats are its
  * position; the mode word at +0x38 selects the style. Mode 3 orients the shared target
- * model instances with the entry's +0xB8 matrix (orientTargetModelInstances) after setting a GX light
- * attention at the position. Mode 4 draws the shared spinning model (sTargetSpinModel)
+ * model instances with the entry's +0xB8 matrix (orientTargetModelInstances) after setting
+ * light attenuation at the position. Mode 4 draws the shared spinning model (sTargetSpinModel)
  * at the position raised by 1.25, spinning about Y once every two game seconds, with
  * the entry colour as draw-list colour and ambient light off. Any other mode draws
  * untextured target model instances at the position. Called from updatePlayerLightColors
