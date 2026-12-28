@@ -1938,7 +1938,6 @@ extern "C" float getDriverSteeringValue(void *driver) {
 #undef MAX_STAT
 }
 
-/* Return the sum of the two driver stats at +0x14 and +0x18, capped at 1.0. */
 /* Return the sum of the two driver stats at +0x14 and +0x18, capped at 1.0. */ float getDriverStatSum(void *driver) {
 #define MAX_STAT gConstOne
     float sum = *(float *)((char *)driver + 0x14) + *(float *)((char *)driver + 0x18);
