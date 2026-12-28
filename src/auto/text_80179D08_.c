@@ -111,8 +111,10 @@ void setObjectBlockSize(void *object, s32 blockSize) {
     ((struct StreamObjectHeader *)object)->blockSize = blockSize;
 }
 
-/* Initializes an object state block from a source descriptor: stores source pointer/id, clears counters/flags, sets float fields to defaults (0 or 1), and initializes a subobject at +0x6C. */
-/* Base initializer: stores the descriptor pointer/first word, zeroes counters/flags, sets float fields to 1.0, and resets the subobject at +0x6C. */ void initBodyStateBlock(void *self, void *descriptor) {
+/* Base initializer: stores the descriptor pointer at +0x0C and its first word at +0x10,
+   zeroes the counters/flags at +0x04/+0x24/+0x28, writes 1.0 at +0x30..+0x38 and the
+   diagonal of the transform at +0x3C.., and resets the subobject at +0x6C. */
+void initBodyStateBlock(void *self, void *descriptor) {
 #define InitSubObject_0x6C invalidateIndex
     f32 b;
     f32 a;
