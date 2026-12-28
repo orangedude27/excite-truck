@@ -2267,6 +2267,29 @@
     }
    }
   },
+  "replay-overlay-and-debug-replay-the-replay-clock-replay-hud": {
+   "title": "Replay overlay and debug replay: the replay clock, Replay:* HUD and the cscript movie loop",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/replay-overlay-and-debug-replay-the-replay-clock-replay-hud.md",
+   "updated_at": 1798416432.6862636,
+   "open_to_agents": true,
+   "sha256": "7a3e7a18464eca757bc094611ade20598b8012bd7fba6ee3785e8a8c057cc860",
+   "cites": {
+    "RunSceneLoop": {
+     "code": "",
+     "matched": false
+    },
+    "enterSceneLoop": {
+     "code": "",
+     "matched": true
+    },
+    "getSceneMirrorFlag": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "rng-seven-subtract-with-borrow-state-blocks": {
    "title": "RNG: seven subtract-with-borrow state blocks",
    "topic": "mechanics",
