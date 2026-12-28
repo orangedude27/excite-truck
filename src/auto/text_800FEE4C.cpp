@@ -1190,7 +1190,7 @@ extern "C" void fn_800FF708Copy(void *voiceParams) {  /* throwaway: orphan bucke
 extern u8 utNullPointerMsgP[];
 extern u8 utLinkListHeaderIterator[];
 extern u8 sndWavePlayerCppFile[];
-extern u8 lbl_80327304[];
+extern u8 sndPlayerListNotEmptyAssertMsg[];
 extern u8 lbl_8041D4AC[];
 #pragma pop
 extern "C" void fn_800FF708Copy(void *);
@@ -1231,7 +1231,7 @@ extern "C" void detail_StopAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void) {
     #define linkListH utLinkListHeaderIterator        /* "LinkList.h" */
     #define nullPointerMsg utNullPointerMsgP   /* "NW4HBM:Pointer must not be NULL (p)" */
     #define wavePlayerCpp sndWavePlayerCppFile    /* "snd_WavePlayer.cpp" */
-    #define listNotEmptyMsg lbl_80327304  /* "NW4HBM:Failed assertion sPlayerList.IsEmpty()" */
+    #define listNotEmptyMsg sndPlayerListNotEmptyAssertMsg  /* "NW4HBM:Failed assertion sPlayerList.IsEmpty()" */
     struct Iter { void* node; };
     Iter begin;
     begin.node = *(void**)&wavePlayerList[0x04];
