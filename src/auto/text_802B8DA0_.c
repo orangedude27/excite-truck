@@ -1748,41 +1748,6 @@ void resetRenderStatistics(void) {
 }
 #pragma scheduling on
 #pragma pop
-#pragma push
-#pragma always_inline on
-static inline int *fn_802BAFF8_allocSlot(void *entry) {
-    void *queue = *(void **)((char *)entry + 4);
-    int *slot = 0;
-    void *pool = *(void * volatile *)&gRecordManager;
-    int count;
-    if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
-        void *node = 0;
-        if (*(volatile int *)((char *)pool + 8) + 1 <= *(volatile int *)((char *)pool + 0xC)) {
-            node = (char *)*(void **)((char *)pool + 4) + (*(volatile int *)((char *)pool + 8))++ * 0x10;
-            *(int *)((char *)node + 4) = 0;
-            *(int *)((char *)node + 0xC) = 0;
-        }
-        if (node != 0) {
-            if (*(void **)entry == 0)
-                *(void **)entry = node;
-            queue = *(void **)((char *)entry + 4);
-            if (queue != 0)
-                *(void **)((char *)queue + 0xC) = node;
-            *(void **)((char *)entry + 4) = node;
-            *(void **)((char *)node + 0xC) = 0;
-            queue = *(void **)((char *)entry + 4);
-            count = *(int *)((char *)queue + 4);
-            slot = (int *)(*(int *)queue + count * 4);
-            *(int *)((char *)queue + 4) = count + 1;
-        }
-    } else {
-        count = *(int *)((char *)queue + 4);
-        slot = (int *)(*(int *)queue + count * 4);
-        *(int *)((char *)queue + 4) = count + 1;
-    }
-    return slot;
-}
-#pragma pop
 void fn_802BAFF8(void ***arg0, int *arg1) {
     int zero = 0;
     arg0 = (void ***)*arg0;
