@@ -1,5 +1,5 @@
-#ifndef LYt_WINDOW_INTERNAL_H
-#define LYt_WINDOW_INTERNAL_H
+#ifndef LYT_WINDOW_INTERNAL_H
+#define LYT_WINDOW_INTERNAL_H
 
 // Private helper type shared by the nw4hbm::lyt::Window border-drawing code
 // (lyt_window.cpp and lyt_window_2.cpp): one texture-flip table entry.
