@@ -1795,26 +1795,27 @@ extern int gWaveSpeedKeyU, gWaveSpeedKeyV;
  * effect-parameter object named at modelSpec+0x2C, found via findParamObject.
  * drawFlaggedWaveModels later draws the flagged entries with those wave values. */
 extern "C" void addWaveDrawEntry(void *owner, int materialList, void *modelSpec, int objectID, int unusedFifth) {
-    /* The effect-parameter object findParamObject hands out: its named-float
-     * getter sits at vtable+0x4C. */
+    /* The effect-parameter object findParamObject hands out.  This ABI keeps the
+     * two destructor slots first, so the first method declared here is the one at
+     * vtable+0x8 and the named-float getter is the slot at vtable+0x4C. */
     struct EffectParamObject {
-        virtual void v0() = 0;
-        virtual void v1() = 0;
-        virtual void v2() = 0;
-        virtual void v5() = 0;
-        virtual void v4() = 0;
-        virtual void v3() = 0;
-        virtual void v6() = 0;
-        virtual void v7() = 0;
-        virtual void v8() = 0;
-        virtual void v9() = 0;
-        virtual void v10() = 0;
-        virtual void v11() = 0;
-        virtual void v13() = 0;
-        virtual void v12() = 0;
-        virtual void v14() = 0;
-        virtual void v15() = 0;
-        virtual void v16() = 0;
+        virtual void method_0x8() = 0;
+        virtual void method_0xC() = 0;
+        virtual void method_0x10() = 0;
+        virtual void method_0x14() = 0;
+        virtual void method_0x18() = 0;
+        virtual void method_0x1C() = 0;
+        virtual void method_0x20() = 0;
+        virtual void method_0x24() = 0;
+        virtual void method_0x28() = 0;
+        virtual void method_0x2C() = 0;
+        virtual void method_0x30() = 0;
+        virtual void method_0x34() = 0;
+        virtual void method_0x38() = 0;
+        virtual void method_0x3C() = 0;
+        virtual void method_0x40() = 0;
+        virtual void method_0x44() = 0;
+        virtual void method_0x48() = 0;
         virtual float get(int) = 0;   /* vtable+0x4C: read a named float parameter */
     };
     register void *entry;
