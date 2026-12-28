@@ -1857,7 +1857,7 @@ void checkScreenWaitTimeout15s(void *obj) {
 }
 
 extern float lbl_805638E0, lbl_805638E4, lbl_805638E8, lbl_805638EC, lbl_805638F0, lbl_805638F4, lbl_805638F8, lbl_805638FC, lbl_80563900;
-extern char lbl_8055BF00, sFijiLabel;
+extern char sMexicoLabel, sFijiLabel;
 extern float getPictureWidth(s32, s32);
 extern void drawPicture(s32, s32, float, float, float);
 extern void drawPictureScaled(s32, s32, s32, float, float, float, float, float);
@@ -1902,7 +1902,7 @@ void drawCupTiles(const void *widget)
     }
     ((void (*)(float, float, s32, char *, ...))drawTextStyled)(
         (100.0f + offset) - 20.0f, -86.0f, (s32)tile->field30,
-        (slot == 0) ? &sFijiLabel : &lbl_8055BF00);
+        (slot == 0) ? &sFijiLabel : &sMexicoLabel);
   }
 
   {
