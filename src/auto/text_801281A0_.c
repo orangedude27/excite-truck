@@ -318,7 +318,6 @@ void MemFreeRing(s32 ptr, s32 allocSource) {
 #pragma scheduling on
 #pragma dont_inline reset
 
-#pragma scheduling on
 /* Raise the heap verbose flag (counterpart of clearHeapVerboseFlag; isSaveStateClear reads it). */
 void setHeapVerboseFlag(void) {
     heapVerboseFlag = 1;
