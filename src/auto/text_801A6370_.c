@@ -9,9 +9,13 @@
 // - ticksToSeconds: the bias-above-union variant (rev bcf5962e27109ce6244d) is
 //   UNSCORED. When compile tools work: score it vs the 89/13-insn baseline
 //   (historical best score 200 on the pre-bcf5962 revision), then release.
-//   Its unreleasable lease (token 705137c3e8342832abc86b54, expires 1798470287)
-//   blocks claim_readable until it lapses. Do NOT edit the function blind:
-//   edit_file only guards matched functions and this one is open.
+//   Its lease cannot be released while the bug persists (token
+//   44f6d7a90356b90350a3afcb, expires ~1798473900); it lapses on its own.
+//   Do NOT edit the function blind: edit_file only guards matched functions
+//   and this one is open. (Latest session re-confirmed: get_candidate,
+//   get_function, get_assembly, polish_function and release_function ALL fail
+//   with "bad arguments: missing target_function"; claim_readable,
+//   claim_function, project_info, file_status, read_file, edit_file work.)
 // - 2026-02 follow-up: the whole-game link is broken by the untrimmed dump units
 //   (text_800375A8.c / text_80039424.c, see the untrimmed-auto-units doc page),
 //   so edit_file is rejected on every linked unit; only unlinked units accept
