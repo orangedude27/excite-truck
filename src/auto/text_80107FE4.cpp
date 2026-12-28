@@ -5,7 +5,7 @@
 extern "C" const char utTextWriterBaseCppFile[];
 extern "C" const char sMsgThisNotValidPointer[];
 
-extern "C" const char lbl_80329530[];
+extern "C" const char textWriterBaseDbMsgs[];
 extern f32 f32Zero4, f32Half4;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
@@ -1144,7 +1144,7 @@ extern "C" f32 CharWriter_Printf(void *writer, const char *fmt, ...) {
         u32 word58;
         u32 word5C;
     };
-    register const char *file = lbl_80329530;
+    register const char *file = textWriterBaseDbMsgs;
     register char *buf;
     register int length;
     register u32 writerTop;
@@ -1375,7 +1375,7 @@ extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
 extern f32 f32Zero4;
-extern const char lbl_80329530[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
+extern const char textWriterBaseDbMsgs[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 f32 rect[4];
@@ -3529,7 +3529,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
     s32 temp_r21;
     s32 temp_r22;
     s32 temp_r23;
-    const char* base = lbl_80329530;
+    const char* base = textWriterBaseDbMsgs;
 
     temp_r24 = arg0 & 0xFF000000;
     var_r5 = 1;
@@ -3932,7 +3932,7 @@ block_268:
 
 #pragma scheduling on
 extern "C" void fn_8010F430(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern const char lbl_80329530[];
+    extern const char textWriterBaseDbMsgs[];
     extern f32 f32Zero4;
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
     f32 bounds[4];
@@ -3943,7 +3943,7 @@ extern "C" void fn_8010F430(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r4, var_r5_2, var_r6_2, var_r7_2, var_r8_2, var_r9_2;
     s32 var_r4_2, var_r5_3, var_r6_3, var_r7_3, var_r8_3, var_r9_3;
     s32 temp_r11, temp_r10, temp_r10_2, temp_r3;
-    const char *base = lbl_80329530;
+    const char *base = textWriterBaseDbMsgs;
     temp_r11 = arg0 & 0xFF000000;
     var_r29 = arg2;
     var_r30 = arg3;
@@ -4041,7 +4041,7 @@ extern void freeRing3CppObjectIfDeleting(void*,unsigned int);
 extern void fn_8010E3BC(void*,f32*,s32,s32);
 extern f32 fn_80110D68(s32,f32*,f32*,s32,s32);
 extern f32 f32Zero4,f32Half4;
-extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],lbl_80329530[];
+extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],textWriterBaseDbMsgs[];
  extern const char lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[];
  class TagProcessor { public: virtual void dummy(); virtual s32 process(u16,s32*); };
  class FontMetrics { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual s32 ascent(); };
@@ -4073,7 +4073,7 @@ extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sM
     s32 temp_r21;
     s32 temp_r22;
     s32 temp_r23;
-    const char *message_base = lbl_80329530;
+    const char *message_base = textWriterBaseDbMsgs;
     s32 temp_r24;
     s32 temp_r25;
     s32 temp_r26;
@@ -4681,7 +4681,7 @@ block_275:
 
 #pragma dont_inline on
 extern "C" f32 fn_80110D68(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
-    const char *base = lbl_80329530;
+    const char *base = textWriterBaseDbMsgs;
     u8 copyA[0x60], copyB[0x60], copyC[0x60];
     f32 rectA[4], rectB[4], rectC[4];
     f32 temp_f2;
@@ -5349,7 +5349,7 @@ extern "C" s32 GetFont__Q36nw4hbm2ut10CharWriterCFv_801120E8(CharWriterTabCount 
 
 /* Sets the CharWriter's font pointer after validating both writer and font addresses. */
 extern "C" void SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font_80112200(void* self, const void* font) {
-    const char* file = lbl_80329530;
+    const char* file = textWriterBaseDbMsgs;
     u32 value = (u32)self;
     int a = 1, b = 1, c = 1, d = 1, e = 1, f = 1;
     u32 t = value & 0xFF000000U;
@@ -5379,7 +5379,7 @@ extern "C" void *GetFont__Q36nw4hbm2ut10CharWriterCFv_80112410(void *writer) {
     return *(void **)((char *)writer + 0x5C);
 }
 
-extern "C" const char lbl_80329530[];
+extern "C" const char textWriterBaseDbMsgs[];
 /* nw4hbm::ut::TextWriterBase (ut_TextWriterBase.cpp; the three asserts below
  * are its lines 0x2C1-0x2C3): prints `length` characters of `str` through a
  * stack copy of this writer and returns the width fn_801142F8 measured for it.
@@ -5414,7 +5414,7 @@ extern "C" const char lbl_80329530[];
         u32 word5C;    /* the font pointer */
     };
     /* This library copy's assert strings; +0x30 is their file name. */
-    register const char *file = lbl_80329530;
+    register const char *file = textWriterBaseDbMsgs;
     /* NW4HBM_ASSERT_VALID_PTR(this): one flag per window of the Wii's address
      * map, all six believed at first.  Each check clears the flag of the window
      * it tests, walking down from MEM1 to the IO window; the last flag left is
@@ -5579,7 +5579,7 @@ extern "C" f32 charWriterWriteString(void *writer, const u16 *str) {
 #define setCursor SetCursor__Q36nw4hbm2ut10CharWriterFff
 #define destroyWriterCopy freeRing3CppObjectIfDeleting
 #define nw4hbmPanic Panic__Q26nw4hbm2dbFPCciPCce
-#define assertSourceFile lbl_80329530
+#define assertSourceFile textWriterBaseDbMsgs
     extern s32 countWideStringChars(s32);                                    /* the UTF-16 strlen */
     extern f32 fn_801142F8(void *, s32, s32);                       /* the print/measure loop */
     extern f32 GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80106770(s32); /* the writer's cursor Y */
@@ -5607,7 +5607,7 @@ extern "C" f32 charWriterWriteString(void *writer, const u16 *str) {
         u32 word5C;    /* 0x5C: the font pointer */
     };
     /* This library copy's assert strings; +0x30 is their file name. */
-    register const char *file = lbl_80329530;
+    register const char *file = textWriterBaseDbMsgs;
     register s32 length;
     register u32 writerTop;
     register u32 strTop;
@@ -5794,7 +5794,7 @@ extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
 extern f32 f32Zero4;
-extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],lbl_80329530[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
+extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],textWriterBaseDbMsgs[],lbl_80329938[],lbl_80329900[],lbl_803298EC[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 struct Context { s32 writer,str; u32 x,y; s32 flags; } context;
@@ -5823,7 +5823,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
     void **temp_r3_10;
     s32 ctxStr;
 
-    base = lbl_80329530;
+    base = textWriterBaseDbMsgs;
     temp_r24 = arg0 & 0xFF000000;
     var_r10 = 1;
     var_r5 = 1;
@@ -6021,7 +6021,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
     if (var_r5_8 == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHStream, 0x3D, sMsgStreamPtrError, arg2);
     }
-    if (fn_8002F72C(&reader.next, lbl_80329530) != 0) {
+    if (fn_8002F72C(&reader.next, textWriterBaseDbMsgs) != 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHReadFunc, 0x3E, sMsgReadFuncEqReadNextChar);
     }
     reader.cursor = arg2;
@@ -6125,7 +6125,7 @@ loop_275:
         if (var_r0_2 == 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHStream, 0x3D, sMsgStreamPtrError, ctxStr);
         }
-        if (fn_8002F72C(&reader.next, lbl_80329530) != 0) {
+        if (fn_8002F72C(&reader.next, textWriterBaseDbMsgs) != 0) {
             Panic__Q26nw4hbm2dbFPCciPCce(sFileCharStrmReaderHReadFunc, 0x3E, sMsgReadFuncEqReadNextChar);
         }
         reader.cursor = ctxStr;
@@ -6215,7 +6215,7 @@ block_286:
 #pragma push
 #pragma optimization_level 3
 extern "C" void fn_80113F08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern const char lbl_80329530[];
+    extern const char textWriterBaseDbMsgs[];
     extern f32 f32Zero4;
     extern void SetCursor__Q36nw4hbm2ut10CharWriterFff(s32, f32, f32);
     volatile f32 sp14, sp10, spC, sp8;
@@ -6226,7 +6226,7 @@ extern "C" void fn_80113F08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r4, var_r5, var_r6, var_r7, var_r8, var_r9, var_r10;
     s32 temp_r10, temp_r10_2;
     s32 temp_r11;
-    const char *base = lbl_80329530;
+    const char *base = textWriterBaseDbMsgs;
     volatile f32 *rect = (volatile f32 *)arg1;
     temp_r11 = arg0 & 0xFF000000;
     var_r29 = arg2;
@@ -6322,7 +6322,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
                     extern void fn_80112EA0(void*,f32*,s32,s32);
                     extern f32 fn_80115848(s32,f32*,f32*,s32,s32);
                     extern f32 f32Zero4,f32Half4;
-                    extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],lbl_80329530[];
+                    extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],textWriterBaseDbMsgs[];
                      nw4hbm::ut::CharWriter copyRight;
                      nw4hbm::ut::CharWriter copyCenter;
                      class Reader { public: s32 cursor; u16 (Reader::*next)(); };
@@ -6435,7 +6435,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
 
                         arg0 = writer;
                   temp_r22 = ((u32)arg0) & 0xFF000000;
-                       messageBase = lbl_80329530;
+                       messageBase = textWriterBaseDbMsgs;
                        var_r5 = 1;
                        var_r6 = 1;
                        var_r7 = 1;
@@ -6964,7 +6964,7 @@ extern "C" f32 fn_801142F8(void *writer, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 extern "C" f32 fn_80115848(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4)
 {
-  const char *base = lbl_80329530;
+  const char *base = textWriterBaseDbMsgs;
   u8 copyA[0x60];
   u8 copyB[0x60];
   u8 copyC[0x60];
