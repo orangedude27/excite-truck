@@ -401,7 +401,7 @@ s32 runCupTileSelectScreen(void) {
     uiResult = ((s32 (*)(s32 *, s32, s32, s32))runDescriptorUiFlow)(menuHeader, -999, -999, 1);
 
     if (uiResult == -2) {
-        selectedIndex = obj.field28;
+        selectedIndex = obj.chosenIndex;
     } else if (uiResult == -0xEA) {
         startLogoMover();
         selectedIndex = -1;
