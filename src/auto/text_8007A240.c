@@ -4373,7 +4373,7 @@ extern void rfc_release_multiplexer_channel(void *p_mcb);
 extern void rfc_timer_stop(void *p_mcb);
 
 
-extern char lbl_80319EE0[];
+extern char sRfcPortTimerStartStr[];
 extern void rfc_port_timer_start(void *port, u16 timeout);
 
 

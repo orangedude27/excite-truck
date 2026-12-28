@@ -3995,7 +3995,7 @@ u8 arg2;
 #pragma pop
 extern char sRfcTimerStopStr[];
 
-extern char lbl_80319EE0[];
+extern char sRfcPortTimerStartStr[];
 
 extern char lbl_80319F04[];
 
