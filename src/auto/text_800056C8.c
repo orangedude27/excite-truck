@@ -1863,7 +1863,6 @@ void *getOverlayClassName(void) {
 }
 
 /* CodeWarrior delete-destructor helper: when the object is non-null and deleteFlag is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 deletePointerIfFlagged(s32 object, s32 deleteFlag) {
-    /* Frees the pointer via fn_80128668 when non-null and deletion is requested. */
     if (object != 0 && deleteFlag > 0) {
         fn_80128668();
     }
