@@ -629,6 +629,7 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
     u8 *beg;
     s32 peak;
     s32 cur;
+    HeapRingControl *heapRing;
     size = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
     reusedBlock = ((void *(*)(void *, s32))stubFindBlockNull)(ring, size);
     if (reusedBlock != NULL) {
