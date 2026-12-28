@@ -3032,6 +3032,37 @@
     }
    }
   },
+  "player-driver-interface-di718-control-values-and-steering-as": {
+   "title": "Player driver interface: Di718 control values and steering assist",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/player-driver-interface-di718-control-values-and-steering-as.md",
+   "updated_at": 1798479518.5088859,
+   "open_to_agents": true,
+   "sha256": "ac9fd72d2f3b184263f5f1519239df90a5ca4870f31471b556233260bb4f174a",
+   "cites": {
+    "getDriverSteeringValue": {
+     "code": "",
+     "matched": true
+    },
+    "isSteeringActive": {
+     "code": "",
+     "matched": true
+    },
+    "resetDriverBindings": {
+     "code": "",
+     "matched": false
+    },
+    "setDriverInterfaceBaseVtable": {
+     "code": "",
+     "matched": true
+    },
+    "updateDriverControls": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "ppcarch-revolution-sdk-processor-and-fp-register-accessors": {
    "title": "PPCArch: Revolution SDK processor and FP register accessors",
    "topic": "other",
