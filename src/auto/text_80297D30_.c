@@ -14,7 +14,7 @@ void fn_8000D838(void *);
    0.785398 (pi/4). */
 void initPiQuarterDefault55F7A0(void) {
     fn_8000D838(&lbl_8055F798);
-    *(float *)(void *)&s_piQuarter = lbl_8056458C;
+    s_piQuarter = lbl_8056458C;
 }
 #pragma pop
 
