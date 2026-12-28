@@ -21,7 +21,7 @@ extern char truckLightQueue[];
 extern float lbl_80564518, lbl_8056452C, lbl_80564538, lbl_8056453C, lbl_80564540;
 extern char propLightTypeName[];
 extern char propColorName[8], propRadName[4], propWidthName[8], propHeightName[4];
-extern float lbl_8056451C, lbl_80564520, lbl_80564544;
+extern float lbl_8056451C, floatNegOne, lbl_80564544;
 extern int queryCarEffectItemValue(int, int, int *);
 extern int sceneObjectMatchesName(int, int);
 extern void *getSceneObjectByName(int, int);
@@ -777,8 +777,8 @@ extern "C" void addTruckLightByName(void *self, int a, int b, const Vec80295 *in
             t=(int)(lbl_80564544*result.x); t=t>0?t:0; r=(t<255?t:255);
             packed=bl | ((g << 8) | (0xFF000000U | (r << 16)));
             base = obj->getFloat(propRadName,size);
-            sx = obj->getFloat(propWidthName,lbl_80564520);
-            sy = obj->getFloat(propHeightName,lbl_80564520);
+            sx = obj->getFloat(propWidthName,floatNegOne);
+            sy = obj->getFloat(propHeightName,floatNegOne);
             if (sx <= lbl_8056451C || sy <= lbl_8056451C) { sy=base; sx=base; }
             extra = obj->getInt(propLightTypeName,0);
         } else {
