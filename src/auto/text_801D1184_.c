@@ -147,15 +147,15 @@ void allocateCarEntryArray(void) {
 
 /* Zero the eight float fields (0x4..0x20) of one 0x34-byte car entry;
  * element-init callback passed to constructNewArray. */
-void initCarEntry(void* entry) {
+void initCarEntry(void *entry) {
     float zero = sZeroFloatValue;
-    *(float*)((char*)entry+0x18)=zero;
-    *(float*)((char*)entry+0x14)=zero;
-    *(float*)((char*)entry+0x10)=zero;
-    *(float*)((char*)entry+0xc)=zero;
-    *(float*)((char*)entry+8)=zero;
-    *(float*)((char*)entry+4)=zero;
-    *(float*)((char*)entry+0x1c)=zero;
-    *(float*)((char*)entry+0x20)=zero;
+    *(float *)((char *)entry + 0x18) = zero;
+    *(float *)((char *)entry + 0x14) = zero;
+    *(float *)((char *)entry + 0x10) = zero;
+    *(float *)((char *)entry + 0xc) = zero;
+    *(float *)((char *)entry + 8) = zero;
+    *(float *)((char *)entry + 4) = zero;
+    *(float *)((char *)entry + 0x1c) = zero;
+    *(float *)((char *)entry + 0x20) = zero;
 }
 
