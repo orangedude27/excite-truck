@@ -557,7 +557,7 @@ done:
     out5 = obj->getPair(kPropVScaleName, pairArg5.pair);
     *(float *)(record + 0x3C) = out5.x;
     *(float *)(record + 0x40) = out5.y;
-    *(float *)(record + 0x44) = obj->getFloat(lbl_805646B8, lbl_8055CB30);
+    *(float *)(record + 0x44) = obj->getFloat(kTinyPositiveFloat, kPropRadiusName);
     *(float *)(record + 0x48) = obj->getFloat(lbl_805646B4, &table[0x5C]);
     defaultVec2.x = oneConstantFloat;
     defaultVec2.y = oneConstantFloat;
