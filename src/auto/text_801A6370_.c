@@ -50,6 +50,13 @@
 //   one claim_readable refusal renewed the lease again (~+26min from refusal
 //   time). Next session: wait ~30 min from the LAST claim attempt before
 //   trying claim_readable; do not poll. Docs channels still empty.
+//   SESSION 1798477xxx (latest): get_candidate and release_function still fail
+//   with "missing target_function". Lease 44f6d7a90356b90350a3afcb at
+//   expires_at 1798476768.618519; TWO claim_readable refusals did NOT renew it
+//   (get_claims identical before/after), so polling is neutral again. If
+//   claim_readable still refuses well past 1798476768, expiry is NOT enforced
+//   server-side and only the user can clear the claim. Docs/mods channels
+//   re-checked: facts_to_write empty, pages_to_check empty, no mod specs.
 //   SESSION 1798474xxx (latest): get_candidate and release_function still fail
 //   with "missing target_function"; claim_readable refused twice and the lease
 //   was NOT renewed (expires_at 1798475238.033643 identical before and after
