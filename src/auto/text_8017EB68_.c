@@ -1930,14 +1930,16 @@ void GXInitLightAttnK_80181464(void *light, float a, float b, float c) {
  *  floor - and returns the raw CTRL_STEER when isSteeringActive() (vtable slot f21,
  *  +0x5C) reports a real steering binding or the game_pad ramp option in use. */
 extern "C" float getDriverSteeringValue(void *driver) {
-    class Callback {
+    /* Layout of the DriverInterface vtable (lbl_80331E78): this function only
+     * reaches slot 21; slots 0..20 exist so the call indexes +0x5C. */
+    class DriverVTable {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
         virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
         virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
         virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
         virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
-        virtual void f20(); virtual int f21();
+        virtual void f20(); virtual int isSteeringActive();
     };
     float shaped;
     float lowerBound;
@@ -1947,7 +1949,7 @@ extern "C" float getDriverSteeringValue(void *driver) {
     lowerBound = (lowerBound < -1.0f) ? lowerBound : -1.0f;
     shaped = (shaped < (*(float *)((char *)driver + 0xC) + *(float *)((char *)driver + 0x10))) ? shaped : (*(float *)((char *)driver + 0xC) + *(float *)((char *)driver + 0x10));
     shaped = (shaped > lowerBound) ? shaped : lowerBound;
-    if (((Callback *)driver)->f21() != 0) {
+    if (((DriverVTable *)driver)->isSteeringActive() != 0) {
         shaped = *(float *)((char *)driver + 0xC);
     }
     return shaped;
