@@ -2,7 +2,7 @@
 #define M2C_FIELD(p, T, o) (*(T*)((u8*)(p) + (o)))
 extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f32 *, void *, u8);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-extern "C" const char lbl_80320BD8[];
+extern "C" const char sWindowFrameLayoutTable[];
 extern "C" f32 lbl_80560EE8;
 extern "C" const f64 lbl_80560EF0;
 extern "C" const f64 lbl_80560EF8;
@@ -616,7 +616,7 @@ extern "C" void DrawFrame4__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hb
     magic1 = 0x43300000; magic2 = 0x43300000;
     sp108[0] = -1; sp108[1] = -1; sp108[2] = -1; sp108[3] = -1;
     sizeX = lbl_80560EE8; sizeY = lbl_80560EE8;
-    frameTable = (const u8 *)lbl_80320BD8;
+    frameTable = (const u8 *)sWindowFrameLayoutTable;
     mod = IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(0, arg4);
 
     m1 = ((MaterialVTable *)M2C_FIELD(arg2, void *, 4))->fn1(mod, arg4);
@@ -746,7 +746,7 @@ extern "C" s32 IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(voi
 extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f32 *, void *, u8);
 extern "C" void SetVertexFormat__Q34nw4r3lyt6detailFbUc(s32, u8);
 extern "C" void DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPA4_CQ34nw4r4math4VEC2PCQ34nw4r2ut5ColorUc(f32 *, f32 *, u8, f32 (*)[], s32, u8);
-extern "C" const char lbl_80320BD8[];
+extern "C" const char sWindowFrameLayoutTable[];
 extern "C" f32 lbl_80560EE8;
 #pragma push
 #pragma scheduling on
@@ -993,7 +993,7 @@ extern "C" void DrawFrame8__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hb
     sp108[3] = -1;
     sp100 = lbl_80560EE8;
     sp104 = lbl_80560EE8;
-    frameTable = (const u8 *)lbl_80320BD8;
+    frameTable = (const u8 *)sWindowFrameLayoutTable;
     temp_r3 = IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(0, arg4);
     temp_r3_2 = M2C_FIELD(arg2, void *, 4);
     temp_r23 = ((MaterialVTable *)temp_r3_2)->fn1(temp_r3, arg4);
