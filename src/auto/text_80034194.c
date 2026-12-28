@@ -1,5 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+//
+// NOTE: this file is NOT linked. It is one of three copies of the same
+// 0x80034194-0x8003A000 DSP/DVD dump (the other two are text_800375A8.c and
+// text_80039424.c); their surplus bodies outside each unit's own range are
+// what makes the whole-game link fail with multiply-defined symbols.
 
 #include <types.h>
 extern s32 lbl_8055D864;
@@ -1050,113 +1055,74 @@ s32 DVDClose(void) {
 }
 
 #pragma scheduling reset
-u32 DVDConvertEntrynumToPath(s32 entry, char *path, u32 max)
-{
-  u8 *parentTable;
-  u8 *strings;
-  u8 *fst;
-  u32 offset;
-  u32 parentIndex;
-  u32 nextParent;
-  u32 n;
-  u32 start;
-  u32 __repair_phase_start;
-  char *dst;
-  u32 left;
-  u32 initialLeft;
-  char *parentName;
-  char *name;
-  char *grandparentName;
-  char *src;
-  if (entry == 0)
-  {
-    return 0;
-}
-  fst = (u8 *) FstStart_8055D840;
-  offset = entry * 12;
-  strings = (u8 *) FstStringStart_8055D83C;
-  parentTable = (void *)(fst); parentTable = (void *)((char *)parentTable + (s32)(4));
-  parentIndex = *((u32 *) (parentTable + offset));
-  name = (char *) (strings + ((*((u32 *) (fst + offset))) & 0xFFFFFF));
-  if (parentIndex == 0)
-  {
-    offset = 0;
-    goto append_name;
-  }
-  offset = parentIndex * 12;
-  nextParent = *((u32 *) (parentTable + offset));
-  parentName = (char *) (strings + ((*((u32 *) (fst + offset))) & 0xFFFFFF));
-  if (nextParent == 0)
-  {
-    if (1)
-    {
-      offset = 0;
-      goto append_parent;
+u32 DVDConvertEntrynumToPath(s32 entry, char *path, u32 max) {
+    u8 *parentTable;
+    u8 *strings;
+    u8 *fst;
+    u32 offset;
+    u32 parentIndex;
+    u32 nextParent;
+    u32 n;
+    u32 start;
+    char *parentName;
+    char *name;
+    char *grandparentName;
+
+    if (entry == 0) {
+        return 0;
     }
-  }
-  offset = nextParent * 12;
-  n = *((u32 *) (parentTable + offset));
-  grandparentName = (char *) (strings + ((*((u32 *) (fst + offset))) & 0xFFFFFF));
-  n = DVDConvertEntrynumToPath(n, path, max);
-  offset = n;
-  if (offset != max)
-  {
-    start = offset + 1; goto copy_grandparent;
-  }
-  goto append_parent;
-  start = offset + 1;
-copy_grandparent:
 
-  initialLeft = (((((((((((max - start) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-  path[offset] = '/';
-  dst = path + start;
-  left = initialLeft;
-  src = grandparentName;
-  while ((left != 0) && ((*src) != 0))
-  {
-    *(dst++) = *(src++);
-    left--;
-  }
+    fst = (u8 *)FstStart_8055D840;
+    offset = entry * 12;
+    strings = (u8 *)FstStringStart_8055D83C;
+    parentTable = fst + 4;
+    parentIndex = *(u32 *)(parentTable + offset);
+    name = (char *)(strings + (*(u32 *)(fst + offset) & 0xFFFFFF));
 
-  offset = start + (initialLeft - left);
-  append_parent:
-  if (offset != max)
-  {
-    u32 start_a1;
-    start_a1 = offset + 1;
-    initialLeft = max - start_a1;
+    if (parentIndex == 0) {
+        offset = 0;
+        goto append_name;
+    }
+
+    offset = parentIndex * 12;
+    nextParent = *(u32 *)(parentTable + offset);
+    parentName = (char *)(strings + (*(u32 *)(fst + offset) & 0xFFFFFF));
+
+    if (nextParent == 0) {
+        offset = 0;
+        goto append_parent;
+    }
+
+    offset = nextParent * 12;
+    n = *(u32 *)(parentTable + offset);
+    grandparentName = (char *)(strings + (*(u32 *)(fst + offset) & 0xFFFFFF));
+    n = DVDConvertEntrynumToPath(n, path, max);
+
+    if (n == max) {
+        offset = n;
+        goto append_parent;
+    } else {
+        start = n + 1;
+        path[n] = '/';
+        offset = start + myStrncpy(path + start, grandparentName, max - start);
+    }
+
+append_parent:
+    if (offset == max) {
+        goto append_name;
+    } else {
+        start = offset + 1;
+        path[offset] = '/';
+        offset = start + myStrncpy(path + start, parentName, max - start);
+    }
+
+append_name:
+    if (offset == max) {
+        return offset;
+    }
+    start = offset + 1;
     path[offset] = '/';
-    dst = path + (start_a1 & 0xFFFF);
-    left = initialLeft;
-    src = parentName;
-    while ((left != 0) && ((*src) != 0))
-    {
-      *(dst++) = *(src++);
-      left--;
-    }
-
-    offset = start_a1 + (initialLeft - left);
-  }
-
-  append_name:
-  if (offset != max)
-  {
-    __repair_phase_start = offset + 1;
-    initialLeft = max - __repair_phase_start;
-    path[offset] = '/';
-    dst = path + __repair_phase_start;
-    left = initialLeft & 0xFFu;
-    src = name;
-    while ((left != 0) && ((*src) != 0))
-    {
-      *(dst++) = *(src++);
-      left--;
-    }
-
-    offset = __repair_phase_start + (initialLeft - left);
-  }
-
-  return offset;
+    return start + myStrncpy(path + start, name, max - start);
 }
 extern void OSPanic(const char *, s32, const char *);
 extern s32 DVDReadAbsAsyncPrio(void *, void *, s32, s32, void *, s32);
