@@ -334,7 +334,7 @@ void gxDrawDoneCallback(void) {
     extern float int64ToFloat(unsigned int, unsigned int);
     extern void resolveZQueries(void);
     extern char lbl_8034BE20[];
-    extern float lbl_8055D0B0, lbl_8055D0B4;
+    extern float lbl_8055D0B0, sNinetyNineFloat;
     extern unsigned int lbl_8055FD10, lbl_8055FD14;
     extern char gGxSyncDone;
     extern float lbl_80564F80, lbl_80564F84;
@@ -352,9 +352,9 @@ void gxDrawDoneCallback(void) {
         currentTick = KERNEL_GetTimeUs();
         elapsedTicks = currentTick - (lbl_8055FD14 | ((unsigned long long)lbl_8055FD10 << 32));
         elapsedMs = lbl_80564F80 * int64ToFloat((unsigned int)(elapsedTicks >> 32), (unsigned int)elapsedTicks);
-        previousSmoothedMs = lbl_8055D0B4;
+        previousSmoothedMs = sNinetyNineFloat;
         lbl_8055D0B0 = elapsedMs;
-        lbl_8055D0B4 = elapsedMs + lbl_80564F84 * (previousSmoothedMs - elapsedMs);
+        sNinetyNineFloat = elapsedMs + lbl_80564F84 * (previousSmoothedMs - elapsedMs);
         resolveZQueries();
         break;
     default:

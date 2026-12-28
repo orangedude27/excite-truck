@@ -943,7 +943,7 @@ check:
 /* Forward a setting command to handleSettingCommand with slot 0, writing the result through outPtr. */ void dispatchSettingCommandSlot0(int command, int outPtr) { handleSettingCommand(0, command, outPtr); }
 
 extern char sDmaDrawTimeLogFormat[];
-extern float lbl_8055D0B4;
+extern float sNinetyNineFloat;
 extern int isDirectToTrackOptionSet(void);
 extern int isProfileOptionSet(void);
 extern int isDspMode1Selected(void);
@@ -1009,7 +1009,7 @@ state_check:
     }
 
     ((void (*)(int))noopFramePollEndHook)(frameCount);
-    ((void (*)(char *, ...))Abend_Log)(sDmaDrawTimeLogFormat, lbl_8055D0B4);
+    ((void (*)(char *, ...))Abend_Log)(sDmaDrawTimeLogFormat, sNinetyNineFloat);
     prepareFrameResult(frameResult);
     if (callback != 0) {
         ((Interface *)callback)->submit(frameResult);
