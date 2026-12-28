@@ -56,6 +56,21 @@ typedef struct HeapBlockHeader {
     u32 trailingSignature;         /* +0x3C "STKA" magic */
 } HeapBlockHeader;
 
+/* Control block of one debug heap ring (the object behind gHeapRingPrimary /
+   gHeapRingSecondary): a C++ object whose vtable's third slot allocates from the ring,
+   followed by the cursor and bookkeeping words that MemRingInit seeds and MemRingAlloc
+   maintains. */
+typedef struct HeapRingControl {
+    void *vtable;            /* +0x00 vtable: slot 2 is the ring's alloc(size, label, source) */
+    s32 usedOffset;          /* +0x04 bytes in use -- the write cursor past the last block */
+    s32 capacity;            /* +0x08 size of the ring buffer in bytes */
+    u8 *base;                /* +0x0C address of the ring buffer */
+    HeapBlockHeader *newest; /* +0x10 newest block header (head of the live-record list) */
+    s32 peakUsed;            /* +0x14 high-water mark of usedOffset */
+    u8 *lowWater;            /* +0x18 lowest block start seen (0x02000000 while unset) */
+    u8 *highWater;           /* +0x1C highest block end seen */
+} HeapRingControl;
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
