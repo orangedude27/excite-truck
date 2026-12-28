@@ -68,10 +68,10 @@ extern void fn_80179E00_virtual_call(void *);
 #pragma scheduling off
 static f32 fn_load(void) { return lbl_80561B78; }
 #pragma scheduling invalid_target
-/* Initialize a freshly created stream object: install the vtable sStreamObjectVtable,
-   clear its data-block pointer, set the identity transform matrix at +0x3C,
-   then refresh the transform and initialize the subobject at +0x6C. */
-/* Base initializer for a stream-loaded object: install the sStreamObjectVtable, clear the data-block pointer at +0xC, write the identity transform at +0x3C, refresh the node transform and reset the +0x6C subobject. Returns the object. */ void *initStreamObject(void *object) {
+/* Base initializer for a stream-loaded object: install the sStreamObjectVtable, clear
+   the data-block pointer at +0xC, write the identity transform matrix at +0x3C, refresh
+   the node transform and reset the +0x6C subobject. Returns the object. */
+void *initStreamObject(void *object) {
     f32 zero = 0.0f;
     f32 one = 1.0f;
     s32 nullBlock;
