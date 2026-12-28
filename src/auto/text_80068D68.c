@@ -15638,10 +15638,10 @@ found:
     }
 }
 
-extern u8 lbl_803173E0[];
+extern u8 gapInquiryCompleteEvtStr[];
 #pragma scheduling on
 void btm_cback(u32 index, void *param) {
-    u8 *p_trace = lbl_803173E0;
+    u8 *p_trace = gapInquiryCompleteEvtStr;
     u8 *p_elem;
     struct {
         s32 status;

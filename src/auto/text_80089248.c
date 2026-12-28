@@ -2923,7 +2923,7 @@ extern char gapConnRcvdL2capCongestedStr[];
 extern void gap_congestion_ind(u16 cid, u16 congest);
 
 
-extern u8 lbl_803173E0[];
+extern u8 gapInquiryCompleteEvtStr[];
 #pragma scheduling on
 
 extern void gap_conn_cb(void *param);

@@ -3134,7 +3134,7 @@ extern char gapConnRcvdL2capDiscStr[];
 
 extern char gapConnRcvdL2capCongestedStr[];
 
-extern u8 lbl_803173E0[];
+extern u8 gapInquiryCompleteEvtStr[];
 #pragma scheduling on
 
 
