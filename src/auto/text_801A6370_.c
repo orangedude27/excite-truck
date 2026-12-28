@@ -279,20 +279,27 @@ extern void netCarEmptyTeardownHook(void);
 
 #pragma push
 #pragma dont_inline on
-int cameraMoveHasTimeLeft(void *arg0) {
-    int ret;
-    char *self;
-    int state = *(int *)((char *)arg0 + 0x2704);
-    self = (char *)arg0;
+/* Whether the camera's followed move is out of its time window.
+ *
+ * While the move state at +0x2704 is positive, returns 1 when more than two
+ * seconds have elapsed since the move record's start tick (+4 of the record at
+ * +0x2700) - the move's two-second window has closed - else 0.  When the move
+ * is not running it returns 0, unless the game is in race phase 1 and 2000 ms
+ * have passed since the state-entry time at 0x277C, then 1.
+ * updateCameraMoveFollow uses it to decide whether the followed move has run
+ * its course. */
+int cameraMoveHasTimeLeft(void *camera) {
+    int hasElapsed;
+    int state = *(int *)((char *)camera + 0x2704);
     if (state > 0) {
-        ret = ticksToSeconds(gFrameCount, (*(int **)(self + 0x2700))[1]) > twoSecondsConst;
+        hasElapsed = ticksToSeconds(gFrameCount, (*(int **)((char *)camera + 0x2700))[1]) > twoSecondsConst;
     } else {
-        ret = 0;
-        if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)(self + 0x277C) > 0x7D0)) {
-            ret = 1;
+        hasElapsed = 0;
+        if (getRacePhase() == 1 && ((int)KERNEL_GetTimeMs() - *(int *)((char *)camera + 0x277C) > 0x7D0)) {
+            hasElapsed = 1;
         }
     }
-    return ret;
+    return hasElapsed;
 }
 #pragma pop
 extern float sCameraSeedMinusOne;
