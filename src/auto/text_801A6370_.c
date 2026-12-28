@@ -26,6 +26,25 @@
 //   release_function (with move_on + token) and claim_readable all fail;
 //   docs queues (facts_to_write, pages_to_check) are empty. No progress
 //   possible until the user fixes the arg-stripping bug or clears the lease.
+// - LATEST session: bug is parameter-specific — every tool with a target_function
+//   argument fails (get_candidate, get_function, get_assembly, compile_patch,
+//   polish_function, release_function), while search_code/search_docs/
+//   resolve_addresses/claim_mod/get_claims/claim_function(optional args) work.
+//   compile_patch confirmed broken too. Lease 44f6d7a90356b90350a3afcb still
+//   live (expires_at 1798472769); claim_readable and claim_function both refuse
+//   new work. Diff evidence for the next worker, read from
+//   .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json (fn_801A6390
+//   = ticksToSeconds, 62.9%): target does `subf r0, r4, r3; xoris r3, r0, 0x8000`
+//   (NOT reusing r3 as the candidate's `subf r3, r4, r3; xoris r3, r3, 0x8000`),
+//   hoists `lfd f2, lbl_80562420@sda21` ABOVE `lis r0, 0x4330`, and puts
+//   `lfs f0, lbl_8056241C@sda21` BETWEEN the two stw (target: stw 0xc, lfs,
+//   stw 0x8; candidate: lis, stw 0x8, stw 0xc). So the bias lfd must load first
+//   and the secondsPerTick lfs must schedule between the union stores — try
+//   reordering the C so `double bias = intToDoubleMagic;` is read before the
+//   cvt.w writes and secondsPerTick's use is forced between them (e.g.
+//   `float spt = secondsPerTick; cvt.w[0]=...; cvt.w[1]=...; return spt*(float)(cvt.d-bias);`
+//   is the opposite; instead keep spt late and bias early). Score rev
+//   bcf5962e27109ce6244d first when compile tools work.
 // - 2026-02 follow-up: the whole-game link is broken by the untrimmed dump units
 //   (text_800375A8.c / text_80039424.c, see the untrimmed-auto-units doc page),
 //   so edit_file is rejected on every linked unit; only unlinked units accept
