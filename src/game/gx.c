@@ -1466,28 +1466,30 @@ extern void gxLoadDefaultIndTexMtx(void);
 
 #pragma push
 #pragma opt_lifetimes on
-/** Allocates the next transform record (0x4C bytes) from gGxRecordTable: copies the
- * 12-float view matrix from `matrix`, snapshots the current default-light state block
- * (gPendingTevState), and returns the 1-based handle, or 0 when the 0x800-entry table is
- * full; gxApplyTransformRecord later writes the record back into gViewMtx and the
- * light block. */
+  /** Allocates the next transform record (0x4C bytes) from gGxRecordTable: copies the
+   * 12-float view matrix from `matrix`, snapshots the pending TEV-color/default-light
+   * block (gPendingTevState: colors at +0..8, light direction at +0xC..0x18), and
+   * returns the 1-based handle, or 0 when the 0x800-entry table is full;
+   * gxApplyTransformRecord later writes the record back into gViewMtx and that block.
+   * The matrix copy is interleaved even/odd through word0/word6, oddWord and slot so
+   * the compiler keeps two load registers live, as the original did. */
 int gxAllocTransformRecord(const void *matrix)
 {
   struct GxVec3 { float v[3]; };
-  unsigned int b;
+  unsigned int oddWord;
   extern unsigned long gGxRecordIndex;
   extern void *gGxRecordTable;
   register unsigned int *src;
   register unsigned char *out;
-  unsigned int a_1;
-  unsigned int a_2;
-  unsigned int a_3;
-  unsigned int a_4;
+  unsigned int word0;
+  unsigned int word2;
+  unsigned int word4;
+  unsigned int word6;
   register unsigned char *lightState;
   int slot;
   int nextSlot;
   unsigned char *record;
-  unsigned int temp2;
+  unsigned int firstWord;
   
   slot = (int) gGxRecordIndex;
   if (slot >= 0x800)
@@ -1496,33 +1498,33 @@ int gxAllocTransformRecord(const void *matrix)
   }
   record = ((unsigned char *) gGxRecordTable) + (slot * 0x4C);
   src = (unsigned int *) matrix;
-  temp2 = src[0];
-  b = src[1];
+  firstWord = src[0];
+  oddWord = src[1];
   out = record;
-  a_1 = temp2;temp2=0;
+  word0 = firstWord;firstWord=0;
   nextSlot = slot + 1;
   gGxRecordIndex = nextSlot;
-  *((unsigned int *) (out + 0)) = a_1;
+  *((unsigned int *) (out + 0)) = word0;
   slot = src[2];
-  *((unsigned int *) (out + 4)) = b;
-  a_2 = src[3];
+  *((unsigned int *) (out + 4)) = oddWord;
+  word2 = src[3];
   *((unsigned int *) (out + 8)) = slot;
-  b = src[4];
-  *((unsigned int *) (out + 12)) = a_2;
+  oddWord = src[4];
+  *((unsigned int *) (out + 12)) = word2;
   slot = src[5];
-  *((unsigned int *) (out + 16)) = b;
-  a_3 = src[6];
+  *((unsigned int *) (out + 16)) = oddWord;
+  word4 = src[6];
   *((unsigned int *) (out + 20)) = slot;
-  b = src[7];
-  *((unsigned int *) (out + 24)) = a_3;
+  oddWord = src[7];
+  *((unsigned int *) (out + 24)) = word4;
   slot = src[8];
-  *((unsigned int *) (out + 28)) = b;
-  a_4 = src[9];
+  *((unsigned int *) (out + 28)) = oddWord;
+  word6 = src[9];
   *((unsigned int *) (out + 32)) = slot;
-  b = src[10];
-  *((unsigned int *) (out + 36)) = a_4;
+  oddWord = src[10];
+  *((unsigned int *) (out + 36)) = word6;
   slot = src[11];
-  *((unsigned int *) (out + 40)) = b;
+  *((unsigned int *) (out + 40)) = oddWord;
   *((unsigned int *) (out + 44)) = slot;
   lightState = ((unsigned char *) (&gPendingTevState)) - 1;
   out[0x30] = *(++lightState);
