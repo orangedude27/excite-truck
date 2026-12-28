@@ -383,15 +383,14 @@ extern void initRecordValue(void *, s32, s32, s32, s32);
 extern s32 statValueIsSet(void *);
 extern s32 recordSortsBefore(void *, void *);
 extern void Abend_Panic(char *, s32);
-#pragma opt_propagation off
+#pragma pool_strings off
 void *createStatEntry(s32 arg0, void *arg1, s32 arg2) {
     struct Ctx {
         void *arg1;
         s32 arg0;
-        char *base;
         void *result;
-        s32 i;
         s32 j;
+        s32 i;
         s32 best;
         s32 best2;
     } c;
@@ -404,16 +403,15 @@ void *createStatEntry(s32 arg0, void *arg1, s32 arg2) {
     mode = arg0 & 0x300;
     c.arg1 = arg1;
     c.arg0 = arg0;
-    c.base = sStatHandlerStrings;
 
     switch (mode) {
     default:
-        ((void (*)(char *, ...))Abend_Panic)(c.base, c.arg0, mode);
+        ((void (*)(char *, ...))Abend_Panic)("StatHandler::Create: stat type %x has invalid data type flag %x", c.arg0, mode);
     case 0x200: {
         s32 sp2[9], sp[9];
-        c.result = operatorNew(0x10, c.base + 0x40);
+        c.result = operatorNew(0x10, "award_int");
         if (c.result) {
-            item_1 = operatorNew(0x24, c.base + 0x4C);
+            item_1 = operatorNew(0x24, "int_stat");
             if (item_1) {
                 item_1 = initRecordValueInPlaceCopy(item_1, getCurrentIdentSlot(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
             }
@@ -446,7 +444,7 @@ void *createStatEntry(s32 arg0, void *arg1, s32 arg2) {
                 }
             }
             if (c.best >= 0) {
-                item_2 = operatorNew(0x24, c.base + 0x4C);
+                item_2 = operatorNew(0x24, "int_stat");
                 if (item_2) {
                     item_2 = initRecordValueInPlaceCopy(item_2, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                 }
@@ -457,9 +455,9 @@ void *createStatEntry(s32 arg0, void *arg1, s32 arg2) {
     }
     case 0x100: {
         s32 sp2[9], sp[9];
-        c.result = operatorNew(0x10, c.base + 0x58);
+        c.result = operatorNew(0x10, "award_real");
         if (c.result) {
-            item_3 = operatorNew(0x24, c.base + 0x64);
+            item_3 = operatorNew(0x24, "real_stat");
             if (item_3) {
                 item_3 = initRecordValueInPlace(item_3, getCurrentIdentSlot(), c.arg0, *(s32 *)c.arg1, *(s32 *)((char *)c.arg1 + 4));
             }
@@ -492,7 +490,7 @@ void *createStatEntry(s32 arg0, void *arg1, s32 arg2) {
                 }
             }
             if (c.best >= 0) {
-                item_4 = operatorNew(0x24, c.base + 0x64);
+                item_4 = operatorNew(0x24, "real_stat");
                 if (item_4) {
                     item_4 = initRecordValueInPlace(item_4, getCurrentIdentSlot(), c.arg0, c.best, c.best2);
                 }
@@ -503,7 +501,7 @@ void *createStatEntry(s32 arg0, void *arg1, s32 arg2) {
     }
     }
 }
-#pragma opt_propagation reset
+#pragma pool_strings reset
 
 void *__dt__Q34nw4r2ef6EffectFv_801CBCA4(void *arg0, int arg1) {
     /* Destructor for nw4r2ef::Effect variant: restore vtable at +4, run cleanup, and optionally free. */
@@ -557,15 +555,23 @@ extern f32 lbl_805629F8;
 extern f32 lbl_80562A00;
 #pragma push
 #pragma processor 750
-void fillResultPanelText(void *arg0, void *arg1) {
+/**
+ * Fills the awards result panel (the sStatHandler's +0x2C0 sub-panel) from the
+ * current stat handler state: picks new-record vs saved-record text, formats the
+ * best time and count, lays out the top-5 record rows, then runs the panel's
+ * 0->1->2->3 reveal animation state machine and eases the final stat values into
+ * the handler's display fields. `panel` is the result-panel struct, `statKey`
+ * the (type, index) pair selecting which stat to show.
+ */
+void fillResultPanelText(void *panel, void *statKey) {
     extern char lbl_8055AB30[4];
     extern f32 sTimeInvalidSentinel[];
     extern char lbl_8055AB34[4];
     extern void *getContestRecordEntry(s32, s32, s32);
     extern f32 s_floatEpsilon[];
     char *strings = sStatHandlerStrings;
-    u8 *obj = (u8 *)arg0;
-    s32 *key = (s32 *)arg1;
+    u8 *obj = (u8 *)panel;
+    s32 *key = (s32 *)statKey;
     s32 sp8[9];
     s32 i;
     u8 *slot;
@@ -1736,45 +1742,43 @@ void fn_801CD970(int arg0) {
     temp2 = *(s32 *)((char *)manager + 0x40);
     if (temp2 == 0) return;
     if (manager->freeList == 0) return;
-    delta = readFrameTime(); threshold = lbl_805629FC; active = 1; zero = 0;
-    goto check_head;
-process_item:
-    if (isArenaEventSlotInUse(arg0) != 0) {
-        if (*(u8 *)((char *)item + 1) != 0) {
-            if (*(f32 *)((char *)item + 4) < lbl_80562A0C) {
-                Item *head = (Item *)manager->freeList;
-                if (head != 0) {
-                    Item *next = *(Item **)((char *)head + 0x10);
-                    manager->freeList = next;
-                    if (next == 0) manager->freeListTail = &manager->freeList;
-                    *(void **)((char *)head + 0x10) = (void *)0;
+    delta = readFrameTime();
+    while ((item = (Item *)manager->freeList) != 0) {
+        if (isArenaEventSlotInUse(arg0) != 0) {
+            if (*(u8 *)((char *)item + 1) != 0) {
+                if (*(f32 *)((char *)item + 4) < lbl_80562A0C) {
+                    Item *head = (Item *)manager->freeList;
+                    if (head != 0) {
+                        Item *next = *(Item **)((char *)head + 0x10);
+                        manager->freeList = next;
+                        if (next == 0) manager->freeListTail = &manager->freeList;
+                        *(void **)((char *)head + 0x10) = (void *)0;
+                    }
+                    *(f32 *)((char *)item + 4) = lbl_80562A10;
+                    *(u8 *)item = (u8)0;
+                } else {
+                    *(f32 *)((char *)item + 4) = lbl_80562A14;
                 }
-                *(f32 *)((char *)item + 4) = lbl_80562A10;
-                *(u8 *)item = (u8)0;
-            } else {
-                *(f32 *)((char *)item + 4) = lbl_80562A14;
             }
+            item = 0;
+            goto render_item;
         }
-        item = 0; goto render_item;
-    }
-    *(u8 *)((char *)item + 1) = (u8)active;
-    temp = *(f32 *)((char *)item + 4) - delta;
-    *(f32 *)((char *)item + 4) = temp;
-    if (temp < threshold) {
-        Item *head = (Item *)manager->freeList;
-        if (head != 0) {
-            Item *next = *(Item **)((char *)head + 0x10);
-            manager->freeList = next;
-            if (next == 0) manager->freeListTail = &manager->freeList;
-            *(void **)((char *)head + 0x10) = (void *)zero;
+        *(u8 *)((char *)item + 1) = 1;
+        temp = *(f32 *)((char *)item + 4) - delta;
+        *(f32 *)((char *)item + 4) = temp;
+        if (temp < 0.0f) {
+            Item *head = (Item *)manager->freeList;
+            if (head != 0) {
+                Item *next = *(Item **)((char *)head + 0x10);
+                manager->freeList = next;
+                if (next == 0) manager->freeListTail = &manager->freeList;
+                *(void **)((char *)head + 0x10) = (void *)0;
+            }
+            *(u8 *)item = 0;
+            continue;
         }
-        *(u8 *)item = (u8)zero;
-        goto check_head;
+        goto render_item;
     }
-    goto render_item;
-check_head:
-    item = (Item *)manager->freeList;
-    if (item != 0) goto process_item;
     item = 0;
 render_item:
     if (item != 0) {
