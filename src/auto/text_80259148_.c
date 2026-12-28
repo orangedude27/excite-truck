@@ -9,7 +9,7 @@ extern char sAchievementRowWidget[];
 extern float sBannerStickDir[3];
 extern float sBannerSpinAngle;
 extern float sNegOneValue;
-extern float lbl_80563AF0;
+extern float sBannerSpinAngleInit;
 __declspec(section ".sdata2") extern double lbl_80563B00;
 __declspec(section ".rodata") extern float s_floatEpsilon;
 __declspec(section ".sdata") extern unsigned char sBlankLabel[];
@@ -849,7 +849,7 @@ __declspec(section ".sdata2") extern double lbl_80563B00;
 extern float lbl_80563AF4;
 extern float lbl_80563AF8;
 extern float sNegOneValue;
-extern float lbl_80563AF0;
+extern float sBannerSpinAngleInit;
 extern int getAchievementLevel(int, int);
 extern int getAchievementLevelValue(int, int);
 extern void fillAchievementCounterValuesThunk(void *);
@@ -906,7 +906,7 @@ extern "C" void fn_8025A204(void) {
     sBannerStickDir[1] = sNegOneValue;
     sBannerStickDir[2] = base;
     index = 0;
-    sBannerSpinAngle = lbl_80563AF0;
+    sBannerSpinAngle = sBannerSpinAngleInit;
     entry = sAchievementCounterIds;
     do {
         float f;
@@ -1018,7 +1018,7 @@ extern void Abend_Panic(const char *, int);
     sBannerStickDir[0] = base;
     sBannerStickDir[1] = sNegOneValue;
     sBannerStickDir[2] = base;
-    sBannerSpinAngle = lbl_80563AF0;
+    sBannerSpinAngle = sBannerSpinAngleInit;
     index = 0;
     running = 1;
     while (running != 0) {
