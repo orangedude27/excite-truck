@@ -9,7 +9,7 @@ extern "C" char sUtFontReaderTable[];
 extern "C" char sUtIOStreamFile[];
 extern "C" char sUtMsgNoRead[];
 extern "C" char sUtMsgNoAsync[];
-extern "C" char lbl_80328614[];
+extern "C" char sUtMsgNoWrite[];
 struct InitRow { u32 a, b, c; };
 static inline void InitReaderCopyRow(InitRow *dst, InitRow *row) {
     u32 x = row->a, y = row->b;
@@ -174,7 +174,7 @@ extern "C" void Seek__Q36nw4hbm2ut10FileStreamFlUl_80107580(nw4hbm::ut::FileStre
                                                           u32 origin) {
     /* Seek the stream and panic if the seek fails. */
     if (stream->Seek(offset, origin) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sUtIOStreamFile, 0x52, lbl_80328614);
+        Panic__Q26nw4hbm2dbFPCciPCce(sUtIOStreamFile, 0x52, sUtMsgNoWrite);
     }
 }
 
