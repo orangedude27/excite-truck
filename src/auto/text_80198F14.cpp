@@ -2519,8 +2519,9 @@ __repair_addr = (char *)((u8 *)shape0 + 0x24);
 
 #pragma processor reset
 
-/* Bounding-sphere radius of a capsule collision shape: half-extent (+0x24) plus radius (+0x28). */ extern "C" f32 getCapsuleBoundingRadius(void *shape) {
-    /* Return the sum of the two float fields at +0x24 and +0x28 of obj. */
+/* Bounding-sphere radius of a capsule collider: its contact radius (+0x24) plus the
+   half-length (+0x28) of its centre-axis segment. */
+extern "C" f32 getCapsuleBoundingRadius(void *shape) {
     return *(f32*)((u8*)shape + 0x24) + *(f32*)((u8*)shape + 0x28);
 }
 
