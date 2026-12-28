@@ -1096,7 +1096,7 @@ extern "C" void UpdateWavePacket__Q36nw4hbm3snd10WavePlayerFv(void *);
 extern "C" void SetLoopFlag__Q46nw4hbm3snd6detail7AxVoiceFb(void *, BOOL);
 extern "C" void SetLoopStart__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(void *, s32, const void *, u32);
 extern "C" void fn_800FF090(void *);
-extern u8 lbl_8032734C[], lbl_80327370[], lbl_8032746C[], lbl_80327490[];
+extern u8 lbl_8032734C[], utLinkListHeaderIterator[], lbl_8032746C[], lbl_80327490[];
 #pragma use_lmw_stmw off
 extern "C" void detail_UpdateBufferAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void *arg0)
 {
@@ -1116,7 +1116,7 @@ extern "C" void detail_UpdateBufferAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void 
   node = (void **) (*node);
   if (!entry)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce((char *) lbl_80327370, 0x23d, (char *) lbl_8032734C);
+    Panic__Q26nw4hbm2dbFPCciPCce((char *) utLinkListHeaderIterator, 0x23d, (char *) lbl_8032734C);
   }
   player = ((u8 *) entry) - 0x94;
   new_var = node;
@@ -1203,7 +1203,7 @@ extern "C" void applyVoiceParams(void *voiceParams) {
 #pragma push
 #pragma small_data off
 extern u8 lbl_8032734C[];
-extern u8 lbl_80327370[];
+extern u8 utLinkListHeaderIterator[];
 extern u8 sndWavePlayerCppFile[];
 extern u8 lbl_80327304[];
 extern u8 lbl_8041D4AC[];
@@ -1215,7 +1215,7 @@ extern "C" void applyVoiceParams(void *);
 #pragma use_lmw_stmw off
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FF824(void) {
 #define seqPlayerList lbl_8041D4AC   /* nw4hbm::snd::detail::SeqPlayer list */
-#define linkListH lbl_80327370       /* "LinkList.h" */
+#define linkListH utLinkListHeaderIterator       /* "LinkList.h" */
 #define nullPointerMsg lbl_8032734C  /* "NW4HBM:Pointer must not be NULL (p)" */
 
     /* Apply cached voice parameters to every sequence player in the global list. */
@@ -1243,7 +1243,7 @@ extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FF824(void
  * before the node; the list's own node ends the walk. */
 extern "C" void detail_StopAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void) {
     #define wavePlayerList lbl_8041D4AC   /* nw4hbm::snd::detail::WavePlayer list */
-    #define linkListH lbl_80327370        /* "LinkList.h" */
+    #define linkListH utLinkListHeaderIterator        /* "LinkList.h" */
     #define nullPointerMsg lbl_8032734C   /* "NW4HBM:Pointer must not be NULL (p)" */
     #define wavePlayerCpp sndWavePlayerCppFile    /* "snd_WavePlayer.cpp" */
     #define listNotEmptyMsg lbl_80327304  /* "NW4HBM:Failed assertion sPlayerList.IsEmpty()" */
