@@ -53,7 +53,7 @@ extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
 extern int gAirStreamTextureId, gEntryPuffTextureId;
-extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, sPuffFadeMin, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
@@ -576,7 +576,7 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
 extern int gEntryPuffTextureId;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, sUnity;
 extern float sRampDownRate, sWavePhaseStep, sSparkAngleMax, sPuffAlphaMax;
-extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
+extern float sPuffFadeMin, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
 extern __declspec(section ".sdata2") const double lbl_80564A40;
 #pragma push
 #pragma processor 750
@@ -599,7 +599,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
   extern float sWavePhaseStep;
   extern float sSparkAngleMax;
   extern float sPuffAlphaMax;
-  extern float lbl_80564A58;
+  extern float sPuffFadeMin;
   extern float lbl_80564A5C;
   extern float lbl_80564A60;
   extern float lbl_80564A64;
@@ -664,7 +664,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
   frame.words[9] = *((unsigned int *) (data + 0x24));
   frame.words[10] = *((unsigned int *) (data + 0x28));
   frame.words[11] = *((unsigned int *) (data + 0x2C));
-  if ((*((float *) (obj + 0xF0))) > lbl_80564A58)
+  if ((*((float *) (obj + 0xF0))) > sPuffFadeMin)
   {
     DrawList_ResetAndBeginMode2(gEntryPuffTextureId);
     var_r28 = 0;
@@ -832,7 +832,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
         frame.s1.field_4C = tempA;
         tempA = frame.s1.field_48 * tempA;
         frame.s1.field_50 = (lbl_80564A84 - tempA * tempB) / frame.s1.field_08;
-        frame.s1.field_54 = lbl_80564A58;
+        frame.s1.field_54 = sPuffFadeMin;
         frame.s1.field_78 = sFloatZero;
         frame.s1.field_7C = sRampUpRate;
         stunPartEntries[0] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s1, lbl_80349E24, lbl_80349E18);
@@ -1095,7 +1095,7 @@ extern void clearEffectArgs(void *);
 extern void commitPrimaryEmitter(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
-extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, sPuffFadeMin, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
@@ -1118,7 +1118,7 @@ extern float lbl_8055CC80;
     extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
-    extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+    extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, sPuffFadeMin, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
     extern void *gUiStunParts;
     initEffectsSystem();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
@@ -1163,7 +1163,7 @@ extern float lbl_8055CC80;
         t2 = t2 / sWaveScaleMax;
         defs.sparkDef.field_4C = t13;
         defs.sparkDef.field_50 = t2;
-        defs.sparkDef.field_54 = lbl_80564A58;
+        defs.sparkDef.field_54 = sPuffFadeMin;
         defs.sparkDef.field_78 = sFloatZero;
         defs.sparkDef.field_7C = sRampUpRate;
         parts->spark = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.sparkDef, lbl_80349E24, lbl_80349E18);
