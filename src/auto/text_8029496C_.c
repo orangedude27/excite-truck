@@ -48,10 +48,6 @@ extern int truckGlowTextureRef;
  * queues headlights, taillights and eight accent lights onto each truck. */
 void initTruckLights(void)
 {
-  extern char truckLightQueue[];
-  extern int truckGlowTextureRef;
-  extern int truckLightsTextureRef;
-  extern int getTrackCount();
   extern int getNoteTrack(int);
   extern int RegisterTextureByName(void *, int);
   extern void *getWeatherState();
