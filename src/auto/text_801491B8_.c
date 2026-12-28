@@ -3804,7 +3804,7 @@ extern "C" s32 handleBetamasterConfirmAction(void *master, s32 unused, s32 actio
 #pragma pop
 extern s32 isNearlyZero(f32); /* true when a float is effectively zero */
 extern void getOneSecondSineBlend(void); /* frame-driven sine oscillation, period 0x40 (result in f1) */
-extern void drawHiScoreTargetEntry(void *, s32); /* apply a packed appearance value to an entry */
+extern void drawHiScoreTargetEntry(void *, s32); /* draw one hi-score target entry's visual in the given packed colour */
 extern s32 fn_801537CC(s32, s32, f32); /* blend two packed RGBA colors by factor t */
 extern void *getEntryColorRecord(void *); /* address an entry's 0x14-byte colour record */
 extern void noopLightUpdateHook(void);
