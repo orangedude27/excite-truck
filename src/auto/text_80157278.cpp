@@ -2593,7 +2593,7 @@ s32 fn_80158D04(void *);
    (returned, else 0) when the window runs out or the tracker has reached its last record. */
 extern "C" f32 JumpComboTracker_update(void *tracker, const void *car) {
     u8 *trackerBytes = (u8 *)tracker;
-    Fn8015889C *self = (Fn8015889C *)tracker;
+    BonusTrackerObj *self = (BonusTrackerObj *)tracker;
     f32 scoredValue;
     s32 lastRecord;
     s32 atLastRecord;
