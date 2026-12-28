@@ -5009,6 +5009,40 @@
     }
    }
   },
+  "aa231d9713114cd581c29f8c173ac1e0": {
+   "basis": "matched",
+   "page": "tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor",
+   "status": "proposed",
+   "created_at": 1798485504.6685169,
+   "updated_at": 1798485504.6685169,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "The debug heap rings (`gHeapRingPrimary` for MEM1, `gHeapRingSecondary` for MEM2) are described by the source's `HeapRingControl` struct: vtable +0x00 (slot 2 allocates), `usedOffset` +0x04, `capacity` +0x08, `base` +0x0C, `newest` live block +0x10, `peakUsed` +0x14 and `lowWater`/`highWater` +0x18/+0x1C ([[MemRingInit]] seeds the low-water word with the `0x02000000` sentinel).",
+   "evidence": "src/auto/text_801281A0_.c: HeapRingControl (vtable +0x00, usedOffset +0x04, capacity +0x08, base +0x0C, newest +0x10, peakUsed +0x14, lowWater +0x18, highWater +0x1C) is used by [[MemRingInit]], [[MemFreeRing]], [[MemVerifyAll]], [[shrinkRingBlock]] and [[padHeapRing]]; the 0x40-byte HeapBlockHeader sits before each user pointer.",
+   "cites": {
+    "MemFreeRing": {
+     "code": "",
+     "matched": true
+    },
+    "MemRingInit": {
+     "code": "",
+     "matched": true
+    },
+    "MemVerifyAll": {
+     "code": "",
+     "matched": true
+    },
+    "padHeapRing": {
+     "code": "",
+     "matched": true
+    },
+    "shrinkRingBlock": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "c3a7aa53cbec47e3b05d5934d3eb8c60": {
    "basis": "matched",
    "page": "",
