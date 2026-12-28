@@ -1467,7 +1467,7 @@ extern "C" s32 stricmp(const char *, const char *);
     }
 }
 
-/* Reset the frame-driven player (a Fn8015889C): clears the head of each of its
+/* Reset the frame-driven player (a BonusTrackerObj): clears the head of each of its
  * mCount 0x38-byte records -- the three counters at +0x0/+0x4/+0x8 and the
  * value at +0xC -- then drops the three progress counters and the elapsed-time
  * counter and lets the player refresh itself through vtable slot 0x84. */
