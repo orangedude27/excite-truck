@@ -716,6 +716,8 @@ extern "C" Vec2 parseVec2Value(void *node, s32 index) {
 }
 #pragma small_data off
 #pragma cplusplus on
+#pragma push
+#pragma opt_lifetimes off
 extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
 {
   typedef struct
@@ -736,11 +738,11 @@ extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
   value = ((A *)arg1)->f3(arg2);
   if (decodeBase64(arg0, 0x30, value) != 0)
   {
+    u8 t;
     u8 *p = (u8 *) arg0;
     int i;
     for (i = 0; i < 2; i++, p += 0x18)
     {
-      u8 t;
       t = p[0]; p[0] = p[3]; p[3] = t;
       t = p[1]; p[1] = p[2]; p[2] = t;
       t = p[4]; p[4] = p[7]; p[7] = t;
@@ -754,7 +756,7 @@ extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
       t = p[0x14]; p[0x14] = p[0x17]; p[0x17] = t;
       t = p[0x15]; p[0x15] = p[0x16]; p[0x16] = t;
     }
-    if (arg1) return; else return;
+    return;
   }
   out = (float *) arg0;
   {
@@ -782,7 +784,7 @@ extern "C" void fn_80132584(void *arg0, void *arg1, const char *arg2)
   out[11] = v4.z;
   }
 }
-#pragma cplusplus on
+#pragma pop
 extern "C" float getFloatProperty(void *node, s32 index) {
     /* Value-table node: virtual slot f0() returns the node's name (used in the
      * panic message), slot f3() returns the property's raw text value. */
