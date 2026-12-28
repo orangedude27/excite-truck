@@ -157,10 +157,7 @@ int saveSimpleTga(int filePath, const void *image) {
     int fileHandle;
     unsigned char header[0x12];
 
-    /* Save an image as a simple 32-bit TGA file: build an 18-byte header from
-     * the width/height in image, write it and the pixel data, and report
-     * success (1) or log an error and return 0 on failure. */
-    memset(header, 0, 0x12);
+        memset(header, 0, 0x12);
     width = *(const int *)image;
     header[2] = 2;
     height = *(const int *)((const char *)image + 4);
