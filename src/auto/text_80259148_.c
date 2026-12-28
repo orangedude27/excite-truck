@@ -905,8 +905,8 @@ extern "C" void fn_8025A204(void) {
     lbl_80498EAC[0] = base;
     lbl_80498EAC[1] = lbl_80563AEC;
     lbl_80498EAC[2] = base;
-    lbl_8055F398 = lbl_80563AF0;
     index = 0;
+    lbl_8055F398 = lbl_80563AF0;
     entry = sAchievementCounterIds;
     do {
         float f;
@@ -1357,13 +1357,13 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   float bx;
   float by;
   float dx;
-  float bz;
-  float ax;
   float dy;
-  float ay;
-  float az;
   float dz;
   float px;
+  float ax;
+  float ay;
+  float az;
+  float bz;
   float py;
   float rx;
   float pz;
