@@ -608,8 +608,8 @@ void btm_read_local_version_complete(UINT8 *p_evt, UINT16 evt_len)
 
 UINT8 btm_get_voice_coding_support(void)
 {
-	// No names for these constants in bluedroid and I don't care
-
+	/* Bit 0 CVSD, bit 1 A-law, bit 2 u-law: bluedroid has no names for these
+	 * HCI voice-setting bits. */
 	UINT8 code = 0;
 
 	if (HCI_LMP_CVSD_SUPPORTED(btm_cb.devcb.local_features))
