@@ -1350,7 +1350,7 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
 }
 
 /* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */
-/* Tail-call alias for PSVECDotProduct; callers cast this to a two-vector dot-product function. */ void vec3DotProduct(void) { PSVECDotProduct(); }
+void vec3DotProduct(void) { PSVECDotProduct(); }
 
 /* Rate-limited lerp of one 3D vector toward another: step = min(1, 4.1 * t),
  * out = a + step * (b - a), per component. The first parameter is unused (an
