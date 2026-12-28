@@ -1607,7 +1607,6 @@ extern "C" void updateSessionCarInfo(void) {
     DrawList_resetAlpha();
 }
 #pragma cplusplus reset
-/* Ensures the object at gOverlayManager+0x5C is in state 3 with an associated value, sets its mode (p[4]) from mode (0..2), then dispatches and updates. */
 /* Per-frame selection-menu overlay: activates the HUD overlay object at gOverlayManager+0x5C (state 3, recording its start tick), stores the selected mode (0..2), then draws and flushes it. */ void updateSelectionOverlay(s32 mode) {
     s32 *overlay;
     s32 startTick;
