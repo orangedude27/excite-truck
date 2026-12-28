@@ -509,7 +509,7 @@ extern "C" void registerTrackEffect(void *scriptObject) {
     defaultVec.z = 0.0f;
     pairDefault.pair.x = 0.0f;
     pairDefault.pair.y = 0.0f;
-    *(int *)record = obj->getId(lbl_8055CAF0);
+    *(int *)record = obj->getId(kPropIdName);
     str = obj->name();
     src = (char *)str + strlen(&table[0x44]);
     if (*src == '_')
