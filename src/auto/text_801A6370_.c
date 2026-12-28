@@ -196,6 +196,17 @@
   //   safe). Lease still live; clock apparently still below expires_at or
   //   expiry unenforced. Docs channels empty. No work possible until the user
   //   fixes the harness or clears claim 44f6d7a90356b90350a3afcb manually.
+//   SESSION (latest): claim_readable SUCCEEDED again and handed checkTruckWallContact
+//   (0x801A5C4C, token 19b59cdceeaf181c6eead794, expires_at 1798479059). The file
+//   source (text_801A520C_.c ~line 628) is already fully readable — named
+//   LocalCar/WallContact/SubobjectVTable types, block comment, meaningful locals —
+//   so no source work is needed; only the "recorded readable" flag is missing.
+//   make_readable, polish_function, get_candidate and add_note ALL still fail with
+//   "missing target_function". Docs channels empty (facts on pages, no marked
+//   pages). When function-scoped tools work again: make_readable
+//   ("checkTruckWallContact", <current file source byte-for-byte>) then
+//   release_function with the token above; same for updateCatchupStatus
+//   (0x8013B950) if still unrecorded.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
