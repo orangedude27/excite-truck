@@ -54,8 +54,8 @@ extern f32 getPictureWidth(s32, s32);
 extern f32 getPictureHeight(s32, s32);
 
 /* ---- gText: the 'GETX' font texture blocks and the cache they are held in ----
- * Readable aliases; the game's own symbols keep their placeholder names. */
-#define gTexMessages gTextMessages    /* gText's block of message strings */
+ * Readable aliases; the game's own symbols keep their placeholder names
+ * (the message block is named gTextMessages). */
 #define gTexFontNameTag gTextMessages /* its first string, "font name": tag the name copies are allocated under */
 #define gTexExtension lbl_8055B9D4   /* ".tex" */
 /* Offsets into the same string block, used by the inline-art table loader
