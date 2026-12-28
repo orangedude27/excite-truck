@@ -372,7 +372,7 @@ extern "C" const char lbl_803243F0[];
 
 extern "C" const char sChannelHCpp[];
 extern "C" const char sRemoteIndexBoundsMsg[];
-extern "C" const char lbl_8032477C[];
+extern "C" const char sChannelHCpp2[];
 extern "C" const char sRemoteIndexBoundsMsg2[];
 extern "C" const char lbl_803247D0[];
 extern "C" const char sRemoteIndexBoundsMsg3[];
@@ -415,7 +415,7 @@ struct SeqChannelObj_800F0E64 {
     void set84(int j, f32 v) {
         int ok = 0;
         if (j >= 0 && j < 4) ok = 1;
-        if (!ok) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8032477C, 0xAA, sRemoteIndexBoundsMsg2, j, 0, 4);
+        if (!ok) Panic__Q26nw4hbm2dbFPCciPCce(sChannelHCpp2, 0xAA, sRemoteIndexBoundsMsg2, j, 0, 4);
         sb[j] = v;
     }
     void set94(int j, f32 v) {

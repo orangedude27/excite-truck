@@ -8,7 +8,7 @@ extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *);
 extern "C" const char sRemoteIndexBoundsMsg[];
 extern "C" const char sChannelHCpp[];
 extern "C" const char sRemoteIndexBoundsMsg2[];
-extern "C" const char lbl_8032477C[];
+extern "C" const char sChannelHCpp2[];
 extern "C" const char sRemoteIndexBoundsMsg3[];
 extern "C" const char lbl_803247D0[];
 extern "C" float lbl_8056112C, lbl_80561130, lbl_80561134, lbl_80561138;
