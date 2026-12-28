@@ -41,6 +41,34 @@ void getMemoryArenaBounds(s32, void *, void *);
 void MemRingInit(void *, s32, s32);
 extern void *memset(void *, int, unsigned long);
 
+/* Header of one tagged ring-heap ("STKA") allocation: 0x40 bytes sitting immediately
+   before the user pointer that MemRingAlloc hands out. See the debug-heap docs page. */
+typedef struct HeapBlockHeader {
+    u32 signature;                 /* +0x00 "STKA" magic (0x53544B41) */
+    char name[0x20];               /* +0x04 allocation tag / source name */
+    u8 allocated;                  /* +0x24 1 while in use, cleared on free */
+    u8 pad25[3];
+    s32 alignedSize;               /* +0x28 request rounded up to 0x40 */
+    s32 requestedSize;             /* +0x2C request as the caller made it */
+    s32 allocSource;               /* +0x30 allocation source id (see getAllocSourceName) */
+    struct HeapBlockHeader *newer; /* +0x34 head of the ring's live-record list */
+    u8 pad38[4];
+    u32 trailingSignature;         /* +0x3C "STKA" magic */
+} HeapBlockHeader;
+
+/* Descriptor of one ring heap, as MemRingInit seeds it and MemRingAlloc consumes it. */
+typedef struct HeapRingHeader {
+    void *vtable;                  /* +0x00 (the ring is also a C++ object) */
+    s32 usedBytes;                 /* +0x04 bytes carved out so far */
+    s32 capacity;                  /* +0x08 size of the backing buffer */
+    u8 *bufferBase;                /* +0x0C start of the backing buffer */
+    HeapBlockHeader *newestBlock;  /* +0x10 newest live record, 0 when none */
+    s32 peakUsed;                  /* +0x14 high-water mark of usedBytes */
+    s32 lowWaterMark;              /* +0x18 lowest data address seen */
+    s32 highWaterMark;             /* +0x1C highest end address seen */
+    s32 errorCode;                 /* +0x20 last allocation error, 0 when none */
+} HeapRingHeader;
+
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
