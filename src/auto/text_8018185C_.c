@@ -202,7 +202,7 @@ struct BA54Obj {
     virtual void unused5();
     virtual void *method6(float, float);
 };
-/* Collision shape group built by fn_80182DF4 (vtable sCollisionGroupVtable, tag 'GRUP'). */
+/* Collision shape group built by buildVehicleCollisionGroup (vtable sCollisionGroupVtable, tag 'GRUP'). */
 struct CollisionGroupObj {
     virtual void unused0();
     virtual void unused1();
@@ -571,7 +571,7 @@ extern int CarSound_create(void *);
 extern void fn_8018C5A0(void *, void *);
 extern void fn_8018A654(void *, void *);
 extern void noopCarBuildHook(void);
-extern void fn_80182DF4(void *);
+extern void buildVehicleCollisionGroup(void *);
 extern float lbl_80561D40, lbl_80561D44, lbl_80561D48, lbl_80561D4C, lbl_80561D50;
 extern float lbl_80561D5C, lbl_80561D60, lbl_80561D64;
 extern char lbl_8055A3B8[], lbl_8055A3C0[], lbl_8055A3C8[];
@@ -754,7 +754,7 @@ void initVehicleFromSetup(void *arg0, void *arg1) {
     *(float *)(a + 0x2538) = ((float *)node)[12]; *(float *)(a + 0x253C) = ((float *)node)[13]; *(float *)(a + 0x2540) = ((float *)node)[14];
     ((void (*)(void *, void *))noopCarBuildHook)(a, b);
     fn_8018C5A0(a, b);
-    ((void (*)(void *, void *))fn_80182DF4)(a, b);
+    ((void (*)(void *, void *))buildVehicleCollisionGroup)(a, b);
     fn_8018A654(a, b);
     isPcar = *(int *)(b) == 0x50434152;
     *(int *)(a + 0x257C) = createEngineSoundCollection(a, *(int *)(b));
@@ -788,7 +788,7 @@ extern char lbl_803325A0[], lbl_8055A3E8[8], lbl_8055A3F0[8];
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
-extern "C" void fn_80182DF4(void *arg0) {
+extern "C" void buildVehicleCollisionGroup(void *arg0) {
     struct PushNode { void *next; float values[9]; };
     struct Truck {
         char pad0[0x10];
