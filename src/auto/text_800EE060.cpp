@@ -93,7 +93,7 @@ extern f64 lbl_80561028;
 #pragma pop
 
 extern f32 lbl_8056106C;
-extern u8 lbl_80323268[];
+extern u8 sMmlParserFile[];
 struct MmlParserStrPool { u8 file[0x18]; u8 trackNull[0x28]; u8 playerNull[0x2c]; u8 more[0x80]; };
 extern u8 lbl_80323B28[];
 extern u8 lbl_80323B94[];
@@ -1591,7 +1591,7 @@ using namespace nw4hbm::snd::detail;
 #pragma use_lmw_stmw off
 int MmlParser::Parse(MmlSeqTrack *track, bool doNoteOn) const
 {
-  const char *str = (const char *) lbl_80323268;
+  const char *str = (const char *) sMmlParserFile;
   SeqPlayer * player;
   SeqArgType argType;
   bool enabled;
@@ -1838,7 +1838,7 @@ struct MmlParserTrackParam {
     const u8 *callStack[3]; /* +0x08 */
 };
 
-/* start of the snd_MmlParser.cpp string pool (lbl_80323268) */
+/* start of the snd_MmlParser.cpp string pool (sMmlParserFile) */
 struct MmlParserStrings {
     char fileName[0x18]; /* "snd_MmlParser.cpp" */
 };
@@ -1859,7 +1859,7 @@ static inline s16 *MmlGetVariablePtr(SeqPlayer *player, MmlSeqTrack *track, int 
     int valid = 0;
     if (varNo >= 0 && varNo <= 0x30) valid = 1;
     if (valid == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80323268, 0x370, (const char *)lbl_80323268 + 0xC8, varNo, 0, 0x30);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sMmlParserFile, 0x370, (const char *)sMmlParserFile + 0xC8, varNo, 0, 0x30);
     }
     if (varNo < 0x20) return GetVariablePtr__Q46nw4hbm3snd6detail9SeqPlayerFi(player, varNo);
     if (varNo < 0x30) return GetVariablePtr__Q46nw4hbm3snd6detail8SeqTrackFi(track, varNo - 0x20);
@@ -1868,7 +1868,7 @@ static inline s16 *MmlGetVariablePtr(SeqPlayer *player, MmlSeqTrack *track, int 
 
 void MmlParser::CommandProc(MmlSeqTrack *track, u32 command, s32 arg1, s32 arg2) const
 {
-  register const char *str = (const char *) lbl_80323268;
+  register const char *str = (const char *) sMmlParserFile;
   SeqPlayer *player;
   u8 *param;
   if (track == 0)
@@ -2283,7 +2283,7 @@ s32 nw4hbm::snd::detail::MmlParser::ReadArg(const u8 **pp, SeqPlayer *player, Se
     register const u8 **rpp = pp;
     register SeqPlayer *rplayer = player;
     register SeqTrack *rtrack = track;
-    register const char *rbase = (const char*)::lbl_80323268;
+    register const char *rbase = (const char*)::sMmlParserFile;
     register s32 rcount;
     s32 res;
     switch (type) {
