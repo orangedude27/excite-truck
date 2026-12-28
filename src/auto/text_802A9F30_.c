@@ -53,7 +53,7 @@ extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
 extern int gAirStreamTextureId, gEntryPuffTextureId;
-extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
 extern void clearEffectArgs(void *);
@@ -204,7 +204,7 @@ extern void PSVECCrossProduct(void *, void *, void *);
 extern float PSVECMag(float *);
 extern void emitEffectEntryFullSpread(long, void *, void *, float, float, long, long, long, float, float, float, float, float, float, float, float);
 extern float lbl_805649F8;
-extern float lbl_80564A04;
+extern float sRampUpRate;
 extern float lbl_80564A08;
 extern double lbl_80564A10;
 extern float lbl_80564A18;
@@ -255,7 +255,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
         float var_f4;
         float var_f3;
         float temp2;
-        temp2 = *(float *)((char *)arg0 + 0xC8) + lbl_80564A04 * farg0;
+        temp2 = *(float *)((char *)arg0 + 0xC8) + sRampUpRate * farg0;
         var_f4 = temp2;
         *(unsigned char *)((char *)arg0 + 0xC4) = 0;
         var_f4 = (var_f4 < 1.0f) ? var_f4 : 1.0f;
@@ -408,7 +408,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
    8.0/sec (clamped), then, while the amount clears a random threshold, place the emitter in
    the object's local space (forward*halfWidth, side*halfDepth, up*randomHeight) and dispatch
    an emission at that point. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
-    extern float sEffectHalf, lbl_80564A08, lbl_80564A04, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
+    extern float sEffectHalf, lbl_80564A08, sRampUpRate, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     Vec pos, dir, callpos, calldir, side, forward;
@@ -446,7 +446,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     pos.y += side.y * scale;
     pos.z += side.z * scale;
 
-    scale = randFloatBetween(sFloatZero, lbl_80564A04 * height);
+    scale = randFloatBetween(sFloatZero, sRampUpRate * height);
     pos.x += *(float *)((char *)arg1 + 0xC) * scale;
     pos.y += *(float *)((char *)arg1 + 0x10) * scale;
     pos.z += *(float *)((char *)arg1 + 0x14) * scale;
@@ -465,7 +465,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
 void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
     /* Fade ramp for one per-object effect entry: while the entry's trigger flag
        (+0xEC) is set, ramp its fade amount (+0xF0) up toward 1.0 (sUnity)
-       at 2.0/sec (lbl_80564A04) and clear the flag; otherwise ramp it down toward
+       at 2.0/sec (sRampUpRate) and clear the flag; otherwise ramp it down toward
        0.0 (sFloatZero) while the truck's state byte (+0x118) is clear, or snap it
        to 0.0 when that byte is set or the truck's flags (+0x68) have bit 3. */
     struct EffectEntry {
@@ -481,7 +481,7 @@ void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
         unsigned char m_state;         /* +0x118: set forces the fade to 0 */
     };
     extern void getPlayerConfigLong(int);
-    extern float sFloatZero, sUnity, lbl_80564A04;  /* 0.0, 1.0, 2.0 */
+    extern float sFloatZero, sUnity, sRampUpRate;  /* 0.0, 1.0, 2.0 */
     struct EffectEntry *entry = (struct EffectEntry *)effectEntry;
     struct TruckState *truckState = (struct TruckState *)truck;
     volatile unsigned char *triggerFlag = &entry->m_triggerFlag;
@@ -489,7 +489,7 @@ void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
     getPlayerConfigLong(0);            /* result unused (present in the original) */
     if (*triggerFlag) {
         float limit, current, delta, step;
-        step = *(volatile float *)&lbl_80564A04;
+        step = *(volatile float *)&sRampUpRate;
         current = *fadeAmount;
         delta = step * frameTime;
         limit = *(volatile float *)&sUnity;
@@ -500,7 +500,7 @@ void updateEffectEntryFade(void *effectEntry, void *truck, float frameTime) {
         entry->m_fadeAmount = sFloatZero;
     } else {
         float limit, current, delta, step;
-        step = *(volatile float *)&lbl_80564A04;
+        step = *(volatile float *)&sRampUpRate;
         current = *fadeAmount;
         delta = step * frameTime;
         limit = *(volatile float *)&sFloatZero;
@@ -834,7 +834,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
         frame.s1.field_50 = (lbl_80564A84 - tempA * tempB) / frame.s1.field_08;
         frame.s1.field_54 = lbl_80564A58;
         frame.s1.field_78 = sFloatZero;
-        frame.s1.field_7C = lbl_80564A04;
+        frame.s1.field_7C = sRampUpRate;
         stunPartEntries[0] = ((int (*)(void *, const void *, const void *))createParticleEffect)(&frame.s1, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&frame.s2);
         frame.s2.field_04 = 0x60;
@@ -1095,7 +1095,7 @@ extern void clearEffectArgs(void *);
 extern void commitPrimaryEmitter(void);
 extern int createParticleEffect(void *, const void *, const void *, ...);
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
-extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern float lbl_8055CC80;
 #pragma push
 #pragma processor 750
@@ -1118,7 +1118,7 @@ extern float lbl_8055CC80;
     extern int createParticleEffect(void *, const void *, const void *, ...);
     extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
     extern float lbl_8055CC80;
-    extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
+    extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, sRampUpRate, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
     extern void *gUiStunParts;
     initEffectsSystem();
     parts = (UiStunParts *)operatorNew(8, lbl_80349DFC);
@@ -1165,7 +1165,7 @@ extern float lbl_8055CC80;
         defs.sparkDef.field_50 = t2;
         defs.sparkDef.field_54 = lbl_80564A58;
         defs.sparkDef.field_78 = sFloatZero;
-        defs.sparkDef.field_7C = lbl_80564A04;
+        defs.sparkDef.field_7C = sRampUpRate;
         parts->spark = ((int (*)(void *, const void *, const void *))createParticleEffect)(&defs.sparkDef, lbl_80349E24, lbl_80349E18);
         clearEffectArgs(&defs.puffDef);
         defs.puffDef.field_04 = 0x60;
@@ -1228,7 +1228,7 @@ void shutdownUiStunPartEffect(void) {
 void emitStunParticleInBox(const void *object, const void *direction, float halfWidth, float halfDepth, float halfHeight) {
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
-    extern float lbl_80564A04, lbl_80564A48, lbl_80564A4C, sFloatZero, sUnity;
+    extern float sRampUpRate, lbl_80564A48, lbl_80564A4C, sFloatZero, sUnity;
     extern void *gUiStunParts;
     extern double cos(double), sin(double);
     Vec pos, emitPos, dirVec, sideAxis, forwardAxis;
@@ -1247,7 +1247,7 @@ void emitStunParticleInBox(const void *object, const void *direction, float half
     pos.x += sideAxis.x * scale;
     pos.y += sideAxis.y * scale;
     pos.z += sideAxis.z * scale;
-    scale = randFloatBetween(sFloatZero, lbl_80564A04 * halfHeight);
+    scale = randFloatBetween(sFloatZero, sRampUpRate * halfHeight);
     pos.x += ((float *)((char *)object + 0xC))[0] * scale;
     pos.y += ((float *)((char *)object + 0xC))[1] * scale;
     pos.z += ((float *)((char *)object + 0xC))[2] * scale;
