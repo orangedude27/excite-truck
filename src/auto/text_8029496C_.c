@@ -20,7 +20,7 @@ extern void DrawList_RestoreNormalMode(void);
 extern char truckLightQueue[];
 extern float lbl_80564518, lbl_8056452C, lbl_80564538, lbl_8056453C, lbl_80564540;
 extern char lbl_80349338[];
-extern char lbl_8055C998[8], lbl_8055C9A0[4], lbl_8055C9A4[8], lbl_8055C9AC[4];
+extern char propColorName[8], lbl_8055C9A0[4], lbl_8055C9A4[8], lbl_8055C9AC[4];
 extern float lbl_8056451C, lbl_80564520, lbl_80564544;
 extern int queryCarEffectItemValue(int, int, int *);
 extern int sceneObjectMatchesName(int, int);
@@ -771,7 +771,7 @@ extern "C" void addTruckLightByName(void *self, int a, int b, const Vec80295 *in
             unsigned char r,g,bl;
             int t;
             obj = (Props *)getSceneObjectByName(a,b);
-            result = obj->getVec(lbl_8055C998,col);
+            result = obj->getVec(propColorName,col);
             t=(int)(lbl_80564544*result.z); t=t>0?t:0; bl=(t<255?t:255);
             t=(int)(lbl_80564544*result.y); t=t>0?t:0; g=(t<255?t:255);
             t=(int)(lbl_80564544*result.x); t=t>0?t:0; r=(t<255?t:255);
