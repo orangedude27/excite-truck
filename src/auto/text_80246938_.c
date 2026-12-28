@@ -349,11 +349,11 @@ s32 runCupTileSelectScreen(void) {
     labelText[7] = KERNEL_GetTimeMs();
     labelText[10] = 3;
     labelText[6] = 1;
-    obj.field14 = selectedIndex;
+    obj.widgetState = selectedIndex;
     obj.vtable = &cupTileVtable;
-    obj.field18 = ((s32 (*)(void *, void *))ArtSetGet)(tileCupShadowArtName, &cupTileVtable);
-    obj.field1C = ArtSetGet(tileCupArtName);
-    obj.field20 = gxGetImageArt(e3TrksImageName);
+    obj.highlightedCupArt = ((s32 (*)(void *, void *))ArtSetGet)(tileCupShadowArtName, &cupTileVtable);
+    obj.cupArt = ArtSetGet(tileCupArtName);
+    obj.trackImageArt = gxGetImageArt(e3TrksImageName);
 
     label = (s32 *)operatorNew(0x14, &fontAllocName);
     if (label) {
