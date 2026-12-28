@@ -3791,7 +3791,7 @@ extern void *l2cu_find_lcb_by_handle(u16 handle);
 
 extern char l2capFailedToAllocateLcbStr[];
 
-extern char lbl_80318D98[];
+extern char lcbPriorityXmitWindowStr[];
 void l2c_link_adjust_allocation(void);
 
 extern char lbl_80318E20[];

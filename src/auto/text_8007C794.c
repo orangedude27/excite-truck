@@ -3390,7 +3390,7 @@ extern char l2capFailedToAllocateLcbStr[];
 extern void l2c_link_check_send_pkts(void *arg0, u8 arg1, void *arg2, u8 arg3);
 
 
-extern char lbl_80318D98[];
+extern char lcbPriorityXmitWindowStr[];
 extern void l2c_link_adjust_allocation(void);
 
 

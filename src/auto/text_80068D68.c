@@ -20088,7 +20088,7 @@ __repair_addr = (char *)(p_lcb + 0x3A);
     }
 }
 
-extern char lbl_80318D98[];
+extern char lcbPriorityXmitWindowStr[];
 /* Recompute L2CAP link transmit allocations and flow-control thresholds for all
  * active link control blocks based on the current scheduler divisor/state. */
 void l2c_link_adjust_allocation(void) {
@@ -20132,7 +20132,7 @@ void l2c_link_adjust_allocation(void) {
             *(u16 *)(lcb + 0x3E) = high_watermark + 2;
             if (*(u8 *)l2cbControlBlock >= 5)
                 ((void (*)(u32, void *, u16, u8, u16, u16, u16, u16))bteLogMsg6)(
-                    0x80004, lbl_80318D98, (u16)lcb_index, lcb[0x5A],
+                    0x80004, lcbPriorityXmitWindowStr, (u16)lcb_index, lcb[0x5A],
                     *(u16 *)(lcb + 0x36), *(u16 *)(lcb + 0x3A),
                     *(u16 *)(lcb + 0x3C), *(u16 *)(lcb + 0x3E));
         }
