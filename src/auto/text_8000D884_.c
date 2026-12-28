@@ -161,23 +161,23 @@ copy:
    clear, then zero every record's per-slot data buffer and run each record's
    optional clear callback (record[4]). */
 void clearIdentSlots(void) {
-    int *rec;
-    int recordIndex;
+    int *entry;
+    int i;
 
-    rec = (int *)((char *)identSlots + *identSlots * 0x18);
-    rec[1] = 0;
+    entry = (int *)((char *)identSlots + *identSlots * 0x18);
+    entry[1] = 0;
     notifyIdentCallbacks(0);
-    rec = (int *)identRecordTable;
-    recordIndex = 0;
+    entry = (int *)identRecordTable;
+    i = 0;
     goto check;
 loop:
-    memset(**(void ***)(&rec[2]), 0, rec[3]);
-    if (rec[4] != 0)
-        ((void (*)(void))rec[4])();
-    rec += 6;
-    recordIndex++;
+    memset(**(void ***)(&entry[2]), 0, entry[3]);
+    if (entry[4] != 0)
+        ((void (*)(void))entry[4])();
+    entry += 6;
+    i++;
 check:
-    if (recordIndex < identRecordCount) goto loop;
+    if (i < identRecordCount) goto loop;
 }
 #pragma pop
 
