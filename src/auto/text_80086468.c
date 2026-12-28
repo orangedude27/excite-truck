@@ -18217,7 +18217,7 @@ void hidh_l2cif_disconnect_cfm(u32 l2cap_cid) {
 }
 
 extern u8 hidRcvdL2capCongestionStatusStr[];
-extern u8 lbl_80317BB8[];
+extern u8 hidRcvdL2capCongestionStatusCidStr[];
 /* HID Host: L2CAP congestion indication callback; finds the host entry for the
  * given CID and updates its congestion flag, logging if not found or on change. */
 void hidh_l2cif_cong_ind(u32 cid, s32 congested) {
@@ -18239,7 +18239,7 @@ void hidh_l2cif_cong_ind(u32 cid, s32 congested) {
             ((void (*)(u32, void *, u32))bteLogMsg1)(0x1E0001, hidRcvdL2capCongestionStatusStr, cid);
     } else {
         if (*((u8 *)hidHostCb + 0x401) >= 4)
-            ((void (*)(u32, void *, u32, s32))bteLogMsg2)(0x1E0003, lbl_80317BB8, cid, congested);
+            ((void (*)(u32, void *, u32, s32))bteLogMsg2)(0x1E0003, hidRcvdL2capCongestionStatusCidStr, cid, congested);
         if (congested != 0)
             found[1] |= 0x20;
         else

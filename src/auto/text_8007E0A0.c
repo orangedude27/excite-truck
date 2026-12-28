@@ -3409,7 +3409,7 @@ extern char hidRcvdL2capDiscCfmUnknownCidStr[];
 extern char hidRcvdL2capDiscCfmStr[];
 
 extern u8 hidRcvdL2capCongestionStatusStr[];
-extern u8 lbl_80317BB8[];
+extern u8 hidRcvdL2capCongestionStatusCidStr[];
 
 extern u8 lbl_80317BF0[];
 static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
