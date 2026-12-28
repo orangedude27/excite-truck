@@ -1491,7 +1491,7 @@ void updateSpinningInstances(void *param, void *list) {
 extern int spinListVtable, spinEntryArrayAllocTag, lbl_8033AA24;
 extern void noopArrayElementConstructor(void);
 #pragma pop
-extern int lbl_8055B158;
+extern int spinListAllocTag;
 extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void *, int, int, int);
 #pragma push
@@ -1509,7 +1509,7 @@ char *__repair_addr;
     float temp_f1;
     float temp_f2;
     if (*(void **)((char *)arg0 + 4) == 0) {
-        temp_r31 = operatorNew(0xC, &lbl_8055B158);
+        temp_r31 = operatorNew(0xC, &spinListAllocTag);
         if (temp_r31 != 0) {
             *(void **)temp_r31 = &spinListVtable;
             temp_r3 = operatorNewArray(0x190, &spinEntryArrayAllocTag);
