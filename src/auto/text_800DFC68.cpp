@@ -80,7 +80,7 @@ extern void* FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform
 extern "C" const char lbl_8031E8FC[];
 extern "C" const char lbl_8031E8D8[];
 extern "C" int materialNameEquals(const char*, const char*);
-extern "C" int lbl_8055DDF0;
+extern "C" int sHbmTextAllocator;
 extern "C" const char lbl_80320CFC[];
 extern "C" void MEMFreeToAllocator(int, void*);
 extern "C" void freeTexCoordAry(void*);
@@ -157,7 +157,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hb
       copyTexCoordAry(self + 0xF4, data + 0x14, cnt);
     }
   }
-  m = (u8 *) MEMAllocFromAllocator(lbl_8055DDF0, 0x5C);
+  m = (u8 *) MEMAllocFromAllocator(sHbmTextAllocator, 0x5C);
   if (m != 0)
   {
     matRes = (*((int *) (set + 8))) + (*((int *) (table + ((*((u16 *) (data + 0x10))) * 4))));
@@ -174,7 +174,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hb
     if (numMat != (0 & 0xFFFFFFFFFFFFFFFFu))
     {
       int off;
-      u8 *a = (u8 *) MEMAllocFromAllocator(lbl_8055DDF0, ((u8) numMat) << 3);
+      u8 *a = (u8 *) MEMAllocFromAllocator(sHbmTextAllocator, ((u8) numMat) << 3);
       *((u8 **) (self + 0xFC)) = a;
       if (a != 0)
       {
@@ -187,7 +187,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hb
           u8 *entry = res + (*p);
           *((u8 *) ((*((u8 **) (self + 0xFC))) + off)) = entry[2];
           *((int *) (((*((u8 **) (self + 0xFC))) + off) + 4)) = 0;
-          m = (u8 *) MEMAllocFromAllocator(lbl_8055DDF0, 0x5C);
+          m = (u8 *) MEMAllocFromAllocator(sHbmTextAllocator, 0x5C);
           if (m != 0)
           {
             matRes = (*((int *) (set + 8))) + (*((int *) (table + ((*((u16 *) entry)) * 4))));
@@ -226,17 +226,17 @@ extern "C" void* __dt__Q36nw4hbm3lyt6WindowFv(void* self, int shouldDelete) {
             while (count < *(u8 *)(window + 0x100)) {
                 pane = *(LocalObj **)(*(char **)(window + 0xFC) + offset + 4);
                 pane->destroy(-1);
-                MEMFreeToAllocator(lbl_8055DDF0, *(void **)(*(char **)(window + 0xFC) + offset + 4));
+                MEMFreeToAllocator(sHbmTextAllocator, *(void **)(*(char **)(window + 0xFC) + offset + 4));
                 offset += 8;
                 count++;
             }
-            MEMFreeToAllocator(lbl_8055DDF0, *(void **)(window + 0xFC));
+            MEMFreeToAllocator(sHbmTextAllocator, *(void **)(window + 0xFC));
         }
 
         pane = *(LocalObj **)(window + 0x28);
         if (pane != 0 && *((u8 *)pane + 0x54) == 0) {
             pane->destroy(-1);
-            MEMFreeToAllocator(lbl_8055DDF0, *(void **)(window + 0x28));
+            MEMFreeToAllocator(sHbmTextAllocator, *(void **)(window + 0x28));
             *(void **)(window + 0x28) = 0;
         }
         freeTexCoordAry(window + 0xF4);

@@ -913,7 +913,7 @@ extern "C" s32 isRemoteSpkChannelEnabled(void *arg0, s32 arg1);
 extern "C" MEMAllocator gHomeButtonAllocator;
 extern "C" MEMAllocator* gHomeButtonAllocatorPtr;
 extern "C" void* gHomeButton;
-extern "C" void* lbl_8055DDF0;
+extern "C" void* sHbmTextAllocator;
 extern "C" const char lbl_8031F4A4[];
 extern "C" const char lbl_8031F480[];
 extern "C" u32 sMultiArcResourceAccessorVTable[];
@@ -7226,7 +7226,7 @@ extern "C" f32 evaluateHermiteCurve(const void *keys, u32 keyCount, f32 time);
 
 extern "C" s32 materialNameEquals(const void *, const void *);
 extern "C" void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-extern "C" void *lbl_8055DDF0;
+extern "C" void *sHbmTextAllocator;
 extern "C" f32 lbl_80560E60;
 extern "C" char lbl_8031F168[];
 
@@ -7254,7 +7254,7 @@ void nw4hbm::lyt::AnimTransformBasic::SetResource(const nw4hbm::lyt::res::Animat
     *(void **)(self + 0x14) = 0;
     if (*(u16 *)(block + 0xC) != 0) {
         allocationSize = (u32)*(u16 *)(block + 0xC) << 2;
-        textureResources = (void **)MEMAllocFromAllocator((MEMAllocator *)lbl_8055DDF0, allocationSize);
+        textureResources = (void **)MEMAllocFromAllocator((MEMAllocator *)sHbmTextAllocator, allocationSize);
         *(void ***)(self + 0x14) = textureResources;
         if (textureResources != 0) {
             i = 0;
@@ -7276,7 +7276,7 @@ void nw4hbm::lyt::AnimTransformBasic::SetResource(const nw4hbm::lyt::res::Animat
     }
 
     allocationSize = (u32)*(u16 *)(block + 0xE) << 4;
-    records = (u8 *)MEMAllocFromAllocator((MEMAllocator *)lbl_8055DDF0, allocationSize);
+    records = (u8 *)MEMAllocFromAllocator((MEMAllocator *)sHbmTextAllocator, allocationSize);
     *(u8 **)(self + 0x18) = records;
     if (records != 0) {
         *(u16 *)(self + 0x1C) = *(u16 *)(block + 0xE);

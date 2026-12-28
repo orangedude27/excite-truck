@@ -47,13 +47,13 @@ extern "C" void InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPalet
 #pragma small_data off
 extern u8 lbl_80320408[];
 extern u8 deleteCppObjectElement[];
-extern u32 lbl_8055DDF0;
+extern u32 sHbmTextAllocator;
 #pragma pop
 
 /* vtable installed on a Picture, the layout allocator, and the deleting
  * destructor handed to the detail::TexCoordAry helpers. */
 #define sPictureVTable lbl_80320408
-#define sLayoutAllocator lbl_8055DDF0
+#define sLayoutAllocator sHbmTextAllocator
 #define sTexCoordDtor deleteCppObjectElement
 
 extern "C" void MEMFreeToAllocator(void*, void*);
@@ -80,7 +80,7 @@ extern "C" void* __ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4
     extern u8 lbl_80320408[];
     extern u8 lbl_80320320[];
     extern u8 lbl_80320330[];
-    extern u32 lbl_8055DDF0;
+    extern u32 sHbmTextAllocator;
     /* Initialize the Pane base, install the Picture vtable, reserve/copy texcoords
      * and vertex colors from the resource, then attach a Material (panicking if
      * the block set has no material table). */

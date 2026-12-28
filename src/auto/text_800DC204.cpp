@@ -191,7 +191,7 @@ struct Obj_800D7738 : Vtbl_800D7738 {};
 struct Ptr_800D7738 { Obj_800D7738* v; };
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" void MEMFreeToAllocator(s32, void* = 0);
-extern "C" s32 lbl_8055DDF0;
+extern "C" s32 sHbmTextAllocator;
 extern "C" const char lbl_8031F728[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" s32 constructAnimTransformBasic(void);
@@ -345,7 +345,7 @@ extern "C" void initTexCoordAry(nw4hbm::lyt::detail::TexCoordAry* texCoords) {
 /* Frees the owned buffer through the global allocator and clears the buffer pointer and status bytes. */
 extern "C" void freeTexCoordAry(void *self) {
     if (*(s32 *)((u8 *)self + 4)) {
-        MEMFreeToAllocator(lbl_8055DDF0, *(void **)((u8 *)self + 4));
+        MEMFreeToAllocator(sHbmTextAllocator, *(void **)((u8 *)self + 4));
         *(u32 *)((u8 *)self + 4) = 0;
         *(u8 *)((u8 *)self) = 0;
         *((u8 *)self + 1) = 0;
@@ -364,12 +364,12 @@ extern "C" void Reserve__Q46nw4hbm3lyt6detail11TexCoordAryFUc(nw4hbm::lyt::detai
     if (self->mSize < count) {
         nw4hbm::lyt::detail::TexCoord *p = self->mpTexCoord;
         if (p != 0) {
-            MEMFreeToAllocator(lbl_8055DDF0, p);
+            MEMFreeToAllocator(sHbmTextAllocator, p);
             self->mpTexCoord = 0;
             self->mSize = 0;
             self->mTop = 0;
         }
-        s32 newp = MEMAllocFromAllocator(lbl_8055DDF0, count << 5);
+        s32 newp = MEMAllocFromAllocator(sHbmTextAllocator, count << 5);
         self->mpTexCoord = (nw4hbm::lyt::detail::TexCoord *)newp;
         if (newp != 0)
             self->mSize = count;
@@ -757,7 +757,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3l
     while (childIndex < (s32)*(const u16 *)((const u8 *)resource + CHILD_COUNT_OFF)) {
         void *childPane = ((GroupPaneDispatch_800D58C4 *)pane)->GetResource(childNames + nameOffset, 1);
         if (childPane != 0) {
-            s32 nodeAddr = MEMAllocFromAllocator(lbl_8055DDF0, CHILD_NODE_SIZE);
+            s32 nodeAddr = MEMAllocFromAllocator(sHbmTextAllocator, CHILD_NODE_SIZE);
             if (nodeAddr != 0) {
                 childNode = (void *)nodeAddr;
                 if (nodeAddr != 0) {
@@ -820,7 +820,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt5GroupFv(void* self, s32 deleteMode) {
                 Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E764, 0x23D, lbl_8031E740);
             if (current == 0)
                 Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F718, 0x193, lbl_8031F6F4);
-            MEMFreeToAllocator(lbl_8055DDF0, current);
+            MEMFreeToAllocator(sHbmTextAllocator, current);
         }
         if (&group->children != 0)
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&group->children, 0);
@@ -868,7 +868,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt14GroupContainerFv(void* self, s32 deleteMod
                 char* block = (char*)group - 4;
                 if (block == 0)
                     Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F688, 0x193, lbl_8031F664);
-                MEMFreeToAllocator(lbl_8055DDF0, block);
+                MEMFreeToAllocator(sHbmTextAllocator, block);
             }
         }
         if (container != 0)
@@ -1051,12 +1051,12 @@ extern "C" void *__dt__Q36nw4hbm3lyt6LayoutFv(void *self, s32 deleteSelf) {
         layout->vtable = (u32)lbl_8031F868;
         if (container != 0) {
             __dt__Q36nw4hbm3lyt14GroupContainerFv(container, -1);
-            MEMFreeToAllocator(lbl_8055DDF0, *(void **)((u8 *)layout + 0x14));
+            MEMFreeToAllocator(sHbmTextAllocator, *(void **)((u8 *)layout + 0x14));
         }
         void *resource = *(void **)((u8 *)layout + 0x10);
         if (resource != 0 && *(u8 *)((u8 *)resource + 0xD0) == 0) {
             ((ResourceDispatch *)resource)->Destroy(-1);
-            MEMFreeToAllocator(lbl_8055DDF0, *(void **)((u8 *)layout + 0x10));
+            MEMFreeToAllocator(sHbmTextAllocator, *(void **)((u8 *)layout + 0x10));
         }
         nodeH.v = layout->link.first;
         endH.v = (GroupListNode *)&layout->link.first;
@@ -1074,7 +1074,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt6LayoutFv(void *self, s32 deleteSelf) {
             char *p = (char *)current - 4;
             if (p == 0)
                 Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031F8F0, 0x193, lbl_8031F8CC);
-            MEMFreeToAllocator(lbl_8055DDF0, p);
+            MEMFreeToAllocator(sHbmTextAllocator, p);
         }
         if (&layout->link != 0)
             __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&layout->link, 0);
@@ -1102,7 +1102,7 @@ s32 nw4hbm::lyt::Layout::Build(const void *arg1, nw4hbm::lyt::ResourceAccessor *
     void *container, *rootPane, *groupResult;
     u16 size;
     u32 tag;
-    if (lbl_8055DDF0 == 0)
+    if (sHbmTextAllocator == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xAB, msg + 0x10);
     if (arg1 == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(msg, 0xAC, msg + 0x40);
@@ -1160,7 +1160,7 @@ s32 nw4hbm::lyt::Layout::Build(const void *arg1, nw4hbm::lyt::ResourceAccessor *
         case 0x67727031:
             if (groupCreated == 0) {
                 groupCreated = 1;
-                container = (void *)MEMAllocFromAllocator(lbl_8055DDF0, 0xC);
+                container = (void *)MEMAllocFromAllocator(sHbmTextAllocator, 0xC);
                 if (container != 0) {
                     if (container != 0) {
                         *(void **)((u8 *)container + 4) = 0;
@@ -1176,7 +1176,7 @@ s32 nw4hbm::lyt::Layout::Build(const void *arg1, nw4hbm::lyt::ResourceAccessor *
                 *(void **)((u8 *)this + 0x14) = container;
             } else if (*(void **)((u8 *)this + 0x14) != 0 && depth == 1) {
                 rootPane = *(void **)((u8 *)this + 0x10);
-                pane = (void *)MEMAllocFromAllocator(lbl_8055DDF0, 0x2C);
+                pane = (void *)MEMAllocFromAllocator(sHbmTextAllocator, 0x2C);
                 if (pane != 0) {
                     groupResult = pane;
                     if (pane != 0) {
@@ -1215,7 +1215,7 @@ extern "C" void *CreateAnimTransform__Q36nw4hbm3lyt6LayoutFPCvPQ36nw4hbm3lyt16Re
     void *result=0;
     int i;
     char *block;
-    if (lbl_8055DDF0==0) Panic__Q26nw4hbm2dbFPCciPCce(msg,0x127,msg+0x10);
+    if (sHbmTextAllocator==0) Panic__Q26nw4hbm2dbFPCciPCce(msg,0x127,msg+0x10);
     if (resource==0) Panic__Q26nw4hbm2dbFPCciPCce(msg,0x128,msg+0xDC);
     if (checkLayoutResourceFormat((void *)resource)==0) return 0;
     unsigned short count=*(unsigned short *)((char *)resource+6);
@@ -1229,7 +1229,7 @@ extern "C" void *CreateAnimTransform__Q36nw4hbm3lyt6LayoutFPCvPQ36nw4hbm3lyt16Re
             switch(tag) {
             case 0x524C5450: case 0x524C4D43: case 0x524C414E: case 0x524C5041:
             case 0x524C5643: case 0x524C5453: case 0x524C5649: {
-                void *obj=(void *)MEMAllocFromAllocator(lbl_8055DDF0,0x20);
+                void *obj=(void *)MEMAllocFromAllocator(sHbmTextAllocator,0x20);
                 if (obj) obj=(void *)constructAnimTransformBasic();
                 else { Warning__Q26nw4hbm2dbFPCciPCce(msg,0x2F,msg+0xC8); obj=0; }
                 if (obj) {
@@ -1456,30 +1456,30 @@ extern "C" void* BuildPaneObj__Q36nw4hbm3lyt6LayoutFlPCvRCQ36nw4hbm3lyt11ResBloc
     void* obj;
     switch (kind) {
     case 0x70616E31:
-        obj = (void*)MEMAllocFromAllocator(lbl_8055DDF0, 0xD4);
+        obj = (void*)MEMAllocFromAllocator(sHbmTextAllocator, 0xD4);
         if (obj) return new (obj) nw4hbm::lyt::Pane((const nw4hbm::lyt::res::Pane*)pane);
         return 0;
     case 0x70696331: {
         ResBlockSetTmp tmp = *set;
-        obj = (void*)MEMAllocFromAllocator(lbl_8055DDF0, 0xEC);
+        obj = (void*)MEMAllocFromAllocator(sHbmTextAllocator, 0xEC);
         if (obj) return new (obj) nw4hbm::lyt::Picture((const nw4hbm::lyt::res::Picture*)pane, *(const nw4hbm::lyt::ResBlockSet*)&tmp);
         return 0;
     }
     case 0x74787431: {
         ResBlockSetTmp tmp = *set;
-        obj = (void*)MEMAllocFromAllocator(lbl_8055DDF0, 0x100);
+        obj = (void*)MEMAllocFromAllocator(sHbmTextAllocator, 0x100);
         if (obj) return new (obj) nw4hbm::lyt::TextBox((const nw4hbm::lyt::res::TextBox*)pane, *(const nw4hbm::lyt::ResBlockSet*)&tmp);
         return 0;
     }
     case 0x776E6431: {
         ResBlockSetTmp tmp = *set;
-        obj = (void*)MEMAllocFromAllocator(lbl_8055DDF0, 0x104);
+        obj = (void*)MEMAllocFromAllocator(sHbmTextAllocator, 0x104);
         if (obj) return new (obj) nw4hbm::lyt::Window((const nw4hbm::lyt::res::Window*)pane, *(const nw4hbm::lyt::ResBlockSet*)&tmp);
         return 0;
     }
     case 0x626E6431: {
         ResBlockSetTmp tmp = *set;
-        obj = (void*)MEMAllocFromAllocator(lbl_8055DDF0, 0xD4);
+        obj = (void*)MEMAllocFromAllocator(sHbmTextAllocator, 0xD4);
         if (!obj) return 0;
         return constructBounding(obj, pane, &tmp);
     }
@@ -2198,7 +2198,7 @@ extern "C" void *__dt__Q34nw4r3lyt8MaterialFv(void *this_, s32 deleteFlag) {
         ((Obj *)this_)->d4();
         data = *(void **)((u8 *)this_ + 0x58);
         if (data != 0) {
-            MEMFreeToAllocator(lbl_8055DDF0, data);
+            MEMFreeToAllocator(sHbmTextAllocator, data);
             *(void **)((u8 *)this_ + 0x58) = 0;
         }
         __array_delete((u8 *)this_ + 0x3C, (void *)deleteCppObjectElement, 4, 4);
@@ -2227,12 +2227,12 @@ extern "C" void fn_800D8B28(void *self, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, 
     if (cap->tex < a1 || cap->srt < a2 || cap->gen < a3 || cap->g < a4 || cap->f < a5 ||
         cap->e < a6 || cap->ind < a7 || cap->h < h || cap->i < i || cap->j < j || cap->k < k) {
         if (*(u8 **)((u8 *)self + 0x58) != 0) {
-            MEMFreeToAllocator(lbl_8055DDF0, *(u8 **)((u8 *)self + 0x58));
+            MEMFreeToAllocator(sHbmTextAllocator, *(u8 **)((u8 *)self + 0x58));
             *(u8 **)((u8 *)self + 0x58) = 0;
             *(u32 *)cap &= 0x1F;
             *(u32 *)cnt &= 0x1F;
         }
-        mem = (u8 *)MEMAllocFromAllocator(lbl_8055DDF0,
+        mem = (u8 *)MEMAllocFromAllocator(sHbmTextAllocator,
             (u8)a1 * 32 + (u8)a4 * 16 + (a7 + a2) * 0x14 + (k + i + (a6 + a3) + (j + (a5 + h))) * 4);
         *(u8 **)((u8 *)self + 0x58) = mem;
         if (mem != 0) {
@@ -3519,14 +3519,14 @@ extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *self, s32 del) {
                 if (current == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E8FC, 0x23D, lbl_8031E8D8);
                 char* p = (char*)current - 4;
                 if (p == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E92C, 0x193, lbl_8031E908);
-                MEMFreeToAllocator(lbl_8055DDF0, p);
+                MEMFreeToAllocator(sHbmTextAllocator, p);
             }
         }
         ((SelfVtable8020*)self)->destroy(0);
         void* child = *(void**)((char*)self + 0x28);
         if (child != 0 && *(u8*)((char*)child + 0x54) == 0) {
             ((ChildVtable8020*)child)->destroy(-1);
-            MEMFreeToAllocator(lbl_8055DDF0, *(void**)((char*)self + 0x28));
+            MEMFreeToAllocator(sHbmTextAllocator, *(void**)((char*)self + 0x28));
         }
         if (&pane->secondList != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&pane->secondList, 0);
         if (&pane->childList != 0) __dt__Q46nw4hbm2ut6detail12LinkListImplFv(&pane->childList, 0);

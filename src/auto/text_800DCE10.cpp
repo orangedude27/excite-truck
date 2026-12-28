@@ -4,7 +4,7 @@
 #include <types.h>
 #include <string.h>
 
-extern void *lbl_8055DDF0;
+extern void *sHbmTextAllocator;
 extern "C" void *MEMAllocFromAllocator(void *, u32);
 extern "C" void MEMFreeToAllocator(void *, void *);
 extern "C" u16 countWideStringChars(const u16 *);

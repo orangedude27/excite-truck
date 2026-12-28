@@ -168,7 +168,7 @@ extern "C" void SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc(void* this_,
 /* TextBox::AllocStringBuffer(u16)                                     */
 /* ------------------------------------------------------------------ */
 extern "C" void* MEMAllocFromAllocator(void* allocator, u32 size);
-extern u32 lbl_8055DDF0;
+extern u32 sHbmTextAllocator;
 
 extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void* this_,
                                                             u16 len) {
@@ -183,7 +183,7 @@ extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void* this_,
             }
 
             ((void**)this_)[0xD4 / 4] =
-                MEMAllocFromAllocator((void*)lbl_8055DDF0, bytes);
+                MEMAllocFromAllocator((void*)sHbmTextAllocator, bytes);
 
             if (((void**)this_)[0xD4 / 4] != NULL) {
                 *(u16*)&((u8*)this_)[0xF8] = bytes;

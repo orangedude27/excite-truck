@@ -4,7 +4,7 @@
 #include <types.h>
 #include <string.h>
 
-extern void *lbl_8055DDF0;
+extern void *sHbmTextAllocator;
 extern "C" void *MEMAllocFromAllocator(void *, u32);
 extern "C" void MEMFreeToAllocator(void *, void *);
 extern "C" u16 countWideStringChars(const u16 *);
@@ -140,7 +140,7 @@ extern "C" s32 SetResource__Q36nw4hbm2ut7ResFontFPv(void *, void *);
 extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4hbm3lyt11ResBlockSet(void *this_, const void *res, const void *blockSet) {
     extern char sVtableTextBox[];
     extern const char lbl_80320560[];
-    extern void *lbl_8055DDF0;
+    extern void *sHbmTextAllocator;
     extern f32 sFltZero;
     extern void deleteCppObjectElement(void);
     struct TextBoxVTable {
@@ -238,7 +238,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
       void *resource;
                 resource = ((ResAccessor *)*(void **)(blockSetBytes + 0xC))->findByName(0x666F6E74, (void *)entry, 0);
                 if (resource != 0) {
-                    font = MEMAllocFromAllocator(lbl_8055DDF0, 0x18);
+                    font = MEMAllocFromAllocator(sHbmTextAllocator, 0x18);
                     if (font != 0) {
                         if (font != 0) {
                             font = __ct__Q36nw4hbm2ut7ResFontFRCQ36nw4hbm2ut7ResFont(font);
@@ -254,7 +254,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
         }
     }
 
-    material = MEMAllocFromAllocator(lbl_8055DDF0, 0x5C);
+    material = MEMAllocFromAllocator(sHbmTextAllocator, 0x5C);
     if (material != 0) {
         if (*(u32 *)(blockSetBytes + 8) == 0) {
             ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(msg + 0x10, 0x1A4, msg + 0xEC);
@@ -302,7 +302,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt7TextBoxFv(void *arg0, s32 arg1) {
             if (*(void **)(self + 0xE0) == 0)
                 ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x307, sAssertMsgPointerMustNotBeNull);
             ((OwnedFont *)*(void **)(self + 0xE0))->destroy(-1);
-            MEMFreeToAllocator(lbl_8055DDF0, *(void **)(self + 0xE0));
+            MEMFreeToAllocator(sHbmTextAllocator, *(void **)(self + 0xE0));
             flags->ownsFont = 0;
             *(void **)(self + 0xE0) = 0;
             goto set_default_font;
@@ -327,7 +327,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt7TextBoxFv(void *arg0, s32 arg1) {
         if (*(void **)(self + 0x28) != 0 &&
             *((u8 *)*(void **)(self + 0x28) + 0x54) == 0) {
             ((PaneObj *)*(void **)(self + 0x28))->destroy(-1);
-            MEMFreeToAllocator(lbl_8055DDF0, *(void **)(self + 0x28));
+            MEMFreeToAllocator(sHbmTextAllocator, *(void **)(self + 0x28));
             *(void **)(self + 0x28) = 0;
         }
         ((TextBox *)arg0)->m24();
@@ -1095,7 +1095,7 @@ extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void *this_ptr, u16 
     };
 #define mStringBuffer ((u8 *)this_ptr + 0xD4)
 #define mStringBufferSize ((u8 *)this_ptr + 0xF8)
-#define sTextAllocator lbl_8055DDF0
+#define sTextAllocator sHbmTextAllocator
     /* Ensure the string buffer holds len wide characters plus a terminator,
      * freeing the old buffer and reallocating when its capacity is too small. */
     if (len != 0) {
@@ -1103,7 +1103,7 @@ extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void *this_ptr, u16 
         u16 oldCapacity = *(u16 *)mStringBufferSize;
         if (neededBytes > oldCapacity) {
             ((TextBox *)this_ptr)->FreeStringBuffer();
-            void *newBuffer = MEMAllocFromAllocator(lbl_8055DDF0, neededBytes);
+            void *newBuffer = MEMAllocFromAllocator(sHbmTextAllocator, neededBytes);
             *(void **)mStringBuffer = newBuffer;
             if (newBuffer != NULL) *(u16 *)mStringBufferSize = neededBytes;
         }
@@ -1116,10 +1116,10 @@ extern "C" void AllocStringBuffer__Q36nw4hbm3lyt7TextBoxFUs(void *this_ptr, u16 
 /* nw4hbm::lyt::TextBox::FreeStringBuffer: frees the text box's string buffer
  * back to the HBM text allocator, then resets the buffer pointer and size. */
 extern "C" void FreeStringBuffer__Q36nw4hbm3lyt7TextBoxFv(void *this_ptr) {
-#define sTextAllocator lbl_8055DDF0
+#define sTextAllocator sHbmTextAllocator
     void **stringBuffer = (void **)((u8 *)this_ptr + 0xD4);
     if (*stringBuffer != NULL) {
-        MEMFreeToAllocator(lbl_8055DDF0, *stringBuffer);
+        MEMFreeToAllocator(sHbmTextAllocator, *stringBuffer);
         *stringBuffer = NULL;
         *(u16 *)((u8 *)this_ptr + 0xF8) = 0;
     }

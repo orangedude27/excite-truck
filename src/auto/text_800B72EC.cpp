@@ -863,7 +863,7 @@ extern "C" s32 isRemoteSpkChannelEnabled(void *arg0, s32 arg1);
 extern "C" MEMAllocator gHomeButtonAllocator;
 extern "C" MEMAllocator* gHomeButtonAllocatorPtr;
 extern "C" void* gHomeButton;
-extern "C" void* lbl_8055DDF0;
+extern "C" void* sHbmTextAllocator;
 extern "C" const char lbl_8031F4A4[];
 extern "C" const char lbl_8031F480[];
 extern "C" u32 sMultiArcResourceAccessorVTable[];
@@ -5410,18 +5410,17 @@ extern "C" s32 IPC_initHeap(void) {
 #undef gIpcErrorText
 }
 
-#pragma processor gekko
+#pragma scheduling 750
 extern "C" s32 fn_800BBEA4(IosDevice *arg0, s32 arg1, s32 *arg2, s32 arg3) {
-char *__repair_addr;
-
     const char *str = sdCardMessages;
     s32 r30 = 3;
-    s32 field10 = *(s32 *)((u8 *)arg0 + 0x10);
+    s32 cmd = arg1;
+    s32 field10 = arg0->field10;
     s32 res;
 
     if (sdLibHeap < 0) {
         res = (s32)0xC1000000;
-    } else if (*(s32 *)((u8 *)arg0 + 0x24) == 0) {
+    } else if (arg0->state == 0) {
         res = (s32)0xC1000000;
     } else {
         OSLockMutex(sdCardMutex);
@@ -5431,13 +5430,11 @@ char *__repair_addr;
         } else {
             sdCardBusy = 1;
             OSUnlockMutex(sdCardMutex);
-__repair_addr = (char *)((u8 *)arg0 + 0x24);
 
-
-            if (*(u32 *)(__repair_addr) == 1) {
+            if (arg0->state == 1) {
                 s32 sp18[6];
-                res = runSdCardCommand(*(s32 *)arg0, 7, 3, 2, 0, 0, 0, 0, 0, (s32)sp18, 0, 0);
-                *(s32 *)((u8 *)arg0 + 0x24) = 2;
+                res = runSdCardCommand(arg0->fd, 7, 3, 2, 0, 0, 0, 0, 0, (s32)sp18, 0, 0);
+                arg0->state = 2;
                 if (res == (s32)0xC1000003) {
                     res = 0;
                 } else if (res != 0) {
@@ -5453,7 +5450,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0x24);
                 sdCardBusy = 0;
                 res = (s32)0xC1000000;
             } else {
-                switch (arg1) {
+                switch (cmd) {
                 case 9:
                 case 10:
                     r30 = 3;
@@ -5467,7 +5464,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0x24);
                 case 0x29:
                     res = 0;
                     if (arg2 != 0) {
-                        res = IOS_Ioctl(*(s32 *)arg0, 0xC, 0, 0, (void *)sdIoctlBuffer, 4);
+                        res = IOS_Ioctl(arg0->fd, 0xC, 0, 0, (void *)sdIoctlBuffer, 4);
                         if (res != 0) {
                             OSReport(str + 0x5E8, res);
                         } else {
@@ -5479,12 +5476,12 @@ __repair_addr = (char *)((u8 *)arg0 + 0x24);
 
                 case 3:
                     res = 0;
-                    *arg2 = *(s32 *)((u8 *)arg0 + 0x10);
+                    *arg2 = arg0->field10;
                     sdCardBusy = 0;
                     goto end;
                 }
 
-                res = runSdCardCommand(*(s32 *)arg0, arg1, 3, r30, field10, 0, 0, 0, 0, (s32)arg2, 0, 0);
+                res = runSdCardCommand(arg0->fd, cmd, 3, r30, field10, 0, 0, 0, 0, (s32)arg2, 0, 0);
                 sdCardBusy = 0;
             }
         }
@@ -10006,7 +10003,7 @@ extern "C" u32 lbl_8055DD90;
                                                   *(u32 *)((u8 *)hbmResources + 0x24), 0),
                                0x20);
     gHomeButtonAllocatorPtr = &gHomeButtonAllocator;
-    lbl_8055DDF0 = &gHomeButtonAllocator;
+    sHbmTextAllocator = &gHomeButtonAllocator;
     homeButton = MEMAllocFromAllocator(&gHomeButtonAllocator, 0x758);
     if (homeButton != NULL) {
         if (homeButton != NULL) {
@@ -11680,7 +11677,7 @@ extern "C" f32 evaluateHermiteCurve(const void *keys, u32 keyCount, f32 time);
 
 extern "C" s32 materialNameEquals(const void *, const void *);
 extern "C" void AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink(void *, void *);
-extern "C" void *lbl_8055DDF0;
+extern "C" void *sHbmTextAllocator;
 extern "C" f32 lbl_80560E60;
 extern "C" char lbl_8031F168[];
 
@@ -11708,7 +11705,7 @@ void nw4hbm::lyt::AnimTransformBasic::SetResource(const nw4hbm::lyt::res::Animat
     *(void **)(self + 0x14) = 0;
     if (*(u16 *)(block + 0xC) != 0) {
         allocationSize = (u32)*(u16 *)(block + 0xC) << 2;
-        textureResources = (void **)MEMAllocFromAllocator((MEMAllocator *)lbl_8055DDF0, allocationSize);
+        textureResources = (void **)MEMAllocFromAllocator((MEMAllocator *)sHbmTextAllocator, allocationSize);
         *(void ***)(self + 0x14) = textureResources;
         if (textureResources != 0) {
             i = 0;
@@ -11730,7 +11727,7 @@ void nw4hbm::lyt::AnimTransformBasic::SetResource(const nw4hbm::lyt::res::Animat
     }
 
     allocationSize = (u32)*(u16 *)(block + 0xE) << 4;
-    records = (u8 *)MEMAllocFromAllocator((MEMAllocator *)lbl_8055DDF0, allocationSize);
+    records = (u8 *)MEMAllocFromAllocator((MEMAllocator *)sHbmTextAllocator, allocationSize);
     *(u8 **)(self + 0x18) = records;
     if (records != 0) {
         *(u16 *)(self + 0x1C) = *(u16 *)(block + 0xE);
