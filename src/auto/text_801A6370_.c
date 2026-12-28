@@ -579,9 +579,9 @@ extern "C" void startNextCameraMove(void *camera)
   data.vec[1] = *((const float *) (((char *) moveRec2) + 0x22));
   pz = *((const float *) (((char *) moveRec2) + 0x26));
   data.vec[2] = pz;
-  data.zero[0] = 0.0f;
-  data.zero[1] = 0.0f;
-  data.zero[2] = 0.0f;
+      data.zero[0] = sZeroConst;
+    data.zero[1] = sZeroConst;
+    data.zero[2] = sZeroConst;
   data.count = 0;
   invalidateIndex(&data.tag);
   ((Fn801A6C14Dispatch *) camera)->d21(matrix);
