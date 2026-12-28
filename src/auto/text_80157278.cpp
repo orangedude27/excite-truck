@@ -3347,7 +3347,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
     if (((BonusTrackerObj*)tracker)->v39() != 0) {
         pendingTotal = getBonusTrackerRecordCount(tracker) - 1;   // index of the last record
         {
-            s32 recordIndex = ((Fn8015889C*)tracker)->v23();
+            s32 recordIndex = ((BonusTrackerObj*)tracker)->v23();
             if (recordIndex == pendingTotal) {
                 atLastRecord = 1;
             }
