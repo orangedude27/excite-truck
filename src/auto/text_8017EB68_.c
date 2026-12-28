@@ -23,7 +23,7 @@ extern float constDefaultOvershoot;
 extern float constDefaultThrottleOvershoot;
 extern float constSpeedFloor;
 extern float gFfDeadbandWidth;
-extern float lbl_8055A334;
+extern float gFfTorqueGain;
 extern float lbl_8055A338;
 extern float lbl_8055A33C;
 extern float lbl_8055A340;
@@ -739,12 +739,12 @@ extern int isDebugModeEnabled(void);
 extern void RjoySetRumbleLevel(int, float, float);
 extern void rjoySetRumbleParamsNoop(int, float, float, float);
 extern void rjoySetAudioParamsNoop(int, float, float, float);
-extern float lbl_8055A334;
+extern float gFfTorqueGain;
 extern float gSteerSmoothing;
 #pragma push
 #pragma processor 750
 /* When the object is active (physics not ready, not in blocked modes), scales its stored rumble parameters and sends them to the rjoy layer; otherwise centers/resets that controller's rumble state. */ void updateRumbleParameters(void *obj) {
-    float scaleFactor = lbl_8055A334;
+    float scaleFactor = gFfTorqueGain;
     if (isPhysicsReady() == 0 && isReplayMode() == 0 && isDebugModeEnabled() == 0 &&
         *(unsigned char *)((char *)obj + 0x5C) && *(unsigned char *)((char *)obj + 0x350)) {
         float scaledBase = *(float *)((char *)obj + 0x30C) * scaleFactor;
@@ -925,7 +925,7 @@ void resetDriverBindings(void *arg0) {
     loadControlBinding((char *)v + 0x2AC, lbl_803320BC, v->soundId);
     loadControlBinding((char *)v + 0x2BC, lbl_803320B0, v->soundId);
     LoadFloatOption(v->soundId, lbl_8033209C, &gFfDeadbandWidth);
-    LoadFloatOption(v->soundId, lbl_8033208C, &lbl_8055A334);
+    LoadFloatOption(v->soundId, lbl_8033208C, &gFfTorqueGain);
     LoadFloatOption(v->soundId, lbl_80332078, &lbl_8055A338);
     LoadFloatOption(v->soundId, lbl_80332064, &lbl_8055A33C);
     LoadFloatOption(v->soundId, lbl_80332050, &lbl_8055A340);
@@ -1577,7 +1577,7 @@ extern int sprintf(char *, const char *, ...);
         loadControlBinding((char *)v + 0x2AC, lbl_803320BC, v->soundId);
         loadControlBinding((char *)v + 0x2BC, lbl_803320B0, v->soundId);
         LoadFloatOption(v->soundId, lbl_8033209C, &gFfDeadbandWidth);
-        LoadFloatOption(v->soundId, lbl_8033208C, &lbl_8055A334);
+        LoadFloatOption(v->soundId, lbl_8033208C, &gFfTorqueGain);
         LoadFloatOption(v->soundId, lbl_80332078, &lbl_8055A338);
         LoadFloatOption(v->soundId, lbl_80332064, &lbl_8055A33C);
         LoadFloatOption(v->soundId, lbl_80332050, &lbl_8055A340);
