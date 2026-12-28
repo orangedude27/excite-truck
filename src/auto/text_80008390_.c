@@ -21,7 +21,7 @@ extern u8 s_camerasMsgInited;
 extern u8 s_changeCarMsgInited;
 extern u8 s_pauseMsgInited;
 extern u8 s_restartMsgInited;
-extern u8 lbl_8055D38C;
+extern u8 s_exitMsgInited;
 extern u8 lbl_8055D38D;
 extern u8 lbl_8055D38E;
 extern u8 lbl_8055D38F;
@@ -373,9 +373,9 @@ void updateReplayOverlay(s32 inputAction) {
             initLocalizedMessage(&s_restartMsg, s_restartKey);
             s_restartMsgInited = 1;
         }
-        if ((s8)lbl_8055D38C == 0) {
+        if ((s8)s_exitMsgInited == 0) {
             initLocalizedMessage(&s_exitMsg, s_exitKey);
-            lbl_8055D38C = 1;
+            s_exitMsgInited = 1;
         }
         if ((s8)lbl_8055D38D == 0) {
             initLocalizedMessage(&s_basicOverlayMsg, s_basicOverlayKey);
