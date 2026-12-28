@@ -599,7 +599,7 @@ extern void resolveTrackMusicSelection(void);
     if (oldSelection != gTrackMusicSelection) resolveTrackMusicSelection();
 }
 
-extern long lbl_8055B67C;
+extern long gTrackMusicBlankName;
 extern signed char lbl_8055EEEC, lbl_8055EEED;
 /* Apply the pending track-music request: clear it, set up the requested song slot (-2/-1 are special IDs, otherwise index the song-path list), optionally reset the context's music buffer, and record the chosen song index. */ long applyTrackMusicRequest(void) {
     #define SELECTION       gTrackMusicSelection  /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
@@ -608,7 +608,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
     #define RESET_ON_RANDOM lbl_8055EEED  /* reset the context music buffer when randomized */
     #define EVENT_NAME_OUT  gEventNameKey  /* scene/event name output buffer */
     #define NO_EVENT        gInvalidContestName  /* "invalid_contest" */
-    #define BLANK_NAME      lbl_8055B67C  /* empty display name for the OFF/RANDOM slots */
+    #define BLANK_NAME      gTrackMusicBlankName  /* empty display name for the OFF/RANDOM slots */
     #define SONGS_PER_PAGE  10
     long request;
     long songIndex;
