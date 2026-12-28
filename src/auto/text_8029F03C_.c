@@ -1156,7 +1156,7 @@ check:
     params.values[4] = *(float *)((char *)request + 20);
     params.values[5] = *(float *)((char *)request + 24);
     params.effectId = *(int *)((char *)request + 0x28);
-    pEffect = (unsigned char *)findTrackEffectRecord(params.unk_0x1C);
+    pEffect = (unsigned char *)findTrackEffectRecord(params.effectId);
     if (pEffect != 0) {
         addEffectGlowToScreenFlash(pEffect, &params);
         if (pEffect[0x60] != 0)
