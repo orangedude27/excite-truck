@@ -23,7 +23,7 @@ extern "C" void ResourceAccessorVtable(void);
 extern const char sFileNameLytTextBox[];
 extern const char sAssertIdxLtVertexColorMax[];
 extern const char sAssertIdxLtAnimTargetVertexColorMax[];
-extern const char lbl_80320B5C[];
+extern const char sAssertTypeLtTextColorMaxGet[];
 extern const char lbl_80320B8C[];
 extern const char lbl_80320BC8[];
 extern const char lbl_80320B98[];
@@ -360,7 +360,7 @@ void GetTextColor__Q36nw4hbm3lyt7TextBoxCFUl(void *outColor, const void *textBox
     /* Copy one of a TextBox's two text colors (slot 0 or 1, at +0xD8) as four RGBA
        bytes into outColor; panics if colorIndex is not 0 or 1. */
     if (colorIndex >= 2) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B8C, 0x5f, lbl_80320B5C);
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320B8C, 0x5f, sAssertTypeLtTextColorMaxGet);
     }
     const u8 *colorSrc = (const u8 *)textBox + (colorIndex * 4);
     ((u8 *)outColor)[0] = colorSrc[0xD8];

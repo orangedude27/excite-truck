@@ -23,7 +23,7 @@ extern "C" void ResourceAccessorVtable(void);
 extern const char sFileNameLytTextBox[];
 extern const char sAssertIdxLtVertexColorMax[];
 extern const char sAssertIdxLtAnimTargetVertexColorMax[];
-extern const char lbl_80320B5C[];
+extern const char sAssertTypeLtTextColorMaxGet[];
 extern const char lbl_80320B8C[];
 extern const char lbl_80320BC8[];
 extern const char lbl_80320B98[];
