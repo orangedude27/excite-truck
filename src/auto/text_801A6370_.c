@@ -1,4 +1,4 @@
-//   SESSION LOG (newest first; the per-session notes below are historical):
+//   STATUS (consolidated; the contradictory per-session logs were condensed into HISTORY below):
 //   === CONSOLIDATED CURRENT STATE (latest session; supersedes every entry below) ===
 //   Harness bug persists: get_candidate, get_assembly and release_function all
 //   fail "missing target_function" (only that parameter is stripped; re-probed
