@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern void fn_8000D838(void *);
-extern int lbl_8055E408;
+extern int sFrameStepDtorRecord;
 extern int lbl_8055E410;
 extern int sFrameStepTimer[7];
 #pragma push
@@ -10,7 +10,7 @@ extern int sFrameStepTimer[7];
 #pragma opt_propagation off
 /* Static constructor: register the frame-step timer's destructor record, set its 0xFFFF0000 magic, and reset timer fields +0x10..+0x1C. */
 void initFrameStepTimerState(void) {
-#define sDtorRecord lbl_8055E408
+#define sDtorRecord sFrameStepDtorRecord
 #define sInitMagic lbl_8055E410
 #define sFrameStepTimerObj sFrameStepTimer
     register int zero asm("r0");
