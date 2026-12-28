@@ -122,7 +122,7 @@ extern s32 sScreenHeight;
 extern f32 sThousandFloatConst;
 extern f32 sFovConst;
 extern f32 lbl_805601E8;
-extern s32 lbl_802ED6D8[];
+extern s32 sSoundTestCommandIdTable[];
 extern s32 lbl_8055D370;
 extern s32 lbl_805601B0;
 extern char sTimeFormat[8];
@@ -158,7 +158,7 @@ static inline void IdList_Add(s32 *src) {
 }
 #define ID_PUSH(v) { s32 n_ = ID_LIST->count; ID_LIST->count = n_ + 1; ID_LIST->data[n_] = (v); }
 void buildSoundTestCommandIds(void) {
-    s32 *base = lbl_802ED6D8;
+    s32 *base = sSoundTestCommandIdTable;
     s32 i;
     s32 *p;
     ID_LIST->count = 0;
