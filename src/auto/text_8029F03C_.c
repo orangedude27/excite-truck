@@ -581,7 +581,7 @@ done:
     lo = (bPart & 0xFF) | ((gPart & 0xFF) << 8);
     packed = lo | hi;
     *(int *)(record + 0x4C) = packed;
-    *(int *)(record + 0x50) = obj->getProp(lbl_8055CB38, 1);
+    *(int *)(record + 0x50) = obj->getProp(kPropRepeatName, 1);
     vecArg3 = defaultVec;
     v3 = obj->getVec(lbl_8055CB40, vecArg3);
     *(float *)(record + 0x54) = v3.x;
