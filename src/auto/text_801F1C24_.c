@@ -1488,7 +1488,7 @@ void updateSpinningInstances(void *param, void *list) {
     }
 }
 #pragma pop
-extern int spinListVtable, spinEntryArrayAllocTag, lbl_8033AA24;
+extern int spinListVtable, spinEntryArrayAllocTag, spinListFullPanic;
 extern void noopArrayElementConstructor(void);
 #pragma pop
 extern int spinListAllocTag;
@@ -1496,7 +1496,7 @@ extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void *, int, int, int);
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern int spinListVtable, spinEntryArrayAllocTag, lbl_8033AA24;
+__declspec(section ".data") extern int spinListVtable, spinEntryArrayAllocTag, spinListFullPanic;
 #pragma processor 750
 void fn_801F3D34(void *arg0, int arg1, void *arg2) {
 char *__repair_addr;
@@ -1526,7 +1526,7 @@ __repair_addr = (char *)((char *)temp_r31 + 8);
     temp_f31 = *(float *)((char *)arg2 + 0x30);
     temp_r30 = *(int *)((char *)arg2 + 0x2C);
     if (*(int *)((char *)temp_r31 + 8) >= 0x10) {
-        Abend_Panic((const void *)&lbl_8033AA24);
+        Abend_Panic((const void *)&spinListFullPanic);
     }
     temp_r3 = *(void **)((char *)temp_r31 + 4);
     temp_r3 = (char *)temp_r3 + *(int *)((char *)temp_r31 + 8) * 0x18;
