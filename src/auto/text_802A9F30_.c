@@ -575,7 +575,7 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
 
 extern int gEntryPuffTextureId;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, sUnity;
-extern float sRampDownRate, sWavePhaseStep, sSparkAngleMax, lbl_80564A54;
+extern float sRampDownRate, sWavePhaseStep, sSparkAngleMax, sPuffAlphaMax;
 extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
 extern __declspec(section ".sdata2") const double lbl_80564A40;
 #pragma push
@@ -598,7 +598,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
   extern float sRampDownRate;
   extern float sWavePhaseStep;
   extern float sSparkAngleMax;
-  extern float lbl_80564A54;
+  extern float sPuffAlphaMax;
   extern float lbl_80564A58;
   extern float lbl_80564A5C;
   extern float lbl_80564A60;
@@ -680,7 +680,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
     sp70 = (double) (*((float *) (&frame.words[2])));
     sp78 = (double) (*((float *) (&frame.words[11])));
     sp80 = (double) (*((float *) (&frame.words[6])));
-    temp_f29 = lbl_80564A54;
+    temp_f29 = sPuffAlphaMax;
     sp88 = (double) (*((float *) (&frame.words[7])));
     temp_f30 = sFloatZero;
     sp90 = (double) (*((float *) (&frame.words[8])));
