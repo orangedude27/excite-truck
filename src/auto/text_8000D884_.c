@@ -13,6 +13,10 @@
 // returning clearIdentSlots; make_readable, polish_function, compile_and_diff,
 // get_candidate and release_function all still fail with "missing
 // target_function". facts_to_write and pages_to_check empty; no doc work pending.
+// Session 4: bug unchanged (get_function too). rename_symbol, read_data and
+// docs tools DO work: renamed lbl_802FC240 -> identInfoTagName (string
+// "IdentInfo") and updated the identinfo docs page (rev 3) to match. Next
+// agent with working tools: make_readable(clearIdentSlots, <current source>).
 
 extern int *identSlots; /* IdentInfo slot table: *it is the slot in use, entries of 0x18 */
 extern int identRecordCount;  /* IdentInfo: how many entries the resource table holds */
