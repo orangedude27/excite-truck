@@ -726,9 +726,11 @@ done:
 }
 extern int strcmp(const char *, const char *);
 /* Two adjacent 1-character .sdata strings, passed as the first argument of the
-   per-block dump format at gMemDebugStrings+0x394: sBlockMarkInternal ("") for an
-   allocated block still carrying the internal allocator label, sBlockMarkNormal
-   ("!") for every other block. */
+   per-block dump format at gMemDebugStrings+0x394: sBlockMarkInternal (a 4-byte
+   empty string, so the column stays blank) for an allocated block whose tag is
+   not the allocator's own label -- that label is the one at
+   gMemDebugStrings+0x5C, internalAllocLabel ("internal") -- and sBlockMarkNormal
+   ("!") for a free block or for one of the allocator's padding blocks. */
 extern char sBlockMarkInternal, sBlockMarkNormal;
 #pragma push
 #pragma opt_lifetimes on
