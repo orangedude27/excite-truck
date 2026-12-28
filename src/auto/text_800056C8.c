@@ -1704,7 +1704,6 @@ extern s32 handleGlobalKeyInput(void);
 }
 #pragma scheduling on
 #pragma cplusplus off
-/* Returns 1 if the active overlay for the given player is not the closure, post-race, or results overlay. */
 /* Returns 1 if the player's active HUD overlay is neither the closure, post-race, nor results overlay. */ s32 isGameplayOverlayActive(s32 playerIndex) {
     u32 activeOverlay = *(u32 *)((u8 *)&gOverlayManager + playerIndex * 0x10 + 0x10);
     s32 result = 0;
