@@ -21971,14 +21971,14 @@ send_reply:
 }
 
 extern void RFCOMM_DlcEstablishReq(void *, u8);
-extern char lbl_80319300[];
+extern char portParNegCnfLogStr[];
 /* RFCOMM port parameter negotiation confirm: logs when enabled, updates the port's negotiated MTU/control state, and starts DLC establishment if it was pending. */
 void PORT_ParNegCnf(void *p_mcb, u8 dlci, u16 mtu, u8 cl_type, u8 k) {
     void *p_port;
     u8 *port_cb;
     p_port = port_find_mcb_dlci_port(p_mcb, dlci);
     if (lbl_803C4828[0x414] >= 4)
-        ((void (*)(u32, void *, u8, u16, u8, u8))bteLogMsg4)(0x90003, lbl_80319300, dlci, mtu, cl_type, k);
+        ((void (*)(u32, void *, u8, u16, u8, u8))bteLogMsg4)(0x90003, portParNegCnfLogStr, dlci, mtu, cl_type, k);
     if (p_port == 0) return;
     port_cb = (u8 *)p_port;
     if (*((u8 *)p_mcb + 0x72) == 0) {

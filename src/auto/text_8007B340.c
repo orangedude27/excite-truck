@@ -3572,7 +3572,7 @@ extern void PORT_ParNegInd(void *mcb, u8 dlci, u16 mtu, u8 mode, u8 param);
 
 
 extern void RFCOMM_DlcEstablishReq(void *, u8);
-extern char lbl_80319300[];
+extern char portParNegCnfLogStr[];
 extern void PORT_ParNegCnf(void *p_mcb, u8 dlci, u16 mtu, u8 cl_type, u8 k);
 
 
