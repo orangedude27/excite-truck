@@ -748,7 +748,7 @@ void addTruckLight(void *queue, int light, const float *pos, unsigned int rgba, 
  * object of the light's name, the light's "color", "rad", "width", "height" and
  * "light_type" properties are read off the object, otherwise the passed-in colour and
  * a uniform size are used.  The colour is packed RGBA and appended via addTruckLight. */
-extern "C" void addTruckLightByName(void *truck, int effectEntry, int lightName, const Vec80295 *color, int unusedLightType, float *pos, float size) {
+extern "C" void addTruckLightByName(void *truck, int effectEntry, int lightName, const Vec3 *color, int unusedLightType, float *pos, float size) {
     class Props {
     public:
         virtual void v0();
