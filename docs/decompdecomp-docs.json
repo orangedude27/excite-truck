@@ -1785,12 +1785,12 @@
   },
   "gx-transform-records-per-draw-view-state-tokens": {
    "title": "GX transform records: per-draw view/state tokens",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-qwen4-p0-high-2",
    "file": "docs/gx-transform-records-per-draw-view-state-tokens.md",
-   "updated_at": 1798478100.3146775,
+   "updated_at": 1798478674.2107325,
    "open_to_agents": true,
-   "sha256": "d6776cceec3d7700c6273a53b197ba394b501872369777d08ed3ccebe39403e7",
+   "sha256": "45bb05f011eac7b0449de01661649ea0cb7a06dd5192f0bf0045fd20c9f7eac7",
    "cites": {
     "gxAllocTransformRecord": {
      "code": "",
@@ -1803,6 +1803,10 @@
     "gxSetDefaultLightDirection": {
      "code": "",
      "matched": false
+    },
+    "gxSetPendingTevColor1": {
+     "code": "",
+     "matched": true
     },
     "initGraphicsSubsystem": {
      "code": "",
