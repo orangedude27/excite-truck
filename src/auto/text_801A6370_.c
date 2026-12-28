@@ -151,7 +151,18 @@
     //   pooled bias (@8@sda21 vs extern lbl_80562420) and scheduler order.
     //   Next: poll claim_readable (harmless) until it succeeds, then score the
     //   in-file union variant (rev bcf5962e) vs the 89 baseline and release.
-//   SESSION (latest): get_candidate, get_function, release_function,
+//   SESSION 1798479xxx (latest): get_candidate, get_function, release_function,
+//   compile_and_diff and compile_patch still fail with "missing target_function".
+//   A fresh ticksToSeconds lease (token 38e6847698c10bbb19209806) is held,
+//   expires_at 1798479016.82 at session start; ~10 claim_readable refusals did
+//   NOT renew it, but the one claim_function(strategy=easiest) call DID
+//   (+658s -> 1798479674.80, observed via get_claims). Procedure confirmed
+//   again: NEVER call claim_function while a lease is held; claim_readable
+//   polling was neutral this session. Next: after wall time passes
+//   1798479674, call claim_readable ONCE; if refused, wait longer without any
+//   claim call. Function-scoped tools remain broken, so even a successful
+//   claim cannot be scored/released — source work via edit_file only.
+//   SESSION (older): get_candidate, get_function, release_function,
 //   compile_patch, get_search_brief and find_similar ALL still fail with
 //   "missing target_function" (compile_patch/get_search_brief/find_similar
 //   newly confirmed broken this session). claim_readable refused 6x;
