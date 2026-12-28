@@ -21,3 +21,7 @@ void initStateBlockFields(void) {
 }
 #pragma opt_propagation reset
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80013B88)(void) = initStateBlockFields;
+#pragma force_active reset
