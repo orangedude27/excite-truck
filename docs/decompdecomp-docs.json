@@ -3526,6 +3526,141 @@
     }
    }
   },
+  "scene-object-constructors-alloc-tags-and-scalar-deleting-des": {
+   "title": "Scene object constructors, alloc tags and scalar deleting destructors (main/auto/text_801F1C24_)",
+   "topic": "other",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/scene-object-constructors-alloc-tags-and-scalar-deleting-des.md",
+   "updated_at": 1798479991.2227323,
+   "open_to_agents": true,
+   "sha256": "0342e0c0eef90024e19224582eabd592d7895a98361a8d044c5aef5351ed9408",
+   "cites": {
+    "__dt__Q28PSSystem7SeqHeapFv_801F3460": {
+     "code": "",
+     "matched": true
+    },
+    "addWaveDrawEntry": {
+     "code": "",
+     "matched": true
+    },
+    "buildCameraBasis": {
+     "code": "",
+     "matched": true
+    },
+    "byteSwapSkyPlanes": {
+     "code": "",
+     "matched": true
+    },
+    "constructXFader": {
+     "code": "",
+     "matched": true
+    },
+    "createAmbientColor": {
+     "code": "",
+     "matched": true
+    },
+    "createAxisFacing": {
+     "code": "",
+     "matched": true
+    },
+    "createFacingTest": {
+     "code": "",
+     "matched": true
+    },
+    "createFlareSource": {
+     "code": "",
+     "matched": true
+    },
+    "createGenericObject": {
+     "code": "",
+     "matched": true
+    },
+    "createOptTerrain": {
+     "code": "",
+     "matched": true
+    },
+    "createPinkTriangle": {
+     "code": "",
+     "matched": true
+    },
+    "createPointFacing": {
+     "code": "",
+     "matched": true
+    },
+    "createScrollingObject": {
+     "code": "",
+     "matched": true
+    },
+    "createSky": {
+     "code": "",
+     "matched": true
+    },
+    "createSun": {
+     "code": "",
+     "matched": true
+    },
+    "createTurnSignalSpace": {
+     "code": "",
+     "matched": true
+    },
+    "createWater": {
+     "code": "",
+     "matched": true
+    },
+    "destroySky": {
+     "code": "",
+     "matched": true
+    },
+    "destroySpinList": {
+     "code": "",
+     "matched": true
+    },
+    "destroyXFader": {
+     "code": "",
+     "matched": true
+    },
+    "drawCameraFacingBillboards": {
+     "code": "",
+     "matched": true
+    },
+    "drawModelInstanceTree": {
+     "code": "",
+     "matched": true
+    },
+    "drawModelInstanceTreeUnrolled": {
+     "code": "",
+     "matched": true
+    },
+    "flareSourceByteSwap": {
+     "code": "",
+     "matched": true
+    },
+    "getTMHParamValueField": {
+     "code": "",
+     "matched": true
+    },
+    "setSkyFlag": {
+     "code": "",
+     "matched": true
+    },
+    "submitSpinTransforms": {
+     "code": "",
+     "matched": true
+    },
+    "sunByteSwap": {
+     "code": "",
+     "matched": true
+    },
+    "swapTwoDwordByteOrder": {
+     "code": "",
+     "matched": true
+    },
+    "updateSkyPlaneMask": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "shape-contact-probes-and-the-push-out-solver": {
    "title": "Shape contact probes and the push-out solver",
    "topic": "mechanics",

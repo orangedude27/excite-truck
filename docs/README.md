@@ -87,6 +87,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Options settings: the BOPT file format, the option table and typed readers](options-settings-the-bopt-file-format-the-option-table-and-t.md)
 - [PPCArch: Revolution SDK processor and FP register accessors](ppcarch-revolution-sdk-processor-and-fp-register-accessors.md)
 - [Radial blast impulses: the phob grid, blast falloff and external impulse entries](radial-blast-impulses-the-phob-grid-blast-falloff-and-extern.md)
+- [Scene object constructors, alloc tags and scalar deleting destructors (main/auto/text\_801F1C24\_)](scene-object-constructors-alloc-tags-and-scalar-deleting-des.md)
 - [Split-screen overlay drawing](split-screen-overlay-drawing.md)
 - [Spotter phrase table](spotter-phrase-table.md)
 - [Tagged debug heap: ring block layout, allocation sources, free thunks and the MemStream cursor](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
