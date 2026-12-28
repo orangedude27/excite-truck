@@ -10,7 +10,10 @@
 //   UNSCORED. When compile tools work: score it vs the 89/13-insn baseline
 //   (historical best score 200 on the pre-bcf5962 revision), then release.
 //   Its lease cannot be released while the bug persists (token
-//   44f6d7a90356b90350a3afcb, expires ~1798473900); it lapses on its own.
+//   44f6d7a90356b90350a3afcb, expires_at 1798472769 per get_claims); it
+//   lapses on its own. Re-confirmed again this session: claim_readable
+//   refuses while the lease is live; get_candidate/get_function/release_function
+//   still fail with "missing target_function".
 //   Do NOT edit the function blind: edit_file only guards matched functions
 //   and this one is open. (Latest session re-confirmed: get_candidate,
 //   get_function, get_assembly, polish_function and release_function ALL fail
