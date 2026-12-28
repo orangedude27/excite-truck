@@ -726,9 +726,6 @@ s32 noopSuccessStub(void) {
 // No-op stub in the HUD/race-timer callback cluster (beside checkCountdownTimerTrigger).
 void noopHudTimerCallback(void) { return; }
 
-/* checkCountdownTimerTrigger: when the current track/timer state is idle (forwardTimerStateToArenaMaster returns 0
- * for state[+0x1C]) and the counters at +0x18 and +0x14 are equal, trigger the
- * transition handled by drawCountdownTimer. */
 /* If the arena master's timer state is idle (forwardTimerStateToArenaMaster returns 0 for state[7]) and the counters at state[6]/state[5] match, invoke the countdown-timer renderer (drawCountdownTimer). */ void checkCountdownTimerTrigger(void) {
 #define s_gameState sRaceState
     if (forwardTimerStateToArenaMaster(((s32 *)s_gameState)[7]) == 0 &&
