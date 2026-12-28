@@ -4,7 +4,7 @@
 extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void *, void *);
 extern int sItemRegistryDtorNode;
-extern int lbl_8055E2D8;
+extern int sItemRegistrySentinel;
 /* Global item-list object: three-word header (entries pointer, count, capacity in bytes)
    followed by its inline entry storage. */
 typedef struct { void *entries; int count; int capacity; } ItemListHeader;
@@ -18,7 +18,7 @@ void initItemRegistry(void) {
        (entries -> inline storage at +12, capacity 0x10 bytes, count 0) and register
        destroyItemRegistryObject for global teardown. */
     fn_8000D838(&sItemRegistryDtorNode);
-    lbl_8055E2D8 = 0x7F000000;
+    sItemRegistrySentinel = 0x7F000000;
     sItemRegistry.entries = (char *)&sItemRegistry + 12;
     sItemRegistry.capacity = 0x10;
     sItemRegistry.count = 0;
