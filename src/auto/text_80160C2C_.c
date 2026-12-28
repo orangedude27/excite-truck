@@ -4,7 +4,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int sGlobalBufferDtorRecord;
-extern int lbl_8055E2C8;
+extern int sGlobalBufferCapacitySentinel;
 extern int gGlobalBufferDtorLink[];
 extern int gGlobalBufferObject[];
 extern void destroyGlobalBufferObject(void);
@@ -18,7 +18,7 @@ void initGlobalBufferObject(void) {
      * (data -> its +12 inline storage, count = 0, capacity = 0x14), and link it
      * into the global destructor chain with destroyGlobalBufferObject. */
     fn_8000D838(&sGlobalBufferDtorRecord);
-    lbl_8055E2C8 = 0xFFFF0000;
+    sGlobalBufferCapacitySentinel = 0xFFFF0000;
     *(void **)&gGlobalBufferObject = (char *)&gGlobalBufferObject + 12;
     *(int *)((char *)&gGlobalBufferObject + 8) = 0x14;
     *(int *)((char *)&gGlobalBufferObject + 4) = 0;
