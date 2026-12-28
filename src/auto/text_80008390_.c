@@ -20,7 +20,7 @@ extern s32 gReplayClock[2];
 extern u8 s_camerasMsgInited;
 extern u8 s_changeCarMsgInited;
 extern u8 s_pauseMsgInited;
-extern u8 lbl_8055D38B;
+extern u8 s_restartMsgInited;
 extern u8 lbl_8055D38C;
 extern u8 lbl_8055D38D;
 extern u8 lbl_8055D38E;
@@ -369,9 +369,9 @@ void updateReplayOverlay(s32 inputAction) {
             initLocalizedMessage(&s_pauseMsg, s_pauseKey);
             s_pauseMsgInited = 1;
         }
-        if ((s8)lbl_8055D38B == 0) {
+        if ((s8)s_restartMsgInited == 0) {
             initLocalizedMessage(&s_restartMsg, s_restartKey);
-            lbl_8055D38B = 1;
+            s_restartMsgInited = 1;
         }
         if ((s8)lbl_8055D38C == 0) {
             initLocalizedMessage(&s_exitMsg, s_exitKey);
