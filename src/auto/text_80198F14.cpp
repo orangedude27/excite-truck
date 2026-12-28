@@ -4727,16 +4727,17 @@ extern "C" void testCapsuleShapeContact(void *shapeNode) {
 extern "C" void debugDrawScaledTransformAxes(void*, u32, f32, f32, f32);
 #pragma scheduling invalid_target
 extern "C" void debugDrawCapsuleAxes(void* shape) {
-    /* Debug-draws a capsule shape's transform axes: yellow tint while its
-     * counter at +0x20 is below 1000, green afterwards. */
+    /* Debug-draw the capsule's transform axes: yellow while the counter at +0x20 is below
+     * 1000, green afterwards. The axes are scaled by the capsule's cross-section radius
+     * (+0x24) on X and Y and by its axis half-length (+0x28) on Z. */
     if (*(s32*)((u8*)shape + 0x20) < 1000) {
-        f32 halfExtentX = *(f32*)((u8*)shape + 0x24);
-        f32 halfExtentZ = *(f32*)((u8*)shape + 0x28);
-        debugDrawScaledTransformAxes(*(void**)((u8*)shape + 0xC), 0x40FFFF00, halfExtentX, halfExtentX, halfExtentZ);
+        f32 radius = *(f32*)((u8*)shape + 0x24);
+        f32 halfLength = *(f32*)((u8*)shape + 0x28);
+        debugDrawScaledTransformAxes(*(void**)((u8*)shape + 0xC), 0x40FFFF00, radius, radius, halfLength);
     } else {
-        f32 halfExtentX = *(f32*)((u8*)shape + 0x24);
-        f32 halfExtentZ = *(f32*)((u8*)shape + 0x28);
-        debugDrawScaledTransformAxes(*(void**)((u8*)shape + 0xC), 0x4000FF80, halfExtentX, halfExtentX, halfExtentZ);
+        f32 radius = *(f32*)((u8*)shape + 0x24);
+        f32 halfLength = *(f32*)((u8*)shape + 0x28);
+        debugDrawScaledTransformAxes(*(void**)((u8*)shape + 0xC), 0x4000FF80, radius, radius, halfLength);
     }
 }
 #pragma scheduling on
