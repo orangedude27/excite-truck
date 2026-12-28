@@ -1822,7 +1822,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(void *, s32);
 extern "C" void FreeAllChannel__Q46nw4hbm3snd6detail8SeqTrackFv(void *);
 extern "C" s32 getSeqPlayerTrack(s32 array, s32 index);
 extern "C" void OSReport(const char *, ...);
-extern u8 lbl_8055DE38;      /* MmlParser: printvar enabled flag */
+extern u8 sMmlPrintVarEnabled;      /* MmlParser: printvar enabled flag */
 extern char lbl_80559838[2]; /* "T" */
 extern char lbl_8055983C[2]; /* "G" */
 extern char lbl_80559840[2]; /* "" */
@@ -2040,7 +2040,7 @@ void MmlParser::CommandProc(MmlSeqTrack *track, u32 command, s32 arg1, s32 arg2)
         break;
 
       case 0xD6:
-        if (lbl_8055DE38)
+        if (sMmlPrintVarEnabled)
       {
         s16 *var = MmlGetVariablePtr(player, track, arg1);
         OSReport(str + 0x104, player, *(((u8 *) track) + 4), (arg1 >= 0x20) ? (lbl_80559838) : ((arg1 >= 0x10) ? (lbl_8055983C) : (lbl_80559840)), (arg1 >= 0x20) ? (arg1 - 0x20) : ((arg1 >= 0x10) ? (arg1 - 0x10) : (arg1)), arg1, ((0, (*var) & 0xFFFFFFFFFFFFFFFF)) & 0xFFFFu);
