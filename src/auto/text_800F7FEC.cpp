@@ -376,7 +376,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8SeqTrackFi(void* self, i
 
 #pragma pop
 
-extern "C" const char lbl_80324728[];
+extern "C" const char sChannelHCpp[];
 extern "C" const char sRemoteIndexBoundsMsg[];
 extern "C" const char lbl_8032477C[];
 extern "C" const char sRemoteIndexBoundsMsg2[];
@@ -415,7 +415,7 @@ struct SeqChannelObj_800F0E64 {
     void set74(int j, f32 v) {
         int ok = 0;
         if (j >= 0 && j < 4) ok = 1;
-        if (!ok) Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324728, 0xA5, sRemoteIndexBoundsMsg, j, 0, 4);
+        if (!ok) Panic__Q26nw4hbm2dbFPCciPCce(sChannelHCpp, 0xA5, sRemoteIndexBoundsMsg, j, 0, 4);
         s74[j] = v;
     }
     void set84(int j, f32 v) {
