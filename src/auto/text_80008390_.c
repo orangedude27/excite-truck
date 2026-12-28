@@ -22,7 +22,7 @@ extern u8 s_changeCarMsgInited;
 extern u8 s_pauseMsgInited;
 extern u8 s_restartMsgInited;
 extern u8 s_exitMsgInited;
-extern u8 lbl_8055D38D;
+extern u8 s_basicOverlayMsgInited;
 extern u8 lbl_8055D38E;
 extern u8 lbl_8055D38F;
 extern u8 lbl_8055D390;
@@ -377,9 +377,9 @@ void updateReplayOverlay(s32 inputAction) {
             initLocalizedMessage(&s_exitMsg, s_exitKey);
             s_exitMsgInited = 1;
         }
-        if ((s8)lbl_8055D38D == 0) {
+        if ((s8)s_basicOverlayMsgInited == 0) {
             initLocalizedMessage(&s_basicOverlayMsg, s_basicOverlayKey);
-            lbl_8055D38D = 1;
+            s_basicOverlayMsgInited = 1;
         }
         if ((s8)lbl_8055D38E == 0) {
             initLocalizedMessage(&s_advancedOverlayMsg, s_advancedOverlayKey);
