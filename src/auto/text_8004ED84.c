@@ -743,7 +743,7 @@ extern void *OSUTF8to32(void *, int *);
 extern void *OSUTF16to32(void *, int *);
 extern int OSUTF32toANSI(void);
 extern unsigned short OSUTF32toSJIS(int);
-extern int lbl_8055DA4C; // FixedPitch: the loaded font is fixed-pitch
+extern int sFontFixedPitch; // FixedPitch: the loaded font is fixed-pitch
 #pragma push
 #pragma use_lmw_stmw off
 /* Read the one character of a string the wide-encoding font parser handles.
@@ -806,7 +806,7 @@ void *ParseStringW(int encode, void *str, int *fontOut, int *codeOut, int unused
         font = (OSFontHeader *)fontDataAnsi;
         encode = OS_FONT_ENCODE_ANSI;
         code = ((unsigned char (*)(int))OSUTF32toANSI)(utf32);
-        if ((code == 0) || (lbl_8055DA4C != 0 &&
+        if ((code == 0) || (sFontFixedPitch != 0 &&
             (unsigned int)*(volatile int *)&utf32 <= 0x7F)) {
             code = OSUTF32toSJIS(*(volatile int *)&utf32);
             if (code != 0) {
