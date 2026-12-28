@@ -27,7 +27,7 @@ void truckEmptyTeardownHook(void *);
 void destroyCarObject(void *, int);
 void fn_80128668(void *); /* operator delete: MemFreeRing(ptr, 3) on a new'd object */
 void constructCarBase(void);
-void fn_80182074(void);
+void initVehicleFromSetup(void);
 void stampCarPhysicsTime(void);
 int truckEmptyResetHook(void *, int);
 extern char gLocalCarVTable[];
@@ -99,7 +99,7 @@ extern "C" void resetTruckFromSetup(void *self, void *initData) {
     SubobjectVTable *subobj;
     float zeroState;
 
-    fn_80182074();
+    initVehicleFromSetup();
     truckEmptyResetHook(self, *(int *)((char *)self + 0x1EC));
 
     subobj = (SubobjectVTable *)*(void **)((char *)self + 0x270C);

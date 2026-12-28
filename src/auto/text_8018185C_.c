@@ -578,7 +578,7 @@ extern char lbl_8055A3B8[], lbl_8055A3C0[], lbl_8055A3C8[];
 extern char lbl_8055A3D0[], lbl_8055A3D8[], lbl_8055A3E0[];
 extern unsigned char lbl_8055E4F7;
 extern void *memcpy(void *, const void *, unsigned int);
-void fn_80182074(void *arg0, void *arg1) {
+void initVehicleFromSetup(void *arg0, void *arg1) {
     unsigned char *a = (unsigned char *)arg0;
     register unsigned char *b = (unsigned char *)arg1;
     void *node;
@@ -957,7 +957,7 @@ extern "C" void fn_80182DF4(void *arg0) {
 #pragma cplusplus reset
 #pragma pop
 /* Empty stub (no operation). */
-/* Empty no-op hook in the car build sequence; called with (car object, car settings) from fn_80182074. */ void noopCarBuildHook(void) {
+/* Empty no-op hook in the car build sequence; called with (car object, car settings) from initVehicleFromSetup. */ void noopCarBuildHook(void) {
 
 }
 
@@ -2416,7 +2416,7 @@ extern "C" void fn_80189CB4(void *arg0, const void *arg1)
 }
 #pragma pop
 /* Empty stub (no operation). */
-/* Empty no-op hook in the car build sequence; called with (car object, car settings) from fn_80182074. */ void noopStub8018A088(void) {
+/* Empty no-op hook in the car build sequence; called with (car object, car settings) from initVehicleFromSetup. */ void noopStub8018A088(void) {
 
 }
 

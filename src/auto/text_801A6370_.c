@@ -229,7 +229,7 @@ void resetCarPoseAndInitCameraFields(void *object) {
         setCameraMoveRunning(camera);
 }
 #pragma opt_propagation reset
-extern void fn_80182074(void);
+extern void initVehicleFromSetup(void);
 extern void *getDeitySlot(int);
 extern void truckEmptyCameraStateHook(void *, int, float);
 #pragma scheduling invalid_target
@@ -238,7 +238,7 @@ void initCameraState(void *camera) {
     float zeroValue;
     float oneValue;
     int objectSlot;
-    fn_80182074();
+    initVehicleFromSetup();
     *(void **)((char *)camera + 0x2774) =
         getDeitySlot(*(int *)((char *)camera + 0x1EC));
     *(volatile unsigned char *)((char *)camera + 0x2740) = 0;

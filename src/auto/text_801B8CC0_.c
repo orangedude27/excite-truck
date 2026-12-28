@@ -507,7 +507,7 @@ extern float lbl_80562770;
 extern float lbl_80562774;
 extern float lbl_80562778;
 extern int lbl_8055A918;
-extern "C" void fn_80182074(void *, int);
+extern "C" void initVehicleFromSetup(void *, int);
 extern "C" void fn_801B8CC0(float *, int, int *, float *, float, float);
 extern "C" void MRModel_GetBoundingBoxArray(int, float *);
 #pragma dont_inline on
@@ -550,7 +550,7 @@ float __repair_top_1;
   float out1;
   float out2;
   *(((unsigned char *) arg0) + 0x275d) = (bits >> 12) & 1;
-  fn_80182074(arg0, arg1);
+  initVehicleFromSetup(arg0, arg1);
   frame.work.sp44[0] = lbl_80562750;
   frame.work.sp44[1] = lbl_80562750;
   frame.work.sp44[2] = lbl_80562768;
