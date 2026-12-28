@@ -903,7 +903,6 @@ extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *t
   result->data[9] = tableEntry[9] + (tableEntry[11] * width);
 }
 #pragma opt_lifetimes reset
-#pragma dont_inline computeEffectEmitParams
 extern "C" float randFloatBetween(float, float);
 extern int emitEffectEntryFullSpread(int, float *, float *);
 extern int emitEffectEntryJittered(int, float *, float *, float);
