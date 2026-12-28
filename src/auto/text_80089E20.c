@@ -3622,7 +3622,7 @@ extern int port_get_signal_changes();
 extern char portControlIndStr[];
 extern char portControlIndSignalsStr[];
 
-extern char lbl_80319454[];
+extern char portDlcReleaseIndStr[];
 
 /* ---- RFCOMM port pool names (port_rfc.c) ----------------------------------
  * rfc_cb is the RFCOMM control block at lbl_803C4828 (0x418 bytes, cleared by

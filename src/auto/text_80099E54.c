@@ -22216,7 +22216,7 @@ void PORT_LineStatusInd(void *mcb, u8 dlci, u8 line_status) {
     }
 }
 
-extern char lbl_80319454[];
+extern char portDlcReleaseIndStr[];
 /* Handles DLC release indication by resolving the port and notifying RFC that it closed. */
 void PORT_DlcReleaseInd(void *p_data, u8 id) {
     void *port;
@@ -22224,7 +22224,7 @@ void PORT_DlcReleaseInd(void *p_data, u8 id) {
 
     port = find_mcb();
     if (lbl_803C4828[0x414] >= 4)
-        bteLogMsg0(0x90003, lbl_80319454);
+        bteLogMsg0(0x90003, portDlcReleaseIndStr);
     if (port != 0)
         port_rfc_closed((struct t_port_info *)port, 0x13);
 }

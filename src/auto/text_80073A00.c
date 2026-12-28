@@ -3833,7 +3833,7 @@ extern char portControlIndSignalsStr[];
 extern void PORT_LineStatusInd(void *mcb, u8 dlci, u8 line_status);
 
 
-extern char lbl_80319454[];
+extern char portDlcReleaseIndStr[];
 
 /* ---- RFCOMM port pool names (port_rfc.c) ----------------------------------
  * rfc_cb is the RFCOMM control block at lbl_803C4828 (0x418 bytes, cleared by

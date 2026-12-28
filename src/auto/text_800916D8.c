@@ -3487,7 +3487,7 @@ extern int port_get_signal_changes();
 extern char portControlIndStr[];
 extern char portControlIndSignalsStr[];
 
-extern char lbl_80319454[];
+extern char portDlcReleaseIndStr[];
 void PORT_DlcReleaseInd(void *p_data, u8 id);
 
 /* ---- RFCOMM port pool names (port_rfc.c) ----------------------------------
