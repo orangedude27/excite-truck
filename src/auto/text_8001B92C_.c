@@ -12,10 +12,10 @@ extern void initMapMarkerRecord(void);
 extern void freeMapMarkerRecordIfAllocated(void);
 extern void freeMapMarkerRecordArray(void);
 extern void initUnsetValues(void);
-unsigned int sVec3Array[0x15 * 3];
-unsigned int sMapMarkerDtor[3];
-unsigned int sMapMarkerArray[0x10 * 5];
-unsigned int sUnsetValueArray[4 * 0x12];
+unsigned int sVec3Array[0x15 * 3] = { 0 };
+unsigned int sMapMarkerDtor[3] = { 0 };
+unsigned int sMapMarkerArray[0x10 * 5] = { 0 };
+unsigned int sUnsetValueArray[4 * 0x12] = { 0 };
 #pragma push
 #pragma pool_data on
 #pragma pool_strings off
