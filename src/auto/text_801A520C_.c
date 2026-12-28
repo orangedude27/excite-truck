@@ -609,14 +609,20 @@ extern "C" void claimWallContact(void *contactPtr, unsigned int wallKey, void *c
 #undef kFlip
 }
 #pragma opt_dead_assignments off
-extern "C" void checkTruckWallContact(void *arg0, unsigned int key) {
+/** Scan the truck's eight spring-wall contact slots for the reported wall: a free
+ * slot, or one the wall already holds, becomes the candidate, while any slot held
+ * by another wall is passed along as the held contact so claimWallContact can flip
+ * the new normal away from it. With no slot available, log "springwall: Out of
+ * walls!". Afterwards tell the truck subobject (vtable slot 12) about the zero
+ * vector action 0x3EA. */
+extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
     struct LocalCar {
         char pad0[0x270C];
         void *subobj;
         char pad1[0x2724 - 0x2710];
         WallContact contacts[8];
     };
-    LocalCar *car = (LocalCar *)arg0;
+    LocalCar *car = (LocalCar *)truck;
     float values[3];
     WallContact *candidate = 0;
     WallContact *other = 0;
@@ -625,18 +631,18 @@ extern "C" void checkTruckWallContact(void *arg0, unsigned int key) {
 
     for (i = 0; i < 8; i++) {
         wall = car->contacts[i].wall;
-        if (wall != 0 && wall != key) {
+        if (wall != 0 && wall != wallKey) {
             other = &car->contacts[i];
         }
-        if (candidate == 0 || candidate->wall != key) {
-            if (wall == key || wall == 0) {
+        if (candidate == 0 || candidate->wall != wallKey) {
+            if (wall == wallKey || wall == 0) {
                 candidate = &car->contacts[i];
             }
         }
     }
 
     if (candidate != 0) {
-        claimWallContact(candidate, key, arg0, other);
+        claimWallContact(candidate, wallKey, truck, other);
     } else {
         Abend_Log(lbl_80333C20, gFrameCount);
     }
