@@ -1867,29 +1867,34 @@ extern int __cntlzw(unsigned int);
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling on
-void fn_802491A8(const void *arg0)
+/* Draws the cup-select tile row: for each of the field24 slots it draws the cup model
+   (highlighted "tile_cup_s.art" for the selected index field28, otherwise "tile_cup.art"),
+   the track image and the country label ("FIJI" for slot 0, otherwise "MEXICO"), tinting
+   unselected art and text grey (0xC0202020); then eases the scroll offset field2C toward
+   the selected index field28 by 5% per frame. */
+void fn_802491A8(const void *widget)
 {
-  cupTileWidget *tile = (cupTileWidget *)arg0;
-  int obj;
-  int i;
+  cupTileWidget *tile = (cupTileWidget *)widget;
+  int cupModel;
+  int slot;
   int selected;
-  float temp;
+  float scroll;
 
-  for (i = 0; i < tile->field24; i++)
+  for (slot = 0; slot < tile->field24; slot++)
   {
-    float offset = 300.0f * ((float)i - tile->field2C) - 100.0f;
-    selected = (i == tile->field28);
+    float offset = 300.0f * ((float)slot - tile->field2C) - 100.0f;
+    selected = (slot == tile->field28);
     if (selected)
     {
-      obj = tile->field18;
+      cupModel = tile->field18;
     }
     else
     {
-      obj = tile->field1C;
+      cupModel = tile->field1C;
     }
-    drawPicture(obj, 0, (200.0f + offset) - getPictureWidth(obj, 0), 100.0f, 0.0f);
+    drawPicture(cupModel, 0, (200.0f + offset) - getPictureWidth(cupModel, 0), 100.0f, 0.0f);
     ((void (*)(s32, s32, float, float, float, float, float, s32))drawPictureScaled)(
-        tile->field20, i, 30.0f + offset, 70.0f, 0.0f, 140.0f, 140.0f,
+        tile->field20, slot, 30.0f + offset, 70.0f, 0.0f, 140.0f, 140.0f,
         selected ? -0x100 : (int)0xC0202020);
     {
       s32 *text = tile->field30;
@@ -1897,13 +1902,13 @@ void fn_802491A8(const void *arg0)
     }
     ((void (*)(float, float, s32, char *, ...))drawTextStyled)(
         (100.0f + offset) - 20.0f, -86.0f, (s32)tile->field30,
-        (i == 0) ? &lbl_8055BF08 : &lbl_8055BF00);
+        (slot == 0) ? &lbl_8055BF08 : &lbl_8055BF00);
   }
 
   {
     float target = (float)tile->field28;
-    temp = tile->field2C;
-    tile->field2C += (target - temp) * 0.05f;
+    scroll = tile->field2C;
+    tile->field2C += (target - scroll) * 0.05f;
   }
 }
 #pragma pop
