@@ -4699,7 +4699,7 @@ struct ShapeTransform {
 /* Capsule collider node header shared by the capsule queries in this unit. */
 struct CapsuleShapeNode {
     u8 pad00[0xC];
-    u8 *transform;              /* +0x0C: owner transform; +0x18 is its local Z axis, +0x24 its world position */
+    ShapeTransform *transform;  /* +0x0C: owner transform; +0x18 is its local Z axis, +0x24 its world position */
     u8 pad10[0x14];
     f32 radius;                 /* +0x24: contact radius, used as the probe range */
     f32 halfLength;             /* +0x28: half-length of the capsule's centre-axis segment */
