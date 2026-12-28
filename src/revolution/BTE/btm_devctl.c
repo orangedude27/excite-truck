@@ -838,7 +838,7 @@ void btm_vendor_specific_evt(UINT8 *p, UINT8 evt_len)
 {
 	tBTM_DEVCB *p_devcb = &btm_cb.devcb;
 
-	if (p_devcb->local_version.manufacturer != LMP_COMPID_ZEEVO) // ???
+	if (p_devcb->local_version.manufacturer != LMP_COMPID_ZEEVO) /* not a Zeevo controller */
 	{
 		BTM_TRACE(
 			EVENT,
