@@ -10,7 +10,7 @@ extern double atan2Thunk();
 extern void updateSunFlarePosition();
 extern void PSVECNormalize(void *, void *);
 extern void *operatorNew(int, void *);
-__declspec(section ".data") extern int lbl_8033A6A0[2];
+__declspec(section ".data") extern int scrollingAllocTag[2];
 __declspec(section ".data") extern int lbl_8033A710[2];
 #pragma push
 #pragma small_data off
@@ -341,7 +341,7 @@ void createWater(void) {
 /* Allocate an 8-byte "Scrolling" object and, if successful, set its vtable
  * pointer (lbl_8033A710) and clear its field at offset +4. */
 /* Create the Scrolling overlay object: allocate 8 bytes with the "Scrolling" resource tag, install the Scrolling vtable and clear its state word at +4. */ void createScrollingObject(void) {
-#define kScrollingTag lbl_8033A6A0
+#define kScrollingTag scrollingAllocTag
 #define kScrollingVTable lbl_8033A710
     void *scrolling;
     if ((scrolling = operatorNew(8, &kScrollingTag)) != 0) {
