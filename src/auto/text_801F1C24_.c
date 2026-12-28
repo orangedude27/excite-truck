@@ -904,7 +904,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
     extern void vec3Assign(float *,float *);
     extern void copyBillboardVertex(unsigned int *,unsigned int *);
     extern float lbl_80562F48, lbl_80562F50, lbl_80562F54, lbl_80562F58, lbl_80562F5C, lbl_80562F60, lbl_80562F64;
-    extern unsigned short lbl_802F9B20[6];
+    extern unsigned short billboardQuadIndices[6];
     extern float *setLightAttenuation(void *, float, float, float);
     extern unsigned int packRGBAColor(int,int,int,int);
     extern void noopVec3ElementInit(void *);
@@ -946,7 +946,7 @@ void *__dt__14CollisionSpaceFv_801F2E24(void *arg0, int arg1) {
         copyBillboardVertex(vertices[1],base);
         copyBillboardVertex(vertices[2],base);
         copyBillboardVertex(vertices[3],base);
-        *(struct BillboardIndices *)indices = *(struct BillboardIndices *)lbl_802F9B20;
+        *(struct BillboardIndices *)indices = *(struct BillboardIndices *)billboardQuadIndices;
         ((float *)vertices[3])[4]=u1;
         ((float *)vertices[1])[4]=u1;
         ((float *)vertices[3])[5]=v1;
