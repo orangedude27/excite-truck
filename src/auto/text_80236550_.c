@@ -7,7 +7,7 @@ extern int gTimerBaseMs;
 extern int gTimerSampleMs;
 extern float kMillisecondsPerSecond;
 extern double lbl_805636D8;
-extern char lbl_803408D8[];
+extern char sGTimeFloatPrecisionWarning[];
 int KERNEL_GetTimeMs(void);
 void updateTimerState(void);
 void Abend_Log(const char *, ...);
@@ -16,7 +16,7 @@ void initTimer(void);
 #pragma scheduling invalid_target
 /* Warn and auto-reset the game timer once its millisecond clock (current sample minus accumulated base) exceeds 1e7, before gTime's float representation loses precision. */ /* Warn and auto-reset the game timer once its millisecond clock (current sample minus accumulated base) exceeds 1e7, before gTime's float representation loses precision. */ void CheckGTimeFloatPrecision(void) {
     if (gTimerSampleMs - gTimerBaseMs > 0x989680) {
-        Abend_Log(lbl_803408D8);
+        Abend_Log(sGTimeFloatPrecisionWarning);
         initTimer();
     }
 }
