@@ -1665,11 +1665,6 @@ s32 isDspMode2Selected(void) {
 extern s32 handleGlobalKeyInput(void);
 /* Dispatch an input/event code: handled (1) via handleGlobalKeyInput/handlePopupEvent, else look up findContextLeagueIndex and send msg 0x3E8 to the player's HUD overlay handler. */ s32 dispatchInputEvent(s32 eventCode) {
     s32 result;
-    /* Dispatch an input/event code: report it handled (1) when the global key
-     * handler (handleGlobalKeyInput) or the UI popup handler (handlePopupEvent) consumes it;
-     * otherwise find its index in the table at sContextLeagueMap (findContextLeagueIndex) and
-     * send message 0x3E8 with that index to the current player's HUD overlay
-     * handler (dispatchPlayerOverlayHandler). */
     if (handleGlobalKeyInput() != 0) {
         result = 1;
     } else if (handlePopupEvent(eventCode) != 0) {
