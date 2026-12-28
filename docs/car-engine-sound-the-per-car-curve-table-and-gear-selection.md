@@ -7,8 +7,10 @@ Each active car owns one **0x34-byte engine-sound entry** in the global
 ([allocateCarEntryArray](../src/auto/text_801D1184_.c "[[allocateCarEntryArray]]")), every entry is zeroed by [initCarEntry](../src/auto/text_801D1184_.c "[[initCarEntry]]") (the eight
 floats at 0x4..0x20), the first float is reset by [zeroCarEntryValue](../src/auto/text_801D1184_.c "[[zeroCarEntryValue]]")
 ([resetCarEntries](../src/auto/text_801D1184_.c "[[resetCarEntries]]")) and the whole entry is filled from the car object by
-[fillCarEntry](../src/auto/text_801D1184_.c "[[fillCarEntry]]"), which drives the 6-float bundle at 0x4..0x20 through
-`fn_801819A0` and copies one more float to +0x30.
+[fillCarEntry](../src/auto/text_801D1184_.c "[[fillCarEntry]]") and its trampoline [fillCarEntryThunk](../src/auto/text_801D1184_.c "[[fillCarEntryThunk]]") (the iterator callback
+[fillCarEntryCallback](../src/auto/text_801D1184_.c "[[fillCarEntryCallback]]") walks the array). The array itself carries a 0x10-byte
+allocation header that [freeCarEntries](../src/auto/text_801D1184_.c "[[freeCarEntries]]") skips when freeing it, and it is
+allocated under the name string `carelemNameStr` ("carelem").
 
 Because `0x34` is exactly 13 floats, the entry can be read as `float entry[13]`
 and that is how the curve evaluator treats it:
@@ -24,6 +26,19 @@ and that is how the curve evaluator treats it:
 | [10] | floor of the curve value |
 | [11] | threshold between the two quadratics |
 | [12] | speed limit (peak) of the curve |
+
+## Building the table
+
+[fillCarEntry](../src/auto/text_801D1184_.c "[[fillCarEntry]]") takes the car object `gCarTable[carIndex]`, gathers three of its
+acoustic parameters (the floats at +0x2DC, +0x2E4 and +0x2E8) plus two more floats
+out of the car's tuning bundle at +0x32C, and passes them to
+[buildCarEngineSoundCurve](../src/auto/text_8018185C_.c "[[buildCarEngineSoundCurve]]") with a 1.25 scale (`carEntryBundleScale`) applied to
+the first. That helper packs the six scalars into a local array and calls
+[computeEngineSoundCurve](../src/auto/text_8018185C_.c "[[computeEngineSoundCurve]]"), which is where the coefficients above are actually
+computed: it normalises the RPM terms (5252.0f / value), clamps small divisors to
+1e-05f, derives the excess-range start as `y / 8000`, and writes the two
+quadratics as a slope plus a tangent line. [fillCarEntry](../src/auto/text_801D1184_.c "[[fillCarEntry]]") then copies one more
+float (source+0x390, the curve's speed limit) into entry[12]'s slot at +0x30.
 
 ## Evaluating the curve
 
@@ -50,7 +65,7 @@ samples the same curve table to build, for each gear, the speed interval
 by the car's gear ratios (`gCarTable[idx] + 0x32C`). `fn_801D183C` is the
 per-frame update: it compares the current rpm against the current gear's
 interval and steps the gear index up or down, holds a shift timer so a gear
-change cannot be made twice in quick succession, and finally sets the playback
+change cannot be made in quick succession, and finally sets the playback
 multiplier to `p->mul * gear[|gear| - 1].a`. `resetCarEngineSoundState` clears
 the dynamic half of that record between races so the car starts in first gear
 with no shift timer.
