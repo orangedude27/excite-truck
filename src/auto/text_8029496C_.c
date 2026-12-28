@@ -21,7 +21,7 @@ extern char truckLightQueue[];
 extern float lbl_80564518, lbl_8056452C, lbl_80564538, lbl_8056453C, lbl_80564540;
 extern char propLightTypeName[];
 extern char propColorName[8], propRadName[4], propWidthName[8], propHeightName[4];
-extern float lbl_8056451C, floatNegOne, float255;
+extern float minLightExtent, floatNegOne, float255;
 extern int queryCarEffectItemValue(int, int, int *);
 extern int sceneObjectMatchesName(int, int);
 extern void *getSceneObjectByName(int, int);
@@ -279,9 +279,9 @@ void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg
   }
   else
   {
-    __repair_u0_1 = lbl_8056451C;
+    __repair_u0_1 = minLightExtent;
     u1 = lbl_80564518;
-    v0 = lbl_8056451C;
+    v0 = minLightExtent;
     v1 = lbl_80564518;
     sp18[2][4] = __repair_u0_1;
     sp18[0][4] = __repair_u0_1;
@@ -406,7 +406,7 @@ void fn_80294ED4(void)
   spC8 = *((Vec80295 *) (((unsigned char *) temp_r3) + 0xC));
   DrawList_ResetAndBeginMode2(truckLightsTextureRef);
   temp_f29 = lbl_80564518;
-  temp_f30 = lbl_8056451C;
+  temp_f30 = minLightExtent;
   temp_f31 = lbl_80564540;
   var_r18 = (unsigned char *) truckLightQueue;
   temp_f25 = lbl_8056452C;
@@ -607,7 +607,7 @@ void fn_80294ED4(void)
   DrawList_RestoreNormalMode();
   DrawList_ResetAndBeginMode2(truckGlowTextureRef);
   temp_f29_2 = lbl_80564518;
-  temp_f28_2 = lbl_8056451C;
+  temp_f28_2 = minLightExtent;
   var_r14 = (unsigned char *) truckLightQueue;
   temp_f26_3 = lbl_8056452C;
   temp_f31_2 = lbl_8056453C;
@@ -779,7 +779,7 @@ extern "C" void addTruckLightByName(void *self, int a, int b, const Vec80295 *in
             base = obj->getFloat(propRadName,size);
             sx = obj->getFloat(propWidthName,floatNegOne);
             sy = obj->getFloat(propHeightName,floatNegOne);
-            if (sx <= lbl_8056451C || sy <= lbl_8056451C) { sy=base; sx=base; }
+            if (sx <= minLightExtent || sy <= minLightExtent) { sy=base; sx=base; }
             extra = obj->getInt(propLightTypeName,0);
         } else {
             unsigned char r,g,bl;
