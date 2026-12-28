@@ -1791,7 +1791,7 @@ extern int gWaveSpeedKeyU, gWaveSpeedKeyV;
  * 0x108-byte object at owner+4 (vtable gWaveEntryCollectionVTable, entry count at
  * +0x104), created on first use and registered with the material list. Each 16-byte
  * entry holds the model instance id (modelSpec+4), the draw object id (objectID),
- * and two wave floats -- 0 by default, or the low/high wave parameters of the
+ * and two wave speeds -- 0 by default, or the "u_speed"/"v_speed" floats of the
  * effect-parameter object named at modelSpec+0x2C, found via findParamObject.
  * drawFlaggedWaveModels later draws the flagged entries with those wave values. */
 extern "C" void addWaveDrawEntry(void *owner, int materialList, void *modelSpec, int objectID, int unusedFifth) {
