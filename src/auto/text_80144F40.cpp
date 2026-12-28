@@ -1378,7 +1378,7 @@ extern "C" void freeArrayWithCallback(s32, void *);
 }
 
 extern "C" char sEditOprectsName[];
-extern "C" char lbl_8032D124[];
+extern "C" char sEditingContextName[];
 extern "C" char sFieldMove[];
 extern "C" char sFieldResize[];
 extern "C" char sFieldScale[];
@@ -1387,7 +1387,7 @@ extern "C" char sFieldColorA[];
 extern "C" f32 lbl_8056160C;
 extern "C" f32 lbl_80561610;
 extern "C" char sEditOprectsName[];
-extern "C" char lbl_8032D124[];
+extern "C" char sEditingContextName[];
 extern "C" __declspec(section ".sdata") char dsaBufHeapName[];
 extern "C" __declspec(section ".sdata") char sFieldMove[];
 extern "C" __declspec(section ".sdata") char sFieldResize[];
@@ -1434,7 +1434,7 @@ extern "C" void fn_80146824(void *arg0) {
         data->recordsAgain = data->records;
     }
     owner->data = data;
-    Proxy *proxy = (Proxy *)operatorNew(0x18, lbl_8032D124);
+    Proxy *proxy = (Proxy *)operatorNew(0x18, sEditingContextName);
     if (proxy != 0) {
         Data *parent = owner->data;
         proxy->b = 0;
