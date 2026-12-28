@@ -33,6 +33,7 @@ void fn_801A324C(void*, s32, void*, f32, f32);
 }
 struct FAAVec { f32 x; f32 y; f32 z; };
 struct StageM33 { f32 m[3][3]; };
+struct StageV3 { f32 v[3]; };
 struct F7B10Vec { f32 x; f32 y; f32 z; };
 struct F7B10Obj {
     virtual void s8(); virtual void sC(); virtual void s10(); virtual void s14(); virtual void s18();
