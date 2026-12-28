@@ -64,7 +64,6 @@ extern struct TrackMusicPlayOrder {
 extern long gTrackMusicOrderCursor;
 extern long gGoallineSfx;
 extern long gTrackMusicResource;
-extern long gTrackMusicCurrentSong;
 extern long getRaceStateBlock();
 extern long gEventNameKey;
 extern char gInvalidContestName[];
