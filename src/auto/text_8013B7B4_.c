@@ -121,13 +121,9 @@ void fn_8013B950(void) {
         if (bestItem != 0) {
             if (*(int *)((char *)((struct Dummy *)getDeitySlotThunk(selected))->get() + 4) >
                 *(int *)((char *)bestItem + 4)) {
-                score = fn_801B2F90(selected, bestIndex);
-                rounded = score;
-                *(float *)sCatchupStatus = score;
+                sCatchupStatus[0] = fn_801B2F90(selected, bestIndex);
                 *(int *)((char *)sCatchupStatus + 0xc) = bestIndex;
-                *((u8 *)sCatchupStatus + 4) = (rounded < lbl_80561470);
-                *(int *)((char *)sCatchupStatus + 0xc) = bestIndex;
-                *((u8 *)sCatchupStatus + 4) = (rounded < lbl_80561470);
+                *((u8 *)sCatchupStatus + 4) = (sCatchupStatus[0] < lbl_80561470);
             }
         }
     }
@@ -158,6 +154,7 @@ void fn_8013BAE4(int arg0) {
     int spC;
     float sp8;
     volatile float *p;
+    volatile float *dst;
     float t0, t1, t2, t3;
     float vf;
     double v;
@@ -165,20 +162,25 @@ void fn_8013BAE4(int arg0) {
     int i;
     int n;
     *((unsigned char*)sCatchupStatus + 4) = 0;
-    fn_8013B7B4(sp10, arg0);
+    readCatchupParams(sp10, arg0);
     index = *(int*)((char*)getSceneState() + 0xC);
     getStageTableRow(&spC, &sp8, index);
-    p = (volatile float *)(sp10 + spC * 4);
-    t0 = p[0];
-    *(volatile float*)&lbl_8042F8B8[0] = t0 + sp8 * (p[4] - t0);
-    t3 = p[3];
+    p = sp10 + spC * 4;
+    dst = (volatile float *)lbl_8042F8B8;
+    t0 = p[4];
+    t1 = p[0];
+    dst[0] = t1 + sp8 * (t0 - t1);
+    t0 = p[5];
     t1 = p[1];
-    *(volatile float*)&lbl_8042F8B8[1] = t1 + sp8 * (p[5] - t1);
-    t2 = p[2];
-    *(volatile float*)&lbl_8042F8B8[2] = t2 + sp8 * (p[6] - t2);
-    v = t3 + sp8 * (p[7] - t3);
-    vf = (float)v;
-    *(volatile float*)&lbl_8042F8B8[3] = (float)v;
+    dst[1] = t1 + sp8 * (t0 - t1);
+    t0 = p[6];
+    t1 = p[2];
+    dst[2] = t1 + sp8 * (t0 - t1);
+    t0 = p[7];
+    t1 = p[3];
+    vf = (float)(t1 + sp8 * (t0 - t1));
+    dst[3] = vf;
+    vf = dst[3];
     if (vf < lbl_80561478) v = vf - lbl_8056147C;
     else v = lbl_8056147C + vf;
     i = (int)v;
