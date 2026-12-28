@@ -8721,125 +8721,101 @@ extern "C" void applySynthStages(s32 table, s32 out, s32 index, s32 mode) {
 }
 
 #pragma use_lmw_stmw on
-extern "C" void synthSampleBlock(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
-{
-  s32 s;
-  s32 *win = (s32 *) arg0;
-  s32 *c = (s32 *) arg1;
-  s16 *out = (s16 *) arg3;
-  s32 n = arg2;
-  
-  for (arg2 = 0; arg2 < 15; arg2++)
-  {
-    s64 a = 0;
-    s64 b = 0;
-    s32 r1;
-    s32 r2;
-    {
-      s32 s = win[n & 0x3FF];
-      b += ((s64) s) * c[8];
-      a += ((s64) s) * c[0];
-    }
-    {
-      s = win[(n + 0x3E0) & 0x3FF];
-      a += ((s64) s) * c[8];
-      b += ((s64) s) * (-c[0]);
-    }
-    {
-      s = win[(n + 0x60) & 0x3FF];
-      a += ((s64) s) * c[1];
-      b += ((s64) s) * c[9];
-    }
-    {
-      a += ((s64) s) * (-c[9]);
-      s32 s = win[(n + 0x380) & 0x3FF];
-      b += ((s64) s) * c[1];
-    }
-    {
-      s32 s = win[(n + 0x80) & 0x3FF];
-      a += ((s64) s) * c[2];
-      b += ((s64) s) * c[10];
-    }
-    {
-      s32 s = win[(n + 0x360) & 0x3FF];
-      a += ((s64) s) * c[10];
-      b += ((s64) s) * (-c[2]);
-    }
-    {
-      s32 s = win[(n + 0xE0) & 0x3FF];
-      a += ((s64) s) * c[3];
-      b += ((s64) s) * c[11];
-    }
-    {
-      s32 s = win[(n + 0x300) & 0x3FF];
-      a += ((s64) s) * (-c[11]);
-      b += ((s64) s) * c[3];
-    }
-    {
-      s32 s = win[(n + 0x100) & 0x3FF];
-      a += ((s64) s) * c[4];
-      b += ((s64) s) * c[12];
-    }
-    {
-      s32 s = win[(n + 0x2E0) & 0x3FF];
-      a += ((s64) s) * c[12];
-      b += ((s64) s) * (-c[4]);
-    }
-    {
-      s32 s = win[(n + 0x160) & 0x3FF];
-      a += ((s64) s) * c[5];
-      b += ((s64) s) * c[13];
-    }
-    {
-      s32 s = win[(n + 0x280) & 0x3FF];
-      a += ((s64) s) * (-c[13]);
-      b += ((s64) s) * c[5];
-    }
-    {
-      s32 s = win[(n + 0x180) & 0x3FF];
-      a += ((s64) s) * c[6];
-      b += ((s64) s) * c[14];
-    }
-    {
-      s32 s = win[(n + 0x260) & 0x3FF];
-      a += ((s64) s) * c[14];
-      b += ((s64) s) * (-c[6]);
-    }
-    {
-      s32 s = win[(n + 0x1E0) & 0x3FF];
-      a += ((s64) s) * c[7];
-      b += ((s64) s) * c[15];
-    }
-    {
-      s32 s = win[(n + 0x200) & 0x3FF];
-      a += ((s64) s) * (-c[15]);
-      b += ((s64) s) * c[7];
-    }
-    r2 = (long long) ((s32) (b >> 25));
-    r1 = (s32) (a >> 25);
-    if ((r1 >> 31) != (r1 >> 15))
-    {
-      r1 = (r1 >> 31) ^ 0x7FFF;
-    }
-    if ((r2 >> 31) != (r2 >> 15))
-    {
-      r2 = (r2 >> 31) ^ 0x7FFF;
-    }
-    if (arg4 == 0)
-    {
-      s32 j = arg2 * 2;
-      out[j] = r1;
-      out[0x3C - j] = r2;
-    }
-    else
-    {
-      out[arg2] = r1;
-      out[0x1E - arg2] = r2;
-    }
-    n++;
-    c += 16;
-  }
+extern "C" void synthSampleBlock(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 *win = (s32 *)arg0;
+    s32 *c = (s32 *)arg1;
+    s16 *out = (s16 *)arg3;
+    s32 n = arg2;
 
+    for (arg2 = 0; arg2 < 15; arg2++) {
+        s64 a, b;
+        a = b = 0;
+        s32 s;
+        s32 r1;
+        s32 r2;
+
+        s = win[n & 0x3FF];
+        a += (s64)s * c[0];
+        b += (s64)s * c[8];
+
+        s = win[(n + 0x3E0) & 0x3FF];
+        a += (s64)s * c[8];
+        b += (s64)s * (-c[0]);
+
+        s = win[(n + 0x60) & 0x3FF];
+        a += (s64)s * c[1];
+        b += (s64)s * c[9];
+
+        s = win[(n + 0x380) & 0x3FF];
+        a += (s64)s * (-c[9]);
+        b += (s64)s * c[1];
+
+        s = win[(n + 0x80) & 0x3FF];
+        a += (s64)s * c[2];
+        b += (s64)s * c[10];
+
+        s = win[(n + 0x360) & 0x3FF];
+        a += (s64)s * c[10];
+        b += (s64)s * (-c[2]);
+
+        s = win[(n + 0xE0) & 0x3FF];
+        a += (s64)s * c[3];
+        b += (s64)s * c[11];
+
+        s = win[(n + 0x300) & 0x3FF];
+        a += (s64)s * (-c[11]);
+        b += (s64)s * c[3];
+
+        s = win[(n + 0x100) & 0x3FF];
+        a += (s64)s * c[4];
+        b += (s64)s * c[12];
+
+        s = win[(n + 0x2E0) & 0x3FF];
+        a += (s64)s * c[12];
+        b += (s64)s * (-c[4]);
+
+        s = win[(n + 0x160) & 0x3FF];
+        a += (s64)s * c[5];
+        b += (s64)s * c[13];
+
+        s = win[(n + 0x280) & 0x3FF];
+        a += (s64)s * (-c[13]);
+        b += (s64)s * c[5];
+
+        s = win[(n + 0x180) & 0x3FF];
+        a += (s64)s * c[6];
+        b += (s64)s * c[14];
+
+        s = win[(n + 0x260) & 0x3FF];
+        a += (s64)s * c[14];
+        b += (s64)s * (-c[6]);
+
+        s = win[(n + 0x1E0) & 0x3FF];
+        a += (s64)s * c[7];
+        b += (s64)s * c[15];
+
+        s = win[(n + 0x200) & 0x3FF];
+        a += (s64)s * (-c[15]);
+        b += (s64)s * c[7];
+
+        r1 = (s32)(a >> 25);
+        r2 = (s32)(b >> 25);
+        if ((r1 >> 31) != (r1 >> 15)) {
+            r1 = (r1 >> 31) ^ 0x7FFF;
+        }
+        if ((r2 >> 31) != (r2 >> 15)) {
+            r2 = (r2 >> 31) ^ 0x7FFF;
+        }
+        if (arg4 == 0) {
+            out[arg2 << 1] = r1;
+            out[0x3C - (arg2 << 1)] = r2;
+        } else {
+            out[arg2] = r1;
+            out[0x1E - arg2] = r2;
+        }
+        n++;
+        c += 16;
+    }
 }
 #pragma use_lmw_stmw on
 extern "C" void synthSamplePair(s32 *tbl, s32 *coef, u32 idx, s16 *out, u32 mask, s32 flag) {
@@ -10125,6 +10101,11 @@ extern "C" void fn_800CEF60(void *, void *, s32);
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
+static char s_hbmbase_file[0x4C] = "HBMBase.cpp";
+static char s_hbmbase_assert_msg[0x34] = "NW4HBM:Failed assertion mpMemorySoundArchive";
+static char s_hbmbase_setup_msg[0xC60] = "Cannot setup MemorySoundArchive";
+static char s_hbmbase_layout_msg[0x28] = "NW4HBM:Failed assertion mpLayoutName";
+static char s_hbmbase_anime_msg[] = "NW4HBM:Failed assertion mpAnimeName";
 /* Home Button sound bring-up (HBMBase.cpp): create the HBM frame heap over heapBuffer
  * and point the shared gHbmAllocator at it, make sure the AI/tracker subsystem is
  * running, start nw4hbm's sound system, then allocate and construct the
@@ -10132,9 +10113,6 @@ extern "C" void fn_800CEF60(void *, void *, s32);
  * gHomeButton singleton (+0x5C8) before handing it to the archive player setup.
  * Panics when the archive cannot be allocated or set up. */
 extern "C" void HBMBase_setupMemorySoundArchive(s32 soundArchiveData, void *heapBuffer, u32 heapSize) {
-    static char s_hbmbase_file[0x4C] = "HBMBase.cpp";
-    static char s_hbmbase_assert_msg[0x34] = "NW4HBM:Failed assertion mpMemorySoundArchive";
-    static char s_hbmbase_setup_msg[] = "Cannot setup MemorySoundArchive";
     void *homeButton;
     void *archive;
 
@@ -11928,51 +11906,48 @@ extern "C" void setPaneManagerDrawInfo(void *paneManager, void *drawInfo) {
 #pragma readonly_strings off
 extern "C" void fn_800C7774(u8 *self)
 {
-    const char *file = (const char *)lbl_8031D840;
+    static char s_file[0xCE0] = "HBMBase.cpp";
+    static char s_msg1[0x28] = "NW4HBM:Failed assertion mpLayoutName";
+    static char s_msg2[] = "NW4HBM:Failed assertion mpAnimeName";
     char *start = *(char **)(*(u8 **)(self + 4) + 0xC);
-    char *p = start;
     s32 len1 = 0;
     u32 len2;
     s32 count;
     s32 i;
-    u8 *q;
     void *buf;
 
-    while (*p != 0) {
-        if (*p == ',') break;
+    while (start[len1] != 0) {
+        if (start[len1] == ',') break;
         len1++;
-        p++;
     }
     buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len1 + 1);
     *(void **)(self + 0xA4) = buf;
-    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x318, file + 0xCE0);
+    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x318, s_msg1);
     strncpy(*(char **)(self + 0xA4), start, len1);
     (*(char **)(self + 0xA4))[len1] = 0;
-    start = start + ((len1) + 1);
+    start = start + (len1 + 1);
 
     len2 = 0;
-    p = start;
-    while (*p != 0) {
-        if (*p == ',') break;
+    while (start[len2] != 0) {
+        if (start[len2] == ',') break;
         len2++;
-        p++;
     }
     buf = MEMAllocFromAllocator(gHomeButtonAllocatorPtr, len2 + 1);
     *(void **)(self + 0xA8) = buf;
-    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(file, 0x322, file + 0xD08);
+    if (buf == 0) Panic__Q26nw4hbm2dbFPCciPCce(s_file, 0x322, s_msg2);
     strncpy(*(char **)(self + 0xA8), start, len2);
     (*(char **)(self + 0xA8))[len2] = 0;
     start += len2;
 
-    i = 0;
     count = 0;
-    q = self;
-    for (; start[i] != 0; i++) {
+    for (i = 0; start[i] != 0; i++) {
         if (start[i] == ',') {
-            if (start[i + 1] == '1') *(s32 *)(q + 0x94) = 1;
-            else *(s32 *)(q + 0x94) = 0;
+            if (start[i + 1] == '1') {
+                *(s32 *)(self + count * 4 + 0x94) = 1;
+            } else {
+                *(s32 *)(self + count * 4 + 0x94) = 0;
+            }
             count++;
-            q += 4;
         }
     }
     *(s32 *)(self + 8) = count;
