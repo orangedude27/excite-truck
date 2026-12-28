@@ -1507,7 +1507,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
     extern const char roSoundInstanceManagerFile72[];
     extern const char roNullPtrMsg72[];
     extern const char roLinkListFile1F1[];
-    extern const char lbl_803259C0[];
+    extern const char roFailedAssertIsEmpty1F1[];
     extern const char roLinkListFile23D[];
     extern const char roNullPtrMsg23D[];
     extern const char lbl_803259B4[];
@@ -1576,7 +1576,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
             goto allocation_done;
         }
         if (*(s32 *)((u8 *)manager + 4) == 0) {
-            PANIC(roLinkListFile1F1, 0x1F1, lbl_803259C0);
+            PANIC(roLinkListFile1F1, 0x1F1, roFailedAssertIsEmpty1F1);
         }
         node = *(u8 **)((u8 *)manager + 8);
         if (node == 0) {
