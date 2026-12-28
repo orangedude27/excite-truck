@@ -30,7 +30,7 @@ extern u8 lbl_8055D391;
 extern u32 cacheGeneration;
 extern s32 sLabelFormat;
 extern s32 lbl_805589E0;
-extern s32 lbl_805589E4;
+extern s32 sTitleKey;
 extern f32 sSixHundredFloatConst;
 extern f32 sFourHundredFloatConst;
 extern double lbl_805601C8;
@@ -436,11 +436,11 @@ void updateReplayOverlay(s32 inputAction) {
         if (isPhysicsReady() != 0) {
             if (gReplayClock[1] % 1000 < 500) {
                 check_entry(&s_pauseTitleMsg);
-                setUiText(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_pauseTitleMsg.text);
+                setUiText(gReplayOverlay, &sTitleKey, &lbl_805589E0, s_pauseTitleMsg.text);
             }
         } else {
             check_entry(&s_playTitleMsg);
-            setUiText(gReplayOverlay, &lbl_805589E4, &lbl_805589E0, s_playTitleMsg.text);
+            setUiText(gReplayOverlay, &sTitleKey, &lbl_805589E0, s_playTitleMsg.text);
         }
 
         /* Show the camera action the pad is currently mapped to (left/right swap in a
