@@ -21,7 +21,7 @@ static inline void *fn_801CD970_v1(void *obj, s32 arg) { return ((Dummy_801CD970
 static inline void *fn_801CD970_v3(void *obj, const char *arg) { return ((Dummy_801CD970 *)obj)->v3(arg); }
 #pragma cplusplus reset
 extern f32 sStatOneFloat;
-extern f32 lbl_805629FC;
+extern f32 sStatZeroFloat;
 extern f32 lbl_80562A08;
 
 #define STAT_HANDLER_LAYOUT_MOVED_UP
@@ -713,7 +713,7 @@ void fillResultPanelText(void *panel, void *statKey) {
         *(f32 *)(obj + idx * 16 + 0x2FC) = g * *(f32 *)(obj + 4);
     }
     {
-        register f32 one = lbl_805629FC;
+        register f32 one = sStatZeroFloat;
         f32 zero = sStatOneFloat;
         *(f32 *)(obj + 0x34C) = one;
         *(f32 *)(obj + 0x348) = zero;
@@ -819,7 +819,7 @@ void resetStatHandler(void *object) {
     index = 0;
     handler->freeList = (void *)index;
     memset(handler->nodes, index, sizeof(handler->nodes));
-    zero = lbl_805629FC;
+    zero = sStatZeroFloat;
     invalidIndex = -1;
     one = sStatOneFloat;
     unsetValue = lbl_80562A08;
@@ -999,7 +999,7 @@ extern void *memset(void *, int, unsigned long);
     handler->pendingPlace = index;
     unset = lbl_80562A08;
     handler->newCount = index;
-    zero = lbl_805629FC;
+    zero = sStatZeroFloat;
     handler->newEntry = -1;
     one = sStatOneFloat;
     handler->unknown2B4 = -1;
@@ -1623,7 +1623,7 @@ done:
 }
 
 extern char lbl_80337D90[];
-extern f32 lbl_805629FC;
+extern f32 sStatZeroFloat;
 #pragma push
 #pragma processor 750
 #pragma scheduling invalid_target
@@ -1668,7 +1668,7 @@ extern "C" void pushAwardsRaceTime(int playerIndex, int pushEnabled, f32 raceTim
     carRecord = ((u8 *(*)(s32))getCarRecord)(playerIndex);
     if (carRecord[0] == 0 || pushEnabled == 0)
         goto done;
-    if (awards->value < lbl_805629FC) {
+    if (awards->value < sStatZeroFloat) {
         statTypeBase = 0x20000;
         statType = statTypeBase + 0x507;
         slotIndex = 0;
@@ -1708,7 +1708,7 @@ done:
 #pragma cplusplus reset
 #pragma pop
 
-extern f32 sStatOneFloat, sThreeFloat, lbl_805629FC, lbl_80562A10, lbl_80562A14, lbl_80562A18;
+extern f32 sStatOneFloat, sThreeFloat, sStatZeroFloat, lbl_80562A10, lbl_80562A14, lbl_80562A18;
 extern s32 lbl_802F9930[3];
 __declspec(section ".sdata") extern char lbl_8055AB38[];
 extern f32 readFrameTime(void);
@@ -1789,9 +1789,9 @@ render_item:
             blend = record0->field10 + (lbl_80562A18 - (record0->field4 + record0->field10));
             
             clamp = sStatOneFloat;
-            clamp = (clamp < ((value - lbl_805629FC) / lbl_80562A0C)) ? clamp : ((value - lbl_805629FC) / lbl_80562A0C);
-            clamp = (clamp > lbl_805629FC) ? clamp : lbl_805629FC;
-            blend = blend + (clamp * (lbl_805629FC - blend));
+            clamp = (clamp < ((value - sStatZeroFloat) / lbl_80562A0C)) ? clamp : ((value - sStatZeroFloat) / lbl_80562A0C);
+            clamp = (clamp > sStatZeroFloat) ? clamp : sStatZeroFloat;
+            blend = blend + (clamp * (sStatZeroFloat - blend));
             if (record0 != 0) {
                 typedef struct { s32 a; s32 b; } Pair8;
                 local0.field0 = record0->field0;
@@ -1944,7 +1944,7 @@ void initStatBlockFields(s32 arg0) {
     *(void **)((char *)arg0 + 0x10) = createSoundObject((void *)(base + 0x528), 1);
     *(void **)((char *)arg0 + 0x14) = createSoundObject((void *)(base + 0x53c), 1);
     one = sStatOneFloat;
-    zero = lbl_805629FC;
+    zero = sStatZeroFloat;
     *(s32 *)arg0 = 0;
     *(f32 *)((char *)arg0 + 4) = zero;
     *(s32 *)((char *)arg0 + 0x18) = 0;
