@@ -55,8 +55,8 @@ extern f32 getPictureHeight(s32, s32);
 
 /* ---- gText: the 'GETX' font texture blocks and the cache they are held in ----
  * Readable aliases; the game's own symbols keep their placeholder names. */
-#define gTexMessages lbl_80340440    /* gText's block of message strings */
-#define gTexFontNameTag lbl_80340440 /* its first string, "font name": tag the name copies are allocated under */
+#define gTexMessages gTextMessages    /* gText's block of message strings */
+#define gTexFontNameTag gTextMessages /* its first string, "font name": tag the name copies are allocated under */
 #define gTexExtension lbl_8055B9D4   /* ".tex" */
 /* Offsets into the same string block, used by the inline-art table loader
  * (loadArtSetRecords): the value file it reads and the two per-entry keys. */
@@ -67,7 +67,7 @@ extern f32 getPictureHeight(s32, s32);
 #define GTEX_NAME_LEN 0x40           /* room a cache slot reserves for a font name copy */
 #define freeRingAllocObject fn_80128668 /* frees a ring-allocated C++ object: MemFreeRing(obj, source 3) */
 
-/* Messages inside the string block at lbl_80340440. */
+/* Messages inside the string block at gTextMessages. */
 enum {
     GTEX_MSG_BAD_VERSION = 0xE4,    /* gText: Font "%s" has bad version %d */
     GTEX_MSG_NULL_FONT = 0x108,     /* gText: Null font %s! */
@@ -201,7 +201,7 @@ extern char gFontTrackerAllocTag[];
 extern s32 stricmp(const char *, const char *);
 extern void *operatorNewArray(s32, const char *);
 extern char *strcpy(char *, const char *);
-extern char lbl_80340440[];
+extern char gTextMessages[];
 extern void releaseTextureRef(void *);
 extern void releaseResource(void *);
 extern void freeNewArrayBlock(void *);
