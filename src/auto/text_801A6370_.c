@@ -1,4 +1,16 @@
 //   Session log (condensed; latest first):
+//   - This session: claim_readable handed out TIDY A FILE
+//     src/auto/text_801293B4_.c (linked, 6/6 matched, all functions already
+//     named + commented; only leftover fixes were a duplicated comment above
+//     writeAXDmaBuffer, a stale 'sAXDspInitFlag' comment inside
+//     setAXDspInitDone, and the mid-file 'extern void *sAXDspInitDone;').
+//     Probe edit REJECTED by the same pre-existing whole-game link failure
+//     (multiply-defined '__DVDHandleFatalCommandResult'/'fn_80035C64'/... in
+//     text_80039424.o) and undone; no linked-unit edit can land. Trim recipe
+//     re-verified still current on the docs page (rev 4). Earlier lease
+//     vfPathSplitDriveAndName expired and the queue advanced on its own.
+//     USER ACTION still required: apply the two-file trim together outside
+//     the guard. Function-scoped tools still fail 'missing target_function'.
 //   - Latest session: claim_readable handed out TIDY A FILE
 //     src/auto/text_802445FC_.c (7/7 matched, every function already
 //     readable/aliased; only leftovers are comment dedup and an unused
