@@ -1681,7 +1681,7 @@ extern "C" f32 BonusTracker_updateFromPlayer(void* tracker, void* player) {
 extern "C" s32 getBonusTrackerRecordCount(void* tracker) {
     // Returns how many 0x38-byte records the bonus tracker's list holds (field 0x0C);
     // callers use count - 1 as the index of the last record.
-    return ((Fn8015889C*)tracker)->mCount;
+    return ((BonusTrackerObj*)tracker)->mCount;
 }
 
 /* One step of a bonus tracker on a frame that emits nothing: once the progress
