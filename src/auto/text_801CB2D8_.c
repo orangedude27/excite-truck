@@ -713,14 +713,14 @@ void fillResultPanelText(void *panel, void *statKey) {
         *(f32 *)(obj + idx * 16 + 0x2FC) = g * *(f32 *)(obj + 4);
     }
     {
-        register f32 one = sStatZeroFloat;
-        f32 zero = sStatOneFloat;
-        *(f32 *)(obj + 0x34C) = one;
-        *(f32 *)(obj + 0x348) = zero;
-        *(f32 *)(obj + 0x350) = one;
-        *(f32 *)(obj + 0x354) = one;
+        register f32 zeroVal = sStatZeroFloat;
+        f32 oneVal = sStatOneFloat;
+        *(f32 *)(obj + 0x34C) = zeroVal;
+        *(f32 *)(obj + 0x348) = oneVal;
+        *(f32 *)(obj + 0x350) = zeroVal;
+        *(f32 *)(obj + 0x354) = zeroVal;
         if (!valid) {
-            *(f32 *)(obj + 0x350) = one + sTwentyFloat * *(f32 *)(obj + 4);
+            *(f32 *)(obj + 0x350) = zeroVal + sTwentyFloat * *(f32 *)(obj + 4);
         }
     }
     advanceAnimPlayer(*(s32 *)(obj + 8));
