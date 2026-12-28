@@ -27,6 +27,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Inline art in text: the gArtSetRecords escape-sequence table](inline-art-in-text-the-gartsetrecords-escape-sequence-table.md)
 - [JumpCam feedback SFX system](jumpcam-feedback-sfx-system.md)
 - [Locale and on-screen text formatting: languages, message table, number/time/ordinal formatting](locale-and-on-screen-text-formatting-languages-message-table.md)
+- [Main game loop: session lifecycle, frame poll loop and the scene loop](main-game-loop-session-lifecycle-frame-poll-loop-and-the-sce.md)
 - [Material node pool and per-object particle queues](material-node-pool-and-per-object-particle-queues.md)
 - [Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)](material-sets-and-object-spawners-objectsetplacer-objectplac.md)
 - [Option value string parsing](option-value-string-parsing.md)

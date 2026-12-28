@@ -2171,6 +2171,121 @@
     }
    }
   },
+  "main-game-loop-session-lifecycle-frame-poll-loop-and-the-sce": {
+   "title": "Main game loop: session lifecycle, frame poll loop and the scene loop",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/main-game-loop-session-lifecycle-frame-poll-loop-and-the-sce.md",
+   "updated_at": 1798475385.7882123,
+   "open_to_agents": true,
+   "sha256": "e3928423c49e4f3c295144600bf8b7f8a0cd5919cbfab8c7120e06f56daa093c",
+   "cites": {
+    "RunSceneLoop": {
+     "code": "",
+     "matched": false
+    },
+    "__AXDSPInitCallback_801769E0": {
+     "code": "",
+     "matched": true
+    },
+    "beginRaceScene": {
+     "code": "",
+     "matched": true
+    },
+    "buildSoundTestCommandIds": {
+     "code": "",
+     "matched": false
+    },
+    "callResetHudOverlaysHook": {
+     "code": "",
+     "matched": true
+    },
+    "consumeGameRestartRequest": {
+     "code": "",
+     "matched": true
+    },
+    "consumeRestartRequest": {
+     "code": "",
+     "matched": true
+    },
+    "endFrameFlush": {
+     "code": "",
+     "matched": true
+    },
+    "endRaceEntry": {
+     "code": "",
+     "matched": true
+    },
+    "enterSceneLoop": {
+     "code": "",
+     "matched": true
+    },
+    "initPauseMenuUiResources": {
+     "code": "",
+     "matched": true
+    },
+    "isPhysicsReady": {
+     "code": "",
+     "matched": true
+    },
+    "isSceneActive": {
+     "code": "",
+     "matched": true
+    },
+    "prepareFrameResult": {
+     "code": "",
+     "matched": false
+    },
+    "renderGameFrame": {
+     "code": "",
+     "matched": true
+    },
+    "requestCameraMode": {
+     "code": "",
+     "matched": true
+    },
+    "restartPhysicsFade": {
+     "code": "",
+     "matched": true
+    },
+    "runGameLoop": {
+     "code": "",
+     "matched": true
+    },
+    "runGameLoopPass": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownGameSession": {
+     "code": "",
+     "matched": true
+    },
+    "startupGameSession": {
+     "code": "",
+     "matched": false
+    },
+    "updateFrameData": {
+     "code": "",
+     "matched": false
+    },
+    "updateGameFrame": {
+     "code": "",
+     "matched": true
+    },
+    "updateReplayOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "updateUiModeFromPad": {
+     "code": "",
+     "matched": true
+    },
+    "verifyWeatherMatchesTrack": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "material-node-pool-and-per-object-particle-queues": {
    "title": "Material node pool and per-object particle queues",
    "topic": "mechanics",
