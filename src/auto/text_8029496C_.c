@@ -3,7 +3,8 @@
 
 #define M2C_FIELD(expr, type, offset) (*(type)((unsigned char *)(expr) + (offset)))
 
-typedef struct { float x, y, z; } Vec80295;
+typedef struct { float x, y, z; } Vec3;
+typedef Vec3 Vec80295;
 
 #include <math.h>
 extern float PSVECDotProduct(const Vec80295 *, const Vec80295 *);
