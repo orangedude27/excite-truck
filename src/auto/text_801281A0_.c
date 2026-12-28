@@ -504,7 +504,7 @@ void freeNewArrayBlock(s32 block) {
 
     header->alignedSize -= shrinkAmount;
     header->requestedSize -= shrinkAmount;
-    ((s32 *)gHeapRingPrimary)[1] -= shrinkAmount;
+    ((HeapRingControl *)gHeapRingPrimary)->usedOffset -= shrinkAmount;
     markerOffset = ((s32 (*)(s32, s32))alignUp)(header->requestedSize, 4);
     marker = 0x53544B41;
     *(u32 *)((u8 *)block + markerOffset) = marker;
