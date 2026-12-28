@@ -7,6 +7,7 @@ extern const float lbl_8056458C;
 void fn_8000D838(void *);
 #pragma push
 #pragma scheduling 750
+#pragma opt_propagation off
 void initPiQuarterDefault55F7A0(void) {
     fn_8000D838(&lbl_8055F798);
     lbl_8055F7A0 = lbl_8056458C;
