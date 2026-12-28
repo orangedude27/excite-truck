@@ -7,7 +7,7 @@ extern int lbl_8055E174;
 extern double lbl_80561468;
 extern float sDefaultCatchupValue;
 void updateCatchupStatus(void);
-extern int lbl_8055E170;
+extern int sCatchupCarLimit;
 extern float lbl_80561478, lbl_8056147C;
 extern float lbl_8042F8B8[];
 extern int getSceneState(void);
@@ -107,7 +107,7 @@ void updateCatchupStatus(void) {
     *((volatile u8 *)sCatchupStatus + 4) = 0;
     selected = getVehicleSlotIndex(0);
     if (selected >= 0) {
-        remaining = lbl_8055E170;
+        remaining = sCatchupCarLimit;
         bestItem = 0;
         bestIndex = -1;
         index = getDeitySlotCount() - 1;
@@ -188,7 +188,7 @@ void fn_8013BAE4(int arg0) {
     if (i > 1) n = i;
     i = arg0 - 1;
     if (n < i) i = n;
-    lbl_8055E170 = i;
+    sCatchupCarLimit = i;
     lbl_8042F8B8[2] = (lbl_8042F8B8[2] < sDefaultCatchupValue) ? lbl_8042F8B8[2] : sDefaultCatchupValue;
 }
 #pragma scheduling on
