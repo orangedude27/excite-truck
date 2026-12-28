@@ -9,9 +9,10 @@ void fn_8000D838(void *);
 #pragma scheduling on
 #pragma opt_propagation off
 /* Startup constructor of this auto unit (entry _ctor_fn_80297D30_0 in .ctors):
-   initializes the 4-byte block at lbl_8055F798 through fn_8000D838 and then sets
-   the shared s_piQuarter global to the .sdata2 constant lbl_8056458C, which holds
-   0.785398 (pi/4). */
+   pushes the 4-byte block at lbl_8055F798 onto a static registration list
+   (fn_8000D838 links the block in behind the list head at lbl_8055D450), then
+   sets the shared s_piQuarter global to the .sdata2 constant lbl_8056458C,
+   which holds 0.785398 (pi/4). */
 void initPiQuarterDefault55F7A0(void) {
     fn_8000D838(&lbl_8055F798);
     s_piQuarter = lbl_8056458C;
