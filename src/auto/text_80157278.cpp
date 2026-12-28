@@ -3337,7 +3337,7 @@ extern "C" f32 updateTimedBonusTracker(Unk801577F0 *tracker, void *player) {
 
     // hold timer: one frame less, but never below zero (lbl_8056177C is one 60 Hz frame)
     tracker->m254 = floatMax(F32_ZERO, tracker->m254 - lbl_8056177C);
-    if ((getCarStateCounter(player) == 0) && (((Fn8015889C*)tracker)->v37() == 0)) {
+    if ((getCarStateCounter(player) == 0) && (((BonusTrackerObj*)tracker)->v37() == 0)) {
         // the car stands and this tracker may not time out: hold two frames of time left
         tracker->m254 = floatMax(tracker->m254, lbl_8056179C);
     }
