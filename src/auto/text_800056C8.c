@@ -1847,7 +1847,6 @@ extern "C" void drawContinuePrompt(void *object) {
     drawScaledText(-1, 0x11, continuePromptText, continuePromptTextScale, xPos, yPos);
 }
 #pragma cplusplus reset
-/* Virtual method of the ClosureOverlay UI class (alongside getClosureOverlayFlag/getOverlayClassName/deletePointerIfFlagged): reports a constant enabled value (1). */
 /* Constant predicate callback used by the game-setting code: always true (1). */ u32 getOverlayEnabledFlag(void) { return 1; }
 
 /* ClosureOverlay UI object: return its flag byte stored at offset 0x14. */
