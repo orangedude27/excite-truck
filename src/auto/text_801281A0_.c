@@ -789,13 +789,13 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
 void MemVerifyAll(void *ring) {
     register s32 *ringWords = (s32 *)ring;
     register s32 offset = 0;
-    register s32 *block;
+    register HeapBlockHeader *block;
     goto check;
 loop:
-    block = (s32 *)(ringWords[3] + offset);
-    if ((u32)block[0] != 0x53544B41) /* 'STKA' */
+    block = (HeapBlockHeader *)(ringWords[3] + offset);
+    if (block->signature != 0x53544B41) /* 'STKA' */
         ((s32 (*)(const char *, ...))Abend_Panic)(sMemVerifyAllFails, block);
-    offset = offset + block[10] + 0x40;
+    offset = offset + block->alignedSize + 0x40;
 check:
     if (offset < ringWords[1])
         goto loop;
