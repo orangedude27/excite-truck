@@ -33,6 +33,12 @@
 // tied to that matched function. Next: release the lease, score the
 // bias-above-union variant (rev bcf5962e27109ce6244d) vs the 89 baseline,
 // full rebuild to re-check .sdata2.
+// THIS SESSION: harness arg-stripping bug still present (get_candidate,
+// get_function, release_function all "missing target_function"). NOTE:
+// claim_function() EXTENDS the stale ticksToSeconds lease (expires_at grew
+// 1798446911 -> 1798448066); do not call any claim tool until the lease
+// lapses, then claim_readable. No compile/scoring possible; no rename work
+// done (lbl_8055D338/33C in text_80007D54_.c are purpose-unknown, left alone).
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
