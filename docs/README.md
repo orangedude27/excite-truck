@@ -31,6 +31,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Main game loop: session lifecycle, frame poll loop and the scene loop](main-game-loop-session-lifecycle-frame-poll-loop-and-the-sce.md)
 - [Material node pool and per-object particle queues](material-node-pool-and-per-object-particle-queues.md)
 - [Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)](material-sets-and-object-spawners-objectsetplacer-objectplac.md)
+- [nw4hbm snd voices: Channel, AxVoice, WavePlayer and the task queue](nw4hbm-snd-voices-channel-axvoice-waveplayer-and-the-task-qu.md)
 - [Option value string parsing](option-value-string-parsing.md)
 - [OS font text rendering](os-font-text-rendering.md)
 - [Path followers and center lines](path-followers-and-center-lines.md)

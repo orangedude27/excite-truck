@@ -2818,6 +2818,37 @@
     }
    }
   },
+  "nw4hbm-snd-voices-channel-axvoice-waveplayer-and-the-task-qu": {
+   "title": "nw4hbm snd voices: Channel, AxVoice, WavePlayer and the task queue",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/nw4hbm-snd-voices-channel-axvoice-waveplayer-and-the-task-qu.md",
+   "updated_at": 1798489693.2094662,
+   "open_to_agents": true,
+   "sha256": "07cb1e6df5e83c8f52b90bea71692f4968f0d873b4d5fc96e6dd301f74bd627b",
+   "cites": {
+    "Update__Q46nw4hbm3snd6detail7ChannelFb": {
+     "code": "",
+     "matched": true
+    },
+    "applyVoiceParams": {
+     "code": "",
+     "matched": true
+    },
+    "clampChannelFrameCounter": {
+     "code": "",
+     "matched": true
+    },
+    "detail_StopAllPlayers__Q36nw4hbm3snd10WavePlayerFv": {
+     "code": "",
+     "matched": true
+    },
+    "setChannelNote": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "nw4hbm-strmplayer-streamed-audio-playback": {
    "title": "nw4hbm StrmPlayer: streamed audio playback",
    "topic": "other",
