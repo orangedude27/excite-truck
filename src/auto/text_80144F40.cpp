@@ -41,7 +41,7 @@ extern "C" {
 __declspec(section ".data") extern void *sOverlayLayoutVtable;
 }
 extern "C" void *findElementByName(const char *, void *);
-extern "C" char lbl_8032D0EC[];
+extern "C" char sOverlayLayoutName[];
 extern "C" char sGartSetSectionName[];
 extern "C" {
 __declspec(section ".sdata") extern char sInfoSectionName[];
@@ -936,7 +936,7 @@ extern "C" void OVEditRemoveLayout(void *layoutPtr) {
         virtual s32 set(const char *, s32);
     };
     u8 *object;
-    object = (u8 *)operatorNew(0x50, &lbl_8032D0EC);
+    object = (u8 *)operatorNew(0x50, &sOverlayLayoutName);
     if (object != 0) {
         constructOverlayLayoutBase((void **)object);
         *(void **)object = &sOverlayLayoutVtable;
