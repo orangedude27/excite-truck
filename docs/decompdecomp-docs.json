@@ -3550,6 +3550,24 @@
   "docs/sdk.md"
  ],
  "facts": {
+  "36ecea577b194d69ad6fca6cfa2d076c": {
+   "basis": "matched",
+   "page": "",
+   "status": "proposed",
+   "created_at": 1798440274.9504352,
+   "updated_at": 1798440274.9504352,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p3-high-1",
+   "text": "The ovedit layout loader [[createSaveObject]] opens the level's \".val\" file and, when it has an \"info\" section, sets the \"version\" property to 1: a set() result below 1 (key not previously present) marks the layout legacyTextCoords, an old-format file. It then counts the \"art\", \"text\" and \"gart\" sections into the layout at +0x2C/+0x30/+0x34 and builds the \"gart_set\" table at +0x3C.",
+   "evidence": "src/auto/text_80144F40.cpp lines 956-966: getQuietValueFile(valName), Config::has/getObject(\"info\"), Properties::set(\"version\",1)<1 decides legacyTextCoords; collectNamed* and buildGartSetTable fill +0x2C/+0x30/+0x34/+0x3C from the \"art\"/\"text\"/\"gart\"/\"gart_set\" section-name strings.",
+   "cites": {
+    "createSaveObject": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "50dface3c83144ed939a83e6fdbd5af4": {
    "basis": "assembly",
    "page": "nearby-map-mesh-drawing-and-the-shadow-map-overlay",
