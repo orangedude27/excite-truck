@@ -4460,7 +4460,7 @@ extern void process_service_search_rsp(void *p_ccb, UINT8 *p_reply, UINT16 len);
 extern void process_service_attr_rsp(tCONN_CB *p_ccb, UINT8 *p_reply, UINT16 len);
 
 
-extern char lbl_8031A078[];
+extern char sdpWrongTypeInAttrRspStr[];
 extern void process_service_search_attr_rsp(tCONN_CB *p_ccb, UINT8 *p_reply, UINT16 len);
 
 

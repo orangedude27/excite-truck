@@ -4120,7 +4120,7 @@ static void process_service_attr_rsp(tCONN_CB *p_ccb, UINT8 *p_reply, UINT16 len
     }
 }
 
-extern char lbl_8031A078[];
+extern char sdpWrongTypeInAttrRspStr[];
 /* Handle a Service Search Attribute response from the SDP server.
  *
  * The attribute list of a search comes back in pieces: each response carries
@@ -4215,7 +4215,7 @@ static void process_service_search_attr_rsp(tCONN_CB *p_ccb, UINT8 *p_reply, UIN
     type = *p++;
     if ((type >> 3) != DATA_ELE_SEQ_DESC_TYPE) {
         if (sdp_cb_trace_level >= BT_TRACE_LEVEL_WARNING)
-            bteLogMsg1(TRACE_LAYER_SDP | TRACE_TYPE_WARNING, lbl_8031A078, type); /* "SDP - Wrong type: 0x%02x in attr_rsp" */
+            bteLogMsg1(TRACE_LAYER_SDP | TRACE_TYPE_WARNING, sdpWrongTypeInAttrRspStr, type); /* "SDP - Wrong type: 0x%02x in attr_rsp" */
         return;
     }
     p = sdpu_get_len_from_type(p, type, &seq_len);
