@@ -834,9 +834,7 @@ extern "C" void callObjectVirtualSlot1C(void *object) {
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-extern "C" float fn_80235F64(void *a, int b);
-extern "C" float fn_80235EF0(void *a, int b);
-extern "C" void fn_80235AFC(void *a, int b, int c, float d, float e, float f, float g, float h, float i);
+
 extern "C" void drawCreditsParticles(void *arg0)
 {
   char *p = (char *) arg0;
