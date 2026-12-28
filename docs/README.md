@@ -44,6 +44,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [VF CP932 character-encoding codec](vf-cp932-character-encoding-codec.md)
 - [VF path splitting: drive prefix, tokens and wildcards](vf-path-splitting-drive-prefix-tokens-and-wildcards.md)
 - [Volume sector cache (VFiPFCACHE)](volume-sector-cache-vfipfcache.md)
+- [Weather: the level weather state, rain/thunder sound machine and race-state floats](weather-the-level-weather-state-rain-thunder-sound-machine-a.md)
 
 ## Assets and file formats
 

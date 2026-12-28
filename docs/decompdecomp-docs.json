@@ -3503,6 +3503,41 @@
      "matched": true
     }
    }
+  },
+  "weather-the-level-weather-state-rain-thunder-sound-machine-a": {
+   "title": "Weather: the level weather state, rain/thunder sound machine and race-state floats",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/weather-the-level-weather-state-rain-thunder-sound-machine-a.md",
+   "updated_at": 1798439012.597544,
+   "open_to_agents": true,
+   "sha256": "b9887c5a1ce752780163eef7811c56fe1b5ccf445592c79d7c3225fb19c7e18c",
+   "cites": {
+    "advanceWeatherSounds": {
+     "code": "",
+     "matched": true
+    },
+    "applyWeatherCarFloats": {
+     "code": "",
+     "matched": true
+    },
+    "checkWeatherMatch": {
+     "code": "",
+     "matched": true
+    },
+    "getWeatherState": {
+     "code": "",
+     "matched": true
+    },
+    "loadWeatherState": {
+     "code": "",
+     "matched": true
+    },
+    "stepWeatherSounds": {
+     "code": "",
+     "matched": true
+    }
+   }
   }
  },
  "generated": [
