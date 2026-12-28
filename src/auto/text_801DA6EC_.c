@@ -22,7 +22,7 @@ struct PathManClientData {
 #pragma cplusplus reset
 extern void *fn_80128668(void *);
 extern void freeNewArrayBlock(void *);
-extern int lbl_80339288[];
+extern int sPathManClientVTable[];
 extern float getPathEndTime(int);
 extern void *operatorNew(int, void *);
 extern void registerManager(void *);
@@ -178,7 +178,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
         unsigned char *src;
         result = operatorNew(0x20, sPathmanDebugStrings);
         if (result != 0) {
-            *(void **)result = lbl_80339288;
+            *(void **)result = sPathManClientVTable;
             dst = (unsigned char *)result + 0x10;
             src = (unsigned char *)text;
             len = 0x10;
@@ -214,7 +214,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
 /* CollisionSpace::~CollisionSpace (scalars deleting): restore vtable, free owned buffer, and optionally delete. */
 void *__dt__14CollisionSpaceFv_801DAB70(void *this_, int flag) {
     if (this_ != 0) {
-        *(void **)this_ = lbl_80339288;
+        *(void **)this_ = sPathManClientVTable;
         freeNewArrayBlock(*(void **)((char *)this_ + 4));
         if (flag > 0)
             fn_80128668(this_);
