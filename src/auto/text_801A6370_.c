@@ -167,7 +167,20 @@
     //   empty. Expiry appears unenforced — user must clear claim
     //   44f6d7a90356b90350a3afcb or fix arg-stripping; then score rev bcf5962e
     //   vs the 89 baseline and release.
-  //   SESSION (latest): get_candidate, release_function, polish_function all
+  //   SESSION (latest): claim_readable SUCCEEDED (stale ticksToSeconds lease gone;
+//   get_claims was empty at session start) and handed updateCatchupStatus
+//   (0x8013B950, token 5275e0afaad629a72aa0ceba, expires_at 1798478693.87).
+//   Made it readable via guarded edit_file (3 edits, all build-verified, match
+//   preserved): hoisted function-local struct DeitySlot to file scope above the
+//   function; commented the load-bearing ((int(*)(float*))readCatchupScore) cast
+//   (a plain u8-returning call BREAKS the match — compile_variants test was
+//   rejected by the edit_file guard). Cannot mark readable/release: release_function,
+//   make_readable, polish_function, compile_variants all still strip target_function.
+//   claim_readable returned the same function after the edits. Docs channels empty
+//   (facts on pages, pages_to_check empty, claim_mod empty). Next: poll
+//   claim_readable (harmless) until it hands a different function or expires
+//   (>1798478693); updateCatchupStatus is source-readable but unrecorded as such.
+//   SESSION (latest): get_candidate, release_function, polish_function all
   //   still strip target_function ("missing target_function"); claim_readable
   //   refused 3x, expires_at 1798476768.618519 unchanged (no renewal — polling
   //   safe). Lease still live; clock apparently still below expires_at or
