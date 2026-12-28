@@ -569,7 +569,7 @@ extern int createEngineSoundCollection(void *, int);
 extern int SquealSound_create(void *);
 extern int CarSound_create(void *);
 extern void fn_8018C5A0(void *, void *);
-extern void fn_8018A654(void *, void *);
+extern void loadCarRenderResources(void *, void *);
 extern void noopCarBuildHook(void);
 extern void buildVehicleCollisionGroup(void *);
 extern float lbl_80561D40, lbl_80561D44, lbl_80561D48, lbl_80561D4C, lbl_80561D50;
@@ -755,7 +755,7 @@ void initVehicleFromSetup(void *arg0, void *arg1) {
     ((void (*)(void *, void *))noopCarBuildHook)(a, b);
     fn_8018C5A0(a, b);
     ((void (*)(void *, void *))buildVehicleCollisionGroup)(a, b);
-    fn_8018A654(a, b);
+    loadCarRenderResources(a, b);
     isPcar = *(int *)(b) == 0x50434152;
     *(int *)(a + 0x257C) = createEngineSoundCollection(a, *(int *)(b));
     if ((unsigned)isPcar) *(int *)(a + 0x2580) = SquealSound_create(a); else *(int *)(a + 0x2580) = 0;
@@ -2632,7 +2632,7 @@ extern "C" void CarPhysics_registerTunables(void *car, void **collector) {
 
 #pragma push
 #pragma opt_propagation off
-void fn_8018A654(void *arg0, void *arg1) {
+void loadCarRenderResources(void *arg0, void *arg1) {
     void *result;
     int count;
 
