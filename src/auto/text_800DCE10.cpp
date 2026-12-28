@@ -24,7 +24,7 @@ extern const char sFileNameLytTextBox[];
 extern const char sAssertIdxLtVertexColorMax[];
 extern const char sAssertIdxLtAnimTargetVertexColorMax[];
 extern const char sAssertTypeLtTextColorMaxGet[];
-extern const char lbl_80320B8C[];
+extern const char sAssertFileTextBoxHGet[];
 extern const char lbl_80320BC8[];
 extern const char lbl_80320B98[];
 extern "C" s32 fn_80128668(void);
