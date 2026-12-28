@@ -182,9 +182,9 @@ void buildSoundTestCommandIds(void) {
 #define IdList_Contains isSoundTestCommand
 #pragma dont_inline on
 #pragma scheduling invalid_target
-/* Returns nonzero if the given ID is one of the enabled sound-test commands
-   collected in the IdList (buildSoundTestCommandIds). */
-/* Returns nonzero when commandId is one of the sound-test commands enabled by the ID list built in buildSoundTestCommandIds. */ s32 isSoundTestCommand(s32 commandId) {
+/* Returns nonzero when commandId is one of the sound-test commands enabled by
+   the ID list built in buildSoundTestCommandIds. */
+s32 isSoundTestCommand(s32 commandId) {
     s32 i;
     s32 *ids = gSoundTestCommandIds.data;
     s32 count = gSoundTestCommandIds.count;
