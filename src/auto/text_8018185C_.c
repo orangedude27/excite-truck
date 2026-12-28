@@ -2632,6 +2632,9 @@ extern "C" void CarPhysics_registerTunables(void *car, void **collector) {
 
 #pragma push
 #pragma opt_propagation off
+/* Loads the car mesh named in the setup block (+0xEC) into the vehicle at +0x26C0 and
+ * creates the particle sims at +0x26C4/+0x26C8 from its parameters; inverse of
+ * releaseCarRenderResources. */
 void loadCarRenderResources(void *arg0, void *arg1) {
     void *result;
     int count;
