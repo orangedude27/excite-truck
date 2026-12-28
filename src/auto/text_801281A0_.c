@@ -685,11 +685,11 @@ void freeRingHeapBlock(void *heap, u8 *blockData, s32 allocSource, s32 unused) {
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x228, header);
     if (*(u32 *)(blockData + ((s32 (*)(s32, s32))alignUp)(*(s32 *)(blockData - 0x14), 4)) != STKA_SIGNATURE)
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x244, header + 4);
-    fillByte = blockData + *(s32 *)(header + 0x2C);
-    while (fillByte < blockData + ((s32 (*)(s32, s32))alignUp)(*(s32 *)(header + 0x2C), 4)) {
+    fillByte = blockData + ((HeapBlockHeader *)header)->requestedSize;
+    while (fillByte < blockData + ((s32 (*)(s32, s32))alignUp)(((HeapBlockHeader *)header)->requestedSize, 4)) {
         if (*fillByte != HEAP_FILL_PATTERN)
             ((s32 (*)(void *, ...))Abend_Panic)(
-                panicMsgs + 0x278, fillByte, fillByte - (blockData + *(s32 *)(header + 0x2C)), header + 4, *fillByte, HEAP_FILL_PATTERN);
+                panicMsgs + 0x278, fillByte, fillByte - (blockData + ((HeapBlockHeader *)header)->requestedSize), header + 4, *fillByte, HEAP_FILL_PATTERN);
         fillByte++;
     }
     if (*(u32 *)(header + 0x3C) != STKA_SIGNATURE)
