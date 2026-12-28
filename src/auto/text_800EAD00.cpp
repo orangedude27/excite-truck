@@ -456,7 +456,7 @@ extern "C" void Release__Q46nw4hbm3snd6detail7ChannelFv(void *channel) {
 extern "C" char sndChannelCppFile[];
 extern "C" char lbl_80322924[];
 extern "C" char sndNullObjAssertMsg[];
-extern "C" char lbl_80322A64[];
+extern "C" char utInstanceManagerHeader[];
 extern "C" void Stop__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" int OSDisableInterrupts(void);
@@ -539,7 +539,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail7ChannelFv(void *arg0)
     manager = sChannelManager;
     if (!channel)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322A64 /* "InstanceManager.h" */, 0x77, sndNullObjAssertMsg /* "NW4HBM:Pointer must not be NULL (obj)" */);
+      Panic__Q26nw4hbm2dbFPCciPCce(utInstanceManagerHeader /* "InstanceManager.h" */, 0x77, sndNullObjAssertMsg /* "NW4HBM:Pointer must not be NULL (obj)" */);
     }
     if (*(int *)(manager + 0xC))   // the manager's active list is not empty
     {
@@ -653,7 +653,7 @@ extern "C" void VoiceCallback__Q46nw4hbm3snd6detail7ChannelFPQ46nw4hbm3snd6detai
   manager = lbl_80412778;
   if (channel == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322A64, 0x77, sndNullObjAssertMsg);
+    Panic__Q26nw4hbm2dbFPCciPCce(utInstanceManagerHeader, 0x77, sndNullObjAssertMsg);
   }
   if (*((int *) (manager + 0xC)))
   {

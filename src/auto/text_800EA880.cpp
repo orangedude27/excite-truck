@@ -137,7 +137,7 @@ extern f32 sMicrotoneMax;
 extern "C" char sndChannelCppFile[];
 extern "C" char lbl_80322924[];
 extern "C" char sndNullObjAssertMsg[];
-extern "C" char lbl_80322A64[];
+extern "C" char utInstanceManagerHeader[];
 extern "C" void Stop__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" void Free__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" int OSDisableInterrupts(void);
