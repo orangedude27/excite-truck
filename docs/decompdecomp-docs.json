@@ -1524,6 +1524,45 @@
     }
    }
   },
+  "dvd-drive-monitor-and-power-button-shutdown": {
+   "title": "DVD drive monitor and power-button shutdown",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/dvd-drive-monitor-and-power-button-shutdown.md",
+   "updated_at": 1798484340.7756524,
+   "open_to_agents": true,
+   "sha256": "28504906dd84e8323035ee45984edc64113e7e8bc0cda3b1670239f9b743a7bd",
+   "cites": {
+    "isDvdDriveActive": {
+     "code": "",
+     "matched": true
+    },
+    "isDvdDriveReady": {
+     "code": "",
+     "matched": true
+    },
+    "monitorDvdDriveAndPower": {
+     "code": "",
+     "matched": true
+    },
+    "onPowerButtonPressed": {
+     "code": "",
+     "matched": true
+    },
+    "registerAIDmaAndPowerCallbacks": {
+     "code": "",
+     "matched": true
+    },
+    "unregisterAIDmaCallback": {
+     "code": "",
+     "matched": true
+    },
+    "updateDvdDriveState": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "event-paths-bracket-records-event-goal-children-and-the-clea": {
    "title": "Event paths: bracket records, event_goal children and the cleared/reached flags",
    "topic": "formats",

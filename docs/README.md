@@ -21,6 +21,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Detached wheel mods: the wheel class .val, the record pool and the LOD tables](detached-wheel-mods-the-wheel-class-val-the-record-pool-and.md)
 - [Draw-list renderer: view matrix, viewport, projection, render modes, mrDrawList pool](draw-list-renderer-view-matrix-viewport-projection-render-mo.md)
 - [DVD drive error handling: the \_\_ErrorInfo ring, DI status dispatch and the retry/motor/cover paths](dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat.md)
+- [DVD drive monitor and power-button shutdown](dvd-drive-monitor-and-power-button-shutdown.md)
 - [Game USB device library (IUSB)](game-usb-device-library-iusb.md)
 - [Garage tuning: the tunable-parameter table, the overlay editor and applying a tune](garage-tuning-the-tunable-parameter-table-the-overlay-editor.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
