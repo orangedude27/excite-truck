@@ -763,9 +763,9 @@ extern "C" void addTruckLightByName(void *truck, int effectEntry, int lightName,
         virtual void v9();
         virtual void v10();
         virtual void v11();
-        virtual Vec80295 getVec(char *name, Vec80295 def);
+        virtual Vec3 getVec(char *name, Vec3 def);
     };
-    Vec80295 col = { color->x, color->y, color->z };
+    Vec3 col = { color->x, color->y, color->z };
     int id;
     unsigned int packed;
     int extra;
