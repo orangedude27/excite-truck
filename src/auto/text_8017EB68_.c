@@ -10,7 +10,7 @@
 #define FC88 (*(const float *)&constDefaultBrakeSpeed)
 #define FC8C (*(const float *)&constDefaultOvershoot)
 #define FC90 (*(const float *)&constDefaultThrottleOvershoot)
-#define FC94 (*(const float *)&lbl_80561C94)
+#define FC94 (*(const float *)&constSpeedFloor)
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 
 extern float gConstOne;
@@ -21,7 +21,7 @@ extern float constDefaultThrottleSpeed;
 extern float constDefaultBrakeSpeed;
 extern float constDefaultOvershoot;
 extern float constDefaultThrottleOvershoot;
-extern float lbl_80561C94;
+extern float constSpeedFloor;
 extern float lbl_8055A330;
 extern float lbl_8055A334;
 extern float lbl_8055A338;
@@ -832,14 +832,14 @@ void resetDriverBindings(void *arg0) {
     value2 = value2 < v->pad60 ? value2 : v->pad60;
     value2 = value2 > gConstZero ? value2 : gConstZero;
     value = v->level2C[2];
-    value = value > lbl_80561C94 ? value : lbl_80561C94;
+    value = value > constSpeedFloor ? value : constSpeedFloor;
     v->pad60 = value2;
     value2 = v->level2C[5];
     v->level2C[2] = value;
-    value2 = value2 > lbl_80561C94 ? value2 : lbl_80561C94;
+    value2 = value2 > constSpeedFloor ? value2 : constSpeedFloor;
     value = v->level2C[8];
     v->level2C[5] = value2;
-    value = value > lbl_80561C94 ? value : lbl_80561C94;
+    value = value > constSpeedFloor ? value : constSpeedFloor;
     v->level2C[8] = value;
 #pragma push
 #pragma cplusplus on
@@ -1355,7 +1355,7 @@ extern float constDefaultThrottleSpeed;
 extern float constDefaultBrakeSpeed;
 extern float constDefaultOvershoot;
 extern float constDefaultThrottleOvershoot;
-extern float lbl_80561C94;
+extern float constSpeedFloor;
 extern float lbl_8055A330;
 extern float lbl_8055A338;
 extern float lbl_8055A33C;
@@ -1507,11 +1507,11 @@ extern int sprintf(char *, const char *, ...);
             v->pad64 = clampFloat(v->pad60 - f48, 0.0f, f48);
             limit = gConstZero;
             v->pad60 = clampFloat(v->pad60, limit, gConstOne);
-            limit = lbl_80561C94;
+            limit = constSpeedFloor;
             v->level2C[2] = floatMax(v->level2C[2], limit);
-            limit = lbl_80561C94;
+            limit = constSpeedFloor;
             v->level2C[5] = floatMax(v->level2C[5], limit);
-            limit = lbl_80561C94;
+            limit = constSpeedFloor;
             v->level2C[8] = floatMax(v->level2C[8], limit);
         }
 #pragma push
