@@ -799,10 +799,10 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
     }
 }
 #pragma pop
-/* Verify every block of a ring heap: from offset 0 step by (the block's size
- * word at +0x28) + a 0x40 header while offset stays below the ring's limit at
- * +4, panicking with 'MemVerifyAll fails %x' if any block's signature word is
- * not 'STKA' (0x53544B41). */
+/* Verify every block of a ring heap: from offset 0 step by the block's aligned
+ * size (+0x28) plus its 0x40-byte header while the offset stays below the ring's
+ * usedOffset, panicking with 'MemVerifyAll fails %x' if any block's signature
+ * word is not 'STKA' (0x53544B41). */
 void MemVerifyAll(void *ring) {
     register HeapRingControl *heapRing = (HeapRingControl *)ring;
     register s32 offset = 0;
