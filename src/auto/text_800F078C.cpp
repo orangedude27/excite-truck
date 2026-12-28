@@ -229,7 +229,7 @@ extern "C" void OSRestoreInterrupts(s32);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void *, void *);
 extern "C" void pushNodeOntoListAtomic(void *, void *);
-extern "C" const char lbl_80324378[];
+extern "C" const char roSoundInstanceManagerFile[];
 extern "C" const char lbl_80324350[];
 extern "C" const char roLinkListFile[]; /* "LinkList.h" - panic file in list inserts */
 extern "C" const char roNullPtrMsg[]; /* "NW4HBM:Pointer must not be NULL (p)" */
@@ -250,7 +250,7 @@ void nw4hbm::snd::detail::SeqSound::Shutdown() {
     Shutdown__Q46nw4hbm3snd6detail10BasicSoundFv(this);
     manager = instanceManager;
     if (this == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80324378, 0x86, lbl_80324350);
+        Panic__Q26nw4hbm2dbFPCciPCce(roSoundInstanceManagerFile, 0x86, lbl_80324350);
     interrupts = OSDisableInterrupts();
     if (manager->activeList.head == 0) {
         OSRestoreInterrupts(interrupts);
