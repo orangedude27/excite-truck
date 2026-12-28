@@ -99,8 +99,8 @@ public:
   u8 mPad10[0x238];
   s32 mStepFlag248;  // 0x248: nonzero enables the per-step instance clear
   f32 mLevel24C;     // progress the counters have to pass
-  f32 mGain250;      // scales the value read for the current record
-  f32 m254;
+      f32 mGain250;      // scales the value read for the current record
+    f32 m254;          // hold/combo window timer: decays one frame per update, reloaded from mGain250 on a combo step
   f32 mTime258;      // seconds since the last reset (one frame per update)
   f32 mProgress25C;  // main progress counter
   f32 mProgress260;  // progress of the instance held at 0x268
