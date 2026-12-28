@@ -193,9 +193,9 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
                     else { falloff = fullFactor;
  falloff -= (float)mslSqrt(distSq)/blastRadius; }
                     PSVECNormalize(toObject, toObject);
-                    contactPoint[0] = *(float *)(phob+0x60) + toObject[0];
-                    contactPoint[1] = *(float *)(phob+0x64) + toObject[1];
-                    contactPoint[2] = *(float *)(phob+0x68) + toObject[2];
+                    contactPoint[0] = ((Phob *)phob)->position.x + toObject[0];
+                    contactPoint[1] = ((Phob *)phob)->position.y + toObject[1];
+                    contactPoint[2] = ((Phob *)phob)->position.z + toObject[2];
                     jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
                     contactPoint[0] += *(float *)(phob+0x3c)*jitter;
                     contactPoint[1] += *(float *)(phob+0x40)*jitter;
