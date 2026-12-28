@@ -3230,7 +3230,7 @@ void WPADRecalibrate(s32 chan) {
 // The pre-built auto-block .o is not resolving them, so we implement them.
 
 // WUD internal functions referenced by WPAD
-extern void fn_8006A7D0(void);
+extern void wudRegisterAllocator(void);
 extern s32 wudGetStatus(void);
 extern void wudStopSimpleSyncLoop(void);
 extern void wudSetHidRecvCallback(void*);
@@ -3249,8 +3249,8 @@ extern OSAlarm lbl_8038F4C0;
 extern u8 lbl_8055DC19;
 extern u8 gWpadSpeakerVolume;
 
-/* WPAD-internal memory-callback installer: tail-calls fn_8006A7D0, which stores the caller's alloc/free callbacks into the WUD control block wudCB during input initialization (the argument registers flow through the tail call). */
-void wpadInstallMemCallbacks(void) { fn_8006A7D0(); }
+/* WPAD-internal memory-callback installer: tail-calls wudRegisterAllocator, which stores the caller's alloc/free callbacks into the WUD control block wudCB during input initialization (the argument registers flow through the tail call). */
+void wpadInstallMemCallbacks(void) { wudRegisterAllocator(); }
 
 /* Tail-call thunk forwarding to wudGetStatus so the WUD library status byte reaches
  * the caller in r3; input initialization polls this until the library is ready (status 3). */
@@ -3662,10 +3662,10 @@ void fn_8005EEC4(s32 chan, s32 result) {
     word = val32;
     word = (u32)(((s32)(-(s32)word | (s32)word) >> 31) & 0x176c);
     *(u16 *)&buf[0] = val16;
-    *(u32 *)&buf[4] = word;
     *(u32 *)&buf[8] = 0x17;
     *(u16 *)&buf[0x22] = 6;
     *(u32 *)&buf[0x34] = (u32)fn_8005EEC4;
+    *(u32 *)&buf[4] = word;
     memcpy(&buf[0x0c], &buf[4], 4);
     memcpy(&buf[0x10], &buf[0], 2);
     ch = *(u16 *)&buf[0];

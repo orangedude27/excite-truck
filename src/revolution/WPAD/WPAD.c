@@ -3317,7 +3317,7 @@ void WPADRecalibrate(s32 chan) {
 // The pre-built auto-block .o is not resolving them, so we implement them.
 
 // WUD internal functions referenced by WPAD
-extern void fn_8006A7D0(void);
+extern void wudRegisterAllocator(void);
 extern s32 wudGetStatus(void);
 extern void wudStopSimpleSyncLoop(void);
 extern void wudSetHidRecvCallback(void*);
@@ -3336,10 +3336,10 @@ extern OSAlarm lbl_8038F4C0;
 extern u8 lbl_8055DC19;
 extern u8 gWpadSpeakerVolume;
 
-/* WPAD-internal callback installer: tail-calls fn_8006A7D0, which stores the
+/* WPAD-internal callback installer: tail-calls wudRegisterAllocator, which stores the
    two callbacks the caller passes into the WUD control block during input
    initialization (the caller's argument registers flow through the tail call). */
-void wpadInstallMemCallbacks(void) { fn_8006A7D0(); }
+void wpadInstallMemCallbacks(void) { wudRegisterAllocator(); }
 
 /* WPAD-internal WUD library-status getter: tail-calls wudGetStatus so its
    status byte reaches the caller in r3; input initialization polls this until

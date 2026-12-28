@@ -2390,7 +2390,7 @@ s32 wudInit(s32 arg0) {
 /* WUD equivalent of WPADRegisterAllocator: records the allocator and
    deallocator callbacks used for WUD transfer buffers (wudCB+0x674 and
    wudCB+0x678), with interrupts disabled so the pair is swapped atomically. */
-void fn_8006A7D0(s32 allocFunc, s32 freeFunc) {
+void wudRegisterAllocator(s32 allocFunc, s32 freeFunc) {
     s32 oldState = OSDisableInterrupts();
     *(s32 *)(wudCB + 0x674) = allocFunc;
     *(s32 *)(wudCB + 0x678) = freeFunc;
