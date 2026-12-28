@@ -17,7 +17,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(void *, s32)
 extern u8 lbl_8055DE80;
 #pragma push
 #pragma small_data off
-extern u8 lbl_8041B138[];
+extern u8 sTaskThread[];
 #pragma pop
 
 extern u32 sndRandomSeed;
@@ -461,10 +461,10 @@ extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0,
     s8 initialized = (s8)lbl_8055DE80;
     if (initialized != 0) {
     } else {
-        lbl_8041B138[0x2360] = 0;
+        sTaskThread[0x2360] = 0;
         lbl_8055DE80 = 1;
     }
-    return lbl_8041B138;
+    return sTaskThread;
 }
 
 extern "C" s32 fn_800FE814(s32);
@@ -479,9 +479,9 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail10TaskThreadFl(OSThread *arg0, s32 ar
     OSInitThreadQueue((OSThreadQueue *)(self + 0x2318));
     if ((s8)lbl_8055DE80 == 0) {
         lbl_8055DE80 = 1;
-        lbl_8041B138[0x2360] = 0;
+        sTaskThread[0x2360] = 0;
     }
-    result = OSCreateThread(arg0, (OSThreadFunc)fn_800FE814, lbl_8041B138,
+    result = OSCreateThread(arg0, (OSThreadFunc)fn_800FE814, sTaskThread,
              (OSThreadQueue *)(self + 0x2318), 0x2000, arg1, 0);
     if (result)
         OSResumeThread(arg0);
@@ -497,10 +497,10 @@ extern "C" s32 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv(void *arg0) {
     /* Stop the NW4HBM sound task thread and wait for it to exit. */
     if (*(u8 *)((u8 *)arg0 + 0x2360) == 0) return 0;
     if ((s8)lbl_8055DE80 == 0) {
-        lbl_8041B138[0x2360] = 0;
+        sTaskThread[0x2360] = 0;
         lbl_8055DE80 = 1;
     }
-    if (OSSendMessage((OSMessageQueue *)(lbl_8041B138 + 0x2320), (OSMessage)2, 0) == 0) return 0;
+    if (OSSendMessage((OSMessageQueue *)(sTaskThread + 0x2320), (OSMessage)2, 0) == 0) return 0;
     if (OSJoinThread((OSThread *)arg0, 0) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80326FD8, 0x62, (const char *)lbl_80326FEC);
     *(u8 *)((u8 *)arg0 + 0x2360) = 0;
@@ -1271,7 +1271,7 @@ extern "C" s32 fn_80128668(void *);
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_8041B138[];
+extern u8 sTaskThread[];
 #pragma pop
 extern u8 lbl_8055DE80;
 extern "C" s32 freeObjectWhenDeleteFlagSet(s32 object, s32 deleteFlag) {

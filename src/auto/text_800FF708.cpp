@@ -17,7 +17,7 @@ extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(void *, s32)
 extern u8 lbl_8055DE80;
 #pragma push
 #pragma small_data off
-extern u8 lbl_8041B138[];
+extern u8 sTaskThread[];
 #pragma pop
 
 extern u32 sndRandomSeed;
@@ -557,7 +557,7 @@ extern "C" s32 fn_80128668(void *);
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_8041B138[];
+extern u8 sTaskThread[];
 #pragma pop
 extern u8 lbl_8055DE80;
 /* Deleting-destructor helper: free the object with operator delete when `deleteFlag` is positive, then return it. */
