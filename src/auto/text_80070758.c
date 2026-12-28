@@ -20764,7 +20764,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
 }
 
 extern char btaDmPinCbackFailStr[];
-extern char lbl_8031912C[];
+extern char l2capHoldContinueStr[];
 extern char lbl_80319140[];
 extern void l2c_process_held_packets(u8 timed_out);
 /* Dispatch an L2CAP timer-list entry timeout based on its timer event code. */
@@ -20795,7 +20795,7 @@ void l2c_process_held_packets(u8 timed_out) {
     if (timed_out == 0) {
         removeTimerFromBtuQueue(l2cbControlBlock + 0x7CC);
         if (l2cbControlBlock[0] >= 2)
-            bteLogMsg0(0x80001, lbl_8031912C);
+            bteLogMsg0(0x80001, l2capHoldContinueStr);
     } else if (l2cbControlBlock[0] >= 2) {
         bteLogMsg0(0x80001, lbl_80319140);
     }
