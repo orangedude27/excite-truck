@@ -63,6 +63,12 @@
 //   (1798475238.033643) across refusals — polling confirmed harmless. Docs
 //   channels empty. Lease still live at session end; keep polling claim_readable
 //   until it succeeds, then score rev bcf5962e27109ce6244d vs the 89 baseline.
+//   SESSION 1798477xxx (latest): get_candidate, get_function, release_function
+//   still fail identically; claim_readable polled ~5x, all refused, expires_at
+//   1798475238.033643 unchanged (no renewal). Docs channels still empty
+//   (facts_to_write, pages_to_check). Next: keep polling claim_readable until
+//   it succeeds; if it still refuses after ~30min of wall time, the clock is
+//   behind expires_at and only a manual claim clear by the user unblocks.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
