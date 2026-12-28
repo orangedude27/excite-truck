@@ -10,11 +10,11 @@ struct StaticDtorRecord {
     struct StaticDtorRecord *next;   /* 0x04: the previous head of the chain */
 };
 
-extern struct StaticDtorRecord lbl_8055DFB0[1];
+extern struct StaticDtorRecord sUnitDtorRecord8055DFB0[1];
 extern void fn_8000D838(struct StaticDtorRecord *record);
 /* .ctors thunk: chain this module's static-destructor record onto the global list so it runs at program exit. */
 void registerModuleStaticDtorRecord(void) {
-#define sDtorRecord lbl_8055DFB0
+#define sDtorRecord sUnitDtorRecord8055DFB0
     fn_8000D838(sDtorRecord);
 #undef sDtorRecord
 }
