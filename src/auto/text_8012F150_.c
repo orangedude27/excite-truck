@@ -6,7 +6,7 @@ typedef signed long s32;
 
 extern void *getResourceData(void *, s32, s32 *, s32 *, s32, u8 *);
 extern void Abend_Panic(const char *, ...);
-extern char lbl_8032AF68[];
+extern char cantFindStringTableStr[];
 extern char lbl_8032AF84[];
 #pragma scheduling invalid_target
 #pragma unroll off
@@ -23,7 +23,7 @@ void *loadStabResource(s32 resourceId) {
     s32 entryIndex;
     stabData = getResourceData((void *)resourceId, 0x53544142, &dataType, 0, 0, &endianSwapped);
     if (stabData == 0) {
-        Abend_Panic(lbl_8032AF68, resourceId);
+        Abend_Panic(cantFindStringTableStr, resourceId);
     }
     if (dataType != 0) {
         Abend_Panic(lbl_8032AF84, dataType, 0, resourceId);
