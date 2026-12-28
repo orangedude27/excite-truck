@@ -977,3 +977,4 @@ void computeCameraBlendParams(void *camera, void *blendParams) {
         *(int *)(out + 3) = *(int *)(moveParams + 3);
     }
 }
+/* probe: guarded build check, safe to remove */
