@@ -703,7 +703,7 @@ extern "C" s32 getViewportHeight(void);
 extern "C" s32 getViewportWidth(void);
 extern "C" f32 lerpOnLineAtX(f32, f32, f32, f32, f32);
 struct FloatPair80145A24 { f32 first; f32 second; };
-extern "C" f32 lbl_805615F4; /* 640.0f, screen width */
+extern "C" f32 sScreenWidth640; /* 640.0f, screen width */
 extern "C" f32 lbl_805615F8; /* 0.75f */
 extern "C" f32 lbl_805615FC; /* 480.0f, screen height */
 extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
@@ -718,7 +718,7 @@ extern "C" f64 lbl_80561600; /* int-to-float conversion bias */
 extern "C" FloatPair80145A24 pointerSampleToScreen(void *sample) {
     struct FWrap { f32 v; } correction;
     f32 screenX = lerpOnLineAtX(sZeroDepth, (f32)(s32)getViewportWidth(),
-                              sZeroDepth, lbl_805615F4,
+                              sZeroDepth, sScreenWidth640,
                               (f32)*(s32 *)((u8 *)sample + 4));
     f32 span = lbl_805615F8 * (f32)(s32)getViewportWidth();
     correction.v = span * lbl_805615D0;
