@@ -5126,24 +5126,28 @@ extern "C" void *initBoxShapeFromBounds(void *shape, s32 frame, const void *cent
 extern "C" char lbl_80333818[];
 extern "C" void setShapeInfluenceParams(void*, s32, s32, f32);
 #pragma scheduling on
-extern "C" void *fn_801A25F8(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+/* RAGD influence-shape constructor: installs the vtable, the shape's transform (+0xC),
+   its body pointer (+4), the extra owner field (+0x30), the 'RAGD' tag (+0x18), default
+   influence floats 1.0 at +0x10/+0x14 and segment count 100 at +0x20, then applies the
+   default influence parameters (first index 0, count -1).  Returns the shape. */
+extern "C" void *fn_801A25F8(void *shape, s32 transform, s32 ownerField30, s32 body)
 {
   f32 init = 1.0f;
   void **temp;
-  temp = (void **) arg0;
+  temp = (void **) shape;
   *temp = lbl_80333818;
-  *((s32 *) (((u8 *) arg0) + 0xC)) = arg1;
-  *((s32 *) (((u8 *) arg0) + 0x30)) = arg2;
-  *((s32 *) (((u8 *) arg0) + 4)) = arg3;
-  *((s32 *) (((u8 *) arg0) + 8)) = 0;
-  *((s32 *) (((u8 *) arg0) + 0x18)) = 'RAGD';
-  *((f32 *) (((u8 *) arg0) + 0x10)) = init;
-  *((f32 *) (((u8 *) arg0) + 0x14)) = 1.0f;
-  *((s32 *) (((u8 *) arg0) + 0x20)) = 0x64;
-  *((void **) arg0) = lbl_80333818;
-  *((s32 *) (((u8 *) arg0) + 0x1C)) = 0;
-  ((void (*)(void *, s32, s32)) setShapeInfluenceParams)(arg0, 0, -1);
-  return arg0;
+  *((s32 *) (((u8 *) shape) + 0xC)) = transform;
+  *((s32 *) (((u8 *) shape) + 0x30)) = ownerField30;
+  *((s32 *) (((u8 *) shape) + 4)) = body;
+  *((s32 *) (((u8 *) shape) + 8)) = 0;
+  *((s32 *) (((u8 *) shape) + 0x18)) = 'RAGD';
+  *((f32 *) (((u8 *) shape) + 0x10)) = init;
+  *((f32 *) (((u8 *) shape) + 0x14)) = 1.0f;
+  *((s32 *) (((u8 *) shape) + 0x20)) = 0x64;
+  *((void **) shape) = lbl_80333818;
+  *((s32 *) (((u8 *) shape) + 0x1C)) = 0;
+  ((void (*)(void *, s32, s32)) setShapeInfluenceParams)(shape, 0, -1);
+  return shape;
 }
 /* Set the tail fields of the object built by fn_801A25F8: an extent/scale float
  * at +0x24 and two integer parameters at +0x28 and +0x2C. */
