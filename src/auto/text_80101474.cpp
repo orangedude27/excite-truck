@@ -12,7 +12,7 @@ extern "C" const char sChannelHCpp[];
 extern "C" const char sRemoteIndexBoundsMsg2[];
 extern "C" const char sChannelHCpp2[];
 extern "C" const char sRemoteIndexBoundsMsg3[];
-extern "C" const char lbl_803247D0[];
+extern "C" const char sChannelHCpp3[];
 extern "C" float lbl_8056112C, lbl_80561130, lbl_80561134, lbl_80561138;
 // WsdPlayer-like interface: only the virtual slots UpdateChannel calls (first slot at 0x8).
 struct WsdPlayerIface {
@@ -396,7 +396,7 @@ extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *arg0) {
             w = *hq;
             ok = 0;
             if (i >= 0 && i < 4) ok = 1;
-            if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(lbl_803247D0, 0xAF, sRemoteIndexBoundsMsg3, i, 0, 4);
+            if (ok == 0) Panic__Q26nw4hbm2dbFPCciPCce(sChannelHCpp3, 0xAF, sRemoteIndexBoundsMsg3, i, 0, 4);
             *(float *)(p + 0x94) = w;
             p += 4; lq++; hq++;
         }
