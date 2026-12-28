@@ -816,10 +816,11 @@ check:
 #define STKA_SIGNATURE 0x53544B41
 /* Return the name string stored in an STKA allocation's 0x40-byte header (at
  * header+4), or the "<unknown>" string when the header signature is invalid. */ void *getSTKABlockName(void *unused, void *pBlock) {
-    if ((u32)*(s32 *)((u8 *)pBlock - 0x40) != STKA_SIGNATURE) {
+    HeapBlockHeader *header = (HeapBlockHeader *)((u8 *)pBlock - 0x40);
+    if (header->signature != STKA_SIGNATURE) {
         return &sUnknownName;
     }
-    return (u8 *)pBlock - 0x3C;
+    return header->name;
 }
 #undef STKA_SIGNATURE
 
