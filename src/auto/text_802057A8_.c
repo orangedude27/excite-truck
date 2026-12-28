@@ -259,7 +259,7 @@ extern void *DrawList_getCurrentMatrix(void);
 extern void buildOrthoProjectionMatrix();
 extern void DrawList_loadMatrix(void *);
 extern void initLocalizedMessage(void *, void *);
-extern void resolveLocalizedMessage(void);
+extern void resolveLocalizedMessage(void *);
 extern void drawUITextf(int, int, int, ...);
 typedef struct { float m[12]; } Mtx48;
 typedef struct { int w[8]; } Blk32;
