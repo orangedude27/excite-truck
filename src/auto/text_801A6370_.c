@@ -15,29 +15,25 @@
 //   RENEWS a held lease (+152s..+993s observed) — never call it while any
 //   lease is held.
 
-// split_file divides it into the game's real files (file_status shows its range).
-//
-// OPEN ITEMS (the harness "missing target_function" bug blocks every
-// compile/scoring/claim tool; see HISTORY above). The user must fix the
-// arg-stripping bug or clear the held claim manually. Docs/mod channels are
-// empty (move-record-camera-follow rev 6 covers this unit's camera system;
-// every kept fact is on a page; no marked pages; no mod specs waiting).
-
-// - ticksToSeconds (file_status: 13 insns left): the in-file source is the
-//   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
-//   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
-//   historical best 200 on the pre-bcf5962 rev), then release. Diff evidence in
+// OPEN ITEMS (once function tools work):
+// - ticksToSeconds (lease 38e6847698c10bbb19209806): in-file source is the
+//   bias-above-union variant, rev bcf5962e27109ce6244d, UNSCORED. Score it vs
+//   the 89-point/13-insn baseline (historical best 200 on the pre-bcf5962 rev);
+//   if regressed, move `double bias` below the two union writes, then release
+//   with notes. Diff evidence:
 //   .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json
 //   (fn_801A6390, 62.9%): target does `subf r0, r4, r3; xoris r3, r0, 0x8000`
 //   (not reusing r3), hoists `lfd f2, lbl_80562420@sda21` above `lis r0,
-//   0x4330`, and puts `lfs f0, lbl_8056241C@sda21` between the two stw (target:
-//   stw 0xc, lfs, stw 0x8). The applied variant reads `double bias` before the
-//   cvt.w writes and keeps secondsPerTick late, per that evidence. Do NOT edit
-//   the function blind (edit_file does not guard-match this open function).
-// - Whole-game link is broken by the untrimmed dump units (text_800375A8.c /
-//   text_80039424.c; see the untrimmed-auto-units doc page): edit_file is
-//   rejected on linked units, accepted on unlinked ones (this unit is unlinked);
-//   rename_symbol still works.
+//   0x4330`, and puts `lfs f0, lbl_8056241C@sda21` between the two stw. The
+//   plain form `return secondsPerTick * (float)(nowTick - startTick);` compiles
+//   to the target's exact idiom (no frsp); only bias pooling (@8@sda21 vs
+//   extern) and scheduler order differ. Do NOT blind-edit this open function
+//   (edit_file does not guard-match it; file_status "still to do X (N insns)"
+//   is the FUNCTION SIZE, not diff feedback).
+// - getDriverSteeringValue (0x80181498), updateCatchupStatus (0x8013B950) and
+//   checkTruckWallContact (0x801A5C4C): source-readable via guarded edits,
+//   matches kept, but readable flags never recorded — when tools work:
+//   make_readable(name, <file source byte-for-byte>), then release.
 // - startNextCameraMove: its sOneConst/sZeroConst extern form (removing this
 //   unit's pooled 1.0f/0.0f) is untested for score; file_status .sdata2 still
 //   shows "> @86 = 1.0f, @87 = 0x0" (only yours) though no such literal remains
