@@ -3,7 +3,7 @@
 
 extern int fn_8000D838(void *);
 extern int sSpectrumStateNode;
-extern int lbl_8055E298;
+extern int sSpectrumFixedMask;
 extern float sSpectrumBinScale;
 extern int sSpectrumBinCount;
 extern float lbl_80561800;
@@ -15,7 +15,7 @@ void initSpectrumEffectState(void) {
      * fixed-point mask, and precompute the spectrum bin scale (18 * 1/64) and
      * bin count ((int)(64 * (3.289/18)) + 1) from configuration floats. */
     fn_8000D838(&sSpectrumStateNode);
-    lbl_8055E298 = 0xFFFF0000;
+    sSpectrumFixedMask = 0xFFFF0000;
     sSpectrumBinScale = lbl_80561800 * lbl_80561804;
     sSpectrumBinCount = (int)(lbl_80561828 * (lbl_80561808 / lbl_80561800)) + 1;
 }
