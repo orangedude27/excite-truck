@@ -28,7 +28,7 @@ extern "C" u8 resFontGetConstantTwo(void);
 extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
 extern "C" s32 fn_80128668(void);
 extern "C" void* constructResFontBase(void*, const void*);
-extern "C" const char lbl_803290E8[];
+extern "C" const char resFontVtable[];
 extern "C" const char lbl_803293A8[];
 extern "C" const char lbl_80329400[];
 extern "C" const char lbl_80329140[];
@@ -380,7 +380,7 @@ get_next:
    detail::ResFontBase base constructor, then install the ResFont vtable. */
 extern "C" void* __ct__Q36nw4hbm2ut7ResFontFRCQ36nw4hbm2ut7ResFont(void* self, const void* baseInitArg) {
 #define ResFontBase_ctor constructResFontBase /* nw4hbm::ut::detail::ResFontBase::ResFontBase */
-#define ResFont_vtable lbl_803290E8
+#define ResFont_vtable resFontVtable
     ResFontBase_ctor(self, baseInitArg);
     *(const char**)self = ResFont_vtable;
     return self;
@@ -931,7 +931,7 @@ extern "C" u8 GetCellHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv_8010A130(void* 
 }
 
 // Trivial virtual getter in the nw4hbm font code: installed at slot +0x2C of
-// the nw4hbm::ut::ResFont vtable (lbl_803290E8), between the GetCellHeight and
+// the nw4hbm::ut::ResFont vtable (resFontVtable), between the GetCellHeight and
 // GetTextureFormat entries; always returns the constant 2.
 /* ResFont vtable getter (slot +0x2C, between GetCellHeight and GetTextureFormat): always returns 2. */ extern "C" u8 resFontGetConstantTwo(void) {
     return 2;

@@ -30,7 +30,7 @@ extern "C" s32 fn_80128668(void);
 extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
 extern "C" s32 fn_80128668(void);
 extern "C" void* constructResFontBase(void*, const void*);
-extern "C" const char lbl_803290E8[];
+extern "C" const char resFontVtable[];
 extern "C" const char lbl_803293A8[];
 extern "C" const char lbl_80329400[];
 extern "C" const char lbl_80329140[];
@@ -226,7 +226,7 @@ get_next:
    detail::ResFontBase base constructor, then install the ResFont vtable. */
 /* nw4hbm::ut::ResFont copy constructor: initialize the new font from `sourceFont` via the ResFontBase base constructor, then install the ResFont vtable. */ extern "C" void* __ct__Q36nw4hbm2ut7ResFontFRCQ36nw4hbm2ut7ResFont(void* thisFont, const void* sourceFont) {
 #define ResFontBase_ctor constructResFontBase /* nw4hbm::ut::detail::ResFontBase::ResFontBase */
-#define ResFont_vtable lbl_803290E8
+#define ResFont_vtable resFontVtable
     ResFontBase_ctor(thisFont, sourceFont);
     *(const char**)thisFont = ResFont_vtable;
     return thisFont;
