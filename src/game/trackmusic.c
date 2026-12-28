@@ -1022,7 +1022,7 @@ extern "C" void setUiText(void *, const char *, const char *, ...);
 extern "C" void hudDrawWidgetPair(void *, void *, void *, long);
 extern "C" void DrawList_resetAlpha(void);
 extern "C" unsigned long strlen(const char *);
-extern char lbl_8033C940[];
+extern char gPostRaceSongBase[];
 extern float trackMenuZero, trackMenuNearClip, trackMenuFarClip, trackMenuFov;
 extern float trackDimQuadLeft, trackDimQuadTop, trackDimQuadWidth, trackDimQuadHeight;
 extern float lbl_80563420;
@@ -1066,7 +1066,7 @@ extern "C" void fn_8021095C(void) {
         (dst).unk14 = (src)->unk14; \
         (dst).color = (src)->color; \
     } while (0)
-    char *base = lbl_8033C940;
+    char *base = gPostRaceSongBase;
     char path[0x100];
     float matrix[12];
     struct Entry e, g;
