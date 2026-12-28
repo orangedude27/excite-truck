@@ -551,7 +551,6 @@ extern "C" void startNextCameraMove(void *camera)
   void *moveRec2;
   void *moveRec3;
   void *moveRec5;
-  float temp_f12;
   void *moveRec6;
   matrix = data.matrix;
   data.tag = -1;
