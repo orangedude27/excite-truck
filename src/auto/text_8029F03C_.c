@@ -588,7 +588,7 @@ done:
     *(float *)(record + 0x58) = v3.y;
     *(float *)(record + 0x5C) = v3.z;
     initTrackEffectEmitter(record + 0x60, (unsigned char *)obj->getSub(&table[0x74]));
-    initTrackEffectChunk(record + 0x6C, (unsigned char *)obj->getSub(lbl_8055CB48));
+    initTrackEffectChunk(record + 0x6C, (unsigned char *)obj->getSub(kPropChunkName));
     gTrackEffectCount++;
 }
 #pragma dont_inline reset
