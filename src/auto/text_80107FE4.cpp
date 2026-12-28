@@ -16,7 +16,7 @@ extern "C" const char sMsgPointerNotNull[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" char *lbl_8055DEB0;
-extern "C" int lbl_80559928;
+extern "C" int dbPrintfBufSize;
 extern "C" int vsnprintf(char *, unsigned int, const char *, va_list);
 extern "C" void *alloca(unsigned int);
 extern "C" f32 GetFontWidth__Q36nw4hbm2ut10CharWriterCFv_801058DC(s32);
@@ -1240,9 +1240,9 @@ extern "C" f32 CharWriter_Printf(void *writer, const char *fmt, ...) {
     if (lbl_8055DEB0 != 0) {
         buf = lbl_8055DEB0;
     } else {
-        buf = (char *)__alloca((unsigned int)lbl_80559928);
+        buf = (char *)__alloca((unsigned int)dbPrintfBufSize);
     }
-    length = vsnprintf(buf, (unsigned int)lbl_80559928, fmt, args);
+    length = vsnprintf(buf, (unsigned int)dbPrintfBufSize, fmt, args);
     va_end(args);
 
     /* Write(buf, len), also inlined: the writer assert again, then the buffer's. */
