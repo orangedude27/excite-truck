@@ -1,4 +1,18 @@
 //   Session log (condensed; latest first):
+//   - This session: claim_readable AGAIN handed out vfPathSplitDriveAndName
+//     (0x800B36C4, token 4ac81576400817775e150e07, expires 1798486320). Every
+//     function-scoped tool fails 'missing target_function' for it — get_function
+//     (by name AND by address), get_candidate, polish_function, compile_and_diff,
+//     release_function — a harness-side bug agents cannot fix; the claim can
+//     neither be polished nor released, only expire. NOTE: the unit source
+//     src/auto/text_800B36CC.cpp:9980-9984 ALREADY holds the fully readable
+//     definition (vfPathSplitDriveAndName, meaningful params, purpose comment);
+//     only the saved candidate C (fn_800B36C4) and the readability flag lag,
+//     and both are updatable only through the broken tools. Whole-game link
+//     STILL red (dump units text_800375A8.c / text_80039424.c still present).
+//     USER ACTION: (1) apply the two-file trim outside the judged-edit guard
+//     (docs page rev 4); (2) reset/refresh the saved candidate + readability
+//     flag for 0x800B36C4 so the queue stops re-serving this dead claim.
 //   - This session: claim_readable again handed out vfPathSplitDriveAndName
 //     (0x800B36C4, unit main/revolution/VF/pf_path_donor); the function-scoped
 //     tools still fail 'missing target_function' (release_function retested and
