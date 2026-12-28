@@ -3,7 +3,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 #pragma dont_inline setActiveGameState
 extern void applyGameLoopMenuState(void *, void *, int);
 extern void AXFXSetHooks_80210950(void *, int);
-extern float lbl_805601FC, lbl_80560204;
+extern float sFarPlaneFloat, lbl_80560204;
 extern unsigned char gAudioHooksEnabled;
 extern int handleVolumeMenuEvent(int, int);
 extern void AXFXSetHooks_8020DE10(void (*)(void), int, unsigned char);
@@ -889,7 +889,7 @@ check:
 /* Game-loop startup: reset the two module-level 3-float vectors to (1000.0, 0.0, 0.0). */ void resetGameLoopVectors(void) {
     /* Game-loop startup: reset the two module-level 3-float vectors to (1000.0, 0.0, 0.0). */
     float zeroValue = lbl_80560204;
-    float highValue = lbl_805601FC;
+    float highValue = sFarPlaneFloat;
     *(volatile float *)lbl_8034F5F8 = highValue;
     ((volatile float *)lbl_8034F5F8)[2] = zeroValue;
     ((volatile float *)lbl_8034F5F8)[1] = zeroValue;
@@ -1097,7 +1097,7 @@ extern void runGameLoop(void *, int);
 
     initDefaultViewMatrix((int *)viewMatrix);
     DrawList_loadMatrix((int *)viewMatrix);
-    setCameraProjection(sDemoNearFloat, lbl_805601FC, lbl_80560200);
+    setCameraProjection(sDemoNearFloat, sFarPlaneFloat, lbl_80560200);
     ((int (*)(int, int, const char *, ...))drawShadowedText)(-0x100, 9, (const char *)&sDemoString,
         sDemoNearFloat, lbl_80560208, lbl_8056020C);
     flushQueuedDrawing();
@@ -1106,7 +1106,7 @@ extern void runGameLoop(void *, int);
 
 #pragma scheduling on
 int handleSettingCommand(int, int, int);
-extern float lbl_805601FC, lbl_80560204;
+extern float sFarPlaneFloat, lbl_80560204;
 int initDefaultViewMatrix(int *);
 int DrawList_loadMatrix(int *);
 int setCameraProjection(float, float, float);
