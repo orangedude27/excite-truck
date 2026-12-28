@@ -64,7 +64,7 @@ void btm_dev_init(void)
 	memcpy(btm_cb.devcb.dev_class, (UINT8 *)BTM_INIT_CLASS_OF_DEVICE,
 	       DEV_CLASS_LEN);
 
-	// TODO: constant?
+	/* Default page timeout: 0x1400 (5120) slots, i.e. 3200 ms. */
 	btm_cb.devcb.page_timeout = 0x1400;
 
 	btm_cb.devcb.reset_timer.param = (TIMER_PARAM_TYPE)TT_DEV_RESET;
