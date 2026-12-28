@@ -1731,13 +1731,13 @@ extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* 
     if (slot->active != 0 || slot->lifetime > zeroConstantFloat) {
         if (nearRacerDist < sBoostTrailDistanceLimit) {
             transformTwoPoints((int)effectsManager, slotIndex, racerRecord);
-            velocity = (float*)((char*)racerRecord + 0x34);
-                            int clampedSamples = 1;
+                          velocity = (float*)((char*)racerRecord + 0x34);
+              int clampedSamples = 1;
               int requestedSamples = (int)(frameTime * *(float*)((char*)racerRecord + 0x50));
               if (requestedSamples > 1) clampedSamples = requestedSamples;
               sampleLimit = 4;
               if (clampedSamples < 4) sampleLimit = clampedSamples;
-            stepTime = frameTime / (float)sampleLimit;
+              stepTime = frameTime / (float)sampleLimit;
             gravity = sBoostTrailGravity;
             for (i = 0; i < sampleLimit; i++) {
                 float square;
