@@ -2976,7 +2976,7 @@ BOOLEAN btsnd_hcic_read_stored_key_public(BD_ADDR bd_addr, BOOLEAN read_all_flag
 /* .rodata image of the default AFH channel map: all 79 Bluetooth channels
    (0-78) enabled. A set bit means the channel is in use, so disabling a
    channel clears its bit; the compiler pools the local initialiser here. */
-extern u8 lbl_802EEC08[];
+extern u8 sDefaultAfhChannelMap[];
 typedef struct { u8 channels[HCI_AFH_CHANNEL_MAP_LEN]; } tAFH_CHANNEL_MAP;
 
 extern void hidd_proc_repage_timeout(void);

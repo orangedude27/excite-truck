@@ -16926,7 +16926,7 @@ BOOLEAN btsnd_hcic_read_rssi(UINT16 handle) {
 /* .rodata image of the default AFH channel map: all 79 Bluetooth channels
    (0-78) enabled. A set bit means the channel is in use, so disabling a
    channel clears its bit; the compiler pools the local initialiser here. */
-extern u8 lbl_802EEC08[];
+extern u8 sDefaultAfhChannelMap[];
 typedef struct { u8 channels[HCI_AFH_CHANNEL_MAP_LEN]; } tAFH_CHANNEL_MAP;
 
 /* Clears the bits of the channels in [first_disabled, last_disabled] in the
@@ -16938,7 +16938,7 @@ BOOLEAN btsnd_hcic_set_afh_channels(u8 first_disabled, u8 last_disabled) {
     int i;
 
     /* Copy the all-channels-enabled map out of the rodata pool. */
-    map = *(tAFH_CHANNEL_MAP *)lbl_802EEC08;
+    map = *(tAFH_CHANNEL_MAP *)sDefaultAfhChannelMap;
 
     p = (u8 *)GKI_getpoolbuf(2);
     if (p == NULL) return FALSE;
