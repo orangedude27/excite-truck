@@ -1468,7 +1468,7 @@ extern void gxLoadDefaultIndTexMtx(void);
 #pragma opt_lifetimes on
 int gxAllocTransformRecord(const void *source)
 {
-  unsigned int __rise;
+  struct GxVec3 { float v[3]; };
   unsigned int b;
   extern unsigned long gGxRecordIndex;
   extern void *gGxRecordTable;
@@ -1529,10 +1529,7 @@ int gxAllocTransformRecord(const void *source)
   dst[0x36] = aux[6];
   dst[0x37] = aux[7];
   dst[0x38] = aux[8];
-  __rise = (unsigned short) (*((unsigned int *) (aux + 16)));
-  *((unsigned int *) (dst + 0x3C)) = *((unsigned int *) (aux + 12));
-  *((unsigned int *) (dst + 0x40)) = __rise;
-  *((unsigned int *) (dst + 0x44)) = *((unsigned int *) (aux + 20));
+  *((struct GxVec3 *) (dst + 0x3C)) = *((struct GxVec3 *) (aux + 12));
   *((float *) (dst + 0x48)) = *((float *) (aux + 24));
   return next;
 }
@@ -1549,48 +1546,45 @@ void gxApplyTransformRecord(int arg0)
   }
   if (arg0 != 0)
   {
-    int *d;
-    unsigned char *base = (unsigned char *) gGxRecordTable;
-    int offset = (arg0 - 1) * 0x4C;
-    int t1, t0;
-    base += offset;
-    rec32 = (int *) base;
-    d = (int *) gViewMtx;
-    t1 = rec32[0];
-    rec8 = base;
-    t0 = rec32[1];
-    *(d++) = t1;
-    *(d++) = t0;
-    t1 = rec32[2]; t0 = rec32[3];
-    *(d++) = t1; *(d++) = t0;
-    t1 = rec32[4]; t0 = rec32[5];
-    *(d++) = t1; *(d++) = t0;
-    t1 = rec32[6]; t0 = rec32[7];
-    *(d++) = t1; *(d++) = t0;
-    *(d++) = rec32[8];
-    t1 = rec32[9]; t0 = rec32[10];
-    *(d++) = t1; *(d++) = t0;
-    *d = rec32[11];
+    struct GxMat33 { float m[9]; };
+    struct GxVec3 { float v[3]; };
+    struct GxXform { struct GxMat33 rot; struct GxVec3 pos; };
+    struct GxRec {
+      struct GxMat33 rot;
+      struct GxVec3 pos;
+      unsigned char b[9];
+      unsigned char pad[3];
+      struct GxVec3 vec;
+      float f48;
+    };
+    struct GxLightState {
+      unsigned char b[9];
+      unsigned char pad[3];
+      struct GxVec3 vec;
+      float f18;
+      unsigned char pad2[0x40];
+      unsigned char dirty;
+    };
+    struct GxRec *rec = ((struct GxRec *) gGxRecordTable) + (arg0 - 1);
+    struct GxXform *dst = (struct GxXform *) gViewMtx;
+    struct GxLightState *ls = (struct GxLightState *) (&lbl_804C97D0);
+    unsigned char *temp;
+    dst->rot = rec->rot;
+    dst->pos = rec->pos;
     gXformDirty = 1;
-    a = (unsigned char *) (&lbl_804C97D0);
-    *(a++) = rec8[0x30];
-    *(a++) = rec8[0x31];
-    *(a++) = rec8[0x32];
-    *(a++) = rec8[0x33];
-    *(a++) = rec8[0x34];
-    *(a++) = rec8[0x35];
-    *(a++) = rec8[0x36];
-    *(a++) = rec8[0x37];
-    *a = rec8[0x38];
-    {
-      int x0 = *((int *) (rec8 + 0x3c));
-      int x1 = *((int *) (rec8 + 0x40));
-      *((int *) (a + 0x4)) = x0;
-      *((int *) (a + 0x8)) = x1;
-    }
-    *((int *) (a + 0xc)) = *((int *) (rec8 + 0x44));
-    *((float *) (a + 0x10)) = *((float *) (rec8 + 0x48));
-    a[0x54] = 1;
+    temp = ls->b;
+    temp[0] = rec->b[0];
+    ls->b[1] = rec->b[1];
+    ls->b[2] = rec->b[2];
+    ls->b[3] = rec->b[3];
+    ls->b[4] = rec->b[4];
+    ls->b[5] = rec->b[5];
+    ls->b[6] = rec->b[6];
+    ls->b[7] = rec->b[7];
+    ls->b[8] = rec->b[8];
+    ls->vec = rec->vec;
+    ls->f18 = rec->f48;
+    ls->dirty = 1;
   }
   else
   {
