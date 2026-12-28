@@ -199,6 +199,8 @@ f32 CharWriter::GetFixedWidth() const {
     return mFixedWidth;
 }
 
+// Draws one character at the cursor, advancing the cursor by the glyph's
+// (fixed) advance width, and returns that width.
 f32 CharWriter::Print(u16 code) {
     NW4HBMAssertPointerValid_Line(this, 808);
     NW4HBMAssertPointerValid_Line(mFont, 809);
