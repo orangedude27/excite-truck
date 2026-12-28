@@ -5,7 +5,7 @@ extern int gTireListTable;
 extern int freeNewArrayBlock(int);
 extern int constructNewArray(int, int, int, int);
 extern int operatorNewArray(int, void *);
-extern char lbl_803359E0[];
+extern char sTireListHeapName[];
 
 /* The global "tire_list" table is heap-allocated; the allocator returns a pointer
  * 0x10 past the block base, and freeNewArrayBlock is the matching free routine. */
@@ -23,7 +23,7 @@ typedef struct TireEntry {
 void initTireListTable(void) {
     int i;
     gTireListBuffer = ((int (*)(int, int, int, int, int))constructNewArray)(
-        operatorNewArray(0xC90, lbl_803359E0), 0, 0, 0x64, 0x20);
+        operatorNewArray(0xC90, sTireListHeapName), 0, 0, 0x64, 0x20);
     for (i = 0; i < 32; i++) {
         ((TireEntry *)gTireListBuffer)[i].w[20] = 0;
     }
