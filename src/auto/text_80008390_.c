@@ -124,7 +124,7 @@ extern f32 sFovConst;
 extern f32 lbl_805601E8;
 extern s32 sSoundTestCommandIdTable[];
 extern s32 lbl_8055D370;
-extern s32 lbl_805601B0;
+extern s32 sSoundTestMultiRecordCommandId;
 extern char sTimeFormat[8];
 extern char sRecordingString[4];
 extern char sMovieNameFormat[8];
@@ -162,7 +162,7 @@ void buildSoundTestCommandIds(void) {
     s32 i;
     s32 *p;
     ID_LIST->count = 0;
-    if (getRecordEntryCount() > 1) IdList_Add(&lbl_805601B0);
+    if (getRecordEntryCount() > 1) IdList_Add(&sSoundTestMultiRecordCommandId);
     if (lbl_8055D370 == 0) {
         p = base;
         IdList_Add(p); IdList_Add(p + 1); IdList_Add(p + 2); IdList_Add(p + 3);
