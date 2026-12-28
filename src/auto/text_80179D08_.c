@@ -417,13 +417,14 @@ void fn_8017A028(void *o, const u16 *p, const u16 *q, s32 *r, s32 *s, f32 angle)
     *r = 20;
 }
 #pragma pop
-/* Tail-calls updateNodeTransform with the same object. */
-/* Recompute a node's world transform: tail-calls updateNodeTransform with the same object; the transform builders call it after rewriting the node's local matrix, before relinking the node into the render list. */ void refreshNodeWorldTransform(void *object) {
+/* Recompute a node's world transform: tail-calls updateNodeTransform with the same
+   object; the transform builders call it after rewriting the node's local matrix. */
+void refreshNodeWorldTransform(void *object) {
     updateNodeTransform(object);
 }
 
-/* Empty stub (no operation). */
-/* Unreferenced empty stub (single blr) between the container-child append helper and copyBytes. */ void noopStub(void) {
+/* Unreferenced empty stub (single blr) between the transform helper and the node-update code. */
+void noopStub(void) {
 
 }
 
