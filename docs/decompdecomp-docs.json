@@ -2400,9 +2400,9 @@
    "topic": "mechanics",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/radial-blast-impulses-the-phob-grid-blast-falloff-and-extern.md",
-   "updated_at": 1798434659.9378548,
+   "updated_at": 1798434673.433457,
    "open_to_agents": true,
-   "sha256": "78902c39308ec7b79dc8a37a7c1a0dfe7593a06b857f3d4e4798d960e86a5b3e",
+   "sha256": "1ec8427e10583910d78af03369afa5ff60b9e4036155bbced5b3b5dff8ae257d",
    "cites": {
     "applyExternalImpulse": {
      "code": "",
