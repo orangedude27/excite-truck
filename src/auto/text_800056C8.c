@@ -1825,12 +1825,16 @@ extern void copyCameraSourceState(s32);
 extern void *getSceneState(void);
 extern s32 canAccessStatsThunk(void);
 #pragma scheduling on
-void recordRaceTimeForPlayer(void *arg0) {
+/* Record the current race time (sRaceState float at +0x10) into the current
+   player's 4-byte-stride record at playerRecords + sRaceState[7] * 4 + 4. When
+   every player is out of the race, also store the time into the summary record
+   at playerRecords + 0x18 and copy that player's camera source state. */
+void recordRaceTimeForPlayer(void *playerRecords) {
     void *base = sRaceState;
-    void *p = (u8 *)arg0 + ((s32 *)base)[7] * 4;
+    void *p = (u8 *)playerRecords + ((s32 *)base)[7] * 4;
     *(f32 *)((u8 *)p + 4) = ((f32 *)base)[4];
     if (allPlayersPassGate(p, base)) {
-        *(f32 *)((u8 *)arg0 + 0x18) = ((f32 *)sRaceState)[4];
+        *(f32 *)((u8 *)playerRecords + 0x18) = ((f32 *)sRaceState)[4];
         copyCameraSourceState(((s32 *)sRaceState)[7]);
     }
 }
