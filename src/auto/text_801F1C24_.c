@@ -1735,11 +1735,11 @@ void panicLocalFlareSourceUnsupported(void) {
  * 4-byte fields at offset 0x2C of the water object, mirroring FlareSource's
  * flareSourceByteSwap) is unreachable but kept because the original binary has it. */
 void panicWaterObjectUnsupported(void *unused, void *water) {
-    extern unsigned char lbl_8033AAB8[]; /* "Water objects not currently supported" */
+    extern unsigned char waterUnsupportedMsg[]; /* "Water objects not currently supported" */
     volatile unsigned char *p;
     int i;
     /* Report unsupported water objects, then byte-swap three 12-byte blocks at offset 0x2C. */
-    Abend_Panic(lbl_8033AAB8);
+    Abend_Panic(waterUnsupportedMsg);
     p = (volatile unsigned char *)water + 0x2C;
     for (i = 0; i < 3; i++, p += 12) {
         unsigned char tmp;
@@ -1759,7 +1759,7 @@ void panicWaterObjectUnsupported(void *unused, void *water) {
 
 extern int DrawModelInstance(int);
 extern int MlistAddDrawEntry(int, void *);
-extern unsigned char lbl_8033AAB8[];
+extern unsigned char waterUnsupportedMsg[];
 extern unsigned char gFacingDrawEntryVTable[];
 extern unsigned char gDrawEntryPoolTag[];
 /* CodeWarrior scalar deleting destructor of the (unsupported) Water object: hands it to operator delete (fn_80128668 = MemFreeRing source 3) when the delete flag is positive, then returns it. Class inferred from the neighbouring Water methods. */ int deleteWaterObject(int object, int deleteFlag) {
