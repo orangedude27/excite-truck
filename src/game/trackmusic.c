@@ -1029,7 +1029,7 @@ extern float lbl_80563420;
 extern const float lbl_80563424;
 extern double lbl_80563428;
 extern char gItem0Name[6], gNum0Name[5], gItem1Name[6];
-extern char gPercentS[3], gRowNumberFmt[4], lbl_8055B6A0[8];
+extern char gPercentS[3], gRowNumberFmt[4], gPageCounterFmt[8];
 extern "C" void fn_8021095C(void) {
     struct Entry {
         long f0;
@@ -1187,7 +1187,7 @@ extern "C" void fn_8021095C(void) {
             }
         }
         drawEntryText(layout->entry(base + 0x130));
-        setUiText(layout, base + 0x144, lbl_8055B6A0, gTrackMusicPage + 1, gTrackMusicPageCount);
+        setUiText(layout, base + 0x144, gPageCounterFmt, gTrackMusicPage + 1, gTrackMusicPageCount);
         drawEntryText(layout->entry(base + 0x150));
         if (gTrackMusicPage < gTrackMusicPageCount - 1 && gTrackMusicSelection >= 0) {
             hudDrawWidgetPair(layout, base + 0x15C, base + 0x168, 1);
