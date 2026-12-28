@@ -913,13 +913,13 @@ static tINQ_DB_ENT *btm_inq_db_find(BD_ADDR p_bda)
 
 static tINQ_DB_ENT *btm_inq_db_new(BD_ADDR p_bda)
 {
-	UINT16 xx;
+	UINT16 inx;
 	tINQ_DB_ENT *p_ent = btm_cb.btm_inq_vars.inq_db;
 	tINQ_DB_ENT *p_old = btm_cb.btm_inq_vars.inq_db;
-	UINT32 ot = 0xffffffff;
+	UINT32 oldest_time = 0xffffffff;
 
 	/* explicitly post-increment */
-	for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+	for (inx = 0; inx < BTM_INQ_DB_SIZE; inx++, p_ent++)
 	{
 		if (!p_ent->in_use)
 		{
@@ -930,10 +930,10 @@ static tINQ_DB_ENT *btm_inq_db_new(BD_ADDR p_bda)
 			return p_ent;
 		}
 
-		if (p_ent->time_of_resp < ot)
+		if (p_ent->time_of_resp < oldest_time)
 		{
 			p_old = p_ent;
-			ot = p_ent->time_of_resp;
+			oldest_time = p_ent->time_of_resp;
 		}
 	}
 
