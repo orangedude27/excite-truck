@@ -1088,7 +1088,7 @@ int handleEffectEvent(EffectEventParams *request) {
     short spawnKind;
     EffectEventParams params;
     int w5, w4, w3, w2, w1, w0;
-    effectDef = (unsigned char *)findTrackEffectRecord(request->unk_0x1C);
+    effectDef = (unsigned char *)findTrackEffectRecord(request->effectId);
     w0 = ((volatile int *)request)[0];
     w1 = ((volatile int *)request)[1];
     w2 = ((volatile int *)request)[2];
