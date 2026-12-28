@@ -168,7 +168,7 @@ struct Fn80232230_ListVtable {
 struct Fn80232230_List {
     struct Fn80232230_ListVtable *vtable;
 };
-extern f32 lbl_80563680;
+extern f32 f32Thousandth;
 extern f32 f32OneAlt;
 extern f32 f32HalfAlt;
 extern f32 f32ZeroAlt;
@@ -440,7 +440,7 @@ void fn_80231780(void *arg0) {
     u8 *object;
     
 
-    f31 = lbl_80563680;
+    f31 = f32Thousandth;
     f30 = f32OneAlt;
     f29 = f32HalfAlt;
     i = 0;
