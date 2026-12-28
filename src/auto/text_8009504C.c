@@ -15637,7 +15637,7 @@ void gap_conn_cb(void *param) { btm_cback(0, param); }
    (inquiry events), the counterpart of gap_conn_cb's connection channel 0. */
 void gap_inq_cb(void *param) { btm_cback(1, param); }
 
-extern char lbl_80317558[];
+extern char gapFindAddrNameRemNameCmplEvtStr[];
 extern char lbl_8031759C[];
 /* GAP find-address-by-name callback: processes remote name read results during inquiry, updates the output record/status, invokes the completion callback, and clears the in-progress state. */
 void gap_find_addr_name_cb(void *param) {
@@ -15650,7 +15650,7 @@ void gap_find_addr_name_cb(void *param) {
     if (cb[0x7E] == 0) return;
     if (*(u16 *)evt == 0) {
         if (cb[0x28] >= 4)
-            ((void (*)(u32, void *, u16, void *))bteLogMsg2)(0xE0003, lbl_80317558, *(u16 *)evt, evt + 4);
+            ((void (*)(u32, void *, u16, void *))bteLogMsg2)(0xE0003, gapFindAddrNameRemNameCmplEvtStr, *(u16 *)evt, evt + 4);
         if (strncmp((char *)(result + 4), (char *)(evt + 4), strlen((char *)(result + 4))) == 0) {
             memcpy((u8 *)result + 2, (u8 *)*(void **)(cb + 0x30) + 2, 6);
             *result = 0;

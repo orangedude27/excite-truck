@@ -3183,7 +3183,7 @@ extern void gap_conn_cb(void *param);
 extern void gap_inq_cb(void *param);
 
 
-extern char lbl_80317558[];
+extern char gapFindAddrNameRemNameCmplEvtStr[];
 extern char lbl_8031759C[];
 extern void gap_find_addr_name_cb(void *param);
 

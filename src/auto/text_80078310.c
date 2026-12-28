@@ -3154,7 +3154,7 @@ extern u8 gapInquiryCompleteEvtStr[];
 #pragma scheduling on
 
 
-extern char lbl_80317558[];
+extern char gapFindAddrNameRemNameCmplEvtStr[];
 extern char lbl_8031759C[];
 void gap_find_addr_name_cb(void *param);
 
