@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055F798[4];
+extern char sStaticDtorRecord55F798[4];
 extern float s_piQuarter;
 extern const float lbl_8056458C;
 void fn_8000D838(void *);
@@ -9,12 +9,12 @@ void fn_8000D838(void *);
 #pragma scheduling on
 #pragma opt_propagation off
 /* Startup constructor of this auto unit (entry _ctor_fn_80297D30_0 in .ctors):
-   pushes the 4-byte block at lbl_8055F798 onto a static registration list
+   pushes the 4-byte block at sStaticDtorRecord55F798 onto a static registration list
    (fn_8000D838 links the block in behind the list head at lbl_8055D450), then
    sets the shared s_piQuarter global to the .sdata2 constant lbl_8056458C,
    which holds 0.785398 (pi/4). */
 void initPiQuarterDefault55F7A0(void) {
-    fn_8000D838(&lbl_8055F798);
+    fn_8000D838(&sStaticDtorRecord55F798);
     s_piQuarter = lbl_8056458C;
 }
 #pragma pop
