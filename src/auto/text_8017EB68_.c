@@ -1997,8 +1997,6 @@ extern void queueInputEvent(int, int, int);
     }
 }
 
-/* Store the control flag at +0x350; when it is cleared, recenter the steering
- * of the (non-negative) axis index kept at +0x8. */
 /* Store the control flag at +0x350; when it is cleared, recenter the steering of the (non-negative) pad index at +0x8. */ void setControlFlagAndCenterSteering(void *self, int flag) {
     int axStackHead;
     *(unsigned char *)((char *)self + 0x350) = flag;
