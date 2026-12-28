@@ -545,7 +545,7 @@ done:
     *(float *)(record + 0x20) = out3.x;
     *(float *)(record + 0x24) = out3.y;
     pairArg4.bits = pairDefault.bits;
-    out4 = obj->getPair(lbl_8055CB18, pairArg4.pair);
+    out4 = obj->getPair(kPropVMName, pairArg4.pair);
     *(float *)(record + 0x28) = out4.x;
     *(float *)(record + 0x2C) = out4.y;
     vecArg1 = defaultVec;
