@@ -1282,7 +1282,11 @@ extern u32 lbl_802ED7A0[];
 extern s32 sHudColorWhite64;
 extern s32 sHudColorBlack64;
 #pragma scheduling invalid_target
-void queueVerticalLabelBorder(f64 farg0, f64 farg1, f64 farg2) {
+/* Queue a vertical label-border strip pair: a white quad (x, y, table width from
+   lbl_802ED788[2], stripHeight) followed by a black shadow quad offset (+1, -1)
+   with the width from lbl_802ED7A0[2], appended to the queued-quad buffer used by
+   drawUiLabel. */
+void queueVerticalLabelBorder(f64 x, f64 y, f64 stripHeight) {
     register u32 *configA;
     register Unk0x18 *current;
     volatile s32 sp34, sp30;
@@ -1307,13 +1311,13 @@ void queueVerticalLabelBorder(f64 farg0, f64 farg1, f64 farg2) {
         f32 temp;
         configA = (u32 *)&lbl_802ED788;
         value484 = *(volatile s32 *)&sHudColorWhite64;
-        temp_f0 = (f32)farg0;
+        temp_f0 = (f32)x;
         offset = index * 0x18;
         word = configA[2];
-        temp_f5 = (f32)farg1;
+        temp_f5 = (f32)y;
         value488 = *(volatile s32 *)&sHudColorBlack64;
         base = gQueuedQuadEntries;
-        temp_f6 = (f32)farg2;
+        temp_f6 = (f32)stripHeight;
         *(volatile u32 *)&sp28 = word;
         current = (Unk0x18 *)((u8 *)base + offset);
         next = index + 1;
@@ -1324,9 +1328,9 @@ void queueVerticalLabelBorder(f64 farg0, f64 farg1, f64 farg2) {
         current->unk_0x14 = value484;
         current->unk_0x10 = value484;
         temp_f4_1 = *(volatile f32 *)&gFloatOne;
-        temp = temp_f4_1 + (f32)farg0;
+        temp = temp_f4_1 + (f32)x;
         temp_f5 = temp;
-        temp_f4_2 = (f32)farg1 - temp_f4_1;
+        temp_f4_2 = (f32)y - temp_f4_1;
         configB = (u32 *)&lbl_802ED7A0;
         *(volatile u32 *)&sp10 = configB[2];
         offset = next * 0x18;
@@ -1342,14 +1346,14 @@ void queueVerticalLabelBorder(f64 farg0, f64 farg1, f64 farg2) {
         *(volatile u32 *)&spC = configB[1];
         *(volatile u32 *)&sp14 = configB[3];
         following->unk_0x10 = value488;
-        sp20 = (f32)farg0;
-        sp24 = (f32)farg1;
-        sp2C = (f32)farg2;
+        sp20 = (f32)x;
+        sp24 = (f32)y;
+        sp2C = (f32)stripHeight;
         sp30 = value484;
         sp34 = value484;
         sp8 = temp_f5;
         spC = temp_f4_2;
-        sp14 = (f32)farg2;
+        sp14 = (f32)stripHeight;
         sp18 = value488;
         sp1C = value488;
         gQueuedQuadCount = next + 1;
