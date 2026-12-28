@@ -36,8 +36,6 @@ int fillCarEntry(void *entry, int carIndex) {
     buildCarEngineSoundCurve((char *)entry + 4, fields, source, carEntryBundleScale * *(float *)(source + 0x2dc), *(float *)(source + 0x2e4), *(float *)(source + 0x2e8));
     *(float *)((char *)entry + 0x30) = *(float *)(fields + 0x64);
 }
-extern void *operatorNew(int, const char *);
-extern void constructAudioListener(void);
 extern float sZeroFloatValue;
 /* Reset a car entry's first float field to the shared zero constant (0.0f). */
 void zeroCarEntryValue(float *entry) {
