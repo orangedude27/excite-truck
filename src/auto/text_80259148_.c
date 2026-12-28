@@ -847,7 +847,7 @@ int fn_8025978C(void **arg0)
 
 __declspec(section ".sdata2") extern double lbl_80563B00;
 extern float sRowFadeLocked;
-extern float lbl_80563AF8;
+extern float sRowFadeUnlocked;
 extern float sNegOneValue;
 extern float sBannerSpinAngleInit;
 extern int getAchievementLevel(int, int);
@@ -912,7 +912,7 @@ extern "C" void fn_8025A204(void) {
         float f;
         int s, n;
         if (*entry == 0) f = sRowFadeLocked;
-        else f = lbl_80563AF8;
+        else f = sRowFadeUnlocked;
         state.state = zero;
         text = sAchievementRowWidget;
         state.index = index;
@@ -977,7 +977,7 @@ extern "C" void fn_8025A204(void) {
 #pragma pop
 
 extern float sRowFadeLocked;
-extern float lbl_80563AF8;
+extern float sRowFadeUnlocked;
 /* CodeWarrior deleting destructor of the achievement row widget (vtable slot 0x8; siblings resetAchievementRow/updateAchievementRow): the row holds only plain text buffers, so it just frees itself through the ring heap when shouldFree is set and returns the pointer. */ int destroyAchievementRow(int row, int shouldFree) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (row != 0 && shouldFree > 0)
