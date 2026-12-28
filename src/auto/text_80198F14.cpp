@@ -4703,25 +4703,25 @@ struct CapsuleShapeNode {
    zero probe direction. */
 extern "C" void testCapsuleShapeContact(void *shapeNode) {
     CapsuleShapeNode *capsule = (CapsuleShapeNode *)shapeNode;
-    Vec frontPoint;
-    Vec backPoint;
-    Vec zeroDir;
+    Vec axisEndPoint;
+    Vec oppositeEndPoint;
+    Vec noProbeDirection;
     u8 *transform = capsule->transform;
     f32 halfLength = capsule->halfLength;
     Vec axis = *(Vec *)(transform + 0x18);
     Vec center = *(Vec *)(transform + 0x24);
-    frontPoint.x = center.x + axis.x * halfLength;
-    frontPoint.y = center.y + axis.y * halfLength;
-    frontPoint.z = center.z + axis.z * halfLength;
-    backPoint.x = center.x + axis.x * -halfLength;
-    backPoint.y = center.y + axis.y * -halfLength;
-    backPoint.z = center.z + axis.z * -halfLength;
-    f32 probeRange = capsule->radius;
-    zeroDir.x = 0.0f;
-    zeroDir.y = 0.0f;
-    zeroDir.z = 0.0f;
-    probeShapeContact(shapeNode, &frontPoint, &zeroDir, probeRange);
-    probeShapeContact(shapeNode, &backPoint, &zeroDir, probeRange);
+    axisEndPoint.x = center.x + axis.x * halfLength;
+    axisEndPoint.y = center.y + axis.y * halfLength;
+    axisEndPoint.z = center.z + axis.z * halfLength;
+    oppositeEndPoint.x = center.x + axis.x * -halfLength;
+    oppositeEndPoint.y = center.y + axis.y * -halfLength;
+    oppositeEndPoint.z = center.z + axis.z * -halfLength;
+    f32 contactRadius = capsule->radius;
+    noProbeDirection.x = 0.0f;
+    noProbeDirection.y = 0.0f;
+    noProbeDirection.z = 0.0f;
+    probeShapeContact(shapeNode, &axisEndPoint, &noProbeDirection, contactRadius);
+    probeShapeContact(shapeNode, &oppositeEndPoint, &noProbeDirection, contactRadius);
 }
 
 extern "C" void debugDrawScaledTransformAxes(void*, u32, f32, f32, f32);
