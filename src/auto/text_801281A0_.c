@@ -695,7 +695,7 @@ void freeRingHeapBlock(void *heap, u8 *blockData, s32 allocSource, s32 unused) {
     }
     if (*(u32 *)(header + 0x3C) != STKA_SIGNATURE)
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x2C8, header + 4, *(u32 *)(header + 0x3C));
-    if (header[0x24] == 0)
+    if (((HeapBlockHeader *)header)->allocated == 0)
         ((s32 (*)(void *, ...))Abend_Panic)(panicMsgs + 0x304, header + 4);
     if (*(s32 *)(header + 0x30) != allocSource) {
         u32 newname = ((u32 (*)(s32))getAllocSourceName)(allocSource);
