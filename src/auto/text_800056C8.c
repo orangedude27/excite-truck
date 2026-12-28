@@ -167,7 +167,6 @@ enum {
     }
 }
 #pragma pop
-/* Session_selectPlayer: bind the active player index, car slot, car entry pointers, and HUD flags in gSessionState, and update the arena car state when the arena overlay is active. */
 /* Bind the active player index, car slot/entry/id pointers and HUD flags in gSessionState; update arena car state when the arena overlay is active. */ void selectPlayerSession(s32 playerIdx) {
     u32 *sessionWords;
     void *carEntry;
