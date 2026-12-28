@@ -38,30 +38,34 @@ copy:
 
 #pragma push
 #pragma scheduling 603
-void registerIdentRecord(int arg0, int arg1, int arg2, int arg3, int arg4) {
+/* Register a new record in the IdentInfo record table: store the tag, type, per-slot
+   data pointer, per-slot byte size and clear callback into a fresh 0x18-byte record,
+   record the block offset it will live at, and grow the block by 4 * slotSize (one
+   buffer per ident slot). */
+void registerIdentRecord(int tag, int recordType, void *dataPtr, int slotByteSize, void *clearCallback) {
 int __repair_literal;
 
     int count = identRecordCount;
     struct {
-        int f0;
-        int f4;
-        int f8;
-        int fc;
-        int f10;
-        int f14;
+        int tag;
+        int recordType;
+        void *dataPtr;
+        int slotByteSize;
+        void *clearCallback;
+        int blockOffset;
     } *entry = (void *)identRecordTable;
 
     entry += count;
-    entry->f0 = arg0;
-    entry->f4 = arg1;
-    entry->f8 = arg2;
-    entry->fc = arg3;
-    entry->f10 = arg4;
+    entry->tag = tag;
+    entry->recordType = recordType;
+    entry->dataPtr = dataPtr;
+    entry->slotByteSize = slotByteSize;
+    entry->clearCallback = clearCallback;
     identRecordCount = count + 1;
-    entry->f14 = identBlockSize;
+    entry->blockOffset = identBlockSize;
 __repair_literal = 4;
 
-    identBlockSize += arg3 * __repair_literal;
+    identBlockSize += slotByteSize * __repair_literal;
 }
 #pragma pop
 
