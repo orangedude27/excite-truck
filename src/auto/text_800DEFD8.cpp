@@ -1119,7 +1119,7 @@ extern "C" void FreeStringBuffer__Q36nw4hbm3lyt7TextBoxFv(void *this_ptr) {
 #define sTextAllocator lbl_8055DDF0
     void **stringBuffer = (void **)((u8 *)this_ptr + 0xD4);
     if (*stringBuffer != NULL) {
-        MEMFreeToAllocator(sTextAllocator, *stringBuffer);
+        MEMFreeToAllocator(lbl_8055DDF0, *stringBuffer);
         *stringBuffer = NULL;
         *(u16 *)((u8 *)this_ptr + 0xF8) = 0;
     }
