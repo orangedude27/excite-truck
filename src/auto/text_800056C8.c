@@ -2007,7 +2007,6 @@ void *getUnknownObjectName(void) {
 }
 
 extern u8 sInterludeOverlayName[];
-/* Return this overlay's class-name string, "InterludeOverlay". */
 /* Return this overlay's class-name string, "InterludeOverlay". */ void *getInterludeOverlayClassName(void) {
     return sInterludeOverlayName;
 }
