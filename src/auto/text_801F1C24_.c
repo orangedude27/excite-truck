@@ -1784,7 +1784,7 @@ __declspec(section ".data") extern int gWaveCollectionAllocLabel, gWaveEntryColl
 #pragma pop
 #pragma push
 #pragma small_data on
-extern int gWaveSpeedKeyU, gWaveParamKeyHigh;
+extern int gWaveSpeedKeyU, gWaveSpeedKeyV;
 #pragma pop
 #pragma cplusplus on
 /* Appends one wave-animation draw entry to the owner's wave-entry collection: the
@@ -1847,7 +1847,7 @@ extern "C" void addWaveDrawEntry(void *owner, int materialList, void *modelSpec,
     paramObject = findParamObject(paramName);
     if (paramObject) {
         *(float *)((char *)entry + 0xC) = ((EffectParamObject *)paramObject)->get((int)&gWaveSpeedKeyU);
-        *(float *)((char *)entry + 0x10) = ((EffectParamObject *)paramObject)->get((int)&gWaveParamKeyHigh);
+        *(float *)((char *)entry + 0x10) = ((EffectParamObject *)paramObject)->get((int)&gWaveSpeedKeyV);
     }
     count = *(int *)((char *)collection + 0x104);
     *(int *)((char *)collection + 0x104) = count + 1;
