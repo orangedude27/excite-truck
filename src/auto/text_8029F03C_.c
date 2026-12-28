@@ -637,7 +637,7 @@ done:
     }
 
     *(int *)entry = foundId;
-    *(unsigned char *)(entry + 0x2e) = obj->getBool(lbl_80349890, 0);
+    *(unsigned char *)(entry + 0x2e) = obj->getBool(kAlwaysOnPropName, 0);
     *(int *)(entry + 0x28) = findTrackEffectIdByName(obj->name(kSysName));
 
     pos = obj->getVec(lbl_8055CB58);
