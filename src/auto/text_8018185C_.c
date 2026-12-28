@@ -788,6 +788,9 @@ extern char lbl_803325A0[], lbl_8055A3E8[8], lbl_8055A3F0[8];
 #pragma push
 #pragma processor 750
 #pragma cplusplus on
+/* Builds the vehicle's collision geometry: measures the model's bounding box, seeds
+ * two push nodes from the rear-most handle, creates the collision group, adds the
+ * per-corner box shapes and the primary box shape, and tags it PCAR (1) or truck (6). */
 extern "C" void buildVehicleCollisionGroup(void *arg0) {
     struct PushNode { void *next; float values[9]; };
     struct Truck {
