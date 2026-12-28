@@ -454,14 +454,14 @@ check_invalid:
 
 #pragma push
 #pragma dont_inline off
-/** Read an option value as an integer: skip leading whitespace, and when the text
- *  starts with a digit or '-' parse it with atoi; any other text ("yes", "no", a
- *  word) is read as a boolean and its 0/1 result is returned. */
+/** Read an option value as an integer: leading whitespace is skipped, then text
+ *  starting with a digit or '-' is parsed with atoi while any other word ("yes",
+ *  "no") is read as a boolean and its 0/1 result is returned. */
 int optionStringToInt(const char *optionText) {
-    char *trimmed = skipLeadingWhitespace((char *)optionText);
-    if (opt_isdigit(*trimmed) || *trimmed == '-')
-        return atoi(trimmed);
-    return optionStringToBool(trimmed);
+    char *trimmedValue = skipLeadingWhitespace((char *)optionText);
+    if (opt_isdigit(*trimmedValue) || *trimmedValue == '-')
+        return atoi(trimmedValue);
+    return optionStringToBool(trimmedValue);
 }
 #pragma pop
 extern int Abend_Log(const char *, ...);
