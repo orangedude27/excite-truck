@@ -157,7 +157,7 @@ extern "C" void registerEntryNameOverrides(int modelName, int recordId, void *pr
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" char *strchr(const char *, int);
-extern int lbl_8055B0D0;
+extern int sLodValueFmt;
 extern float lbl_80562F1C;
 extern char lbl_8033A420[];
 
@@ -201,7 +201,7 @@ extern "C" void readWheelModDimensions(void *wheel, void *dimensionsSource) {
  * Names and formats the game keeps in .sdata/.data:
  */
 #define wheelmod_lod_name_fmt sLodIndexFmt  /* .sdata: "lod%d" */
-#define wheelmod_lod_value_fmt lbl_8055B0D0 /* .sdata: "%f %s" */
+#define wheelmod_lod_value_fmt sLodValueFmt /* .sdata: "%f %s" */
 #define wheelmod_bad_lod_msg lbl_8033A420   /* .data: "wheelmod: bad lod entry in %s: %s" */
 #define WHEELMOD_MAX_LODS 8                 /* lod0 .. lod7 */
 
@@ -322,7 +322,7 @@ typedef struct MatrixPair {
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" char *strchr(const char *, int);
-extern int lbl_8055B0D0;
+extern int sLodValueFmt;
 extern float lbl_80562F1C;
 extern char lbl_8033A420[];
 
