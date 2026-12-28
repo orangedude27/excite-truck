@@ -1,4 +1,13 @@
 //   SESSION LOG (newest first; the per-session notes below are historical):
+//   SESSION (latest): claim_readable SUCCEEDED and handed gxAllocTransformRecord
+//   (lease c668f2427d56251f5de69c95, expires_at 1798479536); get_candidate still
+//   fails 'missing target_function', so file-level work only. Renamed project-wide
+//   (all matches still match): lbl_804C97D0 -> gPendingTevState, lbl_8055FD8C ->
+//   gLastAppliedRecordHandle; gxAllocTransformRecord locals a_1..a_4/b/temp2 ->
+//   word0/word2/word4/word6/oddWord/firstWord + comment; docs page
+//   gx-transform-records now revision 2 with the new names. Next: when
+//   function-scoped tools work, make_readable("gxAllocTransformRecord", <file
+//   source byte-for-byte>) to record the flag; never probe with claim_function.
 //   SESSION (latest): get_candidate, get_function, release_function all still
 //   strip target_function; claim_readable refused once (ticksToSeconds lease
 //   38e6847698c10bbb19209806 live, expires_at 1798479674.7984967 UNCHANGED
