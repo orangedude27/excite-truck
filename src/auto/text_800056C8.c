@@ -1759,9 +1759,7 @@ extern s32 handleGlobalKeyInput(void);
     return object;
 }
 
-/* Frees object via the C++ deallocator (fn_80128668, MemFreeRing mode 3) when non-null and shouldDestroy is positive, then returns it */ s32 freeCppObjectIfFlaggedReturnObject(s32 object, s32 shouldDestroy) {
-    /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
+/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeCppObjectIfFlaggedReturnObject(s32 object, s32 shouldDestroy) {
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
