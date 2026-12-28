@@ -2,47 +2,86 @@
 
 # Two linked auto units carry a whole dump
 
-The 0x80034194-0x8003A45C region (DSP task code + DVD error handling) was split into four auto units, and three of them still carry the *entire* original dump in their source, not just their own functions:
+`src/auto/text_800375A8.c` and `src/auto/text_80039424.c` are linked units whose ranges are
+`0x800375A8-0x8003773C` (1 function, [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]")) and
+`0x80039424-0x8003998C` (5 functions, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]"),
+[DVDCancelAsyncCore](../src/auto/text_80039424.c "[[DVDCancelAsyncCore]]"), [DVDCancel](../src/auto/text_80039424.c "[[DVDCancel]]"), cancelSyncDoneCallback). Each file instead holds a
+verbatim copy of the whole `0x80034194-0x8003A45C` DSP/DVD dump (~3348 lines), so both objects
+define every dump symbol twice. A `tidy_file` cleanup of either file was rejected with
+`multiply-defined` link errors (`fn_80035C64`, `__DVDHandleFatalCommandResult`,
+`__DVDHandleDriveError`, `fn_800393D4`, `fn_8003801C`, `__DVDGetCoverStatus`,
+`__DVDHandleCommandStatus`, `cbForGetCoverStatus`, `CoverAlarmHandler`,
+`__DVDHandleError`, `fn_80035DA8`, `fn_80039708`, `stateCoverClosed`, `__DVDPause` ...),
+naming `text_80039424.o` against the dump copies. Many of them also collide with truly matched
+donor units, e.g. `0x80035C64` is `cbForStoreErrorCode1` in `main/revolution/DVD/dvd_donor_2`.
 
-| source | unit .text range | state |
-|---|---|---|
-| `src/auto/text_80034194.c` | 0x80034194-0x80035C64 | 26/60 matched, **not linked** (every function of it was archived; the real owners are the donor units, e.g. 0x80035C64 = `cbForStoreErrorCode1` in `main/revolution/DVD/dvd_donor_2`) |
-| `src/auto/text_800375A8.c` | 0x800375A8-0x8003773C (1 function, [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]")) | 1/1 matched, **linked, untrimmed** |
-| `src/auto/text_80039424.c` | 0x80039424-0x8003998C (5 functions, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]"), ...) | 5/5 matched, **linked, untrimmed** |
-| `src/auto/text_80039F3C.c` | 0x80039F3C-0x8003A45C (10 matched of 29, [\_\_DVDStoreErrorCode](../src/auto/text_80039F3C.c "[[__DVDStoreErrorCode]]"), ...) | **linked, trimmed** |
+A third file, `src/auto/text_80034194.c` (`0x80034194-0x80035C64`), carries the same dump, is
+**not linked** (34 of 60 functions still unmatched), and is the canonical owner of several
+functions the trimmed files below need (see the gap list). It can be discarded or trimmed
+similarly, but it is not part of the link today.
 
-The two linked files (~3600 lines each) are near-identical copies of the same dump: identical bodies at identical line numbers, e.g. [DVDConvertEntrynumToPath](../src/auto/text_80034194.c "[[DVDConvertEntrynumToPath]]") at 1048/1048, [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]") at 2213/2239, `dvdCancelAll` at 3393/3392, `__DSP_boot_task` at 601/601. Because both units are linked, every symbol in the dump is defined twice, and many of them also collide with the real matched donor units that now own those addresses. mwldeppc aborts with
+## Readability work on linked units is blocked (until this is trimmed)
 
-```
-multiply-defined: '__DVDHandleFatalCommandResult' in text_80039424.o
-multiply-defined: 'fn_80035C64' in text_80039424.o
-multiply-defined: '__DVDHandleError' in text_80039424.o   (and more, then "too many link errors")
-### mwldeppc.exe Linker Alert:  Link failed.
-```
+The guard reverts every edit to a linked file with `game no longer builds byte for byte`,
+re-running the mechanical cleanup hit the same wall: it was `REVERTED` with the
+multiply-defined errors above. So readability work on linked units — `claim_readable` keeps
+serving `text_800375A8`, `polish_function`/`make_readable` fail with
+`game no longer links byte for byte` — is blocked project-wide, not just for this file. Edits
+to **non-linked** units still build-verify and land (that is how `text_80039F3C.c` got trimmed).
 
-# The correct shape is the trimmed unit
+## Why the trim must happen outside the guarded-edit tools
 
-`text_80039F3C.c` is the same kind of auto unit but contains only the functions its own `.text` range owns (1285 lines); it links fine even with unmatched functions. So the fix is to reduce each untrimmed file to the functions inside its own range and drop the rest of the dump.
+Both dump copies must lose their surplus bodies **in the same build**: trimming one file still
+leaves the other defining all the shared symbols, so that edit alone fails the build and is
+reverted. No sequence of single-file guarded edits can land it.
 
-This is a source/build configuration fix, not a decompilation fix — it cannot be done from inside the judged-edit tools, because `edit_file`/`polish_function`/`make_readable` verify the *whole game* link, and a single-file trim still leaves the other file duplicating that file's own functions. Both trims have to land together before the link succeeds.
+## Corrected trim recipe (2026-02 session re-verified line numbers and ownership)
 
-# Evidence gathered by guarded experiments (2026-02)
+The original recipe (keep only each unit's own functions + two externs) was verified **incomplete**:
+several symbols the kept code needs have no provider left after the trim. Verified facts:
 
-* Making exactly one surplus function `static` in `text_80039424.c` (`fn_80035C64`) removes exactly that symbol from the duplicate list and leaves the rest — so per-symbol internalisation is an alternative to deleting the surplus text, but must also be applied to the whole file.
-* Editing the *other* file (`text_800375A8.c`) and letting it recompile leaves the error list unchanged and still naming `text_80039424.o` only: both objects really do carry the whole dump and the linker names one of the two per symbol, so neither file can be fixed alone.
-* A `#if 0` around a surplus function does not work as a quick fix either: the dumped code is called from later code in the same file (e.g. `fn_8003A1A0` calls `fn_80035C64`), so disabling the definition breaks the unit's compile.
-* The edit guard first compiles the edited file alone, then links the whole game (2026-02 re-confirmation: an unbalanced `#if 0` insertion was rejected at the per-file compile step). So `#if 0`/`#endif` pairs cannot be landed incrementally — each half leaves the file uncompilable — and no sequence of single-file edits can land at all while the other copy still duplicates it.
+- Data symbols (`.sbss`/`.bss`: `errorLogCount`, `__ErrorInfo`, `lbl_8055D8xx`,
+  `bootInfo_8055D8C0`, `__DVDThreadQueue`, `DummyCommandBlock_80376AA0`, ...) are defined by
+  **no source file at all** — the harness provides them (the current link failure is
+  multiply-defined only, never undefined). No action needed for data.
+- `fn_8003A1A0` is defined globally in `src/auto/text_80039F3C.c:158` ✓ (that file also defines
+  `__DVDStoreErrorCode` at line 126 — same body, two names, no collision).
+- `__DVDDequeueWaitingQueue` / `__DVDPopWaitingQueue`: `main/revolution/DVD/dvdqueue`, global ✓.
+- `fn_8003BCDC` = `DVDLowClearCoverInterrupt` (`src/revolution/DVD/dvd_broadway_donor.c:1012`,
+  global) and `fn_8003B218` = `DVDLowRequestError` (`src/revolution/DVD/dvd_broadway.c:508`,
+  global): rename the references in kept code to the canonical names (same address, same
+  codegen) or the link gets undefined `fn_` symbols.
+- `fn_80035C78` = `cbForStoreErrorCode2` (`dvd_donor_2.c:251`) and `fn_80035E6C` =
+  `cbForStateGettingError` (`dvd_donor_2.c:356`) are **static** in the donors: no global symbol
+  exists. Kept code references them by `bl` (onDiscHeaderReadComplete lines 2256/2258/2281;
+  onBootDataReadComplete 1322/1326/1352). A kept definition would place code at 0x80035C78 /
+  0x80035E6C, where donor_2 already places its statics — needs build iteration to see whether
+  the harness tolerates identical duplicate placement.
+- `stateReady` (0x80038040, canonical `dvd_donor_3`) is **static** in every donor file: no global
+  symbol. Kept code calls it via the head's `#define stateReady __DVDStateReady`
+  (onBootDataReadComplete:1338; cancel block 3271/3296/3303/3434). Same placement question.
+- Provider functions whose canonical owner is the **unlinked** `text_80034194`: `logErrorInfo`
+  (0x800356F4), `startBootDataReadAsync` (0x8003588C), `onBootDataReadComplete` (0x80035A04),
+  `cbForCancelSync` (0x800356EC), `DVDReadPrio` (0x800355C4), `__DVDFSInit`. `src/revolution/DVD/dvdfs.c`
+  (which also defines `DVDReadPrio`/`__DVDFSInit`) **is not a unit** and never links. So the
+  trimmed files must keep the definitions (exactly one copy each):
+  - `src/auto/text_800375A8.c`: keep 1–299 (head), then
+    - 706–719 `__DVDFSInit` (needed by kept onBootDataReadComplete:1331),
+    - 1194–1216 `logErrorInfo`,
+    - 1254–1354 `startBootDataReadAsync` + `onBootDataReadComplete` (pragma `dont_inline on/off` included),
+    - 2237–2284 `onDiscHeaderReadComplete`.
+  - `src/auto/text_80039424.c`: keep 1–299 (head), then
+    - 1188–1192 `cbForCancelSync` (needed by kept DVDReadPrio:3329),
+    - 3227–3459 the cancel block — note it **includes** `DVDReadPrio` (3313–3353), which
+      `src/game/filecd.c` calls: this copy becomes the sole provider.
+- If `text_80034194.c` is ever trimmed and linked, the kept provider definitions above must move
+  out of the dump files in the same build, or duplicates return.
 
-# Exact trim recipe (to be done outside the judged-edit guard)
+## Conclusion (re-confirmed this session)
 
-Line numbers re-verified against the current files: keep the shared head (lines 1-299: includes, extern declarations, typedefs, the driver `#define` aliases) and only the unit's own functions; delete every other definition in the dump:
-
-* `src/auto/text_800375A8.c` (3634 lines): keep lines 2237-2284 (`#pragma push` / `#pragma use_lmw_stmw off` / comment / [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]") / `#pragma pop`); add `extern void logErrorInfo(s32, s32, s32);` and `extern void startBootDataReadAsync(void);` (their definitions live in the deleted dump; the real owners are elsewhere).
-* `src/auto/text_80039424.c` (3633 lines): keep lines 3227-3459 — the extern block (`lbl_8055D858`/`lbl_8055D86C`, `lbl_8055D8B8`, `__DVDDequeueWaitingQueue` at 3227-3229, then DVDCancelAsyncCore, DVDCancel, cancelSyncDoneCallback, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]") ending 3452, `extern s32 lbl_8055D864;` at 3454, [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]") 3456-3459); add `extern void *__DVDPopWaitingQueue(void);` (declared only inside the deleted dump). Note: the surplus `fn_800393D4` (DVDResume, lines 3206-3219) sits between the head and this block and must be deleted with the rest of the dump; an earlier revision of this page said the keep range started at 3201, before `fn_800393D4` moved in.
-* `src/auto/text_80034194.c` is dead weight (not linked, all functions archived) and can be dropped or trimmed the same way.
-
-All other symbols the kept functions use (`executing_8055D8C8`, `DummyCommandBlock_80376AA0`, `__DVDThreadQueue`, `PausingFlag_8055D850`, `__DVDClearWaitingQueue`, the `ExecutingBlock`/`DummyBlock`/`isCancelDone` aliases) are already declared in the kept head block.
-
-# Consequence while the link fails
-
-Every judged edit on a linked unit is rejected with "with your edit the game no longer builds byte for byte", listing these multiply-defined symbols. Readability work on linked units is blocked project-wide until the dump units are trimmed and the link is green again. Edits to **non-linked** units (`file_status` says "not linked yet (NonMatching)") still verify and land, so readability work can continue there; `rename_symbol` also still works.
+Readability work on linked units is blocked until the user trims both files outside the
+guard and resolves the static-callback placement question (`stateReady`, `cbForStoreErrorCode2`,
+`cbForStateGettingError`) by build iteration. `claim_readable` will keep serving the blocked
+file. The `target_function`-stripping bug (`get_candidate`/`compile_and_diff`/`release_function`
+drop the parameter) also still stands between workers and the `ticksToSeconds` candidate
+(rev `bcf5962e27109ce6244d`).
