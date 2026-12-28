@@ -33,7 +33,7 @@ extern "C" void* constructResFontBase(void*, const void*);
 extern "C" const char resFontVtable[];
 extern "C" const char resFontBaseVtable[];
 extern "C" const char resFontBasePlaceholderVtable[];
-extern "C" const char lbl_80329140[];
+extern "C" const char resFontBaseDbMsgs[];
 
 /* nw4hbm::ut: one code range of a font's code-map list (ut_ResFontBase.cpp).
  * A map covers start_code..end_code; FindGlyphIndex turns a code inside that
@@ -306,7 +306,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 
 // Validates this and font info pointer; returns width byte from font data.
 u8 nw4hbm::ut::detail::ResFontBase::GetWidth() const {
-    const char* file=lbl_80329140;
+    const char* file=resFontBaseDbMsgs;
     u32 value=(u32)this;
     int a=1,b=1,c=1,d=1,e=1,f=1;
     u32 t=value&0xFF000000U;
@@ -334,7 +334,7 @@ u8 nw4hbm::ut::detail::ResFontBase::GetWidth() const {
 s32 nw4hbm::ut::detail::ResFontBase::GetDescent() const {
     /* Return font descent from the referenced font data after validating the
        this pointer and the data pointer against expected MEM1/MEM2 address ranges. */
-    const char *file = lbl_80329140;
+    const char *file = resFontBaseDbMsgs;
     u32 thisValue = (u32)this;
     int validAll = 1, validD = 1, validC = 1, validB = 1, validA = 1, validMem1 = 1;
     u32 top = thisValue & 0xFF000000U;
@@ -362,7 +362,7 @@ s32 nw4hbm::ut::detail::ResFontBase::GetDescent() const {
 
 /* Returns the font resource's cell height after validating this and its resource pointer. */
 u8 nw4hbm::ut::detail::ResFontBase::GetCellHeight() const {
-    const char* file=lbl_80329140;
+    const char* file=resFontBaseDbMsgs;
     u32 value=(u32)this;
     int a=1,b=1,c=1,d=1,e=1,f=1;
     u32 t=value&0xFF000000U;
@@ -390,7 +390,7 @@ u8 nw4hbm::ut::detail::ResFontBase::GetCellHeight() const {
 // Returns the texture format from this resource font's texture data.
 // Also validates that this and its referenced data pointers are in valid address ranges.
 u16 nw4hbm::ut::detail::ResFontBase::GetTextureFormat() const {
-    const char* fileName = lbl_80329140;
+    const char* fileName = resFontBaseDbMsgs;
     u32 address = (u32)this;
     int validA = 1, validB = 1, validC = 1, validD = 1, validE = 1, validF = 1;
     u32 highByte = address & 0xFF000000U;
@@ -420,7 +420,7 @@ u16 nw4hbm::ut::detail::ResFontBase::GetTextureFormat() const {
  * first checks that `this` and then mFontInfo point into memory the library
  * accepts, so a ResFontBase whose resource was never installed panics here. */
 s32 nw4hbm::ut::detail::ResFontBase::GetLineFeed() const {
-    const char *file = lbl_80329140;
+    const char *file = resFontBaseDbMsgs;
     u32 selfAddr = (u32)this;
     /* nw4hbm::db's valid-pointer check, unrolled by the compiler: a flag stays
      * 1 while the address has not matched any range checked so far (MEM1
@@ -464,7 +464,7 @@ s32 nw4hbm::ut::detail::ResFontBase::GetLineFeed() const {
  * library accepts, so a ResFontBase whose resource was never installed panics
  * here. */
 nw4hbm::ut::CharWidths nw4hbm::ut::detail::ResFontBase::GetDefaultCharWidths() const {
-    const char *file = lbl_80329140;
+    const char *file = resFontBaseDbMsgs;
     u32 selfAddr = (u32)this;
     /* nw4hbm::db's valid-pointer check, unrolled by the compiler: a flag stays
      * 1 while the address has not matched any range checked so far (MEM1
@@ -507,14 +507,14 @@ nw4hbm::ut::CharWidths nw4hbm::ut::detail::ResFontBase::GetDefaultCharWidths() c
  * CharWidths over the font information's default character widths
  * (mFontInfo (@0x14) -> +4 left, +5 glyph width, +6 character width), which is
  * what GetDefaultCharWidths() reads back.
- * The file string is lbl_80329140: +0xC "ut_ResFontBase.cpp", +0xF0
+ * The file string is resFontBaseDbMsgs: +0xC "ut_ResFontBase.cpp", +0xF0
  * "this(=%p) is not valid pointer.", +0x128 "mFontInfo(=%p) ...", +0x164
  * "& widths(=%p) ..."; a pointer is valid only inside one of the Wii's mapped
  * areas (0x80000000, 0x81000000, 0x90000000, 0xC0000000, 0xC1000000,
  * 0xD0000000 or 0xE0000000).
  */
 void nw4hbm::ut::detail::ResFontBase::SetDefaultCharWidths(const CharWidths& widths) {
-    const char* file = lbl_80329140;
+    const char* file = resFontBaseDbMsgs;
     register int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     register u32 selfAddr = (u32)this;
     register u32 selfTop = selfAddr & 0xFF000000U;
@@ -571,13 +571,13 @@ extern "C" u16 FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut1
  * nw4hbm::ut::detail::ResFontBase::SetLineFeed (ut_ResFontBase.cpp).
  * Puts the line feed into the font information's line-feed byte,
  * mFontInfo (@0x14) -> +1, which is what GetLineFeed() reads back; it has to
- * fit in a signed byte.  The strings are all in lbl_80329140: +0xC
+ * fit in a signed byte.  The strings are all in resFontBaseDbMsgs: +0xC
  * "ut_ResFontBase.cpp", +0xF0 "this(=%p) is not valid pointer.", +0x128
  * "mFontInfo(=%p) is not valid pointer." and +0x1A0 "linefeed is out of
  * bounds(%d)\n%d <= linefeed ...", which is given the value and the range.
  */
 void nw4hbm::ut::detail::ResFontBase::SetLineFeed(int lineFeed) {
-    const char* file = lbl_80329140;
+    const char* file = resFontBaseDbMsgs;
     u32 selfAddr = (u32)this;
     /* nw4hbm::db pointer check: matched_<range> says the address fell in one of
      * the ranges accepted up to that range (MEM1 0x80000000/0x81000000, MEM2
@@ -618,7 +618,7 @@ void nw4hbm::ut::detail::ResFontBase::SetLineFeed(int lineFeed) {
 #pragma scheduling off
 
 #pragma pop
-extern "C" const char lbl_80329140[];
+extern "C" const char resFontBaseDbMsgs[];
 extern "C" u16 FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut11FontCodeMapUs(void*, void*, u16);
 
 #pragma push
@@ -628,7 +628,7 @@ extern "C" u16 FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut1
  * `glyph` from that index. The repeated blocks are NW4R's debug pointer-range
  * checks, which panic unless `this` / mFontInfo lie in a known address range. */
 void nw4hbm::ut::detail::ResFontBase::GetGlyph(nw4hbm::ut::Glyph* glyph, unsigned short code) const {
-    const char* file = lbl_80329140;
+    const char* file = resFontBaseDbMsgs;
     register u32 thisPage = (u32)this & 0xFF000000U;
     {
         /* Each flag keeps the OR of the address-range tests done so far. */
@@ -707,7 +707,7 @@ check_index:
  * resource.  The debug builds assert that `this`, its font-info pointer, and the
  * width-map entry lie in valid address ranges before dereferencing them. */
 void nw4hbm::ut::detail::ResFontBase::GetGlyphFromIndex(nw4hbm::ut::Glyph* glyph, unsigned short index) const {
-    const char* file = lbl_80329140;
+    const char* file = resFontBaseDbMsgs;
     register u32 top = (u32)this & 0xFF000000U;
     {
         register int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
