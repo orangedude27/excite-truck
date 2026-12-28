@@ -431,10 +431,10 @@ cupTileWidget *destroyCupTileWidget(cupTileWidget *self, s32 deleteFlag) {
     s32 *label;
     if (self != 0) {
         self->vtable = &cupTileVtable;
-        releaseArtSet(self->field18);
-        releaseArtSet(self->field1C);
-        releaseImageArt(self->field20);
-        label = self->field30;
+        releaseArtSet(self->highlightedCupArt);
+        releaseArtSet(self->cupArt);
+        releaseImageArt(self->trackImageArt);
+        label = self->labelObject;
         if (label != 0) {
             releaseFontBlock(*label);
             *label = 0;
