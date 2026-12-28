@@ -10,7 +10,7 @@ extern void loadChallengeEventEntry(long, long, long, long);
 __declspec(section ".rodata") extern long sEpCareerVal;
 __declspec(section ".rodata") extern long sEpChalVal;
 long selectIdentSlot(long);
-/* 8-byte member pair copied as a unit in fn_8027AFA0's entry assignment. */
+/* 8-byte member pair copied as a unit in loadBracketRecord's entry assignment. */
 typedef struct EntryWordPair {
     long a;
     long b;
@@ -208,7 +208,7 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" long fn_8027AFA0(void *self, void *arg1, void *unused) {
+extern "C" long loadBracketRecord(void *self, void *arg1, void *unused) {
 #pragma scheduling 603
     extern char lbl_80347A50[];
     class Entry {
@@ -383,7 +383,7 @@ public:
   };
   #pragma cplusplus reset
 extern long getQuietValueFile(long *);
-extern long fn_8027AFA0(void *, void *, void *);
+extern long loadBracketRecord(void *, void *, void *);
 extern int strcmp(const char *, const char *);
 extern int lbl_8055C760;
 #pragma cplusplus on
@@ -416,7 +416,7 @@ extern "C" void loadValueFileIntoTable(long arg0, long *arg1, signed char arg2)
     char *base = *((char **) (self + 8));
     char *record = base + (count * 0x1F4);
     *((volatile long *) (self + 0xC)) = count + 1;
-    if (fn_8027AFA0(record, item, base) == 0)
+    if (loadBracketRecord(record, item, base) == 0)
     {
       long index = (*((volatile long *) (self + 0xC))) - 1;
       if (index >= 0)
