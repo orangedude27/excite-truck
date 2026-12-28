@@ -3125,10 +3125,14 @@ struct VolumeShape {
  * installs the tube vtable, and stores the spawn's +0x58/+0x5C floats as its curve
  * parameters. */
 extern "C" void createTubeShape(void *__restrict spawn) {
+    /* The static-object spawner passes the placed object's record; only its volume
+       size floats at +0x58/+0x5C are used for a tube (the box also takes +0x60). */
+    struct SpawnVolume { u8 pad[0x58]; f32 sizeX; f32 sizeY; };
+    SpawnVolume *__restrict node = (SpawnVolume *)spawn;
     VolumeShape *__restrict shape = (VolumeShape *)operatorNew(0x2C, sTubevolShapeName);
     if (shape != 0) {
-        f32 curveA = *(f32 *)((char *)spawn + 0x58);
-        f32 curveB = *(f32 *)((char *)spawn + 0x5C);
+        f32 curveA = node->sizeX;
+        f32 curveB = node->sizeY;
         shape->vtable = (void **)sBaseShapeVtable;
         shape->matrix = 0;
         shape->field04 = 0;
