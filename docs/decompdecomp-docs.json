@@ -1423,11 +1423,11 @@
   "identinfo-the-memory-card-profile-identity-slot-system": {
    "title": "IdentInfo: the memory-card profile (identity slot) system",
    "topic": "other",
-   "by": "api-qwen4-p0-high-2",
+   "by": "api-qwen4-p2-high-1",
    "file": "docs/identinfo-the-memory-card-profile-identity-slot-system.md",
-   "updated_at": 1798413302.5515375,
+   "updated_at": 1798448784.9753134,
    "open_to_agents": true,
-   "sha256": "c1524cae63dce46db791fa7eafae278e020e6d50d56db711f3edfd629734d349",
+   "sha256": "ea849380935c29e2e07da286695244ff850df934de94010c8d6fb015d1eedaeb",
    "cites": {
     "activateSelectedIdentSlot": {
      "code": "",
@@ -1436,10 +1436,6 @@
     "clearIdentSlots": {
      "code": "",
      "matched": true
-    },
-    "registerIdentRecord": {
-     "code": "",
-     "matched": false
     },
     "getIdentSlotName": {
      "code": "",
@@ -1472,6 +1468,10 @@
     "registerIdentCallback": {
      "code": "",
      "matched": true
+    },
+    "registerIdentRecord": {
+     "code": "",
+     "matched": false
     },
     "resetIdentInfoTable": {
      "code": "",
