@@ -618,8 +618,8 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
     size = ((s32 (*)(s32, s32))alignUp)(size, 0x40);
     reusedBlock = ((void *(*)(void *, s32))stubFindBlockNull)(ring, size);
     if (reusedBlock != NULL) {
-        sprintf((char *)reusedBlock + 4, kAllocRecordNameFmt, name, size);
-        *((u8 *)reusedBlock + 0x24) = 1;
+        sprintf(((HeapBlockHeader *)reusedBlock)->name, kAllocRecordNameFmt, name, size);
+        ((HeapBlockHeader *)reusedBlock)->allocated = 1;
         return (u8 *)reusedBlock + 0x40;
     }
     limit = size + *(s32 *)((u8 *)ring + 4) + 0x40;
