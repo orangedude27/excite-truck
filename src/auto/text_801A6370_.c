@@ -1,4 +1,10 @@
 //   Session log (condensed; latest first):
+//   - This session: same harness bug confirmed again (get_candidate, get_function,
+//     release_function with live token ce7e599a0c9b3a618a2a717b, compile_and_diff
+//     all fail 'missing target_function'). The held ticksToSeconds lease blocks
+//     claim_readable; rev bcf5962e27109ce6244d still UNSCORED (OPEN ITEMS below
+//     unchanged: score it, and if regressed move `double bias` below the union
+//     writes, then release). No source/config/doc changes this session.
 //   - This session: claim_readable refused (holding ticksToSeconds lease, token
 //     ce7e599a0c9b3a618a2a717b, expires 1798488983). Function tools STILL broken:
 //     get_function (name + address), get_candidate (all bases), get_assembly,
