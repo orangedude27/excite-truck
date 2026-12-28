@@ -574,8 +574,39 @@ s32 fn_801E1048(void) {
             p = vec;
             for (j = 0; j < 4; j++, p += 0x74) {
                 f32 *m = (f32 *)(player + 0x3C);
+                f32 *src = (f32 *)&v;
+                f32 *dst = (f32 *)&v;
                 v = *(Vec_801E1048 *)(p + 0x30);
-                fn_801E1048_xi(m, (f32 *)&v, (f32 *)&v);
+                if (src == dst) {
+                    const f32 *rotation = m;
+                    f32 x, y, z;
+                    f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+                    m10 = rotation[3]; m11 = rotation[4]; m12 = rotation[5];
+                    m00 = rotation[0]; m01 = rotation[1]; m02 = rotation[2];
+                    m20 = rotation[6]; m21 = rotation[7]; m22 = rotation[8];
+                    x = v.x; y = v.y; z = v.z;
+                    v.x = z * m20 + (x * m00 + y * m10);
+                    v.y = z * m21 + (x * m01 + y * m11);
+                    v.z = z * m22 + (x * m02 + y * m12);
+                } else {
+                    const volatile f32 *rotation = (const volatile f32 *)m;
+                    f32 m10, x, m00, y, m20, z, m11, m01, m21, m12, m02, m22;
+                    m10 = rotation[3];
+                    y = *(volatile f32 *)&v.y;
+                    m00 = rotation[0];
+                    x = *(volatile f32 *)&v.x;
+                    m20 = rotation[6];
+                    z = *(volatile f32 *)&v.z;
+                    v.x = x * m00 + y * m10 + z * m20;
+                    m11 = rotation[4];
+                    m01 = rotation[1];
+                    m21 = rotation[7];
+                    v.y = x * m01 + y * m11 + z * m21;
+                    m12 = rotation[5];
+                    m02 = rotation[2];
+                    m22 = rotation[8];
+                    v.z = x * m02 + y * m12 + z * m22;
+                }
                 v.x += m[9];
                 v.y += m[10];
                 v.z += m[11];
@@ -676,9 +707,8 @@ void drawBoostArea(s32 arg0, s32 arg1)
     for (x = 1; x < (*((volatile s32 *) (((char *) desc) + 8))); x++)
     {
       height = *((volatile s32 *) (((char *) desc) + 0xC));
-      h = x - 1;
       base = (char *) (*((volatile s32 *) (((char *) desc) + 4)));
-      height = h * height;
+      height = height * (x - 1);
       record = base + (height * 0x18);
       *((volatile s32 *) (record + 0xC)) = left;
       vval = *((f32 *) (record + 0x14));
@@ -855,72 +885,46 @@ extern f32 lbl_80562C78, lbl_80562C7C, lbl_80562C8C, lbl_80562CA0, lbl_80562CA4;
 #pragma processor 750
 #pragma use_lmw_stmw off
 void fn_801E1710(void *arg0) {
-    register f32 decrement;
-    register f32 reset;
-    register f32 threshold;
-    register f32 initialB;
-    register f32 initialA;
+    u8 *base = (u8 *)arg0;
+    u8 *row = (u8 *)arg0;
+    s32 i;
 
-    register u32 c_ff7f;
-    register u32 c_ffff;
-    register s32 c_neg100;
-    register u32 c_0;
-    register s32 c_neg1;
-    register u8 *base;
-    register u8 *row;
-    register s32 i;
-
-    initialA = lbl_80562C78;
-    base = (u8 *)arg0;
-    initialB = lbl_80562C7C;
-    row = (u8 *)arg0;
-    threshold = lbl_80562CA0;
-    decrement = lbl_80562CA4;
-    i = 0;
-    reset = lbl_80562C8C;
-    c_neg1 = -1;
-    c_0 = 0;
-    c_neg100 = -0x100;
-    c_ff7f = 0xFF7F0000;
-    c_ffff = 0xFFFF0000;
-
-    for (; i < GetRacerCount(); base += 4, row += 0x18, i++) {
+    for (i = 0; i < GetRacerCount(); base += 4, row += 0x18, i++) {
         s32 value = *(s32 *)(base + 0x6C);
         if (value != *(s32 *)(row + 0x0C)) {
-            *(u8 *)(row + 0x10) = c_0;
-            *(s32 *)(row + 0x1C) = c_0;
-            *(s32 *)(row + 0x20) = c_0;
-            *(f32 *)(row + 0x14) = initialA;
-            *(f32 *)(row + 0x18) = initialB;
+            *(s32 *)(row + 0x0C) = -1;
+            *(u8 *)(row + 0x10) = 0;
+            *(s32 *)(row + 0x1C) = 0;
+            *(s32 *)(row + 0x20) = 0;
+            *(f32 *)(row + 0x14) = -1.0f;
+            *(f32 *)(row + 0x18) = 0.0f;
             *(s32 *)(row + 0x0C) = value;
         }
         if (*(s32 *)(row + 0x0C) != -1) {
-            f32 current2;
-            unsigned int cond;
-            int gt;
             void *obj = getRegisteredObject(*(s32 *)(row + 0x0C));
             f32 current = *(f32 *)((u8 *)obj + 0x258C);
-            cond = 0;
-            gt = current > threshold;
+            int cond = 0;
+            int gt = current > 0.001f;
+            f32 current2;
             if (gt && *(u8 *)((u8 *)obj + 0x259D) != 0) {
                 cond = 1;
             }
             current2 = *(f32 *)((u8 *)obj + 0x258C);
             if (cond && current2 > *(f32 *)(row + 0x14)) {
-                *(f32 *)(row + 0x18) = reset;
+                *(f32 *)(row + 0x18) = 1.0f;
             } else {
-                *(f32 *)(row + 0x18) -= decrement;
+                *(f32 *)(row + 0x18) -= 0.011122227f;
             }
             *(f32 *)(row + 0x14) = current2;
-            if (*(f32 *)(row + 0x18) > initialB) {
-                *(s32 *)(row + 0x1C) = c_neg100;
-                *(s32 *)(row + 0x20) = c_neg1;
+            if (*(f32 *)(row + 0x18) > 0.0f) {
+                *(s32 *)(row + 0x20) = -1;
+                *(s32 *)(row + 0x1C) = -0x100;
             } else if (*(u8 *)(row + 0x10) != 0) {
-                *(s32 *)(row + 0x20) = c_neg1;
-                *(s32 *)(row + 0x1C) = c_ffff;
+                *(s32 *)(row + 0x20) = -1;
+                *(s32 *)(row + 0x1C) = 0xFFFF0000;
             } else {
-                *(s32 *)(row + 0x20) = c_ff7f + 0x7F7F;
-                *(s32 *)(row + 0x1C) = c_0;
+                *(s32 *)(row + 0x20) = 0xFF7F7F7F;
+                *(s32 *)(row + 0x1C) = 0;
             }
         }
     }
