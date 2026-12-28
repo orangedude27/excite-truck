@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include <types.h>
 extern int sTubeShapeVtable[64];
-extern "C" s32 fn_8019D618(void*, void*, s32, void*);
+extern "C" s32 resolveCapsulePairContact(void*, void*, s32, void*);
 extern "C" char lbl_80333640[];
 extern "C" void* operatorNew(s32, const char*);
 extern "C" void addCollisionGroupChild(void*, void*);
@@ -2297,7 +2297,7 @@ extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1,
   return 0;
 }
 
-s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
+s32 resolveCapsulePairContact(void* arg0, void* arg1, s32 clamp, void* arg3) {
     f32 m[3][3];
     Vec aPos, bPos, p, q, aAxis, bAxis, diff, cross, mid, d, delta, center, normal;
     f32 den, t0, t1, h0, h1;
@@ -2422,7 +2422,7 @@ s32 fn_8019D618(void* arg0, void* arg1, s32 clamp, void* arg3) {
 extern "C" s32 fn_8019DAB0(void *arg0, void *arg1)
 {
   s32 result = 0;
-  result = (result | fn_8019D618(arg0, arg1, 0, 0)) != 0;
+  result = (result | resolveCapsulePairContact(arg0, arg1, 0, 0)) != 0;
   if (result)
   {
     return 1;
@@ -2835,7 +2835,7 @@ extern "C" s32 fn_8019E500(void* arg0, void* arg1) {
                     *(f32*)(dbg+0x28)=len;
                     *(void**)(dbg+0x0)=sTubeShapeVtable;
                 }
-                result=(result | fn_8019D618(dbg,arg0,1,arg1)) != 0;
+                result=(result | resolveCapsulePairContact(dbg,arg0,1,arg1)) != 0;
             }
         }
     }
