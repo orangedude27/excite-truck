@@ -94,7 +94,7 @@ extern float sCatchupScoreThreshold;
  * progress ratio clamped to [0, 1]; otherwise it resets the value to the default. */
 void updateCatchupStatus(void) {
     /* Deity (AI truck) slot wrapper: vtable slot 2 returns the truck object. */
-    struct Dummy {
+    struct DeitySlot {
         virtual void v0() = 0;
         virtual void v1() = 0;
         virtual void *get() = 0;
@@ -115,14 +115,14 @@ void updateCatchupStatus(void) {
         rank = getDeitySlotCount() - 1;
         while (rank >= 0) {
             bestIndex = getDeitySlotForRank(rank);
-            bestItem = ((struct Dummy *)getDeitySlotThunk(bestIndex))->get();
+            bestItem = ((struct DeitySlot *)getDeitySlotThunk(bestIndex))->get();
             remaining--;
             if (remaining <= 0) break;
             rank--;
         }
         if (bestItem != 0) {
             /* Player's truck is ahead of the last compared AI car: rescore the gap. */
-            if (*(int *)((char *)((struct Dummy *)getDeitySlotThunk(playerSlot))->get() + 4) >
+            if (*(int *)((char *)((struct DeitySlot *)getDeitySlotThunk(playerSlot))->get() + 4) >
                 *(int *)((char *)bestItem + 4)) {
                 sCatchupStatus[0] = getDeitySlotRankGap(playerSlot, bestIndex);
                 *(int *)((char *)sCatchupStatus + 0xc) = bestIndex;
