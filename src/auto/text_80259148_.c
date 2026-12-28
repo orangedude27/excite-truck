@@ -1268,7 +1268,7 @@ extern float lbl_80498EAC[3];
  * (over 0.707, the 45 degrees cosine, and blended in up to 0.996) to the X axis.
  * The basis is then rotated about Y by that angle and multiplied into the current
  * view matrix. */
-void updateAchievementBannerOrientation(void *arg0, float farg0) {
+void updateAchievementBannerOrientation(void *banner, float frameDt) {
     unsigned char pad[0x60];
     float spin[9];
     float blended[3];
@@ -1280,7 +1280,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
     float stickDir[3];
     unsigned int buttons, stickFlags;
     float spinRight, spinLeft, spinRate, alignment;
-    if (*(int *)((char *)arg0 + 0x50) == -1 || ((unsigned char *)arg0)[0x4A] == 0) {
+    if (*(int *)((char *)banner + 0x50) == -1 || ((unsigned char *)banner)[0x4A] == 0) {
         return;
     }
     if (copyPadStateRecord(pad, 0) != 0) {
@@ -1288,7 +1288,7 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
         spinRight = (buttons & 2) ? sUnitFloat : sNullFloat;
         spinLeft = (buttons & 8) ? lbl_80563AEC : sNullFloat;
         spinRate = spinLeft + spinRight;
-        lbl_8055F398 += farg0 * (lbl_80563B08 * spinRate);
+        lbl_8055F398 += frameDt * (lbl_80563B08 * spinRate);
         noopVec3ElementInit(stickDir);
         stickFlags = *(int *)(pad + 0x50);
         if (stickFlags & 0x20) {
@@ -1300,34 +1300,34 @@ void updateAchievementBannerOrientation(void *arg0, float farg0) {
                     (sUnitFloat - squareFloat(*(float *)(pad + 0))) + squareFloat(*(float *)(pad + 4)))),
                 *(float *)(pad + 4));
         }
-        approachVector3((char *)arg0 + 0x84, lbl_80498EAC, lbl_80498EAC, stickDir, farg0);
-        GXInitLightAttnA_801BFEBC((char *)arg0 + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
-        normalizeVectorInPlace((char *)arg0 + 0x90);
+        approachVector3((char *)banner + 0x84, lbl_80498EAC, lbl_80498EAC, stickDir, frameDt);
+        GXInitLightAttnA_801BFEBC((char *)banner + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
+        normalizeVectorInPlace((char *)banner + 0x90);
     }
     GXInitLightAttnA_80144B44(xAxis, sUnitFloat, sNullFloat, sNullFloat);
     GXInitLightAttnA_80144B44(zAxis, sNullFloat, sNullFloat, sUnitFloat);
-    alignment = absFloat(((float (*)(void *, void *))vec3DotProduct)(xAxis, (char *)arg0 + 0x90));
-    absFloat(((float (*)(void *, void *))vec3DotProduct)((char *)arg0 + 0x90, zAxis));
+    alignment = absFloat(((float (*)(void *, void *))vec3DotProduct)(xAxis, (char *)banner + 0x90));
+    absFloat(((float (*)(void *, void *))vec3DotProduct)((char *)banner + 0x90, zAxis));
     if (alignment > lbl_80563B0C) {
         noopVec3ElementInit(row1CrossX);
         noopVec3ElementInit(row1CrossZ);
         noopVec3ElementInit(xCrossRow1);
-        crossProduct(xCrossRow1, xAxis, (char *)arg0 + 0x90);
-        crossProduct(row1CrossX, (char *)arg0 + 0x90, xCrossRow1);
-        crossProduct(row1CrossZ, (char *)arg0 + 0x90, zAxis);
+        crossProduct(xCrossRow1, xAxis, (char *)banner + 0x90);
+        crossProduct(row1CrossX, (char *)banner + 0x90, xCrossRow1);
+        crossProduct(row1CrossZ, (char *)banner + 0x90, zAxis);
         alignment = remapRange(lbl_80563B0C, lbl_80563B10, sNullFloat, sUnitFloat, alignment);
         lerpVector3(blended, row1CrossX, row1CrossZ, alignment);
-        crossProduct((char *)arg0 + 0x9C, blended, (char *)arg0 + 0x90);
-        normalizeVectorInPlace((char *)arg0 + 0x9C);
-        crossProduct((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
+        crossProduct((char *)banner + 0x9C, blended, (char *)banner + 0x90);
+        normalizeVectorInPlace((char *)banner + 0x9C);
+        crossProduct((char *)banner + 0x84, (char *)banner + 0x90, (char *)banner + 0x9C);
     } else {
-        crossProduct((char *)arg0 + 0x9C, xAxis, (char *)arg0 + 0x90);
-        normalizeVectorInPlace((char *)arg0 + 0x9C);
-        crossProduct((char *)arg0 + 0x84, (char *)arg0 + 0x90, (char *)arg0 + 0x9C);
+        crossProduct((char *)banner + 0x9C, xAxis, (char *)banner + 0x90);
+        normalizeVectorInPlace((char *)banner + 0x9C);
+        crossProduct((char *)banner + 0x84, (char *)banner + 0x90, (char *)banner + 0x9C);
     }
     mat33SetRotationY(spin, lbl_8055F398);
-    mat33Mul((char *)arg0 + 0x84, spin, (char *)arg0 + 0x84);
-    mat33Mul((char *)arg0 + 0x84, (char *)arg0 + 0x84, DrawList_getCurrentMatrix());
+    mat33Mul((char *)banner + 0x84, spin, (char *)banner + 0x84);
+    mat33Mul((char *)banner + 0x84, (char *)banner + 0x84, DrawList_getCurrentMatrix());
 }
 #pragma pop
 /* Linearly interpolate two 3D vectors component-wise: out = a + t*(b-a). */
@@ -1420,9 +1420,10 @@ extern void DrawList_restoreProjection(void *, int);
 #pragma processor 750
 #pragma dont_inline on
 void fn_8025AE18(void *arg0) {
+    typedef struct { float v[5]; } Float5;
     char *obj = (char *)arg0;
     float matrix[9];
-    float values[5];
+    Float5 values;
     float ranges[6];
     float color[3], oldcolor[3];
     float state[3], vec[3];
@@ -1436,13 +1437,13 @@ void fn_8025AE18(void *arg0) {
     buildScaleMatrix3x3(matrix, x, x, x);
     mat33Mul(obj + 0x54, obj + 0x54, matrix);
     MRModel_GetBoundingBoxArray(*(int *)(obj + 0x50), ranges);
-    *(struct RenderWords5 *)values = *(const struct RenderWords5 *)lbl_802FA628;
+    values = *(const Float5 *)lbl_802FA628;
     index = *(int *)(obj + 0x4C);
     if (index <= 0) {
         Abend_Log(lbl_80345218);
     } else {
         float temp;
-        t = lbl_80563B18 * values[index - 1];
+        t = lbl_80563B18 * values.v[index - 1];
         size = t * lbl_80563B1C;
         ratio = size / sinSingle(lbl_80563B1C * lbl_8055F39C);
         temp = lbl_80563B20 + size;
