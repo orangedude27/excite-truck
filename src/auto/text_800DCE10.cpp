@@ -25,7 +25,7 @@ extern const char sAssertIdxLtVertexColorMax[];
 extern const char sAssertIdxLtAnimTargetVertexColorMax[];
 extern const char sAssertTypeLtTextColorMaxGet[];
 extern const char sAssertFileTextBoxHGet[];
-extern const char lbl_80320BC8[];
+extern const char sAssertFileTextBoxHSet[];
 extern const char lbl_80320B98[];
 extern "C" s32 fn_80128668(void);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *);

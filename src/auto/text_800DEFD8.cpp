@@ -25,7 +25,7 @@ extern const char sAssertIdxLtVertexColorMax[];
 extern const char sAssertIdxLtAnimTargetVertexColorMax[];
 extern const char sAssertTypeLtTextColorMaxGet[];
 extern const char sAssertFileTextBoxHGet[];
-extern const char lbl_80320BC8[];
+extern const char sAssertFileTextBoxHSet[];
 extern const char lbl_80320B98[];
 extern "C" s32 fn_80128668(void);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *);
@@ -386,7 +386,7 @@ void SetVtxColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(void *this_ptr, u32
 /* Set one of the TextBox text colors (0 or 1) at +0xD8 by copying the 4 RGBA bytes from the given color. */
 void SetTextColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(void *this_ptr, u32 index, const void *color) {
     if (index >= 2) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320BC8, 0x60, lbl_80320B98);
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sAssertFileTextBoxHSet, 0x60, lbl_80320B98);
     }
     const u8 *src = (const u8 *)color;
     u8 *dst = (u8 *)this_ptr + (index * 4);
