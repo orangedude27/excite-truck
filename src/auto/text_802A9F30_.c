@@ -212,7 +212,7 @@ extern float sTrailBurstRange;
 extern float sRampDownRate;
 extern float sTrailFadeThreshold;
 extern float sDotThreshold;
-extern float lbl_80564A2C;
+extern float sBestCosInit;
 extern float lbl_80564A30;
 extern float sWavePhaseStep;
 extern float lbl_80564A38;
@@ -335,7 +335,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
             PSVECNormalize(&v5C, &v5C);
             dot = PSVECDotProduct(&v5C, (char *)arg1 + 0x18);
             *(float *)((char *)arg0 + 0xD0) = (0.0f > dot) ? 0.0f : dot;
-            f29 = lbl_80564A2C;
+            f29 = sBestCosInit;
             PSVECCrossProduct(&v5C, (char *)arg1 + 0xC, &v50);
             for (ui = 0; ui < 2; ui++) {
                 float mag = PSVECMag((float *)&arr[ui]);
