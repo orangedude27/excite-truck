@@ -48,53 +48,22 @@ extern void slerpQuat(int, void *, void *, float);
    scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
    compares it against two seconds to decide whether a move still has time left.
 
-   NOTE (matching not yet judged): the original does not pool its own 2^52 conversion
-   bias: it subtracts the shared double at 0x80562420 (0x4330000080000000, defined in
-   another unit's .sdata2 right after secondsPerTick), loaded with @sda21.  A plain
-   `secondsPerTick * (float)delta` makes MWCC pool @18 in this unit's .sdata2 instead;
-   `file_status src/auto/text_801A6370_.c` showed that extra entry and it disappears
-   with the union form below.  That also explains the function's 13-instruction size:
-       the address-taken union forces a frame (stwu/addi r1), then lis/stw + xoris/stw +
-    lfd(stack) + lfd(bias@sda21) + fsub + lfs + fmuls + blr.  The multiply/cast order
-    question is resolved by the recorded scores: the double form
-    `(float)(secondsPerTick * (cvt.d - intToDoubleMagic))` (adds an frsp) was judged at
-    895, while       this float form scored 89 (best, revision bcf5962e27109ce6244d) — keep
-          the float form.  The remaining 89-point diff is still unidentified: every
-      compile/diff tool (get_candidate, get_assembly, compile_and_diff, last_diff,
-      try_local_repairs) answers "bad arguments: missing target_function" in this
-      harness, so the worker could not score alternatives.  Once a diff tool works,
-      diff the best revision and read the leftover rows before touching the C.
-
-     STALE RECEIPT WARNING: that comparison.json is the OLD m2c draft's diff (62.9%,
-   score 482, no lbl_80562420 extern, bias pooled locally @8@sda21) — do not re-derive
-   the current state from it; the extern-bias form below scores 89 (rev bcf5962e) and
-   `#pragma scheduling 603` (already above) is what got the 200/84.6% state.
-
-   RECOVERED ROM LISTING (13 insns, 52 bytes) from the saved screen diff in
-     .decomp/diagnostics/m2c-screen/functions/2149213072/comparison.json (column 3 is the
-     ROM, column 2 the m2c draft; proved by that draft having no lbl_80562420 extern yet
-     showing @8@sda21):
-        stwu r1, -0x10(r1)          ; the address-taken union forces a frame
-        subf r0, r4, r3             ; delta lives in r0, not r3
-        xoris r3, r0, 0x8000
-        lfd f2, lbl_80562420@sda21  ; the bias loads BEFORE the 0x4330 constant is built
-        lis r0, 0x4330
-        stw r3, 0xc(r1)
-        lfs f0, secondsPerTick@sda21 ; scheduled between the two stores
-        stw r0, 0x8(r1)
-        lfd f1, 0x8(r1)
-        fsubs f1, f1, f2            ; single-precision subtract, no separate frsp
-        fmuls f1, f0, f1
-        addi r1, r1, 0x10
-        blr
-        So the residual is scheduling (bias lfd hoisted above lis/stw, secondsPerTick lfs
-   between the stores) plus that fsubs, with the delta in r0.  Tested 2026-06-27: the
-   hoisted-bias form (`double bias = intToDoubleMagic;` above the union writes, then
-   `(float)(cvt.d - bias)`) builds clean under the guarded edit check, but no diff tool
-   was available (get_assembly/last_diff/compile_and_diff all fail with the harness
-   "missing target_function" bug), so it could not be scored and was reverted to the
-   recorded best form above.  Retry it only once a diff tool works; do not change the
-   extern. */
+   MATCHING NOTES (best revision bcf5962e27109ce6244d, score 89 / 13 insns):
+   - The int-to-double conversion bias must stay the extern intToDoubleMagic
+     (0x4330000080000000 at 0x80562420, another unit's .sdata2, loaded @sda21);
+     a local literal makes MWCC pool its own copy in this unit's .sdata2.
+   - The address-taken union below is what forces the 16-byte frame and the
+     stack round-trip the original also has (stwu/subf/xoris, lfd bias, lis 0x4330,
+     two stw, lfs secondsPerTick, lfd stack, fsubs, fmuls, blr).
+   - Score history: double form `(float)(secondsPerTick * (cvt.d - bias))` = 895
+     (adds an frsp); old m2c draft with locally pooled bias = 482.  Keep the
+     float form above.
+   - Residual 89-point diff is scheduler order: the target hoists the bias lfd
+     above the lis/stw pair and puts the secondsPerTick lfs between the two stw.
+   - UNTESTED NEXT STEP (compiles clean under the guarded edit, never scorable —
+     all diff tools fail with the harness "missing target_function" bug): hoist
+     `double bias = intToDoubleMagic;` above the two union writes and return
+     `(float)(cvt.d - bias)`.  Do not change the extern. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     cvt.w[0] = 0x43300000;
