@@ -648,6 +648,8 @@ extern char lbl_80333284[], lbl_80333294[];
 extern "C" int getActivePhysicsCommandFlags(void);
 extern "C" void fn_80193D30(void *arg0)
 {
+int __repair_literal;
+
   int eq;
   char *p;
   
@@ -699,8 +701,7 @@ extern "C" void fn_80193D30(void *arg0)
     vehicle = *((void **) (p + 0x294));
     if ((*((int *) (((char *) vehicle) + 0x1F0))) != 0x50)
     {
-      temp = 1;
-      *((unsigned char *) (p + 0x2A5)) = temp;
+      *((unsigned char *) (p + 0x2A5)) = 1;
       eq = 0;
       *((unsigned char *) (p + 0x208)) = eq;
       memset(p + 0x26C, 0, 0x20);
@@ -812,7 +813,9 @@ extern "C" void fn_80193D30(void *arg0)
     *((void **) (p + 0x2D4)) = p + 0x2E0;
     *((void **) (p + 0x2D8)) = p + 0x2E0;
     *((float *) (p + 0x2DC)) = limit;
-    *((int *) (p + 4)) = (*((int *) (p + 0x290))) * 4;
+__repair_literal = 4;
+
+    *((int *) (p + 4)) = (*((int *) (p + 0x290))) * __repair_literal;
   }
 }
 #pragma pop
@@ -1180,7 +1183,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
     value = f[2];
     t = ((__repair_weight_1 * lbl_8056215C) + ((float) __fabs(value))) - f[0x274 / 4];
     t = (t > adjust) ? (t) : (adjust);
-    mul = (value > gLevelMin) ? (gLevelMax) : (-lbl_805621A4);
+    mul = -((value > gLevelMin) ? (gLevelMax) : (lbl_805621A4));
     t = mul * t;
     adjust = t;
   }
@@ -1826,26 +1829,25 @@ extern char lbl_803332D8[];
 extern float lbl_805621A0;
 extern void Abend_Panic(const char *, ...);
 void fn_801958D8(void *arg0) {
-    int state;
-    void *tmp;
-
-    tmp = *((void **)((char *)arg0 + 0x288));
-    state = *((int *)((char *)tmp + 0x24));
-    if (*((int *)((char *)arg0 + 0x268)) != state) {
+    int old = *((int *)((char *)arg0 + 0x268));
+    int state = *((int *)((char *)*((void **)((char *)arg0 + 0x288)) + 0x24));
+    if (old != state) {
         switch (state) {
         case 0:
             *((float *)((char *)arg0 + 0x1E4)) = *((float *)((char *)arg0 + 0x26C));
-            *((float *)((char *)arg0 + 0x2B8)) = *((float *)((char *)tmp + 0x34));
+            *((float *)((char *)arg0 + 0x2B8)) = *((float *)((char *)*((void **)((char *)arg0 + 0x288)) + 0x34));
             *((int *)((char *)arg0 + 0x260)) = 0;
             break;
         case 1:
             *((float *)((char *)arg0 + 0x1E8)) = -1000.0f;
             break;
-        case 3:
-            *((float *)((char *)arg0 + 0x1DC)) = *((float *)((char *)arg0 + 0x26C));
-            *((float *)((char *)arg0 + 0x2C0)) =
-                (*((float *)((char *)arg0 + 0x278)) > 0.0f) ? 1.0f : -1.0f;
+        case 3: {
+            float a = *((float *)((char *)arg0 + 0x26C));
+            float b = *((float *)((char *)arg0 + 0x278));
+            *((float *)((char *)arg0 + 0x1DC)) = a;
+            *((float *)((char *)arg0 + 0x2C0)) = (b > 0.0f) ? 1.0f : -1.0f;
             break;
+        }
         default:
             Abend_Panic(lbl_803332D8);
             break;
@@ -2562,7 +2564,7 @@ typedef union GroundPoint {
     setCarFloat2604(CTRL_TRUCK(controller), F_ZERO);
 }
 
-extern void fn_80196AA0(void *);
+extern void updateStuckDriverState(void *);
 extern void fn_80198530(AIDriver *);
 /* Per-tick AI driver update, dispatched on the drive-state word at +0x210: state 0 computes the driving controls and applies the grounded body tilt, state 1 runs the transitional tick (releases the controls and applies the pending state at +0x214). */ void dispatchAIDriverState(void *driver) {
     /* Dispatch the controller's per-tick update based on its current state. */
@@ -2573,7 +2575,7 @@ extern void fn_80198530(AIDriver *);
         updateGroundedBodyTilt(driver);
         return;
     case 1:
-        fn_80196AA0(driver);
+        updateStuckDriverState(driver);
         return;
     }
 }
@@ -2658,7 +2660,7 @@ extern float lbl_80562250[2];
 extern void applyForceAtPoint(void *, float *, void *, float);
 extern void setCarGearDir(void *, int);
 extern void setTruckFloat25E8(int, float);
-void fn_80196AA0(void *arg0)
+void updateStuckDriverState(void *arg0)
 {
   float *limits = lbl_80562250;
   volatile float slots[2];
@@ -3242,8 +3244,10 @@ void fn_8019743C(AIDriver *o, void *arg1) {
     int decay = 1, active = 0, fw, sw, md;
     if (o->secondarySide.active || o->primarySide.active) active = 1;
     if (active) {
+        unsigned char temp;
         handleSlotCountOverflow(o);
-        if (o->primarySide.active) {
+        temp = o->primarySide.active;
+        if (temp) {
             {
                 float a = o->primarySide.data.vel;
                 float m = 0.5f * a;
