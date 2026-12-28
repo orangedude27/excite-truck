@@ -120,13 +120,18 @@ void getTargetSpawnPosition(float *out, int targetId) {
     out[1] = -1000.0f + (float)(targetId * 2);
 }
 
-extern void *getRegisteredObject(int);
-extern void gatherPhobLists(void *, int *, float *);
-extern float PSVECDotProduct(float *, float *);
-extern void PSVECNormalize(float *, float *);
-extern double mslSqrt(float);
-extern float randFloatInRange(int, float, float);
-extern void applyExternalImpulse(void *, int, int, float *, float *, int, int, void *, float);
+extern void *getRegisteredObject(int ownerIndex);
+extern void gatherPhobLists(void *outLists, int *inoutCount, float *pos);
+extern float PSVECDotProduct(float *a, float *b);
+extern void PSVECNormalize(float *src, float *dst);
+extern double mslSqrt(float x);
+extern float randFloatInRange(int rngSlot, float minValue, float maxValue);
+/* Records an external impulse in the body's 16-entry impulse table (merged at
+   the per-frame flow step) and applies it now; direction is scaled by magnitude.
+   contactOverride may be null; owner is the registered object, or null. */
+extern void applyExternalImpulse(void *phob, int sourceId, int mergeKey, float *direction, float *contact, int tag, int contactOverride, void *owner, float magnitude);
+/* The blast's tunables: 1.0f, the minimum squared distance that still reacts,
+   the contact-point jitter range, and how far the push is biased downwards. */
 extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, floatBlastDownBias;
 #pragma cplusplus on
 /* A physics object (phob) as the blast sees it: only the "can this be pushed?"
