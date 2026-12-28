@@ -23,6 +23,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Garage tuning: the tunable-parameter table, the overlay editor and applying a tune](garage-tuning-the-tunable-parameter-table-the-overlay-editor.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
 - [GX scene lighting](gx-scene-lighting.md)
+- [GX transform records: per-draw view/state tokens](gx-transform-records-per-draw-view-state-tokens.md)
 - [HUD list drawing: left, right and center row lists](hud-list-drawing-left-right-and-center-row-lists.md)
 - [JumpCam feedback SFX system](jumpcam-feedback-sfx-system.md)
 - [Locale and on-screen text formatting: languages, message table, number/time/ordinal formatting](locale-and-on-screen-text-formatting-languages-message-table.md)
