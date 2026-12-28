@@ -247,47 +247,37 @@ float clampRemainingFraction(float numerator, float denominator) {
 
 #pragma push
 #pragma scheduling 603
-void fn_8019321C(void *arg0, void *arg1, const void *arg2)
-{
-  float stack[8];
-  float x = *((const float *) (((const char *) arg2) + 0x18));
-  float y = *((const float *) (((const char *) arg2) + 0x20));
-  float magnitude = ((float) (((double) x) * x)) + (y * y);
-  float scale;
-  float length;
-  float dx;
-  float ox;
-  double neg;
-  float d;
-  float dy;
-  float c;
-  float oy;
-  float temp;
-  stack[2] = x;
-  stack[3] = y;
-  length = (float) mslSqrt(magnitude);
-  length = (lbl_80562148 > length) ? (lbl_80562148) : (length);
-  stack[6] = *((const float *) (((const char *) arg2) + 0x24));
-  scale = gLevelMax / length;
-  dx = stack[2] * scale;
-  dy = stack[3] * scale;
-  stack[7] = (0, *((const float *) (((const char *) arg2) + 0x2C)));
-  c = *((float *) arg1);
-  d = *((float *) (((char *) arg1) + 4));
-  neg = -((double) dx);
-  temp = ((float) neg) * c;
-  ox = (dy * c) + (dx * d);
-  oy = temp + (dy * d);
-  stack[2] = dx;
-  stack[3] = dy;
-  stack[4] = dy;
-  stack[5] = (float) neg;
-  ox += stack[6];
-  oy += stack[7];
-  *((float *) arg0) = ox;
-  *((float *) (((char *) arg0) + 4)) = oy;
-  stack[0] = ox;
-  stack[1] = oy;
+void fn_8019321C(void *arg0, void *arg1, const void *arg2) {
+    float out[2];
+    float m[6];
+    const float *src = (const float *)arg2;
+    const float *pt = (const float *)arg1;
+    float *dst = (float *)arg0;
+    float x = src[6];
+    float y = src[8];
+    float len;
+    float clamped;
+    float scale;
+    float dx;
+    float dy;
+
+    m[0] = x;
+    m[1] = y;
+    len = (float)mslSqrt(x * x + y * y);
+    clamped = (0.01f > len) ? 0.01f : len;
+    m[4] = src[9];
+    scale = 1.0f / clamped;
+    dx = m[0] * scale;
+    dy = m[1] * scale;
+    m[5] = src[11];
+    m[0] = dx;
+    m[1] = dy;
+    m[2] = dy;
+    m[3] = -dx;
+    out[0] = m[2] * pt[0] + m[0] * pt[1] + m[4];
+    out[1] = m[3] * pt[0] + m[1] * pt[1] + m[5];
+    dst[0] = out[0];
+    dst[1] = out[1];
 }
 #pragma pop
 #pragma processor reset
@@ -308,7 +298,6 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
     float scale;
     float normDirY;
     float normDirX;
-    float negNormDirX;
     float temp;
 
     x = src[6];
@@ -331,7 +320,7 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
     m[0] = normDirX;
     m[1] = normDirY;
     m[2] = normDirY;
-    m[3] = -normDirX;
+    m[3] = (float)(-normDirX);
     d[0] = pt[0] - m[4];
     d[1] = pt[1] - m[5];
     out[0] = (d[1] * m[3]) + (d[0] * m[2]);
@@ -2722,22 +2711,28 @@ void fn_80196AA0(void *arg0)
     vecA[0] = (*((float *) (((char *) object) + 0x88))) * factor;
     vecA[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
     vecA[2] = (*((float *) (((char *) object) + 0x90))) * factor;
-    outputBase = (void *) (*((void * volatile *) (((char *) arg0) + 0x294)));
-    inputBase = (void *) (*((void * volatile *) (((char *) arg0) + 0x294)));
-    applyForceAtPoint(inputBase, vecA, ((char *) outputBase) + 0x94, factor);
+    applyForceAtPoint((void *) (*((void * volatile *) (((char *) arg0) + 0x294))), vecA, ((char *) (*((void **) (((char *) arg0) + 0x294)))) + 0x94, factor);
   }
 
   case1:
   {
-    float high = gLevelMin;
-    float low = gLevelMax;
-    float value = low;
-    float result = -((low * (*((float *) (((char *) arg0) + 0x40)))) + (((-high) * (*((float *) (((char *) arg0) + 0x44))))));
+    float negHigh;
+    float low;
+    float high;
+    float x;
+    float y;
+    float result;
+    high = gLevelMin;
+    low = gLevelMax;
+    negHigh = -high;
+    y = *((float *) (((char *) arg0) + 0x44));
+    x = *((float *) (((char *) arg0) + 0x40));
     slots[0] = high;
     slots[1] = low;
-    value = (value < result) ? (result) : (value);
-    value = (value > lbl_805621A4) ? (lbl_805621A4) : (value);
-    setTruckSteerValue(*((void **) (((char *) arg0) + 0x294)), value);
+    result = -((low * x) + (negHigh * y));
+    low = (low < result) ? (low) : (result);
+    low = (low > lbl_805621A4) ? (low) : (lbl_805621A4);
+    setTruckSteerValue(*((void **) (((char *) arg0) + 0x294)), low);
     setCarGearDir(*((void **) (((char *) arg0) + 0x294)), -1);
     setTruckBrakeValue(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
     setTruckFloat25E8(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
