@@ -9,7 +9,18 @@ extern unsigned int sRaceMsgDtorRecord;
 
 static int sRaceMsgState[5] = { 0 };
 static unsigned char sRaceMsgPad[0x200 - 0x14] = { 0 };
-static int sRaceMsgEntries[12][3] = { 0 };
+static int sRaceMsg0[3] = { 0 };
+static int sRaceMsg1[3] = { 0 };
+static int sRaceMsg2[3] = { 0 };
+static int sRaceMsg3[3] = { 0 };
+static int sRaceMsg4[3] = { 0 };
+static int sRaceMsg5[3] = { 0 };
+static int sRaceMsg6[3] = { 0 };
+static int sRaceMsg7[3] = { 0 };
+static int sRaceMsg8[3] = { 0 };
+static int sRaceMsg9[3] = { 0 };
+static int sRaceMsg10[3] = { 0 };
+static int sRaceMsg11[3] = { 0 };
 #pragma push
 #pragma scheduling 603
 #pragma pool_data on
