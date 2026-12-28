@@ -861,9 +861,6 @@ extern "C" int queryTruckSize(void *truck, int baseOffset) {
 #pragma scheduling invalid_target
 #pragma push
 #pragma cplusplus on
-extern float lbl_80562404;
-extern float lbl_80562408;
-extern float lbl_8056240C;
 extern void applyForceAtPoint(void *, float *, float *);
 #pragma scheduling invalid_target
 /* Kick the truck straight up: adds a world-+Y force of hopState->force (+4) to the
