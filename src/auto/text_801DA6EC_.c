@@ -149,16 +149,16 @@ extern char sPathClientTag[];
 void *pathmanFindPaths(const char *pathName, const char *itemName) {
 #pragma push
 #pragma scheduling 603
-    char *entries[512];
+    char *matches[512];
     int idx;
     int matchAll;
     char *entry;
     void *pathMan;
-    int count;
-    char *client;
+    int matchCount;
+    char *result;
 
     pathMan = gPathManInstance;
-    count = 0;
+    matchCount = 0;
     matchAll = strcmp(pathName, sPathWildcard) == 0;
     entry = (char *)pathMan + 8;  /* first path-group entry; +0x5808 holds the entry count */
     for (idx = 0; idx < *(int *)((char *)pathMan + 0x5808); idx++) {
@@ -166,24 +166,24 @@ void *pathmanFindPaths(const char *pathName, const char *itemName) {
             if (strcmp(entry, pathName) != 0) goto next;  /* entry's group name must equal pathName */
         }
         if (catalogContainsName((char **)*(void **)((char *)entry + 0x28), itemName) != 0) {
-            entries[count++] = entry;  /* +0x28: the group's catalog table */
+            matches[matchCount++] = entry;  /* +0x28: the group's catalog table */
         }
     next:
         entry += 0x2C;  /* next 0x28-byte entry + 4-byte link word */
     }
-    client = 0;
-    if (count > 0) {
+    result = 0;
+    if (matchCount > 0) {
         unsigned char ch;
         int nameLen;
         unsigned char *dstName;
         unsigned char *itemNameCopy;
-        client = operatorNew(0x20, sPathmanDebugStrings);
-        if (client != 0) {
-            *(void **)client = sPathManClientVTable;
-            dstName = (unsigned char *)client + 0x10;
+        result = operatorNew(0x20, sPathmanDebugStrings);
+        if (result != 0) {
+            *(void **)result = sPathManClientVTable;
+            dstName = (unsigned char *)result + 0x10;
             itemNameCopy = (unsigned char *)itemName;
             nameLen = 0x10;
-            *(int *)((char *)client + 0xC) = count;
+            *(int *)((char *)result + 0xC) = matchCount;
             goto copy_body;
         copy_check:
             nameLen--;
@@ -195,19 +195,19 @@ void *pathmanFindPaths(const char *pathName, const char *itemName) {
             *dstName++ = ch;
             if ((signed char)ch != 0) goto copy_check;
         copied:
-            *(int *)((char *)client + 8) = 0;
-            *(void **)((char *)client + 4) = (void *)operatorNewArray(*(int *)((char *)client + 0xC) * 4, sPathClientTag);
+            *(int *)((char *)result + 8) = 0;
+            *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, sPathClientTag);
         }
         {
             /* Scoped counter: a fresh block-scope variable gets its own register
                from MWCC's allocator, matching the original's loop register. */
             struct { int k; } counter;
-            for (counter.k = 0; counter.k < count; counter.k++) {
-                (*(void ***)((char *)client + 4))[(*(int *)((char *)client + 8))++] = entries[counter.k];
+            for (counter.k = 0; counter.k < matchCount; counter.k++) {
+                (*(void ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = matches[counter.k];
             }
         }
     }
-    return client;
+    return result;
 }
 
 #pragma scheduling on
