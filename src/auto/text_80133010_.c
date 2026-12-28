@@ -470,8 +470,8 @@ extern double atof(const char *);
 #pragma dont_inline off
 #pragma opt_lifetimes on
 /* Convert an option string to a float: skip leading whitespace, and if it starts with a digit, '-' or '.', return atof; otherwise return the 0/1 result of optionStringToBool (nonzero integer or "yes"). */
-float optionStringToFloat(const char *str) {
-    char *trimmed = skipLeadingWhitespace((char *)str);
+float optionStringToFloat(const char *optionText) {
+    char *trimmed = skipLeadingWhitespace((char *)optionText);
     if (opt_isdigit(*trimmed) || *trimmed == '-' || *trimmed == '.')
         return (float)atof(trimmed);
     return (float)((unsigned int)optionStringToBool(trimmed));
