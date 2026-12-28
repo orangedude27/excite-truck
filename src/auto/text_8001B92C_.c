@@ -1,7 +1,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-__declspec(section ".sdata") extern char lbl_8055D5A8[];
+__declspec(section ".sdata") extern char sMapMarkerUnitDtorRecord[];
 extern unsigned int lbl_8055D5B0;
 extern char lbl_803582C0[];
 extern void fn_8000D838(void *);
@@ -27,7 +27,7 @@ unsigned int sUnsetValueArray[4 * 0x12] = { 0 };
  * by the stats subsystem in the adjacent unit (text_8001B9D4_). */
 void initMapMarkerAndStatStatics(void) {
     #pragma scheduling invalid_target
-    fn_8000D838(lbl_8055D5A8);
+    fn_8000D838(sMapMarkerUnitDtorRecord);
     lbl_8055D5B0 = 0x7f000000;
     fn_8002F53C(sVec3Array, noopVec3ElementInit, 0, 0xc, 0x15);
     fn_8002F53C(sMapMarkerArray, initMapMarkerRecord, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
