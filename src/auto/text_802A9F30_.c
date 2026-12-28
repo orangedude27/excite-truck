@@ -208,7 +208,7 @@ extern float sRampUpRate;
 extern float sStepRate;
 extern double sTrailPhaseWrap;
 extern float sTrailBurstMin;
-extern float lbl_80564A1C;
+extern float sTrailBurstRange;
 extern float lbl_80564A20;
 extern float lbl_80564A24;
 extern float lbl_80564A28;
@@ -260,7 +260,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
         *(unsigned char *)((char *)arg0 + 0xC4) = 0;
         var_f4 = (var_f4 < 1.0f) ? var_f4 : 1.0f;
         *(float *)((char *)arg0 + 0xC8) = var_f4;
-        var_f3 = (*(float *)((char *)arg0 + 0xD4) - sTrailBurstMin) / lbl_80564A1C;
+        var_f3 = (*(float *)((char *)arg0 + 0xD4) - sTrailBurstMin) / sTrailBurstRange;
         var_f3 = (1.0f < var_f3) ? 1.0f : var_f3;
         var_f3 = (var_f3 > 0.0f) ? var_f3 : 0.0f;
         *(float *)((char *)arg0 + 0xCC) = sFloatZero + var_f3 * (var_f4 - sFloatZero);
