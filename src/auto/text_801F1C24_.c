@@ -186,7 +186,7 @@ __declspec(section ".data") extern int sMultiFacingClassName;
 __declspec(section ".data") extern int sTurnTextureName;
 extern char rotatorVtable[];
 __declspec(section ".data") extern int gCollisionSpaceVtable;
-extern int lbl_8055B128;
+extern int rotatorAllocTag;
 extern float lbl_80562F40;
 #pragma push
 #pragma small_data off
@@ -243,9 +243,9 @@ void createFogColor(void) {
 
 #pragma push
 #pragma small_data off
-/* Allocate an 8-byte "Rotator" object (tag lbl_8055B128) and initialize its vtable/data fields. */
+/* Allocate an 8-byte "Rotator" object (tag rotatorAllocTag) and initialize its vtable/data fields. */
 /* Allocate the 8-byte Rotator object (class tag "Rotator") and install its vtable and cleared int field. */ void createRotator(void) {
-    void *rotator = operatorNew(8, &lbl_8055B128);
+    void *rotator = operatorNew(8, &rotatorAllocTag);
     if (rotator != 0) {
         *(void **)rotator = rotatorVtable;
         *(int *)((char *)rotator + 4) = 0;
