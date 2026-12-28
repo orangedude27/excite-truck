@@ -7,7 +7,7 @@ typedef float f32;
 
 
 extern "C" char sndChannelCppFile[];
-extern "C" char lbl_803228F8[];
+extern "C" char sndSweepLengthAssertMsg[];
 extern float sSilenceVolumeMax;
 extern float sVolumeMaxDb;
 extern float sMicrotoneMax;
@@ -340,7 +340,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
             if (temp_r0 >= temp_r3_3) {
             } else {
                 var_f19 = *(f32 *)((char *)arg0 + 0xA8) * (f32)(temp_r3_3 - temp_r0);
-                if (temp_r3_3 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndChannelCppFile, 0x1B3, lbl_803228F8);
+                if (temp_r3_3 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sndChannelCppFile, 0x1B3, sndSweepLengthAssertMsg);
                 var_f19 /= (f32) *(s32 *)((char *)arg0 + 0xB0);
             }
         }

@@ -7,7 +7,7 @@ typedef float f32;
 
 
 extern "C" char sndChannelCppFile[];
-extern "C" char lbl_803228F8[];
+extern "C" char sndSweepLengthAssertMsg[];
 extern float sSilenceVolumeMax;
 extern float sVolumeMaxDb;
 extern float sMicrotoneMax;
