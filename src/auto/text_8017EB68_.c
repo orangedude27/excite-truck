@@ -1022,12 +1022,11 @@ int isSteeringActive(void *object) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma dont_inline on
-void physDriverUpdate(f32 dt) {
-    /* Per-frame input update for all four players: translate each bound slot
-     * into a control value (getInputValue), apply analog rates/dead-zones and
-     * digital presses, and write the results into the player's pad0C[] controls
-     * and flag bytes. When the early-out condition holds, zero the cached
-     * pad30C[] history instead. dt is the frame delta time. */
+/* Per-frame input update for all four players: translate each bound slot
+ * into a control value (getInputValue), apply analog rates/dead-zones and
+ * digital presses, and write the results into the player's pad0C[] controls
+ * and flag bytes. When the early-out condition holds, zero the cached
+ * pad30C[] history instead. dt is the frame delta time. */ void physDriverUpdate(f32 dt) {
     struct {
         u8 pad00[0x50];
         u32 flags;
