@@ -178,7 +178,7 @@ extern "C" void Prepare__Q46nw4hbm3snd6detail8SeqSoundFPCvl(void* this_, const v
 
 #pragma push
 #pragma small_data off
-extern "C" u8 lbl_80324074[];
+extern "C" u8 roCallbackNullPtrMsg[];
 #pragma pop
 extern "C" void NotifyLoadAsyncEndSeqData__Q46nw4hbm3snd6detail8SeqSoundFbPCvlPv(int, const void *, unsigned long, void *);
 #pragma push
@@ -192,7 +192,7 @@ extern "C" void Prepare__Q46nw4hbm3snd6detail8SeqSoundFPCQ56nw4hbm3snd6detail8Se
         virtual void v0();
         virtual void Invoke(void (*)(int, const void *, unsigned long, void *), void *, unsigned long) const;
     };
-    if (callback == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)roSeqSoundCppFile, 0x80, (const char *)lbl_80324074);
+    if (callback == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)roSeqSoundCppFile, 0x80, (const char *)roCallbackNullPtrMsg);
     if (callback != 0) {
         ((const SeqLoadCallback *)callback)->Invoke(
             NotifyLoadAsyncEndSeqData__Q46nw4hbm3snd6detail8SeqSoundFbPCvlPv, seqSound, id);
