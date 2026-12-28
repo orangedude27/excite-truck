@@ -4003,7 +4003,7 @@ extern s32 lbl_8055DDD4;
 extern void* lbl_8055DDD4_ptr;
 extern void* debugConsoleHead;
 extern "C" s32 fn_800D3F94(void*, s32, s32, s32);
-extern u32 lbl_80407BD8[];
+extern u32 gDebugFramebufferInfo[];
 extern s32 lbl_8055DDC8;
 #pragma opt_tail_call on
 void DCStoreRange(const void *, u32);
@@ -4046,7 +4046,7 @@ struct PanicStruct {
 extern "C" s32 fn_800D2E14(void) {
     s32 ready = 0;
     if (lbl_8055DDC8 != 0) {
-        if (lbl_80407BD8[0] != 0) {
+        if (gDebugFramebufferInfo[0] != 0) {
             ready = 1;
         }
     }
@@ -4057,8 +4057,8 @@ extern void fillDebugRect(s32 x, s32 y, s32 width, s32 height);
 
 
 extern "C" void fn_800D2FC8(void) {
-    /* Flush the debug console framebuffer (base/size in lbl_80407BD8) from the data cache before display. */
-    DCStoreRange((void *)lbl_80407BD8[0], lbl_80407BD8[1]);
+    /* Flush the debug console framebuffer (base/size in gDebugFramebufferInfo) from the data cache before display. */
+    DCStoreRange((void *)gDebugFramebufferInfo[0], gDebugFramebufferInfo[1]);
 }
 
 extern "C" const char lbl_8031EBA0[];
@@ -4070,7 +4070,7 @@ extern "C" void db_DirectPrint(void *arg0, void *arg1, s32 arg2, const char *fmt
        attempted while the required frame buffer/state is unavailable. */
     va_list fmtArgs;
     char formatted[0x100];
-    u32 enabled = lbl_80407BD8[0];
+    u32 enabled = gDebugFramebufferInfo[0];
 
     if (enabled == 0) {
         goto done;
@@ -4101,7 +4101,7 @@ extern "C" char *strchr(const char *, int);
 /* Draw multi-line debug/text on screen, optionally drawing a background box per line and handling wrapping. */
 /* Draw a multi-line debug string at x,y, wrapping long lines and optionally boxing each line. */ extern "C" void drawDebugTextLines(s32 x, s32 y, const char *str, s32 wrapLongLines, s32 drawBackground) {
     s32 startX = x;
-    u16 screenWidth = *(u16 *)((u8 *)lbl_80407BD8 + 8);
+    u16 screenWidth = *(u16 *)((u8 *)gDebugFramebufferInfo + 8);
     s32 charScale = screenWidth < 400 ? 1 : 2;
     s32 maxColumns = screenWidth / charScale;
 
@@ -4216,12 +4216,12 @@ extern "C" void fn_800D337C(s32 arg0, s32 arg1, s32 arg2)
   {
     pal = (u32 *) lbl_802F4858 + idx;
   }
-  width = *((u16 *) (((u8 *) lbl_80407BD8) + 8));
-  height = *((u16 *) (((u8 *) lbl_80407BD8) + 0xA));
-  u16 stride = *((u16 *) (((u8 *) lbl_80407BD8) + 0xC));
+  width = *((u16 *) (((u8 *) gDebugFramebufferInfo) + 8));
+  height = *((u16 *) (((u8 *) gDebugFramebufferInfo) + 0xA));
+  u16 stride = *((u16 *) (((u8 *) gDebugFramebufferInfo) + 0xC));
   scaleX = (width < 400) ? (1) : (2);
   scaleY = (height < 300) ? (1) : (2);
-  dest = (u16 *) lbl_80407BD8[0] + (scaleY * arg1) * stride;
+  dest = (u16 *) gDebugFramebufferInfo[0] + (scaleY * arg1) * stride;
   dest += arg0 * scaleX;
   if (arg1 < 0 || arg0 < 0)
   {
@@ -4264,7 +4264,7 @@ extern "C" void fn_800D337C(s32 arg0, s32 arg1, s32 arg2)
           dest[0] = p0;
           if (scaleY > 1)
           {
-            dest[*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))] = p0;
+            dest[*((u16 *) (((u8 *) gDebugFramebufferInfo) + 0xC))] = p0;
           }
           a = (m26) ? (((u16 *) lbl_80407BE8)[7]) : (0x40);
           b = (m27) ? (((u16 *) lbl_80407BE8)[8]) : (0x20);
@@ -4274,12 +4274,12 @@ extern "C" void fn_800D337C(s32 arg0, s32 arg1, s32 arg2)
           dest[1] = p1;
           if (scaleY > 1)
           {
-            dest[(*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))) + 1] = p1;
+            dest[(*((u16 *) (((u8 *) gDebugFramebufferInfo) + 0xC))) + 1] = p1;
           }
           pat <<= 2;
           dest += 2;
         }
-        dest += ((*((u16 *) (((u8 *) lbl_80407BD8) + 0xC))) * scaleY) - n;
+        dest += ((*((u16 *) (((u8 *) gDebugFramebufferInfo) + 0xC))) * scaleY) - n;
       }
     }
   }
@@ -4293,15 +4293,15 @@ extern "C" s32 fn_800D3634(s32 arg0) {
     u32 irq;
     u8 *fb;
     u32 frame;
-#define DST16(o) (*(u16 *)((u8 *)lbl_80407BD8 + (o)))
+#define DST16(o) (*(u16 *)((u8 *)gDebugFramebufferInfo + (o)))
 #define COL8(o) (*(u8 *)((u8 *)lbl_80407BE8 + (o)))
 #define COL16(o) (*(u16 *)((u8 *)lbl_80407BE8 + (o)))
     if (lbl_8055DDC8 == 0) {
-        lbl_80407BD8[0] = 0;
+        gDebugFramebufferInfo[0] = 0;
         DST16(8) = 0x280;
         DST16(10) = 0x1E0;
         DST16(12) = 0x280;
-        lbl_80407BD8[1] = DST16(12) * DST16(10) * 2;
+        gDebugFramebufferInfo[1] = DST16(12) * DST16(10) * 2;
         COL8(0) = 0xFF;
         COL8(1) = 0xFF;
         COL8(2) = 0xFF;
@@ -4341,13 +4341,13 @@ extern "C" s32 fn_800D3634(s32 arg0) {
         u16 h;
         w = *(u16 *)(mode + 4);
         h = *(u16 *)(mode + 8);
-        lbl_80407BD8[0] = (u32)fb;
+        gDebugFramebufferInfo[0] = (u32)fb;
         DST16(8) = w;
         DST16(10) = h;
         DST16(12) = (w + 0xF) & 0xFFF0;
-        lbl_80407BD8[1] = DST16(12) * DST16(10) * 2;
+        gDebugFramebufferInfo[1] = DST16(12) * DST16(10) * 2;
     } else {
-        lbl_80407BD8[0] = (u32)fb;
+        gDebugFramebufferInfo[0] = (u32)fb;
     }
     return (s32)fb;
 #undef DST16
