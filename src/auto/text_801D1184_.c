@@ -47,34 +47,37 @@ extern float sZeroFloatValue;
 }
 
 #pragma scheduling invalid_target
-void updateCarEngineSoundEntry(float *arg0, int arg1) {
-    char *p = (char *)gCarTable[arg1];
-    float f4 = *(float *)(p + 0x25d0);
-    float f5 = *(float *)(p + 0x25f4);
-    float f6;
-    if (f4 > arg0[11]) {
-        float z = sZeroFloatValue;
-        float d = f4 - arg0[8];
-        if (z > d) {
-            z = z;
+/* Recompute one car's engine-sound parameters from its live speed factor: evaluate
+ * the car's quadratic speed curve (an accelerating branch adds a clamped excess-speed
+ * term and a floor), then store the resulting pitch offset into entry[0]. */
+void updateCarEngineSoundEntry(float *entry, int carIndex) {
+    char *car = (char *)gCarTable[carIndex];
+    float speedFactor = *(float *)(car + 0x25d0);
+    float volumeScale = *(float *)(car + 0x25f4);
+    float level;
+    if (speedFactor > entry[11]) {
+        float low = sZeroFloatValue;
+        float speedOffset = speedFactor - entry[8];
+        if (low > speedOffset) {
+            low = low;
         } else {
-            z = d;
+            low = speedOffset;
         }
         {
-            float square = f4 * f4;
-            float tp = (arg0[3] + ((arg0[2] * f4) + (arg0[1] * square))) - (arg0[9] * z);
-            f6 = arg0[10];
-            if (f6 > tp) {
-                f6 = f6;
+            float speedFactorSq = speedFactor * speedFactor;
+            float curveValue = (entry[3] + ((entry[2] * speedFactor) + (entry[1] * speedFactorSq))) - (entry[9] * low);
+            level = entry[10];
+            if (level > curveValue) {
+                level = level;
             } else {
-                f6 = tp;
+                level = curveValue;
             }
         }
     } else {
-        float square = f4 * f4;
-        f6 = arg0[6] + ((arg0[5] * f4) + (arg0[4] * square));
+        float speedFactorSq = speedFactor * speedFactor;
+        level = entry[6] + ((entry[5] * speedFactor) + (entry[4] * speedFactorSq));
     }
-    arg0[0] = f5 * f6 - f4 * arg0[7];
+    entry[0] = volumeScale * level - speedFactor * entry[7];
 }
 #pragma scheduling on
 void destroyAudioListener(void*, unsigned int);
