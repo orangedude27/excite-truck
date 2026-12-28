@@ -1503,7 +1503,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
      * player's priority list (+0x0C, node +0xC8) and the external player's sound
      * list.  Returns the sound, or 0 when it could not be started. */
     extern const char roSoundInstanceManagerFile5C[];
-    extern const char lbl_80326208[];
+    extern const char roPriorityOutOfBounds5CMsg[];
     extern const char lbl_803261F0[];
     extern const char lbl_803261C8[];
     extern const char lbl_803259E4[];
@@ -1555,7 +1555,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
             ok = 1;
         }
         if (ok == 0) {
-            PANIC(roSoundInstanceManagerFile5C, 0x5C, lbl_80326208, listPriority, 0, 0x7F);
+            PANIC(roSoundInstanceManagerFile5C, 0x5C, roPriorityOutOfBounds5CMsg, listPriority, 0, 0x7F);
         }
     }
     lock.old = OSDisableInterrupts();
