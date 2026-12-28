@@ -52,7 +52,7 @@ extern char sExciteBetaRaceStrings[];
 DECL_SECTION(".sdata") extern const char sTrackItemName[];
 DECL_SECTION(".sdata") extern const char sTrackNameKey[];
 DECL_SECTION(".sdata") extern const char lbl_80558988[];
-DECL_SECTION(".sdata") extern const char lbl_80558990[];
+DECL_SECTION(".sdata") extern const char sEnvironKey[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void loadRaceEventTable(void) {
@@ -107,7 +107,7 @@ loop:
         value = entry->getString(base + 0x74, lbl_80558988);
         *(void **)((u8 *)table + table[0x78] * 0xC + 4) = value;
 
-        value = entry->getString(lbl_80558990, lbl_80558988);
+        value = entry->getString(sEnvironKey, lbl_80558988);
         *(void **)((u8 *)table + table[0x78] * 0xC + 8) = value;
 
         count = table[0x78] + 1;
