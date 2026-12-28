@@ -1779,7 +1779,7 @@ extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" int vsprintf(char *, const char *, va_list);
 extern "C" unsigned int strlen(const char *);
 extern "C" void Abend_Panic(const char *, ...);
-  extern "C" char lbl_8032D1A4[];
+  extern "C" char sOversizeTextPanicMsg[];
 #pragma scheduling invalid_target
 // Formats a string into a fixed buffer and applies it to the target if non-null, warning if the result is too large.
 /* Formats a string into a fixed 512-byte buffer and applies it to the HUD entry if non-null, panicking if the result overflows. */ extern "C" void hudSetEntryText(void *entry, const char *format, ...) {
@@ -1789,7 +1789,7 @@ extern "C" void Abend_Panic(const char *, ...);
         va_start(args, format);
         vsprintf(buffer, format, args);
         if (strlen(buffer) >= 0x200)
-            Abend_Panic(lbl_8032D1A4, strlen(buffer), format);
+            Abend_Panic(sOversizeTextPanicMsg, strlen(buffer), format);
         drawTextEntry(entry, (u32)buffer);
     }
 }
@@ -1807,7 +1807,7 @@ extern "C" void drawBigTextEntry(void *arg0, const char *arg1);
         vsprintf(buffer, format, args);
         if (strlen(buffer) >= 0x200) {
             s32 length = strlen(buffer);
-            Abend_Panic(lbl_8032D1A4, length, format);
+            Abend_Panic(sOversizeTextPanicMsg, length, format);
         }
         drawBigTextEntry(entry, buffer);
     }
@@ -1815,7 +1815,7 @@ extern "C" void drawBigTextEntry(void *arg0, const char *arg1);
 
 extern int vsprintf(char *, const char *, va_list);
 extern unsigned int strlen(const char *);
-extern char lbl_8032D1A4[];
+extern char sOversizeTextPanicMsg[];
 
 void drawTextEntry(void *, const char *);
 extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
@@ -1835,7 +1835,7 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
         va_end(args);
         if (strlen(text) >= 0x200) {
             s32 textLength = strlen(text);
-            Abend_Panic(lbl_8032D1A4, textLength, format);
+            Abend_Panic(sOversizeTextPanicMsg, textLength, format);
         }
         drawTextEntry(element, (u32)text);
     }
@@ -1854,7 +1854,7 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
         va_start(args, format);
         vsprintf(buffer, format, args);
         if (strlen(buffer) >= 0x200)
-            Abend_Panic(lbl_8032D1A4, strlen(buffer), format);
+            Abend_Panic(sOversizeTextPanicMsg, strlen(buffer), format);
         drawTextEntryRaw(entry, (u32)buffer);
     }
 }
@@ -1876,7 +1876,7 @@ extern "C" void setUiText(void *target, s32 arg1, const char *format, ...) {
         va_end(args);
         if (strlen(text) >= 0x200) {
             s32 length = strlen(text);
-            Abend_Panic(lbl_8032D1A4, length, format);
+            Abend_Panic(sOversizeTextPanicMsg, length, format);
         }
         drawTextEntryRaw(uiElement, (u32)text);
     }
@@ -2013,7 +2013,7 @@ void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
     va_start(args, value);
     vsprintf(text, format, args);
     if (strlen(text) >= 0x200)
-        Abend_Panic(lbl_8032D1A4, strlen(text), format);
+        Abend_Panic(sOversizeTextPanicMsg, strlen(text), format);
     ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(entry, (s32)fromEntry, (s32)toEntry, value);
     hudSetEntryText(entry, (const char *)&sPercentSStr, text);
 }
@@ -2026,7 +2026,7 @@ void drawArtPanel(void *panelPtr, s32 colorId, s32 texSlot) {
     va_start(args, value);
     vsprintf(text, format, args);
     if (strlen(text) >= 0x200)
-        Abend_Panic(lbl_8032D1A4, strlen(text), format);
+        Abend_Panic(sOversizeTextPanicMsg, strlen(text), format);
     ((void (*)(void *, s32, s32, f64))interpolateHudEntry)(entry, (s32)fromEntry, (s32)toEntry, value);
     hudDrawEntryText(entry, (const char *)&sPercentSStr, text);
 }
