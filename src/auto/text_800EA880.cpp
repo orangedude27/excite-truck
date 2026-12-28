@@ -10,7 +10,7 @@ extern "C" char lbl_803228E8[];
 extern "C" char lbl_803228F8[];
 extern float sSilenceVolumeMax;
 extern float sVolumeMaxDb;
-extern float lbl_80560FD0;
+extern float sMicrotoneMax;
 
 // nw4hbm::ut::LinkListNode: a link's next/prev, the first two words of anything put
 // into a LinkListImpl (a Channel is its own node).
@@ -124,7 +124,7 @@ extern f32 lbl_80560FC0;
 extern f32 lbl_80560FC4;
 extern f32 sSilenceVolumeMax;
 extern f32 sVolumeMaxDb;
-extern f32 lbl_80560FD0;
+extern f32 sMicrotoneMax;
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_propagation off

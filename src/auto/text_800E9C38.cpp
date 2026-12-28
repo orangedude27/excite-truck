@@ -10,7 +10,7 @@ extern "C" char lbl_803228E8[];
 extern "C" char lbl_803228F8[];
 extern float sSilenceVolumeMax;
 extern float sVolumeMaxDb;
-extern float lbl_80560FD0;
+extern float sMicrotoneMax;
 
 // nw4hbm::ut::LinkListNode: a link's next/prev, the first two words of anything put
 // into a LinkListImpl (a Channel is its own node).
@@ -286,7 +286,7 @@ extern f32 lbl_80560FC0;
 extern f32 lbl_80560FC4;
 extern f32 sSilenceVolumeMax;
 extern f32 sVolumeMaxDb;
-extern f32 lbl_80560FD0;
+extern f32 sMicrotoneMax;
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_propagation off
@@ -349,7 +349,7 @@ extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *arg0, s32 arg1) {
         if ((s32) *(unsigned char *)((char *)arg0 + 0x38) == 0) temp_f20 += temp_f22;
         var_f19 = lbl_80560FC4 * *(f32 *)((char *)arg0 + 0xC0);
         var_f19 *= *(f32 *)((char *)arg0 + 0x44);
-        temp_f29 = CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi((s32)(lbl_80560FD0 * temp_f20)) * var_f19;
+        temp_f29 = CalcPitchRatio__Q46nw4hbm3snd6detail4UtilFi((s32)(sMicrotoneMax * temp_f20)) * var_f19;
         var_f28 = lbl_80560FC0;
         var_f28 += *(f32 *)((char *)arg0 + 0xB8);
         var_f28 += *(f32 *)((char *)arg0 + 0x48);
