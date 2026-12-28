@@ -40,6 +40,10 @@
 //   call, after which claim_readable should succeed. Backed proposal
 //   #4294968022 with this evidence. Docs channels re-checked: all facts on
 //   pages, no pages marked, no mod specs.
+//   SESSION 1798476xxx: get_candidate, release_function still fail identically;
+//   one claim_readable refusal renewed the lease again (~+26min from refusal
+//   time). Next session: wait ~30 min from the LAST claim attempt before
+//   trying claim_readable; do not poll. Docs channels still empty.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
