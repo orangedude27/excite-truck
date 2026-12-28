@@ -176,6 +176,7 @@ void initCreditsPageItem(void *itemRaw) {
         int b;        /* +0x10 */
     };
     struct CreditsPageItem *item = (struct CreditsPageItem *)itemRaw;
+    item->b = (int)(12.25f * (float)(int)itemRaw);
     item->name = &creditsEmptyName;
     item->type = CREDITS_ITEM_EMPTY;
     item->data = 0;
