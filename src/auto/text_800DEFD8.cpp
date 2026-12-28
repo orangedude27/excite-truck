@@ -30,7 +30,7 @@ extern const char lbl_80320B98[];
 extern "C" s32 fn_80128668(void);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...);
-extern const char lbl_80320560[];
+extern const char sLytTextBoxMsgs[];
 
 extern "C" u64 GetVtxPos__Q34nw4r3lyt4PaneCFv(void *);
 extern "C" void __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(void *, s32);
@@ -139,7 +139,7 @@ extern "C" s32 SetResource__Q36nw4hbm2ut7ResFontFPv(void *, void *);
 #pragma small_data off
 extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4hbm3lyt11ResBlockSet(void *this_, const void *res, const void *blockSet) {
     extern char sVtableTextBox[];
-    extern const char lbl_80320560[];
+    extern const char sLytTextBoxMsgs[];
     extern void *sHbmTextAllocator;
     extern f32 sFltZero;
     extern void deleteCppObjectElement(void);
@@ -163,7 +163,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
     u8 *self = (u8 *)this_;
     const u8 *textBoxRes = (const u8 *)res;
     const u8 *blockSetBytes = (const u8 *)blockSet;
-    const char *msg = lbl_80320560;
+    const char *msg = sLytTextBoxMsgs;
     volatile f32 sp8;
     volatile f32 spc;
     u16 count;
@@ -460,7 +460,7 @@ extern "C" void DrawSelf__Q36nw4hbm3lyt7TextBoxFRCQ36nw4hbm3lyt8DrawInfo(registe
     f32 zero;
     const u16 *str;
     s32 n;
-    register const char *msg = lbl_80320560;
+    register const char *msg = sLytTextBoxMsgs;
     if (*(s32 *)(self + 0xD4) != 0 && *(s32 *)(self + 0xE0) != 0) {
     if (*(s32 *)(self + 0x28) == 0) return;
     ((DD70CVTab *)self)->call();
@@ -534,13 +534,13 @@ extern s32 fn_8002F72C(void*,const void*);
 extern u16 fn_8002F768(s32*);
 extern f32 GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(s32);
 extern f32 sFltZero;
-extern const char lbl_80320560[],lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],nw4hbmPointerErrorMsg[],lbl_80320B48[];
+extern const char sLytTextBoxMsgs[],lbl_80320980[],lbl_803209B8[],lbl_803209CC[],lbl_80320A04[],lbl_80320A18[],lbl_80320A64[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],nw4hbmPointerErrorMsg[],lbl_80320B48[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 struct Context { s32 writer,str; u32 x,y; s32 flags; } context;
 class Font { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual s32 ascent(); virtual void x0(); virtual void x1(); virtual void x2(); virtual void x3(); virtual s32 width(u16); };
 class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rectCall(f32*,u16,Context*); };
-const char *base = lbl_80320560;
+const char *base = sLytTextBoxMsgs;
 struct Rect { f32 left,top,right,bottom; } saved;
 f32 rect[4];
 
@@ -927,7 +927,7 @@ loop_262:
         if (var_r0_2 == 0) {
             ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320A04, 0x3D, lbl_803209CC, context.str);
         }
-        if (fn_8002F72C(&reader.next, lbl_80320560) != 0) {
+        if (fn_8002F72C(&reader.next, sLytTextBoxMsgs) != 0) {
             ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_803209B8, 0x3E, lbl_80320980);
         }
         reader.cursor = context.str;
@@ -1152,12 +1152,12 @@ extern "C" u16 SetString__Q36nw4hbm3lyt7TextBoxFPCwUsUs(void *this_ptr, const u1
    * `offset`, NUL-terminate it and store the new string length at +0xFA.
    * The buffer holds mStringBufferSize (+0xF8) / 2 - 1 characters, so an
    * offset past the end gives up and a too-long string is cut short, each
-   * with a nw4hbm::db message (file/line/text from the block lbl_80320560).
+   * with a nw4hbm::db message (file/line/text from the block sLytTextBoxMsgs).
    * Returns the number of characters copied. */
   u8 *self;
   u32 copied;
   u32 capacity;
-  const char *strings = lbl_80320560;
+  const char *strings = sLytTextBoxMsgs;
   if ((*((void **) (((u8 *) this_ptr) + 0xD4))) == 0) /* no string buffer */
   {
     WARNING(strings + 0x10, 0x2C4, strings + 0x328);
@@ -1210,7 +1210,7 @@ extern "C" u16 SetString__Q36nw4hbm3lyt7TextBoxFPCwUsUs(void *this_ptr, const u1
 #pragma opt_propagation off
 extern "C" void calcTextBoxRect(f32 *rect, u8 *pane, void *textWriter) {
     /* Calculate a text box's aligned bounding rect by measuring its string with a CharWriter copy. */
-    const char *msg = lbl_80320560;
+    const char *msg = sLytTextBoxMsgs;
     f64 pos;
     u16 *textBuf;
     int textLen;
@@ -1311,7 +1311,7 @@ extern "C" void textBoxMeasureString(f32 *rect, void *textWriter, const u16 *str
     f32 lineLeft, lineTop, lineRight, lineBottom;
     s32 charsConsumed, charsLeft = length;
     const u16 *textCursor = str;
-    const char *msg = lbl_80320560;
+    const char *msg = sLytTextBoxMsgs;
 
     /* nw4hbm's debug checks: msg + 0x10 is this file's name, the other offsets
      * its assert messages; they check the pointers and a negative length. */
