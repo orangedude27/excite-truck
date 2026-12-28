@@ -3991,6 +3991,61 @@
     }
    }
   },
+  "streaming-sound-strmsound-lifecycle": {
+   "title": "Streaming sound (StrmSound) lifecycle",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/streaming-sound-strmsound-lifecycle.md",
+   "updated_at": 1798483997.8087082,
+   "open_to_agents": true,
+   "sha256": "b4a0ce0a44ab8f9bdbc1ff27456209adf94cdc7924346f080bb3686fac88f84f",
+   "cites": {
+    "Prepare__Q46nw4hbm3snd6detail9StrmSoundFPQ46nw4hbm3snd6detail14StrmBufferPoolQ56nw4hbm3snd6detail10StrmPlayer15StartOffsetTypeliPQ56nw4hbm3snd6detail10StrmPlayer12StrmCallbackUl": {
+     "code": "",
+     "matched": true
+    },
+    "SetPlayerPriority__Q46nw4hbm3snd6detail9StrmSoundFi_800FDCB8": {
+     "code": "",
+     "matched": true
+    },
+    "Shutdown__Q46nw4hbm3snd6detail9StrmSoundFv": {
+     "code": "",
+     "matched": true
+    },
+    "__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FD9C8": {
+     "code": "",
+     "matched": true
+    },
+    "__dt__Q46nw4hbm3snd6detail9StrmSoundFv": {
+     "code": "",
+     "matched": true
+    },
+    "constructStrmSound": {
+     "code": "",
+     "matched": true
+    },
+    "detachStrmSoundTempSpecialHandle": {
+     "code": "",
+     "matched": true
+    },
+    "getStrmSoundBasicPlayer": {
+     "code": "",
+     "matched": true
+    },
+    "getStrmSoundObjectPointerPtr": {
+     "code": "",
+     "matched": true
+    },
+    "getStrmSoundPlayer": {
+     "code": "",
+     "matched": true
+    },
+    "isStrmSoundTempSpecialHandleAttached": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "surface-records-the-surftype-val-trksurf-val-tables-and-the": {
    "title": "Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table",
    "topic": "mechanics",
