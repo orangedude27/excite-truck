@@ -3,7 +3,7 @@ extern void __AXDSPInitCallback_801769E0(void);
 #pragma dont_inline setActiveGameState
 extern void applyGameLoopMenuState(void *, void *, int);
 extern void AXFXSetHooks_80210950(void *, int);
-extern float sFarPlaneFloat, lbl_80560204;
+extern float sFarPlaneFloat, sZeroValueFloat;
 extern unsigned char gAudioHooksEnabled;
 extern int handleVolumeMenuEvent(int, int);
 extern void AXFXSetHooks_8020DE10(void (*)(void), int, unsigned char);
@@ -888,7 +888,7 @@ check:
 
 /* Game-loop startup: reset the two module-level 3-float vectors to (1000.0, 0.0, 0.0). */ void resetGameLoopVectors(void) {
     /* Game-loop startup: reset the two module-level 3-float vectors to (1000.0, 0.0, 0.0). */
-    float zeroValue = lbl_80560204;
+    float zeroValue = sZeroValueFloat;
     float highValue = sFarPlaneFloat;
     *(volatile float *)lbl_8034F5F8 = highValue;
     ((volatile float *)lbl_8034F5F8)[2] = zeroValue;
@@ -1106,7 +1106,7 @@ extern void runGameLoop(void *, int);
 
 #pragma scheduling on
 int handleSettingCommand(int, int, int);
-extern float sFarPlaneFloat, lbl_80560204;
+extern float sFarPlaneFloat, sZeroValueFloat;
 int initDefaultViewMatrix(int *);
 int DrawList_loadMatrix(int *);
 int setCameraProjection(float, float, float);
