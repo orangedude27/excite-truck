@@ -5,7 +5,7 @@
 typedef int M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 typedef struct { void *pad[6]; void (*call)(void *, f32); } Vtbl18_80149F2C;
-extern f32 lbl_80561654, lbl_80561658, lbl_8056165C, lbl_80561660, lbl_80561664;
+extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
 extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
 extern f32 lbl_80561648, sOneScale, sTimerStep;
 extern f32 lbl_80559EB8;
@@ -943,7 +943,7 @@ void fn_80149F2C(void *arg0, void *arg1, void *arg2)
           invalidateWidget((void *) 1);
         }
       }
-      if (getScaledTimerValue(r24) > lbl_8056165C)
+      if (getScaledTimerValue(r24) > sOnePointTwoFive)
       {
         f30 = (f32) getEventField108(r24);
         appendNodeToList(r24 + 0x1244, *((void **) (r24 + 0x1254)));
@@ -1653,7 +1653,7 @@ extern "C" s32 fn_8014CA48(s32 a0, s32 a1, s32 a2) {
         f24 = (getGameFlowState() == 2) ? getGlobalTimeScale() : sOneScale;
         f25 = (f25 - getNodeTimestamp(p8)) * f24;
         f27 = remapRange(lbl_8056163C, lbl_80561684, lbl_80561648, sOneScale, f25);
-        f30 = remapRange(lbl_80561684, lbl_8056165C, lbl_80561648, sOneScale, f25);
+        f30 = remapRange(lbl_80561684, sOnePointTwoFive, lbl_80561648, sOneScale, f25);
         count = roundHalfAwayFromZero(getEventCount(p8));
         if (getEventField108(p8) > 0) {
             Rect *t;
@@ -3889,7 +3889,7 @@ extern void drawTargetModelInstances(void *, s32, s32);
 extern double cos(double);
 extern double sin(double);
 extern s32 lbl_80559ECC;
-extern f32 lbl_8056165C;
+extern f32 sOnePointTwoFive;
 extern f32 sTwoPi;
 extern void noopGXLightInit(s32 *);
 void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
@@ -3917,7 +3917,7 @@ void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
         context = setDrawListColor(arg1);
         state = setLightAmbientColor(0);
         tmp.z = *(f32 *)((u8 *)base + 8);
-        y = lbl_8056165C + *(f32 *)((u8 *)base + 4);
+        y = sOnePointTwoFive + *(f32 *)((u8 *)base + 4);
         tmp.x = *(f32 *)base;
         tmp.y = y;
         pos.x = tmp.x;
@@ -3950,7 +3950,7 @@ void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
         context = setDrawListColor(arg1);
         state = setLightAmbientColor(0);
         drawTargetModelInstances(GXInitLightAttnA_80144B44(&v0, *(f32 *)base,
-            lbl_8056165C + *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)), 0, 0);
+            sOnePointTwoFive + *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)), 0, 0);
         setLightAmbientColor(state);
         setDrawListColor(context);
     }
@@ -6747,7 +6747,7 @@ extern s32 getGameFlowState(void);
 extern f32 getGlobalTimeScale(void);
 extern f32 sOneScale;
 extern f32 sTimerStep;
-extern f32 lbl_80561654, lbl_80561658, lbl_8056165C, lbl_80561660, lbl_80561664;
+extern f32 lbl_80561654, lbl_80561658, sOnePointTwoFive, lbl_80561660, lbl_80561664;
 extern f32 lbl_80561668, lbl_8056166C, lbl_80561670, lbl_80561674, lbl_80561678, lbl_8056167C;
 extern f32 lbl_80559EB8;
 extern void fn_801683F4(void *, s32);
