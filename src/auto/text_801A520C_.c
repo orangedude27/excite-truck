@@ -608,6 +608,22 @@ extern "C" void claimWallContact(void *contactPtr, unsigned int wallKey, void *c
 #undef kFrameLag
 #undef kFlip
 }
+/* The truck object as checkTruckWallContact sees it: the subobject it forwards
+ * actions to at +0x270C, and the eight spring-wall contacts from +0x2724. */
+struct LocalCar {
+    char pad0[0x270C];
+    void *subobj;               /* 0x270C truck subobject (vtable slot 12) */
+    char pad1[0x2724 - 0x2710];
+    WallContact contacts[8];    /* 0x2724 spring-wall contact slots */
+};
+/* The truck subobject's vtable; slot 12 takes (float *, float *, int, int). */
+class SubobjectVTable {
+public:
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+    virtual void f12(float *, float *, int, int);
+};
 #pragma opt_dead_assignments off
 /** Scan the truck's eight spring-wall contact slots for the reported wall: a free
  * slot, or one the wall already holds, becomes the candidate, while any slot held
