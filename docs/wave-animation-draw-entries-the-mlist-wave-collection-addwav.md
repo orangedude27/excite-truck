@@ -9,8 +9,8 @@ draws models with a bone-wave animation whose speed comes from the effect-parame
 
 [addWaveDrawEntry](../src/auto/text_801F1C24_.c "[[addWaveDrawEntry]]") keeps one collection per owner object, at `owner+4`. The collection is a
 0x108-byte heap object (allocation tagged with `gWaveCollectionAllocLabel`, vtable
-`gWaveEntryCollectionVTable`) holding up to 16 entries of 16 bytes each, starting at offset 0,
-with the entry count at `+0x104`. On first use the collection is created and registered with the
+`gWaveEntryCollectionVTable`) holding 16 entries of 16 bytes each, starting at offset 0, with
+the entry count at `+0x104`. On first use the collection is created and registered with the
 material list through [MlistAddDrawEntry](../src/game/mlist.c "[[MlistAddDrawEntry]]").
 
 Each entry:
@@ -20,16 +20,16 @@ Each entry:
 | +0x00 | unused (entry 0's slot is the vtable) |
 | +0x04 | model instance id (from `modelSpec+4`) |
 | +0x08 | draw object id (flagged via [MlistIsObjectFlagged](../src/game/mlist.c "[[MlistIsObjectFlagged]]")) |
-| +0x0C | wave "low" float |
-| +0x10 | wave "high" float |
+| +0x0C | wave speed along u (`"u_speed"`) |
+| +0x10 | wave speed along v (`"v_speed"`) |
 
-## Filling the wave floats
+## Filling the wave speeds
 
 [addWaveDrawEntry](../src/auto/text_801F1C24_.c "[[addWaveDrawEntry]]") defaults both floats to 0, then looks up the effect-parameter object named
 at `modelSpec+0x2C` with [findParamObject](../src/auto/text_802AE2E0_.c "[[findParamObject]]") (which dispatches over the parsed value-file
 objects: trkefx.val, sh_trkefx.val, race.res/efx.val). If found, its vtable+0x4C named-float
-getter reads two keys — `gWaveParamKeyLow` (→ +0xC) and `gWaveParamKeyHigh` (→ +0x10); the
-mapping is inferred from the consumer below, the actual key strings were not read.
+getter reads two keys — `gWaveSpeedKeyU` (`"u_speed"`, → +0x0C) and `gWaveSpeedKeyV`
+(`"v_speed"`, → +0x10). The strings are the global data labels the two keys point at.
 
 ## Drawing
 
