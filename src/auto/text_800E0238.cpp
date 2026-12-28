@@ -4,7 +4,7 @@ extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" const char sWindowFrameLayoutTable[];
 extern "C" f32 sLytZeroFloat;
-extern "C" const f64 lbl_80560EF0;
+extern "C" const f64 sIntToDoubleMagic;
 extern "C" const f64 lbl_80560EF8;
 extern "C" s32 IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(void *, u8);
 extern "C" void SetVertexFormat__Q34nw4r3lyt6detailFbUc(s32, u8);
