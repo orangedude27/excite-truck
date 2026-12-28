@@ -92,7 +92,7 @@ extern f32 sAiKeyStrings[]; /* "pushpass_factor", "moveout_factor", "push_sensit
 /* The same kind of keys, held in small data instead of that block. */
 #define AI_KEY_CHECKS           (&sKeyChecks) /* "checks" */
 #define AI_KEY_ON_LON           (&sKeyOnLon) /* "on_lon" */
-#define AI_KEY_OFF_LON          (&lbl_80559C70) /* "off_lon" */
+#define AI_KEY_OFF_LON          (&sKeyOffLon) /* "off_lon" */
 #define AI_KEY_ON_T             (&lbl_80559C78) /* "on_t" */
 #define AI_KEY_MOVEOUT          (&lbl_80559C80) /* "moveout" */
 #define AI_KEY_PASSOUT          (&lbl_80559C88) /* "passout" */
@@ -101,7 +101,7 @@ extern f32 sAiKeyStrings[]; /* "pushpass_factor", "moveout_factor", "push_sensit
 
 extern f32 sKeyChecks;    /* "checks" -- a key string */
 extern char sKeyOnLon;   /* "on_lon" */
-extern char lbl_80559C70;   /* "off_lon" */
+extern char sKeyOffLon;   /* "off_lon" */
 extern char lbl_80559C78;   /* "on_t" */
 extern char lbl_80559C80;   /* "moveout" */
 extern char lbl_80559C88;   /* "passout" */
