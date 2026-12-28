@@ -953,12 +953,9 @@ struct Dummy_80210904 {
       virtual void f1(long);
   };
 #pragma cplusplus off
-extern long getCurrentIdentSlot(void);
 extern long gTrackMusicLayoutName[];
 extern long gTrackMusicDashSoundName[];
-extern long gTrackMusicResource;
 extern long gTrackMusicDashHandle;
-extern long gTrackMusicCurrentSong;
 /* Create the track-music overlay layout resource and open the dash sound's mixer volume handle. */
 /* Create the track-music overlay layout resource and open the dash sound's mixer volume handle. */ void initTrackMusicResources(void) {
 #define sTrackMusicResource gTrackMusicResource
