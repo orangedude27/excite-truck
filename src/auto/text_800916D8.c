@@ -3484,7 +3484,7 @@ extern void rfcommDlcReleaseReq(void *, u8);
 extern void RFCOMM_ControlReq(void *, u8, void *);
 
 extern int port_get_signal_changes();
-extern char lbl_803193E0[];
+extern char portControlIndStr[];
 extern char lbl_803193F0[];
 
 extern char lbl_80319454[];
