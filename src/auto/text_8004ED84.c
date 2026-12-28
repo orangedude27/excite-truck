@@ -29,7 +29,7 @@ extern void OSSetArenaHi(void *);
 extern void *OSGetArenaHi(void);
 extern void OSSwitchFiber(void *,void *,void *);
 extern void Halt(void);
-extern char OSDefaultExceptionHandler[], lbl_8038E060[], lbl_8038E328[];
+extern char OSDefaultExceptionHandler[], lbl_8038E060[], sFatalParam[];
 // OSFatal()'s three parameters, parked in .sdata and read back by the Halt fiber.
 typedef struct OSFatalParam {
     GXColor textColor;   // at 0x0
@@ -288,9 +288,9 @@ void OSFatal(GXColor textColor, GXColor bgColor, const char *msg) {
     GXGetVtxAttrFmtv();
     OSSetArenaLo((void *)0x81400000);
     OSSetArenaHi(*(void **)0x80000038);
-    ((OSFatalParam *)lbl_8038E328)->textColor = textColor;
-    ((OSFatalParam *)lbl_8038E328)->bgColor = bgColor;
-    *(const char **)((char *)lbl_8038E328 + 8) = msg;
+    ((OSFatalParam *)sFatalParam)->textColor = textColor;
+    ((OSFatalParam *)sFatalParam)->bgColor = bgColor;
+    *(const char **)((char *)sFatalParam + 8) = msg;
     ((void (*)(void *, void *))OSSwitchFiber)(Halt, OSGetArenaHi());
 }
 
@@ -318,7 +318,7 @@ void Halt(void) {
     int retraceCount, x, y;
 
     OSEnableInterrupts();
-    params = (OSFatalParam *)lbl_8038E328;
+    params = (OSFatalParam *)sFatalParam;
     msg = params->msg;
     msgLen = strlen(msg) + 1;
     // The caller's frame is gone by the time this fiber runs, so keep our own
