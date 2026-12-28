@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern char lbl_8055F798[4];
-extern float lbl_8055F7A0;
+extern float s_piQuarter;
 extern float lbl_8056458C;
 void fn_8000D838(void *);
 #pragma push
@@ -10,7 +10,7 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 void initPiQuarterDefault55F7A0(void) {
     fn_8000D838(&lbl_8055F798);
-    lbl_8055F7A0 = lbl_8056458C;
+    s_piQuarter = lbl_8056458C;
 }
 #pragma pop
 
