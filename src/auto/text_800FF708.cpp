@@ -456,7 +456,7 @@ extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E5718(s32
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);
 extern "C" void SetRemoteSend__Q46nw4hbm3snd6detail7AxVoiceFif(s32, s32, f32);
 extern "C" void SetRemoteOutVolume__Q46nw4hbm3snd6detail7AxVoiceFif_800E58CC(s32, s32, f32);
-extern f32 lbl_80561110;
+extern f32 sndVolumeBias;
 /* Apply a SeqPlayer's cached voice parameters to its active AxVoice: core params, then remote out volumes (3 buses) and remote/send volumes (4). */ extern "C" void applyVoiceParams(void *player) {
     // Apply cached voice parameters to the active AxVoice handle (at +0x18):
     // core params, then remote out volumes (3 buses) and remote/send volumes (4).
@@ -467,7 +467,7 @@ extern f32 lbl_80561110;
     setVoicePlaybackRate(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x3C));
     setVoicePan(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x34));
     setVoicePanY(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x38));
-    setVoiceVolume(*(s32 *)((u8 *)player + 0x18), lbl_80561110 + *(f32 *)((u8 *)player + 0x40));
+    setVoiceVolume(*(s32 *)((u8 *)player + 0x18), sndVolumeBias + *(f32 *)((u8 *)player + 0x40));
     setVoiceMixParam(*(s32 *)((u8 *)player + 0x18), *(s32 *)((u8 *)player + 0x44));
     setVoiceExpress(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x48));
     setVoiceMainSend(*(s32 *)((u8 *)player + 0x18), *(f32 *)((u8 *)player + 0x5C));
