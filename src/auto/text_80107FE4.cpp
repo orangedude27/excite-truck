@@ -12,7 +12,7 @@ extern f32 lbl_80561178, lbl_80561188;
 namespace nw4hbm { namespace ut { class ResFont { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual int GetEncoding(); bool SetResource(void*); }; struct List; void List_Remove(List*, void*); void List_Init(List*, unsigned short); void List_Append(List*, void*); void* List_GetNth(const List*, unsigned short); void* List_GetNext(const List*, const void*); struct Font; struct Glyph; struct CharWidths { s8 left; u8 glyphWidth; u8 charWidth; }; class CharWriter { public: void* pad[20]; f32 cursorX; void* pad2[2]; void* font; void* GetFont() const; void SetFont(const Font&); }; namespace detail { class ResFontBase { public: u16 GetTextureFormat() const; s32 GetLineFeed() const; s32 GetDescent() const; s8 GetBaselinePos() const; u8 GetWidth() const; u8 GetCellHeight() const; CharWidths GetDefaultCharWidths() const; void GetGlyph(nw4hbm::ut::Glyph*, unsigned short) const; void GetGlyphFromIndex(nw4hbm::ut::Glyph*, unsigned short) const; void SetLineFeed(int); void SetDefaultCharWidths(const CharWidths&); }; } } }
 
 extern "C" const char utListCppFile[];
-extern "C" const char lbl_80328834[];
+extern "C" const char sMsgPointerNotNull[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" char *lbl_8055DEB0;
@@ -122,7 +122,7 @@ struct List {
 /* Initializes an intrusive list with the given link-node offset in each element. */
 void nw4hbm::ut::List_Init(nw4hbm::ut::List *list, unsigned short linkOffset) {
     if (list == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(utListCppFile, 0x29, lbl_80328834);
+        Panic__Q26nw4hbm2dbFPCciPCce(utListCppFile, 0x29, sMsgPointerNotNull);
     *(unsigned short *)((char *)list + 0xA) = linkOffset;
     *(int *)list = 0;
     *(int *)((char *)list + 4) = 0;
@@ -191,13 +191,13 @@ void nw4hbm::ut::List_Remove(nw4hbm::ut::List* list, void* item) {
 #pragma pop
 /* Return the element after item in an intrusive list, or the head when item is null. */
 void* nw4hbm::ut::List_GetNext(const nw4hbm::ut::List* list, const void* item) {
-    if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce(utListCppFile, 0xF5, lbl_80328834);
+    if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce(utListCppFile, 0xF5, sMsgPointerNotNull);
     if (item == 0) return *(void**)list;
     return *(void**)((char*)item + *(unsigned short*)((char*)list + 0xA) + 4);
 }
 
 extern "C" const char utListCppFile[];
-extern "C" const char lbl_80328834[];
+extern "C" const char sMsgPointerNotNull[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 #pragma push
 #pragma use_lmw_stmw off
@@ -206,14 +206,14 @@ void* nw4hbm::ut::List_GetNth(const nw4hbm::ut::List* list, unsigned short index
        return that element, or 0 when the list holds fewer than index + 1 of them. */
     int i = 0;
     void* node = 0;
-    if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce(utListCppFile, 0x129, lbl_80328834);
+    if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce(utListCppFile, 0x129, sMsgPointerNotNull);
     goto get_next;
 loop:
     if (index == i) return node;
     i++;
 get_next:
     /* nw4hbm::ut::List_GetNext(list, node), which the original inlined here. */
-    if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce(utListCppFile, 0xf5, lbl_80328834);
+    if (list == 0) Panic__Q26nw4hbm2dbFPCciPCce(utListCppFile, 0xf5, sMsgPointerNotNull);
     void* next;
     if (node == 0) next = list->head;
     else next = ((nw4hbm::ut::ListLink*)((char*)node + list->nodeOffset))->next;
