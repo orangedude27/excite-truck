@@ -5,7 +5,7 @@
 extern int getQuietValueFile(void *);
 extern int valueFileObjectList[3];
 typedef struct { char a[0xC]; char b[0x10]; char c[0x10]; } Lists802AE328;
-extern char lbl_80349FF0[];
+extern char sTrkefxValFilename[];
 extern u8 valueFileListInitialized;
 extern u8 valueFileListResetFlag;
 #pragma push
