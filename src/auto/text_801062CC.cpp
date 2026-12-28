@@ -40,11 +40,11 @@ extern int ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(int);
 extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void *, int);
 extern "C" int clearChannelCallback(void *);
 extern "C" const char sUtCharWriterCpp[];
-extern "C" const char lbl_8032818C[];
+extern "C" const char sInvalidPtrMsg[];
 extern "C" unsigned char sCharWriterTexCache[];
 // Panic strings of the second nw4hbm "ut" library copy (built from ut_CharWriter.cpp).
 #define UT_CHARWRITER_CPP sUtCharWriterCpp /* "ut_CharWriter.cpp" */
-#define UT_PTR_ERROR_MSG lbl_8032818C  /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
+#define UT_PTR_ERROR_MSG sInvalidPtrMsg  /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
 // NW4HBM_ASSERT_VALID_PTR(this) as expanded in CharWriter.cpp: nw4hbm::db::Panic unless
 // the pointer lies in one of the Wii's mapped windows (MEM1, MEM2, IO, ...).
 #define CW_CHECK_THIS(self, line) \
@@ -319,7 +319,7 @@ nw4hbm::ut::CharWriter::CharWriter() {
     if (validC000 == 0 && (addr & 0xFF800000U) != 0xC1000000U) validC100 = 0;
     if (validC100 == 0 && (addr & 0xF8000000U) != 0xD0000000U) validD000 = 0;
     if (validD000 == 0 && (addr & 0xFFFFC000U) != 0xE0000000U) validE000 = 0;
-    if (validE000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x11C, lbl_8032818C, this);
+    if (validE000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x11C, sInvalidPtrMsg, this);
     CW_ResetColorMapping(this);
     CW_CHECK_THIS(this, 0x163);
     *(int *)(self + 0x20) = 0;

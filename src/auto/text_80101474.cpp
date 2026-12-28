@@ -40,11 +40,11 @@ extern "C" void Pause__Q46nw4hbm3snd6detail7AxVoiceFb(int, unsigned char);
 extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void *self, int release);
 extern "C" int clearChannelCallback(void *);
 extern "C" const char sUtCharWriterCpp[];
-extern "C" const char lbl_8032818C[];
+extern "C" const char sInvalidPtrMsg[];
 extern "C" unsigned char sCharWriterTexCache[];
 // Panic strings of the second nw4hbm "ut" library copy (built from ut_CharWriter.cpp).
 #define UT_CHARWRITER_CPP sUtCharWriterCpp /* "ut_CharWriter.cpp" */
-#define UT_PTR_ERROR_MSG lbl_8032818C  /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
+#define UT_PTR_ERROR_MSG sInvalidPtrMsg  /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
 // NW4HBM_ASSERT_VALID_PTR(this) as expanded in CharWriter.cpp: nw4hbm::db::Panic unless
 // the pointer lies in one of the Wii's mapped windows (MEM1, MEM2, IO, ...).
 #define CW_CHECK_THIS(self, line) \
@@ -704,7 +704,7 @@ nw4hbm::ut::CharWriter::CharWriter() {
     if (validC000 == 0 && (addr & 0xFF800000U) != 0xC1000000U) validC100 = 0;
     if (validC100 == 0 && (addr & 0xF8000000U) != 0xD0000000U) validD000 = 0;
     if (validD000 == 0 && (addr & 0xFFFFC000U) != 0xE0000000U) validE000 = 0;
-    if (validE000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x11C, lbl_8032818C, this);
+    if (validE000 == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x11C, sInvalidPtrMsg, this);
     CW_ResetColorMapping(this);
     CW_CHECK_THIS(this, 0x163);
     *(int *)(self + 0x20) = 0;
@@ -792,7 +792,7 @@ extern "C" void *GetFont__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x97, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x97, sInvalidPtrMsg, arg0);
     return *(void **)((char *)arg0 + 0x48);
 }
 
@@ -1083,7 +1083,7 @@ extern "C" void SetColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36n
     if (valid6 == 0 && (((unsigned int)charWriter & 0xFFFFC000U) != 0xE0000000U))
         valid5 = 0;
     if (valid5 == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0xEB, lbl_8032818C, charWriter);
+        Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0xEB, sInvalidPtrMsg, charWriter);
     c0 = ((unsigned char *)color1)[0];
     c1 = ((unsigned char *)color1)[1];
     c2 = ((unsigned char *)color1)[2];
@@ -1316,7 +1316,7 @@ extern "C" float GetScaleH__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x20A, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x20A, sInvalidPtrMsg, arg0);
     return *(float *)((char *)arg0 + 0x24);
 }
 
@@ -1335,7 +1335,7 @@ extern "C" float GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80104F90(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x21A, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x21A, sInvalidPtrMsg, arg0);
     return *(float *)((char *)arg0 + 0x28);
 }
 
@@ -1485,7 +1485,7 @@ extern "C" unsigned char IsWidthFixed__Q36nw4hbm2ut10CharWriterCFv(void *arg0) {
     if ((inRange3 == 0) && (((unsigned int)arg0 & 0xFF800000U) != 0xC1000000U)) inRange2 = 0;
     if ((inRange2 == 0) && (((unsigned int)arg0 & 0xF8000000U) != 0xD0000000U)) inRange1 = 0;
     if ((inRange1 == 0) && (((unsigned int)arg0 & 0xFFFFC000U) != 0xE0000000U)) isValid = 0;
-    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x2E2, lbl_8032818C, arg0);
+    if (isValid == 0) Panic__Q26nw4hbm2dbFPCciPCce(sUtCharWriterCpp, 0x2E2, sInvalidPtrMsg, arg0);
     return *(unsigned char *)((char *)arg0 + 0x43);
 }
 #pragma pop
