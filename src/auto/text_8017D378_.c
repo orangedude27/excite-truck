@@ -148,7 +148,6 @@ struct PhysObject { virtual int a0(); virtual int a1(); virtual int a2(); virtua
  * blast.
  */
 extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float blastRadius, float blastStrength, int ownerIndex) {
-    struct PhysObject { virtual int a0(); virtual int a1(); virtual int a2(); virtual int a3(); virtual int a4(); virtual int a5(); virtual int a6(); virtual int a7(); virtual int a8(); virtual int a9(); virtual int a10(); virtual int a11(); virtual int a12(); virtual int a13(); virtual int isBlastable(); };
     void **phobLists[5];
     float toObject[3], contactPoint[3], impulseVec[3];
     int listCount;
