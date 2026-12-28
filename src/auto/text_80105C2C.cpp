@@ -585,7 +585,7 @@ extern "C" float GetScaleH__Q36nw4hbm2ut10CharWriterCFv_80105C2C(CharWriterFixed
 }
 
 extern "C" double lbl_80561158;
-extern "C" float lbl_80561160;
+extern "C" float sConstFloatHalf;
 float nw4hbm::ut::CharWriter::Print(unsigned short character) {
     const char *base = sUtCharWriterCpp;
     unsigned int thisVal = (unsigned int)this;
@@ -619,7 +619,7 @@ float nw4hbm::ut::CharWriter::Print(unsigned short character) {
     if (*(unsigned char *)((unsigned char *)this + 0x43) != 0) {
         float scale = *(float *)((unsigned char *)this + 0x24);
         advance = *(float *)((unsigned char *)this + 0x44);
-        xOffset = ((advance - (float)(signed char)glyph[6] * scale) * lbl_80561160) +
+        xOffset = ((advance - (float)(signed char)glyph[6] * scale) * sConstFloatHalf) +
                   (float)(signed char)glyph[4] * scale;
     } else {
         float scale = *(float *)((unsigned char *)this + 0x24);
