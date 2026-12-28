@@ -878,6 +878,7 @@ extern float oneConstantFloat;
      [4..5] spawn jitter base   [6..7] spawn jitter per width
      [8..9] end jitter base   [10..11] end jitter per width
      [12..14] spawn offset   [15..16] direction scale */
+#pragma dont_inline computeEffectEmitParams
 extern "C" void computeEffectEmitParams(EffectEmitParams *result, const float *tableEntry, const EffectEventParams *event)
 {
   /* Three-float store helper: writes one Vec3 (position/direction triple) in
