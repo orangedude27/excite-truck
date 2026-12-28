@@ -260,12 +260,12 @@ void createFogColor(void) {
     return space;
 }
 #pragma pop
-extern const char lbl_8033A66C[];
+extern const char optTerrainAllocTag[];
 extern const char lbl_8033A7D0[];
 #pragma scheduling invalid_target
 /* Allocate an "OptTerrain" object (4 bytes, heap tag "OptTerrain") and install its vtable; null when out of memory. */
 void *createOptTerrain(void) {
-    void **object = (void **)operatorNew(4, (void *)lbl_8033A66C);
+    void **object = (void **)operatorNew(4, (void *)optTerrainAllocTag);
     if (object != 0) {
         *object = (void *)lbl_8033A7D0;
     }
