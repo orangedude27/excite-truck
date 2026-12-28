@@ -63,7 +63,7 @@ void updateCarEngineSoundEntry(float *entry, int carIndex) {
         {
             float speedFactorSq = speedFactor * speedFactor;
             float curveValue = (entry[3] + ((entry[2] * speedFactor) + (entry[1] * speedFactorSq))) - (entry[9] * low);
-            /* max(entry[10], curveValue): the curve never falls through its floor. */
+            /* The curve never falls through its floor (entry[10]). */
             level = entry[10];
             level = level > curveValue ? level : curveValue;
         }
