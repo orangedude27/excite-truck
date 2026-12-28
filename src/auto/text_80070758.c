@@ -19080,7 +19080,7 @@ void l2c_csm_orig_w4_sec_comp(void *p_ccb, u16 event, void *p_data)
     }
 }
 
-extern char lbl_80318580[];
+extern char l2capTermW4SecCompEvtStr[];
 extern char lbl_803185A8[];
 extern void l2cu_send_peer_connect_rsp(void *, u16, u16);
 extern void l2c_csm_closed(void *, u16, void *);
@@ -19091,7 +19091,7 @@ void l2c_csm_term_w4_sec_comp(void *p_ccb, s32 event, void *p_data)
 {
     /* L2CAP CSM handler for terminator waiting-for-security-complete: logs the event and handles abort, security complete, reject, data free, timeout, and peer disconnect. */
     if (l2cbControlBlock[0] >= 4) {
-        ((void (*)(u32, void *, u32))bteLogMsg1)(0x80003, lbl_80318580, event);
+        ((void (*)(u32, void *, u32))bteLogMsg1)(0x80003, l2capTermW4SecCompEvtStr, event);
     }
     switch (event) {
     case 3:

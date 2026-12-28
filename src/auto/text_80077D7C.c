@@ -3456,7 +3456,7 @@ extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
 extern void l2cu_save_cfg_qos(void *, void *);
 extern void l2cu_save_our_cfg_qos(void *, void *);
 
-extern char lbl_80318580[];
+extern char l2capTermW4SecCompEvtStr[];
 extern char lbl_803185A8[];
 extern void l2cu_send_peer_connect_rsp(void *, u16, u16);
 extern void l2c_csm_closed(void *, u16, void *);
