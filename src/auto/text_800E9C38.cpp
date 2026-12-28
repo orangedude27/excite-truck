@@ -691,7 +691,7 @@ extern "C" char lbl_80322A0C[];
 extern "C" char lbl_80322A00[];
 extern "C" char lbl_803229DC[];
 extern "C" char sndChannelNullPtrAssertMsg[];
-extern "C" char lbl_803229D0[];
+extern "C" char utLinkListHeader[];
 extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6detail7ChannelQ56nw4hbm3snd6detail7Channel21ChannelCallbackStatusUl_vUl(int arg0, int arg1, int arg2, void (*arg3)(void *, int, unsigned long), unsigned long arg4)
 {
 #pragma use_lmw_stmw off
@@ -741,7 +741,7 @@ extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6
     channel = *((void **) (manager + 4));
     if (channel == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_803229D0, 0x23D, sndChannelNullPtrAssertMsg);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListHeader, 0x23D, sndChannelNullPtrAssertMsg);
     }
     if (channel == 0)
     {
@@ -788,7 +788,7 @@ extern "C" void clearChannelCallback(void *channel) {
 }
 
 extern "C" char sndChannelNullPtrAssertMsg[];
-extern "C" char lbl_803229D0[];
+extern "C" char utLinkListHeader[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...) __attribute__((noreturn));
 extern "C" void Update__Q46nw4hbm3snd6detail7ChannelFb(void *, int);
 
@@ -826,7 +826,7 @@ loop_top:
     current = node;
     node = (LinkListNode *)*((void **)node);
     if (current == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803229D0, 0x23D, sndChannelNullPtrAssertMsg);
+        Panic__Q26nw4hbm2dbFPCciPCce(utLinkListHeader, 0x23D, sndChannelNullPtrAssertMsg);
     Update__Q46nw4hbm3snd6detail7ChannelFb(current, 1);
 loop_cond:
     if ((signed char)lbl_8055DE28 == 0) {
@@ -853,7 +853,7 @@ extern void *fn_80128668(void *);
 extern "C" {
 extern char sndChannelCppFile[];
 extern char sndChannelNullPtrAssertMsg[];
-extern char lbl_803229D0[];
+extern char utLinkListHeader[];
 extern char lbl_803229DC[];
 extern char lbl_80322A00[];
 extern char lbl_80322A0C[];
@@ -871,7 +871,7 @@ extern void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkL
 extern void InitParam__Q46nw4hbm3snd6detail7ChannelFPFPQ46nw4hbm3snd6detail7ChannelQ56nw4hbm3snd6detail7Channel21ChannelCallbackStatusUl_vUl(void*,void(*)(void*,int,unsigned long),unsigned long);
 extern int __dt__Q46nw4hbm3snd6detail14ChannelManagerFv(int,int);
 extern char sndChannelNullPtrAssertMsg[];
-extern char lbl_803229D0[];
+extern char utLinkListHeader[];
 extern char lbl_803229DC[];
 extern char lbl_80322A00[];
 extern char lbl_80322A0C[];
