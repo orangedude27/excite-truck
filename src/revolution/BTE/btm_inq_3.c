@@ -637,14 +637,14 @@ tBTM_INQ_INFO *BTM_InqNextResult(tBTM_INQ_INFO *p_cur)
 
 tBTM_INQ_INFO *BTM_InqDbRead(BD_ADDR p_bda)
 {
-	UINT16 xx;
+	UINT16 inx;
 	tINQ_DB_ENT *p_ent = btm_cb.btm_inq_vars.inq_db;
 
 	BTM_TRACE(API, "BTM_InqDbRead: bd addr [%02x%02x%02x%02x%02x%02x]",
 	          p_bda[0], p_bda[1], p_bda[2], p_bda[3], p_bda[4], p_bda[5]);
 
 	/* explicitly post-increment */
-	for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+	for (inx = 0; inx < BTM_INQ_DB_SIZE; inx++, p_ent++)
 	{
 		if (p_ent->in_use
 		    && memcmp(p_ent->inq_info.results.remote_bd_addr, p_bda,
