@@ -1183,7 +1183,7 @@ check:
         if (pEffect[0x6C] != 0)
             spawnEffectObject(pEffect, &params);
     } else {
-        Abend_Log(lbl_803498AC, params.effectId);
+        Abend_Log(kUnknownEffectWarning, params.effectId);
     }
     *(short *)((char *)request + 0x2C) = params.spawnKind;
 }
