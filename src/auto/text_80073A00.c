@@ -3480,7 +3480,7 @@ extern char hidRcvdL2capDiscStr[];
    defines it as u8, so the UINT16 the stack wants needs the cast. */
 #define btm_get_acl_disc_reason_code() ((UINT16 (*)(void))getBtmAclDiscReason)()
 
-extern char lbl_80317B28[];
+extern char hidRcvdL2capDiscCfmUnknownCidStr[];
 extern char lbl_80317B58[];
 
 extern u8 lbl_80317B80[];
