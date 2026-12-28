@@ -22959,31 +22959,33 @@ void RFCOMM_ConfigInd(u32 lcid, u8 *pData) {
     }
 }
 
-void RFCOMM_ConfigCnf_800910D4(u32 arg0, u8 *arg1) {
-    s32 index = (s32)arg0 - 0x40;
+void RFCOMM_ConfigCnf_800910D4(u32 lcid, u8 *pData) {
+    /* L2CAP configuration confirm (response) for LCID: same port lookup as
+     * RFCOMM_ConfigInd, then rfcMxSmExecute event 0xB with the confirm data. */
+    s32 index = (s32)lcid - 0x40;
     char *trace_msg = rfcLcidTraceStrs;
     void *port;
     u16 port_lcid;
     if (index >= 10) {
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90000, &trace_msg[index - index], arg0);
+            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90000, &trace_msg[index - index], lcid);
         port = NULL;
     } else {
         port = *(void **)(lbl_803C4828 + index * 4 + 0x3C);
         if (port != NULL) {
             port_lcid = *(u16 *)((u8 *)port + 0x68);
-            if (port_lcid != arg0) {
+            if (port_lcid != lcid) {
                 if (lbl_803C4828[0x414] >= 2)
-                    ((void (*)(u32, void *, u32, u32))bteLogMsg2)(0x90001, trace_msg + 0x1C, arg0, port_lcid);
+                    ((void (*)(u32, void *, u32, u32))bteLogMsg2)(0x90001, trace_msg + 0x1C, lcid, port_lcid);
                 port = NULL;
             }
         }
     }
     if (port == NULL) {
         if (lbl_803C4828[0x414] >= 1)
-            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90000, trace_msg + 0x8C, arg0);
+            ((void (*)(u32, void *, u32))bteLogMsg1)(0x90000, trace_msg + 0x8C, lcid);
     } else {
-        ((void (*)(void *, u32, u8 *))rfcMxSmExecute)(port, 0xB, arg1);
+        ((void (*)(void *, u32, u8 *))rfcMxSmExecute)(port, 0xB, pData);
     }
 }
 
