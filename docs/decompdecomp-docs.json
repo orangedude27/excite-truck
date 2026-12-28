@@ -1843,18 +1843,30 @@
   },
   "nw4hbm-strmplayer-streamed-audio-playback": {
    "title": "nw4hbm StrmPlayer: streamed audio playback",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-qwen4-p3-high-1",
    "file": "docs/nw4hbm-strmplayer-streamed-audio-playback.md",
-   "updated_at": 1798410639.7095425,
+   "updated_at": 1798428599.3876574,
    "open_to_agents": true,
-   "sha256": "28b4e146abd1400f468097df0603f825d7422e180b6e9167f3f8ad0a5d7d7faf",
+   "sha256": "7d69a3e831ffe76e0dd336785cf2c0c6109298a29fda79f2965410e0f6cc3f27",
    "cites": {
-    "forceStopStrmPlayer": {
+    "ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv": {
      "code": "",
      "matched": true
     },
-    "initStrmPlayerParams": {
+    "InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi": {
+     "code": "",
+     "matched": true
+    },
+    "NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv": {
+     "code": "",
+     "matched": true
+    },
+    "UpdateLoadingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFQ66nw4hbm3snd6detail10StrmPlayer11LoadCommand6Status": {
+     "code": "",
+     "matched": true
+    },
+    "UpdatePlayingBlockIndex__Q46nw4hbm3snd6detail10StrmPlayerFv": {
      "code": "",
      "matched": true
     },
