@@ -3798,7 +3798,7 @@ void l2cu_process_fixed_chnl_resp(void *arg0);
 
 extern char btaDmPinCbackFailStr[];
 extern char l2capHoldContinueStr[];
-extern char lbl_80319140[];
+extern char l2capHoldTimeoutStr[];
 extern void l2c_process_held_packets(u8 timed_out);
 
 

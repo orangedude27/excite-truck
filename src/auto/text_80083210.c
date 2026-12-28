@@ -20716,7 +20716,7 @@ void process_l2cap_cmd(void *p_lcb, UINT8 *p, UINT16 pkt_len)
 
 extern char btaDmPinCbackFailStr[];
 extern char l2capHoldContinueStr[];
-extern char lbl_80319140[];
+extern char l2capHoldTimeoutStr[];
 extern void l2c_process_held_packets(u8 timed_out);
 /* Dispatch an L2CAP timer-list entry timeout based on its timer event code. */
 void l2c_process_timeout(void *p_tle) {
@@ -20748,7 +20748,7 @@ void l2c_process_held_packets(u8 timed_out) {
         if (l2cbControlBlock[0] >= 2)
             bteLogMsg0(0x80001, l2capHoldContinueStr);
     } else if (l2cbControlBlock[0] >= 2) {
-        bteLogMsg0(0x80001, lbl_80319140);
+        bteLogMsg0(0x80001, l2capHoldTimeoutStr);
     }
 
     buf = (BT_HDR *)GetFirstGkiBuffer((s32 *)queue);
