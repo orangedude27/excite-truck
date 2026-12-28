@@ -296,8 +296,8 @@ extern "C" const char lbl_80326BEC[];
 extern "C" const char lbl_80326BC8[];
 extern "C" const char lbl_80326838[];
 extern "C" unsigned char lbl_80415080[];
-extern "C" void initStrmPlayerParams(void *, s32);
-extern "C" void notifyStrmHeaderAsyncEndCallback(bool, const void *, void *);
+extern "C" void InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(void *, s32);
+extern "C" void NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv(bool, const void *, void *);
 extern "C" const char lbl_80324B24[];
 extern "C" const char lbl_80324B50[];
 extern "C" char lbl_80559858;
@@ -316,7 +316,7 @@ extern "C" void OSInitMessageQueue(void*, void*, s32);
 extern "C" void RegisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNodePFv_v(void*, void*, void (*)(void));
 extern "C" void UnregisterCallback__Q46nw4hbm3snd6detail9AxManagerFPQ56nw4hbm3snd6detail9AxManager16CallbackListNode(void*, void*);
 extern "C" void memset(void*, s32, u32);
-    extern "C" void forceStopStrmPlayer(void *);
+    extern "C" void ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
 extern "C" void detail_UpdateBufferAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void);
       extern "C" void UpdateBufferAllPlayers__Q46nw4hbm3snd6detail10StrmPlayerFv(void);
 extern "C" s32 DVDGetDriveStatus(void);
@@ -3267,7 +3267,7 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
     #undef NULL_POINTER_MSG
 }
 #pragma pop
-extern "C" void forceStopStrmPlayer(void *);
+extern "C" void ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(void *);
 
 extern "C" const char kStrmVoiceNullMsg[];
 void nw4hbm::snd::detail::StrmPlayer::Pause(bool arg1) {
@@ -3352,7 +3352,7 @@ extern "C" const char kBusOutOfRangeMsg[];
 
 extern "C" const char kRemoteIndexOutOfRangeMsg[];
 
-extern "C" void initStrmPlayerParams(void* player, s32 priority);
+extern "C" void InitParam__Q46nw4hbm3snd6detail10StrmPlayerFi(void* player, s32 priority);
 
 
 /* nw4hbm::snd::detail::StrmPlayer fields Setup() uses.  The player holds one
@@ -3406,10 +3406,10 @@ extern "C" const char lbl_80326838[];
 extern "C" u8 lbl_80415080[];
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs off
-extern "C" void forceStopStrmPlayer(void* self);
+extern "C" void ForceStop__Q46nw4hbm3snd6detail10StrmPlayerFv(void* self);
 
 #pragma opt_common_subs reset
-extern "C" void notifyStrmHeaderAsyncEndCallback(bool success, const void* header, void* player);
+extern "C" void NotifyStrmHeaderAsyncEndCallback__Q46nw4hbm3snd6detail10StrmPlayerFbPCQ56nw4hbm3snd6detail10StrmPlayer10StrmHeaderPv(bool success, const void* header, void* player);
 
 
 extern "C" void VoiceCallbackFunc__Q46nw4hbm3snd6detail10StrmPlayerFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv(void *voice, s32 status, void *player);

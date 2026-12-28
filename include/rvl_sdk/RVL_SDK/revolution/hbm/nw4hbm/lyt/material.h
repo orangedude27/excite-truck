@@ -64,7 +64,7 @@ public:
     bool IsBlendModeCap() const { return static_cast<bool>(mGXMemCap.blendMode); }
     /* True when this material's reserved GX memory (mGXMemCap) includes room for an
      * alpha-compare stage; the ROM emits this one-line getter as the standalone
-     * symbol lyt_Material_IsAlphaCompareCap. */
+     * symbol IsAlphaCompareCap__Q36nw4hbm3lyt8MaterialCFv. */
     bool IsAlphaCompareCap() const { return static_cast<bool>(mGXMemCap.alpComp); }
 
     bool IsMatColorCap() const { return static_cast<bool>(mGXMemCap.matCol); }
