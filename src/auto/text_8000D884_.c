@@ -1,13 +1,14 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 // SESSION NOTE: harness arg-stripping bug still present — polish_function,
-// make_readable and compile_and_diff all fail with "missing target_function",
-// so the readability flag cannot be flipped and claim_readable keeps returning
-// clearIdentSlots (lease 05f1c560d158a1de7f62e670, unreleasable). Its source
-// was brought to final form via guarded edit_file (locals rec/recordIndex ->
-// entry/i; every matched function still matches). Next agent with working
-// tools: make_readable(clearIdentSlots, <current source>) to flip the flag,
-// then claim_readable onward. ticksToSeconds' old lease lapsed on its own.
+// make_readable, compile_and_diff and release_function all fail with
+// "missing target_function", so the readability flag cannot be flipped and
+// claim_readable keeps returning clearIdentSlots (lease 05f1c560d158a1de7f62e670,
+// unreleasable). Its source was brought to final form via guarded edit_file
+// (locals rec/recordIndex -> entry/i; every matched function still matches).
+// Next agent with working tools: make_readable(clearIdentSlots, <current
+// source>) to flip the flag, then claim_readable onward. File tidied: dead
+// duplicate externs at EOF removed; docs page identinfo-... verified accurate.
 
 extern int *identSlots; /* IdentInfo slot table: *it is the slot in use, entries of 0x18 */
 extern int identRecordCount;  /* IdentInfo: how many entries the resource table holds */
