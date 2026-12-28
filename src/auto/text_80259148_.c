@@ -1394,7 +1394,7 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
 
 extern float lbl_802FA628[5];
 extern char lbl_80345218[];
-extern float sRowValueScale, sHalfScale, sProjNear, sDrawDirX, sDrawDirY, sDrawDirZ, sProjFar, lbl_8055F39C;
+extern float sRowValueScale, sHalfScale, sProjNear, sDrawDirX, sDrawDirY, sDrawDirZ, sProjFar, sProjFovAngle;
 extern void *getCurrentUIContext(void);
 extern void identityPointerSource(void);
 extern void copyNineWords(void *, const void *);
@@ -1448,7 +1448,7 @@ void fn_8025AE18(void *arg0) {
         float temp;
         t = sRowValueScale * values.v[index - 1];
         size = t * sHalfScale;
-        ratio = size / sinSingle(sHalfScale * lbl_8055F39C);
+        ratio = size / sinSingle(sHalfScale * sProjFovAngle);
         temp = sProjNear + size;
         size = temp;
         camera = (char *)DrawList_getCurrentMatrix();
@@ -1472,7 +1472,7 @@ void fn_8025AE18(void *arg0) {
     setUseReflectionTevPipeline(1);
     getTextureSlotTexObj(*(int *)(obj + 0xA8));
     setEnvMapTexture();
-    DrawList_saveProjection(state, sProjNear, sProjFar, lbl_8055F39C);
+    DrawList_saveProjection(state, sProjNear, sProjFar, sProjFovAngle);
     MRModel_SetInstanceTransform(*(int *)(obj + 0x50), obj + 0x54);
     setUseReflectionTevPipeline(0);
     DrawList_setGlobalDirection(oldcolor);

@@ -3,7 +3,7 @@
 
 extern void *lbl_8055F388;
 extern int lbl_8055F390;
-extern float lbl_8055F39C;
+extern float sProjFovAngle;
 extern float lbl_80563B38;
 extern int lbl_80498E98[];
 extern void fn_8000D838(void *);
@@ -13,7 +13,7 @@ extern void fn_8000D838(void *);
 void fn_8025BFD0(void) {
     int v;
     int *p;
-    volatile float *fp;
+    float *fp;
     fn_8000D838(&lbl_8055F388);
     p = lbl_80498E98 + 1;
     lbl_80498E98[0] = 0;
@@ -23,6 +23,8 @@ void fn_8025BFD0(void) {
     lbl_80498E98[3] = 0;
     lbl_80498E98[4] = 0;
     lbl_8055F390 = 0x7F000000;
-    fp = &lbl_8055F39C;
-    *fp = lbl_80563B38;
+    {
+        float *p2 = &sProjFovAngle;
+        *p2 = 0.2617994f;
+    }
 }
