@@ -90,7 +90,7 @@ extern char sGxResetCallbackName;
   extern unsigned long gGxDynamicOffset;
 extern unsigned long gGxDynamicData;
     extern unsigned char lbl_8055FE39;
-  extern int lbl_8055FD8C;
+  extern int gLastAppliedRecordHandle;
   extern int lbl_8055FD9C;
   extern int lbl_8055FDA4;
   extern unsigned int gGxDrawSyncCount;
@@ -1044,7 +1044,7 @@ void HomeMenu_beginFrame(void *alarm) {
     sGxFifoFlushStart = gGxDynamicOffset;
     sGxPendingBytes = 0;
     sRenderRequest[0] = 1;
-    lbl_8055FD8C = -1;
+    gLastAppliedRecordHandle = -1;
     StackAlloc_reset();
     GXSetDrawSync();
     GXGetVtxDesc();
@@ -1547,7 +1547,7 @@ void gxApplyTransformRecord(int arg0)
   int *rec32;
   unsigned char *rec8;
   float tmp[12];
-  if (((unsigned) arg0) == ((unsigned) lbl_8055FD8C))
+  if (((unsigned) arg0) == ((unsigned) gLastAppliedRecordHandle))
   {
     return;
   }
@@ -1617,7 +1617,7 @@ void gxApplyTransformRecord(int arg0)
     *d = ((int *) t)[11];
     gXformDirty = 1;
   }
-  lbl_8055FD8C = arg0;
+  gLastAppliedRecordHandle = arg0;
 }
 /* Screenshot hotkey handler: aborts an in-progress capture, otherwise stores the output filename, flags the capture pending, and optionally starts the tile-capture sweep immediately. */ void requestScreenshot(char *filename, int immediate)
 {
@@ -3009,7 +3009,7 @@ void* getCurrentRenderMode(void) {
 #define GX_LIGHT_XF_MTX   lbl_804CA2D8
 #define GX_POSMTX_SCRATCH lbl_804C5650
 #define GX_XF_DIRTY       gXformDirty
-#define GX_XF_INDEX       lbl_8055FD8C
+#define GX_XF_INDEX       gLastAppliedRecordHandle
 
 #pragma dont_inline on
 /* Transform one point light into the current view space (position via GX_LIGHT_XF_MTX, rotation via mat33Mul), transpose into GX_POSMTX_SCRATCH and load it as GX position-matrix slot index; light 0 also marks the XF state dirty. */ void gxLoadLightPosMtx(int light, int index) {
@@ -3693,7 +3693,7 @@ extern int VISetNextFrameBuffer(void *);
 extern int VIWaitForRetrace(void);
 extern int VISetBlack(int);
 extern char gXformDirty;
-extern int lbl_8055FD8C;
+extern int gLastAppliedRecordHandle;
 extern int lbl_804CA2D8[];
 extern int lbl_804C5650[];
 extern int transformPoint(void *, void *, void *);
