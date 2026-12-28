@@ -152,10 +152,10 @@ void noopTruckEffectsInitHook(void) {
 
 }
 
-void fn_80294ED4(void);
+void drawTruckLights(void);
 /* Per-mode update thunk: always runs the truck-effects update pass in
- * fn_80294ED4, regardless of the mode its caller (drawPlayerEffects) selects. */
-/* Per-mode update thunk: always runs the truck-effects update pass (fn_80294ED4) regardless of the mode selected by drawPlayerEffects. */ void updateTruckEffectsModeThunk(void) { fn_80294ED4(); }
+ * drawTruckLights, regardless of the mode its caller (drawPlayerEffects) selects. */
+/* Per-mode update thunk: always runs the truck-effects update pass (drawTruckLights) regardless of the mode selected by drawPlayerEffects. */ void updateTruckEffectsModeThunk(void) { drawTruckLights(); }
 
 #pragma push
 #pragma scheduling 603
@@ -299,7 +299,7 @@ void drawTruckLightBillboard(const Vec80295 *arg0, const Vec80295 *arg1, const V
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_80294ED4(void)
+void drawTruckLights(void)
 {
   Vec80295 sp8;
   Vec80295 sp14;
@@ -708,7 +708,7 @@ void fn_80294ED4(void)
  * per-truck block of truckLightQueue, twelve entries followed by their count at
     * +0x180.  addTruckLightByName fills the fields in from the light's "color", "width",
  * "height" and "light_type" properties (the lights are looked up by name:
- * "left headlight", "right taillight", "acc light %d", ...), and fn_80294ED4
+ * "left headlight", "right taillight", "acc light %d", ...), and drawTruckLights
  * walks the queue to draw each one as a billboard in the lights.tex/glowz.tex
  * page.  The colour arrives packed as RGBA and is split into its bytes. */
 void addTruckLight(void *queue, int light, const float *pos, unsigned int rgba, int lightType, float width, float height) {
