@@ -12,7 +12,7 @@
 
 /* Meaningful names for the LinkList.h panic strings used by this file's
  * inlined ut::detail::LinkListImpl checks (the pair at line 0x23d; another
- * copy lives at lbl_80322AD8 / lbl_80322AB4). */
+ * copy lives at lbl_80322AD8 / sndChannelNullPtrAssertMsg3). */
 #define sLinkListFile lbl_8031F1FC
 #define sNullPtrMsg lbl_8031F1D8
 struct GetVtxPosResult { f32 x; f32 y; };

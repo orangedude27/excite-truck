@@ -56,7 +56,7 @@ extern "C" char lbl_8040EC78[];
 extern "C" char lbl_80322B0C[];
 extern "C" char lbl_80322AE4[];
 extern "C" char lbl_80322AD8[];
-extern "C" char lbl_80322AB4[];
+extern "C" char sndChannelNullPtrAssertMsg3[];
 extern "C" void __register_global_object(void *, void *, void *, void *, void *, void *);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *, void **, void *);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...) __attribute__((noreturn));
@@ -77,7 +77,7 @@ extern "C" void *fn_80128668(void *);
 #define sInstanceManagerFile lbl_80322B0C
 #define sNullObjMsg lbl_80322AE4
 #define sLinkListFile lbl_80322AD8
-#define sNullPtrMsg lbl_80322AB4
+#define sNullPtrMsg sndChannelNullPtrAssertMsg3
 
 extern "C" void __register_global_object(void*, void*, void*, void*, void*, void*);
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void*, void*);
@@ -87,7 +87,7 @@ extern "C" char lbl_80412778[];
 extern "C" char lbl_8040EC78[];
 extern "C" char sndNullObjAssertMsg2[];
 extern "C" char utInstanceManagerHeader2[];
-extern "C" char lbl_80322AB4[];
+extern "C" char sndChannelNullPtrAssertMsg3[];
 extern "C" char lbl_80322AD8[];
 
 extern float lbl_80560FC0;
@@ -195,7 +195,7 @@ extern char sndChannelNullPtrAssertMsg2[];
 extern char utLinkListHeader2[];
 extern char utIsEmptyAssertMsg2[];
 extern char utLinkListHeader3[];
-extern char lbl_80322AB4[];
+extern char sndChannelNullPtrAssertMsg3[];
 extern char lbl_80322AD8[];
 extern char lbl_8040EC78[];
 extern char lbl_80412778[];
@@ -213,7 +213,7 @@ extern char sndChannelNullPtrAssertMsg2[];
 extern char utLinkListHeader2[];
 extern char utIsEmptyAssertMsg2[];
 extern char utLinkListHeader3[];
-extern char lbl_80322AB4[];
+extern char sndChannelNullPtrAssertMsg3[];
 extern char lbl_80322AD8[];
 extern char lbl_8040EC78[];
 extern void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
