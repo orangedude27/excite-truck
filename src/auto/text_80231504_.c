@@ -136,6 +136,15 @@ typedef struct {
     /* 0x18 */ f32 extraWidth;        /* width added to the picture when advancing */
 } ArtSetRecord;
 
+/* gArtSetRecords: the table of escape-sequence records the text code looks up -
+ * the fixed array of records and how many are in use (loadArtSetRecords fills it,
+ * shutdownArtSetRecords empties it). */
+typedef struct {
+    /* 0x00 */ ArtSetRecord *records;
+    /* 0x04 */ s32 count;
+} ArtSetRecordTable;
+#define gArtSetTable ((ArtSetRecordTable *)gArtSetRecords)
+
 extern f32 f32Thousandth; /* 0.001f */
 extern f32 f32OneAlt;     /* 1.0f */
 extern f32 f32HalfAlt;    /* 0.5f */
