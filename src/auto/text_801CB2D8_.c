@@ -566,7 +566,7 @@ extern f32 sTwentyFloat;
 void fillResultPanelText(void *panel, void *statKey) {
     extern char sBlankString[4];
     extern f32 sTimeInvalidSentinel[];
-    extern char lbl_8055AB34[4];
+    extern char sDashPlaceholder[4];
     extern void *getContestRecordEntry(s32, s32, s32);
     extern f32 s_floatEpsilon[];
     char *strings = sStatHandlerStrings;
@@ -626,8 +626,8 @@ void fillResultPanelText(void *panel, void *statKey) {
             STRNCPY_801CBD48(slot + 0x14, e[2] != -1 ? __AXGetStackHead(e[2]) : sBlankString, 0x14);
             formatTenthsTime(slot + 0x28, 0x14, *(f32 *)&e[3]);
         } else {
-            STRNCPY_801CBD48(slot, lbl_8055AB34, 0x14);
-            STRNCPY_801CBD48(slot + 0x14, lbl_8055AB34, 0x14);
+            STRNCPY_801CBD48(slot, sDashPlaceholder, 0x14);
+            STRNCPY_801CBD48(slot + 0x14, sDashPlaceholder, 0x14);
             formatTenthsTime(slot + 0x28, 0x14, -sTimeInvalidSentinel[0]);
         }
     }
