@@ -414,7 +414,7 @@ void ReportOSInfo_8004AA40(void) {
     OSReport(base + 0x1B8, OSGetMEM1ArenaLo(), OSGetMEM1ArenaHi());
     OSReport(base + 0x1D4, OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
 }
-#pragma pool_strings on
+#pragma pop
 extern BOOL AreWeInitialized_8055D9CC;
 extern u32 BI2DebugFlagHolder_8055D9F0;
 extern u32* BI2DebugFlag_8055D9F4;
