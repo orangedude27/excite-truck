@@ -1970,7 +1970,7 @@ extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
 // v35 and let v33 emit it, notify v38 when that value is not zero, then clear
 // the progress counters and advance the elapsed time by one 60 Hz frame.
 extern "C" void BonusTracker_updateStandalone(void* tracker) {
-    Fn8015889C* self = (Fn8015889C*)tracker;
+    BonusTrackerObj* self = (BonusTrackerObj*)tracker;
     volatile f32 recordValue = 0.0f;
     if (self->mProgress25C > self->mLevel24C) {
         if (self->v23() > 0) {
