@@ -1914,7 +1914,7 @@ extern "C" s32 getNormalizedTrackerGain(const void *tracker, f32 *gain) {
    emit the current record's scaled value and reset the counters.  Returns the
    value emitted, or zero while still accumulating. */
 extern "C" f32 BonusTracker_updateFromInput(void* arg0, void *__restrict arg1) {
- Fn8015889C* self = (Fn8015889C*)arg0;
+   BonusTrackerObj* self = (BonusTrackerObj*)arg0;
  u8* bytes = (u8*)arg0;
  f32 result = 0.0f;
  if ((f32)__fabs(*(f32*)((u8*)arg1+0x2690)) <= s_floatEpsilon[0] && self->v37()) {
