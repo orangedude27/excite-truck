@@ -4,7 +4,6 @@
 typedef unsigned char u8;
 extern float sCatchupStatus[];
 extern int lbl_8055E174;
-extern double lbl_80561468_UNUSED;
 extern float sDefaultCatchupValue;
 void updateCatchupStatus(void);
 extern int sCatchupCarLimit;
