@@ -1148,7 +1148,7 @@ check:
 /* Dispatch an effect request: read its id and parameters, look up the track-effect record, run its base update plus the particle/object handlers when enabled, and log a warning for unknown ids. */ void dispatchEffectRecord(void *request) {
     EffectEventParams params;
     unsigned char *pEffect;
-    params.unk_0x18 = *(short *)((char *)request + 0x2C);
+    params.spawnKind = *(short *)((char *)request + 0x2C);
     params.values[0] = *(float *)((char *)request + 4);
     params.values[1] = *(float *)((char *)request + 8);
     params.values[2] = *(float *)((char *)request + 12);
