@@ -28,12 +28,12 @@ unsigned int sUnsetValueArray[4 * 0x12] = { 0 };
  * by the stats subsystem in the adjacent unit (text_8001B9D4_). */
 void initMapMarkerAndStatStatics(void) {
     #pragma scheduling invalid_target
-    fn_8000D838(sMapMarkerUnitDtorRecord);
+    registerStaticDtorRecord(sMapMarkerUnitDtorRecord);
     lbl_8055D5B0 = 0x7f000000;
-    fn_8002F53C(sVec3Array, noopVec3ElementInit, 0, 0xc, 0x15);
-    fn_8002F53C(sMapMarkerArray, initMapMarkerRecord, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
+    constructGlobalObjectArray(sVec3Array, noopVec3ElementInit, 0, 0xc, 0x15);
+    constructGlobalObjectArray(sMapMarkerArray, initMapMarkerRecord, freeMapMarkerRecordIfAllocated, 0x14, 0x10);
     __register_global_object(0, freeMapMarkerRecordArray, sMapMarkerDtor);
-    fn_8002F53C(sUnsetValueArray, initUnsetValues, 0, 0x48, 4);
+    constructGlobalObjectArray(sUnsetValueArray, initUnsetValues, 0, 0x48, 4);
 }
 #pragma pop
 
