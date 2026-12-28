@@ -590,11 +590,11 @@
   "credits-sequence-credits-val-pages-items-and-the-firetext-ty": {
    "title": "Credits sequence: credits.val pages, items and the firetext typewriter",
    "topic": "other",
-   "by": "api-qwen4-p0-high-2",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/credits-sequence-credits-val-pages-items-and-the-firetext-ty.md",
-   "updated_at": 1798365612.4198902,
+   "updated_at": 1798446486.4367836,
    "open_to_agents": true,
-   "sha256": "8967f0bb272c2cd67c2cfe622b9d9f2d0b31ede024e11980473c878924158605",
+   "sha256": "a0c42c1b891039042e8653fd714234f5e0d1b7c18d6463decd600b0c08461d9f",
    "cites": {
     "Credits_BuildItem": {
      "code": "",

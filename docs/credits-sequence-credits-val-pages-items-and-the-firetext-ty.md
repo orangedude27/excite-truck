@@ -32,9 +32,16 @@ Every entry of a page is a 0x14-byte descriptor, the same layout `CreditsItem` d
 | `+0x08` | referenced object (or the `text` string of a type 3 item) |
 | `+0x0C`, `+0x10` | spare words, cleared |
 
-Item types seen in this file: `3` = plain string (words are `name`/`text`), `5` = reference to a
-constructed credits object (`CREDITS_ITEM_REF`), `8` = callback item whose `+0x08` slot holds a
-callback and whose `+0x0C` slot holds its update phase ([initCreditsCallbackItem](../src/auto/text_80263F30_.c "[[initCreditsCallbackItem]]")).
+Item types seen in this file: `0x7B` = placeholder ("nothing yet"), `3` = plain string (words are
+`name`/`text`), `5` = reference to a constructed credits object (`CREDITS_ITEM_REF`), `8` =
+callback item whose `+0x08` slot holds a callback and whose `+0x0C` slot holds its update phase
+([initCreditsCallbackItem](../src/auto/text_80263F30_.c "[[initCreditsCallbackItem]]")).
+
+Every slot of the item array starts life as a `0x7B` placeholder: the array's element
+constructor [initCreditsPageItem](../src/auto/text_80263F30_.c "[[initCreditsPageItem]]") fills each descriptor with the `"empty name"` pointer
+(`creditsEmptyName`) at `+0x00`, type `0x7B` at `+0x04` and zeroed `+0x08`/`+0x0C`/`+0x10`
+words, so a slot that no `.val` entry fills in still has a valid item type.  The real
+constructors ([Credits\_BuildItem](../src/auto/text_80263F30_.c "[[Credits_BuildItem]]") and the four fixed items below) overwrite it.
 
 ## Building the page
 
