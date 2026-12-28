@@ -578,6 +578,12 @@ extern char lbl_8055A3B8[], lbl_8055A3C0[], lbl_8055A3C8[];
 extern char lbl_8055A3D0[], lbl_8055A3D8[], lbl_8055A3E0[];
 extern unsigned char lbl_8055E4F7;
 extern void *memcpy(void *, const void *, unsigned int);
+/* Full per-vehicle initialization (car or truck): copies the setup block (arg1) into
+ * the vehicle object (arg0), reads chassis/value-file tuning for the body and wheels,
+ * builds the physics state (fn_80279F58 + applyCarSetupTweaks), initializes the Phob
+ * body, registers the vehicle in the deity slot and object table, seeds the wheel/
+ * suspension records, creates the engine/squeal/car sound collections and resets the
+ * vehicle state.  Called from initCameraState and the race-build units. */
 void initVehicleFromSetup(void *arg0, void *arg1) {
     unsigned char *a = (unsigned char *)arg0;
     register unsigned char *b = (unsigned char *)arg1;
