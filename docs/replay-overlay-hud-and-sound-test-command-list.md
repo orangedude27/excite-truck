@@ -1,0 +1,13 @@
+# Replay overlay HUD and sound-test command list
+
+The in-replay HUD (the button prompts and the blink titles drawn over a replay) is drawn by [updateReplayOverlay](../src/auto/text_80008390_.c "[[updateReplayOverlay]]"), in `main/auto/text_80008390`. It runs per frame from the scene loop with the current input action.
+
+**Timing.** Two millisecond stamps in `gReplayClock[1]` drive the overlay: fade in for the first 600 ms after `s_fadeTimer.fadeInStartMs`, then fade out during the last 3 s of the replay (`fadeOutStartMs + 0xBB8`). The resulting `fade` (clamped 0..1) is turned into a horizontal slide of `400 * fade` pixels, applied with [pushScreenOffset](../src/auto/text_80144F40.cpp "[[pushScreenOffset]]") / [popScreenOffset](../src/auto/text_80144F40.cpp "[[popScreenOffset]]") around the whole HUD.
+
+**Localized labels.** Each text the overlay needs is a message-table entry that is initialized once and then re-resolved whenever the message table is reloaded: `check_entry` compares the entry's cached generation (field +8) against the global `cacheGeneration` and calls [resolveLocalizedMessage](../src/auto/text_8012FAB8_.c "[[resolveLocalizedMessage]]") when they differ. The ten one-byte guards (`s_camerasMsgInited` … `s_playTitleMsgInited`, and `s_promptLabelsResolved` for the one-time fill of the prompt-table labels) keep the initialization from repeating.
+
+**Prompt list.** `s_promptTable` has seven entries of `{ id, buttonPromptKey, labelKey }`. The ids come from `s_availableActionIds`, the list of replay actions that are currently enabled — the same list [buildSoundTestCommandIds](../src/auto/text_80008390_.c "[[buildSoundTestCommandIds]]") builds, which reads the command-id table `sSoundTestCommandIdTable` (two variants selected by the record count and by `lbl_8055D370`, plus a follow-up set added once command id 1 is present) and adds `sSoundTestMultiRecordCommandId` (command id 15) when more than one record exists. For every table entry whose id is in that list, the overlay formats `"prompt%d"` (plus the label key) and calls [setUiText](../src/auto/text_80144F40.cpp "[[setUiText]]") on `gReplayOverlay`, so the visible prompts are the enabled actions in table order.
+
+**Titles.** While physics reports the game as paused [isPhysicsReady](../src/auto/text_80176460_.c "[[isPhysicsReady]]") the pause title blinks on a 1 s period (visible for the first 500 ms of each second of `gReplayClock[1]`); otherwise the play title is drawn steady. Both go through the same message-entry + `setUiText` path.
+
+Basis: read from `src/auto/text_80008390.c` (`updateReplayOverlay`, `buildSoundTestCommandIds`, `check_entry`, `isSoundTestCommand`); guards renamed with rename_symbol, matches unchanged.

@@ -2649,6 +2649,45 @@
     }
    }
   },
+  "replay-overlay-hud-and-sound-test-command-list": {
+   "title": "Replay overlay HUD and sound-test command list",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/replay-overlay-hud-and-sound-test-command-list.md",
+   "updated_at": 1798440300.869216,
+   "open_to_agents": true,
+   "sha256": "ab5c66481e1009ce4900b578cd1748140f2f33b00ffa8175522e363676d822f6",
+   "cites": {
+    "buildSoundTestCommandIds": {
+     "code": "",
+     "matched": false
+    },
+    "isPhysicsReady": {
+     "code": "",
+     "matched": true
+    },
+    "popScreenOffset": {
+     "code": "",
+     "matched": true
+    },
+    "pushScreenOffset": {
+     "code": "",
+     "matched": true
+    },
+    "resolveLocalizedMessage": {
+     "code": "",
+     "matched": true
+    },
+    "setUiText": {
+     "code": "",
+     "matched": true
+    },
+    "updateReplayOverlay": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "rng-seven-subtract-with-borrow-state-blocks": {
    "title": "RNG: seven subtract-with-borrow state blocks",
    "topic": "mechanics",
