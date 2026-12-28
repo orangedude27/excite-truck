@@ -42,7 +42,7 @@ __declspec(section ".data") extern void *sOverlayLayoutVtable;
 }
 extern "C" void *findElementByName(const char *, void *);
 extern "C" char lbl_8032D0EC[];
-extern "C" char lbl_8032D0FC[];
+extern "C" char sGartSetSectionName[];
 extern "C" {
 __declspec(section ".sdata") extern char sInfoSectionName[];
 __declspec(section ".sdata") extern char sVersionPropName[];
@@ -963,7 +963,7 @@ extern "C" void OVEditRemoveLayout(void *layoutPtr) {
             *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), sArtSectionName);
             *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), sTextSectionName);
             *(s32 *)(object + 0x34) = (s32)((void *(*)(void *, const char *))collectNamedTextSizeEntries)(*(void **)(object + 0x28), sGartSectionName);
-            *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), lbl_8032D0FC);
+            *(s32 *)(object + 0x3C) = (s32)((void *(*)(void *, const char *))buildGartSetTable)(*(void **)(object + 0x28), sGartSetSectionName);
             fn_80146824(object);
         }
         OVEditPushLayout(object);
