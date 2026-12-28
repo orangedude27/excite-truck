@@ -1436,7 +1436,7 @@ extern int sprintf(char *, const char *, ...);
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void applyDriverOptions(void) {
+/* Applies the saved options to all driver interfaces: response levels, sound params, control bindings and pad state. */ void applyDriverOptions(void) {
     char name[64];
     unsigned char flag;
     int keys2[4];
