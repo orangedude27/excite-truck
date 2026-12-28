@@ -4786,6 +4786,28 @@
   "docs/sdk.md"
  ],
  "facts": {
+  "136cf2d230d942e29fdeacd5fcc3b5f3": {
+   "basis": "matched",
+   "page": "unit-ctors-initializers-and-the-static-destructor-chain",
+   "status": "proposed",
+   "created_at": 1798480153.5140975,
+   "updated_at": 1798480153.5140975,
+   "written": false,
+   "aside": "",
+   "by": "api-qwen4-p1-high-2",
+   "text": "[[initMapMarkerAndStatStatics]] (0x8001B92C) extends the .ctors template with runtime array construction: after chaining the unit dtor record it builds three global arrays with the shared array-ctor runtime fn_8002F53C (per-element ctor, optional dtor, stride, count) \u2014 21 Vec3s, 16 map-marker records and 4 unset-value slots \u2014 and registers [[freeMapMarkerRecordArray]] as a global destructor; the records feed the stats subsystem in the adjacent unit (text_8001B9D4_).",
+   "evidence": "src/auto/text_8001B92C_.c: fn_8000D838 chains the dtor record (lbl_8055D5A8, default word lbl_8055D5B0 = 0x7f000000); fn_8002F53C builds sVec3Array (21 x 0xC), sMapMarkerArray (16 x 0x14, initMapMarkerRecord/freeMapMarkerRecordIfAllocated) and sUnsetValueArray (4 x 0x48, initUnsetValues); __register_global_object registers freeMapMarkerRecordArray. Consumers: stats unit text_8001B9D4_.c.",
+   "cites": {
+    "freeMapMarkerRecordArray": {
+     "code": "",
+     "matched": true
+    },
+    "initMapMarkerAndStatStatics": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "36ecea577b194d69ad6fca6cfa2d076c": {
    "basis": "matched",
    "page": "",
