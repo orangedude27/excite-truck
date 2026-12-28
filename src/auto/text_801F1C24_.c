@@ -1776,11 +1776,11 @@ extern unsigned char gDrawEntryPoolTag[];
 }
 
 extern void *findParamObject(void *);
-extern int gWaveCollectionAllocLabel, gWaveEntryCollectionVTable, lbl_8055B150, lbl_8055B148;
+extern int gWaveCollectionAllocLabel, gWaveEntryCollectionVTable, gWaveParamKeyLow, lbl_8055B148;
 #pragma small_data off
 extern int gWaveCollectionAllocLabel, gWaveEntryCollectionVTable;
 #pragma small_data on
-extern int lbl_8055B150, lbl_8055B148;
+extern int gWaveParamKeyLow, lbl_8055B148;
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern int gWaveCollectionAllocLabel, gWaveEntryCollectionVTable;
@@ -1839,7 +1839,7 @@ extern "C" void addWaveDrawEntry(void *arg0, int arg1, void *arg2, int arg3, int
     *(float *)((char *)entry + 0x10) = 0.0f;
     item = findParamObject(path);
     if (item) {
-        *(float *)((char *)entry + 0xC) = ((Dummy *)item)->get((int)&lbl_8055B150);
+        *(float *)((char *)entry + 0xC) = ((Dummy *)item)->get((int)&gWaveParamKeyLow);
         *(float *)((char *)entry + 0x10) = ((Dummy *)item)->get((int)&lbl_8055B148);
     }
     count = *(int *)((char *)obj + 0x104);
