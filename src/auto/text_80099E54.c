@@ -1232,10 +1232,10 @@ s32 wudAppMemAlloc(void *size) {
 #undef sAppMemAllocLog
 }
 
-extern char lbl_803131B4[];
+extern char sAppMemFreeLogStr[];
 /* Logs and dispatches an application memory free through the WUD callback table. */
 void appMemFree(s32 block) {
-#define sAppMemFreeLog lbl_803131B4
+#define sAppMemFreeLog sAppMemFreeLogStr
     debugPrint(sAppMemFreeLog);
     ((void (*)(s32))(*(u32 *)(wudCB + 0x678)))(block);
 #undef sAppMemFreeLog

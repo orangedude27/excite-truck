@@ -1261,11 +1261,11 @@ s32 wudAppMemAlloc(u32 size) {
     return ((s32 (*)(u32))(*(u32 *)(wudCB + 0x674)))(size);
 }
 
-extern char lbl_803131B4[];
+extern char sAppMemFreeLogStr[];
 /* WUD's App_MEMfree: log the free, then dispatch it through the allocator hook
    registered in the WUD control block (wudCB+0x678, the SDK's _wcb.freeFunc). */
 void appMemFree(s32 block) {
-    debugPrint(lbl_803131B4 /* "App_MEMfree\n" */);
+    debugPrint(sAppMemFreeLogStr /* "App_MEMfree\n" */);
     ((void (*)(s32))(*(u32 *)(wudCB + 0x678)))(block);
 }
 

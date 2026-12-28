@@ -1234,7 +1234,7 @@ extern char sAppMemAllocLogStr[];
 extern s32 wudAppMemAlloc(void *size);
 
 
-extern char lbl_803131B4[];
+extern char sAppMemFreeLogStr[];
 extern void appMemFree(s32 block);
 
 

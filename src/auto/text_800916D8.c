@@ -1158,7 +1158,7 @@ extern void OSCancelAlarm(OSAlarm *alarm);
 extern char sAppMemAllocLogStr[];
 s32 wudAppMemAlloc(void *size);
 
-extern char lbl_803131B4[];
+extern char sAppMemFreeLogStr[];
 void appMemFree(s32 block);
 
 extern char syncFlushCallbackLogStr[];
