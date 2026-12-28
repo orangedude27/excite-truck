@@ -2082,8 +2082,8 @@ s32 queueCameraModeOverride0B(void) {
     return 0;
 }
 
+/* Return the "ArenaPostRaceOverlay" name string. */
 void *getArenaPostRaceOverlayClassName(void) {
-    /* Return the "ArenaPostRaceOverlay" name string. */
     return sArenaPostRaceOverlayName;
 }
 
