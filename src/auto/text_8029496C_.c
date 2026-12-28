@@ -18,7 +18,7 @@ extern float DrawList_squaredDistanceToCamera(void *);
 extern void DrawList_ResetAndBeginMode2(int);
 extern void DrawList_RestoreNormalMode(void);
 extern char truckLightQueue[];
-extern float lbl_80564518, uvHalfStep, lbl_80564538, lbl_8056453C, lbl_80564540;
+extern float uvWholeStep, uvHalfStep, lbl_80564538, lbl_8056453C, lbl_80564540;
 extern char propLightTypeName[];
 extern char propColorName[8], propRadName[4], propWidthName[8], propHeightName[4];
 extern float minLightExtent, floatNegOne, float255;
@@ -267,7 +267,7 @@ void drawTruckLightBillboard(const Vec80295 *arg0, const Vec80295 *arg1, const V
     u0 = ((float) (arg4 % 2)) * uvHalfStep;
     u1 = uvHalfStep + u0;
     v0 = (float) (arg4 / 2);
-    v1 = lbl_80564518 + v0;
+    v1 = uvWholeStep + v0;
     sp18[2][4] = u0;
     sp18[0][4] = u0;
     sp18[3][4] = u1;
@@ -280,9 +280,9 @@ void drawTruckLightBillboard(const Vec80295 *arg0, const Vec80295 *arg1, const V
   else
   {
     __repair_u0_1 = minLightExtent;
-    u1 = lbl_80564518;
+    u1 = uvWholeStep;
     v0 = minLightExtent;
-    v1 = lbl_80564518;
+    v1 = uvWholeStep;
     sp18[2][4] = __repair_u0_1;
     sp18[0][4] = __repair_u0_1;
     sp18[3][4] = u1;
@@ -405,7 +405,7 @@ void drawTruckLights(void)
   spD4 = *((Vec80295 *) temp_r3);
   spC8 = *((Vec80295 *) (((unsigned char *) temp_r3) + 0xC));
   DrawList_ResetAndBeginMode2(truckLightsTextureRef);
-  temp_f29 = lbl_80564518;
+  temp_f29 = uvWholeStep;
   temp_f30 = minLightExtent;
   temp_f31 = lbl_80564540;
   var_r18 = (unsigned char *) truckLightQueue;
@@ -606,7 +606,7 @@ void drawTruckLights(void)
   while (spF0 < getTrackCount());
   DrawList_RestoreNormalMode();
   DrawList_ResetAndBeginMode2(truckGlowTextureRef);
-  temp_f29_2 = lbl_80564518;
+  temp_f29_2 = uvWholeStep;
   temp_f28_2 = minLightExtent;
   var_r14 = (unsigned char *) truckLightQueue;
   temp_f26_3 = uvHalfStep;
