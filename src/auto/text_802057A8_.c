@@ -245,7 +245,7 @@ void drawSplitScreenCenterBands(void)
 #pragma pop
 extern double lbl_805631B0;
 extern char finishTextMsg[];
-extern char lbl_804891DC[];
+extern char startTextMsg[];
 extern char finishTextKey[];
 extern char startTextKey[];
 extern int sScreenWidth, sScreenHeight;
@@ -285,12 +285,12 @@ void drawSplitScreenStartFinishText(void) {
         lbl_8055ED70 = 1;
     }
     if ((signed char)lbl_8055ED71 == 0) {
-        initLocalizedMessage(lbl_804891DC, startTextKey);
+        initLocalizedMessage(startTextMsg, startTextKey);
         lbl_8055ED71 = 1;
     }
-    if (*(unsigned int *)(lbl_804891DC + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_804891DC);
+    if (*(unsigned int *)(startTextMsg + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(startTextMsg);
     {
-        int msg = *(int *)(lbl_804891DC + 4);
+        int msg = *(int *)(startTextMsg + 4);
         drawUITextf(-1, 0xC, msg, splitTextScale, scalarHalf * (float)sScreenWidth, iconScale3 + barShiftBase * (float)sScreenHeight);
     }
     f31 = (float)sScreenHeight * overlayYBase + splitTextYOffset;
