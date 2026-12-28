@@ -30,7 +30,12 @@ extern void *OSGetMEM1ArenaHi(void);
 extern void *OSGetMEM2ArenaLo(void);
 extern void *OSGetMEM2ArenaHi(void);
 
-const char *__OSVersion = "<< RVL_SDK - OS \trelease build: Sep 21 2006 14:32:13 (0x4200_60422) >>\0";
+#pragma push
+#pragma pool_data on
+#pragma pool_strings off
+#pragma readonly_strings off
+const char *__OSVersion = "<< RVL_SDK - OS \trelease build: Sep 21 2006 14:32:13 (0x4200_60422) >>";
+#pragma pop
 
 // Copy of <revolution/OS/OS.h>'s OSConsoleType.  This unit keeps its own
 // because OS.h also declares __OSGetIOSRev(OSIOSRev*), which this file
@@ -328,8 +333,8 @@ void ReportOSInfo_8004AA40(void) {
     extern char lbl_80303E08[];
     u32 type;
     u32 tdev;
-    
-    u32 builddate;
+    u32 version;
+    register u32 builddate;
     char *base;
 
     base = lbl_80303E08;
@@ -388,9 +393,9 @@ void ReportOSInfo_8004AA40(void) {
         break;
     }
 
-    type = *(u32 *)0xC0003140;
+    version = *(u32 *)0xC0003140;
     builddate = *(u32 *)0xC0003144;
-    OSReport(base + 0x180, (type >> 16) & 0xFF, (type >> 8) & 0xFF, type & 0xFF);
+    OSReport(base + 0x180, (version >> 16) & 0xFF, (version >> 8) & 0xFF, version & 0xFF);
     {
         u32 day_hi = (builddate >> 12) & 0xF;
         u32 year_lo = builddate & 0xFF;
@@ -469,7 +474,6 @@ extern char lbl_80303E08[];
 extern char lbl_80558F10[8];
 void OSInit(void) {
     char* msg = lbl_80303E08;
-    u8* rebootParams = (u8*)__OSRebootParams;
     OSBI2* bi2;
     void* mem1lo;
     void* mem1hi;
@@ -480,7 +484,7 @@ void OSInit(void) {
         AreWeInitialized_8055D9CC = 1;
         __OSStartTime = __OSGetSystemTime();
         OSDisableInterrupts();
-        __OSGetExecParams(rebootParams);
+        __OSGetExecParams(__OSRebootParams);
         PPCMtmmcr0(0);
         PPCMtmmcr1(0);
         PPCMtpmc1(0);
@@ -599,8 +603,8 @@ void OSInit(void) {
             if (__OSIsGcam != 0) {
                 *(volatile u16*)0x800030E6 = 0x9000;
             } else if (*(volatile u16*)0x800030E6 == 0) {
-                DCInvalidateRange(rebootParams + 0x20, 0x20);
-                DVDInquiryAsync((void*)(rebootParams + 0x40), (void*)(rebootParams + 0x20), InquiryCallback);
+                DCInvalidateRange(DriveInfo, 0x20);
+                DVDInquiryAsync((void*)DriveBlock, (void*)DriveInfo, InquiryCallback);
             }
         }
         if (__OSInIPL == 0 && __OSInNandBoot == 0 && __OSInReboot == 0) {
