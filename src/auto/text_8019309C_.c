@@ -2656,13 +2656,13 @@ extern "C" void fn_8019684C(void) {
 }
 
 extern float lbl_80562160, lbl_805621A4, lbl_80562258, lbl_8056225C;
-extern float lbl_80562250[2];
+extern float sStuckPhaseLimits[2];
 extern void applyForceAtPoint(void *, float *, void *, float);
 extern void setCarGearDir(void *, int);
 extern void setTruckFloat25E8(int, float);
 void updateStuckDriverState(void *arg0)
 {
-  float *limits = lbl_80562250;
+  float *limits = sStuckPhaseLimits;
   volatile float slots[2];
   int state = 0;
   float difference;
