@@ -24045,7 +24045,7 @@ void PORT_ParNegCnf(void *, u8, u16, u8, u8);
   void rfc_send_dm(void *, u8, BOOLEAN);
 void rfc_port_timer_stop(void *);
 void *port_find_mcb_dlci_port(void *, u8);
-extern u8 lbl_80319DB0[];
+extern u8 sMxPnWhileDisconnectingStr[];
 void rfc_process_pn(void *arg0, s32 arg1, void *arg2) {
     u8 dlci = *(u8 *)arg2;
     void *mcb;
@@ -24055,7 +24055,7 @@ void rfc_process_pn(void *arg0, s32 arg1, void *arg2) {
             PORT_ParNegInd(arg0, dlci, *(u16 *)((u8 *)arg2 + 0xE), *(u8 *)((u8 *)arg2 + 0xA), *(u8 *)((u8 *)arg2 + 0x11));
         } else {
             rfc_send_dm(arg0, dlci, 0);
-            if (lbl_803C4828[0x414] >= 2) bteLogMsg0(0x90001, lbl_80319DB0);
+            if (lbl_803C4828[0x414] >= 2) bteLogMsg0(0x90001, sMxPnWhileDisconnectingStr);
         }
     } else {
         mcb = port_find_mcb_dlci_port(arg0, dlci);

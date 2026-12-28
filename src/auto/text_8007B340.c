@@ -3789,7 +3789,7 @@ void PORT_ParNegCnf(void *, u8, u16, u8, u8);
   void rfc_send_dm(void *, u8, BOOLEAN);
 void rfc_port_timer_stop(void *);
 void *port_find_mcb_dlci_port(void *, u8);
-extern u8 lbl_80319DB0[];
+extern u8 sMxPnWhileDisconnectingStr[];
 
 /* ---- RFCOMM Remote Port Negotiation (RPN) names ----------------------------
  * These live in include/revolution/BTE/stack/rfcomm/port_int.h,
