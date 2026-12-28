@@ -1780,6 +1780,37 @@
     }
    }
   },
+  "inline-art-in-text-the-gartsetrecords-escape-sequence-table": {
+   "title": "Inline art in text: the gArtSetRecords escape-sequence table",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/inline-art-in-text-the-gartsetrecords-escape-sequence-table.md",
+   "updated_at": 1798471599.538013,
+   "open_to_agents": true,
+   "sha256": "104c14b48e0397a1fa6ee83019925581da2e97fcdbcfc6a4ed031474471773c3",
+   "cites": {
+    "drawTextPlain": {
+     "code": "",
+     "matched": false
+    },
+    "drawTextWithTransform": {
+     "code": "",
+     "matched": false
+    },
+    "fn_80231780": {
+     "code": "",
+     "matched": false
+    },
+    "loadArtSetRecords": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownArtSetRecords": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
    "topic": "mechanics",
