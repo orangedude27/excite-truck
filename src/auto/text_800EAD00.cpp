@@ -44,7 +44,7 @@ extern "C" char lbl_80412778[];
 extern "C" char lbl_8040EC78[];
 extern "C" char lbl_80322B0C[];
 extern "C" char lbl_80322AE4[];
-extern "C" char lbl_80322AD8[];
+extern "C" char utLinkListHeader4[];
 extern "C" char sndChannelNullPtrAssertMsg3[];
 extern "C" void __register_global_object(void *, void *, void *, void *, void *, void *);
 extern "C" void Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(void *, void **, void *);
@@ -65,7 +65,7 @@ extern "C" void *fn_80128668(void *);
 #define sChannelManagerDtorRecord lbl_8040EC78
 #define sInstanceManagerFile lbl_80322B0C
 #define sNullObjMsg lbl_80322AE4
-#define sLinkListFile lbl_80322AD8
+#define sLinkListFile utLinkListHeader4
 #define sNullPtrMsg sndChannelNullPtrAssertMsg3
 
 /* nw4hbm::snd::detail::Channel::Channel(): construct a new sound channel.
@@ -151,7 +151,7 @@ extern "C" char lbl_8040EC78[];
 extern "C" char sndNullObjAssertMsg2[];
 extern "C" char utInstanceManagerHeader2[];
 extern "C" char sndChannelNullPtrAssertMsg3[];
-extern "C" char lbl_80322AD8[];
+extern "C" char utLinkListHeader4[];
 extern "C" int __dt__Q46nw4hbm3snd6detail7ChannelFv(void *channel, int deleteFlag) {
     // nw4hbm::snd::detail::Channel::~Channel() (the deleting destructor): take the
     // channel out of the global ChannelManager's idle list - building that singleton
@@ -179,7 +179,7 @@ extern "C" int __dt__Q46nw4hbm3snd6detail7ChannelFv(void *channel, int deleteFla
         if (channel == 0)  // NW4HBM_DB_ASSERT(obj, "InstanceManager.h", 0x54)
             Panic__Q26nw4hbm2dbFPCciPCce(utInstanceManagerHeader2, 0x54, sndNullObjAssertMsg2);
         if (channel == 0)  // NW4HBM_DB_ASSERT(p, "LinkList.h", 0x233)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322AD8, 0x233, sndChannelNullPtrAssertMsg3);
+            Panic__Q26nw4hbm2dbFPCciPCce(utLinkListHeader4, 0x233, sndChannelNullPtrAssertMsg3);
         Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(list, channel);
         if (deleteFlag > 0)
             fn_80128668(channel);
@@ -659,12 +659,12 @@ extern "C" void VoiceCallback__Q46nw4hbm3snd6detail7ChannelFPQ46nw4hbm3snd6detai
   {
     if (channel == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322AD8, 0x233, sndChannelNullPtrAssertMsg3);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListHeader4, 0x233, sndChannelNullPtrAssertMsg3);
     }
     Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(manager + 0xC, channel);
     if (channel == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322AD8, 0x233, sndChannelNullPtrAssertMsg3);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListHeader4, 0x233, sndChannelNullPtrAssertMsg3);
     }
     head = manager + 4;
     Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode(manager, &head, channel);
@@ -741,7 +741,7 @@ extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6
     insertPosVal = manager + 0x10;
     if (channel == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322AD8, 0x233, sndChannelNullPtrAssertMsg3);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListHeader4, 0x233, sndChannelNullPtrAssertMsg3);
     }
     void *insertPos[1];
     insertPos[0] = insertPosVal;
@@ -848,7 +848,7 @@ extern char utLinkListHeader2[];
 extern char utIsEmptyAssertMsg2[];
 extern char utLinkListHeader3[];
 extern char sndChannelNullPtrAssertMsg3[];
-extern char lbl_80322AD8[];
+extern char utLinkListHeader4[];
 extern char lbl_8040EC78[];
 extern char lbl_80412778[];
 extern unsigned char lbl_8055DE28;
@@ -866,7 +866,7 @@ extern char utLinkListHeader2[];
 extern char utIsEmptyAssertMsg2[];
 extern char utLinkListHeader3[];
 extern char sndChannelNullPtrAssertMsg3[];
-extern char lbl_80322AD8[];
+extern char utLinkListHeader4[];
 extern char lbl_8040EC78[];
 extern void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
