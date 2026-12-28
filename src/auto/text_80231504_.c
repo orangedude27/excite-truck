@@ -54,7 +54,7 @@ extern void DrawList_beginMode2Draw(s32, s32);
 extern u8 gArtSetRecords[];
 __declspec(section ".sdata") extern char sArtSetEntryName[];
 __declspec(section ".sdata") extern char sArtSetKeySequence[];
-__declspec(section ".sdata") extern char lbl_8055B9BC[];
+__declspec(section ".sdata") extern char sArtSetKeyArtName[];
 __declspec(section ".sdata") extern char lbl_8055B9C0[];
 __declspec(section ".sdata") extern char lbl_8055B9C8[];
 __declspec(section ".sdata") extern char lbl_8055B9CC[];
@@ -763,9 +763,9 @@ extern "C" void loadArtSetRecords(void) {
             if (stricmp(entry->getName(), sArtSetEntryName) == 0) {
                 record = &((Fn80232230_Record *)(*(u8 **)gArtSetRecords))[(*(s32 *)(gArtSetRecords + 4))++];
                 record->seq = entry->getString(sArtSetKeySequence);
-                if (entry->hasKey(lbl_8055B9BC) != 0 &&
+                if (entry->hasKey(sArtSetKeyArtName) != 0 &&
                     entry->hasKey(lbl_8055B9C0) != 0) {
-                    record->resource = ArtSetGet(entry->getString(lbl_8055B9BC));
+                    record->resource = ArtSetGet(entry->getString(sArtSetKeyArtName));
                     record->artIdx = entry->getInt(lbl_8055B9C0);
                     record->field18 = entry->getFloat(stringBase + 0xA0, 0.0f);
                     record->handle = -1;
