@@ -10,7 +10,7 @@ void fn_8000D838(void *);
 #pragma opt_propagation off
 void initPiQuarterDefault55F7A0(void) {
     fn_8000D838(&lbl_8055F798);
-    lbl_8055F7A0 = lbl_8056458C;
+    do { lbl_8055F7A0 = lbl_8056458C; } while (0);
 }
 #pragma pop
 
