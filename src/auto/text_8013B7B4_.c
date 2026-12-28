@@ -109,8 +109,6 @@ void updateCatchupStatus(void) {
     int remaining;       /* how many more AI cars the scan may look at */
     int rank;            /* 0-based rank being visited, walking downward */
     int bestIndex;       /* deity slot of the last AI car compared */
-    double score;
-    float rounded;
 
     *((volatile u8 *)sCatchupStatus + 4) = 0;
     playerSlot = getVehicleSlotIndex(0);
