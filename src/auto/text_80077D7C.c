@@ -4251,7 +4251,7 @@ extern UINT8 *add_attr(UINT8 *, tSDP_DISCOVERY_DB *, tSDP_DISC_REC *, UINT16, tS
 
 extern tCONN_CB *l2cu_find_lcb_by_handle_80099E54(UINT16);
 
-extern char lbl_8031A3E8[];
+extern char sdpRcvdL2capDataUnknownCidStr[];
 extern void (sdp_server_handle_client_req)(tCONN_CB *, BT_HDR *);
 
 #undef sdp_server_handle_client_req

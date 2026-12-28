@@ -4156,7 +4156,7 @@ extern void sdp_config_cfm(u16 cid, u16 *p_cfg_result);
 extern void sdp_disconnect_ind(u16 handle, u8 reason);
 
 
-extern char lbl_8031A3E8[];
+extern char sdpRcvdL2capDataUnknownCidStr[];
 extern void (sdp_server_handle_client_req)(tCONN_CB *, BT_HDR *);
 extern void sdp_data_ind(u16 l2cap_cid, void *p_msg);
 
