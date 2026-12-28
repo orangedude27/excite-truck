@@ -50,6 +50,14 @@
 //   one claim_readable refusal renewed the lease again (~+26min from refusal
 //   time). Next session: wait ~30 min from the LAST claim attempt before
 //   trying claim_readable; do not poll. Docs channels still empty.
+//   SESSION 1798474xxx (latest): get_candidate and release_function still fail
+//   with "missing target_function"; claim_readable refused twice and the lease
+//   was NOT renewed (expires_at 1798475238.033643 identical before and after
+//   the refusals) — refused claim_readable does not renew, so polling IS safe.
+//   The lease is still live, so the clock is still below 1798475238. Next
+//   session: poll claim_readable (harmless) until it succeeds, then score rev
+//   bcf5962e27109ce6244d vs the 89 baseline and release with notes. Docs
+//   channels still empty (facts_to_write, pages_to_check, file_status unchanged).
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
