@@ -4528,7 +4528,7 @@ extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_c
 extern void l2cu_send_peer_config_rsp(tL2C_CCB_VIEW *p_ccb, tL2CAP_CFG_INFO *p_cfg);
 
 
-extern char lbl_80319194[];
+extern char l2capNoBufForCfgRejStr[];
 extern void l2cu_send_peer_config_rej(void *p_ccb, u8 *p_cfg_start, u16 cfg_len, u16 cfg_rej_len);
 
 

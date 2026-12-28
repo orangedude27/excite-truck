@@ -3562,7 +3562,7 @@ void *l2cu_build_header(u16 arg0, u8 arg1, u8 arg2, s32 arg3);
 
 extern char l2capNoBufCmdRejStr[];
 
-extern char lbl_80319194[];
+extern char l2capNoBufForCfgRejStr[];
 
 extern void *l2cu_build_header(u16, u8, u8, s32);
 extern void l2c_link_check_send_pkts(void *, u8, void *, u8);
