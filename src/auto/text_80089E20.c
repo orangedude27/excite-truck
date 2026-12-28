@@ -3294,7 +3294,7 @@ extern char hidRcvdL2capDiscCfmStr[];
 extern u8 hidRcvdL2capCongestionStatusStr[];
 extern u8 hidRcvdL2capCongestionStatusCidStr[];
 
-extern u8 lbl_80317BF0[];
+extern u8 hidRcvdL2capDataUnknownCidStr[];
 static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
     /* HID header byte: transaction type in the high nibble, parameter in the low. */
     UINT8 *p_data = (UINT8 *)(p_msg + 1) + p_msg->offset;
@@ -3320,7 +3320,7 @@ static void hidh_l2cif_data_ind(UINT16 l2cap_cid, BT_HDR *p_msg) {
 
     if (p_hcon == NULL) {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_WARNING) {
-            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_WARNING, lbl_80317BF0, l2cap_cid); /* "HID - Rcvd L2CAP data, unknown CID: 0x%x" */
+            bteLogMsg1(TRACE_LAYER_HID | TRACE_TYPE_WARNING, hidRcvdL2capDataUnknownCidStr, l2cap_cid); /* "HID - Rcvd L2CAP data, unknown CID: 0x%x" */
         }
         GKI_freebuf(p_msg);
         return;

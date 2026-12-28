@@ -3235,7 +3235,7 @@ extern char hidRcvdL2capDiscCfmStr[];
 extern u8 hidRcvdL2capCongestionStatusStr[];
 extern u8 hidRcvdL2capCongestionStatusCidStr[];
 
-extern u8 lbl_80317BF0[];
+extern u8 hidRcvdL2capDataUnknownCidStr[];
 
 extern UINT8 L2CA_DataWrite(UINT16, BT_HDR *);
 #pragma scheduling 750
