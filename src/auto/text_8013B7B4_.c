@@ -9,7 +9,7 @@ extern float sDefaultCatchupValue;
 void updateCatchupStatus(void);
 extern int sCatchupCarLimit;
 extern float lbl_80561478, lbl_8056147C;
-extern float lbl_8042F8B8[];
+extern float sCatchupParams[];
 extern int getSceneState(void);
 extern void readCatchupParams(float*, int);
 extern void getStageTableRow(int*, float*, int);
@@ -134,11 +134,11 @@ void updateCatchupStatus(void) {
         float ratio;
         float denominator;
         float value;
-        base = lbl_8042F8B8[0];
+        base = sCatchupParams[0];
         numerator = sp8 - base;
         value = sDefaultCatchupValue;
-        denominator = (base + lbl_8042F8B8[1]) - base;
-        endpoint = lbl_8042F8B8[2];
+        denominator = (base + sCatchupParams[1]) - base;
+        endpoint = sCatchupParams[2];
         ratio = numerator / denominator;
         value = (value < ratio) ? value : ratio;
         value = (value > lbl_80561478) ? value : lbl_80561478;
@@ -166,7 +166,7 @@ void fn_8013BAE4(int arg0) {
     index = *(int*)((char*)getSceneState() + 0xC);
     getStageTableRow(&spC, &sp8, index);
     p = sp10 + spC * 4;
-    dst = (volatile float *)lbl_8042F8B8;
+    dst = (volatile float *)sCatchupParams;
     t0 = p[4];
     t1 = p[0];
     dst[0] = t1 + sp8 * (t0 - t1);
@@ -189,7 +189,7 @@ void fn_8013BAE4(int arg0) {
     i = arg0 - 1;
     if (n < i) i = n;
     sCatchupCarLimit = i;
-    lbl_8042F8B8[2] = (lbl_8042F8B8[2] < sDefaultCatchupValue) ? lbl_8042F8B8[2] : sDefaultCatchupValue;
+    sCatchupParams[2] = (sCatchupParams[2] < sDefaultCatchupValue) ? sCatchupParams[2] : sDefaultCatchupValue;
 }
 #pragma scheduling on
 /* Reset the shared status record: set the value at +0x08 to its default of 1.0,
