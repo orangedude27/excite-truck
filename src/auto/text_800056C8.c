@@ -1791,8 +1791,6 @@ void recordRaceTimeForPlayer(void *playerRecords) {
         copyCameraSourceState(((s32 *)sRaceState)[7]);
     }
 }
-/* If the input object's 0x20 flag is clear, queue a value-0x20 one-shot override
- * for the current player (session + 0x1C). */
 /* Queue the keep-hidden tips override (0x20) for the current player unless input flag 0x20 is already set. */ void queueKeepHiddenOverrideForPlayer(void) {
     void *session = sRaceState;
     void *input = *(void **)((u8 *)session + 0x2C);
