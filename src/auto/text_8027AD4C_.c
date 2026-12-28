@@ -264,44 +264,47 @@ extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
         virtual void v20(); virtual void v21();
         virtual Entry *at(long);
     };
-    char *rec = (char *)self;
-    /* Attribute-name pool: +0xCC "difficulty", +0xE0 "bracket_name", +0xF0 "identifier". */
+    char *record = (char *)self;
+    /* Attribute-name pool: "difficulty", "bracket_name", "identifier". */
     char *attrName = gEventPathStringPool;
     long unlockGrade;
     long goalIndex;
-    long i;
+    long cursor; /* child index in the first loop, byte offset into the goal list in the second */
     Entry *goalObj;
 
-    *(void **)(rec + 8) = item;
-    *(unsigned char *)(rec + 4) = 1;
+    *(void **)(record + BRACKET_OFF_ITEM) = item;
+    *(unsigned char *)(record + BRACKET_OFF_VALID) = 1;
     if (item) {
         unlockGrade = 0;
-        if (((Source *)item)->has(attrName + 0xCC) != 0) {
-            unlockGrade = findDifficultyByName((const char *)((Source *)item)->get(attrName + 0xCC));
+        if (((Source *)item)->has(attrName + ATTR_OFF_DIFFICULTY) != 0) {
+            /* The bracket is only usable when the player's difficulty reaches the bracket's. */
+            unlockGrade = findDifficultyByName((const char *)((Source *)item)->get(attrName + ATTR_OFF_DIFFICULTY));
             if (getContestContextValue() < unlockGrade) {
-                *(unsigned char *)(rec + 4) = 0;
+                *(unsigned char *)(record + BRACKET_OFF_VALID) = 0;
             }
         }
-        if (*(unsigned char *)(rec + 4) != 0) {
-            *(long *)(rec + 0x10) = ((Source *)item)->get(attrName + 0xE0);
-            *(long *)(rec + 0xC) = ((Source *)item)->get(attrName + 0xF0);
-            *(long *)(rec + 0x14) = getContestContextValue();
-            i = 0;
-            while ((goalObj = ((Source *)item)->at(i)) != 0) {
-                long goalCount = *(volatile long *)(rec + 0x1C);
-                char *goalList = *(char **)(rec + 0x18);
-                *(volatile long *)(rec + 0x1C) = goalCount + 1;
-                if (((long (*)(char *, void *))loadEventGoalEntry)(goalList + goalCount * 0x3C, goalObj) == 0) {
+        if (*(unsigned char *)(record + BRACKET_OFF_VALID) != 0) {
+            *(long *)(record + BRACKET_OFF_NAME) = ((Source *)item)->get(attrName + ATTR_OFF_BRACKET_NAME);
+            *(long *)(record + BRACKET_OFF_IDENTIFIER) = ((Source *)item)->get(attrName + ATTR_OFF_IDENTIFIER);
+            *(long *)(record + BRACKET_OFF_CONTEXT) = getContestContextValue();
+            cursor = 0;
+            while ((goalObj = ((Source *)item)->at(cursor)) != 0) {
+                /* Append the goal, then drop it again if loadEventGoalEntry rejected it. */
+                long goalCount = *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT);
+                char *goalList = *(char **)(record + BRACKET_OFF_GOAL_LIST);
+                *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT) = goalCount + 1;
+                if (((long (*)(char *, void *))loadEventGoalEntry)(goalList + goalCount * GOAL_ENTRY_SIZE, goalObj) == 0) {
                     /* Unusable goal: drop it by copying the last goal over it. */
-                    register long dropIndex = *(volatile long *)(rec + 0x1C) - 1;
+                    register long dropIndex = *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT) - 1;
                     if (dropIndex >= 0) {
-                        long count = *(volatile long *)(rec + 0x1C);
+                        long count = *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT);
                         if (dropIndex < count) {
                             long lastIndex = count - 1;
                             if (dropIndex != lastIndex) {
-                                register char *dst = *(char **)(rec + 0x18);
-                                char *src = dst + lastIndex * 0x3C;
-                                dst = dst + dropIndex * 0x3C;
+                                /* Byte copy of one goal entry (layout: see loadEventGoalEntry). */
+                                register char *dst = *(char **)(record + BRACKET_OFF_GOAL_LIST);
+                                char *src = dst + lastIndex * GOAL_ENTRY_SIZE;
+                                dst = dst + dropIndex * GOAL_ENTRY_SIZE;
                                 dst[4] = src[4];
                                 *(long *)(dst + 8) = *(long *)(src + 8);
                                 *(long *)(dst + 0xC) = *(long *)(src + 0xC);
@@ -317,36 +320,41 @@ extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
                                 *(long *)(dst + 0x34) = *(long *)(src + 0x34);
                                 dst[0x38] = src[0x38];
                             }
-                            *(volatile long *)(rec + 0x1C) = *(volatile long *)(rec + 0x1C) - 1;
+                            *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT) =
+                                *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT) - 1;
                         }
                     }
                 }
-                i += 1;
+                cursor += 1;
             }
-            if (*(long *)(rec + 0x1C) > 0) {
-                *(char *)(rec + 0x1F0) = isEventPathBracketCleared(*(long *)(rec + 0x10));
-                *(char *)(rec + 0x1F1) = isEventPathBracketReached(*(long *)(rec + 0x10));
+            if (*(long *)(record + BRACKET_OFF_GOAL_COUNT) > 0) {
+                /* Derive the bracket's progress flags from its goal list. */
+                *(char *)(record + BRACKET_OFF_CLEARED) = isEventPathBracketCleared(*(long *)(record + BRACKET_OFF_NAME));
+                *(char *)(record + BRACKET_OFF_REACHED) = isEventPathBracketReached(*(long *)(record + BRACKET_OFF_NAME));
                 goalIndex = 0;
-                *(unsigned char *)(rec + 0x1F2) = 1;
-                if (*(long *)(rec + 0x1C) > 0) {
-                    i = 0;
-                    while (goalIndex < *(volatile long *)(rec + 0x1C)) {
-                        *(unsigned char *)(rec + 0x1F2) =
-                            (*(unsigned char *)(rec + 0x1F2) & ((Entry *)(*(char **)(rec + 0x18) + i))->check()) != 0;
-                        i += 0x3C;
+                *(unsigned char *)(record + BRACKET_OFF_ALL_GOALS_MET) = 1;
+                if (*(long *)(record + BRACKET_OFF_GOAL_COUNT) > 0) {
+                    cursor = 0;
+                    while (goalIndex < *(volatile long *)(record + BRACKET_OFF_GOAL_COUNT)) {
+                        /* Every goal must still report itself valid. */
+                        *(unsigned char *)(record + BRACKET_OFF_ALL_GOALS_MET) =
+                            (*(unsigned char *)(record + BRACKET_OFF_ALL_GOALS_MET)
+                             & ((Entry *)(*(char **)(record + BRACKET_OFF_GOAL_LIST) + cursor))->check()) != 0;
+                        cursor += GOAL_ENTRY_SIZE;
                         goalIndex++;
                     }
                 }
-                getEventPathStatusText(*(long *)(rec + 0x10), rec + 0x18C, 0x64);
-                *(char *)(rec + 0x1F3) = unlockGrade > 0;
+                getEventPathStatusText(*(long *)(record + BRACKET_OFF_NAME), record + BRACKET_OFF_STATUS_TEXT,
+                                       BRACKET_STATUS_TEXT_LEN);
+                *(char *)(record + BRACKET_OFF_UNLOCKED) = unlockGrade > 0;
             } else {
-                *(unsigned char *)(rec + 4) = 0;
+                *(unsigned char *)(record + BRACKET_OFF_VALID) = 0;
             }
         }
     } else {
-        *(unsigned char *)(rec + 4) = 0;
+        *(unsigned char *)(record + BRACKET_OFF_VALID) = 0;
     }
-    return *(unsigned char *)(rec + 4);
+    return *(unsigned char *)(record + BRACKET_OFF_VALID);
 }
 #pragma cplusplus reset
 #pragma pop
