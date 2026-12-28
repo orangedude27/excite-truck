@@ -190,8 +190,10 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
                 distSq = PSVECDotProduct(toObject, toObject);
                 if (distSq < blastRadius*blastRadius && distSq > minDistSq) {
                     if ((unsigned int)phob == (unsigned int)sourceObject) falloff = floatOnePointZero;
-                    else { falloff = fullFactor;
- falloff -= (float)mslSqrt(distSq)/blastRadius; }
+                    else {
+                        falloff = fullFactor;
+                        falloff -= (float)mslSqrt(distSq)/blastRadius;
+                    }
                     PSVECNormalize(toObject, toObject);
                     contactPoint[0] = ((Phob *)phob)->position.x + toObject[0];
                     contactPoint[1] = ((Phob *)phob)->position.y + toObject[1];
