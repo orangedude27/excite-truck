@@ -58,7 +58,15 @@
 //   session: poll claim_readable (harmless) until it succeeds, then score rev
 //   bcf5962e27109ce6244d vs the 89 baseline and release with notes. Docs
 //   channels still empty (facts_to_write, pages_to_check, file_status unchanged).
-//   SESSION 1798475xxx (latest): get_candidate, get_function, get_assembly,
+//   SESSION (latest): get_candidate, get_function, get_assembly, release_function
+//   all still fail with "missing target_function". Polled claim_readable ~12
+//   times; get_claims shows expires_at 1798476768.618519 UNCHANGED across every
+//   refusal — polling confirmed non-renewing and safe. Lease still live at
+//   session end (clock < 1798476768). Next session: poll claim_readable (harmless)
+//   until it succeeds, then score rev bcf5962e27109ce6244d vs the 89 baseline and
+//   release with notes. Docs channels still empty (facts_to_write, pages_to_check,
+//   claim_mod all clear).
+//   SESSION 1798475xxx: get_candidate, get_function, get_assembly,
 //   release_function and claim_readable all still fail; expires_at unchanged
 //   (1798475238.033643) across refusals — polling confirmed harmless. Docs
 //   channels empty. Lease still live at session end; keep polling claim_readable
