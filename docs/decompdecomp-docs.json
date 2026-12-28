@@ -3377,9 +3377,9 @@
    "topic": "mechanics",
    "by": "api-qwen4-p0-high-2",
    "file": "docs/truck-lights-and-wet-weather-light-effects.md",
-   "updated_at": 1798446742.6600196,
+   "updated_at": 1798447222.135934,
    "open_to_agents": true,
-   "sha256": "4a86fea302a9aff5fba1092b4e175b07650c2fd1c719d849940e9ddf1aa1282a",
+   "sha256": "f49d19a3b2aeff979baa23683b97aacd0582b044e9f9c738ddf971c454826869",
    "cites": {
     "addTruckLight": {
      "code": "",

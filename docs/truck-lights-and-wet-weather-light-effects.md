@@ -25,12 +25,15 @@ and resets them to -1.
 ## Queuing a light
 
 [addTruckLightByName](../src/auto/text_8029496C_.c "[[addTruckLightByName]]") looks a light up by name: it asks the car-effect system
-([queryCarEffectItemValue](../src/auto/text_802875B8_.c "[[queryCarEffectItemValue]]")) for the item value; if the scene object matches the
-name ([sceneObjectMatchesName](../src/auto/text_802875B8_.c "[[sceneObjectMatchesName]]")) it reads the object's "color" vector, base
-size, width/height and "light_type" properties (via the object's virtual
-getVec/getFloat/getInt); otherwise it packs the fallback colour directly. The
-packed RGBA colour and size are handed to [addTruckLight](../src/auto/text_8029496C_.c "[[addTruckLight]]"), which appends the
-entry to the truck's queue and bumps its count.
+([queryCarEffectItemValue](../src/auto/text_802875B8_.c "[[queryCarEffectItemValue]]")) for the light id; if the car-effect entry owns a
+scene object of that name ([sceneObjectMatchesName](../src/auto/text_802875B8_.c "[[sceneObjectMatchesName]]")) it reads the object's
+properties by name — the "color" vector, the "rad" base size, the "width" and
+"height" extents (falling back to "rad" when either extent is <= 0) and the
+"light_type" integer (via the object's virtual getVec/getFloat/getInt; the
+colour vector is scaled by 255.0 and clamped to bytes) — otherwise it packs the
+passed-in fallback colour directly with a uniform size. The packed RGBA colour
+and extents are handed to [addTruckLight](../src/auto/text_8029496C_.c "[[addTruckLight]]"), which appends the entry to the
+truck's queue and bumps its count.
 
 ## Drawing
 
@@ -38,6 +41,6 @@ The drawing pass (fn_80294ED4, unnamed) walks each truck's queue and renders
 every entry as a billboard using the lights.tex/glowz.tex texture page (it is
 invoked through [updateTruckEffectsModeThunk](../src/auto/text_8029496C_.c "[[updateTruckEffectsModeThunk]]")).
 
-*Guessed details: the exact weather semantics of the +4 flag and type==1; the
-property names ("color", "light_type") are inferred from the label strings used
-by addTruckLightByName.*
+*Guessed details: the exact weather semantics of the +4 flag and type==1. The
+property names ("color", "rad", "width", "height", "light_type") are confirmed
+from the string data the lookups use.*
