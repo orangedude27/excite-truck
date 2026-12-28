@@ -152,7 +152,7 @@ void *pathmanFindPaths(const char *pathName, const char *itemName) {
     char *matches[512];
     int idx;
     int matchAll;
-    char *entry;
+    char *groupEntry;
     void *pathMan;
     int matchCount;
     char *result;
@@ -160,16 +160,16 @@ void *pathmanFindPaths(const char *pathName, const char *itemName) {
     pathMan = gPathManInstance;
     matchCount = 0;
     matchAll = strcmp(pathName, sPathWildcard) == 0;
-    entry = (char *)pathMan + 8;  /* first path-group entry; +0x5808 holds the entry count */
+    groupEntry = (char *)pathMan + 8;  /* first path-group entry; +0x5808 holds the entry count */
     for (idx = 0; idx < *(int *)((char *)pathMan + 0x5808); idx++) {
         if (matchAll == 0) {
-            if (strcmp(entry, pathName) != 0) goto next;  /* entry's group name must equal pathName */
+            if (strcmp(groupEntry, pathName) != 0) goto next;  /* entry's group name must equal pathName */
         }
-        if (catalogContainsName((char **)*(void **)((char *)entry + 0x28), itemName) != 0) {
-            matches[matchCount++] = entry;  /* +0x28: the group's catalog table */
+        if (catalogContainsName((char **)*(void **)((char *)groupEntry + 0x28), itemName) != 0) {
+            matches[matchCount++] = groupEntry;  /* +0x28: the group's catalog table */
         }
     next:
-        entry += 0x2C;  /* next 0x28-byte entry + 4-byte link word */
+        groupEntry += 0x2C;  /* next 0x28-byte entry + 4-byte link word */
     }
     result = 0;
     if (matchCount > 0) {
