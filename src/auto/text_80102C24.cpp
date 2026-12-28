@@ -125,7 +125,7 @@ extern int wsdPlayerNoopOverride(int);
 extern int InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(int);
 extern int deleteObjectIfDeleting25(int);
 extern int initSoundParamBlock(void *, int, int, int);
-extern float lbl_80561128;
+extern float sConstFloatOne;
 extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, unsigned int);
 extern "C" void *fn_80128668(void *);
 // Deleting destructor for nw4hbm::snd::MemorySoundArchive.
@@ -308,9 +308,9 @@ extern "C" void PauseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFb(void *arg0, uns
 #pragma processor gekko
 extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *arg0) {
     register unsigned char *self = (unsigned char *)arg0;
-    float f31 = lbl_80561128;
+    float f31 = sConstFloatOne;
     f31 *= (*(WsdPlayerIface **)(self + 0x2C))->m44();
-    float f30 = lbl_80561128;
+    float f30 = sConstFloatOne;
     f30 *= (*(WsdPlayerIface **)(self + 0x2C))->m48();
     f30 *= *(float *)(self + 0x20);
     unsigned char b = self[0x24];
@@ -334,7 +334,7 @@ extern "C" void UpdateChannel__Q46nw4hbm3snd6detail8WsdTrackFv(void *arg0) {
     f25 += (*(WsdPlayerIface **)(self + 0x2C))->m5C();
     unsigned char b3 = self[0x29];
     pl = *(WsdPlayerIface **)(self + 0x2C);
-    float f24 = lbl_80561128;
+    float f24 = sConstFloatOne;
     f24 += ((float)b3 / lbl_80561138) - f24;
     f24 += pl->m84();
     unsigned char col[3];

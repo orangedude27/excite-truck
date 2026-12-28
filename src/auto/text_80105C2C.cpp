@@ -125,7 +125,7 @@ extern int wsdPlayerNoopOverride(int);
 extern int InvalidateData__Q46nw4hbm3snd6detail9WsdPlayerFPCvPCv(int);
 extern int deleteObjectIfDeleting25(int);
 extern int initSoundParamBlock(void *, int, int, int);
-extern float lbl_80561128;
+extern float sConstFloatOne;
 extern "C" void *__dt__Q46nw4hbm2ut6detail12LinkListImplFv(void *, unsigned int);
 extern "C" void *fn_80128668(void *);
 
