@@ -57,7 +57,7 @@ void initTruckLights(void)
   extern int RegisterTextureByName(void *, int);
   extern void *getWeatherState();
   extern void boundedSprintf(char *, int, const char *, ...);
-  extern void fn_80295CC4(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
+  extern void addTruckLightByName(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
   char *queue = truckLightQueue;
   int trackIndex;
 
@@ -108,15 +108,15 @@ void initTruckLights(void)
 
         effectEntry = getNoteTrack(trackIndex);
         effectKey = effectEntry;
-        do { fn_80295CC4(truck, effectKey, "left headlight", c_head, 0, p_head, 0.35f); } while (0);
-        fn_80295CC4(truck, effectKey, "right headlight", c_head, 0, p_head, 0.35f);
-        fn_80295CC4(truck, effectKey, "left taillight", c_tail, 0, p_tail, 0.15f);
-        fn_80295CC4(truck, effectKey, "right taillight", c_tail, 0, p_tail, 0.15f);
+        do { addTruckLightByName(truck, effectKey, "left headlight", c_head, 0, p_head, 0.35f); } while (0);
+        addTruckLightByName(truck, effectKey, "right headlight", c_head, 0, p_head, 0.35f);
+        addTruckLightByName(truck, effectKey, "left taillight", c_tail, 0, p_tail, 0.15f);
+        addTruckLightByName(truck, effectKey, "right taillight", c_tail, 0, p_tail, 0.15f);
         accFmt = "acc light %d";
         for (j = 0; j < 8; j++)
         {
           boundedSprintf(name, 0x40, accFmt, j + 1);
-          fn_80295CC4(truck, effectKey, name, c_acc, 0, p_acc, 0.15f);
+          addTruckLightByName(truck, effectKey, name, c_acc, 0, p_acc, 0.15f);
         }
 
         truck += 0x184;
@@ -742,7 +742,7 @@ void addTruckLight(void *queue, int light, const float *pos, unsigned int rgba, 
 #pragma processor 750
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void fn_80295CC4(void *self, int a, int b, const Vec80295 *input, int unused, float *pos, float size) {
+extern "C" void addTruckLightByName(void *self, int a, int b, const Vec80295 *input, int unused, float *pos, float size) {
     class Props {
     public:
         virtual void v0();
