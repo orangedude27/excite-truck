@@ -1745,8 +1745,7 @@ extern s32 handleGlobalKeyInput(void);
     return object;
 }
 
-/* Returns object untouched; when object is non-null and shouldDelete is positive, releases it via MemFreeRing(object, 3) (C++ delete-style free). */ s32 freeObjectOnDeleteRequest(s32 object, s32 shouldDelete) {
-    /* Frees the pointer via fn_80128668 when non-null and deletion is requested. */
+/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDelete is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeObjectOnDeleteRequest(s32 object, s32 shouldDelete) {
     if (object != 0 && shouldDelete > 0) {
         fn_80128668();
     }
