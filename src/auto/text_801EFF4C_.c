@@ -14,7 +14,7 @@ extern float sUnitF;
 extern int __cntlzw(unsigned int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern int gWheelEntryTable[64];
-extern unsigned char lbl_80488798_u8[];
+
 extern char sWheelModNotDeallocatedMsg[];
 extern void Abend_Panic(const char *, ...);
 extern char sWheelEntryNotFoundMsg[];
