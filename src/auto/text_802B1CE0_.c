@@ -516,7 +516,7 @@ extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matI
         }
     }
     buildObjectSpawnList(self);
-    p->matIndex = matIndex;
+    p->materialIndex = matIndex;
     return self;
 }
 #pragma cplusplus reset
