@@ -56,7 +56,7 @@ void updateCarEngineSoundEntry(float *entry, int carIndex) {
     float volumeScale = *(float *)(car + 0x25f4);
     float level;
     if (speedFactor > entry[11]) {
-        /* max(0, speedFactor - entry[8]): how far the car is into the excess-speed range. */
+        /* speedOffset clamped at 0: how far the car is into the excess-speed range. */
         float low = sZeroFloatValue;
         float speedOffset = speedFactor - entry[8];
         low = low > speedOffset ? low : speedOffset;
