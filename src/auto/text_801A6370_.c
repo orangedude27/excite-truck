@@ -5,7 +5,11 @@
 // drop this unit's extra pooled 1.0f/0x0 .sdata2 entries the original lacks.
 // Verify with a fresh build; startNextCameraMove's own score is untested (all
 // compile/scoring tools hit the harness "missing target_function" bug).
-// 2024-xx session: claim tools still blocked by the same harness bug on the
+// claim_function (strategy=easiest) re-claimed ticksToSeconds this session; the
+// harness arg-stripping bug still blocks compile_and_diff/get_assembly/release,
+// so the bias-above-union variant (current source, rev bcf5962e27109ce6244d)
+// remains UNSCORED. First action when tools work: score it vs the 89 baseline,
+// then release. Lease expires on its own.
 // stale ticksToSeconds lease; this comment-only edit re-triggers the guarded
 // build so file_status can re-check .sdata2.
 // RESULT: guarded rebuild ran (matched functions still match) but .sdata2 still
