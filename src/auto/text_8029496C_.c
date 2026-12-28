@@ -147,8 +147,7 @@ void noopTruckEffectsInitHook(void) {
 }
 
 /* No-op subsystem-init hook called from the secondary startup sequence
- * (startupGameSubsystems). */
-/* No-op subsystem-init hook called from startupGameSubsystems */ void noopSubsystemInitHook(void) {
+ * (startupGameSubsystems). */ void noopSubsystemInitHook(void) {
 
 }
 
