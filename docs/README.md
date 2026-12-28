@@ -70,6 +70,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 - [AI driver control](ai-driver-control.md)
 - [Awards result panel: the stat handler's results screen, record rows and reveal animation](awards-result-panel-the-stat-handler-s-results-screen-record.md)
+- [CPU error handlers: \_\_OSErrorTable, FPU-exception enable and the unhandled-exception dump](cpu-error-handlers-oserrortable-fpu-exception-enable-and-the.md)
 - [Credits sequence: credits.val pages, items and the firetext typewriter](credits-sequence-credits-val-pages-items-and-the-firetext-ty.md)
 - [Disc relaunch boot path: \_\_ESRelaunchTitle, fn\_8004E538 and the hand-off to the next image](disc-relaunch-boot-path-esrelaunchtitle-fn-8004e538-and-the.md)
 - [Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute](game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi.md)

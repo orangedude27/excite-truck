@@ -882,6 +882,37 @@
     }
    }
   },
+  "cpu-error-handlers-oserrortable-fpu-exception-enable-and-the": {
+   "title": "CPU error handlers: __OSErrorTable, FPU-exception enable and the unhandled-exception dump",
+   "topic": "other",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/cpu-error-handlers-oserrortable-fpu-exception-enable-and-the.md",
+   "updated_at": 1798485952.7755919,
+   "open_to_agents": true,
+   "sha256": "34a35c37f7bbc7f161ba7adc927d8b4408c882e98a2561fa06ed48d036830bfe",
+   "cites": {
+    "OSPanic": {
+     "code": "",
+     "matched": true
+    },
+    "OSReport": {
+     "code": "",
+     "matched": true
+    },
+    "OSSetErrorHandler": {
+     "code": "",
+     "matched": true
+    },
+    "__OSUnhandledException": {
+     "code": "",
+     "matched": true
+    },
+    "__VprintfThunk": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "credits-sequence-credits-val-pages-items-and-the-firetext-ty": {
    "title": "Credits sequence: credits.val pages, items and the firetext typewriter",
    "topic": "other",
