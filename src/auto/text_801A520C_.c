@@ -17,7 +17,7 @@ void syncCarStateEntry(void);
 void resetCarToSavedPose(void);
 extern float sZeroValue, lbl_805623EC, lbl_805623F4, lbl_805623F8, lbl_805623FC, lbl_80562400;
 extern int gFrameCount;
-extern char lbl_80333C20[];
+extern char sSpringWallOutOfWallsMsg[];
 extern int gControllerConfig[];
 extern void claimWallContact(void *, unsigned int, void *, void *);
 extern void Abend_Log(const char *, ...);
@@ -644,7 +644,7 @@ extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
     if (candidate != 0) {
         claimWallContact(candidate, wallKey, truck, other);
     } else {
-        Abend_Log(lbl_80333C20, gFrameCount);
+        Abend_Log(sSpringWallOutOfWallsMsg, gFrameCount);
     }
 
     values[0] = sZeroValue;
