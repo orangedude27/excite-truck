@@ -2058,7 +2058,6 @@ void clearOverlayFlag4(void *overlay) {
     ((u8 *)overlay)[4] = 0;
 }
 
-/* Return the boolean flag at byte 4 of an arena overlay object. */
 /* Return the arena post-race overlay's done flag (byte +4), the getter matching clearOverlayFlag4/setOverlayFlag4IfArenaQueryZero. */ u8 isArenaPostRaceOverlayDone(void *overlay) {
     return ((u8 *)overlay)[4];
 }
