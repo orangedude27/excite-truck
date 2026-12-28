@@ -51,7 +51,7 @@ extern void *getValueFile(void *);
 extern char sExciteBetaRaceStrings[];
 DECL_SECTION(".sdata") extern const char sTrackItemName[];
 DECL_SECTION(".sdata") extern const char sTrackNameKey[];
-DECL_SECTION(".sdata") extern const char lbl_80558988[];
+DECL_SECTION(".sdata") extern const char sEmptyDefaultString[];
 DECL_SECTION(".sdata") extern const char sEnvironKey[];
 #pragma cplusplus on
 #pragma scheduling invalid_target
@@ -104,10 +104,10 @@ loop:
         value = (void *)entry->getValue(sTrackNameKey);
         *(void **)((u8 *)table + table[0x78] * 0xC) = value;
 
-        value = entry->getString(base + 0x74, lbl_80558988);
+        value = entry->getString(base + 0x74, sEmptyDefaultString);
         *(void **)((u8 *)table + table[0x78] * 0xC + 4) = value;
 
-        value = entry->getString(sEnvironKey, lbl_80558988);
+        value = entry->getString(sEnvironKey, sEmptyDefaultString);
         *(void **)((u8 *)table + table[0x78] * 0xC + 8) = value;
 
         count = table[0x78] + 1;
