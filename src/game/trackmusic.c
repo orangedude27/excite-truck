@@ -839,7 +839,7 @@ void trackMusicSetSlotStates(int slotState) {
     }
 }
 
-long fn_80210570(void) {
+long getTrackMusicMode(void) {
     long val = 3;
     char *ptr = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
     long i;

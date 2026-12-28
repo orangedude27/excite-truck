@@ -123,6 +123,7 @@ extern s32 sOptionsState[];
 #pragma use_lmw_stmw off
 void fn_80239AC0(void)
 {
+#pragma opt_common_subs off
     typedef struct {
         s32 a;
         s32 b;
@@ -152,7 +153,11 @@ void fn_80239AC0(void)
         vals[60] = (s32)&lbl_8055BAF0; vals[61] = 0; vals[62] = 0; vals[63] = 0xc; vals[64] = 0;
         vals[65] = (s32)&lbl_8055BAF8; vals[66] = 0; vals[67] = 0; vals[68] = 0xd; vals[69] = 0;
         vals[70] = (s32)&dbgEmptyLabel; vals[71] = 8; vals[72] = (s32)uiAnimeScriptGetSetValue; vals[73] = 2; vals[74] = 0;
-        *(UiItem *)&vals[75] = *(UiItem *)&gStateWords4;
+        vals[75] = gStateWords4[0];
+        vals[76] = gStateWords4[1];
+        vals[77] = gStateWords4[2];
+        vals[78] = gStateWords4[3];
+        vals[79] = gStateWords4[4];
         args = *(UiItem *)&lbl_802FA040;
         args.b = (s32)vals;
 
@@ -221,7 +226,7 @@ void fn_80239AC0(void)
 #pragma small_data off
 /* Asks the player to confirm a change of the track-music setting.
  *
- * sOptionsState[6] is the music-slot state fn_80210570() read for the settings
+ * sOptionsState[6] is the music-slot state getTrackMusicMode() read for the settings
  * screen and [7] the copy taken with it (fn_80239F74); while they differ and at
  * least one song is available (hasTrackMusicSongs), the "confirm change" message box is
  * put up from its heading and body texts, and what it answers is returned.
@@ -300,7 +305,7 @@ extern "C" s32 applyOptionsAndToggleEraseDataGroup(void) {
 
 extern s32 getDisplayType(void);
 extern s32 getSoundMode(void);
-extern s32 fn_80210570(void);
+extern s32 getTrackMusicMode(void);
 extern s32 runDescriptorUiFlow(void *, s32, s32, s32);
 extern void *constructVideoListCustom(register void *arg0, register s32 arg1, register s32 arg2, ...);
 extern void *constructStringMultiCustomSequence(register void *arg0, register s32 arg1, register s32 arg2, ...);
@@ -355,7 +360,7 @@ void fn_80239F74(void) {
         s32 *s274; s32 s278; s32 *s27C; s32 s280, s284;
         s32 s288, s28C, s290, s294, s298;
     } Frame;
-    extern s32 getDisplayType(void), getSoundMode(void), fn_80210570(void);
+    extern s32 getDisplayType(void), getSoundMode(void), getTrackMusicMode(void);
     extern s32 getLocalizedText(void *);
     extern void *constructVideoListCustom(register void *, register s32, register s32, ...);
     extern void *constructStringMultiCustomSequence(register void *, register s32, register s32, ...);
@@ -396,7 +401,7 @@ void fn_80239F74(void) {
         f = getLocalizedText(base + 0x148);
         constructStringMultiCustomSequence((void *)s.sE0, (s32)(p + 2), f, e, d, 0);
     }
-    t = fn_80210570();
+    t = getTrackMusicMode();
     p[6] = t;
     p[7] = t;
     {
@@ -1262,7 +1267,7 @@ extern s32 keyOptionIcons[];
         virtual void setB(s32);
     };
     void **fields = (void **)widget;
-    s32 musicMode = fn_80210570();
+    s32 musicMode = getTrackMusicMode();
 
     /* Sync the race-music option child (+0x1C) with the current track-music mode:
        select state 3 for custom track mode (2), otherwise 2, and store the mode. */
@@ -1328,7 +1333,7 @@ extern "C" void updateRaceMusicOption(void *widget) {
         }
     }
     if (*(unsigned char *)((char *)widget + 0x20) != (unsigned int)hasSongs && hasSongs != 0) {
-        currentTrack = fn_80210570();
+        currentTrack = getTrackMusicMode();
         optionControl = *(void **)((char *)widget + 0x1C);
         ((Obj *)optionControl)->setB(currentTrack);
     }
