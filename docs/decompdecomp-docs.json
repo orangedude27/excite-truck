@@ -2464,12 +2464,12 @@
   },
   "radial-blast-impulses-the-phob-grid-blast-falloff-and-extern": {
    "title": "Radial blast impulses: the phob grid, blast falloff and external impulse entries",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/radial-blast-impulses-the-phob-grid-blast-falloff-and-extern.md",
-   "updated_at": 1798434673.433457,
+   "updated_at": 1798435314.7372465,
    "open_to_agents": true,
-   "sha256": "1ec8427e10583910d78af03369afa5ff60b9e4036155bbced5b3b5dff8ae257d",
+   "sha256": "0495bf02f9c2385c365e6771bb7a1d311e5a563e6c334b338ce5ff12b5f395fd",
    "cites": {
     "applyExternalImpulse": {
      "code": "",

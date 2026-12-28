@@ -23,20 +23,24 @@ count pointer. Collision queries and blasts both use it.
   list through the object's `next` pointer (`node[1]`);
 - an object takes part only if the virtual test at the end of the phob vtable
   accepts the blast (fake-vtable trick: stub virtuals `a0()..a13()`, then the
-  real test);
-- object positions are at `+0x60..+0x68`; the squared distance to the origin
-  comes from `PSVECDotProduct(diff, diff)`, and an object is skipped outside
-  `radius^2` or closer than `floatMinDistSq` (`0.0001`);
+  real test, which reads as `PhysObject::isBlastable`);
+- the body transform is a phob prefix (`Phob` in
+  `src/auto/text_8017D378_.c`): a body-to-world rotation matrix at `+0x3C`
+  (row 0 = right, row 1 = forward, row 2 = up) and the position at
+  `+0x60..+0x68`. The squared distance to the origin comes from
+  `PSVECDotProduct(diff, diff)`, where `diff = origin - position`; an object is
+  skipped outside `radius^2` or closer than `floatMinDistSq` (`0.0001`);
 - falloff is `1 - sqrt(distSq)/radius`, linear in distance, except for the
   object whose pointer value equals the caller's `sourceObject` argument (the
   body that caused the blast), which always gets falloff 1;
-- the direction is normalized, then its `.y` is reduced by
+- the direction (`diff`, normalized) has its `.y` reduced by
   `floatBlastDownBias` (`0.15`) so the blast also drives objects down/outward;
-- the contact point is the object position plus that direction, jittered twice:
-  once by the object's `+0x3c..+0x44` extent and once by its `+0x54..+0x5c`
-  extent, each time by a random value in `[floatJitterMin, floatJitterMax)` =
-  `[-0.2, 0.2)` from [randFloatInRange](../src/auto/text_80129C24_.c "[[randFloatInRange]]") slot 3. The jitter is what makes the
-  object spin.
+- the contact point starts as `position + direction`, then is jittered twice:
+  once along the body's right axis (`rotation[0..2]`, `+0x3C`) and once along
+  its up axis (`rotation[6..8]`, `+0x54`), each time by a random value in
+  `[floatJitterMin, floatJitterMax)` = `[-0.2, 0.2)` from [randFloatInRange](../src/auto/text_80129C24_.c "[[randFloatInRange]]")
+  slot 3. Because those rows are the body's own axes, the offset contact point
+  gives the impulse a torque, which is what makes the object spin.
 
 The vector handed to [applyExternalImpulse](../src/auto/text_8017B0B0_.c "[[applyExternalImpulse]]") is
 `direction * (-falloff * strength)`; the magnitude argument is 1.0 because the
