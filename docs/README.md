@@ -18,7 +18,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Contest high-score records: the stat-record table, lookup and ranking](contest-high-score-records-the-stat-record-table-lookup-and.md)
 - [Draw-list renderer: view matrix, viewport, projection, render modes, mrDrawList pool](draw-list-renderer-view-matrix-viewport-projection-render-mo.md)
 - [DVD drive error handling: the \_\_ErrorInfo ring, DI status dispatch and the retry/motor/cover paths](dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat.md)
-- [Event paths: bracket records, event\_goal children and the cleared/reached flags](event-paths-bracket-records-event-goal-children-and-the-clea.md)
 - [Game USB device library (IUSB)](game-usb-device-library-iusb.md)
 - [Garage tuning: the tunable-parameter table, the overlay editor and applying a tune](garage-tuning-the-tunable-parameter-table-the-overlay-editor.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
@@ -53,6 +52,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Assets and file formats
 
 - [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
+- [Event paths: bracket records, event\_goal children and the cleared/reached flags](event-paths-bracket-records-event-goal-children-and-the-clea.md)
 - [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
 
 ## How it was built

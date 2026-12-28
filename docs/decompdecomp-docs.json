@@ -1231,18 +1231,22 @@
   },
   "event-paths-bracket-records-event-goal-children-and-the-clea": {
    "title": "Event paths: bracket records, event_goal children and the cleared/reached flags",
-   "topic": "mechanics",
+   "topic": "formats",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/event-paths-bracket-records-event-goal-children-and-the-clea.md",
-   "updated_at": 1798467601.3709424,
+   "updated_at": 1798468221.2005055,
    "open_to_agents": true,
-   "sha256": "bf8797828a1ce6f7e480269f9762f3f516e1a61d1d8e0b4e7f3bae7d4f444185",
+   "sha256": "bc58fa98053961817485b12710eb59f3f981209086e5e73e16c78f12d2c00a49",
    "cites": {
     "fillContestEvent": {
      "code": "",
      "matched": true
     },
     "findContestEvent": {
+     "code": "",
+     "matched": true
+    },
+    "findDifficultyByName": {
      "code": "",
      "matched": true
     },

@@ -16,27 +16,29 @@ type name is `"bracket"` it appends a record of stride **0x1F4** to the table an
 record over it and shrinking the count (the `volatile` count field is what makes MWCC keep that
 store/load order).
 
-[loadBracketRecord](../src/auto/text_8027AD4C_.c "[[loadBracketRecord]]") fills one record from the item's attributes and children:
+[loadBracketRecord](../src/auto/text_8027AD4C_.c "[[loadBracketRecord]]") fills one record from the item's attributes and children
+(`BRACKET_OFF_*` macros in `src/auto/text_8027AD4C_.c`):
 
-| offset | contents |
-|---|---|
-| +0x04 | valid flag (returned to the loader) |
-| +0x08 | the value-file item |
-| +0x0C | the item's `"identifier"` value |
-| +0x10 | the item's `"bracket_name"` value — the bracket id used by the queries below |
-| +0x14 | [getContestContextValue](../src/auto/text_8027AD4C_.c "[[getContestContextValue]]") at load time |
-| +0x18 | pointer to the goal list, entries of **0x3C** bytes |
-| +0x1C | goal count (`volatile`) |
-| +0x18C | status text buffer, 0x64 bytes, filled by [getEventPathStatusText](../src/auto/text_8027AD4C_.c "[[getEventPathStatusText]]") |
-| +0x1F0 | bracket cleared |
-| +0x1F1 | bracket reached |
-| +0x1F2 | every goal's own `check()` returned true |
-| +0x1F3 | the bracket has an unlock difficulty |
+| offset | macro | contents |
+|---|---|---|
+| +0x04 | `BRACKET_OFF_VALID` | valid flag (returned to the loader) |
+| +0x08 | `BRACKET_OFF_ITEM` | the value-file item |
+| +0x0C | `BRACKET_OFF_IDENTIFIER` | the item's `"identifier"` value |
+| +0x10 | `BRACKET_OFF_NAME` | the item's `"bracket_name"` value — the bracket id used by the queries below |
+| +0x14 | `BRACKET_OFF_CONTEXT` | [getContestContextValue](../src/auto/text_8027AD4C_.c "[[getContestContextValue]]") at load time |
+| +0x18 | `BRACKET_OFF_GOAL_LIST` | pointer to the goal list, entries of **0x3C** bytes (`GOAL_ENTRY_SIZE`) |
+| +0x1C | `BRACKET_OFF_GOAL_COUNT` | goal count (`volatile`) |
+| +0x18C | `BRACKET_OFF_STATUS_TEXT` | status text buffer, 0x64 bytes, filled by [getEventPathStatusText](../src/auto/text_8027AD4C_.c "[[getEventPathStatusText]]") |
+| +0x1F0 | `BRACKET_OFF_CLEARED` | bracket cleared |
+| +0x1F1 | `BRACKET_OFF_REACHED` | bracket reached |
+| +0x1F2 | `BRACKET_OFF_ALL_GOALS_MET` | every goal's own `check()` returned true |
+| +0x1F3 | `BRACKET_OFF_UNLOCKED` | the bracket has an unlock difficulty |
 
-The attribute names are read from one string pool (`lbl_80347A50`): `+0xCC` = `"difficulty"`,
-`+0xE0` = `"bracket_name"`, `+0xF0` = `"identifier"`; the pool also holds `"event_goal"` at +0
-and `"contest_name"` at +0xC. If the item has a `"difficulty"` attribute and
-[getContestContextValue](../src/auto/text_8027AD4C_.c "[[getContestContextValue]]") is below that difficulty index, the record is marked invalid before
+The attribute names are read from one string pool, `gEventPathStringPool` (formerly
+`lbl_80347A50`): `+0xCC` = `"difficulty"`, `+0xE0` = `"bracket_name"`, `+0xF0` = `"identifier"`
+(the `ATTR_OFF_*` macros); the pool also holds `"event_goal"` at +0 and `"contest_name"` at
++0xC. If the item has a `"difficulty"` attribute and [getContestContextValue](../src/auto/text_8027AD4C_.c "[[getContestContextValue]]") is below that
+difficulty index (as resolved by [findDifficultyByName](../src/auto/text_80204AA4_.c "[[findDifficultyByName]]")), the record is marked invalid before
 anything else is read.
 
 ## Goals are "event_goal" children
