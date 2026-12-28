@@ -8,7 +8,7 @@ extern int sLodIndexFmt;
 extern int sWheelPoolTag;
 extern int wheelmod_key_model;
 extern int sDistKey;
-extern float lbl_80562F28;
+extern float sFiveHundredF;
 extern float sNullF;
 extern float sUnitF;
 extern int __cntlzw(unsigned int);
