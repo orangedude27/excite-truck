@@ -22998,28 +22998,32 @@ void RFCOMM_QoSViolationInd_800911DC(void) {
      * QoS violations, so it does nothing. */
 }
 
-void RFCOMM_DisconnectInd(u16 arg0, s32 arg1) {
+void RFCOMM_DisconnectInd(u16 lcid, s32 result) {
+    /* L2CAP disconnect indication for LCID: look up the port's multiplexer
+     * control block, answer the peer with L2CA_DisconnectRsp when the local
+     * side initiated (result), then dispatch the disconnect event (0xE) to
+     * the MX state machine, tracing misses by log level. */
     register char *messages = rfcLcidTraceStrs;
-    s32 temp_r0 = arg0 - 0x40;
+    s32 temp_r0 = lcid - 0x40;
     void *var_r30;
 
     if (temp_r0 >= 0xA) {
         if (lbl_803C4828[0x414] >= 1)
-            bteLogMsg1(0x90000, messages, arg0);
+            bteLogMsg1(0x90000, messages, lcid);
         var_r30 = 0;
     } else {
         var_r30 = *(void **)((u8 *)&lbl_803C4828 + temp_r0 * 4 + 0x3C);
-        if (var_r30 && *(u16 *)((u8 *)var_r30 + 0x68) != arg0) {
+        if (var_r30 && *(u16 *)((u8 *)var_r30 + 0x68) != lcid) {
             if (lbl_803C4828[0x414] >= 2)
-                bteLogMsg2(0x90001, messages + 0x1C, arg0, *(u16 *)((u8 *)var_r30 + 0x68));
+                bteLogMsg2(0x90001, messages + 0x1C, lcid, *(u16 *)((u8 *)var_r30 + 0x68));
             var_r30 = 0;
         }
     }
-    if (arg1)
-        L2CA_DisconnectRsp(arg0);
+    if (result)
+        L2CA_DisconnectRsp(lcid);
     if (!var_r30) {
         if (lbl_803C4828[0x414] >= 2)
-            bteLogMsg1(0x90001, messages + 0xA8, arg0);
+            bteLogMsg1(0x90001, messages + 0xA8, lcid);
     } else {
         rfcMxSmExecute(var_r30, 0xE, 0);
     }
