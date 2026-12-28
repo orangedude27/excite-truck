@@ -26093,7 +26093,7 @@ BOOLEAN SDP_AddAttribute(UINT32 handle, UINT16 attr_id, UINT8 attr_type,
     return FALSE;
 }
 
-extern char lbl_80319FCC[];
+extern char sSdpAddUuidSequenceStr[];
 /* Builds a data element sequence of 16-bit UUIDs and adds it as an SDP
  * attribute, stopping early with a trace warning if the buffer would overflow. */
 BOOLEAN SDP_AddUuidSequence(UINT32 handle, UINT16 attr_id, UINT16 num_uuids, UINT16 *p_uuids) {
@@ -26110,7 +26110,7 @@ BOOLEAN SDP_AddUuidSequence(UINT32 handle, UINT16 attr_id, UINT16 num_uuids, UIN
 
         if ((p - buff) > max_len) {
             if (btcb[0x4630] >= 2) {
-                bteLogMsg2(0xA0001, lbl_80319FCC, uuidIndex, num_uuids);
+                bteLogMsg2(0xA0001, sSdpAddUuidSequenceStr, uuidIndex, num_uuids);
             }
             break;
         }

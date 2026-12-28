@@ -4093,7 +4093,7 @@ extern void *sdp_find_attribute(void *record, u32 firstId, u32 lastId);
 
 extern char sSdpAddAttributeStr[];
 
-extern char lbl_80319FCC[];
+extern char sSdpAddUuidSequenceStr[];
 
 extern char lbl_8031A000[];
 

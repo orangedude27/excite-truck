@@ -4002,7 +4002,7 @@ tSDP_RECORD *sdp_db_service_search(tSDP_RECORD *p_startRecord, tSDP_UUID_SEQ *p_
 
 extern char sSdpAddAttributeStr[];
 
-extern char lbl_80319FCC[];
+extern char sSdpAddUuidSequenceStr[];
 
 
 extern char lbl_8031A000[];

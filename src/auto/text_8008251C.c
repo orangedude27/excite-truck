@@ -4163,7 +4163,7 @@ extern BOOLEAN SDP_AddAttribute(UINT32 handle, UINT16 attr_id, UINT8 attr_type,
                           UINT32 attr_len, UINT8 *p_val);
 
 
-extern char lbl_80319FCC[];
+extern char sSdpAddUuidSequenceStr[];
 extern BOOLEAN SDP_AddUuidSequence(UINT32 handle, UINT16 attr_id, UINT16 num_uuids, UINT16 *p_uuids);
 
 
