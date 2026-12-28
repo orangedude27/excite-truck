@@ -6090,7 +6090,11 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
 #pragma push
 #pragma small_data off
 __declspec(section ".data") extern s32 sMeshShapeVtable;
-extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* 'PMSh' mesh-shape constructor: stores the transform (+0xC) and owner (+0x08), the
+   'PMSH' tag, the usual 1.0/1.0/100 defaults, installs sMeshShapeVtable, loads the
+   track mesh named by meshPath and derives minBound/maxBound from its vertices.
+   Returns the shape. */
+extern "C" void *fn_801A3DAC(void *shape, s32 transform, s32 meshPath, s32 owner) {
     struct MeshVec {
         f32 x, y, z;
         MeshVec() {}
@@ -6098,22 +6102,22 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     };
     struct TrackMesh {
         u8 pad0[0x08];
-        MeshVec *verts;
-        s32 numVerts;
+        MeshVec *verts;   /* +0x08 */
+        s32 numVerts;     /* +0x0C */
     };
     struct MeshShape {
-        void *vtable;
-        s32 unk08;
-        s32 unk04;
-        s32 unk0C;
-        f32 unk10;
-        f32 unk14;
-        s32 tag;
-        s32 unk1C;
-        s32 unk20;
-        TrackMesh *mesh;
-        MeshVec minBound;
-        MeshVec maxBound;
+        void *vtable;         /* +0x00 */
+        s32 zero04;           /* +0x04 */
+        s32 owner;            /* +0x08 */
+        s32 transform;        /* +0x0C */
+        f32 radius;           /* +0x10 */
+        f32 factor;           /* +0x14 */
+        s32 tag;              /* +0x18 */
+        s32 zero1C;           /* +0x1C */
+        s32 segmentCount;     /* +0x20 */
+        TrackMesh *mesh;      /* +0x24 */
+        MeshVec minBound;     /* +0x28 */
+        MeshVec maxBound;     /* +0x34 */
         static inline f32 minF(f32 a, f32 b) {
             return a < b ? a : b;
         }
@@ -6135,17 +6139,17 @@ extern "C" void *fn_801A3DAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             );
         }
     };
-    MeshShape *self = (MeshShape *)arg0;
-    self->unk0C = arg1;
+    MeshShape *self = (MeshShape *)shape;
+    self->transform = transform;
     self->tag = 0x504D5348;
-    self->unk04 = arg3;
-    self->unk08 = 0;
-    self->unk10 = 1.0f;
-    self->unk14 = 1.0f;
-    self->unk20 = 100;
-    self->unk1C = 0;
+    self->owner = owner;
+    self->zero04 = 0;
+    self->radius = 1.0f;
+    self->factor = 1.0f;
+    self->segmentCount = 100;
+    self->zero1C = 0;
     self->vtable = &sMeshShapeVtable;
-    self->mesh = (TrackMesh *)loadTrackMesh((void *)arg2);
+    self->mesh = (TrackMesh *)loadTrackMesh((void *)meshPath);
     self->maxBound = self->mesh->verts[0];
     self->minBound = self->maxBound;
     for (s32 i = 1; i < self->mesh->numVerts; i++) {
