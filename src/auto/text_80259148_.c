@@ -1394,7 +1394,7 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
 
 extern float lbl_802FA628[5];
 extern char lbl_80345218[];
-extern float sRowValueScale, lbl_80563B1C, lbl_80563B20, lbl_80563B24, lbl_80563B28, lbl_80563B2C, lbl_80563B30, lbl_8055F39C;
+extern float sRowValueScale, sHalfScale, lbl_80563B20, lbl_80563B24, lbl_80563B28, lbl_80563B2C, lbl_80563B30, lbl_8055F39C;
 extern void *getCurrentUIContext(void);
 extern void identityPointerSource(void);
 extern void copyNineWords(void *, const void *);
@@ -1447,8 +1447,8 @@ void fn_8025AE18(void *arg0) {
     } else {
         float temp;
         t = sRowValueScale * values.v[index - 1];
-        size = t * lbl_80563B1C;
-        ratio = size / sinSingle(lbl_80563B1C * lbl_8055F39C);
+        size = t * sHalfScale;
+        ratio = size / sinSingle(sHalfScale * lbl_8055F39C);
         temp = lbl_80563B20 + size;
         size = temp;
         camera = (char *)DrawList_getCurrentMatrix();
@@ -1486,13 +1486,13 @@ void fn_8025AE18(void *arg0) {
 extern double sin(double);
 typedef unsigned int u32;
 typedef float f32;
-extern f32 lbl_80563B1C;
-/* Return the midpoint of two adjacent floats: values[0] + (values[1] - values[0]) * 0.5, where lbl_80563B1C is the constant 0.5. */
+extern f32 sHalfScale;
+/* Return the midpoint of two adjacent floats: values[0] + (values[1] - values[0]) * 0.5, where sHalfScale is the constant 0.5. */
 /* Return the midpoint of two adjacent floats: values[0] + (values[1] - values[0]) * 0.5. */ f32 midpointOfTwoFloats(void *pair) {
     f32 *values = (f32 *)pair;
     f32 delta = values[1] - values[0];
     f32 midpoint = values[0];
-    midpoint += delta * lbl_80563B1C;
+    midpoint += delta * sHalfScale;
     return midpoint;
 }
 
