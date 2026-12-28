@@ -21947,7 +21947,7 @@ void PORT_StartCnf(void *mux_id, u16 status) {
         rfc_check_mcb_active(mux_id);
 }
 
-void PORT_StartInd(void *arg0) {
+void PORT_StartInd(void *p_port) {
     /* RFCOMM port indication: trace and answer start request based on port/MCB slot availability. */
     extern char lbl_803192B0[];
     extern void bteLogMsg0(u32, void *);
@@ -21959,12 +21959,12 @@ void PORT_StartInd(void *arg0) {
     }
     for (i = 0, entry = lbl_803C4828 + 0x68; i < 5; i++, entry += 0xA4) {
         void *current = *(void **)(entry + 0x6C);
-        if (current == 0 || current == arg0) {
-            rfcommStartRsp(arg0, 0);
+        if (current == 0 || current == p_port) {
+            rfcommStartRsp(p_port, 0);
             return;
         }
     }
-    rfcommStartRsp(arg0, 1);
+    rfcommStartRsp(p_port, 1);
 }
 
 void PORT_ParNegInd(void *mcb, u8 dlci, u16 mtu, u8 mode, u8 param) {
