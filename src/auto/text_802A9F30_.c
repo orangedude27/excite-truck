@@ -571,7 +571,7 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
     DrawList_RestoreNormalMode();
 }
 #pragma pop
-/* Reserved per-object draw step in the stunt-car effect pass: drawCarEffects calls it between the air-stream trail (drawAirStreamTrail) and the entry-puff quads (fn_802AAF04) for every object, but it draws nothing in this build. */ void reservedCarEffectDrawStep(int drawList, int entry, int object) {}
+/* Reserved per-object draw step in the stunt-car effect pass: drawCarEffects calls it between the air-stream trail (drawAirStreamTrail) and the entry-puff quads (drawEntryPuffs) for every object, but it draws nothing in this build. */ void reservedCarEffectDrawStep(int drawList, int entry, int object) {}
 
 extern int lbl_8055CC64;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, sUnity;
@@ -582,7 +582,7 @@ extern __declspec(section ".sdata2") const double lbl_80564A40;
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void fn_802AAF04(int arg0, int arg1, int arg2)
+void drawEntryPuffs(int arg0, int arg1, int arg2)
 {
   extern void DrawList_ResetAndBeginMode2(int);
   extern void beginDrawListPass(int);
@@ -993,7 +993,7 @@ check:
     extern int DrawList_getCurrentMatrix(void);              /* current draw list */
     extern void drawAirStreamTrail(int, int, int);    /* draw the air-stream trail (airstrm.tex) */
     extern void reservedCarEffectDrawStep(int, int, int);    /* reserved draw step (empty) */
-    extern void fn_802AAF04(int, int, int);    /* draw the entry-puff quads (entrypuff.tex) */
+    extern void drawEntryPuffs(int, int, int);    /* draw the entry-puff quads (entrypuff.tex) */
     extern int gCarEffectEntries;                   /* base of per-object effect entries (stride 0x108) */
     int count = getTrackCount();
     int drawList = DrawList_getCurrentMatrix();
@@ -1003,7 +1003,7 @@ check:
         int entry = gCarEffectEntries + i * 0x108;
         drawAirStreamTrail(drawList, entry, object);
         reservedCarEffectDrawStep(drawList, entry, object);
-        fn_802AAF04(drawList, entry, object);
+        drawEntryPuffs(drawList, entry, object);
     }
 }
 
