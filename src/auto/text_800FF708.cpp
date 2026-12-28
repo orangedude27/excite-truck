@@ -45,7 +45,7 @@ extern "C" void OSUnlockMutex(void *);
 extern "C" void *MEMAdjustFrmHeap(void *, void *);
 #pragma push
 #pragma small_data off
-extern u8 lbl_80326F98[], lbl_80326F74[], lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], sndTaskManagerCppFile[], lbl_80326E70[];
+extern u8 lbl_80326F98[], lbl_80326F74[], lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], sndTaskManagerCppFile[], utHeapHandleAssertMsg[];
 #pragma pop
 extern double __ieee754_pow(double, double);
 extern "C" double powThunk(double, double);
@@ -204,7 +204,7 @@ void nw4hbm::snd::detail::TaskManager::AppendTask(
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8Iterator(void *, void *);
 extern "C" void *MEMAdjustFrmHeap(void *, void *);
 extern "C" void OSRestoreInterrupts(u32);
-extern u8 lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], sndTaskManagerCppFile[], lbl_80326E70[];
+extern u8 lbl_80326F38[], lbl_80326F14[], lbl_80326F68[], lbl_80326F44[], sndTaskManagerCppFile[], utHeapHandleAssertMsg[];
 #pragma opt_common_subs off
 #pragma use_lmw_stmw off
 
