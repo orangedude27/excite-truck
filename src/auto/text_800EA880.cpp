@@ -173,7 +173,7 @@ extern "C" int AllocVoice__Q46nw4hbm3snd6detail9AxManagerFiiiPFPQ46nw4hbm3snd6de
 extern "C" char lbl_80322A30[];
 extern "C" char lbl_80322A0C[];
 extern "C" char lbl_80322A00[];
-extern "C" char lbl_803229DC[];
+extern "C" char sndChannelNullPtrAssertMsg2[];
 extern "C" char sndChannelNullPtrAssertMsg[];
 extern "C" char utLinkListHeader[];
 
@@ -191,7 +191,7 @@ extern "C" {
 extern char sndChannelCppFile[];
 extern char sndChannelNullPtrAssertMsg[];
 extern char utLinkListHeader[];
-extern char lbl_803229DC[];
+extern char sndChannelNullPtrAssertMsg2[];
 extern char lbl_80322A00[];
 extern char lbl_80322A0C[];
 extern char lbl_80322A30[];
@@ -209,7 +209,7 @@ extern void InitParam__Q46nw4hbm3snd6detail7ChannelFPFPQ46nw4hbm3snd6detail7Chan
 extern int __dt__Q46nw4hbm3snd6detail14ChannelManagerFv(int,int);
 extern char sndChannelNullPtrAssertMsg[];
 extern char utLinkListHeader[];
-extern char lbl_803229DC[];
+extern char sndChannelNullPtrAssertMsg2[];
 extern char lbl_80322A00[];
 extern char lbl_80322A0C[];
 extern char lbl_80322A30[];
