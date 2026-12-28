@@ -13,3 +13,7 @@ void initPiQuarterDefault55F7A0(void) {
     lbl_8055F7A0 = lbl_8056458C;
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80297D30_0)(void) = initPiQuarterDefault55F7A0;
+#pragma force_active reset
