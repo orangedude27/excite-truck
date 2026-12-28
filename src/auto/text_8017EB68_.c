@@ -2082,11 +2082,3 @@ int isThrottleActive(void *driver) {
 /* Return the driver interface's analog-steering flag (offset 0x344, controller status bit 0x10):
    when set, steering always uses the analog response curve instead of the digital path. */
 unsigned char getAnalogSteeringFlag(void *object) { return ((struct Di718 *)object)->flag344; }
-extern int isPhysicsReady(void);
-extern int isReplayMode(void);
-extern int isDebugModeEnabled(void);
-extern void RjoySetRumbleLevel(int, float, float);
-extern void rjoySetRumbleParamsNoop(int, float, float, float);
-extern void rjoySetAudioParamsNoop(int, float, float, float);
-extern float lbl_8055A334;
-extern float gSteerSmoothing;
