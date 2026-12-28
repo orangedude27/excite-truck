@@ -21773,7 +21773,7 @@ void l2cu_device_reset(void) {
     }
 }
 
-extern char lbl_803191D4[];
+extern char l2cuCreateConnScoActiveStr[];
 extern u8 lbl_80559080;
 extern u8 lbl_80559088;
 BOOLEAN l2cu_create_conn(void *arg0) {
@@ -21795,7 +21795,7 @@ BOOLEAN l2cu_create_conn(void *arg0) {
                     log_param = (u16)&lbl_80559080;
                 else
                     log_param = (u16)&lbl_80559088;
-                bteLogMsg1(0x80002, lbl_803191D4, log_param);
+                bteLogMsg1(0x80002, l2cuCreateConnScoActiveStr, log_param);
             }
 
             if (sco_active != 1 &&

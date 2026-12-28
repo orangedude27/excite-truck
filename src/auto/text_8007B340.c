@@ -3549,7 +3549,7 @@ extern void l2cu_save_our_cfg_qos(void *p_ccb, void *p_cfg);
 extern void l2cu_device_reset(void);
 
 
-extern char lbl_803191D4[];
+extern char l2cuCreateConnScoActiveStr[];
 extern u8 lbl_80559080;
 extern u8 lbl_80559088;
 extern BOOLEAN l2cu_create_conn(void *arg0);

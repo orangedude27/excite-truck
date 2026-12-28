@@ -3617,7 +3617,7 @@ extern char l2capNoBufConnReqStr[];
    negotiated QoS from a peer config response into the CCB's our_qos. */
 #define l2cu_save_peer_cfg_rsp_qos l2cu_save_cfg_qos
 
-extern char lbl_803191D4[];
+extern char l2cuCreateConnScoActiveStr[];
 extern u8 lbl_80559080;
 extern u8 lbl_80559088;
 
