@@ -11,7 +11,6 @@ namespace {
 using namespace nw4hbm;
 using namespace nw4hbm::lyt;
 
-// NOTE the misspelling of GetTextureFlipInfo
 TextureFlipInfo& GetTexutreFlipInfo(u8 textureFlip);
 
 void GetLTFrameSize(math::VEC2* pPt, Size* pSize, const math::VEC2& basePt, const Size& winSize,
