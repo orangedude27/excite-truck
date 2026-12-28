@@ -2655,7 +2655,7 @@ extern "C" void fn_8019684C(void) {
     fn_8019684C();
 }
 
-extern float lbl_80562160, lbl_805621A4, sStuckPushForce, lbl_8056225C;
+extern float lbl_80562160, lbl_805621A4, sStuckPushForce, sStalledPushForce;
 extern float sStuckPhaseLimits[2];
 extern void applyForceAtPoint(void *, float *, void *, float);
 extern void setCarGearDir(void *, int);
@@ -2747,7 +2747,7 @@ void updateStuckDriverState(void *arg0)
       setTruckFloat25E8(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
       {
         void *object = *((void **) (((char *) arg0) + 0x294));
-        float factor = lbl_8056225C;
+        float factor = sStalledPushForce;
         void *out;
         vecB[0] = (*((float *) (((char *) object) + 0x88))) * factor;
         vecB[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
