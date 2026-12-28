@@ -69,6 +69,15 @@
 //   (facts_to_write, pages_to_check). Next: keep polling claim_readable until
 //   it succeeds; if it still refuses after ~30min of wall time, the clock is
 //   behind expires_at and only a manual claim clear by the user unblocks.
+//   SESSION 1798478xxx (latest): get_candidate, get_function, get_assembly,
+//   release_function and compile_and_diff all still fail with "missing
+//   target_function"; claim_readable polled 3x, all refused, expires_at
+//   1798475238.033643 unchanged (no renewal — polling safe). Docs channels
+//   still empty (facts_to_write, pages_to_check). In-file ticksToSeconds
+//   source re-verified against comparison.json: bias-read-before-union-writes
+//   matches the target's hoisted lfd f2; still UNSCORED. Next: poll
+//   claim_readable until it succeeds, then score rev bcf5962e27109ce6244d
+//   vs the 89 baseline and release with notes.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
