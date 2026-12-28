@@ -3610,7 +3610,7 @@ extern "C" const char lbl_80320250[];
 extern "C" const char lbl_8032022C[];
 #pragma push
 #pragma pool_data on
-#pragma pool_strings on
+#pragma pool_strings off
 #pragma readonly_strings off
 extern "C" void AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane(void* arg0, void* arg1) {
     register void* iterator = (u8*)arg0 + 0x14;
