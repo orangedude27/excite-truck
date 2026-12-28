@@ -16,6 +16,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Car layout resources: loading, bone links, wheels and the resource list](car-layout-resources-loading-bone-links-wheels-and-the-resou.md)
 - [Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)](collision-shape-creation-ring-tube-sphr-box-polyvol.md)
 - [Contest high-score records: the stat-record table, lookup and ranking](contest-high-score-records-the-stat-record-table-lookup-and.md)
+- [Detached wheel mods: the wheel class .val, the record pool and the LOD tables](detached-wheel-mods-the-wheel-class-val-the-record-pool-and.md)
 - [Draw-list renderer: view matrix, viewport, projection, render modes, mrDrawList pool](draw-list-renderer-view-matrix-viewport-projection-render-mo.md)
 - [DVD drive error handling: the \_\_ErrorInfo ring, DI status dispatch and the retry/motor/cover paths](dvd-drive-error-handling-the-errorinfo-ring-di-status-dispat.md)
 - [Game USB device library (IUSB)](game-usb-device-library-iusb.md)
