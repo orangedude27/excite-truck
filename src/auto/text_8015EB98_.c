@@ -6,14 +6,14 @@ extern void fn_8000D838(void *);
 extern int __register_global_object(void *, void *, void *);
 extern unsigned char sBonusListenerDtorRecord, bonusListenerList[16], lbl_8042FD28[];
 extern void destroyBonusListenerList(void);
-extern int lbl_8055E288;
+extern int sBonusListenerSentinel;
 #pragma scheduling invalid_target
 // Global constructor for callback/list object bonusListenerList: initializes sBonusListenerDtorRecord,
-// sets sentinel lbl_8055E288, sets up inline storage {data,count,capacity}, and registers
+// sets sentinel sBonusListenerSentinel, sets up inline storage {data,count,capacity}, and registers
 // destructor destroyBonusListenerList via __register_global_object.
 /* Global ctor: links a static dtor record, stamps sentinel 0x7F000000, sets bonusListenerList to {inline items,count=0,capacity=8} and registers its destructor */ void initializeBonusListenerList(void) {
     fn_8000D838(&sBonusListenerDtorRecord);
-    lbl_8055E288 = 0x7F000000;
+    sBonusListenerSentinel = 0x7F000000;
     *(void **)&bonusListenerList = (char *)&bonusListenerList + 12;
     *(int *)((char *)&bonusListenerList + 8) = 8;
     *(int *)((char *)&bonusListenerList + 4) = 0;
