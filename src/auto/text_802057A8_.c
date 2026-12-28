@@ -176,7 +176,7 @@ extern double lbl_805631B0;
     }
 }
 #pragma pop
-extern int lbl_802F9D90[4];
+extern int bandYRatios[4];
 #pragma push
 #pragma use_lmw_stmw off
 #pragma processor 750
@@ -208,7 +208,7 @@ void drawSplitScreenCenterBands(void)
       int x2;
       int x3;
     } FourInts;
-    *((FourInts *) rawr) = *((FourInts *) lbl_802F9D90);
+    *((FourInts *) rawr) = *((FourInts *) bandYRatios);
   }
   f0 = 1.5f * f3;
   off[0] = f0;
