@@ -5,11 +5,11 @@ extern void __register_global_object(void* p, void* dtor, void* allocator);
 #include <types.h>
 extern void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FF9B8(void*, s32);
 extern u8 lbl_8041D4A0[];
-extern u8 lbl_8041D4AC[];
+extern u8 sWavePlayerList[];
 
 /* The static nw4hbm::snd::MemorySoundArchive and the node the PowerPC C++ runtime
  * uses to chain it into its global-destructor list (__register_global_object). */
-#define gSoundArchive       lbl_8041D4AC
+#define gSoundArchive       sWavePlayerList
 #define gSoundArchiveRegNode lbl_8041D4A0
 
 /* Byte offsets of the LinkListImpl sentinel at the head of the archive. mNext

@@ -34,7 +34,7 @@ extern u8 lbl_803274C0[];
 extern u8 lbl_8032749C[];
 extern u8 utLinkListHeaderNode[];
 extern u8 utPointerNullAssertMsg[];
-extern u8 lbl_8041D4AC[];
+extern u8 sWavePlayerList[];
 #pragma pop
 extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(void *, void *);
 
@@ -823,7 +823,7 @@ extern "C" void Stop__Q36nw4hbm3snd10WavePlayerFv(void *arg0) {
             Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_803274C0, 0x233,
                                          (const char *)lbl_8032749C);
         Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(
-            lbl_8041D4AC, (u8 *)arg0 + 0x94);
+            sWavePlayerList, (u8 *)arg0 + 0x94);
         ((WavePlayer *)arg0)->inList = 0;
     }
     {
@@ -1097,15 +1097,15 @@ extern u8 utNullPointerMsgP[], utLinkListHeaderIterator[], utNodeNullAssertMsg[]
 #pragma use_lmw_stmw off
 extern "C" void detail_UpdateBufferAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void *arg0)
 {
-  extern u8 lbl_8041D4AC[];
-  void **node = (void **) (*(void **) (lbl_8041D4AC + 4));
+  extern u8 sWavePlayerList[];
+  void **node = (void **) (*(void **) (sWavePlayerList + 4));
   void *entry;
   void *player;
   void **new_var;
   void *wave;
   void *list;
   int i;
-  void **end = (void **) (lbl_8041D4AC + 4);
+  void **end = (void **) (sWavePlayerList + 4);
   goto check_player;
   player_loop:
   entry = node;
@@ -1203,7 +1203,7 @@ extern u8 utNullPointerMsgP[];
 extern u8 utLinkListHeaderIterator[];
 extern u8 sndWavePlayerCppFile[];
 extern u8 sndPlayerListNotEmptyAssertMsg[];
-extern u8 lbl_8041D4AC[];
+extern u8 sWavePlayerList[];
 #pragma pop
 extern "C" void applyVoiceParams(void *);
 #pragma push
@@ -1211,7 +1211,7 @@ extern "C" void applyVoiceParams(void *);
 #pragma pop
 #pragma use_lmw_stmw off
 extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FF824(void) {
-#define seqPlayerList lbl_8041D4AC   /* nw4hbm::snd::detail::SeqPlayer list */
+#define seqPlayerList sWavePlayerList   /* nw4hbm::snd::detail::SeqPlayer list */
 #define linkListH utLinkListHeaderIterator       /* "LinkList.h" */
 #define nullPointerMsg utNullPointerMsgP  /* "NW4HBM:Pointer must not be NULL (p)" */
 
@@ -1239,7 +1239,7 @@ extern "C" void UpdateAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv_800FF824(void
  * Each list node sits at +0x94 inside its player, so the player is 0x94 bytes
  * before the node; the list's own node ends the walk. */
 extern "C" void detail_StopAllPlayers__Q36nw4hbm3snd10WavePlayerFv(void) {
-    #define wavePlayerList lbl_8041D4AC   /* nw4hbm::snd::detail::WavePlayer list */
+    #define wavePlayerList sWavePlayerList   /* nw4hbm::snd::detail::WavePlayer list */
     #define linkListH utLinkListHeaderIterator        /* "LinkList.h" */
     #define nullPointerMsg utNullPointerMsgP   /* "NW4HBM:Pointer must not be NULL (p)" */
     #define wavePlayerCpp sndWavePlayerCppFile    /* "snd_WavePlayer.cpp" */
