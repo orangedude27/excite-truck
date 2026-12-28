@@ -1435,6 +1435,8 @@ u8 wudSyncTick(void) {
 }
 #pragma use_lmw_stmw off
 s32 wudSyncBtDeviceInfo(void) {
+int __repair_literal;
+
     s32 status;
     BOOL interrupts;
     register u8 *device_info;
@@ -1461,7 +1463,9 @@ s32 wudSyncBtDeviceInfo(void) {
     do {
         interrupts = OSDisableInterrupts();
         idx = (u8)index;
-        if (idx < 0) goto high_record;
+__repair_literal = 0;
+
+        if (idx < __repair_literal) goto high_record;
         if (idx >= 0xA) goto high_record;
         record = (void *) ((idx * 0x60 + 0x64) + (s32) device_info);
         goto selected_record;
@@ -17589,19 +17593,19 @@ clear_entry:
     return 0;
 }
 #pragma pop
-u8 HID_HostOpenDev(u32 arg0) {
+u8 HID_HostOpenDev(u32 dev_handle) {
     /* Open a registered HID host device by handle and initiate its connection. */
     u8 *entry = hidHostCb;
     s32 offset;
     if (entry[0x400] == 0)
         return 1;
-    if (arg0 > 0x10 || ((offset = arg0 * 0x34), entry[offset] == 0))
+    if (dev_handle > 0x10 || ((offset = dev_handle * 0x34), entry[offset] == 0))
         return 5;
     entry += offset;
     if (entry[0xA] != 0)
         return 10;
     entry[0xC] = 1;
-    return hidh_conn_initiate(arg0);
+    return hidh_conn_initiate(dev_handle);
 }
 
 #pragma push
