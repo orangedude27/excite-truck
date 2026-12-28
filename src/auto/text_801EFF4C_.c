@@ -44,10 +44,11 @@ typedef struct {
     unsigned char padding_41[3];
 } Fn801F1B1CSource;
 
-extern void clearWheelEntryTable(int);
+extern void clearWheelEntryTable();
 /* Reset callback: reinitialize the record pool, then clear the fixed state buffer. */
 /* Reset callback: reinitialize the wheel mod pool (initWheelModPool), then clear the wheel entry table (clearWheelEntryTable); the alarm argument is unused. */ void resetWheelSubsystem(void *unused) {
-    clearWheelEntryTable(initWheelModPool(unused));
+    initWheelModPool();
+    clearWheelEntryTable();
 }
 
 /* Shutdown: panic if any wheel-entry slot is still allocated, then free the wheel-mod records. */
