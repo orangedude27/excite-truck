@@ -71,7 +71,7 @@ void initTruckLights(void)
   truckGlowTextureRef = RegisterTextureByName("glowz.tex", 0);
   if ((*((unsigned char *)getWeatherState() + 4) != 0) || (*((int *)getWeatherState()) == 1))
   {
-          int trackIndex;
+      int trackIndex;
       int effectEntry;
       int effectKey;
       char *truck = truckLightQueue;
