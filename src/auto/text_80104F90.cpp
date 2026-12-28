@@ -41,7 +41,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void
 extern "C" int clearChannelCallback(void *);
 extern "C" const char lbl_80328178[];
 extern "C" const char lbl_8032818C[];
-extern "C" unsigned char lbl_8041D4E0[];
+extern "C" unsigned char sCharWriterTexCache[];
 // Panic strings of the second nw4hbm "ut" library copy (built from ut_CharWriter.cpp).
 #define UT_CHARWRITER_CPP lbl_80328178 /* "ut_CharWriter.cpp" */
 #define UT_PTR_ERROR_MSG lbl_8032818C  /* "NW4HBM:Pointer Error\nthis(=%p) is not valid pointer." */
@@ -311,8 +311,8 @@ nw4hbm::ut::CharWriter::CharWriter() {
     *(self + 0x43) = 0;
     *(float *)(self + 0x44) = 0.0f;
     *(int *)(self + 0x48) = 0;
-    (*(int *)((signed char *)(&lbl_8041D4E0) + (0))) = 0xFF;
-    (*(int *)((signed char *)(&lbl_8041D4E0) + (4))) = 0;
+    (*(int *)((signed char *)(&sCharWriterTexCache) + (0))) = 0xFF;
+    (*(int *)((signed char *)(&sCharWriterTexCache) + (4))) = 0;
     if (addrHi != 0x80000000U && (addr & 0xFF800000U) != 0x81000000U) valid8100 = 0;
     if (valid8100 == 0 && (addr & 0xF8000000U) != 0x90000000U) valid9000 = 0;
     if (valid9000 == 0 && addrHi != 0xC0000000U) validC000 = 0;
@@ -693,7 +693,7 @@ void nw4hbm::ut::CharWriter::PrintGlyph(float x, float y, float z, const Glyph &
     if (top1 == 0x80000000U || ((unsigned int)g & 0xFF800000U) == 0x81000000U || ((unsigned int)g & 0xF8000000U) == 0x90000000U || top1 == 0xC0000000U || ((unsigned int)g & 0xFF800000U) == 0xC1000000U || ((unsigned int)g & 0xF8000000U) == 0xD0000000U || ((unsigned int)g & 0xFFFFC000U) == 0xE0000000U) ok1 = 1;
     if (ok1 == 0) Panic__Q26nw4hbm2dbFPCciPCce(base, 0x4A9, base + 0x210, g);
     TexCache tex;
-    TexCache *cache = (TexCache *)lbl_8041D4E0;
+    TexCache *cache = (TexCache *)sCharWriterTexCache;
     int diff = 0;
     tex.a = 0; tex.b = *(unsigned int *)g; tex.c = *(int *)(self + 0x38); tex.d = *(int *)(self + 0x3C);
     if (tex.a != cache->a || tex.b != cache->b || tex.c != cache->c || tex.d != cache->d) diff = 1;
