@@ -149,63 +149,63 @@ extern char sPathClientTag[];
 void *pathmanFindPaths(const char *pathName, const char *itemName) {
 #pragma push
 #pragma scheduling 603
-    char *matches[512];
-    int i;
+    char *entries[512];
+    int idx;
     int matchAll;
-    char *pathEntry;
+    char *entry;
     void *pathMan;
-    int matchCount;
-    char *group;
+    int count;
+    char *client;
 
     pathMan = gPathManInstance;
-    matchCount = 0;
+    count = 0;
     matchAll = strcmp(pathName, sPathWildcard) == 0;
-    pathEntry = (char *)pathMan + 8;
-    for (i = 0; i < *(int *)((char *)pathMan + 0x5808); i++) {
+    entry = (char *)pathMan + 8;
+    for (idx = 0; idx < *(int *)((char *)pathMan + 0x5808); idx++) {
         if (matchAll == 0) {
-            if (strcmp(pathEntry, pathName) != 0) goto next;
+            if (strcmp(entry, pathName) != 0) goto next;
         }
-        if (catalogContainsName((char **)*(void **)((char *)pathEntry + 0x28), itemName) != 0) {
-            matches[matchCount++] = pathEntry;
+        if (catalogContainsName((char **)*(void **)((char *)entry + 0x28), itemName) != 0) {
+            entries[count++] = entry;
         }
     next:
-        pathEntry += 0x2C;
+        entry += 0x2C;
     }
-    group = 0;
-    if (matchCount > 0) {
-        unsigned char c;
-        int len;
-        unsigned char *dst;
-        unsigned char *src;
-        group = operatorNew(0x20, sPathmanDebugStrings);
-        if (group != 0) {
-            *(void **)group = sPathManClientVTable;
-            dst = (unsigned char *)group + 0x10;
-            src = (unsigned char *)itemName;
-            len = 0x10;
-            *(int *)((char *)group + 0xC) = matchCount;
+    client = 0;
+    if (count > 0) {
+        unsigned char ch;
+        int nameLen;
+        unsigned char *dstName;
+        unsigned char *itemNameCopy;
+        client = operatorNew(0x20, sPathmanDebugStrings);
+        if (client != 0) {
+            *(void **)client = sPathManClientVTable;
+            dstName = (unsigned char *)client + 0x10;
+            itemNameCopy = (unsigned char *)itemName;
+            nameLen = 0x10;
+            *(int *)((char *)client + 0xC) = count;
             goto copy_body;
         copy_check:
-            len--;
-            if (len > 0) goto copy_body;
-            dst[-1] = 0;
+            nameLen--;
+            if (nameLen > 0) goto copy_body;
+            dstName[-1] = 0;
             goto copied;
         copy_body:
-            c = *src++;
-            *dst++ = c;
-            if ((signed char)c != 0) goto copy_check;
+            ch = *itemNameCopy++;
+            *dstName++ = ch;
+            if ((signed char)ch != 0) goto copy_check;
         copied:
-            *(int *)((char *)group + 8) = 0;
-            *(void **)((char *)group + 4) = (void *)operatorNewArray(*(int *)((char *)group + 0xC) * 4, sPathClientTag);
+            *(int *)((char *)client + 8) = 0;
+            *(void **)((char *)client + 4) = (void *)operatorNewArray(*(int *)((char *)client + 0xC) * 4, sPathClientTag);
         }
         {
-            struct { int k; } s;
-            for (s.k = 0; s.k < matchCount; s.k++) {
-                (*(void ***)((char *)group + 4))[(*(int *)((char *)group + 8))++] = matches[s.k];
+            struct { int k; } counter;
+            for (counter.k = 0; counter.k < count; counter.k++) {
+                (*(void ***)((char *)client + 4))[(*(int *)((char *)client + 8))++] = entries[counter.k];
             }
         }
     }
-    return group;
+    return client;
 }
 
 #pragma scheduling on
