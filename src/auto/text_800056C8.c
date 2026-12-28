@@ -859,8 +859,7 @@ extern "C" s32 handlePlayerHudMessage(void *unusedSelf, s32 playerIndex, u32 mes
     case 1: if (drawAwardsStep() == 0) drawAwardsList(screen); return;
     }
 }
-/* Move a menu's selection index (at +0x10) by delta, clamped to the 0..2 range. */ void stepMenuSelection(void *menu, s32 delta) {
-    /* Move the menu's selection index (+0x10) by delta, clamping it to [0, 2]. */
+/* Move the menu's selection index (+0x10) by delta, clamping it to [0, 2]. */ void stepMenuSelection(void *menu, s32 delta) {
     s32 selection;
     selection = *(s32 *)((u8 *)menu + 0x10) + delta;
     *(s32 *)((u8 *)menu + 0x10) = selection;
