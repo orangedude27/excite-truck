@@ -15,7 +15,7 @@ typedef struct RotationAxis {
 #define ROTATION_AXIS_COUNT 6
 
 /* fn_8000D838 pushes this module's static record (tag byte at +0, next pointer at
- * +4) onto the list headed by lbl_8055D450. */
+ * +4) onto the list headed by gDtorChainHead. */
 extern void fn_8000D838(void *);
 /* __construct_array, the runtime's C++ array constructor (src/runtime/array.s):
  * calls ctor(element, 1) on each of `count` objects of `size` bytes. */

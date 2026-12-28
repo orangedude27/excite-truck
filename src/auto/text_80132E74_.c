@@ -7,7 +7,7 @@ extern void fn_8000D838(void *queue);
 #define RegisterStaticDtor fn_8000D838
 #define s_dtorRecord sModuleDtorRecord8055E058
     /* C++ static initializer (a .ctors entry): chain this module's
-     * static-destructor record onto the global list headed by lbl_8055D450. */
+     * static-destructor record onto the global list headed by gDtorChainHead. */
     RegisterStaticDtor(s_dtorRecord);
 #undef s_dtorRecord
 #undef RegisterStaticDtor

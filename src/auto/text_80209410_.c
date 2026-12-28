@@ -9,7 +9,7 @@ extern char kNoSoundMessageName[];
 void initNoSoundMessageModule(void) {
     /* __sinit_ thunk (registered in .ctors at 0x802ED380): hang this module's
      * static-destructor node (gNoSoundMessageDtorRecord) on the runtime's global chain via
-     * fn_8000D838 (tag 0x31, head at lbl_8055D450), then bring up the
+     * fn_8000D838 (tag 0x31, head at gDtorChainHead), then bring up the
      * "Sound:NoSound" lazy-lookup handle record at gNoSoundMessageRecord: key = the name
      * string kNoSoundMessageName, cached handle = none,
      * token = ~current generation counter (cacheGeneration). */

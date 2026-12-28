@@ -3,7 +3,7 @@
 
 /* The static-destructor record the compiler emits for a file-scope C++ object.
  * fn_8000D838 tags it '1' and links it onto the global chain whose head is
- * lbl_8055D450, so the object's destructor runs when the game exits. */
+ * gDtorChainHead, so the object's destructor runs when the game exits. */
 struct StaticDtorRecord {
     char tag;                        /* 0x00: '1' once registered */
     char pad01[3];

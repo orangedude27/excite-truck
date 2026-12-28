@@ -21,7 +21,7 @@ extern int lbl_804BE1F0[];
 /* Global list of the "umat-DLO-SetPlacer" objects buildMatListFromModel creates. */
 extern PtrTable gMaterialSetRegistry;
 /* This module's static-record (tag byte at +0, next pointer at +4) that
- * fn_8000D838 pushes onto the list headed by lbl_8055D450. */
+ * fn_8000D838 pushes onto the list headed by gDtorChainHead. */
 extern unsigned char lbl_8055F9A8;
 
 # pragma scheduling invalid_target

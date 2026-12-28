@@ -5,7 +5,7 @@ extern char lbl_8055FF10[4];
 extern void fn_8000D838(void *queue);
 /* .ctors entry: registers this unit's record lbl_8055FF10 (zeros at boot) with the
  * shared static-destructor registrar, which tags it and pushes it on the chain head
- * lbl_8055D450. */
+ * gDtorChainHead. */
 void registerStaticDtorRecord55FF10(void) {
 #define record55FF10 lbl_8055FF10
     fn_8000D838(record55FF10);

@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 /* Head of the global chain of static-destructor records. */
-#define gStaticDtorListHead lbl_8055D450
+#define gStaticDtorListHead gDtorChainHead
 extern void *gStaticDtorListHead;
 #pragma push
 #pragma scheduling invalid_target

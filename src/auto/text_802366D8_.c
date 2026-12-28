@@ -4,7 +4,7 @@
 #include <types.h>
 
 /* This module's static record -- tag byte 0x31 at +0, next pointer at +4 -- which
- * fn_8000D838 pushes onto the static-record list headed by lbl_8055D450. */
+ * fn_8000D838 pushes onto the static-record list headed by gDtorChainHead. */
 extern int lbl_8055F088;
 /* A record of the node-entry class findLayoutNode searches by name (+0x00) and type
  * (+0x04), 0x14 bytes wide: the name and three words, then the handle at +0x10,
@@ -13,7 +13,7 @@ extern int lbl_8055F088;
 extern unsigned int lbl_80498638[];
 /* The module's other static, brought up at 0x7F000000 (1.7e38 read as a float). */
 extern unsigned int lbl_8055F090;
-/* fn_8000D838: tag this record 0x31 and chain it first on the list at lbl_8055D450. */
+/* fn_8000D838: tag this record 0x31 and chain it first on the list at gDtorChainHead. */
 extern int fn_8000D838(int *);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
