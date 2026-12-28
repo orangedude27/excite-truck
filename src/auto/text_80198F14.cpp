@@ -2297,14 +2297,21 @@ extern "C" s32 intersectMovingLines(const Vec *p0, const Vec *v0, const Vec *p1,
   return 0;
 }
 
-s32 resolveCapsulePairContact(void* arg0, void* arg1, s32 clamp, void* arg3) {
+/** Capsule-vs-capsule contact: each shape is a capsule collider (transform at +0xC with its
+ * centre-axis segment: zAxis at +0x18, translation at +0x24; contact radius at +0x24; axis
+ * half-length at +0x28). Finds the closest points t0/t1 on the two centre-axis segments
+ * (parallel axes fall back to a midpoint projection), rejects or clamps them to +/- half-length
+ * (`clamp`), and when the segments are closer than the summed radii hands the contact to
+ * resolveShapeContact with the segment midpoint, the unit normal from B to A and the overlap
+ * depth. Returns 1 when a contact was resolved, 0 otherwise. */
+s32 resolveCapsulePairContact(void* shapeA, void* shapeB, s32 clamp, void* contactOwner) {
     f32 m[3][3];
     Vec aPos, bPos, p, q, aAxis, bAxis, diff, cross, mid, d, delta, center, normal;
     f32 den, t0, t1, h0, h1;
 
     {
-        f32* m0 = *(f32**)((u8*)arg0 + 0xC);
-        f32* m1 = *(f32**)((u8*)arg1 + 0xC);
+        f32* m0 = *(f32**)((u8*)shapeA + 0xC);
+        f32* m1 = *(f32**)((u8*)shapeB + 0xC);
         aPos.x = m0[9];
         aPos.y = m0[10];
         aPos.z = m0[11];
@@ -2313,13 +2320,13 @@ s32 resolveCapsulePairContact(void* arg0, void* arg1, s32 clamp, void* arg3) {
         bPos.z = m1[11];
     }
     {
-        f32* m0 = *(f32**)((u8*)arg0 + 0xC);
+        f32* m0 = *(f32**)((u8*)shapeA + 0xC);
         aAxis.x = m0[6];
         aAxis.y = m0[7];
         aAxis.z = m0[8];
     }
     {
-        f32* m1 = *(f32**)((u8*)arg1 + 0xC);
+        f32* m1 = *(f32**)((u8*)shapeB + 0xC);
         bAxis.x = m1[6];
         bAxis.y = m1[7];
         bAxis.z = m1[8];
@@ -2330,8 +2337,8 @@ s32 resolveCapsulePairContact(void* arg0, void* arg1, s32 clamp, void* arg3) {
 
     PSVECCrossProduct(&aAxis, &bAxis, &cross);
     den = PSVECDotProduct(&cross, &cross);
-    h0 = *(f32*)((u8*)arg0 + 0x28);
-    h1 = *(f32*)((u8*)arg1 + 0x28);
+    h0 = *(f32*)((u8*)shapeA + 0x28);
+    h1 = *(f32*)((u8*)shapeB + 0x28);
     if (den < sParallelAxisEpsilon) {
         mid.x = aPos.x + bPos.x;
         mid.y = aPos.y + bPos.y;
@@ -2394,8 +2401,8 @@ s32 resolveCapsulePairContact(void* arg0, void* arg1, s32 clamp, void* arg3) {
             return 0;
         }
         {
-            f32 r1 = *(f32*)((u8*)arg1 + 0x24);
-            f32 r0 = *(f32*)((u8*)arg0 + 0x24);
+            f32 r1 = *(f32*)((u8*)shapeB + 0x24);
+            f32 r0 = *(f32*)((u8*)shapeA + 0x24);
             depth = r0 + r1 - dist;
         }
         if (depth < s_floatZero) {
@@ -2411,7 +2418,7 @@ s32 resolveCapsulePairContact(void* arg0, void* arg1, s32 clamp, void* arg3) {
         normal.x = delta.x * (sNegOne / dist);
         normal.y = delta.y * (sNegOne / dist);
         normal.z = delta.z * (sNegOne / dist);
-        resolveShapeContact(arg3 ? arg3 : arg0, arg1, &center, &normal, 0, 0, depth, s_floatZero, s_floatZero);
+        resolveShapeContact(contactOwner ? contactOwner : shapeA, shapeB, &center, &normal, 0, 0, depth, s_floatZero, s_floatZero);
     }
     return 1;
 }
