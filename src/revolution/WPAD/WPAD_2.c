@@ -29,7 +29,7 @@ extern volatile u16 lbl_80560CC8, lbl_80560CCA, lbl_80560CCC, lbl_80560CCE;
 extern volatile u16 lbl_80560CD0, lbl_80560CD2, lbl_80560CD4, lbl_80560CD6;
 extern u8 gWPADRawExtScratch[];
 extern const u8 sExtDisconnectedPattern[];
-extern const char lbl_803122A0[];
+extern const char sSetConnectCallbackMsg[];
 extern const char lbl_803122BC[];
 extern const char lbl_803122D8[];
 extern const char lbl_80312648[];
@@ -1750,7 +1750,7 @@ WPADSamplingCallback WPADSetSamplingCallback(s32 chan,
     BOOL enabled;
     WPADSamplingCallback pOldCallback;
 
-    WPADDbgPrint(lbl_803122A0);
+    WPADDbgPrint(sSetConnectCallbackMsg);
 
     enabled = OSDisableInterrupts();
     p = gWPADCBs[chan];
