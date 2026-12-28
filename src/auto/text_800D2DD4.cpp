@@ -6461,7 +6461,7 @@ extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *arg0, long arg1, int a
 #pragma opt_tail_call on
 #pragma opt_tail_call on
 extern "C" void RemoteSpk_handleAction(s32, s32);
-extern u8 lbl_8055DDC0;
+extern u8 gDebugConsoleAlarmInited;
 extern OSAlarm gDebugConsoleHideAlarm;
 extern const char lbl_8031E9D0[];
 extern "C" const char lbl_805597DC[2];
@@ -6478,9 +6478,9 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *file, s32 line, const c
 void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
     const char* str = lbl_8031E9D0;
 
-    if (lbl_8055DDC0 == 0) {
+    if (gDebugConsoleAlarmInited == 0) {
         OSCreateAlarm(&gDebugConsoleHideAlarm);
-        lbl_8055DDC0 = 1;
+        gDebugConsoleAlarmInited = 1;
     }
 
     va_list vlist;
