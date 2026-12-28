@@ -1815,7 +1815,8 @@ static void __BS2DVDLowCallback(u32 intType) {
     __BS2DVDLowIntType = intType;
 }
 
-/* Read the DVD drive cover status: wait for the async cover-register interrupt, report BUSY until the transfer completes and 100 ms have passed since reset, then OPENED or CLOSED. */ u32 __DVDGetCoverStatus(void) {
+/* Read the DVD drive cover status: wait for the async cover-register interrupt, report BUSY until the transfer completes and 100 ms have passed since reset, then OPENED or CLOSED. */
+u32 __DVDGetCoverStatus(void) {
     u32 coverRegister;
 
     __BS2DVDLowIntType = 0;
