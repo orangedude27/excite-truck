@@ -84,7 +84,7 @@ extern "C" int getVehicleSlotIndex(int);
 extern "C" int getDeitySlotCount(void);
 extern "C" int getDeitySlotForRank(int);
 extern "C" void *getDeitySlotThunk(int);
-extern "C" float fn_801B2F90(int, int);
+extern "C" float getDeitySlotRankGap(int, int);
 extern "C" u8 readCatchupScore(float *);
 extern "C" void updateCatchupStatus(void);
 extern float lbl_80561470;
@@ -121,7 +121,7 @@ void updateCatchupStatus(void) {
         if (bestItem != 0) {
             if (*(int *)((char *)((struct Dummy *)getDeitySlotThunk(selected))->get() + 4) >
                 *(int *)((char *)bestItem + 4)) {
-                sCatchupStatus[0] = fn_801B2F90(selected, bestIndex);
+                sCatchupStatus[0] = getDeitySlotRankGap(selected, bestIndex);
                 *(int *)((char *)sCatchupStatus + 0xc) = bestIndex;
                 *((u8 *)sCatchupStatus + 4) = (sCatchupStatus[0] < lbl_80561470);
             }

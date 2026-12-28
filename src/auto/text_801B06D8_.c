@@ -225,8 +225,6 @@ extern "C" void Deity_launchRequest(void *requestObj, const void *request) {
 #pragma dont_inline on
 extern "C" void fn_801B08FC(void *arg0, void *arg1)
 {
-int __repair_literal;
-
   typedef struct 
   {
     s32 id;
@@ -241,7 +239,7 @@ int __repair_literal;
   u8 *stop;
   u8 *n;
   u8 *b;
-  s32 i;
+  
   a = *((u8 **) (((u8 *) self->get18()) + 4));
   self->get20()->d19((s32) arg1);
   self->get20();
@@ -261,9 +259,7 @@ int __repair_literal;
       if ((*((s32 *) (n + 0x10))) == 0)
       {
         s32 c = (*((s32 *) (((u8 *) self) + 0x14))) - 1;
-__repair_literal = 0;
-
-        *((s32 *) (((u8 *) self) + 0x14)) = (c > __repair_literal) ? (c) : (0);
+        *((s32 *) (((u8 *) self) + 0x14)) = (c > 0) ? (c) : (0);
         break;
       }
     }
@@ -284,17 +280,17 @@ __repair_literal = 0;
           Ent tmp;
           tmp.id = cur;
           tmp.key = key;
-          for (i = 0; i < cnt; i++)
+          for (cur = 0; cur < cnt; cur++)
           {
-            if (tbl[i].key > key)
+            if (tbl[cur].key > key)
             {
               break;
             }
           }
 
           {
-            Ent *p = (0, &((Ent *) sDeityUpdateQueue)[i]);
-            memmove(p + 1, p, (cnt - i) * 8);
+            Ent *p = (0, &((Ent *) sDeityUpdateQueue)[cur]);
+            memmove(p + 1, p, (cnt - cur) * 8);
             p->id = tmp.id;
             p->key = tmp.key;
           }
@@ -839,7 +835,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
         virtual void complete(s32, s32);
     };
     u8 *state = (u8 *)arg0;
-    s32 copied;
+    register s32 copied;
     s32 one;
     s32 resource;
     s32 count;
@@ -895,7 +891,7 @@ extern "C" void updateDeitySlotProgress(s32 arg0, f32 farg0) {
                         Abend_Log(lbl_80335B04);
                         for (i = 0, offset = 0; i < (s32)sDeitySlotCount; i++, offset += 0x80) {
                             u8 *base = (u8 *)sDeitySlotTable;
-                            *((base + 0x78) + (offset)) = one;
+                            *(base + offset + 0x78) = one;
                         }
                     }
                 }
@@ -1008,6 +1004,8 @@ void Deity_launchPathFollow(void *slot, s32 stampNodes, s32 startNode) {
 
 #pragma cplusplus on
 extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
+char *__repair_addr;
+
     struct Manager {
         virtual void d0();
         virtual void d1();
@@ -1041,7 +1039,9 @@ extern "C" void fn_801B196C(s32 arg0, s32 arg1) {
     f32 points[5];
     void *result;
     manager = (Manager *)getSceneCallbackSingleton();
-    manager->d4(*(s32 *)((u8 *)entity + 0x1EC), (u8 *)entity + 0x60);
+__repair_addr = (char *)((u8 *)entity + 0x1EC);
+
+    manager->d4(*(s32 *)(__repair_addr), (u8 *)entity + 0x60);
     data = *(f32 **)((u8 *)self + 0x5C);
     scale = *(f32 *)((u8 *)data + 0x5BC);
     bx54 = *(f32 *)((u8 *)data + 0x54);
@@ -1142,7 +1142,7 @@ M2C_UNK pathFollowerStepThunk(void *, f32 *);                 /* extern */
 s32 fn_80136068(void *, f32 *, f32 *);              /* extern */
 s32 samplePathNodeValue(void *);                            /* extern */
 s32 isDeitySlotAllowed(s32);                               /* extern */
-f32 fn_801B2F90(s32, s32);                          /* extern */
+f32 getDeitySlotRankGap(s32, s32);                          /* extern */
 M2C_UNK memmove(void *, void *, s32);               /* extern */
 extern s32 gFrameCount;
 extern f32 lbl_80562608;
@@ -1164,6 +1164,32 @@ extern "C" void fn_801B1B30(void *arg0) {
         virtual void *f4(); virtual void f5(); virtual void f6(); virtual void f7();
         virtual void *f8();
     };
+    struct Slot : G {
+        u8 pad4[0x10];
+        s32 m14;       /* +0x14 */
+        f32 m18;       /* +0x18 */
+        u8 pad1C[0x20];
+        void *m3C;     /* +0x3C */
+        s32 m40;       /* +0x40 */
+        f32 m44;       /* +0x44 */
+        s32 m48;       /* +0x48 */
+        s32 m4C;       /* +0x4C */
+        f32 m50;       /* +0x50 */
+        s32 m54;       /* +0x54 */
+        void *m58;     /* +0x58 */
+        void *m5C;     /* +0x5C */
+        s32 m60;       /* +0x60 */
+        u8 pad64[0xC];
+        f32 m70;       /* +0x70 */
+        s32 m74;       /* +0x74 */
+        u8 m78;        /* +0x78 */
+        inline void setM74(s32 val) {
+            if (m78) {
+                return;
+            }
+            m74 = val;
+        }
+    };
     struct H {
         virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
         virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
@@ -1180,11 +1206,18 @@ extern "C" void fn_801B1B30(void *arg0) {
         virtual void d48(); virtual void d49(); virtual void d50(); virtual void d51();
         virtual void d52(); virtual s32 f55();
     };
+    struct QueueEntry {
+        s32 id;
+        f32 time;
+    };
+    struct Queue {
+        QueueEntry entries[8];
+        s32 count;
+    };
     struct Stack {
         f32 sp8;
         s32 pad;
-        u32 sp10;
-        f32 sp14;
+        QueueEntry entry;
         f32 points[5];
     } stack;
     u8 *var_r4_2;
@@ -1211,8 +1244,8 @@ extern "C" void fn_801B1B30(void *arg0) {
     long var_r31;
     s32 var_r3;
     s32 var_r4;
-    u32 var_ctr;
-    u8 *temp_r27;
+    s32 var_ctr;
+    QueueEntry *temp_r27;
     void **temp_r3;
     void *temp_r3_2;
     void *temp_r3_5;
@@ -1223,9 +1256,10 @@ extern "C" void fn_801B1B30(void *arg0) {
     s32 var_r27;
     void *object;
     s32 var_r29_2;
+
     temp_f31 = sCurrentGameTime;
-    temp_r4 = (*(void **)((char *)(arg0) + 0x5C));
-    (*(f32 *)((char *)(arg0) + 0x18)) = (f32) (temp_f31 - (*(f32 *)((char *)(arg0) + 0x70)));
+    temp_r4 = ((Slot *)arg0)->m5C;
+    ((Slot *)arg0)->m18 = (f32)(temp_f31 - ((Slot *)arg0)->m70);
     temp_f6 = (*(f32 *)((char *)(temp_r4) + 0x5BC));
     temp_f2 = (*(f32 *)((char *)(temp_r4) + 0x54));
     temp_f0 = (*(f32 *)((char *)(temp_r4) + 0x58));
@@ -1244,19 +1278,21 @@ extern "C" void fn_801B1B30(void *arg0) {
     stack.points[3] = temp_f2;
     stack.points[4] = temp_f0;
     stack.points[1] = temp_f0;
+
     temp_r3 = (void **)((void *(*)(void *, f32, f32, f32, f32, f32, f32))getSceneCallbackSingleton)(arg0, temp_f1, temp_f2, temp_f3, temp_f4, temp_f5, temp_f6);
-    temp_r3_2 = ((E *)temp_r3)->f4((*(s32 *)((char *)(arg0) + 0x60)));
-    ((F *)(*(void **)((char *)(arg0) + 0x58)))->f4(temp_r3_2, stack.points, 0);
-    temp_r3_2 = ((E *)temp_r3)->f5((*(s32 *)((char *)(arg0) + 0x60)));
-    ((F *)(*(void **)((char *)(arg0) + 0x3C)))->f4(temp_r3_2, stack.points, 0);
+    temp_r3_2 = ((E *)temp_r3)->f4(((Slot *)arg0)->m60);
+    ((F *)((Slot *)arg0)->m58)->f4(temp_r3_2, stack.points, 0);
+    temp_r3_2 = ((E *)temp_r3)->f5(((Slot *)arg0)->m60);
+    ((F *)((Slot *)arg0)->m3C)->f4(temp_r3_2, stack.points, 0);
+
     var_r29 = 0;
-    if ((isDeitySlotAllowed((*(s32 *)((char *)(arg0) + 0x60))) != 0) && ((s32) lbl_8055E692 == 0)) {
+    if ((isDeitySlotAllowed(((Slot *)arg0)->m60) != 0) && ((s32)lbl_8055E692 == 0)) {
         var_r29 = 1;
     }
     stack.sp8 = lbl_805625BC;
-    temp_r3_4 = fn_80136068((*(void **)((char *)(arg0) + 0x58)), stack.points, &stack.sp8);
+    temp_r3_4 = fn_80136068(((Slot *)arg0)->m58, stack.points, &stack.sp8);
     var_r31 = temp_r3_4;
-    if ((var_r29 == 0) || ((s32) lbl_8055E692 != 0)) {
+    if ((var_r29 == 0) || ((s32)lbl_8055E692 != 0)) {
         if (temp_r3_4 == 0) {
             var_r31 = 2;
         } else if (temp_r3_4 == 1) {
@@ -1264,87 +1300,79 @@ extern "C" void fn_801B1B30(void *arg0) {
         }
     }
     if ((var_r31 == 2) || (var_r31 == 0)) {
-        temp_r4_2 = (*(void **)((char *)(arg0) + 0x58));
-        temp_r3_5 = (*(void **)((char *)(arg0) + 0x3C));
-        (*(s32 *)((char *)(arg0) + 0x40)) = (s32) (*(s32 *)((char *)(temp_r4_2) + 4));
-        (*(f32 *)((char *)(arg0) + 0x44)) = (f32) (*(f32 *)((char *)(temp_r4_2) + 8));
-        (*(s32 *)((char *)(arg0) + 0x48)) = (s32) (*(s32 *)((char *)(temp_r4_2) + 0xC));
-        (*(s32 *)((char *)(arg0) + 0x4C)) = (s32) (*(s32 *)((char *)(temp_r3_5) + 4));
-        (*(f32 *)((char *)(arg0) + 0x50)) = (f32) (*(f32 *)((char *)(temp_r3_5) + 8));
-        (*(s32 *)((char *)(arg0) + 0x54)) = (s32) (*(s32 *)((char *)(temp_r3_5) + 0xC));
+        temp_r4_2 = ((Slot *)arg0)->m58;
+        temp_r3_5 = ((Slot *)arg0)->m3C;
+        ((Slot *)arg0)->m40 = (*(s32 *)((char *)(temp_r4_2) + 4));
+        ((Slot *)arg0)->m44 = (*(f32 *)((char *)(temp_r4_2) + 8));
+        ((Slot *)arg0)->m48 = (*(s32 *)((char *)(temp_r4_2) + 0xC));
+        ((Slot *)arg0)->m4C = (*(s32 *)((char *)(temp_r3_5) + 4));
+        ((Slot *)arg0)->m50 = (*(f32 *)((char *)(temp_r3_5) + 8));
+        ((Slot *)arg0)->m54 = (*(s32 *)((char *)(temp_r3_5) + 0xC));
     }
-    pathFollowerStepThunk((*(void **)((char *)(arg0) + 0x3C)), stack.points);
-    temp_r3_6 = (*(void **)((char *)(arg0) + 0x58));
-    if ((s32) (*(u8 *)((char *)(temp_r3_6) + 0x64)) != 0) {
-        if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) == 0) {
-            (*(s32 *)((char *)(arg0) + 0x74)) = (s32) (*(s32 *)((char *)(arg0) + 0x60));
-        }
+    pathFollowerStepThunk(((Slot *)arg0)->m3C, stack.points);
+    temp_r3_6 = ((Slot *)arg0)->m58;
+    if ((s32)(*(u8 *)((char *)(temp_r3_6) + 0x64)) != 0) {
+        ((Slot *)arg0)->setM74(((Slot *)arg0)->m60);
     } else {
         temp_r3_7 = ((s32 (*)(void *, void *))samplePathNodeValue)(temp_r3_6, (u8 *)temp_r3_6 + 4);
-        if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) == 0) {
-            (*(s32 *)((char *)(arg0) + 0x74)) = temp_r3_7;
-        }
+        ((Slot *)arg0)->setM74(temp_r3_7);
     }
     var_r4 = var_r31 == 0;
-    if (((s32) lbl_8055E674 != 0) && ((u32) ((*(s32 *)((char *)((*(void **)((char *)(arg0) + 0x5C))) + 0x10)) + 0xAFBD0000) == 0x4152U) && ((s32) sRaceActiveFlag == 0) && !(gFrameCount & 0x3F)) {
+    if (((s32)lbl_8055E674 != 0) && ((u32)((*(s32 *)((char *)(((Slot *)arg0)->m5C) + 0x10)) + 0xAFBD0000) == 0x4152U) && ((s32)sRaceActiveFlag == 0) && !(gFrameCount & 0x3F)) {
         var_r4 = 1;
     }
     if (var_r4 != 0) {
+        s32 slotIdx = ((Slot *)arg0)->m60;
         var_r4_2 = (u8 *)sDeityUpdateQueue;
         temp_f1_2 = temp_f31 - stack.sp8;
-        if ((u32) sDeityUpdateQueue[16] < 8U) {
-            stack.sp10 = (*(s32 *)((char *)(arg0) + 0x60));
-            var_ctr = sDeityUpdateQueue[16];
+        var_ctr = sDeityUpdateQueue[16];
+        if ((u32)var_ctr < 8U) {
+            stack.entry.id = slotIdx;
             var_r3 = 0;
-            stack.sp14 = temp_f1_2;
+            stack.entry.time = temp_f1_2;
             for (; var_r3 < var_ctr; var_r3++) {
                 if ((*(f32 *)((char *)(var_r4_2) + 4)) > temp_f1_2) {
                     break;
                 }
                 var_r4_2 += 8;
             }
-            temp_r27 = (u8 *)sDeityUpdateQueue + (var_r3 * 8);
-            memmove(temp_r27 + 8, temp_r27, (var_ctr - var_r3) * 8);
-            (*(s32 *)((char *)(temp_r27) + 0)) = stack.sp10;
-            (*(f32 *)((char *)(temp_r27) + 4)) = stack.sp14;
-            sDeityUpdateQueue[16] = sDeityUpdateQueue[16] + 1;
+            temp_r27 = &((Queue *)sDeityUpdateQueue)->entries[var_r3];
+            memmove(temp_r27 + 1, temp_r27, (var_ctr - var_r3) * sizeof(QueueEntry));
+            *temp_r27 = stack.entry;
+            ((Queue *)sDeityUpdateQueue)->count++;
         }
-        if ((s32) (*(u8 *)((char *)(arg0) + 0x78)) == 0) {
-            (*(s32 *)((char *)(arg0) + 0x74)) = (s32) sDeityScheduleBaseTime;
-        }
+        ((Slot *)arg0)->setM74(sDeityScheduleBaseTime);
     }
     if (var_r31 == 1) {
-        temp_r3_8 = (*(s32 *)((char *)(arg0) + 0x14)) - 1;
-        (*(s32 *)((char *)(arg0) + 0x14)) = (s32) (temp_r3_8 & ((s32) (-temp_r3_8 & ~temp_r3_8) >> 0x1F));
+        temp_r3_8 = ((Slot *)arg0)->m14 - 1;
+        ((Slot *)arg0)->m14 = (s32)(temp_r3_8 & ((s32)(-temp_r3_8 & ~temp_r3_8) >> 0x1F));
     }
     object = (void *)getArenaMaster();
     if (((H *)object)->f55() != 0) {
         updateWrongWayFlag(arg0);
     }
-    if (((s32) sPcarSlotCount > 1) && ((u32) ((*(s32 *)((char *)(((G *)arg0)->f8()) + 0x10)) + 0xAFBD0000) == 0x4152U)) {
+    if (((s32)sPcarSlotCount > 1) && ((u32)((*(s32 *)((char *)(((Slot *)arg0)->f8()) + 0x10)) + 0xAFBD0000) == 0x4152U)) {
         var_f31 = lbl_805625BC;
         var_r27 = 0;
         var_r29_2 = 0;
-        for (; var_r27 < (s32) sDeitySlotCount; var_r29_2 += 0x80, var_r27++) {
-        G *item = (G *)((u8 *)sDeitySlotTable + var_r29_2);
-        temp_r3_9 = item->f8();
-        if ((var_r27 != (s32) (*(s32 *)((char *)(arg0) + 0x60))) && ((u32) ((*(s32 *)((char *)(temp_r3_9) + 0x10)) + 0xAFBD0000) == 0x4152U)) {
-            temp_r31 = (*(s32 *)((char *)(item->f4()) + 4));
-            if ((s32) (*(s32 *)((char *)(((G *)arg0)->f4()) + 4)) > temp_r31) {
-                temp_f1_3 = fn_801B2F90(var_r27, (*(s32 *)((char *)(arg0) + 0x60)));
-                if (var_f31 <= temp_f1_3) {
-                    var_f31 = temp_f1_3;
+        for (; var_r27 < (s32)sDeitySlotCount; var_r29_2 += 0x80, var_r27++) {
+            G *item = (G *)((u8 *)sDeitySlotTable + var_r29_2);
+            temp_r3_9 = item->f8();
+            if ((var_r27 != ((Slot *)arg0)->m60) && ((u32)((*(s32 *)((char *)(temp_r3_9) + 0x10)) + 0xAFBD0000) == 0x4152U)) {
+                temp_r31 = (*(s32 *)((char *)(item->f4()) + 4));
+                if ((s32)(*(s32 *)((char *)(((Slot *)arg0)->f4()) + 4)) > temp_r31) {
+                    temp_f1_3 = getDeitySlotRankGap(var_r27, ((Slot *)arg0)->m60);
+                    var_f31 = (var_f31 > temp_f1_3) ? var_f31 : temp_f1_3;
                 }
             }
         }
-        }
         var_f2 = lbl_80562604;
-        temp_f0_2 = lbl_8056260C * (var_f31 - lbl_80562608);
+        temp_f0_2 = (var_f31 - lbl_80562608) / 8.0f;
         var_f2 = var_f2 < temp_f0_2 ? var_f2 : temp_f0_2;
         var_f2 = var_f2 > lbl_805625BC ? var_f2 : lbl_805625BC;
         temp_f1_4 = var_f2 * lbl_80562604;
         temp_f31_2 = lbl_805625BC + temp_f1_4;
-        (*(f32 *)((char *)(((G *)arg0)->f8()) + 0x5EC)) = temp_f31_2;
+        (*(f32 *)((char *)(((Slot *)arg0)->f8()) + 0x5EC)) = temp_f31_2;
     }
 }
 #pragma cplusplus on
@@ -1724,6 +1752,8 @@ extern f32 lbl_80562614;
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void fn_801B265C(void) {
+char *__repair_addr;
+
     struct Mgr {
         virtual void v0();
         virtual void v1();
@@ -1734,8 +1764,7 @@ extern "C" void fn_801B265C(void) {
         virtual void v6();
     };
     s32 order[8];
-    u32 j;
-    s32 i;
+    s32 j, i;
     register f32 temp_f31;
 
     sRaceActiveFlag = 1;
@@ -1759,8 +1788,8 @@ extern "C" void fn_801B265C(void) {
     sDeadlineArmed = 0;
     memset(sDeitySlotOrderTable, -1, 0x20);
     ((Mgr *)getSceneCallbackSingleton())->v6();
-    for (i = 0; i < (s32)sDeitySlotCount; i++) {
-        updateDeitySlot((u8 *)sDeitySlotTable + (i << 7));
+    for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
+        updateDeitySlot((u8 *)sDeitySlotTable + j);
     }
     {
         u8 *obj;
@@ -1771,7 +1800,9 @@ extern "C" void fn_801B265C(void) {
                 f32 value = sFloatNegativeOne;
                 f32 other;
                 f32 mag;
-                if (*(s32 *)(*(u8 **)(obj + 0x5C) + 0x1F0) == 0x51) {
+__repair_addr = (char *)(*(u8 **)(obj + 0x5C) + 0x1F0);
+
+                if (*(s32 *)(__repair_addr) == 0x51) {
                     value = getAiQualifyTime(*(s32 *)(obj + 0x60));
                 }
                 other = *(f32 *)(*(u8 **)(obj + 0x5C) + 0x254);
@@ -1809,10 +1840,12 @@ extern "C" void fn_801B2910(void) {
     s32 a, b, one;
     f32 f31, f30;
     s32 *p;
+    s32 *temp;
 
     sDeadlineArmed = 0;
     setRacePhase(0);
-    *(s32 *)((u8 *)&sDeityUpdateQueue + 0x40) = 0;
+    temp = (s32 *)((u8 *)&sDeityUpdateQueue + 0x40);
+    *temp = 0;
     for (i = 0, j = 0; i < (s32)sDeitySlotCount; j += 0x80, i++) {
         ((Obj *)((u8 *)sDeitySlotTable + j))->v0();
     }
@@ -1840,7 +1873,7 @@ extern "C" void fn_801B2910(void) {
     b = 0;
     for (i = 0; i < (s32)sDeitySlotCount; i++, p++) {
         u8 *o = (u8 *)sDeitySlotTable + (*p << 7);
-        if (!(i & 1) && one) {
+        if ((i & 1) || one) {
             *(s32 *)(o + 0x34) = a;
             *(f32 *)(o + 0x38) = f30;
             a = ((Obj *)o)->v6();
@@ -2082,7 +2115,7 @@ extern f32 lbl_8056261C;
 extern f32 fn_801365C4(void *, void *);
 extern double __fabs(double);
 #pragma scheduling on
-f32 fn_801B2F90(s32 arg0, s32 arg1) {
+f32 getDeitySlotRankGap(s32 arg0, s32 arg1) {
     void *base = sDeitySlotTable;
     void *obj0 = (u8 *)base + (arg0 << 7);
     void *obj1 = (u8 *)base + (arg1 << 7);
@@ -2097,8 +2130,8 @@ f32 fn_801B2F90(s32 arg0, s32 arg1) {
         first = obj1;
         second = obj0;
     }
-    difference = (*(s32 *)((u8 *)first + 0x14) -
-                  *(s32 *)((u8 *)second + 0x14)) -
+    difference = (*(u32 *)((u8 *)first + 0x14) -
+                  *(u32 *)((u8 *)second + 0x14)) -
                  ((u32)*(u32 *)((u8 *)first + 0x74) <
                   (u32)*(u32 *)((u8 *)second + 0x74));
     if (difference != 0)
