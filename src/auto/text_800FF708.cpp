@@ -212,7 +212,7 @@ extern "C" s32 fn_800FE814(s32);
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_80326FD8[];
+extern u8 sndTaskThreadCppFile[];
 extern u8 lbl_80326FEC[];
 #pragma pop
 
