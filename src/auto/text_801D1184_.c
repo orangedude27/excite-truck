@@ -162,8 +162,9 @@ void allocateCarEntryArray(void) {
     carEntryArray = ((int (*)(int, void *, int, int, int))constructNewArray)(buffer, initCarEntry, 0, 0x34, count);
 }
 
-// Zeroes the eight float fields of one 0x34-byte entry (element-init callback).
-/* Zero the eight float fields (0x8..0x20) of one 0x34-byte car entry; element-init callback for allocateCarEntryArray. */ void initCarEntry(void* entry) {
+/* Zero the eight float fields (0x4..0x20) of one 0x34-byte car entry;
+ * element-init callback passed to constructNewArray. */
+void initCarEntry(void* entry) {
     float zero = sZeroFloatValue;
     *(float*)((char*)entry+0x18)=zero; *(float*)((char*)entry+0x14)=zero;
     *(float*)((char*)entry+0x10)=zero; *(float*)((char*)entry+0xc)=zero;
