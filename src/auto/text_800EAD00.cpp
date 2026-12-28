@@ -148,7 +148,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...)
 extern "C" unsigned char lbl_8055DE28;
 extern "C" char lbl_80412778[];
 extern "C" char lbl_8040EC78[];
-extern "C" char lbl_80322A78[];
+extern "C" char sndNullObjAssertMsg2[];
 extern "C" char lbl_80322AA0[];
 extern "C" char lbl_80322AB4[];
 extern "C" char lbl_80322AD8[];
@@ -177,7 +177,7 @@ extern "C" int __dt__Q46nw4hbm3snd6detail7ChannelFv(void *channel, int deleteFla
         }
         ChannelManagerLayout *list = (ChannelManagerLayout *)lbl_80412778;
         if (channel == 0)  // NW4HBM_DB_ASSERT(obj, "InstanceManager.h", 0x54)
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322AA0, 0x54, lbl_80322A78);
+            Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322AA0, 0x54, sndNullObjAssertMsg2);
         if (channel == 0)  // NW4HBM_DB_ASSERT(p, "LinkList.h", 0x233)
             Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322AD8, 0x233, lbl_80322AB4);
         Erase__Q46nw4hbm2ut6detail12LinkListImplFPQ36nw4hbm2ut12LinkListNode(list, channel);

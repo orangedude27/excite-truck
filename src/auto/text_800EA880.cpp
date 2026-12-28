@@ -85,7 +85,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...)
 extern "C" unsigned char lbl_8055DE28;
 extern "C" char lbl_80412778[];
 extern "C" char lbl_8040EC78[];
-extern "C" char lbl_80322A78[];
+extern "C" char sndNullObjAssertMsg2[];
 extern "C" char lbl_80322AA0[];
 extern "C" char lbl_80322AB4[];
 extern "C" char lbl_80322AD8[];
