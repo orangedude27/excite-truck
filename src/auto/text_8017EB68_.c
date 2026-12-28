@@ -258,7 +258,7 @@ extern double fabs(double);
 extern float gConstOne;
 extern float gConstMinusOne;
 extern float gConstZero;
-extern float lbl_80561C98;
+extern float constDriverStatBase;
 extern float lbl_80561C9C;
 extern void centerControllerSteering(void);
 typedef struct Unk8017Object Unk8017Object;
@@ -1938,10 +1938,10 @@ extern "C" float getDriverSteeringValue(void *driver) {
 }
 
 extern void centerControllerSteering(void);
-extern float lbl_80561C98;
+extern float constDriverStatBase;
 extern float lbl_80561C9C;
 /* Convert the driver stat at +0x1C to a 0..1 factor as (1.1 - 1.2 * value), clamped (gConstZero = 0.0f, gConstOne = 1.0f). */ float driverStatToUnitFactor(void *driver) {
-    float scaled = lbl_80561C98 - lbl_80561C9C * *(float *)((char *)driver + 0x1C);
+    float scaled = constDriverStatBase - lbl_80561C9C * *(float *)((char *)driver + 0x1C);
     float clamped = gConstZero;
     clamped = clamped > scaled ? clamped : scaled;
     if (gConstOne < clamped) return gConstOne;
