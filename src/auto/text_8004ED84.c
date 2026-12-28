@@ -29,7 +29,7 @@ extern void OSSetArenaHi(void *);
 extern void *OSGetArenaHi(void);
 extern void OSSwitchFiber(void *,void *,void *);
 extern void Halt(void);
-extern char OSDefaultExceptionHandler[], lbl_8038E060[], sFatalParam[];
+extern char OSDefaultExceptionHandler[], sFatalContext[], sFatalParam[];
 // OSFatal()'s three parameters, parked in .sdata and read back by the Halt fiber.
 typedef struct OSFatalParam {
     GXColor textColor;   // at 0x0
@@ -254,8 +254,8 @@ void OSFatal(GXColor textColor, GXColor bgColor, const char *msg) {
     unsigned long long startTime;
     OSDisableInterrupts();
     OSDisableScheduler();
-    OSClearContext(lbl_8038E060);
-    OSSetCurrentContext(lbl_8038E060);
+    OSClearContext(sFatalContext);
+    OSSetCurrentContext(sFatalContext);
     __OSStopAudioSystem();
     initializeVI();
     __OSUnmaskInterrupts(0x80);
