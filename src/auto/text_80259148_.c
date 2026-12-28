@@ -6,7 +6,7 @@ struct RenderWords3 { unsigned int words[3]; };
 extern int sAchievementCounterIds[];
 extern char sAchievementsBadReturnMsg[];
 extern char sAchievementRowWidget[];
-extern float lbl_80498EAC[3];
+extern float sBannerStickDir[3];
 extern float lbl_8055F398;
 extern float lbl_80563AEC;
 extern float lbl_80563AF0;
@@ -902,9 +902,9 @@ extern "C" void fn_8025A204(void) {
     register int zero = 0;
     ((void (*)(void))registerAchievementSounds)();
     base = sNullFloat;
-    lbl_80498EAC[0] = base;
-    lbl_80498EAC[1] = lbl_80563AEC;
-    lbl_80498EAC[2] = base;
+    sBannerStickDir[0] = base;
+    sBannerStickDir[1] = lbl_80563AEC;
+    sBannerStickDir[2] = base;
     index = 0;
     lbl_8055F398 = lbl_80563AF0;
     entry = sAchievementCounterIds;
@@ -1015,9 +1015,9 @@ extern void Abend_Panic(const char *, int);
     register int zero = 0;
     ((void (*)(void))registerAchievementSounds)();
     base = sNullFloat;
-    lbl_80498EAC[0] = base;
-    lbl_80498EAC[1] = lbl_80563AEC;
-    lbl_80498EAC[2] = base;
+    sBannerStickDir[0] = base;
+    sBannerStickDir[1] = lbl_80563AEC;
+    sBannerStickDir[2] = base;
     lbl_8055F398 = lbl_80563AF0;
     index = 0;
     running = 1;
@@ -1253,7 +1253,7 @@ extern void mat33Mul(void *, void *, void *);
 extern void *DrawList_getCurrentMatrix(void);
 extern float lbl_8055F398;
 extern float lbl_80563AEC, lbl_80563B08, lbl_80563B0C, lbl_80563B10;
-extern float lbl_80498EAC[3];
+extern float sBannerStickDir[3];
 #pragma push
 #pragma processor 750
 #pragma dont_inline on
@@ -1261,7 +1261,7 @@ extern float lbl_80498EAC[3];
 #pragma opt_propagation off
 /* Per-frame update of the achievement banner's 3D orientation (skipped while the
  * model handle at +0x50 is unset or the visible flag at +0x4A is clear).  The
- * shared light direction lbl_80498EAC follows the pad's stick (or the stick's
+ * shared light direction sBannerStickDir follows the pad's stick (or the stick's
  * analog position), the button flags spin the angle lbl_8055F398 and an
  * orthonormal basis is built in the banner's orientation matrix at +0x84 -- from
  * the light direction, falling back to a second axis when it lies too close
@@ -1300,8 +1300,8 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
                     (sUnitFloat - squareFloat(*(float *)(pad + 0))) + squareFloat(*(float *)(pad + 4)))),
                 *(float *)(pad + 4));
         }
-        approachVector3((char *)banner + 0x84, lbl_80498EAC, lbl_80498EAC, stickDir, frameDt);
-        GXInitLightAttnA_801BFEBC((char *)banner + 0x90, lbl_80498EAC[0], -lbl_80498EAC[1], lbl_80498EAC[2]);
+        approachVector3((char *)banner + 0x84, sBannerStickDir, sBannerStickDir, stickDir, frameDt);
+        GXInitLightAttnA_801BFEBC((char *)banner + 0x90, sBannerStickDir[0], -sBannerStickDir[1], sBannerStickDir[2]);
         normalizeVectorInPlace((char *)banner + 0x90);
     }
     setLightAttenuation(xAxis, sUnitFloat, sNullFloat, sNullFloat);
