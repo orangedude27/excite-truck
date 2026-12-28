@@ -589,28 +589,33 @@ extern int operatorNewArray(int, void *);
 extern char sWheelModPtabTag[];
 extern float lbl_80562F2C;
 #pragma scheduling on
+/* Allocates the detached-wheel-mod pool (8 WheelModRecords through the debug
+   allocator, tagged "wheelmod class tab") and resets every record: empty name,
+   slow/fast remap groups 2*i / 2*i+1, all LOD slow/fast remaps and distSq = -1
+   (no models loaded), lodCount and shadowLods.count = 0. getOrCreateWheelMod
+   looks names up in wheelModTable; freeWheelMods releases the pool. */
 int initWheelModPool(void) {
-    int i, j, k;
-    WheelModRecord *rec;
+    int entryIndex, lodIndex, sideIndex;
+    WheelModRecord *record;
     wheelModTable = operatorNewArray(8 * sizeof(WheelModRecord), sWheelModPtabTag);
     wheelModCount = 0;
-    for (i = 0; i < 8; i++) {
-        rec = &((WheelModRecord *)wheelModTable)[i];
-        rec->mod.name[0] = '\0';
-        rec->mod.slowRemapGroup = i * 2;
-        rec->mod.fastRemapGroup = i * 2 + 1;
-        for (j = 0; j < WHEELMOD_MAX_LODS; j++) {
-            for (k = 0; k < WHEELMOD_SIDES; k++) {
-                rec->mod.lods[j].slowRemap[k] = -1;
-                rec->mod.lods[j].fastRemap[k] = -1;
+    for (entryIndex = 0; entryIndex < 8; entryIndex++) {
+        record = &((WheelModRecord *)wheelModTable)[entryIndex];
+        record->mod.name[0] = '\0';
+        record->mod.slowRemapGroup = entryIndex * 2;
+        record->mod.fastRemapGroup = entryIndex * 2 + 1;
+        for (lodIndex = 0; lodIndex < WHEELMOD_MAX_LODS; lodIndex++) {
+            for (sideIndex = 0; sideIndex < WHEELMOD_SIDES; sideIndex++) {
+                record->mod.lods[lodIndex].slowRemap[sideIndex] = -1;
+                record->mod.lods[lodIndex].fastRemap[sideIndex] = -1;
             }
-            rec->mod.lods[j].distSq = -1.0f;
-            rec->mod.lods[j].yesFlag = 0;
+            record->mod.lods[lodIndex].distSq = -1.0f;
+            record->mod.lods[lodIndex].yesFlag = 0;
         }
-        rec->mod.lodCount = 0;
-        rec->shadowLods.count = 0;
+        record->mod.lodCount = 0;
+        record->shadowLods.count = 0;
     }
-    return (int)rec;
+    return (int)record;
 }
 int freeNewArrayBlock(int);
 void MRModel_ReleaseModel(int);
