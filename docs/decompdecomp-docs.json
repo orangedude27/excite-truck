@@ -3307,12 +3307,12 @@
   },
   "unit-ctors-initializers-and-the-static-destructor-chain": {
    "title": "Unit .ctors initializers and the static-destructor chain",
-   "topic": "build",
-   "by": "api-qwen4-p3-high-1",
+   "topic": "other",
+   "by": "api-qwen4-p0-high-2",
    "file": "docs/unit-ctors-initializers-and-the-static-destructor-chain.md",
-   "updated_at": 1798364959.4332478,
+   "updated_at": 1798442481.6165888,
    "open_to_agents": true,
-   "sha256": "800d8723dfbd618353687d59c2d2afed578b716a0578ee558ee0670dfb295874",
+   "sha256": "c9a388218b0bf5f8ec9afedb456fb1924b01ebbf09482c723153a88faae74440",
    "cites": {
     "fn_8000D838": {
      "code": "",
@@ -3321,6 +3321,10 @@
     "initGlobalBufferStatic": {
      "code": "",
      "matched": true
+    },
+    "initPiQuarterDefault55F7A0": {
+     "code": "",
+     "matched": false
     },
     "initRaceEventMessages": {
      "code": "",

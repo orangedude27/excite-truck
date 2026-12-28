@@ -51,10 +51,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 - [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
 
-## How it was built
-
-- [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md)
-
 ## Everything else
 
 - [Credits sequence: credits.val pages, items and the firetext typewriter](credits-sequence-credits-val-pages-items-and-the-firetext-ty.md)
@@ -77,6 +73,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Split-screen overlay drawing](split-screen-overlay-drawing.md)
 - [Spotter phrase table](spotter-phrase-table.md)
 - [Tagged debug heap: ring block layout, allocation sources, free thunks and the MemStream cursor](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
+- [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md)
 
 ## From the project's records
 
