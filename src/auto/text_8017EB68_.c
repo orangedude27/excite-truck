@@ -1929,7 +1929,7 @@ void GXInitLightAttnK_80181464(void *light, float a, float b, float c) {
  *  past steer = 1.0, may only pull the value down, with min(steer, -1.0) as the
  *  floor - and returns the raw CTRL_STEER when isSteeringActive() (vtable slot f21,
  *  +0x5C) reports a real steering binding or the game_pad ramp option in use. */
-extern "C" float fn_80181498(void *driver) {
+extern "C" float getDriverSteeringValue(void *driver) {
     class Callback {
     public:
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
