@@ -210,7 +210,7 @@ extern double sTrailPhaseWrap;
 extern float sTrailBurstMin;
 extern float sTrailBurstRange;
 extern float sRampDownRate;
-extern float lbl_80564A24;
+extern float sTrailFadeThreshold;
 extern float lbl_80564A28;
 extern float lbl_80564A2C;
 extern float lbl_80564A30;
@@ -280,7 +280,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     if (*(long *)((char *)arg1 + 0x68) & 8) {
         *(float *)((char *)arg0 + 0xCC) = 0.0f;
     }
-    if (*(float *)((char *)arg0 + 0xCC) >= lbl_80564A24) {
+    if (*(float *)((char *)arg0 + 0xCC) >= sTrailFadeThreshold) {
         arr[0].y = 0.0f;
         arr[0].x = *(float *)((char *)arg1 + 0xAC);
         arr[1].x = *(float *)((char *)arg1 + 0x124);
