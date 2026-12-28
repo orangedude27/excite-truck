@@ -35,7 +35,6 @@ struct FAAVec { f32 x; f32 y; f32 z; };
 struct StageM33 { f32 m[3][3]; };
 struct StageV3 { f32 v[3]; };
 struct F7B10Vec { f32 x; f32 y; f32 z; };
-struct F7B10Frame { f32 m[12]; };
 struct F7B10Obj {
     virtual void s8(); virtual void sC(); virtual void s10(); virtual void s14(); virtual void s18();
     virtual void s1C(); virtual void s20(); virtual void s24(); virtual void s28(); virtual void s2C();
