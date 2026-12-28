@@ -721,7 +721,7 @@ int initDetachedWheelInstance(int arg0, int arg1) {
 }
 
 extern float sThirtyF;
-extern float lbl_80562F34;
+extern float sPiF;
 float GetWheelTireRadius(void **);
 void buildEulerRotationMatrix();
 void mat33Mul(void *, void *, void *);
