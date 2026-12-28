@@ -180,7 +180,6 @@ void initCreditsPageItem(void *itemRaw) {
     item->name = &creditsEmptyName;
     item->a = 0;
     item->b = 0;
-    item->a = 1;      /* diagnostic */
 }
 #pragma pop
 #pragma cplusplus reset
