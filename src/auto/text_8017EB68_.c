@@ -1868,8 +1868,7 @@ void setDriverInterfaceBaseVtable(void **vtableSlot) {
 
 /* Return the driver's mode (mode348 at +0x348): 0x10, or the driver index + 0xC. */ int getDriverMode(void *driver) { return DRIVER(driver)->mode348; }
 
-void setLightDiffuseAttenuation(void *light, float a, float b, float c) {
-    /* Set the three diffuse-attenuation coefficients a/b/c of the light object. */
+/* Set the three diffuse-attenuation coefficients a/b/c of the light object (at +0x30C..+0x314). */ void setLightDiffuseAttenuation(void *light, float a, float b, float c) {
     *(float *)((char *)light + 0x30C) = a;
     *(float *)((char *)light + 0x310) = b;
     *(float *)((char *)light + 0x314) = c;
