@@ -132,6 +132,21 @@ typedef struct {
     f32 field18;
 } Fn80232230_Record;
 
+/* One 0x1C-byte gArtSetRecords record: an inline-art escape sequence that a text
+ * string inserts with a backslash token (see drawTextWithTransform). The picture
+ * comes from an art set (+0xC, +0x10) or, when the entry names no art, from a
+ * texture slot registered by the loader (+0x8, -1 in the art-set case). */
+typedef struct {
+    /* 0x00 */ const char *sequence;  /* escape sequence name matched after the token */
+    /* 0x04 */ f32 scale;             /* scale of the picture and of the pen advance */
+    /* 0x08 */ s32 drawHandle;        /* 0x1C-table draw handle, -1 with an art set */
+    /* 0x0C */ void *artSet;          /* art set resource the picture is taken from */
+    /* 0x10 */ s32 artIndex;          /* picture index inside that art set */
+    /* 0x14 */ u8 unshaded;           /* 1 = keep the draw colour, 0 = brighten it */
+    /* 0x15 */ u8 pad[3];
+    /* 0x18 */ f32 extraWidth;        /* width added to the picture when advancing */
+} ArtSetRecord;
+
 struct Fn80232230_Entry;
 
 struct Fn80232230_EntryVtable {
