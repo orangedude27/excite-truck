@@ -39,15 +39,7 @@ typedef struct cupTileWidget {
     float tileScroll;      /* +0x2C: eased scroll toward chosenIndex; cleared to 0.0 when built */
     s32 *labelObject;      /* +0x30: text label object (uifnt_o.gtx font); [0] = string resource */
 } cupTileWidget;
-/* Temporary bridge macros: removed once every use below is updated. */
-#define field14 widgetState
-#define field18 highlightedCupArt
-#define field1C cupArt
-#define field20 trackImageArt
-#define field24 tileCount
-#define field28 chosenIndex
-#define field2C tileScroll
-#define field30 labelObject
+/* (bridge macros removed after the cupTileWidget field renames) */
 void releaseArtSet(s32);
 void releaseImageArt(s32);
 void releaseFontBlock(s32);
