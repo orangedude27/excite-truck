@@ -2199,7 +2199,7 @@ skip_reset:
         if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))finalizeBonusAccumulator)(a,arg1);
         if (!end) flushPendingBonusEvent((Unk8015A368C*)a);
     } else if (*(s32*)(p+0x264) > 0) {
-        ((Fn8015889C*)a)->v34();
+        ((BonusTrackerObj*)a)->v34();
     }
     last = *(s32*)(p+0xc);
     s32 current = ((Fn8015889C*)a)->v23();
