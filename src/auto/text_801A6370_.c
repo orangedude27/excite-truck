@@ -13,7 +13,10 @@
 //   44f6d7a90356b90350a3afcb, expires_at 1798472769 per get_claims); it
 //   lapses on its own. Re-confirmed again this session: claim_readable
 //   refuses while the lease is live; get_candidate/get_function/release_function
-//   still fail with "missing target_function".
+//   still fail with "missing target_function". Latest session also polled
+//   claim_readable ~50x over many minutes: still "you hold ticksToSeconds".
+//   If the wall clock is now past 1798472769 and it STILL refuses, the lease
+//   does not lapse on its own and the user must clear the claim manually.
 //   Do NOT edit the function blind: edit_file only guards matched functions
 //   and this one is open. (Latest session re-confirmed: get_candidate,
 //   get_function, get_assembly, polish_function and release_function ALL fail
