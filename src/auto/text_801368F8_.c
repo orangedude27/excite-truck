@@ -265,7 +265,7 @@ void setProxerRowActive(void *proxerObj, s32 carIndex, signed char active) {
     ((ProxRow *)((char *)proxer->rows + carIndex * proxer->rowStride))->active = active;
 }
 
-#pragma push
+#pragma scheduling 603
 void sortProxerRowIndices(void *arg0, s32 arg1) {
     s32 values[3];
     s32 *source;
@@ -282,11 +282,10 @@ void sortProxerRowIndices(void *arg0, s32 arg1) {
     index = *(s32 *)arg0;
     base = *(s32 *)((char *)arg0 + 0x10);
     destination = base + arg1 * stride;
-    destination += (index *= 8);
+    destination += index * 8;
     destination += 0x18;
     proxerSortIndexArray((s32)arg0, (s32 *)destination, (s32)values, arg1, (s32 *)base);
 }
-#pragma pop
 extern void *getDeitySlotThunk(int);
 extern void recomputeProxPairDistSq(void*);
 #pragma push
@@ -486,9 +485,12 @@ void fn_801371E0(void *arg0) {
                         } else B(__repair_phase_pair, 0x10) = 0;
                     }
                 } else if (!valuesShareSign(F(__repair_phase_pair, 0x28), F(__repair_phase_pair, 0x20))) {
-                    velocity = (float)__fabs(F(__repair_phase_pair, 0x28));
-                    distance = (float)__fabs(F(__repair_phase_pair, 0x20));
-                    F(__repair_phase_pair, 4) = (distance - radius) / velocity;
+                    {
+                        double av = __fabs(F(__repair_phase_pair, 0x28));
+                        distance = (float)__fabs(F(__repair_phase_pair, 0x20));
+                        velocity = (float)av;
+                        F(__repair_phase_pair, 4) = (distance - radius) / velocity;
+                    }
                     B(__repair_phase_pair, 0x10) = 1;
                     B(__repair_phase_pair, 8) = 1;
                 } else {
