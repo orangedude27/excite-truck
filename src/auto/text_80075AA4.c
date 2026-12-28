@@ -3677,7 +3677,7 @@ extern char sPortSelectMtuStr[];
 #pragma opt_propagation off
 #pragma pop
 
-extern char lbl_80319688[];
+extern char sPortDataIndReachedHwStr[];
 void RFCOMM_FlowReq(void *, u8, u8);
 void rfc_send_credit(void *, u8, u8);
 

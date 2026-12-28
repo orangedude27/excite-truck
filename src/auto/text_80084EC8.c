@@ -22674,7 +22674,7 @@ int port_get_signal_changes(void *port, int oldSignals, int newSignals) {
     return *((int *)((char *)port + 0x88)) & signals;
 }
 
-extern char lbl_80319688[];
+extern char sPortDataIndReachedHwStr[];
 void RFCOMM_FlowReq(void *, u8, u8);
 void rfc_send_credit(void *, u8, u8);
 void port_flow_control_peer(void *p_port, s32 enable, u16 num_credits) {
@@ -22738,7 +22738,7 @@ void port_flow_control_peer(void *p_port, s32 enable, u16 num_credits) {
         }
         if (*(u32 *)(port + PFC_RX_QBYTES_OFS) > 0x1F40U || *(u16 *)(port + PFC_RX_QCOUNT_OFS) > 0x10U) {
             if (port[PFC_RX_FLOW_OFS] != 0) return;
-            if (rfc_cb[PFC_TRACE_OFS] >= 4) bteLogMsg0(0x90003, lbl_80319688);
+            if (rfc_cb[PFC_TRACE_OFS] >= 4) bteLogMsg0(0x90003, sPortDataIndReachedHwStr);
             port[PFC_RX_FLOW_OFS] = 1;
             RFCOMM_FlowReq(*(void **)(port + PORT_MCB), port[PFC_DLCI_OFS], 0);
         }

@@ -3649,7 +3649,7 @@ extern int port_flow_control_user(void *port);
 extern int port_get_signal_changes(void *port, int oldSignals, int newSignals);
 
 
-extern char lbl_80319688[];
+extern char sPortDataIndReachedHwStr[];
 void RFCOMM_FlowReq(void *, u8, u8);
 void rfc_send_credit(void *, u8, u8);
 extern void port_flow_control_peer(void *p_port, s32 enable, u16 num_credits);
