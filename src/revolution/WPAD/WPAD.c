@@ -31,7 +31,7 @@ extern u8 gWPADRawExtScratch[];
 extern const u8 sExtDisconnectedPattern[];
 extern const char sSetConnectCallbackMsg[];
 extern const char sSetExtensionCallbackMsg[];
-extern const char lbl_803122D8[];
+extern const char sSetAutoSamplingBufMsg[];
 extern const char lbl_80312648[];
 extern const char lbl_80312654[];
 extern WPADCB* gWPADCBs[WPAD_MAX_CONTROLLERS];
@@ -2195,7 +2195,7 @@ void WPADSetAutoSamplingBuf(s32 chan, void* pBuffer, u32 len) {
     s32 fmtSize;
     int i;
 
-    WPADDbgPrint(lbl_803122D8);
+    WPADDbgPrint(sSetAutoSamplingBufMsg);
 
     enabled = OSDisableInterrupts();
     p = gWPADCBs[chan];
