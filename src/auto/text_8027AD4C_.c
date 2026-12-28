@@ -208,9 +208,16 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" long loadBracketRecord(void *self, void *arg1, void *unused) {
+/* Fill one "bracket" value-file record (stride 0x1F4) from a value-file item: store the item,
+ * its "identifier" and "bracket_name" values and the current contest context value, load every
+ * "event_goal" child into the record's 0x3C-stride goal list (a goal loadEventGoalEntry rejects
+ * is dropped by copying the last goal over it), then derive the bracket cleared/reached,
+ * all-goals-met and unlock-grade flags and the status text.  Returns the record's valid flag;
+ * loadValueFileIntoTable drops the record when it is 0. */
+extern "C" long loadBracketRecord(void *self, void *item, void *unused) {
 #pragma scheduling 603
     extern char lbl_80347A50[];
+    /* The bracket's "event_goal" children; check() is the entry's own "still valid" query. */
     class Entry {
     public:
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -219,6 +226,8 @@ extern "C" long loadBracketRecord(void *self, void *arg1, void *unused) {
         virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
         virtual long check();
     };
+    /* The value-file item.  The game's vtables carry two hidden entries, so declared virtual N
+     * sits at slot 4 + 4*N: has = 0xC, get = 0x14, at = 0x54. */
     class Source {
     public:
         virtual void v0();
@@ -232,87 +241,89 @@ extern "C" long loadBracketRecord(void *self, void *arg1, void *unused) {
         virtual void v20(); virtual void v21();
         virtual Entry *at(long);
     };
-    char *a0 = (char *)self;
-    char *base = lbl_80347A50;
-    long rate;
-    long off;
+    char *rec = (char *)self;
+    /* Attribute-name pool: +0xCC "difficulty", +0xE0 "bracket_name", +0xF0 "identifier". */
+    char *attrName = lbl_80347A50;
+    long unlockGrade;
+    long goalIndex;
     long i;
-    Entry *obj;
+    Entry *goalObj;
 
-    *(void **)(a0 + 8) = arg1;
-    *(unsigned char *)(a0 + 4) = 1;
-    if (arg1) {
-        rate = 0;
-        if (((Source *)arg1)->has(base + 0xCC) != 0) {
-            rate = findDifficultyByName((const char *)((Source *)arg1)->get(base + 0xCC));
-            if (getContestContextValue() < rate) {
-                *(unsigned char *)(a0 + 4) = 0;
+    *(void **)(rec + 8) = item;
+    *(unsigned char *)(rec + 4) = 1;
+    if (item) {
+        unlockGrade = 0;
+        if (((Source *)item)->has(attrName + 0xCC) != 0) {
+            unlockGrade = findDifficultyByName((const char *)((Source *)item)->get(attrName + 0xCC));
+            if (getContestContextValue() < unlockGrade) {
+                *(unsigned char *)(rec + 4) = 0;
             }
         }
-        if (*(unsigned char *)(a0 + 4) != 0) {
-            *(long *)(a0 + 0x10) = ((Source *)arg1)->get(base + 0xE0);
-            *(long *)(a0 + 0xC) = ((Source *)arg1)->get(base + 0xF0);
-            *(long *)(a0 + 0x14) = getContestContextValue();
+        if (*(unsigned char *)(rec + 4) != 0) {
+            *(long *)(rec + 0x10) = ((Source *)item)->get(attrName + 0xE0);
+            *(long *)(rec + 0xC) = ((Source *)item)->get(attrName + 0xF0);
+            *(long *)(rec + 0x14) = getContestContextValue();
             i = 0;
-            while ((obj = ((Source *)arg1)->at(i)) != 0) {
-                long n = *(volatile long *)(a0 + 0x1C);
-                char *list = *(char **)(a0 + 0x18);
-                *(volatile long *)(a0 + 0x1C) = n + 1;
-                if (((long (*)(char *, void *))loadEventGoalEntry)(list + n * 0x3C, obj) == 0) {
-                    register long idx = *(volatile long *)(a0 + 0x1C) - 1;
-                    if (idx >= 0) {
-                        long cnt = *(volatile long *)(a0 + 0x1C);
-                        if (idx < cnt) {
-                            long last = cnt - 1;
-                            if (idx != last) {
-                                register char *b = *(char **)(a0 + 0x18);
-                                char *s = b + last * 0x3C;
-                                b = b + idx * 0x3C;
-                                b[4] = s[4];
-                                *(long *)(b + 8) = *(long *)(s + 8);
-                                *(long *)(b + 0xC) = *(long *)(s + 0xC);
-                                b[0x10] = s[0x10];
-                                b[0x11] = s[0x11];
-                                b[0x12] = s[0x12];
-                                *(EntryWordPair *)(b + 0x14) = *(EntryWordPair *)(s + 0x14);
-                                *(EntryWordPair *)(b + 0x1C) = *(EntryWordPair *)(s + 0x1C);
-                                *(long *)(b + 0x24) = *(long *)(s + 0x24);
-                                *(long *)(b + 0x28) = *(long *)(s + 0x28);
-                                *(long *)(b + 0x2C) = *(long *)(s + 0x2C);
-                                *(long *)(b + 0x30) = *(long *)(s + 0x30);
-                                *(long *)(b + 0x34) = *(long *)(s + 0x34);
-                                b[0x38] = s[0x38];
+            while ((goalObj = ((Source *)item)->at(i)) != 0) {
+                long goalCount = *(volatile long *)(rec + 0x1C);
+                char *goalList = *(char **)(rec + 0x18);
+                *(volatile long *)(rec + 0x1C) = goalCount + 1;
+                if (((long (*)(char *, void *))loadEventGoalEntry)(goalList + goalCount * 0x3C, goalObj) == 0) {
+                    /* Unusable goal: drop it by copying the last goal over it. */
+                    register long dropIndex = *(volatile long *)(rec + 0x1C) - 1;
+                    if (dropIndex >= 0) {
+                        long count = *(volatile long *)(rec + 0x1C);
+                        if (dropIndex < count) {
+                            long lastIndex = count - 1;
+                            if (dropIndex != lastIndex) {
+                                register char *dst = *(char **)(rec + 0x18);
+                                char *src = dst + lastIndex * 0x3C;
+                                dst = dst + dropIndex * 0x3C;
+                                dst[4] = src[4];
+                                *(long *)(dst + 8) = *(long *)(src + 8);
+                                *(long *)(dst + 0xC) = *(long *)(src + 0xC);
+                                dst[0x10] = src[0x10];
+                                dst[0x11] = src[0x11];
+                                dst[0x12] = src[0x12];
+                                *(EntryWordPair *)(dst + 0x14) = *(EntryWordPair *)(src + 0x14);
+                                *(EntryWordPair *)(dst + 0x1C) = *(EntryWordPair *)(src + 0x1C);
+                                *(long *)(dst + 0x24) = *(long *)(src + 0x24);
+                                *(long *)(dst + 0x28) = *(long *)(src + 0x28);
+                                *(long *)(dst + 0x2C) = *(long *)(src + 0x2C);
+                                *(long *)(dst + 0x30) = *(long *)(src + 0x30);
+                                *(long *)(dst + 0x34) = *(long *)(src + 0x34);
+                                dst[0x38] = src[0x38];
                             }
-                            *(volatile long *)(a0 + 0x1C) = *(volatile long *)(a0 + 0x1C) - 1;
+                            *(volatile long *)(rec + 0x1C) = *(volatile long *)(rec + 0x1C) - 1;
                         }
                     }
                 }
                 i += 1;
             }
-            if (*(long *)(a0 + 0x1C) > 0) {
-                *(char *)(a0 + 0x1F0) = isEventPathBracketCleared(*(long *)(a0 + 0x10));
-                *(char *)(a0 + 0x1F1) = isEventPathBracketReached(*(long *)(a0 + 0x10));
-                off = 0;
-                *(unsigned char *)(a0 + 0x1F2) = 1;
-                if (*(long *)(a0 + 0x1C) > 0) {
+            if (*(long *)(rec + 0x1C) > 0) {
+                *(char *)(rec + 0x1F0) = isEventPathBracketCleared(*(long *)(rec + 0x10));
+                *(char *)(rec + 0x1F1) = isEventPathBracketReached(*(long *)(rec + 0x10));
+                goalIndex = 0;
+                *(unsigned char *)(rec + 0x1F2) = 1;
+                if (*(long *)(rec + 0x1C) > 0) {
                     i = 0;
-                    while (off < *(volatile long *)(a0 + 0x1C)) {
-                        *(unsigned char *)(a0 + 0x1F2) =
-                            (*(unsigned char *)(a0 + 0x1F2) & ((Entry *)(*(char **)(a0 + 0x18) + i))->check()) != 0;
+                    while (goalIndex < *(volatile long *)(rec + 0x1C)) {
+                        *(unsigned char *)(rec + 0x1F2) =
+                            (*(unsigned char *)(rec + 0x1F2) & ((Entry *)(*(char **)(rec + 0x18) + i))->check()) != 0;
                         i += 0x3C;
-                        off++;
+                        goalIndex++;
                     }
                 }
-                getEventPathStatusText(*(long *)(a0 + 0x10), a0 + 0x18C, 0x64);
-                *(char *)(a0 + 0x1F3) = rate > 0;
+                getEventPathStatusText(*(long *)(rec + 0x10), rec + 0x18C, 0x64);
+                *(char *)(rec + 0x1F3) = unlockGrade > 0;
             } else {
-                *(unsigned char *)(a0 + 4) = 0;
+                *(unsigned char *)(rec + 4) = 0;
             }
         }
     } else {
-        *(unsigned char *)(a0 + 4) = 0;
+        *(unsigned char *)(rec + 4) = 0;
     }
-    return *(unsigned char *)(a0 + 4);
+    return *(unsigned char *)(rec + 4);
 }
 #pragma cplusplus reset
 #pragma pop
