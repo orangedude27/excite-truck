@@ -3860,11 +3860,11 @@
   "track-music-song-list-shuffle-order-context-slots-and-the-tr": {
    "title": "Track music: song list, shuffle order, context slots and the TrkMusDash menu",
    "topic": "mechanics",
-   "by": "api-qwen4-p1-high-2",
+   "by": "api-qwen4-p3-high-1",
    "file": "docs/track-music-song-list-shuffle-order-context-slots-and-the-tr.md",
-   "updated_at": 1798412703.031152,
+   "updated_at": 1798477319.7906303,
    "open_to_agents": true,
-   "sha256": "0f771100a4b1b5174ab5bcc6cad0dc59abb47bb89224df3ba1743eaaf328816f",
+   "sha256": "52106983a5ac2ad59a381c4b4fc03a6d6cdf15d3f852b0150a1f0a8abbb07371",
    "cites": {
     "TrackMusic_clearContext": {
      "code": "",
@@ -3902,6 +3902,10 @@
      "code": "",
      "matched": true
     },
+    "confirmTrackMusicChange": {
+     "code": "",
+     "matched": true
+    },
     "destroyTrackMusicResource": {
      "code": "",
      "matched": true
@@ -3927,6 +3931,10 @@
      "matched": true
     },
     "getTrackMusicBuffer": {
+     "code": "",
+     "matched": true
+    },
+    "getTrackMusicMode": {
      "code": "",
      "matched": true
     },
@@ -3962,6 +3970,10 @@
      "code": "",
      "matched": true
     },
+    "syncRaceMusicOptionChild": {
+     "code": "",
+     "matched": true
+    },
     "trackMusicNoneSong": {
      "code": "",
      "matched": true
@@ -3983,6 +3995,10 @@
      "matched": true
     },
     "trackMusicUpdate": {
+     "code": "",
+     "matched": true
+    },
+    "updateRaceMusicOption": {
      "code": "",
      "matched": true
     }
