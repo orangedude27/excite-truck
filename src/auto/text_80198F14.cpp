@@ -6612,7 +6612,11 @@ extern void drawSphereAt(void*, s32, f32);
     }
 }
 #pragma scheduling on
-extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* arg4, s32 arg5, s32 arg6) {
+/* Soevent / static-object node constructor: installs the soevent vtable and copies the
+   caller's 12-word world matrix into the node at +0x04, then stores classId (+0x34),
+   instanceId (+0x38), owner (+0x3C) and the context hook (+0x48) and lets the owner's
+   vtable slot 9 see the new node.  Returns the node. */
+extern "C" void* fn_801A4A8C(void* node, s32 instanceId, s32 classId, void* owner, u32* worldMatrix, s32 context, s32 arg6) {
     struct VTable2C {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -6620,38 +6624,38 @@ extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* ar
     };
     register void* vtable = lbl_803336F8;
     s32 t11, t10, t9, t8, t7, t6, t5, t4, t3, t2, t1, t0;
-    t0 = *(volatile s32*)((char*)arg4 + 0x00);
-    t2 = *(volatile s32*)((char*)arg4 + 0x08);
-    t3 = *(volatile s32*)((char*)arg4 + 0x0C);
-    t4 = *(volatile s32*)((char*)arg4 + 0x10);
-    t5 = *(volatile s32*)((char*)arg4 + 0x14);
-    t6 = *(volatile s32*)((char*)arg4 + 0x18);
-    t1 = *(volatile s32*)((char*)arg4 + 0x04);
-    t8 = *(volatile s32*)((char*)arg4 + 0x20);
-    t9 = *(volatile s32*)((char*)arg4 + 0x24);
-    t10 = *(volatile s32*)((char*)arg4 + 0x28);
-    t7 = *(volatile s32*)((char*)arg4 + 0x1C);
-    t11 = *(volatile s32*)((char*)arg4 + 0x2C);
-    *(void**)((u8*)arg0 + 0x3C) = arg3;
-    *(s32*)((u8*)arg0 + 0x38) = arg1;
-    *(s32*)((u8*)arg0 + 0x48) = arg5;
-    *(s32*)((u8*)arg0 + 0x34) = arg2;
-    *(s32*)((u8*)arg0 + 4) = t0;
-    *(s32*)((u8*)arg0 + 8) = t1;
-    *(s32*)((u8*)arg0 + 0xC) = t2;
-    *(s32*)((u8*)arg0 + 0x10) = (s32)t3;
-    *(s32*)((u8*)arg0 + 0x14) = t4;
-    *(s32*)((u8*)arg0 + 0x18) = t5;
-    *(s32*)((u8*)arg0 + 0x1C) = t6;
-    *(s32*)((u8*)arg0 + 0x20) = t7;
-    *(s32*)((u8*)arg0 + 0x24) = t8;
-    *(s32*)((u8*)arg0 + 0x28) = t9;
-    *(s32*)((u8*)arg0 + 0x2C) = (int)t10;
-    *(void**)arg0 = vtable;
-    *(s32*)((u8*)arg0 + 0x30) = t11;
-    ((VTable2C*)arg3)->Call(arg0, arg2, (s32)arg3);
-    updateShapeTransform(arg0);
-    return arg0;
+    t0 = *(volatile s32*)((char*)worldMatrix + 0x00);
+    t2 = *(volatile s32*)((char*)worldMatrix + 0x08);
+    t3 = *(volatile s32*)((char*)worldMatrix + 0x0C);
+    t4 = *(volatile s32*)((char*)worldMatrix + 0x10);
+    t5 = *(volatile s32*)((char*)worldMatrix + 0x14);
+    t6 = *(volatile s32*)((char*)worldMatrix + 0x18);
+    t1 = *(volatile s32*)((char*)worldMatrix + 0x04);
+    t8 = *(volatile s32*)((char*)worldMatrix + 0x20);
+    t9 = *(volatile s32*)((char*)worldMatrix + 0x24);
+    t10 = *(volatile s32*)((char*)worldMatrix + 0x28);
+    t7 = *(volatile s32*)((char*)worldMatrix + 0x1C);
+    t11 = *(volatile s32*)((char*)worldMatrix + 0x2C);
+    *(void**)((u8*)node + 0x3C) = owner;
+    *(s32*)((u8*)node + 0x38) = instanceId;
+    *(s32*)((u8*)node + 0x48) = context;
+    *(s32*)((u8*)node + 0x34) = classId;
+    *(s32*)((u8*)node + 4) = t0;
+    *(s32*)((u8*)node + 8) = t1;
+    *(s32*)((u8*)node + 0xC) = t2;
+    *(s32*)((u8*)node + 0x10) = (s32)t3;
+    *(s32*)((u8*)node + 0x14) = t4;
+    *(s32*)((u8*)node + 0x18) = t5;
+    *(s32*)((u8*)node + 0x1C) = t6;
+    *(s32*)((u8*)node + 0x20) = t7;
+    *(s32*)((u8*)node + 0x24) = t8;
+    *(s32*)((u8*)node + 0x28) = t9;
+    *(s32*)((u8*)node + 0x2C) = (int)t10;
+    *(void**)node = vtable;
+    *(s32*)((u8*)node + 0x30) = t11;
+    ((VTable2C*)owner)->Call(node, classId, (s32)owner);
+    updateShapeTransform(node);
+    return node;
 }
 
 #pragma push
