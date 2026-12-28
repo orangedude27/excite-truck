@@ -4806,9 +4806,10 @@ extern "C" void* initBoxShape(void *shape, s32 owner, s32 byteSwap) {
     return shape;
 }
 #pragma use_lmw_stmw on
-/* Dispatch a shape contact operation by the FourCC tag at shape+0x18: FLSR aims the box
- * influence radius and resolves the contact, SPHR resolves the sphere/body contact, TUBE
- * tests tube contact, and GRUP runs its virtual handler. Unknown tags do nothing. */
+/* Shape-side contact dispatch, the counterpart of dispatchCollisionByShapeType: switch on
+   the FourCC tag at shape+0x18.  FLSR runs applyBoxInfluence (which aims the influence
+   radius and resolves the contact), SPHR runs the sphere/body contact test, TUBE resolves
+   a box contact, and GRUP runs the group's virtual handler; any other tag does nothing. */
 extern "C" void dispatchShapeContactByType(void* object, void* shape) {
     switch (*(s32*)((u8*)shape + 0x18)) {
     case 'FLSR':
