@@ -58,7 +58,7 @@ extern int stricmp(const char *, const char *);
   extern void releaseCachedChunk(void);
   extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 
-extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
+                                                                                           
 extern int loadParticleEmitter(void);
 extern int getChunkSys(void);
 extern int findEmitterIdByName(unsigned char *);
