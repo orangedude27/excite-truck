@@ -37,9 +37,12 @@ truck's queue and bumps its count.
 
 ## Drawing
 
-The drawing pass (fn_80294ED4, unnamed) walks each truck's queue and renders
-every entry as a billboard using the lights.tex/glowz.tex texture page (it is
-invoked through [updateTruckEffectsModeThunk](../src/auto/text_8029496C_.c "[[updateTruckEffectsModeThunk]]")).
+[drawTruckLights](../src/auto/text_8029496C_.c "[[drawTruckLights]]") (invoked through [updateTruckEffectsModeThunk](../src/auto/text_8029496C_.c "[[updateTruckEffectsModeThunk]]")) walks each
+truck's queue and, for every entry, builds a camera-facing quad in
+[drawTruckLightBillboard](../src/auto/text_8029496C_.c "[[drawTruckLightBillboard]]") — the hang point extended along the two view axes by
+the light's width/height, the packed colour on all four vertices, and UVs tiled
+by light type — then submits it as four triangles through DrawList_SubmitTriangles
+using the lights.tex/glowz.tex texture page.
 
 *Guessed details: the exact weather semantics of the +4 flag and type==1. The
 property names ("color", "rad", "width", "height", "light_type") are confirmed
