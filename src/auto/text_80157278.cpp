@@ -2599,9 +2599,9 @@ extern "C" f32 updateJumpComboTracker(void *comboTracker, const void *carObj) {
     s32 atLastRecord;
     s32 recordCount;
     s32 currentRecord;
-    s32 clear = 0;
+    s32 zero = 0;
     s32 step;
-    f32 timer;
+    f32 windowTimer;
     s32 carState = *(const s32 *)((const u8 *)carObj + 0x2620);
     if (carState > 0) {
         self->mAccruedTime270 = self->mAccruedTime270 + FRAME_TIME;
@@ -2612,7 +2612,7 @@ extern "C" f32 updateJumpComboTracker(void *comboTracker, const void *carObj) {
         self->mComboLevel274 = self->mComboLevel274 + 1;
         self->mPendingJumps278 = self->mPendingJumps278 + 1;
         register f32 resetMultiplier = 1.0f;
-        self->mJumpFlag26C = clear;
+        self->mJumpFlag26C = zero;
         for (step = 0; step < self->mComboLevel274; step++) {
             *(s32 *)(trackerBytes + 0x264) = *(s32 *)(trackerBytes + 0x264) + 1;
             *(s32 *)(trackerBytes + 0x260) = *(s32 *)(trackerBytes + 0x260) + 1;
@@ -2620,7 +2620,7 @@ extern "C" f32 updateJumpComboTracker(void *comboTracker, const void *carObj) {
             self->mProgress25C = resetMultiplier;
             self->v32();
             if (self->mStepFlag248 != 0 && self->mInstance268 != 0) {
-                *(s32 *)((u8 *)self->mInstance268 + 8) = clear;
+                *(s32 *)((u8 *)self->mInstance268 + 8) = zero;
             }
         }
     }
@@ -2631,15 +2631,15 @@ extern "C" f32 updateJumpComboTracker(void *comboTracker, const void *carObj) {
     }
     if (self->mAccruedTime270 > BONUS_AWARD_TIME) {
         register s32 pendingCount = self->mPendingJumps278;
-        self->mComboLevel274 = clear;
+        self->mComboLevel274 = zero;
         if (pendingCount > 0) {
             ((void (*)(void *, s32, s32))pushAwardStatEvent)((void *)0x50204, self->m4, pendingCount);
-            self->mPendingJumps278 = clear;
+            self->mPendingJumps278 = zero;
         }
     }
-    timer = self->m254 - 0.0166834f;
+    windowTimer = self->m254 - 0.0166834f;
     self->mJumpFlag26C = 0;
-    self->m254 = floatMax(0.0f, timer);
+    self->m254 = floatMax(0.0f, windowTimer);
     if (getCarStateCounter((void *)carObj) == 0 && self->v37() == 0) {
         self->m254 = floatMax(self->m254, BONUS_MIN_TIME);
     }
