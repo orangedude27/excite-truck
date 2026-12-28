@@ -755,39 +755,39 @@ extern "C" void loadArtSetRecords(void) {
         virtual EntryIface *getEntry(s32);
     };
 
-    char *stringBase;
-    Fn80232230_Record *record;
-    ListIface *list;
-    EntryIface *entry;
-    int i;
-    f32 temp_f31;
+    char *messageStrings;
+    Fn80232230_Record *artRecord;
+    ListIface *entryList;
+    EntryIface *valueEntry;
+    int entryIndex;
+    f32 defaultExtraWidth;
 
     *(s32 *)(gArtSetRecords + 4) = 0;
-    stringBase = lbl_80340440;
-    list = (ListIface *)getQuietValueFile(stringBase + 0x94);
-    if (list != NULL) {
-        temp_f31 = lbl_8056368C;
-        for (i = 0; (entry = list->getEntry(i)) != NULL; i++) {
-            if (stricmp(entry->getName(), sArtSetEntryName) == 0) {
-                record = &((Fn80232230_Record *)(*(u8 **)gArtSetRecords))[(*(s32 *)(gArtSetRecords + 4))++];
-                record->seq = entry->getString(sArtSetKeySequence);
-                if (entry->hasKey(sArtSetKeyArtName) != 0 &&
-                    entry->hasKey(sArtSetKeyArtIndex) != 0) {
-                    record->resource = ArtSetGet(entry->getString(sArtSetKeyArtName));
-                    record->artIdx = entry->getInt(sArtSetKeyArtIndex);
-                    record->field18 = entry->getFloat(stringBase + 0xA0, 0.0f);
-                    record->handle = -1;
+    messageStrings = lbl_80340440;
+    entryList = (ListIface *)getQuietValueFile(messageStrings + GTEX_ART_SET_FILE);
+    if (entryList != NULL) {
+        defaultExtraWidth = lbl_8056368C;
+        for (entryIndex = 0; (valueEntry = entryList->getEntry(entryIndex)) != NULL; entryIndex++) {
+            if (stricmp(valueEntry->getName(), sArtSetEntryName) == 0) {
+                artRecord = &((Fn80232230_Record *)(*(u8 **)gArtSetRecords))[(*(s32 *)(gArtSetRecords + 4))++];
+                artRecord->seq = valueEntry->getString(sArtSetKeySequence);
+                if (valueEntry->hasKey(sArtSetKeyArtName) != 0 &&
+                    valueEntry->hasKey(sArtSetKeyArtIndex) != 0) {
+                    artRecord->resource = ArtSetGet(valueEntry->getString(sArtSetKeyArtName));
+                    artRecord->artIdx = valueEntry->getInt(sArtSetKeyArtIndex);
+                    artRecord->field18 = valueEntry->getFloat(messageStrings + GTEX_ART_SET_KEY_WIDTH, 0.0f);
+                    artRecord->handle = -1;
                 } else {
-                    record->resource = 0;
-                    record->artIdx = 0;
-                    record->field18 = temp_f31;
-                    record->handle = (s32)RegisterTextureByName(entry->getString(sArtSetKeyTexture), 0);
+                    artRecord->resource = 0;
+                    artRecord->artIdx = 0;
+                    artRecord->field18 = defaultExtraWidth;
+                    artRecord->handle = (s32)RegisterTextureByName(valueEntry->getString(sArtSetKeyTexture), 0);
                 }
-                record->scale = entry->getFloat(sArtSetKeyScale, f32OneAlt);
-                record->flag = entry->getByte(stringBase + 0xB0, 0);
+                artRecord->scale = valueEntry->getFloat(sArtSetKeyScale, f32OneAlt);
+                artRecord->flag = valueEntry->getByte(messageStrings + GTEX_ART_SET_KEY_UNSHADED, 0);
             }
         }
-        releaseValueFile(list);
+        releaseValueFile(entryList);
     }
 }
 #pragma cplusplus reset
