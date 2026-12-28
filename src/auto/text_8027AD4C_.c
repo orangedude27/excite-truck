@@ -218,7 +218,7 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
  */
 extern "C" long loadBracketRecord(void *self, void *item, void *unused) {
 #pragma scheduling 603
-    extern char lbl_80347A50[];
+    extern char gEventPathStringPool[];
     /* The bracket's "event_goal" children; check() is the entry's own "still valid" query. */
     class Entry {
     public:
@@ -245,7 +245,7 @@ extern "C" long loadBracketRecord(void *self, void *item, void *unused) {
     };
     char *rec = (char *)self;
     /* Attribute-name pool: +0xCC "difficulty", +0xE0 "bracket_name", +0xF0 "identifier". */
-    char *attrName = lbl_80347A50;
+    char *attrName = gEventPathStringPool;
     long unlockGrade;
     long goalIndex;
     long i;
@@ -1018,9 +1018,9 @@ void recordSeedContestResults(void) {
             loadModeResourcesThunk(savedMode);
     }
 }
-extern char lbl_80347A50[];
+extern char gEventPathStringPool[];
 /* Type name of the goal nodes inside an "event_path" object. */
-#define OBJ_TYPE_EVENT_GOAL ((const char *)&lbl_80347A50) /* "event_goal" */
+#define OBJ_TYPE_EVENT_GOAL ((const char *)&gEventPathStringPool) /* "event_goal" */
 
 /* One contest event in the arrays registerEventPathFile builds (stride 0x14);
  * findContestEvent searches them by contestName. */
@@ -1241,7 +1241,7 @@ struct EventPathRegistry {
 };
 #pragma cplusplus on
 extern "C" void registerEventPathFile(void *arg0, long arg1, void *arg2) {
-    extern char lbl_80347A50[];
+    extern char gEventPathStringPool[];
     extern void *getValueFile(void *);
     struct EventPathRegistry *ctx = (struct EventPathRegistry *)arg0;
     void *outerList;
@@ -1266,7 +1266,7 @@ extern "C" void registerEventPathFile(void *arg0, long arg1, void *arg2) {
             initEventPathRecord(record, arg1, outerItem);
             innerIndex = 0;
             while ((innerItem = ((SubIface8027C2B8 *)outerItem)->fetchSub(innerIndex)) != 0) {
-                if (stricmp(((ItemIface8027C2B8 *)innerItem)->getName(), lbl_80347A50) == 0) {
+                if (stricmp(((ItemIface8027C2B8 *)innerItem)->getName(), gEventPathStringPool) == 0) {
                     fillContestEvent((char *)ctx->tableArray + ctx->itemCount++ * 0x14, arg1, *(long *)(record + 4), innerItem);
                 }
                 innerIndex++;
@@ -1422,7 +1422,7 @@ void releaseEventPathOracle(void) {
 }
 
 long checkContestGradeRequirement(void *);
-extern char lbl_80347A50[];
+extern char gEventPathStringPool[];
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" long isCareerPathCleared(void *pathRecord) {
@@ -1486,7 +1486,7 @@ extern void boundedSprintf(void *, int, const char *, ...);
 extern "C" void formatEventGoalStatus(void *record, unsigned char *outText, int maxLen) {
     char formatBuffer[0x64];
     Fn8027C8B8Formatter *formatter;
-    register char *eventGoalBase = lbl_80347A50;
+    register char *eventGoalBase = gEventPathStringPool;
     register int remaining = maxLen;
     char *dest = (char *)outText;
     register void *object = record;
