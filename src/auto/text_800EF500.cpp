@@ -99,7 +99,7 @@ extern u8 sSeqPlayerFile[];
 extern u8 lbl_80323B94[];
 extern "C" u32 nextSndRandom(void);
 extern u8 sVolumeAssertMsg[];
-extern u8 lbl_80323C14[];
+extern u8 sPitchAssertMsg[];
 extern u8 lbl_80323C3C[];
 extern u8 sLinkListFileName[];
 extern u8 sPointerNullMsg[];
@@ -3259,7 +3259,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail9SeqPlayerFv(void* self) {
     *(u8*)((u8*)seqPlayer + 0x15) = 0;
 }
 #pragma pop
-extern u8 sSeqPlayerFile[], lbl_80323C14[], sVolumeAssertMsg[];
+extern u8 sSeqPlayerFile[], sPitchAssertMsg[], sVolumeAssertMsg[];
 extern u8 sLinkListFileName[], sPointerNullMsg[];
 #pragma push
 #pragma small_data off
@@ -3300,7 +3300,7 @@ void nw4hbm::snd::detail::SeqPlayer::SetVolume(float volume) {
 
 extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_800EF804(void* self, float volume) {
     /* Sets the sequence player's pitch (offset 0x34), asserting it is non-negative. */
-    if (!(volume >= 0.0f)) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x164, (const char*)lbl_80323C14);
+    if (!(volume >= 0.0f)) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x164, (const char*)sPitchAssertMsg);
     unsigned int interruptLevel = OSDisableInterrupts();
     *(float*)((unsigned char*)self + 0x34) = volume;
     OSRestoreInterrupts(interruptLevel);

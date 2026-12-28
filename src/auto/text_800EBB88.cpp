@@ -99,7 +99,7 @@ extern u8 sSeqPlayerFile[];
 extern u8 lbl_80323B94[];
 extern "C" u32 nextSndRandom(void);
 extern u8 sVolumeAssertMsg[];
-extern u8 lbl_80323C14[];
+extern u8 sPitchAssertMsg[];
 extern u8 lbl_80323C3C[];
 extern u8 sLinkListFileName[];
 extern u8 sPointerNullMsg[];
@@ -1674,7 +1674,7 @@ extern "C" void Close__Q46nw4hbm3snd6detail8SeqTrackFv(void*);
 extern "C" void Stop__Q46nw4hbm3snd6detail9SeqPlayerFv(void* self);
 
 #pragma pop
-extern u8 sSeqPlayerFile[], lbl_80323C14[], sVolumeAssertMsg[];
+extern u8 sSeqPlayerFile[], sPitchAssertMsg[], sVolumeAssertMsg[];
 extern u8 sLinkListFileName[], sPointerNullMsg[];
 #pragma push
 #pragma small_data off
