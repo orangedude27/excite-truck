@@ -328,7 +328,10 @@ extern const char lbl_80558F04[];
 extern const char lbl_80558F04[6];
 #pragma small_data on
 
+#pragma push
+#pragma pool_data on
 #pragma pool_strings off
+#pragma readonly_strings off
 void ReportOSInfo_8004AA40(void) {
     extern char lbl_80303E08[];
     u32 type;
