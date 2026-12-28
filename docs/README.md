@@ -53,6 +53,10 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
 - [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
 
+## How it was built
+
+- [Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md)
+
 ## Everything else
 
 - [Credits sequence: credits.val pages, items and the firetext typewriter](credits-sequence-credits-val-pages-items-and-the-firetext-ty.md)

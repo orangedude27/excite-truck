@@ -3525,6 +3525,41 @@
     }
    }
   },
+  "untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th": {
+   "title": "Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link",
+   "topic": "build",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md",
+   "updated_at": 1798448961.522403,
+   "open_to_agents": true,
+   "sha256": "9d17c59ff3013db04aaadbe71c65a709d475456e4bd22b1a5aa8bc6a480f4384",
+   "cites": {
+    "DVDConvertEntrynumToPath": {
+     "code": "",
+     "matched": false
+    },
+    "__DVDStoreErrorCode": {
+     "code": "",
+     "matched": true
+    },
+    "cbForCancel": {
+     "code": "",
+     "matched": true
+    },
+    "dvdCancelAll": {
+     "code": "",
+     "matched": true
+    },
+    "onBootDataReadComplete": {
+     "code": "",
+     "matched": true
+    },
+    "onDiscHeaderReadComplete": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle": {
    "title": "Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws",
    "topic": "mechanics",
