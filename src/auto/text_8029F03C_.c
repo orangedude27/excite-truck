@@ -1095,7 +1095,7 @@ int handleEffectEvent(EffectEventParams *request) {
     w3 = ((volatile int *)request)[3];
     w4 = ((volatile int *)request)[4];
     w5 = ((volatile int *)request)[5];
-    spawnKind = *(volatile short *)&request->unk_0x18;
+    spawnKind = *(volatile short *)&request->spawnKind;
     effectId = *(volatile int *)&request->unk_0x1C;
     ((int *)&params)[0] = w0;
     ((int *)&params)[1] = w1;
