@@ -2591,7 +2591,7 @@ s32 fn_80158D04(void *);
    (mProgress25C). Once the accrued time passes 0.8 s the pending count is awarded as stat
    0x50204. The frame ends by decaying m254 by one frame and scoring the accrued multiplier
    (returned, else 0) when the window runs out or the tracker has reached its last record. */
-extern "C" f32 JumpComboTracker_update(void *tracker, const void *car) {
+extern "C" f32 updateJumpComboTracker(void *tracker, const void *car) {
     u8 *trackerBytes = (u8 *)tracker;
     BonusTrackerObj *self = (BonusTrackerObj *)tracker;
     f32 scoredValue;
