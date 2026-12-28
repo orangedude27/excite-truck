@@ -45,7 +45,7 @@ extern "C" char lbl_8032D0EC[];
 extern "C" char lbl_8032D0FC[];
 extern "C" {
 __declspec(section ".sdata") extern char sInfoSectionName[];
-__declspec(section ".sdata") extern char lbl_80559E28[];
+__declspec(section ".sdata") extern char sVersionPropName[];
 __declspec(section ".sdata") extern char sArtSectionName[];
 __declspec(section ".sdata") extern char sTextSectionName[];
 __declspec(section ".sdata") extern char sGartSectionName[];
@@ -958,7 +958,7 @@ extern "C" void OVEditRemoveLayout(void *layoutPtr) {
             legacyTextCoords = 1;
             if (((Config *)*(void **)(object + 0x28))->has(sInfoSectionName) != 0) {
                 void *properties = ((Config *)*(void **)(object + 0x28))->getObject(sInfoSectionName);
-                legacyTextCoords = ((Properties *)properties)->set(lbl_80559E28, 1) < 1;
+                legacyTextCoords = ((Properties *)properties)->set(sVersionPropName, 1) < 1;
             }
             *(s32 *)(object + 0x2C) = (s32)((void *(*)(void *, const char *))collectNamedItems)(*(void **)(object + 0x28), sArtSectionName);
             *(s32 *)(object + 0x30) = (s32)((void *(*)(void *, const char *))collectNamedTextEntries)(*(void **)(object + 0x28), sTextSectionName);
