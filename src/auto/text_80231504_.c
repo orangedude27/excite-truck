@@ -171,7 +171,7 @@ struct Fn80232230_List {
 extern f32 lbl_80563680;
 extern f32 f32OneAlt;
 extern f32 lbl_80563688;
-extern f32 lbl_8056368C;
+extern f32 f32ZeroAlt;
 extern const f64 lbl_80563698;
 extern f32 fn_8023400C(s32);
 extern void drawPictureScaled(s32, s32, s32, f32, f32, f32, f32, f32);
@@ -278,7 +278,7 @@ static inline s32 fn_80231D84_addEscape(f32 *adv, char *text, f32 x, f32 y, f32 
             Fn80231AF0_Entry *e = &((Fn80231AF0_Table *)gArtSetRecords)->entries[i];
             if (strcollThunk(text + 1, e->name, strlen(e->name)) == 0) {
                 Fn80231D84_Rec *r;
-                f32 extra = lbl_8056368C;
+                f32 extra = f32ZeroAlt;
                 r = &((Fn80231D84_Table *)gPictureDrawQueue)->recs[((Fn80231D84_Table *)gPictureDrawQueue)->count++];
                 r->idx = i;
                 if (e->unkC != 0) {
@@ -487,9 +487,9 @@ loop_body:
         f26 = *(f32 *)(record + 8);
         f27 = f25 + *(f32 *)(record + 0x14);
         f28 = f26 - *(f32 *)(record + 0x10);
-        updateDrawListActiveFlag(color, 0, f25, f26, *(f32 *)(record + 0x0C), lbl_8056368C, lbl_8056368C);
-        updateDrawListActiveFlag(color, 0, f27, f26, *(f32 *)(record + 0x0C), f32OneAlt, lbl_8056368C);
-        updateDrawListActiveFlag(color, 1, f25, f28, *(f32 *)(record + 0x0C), lbl_8056368C, f32OneAlt);
+        updateDrawListActiveFlag(color, 0, f25, f26, *(f32 *)(record + 0x0C), f32ZeroAlt, f32ZeroAlt);
+        updateDrawListActiveFlag(color, 0, f27, f26, *(f32 *)(record + 0x0C), f32OneAlt, f32ZeroAlt);
+        updateDrawListActiveFlag(color, 1, f25, f28, *(f32 *)(record + 0x0C), f32ZeroAlt, f32OneAlt);
         updateDrawListActiveFlag(color, 1, f27, f28, *(f32 *)(record + 0x0C), f32OneAlt, f32OneAlt);
         DrawList_endMeshPass();
         DrawList_RestoreNormalMode();
@@ -772,7 +772,7 @@ extern "C" void loadArtSetRecords(void) {
     messageStrings = gTexMessages;
     entryList = (ListIface *)getQuietValueFile(messageStrings + GTEX_ART_SET_FILE);
     if (entryList != NULL) {
-        defaultExtraWidth = lbl_8056368C;
+        defaultExtraWidth = f32ZeroAlt;
         for (entryIndex = 0; (valueEntry = entryList->getEntry(entryIndex)) != NULL; entryIndex++) {
             if (stricmp(valueEntry->getName(), sArtSetEntryName) == 0) {
                 artRecord = &((ArtSetRecord *)(*(u8 **)gArtSetRecords))[(*(s32 *)(gArtSetRecords + 4))++];
@@ -1109,12 +1109,12 @@ u8 fontDescent(void *font) {
 void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32 scaleY, f32 spacing, f32 alpha) {
     s32 adjustedColor = color;
 
-    /* drawTextLineFlags with alignment flags 0 and 0.0f default extra spacing (lbl_8056368C):
+    /* drawTextLineFlags with alignment flags 0 and 0.0f default extra spacing (f32ZeroAlt):
      * let the debug hook adjust the color, then draw the line via drawTextLineCore
      * when the text is non-empty. */
     debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
-        drawTextLineCore((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
+        drawTextLineCore((u8 *)text, font, adjustedColor, x, 0, y, scaleX, scaleY, spacing, alpha, f32ZeroAlt);
     }
 }
 
@@ -1138,7 +1138,7 @@ void drawTextLine(char *text, s32 font, s32 color, s32 x, f32 y, f32 scaleX, f32
 #pragma dont_inline off
 
 extern int vsprintf(char *, const char *, va_list);
-extern f32 lbl_8056368C;
+extern f32 f32ZeroAlt;
 extern f32 f32OneAlt;
 extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern void drawTextLine(char *, s32, s32, s32, f32, f32, f32, f32, f32);
@@ -1156,7 +1156,7 @@ extern void DrawList_RestoreNormalMode(void);
 
     debugHookTextColor(&adjustedColor);
     if ((s8)*text != 0) {
-        drawTextLineCore(text, font, adjustedColor, x, flags, y, scaleX, scaleY, spacing, alpha, lbl_8056368C);
+        drawTextLineCore(text, font, adjustedColor, x, flags, y, scaleX, scaleY, spacing, alpha, f32ZeroAlt);
     }
 }
 #pragma push
@@ -1406,7 +1406,7 @@ extern void drawTextLineCore(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, 
 extern void drawText(u8 *, s32, s32, s32, f32, f32, f32);
 /* Draw text at (x, y) using the given font, with no picture, default color, and no extra offset. */
 /* Draw text at (x, y) using the given font, with default color (-1), line spacing 9, no picture and z=0. */ void drawTextDefault(u8 *text, s32 font, f32 x, f32 y) {
-    drawText(text, font, -1, 9, x, y, lbl_8056368C);
+    drawText(text, font, -1, 9, x, y, f32ZeroAlt);
 }
 
 #pragma push
@@ -1419,7 +1419,7 @@ void drawText(u8 *text, s32 font, s32 color, s32 lineSpacing, f32 x, f32 y, f32 
     colorValue = color;
     debugHookTextColor(&colorValue);
     if ((s8)*text != 0) {
-        drawTextLineCore(text, font, colorValue, lineSpacing, 0, x, y, f32OneAlt, z, f32OneAlt, lbl_8056368C);
+        drawTextLineCore(text, font, colorValue, lineSpacing, 0, x, y, f32OneAlt, z, f32OneAlt, f32ZeroAlt);
     }
 }
 #pragma pop
@@ -1648,7 +1648,7 @@ f32 fn_8023400C(s32 arg0) {
     s32 consumed;
 
     offset = arg0 * 0x58;
-    width = lbl_8056368C;
+    width = f32ZeroAlt;
     index = 0;
     height = width;
     text = (char *)(*(volatile s32 *)&textQueueBase) + offset;
@@ -1922,7 +1922,7 @@ void flushTextQueue(void)
     f32 kerning;
   } TextEntry;
   f32 f30 = lbl_80563688;
-  f32 f31 = lbl_8056368C;
+  f32 f31 = f32ZeroAlt;
   f32 f28;
   f32 f27;
   f32 f26;
@@ -2001,7 +2001,7 @@ void flushTextQueue(void)
               if (strcollThunk((const char *) (start + 1), (const char *) (*((u8 **) glyphDef)), strlen((const char *) (*((u8 **) glyphDef)))) == 0)
               {
                 queue = (s32 *) gPictureDrawQueue;
-                f24 = lbl_8056368C;
+                f24 = f32ZeroAlt;
                 glyphIndex = queue[1];
                 render = (*((u8 **) gPictureDrawQueue)) + (glyphIndex * 0x1C);
                 queue[1] = glyphIndex + 1;
@@ -2062,13 +2062,13 @@ void flushTextQueue(void)
           charStep = end - start;
           if (code != 0x20)
           {
-            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f25, f27, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f25, f27, f32ZeroAlt, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
             glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
-            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f24, f27, lbl_8056368C, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f24, f27, f32ZeroAlt, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x10)), *colorPtr, 0);
             glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
-            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f25, f26, lbl_8056368C, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f25, f26, f32ZeroAlt, *((f32 *) (glyphs + 0x0C)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
             glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
-            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f24, f26, lbl_8056368C, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
+            ((void (*)(f32, f32, f32, f32, f32, s32, s32))updateDrawListActiveFlag)(f24, f26, f32ZeroAlt, *((f32 *) (glyphs + 0x14)), *((f32 *) (glyphs + 0x18)), *colorPtr, 1);
           }
           charIndex += charStep;
           glyphs = *((u8 **) (object + 0x10)) + glyphOffset;
