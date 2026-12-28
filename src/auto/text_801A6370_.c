@@ -23,6 +23,16 @@
 // is either stale/cached or intrinsically tied to that matched function. Next
 // agent with working compile tools: rebuild fully, re-check .sdata2, and score
 // startNextCameraMove (its sZeroConst form is untested for score).
+// LATEST SESSION: harness arg-stripping bug still breaks get_candidate /
+// get_assembly / release_function / add_note / all compile tools ("missing
+// target_function"); the stale ticksToSeconds lease blocks claim_readable and
+// cannot be released, so no readability claims were possible. file_status
+// re-checked: .sdata2 diff unchanged ("> @86 = 1.0f, @87 = 0x0", only-yours);
+// the only 1.0f/0.0f literals left in this unit are initCameraFields' matched
+// stores (extern replacement guard-rejected), so the entries are stale-cache or
+// tied to that matched function. Next: release the lease, score the
+// bias-above-union variant (rev bcf5962e27109ce6244d) vs the 89 baseline,
+// full rebuild to re-check .sdata2.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
