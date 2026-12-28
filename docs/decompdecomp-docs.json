@@ -1670,6 +1670,29 @@
     }
    }
   },
+  "hi-score-targets-the-hi-score-target-object-unit-entries-and": {
+   "title": "Hi-score targets: the hi_score_target object unit, entries and their draw modes",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/hi-score-targets-the-hi-score-target-object-unit-entries-and.md",
+   "updated_at": 1798472228.7368467,
+   "open_to_agents": true,
+   "sha256": "1afcbb0b5bb741be21fe580038bb8d035ab682267366309f321f56da7680eab6",
+   "cites": {
+    "drawHiScoreTargetEntry": {
+     "code": "",
+     "matched": true
+    },
+    "drawTargetModelInstances": {
+     "code": "",
+     "matched": true
+    },
+    "updatePlayerLightColors": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "hud-list-drawing-left-right-and-center-row-lists": {
    "title": "HUD list drawing: left, right and center row lists",
    "topic": "mechanics",

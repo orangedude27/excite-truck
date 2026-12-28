@@ -22,6 +22,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Garage tuning: the tunable-parameter table, the overlay editor and applying a tune](garage-tuning-the-tunable-parameter-table-the-overlay-editor.md)
 - [GX FIFOs: CPU and GP geometry pipelines and the sc barrier](gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier.md)
 - [GX scene lighting](gx-scene-lighting.md)
+- [Hi-score targets: the hi\_score\_target object unit, entries and their draw modes](hi-score-targets-the-hi-score-target-object-unit-entries-and.md)
 - [HUD list drawing: left, right and center row lists](hud-list-drawing-left-right-and-center-row-lists.md)
 - [Inline art in text: the gArtSetRecords escape-sequence table](inline-art-in-text-the-gartsetrecords-escape-sequence-table.md)
 - [JumpCam feedback SFX system](jumpcam-feedback-sfx-system.md)
