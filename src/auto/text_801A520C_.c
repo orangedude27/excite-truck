@@ -908,7 +908,7 @@ extern float sCurrentGameTime, sZeroValue, sOneValue, sHalfValue, sHopMinSpeedRa
    truckUpdate.  While a hop is requested it only charges when the truck is grounded
    (+0x23CC/+0x2440 clear, +0x24B4/+0x2528 set), its speed is above sHopMinSpeedRatio (0.6) of
    referenceSpeed and its vertical speed (+0x11C) is small and positive; on the fifth frame it
-   stamps the launch time, sets the upward impulse to sGravityConstant * charge * body->0xD4,
+   stamps the launch time, sets the upward impulse to 9.81 * charge * body->0xD4,
    clears the request and fires applyHopForce for the remaining frames.  With no request it fires
    the hop force directly and re-arms the request one second (sOneValue) after the last launch
    while the drive state (body+0x2620) is set. */
