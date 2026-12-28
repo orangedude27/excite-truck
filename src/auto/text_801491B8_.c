@@ -3804,7 +3804,7 @@ extern "C" s32 handleBetamasterConfirmAction(void *master, s32 unused, s32 actio
 #pragma pop
 extern s32 isNearlyZero(f32); /* true when a float is effectively zero */
 extern void getOneSecondSineBlend(void); /* frame-driven sine oscillation, period 0x40 (result in f1) */
-extern void fn_80151C98(void *, s32); /* apply a packed appearance value to an entry */
+extern void drawHiScoreTargetEntry(void *, s32); /* apply a packed appearance value to an entry */
 extern s32 fn_801537CC(s32, s32, f32); /* blend two packed RGBA colors by factor t */
 extern void *getEntryColorRecord(void *); /* address an entry's 0x14-byte colour record */
 extern void noopLightUpdateHook(void);
@@ -3837,7 +3837,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
     still near zero and whose enable byte (+0xCC) is set gets its light colour
     replaced by a blend of the entry's two stored colour records (getEntryColorRecord),
     driven by the shared frame-counter sine oscillation of period 0x40
-    (getOneSecondSineBlend) and applied through fn_80151C98. */
+    (getOneSecondSineBlend) and applied through drawHiScoreTargetEntry. */
  void *manager = managerArg;
  s32 stateEntry;
  s32 animateColors;
@@ -3870,7 +3870,7 @@ extern "C" void updatePlayerLightColors(void *managerArg) {
          blend = ((f32 (*)(void))getOneSecondSineBlend)();
          colorRecordA = getEntryColorRecord(entry);
          colorRecordB = getEntryColorRecord(entry);
-         fn_80151C98(entry, fn_801537CC(*(s32 *)((char *)colorRecordB + 4), *(s32 *)colorRecordA, blend));
+         drawHiScoreTargetEntry(entry, fn_801537CC(*(s32 *)((char *)colorRecordB + 4), *(s32 *)colorRecordA, blend));
      }
      entryOffset += 4;
      entryIndex += 1;
@@ -3892,7 +3892,7 @@ extern s32 lbl_80559ECC;
 extern f32 lbl_8056165C;
 extern f32 lbl_80561638;
 extern void noopGXLightInit(s32 *);
-void fn_80151C98(void *arg0, s32 arg1) {
+void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z; } Vec3_local;
     struct { s32 pad; f32 m[12]; } matBuf;
     Vec3_local tmp;
