@@ -10,9 +10,8 @@ verbatim copy of the whole `0x80034194-0x8003A45C` DSP/DVD dump (~3348 lines), s
 define every dump symbol twice. A `tidy_file` cleanup of either file was rejected with
 `multiply-defined` link errors (`fn_80035C64`, `__DVDHandleFatalCommandResult`,
 `__DVDHandleDriveError`, `fn_800393D4`, `fn_8003801C`, `__DVDGetCoverStatus`,
-`__DVDHandleCommandStatus`, `cbForGetCoverStatus`, `CoverAlarmHandler`,
-`__DVDHandleError`, `fn_80035DA8`, `fn_80039708`, `stateCoverClosed`, `__DVDPause` ...),
-naming `text_80039424.o` against the dump copies. Many of them also collide with truly matched
+`__DVDHandleCommandStatus`, `cbForGetCoverStatus`, `CoverAlarmHandler`, `__DVDHandleError`,
+`fn_80035DA8`, `fn_80039708`, `stateCoverClosed`, `__DVDPause` ...),naming `text_80039424.o` against the dump copies. Many of them also collide with truly matched
 donor units, e.g. `0x80035C64` is `cbForStoreErrorCode1` in `main/revolution/DVD/dvd_donor_2`.
 
 A third file, `src/auto/text_80034194.c` (`0x80034194-0x80035C64`), carries the same dump, is
@@ -28,6 +27,11 @@ multiply-defined errors above. So readability work on linked units — `claim_re
 serving `text_800375A8`, `polish_function`/`make_readable` fail with
 `game no longer links byte for byte` — is blocked project-wide, not just for this file. Edits
 to **non-linked** units still build-verify and land (that is how `text_80039F3C.c` got trimmed).
+
+Re-confirmed later: a comment-only `edit_file` on `src/auto/text_8007011C.c` (an unrelated
+linked unit, served by `claim_readable` as a TIDY-A-FILE) is also rejected with the same
+`multiply-defined ... in text_80039424.o` errors — the guard rebuilds the whole game, so *any*
+edit to *any* linked file fails while the dump duplicates exist, regardless of edit content.
 
 ## Why the trim must happen outside the guarded-edit tools
 
@@ -80,8 +84,17 @@ several symbols the kept code needs have no provider left after the trim. Verifi
 ## Conclusion (re-confirmed this session)
 
 Readability work on linked units is blocked until the user trims both files outside the
-guard and resolves the static-callback placement question (`stateReady`, `cbForStoreErrorCode2`,
-`cbForStateGettingError`) by build iteration. `claim_readable` will keep serving the blocked
+guard and resolves the static-callback placement question (`stateReady`,
+`cbForStoreErrorCode2`, `cbForStateGettingError`) by build iteration. `claim_readable` will keep serving the blocked
 file. The `target_function`-stripping bug (`get_candidate`/`compile_and_diff`/`release_function`
 drop the parameter) also still stands between workers and the `ticksToSeconds` candidate
 (rev `bcf5962e27109ce6244d`).
+
+Latest confirmation of the stripping bug: it also affects `get_assembly` and `propose_change`
+(both return `bad arguments ... missing target_function`), on top of the previously listed
+`polish_function`, `make_readable`, `get_candidate`, `get_function`, `compile_and_diff`,
+`release_function`. Tools that worked in the same session: `get_claims`, `claim_function`,
+`claim_readable`, `edit_file`, `read_file`, `search_code`, `docs`, `project_info`,
+`file_status`, `search_docs`. Consequence: while the bug stands, no function-scoped work
+(matching, polish, release, boundary proposals) is possible at all, independent of the
+link-red problem.
