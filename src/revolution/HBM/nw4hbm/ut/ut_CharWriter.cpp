@@ -314,6 +314,7 @@ void CharWriter::PrintGlyph(f32 x, f32 y, f32 z, const Glyph& glyph) {
     GXEnd();
 }
 
+// Caches (and if needed re-inits) the font sheet texture object bound to slot.
 void CharWriter::LoadTexture(const Glyph& glyph, GXTexMapID slot) {
     // clang-format off
     NW4HBMAssertPointerValid_Line(this, 1192);
