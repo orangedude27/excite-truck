@@ -106,8 +106,8 @@ void freeCarEntries(void) {
     carEntryArray = 0;
 }
 
-/* No-op stub. */
-/* Empty placeholder in the car-entries module; no callers found. */ void noopCarEntriesStub(void) {
+/* Empty placeholder left in the car-entries module; no callers found. */
+void noopCarEntriesStub(void) {
 
 }
 
