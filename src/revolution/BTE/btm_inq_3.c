@@ -660,11 +660,11 @@ tBTM_INQ_INFO *BTM_InqDbRead(BD_ADDR p_bda)
 
 tBTM_INQ_INFO *BTM_InqDbFirst(void)
 {
-	UINT16 xx;
+	UINT16 inx;
 	tINQ_DB_ENT *p_ent = btm_cb.btm_inq_vars.inq_db;
 
 	/* explicitly post-increment */
-	for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+	for (inx = 0; inx < BTM_INQ_DB_SIZE; inx++, p_ent++)
 	{
 		if (p_ent->in_use)
 			return &p_ent->inq_info;
