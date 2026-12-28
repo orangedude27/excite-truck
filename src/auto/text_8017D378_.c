@@ -132,67 +132,74 @@ extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, 
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void applyRadialBlastAtPoint(float *pos, int target, float radius, float strength, int arg2) {
-    struct V { virtual int a0(); virtual int a1(); virtual int a2(); virtual int a3(); virtual int a4(); virtual int a5(); virtual int a6(); virtual int a7(); virtual int a8(); virtual int a9(); virtual int a10(); virtual int a11(); virtual int a12(); virtual int a13(); virtual int test(); };
-    void **lists[5];
-    float diff[3], contact[3], impulse[3];
-    int count;
-    register char *obj;
-    register void **node;
-    register void ***iter;
-    register void *result = getRegisteredObject(arg2);
-    register int i;
-    float dist, rand, px, py, pz;
-    register float one;
-    register float zero;
-    struct { float value; } offsetStorage;
-    float &offset = offsetStorage.value;
-    register float factor;
-    count = 5;
-    gatherPhobLists(lists, &count, pos);
-    one = floatOnePointZero;
-    offset = floatBlastDownBias;
-    zero = floatMinDistSq;
-    iter = lists;
-    for (i=0; i<count; ) {
-        node = (void **)**iter;
-        while (node) {
-            obj = (char *)node[0];
-            if (((V *)obj)->test()) obj = (char *)node[0];
-            else obj = 0;
-            if (obj) {
-                px = pos[0]; py = pos[1]; pz = pos[2];
-                diff[0] = px - *(float *)(obj+0x60);
-                diff[1] = py - *(float *)(obj+0x64);
-                diff[2] = pz - *(float *)(obj+0x68);
-                dist = PSVECDotProduct(diff, diff);
-                if (dist < radius*radius && dist > zero) {
-                    if ((unsigned int)obj == (unsigned int)target) factor = floatOnePointZero;
-                    else { factor = one;
- factor -= (float)mslSqrt(dist)/radius; }
-                    PSVECNormalize(diff, diff);
-                    contact[0] = *(float *)(obj+0x60) + diff[0];
-                    contact[1] = *(float *)(obj+0x64) + diff[1];
-                    contact[2] = *(float *)(obj+0x68) + diff[2];
-                    rand = randFloatInRange(3, floatJitterMin, floatJitterMax);
-                    contact[0] += *(float *)(obj+0x3c)*rand;
-                    contact[1] += *(float *)(obj+0x40)*rand;
-                    contact[2] += *(float *)(obj+0x44)*rand;
-                    rand = randFloatInRange(3, floatJitterMin, floatJitterMax);
-                    contact[0] += *(float *)(obj+0x54)*rand;
-                    contact[1] += *(float *)(obj+0x58)*rand;
-                    contact[2] += *(float *)(obj+0x5c)*rand;
-                    diff[1] -= offset;
-                    impulse[0] = diff[0]*(-factor * strength);
-                    impulse[1] = diff[1]*(-factor * strength);
-                    impulse[2] = diff[2]*(-factor * strength);
-                    applyExternalImpulse(obj, 0, 0, impulse, contact, 1001, 0, result, floatOnePointZero);
+/* Radial blast: every physics object in the phob grid cells around `origin`
+   inside `blastRadius` is pushed away from that point, at a distance-scaled
+   part of `blastStrength`; the object whose owner index is `sourceObject`
+   always takes the full push. Contact points are jittered randomly on the
+   object's footprint so the impulse spins it, and each push is submitted as
+   external impulse 1001 on `impulseTarget` (the registered owner, or NULL).
+   Called by handleBallBodyImpact with a 5-unit, 17500-strength blast. */
+extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float blastRadius, float blastStrength, int ownerIndex) {
+    struct PhysObject { virtual int a0(); virtual int a1(); virtual int a2(); virtual int a3(); virtual int a4(); virtual int a5(); virtual int a6(); virtual int a7(); virtual int a8(); virtual int a9(); virtual int a10(); virtual int a11(); virtual int a12(); virtual int a13(); virtual int isBlastable(); };
+    void **phobLists[5];
+    float toObject[3], contactPoint[3], impulseVec[3];
+    int listCount;
+    register char *phob;
+    register void **listNode;
+    register void ***listIter;
+    register void *impulseTarget = getRegisteredObject(ownerIndex);
+    register int listIndex;
+    float distSq, jitter, originX, originY, originZ;
+    register float fullFactor;
+    register float minDistSq;
+    struct { float value; } downBiasStorage;
+    float &downBias = downBiasStorage.value;
+    register float falloff;
+    listCount = 5;
+    gatherPhobLists(phobLists, &listCount, origin);
+    fullFactor = floatOnePointZero;
+    downBias = floatBlastDownBias;
+    minDistSq = floatMinDistSq;
+    listIter = phobLists;
+    for (listIndex=0; listIndex<listCount; ) {
+        listNode = (void **)**listIter;
+        while (listNode) {
+            phob = (char *)listNode[0];
+            if (((PhysObject *)phob)->isBlastable()) phob = (char *)listNode[0];
+            else phob = 0;
+            if (phob) {
+                originX = origin[0]; originY = origin[1]; originZ = origin[2];
+                toObject[0] = originX - *(float *)(phob+0x60);
+                toObject[1] = originY - *(float *)(phob+0x64);
+                toObject[2] = originZ - *(float *)(phob+0x68);
+                distSq = PSVECDotProduct(toObject, toObject);
+                if (distSq < blastRadius*blastRadius && distSq > minDistSq) {
+                    if ((unsigned int)phob == (unsigned int)sourceObject) falloff = floatOnePointZero;
+                    else { falloff = fullFactor;
+ falloff -= (float)mslSqrt(distSq)/blastRadius; }
+                    PSVECNormalize(toObject, toObject);
+                    contactPoint[0] = *(float *)(phob+0x60) + toObject[0];
+                    contactPoint[1] = *(float *)(phob+0x64) + toObject[1];
+                    contactPoint[2] = *(float *)(phob+0x68) + toObject[2];
+                    jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
+                    contactPoint[0] += *(float *)(phob+0x3c)*jitter;
+                    contactPoint[1] += *(float *)(phob+0x40)*jitter;
+                    contactPoint[2] += *(float *)(phob+0x44)*jitter;
+                    jitter = randFloatInRange(3, floatJitterMin, floatJitterMax);
+                    contactPoint[0] += *(float *)(phob+0x54)*jitter;
+                    contactPoint[1] += *(float *)(phob+0x58)*jitter;
+                    contactPoint[2] += *(float *)(phob+0x5c)*jitter;
+                    toObject[1] -= downBias;
+                    impulseVec[0] = toObject[0]*(-falloff * blastStrength);
+                    impulseVec[1] = toObject[1]*(-falloff * blastStrength);
+                    impulseVec[2] = toObject[2]*(-falloff * blastStrength);
+                    applyExternalImpulse(phob, 0, 0, impulseVec, contactPoint, 1001, 0, impulseTarget, floatOnePointZero);
                 }
             }
-            node = (void **)node[1];
+            listNode = (void **)listNode[1];
         }
-        iter++;
-        i++;
+        listIter++;
+        listIndex++;
     }
 }
 #pragma pop
