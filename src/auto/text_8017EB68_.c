@@ -1981,8 +1981,6 @@ void setDriverStatClamped(void *driver, float level) {
 extern int inputPressedOnce(void *);
 extern void queueInputEvent(int, int, int);
 /* Poll this input object's four button slots (+0x25C, +0x26C, +0x27C, +0x24C) and its four extra slots (+0x2CC), queueing one event per newly pressed input through queueInputEvent with the object id at +0x4. */ void pollInputEvents(void *input) {
-    /* Poll input/state slots on this object and queue events through queueInputEvent
-     * (using the id at +0x4) when inputPressedOnce reports a triggered edge. */
     char *slot;
     int slotIndex;
     if (inputPressedOnce((char *)input + 0x25c)) queueInputEvent(*(int *)((char *)input + 4), 2, 0);
