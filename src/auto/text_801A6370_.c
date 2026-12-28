@@ -34,61 +34,28 @@
 //   (35), evaluateMovePathPosition (136), slerpCameraMoveRotation (179),
 //   startNextCameraMove (310 insns).
 //   === END CONSOLIDATED STATE ===
-//   SESSION (latest): claim_readable handed gxAllocTransformRecord again (lease
-//   c668f2427d56251f5de69c95, expires_at 1798479536); get_candidate, make_readable
-//   and release_function all still fail 'missing target_function' (make_readable
-//   with the byte-identical current source tried — refused by the harness bug,
-//   not by judgment). No source changes needed; docs/mod channels still empty.
-//   Next: poll claim_readable until the clock passes 1798479536, then retry
-//   make_readable("gxAllocTransformRecord", <file source byte-for-byte>) to record
-//   the flag and release; if tools are still broken, do NOT claim anything new.
-//   SESSION (latest, ticksToSeconds holder): get_candidate, release_function,
-//   add_note, try_compiler all still strip target_function; rename_symbol and
-//   file_status work. ~6 claim_readable refusals, expires_at 1798479674.7984967
-//   UNCHANGED (polling neutral); lease still live at session end. Docs/mod
-//   channels empty. Next: poll claim_readable until it succeeds (clock past
-//   1798479674.80); first retry get_candidate — if it works the harness bug is
-//   fixed, so score rev bcf5962e vs the 89/13-insn baseline (comparison.json in
-//   .decomp/diagnostics/m2c-screen/functions/2149213072/) and release with
-//   notes; if still broken, do NOT claim anything new (an unscoreable claim
-//   becomes another stale lease).
-//   SESSION (latest): claim_readable SUCCEEDED and handed gxAllocTransformRecord
-//   (lease c668f2427d56251f5de69c95, expires_at 1798479536); get_candidate still
-//   fails 'missing target_function', so file-level work only. Renamed project-wide
-//   (all matches still match): lbl_804C97D0 -> gPendingTevState, lbl_8055FD8C ->
-//   gLastAppliedRecordHandle; gxAllocTransformRecord locals a_1..a_4/b/temp2 ->
-//   word0/word2/word4/word6/oddWord/firstWord + comment; docs page
-//   gx-transform-records now revision 2 with the new names. Next: when
-//   function-scoped tools work, make_readable("gxAllocTransformRecord", <file
-//   source byte-for-byte>) to record the flag; never probe with claim_function.
-//   SESSION (latest): get_candidate, get_function, release_function all still
-//   strip target_function; claim_readable refused once (ticksToSeconds lease
-//   38e6847698c10bbb19209806 live, expires_at 1798479674.7984967 UNCHANGED
-//   across the refusal — polling safe). No claim_function call this session
-//   (it renews the lease). Docs/mod channels empty (facts_to_write: all on
-//   pages; pages_to_check: empty; claim_mod: nothing waiting). Source of
-//   ticksToSeconds unchanged (bias-above-union variant, rev bcf5962e27109ce6244d,
-//   UNSCORED). Next: poll claim_readable until the clock passes 1798479674.80;
-//   then score rev bcf5962e vs the 89/13-insn baseline (comparison.json evidence
-//   in .decomp/diagnostics/m2c-screen/functions/2149213072/) and release with
-//   notes — but only if function-scoped tools work by then.
-//   SESSION (older): claim_readable SUCCEEDED and handed gxAllocTransformRecord
-//   (0x802D0514); source made readable via guarded edit_file (locals renamed
-//   matrix/slot/nextSlot/record/out/lightState + block comment; all matched
-//   functions still match). Docs page written: "GX transform records:
-//   per-draw view/state tokens". The readable flag itself still cannot be
-//   recorded: polish_function, make_readable, get_candidate, release_function
-//   and add_note all fail 'missing target_function'. Claim token
-//   c668f2427d56251f5de69c95 expires 1798479059; next session: poll
-//   claim_readable, then make_readable("gxAllocTransformRecord", <file source
-//   byte-for-byte>) once tools work.
-//   1798479xxx: ticksToSeconds lease 38e6847698c10bbb19209806 held, renewed by
-//   a claim_function call to expires_at 1798479674.80; claim_readable refusals
-//   neutral. All function-scoped tools still strip target_function. Next: poll
-//   claim_readable (never claim_function) until it succeeds; source work only.
-//   1798478xxx: stale lease cleared; claim_readable handed updateCatchupStatus
-//   (0x8013B950), made source-readable via guarded edit_file (Dummy->DeitySlot);
-//   setupCatchupParams (same unit) UNMATCHED (84 insns) — a matching task.
+//   HISTORY (condensed; the block above is authoritative): several sessions were
+//   blocked by the same harness bug — every function-scoped tool (get_candidate,
+//   get_function, get_assembly, release_function, compile_and_diff, compile_patch,
+//   compile_variants, try_local_repairs, try_compiler, make_readable,
+//   polish_function, add_note, get_search_brief, find_similar) fails
+//   "missing target_function". Working: get_claims, claim_readable (refusals do
+//   not renew the lease), read_file, edit_file, rename_symbol, file_status,
+//   docs tools, claim_mod. claim_function RENEWS the lease (+152s..+993s
+//   observed) — never call it while a lease is held.
+//   Unique findings kept from the old logs:
+//   - The plain form `return secondsPerTick * (float)(nowTick - startTick);`
+//     (diagnostics candidate.c, same dir as comparison.json) compiles to the
+//     target's exact idiom (subf/xoris 0x8000/lis 0x4330/stw pair/lfd/fsubs/
+//     fmuls, NO frsp); only the bias pooling (@8@sda21 vs extern lbl_80562420)
+//     and scheduler order differ.
+//   - file_status "still to do X (N insns)" is the FUNCTION SIZE, not diff
+//     feedback — it cannot guide variant iteration; do not blind-edit.
+//   - gxAllocTransformRecord and updateCatchupStatus/checkTruckWallContact were
+//     made source-readable via guarded edit_file (renames/types/comments, all
+//     matches preserved); only their readable flags are unrecorded (see above).
+//   - Renames done project-wide earlier: lbl_804C97D0 -> gPendingTevState,
+//     lbl_8055FD8C -> gLastAppliedRecordHandle.
 
 // split_file divides it into the game's real files (file_status shows its range).
 //
