@@ -1921,7 +1921,7 @@ extern "C" float getDriverSteeringValue(void *driver) {
     shaped = *(float *)((char *)driver + 0xC);
     shaped = (shaped > 1.0f) ? shaped : 1.0f;
     lowerBound = *(float *)((char *)driver + 0xC);
-    lowerBound = (lowerBound < -1.0f) ? lowerBound : -1.0f;
+    lowerBound = (lowerBound < *(const float *)&gConstMinusOne) ? lowerBound : *(const float *)&gConstMinusOne;
     shaped = (shaped < (*(float *)((char *)driver + 0xC) + *(float *)((char *)driver + 0x10))) ? shaped : (*(float *)((char *)driver + 0xC) + *(float *)((char *)driver + 0x10));
     shaped = (shaped > lowerBound) ? shaped : lowerBound;
     if (((DriverVTable *)driver)->isSteeringActive() != 0) {
