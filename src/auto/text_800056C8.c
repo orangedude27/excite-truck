@@ -1724,8 +1724,7 @@ extern s32 handleGlobalKeyInput(void);
     return ptr;
 }
 
-/* Returns ptr untouched; when ptr is non-null and count is positive it frees the object through fn_80128668 (MemFreeRing(ptr, 3)). */ s32 destroyObjectIfCounted(s32 ptr, s32 count) {
-    /* Return value unchanged; if non-zero and count is positive, call fn_80128668 as a side effect. */
+/* CodeWarrior delete-destructor helper: when the object is non-null and count is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 destroyObjectIfCounted(s32 ptr, s32 count) {
     if (ptr != 0 && count > 0) {
         fn_80128668();
     }
