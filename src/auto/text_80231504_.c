@@ -771,7 +771,7 @@ extern "C" void loadArtSetRecords(void) {
     };
 
     char *messageStrings;
-    Fn80232230_Record *artRecord;
+    ArtSetRecord *artRecord;
     ListIface *entryList;
     EntryIface *valueEntry;
     int entryIndex;
@@ -784,22 +784,22 @@ extern "C" void loadArtSetRecords(void) {
         defaultExtraWidth = lbl_8056368C;
         for (entryIndex = 0; (valueEntry = entryList->getEntry(entryIndex)) != NULL; entryIndex++) {
             if (stricmp(valueEntry->getName(), sArtSetEntryName) == 0) {
-                artRecord = &((Fn80232230_Record *)(*(u8 **)gArtSetRecords))[(*(s32 *)(gArtSetRecords + 4))++];
-                artRecord->seq = valueEntry->getString(sArtSetKeySequence);
+                artRecord = &((ArtSetRecord *)(*(u8 **)gArtSetRecords))[(*(s32 *)(gArtSetRecords + 4))++];
+                artRecord->sequence = valueEntry->getString(sArtSetKeySequence);
                 if (valueEntry->hasKey(sArtSetKeyArtName) != 0 &&
                     valueEntry->hasKey(sArtSetKeyArtIndex) != 0) {
-                    artRecord->resource = ArtSetGet(valueEntry->getString(sArtSetKeyArtName));
-                    artRecord->artIdx = valueEntry->getInt(sArtSetKeyArtIndex);
-                    artRecord->field18 = valueEntry->getFloat(messageStrings + GTEX_ART_SET_KEY_WIDTH, 0.0f);
-                    artRecord->handle = -1;
+                    artRecord->artSet = ArtSetGet(valueEntry->getString(sArtSetKeyArtName));
+                    artRecord->artIndex = valueEntry->getInt(sArtSetKeyArtIndex);
+                    artRecord->extraWidth = valueEntry->getFloat(messageStrings + GTEX_ART_SET_KEY_WIDTH, 0.0f);
+                    artRecord->drawHandle = -1;
                 } else {
-                    artRecord->resource = 0;
-                    artRecord->artIdx = 0;
-                    artRecord->field18 = defaultExtraWidth;
-                    artRecord->handle = (s32)RegisterTextureByName(valueEntry->getString(sArtSetKeyTexture), 0);
+                    artRecord->artSet = 0;
+                    artRecord->artIndex = 0;
+                    artRecord->extraWidth = defaultExtraWidth;
+                    artRecord->drawHandle = (s32)RegisterTextureByName(valueEntry->getString(sArtSetKeyTexture), 0);
                 }
                 artRecord->scale = valueEntry->getFloat(sArtSetKeyScale, f32OneAlt);
-                artRecord->flag = valueEntry->getByte(messageStrings + GTEX_ART_SET_KEY_UNSHADED, 0);
+                artRecord->unshaded = valueEntry->getByte(messageStrings + GTEX_ART_SET_KEY_UNSHADED, 0);
             }
         }
         releaseValueFile(entryList);
