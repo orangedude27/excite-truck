@@ -1874,8 +1874,7 @@ void setDriverInterfaceBaseVtable(void **vtableSlot) {
     *(float *)((char *)light + 0x314) = c;
 }
 
-void setLightSpecularAttenuation(void *light, float a, float b, float c) {
-    /* Set the three specular-attenuation coefficients a/b/c of the light object. */
+/* Set the three specular-attenuation coefficients a/b/c of the light object (at +0x318..+0x320). */ void setLightSpecularAttenuation(void *light, float a, float b, float c) {
     *(float *)((char *)light + 0x318) = a;
     *(float *)((char *)light + 0x31C) = b;
     *(float *)((char *)light + 0x320) = c;
