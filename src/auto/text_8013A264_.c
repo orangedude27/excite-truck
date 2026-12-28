@@ -77,7 +77,7 @@ void *operatorNew(unsigned int, const void *);   /* alloc of that size, tagged w
 void *fn_80128668();                             /* free */
 int stricmp(const char *, const char *);
 void Abend_Log(const char *, ...);             /* log */
-extern f32 lbl_8032C118[]; /* "pushpass_factor", "moveout_factor", "push_sensitivity", "exception",
+extern f32 sAiKeyStrings[]; /* "pushpass_factor", "moveout_factor", "push_sensitivity", "exception",
                                "AIException", "lookahead_f", "landing_f", "ai: track has %d ai-exception%s" */
 /* Offsets of those keys in the string block above. */
 #define AI_KEY_PUSHPASS_FACTOR  0x00 /* "pushpass_factor" -- read into params.passout */
@@ -148,7 +148,7 @@ void *initLineBlocks(void *arg0) {
    The third argument's incoming value is ignored: it becomes the entry counter. */
 extern "C" void buildAiExceptionList(AiExceptionConfig *aiConfig, struct Container *exceptionContainer, int entryCount) {
     #pragma scheduling invalid_target
-    const char *keys = (const char *)lbl_8032C118;
+    const char *keys = (const char *)sAiKeyStrings;
     if (exceptionContainer != 0) {
         f32 wrapOnT;
         f32 minLon;
