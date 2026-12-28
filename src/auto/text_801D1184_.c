@@ -82,8 +82,8 @@ void updateCarEngineSoundEntry(float *entry, int carIndex) {
     entry[0] = volumeScale * level - speedFactor * entry[7];
 }
 #pragma scheduling on
-void destroyAudioListener(void*, unsigned int);
-void fn_80128668(void*);
+void destroyAudioListener(void *object, unsigned int shouldDelete);
+void fn_80128668(void *object); /* the game's operator delete: frees an object made with plain new */
 /* Destructor for nw4hbm::snd::MemorySoundArchive: runs base destruction with
  * shouldDelete=0, then if requested frees this object. Returns this. */
 long __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_801D130C(long self, long shouldDelete) {
