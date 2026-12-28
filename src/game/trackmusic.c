@@ -600,12 +600,12 @@ extern void resolveTrackMusicSelection(void);
 }
 
 extern long gTrackMusicBlankName;
-extern signed char gTrackMusicResetOnStop, lbl_8055EEED;
+extern signed char gTrackMusicResetOnStop, gTrackMusicResetOnRandom;
 /* Apply the pending track-music request: clear it, set up the requested song slot (-2/-1 are special IDs, otherwise index the song-path list), optionally reset the context's music buffer, and record the chosen song index. */ long applyTrackMusicRequest(void) {
     #define SELECTION       gTrackMusicSelection  /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
     #define PAGE            gTrackMusicPage  /* song-list page the menu is on */
     #define RESET_ON_OFF    gTrackMusicResetOnStop  /* reset the context music buffer when stopped */
-    #define RESET_ON_RANDOM lbl_8055EEED  /* reset the context music buffer when randomized */
+    #define RESET_ON_RANDOM gTrackMusicResetOnRandom  /* reset the context music buffer when randomized */
     #define EVENT_NAME_OUT  gEventNameKey  /* scene/event name output buffer */
     #define NO_EVENT        gInvalidContestName  /* "invalid_contest" */
     #define BLANK_NAME      gTrackMusicBlankName  /* empty display name for the OFF/RANDOM slots */
@@ -1169,7 +1169,7 @@ extern "C" void fn_8021095C(void) {
         if (trackMusicSongsOnDisc() > 0) {
             w = layout->entry(base + 0xF8);
             if (w != 0) {
-                sel = (gTrackMusicSelection == -1 && (unsigned char)lbl_8055EEED == 0) ? 1 : 0;
+                sel = (gTrackMusicSelection == -1 && (unsigned char)gTrackMusicResetOnRandom == 0) ? 1 : 0;
                 pic = (sel) ? 3 : 6;
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x104));
                 COPY_ENTRY(h2, w);
@@ -1178,7 +1178,7 @@ extern "C" void fn_8021095C(void) {
             }
             w = layout->entry(base + 0x110);
             if (w != 0) {
-                sel = (gTrackMusicSelection == -1 && (unsigned char)lbl_8055EEED == 1) ? 1 : 0;
+                sel = (gTrackMusicSelection == -1 && (unsigned char)gTrackMusicResetOnRandom == 1) ? 1 : 0;
                 pic = (sel) ? 3 : 6;
                 layoutThreePictureRow((Dummy_802101F8 *)layout, (long)(base + 0x94), pic, layout->picture(base + 0x120));
                 COPY_ENTRY(h3, w);
@@ -1319,7 +1319,7 @@ extern char gInvalidContestName[];
 extern long gTrackMusicPrevSong;
 extern long gEventNameKey;
 extern signed char gTrackMusicResetOnStop;
-extern signed char lbl_8055EEED;
+extern signed char gTrackMusicResetOnRandom;
 extern float trackMenuZero;
 void TrackMusic_initSelection(void) {
 #define sTrackMusicHandle     gTrackMusicDashHandle
@@ -1329,7 +1329,7 @@ void TrackMusic_initSelection(void) {
 #define trackMusicPrevSong    gTrackMusicPrevSong /* song id from the previous selection, kept for restart */
 #define trackMusicCurrentSong gTrackMusicCurrentSong /* song id in use (-1 = none) */
 #define sResetOnStop          gTrackMusicResetOnStop /* reset the context music buffer when stopped */
-#define sResetOnRandom        lbl_8055EEED /* reset the context music buffer when randomized */
+#define sResetOnRandom        gTrackMusicResetOnRandom /* reset the context music buffer when randomized */
 #define EVENT_NAME_OUT        gEventNameKey /* scene/event name output buffer */
 #define NO_EVENT              gInvalidContestName /* "invalid_contest" */
 #define SEL_OFF               (-2)
