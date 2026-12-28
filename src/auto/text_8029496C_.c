@@ -58,13 +58,13 @@ void initTruckLights(void)
   extern void *getWeatherState();
   extern void boundedSprintf(char *, int, const char *, ...);
   extern void fn_80295CC4(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
-  char *obj = truckLightQueue;
-  int i;
+  char *queue = truckLightQueue;
+  int trackIndex;
 
-  for (i = 0; i < getTrackCount(); i++)
+  for (trackIndex = 0; trackIndex < getTrackCount(); trackIndex++)
   {
-    *((int *)(obj + 0x180)) = 0;
-    obj += 0x184;
+    *((int *)(queue + 0x180)) = 0;
+    queue += 0x184;
   }
 
   truckLightsTextureRef = RegisterTextureByName("lights.tex", 0);
