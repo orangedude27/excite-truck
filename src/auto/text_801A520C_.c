@@ -632,12 +632,6 @@ public:
  * walls!". Afterwards tell the truck subobject (vtable slot 12) about the zero
  * vector action 0x3EA. */
 extern "C" void checkTruckWallContact(void *truck, unsigned int wallKey) {
-    struct LocalCar {
-        char pad0[0x270C];
-        void *subobj;
-        char pad1[0x2724 - 0x2710];
-        WallContact contacts[8];
-    };
     LocalCar *car = (LocalCar *)truck;
     float zeroVec[3];
     WallContact *candidate = 0;
