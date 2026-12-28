@@ -23,7 +23,7 @@ extern s32 gNewAllocLabel;
 extern s32 kNewAllocFallback;
 extern char gHeapRingPrimary[];
 extern char gMemDebugStrings[];
-extern char stkaUnknownName[];
+extern char sUnknownName[];
 extern char kNewNoNameMsg[];
 extern char gHeapRingSecondary[];
 extern s32 gHeapPendingSize;
@@ -249,7 +249,7 @@ s32 defaultOperatorNew(s32 size) {
         void *label;
         switch ((s32)gNewAllocLabel) {
         case 0:
-            label = stkaUnknownName; /* "<unknown>" */
+            label = sUnknownName; /* "<unknown>" */
             break;
         default:
             label = (void *)gNewAllocLabel;
@@ -327,9 +327,9 @@ void clearHeapVerboseFlag(void) {
 
 /* AX "get studio name" accessor stub, dispatched indirectly through a
  * function-pointer table. Returns the studio-name string; this build keeps
- * the placeholder "<unknown>" in stkaUnknownName. */
+ * the placeholder "<unknown>" in sUnknownName. */
 const char* __AXGetStudio_80129164(void) {
-    #define s_studioName stkaUnknownName
+    #define s_studioName sUnknownName
     return s_studioName;
     #undef s_studioName
 }
@@ -801,7 +801,7 @@ check:
 /* Return the name string stored in an STKA allocation's 0x40-byte header (at
  * header+4), or the "<unknown>" string when the header signature is invalid. */ void *getSTKABlockName(void *unused, void *pBlock) {
     if ((u32)*(s32 *)((u8 *)pBlock - 0x40) != STKA_SIGNATURE) {
-        return &stkaUnknownName;
+        return &sUnknownName;
     }
     return (u8 *)pBlock - 0x3C;
 }
