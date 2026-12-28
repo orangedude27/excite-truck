@@ -294,9 +294,6 @@ void updateBallBodyTriggerThunk(void *child) {
 }
 
 /* Shapes a signed analog axis into a [-1,1] response: clamp (1+deadSpot+overshoot)*|input| - deadSpot to [0,1], then reapply the sign. */ float shapeAnalogAxis(float input, float deadSpot, float overshoot) {
-    /* Shape a signed analog input into a signed [-1,1] response: clamp
-     * (1 + deadSpot + overshoot)*|input| - deadSpot into [0,1]
-     * (gConstOne = 1.0f, gConstZero = 0.0f), then reapply the sign. */
     float absInput = (float)__fabs(input);
     float response = gConstOne;
     float scaled = response + deadSpot;
