@@ -121,7 +121,7 @@ struct PlayerRecord {
 
 extern int sPlayerRecords[];
 extern int lbl_8034F5D8[];
-extern int gLastInputTick, gGameStateIndex, lbl_8055D3E8;
+extern int gLastInputTick, gGameStateIndex, sPostRaceFrameCount;
 extern unsigned char sGameLoopRunning, lbl_8055D3D5;
 extern int lbl_8055D3E0;
 #define ALLOWED_VALUES lbl_8034F5D8 /* ring buffer of legal values for this setting */
@@ -221,7 +221,7 @@ void startupGameSession(void *arg0)
   void (*callback)(void);
   void *startupMessage;
   gLastInputTick = zero;
-  lbl_8055D3E8 = zero;
+  sPostRaceFrameCount = zero;
   active = isGameActive();
   gGameStateIndex = zero;
   beginRaceScene(arg0);
@@ -334,7 +334,7 @@ extern void buildCompetitorSummary(void *);
 extern void *getCarRecord();
 extern int Abend_Log();
 extern unsigned char lbl_8055D3D5;
-extern int lbl_8055D3E8;
+extern int sPostRaceFrameCount;
 extern char sPlayerRanLogFormat[];
 /* Post-race frame result prep: restart post-race physics, run end-of-race processing, build the competitor summary into resultBuf (count at +0, 0x14-byte entries from +0x10) and copy each car record's +0xAC field into its entry; logs the finish count when lbl_8055D3D5 is 0. */ void prepareFrameResult(void *resultBuf) {
     char *entry;
@@ -348,8 +348,8 @@ extern char sPlayerRanLogFormat[];
     buildCompetitorSummary(resultBuf);
     *(unsigned char *)((char *)resultBuf + 0xE) = lbl_8055D3D5;
     if (lbl_8055D3D5 == 0) {
-        *(int *)((char *)resultBuf + 8) = ++(*(volatile int *)&lbl_8055D3E8);
-        Abend_Log(sPlayerRanLogFormat, *(volatile int *)&lbl_8055D3E8);
+        *(int *)((char *)resultBuf + 8) = ++(*(volatile int *)&sPostRaceFrameCount);
+        Abend_Log(sPlayerRanLogFormat, *(volatile int *)&sPostRaceFrameCount);
     }
     i = 0;
     entry = (char *)resultBuf;
