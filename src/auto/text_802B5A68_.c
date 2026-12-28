@@ -434,8 +434,8 @@ void fn_802B5F98(void) {
     index = 0;
     for (i = -0x200; i <= 0x200; i += 8) {
         for (j = -0x200; j <= 0x200; j += 8, index++) {
-            x = (float)i * 2.0f;
-            z = (float)j * 2.0f;
+            x = 2.0f * (float)i;
+            z = 2.0f * (float)j;
             height = getGroundHeightAndNormal(points, x, z);
             u = (float)(i + 0x200) / 1024.0f;
             v = (float)(j + 0x200) / 1024.0f;
@@ -1418,31 +1418,22 @@ __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
 #pragma push
 #pragma opt_propagation off
 void fn_802B773C(void) {
-    struct StateBuf {
-        s32 f0;
-        s32 f1;
-        s32 f2;
-        s32 f3;
-        u8 pad[0x24];
-        s8 f34;
-    };
     f32 sp8[3];
-    struct StateBuf *state = (struct StateBuf *)gDebugInputState;
     s32 previous = lbl_8055FA58;
 
     lbl_8055FA58 = 0;
-    if (state->f34 != 0)
+    if (((Struct804BFF80 *)&gDebugInputState)->str2[0] != 0)
         return;
     if (gSelectedBrush < 0)
         return;
     if (gSelectedBrush >= ((s32 *)&lbl_804BE7D8)[1])
         return;
-    if (fn_80204054(sp8, 0, 0, DrawList_getCurrentMatrix(), state->f1, state->f2) == 0)
+    if (fn_80204054(sp8, 0, 0, DrawList_getCurrentMatrix(),
+                    ((Struct804BFF80 *)&gDebugInputState)->unk0[1],
+                    ((Struct804BFF80 *)&gDebugInputState)->unk0[2]) == 0)
         return;
 
-    if (state->f3 & 1) {
-        if (state->f0 != 0 && previous == 0)
-            return;
+    if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 1) && (gDebugInputState[0] == 0 || previous != 0)) {
         lbl_8055FA58 = 1;
         if (((s32 (*)(void *))terrainRebuildTimerExpired)(sp8) == 0)
             return;
@@ -1454,9 +1445,9 @@ void fn_802B773C(void) {
                     (u8 *)(lbl_804BE7D8 + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))applyBrushSample);
         rebuildDirtyTerrainBlocks();
-    } else if ((state->f3 & 2) == 0) {
+    } else if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 2) == 0) {
         fn_802B6F34(sp8,
-                    (u8 *)(lbl_804BE7D8 + ((gSelectedBrush * 37) << 3)),
+                    (u8 *)(lbl_804BE7D8 + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))drawTerrainMarkerCallback);
     }
 }
@@ -2037,57 +2028,52 @@ void fn_802B83CC(void)
 #pragma scheduling invalid_target
 s32 redrawBrushPreview(s32 arg0)
 {
-  struct Entry
-  {
-    u8 unk[0x20];
-    u32 first;
-    u32 second;
-    u8 pixels[0x100];
-  } copy;
-  struct Entry *entry;
-  int row;
-  u32 col;
-  s32 height;
-  s32 index;
-  if (((u32) (arg0 - 6)) > 1U)
-  {
-    return;
-  }
-  index = gSelectedBrush;
-  if (index < 0)
-  {
-    return;
-  }
-  if (index >= (*((s32 *) (((u8 *) (&lbl_804BE7D8)) + 4))))
-  {
-    return;
-  }
-  entry = ((struct Entry *) (*((u32 *) (&lbl_804BE7D8)))) + index;
-  copy = *entry;
-  index = copy.second;
-  row = 0;
-  entry->first = ((((((((((index & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu;
-  height = copy.first;
-  entry->second = copy.first;
-  while (row < entry->first)
-  {
-    col = 0;
-    while (col < entry->second)
-    {
-      if (arg0 != 6)
-      {
-        entry->pixels[row + (col * entry->first)] = (((index - row) - (((((((((1 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu)) * height) + (col & 0xFF);
-      }
-      else
-      {
-        ((0, entry))->pixels[(((((((((row & 0xFF) & 0xFF) & 0xFF) & 0xFFu) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) + (((((((col & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) * entry->first)] = ((height * (row + 1)) - 1) - col;
-      }
-      col++;
+    struct Brush {
+        u8 unk[0x20];
+        u32 width;
+        u32 height;
+        u8 pixels[0x100];
+    } copy;
+    u8 *src;
+    struct Brush *entry;
+    s32 index;
+    int x;
+    int y;
+    u32 a;
+    u32 b;
+    u32 oldHeight;
+    u32 oldWidth;
+
+    if ((u32)(arg0 - 6) > 1U) {
+        return;
     }
+    index = gSelectedBrush;
+    if (index < 0) {
+        return;
+    }
+    if (index >= *(s32 *)((u8 *)&lbl_804BE7D8 + 4)) {
+        return;
+    }
+    entry = *(struct Brush **)&lbl_804BE7D8 + index;
+    copy = *entry;
+    oldHeight = copy.height;
+    src = copy.pixels;
+    entry->width = oldHeight;
+    oldWidth = copy.width;
+    entry->height = oldWidth;
 
-    row++;
-  }
-
+    for (x = 0; x < entry->width; x++) {
+        b = (oldHeight - x - 1) * oldWidth;
+        a = oldWidth * (x + 1) - 1;
+        for (y = 0; y < entry->height; y++) {
+            if (arg0 == 6) {
+                entry->pixels[x + y * entry->width] = src[a - y];
+            } else {
+                u32 idx = y + b;
+                entry->pixels[x + y * entry->width] = src[idx];
+            }
+        }
+    }
 }
 /* Copy a pointer event's 5 config words into the shared debug-UI state (default id 8), rescale its cursor fields, run pending text callbacks and refresh the brush preview. */
 void applyUiEventConfig(void *config) {
