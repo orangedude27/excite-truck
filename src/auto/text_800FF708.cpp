@@ -14,7 +14,7 @@ extern "C" s32 fn_80128668(void *);
 extern "C" void *TaskManager_GetInstance(void);
 extern "C" void TaskManager_Execute(void *taskManager);
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(void *, s32);
-extern u8 lbl_8055DE80;
+extern u8 sTaskThreadCreated;
 #pragma push
 #pragma small_data off
 extern u8 sTaskThread[];
@@ -559,7 +559,7 @@ extern "C" s32 fn_80128668(void *);
 #pragma small_data off
 extern u8 sTaskThread[];
 #pragma pop
-extern u8 lbl_8055DE80;
+extern u8 sTaskThreadCreated;
 /* Deleting-destructor helper: free the object with operator delete when `deleteFlag` is positive, then return it. */
 extern "C" s32 freeObjectWhenDeleteFlagSet(s32 object, s32 deleteFlag) {
     if (object != 0 && deleteFlag > 0) {

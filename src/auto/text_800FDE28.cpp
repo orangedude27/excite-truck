@@ -14,7 +14,7 @@ extern "C" s32 fn_80128668(void *);
 extern "C" void *TaskManager_GetInstance(void);
 extern "C" void TaskManager_Execute(void *taskManager);
 extern "C" void *__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FDFA0(void *, s32);
-extern u8 lbl_8055DE80;
+extern u8 sTaskThreadCreated;
 #pragma push
 #pragma small_data off
 extern u8 sTaskThread[];
@@ -461,11 +461,11 @@ extern "C" void CancelByTaskId__Q46nw4hbm3snd6detail11TaskManagerFUl(void *arg0,
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail10TaskThreadFv(void) {
     /* Get the shared sound TaskThread object; on first use clear its created
        flag and mark the one-time setup as done. */
-    s8 initialized = (s8)lbl_8055DE80;
+    s8 initialized = (s8)sTaskThreadCreated;
     if (initialized != 0) {
     } else {
         sTaskThread[0x2360] = 0;
-        lbl_8055DE80 = 1;
+        sTaskThreadCreated = 1;
     }
     return sTaskThread;
 }
@@ -480,8 +480,8 @@ extern "C" s32 Create__Q46nw4hbm3snd6detail10TaskThreadFl(OSThread *arg0, s32 ar
         return 1;
     self[0x2360] = 1;
     OSInitThreadQueue((OSThreadQueue *)(self + 0x2318));
-    if ((s8)lbl_8055DE80 == 0) {
-        lbl_8055DE80 = 1;
+    if ((s8)sTaskThreadCreated == 0) {
+        sTaskThreadCreated = 1;
         sTaskThread[0x2360] = 0;
     }
     result = OSCreateThread(arg0, (OSThreadFunc)fn_800FE814, sTaskThread,
@@ -499,9 +499,9 @@ extern u8 lbl_80326FEC[];
 extern "C" s32 Destroy__Q46nw4hbm3snd6detail10TaskThreadFv(void *arg0) {
     /* Stop the NW4HBM sound task thread and wait for it to exit. */
     if (*(u8 *)((u8 *)arg0 + 0x2360) == 0) return 0;
-    if ((s8)lbl_8055DE80 == 0) {
+    if ((s8)sTaskThreadCreated == 0) {
         sTaskThread[0x2360] = 0;
-        lbl_8055DE80 = 1;
+        sTaskThreadCreated = 1;
     }
     if (OSSendMessage((OSMessageQueue *)(sTaskThread + 0x2320), (OSMessage)2, 0) == 0) return 0;
     if (OSJoinThread((OSThread *)arg0, 0) == 0)
@@ -1276,7 +1276,7 @@ extern "C" s32 fn_80128668(void *);
 #pragma small_data off
 extern u8 sTaskThread[];
 #pragma pop
-extern u8 lbl_8055DE80;
+extern u8 sTaskThreadCreated;
 extern "C" s32 freeObjectWhenDeleteFlagSet(s32 object, s32 deleteFlag) {
     /* CodeWarrior deleting-destructor helper: free the object with MemFree when deleting, then return it. */
     if (object != 0 && deleteFlag > 0) {
