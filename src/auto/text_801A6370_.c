@@ -1,4 +1,18 @@
 //   Session log (condensed; latest first):
+//   - Latest session: claim_readable handed out TIDY A FILE
+//     src/auto/text_802445FC_.c (7/7 matched, every function already
+//     readable/aliased; only leftovers are comment dedup and an unused
+//     `extern double lbl_805637F8` — all edit_file work). Probe edit
+//     (dropping that unused extern) REJECTED with the same pre-existing
+//     multiply-defined link error ('__DVDHandleFatalCommandResult'/'fn_80035C64'/...
+//     in text_80039424.o), so the whole-game link is STILL broken by the
+//     untrimmed dump units text_800375A8.c / text_80039424.c and no linked-unit
+//     edit can land. Trim-recipe line ranges re-verified current against both
+//     files (375A8: keep 2237-2284; 39424: keep 3227+). No rename_symbol work
+//     worthwhile here (lbl_ globals already aliased; fn_80128668 deliberately
+//     kept project-wide). USER ACTION still required: apply the two-file trim
+//     together outside the guard (docs page
+//     untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th rev 4).
 //   - This session: function tools STILL stripped (get_candidate,
 //     release_function, get_search_brief all fail "missing target_function").
 //     The ticksToSeconds lease (token 71f68be47e512c1c445930be, expires
