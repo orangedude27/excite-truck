@@ -58,12 +58,14 @@ extern void slerpQuat(int, void *, void *, float);
    - Score history: double form `(float)(secondsPerTick * (cvt.d - bias))` = 895
      (adds an frsp); old m2c draft with locally pooled bias = 482.  Keep the
      float form above.
-   - Residual 89-point diff is scheduler order: the target hoists the bias lfd
-     above the lis/stw pair and puts the secondsPerTick lfs between the two stw.
-   - UNTESTED NEXT STEP (compiles clean under the guarded edit, never scorable —
-     all diff tools fail with the harness "missing target_function" bug): hoist
-     `double bias = intToDoubleMagic;` above the two union writes and return
-     `(float)(cvt.d - bias)`.  Do not change the extern. */
+       - Residual 89-point diff is scheduler order: the target hoists the bias lfd
+       above the lis/stw pair and puts the secondsPerTick lfs between the two stw.
+    - APPLIED (untested for score — all diff tools fail with the harness
+      "missing target_function" bug; guarded edit_file compiled it clean):
+      `double bias = intToDoubleMagic;` now sits above the two union writes and
+      the return is `secondsPerTick * (float)(cvt.d - bias)`. The extern is
+      unchanged. Score this first; if it regressed vs the 89 baseline, move the
+      bias declaration back below the two union writes. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     double bias = intToDoubleMagic;
