@@ -1021,9 +1021,11 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
 #pragma opt_loop_invariants on
 #pragma ppc_psq_save on
 #pragma pop
+#pragma force_active on
 static u8 s_carSnapshotPool_802887EC[0x10];
 static u8 s_carDistanceRecords_802887EC[0x80];
 static void (*s_carCallbacks_802887EC[8])(void *, s32);
+#pragma force_active reset
 void fn_802887EC(void) {
     u8 *base = sCarSnapshotPool;
     void (**callback)(void *, s32) = (void (**)(void *, s32))(base + 0x90);
