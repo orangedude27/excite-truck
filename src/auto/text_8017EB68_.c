@@ -1853,12 +1853,6 @@ void setDriverInterfaceBaseVtable(void **vtableSlot) {
 }
 #undef s_baseDriverVTable
 
-/* No-op virtual method of the DriverInterface base class: base vtable
- * lbl_80331EFC slot +0x74, a no-op default like the neighbouring stubs at
- * slots +0x78 (driverInterfaceBaseNoopVirtual) and +0x7C (noopStub80181440), just after the
- * deleting destructor at +0x70. The live vtable lbl_80331E78 has no such
- * slot, so this base implementation is never dispatched on a constructed
- * DriverInterface. */
 /* No-op virtual method of the DriverInterface base vtable lbl_80331EFC (slot +0x74); never dispatched on a constructed DriverInterface. */ void noopStub80181438(void) {
 
 }
