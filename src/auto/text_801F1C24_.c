@@ -1488,7 +1488,7 @@ void updateSpinningInstances(void *param, void *list) {
     }
 }
 #pragma pop
-extern int spinListVtable, lbl_8033AA18, lbl_8033AA24;
+extern int spinListVtable, spinEntryArrayAllocTag, lbl_8033AA24;
 extern void noopArrayElementConstructor(void);
 #pragma pop
 extern int lbl_8055B158;
@@ -1496,7 +1496,7 @@ extern void *operatorNewArray(int, void *);
 extern void *constructNewArray(void *, void *, int, int, int);
 #pragma push
 #pragma small_data off
-__declspec(section ".data") extern int spinListVtable, lbl_8033AA18, lbl_8033AA24;
+__declspec(section ".data") extern int spinListVtable, spinEntryArrayAllocTag, lbl_8033AA24;
 #pragma processor 750
 void fn_801F3D34(void *arg0, int arg1, void *arg2) {
 char *__repair_addr;
@@ -1512,7 +1512,7 @@ char *__repair_addr;
         temp_r31 = operatorNew(0xC, &lbl_8055B158);
         if (temp_r31 != 0) {
             *(void **)temp_r31 = &spinListVtable;
-            temp_r3 = operatorNewArray(0x190, &lbl_8033AA18);
+            temp_r3 = operatorNewArray(0x190, &spinEntryArrayAllocTag);
             *(void **)((char *)temp_r31 + 4) =
                 constructNewArray(temp_r3, noopArrayElementConstructor, 0, 0x18, 0x10);
 __repair_addr = (char *)((char *)temp_r31 + 8);
