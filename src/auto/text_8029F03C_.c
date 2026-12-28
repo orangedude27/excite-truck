@@ -640,7 +640,7 @@ done:
     *(unsigned char *)(entry + 0x2e) = obj->getBool(kAlwaysOnPropName, 0);
     *(int *)(entry + 0x28) = findTrackEffectIdByName(obj->name(kSysName));
 
-    pos = obj->getVec(lbl_8055CB58);
+    pos = obj->getVec(kPropPtName);
     *(float *)(entry + 4) = pos.x;
     *(float *)(entry + 8) = pos.y;
     *(float *)(entry + 0xc) = pos.z;
