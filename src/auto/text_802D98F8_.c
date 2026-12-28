@@ -98,7 +98,7 @@ extern void shutdownDrawAndTextureState(void);
 /* Monitors DVD drive and power-button state: handles reset requests, shows drive warnings, tears down graphics on framebuffer loss, and performs final cleanup once the drive is idle. */ void monitorDvdDriveAndPower(void) {
     extern unsigned char sSpuRefillBusy;
     extern unsigned char sDvdDeferredReset;
-    extern unsigned char lbl_8055FE39;
+    extern unsigned char sGxFrameActive;
     extern unsigned char lbl_8055FE48;
     extern s32 lbl_8055FE4C;
     extern char sNoErrorMsg[];
@@ -135,7 +135,7 @@ extern void shutdownDrawAndTextureState(void);
         if ((u8)powerButtonPressedFlag != 0)
             KERNEL_Reset(2);
         if (driveState == 1) {
-            register subsystemClear = (u32)__cntlzw((u32)lbl_8055FE39) >> 5;
+            register subsystemClear = (u32)__cntlzw((u32)sGxFrameActive) >> 5;
             lbl_8055FE4C++;
             if ((unsigned)subsystemClear != 0) {
                 Abend_Log(msgBase + 0x1FC);

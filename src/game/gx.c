@@ -89,7 +89,7 @@ extern char sGxResetCallbackName;
   extern void GXMiscInit(int);
   extern unsigned long gGxDynamicOffset;
 extern unsigned long gGxDynamicData;
-    extern unsigned char lbl_8055FE39;
+    extern unsigned char sGxFrameActive;
   extern int gLastAppliedRecordHandle;
   extern int lbl_8055FD9C;
   extern int lbl_8055FDA4;
@@ -1040,7 +1040,7 @@ void HomeMenu_beginFrame(void *alarm) {
 #define sSensorStatus     gGxFogState
 #define sJitterThreshold  s_floatEpsilon
     drInvalidateVertexFormatCache();
-    *(volatile unsigned char *)&lbl_8055FE39 = 1;
+    *(volatile unsigned char *)&sGxFrameActive = 1;
     sGxFifoFlushStart = gGxDynamicOffset;
     sGxPendingBytes = 0;
     sRenderRequest[0] = 1;
@@ -1178,7 +1178,7 @@ extern void gxSetViewportFromRenderTarget(void);
 void HomeMenu_endFrame(void) {
 #define sFrameCounter  lbl_8055FD44
 #define sDynDataIndex  gGxRecordIndex
-#define sThresholdFlag lbl_8055FE39
+#define sThresholdFlag sGxFrameActive
     int zero = 0;
     sFrameCounter = zero;
     gxStateResetNoopHook();
