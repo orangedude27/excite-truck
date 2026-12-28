@@ -32,7 +32,7 @@ extern u8 utNodeNullAssertMsg[];
 extern u8 utLinkListHeaderGetNode[];
 extern u8 lbl_803274C0[];
 extern u8 lbl_8032749C[];
-extern u8 lbl_80327460[];
+extern u8 utLinkListHeaderNode[];
 extern u8 lbl_8032743C[];
 extern u8 lbl_8041D4AC[];
 #pragma pop
@@ -273,7 +273,7 @@ extern "C" void fn_800FF090(void *arg0) {
     }
     wave -= 0x18;
     if (wave == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327460, 0x193,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderNode, 0x193,
                                     (const char *)lbl_8032743C);
     }
     struct WaveData waveData[2];
@@ -396,7 +396,7 @@ void nw4hbm::snd::WavePlayer::UpdateWavePacket() {
                                      (const char *)utNodeNullAssertMsg);
     packet = (WavePacket *)((u8 *)packet - 0x18);
     if (packet == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327460, 0x193,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderNode, 0x193,
                                      (const char *)lbl_8032743C);
     packet->valid = 0;
     iterator = packets.head;
@@ -418,7 +418,7 @@ void nw4hbm::snd::WavePlayer::UpdateWavePacket() {
                                          (const char *)utNodeNullAssertMsg);
         packet = (WavePacket *)((u8 *)packet - 0x18);
         if (packet == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327460, 0x193,
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderNode, 0x193,
                                          (const char *)lbl_8032743C);
         stopSample = GetSampleByByte__Q46nw4hbm3snd6detail7AxVoiceFUlQ56nw4hbm3snd6detail7AxVoice6Format(
             packet->sampleBytes, *(u32 *)((u8 *)voice + 0x118));
