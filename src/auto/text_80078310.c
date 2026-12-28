@@ -4303,7 +4303,7 @@ extern char sdpUnexpPduLogStr[];
                                                                 
                            
 
-extern char lbl_8031A050[];
+extern char sdpRcvdServiceSearchRspNoMatchesStr[];
 
 /* Handle a Service Attribute response from the SDP server.
  *

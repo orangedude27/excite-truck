@@ -26360,7 +26360,7 @@ void sdp_disc_server_rsp(tCONN_CB *p_ccb, BT_HDR *p_msg) {
     }
 }
 
-extern char lbl_8031A050[];
+extern char sdpRcvdServiceSearchRspNoMatchesStr[];
 void process_service_search_rsp(void *p_ccb, UINT8 *p_reply, UINT16 len) {
     /* Handles an SDP service-search response: collect handles, cap to max, continue on continuation, or proceed to attribute request. */
     tCONN_CB_SEARCH_VIEW *ccb = (tCONN_CB_SEARCH_VIEW *)p_ccb;
@@ -26376,7 +26376,7 @@ void process_service_search_rsp(void *p_ccb, UINT8 *p_reply, UINT16 len) {
     ccb->num_handles += cur_handles;
     if (ccb->num_handles == 0) {
         if (btcb[0x4630] >= 2)
-            bteLogMsg0(0xA0001, lbl_8031A050);
+            bteLogMsg0(0xA0001, sdpRcvdServiceSearchRspNoMatchesStr);
         sdp_disconnect((tCONN_CB *)p_ccb, 0xFFF0);
         return;
     }

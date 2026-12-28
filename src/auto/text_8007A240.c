@@ -4453,7 +4453,7 @@ extern char sdpUnexpPduLogStr[];
                                                                 
                            
 
-extern char lbl_8031A050[];
+extern char sdpRcvdServiceSearchRspNoMatchesStr[];
 extern void process_service_search_rsp(void *p_ccb, UINT8 *p_reply, UINT16 len);
 
 
