@@ -225,22 +225,22 @@ extern char lbl_80340614[];
 extern void releaseFontBlock(s32);
 extern u32 strlen(const char *);
 static inline s32 fn_80231AF0_escape(char *text, f32 w, f32 *adv) {
-    Fn80231AF0_Table *table = (Fn80231AF0_Table *)gArtSetRecords;
+    ArtSetRecordTable *table = (ArtSetRecordTable *)gArtSetRecords;
     s32 i;
     *adv = w;
     if (*text == '\\') {
         for (i = 0; i < table->count; i++) {
-            Fn80231AF0_Entry *e;
-            const char *name = table->entries[i].name;
+            ArtSetRecord *e;
+            const char *name = table->records[i].sequence;
             if (strcollThunk(text + 1, name, strlen(name)) == 0) {
-                e = &table->entries[i];
-                if (e->unkC != 0) {
-                    f32 r = w / getPictureHeight(e->unkC, e->unk10);
-                    *adv = e->scale * (r * getPictureWidth(e->unkC, e->unk10)) + e->scale * (e->unk18 * r);
+                e = &table->records[i];
+                if (e->artSet != NULL) {
+                    f32 r = w / getPictureHeight((s32)e->artSet, e->artIndex);
+                    *adv = e->scale * (r * getPictureWidth((s32)e->artSet, e->artIndex)) + e->scale * (e->extraWidth * r);
                 } else {
                     *adv = w * e->scale;
                 }
-                return strlen(table->entries[i].name) + 1;
+                return strlen(table->records[i].sequence) + 1;
             }
         }
     }
