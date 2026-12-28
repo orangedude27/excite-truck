@@ -640,13 +640,13 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
     *(void **)((u8 *)ring + 0x10) = record;
     memset((u8 *)record + 0x40, 0xE3, size);
     start = (u8 *)record + 0x40;
-    p = start + *(s32 *)((u8 *)record + 0x2C);
-    while (p < start + ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4))
+    p = start + ((HeapBlockHeader *)record)->requestedSize;
+    while (p < start + ((s32 (*)(s32, s32))alignUp)(((HeapBlockHeader *)record)->requestedSize, 4))
         *p++ = 0xE3;
     limit = size + *(s32 *)((u8 *)ring + 4) + 0x40;
     *(s32 *)((u8 *)ring + 4) = limit;
     if (limit < *(s32 *)((u8 *)ring + 8)) {
-        u8 *tail = (u8 *)record + ((s32 (*)(s32, s32))alignUp)(*(s32 *)((u8 *)record + 0x2C), 4);
+        u8 *tail = (u8 *)record + ((s32 (*)(s32, s32))alignUp)(((HeapBlockHeader *)record)->requestedSize, 4);
         *(u32 *)(tail + 0x40) = 0x53544B41;
     }
     peak = *(s32 *)((u8 *)ring + 0x14);
