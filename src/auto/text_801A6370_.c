@@ -1,4 +1,11 @@
 //   Session log (condensed; latest first):
+//   - This session: harness bug unchanged (get_candidate, get_function,
+//     release_function with live token ce7e599a0c9b3a618a2a717b all fail
+//     'missing target_function'); claim_readable refused (lease 1798489518
+//     still held). claim_mod/facts_to_write/pages_to_check all EMPTY. Rev
+//     bcf5962e27109ce6244d still UNSCORED; OPEN ITEMS below unchanged.
+//     USER ACTION unchanged: fix the param-stripping bug; apply the
+//     two-file dump trim per doc page rev 4 outside the judged-edit guard.
 //   - This session: same harness bug (get_candidate/release_function with live
 //     token ce7e599a0c9b3a618a2a717b fail 'missing target_function'); claim_readable
 //     refused; claim_mod/facts_to_write/pages_to_check all EMPTY. Rev
