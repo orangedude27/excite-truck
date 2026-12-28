@@ -1756,7 +1756,7 @@ void fn_802BAFF8(void ***arg0, int *arg1) {
         void *queue = *(void **)((char *)entry + 4);
         int *slot = 0;
         void *pool = *(void * volatile *)&gRecordManager;
-        unsigned int count;
+        int count;
         if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
             void *node = 0;
             if (*(volatile int *)((char *)pool + 8) + 1 <= *(volatile int *)((char *)pool + 0xC)) {
@@ -2069,8 +2069,6 @@ extern int releaseTextureRef(void);
 extern int Abend_Panic(const char *, ...);
 extern int stricmp(const char *, const char *);
 extern int loadTextureFromPath(int);
-#pragma push
-#pragma scheduling invalid_target
 void fn_802BB674(char *arg0, int arg1) {
     struct Entry { char *name; int state; };
     struct Entry *entry = ((struct Entry **)sRenderEntryCache)[arg1];
