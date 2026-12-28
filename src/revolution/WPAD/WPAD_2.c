@@ -53,7 +53,7 @@ extern u8 lbl_8055DBFC;
 extern u8 lbl_8055DBFD;
 extern u16 lbl_8055DBFE;
 extern u8 lbl_8055DC00[WPAD_MAX_CONTROLLERS];
-extern s8 lbl_8055DC04;
+extern s8 sWudDisabledChannel;
 extern u8 lbl_8055DC06;
 extern const char* lbl_8055DC0C;
 extern u8 lbl_8055DC10;
@@ -846,11 +846,11 @@ void wpadManageHandler(void) {
         u8* pWifiChannel = (u8*)0x800031A2;
         DCInvalidateRange(pWifiChannel, sizeof(*pWifiChannel));
         WPADDbgPrint(sWiFiChannelMsg, *pWifiChannel);
-        if (lbl_8055DC04 != *pWifiChannel) {
+        if (sWudDisabledChannel != *pWifiChannel) {
             BOOL enabled = OSDisableInterrupts();
-            lbl_8055DC04 = *pWifiChannel;
+            sWudDisabledChannel = *pWifiChannel;
             OSRestoreInterrupts(enabled);
-            WUDSetDisableChannel(lbl_8055DC04);
+            WUDSetDisableChannel(sWudDisabledChannel);
         }
     }
 
