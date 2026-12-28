@@ -205,7 +205,7 @@ extern float PSVECMag(float *);
 extern void emitEffectEntryFullSpread(long, void *, void *, float, float, long, long, long, float, float, float, float, float, float, float, float);
 extern float lbl_805649F8;
 extern float sRampUpRate;
-extern float lbl_80564A08;
+extern float sStepRate;
 extern double lbl_80564A10;
 extern float lbl_80564A18;
 extern float lbl_80564A1C;
@@ -250,7 +250,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     float *temp;
 
     temp = (float *)((char *)arg0 + 0xC0);
-    *temp = (float)fmodThunk(*temp + lbl_80564A08 * farg0, lbl_80564A10);
+    *temp = (float)fmodThunk(*temp + sStepRate * farg0, lbl_80564A10);
     if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == 0.0f && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
         float var_f4;
         float var_f3;
@@ -408,7 +408,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
    8.0/sec (clamped), then, while the amount clears a random threshold, place the emitter in
    the object's local space (forward*halfWidth, side*halfDepth, up*randomHeight) and dispatch
    an emission at that point. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
-    extern float sEffectHalf, lbl_80564A08, sRampUpRate, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
+    extern float sEffectHalf, sStepRate, sRampUpRate, lbl_80564A48, lbl_80564A4C, lbl_80564A50;
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     Vec pos, dir, callpos, calldir, side, forward;
@@ -420,11 +420,11 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     if (arg0->active) {
         float stp;
         v = arg0->amount;
-        stp = lbl_80564A08 * delta;
+        stp = sStepRate * delta;
         arg0->active = 0;
         arg0->amount = (v += stp) < 1.0f ? v : 1.0f;
     } else {
-        v = arg0->amount - lbl_80564A08 * delta;
+        v = arg0->amount - sStepRate * delta;
         arg0->amount = v > sFloatZero ? v : sFloatZero;
     }
 
