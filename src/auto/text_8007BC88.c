@@ -4102,9 +4102,9 @@ extern UINT8 *save_attr_seq(tCONN_CB *, UINT8 *, UINT8 *);
 extern void sdp_snd_service_search_req(tCONN_CB *, u8, u8 *);
 
 extern void process_service_search_rsp(void *, UINT8 *, UINT16);
-extern char lbl_8031A028[];
+extern char sdpUnexpPduLogStr[];
 extern void process_service_search_rsp(void *, UINT8 *, UINT16);
-extern char lbl_8031A028[];
+extern char sdpUnexpPduLogStr[];
 
 extern char lbl_8031A050[];
 extern void process_service_search_rsp(void *p_ccb, UINT8 *p_reply, UINT16 len);

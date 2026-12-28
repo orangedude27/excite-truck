@@ -26378,7 +26378,7 @@ void sdpDiscConnected(u8 *p_ccb) {
 }
 
 extern void process_service_search_rsp(void *, UINT8 *, UINT16);
-extern char lbl_8031A028[];
+extern char sdpUnexpPduLogStr[];
                                                                 
                            
 /* Handle an SDP discovery server response PDU and dispatch by current discovery state. */
@@ -26417,7 +26417,7 @@ void sdp_disc_server_rsp(tCONN_CB *p_ccb, BT_HDR *p_msg) {
 
     if (invalid_pdu) {
         if (btcb[0x4630] >= 2)
-            bteLogMsg2(0xA0001, lbl_8031A028, rsp_pdu,
+            bteLogMsg2(0xA0001, sdpUnexpPduLogStr, rsp_pdu,
                         *(UINT8 *)((UINT8 *)p_ccb + 0x474));
         sdp_disconnect(p_ccb, 0xFFF3);
     }
@@ -26703,7 +26703,7 @@ extern void *add_record(); /* defined below: (tSDP_DISCOVERY_DB *p_db, BD_ADDR p
 extern UINT8 *add_attr(UINT8 *, tSDP_DISCOVERY_DB *, tSDP_DISC_REC *, UINT16, tSDP_DISC_ATTR *, UINT8);
 /* Parses an SDP attribute-sequence element from a response and adds each attribute ID/value to the connection's discovery record. */
 UINT8 *save_attr_seq(tCONN_CB *p_ccb, UINT8 *p, UINT8 *p_msg_end) {
-    register char *logBase = lbl_8031A028;
+    register char *logBase = sdpUnexpPduLogStr;
     UINT32 seqLen;
     UINT32 attrLen;
     UINT16 attrId;
@@ -26803,7 +26803,7 @@ UINT8 *add_attr(UINT8 *p, tSDP_DISCOVERY_DB *p_db, tSDP_DISC_REC *p_rec, UINT16 
     /* Allocate a tSDP_DISC_ATTR from the discovery DB, decode one SDP data element
        from the response stream into it, and link it into the record's attribute
        list (or the parent's sub-attribute list); return the next stream byte. */
-    char *p_trace_str = lbl_8031A028;
+    char *p_trace_str = sdpUnexpPduLogStr;
     UINT32 total_len;
     UINT32 size;
     tSDP_DISC_ATTR *p_attr;
