@@ -13,8 +13,6 @@ extern void constructAudioListener(void);
 #pragma scheduling invalid_target
 /* Allocate a 4-byte "carelmgr" object and install its vtable on success. */
 void createCarelmgr(void) {
-    extern void *operatorNew(int, const char *);
-    extern void constructAudioListener(void);
     void *object;
     object = operatorNew(4, (const char *)&carelmgrNameStr[0]);
     if (object != 0) {
