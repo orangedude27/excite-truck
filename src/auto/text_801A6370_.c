@@ -34,7 +34,7 @@
 //   lease is held.
 
 // OPEN ITEMS (once function tools work):
-// - ticksToSeconds (lease 38e6847698c10bbb19209806): in-file source is the
+// - ticksToSeconds (lease 71f68be47e512c1c445930be): in-file source is the
 //   bias-above-union variant, rev bcf5962e27109ce6244d, UNSCORED. Score it vs
 //   the 89-point/13-insn baseline (historical best 200 on the pre-bcf5962 rev);
 //   if regressed, move `double bias` below the two union writes, then release
