@@ -1871,6 +1871,8 @@ extern char *lbl_80559F38;
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_8014D840(void *__restrict arg0, void *arg1) {
+int __repair_literal;
+
     struct Dummy {
         virtual void v0();
         virtual void m(const char *);
@@ -1878,15 +1880,17 @@ extern "C" void fn_8014D840(void *__restrict arg0, void *arg1) {
     u8 *manager;
     s32 i;
     s32 best;
-    s32 count;
     u8 *entry;
+    s32 count;
     manager = *(u8 **)((u8 *)arg0 + 0x68);
     best = -1;
-    i = 0;
     entry = manager + 0x9E4;
     count = *(s32 *)(manager + 0xFE4);
+    i = 0;
     while (count > 0) {
-        if (best < 0) {
+__repair_literal = 0;
+
+        if (best < __repair_literal) {
             best = i;
         } else {
             u8 *current = manager + best * 0xC0;
@@ -3889,51 +3893,54 @@ extern f32 lbl_8056165C;
 extern f32 lbl_80561638;
 extern void noopGXLightInit(s32 *);
 void fn_80151C98(void *arg0, s32 arg1) {
-    u8 scratch[0x68];
+    typedef struct { f32 x, y, z; } Vec3_local;
+    struct { s32 pad; f32 m[12]; } matBuf;
+    Vec3_local tmp;
+    Vec3_local pos;
+    Vec3_local v1;
+    Vec3_local v0;
+    s32 colorTmp;
     void *base = arg0;
     s32 mode = *(s32 *)((u8 *)base + 0x38);
     if (mode == 3) {
-        *(s32 *)scratch = arg1;
-        noopGXLightInit((s32 *)scratch);
-        fn_801533E8(GXInitLightAttnA_80144B44(scratch + 0x10,
+        colorTmp = arg1;
+        noopGXLightInit(&colorTmp);
+        fn_801533E8(GXInitLightAttnA_80144B44(&v1,
             *(f32 *)base, *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)),
             *(f32 **)((u8 *)base + 0xB8));
         return;
     }
     if (mode == 4) {
         s32 state, context;
-        f32 y, z, x, angle, rotation, c, s;
-        f32 *matrix;
+        f32 y, angle, rotation, c, s;
+        f32 *m;
         context = setDrawListColor(arg1);
         state = setLightAmbientColor(0);
-        y = 1.25f;
-        y += *(f32 *)((u8 *)base + 4);
-        z = *(f32 *)((u8 *)base + 8);
-        x = *(f32 *)base;
-        *(f32 *)(scratch + 0x30) = z;
-        *(f32 *)(scratch + 0x28) = x;
-        *(f32 *)(scratch + 0x2C) = y;
-        *(f32 *)(scratch + 0x1C) = x;
-        *(f32 *)(scratch + 0x20) = y;
-        *(f32 *)(scratch + 0x24) = z;
+        tmp.z = *(f32 *)((u8 *)base + 8);
+        y = lbl_8056165C + *(f32 *)((u8 *)base + 4);
+        tmp.x = *(f32 *)base;
+        tmp.y = y;
+        pos.x = tmp.x;
+        pos.y = tmp.y;
+        pos.z = tmp.z;
         angle = (f32)fmodThunk(lbl_8056163C * getGameTimeSeconds(), lbl_805616A0);
         rotation = lbl_80561638 * angle;
-        matrix = (f32 *)(scratch + 0x38);
-        matrix[9] = *(f32 *)(scratch + 0x1C);
-        matrix[10] = *(f32 *)(scratch + 0x20);
-        matrix[11] = *(f32 *)(scratch + 0x24);
+        m = matBuf.m;
+        m[9] = pos.x;
+        m[10] = pos.y;
+        m[11] = pos.z;
         c = (f32)cos(rotation);
         s = (f32)sin(rotation);
-        matrix[0] = c;
-        matrix[1] = lbl_80561648;
-        matrix[2] = -s;
-        matrix[3] = lbl_80561648;
-        matrix[4] = sOneScale;
-        matrix[5] = lbl_80561648;
-        matrix[6] = s;
-        matrix[7] = lbl_80561648;
-        matrix[8] = c;
-        MRModel_SetInstanceTransform(lbl_80559ECC, matrix);
+        m[0] = c;
+        m[1] = lbl_80561648;
+        m[2] = -s;
+        m[3] = lbl_80561648;
+        m[4] = sOneScale;
+        m[5] = lbl_80561648;
+        m[6] = s;
+        m[7] = lbl_80561648;
+        m[8] = c;
+        MRModel_SetInstanceTransform(lbl_80559ECC, m);
         setLightAmbientColor(state);
         setDrawListColor(context);
         return;
@@ -3942,7 +3949,7 @@ void fn_80151C98(void *arg0, s32 arg1) {
         s32 state, context;
         context = setDrawListColor(arg1);
         state = setLightAmbientColor(0);
-        drawTargetModelInstances(GXInitLightAttnA_80144B44(scratch + 4, *(f32 *)base,
+        drawTargetModelInstances(GXInitLightAttnA_80144B44(&v0, *(f32 *)base,
             lbl_8056165C + *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)), 0, 0);
         setLightAmbientColor(state);
         setDrawListColor(context);
