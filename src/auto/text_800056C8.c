@@ -737,7 +737,6 @@ void noopHudTimerCallback(void) { return; }
 
 #pragma cplusplus on
 /* Clear HUD session flag bits 0x80|0x07 and 0x600 in the flag word at sSessionModeBlock+0x20, then invoke vfunc 7 on the current player's HUD overlay (entry in gOverlayManager, indexed by sessionState[7]). */ extern "C" void clearHudFlagsAndRefreshOverlay(void) {
-    /* Clear session flag bits 0x80|0x07 and 0x600, then dispatch vfunc 7 on the current player's overlay. */
     struct Dummy {
         virtual void v0();
         virtual void v1();
