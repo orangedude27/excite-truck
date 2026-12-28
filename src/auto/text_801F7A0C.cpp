@@ -500,7 +500,7 @@ extern "C" char lbl_8033AFC8[];
         virtual void finish(const char *);
     };
     if (((VTable *)source)->check(lbl_8033AFB8) != 0) {
-        fn_801F7B10(frame, source, (s32)lbl_8033AFB8);
+        ((s32 (*)(void *, void *, s32))fn_801F7B10)(frame, source, (s32)lbl_8033AFB8);
         f32 scale = *(f32 *)((u8 *)config + 0x28);
         *(f32 *)((u8 *)frame + 0x24) =
             *(f32 *)((u8 *)frame + 0x24) + *(f32 *)((u8 *)frame + 0x0C) * scale;
