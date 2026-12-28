@@ -121,17 +121,6 @@ typedef struct GTexCache {
     /* 0x168 */ s32 count;
 } GTexCache;
 
-typedef struct {
-    const char *seq;
-    f32 scale;
-    s32 handle;
-    void *resource;
-    s32 artIdx;
-    u8 flag;
-    u8 pad[3];
-    f32 field18;
-} Fn80232230_Record;
-
 /* One 0x1C-byte gArtSetRecords record: an inline-art escape sequence that a text
  * string inserts with a backslash token (see drawTextWithTransform). The picture
  * comes from an art set (+0xC, +0x10) or, when the entry names no art, from a
