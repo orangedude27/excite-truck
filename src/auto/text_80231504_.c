@@ -741,6 +741,8 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
  * appends one 0x1C-byte record per "esc_seq" entry (sequence name, art set picture
  * or registered texture, scale, unshaded flag, extra width). Called from menu init. */
 extern "C" void loadArtSetRecords(void) {
+    /* The value-file entry interface (name, key tests, typed getters) and the list
+     * interface (getEntry) this build of the loader calls, in vtable order. */
     struct EntryIface {
         virtual const char *getName();
         virtual s32 hasKey(const char *);
