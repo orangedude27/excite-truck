@@ -37,7 +37,7 @@ extern int releaseTextureRef(int);
 extern int fn_80128668(void *);
 extern int lbl_80345158;
 extern float sUnitFloat;
-extern float lbl_80563B14;
+extern float sVectorApproachRate;
 extern double mslSqrt(double);
 extern float PSVECDotProduct();
 #pragma push
@@ -1373,7 +1373,7 @@ void approachVector3(void *unused, float *out, float *a, float *b, float t)
   float scale;
   do {
   max = sUnitFloat;
-  scale = lbl_80563B14 * t;
+  scale = sVectorApproachRate * t;
   max = (max < scale) ? (max) : (scale);
   } while (0);
   bx = b[0]; ax = a[0]; by = b[1];
