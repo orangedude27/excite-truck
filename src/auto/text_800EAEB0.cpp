@@ -66,7 +66,7 @@ extern f32 lbl_80560FE8, lbl_80561008, lbl_8056100C, lbl_80561010, lbl_80561014;
 #pragma small_data off
 extern f64 lbl_80561000;
 #pragma pop
-extern u8 lbl_80322B80[], lbl_80322C50[], lbl_80322C90[];
+extern u8 lbl_80322B80[], lbl_80322C50[], sSustainOutOfBoundsMsg[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" s32 fn_800F1080(void*, const void*, s32);
 #pragma push
@@ -588,7 +588,7 @@ extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *env, int 
     }
     if (valid == 0) {
         /* "sustain is out of bounds(%d)\n%d <= sustain <= %d not satisfied." */
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322B80, 0x116, (const char *)lbl_80322C90, sustain, 0, 0x7F);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322B80, 0x116, (const char *)sSustainOutOfBoundsMsg, sustain, 0, 0x7F);
     }
     ((nw4hbm::snd::detail::EnvGenerator *)env)->sustain = (u8)sustain;
 }

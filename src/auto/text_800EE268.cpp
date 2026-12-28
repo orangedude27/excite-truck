@@ -70,7 +70,7 @@ extern f32 lbl_80560FE8, lbl_80561008, lbl_8056100C, lbl_80561010, lbl_80561014;
 #pragma small_data off
 extern f64 lbl_80561000;
 #pragma pop
-extern u8 lbl_80322B80[], lbl_80322C50[], lbl_80322C90[];
+extern u8 lbl_80322B80[], lbl_80322C50[], sSustainOutOfBoundsMsg[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" s32 fn_800F1080(void*, const void*, s32);
 #pragma push
@@ -592,7 +592,7 @@ extern "C" void SetSustain__Q46nw4hbm3snd6detail12EnvGeneratorFi(void *env, int 
     }
     if (valid == 0) {
         /* "sustain is out of bounds(%d)\n%d <= sustain <= %d not satisfied." */
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322B80, 0x116, (const char *)lbl_80322C90, sustain, 0, 0x7F);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80322B80, 0x116, (const char *)sSustainOutOfBoundsMsg, sustain, 0, 0x7F);
     }
     ((nw4hbm::snd::detail::EnvGenerator *)env)->sustain = (u8)sustain;
 }
@@ -2641,7 +2641,7 @@ extern "C" void IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSCo
 #pragma readonly_strings off
 extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
 {
-  u32 level;
+  
   s32 startAlarm;
   s32 active;
   s32 outerLevel;
@@ -2655,7 +2655,7 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
   u8 encodedBuffer[0x18];
   if (first == 0)
   {
-    Panic__Q26nw4hbm2dbFPCciPCce("snd_RemoteSpeaker.cpp", 0x101, "NW4HBM:Failed assertion IsAvailable()");
+    Panic__Q26nw4hbm2dbFPCciPCce(sRemoteSpeakerPoolFile, 0x101, sRemoteSpeakerPoolAvail);
   }
   if (state[1] != 0)
   {
@@ -2766,12 +2766,12 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
         WENCGetEncodeData(state + 9, (u32) mode, pcm, (mode == 2) ? (0x20) : (0x28), encodedBuffer);
         if ((encoded = WPADiSendSpeakerStreamData(*((s32 *) (state + 0x2C)), encodedBuffer, 0x14)) != 0)
         {
-          Warning__Q26nw4hbm2dbFPCciPCce("snd_RemoteSpeaker.cpp", 0x154, "WPADSendStreamData failed. %d", encoded);
+          Warning__Q26nw4hbm2dbFPCciPCce(sRemoteSpeakerPoolFile, 0x154, sRemoteSpeakerPoolFail, encoded);
         }
       }
       if (startAlarm != 0)
       {
-        level = OSDisableInterrupts();
+        mode = OSDisableInterrupts();
         if (state[7] == 0)
         {
           ((void (*)(void *, s64, void (*)(void))) OSSetAlarm)(state + 0x38, (s64)480 * (s64)((*((volatile u32 *) 0x800000F8)) >> 2), (void (*)(void)) remoteSpeakerPlayTimeAlarmHandler);
@@ -2784,15 +2784,15 @@ extern "C" void *fn_800EE5E8(void *arg0, void *arg1)
         }
         OSCancelAlarm(state + 0x68);
         state[8] = 0;
-        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(mode);
       }
       if (repeatAlarm != 0)
       {
-        level = OSDisableInterrupts();
+        mode = OSDisableInterrupts();
         state[8] = 1;
         OSCancelAlarm(state + 0x68);
         ((void (*)(void *, u64, void (*)(void))) OSSetAlarm)(state + 0x68, (u64) ((*((volatile u32 *) 0x800000F8)) >> 2), (void (*)(void)) IntervalAlarmHandler__Q34nw4r3snd13RemoteSpeakerFP7OSAlarmP9OSContext);
-        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(mode);
       }
       state[2] = (u8) active;
       OSRestoreInterrupts(outerLevel);
