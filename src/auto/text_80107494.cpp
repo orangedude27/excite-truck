@@ -6,7 +6,7 @@ typedef unsigned long u32;
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *, s32, const char *, ...) __attribute__((noreturn));
 extern "C" void* gObjectChainLeaf;
 extern "C" char sUtFontReaderTable[];
-extern "C" char lbl_803285B8[];
+extern "C" char sUtIOStreamFile[];
 extern "C" char lbl_803285C8[];
 extern "C" char lbl_803285EC[];
 extern "C" char lbl_80328614[];
@@ -140,7 +140,7 @@ void nw4hbm::ut::Font::InitReaderFunc(nw4hbm::ut::FontEncoding encoding) {
 extern "C" u32 Read__Q36nw4hbm2ut8IOStreamFPvUl(nw4hbm::ut::IOStreamAsync* stream,
                                                  void* buf,
                                                  u32 size) {
-#define sFileUtIOStream lbl_803285B8 /* __FILE__: "ut_IOStream.cpp" */
+#define sFileUtIOStream sUtIOStreamFile /* __FILE__: "ut_IOStream.cpp" */
 #define sMsgNoReadSupport lbl_803285C8 /* "Stream don't support READ function\n" */
     if (stream->Read(buf, size) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFileUtIOStream, 0x29, sMsgNoReadSupport);
@@ -174,7 +174,7 @@ extern "C" void Seek__Q36nw4hbm2ut10FileStreamFlUl_80107580(nw4hbm::ut::FileStre
                                                           u32 origin) {
     /* Seek the stream and panic if the seek fails. */
     if (stream->Seek(offset, origin) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803285B8, 0x52, lbl_80328614);
+        Panic__Q26nw4hbm2dbFPCciPCce(sUtIOStreamFile, 0x52, lbl_80328614);
     }
 }
 
@@ -199,7 +199,7 @@ extern "C" s32 CancelAsync__Q36nw4hbm2ut10FileStreamFPFlPQ36nw4hbm2ut8IOStreamPv
 extern "C" u32 Read__Q36nw4hbm2ut8IOStreamFPvUl_80107668(nw4hbm::ut::IOStream* stream,
                                                          void* buf,
                                                          u32 size) {
-#define sFileUtIOStream lbl_803285B8 /* __FILE__: "ut_IOStream.cpp" */
+#define sFileUtIOStream sUtIOStreamFile /* __FILE__: "ut_IOStream.cpp" */
 #define sMsgNoAsyncSupport lbl_803285EC /* "Stream don't support ASYNC function\n" */
     if (stream->Read(buf, size) == 0) {
         Panic__Q26nw4hbm2dbFPCciPCce(sFileUtIOStream, 0x8E, sMsgNoAsyncSupport);
