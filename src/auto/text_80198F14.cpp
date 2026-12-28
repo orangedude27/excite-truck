@@ -6388,7 +6388,7 @@ extern "C" void relocateListPointer(s32*, s32);
 extern "C" void relocateHierarchyPointer(s32*, s32);
 extern "C" void relocateShortsPointer(s32*, s32);
 extern "C" void relocateListEntryPointer(s32*, s32);
-extern "C" void* fn_801A4B5C(void*, s32, void*);
+extern "C" void* initGroupShape(void*, s32, void*);
 static inline void Swap4(u8* q) {
     u8 t;
     t = q[0]; q[0] = q[3]; q[3] = t;
@@ -6424,7 +6424,7 @@ extern "C" void* loadSolbResource(s32 arg0) {
             s32 q=*(s32*)(h->list+i*4);
             s32 a2 = q+0x4c;
             u8 okv = ok;
-            if (q) ((void (*)(s32, s32, s32))fn_801A4B5C)(q, okv, a2);
+            if (q) ((void (*)(s32, s32, s32))initGroupShape)(q, okv, a2);
         }
         h->fn=(void*)loadSolbResource;
     }
@@ -6654,7 +6654,7 @@ extern "C" void* fn_801A4A8C(void* arg0, s32 arg1, s32 arg2, void* arg3, u32* ar
    transforms when the data came from a file, then hands the child shape (arg2) to the
    constructor selected by its FourCC tag at +0x18 (BOX / SPHR / TUBE / RING / PMSH);
    unknown tags leave the child slot null.  Returns the group shape. */
-extern "C" void* fn_801A4B5C(void* groupShape, s32 byteSwap, void* childShape) {
+extern "C" void* initGroupShape(void* groupShape, s32 byteSwap, void* childShape) {
     u8* p = (u8*)groupShape;
     u8* q = p + 4;
     s32 magic;
