@@ -139,7 +139,7 @@ extern int catalogContainsName(char **, const char *);
 extern void *operatorNewArray(int, void *);
 extern int strcmp(const char *, const char *);
 __declspec(section ".sdata") extern char sPathWildcard[];
-extern char lbl_80339240[];
+extern char sPathmanDebugStrings[];
 extern char lbl_8033924C[];
 void *fn_801DA8C8(const char *arg0, const char *arg1) {
 #pragma push
@@ -176,7 +176,7 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
         int len;
         unsigned char *dst;
         unsigned char *src;
-        result = operatorNew(0x20, lbl_80339240);
+        result = operatorNew(0x20, sPathmanDebugStrings);
         if (result != 0) {
             *(void **)result = lbl_80339288;
             dst = (unsigned char *)result + 0x10;
@@ -438,7 +438,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
     char text[64];
     char *messageBase;
 
-    messageBase = lbl_80339240;
+    messageBase = sPathmanDebugStrings;
     if (sscanf(arg1, &lbl_8055ADB8, key, text) == 2) {
         int i;
         int found;
