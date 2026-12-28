@@ -78,6 +78,7 @@ void fn_801DA758(int arg0, unsigned char *arg1, int arg2) {
     char *text;
     unsigned char flag;
     float result;
+    void *cursor;
 
     space = (char *)gPathManInstance;
     i = *(int *)(space + 0x5808);
@@ -101,8 +102,10 @@ copy_body:
 copied:
 
     *(int *)(record + 0x20) = value;
-    if (operatorNew(0x10, &lbl_8055ADA0) != 0)
-        *(int *)(record + 0x28) = (int)initPathCursor();
+    cursor = operatorNew(0x10, &lbl_8055ADA0);
+    if (cursor != 0)
+        cursor = initPathCursor();
+    *(int *)(record + 0x28) = (int)cursor;
     *(int *)(record + 0x24) = fn_801D9CC4(category);
     initTableCatalog(*(int *)(record + 0x28), *(int *)(record + 0x24));
 
@@ -120,18 +123,18 @@ copied:
     record[0x18] = record[0x19];
     flag = record[0x19];
     if (flag != 0) {
-        *(volatile float *)(record + 0x1C) = lbl_80562B50;
-        record[0x10] = 0;
-    } else {
-        zero[0] = flag;
-        zero[2] = flag;
-        zero[1] = flag;
+        *(float *)(record + 0x1C) = 1.0f;
+    }
+    record[0x10] = 0;
+    if ((unsigned char)record[0x10] != 0) {
+        zero[0] = 0;
+        zero[2] = 0;
+        zero[1] = 0;
         result = ((float (*)(void))sampleBaseGroundHeight)();
         *(float *)(record + 0x14) = (*(float *)&zero[1]) - result;
-        goto finished;
+    } else {
+        *(float *)(record + 0x14) = 0.0f;
     }
-    *(float *)(record + 0x14) = f32Zero2;
-finished:
     attachObjectToNamedEmitters(name, value);
 }
 #pragma pop
