@@ -1547,7 +1547,7 @@ extern "C" char lbl_8032CEC8[];
 extern "C" char sArtSectionName[];
 extern "C" char sTextSectionName[];
 extern "C" __declspec(section ".sdata") char sElemPropName[];
-extern "C" __declspec(section ".sdata") char lbl_80559E58[];
+extern "C" __declspec(section ".sdata") char sIdxPropName[];
 extern "C" __declspec(section ".sdata") char lbl_80559E60[];
 extern "C" __declspec(section ".data") void *lbl_8032D1D8;
 extern "C" __declspec(section ".sdata") char keyColor[];
@@ -1674,7 +1674,7 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
                     result1->count = index + 1;
                     record[0] = ((Item *)item)->get(sElemPropName, index, data);
                     record[1] = ((ItemShort *)item)->get(sArtSectionName);
-                    record[2] = ((Item *)item)->get2(lbl_80559E58);
+                    record[2] = ((Item *)item)->get2(sIdxPropName);
                 }
             }
             object->list1 = result1;
