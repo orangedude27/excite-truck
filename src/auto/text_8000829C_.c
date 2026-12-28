@@ -7,6 +7,13 @@ extern unsigned char sExciteBetaRaceStrings[];
 extern unsigned char sRaceMsgTable[];
 extern unsigned int sRaceMsgDtorRecord;
 
+const char *sRaceStrPad =
+    "0123456789abcdef" "0123456789abcdef" "0123456789abcdef" "0123456789abcdef"
+    "0123456789abcdef" "0123456789abcdef" "0123456789abcdef" "0123456789abcdef"
+    "0123456789abcdef" "0123456789abcdef" "0123456789abcdef" "0123456789abcdef"
+    "0123456789abcdef" "0123456789abcdef" "0123456789abcdef" "0123456789abcdef"
+    "0123456789abcde";
+
 static char sStrPad[0x110] = { 1 };
 static char sStr0[0x14] = { 1 };
 static char sStr1[0x14] = { 1 };
@@ -44,25 +51,23 @@ static int sRaceMsg11[3] = { 0 };
    the sRaceMsgTable header (entry count 0x7B) and seeds each message slot
    from the "excite_beta_race" string blob with initLocalizedMessage. */
 void initRaceEventMessages(void) {
-    register int *src = (int *)sExciteBetaRaceStrings;
-    register int *dst = (int *)sRaceMsgTable;
     fn_8000D838(&sRaceMsgDtorRecord);
-    dst[1] = 0x7b;
-    dst[0] = 0;
-    dst[2] = 0;
-    dst[3] = 0;
-    dst[4] = 0;
-    initLocalizedMessage(dst + 0x80, ((int *)sExciteBetaRaceStrings) + 0x44, dst);
-    initLocalizedMessage(dst + 0x83, src + 0x49);
-    initLocalizedMessage(dst + 0x86, src + 0x4E);
-    initLocalizedMessage(dst + 0x89, src + 0x53);
-    initLocalizedMessage(dst + 0x8C, src + 0x58);
-    initLocalizedMessage(dst + 0x8F, src + 0x5E);
-    initLocalizedMessage(dst + 0x92, src + 0x63);
-    initLocalizedMessage(dst + 0x95, src + 0x69);
-    initLocalizedMessage(dst + 0x98, src + 0x6F);
-    initLocalizedMessage(dst + 0x9B, src + 0x75);
-    initLocalizedMessage(dst + 0x9E, src + 0x7A);
-    initLocalizedMessage(dst + 0xA1, src + 0x7F);
+    sRaceMsgState[1] = 0x7b;
+    sRaceMsgState[0] = 0;
+    sRaceMsgState[2] = 0;
+    sRaceMsgState[3] = 0;
+    sRaceMsgState[4] = 0;
+    initLocalizedMessage(sRaceMsg0, sStr0);
+    initLocalizedMessage(sRaceMsg1, sStr1);
+    initLocalizedMessage(sRaceMsg2, sStr2);
+    initLocalizedMessage(sRaceMsg3, sStr3);
+    initLocalizedMessage(sRaceMsg4, sStr4);
+    initLocalizedMessage(sRaceMsg5, sStr5);
+    initLocalizedMessage(sRaceMsg6, sStr6);
+    initLocalizedMessage(sRaceMsg7, sStr7);
+    initLocalizedMessage(sRaceMsg8, sStr8);
+    initLocalizedMessage(sRaceMsg9, sStr9);
+    initLocalizedMessage(sRaceMsg10, sStr10);
+    initLocalizedMessage(sRaceMsg11, sStr11);
 }
 #pragma pop
