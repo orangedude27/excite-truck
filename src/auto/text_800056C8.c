@@ -2034,7 +2034,6 @@ u8 isPreRaceOverlayDone(void *obj) {
 }
 
 /* Raises the overlay's flag byte 5 when the arena-master f11 query (queryArenaMasterVirtual34) reports zero. */ void setOverlayFlag5IfArenaQueryZero(void *overlay) {
-    // Raise the flag at byte 5 of the object when the mode query reports zero.
     if (queryArenaMasterVirtual34() == 0) {
         ((u8 *)overlay)[5] = 1;
     }
