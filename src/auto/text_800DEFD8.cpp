@@ -21,7 +21,7 @@ struct DD70CVTab {
 
 extern "C" void ResourceAccessorVtable(void);
 extern const char sFileNameLytTextBox[];
-extern const char lbl_80320688[];
+extern const char sAssertIdxLtVertexColorMax[];
 extern const char lbl_803206B8[];
 extern const char lbl_80320B5C[];
 extern const char lbl_80320B8C[];
@@ -350,7 +350,7 @@ extern "C" void GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl(void *textBox, void *outC
     /* Get a TextBox vertex color by mapping vertex index (0..3) to text color
        index (0..1) and delegating to GetTextColor; panics if vertexIndex >= 4. */
     if (vertexIndex >= 4) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1d3, lbl_80320688);
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1d3, sAssertIdxLtVertexColorMax);
     }
     GetTextColor__Q36nw4hbm3lyt7TextBoxCFUl(textBox, outColor, vertexIndex >> 1);
 }
@@ -372,7 +372,7 @@ void GetTextColor__Q36nw4hbm3lyt7TextBoxCFUl(void *outColor, const void *textBox
 void SetVtxColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(void *this_ptr, u32 index, const void *color) {
     /* Set a vertex color (0..3) on a TextBox by copying the RGBA bytes and forwarding to SetTextColor for the paired color slot. */
     if (index >= 4) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1de, lbl_80320688);
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1de, sAssertIdxLtVertexColorMax);
     }
     u8 vertexColor[4];
     const u8 *sourceColor = (const u8 *)color;

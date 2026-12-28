@@ -26,7 +26,7 @@ extern u8 lbl_803204BC[];
 extern u8 lbl_803204B0[];
 extern u8 lbl_80320474[];
 extern u8 sFileNameLytTextBox[];
-extern u8 lbl_80320688[];
+extern u8 sAssertIdxLtVertexColorMax[];
 #pragma pop
 extern "C" void* searchAnimationLinkList(void* pList, void* pTransform);
 
@@ -132,7 +132,7 @@ extern "C" u32 GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl(void* this_, u32 idx,
                                                       u32 gradIdx) {
     if (gradIdx >= 4) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sFileNameLytTextBox, 0x1D3,
-                                     (const char*)lbl_80320688);
+                                     (const char*)sAssertIdxLtVertexColorMax);
     }
 
     return GetTextColor__Q36nw4hbm3lyt7TextBoxCFUl(this_, (idx << 1) | (gradIdx >> 1));
