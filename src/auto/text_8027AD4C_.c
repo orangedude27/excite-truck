@@ -216,7 +216,7 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
  * all-goals-met and unlock-grade flags and the status text.  Returns the record's valid flag;
  * loadValueFileIntoTable drops the record when it is 0.
  */
-extern "C" long loadBracketRecord(void *self, void *item, void *unused) {
+extern "C" long loadBracketRecord(void *self, void *item, void *bracketBase) {
 #pragma scheduling 603
     extern char gEventPathStringPool[];
     /* The bracket's "event_goal" children; check() is the entry's own "still valid" query. */
