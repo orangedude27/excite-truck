@@ -31,6 +31,15 @@
 //   expires_at moved 1798474002 -> 1798474995 (+993s) between sessions, so
 //   something renews it (likely a refused claim attempt); do not poll claims.
 //   Scoring rev bcf5962e27109ce6244d remains impossible until the bug is fixed.
+//   SESSION 1798475xxx: release_function, get_candidate and compile_and_diff
+//   all still fail with "missing target_function"; claim_function works but
+//   cannot release. Lease expires_at moved 1798475130 -> 1798475238 (+108s)
+//   across refused claim calls even though get_claims reported "no source or
+//   scores changed" — refused claim attempts DO renew the lease, so all claim
+//   polling was stopped; the lease should expire ~30min after the last claim
+//   call, after which claim_readable should succeed. Backed proposal
+//   #4294968022 with this evidence. Docs channels re-checked: all facts on
+//   pages, no pages marked, no mod specs.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
