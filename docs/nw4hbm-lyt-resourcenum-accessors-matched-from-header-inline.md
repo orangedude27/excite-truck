@@ -29,23 +29,24 @@ back to back at `0x800D8720`-`0x800D87A3`, immediately before `__as__Q36nw4hbm3l
 
 | address | recorded symbol | header method |
 | --- | --- | --- |
-| `0x800D8720` | [[getTexMapNum]] | `GetTexMapNum` |
-| `0x800D872C` | [getTexSrtNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexSrtNum]]") | `GetTexSRTNum` |
-| `0x800D8738` | [getTexCoordGenNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getTexCoordGenNum]]") | `GetTexCoordGenNum` |
-| `0x800D8744` | [[getChanCtrlNum]] | `GetChanCtrlNum` |
-| `0x800D8750` | [getMatColNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getMatColNum]]") | `GetMatColNum` |
-| `0x800D875C` | [hasTevSwapTable](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[hasTevSwapTable]]") | `HasTevSwapTable` |
-| `0x800D8768` | [[hasAlphaCompare]] | `HasAlphaCompare` |
-| `0x800D8774` | [hasBlendMode](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[hasBlendMode]]") | `HasBlendMode` |
-| `0x800D8780` | [[getIndTexSrtNum]] | `GetIndTexSRTNum` |
-| `0x800D878C` | [getIndTexStageNum](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[getIndTexStageNum]]") | `GetIndTexStageNum` |
-| `0x800D8798` | [[getTevStageNum]] | `GetTevStageNum` |
+| `0x800D8720` | [GetTexMapNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `GetTexMapNum` |
+| `0x800D872C` | [GetTexSRTNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `GetTexSRTNum` |
+| `0x800D8738` | [GetTexCoordGenNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `GetTexCoordGenNum` |
+| `0x800D8744` | [GetChanCtrlNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetChanCtrlNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `GetChanCtrlNum` |
+| `0x800D8750` | [GetMatColNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `GetMatColNum` |
+| `0x800D875C` | [HasTevSwapTable\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasTevSwapTable__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `HasTevSwapTable` |
+| `0x800D8768` | [HasAlphaCompare\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `HasAlphaCompare` |
+| `0x800D8774` | [HasBlendMode\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[HasBlendMode__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `HasBlendMode` |
+| `0x800D8780` | [GetIndTexSRTNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetIndTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `GetIndTexSRTNum` |
+| `0x800D878C` | [GetIndTexStageNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetIndTexStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `GetIndTexStageNum` |
+| `0x800D8798` | [GetTevStageNum\_\_Q36nw4hbm3lyt19MaterialResourceNumCFv](../src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp "[[GetTevStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv]]") | `GetTevStageNum` |
 
-`resolve_addresses` reports each of them as a function entry with **no symbol-table name**
-(`symbols: []`) and only the app-discovered candidate entry; their stored "matching C" is the empty
-string. The bodies are odr-used from `src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp` (the material
-constructor reads the flag word at `res+0x3C`), so MWCC emits a copy per used inline, which is what the
-address really is.
+`resolve_addresses` reports each of them as a function entry in unit
+`main/revolution/HBM/nw4hbm/lyt/lyt_material`, **matched**, with the empty C of a
+header-inline body: the body exists only in the header and is inlined into callers, so
+MWCC emits a copy per used inline, which is what the address really is. The bodies are
+odr-used from `src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp` (the material constructor
+reads the flag word at `res+0x3C`).
 
 `GetTevStageNum` is the one the material constructors lean on hardest: both copies of the constructor
 (`src/revolution/HBM/nw4hbm/lyt/lyt_material.cpp`, `lyt_material_2.cpp`) clamp its result with
@@ -57,19 +58,15 @@ TEV-stage records are read out of the `mat1` chain.
 
 These entries match with an **empty C** (the body exists only in the header and is inlined into callers),
 so there is no function body in any `.cpp` to rename a local or comment: the readable definition is the
-header line above, which is exactly where a reader will look. They are now recorded as **open**, not
-matched; the intended resolution is to set them aside as SDK/header code (`set_aside_sdk`), which is
-pending a harness fix (`propose_change` currently fails with `bad arguments: missing target_function`).
-Do not try to give them their own C: adding an out-of-class definition in `lyt_material.cpp` is a C++
-redefinition (MWCC 10333, the class body is already visible), and making the header body conditional per
-translation unit would rebuild the ~60 units that include `resources.h` and de-inline the already-matched
-callers.
+header line above, which is exactly where a reader will look. Do not try to give them their own C: adding
+an out-of-class definition in `lyt_material.cpp` is a C++ redefinition (MWCC 10333, the class body is
+already visible), and making the header body conditional per translation unit would rebuild the ~60 units
+that include `resources.h` and de-inline the already-matched callers.
 
-The only source-side change that is both safe and useful is renaming the *symbol* to the project's
-camelCase style; all eleven now follow it (`getTexMapNum`, `getTexSrtNum`, `getTexCoordGenNum`,
-`getChanCtrlNum`, `getMatColNum`, `hasTevSwapTable`, `hasAlphaCompare`, `hasBlendMode`, `getIndTexSrtNum`,
-`getIndTexStageNum`, `getTevStageNum`), and `rename_symbol` re-verified that every match still matches
-after each rename. Their bodies and every call site are unchanged by the rename.
+Earlier the entries were carried under short camelCase names (`getTexMapNum`, `getChanCtrlNum`, …) while
+a `set_aside_sdk` resolution was pending a harness fix (`propose_change` failed with `bad arguments:
+missing target_function`); they are now recorded under their canonical C++ member symbols as shown above,
+matched, and the set-aside is no longer needed.
 
 The same class of entry (a header body a caller instantiates, hence matched with empty C) occurs for the
 out-of-line `operator=` block copies in the same unit, e.g. `__as__11_GXColorS10FRC11_GXColorS10` at

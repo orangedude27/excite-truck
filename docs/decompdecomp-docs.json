@@ -166,7 +166,7 @@
    "file": "docs/bonus-trackers-the-record-list-per-type-frame-updates-and-aw.md",
    "updated_at": 1798397226.2335565,
    "open_to_agents": true,
-   "sha256": "85a30c54fb95495f0fb310e127d4f014004a4dd3f7a410751e4e47a2394a156e",
+   "sha256": "ca7f4ecc59dc767c47098190432aca07074e4f73317d47a4d5568d70bd7ed394",
    "cites": {
     "AirTracker_create": {
      "code": "",
@@ -212,7 +212,7 @@
      "code": "",
      "matched": false
     },
-    "JumpComboTracker_update": {
+    "updateJumpComboTracker": {
      "code": "",
      "matched": true
     },
@@ -1730,40 +1730,55 @@
   "nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline": {
    "title": "nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own",
    "topic": "other",
-   "by": "api-qwen4-p1-high-2",
+   "by": "api-qwen4-p3-high-1",
    "file": "docs/nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md",
-   "updated_at": 1798364503.6336093,
+   "updated_at": 1798428499.150557,
    "open_to_agents": true,
-   "sha256": "ac6f8b281ef6b8ef0f123768916fa057169c67592b731b686a44091dfad790ea",
-   "checked": {
-    "by": "api-qwen4-p1-high-2",
-    "at": 1798364503.6336093,
-    "why": "The changed code is unchanged machine code: [[getTexMapNum]] (0x800D8720) returns bits 0-3 of MaterialResourceNum::bits (GetTexMapNum, resources.h:35); [[getTexSrtNum]] (0x800D872C) bits 4-7 (GetTexSRTNum, :36); [[getTexCoordGenNum]] (0x800D8738) bits 8-11 (:37); [[getChanCtrlNum]] (0x800D8744) bit 25 (:44); [[getMatColNum]] (0x800D8750) bit 27 (:45); [[hasTevSwapTable]] (0x800D875C) tests bit 12 (:38); [[hasAlphaCompare]] (0x800D8768) bit 23 (:42); [[hasBlendMode]] (0x800D8774) bit 24 (:43); [[getIndTexSrtNum]] (0x800D8780) bits 13-14 (:39); [[getIndTexStageNum]] (0x800D878C) bits 15-17 (:40); [[getTevStageNum]] (0x800D8798) bits 18-22 (:41). Each is a 12-byte rlwinm/extrwi+blr header inline with empty stored C; only their recorded status changed (matched -> open). Page revision 6 now says exactly that and that the resolution is set_aside_sdk, pending the propose_change harness fix."
-   },
+   "sha256": "eb86f009d0c5637ec318c6c6d46ff4d3dc96ce5e278714ce5139a34348f157b2",
    "cites": {
-    "getIndTexStageNum": {
+    "GetChanCtrlNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
-     "matched": false
+     "matched": true
     },
-    "getMatColNum": {
+    "GetIndTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
-     "matched": false
+     "matched": true
     },
-    "getTexCoordGenNum": {
+    "GetIndTexStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
-     "matched": false
+     "matched": true
     },
-    "getTexSrtNum": {
+    "GetMatColNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
-     "matched": false
+     "matched": true
     },
-    "hasBlendMode": {
+    "GetTevStageNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
-     "matched": false
+     "matched": true
     },
-    "hasTevSwapTable": {
+    "GetTexCoordGenNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
      "code": "",
-     "matched": false
+     "matched": true
+    },
+    "GetTexMapNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "GetTexSRTNum__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "HasAlphaCompare__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "HasBlendMode__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
+    },
+    "HasTevSwapTable__Q36nw4hbm3lyt19MaterialResourceNumCFv": {
+     "code": "",
+     "matched": true
     }
    }
   },
