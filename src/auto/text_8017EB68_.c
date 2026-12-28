@@ -2010,7 +2010,6 @@ extern void queueInputEvent(int, int, int);
     ((void (*)(int))centerControllerSteering)(axStackHead);
 }
 
-/* Stop the sound/event on a slot when it is valid and its owner is not type 0x11. */
 /* Sample this input's pad tilt history (pad index at +0x8) when the index is valid and the owning camera (index at +0x4) is not in mode 0x11. */ void updateTiltHistoryForPad(void *input) {
     if (*(int *)((char *)input + 8) >= 0 && getCameraMode(*(int *)((char *)input + 4)) != 0x11) {
         RjoyUpdateTiltHistory(*(int *)((char *)input + 8));
