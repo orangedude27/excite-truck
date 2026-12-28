@@ -552,7 +552,7 @@ extern f32 sNeg19Float;
 extern f32 sThreeFloat;
 extern f32 sTwentySevenFloat;
 extern f32 sNeg36Float;
-extern f32 lbl_80562A00;
+extern f32 sTwentyFloat;
 #pragma push
 #pragma processor 750
 /**
@@ -720,7 +720,7 @@ void fillResultPanelText(void *panel, void *statKey) {
         *(f32 *)(obj + 0x350) = one;
         *(f32 *)(obj + 0x354) = one;
         if (!valid) {
-            *(f32 *)(obj + 0x350) = one + lbl_80562A00 * *(f32 *)(obj + 4);
+            *(f32 *)(obj + 0x350) = one + sTwentyFloat * *(f32 *)(obj + 4);
         }
     }
     advanceAnimPlayer(*(s32 *)(obj + 8));
