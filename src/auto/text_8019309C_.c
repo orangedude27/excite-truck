@@ -155,7 +155,7 @@ extern void formatDriverLabel(int, void *);
 extern float getAiConfigFloat(void *, float);
 
 #define __HI(x) *(int *)&x
-extern float lbl_80562174, lbl_805621A4, lbl_805621B0, lbl_805621B4;
+extern float lbl_80562174, sClampMinusOne, lbl_805621B0, lbl_805621B4;
 extern const float lbl_80562168;
 extern float lbl_80333308[];
 extern float lbl_8056220C;
@@ -636,7 +636,7 @@ extern void Deity_setupPcarSlot(int);
 extern void Deity_startPathFollow(int);
 extern void fn_80195D80(void *, float);
 extern float sCurrentGameTime, gLevelMax, gLevelMin, lbl_8056215C, sTuning444, lbl_80562180;
-extern float lbl_805621A0, lbl_805621A4, lbl_805621A8, lbl_805621AC;
+extern float lbl_805621A0, sClampMinusOne, lbl_805621A8, lbl_805621AC;
 extern int gFrameCount;
 extern unsigned char lbl_8055E574;
 extern float sAccumulatedDriverSpeed;
@@ -963,7 +963,7 @@ extern "C" void fn_80194324(void *arg0) {
 extern void resetCarToDefaultAppearance(void *);
 extern void setDriverPendingAction(void *);
 extern unsigned int driverActionMode;
-extern float lbl_805621A4;
+extern float sClampMinusOne;
 extern char sDisabled[];
 #pragma dont_inline on
 #pragma cplusplus on
@@ -999,7 +999,7 @@ extern "C" void updateDriverActiveState(void *driver) {
         subObject = *(void **)((char *)driver + 0x28C);
         ((Controller *)subObject)->notifyState(-1);
     } else {
-        *(float *)((char *)driver + 0x1EC) = lbl_805621A4;
+        *(float *)((char *)driver + 0x1EC) = sClampMinusOne;
     }
 }
 #pragma cplusplus reset
@@ -1183,7 +1183,7 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
     value = f[2];
     t = ((__repair_weight_1 * lbl_8056215C) + ((float) __fabs(value))) - f[0x274 / 4];
     t = (t > adjust) ? (t) : (adjust);
-    mul = -((value > gLevelMin) ? (gLevelMax) : (lbl_805621A4));
+    mul = -((value > gLevelMin) ? (gLevelMax) : (sClampMinusOne));
     t = mul * t;
     adjust = t;
   }
@@ -1232,14 +1232,14 @@ float fn_801948B0(void *arg0, int arg1, float arg2)
 }
 #pragma scheduling on
 extern double fmodThunk(float, float);
-extern float gLevelMax, gLevelMin, lbl_8056215C, lbl_805621A4, lbl_805621D0, lbl_805621D4;
+extern float gLevelMax, gLevelMin, lbl_8056215C, sClampMinusOne, lbl_805621D0, lbl_805621D4;
 #pragma scheduling on
 #pragma processor 750
 /* Smooth ping-pong interpolation from start to end: fmod wraps phase into one period,
  * then folding it back at period * 0.5 (lbl_8056215C) makes the value oscillate
  * start -> end -> start. The 0..1 ratio is eased with the cubic -2r^3 + 3r^2
  * (lbl_805621D0 = -2, lbl_805621D4 = 3; the polynomial arm reuses `phase` as its
- * second term to keep one float register pair) and clamped to lbl_805621A4 (-1) /
+ * second term to keep one float register pair) and clamped to sClampMinusOne (-1) /
  * gLevelMax (1) outside [0, 1], then blended as start + eased * (end - start). */
 float smoothPingPongInterp(float start, float end, float period, float phase) {
     float ratio;
@@ -1249,8 +1249,8 @@ float smoothPingPongInterp(float start, float end, float period, float phase) {
         phase = period - phase;
     }
     ratio = phase / (period * lbl_8056215C);
-    if (ratio < lbl_805621A4) {
-        eased = lbl_805621A4;
+    if (ratio < sClampMinusOne) {
+        eased = sClampMinusOne;
     } else if (ratio > gLevelMax) {
         eased = gLevelMax;
     } else if (ratio > gLevelMin) {
@@ -1950,14 +1950,14 @@ void fn_80195B28(void *arg0, float arg1) {
             if (selected)
                 p[0x224 / 4] = randFloatInRange(3, lbl_8056220C, lbl_8056215C);
             else
-                p[0x224 / 4] = randFloatInRange(3, lbl_805621A4, gLevelMax);
+                p[0x224 / 4] = randFloatInRange(3, sClampMinusOne, gLevelMax);
             if (0.0f != arg1) {
                 raw = p[0x224 / 4];
                 value = (float)__fabs((double)raw);
                 if (arg1 > 0.0f)
                     scale = gLevelMax;
                 else
-                    scale = lbl_805621A4;
+                    scale = sClampMinusOne;
                 p[0x224 / 4] = scale * value;
             }
         } else {
@@ -2423,7 +2423,7 @@ extern "C" void applyRandomSpinToVehicle(void *driver) {
         if (randomInt(3, 10) < 5) {
             resetTruckCountdown(*(void **)((char *)driver + 0x294));
             if (randomInt(3, 2) != 0)
-                sign = lbl_805621A4;
+                sign = sClampMinusOne;
             else
                 sign = gLevelMax;
 
@@ -2440,7 +2440,7 @@ extern "C" void applyRandomSpinToVehicle(void *driver) {
     }
 }
 #pragma cplusplus reset
-extern float gLevelMax, gLevelMin, lbl_80562184, lbl_805621A4;
+extern float gLevelMax, gLevelMin, lbl_80562184, sClampMinusOne;
 extern float lbl_805621EC, lbl_80562244, lbl_80562248;
 extern void queryGroundFromPointNoContext(void *, void *, int, int, void *, float);
 extern void setCarFloat2600(void *, float);
@@ -2481,7 +2481,7 @@ typedef union GroundPoint {
 #define F_ZERO gLevelMin /* 0.0f */
 #define F_ONE gLevelMax /* 1.0f */
 #define TILT_SCALE lbl_80562184 /* 5.0f: turns an axis/up dot into a -1..1 tilt */
-#define TILT_MIN lbl_805621A4 /* -1.0f: tilts are clamped to -1..1 */
+#define TILT_MIN sClampMinusOne /* -1.0f: tilts are clamped to -1..1 */
 #define GROUND_DEPTH_FLOOR lbl_80562244 /* -0.01f: keeps the ground depth off zero */
 #define PITCH_CUTOFF lbl_805621EC /* 0.7f: nose-up wanted when off the ground */
 #define PITCH_CUTOFF_SWEEP lbl_80562248 /* -1.1f: how far that cut-off falls */
@@ -2655,7 +2655,7 @@ extern "C" void fn_8019684C(void) {
     fn_8019684C();
 }
 
-extern float sTuning444, lbl_805621A4, sStuckPushForce, sStalledPushForce;
+extern float sTuning444, sClampMinusOne, sStuckPushForce, sStalledPushForce;
 extern float sStuckPhaseLimits[2];
 extern void applyForceAtPoint(void *, float *, void *, float);
 extern void setCarGearDir(void *, int);
@@ -2745,7 +2745,7 @@ void updateStuckDriverState(void *driver)
     clampSlots[1] = steer;
     rawSteer = -((steer * targetX) + (negZero * targetY));
     steer = (steer < rawSteer) ? (steer) : (rawSteer);
-    steer = (steer > lbl_805621A4) ? (steer) : (lbl_805621A4);
+    steer = (steer > sClampMinusOne) ? (steer) : (sClampMinusOne);
     setTruckSteerValue(*((void **) (((char *) driver) + 0x294)), steer);
     setCarGearDir(*((void **) (((char *) driver) + 0x294)), -1);
     setTruckBrakeValue(*((int *) (((char *) driver) + 0x294)), gLevelMin);
@@ -3522,7 +3522,7 @@ extern "C" void recordTruckTargetHit(void *driverObject, int targetId, float hit
 }
 #pragma cplusplus reset
 #pragma scheduling on
-extern float lbl_8055A48C, lbl_80562194, lbl_8056227C, lbl_80562280, gLevelMax, gLevelMin, lbl_805621A4, lbl_8056215C, lbl_80562284, lbl_80562288, lbl_80562268, lbl_80562274, lbl_8056228C;
+extern float lbl_8055A48C, lbl_80562194, lbl_8056227C, lbl_80562280, gLevelMax, gLevelMin, sClampMinusOne, lbl_8056215C, lbl_80562284, lbl_80562288, lbl_80562268, lbl_80562274, lbl_8056228C;
 extern void incrementSlotDriverCounter(void *, int);
 extern int assignCarToDriverSlot(void *, int, signed char);
 #pragma cplusplus on
@@ -3841,10 +3841,10 @@ void fn_801981A0(void *arg0, void *arg1) {
                     var_r0 = 1;
                 }
                 if (var_r0 != 0) {
-                    one = lbl_805621A4;
+                    one = sClampMinusOne;
                     o->followTimer = one;
                     var_f1 = (o->laneSide == 1) ? one : gLevelMax;
-                    var_f0 = ((o->followLateral - (lbl_8056221C * (lbl_80562174 * var_f1))) > gLevelMin) ? gLevelMax : lbl_805621A4;
+                    var_f0 = ((o->followLateral - (lbl_8056221C * (lbl_80562174 * var_f1))) > gLevelMin) ? gLevelMax : sClampMinusOne;
                     var_f1 = o->followBias + ((lbl_805622A4 * var_f5) * (-var_f0));
                     var_f1 = (var_f4 < var_f1) ? var_f4 : var_f1;
                     temp_f0_3 = -var_f4;
@@ -3915,7 +3915,7 @@ void fn_80198530(AIDriver *o)
   c4 = o->input28 < brake;
   if (c4)
   {
-    c0 = o->input24 < lbl_805621A4;
+    c0 = o->input24 < sClampMinusOne;
   }
   else
   {
@@ -3934,11 +3934,11 @@ void fn_80198530(AIDriver *o)
       f4 = f4 < t ? f4 : t;
       f4 = f4 > f2 ? f4 : f2;
       f30 = 1.0f;
-      throttle = f30 + (f4 * lbl_805621A4);
+      throttle = f30 + (f4 * sClampMinusOne);
       {
         float t2 = (f3 + (lbl_80562268 * o->vehicle->speed128)) / o->scale24C;
         f30 = f30 < t2 ? f30 : t2;
-        f30 = f30 > lbl_805621A4 ? f30 : lbl_805621A4;
+        f30 = f30 > sClampMinusOne ? f30 : sClampMinusOne;
       }
     }
     else
@@ -3951,7 +3951,7 @@ void fn_80198530(AIDriver *o)
     float t = o->input20;
     f30 = 1.0f;
     f30 = f30 < t ? f30 : t;
-    f30 = f30 > lbl_805621A4 ? f30 : lbl_805621A4;
+    f30 = f30 > sClampMinusOne ? f30 : sClampMinusOne;
     o->unk1D4 = o->currentTime;
     if (o->baseHeight > 0.0f)
     {
