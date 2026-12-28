@@ -3626,7 +3626,7 @@ extern u8 sPortRfcClosedInOpeningStr[],sPortRfcClosedStateStr[];
 extern void port_rfc_closed(struct t_port_info *p_port, u8 reason);
 
 
-extern char lbl_80319570[];
+extern char sPortSelectMtuStr[];
 #pragma push
 #pragma opt_propagation off
 extern void port_select_mtu(void *arg0);

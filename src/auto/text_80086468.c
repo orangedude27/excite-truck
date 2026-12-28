@@ -22516,11 +22516,11 @@ void port_rfc_closed(struct t_port_info *p_port, u8 reason) {
     #undef PRC_SIGNAL_DISC
 }
 
-extern char lbl_80319570[];
+extern char sPortSelectMtuStr[];
 #pragma push
 #pragma opt_propagation off
 void port_select_mtu(void *arg0) {
-    register char *messages = lbl_80319570;
+    register char *messages = sPortSelectMtuStr;
     register u8 *port = (u8 *)arg0;
     u16 packet_size;
     s32 raw_size;

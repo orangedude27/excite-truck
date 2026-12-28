@@ -3653,7 +3653,7 @@ extern int port_flow_control_user(void *);
 
 extern u8 sPortRfcClosedInOpeningStr[],sPortRfcClosedStateStr[];
 
-extern char lbl_80319570[];
+extern char sPortSelectMtuStr[];
 #pragma push
 #pragma opt_propagation off
 #pragma pop
