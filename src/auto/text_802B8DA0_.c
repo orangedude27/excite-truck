@@ -841,8 +841,9 @@ extern "C" void fn_802B9B68(void)
   manager = (0, (Manager *) operatorNew(0x14, base + 0x24));
   if (manager != 0)
   {
-    void *memory = ((void *(*)(int, void *)) operatorNewArray)(0x5010, &lbl_8055CEF0);
-    Record *records = (Record *) ((AllocArray) constructNewArray)(memory, constructRecordManagerRecord, destroyRecordManagerRecord, 0x10, 0x500);
+    Record *records = (Record *) ((AllocArray) constructNewArray)(
+        ((void *(*)(int, void *)) operatorNewArray)(0x5010, &lbl_8055CEF0),
+        constructRecordManagerRecord, destroyRecordManagerRecord, 0x10, 0x500);
     manager->records = records;
     manager->count = 0x500;
     manager->index = 0;
@@ -887,27 +888,24 @@ extern "C" void fn_802B9B68(void)
     ((int *)container)[1] = 0;
 }
 
-#pragma push
-#pragma use_lmw_stmw off
+#pragma force_active on
 void fn_802B9D08(void) {
-    register void **list;
-    register unsigned long zero;
-    register char *base;
+    static int sBssHead[3];
+    static struct { void **items; int count; char pad[0x50]; } sList1;
+    static struct { void **items; int count; char pad[0x34]; } sList2;
+    static char sCache[0x10];
     register void *node;
     register int offset;
     register long i;
-    base = lbl_804BFFE8;
     destroyTreeShadowListPool(&gTreeShadowListPool);
     destroyRoadObjectPool(&lbl_8055FA78);
-    list = (void **)(base + 0x0C);
     i = 0;
     offset = 0;
-    zero = 0;
-    while (i < ((int *)list)[1]) {
-        node = *(void **)((char *)list[0] + offset);
+    while (i < sList1.count) {
+        node = *(void **)((char *)sList1.items + offset);
         if (node) {
             int v;
-            *(int *)((char *)node + 0x0C) = zero;
+            *(int *)((char *)node + 0x0C) = 0;
             v = *(int *)((char *)node + 4);
             if (v != -2) {
                 ((int (*)(int))releaseTextureRef)(v);
@@ -917,17 +915,12 @@ void fn_802B9D08(void) {
         offset += 4;
         i += 1;
     }
-    ((int *)list)[1] = zero;
-    {
-        char *clear = base + 0x64;
-        *(int *)(clear + 4) = zero;
-        ((void (*)(void *, void *))destroyRenderEntry)(&lbl_8055FA80, clear);
-clear = 0;
-    }
-    memset(base + 0xA0, 0, 0x10);
+    sList1.count = 0;
+    sList2.count = 0;
+    destroyRenderEntry(&lbl_8055FA80);
+    memset(sCache, 0, 0x10);
     destroyRecordManager(&gRecordManager);
 }
-#pragma pop
 /* Destroy the tree-shadow-list entry pool (*poolSlot), freeing its
    0x10-byte-cookie-prefixed entry array and the pool header itself. */
 /* Destroy the tree-shadow-list entry pool pointed to by poolSlot, freeing its cookie-prefixed entry array and the pool header, then NULL the slot. */ void destroyTreeShadowListPool(void* poolSlot) {
@@ -1207,7 +1200,7 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
     if (current != 0) {
         float w = current->width;
         buffer->scaleU = 1.0f / w;
-        do {
+        __repair_rows: {
             TexEntry *next = (TexEntry *)acquireRenderEntry(arg1, buffer);
             if (next != 0) {
                 entry = current->entries;
@@ -1244,7 +1237,8 @@ extern "C" void fn_802BA010(void *arg0, int arg1) {
                 }
             }
             current = (RoadLine *)getNextRoadObjectExt(arg0, current);
-        } while (current != 0);
+        }
+if (current != 0) goto __repair_rows;
     }
 }
 #pragma pop
@@ -1296,8 +1290,9 @@ extern "C" void buildFallbackRoadObjectList(void) {
     }
     entry = operatorNew(0x10, lbl_8034A9E4);
     if (entry != 0) {
-        buffer = ((void *(*)(int, void *))operatorNewArray)(total * 0x54 + 0x10, lbl_8034A9E4);
-        items = constructNewArray(buffer, (void *)initRoadObjectRecord, 0, 0x54, total);
+        struct RoadObj { char pad[0x54]; };
+        buffer = ((void *(*)(unsigned int, char *))operatorNewArray)(total * sizeof(RoadObj) + 0x10, lbl_8034A9E4);
+        items = constructNewArray(buffer, (void *)initRoadObjectRecord, 0, sizeof(RoadObj), total);
         *(void **)entry = items;
         *(int *)((char *)entry + 8) = total;
         *(int *)((char *)entry + 4) = 0;
@@ -1305,7 +1300,7 @@ extern "C" void buildFallbackRoadObjectList(void) {
     }
     lbl_8055FA78 = entry;
     for (j = 0, off = 0; j < s.count; off = (void *)((int)off + 4), j++)
-        do { fn_802BA010(*(void **)((char *)s.data + (int)off), j); } while (0);
+        fn_802BA010(*(void **)((char *)s.data + (int)off), j);
     s.data = 0;
     s.count = 0;
     s.cap = 0;
@@ -1405,8 +1400,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
         }
     }
     {
-        char *items = *(char **)sRenderEntryList;
-        int byteOff = (*(volatile int *)(sRenderEntryList + 4))++ << 2;
+        int **slot = &(*(int ***)sRenderEntryList)[(*(volatile int *)(sRenderEntryList + 4))++];
         entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
             entry[0] = (int)name;
@@ -1417,7 +1411,7 @@ extern "C" void *fn_802BA580(void **arg0, void *arg1, float scale) {
             entry[3] = 0;
             entry[2] = 999;
         }
-        *(int **)(items + byteOff) = entry;
+        *slot = entry;
     }
 found:
     *(int *)(result+16)=entry[3];
@@ -1447,6 +1441,7 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
   f32 t;
   f32 v5;
   f32 n_lo;
+f32 __repair_n_lo_1;
   f32 n_hi;
   f32 one = lbl_80564CD8;
   f32 temp;
@@ -1465,7 +1460,7 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
   out[15] = k1 * u;
   out[12] = -((z0 * q) + (z1 * ((-x0) / d)));
   temp2 = (f32) ((0, -((double) ((z1 * u) + (z0 * w)))));
-  out[16] = (cc) + ((temp2 * k1));
+  out[16] = (temp2 * k1) + cc;
   lo = (lo < hi) ? (lo) : (hi);
   hi = c[0] + a[0];
   lo = (hi < lo) ? (hi) : (lo);
@@ -1484,9 +1479,9 @@ extern "C" void fn_802BA848(f32 *out, const f32 *a, const f32 *b, const f32 *c)
     hi = c[1];
     v5 = (hi < lo) ? (hi) : (lo);
     n_hi = b[0] + (c[0] + a[0]);
-    n_lo = c[0] + b[0];
+    __repair_n_lo_1 = c[0] + b[0];
     out[6] = v5;
-    lo = n_lo;
+    lo = __repair_n_lo_1;
     hi = n_hi;
     lo = (lo > hi) ? (lo) : (hi);
     hi = c[0] + a[0];
@@ -1587,7 +1582,8 @@ extern "C" void *fn_802BAA68(void **arg0, char *arg1) {
         }
     }
     {
-        int byteOff = (*(volatile int *)(sRenderEntryList + 4))++ << 2;
+        int count = (*(volatile int *)(sRenderEntryList + 4))++;
+        int byteOff = count << 2;
         char *items = *(char **)sRenderEntryList;
         entry = (int *)operatorNew(0x10, &sXlteTypeTag);
         if (entry) {
@@ -1752,15 +1748,47 @@ void resetRenderStatistics(void) {
 }
 #pragma scheduling on
 #pragma pop
-void fn_802BAFF8(void ***arg0, int *arg1) {
+static inline int *fn_802BAFF8_allocSlot(void *entry) {
+    void *queue = *(void **)((char *)entry + 4);
+    int *slot = 0;
+    void *pool = *(void * volatile *)&gRecordManager;
     int count;
+    if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
+        void *node = 0;
+        if (*(volatile int *)((char *)pool + 8) + 1 <= *(volatile int *)((char *)pool + 0xC)) {
+            node = (char *)*(void **)((char *)pool + 4) + (*(volatile int *)((char *)pool + 8))++ * 0x10;
+            *(int *)((char *)node + 4) = 0;
+            *(int *)((char *)node + 0xC) = 0;
+        }
+        if (node != 0) {
+            if (*(void **)entry == 0)
+                *(void **)entry = node;
+            queue = *(void **)((char *)entry + 4);
+            if (queue != 0)
+                *(void **)((char *)queue + 0xC) = node;
+            *(void **)((char *)entry + 4) = node;
+            *(void **)((char *)node + 0xC) = 0;
+            queue = *(void **)((char *)entry + 4);
+            count = *(int *)((char *)queue + 4);
+            slot = (int *)(*(int *)queue + count * 4);
+            *(int *)((char *)queue + 4) = count + 1;
+        }
+    } else {
+        count = *(int *)((char *)queue + 4);
+        slot = (int *)(*(int *)queue + count * 4);
+        *(int *)((char *)queue + 4) = count + 1;
+    }
+    return slot;
+}
+void fn_802BAFF8(void ***arg0, int *arg1) {
     int zero = 0;
     arg0 = (void ***)*arg0;
     while (*(void **)arg0 != 0) {
         void *entry = *(void **)arg0;
         void *queue = *(void **)((char *)entry + 4);
         int *slot = 0;
-        register void *pool = *(void * volatile *)&gRecordManager;
+        void *pool = *(void * volatile *)&gRecordManager;
+        unsigned int count;
         if (queue == 0 || *(volatile int *)((char *)queue + 4) + 1 > *(volatile int *)((char *)queue + 8)) {
             void *node = 0;
             if (*(volatile int *)((char *)pool + 8) + 1 <= *(volatile int *)((char *)pool + 0xC)) {
@@ -2078,18 +2106,23 @@ extern int loadTextureFromPath(int);
 void fn_802BB674(char *arg0, int arg1) {
     struct Entry { char *name; int state; };
     struct Entry *entry = ((struct Entry **)sRenderEntryCache)[arg1];
-    int result;
-    char first;
     if (entry != 0 && stricmp(entry->name, arg0) != 0) {
-        if (*(volatile int *)&entry->state != -2) releaseTextureRef();
-        first = *arg0;
-        result = -2;
-        if (first != 0) result = callWithCallback(loadTextureFromPath, arg0);
-        entry->state = -2;
-        entry->state = result;
+        int result;
+        if (entry->state != -2) {
+            ((void (*)(int))releaseTextureRef)(entry->state);
+        }
+        {
+            char first = *arg0;
+            result = -2;
+            if (first != 0) {
+                result = callWithCallback(loadTextureFromPath, arg0);
+            }
+            entry->state = result;
+        }
         entry->name = arg0;
-        if (result == -2 && (signed char)*(volatile char *)entry->name != 0)
+        if (result == -2 && *(volatile signed char *)entry->name != 0) {
             Abend_Panic(lbl_8034AA50);
+        }
     }
 }
 
