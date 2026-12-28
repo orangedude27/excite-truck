@@ -57,7 +57,7 @@ void initTruckLights(void)
   extern int RegisterTextureByName(void *, int);
   extern void *getWeatherState();
   extern void boundedSprintf(char *, int, const char *, ...);
-  extern void addTruckLightByName(void *self, int a, const char *b, Vec80295 input, int unused, Vec80295 pos, float size);
+  extern void addTruckLightByName(void *truck, int effectEntry, const char *lightName, Vec80295 color, int unusedLightType, Vec80295 pos, float size);
   char *queue = truckLightQueue;
   int resetIndex;
 
