@@ -2919,11 +2919,11 @@
   "spotter-phrase-table": {
    "title": "Spotter phrase table",
    "topic": "other",
-   "by": "api-qwen4-p3-high-1",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/spotter-phrase-table.md",
-   "updated_at": 1798348030.5793593,
+   "updated_at": 1798443668.9615622,
    "open_to_agents": true,
-   "sha256": "f9aca9bd711f1d25b8aa1cd98b41df3b1e5732a7f52ab3baa2a407d8e2759252",
+   "sha256": "507e1a6ec3eb3d01b156e8efc05f3cf895639e8ea7b25d6732e600fc056ef752",
    "cites": {
     "fn_8000D838": {
      "code": "",

@@ -21,6 +21,6 @@ The `value` floats come from a small constant pool (`lbl_805626C8`…`lbl_805626
 
 Entries 72–128 are zeroed (`memset` of 0x1C bytes each) with id 0: a reserved/empty tail.
 
-The function also calls `[[fn_8000D838]]` with `&lbl_8055E728` first, which a pending project suggestion identifies as the static-destructor registrar.
+The function also calls `[[fn_8000D838]]` with `&lbl_8055E728` first: that is the game's shared static-destructor registrar (it tags the record `0x31` and chains it onto the global list run at exit; see [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md "[[page:unit-ctors-initializers-and-the-static-destructor-chain]]") and `src/auto/text_8000D838.c`).
 
-*Evidence: the saved C of `fn_801B6670` (claim output), string/float reads at `lbl_80335F70`, `lbl_8055A8D8`, `lbl_805626C8`–`FC`.*
+*Evidence: the saved C of `fn_801B6670` (claim output), string/float reads at `lbl_80335F70`, `lbl_8055A8D8`, `lbl_805626C8`–`FC`; the registrar's purpose confirmed from `src/auto/text_8000D838.c`.*
