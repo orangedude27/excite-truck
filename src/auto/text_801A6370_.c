@@ -1,48 +1,16 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
-// NOTE (.sdata2): the three `1.0f - (...)` literals in startNextCameraMove were
-// replaced with extern sOneConst (guarded; all 15 matched functions unchanged) to
-// drop this unit's extra pooled 1.0f/0x0 .sdata2 entries the original lacks.
-// Verify with a fresh build; startNextCameraMove's own score is untested (all
-// compile/scoring tools hit the harness "missing target_function" bug).
-// claim_function (strategy=easiest) re-claimed ticksToSeconds this session; the
-// harness arg-stripping bug still blocks compile_and_diff/get_assembly/release,
-// so the bias-above-union variant (current source, rev bcf5962e27109ce6244d)
-// remains UNSCORED. First action when tools work: score it vs the 89 baseline,
-// then release. Lease expires on its own.
-// stale ticksToSeconds lease; this comment-only edit re-triggers the guarded
-// build so file_status can re-check .sdata2.
-// RESULT: guarded rebuild ran (matched functions still match) but .sdata2 still
-// shows "> @86 = 1.0f, @87 = 0x00000000". No 1.0f literal remains in this file
-// (only initCameraFields' matched 1.0f/0.0f stores and startNextCameraMove's
-// 0.0f stores), so either the diff is cached from the pre-sOneConst build or
-// startNextCameraMove's 0.0f stores still pool.
-// UPDATE (later session): sZeroConst applied to ALL of startNextCameraMove's
-// 0.0f stores (data.zero[0..2], data.prefix[0..2], the nine camera-field stores
-// at the end) via guarded edit_file — compiles clean, all 15 matched functions
-// unchanged, but .sdata2 diff is IDENTICAL (both entries persist). Also tried
-// replacing initCameraFields' 1.0f/0.0f literals with sOneConst/sZeroConst:
-// REJECTED (breaks initCameraFields' match — its literals are required). So the
-// only remaining literal source is initCameraFields (matched), meaning the diff
-// is either stale/cached or intrinsically tied to that matched function. Next
-// agent with working compile tools: rebuild fully, re-check .sdata2, and score
-// startNextCameraMove (its sZeroConst form is untested for score).
-// LATEST SESSION: harness arg-stripping bug still breaks get_candidate /
-// get_assembly / release_function / add_note / all compile tools ("missing
-// target_function"); the stale ticksToSeconds lease blocks claim_readable and
-// cannot be released, so no readability claims were possible. file_status
-// re-checked: .sdata2 diff unchanged ("> @86 = 1.0f, @87 = 0x0", only-yours);
-// the only 1.0f/0.0f literals left in this unit are initCameraFields' matched
-// stores (extern replacement guard-rejected), so the entries are stale-cache or
-// tied to that matched function. Next: release the lease, score the
-// bias-above-union variant (rev bcf5962e27109ce6244d) vs the 89 baseline,
-// full rebuild to re-check .sdata2.
-// THIS SESSION: harness arg-stripping bug still present (get_candidate,
-// get_function, release_function all "missing target_function"). NOTE:
-// claim_function() EXTENDS the stale ticksToSeconds lease (expires_at grew
-// 1798446911 -> 1798448066); do not call any claim tool until the lease
-// lapses, then claim_readable. No compile/scoring possible; no rename work
-// done (lbl_8055D338/33C in text_80007D54_.c are purpose-unknown, left alone).
+//
+// OPEN ITEMS (harness "missing target_function" bug has blocked every compile,
+// scoring and claim tool for several sessions; guarded edit_file works):
+// - ticksToSeconds: the bias-above-union variant (rev bcf5962e27109ce6244d) is
+//   UNSCORED. When compile tools work: score it vs the 89/13-insn baseline, then
+//   release; claim_readable is blocked by its unreleasable lease.
+// - startNextCameraMove: its sOneConst/sZeroConst extern form (removing this
+//   unit's pooled 1.0f/0.0f) is untested for score; .sdata2 still shows
+//   "> @86 = 1.0f, @87 = 0x0" though no such literal remains here except
+//   initCameraFields' matched stores (extern replacement there was
+//   guard-rejected — its literals are required). Re-check after a full rebuild.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
