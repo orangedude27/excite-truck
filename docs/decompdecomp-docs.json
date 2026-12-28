@@ -3605,9 +3605,9 @@
    "topic": "build",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md",
-   "updated_at": 1798448961.522403,
+   "updated_at": 1798467615.487829,
    "open_to_agents": true,
-   "sha256": "9d17c59ff3013db04aaadbe71c65a709d475456e4bd22b1a5aa8bc6a480f4384",
+   "sha256": "433480b6abe96a114531c76c28182c71c77135f863a90fa0458239131758036d",
    "cites": {
     "DVDConvertEntrynumToPath": {
      "code": "",
@@ -3622,10 +3622,6 @@
      "matched": true
     },
     "dvdCancelAll": {
-     "code": "",
-     "matched": true
-    },
-    "onBootDataReadComplete": {
      "code": "",
      "matched": true
     },

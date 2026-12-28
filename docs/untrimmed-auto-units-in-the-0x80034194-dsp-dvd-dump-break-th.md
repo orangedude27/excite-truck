@@ -1,30 +1,41 @@
 # Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link
 
+# Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link
+
 # Two linked auto units carry a whole dump
 
-The 0x80034194-0x8003A45C region (DSP task code + DVD error handling) was split into four auto units, and two of them still carry the *entire* original dump in their source, not just their own functions:
+The 0x80034194-0x8003A45C region (DSP task code + DVD error handling) was split into four auto units, and three of them still carry the *entire* original dump in their source, not just their own functions:
 
 | source | unit .text range | state |
 |---|---|---|
-| `src/auto/text_80034194.c` | 0x80034194-0x80035C64 | 26/60 matched, **not linked** |
-| `src/auto/text_800375A8.c` | 0x800375A8-0x8003773C (1 function, [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]")) | 1/1 matched, **linked** |
-| `src/auto/text_80039424.c` | 0x80039424-0x8003998C (5 functions, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]"), ...) | 5/5 matched, **linked** |
-| `src/auto/text_80039F3C.c` | 0x80039F3C-0x8003A45C (10 matched of 29, [\_\_DVDStoreErrorCode](../src/auto/text_80039F3C.c "[[__DVDStoreErrorCode]]"), ...) | **linked**, trimmed |
+| `src/auto/text_80034194.c` | 0x80034194-0x80035C64 | 26/60 matched, **not linked** (every function of it was archived; the real owners are the donor units, e.g. 0x80035C64 = `cbForStoreErrorCode1` in `main/revolution/DVD/dvd_donor_2`) |
+| `src/auto/text_800375A8.c` | 0x800375A8-0x8003773C (1 function, [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]")) | 1/1 matched, **linked, untrimmed** |
+| `src/auto/text_80039424.c` | 0x80039424-0x8003998C (5 functions, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]"), [cbForCancel](../src/auto/text_80039424.c "[[cbForCancel]]"), ...) | 5/5 matched, **linked, untrimmed** |
+| `src/auto/text_80039F3C.c` | 0x80039F3C-0x8003A45C (10 matched of 29, [\_\_DVDStoreErrorCode](../src/auto/text_80039F3C.c "[[__DVDStoreErrorCode]]") , ...) | **linked, trimmed** |
 
-`text_800375A8.c` (~3600 lines) and `text_80039424.c` (~3630 lines) are near-identical copies of the same dump: identical bodies at identical line numbers, e.g. [DVDConvertEntrynumToPath](../src/auto/text_80034194.c "[[DVDConvertEntrynumToPath]]") at lines 1048/1048, [onBootDataReadComplete](../src/auto/text_80034194.c "[[onBootDataReadComplete]]") at 1308/1308, [dvdCancelAll](../src/auto/text_80039424.c "[[dvdCancelAll]]") at 3393/3392, `__DSP_boot_task` at 601/601. Because both units are linked, every symbol in the dump is defined twice and mwldeppc aborts with
+The two linked files (~3600 lines each) are near-identical copies of the same dump: identical bodies at identical line numbers, e.g. [DVDConvertEntrynumToPath](../src/auto/text_80034194.c "[[DVDConvertEntrynumToPath]]") at 1048/1048, [onDiscHeaderReadComplete](../src/auto/text_800375A8.c "[[onDiscHeaderReadComplete]]") at 2213/2239, `dvdCancelAll` at 3393/3392, `__DSP_boot_task` at 601/601. Because both units are linked, every symbol in the dump is defined twice, and many of them also collide with the real matched donor units that now own those addresses. mwldeppc aborts with
 
 ```
 multiply-defined: '__DVDHandleFatalCommandResult' in text_80039424.o
 multiply-defined: 'fn_80035C64' in text_80039424.o
 multiply-defined: '__DVDHandleError' in text_80039424.o   (and more, then "too many link errors")
+### mwldeppc.exe Linker Alert:  Link failed.
 ```
 
 # The correct shape is the trimmed unit
 
-`text_80039F3C.c` is the same kind of auto unit but contains only the functions its own `.text` range owns (1285 lines); it links fine even with unmatched functions. So the fix is to reduce each of the two untrimmed files to the functions inside its own range, exactly like `text_80039F3C.c`, and drop the rest of the dump.
+`text_80039F3C.c` is the same kind of auto unit but contains only the functions its own `.text` range owns (1285 lines); it links fine even with unmatched functions. So the fix is to reduce each untrimmed file to the functions inside its own range and drop the rest of the dump.
 
-This is a source/build configuration fix, not a decompilation fix — it cannot be done from inside the judged-edit tools, because `edit_file`/`polish_function`/`make_readable` verify the *whole game* link, and a single-file trim still leaves the other file duplicating that file's own functions. Both trims (plus any other remaining duplicate family such as `usb_donor.o` / `btu_hcif.o` vs the auto text units) have to land together before the link succeeds.
+This is a source/build configuration fix, not a decompilation fix — it cannot be done from inside the judged-edit tools, because `edit_file`/`polish_function`/`make_readable` verify the *whole game* link, and a single-file trim still leaves the other file duplicating that file's own functions. Both trims have to land together before the link succeeds.
+
+# Evidence gathered by guarded experiments (2026-02)
+
+* Making exactly one surplus function `static` in `text_80039424.c` (`fn_80035C64`) removes exactly that symbol from the duplicate list and leaves the rest — so per-symbol internalisation is an alternative to deleting the surplus text, but must also be applied to the whole file.
+* Editing the *other* file (`text_800375A8.c`) and letting it recompile leaves the error list unchanged and still naming `text_80039424.o` only: both objects really do carry the whole dump and the linker names one of the two per symbol, so neither file can be fixed alone.
+* A `#if 0` around a surplus function does not work as a quick fix either: the dumped code is called from later code in the same file (e.g. `fn_8003A1A0` calls `fn_80035C64`), so disabling the definition breaks the unit's compile.
 
 # Consequence while the link fails
 
-Every judged edit on a linked unit is rejected with "with your edit the game no longer builds byte for byte", listing these multiply-defined symbols. Readability work (comments, renames done via `polish_function`/`make_readable`) on linked units is blocked project-wide until the dump units are trimmed and the link is green again.
+Every judged edit on a linked unit is rejected with "with your edit the game no longer builds byte for byte", listing these multiply-defined symbols. Readability work on linked units is blocked project-wide until the dump units are trimmed and the link is green again. Edits to **non-linked** units (`file_status` says "not linked yet (NonMatching)") still verify and land, so readability work can continue there; `rename_symbol` also still works.
+
+Known repair, to be done outside the judged-edit guard: in both `src/auto/text_80039424.c` and `src/auto/text_800375A8.c`, keep the unit's own functions (and the extern declarations they need) and delete the rest of the dump; `text_80034194.c` is dead weight (not linked, all functions archived) and can be dropped or trimmed the same way.
