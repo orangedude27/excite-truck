@@ -6,7 +6,7 @@
 #define FC4C (*(const float *)&gConstZero)
 #define FC7C (*(const float *)&constDefaultDeadSpot)
 #define FC80 (*(const float *)&constDefaultBrakeDeadSpot)
-#define FC84 (*(const float *)&lbl_80561C84)
+#define FC84 (*(const float *)&constDefaultThrottleSpeed)
 #define FC88 (*(const float *)&lbl_80561C88)
 #define FC8C (*(const float *)&lbl_80561C8C)
 #define FC90 (*(const float *)&lbl_80561C90)
@@ -17,7 +17,7 @@ extern float gConstOne;
 extern float gConstZero;
 extern float constDefaultDeadSpot;
 extern float constDefaultBrakeDeadSpot;
-extern float lbl_80561C84;
+extern float constDefaultThrottleSpeed;
 extern float lbl_80561C88;
 extern float lbl_80561C8C;
 extern float lbl_80561C90;
@@ -794,7 +794,7 @@ void resetDriverBindings(void *arg0) {
         f8C = lbl_80561C8C;
         f80 = constDefaultBrakeDeadSpot;
         f48 = gConstOne;
-        f84 = lbl_80561C84;
+        f84 = constDefaultThrottleSpeed;
         f88 = lbl_80561C88;
         f90 = lbl_80561C90;
         v->axStackHead = axHead;
@@ -1351,7 +1351,7 @@ int isSteeringActive(void *object) {
 #pragma pop
 extern float constDefaultDeadSpot;
 extern float constDefaultBrakeDeadSpot;
-extern float lbl_80561C84;
+extern float constDefaultThrottleSpeed;
 extern float lbl_80561C88;
 extern float lbl_80561C8C;
 extern float lbl_80561C90;
@@ -1465,7 +1465,7 @@ extern int sprintf(char *, const char *, ...);
     f48 = gConstOne;
     f7C = constDefaultDeadSpot;
     f80 = constDefaultBrakeDeadSpot;
-    f84 = lbl_80561C84;
+    f84 = constDefaultThrottleSpeed;
     f88 = lbl_80561C88;
     f8C = lbl_80561C8C;
     f90 = lbl_80561C90;
