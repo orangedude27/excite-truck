@@ -11,7 +11,7 @@ extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char* file, s32 line,
 #pragma push
 #pragma small_data off
 extern u8 sAssertFileCommon2[];
-extern u8 lbl_803204BC[];
+extern u8 sAssertIdxAnimTargetVtxColor2[];
 extern u8 lbl_803204B0[];
 extern u8 lbl_80320474[];
 extern u8 lbl_80320320[];
@@ -22,7 +22,7 @@ extern u8 lbl_803203D8[];
 #define sAssertFile_common lbl_803204B0 /* "common.h" */
 #define sAssertIdxAnimTargetVtxColor lbl_80320474 /* "NW4HBM:Failed assertion idx < ANIMTARGET_VERTEXCOLOR_MAX" */
 #define sAssertFile_animTarget sAssertFileCommon2 /* "common.h" */
-#define sAssertIdxAnimTargetByte lbl_803204BC /* "NW4HBM:Failed assertion idx < ANIMTARGET_VERTEXCOLOR_MAX" */
+#define sAssertIdxAnimTargetByte sAssertIdxAnimTargetVtxColor2 /* "NW4HBM:Failed assertion idx < ANIMTARGET_VERTEXCOLOR_MAX" */
 #define sAssertFile_picture lbl_80320320 /* "lyt_picture.cpp" */
 #define sAssertIdxVtxColorMax lbl_803203D8 /* "NW4HBM:Failed assertion idx < VERTEXCOLOR_MAX" */
 #define sMsgNullPointer lbl_80320330 /* "NW4HBM:Pointer must not be NULL " */

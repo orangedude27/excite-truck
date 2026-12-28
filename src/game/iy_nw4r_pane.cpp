@@ -22,7 +22,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char* file, int line,
 extern u8 lbl_8031FF90[];
 extern u8 lbl_803200C8[];
 extern u8 sAssertFileCommon2[];
-extern u8 lbl_803204BC[];
+extern u8 sAssertIdxAnimTargetVtxColor2[];
 extern u8 lbl_803204B0[];
 extern u8 lbl_80320474[];
 extern u8 sFileNameLytTextBox[];
@@ -106,7 +106,7 @@ extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7PictureCFUl(void* this_,
                                                              u32 idx) {
     if (idx >= 0x10) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sAssertFileCommon2, 0xC7,
-                                     (const char*)lbl_803204BC);
+                                     (const char*)sAssertIdxAnimTargetVtxColor2);
     }
 
     return ((u8*)this_)[0xD4 + (idx & ~3) + (idx & 3)];
@@ -213,7 +213,7 @@ extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7PictureCFUl_800E0350(
     void* this_, u32 idx) {
     if (idx >= 0x10) {
         Panic__Q26nw4hbm2dbFPCciPCce((const char*)sAssertFileCommon2, 0xC7,
-                                     (const char*)lbl_803204BC);
+                                     (const char*)sAssertIdxAnimTargetVtxColor2);
     }
 
     return ((u8*)this_)[0xE4 + (idx & ~3) + (idx & 3)];
