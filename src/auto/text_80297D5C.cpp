@@ -1732,11 +1732,11 @@ extern "C" void updateBoostFireTrail(void* effectsManager, int slotIndex, void* 
         if (nearRacerDist < sBoostTrailDistanceLimit) {
             transformTwoPoints((int)effectsManager, slotIndex, racerRecord);
             velocity = (float*)((char*)racerRecord + 0x34);
-            int count = 1;
-            int samples = (int)(frameTime * *(float*)((char*)racerRecord + 0x50));
-            if (samples > 1) count = samples;
-            sampleLimit = 4;
-            if (count < 4) sampleLimit = count;
+                        int clampedSamples = 1;
+              int requestedSamples = (int)(frameTime * *(float*)((char*)racerRecord + 0x50));
+              if (requestedSamples > 1) clampedSamples = requestedSamples;
+              sampleLimit = 4;
+              if (clampedSamples < 4) sampleLimit = clampedSamples;
             stepTime = frameTime / (float)sampleLimit;
             gravity = sBoostTrailGravity;
             for (i = 0; i < sampleLimit; i++) {
