@@ -1,7 +1,7 @@
 // nw4hbm::ut::CharWriter (the "ut_CharWriter.cpp" copy of the library: cursor,
 // fixed-width text fields, SetupGX and Print) plus the nw4hbm::snd::detail
 // WsdTrack / MemorySoundArchive code that was linked into this unit.
-extern "C" const char lbl_80327CB8[];
+extern "C" const char sWsdTrackCpp[];
 extern "C" const char lbl_80327CCC[];
 extern "C" void clampChannelFrameCounter(void *, int);
 extern "C" int Parse__Q46nw4hbm3snd6detail8WsdTrackFPCQ56nw4hbm3snd6detail8WsdTrack11WsdCallbackUlb(void *, const void *, unsigned long, bool);
@@ -229,7 +229,7 @@ int nw4hbm::snd::detail::WsdTrack::ParseNextTick(const WsdCallback *callback, un
     int player = *(int *)((char *)this + 0x2C);
     void *channel;
     if (player == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327CB8, 0x6F, lbl_80327CCC);
+        Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0x6F, lbl_80327CCC);
     }
     channel = *(void **)((char *)this + 0x30);
     goto check;
@@ -280,7 +280,7 @@ extern "C" void ReleaseAllChannel__Q46nw4hbm3snd6detail8WsdTrackFi_801016C0(void
                     valid = 1;
                 }
                 if (valid == 0) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327CB8, 0xA0, lbl_80327D00, release, 0, 0x7F);
+                    Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0xA0, lbl_80327D00, release, 0, 0x7F);
                 }
                 SetRelease__Q46nw4hbm3snd6detail12EnvGeneratorFi((char *)channel + 8, (unsigned char)release);
             }
@@ -427,7 +427,7 @@ int nw4hbm::snd::detail::WsdTrack::Parse(const nw4hbm::snd::detail::WsdTrack::Ws
     unsigned char sp8[0x10];
     unsigned char sp18[0x90];
     if (*(void **)((char *)this + 0x2C) == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_80327CB8, 0x189, lbl_80327CCC);
+        Panic__Q26nw4hbm2dbFPCciPCce(sWsdTrackCpp, 0x189, lbl_80327CCC);
     if (*(int *)((char *)this + 8) == 0) {
         int pitch = *((unsigned char *)this + 0x1D) + *(unsigned char *)(*(char **)((char *)this + 0x2C) + 0x90);
         if (!callback->GetWave((char *)this + 0x20, sp8, sp18,
@@ -455,7 +455,7 @@ int nw4hbm::snd::detail::WsdTrack::Parse(const nw4hbm::snd::detail::WsdTrack::Ws
 }
 #pragma optimization_level reset
 void nw4hbm::snd::detail::WsdTrack::ChannelCallbackFunc(nw4hbm::snd::detail::Channel *arg0, nw4hbm::snd::detail::Channel::ChannelCallbackStatus arg1, unsigned long arg2) {
-    const char *base = lbl_80327CB8;
+    const char *base = sWsdTrackCpp;
     void *track = (void *)arg2;
     void *channel;
     void *next;
