@@ -11,7 +11,7 @@ extern unsigned char jumpCamUnitState[];
 extern unsigned char jumpCamCircles[];
 extern unsigned char jumpCamStaticDtorRecord;
 extern unsigned int jumpCamDtorListEnd;
-extern int lbl_8055F4C4;
+extern int jumpCamDtorTableEnd;
 #pragma push
 #pragma scheduling 603
 /* Static constructor for the JumpCam feedback unit: tags and links this unit's
@@ -28,7 +28,7 @@ void initJumpCamCircles(void) {
     *(int *)(jumpCamUnitState + 8) = 0;
     *(int *)(jumpCamUnitState + 0xC) = 0;
     *(int *)(jumpCamUnitState + 0x10) = 0;
-    lbl_8055F4C4 = 0x7F000000;
+    jumpCamDtorTableEnd = 0x7F000000;
     registerArray(jumpCamCircles, jumpCamCircleSlotCtor, 0, 0xC, 0x10);
 }
 #pragma pop
