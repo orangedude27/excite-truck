@@ -3,7 +3,7 @@
 extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f32 *, void *, u8);
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" const char sWindowFrameLayoutTable[];
-extern "C" f32 lbl_80560EE8;
+extern "C" f32 sLytZeroFloat;
 extern "C" const f64 lbl_80560EF0;
 extern "C" const f64 lbl_80560EF8;
 extern "C" s32 IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(void *, u8);
@@ -544,7 +544,7 @@ extern "C" void DrawFrame__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2RCQ46nw4hbm
     f32 buf[8];
     s32 sp108[4];
     sp108[0] = -1; sp108[1] = -1; sp108[2] = -1; sp108[3] = -1;
-    tex[0] = lbl_80560EE8; tex[1] = lbl_80560EE8;
+    tex[0] = sLytZeroFloat; tex[1] = sLytZeroFloat;
     SetVertexFormat__Q34nw4r3lyt6detailFbUc(m, 1);
     GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(tex, M2C_FIELD(arg2, void*, 4), 0);
     pos[0] = arg1[0]; pos[1] = arg1[1];
@@ -612,7 +612,7 @@ extern "C" void DrawFrame4__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hb
 
     magic1 = 0x43300000; magic2 = 0x43300000;
     sp108[0] = -1; sp108[1] = -1; sp108[2] = -1; sp108[3] = -1;
-    sizeX = lbl_80560EE8; sizeY = lbl_80560EE8;
+    sizeX = sLytZeroFloat; sizeY = sLytZeroFloat;
     frameTable = (const u8 *)sWindowFrameLayoutTable;
     mod = IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(0, arg4);
 
@@ -744,7 +744,7 @@ extern "C" void GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc(f
 extern "C" void SetVertexFormat__Q34nw4r3lyt6detailFbUc(s32, u8);
 extern "C" void DrawQuad__Q34nw4r3lyt6detailFRCQ34nw4r4math4VEC2RCQ34nw4r3lyt4SizeUcPA4_CQ34nw4r4math4VEC2PCQ34nw4r2ut5ColorUc(f32 *, f32 *, u8, f32 (*)[], s32, u8);
 extern "C" const char sWindowFrameLayoutTable[];
-extern "C" f32 lbl_80560EE8;
+extern "C" f32 sLytZeroFloat;
 #pragma push
 #pragma scheduling on
 extern "C" void DrawFrame8__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc(
@@ -988,8 +988,8 @@ extern "C" void DrawFrame8__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hb
     sp108[1] = -1;
     sp108[2] = -1;
     sp108[3] = -1;
-    sp100 = lbl_80560EE8;
-    sp104 = lbl_80560EE8;
+    sp100 = sLytZeroFloat;
+    sp104 = sLytZeroFloat;
     frameTable = (const u8 *)sWindowFrameLayoutTable;
     temp_r3 = IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc(0, arg4);
     temp_r3_2 = M2C_FIELD(arg2, void *, 4);
