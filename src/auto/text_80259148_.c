@@ -7,7 +7,7 @@ extern int sAchievementCounterIds[];
 extern char sAchievementsBadReturnMsg[];
 extern char sAchievementRowWidget[];
 extern float sBannerStickDir[3];
-extern float lbl_8055F398;
+extern float sBannerSpinAngle;
 extern float lbl_80563AEC;
 extern float lbl_80563AF0;
 __declspec(section ".sdata2") extern double lbl_80563B00;
@@ -906,7 +906,7 @@ extern "C" void fn_8025A204(void) {
     sBannerStickDir[1] = lbl_80563AEC;
     sBannerStickDir[2] = base;
     index = 0;
-    lbl_8055F398 = lbl_80563AF0;
+    sBannerSpinAngle = lbl_80563AF0;
     entry = sAchievementCounterIds;
     do {
         float f;
@@ -1018,7 +1018,7 @@ extern void Abend_Panic(const char *, int);
     sBannerStickDir[0] = base;
     sBannerStickDir[1] = lbl_80563AEC;
     sBannerStickDir[2] = base;
-    lbl_8055F398 = lbl_80563AF0;
+    sBannerSpinAngle = lbl_80563AF0;
     index = 0;
     running = 1;
     while (running != 0) {
@@ -1251,7 +1251,7 @@ extern void lerpVector3(float *, float *, float *, float);
 extern void mat33SetRotationY(void *, float);
 extern void mat33Mul(void *, void *, void *);
 extern void *DrawList_getCurrentMatrix(void);
-extern float lbl_8055F398;
+extern float sBannerSpinAngle;
 extern float lbl_80563AEC, lbl_80563B08, lbl_80563B0C, lbl_80563B10;
 extern float sBannerStickDir[3];
 #pragma push
@@ -1262,7 +1262,7 @@ extern float sBannerStickDir[3];
 /* Per-frame update of the achievement banner's 3D orientation (skipped while the
  * model handle at +0x50 is unset or the visible flag at +0x4A is clear).  The
  * shared light direction sBannerStickDir follows the pad's stick (or the stick's
- * analog position), the button flags spin the angle lbl_8055F398 and an
+ * analog position), the button flags spin the angle sBannerSpinAngle and an
  * orthonormal basis is built in the banner's orientation matrix at +0x84 -- from
  * the light direction, falling back to a second axis when it lies too close
  * (over 0.707, the 45 degrees cosine, and blended in up to 0.996) to the X axis.
@@ -1288,7 +1288,7 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
         spinRight = (buttons & 2) ? sUnitFloat : sNullFloat;
         spinLeft = (buttons & 8) ? lbl_80563AEC : sNullFloat;
         spinRate = spinLeft + spinRight;
-        lbl_8055F398 += frameDt * (lbl_80563B08 * spinRate);
+        sBannerSpinAngle += frameDt * (lbl_80563B08 * spinRate);
         noopVec3ElementInit(stickDir);
         stickFlags = *(int *)(pad + 0x50);
         if (stickFlags & 0x20) {
@@ -1325,7 +1325,7 @@ void updateAchievementBannerOrientation(void *banner, float frameDt) {
         normalizeVectorInPlace((char *)banner + 0x9C);
         crossProduct((char *)banner + 0x84, (char *)banner + 0x90, (char *)banner + 0x9C);
     }
-    mat33SetRotationY(spin, lbl_8055F398);
+    mat33SetRotationY(spin, sBannerSpinAngle);
     mat33Mul((char *)banner + 0x84, spin, (char *)banner + 0x84);
     mat33Mul((char *)banner + 0x84, (char *)banner + 0x84, DrawList_getCurrentMatrix());
 }
