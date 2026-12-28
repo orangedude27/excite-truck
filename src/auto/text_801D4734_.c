@@ -1,6 +1,6 @@
 
 
-      __declspec(section ".rodata") extern char lbl_80338460;
+      __declspec(section ".rodata") extern char sAseStringPool;
     extern char lbl_803385D0[];
         
     extern char lbl_803387C8[];
@@ -501,7 +501,7 @@ copied:
     extern void *createASEElement(void *);
     extern void Abend_Log(const char *, const char *);
     extern int stricmp(const char *, const char *);
-    char *base = &lbl_80338460;
+    char *base = &sAseStringPool;
     Node *node;
     int i;
     Dummy *obj = (Dummy *)arg1;
@@ -940,9 +940,9 @@ extern "C" void loadActionSequences(char *valueFile) {
     extern void *operatorNew(int, void *);
     extern void Abend_Log(const char *, const char *);
     extern int stricmp(const char *, const char *);
-    extern char lbl_80338460;
+    extern char sAseStringPool;
     extern int actionSequenceList[];
-    char *strings = (char *)&lbl_80338460;
+    char *strings = (char *)&sAseStringPool;
     void *sequence;
     Manager *manager = (Manager *)getQuietValueFile();
     Node *node;
@@ -1299,7 +1299,7 @@ void *fn_801D5AF0(void *arg0, int arg1) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" int fn_801D5BBC(void *out, void *object) {
-    extern char lbl_80338460;
+    extern char sAseStringPool;
     extern char lbl_8055AC90;
     extern char lbl_8055AC98;
     extern char lbl_8055ACA0;
@@ -1329,7 +1329,7 @@ extern "C" int fn_801D5BBC(void *out, void *object) {
         virtual void v11();
         virtual Vec3 vector2(char *, Vec3);
     };
-    char *base = &lbl_80338460;
+    char *base = &sAseStringPool;
     int result = 0;
     int i;
     char name[20];
@@ -1706,12 +1706,12 @@ struct Dummy6320 {
 /* Parse length/delay/amount/bound/run_solo from the config into a timed effect record
    (times to frames at 59.94 fps); returns 0 if a key is missing or negative. */
 extern "C" int initTimedEffectFromConfig(void *effectRecord, void *object) {
-    extern char lbl_80338460;
+    extern char sAseStringPool;
     extern char sLengthKey, sDelayKey, sAmountKey, sBoundKey;
     extern float f32Zero, sHalfFloat, sFramesPerSecond;
     extern int readNumberedIntPairs(void);
     extern void Abend_Log(const char *, const char *);
-    char *logMessages = &lbl_80338460;
+    char *logMessages = &sAseStringPool;
     float lengthSeconds;
     Dummy6320 *config = (Dummy6320 *)object;
     #define LOG ((void (*)(const char *, ...))Abend_Log)
@@ -1964,7 +1964,7 @@ void updateTrackEffectASE(void *effect) {
 #pragma use_lmw_stmw off
 #pragma cplusplus on
 extern "C" int fn_801D6948(void *out, void *object) {
-    extern char lbl_80338460;
+    extern char sAseStringPool;
     extern char sLengthKey;
     extern char sDelayKey;
     extern char lbl_8055ACD0;
@@ -1998,7 +1998,7 @@ extern "C" int fn_801D6948(void *out, void *object) {
         virtual Vec3 vector(char *);
         virtual Vec3 vector2(const char *, const Vec3);
     };
-    char *base = &lbl_80338460;
+    char *base = &sAseStringPool;
     int id;
     Dummy *obj = (Dummy *)object;
     float first;
@@ -2516,7 +2516,7 @@ extern char lbl_8055AD08;
 /* The factory below is driven entirely by strings.  The request's "type"
  * field is matched against a type name and the product is allocated under
  * its class name; both are entries of the action-sequence string pool at
- * lbl_80338460 (.data), which cannot be given real symbols yet, so they are
+ * sAseStringPool (.data), which cannot be given real symbols yet, so they are
  * reached as offsets and aliased here (and #undef'd after the function). */
 #define type_obstacle        (strings + 0x484) /* "obstacle" */
 #define alloc_Obstacle_ASE   (strings + 0x490) /* "Obstacle_ASE" */
@@ -2564,7 +2564,7 @@ extern char lbl_8055AD08;
  * refuses the request is destroyed and nothing is returned.
  */
 extern "C" void *createASEElement(void *requestObject) {
-    extern char lbl_80338460;
+    extern char sAseStringPool;
     extern char lbl_8055ACF4;
     struct Request {
         virtual void v0();
@@ -2578,7 +2578,7 @@ extern "C" void *createASEElement(void *requestObject) {
         virtual void destroy(int);
         virtual int accept(void *);
     };
-    char *strings = (char *)&lbl_80338460;
+    char *strings = (char *)&sAseStringPool;
     Request *request = (Request *)requestObject;
     const char *typeName = request->getString(field_type);
     void *element = 0;
@@ -2954,7 +2954,7 @@ extern "C" int initWorldMorphAse(void *element, void *config) {
         int pad[3];
         int active;
     };
-    char *base = &lbl_80338460; /* ASE string pool: key names and log messages */
+    char *base = &sAseStringPool; /* ASE string pool: key names and log messages */
     const char *groupName;
     int morphIndex;
     float seconds;
@@ -3215,7 +3215,7 @@ struct PhysPathAse {
     };
     extern void Abend_Log(const char *, ...);
     extern int readNumberedIntPairs(void);
-    extern char lbl_80338460;
+    extern char sAseStringPool;
     extern char lbl_8055AD20; /* "path" */
     extern char lbl_8055AD28; /* "object" */
     extern char lbl_8055AD30; /* "*" - the object name when the table names none */
@@ -3224,7 +3224,7 @@ struct PhysPathAse {
 #define KEY_KILL_BOUND (base + 0xB64) /* "kill_bound" */
 #define MSG_INITIALIZED (base + 0xB70) /* "PhysPathActionSequenceEvent: initialized with object \"%s\", path \"%s\"" */
 #define TICKS_PER_SECOND 59.94f /* the value files' seconds-to-ticks scale */
-    char *base = &lbl_80338460;
+    char *base = &sAseStringPool;
     ValueTable *table = (ValueTable *)arg1;
     PhysPathAse *effect = (PhysPathAse *)arg0;
     char *path;
