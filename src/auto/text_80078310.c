@@ -3778,7 +3778,7 @@ extern void l2cu_process_our_cfg_req(void *, void *);
 extern void l2cu_send_peer_config_req(tL2C_CCB_VIEW *, tL2CAP_CFG_INFO *);
 
 
-extern char lbl_80318B28[];
+extern char l2capW4L2caDiscRspEvtStr[];
 extern char lbl_803183F0[];
 
 extern void *l2cu_find_lcb_by_handle(u16);

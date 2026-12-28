@@ -19509,7 +19509,7 @@ void l2c_csm_w4_l2cap_disconnect_rsp(void *p_ccb, u16 event, void *p_data)
     }
 }
 
-extern char lbl_80318B28[];
+extern char l2capW4L2caDiscRspEvtStr[];
 extern char lbl_803183F0[];
 // L2CAP CSM handler for "waiting for local disconnect response": traces the event, sends peer
 // disconnect response/releases CCB and/or notifies disconnect indication as required, or frees
@@ -19521,7 +19521,7 @@ void l2c_csm_w4_l2ca_disconnect_rsp(void *p_ccb, u16 event, void *p_data)
     disconnect_ind = *(void **)((u8 *)(*(void **)((u8 *)p_ccb + 0x30)) + 0x18);
     local_cid = *(u16 *)((u8 *)p_ccb + 0x14);
     if (l2cbControlBlock[0] >= 4)
-        bteLogMsg1(0x80003, lbl_80318B28, event);
+        bteLogMsg1(0x80003, l2capW4L2caDiscRspEvtStr, event);
     switch (event)
     {
     case 3:
