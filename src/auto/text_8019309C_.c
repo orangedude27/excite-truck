@@ -2660,45 +2660,59 @@ extern float sStuckPhaseLimits[2];
 extern void applyForceAtPoint(void *, float *, void *, float);
 extern void setCarGearDir(void *, int);
 extern void setTruckFloat25E8(int, float);
-void updateStuckDriverState(void *arg0)
+/* Tick of AI driver state 1, the "stuck" state updateDriverImpactTimer enters
+ * when the truck has been nearly stopped for a while. It buckets the gap
+ * between the driver's adjustment accumulator (+0x26C) and the value saved
+ * when the state began (+0x218) against sStuckPhaseLimits {0.1, 1.0}: phase 0
+ * (gap < 0.1) pushes the truck along its +0x88 axis by sStuckPushForce and
+ * then runs the recovery controls, phase 1 runs only the recovery controls,
+ * and phase 2 hands the drive state at +0x210 back to the pending state at
+ * +0x214 (arming +0x214 = 2 for the next cycle). The recovery controls put
+ * the truck in reverse gear, steer it by the negated x of its normalized
+ * target direction (vec40/vec44) clamped to -1..1, release the brake, set
+ * +0x25E8 to 1, and while the speed at +0x270 is below 4.44444 also set
+ * +0x25E0 to 1, drop +0x25E8 to 0 and push with sStalledPushForce. If either
+ * context flag (truck+0x23AC at +0x17C / +0x108) is clear, the tick does
+ * nothing. */
+void updateStuckDriverState(void *driver)
 {
-  float *limits = sStuckPhaseLimits;
-  volatile float slots[2];
-  int state = 0;
-  float difference;
-  float vecA[3];
-  float vecB[3];
-  difference = (*((float *) (((char *) arg0) + 0x26C))) - (*((float *) (((char *) arg0) + 0x218)));
-  for (state = 0; state < 2; state++)
+  float *phaseLimits = sStuckPhaseLimits;
+  volatile float clampSlots[2];
+  int phase = 0;
+  float adjustmentGap;
+  float pushForce[3];
+  float stalledForce[3];
+  adjustmentGap = (*((float *) (((char *) driver) + 0x26C))) - (*((float *) (((char *) driver) + 0x218)));
+  for (phase = 0; phase < 2; phase++)
   {
-    if (difference < limits[state])
+    if (adjustmentGap < phaseLimits[phase])
     {
       break;
     }
   }
   {
-    void *flags = *((void **) (((char *) arg0) + 0x298));
-    if (((*((unsigned char *) (((char *) flags) + 0x17C))) == 0) || ((*((unsigned char *) (((char *) flags) + 0x108))) == 0))
+    void *contextFlags = *((void **) (((char *) driver) + 0x298));
+    if (((*((unsigned char *) (((char *) contextFlags) + 0x17C))) == 0) || ((*((unsigned char *) (((char *) contextFlags) + 0x108))) == 0))
     {
-      state = -1;
+      phase = -1;
     }
   }
 
-  if (state == 0)
+  if (phase == 0)
   {
     goto case0;
   }
-  if (state >= 0)
+  if (phase >= 0)
   {
     goto nonnegative;
   }
-  if (state < (-1))
+  if (phase < (-1))
   {
     goto transition;
   }
   goto done;
   nonnegative:
-  if (state < 2)
+  if (phase < 2)
   {
     goto case1;
   }
@@ -2706,63 +2720,61 @@ void updateStuckDriverState(void *arg0)
   goto transition;
   case0:
   {
-    void *object = *((void **) (((char *) arg0) + 0x294));
-    void *outputBase;
-    void *inputBase;
-    float factor = sStuckPushForce;
-    vecA[0] = (*((float *) (((char *) object) + 0x88))) * factor;
-    vecA[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
-    vecA[2] = (*((float *) (((char *) object) + 0x90))) * factor;
-    applyForceAtPoint((void *) (*((void * volatile *) (((char *) arg0) + 0x294))), vecA, ((char *) (*((void **) (((char *) arg0) + 0x294)))) + 0x94, factor);
+    void *truck = *((void **) (((char *) driver) + 0x294));
+    float pushScale = sStuckPushForce;
+    pushForce[0] = (*((float *) (((char *) truck) + 0x88))) * pushScale;
+    pushForce[1] = (*((float *) (((char *) truck) + 0x8C))) * pushScale;
+    pushForce[2] = (*((float *) (((char *) truck) + 0x90))) * pushScale;
+    applyForceAtPoint((void *) (*((void * volatile *) (((char *) driver) + 0x294))), pushForce, ((char *) (*((void **) (((char *) driver) + 0x294)))) + 0x94, pushScale);
   }
 
   case1:
   {
-    float negHigh;
-    float low;
-    float high;
-    float x;
-    float y;
-    float result;
-    high = gLevelMin;
-    low = gLevelMax;
-    negHigh = -high;
-    y = *((float *) (((char *) arg0) + 0x44));
-    x = *((float *) (((char *) arg0) + 0x40));
-    slots[0] = high;
-    slots[1] = low;
-    result = -((low * x) + (negHigh * y));
-    low = (low < result) ? (low) : (result);
-    low = (low > lbl_805621A4) ? (low) : (lbl_805621A4);
-    setTruckSteerValue(*((void **) (((char *) arg0) + 0x294)), low);
-    setCarGearDir(*((void **) (((char *) arg0) + 0x294)), -1);
-    setTruckBrakeValue(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
-    setTruckFloat25E8(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
-    if (((float) __fabs(*((float *) (((char *) arg0) + 0x270)))) < lbl_80562160)
+    float negZero;
+    float steer;
+    float zeroBound;
+    float targetX;
+    float targetY;
+    float rawSteer;
+    zeroBound = gLevelMin;
+    steer = gLevelMax;
+    negZero = -zeroBound;
+    targetY = *((float *) (((char *) driver) + 0x44));
+    targetX = *((float *) (((char *) driver) + 0x40));
+    clampSlots[0] = zeroBound;
+    clampSlots[1] = steer;
+    rawSteer = -((steer * targetX) + (negZero * targetY));
+    steer = (steer < rawSteer) ? (steer) : (rawSteer);
+    steer = (steer > lbl_805621A4) ? (steer) : (lbl_805621A4);
+    setTruckSteerValue(*((void **) (((char *) driver) + 0x294)), steer);
+    setCarGearDir(*((void **) (((char *) driver) + 0x294)), -1);
+    setTruckBrakeValue(*((int *) (((char *) driver) + 0x294)), gLevelMin);
+    setTruckFloat25E8(*((int *) (((char *) driver) + 0x294)), gLevelMax);
+    if (((float) __fabs(*((float *) (((char *) driver) + 0x270)))) < lbl_80562160)
     {
-      setTruckSteeringField25E0(*((int *) (((char *) arg0) + 0x294)), gLevelMax);
+      setTruckSteeringField25E0(*((int *) (((char *) driver) + 0x294)), gLevelMax);
     }
-    if ((*((float *) (((char *) arg0) + 0x270))) < lbl_80562160)
+    if ((*((float *) (((char *) driver) + 0x270))) < lbl_80562160)
     {
-      setTruckFloat25E8(*((int *) (((char *) arg0) + 0x294)), gLevelMin);
+      setTruckFloat25E8(*((int *) (((char *) driver) + 0x294)), gLevelMin);
       {
-        void *object = *((void **) (((char *) arg0) + 0x294));
-        float factor = sStalledPushForce;
-        void *out;
-        vecB[0] = (*((float *) (((char *) object) + 0x88))) * factor;
-        vecB[1] = (*((float *) (((char *) object) + 0x8C))) * factor;
-        vecB[2] = (*((float *) (((char *) object) + 0x90))) * factor;
-        out = *((void **) (((char *) arg0) + 0x294));
-        applyForceAtPoint((void *) (*((void * volatile *) (((char *) arg0) + 0x294))), vecB, ((char *) out) + 0x94, factor);
+        void *truck = *((void **) (((char *) driver) + 0x294));
+        float pushScale = sStalledPushForce;
+        void *forcePoint;
+        stalledForce[0] = (*((float *) (((char *) truck) + 0x88))) * pushScale;
+        stalledForce[1] = (*((float *) (((char *) truck) + 0x8C))) * pushScale;
+        stalledForce[2] = (*((float *) (((char *) truck) + 0x90))) * pushScale;
+        forcePoint = *((void **) (((char *) driver) + 0x294));
+        applyForceAtPoint((void *) (*((void * volatile *) (((char *) driver) + 0x294))), stalledForce, ((char *) forcePoint) + 0x94, pushScale);
       }
     }
     goto done;
   }
 
   transition:
-  *((int *) (((char *) arg0) + 0x210)) = *((int *) (((char *) arg0) + 0x214));
+  *((int *) (((char *) driver) + 0x210)) = *((int *) (((char *) driver) + 0x214));
 
-  *((int *) (((char *) arg0) + 0x214)) = 2;
+  *((int *) (((char *) driver) + 0x214)) = 2;
   done:
   ;
 
