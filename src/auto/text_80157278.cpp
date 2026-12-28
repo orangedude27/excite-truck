@@ -114,7 +114,7 @@ public:
    s32 mPendingJumps278;// 0x278: jumps waiting to be awarded
  };
 
-typedef Fn8015889C BonusTrackerObj;
+
 
 
 typedef void (*vfn0_t)(void*);
