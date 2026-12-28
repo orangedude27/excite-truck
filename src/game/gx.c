@@ -1466,72 +1466,77 @@ extern void gxLoadDefaultIndTexMtx(void);
 
 #pragma push
 #pragma opt_lifetimes on
-int gxAllocTransformRecord(const void *source)
+/** Allocates the next transform record (0x4C bytes) from gGxRecordTable: copies the
+ * 12-float view matrix from `matrix`, snapshots the current default-light state block
+ * (lbl_804C97D0), and returns the 1-based handle, or 0 when the 0x800-entry table is
+ * full; gxApplyTransformRecord later writes the record back into gViewMtx and the
+ * light block. */
+int gxAllocTransformRecord(const void *matrix)
 {
   struct GxVec3 { float v[3]; };
   unsigned int b;
   extern unsigned long gGxRecordIndex;
   extern void *gGxRecordTable;
   register unsigned int *src;
-  register unsigned char *dst;
+  register unsigned char *out;
   unsigned int a_1;
   unsigned int a_2;
   unsigned int a_3;
   unsigned int a_4;
-  register unsigned char *aux;
-  int index;
-  int next;
-  unsigned char *temp;
+  register unsigned char *lightState;
+  int slot;
+  int nextSlot;
+  unsigned char *record;
   unsigned int temp2;
   
-  index = (int) gGxRecordIndex;
-  if (index >= 0x800)
+  slot = (int) gGxRecordIndex;
+  if (slot >= 0x800)
   {
     return 0;
   }
-  temp = ((unsigned char *) gGxRecordTable) + (index * 0x4C);
-  src = (unsigned int *) source;
+  record = ((unsigned char *) gGxRecordTable) + (slot * 0x4C);
+  src = (unsigned int *) matrix;
   temp2 = src[0];
   b = src[1];
-  dst = temp;
+  out = record;
   a_1 = temp2;temp2=0;
-  next = index + 1;
-  gGxRecordIndex = next;
-  *((unsigned int *) (dst + 0)) = a_1;
-  index = src[2];
-  *((unsigned int *) (dst + 4)) = b;
+  nextSlot = slot + 1;
+  gGxRecordIndex = nextSlot;
+  *((unsigned int *) (out + 0)) = a_1;
+  slot = src[2];
+  *((unsigned int *) (out + 4)) = b;
   a_2 = src[3];
-  *((unsigned int *) (dst + 8)) = index;
+  *((unsigned int *) (out + 8)) = slot;
   b = src[4];
-  *((unsigned int *) (dst + 12)) = a_2;
-  index = src[5];
-  *((unsigned int *) (dst + 16)) = b;
+  *((unsigned int *) (out + 12)) = a_2;
+  slot = src[5];
+  *((unsigned int *) (out + 16)) = b;
   a_3 = src[6];
-  *((unsigned int *) (dst + 20)) = index;
+  *((unsigned int *) (out + 20)) = slot;
   b = src[7];
-  *((unsigned int *) (dst + 24)) = a_3;
-  index = src[8];
-  *((unsigned int *) (dst + 28)) = b;
+  *((unsigned int *) (out + 24)) = a_3;
+  slot = src[8];
+  *((unsigned int *) (out + 28)) = b;
   a_4 = src[9];
-  *((unsigned int *) (dst + 32)) = index;
+  *((unsigned int *) (out + 32)) = slot;
   b = src[10];
-  *((unsigned int *) (dst + 36)) = a_4;
-  index = src[11];
-  *((unsigned int *) (dst + 40)) = b;
-  *((unsigned int *) (dst + 44)) = index;
-  aux = ((unsigned char *) (&lbl_804C97D0)) - 1;
-  dst[0x30] = *(++aux);
-  dst[0x31] = aux[1];
-  dst[0x32] = aux[2];
-  dst[0x33] = aux[3];
-  dst[0x34] = aux[4];
-  dst[0x35] = aux[5];
-  dst[0x36] = aux[6];
-  dst[0x37] = aux[7];
-  dst[0x38] = aux[8];
-  *((struct GxVec3 *) (dst + 0x3C)) = *((struct GxVec3 *) (aux + 12));
-  *((float *) (dst + 0x48)) = *((float *) (aux + 24));
-  return next;
+  *((unsigned int *) (out + 36)) = a_4;
+  slot = src[11];
+  *((unsigned int *) (out + 40)) = b;
+  *((unsigned int *) (out + 44)) = slot;
+  lightState = ((unsigned char *) (&lbl_804C97D0)) - 1;
+  out[0x30] = *(++lightState);
+  out[0x31] = lightState[1];
+  out[0x32] = lightState[2];
+  out[0x33] = lightState[3];
+  out[0x34] = lightState[4];
+  out[0x35] = lightState[5];
+  out[0x36] = lightState[6];
+  out[0x37] = lightState[7];
+  out[0x38] = lightState[8];
+  *((struct GxVec3 *) (out + 0x3C)) = *((struct GxVec3 *) (lightState + 12));
+  *((float *) (out + 0x48)) = *((float *) (lightState + 24));
+  return nextSlot;
 }
 #pragma pop
 void gxApplyTransformRecord(int arg0)
