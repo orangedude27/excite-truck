@@ -247,7 +247,7 @@ extern double lbl_805631B0;
 extern char lbl_804891D0[];
 extern char lbl_804891DC[];
 extern char finishTextKey[];
-extern char lbl_8033BC2C[];
+extern char startTextKey[];
 extern int sScreenWidth, sScreenHeight;
 extern unsigned int cacheGeneration;
 extern unsigned char lbl_8055ED70, lbl_8055ED71;
@@ -285,7 +285,7 @@ void drawSplitScreenStartFinishText(void) {
         lbl_8055ED70 = 1;
     }
     if ((signed char)lbl_8055ED71 == 0) {
-        initLocalizedMessage(lbl_804891DC, lbl_8033BC2C);
+        initLocalizedMessage(lbl_804891DC, startTextKey);
         lbl_8055ED71 = 1;
     }
     if (*(unsigned int *)(lbl_804891DC + 8) != cacheGeneration) ((void (*)(void *))resolveLocalizedMessage)(lbl_804891DC);
