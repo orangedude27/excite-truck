@@ -25,7 +25,7 @@ extern u8 lbl_803204F8[];
 extern u8 lbl_803204BC[];
 extern u8 lbl_803204B0[];
 extern u8 lbl_80320474[];
-extern u8 lbl_80320570[];
+extern u8 sFileNameLytTextBox[];
 extern u8 lbl_80320688[];
 #pragma pop
 extern "C" void* searchAnimationLinkList(void* pList, void* pTransform);
@@ -131,7 +131,7 @@ extern "C" u32 GetTextColor__Q36nw4hbm3lyt7TextBoxCFUl(void* this_, u32 idx);
 extern "C" u32 GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl(void* this_, u32 idx,
                                                       u32 gradIdx) {
     if (gradIdx >= 4) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80320570, 0x1D3,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sFileNameLytTextBox, 0x1D3,
                                      (const char*)lbl_80320688);
     }
 
@@ -145,7 +145,7 @@ extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl(void* this_,
                                                              u32 idx) {
     if (idx >= 0x10) {
         extern u8 lbl_803206B8[];
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80320570, 0x1E6,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sFileNameLytTextBox, 0x1E6,
                                      (const char*)lbl_803206B8);
     }
 
@@ -157,7 +157,7 @@ extern "C" void SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc(void* this_,
                                                                 u8 color) {
     if (idx >= 0x10) {
         extern u8 lbl_803206B8[];
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80320570, 0x1EE,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sFileNameLytTextBox, 0x1EE,
                                      (const char*)lbl_803206B8);
     }
 

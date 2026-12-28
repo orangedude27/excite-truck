@@ -20,7 +20,7 @@ struct DD70CVTab {
 };
 
 extern "C" void ResourceAccessorVtable(void);
-extern const char lbl_80320570[];
+extern const char sFileNameLytTextBox[];
 extern const char lbl_80320688[];
 extern const char lbl_803206B8[];
 extern const char lbl_80320B5C[];
@@ -300,7 +300,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt7TextBoxFv(void *arg0, s32 arg1) {
         FontFlags *flags = (FontFlags *)(self + 0xFD);
         if (flags->ownsFont) {
             if (*(void **)(self + 0xE0) == 0)
-                ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320570, 0x307, lbl_80320580);
+                ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x307, lbl_80320580);
             ((OwnedFont *)*(void **)(self + 0xE0))->destroy(-1);
             MEMFreeToAllocator(lbl_8055DDF0, *(void **)(self + 0xE0));
             flags->ownsFont = 0;
@@ -350,7 +350,7 @@ extern "C" void GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl(void *textBox, void *outC
     /* Get a TextBox vertex color by mapping vertex index (0..3) to text color
        index (0..1) and delegating to GetTextColor; panics if vertexIndex >= 4. */
     if (vertexIndex >= 4) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320570, 0x1d3, lbl_80320688);
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1d3, lbl_80320688);
     }
     GetTextColor__Q36nw4hbm3lyt7TextBoxCFUl(textBox, outColor, vertexIndex >> 1);
 }
@@ -372,7 +372,7 @@ void GetTextColor__Q36nw4hbm3lyt7TextBoxCFUl(void *outColor, const void *textBox
 void SetVtxColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(void *this_ptr, u32 index, const void *color) {
     /* Set a vertex color (0..3) on a TextBox by copying the RGBA bytes and forwarding to SetTextColor for the paired color slot. */
     if (index >= 4) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320570, 0x1de, lbl_80320688);
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1de, lbl_80320688);
     }
     u8 vertexColor[4];
     const u8 *sourceColor = (const u8 *)color;
@@ -398,7 +398,7 @@ void SetTextColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color(void *this_ptr, u3
 
 extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl(void *this_ptr, u32 index) {
     if (index >= 0x10) {
-        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320570, 0x1e6, lbl_803206B8);
+        ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x1e6, lbl_803206B8);
     }
     u32 wordOffset = (index >> 1) & 0x7FFFFFFC;
     u32 byteOffset = index & 3;
@@ -414,7 +414,7 @@ extern "C" u8 GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl(void *this_ptr, u32 
  * index is in range. */
 extern "C" void SetVtxColorElement__Q36nw4hbm3lyt7TextBoxFUlUc(void *self, u32 idx, u8 color) {
     extern void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-    #define sAssertFile_lyt_textBox lbl_80320570 /* __FILE__ of these asserts: "lyt_textBox.cpp" */
+    #define sAssertFile_lyt_textBox sFileNameLytTextBox /* __FILE__ of these asserts: "lyt_textBox.cpp" */
     #define sAssertIdxAnimTargetVtxColor lbl_803206B8 /* "NW4HBM:Failed assertion idx < ANIMTARGET_VERTEXCOLOR_MAX" */
     /* the TextBox's text colors seen as the single bytes an animation target
      * indexes; the library asserts against 16 of them */
