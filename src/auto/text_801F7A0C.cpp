@@ -556,7 +556,6 @@ extern "C" void initPlacedObjectDropHeight(void *node, void *object) {
 extern u8 lbl_8033AFE8[];
 extern s32 lbl_8055B2A0;
 extern f32 lbl_80562FFC;
-s32 fn_801F7B10(void *, void *, s32);
 s32 transformPoint(void *, void *, s32);
 extern "C" void transformPoint(void *, void *, void *);
 s32 mat33Mul(void *, void *, s32);
