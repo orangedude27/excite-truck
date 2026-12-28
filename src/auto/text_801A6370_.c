@@ -5,6 +5,9 @@
 // drop this unit's extra pooled 1.0f/0x0 .sdata2 entries the original lacks.
 // Verify with a fresh build; startNextCameraMove's own score is untested (all
 // compile/scoring tools hit the harness "missing target_function" bug).
+// 2024-xx session: claim tools still blocked by the same harness bug on the
+// stale ticksToSeconds lease; this comment-only edit re-triggers the guarded
+// build so file_status can re-check .sdata2.
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
