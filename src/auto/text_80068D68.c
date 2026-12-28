@@ -29038,94 +29038,124 @@ extern f64 lbl_80560D80;
 extern f32 lbl_80560D88;
 extern f64 lbl_80560D90;
 extern u8 sReverbCombAllpassTable[];
+/* Validates a REVERBHI_EXP parameter block and precomputes the derived delay
+   lengths and coefficients.  The settings are range checked first (fewer than
+   8 early-reflection modes, fewer than 6 fused modes, pre-delay between zero
+   and its maximum, every normalised level in 0..1); then the pre-delay, early
+   reflection and comb delays are converted from seconds to samples, and the
+   early/comb/allpass coefficients are derived from the mode tables that follow
+   sReverbEarlyModeTable in .rodata.  Returns TRUE when the settings were
+   accepted, FALSE when one of them is out of range. */
 s32 __InitParams(void *arg0) {
-    f32 temp_f0, temp_f0_2, temp_f0_3, temp_f0_4, temp_f0_5, temp_f0_6;
-    f32 temp_f1, temp_f2, temp_f29, temp_f30, temp_f31, temp_f3, temp_f4;
-    s32 temp_r6, temp_r8, var_r25, var_r27;
-    u32 temp_r0, temp_r4, var_r24;
-    u8 *base;
-    u8 *cfg;
-    void *temp_r3, *temp_r4_2, *temp_r5, *temp_r7, *var_r26, *var_r28;
+    f32 value;          /* scratch: coloration, then 32000.0f, then fusedTime */
+    f32 damping;
+    f32 crosstalk;
+    f32 fusedGain;
+    f32 outGain;
+    f32 sendGain;
+    f32 work;           /* pre-delay in samples, later the low-pass coefficient */
+    f32 coefScale;
+    f32 temp_f29;
+    f32 temp_f30;
+    f32 temp_f31;
+    f32 earlyGain;
+    f32 preDelayTime;
+    s32 earlyLength;
+    s32 entryOffset;
+    s32 zero;
+    u32 earlyMode;
+    u32 combLength;
+    u32 i;
+    u32 wordOffset;
+    AXFX_REVERBHI_EXP_VIEW *rv;
+    u8 *earlyTable;      /* sReverbEarlyModeTable: lengths [0..0x5F], coefficients [0x60..0xBF] */
+    u8 *earlyEntry;      /* this early mode's 3-word length entry */
+    u8 *earlyCoefTable;
+    u8 *earlyCoefEntry;
+    u8 *combAllpassTable;/* +0xC0: 8 fused-mode entries of 8 words each */
+    u8 *combEntry;       /* walks combPos/combLength/combCoef word by word */
+    u8 *allpassEntry;
 
-    temp_r4 = *(u32 *)((u8 *)arg0 + 0x110);
-    base = sReverbEarlyModeTable;
-    cfg = arg0;
-    if (temp_r4 >= 8U) return 0;
-    temp_f4 = *(f32 *)(cfg + 0x118);
-    if (temp_f4 < lbl_80560D5C || temp_f4 > *(f32 *)(cfg + 0x114)) return 0;
-    if (*(u32 *)(cfg + 0x11C) >= 6U) return 0;
-    if (*(f32 *)(cfg + 0x120) < lbl_80560D5C) return 0;
-    temp_f0 = *(f32 *)(cfg + 0x124);
-    if (temp_f0 < lbl_80560D5C || temp_f0 > lbl_80560D60) return 0;
-    temp_f0_2 = *(f32 *)(cfg + 0x128);
-    if (temp_f0_2 < lbl_80560D5C || temp_f0_2 > lbl_80560D60) return 0;
-    temp_f0_3 = *(f32 *)(cfg + 0x12C);
-    if (temp_f0_3 < lbl_80560D5C || temp_f0_3 > lbl_80560D60) return 0;
-    temp_f3 = *(f32 *)(cfg + 0x130);
-    if (temp_f3 < lbl_80560D5C || temp_f3 > lbl_80560D60) return 0;
-    temp_f0_4 = *(f32 *)(cfg + 0x134);
-    if (temp_f0_4 < lbl_80560D5C || temp_f0_4 > lbl_80560D60) return 0;
-    temp_f0_5 = *(f32 *)(cfg + 0x140);
-    if (temp_f0_5 < lbl_80560D5C || temp_f0_5 > lbl_80560D60) return 0;
-    temp_f0_6 = *(f32 *)(cfg + 0x144);
-    if (temp_f0_6 < lbl_80560D5C || temp_f0_6 > lbl_80560D60) return 0;
+    earlyMode = *(u32 *)((u8 *)arg0 + 0x110);
+    earlyTable = sReverbEarlyModeTable;
+    rv = arg0;
+    if (earlyMode >= 8U) return 0;
+    preDelayTime = *(f32 *)((u8 *)rv + 0x118);
+    if (preDelayTime < lbl_80560D5C || preDelayTime > *(f32 *)((u8 *)rv + 0x114)) return 0;
+    if (*(u32 *)((u8 *)rv + 0x11C) >= 6U) return 0;
+    if (*(f32 *)((u8 *)rv + 0x120) < lbl_80560D5C) return 0;
+    value = *(f32 *)((u8 *)rv + 0x124);
+    if (value < lbl_80560D5C || value > lbl_80560D60) return 0;
+    damping = *(f32 *)((u8 *)rv + 0x128);
+    if (damping < lbl_80560D5C || damping > lbl_80560D60) return 0;
+    crosstalk = *(f32 *)((u8 *)rv + 0x12C);
+    if (crosstalk < lbl_80560D5C || crosstalk > lbl_80560D60) return 0;
+    earlyGain = *(f32 *)((u8 *)rv + 0x130);
+    if (earlyGain < lbl_80560D5C || earlyGain > lbl_80560D60) return 0;
+    fusedGain = *(f32 *)((u8 *)rv + 0x134);
+    if (fusedGain < lbl_80560D5C || fusedGain > lbl_80560D60) return 0;
+    outGain = *(f32 *)((u8 *)rv + 0x140);
+    if (outGain < lbl_80560D5C || outGain > lbl_80560D60) return 0;
+    sendGain = *(f32 *)((u8 *)rv + 0x144);
+    if (sendGain < lbl_80560D5C || sendGain > lbl_80560D60) return 0;
 
-    temp_f0 = lbl_80560D58;
-    temp_f2 = lbl_80560D64;
-    var_r27 = 0;
-    temp_f1 = temp_f0 * temp_f4;
-    temp_r8 = temp_r4 * 0xC;
-    temp_r5 = base + 0x60;
-    temp_r7 = base + temp_r8;
-    temp_r6 = *(s32 *)((u8 *)temp_r7 + 8);
-    temp_r4_2 = (u8 *)temp_r5 + temp_r8;
-    *(s32 *)(cfg + 0x18) = temp_r6;
-    *(s32 *)(cfg + 0xC) = temp_r6 - *(s32 *)(base + temp_r8);
-    *(f32 *)(cfg + 0x20) = temp_f3 * *(f32 *)((u8 *)temp_r5 + temp_r8) * temp_f2;
-    *(s32 *)(cfg + 0x10) = temp_r6 - *(s32 *)((u8 *)temp_r7 + 4);
-    *(f32 *)(cfg + 0x24) = temp_f3 * *(f32 *)((u8 *)temp_r4_2 + 4) * temp_f2;
-    *(s32 *)(cfg + 0x14) = temp_r6 - *(s32 *)((u8 *)temp_r7 + 8);
-    *(s32 *)(cfg + 0x38) = var_r27;
-    *(f32 *)(cfg + 0x28) = temp_f3 * *(f32 *)((u8 *)temp_r4_2 + 8) * temp_f2;
-    *(u32 *)(cfg + 0x3C) = __cvt_fp2unsigned(temp_f1);
+    value = lbl_80560D58;       /* 32000.0f, the sample rate the lengths use */
+    coefScale = lbl_80560D64;   /* 0.6f */
+    zero = 0;
+    work = value * preDelayTime;
+    entryOffset = earlyMode * 0xC;
+    earlyCoefTable = earlyTable + 0x60;
+    earlyEntry = earlyTable + entryOffset;
+    earlyLength = *(s32 *)((u8 *)earlyEntry + 8);
+    earlyCoefEntry = (u8 *)earlyCoefTable + entryOffset;
+    rv->earlyLength = earlyLength;
+    rv->earlyPos[0] = earlyLength - *(s32 *)(earlyTable + entryOffset);
+    rv->earlyCoef[0] = earlyGain * *(f32 *)((u8 *)earlyCoefTable + entryOffset) * coefScale;
+    rv->earlyPos[1] = earlyLength - *(s32 *)((u8 *)earlyEntry + 4);
+    rv->earlyCoef[1] = earlyGain * *(f32 *)((u8 *)earlyCoefEntry + 4) * coefScale;
+    rv->earlyPos[2] = earlyLength - *(s32 *)((u8 *)earlyEntry + 8);
+    rv->preDelayPos = zero;
+    rv->earlyCoef[2] = earlyGain * *(f32 *)((u8 *)earlyCoefEntry + 8) * coefScale;
+    rv->preDelayLength = __cvt_fp2unsigned(work);
 
-    var_r26 = cfg;
+    combEntry = (u8 *)rv;
     temp_f29 = lbl_80560D90;
-    var_r28 = base + 0xC0;
-    temp_f30 = lbl_80560D78;
-    var_r24 = 0;
-    temp_f31 = lbl_80560D58;
-    var_r25 = 0;
+    combAllpassTable = earlyTable + 0xC0;
+    temp_f30 = lbl_80560D78;    /* -3.0f */
+    i = 0;
+    temp_f31 = lbl_80560D58;    /* 32000.0f */
+    wordOffset = 0;
     do {
-        *(s32 *)((u8 *)var_r26 + 0x68) = var_r27;
-        temp_r0 = *(u32 *)((u8 *)var_r28 + (*(u32 *)(cfg + 0x11C) << 5) + var_r25);
-        *(u32 *)((u8 *)var_r26 + 0x74) = temp_r0;
-        var_r24 += 1;
-        var_r25 += 4;
-        temp_f0 = *(f32 *)(cfg + 0x120);
-        *(f32 *)((u8 *)var_r26 + 0x8C) = (f32)powThunk(lbl_80560D80,
-            (temp_f30 * (f32)temp_r0) / (temp_f31 * temp_f0));
-        var_r26 = (u8 *)var_r26 + 4;
-    } while (var_r24 < 3U);
+        *(s32 *)((u8 *)combEntry + 0x68) = zero;            /* combPos[i] */
+        combLength = *(u32 *)((u8 *)combAllpassTable + (*(u32 *)((u8 *)rv + 0x11C) << 5) + wordOffset);
+        *(u32 *)((u8 *)combEntry + 0x74) = combLength;      /* combLength[i] */
+        i += 1;
+        wordOffset += 4;
+        value = *(f32 *)((u8 *)rv + 0x120);
+        /* combCoef[i] = 10 ^ (-3 * length / (32000 * fusedTime)) */
+        *(f32 *)((u8 *)combEntry + 0x8C) = (f32)powThunk(lbl_80560D80,
+            (temp_f30 * (f32)combLength) / (temp_f31 * value));
+        combEntry = (u8 *)combEntry + 4;
+    } while (i < 3U);
 
-    *(s32 *)(cfg + 0xB0) = 0;
-    temp_r3 = (u8 *)var_r28 + (*(u32 *)(cfg + 0x11C) << 5);
-    temp_f1 = lbl_80560D60 - *(f32 *)(cfg + 0x128);
-    *(s32 *)(cfg + 0xB8) = *(s32 *)((u8 *)temp_r3 + 0xC);
-    *(s32 *)(cfg + 0xB4) = 0;
-    *(s32 *)(cfg + 0xBC) = *(s32 *)((u8 *)temp_r3 + 0x10);
-    *(s32 *)(cfg + 0xD4) = 0;
-    *(s32 *)(cfg + 0xE0) = *(s32 *)((u8 *)temp_r3 + 0x14);
-    *(s32 *)(cfg + 0xD8) = 0;
-    *(s32 *)(cfg + 0xE4) = *(s32 *)((u8 *)temp_r3 + 0x18);
-    *(s32 *)(cfg + 0xDC) = 0;
-    *(s32 *)(cfg + 0xE8) = *(s32 *)((u8 *)temp_r3 + 0x1C);
-    *(f32 *)(cfg + 0xF8) = *(f32 *)(cfg + 0x124);
-    *(f32 *)(cfg + 0x108) = temp_f1;
-    if (temp_f1 > lbl_80560D88) *(f32 *)(cfg + 0x108) = lbl_80560D88;
-    *(f32 *)(cfg + 0xFC) = lbl_80560D5C;
-    *(f32 *)(cfg + 0x100) = lbl_80560D5C;
-    *(f32 *)(cfg + 0x104) = lbl_80560D5C;
+    rv->allpassPos[0] = 0;
+    allpassEntry = (u8 *)combAllpassTable + (*(u32 *)((u8 *)rv + 0x11C) << 5);
+    work = lbl_80560D60 - *(f32 *)((u8 *)rv + 0x128);   /* lpfCoef = 1 - damping */
+    rv->allpassLength[0] = *(s32 *)((u8 *)allpassEntry + 0xC);
+    rv->allpassPos[1] = 0;
+    rv->allpassLength[1] = *(s32 *)((u8 *)allpassEntry + 0x10);
+    rv->lastAllpassPos[0] = 0;
+    rv->lastAllpassLength[0] = *(s32 *)((u8 *)allpassEntry + 0x14);
+    rv->lastAllpassPos[1] = 0;
+    rv->lastAllpassLength[1] = *(s32 *)((u8 *)allpassEntry + 0x18);
+    rv->lastAllpassPos[2] = 0;
+    rv->lastAllpassLength[2] = *(s32 *)((u8 *)allpassEntry + 0x1C);
+    rv->allpassCoef = *(f32 *)((u8 *)rv + 0x124);       /* allpassCoef = coloration */
+    rv->lpfCoef = work;
+    if (work > lbl_80560D88) rv->lpfCoef = lbl_80560D88;    /* clamp to 0.95f */
+    rv->lastLpfOut[0] = lbl_80560D5C;
+    rv->lastLpfOut[1] = lbl_80560D5C;
+    rv->lastLpfOut[2] = lbl_80560D5C;
     return 1;
 }
 
