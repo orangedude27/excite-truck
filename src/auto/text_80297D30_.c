@@ -11,7 +11,7 @@ extern void fn_8000D838(void *record);
 #pragma opt_propagation off
 /* Startup constructor of this auto unit (entry _ctor_fn_80297D30_0 in .ctors):
    pushes the 4-byte block at sStaticDtorRecord55F798 onto a static registration list
-   (fn_8000D838 links the block in behind the gStaticDtorListHead chain head lbl_8055D450), then
+   (the registrar links the block in behind the gStaticDtorListHead chain head), then
    sets the shared s_piQuarter global to the .sdata2 constant piQuarterConst,
    which holds 0.785398 (pi/4). */
 void initPiQuarterDefault55F7A0(void) {
