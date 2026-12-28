@@ -2563,7 +2563,7 @@ extern "C" s32 lbl_80559ED0;
 extern "C" s32 lbl_80559ED4;
 extern "C" s32 lbl_80559ED8;
 extern "C" s32 targetModelTexture;
-extern "C" s32 lbl_80559ECC;
+extern "C" s32 sTargetSpinModel;
 extern "C" s32 targetModelHandle;
 extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
     /* CodeWarrior's deleting destructor of the "betamaster" object: the 0xFE8-byte
@@ -2630,11 +2630,11 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
                         targetModelTexture = -1;
                         MRModel_ReleaseModel(lbl_80559ED4);
                         MRModel_ReleaseModel(lbl_80559ED8);
-                        MRModel_ReleaseModel(lbl_80559ECC);
+                        MRModel_ReleaseModel(sTargetSpinModel);
                         MRModel_ReleaseModel(lbl_80559ED0);
                         MRModel_ReleaseModel(targetModelHandle);
                         lbl_80559ED0 = -1;
-                        lbl_80559ECC = -1;
+                        sTargetSpinModel = -1;
                         targetModelHandle = -1;
                     }
                     if (item+0x20) releaseTextureRef(*(s32 *)(item+0x20));
@@ -2710,7 +2710,7 @@ extern "C" void *destroyBetaMaster(char *master, s32 shouldFree) {
 }
 #pragma pop
 
-extern s32 lbl_8055E258, lbl_80559ED0, lbl_80559ED4, lbl_80559ED8, targetModelTexture, lbl_80559ECC, targetModelHandle;
+extern s32 lbl_8055E258, lbl_80559ED0, lbl_80559ED4, lbl_80559ED8, targetModelTexture, sTargetSpinModel, targetModelHandle;
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw off
@@ -2724,11 +2724,11 @@ static inline void DestroyItem8014E9C4(char *item) {
         targetModelTexture = -1;
         MRModel_ReleaseModel(lbl_80559ED4);
         MRModel_ReleaseModel(lbl_80559ED8);
-        MRModel_ReleaseModel(lbl_80559ECC);
+        MRModel_ReleaseModel(sTargetSpinModel);
         MRModel_ReleaseModel(lbl_80559ED0);
         MRModel_ReleaseModel(targetModelHandle);
         lbl_80559ED0 = -1;
-        lbl_80559ECC = -1;
+        sTargetSpinModel = -1;
         targetModelHandle = -1;
     }
     if (item+0x20) releaseTextureRef(*(s32 *)(item+0x20));
@@ -2930,7 +2930,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
     extern u8 lbl_80559FB0;
     extern s32 lbl_8055E258;
     extern s32 targetModelHandle;
-    extern s32 lbl_80559ECC;
+    extern s32 sTargetSpinModel;
     extern s32 lbl_80559ED0;
     extern s32 lbl_80559ED4;
     extern s32 lbl_80559ED8;
@@ -3092,7 +3092,7 @@ extern "C" void *fn_8015011C(void *arg0, void *arg1) {
         }
         targetModelHandle = mrModelCreateFromPath(m2, 1, 0);
         lbl_80559ED0 = mrModelCreateFromPath(m1, 0, 0);
-        lbl_80559ECC = mrModelCreateFromPath(m3, 0, 0);
+        sTargetSpinModel = mrModelCreateFromPath(m3, 0, 0);
         lbl_80559ED4 = mrModelCreateFromPath(strings + 0xC00, 0, 0);
         lbl_80559ED8 = mrModelCreateFromPath(strings + 0xC18, 0, 0);
         targetModelTexture = RegisterTextureByName(strings + 0xC28, 0);
@@ -3888,7 +3888,7 @@ extern void fn_801533E8(void *, f32 *);
 extern void drawTargetModelInstances(void *, s32, s32);
 extern double cos(double);
 extern double sin(double);
-extern s32 lbl_80559ECC;
+extern s32 sTargetSpinModel;
 extern f32 sOnePointTwoFive;
 extern f32 sTwoPi;
 extern void noopGXLightInit(s32 *);
@@ -3940,7 +3940,7 @@ void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
         m[6] = s;
         m[7] = lbl_80561648;
         m[8] = c;
-        MRModel_SetInstanceTransform(lbl_80559ECC, m);
+        MRModel_SetInstanceTransform(sTargetSpinModel, m);
         setLightAmbientColor(state);
         setDrawListColor(context);
         return;
