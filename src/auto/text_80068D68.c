@@ -25515,7 +25515,7 @@ void rfc_sec_check_complete(void *bd_addr, void *p_ref_data, s8 res) {
     rfc_port_sm_execute(p_ref_data, RFC_EVENT_SEC_COMPLETE, &res);
 }
 
-void rfc_port_closed(void *arg0) {
+void rfc_port_closed(void *p_port) {
     /* RFCOMM port close handler: stops the port timer, detaches/clears the port's DLCI from
        its MCB (and tears down the MCB if no DLCIs remain), then notifies the upper layer that
        the RFC port closed (reason 0x13). */
@@ -25523,7 +25523,7 @@ void rfc_port_closed(void *arg0) {
     extern char lbl_80319EB0[];
     register char *messages = lbl_80319EB0;
     register unsigned char *mcb;
-    register unsigned char *port = arg0;
+    register unsigned char *port = p_port;
 
     mcb = *(unsigned char **)(port + 0x6C);
     if (lbl_803C4828[0x414] >= 5) bteLogMsg0(0x90004, messages + 0x68);
