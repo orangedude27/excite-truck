@@ -134,8 +134,8 @@ extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, 
 #pragma cplusplus on
 /* Radial blast: every physics object in the phob grid cells around `origin`
    inside `blastRadius` is pushed away from that point, at a distance-scaled
-   part of `blastStrength`; the object whose owner index is `sourceObject`
-   always takes the full push. Contact points are jittered randomly on the
+   part of `blastStrength`; the phob whose address matches `sourceObject`
+   (compared as a pointer) always takes the full push. Contact points are jittered randomly on the
    object's footprint so the impulse spins it, and each push is submitted as
    external impulse 1001 on `impulseTarget` (the registered owner, or NULL).
    Called by handleBallBodyImpact with a 5-unit, 17500-strength blast. */
