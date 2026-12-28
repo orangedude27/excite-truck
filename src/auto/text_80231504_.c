@@ -252,18 +252,18 @@ static inline s32 fn_80231D84_addEscape(f32 *adv, char *text, f32 x, f32 y, f32 
     *adv = w;
     flag = gCurrentDrawColor;
     if (*text == '\\') {
-        for (i = 0; i < ((Fn80231AF0_Table *)gArtSetRecords)->count; i++) {
-            Fn80231AF0_Entry *e = &((Fn80231AF0_Table *)gArtSetRecords)->entries[i];
-            if (strcollThunk(text + 1, e->name, strlen(e->name)) == 0) {
+        for (i = 0; i < ((ArtSetRecordTable *)gArtSetRecords)->count; i++) {
+            ArtSetRecord *e = &((ArtSetRecordTable *)gArtSetRecords)->records[i];
+            if (strcollThunk(text + 1, e->sequence, strlen(e->sequence)) == 0) {
                 Fn80231D84_Rec *r;
                 f32 extra = f32ZeroAlt;
                 r = &((Fn80231D84_Table *)gPictureDrawQueue)->recs[((Fn80231D84_Table *)gPictureDrawQueue)->count++];
                 r->idx = i;
-                if (e->unkC != 0) {
-                    f32 q = w / getPictureHeight(e->unkC, e->unk10);
+                if (e->artSet != NULL) {
+                    f32 q = w / getPictureHeight((s32)e->artSet, e->artIndex);
                     r->w = w * e->scale;
-                    r->w2 = q * e->scale * getPictureWidth(e->unkC, e->unk10);
-                    extra = e->scale * (e->unk18 * q);
+                    r->w2 = q * e->scale * getPictureWidth((s32)e->artSet, e->artIndex);
+                    extra = e->scale * (e->extraWidth * q);
                 } else {
                     r->w2 = w * e->scale;
                     r->w = w * e->scale;
@@ -275,7 +275,7 @@ static inline s32 fn_80231D84_addEscape(f32 *adv, char *text, f32 x, f32 y, f32 
                 if (adv != 0) {
                     *adv = r->w2 + extra;
                 }
-                return strlen(e->name) + 1;
+                return strlen(e->sequence) + 1;
             }
         }
     }
