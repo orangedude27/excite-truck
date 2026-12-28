@@ -157,7 +157,6 @@ float nodeAlongDistance(float * __restrict dir, float * __restrict point, void *
 }
 #pragma dont_inline off
 
-/* RealName: PathFollower_ResetState. Restore a path follower's sample/tuning fields to defaults: 0.0f throughout and 1.0f at +0x10. */
 /* Restore a path follower's sample and tuning fields to their defaults: 0.0f throughout and 1.0f at +0x10. */ void resetPathFollowerState(Unk_80135278 *follower) {
     float one, zero;
     zero = lbl_80561320;
