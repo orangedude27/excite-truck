@@ -32,7 +32,7 @@ extern s32 lbl_805589D8;
 extern s32 lbl_805589E0;
 extern s32 lbl_805589E4;
 extern f32 sSixHundredFloatConst;
-extern f32 lbl_805601C0;
+extern f32 sFourHundredFloatConst;
 extern double lbl_805601C8;
 extern void flushQueuedDrawing(void);
 extern s32 getLocalizedText(void *);
@@ -354,7 +354,7 @@ void updateReplayOverlay(s32 inputAction) {
             fade = sOneFloatConst - fade;
         }
         slideY = lbl_805601BC;
-        slideX = lbl_805601C0 * fade;
+        slideX = sFourHundredFloatConst * fade;
 
         /* Lazily register the localized Replay:* labels; one flag byte each. */
         if ((s8)lbl_8055D388 == 0) {
