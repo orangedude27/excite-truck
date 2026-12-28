@@ -675,7 +675,7 @@ extern "C" void Erase__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12Li
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 extern "C" void *GetInstance__Q46nw4hbm3snd6detail9AxManagerFv(void);
 extern "C" int AllocVoice__Q46nw4hbm3snd6detail9AxManagerFiiiPFPQ46nw4hbm3snd6detail7AxVoiceQ56nw4hbm3snd6detail7AxVoice14CallbackStatusPv_vPv(int, int, int, void *, void *);
-extern "C" char lbl_80322A30[];
+extern "C" char utLinkListHeader3[];
 extern "C" char utIsEmptyAssertMsg2[];
 extern "C" char utLinkListHeader2[];
 extern "C" char sndChannelNullPtrAssertMsg2[];
@@ -725,7 +725,7 @@ extern "C" void *AllocChannel__Q46nw4hbm3snd6detail7ChannelFiiiPFPQ46nw4hbm3snd6
   {
     if ((*((int *) manager)) == 0)
     {
-      Panic__Q26nw4hbm2dbFPCciPCce(lbl_80322A30, 0x1F1, utIsEmptyAssertMsg2);
+      Panic__Q26nw4hbm2dbFPCciPCce(utLinkListHeader3, 0x1F1, utIsEmptyAssertMsg2);
     }
     channel = *((void **) (manager + 4));
     if (channel == 0)
@@ -846,7 +846,7 @@ extern char utLinkListHeader[];
 extern char sndChannelNullPtrAssertMsg2[];
 extern char utLinkListHeader2[];
 extern char utIsEmptyAssertMsg2[];
-extern char lbl_80322A30[];
+extern char utLinkListHeader3[];
 extern char lbl_80322AB4[];
 extern char lbl_80322AD8[];
 extern char lbl_8040EC78[];
@@ -864,7 +864,7 @@ extern char utLinkListHeader[];
 extern char sndChannelNullPtrAssertMsg2[];
 extern char utLinkListHeader2[];
 extern char utIsEmptyAssertMsg2[];
-extern char lbl_80322A30[];
+extern char utLinkListHeader3[];
 extern char lbl_80322AB4[];
 extern char lbl_80322AD8[];
 extern char lbl_8040EC78[];
