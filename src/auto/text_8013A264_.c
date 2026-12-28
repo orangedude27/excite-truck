@@ -107,9 +107,9 @@ extern char sKeyMoveout;   /* "moveout" */
 extern char sKeyPassout;   /* "passout" */
 extern char sPluralS;   /* "s" -- plural for the log message above */
 extern char sPluralNone;   /* "" */
-extern f32 sAiDefaultOne, lbl_8056141C, lbl_80561420; /* default parameter values */
+extern f32 sAiDefaultOne, sAiDefaultChecks, lbl_80561420; /* default parameter values */
 #define AI_DEFAULT_ONE          sAiDefaultOne /* 1.0 -- default of every factor */
-#define AI_DEFAULT_CHECKS       lbl_8056141C /* 10.0 */
+#define AI_DEFAULT_CHECKS       sAiDefaultChecks /* 10.0 */
 #define AI_DEFAULT_ON_T         lbl_80561420 /* 3.0 */
 extern f32 lbl_80561424, lbl_80561428, lbl_8056142C; /* track max, track min and blend time for a section wrapping the end */
 #define AI_LON_MAX              lbl_80561424 /* 10000.0 -- end of a wrapping entry's section */
