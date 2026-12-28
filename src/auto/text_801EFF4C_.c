@@ -326,7 +326,7 @@ extern int sLodValueFmt;
 extern float sNullF;
 extern char sBadLodEntryMsg[];
 
-extern int lbl_8055B0E0;
+extern int sBaseKey;
 extern int lbl_8055B0E8;
 extern int lbl_80562F20;
 extern int lbl_80562F24;
@@ -341,7 +341,7 @@ extern char lbl_8033A3F0[];
 #define wheelmod_fmt_one_side (strings + 0x6C) /* "%s1%s.mod"  -> "wheel1L.mod" */
 #define wheelmod_key_slow_remap (strings + 0x78) /* "slow_remap": list of models to remap */
 #define wheelmod_key_fast_remap (strings + 0x84) /* "fast_remap" */
-#define wheelmod_base_key lbl_8055B0E0    /* .sdata: "base", the resource's name-stem value */
+#define wheelmod_base_key sBaseKey    /* .sdata: "base", the resource's name-stem value */
 #define wheelmod_fmt_one lbl_8055B0E8     /* .sdata: "%s1.mod"   -> "wheel1.mod"  */
 #define wheelmod_label_left ((const char *)lbl_80562F20)  /* .sdata2: pointer to "L" */
 #define wheelmod_label_right ((const char *)lbl_80562F24) /* .sdata2: pointer to "R" */
