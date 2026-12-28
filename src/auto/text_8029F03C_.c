@@ -1104,7 +1104,7 @@ int handleEffectEvent(EffectEventParams *request) {
     ((int *)&params)[4] = w4;
     ((int *)&params)[5] = w5;
     params.spawnKind = (unsigned)spawnKind;
-    params.unk_0x1C = effectId;
+    params.effectId = effectId;
     if (effectDef) {
         for (burstIndex = 0; burstIndex < *(int *)(effectDef + 0x50); burstIndex++) {
             if (effectDef[0x60] != 0) emitEffectParticles(effectDef, &params);
