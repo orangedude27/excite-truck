@@ -1,4 +1,10 @@
-//   Latest session log: fn_80181498 renamed getDriverSteeringValue (DriverInterface
+//   Latest session log: getDriverSteeringValue readability finished via guarded edits
+//   (local layout class Callback->DriverVTable, slot f21->isSteeringActive) and
+//   text_8017EB68_.c comment/extern tidy: removed ~15 stale duplicate block comments
+//   and the trailing duplicate extern block (all matches verified, file 2123->2084
+//   lines). Release/readable-flag still blocked by the tools bug; lease expires on
+//   its own. fn_80128668 identity unverifiable (assembly tools stripped) - left as-is.
+//   Previous log: fn_80181498 renamed getDriverSteeringValue (DriverInterface
 //   vtable slot f1) and made source-readable via guarded edits (all matches kept;
 //   docs page player-driver-interface-di718-control-values-and-steering); its
 //   readable flag could not be recorded (tools bug) — see OPEN ITEMS below.
