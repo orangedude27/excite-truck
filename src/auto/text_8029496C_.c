@@ -742,7 +742,12 @@ void addTruckLight(void *queue, int light, const float *pos, unsigned int rgba, 
 #pragma processor 750
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void addTruckLightByName(void *self, int a, int b, const Vec80295 *input, int unused, float *pos, float size) {
+/* Looks one of a truck's lights up by name and queues it.  queryCarEffectItemValue
+ * resolves the light id from the car-effect table entry; if that entry owns a scene
+ * object of the light's name, the light's "color", "rad", "width", "height" and
+ * "light_type" properties are read off the object, otherwise the passed-in colour and
+ * a uniform size are used.  The colour is packed RGBA and appended via addTruckLight. */
+extern "C" void addTruckLightByName(void *truck, int effectEntry, int lightName, const Vec80295 *color, int unusedLightType, float *pos, float size) {
     class Props {
     public:
         virtual void v0();
@@ -759,18 +764,18 @@ extern "C" void addTruckLightByName(void *self, int a, int b, const Vec80295 *in
         virtual void v11();
         virtual Vec80295 getVec(char *name, Vec80295 def);
     };
-    Vec80295 col = { input->x, input->y, input->z };
+    Vec80295 col = { color->x, color->y, color->z };
     int id;
     unsigned int packed;
     int extra;
     float base, sx, sy;
     Props *obj;
-    if (queryCarEffectItemValue(a,b,&id)) {
-        if (sceneObjectMatchesName(a,b)) {
+    if (queryCarEffectItemValue(effectEntry,lightName,&id)) {
+        if (sceneObjectMatchesName(effectEntry,lightName)) {
             Vec80295 result;
             unsigned char r,g,bl;
             int t;
-            obj = (Props *)getSceneObjectByName(a,b);
+            obj = (Props *)getSceneObjectByName(effectEntry,lightName);
             result = obj->getVec(propColorName,col);
             t=(int)(float255*result.z); t=t>0?t:0; bl=(t<255?t:255);
             t=(int)(float255*result.y); t=t>0?t:0; g=(t<255?t:255);
@@ -791,7 +796,7 @@ extern "C" void addTruckLightByName(void *self, int a, int b, const Vec80295 *in
             packed=bl | ((g << 8) | (0xFF000000U | (r << 16)));
             sx=size; sy=size; extra=0;
         }
-        addTruckLight(self,id,pos,packed,extra,sx,sy);
+        addTruckLight(truck,id,pos,packed,extra,sx,sy);
     }
 }
 #pragma pop
