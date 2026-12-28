@@ -1861,7 +1861,7 @@ void setDriverInterfaceBaseVtable(void **vtableSlot) {
 
 }
 
-/* Empty virtual method of the base DriverInterface: slot +0x7C of the all-null base vtable lbl_80331EFC, a no-op default next to the stubs at +0x74 and +0x78 and before the deleting destructor at +0x80. */ void noopStub80181440(void) {
+/* Empty virtual method of the base DriverInterface: slot +0x7C of the all-null base vtable lbl_80331EFC, a no-op default next to the stubs at +0x74 and +0x78 and before the deleting destructor at +0x80. */ void driverInterfaceBaseNoopVirtual7C(void) {
 }
 
 /* Return the driver interface's sound id (soundId at +0x34C, derived from its AX stack head). */ int getDriverSoundId(void *driver) { return DRIVER(driver)->soundId; }
