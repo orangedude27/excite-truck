@@ -272,7 +272,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
     return this_;
 }
 #pragma pop
-extern const char lbl_80320580[];
+extern const char sAssertMsgPointerMustNotBeNull[];
 extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *, s32);
 extern "C" void __array_delete(void *, void *, s32, s32);
 extern f32 sFltZero;
@@ -300,7 +300,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt7TextBoxFv(void *arg0, s32 arg1) {
         FontFlags *flags = (FontFlags *)(self + 0xFD);
         if (flags->ownsFont) {
             if (*(void **)(self + 0xE0) == 0)
-                ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x307, lbl_80320580);
+                ((void (*)(const char *, s32, const char *, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileNameLytTextBox, 0x307, sAssertMsgPointerMustNotBeNull);
             ((OwnedFont *)*(void **)(self + 0xE0))->destroy(-1);
             MEMFreeToAllocator(lbl_8055DDF0, *(void **)(self + 0xE0));
             flags->ownsFont = 0;

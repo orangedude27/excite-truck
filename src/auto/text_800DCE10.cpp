@@ -137,7 +137,7 @@ extern "C" s32 SetResource__Q36nw4hbm2ut7ResFontFPv(void *, void *);
 #pragma small_data off
 
 #pragma pop
-extern const char lbl_80320580[];
+extern const char sAssertMsgPointerMustNotBeNull[];
 extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *, s32);
 extern "C" void __array_delete(void *, void *, s32, s32);
 extern f32 sFltZero;
