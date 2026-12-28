@@ -334,10 +334,7 @@ Channel* Channel::AllocChannel(int channels, int voices, int priority, ChannelCa
 
     Channel* channel = ChannelManager::GetInstance().Alloc();
     if (channel == NULL) {
-        if (channel == NULL) {
-            NW4HBMWarningMessage_Line(512, "Channel Allocation failed!");
-        }
-
+        NW4HBMWarningMessage_Line(512, "Channel Allocation failed!");
         return NULL;
     }
 
