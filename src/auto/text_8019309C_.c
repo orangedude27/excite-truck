@@ -26,7 +26,7 @@ extern const float lbl_80562208;
 typedef struct { void *a; float b; int c; } Samp80194FD0;
 extern void *getRegisteredObject();
 extern int readProxPairDelta(void *, int, float *);
-extern float lbl_805621C0, lbl_805621F0, lbl_805621F4, lbl_805621F8, lbl_805621FC, lbl_80562200, lbl_80562160, lbl_8056216C;
+extern float lbl_805621C0, lbl_805621F0, lbl_805621F4, lbl_805621F8, lbl_805621FC, lbl_80562200, sTuning444, lbl_8056216C;
 extern float carBoostMinDistSq, carBoostBase, carBoostScale, carBoostSide;
 extern unsigned int s_optionFlags;
 extern int defaultProxer;
@@ -370,7 +370,7 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
     extern float PSVECDotProduct(const void *, const void *);
     extern float PSVECMag(const void *);
     extern float gLevelMax, gLevelMin, lbl_80562148, lbl_8056215C;
-    extern float lbl_80562160, lbl_80562164, lbl_8056216C;
+    extern float sTuning444, lbl_80562164, lbl_8056216C;
     extern float lbl_80562170, lbl_80562174;
     struct Vec { float x, y, z; };
     char *other = (char *)otherObj, *owner = (char *)ownerObj;
@@ -385,7 +385,7 @@ void fn_8019330C(void *arg0, void *arg1, const void *arg2) {
             delta[2] = *(float *)(other + 0x68) - *(float *)(vehicle + 0x68);
             if (PSVECDotProduct(delta, *(char **)(owner + 0x294) + 0x54) > gLevelMin) {
                 value = PSVECDotProduct(other + 0x118, other + 0x54);
-                if (value > lbl_80562160 && (float)__fabs(PSVECDotProduct(other + 0x118, other + 0x3C) / value) > lbl_80562164)
+                if (value > sTuning444 && (float)__fabs(PSVECDotProduct(other + 0x118, other + 0x3C) / value) > lbl_80562164)
                     *(float *)(owner + 0x2A8) += lbl_80562168;
             }
         }
@@ -635,7 +635,7 @@ extern float getGreenFlagTimeRemaining(void);
 extern void Deity_setupPcarSlot(int);
 extern void Deity_startPathFollow(int);
 extern void fn_80195D80(void *, float);
-extern float sCurrentGameTime, gLevelMax, gLevelMin, lbl_8056215C, lbl_80562160, lbl_80562180;
+extern float sCurrentGameTime, gLevelMax, gLevelMin, lbl_8056215C, sTuning444, lbl_80562180;
 extern float lbl_805621A0, lbl_805621A4, lbl_805621A8, lbl_805621AC;
 extern int gFrameCount;
 extern unsigned char lbl_8055E574;
@@ -1277,7 +1277,7 @@ extern void *getDeitySlot(int);
 extern float getAIGapDistance(void);
 extern float PSQUATMultiply(void *, void *);
 extern void dotAxisWithPointOffset(void *, float *, float *);
-extern float lbl_8055A48C, gLevelMax, gLevelMin, lbl_80562160;
+extern float lbl_8055A48C, gLevelMax, gLevelMin, sTuning444;
 extern float lbl_80562174, lbl_80562184, lbl_805621D8, lbl_805621DC;
 extern double lbl_805621C8;
 extern float lbl_805621E0, lbl_805621E4, lbl_805621E8, lbl_805621EC;
@@ -1356,9 +1356,9 @@ extern "C" void computeAIDriverControls(char *driver, float *out) {
             float amount = gLevelMax;
             amount = (amount < ratio) ? amount : ratio;
             amount = (amount > gLevelMin) ? amount : gLevelMin;
-            out[2] = rateScale + amount * ((lbl_80562160 + rateScale) - rateScale);
+            out[2] = rateScale + amount * ((sTuning444 + rateScale) - rateScale);
         } else {
-            float base = rateScale - lbl_80562160;
+            float base = rateScale - sTuning444;
             float ratio;
             float amount;
             base = (gLevelMin > base) ? gLevelMin : base;
@@ -2655,7 +2655,7 @@ extern "C" void fn_8019684C(void) {
     fn_8019684C();
 }
 
-extern float lbl_80562160, lbl_805621A4, sStuckPushForce, sStalledPushForce;
+extern float sTuning444, lbl_805621A4, sStuckPushForce, sStalledPushForce;
 extern float sStuckPhaseLimits[2];
 extern void applyForceAtPoint(void *, float *, void *, float);
 extern void setCarGearDir(void *, int);
@@ -2750,11 +2750,11 @@ void updateStuckDriverState(void *driver)
     setCarGearDir(*((void **) (((char *) driver) + 0x294)), -1);
     setTruckBrakeValue(*((int *) (((char *) driver) + 0x294)), gLevelMin);
     setTruckFloat25E8(*((int *) (((char *) driver) + 0x294)), gLevelMax);
-    if (((float) __fabs(*((float *) (((char *) driver) + 0x270)))) < lbl_80562160)
+    if (((float) __fabs(*((float *) (((char *) driver) + 0x270)))) < sTuning444)
     {
       setTruckSteeringField25E0(*((int *) (((char *) driver) + 0x294)), gLevelMax);
     }
-    if ((*((float *) (((char *) driver) + 0x270))) < lbl_80562160)
+    if ((*((float *) (((char *) driver) + 0x270))) < sTuning444)
     {
       setTruckFloat25E8(*((int *) (((char *) driver) + 0x294)), gLevelMin);
       {
@@ -3132,7 +3132,7 @@ extern int getAutomationFlag5C(int);
 extern int fn_8015FBCC(void *, float *, int, int, float, float);
 extern float computeSteeringDot(float *, float *, void *);
 typedef struct { float x, y; } Vec2_801973FC;
-extern float lbl_80562160, lbl_8056222C, lbl_80562268, lbl_8056226C;
+extern float sTuning444, lbl_8056222C, lbl_80562268, lbl_8056226C;
 #pragma processor 750
 /* Steer the output 2D vector from the object's XY direction when its speed exceeds the entry threshold: normalize, project, blend and set state flags. */
 void steerAIDriverOutputVector(void *state, float *out) {
@@ -3417,9 +3417,9 @@ int considerMovingTruckTarget(void *driver, void *candidate) {
     float distance;
     float bound;
     float limit;
-    /* Shared tuning constants: lbl_80562160 = 4.44444f, lbl_80562170 = 2.22222f,
+    /* Shared tuning constants: sTuning444 = 4.44444f, lbl_80562170 = 2.22222f,
        lbl_80562184 = 5.0f (also used as TILT_SCALE elsewhere in this file). */
-    extern float lbl_80562160, lbl_80562170, lbl_80562184;
+    extern float sTuning444, lbl_80562170, lbl_80562184;
     extern float predictTruckFutureX(void *);
     extern double __fabs(double);
     extern void recordTruckTargetHit(void *, int, float, float, float);
@@ -3428,7 +3428,7 @@ int considerMovingTruckTarget(void *driver, void *candidate) {
     allow = 1;
     offset = -*(float *)((char *)candidate + 0x10);
     candidateId = *(int *)((char *)candidate + 0x18);
-    if (!(offset > lbl_80562160)) {
+    if (!(offset > sTuning444)) {
         valid = 0;
         if (candidateId == *(int *)((char *)driver + 0x114) && offset > lbl_80562170)
             valid = 1;
@@ -3992,7 +3992,7 @@ void fn_80198530(AIDriver *o)
       o->throttleHoldFrames = c - 1;
       if (c2 > 10)
       {
-        float v2 = (o->maxSlotCount < lbl_80562174) ? (lbl_8056229C) : (lbl_80562160);
+        float v2 = (o->maxSlotCount < lbl_80562174) ? (lbl_8056229C) : (sTuning444);
         if ((o->input28 - o->speed) < v2)
         {
           throttle = 0.0f;
