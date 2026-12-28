@@ -309,11 +309,10 @@ void updateBallBodyTriggerThunk(void *child) {
 #pragma push
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-int initDriverSystem(void) {
+/* Initialize global player/object state slots and run startup setup. */ int initDriverSystem(void) {
     int zeroValue;
     int oneValue;
 
-    /* Initialize global player/object state slots and run startup setup. */
     zeroValue = 0;
     oneValue = 1;
     driverUpdateSuspended = zeroValue;
