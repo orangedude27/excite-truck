@@ -1126,7 +1126,7 @@ s32 arrayElementCount(void *header) {
 
 extern float dotDirectionWithOffset(void *, void *, void *);
 extern float vec2CrossZ(void *, void *, void *);
-extern float sSpectrumBinScale, lbl_805617D4, lbl_805617DC, lbl_805617E8, sSpectrumWidth, lbl_80561828;
+extern float sSpectrumBinScale, lbl_805617D4, lbl_805617DC, lbl_805617E8, sSpectrumWidth, sSpectrumBinTotal;
 #pragma push
 #pragma processor 750
 #pragma opt_common_subs off
@@ -1172,24 +1172,24 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
             t = ((pos - h) - low) / (high - low);
             t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
             t = (t > lbl_805617D4) ? t : lbl_805617D4;
-            first = (int) (lbl_805617D4 + t * lbl_80561828);
+            first = (int) (lbl_805617D4 + t * sSpectrumBinTotal);
             t = ((sSpectrumBinScale + (pos + *(float *) (src + 0xC))) - (-sSpectrumWidth * lbl_805617DC)) / ((sSpectrumWidth * lbl_805617DC) - (-sSpectrumWidth * lbl_805617DC));
             t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
             t = (t > lbl_805617D4) ? t : lbl_805617D4;
-            last = (int) (lbl_805617D4 + t * lbl_80561828);
+            last = (int) (lbl_805617D4 + t * sSpectrumBinTotal);
             break;
           case 2:
             first = 0;
             t = ((pos + sSpectrumBinScale) - low) / (high - low);
             t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
             t = (t > lbl_805617D4) ? t : lbl_805617D4;
-            last = (int) (lbl_805617D4 + t * lbl_80561828);
+            last = (int) (lbl_805617D4 + t * sSpectrumBinTotal);
             break;
           case 1:
             t = (pos - low) / (high - low);
             t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
             t = (t > lbl_805617D4) ? t : lbl_805617D4;
-            first = (int) (lbl_805617D4 + t * lbl_80561828);
+            first = (int) (lbl_805617D4 + t * sSpectrumBinTotal);
             last = 0x40;
             break;
           default:
