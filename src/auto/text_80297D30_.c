@@ -4,7 +4,7 @@
 extern char sStaticDtorRecord55F798[4];
 extern float s_piQuarter;
 extern const float piQuarterConst;
-void fn_8000D838(void *);
+extern void fn_8000D838(void *queue);
 #pragma push
 #pragma scheduling on
 #pragma opt_propagation off
