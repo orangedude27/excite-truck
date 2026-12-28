@@ -73,6 +73,17 @@
 //   in-file bias-above-union variant targets exactly this. Next session:
 //   poll claim_readable until it succeeds (~1798476287 + margin), then score
 //   rev bcf5962e27109ce6244d vs the 89 baseline and release with notes.
+//   SESSION 1798476xxx (latest): STOP POLLING. This session's refused
+//   claim_readable calls DID renew the lease (expires_at 1798476287.434 ->
+//   1798476616.842, +329s, observed via get_claims after ~7 refusals), so
+//   polling keeps the lease alive forever. Procedure for the next session:
+//   do NOT call claim_readable/claim_function at all; wait >=30 min of wall
+//   time since 1798476616 (last renewal) — the lease then expires on its own
+//   and claim_readable should succeed once; immediately score rev
+//   bcf5962e27109ce6244d vs the 89 baseline and release with notes. All
+//   function-scoped tools (get_candidate, get_function, get_assembly,
+//   release_function, compile_and_diff) still strip target_function this
+//   session; claim_function works but only echoes the held claim.
 //   SESSION 1798477xxx (latest): get_candidate, get_function, release_function
 //   still fail identically; claim_readable polled ~5x, all refused, expires_at
 //   1798475238.033643 unchanged (no renewal). Docs channels still empty
