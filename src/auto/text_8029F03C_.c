@@ -630,7 +630,7 @@ done:
     entry = *(unsigned char **)allocator + allocator[1]++ * 0x34;
     idCursor = tableCursor;
     for (i = 0; i < gEmitterNameCount; i++) {
-        if (strcmp(tableCursor, obj->name(lbl_8055CB50)) == 0)
+        if (strcmp(tableCursor, obj->name(kPropScriptName)) == 0)
             foundId = *(int *)(idCursor + 0x20);
         tableCursor += 0x24;
         idCursor += 0x24;
