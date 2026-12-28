@@ -1234,9 +1234,9 @@ void btm_process_inq_complete(UINT8 status)
 	}
 }
 
+/* Empty in the original ROM build (the function exists but has no body there). */
 void btm_inq_check_ageing(void)
 {
-	/* ... */
 }
 
 tBTM_STATUS btm_initiate_rem_name(BD_ADDR remote_bda, tBTM_INQ_INFO *p_cur,
