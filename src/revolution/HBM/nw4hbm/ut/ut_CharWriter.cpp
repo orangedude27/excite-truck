@@ -353,6 +353,8 @@ void CharWriter::UpdateVertexColor() {
     mVertexColor.rd.a = mVertexColor.rd.a * mAlpha / 255;
 }
 
+// Sets up the vertex format for text quads: XYZ f32 position, RGBA8 color and
+// U16 texture coordinates with 15-bit fractional part.
 void CharWriter::SetupVertexFormat() {
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
     GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
