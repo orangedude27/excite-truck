@@ -610,32 +610,29 @@ extern "C" void claimWallContact(void *contactPtr, unsigned int wallKey, void *c
 }
 #pragma opt_dead_assignments off
 extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
+    struct LocalCar {
+        char pad0[0x270C];
+        void *subobj;
+        char pad1[0x2724 - 0x2710];
+        WallContact contacts[8];
+    };
+    LocalCar *car = (LocalCar *)arg0;
     float values[3];
-    int count;
-    unsigned short i;
-    void *slot = (char *)arg0 + 0x2724;
-    void *candidate = 0;
-    void *other = 0;
-    void *record = arg0;
+    WallContact *candidate = 0;
+    WallContact *other = 0;
+    unsigned int wall;
+    int i;
 
-    for (i = 0; i < 4; i++) {
-        if ((*(int *)((char *)record + 0x2744)) != 0 && (unsigned int)(*(int *)((char *)record + 0x2744)) != key)
-            other = slot;
-        if (candidate == 0 || *(unsigned int *)((char *)candidate + 0x20) != key) {
-            if ((unsigned int)(*(int *)((char *)record + 0x2744)) == key || (*(int *)((char *)record + 0x2744)) == 0)
-                candidate = slot;
+    for (i = 0; i < 8; i++) {
+        wall = car->contacts[i].wall;
+        if (wall != 0 && wall != key) {
+            other = &car->contacts[i];
         }
-
-        slot = (char *)slot + 0x24;
-        if ((*(int *)((char *)record + 0x2768)) != 0 && (unsigned int)(*(int *)((char *)record + 0x2768)) != key)
-            other = slot;
-        if (candidate == 0 || *(unsigned int *)((char *)candidate + 0x20) != key) {
-            if ((unsigned int)(*(int *)((char *)record + 0x2768)) == key || (*(int *)((char *)record + 0x2768)) == 0)
-                candidate = slot;
+        if (candidate == 0 || candidate->wall != key) {
+            if (wall == key || wall == 0) {
+                candidate = &car->contacts[i];
+            }
         }
-
-        slot = (char *)slot + 0x24;
-        record = (char *)record + 0x48;
     }
 
     if (candidate != 0) {
@@ -655,7 +652,7 @@ extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
             virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
             virtual void f12(float *, float *, int, int);
         };
-        Obj *obj = (Obj *)*(void **)((char *)arg0 + 0x270C);
+        Obj *obj = (Obj *)car->subobj;
         obj->f12(values, values, 0x3EA, 0);
     }
 }
