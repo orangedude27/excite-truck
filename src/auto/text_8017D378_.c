@@ -132,7 +132,7 @@ extern float lbl_80561BF0, floatOnePointZero, lbl_80561BF8, lbl_80561BFC, lbl_80
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-extern "C" void fn_8017D404(float *pos, int target, float radius, float strength, int arg2) {
+extern "C" void applyRadialBlastAtPoint(float *pos, int target, float radius, float strength, int arg2) {
     struct V { virtual int a0(); virtual int a1(); virtual int a2(); virtual int a3(); virtual int a4(); virtual int a5(); virtual int a6(); virtual int a7(); virtual int a8(); virtual int a9(); virtual int a10(); virtual int a11(); virtual int a12(); virtual int a13(); virtual int test(); };
     void **lists[5];
     float diff[3], contact[3], impulse[3];
@@ -395,7 +395,7 @@ void resetBallBody(BallBody *body) {
     body->placed = 0;
 }
 
-extern void fn_8017D404(float *, int, float, float, int);
+extern void applyRadialBlastAtPoint(float *, int, float, float, int);
 /* On a ball-body impact, validate placement/enabled state and game flags, record the body's position and velocity in an EFX event, apply a radial blast near the body, update the attached effect objects, then detach the body for repositioning and forward the event to the base handler. */ void handleBallBodyImpact(void *body, int arg1, int arg2, int impactType, int sourceId) {
     extern int s_optionFlags;
     extern float floatOnePointZero, lbl_80561C10, lbl_80561C14;
@@ -435,7 +435,7 @@ extern void fn_8017D404(float *, int, float, float, int);
     savedState[4] = *(float *)(bodyBytes + 0x11C);
     savedState[5] = *(float *)(bodyBytes + 0x120);
     appendObjectEventRecord(8, savedState, 0x18);
-    fn_8017D404((float *)(bodyBytes + 0x60), sourceId,
+    applyRadialBlastAtPoint((float *)(bodyBytes + 0x60), sourceId,
                 lbl_80561C10, lbl_80561C14, *(int *)(bodyBytes + 0x1F8));
 
     effect = *(void **)(bodyBytes + 0x21C);
