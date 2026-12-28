@@ -22131,7 +22131,7 @@ void PORT_PortNegCnf(void *p_mcb, u8 dlci, void *p_pars, u16 result) {
 
 extern int port_get_signal_changes();
 extern char portControlIndStr[];
-extern char lbl_803193F0[];
+extern char portControlIndSignalsStr[];
 /* Handle an RFCOMM modem/control signal indication for a port and dispatch any resulting events to its callback. */
 void PORT_ControlInd(void *rfcommMcb, u8 dlci, u8 *params) {
     void *portCb;
@@ -22170,7 +22170,7 @@ void PORT_ControlInd(void *rfcommMcb, u8 dlci, u8 *params) {
         if (lbl_803C4828[0x414] >= 4) {
             signalState = *((u8 *)portCb + 0x5F);
             ((void (*)(u32, void *, u8, u8, u8, u8))bteLogMsg4)(
-                0x90003, lbl_803193F0,
+                0x90003, portControlIndSignalsStr,
                 (signalState & 1) ? 1 : 0,
                 (signalState & 2) ? 1 : 0,
                 (signalState & 4) ? 1 : 0,

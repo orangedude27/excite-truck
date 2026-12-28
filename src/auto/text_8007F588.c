@@ -4613,7 +4613,7 @@ extern void RFCOMM_ControlReq(void *, u8, void *);
 
 extern int port_get_signal_changes();
 extern char portControlIndStr[];
-extern char lbl_803193F0[];
+extern char portControlIndSignalsStr[];
 
 extern void PORT_LineStatusInd(void *mcb, u8 dlci, u8 line_status);
 
