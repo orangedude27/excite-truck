@@ -90,7 +90,7 @@ extern f32 sAiKeyStrings[]; /* "pushpass_factor", "moveout_factor", "push_sensit
 #define AI_FMT_EXCEPTIONS       0x68 /* "ai: track has %d ai-exception%s" */
 
 /* The same kind of keys, held in small data instead of that block. */
-#define AI_KEY_CHECKS           (&lbl_80559C60) /* "checks" */
+#define AI_KEY_CHECKS           (&sKeyChecks) /* "checks" */
 #define AI_KEY_ON_LON           (&lbl_80559C68) /* "on_lon" */
 #define AI_KEY_OFF_LON          (&lbl_80559C70) /* "off_lon" */
 #define AI_KEY_ON_T             (&lbl_80559C78) /* "on_t" */
@@ -99,7 +99,7 @@ extern f32 sAiKeyStrings[]; /* "pushpass_factor", "moveout_factor", "push_sensit
 #define AI_PLURAL_S             (&lbl_80559C90) /* "s" -- for the log message above */
 #define AI_PLURAL_NONE          (&lbl_80559C94) /* "" */
 
-extern f32 lbl_80559C60;    /* "checks" -- a key string */
+extern f32 sKeyChecks;    /* "checks" -- a key string */
 extern char lbl_80559C68;   /* "on_lon" */
 extern char lbl_80559C70;   /* "off_lon" */
 extern char lbl_80559C78;   /* "on_t" */
@@ -127,7 +127,7 @@ void *initLineBlocks(void *arg0) {
     cfg->params.passout = ((f32 (*)(const char *, f32))getAiConfigFloat)(sPushPassFactor, 1.0f);
     cfg->params.moveout = ((f32 (*)(const char *, f32))getAiConfigFloat)(sMoveoutFactor, 1.0f);
     cfg->params.pushSensitivity = ((f32 (*)(const char *, f32))getAiConfigFloat)(sPushSensitivity, 1.0f);
-    cfg->params.checks = ((f32 (*)(const char *, f32))getAiConfigFloat)((const char *)&lbl_80559C60, 10.0f);
+    cfg->params.checks = ((f32 (*)(const char *, f32))getAiConfigFloat)((const char *)&sKeyChecks, 10.0f);
     cfg->params.lookahead = 1.0f;
     cfg->params.landing = 1.0f;
     cfg->params.onT = 3.0f;
