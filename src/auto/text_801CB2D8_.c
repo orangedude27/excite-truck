@@ -549,7 +549,7 @@ extern void advanceAnimPlayer(s32);
 extern f32 sRevealStep;
 extern f32 sRevealGain;
 extern f32 sNeg19Float;
-extern f32 lbl_805629F0;
+extern f32 sThreeFloat;
 extern f32 lbl_805629F4;
 extern f32 lbl_805629F8;
 extern f32 lbl_80562A00;
@@ -699,7 +699,7 @@ void fillResultPanelText(void *panel, void *statKey) {
     if (valid) {
         f32 a = sStatOneFloat + sRevealGain * *(f32 *)(obj + 4);
         f32 b = sNeg19Float * *(f32 *)(obj + 4);
-        f32 c = lbl_805629F0 * *(f32 *)(obj + 4);
+        f32 c = sThreeFloat * *(f32 *)(obj + 4);
         f32 d = lbl_805629F4 * *(f32 *)(obj + 4);
         f32 g = lbl_805629F8;
         *(f32 *)(obj + 0x2CC) = b;
@@ -1211,7 +1211,7 @@ extern "C" void destroyStatHandler(void) {
 #pragma scheduling on
 #pragma cplusplus reset
 extern char lbl_80337CA0[];
-extern f32 lbl_805629F0;
+extern f32 sThreeFloat;
 extern f32 lbl_80562A0C;
 #pragma push
 #pragma dont_inline on
@@ -1708,7 +1708,7 @@ done:
 #pragma cplusplus reset
 #pragma pop
 
-extern f32 sStatOneFloat, lbl_805629F0, lbl_805629FC, lbl_80562A10, lbl_80562A14, lbl_80562A18;
+extern f32 sStatOneFloat, sThreeFloat, lbl_805629FC, lbl_80562A10, lbl_80562A14, lbl_80562A18;
 extern s32 lbl_802F9930[3];
 __declspec(section ".sdata") extern char lbl_8055AB38[];
 extern f32 readFrameTime(void);
@@ -1785,7 +1785,7 @@ render_item:
         record0 = (DataA *)fn_801CD970_v3(*(void **)((char *)manager + 0x40), strings + 0x310);
         if (record0 != 0) {
             value = *(f32 *)((char *)item + 4);
-            value = (value < lbl_80562A0C) ? value : (lbl_805629F0 - value);
+            value = (value < lbl_80562A0C) ? value : (sThreeFloat - value);
             blend = record0->field10 + (lbl_80562A18 - (record0->field4 + record0->field10));
             
             clamp = sStatOneFloat;
