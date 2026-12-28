@@ -520,7 +520,7 @@ extern "C" void updateDrawListActiveFlag(unsigned int, int, float, float, float,
 extern "C" void DrawList_endMeshPass(void);
 extern "C" void DrawList_RestoreNormalMode(void);
 extern "C" int gAirStreamTextureId, lbl_8055CC70, lbl_8055CC74, lbl_8055CC78;
-extern "C" float lbl_8055CC6C;
+extern "C" float sTrailAlphaScale;
 extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
     f32 __repair_pin_1 = 255.0f; f32 __repair_pin_0 = 0.125f;
     struct LocalHelper {
@@ -561,7 +561,7 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
             g = lbl_8055CC78;
             b = lbl_8055CC74;
             t = (float)n * (__repair_pin_0 = 0.125f);
-            falpha = lbl_8055CC6C * (t * ((__repair_pin_1 = 255.0f) * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
+            falpha = sTrailAlphaScale * (t * ((__repair_pin_1 = 255.0f) * (*(float *)((char *)arg1 + 0xCC) * *(float *)((char *)arg1 + 0xD0))));
             alpha = LocalHelper::roundInt(falpha);
             color = LocalHelper::packColor(alpha, r, g, b);
             updateDrawListActiveFlag(color, 1, sp8, spC, sp10, (i % 2) ? 0.0f : 1.0f, baseV - t);
