@@ -1193,7 +1193,11 @@ void beginQuadDrawBatch(void) {
     }
 }
 #pragma scheduling on
-void queueHorizontalLabelBorder(f32 farg0, f32 farg1, f32 farg2) {
+/* Queue a horizontal label-border strip pair: a white quad (x, y, stripWidth,
+   table height from lbl_802ED758[3]) followed by a black shadow quad offset
+   (+1, -1) with the height from lbl_802ED770[3], appended to the queued-quad
+   buffer used by drawUiLabel. */
+void queueHorizontalLabelBorder(f32 x, f32 y, f32 stripWidth) {
     volatile s32 sp34, sp30;
     volatile f32 sp2C, sp28, sp24, sp20;
     volatile s32 sp1C, sp18;
@@ -1212,17 +1216,17 @@ void queueHorizontalLabelBorder(f32 farg0, f32 farg1, f32 farg2) {
         u32 *temp2;
         offset = index * 0x18;
         temp_f0 = *(volatile f32 *)&gFloatOne;
-        temp_f8 = (f32)(double)farg0;
+        temp_f8 = (f32)(double)x;
         temp = *(volatile s32 *)&sHudColorWhite64;
         value488 = *(volatile s32 *)&sHudColorBlack64;
         value484 = temp;
         base = gQueuedQuadEntries;
-        temp_f7 = (f32)(double)farg1;
+        temp_f7 = (f32)(double)y;
         temp2 = (u32 *)&lbl_802ED758;
         configA = temp2;
-        temp_f6 = (f32)(double)farg2;
-        temp_f5 = temp_f0 + farg0;
-        temp_f4 = farg1 - temp_f0;
+        temp_f6 = (f32)(double)stripWidth;
+        temp_f5 = temp_f0 + x;
+        temp_f4 = y - temp_f0;
         current = (Unk0x18 *)((u8 *)base + offset);
         word = configA[3];
         current->unk_0x00 = temp_f8;
@@ -1258,14 +1262,14 @@ void queueHorizontalLabelBorder(f32 farg0, f32 farg1, f32 farg2) {
         *(volatile u32 *)&spC = b1;
         *(volatile u32 *)&sp10 = b2;
         following->unk_0x10 = value488;
-        sp20 = farg0;
-        sp24 = farg1;
-        sp28 = farg2;
+        sp20 = x;
+        sp24 = y;
+        sp28 = stripWidth;
         sp30 = value484;
         sp34 = value484;
         sp8 = temp_f5;
         spC = temp_f4;
-        sp10 = farg2;
+        sp10 = stripWidth;
         sp18 = value488;
         sp1C = value488;
         gQueuedQuadCount = count;
