@@ -29,7 +29,7 @@ extern u8 lbl_8032733C[];
 extern u8 utLinkListHeaderIsEmpty[];
 extern u8 utIsEmptyAssertMsg[];
 extern u8 lbl_8032746C[];
-extern u8 lbl_80327490[];
+extern u8 utLinkListHeaderGetNode[];
 extern u8 lbl_803274C0[];
 extern u8 lbl_8032749C[];
 extern u8 lbl_80327460[];
@@ -268,7 +268,7 @@ extern "C" void fn_800FF090(void *arg0) {
     }
     u8 *wave = (u8 *)*(void **)((u8 *)arg0 + 8);
     if (wave == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327490, 0x23D,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderGetNode, 0x23D,
                                     (const char *)lbl_8032746C);
     }
     wave -= 0x18;
@@ -392,7 +392,7 @@ void nw4hbm::snd::WavePlayer::UpdateWavePacket() {
                                      (const char *)utIsEmptyAssertMsg);
     packet = (WavePacket *)packets.head;
     if (packet == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327490, 0x23d,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderGetNode, 0x23d,
                                      (const char *)lbl_8032746C);
     packet = (WavePacket *)((u8 *)packet - 0x18);
     if (packet == 0)
@@ -414,7 +414,7 @@ void nw4hbm::snd::WavePlayer::UpdateWavePacket() {
                                          (const char *)utIsEmptyAssertMsg);
         packet = (WavePacket *)packets.head;
         if (packet == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327490, 0x23d,
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderGetNode, 0x23d,
                                          (const char *)lbl_8032746C);
         packet = (WavePacket *)((u8 *)packet - 0x18);
         if (packet == 0)
@@ -440,7 +440,7 @@ extern "C" void UpdateWavePacket__Q36nw4hbm3snd10WavePlayerFv(void *);
 extern "C" void SetLoopFlag__Q46nw4hbm3snd6detail7AxVoiceFb(void *, BOOL);
 extern "C" void SetLoopStart__Q46nw4hbm3snd6detail7AxVoiceFiPCvUl(void *, s32, const void *, u32);
 extern "C" void fn_800FF090(void *);
-extern u8 utNullPointerMsgP[], utLinkListHeaderIterator[], lbl_8032746C[], lbl_80327490[];
+extern u8 utNullPointerMsgP[], utLinkListHeaderIterator[], lbl_8032746C[], utLinkListHeaderGetNode[];
 #pragma use_lmw_stmw off
 
 #pragma use_lmw_stmw reset
