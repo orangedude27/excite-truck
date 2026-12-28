@@ -21,7 +21,10 @@
 //   CORRECTION (latest session): a refused claim_readable does NOT renew the
 //   lease — expires_at stayed 1798474002.0273702 across the refusal, so
 //   polling is harmless; the lease expires on its own at that timestamp and
-//   claim_readable should succeed right after.
+//   claim_readable should succeed right after. LATEST SESSION: compile_and_diff
+//   and try_local_repairs also fail with "missing target_function" — every
+//   function-scoped tool is broken; only get_claims/claim_readable/file_status/
+//   read_file/edit_file/rename_symbol/docs tools work.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
