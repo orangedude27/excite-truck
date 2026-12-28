@@ -1029,7 +1029,7 @@ extern float lbl_80563420;
 extern const float lbl_80563424;
 extern double lbl_80563428;
 extern char gItem0Name[6], gNum0Name[5], gItem1Name[6];
-extern char gPercentS[3], lbl_8055B69C[4], lbl_8055B6A0[8];
+extern char gPercentS[3], gRowNumberFmt[4], lbl_8055B6A0[8];
 extern "C" void fn_8021095C(void) {
     struct Entry {
         long f0;
@@ -1144,7 +1144,7 @@ extern "C" void fn_8021095C(void) {
                 path[strlen(path) - 1] = 0;
             }
             hudSetEntryText(&e, gPercentS, path);
-            hudSetEntryText(&g, lbl_8055B69C, i + 1);
+            hudSetEntryText(&g, gRowNumberFmt, i + 1);
             offset += 4;
             i++;
         }
