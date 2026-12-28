@@ -15,3 +15,7 @@ unsigned int initColorDefaults55E0E8(void) {
     p[0] = 0xFFFF0000;
     return 0xFFFF0000;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") unsigned int (* const _ctor_fn_80138BB0_0)(void) = initColorDefaults55E0E8;
+#pragma force_active reset
