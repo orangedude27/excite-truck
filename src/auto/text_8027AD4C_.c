@@ -208,12 +208,14 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #pragma push
 #pragma use_lmw_stmw off
 #pragma cplusplus on
-/* Fill one "bracket" value-file record (stride 0x1F4) from a value-file item: store the item,
+/**
+ * Fill one "bracket" value-file record (stride 0x1F4) from a value-file item: store the item,
  * its "identifier" and "bracket_name" values and the current contest context value, load every
  * "event_goal" child into the record's 0x3C-stride goal list (a goal loadEventGoalEntry rejects
  * is dropped by copying the last goal over it), then derive the bracket cleared/reached,
  * all-goals-met and unlock-grade flags and the status text.  Returns the record's valid flag;
- * loadValueFileIntoTable drops the record when it is 0. */
+ * loadValueFileIntoTable drops the record when it is 0.
+ */
 extern "C" long loadBracketRecord(void *self, void *item, void *unused) {
 #pragma scheduling 603
     extern char lbl_80347A50[];
