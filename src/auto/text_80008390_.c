@@ -115,7 +115,7 @@ extern char gSceneActive;
 extern char lbl_8055D36C;
 extern char lbl_805589B0;
 extern char gOverlayFadeTimer[];
-extern u8 lbl_8055D39C;
+extern u8 sPrevHomeMenuActive;
 extern u8 lbl_8055D39D;
 extern s32 sScreenWidth;
 extern s32 sScreenHeight;
@@ -849,8 +849,8 @@ skip16:
                 pauseSoundManager();
         }
         vv = HomeMenu_isActive();
-        if (vv != lbl_8055D39C) {
-            lbl_8055D39C = vv;
+        if (vv != sPrevHomeMenuActive) {
+            sPrevHomeMenuActive = vv;
             if (vv != 0) {
                 if (isPhysicsReady() == 0) {
                     lbl_8055D39D = var25;
