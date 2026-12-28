@@ -3193,7 +3193,7 @@ static void hidh_l2cif_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed)
 }
 
 extern char hidRcvdL2capDiscCfmUnknownCidStr[];
-extern char lbl_80317B58[];
+extern char hidRcvdL2capDiscCfmStr[];
 
 extern u8 lbl_80317B80[];
 extern u8 lbl_80317BB8[];

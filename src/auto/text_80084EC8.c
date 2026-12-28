@@ -18156,7 +18156,7 @@ static void hidh_l2cif_disconnect_ind(UINT16 l2cap_cid, BOOLEAN ack_needed)
 }
 
 extern char hidRcvdL2capDiscCfmUnknownCidStr[];
-extern char lbl_80317B58[];
+extern char hidRcvdL2capDiscCfmStr[];
 /* hidh_l2cif_disconnect_cfm (stack/hid/hidh_conn.c): L2CAP confirms that a
    channel of ours is now disconnected.  The device owning that CID has it
    cleared, and once neither its control nor its interrupt channel is left the
@@ -18186,7 +18186,7 @@ void hidh_l2cif_disconnect_cfm(u32 l2cap_cid) {
     } else {
         if (hh_cb_trace_level >= BT_TRACE_LEVEL_EVENT)
             ((void (*)(u32, void *, u32))bteLogMsg1)(
-                TRACE_LAYER_HID | TRACE_TYPE_EVENT, lbl_80317B58,
+                TRACE_LAYER_HID | TRACE_TYPE_EVENT, hidRcvdL2capDiscCfmStr,
                 l2cap_cid); /* "HID - Rcvd L2CAP disc cfm, CID: 0x%x" */
         if (l2cap_cid == p_hcon->ctrl_cid)
             p_hcon->ctrl_cid = 0;
