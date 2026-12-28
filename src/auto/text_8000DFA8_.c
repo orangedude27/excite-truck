@@ -911,7 +911,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern f32 getLayoutRegionBaseX(s32);
     extern f32 getLayoutRegionSplitTop(s32);
     extern void queueColoredQuad(s32, f32, f32, f32, f32);
-    extern void fn_80010C74(f32, f32, f32);
+    extern void queueHorizontalLabelBorder(f32, f32, f32);
     extern void fn_80010D88(f64, f64, f64);
     extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 gFloatHalf;
@@ -952,9 +952,9 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     textOffset = (isHighlighted != 0) ? 0 : -0x28;
     textY = (f32)textOffset + getLayoutRegionSplitTop(regionId);
     queueColoredQuad(0x90000000, boxX, textY, boxWidth, boxHeight);
-    fn_80010C74(boxX, gFloatOne + textY, gFloatOne + boxWidth);
+    queueHorizontalLabelBorder(boxX, gFloatOne + textY, gFloatOne + boxWidth);
     fn_80010D88(boxX + boxWidth, textY, boxHeight);
-    fn_80010C74(boxX, textY - boxHeight, gFloatOne + boxWidth);
+    queueHorizontalLabelBorder(boxX, textY - boxHeight, gFloatOne + boxWidth);
     fn_80010D88(boxX, textY, boxHeight);
     drawScaledText(-1, 0xC, (const char *)message, textScale, baseX, textY);
 }
@@ -1193,7 +1193,7 @@ void beginQuadDrawBatch(void) {
     }
 }
 #pragma scheduling on
-void fn_80010C74(f32 farg0, f32 farg1, f32 farg2) {
+void queueHorizontalLabelBorder(f32 farg0, f32 farg1, f32 farg2) {
     volatile s32 sp34, sp30;
     volatile f32 sp2C, sp28, sp24, sp20;
     volatile s32 sp1C, sp18;
