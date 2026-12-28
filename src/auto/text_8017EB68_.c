@@ -9,7 +9,7 @@
 #define FC84 (*(const float *)&constDefaultThrottleSpeed)
 #define FC88 (*(const float *)&constDefaultBrakeSpeed)
 #define FC8C (*(const float *)&constDefaultOvershoot)
-#define FC90 (*(const float *)&lbl_80561C90)
+#define FC90 (*(const float *)&constDefaultThrottleOvershoot)
 #define FC94 (*(const float *)&lbl_80561C94)
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 
@@ -20,7 +20,7 @@ extern float constDefaultBrakeDeadSpot;
 extern float constDefaultThrottleSpeed;
 extern float constDefaultBrakeSpeed;
 extern float constDefaultOvershoot;
-extern float lbl_80561C90;
+extern float constDefaultThrottleOvershoot;
 extern float lbl_80561C94;
 extern float lbl_8055A330;
 extern float lbl_8055A334;
@@ -796,7 +796,7 @@ void resetDriverBindings(void *arg0) {
         f48 = gConstOne;
         f84 = constDefaultThrottleSpeed;
         f88 = constDefaultBrakeSpeed;
-        f90 = lbl_80561C90;
+        f90 = constDefaultThrottleOvershoot;
         v->axStackHead = axHead;
     }
     v->level2C[0] = f7C;
@@ -1354,7 +1354,7 @@ extern float constDefaultBrakeDeadSpot;
 extern float constDefaultThrottleSpeed;
 extern float constDefaultBrakeSpeed;
 extern float constDefaultOvershoot;
-extern float lbl_80561C90;
+extern float constDefaultThrottleOvershoot;
 extern float lbl_80561C94;
 extern float lbl_8055A330;
 extern float lbl_8055A338;
@@ -1468,7 +1468,7 @@ extern int sprintf(char *, const char *, ...);
     f84 = constDefaultThrottleSpeed;
     f88 = constDefaultBrakeSpeed;
     f8C = constDefaultOvershoot;
-    f90 = lbl_80561C90;
+    f90 = constDefaultThrottleOvershoot;
     f4C = gConstZero;
     table = driverInterfaces;
     keyBase1 = lbl_802F9530;
