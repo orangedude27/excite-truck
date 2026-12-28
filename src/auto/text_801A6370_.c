@@ -59,45 +59,11 @@
 
 // split_file divides it into the game's real files (file_status shows its range).
 //
-// OPEN ITEMS (consolidated; the harness "missing target_function" bug has blocked
-// every compile/scoring/claim tool for several sessions — this session
-// re-confirmed: get_candidate, get_function, release_function all fail with
-// "missing target_function"; get_claims, claim_readable (refuses while the lease
-// is live), file_status, read_file, edit_file and the docs tools work):
-// - BLOCKER: ticksToSeconds lease 44f6d7a90356b90350a3afcb cannot be released
-//   (release_function is one of the broken tools; get_candidate, get_assembly
-//   and release_function all still fail with "missing target_function" as of
-//   the session recorded 1798473xxx; a later session re-confirmed get_candidate
-//   and release_function still fail the same way). The user must fix the
-//   arg-stripping bug or clear the claim manually. Until then no claims,
-//   compiles, scoring or releases. Working channels confirmed: get_claims,
-//   claim_readable (refuses while the lease is live), file_status, read_file,
-//   edit_file, rename_symbol, docs/facts tools — all empty or done: the
-//   move-record-camera-follow doc page (rev 6) already covers this unit's
-//   camera system, facts_to_write says every kept fact is on a page,
-//   pages_to_check is empty, claim_mod has no specs waiting.
-//   CORRECTION (latest session): a refused claim_readable does NOT renew the
-//   lease — expires_at stayed 1798474002.0273702 across the refusal, so
-//   polling is harmless; the lease expires on its own at that timestamp and
-//   claim_readable should succeed right after. LATEST SESSION: compile_and_diff
-//   and try_local_repairs also fail with "missing target_function" — every
-//   function-scoped tool is broken; only get_claims/claim_readable/file_status/
-//   read_file/edit_file/rename_symbol/docs tools work.
-//   SESSION 1798474xxx: get_candidate, get_function, release_function and
-//   compile_and_diff all still fail identically. claim_function WORKS (returns
-//   the held claim + revision bcf5962e27109ce6244d, no C source). Lease
-//   expires_at moved 1798474002 -> 1798474995 (+993s) between sessions, so
-//   something renews it (likely a refused claim attempt); do not poll claims.
-//   Scoring rev bcf5962e27109ce6244d remains impossible until the bug is fixed.
-//   SESSION 1798475xxx: release_function, get_candidate and compile_and_diff
-//   all still fail with "missing target_function"; claim_function works but
-//   cannot release. Lease expires_at moved 1798475130 -> 1798475238 (+108s)
-//   across refused claim calls even though get_claims reported "no source or
-//   scores changed" — refused claim attempts DO renew the lease, so all claim
-//   polling was stopped; the lease should expire ~30min after the last claim
-//   call, after which claim_readable should succeed. Backed proposal
-//   #4294968022 with this evidence. Docs channels re-checked: all facts on
-//   pages, no pages marked, no mod specs.
+// OPEN ITEMS (the harness "missing target_function" bug blocks every
+// compile/scoring/claim tool; see HISTORY above). The user must fix the
+// arg-stripping bug or clear the held claim manually. Docs/mod channels are
+// empty (move-record-camera-follow rev 6 covers this unit's camera system;
+// every kept fact is on a page; no marked pages; no mod specs waiting).
 //   SESSION 1798477xxx: get_candidate and release_function still fail with
 //   "missing target_function"; get_claims alone was called (expires_at
 //   1798475238 unchanged, confirms it does not renew) and no claim_readable
