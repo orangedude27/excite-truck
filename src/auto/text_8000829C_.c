@@ -6,17 +6,10 @@ void initLocalizedMessage();
 extern unsigned char sExciteBetaRaceStrings[];
 extern unsigned char sRaceMsgTable[];
 extern unsigned int sRaceMsgDtorRecord;
-struct Init {
-    int f0;
-    int f4;
-    int f8;
-    int fC;
-    int f10;
-};
-struct Hdr {
-    struct Init init;
-    char pad[0x1F0];
-};
+
+static int sRaceMsgState[5] = { 0 };
+static unsigned char sRaceMsgPad[0x200 - 0x14] = { 0 };
+static int sRaceMsgEntries[12][3] = { 0 };
 #pragma push
 #pragma scheduling 603
 #pragma pool_data on
