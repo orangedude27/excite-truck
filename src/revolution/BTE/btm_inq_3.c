@@ -814,8 +814,7 @@ void btm_inq_db_reset(void)
 	p_inq->inq_scan_type = BTM_SCAN_TYPE_STANDARD;
 }
 
-/* No body in the original ROM build: the inquiry state lives in btm_cb, which the
- * caller zeroes, so this compiles to nothing. */
+/* Empty in the original ROM build (the function exists but has no body there). */
 void btm_inq_db_init(void)
 {
 }
