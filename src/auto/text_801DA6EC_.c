@@ -199,6 +199,8 @@ void *pathmanFindPaths(const char *pathName, const char *itemName) {
             *(void **)((char *)client + 4) = (void *)operatorNewArray(*(int *)((char *)client + 0xC) * 4, sPathClientTag);
         }
         {
+            /* Scoped counter: a fresh block-scope variable gets its own register
+               from MWCC's allocator, matching the original's loop register. */
             struct { int k; } counter;
             for (counter.k = 0; counter.k < count; counter.k++) {
                 (*(void ***)((char *)client + 4))[(*(int *)((char *)client + 8))++] = entries[counter.k];
