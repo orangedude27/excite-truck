@@ -553,7 +553,7 @@ s32 *getScaleMenuLabel(void) {
 }
 #pragma pop
 extern s32 gFrameCount;
-extern f32 lbl_80561638, lbl_8056163C;
+extern f32 sTwoPi, lbl_8056163C;
 extern f64 lbl_80561640;
 extern f64 sin(f64);
 #pragma scheduling invalid_target
@@ -3315,7 +3315,7 @@ s32 deleteTextEntryRecord(s32, s32);
 
 #pragma pop
 #pragma push
-extern f32 lbl_80561638, lbl_805616E0, lbl_805616E4, lbl_805616E8, lbl_805616B8;
+extern f32 sTwoPi, lbl_805616E0, lbl_805616E4, lbl_805616E8, lbl_805616B8;
 extern f32 lbl_805616F8, lbl_80559EC8;
 extern f64 lbl_805616F0;
 extern double sin(double), cos(double), floor(double);
@@ -3340,7 +3340,7 @@ static inline void fn_80150BDC_PlaceEffect(void *e, f32 one, f32 zero) {
 void fn_80150BDC(void *arg0) {
     char *b = (char *)arg0;
     f32 f29 = sTimerStep, f30 = sOneScale, f31 = lbl_80561648;
-    f32 f28 = lbl_805616E0, f27 = lbl_80561638;
+    f32 f28 = lbl_805616E0, f27 = sTwoPi;
     s32 r30, r31, played;
     void *r25, *r23, *r26;
     f32 f0, f1, f2, f26, f25;
@@ -3890,7 +3890,7 @@ extern double cos(double);
 extern double sin(double);
 extern s32 lbl_80559ECC;
 extern f32 lbl_8056165C;
-extern f32 lbl_80561638;
+extern f32 sTwoPi;
 extern void noopGXLightInit(s32 *);
 void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z; } Vec3_local;
@@ -3924,7 +3924,7 @@ void drawHiScoreTargetEntry(void *arg0, s32 arg1) {
         pos.y = tmp.y;
         pos.z = tmp.z;
         angle = (f32)fmodThunk(lbl_8056163C * getGameTimeSeconds(), lbl_805616A0);
-        rotation = lbl_80561638 * angle;
+        rotation = sTwoPi * angle;
         m = matBuf.m;
         m[9] = pos.x;
         m[10] = pos.y;
@@ -3961,7 +3961,7 @@ extern f32 dotProduct3(f32,f32,f32,f32,f32,f32);
 extern s32 KERNEL_GetTimeMs(void);
 extern void MRModel_SetInstanceTransform(s32,f32*), MRModel_SubmitInstanceWithTexture(s32,f32*,s32);
 extern s32 targetModelTexture, targetModelHandle;
-extern f32 lbl_80561638,lbl_8056163C,sOneScale,lbl_805616FC,lbl_80561700;
+extern f32 sTwoPi,lbl_8056163C,sOneScale,lbl_805616FC,lbl_80561700;
 extern f64 lbl_805616A0,lbl_80561708;
 #pragma push
 #pragma dont_inline off
@@ -3994,8 +3994,8 @@ void drawTargetModelInstances(void *positionPtr, s32 useTexture, s32 useRealtime
         time = getGameTimeSeconds();
     }
 
-    angleFast = lbl_80561638 * (f32)fmodThunk(lbl_80561688 * time, lbl_805616A0);
-    angleSlow = lbl_80561638 * (f32)fmodThunk(lbl_8056163C * time, lbl_805616A0);
+    angleFast = sTwoPi * (f32)fmodThunk(lbl_80561688 * time, lbl_805616A0);
+    angleSlow = sTwoPi * (f32)fmodThunk(lbl_8056163C * time, lbl_805616A0);
     scaleSize = lbl_805616FC;
 
     handlePtr = &targetModelHandle;
