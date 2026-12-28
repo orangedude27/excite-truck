@@ -534,7 +534,7 @@ extern s32 fn_8002F72C(void*,const void*);
 extern u16 fn_8002F768(s32*);
 extern f32 GetGlyphWidth__Q36nw4hbm2ut10CharWriterCFv(s32);
 extern f32 sFltZero;
-extern const char sLytTextBoxMsgs[],sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],lbl_80320A78[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],nw4hbmPointerErrorMsg[],lbl_80320B48[];
+extern const char sLytTextBoxMsgs[],sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],lbl_80320AB0[],lbl_80320AC4[],lbl_80320AFC[],nw4hbmPointerErrorMsg[],lbl_80320B48[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 struct Context { s32 writer,str; u32 x,y; s32 flags; } context;
@@ -800,7 +800,7 @@ f32 rect[4];
         var_r6_6 = 1;
     }
     if (var_r6_6 == 0) {
-        ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320AB0, 0x3B, lbl_80320A78, (s32) &reader.cursor);
+        ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320AB0, 0x3B, sMsgReaderThisPtrErrorA, (s32) &reader.cursor);
     }
     if (((s32)arg2_ptr) & 1) {
         ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileCharStrmReaderHAlign, 0x3C, sMsgStreamAlignmentError, ((s32)arg2_ptr));
@@ -894,7 +894,7 @@ loop_262:
             var_r3_4 = 1;
         }
         if (var_r3_4 == 0) {
-            ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320AB0, 0x3B, lbl_80320A78, (s32) &reader.cursor);
+            ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(lbl_80320AB0, 0x3B, sMsgReaderThisPtrErrorA, (s32) &reader.cursor);
         }
         if (context.str & 1) {
             ((void (*)(const char*, s32, const char*, ...))Panic__Q26nw4hbm2dbFPCciPCce)(sFileCharStrmReaderHAlign, 0x3C, sMsgStreamAlignmentError, context.str);
