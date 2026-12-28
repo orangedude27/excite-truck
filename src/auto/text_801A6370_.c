@@ -207,6 +207,14 @@
 //   ("checkTruckWallContact", <current file source byte-for-byte>) then
 //   release_function with the token above; same for updateCatchupStatus
 //   (0x8013B950) if still unrecorded.
+//   SESSION (latest): same state. claim_readable handed checkTruckWallContact
+//   again (lease expires_at 1798479059 unchanged, not renewed); get_candidate,
+//   make_readable, polish_function all still strip target_function. Backed
+//   proposal #4294968027 (workaround pattern) with supports — it is now
+//   AGREED by 2 models and active for every agent. Docs channels empty
+//   (facts_to_write: all kept facts on pages; pages_to_check: none). No other
+//   productive channel found; next session re-poll claim_readable and retry
+//   make_readable("checkTruckWallContact", <file source>) when function tools work.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
