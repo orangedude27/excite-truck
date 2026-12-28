@@ -844,32 +844,13 @@ long fn_80210570(void) {
     char *ptr = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
     long i;
 
-    for (i = 0; i < 48; i += 3) {
+    for (i = 0; i < 64; i++) {
         if (val == 3) {
-            val = *(long *)(ptr + 0x000);
-        } else if (*(long *)(ptr + 0x000) != val) {
+            val = *(long *)ptr;
+        } else if (*(long *)ptr != val) {
             return 2;
         }
-
-        if (val == 3) {
-            val = *(long *)(ptr + 0x064);
-        } else if (*(long *)(ptr + 0x064) != val) {
-            return 2;
-        }
-
-        if (val == 3) {
-            val = *(long *)(ptr + 0x0C8);
-        } else if (*(long *)(ptr + 0x0C8) != val) {
-            return 2;
-        }
-
-        if (val == 3) {
-            val = *(long *)(ptr + 0x12C);
-        } else if (*(long *)(ptr + 0x12C) != val) {
-            return 2;
-        }
-
-        ptr += 0x190;
+        ptr += 0x64;
     }
 
     switch (val) {
@@ -880,7 +861,7 @@ long fn_80210570(void) {
     case 2:
         return 2;
     default:
-        return i - 48;
+        return 0;
     }
 }
 /* Per-frame track-music update: load any unloaded song bank, rebuild the song
