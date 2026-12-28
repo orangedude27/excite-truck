@@ -176,6 +176,10 @@ void initCreditsPageItem(void *itemRaw) {
     };
     struct CreditsPageItem *item = (struct CreditsPageItem *)itemRaw;
     item->data = 0;
+    item->a = 0;
+    item->b = 0;
+    item->name = &creditsEmptyName;
+    item->type = CREDITS_ITEM_EMPTY;
 }
 #pragma pop
 #pragma cplusplus reset
