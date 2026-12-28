@@ -222,7 +222,7 @@ void resetEffectEntry(void *entry) { ((unsigned char *)entry)[4] = 0; }
 #define BRACKET_OFF_IDENTIFIER 0xC    /* "identifier" string id */
 #define BRACKET_OFF_NAME 0x10         /* "bracket_name" string id */
 #define BRACKET_OFF_CONTEXT 0x14      /* contest context value at load time */
-#define BRACKET_OFF_GOAL_LIST 0x18    /* array of 0x3C-byte "event_goal" entries */
+#define BRACKET_OFF_GOAL_LIST 0x18    /* array of GOAL_ENTRY_SIZE-byte "event_goal" entries */
 #define BRACKET_OFF_GOAL_COUNT 0x1C   /* live entries in that array */
 #define BRACKET_OFF_STATUS_TEXT 0x18C /* 0x64-byte formatted status text */
 #define BRACKET_OFF_CLEARED 0x1F0     /* bracket already cleared */
