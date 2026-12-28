@@ -758,6 +758,10 @@ extern "C" void emitCreditsSparks(float screenX, float screenY) {
 #pragma scheduling on
 #pragma fp_relaxed off
 #pragma cplusplus on
+/* Advances both emitter blocks of a credits page object (two Emitter halves in System): for each
+ * particle, life decays by the frame delta and the particle is swap-removed when life drops below
+ * float epsilon; otherwise velocity integrates gravity, position integrates velocity, and the
+ * a10 fade value accumulates a14 * dt. */
 extern "C" void updateCreditsParticles(void *arg0) {
     struct Vec2 {
         float x;
