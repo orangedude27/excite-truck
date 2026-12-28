@@ -81,7 +81,7 @@ extern "C" const char lbl_8031E8FC[];
 extern "C" const char lbl_8031E8D8[];
 extern "C" int materialNameEquals(const char*, const char*);
 extern "C" int sHbmTextAllocator;
-extern "C" const char lbl_80320CFC[];
+extern "C" const char vtblWindow[];
 extern "C" void MEMFreeToAllocator(int, void*);
 extern "C" void freeTexCoordAry(void*);
 extern "C" void __array_delete(void*, void*, int, int);
@@ -116,7 +116,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hb
   int w3;
   int set8;
   __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(self, res);
-  *((const char **) self) = lbl_80320CFC;
+  *((const char **) self) = vtblWindow;
   arr = self + 0xE4;
   fn_8002F53C(arr, (void *) fn_800D7F6C, (void *) deleteCppObjectElement, 4, 4);
   initTexCoordAry(arr - (-0x10));
@@ -219,7 +219,7 @@ extern "C" void* __dt__Q36nw4hbm3lyt6WindowFv(void* self, int shouldDelete) {
 
     if (self != 0) {
         hasEntries = *(int *)(window + 0xFC);
-        *(void **)self = (void *)lbl_80320CFC;
+        *(void **)self = (void *)vtblWindow;
         if (hasEntries != 0) {
             count = 0;
             offset = 0;
