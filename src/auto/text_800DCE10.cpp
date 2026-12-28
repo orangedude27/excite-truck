@@ -141,7 +141,7 @@ extern const char sAssertMsgPointerMustNotBeNull[];
 extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *, s32);
 extern "C" void __array_delete(void *, void *, s32, s32);
 extern f32 sFltZero;
-extern char lbl_803208D4[];
+extern char sVtableTextBox[];
 extern void deleteCppObjectElement(void);
 #pragma push
 #pragma processor 750

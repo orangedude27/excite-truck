@@ -138,7 +138,7 @@ extern "C" s32 SetResource__Q36nw4hbm2ut7ResFontFPv(void *, void *);
 #pragma push
 #pragma small_data off
 extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4hbm3lyt11ResBlockSet(void *this_, const void *res, const void *blockSet) {
-    extern char lbl_803208D4[];
+    extern char sVtableTextBox[];
     extern const char lbl_80320560[];
     extern void *lbl_8055DDF0;
     extern f32 sFltZero;
@@ -175,7 +175,7 @@ extern "C" void *__ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4
     void *material;
 
     __ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane(this_, res);
-    *(void **)self = (void *)lbl_803208D4;
+    *(void **)self = (void *)sVtableTextBox;
     fn_8002F53C(self + 0xD8, (void *)fn_800D7F6C, (void *)deleteCppObjectElement, 4, 2);
 
     count = ((u32)*(const u16 *)(textBoxRes + 0x4C) >> 1) & 0xFFFF;
@@ -276,7 +276,7 @@ extern const char sAssertMsgPointerMustNotBeNull[];
 extern "C" void *__dt__Q36nw4hbm3lyt4PaneFv(void *, s32);
 extern "C" void __array_delete(void *, void *, s32, s32);
 extern f32 sFltZero;
-extern char lbl_803208D4[];
+extern char sVtableTextBox[];
 extern void deleteCppObjectElement(void);
 #pragma push
 #pragma processor 750
@@ -296,7 +296,7 @@ extern "C" void *__dt__Q36nw4hbm3lyt7TextBoxFv(void *arg0, s32 arg1) {
     struct FontFlags { u8 ownsFont : 1; u8 otherFlags : 7; };
     if (arg0 != 0) {
         u8 *self = (u8 *)arg0;
-        *(void **)self = lbl_803208D4;
+        *(void **)self = sVtableTextBox;
         FontFlags *flags = (FontFlags *)(self + 0xFD);
         if (flags->ownsFont) {
             if (*(void **)(self + 0xE0) == 0)
