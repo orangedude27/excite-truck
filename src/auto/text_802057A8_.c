@@ -270,20 +270,24 @@ typedef union { struct { unsigned int hi, lo; } w; double d; } Conv48;
 typedef struct { Mtx48 buf; Cam48 cam; Conv48 conv1, conv2; } Work48;
 #pragma push
 #pragma processor 750
+/* Draw the localized "START" and "FINISH" texts over the split screen: save the current
+   draw-list matrix, build an ortho projection narrowed by sideLeft, lazily init/resolve both
+   messages, draw the start text near the top and the finish text lower, then restore the
+   saved matrix. */
 void drawSplitScreenStartFinishText(void) {
-    Cam48 cam;
-    Mtx48 buf;
-    float f31;
+    Cam48 savedMatrix;
+    Mtx48 ortho;
+    float finishTextY;
     Cam48 *src = (Cam48 *)DrawList_getCurrentMatrix();
-    cam.a = src->a;
-    cam.b = src->b;
-    cam.c = src->c;
-    cam.d = src->d;
-    buildOrthoProjectionMatrix(&buf);
-    buf.m[3] *= sideLeft;
-    buf.m[4] *= sideLeft;
-    buf.m[5] *= sideLeft;
-    DrawList_loadMatrix(&buf);
+    savedMatrix.a = src->a;
+    savedMatrix.b = src->b;
+    savedMatrix.c = src->c;
+    savedMatrix.d = src->d;
+    buildOrthoProjectionMatrix(&ortho);
+    ortho.m[3] *= sideLeft;
+    ortho.m[4] *= sideLeft;
+    ortho.m[5] *= sideLeft;
+    DrawList_loadMatrix(&ortho);
     if ((signed char)finishTextMsgReady == 0) {
         initLocalizedMessage(finishTextMsg, finishTextKey);
         finishTextMsgReady = 1;
@@ -297,10 +301,10 @@ void drawSplitScreenStartFinishText(void) {
         int msg = *(int *)(startTextMsg + 4);
         drawUITextf(-1, 0xC, msg, splitTextScale, scalarHalf * (float)sScreenWidth, iconScale3 + barShiftBase * (float)sScreenHeight);
     }
-    f31 = (float)sScreenHeight * overlayYBase + splitTextYOffset;
+    finishTextY = (float)sScreenHeight * overlayYBase + splitTextYOffset;
     if (*(unsigned int *)(finishTextMsg + 8) != cacheGeneration) resolveLocalizedMessage(finishTextMsg);
-    drawUITextf(-1, 0x24, *(int *)(finishTextMsg + 4), splitTextScale, scalarHalf * (float)sScreenWidth, f31);
-    DrawList_loadMatrix(&cam);
+    drawUITextf(-1, 0x24, *(int *)(finishTextMsg + 4), splitTextScale, scalarHalf * (float)sScreenWidth, finishTextY);
+    DrawList_loadMatrix(&savedMatrix);
 }
 #pragma pop
 /* Load the split-screen car icon texture ("mpov_car.tex") and cache its slot
