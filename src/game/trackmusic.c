@@ -843,20 +843,20 @@ void trackMusicSetSlotStates(int slotState) {
  * buffer: the mode word (0 off, 1 random, 2 custom track) when all 64 slot types
  * agree, 2 when they mix (several custom picks), 0 for any other uniform value. */
 long getTrackMusicMode(void) {
-    long val = 3;
-    char *ptr = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
-    long i;
+    long slotType = 3;
+    char *slotPtr = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
+    long slotIndex;
 
-    for (i = 0; i < 64; i++) {
-        if (val == 3) {
-            val = *(long *)ptr;
-        } else if (*(long *)ptr != val) {
+    for (slotIndex = 0; slotIndex < 64; slotIndex++) {
+        if (slotType == 3) {
+            slotType = *(long *)slotPtr;
+        } else if (*(long *)slotPtr != slotType) {
             return 2;
         }
-        ptr += 0x64;
+        slotPtr += 0x64;
     }
 
-    switch (val) {
+    switch (slotType) {
     case 0:
         return 0;
     case 1:
