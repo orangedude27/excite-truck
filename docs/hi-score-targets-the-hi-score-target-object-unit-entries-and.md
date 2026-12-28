@@ -37,9 +37,10 @@ and handed to [drawHiScoreTargetEntry](../src/auto/text_801491B8_.c "[[drawHiSco
 
 [drawHiScoreTargetEntry](../src/auto/text_801491B8_.c "[[drawHiScoreTargetEntry]]") draws one entry's visual by the mode at +0x38:
 
-- **mode 3**: sets a GX light attention at the entry position and re-orients the two shared
-  target model instances (`lbl_80559ED8`/`lbl_80559ED4`) with the entry's +0xB8 matrix
-  (`fn_801533E8`: bounding-box-centre offset, scale, optional mirror from the scene state).
+- **mode 3**: sets light attenuation at the entry position (`setLightAttenuation`) and re-orients
+  the two shared target model instances (`lbl_80559ED8`/`lbl_80559ED4`) with the entry's +0xB8
+  matrix ([orientTargetModelInstances](../src/auto/text_801491B8_.c "[[orientTargetModelInstances]]"): bounding-box-centre offset, scale, optional mirror from
+  the scene state).
 - **mode 4**: draws the shared spinning model `sTargetSpinModel` at the position raised by 1.25
   (constant `sOnePointTwoFive`), rotated about Y once every two game seconds
   (`sHalf * getGameTimeSeconds()` wrapped by `sOneDouble`, scaled by `sTwoPi`), with the entry
