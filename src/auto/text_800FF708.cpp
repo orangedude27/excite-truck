@@ -53,7 +53,7 @@ extern "C" double powThunk(double, double);
 #pragma push
 #pragma small_data off
 extern u8 sndUtilCppFile[];
-extern u8 lbl_80327020[];
+extern u8 utInvalidDataRefRefTypeMsg[];
 extern f32 lbl_805610C8; // 1.0
 extern f32 lbl_805610CC; // 2.0
 extern f32 lbl_805610D0; // 0.5
