@@ -33,7 +33,7 @@ extern const char sSetConnectCallbackMsg[];
 extern const char sSetExtensionCallbackMsg[];
 extern const char sSetAutoSamplingBufMsg[];
 extern const char sTypeFmtMsg[];
-extern const char lbl_80312654[];
+extern const char sModeFmtMsg[];
 extern WPADCB* gWPADCBs[WPAD_MAX_CONTROLLERS];
 extern const u8 wpadEncryptTable[];
 extern const u8 wpadEncryptBase[];
@@ -6049,7 +6049,7 @@ void WPADiDecodeExtensionType(s32 channel, s32 result) {
             }
         }
         WPADDbgPrint(sTypeFmtMsg, cb->UNK_0x801);
-        WPADDbgPrint(lbl_80312654, cb->UNK_0x802);
+        WPADDbgPrint(sModeFmtMsg, cb->UNK_0x802);
     } else {
         cb->UNK_0x801 = 0xfc;
         cb->UNK_0x802 = 0;
