@@ -44,7 +44,7 @@ extern int truckGlowTextureRef;
 #pragma pool_data on
 #pragma pool_strings off
 #pragma readonly_strings off
-void fn_80294970(void)
+void initTruckLights(void)
 {
   extern char truckLightQueue[];
   extern int truckGlowTextureRef;
@@ -139,7 +139,7 @@ void shutdownTruckEffectTextures(void) {
 }
 #pragma pop
 /* Empty truck-effects init hook called from resetAllEffectSystems; the truck-effects
-   setup it stands in for runs in fn_80294970. */
+   setup it stands in for runs in initTruckLights. */
 void noopTruckEffectsInitHook(void) {
 }
 
