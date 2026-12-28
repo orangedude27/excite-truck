@@ -10,12 +10,14 @@ The game's track-side effects (boost flames, sparks, glows) are driven by two pa
 
 ## Emission
 
-[computeEffectEmitParams](../src/auto/text_8029F03C_.c "[[computeEffectEmitParams]]") turns one `gTrackEffectTable` row plus the event's emitter params (position floats 0..2, direction floats 3..5, spread kind short at +0x18) into emit params: particle count, spawn point (event position + row's +12..14 offset), end direction (scaled by the row's factors at +15..16) and jitter ranges. `width = min(1.0, row[1] * |direction|)` scales count and jitter.
+Events carry an `EffectEventParams`: emitter position (`values[0..2]`), direction (`values[3..5]`), a `spawnKind` short (+0x18) and an `effectId` int (+0x1C). [handleEffectEvent](../src/auto/text_8029F03C_.c "[[handleEffectEvent]]") (event type 10) and [dispatchEffectRecord](../src/auto/text_8029F03C_.c "[[dispatchEffectRecord]]") look the `effectId` up with `findTrackEffectRecord`; the former also advances the copied position by the record's step vector per burst.
+
+[computeEffectEmitParams](../src/auto/text_8029F03C_.c "[[computeEffectEmitParams]]") turns one `gTrackEffectTable` row plus the event's params into emit params: particle count, spawn point (event position + row's +12..14 offset), end direction (scaled by the row's factors at +15..16) and jitter ranges. `width = min(1.0, row[1] * |direction|)` scales count and jitter.
 
 Two consumers:
 
 - [emitEffectParticles](../src/auto/text_8029F03C_.c "[[emitEffectParticles]]") loops `count` times, jitters start/end points around the emitted point (`randFloatBetween`) and calls the object's emit method: jittered spread (`emitEffectEntryJittered`) or full spread (`emitEffectEntryFullSpread`) chosen by the row's flag at +0x68, using the spawned handle at +0x64.
-- [spawnEffectObject](../src/auto/text_8029F03C_.c "[[spawnEffectObject]]") loops the same way but hands each jittered start/end pair to the effect object's spawn method (vcall 4); the end point also gets the row's +0x74 offset.
+- [spawnEffectObject](../src/auto/text_8029F03C_.c "[[spawnEffectObject]]") loops the same way but hands each jittered start/end pair to the effect object's spawn method (vcall 4, with the `spawnKind`); the end point also gets the row's +0x74 offset.
 
 ## Screen glow
 

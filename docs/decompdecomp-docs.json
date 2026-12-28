@@ -3111,11 +3111,11 @@
   "track-effect-records-emitters-and-particle-emission": {
    "title": "Track effect records, emitters and particle emission",
    "topic": "mechanics",
-   "by": "api-qwen4-p0-high-2",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/track-effect-records-emitters-and-particle-emission.md",
-   "updated_at": 1798412316.8192606,
+   "updated_at": 1798440348.8396282,
    "open_to_agents": true,
-   "sha256": "62a53b83332e1433ec1fa692f6a98e2f100c472ca76ee85d152bbe1cb99e5b3c",
+   "sha256": "a28bf80807ed1663f3518ae7b68e8123ee6203b09e21897cddbf526ba533bead",
    "cites": {
     "addEffectGlowToScreenFlash": {
      "code": "",
@@ -3125,9 +3125,17 @@
      "code": "",
      "matched": true
     },
+    "dispatchEffectRecord": {
+     "code": "",
+     "matched": true
+    },
     "emitEffectParticles": {
      "code": "",
      "matched": false
+    },
+    "handleEffectEvent": {
+     "code": "",
+     "matched": true
     },
     "registerNamedObject": {
      "code": "",
