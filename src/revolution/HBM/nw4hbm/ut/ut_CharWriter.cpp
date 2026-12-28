@@ -29,6 +29,8 @@ CharWriter::CharWriter() :
 
 } // namespace ut
 
+// Resets the common GX state for text drawing: no fog, one channel and texture
+// gen, alpha blending, and the standard TEV swap table.
 void SetupGXCommon() {
     static ut::Color fog(0x00000000);
 
