@@ -996,9 +996,9 @@ extern "C" void destroyTrackMusicResource(void) {
 }
 #pragma cplusplus off
 extern void *gAXFXAlloc;
-extern void *lbl_8055EEDC;
+extern void *gAXFXFree;
 #define s_AXFXAlloc gAXFXAlloc
-#define s_AXFXFree  lbl_8055EEDC
+#define s_AXFXFree  gAXFXFree
 /* Register the module-local AXFX alloc/free hooks used by the track-music
  * effect: allocHook is called by the music-key handler, freeHook on shutdown. */
 void AXFXSetHooks_80210950(void *allocHook, void *freeHook) {
@@ -1084,8 +1084,8 @@ extern "C" void fn_8021095C(void) {
     unsigned long color;
     long first, i, offset, sel, pic;
 
-    if (lbl_8055EEDC != 0) {
-        ((void (*)(void))lbl_8055EEDC)();
+    if (gAXFXFree != 0) {
+        ((void (*)(void))gAXFXFree)();
     }
     initDefaultViewMatrix(matrix);
     DrawList_loadMatrix(matrix);
