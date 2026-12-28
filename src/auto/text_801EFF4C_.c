@@ -587,7 +587,7 @@ void initWheelMod(int, const char *);
 #pragma scheduling on
 extern int operatorNewArray(int, void *);
 extern char sWheelModPtabTag[];
-extern float lbl_80562F2C;
+extern float sMinusOneF;
 #pragma scheduling on
 /* Allocates the detached-wheel-mod pool (8 WheelModRecords through the debug
    allocator, tagged "wheelmod class tab") and resets every record: empty name,
@@ -957,7 +957,7 @@ int selectWheelLodIndex(void **tablePtr, int point) {
 }
 
 #define wheelmod_spin_forward sUnitF  /* .sdata2: 1.0f, the wheels that are not mirrored */
-#define wheelmod_spin_reversed lbl_80562F2C /* .sdata2: -1.0f, mirrored wheels roll the other way */
+#define wheelmod_spin_reversed sMinusOneF /* .sdata2: -1.0f, mirrored wheels roll the other way */
 #define wheelmod_angle_zero sNullF    /* .sdata2: 0.0f, the Euler components left alone */
 #define WHEELMOD_LOD_TABLE 0x28             /* offsetof(WheelMod, lods) */
 #define WHEELMOD_LOD_SPIN_FLAG 0x3C         /* WHEELMOD_LOD_TABLE + offsetof(WheelModLod, yesFlag) */
