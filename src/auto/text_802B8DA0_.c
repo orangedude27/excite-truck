@@ -2070,7 +2070,7 @@ extern int Abend_Panic(const char *, ...);
 extern int stricmp(const char *, const char *);
 extern int loadTextureFromPath(int);
 #pragma push
-#pragma scheduling gekko
+#pragma scheduling 603
 void fn_802BB674(char *arg0, int arg1) {
     struct Entry { char *name; int state; };
     struct Entry *entry = ((struct Entry **)sRenderEntryCache)[arg1];
