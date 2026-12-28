@@ -1,4 +1,12 @@
 //   Session log (condensed; latest first):
+//   - This session: claim_readable refused (holding ticksToSeconds lease, token
+//     ce7e599a0c9b3a618a2a717b, expires 1798488983). Function tools STILL broken:
+//     get_function (name + address), get_candidate (all bases), get_assembly,
+//     release_function all fail 'bad arguments: missing target_function'. Working:
+//     get_claims, list_functions, project_info, pages_to_check/facts_to_write
+//     (both empty), read_file/edit_file, docs tools. No source changes beyond this
+//     log. Next: retry claim_readable after the lease expires; if the lease is
+//     still held by then, wait it out — do NOT claim_function (renews the lease).
 //   - This session: claim_readable/claim_function again handed out the OPEN
 //     function ticksToSeconds (claim token ce7e599a0c9b3a618a2a717b, rev
 //     bcf5962e27109ce6244d UNSCORED). Every function-scoped tool still fails
