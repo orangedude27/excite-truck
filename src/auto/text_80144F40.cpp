@@ -1537,10 +1537,10 @@ extern "C" void drawTextEntry(void *, u32);
     *(void **)subobject = (void *)&sAdapterVtable;
 }
 
-extern void lbl_8032D260(void);
-/* Install the base-class vtable lbl_8032D260 at the start of the object (base-class constructor step). */
+extern void sOverlayLayoutBaseVtable(void);
+/* Install the base-class vtable sOverlayLayoutBaseVtable at the start of the object (base-class constructor step). */
 /* Install the base-class vtable at the start of an OverlayLayout object (base constructor step). */ extern "C" void constructOverlayLayoutBase(void **object) {
-    *object = (void *)&lbl_8032D260;
+    *object = (void *)&sOverlayLayoutBaseVtable;
 }
 
 extern "C" char lbl_8032CEC8[];
@@ -2470,7 +2470,7 @@ extern "C" s32 DVDGetCurrentDiskID(void) {
 
 /* Empty destructor of the adapter sub-object (the one initAdapterSubobject installs at
  * +0x40 of its owner).  Its vtable sAdapterVtable replaces the base class's
- * deleting destructor (slot 0x8 of the base vtable lbl_8032D260 ->
+ * deleting destructor (slot 0x8 of the base vtable sOverlayLayoutBaseVtable ->
  * freeObjectIfDestroyRequested, which frees the object when the delete flag is positive) with a
  * no-op, because this sub-object is embedded in its owner and is never freed
  * on its own; the same empty body also answers the base's pure virtual at slot
