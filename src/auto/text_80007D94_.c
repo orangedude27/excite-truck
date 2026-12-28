@@ -49,7 +49,7 @@ extern const char sNoSuchEventIdentifierFmt[];
 
 extern void *getValueFile(void *);
 extern char sExciteBetaRaceStrings[];
-DECL_SECTION(".sdata") extern const char lbl_80558978[];
+DECL_SECTION(".sdata") extern const char sTrackItemName[];
 DECL_SECTION(".sdata") extern const char lbl_80558980[];
 DECL_SECTION(".sdata") extern const char lbl_80558988[];
 DECL_SECTION(".sdata") extern const char lbl_80558990[];
@@ -97,7 +97,7 @@ loop:
         if (entry == 0) {
             goto done;
         }
-        if (stricmp(entry->getName(), lbl_80558978) != 0) {
+        if (stricmp(entry->getName(), sTrackItemName) != 0) {
             goto loop;
         }
 
