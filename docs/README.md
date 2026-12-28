@@ -67,6 +67,10 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Event paths: bracket records, event\_goal children and the cleared/reached flags](event-paths-bracket-records-event-goal-children-and-the-clea.md)
 - [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
 
+## How it was built
+
+- [Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md)
+
 ## Everything else
 
 - [AI driver control](ai-driver-control.md)
@@ -97,7 +101,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Spotter phrase table](spotter-phrase-table.md)
 - [Tagged debug heap: ring block layout, allocation sources, free thunks and the MemStream cursor](tagged-debug-heap-free-thunks-rings-and-the-memstream-cursor.md)
 - [Unit .ctors initializers and the static-destructor chain](unit-ctors-initializers-and-the-static-destructor-chain.md)
-- [Untrimmed auto units in the 0x80034194 DSP/DVD dump break the whole-game link](untrimmed-auto-units-in-the-0x80034194-dsp-dvd-dump-break-th.md)
 
 ## From the project's records
 

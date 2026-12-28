@@ -98,3 +98,11 @@ Latest confirmation of the stripping bug: it also affects `get_assembly` and `pr
 `file_status`, `search_docs`. Consequence: while the bug stands, no function-scoped work
 (matching, polish, release, boundary proposals) is possible at all, independent of the
 link-red problem.
+
+Follow-up (later session): `rename_symbol` is confirmed **working while `edit_file` is
+link-blocked** — it renamed `lbl_80561130`→`sConstFloat63`, `lbl_80327EE0`→
+`sUtBinaryFileFormatCpp`, `lbl_80561134`→`sConstFloatOne64th`, `lbl_80561138`→
+`sConstFloat127` across 6 files each with every match preserved. So global renames (tidy
+item 3) are still available on linked files; structural edits (duplicate declarations,
+types into headers) still need the trim. The stripping bug re-confirmed live on
+`get_function`, `get_candidate` and `get_search_brief` the same session.
