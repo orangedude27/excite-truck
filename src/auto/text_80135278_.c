@@ -293,8 +293,6 @@ void *findPathStretch(float *point, void *unused, void *list) {
     return bestNode;
 }
 #pragma pop
-/* Thin alias for pathFollowerStep: tail-calls the path-follower step routine that advances a path
- * tracker toward a target point (callers pass r3=tracker, r4=point straight through). */
 /* Tail-call thunk: pass through to pathFollowerStep (tracker and point in r3/r4). */ s32 pathFollowerStepThunk(void) {
     return pathFollowerStep();
 }
