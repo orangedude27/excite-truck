@@ -1166,7 +1166,7 @@ check:
     } else {
         Abend_Log(lbl_803498AC, params.effectId);
     }
-    *(short *)((char *)request + 0x2C) = params.unk_0x18;
+    *(short *)((char *)request + 0x2C) = params.spawnKind;
 }
 #pragma pop
 
