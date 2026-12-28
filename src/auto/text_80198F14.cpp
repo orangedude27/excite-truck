@@ -2656,7 +2656,11 @@ ret1:
     return !(*maxT < s_floatZero);
 }
 
-extern "C" s32 intersectRayOBB(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0, f32 f1, f32 f2)
+/* Ray/box intersection in the box's local space: the ray origin and direction are
+   transformed by the box's world matrix (arg3), then clipped against the box slab
+   [-halfX..halfX] x [-halfY..halfY] x [-halfZ..halfZ].  On a hit nearer than the
+   current value of hitDistance, stores the new distance there and returns 1. */
+extern "C" s32 intersectRayOBB(s32 rayOrigin, s32 rayDirection, s32 hitDistance, void *boxMatrix, f32 halfX, f32 halfY, f32 halfZ)
 {
   Vec origin;
   Vec direction;
@@ -2677,7 +2681,7 @@ extern "C" s32 intersectRayOBB(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0,
   f32 x;
   f32 z;
   f32 temp;
-  matrix = (f32 *) arg3;
+  matrix = (f32 *) boxMatrix;
   m1 = matrix[1];
   m2 = matrix[2];
   m3 = matrix[3];
@@ -2686,8 +2690,8 @@ extern "C" s32 intersectRayOBB(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0,
   m6 = matrix[6];
   m7 = matrix[7];
   m8 = matrix[8];
-  p = (f32 *) arg0;
-  v = (f32 *) arg1;
+  p = (f32 *) rayOrigin;
+  v = (f32 *) rayDirection;
   do { do { do { y = p[1] - matrix[10]; } while (0); } while (0); } while (0);
   x = p[0] - matrix[9];
   z = p[2] - matrix[11];
@@ -2718,9 +2722,9 @@ extern "C" s32 intersectRayOBB(s32 arg0, s32 arg1, s32 arg2, void *arg3, f32 f0,
   }
   maximum = (0, lbl_80562368);
   minimum = lbl_80562364;
-  if (((clipIntervalToSlab(&minimum, &maximum, origin.x, direction.x, f0) && clipIntervalToSlab(&minimum, &maximum, origin.y, direction.y, f1)) && clipIntervalToSlab(&minimum, &maximum, origin.z, direction.z, f2)) && (minimum < (*((f32 *) arg2))))
+  if (((clipIntervalToSlab(&minimum, &maximum, origin.x, direction.x, halfX) && clipIntervalToSlab(&minimum, &maximum, origin.y, direction.y, halfY)) && clipIntervalToSlab(&minimum, &maximum, origin.z, direction.z, halfZ)) && (minimum < (*((f32 *) hitDistance))))
   {
-    *((f32 *) arg2) = minimum;
+    *((f32 *) hitDistance) = minimum;
     return 1;
   }
   return 0;
