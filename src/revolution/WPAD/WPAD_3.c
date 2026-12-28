@@ -62,7 +62,7 @@ extern const char* lbl_80558FD8;
 extern u8 gWpadSpeakerVolume;
 extern u8 lbl_8055DC19;
 extern const char sWiFiChannelMsg[];
-extern const char lbl_80312158[];
+extern const char sWpadInitMsg[];
 
 // BTA_HhClose from BTE
 extern void BTA_HhClose(u8 devHandle);
@@ -3559,7 +3559,7 @@ s32 WPADiSendGameInfoReport(s32 chan, WPADGameInfo *pCommand)
 #define wpd_ext_count       lbl_8055DBFD /* u8: 5-tick gate for the extension command queue */
 #define wpd_game_code_count lbl_8055DC00 /* u8[4]: per-channel 5-tick gate to resend the game code */
 #define wpd_shutdown_info   wpdShutdownInfo /* OSShutdownFunctionInfo: WPADShutdownHandler, priority 0x7f */
-#define wpd_init_msg        lbl_80312158 /* "WPADInit()\n" */
+#define wpd_init_msg        sWpadInitMsg /* "WPADInit()\n" */
 
 #define WPADiInitInternal WPADiInit
 #define WPADiInitialize WPADiInit
