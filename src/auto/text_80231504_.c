@@ -429,7 +429,7 @@ void fn_80231780(void *arg0) {
     s32 offset;
     s32 i;
     u8 *object;
-    s32 index;
+    
 
     f31 = lbl_80563680;
     f30 = f32OneAlt;
@@ -440,8 +440,8 @@ void fn_80231780(void *arg0) {
 
 loop_body:
     record = *(u8 **)&gPictureDrawQueue[0] + offset;
-    index = *(s32 *)record;
-    object = *(u8 **)gArtSetRecords + index * 0x1C;
+    color = *(s32 *)record;
+    object = *(u8 **)gArtSetRecords + color * 0x1C;
 
     if (object[0x14] != 0)
         color = *(s32 *)(record + 0x18);
@@ -727,47 +727,62 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
     memset(gTexBlockCache, 0, 0x16C);
 }
 
-#pragma push
-#pragma scheduling invalid_target
-void fn_80232230(void) {
-    int i;
+#pragma cplusplus on
+extern "C" void fn_80232230(void) {
+    struct EntryIface {
+        virtual const char *getName();
+        virtual s32 hasKey(const char *);
+        virtual void v10();
+        virtual const char *getString(const char *);
+        virtual void v18();
+        virtual s32 getInt(const char *);
+        virtual void v20();
+        virtual void v24();
+        virtual f32 getFloat(const char *, f32);
+        virtual void v2C();
+        virtual u8 getByte(const char *, s32);
+    };
+    struct ListIface {
+        virtual void v08();
+        virtual EntryIface *getEntry(s32);
+    };
+
     char *stringBase;
     Fn80232230_Record *record;
-    struct Fn80232230_List *list;
-    struct Fn80232230_Entry *entry;
-    s32 count;
+    ListIface *list;
+    EntryIface *entry;
+    int i;
     f32 temp_f31;
 
     *(s32 *)(gArtSetRecords + 4) = 0;
-    list = (struct Fn80232230_List *)getQuietValueFile(lbl_80340440 + 0x94);
+    stringBase = lbl_80340440;
+    list = (ListIface *)getQuietValueFile(stringBase + 0x94);
     if (list != NULL) {
         temp_f31 = lbl_8056368C;
-        for (i = 0; (entry = list->vtable->getEntry(list, i)) != NULL; i++) {
-            if (stricmp(entry->vtable->getName(entry), lbl_8055B9B0) == 0) {
-                count = *(s32 *)(gArtSetRecords + 4);
-                record = (Fn80232230_Record *)(*(u8 **)gArtSetRecords) + count;
-                *(s32 *)(gArtSetRecords + 4) = count + 1;
-                record->seq = entry->vtable->getString(entry, lbl_8055B9B8);
-                if (entry->vtable->hasKey(entry, lbl_8055B9BC) != 0 &&
-                    entry->vtable->hasKey(entry, lbl_8055B9C0) != 0) {
-                    record->resource = ArtSetGet(entry->vtable->getString(entry, lbl_8055B9BC));
-                    record->artIdx = entry->vtable->getInt(entry, lbl_8055B9C0);
-                    record->field18 = entry->vtable->getFloat(entry, lbl_80340440 + 0xA0, 0.0f);
+        for (i = 0; (entry = list->getEntry(i)) != NULL; i++) {
+            if (stricmp(entry->getName(), lbl_8055B9B0) == 0) {
+                record = &((Fn80232230_Record *)(*(u8 **)gArtSetRecords))[(*(s32 *)(gArtSetRecords + 4))++];
+                record->seq = entry->getString(lbl_8055B9B8);
+                if (entry->hasKey(lbl_8055B9BC) != 0 &&
+                    entry->hasKey(lbl_8055B9C0) != 0) {
+                    record->resource = ArtSetGet(entry->getString(lbl_8055B9BC));
+                    record->artIdx = entry->getInt(lbl_8055B9C0);
+                    record->field18 = entry->getFloat(stringBase + 0xA0, 0.0f);
                     record->handle = -1;
                 } else {
                     record->resource = 0;
                     record->artIdx = 0;
                     record->field18 = temp_f31;
-                    record->handle = (s32)RegisterTextureByName(entry->vtable->getString(entry, lbl_8055B9C8), 0);
+                    record->handle = (s32)RegisterTextureByName(entry->getString(lbl_8055B9C8), 0);
                 }
-                record->scale = entry->vtable->getFloat(entry, lbl_8055B9CC, f32OneAlt);
-                record->flag = entry->vtable->getByte(entry, lbl_80340440 + 0xB0, 0);
+                record->scale = entry->getFloat(lbl_8055B9CC, f32OneAlt);
+                record->flag = entry->getByte(stringBase + 0xB0, 0);
             }
         }
         releaseValueFile(list);
     }
 }
-#pragma pop
+#pragma cplusplus reset
 extern void releaseArtSet(void);
 #pragma push
 #pragma scheduling invalid_target
@@ -1333,10 +1348,11 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
       {
         u8 *g;
         u16 code;
-        s32 off;
         u8 *next;
-        u8 *p = &((u8 *)text)[pos];
-        u8 ch = ((u8 *)text)[pos];
+        u8 *p;
+        u8 ch;
+        p = &((u8 *)text)[pos];
+        ch = ((u8 *)text)[pos];
         if ((ch & 0xF0) == 0xE0)
         {
           code = (((ch & 0xF) << 12) | ((p[1] & 0x3F) << 6)) | (p[2] & 0x3F);
@@ -1353,10 +1369,9 @@ void fn_80233354(u8 *text, u8 *ctx, s32 arg2, s32 flags, f32 x, f32 y, f32 sx, f
           next = p + 1;
         }
         g = *((u8 **) (base + 0x10));
-        off = code * 0x1C;
         y = y - (sx * (*((f32 *) (g + (code * 0x1C)))));
         drawGlyphQuad(base, code, x, y, z, x + charW, y - (sx * (*((f32 *) ((g + (code * 0x1C)) + 4)))), z);
-        g = (*((u8 **) (base + 0x10))) + off;
+        g = (*((u8 **) (base + 0x10))) + (code * 0x1C);
         pos += next - p;
         y -= sx * ((*((f32 *) (g + 4))) + (*((f32 *) (g + 8))));
       }
