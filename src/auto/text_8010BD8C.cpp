@@ -31,7 +31,7 @@ extern "C" s32 __dt__Q36nw4hbm2ut6detail11ResFontBaseFv(s32, s32);
 extern "C" s32 fn_80128668(void);
 extern "C" void* constructResFontBase(void*, const void*);
 extern "C" const char resFontVtable[];
-extern "C" const char lbl_803293A8[];
+extern "C" const char resFontBaseVtable[];
 extern "C" const char lbl_80329400[];
 extern "C" const char lbl_80329140[];
 
@@ -639,7 +639,7 @@ extern "C" void* constructResFontBase(void* arg0, const void* arg1) {
     typedef void (Dummy::*PMF)();
     *(const void* volatile*)arg0 = lbl_80329400;
     *(PMF*)((char*)arg0 + 4) = &Dummy::f;
-    *(const void**)arg0 = lbl_803293A8;
+    *(const void**)arg0 = resFontBaseVtable;
     *(u32*)((char*)arg0 + 0x10) = 0;
     *(u32*)((char*)arg0 + 0x14) = 0;
     return arg0;
