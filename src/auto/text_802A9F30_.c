@@ -80,7 +80,7 @@ extern void *gUiStunParts;
 extern int gCarEffectEntries;
 void endParticleUpdatePass(void);
 __declspec(section ".sdata") extern float sFloatZero;
-s32 fn_802A9F30(void *arg0)
+s32 startAirStreamTrailEventHandler(void *arg0)
 {
   extern double lbl_805649E8;
   UnkAAF04Conversion conversion;
@@ -877,7 +877,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
     initCarEffectEntries();
     lbl_8055CC60 = RegisterTextureByName("airstrm.tex", 0);
     lbl_8055CC64 = RegisterTextureByName("entrypuff.tex", 0);
-    Event_RegisterHandler(fn_802A9F30, 0xF);
+    Event_RegisterHandler(startAirStreamTrailEventHandler, 0xF);
     Event_RegisterHandler(activateTrailEventHandler, 0x10);
     Event_RegisterHandler(stunSparkEventHandler, 0x11);
     *(char *)&gUseFixedWaveAngle = (*(int *)((char *)getSceneState() + 4) == 0x180304);
@@ -894,7 +894,7 @@ void noopCarEffectEntryCtor(void) {}
     extern void EventUnInstallHandler(void (*)(void));
     extern void freeNewArrayBlock(void *);
     extern void releaseTextureRef(int);
-    extern s32 fn_802A9F30(void *), activateTrailEventHandler(s32 *);
+    extern s32 startAirStreamTrailEventHandler(void *), activateTrailEventHandler(s32 *);
     extern s32 stunSparkEventHandler(void *);
     extern unsigned char gUseFixedWaveAngle;
     extern void *gUiStunParts;
@@ -903,7 +903,7 @@ void noopCarEffectEntryCtor(void) {}
     int *buffer;
 
     gUseFixedWaveAngle = 0;
-    EventUnInstallHandler((void (*)(void))fn_802A9F30);
+    EventUnInstallHandler((void (*)(void))startAirStreamTrailEventHandler);
     EventUnInstallHandler((void (*)(void))activateTrailEventHandler);
     EventUnInstallHandler((void (*)(void))stunSparkEventHandler);
 
