@@ -1810,7 +1810,8 @@ const DVDDiskID* DVDGetCurrentDiskID(void) {
     return &((OSBootInfo*)OSPhysicalToCached(OS_PHYS_BOOT_INFO))->diskID;
 }
 
-/* DVD driver low-level interrupt callback: stores the reported interrupt type for __DVDGetCoverStatus to poll. */ static void __BS2DVDLowCallback(u32 intType) {
+/* DVD driver low-level interrupt callback: stores the reported interrupt type for __DVDGetCoverStatus to poll. */
+static void __BS2DVDLowCallback(u32 intType) {
     __BS2DVDLowIntType = intType;
 }
 
