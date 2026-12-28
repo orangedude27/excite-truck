@@ -127,7 +127,7 @@ extern void PSVECNormalize(float *, float *);
 extern double mslSqrt(float);
 extern float randFloatInRange(int, float, float);
 extern void applyExternalImpulse(void *, int, int, float *, float *, int, int, void *, float);
-extern float lbl_80561BF0, floatOnePointZero, lbl_80561BF8, lbl_80561BFC, lbl_80561C00;
+extern float floatMinDistSq, floatOnePointZero, lbl_80561BF8, lbl_80561BFC, lbl_80561C00;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -152,7 +152,7 @@ extern "C" void applyRadialBlastAtPoint(float *pos, int target, float radius, fl
     gatherPhobLists(lists, &count, pos);
     one = floatOnePointZero;
     offset = lbl_80561C00;
-    zero = lbl_80561BF0;
+    zero = floatMinDistSq;
     iter = lists;
     for (i=0; i<count; ) {
         node = (void **)**iter;
