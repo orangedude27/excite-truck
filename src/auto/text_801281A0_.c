@@ -751,6 +751,7 @@ extern char sBlockMarkInternal, sBlockMarkNormal;
 #pragma push
 #pragma opt_lifetimes on
 void MemDumpRingBlocks(void *ring, int flags, int unused) {
+    HeapRingControl *heapRing = (HeapRingControl *)ring;
     char *text = gMemDebugStrings;
     int used;
     int count;
@@ -766,7 +767,7 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
         goto check;
     loop:
         {
-            HeapBlockHeader *record = (HeapBlockHeader *)(*(char **)((char *)ring + 0xC) + offset);
+            HeapBlockHeader *record = (HeapBlockHeader *)(heapRing->base + offset);
             if (record->signature != 0x53544B41)
                 ((void (*)(void *, ...))Abend_Panic)(text + 0x380, record);
             equal = !strcmp(record->name, text + 0x5C);
