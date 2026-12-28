@@ -52,7 +52,7 @@ typedef struct {
 extern const char lbl_80349DC8[];
 extern const char lbl_80349DFC[], lbl_80349E24[], lbl_80349E18[], lbl_80349E08[];
 extern float lbl_8055CC80;
-extern int gAirStreamTextureId, lbl_8055CC64;
+extern int gAirStreamTextureId, gEntryPuffTextureId;
 extern float sFloatZero, sEffectHalf, sUnity, sWaveAngleMax, lbl_80564A04, lbl_80564A58, sWaveScaleMax, lbl_80564A6C, lbl_80564A70, lbl_80564A74, lbl_80564A78, lbl_80564A7C, lbl_80564A80, lbl_80564A84, lbl_80564A88, sWaveScaleMin, lbl_80564A90, lbl_80564A94;
 extern void *operatorNewArray(int, const char *);
 extern void *operatorNew(int, const char *);
@@ -573,7 +573,7 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
 #pragma pop
 /* Reserved per-object draw step in the stunt-car effect pass: drawCarEffects calls it between the air-stream trail (drawAirStreamTrail) and the entry-puff quads (drawEntryPuffs) for every object, but it draws nothing in this build. */ void reservedCarEffectDrawStep(int drawList, int entry, int object) {}
 
-extern int lbl_8055CC64;
+extern int gEntryPuffTextureId;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, sUnity;
 extern float lbl_80564A20, sWavePhaseStep, lbl_80564A4C, lbl_80564A54;
 extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
@@ -590,7 +590,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
   double sp68;
   extern void DrawList_endMeshPass(void);
   extern void DrawList_RestoreNormalMode(void);
-  extern int lbl_8055CC64;
+  extern int gEntryPuffTextureId;
   extern float sFloatZero;
   extern float sEffectHalf;
   extern float lbl_805649F8;
@@ -666,7 +666,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
   frame.words[11] = *((unsigned int *) (data + 0x2C));
   if ((*((float *) (obj + 0xF0))) > lbl_80564A58)
   {
-    DrawList_ResetAndBeginMode2(lbl_8055CC64);
+    DrawList_ResetAndBeginMode2(gEntryPuffTextureId);
     var_r28 = 0;
     sp58 = (double) (*((float *) (&frame.words[9])));
     temp_f20 = *((float *) (&frame.words[0]));
@@ -876,7 +876,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
     gUiStunParts = stunPartEntries;
     initCarEffectEntries();
     gAirStreamTextureId = RegisterTextureByName("airstrm.tex", 0);
-    lbl_8055CC64 = RegisterTextureByName("entrypuff.tex", 0);
+    gEntryPuffTextureId = RegisterTextureByName("entrypuff.tex", 0);
     Event_RegisterHandler(startAirStreamTrailEventHandler, 0xF);
     Event_RegisterHandler(activateTrailEventHandler, 0x10);
     Event_RegisterHandler(stunSparkEventHandler, 0x11);
@@ -898,7 +898,7 @@ void noopCarEffectEntryCtor(void) {}
     extern s32 stunSparkEventHandler(void *);
     extern unsigned char gUseFixedWaveAngle;
     extern void *gUiStunParts;
-    extern int gCarEffectEntries, gAirStreamTextureId, lbl_8055CC64;
+    extern int gCarEffectEntries, gAirStreamTextureId, gEntryPuffTextureId;
     int *object;
     int *buffer;
 
@@ -923,8 +923,8 @@ void noopCarEffectEntryCtor(void) {}
 
     releaseTextureRef(gAirStreamTextureId);
     gAirStreamTextureId = -2;
-    releaseTextureRef(lbl_8055CC64);
-    lbl_8055CC64 = -2;
+    releaseTextureRef(gEntryPuffTextureId);
+    gEntryPuffTextureId = -2;
 }
 
 #pragma dont_inline on
