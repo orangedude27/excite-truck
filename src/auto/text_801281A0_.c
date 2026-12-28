@@ -629,14 +629,14 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
     }
     record = (void *)((u8 *)*(void **)((u8 *)ring + 0xC) + *(s32 *)((u8 *)ring + 4));
     memset(record, 0, 0x40);
-    strcpy((char *)record + 4, name);
-    *((u8 *)record + 0x24) = 1;
-    *(s32 *)((u8 *)record + 0x30) = allocSource;
-    *(s32 *)((u8 *)record + 0x28) = size;
-    *(s32 *)((u8 *)record + 0x2C) = requestedSize;
-    *(u32 *)record = 0x53544B41;
-    *(void **)((u8 *)record + 0x34) = *(void **)((u8 *)ring + 0x10);
-    *(u32 *)((u8 *)record + 0x3C) = 0x53544B41;
+    strcpy(((HeapBlockHeader *)record)->name, name);
+    ((HeapBlockHeader *)record)->allocated = 1;
+    ((HeapBlockHeader *)record)->allocSource = allocSource;
+    ((HeapBlockHeader *)record)->alignedSize = size;
+    ((HeapBlockHeader *)record)->requestedSize = requestedSize;
+    ((HeapBlockHeader *)record)->signature = 0x53544B41;
+    ((HeapBlockHeader *)record)->newer = *(HeapBlockHeader **)((u8 *)ring + 0x10);
+    ((HeapBlockHeader *)record)->trailingSignature = 0x53544B41;
     *(void **)((u8 *)ring + 0x10) = record;
     memset((u8 *)record + 0x40, 0xE3, size);
     start = (u8 *)record + 0x40;
