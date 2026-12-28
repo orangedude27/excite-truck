@@ -7,10 +7,16 @@
 // "missing target_function"; get_claims, claim_readable (refuses while the lease
 // is live), file_status, read_file, edit_file and the docs tools work):
 // - BLOCKER: ticksToSeconds lease 44f6d7a90356b90350a3afcb cannot be released
-//   (release_function is one of the broken tools) and does NOT lapse on its own;
-//   polling get_claims/claim_readable renews its rolling expires_at, so do not
-//   poll in a loop. The user must clear the claim manually or fix the
-//   arg-stripping bug. Until then no claims, compiles, scoring or releases.
+//   (release_function is one of the broken tools; get_candidate, get_assembly
+//   and release_function all still fail with "missing target_function" as of
+//   the session recorded 1798473xxx). The user must fix the arg-stripping bug
+//   or clear the claim manually. Until then no claims, compiles, scoring or
+//   releases. Working channels that session confirmed: get_claims,
+//   claim_readable (refuses while the lease is live), file_status, read_file,
+//   edit_file, rename_symbol, docs/facts tools — all empty or done: the
+//   move-record-camera-follow doc page (rev 6) already covers this unit's
+//   camera system, facts_to_write says every kept fact is on a page,
+//   pages_to_check is empty, claim_mod has no specs waiting.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
