@@ -341,7 +341,7 @@ extern "C" f32 legacyTextScreenX(f32 x) {
         virtual s32 f6(const char *, s32);
         virtual f32 f7(const char *);
     };
-    extern char lbl_8032CF18[];
+    extern char sElemJustPropName[];
     extern u8 legacyTextCoords;
     extern f32 legacyTextScreenX(f32);
     extern f32 legacyTextScreenY(f32);
@@ -353,7 +353,7 @@ extern "C" f32 legacyTextScreenX(f32 x) {
         *(f32 *)((u8 *)outEntry + 4) = legacyTextScreenX(*(f32 *)((u8 *)outEntry + 4));
         *(f32 *)((u8 *)outEntry + 8) = legacyTextScreenY(*(f32 *)((u8 *)outEntry + 8));
     }
-    *(s32 *)((u8 *)outEntry + 0xC) = obj->f6(lbl_8032CF18, 0);
+    *(s32 *)((u8 *)outEntry + 0xC) = obj->f6(sElemJustPropName, 0);
 }
 #pragma dont_inline reset
 #pragma pop
