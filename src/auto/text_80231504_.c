@@ -807,7 +807,7 @@ extern u32 lbl_8055B9D4;
      * new block is byte-swapped when the archive read it in the other byte
      * order, registered as a "<name>.tex" texture resource and appended to the
      * cache table. */
-    register char *stringBase = gTexMessages;
+    register char *stringBase = gTextMessages;
     s32 index;
     s32 offset;
     u8 *data;         /* the cache slot while it is looked up, the block afterwards */
