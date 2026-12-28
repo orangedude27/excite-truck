@@ -7,7 +7,11 @@
 //   setLightSpecularAttenuation, noopStub80181438 ->
 //   driverInterfaceBaseNoopVirtual74, noopStub80181440 ->
 //   driverInterfaceBaseNoopVirtual7C (every match kept), and moved their inline
-//   comments above the functions (file style). OPEN ITEMS below unchanged.
+//   comments above the functions (file style); also de-duplicated comments on
+//   setControlFlagAndCenterSteering/pollInputEvents/shapeAnalogAxis and moved
+//   in-body comments above initDriverSystem/shutdownDriverInterfaces/
+//   physDriverUpdate/applyDriverOptions (all comment-only, all matches kept).
+//   OPEN ITEMS below unchanged.
 //   Previous session log: getDriverSteeringValue -1.0f literal replaced with the
 //   existing gConstMinusOne extern (guarded edit, match kept): removes the
 //   duplicate `@893 = -1.0f` from the unit's .sdata2 diff. The 1.0f literal in
