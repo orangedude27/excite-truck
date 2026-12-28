@@ -23,6 +23,11 @@
 //     vfPathSplitDriveAndName expired and the queue advanced on its own.
 //     USER ACTION still required: apply the two-file trim together outside
 //     the guard. Function-scoped tools still fail 'missing target_function'.
+//     Same session after that: the vfPathSplitDriveAndName lease expired and
+//     the queue advanced; 8 TIDY-A-FILE claims closed via tidy_done (rename_symbol
+//     landed sGTimeFloatPrecisionWarning, sTrkefxValFilename, sAXStudioStorage;
+//     the other 5 files were already-clean SDK sources with no address-only
+//     names). tidy_done closes file claims even with no edits landed.
 //   - Latest session: claim_readable handed out TIDY A FILE
 //     src/auto/text_802445FC_.c (7/7 matched, every function already
 //     readable/aliased; only leftovers are comment dedup and an unused
