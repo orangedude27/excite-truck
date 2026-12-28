@@ -9,6 +9,7 @@ extern const float carEntryBundleScale;
 extern void buildCarEngineSoundCurve(void *, void *, void *, float, float, float);
 extern void *operatorNew(int, const char *);
 extern void constructAudioListener(void);
+extern float sZeroFloatValue;
 
 #pragma scheduling invalid_target
 /* Allocate a 4-byte "carelmgr" object and install its vtable on success. */
