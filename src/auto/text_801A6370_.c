@@ -110,6 +110,15 @@
 //   succeeds; note that even a fresh claim cannot be scored or released while
 //   the arg-stripping bug persists — the user must fix the harness or clear
 //   claim 44f6d7a90356b90350a3afcb manually.
+//   SESSION (latest): get_candidate, get_function, release_function,
+//   compile_patch, get_search_brief and find_similar ALL still fail with
+//   "missing target_function" (compile_patch/get_search_brief/find_similar
+//   newly confirmed broken this session). claim_readable refused 6x;
+//   expires_at 1798476768.618519 unchanged before/after via get_claims —
+//   polling safe, no renewal. Lease still live at session end; next session
+//   poll claim_readable once the clock passes 1798476768, then score rev
+//   bcf5962e27109ce6244d (current in-file bias-above-union variant) vs the
+//   89 baseline and release with notes.
 // - ticksToSeconds (file_status: 13 insns left): the in-file source is the
 //   bias-above-union variant (rev bcf5962e27109ce6244d), UNSCORED. When compile
 //   tools work: score it vs the old baseline (score 89, 13-insn scheduler diff;
