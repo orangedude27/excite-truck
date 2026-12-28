@@ -2013,8 +2013,6 @@ extern u8 sInterludeOverlayName[];
 
 extern int __cntlzw(unsigned int);
 /* Normalize the active physics command's mode word (getActivePhysicsMode) to a 0/1 boolean via two count-leading-zeros, cache it in this overlay's flag byte at +4 (read by isPreRaceOverlayDone), and clear byte +5. */ void refreshPhysicsModeFlag(void *overlay) {
-    /* Normalize the mode query getActivePhysicsMode to a 0/1 boolean (two count-leading-
-     * zeros) into this overlay object's flag byte at +4, and clear byte +5. */
     s32 modeWord = getActivePhysicsMode();
     s32 isNonZero = (u32)__cntlzw(modeWord) >> 5;
     isNonZero = (u32)__cntlzw(isNonZero) >> 5;
