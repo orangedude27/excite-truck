@@ -149,7 +149,8 @@ extern void Abend_Log(char *, int);
 extern char sSaveSimpleTgaError[]; /* "save_simple_tga: Can't create \"%s\"" error format */
 #pragma push
 #pragma scheduling on
-/* Saves an image buffer (width/height at +0/+4, pixels at +8) as a 32-bit TGA file with an 18-byte header. */ int saveSimpleTga(int filePath, const void *image) {
+/* Saves an image buffer (width/height at +0/+4, pixels at +8) as a 32-bit TGA file with an 18-byte header. */
+int saveSimpleTga(int filePath, const void *image) {
     int result = 0;
     int width;
     int height;
