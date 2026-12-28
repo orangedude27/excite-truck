@@ -32,7 +32,7 @@ extern "C" s32 fn_80128668(void);
 extern "C" void* constructResFontBase(void*, const void*);
 extern "C" const char resFontVtable[];
 extern "C" const char resFontBaseVtable[];
-extern "C" const char lbl_80329400[];
+extern "C" const char resFontBasePlaceholderVtable[];
 extern "C" const char lbl_80329140[];
 
 /* nw4hbm::ut: one code range of a font's code-map list (ut_ResFontBase.cpp).

@@ -32,7 +32,7 @@ extern "C" s32 fn_80128668(void);
 extern "C" void* constructResFontBase(void*, const void*);
 extern "C" const char resFontVtable[];
 extern "C" const char resFontBaseVtable[];
-extern "C" const char lbl_80329400[];
+extern "C" const char resFontBasePlaceholderVtable[];
 extern "C" const char lbl_80329140[];
 
 /* nw4hbm::ut: one code range of a font's code-map list (ut_ResFontBase.cpp).
@@ -637,7 +637,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 extern "C" void* constructResFontBase(void* arg0, const void* arg1) {
     struct Dummy { void f(); };
     typedef void (Dummy::*PMF)();
-    *(const void* volatile*)arg0 = lbl_80329400;
+    *(const void* volatile*)arg0 = resFontBasePlaceholderVtable;
     *(PMF*)((char*)arg0 + 4) = &Dummy::f;
     *(const void**)arg0 = resFontBaseVtable;
     *(u32*)((char*)arg0 + 0x10) = 0;

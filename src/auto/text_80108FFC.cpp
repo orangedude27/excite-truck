@@ -30,7 +30,7 @@ extern "C" s32 fn_80128668(void);
 extern "C" void* constructResFontBase(void*, const void*);
 extern "C" const char resFontVtable[];
 extern "C" const char resFontBaseVtable[];
-extern "C" const char lbl_80329400[];
+extern "C" const char resFontBasePlaceholderVtable[];
 extern "C" const char lbl_80329140[];
 
 /* nw4hbm::ut: one code range of a font's code-map list (ut_ResFontBase.cpp).
@@ -635,7 +635,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 /* nw4hbm::ut::detail::ResFontBase::ResFontBase: install the placeholder-then-ResFontBase vtable and clear the bookkeeping/mResource/mFontInfo words (m2c shape required for the match). */ extern "C" void* constructResFontBase(void* self, const void* unusedInit) {
     struct Dummy { void f(); };
     typedef void (Dummy::*PMF)();
-    *(const void* volatile*)self = lbl_80329400;
+    *(const void* volatile*)self = resFontBasePlaceholderVtable;
     *(PMF*)((char*)self + 4) = &Dummy::f;
     *(const void**)self = resFontBaseVtable;
     *(u32*)((char*)self + 0x10) = 0;
