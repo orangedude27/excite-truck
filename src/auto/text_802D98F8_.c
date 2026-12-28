@@ -99,7 +99,7 @@ extern void shutdownDrawAndTextureState(void);
     extern unsigned char sSpuRefillBusy;
     extern unsigned char sDvdDeferredReset;
     extern unsigned char sGxFrameActive;
-    extern unsigned char lbl_8055FE48;
+    extern unsigned char sFramebufferLossFlag;
     extern s32 lbl_8055FE4C;
     extern char sNoErrorMsg[];
 
@@ -153,8 +153,8 @@ extern void shutdownDrawAndTextureState(void);
         OSDisableInterrupts();
         noFramebuffer = GX_IsXFBSet() == 0;
         OSEnableInterrupts();
-        if (noFramebuffer != 0 && lbl_8055FE48 == 0) {
-            lbl_8055FE48 = flagOn;
+        if (noFramebuffer != 0 && sFramebufferLossFlag == 0) {
+            sFramebufferLossFlag = flagOn;
             Abend_Log(msgBase + 0x224);
             InitMenuVideoMode(2);
         }
@@ -164,9 +164,9 @@ extern void shutdownDrawAndTextureState(void);
     }
 
     OSDisableInterrupts();
-    if (lbl_8055FE48 != 0 && gDvdDriveState == 0) {
+    if (sFramebufferLossFlag != 0 && gDvdDriveState == 0) {
         Abend_Log(msgBase + 0x240);
-        lbl_8055FE48 = 0;
+        sFramebufferLossFlag = 0;
         shutdownDrawAndTextureState();
     }
     OSEnableInterrupts();
