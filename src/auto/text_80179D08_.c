@@ -721,10 +721,14 @@ void lerpRotationMatrix(void *__restrict dst, float *__restrict matrixA, float *
         base[i] = matrixA[i] + t * (matrixB[i] - matrixA[i]);
     }
 
+    /* Row 0 is the side (right) axis, row 1 the up axis, row 2 the forward axis. */
     PSVECNormalize(base, base);
     PSVECNormalize(base + 3, base + 3);
     PSVECNormalize(base + 6, base + 6);
 
+    /* Gram-Schmidt: up = forward x side, then forward = side x up, so the three
+       rows become mutually orthogonal again after the lerp skewed them. The
+       per-component copies are how the original reads them (load order matters). */
     sideZ = base[2];
     sideY = base[1];
     sideX = base[0];
