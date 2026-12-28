@@ -1,15 +1,11 @@
-//   SESSION (latest): the stale ticksToSeconds lease CLEARED (get_claims empty
-//   after release attempts; release_function still errors "missing
-//   target_function" but the claim is gone). claim_readable then handed
-//   updateCatchupStatus (0x8013B950); renamed its function-local struct Dummy
-//   -> struct DeitySlot via guarded edit_file (build verified, all matched
-//   functions still match). make_readable/polish_function/get_candidate/
-//   release_function/get_function/compile_and_diff still strip target_function,
-//   so the function cannot be formally marked readable or released; next
-//   claim_readable returns the same function. file_status also shows
-//   setupCatchupParams (same unit) is UNMATCHED (84 insns) despite the
-//   readability claim flow — a matching task, not compilable with current tools.
-//   Docs/mod channels still empty.
+//   SESSION LOG (newest first; the per-session notes below are historical):
+//   1798479xxx: ticksToSeconds lease 38e6847698c10bbb19209806 held, renewed by
+//   a claim_function call to expires_at 1798479674.80; claim_readable refusals
+//   neutral. All function-scoped tools still strip target_function. Next: poll
+//   claim_readable (never claim_function) until it succeeds; source work only.
+//   1798478xxx: stale lease cleared; claim_readable handed updateCatchupStatus
+//   (0x8013B950), made source-readable via guarded edit_file (Dummy->DeitySlot);
+//   setupCatchupParams (same unit) UNMATCHED (84 insns) — a matching task.
 
 // split_file divides it into the game's real files (file_status shows its range).
 //
