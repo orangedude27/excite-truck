@@ -546,7 +546,7 @@ extern char *getIdentSlotName(int);
 extern void startArtAnim(s32, s32);
 extern void pauseArtAnim(s32, s32);
 extern void advanceAnimPlayer(s32);
-extern f32 lbl_805629E0;
+extern f32 sRevealStep;
 extern f32 lbl_805629E8;
 extern f32 lbl_805629EC;
 extern f32 lbl_805629F0;
@@ -683,7 +683,7 @@ void fillResultPanelText(void *panel, void *statKey) {
         break;
     }
     case 2: {
-        f32 t = lbl_805629E0 + *(f32 *)(obj + 4);
+        f32 t = sRevealStep + *(f32 *)(obj + 4);
         *(f32 *)(obj + 4) = (lbl_805629E4 < t) ? lbl_805629E4 : t;
         if ((f32)__fabs(*(f32 *)(obj + 4) - lbl_805629E4) <= s_floatEpsilon[0]) {
             *(s32 *)obj = 3;
