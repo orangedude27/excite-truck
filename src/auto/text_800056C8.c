@@ -704,7 +704,6 @@ s32 noopSuccessStub(void) {
 }
 
 #pragma cplusplus on
-/* When the current player's value is within the session time window and the arena overlay is active, notify the global master (v22). */
 /* If the current player's value is inside the session time window and the arena overlay is active, forwards the event id to the arena master. */ extern "C" void notifyArenaMasterOfEvent(s32 playerValues, s32 eventId) {
     bool inWindow;
     f32 zero = 0.0f;
