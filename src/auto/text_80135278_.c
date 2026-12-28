@@ -1079,8 +1079,6 @@ typedef struct {
     return *(float *)((char *)entry + 8);
 }
 #pragma cplusplus reset
-/* Scene-init wrapper: forwards to installSceneCallbackSingleton, which loads the PSSystem setup data and installs
- * the global callback singleton (sSceneCallbackSingleton). Called just before AI car setup (fn_8013477C). */
 /* Scene-init wrapper: forwards to installSceneCallbackSingleton, which loads the PSSystem setup data and installs sSceneCallbackSingleton; called from beginWorldCommon just before AI car setup. */ void createSceneCallbackSingleton(void) {
     installSceneCallbackSingleton();
 }
