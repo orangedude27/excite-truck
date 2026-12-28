@@ -2074,8 +2074,6 @@ s32 queueCameraModeOverride0B(void) {
 }
 
 /* Handles arena post-race overlay UI command 1000 by forwarding eventValue and the low 16 bits of packedParam to sendUiEventToArenaMaster. */ s32 sendArenaPostRaceUiCommand(void *overlay, void *eventValue, s32 command, void *packedParam) {
-    /* For command 1000, forward `value` and the low 16 bits of the packed
-     * parameter to the UI object's method; otherwise do nothing. */
     if ((u32)command == 0x3e8) {
         u32 bits = (u32)packedParam;
         s32 lowParam = bits & 0xFFFF;
