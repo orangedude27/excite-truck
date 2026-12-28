@@ -3247,7 +3247,7 @@ extern u8 hidh_conn_initiate(u32 dev_handle);
 
 extern char l2caDeregisterCalledLogStr[];
 extern char l2capPsmNotFoundForDeregStr[];
-extern char lbl_80318C8C[];
+extern char l2capSecCompUnknownBdAddrStr[];
 void hidh_conn_deregister(void)
 {
     // Deregisters the Bluetooth HID control and interrupt L2CAP PSMs during BTE stack shutdown.

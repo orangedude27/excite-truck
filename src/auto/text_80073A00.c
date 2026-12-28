@@ -3498,7 +3498,7 @@ extern u8 hidh_conn_initiate(u32 dev_handle);
 
 extern char l2caDeregisterCalledLogStr[];
 extern char l2capPsmNotFoundForDeregStr[];
-extern char lbl_80318C8C[];
+extern char l2capSecCompUnknownBdAddrStr[];
 
 extern u8 lbl_80317F78[];
 extern u8 lbl_80317F98[];

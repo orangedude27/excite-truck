@@ -3706,7 +3706,7 @@ extern UINT8 L2CA_DataWrite(UINT16, BT_HDR *);
 
 extern char l2caDeregisterCalledLogStr[];
 extern char l2capPsmNotFoundForDeregStr[];
-extern char lbl_80318C8C[];
+extern char l2capSecCompUnknownBdAddrStr[];
 
 UINT16 L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *info);
 
