@@ -1,5 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
+// NOTE (.sdata2): the three `1.0f - (...)` literals in startNextCameraMove were
+// replaced with extern sOneConst (guarded; all 15 matched functions unchanged) to
+// drop this unit's extra pooled 1.0f/0x0 .sdata2 entries the original lacks.
+// Verify with a fresh build; startNextCameraMove's own score is untested (all
+// compile/scoring tools hit the harness "missing target_function" bug).
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
