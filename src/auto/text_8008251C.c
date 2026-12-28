@@ -2988,7 +2988,7 @@ extern void gap_disconnect_ind(u16 cid, BOOLEAN ack_needed);
 extern void gap_data_ind(u16 cid, void *p_buf);
 
 
-extern char lbl_803173A8[];
+extern char gapConnRcvdL2capCongestedStr[];
 extern void gap_congestion_ind(u16 cid, u16 congest);
 
 

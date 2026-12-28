@@ -15552,14 +15552,14 @@ found:
 #pragma optimization_level 4
 }
 
-extern char lbl_803173A8[];
+extern char gapConnRcvdL2capCongestedStr[];
 void gap_congestion_ind(u16 cid, u16 congest) {
     u8 *p;
     u8 *res;
     u16 i;
 
     if (gapControlBlock[0x28] >= 4) {
-        bteLogMsg2(0xE0003, lbl_803173A8, congest, cid);
+        bteLogMsg2(0xE0003, gapConnRcvdL2capCongestedStr, congest, cid);
     }
     p = gapControlBlock + 0xAC;
     for (i = 0; i < 8; i++, p += 0x60) {

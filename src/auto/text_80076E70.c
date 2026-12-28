@@ -3142,7 +3142,7 @@ extern u8 lbl_80559078[],gapConnIndUnexpectedWarningStr[],gapConnRcvdL2capConnIn
 extern char gapConnRcvdL2capDiscStr[];
 
 
-extern char lbl_803173A8[];
+extern char gapConnRcvdL2capCongestedStr[];
 
 extern u8 lbl_803173E0[];
 #pragma scheduling on
