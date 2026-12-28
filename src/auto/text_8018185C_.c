@@ -128,7 +128,7 @@ extern float alternateTruckParams[];
 extern unsigned char gLfoModeFlag;
 extern const float lbl_80561CC4;
 extern const float lbl_80561CC8;
-extern void fn_8018185C(void *, const float *);
+extern void computeEngineSoundCurve(void *, const float *);
 extern void clearPhobImpulseState(void *);
 extern void fn_8018A750(void *, int);
 extern void Deity_launchPathFollowByIndex(int, int, int);
@@ -230,7 +230,7 @@ struct BA54CallObj {
 };
 #pragma cplusplus reset
 #pragma scheduling invalid_target
-void fn_8018185C(void *arg0, const float *arg1)
+void computeEngineSoundCurve(void *arg0, const float *arg1)
 {
   float *out = (float *) arg0;
   register float slope1;
@@ -303,7 +303,7 @@ void fn_801819A0(void *dst, float * __restrict arg1, void *arg2, float scale, fl
     values[2] = t3;
     values[1] = c * farg2;
     values[3] = d * farg1;
-    fn_8018185C(dst, values);
+    computeEngineSoundCurve(dst, values);
 }
 /* Return the truck's value at +0x2D8 scaled by tuning coefficient [6] from the dirty
  * parameter table (sDirtyTruckParams) when the truck's dirty flag (+0x259D) is set,
