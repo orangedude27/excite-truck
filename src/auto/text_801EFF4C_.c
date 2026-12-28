@@ -10,7 +10,7 @@ extern int wheelmod_key_model;
 extern int sDistKey;
 extern float lbl_80562F28;
 extern float lbl_80562F1C;
-extern float lbl_80562F18;
+extern float sUnitF;
 extern int __cntlzw(unsigned int);
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern int gWheelEntryTable[64];
@@ -100,7 +100,7 @@ int initWheelInstanceIfPresent(int modName, int wheel) {
 
 extern float inchesToMeters;
 extern float diameterToRadius;
-extern float lbl_80562F18;
+extern float sUnitF;
 extern char sKeyTireDiameter[];
 extern char sKeyRimDiameter[];
 extern int sKeyWidth;
@@ -187,7 +187,7 @@ extern "C" void readWheelModDimensions(void *wheel, void *dimensionsSource) {
     value = dimensions->getFloat((int)&sKeyRimDiameter) * inchesToMeters;
     *(float *)((char *)wheel + 0x1C) = value * diameterToRadius;
     value = dimensions->getFloat((int)&sKeyWidth) * inchesToMeters;
-    *(float *)((char *)wheel + 0x24) = lbl_80562F18;
+    *(float *)((char *)wheel + 0x24) = sUnitF;
     *(float *)((char *)wheel + 0x20) = value;
 }
 
@@ -558,7 +558,7 @@ extern "C" void initWheelMod(int wheel, const char *className) {
 #pragma pop
 extern float inchesToMeters;
 extern float diameterToRadius;
-extern float lbl_80562F18;
+extern float sUnitF;
 extern int sKeyWidth;
 extern int wheelModTable;
 extern int wheelModCount;
@@ -657,7 +657,7 @@ int constructWheelInstance(int arg0, int arg1, int arg2, int arg3) {
     *(int *)(arg0 + 0xC) = arg3;
     if ((arg3 == 0) || (arg3 == 2)) {
         float z = lbl_80562F1C;
-        float one = lbl_80562F18;
+        float one = sUnitF;
         *(int *)(arg0 + 0x10) = (unsigned int)__cntlzw(1) >> 5;
         *(unsigned char *)(arg0 + 0x14) = 0;
         *(float *)(arg0 + 0x18) = one;
@@ -685,7 +685,7 @@ int initDetachedWheelInstance(int arg0, int arg1) {
     WheelInstance *wheel = (WheelInstance *)arg0;
     int mod = getOrCreateWheelMod((const char *)arg1);
     float zero = lbl_80562F1C;
-    float one = lbl_80562F18;
+    float one = sUnitF;
 
     wheel->mod = (WheelMod *)mod;
     wheel->state = 0;
@@ -956,7 +956,7 @@ int selectWheelLodIndex(void **tablePtr, int point) {
     return lodCount - 1;
 }
 
-#define wheelmod_spin_forward lbl_80562F18  /* .sdata2: 1.0f, the wheels that are not mirrored */
+#define wheelmod_spin_forward sUnitF  /* .sdata2: 1.0f, the wheels that are not mirrored */
 #define wheelmod_spin_reversed lbl_80562F2C /* .sdata2: -1.0f, mirrored wheels roll the other way */
 #define wheelmod_angle_zero lbl_80562F1C    /* .sdata2: 0.0f, the Euler components left alone */
 #define WHEELMOD_LOD_TABLE 0x28             /* offsetof(WheelMod, lods) */
