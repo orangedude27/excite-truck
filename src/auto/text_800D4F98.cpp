@@ -2388,7 +2388,7 @@ struct VFiPFVolume {
     u32 sectorsPerCluster;            /* 0x1640 read/write granularity */
     s32 pageOwner;                    /* 0x1644 id a page claimed for a file gets */
     char name[0x1654 - 0x1648];              /* 0x1648 NUL-terminated volume name (max 11 chars) */
-    CacheSlot cache[4];               /* 0x1654 the four cached pages */
+    CacheSlot cache[4];               /* 0x1654 the four per-task cache slots (0x240-byte entries) */
     u32 fatBlocks;                    /* 0x1F74 words of the FAT bitmap per block */
     void *fatList;                    /* 0x1F78 the FAT bitmap blocks */
     void **fatLink;                   /* 0x1F7C end of that list, &fatList when empty */
