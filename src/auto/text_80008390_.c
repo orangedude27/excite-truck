@@ -215,7 +215,7 @@ extern u8 g_soundTestInputMode;
 extern f32 g_uiIdleTimer;
 extern f32 sOneFloatConst;
 extern f32 sUiZeroFloat;
-extern f32 lbl_805601D0;
+extern f32 sUiIdleSecondsPerFrame;
 #pragma dont_inline on
 #pragma optimization_level 2
 s32 updateUiModeFromPad(void) {
@@ -232,7 +232,7 @@ s32 updateUiModeFromPad(void) {
        * threshold, fall back to mode 4 (attract). A mode change resets the timer
        * to 0 (sUiZeroFloat) unless it reverts from 4; otherwise the old mode is
        * kept. The timer always advances by one frame of seconds
-       * (lbl_805601D0 = 0.0166834, the same value as sFrameSeconds).
+       * (sUiIdleSecondsPerFrame = 0.0166834, the same value as sFrameSeconds).
        * Returns the current mode. */
     if (*(volatile u8 *)&g_soundTestInputMode == 0 && HomeMenu_isActive() == 0 && copyPadStateRecord(sp, 0) != 0) {
         input = *(u32 *)(sp + 0x40);
@@ -271,7 +271,7 @@ s32 updateUiModeFromPad(void) {
     restore_old:
         g_uiMode = old;
     state_done:
-        g_uiIdleTimer += lbl_805601D0;
+        g_uiIdleTimer += sUiIdleSecondsPerFrame;
     }
     return g_uiMode;
 }
