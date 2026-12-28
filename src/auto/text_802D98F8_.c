@@ -101,7 +101,7 @@ extern void shutdownDrawAndTextureState(void);
     extern unsigned char lbl_8055FE39;
     extern unsigned char lbl_8055FE48;
     extern s32 lbl_8055FE4C;
-    extern char lbl_8034C680[];
+    extern char sNoErrorMsg[];
 
     register char *msgBase;
     register void **stateMessages;
@@ -113,7 +113,7 @@ extern void shutdownDrawAndTextureState(void);
        to the power button and reset requests by logging status messages and
        calling the kernel reset (KERNEL_Reset) or the state's message screen, then
        finalize once the drive returns to idle. */
-    msgBase = lbl_8034C680;
+    msgBase = sNoErrorMsg;
     if (lbl_8055FFB4 != 0)
         return;
 
