@@ -297,7 +297,6 @@ void *findPathStretch(float *point, void *unused, void *list) {
     return pathFollowerStep();
 }
 
-/* Default point/state hook: allow the operation to continue by always returning 0. */
 /* Default path-follower point-on-path hook: always returns 0, letting the caller resolve the sample normally. */ s32 projectPointOnPathDefault(void *object, void *point, void *stateOut, void *fracOut) {
     return 0;
 }
