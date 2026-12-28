@@ -643,8 +643,6 @@ extern "C" void *initLineSampler(void *self, s32 hasData, s32 resource) {
 #pragma cplusplus reset
 extern s32 operatorNewArray(s32, void *);
 extern s32 sDlatLongTimesTag[];
-/* Initialize an entry buffer: store base/count, compute total capacity, and
- * allocate a 4-byte-per-entry array tagged "dlatlong:times". */
 /* Build a line-sampler times buffer at `entry`: store the node count at +4, node count + slack as the capacity at +8, and a 4-bytes-per-node array tagged "dlatlong:times" at +0. */ void initLineTimesBuffer(void *entry, s32 nodeCount, s32 slackCount) {
     s32 capacity = nodeCount + slackCount;
     *(s32 *)((char *)entry + 4) = nodeCount;
