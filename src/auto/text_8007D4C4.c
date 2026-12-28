@@ -3860,7 +3860,7 @@ extern char l2capNoBufConnReqStr[];
 #define l2cu_save_peer_cfg_rsp_qos l2cu_save_cfg_qos
 
 extern char l2cuCreateConnScoActiveStr[];
-extern u8 lbl_80559080;
+extern u8 sTrueStr;
 extern u8 lbl_80559088;
 
 extern char l2capNoBufForCreateConnStr[];
