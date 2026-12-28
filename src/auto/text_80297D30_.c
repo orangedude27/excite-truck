@@ -6,7 +6,7 @@ extern float s_piQuarter;
 extern float lbl_8056458C;
 void fn_8000D838(void *);
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 #pragma opt_propagation off
 /* Startup constructor of this auto unit (entry _ctor_fn_80297D30_0 in .ctors):
    initializes the 4-byte block at lbl_8055F798 through fn_8000D838 and then sets
