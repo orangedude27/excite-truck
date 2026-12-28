@@ -27821,7 +27821,7 @@ UINT8 *sdpu_build_attrib_entry(UINT8 *p_out, tSDP_ATTRIBUTE *p_attr)
     return p_out;
 }
 
-extern char lbl_8031A56C[];
+extern char sdpBuildNSendErrorLogStr[];
 extern char lbl_8031A5A4[];
 void sdpu_build_n_send_error(tCONN_CB *p_ccb, UINT16 trans_num, UINT16 error_code, char *p_error_text) {
     /* Build and send an SDP Error Response PDU (optionally with an error text string) over the L2CAP connection. */
@@ -27830,7 +27830,7 @@ void sdpu_build_n_send_error(tCONN_CB *p_ccb, UINT16 trans_num, UINT16 error_cod
     UINT8 *p_buf;
 
     if (btcb[0x4630] >= 2)
-        bteLogMsg2(0xA0001, lbl_8031A56C, error_code, p_ccb->connection_id);
+        bteLogMsg2(0xA0001, sdpBuildNSendErrorLogStr, error_code, p_ccb->connection_id);
 
     p_buf = (UINT8 *)GKI_getpoolbuf(2);
     if (p_buf == NULL) {

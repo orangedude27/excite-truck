@@ -4194,7 +4194,7 @@ extern void sdp_deactivate_ccb(void *arg0);
 
 #pragma unroll reset
 
-extern char lbl_8031A56C[];
+extern char sdpBuildNSendErrorLogStr[];
 extern char lbl_8031A5A4[];
 
 /* stack/sdp/sdp_utils.c kept its static const sdp_base_uuid[] in .rodata: the
