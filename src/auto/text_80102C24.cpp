@@ -23,7 +23,7 @@ struct WsdPlayerIface {
     virtual int m7C(); virtual float m80(); virtual float m84(); virtual float m88(int);
     virtual float m8C(int); virtual float m90(int); virtual float m94(int);
 };
-extern "C" const char lbl_80328030[];
+extern "C" const char sUtCharStrmReaderCpp[];
 struct CharStrmReaderMsgs {
     char file[0x18];
     char msgThis[0x38];
@@ -522,7 +522,7 @@ extern "C" int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderU
 #pragma push
 #pragma opt_peephole reset
 extern "C" unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(void *arg0) {
-    const char *base=lbl_80328030;
+    const char *base=sUtCharStrmReaderCpp;
     unsigned int value=(unsigned int)arg0;
     int a=1,b=1,c=1,d=1,e=1,f=1;
     unsigned int t=value&0xFF000000U;
@@ -562,7 +562,7 @@ extern "C" unsigned short ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv(void 
 }
 #pragma pop
 extern "C" unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(void *arg0) {
-    const char *file = lbl_80328030;
+    const char *file = sUtCharStrmReaderCpp;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     unsigned int top = (unsigned int)arg0 & 0xFF000000U;
     if (top != 0x80000000U && ((unsigned int)arg0 & 0xFF800000U) != 0x81000000U) r10 = 0;
@@ -596,12 +596,12 @@ extern "C" unsigned short ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv(void
     return ch;
 }
 
-extern "C" const char lbl_80328030[];
+extern "C" const char sUtCharStrmReaderCpp[];
 #pragma push
 #pragma use_lmw_stmw off
 extern "C" unsigned char ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv(void *arg0) {
   s32 sentinel_const0 = 2147483648;
-    const char *file = lbl_80328030;
+    const char *file = sUtCharStrmReaderCpp;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     unsigned int top = (unsigned int)arg0 & 0xFF000000U;
     if (top != sentinel_const0 && ((unsigned int)arg0 & 0xFF800000U) != 0x81000000U) r10 = 0;
@@ -635,7 +635,7 @@ static inline bool IsSJISLeadByte(unsigned char c) {
 }
 
 extern "C" unsigned short ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv(void *arg0) {
-    const char *file = lbl_80328030;
+    const char *file = sUtCharStrmReaderCpp;
     int r5 = 1, r6 = 1, r7 = 1, r8 = 1, r9 = 1, r10 = 1;
     unsigned int top = (unsigned int)arg0 & 0xFF000000U;
     if (top != 0x80000000U && ((unsigned int)arg0 & 0xFF800000U) != 0x81000000U) r10 = 0;

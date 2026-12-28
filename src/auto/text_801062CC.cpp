@@ -23,7 +23,7 @@ struct WsdPlayerIface {
     virtual int m7C(); virtual float m80(); virtual float m84(); virtual float m88(int);
     virtual float m8C(int); virtual float m90(int); virtual float m94(int);
 };
-extern "C" const char lbl_80328030[];
+extern "C" const char sUtCharStrmReaderCpp[];
 struct CharStrmReaderMsgs {
     char file[0x18];
     char msgThis[0x38];
@@ -273,7 +273,7 @@ void nw4hbm::snd::detail::WsdTrack::ChannelCallbackFunc(nw4hbm::snd::detail::Cha
 
 #pragma pop
 
-extern "C" const char lbl_80328030[];
+extern "C" const char sUtCharStrmReaderCpp[];
 #pragma push
 #pragma use_lmw_stmw off
 
