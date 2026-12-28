@@ -53,18 +53,26 @@ void updateCarEngineSoundEntry(float *arg0, int arg1) {
     float f5 = *(float *)(p + 0x25f4);
     float f6;
     if (f4 > arg0[11]) {
-        f6 = sZeroFloatValue > (f4 - arg0[8]) ? sZeroFloatValue : (f4 - arg0[8]);
+        float z = sZeroFloatValue;
+        float d = f4 - arg0[8];
+        if (z > d) {
+            z = z;
+        } else {
+            z = d;
+        }
         {
-            float first = arg0[2] * f4;
             float square = f4 * f4;
-            float second = arg0[1] * square;
-            float base = arg0[3];
-            float val = (base + (first + second)) - arg0[9] * f6;
-            f6 = arg0[10] > val ? arg0[10] : val;
+            float tp = (arg0[3] + ((arg0[2] * f4) + (arg0[1] * square))) - (arg0[9] * z);
+            f6 = arg0[10];
+            if (f6 > tp) {
+                f6 = f6;
+            } else {
+                f6 = tp;
+            }
         }
     } else {
         float square = f4 * f4;
-        f6 = arg0[6] + (arg0[5] * f4 + arg0[4] * square);
+        f6 = arg0[6] + ((arg0[5] * f4) + (arg0[4] * square));
     }
     arg0[0] = f5 * f6 - f4 * arg0[7];
 }
