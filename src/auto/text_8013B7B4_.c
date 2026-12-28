@@ -6,7 +6,7 @@ extern float sCatchupStatus[];
 extern int lbl_8055E174;
 extern double lbl_80561468;
 extern float sDefaultCatchupValue;
-void fn_8013B950(void);
+void updateCatchupStatus(void);
 extern int lbl_8055E170;
 extern float lbl_80561478, lbl_8056147C;
 extern float lbl_8042F8B8[];
@@ -86,10 +86,10 @@ extern "C" int getDeitySlotForRank(int);
 extern "C" void *getDeitySlotThunk(int);
 extern "C" float fn_801B2F90(int, int);
 extern "C" u8 readCatchupScore(float *);
-extern "C" void fn_8013B950(void);
+extern "C" void updateCatchupStatus(void);
 extern float lbl_80561470;
 #pragma scheduling 603
-void fn_8013B950(void) {
+void updateCatchupStatus(void) {
     struct Dummy {
         virtual void v0() = 0;
         virtual void v1() = 0;
@@ -207,7 +207,7 @@ void fn_8013BAE4(int arg0) {
 /* Increments the periodic-update tick counter and refreshes the shared catch-up status record every 8 ticks. */ void updatePeriodicTick(void) {
     sPeriodicUpdateCounter++;
     if ((sPeriodicUpdateCounter & 7) == 0) {
-        fn_8013B950();
+        updateCatchupStatus();
     }
 }
 
