@@ -1782,6 +1782,7 @@ static inline int *fn_802BAFF8_allocSlot(void *entry) {
     }
     return slot;
 }
+#pragma pop
 void fn_802BAFF8(void ***arg0, int *arg1) {
     int zero = 0;
     arg0 = (void ***)*arg0;
