@@ -3860,7 +3860,7 @@ extern char portFlowIndStr[];
 extern void PORT_FlowInd(void *p_mcb, s32 dlci, s32 enable_data);
 
 
-extern char lbl_803194FC[];
+extern char sSendingRfcommDataReqStr[];
 extern void rfcomm_data_req(void *, u8, void *);
 extern int port_flow_control_user(void *);
 extern u32 port_rfc_send_tx_data(void *port);

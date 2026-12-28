@@ -22430,7 +22430,7 @@ void PORT_FlowInd(void *p_mcb, s32 dlci, s32 enable_data) {
     }
 }
 
-extern char lbl_803194FC[];
+extern char sSendingRfcommDataReqStr[];
 extern void rfcomm_data_req(void *, u8, void *);
 extern int port_flow_control_user(void *);
 u32 port_rfc_send_tx_data(void *port) {
@@ -22443,7 +22443,7 @@ u32 port_rfc_send_tx_data(void *port) {
             packet = GKI_dequeue((BUFFER_Q *)(p + 0x18));
             if (packet != 0) {
                 if (lbl_803C4828[0x414] >= 4)
-                    bteLogMsg0(0x90003, lbl_803194FC);
+                    bteLogMsg0(0x90003, sSendingRfcommDataReqStr);
 
                 *(s32 *)(p + 0x28) -= *(u16 *)((u8 *)packet + 2);
                 rfcomm_data_req(*(void **)(p + 0x6c), p[0xd], packet);

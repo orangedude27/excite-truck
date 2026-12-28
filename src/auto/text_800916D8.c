@@ -3518,7 +3518,7 @@ void PORT_DataInd(void *p_mcb, u8 dlci, BT_HDR *p_buf);
 
 extern char portFlowIndStr[];
 
-extern char lbl_803194FC[];
+extern char sSendingRfcommDataReqStr[];
 extern void rfcomm_data_req(void *, u8, void *);
 extern int port_flow_control_user(void *);
 
