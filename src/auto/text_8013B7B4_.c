@@ -130,7 +130,7 @@ void updateCatchupStatus(void) {
             }
         }
     }
-    if (((int (*)(float *))readCatchupScore)(&storedScore) != 0) {
+    if (((int (*)(float *))readCatchupScore)(&storedScore) != 0) { /* cast needed: plain u8-returning call compiles differently */
         float scoreOverEffect;
         float beginTime;
         float speedFactor;
