@@ -712,10 +712,10 @@ done:
 extern int strcmp(const char *, const char *);
 /* Two adjacent 4-byte .sdata words (values 0x00000000 and 0x00000021), passed as the
    first argument of the per-block dump format at gMemDebugStrings+0x394: the "internal"
-   -and-allocated marker (&lbl_80559970) versus the normal one (&lbl_80559974). The
+   -and-allocated marker (&sBlockMarkInternal) versus the normal one (&lbl_80559974). The
    format string itself has no symbol and raw-address reads are rejected, so the names
    stay generated until that string can be inspected. */
-extern char lbl_80559970, lbl_80559974;
+extern char sBlockMarkInternal, lbl_80559974;
 #pragma push
 #pragma opt_lifetimes on
 void MemDumpRingBlocks(void *ring, int flags, int unused) {
@@ -743,7 +743,7 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
                 if (equal == 0)
                     useAlt = 1;
             }
-            message = useAlt ? (void *)&lbl_80559970 : (void *)&lbl_80559974;
+            message = useAlt ? (void *)&sBlockMarkInternal : (void *)&lbl_80559974;
             Abend_Log(text + 0x394, message,
                         record + 4, (void *)*(int *)(record + 0x28), record);
             if (*(unsigned char *)(record + 0x24) == 0)
