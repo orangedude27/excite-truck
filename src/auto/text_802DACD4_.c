@@ -13,11 +13,11 @@ int drCreateTexture(void *, void *);
 void *OSGetFontTexture(void *, int *, int *, int *, int *);
 int Abend_Log(const char *, ...);
 void *memset(void *, int, unsigned int);
-extern char lbl_8034C918[];
+extern char sDebugFontStrings[];
 __declspec(section ".sdata") extern char sGlyphLookupChar[];
 __declspec(section ".sdata") extern char sRomTextureName[];
 extern int gDebugFontTextBlock, sGlyphSheet, gDebugFontTexture;
-/* lbl_8034C918: the debug font's name string followed by its log messages. */
+/* sDebugFontStrings: the debug font's name string followed by its log messages. */
 typedef struct {
     char name[0xC];
     char sjisMessage[0x24];
