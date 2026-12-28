@@ -120,8 +120,8 @@ copied:
     record[0x18] = record[0x19];
     flag = record[0x19];
     if (flag != 0) {
-        *(float *)(record + 0x1C) = 1.0f;
-        *(volatile unsigned char *)(record + 0x10) = 0;
+        *(volatile float *)(record + 0x1C) = lbl_80562B50;
+        record[0x10] = 0;
     } else {
         zero[0] = flag;
         zero[2] = flag;
@@ -130,7 +130,7 @@ copied:
         *(float *)(record + 0x14) = (*(float *)&zero[1]) - result;
         goto finished;
     }
-    *(float *)(record + 0x14) = 0.0f;
+    *(float *)(record + 0x14) = f32Zero2;
 finished:
     attachObjectToNamedEmitters(name, value);
 }
@@ -197,8 +197,11 @@ void *fn_801DA8C8(const char *arg0, const char *arg1) {
             *(int *)((char *)result + 8) = 0;
             *(void **)((char *)result + 4) = (void *)operatorNewArray(*(int *)((char *)result + 0xC) * 4, lbl_8033924C);
         }
-        for (i = 0; i < count; i++) {
-            (*(void ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = stack[i];
+        {
+            struct { int j; } s;
+            for (s.j = 0; s.j < count; s.j++) {
+                (*(void ***)((char *)result + 4))[(*(int *)((char *)result + 8))++] = stack[s.j];
+            }
         }
     }
     return result;
@@ -429,8 +432,7 @@ extern int isAtPathStart(int);
 extern int sscanf(const char *, const char *, ...);
 extern void DBPrintf_8013B490(const char *, ...);
 extern char lbl_8055ADB8;
-#pragma push
-#pragma scheduling on
+#pragma opt_lifetimes off
 int fn_801DB13C(void *arg0, const char *arg1) {
     char key[64];
     char text[64];
@@ -454,7 +456,7 @@ int fn_801DB13C(void *arg0, const char *arg1) {
             if ((matchAll != 0 || strcmp(entry, key) == 0) &&
                 ((int (*)(int, void *))catalogSelectEntry)(*(int *)(entry + 0x28), text) != 0) {
                 seekPathCursor(*(int *)(entry + 0x28), f32Zero2);
-                entry[0x18] = (char)one;
+                *(unsigned char *)(entry + 0x18) = (unsigned char)one;
                 found = 1;
                 *(float *)(entry + 0x1C) = value;
             }
@@ -497,4 +499,3 @@ int fn_801DB13C(void *arg0, const char *arg1) {
     }
     return 1;
 }
-#pragma pop
