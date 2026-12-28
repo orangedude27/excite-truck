@@ -1887,7 +1887,6 @@ void GXInitLightAttnK_80181464(void *light, float a, float b, float c) {
     *(float *)((char *)obj + 0x328) = y;
 }
 
-/* Update the running minimum at +0x50 with value, always recording the latest value at +0x54. */
 /* Records value at +0x54 and keeps the running minimum at +0x50 (read back by getRunningMinimum). */ void updateRunningMinimum(void *tracker, int value) {
  int minSoFar=*(int *)((char *)tracker+0x50);
  *(int *)((char *)tracker+0x54)=value;
