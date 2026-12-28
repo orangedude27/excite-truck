@@ -3,7 +3,11 @@
 
 extern int __fwrite(void *, unsigned int, unsigned int, void *);
 #pragma optimization_level 2
-/* fwrite wrapper: write size bytes of buffer to file; return 0 on full write, else the file handle (0 on short write). */ int __FileWrite(void *file, void *buffer, unsigned int size)
+
+/* fwrite wrapper: write size bytes of buffer to file.
+ * Returns 0 when the whole buffer was written, or the file handle, which is
+ * cleared to 0 on a short write. */
+int __FileWrite(void *file, void *buffer, unsigned int size)
 {
   unsigned int bytesWritten = ((unsigned int (*)(void *, unsigned int, unsigned int, void *)) __fwrite)(buffer, 1, size, file);
   if (size == bytesWritten)
