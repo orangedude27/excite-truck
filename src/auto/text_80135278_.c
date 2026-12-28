@@ -1116,9 +1116,8 @@ typedef struct {
         virtual s32 f0();
         virtual s32 f1();
     };
-#define GetObjectType f1
-#define InitPathFollower initPathFollower
-    /* Calls a virtual type/getter on arg0; if it reports type 1, initializes the path follower state. */
+    #define GetObjectType f1
+    #define InitPathFollower initPathFollower
     s32 objectType = ((Dummy *)object)->GetObjectType();
     if (objectType == 1) {
         InitPathFollower((Unk_80135278 *)object, point, hint, 0);
