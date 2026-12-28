@@ -1027,7 +1027,6 @@ extern float trackMenuZero, trackMenuNearClip, trackMenuFarClip, trackMenuFov;
 extern float trackDimQuadLeft, trackDimQuadTop, trackDimQuadWidth, trackDimQuadHeight;
 extern float gColorComponentMax;
 extern const float gMaxTextWidth;
-extern double lbl_80563428;
 extern char gItem0Name[6], gNum0Name[5], gItem1Name[6];
 extern char gPercentS[3], gRowNumberFmt[4], gPageCounterFmt[8];
 extern "C" void fn_8021095C(void) {
