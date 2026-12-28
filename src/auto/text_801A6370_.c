@@ -180,6 +180,16 @@
 //   (facts on pages, pages_to_check empty, claim_mod empty). Next: poll
 //   claim_readable (harmless) until it hands a different function or expires
 //   (>1798478693); updateCatchupStatus is source-readable but unrecorded as such.
+//   NEXT (same session, after that lease expired): claim_readable handed
+//   checkTruckWallContact (0x801A5C4C, token 19b59cdceeaf181c6eead794); made it
+//   readable via guarded edit_file (hoisted function-local struct LocalCar and the
+//   13-slot subobject vtable class to file scope as SubobjectVTable; all edits
+//   build-verified, match preserved). release_function/make_readable/polish_function
+//   still strip target_function, so it is source-readable but unrecorded; lease
+//   expires ~26 min after claim. Also wrote docs page "Spring-wall contacts
+//   (truck wall-bounce impulses)" (rev 1) covering checkTruckWallContact/
+//   claimWallContact/applyWallContactImpulse/truckUpdate/resetCarContactsAndHop.
+//   Next session: poll claim_readable until it expires/hands a new function.
 //   SESSION (latest): get_candidate, release_function, polish_function all
   //   still strip target_function ("missing target_function"); claim_readable
   //   refused 3x, expires_at 1798476768.618519 unchanged (no renewal — polling
