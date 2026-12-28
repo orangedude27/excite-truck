@@ -1839,7 +1839,6 @@ int deleteObjectWithFlag(int object, int deleteFlag) {
 }
 
 /* Reset a driver-interface sound slot: assign its value/id and clear its in-use flag. */ void clearDriverBinding(void *binding, int id) {
-    /* Reset a driver-interface sound slot: assign its value/id and clear its in-use flag. */
     ((struct DriverInterfaceSlot *)binding)->value = id;
     ((struct DriverInterfaceSlot *)binding)->inUse = 0;
 }
