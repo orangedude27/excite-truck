@@ -1103,7 +1103,7 @@ int handleEffectEvent(EffectEventParams *request) {
     ((int *)&params)[3] = w3;
     ((int *)&params)[4] = w4;
     ((int *)&params)[5] = w5;
-    params.unk_0x18 = (unsigned)spawnKind;
+    params.spawnKind = (unsigned)spawnKind;
     params.unk_0x1C = effectId;
     if (effectDef) {
         for (burstIndex = 0; burstIndex < *(int *)(effectDef + 0x50); burstIndex++) {
