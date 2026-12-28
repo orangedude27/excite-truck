@@ -1256,6 +1256,53 @@
     }
    }
   },
+  "garage-tuning-the-tunable-parameter-table-the-overlay-editor": {
+   "title": "Garage tuning: the tunable-parameter table, the overlay editor and applying a tune",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/garage-tuning-the-tunable-parameter-table-the-overlay-editor.md",
+   "updated_at": 1798438851.0714867,
+   "open_to_agents": true,
+   "sha256": "61b52a2273045fe96eb0536fbc74ffd45c744d545c12b069792d91ba35b030b9",
+   "cites": {
+    "CarPhysics_registerTunables": {
+     "code": "",
+     "matched": true
+    },
+    "addTunableParamRecord": {
+     "code": "",
+     "matched": true
+    },
+    "applyVehicleTuning": {
+     "code": "",
+     "matched": true
+    },
+    "fn_801DDF0C": {
+     "code": "",
+     "matched": false
+    },
+    "fn_801DE154": {
+     "code": "",
+     "matched": false
+    },
+    "getActiveVehicle": {
+     "code": "",
+     "matched": true
+    },
+    "handleGarageTuningInput": {
+     "code": "",
+     "matched": true
+    },
+    "initGarageOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "syncSuspensionTuning": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "gx-fifos-cpu-and-gp-geometry-pipelines-and-the-sc-barrier": {
    "title": "GX FIFOs: CPU and GP geometry pipelines and the sc barrier",
    "topic": "mechanics",
