@@ -550,7 +550,7 @@ extern f32 sRevealStep;
 extern f32 sRevealGain;
 extern f32 sNeg19Float;
 extern f32 sThreeFloat;
-extern f32 lbl_805629F4;
+extern f32 sTwentySevenFloat;
 extern f32 lbl_805629F8;
 extern f32 lbl_80562A00;
 #pragma push
@@ -700,7 +700,7 @@ void fillResultPanelText(void *panel, void *statKey) {
         f32 a = sStatOneFloat + sRevealGain * *(f32 *)(obj + 4);
         f32 b = sNeg19Float * *(f32 *)(obj + 4);
         f32 c = sThreeFloat * *(f32 *)(obj + 4);
-        f32 d = lbl_805629F4 * *(f32 *)(obj + 4);
+        f32 d = sTwentySevenFloat * *(f32 *)(obj + 4);
         f32 g = lbl_805629F8;
         *(f32 *)(obj + 0x2CC) = b;
         *(f32 *)(obj + 0x2B8) = a;
