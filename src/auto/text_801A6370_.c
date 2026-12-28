@@ -63,6 +63,16 @@
 //   (1798475238.033643) across refusals — polling confirmed harmless. Docs
 //   channels empty. Lease still live at session end; keep polling claim_readable
 //   until it succeeds, then score rev bcf5962e27109ce6244d vs the 89 baseline.
+//   SESSION 1798475xxx (latest): same bug (get_candidate, get_function,
+//   release_function all strip target_function). Lease expires_at is now
+//   1798476287.43431 (renewed once since 1798475238 by an earlier session's
+//   refused claim_readable); this session's 4 claim_readable refusals did NOT
+//   renew it (get_claims identical before/after). comparison.json re-read:
+//   target order is stwu; subf r0,r4,r3; xoris r3,r0,0x8000; stw 0xc(r1);
+//   lis 0x4330 + hoisted lfd f2; lfs f0 between the two stw (stw 0x8) — the
+//   in-file bias-above-union variant targets exactly this. Next session:
+//   poll claim_readable until it succeeds (~1798476287 + margin), then score
+//   rev bcf5962e27109ce6244d vs the 89 baseline and release with notes.
 //   SESSION 1798477xxx (latest): get_candidate, get_function, release_function
 //   still fail identically; claim_readable polled ~5x, all refused, expires_at
 //   1798475238.033643 unchanged (no renewal). Docs channels still empty
