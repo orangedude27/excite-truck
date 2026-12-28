@@ -3724,6 +3724,24 @@
      "matched": true
     }
    }
+  },
+  "f97cace1f35a42a6af56e170d176f7a0": {
+   "basis": "assembly",
+   "page": "shape-contact-probes-and-the-push-out-solver",
+   "status": "proposed",
+   "created_at": 1798441949.4418962,
+   "updated_at": 1798441949.4418962,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "Capsule shape nodes carry a counter at +0x20: [[debugDrawCapsuleAxes]] draws the axes yellow while it is below 1000 and green afterwards, scaling by radius +0x24 on X/Y and half-length +0x28 on Z through the transform at +0x0C.",
+   "evidence": "src/auto/text_80198F14.cpp: CapsuleShapeNode declares s32 at +0x20, and debugDrawCapsuleAxes picks yellow (0x40FFFF00) while that s32 is below 1000 and green (0x4000FF80) afterwards, scaling by radius +0x24 (X,Y) and +0x28 (Z).",
+   "cites": {
+    "debugDrawCapsuleAxes": {
+     "code": "",
+     "matched": true
+    }
+   }
   }
  }
 }
