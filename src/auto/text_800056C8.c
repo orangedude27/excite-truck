@@ -1738,9 +1738,7 @@ extern s32 handleGlobalKeyInput(void);
     return ptr;
 }
 
-/* Free the object through the ring-buffer free routine when the flag asks for it, then return the object either way. */ s32 freeObjectWhenFlaggedReturn(s32 object, s32 shouldDestroy) {
-    /* If object is non-null and shouldDestroy > 0, signal it for destruction
-     * via fn_80128668 (calls MemFreeRing with mode 3). Returns the object. */
+/* CodeWarrior delete-destructor helper: when the object is non-null and shouldDestroy is positive, free it via fn_80128668 (operator delete, MemFreeRing mode 3), then return it. */ s32 freeObjectWhenFlaggedReturn(s32 object, s32 shouldDestroy) {
     if (object != 0 && shouldDestroy > 0) {
         fn_80128668();
     }
