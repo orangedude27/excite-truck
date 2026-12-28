@@ -1,5 +1,5 @@
 #define Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListImpl8Iterator Insert__Q46nw4hbm2ut6detail12LinkListImplFQ56nw4hbm2ut6detail12LinkListImpl8IteratorPQ36nw4hbm2ut12LinkListNode
-extern "C" const char linkListFileC[],nullPointerMsgP[],linkListFileB[],nullPointerMsgC[],linkListFileD[],failedAssertIsEmptyMsg[],linkListFileA[],nullPointerMsgB[],lbl_80325F10[],lbl_80325F38[],kPriorityOutOfBounds5CMsg[],kSoundInstanceManagerFile5C[];
+extern "C" const char linkListFileC[],nullPointerMsgP[],linkListFileB[],nullPointerMsgC[],linkListFileD[],failedAssertIsEmptyMsg[],linkListFileA[],nullPointerMsgB[],lbl_80325F10[],kSoundInstanceManagerFile72[],kPriorityOutOfBounds5CMsg[],kSoundInstanceManagerFile5C[];
 extern "C" const char lbl_80324868[];
 extern "C" void* __ct__Q46nw4hbm3snd6detail13SeqFileReaderFPCv(void*, void*);
 extern "C" void* GetBaseAddress__Q46nw4hbm3snd6detail13SeqFileReaderCFv(void*);
@@ -2181,7 +2181,7 @@ extern "C" void *allocStrmSoundInstance(s32 player, s32 priority, s32 requestedP
 #pragma dont_inline off
 #pragma auto_inline off
 extern "C" const char lbl_80325F10[];
-extern "C" const char lbl_80325F38[];
+extern "C" const char kSoundInstanceManagerFile72[];
 extern "C" const char kPriorityOutOfBounds5CMsg[];
 extern "C" const char kSoundInstanceManagerFile5C[];
 extern "C" void *allocWaveSoundInstance(s32 player, s32 priority, s32 requestedPriority, s32 ambientInfo, s32 externalPlayer, s32 soundId, void *manager);
