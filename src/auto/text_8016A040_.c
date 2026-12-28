@@ -2,7 +2,7 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 extern int sSpinMatrixDtorRecord; /* static-destructor record of the unit's static object (tag 0x31 at +0, link at +4) */
-extern int lbl_8055E350; /* +0x8 word of that same static object */
+extern int sSpinMatrixCapacitySentinel; /* +0x8 word of that same static object */
 extern int gSpinMatrixTable[];
 extern int gObjectPrevPositions[]; /* 8 entries of {s32 frame; f32 x, y, z}: last sampled position per tracked object */
 extern void noopMatrixElementInit(void);
@@ -19,7 +19,7 @@ void initSpinMatrixTables(void) {
        each, trivial constructor) and the 8 previous-position entries (0x10 bytes each,
        empty constructor). */
     fn_8000D838(&sSpinMatrixDtorRecord);
-    lbl_8055E350 = 0xFFFF0000;
+    sSpinMatrixCapacitySentinel = 0xFFFF0000;
     fn_8002F53C(gSpinMatrixTable, noopMatrixElementInit, 0, 0x30, 0x10);
     fn_8002F53C(gObjectPrevPositions, noopPrevPositionElementInit, 0, 0x10, 8);
 }
