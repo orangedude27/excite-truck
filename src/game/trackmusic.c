@@ -839,10 +839,6 @@ void trackMusicSetSlotStates(int slotState) {
     }
 }
 
-#pragma push
-#pragma opt_dead_assignments off
-#pragma opt_dead_code off
-#pragma optimize_for_size on
 long fn_80210570(void) {
     long val = 3;
     char *ptr = (char *)getTrackMusicBuffer(getCurrentIdentSlot());
@@ -887,7 +883,6 @@ long fn_80210570(void) {
         return i - 48;
     }
 }
-#pragma pop
 /* Per-frame track-music update: load any unloaded song bank, rebuild the song
  * list when the dash's song count changes, and while a song is selected hand
  * it to the music system when nothing is on hold and the race is outside the
