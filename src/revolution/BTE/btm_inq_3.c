@@ -592,12 +592,12 @@ tBTM_STATUS BTM_CancelRemoteDeviceName(void)
 
 tBTM_INQ_INFO *BTM_InqFirstResult(void)
 {
-	UINT16 xx;
+	UINT16 inx;
 	tINQ_DB_ENT *p_ent = btm_cb.btm_inq_vars.inq_db;
 	UINT32 cur_inq_count = btm_cb.btm_inq_vars.inq_counter - 1;
 
 	/* explicitly post-increment */
-	for (xx = 0; xx < BTM_INQ_DB_SIZE; xx++, p_ent++)
+	for (inx = 0; inx < BTM_INQ_DB_SIZE; inx++, p_ent++)
 	{
 		if (p_ent->in_use && p_ent->inq_count == cur_inq_count)
 			return &p_ent->inq_info;
