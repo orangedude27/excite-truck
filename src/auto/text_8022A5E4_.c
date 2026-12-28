@@ -271,8 +271,8 @@ void UIStyle_release(int arg0) {
     if (*(void **)(entry + 0x70) != 0) releaseArtSet(*(void **)(entry + 0x70));
 
     entry[0] = *(unsigned char *)gUIStyleDefaultRecord;
-    source = (const unsigned int *)gUIStyleDefaultRecord;
     destination = (unsigned int *)((unsigned char *)gUIStyleRecords + arg0 * 0x74);
+    source = (const unsigned int *)gUIStyleDefaultRecord;
     a = source[1];
     b = source[2];
     destination[1] = a; a = source[3];
@@ -879,12 +879,12 @@ check:
 }
 #pragma scheduling reset
 #pragma dont_inline off
-extern void fn_8022BD40(int, int, int, unsigned char, float, float, float, float, float, float);
+extern void drawStyledText(int, int, int, unsigned char, float, float, float, float, float, float);
 /* Forwards the integer text/layout arguments to the main styled-text draw helper
-   fn_8022BD40 as floats: (styleId, textOrSlot, index, flags, then x, y, depth,
+   drawStyledText as floats: (styleId, textOrSlot, index, flags, then x, y, depth,
    width, height as floats and scale). */
 void drawTextIntArgs(int styleId, int x, int y, int depth, int width, int height, int textOrSlot, int index, float scale, unsigned char flags) {
-    fn_8022BD40(styleId, textOrSlot, index, flags,
+    drawStyledText(styleId, textOrSlot, index, flags,
                 (float)x, (float)y, (float)depth, (float)width, (float)height, scale);
 }
 
@@ -950,7 +950,7 @@ extern float lbl_805635BC;
 #pragma use_lmw_stmw off
 #pragma opt_propagation on
 #pragma opt_dead_assignments on
-void fn_8022BD40(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg0, float farg1, float farg2, float farg3, float farg4, float farg5) {
+void drawStyledText(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg0, float farg1, float farg2, float farg3, float farg4, float farg5) {
     struct Style {
         int unk0;
         int unk4;
@@ -1480,9 +1480,9 @@ int parseStyleColor(char *arg0) {
 
     result = sscanf(arg0, lbl_80340070, &sp14, &sp10, &spC, &sp8);
     if (result == 3) {
+        low = (unsigned)((sp10 & 0xFF) << 8);
         temp = (sp14 & 0xFF) << 16;
         high = temp;
-        low = (unsigned)((sp10 & 0xFF) << 8);
         low = (unsigned)__rlwimi((int)low, spC, 0, 24, 31);
         high |= 0xFF000000;
         result = (int)(low | (unsigned)high);

@@ -1281,7 +1281,7 @@ extern s32 getMenuArrowArtSet(s32);
 extern float getPictureHeight(s32, s32);
 extern float getPictureWidth(s32, s32);
 extern void drawPicture(s32, s32, float, float, float);
-extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float, float, float);
+extern void drawStyledText(int, void *, int, int, float, float, float, float, float, float, float, float);
 #pragma scheduling invalid_target
 void fn_80241820(void *arg0) {
     char *self = (char *)arg0;
@@ -1363,7 +1363,7 @@ void fn_80241820(void *arg0) {
         float y = (float)*(int *)(self + 0x18);
         float w = (float)*(int *)(self + 0x1c);
         float h = (float)*(int *)(self + 0x20);
-        fn_8022BD40(0xCC, self + 0x5C, 0, 0, x + lbl_80563784 * w, y + lbl_80563784 * h, gZeroF32, w, h, lbl_80563764, x, y);
+        drawStyledText(0xCC, self + 0x5C, 0, 0, x + lbl_80563784 * w, y + lbl_80563784 * h, gZeroF32, w, h, lbl_80563764, x, y);
     }
 }
 

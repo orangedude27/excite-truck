@@ -17,7 +17,7 @@ extern float sCreditsZero;
 extern float creditsGateInitial, firetextCharsPerSecond, firetextSparkStep;
 extern void UIStyle_getTextBounds(int, void *, float *, float *, float *, float *, float, float);
 extern int getUIStyleAlign(int);
-extern void fn_8022BD40(int, void *, int, int, float, float, float, float, float, float);
+extern void drawStyledText(int, void *, int, int, float, float, float, float, float, float);
 extern int creditsAdvanceRequested(void);
 extern void suppressUiKeySound(void);
 extern void *sCreditsObject;
@@ -966,7 +966,7 @@ typedef struct FireText {
     /* 0x04 */ int x;           /* anchor of the line, kept as an int, drawn as a float */
     /* 0x08 */ int y;
     /* 0x0C */ char pad0C[0x0C];
-    /* 0x18 */ int fontId;      /* the text object UIStyle_getTextBounds measures / fn_8022BD40 draws */
+    /* 0x18 */ int fontId;      /* the text object UIStyle_getTextBounds measures / drawStyledText draws */
     /* 0x1C */ char text[0x98]; /* the line, at most 0x96 characters (fillFiretextCreditsItem) */
     /* 0xB4 */ int length;      /* strlen(text) */
     /* 0xB8 */ float startTime; /* the credits clock the line starts typing out at */
@@ -1020,7 +1020,7 @@ void FireTextDraw(void *arg0) {
             x = x - creditsGateInitial * hidden;
         }
     }
-    fn_8022BD40(item->fontId, item->text, 0, 0, x, (float)item->y, sCreditsZero, box[6] - box[4], box[7] - box[5], sCreditsOne);
+    drawStyledText(item->fontId, item->text, 0, 0, x, (float)item->y, sCreditsZero, box[6] - box[4], box[7] - box[5], sCreditsOne);
     cut[0x1C] = saved; /* put the rest of the line back */
     if (!done) {
         float rest = typed - (float)index;    /* how far into the current character we are */
