@@ -477,7 +477,7 @@ extern "C" void *constructObjectSetPlacer(void *self, void *material, void *matI
         virtual void v19(); virtual void v20(); virtual void v21(); virtual void *getSubItem(int);
     };
     struct Placer {
-        void *matIndex;           /* +0x000: this material's index within the model */
+        void *materialIndex;      /* +0x000: this material's index within the model */
         char clumpy;              /* +0x004: 0 = shuffle the spawn list afterwards */
         char pad[2];              /* +0x005: copy of the clumpy flag */
         int tieBreakOrder[0x80];  /* +0x008: shuffled 0..127 */
