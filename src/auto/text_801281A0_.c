@@ -804,17 +804,17 @@ void MemDumpRingBlocks(void *ring, int flags, int unused) {
  * +4, panicking with 'MemVerifyAll fails %x' if any block's signature word is
  * not 'STKA' (0x53544B41). */
 void MemVerifyAll(void *ring) {
-    register s32 *ringWords = (s32 *)ring;
+    register HeapRingControl *heapRing = (HeapRingControl *)ring;
     register s32 offset = 0;
     register HeapBlockHeader *block;
     goto check;
 loop:
-    block = (HeapBlockHeader *)(ringWords[3] + offset);
+    block = (HeapBlockHeader *)(heapRing->base + offset);
     if (block->signature != 0x53544B41) /* 'STKA' */
         ((s32 (*)(const char *, ...))Abend_Panic)(sMemVerifyAllFails, block);
     offset = offset + block->alignedSize + 0x40;
 check:
-    if (offset < ringWords[1])
+    if (offset < heapRing->usedOffset)
         goto loop;
 }
 
