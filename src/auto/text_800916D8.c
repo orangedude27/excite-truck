@@ -3341,7 +3341,7 @@ extern void l2cu_save_cfg_qos(void *, void *);
 extern void l2cu_save_our_cfg_qos(void *, void *);
 
 extern char l2capTermW4SecCompEvtStr[];
-extern char lbl_803185A8[];
+extern char l2capCallingConnectIndCbStr[];
 extern void l2cu_send_peer_connect_rsp(void *, u16, u16);
 extern void l2c_csm_closed(void *, u16, void *);
 extern void l2c_csm_orig_w4_sec_comp(void *, u16, void *);
