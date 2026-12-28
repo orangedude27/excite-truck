@@ -358,7 +358,6 @@ extern float sCameraSeedMinusOne;
 }
 
 extern void updateNodeTransform(void *);
-extern int cameraMoveHasTimeLeft(void *);
 extern void setTruckFloat25DC(void *, float);
 extern void setTruckSteeringField25E0(void *, float);
 extern void setTruckBrakeValue(void *, float);
