@@ -1748,6 +1748,8 @@ void resetRenderStatistics(void) {
 }
 #pragma scheduling on
 #pragma pop
+#pragma push
+#pragma always_inline on
 static inline int *fn_802BAFF8_allocSlot(void *entry) {
     void *queue = *(void **)((char *)entry + 4);
     int *slot = 0;
