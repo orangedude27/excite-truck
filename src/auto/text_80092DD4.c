@@ -18493,7 +18493,7 @@ u8 hidh_conn_initiate(u32 dev_handle) {
 }
 
 extern char l2caDeregisterCalledLogStr[];
-extern char lbl_80317CFC[];
+extern char l2capPsmNotFoundForDeregStr[];
 extern char lbl_80318C8C[];
 void hidh_conn_deregister(void)
 {
@@ -18550,7 +18550,7 @@ void L2CA_Deregister(UINT16 psm) {
     }
 
     if (l2cbControlBlock[0] >= 2) {
-        bteLogMsg1(0x80001, lbl_80317CFC, psm);
+        bteLogMsg1(0x80001, l2capPsmNotFoundForDeregStr, psm);
     }
 }
 

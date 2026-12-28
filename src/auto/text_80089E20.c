@@ -3393,7 +3393,7 @@ extern UINT8 L2CA_DataWrite(UINT16, BT_HDR *);
 #pragma scheduling 750
 
 extern char l2caDeregisterCalledLogStr[];
-extern char lbl_80317CFC[];
+extern char l2capPsmNotFoundForDeregStr[];
 extern char lbl_80318C8C[];
 
 UINT16 L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *info);

@@ -3246,7 +3246,7 @@ extern u8 hidh_conn_initiate(u32 dev_handle);
 
 
 extern char l2caDeregisterCalledLogStr[];
-extern char lbl_80317CFC[];
+extern char l2capPsmNotFoundForDeregStr[];
 extern char lbl_80318C8C[];
 void hidh_conn_deregister(void)
 {
