@@ -35,7 +35,7 @@ extern const char lbl_80320560[];
 extern "C" u64 GetVtxPos__Q34nw4r3lyt4PaneCFv(void *);
 extern "C" void __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_80111BB8(void *, s32);
 extern f32 sFltHalf;
-extern f32 lbl_80560EE4;
+extern f32 sFltOne;
 extern f32 sFltZero;
 extern "C" void SetCursor__Q36nw4hbm2ut10CharWriterFff(void *, f32, f32);
 extern "C" void textBoxMeasureString(f32 *arg0, void *arg1, const u16 *arg2, s32 arg3, f32 arg4);
@@ -1272,12 +1272,12 @@ extern "C" void calcTextBoxRect(f32 *rect, u8 *pane, void *textWriter) {
     switch ((u8)(textAlign % 3)) {
     case 0: default: alignXFactor = sFltZero; break;
     case 1: alignXFactor = sFltHalf; break;
-    case 2: alignXFactor = lbl_80560EE4; break;
+    case 2: alignXFactor = sFltOne; break;
     }
     switch ((u8)(textAlign / 3)) {
     case 0: default: alignYFactor = sFltZero; break;
     case 1: alignYFactor = sFltHalf; break;
-    case 2: alignYFactor = lbl_80560EE4; break;
+    case 2: alignYFactor = sFltOne; break;
     }
     rectHeight = rect[3] - rect[1];
     {
