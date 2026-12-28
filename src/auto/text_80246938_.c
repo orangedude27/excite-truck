@@ -1913,7 +1913,7 @@ void drawCupTiles(const void *widget)
 }
 #pragma pop
 /* Handle menu navigation input: adjust selected index at +0x28 within [0, count at +0x24), calling playUiSound(0) on move or (1) on boundary. */
-/* Menu navigation input: keys 0x125 (up) / 0x127 (down) move the selected index at +0x28 within [0, count at +0x24), playing playUiSound(0) on move or (1) at a boundary; 0x126 is ignored. */ s32 handleMenuNavInput(void *menu, s32 input) {
+s32 handleMenuNavInput(void *menu, s32 input) {
     s32 *index = (s32 *)((char *)menu + 0x28);
 
     switch (input) {
