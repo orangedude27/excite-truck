@@ -594,7 +594,7 @@ extern "C" s32 buildPlacementMatrix(void *placement, void *node, s32 parentTrans
     };
     s32 localFrame = ((VCall *)node)->get(lbl_8033AFE8); /* "local_frame" */
     if (localFrame != 0) {
-        fn_801F7B10(placement, (void *)localFrame, (s32)&lbl_8055B2A0); /* "frame64" */
+        ((s32 (*)(void *, void *, s32))fn_801F7B10)(placement, (void *)localFrame, (s32)&lbl_8055B2A0); /* "frame64" */
     } else {
         /* No local frame: the identity 3x4 matrix, one on the diagonal. */
         f32 zero = gZero;
