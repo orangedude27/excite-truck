@@ -32,7 +32,7 @@ struct CharStrmReaderMsgs {
     char msgStrm[0xAC];
     char msgAlign[0x50];
 };
-extern "C" const char lbl_80327EE0[];
+extern "C" const char sUtBinaryFileFormatCpp[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 // split_file divides it into the game's real files (file_status shows its range).
 
@@ -479,7 +479,7 @@ void nw4hbm::snd::detail::WsdTrack::ChannelCallbackFunc(nw4hbm::snd::detail::Cha
 }
 
 extern "C" int IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs(const void *arg0, unsigned long arg1, unsigned short arg2, unsigned short arg3) {
-    const char *base=lbl_80327EE0;
+    const char *base=sUtBinaryFileFormatCpp;
     const unsigned char *header=(const unsigned char *)arg0;
     int r5=1,r6=1,r7=1,r8=1,r9=1,r10=1;
     unsigned int top=(unsigned int)arg0&0xFF000000U;

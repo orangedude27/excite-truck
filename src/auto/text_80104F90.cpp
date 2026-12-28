@@ -30,7 +30,7 @@ struct CharStrmReaderMsgs {
     char msgStrm[0xAC];
     char msgAlign[0x50];
 };
-extern "C" const char lbl_80327EE0[];
+extern "C" const char sUtBinaryFileFormatCpp[];
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char *, int, const char *, ...);
 // split_file divides it into the game's real files (file_status shows its range).
 
