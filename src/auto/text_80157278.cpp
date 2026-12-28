@@ -80,6 +80,7 @@ struct JumpComboTracker {
 // (speed * lbl_8056177C) each frame, lbl_8056177C being one 60 Hz frame
 // (0.0166834 s); emitBonusTrackerValue, BonusTracker_updateStandalone and finalizeBonusIfPending
 // emit the current record's value and reset the counters.
+#define Fn8015889C BonusTrackerObj
 class Fn8015889C {
 public:
  virtual void v2(); virtual void v3();
