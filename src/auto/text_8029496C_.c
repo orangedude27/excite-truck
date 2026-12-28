@@ -10,7 +10,7 @@ extern float PSVECDotProduct(const Vec80295 *, const Vec80295 *);
 extern void PSVECNormalize(const Vec80295 *, Vec80295 *);
 extern float GetPlayerSpeed(int);
 extern void *GetCarSnapshot(int);
-extern void fn_80294CCC(const Vec80295 *, const Vec80295 *, const Vec80295 *, unsigned int, int, float, float);
+extern void drawTruckLightBillboard(const Vec80295 *, const Vec80295 *, const Vec80295 *, unsigned int, int, float, float);
 extern const unsigned short lbl_802FA9B0[];
 extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void *DrawList_getCurrentMatrix(void);
@@ -160,7 +160,7 @@ void fn_80294ED4(void);
 #pragma push
 #pragma scheduling 603
 #pragma processor 750
-void fn_80294CCC(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg2, unsigned int arg3, int arg4, float farg0, float farg1)
+void drawTruckLightBillboard(const Vec80295 *arg0, const Vec80295 *arg1, const Vec80295 *arg2, unsigned int arg3, int arg4, float farg0, float farg1)
 {
   unsigned short sp8[6];
   float sp18[4][6];
@@ -589,10 +589,10 @@ void fn_80294ED4(void)
             }
             temp_f1_2 = *((float *) (((char *) var_r17) + 0x14));
             temp_f2_2 = temp_f26_2 * temp_f1_2;
-            fn_80294CCC(ptr_spBC, ptr_sp80, ptr_sp74, ((temp_r7 | (((temp_r5 << 0x10) & (~0xFF00)) | ((temp_r0_3 << 8) & 0xFF00))) & (~0xFF000000)) | (var_r27 << 0x18), *((int *) (((char *) var_r17) + 0x1C)), (temp_f1_2 + temp_f2_2) * temp_f25, ((*((float *) (((char *) var_r17) + 0x10))) + temp_f2_2) * temp_f25);
+            drawTruckLightBillboard(ptr_spBC, ptr_sp80, ptr_sp74, ((temp_r7 | (((temp_r5 << 0x10) & (~0xFF00)) | ((temp_r0_3 << 8) & 0xFF00))) & (~0xFF000000)) | (var_r27 << 0x18), *((int *) (((char *) var_r17) + 0x1C)), (temp_f1_2 + temp_f2_2) * temp_f25, ((*((float *) (((char *) var_r17) + 0x10))) + temp_f2_2) * temp_f25);
             temp_f1_3 = *((float *) (((char *) var_r17) + 0x14));
             temp_f2_3 = temp_f26_2 * temp_f1_3;
-            fn_80294CCC(ptr_spBC, ptr_sp68, ptr_sp74, ((temp_r7 | (((temp_r0_3 << 8) & (~0xFF0000)) | ((temp_r5 << 0x10) & 0xFF0000))) & (~0xFF000000)) | (var_r4 << 0x18), *((int *) (((char *) var_r17) + 0x1C)), (temp_f1_3 + temp_f2_3) * temp_f25, ((*((float *) (((char *) var_r17) + 0x10))) + temp_f2_3) * temp_f25);
+            drawTruckLightBillboard(ptr_spBC, ptr_sp68, ptr_sp74, ((temp_r7 | (((temp_r0_3 << 8) & (~0xFF0000)) | ((temp_r5 << 0x10) & 0xFF0000))) & (~0xFF000000)) | (var_r4 << 0x18), *((int *) (((char *) var_r17) + 0x1C)), (temp_f1_3 + temp_f2_3) * temp_f25, ((*((float *) (((char *) var_r17) + 0x10))) + temp_f2_3) * temp_f25);
           }
           var_r17 += 0x20;
           var_r15 += 1;
@@ -686,7 +686,7 @@ void fn_80294ED4(void)
             temp_f0_5 = temp_f29_2 - var_f1_2;
             temp_f3_5 = *((float *) (((char *) var_r21) + 0x14));
             temp_f1_5 = *((float *) (((char *) var_r21) + 0x10));
-            fn_80294CCC(&sp5C, &spD4, &spC8, (*((unsigned char *) (((char *) var_r21) + 0x1A))) | (((((*((unsigned char *) (((char *) var_r21) + 0x18))) << 0x10) | 0x80000000) & (~0xFF00)) | (((*((unsigned char *) (((char *) var_r21) + 0x19))) << 8) & 0xFF00)), -1, (temp_f3_5 + (temp_f0_5 * temp_f3_5)) * temp_f26_3, (temp_f1_5 + (temp_f0_5 * temp_f1_5)) * temp_f26_3);
+            drawTruckLightBillboard(&sp5C, &spD4, &spC8, (*((unsigned char *) (((char *) var_r21) + 0x1A))) | (((((*((unsigned char *) (((char *) var_r21) + 0x18))) << 0x10) | 0x80000000) & (~0xFF00)) | (((*((unsigned char *) (((char *) var_r21) + 0x19))) << 8) & 0xFF00)), -1, (temp_f3_5 + (temp_f0_5 * temp_f3_5)) * temp_f26_3, (temp_f1_5 + (temp_f0_5 * temp_f1_5)) * temp_f26_3);
           }
           var_r21 += 0x20;
           var_r17_2 += 1;
