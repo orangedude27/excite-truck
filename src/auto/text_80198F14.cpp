@@ -90,7 +90,7 @@ public:
 
 #pragma opt_tail_call on
 __declspec(section ".data") extern f32 s_floatEpsilon;
-extern f32 lbl_805622DC;
+extern f32 sNegOne;
 extern f32 fltHalf;
 extern f32 s_floatOne;
 extern f32 s_floatZero;
@@ -434,7 +434,7 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
           f32 sep = (*((f32 *) (var_r24_2 + 0x18))) - mag;
           if ((mag > lbl_805622D8) && (sep > lbl_805622D4))
           {
-            f32 inv = lbl_805622DC / mag;
+            f32 inv = sNegOne / mag;
             f32 *dst = (f32 *) (((u8 *) sp68) + var_r25_2);
             var_r31 += 1;
             dst[0] = sp2C[0] * inv;
@@ -528,7 +528,7 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
         *outDepth = depth;
         if (depth > s_floatZero)
         {
-          f32 inv = lbl_805622DC / mag;
+          f32 inv = sNegOne / mag;
           outPos[0] = sp14[0];
           outPos[1] = sp14[1];
           outPos[2] = sp14[2];
@@ -607,7 +607,7 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
 }
 #pragma dont_inline reset
 
-extern f32 s_floatZero, lbl_805622D4, lbl_805622DC, s_floatOne, fltHalf, lbl_805622EC, lbl_805622F0, lbl_805622F4, lbl_805622F8, lbl_805622FC, lbl_80562300, lbl_80562304, lbl_80562308, lbl_8056230C, lbl_80562310;
+extern f32 s_floatZero, lbl_805622D4, sNegOne, s_floatOne, fltHalf, lbl_805622EC, lbl_805622F0, lbl_805622F4, lbl_805622F8, lbl_805622FC, lbl_80562300, lbl_80562304, lbl_80562308, lbl_8056230C, lbl_80562310;
 extern f32 getLfoWaveVelocityScale(void*);
 extern void **getArenaMaster();
 extern void cutTreeOnHit(void**, s32);
@@ -1019,7 +1019,7 @@ extern "C" void resolveContactCore(void *arg0, void *arg1, void *arg2_raw, void 
       sp[23] = temp_f2_8;
       sp[24] = sp[9] + sp[6];
       temp_f27_2 = PSVECDotProduct((const Vec *) ((f32 *) (&sp[25])), (const Vec *) ((f32 *) (&sp[22])));
-      var_f5 = (lbl_805622DC * PSVECDotProduct((const Vec *) ((f32 *) (&sp[61])), (const Vec *) ((f32 *) (&sp[25])))) / ((var_f30 + var_f29) + temp_f27_2);
+      var_f5 = (sNegOne * PSVECDotProduct((const Vec *) ((f32 *) (&sp[61])), (const Vec *) ((f32 *) (&sp[25])))) / ((var_f30 + var_f29) + temp_f27_2);
       temp_f0_6 = (f32) __fabsf(temp_f31_2 * temp_f28);
       if (temp_f0_6 < var_f5)
       {
@@ -1111,12 +1111,12 @@ extern "C" void resolveContactCore(void *arg0, void *arg1, void *arg2_raw, void 
       }
     }
     ((Fn80199894VTab20 *) arg0)->Call(arg1, (f32 *) (&sp[28]), (f32 *) (&sp[76]), *((s32 *) (((u8 *) arg1) + 0x20)), (f32 *) arg2_raw, temp_r28, temp_f27_3);
-    temp_f2_10 = sp[29] * lbl_805622DC;
-    temp_f3_6 = sp[28] * lbl_805622DC;
+    temp_f2_10 = sp[29] * sNegOne;
+    temp_f3_6 = sp[28] * sNegOne;
     sp[28] = temp_f3_6;
     sp[29] = temp_f2_10;
-    sp[30] *= lbl_805622DC;
-    ((Fn80199894VTab20Wide *) arg1)->Call(arg0, (f32 *) (&sp[28]), (f32 *) (&sp[73]), *((s32 *) (((u8 *) arg0) + 0x20)), (f32 *) arg2_raw, temp_r29, temp_f27_3, temp_f2_10, temp_f3_6, lbl_805622DC);
+    sp[30] *= sNegOne;
+    ((Fn80199894VTab20Wide *) arg1)->Call(arg0, (f32 *) (&sp[28]), (f32 *) (&sp[73]), *((s32 *) (((u8 *) arg0) + 0x20)), (f32 *) arg2_raw, temp_r29, temp_f27_3, temp_f2_10, temp_f3_6, sNegOne);
     if (((void *) arg4_raw) != NULL)
     {
       fn_801B34DC((void *) arg4_raw, (s32) ((void *) arg5_raw), (Vec *) ((f32 *) arg2_raw), (Vec *) ((f32 *) (&sp[28])), (Vec *) ((f32 *) arg3_raw), (s32) (*((s32 *) (((u8 *) arg1) + 0x20))));
@@ -1127,12 +1127,12 @@ extern "C" void resolveContactCore(void *arg0, void *arg1, void *arg2_raw, void 
     }
   }
   ((Fn80199894VTab1C *) arg0)->Call((f32 *) (&sp[70]), (f32 *) (&sp[76]), *((s32 *) (((u8 *) arg1) + 0x20)), temp_r28);
-  temp_f2_11 = sp[70] * lbl_805622DC;
-  temp_f1_7 = sp[71] * lbl_805622DC;
+  temp_f2_11 = sp[70] * sNegOne;
+  temp_f1_7 = sp[71] * sNegOne;
   sp[70] = temp_f2_11;
   sp[71] = temp_f1_7;
-  sp[72] *= lbl_805622DC;
-  ((Fn80199894VTab1CWide *) arg1)->Call((f32 *) (&sp[70]), (f32 *) (&sp[73]), *((s32 *) (((u8 *) arg0) + 0x20)), temp_r29, temp_f1_7, temp_f2_11, lbl_805622DC);
+  sp[72] *= sNegOne;
+  ((Fn80199894VTab1CWide *) arg1)->Call((f32 *) (&sp[70]), (f32 *) (&sp[73]), *((s32 *) (((u8 *) arg0) + 0x20)), temp_r29, temp_f1_7, temp_f2_11, sNegOne);
 }
 #pragma dont_inline reset
 #pragma scheduling on
@@ -1158,7 +1158,7 @@ extern "C" void resolveShapeContact(void *shapeA, void *shapeB, void *contactPoi
                     depth, savedFloatA, floatB);
     } else {
         register f32 x = normal->x;
-        register f32 scale = lbl_805622DC;
+        register f32 scale = sNegOne;
         register f32 sx = x * scale;
         register f32 sy = normal->y * scale;
         register f32 sz = normal->z * scale;
@@ -1271,9 +1271,9 @@ extern "C" s32 resolveSphereOverlap(void *obj, void *pos, void *other, void *oth
                 if (*(s32 *)((u8 *)obj + 4)) {
                     resolveShapeContact(obj, other, &point, &normal, a, b, depth, s_floatZero, s_floatZero);
                 } else {
-                    normal.x *= lbl_805622DC;
-                    normal.y *= lbl_805622DC;
-                    normal.z *= lbl_805622DC;
+                    normal.x *= sNegOne;
+                    normal.y *= sNegOne;
+                    normal.z *= sNegOne;
                     do { resolveShapeContact(other, obj, &point, &normal, a, b, depth, s_floatZero, s_floatZero); } while (0);
                 }
                 result = 1;
@@ -1607,9 +1607,9 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
         if (arg3 != 0) Abend_Log(dbg + 0x28, f30);
         void *r26 = *(void **)((u8 *)arg1 + 4);
         if (r26 != 0) {
-            d.x = *(f32 *)((u8 *)r26 + 0x118) * lbl_805622DC;
-            d.y = *(f32 *)((u8 *)r26 + 0x11C) * lbl_805622DC;
-            d.z = *(f32 *)((u8 *)r26 + 0x120) * lbl_805622DC;
+            d.x = *(f32 *)((u8 *)r26 + 0x118) * sNegOne;
+            d.y = *(f32 *)((u8 *)r26 + 0x11C) * sNegOne;
+            d.z = *(f32 *)((u8 *)r26 + 0x120) * sNegOne;
             f30 = PSVECMag(&d);
             if (arg3 != 0) Abend_Log(dbg + 0x58, f30);
             if (f30 < lbl_80562334) {
@@ -1708,7 +1708,7 @@ extern "C" s32 fn_8019B4D8(void *arg0, void *arg1, void *arg2, s32 arg3, f32 far
         }
     }
     if (f31 > s_floatZero) {
-        f32 inv = lbl_805622DC / f30;
+        f32 inv = sNegOne / f30;
         n.x = d.x * inv;
         n.y = d.y * inv;
         n.z = d.z * inv;
@@ -2408,9 +2408,9 @@ s32 resolveCapsulePairContact(void* arg0, void* arg1, s32 clamp, void* arg3) {
         center.y *= fltHalf;
         center.z *= fltHalf;
         
-        normal.x = delta.x * (lbl_805622DC / dist);
-        normal.y = delta.y * (lbl_805622DC / dist);
-        normal.z = delta.z * (lbl_805622DC / dist);
+        normal.x = delta.x * (sNegOne / dist);
+        normal.y = delta.y * (sNegOne / dist);
+        normal.z = delta.z * (sNegOne / dist);
         resolveShapeContact(arg3 ? arg3 : arg0, arg1, &center, &normal, 0, 0, depth, s_floatZero, s_floatZero);
     }
     return 1;
@@ -3215,7 +3215,7 @@ extern "C" void fn_8019F1D4(void* arg0, void* arg1, void* arg2) {
     width = *(f32*)((u8*)arg0 + 0x24);
     mid = *(f32*)((u8*)arg0 + 0x38);
     left = *(f32*)((u8*)arg0 + 0x34);
-    scaleA = width * lbl_805622DC;
+    scaleA = width * sNegOne;
     right = *(f32*)((u8*)arg0 + 0x3C);
     x0 = left + scaleA;
     x1 = mid + scaleA;
@@ -3766,7 +3766,7 @@ extern "C" void fn_801A01E0(void* arg0, void* arg1, void* arg2) {
     f32 value = *(f32*)((u8*)arg0 + 0x178);
     void* base = *(void**)((u8*)arg0 + 0xC);
     f32 x = *(f32*)((u8*)base + 0x24);
-    f32 scaleA = value * lbl_805622DC;
+    f32 scaleA = value * sNegOne;
     f32 y = *(f32*)((u8*)base + 0x28);
     f32 scaleB = value * s_floatOne;
     f32 z = *(f32*)((u8*)base + 0x2C);
@@ -5928,7 +5928,7 @@ extern "C" void fn_801A34D0(void *arg0, Vec *arg1, Vec *arg2) {
 }
 #pragma fp_contract off
 #pragma scheduling on
-extern float s_floatZero, lbl_805622DC, lbl_805623C0;
+extern float s_floatZero, sNegOne, lbl_805623C0;
 extern float PSVECDotProduct(float *, void *);
 extern int resolveShapeContact(void *, int, void *, void *, int, int, float, float, float);
 #pragma fp_contract off
@@ -5953,7 +5953,7 @@ extern int resolveShapeContact(void *, int, void *, void *, int, int, float, flo
         f32 blend;
         f32 targetValue;
         axis[0] = s_floatZero;
-        axis[1] = lbl_805622DC;
+        axis[1] = sNegOne;
         axis[2] = s_floatZero;
         dot = PSVECDotProduct(axis, (u8 *)*(void **)(shapeRec + 0xc) + 0xc);
         blend = __fabs(dot);
@@ -6571,7 +6571,7 @@ void updateShapeTransform(void* instance) {
         queueGroundInfluenceBool(obj + 0x2C, 0, *(f32*)(obj + 0x28), *(f32*)(obj + 0x30));
     }
     if (shapeType == 0x54554245) {
-        scale = *(f32*)(obj + 0x20) > s_floatZero ? lbl_805622DC : s_floatOne;
+        scale = *(f32*)(obj + 0x20) > s_floatZero ? sNegOne : s_floatOne;
         shapeScale = *(f32*)((u8*)*(void**)(obj + 0x3C) + 0x28);
         scaledOffset = scale * shapeScale;
         posX = *(f32*)(obj + 0x28) + *(f32*)(obj + 0x1C) * scaledOffset;
@@ -6913,7 +6913,7 @@ extern void* sCapsuleShapeVtable;
 extern f32 floatThreePointThreeFive;
 typedef void (*VFunc)(void*);
 typedef void (*VFuncArg)(void*, s32);
-extern f32 lbl_805622DC;
+extern f32 sNegOne;
 class Fn8019E874Dispatch {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
