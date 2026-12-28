@@ -207,7 +207,7 @@ extern float lbl_805649F8;
 extern float sRampUpRate;
 extern float sStepRate;
 extern double sTrailPhaseWrap;
-extern float lbl_80564A18;
+extern float sTrailBurstMin;
 extern float lbl_80564A1C;
 extern float lbl_80564A20;
 extern float lbl_80564A24;
@@ -251,7 +251,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
 
     temp = (float *)((char *)arg0 + 0xC0);
     *temp = (float)fmodThunk(*temp + sStepRate * farg0, sTrailPhaseWrap);
-    if (*(float *)((char *)arg0 + 0xD4) >= lbl_80564A18 && *(float *)((char *)arg0 + 0xD8) == 0.0f && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
+    if (*(float *)((char *)arg0 + 0xD4) >= sTrailBurstMin && *(float *)((char *)arg0 + 0xD8) == 0.0f && *(unsigned char *)((char *)arg0 + 0xC4) != 0) {
         float var_f4;
         float var_f3;
         float temp2;
@@ -260,7 +260,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
         *(unsigned char *)((char *)arg0 + 0xC4) = 0;
         var_f4 = (var_f4 < 1.0f) ? var_f4 : 1.0f;
         *(float *)((char *)arg0 + 0xC8) = var_f4;
-        var_f3 = (*(float *)((char *)arg0 + 0xD4) - lbl_80564A18) / lbl_80564A1C;
+        var_f3 = (*(float *)((char *)arg0 + 0xD4) - sTrailBurstMin) / lbl_80564A1C;
         var_f3 = (1.0f < var_f3) ? 1.0f : var_f3;
         var_f3 = (var_f3 > 0.0f) ? var_f3 : 0.0f;
         *(float *)((char *)arg0 + 0xCC) = sFloatZero + var_f3 * (var_f4 - sFloatZero);
