@@ -9,6 +9,10 @@
 // Next agent with working tools: make_readable(clearIdentSlots, <current
 // source>) to flip the flag, then claim_readable onward. File tidied: dead
 // duplicate externs at EOF removed; docs page identinfo-... verified accurate.
+// Session 2 re-check: bug unchanged — claim_readable (no-arg) works and keeps
+// returning clearIdentSlots; make_readable, polish_function, compile_and_diff
+// and get_candidate all still fail with "missing target_function". facts_to_write
+// and pages_to_check are empty; no doc work pending.
 
 extern int *identSlots; /* IdentInfo slot table: *it is the slot in use, entries of 0x18 */
 extern int identRecordCount;  /* IdentInfo: how many entries the resource table holds */
