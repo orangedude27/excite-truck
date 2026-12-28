@@ -22896,13 +22896,16 @@ void RFCOMM_ConnectInd(BD_ADDR bd_addr, UINT16 lcid, UINT16 psm, UINT8 id) {
 
 #pragma push
 #pragma opt_propagation off
-void RFCOMM_ConnectCnf(u16 arg0, s16 arg1) {
-    s32 index = (s32)arg0 - 0x40;
+void RFCOMM_ConnectCnf(u16 lcid_arg, s16 result) {
+    /* L2CAP connect confirm for the RFCOMM PSM: look up the peer's multiplexer
+     * control block by LCID and dispatch RFC_MX_EVENT_CONN_RSP (event 9) with
+     * the connection result, tracing misses by log level. */
+    s32 index = (s32)lcid_arg - 0x40;
     char *trace_msg = rfcLcidTraceStrs;
-    u16 lcid = arg0;
+    u16 lcid = lcid_arg;
     void *port;
     u16 port_lcid;
-    s16 status = arg1;
+    s16 status = result;
 
     if (index >= 10) {
         if (lbl_803C4828[0x414] >= 1)
