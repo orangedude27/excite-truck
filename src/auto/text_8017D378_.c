@@ -184,9 +184,9 @@ extern "C" void applyRadialBlastAtPoint(float *origin, int sourceObject, float b
             else phob = 0;
             if (phob) {
                 originX = origin[0]; originY = origin[1]; originZ = origin[2];
-                toObject[0] = originX - *(float *)(phob+0x60);
-                toObject[1] = originY - *(float *)(phob+0x64);
-                toObject[2] = originZ - *(float *)(phob+0x68);
+                toObject[0] = originX - ((Phob *)phob)->position.x;
+                toObject[1] = originY - ((Phob *)phob)->position.y;
+                toObject[2] = originZ - ((Phob *)phob)->position.z;
                 distSq = PSVECDotProduct(toObject, toObject);
                 if (distSq < blastRadius*blastRadius && distSq > minDistSq) {
                     if ((unsigned int)phob == (unsigned int)sourceObject) falloff = floatOnePointZero;
