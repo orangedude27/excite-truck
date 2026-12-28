@@ -773,7 +773,7 @@ extern "C" void addTruckLightByName(void *truck, int effectEntry, int lightName,
     Props *obj;
     if (queryCarEffectItemValue(effectEntry,lightName,&id)) {
         if (sceneObjectMatchesName(effectEntry,lightName)) {
-            Vec80295 result;
+            Vec3 result;
             unsigned char r,g,bl;
             int t;
             obj = (Props *)getSceneObjectByName(effectEntry,lightName);
