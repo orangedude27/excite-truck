@@ -206,19 +206,17 @@ void setupCatchupParams(int carCount) {
     sCatchupParams[2] = (sCatchupParams[2] < sDefaultCatchupValue) ? sCatchupParams[2] : sDefaultCatchupValue;
 }
 #pragma scheduling on
-/* Reset the shared status record: set the value at +0x08 to its default of 1.0,
- * clear the periodic-update counter, and clear the flag byte at +0x04. */
-/* Reset the shared catchup status record: default the catchup value (+0x8), clear the periodic-update counter, and clear the below-threshold flag (+0x4). */ void resetCatchupStatus(void) {
+#define sPeriodicUpdateCounter lbl_8055E174
+
+/* Reset the shared catchup status record: default the catchup value (+0x8), clear the periodic-update counter, and clear the below-threshold flag (+0x4). */
+void resetCatchupStatus(void) {
     *(float *)((char *)sCatchupStatus + 8) = sDefaultCatchupValue;
-    lbl_8055E174 = 0;
+    sPeriodicUpdateCounter = 0;
     *((u8 *)sCatchupStatus + 4) = 0;
 }
 
-#define sPeriodicUpdateCounter lbl_8055E174
-
-/* Increments the periodic-update tick counter and refreshes the shared status
-   record every 8 ticks. */
-/* Increments the periodic-update tick counter and refreshes the shared catch-up status record every 8 ticks. */ void updatePeriodicTick(void) {
+/* Increments the periodic-update tick counter and refreshes the shared catch-up status record every 8 ticks. */
+void updatePeriodicTick(void) {
     sPeriodicUpdateCounter++;
     if ((sPeriodicUpdateCounter & 7) == 0) {
         updateCatchupStatus();
