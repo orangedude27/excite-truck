@@ -2777,7 +2777,7 @@ extern void btm_chg_all_acl_pkt_types(BOOLEAN);
 void btm_remove_sco_links(BD_ADDR bd_addr);
 
 
-extern u8 lbl_8031A3B0[];
+extern u8 sdpIgnoredL2capDataStr[];
 void btm_sco_acl_removed(BD_ADDR addr);
 
 /* GKI tick conversion, as in revolution/BTE/include/gki_target.h (a header this

@@ -11776,7 +11776,7 @@ void btm_sco_removed(u16 hci_handle, u8 reason) {
     }
 }
 
-extern u8 lbl_8031A3B0[];
+extern u8 sdpIgnoredL2capDataStr[];
 /* Notify SCO connections that an ACL link was removed and clear their state. */
 void btm_sco_acl_removed(BD_ADDR addr) {
     u8 *entry;
@@ -27146,7 +27146,7 @@ void sdp_data_ind(u16 l2cap_cid, void *p_msg) {
                 (sdp_server_handle_client_req)(p_ccb, p_msg);
             }
         } else if (sdp_cb_trace_level >= BT_TRACE_LEVEL_WARNING) {
-            bteLogMsg2(TRACE_LAYER_SDP | TRACE_TYPE_WARNING, lbl_8031A3B0, con_state, l2cap_cid); /* "SDP - Ignored L2CAP data while in state: %d, CID: 0x%x" */
+            bteLogMsg2(TRACE_LAYER_SDP | TRACE_TYPE_WARNING, sdpIgnoredL2capDataStr, con_state, l2cap_cid); /* "SDP - Ignored L2CAP data while in state: %d, CID: 0x%x" */
         }
     } else if (sdp_cb_trace_level >= BT_TRACE_LEVEL_WARNING) {
         bteLogMsg1(TRACE_LAYER_SDP | TRACE_TYPE_WARNING, lbl_8031A3E8, l2cap_cid); /* "SDP - Rcvd L2CAP data, unknown CID: 0x%x" */
