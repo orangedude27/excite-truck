@@ -2492,20 +2492,20 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
         if (!p[0x2f0]) *(s32*)(p+0x26c) = 0;
     }
     *(f32*)(p+0x254) = floatMax(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
-    if (!getCarStateCounter(playerCar) && !((Fn8015889C*)tracker)->v37())
+    if (!getCarStateCounter(playerCar) && !((BonusTrackerObj*)tracker)->v37())
         *(f32*)(p+0x254) = floatMax(*(f32*)(p+0x254), lbl_8056179C);
     f32 result = F32_ZERO;
     end = 0;
-    if (((Fn8015889C*)tracker)->v39()) {
+    if (((BonusTrackerObj*)tracker)->v39()) {
         s32 last = getBonusTrackerRecordCount(tracker)-1;
-        s32 current = ((Fn8015889C*)tracker)->v23();
+        s32 current = ((BonusTrackerObj*)tracker)->v23();
         if (current == last) end = 1;
     }
     if (isNearlyZero(*(f32*)(p+0x254)) || end) {
         if (*(s32*)(p+0x264) > 0) result = ((f32 (*)(void*, void*))finalizeBonusAccumulator)(tracker,playerCar);
         if (!end) flushPendingBonusEvent((Unk8015A368C*)tracker);
     } else if (*(s32*)(p+0x264) > 0) {
-        ((Fn8015889C*)tracker)->v34();
+        ((BonusTrackerObj*)tracker)->v34();
     }
     return result;
 }
