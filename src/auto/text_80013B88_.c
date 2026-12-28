@@ -6,9 +6,10 @@ extern int gStateWords[5];
 extern int fn_8000D838(void*);
 #pragma scheduling invalid_target
 #pragma opt_propagation off
-/* Initialize a small state block: chain this unit's static-destructor record
- * onto the global list, zero the five state words, and set the second to 123. */
-/* Static initializer: register this unit's static-destructor record, then reset the shared 5-word state block (slot 1 holds the 0x7B "empty entry" type). */ void initStateBlockFields(void) {
+/* Static initializer (.ctors) of this unit: chain the unit's static-destructor
+   record onto the global list through fn_8000D838, then reset the shared
+   five-word state block (slot 1 holds 123, the "empty entry" type). */
+void initStateBlockFields(void) {
     int emptyEntryType;
     fn_8000D838(&gUnitStaticDtorRecord);
     gStateWords[0] = 0;
