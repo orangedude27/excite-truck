@@ -22188,13 +22188,13 @@ void PORT_PortNegInd(void *p_mcb, u8 dlci, u8 *p_pars, u16 param_mask) {
     ((void (*)(void *, u16, void *, u16))rfcommPortNegRsp)(p_mcb, dlci, parsSrc, param_mask);
 }
 
-extern char lbl_80319240[];
+extern char portOpenContinueStr[];
 extern void rfcommDlcReleaseReq(void *, u8);
 extern void RFCOMM_ControlReq(void *, u8, void *);
 /* RFCOMM port negotiation confirmation: find the port for (mcb,dlci), log via
  * trace, then on error mark/close it, else send control request or log. */
 void PORT_PortNegCnf(void *p_mcb, u8 dlci, void *p_pars, u16 result) {
-    register char *p_messages = lbl_80319240;
+    register char *p_messages = portOpenContinueStr;
     struct t_port_info *p_port;
 
     p_port = (struct t_port_info *)port_find_mcb_dlci_port(p_mcb, dlci);
