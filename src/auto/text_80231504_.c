@@ -715,7 +715,7 @@ extern "C" void loadArtSetRecords(void) {
     f32 defaultExtraWidth;
 
     *(s32 *)(gArtSetRecords + 4) = 0;
-    messageStrings = gTexMessages;
+    messageStrings = gTextMessages;
     entryList = (ListIface *)getQuietValueFile(messageStrings + GTEX_ART_SET_FILE);
     if (entryList != NULL) {
         defaultExtraWidth = f32ZeroAlt;
