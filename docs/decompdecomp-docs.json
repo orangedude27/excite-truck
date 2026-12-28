@@ -3108,6 +3108,73 @@
     }
    }
   },
+  "the-track-sol-solb-collision-resource-header-byte-swap-solid": {
+   "title": "The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree",
+   "topic": "formats",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/the-track-sol-solb-collision-resource-header-byte-swap-solid.md",
+   "updated_at": 1798444645.1385024,
+   "open_to_agents": true,
+   "sha256": "dad0ce9eb4f64bd49ef73c04a2958f534b991a967658897b86de21b9ce3ec061",
+   "cites": {
+    "applyTrackSol": {
+     "code": "",
+     "matched": true
+    },
+    "byteSwapHierarchyNodes": {
+     "code": "",
+     "matched": true
+    },
+    "collideActiveObjectGroups": {
+     "code": "",
+     "matched": true
+    },
+    "enableAllCollisionGroup": {
+     "code": "",
+     "matched": true
+    },
+    "initBoxShape": {
+     "code": "",
+     "matched": true
+    },
+    "initGroupShape": {
+     "code": "",
+     "matched": false
+    },
+    "initInlineMeshShape": {
+     "code": "",
+     "matched": true
+    },
+    "initRingShape": {
+     "code": "",
+     "matched": true
+    },
+    "initSphereShape": {
+     "code": "",
+     "matched": true
+    },
+    "initTrackCollisionGroup": {
+     "code": "",
+     "matched": true
+    },
+    "loadSolbResource": {
+     "code": "",
+     "matched": false
+    },
+    "notifySolid": {
+     "code": "",
+     "matched": true
+    },
+    "prepareCollisionGroup": {
+     "code": "",
+     "matched": true
+    },
+    "releaseSolbResource": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "track-effect-records-emitters-and-particle-emission": {
    "title": "Track effect records, emitters and particle emission",
    "topic": "mechanics",

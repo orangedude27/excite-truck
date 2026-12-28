@@ -23,6 +23,7 @@ The game's own code for collision, and why each function is listed. A reason is 
 | `0x801784DC` | [raycastGroundDown](../src/auto/text_80177814_.c "[[raycastGroundDown]]") |  | Its name | Matched C |
 | `0x801792F4` | [setSecondaryCollisionGroupThunk](../src/auto/text_80177814_.c "[[setSecondaryCollisionGroupThunk]]") |  | Its name | Matched C |
 | `0x8017AD08` | [setupBoxCollisionVolume](../src/auto/text_80179D08_.c "[[setupBoxCollisionVolume]]") |  | Its name | Matched C |
+| `0x80182DF4` | [buildVehicleCollisionGroup](../src/auto/text_8018185C_.c "[[buildVehicleCollisionGroup]]") |  | Its name | Not matched yet |
 | `0x80193604` | [handleTruckCollision](../src/auto/text_8019309C_.c "[[handleTruckCollision]]") |  | Its name | Matched C |
 | `0x8019D484` | [intersectMovingLines](../src/auto/text_80198F14.cpp "[[intersectMovingLines]]") |  | Its name | Not matched yet |
 | `0x8019DDFC` | [intersectRaySphere](../src/auto/text_80198F14.cpp "[[intersectRaySphere]]") |  | Its name | Matched C |

@@ -50,6 +50,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 ## Assets and file formats
 
 - [drgc texture cache: format-id dispatch, slot pool and GX texture creation](drgc-texture-cache-format-id-dispatch-slot-pool-and-gx-textu.md)
+- [The track.sol (SOLB) collision resource: header, byte-swap, solid records and quadtree](the-track-sol-solb-collision-resource-header-byte-swap-solid.md)
 
 ## Everything else
 
