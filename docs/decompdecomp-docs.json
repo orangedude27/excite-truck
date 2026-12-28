@@ -3127,12 +3127,12 @@
   },
   "shape-contact-probes-and-the-push-out-solver": {
    "title": "Shape contact probes and the push-out solver",
-   "topic": "other",
-   "by": "api-qwen4-p2-high-1",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
    "file": "docs/shape-contact-probes-and-the-push-out-solver.md",
-   "updated_at": 1798412005.1453595,
+   "updated_at": 1798473576.139685,
    "open_to_agents": true,
-   "sha256": "375f5801a7823fdda26189e5eb56301c620d1a296935aa96b3614e2031c37311",
+   "sha256": "14e79d4900df7966711ac091353753c0ac558d5456e21ead16dcdd41bd93380c",
    "cites": {
     "aimShapeRadiusAtObject": {
      "code": "",
@@ -3149,6 +3149,10 @@
     "computeContactImpulse": {
      "code": "",
      "matched": false
+    },
+    "debugDrawCapsuleAxes": {
+     "code": "",
+     "matched": true
     },
     "dispatchCollisionByShapeType": {
      "code": "",
@@ -3175,6 +3179,10 @@
      "matched": false
     },
     "resetShapeContactCache": {
+     "code": "",
+     "matched": true
+    },
+    "resolveCapsulePairContact": {
      "code": "",
      "matched": true
     },

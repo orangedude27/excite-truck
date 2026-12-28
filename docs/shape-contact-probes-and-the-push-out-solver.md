@@ -67,9 +67,28 @@ offset by `lbl_80562318 * (rA + len − rB)`, and hands point/normal/depth to
 the body-owning shape goes to [resolveContactCore](../src/auto/text_80198F14.cpp "[[resolveContactCore]]") directly, otherwise the arguments
 swap and the normal is scaled by `lbl_805622DC`.
 
+## Capsule–capsule contacts
+
+[resolveCapsulePairContact](../src/auto/text_80198F14.cpp "[[resolveCapsulePairContact]]") is the direct capsule-vs-capsule test (used instead of
+the two point probes when both shapes are capsules). Each capsule is read straight from
+its transform matrix at `+0x0C`: axis row at `+0x18` (matrix words 6–8), translation at
+`+0x24` (words 9–11); the contact radius is the shape's `+0x24` and the axis
+half-length its `+0x28`. It finds the closest points `t0`/`t1` on the two centre-axis
+segments by solving the 3×3 determinant system built from `diff`, the two axes and
+their cross product, divided by `|aAxis×bAxis|²`; when the axes are nearly parallel
+(`den < sParallelAxisEpsilon`) or that determinant is zero it falls back to projecting
+the midpoint of the two centres onto each axis. The `clamp` flag decides whether
+parameters outside `±halfLength` reject the pair or get clamped to the capsule ends.
+If the closest points are nearer than the summed radii (`depth = rA + rB − dist ≥ 0`),
+it hands the segment midpoint, the unit normal from B to A (`delta/dist` negated) and
+the depth to [resolveShapeContact](../src/auto/text_80198F14.cpp "[[resolveShapeContact]]") and returns 1; otherwise 0.
+
 ## Influence passes
 
 [applySphereInfluence](../src/auto/text_80198F14.cpp "[[applySphereInfluence]]") and [aimShapeRadiusAtObject](../src/auto/text_80198F14.cpp "[[aimShapeRadiusAtObject]]") rewrite a shape's radius at
 `+0x24` from how well the direction to a target lines up with the shape's influence
 axis (|dot| between 0 and 1 maps min `+0x54` → max `+0x58`; closer than 0.1² takes the
 larger), then run the matching contact test with the new radius.
+
+Facts about it:
+- fact 7 (assembly, not reviewed): Capsule shape nodes carry a counter at +0x20: [debugDrawCapsuleAxes](../src/auto/text_80198F14.cpp "[[debugDrawCapsuleAxes]]") draws the axes yellow while it is below 1000 and green afterwards, scaling by radius +0x24 on X/Y and half-length +0x28 on Z through the transform at +0x0C.
