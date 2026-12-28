@@ -2186,7 +2186,7 @@ skip_reset:
     if (*(s32*)(p+0x264) > 0 && ((BonusTrackerObj*)a)->v23() > 0)
         *(s32*)(p+0x2cc) |= 1;
     *(f32*)(p+0x254) = floatMax(F32_ZERO, *(f32*)(p+0x254)-lbl_8056177C);
-    if (!getCarStateCounter(arg1) && !((Fn8015889C*)a)->v37())
+    if (!getCarStateCounter(arg1) && !((BonusTrackerObj*)a)->v37())
         *(f32*)(p+0x254) = floatMax(*(f32*)(p+0x254), lbl_8056179C);
     f32 result = F32_ZERO;
     end = 0;
