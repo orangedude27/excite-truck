@@ -89,60 +89,69 @@ extern "C" u8 readCatchupScore(float *);
 extern "C" void updateCatchupStatus(void);
 extern float sCatchupScoreThreshold;
 #pragma scheduling 603
+/* Periodic catch-up update (every 8 ticks, from updatePeriodicTick). If player 0 is
+ * ahead of the last AI car compared (up to sCatchupCarLimit of them, walked from the
+ * top rank down), it stores the ranking gap getDeitySlotRankGap(player, ai) in the
+ * status record and flags it when the gap falls below sCatchupScoreThreshold. Then,
+ * when that flag is set, it turns the stored score into the catch-up value at +0x8 by
+ * lerping from sDefaultCatchupValue toward sCatchupParams[2] with the score's
+ * progress ratio clamped to [0, 1]; otherwise it resets the value to the default. */
 void updateCatchupStatus(void) {
+    /* Deity (AI truck) slot wrapper: vtable slot 2 returns the truck object. */
     struct Dummy {
         virtual void v0() = 0;
         virtual void v1() = 0;
         virtual void *get() = 0;
     };
-    float sp8;
-    int selected;
-    void *bestItem;
-    int remaining;
-    int index;
-    int bestIndex;
+    float storedScore;   /* catch-up score read back out of the status record */
+    int playerSlot;      /* deity slot of player 0's vehicle, negative when absent */
+    void *bestItem;      /* truck object of the last AI car compared */
+    int remaining;       /* how many more AI cars the scan may look at */
+    int rank;            /* 0-based rank being visited, walking downward */
+    int bestIndex;       /* deity slot of the last AI car compared */
     double score;
     float rounded;
 
     *((volatile u8 *)sCatchupStatus + 4) = 0;
-    selected = getVehicleSlotIndex(0);
-    if (selected >= 0) {
+    playerSlot = getVehicleSlotIndex(0);
+    if (playerSlot >= 0) {
         remaining = sCatchupCarLimit;
         bestItem = 0;
         bestIndex = -1;
-        index = getDeitySlotCount() - 1;
-        while (index >= 0) {
-            bestIndex = getDeitySlotForRank(index);
+        rank = getDeitySlotCount() - 1;
+        while (rank >= 0) {
+            bestIndex = getDeitySlotForRank(rank);
             bestItem = ((struct Dummy *)getDeitySlotThunk(bestIndex))->get();
             remaining--;
             if (remaining <= 0) break;
-            index--;
+            rank--;
         }
         if (bestItem != 0) {
-            if (*(int *)((char *)((struct Dummy *)getDeitySlotThunk(selected))->get() + 4) >
+            /* Player's truck is ahead of the last compared AI car: rescore the gap. */
+            if (*(int *)((char *)((struct Dummy *)getDeitySlotThunk(playerSlot))->get() + 4) >
                 *(int *)((char *)bestItem + 4)) {
-                sCatchupStatus[0] = getDeitySlotRankGap(selected, bestIndex);
+                sCatchupStatus[0] = getDeitySlotRankGap(playerSlot, bestIndex);
                 *(int *)((char *)sCatchupStatus + 0xc) = bestIndex;
                 *((u8 *)sCatchupStatus + 4) = (sCatchupStatus[0] < sCatchupScoreThreshold);
             }
         }
     }
-    if (((int (*)(float *))readCatchupScore)(&sp8) != 0) {
-        float numerator;
-        float base;
-        float endpoint;
-        float ratio;
-        float denominator;
-        float value;
-        base = sCatchupParams[0];
-        numerator = sp8 - base;
-        value = sDefaultCatchupValue;
-        denominator = (base + sCatchupParams[1]) - base;
-        endpoint = sCatchupParams[2];
-        ratio = numerator / denominator;
-        value = (value < ratio) ? value : ratio;
-        value = (value > sCatchupValueFloor) ? value : sCatchupValueFloor;
-        sCatchupStatus[2] = sDefaultCatchupValue + value * (endpoint - sDefaultCatchupValue);
+    if (((int (*)(float *))readCatchupScore)(&storedScore) != 0) {
+        float scoreOverEffect;
+        float beginTime;
+        float speedFactor;
+        float progressRatio;
+        float effectWindow;
+        float catchupValue;
+        beginTime = sCatchupParams[0];
+        scoreOverEffect = storedScore - beginTime;
+        catchupValue = sDefaultCatchupValue;
+        effectWindow = (beginTime + sCatchupParams[1]) - beginTime;
+        speedFactor = sCatchupParams[2];
+        progressRatio = scoreOverEffect / effectWindow;
+        catchupValue = (catchupValue < progressRatio) ? catchupValue : progressRatio;
+        catchupValue = (catchupValue > sCatchupValueFloor) ? catchupValue : sCatchupValueFloor;
+        sCatchupStatus[2] = sDefaultCatchupValue + catchupValue * (speedFactor - sDefaultCatchupValue);
     } else {
         sCatchupStatus[2] = sDefaultCatchupValue;
     }
