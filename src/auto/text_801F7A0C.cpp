@@ -3109,8 +3109,8 @@ extern "C" s32 getFacingDrawMask(void *matrix) {
 extern "C" void createTubeShape(void *__restrict spawn) {
     void *__restrict shape = operatorNew(0x2C, sTubevolShapeName);
     if (shape != 0) {
-        f32 x = *(f32 *)((char *)spawn + 0x58);
-        f32 y = *(f32 *)((char *)spawn + 0x5C);
+        f32 centerX = *(f32 *)((char *)spawn + 0x58);
+        f32 centerY = *(f32 *)((char *)spawn + 0x5C);
         *(void **)shape = sBaseShapeVtable;
         *(s32 *)((char *)shape + 0xC) = 0;
         *(s32 *)((char *)shape + 4) = 0;
@@ -3120,8 +3120,8 @@ extern "C" void createTubeShape(void *__restrict spawn) {
         *(f32 *)((char *)shape + 0x14) = 1.0f;
         *(s32 *)((char *)shape + 0x20) = 100;
         *(s32 *)((char *)shape + 0x1C) = 0;
-        *(f32 *)((char *)shape + 0x24) = x;
-        *(f32 *)((char *)shape + 0x28) = y;
+        *(f32 *)((char *)shape + 0x24) = centerX;
+        *(f32 *)((char *)shape + 0x28) = centerY;
         *(void **)shape = sTubeShapeVtable;
     }
 }
