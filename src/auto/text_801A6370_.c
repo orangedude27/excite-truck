@@ -1,4 +1,16 @@
-//   Latest session log: getDriverSteeringValue lease still stuck (every
+//   Session log: function tools still stripped (get_candidate/get_function/
+//   get_assembly/release_function all fail "missing target_function"); the
+//   ticksToSeconds lease (token 71f68be47e512c1c445930be) is unreleasable and
+//   blocks claim_readable until it expires on its own — do NOT claim_function
+//   (it renews leases). One guarded edit applied and match-verified: dropped
+//   the redundant `extern int cameraMoveHasTimeLeft(void *);` duplicate (the
+//   function is defined above in this file and only called after the
+//   definition). The initCameraFields/setCameraMoveRunning/updateNodeTransform
+//   externs are NOT duplicates-safe: initCameraFields is called before its
+//   definition (line ~248), setCameraMoveRunning likewise, and updateNodeTransform
+//   has a second extern "C" inside the pragma cplusplus region — left in place.
+//   No compile/score work possible; OPEN ITEMS below unchanged.
+//   Previous session log: getDriverSteeringValue lease still stuck (every
 //   function-scoped tool fails "missing target_function"; claim_readable keeps
 //   re-serving it with a fresh token; make_readable/compile_and_diff/release
 //   confirmed broken again this session). Guarded file work on
