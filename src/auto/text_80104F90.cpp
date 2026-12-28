@@ -86,7 +86,7 @@ extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
 extern "C" unsigned char sFogColorR, sFogColorG, sFogColorB, sFogColorA;
 extern "C" float sConstFloatZero;
-extern "C" unsigned char lbl_8041D4D0[];
+extern "C" unsigned char sFogColorRegKey[];
 extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned int, unsigned int);
 extern "C" void GXSetFog(int, void *, unsigned char, unsigned char, float, float, float, float);
 extern "C" void GXSetTevSwapModeTable(int, int, int, int, int);
@@ -740,7 +740,7 @@ extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
 extern "C" unsigned char sFogColorR, sFogColorG, sFogColorB, sFogColorA;
 extern "C" float sConstFloatZero;
-extern "C" unsigned char lbl_8041D4D0[];
+extern "C" unsigned char sFogColorRegKey[];
 #pragma opt_propagation reset
 
 namespace nw4hbm { namespace ut { struct Glyph { unsigned char pad[0x14]; unsigned short x; unsigned char pad16[2]; unsigned char y; unsigned char pad19[7]; unsigned short width; unsigned short height; unsigned char pad20[0x20]; }; }}
