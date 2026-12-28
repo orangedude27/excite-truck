@@ -210,7 +210,7 @@ s32 isSoundTestCommand(s32 commandId) {
 extern s32 getSceneMirrorFlag(void);
 extern s32 copyPadStateRecord(void *, s32);
 extern s32 HomeMenu_isActive(void);
-extern s32 lbl_805589EC;
+extern s32 g_uiMode;
 extern u8 lbl_8055D37A;
 extern f32 lbl_8055D394;
 extern f32 sOneFloatConst;
@@ -220,7 +220,7 @@ extern f32 lbl_805601D0;
 #pragma optimization_level 2
 s32 updateUiModeFromPad(void) {
     unsigned char sp[0x68];
-    s32 old = *(volatile s32 *)&lbl_805589EC;
+    s32 old = *(volatile s32 *)&g_uiMode;
     u32 input;
     u32 bit;
     s32 allowed;
@@ -239,25 +239,25 @@ s32 updateUiModeFromPad(void) {
             s32 mode = 0xC;
             if (flag != 0)
                 mode = 0xD;
-            lbl_805589EC = mode;
+            g_uiMode = mode;
         } else if (input == 2) {
             s32 flag = getSceneMirrorFlag();
             s32 mode = 0xD;
             if (flag != 0)
                 mode = 0xC;
-            lbl_805589EC = mode;
+            g_uiMode = mode;
         } else if (input == 4) {
-            lbl_805589EC = 7;
+            g_uiMode = 7;
         } else if (input == 1) {
-            lbl_805589EC = 0xE;
+            g_uiMode = 0xE;
         }
         allowed = 0;
         bit = *(volatile u32 *)(sp + 0x40) - 1;
         if (bit <= 7 && ((1 << bit) & 0x8B))
             allowed = 1;
-        if (allowed == 0 && lbl_8055D394 > sOneFloatConst && lbl_805589EC != 4)
-            lbl_805589EC = 4;
-        if (lbl_805589EC != old) {
+        if (allowed == 0 && lbl_8055D394 > sOneFloatConst && g_uiMode != 4)
+            g_uiMode = 4;
+        if (g_uiMode != old) {
             if (lbl_8055D394 > sOneFloatConst)
                 goto set_timer;
             if (old != 4)
@@ -267,11 +267,11 @@ s32 updateUiModeFromPad(void) {
             goto state_done;
         }
     restore_old:
-        lbl_805589EC = old;
+        g_uiMode = old;
     state_done:
         lbl_8055D394 += lbl_805601D0;
     }
-    return lbl_805589EC;
+    return g_uiMode;
 }
 #pragma optimization_level reset
 #pragma dont_inline off
