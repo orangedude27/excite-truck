@@ -94,7 +94,7 @@ extern f32 lbl_805622DC;
 extern f32 fltHalf;
 extern f32 s_floatOne;
 extern f32 s_floatZero;
-extern f32 lbl_8056231C, lbl_80562320, lbl_80562324, lbl_80562328, lbl_80562330, lbl_805622D4, lbl_8056232C, lbl_805622D8;
+extern f32 lbl_8056231C, lbl_80562320, lbl_80562324, lbl_80562328, lbl_80562330, lbl_805622D4, sParallelAxisEpsilon, lbl_805622D8;
 extern s32 trackMesh;
 extern "C" s32 queryMeshPointsNear(s32, void*, void*, s32*, s32, f32);
 extern "C" s32 pushOutPointPair(void*, void*, s32, s32, s32, f32);
@@ -151,7 +151,7 @@ extern f32 lbl_80562314;
 extern f32 lbl_80562318;
 extern f32 lbl_8056235C, lbl_80562360, lbl_80562364, lbl_80562368;
 extern f32 floatThreePointThreeFive;
-extern f32 lbl_8056232C;
+extern f32 sParallelAxisEpsilon;
 extern "C" void** getArenaMaster(void);
 extern "C" f32 getLfoWaveVelocityScale(void*);
 extern "C" void cutTreeOnHit(void**, s32);
@@ -1326,7 +1326,7 @@ extern "C" void probeShapeContact(void* arg0, void* arg1, void* arg2, f32 farg0)
         mag=PSVECMag(&p28); scale=farg0* *(f32*)((u8*)arg0+0x14); scale = (scale > lbl_80562320) ? scale : lbl_80562320;
         if(mag>scale){limit=scale/mag;p28.x*=limit;p28.y*=limit;p28.z*=limit;}
         p40.x+=p28.x;p40.y+=p28.y;p40.z+=p28.z;
-        dot=farg0*-PSVECDotProduct((Vec*)((u8*)body+0x124),&p64)*lbl_8056232C;
+        dot=farg0*-PSVECDotProduct((Vec*)((u8*)body+0x124),&p64)*sParallelAxisEpsilon;
         p1c.x=p64.x*dot;p1c.y=p64.y*dot;p1c.z=p64.z*dot;
         applySpinImpulse(body,&p1c);
         ((VtblObj*)arg0)->slot7(&p40,&p70,sp8,0);
@@ -1995,7 +1995,7 @@ extern void testPointContact(void*, void*, s32, f32);
     push[2] = objectZ - sphereZ;
     f32 squareDistance = PSVECSquareDistance(objectPos, &sphere->position);
     f32 radius;
-    if (squareDistance > lbl_8056232C /* 0.1f */) {
+    if (squareDistance > sParallelAxisEpsilon /* 0.1f */) {
         f32 invDistance = s_floatOne /* 1.0f */ / (f32)mslSqrt(squareDistance);
         push[0] *= invDistance;
         push[1] *= invDistance;
@@ -2034,7 +2034,7 @@ extern "C" void aimShapeRadiusAtObject(void *object, void *shapeNode) {
     toObject[2] = objectBody->point.z - shape->point.z;
     f32 squareDistance = PSVECSquareDistance(&objectBody->point, &shape->point);
     f32 radius;
-    if (squareDistance > lbl_8056232C /* 0.1f */) {
+    if (squareDistance > sParallelAxisEpsilon /* 0.1f */) {
         f32 invDistance = s_floatOne /* 1.0f */ / (f32)mslSqrt(squareDistance);
         toObject[0] *= invDistance;
         toObject[1] *= invDistance;
@@ -2071,7 +2071,7 @@ extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
     f32 distance = PSVECSquareDistance(&position, &box->position);
     f32 result;
-    if (distance > lbl_8056232C) {
+    if (distance > sParallelAxisEpsilon) {
         f32 root = (f32)mslSqrt(distance);
         f32 scale = s_floatOne / root;
         delta.x *= scale;
@@ -2101,7 +2101,7 @@ extern "C" void applyBoxInfluence(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 extern "C" f32 PSVECSquareDistance(const Vec*, const Vec*);
 extern "C" f32 PSVECDotProduct(const Vec*, const Vec*);
-extern f32 lbl_8056232C;
+extern f32 sParallelAxisEpsilon;
 /* Floor ('FLSR') influence pass: point the object and the floor shape at each
    other.  For each side the vector toward the other is normalised (1/distance)
    and projected on that side's influence axis; how well the two line up
@@ -2120,7 +2120,7 @@ extern f32 lbl_8056232C;
     toFloor.z = floorPos->z - obj->position.z;
     f32 squareDistance = PSVECSquareDistance(floorPos, &obj->position);
     f32 radius;
-    if (squareDistance > lbl_8056232C /* 0.1f */) {
+    if (squareDistance > sParallelAxisEpsilon /* 0.1f */) {
         f32 distance = (f32)mslSqrt(squareDistance);
         f32 invDistance = s_floatOne /* 1.0f */ / distance;
         toFloor.x *= invDistance;
@@ -2151,7 +2151,7 @@ extern f32 lbl_8056232C;
     toObject.z = obj->position.z - floorShape->position.z;
     f32 squareDistance = PSVECSquareDistance(&obj->position, &floorShape->position);
     f32 radius;
-    if (squareDistance > lbl_8056232C /* 0.1f */) {
+    if (squareDistance > sParallelAxisEpsilon /* 0.1f */) {
         f32 distance = (f32)mslSqrt(squareDistance);
         f32 invDistance = s_floatOne /* 1.0f */ / distance;
         toObject.x *= invDistance;
@@ -2196,7 +2196,7 @@ extern "C" void applyRingInfluence(void *shapeNode, void *object) {
     delta[2] = objectZ - shapeZ;
     f32 squareDistance = PSVECSquareDistance(objectPoint, &shape->position);
     f32 radius;
-    if (squareDistance > lbl_8056232C) {
+    if (squareDistance > sParallelAxisEpsilon) {
         f32 invDistance = s_floatOne / (f32)mslSqrt(squareDistance);
         delta[0] *= invDistance;
         delta[1] *= invDistance;
@@ -2332,7 +2332,7 @@ s32 resolveCapsulePairContact(void* arg0, void* arg1, s32 clamp, void* arg3) {
     den = PSVECDotProduct(&cross, &cross);
     h0 = *(f32*)((u8*)arg0 + 0x28);
     h1 = *(f32*)((u8*)arg1 + 0x28);
-    if (den < lbl_8056232C) {
+    if (den < sParallelAxisEpsilon) {
         mid.x = aPos.x + bPos.x;
         mid.y = aPos.y + bPos.y;
         mid.z = aPos.z + bPos.z;
@@ -3627,7 +3627,7 @@ extern "C" void fn_8019F780(void *arg0) {
             b.z = a.z * k3;
             applyForceAtPoint((s32)body, &b, (s32)(self + 0x34));
             f2 = fltTwo * *(f32 *)(self + 0x24);
-            k3 = lbl_805623B0 + lbl_8056232C * y;
+            k3 = lbl_805623B0 + sParallelAxisEpsilon * y;
             if (!(y < f2)) y = f2;
             b.x = s_floatZero;
             b.z = s_floatZero;
