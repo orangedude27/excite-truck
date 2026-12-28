@@ -1,4 +1,15 @@
 //   Session log (condensed; latest first):
+//   - This session: claim_readable/claim_function again handed out the OPEN
+//     function ticksToSeconds (claim token ce7e599a0c9b3a618a2a717b, rev
+//     bcf5962e27109ce6244d UNSCORED). Every function-scoped tool still fails
+//     'missing target_function' (get_function, compile_and_diff, release_function
+//     retested) — the rev cannot be scored and the claim cannot be released;
+//     the lease must expire for the queue to advance. NO blind edit was made to
+//     the bias placement (per OPEN ITEMS, edit_file does not guard-match this
+//     function). OPEN ITEMS below unchanged: score bcf5962 vs the 89-point/13-insn
+//     baseline when compile tools work; if regressed, move `double bias` below
+//     the two union writes, then release. Whole-game link still broken by the
+//     untrimmed dump units (see the untrimmed-auto-units doc page rev 4).
 //   - This session: claim_readable AGAIN handed out vfPathSplitDriveAndName
 //     (0x800B36C4, token 4ac81576400817775e150e07, expires 1798486320). Every
 //     function-scoped tool fails 'missing target_function' for it — get_function
