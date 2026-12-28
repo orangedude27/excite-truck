@@ -749,7 +749,6 @@ extern float gSteerSmoothing;
 #pragma push
 #pragma processor 750
 /* When the object is active (physics not ready, not in blocked modes), scales its stored rumble parameters and sends them to the rjoy layer; otherwise centers/resets that controller's rumble state. */ void updateRumbleParameters(void *obj) {
-    /* Updates rumble/audio parameters from the object's state when active; otherwise resets them. */
     float scaleFactor = lbl_8055A334;
     if (isPhysicsReady() == 0 && isReplayMode() == 0 && isDebugModeEnabled() == 0 &&
         *(unsigned char *)((char *)obj + 0x5C) && *(unsigned char *)((char *)obj + 0x350)) {
