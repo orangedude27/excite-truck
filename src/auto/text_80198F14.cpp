@@ -4604,56 +4604,60 @@ extern "C" void* initCapsuleShape(void*, void*, s32);
 }
 
 #pragma scheduling on
-extern "C" void fn_801A18D4(const void *arg0, f32 *arg1, f32 *arg2)
+/* Write the world-space bounding box of a capsule-like shape: the transform at +0xC
+   gives the centre (+0x24) and local Z axis (+0x18), the segment endpoints are
+   centre +/- axis*extent (extent read from +0x24), and each endpoint is expanded by
+   that same extent before the per-axis min/max of the pair goes to outMin/outMax. */
+extern "C" void fn_801A18D4(const void *shape, f32 *outMin, f32 *outMax)
 {
-  void *m = *((void **) (((u8 *) arg0) + 0xC));
-  f32 r = *((f32 *) (((u8 *) arg0) + 0x24));
-  Vec b = *((Vec *) (((u8 *) m) + 0x24));
-  Vec a = *((Vec *) (((u8 *) m) + 0x18));
-  Vec p2;
-  Vec p1;
-  p2.x = b.x + (a.x * r);
-  p2.y = b.y + (a.y * r);
-  p2.z = b.z + (a.z * r);
-  p1.x = b.x + (a.x * (-r));
-  p1.y = b.y + (a.y * (-r));
-  p1.z = b.z + (a.z * (-r));
-  Vec minV;
-  Vec lo2;
-  Vec lo1;
-  lo1.x = p1.x - r;
-  lo1.y = p1.y - r;
-  lo1.z = p1.z - r;
-  lo2.x = p2.x - r;
-  lo2.y = p2.y - r;
-  lo2.z = p2.z - r;
-  f32 mz = (lo2.z < lo1.z) ? (lo2.z) : (lo1.z);
-  f32 my = (lo2.y < lo1.y) ? (lo2.y) : (lo1.y);
-  f32 mx = (lo2.x < lo1.x) ? (lo2.x) : (lo1.x);
-  minV.x = mx;
-  minV.y = my;
-  minV.z = mz;
-  arg1[0] = (f32)(f64)minV.x;
-  arg1[1] = (f32)(f64)minV.y;
-  arg1[2] = (f32)(f64)minV.z;
-  Vec maxV;
-  Vec hi2;
-  Vec hi1;
-  hi1.z = p1.z + r;
-  hi1.y = p1.y + r;
-  hi1.x = p1.x + r;
-  hi2.z = p2.z + r;
-  hi2.y = p2.y + r;
-  hi2.x = p2.x + r;
-  f32 Mz = (hi2.z > hi1.z) ? (hi2.z) : (hi1.z);
-  f32 My = (hi2.y > hi1.y) ? (hi2.y) : (hi1.y);
-  f32 Mx = (hi2.x > hi1.x) ? (hi2.x) : (hi1.x);
-  maxV.x = Mx;
-  maxV.y = My;
-  maxV.z = Mz;
-  arg2[0] = (f32)(f64)maxV.x;
-  arg2[1] = (f32)(f64)maxV.y;
-  arg2[2] = (f32)(f64)maxV.z;
+  void *transform = *((void **) (((u8 *) shape) + 0xC));
+  f32 extent = *((f32 *) (((u8 *) shape) + 0x24));
+  Vec center = *((Vec *) (((u8 *) transform) + 0x24));
+  Vec axis = *((Vec *) (((u8 *) transform) + 0x18));
+  Vec endPlus;
+  Vec endMinus;
+  endPlus.x = center.x + (axis.x * extent);
+  endPlus.y = center.y + (axis.y * extent);
+  endPlus.z = center.z + (axis.z * extent);
+  endMinus.x = center.x + (axis.x * (-extent));
+  endMinus.y = center.y + (axis.y * (-extent));
+  endMinus.z = center.z + (axis.z * (-extent));
+  Vec minCorner;
+  Vec lowPlus;
+  Vec lowMinus;
+  lowMinus.x = endMinus.x - extent;
+  lowMinus.y = endMinus.y - extent;
+  lowMinus.z = endMinus.z - extent;
+  lowPlus.x = endPlus.x - extent;
+  lowPlus.y = endPlus.y - extent;
+  lowPlus.z = endPlus.z - extent;
+  f32 minZ = (lowPlus.z < lowMinus.z) ? (lowPlus.z) : (lowMinus.z);
+  f32 minY = (lowPlus.y < lowMinus.y) ? (lowPlus.y) : (lowMinus.y);
+  f32 minX = (lowPlus.x < lowMinus.x) ? (lowPlus.x) : (lowMinus.x);
+  minCorner.x = minX;
+  minCorner.y = minY;
+  minCorner.z = minZ;
+  outMin[0] = (f32)(f64)minCorner.x;
+  outMin[1] = (f32)(f64)minCorner.y;
+  outMin[2] = (f32)(f64)minCorner.z;
+  Vec maxCorner;
+  Vec highPlus;
+  Vec highMinus;
+  highMinus.z = endMinus.z + extent;
+  highMinus.y = endMinus.y + extent;
+  highMinus.x = endMinus.x + extent;
+  highPlus.z = endPlus.z + extent;
+  highPlus.y = endPlus.y + extent;
+  highPlus.x = endPlus.x + extent;
+  f32 maxZ = (highPlus.z > highMinus.z) ? (highPlus.z) : (highMinus.z);
+  f32 maxY = (highPlus.y > highMinus.y) ? (highPlus.y) : (highMinus.y);
+  f32 maxX = (highPlus.x > highMinus.x) ? (highPlus.x) : (highMinus.x);
+  maxCorner.x = maxX;
+  maxCorner.y = maxY;
+  maxCorner.z = maxZ;
+  outMax[0] = (f32)(f64)maxCorner.x;
+  outMax[1] = (f32)(f64)maxCorner.y;
+  outMax[2] = (f32)(f64)maxCorner.z;
 }
 extern "C" void aimShapeRadiusAtObject(void*, void*);
 extern "C" s32 testTubeShapeContact(void*, void*);
