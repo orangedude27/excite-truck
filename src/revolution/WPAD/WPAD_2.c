@@ -61,7 +61,7 @@ extern u8 lbl_8055DC18;
 extern const char* lbl_80558FD8;
 extern u8 gWpadSpeakerVolume;
 extern u8 lbl_8055DC19;
-extern const char lbl_80312140[];
+extern const char sWiFiChannelMsg[];
 extern const char lbl_80312158[];
 
 // BTA_HhClose from BTE
@@ -845,7 +845,7 @@ void wpadManageHandler(void) {
     if (lbl_8055DBFE == 60000) {
         u8* pWifiChannel = (u8*)0x800031A2;
         DCInvalidateRange(pWifiChannel, sizeof(*pWifiChannel));
-        WPADDbgPrint(lbl_80312140, *pWifiChannel);
+        WPADDbgPrint(sWiFiChannelMsg, *pWifiChannel);
         if (lbl_8055DC04 != *pWifiChannel) {
             BOOL enabled = OSDisableInterrupts();
             lbl_8055DC04 = *pWifiChannel;
