@@ -95,7 +95,7 @@ extern f64 lbl_80561028;
 extern f32 lbl_8056106C;
 extern u8 sMmlParserFile[];
 struct MmlParserStrPool { u8 file[0x18]; u8 trackNull[0x28]; u8 playerNull[0x2c]; u8 more[0x80]; };
-extern u8 lbl_80323B28[];
+extern u8 sSeqPlayerFile[];
 extern u8 lbl_80323B94[];
 extern "C" u32 nextSndRandom(void);
 extern u8 lbl_80323BEC[];
@@ -2831,7 +2831,7 @@ extern "C" int Setup__Q46nw4hbm3snd6detail9SeqPlayerFPQ46nw4hbm3snd6detail17SeqT
         virtual void FreeTrack(void *);
     };
     void *player = self;
-    const char *file = (const char *)lbl_80323B28;
+    const char *file = (const char *)sSeqPlayerFile;
     u32 level = OSDisableInterrupts();
     if (*(u8 *)((u8 *)player + 0x15) != 0) {
         u32 temp = OSDisableInterrupts();
@@ -3054,7 +3054,7 @@ extern "C" s32 deleteObjectIfDeleting12(s32 object, s32 deleteFlag) {
 #pragma use_lmw_stmw off
 #pragma dont_inline GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv
 extern "C" void *__dt__Q46nw4hbm3snd6detail9SeqPlayerFv(void *self, s32 freeFlag) {
-    extern u8 lbl_80323B28[];
+    extern u8 sSeqPlayerFile[];
     extern u8 lbl_80323B3C[];
     struct Manager {
         virtual void method0();
@@ -3102,7 +3102,7 @@ extern "C" void *__dt__Q46nw4hbm3snd6detail9SeqPlayerFv(void *self, s32 freeFlag
                 if (index >= 0 && index < 16)
                     inRange = 1;
                 if (inRange == 0)
-                    Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80323B28, 0x2FD,
+                    Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSeqPlayerFile, 0x2FD,
                                                   (const char *)lbl_80323B3C, index, 0, 16);
                 void *track;
                 if (index > 15)
@@ -3169,7 +3169,7 @@ extern "C" void SetSeqData__Q46nw4hbm3snd6detail9SeqPlayerFPCvl(void *player, co
     void *track = *(void **)((u8 *)player + 0x9C);
 
     if (track == NULL) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80323B28, 0xE0, (const char *)lbl_80323B94);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSeqPlayerFile, 0xE0, (const char *)lbl_80323B94);
     }
 
     if (seqData != NULL) {
@@ -3201,7 +3201,7 @@ extern "C" void Close__Q46nw4hbm3snd6detail8SeqTrackFv(void*);
 #pragma use_lmw_stmw off
 #pragma dont_inline GetInstance__Q46nw4hbm3snd6detail22DisposeCallbackManagerFv
 extern "C" void Stop__Q46nw4hbm3snd6detail9SeqPlayerFv(void* self) {
-    extern u8 lbl_80323B28[], lbl_80323B3C[];
+    extern u8 sSeqPlayerFile[], lbl_80323B3C[];
     struct Manager {
         virtual void method0();
         virtual void method1();
@@ -3236,7 +3236,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail9SeqPlayerFv(void* self) {
         inRange = 0;
         if (index >= 0 && index < 16) inRange = 1;
         if (inRange == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x2FD, (const char*)lbl_80323B3C, index, 0, 16);
+            Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x2FD, (const char*)lbl_80323B3C, index, 0, 16);
         track = index > 15 ? (void*)zero : *(void**)(slotCursor + 0x9C);
         if (track != 0) {
             Close__Q46nw4hbm3snd6detail8SeqTrackFv(track);
@@ -3250,7 +3250,7 @@ extern "C" void Stop__Q46nw4hbm3snd6detail9SeqPlayerFv(void* self) {
     *(u8*)((u8*)seqPlayer + 0x15) = 0;
 }
 #pragma pop
-extern u8 lbl_80323B28[], lbl_80323C14[], lbl_80323BEC[];
+extern u8 sSeqPlayerFile[], lbl_80323C14[], lbl_80323BEC[];
 extern u8 sLinkListFileName[], sPointerNullMsg[];
 #pragma push
 #pragma small_data off
@@ -3283,7 +3283,7 @@ extern "C" void Pause__Q46nw4hbm3snd6detail9SeqPlayerFb(void* self, bool pause) 
 
 void nw4hbm::snd::detail::SeqPlayer::SetVolume(float volume) {
     /* Set the sequence player's volume (offset 0x1C), asserting it is non-negative. */
-    if (!(volume >= 0.0f)) Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x15d, (const char*)lbl_80323BEC);
+    if (!(volume >= 0.0f)) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x15d, (const char*)lbl_80323BEC);
     u32 interruptLevel = OSDisableInterrupts();
     *(float*)((unsigned char*)this + 0x1c) = volume;
     OSRestoreInterrupts(interruptLevel);
@@ -3291,7 +3291,7 @@ void nw4hbm::snd::detail::SeqPlayer::SetVolume(float volume) {
 
 extern "C" void SetVolume__Q46nw4hbm3snd6detail9SeqPlayerFf_800EF804(void* self, float volume) {
     /* Sets the sequence player's pitch (offset 0x34), asserting it is non-negative. */
-    if (!(volume >= 0.0f)) Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x164, (const char*)lbl_80323C14);
+    if (!(volume >= 0.0f)) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x164, (const char*)lbl_80323C14);
     unsigned int interruptLevel = OSDisableInterrupts();
     *(float*)((unsigned char*)self + 0x34) = volume;
     OSRestoreInterrupts(interruptLevel);
@@ -3362,7 +3362,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf(
     /* Set this sequence player's FX send level for the given aux bus (0-2), with range check, under interrupt-disabled section. */
     s32 isValidBus = 0;
     if (bus >= 0 && bus < 3) isValidBus = 1;
-    if (isValidBus == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x1ad, (const char*)lbl_80323C3C, bus, 0, 3);
+    if (isValidBus == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1ad, (const char*)lbl_80323C3C, bus, 0, 3);
     u32 interruptLevel = OSDisableInterrupts();
     *(f32*)((u8*)self + 0x48 + bus * 4) = send;
     OSRestoreInterrupts(interruptLevel);
@@ -3375,7 +3375,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus(v
         isValid = 1;
     }
     if (isValid == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x1B4, (const char*)lbl_80323C3C, bus, 0, 3);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1B4, (const char*)lbl_80323C3C, bus, 0, 3);
     }
     return *(f32*)((u8*)self + (bus * 4) + 0x48);
 }
@@ -3392,10 +3392,10 @@ extern "C" void setSeqPlayerParam0x3CAtomic(void* obj, s32 value) {
 
 #pragma push
 #pragma small_data off
-extern u8 lbl_80323B28[];
+extern u8 sSeqPlayerFile[];
 extern u8 lbl_80323C74[];
 extern u8 lbl_80323C3C[];
-extern u8 lbl_80323B28[];
+extern u8 sSeqPlayerFile[];
 #pragma pop
 extern "C" s32 getSeqPlayerField3C(void* seqPlayer) {
     /* Return the sequence player's interrupt-protected s32 field at +0x3C (the value written by setSeqPlayerParam0x3CAtomic). */
@@ -3417,7 +3417,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
     }
 
     if (isValidBus == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x1C6,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1C6,
                                      (const char*)lbl_80323C74, bus, 0, 4);
     }
 
@@ -3433,7 +3433,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
 extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_800EFC50(
     void* self, s32 bus) {
     /* nw4hbm::snd::detail::SeqPlayer::GetFxSend(AuxBus) const: return FX send level for bus 0..3
-       (stored at self+0x54), panicking if out of range. Strings: lbl_80323B28="snd_SeqPlayer.cpp",
+       (stored at self+0x54), panicking if out of range. Strings: sSeqPlayerFile="snd_SeqPlayer.cpp",
        lbl_80323C74="remoteIndex is out of bounds...". */
     s32 auxBusIndex = bus;
     BOOL isValidBus = 0;
@@ -3443,7 +3443,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_8
     }
 
     if (isValidBus == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x1CD,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1CD,
                                      (const char*)lbl_80323C74, auxBusIndex, 0, 4);
     }
 
@@ -3456,7 +3456,7 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
     /* Set this sequence player's FX send level for an aux bus, with interrupt-safe update. */
     s32 valid = 0;
     if (bus >= 0 && bus < 4) valid = 1;
-    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x1d3, (const char*)lbl_80323C74, bus, 0, 4);
+    if (valid == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1d3, (const char*)lbl_80323C74, bus, 0, 4);
     u32 level = OSDisableInterrupts();
     *(f32*)((u8*)self + 0x64 + bus * 4) = send;
     OSRestoreInterrupts(level);
@@ -3466,7 +3466,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_8
     /* Get this sequence player's FX send level for an aux bus (0-3), panicking if out of range. */
     s32 isValidBus = 0;
     if (auxBus >= 0 && auxBus < 4) isValidBus = 1;
-    if (isValidBus == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80323B28, 0x1da, (const char *)lbl_80323C74, auxBus, 0, 4);
+    if (isValidBus == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSeqPlayerFile, 0x1da, (const char *)lbl_80323C74, auxBus, 0, 4);
     return *(f32*)((const u8 *)seqPlayer + 0x64 + auxBus * 4);
 }
 
@@ -3474,7 +3474,7 @@ extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_8
 extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_800EFDFC(void* seqPlayer, s32 auxBus, f32 send) {
     s32 isValidBus = 0;
     if (auxBus >= 0 && auxBus < 4) isValidBus = 1;
-    if (isValidBus == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x1e0, (const char*)lbl_80323C74, auxBus, 0, 4);
+    if (isValidBus == 0) Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1e0, (const char*)lbl_80323C74, auxBus, 0, 4);
     u32 interruptLevel = OSDisableInterrupts();
     *(f32*)((u8*)seqPlayer + 0x74 + auxBus * 4) = send;
     OSRestoreInterrupts(interruptLevel);
@@ -3482,14 +3482,14 @@ extern "C" void SetFxSend__Q46nw4hbm3snd6detail9SeqPlayerFQ36nw4hbm3snd6AuxBusf_
 
 extern "C" f32 GetFxSend__Q46nw4hbm3snd6detail9SeqPlayerCFQ36nw4hbm3snd6AuxBus_800EFE98(void* self, s32 bus) {
     /* nw4hbm::snd::detail::SeqPlayer::GetFxSend(AuxBus) const: return FX send level for bus 0..3
-       (stored at self+0x74), panicking if out of range. Strings: lbl_80323B28="snd_SeqPlayer.cpp",
+       (stored at self+0x74), panicking if out of range. Strings: sSeqPlayerFile="snd_SeqPlayer.cpp",
        lbl_80323C74="remoteIndex is out of bounds...". */
     s32 isValidBus = 0;
     if (bus >= 0 && bus < 4) {
         isValidBus = 1;
     }
     if (isValidBus == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x1E7, (const char*)lbl_80323C74, bus, 0, 4);
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x1E7, (const char*)lbl_80323C74, bus, 0, 4);
     }
     return *(f32*)((u8*)self + (bus * 4) + 0x74);
 }
@@ -3502,7 +3502,7 @@ extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi(void *playe
         isValid = 1;
     }
     if (isValid == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80323B28,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSeqPlayerFile,
                                      0x1EE,
                                      (const char *)lbl_80323CBC,
                                      priority, 0, 0x7F);
@@ -3513,7 +3513,7 @@ extern "C" void SetChannelPriority__Q46nw4hbm3snd6detail9SeqPlayerFi(void *playe
 }
 
 extern "C" void InvalidateData__Q46nw4hbm3snd6detail9SeqPlayerFPCvPCv(void *player, const void *dataStart, const void *dataEnd) {
-    extern u8 lbl_80323B28[], lbl_80323B3C[];
+    extern u8 sSeqPlayerFile[], lbl_80323B3C[];
     extern u8 sLinkListFileName[], sPointerNullMsg[];
     extern u8 lbl_80412A6C[];
     struct Manager {
@@ -3563,7 +3563,7 @@ extern "C" void InvalidateData__Q46nw4hbm3snd6detail9SeqPlayerFPCvPCv(void *play
                     inRange = 0;
                     if (index >= 0 && index < 16) inRange = 1;
                     if (inRange == 0)
-                        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x2FD, (const char*)lbl_80323B3C, index, 0, 16);
+                        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x2FD, (const char*)lbl_80323B3C, index, 0, 16);
                     track = index > 15 ? 0 : *(void**)(slotCursor + 0x9C);
                     if (track != 0) {
                         Close__Q46nw4hbm3snd6detail8SeqTrackFv(track);
@@ -3599,7 +3599,7 @@ extern "C" bool ParseNextTick__Q46nw4hbm3snd6detail9SeqPlayerFb(void *self, bool
     // Advance each of the player's 16 sequencer tracks by one tick. If a track
     // reports it is finished, close it and ask the manager to remove it from the
     // slot. Returns false if any track parse fails.
-    extern u8 lbl_80323B28[], lbl_80323B3C[]; // "snd_SeqPlayer.cpp", trackNo bounds message
+    extern u8 sSeqPlayerFile[], lbl_80323B3C[]; // "snd_SeqPlayer.cpp", trackNo bounds message
     struct Manager {
         virtual void method0();
         virtual void method1();
@@ -3627,7 +3627,7 @@ extern "C" bool ParseNextTick__Q46nw4hbm3snd6detail9SeqPlayerFb(void *self, bool
                 if (trackIndex >= 0 && trackIndex < 16)
                     trackIndexValid = 1;
                 if (trackIndexValid == 0)
-                    Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80323B28, 0x2FD, (const char *)lbl_80323B3C, trackIndex, 0, 16);
+                    Panic__Q26nw4hbm2dbFPCciPCce((const char *)sSeqPlayerFile, 0x2FD, (const char *)lbl_80323B3C, trackIndex, 0, 16);
                 if (trackIndex > 15)
                     track = (void *)zero;
                 else
@@ -3664,7 +3664,7 @@ extern "C" s16* GetVariablePtr__Q46nw4hbm3snd6detail9SeqPlayerFi(void* this_, s3
     }
 
     if (!valid) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char*)lbl_80323B28, 0x380,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char*)sSeqPlayerFile, 0x380,
                                      (const char*)lbl_80323DDC, index, 0, 0x20);
     }
 
@@ -3687,7 +3687,7 @@ extern "C" void fn_800F0360(void *self) {
         virtual void RemoveTrack(void *);
     };
     register void *player = self;
-    register const char *file = (const char *)lbl_80323B28;
+    register const char *file = (const char *)sSeqPlayerFile;
     register s32 i;
     if (*(u8 *)((u8 *)player + 0x15) == 0)
         Panic__Q26nw4hbm2dbFPCciPCce(file, 0x398, file + 0x2F0);
@@ -3799,7 +3799,7 @@ extern "C" void StopAllPlayers__Q46nw4hbm3snd6detail9SeqPlayerFv(void) {
     #define seqPlayerList lbl_80412A6C      /* nw4hbm::ut::LinkList sPlayerList */
     #define linkListH lbl_80324024          /* "LinkList.h" */
     #define nullPointerMsg lbl_80324000     /* "NW4HBM:Pointer must not be NULL (p)" */
-    #define seqPlayerCpp lbl_80323B28       /* "snd_SeqPlayer.cpp" */
+    #define seqPlayerCpp sSeqPlayerFile       /* "snd_SeqPlayer.cpp" */
     #define listNotEmptyMsg lbl_80323E64    /* "NW4HBM:Failed assertion sPlayerList.IsEmpty()" */
     struct LinkListIter { void *node; };
     LinkListIter begin;                          /* LinkList::GetBeginIter() */
