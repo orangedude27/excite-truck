@@ -1021,20 +1021,18 @@ extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, cons
 #pragma opt_loop_invariants on
 #pragma ppc_psq_save on
 #pragma pop
-#pragma force_active on
-static u8 s_carSnapshotPool_802887EC[0x10];
-static u8 s_carDistanceRecords_802887EC[0x80];
-static void (*s_carCallbacks_802887EC[8])(void *, s32);
-#pragma force_active reset
-void fn_802887EC(void) {
-    u8 *base = sCarSnapshotPool;
-    void (**callback)(void *, s32) = (void (**)(void *, s32))(base + 0x90);
-    s32 *data = (s32 *)((u8 *)callback - 0x90);
-    s32 i;
-    for (i = 0; i < gCarCallbackCount; i++)
-        (callback[i])(base + 0x10, data[1]);
-}
+static u8 s_carSnapshotPool_802887EC[0x10] = {0};
+static u8 s_carDistanceRecords_802887EC[0x80] = {0};
+static void (*s_carCallbacks_802887EC[8])(void *, s32) = {0};
 #pragma scheduling on
+void fn_802887EC(void) {
+    s32 i;
+    for (i = 0; i < gCarCallbackCount; i++) {
+        void *dist = s_carDistanceRecords_802887EC;
+        s32 count = ((s32 *)s_carSnapshotPool_802887EC)[1];
+        s_carCallbacks_802887EC[i](dist, count);
+    }
+}
 /* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */
 /* Set the seed of the module's 31-bit LCG random generator (state randomState, advanced by nextRandom). */ void setRandomSeed(void* seed) {
     randomState = seed;
