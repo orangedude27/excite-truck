@@ -2752,7 +2752,7 @@ extern char secMgrRmtNameCompleteStr[];
 extern UINT8 btm_sec_execute_procedure(void *);
 extern UINT8 secMgrBtmSecConnectedStr[];
 
-extern char lbl_80316FC8[];
+extern char btmSecLinkKeyRequestLogStr[];
 
 extern u8 btmSecPinCodeReqTimeoutStr[];
 

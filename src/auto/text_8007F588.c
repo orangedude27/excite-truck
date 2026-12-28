@@ -3404,7 +3404,7 @@ void btm_sec_link_key_notification(u8 *bd_addr, u8 *link_key, u8 key_type) {
     } while (i < 2);
 }
 
-extern char lbl_80316FC8[];
+extern char btmSecLinkKeyRequestLogStr[];
 void btm_sec_link_key_request(BD_ADDR bd_addr) {
     tBTM_SEC_DEV_REC *p_dev_rec;
     tBTM_SEC_DEV_REC_MATCH_VIEW *p_dev_view;
@@ -3415,7 +3415,7 @@ void btm_sec_link_key_request(BD_ADDR bd_addr) {
     p_dev_rec = btm_find_dev(bd_addr);
     p_dev_view = (tBTM_SEC_DEV_REC_MATCH_VIEW *)p_dev_rec;
     if (btmControlBlock[0x27C0] >= 4)
-        bteLogMsg6(0xD0003, lbl_80316FC8, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
+        bteLogMsg6(0xD0003, btmSecLinkKeyRequestLogStr, bd_addr[0], bd_addr[1], bd_addr[2], bd_addr[3], bd_addr[4], bd_addr[5]);
 
     if (p_dev_rec != 0 && (p_dev_view->sec_flags_76 & 0x10)) {
         btsnd_hcic_link_key_req_reply(bd_addr, p_dev_view->link_key);
