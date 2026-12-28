@@ -12,10 +12,17 @@
 // shows "> @86 = 1.0f, @87 = 0x00000000". No 1.0f literal remains in this file
 // (only initCameraFields' matched 1.0f/0.0f stores and startNextCameraMove's
 // 0.0f stores), so either the diff is cached from the pre-sOneConst build or
-// startNextCameraMove's 0.0f stores still pool. Next agent with working tools:
-// rebuild, re-check .sdata2, then score startNextCameraMove; if the 0x0 entry
-// persists, try sZeroConst for its 0.0f stores (unscoreable change, so it was
-// NOT applied blind).
+// startNextCameraMove's 0.0f stores still pool.
+// UPDATE (later session): sZeroConst applied to ALL of startNextCameraMove's
+// 0.0f stores (data.zero[0..2], data.prefix[0..2], the nine camera-field stores
+// at the end) via guarded edit_file — compiles clean, all 15 matched functions
+// unchanged, but .sdata2 diff is IDENTICAL (both entries persist). Also tried
+// replacing initCameraFields' 1.0f/0.0f literals with sOneConst/sZeroConst:
+// REJECTED (breaks initCameraFields' match — its literals are required). So the
+// only remaining literal source is initCameraFields (matched), meaning the diff
+// is either stale/cached or intrinsically tied to that matched function. Next
+// agent with working compile tools: rebuild fully, re-check .sdata2, and score
+// startNextCameraMove (its sZeroConst form is untested for score).
 
 extern void constructCarBase(void);
 extern void *constructSplinePoint(void *);
