@@ -408,7 +408,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
    8.0/sec (clamped), then, while the amount clears a random threshold, place the emitter in
    the object's local space (forward*halfWidth, side*halfDepth, up*randomHeight) and dispatch
    an emission at that point. */ void updateStunSparkEmitter(UnkAA9D4 *arg0, void *arg1, float delta) {
-    extern float sEffectHalf, sStepRate, sRampUpRate, sSparkAngleMin, lbl_80564A4C, lbl_80564A50;
+    extern float sEffectHalf, sStepRate, sRampUpRate, sSparkAngleMin, sSparkAngleMax, lbl_80564A50;
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
     Vec pos, dir, callpos, calldir, side, forward;
@@ -431,7 +431,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     if ((float)fabs(delta) <= *(float *)s_floatEpsilon) return;
     if (!(randFloatBetween(sFloatZero, sUnity) < arg0->amount)) return;
 
-    angle = randFloatBetween(sSparkAngleMin, lbl_80564A4C);
+    angle = randFloatBetween(sSparkAngleMin, sSparkAngleMax);
     forward = *(Vec *)arg1;
     side = *(Vec *)((char *)arg1 + 0x18);
     pos = *(Vec *)((char *)arg1 + 0x24);
@@ -575,7 +575,7 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
 
 extern int gEntryPuffTextureId;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, sUnity;
-extern float sRampDownRate, sWavePhaseStep, lbl_80564A4C, lbl_80564A54;
+extern float sRampDownRate, sWavePhaseStep, sSparkAngleMax, lbl_80564A54;
 extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
 extern __declspec(section ".sdata2") const double lbl_80564A40;
 #pragma push
@@ -597,7 +597,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
   extern float sUnity;
   extern float sRampDownRate;
   extern float sWavePhaseStep;
-  extern float lbl_80564A4C;
+  extern float sSparkAngleMax;
   extern float lbl_80564A54;
   extern float lbl_80564A58;
   extern float lbl_80564A5C;
@@ -706,7 +706,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
       }
       else
       {
-        var_f1 = lbl_80564A4C;
+        var_f1 = sSparkAngleMax;
       }
       var_f21 = (temp_f18 + (temp_f17 * ((temp_f14 - temp_f31) / temp_f16))) + var_f1;
       if ((*((unsigned char *) (obj + 0xF4))) != 0)
@@ -1228,14 +1228,14 @@ void shutdownUiStunPartEffect(void) {
 void emitStunParticleInBox(const void *object, const void *direction, float halfWidth, float halfDepth, float halfHeight) {
     extern float randFloatBetween(float, float);
     extern void emitEffectEntryJittered(int, Vec *, Vec *, float);
-    extern float sRampUpRate, sSparkAngleMin, lbl_80564A4C, sFloatZero, sUnity;
+    extern float sRampUpRate, sSparkAngleMin, sSparkAngleMax, sFloatZero, sUnity;
     extern void *gUiStunParts;
     extern double cos(double), sin(double);
     Vec pos, emitPos, dirVec, sideAxis, forwardAxis;
     float angle, scale;
     /* Emit one stun particle at a random point in the object's local box
      * (forward*halfWidth, side*halfDepth, up*halfHeight), in the given direction. */
-    angle = randFloatBetween(sSparkAngleMin, lbl_80564A4C);
+    angle = randFloatBetween(sSparkAngleMin, sSparkAngleMax);
     forwardAxis = *(Vec *)object;
     sideAxis = *(Vec *)((char *)object + 0x18);
     pos = *(Vec *)((char *)object + 0x24);
