@@ -286,7 +286,7 @@ extern void* lbl_8055A510;
 void applyShapeCollisionResponse(void) __attribute__((noreturn));
 
 extern "C" s32 fn_80128668(void);
-extern "C" void fn_801A5C4C(void*, u32 = 0);
+extern "C" void checkTruckWallContact(void*, u32 = 0);
 extern "C" void velocityAtPoint(s32, Vec*, s32);
 extern f32 s_floatZero, lbl_805622E4, fltHalf;
 extern "C" f32 PSVECMag(const Vec*);
@@ -597,12 +597,12 @@ extern "C" int fn_80198F64(void *arg0, int arg1, void *arg2, float *arg3, void *
     #undef kHalf
 }
 #pragma pop
-/* Run the wall-contact search/update (fn_801A5C4C) for this object only when its +0x10 fourcc tag is 'PCAR' or 'ACAR' (a truck). */ extern "C" void updateTruckWallContact(void* truck, u32 wallKey = 0) {
-    /* Forward a car to fn_801A5C4C only when its +0x10 tag is 'PCAR' (0x50434152) or 'ACAR' (0x41434152). */
+/* Run the wall-contact search/update (checkTruckWallContact) for this object only when its +0x10 fourcc tag is 'PCAR' or 'ACAR' (a truck). */ extern "C" void updateTruckWallContact(void* truck, u32 wallKey = 0) {
+    /* Forward a car to checkTruckWallContact only when its +0x10 tag is 'PCAR' (0x50434152) or 'ACAR' (0x41434152). */
     u32 tag = *(u32*)((u8*)truck + 0x10);
     if ((u32)(tag - 0x50430000) == 0x4152 ||
         (u32)(tag - 0x41430000) == 0x4152) {
-        fn_801A5C4C(truck, wallKey);
+        checkTruckWallContact(truck, wallKey);
     }
 }
 #pragma dont_inline reset

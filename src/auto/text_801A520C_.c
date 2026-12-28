@@ -490,7 +490,7 @@ extern "C" float contactPlaneDistance(void * __restrict contactNormal, float * _
 }
 
 /* One of the eight spring-wall contacts a car carries from +0x2724, 0x24 apart.
- * fn_801A5C4C() picks the slot a wall may use, claimWallContact() fills it in and
+ * checkTruckWallContact() picks the slot a wall may use, claimWallContact() fills it in and
  * applyWallContactImpulse() turns it into an impulse every frame until it is released. */
 typedef struct WallContact {
     float normal[3];           /* 0x00 wall normal; the impulse pushes along it */
@@ -525,7 +525,7 @@ typedef struct VehicleState {
 #pragma push
 #pragma dont_inline on
 /* Claim a spring-wall contact slot for the wall in `wallKey`, or restart the one
- * that wall already holds.  fn_801A5C4C() picks the slot out of the car's eight
+ * that wall already holds.  checkTruckWallContact() picks the slot out of the car's eight
  * at +0x2724 and hands it over with the wall a collision was reported for, the
  * car itself and `heldContact`, a contact the car already has (0 when it has none).
  *
@@ -609,7 +609,7 @@ extern "C" void claimWallContact(void *contactPtr, unsigned int wallKey, void *c
 #undef kFlip
 }
 #pragma opt_dead_assignments off
-extern "C" void fn_801A5C4C(void *arg0, unsigned int key) {
+extern "C" void checkTruckWallContact(void *arg0, unsigned int key) {
     struct LocalCar {
         char pad0[0x270C];
         void *subobj;
