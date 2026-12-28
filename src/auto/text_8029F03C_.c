@@ -1164,7 +1164,7 @@ check:
         if (pEffect[0x6C] != 0)
             spawnEffectObject(pEffect, &params);
     } else {
-        Abend_Log(lbl_803498AC, params.unk_0x1C);
+        Abend_Log(lbl_803498AC, params.effectId);
     }
     *(short *)((char *)request + 0x2C) = params.unk_0x18;
 }
