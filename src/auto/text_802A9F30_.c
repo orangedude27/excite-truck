@@ -209,7 +209,7 @@ extern float sStepRate;
 extern double sTrailPhaseWrap;
 extern float sTrailBurstMin;
 extern float sTrailBurstRange;
-extern float lbl_80564A20;
+extern float sRampDownRate;
 extern float lbl_80564A24;
 extern float lbl_80564A28;
 extern float lbl_80564A2C;
@@ -267,10 +267,10 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
     } else {
         float var_f3_2;
         float var_f1;
-        var_f3_2 = *(float *)((char *)arg0 + 0xC8) - lbl_80564A20 * farg0;
+        var_f3_2 = *(float *)((char *)arg0 + 0xC8) - sRampDownRate * farg0;
         var_f3_2 = (var_f3_2 > 0.0f) ? var_f3_2 : 0.0f;
         *(float *)((char *)arg0 + 0xC8) = var_f3_2;
-        var_f1 = *(float *)((char *)arg0 + 0xCC) - lbl_80564A20 * farg0;
+        var_f1 = *(float *)((char *)arg0 + 0xCC) - sRampDownRate * farg0;
         var_f1 = (var_f1 > 0.0f) ? var_f1 : 0.0f;
         *(float *)((char *)arg0 + 0xCC) = var_f1;
     }
@@ -575,7 +575,7 @@ extern "C" void drawAirStreamTrail(int arg0, int arg1, int arg2) {
 
 extern int gEntryPuffTextureId;
 extern float sFloatZero, sEffectHalf, lbl_805649F8, sUnity;
-extern float lbl_80564A20, sWavePhaseStep, lbl_80564A4C, lbl_80564A54;
+extern float sRampDownRate, sWavePhaseStep, lbl_80564A4C, lbl_80564A54;
 extern float lbl_80564A58, lbl_80564A5C, lbl_80564A60, lbl_80564A64;
 extern __declspec(section ".sdata2") const double lbl_80564A40;
 #pragma push
@@ -595,7 +595,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
   extern float sEffectHalf;
   extern float lbl_805649F8;
   extern float sUnity;
-  extern float lbl_80564A20;
+  extern float sRampDownRate;
   extern float sWavePhaseStep;
   extern float lbl_80564A4C;
   extern float lbl_80564A54;
@@ -687,7 +687,7 @@ void drawEntryPuffs(int arg0, int arg1, int arg2)
     temp_f31 = sUnity;
     sp98 = (double) sWavePhaseStep;
     temp_f19 = lbl_805649F8;
-    temp_f16 = lbl_80564A20;
+    temp_f16 = sRampDownRate;
     temp_f17 = lbl_80564A60;
     temp_f18 = lbl_80564A5C;
     temp_f15 = lbl_80564A40;
