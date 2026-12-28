@@ -2202,7 +2202,7 @@ skip_reset:
         ((BonusTrackerObj*)a)->v34();
     }
     last = *(s32*)(p+0xc);
-    s32 current = ((Fn8015889C*)a)->v23();
+    s32 current = ((BonusTrackerObj*)a)->v23();
     if (current == last-1) *(s32*)(p+0x2cc) = 0;
     return result;
 }
