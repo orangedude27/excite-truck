@@ -1316,7 +1316,7 @@ extern long getRaceStateBlock(void);
 extern void *getContestSlotEntry(long);
 extern void *findTrackMusicEntry();
 extern char gInvalidContestName[];
-extern long lbl_8055B65C;
+extern long gTrackMusicPrevSong;
 extern long gEventNameKey;
 extern signed char lbl_8055EEEC;
 extern signed char lbl_8055EEED;
@@ -1326,7 +1326,7 @@ void TrackMusic_initSelection(void) {
 #define defaultVolume         trackMenuZero
 #define trackMusicSelection   gTrackMusicSelection /* -2 = OFF, -1 = RANDOM, >= 0 = row on the page */
 #define trackMusicPage        gTrackMusicPage /* song-list page the menu is on */
-#define trackMusicPrevSong    lbl_8055B65C /* song id from the previous selection, kept for restart */
+#define trackMusicPrevSong    gTrackMusicPrevSong /* song id from the previous selection, kept for restart */
 #define trackMusicCurrentSong gTrackMusicCurrentSong /* song id in use (-1 = none) */
 #define sResetOnStop          lbl_8055EEEC /* reset the context music buffer when stopped */
 #define sResetOnRandom        lbl_8055EEED /* reset the context music buffer when randomized */
