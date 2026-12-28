@@ -4708,8 +4708,8 @@ struct CapsuleShapeNode {
     transform's local Z axis (zAxis, +0x18) and position (translation, +0x24) give the segment
     ends position +/- axis*halfLength, and each end is handed to probeShapeContact with the
     capsule radius as probe range and a zero probe direction. */
-extern "C" void testCapsuleShapeContact(void *shapeNode) {
-    CapsuleShapeNode *capsule = (CapsuleShapeNode *)shapeNode;
+extern "C" void testCapsuleShapeContact(CapsuleShapeNode *shapeNode) {
+    CapsuleShapeNode *capsule = shapeNode;
     Vec axisEndPoint;
     Vec oppositeEndPoint;
     Vec noProbeDirection;
