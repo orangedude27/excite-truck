@@ -143,8 +143,8 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
     register void *result = getRegisteredObject(arg2);
     register int i;
     float dist, rand, px, py, pz;
-    register float zero;
     register float one;
+    register float zero;
     struct { float value; } offsetStorage;
     float &offset = offsetStorage.value;
     register float factor;
@@ -167,7 +167,9 @@ extern "C" void fn_8017D404(float *pos, int target, float radius, float strength
                 diff[2] = pz - *(float *)(obj+0x68);
                 dist = PSVECDotProduct(diff, diff);
                 if (dist < radius*radius && dist > zero) {
-                    factor = ((unsigned int)obj == (unsigned int)target) ? floatOnePointZero : (one - (float)mslSqrt(dist)/radius);
+                    if ((unsigned int)obj == (unsigned int)target) factor = floatOnePointZero;
+                    else { factor = one;
+ factor -= (float)mslSqrt(dist)/radius; }
                     PSVECNormalize(diff, diff);
                     contact[0] = *(float *)(obj+0x60) + diff[0];
                     contact[1] = *(float *)(obj+0x64) + diff[1];
@@ -581,7 +583,7 @@ void fn_8017DEE0(void *arg0, fn_8017DEE0_ptr arg1, fn_8017DEE0_ptr arg2, short a
     float point[3];
     float tmp[3];
     Mtx12 m;
-    int flags;
+    unsigned int flags;
     int var_r3;
     int var_r3_2;
     int var_r3_3;
@@ -724,7 +726,7 @@ float getBodyFloatHeight(void) { extern float sBodyFloatHeight; return sBodyFloa
 #pragma paired_single off
 void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
 {
-  extern void *getRaceStateBlock();
+  extern void *__AXFXGetLfoSinTable_801769CC();
   extern void *getDeitySlot(int);
   extern int probeGroundSurface(void *, void *);
   extern void invalidateIndex(void *);
@@ -747,7 +749,6 @@ void fn_8017E3C4(void *arg0, void *arg1, short *arg2)
   float bd2[2];
   float a;
   float e;
-float __repair_e_1;
   float jitter;
   float amp10;
   double r1;
@@ -756,7 +757,7 @@ float __repair_e_1;
   char *p;
   float t;
   float *out = (float *) arg1;
-  if ((*((int *) (((char *) getRaceStateBlock()) + 4))) & 0x10000)
+  if ((*((int *) (((char *) __AXFXGetLfoSinTable_801769CC()) + 4))) & 0x10000)
   {
     float *q = (float *) getRegisteredObject(*((int *) (((char *) arg0) + 0x1F8)));
     sp3C[0] = q[24] + (q[70] * lbl_80561C30);
@@ -786,13 +787,16 @@ float __repair_e_1;
   kc.q = *((float **) (p + 4));
   kc.t = *((float *) (p + 8));
   kc.unk = *((int *) (p + 0xc));
-  while (t > kc.q[6])
   {
-    t -= kc.q[6];
-    kc.q = *((float **) (((char *) kc.q) + 0x14));
+    struct KeyCtx *pkc = &kc;
+    while (t > kc.q[6])
+    {
+      t -= pkc->q[6];
+      pkc->q = *((float **) (((char *) pkc->q) + 0x14));
+    }
   }
 
-  a = kc.q[10] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[10] - kc.q[10]));
+  a = kc.q[10] + (((*((float **) (((char *) kc.q) + 0x14)))[10] - kc.q[10]) * kc.t);
   jitter = randFloatInRange(4, (-a) * lbl_80561C40, a * lbl_80561C40);
   ((float *) arg1)[0] = kc.q[0] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[0] - kc.q[0]));
   ((float *) arg1)[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
@@ -820,11 +824,11 @@ float __repair_e_1;
     out[1] = kc.q[1] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[1] - kc.q[1]));
     bd2[0] = kc.q[2] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[2] - kc.q[2]));
     bd2[1] = kc.q[3] + (kc.t * ((*((float **) (((char *) kc.q) + 0x14)))[3] - kc.q[3]));
-    __repair_e_1 = floatOnePointZero / ((float) mslSqrt((bd2[0] * bd2[0]) + (bd2[1] * bd2[1])));
+    e = floatOnePointZero / ((float) mslSqrt((bd2[0] * bd2[0]) + (bd2[1] * bd2[1])));
     {
       float z2 = bd2[0];
-      bd2[0] = bd2[1] * __repair_e_1;
-      bd2[1] = -(z2 * __repair_e_1);
+      bd2[0] = bd2[1] * e;
+      bd2[1] = -(z2 * e);
     }
     {
       float z0b = lbl_80561BE0;
