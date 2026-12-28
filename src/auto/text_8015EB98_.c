@@ -4,7 +4,7 @@
 typedef unsigned int u32;
 extern void fn_8000D838(void *);
 extern int __register_global_object(void *, void *, void *);
-extern unsigned char sBonusListenerDtorRecord, bonusListenerList[16], lbl_8042FD28[];
+extern unsigned char sBonusListenerDtorRecord, bonusListenerList[16], sBonusListenerDtorLink[];
 extern void destroyBonusListenerList(void);
 extern int sBonusListenerSentinel;
 #pragma scheduling invalid_target
@@ -17,7 +17,7 @@ extern int sBonusListenerSentinel;
     *(void **)&bonusListenerList = (char *)&bonusListenerList + 12;
     *(int *)((char *)&bonusListenerList + 8) = 8;
     *(int *)((char *)&bonusListenerList + 4) = 0;
-    __register_global_object(&bonusListenerList, &destroyBonusListenerList, &lbl_8042FD28);
+    __register_global_object(&bonusListenerList, &destroyBonusListenerList, &sBonusListenerDtorLink);
 }
 #pragma scheduling on
 
