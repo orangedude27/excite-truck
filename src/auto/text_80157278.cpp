@@ -2190,9 +2190,9 @@ skip_reset:
         *(f32*)(p+0x254) = floatMax(*(f32*)(p+0x254), lbl_8056179C);
     f32 result = F32_ZERO;
     end = 0;
-    if (((Fn8015889C*)a)->v39()) {
+    if (((BonusTrackerObj*)a)->v39()) {
         last = getBonusTrackerRecordCount(a)-1;
-        s32 current = ((Fn8015889C*)a)->v23();
+        s32 current = ((BonusTrackerObj*)a)->v23();
         if (current == last) end = 1;
     }
     if (isNearlyZero(*(f32*)(p+0x254)) || end) {
