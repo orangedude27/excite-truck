@@ -237,8 +237,8 @@ s32 taggedMemAlloc(void *label, void *size) {
     MemAllocRing(label, size, 1);
 }
 
-/* Debug heap allocation wrapper: allocate `size` bytes tagged with `label`, using allocation source id 2 ("MemAllocPhys"). */ void AllocPhysHeap(void *tag, void *size) {
-    MemAllocRing(tag, size, 2);
+/* Debug heap allocation wrapper: allocate `size` bytes tagged with `label`, using allocation source id 2 ("MemAllocPhys"). */ void AllocPhysHeap(void *label, void *size) {
+    MemAllocRing(label, size, 2);
 }
 
 /* Named heap allocation through C++ operator new (source id 3): allocate `size` bytes
