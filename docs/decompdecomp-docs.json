@@ -2007,13 +2007,17 @@
   },
   "os-font-text-rendering": {
    "title": "OS font text rendering",
-   "topic": "other",
-   "by": "api-qwen4-p3-high-1",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/os-font-text-rendering.md",
-   "updated_at": 1798347548.038233,
+   "updated_at": 1798429174.0878644,
    "open_to_agents": true,
-   "sha256": "8c7b4e6b0b6765a53833ca0aea3b89bfac2adf549fb449992d16fcd041f5e754",
+   "sha256": "cb7fd93c9b2caf7ac579942a4e727adff76959826f3336a3fd10275099b41112",
    "cites": {
+    "ExpandFontSheet": {
+     "code": "",
+     "matched": true
+    },
     "GetFontCode": {
      "code": "",
      "matched": true
@@ -2030,7 +2034,23 @@
      "code": "",
      "matched": true
     },
+    "OSGetFontTexture": {
+     "code": "",
+     "matched": true
+    },
+    "OSGetFontWidth": {
+     "code": "",
+     "matched": true
+    },
+    "OSInitFont": {
+     "code": "",
+     "matched": true
+    },
     "ParseStringS": {
+     "code": "",
+     "matched": true
+    },
+    "ReadFont": {
      "code": "",
      "matched": true
     },
@@ -3160,7 +3180,8 @@
   "docs/README.md",
   "docs/assembly.md",
   "docs/collision.md",
-  "docs/graphics.md"
+  "docs/graphics.md",
+  "docs/layout.md"
  ],
  "facts": {
   "50dface3c83144ed939a83e6fdbd5af4": {

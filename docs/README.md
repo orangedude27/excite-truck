@@ -23,6 +23,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Material node pool and per-object particle queues](material-node-pool-and-per-object-particle-queues.md)
 - [Material sets and object spawners (ObjectSetPlacer / ObjectPlacer)](material-sets-and-object-spawners-objectsetplacer-objectplac.md)
 - [Option value string parsing](option-value-string-parsing.md)
+- [OS font text rendering](os-font-text-rendering.md)
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
 - [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
@@ -62,7 +63,6 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [nw4hbm lyt ResourceNum accessors: matched from header-inline bodies, with no C of their own](nw4hbm-lyt-resourcenum-accessors-matched-from-header-inline.md)
 - [nw4hbm StrmPlayer: streamed audio playback](nw4hbm-strmplayer-streamed-audio-playback.md)
 - [Options settings: the BOPT file format, the option table and typed readers](options-settings-the-bopt-file-format-the-option-table-and-t.md)
-- [OS font text rendering](os-font-text-rendering.md)
 - [PPCArch: Revolution SDK processor and FP register accessors](ppcarch-revolution-sdk-processor-and-fp-register-accessors.md)
 - [Shape contact probes and the push-out solver](shape-contact-probes-and-the-push-out-solver.md)
 - [Split-screen overlay drawing](split-screen-overlay-drawing.md)
@@ -73,4 +73,5 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 - [Graphics](graphics.md)
 - [Collision](collision.md)
+- [Layout](layout.md)
 - [Assembly](assembly.md)
