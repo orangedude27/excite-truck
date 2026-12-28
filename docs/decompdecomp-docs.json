@@ -1499,6 +1499,41 @@
     }
    }
   },
+  "kiosk-demo-selection-the-cup-tile-screen-and-the-eve-demo-lo": {
+   "title": "Kiosk demo selection: the cup tile screen and the EVE demo lookup",
+   "topic": "other",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/kiosk-demo-selection-the-cup-tile-screen-and-the-eve-demo-lo.md",
+   "updated_at": 1798438323.0523157,
+   "open_to_agents": true,
+   "sha256": "5c481a570446d1a830ff5eded2c09a1a3af04927beb1f9443bbdebe168cba667",
+   "cites": {
+    "destroyCupTileWidget": {
+     "code": "",
+     "matched": true
+    },
+    "drawCupTiles": {
+     "code": "",
+     "matched": true
+    },
+    "fadeOutMusic": {
+     "code": "",
+     "matched": true
+    },
+    "runCupTileSelectScreen": {
+     "code": "",
+     "matched": true
+    },
+    "runKioskDemoSelection": {
+     "code": "",
+     "matched": true
+    },
+    "showKioskText": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "kpad-wii-remote-pointer-and-accelerometer-input": {
    "title": "KPAD: Wii Remote pointer and accelerometer input",
    "topic": "other",
