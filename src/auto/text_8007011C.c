@@ -2938,7 +2938,7 @@ extern void gap_inq_cb(void *param);
 
 
 extern char gapFindAddrNameRemNameCmplEvtStr[];
-extern char lbl_8031759C[];
+extern char gapFindAddrNameRemNameCmplEvtStr2[];
 extern void gap_find_addr_name_cb(void *param);
 
 

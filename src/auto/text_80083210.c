@@ -15612,7 +15612,7 @@ void gap_conn_cb(void *event) { btm_cback(0, event); }
 /* BTM channel-1 (inquiry / remote-name) event callback: pass the event straight to the BTM dispatcher; sibling gap_conn_cb handles channel 0. */ void gap_inq_cb(void *p_event) { btm_cback(1, p_event); }
 
 extern char gapFindAddrNameRemNameCmplEvtStr[];
-extern char lbl_8031759C[];
+extern char gapFindAddrNameRemNameCmplEvtStr2[];
 /* GAP find-address-by-name callback: processes remote name read results during inquiry, updates the output record/status, invokes the completion callback, and clears the in-progress state. */
 void gap_find_addr_name_cb(void *param) {
     u8 *cb = gapControlBlock;
@@ -15652,7 +15652,7 @@ void gap_find_addr_name_cb(void *param) {
         }
     } else {
         if (cb[0x28] >= 4)
-            ((void (*)(u32, void *))bteLogMsg1)(0xE0003, lbl_8031759C);
+            ((void (*)(u32, void *))bteLogMsg1)(0xE0003, gapFindAddrNameRemNameCmplEvtStr2);
         switch (*(u16 *)evt & 0xFF) {
         case 0: status = 0; break;
         case 1: status = 0x10B; break;
