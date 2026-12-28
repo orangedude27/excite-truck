@@ -160,16 +160,16 @@ void *pathmanFindPaths(const char *pathName, const char *itemName) {
     pathMan = gPathManInstance;
     count = 0;
     matchAll = strcmp(pathName, sPathWildcard) == 0;
-    entry = (char *)pathMan + 8;
+    entry = (char *)pathMan + 8;  /* first path-group entry; +0x5808 holds the entry count */
     for (idx = 0; idx < *(int *)((char *)pathMan + 0x5808); idx++) {
         if (matchAll == 0) {
-            if (strcmp(entry, pathName) != 0) goto next;
+            if (strcmp(entry, pathName) != 0) goto next;  /* entry's group name must equal pathName */
         }
         if (catalogContainsName((char **)*(void **)((char *)entry + 0x28), itemName) != 0) {
-            entries[count++] = entry;
+            entries[count++] = entry;  /* +0x28: the group's catalog table */
         }
     next:
-        entry += 0x2C;
+        entry += 0x2C;  /* next 0x28-byte entry + 4-byte link word */
     }
     client = 0;
     if (count > 0) {
