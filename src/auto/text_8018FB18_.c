@@ -258,7 +258,7 @@ extern f32 lbl_8055A468, lbl_8055A46C;
 extern s32 hybridCount;
 extern u8 hybridWarnIssued, hybridWarnEnabled;
 extern f64 lbl_80562070;
-extern f32 lbl_80562078, lbl_8056207C, gConstFloatHalf;
+extern f32 sMsToSecFactor, lbl_8056207C, gConstFloatHalf;
 #pragma dont_inline allocReplayBuffers
 #pragma scheduling invalid_target
 /* Initialize an object instance (vtable/registry/state), ensure related subsystems are ready, and seed timing/limit globals from a random value. */
@@ -280,7 +280,7 @@ extern f32 lbl_80562078, lbl_8056207C, gConstFloatHalf;
     *(s32*)((u8*)hybrid + 4) = zeroInit;
     *(s32*)((u8*)hybrid + 0x28) = 0x10000;
     if (isHybridFeatureEnabled() == 0) noopHybridDisabledHook();
-    randScaled = lbl_80562078 * (f32)getHybridTimingBaseMs();
+    randScaled = sMsToSecFactor * (f32)getHybridTimingBaseMs();
     adjusted = randScaled - lbl_8056207C;
     minLimit = gConstFloatHalf;
     lbl_8055A46C = randScaled;
