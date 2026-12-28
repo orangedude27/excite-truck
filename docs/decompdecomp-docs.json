@@ -2004,24 +2004,16 @@
   },
   "jumpcam-feedback-sfx-system": {
    "title": "JumpCam feedback SFX system",
-   "topic": "mechanics",
+   "topic": "other",
    "by": "api-qwen4-p2-high-1",
    "file": "docs/jumpcam-feedback-sfx-system.md",
-   "updated_at": 1798353413.5549502,
+   "updated_at": 1798480752.2080042,
    "open_to_agents": true,
-   "sha256": "fd9fe66eccbf5f44fa3e583245c0a0f25d6ebd55e14b8d31ca7e94675a292a71",
+   "sha256": "66f929df406655d5e1270cb5dbc4d68fd320843ae6c852890f97ef3323a5eb08",
    "cites": {
     "addJumpCamCircle": {
      "code": "",
      "matched": true
-    },
-    "fn_8000D838": {
-     "code": "",
-     "matched": true
-    },
-    "fn_8002F53C": {
-     "code": "",
-     "matched": false
     },
     "getJumpCamSlotValue": {
      "code": "",
