@@ -20,7 +20,7 @@ struct Dummy_801CD970 {
 static inline void *fn_801CD970_v1(void *obj, s32 arg) { return ((Dummy_801CD970 *)obj)->v1(arg); }
 static inline void *fn_801CD970_v3(void *obj, const char *arg) { return ((Dummy_801CD970 *)obj)->v3(arg); }
 #pragma cplusplus reset
-extern f32 lbl_805629E4;
+extern f32 sStatOneFloat;
 extern f32 lbl_805629FC;
 extern f32 lbl_80562A08;
 
@@ -684,8 +684,8 @@ void fillResultPanelText(void *panel, void *statKey) {
     }
     case 2: {
         f32 t = sRevealStep + *(f32 *)(obj + 4);
-        *(f32 *)(obj + 4) = (lbl_805629E4 < t) ? lbl_805629E4 : t;
-        if ((f32)__fabs(*(f32 *)(obj + 4) - lbl_805629E4) <= s_floatEpsilon[0]) {
+        *(f32 *)(obj + 4) = (sStatOneFloat < t) ? sStatOneFloat : t;
+        if ((f32)__fabs(*(f32 *)(obj + 4) - sStatOneFloat) <= s_floatEpsilon[0]) {
             *(s32 *)obj = 3;
         }
         break;
@@ -697,7 +697,7 @@ void fillResultPanelText(void *panel, void *statKey) {
         break;
     }
     if (valid) {
-        f32 a = lbl_805629E4 + lbl_805629E8 * *(f32 *)(obj + 4);
+        f32 a = sStatOneFloat + lbl_805629E8 * *(f32 *)(obj + 4);
         f32 b = lbl_805629EC * *(f32 *)(obj + 4);
         f32 c = lbl_805629F0 * *(f32 *)(obj + 4);
         f32 d = lbl_805629F4 * *(f32 *)(obj + 4);
@@ -714,7 +714,7 @@ void fillResultPanelText(void *panel, void *statKey) {
     }
     {
         register f32 one = lbl_805629FC;
-        f32 zero = lbl_805629E4;
+        f32 zero = sStatOneFloat;
         *(f32 *)(obj + 0x34C) = one;
         *(f32 *)(obj + 0x348) = zero;
         *(f32 *)(obj + 0x350) = one;
@@ -821,7 +821,7 @@ void resetStatHandler(void *object) {
     memset(handler->nodes, index, sizeof(handler->nodes));
     zero = lbl_805629FC;
     invalidIndex = -1;
-    one = lbl_805629E4;
+    one = sStatOneFloat;
     unsetValue = lbl_80562A08;
     *(volatile s32 *)&handler->pendingPlace = index;
     *(volatile s32 *)&handler->newCount = index;
@@ -1001,7 +1001,7 @@ extern void *memset(void *, int, unsigned long);
     handler->newCount = index;
     zero = lbl_805629FC;
     handler->newEntry = -1;
-    one = lbl_805629E4;
+    one = sStatOneFloat;
     handler->unknown2B4 = -1;
     handler->value = unset;
     handler->hasValue = index;
@@ -1708,7 +1708,7 @@ done:
 #pragma cplusplus reset
 #pragma pop
 
-extern f32 lbl_805629E4, lbl_805629F0, lbl_805629FC, lbl_80562A10, lbl_80562A14, lbl_80562A18;
+extern f32 sStatOneFloat, lbl_805629F0, lbl_805629FC, lbl_80562A10, lbl_80562A14, lbl_80562A18;
 extern s32 lbl_802F9930[3];
 __declspec(section ".sdata") extern char lbl_8055AB38[];
 extern f32 readFrameTime(void);
@@ -1788,7 +1788,7 @@ render_item:
             value = (value < lbl_80562A0C) ? value : (lbl_805629F0 - value);
             blend = record0->field10 + (lbl_80562A18 - (record0->field4 + record0->field10));
             
-            clamp = lbl_805629E4;
+            clamp = sStatOneFloat;
             clamp = (clamp < ((value - lbl_805629FC) / lbl_80562A0C)) ? clamp : ((value - lbl_805629FC) / lbl_80562A0C);
             clamp = (clamp > lbl_805629FC) ? clamp : lbl_805629FC;
             blend = blend + (clamp * (lbl_805629FC - blend));
@@ -1943,7 +1943,7 @@ void initStatBlockFields(s32 arg0) {
     *(void **)((char *)arg0 + 0xc) = createSoundObject((void *)(base + 0x514), 1);
     *(void **)((char *)arg0 + 0x10) = createSoundObject((void *)(base + 0x528), 1);
     *(void **)((char *)arg0 + 0x14) = createSoundObject((void *)(base + 0x53c), 1);
-    one = lbl_805629E4;
+    one = sStatOneFloat;
     zero = lbl_805629FC;
     *(s32 *)arg0 = 0;
     *(f32 *)((char *)arg0 + 4) = zero;
