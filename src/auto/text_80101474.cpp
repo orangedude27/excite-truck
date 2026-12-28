@@ -85,7 +85,7 @@ extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
 extern "C" unsigned char lbl_8055DE94, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
-extern "C" float lbl_80561150;
+extern "C" float sConstFloatZero;
 extern "C" unsigned char lbl_8041D4D0[];
 extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned int, unsigned int);
 extern "C" void GXSetFog(int, void *, unsigned char, unsigned char, float, float, float, float);
@@ -897,7 +897,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
             sp18[2] = lbl_8055DE96;
             sp18[3] = lbl_8055DE97;
             fogType = 0;
-            ((void (*)(int, void*, float, float, float, float))GXSetFog)(fogType, &sp18[0], lbl_80561150, lbl_80561150, lbl_80561150, lbl_80561150);
+            ((void (*)(int, void*, float, float, float, float))GXSetFog)(fogType, &sp18[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
             GXSetTevSwapModeTable(0, 0, 1, 2, 3);
             GXSetZTexture(0, 0x11, 0);
             GXSetNumChans(1);
@@ -934,7 +934,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
             sp14[1] = lbl_8055DE95;
             sp14[2] = lbl_8055DE96;
             sp14[3] = lbl_8055DE97;
-            ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp14[0], lbl_80561150, lbl_80561150, lbl_80561150, lbl_80561150);
+            ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp14[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
             GXSetTevSwapModeTable(0, 0, 1, 2, 3);
             GXSetZTexture(0, 0x11, 0);
             GXSetNumChans(1);
@@ -969,7 +969,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
             sp10[1] = lbl_8055DE95;
             sp10[2] = lbl_8055DE96;
             sp10[3] = lbl_8055DE97;
-            ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp10[0], lbl_80561150, lbl_80561150, lbl_80561150, lbl_80561150);
+            ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp10[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
             GXSetTevSwapModeTable(0, 0, 1, 2, 3);
             GXSetZTexture(0, 0x11, 0);
             GXSetNumChans(1);
@@ -1003,7 +1003,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
             spC[1] = lbl_8055DE95;
             spC[2] = lbl_8055DE96;
             spC[3] = lbl_8055DE97;
-            ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &spC[0], lbl_80561150, lbl_80561150, lbl_80561150, lbl_80561150);
+            ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &spC[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
             GXSetTevSwapModeTable(0, 0, 1, 2, 3);
             GXSetZTexture(0, 0x11, 0);
             GXSetNumChans(1);
@@ -1037,7 +1037,7 @@ extern "C" void SetupGX__Q36nw4hbm2ut10CharWriterFv(void *arg0) {
     sp8[1] = lbl_8055DE95;
     sp8[2] = lbl_8055DE96;
     sp8[3] = lbl_8055DE97;
-    ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp8[0], lbl_80561150, lbl_80561150, lbl_80561150, lbl_80561150);
+    ((void (*)(int, void*, float, float, float, float))GXSetFog)(0, &sp8[0], sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetZTexture(0, 0x11, 0);
     GXSetNumChans(1);
@@ -1664,7 +1664,7 @@ void nw4hbm::ut::CharWriter::PrintGlyph(float x, float y, float z, const Glyph &
     if (diff != 0) {
         unsigned char obj[0x20];
         GXInitTexObj(obj, *(void **)(g + 8), *(unsigned short *)(g + 0xC), *(unsigned short *)(g + 0xE), 0, 0, 0, 0);
-        GXInitTexObjLOD(obj, *(int *)(self + 0x38), *(int *)(self + 0x3C), lbl_80561150, lbl_80561150, lbl_80561150, 0, 0, 0);
+        GXInitTexObjLOD(obj, *(int *)(self + 0x38), *(int *)(self + 0x3C), sConstFloatZero, sConstFloatZero, sConstFloatZero, 0, 0, 0);
         GXLoadTexObj(obj, 0);
         volatile TexCache *vt = &tex;
         cache->a = vt->a; cache->b = vt->b; cache->c = vt->c; cache->d = vt->d;
@@ -1695,7 +1695,7 @@ extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5C
     f3=lbl_8055DE97; f2=lbl_8055DE96; f1=lbl_8055DE95;
     sp8[0]=fogType; sp8[1]=f1; sp8[2]=f2; sp8[3]=f3;
     fogType = 0;
-    GXSetFog(fogType, sp8, f2, f1, lbl_80561150, lbl_80561150, lbl_80561150, lbl_80561150);
+    GXSetFog(fogType, sp8, f2, f1, sConstFloatZero, sConstFloatZero, sConstFloatZero, sConstFloatZero);
     GXSetTevSwapModeTable(0,0,1,2,3); GXSetZTexture(0,0x11,0); GXSetNumChans(1);
     GXSetChanCtrl(4,0,0,1,0,0,2); GXSetChanCtrl(5,0,0,0,0,0,2);
     GXSetNumTexGens(1); GXSetTexCoordGen2(0,1,4,0x3c,0,0x7d); GXSetNumIndStages(0);

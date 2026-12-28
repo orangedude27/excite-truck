@@ -85,7 +85,7 @@ extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
 extern "C" unsigned char lbl_8055DE94, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
-extern "C" float lbl_80561150;
+extern "C" float sConstFloatZero;
 extern "C" unsigned char lbl_8041D4D0[];
 extern "C" void SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color(unsigned int, unsigned int);
 extern "C" void GXSetFog(int, void *, unsigned char, unsigned char, float, float, float, float);
@@ -722,7 +722,7 @@ void nw4hbm::ut::CharWriter::PrintGlyph(float x, float y, float z, const Glyph &
     if (diff != 0) {
         unsigned char obj[0x20];
         GXInitTexObj(obj, *(void **)(g + 8), *(unsigned short *)(g + 0xC), *(unsigned short *)(g + 0xE), 0, 0, 0, 0);
-        GXInitTexObjLOD(obj, *(int *)(self + 0x38), *(int *)(self + 0x3C), lbl_80561150, lbl_80561150, lbl_80561150, 0, 0, 0);
+        GXInitTexObjLOD(obj, *(int *)(self + 0x38), *(int *)(self + 0x3C), sConstFloatZero, sConstFloatZero, sConstFloatZero, 0, 0, 0);
         GXLoadTexObj(obj, 0);
         volatile TexCache *vt = &tex;
         cache->a = vt->a; cache->b = vt->b; cache->c = vt->c; cache->d = vt->d;
@@ -761,7 +761,7 @@ extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void deleteCppObjectElement(void);
 extern "C" unsigned char lbl_8055DE90;
 extern "C" unsigned char lbl_8055DE94, lbl_8055DE95, lbl_8055DE96, lbl_8055DE97;
-extern "C" float lbl_80561150;
+extern "C" float sConstFloatZero;
 extern "C" unsigned char lbl_8041D4D0[];
 #pragma opt_propagation reset
 
