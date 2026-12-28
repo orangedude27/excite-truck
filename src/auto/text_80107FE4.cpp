@@ -1375,7 +1375,7 @@ extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
 extern f32 f32Zero4;
-extern const char textWriterBaseDbMsgs[],sCharStrmReaderH[],lbl_80329900[],sCharStrmReaderH2[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
+extern const char textWriterBaseDbMsgs[],sCharStrmReaderH[],lbl_80329900[],sCharStrmReaderH2[],lbl_803298B4[],sCharStrmReaderH3[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 f32 rect[4];
@@ -3729,7 +3729,7 @@ class Processor { public: virtual void d0(); virtual void d1(); virtual s32 rect
         var_r14 = 1;
     }
     if (var_r14 != 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803298A0, 0x35, sMsgReadFuncAnyEncoding);
+        Panic__Q26nw4hbm2dbFPCciPCce(sCharStrmReaderH3, 0x35, sMsgReadFuncAnyEncoding);
     }
     reader.cursor = arg2;
     var_r6_6 = 0;
@@ -3843,7 +3843,7 @@ loop_279:
             var_r30 = 1;
         }
         if (var_r30 != 0) {
-            Panic__Q26nw4hbm2dbFPCciPCce(lbl_803298A0, 0x35, sMsgReadFuncAnyEncoding);
+            Panic__Q26nw4hbm2dbFPCciPCce(sCharStrmReaderH3, 0x35, sMsgReadFuncAnyEncoding);
         }
         reader.cursor = context.str;
         var_f1_3 = rect[0];
@@ -4042,7 +4042,7 @@ extern void fn_8010E3BC(void*,f32*,s32,s32);
 extern f32 fn_80110D68(s32,f32*,f32*,s32,s32);
 extern f32 f32Zero4,f32Half4;
 extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHThisB[],nw4hbmPointerErrorMsg[],sFileCharStrmReaderHCursor[],textWriterBaseDbMsgs[];
- extern const char sCharStrmReaderH[],lbl_80329900[],sCharStrmReaderH2[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[];
+ extern const char sCharStrmReaderH[],lbl_80329900[],sCharStrmReaderH2[],lbl_803298B4[],sCharStrmReaderH3[],sMsgReadFuncAnyEncoding[];
  class TagProcessor { public: virtual void dummy(); virtual s32 process(u16,s32*); };
  class FontMetrics { public: virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual s32 ascent(); };
  nw4hbm::ut::CharWriter copyRight;
@@ -4276,7 +4276,7 @@ extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sM
         Panic__Q26nw4hbm2dbFPCciPCce(sCharStrmReaderH2, 0x32, lbl_803298B4, arg1);
     }
     if (fn_8002F72C(&reader.next, message_base + 0xC) != 0 && fn_8002F72C(&reader.next, message_base + 0x18) != 0 && fn_8002F72C(&reader.next, message_base + 0x24) != 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_803298A0, 0x35, sMsgReadFuncAnyEncoding);
+        Panic__Q26nw4hbm2dbFPCciPCce(sCharStrmReaderH3, 0x35, sMsgReadFuncAnyEncoding);
     }
     reader.cursor = arg1;
     var_r6_4 = 0;
@@ -4629,7 +4629,7 @@ block_207:
                     Panic__Q26nw4hbm2dbFPCciPCce(sCharStrmReaderH2, 0x32, lbl_803298B4, context.str);
                 }
                 if (fn_8002F72C(&reader.next, message_base + 0xC) != 0 && fn_8002F72C(&reader.next, message_base + 0x18) != 0 && fn_8002F72C(&reader.next, message_base + 0x24) != 0) {
-                    Panic__Q26nw4hbm2dbFPCciPCce(lbl_803298A0, 0x35, sMsgReadFuncAnyEncoding);
+                    Panic__Q26nw4hbm2dbFPCciPCce(sCharStrmReaderH3, 0x35, sMsgReadFuncAnyEncoding);
                 }
                 reader.cursor = context.str;
                 goto block_275;
@@ -5794,7 +5794,7 @@ extern void SetCursorX__Q36nw4hbm2ut10CharWriterFf(s32,f32);
 extern s32 fn_8002F72C(void*,const void*);
 extern u16 arrayVirtualDispatchThunk(s32*);
 extern f32 f32Zero4;
-extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],textWriterBaseDbMsgs[],sCharStrmReaderH[],lbl_80329900[],sCharStrmReaderH2[],lbl_803298B4[],lbl_803298A0[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
+extern const char sMsgReadFuncEqReadNextChar[],sFileCharStrmReaderHReadFunc[],sMsgStreamPtrError[],sFileCharStrmReaderHStream[],sMsgStreamAlignmentError[],sFileCharStrmReaderHAlign[],sMsgReaderThisPtrErrorA[],sFileCharStrmReaderHThisA[],textWriterBaseDbMsgs[],sCharStrmReaderH[],lbl_80329900[],sCharStrmReaderH2[],lbl_803298B4[],sCharStrmReaderH3[],sMsgReadFuncAnyEncoding[],sFileCharStrmReaderHThisB[],sMsgReaderThisPtrErrorB[],sFileCharStrmReaderHCursor[],nw4hbmPointerErrorMsg[];
 class Reader { public: s32 cursor; u16 (Reader::*next)(); };
 Reader reader;
 struct Context { s32 writer,str; u32 x,y; s32 flags; } context;
