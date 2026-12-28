@@ -7,11 +7,11 @@ typedef struct { float x, y, z; } Vec3;
 typedef Vec3 Vec80295;
 
 #include <math.h>
-extern float PSVECDotProduct(const Vec80295 *, const Vec80295 *);
-extern void PSVECNormalize(const Vec80295 *, Vec80295 *);
+extern float PSVECDotProduct(const Vec3 *, const Vec3 *);
+extern void PSVECNormalize(const Vec3 *, Vec3 *);
 extern float GetPlayerSpeed(int);
 extern void *GetCarSnapshot(int);
-extern void drawTruckLightBillboard(const Vec80295 *, const Vec80295 *, const Vec80295 *, unsigned int, int, float, float);
+extern void drawTruckLightBillboard(const Vec3 *, const Vec3 *, const Vec3 *, unsigned int, int, float, float);
 extern const unsigned short billboardTexAttrs[];
 extern void DrawList_SubmitTriangles(void *, int, void *, int);
 extern void *DrawList_getCurrentMatrix(void);
