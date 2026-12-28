@@ -68,7 +68,7 @@ extern long gTrackMusicCurrentSong;
 extern long getRaceStateBlock();
 extern long gEventNameKey;
 extern char gInvalidContestName[];
-extern char lbl_8033C980[];
+extern char gFoundSongMsg[];
 extern void *getContestSlotEntry(long);
 extern void Abend_Log(const char *, ...);
 extern void requestMp3Abort(void);
@@ -416,7 +416,7 @@ extern "C" void trackMusicSelectSongForEvent(void) {
     #define CURRENT_SONG     gTrackMusicCurrentSong
     #define EVENT_NAME_KEY   gEventNameKey   /* "name": field key queried on the scene resource */
     #define NO_EVENT         gInvalidContestName   /* "invalid_contest" */
-    #define FOUND_MSG        lbl_8033C980   /* "TrackMusic: Found song %d (%s) for event %s" */
+    #define FOUND_MSG        gFoundSongMsg   /* "TrackMusic: Found song %d (%s) for event %s" */
     /* Shared game-state getter (misnamed by decomp.wtf); its first word is the
      * current contest slot index. */
     #define GAME_STATE_PTR   getRaceStateBlock
