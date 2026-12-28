@@ -104,8 +104,6 @@ extern void appendEventRecord(s32, f32 *, s32);
 #pragma use_lmw_stmw off
 void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
 {
-int __repair_literal;
-
   struct Temp
   {
     f32 position[3];
@@ -137,13 +135,11 @@ int __repair_literal;
   temp.velocity[1] = *((f32 *) (object + 0x11C));
   temp.velocity[2] = *((f32 *) (object + 0x120));
   temp.type = *((s16 *) (object + 0x6C));
-  active = 1;
   for (; i < (*((s32 *) (((u8 *) arg0) + 0x28))); entry += 8, i++)
   {
     s32 itemId = *((s32 *) (entry + 8));
-__repair_literal = 0;
-
-    if (itemId < __repair_literal)
+    active = 1;
+    if (itemId < 0)
     {
       itemId = id;
     }
@@ -232,72 +228,87 @@ extern float __fabsf(float);
 #pragma push
 #pragma cplusplus on
 extern "C" void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
-    struct Tail { s32 w[9]; f32 v[3]; } tail;
-    register u8 *arg0 = (u8 *)a0;
-    register f32 *arg1 = (f32 *)a1;
-    register s32 *arg2 = (s32 *)a2;
-    register f32 *arg3 = (f32 *)a3;
+    struct PhobObj {
+        virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+        virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+        virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+        virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+        virtual void fn48(f32 *, void *, s32, s32);
+    };
+    struct Mtx33 { Vec r0, r1, r2; };
+    struct Tail { Mtx33 m; f32 v[3]; } tail;
+    u8 *arg0 = (u8 *)a0;
+    f32 *arg1 = (f32 *)a1;
+    Vec *arg2 = (Vec *)a2;
+    f32 *arg3 = (f32 *)a3;
     f32 sp2C[3];
     f32 sp20[3];
     f32 sp14[3];
-    s32 sp8[3];
+    Vec sp8;
     f32 inv, a, b, c, d;
-    register f32 c9C, c98;
+    f32 c9C, c98;
     u8 *e;
     void *r7;
     s32 r24;
     u8 *obj;
     f32 g1, g2, g3;
-    s32 *src = (s32 *)arg1;
     s32 i;
-    #define sp38 tail.w
+    #define sp38 tail.m
     #define sp5C tail.v
     c98 = lbl_80562A98;
-    sp38[0] = src[1];
-    sp38[1] = src[2];
-    inv = scale / c98;
-    sp38[2] = src[3];
+    sp38.r0 = *(Vec *)(arg1 + 1);
     sp2C[0] = arg3[0]; sp2C[1] = arg3[1]; sp2C[2] = arg3[2];
-    sp2C[0] = arg3[0] * inv; sp2C[1] = arg3[1] * inv; sp2C[2] = arg3[2] * inv;
-    sp38[3] = src[4]; sp38[4] = src[5]; sp38[5] = src[6];
-    sp38[6] = src[7]; sp38[7] = src[8]; sp38[8] = src[9];
+    inv = scale / c98;
+    sp2C[0] *= inv; sp2C[1] *= inv; sp2C[2] *= inv;
+    sp38.r1 = *(Vec *)(arg1 + 4);
+    sp38.r2 = *(Vec *)(arg1 + 7);
     i = 0;
     if (*(s32 *)(arg0 + 0x490) > 0) {
         c9C = lbl_80562A9C;
         e = arg0 + 0x40;
-        for (; i < *(s32 *)(arg0 + 0x490); i++, e += 0x5C) {
+        for (; i < *(s32 *)(arg0 + 0x490); e += 0x5C, i++) {
             sp20[0] = *(f32 *)(e + 0x38) * c9C;
             sp20[1] = *(f32 *)(e + 0x3C) * c9C;
             sp20[2] = *(f32 *)(e + 0x40) * c9C;
             if (sp5C == (f32 *)(e + 0x38)) {
                 f32 x, y, z;
-                a = *(f32 *)(e + 0x38); b = *(f32 *)(e + 0x3C); c = *(f32 *)(e + 0x40);
-                x = a * arg1[1] + b * arg1[4] + c * arg1[7];
-                y = a * arg1[2] + b * arg1[5] + c * arg1[8];
-                z = a * arg1[3] + b * arg1[6] + c * arg1[9];
-                sp5C[0] = x;
-                sp5C[1] = y;
-                sp5C[2] = z;
+                f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+                m10 = arg1[4]; m11 = arg1[5]; m12 = arg1[6]; m00 = arg1[1]; m01 = arg1[2]; m02 = arg1[3]; m20 = arg1[7]; m21 = arg1[8]; m22 = arg1[9];
+                x = *(f32 *)(e + 0x38); y = *(f32 *)(e + 0x3C); z = *(f32 *)(e + 0x40);
+                sp5C[0] = z * m20 + (x * m00 + y * m10);
+                sp5C[1] = z * m21 + (x * m01 + y * m11);
+                sp5C[2] = z * m22 + (x * m02 + y * m12);
             } else {
-                sp5C[0] = *(f32 *)(e + 0x38) * arg1[1] + *(f32 *)(e + 0x3C) * arg1[4] + *(f32 *)(e + 0x40) * arg1[7];
-                sp5C[1] = *(f32 *)(e + 0x38) * arg1[2] + *(f32 *)(e + 0x3C) * arg1[5] + *(f32 *)(e + 0x40) * arg1[8];
-                sp5C[2] = *(f32 *)(e + 0x38) * arg1[3] + *(f32 *)(e + 0x3C) * arg1[6] + *(f32 *)(e + 0x40) * arg1[9];
+                f32 m00, m10, m20, m01, m11, m21, m02, m12, m22;
+                m10 = arg1[4]; m00 = arg1[1]; m20 = arg1[7];
+                sp5C[0] = *(f32 *)(e + 0x40) * m20 + (*(f32 *)(e + 0x38) * m00 + *(f32 *)(e + 0x3C) * m10);
+                m11 = arg1[5]; m01 = arg1[2]; m21 = arg1[8];
+                sp5C[1] = *(f32 *)(e + 0x40) * m21 + (*(f32 *)(e + 0x38) * m01 + *(f32 *)(e + 0x3C) * m11);
+                m12 = arg1[6]; m02 = arg1[3]; m22 = arg1[9];
+                sp5C[2] = *(f32 *)(e + 0x40) * m22 + (*(f32 *)(e + 0x38) * m02 + *(f32 *)(e + 0x3C) * m12);
             }
             sp5C[0] += arg1[10];
             sp5C[1] += arg1[11];
             sp5C[2] += arg1[12];
             if (*e != 0) { r7 = e + 4; } else { r7 = arg0 + 8; }
             if (*e != 0) { r24 = *(s32 *)(e + 0x20); } else { r24 = *(s32 *)(arg0 + 0x24); }
-            obj = (u8 *)spawnPhobObject(*(s32 *)(arg0 + 0x3C), *(s32 *)(e + 0x58), (f32 *)sp38, sp20, r7, arg1);
+            obj = (u8 *)spawnPhobObject(*(s32 *)(arg0 + 0x3C), *(s32 *)(e + 0x58), (f32 *)&sp38, sp20, r7, arg1);
             d = *(f32 *)(e + 0x50);
-            sp14[0] = sp2C[0] * d; sp14[1] = sp2C[1] * d; sp14[2] = sp2C[2] * d;
-            sp8[0] = arg2[0]; sp8[1] = arg2[1]; sp8[2] = arg2[2];
-            (*(Vt801E **)obj)->fn48(obj, sp14, (f32 *)sp8, r24, 0);
+            {
+                s32 t0 = ((s32 *)arg2)[0];
+                s32 t1 = ((s32 *)arg2)[1];
+                s32 t2 = ((s32 *)arg2)[2];
+                sp14[0] = sp2C[0] * d; sp14[1] = sp2C[1] * d; sp14[2] = sp2C[2] * d;
+                ((s32 *)&sp8)[0] = t0;
+                ((s32 *)&sp8)[1] = t1;
+                ((s32 *)&sp8)[2] = t2;
+            }
+            ((PhobObj *)obj)->fn48(sp14, &sp8, r24, 0);
             d = *(f32 *)(obj + 0xD4) / c98;
             sp14[0] = *(f32 *)(e + 0x44) * d;
             sp14[1] = *(f32 *)(e + 0x48) * d;
             sp14[2] = *(f32 *)(e + 0x4C) * d;
-            (*(Vt801E **)obj)->fn48(obj, sp14, sp5C, r24, 0);
+            ((PhobObj *)obj)->fn48(sp14, sp5C, r24, 0);
             g3 = randFloatInRange(4, kZeroF32, lbl_80562A94);
             g2 = randFloatInRange(4, kZeroF32, lbl_80562A94);
             g1 = randFloatInRange(4, kZeroF32, lbl_80562A94);
@@ -306,7 +317,7 @@ extern "C" void fn_801D2E38(void *a0, void *a1, s32 a2, void *a3, f32 scale) {
                 PSVECNormalize(sp14, sp14);
                 d = randFloatInRange(4, kZeroF32, *(f32 *)(e + 0x54));
                 sp14[0] *= d; sp14[1] *= d; sp14[2] *= d;
-                (*(Vt801E **)obj)->fn48(obj, sp14, sp5C, r24, 0);
+                ((PhobObj *)obj)->fn48(sp14, sp5C, r24, 0);
             }
         }
     }
@@ -471,7 +482,7 @@ extern void fn_801D2E38(void*, void*, s32, void*, f32);
 extern void Abend_Panic(const char*, ...);
 extern const char lbl_803382DC[];
 
-/* A live soevent instance; fn_801A4A8C builds one from a class id and a matrix. */
+/* A live soevent instance; initSoeventNode builds one from a class id and a matrix. */
 typedef struct SoeventInstance {
     /* 0x00 */ void *vt;
     /* 0x04 */ f32 matrix[12];  /* instance space -> world */

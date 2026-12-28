@@ -116,7 +116,7 @@ void fn_801B5D30(void *);
 void setSecondaryCollisionGroupThunk(void);
 void *fn_8013184C(void);
 void *operatorNew(u32, void *);
-void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
+void *initSoeventNode(void *, s32, s32, s32, s32, void *);
 void *getSceneState(void);
 s32 setCachedCullMode(s32);
 void beginModelBatch(void);
@@ -2464,7 +2464,7 @@ extern "C" void *createStaticObjectInstance(void *owner, void *worldMatrix, s32 
     context = fn_8013184C();
     list = staticObjectListHead;
     node = (StaticObjectNode *)operatorNew(0x4C, lbl_8033B5B8);
-    if (node != 0) node = (StaticObjectNode *)fn_801A4A8C(node, id, classId, (s32)owner, (s32)worldMatrix, context);
+    if (node != 0) node = (StaticObjectNode *)initSoeventNode(node, id, classId, (s32)owner, (s32)worldMatrix, context);
     node->next = *list;
     *list = node;
     return node->matrix;
@@ -2480,7 +2480,7 @@ void fn_801B5D30(void *);
 void setSecondaryCollisionGroupThunk(void);
 void *fn_8013184C(void);
 void *operatorNew(u32, void *);
-void *fn_801A4A8C(void *, s32, s32, s32, s32, void *);
+void *initSoeventNode(void *, s32, s32, s32, s32, void *);
 void *getSceneState(void);
 s32 setCachedCullMode(s32);
 void beginModelBatch(void);
@@ -3096,7 +3096,7 @@ extern "C" s32 getFacingDrawMask(void *matrix) {
     /* Allocate and initialize an object, prepend it to a linked list, and return a pointer to its payload (+4). */
     void *object = operatorNew(0x4C, lbl_8033B5B8);
     if (object != 0) {
-        object = fn_801A4A8C(object, objectId, spareValue, resource, params, owner);
+        object = initSoeventNode(object, objectId, spareValue, resource, params, owner);
     }
     *(void **)((u8 *)object + 0x44) = *listHead;
     *listHead = object;

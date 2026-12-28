@@ -6616,7 +6616,7 @@ extern void drawSphereAt(void*, s32, f32);
    caller's 12-word world matrix into the node at +0x04, then stores classId (+0x34),
    instanceId (+0x38), owner (+0x3C) and the context hook (+0x48) and lets the owner's
    vtable slot 9 see the new node.  Returns the node. */
-extern "C" void* fn_801A4A8C(void* node, s32 instanceId, s32 classId, void* owner, u32* worldMatrix, s32 context, s32 arg6) {
+extern "C" void* initSoeventNode(void* node, s32 instanceId, s32 classId, void* owner, u32* worldMatrix, s32 context, s32 arg6) {
     struct VTable2C {
         virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
         virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
