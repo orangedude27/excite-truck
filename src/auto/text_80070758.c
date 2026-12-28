@@ -22449,7 +22449,7 @@ flow:
     return events & *(u32 *)(p + 0x88);
 }
 
-extern u8 lbl_80319514[],lbl_80319540[];
+extern u8 sPortRfcClosedInOpeningStr[],lbl_80319540[];
 void port_rfc_closed(struct t_port_info *p_port, u8 reason) {
     /* BTE port_rfc.c: the RFCOMM connection under this port is gone.  An
      * OPENING server port is just discarded; an open port reports line-status
@@ -22481,7 +22481,7 @@ void port_rfc_closed(struct t_port_info *p_port, u8 reason) {
 
     if (*((u8 *)p_port + PRC_STATE) == PRC_OPENING && *((u8 *)p_port + PRC_IS_SERVER)) {
         if (rfc_cb[PRC_TRACE] >= 4)
-            bteLogMsg0(0x90003, lbl_80319514);
+            bteLogMsg0(0x90003, sPortRfcClosedInOpeningStr);
         rfc_port_timer_stop(p_port);
         *((u8 *)p_port + PRC_RFC_STATE) = 0;
         if (p_mcb) {

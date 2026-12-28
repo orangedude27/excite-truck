@@ -3723,7 +3723,7 @@ extern char sSendingRfcommDataReqStr[];
 extern void rfcomm_data_req(void *, u8, void *);
 extern int port_flow_control_user(void *);
 
-extern u8 lbl_80319514[],lbl_80319540[];
+extern u8 sPortRfcClosedInOpeningStr[],lbl_80319540[];
 
 extern char lbl_80319570[];
 #pragma push

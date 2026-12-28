@@ -3684,7 +3684,7 @@ extern int port_flow_control_user(void *);
 extern u32 port_rfc_send_tx_data(void *port);
 
 
-extern u8 lbl_80319514[],lbl_80319540[];
+extern u8 sPortRfcClosedInOpeningStr[],lbl_80319540[];
 extern void port_rfc_closed(struct t_port_info *p_port, u8 reason);
 
 
