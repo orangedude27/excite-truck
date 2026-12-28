@@ -89,7 +89,7 @@ struct OverlayLayoutQueue {
     s32 capacity;
 };
 extern OverlayLayoutQueue sOverlayLayoutQueue;
-extern char lbl_8032CEC8[];
+extern char sOveditStringBlob[];
 __declspec(section ".sdata") extern char sEndMarker[6];
 void Abend_Log(const char *);
 extern char sOVEditLayoutsFullMsg[];
@@ -368,7 +368,7 @@ extern "C" s32 keyV1;
 extern "C" __declspec(section ".sdata") char keyColor[];
 extern "C" __declspec(section ".sdata") char keyJust[];
 extern "C" __declspec(section ".sdata") char keyScale[];
-extern "C" char lbl_8032CEC8[];
+extern "C" char sOveditStringBlob[];
 /* One 0x28-byte "art" entry: collectNamedItems() gathers the level's "art" section
    items and fillArtEntry() fills each from the element's property keys. */
 struct ArtEntry {
@@ -499,7 +499,7 @@ extern "C" void fillExtendedTextEntry(void *outEntry, void *propertySource) {
        id/x/y/justification via initBasicTextEntry, style flags matched in the "just" string,
        the "scale" float, the "#rrggbb" "color", and a name reference from "default_text"
        vs the "XXX BADTEXT XXX" marker. */
-    char *const strings = lbl_8032CEC8; /* string blob; +0x10 is the style-flag name table */
+    char *const strings = sOveditStringBlob; /* string blob; +0x10 is the style-flag name table */
     TextEntry *entry = (TextEntry *)outEntry;
     PropertySet *props = (PropertySet *)propertySource;
     initBasicTextEntry(outEntry, propertySource);
@@ -557,7 +557,7 @@ extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
         TextEntry *entries;
         s32 count;
     };
-    char *base = lbl_8032CEC8; /* format strings; +0x10 holds the style-flag name table */
+    char *base = sOveditStringBlob; /* format strings; +0x10 holds the style-flag name table */
     List *list = (List *)table;
     char flagBuffer[0x40];
     char nameBuffer[0x138];
@@ -582,7 +582,7 @@ extern "C" void dumpExtendedTextEntries(void *table, s32 output) {
 #pragma scheduling on
 /* Dump the "tabular art" table: write the section header and column names, then each
  * 0x28-byte entry's x, y, wid, hit, u0, v0, u1, v1, elem_just and name using the
- * format strings in lbl_8032CEC8, and finish with "end". */
+ * format strings in sOveditStringBlob, and finish with "end". */
 extern "C" void dumpArtTable(void *table, s32 outputHandle) {
     struct ArtEntry {
         char *name;    /* +0x00 name string */
@@ -600,7 +600,7 @@ extern "C" void dumpArtTable(void *table, s32 outputHandle) {
         ArtEntry *entries;
         s32 count;
     };
-    char *base = lbl_8032CEC8; /* format strings; "tabular art" block */
+    char *base = sOveditStringBlob; /* format strings; "tabular art" block */
     List *list = (List *)table;
     s32 offset;
     s32 i;
@@ -639,7 +639,7 @@ extern "C" void dumpTextSizeTable(void *table, s32 outputHandle) {
         TextSizeEntry *entries;
         s32 count;
     };
-    char *base = lbl_8032CEC8; /* format strings; "gart" block */
+    char *base = sOveditStringBlob; /* format strings; "gart" block */
     List *list = (List *)table;
     s32 offset;
     s32 index;
@@ -673,8 +673,8 @@ extern "C" void dumpGartSetTable(void *table, const char *outputHandle) {
         s32 count;
     };
     /* DumpGArtSetTable: write the two header lines, one "\t<name> <resource_name>" line
-       per entry using the format strings in lbl_8032CEC8, and finish with "end\r\n". */
-    char *base = lbl_8032CEC8; /* format strings; "gart set" block */
+       per entry using the format strings in sOveditStringBlob, and finish with "end\r\n". */
+    char *base = sOveditStringBlob; /* format strings; "gart set" block */
     List *list = (List *)table;
     s32 offset;
     s32 i;
@@ -1543,7 +1543,7 @@ extern void sOverlayLayoutBaseVtable(void);
     *object = (void *)&sOverlayLayoutBaseVtable;
 }
 
-extern "C" char lbl_8032CEC8[];
+extern "C" char sOveditStringBlob[];
 extern "C" char sArtSectionName[];
 extern "C" char sTextSectionName[];
 extern "C" __declspec(section ".sdata") char sElemPropName[];
@@ -1595,9 +1595,9 @@ extern "C" void *fn_80146C2C(s32 arg0, void *arg1, s32 arg2) {
     s32 count;
     s32 i;
     void *item;
-    Object *object = (Object *)operatorNew(0x18, (char *)lbl_8032CEC8 + 0x26C);
+    Object *object = (Object *)operatorNew(0x18, (char *)sOveditStringBlob + 0x26C);
     if (object != 0) {
-        char *base = lbl_8032CEC8;
+        char *base = sOveditStringBlob;
         char *search0 = base + 0x280;
         object->vtable = (void *)&lbl_8032D1D8;
         object->flag = 0;
