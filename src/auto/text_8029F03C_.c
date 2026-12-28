@@ -645,7 +645,7 @@ done:
     *(float *)(entry + 8) = pos.y;
     *(float *)(entry + 0xc) = pos.z;
 
-    dir = obj->getVec(lbl_8055CB5C);
+    dir = obj->getVec(kPropVName);
     {
         float z, y, x;
         x = dir.x;
