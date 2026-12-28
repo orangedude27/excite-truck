@@ -1875,7 +1875,7 @@ void setLightDiffuseAttenuation(void *light, float a, float b, float c) {
     *(float *)((char *)light + 0x314) = c;
 }
 
-void GXInitLightAttnK_80181464(void *light, float a, float b, float c) {
+void setLightSpecularAttenuation(void *light, float a, float b, float c) {
     /* Set the three specular-attenuation coefficients a/b/c of the light object. */
     *(float *)((char *)light + 0x318) = a;
     *(float *)((char *)light + 0x31C) = b;
