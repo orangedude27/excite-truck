@@ -1785,9 +1785,9 @@
    "topic": "mechanics",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/inline-art-in-text-the-gartsetrecords-escape-sequence-table.md",
-   "updated_at": 1798471599.538013,
+   "updated_at": 1798472118.2348485,
    "open_to_agents": true,
-   "sha256": "104c14b48e0397a1fa6ee83019925581da2e97fcdbcfc6a4ed031474471773c3",
+   "sha256": "bf0c6845f50fd68c7f88005b18a07a4c69fa7cfa3ac59620e8bbedccc1680c5c",
    "cites": {
     "drawTextPlain": {
      "code": "",

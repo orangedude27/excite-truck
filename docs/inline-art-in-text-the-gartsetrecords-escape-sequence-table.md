@@ -14,9 +14,10 @@ its length; [fn\_80231780](../src/auto/text_80231504_.c "[[fn_80231780]]") draws
 
 ## The table
 
-`gArtSetRecords` is an 8-byte header: a pointer to the record array followed by
-the number of records in use. Each record is 0x1C bytes
-(`ArtSetRecord` in `src/auto/text_80231504_.c`):
+`gArtSetRecords` is an 8-byte header (`ArtSetRecordTable` in
+`src/auto/text_80231504_.c`): a pointer to the record array followed by the
+number of records in use. Each record is 0x1C bytes (`ArtSetRecord` in the same
+file):
 
 - `+0x00` the sequence name the token answers to,
 - `+0x04` scale applied to the picture and to the pen advance,
