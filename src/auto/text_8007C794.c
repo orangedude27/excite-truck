@@ -4215,7 +4215,7 @@ extern void sdp_deactivate_ccb(void *arg0);
 #pragma unroll reset
 
 extern char sdpBuildNSendErrorLogStr[];
-extern char lbl_8031A5A4[];
+extern char sdpNoBufForErrMsgStr[];
 
 /* stack/sdp/sdp_utils.c kept its static const sdp_base_uuid[] in .rodata: the
    Bluetooth SIG base UUID 00000000-0000-1000-8000-00805F9B34FB that 16- and
