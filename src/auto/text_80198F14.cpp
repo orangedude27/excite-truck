@@ -4687,17 +4687,26 @@ extern "C" const char lbl_80333650[];
         break;
     }
 }
-/* Probes contact at both endpoints of a capsule collider's centre axis. The node's +0x0C
-   transform gives the axis direction (its local Z basis vector at +0x18) and the capsule
-   centre (translation at +0x24); the half-length at +0x28 scales the axis. Both endpoints
-   centre +/- axis*halfLength are handed to the point-contact probe probeShapeContact with
-   the node's contact radius (+0x24) as probe range and a zero probe direction. */
+/* Capsule collider node header shared by the capsule queries in this unit. */
+struct CapsuleShapeNode {
+    u8 pad00[0xC];
+    u8 *transform;              /* +0x0C: owner transform; +0x18 is its local Z axis, +0x24 its world position */
+    u8 pad10[0x14];
+    f32 radius;                 /* +0x24: contact radius, used as the probe range */
+    f32 halfLength;             /* +0x28: half-length of the capsule's centre-axis segment */
+};
+/* Probes contact at both endpoints of a capsule collider's centre axis: the owner transform
+   supplies the axis direction (its local Z at +0x18) and the capsule centre (+0x24), the
+   half-length scales the axis, and both endpoints centre +/- axis*halfLength are handed to
+   the point-contact probe probeShapeContact with the contact radius as probe range and a
+   zero probe direction. */
 extern "C" void testCapsuleShapeContact(void *shapeNode) {
+    CapsuleShapeNode *capsule = (CapsuleShapeNode *)shapeNode;
     Vec frontPoint;
     Vec backPoint;
     Vec zeroDir;
-    u8 *transform = *(u8 **)((u8 *)shapeNode + 0xC);
-    f32 halfLength = *(f32 *)((u8 *)shapeNode + 0x28);
+    u8 *transform = capsule->transform;
+    f32 halfLength = capsule->halfLength;
     Vec axis = *(Vec *)(transform + 0x18);
     Vec center = *(Vec *)(transform + 0x24);
     frontPoint.x = center.x + axis.x * halfLength;
@@ -4706,7 +4715,7 @@ extern "C" void testCapsuleShapeContact(void *shapeNode) {
     backPoint.x = center.x + axis.x * -halfLength;
     backPoint.y = center.y + axis.y * -halfLength;
     backPoint.z = center.z + axis.z * -halfLength;
-    f32 probeRange = *(f32 *)((u8 *)shapeNode + 0x24);
+    f32 probeRange = capsule->radius;
     zeroDir.x = 0.0f;
     zeroDir.y = 0.0f;
     zeroDir.z = 0.0f;
