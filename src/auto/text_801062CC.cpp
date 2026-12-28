@@ -11,7 +11,7 @@ extern "C" const char sRemoteIndexBoundsMsg2[];
 extern "C" const char sChannelHCpp2[];
 extern "C" const char sRemoteIndexBoundsMsg3[];
 extern "C" const char sChannelHCpp3[];
-extern "C" float lbl_8056112C, lbl_80561130, lbl_80561134, lbl_80561138;
+extern "C" float lbl_8056112C, sConstFloat63, lbl_80561134, lbl_80561138;
 // WsdPlayer-like interface: only the virtual slots UpdateChannel calls (first slot at 0x8).
 struct WsdPlayerIface {
     virtual void s08(); virtual void s0C(); virtual void s10(); virtual void s14(); virtual void s18();
