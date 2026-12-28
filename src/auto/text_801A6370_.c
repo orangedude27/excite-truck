@@ -139,8 +139,15 @@
 //   expires_at 1798476768.618519 unchanged before/after via get_claims —
 //   polling safe, no renewal. Lease still live at session end; next session
 //   poll claim_readable once the clock passes 1798476768, then score rev
-  //   bcf5962e27109ce6244d (current in-file bias-above-union variant) vs the
-  //   89 baseline and release with notes.
+      //   bcf5962e27109ce6244d (current in-file bias-above-union variant) vs the
+    //   89 baseline and release with notes.
+    //   SESSION (latest): get_candidate/get_function/release_function/
+    //   try_compiler all still strip target_function ("missing target_function").
+    //   claim_readable refused; expires_at 1798476768.618519 unchanged (no
+    //   renewal). try_compiler newly confirmed broken too. Docs/mod channels
+    //   empty. Expiry appears unenforced — user must clear claim
+    //   44f6d7a90356b90350a3afcb or fix arg-stripping; then score rev bcf5962e
+    //   vs the 89 baseline and release.
   //   SESSION (latest): get_candidate, release_function, polish_function all
   //   still strip target_function ("missing target_function"); claim_readable
   //   refused 3x, expires_at 1798476768.618519 unchanged (no renewal — polling
