@@ -15,7 +15,7 @@ extern "C" const char utListCppFile[];
 extern "C" const char sMsgPointerNotNull[];
 extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
 extern "C" void Warning__Q26nw4hbm2dbFPCciPCce(const char*, int, const char*, ...);
-extern "C" char *lbl_8055DEB0;
+extern "C" char *dbPrintfBuf;
 extern "C" int dbPrintfBufSize;
 extern "C" int vsnprintf(char *, unsigned int, const char *, va_list);
 extern "C" void *alloca(unsigned int);
@@ -1237,8 +1237,8 @@ extern "C" f32 CharWriter_Printf(void *writer, const char *fmt, ...) {
     if (!fmtValid)
         Panic__Q26nw4hbm2dbFPCciPCce(file + 0x30, 0x2A7, file + 0xC0, fmt);
 
-    if (lbl_8055DEB0 != 0) {
-        buf = lbl_8055DEB0;
+    if (dbPrintfBuf != 0) {
+        buf = dbPrintfBuf;
     } else {
         buf = (char *)__alloca((unsigned int)dbPrintfBufSize);
     }
