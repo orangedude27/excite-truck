@@ -69,7 +69,7 @@ extern char lbl_80332168[];
 extern char lbl_80332178[];
 extern char lbl_80332184[];
 extern char lbl_80332194[];
-extern char lbl_803321A0[];
+extern char sBindSteerRight[];
 extern char sBindSteerLeft[];
 extern char sOptFreeShift[];
 extern char sOptGamePad[];
@@ -894,7 +894,7 @@ void resetDriverBindings(void *arg0) {
         loadControlBinding((char *)slot, (const char *)keys1[i], v->soundId);
     }
     loadControlBinding((char *)v + 0x6C, sBindSteerLeft, v->soundId);
-    loadControlBinding((char *)v + 0x7C, lbl_803321A0, v->soundId);
+    loadControlBinding((char *)v + 0x7C, sBindSteerRight, v->soundId);
     loadControlBinding((char *)v + 0x18C, lbl_80332194, v->soundId);
     loadControlBinding((char *)v + 0x19C, lbl_80332184, v->soundId);
     loadControlBinding((char *)v + 0x8C, lbl_80332178, v->soundId);
@@ -1401,7 +1401,7 @@ extern char lbl_80332168[];
 extern char lbl_80332178[];
 extern char lbl_80332184[];
 extern char lbl_80332194[];
-extern char lbl_803321A0[];
+extern char sBindSteerRight[];
 extern char sBindSteerLeft[];
 extern char sOptFreeShift[];
 extern char sOptGamePad[];
@@ -1546,7 +1546,7 @@ extern int sprintf(char *, const char *, ...);
             loadControlBinding((char *)slot, (const char *)*readKey1, v->soundId);
         }
         loadControlBinding((char *)v + 0x6C, sBindSteerLeft, v->soundId);
-        loadControlBinding((char *)v + 0x7C, lbl_803321A0, v->soundId);
+        loadControlBinding((char *)v + 0x7C, sBindSteerRight, v->soundId);
         loadControlBinding((char *)v + 0x18C, lbl_80332194, v->soundId);
         loadControlBinding((char *)v + 0x19C, lbl_80332184, v->soundId);
         loadControlBinding((char *)v + 0x8C, lbl_80332178, v->soundId);
