@@ -550,13 +550,6 @@ void formatGroupedInt(char *dst, int size, int value) {
     formatIntWithCommas(dst, size, value);
 }
 
-/* Write a score into a text buffer of `size` bytes.  A score under 1000 is
- * spelled out as a comma-grouped number by formatIntWithCommas; one at or over that no
- * longer fits the field, so the localized string of the "Locale:OUT_OF_BOUNDS_SCORE"
- * key (localeKeyOutOfBoundsScore) is copied in instead -- the current language's overflow
- * text, or "???" (lbl_80559B00) when it has no entry for the key.  The copy
- * stops at the string's NUL; a buffer too small for it gets its last byte
- * turned into the NUL, so the text is cut short rather than running past it. */
 /* Write a score into a text buffer: comma-grouped digits when below 1000, otherwise the localized "Locale:OUT_OF_BOUNDS_SCORE" text, truncated with a NUL if the buffer is too small. */ void formatScoreText(char *cursor, int remaining, int score) {
     char *source;
     unsigned char ch;
