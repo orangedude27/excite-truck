@@ -557,7 +557,7 @@ extern "C" void startNextCameraMove(void *camera)
   matrix[1] = xy2 + wz2;
   matrix[2] = xz2 - wy2;
   matrix[5] = yz2 + wx2;
-      matrix[8] = sOneConst - (qx2 + qy2);
+          matrix[8] = sOneConst - (qx2 + qy2);
   moveRec2 = *((void **) (((char *) camera) + 0x2700));
   data.vec[0] = *((const float *) (((char *) moveRec2) + 0x1E));
   data.vec[1] = *((const float *) (((char *) moveRec2) + 0x22));
