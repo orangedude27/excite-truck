@@ -3396,7 +3396,7 @@ extern void btsnd_hcic_vendor_spec_cmd(void *buffer, u16 opcode, u8 len, u8 *p_d
 extern void hidd_proc_repage_timeout(void);
 
 extern char hidOriginateStartedStr[];
-extern char lbl_803176E8[];
+extern char hidOriginateFailedStr[];
 
                                            
 

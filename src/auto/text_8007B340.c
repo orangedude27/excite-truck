@@ -3059,7 +3059,7 @@ typedef struct { u8 channels[HCI_AFH_CHANNEL_MAP_LEN]; } tAFH_CHANNEL_MAP;
 extern void hidd_proc_repage_timeout(void);
 
 extern char hidOriginateStartedStr[];
-extern char lbl_803176E8[];
+extern char hidOriginateFailedStr[];
 
 extern void hidd_proc_repage_timeout(void);
 
