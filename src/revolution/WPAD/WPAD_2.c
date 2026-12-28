@@ -60,7 +60,7 @@ extern u8 lbl_8055DC10;
 extern u8 lbl_8055DC18;
 extern const char* lbl_80558FD8;
 extern u8 gWpadSpeakerVolume;
-extern u8 lbl_8055DC19;
+extern u8 gDpdSensitivityCache;
 extern const char sWiFiChannelMsg[];
 extern const char sWpadInitMsg[];
 
@@ -873,7 +873,7 @@ void wpadManageHandler(void) {
         if (sens > 5) {
             sens = 5;
         }
-        lbl_8055DC19 = sens;
+        gDpdSensitivityCache = sens;
         lbl_8055DC18 = !!(SCGetWpadSensorBarPosition() == 1);
         gWpadMotorEnabled = (void*)!!(SCGetWpadMotorMode() == 1);
         {
@@ -3246,7 +3246,7 @@ extern u8 wpadResetDone;
 extern void* gWpadMotorEnabled;
 extern u8 gBtDeviceInfoArray[0x468];
 extern OSAlarm lbl_8038F4C0;
-extern u8 lbl_8055DC19;
+extern u8 gDpdSensitivityCache;
 extern u8 gWpadSpeakerVolume;
 
 /* WPAD-internal memory-callback installer: tail-calls wudRegisterAllocator, which stores the caller's alloc/free callbacks into the WUD control block wudCB during input initialization (the argument registers flow through the tail call). */
@@ -3261,7 +3261,7 @@ void wudGetStatusThunk(void) {
 /* Return the cached DPD (pointer) sensitivity (1-5), loaded from System Config.
    Callers add this to 1.0 to scale the maximum cursor error distance. */
 u8 getDPDSensitivity(void) {
-    return lbl_8055DC19;
+    return gDpdSensitivityCache;
 }
 
 // WPADShutdownHandler: torn down once on OS shutdown/restart events (see below).
@@ -5208,7 +5208,7 @@ queue_eight:
 
 
     {
-        s32 ix = lbl_8055DC19 - 1;
+        s32 ix = gDpdSensitivityCache - 1;
         u8* tableData = (u8*)lbl_802EE898 + ((ix << 3) + ix);
         u32 addr = 0x04B00000;
         u8 firstByte = 9;
@@ -5253,7 +5253,7 @@ queue_eight:
 
 
     {
-        s32 ix = lbl_8055DC19 - 1;
+        s32 ix = gDpdSensitivityCache - 1;
         u8* tableData = (u8*)lbl_802EE8C8 + (ix << 1);
         u32 addr = 0x04B0001A;
         u8 firstByte = 2;
