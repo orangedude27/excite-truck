@@ -447,7 +447,7 @@ extern void shuffleIntArray(int *, int);
 extern void *constructObjectPlacer(void *, void *);
 extern void **appendMaterialItemEntry(void *, void **__restrict);
 extern void buildObjectSpawnList(void *);
-#define matIndex materialIndex /* bridge */
+
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw off
