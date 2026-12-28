@@ -2483,7 +2483,7 @@ extern "C" f32 lbl_805617B4, lbl_805617B8, lbl_805617BC;
                 ++*(s32*)(p+0x260);
                 *(f32*)(p+0x254) = *(f32*)(p+0x250);
                 *(f32*)(p+0x25c) = full;
-                ((Fn8015889C*)tracker)->v32();
+                ((BonusTrackerObj*)tracker)->v32();
                 if (*(s32*)(p+0x248) && *(void**)(p+0x268))
                     *(s32*)((u8*)*(void**)(p+0x268)+8) = 0;
                 spinSlotDriverAlias(i);
