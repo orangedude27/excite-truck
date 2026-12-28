@@ -65,6 +65,8 @@ int checkTgaFile(void *path, int *width, int *height) {
 extern char sSimpleTga[];
 
 #pragma dont_inline on
+/* The scheduling pragma pair below looks self-cancelling but is load-bearing:
+ * removing it breaks the codegen of allocSimpleTgaBuffer/loadSimpleTga/saveSimpleTga. */
 #pragma scheduling invalid_target
 #pragma scheduling on
 /* CheckTgaHeader: is `header` an uncompressed true-color TGA that can be read
