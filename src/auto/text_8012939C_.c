@@ -1,10 +1,10 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
-extern char lbl_8055DFA0[4];
+extern char sUnitDtorRecord8055DFA0[4];
 extern void fn_8000D838(void *queue);
 /* .ctors thunk: chain this unit's static-destructor record onto the global list (tag 0x31 via registerStaticDtor). */ void linkThisUnitDtorRecord(void) {
-#define sThisUnitDtorRecord lbl_8055DFA0
+#define sThisUnitDtorRecord sUnitDtorRecord8055DFA0
     /* Startup (.ctors) thunk: register this unit's static-destructor record on the global chain. */
     fn_8000D838(sThisUnitDtorRecord);
 #undef sThisUnitDtorRecord
