@@ -18,7 +18,7 @@ extern "C" void Start__Q46nw4hbm3snd6detail7AxVoiceFv(void *);
 extern "C" const char lbl_80326C28[];
 extern "C" const char kStrmVoiceNullMsg[];
 extern "C" const char lbl_80326C4C[];
-extern "C" unsigned char memorySoundArchive[];
+extern "C" unsigned char gStrmPlayerList[];
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -3034,7 +3034,7 @@ s32 nw4hbm::snd::detail::StrmPlayer::Start() {
     #define STRM_FORCE_PAUSE 0x4E
     #define STRM_VOICE       0x438
     #define STRM_NODE        0x08
-    #define STRM_PLAYER_LIST memorySoundArchive
+    #define STRM_PLAYER_LIST gStrmPlayerList
     #define SND_STRM_CPP     kStrmPlayerCppFile
     #define STRM_ASSERT_MSG  kStrmVoiceNullMsg
     #define LINKLIST_CPP     lbl_80326C4C

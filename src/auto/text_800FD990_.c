@@ -8,19 +8,19 @@ extern void* __dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FD9C8(void*, s32);
 #pragma push
 #pragma small_data off
 extern u8 lbl_80415060[];
-extern u8 memorySoundArchive[];
+extern u8 gStrmPlayerList[];
 #pragma pop
 void constructMemorySoundArchive(void) {
-    void* sentinel = &memorySoundArchive[4];
+    void* sentinel = &gStrmPlayerList[4];
     /* Compiler-generated constructor for the static nw4hbm::snd::MemorySoundArchive:
      * clear its LinkListImpl size/count word, self-link the sentinel so the list is
      * empty, then register the archive's destructor with the C++ runtime. */
-    *(void**)&memorySoundArchive[4] = 0;
-    *(void**)&memorySoundArchive[8] = 0;
-    *(void**)&memorySoundArchive[0] = 0;
-    *(void**)&memorySoundArchive[4] = sentinel;
-    *(void**)&memorySoundArchive[8] = sentinel;
-    __register_global_object(&memorySoundArchive,
+    *(void**)&gStrmPlayerList[4] = 0;
+    *(void**)&gStrmPlayerList[8] = 0;
+    *(void**)&gStrmPlayerList[0] = 0;
+    *(void**)&gStrmPlayerList[4] = sentinel;
+    *(void**)&gStrmPlayerList[8] = sentinel;
+    __register_global_object(&gStrmPlayerList,
                              (void*)&__dt__Q36nw4hbm3snd18MemorySoundArchiveFv_800FD9C8,
                              &lbl_80415060);
 }
