@@ -6,7 +6,7 @@ extern char carelmgrVtable[];
 #pragma small_data on
 extern void *gCarTable[];
 extern const float carEntryBundleScale;
-extern void fn_801819A0(void *, void *, void *, float, float, float);
+extern void buildCarEngineSoundCurve(void *, void *, void *, float, float, float);
 
 #pragma scheduling invalid_target
 /* Allocate a 4-byte "carelmgr" object and install its vtable on success. */
@@ -28,12 +28,12 @@ void fillCarEntryThunk(void) {
 #pragma scheduling on
 /* Fill one 0x34-byte entry of carEntryArray from the object pointed to by
  * gCarTable[carIndex]: build the entry's embedded 6-float bundle with
- * fn_801819A0 using a 1.25x-scaled value (carEntryBundleScale) and two more floats
+ * buildCarEngineSoundCurve using a 1.25x-scaled value (carEntryBundleScale) and two more floats
  * from the source, then copy the float at source+0x390 into the entry's +0x30. */
 int fillCarEntry(void *entry, int carIndex) {
     char *source = (char *)gCarTable[carIndex];
     char *fields = source + 0x32c;
-    fn_801819A0((char *)entry + 4, fields, source, carEntryBundleScale * *(float *)(source + 0x2dc), *(float *)(source + 0x2e4), *(float *)(source + 0x2e8));
+    buildCarEngineSoundCurve((char *)entry + 4, fields, source, carEntryBundleScale * *(float *)(source + 0x2dc), *(float *)(source + 0x2e4), *(float *)(source + 0x2e8));
     *(float *)((char *)entry + 0x30) = *(float *)(fields + 0x64);
 }
 extern void *operatorNew(int, const char *);

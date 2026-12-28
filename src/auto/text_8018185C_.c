@@ -285,7 +285,7 @@ void computeEngineSoundCurve(void *arg0, const float *arg1)
 }
 #pragma scheduling on
 
-void fn_801819A0(void *dst, float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
+void buildCarEngineSoundCurve(void *dst, float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
     float values[6];
     float a, b, c, d;
     float t0, t1, t2, t3;
