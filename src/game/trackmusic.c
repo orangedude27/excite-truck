@@ -52,7 +52,9 @@ extern char *gTrackMusicPreRaceSongName;
 extern int isResourceSetRegistered(int);
 extern void WaitForNamedResource(void);
 extern long openMp3Resource(long, long);
-extern char gTrackMusicBuffers[16];
+// Shared 0x6400-byte track-music state buffer (memcard chunk 'Tmus'); 4 identity
+// contexts of 0x1900 bytes packed inside, each holding 64 slots of 100 bytes.
+extern char gTrackMusicBuffers[0x6400];
 extern long TrackMusic_clearContext(long, long);
 // Shuffled track play order: m_entries holds m_count indices into the
 // track-music list; gTrackMusicOrderCursor is the next cursor into this order.
