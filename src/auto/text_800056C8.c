@@ -1959,8 +1959,6 @@ s32 queueCameraMode32(void) {
     return queuePlayerGameOverride(0x20, -1);
 }
 
-/* UI message callback: forward to the menu handler handleAwardsScreenMessage only when the
- * normally-unused second argument is zero; otherwise fail with 0. */
 /* Callback wrapper: forward to handleAwardsScreenMessage when the unused second arg is 0, else 0. */ s32 forwardAwardsScreenMessage(s32 obj, s32 unused, u32 msg, u32 param) {
     if (unused != 0)
         return 0;
