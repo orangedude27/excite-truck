@@ -3,7 +3,7 @@
 
 extern void fn_8000D838(void *);
 extern int sFrameStepDtorRecord;
-extern int lbl_8055E410;
+extern int sFrameStepInitMagic;
 extern int sFrameStepTimer[7];
 #pragma push
 #pragma scheduling invalid_target
@@ -11,7 +11,7 @@ extern int sFrameStepTimer[7];
 /* Static constructor: register the frame-step timer's destructor record, set its 0xFFFF0000 magic, and reset timer fields +0x10..+0x1C. */
 void initFrameStepTimerState(void) {
 #define sDtorRecord sFrameStepDtorRecord
-#define sInitMagic lbl_8055E410
+#define sInitMagic sFrameStepInitMagic
 #define sFrameStepTimerObj sFrameStepTimer
     register int zero asm("r0");
     volatile char *timerBase;
