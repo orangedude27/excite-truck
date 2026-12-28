@@ -1821,18 +1821,18 @@ extern "C" s32 getNormalizedTrackerGain(const void *tracker, f32 *gain) {
     f32 frameTime;
     f32 zero;
     ((Unk801577F0*)self)->v31();
-    ((Fn8015889C*)self)->mProgress25C = BONUS_NONE;
-    if (((Fn8015889C*)self)->mProgress260 > ((Fn8015889C*)self)->mLevel24C) {
-        s32 instance = ((Fn8015889C*)self)->mInstance268;
+    ((BonusTrackerObj*)self)->mProgress25C = BONUS_NONE;
+    if (((BonusTrackerObj*)self)->mProgress260 > ((BonusTrackerObj*)self)->mLevel24C) {
+        s32 instance = ((BonusTrackerObj*)self)->mInstance268;
         if (instance != 0) {
-            pushAwardsStat(instance, ((Fn8015889C*)self)->m4);
+            pushAwardsStat(instance, ((BonusTrackerObj*)self)->m4);
         }
-        ((Fn8015889C*)self)->mProgress260 = BONUS_NONE;
+        ((BonusTrackerObj*)self)->mProgress260 = BONUS_NONE;
     }
     zero = BONUS_NONE;
     frameTime = FRAME_TIME;
-    ((Fn8015889C*)self)->mProgress264 = zero;
-    ((Fn8015889C*)self)->mTime258 = frameTime;
+    ((BonusTrackerObj*)self)->mProgress264 = zero;
+    ((BonusTrackerObj*)self)->mTime258 = frameTime;
 }
 
 #pragma push
