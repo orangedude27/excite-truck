@@ -21998,7 +21998,7 @@ void PORT_DlcEstablishInd(s32 arg0, s32 arg1, s32 arg2) {
     port[2] = 2;
 }
 
-extern char lbl_80319350[];
+extern char portDlcEstablishCnfLogStr[];
 /* Handle DLC establishment confirmation: update port state and negotiate parameters */
 void PORT_DlcEstablishCnf(void *p_mcb, u8 dlci, u16 mtu, u16 result) {
     extern void RFCOMM_PortNegReq(void *p_mcb, u8 dlci, void *p_port_pars);
@@ -22007,7 +22007,7 @@ void PORT_DlcEstablishCnf(void *p_mcb, u8 dlci, u16 mtu, u16 result) {
 
     if (lbl_803C4828[0x414] >= 4) {
         ((void (*)(u32, void *, u8, u16, u16))bteLogMsg3)(
-            0x90003, lbl_80319350, dlci, mtu, result);
+            0x90003, portDlcEstablishCnfLogStr, dlci, mtu, result);
     }
     if (p_port == 0) return;
     if (result != 0) {

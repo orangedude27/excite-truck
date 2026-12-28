@@ -3475,7 +3475,7 @@ void PORT_ParNegCnf(void *p_mcb, u8 dlci, u16 mtu, u8 cl_type, u8 k);
 
 void PORT_DlcEstablishInd(s32 arg0, s32 arg1, s32 arg2);
 
-extern char lbl_80319350[];
+extern char portDlcEstablishCnfLogStr[];
 void PORT_DlcEstablishCnf(void *p_mcb, u8 dlci, u16 mtu, u16 result);
 
 

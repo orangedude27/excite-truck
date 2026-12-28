@@ -3574,7 +3574,7 @@ extern char portParNegCnfLogStr[];
 extern void PORT_ParNegCnf(void *p_mcb, u8 dlci, u16 mtu, u8 cl_type, u8 k);
 
 
-extern char lbl_80319350[];
+extern char portDlcEstablishCnfLogStr[];
 
 extern char lbl_80319240[];
 extern void rfcommDlcReleaseReq(void *, u8);
