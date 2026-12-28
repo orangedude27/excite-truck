@@ -6,7 +6,7 @@ extern int sSpectrumStateNode;
 extern int sSpectrumFixedMask;
 extern float sSpectrumBinScale;
 extern int sSpectrumBinCount;
-extern float lbl_80561800;
+extern float sSpectrumWidth;
 extern float lbl_80561804;
 extern float lbl_80561808;
 extern float lbl_80561828;
@@ -16,8 +16,8 @@ void initSpectrumEffectState(void) {
      * bin count ((int)(64 * (3.289/18)) + 1) from configuration floats. */
     fn_8000D838(&sSpectrumStateNode);
     sSpectrumFixedMask = 0xFFFF0000;
-    sSpectrumBinScale = lbl_80561800 * lbl_80561804;
-    sSpectrumBinCount = (int)(lbl_80561828 * (lbl_80561808 / lbl_80561800)) + 1;
+    sSpectrumBinScale = sSpectrumWidth * lbl_80561804;
+    sSpectrumBinCount = (int)(lbl_80561828 * (lbl_80561808 / sSpectrumWidth)) + 1;
 }
 
 #pragma force_active on

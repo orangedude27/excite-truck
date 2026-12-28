@@ -487,8 +487,8 @@ extern int lbl_8055A098, gParamEntryRegistry, gSortedParamIndex;
 /* Collects, per index, the registry entry that first reaches it, into the arrow buffer. */
 void fn_8015F3FC(void *arg0)
 {
-  int max;
   int offset;
+  int max;
   int *src;
   int index;
   int i;
@@ -529,8 +529,8 @@ void fn_8015F3FC(void *arg0)
 
     if ((index == ((*((volatile int *) (gParamEntryRegistry + 4))) - 1)) && ((*((unsigned short *) (((char *) (*((int *) gParamEntryRegistry))) + offset))) < i))
     {
-      out = *((int **) (&gSortedParamIndex));
       src = (int *) (*((int *) gParamEntryRegistry));
+      out = *((int **) (&gSortedParamIndex));
       items = (int *) out[0];
       max = out[1];
       out[1] = max + 1;
@@ -538,8 +538,8 @@ void fn_8015F3FC(void *arg0)
     }
     else
     {
-      out = *((int **) (&gSortedParamIndex));
       src = (int *) (((char *) (*((int *) gParamEntryRegistry))) + offset);
+      out = *((int **) (&gSortedParamIndex));
       items = (int *) out[0];
       max = out[1];
       out[1] = max + 1;
@@ -728,13 +728,16 @@ s32 fn_8015F848(f32 *arg0, f32 farg0)
   var_r9 = 0;
   do
   {
-    temp_f6 = *var_r5;
+    f32 temp;
+    temp = *var_r5;
+    temp_f6 = temp;
     if (temp_f6 < farg0)
     {
       if (var_r8 > 0)
       {
+        f32 half = farg0 * 0.5f;
         temp_r7 = (f32 *) (((char *) arg0) + (var_r8 * 8));
-        if (((0.5f * farg0) > ((f32) fabs((double) ((*temp_r7) - temp_f6)))) && ((threshold * ((f32) (var_r9 - var_r8))) < 3.289f))
+        if ((((f32) fabs((double) ((*temp_r7) - temp_f6))) < half) && ((threshold * ((f32) (var_r9 - var_r8))) < 3.289f))
         {
           f32 temp_f6_a1;
           var_r6 = temp_r7;
@@ -885,7 +888,7 @@ void copyAndAdvanceObject(void * __restrict dstParam, void * __restrict srcParam
   dst->pos.z = newZ;
 }
 #pragma pop
-extern f32 lbl_80561814, lbl_80561818, lbl_8056181C, lbl_80561820, lbl_80561824, lbl_80561800;
+extern f32 lbl_80561814, lbl_80561818, lbl_8056181C, lbl_80561820, lbl_80561824, sSpectrumWidth;
 extern void noopHitParamHook(void);
 extern void *normalizeHitDirection(void *, void *);
 extern void storeVec2Pair(void *, void *, float, float, float, float);
@@ -986,13 +989,13 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                 if ((t26 >= 0) && ((t27 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) < t29)))) {
                     fv = (f32)t26;
                     fv = sSpectrumBinScale * fv;
-                    storeVec2Pair(sp18, &table, lbl_80561820 + (fv - lbl_80561800 * lbl_805617DC), table[t26 - 1].x, fv, fv);
+                    storeVec2Pair(sp18, &table, lbl_80561820 + (fv - sSpectrumWidth * lbl_805617DC), table[t26 - 1].x, fv, fv);
                     ((void (*)(void *, f32, f32))storeVec2Pair)(sp20, lbl_80561820, lbl_805617D4);
                     ret = 1;
                 } else if ((t27 >= 0) && ((t26 < 0) || ((t29 = absInt(t27 - t31)), (absInt(t26 - t31) > t29)))) {
                     fv = (f32)t27;
                     fv = sSpectrumBinScale * fv;
-                    storeVec2Pair(sp18, &table, (fv - lbl_80561800 * lbl_805617DC) - lbl_80561820, table[t27 + 1].x, fv, fv);
+                    storeVec2Pair(sp18, &table, (fv - sSpectrumWidth * lbl_805617DC) - lbl_80561820, table[t27 + 1].x, fv, fv);
                     ((void (*)(void *, f32, f32))storeVec2Pair)(sp20, lbl_80561824, lbl_805617D4);
                     ret = 1;
                 }
@@ -1009,7 +1012,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                             t3 = t31 + j;
                             fv = (f32)(t3 - 1);
                             f1 = sSpectrumBinScale * fv;
-                            storeVec2Pair(sp18, &table, (f1 - lbl_80561800 * lbl_805617DC) - lbl_80561820, table[t3].x, f1, fv);
+                            storeVec2Pair(sp18, &table, (f1 - sSpectrumWidth * lbl_805617DC) - lbl_80561820, table[t3].x, f1, fv);
                             ((void (*)(void *, f32, f32))storeVec2Pair)(sp20, lbl_80561824, lbl_805617D4);
                             ret = 1;
                         } else {
@@ -1017,7 +1020,7 @@ s32 fn_8015FBCC(void *arg0, s32 arg1, u8 arg2, s32 arg3) {
                             if (table[t3].x < lim) {
                                 fv = (f32)(t3 + 1);
                                 f1 = sSpectrumBinScale * fv;
-                                storeVec2Pair(sp18, &table, lbl_80561820 + (f1 - lbl_80561800 * lbl_805617DC), f1, sSpectrumBinScale, fv);
+                                storeVec2Pair(sp18, &table, lbl_80561820 + (f1 - sSpectrumWidth * lbl_805617DC), f1, sSpectrumBinScale, fv);
                                 ((void (*)(void *, f32, f32))storeVec2Pair)(sp20, lbl_80561820, lbl_805617D4);
                                 ret = 1;
                             } else {
@@ -1123,7 +1126,7 @@ s32 arrayElementCount(void *header) {
 
 extern float dotDirectionWithOffset(void *, void *, void *);
 extern float vec2CrossZ(void *, void *, void *);
-extern float sSpectrumBinScale, lbl_805617D4, lbl_805617DC, lbl_805617E8, lbl_80561800, lbl_80561828;
+extern float sSpectrumBinScale, lbl_805617D4, lbl_805617DC, lbl_805617E8, sSpectrumWidth, lbl_80561828;
 #pragma push
 #pragma processor 750
 #pragma opt_common_subs off
@@ -1132,8 +1135,8 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
   struct Hit *hits = (struct Hit *) arg0_;
   char *src = (char *) arg1_;
   char *desc4 = src + 4;
-  float dist;
   float pos;
+  float dist;
   float h;
   float low;
   float high;
@@ -1149,14 +1152,16 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
     float hi;
     float posPlusH;
     float posMinusH;
+    float temp;
     pos = vec2CrossZ(arg2_, desc4, (char *) arg2_ + 0x10);
-    h = *(float *) (src + 0xC);
-    lo = -lbl_80561800 * lbl_805617DC;
+    temp = *(float *) (src + 0xC);
+    h = temp;
     posPlusH = pos + h;
+    lo = -sSpectrumWidth * lbl_805617DC;
     if (posPlusH > lo)
     {
       posMinusH = pos - h;
-      hi = lbl_80561800 * lbl_805617DC;
+      hi = sSpectrumWidth * lbl_805617DC;
       low = lo;
       high = hi;
       if (posMinusH < hi)
@@ -1168,7 +1173,7 @@ void fn_801602D4(void *arg0_, int *arg1_, void *arg2_, unsigned char arg3_, floa
             t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
             t = (t > lbl_805617D4) ? t : lbl_805617D4;
             first = (int) (lbl_805617D4 + t * lbl_80561828);
-            t = ((sSpectrumBinScale + (pos + *(float *) (src + 0xC))) - (-lbl_80561800 * lbl_805617DC)) / ((lbl_80561800 * lbl_805617DC) - (-lbl_80561800 * lbl_805617DC));
+            t = ((sSpectrumBinScale + (pos + *(float *) (src + 0xC))) - (-sSpectrumWidth * lbl_805617DC)) / ((sSpectrumWidth * lbl_805617DC) - (-sSpectrumWidth * lbl_805617DC));
             t = (lbl_805617E8 < t) ? lbl_805617E8 : t;
             t = (t > lbl_805617D4) ? t : lbl_805617D4;
             last = (int) (lbl_805617D4 + t * lbl_80561828);
