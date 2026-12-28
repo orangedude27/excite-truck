@@ -4739,7 +4739,6 @@ extern "C" void debugDrawCapsuleAxes(void* shape) {
         debugDrawScaledTransformAxes(*(void**)((u8*)shape + 0xC), 0x4000FF80, radius, radius, halfLength);
     }
 }
-#pragma scheduling on
 extern char sBoxShapeVtable[];
 #pragma use_lmw_stmw off
 extern "C" void* initBoxShape(void *shape, s32 owner, s32 byteSwap) {
