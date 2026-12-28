@@ -1510,7 +1510,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
     extern const char roFailedAssertIsEmpty1F1[];
     extern const char roLinkListFile23D[];
     extern const char roNullPtrMsg23D[];
-    extern const char lbl_803259B4[];
+    extern const char roLinkListFile193[];
     extern const char lbl_80325990[];
     extern const char roLinkListFile[];
     extern const char roNullPtrMsg[];
@@ -1584,7 +1584,7 @@ extern "C" void* allocSeqSound(s32 player, s32 priority, s32 requestedPriority, 
         }
         lowest = node - 0xB8; /* the sound its manager node (+0xB8) belongs to */
         if (lowest == 0) {
-            PANIC(lbl_803259B4, 0x193, lbl_80325990);
+            PANIC(roLinkListFile193, 0x193, lbl_80325990);
         }
         if (lowest == 0) {
             OSRestoreInterrupts(irq);
