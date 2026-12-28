@@ -3907,27 +3907,27 @@ void drawHiScoreTargetEntry(void *entry, s32 color) {
     Vec3_local pos;
     Vec3_local lightPos;
     Vec3_local instancePos;
-    s32 lightInitSlot;
-    void *base = entry;
-    s32 mode = *(s32 *)((u8 *)base + 0x38);
+    s32 lightSlot;
+    void *entryBytes = entry;
+    s32 mode = *(s32 *)((u8 *)entryBytes + 0x38);
     if (mode == 3) {
-        lightInitSlot = color;
-        noopGXLightInit(&lightInitSlot);
+        lightSlot = color;
+        noopGXLightInit(&lightSlot);
         orientTargetModelInstances(setLightAttenuation(&lightPos,
-            *(f32 *)base, *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)),
-            *(f32 **)((u8 *)base + 0xB8));
+            *(f32 *)entryBytes, *(f32 *)((u8 *)entryBytes + 4), *(f32 *)((u8 *)entryBytes + 8)),
+            *(f32 **)((u8 *)entryBytes + 0xB8));
         return;
     }
     if (mode == 4) {
         s32 savedState, savedContext;
-        f32 y, angle, rotation, c, s;
+        f32 raisedY, angle, rotation, c, s;
         f32 *m;
         savedContext = setDrawListColor(color);
         savedState = setLightAmbientColor(0);
-        scratchPos.z = *(f32 *)((u8 *)base + 8);
-        y = sOnePointTwoFive + *(f32 *)((u8 *)base + 4);
-        scratchPos.x = *(f32 *)base;
-        scratchPos.y = y;
+        scratchPos.z = *(f32 *)((u8 *)entryBytes + 8);
+        raisedY = sOnePointTwoFive + *(f32 *)((u8 *)entryBytes + 4);
+        scratchPos.x = *(f32 *)entryBytes;
+        scratchPos.y = raisedY;
         pos.x = scratchPos.x;
         pos.y = scratchPos.y;
         pos.z = scratchPos.z;
@@ -3957,8 +3957,8 @@ void drawHiScoreTargetEntry(void *entry, s32 color) {
         s32 savedState, savedContext;
         savedContext = setDrawListColor(color);
         savedState = setLightAmbientColor(0);
-        drawTargetModelInstances(setLightAttenuation(&instancePos, *(f32 *)base,
-            sOnePointTwoFive + *(f32 *)((u8 *)base + 4), *(f32 *)((u8 *)base + 8)), 0, 0);
+        drawTargetModelInstances(setLightAttenuation(&instancePos, *(f32 *)entryBytes,
+            sOnePointTwoFive + *(f32 *)((u8 *)entryBytes + 4), *(f32 *)((u8 *)entryBytes + 8)), 0, 0);
         setLightAmbientColor(savedState);
         setDrawListColor(savedContext);
     }
