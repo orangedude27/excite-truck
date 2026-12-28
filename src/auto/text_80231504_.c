@@ -728,7 +728,7 @@ void drawTextLineCore(u8 *textBytes, s32 fontId, s32 color, s32 alignFlags, s32 
 }
 
 #pragma cplusplus on
-extern "C" void fn_80232230(void) {
+extern "C" void loadArtSetRecords(void) {
     struct EntryIface {
         virtual const char *getName();
         virtual s32 hasKey(const char *);
