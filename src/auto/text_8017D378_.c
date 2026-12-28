@@ -127,7 +127,7 @@ extern void PSVECNormalize(float *, float *);
 extern double mslSqrt(float);
 extern float randFloatInRange(int, float, float);
 extern void applyExternalImpulse(void *, int, int, float *, float *, int, int, void *, float);
-extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, lbl_80561C00;
+extern float floatMinDistSq, floatOnePointZero, floatJitterMin, floatJitterMax, floatBlastDownBias;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -151,7 +151,7 @@ extern "C" void applyRadialBlastAtPoint(float *pos, int target, float radius, fl
     count = 5;
     gatherPhobLists(lists, &count, pos);
     one = floatOnePointZero;
-    offset = lbl_80561C00;
+    offset = floatBlastDownBias;
     zero = floatMinDistSq;
     iter = lists;
     for (i=0; i<count; ) {
