@@ -26,7 +26,7 @@ extern u32 sndRandomSeed;
 extern u8 lbl_803271B8[];
 extern u8 sndWavePlayerCppFile[];
 extern u8 lbl_8032733C[];
-extern u8 lbl_80327430[];
+extern u8 utLinkListHeaderIsEmpty[];
 extern u8 lbl_8032740C[];
 extern u8 lbl_8032746C[];
 extern u8 lbl_80327490[];
@@ -889,7 +889,7 @@ extern "C" void fn_800FF090(void *arg0) {
     }
     AutoInterruptLock lock;
     if (*(u32 *)((u8 *)arg0 + 4) == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327430, 0x1F1,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderIsEmpty, 0x1F1,
                                     (const char *)lbl_8032740C);
     }
     u8 *wave = (u8 *)*(void **)((u8 *)arg0 + 8);
@@ -1041,7 +1041,7 @@ void nw4hbm::snd::WavePlayer::UpdateWavePacket() {
     u32 byteCount;
     void *iterator;
     if (packets.count == 0)
-        Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327430, 0x1f1,
+        Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderIsEmpty, 0x1f1,
                                      (const char *)lbl_8032740C);
     packet = (WavePacket *)packets.head;
     if (packet == 0)
@@ -1063,7 +1063,7 @@ void nw4hbm::snd::WavePlayer::UpdateWavePacket() {
         u32 stopSample;
         s32 channel;
         if (packets.count == 0)
-            Panic__Q26nw4hbm2dbFPCciPCce((const char *)lbl_80327430, 0x1f1,
+            Panic__Q26nw4hbm2dbFPCciPCce((const char *)utLinkListHeaderIsEmpty, 0x1f1,
                                          (const char *)lbl_8032740C);
         packet = (WavePacket *)packets.head;
         if (packet == 0)
