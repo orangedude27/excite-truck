@@ -155,7 +155,7 @@ int saveSimpleTga(int filePath, const void *image) {
     int width;
     int height;
     int fileHandle;
-    unsigned char header[0x12];
+        unsigned char header[TGA_HEADER_SIZE];
 
     memset(header, 0, TGA_HEADER_SIZE);
     width = *(const int *)image;
