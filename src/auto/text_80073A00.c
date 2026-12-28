@@ -4204,7 +4204,7 @@ extern void rfc_send_credit(void *p_mcb, UINT8 credits, UINT8 credit);
 
 
 extern u8 rfc_validate_fcs();
-extern char lbl_80319DD8[];
+extern char sBadLength1Str[];
 __declspec(section ".sdata") extern char lbl_80559090[];
 __declspec(section ".sdata") extern char lbl_80559098[];
 extern s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2);

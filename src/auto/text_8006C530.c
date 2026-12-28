@@ -24932,14 +24932,14 @@ void rfc_send_credit(void *p_mcb, UINT8 credits, UINT8 credit) {
 }
 
 extern u8 rfc_validate_fcs();
-extern char lbl_80319DD8[];
+extern char sBadLength1Str[];
 __declspec(section ".sdata") extern char lbl_80559090[];
 __declspec(section ".sdata") extern char lbl_80559098[];
 s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
     struct BufView { u8 pad0[2]; u16 len; u16 offset; u16 pad6; u8 data[1]; };
     struct BufView *buf = (struct BufView *)arg2;
     union { u16 off; u8 *frame; } of;
-    char *messages = lbl_80319DD8;
+    char *messages = sBadLength1Str;
     s32 var_r8;
     s32 temp_r9;
     s32 temp_r10;
@@ -25123,7 +25123,7 @@ s32 rfc_parse_data(void *arg0, void *arg1, u8 *arg2) {
 
 /* Parse a UIH frame received on the RFCOMM multiplexer control channel:
  * decode the MX header into rfc_cb's rx_frame (lbl_803C4828 is the RFCOMM
- * control block, its +0x414 byte the trace level, lbl_80319DD8 this file's
+ * control block, its +0x414 byte the trace level, sBadLength1Str this file's
  * trace strings) and dispatch on the message type to the rfc_process_*
  * handlers.  A command of an unknown or malformed type is answered with an
  * NSC. */
@@ -25136,7 +25136,7 @@ void rfc_process_mx_message(struct tRFC_MCB *p_rfc_mcb, BT_HDR *p_buf)
     UINT8 length;
     UINT8 len_byte;
     UINT8 ctrl;
-    char *messages = lbl_80319DD8;
+    char *messages = sBadLength1Str;
     len = p_buf->len;
     p_data = (UINT8 *)(p_buf + 1) + p_buf->offset;
     p_rx_frame->ea = p_data[0] & RFCOMM_EA;

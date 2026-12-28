@@ -3921,7 +3921,7 @@ BT_HDR *p_buf;
 #pragma scheduling on
 
 extern u8 rfc_validate_fcs();
-extern char lbl_80319DD8[];
+extern char sBadLength1Str[];
 __declspec(section ".sdata") extern char lbl_80559090[];
 __declspec(section ".sdata") extern char lbl_80559098[];
 
