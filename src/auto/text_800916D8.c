@@ -3303,7 +3303,7 @@ extern char l2capSecCompUnknownBdAddrStr[];
 UINT16 L2CA_Register(UINT16 psm, tL2CAP_APPL_INFO *info);
 
 extern u8 l2caConfigReqLogStr[];
-extern u8 lbl_80317F98[];
+extern u8 l2capNoCcbForCfgReqStr[];
 
 extern u8 l2capRegisterCalledLogStr[];
 

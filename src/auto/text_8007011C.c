@@ -3255,7 +3255,7 @@ extern char l2capPsmNotFoundForDeregStr[];
 extern char l2capSecCompUnknownBdAddrStr[];
 
 extern u8 l2caConfigReqLogStr[];
-extern u8 lbl_80317F98[];
+extern u8 l2capNoCcbForCfgReqStr[];
 
 extern u8 l2capRegisterCalledLogStr[];
 extern UINT8 L2CA_DataWrite(UINT16 lcid, BT_HDR *p_buf);

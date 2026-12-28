@@ -3259,7 +3259,7 @@ extern void L2CA_Deregister(UINT16 psm);
 
 
 extern u8 l2caConfigReqLogStr[];
-extern u8 lbl_80317F98[];
+extern u8 l2capNoCcbForCfgReqStr[];
 
 extern u8 l2capRegisterCalledLogStr[];
 extern UINT8 L2CA_DataWrite(UINT16 lcid, BT_HDR *p_buf);
