@@ -30,15 +30,24 @@ extern char cupTileVtable[16];
 typedef struct cupTileWidget {
     void *vtable;
     char pad[0x10];
-    s32 field14;   /* widget state word; cleared when the widget is built */
-    s32 field18;   /* "tile_cup_s.art" model (refcounted) */
-    s32 field1C;   /* "tile_cup.art" model (refcounted) */
-    s32 field20;   /* "e3_trks.img" image */
-    s32 field24;   /* selection mode; the cup select screen sets 2 */
-    s32 field28;   /* index chosen by the UI flow */
-    float field2C; /* chosen value as a float; cleared to 0.0 when the widget is built */
-    s32 *field30;  /* text label object (uifnt_o.gtx font); [0] = string resource */
+    s32 widgetState;       /* +0x14: widget state word; cleared when the widget is built */
+    s32 highlightedCupArt; /* +0x18: "tile_cup_s.art" model (refcounted) */
+    s32 cupArt;            /* +0x1C: "tile_cup.art" model (refcounted) */
+    s32 trackImageArt;     /* +0x20: "e3_trks.img" image */
+    s32 tileCount;         /* +0x24: number of tiles drawn; the cup select screen sets 2 */
+    s32 chosenIndex;       /* +0x28: index chosen by the UI flow */
+    float tileScroll;      /* +0x2C: eased scroll toward chosenIndex; cleared to 0.0 when built */
+    s32 *labelObject;      /* +0x30: text label object (uifnt_o.gtx font); [0] = string resource */
 } cupTileWidget;
+/* Temporary bridge macros: removed once every use below is updated. */
+#define field14 widgetState
+#define field18 highlightedCupArt
+#define field1C cupArt
+#define field20 trackImageArt
+#define field24 tileCount
+#define field28 chosenIndex
+#define field2C tileScroll
+#define field30 labelObject
 void releaseArtSet(s32);
 void releaseImageArt(s32);
 void releaseFontBlock(s32);
