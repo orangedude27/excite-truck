@@ -3293,6 +3293,53 @@
     }
    }
   },
+  "unlocks-the-unlock-val-manager-the-schedule-limits-tables-ga": {
+   "title": "Unlocks: the unlock.val manager, the schedule/limits tables, gating and car-unlock status",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/unlocks-the-unlock-val-manager-the-schedule-limits-tables-ga.md",
+   "updated_at": 1798438918.2507107,
+   "open_to_agents": true,
+   "sha256": "c6bd126e6ef7ac99442faeeefe32db7634f858c049f361d8332ec13faf76434d",
+   "cites": {
+    "CheckCarUnlockStatus": {
+     "code": "",
+     "matched": true
+    },
+    "collectScheduleUnlockables": {
+     "code": "",
+     "matched": true
+    },
+    "compareUnlockableEntries": {
+     "code": "",
+     "matched": true
+    },
+    "getAllExtremesChassisUnlocked": {
+     "code": "",
+     "matched": true
+    },
+    "getCareerCompletedChassisCount": {
+     "code": "",
+     "matched": true
+    },
+    "getUnlockableValue": {
+     "code": "",
+     "matched": true
+    },
+    "initUnlocks": {
+     "code": "",
+     "matched": true
+    },
+    "isUnlockableAllowed": {
+     "code": "",
+     "matched": true
+    },
+    "isUnlockableWithinLimits": {
+     "code": "",
+     "matched": false
+    }
+   }
+  },
   "vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle": {
    "title": "Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws",
    "topic": "mechanics",

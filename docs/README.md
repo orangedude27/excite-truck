@@ -39,6 +39,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Track effect records, emitters and particle emission](track-effect-records-emitters-and-particle-emission.md)
 - [Track music: song list, shuffle order, context slots and the TrkMusDash menu](track-music-song-list-shuffle-order-context-slots-and-the-tr.md)
 - [Truck hop: charge frames, launch impulse and the pitch-aware force kick](truck-hop-charge-frames-launch-impulse-and-the-pitch-aware-f.md)
+- [Unlocks: the unlock.val manager, the schedule/limits tables, gating and car-unlock status](unlocks-the-unlock-val-manager-the-schedule-limits-tables-ga.md)
 - [Vehicle wave/tint draw: per-pass colored and pulsing vehicle draws](vehicle-wave-tint-draw-per-pass-colored-and-pulsing-vehicle.md)
 - [VF CP932 character-encoding codec](vf-cp932-character-encoding-codec.md)
 - [VF path splitting: drive prefix, tokens and wildcards](vf-path-splitting-drive-prefix-tokens-and-wildcards.md)
