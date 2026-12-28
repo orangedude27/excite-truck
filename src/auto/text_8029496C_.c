@@ -152,8 +152,7 @@ void noopTruckEffectsInitHook(void) {
 
 void drawTruckLights(void);
 /* Per-mode update thunk: always runs the truck-effects update pass in
- * drawTruckLights, regardless of the mode its caller (drawPlayerEffects) selects. */
-/* Per-mode update thunk: always runs the truck-effects update pass (drawTruckLights) regardless of the mode selected by drawPlayerEffects. */ void updateTruckEffectsModeThunk(void) { drawTruckLights(); }
+    * drawTruckLights, regardless of the mode its caller (drawPlayerEffects) selects. */ void updateTruckEffectsModeThunk(void) { drawTruckLights(); }
 
 #pragma push
 #pragma scheduling 603
