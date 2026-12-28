@@ -67,7 +67,7 @@ extern long gTrackMusicResource;
 extern long gTrackMusicCurrentSong;
 extern long getRaceStateBlock();
 extern long gEventNameKey;
-extern char lbl_8033C970[];
+extern char gInvalidContestName[];
 extern char lbl_8033C980[];
 extern void *getContestSlotEntry(long);
 extern void Abend_Log(const char *, ...);
@@ -415,7 +415,7 @@ extern "C" void trackMusicSelectSongForEvent(void) {
     #define TRACK_SONGS      gTrackMusicPathList
     #define CURRENT_SONG     gTrackMusicCurrentSong
     #define EVENT_NAME_KEY   gEventNameKey   /* "name": field key queried on the scene resource */
-    #define NO_EVENT         lbl_8033C970   /* "invalid_contest" */
+    #define NO_EVENT         gInvalidContestName   /* "invalid_contest" */
     #define FOUND_MSG        lbl_8033C980   /* "TrackMusic: Found song %d (%s) for event %s" */
     /* Shared game-state getter (misnamed by decomp.wtf); its first word is the
      * current contest slot index. */
@@ -607,7 +607,7 @@ extern signed char lbl_8055EEEC, lbl_8055EEED;
     #define RESET_ON_OFF    lbl_8055EEEC  /* reset the context music buffer when stopped */
     #define RESET_ON_RANDOM lbl_8055EEED  /* reset the context music buffer when randomized */
     #define EVENT_NAME_OUT  gEventNameKey  /* scene/event name output buffer */
-    #define NO_EVENT        lbl_8033C970  /* "invalid_contest" */
+    #define NO_EVENT        gInvalidContestName  /* "invalid_contest" */
     #define BLANK_NAME      lbl_8055B67C  /* empty display name for the OFF/RANDOM slots */
     #define SONGS_PER_PAGE  10
     long request;
@@ -929,7 +929,7 @@ void trackMusicUpdate(unsigned char mute) {
             requestTrackMusicSong(gTrackMusicCurrentSong);
             enableSound();
             resource = *(struct Dummy_802113D8 **)((char *)getContestSlotEntry(*(long *)getRaceStateBlock()) + 0x20);
-            resource->f6(&gEventNameKey, lbl_8033C970);
+            resource->f6(&gEventNameKey, gInvalidContestName);
             if (*(long *)findTrackMusicEntry() == 1 && gTrackMusicSongCount > 0) {
                 gTrackMusicCurrentSong = getNextTrackMusicIndex();
             }
@@ -1253,7 +1253,7 @@ extern long activateDashSoundSlot(void);
 #define trackMusicSongCount       gTrackMusicSongCount /* songs the dash found */
 #define trackMusicCurrentSong     gTrackMusicCurrentSong /* song id in use (-1 = none) */
 #define EVENT_NAME_OUT            gEventNameKey /* scene/event name output buffer */
-#define NO_EVENT                  lbl_8033C970 /* "invalid_contest" */
+#define NO_EVENT                  gInvalidContestName /* "invalid_contest" */
 #define SEL_OFF                   (-2)
 #define SEL_RANDOM                (-1)
 #define SONGS_PER_PAGE            10
@@ -1315,7 +1315,7 @@ extern void setSoundGroupVolume(long, float);
 extern long getRaceStateBlock(void);
 extern void *getContestSlotEntry(long);
 extern void *findTrackMusicEntry();
-extern char lbl_8033C970[];
+extern char gInvalidContestName[];
 extern long lbl_8055B65C;
 extern long gEventNameKey;
 extern signed char lbl_8055EEEC;
@@ -1331,7 +1331,7 @@ void TrackMusic_initSelection(void) {
 #define sResetOnStop          lbl_8055EEEC /* reset the context music buffer when stopped */
 #define sResetOnRandom        lbl_8055EEED /* reset the context music buffer when randomized */
 #define EVENT_NAME_OUT        gEventNameKey /* scene/event name output buffer */
-#define NO_EVENT              lbl_8033C970 /* "invalid_contest" */
+#define NO_EVENT              gInvalidContestName /* "invalid_contest" */
 #define SEL_OFF               (-2)
 #define SEL_RANDOM            (-1)
 #define SONGS_PER_PAGE        10
