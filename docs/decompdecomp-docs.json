@@ -124,6 +124,73 @@
     }
    }
   },
+  "ball-bodies-allocation-spawn-follow-modes-stepping-and-destr": {
+   "title": "Ball bodies: allocation, spawn, follow modes, stepping and destruction",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/ball-bodies-allocation-spawn-follow-modes-stepping-and-destr.md",
+   "updated_at": 1798435052.627994,
+   "open_to_agents": true,
+   "sha256": "d5b3e7b9fe804b671ee913bd72e6adc18b4cd5f442bcd8732865a902d1e06e88",
+   "cites": {
+    "addEntry": {
+     "code": "",
+     "matched": true
+    },
+    "createBallBody": {
+     "code": "",
+     "matched": true
+    },
+    "createSound3D": {
+     "code": "",
+     "matched": true
+    },
+    "destroyBallBody": {
+     "code": "",
+     "matched": true
+    },
+    "fn_8017B81C": {
+     "code": "",
+     "matched": false
+    },
+    "fn_8017DEE0": {
+     "code": "",
+     "matched": false
+    },
+    "getDeitySlot": {
+     "code": "",
+     "matched": true
+    },
+    "getRegisteredObject": {
+     "code": "",
+     "matched": true
+    },
+    "getTargetSpawnPosition": {
+     "code": "",
+     "matched": true
+    },
+    "handleBallBodyImpact": {
+     "code": "",
+     "matched": true
+    },
+    "probeGroundSurface": {
+     "code": "",
+     "matched": true
+    },
+    "resetBallBody": {
+     "code": "",
+     "matched": true
+    },
+    "setupBallBody": {
+     "code": "",
+     "matched": true
+    },
+    "stepBallBody": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "boat-models-on-the-stage": {
    "title": "Boat Models on the Stage",
    "topic": "mechanics",
