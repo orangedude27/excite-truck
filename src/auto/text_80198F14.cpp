@@ -4608,7 +4608,7 @@ extern "C" void* initCapsuleShape(void*, void*, s32);
    gives the centre (+0x24) and local Z axis (+0x18), the segment endpoints are
    centre +/- axis*extent (extent read from +0x24), and each endpoint is expanded by
    that same extent before the per-axis min/max of the pair goes to outMin/outMax. */
-extern "C" void fn_801A18D4(const void *shape, f32 *outMin, f32 *outMax)
+extern "C" void computeCapsuleBounds(const void *shape, f32 *outMin, f32 *outMax)
 {
   void *transform = *((void **) (((u8 *) shape) + 0xC));
   f32 extent = *((f32 *) (((u8 *) shape) + 0x24));
