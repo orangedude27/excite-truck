@@ -337,6 +337,8 @@ void CharWriter::LoadTexture(const Glyph& glyph, GXTexMapID slot) {
     }
 }
 
+// Recomputes the four corner vertex colors from the text color, gradation mode
+// and overall alpha.
 void CharWriter::UpdateVertexColor() {
     NW4HBMAssertPointerValid_Line(this, 1242);
 
