@@ -3574,6 +3574,41 @@
     }
    }
   },
+  "spring-wall-contacts-truck-wall-bounce-impulses": {
+   "title": "Spring-wall contacts (truck wall-bounce impulses)",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/spring-wall-contacts-truck-wall-bounce-impulses.md",
+   "updated_at": 1798477425.5860593,
+   "open_to_agents": true,
+   "sha256": "7f863d4b48b08970a9a09fd0d53e2c356189873f85f54160b3db03172b80389e",
+   "cites": {
+    "applyWallContactImpulse": {
+     "code": "",
+     "matched": true
+    },
+    "checkTruckWallContact": {
+     "code": "",
+     "matched": true
+    },
+    "claimWallContact": {
+     "code": "",
+     "matched": true
+    },
+    "contactPlaneDistance": {
+     "code": "",
+     "matched": true
+    },
+    "resetCarContactsAndHop": {
+     "code": "",
+     "matched": false
+    },
+    "truckUpdate": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "stat-memory-card-section-buffer-layout-keyed-records-and-poi": {
    "title": "Stat memory-card section: buffer layout, keyed records and pointer relocation",
    "topic": "mechanics",
