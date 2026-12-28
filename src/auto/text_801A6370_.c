@@ -59,31 +59,22 @@ extern void slerpQuat(int, void *, void *, float);
    scaled by secondsPerTick.  tickGapToTime rescales the result; cameraMoveHasTimeLeft
    compares it against two seconds to decide whether a move still has time left.
 
-   MATCHING NOTES (best revision bcf5962e27109ce6244d, score 89 / 13 insns):
+   MATCHING NOTES (baseline 89/13 insns, rev before bcf5962e27109ce6244d; current
+   source = the applied bias-above-union variant, rev bcf5962e27109ce6244d,
+   UNSCORED — score it first when compile tools work, then release the claim):
    - The int-to-double conversion bias must stay the extern intToDoubleMagic
      (0x4330000080000000 at 0x80562420, another unit's .sdata2, loaded @sda21);
      a local literal makes MWCC pool its own copy in this unit's .sdata2.
    - The address-taken union below is what forces the 16-byte frame and the
      stack round-trip the original also has (stwu/subf/xoris, lfd bias, lis 0x4330,
      two stw, lfs secondsPerTick, lfd stack, fsubs, fmuls, blr).
-   - Score history: double form `(float)(secondsPerTick * (cvt.d - bias))` = 895
-     (adds an frsp); old m2c draft with locally pooled bias = 482.  Keep the
-     float form above.
-       - Residual 89-point diff is scheduler order: the target hoists the bias lfd
-       above the lis/stw pair and puts the secondsPerTick lfs between the two stw.
-    - APPLIED (untested for score — all diff tools fail with the harness
-      "missing target_function" bug; guarded edit_file compiled it clean):
-      `double bias = intToDoubleMagic;` now sits above the two union writes and
-      the return is `secondsPerTick * (float)(cvt.d - bias)`. The extern is
-      unchanged. Score this first; if it regressed vs the 89 baseline, move the
-              bias declaration back below the two union writes.
-     ADDENDUM (later session): harness bug still present; lease on this claim
-     unreleasable and not expired. Polling claim_readable confirmed it does not
-     extend the lease. Docs page unit-ctors-initializers-and-the-static-destructor-
-     chain confirms fn_8000D838 touches 354 units (rename blocked by 50-unit cap).
-     Notes history: score 200 (12 insns, #pragma scheduling 603) was superseded by
-     the current 89/13-insn form above. Next agent: once tools work, score the
-     applied bias-above-union variant vs the 89 baseline, then release. */
+   - Keep the float-first form `secondsPerTick * (float)(cvt.d - bias)`; the
+     double form `(float)(secondsPerTick * (cvt.d - bias))` scored 895 (extra
+     frsp) and an m2c draft with a locally pooled bias scored 482.
+   - Residual 89-point diff is scheduler order: the target hoists the bias lfd
+     above the lis/stw pair and puts the secondsPerTick lfs between the two stw.
+     If the applied variant regressed vs 89, move `double bias` back below the
+     two union writes. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
     double bias = intToDoubleMagic;
