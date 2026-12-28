@@ -26,7 +26,7 @@ extern u8 s_basicOverlayMsgInited;
 extern u8 s_advancedOverlayMsgInited;
 extern u8 s_pauseTitleMsgInited;
 extern u8 s_playTitleMsgInited;
-extern u8 lbl_8055D391;
+extern u8 s_promptLabelsResolved;
 extern u32 cacheGeneration;
 extern s32 sLabelFormat;
 extern s32 lbl_805589E0;
@@ -395,7 +395,7 @@ void updateReplayOverlay(s32 inputAction) {
         }
         /* The prompt table's labels are the resolved texts; refresh them whenever the
            message table has been reloaded. */
-        if ((s8)lbl_8055D391 == 0) {
+        if ((s8)s_promptLabelsResolved == 0) {
             check_entry(&s_camerasMsg);
             s_promptTable[0].lbl = s_camerasMsg.text;
             check_entry(&s_changeCarMsg);
@@ -410,7 +410,7 @@ void updateReplayOverlay(s32 inputAction) {
             s_promptTable[5].lbl = s_basicOverlayMsg.text;
             check_entry(&s_advancedOverlayMsg);
             s_promptTable[6].lbl = s_advancedOverlayMsg.text;
-            lbl_8055D391 = 1;
+            s_promptLabelsResolved = 1;
         }
 
         /* Slide the whole HUD by (slideX, slideY) while it is drawing. */
