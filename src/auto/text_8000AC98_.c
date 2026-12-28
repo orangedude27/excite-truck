@@ -565,7 +565,7 @@ extern void Sound_start(void);
 extern void resumeSoundManager(void);
 extern void pauseSoundManager(void);
 extern void dispatchSettingCommandSlot0(int, int);
-extern char lbl_802FBFB0[];
+extern char sDmaTestPausedLog[];
 #pragma push
 #pragma dont_inline on
 /* Dispatch a UI/menu event for a context, gating by current screen state and invoking event-specific handlers. */
@@ -639,7 +639,7 @@ event_124:
 
 event_5c:
     if (isPhysicsReady() == 0) {
-        ((int (*)(char *, ...))Abend_Log)(lbl_802FBFB0);
+        ((int (*)(char *, ...))Abend_Log)(sDmaTestPausedLog);
     }
     goto done;
 
