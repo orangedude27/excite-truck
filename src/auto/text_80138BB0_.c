@@ -6,14 +6,17 @@ extern void fn_8000D838(void *record); /* push a static-destructor record onto t
 extern unsigned int lbl_8055E0F0;
 extern unsigned int lbl_8055E0F4;
 #pragma scheduling 603
+#define STATIC_DTOR_LIST_END  0xFFFF0000 /* "not on the dtor list" marker */
+#define END_OF_TABLE_SENTINEL 0x7F000000 /* list/table terminator (1.7e38 read as a float) */
 /* .ctors initializer for this translation unit: registers its static-destructor
-   record (lbl_8055E0E8) with fn_8000D838, then sets the module's two default
-   32-bit values - 0x7F000000 at lbl_8055E0F4 and 0xFFFF0000 at lbl_8055E0F0 -
-   and returns the latter. */
+   record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
+   state sentinels - STATIC_DTOR_LIST_END at lbl_8055E0F0 and END_OF_TABLE_SENTINEL
+   at lbl_8055E0F4 - and returns 0xFFFF0000, the value the caller set. */
 unsigned int initColorDefaults55E0E8(void) {
     fn_8000D838(&lbl_8055E0E8);
-    *(unsigned long long *)&lbl_8055E0F0 = 0xFFFF00007F000000ULL;
-    return 0xFFFF0000;
+    lbl_8055E0F4 = END_OF_TABLE_SENTINEL;
+    lbl_8055E0F0 = STATIC_DTOR_LIST_END;
+    return STATIC_DTOR_LIST_END;
 }
 
 #pragma force_active on
