@@ -4714,10 +4714,10 @@ extern "C" void testCapsuleShapeContact(void *shapeNode) {
     Vec axisEndPoint;
     Vec oppositeEndPoint;
     Vec noProbeDirection;
-    u8 *transform = capsule->transform;
+    ShapeTransform *transform = (ShapeTransform *)capsule->transform;
     f32 halfLength = capsule->halfLength;
-    Vec axis = *(Vec *)(transform + 0x18);
-    Vec center = *(Vec *)(transform + 0x24);
+    Vec axis = transform->zAxis;
+    Vec center = transform->translation;
     axisEndPoint.x = center.x + axis.x * halfLength;
     axisEndPoint.y = center.y + axis.y * halfLength;
     axisEndPoint.z = center.z + axis.z * halfLength;
