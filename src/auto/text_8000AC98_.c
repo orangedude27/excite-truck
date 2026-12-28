@@ -14,7 +14,7 @@ extern int drawShadowedText(int, int, int *, float, float, float);
 extern int flushQueuedDrawing(void);
 extern int DrawList_resetAlpha(void);
 extern int sDemoString;
-extern float sDemoNearFloat, sDemoFovFloat, sDemoTextXFloat, lbl_8056020C;
+extern float sDemoNearFloat, sDemoFovFloat, sDemoTextXFloat, sDemoTextYFloat;
 #pragma push
 #pragma small_data off
 extern char lbl_8034F5F8[], lbl_8034F604[];
@@ -1099,7 +1099,7 @@ extern void runGameLoop(void *, int);
     DrawList_loadMatrix((int *)viewMatrix);
     setCameraProjection(sDemoNearFloat, sFarPlaneFloat, sDemoFovFloat);
     ((int (*)(int, int, const char *, ...))drawShadowedText)(-0x100, 9, (const char *)&sDemoString,
-        sDemoNearFloat, sDemoTextXFloat, lbl_8056020C);
+        sDemoNearFloat, sDemoTextXFloat, sDemoTextYFloat);
     flushQueuedDrawing();
     DrawList_resetAlpha();
 }
@@ -1114,7 +1114,7 @@ int drawShadowedText(int, int, int *, float, float, float);
 int flushQueuedDrawing(void);
 int DrawList_resetAlpha(void);
 extern int sDemoString;
-extern float sDemoNearFloat, sDemoFovFloat, sDemoTextXFloat, lbl_8056020C;
+extern float sDemoNearFloat, sDemoFovFloat, sDemoTextXFloat, sDemoTextYFloat;
 /* Set the queued one-shot player override for one player, or for all four players when playerIndex is -1. */ void queuePlayerGameOverride(int value, int playerIndex) {
     /* Set the queued one-shot override for one player, or for all four when index is -1. */
     int i;
