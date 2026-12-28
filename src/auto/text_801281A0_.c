@@ -651,9 +651,9 @@ extern "C" void *MemRingAlloc(void *ring, s32 size, char *name, s32 allocSource)
     ((HeapBlockHeader *)record)->alignedSize = size;
     ((HeapBlockHeader *)record)->requestedSize = requestedSize;
     ((HeapBlockHeader *)record)->signature = 0x53544B41;
-    ((HeapBlockHeader *)record)->newer = *(HeapBlockHeader **)((u8 *)ring + 0x10);
+    ((HeapBlockHeader *)record)->newer = heapRing->newest;
     ((HeapBlockHeader *)record)->trailingSignature = 0x53544B41;
-    *(void **)((u8 *)ring + 0x10) = record;
+    heapRing->newest = (HeapBlockHeader *)record;
     memset((u8 *)record + 0x40, 0xE3, size);
     start = (u8 *)record + 0x40;
     p = start + ((HeapBlockHeader *)record)->requestedSize;
