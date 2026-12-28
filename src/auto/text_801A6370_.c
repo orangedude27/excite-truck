@@ -97,9 +97,10 @@ extern void slerpQuat(int, void *, void *, float);
    extern. */
 float ticksToSeconds(int nowTick, int startTick) {
     union { unsigned int w[2]; double d; } cvt;
+    double bias = intToDoubleMagic;
     cvt.w[0] = 0x43300000;
     cvt.w[1] = (nowTick - startTick) ^ 0x80000000;
-    return secondsPerTick * (float)(cvt.d - intToDoubleMagic);
+    return secondsPerTick * (float)(cvt.d - bias);
 }
 #pragma pop
 
