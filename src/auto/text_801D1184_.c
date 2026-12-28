@@ -142,14 +142,10 @@ void resetCarEntries(void) {
         index++;
     }
 }
-/* Iterator callback: fill the carEntryArray entry for carIndex via the fillCarEntryThunk trampoline. */ void fillCarEntryCallback(void *unused, int entryIndex) {
-#define sEntries carEntryArray
-#define processEntry fillCarEntryThunk
-    /* Process the 0x34-byte entry at entryIndex in the entry array through the
-       per-entry trampoline (which tail-calls into fillCarEntry). */
-    ((void (*)(int))processEntry)(sEntries + entryIndex * 0x34);
-#undef processEntry
-#undef sEntries
+/* Iterator callback: fill the carEntryArray entry for entryIndex through the
+ * fillCarEntryThunk trampoline. */
+void fillCarEntryCallback(void *unused, int entryIndex) {
+    ((void (*)(int))fillCarEntryThunk)(carEntryArray + entryIndex * 0x34);
 }
 
 /* Allocate activeCarCount 0x34-byte car entries (with the 0x10-byte array header)
