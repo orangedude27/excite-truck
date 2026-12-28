@@ -158,46 +158,51 @@ void updateCatchupStatus(void) {
 }
 #pragma cplusplus reset
 
-void setupCatchupParams(int arg0) {
-    float sp10[12];
-    int spC;
-    float sp8;
+/* Sets up the catch-up parameters for a race: reads the Easy/Medium/Hard rows from
+ * catchup.val (readCatchupParams), interpolates each field with the current stage's
+ * progress, stores them in sCatchupParams, rounds compare_car_pct*carCount into
+ * sCatchupCarLimit (the number of AI cars the catch-up pass compares, at least 1),
+ * and clamps the speed_factor endpoint to at most sDefaultCatchupValue. */
+void setupCatchupParams(int carCount) {
+    float paramRows[12]; /* 3 difficulty rows x {begin_t, effect_t, speed_factor, compare_car_pct} */
+    int rowIndex;        /* interpolated row index from the stage table */
+    float stageProgress; /* 0..1 blend between the two neighbouring difficulty rows */
     volatile float *p;
     volatile float *dst;
     float t0, t1, t2, t3;
     float vf;
     double v;
     int index;
-    int i;
-    int n;
+    int limit;
+    int roundedPct;
     *((unsigned char*)sCatchupStatus + 4) = 0;
-    readCatchupParams(sp10, arg0);
+    readCatchupParams(paramRows, carCount);
     index = *(int*)((char*)getSceneState() + 0xC);
-    getStageTableRow(&spC, &sp8, index);
-    p = sp10 + spC * 4;
+    getStageTableRow(&rowIndex, &stageProgress, index);
+    p = paramRows + rowIndex * 4;
     dst = (volatile float *)sCatchupParams;
     t0 = p[4];
     t1 = p[0];
-    dst[0] = t1 + sp8 * (t0 - t1);
+    dst[0] = t1 + stageProgress * (t0 - t1);
     t0 = p[5];
     t1 = p[1];
-    dst[1] = t1 + sp8 * (t0 - t1);
+    dst[1] = t1 + stageProgress * (t0 - t1);
     t0 = p[6];
     t1 = p[2];
-    dst[2] = t1 + sp8 * (t0 - t1);
+    dst[2] = t1 + stageProgress * (t0 - t1);
     t0 = p[7];
     t1 = p[3];
-    vf = (float)(t1 + sp8 * (t0 - t1));
+    vf = (float)(t1 + stageProgress * (t0 - t1));
     dst[3] = vf;
     vf = dst[3];
     if (vf < sCatchupValueFloor) v = vf - sRoundHalf;
     else v = sRoundHalf + vf;
-    i = (int)v;
-    n = 1;
-    if (i > 1) n = i;
-    i = arg0 - 1;
-    if (n < i) i = n;
-    sCatchupCarLimit = i;
+    limit = (int)v;
+    roundedPct = 1;
+    if (limit > 1) roundedPct = limit;
+    limit = carCount - 1;
+    if (roundedPct < limit) limit = roundedPct;
+    sCatchupCarLimit = limit;
     sCatchupParams[2] = (sCatchupParams[2] < sDefaultCatchupValue) ? sCatchupParams[2] : sDefaultCatchupValue;
 }
 #pragma scheduling on
