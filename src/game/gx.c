@@ -124,7 +124,7 @@ extern int Abend_Panic(const char *, ...);
 extern int GXInitLightDir(unsigned short, unsigned short, unsigned long *);
 extern float lbl_80564FAC, lbl_80564FA8, lbl_80564F88;
 #pragma small_data off
-extern char lbl_804C97D0[0x60];
+extern char gPendingTevState[0x60];
 extern char lbl_804C97D1;
 extern char lbl_804C97D2;
 extern char lbl_804C97D3;
@@ -1265,12 +1265,12 @@ void gxSetFogColor(int red, int green, int blue)
 }
 #pragma push
 #pragma small_data off
-extern __declspec(section ".data") char lbl_804C97D0[0x60];
+extern __declspec(section ".data") char gPendingTevState[0x60];
 #pragma opt_deadstores off
 /* Sets the global TEV K1 alpha (opaque white) from a 0..1 float, clamped to 0..255, and marks the render state dirty. */ void gxSetGlobalAlpha(float alpha) {
     extern float lbl_80564FA8;
     extern float lbl_80564F88;
-    extern char lbl_804C97D0[0x60];
+    extern char gPendingTevState[0x60];
     extern unsigned char gRenderRequest[];
     unsigned char *tev;
     float temp_f0;
@@ -1287,7 +1287,7 @@ extern __declspec(section ".data") char lbl_804C97D0[0x60];
     color.r = 0xFF;
     temp_r6 = (unsigned char)var_f3;
     color.a = temp_r6;
-    tev = (unsigned char *)&lbl_804C97D0;
+    tev = (unsigned char *)&gPendingTevState;
     tev[8] = temp_r6;
     tev[0x5C] = 1;
     ((void (*)(int, GXColor))GXSetTevColor)(1, color);
@@ -1298,7 +1298,7 @@ extern __declspec(section ".data") char lbl_804C97D0[0x60];
 #pragma push
 #pragma cplusplus off
 #pragma scheduling generic
-/* Pending TEV color state block (lbl_804C97D0): two RGBA colors, then a
+/* Pending TEV color state block (gPendingTevState): two RGBA colors, then a
  * dirty flag at +0x5C that marks it for re-application. */
 typedef struct GxPendingTevState {
     unsigned char color0[4];
@@ -1307,8 +1307,8 @@ typedef struct GxPendingTevState {
     unsigned char dirty;
 } GxPendingTevState;
 /* Store the opaque RGB color into the pending TEV state's color1 slot (+4) and mark the block dirty. */ void gxSetPendingTevColor1(unsigned char r, unsigned char g, unsigned char b) {
-    extern char lbl_804C97D0[0x60];
-    GxPendingTevState *p = (GxPendingTevState *)&lbl_804C97D0;
+    extern char gPendingTevState[0x60];
+    GxPendingTevState *p = (GxPendingTevState *)&gPendingTevState;
     p->color1[0] = r;
     p->color1[1] = g;
     p->color1[2] = b;
@@ -1316,27 +1316,27 @@ typedef struct GxPendingTevState {
     p->dirty = 1;
 }
 /* Counterpart of gxSetPendingTevColor1: stores RGB into the pending TEV state's color0 slot with alpha 0 and marks it dirty (setLightAmbientColor forwards here) */ void gxSetPendingTevColor0(unsigned char r, unsigned char g, unsigned char b) {
-    extern char lbl_804C97D0[0x60];
-    lbl_804C97D0[0] = r;
-    lbl_804C97D0[1] = g;
-    lbl_804C97D0[2] = b;
-    lbl_804C97D0[3] = 0;
-    lbl_804C97D0[0x5C] = 1;
+    extern char gPendingTevState[0x60];
+    gPendingTevState[0] = r;
+    gPendingTevState[1] = g;
+    gPendingTevState[2] = b;
+    gPendingTevState[3] = 0;
+    gPendingTevState[0x5C] = 1;
 }
 #pragma scheduling generic
 void gxSetDefaultLightDirection(float *p, float v) {
-    extern char lbl_804C97D0[0x60];
+    extern char gPendingTevState[0x60];
     float z, y, x;
     float *out;
     x = p[0];
-    out = (float *)lbl_804C97D0;
+    out = (float *)gPendingTevState;
     y = p[1];
     z = p[2];
     out[3] = x;
     out[4] = y;
     out[5] = z;
     out[6] = v;
-    lbl_804C97D0[0x5C] = 1;
+    gPendingTevState[0x5C] = 1;
 }
 void gxApplyPendingClear(void);
 #pragma push
@@ -1468,7 +1468,7 @@ extern void gxLoadDefaultIndTexMtx(void);
 #pragma opt_lifetimes on
 /** Allocates the next transform record (0x4C bytes) from gGxRecordTable: copies the
  * 12-float view matrix from `matrix`, snapshots the current default-light state block
- * (lbl_804C97D0), and returns the 1-based handle, or 0 when the 0x800-entry table is
+ * (gPendingTevState), and returns the 1-based handle, or 0 when the 0x800-entry table is
  * full; gxApplyTransformRecord later writes the record back into gViewMtx and the
  * light block. */
 int gxAllocTransformRecord(const void *matrix)
@@ -1524,7 +1524,7 @@ int gxAllocTransformRecord(const void *matrix)
   slot = src[11];
   *((unsigned int *) (out + 40)) = b;
   *((unsigned int *) (out + 44)) = slot;
-  lightState = ((unsigned char *) (&lbl_804C97D0)) - 1;
+  lightState = ((unsigned char *) (&gPendingTevState)) - 1;
   out[0x30] = *(++lightState);
   out[0x31] = lightState[1];
   out[0x32] = lightState[2];
@@ -1572,7 +1572,7 @@ void gxApplyTransformRecord(int arg0)
     };
     struct GxRec *rec = ((struct GxRec *) gGxRecordTable) + (arg0 - 1);
     struct GxXform *dst = (struct GxXform *) gViewMtx;
-    struct GxLightState *ls = (struct GxLightState *) (&lbl_804C97D0);
+    struct GxLightState *ls = (struct GxLightState *) (&gPendingTevState);
     unsigned char *temp;
     dst->rot = rec->rot;
     dst->pos = rec->pos;
@@ -2317,7 +2317,7 @@ typedef struct ClearState_802D2218 {
 } ClearState_802D2218;
 static ClearState_802D2218 sClearState_802D2218;  /* gGxParams */
 static unsigned char sFogState_802D2218[0x20];    /* gGxFogState */
-static DefaultLight_802D18E8 sDefaultLight_802D18E8; /* lbl_804C97D0 */
+static DefaultLight_802D18E8 sDefaultLight_802D18E8; /* gPendingTevState */
 static unsigned char sBssGap_802D18E8[0x4A38 - 0x4180 - sizeof(DefaultLight_802D18E8)];
 static unsigned char sLightEntries_802D18E8[0x90];  /* lbl_804CA088: SceneLight_802D18E8[], 0x14 each */
 static unsigned char sLightObjs_802D18E8[8][0x40];  /* lbl_804CA118: GXLightObj[8] */
@@ -2820,7 +2820,7 @@ extern void (*gPipelineResetCallback)(void);
             alphaSrc[0] = GX_CA_TEXA;
             alphaCount = 1;
         }
-        if (((unsigned char *)&lbl_804C97D0)[8] < 0xFF) {
+        if (((unsigned char *)&gPendingTevState)[8] < 0xFF) {
             alphaSrc[alphaCount] = GX_CA_A0;
             alphaCount++;
         }
@@ -2975,11 +2975,11 @@ extern "C" void gxApplyRenderRequest(void) {
     gxApplyViewXform();
 }
 #pragma cplusplus reset
-extern char lbl_804C97D0[0x60];
+extern char gPendingTevState[0x60];
 #pragma small_data off
-__declspec(section ".rodata") extern char lbl_804C97D0[0x60];
+__declspec(section ".rodata") extern char gPendingTevState[0x60];
 /* Return the default light's direction vector (its float pos field at +0xC). */ void *gxGetDefaultLightDirection(void) {
-#define sDefaultLight lbl_804C97D0
+#define sDefaultLight gPendingTevState
     /* Return the default light's direction vector (its float pos field at +0xC). */
     return sDefaultLight + 0xC;
 #undef sDefaultLight
