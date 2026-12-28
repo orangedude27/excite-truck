@@ -2566,7 +2566,7 @@ typedef union GroundPoint {
 
 extern void updateStuckDriverState(void *);
 extern void fn_80198530(AIDriver *);
-/* Per-tick AI driver update, dispatched on the drive-state word at +0x210: state 0 computes the driving controls and applies the grounded body tilt, state 1 runs the transitional tick (releases the controls and applies the pending state at +0x214). */ void dispatchAIDriverState(void *driver) {
+/* Per-tick AI driver update, dispatched on the drive-state word at +0x210: state 0 computes the driving controls and applies the grounded body tilt, state 1 runs the stuck-recovery tick (updateStuckDriverState: reverse gear, push forces, and the transition back to the pending state at +0x214). */ void dispatchAIDriverState(void *driver) {
     /* Dispatch the controller's per-tick update based on its current state. */
     int state = *(int *)((char *)driver + 0x210);
     switch (state) {
