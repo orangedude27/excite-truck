@@ -4665,11 +4665,13 @@ extern "C" void testShapeNodeContact(void*, s32);
 extern "C" void Abend_Log(const char*, ...);
 extern "C" const char lbl_80333650[];
 #pragma scheduling on
-/* Dispatch collision handling by the 4-char shape tag at shapeNode+0x18; RAGD/POLY/RING are no-ops, GRUP forwards to its child at +0x17C, unknown tags log "Unsupported collision type". */ extern "C" void dispatchCollisionByShapeType(void* object, void* shapeNode) {
-    /* Dispatch collision handling by 4-byte shape type tag at shapeNode+0x18.
-     * Some types are no-ops; others call the corresponding shape handler.
-     * 'GRUP' forwards to its child shape pointer at shapeNode+0x17C.
-     * Unknown types report "Unsupported collision type" with the raw tag. */
+/* Object-path contact dispatch: switch on the 4-char tag at shapeNode+0x18.  FLSR aims
+   the shape's influence radius at `object`, SPHR tests a sphere node, BOX resolves a box
+   contact against `object` and GRUP resolves the same test against the child shape at
+   +0x17C, TUBE tests a tube; RAGD/POLY/RING do nothing here, and an unknown tag logs
+   "Unsupported collision type" with the raw tag.  This is the sibling, not the same
+   switch, of dispatchShapeContactByType. */
+extern "C" void dispatchCollisionByShapeType(void* object, void* shapeNode) {
     s32 shapeType = *(s32*)((u8*)shapeNode + 0x18);
     switch (shapeType) {
     case 'RAGD':
