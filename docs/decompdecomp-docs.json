@@ -2701,6 +2701,97 @@
     }
    }
   },
+  "path-followers-and-center-lines": {
+   "title": "Path followers and center lines",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/path-followers-and-center-lines.md",
+   "updated_at": 1798475245.840105,
+   "open_to_agents": true,
+   "sha256": "d6f17b91fb35cf7cd52f4f73be0443fc9bfb1868687b92c3fe5c04c82e5877b3",
+   "cites": {
+    "advancePathFollower": {
+     "code": "",
+     "matched": true
+    },
+    "clearPathUpdateFlag": {
+     "code": "",
+     "matched": true
+    },
+    "findPathStretch": {
+     "code": "",
+     "matched": true
+    },
+    "fn_801355C0": {
+     "code": "",
+     "matched": false
+    },
+    "fn_80136068": {
+     "code": "",
+     "matched": false
+    },
+    "fn_801365C4": {
+     "code": "",
+     "matched": false
+    },
+    "getPathProgress": {
+     "code": "",
+     "matched": true
+    },
+    "initLineSampler": {
+     "code": "",
+     "matched": true
+    },
+    "initLineTimesBuffer": {
+     "code": "",
+     "matched": true
+    },
+    "pathFollowerStep": {
+     "code": "",
+     "matched": false
+    },
+    "restartPathFollower": {
+     "code": "",
+     "matched": true
+    },
+    "samplePathAhead": {
+     "code": "",
+     "matched": true
+    },
+    "samplePathAtDistance": {
+     "code": "",
+     "matched": true
+    },
+    "samplePathAtPackedPosition": {
+     "code": "",
+     "matched": true
+    },
+    "samplePathAtPoint": {
+     "code": "",
+     "matched": true
+    },
+    "samplePathNodeValue": {
+     "code": "",
+     "matched": true
+    },
+    "setPathRightPerpendicular": {
+     "code": "",
+     "matched": true
+    },
+    "startPathFollower": {
+     "code": "",
+     "matched": true
+    },
+    "updatePathFollower": {
+     "code": "",
+     "matched": false
+    },
+    "vecPointsBackwardsAlongPath": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "ppcarch-revolution-sdk-processor-and-fp-register-accessors": {
    "title": "PPCArch: Revolution SDK processor and FP register accessors",
    "topic": "other",
