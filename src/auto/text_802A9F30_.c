@@ -211,7 +211,7 @@ extern float sTrailBurstMin;
 extern float sTrailBurstRange;
 extern float sRampDownRate;
 extern float sTrailFadeThreshold;
-extern float lbl_80564A28;
+extern float sDotThreshold;
 extern float lbl_80564A2C;
 extern float lbl_80564A30;
 extern float sWavePhaseStep;
@@ -330,7 +330,7 @@ void updateAirStreamTrail(void *arg0, void *arg1, float farg0) {
             }
         }
         ((void (*)(void *, void *, void *, void *))reconstructVectorFromProjections)(&v5C, (char *)arg1 + 0x40, arg1, (char *)arg1 + 0x18);
-        if (PSVECDotProduct(&v5C, &v5C) > lbl_80564A28) {
+        if (PSVECDotProduct(&v5C, &v5C) > sDotThreshold) {
             float dot;
             PSVECNormalize(&v5C, &v5C);
             dot = PSVECDotProduct(&v5C, (char *)arg1 + 0x18);
