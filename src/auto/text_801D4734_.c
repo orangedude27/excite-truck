@@ -2095,7 +2095,7 @@ int startSoundEffectAse(int element) {
 
 #pragma push
 #pragma scheduling 603
-void fn_801D6C68(void *arg0) {
+void updateSoundEffectASE(void *arg0) {
     s32 remaining;
     void *obj;
     f32 value;
