@@ -106,6 +106,21 @@ extern void freeRingAllocBlock(int);
  * through (0 unset, 1 ready, 2 running, 3 finished - see enum TimedEffectState). */
 typedef struct { char *typeInfo; int state; } AseElementHeader;
 typedef AseElementHeader UnkStruct_801D701C; /* older generated name for the same header */
+/* One "SoundEffect_ASE" element (vtable soundEffectASEVtable): a timed cue whose
+ * update() drives the Sound object held at +0x30 -- it waits "delay" frames from
+ * startTime, plays for "length" frames, then finishes. */
+typedef struct {
+    AseElementHeader header;      /* 0x00 typeInfo + state (enum TimedEffectState) */
+    int length;                   /* 0x08 how long to play, in frames */
+    int startTime;                /* 0x0C global frame tick stamped by startSoundEffectAse */
+    int delay;                    /* 0x10 frames to wait before driving the sound */
+    char pad14;                   /* 0x14 unused here */
+    unsigned char waitForLength;  /* 0x15 nonzero: keep running until length frames pass */
+    unsigned char forceVolume;    /* 0x16 nonzero: snap the sound's volume to 1.0 while playing */
+    char pad17[0x19];             /* 0x17-0x2F unused here */
+    void *sound;                  /* 0x30 the Sound object driven (volume float at +8,
+                                     playback flags at +0x49-+0x4D) */
+} SoundEffectAseElement;
 /* One "Text_ASE" subtitle cue: initTextASE constructs it, readTextASEParams reads its
  * parameters from the value file and triggerTextASE copies it into the on-screen
  * display buffer gTextDisplayBuffer when it is triggered. */
