@@ -354,7 +354,7 @@ extern void setFontTemplateWord(s32);
 extern void resetFontTemplateWord(void);
 extern void DrawList_saveViewport(void *, s32, s32, s32, s32);
 extern void DrawList_restoreViewport(void *, s32);
-extern s32 lbl_80558A98;
+extern s32 sCountdownLastNumber;
 extern s32 sScreenWidth, sScreenHeight;
 extern f32 gFloatThree, gFloatZeroPointZeroOne, gFloatZeroPointSeven;
 #pragma cplusplus on
@@ -401,7 +401,7 @@ extern "C" void drawRaceCountdown(void)
     if ((time > gFloatZeroPointZeroOne) && (time <= gFloatThree))
     {
       number = (count = (s32) ((f32) ceil(time)));
-      if (number != lbl_80558A98)
+      if (number != sCountdownLastNumber)
       {
         u8 *obj = (u8 *) gCountdownLowSound;
         obj[0x49] = 1;
@@ -430,7 +430,7 @@ extern "C" void drawRaceCountdown(void)
       f32 y;
       f32 temp;
       number = 0;
-      if (lbl_80558A98 != 0)
+      if (sCountdownLastNumber != 0)
       {
         u8 *obj = (u8 *) gCountdownHighSound;
         obj[0x49] = 1;
@@ -463,7 +463,7 @@ extern "C" void drawRaceCountdown(void)
 
     }
   }
-  lbl_80558A98 = number;
+  sCountdownLastNumber = number;
   if (saveDataObject)
   {
     p = ((ObjF4F0 *)saveDataObject)->lookup(strBase + 0x1B8);
@@ -590,7 +590,7 @@ void initUiModule(void) {
         gGlyphIndexTable[1] = 3;
         gGlyphIndexTable[2] = 7;
     }
-    lbl_80558A98 = -1;
+    sCountdownLastNumber = -1;
 }
 #pragma use_lmw_stmw on
 
