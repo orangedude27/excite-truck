@@ -399,8 +399,8 @@ void musicPreRaceUpdate(void) {
            temp_f1 = temp_f1 < temp_f0 ? temp_f1 : temp_f0;
            temp_f1 = temp_f1 > lbl_805632DC ? temp_f1 : lbl_805632DC;
            lbl_8055EE4C = temp_f1;
-           fn_8020C140();
-           fullVolume = lbl_805632F0;
+                       reapplyPreRaceTrackVolumes();
+            fullVolume = lbl_805632F0;
            selection = (s32)&sPreRaceTrackTable;
            i = 0;
            active = 1;
