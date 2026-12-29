@@ -102,7 +102,7 @@ extern "C" void addGlobalRingFire(void *);
 extern "C" void addManualFabricEntry(void *, void *);
 extern "C" void seqHeapInit(void *, void *, void *);
 extern "C" void registerWorldObject(void *);
-extern "C" void *fn_801FC12C(void *);
+extern "C" void *createBoxShape(void *);
 extern "C" void fn_801FC048(void *);
 extern "C" void spawnPolyvolEffect(void *);
 extern "C" void createRingShape(void *);
@@ -2859,7 +2859,7 @@ extern "C" void fn_801FB420(void *arg0, void *arg1) {
     {
         s32 vv = *(s32 *)(self + 0x15c) - 6;
         switch (vv) {
-        case 0: case 9: r24 = fn_801FC12C(self + 0x10c); break;
+        case 0: case 9: r24 = createBoxShape(self + 0x10c); break;
         case 8: r24 = ((FnPtr)fn_801FC048)(self + 0x10c); break;
         case 4: r24 = ((FnPtr)spawnPolyvolEffect)(self + 0x10c); break;
         case 3: r24 = ((FnPtr)createRingShape)(self + 0x10c); break;
@@ -3216,7 +3216,7 @@ extern u8 sBoxShapeVtable[], lbl_8033B55C[];
 extern "C" f64 mslSqrt(void);
 extern u8 sBoxShapeVtable[], lbl_3B55C[], lbl_8033B55C[];
 #pragma scheduling invalid_target
-extern "C" void *fn_801FC12C(void *__restrict arg0) {
+extern "C" void *createBoxShape(void *__restrict arg0) {
     struct SpawnBox {
         u8 pad[0x58];
         f32 sizeX;
