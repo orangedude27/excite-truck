@@ -111,7 +111,7 @@ extern float lbl_8055FC48;
 extern int lbl_8055FC70;
 extern void HomeMenu_drawUIAndFlush(void);
 extern void fn_802CC770(void);
-extern void fn_802CC60C(void);
+extern void resetTextureSlots(void);
 extern void HomeMenu_beginFrame(void);
 extern int gCurrentModelColor;
 extern void gxSetFogColor(unsigned char, unsigned char, unsigned char);
@@ -269,10 +269,10 @@ void DrawList_UnregisterCallbackAndShutdown(void) {
     mrModelEnd();
 }
 
-/* Prepare draw lists for a render frame: enter normal GX render mode, reset the 0x40 texture draw slots (fn_802CC60C) and register the GX draw-sync callback (HomeMenu_beginFrame); paired with the DrawList_shutdown teardown. */
+/* Prepare draw lists for a render frame: enter normal GX render mode, reset the 0x40 texture draw slots (resetTextureSlots) and register the GX draw-sync callback (HomeMenu_beginFrame); paired with the DrawList_shutdown teardown. */
 /* Begins a draw-list frame: set the normal GX render mode, reset the texture draw slots, and register the GX draw-sync callback. */ void DrawList_beginFrame(void) {
     sRenderMode = RENDER_MODE_NORMAL;
-    fn_802CC60C();
+    resetTextureSlots();
     HomeMenu_beginFrame();
 }
 
