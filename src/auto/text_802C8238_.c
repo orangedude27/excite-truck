@@ -3,7 +3,6 @@
 
 extern void fn_8000D838(void *);
 __declspec(section ".sdata") extern unsigned char sDtorRecord_8055FC18;
-extern char gDisplayEntryPool[];
 #pragma push
 #pragma scheduling 603
 /* Static initialiser of the model-display unit: register its static-destructor
