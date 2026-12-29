@@ -19,7 +19,7 @@ typedef s32 (*UnkFunc)(s32);
 extern s32 gDebugViewMode;
 extern float gDebugTextureRefreshTimer;
 extern s32 gSelectedBrush;
-extern u8 lbl_8055FA58;
+extern u8 gBrushActivePrevFrame;
 extern s32 probeGroundFromScreenRay(void *, s32, s32, void *, s32, s32);
 extern void *DrawList_getCurrentMatrix(void);
 __declspec(section ".data") extern s32 lbl_804BE7D8;
@@ -1414,9 +1414,9 @@ __declspec(section ".sdata") extern float gTerrainRebuildTimer[];
 #pragma opt_propagation off
 void updateTerrainBrush(void) {
     f32 sp8[3];
-    s32 previous = lbl_8055FA58;
+    s32 previous = gBrushActivePrevFrame;
 
-    lbl_8055FA58 = 0;
+    gBrushActivePrevFrame = 0;
     if (((Struct804BFF80 *)&gDebugInputState)->str2[0] != 0)
         return;
     if (gSelectedBrush < 0)
@@ -1429,7 +1429,7 @@ void updateTerrainBrush(void) {
         return;
 
     if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 1) && (gDebugInputState[0] == 0 || previous != 0)) {
-        lbl_8055FA58 = 1;
+        gBrushActivePrevFrame = 1;
         if (((s32 (*)(void *))terrainRebuildTimerExpired)(sp8) == 0)
             return;
         gTerrainDirtyBounds[0] = 0x400;
