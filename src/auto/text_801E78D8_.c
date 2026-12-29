@@ -166,7 +166,7 @@ void resetSoundGroupCount(void) {
     initializeTrackGrf(scene); getContestSlotEntry(*(long *)(scene + 0x3e4)); openZoneResourceTable(); PumpSystemTasks();
     initObjectResourcesIfIdle(scene); fn_801E96D8(scene); ensureEBSceneContextLoaded(); buildScenePhysicsObjects(scene);
     PumpSystemTasks(); initGameSubsystems(scene); PumpSystemTasks(); initPhysicsModule(); PumpSystemTasks();
-    notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); fn_801EEE38(); mrModelWorldInitNoop(); PumpSystemTasks();
+    notifyClosestScoringEntries(); applyTrackSol(); PumpSystemTasks(); setupAllVehicleDashboards(); mrModelWorldInitNoop(); PumpSystemTasks();
     updateProgressMessage("Textures", lbl_80562DA8); initSceneMaterialsThunk(); PumpSystemTasks();
     fn_802023D4(); PumpSystemTasks(); dropProgressMessage("-WorldBeginCommon", 1);
     noopSceneLifecycleCallback(); initSplitScreenViewRegions(1); MRModel_SetMode(0); noopTerrainResetHook(); PumpSystemTasks();
@@ -439,15 +439,15 @@ void updateFrameData(void) {
     unsigned long idx;
     t0 = ((long long (*)())KERNEL_GetTimeUs)();
     obj = (char *)waitForPhysicsInit();
-    if (lbl_80562DB4 < ((*(float *)obj) - sLastFrameTime)) g = ((*(float *)obj) - sLastFrameTime); else g = lbl_80562DB4;
-    if (g > lbl_80562DB8) g = lbl_80562DB8; else g = g;
+    if (!(lbl_80562DB4 < ((*(float *)obj) - sLastFrameTime))) g = lbl_80562DB4; else g = ((*(float *)obj) - sLastFrameTime);
+    if (!(g > lbl_80562DB8)) g = g; else g = lbl_80562DB8;
     h = (float)(double)g;
-    if (h > lbl_80562DBC) h = lbl_80562DBC; else h = h;
+    if (!(h > lbl_80562DBC)) h = h; else h = lbl_80562DBC;
     sDeltaTimeSeconds = h;
     temp2 = (float *)obj;
     sLastFrameTime = *temp2;
     playerFrameData = temp2;
-    if ((long)sRacerCount != *(long *)(obj + 0x394)) {
+    if (*(long *)(obj + 0x394) != (long)sRacerCount) {
         initSplitScreenViewRegions();
         sRacerCount = (void *)*(long *)(obj + 0x394);
     }
@@ -477,8 +477,8 @@ void updateFrameData(void) {
     }
     for (i = 0; i < lbl_8055EB38; i++)
         updateWorldObject(((long *)lbl_8055EB40)[i], (char *)playerFrameData + 0x2ee8);
-    for (j = 0, i = 0; i < (long)getRealCarRecordCount(); i++, j += 0x38)
-        updateCarRecordLiveState(i, (char *)playerFrameData + j + 0x3a0);
+    for (i = 0; i < (long)getRealCarRecordCount(); i++)
+        updateCarRecordLiveState(i, (char *)playerFrameData + i * 0x38 + 0x3a0);
     noopPhysicsStub();
     beginParticleUpdatePassThunk();
     startupGameSubsystems();
@@ -1311,61 +1311,109 @@ extern void invalidateIndex(void *);
 extern void constructHeapVehicleRenderObject(void *, void *);
 extern void constructVehicleRenderObject(void *, void *);
 void fn_801E8F10(long arg0) {
-    register long *e;
-    volatile struct Loc78 loc;
-    volatile struct Ctx68 ctx;
-    struct Rec78 *p;
+    struct FullCtx {
+        long w0, w1;
+        unsigned char u08[0x10];
+        unsigned char pad[0x50];
+        struct Rec78 r;
+        long idx;
+        unsigned char tail[0x38];
+    };
+    long *e;
+    struct FullCtx ctx;
+    char *strBase;
+    char *base;
+    struct Rec78 * __restrict p;
     long i;
-    volatile long cnt;
     unsigned long res;
-    unsigned temp;
-#define X(n) loc.r.b##n = p->b##n;
-#define Y10 X(10) X(11) X(12) X(13) X(14) X(15) X(16) X(17) X(18) X(19)
-#define Y2 X(20) X(21) X(22) X(23) X(24) X(25) X(26) X(27) X(28) X(29)
-#define Y3 X(30) X(31) X(32) X(33) X(34) X(35) X(36) X(37) X(38) X(39)
-#define Y5 X(50) X(51) X(52) X(53) X(54) X(55) X(56) X(57) X(58) X(59)
-    WaitForNamedResource(lbl_80339BA0 + 0x178);
-    WaitForNamedResource(lbl_80339BA0 + 0x188);
-    temp = (unsigned)arg0 + 0x20;
-    cnt = temp;
-    Abend_Log(lbl_80339BA0 + 0x194, *(long *)(cnt + 0x3C0));
-    p = (struct Rec78 *)cnt;
-    for (i = 0; i < *(long *)(cnt + 0x3C0); p++, i++) {
-        sprintf(lbl_804881E8, lbl_80339BA0 + 0x1B0, i);
+    strBase = lbl_80339BA0;
+    WaitForNamedResource(strBase + 0x178);
+    WaitForNamedResource(strBase + 0x188);
+    base = (char *)arg0 + 0x20;
+    Abend_Log(strBase + 0x194, *(long *)(base + 0x3C0));
+    p = (struct Rec78 *)base;
+    for (i = 0; i < *(long *)(base + 0x3C0); p++, i++) {
+        sprintf(lbl_804881E8, strBase + 0x1B0, i);
         PumpSystemTasks();
         updateProgressMessage(lbl_804881E8, lbl_80562DA0);
-        X(1a)
-        X(1c) X(1d) X(1e) X(1f) Y2 Y3 X(40) X(41) X(42) X(43)
-        loc.r.tag = p->tag;
-        X(04) X(05) X(06) X(07) X(08) X(09) X(0a) X(0b) X(0c) X(0d) X(0e) X(0f) Y10
-        X(1b)
-        X(5c) X(5d) X(5e) X(5f) X(60) X(61) X(62) X(63)
-        loc.r.a64 = p->a64;
-        loc.r.a6c = p->a6c;
-        loc.r.a68 = p->a68;
-        loc.r.c70 = p->c70;
-        loc.r.a74 = p->a74;
-        X(44) X(45) X(46) X(47) X(48) X(49) X(4a) X(4b) X(4c) X(4d) X(4e) X(4f) Y5
-        loc.idx = (int)i;
-        e = (long *)getCarTypeMapEntry(loc.r.tag);
+        {
+            long t00 = p->tag;
+            unsigned int t04 = p->b04, t05 = p->b05, t06 = p->b06, t07 = p->b07;
+            unsigned int t08 = p->b08, t09 = p->b09, t0a = p->b0a, t0b = p->b0b;
+            unsigned int t0c = p->b0c, t0d = p->b0d, t0e = p->b0e, t0f = p->b0f;
+            unsigned int t10 = p->b10, t11 = p->b11, t12 = p->b12, t13 = p->b13;
+            unsigned int t14 = p->b14, t15 = p->b15, t16 = p->b16, t17 = p->b17;
+            unsigned int t18 = p->b18, t19 = p->b19, t1a = p->b1a, t1b = p->b1b;
+            unsigned int t1c = p->b1c, t1d = p->b1d, t1e = p->b1e, t1f = p->b1f;
+            unsigned int t20 = p->b20, t21 = p->b21, t22 = p->b22, t23 = p->b23;
+            unsigned int t24 = p->b24, t25 = p->b25, t26 = p->b26, t27 = p->b27;
+            unsigned int t28 = p->b28, t29 = p->b29, t2a = p->b2a, t2b = p->b2b;
+            unsigned int t2c = p->b2c, t2d = p->b2d, t2e = p->b2e, t2f = p->b2f;
+            unsigned int t30 = p->b30, t31 = p->b31, t32 = p->b32, t33 = p->b33;
+            unsigned int t34 = p->b34, t35 = p->b35, t36 = p->b36, t37 = p->b37;
+            unsigned int t38 = p->b38, t39 = p->b39, t3a = p->b3a, t3b = p->b3b;
+            unsigned int t3c = p->b3c, t3d = p->b3d, t3e = p->b3e, t3f = p->b3f;
+            unsigned int t40 = p->b40, t41 = p->b41, t42 = p->b42, t43 = p->b43;
+            ctx.r.tag = t00;
+            ctx.r.b04 = t04; ctx.r.b05 = t05; ctx.r.b06 = t06; ctx.r.b07 = t07;
+            ctx.r.b08 = t08; ctx.r.b09 = t09; ctx.r.b0a = t0a; ctx.r.b0b = t0b;
+            ctx.r.b0c = t0c; ctx.r.b0d = t0d; ctx.r.b0e = t0e; ctx.r.b0f = t0f;
+            ctx.r.b10 = t10; ctx.r.b11 = t11; ctx.r.b12 = t12; ctx.r.b13 = t13;
+            ctx.r.b14 = t14; ctx.r.b15 = t15; ctx.r.b16 = t16; ctx.r.b17 = t17;
+            ctx.r.b18 = t18; ctx.r.b19 = t19; ctx.r.b1a = t1a; ctx.r.b1b = t1b;
+            ctx.r.b1c = t1c; ctx.r.b1d = t1d; ctx.r.b1e = t1e; ctx.r.b1f = t1f;
+            ctx.r.b20 = t20; ctx.r.b21 = t21; ctx.r.b22 = t22; ctx.r.b23 = t23;
+            ctx.r.b24 = t24; ctx.r.b25 = t25; ctx.r.b26 = t26; ctx.r.b27 = t27;
+            ctx.r.b28 = t28; ctx.r.b29 = t29; ctx.r.b2a = t2a; ctx.r.b2b = t2b;
+            ctx.r.b2c = t2c; ctx.r.b2d = t2d; ctx.r.b2e = t2e; ctx.r.b2f = t2f;
+            ctx.r.b30 = t30; ctx.r.b31 = t31; ctx.r.b32 = t32; ctx.r.b33 = t33;
+            ctx.r.b34 = t34; ctx.r.b35 = t35; ctx.r.b36 = t36; ctx.r.b37 = t37;
+            ctx.r.b38 = t38; ctx.r.b39 = t39; ctx.r.b3a = t3a; ctx.r.b3b = t3b;
+            ctx.r.b3c = t3c; ctx.r.b3d = t3d; ctx.r.b3e = t3e; ctx.r.b3f = t3f;
+            ctx.r.b40 = t40; ctx.r.b41 = t41; ctx.r.b42 = t42; ctx.r.b43 = t43;
+        }
+        {
+            unsigned int t44 = p->b44, t45 = p->b45, t46 = p->b46, t47 = p->b47;
+            unsigned int t48 = p->b48, t49 = p->b49, t4a = p->b4a, t4b = p->b4b;
+            unsigned int t4c = p->b4c, t4d = p->b4d, t4e = p->b4e, t4f = p->b4f;
+            unsigned int t50 = p->b50, t51 = p->b51, t52 = p->b52, t53 = p->b53;
+            unsigned int t54 = p->b54, t55 = p->b55, t56 = p->b56, t57 = p->b57;
+            unsigned int t58 = p->b58, t59 = p->b59, t5a = p->b5a, t5b = p->b5b;
+            unsigned int t5c = p->b5c, t5d = p->b5d, t5e = p->b5e, t5f = p->b5f;
+            unsigned int t60 = p->b60, t61 = p->b61, t62 = p->b62, t63 = p->b63;
+            long t64 = p->a64, t68 = p->a68, t6c = p->a6c;
+            unsigned int t70 = p->c70;
+            long t74 = p->a74;
+            ctx.r.b44 = t44; ctx.r.b45 = t45; ctx.r.b46 = t46; ctx.r.b47 = t47;
+            ctx.r.b48 = t48; ctx.r.b49 = t49; ctx.r.b4a = t4a; ctx.r.b4b = t4b;
+            ctx.r.b4c = t4c; ctx.r.b4d = t4d; ctx.r.b4e = t4e; ctx.r.b4f = t4f;
+            ctx.r.b50 = t50; ctx.r.b51 = t51; ctx.r.b52 = t52; ctx.r.b53 = t53;
+            ctx.r.b54 = t54; ctx.r.b55 = t55; ctx.r.b56 = t56; ctx.r.b57 = t57;
+            ctx.r.b58 = t58; ctx.r.b59 = t59; ctx.r.b5a = t5a; ctx.r.b5b = t5b;
+            ctx.r.b5c = t5c; ctx.r.b5d = t5d; ctx.r.b5e = t5e; ctx.r.b5f = t5f;
+            ctx.r.b60 = t60; ctx.r.b61 = t61; ctx.r.b62 = t62; ctx.r.b63 = t63;
+            ctx.r.a64 = t64; ctx.r.a68 = t68; ctx.r.a6c = t6c;
+            ctx.r.c70 = t70;
+            ctx.r.a74 = t74;
+        }
+        ctx.idx = (int)i;
+        e = (long *)getCarTypeMapEntry(ctx.r.tag);
         ctx.w1 = e[2];
         ctx.w0 = e[0];
         memset((void *)ctx.pad, 0, 0x50);
         invalidateIndex((char *)&ctx + 0x58);
-        if (p->tag == 0x53) {
-            res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1C0);
+        switch (p->tag) {
+        case 0x53:
+            res = ((int (*)(int, void *))operatorNew)(0x4E4, strBase + 0x1C0);
             if (res) ((void (*)(int, void *, void *))constructHeapVehicleRenderObject)(res, (void *)&ctx, p);
-        } else {
-            res = ((int (*)(int, void *))operatorNew)(0x4E4, lbl_80339BA0 + 0x1D0);
+            break;
+        default:
+            res = ((int (*)(int, void *))operatorNew)(0x4E4, strBase + 0x1D0);
             if (res) ((void (*)(int, void *, void *))constructVehicleRenderObject)(res, (void *)&ctx, p);
+            break;
         }
         ((void (*)(void))registerWorldObject)();
     }
-#undef Y5
-#undef Y3
-#undef Y2
-#undef Y10
-#undef X
 }
 
 #pragma scheduling on

@@ -1612,7 +1612,7 @@ void MRModel_ReleaseModel(long);
 
 #pragma push
 #pragma scheduling 603
-long fn_801EEE38(void)
+long setupAllVehicleDashboards(void)
 {
   long *entries;
   long context;
