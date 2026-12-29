@@ -907,7 +907,7 @@ void shutdownRenderSystem(void) {
     register int byteOffset;
     register long index;
     destroyTreeShadowListPool(&gTreeShadowListPool);
-    destroyRoadObjectPool(&gRoadObjectPool);
+    destroyRoadObjectPool(&lbl_8055FA78);
     index = 0;
     byteOffset = 0;
     while (index < sEntryList.count) {
