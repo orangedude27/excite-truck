@@ -537,15 +537,15 @@ void initUiModule(void) {
     u8 *picture;
     s32 pictureIndex;
 
-    ((void (*)(s32))loadDashArrowModel)((s32)s_hlparrow_mod);
+        ((void (*)(s32))loadDashArrowModel)((s32)s_hlparrow_mod);
     ((void (*)(s32, s32))loadHudArtSets)((s32)sHudList0ArtName, (s32)sHudList1ArtName);
-((void (*)(s32))initCountdown)((s32)sCountdownArtName);
-((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)s_interlude_art, (s32)s_uifnt_gtx, (s32)s_uifnt_gtx);
-((void (*)(s32))loadHudIconArtSet)((s32)sHudIconArtName);
-((void (*)(s32))loadContinuePromptArtSet)((s32)sContinuePromptArtName);
-((void (*)(s32))openFrameArt)((s32)sFrameArtName);
-dashFont = loadFontTexture((s32)sDashFontName);
-saveDataObject = (UnkF22C *)createSaveObject((s32)sSaveDataFileName);
+    ((void (*)(s32))initCountdown)((s32)sCountdownArtName);
+    ((void (*)(s32, s32, s32))loadInterludeBannerResources)((s32)s_interlude_art, (s32)s_uifnt_gtx, (s32)s_uifnt_gtx);
+    ((void (*)(s32))loadHudIconArtSet)((s32)sHudIconArtName);
+    ((void (*)(s32))loadContinuePromptArtSet)((s32)sContinuePromptArtName);
+    ((void (*)(s32))openFrameArt)((s32)sFrameArtName);
+    dashFont = loadFontTexture((s32)sDashFontName);
+    saveDataObject = (UnkF22C *)createSaveObject((s32)sSaveDataFileName);
     driverCount = getRecordEntryCount();
     if (driverCount > 1) {
         artName = gMultiRowArtName;
