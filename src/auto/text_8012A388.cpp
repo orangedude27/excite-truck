@@ -1482,7 +1482,7 @@ extern "C" const char lbl_8032AF4C[];
 extern "C" const char lbl_8032AF0C[];
 extern "C" const char lbl_8032AEF4[];
 extern "C" const char lbl_8032AED4[];
-extern "C" const char lbl_8032AEB4[];
+extern "C" const char sReloadOpenFailMsg[];
 extern "C" u8 sTocExtSuffixA;
 #pragma push
 #pragma scheduling on
@@ -1578,7 +1578,7 @@ suffix_done_2:
                         Abend_Log(lbl_8032AED4, filename);
                     }
                     closeFileHandle(&tocHandle);
-                } else Abend_Log(lbl_8032AEB4, filename);
+                } else Abend_Log(sReloadOpenFailMsg, filename);
             } while (fileFindNext(searchHandle, filename, 0x80) != 0);
             FileFind_Close(searchHandle);
         }
