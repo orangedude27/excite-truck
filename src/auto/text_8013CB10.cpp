@@ -1241,12 +1241,26 @@ static inline TVec2 TVec2MulAdd8013E054(const TVec2 &base, const TVec2 &dir, f32
     r.y = base.y + dir.y * s;
     return r;
 }
-#pragma push
-#pragma dont_inline off
 struct TVec2Arr {
-    f32 v[2];
+    union {
+        struct { f32 x, y; };
+        f32 v[2];
+    };
 };
-#pragma pop
+struct TVec2F64 {
+    union {
+        f64 d;
+        struct { f32 x, y; };
+    };
+};
+class TObjFn8013E054F64 {
+public:
+    virtual void d0(); virtual u8 vC(const char *); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6();
+    virtual f32 v24(const char *);
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12();
+    virtual TVec2F64 v3C(const char *);
+};
 class TObjFn8013E054Arr {
 public:
     virtual void d0(); virtual u8 vC(const char *); virtual void d2(); virtual void d3();
