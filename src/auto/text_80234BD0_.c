@@ -15,7 +15,7 @@ typedef struct {
     int storage[16];
 } StaticList16;
 
-int lbl_80497F08[3] = {0};
+int sFontObj1DtorLink[3] = {0};
 static StaticList48 sObj1 = {0};
 static int sDtorLink2[3] = {0};
 static StaticList16 sObj2 = {0};
@@ -45,7 +45,7 @@ void __register_global_object(void *, void (*)(void), void *);
     savedFontTemplateWord = 0xFF000000;
     sObj1.capacity = 0x30;
     sObj1.count = 0;
-    __register_global_object(&sObj1, clearAndFreeStaticObject, lbl_80497F08);
+    __register_global_object(&sObj1, clearAndFreeStaticObject, sFontObj1DtorLink);
 
     sObj2.data = sObj2.storage;
     sObj2.count = 0;
