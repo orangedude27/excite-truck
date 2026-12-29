@@ -391,7 +391,7 @@ extern void UiGroup_ProcessKey(void *,u16);
     }
     if (savedFrameState == (s32)sUiFrameState) {
         if ((s32)sUiFadeActive == 0) renderUiFrame();
-        fn_802E97B4();
+        fn_802E97B4_PLACEHOLDER();
     }
 }
 
@@ -558,7 +558,7 @@ s32 fn_802168F0(void *arg0) {
     f32 sp[2];
     s32 sp8;
     void *prev;
-    f32 f28, f29, f30, f31, f2;
+    f32 f29, f28, f31, f30, f2;
     s32 flag;
     s32 gt;
     s32 old = sUiFrameState;
@@ -582,35 +582,32 @@ s32 fn_802168F0(void *arg0) {
     UiGroup_PointerMove(sPrimaryUiGroup, sPointerScreenX, sPointerScreenY);
     updateFrameDeltaTime();
     updateFrameDeltaTime();
-    f2 = sp[0] > lbl_80563484 ? sp[0] : lbl_80563484;
-    f28 = lbl_80563468;
-    f29 = f28 / f2;
-    f30 = lbl_80563468;
-    f28 = (f32)__fabs(sp[0]) <= s_floatEpsilon ? f28 : lbl_80563458;
+    f2 = sp[0] > 0.01f ? sp[0] : 0.01f;
+    f29 = 1.0f / f2;
+    f28 = (f32)__fabs(sp[0]) <= s_floatEpsilon ? 1.0f : 0.0f;
     flag = 0;
     lbl_8055EF94 = f28;
-    f31 = lbl_80563488;
     while (sUiFadeActive == 0) {
         updateTimerState();
         if (sPrimaryUiGroup != 0) {
             void (*cb)(void *) = *(void (**)(void *))((u8 *)sPrimaryUiGroup + 0x434);
             if (cb != 0) cb(sPrimaryUiGroup);
-            if (f28 < f30) {
+            if (f28 < 1.0f) {
                 UiGroup_Notify(sPrimaryUiGroup, 1, sp, f28);
             } else {
                 if (flag == 0) {
                     flag = 1;
                     updateUiAnimationClock(0);
                 }
-                UiGroup_Notify(sPrimaryUiGroup, 2, sp, lbl_80563468);
+                UiGroup_Notify(sPrimaryUiGroup, 2, sp, 1.0f);
             }
         }
-        if (f31 > f28) {
+        if (f28 < 0.65f) {
             while (isInputPending() != 0) readLatestKey();
         }
         runUiFrame();
         f28 += f29 * getFrameDeltaTime();
-        lbl_8055EF94 = f28 < f30 ? f28 : f30;
+        lbl_8055EF94 = f28 < 1.0f ? f28 : 1.0f;
         if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
             break;
@@ -619,31 +616,29 @@ s32 fn_802168F0(void *arg0) {
     getModeExitRequest();
     if (sUiFadeResult == -1) clearUiAnimeDirectionFlag();
     else setUiAnimeDirectionFlag();
-    UiGroup_Notify(arg0, 0, sp, lbl_80563458);
-    f2 = sp[1] > lbl_80563484 ? sp[1] : lbl_80563484;
-    f30 = lbl_80563468;
-    f31 = f30 / f2;
-    if ((f32)__fabs(sp[1]) <= s_floatEpsilon) f30 = lbl_80563458;
-    lbl_8055EF94 = f30;
+    UiGroup_Notify(arg0, 0, sp, 0.0f);
+    f2 = sp[1] > 0.01f ? sp[1] : 0.01f;
+    f28 = 1.0f / f2;
+    f29 = (f32)__fabs(sp[1]) <= s_floatEpsilon ? 0.0f : 1.0f;
+    lbl_8055EF94 = f29;
     if (*(u8 *)&lbl_8055EF99 == 0) playUiSound(4);
     else *(u8 *)&lbl_8055EF99 = 0;
-    f28 = lbl_80563458;
     for (;;) {
-        gt = f28 > f30;
-        f30 = gt ? f28 : f30;
-        lbl_8055EF94 = f30;
+        gt = 0.0f > f29;
+        f29 = gt ? 0.0f : f29;
+        lbl_8055EF94 = f29;
         if (getModeExitRequest() != 0) {
             sUiFadeResult = -1;
             break;
         }
-        if (sp[1] > f28) {
+        if (sp[1] > 0.0f) {
             updateTimerState();
-            if (sPrimaryUiGroup != 0) UiGroup_Notify(sPrimaryUiGroup, 3, sp, f30);
+            if (sPrimaryUiGroup != 0) UiGroup_Notify(sPrimaryUiGroup, 3, sp, f29);
         }
         updateAllUiGroups(1);
         renderUiFrame();
-        if (f28 == f30) break;
-        f30 -= f31 * getFrameDeltaTime();
+        if (0.0f == f29) break;
+        f29 -= f28 * getFrameDeltaTime();
         updateFrameDeltaTime();
     }
     renderThreeUiFrames();
