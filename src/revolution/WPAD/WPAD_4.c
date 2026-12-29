@@ -7329,60 +7329,86 @@ void fn_800678DC(s32 chan, u8 *data)
     OSRestoreInterrupts(irqState);
 }
 
-/* Handler for HID input report 0x3F, the second of the two reports the extended DPD
- * format sends: it fills accY, the remaining accZ bits and DPD objects 2 and 3. */
-void decodeInputReport3f(s32 chan, u8 *data)
+/**
+ * Handler for HID input report 0x3F, the second of the two reports the extended DPD
+ * format (WPAD_FMT_BTN_ACC_DPD_EXTENDED) sends for a single sample: it decodes accY,
+ * the remaining accZ bits and DPD objects 2 and 3 into the channel's back receive
+ * buffer, which report 0x3E has already filled with accX and objects 0 and 1.
+ *
+ * Only the first of the two reports clears the status buffer, so each keeps the other's
+ * fields. The report that arrives second publishes the sample: with interrupts off it
+ * records that 0x3F was received, and once both halves are in it subtracts the
+ * accelerometer zero-g offset from accZ, flips to the other receive buffer and clears
+ * the per-channel flags again.
+ *
+ * Report bytes: +1 status (bit 7: extension unplugged) and the button bits' high half,
+ * +2 buttons, +3..+5 the accelerometer high bytes, then two IR objects of three bytes
+ * each (x, y and the byte holding both low x/y bit pairs plus the object radius) at
+ * +4 and +13; +11..+12 carry the first object's pixel pair.
+ */
+void decodeInputReport3f(s32 chan, u8* report)
 {
+    /* View of the control-block fields this decoder touches. */
     typedef struct {
         u8 _head[0xA0];
-        u8 rxBufs[2][RX_BUFFER_SIZE];
+        u8 rxBufs[2][RX_BUFFER_SIZE]; /* 0xA0 decoded reports, double buffered */
         u8 _gap160[0x788 - 0x160];
-        u32 extDisconnected;
+        u32 extDisconnected;          /* 0x788 cleared for every accepted report */
         u8 _gap78C[0x7B4 - 0x78C];
-        s16 accX0g;
-        s16 accY0g;
-        s16 accZ0g;
+        s16 accX0g;                   /* 0x7B4 accelerometer zero-g point */
+        s16 accY0g;                   /* 0x7B6 */
+        s16 accZ0g;                   /* 0x7B8 subtracted once the sample is complete */
         u8 _gap7BA[0x7F8 - 0x7BA];
-        u32 dataFormat;
-        s32 status;
+        u32 dataFormat;               /* 0x7F8 WPADDataFormat the remote is set to */
+        s32 status;                   /* 0x7FC WPADResult of the last read */
         u8 _gap800;
-        u8 extType;
+        u8 extType;                   /* 0x801 WPADDeviceType of the attached extension */
         u8 _gap802[0x806 - 0x802];
-        u8 rxBufIndex;
+        u8 rxBufIndex;                /* 0x806 which rxBufs[] holds the last report */
     } CBView;
 
-    WPADCB *pCB;
-    volatile u8 *pBuf;
-    CBView *cb;
-    WPADStatusEx *pStatus;
+    WPADCB* pCb;
+    volatile u8* pStatusBuf;
+    CBView* pInfo;
+    WPADStatusEx* pStatus;
     u32 i;
     BOOL irqState;
-    u8 *report = data;
 
-    pCB = gWPADCBs[(u8)chan];
-    cb = (CBView *)pCB;
-    pBuf = (volatile u8 *)pCB->rxBufs[cb->rxBufIndex];
+    pCb = gWPADCBs[(u8)chan];
+    pInfo = (CBView*)pCb;
+    /* Decode into the buffer the application is not reading; the first report of a
+     * sample has already cleared it. */
+    pStatusBuf = (volatile u8*)pCb->rxBufs[pInfo->rxBufIndex];
     if (sReport3eReceived[chan] == 0 && sReport3fReceived[chan] == 0) {
         for (i = 0; i < RX_BUFFER_SIZE; i++) {
-            pBuf[i] = 0;
+            pStatusBuf[i] = 0;
         }
     }
-    pStatus = (WPADStatusEx *)pBuf;
+    pStatus = (WPADStatusEx*)pStatusBuf;
     pStatus->button = ((u16)report[1] | ((u16)report[2] << 8)) & WPAD_BUTTON_CORE_ALL;
-    if (cb->dataFormat == 0 || cb->dataFormat == 1 || cb->dataFormat == 9) {
-        pStatus->err = cb->status;
-    } else if (cb->status == WPAD_ERR_OK) {
+    if (pInfo->dataFormat == WPAD_FMT_CORE_BTN || pInfo->dataFormat == WPAD_FMT_CORE_BTN_ACC ||
+        pInfo->dataFormat == WPAD_FMT_BTN_ACC_DPD_EXTENDED) {
+        pStatus->err = pInfo->status;
+    } else if (pInfo->status == WPAD_ERR_OK) {
         pStatus->err = WPAD_ERR_INVALID;
     }
-    pStatus->dev = cb->extType;
-    cb->extDisconnected = 0;
-    pStatus->accY = (s16)((s16)((s16)((s16)((s16)report[3] << 2) & (s16)0xFFFC) | (s16)((s16)(u16)(report[1] >> 6) & (s16)0x0002)) - cb->accY0g);
+    pStatus->dev = pInfo->extType;
+    pInfo->extDisconnected = 0;
+    /* Report 0x3E carried accX; this one carries accY and the high accZ bits, which are
+     * ORed into the accZ the first report decoded. Bit 7 of +1 and bits 4-5 of +2 hold
+     * the low bits of the three accelerometer axes. */
+    pStatus->accY = (s16)((s16)((s16)((s16)((s16)report[3] << 2) & (s16)0xFFFC) | (s16)((s16)(u16)(report[1] >> 6) & (s16)0x0002)) - pInfo->accY0g);
     pStatus->accZ |= (s16)((s16)((s16)((s16)report[2] >> 1) & (s16)0x0030) | (s16)((s16)(u16)(report[1] >> 3) & (s16)0x000C));
 
+    /* First IR object of this report (DPD object 2). A radius of 0 or a position on the
+     * edge of the sensor's field means the camera saw nothing there; otherwise the
+     * radius gives the object's area through pi. */
     pStatus->obj[2].x = (s16)((s16)((u16)report[4] & 0xFF) | (u16)((u16)(report[6] & 0x30) << 4));
     pStatus->obj[2].y = (s16)(WPAD_MAX_DPD_Y - (s16)((s16)(((u16)(report[5])) & 0xFF) | (u16)(((u16)(report[6] & 0xC0)) << 2)));
     pStatus->exp[2].pixel = (u16)(((s16)((s16)(((u16)(report[11]) << 8) & 0xFF00) | (u16)(report[12] & 0xFF))) * 64);
     pStatus->exp[2].radius = (s8)((report[6] & 0x0f));
+    /* Brightness ranges: 0xFF marks an unused side, and the y ranges are mirrored
+     * because the sensor's origin is at the top of the field. */
     pStatus->exp[2].range_x1 = (s16)(((s8)(report[7]) == -1) ? 0 : report[7]);
     pStatus->exp[2].range_y1 = (s16)(((s8)(report[8]) == -1) ? 0 : report[8]);
     pStatus->exp[2].range_x2 = (s16)(((s8)(report[9]) == -1) ? 0 : report[9]);
@@ -7401,6 +7427,7 @@ void decodeInputReport3f(s32 chan, u8 *data)
     }
     pStatus->obj[2].traceId = 2;
 
+    /* Second IR object of this report (DPD object 3), three bytes at +13. */
     pStatus->obj[3].x = (s16)(u16)report[13] | ((report[15] << 4) & 0x300);
     pStatus->obj[3].y = WPAD_MAX_DPD_Y - (s16)((s16)(u16)report[14] | ((report[15] << 2) & 0x300));
     pStatus->exp[3].pixel = (u16)((((s16)((report[20] << 8) & 0xFF00)) | report[21]) << 6) & 0xFFC0;
@@ -7423,11 +7450,12 @@ void decodeInputReport3f(s32 chan, u8 *data)
     }
     pStatus->obj[3].traceId = 3;
 
+    /* Publish the sample if report 0x3E has already been decoded into the buffer. */
     irqState = OSDisableInterrupts();
     sReport3fReceived[chan] = 1;
     if (sReport3eReceived[chan] != 0 && sReport3fReceived[chan] != 0) {
-        pStatus->accZ -= cb->accZ0g;
-        cb->rxBufIndex = (u8)((u32)__cntlzw(cb->rxBufIndex) >> 5);
+        pStatus->accZ -= pInfo->accZ0g;
+        pInfo->rxBufIndex = (u8)((u32)__cntlzw(pInfo->rxBufIndex) >> 5);
         sReport3fReceived[chan] = 0;
         sReport3eReceived[chan] = 0;
     }
