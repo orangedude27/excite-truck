@@ -2087,10 +2087,13 @@ extern "C" void teardownResourceSet(s32 arg0) {
     }
 }
 #pragma pop
-void copyRst0Header(u32 * __restrict arg0, u32 * __restrict arg1) {
-    struct Copy48 { s32 m[12]; };
-    *(struct Copy48 *)arg0 = *(const struct Copy48 *)arg1;
-    arg0[12] = arg1[12];
+/* Copy a load request's cached 0x34-byte RST0 header (dst) from the just-read stream
+   buffer (src), 12 words at a time plus the trailing word; the caller byte-swaps dst
+   in place afterwards. Used when an async set-load request finishes its stream read. */
+void copyRst0Header(u32 * __restrict dst, u32 * __restrict src) {
+    struct HeaderWords { s32 m[12]; };
+    *(struct HeaderWords *)dst = *(const struct HeaderWords *)src;
+    dst[12] = src[12];
 }
 #pragma pop
 /* Readiness gate tested by advanceResourceSetLoad for a load request in state 2
