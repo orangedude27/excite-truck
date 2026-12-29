@@ -652,7 +652,7 @@ extern "C" s32 NANDGetCurrentDir(char *);
 struct Fn800B94ECInitArgs { s32 initialized; s32 mode; void *callback; };
 extern "C" char s_nandCurrentDir[];
 extern "C" s32 VFiPFSD_lread(s32, s32, s32, s32, s32 *);
-extern "C" const char lbl_8031B190[];
+extern "C" const char sPrfile2GetTaskIdErr[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" s32 unmountDriveChecked(s8);
 extern "C" s32 strNCmpWide(u16 *, u16 *, s32);
@@ -12669,7 +12669,7 @@ extern "C" s32 checkCardUnmountFail(s8 slot) {
 
 /* pfk_get_task_id: store the current OSThread handle in *outTaskId, or return an error code (-2 if null, -3 if no current thread). */
 extern "C" s32 getCurrentTaskId(s32 *outTaskId) {
-#define sErrInvalidParam lbl_8031B190
+#define sErrInvalidParam sPrfile2GetTaskIdErr
 #define sInfoFailedGetCurrentThread lbl_8031B1C0
     s32 currentThread;
 
@@ -12721,7 +12721,7 @@ extern "C" s32 pfkDeleteSemaphore(s32 semaphore) {
 extern "C" void OSReport(const char *, ...);
 extern "C" s32 OSWaitSemaphore(void *);
 extern "C" s32 unmountDriveChecked(s8);
-extern "C" const char lbl_8031B190[];
+extern "C" const char sPrfile2GetTaskIdErr[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" const char lbl_8031B24C[];
 #pragma dont_inline
@@ -13519,7 +13519,7 @@ extern "C" u8 lbl_802F31F8[];
 extern "C" s32 s_nandInitialized;
 extern "C" s32 NANDInit(void);
 extern "C" s32 NANDGetCurrentDir(char *);
-extern "C" const char lbl_8031B190[];
+extern "C" const char sPrfile2GetTaskIdErr[];
 extern "C" const char lbl_8031B1C0[];
 extern "C" s32 unmountDriveChecked(s8);
 extern "C" s32 initNandDevice(void *object, s32 value) {
