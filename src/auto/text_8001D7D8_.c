@@ -33,8 +33,8 @@ int getGradeIndex(char *gradeName) {
 
 /* Fill the grade-info block (current grade index and per-grade rank thresholds) from a grade record and return the block. */
 int *readGradeInfo(int *info, void *gradeRecord) {
-    extern void fn_8001D8B4(int *, void *);
-    fn_8001D8B4(info, gradeRecord);
+    extern void readGradeInfoFromRecord(int *, void *);
+    readGradeInfoFromRecord(info, gradeRecord);
     return info;
 }
 
@@ -45,7 +45,7 @@ int stricmp(const char *, const char *);
 #pragma opt_unroll_loops off
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void fn_8001D8B4(int *arg0, void *arg1) {
+extern "C" void readGradeInfoFromRecord(int *arg0, void *arg1) {
     struct GradeRecord {
         virtual void v0();
         virtual void v1();

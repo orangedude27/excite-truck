@@ -68,7 +68,7 @@ long getContestSlotCount(void);
 void *getContestSlotEntry(long);
 int stricmp(const char *, const char *);
 extern void Abend_Log(const char *, ...);
-extern void fn_8001D8B4(void *, long);
+extern void readGradeInfoFromRecord(void *, long);
 extern long isContestGradeRequirementMet(long);
 extern long hasContestRecord(long);
 extern long dispatchContestEventByName(long);
@@ -158,7 +158,7 @@ extern "C" unsigned char loadEventGoalEntry(char *goal, void *eventObj) {
                         gradeId = getDifficultyProperty(s3, *(long *)(goal + 0x30), contestId);
                         gradeInfo = (*(ContestObject **)(contestEntry + 0x20))->lookup(gradeId);
                         if ((((unsigned long)(-gradeInfo | gradeInfo)) >> 31) != 0) {
-                            fn_8001D8B4(goal + 0x14, (*(ContestObject **)(contestEntry + 0x20))->lookup(gradeId));
+                            readGradeInfoFromRecord(goal + 0x14, (*(ContestObject **)(contestEntry + 0x20))->lookup(gradeId));
                         } else {
                             Abend_Log(s4, contestName, gradeId);
                         }
@@ -1332,7 +1332,8 @@ void *initEventPathRegistry(void *registry, long context) {
     return registry;
 }
 
-#pragma scheduling priority
+#pragma push
+#pragma scheduling 750
 long destroyEventPathOracle(long arg0, long arg1) {
     unsigned long offset;
     long i;
@@ -1372,6 +1373,7 @@ long destroyEventPathOracle(long arg0, long arg1) {
     }
     return arg0;
 }
+#pragma pop
 /* Acquire the shared EventPathOracle (the career/challenge event path table):
  * build and initialize it on first use, otherwise just add a user. */
 void acquireEventPathOracle(long contestContext) {
