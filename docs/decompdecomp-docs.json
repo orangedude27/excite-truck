@@ -2116,13 +2116,21 @@
    "topic": "formats",
    "by": "api-deepseek-v4.1-flash-1017-6",
    "file": "docs/inline-layouts-tagged-descriptions-buildinlinelayout-and-the.md",
-   "updated_at": 1798540451.9901457,
+   "updated_at": 1798541222.3296852,
    "open_to_agents": true,
-   "sha256": "dd68a09db2309e1fd092b4c1cd3c57a9099e84b332bd32b5362a45121d9687aa",
+   "sha256": "b39b1d6883c440384517b5ab3014ecf2169524dd6edfc0be4cdc075d0618cde9",
    "cites": {
     "buildInlineLayout": {
      "code": "",
      "matched": true
+    },
+    "fn_802123B8": {
+     "code": "",
+     "matched": false
+    },
+    "fn_802141A0": {
+     "code": "",
+     "matched": false
     },
     "isDollarTagged": {
      "code": "",
