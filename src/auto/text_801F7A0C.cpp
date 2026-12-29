@@ -461,7 +461,7 @@ extern "C" s32 loadFrameFromRecord(void *arg0, void *arg1, s32 arg2)
 #pragma pop
 extern "C" s32 findDifficultyByName(void);
 extern "C" s32 getDifficultySceneType(void);
-extern "C" char lbl_8033AFB8[];
+extern "C" char gUnfloatFrame64Key[];
 extern "C" char lbl_8033AFC8[];
 #pragma scheduling invalid_target
 /* Initializes output frame record from the queried source object: if it has an "unfloat_frame64" entry, load the base 3x4 matrix and add the scaled 0x0C/0x10/0x14 offsets into 0x24/0x28/0x2C (scale from config+0x28); set frame+0x38 from the difficulty level (or the current scene type when absent); store the source object at frame+0x34. */ extern "C" void buildFloatFrame(void *config, void *frame, void *source) {
@@ -475,8 +475,8 @@ extern "C" char lbl_8033AFC8[];
         virtual void slot2();
         virtual void finish(const char *);
     };
-    if (((VTable *)source)->check(lbl_8033AFB8) != 0) {
-        ((s32 (*)(void *, void *, s32))loadFrameFromRecord)(frame, source, (s32)lbl_8033AFB8);
+    if (((VTable *)source)->check(gUnfloatFrame64Key) != 0) {
+        ((s32 (*)(void *, void *, s32))loadFrameFromRecord)(frame, source, (s32)gUnfloatFrame64Key);
         f32 scale = *(f32 *)((u8 *)config + 0x28);
         *(f32 *)((u8 *)frame + 0x24) =
             *(f32 *)((u8 *)frame + 0x24) + *(f32 *)((u8 *)frame + 0x0C) * scale;
