@@ -905,7 +905,13 @@ extern "C" f32 lbl_80564784;
 extern "C" f32 lbl_80564788;
 #pragma push
 #pragma cplusplus off
-void emitRadialDustRing(void *arg0, void *arg1) {
+/* Emits a rotating fan of dust puffs around an effect config's position (cfg +0),
+   gated per car index (cfg +0x28) by the last-emit time kept in the particle
+   system (system + idx*0x10 + 0x1C). Up to 4 rotation steps, scaled by the
+   density at cfg +0x24; each step emits four particles at +/-0.15 and +/-0.5
+   along the rotated axis, with velocity from cfg +0xC/+0x14 and lateral spread
+   from cfg +0x10. */
+void emitRadialDustRing(void *system, void *cfg) {
     struct Vec3 { f32 x, y, z; };
     f32 now;
     s32 count;
@@ -913,10 +919,10 @@ void emitRadialDustRing(void *arg0, void *arg1) {
     s32 idx;
     now = getGameTimeSeconds();
     count = 4;
-    c = (s32)(0.0125f * *(f32 *)((char *)arg1 + 0x24));
+    c = (s32)(0.0125f * *(f32 *)((char *)cfg + 0x24));
     if (c < count) count = c;
-    idx = *(s32 *)((char *)arg1 + 0x28);
-    if (idx >= 0 && count > 0 && 0.01f + *(f32 *)((char *)arg0 + (idx << 4) + 0x1C) < now) {
+    idx = *(s32 *)((char *)cfg + 0x28);
+    if (idx >= 0 && count > 0 && 0.01f + *(f32 *)((char *)system + (idx << 4) + 0x1C) < now) {
         f32 mat[9];
         f32 rot[9];
         f32 vel[3];
@@ -933,10 +939,10 @@ void emitRadialDustRing(void *arg0, void *arg1) {
 
         GetCarSnapshot(idx);
 
-        spread = 0.5f * (f32)__fabs(*(f32 *)((char *)arg1 + 0x10));
-        m3 = *(f32 *)((char *)arg1 + 0x18);
-        m4 = *(f32 *)((char *)arg1 + 0x1C);
-        m5 = *(f32 *)((char *)arg1 + 0x20);
+        spread = 0.5f * (f32)__fabs(*(f32 *)((char *)cfg + 0x10));
+        m3 = *(f32 *)((char *)cfg + 0x18);
+        m4 = *(f32 *)((char *)cfg + 0x1C);
+        m5 = *(f32 *)((char *)cfg + 0x20);
         z = 0.0f;
         o = 1.0f;
         mat[3] = m3;
@@ -952,12 +958,12 @@ void emitRadialDustRing(void *arg0, void *arg1) {
         cs = (f32)cos(3.1415927f / (f32)count);
         sn = (f32)sin(3.1415927f / (f32)count);
         {
-            f32 vz = 0.5f * *(f32 *)((char *)arg1 + 0x14);
-            f32 vx = 0.5f * *(f32 *)((char *)arg1 + 0xC);
+            f32 vz = 0.5f * *(f32 *)((char *)cfg + 0x14);
+            f32 vx = 0.5f * *(f32 *)((char *)cfg + 0xC);
             f32 z0 = 0.0f;
             f32 o1 = 1.0f;
             f32 nsn = -sn;
-            pos = *(struct Vec3 *)arg1;
+            pos = *(struct Vec3 *)cfg;
             rot[0] = cs; rot[1] = z0; rot[2] = nsn;
             rot[3] = z0; rot[4] = o1; rot[5] = z0;
             rot[6] = sn; rot[7] = z0; rot[8] = cs;
@@ -977,26 +983,26 @@ void emitRadialDustRing(void *arg0, void *arg1) {
             p[0] = pos.x + mat[0] * 0.15f;
             p[1] = pos.y + mat[1] * 0.15f;
             p[2] = pos.z + mat[2] * 0.15f;
-            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v1);
+            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)system + 0xC), p, v1);
 
             p[0] = pos.x + mat[0] * 0.5f;
             p[1] = pos.y + mat[1] * 0.5f;
             p[2] = pos.z + mat[2] * 0.5f;
-            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v1);
+            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)system + 0xC), p, v1);
 
             p[0] = pos.x + mat[0] * (-0.15f);
             p[1] = pos.y + mat[1] * (-0.15f);
             p[2] = pos.z + mat[2] * (-0.15f);
-            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v2);
+            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)system + 0xC), p, v2);
 
             p[0] = pos.x + mat[0] * (-0.5f);
             p[1] = pos.y + mat[1] * (-0.5f);
             p[2] = pos.z + mat[2] * (-0.5f);
-            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)arg0 + 0xC), p, v2);
+            ((void (*)(void *, f32 *, f32 *))emitEffectEntryFullSpread)(*(void **)((char *)system + 0xC), p, v2);
 
             mulMat33_802A2434(mat, mat, pRot);
         }
-        *(f32 *)((char *)arg0 + (*(s32 *)((char *)arg1 + 0x28) << 4) + 0x1C) = now;
+        *(f32 *)((char *)system + (*(s32 *)((char *)cfg + 0x28) << 4) + 0x1C) = now;
     }
 }
 #pragma pop
