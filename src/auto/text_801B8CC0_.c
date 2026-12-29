@@ -299,17 +299,21 @@ extern "C" char lbl_803369A0[]; /* "trailer: can't find \"%s\" in %s" */
 extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma push
 #pragma scheduling on
-extern "C" void getModelNodeWorldPos(Vec *arg0, int arg1, int *arg2, Vec arg3) {
-    *arg0 = arg3;
-    if (hasMRJTItem(arg1, (int)arg2) != 0) {
-        void *p = createModelHandle(arg1, (int)arg2, -1);
+/* Write the world-space position of the named node (e.g. "hitch") of `model` into
+   *outPos; if the model has no such node, log a trailer error and keep the
+   caller's fallback position. */
+extern "C" void getModelNodeWorldPos(Vec *outPos, int model, int *nodeName, Vec fallback) {
+    *outPos = fallback;
+    if (hasMRJTItem(model, (int)nodeName) != 0) {
+        void *p = createModelHandle(model, (int)nodeName, -1);
         if (p != 0) {
-            getNodeWorldTranslation(arg0, p);
+            getNodeWorldTranslation(outPos, p);
             destroyModelHandle(p);
         }
     } else {
-        int result = MRModel_GetResourceName(arg1);
-        Abend_Log(lbl_803369A0, (int)arg2, result);
+        int result = MRModel_GetResourceName(model);
+        /* "trailer: can't find \"%s\" in %s" */
+        Abend_Log(lbl_803369A0, (int)nodeName, result);
     }
 }
 #pragma pop
