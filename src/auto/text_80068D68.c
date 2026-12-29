@@ -2908,20 +2908,19 @@ void wudRegisterDevice(void) {
         u16 dl_len;
         u8 *dsc_list;
     };
-    u8 *base = gWudStringTable;
     u8 *control = wudCB;
     u8 *info = (u8 *)((void *(*)(void))WUDiGetDevInfo)();
     u8 status;
     BOOL interrupt;
     u8 state;
-    volatile struct WudDscp dscp;
+    struct WudDscp dscp;
     f64 argData;
     status = BTA_DmAddDevice(info + 0x40, info + 0x46, 0, 0);
-    debugPrint((const char *)(base + 0x5D8), status);
-    if (memcmp(info, base + 0x1A0, 0x10) == 0) {
+    debugPrint(s_wudRegFmt1, status);
+    if (memcmp(info, s_wudRegCntName, 0x10) == 0) {
         dscp.dl_len = 0xD9;
-        dscp.dsc_list = base;
-        debugPrint((const char *)(base + 0x5F0));
+        dscp.dsc_list = s_wudRegHidDesc;
+        debugPrint(s_wudRegFmt2);
         argData = *(f64 *)&dscp;
         BTA_HhAddDev(info + 0x40, *(u16 *)(info + 0x5E), info[0x57], info[0x58], &argData);
     }
