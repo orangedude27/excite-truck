@@ -3,11 +3,11 @@
 
 #pragma push
 #pragma small_data off
-extern char lbl_804A433C[];
+extern char gTeamRegistryBlock[];
 #pragma pop
 /* Global registry list of (key, value) entries, searched by key; its entries are
  * the TeamEntry records described in text_802A7BE8_.c. */
-#define gTeamRegistry lbl_804A433C
+#define gTeamRegistry gTeamRegistryBlock
 extern void *findRegistryEntryByKey(void *, void *);
 #pragma push
 #pragma small_data off

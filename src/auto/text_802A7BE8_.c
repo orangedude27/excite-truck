@@ -165,7 +165,7 @@ struct CarObject {
     u16 flags;                  /* 0x6E */
 };
 
-/* One entry of the global list lookupRegistryEntry searches by key (lbl_804A433C):
+/* One entry of the global list lookupRegistryEntry searches by key (gTeamRegistryBlock):
    isTeamModeEnabled asks about its 0xF0, getLinkedOtherTeamId answers its 0xF8 when that is
    set, and isLinkedTeamRegistered looks its 0xE8 up in the same list. */
 struct TeamEntry {
