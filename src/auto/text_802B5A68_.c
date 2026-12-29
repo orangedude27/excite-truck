@@ -2013,7 +2013,7 @@ void fn_802B83CC(void)
           callbackState = (DebugViewerInputState *) (&gDebugInputState);
           if (actionEntry->action(difference, ((DebugViewerInputState *) (&gDebugInputState))->str1) != 0)
     {
-      *((Struct804BFF80_Entry *) (&callbackState->unk54)) = *((Struct804BFF80_Entry *) (&gDebugInputState));
+              *((DebugViewerStateHead *) (&callbackState->unk54)) = *((DebugViewerStateHead *) (&gDebugInputState));
     }
     return;
   }
