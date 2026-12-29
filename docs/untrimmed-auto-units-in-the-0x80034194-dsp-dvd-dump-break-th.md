@@ -11,35 +11,44 @@ define every dump symbol twice. A `tidy_file` cleanup of either file was rejecte
 `multiply-defined` link errors (`fn_80035C64`, `__DVDHandleFatalCommandResult`,
 `__DVDHandleDriveError`, `fn_800393D4`, `fn_8003801C`, `__DVDGetCoverStatus`,
 `__DVDHandleCommandStatus`, `cbForGetCoverStatus`, `CoverAlarmHandler`, `__DVDHandleError`,
-`fn_80035DA8`, `fn_80039708`, `stateCoverClosed`, `__DVDPause` ...),naming `text_80039424.o` against the dump copies. Many of them also collide with truly matched
-donor units, e.g. `0x80035C64` is `cbForStoreErrorCode1` in `main/revolution/DVD/dvd_donor_2`.
+`fn_80035DA8`, `fn_80039708`, `stateCoverClosed`, `__DVDPause` ...), naming `text_80039424.o`
+against the dump copies. Many of them also collide with truly matched donor units, e.g.
+`0x80035C64` is `cbForStoreErrorCode1` in `main/revolution/DVD/dvd_donor_2`.
 
 A third file, `src/auto/text_80034194.c` (`0x80034194-0x80035C64`), carries the same dump, is
 **not linked** (34 of 60 functions still unmatched), and is the canonical owner of several
 functions the trimmed files below need (see the gap list). It can be discarded or trimmed
 similarly, but it is not part of the link today.
 
+A **fourth** full copy is `src/revolution/DVD/dvd_donor.c` — the unit
+`main/revolution/DVD/dvd_donor` (`0x8003998C-0x80039CE4`, 8 functions, all matched) is also
+LINKED, and its source likewise runs the whole dump down to `__DVDTestAlarm`/`fn_80039CE0`
+(from about line 1884) even though its own slice starts at `0x8003998C`. So the trim has to
+reduce **three linked files** to their own slices, not two; `src/revolution/DVD/dvd.c` is the
+same kind of copy but is not a unit and never links.
+
 ## Readability work on linked units is blocked (until this is trimmed)
 
 The guard reverts every edit to a linked file with `game no longer builds byte for byte`,
 re-running the mechanical cleanup hit the same wall: it was `REVERTED` with the
 multiply-defined errors above. So readability work on linked units — `claim_readable` keeps
-serving `text_800375A8`, `polish_function`/`make_readable` fail with
-`game no longer links byte for byte` — is blocked project-wide, not just for this file. Edits
-to **non-linked** units still build-verify and land (that is how `text_80039F3C.c` got trimmed).
+serving linked TIDY-A-FILE units, `polish_function`/`make_readable` fail — is blocked
+project-wide, not just for these files. Edits to **non-linked** units still build-verify and
+land (that is how `text_80039F3C.c` got trimmed, and how a comment-only edit to
+`src/auto/text_801A6370_.c` landed).
 
-Re-confirmed later: a comment-only `edit_file` on `src/auto/text_8007011C.c` (an unrelated
-linked unit, served by `claim_readable` as a TIDY-A-FILE) is also rejected with the same
+Re-confirmed repeatedly: a comment-only `edit_file` on an unrelated linked unit (e.g.
+`src/auto/text_8007011C.c`, `src/auto/text_801B8CB8_.c`) is rejected with the same
 `multiply-defined ... in text_80039424.o` errors — the guard rebuilds the whole game, so *any*
 edit to *any* linked file fails while the dump duplicates exist, regardless of edit content.
 
 ## Why the trim must happen outside the guarded-edit tools
 
-Both dump copies must lose their surplus bodies **in the same build**: trimming one file still
-leaves the other defining all the shared symbols, so that edit alone fails the build and is
+All dump copies must lose their surplus bodies **in the same build**: trimming one file still
+leaves the others defining all the shared symbols, so that edit alone fails the build and is
 reverted. No sequence of single-file guarded edits can land it.
 
-## Corrected trim recipe (2026-02 session re-verified line numbers and ownership)
+## Corrected trim recipe (re-verified line numbers and ownership)
 
 The original recipe (keep only each unit's own functions + two externs) was verified **incomplete**:
 several symbols the kept code needs have no provider left after the trim. Verified facts:
@@ -48,9 +57,9 @@ several symbols the kept code needs have no provider left after the trim. Verifi
   `bootInfo_8055D8C0`, `__DVDThreadQueue`, `DummyCommandBlock_80376AA0`, ...) are defined by
   **no source file at all** — the harness provides them (the current link failure is
   multiply-defined only, never undefined). No action needed for data.
-- `fn_8003A1A0` is defined globally in `src/auto/text_80039F3C.c:158` ✓ (that file also defines
-  `__DVDStoreErrorCode` at line 126 — same body, two names, no collision).
-- `__DVDDequeueWaitingQueue` / `__DVDPopWaitingQueue`: `main/revolution/DVD/dvdqueue`, global ✓.
+- `fn_8003A1A0` is defined globally in `src/auto/text_80039F3C.c:158`; that file also defines
+  `__DVDStoreErrorCode` at line 126 — same body, two names, no collision.
+- `__DVDDequeueWaitingQueue` / `__DVDPopWaitingQueue`: `main/revolution/DVD/dvdqueue`, global.
 - `fn_8003BCDC` = `DVDLowClearCoverInterrupt` (`src/revolution/DVD/dvd_broadway_donor.c:1012`,
   global) and `fn_8003B218` = `DVDLowRequestError` (`src/revolution/DVD/dvd_broadway.c:508`,
   global): rename the references in kept code to the canonical names (same address, same
@@ -78,46 +87,26 @@ several symbols the kept code needs have no provider left after the trim. Verifi
     - 1188–1192 `cbForCancelSync` (needed by kept DVDReadPrio:3329),
     - 3227–3459 the cancel block — note it **includes** `DVDReadPrio` (3313–3353), which
       `src/game/filecd.c` calls: this copy becomes the sole provider.
+  - `src/revolution/DVD/dvd_donor.c`: keep only `0x8003998C-0x80039CE4` (its 8 matched
+    functions, the tail from `__BS2DVDLowCallback` on) and drop everything before it.
 - If `text_80034194.c` is ever trimmed and linked, the kept provider definitions above must move
   out of the dump files in the same build, or duplicates return.
 
-## Conclusion (re-confirmed this session)
+## What still works while the link is red
 
-Readability work on linked units is blocked until the user trims both files outside the
-guard and resolves the static-callback placement question (`stateReady`,
-`cbForStoreErrorCode2`, `cbForStateGettingError`) by build iteration. `claim_readable` will keep serving the blocked
-file. The `target_function`-stripping bug (`get_candidate`/`compile_and_diff`/`release_function`
-drop the parameter) also still stands between workers and the `ticksToSeconds` candidate
-(rev `bcf5962e27109ce6244d`).
+`rename_symbol` keeps working on linked units (name-only, no relink) and is the only naming
+tool left; it accepts one rename at a time and preserves every match. Recent sessions used it to
+normalise the `.ctors` thunk units: `lbl_8055Exxx` -> `sDtorRecord_8055Exxx` and
+`registerDtor_8055xxxx` / `registerStaticDtorRecord55xxxx` / `staticObjectInit` /
+`registerGlobalStaticObject` -> `registerDtorRecord_<unit address>` across
+`text_801B8CB8_`, `text_801D117C_`, `text_801D21B8_`, `text_801D9CBC_`, `text_801DA6E4_`,
+`text_801DB338_`, `text_801DDE70_`, `text_801E3638_`. The `.ctors` template itself is
+[fn\_8000D838](../src/auto/text_8000D838.c "[[fn_8000D838]]") (tags a record 0x31 and pushes it onto the global dtor chain, called from ~100
+thunks); it cannot be renamed — the rebuild cap rejects it and its name-collision check counts
+the per-file `#define` aliases (`registerStaticDtorRecord`, `pushStaticDtorRecord`,
+`chainStaticDtorRecord`), so each file calls through one of those aliases instead.
 
-Latest confirmation of the stripping bug: it also affects `get_assembly` and `propose_change`
-(both return `bad arguments ... missing target_function`), on top of the previously listed
-`polish_function`, `make_readable`, `get_candidate`, `get_function`, `compile_and_diff`,
-`release_function`. Tools that worked in the same session: `get_claims`, `claim_function`,
-`claim_readable`, `edit_file`, `read_file`, `search_code`, `docs`, `project_info`,
-`file_status`, `search_docs`. Consequence: while the bug stands, no function-scoped work
-(matching, polish, release, boundary proposals) is possible at all, independent of the
-link-red problem.
-
-Follow-up (later session): `rename_symbol` is confirmed **working while `edit_file` is
-link-blocked** — it renamed `lbl_80561130`→`sConstFloat63`, `lbl_80327EE0`→
-`sUtBinaryFileFormatCpp`, `lbl_80561134`→`sConstFloatOne64th`, `lbl_80561138`→
-`sConstFloat127` across 6 files each with every match preserved. So global renames (tidy
-item 3) are still available on linked files; structural edits (duplicate declarations,
-types into headers) still need the trim. The stripping bug re-confirmed live on
-`get_function`, `get_candidate` and `get_search_brief` the same session.
-
-Re-confirmation (latest session): `claim_readable` served TIDY-A-FILE
-`main/auto/text_80171648_` (`src/auto/text_80171648_.c`, 44 lines, single ctor
-[initModuleStaticState](../src/auto/text_80171648_.c "[[initModuleStaticState]]")). Its `tidy_file` mechanical dedup of the thrice-repeated extern
-block and a manual `edit_file` dedup were both REJECTED/undone with the same
-`multiply-defined ... in text_80039424.o` errors — re-confirms that no linked-file edit of
-any kind lands while the dump duplicates exist. The stripping bug is still live
-(`get_function` → missing target_function). `rename_symbol` worked again: renamed
-`lbl_8055E368`→`sModuleDtorRecord_8055E368`, `lbl_8055E370`→`sModuleState_8055E370`,
-`lbl_80430358`→`sModuleParams_80430358` (sibling-ctor-unit naming convention), every match
-preserved. The TIDY claim was left held to expire naturally; the duplicate-extern dedup
-remains for a post-trim session.
-
-Facts about it:
-- fact 10 (matched c, not reviewed): rename_symbol refuses any rename that would rebuild more than 50 units, so the runtime static-destructor registrar [fn\_8000D838](../src/auto/text_8000D838.c "[[fn_8000D838]]") (tags a record 0x31 and pushes it onto the global dtor chain, called from ~100 .ctors thunks) cannot get a descriptive global name; its collision check also counts the per-file #define aliases (registerStaticDtorRecord, pushStaticDtorRecord, chainStaticDtorRecord), so those names are taken too.
+The `target_function`-stripping bug (`get_candidate`/`compile_and_diff`/`release_function`/
+`get_function`/`get_assembly`/`propose_change`/`get_search_brief`/`polish_function`/
+`make_readable`/`add_note` drop the parameter) also still stands between workers and the
+`ticksToSeconds` candidate (rev `bcf5962e27109ce6244d`).
