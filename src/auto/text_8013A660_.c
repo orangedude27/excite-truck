@@ -228,7 +228,7 @@ extern "C" void getContestSkillSpeed(float *skillSpeed, int *entry) {
 #pragma pop
 
 #pragma cplusplus off
-void getStageTableRow(int *, float *, int);
+void getStageTableRow(int *outRow, float *outFraction, int raceStage);
 float getInterpolatedElement(void *, int, int, float);
 #pragma cplusplus on
 extern "C" int readInterpolatedSkillSpeed(void *skillSpeed, void *reader, void *entry, void *tableName) {
