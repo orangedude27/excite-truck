@@ -508,119 +508,61 @@ extern float lbl_80562774;
 extern float lbl_80562778;
 extern int lbl_8055A918;
 extern "C" void initVehicleFromSetup(void *, int);
-extern "C" void fn_801B8CC0(float *, int, int *, float *, float, float);
 extern "C" void MRModel_GetBoundingBoxArray(int, float *);
-#pragma dont_inline on
+#pragma push
+#pragma dont_inline off
 extern "C" void fn_801B92F0(void *arg0, int arg1)
 {
-  struct Work
-  {
-    float sp8[3];
-    float sp14[3];
-    float sp20[3];
-    float sp2c[3];
-    float sp38[3];
-    float sp44[3];
-    float sp50[3];
-    float sp5c[3];
-    float sp68[3];
-    char pad74[4];
-    float sp78[6];
-    float sp90[6];
-  };
-  unsigned int word2;
-  union 
-  {
-    double align;
-    struct Work work;
-  } frame;
-  unsigned int word0;
-  unsigned int bits = ((unsigned int *) getRaceStateBlock())[1];
-  unsigned int word1;
-  unsigned int *copySrc;
-  float zero;
-  float subVal;
-float __repair_subVal_1;
-  float result;
-  float top;
-float __repair_top_1;
-  float param1;
-  float sum;
-  float out0;
-  float out1;
-  float out2;
-  *(((unsigned char *) arg0) + 0x275d) = (bits >> 12) & 1;
-  initVehicleFromSetup(arg0, arg1);
-  frame.work.sp44[0] = lbl_80562750;
-  frame.work.sp44[1] = lbl_80562750;
-  frame.work.sp44[2] = lbl_80562768;
-  ((unsigned int *) frame.work.sp50)[0] = ((unsigned int *) frame.work.sp44)[0];
-  ((unsigned int *) frame.work.sp50)[1] = ((unsigned int *) frame.work.sp44)[1];
-  ((unsigned int *) frame.work.sp50)[2] = ((unsigned int *) frame.work.sp44)[2];
-  ((void (*)(float *, int, int *, float *)) fn_801B8CC0)(frame.work.sp5c, *((int *) (((unsigned char *) arg0) + 0x59c)), &lbl_8055A918, frame.work.sp50);
-  *((float *) (((unsigned char *) arg0) + 0x273c)) = frame.work.sp5c[0];
-  *((float *) (((unsigned char *) arg0) + 0x2740)) = frame.work.sp5c[1];
-  *((float *) (((unsigned char *) arg0) + 0x2744)) = frame.work.sp5c[2];
-  MRModel_GetBoundingBoxArray(*((int *) (((unsigned char *) arg0) + 0x59c)), frame.work.sp90);
-  if (*(((unsigned char *) arg0) + 0x275d))
-  {
-    zero = lbl_80562750;
-    top = frame.work.sp90[5];
-    subVal = lbl_8056276C;
-    result = top - subVal;
-    frame.work.sp38[0] = zero;
-    frame.work.sp38[1] = zero;
-    frame.work.sp38[2] = result;
-    *((float *) (((unsigned char *) arg0) + 0x273c)) = zero;
-    *((float *) (((unsigned char *) arg0) + 0x2740)) = zero;
-    *((float *) (((unsigned char *) arg0) + 0x2744)) = result;
-  }
-  MRModel_GetBoundingBoxArray(*((int *) (((unsigned char *) (*((void **) (((unsigned char *) arg0) + 0x2754)))) + 0x59c)), frame.work.sp78);
-  if (*(((unsigned char *) arg0) + 0x275d))
-  {
-    copySrc = (unsigned int *) frame.work.sp2c;
-    zero = lbl_80562750;
-    __repair_top_1 = frame.work.sp78[4];
-    __repair_subVal_1 = lbl_80562770;
-    result = __repair_top_1 - __repair_subVal_1;
-    frame.work.sp2c[0] = zero;
-    frame.work.sp2c[1] = zero;
-    frame.work.sp2c[2] = result;
-  }
-  else
-  {
-    copySrc = (unsigned int *) frame.work.sp20;
-    top = frame.work.sp78[4];
-    subVal = (0, lbl_8056276C);
-    ;
-    zero = lbl_80562750;
-    top -= subVal;
-    param1 = lbl_80562774;
-    frame.work.sp20[0] = zero;
-    frame.work.sp20[1] = param1;
-    frame.work.sp20[2] = top;
-  }
-  word2 = copySrc[2];
-  word0 = copySrc[0];
-  word1 = copySrc[1];
-  ((unsigned int *) frame.work.sp8)[0] = word0;
-  ((unsigned int *) frame.work.sp8)[1] = word1;
-  ((unsigned int *) frame.work.sp68)[0] = (copySrc[0]);
-  ((unsigned int *) frame.work.sp68)[1] = word1;
-  ((unsigned int *) frame.work.sp8)[2] = word2;
-  ((unsigned int *) frame.work.sp68)[2] = (copySrc[2]);
-  ((void (*)(float *, int, int *, float *)) fn_801B8CC0)(frame.work.sp14, *((int *) (((unsigned char *) (*((void **) (((unsigned char *) arg0) + 0x2754)))) + 0x59c)), &lbl_8055A918, frame.work.sp8);
-  out0 = frame.work.sp14[0];
-  sum = lbl_80562778;
-  *((float *) (((unsigned char *) arg0) + 0x2748)) = out0;
-  out1 = frame.work.sp14[1];
-  *((float *) (((unsigned char *) arg0) + 0x274c)) = out1;
-  sum = out1 + sum;
-  out2 = frame.work.sp14[2];
-  *((float *) (((unsigned char *) arg0) + 0x2750)) = out2;
-  *((float *) (((unsigned char *) arg0) + 0x274c)) = sum;
+    struct Vec3 {
+        float v[3];
+        Vec3() {}
+        Vec3(float x_, float y_, float z_) { v[0] = x_; v[1] = y_; v[2] = z_; }
+        Vec3 &operator=(const Vec3 &o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; return *this; }
+    };
+    struct ModelHolder {
+        char pad0[0x59C];
+        int model;
+    };
+    struct Car {
+        char pad0[0x59C];
+        int model;
+        char pad5A0[0x273C - 0x5A0];
+        Vec3 anchorPos;
+        Vec3 carPos;
+        ModelHolder *player;
+        float unk2758;
+        unsigned char flag275C;
+        unsigned char towed;
+    };
+    Car *car = (Car *)arg0;
+    float bbox1[6];
+    float bbox2[6];
+
+    car->towed = (((unsigned int *)getRaceStateBlock())[1] >> 12) & 1;
+    initVehicleFromSetup(car, arg1);
+
+    car->anchorPos = ((Vec3 (*)(int, const char *, Vec3))fn_801B8CC0)(
+        car->model,
+        (const char *)&lbl_8055A918,
+        Vec3(0.0f, 0.0f, 3.0f));
+
+    MRModel_GetBoundingBoxArray(car->model, bbox1);
+    if (car->towed) {
+        car->anchorPos = Vec3(0.0f, 0.0f, bbox1[5] - 0.2032f);
+    }
+
+    MRModel_GetBoundingBoxArray(car->player->model, bbox2);
+    Vec3 defaultPos = car->towed
+        ? Vec3(0.0f, 0.0f, bbox2[4] - 0.1524f)
+        : Vec3(0.0f, 0.4318f, bbox2[4] - 0.2032f);
+
+    car->carPos = ((Vec3 (*)(int, const char *, Vec3))fn_801B8CC0)(
+        car->player->model,
+        (const char *)&lbl_8055A918,
+        defaultPos);
+    car->carPos.v[1] += 0.127f;
 }
-#pragma dont_inline reset
+#pragma pop
 /* Reset a trailer car to its saved pose, recompute the pose from the player's
    trailer frame and velocity, then set up the spring that pulls the trailer
    toward its anchor (or toward the player while it is towed). */
