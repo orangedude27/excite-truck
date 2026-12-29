@@ -50,6 +50,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Spring-wall contacts (truck wall-bounce impulses)](spring-wall-contacts-truck-wall-bounce-impulses.md)
 - [Stat memory-card section: buffer layout, keyed records and pointer relocation](stat-memory-card-section-buffer-layout-keyed-records-and-poi.md)
 - [Streaming sound (StrmSound) lifecycle](streaming-sound-strmsound-lifecycle.md)
+- [Stunt ring models and course records: the ring model pool, radius\_score\_mode and the record tables](stunt-ring-models-and-course-records-the-ring-model-pool-rad.md)
 - [Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table](surface-records-the-surftype-val-trksurf-val-tables-and-the.md)
 - [Track effect records, emitters and particle emission](track-effect-records-emitters-and-particle-emission.md)
 - [Track music: song list, shuffle order, context slots and the TrkMusDash menu](track-music-song-list-shuffle-order-context-slots-and-the-tr.md)

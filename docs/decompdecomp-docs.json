@@ -4394,6 +4394,73 @@
     }
    }
   },
+  "stunt-ring-models-and-course-records-the-ring-model-pool-rad": {
+   "title": "Stunt ring models and course records: the ring model pool, radius_score_mode and the record tables",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/stunt-ring-models-and-course-records-the-ring-model-pool-rad.md",
+   "updated_at": 1798542338.1894403,
+   "open_to_agents": true,
+   "sha256": "b3a8159088aa5a29399ee1dcdfa8e4696a3575a4cd532e857eb3280434a217c2",
+   "cites": {
+    "activateModelEntry": {
+     "code": "",
+     "matched": true
+    },
+    "activateNearbyRecords": {
+     "code": "",
+     "matched": true
+    },
+    "buildCoursePathGraph": {
+     "code": "",
+     "matched": false
+    },
+    "buildModelEntryPool": {
+     "code": "",
+     "matched": true
+    },
+    "countGroupEntriesPassed": {
+     "code": "",
+     "matched": true
+    },
+    "countMatchingModelEntries": {
+     "code": "",
+     "matched": true
+    },
+    "deactivateAllModelEntries": {
+     "code": "",
+     "matched": true
+    },
+    "deactivateModelEntry": {
+     "code": "",
+     "matched": true
+    },
+    "destroyModelEntryPool": {
+     "code": "",
+     "matched": true
+    },
+    "destroyModelInstanceElement": {
+     "code": "",
+     "matched": true
+    },
+    "destroyModelManagers": {
+     "code": "",
+     "matched": true
+    },
+    "getTrackRootObject": {
+     "code": "",
+     "matched": true
+    },
+    "initModelEntryElement": {
+     "code": "",
+     "matched": true
+    },
+    "registerSceneObjects": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "surface-records-the-surftype-val-trksurf-val-tables-and-the": {
    "title": "Surface records: the surftype.val / trksurf.val tables and the 8-entry physics table",
    "topic": "mechanics",
