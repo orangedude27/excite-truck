@@ -4,7 +4,7 @@
 #include <types.h>
 #include <macros.h>
 
-extern void *lbl_8055F428;
+extern void *sSoundOptionStateHandle;
 extern s32 lbl_8055F430;
 extern s32 sSoundOptionStateWords[];
 void fn_8000D838(void *);
@@ -15,7 +15,7 @@ void fn_8000D838(void *);
 /* Static constructor (.ctors): give the sound/controller-options descriptor UI state block
  * its boot defaults and register a destructor record so the subsystem tears it down at shutdown. */
 void initSoundOptionState(void) {
-#define sInitNode   lbl_8055F428
+#define sInitNode   sSoundOptionStateHandle
 #define sStateBlock sSoundOptionStateWords
 #define sStateWord  lbl_8055F430
     s32 initValue;
