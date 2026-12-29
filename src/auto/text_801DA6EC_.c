@@ -52,7 +52,7 @@ extern void *gPathManInstance;
 }
 #pragma pop
 extern void *initPathCursor(void);
-extern int fn_801D9CC4(int);
+extern int loadPathTableResource(int);
 extern void initTableCatalog(int, int);
 extern char *catalogEntryName(int, int);
 extern float sampleBaseGroundHeight(int, int, int);
@@ -106,7 +106,7 @@ copied:
     if (cursor != 0)
         cursor = initPathCursor();
     *(int *)(record + 0x28) = (int)cursor;
-    *(int *)(record + 0x24) = fn_801D9CC4(category);
+    *(int *)(record + 0x24) = loadPathTableResource(category);
     initTableCatalog(*(int *)(record + 0x28), *(int *)(record + 0x24));
 
     record[0x19] = 0;

@@ -17,17 +17,17 @@ extern char lbl_80339218[];
 
 #pragma opt_propagation off
 #pragma scheduling invalid_target
-void *fn_801D9CC4(void *arg0)
+void *loadPathTableResource(void *arg0)
 {
   int type = 0;
   u8 flag = 0;
   volatile u8 *base;
-  u8 t;
   int i;
   int j;
   u32 off;
   volatile u8 *e;
   volatile u8 *r;
+  u32 t;
   base = (volatile u8 *) getResourceData(arg0, 0x50507468, &type, 0, 0, &flag);
   if (base == 0)
   {
@@ -292,13 +292,11 @@ int fn_801DA294(void *arg0, void *arg1, void *arg2, void *arg3) {
     float inv, sc, len, w, omt;
     float *m = (float *)arg1, *d = (float *)arg2, *r = (float *)arg3;
     if (findPathSegment(arg0, (void **)&a, (void **)&b, &t) != 0) {
-        {
-            float *pa = a;
-            float *pb = b;
-            tr[2] = pa[3] + t * (pb[3] - pa[3]);
-            tr[1] = pa[2] + t * (pb[2] - pa[2]);
-            tr[0] = pa[1] + t * (pb[1] - pa[1]);
-        }
+        float temp;
+        temp = t * (b[3] - a[3]) + a[3];
+        tr[2] = temp;
+        tr[1] = t * (b[2] - a[2]) + a[2];
+        tr[0] = t * (b[1] - a[1]) + a[1];
         m[11] = tr[2];
         m[10] = tr[1];
         m[9] = tr[0];
