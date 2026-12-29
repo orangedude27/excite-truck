@@ -547,8 +547,7 @@ void initModelEntryElement(u8 *entry) {
     *entry = 0;
 }
 
-/* Destroy/cleanup helper: if the object is live, release its owned resource at +0x20 and mark it dead, then optionally free the object. */
-/* Destroy a model-instance pool element: release its owned MRModel at +0x20 if live, clear the live flag, and free the element when deleteFlag > 0. */ /* Destroy a model instance element: release its owned MRModel (+0x20) and clear its live flag if live; if shouldDelete > 0, free the element to memory ring 3 (fn_80128668). Returns self. */ void* destroyModelInstanceElement(void* element, s32 deleteFlag) {
+/* Destroy a model instance element: release its owned MRModel (+0x20) and clear its live flag if live; if shouldDelete > 0, free the element to memory ring 3 (fn_80128668). Returns self. */ void* destroyModelInstanceElement(void* element, s32 deleteFlag) {
     if (element != 0) {
         if (*(u8*)element != 0) {
             MRModel_ReleaseModel(*(void**)((u8*)element + 0x20));
