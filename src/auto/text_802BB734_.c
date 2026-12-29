@@ -5,7 +5,7 @@ extern void fn_8000D838(void *);
 extern void __register_global_object(void *, void (*)(void), void *);
 extern void destroyGlobalRenderEntryList(void);
 extern void destroyGlobalRenderEntry(void);
-extern char lbl_8055FA60;
+extern char sDtorRecord_8055FA60;
 extern int lbl_8055FA68;
 
 typedef struct {
@@ -30,7 +30,7 @@ static GlobalList4 sObj2 = {0};
 #pragma push
 #pragma scheduling 603
 /* Static initializer: sets the 0xFFFF0000 flag word and registers the two global render-entry lists (16-slot and 4-slot) with their destructors. */ void initGlobalRenderEntryLists(void) {
-    fn_8000D838(&lbl_8055FA60);
+    fn_8000D838(&sDtorRecord_8055FA60);
 
     sObj1.data = sObj1.storage;
     lbl_8055FA68 = 0xFFFF0000;
