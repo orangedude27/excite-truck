@@ -40,6 +40,10 @@
 // still refused while the lease stands; facts/pages/mod queues still empty.
 // The ticksToSeconds lease (token 676bb8e496895a99dcaf947f) blocks claim_readable;
 // it must lapse before any new readable work can be claimed.
+// Readability session re-verified: release_function and claim_readable still
+// fail/refuse (lease held, expires 1798548489); file_status unchanged (15/20,
+// .sdata2 @86/@87 still listed); facts/pages/mod queues still empty. Comment-
+// only edit accepted — the ticksToSeconds match stands. OPEN ITEMS unchanged.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
