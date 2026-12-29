@@ -22,16 +22,24 @@ s32 gGlyphIndexTable[34] = {
 };
 static u8 s_uiDataPad_88[0x148] = { 1 };
 static char s_hlparrow_mod[13] = "hlparrow.mod";
-static char s_uiStr_1E0[13] = "1E0";
-static char s_uiStr_1F0[13] = "1F0";
-static char s_uiStr_200[9] = "200";
+static char sHudList0ArtName[13] = "1E0";
+static char sHudList1ArtName[13] = "1F0";
+static char sCountdownArtName[9] = "200";
 static char s_interlude_art[14] = "interlude.art";
 static char s_uifnt_gtx[10] = "uifnt.gtx";
-static char s_uiStr_228[13] = "228";
-static char s_uiStr_238[9] = "238";
-static char s_uiStr_244[9] = "244";
-static char s_uiStr_250[13] = "250";
-static char s_uiStr_260[13] = "260";
+static char sHudIconArtName[13] = "228";
+static char sContinuePromptArtName[9] = "238";
+static char sFrameArtName[9] = "244";
+static char sDashFontName[13] = "250";
+static char sSaveDataFileName[13] = "260";
+#define s_uiStr_1E0 sHudList0ArtName
+#define s_uiStr_1F0 sHudList1ArtName
+#define s_uiStr_200 sCountdownArtName
+#define s_uiStr_228 sHudIconArtName
+#define s_uiStr_238 sContinuePromptArtName
+#define s_uiStr_244 sFrameArtName
+#define s_uiStr_250 sDashFontName
+#define s_uiStr_260 sSaveDataFileName
 static inline void setRange(s32 *p, s32 a, s32 b) {
     p[1] = a;
     p[2] = b;
