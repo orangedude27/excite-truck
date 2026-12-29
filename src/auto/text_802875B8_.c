@@ -902,10 +902,8 @@ void destroyCarSnapshotPool(void) {
  * (startupGameSubsystems); this build leaves it empty. */
 /* Empty no-op step; last call in startupGameSubsystems' init sequence (this build leaves it empty). */ void emptySubsystemInitStub(void) {}
 
-#pragma push
-#pragma scheduling off
-s32 CompareCarDistanceRecords(void *arg0, void *arg1) {
-    return (s32)(sDistanceSortScale * (*(f32 *)((u8 *)arg0 + 8) - *(f32 *)((u8 *)arg1 + 8)));
+s32 CompareCarDistanceRecords(const void *arg0, const void *arg1) {
+    return (s32)((*(const f32 *)((const u8 *)arg0 + 8) - *(const f32 *)((const u8 *)arg1 + 8)) * sDistanceSortScale);
 }
 
 extern s32 GetRacerCount(void);
@@ -915,7 +913,7 @@ extern f32 GetPlayerSpeed(s32);
 extern s32 GetPlayerEntryFlag(s32);
 extern f32 PSVECSquareDistance(void *, void *);
 extern u8 sCarDistanceRecords[];
-extern s32 CompareCarDistanceRecords(void *, void *);
+extern s32 CompareCarDistanceRecords(const void *, const void *);
 extern void qsort(void *, unsigned int, unsigned int, int (*)(const void *, const void *));
 #pragma push
 #pragma processor 750
