@@ -16,7 +16,7 @@ static struct SaveInterface {
     char f1D;
     int f20;
 } sSaveInterface_804988B0 = {0};
-extern char lbl_80342FD0[];
+extern char sDialogLayoutVTable[];
 extern char lbl_80342FEC[];
 extern float menuTextZero;
 extern unsigned int sModuleStateFlag_8024512C_;
@@ -36,7 +36,7 @@ extern void __register_global_object(void *, void *, void *);
     sModuleStateBlock_8024512C_[3] = 0;
     sModuleStateBlock_8024512C_[4] = 0;
     sModuleStateFlag_8024512C_ = 0x7F000000;
-    sSaveInterface_804988B0.f0 = lbl_80342FD0;
+    sSaveInterface_804988B0.f0 = sDialogLayoutVTable;
     sSaveInterface_804988B0.f4 = lbl_80342FEC;
     sSaveInterface_804988B0.f8 = 0;
     sSaveInterface_804988B0.fC = 0;
