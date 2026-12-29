@@ -55,7 +55,7 @@ extern f32 sCameraScaleType6;
 extern f32 sCameraScaleTypeDefault;
 extern f32 floatHalfConst;
 extern f32 lbl_80563E54;
-extern f32 lbl_80563E58;
+extern f32 floatTwoConst;
 extern f32 sCurrentGameTime;
 extern f32 sCameraPitch23Slope;
 extern f32 lbl_80563E6C;
@@ -234,7 +234,7 @@ f32 getCameraPitchForMode(s32 cameraMode, void *context, f32 speedValue) {
 f32 adjustCameraPitchForSplitScreen(f32 angle) {
     f32 pitch;
     if (getActiveRacerCount() > 1) {
-        pitch = lbl_80563E58 * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * floatHalfConst));
+        pitch = floatTwoConst * (f32)atan(lbl_80563E54 * (f32)__ieee754_tan(angle * floatHalfConst));
     } else {
         pitch = angle;
     }
@@ -729,9 +729,9 @@ f32 temp;
     *(f32 *)((char *)arg2 + 0x80) = f1 - lbl_80563EA8;
     if (is_seven != 0 || *(u8 *)(*(char **)((char *)arg2 + 0x140) + 0x260C) != 0) {
         f5 = sCameraPitch23Slope;
-        *(f32 *)((char *)arg2 + 0x7C) = *(f32 *)((char *)arg2 + 0xE4) * lbl_80563E58 - *(f32 *)((char *)arg2 + 0x114);
-        *(f32 *)((char *)arg2 + 0x80) = *(f32 *)((char *)arg2 + 0xE8) * lbl_80563E58 - *(f32 *)((char *)arg2 + 0x118);
-        *(f32 *)((char *)arg2 + 0x84) = *(f32 *)((char *)arg2 + 0xEC) * lbl_80563E58 - *(f32 *)((char *)arg2 + 0x11C);
+        *(f32 *)((char *)arg2 + 0x7C) = *(f32 *)((char *)arg2 + 0xE4) * floatTwoConst - *(f32 *)((char *)arg2 + 0x114);
+        *(f32 *)((char *)arg2 + 0x80) = *(f32 *)((char *)arg2 + 0xE8) * floatTwoConst - *(f32 *)((char *)arg2 + 0x118);
+        *(f32 *)((char *)arg2 + 0x84) = *(f32 *)((char *)arg2 + 0xEC) * floatTwoConst - *(f32 *)((char *)arg2 + 0x11C);
         switch (arg0) {
         case 4:
             f5 = lbl_80563ED4;
@@ -741,7 +741,7 @@ f32 temp;
             break;
         }
         limit = *(f32 *)((char *)arg2 + 0xE8) + floatOneConst;
-        f1 = *(f32 *)((char *)arg2 + 0x80) + (f5 + lbl_80563E58 * f31) * *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4);
+        f1 = *(f32 *)((char *)arg2 + 0x80) + (f5 + floatTwoConst * f31) * *(f32 *)(*(char **)((char *)arg2 + 0x140) + 0x5E4);
         *(f32 *)((char *)arg2 + 0x80) = f1;
         if (f1 > limit) {
             *(f32 *)((char *)arg2 + 0x80) = limit;
