@@ -50,7 +50,7 @@ public:
 #pragma cplusplus reset
 #pragma push
 #pragma use_lmw_stmw off
-#pragma scheduling 603
+#pragma scheduling 604
 #pragma cplusplus on
 extern "C" void fn_80257284(void) {
     struct Header {
@@ -98,6 +98,7 @@ extern "C" void fn_80257284(void) {
 
     ProfileSelector selector;
     constructProfileSelector(&selector);
+
 
     Entry entries[9] = {
         Entry(&selector),
