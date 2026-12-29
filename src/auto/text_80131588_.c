@@ -46,7 +46,7 @@ extern Unk131588 *loadValueTable(void *, s32);
 extern Unk131588 *getResourceData();
 typedef void *fn_80131960_ret;
 #define fn_80131960_RETURN(x) return (fn_80131960_ret)(x)
-extern fn_80131960_ret fn_80131960(void *, void *);
+extern fn_80131960_ret relocateValueTableElem(void *, void *);
 extern char lbl_8032B4D0[], lbl_8032B4F8[], lbl_8032B558[], lbl_8032B6B8[], lbl_8032B6E4[], lbl_8032B714[];
 extern void Abend_Panic(const char*, ...);
 
@@ -79,7 +79,7 @@ extern "C" Unk131588 *loadValueTable(void *arg0, s32 arg1) {
                 t = b[9]; b[9] = b[0xA]; b[0xA] = t;
                 for (s32 k = 0; k < r->count; k++) {
                     Unk131588Elem *e = &r->elems[k];
-                    if (e != NULL) fn_80131960(e, r);
+                    if (e != NULL) relocateValueTableElem(e, r);
                     r->elems[k].parent = r;
                 }
                 for (i = 0; i < r->count; i++) {
@@ -203,7 +203,7 @@ extern s32 getLocalizedText(char *);
 #pragma push
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-void *fn_80131960(void *arg0, void *arg1)
+void *relocateValueTableElem(void *arg0, void *arg1)
 {
   u8 *obj = (u8 *) arg0;
   u8 *base = (u8 *) arg1;
