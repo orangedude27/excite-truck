@@ -317,7 +317,7 @@ extern "C" void musicPreRaceShutdown(void) {
     #undef kFullVolume
 }
 
-extern void fn_8020C2AC(void);
+extern void loadPreRaceSongSounds(void);
 extern s8 hasSelectedTrackMusicSong(void);
 extern s8 Sound_isActive(void);
 extern s32 isTipsOverlayShown(void);
