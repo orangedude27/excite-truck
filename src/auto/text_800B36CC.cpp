@@ -1871,7 +1871,7 @@ __repair_addr = (char *)((u8 *)arg0 + 0xC);
     return 0;
 }
 
-extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
+extern "C" s32 fipdmOffsetToDiskSector(void *arg0, s32 arg1, u32 arg2) {
     u16 value;
     getDeviceGeometry(*(void **)((u8 *)arg0 + 4), &value);
     if (arg2 == value)
@@ -2053,7 +2053,7 @@ extern "C" s32 sendDeviceRequest(void *object, s32 param) {
 extern "C" s32 VFipdm_device_read(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Read from an opened device/file object: require open & not-error flags, bind
        the object, reject offsets past end, clamp the length to the object size,
-       then read via VFipdm_disk_transferSectors at the sector computed by fn_800A6FC4. */
+       then read via VFipdm_disk_transferSectors at the sector computed by fipdmOffsetToDiskSector. */
     s32 result;
     u32 flags;
     u32 size;
@@ -2074,7 +2074,7 @@ extern "C" s32 VFipdm_device_read(void *arg0, s32 arg1, u32 arg2, s32 arg3, s32 
     if (size < end) {
         arg3 -= end - size;
     }
-    result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), arg1, fn_800A6FC4(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
+    result = VFipdm_disk_transferSectors(*(void **)((u8 *)arg0 + 4), arg1, fipdmOffsetToDiskSector(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
     if (result != 0) {
         return result;
     }
@@ -2107,7 +2107,7 @@ extern "C" s32 writeSectorsToDevice(void *arg0, s32 arg1, u32 arg2, s32 arg3, s3
         arg3 -= end - size;
     }
 
-    result = vfipdmDiskTransfer(*(void **)((u8 *)arg0 + 4), arg1, fn_800A6FC4(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
+    result = vfipdmDiskTransfer(*(void **)((u8 *)arg0 + 4), arg1, fipdmOffsetToDiskSector(arg0, arg2, arg4), arg3, arg4, (s32 *)arg5);
     if (result != 0) {
         return result;
     }

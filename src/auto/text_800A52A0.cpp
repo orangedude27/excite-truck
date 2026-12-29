@@ -1762,7 +1762,7 @@ extern "C" s32 fn_800A6B74(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 fn_800A6FC4(void *arg0, s32 arg1, u32 arg2) {
+extern "C" s32 fipdmOffsetToDiskSector(void *arg0, s32 arg1, u32 arg2) {
     u16 value;
     getDeviceGeometry(*(void **)((u8 *)arg0 + 4), &value);
     if (arg2 == value)
@@ -1941,7 +1941,7 @@ markOpen:
 /* Read sectors from an opened FIPDM device object: require open & not-error flags, bind the request, reject offsets past end, clamp the length to the object size, then transfer via VFipdm_disk_transferSectors. */ extern "C" s32 VFipdm_device_read(void *device, s32 buffer, u32 offset, s32 length, s32 sectorSize, s32 blocksRead) {
     /* Read from an opened device/file object: require open & not-error flags, bind
        the object, reject offsets past end, clamp the length to the object size,
-       then read via VFipdm_disk_transferSectors at the sector computed by fn_800A6FC4. */
+       then read via VFipdm_disk_transferSectors at the sector computed by fipdmOffsetToDiskSector. */
     s32 result;
     u32 flags;
     u32 size;
@@ -1962,7 +1962,7 @@ markOpen:
     if (size < end) {
         length -= end - size;
     }
-    result = VFipdm_disk_transferSectors(*(void **)((u8 *)device + 4), buffer, fn_800A6FC4(device, offset, sectorSize), length, sectorSize, (s32 *)blocksRead);
+    result = VFipdm_disk_transferSectors(*(void **)((u8 *)device + 4), buffer, fipdmOffsetToDiskSector(device, offset, sectorSize), length, sectorSize, (s32 *)blocksRead);
     if (result != 0) {
         return result;
     }
@@ -1995,7 +1995,7 @@ markOpen:
         sectorCount -= end - size;
     }
 
-    result = vfipdmDiskTransfer(*(void **)((u8 *)target + 4), buffer, fn_800A6FC4(target, sector, sectorSize), sectorCount, sectorSize, (s32 *)ioCount);
+    result = vfipdmDiskTransfer(*(void **)((u8 *)target + 4), buffer, fipdmOffsetToDiskSector(target, sector, sectorSize), sectorCount, sectorSize, (s32 *)ioCount);
     if (result != 0) {
         return result;
     }
