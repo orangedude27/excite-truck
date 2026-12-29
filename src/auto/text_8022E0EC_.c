@@ -204,6 +204,20 @@ typedef struct LaytEntry {
     unsigned char tail[0x134 - 0xb4]; /* +0xb4..+0x133 */
 } LaytEntry;
 
+/* The 0x68-byte LAYT layout block (what the widget code calls a LayoutNode:
+ * text_802115AC reads msg/+0x04, hasCam/+0x25, camEntry/+0x28 and items/+0x64).
+ * loadLayout keeps the id and camera fields; a '$'-tagged layout built by
+ * buildInlineLayout is zeroed, so only the item table is ever filled in. */
+typedef struct LayoutNode {
+    int id;               /* +0x00 layout id, byte-swapped on load */
+    char msg[0x20];       /* +0x04 message text */
+    signed char hasTop;   /* +0x24 a top entry (the title) is set */
+    signed char hasCam;   /* +0x25 the camera entry below is valid */
+    signed char pad26[2];
+    char camEntry[0x3C];  /* +0x28 camera setting applied before the items */
+    LaytEntry *items;     /* +0x64 first entry of the item table */
+} LayoutNode;
+
 /**
  * Build the "autolyt"/"autoitem" LAYT layout for an inline '$'-tagged description,
  * used in place of loadLayout when the layout name is dollar tagged (isDollarTagged).
