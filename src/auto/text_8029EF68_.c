@@ -3,7 +3,7 @@
 
 extern char sDtorRecord_8055F7E8[4];
 extern void fn_8000D838(void *queue);
-/* .ctors entry: pushes this unit's zero-at-boot record sDtorRecord_8055F7E8 onto the gStaticDtorListHead chain via fn_8000D838. */ void registerStaticDtorRecord55F7E8(void) {
+/* .ctors entry: pushes this unit's zero-at-boot record sDtorRecord_8055F7E8 onto the gStaticDtorListHead chain via fn_8000D838. */ void registerDtorRecord_8029EF68(void) {
 #define gStaticObject sDtorRecord_8055F7E8
     /* Static initializer: register this unit's tagged global object with the runtime's static-destructor list. */
     fn_8000D838(gStaticObject);
@@ -11,5 +11,5 @@ extern void fn_8000D838(void *queue);
 }
 
 #pragma force_active on
-__declspec(section ".ctors") void (* const _ctor_fn_8029EF68_0)(void) = registerStaticDtorRecord55F7E8;
+__declspec(section ".ctors") void (* const _ctor_fn_8029EF68_0)(void) = registerDtorRecord_8029EF68;
 #pragma force_active reset
