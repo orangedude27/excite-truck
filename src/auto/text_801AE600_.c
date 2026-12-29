@@ -2,10 +2,7 @@
 
 /* Competitor table (see CompetitorTable below), inside the static race block
    that starts at staticRaceBlock. */
-#pragma pool_data on
-float staticRaceBlock[16] = { 0 };
-int lbl_80435780[0x3E8 / 4] = { 0 };
-#pragma pool_data reset
+extern int lbl_80435780[];
 extern float getCompetitorScore(int, float *);
 extern void *getRaceResultByIndex(int);
 extern void recordPlacingCallback();
@@ -30,6 +27,7 @@ extern signed char gResultsReady;
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 
+extern float staticRaceBlock[];
 extern const char lbl_80335980[];
 extern const char lbl_80335990[];
 extern const char lbl_803359AC[];
