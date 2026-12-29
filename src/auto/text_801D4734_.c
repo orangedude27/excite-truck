@@ -1211,10 +1211,11 @@ int isActionSequenceLapGap(int sequence) {
 
 #pragma scheduling invalid_target
 #pragma dont_inline on
-/* If the sequence is registered in the global action sequence list, test its elements with the two arguments; else 0. */ int testRegisteredActionSequence(void *sequence, int testArg1, int testArg2) {
+/* If the sequence is registered in the global action sequence list, test its guard
+ * against testArg1/testArg2 and return that result; return 0 when it is not registered. */
+int testRegisteredActionSequence(void *sequence, int testArg1, int testArg2) {
 #define gActionSequenceList actionSequenceList
 #define ActionSequence_test testActionSequenceElements
-    /* If the action sequence is registered, test its sub-elements with the two arguments; otherwise return 0. */
     void **entries = (void **)gActionSequenceList[0];
     int count = gActionSequenceList[1];
     int i;
