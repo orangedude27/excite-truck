@@ -22,7 +22,6 @@ extern void fn_8000D838(void *record);
 void initPiQuarterDefault55F7A0(void) {
     registerStaticDtorRecord(&sStaticDtorRecord55F798);
     s_piQuarter = sPiQuarterConst; /* pi/4 from .sdata2 */
-    s_piQuarter = sPiQuarterConst;
 }
 #pragma pop
 
