@@ -12,7 +12,7 @@ extern void __register_global_object(void *, void *, void *);
 extern void deleteObjectIfFlagged(void);
 extern unsigned char lbl_804A21E8[];
 __declspec(section ".sdata") extern unsigned char lbl_8055F628[];
-extern int lbl_8055F630;
+extern int sModuleStateFlag_8055F630;
 
 typedef struct Last8027AB54 {
     unsigned char unk_00[0x0C];
@@ -52,7 +52,7 @@ static inline void initLast_8027AB54(Last8027AB54 *last) {
     sState_804A21E8[2] = 0;
     sState_804A21E8[3] = 0;
     sState_804A21E8[4] = 0;
-    lbl_8055F630 = 0x7F000000;
+    sModuleStateFlag_8055F630 = 0x7F000000;
     initObj_8027AB54(&sObj1_804A278C);
     __register_global_object(&sObj1_804A278C, deleteObjectIfFlagged, sDtor1_804A2780);
     initObj_8027AB54(&sObj2_804A27CC);
