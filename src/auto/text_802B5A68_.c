@@ -20,7 +20,7 @@ extern s32 gDebugViewMode;
 extern float gDebugTextureRefreshTimer;
 extern s32 gSelectedBrush;
 extern u8 lbl_8055FA58;
-extern s32 fn_80204054(void *, s32, s32, void *, s32, s32);
+extern s32 probeGroundFromScreenRay(void *, s32, s32, void *, s32, s32);
 extern void *DrawList_getCurrentMatrix(void);
 __declspec(section ".data") extern s32 lbl_804BE7D8;
 extern void **gDebugHandler;
@@ -1423,7 +1423,7 @@ void updateTerrainBrush(void) {
         return;
     if (gSelectedBrush >= ((s32 *)&lbl_804BE7D8)[1])
         return;
-    if (fn_80204054(sp8, 0, 0, DrawList_getCurrentMatrix(),
+    if (probeGroundFromScreenRay(sp8, 0, 0, DrawList_getCurrentMatrix(),
                     ((Struct804BFF80 *)&gDebugInputState)->unk0[1],
                     ((Struct804BFF80 *)&gDebugInputState)->unk0[2]) == 0)
         return;

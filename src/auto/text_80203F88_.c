@@ -114,7 +114,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
 
 /* Empty entry point of the terrain/solid (SolBuilder/StaticGOB) module -- the unit
  * that owns the stage init/shutdown hooks stageSolBuildHookNoop/shutdownTerrainSolids, the "setup
- * already active" guard isObjectSetupActive and the screen-ray ground probe fn_80204054.
+ * already active" guard isObjectSetupActive and the screen-ray ground probe probeGroundFromScreenRay.
  * Unlike its neighbours stageSolBuildHookNoop/shutdownTerrainSolids/isObjectSetupActive, which the world setup
  * calls, nothing in the game calls this one or takes its address, so it is one of
  * the module's defaults that is linked in but never reached. */
@@ -124,7 +124,7 @@ float getWorldScaleFactor(void) { return sWorldScale; }
 
 /* Empty default of the terrain/solid (SolBuilder/StaticGOB) module, the run of
  * stubs that also holds the stage hooks stageSolBuildHookNoop/shutdownTerrainSolids and the screen-ray
- * ground probe fn_80204054.  It sits between the two unreferenced stubs of that
+ * ground probe probeGroundFromScreenRay.  It sits between the two unreferenced stubs of that
  * run -- like noopSolBuilderDefaultEntry nothing calls it or takes its address -- just before the
  * always-true enable flag debugDrawEnabledFlag, so the entry point stays empty here. */
 /* Unreferenced empty default of the terrain unit's stub run (just before debugDrawEnabledFlag): nothing calls it and nothing takes its address, so it does nothing in this build. */ void noopTerrainUnreferencedStub2(void) {
@@ -207,7 +207,7 @@ static inline f32 fn_80204054_cvt(u32 value, f64 bias) {
 #pragma processor 750
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
-s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, const f32 *m, s32 screenX, s32 screenY)
+s32 probeGroundFromScreenRay(Vec *outPos, Vec *outNormal, s16 *context, const f32 *m, s32 screenX, s32 screenY)
 {
   s32 noHit;
   Vec dir;
@@ -333,7 +333,7 @@ s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, const f32 *m, s32 scr
 
 }
 /* Empty scratch hook of this unit -- the stage/terrain module that owns the
- * screen-ray ground probe fn_80204054.  Its neighbours here are the no-op
+ * screen-ray ground probe probeGroundFromScreenRay.  Its neighbours here are the no-op
  * handlers this module supplies where a caller expects a function: ignoreNotifySink
  * (the scratch handler the resource loader forwards to), noopStageObjectLoadHook (empty
  * stage-object handler) and drawDebugWorldPoint (debug world-point draw, empty in this
@@ -347,7 +347,7 @@ s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, const f32 *m, s32 scr
  * empty terrain defaults in this unit -- noopTerrainWorldEndHook (called from the world
  * teardown sequence), noopTerrainResetHook (end of world setup) and endStageDistanceAnimHook (end of
  * the per-frame animation pass) -- next to the screen-ray ground probe
- * fn_80204054 and its "TERRAIN SYSTEM IS LYING: no terrain is really at %.2f,
+ * probeGroundFromScreenRay and its "TERRAIN SYSTEM IS LYING: no terrain is really at %.2f,
  * %.2f" warning.  No function in the game calls it, so the terrain subsystem
  * simply leaves this entry point empty. */
 /* Empty, uncalled default of the terrain unit's hook run; does nothing in this build. */ void noopTerrainDefaultHook(void) {
@@ -355,7 +355,7 @@ s32 fn_80204054(Vec *outPos, Vec *outNormal, s16 *context, const f32 *m, s32 scr
 }
 
 /* No-op reset hook of the terrain/environment module (the unit that owns the
- * screen-ray ground probe fn_80204054 and its "TERRAIN SYSTEM IS LYING: no
+ * screen-ray ground probe probeGroundFromScreenRay and its "TERRAIN SYSTEM IS LYING: no
  * terrain is really at %.2f, %.2f" warning, and whose global imap resource list
  * gNumberedTextureList is torn down by destroyTextureResourceList).  WorldBeginCommon (beginWorldCommon)
  * calls it at the end of the race/world setup, between the other subsystem
