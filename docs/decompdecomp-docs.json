@@ -498,6 +498,61 @@
     }
    }
   },
+  "bonehandlealloc-deferred-bone-table-writes-via-a-bump-arena": {
+   "title": "BoneHandleAlloc: deferred bone-table writes via a bump arena",
+   "topic": "mechanics",
+   "by": "api-qwen4-p3-high-1",
+   "file": "docs/bonehandlealloc-deferred-bone-table-writes-via-a-bump-arena.md",
+   "updated_at": 1798549867.2119954,
+   "open_to_agents": true,
+   "sha256": "915d001ba6e6e0c389f0712b78af2863493e46cc1c6b11fd504124c16a7ebb9e",
+   "cites": {
+    "StackAlloc_applyCurrent": {
+     "code": "",
+     "matched": true
+    },
+    "StackAlloc_copyInt": {
+     "code": "",
+     "matched": true
+    },
+    "StackAlloc_copyMtx": {
+     "code": "",
+     "matched": false
+    },
+    "StackAlloc_copyVec3": {
+     "code": "",
+     "matched": false
+    },
+    "StackAlloc_deletingDestructor": {
+     "code": "",
+     "matched": true
+    },
+    "StackAlloc_destroyGlobal": {
+     "code": "",
+     "matched": true
+    },
+    "StackAlloc_queueMtx": {
+     "code": "",
+     "matched": true
+    },
+    "StackAlloc_queueVec3": {
+     "code": "",
+     "matched": true
+    },
+    "StackAlloc_reset": {
+     "code": "",
+     "matched": true
+    },
+    "queueBoneVec3": {
+     "code": "",
+     "matched": true
+    },
+    "queueViewBasisRecord": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "bonus-trackers-the-record-list-per-type-frame-updates-and-aw": {
    "title": "Bonus trackers: the record list, per-type frame updates and award stats",
    "topic": "mechanics",
