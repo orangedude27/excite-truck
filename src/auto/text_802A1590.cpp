@@ -892,7 +892,7 @@ extern "C" void fn_802A2120(const void* arg0, const void* arg1, s32 arg2) {
 }
 
 extern "C" float getGameTimeSeconds(void);
-extern "C" void fn_802A2434(void *arg0, void *arg1);
+extern "C" void emitRadialDustRing(void *arg0, void *arg1);
 extern "C" f32 lbl_8056472C;
 extern "C" f32 lbl_80564730;
 extern "C" f32 lbl_80564734;
@@ -905,7 +905,7 @@ extern "C" f32 lbl_80564784;
 extern "C" f32 lbl_80564788;
 #pragma push
 #pragma cplusplus off
-void fn_802A2434(void *arg0, void *arg1) {
+void emitRadialDustRing(void *arg0, void *arg1) {
     struct Vec3 { f32 x, y, z; };
     f32 now;
     s32 count;
@@ -1275,10 +1275,10 @@ extern "C" void fn_802A2FCC(const void *arg0, const void *arg1, s32 arg2) {
     struct Vec { u32 x; f32 y; u32 z; } vec;
     unsigned char *base = *(unsigned char **)arg1;
     unsigned char *entry = base + arg2 * 0x3C;
+    u32 vx, vy;
     s32 lt, sign;
     f32 factor, adjustment;
     f32 *third;
-    u32 vy, vx;
     if (*(f32 *)((char *)arg1 + 8) > 2500.0f || *(f32 *)(entry + 0x98) < 5.0f)
         return;
     lt = *(f32 *)(entry + 0x70) < 0.0f;
@@ -1813,11 +1813,11 @@ extern "C" void fn_802A3E58(const void *arg0, const void *arg1, int arg2)
     v[1] = y;
     v[2] = z;
     {
-      const unsigned char *m = *((unsigned char **) arg1);
-      MtxMultVecLocal(m, v, v);
-      v[0] += *((f32 *) (m + 0x24));
-      v[1] += *((f32 *) (m + 0x28));
-      v[2] += *((f32 *) (m + 0x2C));
+      p = *((unsigned char **) arg1);
+      MtxMultVecLocal(p, v, v);
+      v[0] += *((f32 *) (p + 0x24));
+      v[1] += *((f32 *) (p + 0x28));
+      v[2] += *((f32 *) (p + 0x2C));
     }
     obj = *((unsigned char **) arg1);
     k = 2.5f;
