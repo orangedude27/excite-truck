@@ -90,7 +90,7 @@ extern void *getQuietValueFile(void);
 extern void releaseValueFile(void*);
 extern float PSVECDotProduct(float*, float*, float);
 extern void* destroyModelInstanceElement(void*, s32);
-extern char lbl_80330460[];
+extern char sRadiusScoreModeKey[];
 extern char lbl_80330528[];
 extern char lbl_80330688[];
 extern char lbl_803306A0[];
@@ -483,7 +483,7 @@ extern "C" void buildModelEntryPool(void* alarm) {
     s32 n;
     s32 var24;
     obj = *(void**)((char*)getTrackRootObject() + 0x20);
-    gRadiusScoreMode = ((ObjVt*)obj)->f(&lbl_80330460, 0);
+    gRadiusScoreMode = ((ObjVt*)obj)->f(&sRadiusScoreModeKey, 0);
     if (gModelEntryPool.ptr10 != 0) {
         freeArrayWithCallback(gModelEntryPool.ptr10, destroyModelInstanceElement);
         gModelEntryPool.ptr10 = 0;
@@ -609,7 +609,7 @@ s32 buildCoursePathGraph(s32 unused) {
     bMgr->limit = bMgr->cap;
     bMgr->count = 0;
     obj = *(void **)((char *)getTrackRootObject() + 0x20);
-    cfg = getDifficultySettingString((char*)lbl_80330460 + 0x14);
+    cfg = getDifficultySettingString((char*)sRadiusScoreModeKey + 0x14);
     if (((s32 (*)(void*, void*, s32))(*(void ***)obj)[3])(obj, cfg, 0) != 0) {
         ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, cfg);
         iter = getQuietValueFile();
@@ -620,7 +620,7 @@ s32 buildCoursePathGraph(s32 unused) {
                 item = ((void *(*)(void*, s32))(*(void ***)iter)[2])(iter, i);
                 if (!item) break;
                 ((void (*)(void*))(*(void ***)item)[2])(item);
-                if (strcmp((char *)((void *(*)(void*))(*(void ***)item)[2])(item), (char*)lbl_80330460 + 0x24) == 0) {
+                if (strcmp((char *)((void *(*)(void*))(*(void ***)item)[2])(item), (char*)sRadiusScoreModeKey + 0x24) == 0) {
                     bMgr->count += 1;
                     bEnt = &((BEntry *)bMgr->data)[bMgr->count];
                     bEnt->flag = 0;
@@ -725,10 +725,10 @@ s32 buildCoursePathGraph(s32 unused) {
             releaseValueFile(iter);
             goto __shared_return_0;
         }
-        Abend_Log(&lbl_80330460[0x30], ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, &lbl_80330460[0x58]));
+        Abend_Log(&sRadiusScoreModeKey[0x30], ((void *(*)(void*, void*))(*(void ***)obj)[5])(obj, &sRadiusScoreModeKey[0x58]));
         goto __shared_return_0;
     }
-    Abend_Log(&lbl_80330460[0x64]);
+    Abend_Log(&sRadiusScoreModeKey[0x64]);
     __shared_return_0:
     return 0;
 }
