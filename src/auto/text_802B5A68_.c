@@ -1452,7 +1452,7 @@ void updateTerrainBrush(void) {
                     (u8 *)(gBrushList + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))applyBrushSample);
         rebuildDirtyTerrainBlocks();
-    } else if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 2) == 0) {
+    } else if ((((DebugViewerInputState *)&gDebugInputState)->unk0[3] & 2) == 0) {
         forEachBrushCell(cursorPos,
                     (u8 *)(gBrushList + gSelectedBrush * 0x128),
                     (void (*)(s16, s16, u8))drawTerrainMarkerCallback);
