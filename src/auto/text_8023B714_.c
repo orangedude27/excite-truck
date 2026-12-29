@@ -3,7 +3,7 @@
 
 #include <types.h>
 extern void fn_8000D838(void *);
-extern unsigned char lbl_8055F120;
+extern unsigned char sDtorRecord_8055F120;
 extern u32 lbl_80498758[];
 extern u32 lbl_8055F128;
 #pragma scheduling invalid_target
@@ -17,7 +17,7 @@ void initModuleStateBlock(void) {
     u32 emptyType;
     u32 *state;
 
-    fn_8000D838(&lbl_8055F120);
+    fn_8000D838(&sDtorRecord_8055F120);
     state = lbl_80498758 + 1; /* dead base store, kept by opt_dead_assignments off */
     lbl_80498758[0] = 0;
     emptyType = 0x7B;
