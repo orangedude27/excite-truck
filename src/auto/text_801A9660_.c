@@ -1134,7 +1134,7 @@ void activateObstacleWithEvent(void *self, int **eventSink) {
 #pragma processor 750
 #pragma scheduling on
 #pragma use_lmw_stmw off
-extern "C" void fn_801AC0A0(void *arg0, const float *arg1, const float *arg2, int arg3, int arg4)
+extern "C" void dispatchObstacleEventForVehicle(void *arg0, const float *arg1, const float *arg2, int arg3, int arg4)
 {
   extern float lbl_805624E8;
   extern int lbl_803357F0[];
@@ -2083,7 +2083,7 @@ extern "C" void fn_801AD5F4(void *arg0, void *arg1) {
 #pragma pop
 
 extern void notifyEventListenersList2(void *, void *);
-extern void fn_801AC0A0();
+extern void dispatchObstacleEventForVehicle();
 extern void notifySoeventListenersList2(void *, int);
 extern void fn_801A9AB0(void *, void *);
 extern void notifySecondDispatchListeners(void *);
@@ -2140,12 +2140,12 @@ extern void notifyEventListenersList2(void *arg0, void *arg1);
     notifyEventListenersList2(object, eventData);
 }
 /* Post an obstacle event for `obstacle` (two vectors and an event code, via the
- * obstacle-event dispatcher fn_801AC0A0); when `vehicle` is one of the four
+ * obstacle-event dispatcher dispatchObstacleEventForVehicle); when `vehicle` is one of the four
  * soevent tags (CAR/PCAR/ACAR/NCAR at +0x10), also notify the second dispatch
  * list's slot-2 listeners (notifySoeventListenersList2) with the obstacle's notifier sub-object
  * at +0x23C and the vehicle's record index at +0x1EC. */
 void postObstacleEventForVehicle(void *obstacle, float *vecA, float *vecB, int eventCode, void *vehicle) {
-    fn_801AC0A0(obstacle, vecA, vecB, eventCode, (int)vehicle);
+    dispatchObstacleEventForVehicle(obstacle, vecA, vecB, eventCode, (int)vehicle);
     if (vehicle != 0) {
         s32 isVehicle;
         s32 fourcc = *(s32 *)((char *)vehicle + 0x10);
