@@ -309,7 +309,7 @@ float getDirtyScaledTruckValue(void *truck) {
     return *((float *)((unsigned char *)truck + 0x2d8)) * factor;
 }
 
-float fn_80181A48(void *arg0) {
+float getLfoAwareTruckOffset(void *arg0) {
     float f;
     if (*((unsigned char *)arg0 + 0x259D) != 0) {
         f = sDirtyTruckParams[7];
@@ -1543,7 +1543,7 @@ extern float PSVECMag(const void *);
 extern void carPostUpdate(void);
 extern int surfaceRecAt(int);
 extern float getDirtyScaledTruckValue(void *);
-extern float fn_80181A48(void *);
+extern float getLfoAwareTruckOffset(void *);
 extern int getCarIndex(void *);
 extern float lbl_80561CAC;
 extern float lbl_80561CD0;
