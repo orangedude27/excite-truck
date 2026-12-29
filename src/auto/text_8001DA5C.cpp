@@ -705,10 +705,10 @@ extern "C" s32 hudDrawFormatted(s32, s32, const char*, f64, ...);
 extern "C" u32 sLapTitleFadeSeconds[];
 extern "C" char sPaneNameFormat[];
 extern "C" char sPaneSideLeft[];
-extern "C" char lbl_80558D24[];
+extern "C" char sPaneSideRight[];
 __declspec(section ".sdata") extern char sPaneNameFormat[];
 __declspec(section ".sdata") extern char sPaneSideLeft[];
-__declspec(section ".sdata") extern char lbl_80558D24[];
+__declspec(section ".sdata") extern char sPaneSideRight[];
 #pragma push
 #pragma dont_inline off
 /* The four lap-title fade thresholds (seconds) at sLapTitleFadeSeconds. */
@@ -768,7 +768,7 @@ extern "C" void drawLapTitle(s32 records, s32 player) {
         for (s32 row = 0; row < 2; row++) {
             s32* out = (row == 0) ? work.idsB : work.idsA;
             for (s32 col = 0; col < 4; col++) {
-                boundedSprintf(work.text, 0x20, sPaneNameFormat, (row == 0) ? sPaneSideLeft : lbl_80558D24, col);
+                boundedSprintf(work.text, 0x20, sPaneNameFormat, (row == 0) ? sPaneSideLeft : sPaneSideRight, col);
                 out[col] = widget->findPane(work.text);
             }
         }
