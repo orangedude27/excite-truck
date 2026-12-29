@@ -2386,7 +2386,7 @@ extern "C" int readRingMasterASEParams(void *element, void *config) {
         int state;
         char name[0x20];
         float delay;
-        float field2C;
+        float startTime;   /* +0x2C: stamped with sCurrentGameTime by startRingMasterASE */
         float length;
         unsigned char triggered;
         char pad[3];
@@ -2420,7 +2420,7 @@ copy_done:
     self->delay = cfg->value(&sDelayKey, 0.0f);
     self->length = cfg->value(&sLengthKey, -1.0f);
     self->state = 1;
-    self->field2C = 0.0f;
+    self->startTime = 0.0f;
     self->triggered = 0;
     self->sound = createSoundObject(sRingOnSfxName, 1);
     return 1;
