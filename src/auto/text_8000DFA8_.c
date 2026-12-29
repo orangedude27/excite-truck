@@ -32,14 +32,6 @@ static char sContinuePromptArtName[9] = "238";
 static char sFrameArtName[9] = "244";
 static char sDashFontName[13] = "250";
 static char sSaveDataFileName[13] = "260";
-#define s_uiStr_1E0 sHudList0ArtName
-#define s_uiStr_1F0 sHudList1ArtName
-#define s_uiStr_200 sCountdownArtName
-#define s_uiStr_228 sHudIconArtName
-#define s_uiStr_238 sContinuePromptArtName
-#define s_uiStr_244 sFrameArtName
-#define s_uiStr_250 sDashFontName
-#define s_uiStr_260 sSaveDataFileName
 static inline void setRange(s32 *p, s32 a, s32 b) {
     p[1] = a;
     p[2] = b;
