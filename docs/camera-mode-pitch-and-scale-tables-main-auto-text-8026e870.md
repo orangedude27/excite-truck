@@ -10,14 +10,14 @@ The camera unit `main/auto/text_8026E870_` maps a small set of "camera modes" (i
 
 ## Split-screen pitch remap
 
-[adjustCameraPitchForSplitScreen](../src/auto/text_8026E870_.c "[[adjustCameraPitchForSplitScreen]]") warps an angle through `2 * atan(0.4 * tan(0.5 * angle))` while `getActiveRacerCount() > 1`, so each split-screen player sees a fairer view; with one racer the angle passes through unchanged.
+[adjustCameraPitchForSplitScreen](../src/auto/text_8026E870_.c "[[adjustCameraPitchForSplitScreen]]") warps an angle through `floatTwoConst * atan(sPitchTangentScale * tan(floatHalfConst * angle))` = `2·atan(0.4·tan(0.5·angle))` while `getActiveRacerCount() > 1`, so each split-screen player sees a fairer view; with one racer the angle passes through unchanged.
 
 ## Choosing the pitch for a camera object
 
 [selectCameraPitch](../src/auto/text_8026E870_.c "[[selectCameraPitch]]") reads the camera object (`+0x140` attached object, sub-object angle at `+0x258C`, interpolation factor at `+0x13C`, stored pitch at `+0x194`):
 
 - picks stored angle A (`cameraPitchAngleA`) or B (`cameraPitchAngleB`) depending on whether the sub-object angle exceeds 0.001, and remaps both it and the interpolated angle `cameraPitchBlendBase + t*(cameraPitchLimit − cameraPitchBlendBase)` through the split-screen remap;
-- an "elevated" sub-object angle (`+0x25E0` > 0.5, allowed only when the `+0x259C` flag is set) biases the result toward the stored value with a 0.05/0.02-style blend, or falls through to a deity-slot element lookup when that element's `+0x24` field is 1;
+- an "elevated" sub-object angle (`+0x25E0` > `floatHalfConst` = 0.5, allowed only when the `+0x259C` flag is set) biases the result toward the stored value with `sElevatedPitchBlend` (0.05), or falls through to a deity-slot element lookup blended with `sInterpolatedPitchBlend` (0.02) when that element's `+0x24` field is 1;
 - state changes, a not-ready physics step, the tips overlay, or a missing element take the plain stored pitch at `+0x194`. `cameraPitchLimit` is runtime-initialized (.sbss, zero at boot).
 
 ## Scaling by pitch
