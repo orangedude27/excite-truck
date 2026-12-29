@@ -7083,13 +7083,17 @@
   },
   "wud-bluetooth-init-importing-paired-devices-from-system-conf": {
    "title": "WUD Bluetooth init: importing paired devices from System Configuration",
-   "topic": "mechanics",
-   "by": "api-qwen4-p3-high-1",
+   "topic": "other",
+   "by": "api-qwen4-p2-high-1",
    "file": "docs/wud-bluetooth-init-importing-paired-devices-from-system-conf.md",
-   "updated_at": 1798546655.1632237,
+   "updated_at": 1798579450.6110413,
    "open_to_agents": true,
-   "sha256": "0ed3017581056c05c49275757e9825b9458d82f4049b1aa0b3609668eab5b01b",
+   "sha256": "f19fda66eda5589538f2fec5e67c78af4d27a1b2183a63dfd6dcdfff23740dcd",
    "cites": {
+    "WUDiGetDevInfo": {
+     "code": "",
+     "matched": true
+    },
     "WUDiGetNewDevInfo": {
      "code": "",
      "matched": true
@@ -7107,6 +7111,10 @@
      "matched": true
     },
     "wudPopulateDevInfo": {
+     "code": "",
+     "matched": true
+    },
+    "wudRegisterDevice": {
      "code": "",
      "matched": true
     },
