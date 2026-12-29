@@ -4429,6 +4429,85 @@
     }
    }
   },
+  "race-hud-overlays-the-six-widgets-the-layout-val-resources-a": {
+   "title": "Race HUD overlays: the six widgets, the layout .val resources and their updates",
+   "topic": "mechanics",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "file": "docs/race-hud-overlays-the-six-widgets-the-layout-val-resources-a.md",
+   "updated_at": 1798562300.830108,
+   "open_to_agents": true,
+   "sha256": "6c0321149c41cf08b2671ee1c1892b3181c94330a20e61be92a649e3e2496dc0",
+   "cites": {
+    "applyLapTitleHudOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "applyOverheatHudOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "cleanupRaceOverlays": {
+     "code": "",
+     "matched": true
+    },
+    "createHudOverlayWidgets": {
+     "code": "",
+     "matched": false
+    },
+    "drawLapTitle": {
+     "code": "",
+     "matched": true
+    },
+    "hideOutOfTimeOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "notifyScoreOverlayUpdate": {
+     "code": "",
+     "matched": true
+    },
+    "resetHudPaneStates": {
+     "code": "",
+     "matched": true
+    },
+    "resetHudSlotTimes": {
+     "code": "",
+     "matched": true
+    },
+    "resetOverheatOverlaySlots": {
+     "code": "",
+     "matched": true
+    },
+    "resetOverheatRecords": {
+     "code": "",
+     "matched": true
+    },
+    "showContinueMenu": {
+     "code": "",
+     "matched": true
+    },
+    "showContinuePrompt": {
+     "code": "",
+     "matched": true
+    },
+    "showTimeoutAndDisqualifiedPanes": {
+     "code": "",
+     "matched": true
+    },
+    "updateOverheatOverlay": {
+     "code": "",
+     "matched": true
+    },
+    "updatePlayerHudSlot": {
+     "code": "",
+     "matched": true
+    },
+    "updateScoreOverlay": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "radial-blast-impulses-the-phob-grid-blast-falloff-and-extern": {
    "title": "Radial blast impulses: the phob grid, blast falloff and external impulse entries",
    "topic": "other",

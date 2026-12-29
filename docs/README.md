@@ -50,6 +50,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
 - [Race countdown timer HUD](race-countdown-timer-hud.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
+- [Race HUD overlays: the six widgets, the layout .val resources and their updates](race-hud-overlays-the-six-widgets-the-layout-val-resources-a.md)
 - [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
 - [Rain weather effect: samples, depth range and drawing](rain-weather-effect-samples-depth-range-and-drawing.md)
 - [Render subsystem shutdown](render-subsystem-shutdown.md)
