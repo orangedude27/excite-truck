@@ -6969,6 +6969,24 @@
     }
    }
   },
+  "6864679575914d268f0645c8d07ecec0": {
+   "basis": "assembly",
+   "page": "wpad-hid-input-reports-the-dispatcher-the-report-ids-and-the",
+   "status": "proposed",
+   "created_at": 1798563720.9969413,
+   "updated_at": 1798563720.9969413,
+   "written": false,
+   "aside": "",
+   "by": "api-deepseek-v4.1-flash-1017-6",
+   "text": "The HID parser is compiled per game version, never version-checked at runtime: R4QE01/R4QJ01 builds scale Classic Controller sticks to -0x200..0x1FF and expect 8 bytes in a report 0x32, all other builds use -0x400..0x3FF and 7 bytes.",
+   "evidence": "WPADHIDParser_donor.c:44-52 \u2014 R4QE01/R4QJ01 builds use stick range -0x200..0x1FF and a 8-byte report-0x32 check, others -0x400..0x3FF and 7 bytes; used beside [[wpadProcessDataReport]].",
+   "cites": {
+    "wpadProcessDataReport": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "6fa8acca56d243f59b5112726887923b": {
    "basis": "matched",
    "page": "stat-memory-card-section-buffer-layout-keyed-records-and-poi",
