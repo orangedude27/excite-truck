@@ -481,9 +481,7 @@ int sprintf(char *, const char *, ...);
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void fn_802A50F8(void) {
-char *__repair_addr;
-
-    struct Init { s32 a, b; f32 c[28]; };
+    struct Init { s32 a, b; f32 c[15]; s32 d; f32 e[12]; };
     struct Frame { u8 pad[0x18]; struct Init init; u8 unkTail[0x10]; };
     struct Lookup {
         virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
@@ -528,9 +526,7 @@ char *__repair_addr;
     entry = particleEffectEntryPool;
     for (i = 0; i < getTrackCount(); entry += 0xC4, ++i) {
         track = getNoteTrack(i);
-__repair_addr = (char *)(entry + 0xC0);
-
-        *(s32 *)(__repair_addr) = 0;
+        *(s32 *)(entry + 0xC0) = 0;
         if (((s32 (*)(void *, s32))sceneObjectMatchesName)(track, (s32)&lbl_8055CBE8)) {
             section = getSceneObjectByName(track, (s32)&lbl_8055CBE8);
             *(s32 *)(entry + 0xC0) = 0;
@@ -817,7 +813,7 @@ check:
 
 #pragma scheduling on
 void *fn_802A5AE8(void *arg0, s32 arg1, s32 arg2) {
-    s32 size = arg1 * 0xC;
+    s32 size = 0xC * arg1;
     s32 buffer = ((s32 (*)(s32, void *, s32, s32))operatorNewArray)(size + 0x10, lbl_80349CA0, arg1, size);
     *(s32 *)arg0 = constructNewArray(buffer, (void *)noopVec3ElementInit, 0, 0xC, arg1);
     *(s32 *)((u8 *)arg0 + 8) = arg1;
@@ -834,15 +830,16 @@ extern s32 mistItemCount;
 s32 destroySnowSystem(s32 arg0, s32 arg1)
 {
   s32 temp;
+  s32 t;
   s32 *p = (s32 *)arg0;
   if (arg0 != 0)
   {
-    s32 neg = -1;
     releaseTextureRef(p[4]);
-    p[4] = neg;
-    releaseTextureRef(p[3]);
+    t = p[3];
+    p[4] = -1;
+    releaseTextureRef(t);
     temp = p[0];
-    p[3] = neg;
+    p[3] = -1;
     if (temp != 0)
     {
       freeNewArrayBlock(temp - 0x10);
@@ -951,7 +948,9 @@ void fn_802A5CA4(void *arg0)
     f32 x = lbl_80564858;
     f32 z = lbl_80564858;
     f32 *m = (f32 *) w.matrix;
-    w.input[0] = x; w.input[1] = y; w.input[2] = z;
+    f32 *temp;
+    temp = w.input;
+    temp[0] = x; w.input[1] = y; w.input[2] = z;
     if (obj->base == (&w.input[0]))
     {
       f32 xx0 = x * m[0];
@@ -1109,8 +1108,8 @@ void fn_802A62CC(void *arg0, s32 arg1) {
     f32 b;
     f32 c;
     f32 disc;
-    f32 c1;
     s32 *id = (s32 *)((u8 *)arg0 + 0x1C);
+    f32 *temp;
 
     halfFov = getPlayerProgress(*id) * 0.5f;
     nearPlane = getPlayerNearPlane(*id);
@@ -1118,12 +1117,12 @@ void fn_802A62CC(void *arg0, s32 arg1) {
     getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *id);
 
     tanHalfFov = (f32)__ieee754_tan(halfFov);
-    *((f32 *)((u8 *)arg0 + 0x20)) = tanHalfFov;
+    temp = (f32 *)((u8 *)arg0 + 0x20);
+    *temp = tanHalfFov;
 
     sum = farPlane + nearPlane;
     b = (-0.1f * sum) - ((2.0f * farPlane) * nearPlane);
-    c1 = nearPlane * (farPlane * 0.005f);
-    c = c1 -
+    c = (nearPlane * (farPlane * 0.005f)) -
         ((0.05f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
     *((f32 *)((u8 *)arg0 + 0x24)) = 0.3f + nearPlane;
     disc = (b * b) - ((4.0f * sum) * c);
@@ -1362,7 +1361,7 @@ void fn_802A6A7C(void *arg0)
   struct Obj
   {
     u8 pad0[0x10];
-    s32 model;
+    u32 model;
     u8 pad14[0xC];
     f32 pos[3];
     f32 vel[3];
@@ -1376,8 +1375,8 @@ void fn_802A6A7C(void *arg0)
   f32 dz;
   fn_802A6E34(obj);
   {
-    f32 x = 0.0f;
-    f32 y = 1.0f;
+    f32 x = lbl_80564858;
+    f32 y = lbl_8056485C;
     in[0] = x; in[1] = y; in[2] = x;
     if ((obj->axis == (&in[0])) != 0)
     {
@@ -1397,8 +1396,18 @@ void fn_802A6A7C(void *arg0)
     else
     {
       obj->axis[0] = (in[2] * m[2]) + ((in[1] * m[1]) + (in[0] * m[0]));
-      obj->axis[1] = (m[5] * in[2]) + ((in[0] * ((float) m[3])) + (((0, m[0, 4])) * in[1]));
-      obj->axis[2] = (m[8] * in[2]) + ((in[0] * ((float) m[6])) + (((0, m[0, 7])) * in[1]));
+      {
+        f32 m3, m4;
+        m4 = m[4];
+        m3 = m[3];
+        obj->axis[1] = (in[2] * m[5]) + ((in[0] * m3) + (in[1] * m4));
+      }
+      {
+        f32 m6, m7;
+        m7 = m[7];
+        m6 = m[6];
+        obj->axis[2] = (in[2] * m[8]) + ((in[0] * m6) + (in[1] * m7));
+      }
     }
   }
   if (!checkPlayerEntryFlags(obj->model))
@@ -1425,11 +1434,11 @@ void fn_802A6A7C(void *arg0)
       f32 o2 = (dz * m8) + ((dx * m6) + (dy * m7));
       disp[0] = o0; disp[1] = o1; disp[2] = o2;
     }
-    s = -1.5f;
-    obj->vel[0] = obj->axis[0] + (s * disp[0]);
+    s = lbl_805648A4;
+    obj->vel[0] = obj->axis[0] + (disp[0] * s);
     obj->vel[1] = obj->axis[1] + (disp[1] * s);
     obj->vel[2] = obj->axis[2] + (disp[2] * s);
-    s = 0.25f * (1.0f / ((f32) mslSqrt(PSVECDotProduct(obj->vel, obj->vel))));
+    s = lbl_805648B0 * (lbl_8056485C / ((f32) mslSqrt(PSVECDotProduct(obj->vel, obj->vel))));
     obj->vel[0] = obj->vel[0] * s;
     obj->vel[1] = obj->vel[1] * s;
     obj->vel[2] = obj->vel[2] * s;
@@ -1439,15 +1448,11 @@ void fn_802A6A7C(void *arg0)
   else
   {
     f32 ax0 = obj->axis[0];
-    f32 ax1 = obj->axis[1];
-    f32 ax2 = obj->axis[2];
-    f32 s = 0.25f;
-    f32 vx = ax0 * s;
-    dx = ax1 * s;
-    obj->vel[0] = vx;
-    obj->vel[1] = dx;
-    obj->vel[2] = ax2 * s;
-    generateEffectSamples(obj, dx, vx, s);
+    f32 s = lbl_805648B0;
+    obj->vel[0] = ax0 * s;
+    obj->vel[1] = obj->axis[1] * s;
+    obj->vel[2] = obj->axis[2] * s;
+    ((s32 (*)(void *))generateEffectSamples)(obj);
   }
   obj->pos[0] = m[9];
   do
@@ -1514,6 +1519,7 @@ void fn_802A6E34(void *arg0) {
     f32 c;
     f32 disc;
     s32 *id = (s32 *)((u8 *)arg0 + 0x10);
+    f32 temp;
 
     halfFov = getPlayerProgress(*id) * 0.5f;
     nearPlane = getPlayerNearPlane(*id);
@@ -1523,12 +1529,12 @@ void fn_802A6E34(void *arg0) {
     tanHalfFov = (f32)__ieee754_tan(halfFov);
     *((f32 *)((u8 *)arg0 + 0x14)) = tanHalfFov;
 
-    sum = farPlane + nearPlane;
-    b = (-0.5f * sum) - ((2.0f * farPlane) * nearPlane);
-    c = (nearPlane * (0.125f * farPlane)) -
+    b = (-0.5f * (sum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
+    c = (nearPlane * (farPlane / 8.0f)) -
         ((0.015f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
     *((f32 *)((u8 *)arg0 + 0x18)) = 1.0f + nearPlane;
-    disc = (b * b) - ((4.0f * sum) * c);
+    temp = b * b;
+    disc = temp - ((4.0f * sum) * c);
     *((f32 *)((u8 *)arg0 + 0x1C)) =
         (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
 }
@@ -1537,7 +1543,8 @@ extern f32 getWeatherDeltaTime(void);
 extern f32 getDisplayAspectScale(void);
 extern f32 lbl_805648B0;
 extern f32 lbl_805648C0;
-#pragma scheduling invalid_target
+#pragma push
+#pragma processor 750
 void fn_802A6F70(void *arg0, void *arg1) {
     V3A70E4 offsetVec;
     V3A70E4 pointVec;
@@ -1570,24 +1577,22 @@ void fn_802A6F70(void *arg0, void *arg1) {
         pointVec.y = pointBase->y + offsetVec.y;
         pointVec.z = pointBase->z + offsetVec.z;
         if (pointVec.z > *(f32 *)((u8 *)arg0 + 0x18) &&
-            pointVec.z < *(f32 *)((u8 *)arg0 + 0x1C)) {
-            f32 rx = radiusBase + pointVec.z * speed;
-            if (pointVec.x * pointVec.x < rx * rx) {
-                f32 ry = radiusBase + pointVec.z * dt;
-                if (pointVec.y * pointVec.y < ry * ry) {
-                    *(f32 *)(out + 0) = pointVec.x;
-                    *(f32 *)(out + 4) = pointVec.y;
-                    *(f32 *)(out + 8) = pointVec.z;
-                    out += 0xC;
-                }
-            }
+            pointVec.z < *(f32 *)((u8 *)arg0 + 0x1C) &&
+            pointVec.x * pointVec.x < (radiusBase + pointVec.z * speed) *
+                (radiusBase + pointVec.z * speed) &&
+            pointVec.y * pointVec.y < (radiusBase + pointVec.z * dt) *
+                (radiusBase + pointVec.z * dt)) {
+            *(f32 *)(out + 0) = pointVec.x;
+            *(f32 *)(out + 4) = pointVec.y;
+            *(f32 *)(out + 8) = pointVec.z;
+            out += 0xC;
         }
         offset += 0xC;
     }
     *(s32 *)((u8 *)arg0 + 4) =
         ((s32)(out - *(u8 **)arg0)) / 12;
 }
-#pragma scheduling on
+#pragma pop
 /* Fill the object's entries while count (+4) < limit (+8): each gets a primary value in [range@+0x18, +0x1C], two lateral offsets in +/- spread(+0x14)*primary, and a count back. */ s32 generateEffectSamples(void *object, f32 unused1, f32 unused2, f32 unused3) {
     /* Fill object entries while count (+4) < limit (+8): pick a random primary
        value in [field18, field1C] via randFloatBetween, scale by +0x14, then build a
@@ -1645,13 +1650,13 @@ void fn_802A71C4(void *arg0)
   dt = *((volatile f32 *) (p + 0x14));
   threshold = *((volatile f32 *) (p + 0x34));
   speed = dt / divisor;
-  if (threshold >= -0.01f)
+  if (threshold >= lbl_805648C4)
   {
-    scale = 0.5f;
-    one = 1.0f;
+    scale = lbl_80564850;
+    one = lbl_8056485C;
     while (((*((volatile s32 *) (p + 4))) ^ 0) < (*((volatile s32 *) (p + 8))))
     {
-      curve = randFloatBetween(0.0f, 1.0f);
+      curve = randFloatBetween(lbl_80564858, lbl_8056485C);
       temp = scale * curve;
       a = temp;
       factor = scale - a;
@@ -1675,7 +1680,7 @@ void fn_802A71C4(void *arg0)
         volatile f32 *new_var = (volatile f32 *) (p + 0x18);
         f32 start = *new_var;
         f32 v[3];
-        newx = start + (curve * (end - start));
+        newx = start + ((end - start) * curve);
         v[2] = newx;
         v[1] = (dt * newx) * (yStack + ry);
         v[0] = (speed * newx) * (xStack + rx);
@@ -1693,12 +1698,16 @@ void fn_802A71C4(void *arg0)
         f32 localThreshold = *((volatile f32 *) (p + 0x34));
         f32 squared = curve * curve;
         f32 negativeThreshold = -localThreshold;
-        f32 localStart = *((f32 *) ((u8 *) arg0 + 0x18));
-        f32 localEnd = *((f32 *) ((u8 *) arg0 + 0x1C));
+        f32 localStart;
+        f32 localEnd;
         f32 bend = (squared - curve) * negativeThreshold;
-        f32 distance = (curve + bend) * (localEnd - localStart);
+        f32 distance;
         f32 v[3];
-        f32 newxLocal = localStart + distance;
+        f32 newxLocal;
+        localEnd = *((f32 *) ((u8 *) arg0 + 0x1C));
+        localStart = *((f32 *) ((u8 *) arg0 + 0x18));
+        distance = (curve + bend) * (localEnd - localStart);
+        newxLocal = localStart + distance;
         rx = randFloatBetween(-newxLocal, newxLocal);
         ry = randFloatBetween(-newxLocal, newxLocal);
         v[2] = newxLocal;
@@ -1722,6 +1731,7 @@ extern s32 snapPointToGround(void *);
 #pragma dont_inline reset
 #pragma cplusplus on
 extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
+#pragma scheduling 603
     struct Vec3 {
         float x, y, z;
     };
@@ -1763,7 +1773,8 @@ extern "C" s32 initMistItemFromObject(s32 arg0, void *arg1) {
         *(f32 *)(arg0 + 0x28) = v.z;
     }
     s32 tex = RegisterTextureByName(obj->v3(&lbl_8055CC18), 0);
-    f32 inv = 0.5f / *(f32 *)(arg0 + 8);
+    f32 inv = 0.5f;
+    inv /= *(f32 *)(arg0 + 8);
     *(s32 *)(arg0 + 0x2C) = tex;
     *(f32 *)(arg0 + 0x30) = (f32)mslLog2(inv);
     {
@@ -2102,10 +2113,10 @@ extern "C" void appendSampleVector(void *object, float *input) {
     y = input[1];
     z = input[2];
     data[idx].x = x;
-    data += idx;
+    data = data + idx;
     data->y = y;
     data->z = z;
-    ((s32 *)object)[1] = ((s32 *)object)[1] + 1;
+    ((s32 *)object)[1]++;
 }
 #pragma cplusplus off
 #pragma pop
