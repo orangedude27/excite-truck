@@ -1281,7 +1281,10 @@ void *destroyObstacleASE(void *obstacle, int shouldFree) {
             removeFromSecondDispatchList(listNode);
             *(int *)((char *)obstacle + 0xC) = -1;
         }
-        /* Inline list 2 header at +0x70: storage at +0x7C, capacity 0x40. */
+        /* Inline list 2 header at +0x70: storage at +0x7C, capacity 0x40.
+         * The doubled "(unsigned int)obstacle + 0x70 != 0" test is the inlined
+         * clear helper's null check on the embedded list address: always true, and
+         * kept because it is what the compiler emitted. */
         if ((unsigned int)obstacle + 0x70 != 0) {
             if ((unsigned int)obstacle + 0x70 != 0) {
                 *(int *)((char *)obstacle + 0x70) = 0;
