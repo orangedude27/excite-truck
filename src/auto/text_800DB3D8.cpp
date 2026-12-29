@@ -3629,13 +3629,6 @@ extern "C" void AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane(void* arg0, 
     *(void**)((u8*)child + 0xC) = parent;
 }
 #pragma pop
-struct Rect_800DB76C {
-    f32 left;
-    f32 top;
-    f32 right;
-    f32 bottom;
-    Rect_800DB76C() : left(0.0f), top(0.0f), right(0.0f), bottom(0.0f) {}
-};
 extern "C" void fn_800DB76C(f32 *out, void *self, f32 *arg2) {
     struct VR2 {
         f32 x;
