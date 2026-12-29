@@ -1436,8 +1436,8 @@ void updateTerrainBrush(void) {
     if (gSelectedBrush >= ((s32 *)&gBrushList)[1])
         return;
     if (probeGroundFromScreenRay(cursorPos, 0, 0, DrawList_getCurrentMatrix(),
-                    ((Struct804BFF80 *)&gDebugInputState)->unk0[1],
-                    ((Struct804BFF80 *)&gDebugInputState)->unk0[2]) == 0)
+                    ((DebugViewerInputState *)&gDebugInputState)->unk0[1],
+                    ((DebugViewerInputState *)&gDebugInputState)->unk0[2]) == 0)
         return;
 
     if ((((Struct804BFF80 *)&gDebugInputState)->unk0[3] & 1) && (gDebugInputState[0] == 0 || previous != 0)) {
