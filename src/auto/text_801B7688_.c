@@ -236,7 +236,7 @@ extern "C" void *getRaceStateBlock(void);
 void PSVECCrossProduct(float *, float *, float *);
 void PSVECNormalize(float *, float *);
 #pragma push
-#pragma scheduling 603
+#pragma scheduling gekko
 void fn_801B7BA8(float *arg0, float *arg1, float *arg2) {
     float a[3];
     float b[3];
