@@ -312,7 +312,7 @@ extern char lbl_80558B58[4];
 extern char lbl_80558B60[4];
 #define H2(o, k) ((int (*)(void *, char *))*(void **)((char *)*(void **)(o) + 0xC))((o), (k))
 #define H3(o, k, v) ((int (*)(void *, char *, int))*(void **)((char *)*(void **)(o) + 0xC))((o), (k), (v))
-void fn_80012B50(void *arg0, int arg1, void *arg2, void *arg3)
+void fillEveRecord(void *arg0, int arg1, void *arg2, void *arg3)
 {
   char *obj = (char *) arg0;
   int a1 = arg1;
@@ -546,7 +546,7 @@ extern char lbl_80558B78[4];
 extern int stricmp();
 extern int isResourceRegistered();
 extern int fieldMatchesCurrentMode();
-extern void fn_80012B50();
+extern void fillEveRecord();
 #pragma cplusplus on
 extern "C" void fn_8001335C(int a0, int arg1) {
     struct Dummy {
@@ -570,14 +570,14 @@ extern "C" void fn_8001335C(int a0, int arg1) {
                 if ((int)eveCount >= 0x23)
                     Abend_Panic(evesValStrings + 0x4B4, (int)eveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
-                    fn_80012B50(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
+                    fillEveRecord(eveRecordTable + (int)eveCount * 0x84, (int)eveCount, obj, arg1);
                     eveCount = (void *)((int)eveCount + 1);
                 }
             } else if (stricmp(obj->name(), lbl_80558B78) == 0) {
                 if (myoEveCount >= 0x23)
                     Abend_Panic(evesValStrings + 0x4E4, myoEveCount - 1);
                 if (fieldMatchesCurrentMode(obj) != 0) {
-                    fn_80012B50(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
+                    fillEveRecord(myoEveRecordTable + myoEveCount * 0x88, -1 - myoEveCount, obj, arg1);
                     *(int *)(myoEveRecordTable + myoEveCount * 0x88 + 0x84) = 0;
                     myoEveCount += 1;
                 }

@@ -406,7 +406,7 @@ extern void initContestRef(void *, s32);
 extern u32 sTrackElementName; /* the string "track": the table element a contest's track is read from */
 
 /* One event (a cup) of the event table at eveRecordTable, 0x84 bytes each;
- * fn_80012B50 fills a record from the event's parameter table object.  Only
+ * fillEveRecord fills a record from the event's parameter table object.  Only
  * the fields this unit reads are named. */
 struct EventRecord {
     s32 index;        /* +0x00: its index in the table */
@@ -418,7 +418,7 @@ struct EventRecord {
 };
 
 /* One contest (a course of an event) of the table at contestEntryTable, 0x28 bytes
- * each, count contestEntryCount; fn_80012B50 appends one per contest of an event. */
+ * each, count contestEntryCount; fillEveRecord appends one per contest of an event. */
 struct ContestEntry {
     s32 index;    /* +0x00: its index in the table */
     s32 eventId;  /* +0x04: the event the contest belongs to */
