@@ -802,7 +802,6 @@ void runEndOfRaceProcessing(void)
 
   }
 }
-#pragma pool_data reset
 #pragma dont_inline reset
 #pragma small_data on
 
