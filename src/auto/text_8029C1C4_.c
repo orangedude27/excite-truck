@@ -516,11 +516,11 @@ extern unsigned char splashTexDefaultPath[], splashTextureParamName[];
  * (cleared otherwise). Paired with destroyWaterSplashEmitter. */
 extern "C" void createWaterSplashEmitter(void) {
     extern void **findParamObject(void *);
-    struct Dummy {
+    struct WaterParams {
         virtual void pad0(); virtual void pad1(); virtual void pad2(); virtual void pad3();
-        virtual int *get(void *, int *);
+        virtual int *getTexturePath(void *, int *);
         virtual void pad5(); virtual void pad6(); virtual void pad7();
-        virtual float get2(void *, float);
+        virtual float getShading(void *, float);
     };
     struct EffectDesc {
         float f00, f04, f08;
@@ -538,10 +538,10 @@ extern "C" void createWaterSplashEmitter(void) {
     EffectDesc desc;
     float shading = 0.75f;
     int *texturePath = (int *)&splashTexDefaultPath;
-    Dummy *waterParams = (Dummy *)findParamObject(&waterParamName);
+    WaterParams *waterParams = (WaterParams *)findParamObject(&waterParamName);
     if (waterParams != 0) {
-        texturePath = waterParams->get((void *)&splashTextureParamName, texturePath);
-        shading = waterParams->get2(&shadingParamName, shading);
+        texturePath = waterParams->getTexturePath((void *)&splashTextureParamName, texturePath);
+        shading = waterParams->getShading(&shadingParamName, shading);
     }
     if (isSplashSystemActive() != 0 || numWaterPools > 0 || numShallowWaterAreas > 0) {
         clearEffectArgs(&desc.mode);
