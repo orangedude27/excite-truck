@@ -31,6 +31,10 @@
 // Session after that re-verified once more: get_candidate strips target_function,
 // claim_readable refused while the ticksToSeconds lease stands, facts/pages/mod
 // queues still empty. No source changes beyond this note; OPEN ITEMS unchanged.
+// Latest session: get_candidate/get_assembly still strip target_function; the
+// ticksToSeconds lease (expires 1798548489) still blocks claim_readable. The
+// function is fully readable and byte-identical (this guarded edit verifies);
+// nothing else actionable until the lease lapses and the bug is fixed.
 
 // OPEN ITEMS (once function tools work):
 // - ticksToSeconds (0x801A6370): DONE — the in-file bias-below-union variant is
