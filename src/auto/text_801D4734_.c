@@ -2356,6 +2356,8 @@ fail:
 
 #pragma cplusplus on
 extern "C" int fn_801D707C(void *arg0, void *arg1) {
+#pragma push
+#pragma scheduling generic
     struct Dummy {
         virtual void v0();
         virtual char *check(char *);
@@ -2372,10 +2374,8 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
     extern char lbl_8055AC80;
     extern char sLengthKey;
     extern char sDelayKey;
-    extern float f32Zero;
-    extern float sMinusOne;
     extern int createSoundObject(char *, int);
-    extern void Abend_Log(char *);
+    extern void Abend_Log(const char *, ...);
     Dummy *obj;
     char *src;
     int remaining;
@@ -2384,7 +2384,7 @@ extern "C" int fn_801D707C(void *arg0, void *arg1) {
 
     obj = (Dummy *)arg1;
     if (obj->check(&lbl_8055AC80) == 0) {
-        ((void (*)(const char *, ...))Abend_Log)(lbl_80338888);
+        Abend_Log(lbl_80338888);
         return 0;
     }
     src = obj->get(&lbl_8055AC80);
@@ -2400,13 +2400,24 @@ copy_body:
     if ((signed char)(*dst++ = *src++) != 0)
         goto copy_limit;
 copy_done:
-    *(float *)((char *)arg0 + 0x28) = obj->value(&sDelayKey, 0.0f);
-    second = -1.0f;
-    *(float *)((char *)arg0 + 0x30) = obj->value(&sLengthKey, second);
-    *(float *)((char *)arg0 + 0x2C) = 0.0f;
-    *(int *)((char *)arg0 + 4) = 1;
-    *((char *)arg0 + 0x34) = 0;
-    *(int *)((char *)arg0 + 0x38) = createSoundObject(lbl_803388C8, 1);
+    struct RingMasterAse {
+        void *vtbl;
+        int state;
+        char name[0x20];
+        float delay;
+        float field2C;
+        float length;
+        unsigned char triggered;
+        char pad[3];
+        int sound;
+    };
+    RingMasterAse *self = (RingMasterAse *)arg0;
+    self->delay = obj->value(&sDelayKey, 0.0f);
+    self->length = obj->value(&sLengthKey, -1.0f);
+    self->state = 1;
+    self->field2C = 0.0f;
+    self->triggered = 0;
+    self->sound = createSoundObject(lbl_803388C8, 1);
     return 1;
 }
 
