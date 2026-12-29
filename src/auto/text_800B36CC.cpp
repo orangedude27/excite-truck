@@ -21844,7 +21844,7 @@ extern "C" void dbPrintf(const char *fmt, ...) {
 }
 
 struct Fn800D1F7CStringTable { const char header[0x28]; const char summary[0x20]; const char node[1]; };
-extern "C" const char lbl_8031E9D0[];
+extern "C" const char sDbgStringTable[];
 extern "C" { DECL_SECTION(".sdata") extern const char lbl_805597D8[]; }
 extern "C" { DECL_SECTION(".sdata") extern const char lbl_805597DC[]; }
 extern "C" void dbPrintf(const char *, ...);
@@ -21857,7 +21857,7 @@ extern "C" s32 MapFile_QuerySymbol__Q26nw4hbm2dbFUlPUcUl(u32, u8 *, u32);
 extern "C" void dbPrintStackTrace(s32 *arg0, s32 arg1) {
     u8 scratch[0x104];
     const Fn800D1F7CStringTable *messages =
-        (const Fn800D1F7CStringTable *)lbl_8031E9D0;
+        (const Fn800D1F7CStringTable *)sDbgStringTable;
     u32 temp_r28;
     u32 var_r27;
     s32 var_r0;
@@ -21903,7 +21903,7 @@ extern "C" void Console_Printf__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHeadPC
 extern "C" void Console_DrawDirect__Q26nw4hbm2dbFPQ46nw4hbm2db6detail11ConsoleHead(void *);
 extern "C" void PPCHalt(void);
 extern "C" void fn_800D2098(const char *file, s32 line, const char *msg, va_list vlist) {
-    const char *strings = lbl_8031E9D0;
+    const char *strings = sDbgStringTable;
     OSDisableInterrupts();
     viSetPreRetraceCallback(0);
     AIRegisterDMACallback_800591F0(0);
@@ -27301,7 +27301,7 @@ extern "C" void Play__Q210homebutton9RemoteSpkFliSc(void *arg0, long arg1, int a
 extern "C" void RemoteSpk_handleAction(s32, s32);
 extern u8 gDebugConsoleAlarmInited;
 extern OSAlarm gDebugConsoleHideAlarm;
-extern const char lbl_8031E9D0[];
+extern const char sDbgStringTable[];
 extern "C" const char lbl_805597DC[2];
 extern u32 gDebugConsoleHideDelay;
 extern "C" void hideDebugConsole(void);
@@ -27318,7 +27318,7 @@ extern "C" void Panic__Q26nw4hbm2dbFPCciPCce(const char *file, s32 line, const c
 }
 
 void nw4hbm::db::Warning(const char* file, int line, const char* msg, ...) {
-    const char* str = lbl_8031E9D0;
+    const char* str = sDbgStringTable;
 
     if (gDebugConsoleAlarmInited == 0) {
         OSCreateAlarm(&gDebugConsoleHideAlarm);
