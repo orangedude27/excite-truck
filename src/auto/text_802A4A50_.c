@@ -66,7 +66,7 @@ s32 setModelColor(s32);
 s32 setViewScaleRange(f32, f32, f32);
 f32 updateWeatherDeltaTime(void);
 void fn_802A6A7C();
-void fn_802A6E34(void *);
+void updateRainDepthRange(void *);
 void fn_802A6F70(void *, void *);
 void fn_802A71C4(void *);
 s32 generateEffectSamples(void *, f32, f32, f32);
@@ -1381,7 +1381,7 @@ void fn_802A6A7C(void *arg0)
   long pad;
   f32 dy;
   f32 dz;
-  fn_802A6E34(obj);
+  updateRainDepthRange(obj);
   {
     f32 x = lbl_80564858;
     f32 y = lbl_8056485C;
@@ -1512,7 +1512,7 @@ extern float lbl_80564850, lbl_8056485C, lbl_80564860, lbl_80564890, lbl_805648B
 #pragma push
 #pragma optimization_level 4
 #pragma processor 750
-void fn_802A6E34(void *arg0) {
+void updateRainDepthRange(void *arg0) {
     f32 sp14;
     f32 sp10;
     s32 spC;
