@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 
 extern int fn_8000D838(int *);
-extern int gStateDtorRecord2;
+extern int sUnitStaticDtorRecord_802314B4_;
 extern int gStateFlag2;
 extern int gStateWords2[];
 #pragma scheduling invalid_target
@@ -10,7 +10,7 @@ extern int gStateWords2[];
 /* Initialize a small state block and reset its 5-word parameter array to {0, 0x7B, 0, 0, 0}. */
 void initStaticStateBlock2(void) {
     int paramValue;
-    fn_8000D838(&gStateDtorRecord2);
+    fn_8000D838(&sUnitStaticDtorRecord_802314B4_);
     *(volatile int *)&gStateFlag2 = 0x7F000000;
     ((volatile int *)gStateWords2)[0] = 0;
     paramValue = 0x7B;
