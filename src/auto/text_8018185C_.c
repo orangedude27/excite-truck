@@ -287,22 +287,12 @@ void computeEngineSoundCurve(void *arg0, const float *arg1)
 
 void buildCarEngineSoundCurve(void *dst, float * __restrict arg1, void *arg2, float scale, float farg1, float farg2) {
     float values[6];
-    float a, b, c, d;
-    float t0, t1, t2, t3;
-    a = arg1[0x54 / 4];
-    b = arg1[0x50 / 4];
-    c = arg1[0x5C / 4];
-    d = arg1[0x58 / 4];
-    t0 = a * scale;
-    t1 = b * scale;
-    t2 = t0 / lbl_80561CC4;
-    t3 = t1 / lbl_80561CC8;
+    values[0] = (arg1[0x54 / 4] * scale) / lbl_80561CC4;
+    values[2] = (arg1[0x50 / 4] * scale) / lbl_80561CC8;
+    values[1] = arg1[0x5C / 4] * farg2;
+    values[3] = arg1[0x58 / 4] * farg1;
     values[4] = arg1[0x68 / 4];
     values[5] = arg1[0x60 / 4];
-    values[0] = t2;
-    values[2] = t3;
-    values[1] = c * farg2;
-    values[3] = d * farg1;
     computeEngineSoundCurve(dst, values);
 }
 /* Return the truck's value at +0x2D8 scaled by tuning coefficient [6] from the dirty
