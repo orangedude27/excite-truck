@@ -7,13 +7,13 @@ extern void fn_8000D838(void *);
 extern void fn_8002F53C(void *, void *, u32, u32, u32);
 extern s16 gNoBlendMode, gDefaultRequestedBlendMode, gDefaultPipelineBlendMode;
 extern unsigned char sDtorRecord_8055FD00;
-extern unsigned char lbl_804CA088[];
+extern unsigned char gSceneLightEntries[];
 extern void noOpSceneLightCtor(void);
 #pragma push
 #pragma scheduling invalid_target
-/* Static-init thunk: registers the blend-state block at sDtorRecord_8055FD00 as a dtor record, sets the blend globals, and constructs 7 scene-light entries at lbl_804CA088. */ void staticInitRenderState(void) {
+/* Static-init thunk: registers the blend-state block at sDtorRecord_8055FD00 as a dtor record, sets the blend globals, and constructs 7 scene-light entries at gSceneLightEntries. */ void staticInitRenderState(void) {
     /* Static-init thunk: initialize sDtorRecord_8055FD00 block (fn_8000D838), set related globals
-     * at gNoBlendMode/0A/0C, then construct 7 elements of 0x14 bytes at lbl_804CA088
+     * at gNoBlendMode/0A/0C, then construct 7 elements of 0x14 bytes at gSceneLightEntries
      * via fn_8002F53C using noOpSceneLightCtor as ctor. */
     register int blendStateWord;
     fn_8000D838(&sDtorRecord_8055FD00);
@@ -21,7 +21,7 @@ extern void noOpSceneLightCtor(void);
     gNoBlendMode = 0x100;
     gDefaultRequestedBlendMode = blendStateWord;
     gDefaultPipelineBlendMode = 0x401;
-    fn_8002F53C(lbl_804CA088, &noOpSceneLightCtor, 0, 0x14, 7);
+    fn_8002F53C(gSceneLightEntries, &noOpSceneLightCtor, 0, 0x14, 7);
 }
 #pragma pop
 

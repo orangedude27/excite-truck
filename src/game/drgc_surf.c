@@ -127,7 +127,7 @@ extern f32 lbl_804C56C0[];
 extern f32 cpuLightParams[];
 extern f32 lbl_8056500C;
 extern f32 PSVECSquareDistance(void *, void *);
-/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at lbl_804CA088; these objects need no setup. */
+/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at gSceneLightEntries; these objects need no setup. */
 void noOpSceneLightCtor(void) {
 }
 
@@ -1504,7 +1504,7 @@ void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
 #undef kBadSurfTypeMsg
 }
 #pragma scheduling on
-/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at lbl_804CA088; these objects need no setup. */ void mrModelNoopGroupHook(void) {
+/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at gSceneLightEntries; these objects need no setup. */ void mrModelNoopGroupHook(void) {
     /* No-op per-group hook passed to VisitGroupIds during group-list traversal:
        the caller only needs to walk the groups, so this does nothing. */
 }
@@ -1512,7 +1512,7 @@ void drLoadSurface(u8 *surface, s32 modelBase, s32 name) {
 /* No-op per-group hook passed to VisitGroupIds by the model texture-registration helper
  * (mrModelRegisterTextures) while it walks a model's group list: the traversal itself is
  * all the caller needs, so this does nothing. */
-/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at lbl_804CA088; these objects need no setup. */ void mrModelEmptyGroupHook(void) {
+/* No-op constructor: the static-init thunk staticInitRenderState passes this as the ctor callback for the 7 0x14-byte scene-light entries at gSceneLightEntries; these objects need no setup. */ void mrModelEmptyGroupHook(void) {
 }
 
 void drSetExtrudeScale(f32 extrudeScale) {

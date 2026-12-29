@@ -2327,7 +2327,7 @@ static ClearState_802D2218 sClearState_802D2218;  /* gGxParams */
 static unsigned char sFogState_802D2218[0x20];    /* gGxFogState */
 static DefaultLight_802D18E8 sDefaultLight_802D18E8; /* gPendingTevState */
 static unsigned char sBssGap_802D18E8[0x4A38 - 0x4180 - sizeof(DefaultLight_802D18E8)];
-static unsigned char sLightEntries_802D18E8[0x90];  /* lbl_804CA088: SceneLight_802D18E8[], 0x14 each */
+static unsigned char sLightEntries_802D18E8[0x90];  /* gSceneLightEntries: SceneLight_802D18E8[], 0x14 each */
 static unsigned char sLightObjs_802D18E8[8][0x40];  /* lbl_804CA118: GXLightObj[8] */
 /* mwcc lays the pooled .bss out in order of first use by generated code; until the
    earlier functions of this file use these variables, this unused function fixes the order. */
