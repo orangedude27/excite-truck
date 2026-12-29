@@ -256,7 +256,7 @@ static inline Vec3 getPropertyVector(void *property, char *label) {
  * +0x08/+0x10 intercepts) for one car part from the "top"/"bottom" vectors of
  * the part returned by Parent::get(index); zeroes it when the part is absent. */
 void setupSlopeFromPoints(void *out, void *parent, int index, int value, float scale, float bias) {
-    extern char lbl_8055AFDC, lbl_8055AFE4;
+    extern char sPropertyVal1Label, lbl_8055AFE4;
     extern float lbl_80562E8C;
     register void *result;
     Vec3 first, second;
@@ -271,7 +271,7 @@ void setupSlopeFromPoints(void *out, void *parent, int index, int value, float s
     if (result != 0) {
         float temp;
         float temp6;
-        first = getPropertyVector(result, &lbl_8055AFDC);
+        first = getPropertyVector(result, &sPropertyVal1Label);
         second = getPropertyVector(result, &lbl_8055AFE4);
         temp6 = first.f.x * scale - bias;
         temp = temp6;
