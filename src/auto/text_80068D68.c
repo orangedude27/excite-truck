@@ -2189,9 +2189,9 @@ u8 wudPopulateDevInfo(void) {
             dev->subclass = 2;
             dev->hhAttrMask = 0x8074;
             dev->appID = 3;
-            debugPrint(strings + 0x1CC, dev->devAddr[0], dev->devAddr[1], dev->devAddr[2], dev->devAddr[3], dev->devAddr[4], dev->devAddr[5]);
-            debugPrint(strings + 0x390, dev->conf);
         }
+        debugPrint(strings + 0x1CC, dev->devAddr[0], dev->devAddr[1], dev->devAddr[2], dev->devAddr[3], dev->devAddr[4], dev->devAddr[5]);
+        debugPrint(strings + 0x390, dev->conf);
         entry += 0x46;
         addr += 0x46;
         i++;
