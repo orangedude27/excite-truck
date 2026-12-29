@@ -7213,16 +7213,16 @@ void fn_80066EB0(s32 arg0, u8 *arg1) {
 }
 
 // Empty placeholder: this WPAD function has no body in the original.
-/* Empty 4-byte blr stub with no body in the original; sits directly before fn_800678DC's WPAD data-processing routine. */ void wpadNoopStub_800678D8(void) {
+/* Empty 4-byte blr stub with no body in the original; sits directly before decodeInputReport3e's WPAD data-processing routine. */ void wpadNoopStub_800678D8(void) {
 }
 
-// fn_800678DC: WPAD data processing
+// decodeInputReport3e: WPAD data processing
 __declspec(section ".sdata") extern f64 lbl_80560CE8;
 __declspec(section ".sdata") extern f32 lbl_80560CD8;
 __declspec(section ".sdata") extern unsigned char sReport3eReceived[];
 __declspec(section ".sdata") extern unsigned char sReport3fReceived[];
 
-void fn_800678DC(s32 chan, u8 *data)
+void decodeInputReport3e(s32 chan, u8 *data)
 {
     typedef struct {
         u8 _head[0xA0];
