@@ -1483,7 +1483,7 @@ extern "C" const char lbl_8032AF0C[];
 extern "C" const char lbl_8032AEF4[];
 extern "C" const char lbl_8032AED4[];
 extern "C" const char lbl_8032AEB4[];
-extern "C" u8 lbl_805599D8;
+extern "C" u8 sTocExtSuffixA;
 #pragma push
 #pragma scheduling on
 extern "C" void reloadResourceTocs(void) {
@@ -1520,7 +1520,7 @@ scan_step_1:
 scan_test_1:
                 if ((s8)*dst_s1 != 0) goto scan_step_1;
                 if (rem_s1 <= 0) goto suffix_done_1;
-                src_a1 = (char *)&lbl_805599D8; goto append_1;
+                src_a1 = (char *)&sTocExtSuffixA; goto append_1;
 limit_1:
                 --rem_s1; if (rem_s1 > 0) goto append_1; dst_s1[-1] = 0; goto suffix_done_1;
 append_1:
