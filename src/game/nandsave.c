@@ -3,7 +3,7 @@
 // Static-init thunk constructRmemcardModule (+ .ctors slot 0x802ED61C) remains in
 // auto/text_802E988C_.c pending a promotion pass.
 extern int KERNEL_GetTimeMs(void);
-__declspec(section ".data") extern int lbl_80507288;
+__declspec(section ".data") extern int gRmemcardAsyncStateArray;
 extern int NANDCheck(unsigned int, unsigned int, unsigned int *);
 extern char rmemcardLogStrings[];
 // split_file divides it into the game's real files (file_status shows its range).
@@ -379,7 +379,7 @@ extern char gNandSaveCorrupt;
 extern int rmemcardWaitAsync(void *, void (*)(void), int);
 extern int KERNEL_GetTimeMs(void);
 extern char lbl_8034E024[];
-__declspec(section ".data") extern int lbl_80507288;
+__declspec(section ".data") extern int gRmemcardAsyncStateArray;
 extern unsigned char lbl_80560035;
 extern char lbl_8034E0BC[];
 extern int HomeMenu_isActive(void);
@@ -455,7 +455,7 @@ extern void recoverNandSpace(int);
 #define rmemcard_test_banner_ok rmemcardTestBannerOk
 #define rmemcard_file_exists    rmemcardFileExists
 #define rmemcard_recover_space  recoverNandSpace
-#define rmemcard_async_state    lbl_80507288
+#define rmemcard_async_state    gRmemcardAsyncStateArray
 #define rmemcard_timeout_msg    lbl_8034E024
 #define RMEMCARD_ASYNC_BUFFER_SIZE 0x55730
 
@@ -552,7 +552,7 @@ extern void recoverNandSpace(int);
 #pragma push
 #pragma optimization_level 3
 void rmemcardPumpAsync(void) {
-#define rmemcardSave    lbl_80507288
+#define rmemcardSave    gRmemcardAsyncStateArray
 #define bannerPath      lbl_8034E108
 #define beginWrite      NandBeginWrite
 #define writeIdle       rmemcardWriteStopped
@@ -630,7 +630,7 @@ int rmemcardWriteIsIdle(int *writeState) { return *writeState == 0; }
 #pragma pop
 extern int KERNEL_GetTimeMs(void);
 extern char lbl_8034E024[];
-extern int lbl_80507288;
+extern int gRmemcardAsyncStateArray;
 extern unsigned char lbl_80560035;
 extern char lbl_8034E0BC[];
 extern int HomeMenu_isActive(void);
@@ -884,7 +884,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 #define nandLogPrintf         Abend_Log
 #define gNandSaveInvalid      gNandSaveCorrupt
 #define rmemcard_async_buffer gMemcardAsyncBuffer
-#define rmemcard_async_state  lbl_80507288
+#define rmemcard_async_state  gRmemcardAsyncStateArray
 #define BANNER_RES_TAG        0x5256424E
 #define MAX_NAME_LEN          0x100
     char *ctx;
@@ -929,7 +929,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 #undef rmemcard_wait_async
 }
 
-__declspec(section ".data") extern int lbl_80507288;
+__declspec(section ".data") extern int gRmemcardAsyncStateArray;
 struct NandSaveState {
     int state;
     char pad[0x258];
@@ -939,7 +939,7 @@ struct NandSaveState {
 #pragma scheduling 603
 /* Poll the async NAND save's recorded result once per UI frame: guarded by the busy flag
  * lbl_80560035 and skipped while the home menu is active, it checks the idle save state
- * machine (lbl_80507288) for a finished async write whose result at +0x25C failed with
+ * machine (gRmemcardAsyncStateArray) for a finished async write whose result at +0x25C failed with
  * -9 (dispatch recovery request 6) or -11 (title not found; dispatch create request 5),
  * logging anything else, then clears the recorded result and the busy flag. */
 void pollNandSaveResult(void) {
@@ -951,8 +951,8 @@ void pollNandSaveResult(void) {
             return;
         }
         lbl_80560035 = 1;
-        if (lbl_80507288 == 1) {
-            switch (*(int *)((char *)&lbl_80507288 + 0x25C)) {
+        if (gRmemcardAsyncStateArray == 1) {
+            switch (*(int *)((char *)&gRmemcardAsyncStateArray + 0x25C)) {
             case 0:
                 break;
             case -9:
@@ -966,7 +966,7 @@ void pollNandSaveResult(void) {
                 break;
             }
         }
-        *(int *)((char *)&lbl_80507288 + 0x25C) = 0;
+        *(int *)((char *)&gRmemcardAsyncStateArray + 0x25C) = 0;
         lbl_80560035 = 0;
     }
 }
