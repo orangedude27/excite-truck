@@ -5984,17 +5984,17 @@ extern "C" void drawSolidBeam(void*, void*, s32, f32);
     VecWords origin;
     f32 scaled[3];
     f32 worldPoint[3];
-    f32 *entry = (f32 *) (((u8 *) shape) + 0x3C);
+    f32 *vertex = (f32 *) (((u8 *) shape) + 0x3C);
     const f32 *matrix = *((const f32 **) (((u8 *) shape) + 0xC));
     s32 color = gShapeBeamColor;
-    s32 i = 0;
+    s32 vertexIndex = 0;
     origin = *((const VecWords *) (matrix + 9));
-    for (; i < *((s32 *) (((u8 *) shape) + 0xBC)); entry += 4, i++)
+    for (; vertexIndex < *((s32 *) (((u8 *) shape) + 0xBC)); vertex += 4, vertexIndex++)
     {
-      f32 w = entry[3];
-      scaled[0] = entry[0] * w;
-      scaled[1] = entry[1] * w;
-      scaled[2] = entry[2] * w;
+      f32 w = vertex[3];
+      scaled[0] = vertex[0] * w;
+      scaled[1] = vertex[1] * w;
+      scaled[2] = vertex[2] * w;
       const f32 *mat = *((const f32 **) (((u8 *) shape) + 0xC));
       if (worldPoint == scaled)
       {
