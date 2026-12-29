@@ -45,37 +45,40 @@ int stricmp(const char *, const char *);
 #pragma opt_unroll_loops off
 #pragma cplusplus on
 #pragma use_lmw_stmw off
-extern "C" void readGradeInfoFromRecord(int *arg0, void *arg1) {
+/* Fill a grade-info block from a contest grade record: slot 5 gets the record's
+   grade name index (default 2), slots 0-4 the per-grade thresholds read by key,
+   and slot 4 is then cleared to 0. */
+extern "C" void readGradeInfoFromRecord(int *gradeInfo, void *gradeRecord) {
     struct GradeRecord {
         virtual void v0();
         virtual void v1();
         virtual void v2();
         virtual void v3();
-        virtual char *getString(char *, char *);
+        virtual char *getString(char *key, char *fallback);
         virtual void v5();
-        virtual int getInt(char *, int);
+        virtual int getInt(char *key, int fallback);
     };
-    extern char *gradeNames[];
-    extern char lbl_802FDB44[];
-    extern char lbl_802FDB54[];
-    int i;
-    char *name;
+    extern char *gradeNames[];   /* {"S", "A", "B", "C", "D"} */
+    extern char lbl_802FDB44[]; /* ROM string key for the grade name lookup */
+    extern char lbl_802FDB54[]; /* ROM string key for the grade name fallback */
+    int gradeIndex;
+    char *recordName;
 
-    arg0[5] = -1;
-    name = ((GradeRecord *)arg1)->getString(lbl_802FDB44, lbl_802FDB54);
-    for (i = 0; i < 5; i++) {
-        if (stricmp(gradeNames[i], name) == 0)
-            arg0[5] = i;
+    gradeInfo[5] = -1;
+    recordName = ((GradeRecord *)gradeRecord)->getString(lbl_802FDB44, lbl_802FDB54);
+    for (gradeIndex = 0; gradeIndex < 5; gradeIndex++) {
+        if (stricmp(gradeNames[gradeIndex], recordName) == 0)
+            gradeInfo[5] = gradeIndex;
     }
-    if (arg0[5] == -1)
-        arg0[5] = 2;
+    if (gradeInfo[5] == -1)
+        gradeInfo[5] = 2;
     {
         int j = 5;
         while (j-- > 0) {
-            arg0[j] = ((GradeRecord *)arg1)->getInt(gradeNames[j], -1);
+            gradeInfo[j] = ((GradeRecord *)gradeRecord)->getInt(gradeNames[j], -1);
         }
     }
-    arg0[4] = 0;
+    gradeInfo[4] = 0;
 }
 #pragma pop
 /* Return index of first element in 5-value array within [0, maxValue], or -1 if none. */
