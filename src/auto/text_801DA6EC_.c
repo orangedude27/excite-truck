@@ -57,7 +57,7 @@ extern void initTableCatalog(int, int);
 extern char *catalogEntryName(int, int);
 extern float sampleBaseGroundHeight(int, int, int);
 extern int attachObjectToNamedEmitters(unsigned char *, int);
-extern char lbl_8055ADA0;
+extern char sPathNodeHeapTag;
 extern char lbl_8055ADA8;
 extern float lbl_80562B50;
 #pragma push
@@ -102,7 +102,7 @@ copy_body:
 copied:
 
     *(int *)(record + 0x20) = value;
-    cursor = operatorNew(0x10, &lbl_8055ADA0);
+    cursor = operatorNew(0x10, &sPathNodeHeapTag);
     if (cursor != 0)
         cursor = initPathCursor();
     *(int *)(record + 0x28) = (int)cursor;
