@@ -620,7 +620,7 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
     return ret;
 }
 extern char sOverwriteProfileQuestion[];
-extern char lbl_80343FF0[];
+extern char sCreateProfileTitle[];
 #pragma push
 #pragma opt_propagation off
 int confirmProfileOverwrite(void) {
@@ -629,7 +629,7 @@ int confirmProfileOverwrite(void) {
     if (((int (*)(void))isIdentSlotEmpty)() != 0)
         return 1;
     body = sOverwriteProfileQuestion;
-    title = lbl_80343FF0;
+    title = sCreateProfileTitle;
     return ((int (*)(void *, void *, int))showConfirmBox)(title, body, 0);
 }
 #pragma pop
