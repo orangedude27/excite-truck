@@ -391,36 +391,16 @@ extern float lbl_80564DB0;
 #pragma scheduling invalid_target
 extern "C" void fn_802BF600(void *arg0, char *dst, const char *src)
 {
-    int __rise;
-    extern float sWaterSurfaceHeight;
-    int *temp;
-    __rise = (*(const int *)(src + 0x04));
-    temp = (int *)(dst + 0x10);
-    *temp = (*(const int *)(src + 0x10));
-    *(int *)(dst + 0x04) = __rise;
-    *(int *)(dst + 0x1C) = (*(const int *)(src + 0x1C));
-    *(int *)(dst + 0x28) = (*(const int *)(src + 0x28));
-    float f10 = *(float *)(dst + 0x10);
-    float f4 = *(float *)(dst + 0x04);
-    float f1c = *(float *)(dst + 0x1C);
-    float f28 = *(float *)(dst + 0x28);
-    float s4 = f4 * -1.0f;
-    float s10 = f10 * -1.0f;
-    float s1c = f1c * -1.0f;
-    float s28 = f28 * -1.0f;
-    *(int *)(dst + 0x00) = (*(const int *)(src + 0x00));
-    *(int *)(dst + 0x08) = (*(const int *)(src + 0x08));
-    *(int *)(dst + 0x0C) = (*(const int *)(src + 0x0C));
-    *(int *)(dst + 0x14) = (*(const int *)(src + 0x14));
-    *(int *)(dst + 0x18) = (*(const int *)(src + 0x18));
-    *(int *)(dst + 0x20) = (*(const int *)(src + 0x20));
-    *(int *)(dst + 0x24) = (*(const int *)(src + 0x24));
-    *(int *)(dst + 0x2C) = (*(const int *)(src + 0x2C));
-    *(float *)(dst + 0x04) = s4;
-    *(float *)(dst + 0x10) = s10;
-    *(float *)(dst + 0x1C) = s1c;
-    *(float *)(dst + 0x28) = s28;
-    *(float *)(dst + 0x28) += 2.0f * sWaterSurfaceHeight;
+    typedef struct {
+        float m[12];
+    } Mat48;
+    Mat48 *d = (Mat48 *)dst;
+    *d = *(const Mat48 *)src;
+    d->m[1] *= -1.0f;
+    d->m[4] *= -1.0f;
+    d->m[7] *= -1.0f;
+    d->m[10] *= -1.0f;
+    d->m[10] += 2.0f * sWaterSurfaceHeight;
 }
 #pragma scheduling reset
 extern "C" void *initWaterEnvMap(void *);
@@ -809,19 +789,16 @@ extern void mat33Mul(float *, void *, float *);
 extern void DrawList_beginMode2Draw(int, float *);
 extern void DrawList_SubmitTriangles(void *, int, unsigned short *, int);
 extern void DrawList_RestoreNormalMode(void);
-#pragma push
-#pragma scheduling 603
+#pragma scheduling on
 void fn_802BFE48(void *arg0, void *arg1, float arg2) {
-    if (*(int *)((char *)arg0 + 0x18) == -2) {
-        return;
-    }
-    {
+    int tex = *(int *)((char *)arg0 + 0x18);
+    if (tex != -2) {
         struct V { float x, y, z; int color; float u, v; } v[4];
         float matbuf[12];
         float rot[9];
         struct Idx { unsigned short a[6]; } idx;
         float vec[3];
-        float x = lbl_80564DCC * arg2;
+        float x = 0.3f * arg2;
         float *mat = matbuf;
         register int i;
         struct V *p;
@@ -830,19 +807,19 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
         for (p = v, i = 0; i < 4; i++, p++) {
             p->x = (i & 1) ? x : -x;
             p->y = (i & 2) ? x : -x;
-            p->z = lbl_80564DD0 * arg2;
-            p->u = (i & 1) ? sOnePointZero : lbl_80564D90;
-            p->v = (i & 2) ? sOnePointZero : lbl_80564D90;
+            p->z = 0.9f * arg2;
+            p->u = (i & 1) ? 1.0f : 0.0f;
+            p->v = (i & 2) ? 1.0f : 0.0f;
             p->color = -1;
         }
         mat[9] = (((float *)arg1)[9]);
         m11 = ((float *)arg1)[11];
         mat[10] = (((float *)arg1)[10]);
         mat[11] = m11;
-        mat[0] = sOnePointZero; mat[1] = lbl_80564D90; mat[2] = lbl_80564D90; mat[3] = lbl_80564D90;
-        mat[4] = sOnePointZero; mat[5] = lbl_80564D90; mat[6] = lbl_80564D90; mat[7] = lbl_80564D90;
-        mat[8] = sOnePointZero;
-        vec[0] = lbl_80564DD4; vec[1] = lbl_80564D90; vec[2] = lbl_80564D90;
+        mat[0] = 1.0f; mat[1] = 0.0f; mat[2] = 0.0f; mat[3] = 0.0f;
+        mat[4] = 1.0f; mat[5] = 0.0f; mat[6] = 0.0f; mat[7] = 0.0f;
+        mat[8] = 1.0f;
+        vec[0] = -0.5235988f; vec[1] = 0.0f; vec[2] = 0.0f;
         buildEulerRotationMatrix(rot, vec);
         mat33Mul(mat, rot, mat);
         DrawList_beginMode2Draw(*(int *)((char *)arg0 + 0x18), mat);
@@ -850,8 +827,6 @@ void fn_802BFE48(void *arg0, void *arg1, float arg2) {
         DrawList_RestoreNormalMode();
     }
 }
-#pragma pop
-#pragma scheduling 603
 /* Copy a 36-byte block (9 32-bit words) from src to dst as a struct assignment. */ void copyWordBlock(void *dst, const void *src) {
     /* Copy a 36-byte block (9 32-bit words) from src to dst. */
     struct Copy {
