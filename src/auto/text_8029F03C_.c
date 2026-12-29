@@ -911,15 +911,13 @@ extern float effectJitterSpread;
 #pragma cplusplus off
 extern float randFloatBetween(float, float);
 #pragma push
-#pragma cplusplus on
-extern "C" int emitEffectEntryFullSpread(int, float *, float *);
-extern "C" int emitEffectEntryJittered(int, float *, float *, float);
-extern "C" float effectJitterSpread;
+#pragma processor 750
+#pragma cplusplus off
 /* Emit one track effect's particles: compute the emission parameters, then for each
    particle pick jittered start and end positions around them (jittered or full spread
    depending on the entry's flag at +0x68) and hand them to the effect object's emit
    method found at +0x70 (spawned object handle at +0x64). */
-extern "C" void emitEffectParticles(void *tableEntry, EffectEventParams *params) {
+void emitEffectParticles(void *tableEntry, EffectEventParams *params) {
     EffectEmitParams out;
     float start[3];
     float end[3];
