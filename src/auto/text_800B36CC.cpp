@@ -481,7 +481,7 @@ extern "C" s32 NANDOpen(void *, void *, s32);
 extern "C" u8 sDeviceSlotTable[];
 extern "C" s32 NANDWrite(void *, const void *, u32);
 extern "C" u32 lbl_8055DDB0;
-extern "C" const char lbl_8031E960[];
+extern "C" const char sHbmRemoteSpkFile[];
 extern "C" const char lbl_8031E974[];
 extern "C" s32 OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(s32);
@@ -21519,7 +21519,7 @@ extern "C" void clearControllerActive(s32 *indexPtr) {
 #pragma unroll off
 extern "C" void fn_800D16C4() {
     if (*(volatile u32*)&lbl_8055DDB0 == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E960, 0x3F, lbl_8031E974);
+        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0x3F, lbl_8031E974);
     }
     register u8* p = (u8*)lbl_8055DDB0;
     register s32 i = 0;
@@ -21715,7 +21715,7 @@ extern "C" void remoteSpkRetrySpeakerOn(void) {
 extern "C" void remoteSpkSpeakerCommandCallback(s32 slot, s32 status) {
     u8 *spk = (u8 *)pRmtSpk;
     if (spk == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E960, 0xA3 /* HBMRemoteSpk.cpp */, lbl_8031E9A0);
+        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0xA3 /* HBMRemoteSpk.cpp */, lbl_8031E9A0);
     }
     if (status == WPAD_ERR_NO_CONTROLLER)
         goto done;
@@ -21760,7 +21760,7 @@ extern "C" void RemoteSpk_handleAction(s32 speakerIndex, s32 action) {
     u8 *remoteSpkTable = (u8 *)lbl_8055DDB0;
 
     if (remoteSpkTable == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(lbl_8031E960, 0xDE, lbl_8031E9A0);
+        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0xDE, lbl_8031E9A0);
     }
 
     switch (action) {

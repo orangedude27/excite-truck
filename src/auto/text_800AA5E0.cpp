@@ -430,7 +430,7 @@ extern "C" s32 NANDOpen(void *, void *, s32);
 extern "C" u8 sDeviceSlotTable[];
 extern "C" s32 NANDWrite(void *, const void *, u32);
 extern "C" u32 lbl_8055DDB0;
-extern "C" const char lbl_8031E960[];
+extern "C" const char sHbmRemoteSpkFile[];
 extern "C" const char lbl_8031E974[];
 extern "C" s32 OSDisableInterrupts(void);
 extern "C" void OSRestoreInterrupts(s32);
