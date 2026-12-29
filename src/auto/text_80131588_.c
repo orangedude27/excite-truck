@@ -275,10 +275,8 @@ s32 freeRing3CppObjectWhenDeleting(s32 object, s32 deleteFlag) {
     return object;
 }
 
-/* RealName: ValueTable_Hash. Hash every {name, value} string pair in the table:
-   start at 0xBABBA, add each signed char of the name plus 0xBAF, then each
-   signed char of the value plus 0xFAC0000 minus 0x5355. */
-/* Hash every {name, value} string pair in the value table: seed 0xBABBA, then add each signed char of the name plus 0xBAF and each signed char of the value plus 0xFAC0000 - 0x5355. */ s32 valueTableHash(void *table)
+/* Hash every {name, value} string pair in the value table: seed 0xBABBA, then add each signed char of the name plus 0xBAF and each signed char of the value plus 0xFAC0000 - 0x5355. */
+s32 valueTableHash(void *table)
 {
   s32 entryCount = *((s32 *) (((char *) table) + 0xC));
   s32 hash;
