@@ -2890,7 +2890,7 @@ void GXResetSceneLightsPipeline(void) {
 
 #pragma dont_inline off
 extern unsigned char gAppliedRenderRequest[16];
-extern unsigned short lbl_8055FD0C;
+extern unsigned short gDefaultPipelineBlendMode;
 extern int memcmp(const void *, const void *, unsigned long);
 extern void GXSetupTevPipelineMode1(void);
 extern void GXResetTevSwapMode0(void);
@@ -2957,7 +2957,7 @@ extern "C" void gxApplyRenderRequest(void) {
                 gXformDirty = 1;
                 break;
             case 3:
-                if (gRequestedBlendMode == lbl_8055FD0C) {
+                if (gRequestedBlendMode == gDefaultPipelineBlendMode) {
                     buildDefaultTevPipeline();
                 } else {
                     if (gRenderRequest[8] != 0) {
