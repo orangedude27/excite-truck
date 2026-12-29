@@ -3264,11 +3264,11 @@ extern "C" void *createBoxShape(void *__restrict spawn) {
         shape->factor = 0.2f;
         shape->segments = 100;
         shape->field1C = 0;
-        f32 half = 0.5f;
+        f32 halfScale = 0.5f;
         f32 halfX, halfY;
-        halfY = spawnBox->sizeY * half;
-        halfX = spawnBox->sizeX * half;
-        f32 halfZ = spawnBox->sizeZ * half;
+        halfY = spawnBox->sizeY * halfScale;
+        halfX = spawnBox->sizeX * halfScale;
+        f32 halfZ = spawnBox->sizeZ * halfScale;
         shape->vtable = (void **)sBoxShapeVtable;
         shape->halfX = halfX;
         shape->halfY = halfY;
