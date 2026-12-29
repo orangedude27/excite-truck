@@ -21,6 +21,16 @@
 // facts/pages/mod queues verified empty; OPEN ITEMS below are the only
 // follow-ups, all blocked on the harness bug.
 
+// 2026-06-28: edit_file's guard build now fails on LINKED units only. A naming-only
+// edit to src/auto/text_801B8CB8_.c (macro alias for fn_8000D838, identical codegen)
+// was rejected with "the game no longer builds byte for byte" + mwldeppc
+// "multiply-defined: '__DVDHandleError' / 'fn_80035C64' / '__DVDHandleFatalCommandResult'
+// ... in text_80039424.o". text_80034194.c, text_800375A8.c and text_80039424.c each
+// still hold the whole 0x80034194.. DVD/DSP dump, so the full-game link has duplicate
+// definitions; nothing to do with the edit. Edits to unlinked (NonMatching) units still
+// pass the guard. Trimming those three overlapping dump files to their own slices is the
+// unblocking step (each unit's target .o holds only its own function range).
+//
 // OPEN ITEMS (once function tools work):
 // - 2026-06-28 session: initGameMenuDefaults readability finished as far as the bug
 //   allows (lbl_8055D328/C -> sGameMenuDefaultFlagA/B, comment cleaned). Tidy files
