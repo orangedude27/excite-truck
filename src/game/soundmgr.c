@@ -449,7 +449,15 @@ extern "C" void SoundMgr_removeFinishedSounds(void *soundMgr) {
 
 #pragma push
 #pragma opt_common_subs off
-void fn_80207F34(void *arg0)
+/* Apply the current sound-quality tier's voice budget: for the manager's nine positional
+ * slot groups (obj+0x14, nine {items,count} arrays whose items carry an active flag at
+ * +0x18) count the playing items per group (only while the tier's total budget is
+ * positive, and only for group 0 or when the manager's +5 flag is clear), then iteratively
+ * hand the remaining budget to over-budget groups up to each group's per-group limit
+ * (SlotLimits.lim in the getSoundQuality-indexed lbl_802F9DC8 table).  Finally walk the
+ * groups again: the first sel[row] playing items of each group stay on (+0x48 = 0), the
+ * surplus and every already-inactive item are marked for stop (+0x48 = 1). */
+void SoundMgr_applyVoiceBudget(void *arg0)
 {
   signed long idx = (signed long) getSoundQuality();
   signed long off = idx * 0x2c;
