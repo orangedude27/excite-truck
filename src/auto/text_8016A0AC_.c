@@ -112,9 +112,6 @@ extern f32 lbl_8056197C;
 /* Empty element constructor for the 8 gObjectPrevPositions entries (each 0x10 bytes: frame plus last x/y/z); initSpinMatrixTables runs it over the table via __construct_array, and it has nothing to initialize in this build. */ void noopPrevPositionElementInit(void) {
 }
 
-/* Once the scene's objects exist, register their names (buildModelEntryPool) and
-   rebuild the course/path graph (buildCoursePathGraph). The forwarded argument is an
-   unused callback context; both callees ignore it. */
 /* Once the scene's objects exist, register their models (buildModelEntryPool) and rebuild the course/path graph (buildCoursePathGraph); the forwarded argument is unused. */ void registerSceneObjects(void* unused) {
     buildModelEntryPool(unused);
     buildCoursePathGraph();
