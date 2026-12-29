@@ -274,7 +274,6 @@ __declspec(section ".sdata") extern const char sBrushTag[];
 typedef struct {
     s32 w[5];
 } DebugViewerStateHead;
-typedef DebugViewerStateHead Struct804BFF80_Entry; /* temporary alias during rename */
 
 /* The debug viewer's UI/input state, i.e. gDebugInputState: unk0[0] = button-held flag,
  * unk0[1]/unk0[2] = cursor screen X/Y, unk0[3] = viewer button bits (bit 1: brush apply,
