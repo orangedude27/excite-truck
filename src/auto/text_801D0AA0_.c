@@ -16,14 +16,14 @@ static GlobalList sObj2 = {0};
 
 extern void fn_8000D838(void*);
 extern void __register_global_object(void*, void (*)(void), void*);
-extern u8 lbl_8055E8C8;
+extern u8 sDtorRecord_8055E8C8;
 extern void destroyRegisteredGlobal(void);
 extern void deleteEntryObject(void);
 
 #pragma push
 #pragma scheduling 603
 /* Static initializer: register a static-destructor node, then construct two capacity-16 global entry lists and register them with the runtime for cleanup. */ void initGlobalObjectLists(void) {
-    fn_8000D838(&lbl_8055E8C8);
+    fn_8000D838(&sDtorRecord_8055E8C8);
 
     sObj1.data = sObj1.storage;
     sObj1.capacity = 16;
