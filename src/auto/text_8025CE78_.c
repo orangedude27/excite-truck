@@ -38,7 +38,7 @@ extern int strcmp(const char *, const char *);
 extern void runDescriptorUiFlow();
 extern void releaseTextureRef(void *);
 extern int freeNewArrayBlock(void *);
-extern char lbl_80498ED0[];
+extern char sModuleStateBlock_80498ED0[];
 extern char lbl_802FA678[];
 extern char sEmptyItemLabel[];
 extern char lbl_803456B8[];
@@ -428,11 +428,11 @@ void fn_8025CE78(void)
   DS(0x304) = 0;
   DS(0x308) = -1;
   DS(0x30C) = 0x1B;
-  DS(0x310) = *((int *) (lbl_80498ED0 + 0));
-  DS(0x314) = *((int *) (lbl_80498ED0 + 4));
-  DS(0x318) = *((int *) (lbl_80498ED0 + 8));
-  DS(0x31C) = *((int *) (lbl_80498ED0 + 0xC));
-  DS(0x320) = *((int *) (lbl_80498ED0 + 0x10));
+  DS(0x310) = *((int *) (sModuleStateBlock_80498ED0 + 0));
+  DS(0x314) = *((int *) (sModuleStateBlock_80498ED0 + 4));
+  DS(0x318) = *((int *) (sModuleStateBlock_80498ED0 + 8));
+  DS(0x31C) = *((int *) (sModuleStateBlock_80498ED0 + 0xC));
+  DS(0x320) = *((int *) (sModuleStateBlock_80498ED0 + 0x10));
   sp8 = *((int *) (lbl_802FA678 + 0));
   sp10 = *((int *) (lbl_802FA678 + 8));
   sp14 = *((int *) (lbl_802FA678 + 0xC));
@@ -682,7 +682,9 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
     unsigned int color, packed;
     int blue, green, red;
     char *item;
-    if (*(unsigned char *)((char *)arg0 + 0x20) == 0)
+    unsigned char temp;
+    temp = *(unsigned char *)((char *)arg0 + 0x20);
+    if (temp == 0)
         return;
     screenToCentered(&spC, &sp8, *(int *)((char *)arg0 + 4), *(int *)((char *)arg0 + 8));
     f25 = (float)*(int *)((char *)arg0 + 0xC);
@@ -701,11 +703,11 @@ extern "C" void fn_8025DDD0(void *arg0, int arg1) {
     f29 = *(float *)(item + 0x34);
     color = *(unsigned int *)((char *)arg0 + 0x24);
     drawTexturedQuad(*(int *)(item + 0x20), -1, outC, out8, f25, f24, f26, f27, f28, f29);
-    blue = (unsigned char)color * 65025;
+    blue = (int)(unsigned char)color * 65025;
     blue = (blue / 256) / 256;
-    green = (unsigned char)(color >> 8) * 65025;
+    green = (int)(unsigned char)(color >> 8) * 65025;
     green = (green / 256) / 256;
-    red = (unsigned char)(color >> 16) * 65025;
+    red = (int)(unsigned char)(color >> 16) * 65025;
     red = (red / 256) / 256;
     packed = (red & 255) << 16;
     packed |= 0xFF000000;
