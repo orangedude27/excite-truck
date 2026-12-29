@@ -905,7 +905,7 @@ extern "C" void offsetResourceVertices(void *sim, const Vec3 *anchorA, const Vec
     *(Vec3 *)((char *)sim + 0x58) = *anchorA;
     *(Vec3 *)((char *)sim + 0x64) = *anchorB;
     float x = push->x;
-    scale = 0.0110011f;
+    scale = WAVE_PUSH_SCALE;
     pushScaled[0] = x * scale;
     pushScaled[1] = push->y * scale;
     pushScaled[2] = push->z * scale;
