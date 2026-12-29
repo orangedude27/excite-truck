@@ -235,7 +235,6 @@ void fn_802BF160(void) {
     float one;
     float elapsed;
     float rate;
-    float temp;
 
     if (sGenSurfModel == -1) {
         return;
@@ -243,8 +242,7 @@ void fn_802BF160(void) {
 
     elapsed = getWaterWaveRate();
     rate = readFrameTime();
-    temp = elapsed * rate;
-    lbl_8055FAF8 += temp;
+    lbl_8055FAF8 += elapsed * rate;
     layers = *(const struct WaveLayers *)lbl_802FABD8;
     scaleClipPlanes(lbl_80564D98);
     gxSetTexCoordMtxFlag();
@@ -256,11 +254,12 @@ void fn_802BF160(void) {
 
     for (i = 0; i < 3; i++) {
         float angle = (float)fmodThunk((double)(lbl_8055FAF8 + layers.a[i].phase), lbl_80564DA0);
-        float c = (float)cos((double)angle);
-        float w = layers.a[i].width;
-        float span = one - w;
-        float t = (c - negOne) * half;
+        float t = (float)cos((double)angle);
+        float d = t - negOne;
+        float span;
         float v0, v1, invW, transY, scaleY;
+        t = d * half;
+        span = one - layers.a[i].width;
         if (one < t) {
             t = one;
         }
@@ -270,10 +269,10 @@ void fn_802BF160(void) {
         invW = one / layers.a[i].width;
         v1 = v0 + layers.a[i].width;
         transY = -invW * v0;
-        scaleY = one + invW * (one - v1) - transY;
 
         mtx = *(const struct TexMtx *)lbl_802FAC00;
         mtx.m[0][3] = layers.a[i].uOffset;
+        scaleY = one + invW * (one - v1) - transY;
         mtx.m[1][1] = scaleY;
         mtx.m[1][3] = transY;
 
@@ -389,7 +388,7 @@ extern "C" void renderWaterReflection(int param, float value) {
 extern float lbl_80564DA8;
 extern float lbl_80564DB0;
 #pragma scheduling invalid_target
-extern "C" void fn_802BF600(void *arg0, char *dst, const char *src)
+extern "C" void mirrorMatrixInWaterPlane(void *arg0, char *dst, const char *src)
 {
     typedef struct {
         float m[12];
@@ -708,7 +707,7 @@ extern "C" void *WaterEnvMap_Destroy(void *object, int shouldDelete) {
 #define kViewFar lbl_80564DC0   /* 3000.0f */
 #define kSunNear lbl_80564DC4   /* 0.1f */
 #define kSplashRadius lbl_80564DC8 /* 300.0f */
-    /* View-matrix builder, vtable slot 5 (fn_802BF600): mirrors the world matrix
+    /* View-matrix builder, vtable slot 5 (mirrorMatrixInWaterPlane): mirrors the world matrix
        in the water plane. */
     class ViewBuilder {
     public:
