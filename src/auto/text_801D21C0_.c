@@ -95,7 +95,7 @@ s32 searchSoeventClassById(s32 classId) {
 }
 #pragma dont_inline off
 
-extern u8 lbl_80438898[];
+extern u8 gSoeventRecords[];
 extern f32 sCurrentGameTime;
 extern void appendEventRecord(s32, f32 *, s32);
 #pragma push
@@ -113,7 +113,7 @@ void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
     s32 id;
   } temp;
   register u8 *entry = (u8 *) arg0;
-  register f32 *vec = (f32 *) arg1;
+  register f32 * __restrict vec = (f32 *) arg1;
   register s32 i = 0;
   register u8 *object = (u8 *) arg2;
   register s32 id = arg3;
@@ -135,10 +135,10 @@ void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
   temp.velocity[1] = *((f32 *) (object + 0x11C));
   temp.velocity[2] = *((f32 *) (object + 0x120));
   temp.type = *((s16 *) (object + 0x6C));
+  active = 1;
   for (; i < (*((s32 *) (((u8 *) arg0) + 0x28))); entry += 8, i++)
   {
     s32 itemId = *((s32 *) (entry + 8));
-    active = 1;
     if (itemId < 0)
     {
       itemId = id;
@@ -176,10 +176,10 @@ void fn_801D2C70(void *arg0, s32 arg1, void *arg2, s32 arg3)
         f32 curTime = sCurrentGameTime;
         f8val = (*((f32 *) (entry + 0xC))) + curTime;
         index = (*((s32 *) (object + 0x1EC))) * 0x18;
-        record = (u8 *) (lbl_80438898 + index);
+        record = (u8 *) (gSoeventRecords + index);
         *(record++) = (u8) active;
         *((s32 *) (record + 3)) = temp.id;
-        *((f32 *) ((lbl_80438898 + index) + 8)) = f8val;
+        *((f32 *) ((gSoeventRecords + index) + 8)) = f8val;
         {
           f32 vz;
           f32 vy;
@@ -368,10 +368,10 @@ typedef struct VehicleObject {
     /* 0xD8 */ u8 padD8[0x40];
     /* 0x118 */ Vec velocity;
     /* 0x124 */ u8 pad124[0xC8];
-    /* 0x1EC */ s32 recordIndex; /* its slot in the per-object table lbl_80438898 */
+    /* 0x1EC */ s32 recordIndex; /* its slot in the per-object table gSoeventRecords */
 } VehicleObject;
 
-/* One armed soevent spawn: slot N of the 8-record table lbl_80438898, which
+/* One armed soevent spawn: slot N of the 8-record table gSoeventRecords, which
  * runs beside the car table gCarTable (the vehicle it follows).  fn_801D2C70
  * arms a record when a class' spawn group fires; reportSoeventSpawns reports it every
  * frame until the game clock passes its due time. */
@@ -400,7 +400,7 @@ extern void *gCarTable[];
 /* Report each armed soevent spawn once per frame until its due time passes,
  * transforming its vehicle-relative point into world space for event 10. */
 void reportSoeventSpawns(void) {
-#define sSoeventRecords lbl_80438898 /* the 8 spawn records, one per car slot */
+#define sSoeventRecords gSoeventRecords /* the 8 spawn records, one per car slot */
 #define sCarTable gCarTable /* this race's vehicles; getDeitySlotCount() of them */
 #define sGameTime sCurrentGameTime /* current game time, in seconds */
     SoeventSpawnInfo event;
