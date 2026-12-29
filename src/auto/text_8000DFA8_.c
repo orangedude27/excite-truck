@@ -528,7 +528,7 @@ void initUiModule(void) {
     extern s32 gMultiRowArtName;    /* "centerrows2.art": rows for 2+ drivers */
     extern s32 gSingleRowArtName;    /* "center_rows.art": row for a single driver */
     extern f32 gCenterItemMaxWidth;    /* maximum width of a centred HUD text */
-    extern f32 sRowHeightThirteen, lbl_805602EC, lbl_805602F0, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
+    extern f32 sRowHeightThirteen, sRowHeightTwentyThree, lbl_805602F0, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
     s32 driverCount;
     u32 artName;
     u32 soloArtName;
@@ -593,7 +593,7 @@ void initUiModule(void) {
                 *(f32 *)(picture + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], pictureIndex);
                 *(f32 *)(picture + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], pictureIndex);
             }
-            rowHeight = lbl_805602EC; /* 23.0f: height of the single row */
+            rowHeight = sRowHeightTwentyThree; /* 23.0f: height of the single row */
             ((f32 *)sArtSetHolderObject)[0] = rowHeight;
             ((f32 *)sArtSetHolderObject)[1] = rowHeight;
             ((f32 *)sArtSetHolderObject)[3] = rowHeight;
@@ -955,7 +955,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
     extern void drawScaledText(s32, s32, const char *, f32, f32, f32, ...);
     extern f32 gFloatHalf;
     extern f32 gFloatOne;
-    extern f32 lbl_805602EC;
+    extern f32 sRowHeightTwentyThree;
     extern f32 lbl_805602F8;
     extern f32 lbl_80560314;
     extern f32 lbl_80560318;
@@ -983,7 +983,7 @@ void drawUiLabel(s32 message, s32 regionId, s32 unused) {
         textScale = lbl_80560318;
     boxWidth = lbl_805602F8 + scaledTextWidth(textScale, message);
     if (isHighlighted != 0)
-        boxHeight = lbl_805602EC;
+        boxHeight = sRowHeightTwentyThree;
     else
         boxHeight = lbl_80560314;
     boxX = (-boxWidth * gFloatHalf) + getLayoutRegionBaseX(regionId);
