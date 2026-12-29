@@ -563,7 +563,7 @@ extern char overheatOverlayVTable[];
 
 extern "C" s32 __AXGetStackHead(s32, s32);
 extern f32 sBarScaleBase;
-extern f32 lbl_80560498;
+extern f32 sFadeHalfSpan;
 extern f32 lbl_8056049C;
 extern f32 lbl_805604A0;
 extern f32 lbl_805604A4;
@@ -656,12 +656,12 @@ extern "C" void updatePlayerHudSlot(void *slots, s32 playerIndex, s32 slotId) {
                 if (fadingIn != 0) {
                     stringTable = (char *)((s32 (*)(s32))__AXGetStackHead)(value);
                     if (getTimerFraction(&slot->startTime) > sFloatHalf) {
-                        t = (getTimerFraction(&slot->startTime) - sOneFloat_80560470) / lbl_80560498;
+                        t = (getTimerFraction(&slot->startTime) - sOneFloat_80560470) / sFadeHalfSpan;
                         t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
                         t = (t > sZeroFloat_80560474) ? t : sZeroFloat_80560474;
                         textPane.f10 *= sOneFloat_80560470 + t * lbl_8056049C;
                     } else {
-                        t = (getTimerFraction(&slot->startTime) - sFloatHalf) / lbl_80560498;
+                        t = (getTimerFraction(&slot->startTime) - sFloatHalf) / sFadeHalfSpan;
                         t = (sOneFloat_80560470 < t) ? sOneFloat_80560470 : t;
                         t = (t > sZeroFloat_80560474) ? t : sZeroFloat_80560474;
                         textPane.f10 *= lbl_805604A0 + t * lbl_805604A4;
