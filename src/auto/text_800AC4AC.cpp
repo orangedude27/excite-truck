@@ -2007,20 +2007,19 @@ extern "C" s32 fn_800ACDF8(void *arg0, s32 arg1) {
     u32 sp8;
     s32 base;
     s32 i;
-    
+    s32 ret;
 
-    base = vfClaimCachePage(arg0, -1, &sp10, &spC);
-    if (base != 0)
-        return base;
+    ret = vfClaimCachePage(arg0, -1, &sp10, &spC);
+    if (ret != 0)
+        return ret;
 
     base = *(s32 *)((u8 *)arg0 + 0x30) + ((arg1 - 2) << *((u8 *)arg0 + 0x21));
     for (i = 0; (u32)i < *((u8 *)arg0 + 6); i++) {
         if (readVolumeData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
-                        0, *(u16 *)arg0, &sp8, 1) != 0)
+                        0, *(u16 *)arg0, &sp8, 1) != 0 ||
+            sp8 != *(u16 *)arg0)
             break;
-        if (*(u16 *)arg0 != sp8)
-            break;
-        vfMemset(*(s32 *)((u8 *)sp10 + 8), 0);
+        vfMemset((const char *)*(void **)((u8 *)sp10 + 8), 0, *(u16 *)arg0);
         if (VFiPFCACHE_WriteData(arg0, *(s32 *)((u8 *)sp10 + 8), base + i,
                         0, *(u16 *)arg0, &sp8, 1) != 0 ||
             sp8 != *(u16 *)arg0)
