@@ -197,7 +197,9 @@ extern double __fabs(double);
 extern double lbl_80563160;
 #pragma push
 #pragma fp_contract on
-static inline f32 fn_80204054_cvt(u32 value, f64 bias) {
+/* Unbiased-ray-coordinate helper of the screen-ray ground probe: rebuilds an f32 coordinate from its
+ * sign-flipped u32 bits via the 2^55 double bias trick (value | 0x43300000 exponent, minus the bias). */
+static inline f32 coordFromBiasedBits(u32 value, f64 bias) {
     union { f64 d; u32 w[2]; } cvt;
     cvt.w[0] = 0x43300000;
     cvt.w[1] = value ^ 0x80000000;
