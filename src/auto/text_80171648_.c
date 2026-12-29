@@ -1,17 +1,17 @@
 // Code of main that had no source file yet: decomp.wtf gave it this one.
 extern void fn_8000D838(void *);
-extern int lbl_8055E368;
+extern int sModuleDtorRecord_8055E368;
 extern int lbl_8055E370;
 extern int lbl_80430358[5];
 
 
 extern void fn_8000D838(void *);
-extern int lbl_8055E368;
+extern int sModuleDtorRecord_8055E368;
 extern int lbl_8055E370;
 extern int lbl_80430358[5];
 
 extern void fn_8000D838(void *);
-extern int lbl_8055E368;
+extern int sModuleDtorRecord_8055E368;
 extern int lbl_8055E370;
 extern int lbl_80430358[5];
 #pragma scheduling invalid_target
@@ -19,7 +19,7 @@ extern int lbl_80430358[5];
 /* Static constructor (.ctors) of this module: register its static-destructor
  * record, then seed the module's state word and its five-entry parameter table. */
 void initModuleStaticState(void) {
-#define sStaticDtorRecord lbl_8055E368 /* this module's static-destructor record */
+#define sStaticDtorRecord sModuleDtorRecord_8055E368 /* this module's static-destructor record */
 #define sModuleState      lbl_8055E370 /* module state word, 0xFFFF0000 at startup */
 #define sModuleParams     lbl_80430358 /* five state parameters, {0, 0x7B, 0, 0, 0} */
     int value;
