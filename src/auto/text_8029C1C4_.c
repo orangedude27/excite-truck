@@ -536,12 +536,12 @@ extern "C" void createWaterSplashEmitter(void) {
         float f80, f84, f88, f8c, f90, f94, f98, f9c;
     };
     EffectDesc desc;
-    float var_f31 = 0.75f;
-    int *var_r31 = (int *)&splashTexDefaultPath;
-    Dummy *obj = (Dummy *)findParamObject(&waterParamName);
-    if (obj != 0) {
-        var_r31 = obj->get((void *)&splashTextureParamName, var_r31);
-        var_f31 = obj->get2(&shadingParamName, var_f31);
+    float shading = 0.75f;
+    int *texturePath = (int *)&splashTexDefaultPath;
+    Dummy *waterParams = (Dummy *)findParamObject(&waterParamName);
+    if (waterParams != 0) {
+        texturePath = waterParams->get((void *)&splashTextureParamName, texturePath);
+        shading = waterParams->get2(&shadingParamName, shading);
     }
     if (isSplashSystemActive() != 0 || numWaterPools > 0 || numShallowWaterAreas > 0) {
         clearEffectArgs(&desc.mode);
@@ -565,7 +565,7 @@ extern "C" void createWaterSplashEmitter(void) {
         desc.f48 = 0.75f;
         desc.f4c = 0.5f;
         desc.f5c = 5;
-        desc.f60 = var_f31;
+        desc.f60 = shading;
         desc.f6c = 0.75f;
         desc.f68 = 0.25f;
         desc.f74 = 1.0f;
@@ -574,7 +574,7 @@ extern "C" void createWaterSplashEmitter(void) {
         desc.f84 = 1.0f;
         desc.f7c = 1.0f;
         desc.f94 = 1.0f;
-        waterSplashEmitter = ((int (*)(void *, void *, int *))createParticleEffect)(&desc.mode, &splashEffectName, var_r31);
+        waterSplashEmitter = ((int (*)(void *, void *, int *))createParticleEffect)(&desc.mode, &splashEffectName, texturePath);
         return;
     }
     waterSplashEmitter = 0;
