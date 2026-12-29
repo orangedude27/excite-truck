@@ -35,8 +35,8 @@ typedef struct Rec2_801A7A5C {
     unsigned char pad[3];
 } Rec2_801A7A5C;
 typedef struct Tail_801A7A5C { float x, y; unsigned char a, b, c; } Tail_801A7A5C;
-static Rec_801A7A5C sCurrControllerRows[4] = {0};
-static Rec_801A7A5C sPrevControllerRows[4] = {0};
+static ControllerInputState sCurrControllerRows[4] = {0};
+static ControllerInputState sPrevControllerRows[4] = {0};
 static Tail_801A7A5C sCurrPointerCopy = {0};
 static Tail_801A7A5C sPrevPointerCopy = {0};
 extern unsigned char sPointerState[]; /* pointer state: f32 x @0, f32 y @4, button bits @8..10 */
