@@ -1820,8 +1820,6 @@ extern float animLerpFraction;
 extern char s_floatEpsilon[];
 #pragma push
 #pragma opt_common_subs on
-#pragma processor 750
-#pragma scheduling on
 void fn_80179AF4(void *arg0, int arg1)
 {
   struct WordPair
