@@ -11,13 +11,13 @@ extern void resetEventContext(void *);
 extern int lbl_8055EAF8;
 extern float lbl_8055EAFC;
 extern int lbl_8055EB00;
-extern float lbl_80562E24;
+extern float sConstFloatPiOver4;
 #pragma scheduling invalid_target
 /* Static ctor: registers a destructor node, sets default preview parameters, builds the 4 per-player draw-list entries, and zeroes the preview state block. */ void initCarPreviewSubsystem(void) {
     /* Initializes the subsystem state: clears/reset state, sets default parameters, creates 4 fixed-size entries in the pool, and initializes the related object. */
     fn_8000D838(&sDtorRecord_8055EAF0);
     lbl_8055EAF8 = 0xFFFF0000;
-    lbl_8055EAFC = lbl_80562E24;
+    lbl_8055EAFC = sConstFloatPiOver4;
     lbl_8055EB00 = 0x7F000000;
     fn_8002F53C(sPlayerDrawListBase, noopCarPreviewHook, 0, 0x38, 4);
     resetEventContext(sEventContext);
