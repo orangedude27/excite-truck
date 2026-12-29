@@ -1256,18 +1256,28 @@ extern char vtable_Obstacle_ASE[];
 }
 
 extern void removeFromSecondDispatchList(void *);
-/* Scalar deleting destructor for an Obstacle_ASE element: reinstall its vtables,
-   detach it from the second dispatch list when it is on one (+8), clear both
-   inline lists (+0x10/+0x70) and free the element when shouldFree > 0. */
+/** Scalar deleting destructor of an Obstacle_ASE element (the CodeWarrior
+ *  deleting-destructor shape): put the primary vtable back at +0 and the dispatch
+ *  sub-object's vtable at +4, take the element out of the second dispatch list
+ *  when it is registered (+8, resetting the handler id at +0xC to -1), clear the
+ *  two inline list headers at +0x10 and +0x70, and hand the element to the C++
+ *  delete entry point (fn_80128668 = MemFreeRing(object, 3)) when shouldFree > 0.
+ *  Returns the element.  The doubled "(unsigned int)obstacle + 0xNN != 0" tests
+ *  are the inlined list-clear helpers' null checks on the embedded list address:
+ *  they are always true and stay because they are what the compiler emitted. */
 void *destroyObstacleASE(void *obstacle, int shouldFree) {
     char *listNode;
     void *dispatchVtable;
     void *obstacleVtable;
     if (obstacle != 0) {
+        /* Reinstall the element's own vtable and the vtable of the dispatch
+         * sub-object embedded at +4 (so the virtuals called below dispatch here). */
         obstacleVtable = vtable_Obstacle_ASE;
         dispatchVtable = (char *)obstacleVtable + 0x38;
         *(void **)obstacle = obstacleVtable;
         *(void **)((char *)obstacle + 4) = dispatchVtable;
+        /* +8 is nonzero while the element sits in the second dispatch list; the
+         * node handed to the list is the sub-object at +4. */
         if (*(int *)((char *)obstacle + 8) != 0) {
             *(int *)((char *)obstacle + 8) = 0;
             listNode = (char *)obstacle;
@@ -1275,6 +1285,7 @@ void *destroyObstacleASE(void *obstacle, int shouldFree) {
             removeFromSecondDispatchList(listNode);
             *(int *)((char *)obstacle + 0xC) = -1;
         }
+        /* Inline list 2 header at +0x70: storage +0x7C, capacity 0x40. */
         if ((unsigned int)obstacle + 0x70 != 0) {
             if ((unsigned int)obstacle + 0x70 != 0) {
                 *(int *)((char *)obstacle + 0x70) = 0;
@@ -1282,6 +1293,7 @@ void *destroyObstacleASE(void *obstacle, int shouldFree) {
                 *(int *)((char *)obstacle + 0x78) = 0;
             }
         }
+        /* Inline list 1 header at +0x10: storage +0x1C, capacity 4. */
         if ((unsigned int)obstacle + 0x10 != 0) {
             if ((unsigned int)obstacle + 0x10 != 0) {
                 *(int *)((char *)obstacle + 0x10) = 0;
@@ -1289,6 +1301,7 @@ void *destroyObstacleASE(void *obstacle, int shouldFree) {
                 *(int *)((char *)obstacle + 0x18) = 0;
             }
         }
+        /* shouldFree > 0 means the element itself is owned by the caller. */
         if (shouldFree > 0) {
             ((int (*)(void *))fn_80128668)(obstacle);
         }
