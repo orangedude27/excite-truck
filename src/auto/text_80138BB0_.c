@@ -15,9 +15,16 @@ extern unsigned int lbl_8055E0F4;
    _ctor_fn_80138BB0_0)" — the original may have NO .ctors entry at 0x802ED188
         (check what word lives there; resolve_addresses and read_data cannot see
      raw .ctors addresses — no symbol — so a working get_assembly is required;
-     siblings like text_8013903C_ matched with
-   DECL_SECTION(".ctors$00") + __declspec .ctors, which needs types.h and a cast
-   here since funcptr_t is void(*)() and this ctor returns unsigned int). */
+          siblings like text_8013903C_ matched with
+    DECL_SECTION(".ctors$00") + __declspec .ctors, which needs types.h and a cast
+    here since funcptr_t is void(*)() and this ctor returns unsigned int).
+    NOTE (this session): harness arg-stripping bug blocked get_candidate,
+    get_assembly, compile_and_diff, release_function, add_note, try_compiler
+    ("missing target_function"), so no compile was possible; lease allowed to
+    expire. file_status still says ".ctors: differs (> only yours)" for the
+    0x802ED188 word — verify the original's word there before keeping or
+    dropping the __declspec .ctors entry. Best score 101, remaining local
+    repairs 0: do not retry unchanged families. */
 /* .ctors initializer for this translation unit: registers its static-destructor
    record (lbl_8055E0E8) on the global dtor chain, then seeds the module's two
    state sentinels - STATIC_DTOR_LIST_END at lbl_8055E0F0 and END_OF_TABLE_SENTINEL
