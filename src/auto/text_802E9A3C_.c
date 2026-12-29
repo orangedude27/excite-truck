@@ -313,7 +313,7 @@ extern char gSdCardPresent, lbl_8055D2A4;
 void mp3BgCallback(void) {
     extern int OSTryLockMutex(void *);
     extern void OSUnlockMutex(void *);
-    extern int lbl_80560070;
+    extern int gSongTableChangeCount;
     extern int lbl_8056007C;
     extern int lbl_805600CC;
     extern int pcmReadPos;
@@ -342,7 +342,7 @@ void mp3BgCallback(void) {
     }
 
     if (OSTryLockMutex(&gSongTableMutex) != 0) {
-        int *changeCounter = (int *)&lbl_80560070;
+        int *changeCounter = (int *)&gSongTableChangeCount;
         int changed;
         if (changeCounter[0] != changeCounter[1]) {
             changeCounter[1] = changeCounter[0];
@@ -651,7 +651,7 @@ void mp3WorkerThread(void) {
     extern char gSongTableMutex;
     extern char lbl_8055D2A8[], lbl_8055D2AC[], lbl_8055D2B0[], lbl_8055D2B4[], lbl_8055D2B8[], lbl_8055D2BC[], lbl_8055D2C4[], lbl_8055D2CC[];
     extern int gCardSampleRate, gAppliedSampleRate, gMusicSampleRate, lbl_8055D268, pcmChannelCount;
-    extern int lbl_80560070, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, mp3ChunkSize, pcmReadPos, lbl_805600BC, pcmUnderrunCount, lbl_805600CC;
+    extern int gSongTableChangeCount, lbl_80560098, mp3DecodeBuffer, mp3ChunkBuffer, mp3ChunkSize, pcmReadPos, lbl_805600BC, pcmUnderrunCount, lbl_805600CC;
     extern char lbl_805600C9;
     long zero = 0;
     char *base;
@@ -689,7 +689,7 @@ void mp3WorkerThread(void) {
             if (lbl_80560098 != 0) { resetArenaCursor(lbl_80560098); lbl_80560098 = zero; }
             if (curNode != 0) { deleteObjectIfPresent(curNode); curNode = 0; }
             rebuildSongList();
-            lbl_80560070++;
+            gSongTableChangeCount++;
             lbl_805600C9 = zero;
         }
         if (curNode == 0 && *(int *)&gPendingTrackMusicSong != -1 && *(int *)&gPendingTrackMusicSong < lbl_8056007C) {

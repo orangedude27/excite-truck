@@ -9,15 +9,15 @@ DECL_SECTION(".ctors") funcptr_t D_802ED624 = initModuleCounters;
 
 /* sDtorRecord_80560058: 8-byte (.sbss) record zeroed/linked by fn_8000D838. */
 extern int sDtorRecord_80560058;
-/* gSdInsertCount/lbl_80560070: 8-byte (.sbss) counters, [1] cleared then [0] set
+/* gSdInsertCount/gSongTableChangeCount: 8-byte (.sbss) counters, [1] cleared then [0] set
  * to 1 (a "generation"/initialized sentinel pair). */
 extern int gSdInsertCount;
-extern int lbl_80560070;
+extern int gSongTableChangeCount;
 extern void fn_8000D838(void *);
 void initModuleCounters(void) {
 #define dtorRecord sDtorRecord_80560058
 #define counterA   gSdInsertCount
-#define counterB   lbl_80560070
+#define counterB   gSongTableChangeCount
     /* .ctors initializer: register a static-destructor node, then set two
        8-byte counters to 1 (clear high word, zero low word, increment). */
     fn_8000D838(&dtorRecord);
