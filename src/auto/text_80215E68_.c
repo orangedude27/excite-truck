@@ -547,7 +547,7 @@ extern void exitUiGroup(void *);
 extern void emptyUiGroupPostCloseHook(void *);
 extern void removeUiAnimeTailNode(void);
 extern void pauseTimer(void);
-extern f32 lbl_80563484, lbl_80563488;
+extern f32 sFadeMinDuration, lbl_80563488;
 extern f32 s_floatEpsilon;
 extern double __fabs(double);
 #pragma push
