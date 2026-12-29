@@ -292,12 +292,12 @@ void nullMixerDeviceNoopSlot44(void) {
 }
 
 void SoundMgr_removeFinishedSounds(void* arg0);
-void fn_80207F34(void *arg0);
+void SoundMgr_applyVoiceBudget(void *arg0);
 typedef struct SlotLimits { signed long total; signed long lim[9]; signed long pad; } SlotLimits;
 
 /* SoundManager per-frame update: run the audibility pass (refreshSingleSound) over
- * every tracked sound, flush the queued mix values (SoundMgr_sortPositionalClasses/fn_80207F34),
- * run each sound's own update (Sound3D_update), then finish with
+ * every tracked sound, flush the queued mix values (SoundMgr_sortPositionalClasses/
+ * SoundMgr_applyVoiceBudget), run each sound's own update (Sound3D_update), then finish with
  * fn_8020815C/SoundMgr_removeFinishedSounds. */
 void SoundMgr_refreshSounds(void *soundMgr) {
     /* The manager's view of its tracked sounds (the full object is laid out in
@@ -323,7 +323,7 @@ void SoundMgr_refreshSounds(void *soundMgr) {
         ++index;
     }
     SoundMgr_sortPositionalClasses(soundMgr);
-    fn_80207F34(soundMgr);
+    SoundMgr_applyVoiceBudget(soundMgr);
     index = 0;
     byteOffset = 0;
     while (index < mgr->soundCount) {
@@ -489,7 +489,8 @@ void fn_80207F34(void *arg0)
     do
     {
       done = 1;
-      for (row = 0; (rem > 0) && (row < 9); ++row)
+      row = 0;
+      while ((rem > 0) && (row < 9))
       {
         signed long c = counts[row];
         if (c)
@@ -511,19 +512,21 @@ void fn_80207F34(void *arg0)
             counts[row] = 0;
           }
         }
+        ++row;
       }
 
     }
     while ((done == 0) && (rem > 0));
   }
   {
-    char *p3 = obj + 0x14;
+    typedef struct { char **items; signed long count; } SlotArr;
+    SlotArr *slots = (SlotArr *)(obj + 0x14);
     for (row = 0; row < 9; row++)
     {
-      register signed long n = *((signed long *) (p3 + 4));
+      register signed long n = slots[row].count;
       for (j = 0; ((int) j) < n; j++)
       {
-        char *item = *((char **) ((*((char **) p3)) + (j * 4)));
+        char *item = slots[row].items[j];
         if ((*((unsigned char *) (item + 0x18))) != 0)
         {
           if (sel[row] == 0)
@@ -542,14 +545,12 @@ void fn_80207F34(void *arg0)
         }
       }
 
-      p3 += 8;
     }
 
   }
 }
 #pragma push
-#pragma scheduling 603
-#pragma use_lmw_stmw off
+#pragma opt_lifetimes off
 extern "C" signed long fn_8020815C(void *arg0) {
     struct Obj {
         virtual void f0();
@@ -568,8 +569,8 @@ extern "C" signed long fn_8020815C(void *arg0) {
     void *entry;
     void *owner;
 
-    int q = (int)getSoundQuality();
-    limit = *(signed long *)((char *)lbl_802F9DC8 + (q * 0x2C));
+    int off = (int)getSoundQuality() * 0x2C;
+    limit = *(signed long *)(off + (unsigned long)lbl_802F9DC8);
     matches = 0;
     i = 0;
     offset = 0;
@@ -586,6 +587,7 @@ extern "C" signed long fn_8020815C(void *arg0) {
         Abend_Panic(lbl_8033BE20, matches, limit);
     }
 }
+#pragma pop
 /* Insertion-sort comparator: ranks a positional sound ahead of another when its priorityScore is higher; same-class ENGINE/TIRESQUEAL voices owned by the camera subject (player truck) rank first. */ /* Comparator for insertion-sorting positional sounds: returns nonzero when lhs ranks ahead of rhs by priority score (priorityScore). ENGINE/TIRESQUEAL voices of the same class owned by the camera's subject (the player's truck) are ranked first. */ extern "C" signed long SoundMgr_comparePriority(SoundMgrObj* lhsObj, SoundMgrObj* rhsObj) {
     float rhsScore = rhsObj->priorityScore;
     float lhsScore = lhsObj->priorityScore;
@@ -710,12 +712,12 @@ typedef struct SndClassList {
 #pragma dont_inline reset
 
 #pragma push
+#pragma opt_common_subs off
 void SoundMgr_insertSoundIntoClassList(void *arg0, void *arg1)
 {
     typedef struct { int *ptr; int count; } Ent;
     typedef struct { char pad0[0xc]; int *base; int total; Ent ents[9]; } Hdr;
     int idx = *(int *)((char *)arg1 + 0x44);
-    void *obj = arg1;
     Hdr *h = (Hdr *)arg0;
     Ent *ent = &h->ents[idx];
     int off = idx * 8;
@@ -725,7 +727,7 @@ void SoundMgr_insertSoundIntoClassList(void *arg0, void *arg1)
     for (i = idx + 1; i < 9; i++) {
         h->ents[i].ptr++;
     }
-    *(void **)ent->ptr = obj;
+    *(void **)ent->ptr = arg1;
     ((signed long *)((char *)h + off))[6]++;
     h->total++;
     ((void (*)(void *))SoundMgr_noopInsertHook)(h);
