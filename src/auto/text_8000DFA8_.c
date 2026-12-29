@@ -130,6 +130,12 @@ extern UnkF22C *gCountdownHighSound; /* Sound for "321high.sfx" ("GO!") */
   extern void releaseFontBlock();
   extern char gBigTextTextureName[];
 extern s32 loadFontTexture(s32);
+/* The HUD's global row-picture box (a C++ global object with its own destructor,
+ * registered in initHudStaticState). Words 0..3 (f32): height of a row; words
+ * 4..0x13 (bytes 0x10..0x4F): up to eight {f32 width; f32 height;} pictures
+ * cached out of the row art set; word 0x14: the art-set handle; word 0x15: the
+ * tint colour (0x66000000). initUiModule fills it in, shutdownUiModule releases
+ * the art set and deletes the object. */
 extern s32 sArtSetHolderObject[0x54];
 extern s32 dashFont;
 extern char lbl_802FC518[];
