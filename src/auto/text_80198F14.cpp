@@ -5976,18 +5976,15 @@ extern f32 lbl_80562314;
 extern "C" void drawSolidBeam(void*, void*, s32, f32);
 extern "C" void fn_801A3BE0(void *arg0, void *arg1)
 {
-  f32 pos[3];
+  struct VecWords { u32 w[3]; };
+  VecWords pos;
   f32 v[3];
   f32 out[3];
   f32 *entry = (f32 *) (((u8 *) arg0) + 0x3C);
   const f32 *m0 = *((const f32 **) (((u8 *) arg0) + 0xC));
   s32 g = gShapeBeamColor;
   s32 i = 0;
-  u32 t1 = ((u32 *) m0)[10];
-  u32 t0 = ((u32 *) m0)[9];
-  ((u32 *) pos)[0] = t0;
-  ((u32 *) pos)[1] = t1;
-  ((u32 *) pos)[2] = ((u32 *) m0)[11];
+  pos = *((const VecWords *) (m0 + 9));
   for (; i < *((s32 *) (((u8 *) arg0) + 0xBC)); entry += 4, i++)
   {
     f32 w = entry[3];
@@ -5997,21 +5994,26 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
     const f32 *m = *((const f32 **) (((u8 *) arg0) + 0xC));
     if (out == v)
     {
-      float m10 = m[3];
-      float m00 = m[0];
-      float m01 = m[1];
-      float m20 = m[6];
-      float m21 = m[7];
-      float m12 = m[5];
-      float m02 = m[2];
-      float m11 = m[4];
-      float m22 = m[8];
+      float m00, m01, m02, m10, m11, m20, m21, m12, m22;
+      float o0, o1, o2;
       float x = v[0];
       float y = v[1];
       float z = v[2];
-      out[0] = (z * m20) + ((x * m00) + (y * m10));
-      out[1] = (z * m21) + ((x * m01) + (y * m11));
-      out[2] = (z * m22) + ((y * m12) + (x * m02));
+      m10 = m[3];
+      m00 = m[0];
+      m11 = m[4];
+      m01 = m[1];
+      m12 = m[5];
+      m02 = m[2];
+      m20 = m[6];
+      m21 = m[7];
+      m22 = m[8];
+      o0 = (z * m20) + ((x * m00) + (y * m10));
+      o1 = (z * m21) + ((x * m01) + (y * m11));
+      o2 = (z * m22) + ((x * m02) + (y * m12));
+      out[0] = o0;
+      out[1] = o1;
+      out[2] = o2;
     }
     else
     {
@@ -6034,7 +6036,7 @@ extern "C" void fn_801A3BE0(void *arg0, void *arg1)
     out[0] += m[9];
     out[1] += m[10];
     out[2] += m[11];
-    drawSolidBeam(pos, out, g, lbl_80562314);
+    drawSolidBeam(&pos, out, g, lbl_80562314);
   }
 
 }
