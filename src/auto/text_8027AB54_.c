@@ -10,7 +10,6 @@ extern void fn_8000D838(void *);
 extern void resetEventContext(void *);
 extern void __register_global_object(void *, void *, void *);
 extern void deleteObjectIfFlagged(void);
-extern unsigned char lbl_804A21E8[];
 __declspec(section ".sdata") extern unsigned char lbl_8055F628[];
 extern int sModuleStateFlag_8055F630;
 
