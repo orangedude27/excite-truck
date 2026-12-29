@@ -388,7 +388,10 @@ extern "C" void renderWaterReflection(int param, float value) {
 extern float lbl_80564DA8;
 extern float lbl_80564DB0;
 #pragma scheduling invalid_target
-extern "C" void mirrorMatrixInWaterPlane(void *arg0, char *dst, const char *src)
+/* Mirror a 12-float world matrix in the water plane: negate the matrix's second
+ * column (elements 1, 4, 7, 10) and shift the last one up by twice the water
+ * surface height, producing the reflected view used by WaterEnvMap_Render. */
+extern "C" void mirrorMatrixInWaterPlane(void *unused, char *dst, const char *src)
 {
     typedef struct {
         float m[12];
