@@ -30,3 +30,7 @@ void ctorInitRecordTableState(void) {
 #pragma opt_dead_assignments reset
 #pragma opt_propagation reset
 #pragma scheduling on
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_80257BC0_0)(void) = ctorInitRecordTableState;
+#pragma force_active reset
