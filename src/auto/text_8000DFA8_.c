@@ -518,7 +518,8 @@ extern "C" void drawRaceCountdown(void)
  * countdown's last-shown-digit cache. */
 void initUiModule(void) {
     extern s32 getRecordEntryCount();
-    extern s32 createSaveObject(s32);
+    extern s32 getRecordEntryCount();
+    extern UnkF22C *createSaveObject(const char *); /* OverlayLayout object for a ".val" file name */
     extern s32 countArtSetEntries(s32);
     extern f32 getPictureWidth(s32, s32);
     extern f32 getPictureHeight(s32, s32);
@@ -545,7 +546,7 @@ void initUiModule(void) {
     ((void (*)(s32))loadContinuePromptArtSet)((s32)sContinuePromptArtName);
     ((void (*)(s32))openFrameArt)((s32)sFrameArtName);
     dashFont = loadFontTexture((s32)sDashFontName);
-    saveDataObject = (UnkF22C *)createSaveObject((s32)sSaveDataFileName);
+    saveDataObject = createSaveObject(sSaveDataFileName);
     driverCount = getRecordEntryCount();
     if (driverCount > 1) {
         artName = gMultiRowArtName;
