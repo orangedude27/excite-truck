@@ -257,16 +257,16 @@ extern void shuffleWordList(void *);
 #pragma use_lmw_stmw off
 #pragma scheduling invalid_target
 #pragma dont_inline on
-void fn_80017C18(void *arg0, s32 *arg1)
+void buildAlternateVehicleList(void *arg0, s32 *arg1)
 {
   char *__repair_addr;
-  s32 *entry;
-  s32 *items;
-  void *cursor;
-  s32 i;
-  s32 n;
-  void *object;
-  s32 k;
+  register s32 k;
+  register s32 *items;
+  register void *cursor;
+  register s32 i;
+  register s32 n;
+  register void *object;
+  register s32 *entry;
   s32 j;
   s32 offset;
   unsigned long target;
@@ -360,7 +360,7 @@ void BuildEntryPairs(s32 *pairList, s32 numPairs, s32 *exclusions) {
         vehicles.capacity = 50; vehicles.items = vehicles.buf; vehicles.count = 0;
         buildVehicleList(&vehicles, (s32)exclusions);
         altVehicles.capacity = 50; altVehicles.items = altVehicles.buf; altVehicles.count = 0;
-        fn_80017C18(&altVehicles, exclusions);
+        buildAlternateVehicleList(&altVehicles, exclusions);
         for (pairIndex = 0; pairIndex < numPairs; pairIndex++) {
             driverNumber = drivers.items[pairIndex % drivers.count];
             vehicleNumber = vehicles.items[pairIndex % vehicles.count];
