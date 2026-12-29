@@ -646,7 +646,7 @@ void buildTimedLapHudLine(void *obj) {
 /* Timer/progress-display reverse-direction query: this build never runs in reverse, so it always answers false. */
 s32 isLapDisplayReversed(void) { return 0; }
 
-s32 fn_80014AE4(void)
+s32 shouldShowLapInfo(void)
 {
   char var_r7;
   s32 var_r6 = 0;
@@ -706,7 +706,7 @@ void updateLapInfoHudDisplay(void *hudOverlay) {
     s32 state, reversed, showLapInfo;
 
     reversed = isLapDisplayReversed();
-    showLapInfo = ((s32 (*)(void *))fn_80014AE4)(obj);
+    showLapInfo = ((s32 (*)(void *))shouldShowLapInfo)(obj);
     state = obj->state;
     if (state == 0) {
         if (reversed != 0 || showLapInfo != 0) {
