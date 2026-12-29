@@ -403,7 +403,7 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void fn_801371E0(void *arg0) {
+void updateProxPairPredictions(void *arg0) {
     register float c90, c8c, c68, c88, c84, threshold, c78, radius, limit;
     register float distance, velocity, sign;
     float dy;

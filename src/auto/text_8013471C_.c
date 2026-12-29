@@ -307,7 +307,7 @@ void updateAIProximity(void) {
       extern void resetProxerCarEntry(void *, s32);
       extern void updateProxerCarEntry(void *, s32);
     extern s32 fn_80134A44(s32);
-    extern void fn_801371E0(void *);
+    extern void updateProxPairPredictions(void *);
     extern void proxEntryNotifyHook(s32);
     extern void updatePeriodicTick(void);
     extern void fn_80166A24(void);
@@ -327,7 +327,7 @@ void updateAIProximity(void) {
         }
     }
     if (fn_80134A44(-1) != 0)
-        fn_801371E0(currentProxer);
+        updateProxPairPredictions(currentProxer);
     updatePeriodicTick();
     fn_80166A24();
 }
