@@ -50,6 +50,7 @@ public:
 #pragma cplusplus reset
 #pragma push
 #pragma use_lmw_stmw off
+#pragma scheduling off
 #pragma cplusplus on
 extern "C" void fn_80257284(void) {
     struct Header {
@@ -249,52 +250,62 @@ extern "C" void buildProfileSelectorTable(void *arg0, void *arg1) {
     selector->built = 1;
 }
 
-extern "C" void fn_802576EC(void *arg0) {
-    char *self = (char *)arg0;
-    char *entry;
-    register int pos;
-    char *key;
-    int i;
-    int mode;
-    char *name;
-    MatchDispatch *obj;
+extern "C" void fn_802576EC(void *arg0)
+{
+  char *self = (char *) arg0;
+  char *entry;
+  int pos;
+  char *key;
+  int i;
+  int mode;
+  char *name;
+  MatchDispatch *obj;
+  if ((*((unsigned char *) (self + 0x50))) != 0)
+  {
+    key = (char *) UITable_ReadCellText(self + 0x1C, *((int *) (self + 0x4C)), 1, 0);
+    ((void (*)(void *)) uiTableClear)(self + 0x54);
+    i = 0;
+    while (i < getContestSlotCount())
+    {
+      entry = (char *) getContestSlotEntry(i);
+      obj = *((MatchDispatch **) (entry + 0x20));
+      if (obj->matches(gNameKey) != 0)
+      {
+        name = getEventEnvironName((*((MatchDispatch **) (entry + 0x20)))->fetch((const char *) (&lbl_8055C1D8), ((char *) getEveRecord(*((int *) (entry + 4)))) + 8));
+        if (stricmp(name, key) == 0)
+        {
+          pos = (0, *((int *) (self + 0x5C)));
+          UITable_WriteCell(self + 0x54, pos, 0, getRaceEventDisplayName(*((void **) (8 + entry))), 0);
+          UITable_WriteCell(self + 0x54, pos, 1, getEventNameById(*((void **) (entry + 8))), 0);
+          *((int *) ((self + (pos * 4)) + 0x8C)) = *((int *) entry);
+        }
+      }
+      i++;
+    }
 
-    if (*(unsigned char *)(self + 0x50) != 0) {
-        key = (char *)UITable_ReadCellText(self + 0x1C, *(int *)(self + 0x4C), 1, 0);
-        ((void (*)(void *))uiTableClear)(self + 0x54);
-        i = 0;
-        while (i < getContestSlotCount()) {
-            entry = (char *)getContestSlotEntry(i);
-            obj = *(MatchDispatch **)(entry + 0x20);
-            if (obj->matches(gNameKey) != 0) {
-                name = getEventEnvironName((*(MatchDispatch **)(entry + 0x20))->fetch((const char *)&lbl_8055C1D8, (char *)getEveRecord(*(int *)(entry + 4)) + 8));
-                if (stricmp(name, key) == 0) {
-                    pos = *(int *)(self + 0x5C);
-                    UITable_WriteCell(self + 0x54, pos, 0, getRaceEventDisplayName(*(void **)(entry + 8)), 0);
-                    UITable_WriteCell(self + 0x54, pos, 1, getEventNameById(*(void **)(entry + 8)), 0);
-                    *(int *)(self + pos * 4 + 0x8C) = *(int *)entry;
-                }
-            }
-            i++;
-        }
-        *(int *)(self + 0x84) = 0;
-        *(unsigned char *)(self + 0x88) = 1;
-        *(unsigned char *)(self + 0x50) = 0;
+    *((int *) (self + 0x84)) = 0;
+    *((unsigned char *) (self + 0x88)) = 1;
+    *((unsigned char *) (self + 0x50)) = 0;
+  }
+  if ((*((unsigned char *) (self + 0x88))) != 0)
+  {
+    if ((*((int *) (self + 0x5C))) > 0)
+    {
+      selectRecordSetAndBuildValueTable(self + 0x18C, *((int *) ((self + ((*((int *) (self + 0x84))) * 4)) + 0x8C)));
     }
-    if (*(unsigned char *)(self + 0x88) != 0) {
-        if (*(int *)(self + 0x5C) > 0) {
-            selectRecordSetAndBuildValueTable(self + 0x18C, *(int *)(self + *(int *)(self + 0x84) * 4 + 0x8C));
-        } else {
-            ((void (*)(void *))uiTableClear)(self + 0x18C);
-        }
-        *(unsigned char *)(self + 0x88) = 0;
+    else
+    {
+      ((void (*)(void *)) uiTableClear)(self + 0x18C);
     }
-    mode = *(int *)(self + 0x18) == 0 ? 1 : 2;
-    UITable_WriteCell(self + 0x1C, *(int *)(self + 0x4C), 0, UITable_ReadCellText(self + 0x1C, *(int *)(self + 0x4C), 0, 0), mode);
-    if (*(int *)(self + 0x5C) > 0) {
-        mode = *(int *)(self + 0x18) == 1 ? 1 : 2;
-        UITable_WriteCell(self + 0x54, *(int *)(self + 0x84), 0, UITable_ReadCellText(self + 0x54, *(int *)(self + 0x84), 0, 0), mode);
-    }
+    *((unsigned char *) (self + 0x88)) = 0;
+  }
+  mode = ((*((int *) (self + 0x18))) == 0) ? (1) : (2);
+  UITable_WriteCell(self + 0x1C, *((int *) (self + 0x4C)), 0, UITable_ReadCellText(self + 0x1C, *((int *) (self + 0x4C)), 0, 0), mode);
+  if ((*((int *) (self + 0x5C))) > 0)
+  {
+    mode = ((*((int *) (self + 0x18))) == 1) ? (1) : (2);
+    UITable_WriteCell(self + 0x54, *((int *) (self + 0x84)), 0, UITable_ReadCellText(self + 0x54, (*((int *) (self + 0x84))) & 0xFFFFu, 0, 0), mode);
+  }
 }
 #pragma cplusplus reset
 
