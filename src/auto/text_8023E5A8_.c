@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 extern void uiAnimeScriptGetSetValue(void);
 extern int runDescriptorUiFlow(void *, int, int, int);
-extern int lbl_804987E0[5];
+extern int sModuleStateBlock_804987E0[5];
 extern unsigned char sEmptyLabel, lbl_8055BABC, dbgEmptyLabel, lbl_8055BC98, lbl_8055BCA0;
 extern unsigned char lbl_802FA280[];
 extern unsigned char lbl_80341CE4[];
@@ -89,7 +89,7 @@ extern "C" void startTimedAction(void *arg0, int arg1) {
     base = (int *)lbl_802FA280;
     t0 = *base++;
     values[18] = (int)second;
-    e = lbl_804987E0;
+    e = sModuleStateBlock_804987E0;
     e0 = e[0];
     e1 = e[1];
     e2 = e[2];
@@ -139,7 +139,7 @@ extern unsigned char lbl_80341CC8[];
 extern unsigned char lbl_8055BCA8, lbl_8055BCB0, lbl_8055BCB8;
 extern int gMemoryUiTimeoutMs;
 extern unsigned char sEmptyLabel, lbl_8055BCA0, lbl_8055BCC0, lbl_8055BCC8, lbl_8055BCD0, lbl_8055BCD8, lbl_8055BCE0, lbl_8055BCE8, lbl_8055BCF0, lbl_8055BCF8, lbl_8055BD00, lbl_8055BD08;
-extern int lbl_804987E0[5];
+extern int sModuleStateBlock_804987E0[5];
 extern unsigned char lbl_802FA294[];
 extern unsigned char lbl_80341CF0[];
 extern int KERNEL_GetTimeMs(void);
@@ -252,9 +252,9 @@ void startMemoryUiFlow(int mode) {
     table[53] = 4; table[54] = 0;
     table[55] = (int)&lbl_8055BD08; table[56] = 3; table[57] = (int)&lbl_8055BCB8;
     table[58] = 4; table[59] = 0;
-    table[60] = lbl_804987E0[0]; table[61] = lbl_804987E0[1];
-    table[62] = lbl_804987E0[2]; table[63] = lbl_804987E0[3];
-    table[64] = lbl_804987E0[4];
+    table[60] = sModuleStateBlock_804987E0[0]; table[61] = sModuleStateBlock_804987E0[1];
+    table[62] = sModuleStateBlock_804987E0[2]; table[63] = sModuleStateBlock_804987E0[3];
+    table[64] = sModuleStateBlock_804987E0[4];
     hdr[3] = *(int *)lbl_802FA294;
     hdr[4] = *(int *)(lbl_802FA294 + 4);
     hdr[5] = *(int *)(lbl_802FA294 + 8);
@@ -295,16 +295,16 @@ extern int lbl_802FA2A8[5];
 void fn_8023ED30(void)
 {
 int temp;
-int temp2;
+unsigned int temp2;
 int temp3;
 int temp4;
 int temp5;
 #pragma opt_propagation off
-  int c0 = lbl_804987E0[0];
-  int c2 = lbl_804987E0[2];
-  int c1 = lbl_804987E0[1];
-  int c3 = lbl_804987E0[3];
-  int c4 = lbl_804987E0[4];
+  int c0 = sModuleStateBlock_804987E0[0];
+  int c2 = sModuleStateBlock_804987E0[2];
+  int c1 = sModuleStateBlock_804987E0[1];
+  int c3 = sModuleStateBlock_804987E0[3];
+  int c4 = sModuleStateBlock_804987E0[4];
   int *source = (int *) lbl_802FA2A8;
   int a0 = *source;
   int three = 3;
@@ -327,10 +327,6 @@ int temp5;
   int a2 = source[2];
   int a3 = source[3];
   int a4 = source[4];
-  register int b1 = (int) (&lbl_8055BCB8);
-  register int b2 = (int) (&lbl_8055BCB8);
-  register int b3 = (int) (&lbl_8055BCB8);
-  register int b4 = (int) (&lbl_8055BCB8);
   int values[50];
   int args[5];
   temp5 = base + 0x2F4;
@@ -458,11 +454,11 @@ extern "C" int fn_8023EEF8(void)
   values[47] = ((int) lbl_80341CC8) + 0x390;
   values[48] = 4;
   values[49] = 0;
-  values[50] = lbl_804987E0[0];
-  values[51] = lbl_804987E0[1];
-  values[52] = lbl_804987E0[2];
-  values[53] = lbl_804987E0[3];
-  values[54] = lbl_804987E0[4];
+  values[50] = sModuleStateBlock_804987E0[0];
+  values[51] = sModuleStateBlock_804987E0[1];
+  values[52] = sModuleStateBlock_804987E0[2];
+  values[53] = sModuleStateBlock_804987E0[3];
+  values[54] = sModuleStateBlock_804987E0[4];
   a0 = *source++;
   a1 = *source++;
   a2 = *source++;
@@ -548,12 +544,12 @@ int fn_8023F0E8(void) {
     values[45] = (int)&lbl_8055BD00;
     values[48] = 4;
     values[49] = 0;
-    values[50] = lbl_804987E0[0];
-    values[52] = lbl_804987E0[2];
+    values[50] = sModuleStateBlock_804987E0[0];
+    values[52] = sModuleStateBlock_804987E0[2];
     values[47] = r25_val;
-    values[51] = lbl_804987E0[1];
-    values[53] = lbl_804987E0[3];
-    values[54] = lbl_804987E0[4];
+    values[51] = sModuleStateBlock_804987E0[1];
+    values[53] = sModuleStateBlock_804987E0[3];
+    values[54] = sModuleStateBlock_804987E0[4];
 
     args[0] = 0;
     args[1] = 0;
@@ -574,7 +570,7 @@ int fn_8023F2C4(void)
   volatile int args[5];
   volatile int values[55];
   int pC = (int) (lbl_80341CC8 + 0x3E8);
-  volatile int *config = (volatile int *) lbl_804987E0;
+  volatile int *config = (volatile int *) sModuleStateBlock_804987E0;
   volatile int *input = (volatile int *) lbl_802FA2D0;
   int config0;
   int config1;
@@ -627,7 +623,7 @@ int fn_8023F2C4(void)
   values[38] = 4;
   values[39] = 0;
   values[41] = 3;
-  config0 = (*((volatile int *) lbl_804987E0)) & 0xFFFFFFFFFFFFFFFF;
+  config0 = (*((volatile int *) sModuleStateBlock_804987E0)) & 0xFFFFFFFFFFFFFFFF;
   config4 = config[4];
   arg0 = input[0];
   config1 = config[1];
@@ -681,14 +677,6 @@ int fn_8023F4B8(void) {
     };
     struct Menu menu;
     struct Header header;
-    void *p2 = (void *)(lbl_80341CC8 + 0x44C);
-    void *p3 = (void *)(lbl_80341CC8 + 0x458);
-    void *p4 = (void *)(lbl_80341CC8 + 0x478);
-    void *p5 = (void *)(lbl_80341CC8 + 0x490);
-    void *p6 = &lbl_8055BCB8;
-    void *p7 = &lbl_8055BCB8;
-    void *p8 = &lbl_8055BD28;
-    void *p9 = (void *)(lbl_80341CC8 + 0x3E8);
 
     menu.entries[0].label = &sEmptyItemLabel;
     menu.entries[0].type = 6;
@@ -750,7 +738,7 @@ int fn_8023F4B8(void) {
     menu.entries[9].flags = 4;
     menu.entries[9].id = 0;
 
-    menu.footer = *(struct Header *)lbl_804987E0;
+    menu.footer = *(struct Header *)sModuleStateBlock_804987E0;
 
     header.v[0] = 0;
     header.v[1] = 0;
@@ -770,9 +758,9 @@ int fn_8023F694(void) {
     int data[55];
     int args[5];
 
+    data[7] = (int)&showDontEverSaveConfirm;
     data[0] = (int)&sEmptyItemLabel;
     data[5] = (int)&sEmptyItemLabel;
-    data[7] = (int)&showDontEverSaveConfirm;
     data[8] = -1;
     data[9] = 0x1B;
     data[6] = 6;
@@ -820,11 +808,11 @@ int fn_8023F694(void) {
     data[47] = (int)(lbl_80341CC8 + 0x3E8);
     data[48] = 4;
     data[49] = 0;
-    data[50] = lbl_804987E0[0];
-    data[51] = lbl_804987E0[1];
-    data[52] = lbl_804987E0[2];
-    data[53] = lbl_804987E0[3];
-    data[54] = lbl_804987E0[4];
+    data[50] = sModuleStateBlock_804987E0[0];
+    data[51] = sModuleStateBlock_804987E0[1];
+    data[52] = sModuleStateBlock_804987E0[2];
+    data[53] = sModuleStateBlock_804987E0[3];
+    data[54] = sModuleStateBlock_804987E0[4];
 
     args[0] = 0;
     args[1] = 0;
@@ -832,8 +820,8 @@ int fn_8023F694(void) {
     args[3] = 0;
     args[4] = 0;
     args[0] = (int)((int (*)(int, int, int, int, int, int, int, int))getMem3LineLayoutName)(
-        lbl_804987E0[3], lbl_804987E0[2], lbl_804987E0[1],
-        (int)lbl_804987E0, lbl_804987E0[0], 3, 4, 0);
+        sModuleStateBlock_804987E0[3], sModuleStateBlock_804987E0[2], sModuleStateBlock_804987E0[1],
+        (int)sModuleStateBlock_804987E0, sModuleStateBlock_804987E0[0], 3, 4, 0);
     args[1] = (int)data;
     return (runDescriptorUiFlow(args, -999, -999, 1) + 2) == 0;
 }
