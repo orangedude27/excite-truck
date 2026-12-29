@@ -902,7 +902,7 @@ void initSnowEmitter(void *emitter) {
 #pragma opt_propagation reset
 extern f32 lbl_8056488C;
 extern void *getPlayerDrawListSlot();
-extern void fn_802A62CC(void *, s32);
+extern void setupWeatherParticleFrustum(void *, s32);
 extern s32 checkPlayerEntryFlags(s32);
 extern f32 PSVECDotProduct(f32 *, f32 *);
 extern void fn_802A6470(void *, f32 *, f32 *, f32);
@@ -942,7 +942,7 @@ void fn_802A5CA4(void *arg0)
   a = source[8]; w.matrix[8] = a;
   a = source[9]; b = source[10]; w.matrix[9] = a; w.matrix[10] = b;
   a = source[11]; w.matrix[11] = a;
-  fn_802A62CC(obj, w.matrix[9]);
+  setupWeatherParticleFrustum(obj, w.matrix[9]);
   {
     f32 y = lbl_80564874;
     f32 x = lbl_80564858;
@@ -1095,7 +1095,7 @@ extern f32 lbl_8056489C;
 extern f32 lbl_805648A0;
 extern double lbl_80564848;
 #pragma optimization_level 4
-void fn_802A62CC(void *arg0, s32 arg1) {
+void setupWeatherParticleFrustum(void *arg0, s32 arg1) {
     f32 sp14;
     f32 sp10;
     s32 spC;
@@ -1179,11 +1179,13 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     }
     out = *(V3 **)arg0;
     for (i = 0; i < *(s32 *)((u8 *)arg0 + 4); i++) {
+        f32 x, y, z;
         V3 *in = (V3 *)((u8 *)(*(V3 **)arg0) + i * 0xC);
         u8 *rec = (u8 *)arg0 + (i % 8) * 0xC;
-        register f32 z = in->z + v.z + *(f32 *)(rec + 0x64) * scale;
-        f32 y = in->y + v.y + *(f32 *)(rec + 0x60) * scale;
-        f32 x = in->x + v.x + *(f32 *)(rec + 0x5C) * scale + farg0 * z;
+        z = in->z + v.z + *(f32 *)(rec + 0x64) * scale;
+        x = in->x + v.x + *(f32 *)(rec + 0x5C) * scale;
+        y = in->y + v.y + *(f32 *)(rec + 0x60) * scale;
+        x += farg0 * z;
         p.z = z;
         p.y = y;
         p.x = x;
@@ -1193,8 +1195,8 @@ void fn_802A6470(void *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
                 f32 b = z * ratioY;
                 if (y * y < b * b) {
                     out->x = x;
-                    out->z = z;
                     out->y = y;
+                    out->z = z;
                     out += 1;
                 }
             }
@@ -1658,8 +1660,8 @@ void fn_802A71C4(void *arg0)
     one = lbl_8056485C;
     while (((*((volatile s32 *) (p + 4))) ^ 0) < (*((volatile s32 *) (p + 8))))
     {
-      curve = randFloatBetween(lbl_80564858, lbl_8056485C);
-      temp = scale * curve;
+      f32 curve1 = randFloatBetween(lbl_80564858, lbl_8056485C);
+      temp = scale * curve1;
       a = temp;
       factor = scale - a;
       x = (*((volatile f32 *) (p + 0x38))) * factor;
@@ -1682,7 +1684,7 @@ void fn_802A71C4(void *arg0)
         volatile f32 *new_var = (volatile f32 *) (p + 0x18);
         f32 start = *new_var;
         f32 v[3];
-        newx = start + ((end - start) * curve);
+        newx = start + (curve1 * (end - start));
         v[2] = newx;
         v[1] = (dt * newx) * (yStack + ry);
         v[0] = (speed * newx) * (xStack + rx);
