@@ -403,84 +403,88 @@ extern float sProxHalfScale, sProxOne, sProxTouchScale, sProxDefaultTime, sProxL
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
-void updateProxPairPredictions(void *arg0) {
-    register float c90, c8c, c68, c88, c84, threshold, c78, radius, limit;
+/* Proximity prediction pass over the AI league's proxer table: for every unordered pair of cars,
+ * refresh the pair's dSpeed/dVelocity/dx/dz from the two car rows, detect a near touch (within the
+ * touch radius and with touching collision shapes), and predict the earliest time the pair would
+ * meet, flagging which car would be hit. */
+void updateProxPairPredictions(void *proxer) {
+    register float maxTime, velocityFloor, zero, limitScale, defaultTime, touchThreshold, halfScale, leagueRadius, hitLimit;
     register float distance, velocity, sign;
-    float dy;
-    float t;
+    float dz;
+    float hitTime;
     float __repair_phase_t;
-    float ya;
-    float yb;
-    register void *a, *b;
-    register int offset, i, count;
-    int flag;
-    int stride;
-    void *pair_1;
-    void *pair_2;
+    float xA;
+    float xB;
+    register void *rowA, *rowB;
+    register int pairOffset, pairIndex, pairCount;
+    int nearFlag;
+    int rowStride;
+    void *pair;
+    void *pair2;
     void *__repair_phase_pair;
-    void *base;
-    radius = F(getLeagueData(-1), 4);
+    void *rowBase;
+    leagueRadius = F(getLeagueData(-1), 4);
     getLeagueData(-1);
-    count = I(arg0, 0) * (I(arg0, 0) - 1) / 2;
-    threshold = radius * sProxTouchScale;
-    c90 = sProxMaxTime; c8c = sProxVelocityFloor; c68 = f_zero;
-    c88 = sProxLimitScale; c78 = sProxHalfScale; c84 = sProxDefaultTime;
-    i = 0;
-    offset = 0;
-    for (; i < count; offset += 0x2c, i++) {
-        stride = I(arg0, 0xc);
-        pair_1 = (char *)I(arg0, 8) + offset;
-        base = (void *)I(arg0, 0x10);
-        a = (char *)base + I(pair_1, 0xc) * stride;
-        b = (char *)base + I(pair_1, 0x14) * stride;
-        F(pair_1, 0x24) = F(b, 8) - F(a, 8);
-        F(pair_1, 0x28) = F(b, 0xc) - F(a, 0xc);
-        pair_2 = (char *)I(arg0, 8) + offset;
-        F(pair_2, 0x1c) = F(b, 0) - F(a, 0);
-        F(pair_2, 0x20) = F(b, 4) - F(a, 4);
-        ya = F(a, 4);
-        yb = F(b, 4);
-        dy = yb - ya;
-        if ((float)__fabs(dy) > F(arg0, 0x14) * c78 && !((B(a, 0x16) | B(b, 0x16)) & 8)) {
-            sign = dy > c68 ? sProxOne : sNegativeOne;
-            dy += F(arg0, 0x14) * -sign;
+    pairCount = I(proxer, 0) * (I(proxer, 0) - 1) / 2;
+    touchThreshold = leagueRadius * sProxTouchScale;
+    maxTime = sProxMaxTime; velocityFloor = sProxVelocityFloor; zero = f_zero;
+    limitScale = sProxLimitScale; halfScale = sProxHalfScale; defaultTime = sProxDefaultTime;
+    pairIndex = 0;
+    pairOffset = 0;
+    for (; pairIndex < pairCount; pairOffset += 0x2c, pairIndex++) {
+        rowStride = I(proxer, 0xc);
+        pair = (char *)I(proxer, 8) + pairOffset;
+        rowBase = (void *)I(proxer, 0x10);
+        rowA = (char *)rowBase + I(pair, 0xc) * rowStride;
+        rowB = (char *)rowBase + I(pair, 0x14) * rowStride;
+        F(pair, 0x24) = F(rowB, 8) - F(rowA, 8);
+        F(pair, 0x28) = F(rowB, 0xc) - F(rowA, 0xc);
+        pair2 = (char *)I(proxer, 8) + pairOffset;
+        F(pair2, 0x1c) = F(rowB, 0) - F(rowA, 0);
+        F(pair2, 0x20) = F(rowB, 4) - F(rowA, 4);
+        xA = F(rowA, 4);
+        xB = F(rowB, 4);
+        dz = xB - xA;
+        if ((float)__fabs(dz) > F(proxer, 0x14) * halfScale && !((B(rowA, 0x16) | B(rowB, 0x16)) & 8)) {
+            sign = dz > zero ? sProxOne : sNegativeOne;
+            dz += F(proxer, 0x14) * -sign;
         }
-        flag = 0;
-        F((char *)I(arg0, 8) + offset, 0x20) = dy;
-        if ((float)__fabs(dy) < threshold && carsCollisionTouch(I((char *)I(arg0, 8) + offset, 0xc), I((char *)I(arg0, 8) + offset, 0x14)))
-            flag = 1;
-        B((char *)I(arg0, 8) + offset, 0) = flag;
-        F((char *)I(arg0, 8) + offset, 4) = c84;
-        if (B(a, 0x16) & B(b, 0x16)) {
-            __repair_phase_pair = (char *)I(arg0, 8) + offset;
+        nearFlag = 0;
+        F((char *)I(proxer, 8) + pairOffset, 0x20) = dz;
+        if ((float)__fabs(dz) < touchThreshold && carsCollisionTouch(I((char *)I(proxer, 8) + pairOffset, 0xc), I((char *)I(proxer, 8) + pairOffset, 0x14)))
+            nearFlag = 1;
+        B((char *)I(proxer, 8) + pairOffset, 0) = nearFlag;
+        F((char *)I(proxer, 8) + pairOffset, 4) = defaultTime;
+        if (B(rowA, 0x16) & B(rowB, 0x16)) {
+            __repair_phase_pair = (char *)I(proxer, 8) + pairOffset;
             if (!B(__repair_phase_pair, 0)) {
-                limit = c88 * radius;
-                if (valuesShareSign(F(a, 0xc), F(b, 0xc))) {
-                    sign = F(a, 0xc) > c68 ? sProxOne : sNegativeOne;
-                    if (sign * F(__repair_phase_pair, 0x20) > c68) {
+                hitLimit = limitScale * leagueRadius;
+                if (valuesShareSign(F(rowA, 0xc), F(rowB, 0xc))) {
+                    sign = F(rowA, 0xc) > zero ? sProxOne : sNegativeOne;
+                    if (sign * F(__repair_phase_pair, 0x20) > zero) {
                         B(__repair_phase_pair, 0x10) = 0;
-                        if (sign * F(__repair_phase_pair, 0x28) < c8c) {
-                            t = -((sign * F(__repair_phase_pair, 0x20) - radius) / (sign * F(__repair_phase_pair, 0x28)));
-                            if (t < c90 || sign * F(__repair_phase_pair, 0x20) <= limit) {
+                        if (sign * F(__repair_phase_pair, 0x28) < velocityFloor) {
+                            hitTime = -((sign * F(__repair_phase_pair, 0x20) - leagueRadius) / (sign * F(__repair_phase_pair, 0x28)));
+                            if (hitTime < maxTime || sign * F(__repair_phase_pair, 0x20) <= hitLimit) {
                                 B(__repair_phase_pair, 8) = 1;
-                                F(__repair_phase_pair, 4) = t;
+                                F(__repair_phase_pair, 4) = hitTime;
                             } else B(__repair_phase_pair, 8) = 0;
-                        } else if (sign * F(__repair_phase_pair, 0x20) <= limit) {
-                            F(__repair_phase_pair, 4) = c90;
+                        } else if (sign * F(__repair_phase_pair, 0x20) <= hitLimit) {
+                            F(__repair_phase_pair, 4) = maxTime;
                             B(__repair_phase_pair, 8) = 1;
                         } else B(__repair_phase_pair, 8) = 0;
                     } else {
                         B(__repair_phase_pair, 8) = 0;
                         velocity = F(__repair_phase_pair, 0x28);
-                        if (sign * -velocity < c8c) {
+                        if (sign * -velocity < velocityFloor) {
                             distance = F(__repair_phase_pair, 0x20);
-                            __repair_phase_t = -((radius + sign * distance) / (sign * velocity));
-                            if (__repair_phase_t < c90 || sign * -distance <= limit) {
+                            __repair_phase_t = -((leagueRadius + sign * distance) / (sign * velocity));
+                            if (__repair_phase_t < maxTime || sign * -distance <= hitLimit) {
                                 B(__repair_phase_pair, 0x10) = 1;
                                 F(__repair_phase_pair, 4) = __repair_phase_t;
                             } else B(__repair_phase_pair, 0x10) = 0;
-                        } else if (sign * -F(__repair_phase_pair, 0x20) <= limit) {
-                            F(__repair_phase_pair, 4) = c90;
+                        } else if (sign * -F(__repair_phase_pair, 0x20) <= hitLimit) {
+                            F(__repair_phase_pair, 4) = maxTime;
                             B(__repair_phase_pair, 0x10) = 1;
                         } else B(__repair_phase_pair, 0x10) = 0;
                     }
@@ -489,7 +493,7 @@ void updateProxPairPredictions(void *arg0) {
                         double av = __fabs(F(__repair_phase_pair, 0x28));
                         distance = (float)__fabs(F(__repair_phase_pair, 0x20));
                         velocity = (float)av;
-                        F(__repair_phase_pair, 4) = (distance - radius) / velocity;
+                        F(__repair_phase_pair, 4) = (distance - leagueRadius) / velocity;
                     }
                     B(__repair_phase_pair, 0x10) = 1;
                     B(__repair_phase_pair, 8) = 1;
@@ -502,10 +506,10 @@ void updateProxPairPredictions(void *arg0) {
                 B(__repair_phase_pair, 8) = 1;
             }
         } else {
-            B((char *)I(arg0, 8) + offset, 0x10) = 0;
-            B((char *)I(arg0, 8) + offset, 8) = 0;
+            B((char *)I(proxer, 8) + pairOffset, 0x10) = 0;
+            B((char *)I(proxer, 8) + pairOffset, 8) = 0;
         }
-        recomputeProxPairDistSq((char *)I(arg0, 8) + offset);
+        recomputeProxPairDistSq((char *)I(proxer, 8) + pairOffset);
     }
 }
 #pragma pop
