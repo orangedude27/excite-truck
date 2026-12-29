@@ -8595,28 +8595,28 @@ void fftRealForwardFold(s32 length, s32 samples, s32 cosLen, s32 cosTable) {
     }
 }
 #pragma pop
-/* Final combine pass of the Ooura real FFT/DCT: for each bin j it pairs sample j with
- * its mirror bin count-j through the cos table (wk1 = c[cosIdx]-c[cosLen-cosIdx],
- * wk2 = c[cosIdx]+c[cosLen-cosIdx]), then scales the Nyquist bin by c[0], leaving the
- * folded real spectrum in samples.  Called by fftDct after the inverse complex FFT. */
-void fftRealPairFold(s32 count, f32 *samples, s32 cosLen, f32 *cosTable)
+/* Final combine pass of the Ooura real FFT/DCT: for each bin it pairs spectrum[bin] with
+ * its mirror bin spectrum[binCount-bin] through the cos table (diffTerm = c[cosIdx]-c[cosTableLen-cosIdx],
+ * sumTerm = c[cosIdx]+c[cosTableLen-cosIdx]), then scales the Nyquist bin by c[0], leaving the
+ * folded real spectrum in spectrum.  Called by fftDct after the inverse complex FFT. */
+void fftRealPairFold(s32 binCount, f32 *spectrum, s32 cosTableLen, f32 *cosTable)
 {
-    s32 j, mirror, cosIdx, cosStep, half;
-    f32 wk1, wk2, xr;
+    s32 bin, mirrorBin, cosIdx, cosStep, halfCount;
+    f32 diffTerm, sumTerm, newMirror;
 
-    half = count >> 1;
-    cosStep = cosLen / count;
+    halfCount = binCount >> 1;
+    cosStep = cosTableLen / binCount;
     cosIdx = 0;
-    for (j = 1; j < half; j++) {
-        mirror = count - j;
+    for (bin = 1; bin < halfCount; bin++) {
+        mirrorBin = binCount - bin;
         cosIdx += cosStep;
-        wk1 = cosTable[cosIdx] - cosTable[cosLen - cosIdx];
-        wk2 = cosTable[cosIdx] + cosTable[cosLen - cosIdx];
-        xr = wk2 * samples[j] - wk1 * samples[mirror];
-        samples[j] = wk1 * samples[j] + wk2 * samples[mirror];
-        samples[mirror] = xr;
+        diffTerm = cosTable[cosIdx] - cosTable[cosTableLen - cosIdx];
+        sumTerm = cosTable[cosIdx] + cosTable[cosTableLen - cosIdx];
+        newMirror = sumTerm * spectrum[bin] - diffTerm * spectrum[mirrorBin];
+        spectrum[bin] = diffTerm * spectrum[bin] + sumTerm * spectrum[mirrorBin];
+        spectrum[mirrorBin] = newMirror;
     }
-    samples[half] *= cosTable[0];
+    spectrum[halfCount] *= cosTable[0];
 }
 #pragma pop
 void fn_80125664(void *outp, void *stridep, void *inp, void *quantp) {
