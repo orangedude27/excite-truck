@@ -3741,7 +3741,8 @@ extern "C" void updateEmbeddedTrackEffectAse(EmbeddedTrackEffectAse *effect) {
 }
 
 /* If the object's state is set (nonzero), clamp it to 1; leave state 0 alone. */
-/* Clamp a SoundEffect ASE element's state to 1 (ready) when nonzero; leave state 0 alone. */ void clampSoundEffectASEState(UnkStruct_801D701C *soundEffectASE) {
+/* Clamp a SoundEffect ASE element's state to 1 (ready) when nonzero; leave state 0 alone. */
+void clampSoundEffectASEState(AseElementHeader *soundEffectASE) {
     if (soundEffectASE->state != 0) {
         soundEffectASE->state = 1;
     }
