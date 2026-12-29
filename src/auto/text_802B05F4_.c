@@ -5,8 +5,8 @@ extern char lbl_8055F960[8];
 extern int fn_8000D838(void*);
 extern unsigned int lbl_8055F968;
 extern float lbl_8055F96C;
-extern float lbl_80564BB4;
-#pragma scheduling 603
+extern const float lbl_80564BB4;
+#pragma scheduling full
 void fn_802B05F4(void) {
     fn_8000D838(&lbl_8055F960);
     lbl_8055F968 = 0xFFFF0000;
