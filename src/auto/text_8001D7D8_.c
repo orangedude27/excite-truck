@@ -81,8 +81,8 @@ extern "C" void readGradeInfoFromRecord(int *gradeInfo, void *gradeRecord) {
     gradeInfo[4] = 0;
 }
 #pragma pop
-/* Return index of first element in 5-value array within [0, maxValue], or -1 if none. */
-/* Return the index (0-4) of the first of five values within [0, limit], or -1 if none qualifies. */ int findIndexWithinLimit(int *entries, int limit) {
+/* Return the index (0-4) of the first of five values within [0, limit], or -1 if none qualifies. */
+int findIndexWithinLimit(int *entries, int limit) {
     int entryValue;
 
     entryValue = entries[0];
