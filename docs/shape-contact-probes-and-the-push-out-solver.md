@@ -83,6 +83,21 @@ If the closest points are nearer than the summed radii (`depth = rA + rB − dis
 it hands the segment midpoint, the unit normal from B to A (`delta/dist` negated) and
 the depth to [resolveShapeContact](../src/auto/text_80198F14.cpp "[[resolveShapeContact]]") and returns 1; otherwise 0.
 
+## Ray queries against capsules
+
+[intersectRayCapsule](../src/auto/text_80198F14.cpp "[[intersectRayCapsule]]") tests a ray (`rayOrigin`, `rayDir`) against a capsule shape and
+writes the hit time into `maxTime` and a unit normal out. It reads the capsule's axis
+and centre from the transform matrix at `+0x0C` (rows `+0x18`/`+0x24`), then asks
+[intersectMovingLines](../src/auto/text_80198F14.cpp "[[intersectMovingLines]]") to solve `rayOrigin + t*rayDir = center + s*axis` for the two
+parameters: the ray direction and the capsule axis are treated as two moving points,
+and Cramer's rule on the cross-product normal gives the ray time `t` and the axis
+parameter `s` (`|normal|²` must exceed a small epsilon, otherwise the directions are
+near-parallel and the query fails). `s` is clamped to `±` the capsule half-extent at
+`+0x28`; the hit only counts when `t` lies inside `(0, *maxTime)`, the point on the ray
+is within the capsule radius (`+0x24`, squared) of the clamped axis point, and the
+normal `rayPoint − axisPoint` is normalized (floored against `lbl_805622D4` to avoid
+division blow-ups).
+
 ## Influence passes
 
 [applySphereInfluence](../src/auto/text_80198F14.cpp "[[applySphereInfluence]]") and [aimShapeRadiusAtObject](../src/auto/text_80198F14.cpp "[[aimShapeRadiusAtObject]]") rewrite a shape's radius at
