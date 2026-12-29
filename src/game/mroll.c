@@ -1181,11 +1181,11 @@ extern "C" s32 fn_80241354(void *arg0, s32 arg1)
         t = (t > 0.0f) ? (t) : (0.0f);
         float curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
         *((int *) (base + 0x48)) = frame;
-        *((float *) (base + 0x58)) = 5.0f;
         float end = *((float *) (base + 0x50));
         float start = *((float *) (base + 0x4C));
         *((float *) (base + 0x4C)) = start + (curve * (end - start));
         *((float *) (base + 0x50)) = (float) (*((int *) (base + 0x2C)));
+        *((float *) (base + 0x58)) = 5.0f;
         break;
       }
 
@@ -1252,11 +1252,11 @@ extern "C" s32 fn_80241354(void *arg0, s32 arg1)
         t = (t > 0.0f) ? (t) : (0.0f);
         float curve = (t < -1.0f) ? (-1.0f) : ((t > 1.0f) ? (1.0f) : ((t > 0.0f) ? ((t * ((-2.0f * t) * t)) + ((3.0f * t) * t)) : ((t * ((-2.0f * t) * t)) - ((3.0f * t) * t))));
         *((int *) (base + 0x48)) = frame;
-        *((float *) (base + 0x54)) = 5.0f;
         float end = *((float *) (base + 0x50));
         float start = *((float *) (base + 0x4C));
         *((float *) (base + 0x4C)) = start + (curve * (end - start));
         *((float *) (base + 0x50)) = (float) (*((int *) (base + 0x2C)));
+        *((float *) (base + 0x54)) = 5.0f;
         break;
       }
 
@@ -1283,7 +1283,7 @@ extern float getPictureWidth(s32, s32);
 extern void drawPicture(s32, s32, float, float, float);
 extern void drawStyledText(int, void *, int, int, float, float, float, float, float, float, float, float);
 #pragma scheduling invalid_target
-void fn_80241820(void *arg0) {
+void renderMrollStrip(void *arg0) {
     char *self = (char *)arg0;
     float sx, sy;
     if (*(int *)(self + 0x28) != 0 && ((Fn241820Obj *)self)->vt->isActive(self) != 0) {
