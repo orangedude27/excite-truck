@@ -293,7 +293,7 @@ extern "C" void getNodeWorldTranslation(void *, void *);
 extern "C" void destroyModelHandle(void *);
 extern "C" int MRModel_GetResourceName(int);
 extern "C" void Abend_Log(const char *, ...);
-extern "C" char lbl_803369A0[];
+extern "C" char lbl_803369A0[]; /* "trailer: can't find \"%s\" in %s" */
 #pragma cplusplus on
 #pragma scheduling invalid_target
 extern "C" void *memcpy(void *, const void *, unsigned long);
