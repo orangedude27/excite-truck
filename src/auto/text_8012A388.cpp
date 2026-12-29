@@ -1481,7 +1481,7 @@ extern "C" s32 gResSetFilePatterns[3];
 extern "C" const char lbl_8032AF4C[];
 extern "C" const char lbl_8032AF0C[];
 extern "C" const char lbl_8032AEF4[];
-extern "C" const char lbl_8032AED4[];
+extern "C" const char sReloadNotASetMsg[];
 extern "C" const char sReloadOpenFailMsg[];
 extern "C" u8 sTocExtSuffixA;
 #pragma push
@@ -1575,7 +1575,7 @@ suffix_done_2:
                             releaseResource(toc);
                         } else Abend_Log(lbl_8032AEF4, filename);
                     } else {
-                        Abend_Log(lbl_8032AED4, filename);
+                        Abend_Log(sReloadNotASetMsg, filename);
                     }
                     closeFileHandle(&tocHandle);
                 } else Abend_Log(sReloadOpenFailMsg, filename);
