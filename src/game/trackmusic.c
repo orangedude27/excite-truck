@@ -216,15 +216,18 @@ void TrackMusic_onIdentityEvent(long contextIndex, long event) {
 #pragma dont_inline reset
 
 #pragma scheduling 603
+/* Shuffle the track play order: fill gTrackMusicPlayOrder with 0..songCount-1,
+ * then Fisher-Yates shuffle it with randomInt(6, count) swaps and reset the
+ * cursor. Called by trackMusicRebuildSongList after the song list is rebuilt. */
 void trackMusicShufflePlayOrder(void)
 {
-  long count;
+  long songCount;
   long i;
-  count = gTrackMusicPathList.m_count;
+  songCount = gTrackMusicPathList.m_count;
   gTrackMusicPlayOrder.m_count = 0;
-  if (count != 0)
+  if (songCount != 0)
   {
-    for (i = 0; i < count; i++)
+    for (i = 0; i < songCount; i++)
     {
       long *p;
       p = &gTrackMusicPlayOrder.m_entries[gTrackMusicPlayOrder.m_count++];
@@ -233,13 +236,13 @@ void trackMusicShufflePlayOrder(void)
 
     for (i = 0; i < gTrackMusicPlayOrder.m_count; i++)
     {
-      long index;
+      long swapIndex;
       long *e;
       
-      index = randomInt(6, gTrackMusicPlayOrder.m_count);
-      count = (e = gTrackMusicPlayOrder.m_entries)[i];
-      e[i] = e[index];
-      e[index] = count;
+      swapIndex = randomInt(6, gTrackMusicPlayOrder.m_count);
+      songCount = (e = gTrackMusicPlayOrder.m_entries)[i];
+      e[i] = e[swapIndex];
+      e[swapIndex] = songCount;
     }
     gTrackMusicOrderCursor = 0;
   }
