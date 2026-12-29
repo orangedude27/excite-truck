@@ -1986,7 +1986,7 @@ void fn_802B83CC(void)
 {
       DebugViewerInputState *callbackState;
   Fn802B83CCEntry *entry;
-  Struct804BFF80 *state = (Struct804BFF80 *) (&gDebugInputState);
+      DebugViewerInputState *state = (DebugViewerInputState *) (&gDebugInputState);
   Fn802B83CCEntry *actionEntry;
   u32 difference;
   u32 i;
