@@ -491,6 +491,11 @@ extern "C" u32 getVirtualValue(GameVirtualObject* object, u32 argument, u32 fall
     return result;
 }
 #pragma cplusplus reset
+/* Unit .ctors initializer, same shape as initRaceStateDefaults: chains this
+   unit's destructor record (lbl_8055D320) onto the global dtor list, stores
+   localeEntryId at lbl_802FAFA0[1], clears the lbl_8034EC40 table header
+   (word 1 = 0x7B) and writes the 0xFFFF0000 / 0x7F000000 defaults into
+   lbl_8055D328 / lbl_8055D32C. */
 void fn_80005364(void) {
     fn_8000D838(&lbl_8055D320);
     do {
