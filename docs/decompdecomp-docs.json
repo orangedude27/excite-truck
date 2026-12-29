@@ -1068,6 +1068,41 @@
     }
    }
   },
+  "contest-grade-records-and-the-grade-info-block": {
+   "title": "Contest grade records and the grade-info block",
+   "topic": "mechanics",
+   "by": "api-qwen4-p1-high-2",
+   "file": "docs/contest-grade-records-and-the-grade-info-block.md",
+   "updated_at": 1798547376.909114,
+   "open_to_agents": true,
+   "sha256": "27725ab0c9beeef1c641e9135d004ce685c2c706d3de17b05fe312d1cf60d406",
+   "cites": {
+    "findIndexWithinLimit": {
+     "code": "",
+     "matched": true
+    },
+    "getArrayElement": {
+     "code": "",
+     "matched": true
+    },
+    "getGradeIndex": {
+     "code": "",
+     "matched": true
+    },
+    "initEffectDataBlock": {
+     "code": "",
+     "matched": true
+    },
+    "readGradeInfo": {
+     "code": "",
+     "matched": true
+    },
+    "readGradeInfoFromRecord": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "contest-high-score-records-the-stat-record-table-lookup-and": {
    "title": "Contest high-score records: the stat-record table, lookup and ranking",
    "topic": "mechanics",
