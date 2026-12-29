@@ -148,7 +148,7 @@ extern char isSoftWaterMapPresent(void);
 extern void shutdownWaterSystem(void);
 extern void destroyBoatModels(void);
 extern void shutdownTreeSystem(void);
-extern void fn_802B9D08(void);
+extern void shutdownRenderSystem(void);
 extern void resetTreeShadowListCommitFlag(void);
 extern void shutdownUMat(void);
 extern void releaseRoadOpacityTexture(void);
@@ -347,7 +347,7 @@ void initObjectGridPool(void);
         shutdownWaterSystem();
     destroyBoatModels();
     shutdownTreeSystem();
-    fn_802B9D08();
+    shutdownRenderSystem();
     resetTreeShadowListCommitFlag();
     shutdownUMat();
     releaseRoadOpacityTexture();
@@ -1575,14 +1575,12 @@ extern "C" s32 fn_802B04D4(void *arg0) {
     f32 temp_f1;
     f32 temp_f2;
     u32 var_r0;
-    s32 mode;
     s16 intX;
     s16 intZ;
 
     if ((u8)sCrystalMode != 0) {
         return queryGroundHeight(*(f32 *)arg0, *(f32 *)((char *)arg0 + 8)) < lbl_80564BB0;
-    }
-    if ((s32)gWaterLayerMode >= 0) {
+    } else if (*(s32 *)&gWaterLayerMode >= 0) {
         var_r0 = 0;
         temp_f2 = playAreaHalfExtent;
         temp_f0 = gridCellSize;

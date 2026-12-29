@@ -889,7 +889,7 @@ extern "C" void fn_802B9B68(void)
 }
 
 #pragma force_active on
-void fn_802B9D08(void) {
+void shutdownRenderSystem(void) {
     static int sBssHead[3];
     static struct { void **items; int count; int cap; } sList1;
     static int sPad1[19];
@@ -999,7 +999,7 @@ void fn_802B9D08(void) {
      * array with the MSL array helper freeArrayWithCallback (__vec_delete), which runs the
      * record destructor destroyRecordManagerRecord over every record and frees the block, then
      * clears the bookkeeping, frees the manager itself and leaves *managerSlot
-     * NULL.  fn_802B9D08 calls it with &gRecordManager. */
+     * NULL.  shutdownRenderSystem calls it with &gRecordManager. */
     if (recordManager != 0) {
         if (recordManager != 0) {
             freeRecordManagerBuffer(recordManager);
@@ -1250,6 +1250,7 @@ extern "C" char lbl_8034A9E4[];
 #pragma processor 750
 #pragma scheduling invalid_target
 extern "C" void buildFallbackRoadObjectList(void) {
+#pragma scheduling 603
     struct Dummy { virtual void v0(); virtual void *v1(int); };
     struct {
         char *name;
