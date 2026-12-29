@@ -51,3 +51,7 @@ extern void __register_global_object(void *, void *, void *);
     __register_global_object(&sSaveInterface_804988B0, destroySaveInterface, sDtorLink_804988A4);
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") void (* const _ctor_fn_8024512C_0)(void) = initSaveInterface;
+#pragma force_active reset
