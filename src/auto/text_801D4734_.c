@@ -284,7 +284,7 @@ int actionSequenceHasRumble(void *);
 extern void drawScaledText(int, int, const char *, float, float, float, ...);
 extern char gTextDisplayBuffer[];
 extern char lbl_8055AD58[3], lbl_8055AD5C[3];
-extern float sCurrentGameTime, lbl_80562AD8, f32Zero, f32One, sHalfFloat, lbl_80562AE8, sMinusOne, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
+extern float sCurrentGameTime, sHudMessageStartY, f32Zero, f32One, sHalfFloat, lbl_80562AE8, sMinusOne, lbl_80562AF0, lbl_80562AF4, lbl_80562AF8, lbl_80562AFC;
 extern char *strchr(char *, int);
 #pragma push
 #pragma processor 750
@@ -331,7 +331,7 @@ extern char *strchr(char *, int);
     copy:
         c = *src++; *dst++ = c; if ((signed char)c) goto limit_lbl;
     done:
-        y = lbl_80562AD8;
+        y = sHudMessageStartY;
         dy = lbl_80562AFC;
         part = text;
         while (part && (signed char)*part) {
