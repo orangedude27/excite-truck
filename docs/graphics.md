@@ -26,6 +26,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80005930` | [drawAllPlayerHuds](../src/auto/text_800056C8.c "[[drawAllPlayerHuds]]") |  | Its name | Matched C |
 | `0x80005B74` | [drawPaTimingHint](../src/auto/text_800056C8.c "[[drawPaTimingHint]]") |  | Its name | Matched C |
 | `0x800064A8` | [drawAwardsScreen](../src/auto/text_800056C8.c "[[drawAwardsScreen]]") |  | Its name | Matched C |
+| `0x800066B4` | [drawSelectionMenu](../src/auto/text_800056C8.c "[[drawSelectionMenu]]") |  | Its name | Not matched yet |
 | `0x80006B18` | [drawAwardsList](../src/auto/text_800056C8.c "[[drawAwardsList]]") |  | Its name | Matched C |
 | `0x80006D30` | [drawResetPrompt](../src/auto/text_800056C8.c "[[drawResetPrompt]]") |  | Its name | Matched C |
 | `0x80007898` | [drawContinuePrompt](../src/auto/text_800056C8.c "[[drawContinuePrompt]]") |  | Its name | Matched C |
@@ -73,6 +74,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8001B478` | [drawTrackMarkerPath](../src/auto/text_80019BBC_.c "[[drawTrackMarkerPath]]") |  | Its name | Not matched yet |
 | `0x8001B754` | [drawTrackMarkers](../src/auto/text_80019BBC_.c "[[drawTrackMarkers]]") |  | Its name | Matched C |
 | `0x8001B7BC` | [bakeTrackMarkerTexture](../src/auto/text_80019BBC_.c "[[bakeTrackMarkerTexture]]") |  | Its name | Matched C |
+| `0x8001E9B4` | [drawLapTitle](../src/auto/text_8001DA5C.cpp "[[drawLapTitle]]") |  | Its name | Not matched yet |
 | `0x8001FF34` | [drawTipsLoadingText](../src/auto/text_8001FD7C_.c "[[drawTipsLoadingText]]") |  | Its name | Matched C |
 | `0x80020860` | [drawLoadbackPicture](../src/auto/text_8001FD7C_.c "[[drawLoadbackPicture]]") |  | Its name | Matched C |
 | `0x8003DB9C` | [\_\_GXDefaultTexRegionCallback](../src/revolution/GX/GXInit.c "[[__GXDefaultTexRegionCallback]]") |  | Its name | Matched C |
@@ -222,6 +224,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8014C978` | [copyDrawRectDescriptor](../src/auto/text_801491B8_.c "[[copyDrawRectDescriptor]]") |  | Its name | Matched C |
 | `0x8014E7D8` | [noopPopupDrawStub](../src/auto/text_801491B8_.c "[[noopPopupDrawStub]]") |  | Its name | Matched C |
 | `0x80151A40` | [drawPuddleBeams](../src/auto/text_801491B8_.c "[[drawPuddleBeams]]") |  | Its name | Matched C |
+| `0x80151C98` | [drawHiScoreTargetEntry](../src/auto/text_801491B8_.c "[[drawHiScoreTargetEntry]]") |  | Its name | Matched C |
 | `0x80151E60` | [drawTargetModelInstances](../src/auto/text_801491B8_.c "[[drawTargetModelInstances]]") |  | Its name | Matched C |
 | `0x80153900` | [drawPlayerRaceEntry](../src/auto/text_801491B8_.c "[[drawPlayerRaceEntry]]") |  | Its name | Matched C |
 | `0x801539C0` | [drawPlayerScoreEntry](../src/auto/text_801491B8_.c "[[drawPlayerScoreEntry]]") |  | Its name | Matched C |
@@ -243,6 +246,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8017188C` | [drawInterludeBanners](../src/auto/text_80171698_.c "[[drawInterludeBanners]]") |  | Its name | Matched C |
 | `0x8017248C` | [drawTargetMarker](../src/auto/text_80171D10_.c "[[drawTargetMarker]]") |  | Its name | Matched C |
 | `0x80174794` | [drawOpponentTargetMarkers](../src/auto/text_80171D10_.c "[[drawOpponentTargetMarkers]]") |  | Its name | Matched C |
+| `0x8018A654` | [loadCarRenderResources](../src/auto/text_8018185C_.c "[[loadCarRenderResources]]") |  | Its name | Not matched yet |
 | `0x8018A6F4` | [releaseCarRenderResources](../src/auto/text_8018185C_.c "[[releaseCarRenderResources]]") |  | Its name | Matched C |
 | `0x8018BDEC` | [drawTexturePatternWireframe](../src/auto/text_8018185C_.c "[[drawTexturePatternWireframe]]") |  | Its name | Matched C |
 | `0x8018BF44` | [initDefaultModelDrawFlags](../src/auto/text_8018185C_.c "[[initDefaultModelDrawFlags]]") |  | Its name | Matched C |
@@ -252,6 +256,8 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x801A22A4` | [debugDrawObjectTransform](../src/auto/text_80198F14.cpp "[[debugDrawObjectTransform]]") |  | Its name | Matched C |
 | `0x801A2CAC` | [drawChildBeamSphereSingleRadius](../src/auto/text_80198F14.cpp "[[drawChildBeamSphereSingleRadius]]") |  | Its name | Matched C |
 | `0x801A3174` | [drawChildBeamSphere](../src/auto/text_80198F14.cpp "[[drawChildBeamSphere]]") |  | Its name | Matched C |
+| `0x801A3190` | [initPolyShape](../src/auto/text_80198F14.cpp "[[initPolyShape]]") |  | Its name | Not matched yet |
+| `0x801A3DAC` | [initMeshShape](../src/auto/text_80198F14.cpp "[[initMeshShape]]") |  | Its name | Not matched yet |
 | `0x801A3F5C` | [initInlineMeshShape](../src/auto/text_80198F14.cpp "[[initInlineMeshShape]]") |  | Its name | Matched C |
 | `0x801A44C4` | [debugDrawMeshWireframe](../src/auto/text_80198F14.cpp "[[debugDrawMeshWireframe]]") |  | Its name | Matched C |
 | `0x801A4E28` | [initTrackMesh](../src/auto/text_80198F14.cpp "[[initTrackMesh]]") |  | Its name | Matched C |
@@ -365,6 +371,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x801F3F88` | [noopInstanceDrawStub](../src/auto/text_801F1C24_.c "[[noopInstanceDrawStub]]") |  | Its name | Matched C |
 | `0x801F3F8C` | [drawInstancesWithDistanceFade](../src/auto/text_801F1C24_.c "[[drawInstancesWithDistanceFade]]") |  | Its name | Matched C |
 | `0x801F4280` | [drawFlareSourceNoop](../src/auto/text_801F1C24_.c "[[drawFlareSourceNoop]]") |  | Its name | Matched C |
+| `0x801F4378` | [addWaveDrawEntry](../src/auto/text_801F1C24_.c "[[addWaveDrawEntry]]") |  | Its name | Matched C |
 | `0x801F4480` | [drawNodesFacingAwayFromCamera](../src/auto/text_801F1C24_.c "[[drawNodesFacingAwayFromCamera]]") |  | Its name | Matched C |
 | `0x801F44DC` | [addFacingDrawEntry](../src/auto/text_801F1C24_.c "[[addFacingDrawEntry]]") |  | Its name | Matched C |
 | `0x801F49F4` | [noopSpinDrawStub](../src/auto/text_801F1C24_.c "[[noopSpinDrawStub]]") |  | Its name | Matched C |
@@ -482,6 +489,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8022AC1C` | [screenToViewportRect](../src/auto/text_8022A5E4_.c "[[screenToViewportRect]]") |  | Its name | Matched C |
 | `0x8022B91C` | [UIStyle\_drawText](../src/auto/text_8022A5E4_.c "[[UIStyle_drawText]]") |  | Its name | Matched C |
 | `0x8022BAD0` | [drawTextIntArgs](../src/auto/text_8022A5E4_.c "[[drawTextIntArgs]]") |  | Its name | Matched C |
+| `0x8022BD40` | [drawStyledText](../src/auto/text_8022A5E4_.c "[[drawStyledText]]") |  | Its name | Not matched yet |
 | `0x8022DB34` | [renderIntGaugeText](../src/auto/text_8022D228_.c "[[renderIntGaugeText]]") |  | Its name | Matched C |
 | `0x8022F8CC` | [drawOverlayQuad](../src/auto/text_8022F248_.c "[[drawOverlayQuad]]") |  | Its name | Matched C |
 | `0x80230090` | [initUIRenderer](../src/auto/text_80230090_.c "[[initUIRenderer]]") |  | Its name | Matched C |
@@ -514,16 +522,8 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80233DD8` | [beginTextDrawWithColor](../src/auto/text_80231504_.c "[[beginTextDrawWithColor]]") |  | Its name | Matched C |
 | `0x80233E34` | [beginTextDrawWithColorEx](../src/auto/text_80231504_.c "[[beginTextDrawWithColorEx]]") |  | Its name | Matched C |
 | `0x80233E80` | [beginTextDrawPass](../src/auto/text_80231504_.c "[[beginTextDrawPass]]") |  | Its name | Matched C |
-| `0x80233EBC` | [endTextDrawPass](../src/auto/text_80231504_.c "[[endTextDrawPass]]") |  | Its name | Matched C |
-| `0x80233EC0` | [drawGlyphQuad](../src/auto/text_80231504_.c "[[drawGlyphQuad]]") |  | Its name | Matched C |
-| `0x80234470` | [shutdownTextRendering](../src/auto/text_80231504_.c "[[shutdownTextRendering]]") |  | Its name | Matched C |
-| `0x802344CC` | [queueTextDraw](../src/auto/text_80231504_.c "[[queueTextDraw]]") |  | Its name | Matched C |
-| `0x80234AEC` | [resetTextDrawQueue](../src/auto/text_80231504_.c "[[resetTextDrawQueue]]") |  | Its name | Matched C |
-| `0x80234AFC` | [drawTextStyled](../src/auto/text_80231504_.c "[[drawTextStyled]]") |  | Its name | Matched C |
-| `0x802353F4` | [drawPicture](../src/auto/text_80234C94_.c "[[drawPicture]]") |  | Its name | Matched C |
-| `0x802354A0` | [drawPictureScaled](../src/auto/text_80234C94_.c "[[drawPictureScaled]]") |  | Its name | Matched C |
 
-448 more are in decompdecomp.
+461 more are in decompdecomp.
 
 ## Library functions
 

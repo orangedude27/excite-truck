@@ -37,6 +37,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Path followers and center lines](path-followers-and-center-lines.md)
 - [Player driver interface: Di718 control values and steering assist](player-driver-interface-di718-control-values-and-steering-as.md)
 - [PSSystem scene callback and racing-line loading](pssystem-scene-callback-and-racing-line-loading.md)
+- [Race countdown timer HUD](race-countdown-timer-hud.md)
 - [Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)](race-effect-subsystems-engine-fire-backfire-torch-fire-boost.md)
 - [Race-event subsystem: the parsed excite\_beta\_race config and the event-id tables](race-event-subsystem-the-parsed-excite-beta-race-config-and.md)
 - [Replay overlay and debug replay: the replay clock, Replay:\* HUD and the cscript movie loop](replay-overlay-and-debug-replay-the-replay-clock-replay-hud.md)

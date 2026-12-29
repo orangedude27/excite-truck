@@ -3312,6 +3312,29 @@
     }
    }
   },
+  "race-countdown-timer-hud": {
+   "title": "Race countdown timer HUD",
+   "topic": "mechanics",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/race-countdown-timer-hud.md",
+   "updated_at": 1798541197.285624,
+   "open_to_agents": true,
+   "sha256": "5d7ac2b58963e4998ea44f8ab43c7c534bf3e5a33209f025c8f01fe4b30f779e",
+   "cites": {
+    "drawCountdownTimer": {
+     "code": "",
+     "matched": true
+    },
+    "getGameStateSub": {
+     "code": "",
+     "matched": true
+    },
+    "getLocalizedTextThunk": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "race-effect-subsystems-engine-fire-backfire-torch-fire-boost": {
    "title": "Race effect subsystems (engine fire, backfire, torch fire, boost fire, vehicle shadow)",
    "topic": "mechanics",
