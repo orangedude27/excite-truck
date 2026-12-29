@@ -745,6 +745,105 @@
     }
    }
   },
+  "car-proximity-table-proxer-and-collision-prediction": {
+   "title": "Car proximity table (proxer) and collision prediction",
+   "topic": "mechanics",
+   "by": "api-qwen4-p2-high-1",
+   "file": "docs/car-proximity-table-proxer-and-collision-prediction.md",
+   "updated_at": 1798541937.647532,
+   "open_to_agents": true,
+   "sha256": "5207f4235d1ca40669a8107d441956eaf470b1c3060689303480e4dbd2cc85fa",
+   "cites": {
+    "buildProxerTable": {
+     "code": "",
+     "matched": true
+    },
+    "carsCollisionTouch": {
+     "code": "",
+     "matched": true
+    },
+    "compareProxPair": {
+     "code": "",
+     "matched": true
+    },
+    "createProxer": {
+     "code": "",
+     "matched": true
+    },
+    "destroyProxerTable": {
+     "code": "",
+     "matched": true
+    },
+    "getLeagueData": {
+     "code": "",
+     "matched": true
+    },
+    "linkProxerRows": {
+     "code": "",
+     "matched": true
+    },
+    "predictTruckFutureX": {
+     "code": "",
+     "matched": true
+    },
+    "proxerSortIndexArray": {
+     "code": "",
+     "matched": false
+    },
+    "readProxPairDelta": {
+     "code": "",
+     "matched": true
+    },
+    "readProxPairSpeedDelta": {
+     "code": "",
+     "matched": true
+    },
+    "recomputeProxPairDistSq": {
+     "code": "",
+     "matched": true
+    },
+    "refreshProxerTable": {
+     "code": "",
+     "matched": true
+    },
+    "relinkCurrentProxer": {
+     "code": "",
+     "matched": true
+    },
+    "resetProxerCarEntry": {
+     "code": "",
+     "matched": true
+    },
+    "separatingAxisTest": {
+     "code": "",
+     "matched": true
+    },
+    "setProxerRowActive": {
+     "code": "",
+     "matched": true
+    },
+    "shutdownProxer": {
+     "code": "",
+     "matched": true
+    },
+    "sortProxerRowIndices": {
+     "code": "",
+     "matched": false
+    },
+    "updateProxPairPredictions": {
+     "code": "",
+     "matched": true
+    },
+    "updateProxerCarEntry": {
+     "code": "",
+     "matched": false
+    },
+    "valuesShareSign": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "catch-up-assist-ai-rubber-banding": {
    "title": "Catch-up assist (AI rubber-banding)",
    "topic": "mechanics",

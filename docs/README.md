@@ -15,6 +15,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 - [Car effect table: per-car effect slots, exhaust value files and model effect feature queries](car-effect-table-per-car-effect-slots-exhaust-value-files-an.md)
 - [Car engine sound: the per-car curve table and gear selection](car-engine-sound-the-per-car-curve-table-and-gear-selection.md)
 - [Car layout resources: loading, bone links, wheels and the resource list](car-layout-resources-loading-bone-links-wheels-and-the-resou.md)
+- [Car proximity table (proxer) and collision prediction](car-proximity-table-proxer-and-collision-prediction.md)
 - [Catch-up assist (AI rubber-banding)](catch-up-assist-ai-rubber-banding.md)
 - [Collision shape creation (RING, TUBE, SPHR, BOX, polyvol)](collision-shape-creation-ring-tube-sphr-box-polyvol.md)
 - [Contest high-score records: the stat-record table, lookup and ranking](contest-high-score-records-the-stat-record-table-lookup-and.md)
