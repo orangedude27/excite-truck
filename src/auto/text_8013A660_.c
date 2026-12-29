@@ -519,7 +519,7 @@ float getAiQualifyTime(int entryIndex) {
     *(float *)(entry + 8) = value;
 }
 
-extern int stageRowFractions[];
+extern const StageTableRow stageRowFractions[];
 extern char STR_UNRECOGNIZED_AI_STRENGTH[];
 extern char lbl_8032C364[];
 extern float aiDefaultSpeedBase;
@@ -531,8 +531,8 @@ extern float getJitteredElementTime(int, int);
 extern void *getAiSkillSpeedEntry(int);
 void getStageTableRow(int *arg0, float *arg1, int arg2) {
     if (arg2 <= 4) {
-        *arg0 = stageRowFractions[arg2 * 2];
-        *arg1 = *(float *)((char *)stageRowFractions + arg2 * 8 + 4);
+        *arg0 = stageRowFractions[arg2].row;
+        *arg1 = stageRowFractions[arg2].frac;
     } else {
         Abend_Panic(STR_UNRECOGNIZED_AI_STRENGTH, arg2);
         {
