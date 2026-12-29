@@ -1095,11 +1095,15 @@ extern f32 lbl_8056489C;
 extern f32 lbl_805648A0;
 extern double lbl_80564848;
 #pragma optimization_level 4
-void setupWeatherParticleFrustum(void *arg0, s32 arg1) {
-    f32 sp14;
-    f32 sp10;
-    s32 spC;
-    f32 sp8;
+/* Weather particle emitter frustum setup: from the player camera config, store tan(FOV/2) at +0x20,
+ * near plane + 0.3 at +0x24, and the near root of the depth quadratic (near/far planes and viewport
+ * width) at +0x28, the spawn depth range generateParticlePoints later samples. cameraZ is unused
+ * (kept for the caller's call shape). */
+void setupWeatherParticleFrustum(void *emitter, s32 cameraZ) {
+    f32 viewportLeft;
+    f32 viewportTop;
+    s32 viewportRight;
+    f32 viewportBottom;
     f32 halfFov;
     f32 nearPlane;
     f32 farPlane;
@@ -1108,27 +1112,27 @@ void setupWeatherParticleFrustum(void *arg0, s32 arg1) {
     f32 b;
     f32 c;
     f32 disc;
-    s32 *id = (s32 *)((u8 *)arg0 + 0x1C);
-    f32 temp;
+    s32 *model = (s32 *)((u8 *)emitter + 0x1C);
+    f32 bSquared;
 
-    halfFov = getPlayerProgress(*id) * 0.5f;
-    nearPlane = getPlayerNearPlane(*id);
-    farPlane = getPlayerFarPlane(*id);
-    getPlayerViewportRect(&sp14, &sp10, &spC, &sp8, *id);
+    halfFov = getPlayerProgress(*model) * 0.5f;
+    nearPlane = getPlayerNearPlane(*model);
+    farPlane = getPlayerFarPlane(*model);
+    getPlayerViewportRect(&viewportLeft, &viewportTop, &viewportRight, &viewportBottom, *model);
 
     tanHalfFov = (f32)__ieee754_tan(halfFov);
-    *((f32 *)((u8 *)arg0 + 0x20)) = tanHalfFov;
+    *((f32 *)((u8 *)emitter + 0x20)) = tanHalfFov;
 
     b = (-0.1f * (sum = farPlane + nearPlane)) - ((2.0f * farPlane) * nearPlane);
     {
         f32 k = 0.005f;
         c = (nearPlane * (farPlane * k)) -
-            ((0.05f * ((f32)spC * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
+            ((0.05f * ((f32)viewportRight * (4.0f * nearPlane))) * (farPlane - nearPlane) / (2.0f * tanHalfFov));
     }
-    *((f32 *)((u8 *)arg0 + 0x24)) = 0.3f + nearPlane;
-    temp = b * b;
-    disc = temp - ((4.0f * sum) * c);
-    *((f32 *)((u8 *)arg0 + 0x28)) =
+    *((f32 *)((u8 *)emitter + 0x24)) = 0.3f + nearPlane;
+    bSquared = b * b;
+    disc = bSquared - ((4.0f * sum) * c);
+    *((f32 *)((u8 *)emitter + 0x28)) =
         (f32)(((-b) + (f32)mslSqrt(disc)) / (2.0f * sum));
 }
 f32 randFloatInRange(s32, f32, f32);
