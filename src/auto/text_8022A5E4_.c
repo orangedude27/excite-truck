@@ -948,6 +948,15 @@ extern float lbl_805635BC;
 #pragma use_lmw_stmw off
 #pragma opt_propagation on
 #pragma opt_dead_assignments on
+/**
+ * Draw a UI text style: the style's picture/animation (pic68/pic6C/pic70) or a
+ * solid rect, then its bitmap-font text lines at (farg0, farg1) with size
+ * (farg3, farg4) and depth farg2.  arg2_ picks color/mode/offset variant 0 or 1
+ * (bit 0), i20_ seeds the shadow pass; first (mode[0]/mode[1]) selects the
+ * effect: 0/2 plain, 1 highlight pulse (with an extra scaled picture), 4/5/6
+ * pulsing text color.  Called through drawTextIntArgs, which forwards the
+ * integer layout arguments as floats.
+ */
 void drawStyledText(int arg0, int i19arg, int arg2_, unsigned char i20_, float farg0, float farg1, float farg2, float farg3, float farg4, float farg5) {
     struct Style {
         int unk0;
