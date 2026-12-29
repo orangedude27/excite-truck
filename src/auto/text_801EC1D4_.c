@@ -252,9 +252,10 @@ static inline Vec3 getPropertyVector(void *property, char *label) {
 }
 }
 #pragma cplusplus reset
-/* Builds the slope record (+0x00 value, +0x04/+0x0C polynomial slopes,
- * +0x08/+0x10 intercepts) for one car part from the "top"/"bottom" vectors of
- * the part returned by Parent::get(index); zeroes it when the part is absent. */
+/* Builds the slope record (+0x00 value, +0x04/+0x0C slopes, +0x08/+0x10
+ * intercepts) for one car part from the part's "val1" and "val2" vectors
+ * (x scaled and biased, y/z converted inch -> metre); zeroes it when the part
+ * returned by Parent::get(index) is absent. */
 void setupSlopeFromPoints(void *out, void *parent, int index, int value, float scale, float bias) {
     extern char sPropertyVal1Label, sPropertyVal2Label;
     extern float sInchToMeter;
