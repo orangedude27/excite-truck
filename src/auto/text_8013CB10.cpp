@@ -4407,7 +4407,7 @@ extern "C" u32 alwaysEnabledFlag(void) {
 }
 
 extern "C" s32 createAnimList(s32);
-extern "C" void fn_80143DC8(void *);
+extern "C" void initArtAnimState(void *);
 extern "C" void resetArtAnimState(void *);
 extern "C" char artAnimManagerTag[];
 /* Create the ArtAnim manager on `owner`: allocate an 8-byte handle tagged "ArtAnimManager", construct it with createAnimList(handle, 1), store it at +0x140, then initialize and reset the embedded ArtAnim state at +0x134. */ extern "C" void createArtAnimManager(void *owner) {
@@ -4421,7 +4421,7 @@ extern "C" char artAnimManagerTag[];
     *(void **)((u8 *)owner + 0x140) = manager;
 
     volatile u8 *stateBase = (volatile u8 *)owner;
-    fn_80143DC8((void *)(stateBase + 0x134));
+    initArtAnimState((void *)(stateBase + 0x134));
     resetArtAnimState((void *)(stateBase + 0x134));
 }
 
@@ -4497,7 +4497,7 @@ extern "C" u8 lbl_80559D8C, lbl_80559D94, lbl_80559D98, lbl_80559D9C;
 extern "C" f32 lbl_805615B4;
 #pragma push
 #pragma cplusplus off
-void fn_80143DC8(void *arg0) {
+void initArtAnimState(void *arg0) {
     struct Obj {
         u8 pad0[0xC];
         void *f0C;
