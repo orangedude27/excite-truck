@@ -2095,6 +2095,11 @@ int startSoundEffectAse(int element) {
 
 #pragma push
 #pragma scheduling 603
+/* update() of a SoundEffect_ASE element (vtable +0x2C): while running (state 2) and
+   past its delay, drive the Sound at +0x30 -- set its volume to 1.0 when the
+   +0x16 flag asks, mark it playing (0x49/0x4B) and finish the element (state 3,
+   0x4A=1/0x4C=0) once remaining time passes its +8 length; the +0x15 flag clear
+   path finishes the element immediately after one playing frame. */
 void updateSoundEffectASE(void *arg0) {
     s32 remaining;
     void *obj;
