@@ -377,7 +377,7 @@ void resetInputState(void)
   sCurrPointerCopy.c = 0;
   sCurrPointerCopy.b = 0;
   sCurrPointerCopy.a = 0;
-  updatePointerState(1);
+  updatePointerState(1); /* 1 = reload the four controller configs first */
   updatePointerState(1);
   currRows = sCurrControllerRows;
   prevRows = sPrevControllerRows;
