@@ -528,7 +528,7 @@ void initUiModule(void) {
     extern s32 gMultiRowArtName;    /* "centerrows2.art": rows for 2+ drivers */
     extern s32 gSingleRowArtName;    /* "center_rows.art": row for a single driver */
     extern f32 gCenterItemMaxWidth;    /* maximum width of a centred HUD text */
-    extern f32 lbl_805602E8, lbl_805602EC, lbl_805602F0, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
+    extern f32 sRowHeightThirteen, lbl_805602EC, lbl_805602F0, lbl_805602F4; /* 13.0f, 23.0f, 128.0f, 240.0f */
     s32 driverCount;
     u32 artName;
     u32 soloArtName;
@@ -567,7 +567,7 @@ void initUiModule(void) {
                 *(f32 *)(picture + 0x10) = getPictureWidth(sArtSetHolderObject[0x14], pictureIndex);
                 *(f32 *)(picture + 0x14) = getPictureHeight(sArtSetHolderObject[0x14], pictureIndex);
             }
-            rowHeight = lbl_805602E8; /* 13.0f: height of one of several rows */
+            rowHeight = sRowHeightThirteen; /* 13.0f: height of one of several rows */
             ((f32 *)sArtSetHolderObject)[0] = rowHeight;
             ((f32 *)sArtSetHolderObject)[1] = rowHeight;
             ((f32 *)sArtSetHolderObject)[3] = rowHeight;
@@ -736,7 +736,7 @@ void drawValueBanner(s32 value, s32 unused) {
 
 extern void drawSolidQuad(s32, f32, f32, f32, f32);
 extern f32 lbl_80560308, lbl_8056030C, lbl_80560310, lbl_80560314;
-extern f32 lbl_805602B0, lbl_805602E8;
+extern f32 lbl_805602B0, sRowHeightThirteen;
 
 /* Resources loadInterludeBannerResources loads for the interlude banner (names from the string
  * table at gGlyphIndexTable: "interlude.art" and the "uifnt.gtx" UI font). */
@@ -749,7 +749,7 @@ extern f32 lbl_805602B0, lbl_805602E8;
  * screen's bottom edge, inside a panel INTERLUDE_PANEL_HEIGHT tall with
  * INTERLUDE_SIDE_PAD of room past the text on each side. */
 #define INTERLUDE_TEXT_HEIGHT lbl_80560308 /* 27.0f */
-#define INTERLUDE_BOTTOM_GAP lbl_805602E8 /* 13.0f */
+#define INTERLUDE_BOTTOM_GAP sRowHeightThirteen /* 13.0f */
 #define INTERLUDE_SIDE_PAD lbl_8056030C /* 7.0f */
 #define INTERLUDE_EXTRA_WIDTH lbl_80560310 /* 14.0f, i.e. 2 * INTERLUDE_SIDE_PAD */
 #define INTERLUDE_PANEL_HEIGHT lbl_80560314 /* 26.0f, i.e. 2 * INTERLUDE_BOTTOM_GAP */
