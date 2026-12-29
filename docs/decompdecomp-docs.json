@@ -1772,6 +1772,37 @@
     }
    }
   },
+  "frame64-placement-records-encoded-3x4-frames-and-basis-vecto": {
+   "title": "frame64 placement records: encoded 3x4 frames and basis vector attributes",
+   "topic": "formats",
+   "by": "api-qwen4-p0-high-2",
+   "file": "docs/frame64-placement-records-encoded-3x4-frames-and-basis-vecto.md",
+   "updated_at": 1798542741.0081472,
+   "open_to_agents": true,
+   "sha256": "06c01e656aa02615ac41bc0f7590df1f0593b13aabb090903c0cb5654cfd6ed0",
+   "cites": {
+    "buildFloatFrame": {
+     "code": "",
+     "matched": true
+    },
+    "buildPlacementMatrix": {
+     "code": "",
+     "matched": true
+    },
+    "decodeEncodedRecord": {
+     "code": "",
+     "matched": true
+    },
+    "fixBasisHandedness": {
+     "code": "",
+     "matched": true
+    },
+    "loadFrameFromRecord": {
+     "code": "",
+     "matched": true
+    }
+   }
+  },
   "game-loop-pause-menu-entry-navigation-audio-sub-panel-and-mi": {
    "title": "Game-loop pause menu: entry, navigation, audio sub-panel and mixer mute",
    "topic": "other",
