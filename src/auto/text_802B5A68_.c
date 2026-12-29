@@ -1857,7 +1857,7 @@ void setupBrushColumn(void);
 }
 #pragma cplusplus reset
 #pragma opt_common_subs off
-s32 fn_802B8110(s32 delta, s32 propText) {
+s32 adjustObjectTweakerValue(s32 delta, s32 propText) {
     struct Work {
         u8 *items;
         s32 count;
