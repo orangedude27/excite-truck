@@ -399,7 +399,7 @@ s32 carsCollisionTouch(s32 indexA, s32 indexB) {
 }
 
 extern void *getLeagueData(int);
-extern float sProxHalfScale, lbl_8056137C, lbl_80561380, lbl_80561384, lbl_80561388, lbl_8056138C, lbl_80561390;
+extern float sProxHalfScale, sProxOne, lbl_80561380, lbl_80561384, lbl_80561388, lbl_8056138C, lbl_80561390;
 #pragma push
 #pragma processor 750
 #pragma use_lmw_stmw off
@@ -442,7 +442,7 @@ void fn_801371E0(void *arg0) {
         yb = F(b, 4);
         dy = yb - ya;
         if ((float)__fabs(dy) > F(arg0, 0x14) * c78 && !((B(a, 0x16) | B(b, 0x16)) & 8)) {
-            sign = dy > c68 ? lbl_8056137C : sNegativeOne;
+            sign = dy > c68 ? sProxOne : sNegativeOne;
             dy += F(arg0, 0x14) * -sign;
         }
         flag = 0;
@@ -456,7 +456,7 @@ void fn_801371E0(void *arg0) {
             if (!B(__repair_phase_pair, 0)) {
                 limit = c88 * radius;
                 if (valuesShareSign(F(a, 0xc), F(b, 0xc))) {
-                    sign = F(a, 0xc) > c68 ? lbl_8056137C : sNegativeOne;
+                    sign = F(a, 0xc) > c68 ? sProxOne : sNegativeOne;
                     if (sign * F(__repair_phase_pair, 0x20) > c68) {
                         B(__repair_phase_pair, 0x10) = 0;
                         if (sign * F(__repair_phase_pair, 0x28) < c8c) {
