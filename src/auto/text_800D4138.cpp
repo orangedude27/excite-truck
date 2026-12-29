@@ -248,7 +248,7 @@ public:
 };
 extern "C" u8 sdCardMutex[0x18];
 extern "C" u8 sdCardPaths[];
-extern "C" const char lbl_8031E9A0[];
+extern "C" const char sRemoteSpkAssertMsg[];
 extern "C" s32 sdCardBusy;
 extern "C" s32 sdLibHeap;
 extern "C" s32 *sdIoctlBuffer;

@@ -222,7 +222,7 @@ public:
 };
 extern "C" u8 sdCardMutex[0x18];
 extern "C" u8 sdCardPaths[];
-extern "C" const char lbl_8031E9A0[];
+extern "C" const char sRemoteSpkAssertMsg[];
 extern "C" s32 sdCardBusy;
 extern "C" s32 sdLibHeap;
 extern "C" s32 *sdIoctlBuffer;
@@ -5042,7 +5042,7 @@ extern void* OSGetAlarmUserData(void);
 /* WPAD speaker command result callback for one slot: on success start streaming and queue the play command, on busy rearm the slot's retry alarm. */ extern "C" void remoteSpkSpeakerCommandCallback(s32 slot, s32 status) {
     u8 *remoteSpk = (u8 *)pRmtSpk;
     if (remoteSpk == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0xA3 /* HBMRemoteSpk.cpp */, lbl_8031E9A0);
+        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0xA3 /* HBMRemoteSpk.cpp */, sRemoteSpkAssertMsg);
     }
     if (status == WPAD_ERR_NO_CONTROLLER)
         goto done;
@@ -5087,7 +5087,7 @@ done:
     u8 *remoteSpkTable = (u8 *)lbl_8055DDB0;
 
     if (remoteSpkTable == 0) {
-        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0xDE, lbl_8031E9A0);
+        Panic__Q26nw4hbm2dbFPCciPCce(sHbmRemoteSpkFile, 0xDE, sRemoteSpkAssertMsg);
     }
 
     switch (action) {
