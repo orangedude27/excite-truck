@@ -621,6 +621,11 @@ int fn_8024CC54(void *out, void *arg1, int arg2)
 }
 extern char sOverwriteProfileQuestion[];
 extern char sCreateProfileTitle[];
+/* Confirmation callback for the new-profile slot dialog (passed to
+ * pickNewProfileSlot's slot-select runner): return 1 and skip the prompt when
+ * the chosen IdentInfo slot is empty, otherwise show the "Create Profile" /
+ * "Do you really want overwrite this profile?" confirm box and return its
+ * Yes/No result. */
 #pragma push
 #pragma opt_propagation off
 int confirmProfileOverwrite(void) {
